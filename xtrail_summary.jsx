@@ -11977,6 +11977,79 @@ function StopGoHistograms(){
     </div>
   );
 }
+// M797 (analyses/M797_spec.md Rev 2, audit Wave C item 10): next-start minus previous-end pack temperature by gap bin for three pair sets (S.heatSoakDelta) and the retained-fraction dumbbell (S.heatSoakGapSensitivity values, unchanged).
+/*M797-MODEL-BEGIN*/
+function heatSoakDeltaModel(D, setKey, conv){
+  const fin=v=>typeof v==="number"&&isFinite(v);
+  if(!D||!Array.isArray(D.bins)||!D.setLabels||!D.setLabels[setKey]) return {rows:[],lo:0,hi:0,cover:null,label:null};
+  const alt=conv==="allSensors"&&D.sensitivityAllSensors&&Array.isArray(D.sensitivityAllSensors.bins)?D.sensitivityAllSensors.bins:null;
+  const rows=D.bins.map((b0,i)=>{const b=alt?alt[i]:b0; const c=b&&b.sets&&b.sets[setKey]; if(!c) return null;
+    return {label:b0.label,changed:alt?alt[i].pairsChangedVsPrimary:null,n:c.n,days:c.days,med:c.median,p25:c.p25,p75:c.p75,ci:c.ci95,supported:!!c.supported,listOnly:!!c.countListOnly,few:!!c.fewPairs,values:c.values};}).filter(Boolean);
+  const xs=[]; rows.forEach(r=>{if(!r.listOnly){[r.p25,r.p75].forEach(v=>fin(v)&&xs.push(v)); if(Array.isArray(r.ci)) r.ci.forEach(v=>fin(v)&&xs.push(v));}});
+  const lo=Math.min(0,...xs), hi=Math.max(0,...xs);
+  const cv=D.coverage&&D.coverage[setKey];
+  return {rows,lo,hi,cover:cv?{pairs:cv.pairs,pct:Math.round(100*cv.share)}:null,label:D.setLabels[setKey]};
+}
+function heatSoakDumbbellModel(G){
+  const fin=v=>typeof v==="number"&&isFinite(v);
+  if(!G||!Array.isArray(G.bins)) return {rows:[]};
+  const rows=G.bins.map(b=>{const a=b.allPairs, s=b.B; if(!a||!s||!fin(a.med)||!fin(s.med)||!s.supported) return null;
+    return {label:b.label,nA:a.nAmb,nB:s.nAmb,daysB:s.days,a:a.med,b:s.med,shift:s.shiftPp,ci:s.ci95Pp,verdict:s.verdict};}).filter(Boolean);
+  return {rows};
+}
+/*M797-MODEL-END*/
+function HeatSoakDeltaView(){
+  const D=S.heatSoakDelta, G=S.heatSoakGapSensitivity;
+  const [setKey,setSetKey]=useState("A");
+  const [conv,setConv]=useState("primary");
+  if(!D||!Array.isArray(D.bins)) return null;
+  const M=heatSoakDeltaModel(D,setKey,conv), DB=heatSoakDumbbellModel(G);
+  const W=420, PL=34, PR=8, PT=10, PB=34, ph=150, nb=M.rows.length||1, bw=(W-PL-PR)/nb, H=PT+ph+PB;
+  const span=Math.max(1,M.hi-M.lo), y=v=>PT+(M.hi-v)/span*ph;
+  const pct=x=>`${(100*x).toFixed(0)} %`;
+  const DW=420, DPL=70, DPR=10, dRow=22, DH=DB.rows.length*dRow+26, dx=v=>DPL+Math.max(0,Math.min(1,v))*(DW-DPL-DPR);
+  const r612=DB.rows.find(r=>/^6/.test(r.label));
+  return (
+    <div data-heatsoak-delta="1" style={{marginTop:12,padding:10,background:"#fff7ed",border:"1px solid #fed7aa",borderRadius:8,fontSize:10,color:"#64748b",lineHeight:1.6}}>
+      <div style={{fontWeight:700,color:"#9a3412",marginBottom:4}}>How much the pack temperature changed between the end of one logged drive and the start of the next</div>
+      <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center",marginBottom:4}} role="group" aria-label="Pair set">
+        {["A","C","B"].map(k=>(<button key={k} type="button" data-delta-set={k} aria-pressed={setKey===k} onClick={()=>setSetKey(k)} style={{fontSize:10,padding:"2px 8px",borderRadius:5,border:"1px solid "+(setKey===k?"#ea580c":"#cbd5e1"),background:setKey===k?"#ffedd5":"#fff",color:"#334155",cursor:"pointer"}}>{D.setLabels[k]}</button>))}
+        <span style={{marginLeft:6}}>Start sample:</span>
+        {[["primary","first logged second (registered)"],["allSensors","all four sensors (sensitivity)"]].map(([k,t])=>(<button key={k} type="button" data-delta-conv={k} aria-pressed={conv===k} onClick={()=>setConv(k)} style={{fontSize:10,padding:"2px 8px",borderRadius:5,border:"1px solid "+(conv===k?"#0f766e":"#cbd5e1"),background:conv===k?"#ccfbf1":"#fff",color:"#334155",cursor:"pointer"}}>{t}</button>))}
+        {M.cover&&<span data-delta-coverage="1">{M.cover.pairs} of {D.reconciliation.pairs} pairs ({M.cover.pct} %)</span>}
+      </div>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Median and middle half of next-start minus previous-end pack temperature in degrees C by gap length, ${M.label}`}>
+        {[M.lo,0,M.hi].filter((v,i,a)=>a.indexOf(v)===i).map(v=>(<g key={v}><line x1={PL} x2={W-PR} y1={y(v)} y2={y(v)} stroke={v===0?"#475569":"#f1f5f9"} strokeWidth={v===0?1.2:1}/><text x={PL-3} y={y(v)+3} textAnchor="end" fontSize={8} fill="#94a3b8">{v>0?"+":""}{Math.round(v)}</text></g>))}
+        {M.rows.map((r,i)=>{const cx=PL+i*bw+bw/2; return (<g key={i} data-delta-bin={i} data-delta-n={r.n}>
+          {!r.listOnly&&typeof r.med==="number"&&<g>
+            <rect x={cx-9} y={y(r.p75)} width={18} height={Math.max(1,y(r.p25)-y(r.p75))} fill="#fdba74" opacity={0.7}/>
+            {Array.isArray(r.ci)&&<g><line x1={cx} x2={cx} y1={y(r.ci[0])} y2={y(r.ci[1])} stroke="#9a3412" strokeWidth={1.5}/><line x1={cx-4} x2={cx+4} y1={y(r.ci[0])} y2={y(r.ci[0])} stroke="#9a3412"/><line x1={cx-4} x2={cx+4} y1={y(r.ci[1])} y2={y(r.ci[1])} stroke="#9a3412"/></g>}
+            <circle cx={cx} cy={y(r.med)} r={3.5} fill={r.supported?"#c2410c":"#fff"} stroke="#c2410c" strokeWidth={1.5}><title>{`${r.label}: median ${r.med} C, middle half ${r.p25} to ${r.p75} C, ${r.n} pairs on ${r.days} days`}</title></circle></g>}
+          {r.listOnly&&<text x={cx} y={y(0)-4} textAnchor="middle" fontSize={7.5} fill="#475569">{r.n===0?"none":"count list"}</text>}
+          <text x={cx} y={PT+ph+11} textAnchor="middle" fontSize={8} fill="#64748b">{r.label}</text>
+          <text x={cx} y={PT+ph+22} textAnchor="middle" fontSize={8} fill="#334155" data-delta-count="1">n = {r.n}{r.few?" (few)":""}</text>
+        </g>);})}
+        <text x={PL-26} y={PT+ph/2} fontSize={8} fill="#64748b" textAnchor="middle" transform={`rotate(-90 ${PL-26} ${PT+ph/2})`}>next start minus previous end (°C)</text>
+      </svg>
+      {M.rows.some(r=>r.listOnly&&r.n>0)&&<div data-delta-list="1">{M.rows.filter(r=>r.listOnly&&r.n>0).map(r=>`${r.label}: ${r.n} pairs, changes (°C) ${r.values.join(", ")}.`).join(" ")}</div>}
+      <div data-delta-conv-note="1">{conv==="primary"?`${D.primaryConvention}.`:`${D.sensitivityAllSensors.label}. ${D.sensitivityAllSensors.pairsChangedTotal} of ${D.sensitivityAllSensors.pairsUsed} pairs have a different change under this rule (${D.sensitivityAllSensors.bins.map((b,i)=>`${D.bins[i].label}: ${b.pairsChangedVsPrimary}`).join("; ")}). ${D.sensitivityAllSensors.reading}.`}</div>
+      <div data-delta-note="1">Dot = median of the pairs in the gap bin, bar = middle half of the pairs (spread, not an interval), whiskers = day-clustered 95 % interval of the median where the bin has at least {D.interval.nMin} pairs on at least {D.interval.daysMin} days; otherwise no interval is drawn (exploratory). Below zero the pack was cooler at the start of the next drive. In the short-gap bins a change of one or two degrees is within the difference between the two start-sample rules, so a small positive change there is not read as warming of the pack. Pack temperature is logged at 1 °C resolution, so values are mostly whole degrees. Pairs of consecutive logged drives; the sets are not nested alternatives of the truth: set C removes pairs with definite estimated unlogged movement, set B keeps only pairs consistent with a stationary car by the cloud odometer and so also drops pairs without cloud coverage. No contrast between sets is drawn. Basis: the {D.basis.registeredPairs} registered pairs of {D.basis.corpusDrives} drives, carried.</div>
+      {DB.rows.length>0&&<div data-delta-dumbbell="1" style={{marginTop:8}}>
+        <div style={{fontWeight:700,color:"#9a3412"}}>Retained share of above-ambient pack heat: all pairs against set B</div>
+        <svg width="100%" viewBox={`0 0 ${DW} ${DH}`} role="img" aria-label="Median retained share of above-ambient pack heat, all pairs against pairs consistent with a stationary car by the cloud odometer">
+          {[0,0.5,1].map(v=>(<g key={v}><line x1={dx(v)} x2={dx(v)} y1={4} y2={DH-16} stroke="#f1f5f9"/><text x={dx(v)} y={DH-5} textAnchor="middle" fontSize={8} fill="#94a3b8">{pct(v)}</text></g>))}
+          {DB.rows.map((r,i)=>(<g key={i} data-delta-db-row={i}>
+            <text x={DPL-4} y={14+i*dRow+3} textAnchor="end" fontSize={8.5} fill="#334155">{r.label}</text>
+            <line x1={dx(r.a)} x2={dx(r.b)} y1={14+i*dRow} y2={14+i*dRow} stroke="#fdba74" strokeWidth={3}/>
+            <circle cx={dx(r.a)} cy={14+i*dRow} r={4} fill="#ea580c"><title>{`All pairs ${pct(r.a)} (n=${r.nA})`}</title></circle>
+            <circle cx={dx(r.b)} cy={14+i*dRow} r={4} fill="#fff" stroke="#0f766e" strokeWidth={1.8}><title>{`Set B ${pct(r.b)} (n=${r.nB})`}</title></circle>
+          </g>))}
+        </svg>
+        <div data-delta-db-note="1">Filled dot = all pairs, open dot = set B; only bins whose set B cell meets the M751 support rule are drawn. Counts are pairs with a recorded ambient (the retained share needs it), not all pairs.{r612?` At ${r612.label}: ${pct(r612.a)} on all pairs (n=${r612.nA}) and ${pct(r612.b)} on set B (n=${r612.nB}, ${r612.daysB} days); shift ${r612.shift} pp, interval [${r612.ci[0]}, ${r612.ci[1]}], ${r612.verdict} (S.heatSoakGapSensitivity, M751). The set B shift is a lower bound on the contamination shift, not a correction.`:""}</div>
+      </div>}
+    </div>
+  );
+}
 function BoxRows({ rows, xLabel, ariaLabel, fmt, color="#0891b2", lblW=150 }) {
   const ok=rows.filter(r=>[r.q25,r.q50,r.q75].every(v=>typeof v==="number"));
   if(!ok.length) return null;
@@ -14710,6 +14783,7 @@ export default function App() {
                 direction is not identified.</>
               );})()}
             </div>
+          <HeatSoakDeltaView/>
           {S.heatSoakGapSensitivity && (()=>{const G=S.heatSoakGapSensitivity;
             const pct=(x)=>typeof x==="number"?`${(x*100).toFixed(1)}%`:"n/a";
             const ci=(a)=>Array.isArray(a)?`[${a[0]}, ${a[1]}]`:"";
