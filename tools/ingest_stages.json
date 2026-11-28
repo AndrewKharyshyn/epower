@@ -415,6 +415,20 @@
    ]
   },
   {
+   "id": "cell_spread_weekly",
+   "title": "M798: weekly adjusted cell-spread series, straight and level-shift fits with two-stage day-clustered intervals (frame sidecar cell_spread_weekly_frame.csv); STOP unless the frame reproduces cellHealthTrend (n, slope, conditional interval); additive payload block cellSpreadWeekly + stamp; runs after the arrays and cohort refresh; step date frozen at 2026-10-01; an L or S result outside its previous interval is a Director flag; spec analyses/M798_spec.md Rev 2",
+   "cmd": [
+    "python3",
+    "tools/cell_spread_weekly.py",
+    "--rebuild"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json",
+    "cell_spread_weekly_frame.csv"
+   ]
+  },
+  {
    "id": "comparison_cube",
    "title": "typed class x cohort comparison cube (M297) on the live corpus",
    "cmd": [

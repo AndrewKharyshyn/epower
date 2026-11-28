@@ -12050,6 +12050,91 @@ function HeatSoakDeltaView(){
     </div>
   );
 }
+// M798 (analyses/M798_spec.md Rev 2, audit Wave C item 14): weekly medians of the adjusted loaded p95 cell-spread series with a straight fit and a level-shift fit (S.cellSpreadWeekly), and the "Early fit" / "Later check" cards bound to S.cellSpreadStep (no new number in the cards).
+/*M798-MODEL-BEGIN*/
+function cellSpreadWeeklyModel(B){
+  const fin=v=>typeof v==="number"&&isFinite(v);
+  if(!B||!B.frame||!Array.isArray(B.weeks)||!B.fits||!B.fits.lines) return {draw:false,pts:[],lines:null,x0:0,x1:1,yLo:0,yHi:1,step:null,maxN:1};
+  const day=s=>Date.parse(s+"T00:00:00Z")/86400000;
+  const x0=day(B.frame.firstDate), x1=day(B.frame.lastDate);
+  const pts=B.weeks.map(w=>({x:day(w.weekStart)+3.5,y:w.median,n:w.n,days:w.days,thin:!!w.thin,supportOnly:!!w.supportOnly,start:w.weekStart}));
+  const L=B.fits.lines.L, S=B.fits.lines.S;
+  const seg=a=>a.map(p=>({x:day(p.date),y:p.y}));
+  const lines={L:seg(L),Spre:seg(S.pre),Spost:seg(S.post)};
+  const ys=[]; pts.forEach(p=>{if(fin(p.y)) ys.push(p.y);}); [...lines.L,...lines.Spre,...lines.Spost].forEach(p=>fin(p.y)&&ys.push(p.y));
+  const lo=Math.min(...ys), hi=Math.max(...ys), pad=Math.max(0.5,(hi-lo)*0.08);
+  const maxN=Math.max(1,...pts.map(p=>p.n));
+  return {draw:!!(B.chartFloor&&B.chartFloor.drawChart),pts,lines,x0,x1:Math.max(x1,x0+1),yLo:lo-pad,yHi:hi+pad,step:day(B.stepDate),maxN};
+}
+/*M798-MODEL-END*/
+function CellSpreadWeeklyView(){
+  const B=S.cellSpreadWeekly, C=S.cellSpreadStep;
+  if(!B||!B.fits) return null;
+  const M=cellSpreadWeeklyModel(B);
+  const f=(x,n=2)=>x==null?"n/a":Number(x).toFixed(n);
+  const iv=(c,n=2)=>Array.isArray(c)?`[${f(c[0],n)}, ${f(c[1],n)}]`:"n/a";
+  const zero=c=>Array.isArray(c)&&c[0]<=0&&c[1]>=0?"the interval includes zero":"the interval excludes zero";
+  const W=520, PL=38, PR=10, PT=10, ph=150, sh=34, PB=24, H=PT+ph+sh+PB, pw=W-PL-PR;
+  const X=x=>PL+(x-M.x0)/(M.x1-M.x0)*pw, Y=y=>PT+(M.yHi-y)/(M.yHi-M.yLo)*ph;
+  const fi=B.fits, pre=B.preStepFirstStage, ctl=B.control, fr=B.frame;
+  const te=C&&C.confirmatory&&C.confirmatory.terminalEvaluation, tv=te&&te.values, m0=C&&C.models&&C.models.M0_linear_released, m3=C&&C.models&&C.models.M3_step, dp=C&&C.dependence||{};
+  const ticks=[0.25,0.5,0.75].map(q=>M.yLo+(M.yHi-M.yLo)*q);
+  const inc=c=>Array.isArray(c)&&c[0]<=0&&c[1]>=0;
+  const dis=[["the straight slope",inc(fi.L.ci95TwoStageDay)!==inc(fi.L.ci95TwoStageWeekBlock)],["the shift-fit slope",inc(fi.S.ci95TwoStageDay)!==inc(fi.S.ci95TwoStageWeekBlock)],["the step",inc(fi.S.stepCi95TwoStageDay)!==inc(fi.S.stepCi95TwoStageWeekBlock)]].filter(x=>x[1]).map(x=>x[0]);
+  const fe=C&&Array.isArray(C.limits)?C.limits.find(x=>/month fixed effects/.test(x)):null;
+  return (
+    <Section title="Adjusted cell-voltage spread by week: a straight fit and a level shift (exploratory)" accent="#64748b">
+      <div data-csweek-rows="1" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:10,marginBottom:8}}>
+        <div data-csweek-row="L" style={{padding:8,border:"1px solid #e2e8f0",borderRadius:8}}>
+          <div style={{fontSize:10,color:"#64748b"}}>Straight fit to the adjusted series</div>
+          <div style={{fontSize:20,fontWeight:700,color:"#0f172a"}}>{f(fi.L.slopeMvPerMonth)} mV/month</div>
+          <div style={{fontSize:10,color:"#475569"}}>95 % interval {iv(fi.L.ci95TwoStageDay)} ({fr.n} drives, {fr.days} days); {zero(fi.L.ci95TwoStageDay)}. Week-block interval {iv(fi.L.ci95TwoStageWeekBlock)}. With the adjustment fitted on the {pre.nPreStep} pre-step drives only: {f(pre.L.slopeMvPerMonth)} mV/month {iv(pre.L.ci95TwoStageDay)}; the straight slope depends on the adjustment period.</div>
+        </div>
+        <div data-csweek-row="S" style={{padding:8,border:"1px solid #e2e8f0",borderRadius:8}}>
+          <div style={{fontSize:10,color:"#64748b"}}>Fit with a level shift at {B.stepDate} (date chosen after viewing the data)</div>
+          <div style={{fontSize:20,fontWeight:700,color:"#0f172a"}}>{f(fi.S.slopeMvPerMonth)} mV/month, step {f(fi.S.stepMv)} mV</div>
+          <div style={{fontSize:10,color:"#475569"}}>Slope interval {iv(fi.S.ci95TwoStageDay)} ({zero(fi.S.ci95TwoStageDay)}); step interval {iv(fi.S.stepCi95TwoStageDay)}. Week-block: slope {iv(fi.S.ci95TwoStageWeekBlock)}, step {iv(fi.S.stepCi95TwoStageWeekBlock)}.</div>
+          <div data-csweek-pre="1" style={{fontSize:10,color:"#475569",marginTop:3}}>With the adjustment fitted on the {pre.nPreStep} pre-step drives only, the slope is {f(pre.S.slopeMvPerMonth)} mV/month {iv(pre.S.ci95TwoStageDay)}: {zero(pre.S.ci95TwoStageDay)}, and the step is {f(pre.S.stepMv)} mV {iv(pre.S.stepCi95TwoStageDay)}. The two adjustment choices disagree on whether the slope interval includes zero, and neither is preferred: the whole-period adjustment shares its period with the trend, and the pre-step one is extrapolated to {pre.nOutsidePreStepTRange} drives outside {f(pre.preStepTRangeC[0],1)} to {f(pre.preStepTRangeC[1],1)} °C.</div>
+          {fe&&<div data-csweek-fe="1" style={{fontSize:10,color:"#475569",marginTop:3}}>Published limit of the step analysis: {fe}.</div>}
+        </div>
+      </div>
+      {M.draw?(
+        <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Weekly median of the adjusted loaded p95 cell-voltage spread in millivolts with a straight fit and a level-shift fit" data-csweek-chart="1">
+          <line x1={PL} x2={W-PR} y1={PT+ph} y2={PT+ph} stroke="#9ca3af"/>
+          {ticks.map((v,i)=>(<g key={i}><line x1={PL} x2={W-PR} y1={Y(v)} y2={Y(v)} stroke="#f1f5f9"/><text x={PL-3} y={Y(v)+3} textAnchor="end" fontSize={8} fill="#94a3b8">{v.toFixed(1)}</text></g>))}
+          <line x1={X(M.step)} x2={X(M.step)} y1={PT} y2={PT+ph} stroke="#94a3b8" strokeDasharray="3 3" data-csweek-stepline="1"/>
+          <text x={X(M.step)+3} y={PT+9} fontSize={7.5} fill="#64748b">step date {B.stepDate}, chosen after viewing the data</text>
+          <polyline fill="none" stroke="#0ea5e9" strokeWidth={1.6} points={M.lines.L.map(p=>`${X(p.x)},${Y(p.y)}`).join(" ")} data-csweek-line="L"/>
+          <polyline fill="none" stroke="#c2410c" strokeWidth={1.6} points={M.lines.Spre.map(p=>`${X(p.x)},${Y(p.y)}`).join(" ")} data-csweek-line="Spre"/>
+          <polyline fill="none" stroke="#c2410c" strokeWidth={1.6} points={M.lines.Spost.map(p=>`${X(p.x)},${Y(p.y)}`).join(" ")} data-csweek-line="Spost"/>
+          {M.pts.map((p,i)=>(<g key={i} data-csweek-week={i} data-csweek-n={p.n}>
+            {typeof p.y==="number"&&<circle cx={X(p.x)} cy={Y(p.y)} r={3.2} fill={p.thin?"#fff":"#334155"} stroke="#334155" strokeWidth={1.3}><title>{`week of ${p.start}: median ${p.y} mV, ${p.n} drives on ${p.days} days${p.thin?" (thin)":""}`}</title></circle>}
+            <rect x={X(p.x)-3} y={PT+ph+4+(sh-6)*(1-p.n/M.maxN)} width={6} height={Math.max(1,(sh-6)*p.n/M.maxN)} fill={p.thin?"#cbd5e1":"#94a3b8"}><title>{`${p.n} drives, ${p.days} days`}</title></rect>
+          </g>))}
+          <text x={PL-30} y={PT+ph/2} fontSize={8} fill="#64748b" textAnchor="middle" transform={`rotate(-90 ${PL-30} ${PT+ph/2})`}>adjusted spread, weekly median (mV)</text>
+          <text x={PL} y={H-4} fontSize={8} fill="#64748b">{fr.firstDate}</text><text x={W-PR} y={H-4} fontSize={8} fill="#64748b" textAnchor="end">{fr.lastDate}</text>
+          <text x={W/2} y={H-4} fontSize={8} fill="#64748b" textAnchor="middle">bars: drives per week (open grey: thin week)</text>
+        </svg>
+      ):<div data-csweek-nochart="1" style={{fontSize:10,color:"#64748b"}}>The weekly chart needs at least {B.chartFloor.required} weeks with at least {B.thresholds.thinDrives} drives on {B.thresholds.thinDays} days; this corpus has {B.chartFloor.nonThinWeeks}. Only the two estimate rows are shown.</div>}
+      <div data-csweek-agree="1" style={{fontSize:10,color:"#475569",marginTop:4}}>{dis.length===0?"Day-clustered and week-block intervals agree on whether zero is included for the straight slope, the shift-fit slope and the step.":`Day-clustered and week-block intervals differ on whether zero is included for ${dis.join(" and ")}.`}</div>
+      <div data-csweek-note="1" style={{fontSize:9.5,color:"#64748b",lineHeight:1.55,marginTop:4}}>Dots: weekly median of the adjusted loaded p95 cell-voltage spread (logged cell voltages, adjusted to {B.reference.tRefC} °C and the median peak discharge current; a week with fewer than {B.thresholds.supportOnlyBelowDrives} drives shows its support only). Blue line: straight fit; orange lines: fit with a level shift. Both are fitted to the per-drive series, not to the weekly medians. Intervals: two-stage day-clustered bootstrap ({B.fits.bootstrap.draws} draws; each draw refits the adjustment). {B.authoritative.note}. The authoritative cell-spread trend is the single-stage cluster-robust fit to the raw series with pack temperature and peak current as controls ({B.authoritative.object}). The adjustment coefficients were fitted once on the whole period that is then trended. The step date was chosen after viewing the data; the step is conditional on it. No test between the two fits is shown; an interval that includes zero says only that it includes zero.</div>
+      {te&&tv&&m0&&m3&&(
+        <div data-csweek-cards="1" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:10,marginTop:8}}>
+          <div data-csweek-card="early" style={{padding:8,border:"1px solid #e2e8f0",borderRadius:8,fontSize:10,color:"#475569",lineHeight:1.55}}>
+            <div style={{fontWeight:700,color:"#0f172a"}}>Early fit</div>
+            <div>Covariate models on the raw series (months, pack temperature, peak current; not the fits above): without a shift {f(m0.est)} mV/month {iv(m0.ci95)}; with a shift at {C.stepDate} {f(m3.est)} mV/month {iv(m3.ci95)} (day-clustered), step {f(m3.step_term&&m3.step_term.est)} mV {iv(m3.step_term&&m3.step_term.ci95)}. With week clusters the slope interval {iv(dp.weekCluster_step&&dp.weekCluster_step.ci95)} and with week blocks {iv(dp.weekBlockBootstrap_step&&dp.weekBlockBootstrap_step.ci95)}.</div>
+            <div>{C.statement}</div>
+          </div>
+          <div data-csweek-card="later" style={{padding:8,border:"1px solid #e2e8f0",borderRadius:8,fontSize:10,color:"#475569",lineHeight:1.55}}>
+            <div style={{fontWeight:700,color:"#0f172a"}}>Later check</div>
+            <div>Terminal look through {te.dataThrough} (evaluation number {te.evaluationNumber}; the step date and the rule were fixed before it): mean residual of the later drives against the pre-step model {f(tv.meanResidualMv)} mV {iv(tv.meanResidualCi95)} ({te.n} drives, {te.days} days); script label {te.outcome}, a model-derived residual outcome, with the pre-registered prediction (raised level, flat slope) {tv.predictionMet?"met":"not met"}; the step date itself was chosen after viewing the data. In-range sensitivity ({tv.inRangeSensitivity.n} drives, {tv.inRangeSensitivity.days} days): {f(tv.inRangeSensitivity.meanResidualMv)} mV {iv(tv.inRangeSensitivity.meanResidualCi95)}; {tv.nBelowPreStepTmin} drives lie below the pre-step temperature range.</div>
+            <div>The post-step slope {f(tv.postStepSlope.est)} mV/month {iv(tv.postStepSlope.ci95)} ({tv.postStepSlope.n} drives, {tv.postStepSlope.G} days) fits all drives dated from the step date to the terminal look, so it includes observations that precede the validation cutoff {C.confirmatory.cutoff}; it is not the strictly later residual comparison above. Later looks are descriptive.</div>
+          </div>
+        </div>
+      )}
+    </Section>
+  );
+}
 function BoxRows({ rows, xLabel, ariaLabel, fmt, color="#0891b2", lblW=150 }) {
   const ok=rows.filter(r=>[r.q25,r.q50,r.q75].every(v=>typeof v==="number"));
   if(!ok.length) return null;
@@ -15015,6 +15100,7 @@ export default function App() {
           <SerialDependencePanel/>
           <FewClusterNote/>
           <WindowCaveatPanel/>
+          <CellSpreadWeeklyView/>
           <CellSpreadStepView/>
           <EarlyLateContrastView/>
           <ExposureVectorView/>
