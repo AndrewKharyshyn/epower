@@ -71523,20 +71523,20 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "b25a29c7bcf2c4b9b9231421e1315502",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-11-28T15:50:51.169114+00:00",
+   "generatedAt": "2026-11-28T21:01:54.407369+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M797: computed by tools/heatsoak_delta.py from the raw bytes through the M751 pairing functions; additive, no published value recomputed; not M299-reproducible.",
-   "includedInReleaseAt": "2026-11-28T15:50:51.169114+00:00",
+   "includedInReleaseAt": "2026-11-28T21:01:54.407369+00:00",
    "inputBasis": {
     "nDrives": 717,
     "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-11-28T15:50:51.169114+00:00"
+   "computedAt": "2026-11-28T21:01:54.407369+00:00"
   },
   "cellSpreadWeekly": {
    "corpusHash": "d514d6009d6d9a0a168ad4fb09b9bb98",
@@ -492434,7 +492434,7 @@
    ],
    "reading": "the primary convention takes the first logged grid second, a mean of the pack sensors reporting at that second (may be fewer than four); this sensitivity requires all four. Neither version is presented as the better value; the gap between them is the size of the start-sample convention effect"
   },
-  "primaryConvention": "start = first logged grid second, mean of the pack sensors reporting at that second (may be fewer than four); end = last such second; the 1 s bins are aligned to whole clock seconds (bin edges at xx:xx:xx.000, not at the first sample's sub-second offset), so which samples share the first bin depends on that alignment; same function as S.heatSoakCarryover",
+  "primaryConvention": "start = first logged grid second, mean of the pack sensors reporting at that second (may be fewer than four); end = last such second; the 1 s bins are aligned to whole clock seconds (bin edges at xx:xx:xx.000, not at the first sample's sub-second offset), so which samples share the first bin depends on that alignment; same function as the heat-soak carryover block above",
   "interval": {
    "method": "day-clustered percentile bootstrap of the median, cluster = calendar day of the next drive's start, 4000 draws, seed 42",
    "printedWhen": "n >= 20 pairs and >= 10 days of the quantity shown (M751 support rule); otherwise 'exploratory, no interval'",
