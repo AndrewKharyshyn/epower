@@ -434,6 +434,7 @@ jobs:
           node test_stopgo_histogram_view.js
           node test_heatsoak_delta_view.js
           node test_cell_spread_weekly_view.js
+          node test_summary_lead_view.js
           node test_common_support_view.js
           node test_cell_observability_view.js
           node test_signal_validity_view.js
