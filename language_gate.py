@@ -685,6 +685,8 @@ RULES = [
          rx=r"\b(?:urban|mixed|highway|mixed highway) drives? (?:cause[sd]?|produce[sd]?|lead to|result in) (?:more|fewer|many|few) (?:stop and go )?cycles\b|\bstop and go cycles (?:are|is) an? (?:property|characteristic|feature) of (?:the|this) (?:car|vehicle)\b|\bmeasured stop and go cycles\b|\b(?:a|the) typical drive has \w+ stop and go cycles\b"),
     Rule("M797-heatsoak-delta-wording", "regex", "M797 (spec analyses/M797_spec.md Rev 2, Director review): the heat-soak delta chart names its pair sets by the cloud-odometer class (set B = stationary-consistent by the cloud odometer, set C = no definite unlogged movement); a set is never called 'parking consistent' or 'parked', the car is never said to have 'stood still', and no 'typical' retained heat is asserted",
          rx=r"\bparking consistent (?:pairs?|gaps?|set)\b|\bthe car stood still (?:between|during|in) (?:the|these|those) (?:pairs?|gaps?)\b|\b(?:typical|usual) (?:retained|remaining) (?:battery |pack )?heat\b|\bparked pairs\b"),
+    Rule("M798-cellspread-weekly-wording", "regex", "M798 (spec analyses/M798_spec.md Rev 2, Director review): the weekly adjusted cell-spread chart shows model-derived fits to an adjusted series; the level shift is never said to explain or confirm the rise, the later look is never 'confirmed', and no battery degradation or health conclusion is drawn from it",
+         rx=r"\b(?:the )?(?:level )?(?:shift|step) (?:confirms|proves|explains) (?:the |a )?(?:rise|increase|trend)\b|\bcell spread (?:rise|increase|trend) (?:is|was) (?:confirmed|proven)\b|\blater check (?:confirms|proves|confirmed)\b|\bbattery degradation (?:is |was )?(?:proven|confirmed)\b"),
 ]
 
 _SCAN_CACHE = {}
