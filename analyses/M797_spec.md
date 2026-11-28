@@ -1,6 +1,6 @@
 # M797 spec: next-start minus previous-end pack temperature by gap length, three pair sets (audit Wave C item 10)
 
-Rev 1. Committed BEFORE any tool is written or run. Author: main session (Sonnet). Number taken after the CHANGELOG head (M796). Spec only: no code until the Director has reviewed it.
+Rev 2 (section 8 overrides sections 1 to 7 where they differ; Director review of Rev 1: revise). Committed BEFORE any tool is written or run. Author: main session (Sonnet). Number taken after the CHANGELOG head (M796). Spec only: no code until the Director has reviewed it.
 
 ## 0. Verified state (read from the repository)
 - `S.heatSoakCarryover` (`compute_summary_arrays._heat_soak_carryover`): every consecutive chronological pair of logged drives with pack temperature at both ends; 706 pairs; per gap bin (6 bins) only `medShedC`, `medTEnd`, `medTStart`, `nAmb`, `medRetainedFrac`. The per-pair `shedC` (= T_end(prev) - T_start(next)) exists transiently in the pair frame `pf`; its quartiles are not published.
@@ -36,3 +36,15 @@ New cloud classification, any change of `heatSoakCarryover`, `CAP_KWH`, a batter
 1. Is the quartile spread of a signed delta acceptable without a day-clustered interval, given pairs share days (125 arrival-day clusters)? If not, a day-clustered bootstrap of the median delta is added (seed 42, 4000 draws).
 2. Should set C and B both appear, or only the audit's two (A and B)? Recommendation: both, since B also selects on cloud coverage.
 3. Is the 10-pair print floor right?
+
+## 8. Director review (Rev 1: revise) and applied changes (Rev 2)
+1. Set C = A minus D (M751 definition; U and X stay in C; totals A 706, C 613, B 504). Section 2 "X in A only" is withdrawn.
+2. G2 is defined as: B n per bin = `pairsStationaryConsistent`; C n per bin = `pairsInBin` minus D-in-bin from `analyses/M751_heatsoak_pair_classes.csv`; totals 504, 613, 706.
+3. Every median delta carries a day-clustered percentile bootstrap interval (cluster = calendar day of the next drive's start, as `soakTauCiMethod`; seed 42, 4000 draws), with n pairs and n days per cell. The middle 50% is labelled spread, not an interval.
+4. No A-versus-B or A-versus-C contrast of the delta (nested sets, not pre-registered). The dumbbell prints M751 `shiftPp`, `ci95Pp` and `verdict` beside the two medians; B and C do not bracket the truth (M751 9.1).
+5. Two n's are printed and labelled: pairs (delta) and nAmb (retained fraction, e.g. 73 and 66 at 6-12 h). Each floor applies to the n of the quantity shown ("few pairs" mark included).
+6. Label for set B: "Stationary-consistent by cloud odometer (set B)", coverage beside the switch; set C: "No definite unlogged movement (set C)". Language-gate rules against bare "parked", "parking consistent" and "car stood still". B also excludes U (no cloud coverage), so B versus C mixes movement with coverage; stated on the page.
+7. State the 1 C pack-temperature resolution (integer quartiles, ties); median(delta) is not medTStart minus medTEnd.
+8. Basis: the chart is frozen to the M751 registered pairs (706 pairs, 717 drives) with a basis label; pairs added by later ingestions are not classified and are not drawn until the M751 block is refreshed. G1 compares against the registered pairs, not the live `heatSoakCarryover`, and `--check` fails loudly on a mismatch of the registered counts.
+9. The per-pair sidecar is committed, keyed by sha256 only; no file name or exact date in the payload.
+Q3: the interval prints only where the M751 `supported` rule holds (cells with `supported` false, e.g. 24 h+ set C with 14 pairs, show "exploratory, no interval").
