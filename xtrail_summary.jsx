@@ -12007,7 +12007,7 @@ function HeatSoakDeltaView(){
   const W=420, PL=34, PR=8, PT=10, PB=34, ph=150, nb=M.rows.length||1, bw=(W-PL-PR)/nb, H=PT+ph+PB;
   const span=Math.max(1,M.hi-M.lo), y=v=>PT+(M.hi-v)/span*ph;
   const pct=x=>`${(100*x).toFixed(0)} %`;
-  const DW=420, DPL=70, DPR=10, dRow=22, DH=DB.rows.length*dRow+26, dx=v=>DPL+Math.max(0,Math.min(1,v))*(DW-DPL-DPR);
+  const DW=420, DPL=86, DPR=14, dRow=22, DH=DB.rows.length*dRow+26, dx=v=>DPL+Math.max(0,Math.min(1,v))*(DW-DPL-DPR);
   const r612=DB.rows.find(r=>/^6/.test(r.label));
   return (
     <div data-heatsoak-delta="1" style={{marginTop:12,padding:10,background:"#fff7ed",border:"1px solid #fed7aa",borderRadius:8,fontSize:10,color:"#64748b",lineHeight:1.6}}>
@@ -12039,13 +12039,13 @@ function HeatSoakDeltaView(){
         <svg width="100%" viewBox={`0 0 ${DW} ${DH}`} role="img" aria-label="Median retained share of above-ambient pack heat, all pairs against pairs consistent with a stationary car by the cloud odometer">
           {[0,0.5,1].map(v=>(<g key={v}><line x1={dx(v)} x2={dx(v)} y1={4} y2={DH-16} stroke="#f1f5f9"/><text x={dx(v)} y={DH-5} textAnchor="middle" fontSize={8} fill="#94a3b8">{pct(v)}</text></g>))}
           {DB.rows.map((r,i)=>(<g key={i} data-delta-db-row={i}>
-            <text x={DPL-4} y={14+i*dRow+3} textAnchor="end" fontSize={8.5} fill="#334155">{r.label}</text>
+            <text x={DPL-12} y={14+i*dRow+3} textAnchor="end" fontSize={8.5} fill="#334155">{r.label}</text>
             <line x1={dx(r.a)} x2={dx(r.b)} y1={14+i*dRow} y2={14+i*dRow} stroke="#fdba74" strokeWidth={3}/>
             <circle cx={dx(r.a)} cy={14+i*dRow} r={4} fill="#ea580c"><title>{`All pairs ${pct(r.a)} (n=${r.nA})`}</title></circle>
             <circle cx={dx(r.b)} cy={14+i*dRow} r={4} fill="#fff" stroke="#0f766e" strokeWidth={1.8}><title>{`Set B ${pct(r.b)} (n=${r.nB})`}</title></circle>
           </g>))}
         </svg>
-        <div data-delta-db-note="1">Filled dot = all pairs, open dot = set B; only bins whose set B cell meets the M751 support rule are drawn. Counts are pairs with a recorded ambient (the retained share needs it), not all pairs.{r612?` At ${r612.label}: ${pct(r612.a)} on all pairs (n=${r612.nA}) and ${pct(r612.b)} on set B (n=${r612.nB}, ${r612.daysB} days); shift ${r612.shift} pp, interval [${r612.ci[0]}, ${r612.ci[1]}], ${r612.verdict} (S.heatSoakGapSensitivity, M751). The set B shift is a lower bound on the contamination shift, not a correction.`:""}</div>
+        <div data-delta-db-note="1">Filled dot = all pairs, open dot = set B; only bins whose set B cell meets the M751 support rule are drawn. Counts are pairs with a recorded ambient (the retained share needs it), not all pairs.{r612?` At ${r612.label}: ${pct(r612.a)} on all pairs (n=${r612.nA}) and ${pct(r612.b)} on set B (n=${r612.nB}, ${r612.daysB} days); shift ${r612.shift} pp, interval [${r612.ci[0]}, ${r612.ci[1]}], ${r612.verdict} (sensitivity block below). The set B shift is a lower bound on the contamination shift, not a correction.`:""}</div>
       </div>}
     </div>
   );
@@ -12103,7 +12103,7 @@ function CellSpreadWeeklyView(){
           <line x1={PL} x2={W-PR} y1={PT+ph} y2={PT+ph} stroke="#9ca3af"/>
           {ticks.map((v,i)=>(<g key={i}><line x1={PL} x2={W-PR} y1={Y(v)} y2={Y(v)} stroke="#f1f5f9"/><text x={PL-3} y={Y(v)+3} textAnchor="end" fontSize={8} fill="#94a3b8">{v.toFixed(1)}</text></g>))}
           <line x1={X(M.step)} x2={X(M.step)} y1={PT} y2={PT+ph} stroke="#94a3b8" strokeDasharray="3 3" data-csweek-stepline="1"/>
-          <text x={X(M.step)+3} y={PT+9} fontSize={7.5} fill="#64748b">step date {B.stepDate}, chosen after viewing the data</text>
+          <text x={X(M.step)-3} y={PT+9} fontSize={7.5} fill="#64748b" textAnchor="end">step date {B.stepDate}, chosen after viewing the data</text>
           <polyline fill="none" stroke="#0ea5e9" strokeWidth={1.6} points={M.lines.L.map(p=>`${X(p.x)},${Y(p.y)}`).join(" ")} data-csweek-line="L"/>
           <polyline fill="none" stroke="#c2410c" strokeWidth={1.6} points={M.lines.Spre.map(p=>`${X(p.x)},${Y(p.y)}`).join(" ")} data-csweek-line="Spre"/>
           <polyline fill="none" stroke="#c2410c" strokeWidth={1.6} points={M.lines.Spost.map(p=>`${X(p.x)},${Y(p.y)}`).join(" ")} data-csweek-line="Spost"/>
