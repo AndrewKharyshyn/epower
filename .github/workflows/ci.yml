@@ -437,6 +437,7 @@ jobs:
           node test_summary_lead_view.js
           node test_conclusions_structure_view.js
           node test_m805_no_cross_vehicle.js
+          node test_m806_reader_guide.js
           node test_common_support_view.js
           node test_cell_observability_view.js
           node test_signal_validity_view.js

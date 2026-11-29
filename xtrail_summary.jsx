@@ -271,14 +271,78 @@ function socSpeedCell(rows, socBin, speedBand) {
 }
 // seasonAware: the section hosts at least one cohort-aware chart (reads S.seasonalCharts). When a
 // season cohort (or Compare) is selected, every OTHER section is corpus-wide and says so.
-function Section({ title, children, accent="#60a5fa", seasonAware=false, lead=null, collapsed=false, collapsedLabel="Show the method and evidence" }) {
+function Section({ title, children, accent="#60a5fa", seasonAware=false, lead=null, collapsed=false, collapsedLabel="Show the method and evidence", sid=null }) {
   const _sc=React.useContext(CohortCtx);
   return (
-    <div className="xt-tile" style={{ marginBottom:24, background:"#ffffff", borderRadius:10, padding:"22px 28px", border:"1px solid #e2e8f0", boxShadow:"0 1px 4px rgba(0,0,0,0.05)" }}>
+    <div className="xt-tile" id={sid?"sec-"+sid:undefined} style={{ marginBottom:24, background:"#ffffff", borderRadius:10, padding:"22px 28px", border:"1px solid #e2e8f0", boxShadow:"0 1px 4px rgba(0,0,0,0.05)" }}>
       {(_sc!=="all" && !seasonAware) && <div data-allref-badge="1" style={{float:"right",marginLeft:8,fontSize:8.5,color:"#64748b",background:"#f1f5f9",border:"1px solid #e2e8f0",borderRadius:10,padding:"1px 7px",whiteSpace:"nowrap"}}>All-data reference · thermal-cohort filter does not apply</div>}
       <h2 style={{ fontSize:16, fontWeight:700, color:accent, margin:"0 0 14px 0", lineHeight:1.3 }}>{title}</h2>
       {lead && <p style={{ fontSize:13, color:"#0f172a", lineHeight:1.55, margin:"0 0 10px 0" }} data-section-lead="1">{lead}</p>}
       {collapsed ? <details className="xt-notes" style={{ border:"1px solid #e2e8f0", borderRadius:8, background:"#f8fafc", padding:"8px 14px" }}><summary style={{ fontSize:12, fontWeight:600, color:"#334155" }}>{collapsedLabel}</summary><div style={{ marginTop:8 }}>{children}</div></details> : children}
+    </div>
+  );
+}
+// M806 (analyses/M806_spec.md Rev 2): reader guide for the Battery & driving tabs. Static words, no figures; entries are the rendered section titles (verbatim, read from the DOM) grouped by reader question through the section sid; an entry whose section is not rendered in the current mode is hidden, never an error.
+/*M806-GUIDE-BEGIN*/
+const READER_GUIDES = {
+  charts: {
+    intro: "This tab shows how the traction battery and the engine are used while driving: how much energy passes through the battery per 100 km, how the engine cycles, how much energy braking returns and where the state of charge sits at different speeds. Each section keeps its own caveats.",
+    key: ["Charging = energy flowing into the high-voltage battery (from the generator or from regenerative braking).", "Discharging = energy flowing out of it to the motor and auxiliaries.", "SoC (state of charge) = the battery management system's own estimate, in percent, reported over OBD and logged; it is not the driver-display percentage and not a capacity figure."],
+    groups: [
+      ["How the battery is used", ["cycle-rate","regen","bms-vcm","soc-by-speed","architecture"]],
+      ["Battery limits and exposure scenarios", ["crate-risk","turnover-scenarios","soc-patterns"]],
+      ["How the engine runs", ["engine-cycling"]],
+      ["Thermal (moves to Temperature in a later step)", ["warmup-curve"]],
+    ],
+  },
+  distribution: {
+    intro: "This tab describes how the car was driven (drive types, speeds, stops, grades) and how the battery and engine behaved in those states. Signal-validity and cell-channel sections are listed under Data & methods.",
+    groups: [
+      ["Driving mix", ["drive-type","speed-range","driving-state-taxonomy","departure-arrival","engine-off-travel","regime-transition","mountain-road","grade-class-shares"]],
+      ["Battery energy flow", ["torque-speed","steady-torque","buffer-saturation","crawl-stopgo","accel-decel","net-pack-recovery","high-soc-regen","energy-shifting"]],
+      ["Engine behaviour", ["rpm-speed-sync","engine-start-contexts","operating-point-state-machine","start-timing","vgt-air-path"]],
+      ["Thermal and environment (move to Temperature in a later step)", ["coolant-oil-warmup","barometric","aux-climate-load"]],
+      ["Data & methods", ["cell-spread-transient","cell-channel-snapshots","cell-observability","cell-spread-relaxation-sensitivity","declared-validity","check-independence","separate-fields"]],
+    ],
+  },
+  "highway vs city": {
+    intro: "This tab compares drive classes and thermal cohorts and shows engine and battery behaviour at high speed. Each section keeps its own caveats.",
+    groups: [
+      ["Compare drive classes", ["cmp-typed","cmp-urban-warm-shoulder","cmp-all-data"]],
+      ["High-speed driving", ["high-speed-blending","bms-headroom","turbo-pattern","rpm-distribution"]],
+    ],
+  },
+};
+/*M806-GUIDE-END*/
+function ReaderGuide({ tab }) {
+  const g = READER_GUIDES[tab];
+  const cohort = React.useContext(CohortCtx);
+  const [present, setPresent] = React.useState({});
+  React.useEffect(() => {
+    const m = {};
+    (g ? g.groups : []).forEach(([, sids]) => sids.forEach(sid => { const el = document.getElementById("sec-" + sid); if (el) { const h = el.querySelector("h2"); m[sid] = h ? h.textContent : sid; } }));
+    setPresent(m);
+  }, [tab, cohort]);
+  if (!g) return null;
+  const go = sid => { const el = document.getElementById("sec-" + sid); if (!el) return; let d = el.closest("details"); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); } if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  return (
+    <div className="xt-tile" data-reader-guide={tab} style={{ marginBottom:24, background:"#f8fafc", borderRadius:10, padding:"16px 24px", border:"1px solid #e2e8f0" }}>
+      <h2 style={{ fontSize:15, fontWeight:700, color:"#1e293b", margin:"0 0 8px 0" }}>What this tab answers</h2>
+      <p style={{ fontSize:13, color:"#0f172a", lineHeight:1.55, margin:"0 0 8px 0" }}>{g.intro}</p>
+      {g.key && <ul data-reader-guide-key="1" style={{ fontSize:12, color:"#334155", margin:"0 0 10px 18px", padding:0, lineHeight:1.5 }}>{g.key.map((k, i) => <li key={i}>{k}</li>)}</ul>}
+      <div style={{ fontSize:12, fontWeight:600, color:"#334155", marginBottom:4 }}>Jump to</div>
+      {g.groups.map(([name, sids]) => {
+        const vis = sids.filter(sid => present[sid]);
+        if (!vis.length) return null;
+        return (
+          <div key={name} data-guide-group={name} style={{ marginBottom:6 }}>
+            <div style={{ fontSize:11, color:"#64748b", marginBottom:2 }}>{name}</div>
+            <div style={{ display:"flex", flexWrap:"wrap", gap:4 }}>
+              {vis.map(sid => <button key={sid} data-guide-link={sid} onClick={() => go(sid)} style={{ fontSize:11, padding:"2px 8px", borderRadius:5, border:"1px solid #cbd5e1", background:"#fff", color:"#1e293b", cursor:"pointer", textAlign:"left" }}>{present[sid]}</button>)}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -5836,7 +5900,7 @@ function CellObservabilityView(){
   const short=c=>c.includes("Max")?"Max cell voltage":c.includes("Min")?"Min cell voltage":"G01 channel";
   const mm=D.maxMinConsistency, pol=mm&&mm.polling, per=B.perCellExample||[];
   return (
-    <Section title="Observability of the Logged Cell-Voltage Channels (descriptive)" accent="#b45309" collapsed={true} collapsedLabel="Show the channel observability tables">
+    <Section sid="cell-observability" title="Observability of the Logged Cell-Voltage Channels (descriptive)" accent="#b45309" collapsed={true} collapsedLabel="Show the channel observability tables">
       <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-cellobs-note="1">BMS-reported, logged channels, polled in a cycle: they are not simultaneous, and co-timed means exactly equal timestamps. For each channel, coverage is the share of pack-voltage samples with a channel sample within 1.5 s, and age is the time since the last channel sample. No spread, balance, health or capacity statement is made here; the per-cell channels of three early drives are a selected-channel example only. Strata are not comparable and no pooled value is given.</div>
       <div style={{display:"flex",gap:6,marginBottom:6,flexWrap:"wrap"}}>
         {keys.map(k=>(<button key={k} data-cellobs-stratum={k} onClick={()=>setSt(k)} style={{fontSize:10,padding:"3px 8px",borderRadius:4,cursor:"pointer",border:"1px solid #cbd5e1",background:cur===k?"#0f172a":"#fff",color:cur===k?"#fff":"#334155"}}>{lab(k)}</button>))}
@@ -5861,7 +5925,7 @@ function SignalValidityView(){
   const statusLab={unavailable_when_rule_holds:"unavailable when the rule holds",handled_upstream:"handled upstream",sparse_location_specific:"sparse, location-specific"};
   const holds=e=>e.rule.kind==="all_non_missing_equal"?`${e.filesRuleHolds} of ${e.filesWithSamples} files, ${e.daysRuleHolds} days`:e.rule.kind==="value_equals"?`${e.filesWithSentinel} files, ${e.daysWithSentinel} days (${e.sentinelSamples} samples)`:`${e.filesWithSamples} files, ${e.daysWithSamples} days`;
   return (
-    <Section title="Declared Validity Rules of Logged Channels (descriptive)" accent="#64748b" collapsed={true} collapsedLabel="Show the channel rules">
+    <Section sid="declared-validity" title="Declared Validity Rules of Logged Channels (descriptive)" accent="#64748b" collapsed={true} collapsedLabel="Show the channel rules">
       <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-validity-note="1">Each channel below has a declared validity rule with its physical justification; a rule holds in the corpus files counted. Raw zeros and raw sentinel values stay in the raw files; nothing is suppressed or repaired, and no physical statement is made from an unavailable channel.</div>
       <table style={{width:"100%",fontSize:9,borderCollapse:"collapse"}} data-validity-table="1">
         <thead><tr style={{color:"#64748b",textAlign:"right"}}><th style={{textAlign:"left"}}>channel</th><th style={{textAlign:"left"}}>location</th><th style={{textAlign:"left"}}>status</th><th>where the rule holds</th><th>active period</th><th>samples per second (median)</th></tr></thead>
@@ -5881,7 +5945,7 @@ function ChannelDependencyView(){
   const clsLab={coding_check_only:"coding check only (same derivation)",circular:"circular (the check contains or derives from its target)",model_adequacy:"model adequacy (same model, other split or order)",shared_raw_input:"shares the raw channels",independent_conditional_on_unverified_constant:"independent apart from an unverified constant",independent:"independent",negative_control:"negative control"};
   const led=B.claims.filter(c=>c.origin==="ledger"), ctl=B.claims.filter(c=>c.origin==="control");
   return (
-    <Section title="How independent are the checks?" accent="#64748b" lead="Some checks verify the calculation using the same signals. Others compare with a separate source. A check that shares its inputs with its target can repeat the same bias, so it adds less confidence." collapsed={true} collapsedLabel="Show the check and control tables">
+    <Section sid="check-independence" title="How independent are the checks?" accent="#64748b" lead="Some checks verify the calculation using the same signals. Others compare with a separate source. A check that shares its inputs with its target can repeat the same bias, so it adds less confidence." collapsed={true} collapsedLabel="Show the check and control tables">
       <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-depend-note="1">The dependencies below are hand-curated declarations (graph {String(B.inputs.graphSha256).slice(0,8)}, claims {String(B.inputs.claimsSha256).slice(0,8)}); the class of each check is computed from them. A class describes how a check relates to its target, not whether the check is useful. No validation status is changed here; where a ledger wording conflicts with the computed class, the conflict is marked and left for a separate ruling.</div>
       <table style={{width:"100%",fontSize:9,borderCollapse:"collapse"}} data-depend-ledger="1">
         <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>check</th><th>target</th><th>validator</th><th>computed relation</th><th>settled after the blind audit</th><th>current status</th><th>wording</th></tr></thead>
@@ -6000,7 +6064,7 @@ function EngineContextFieldsView(){
     [`exploratory: rotating at state of charge 80 % or higher with neutral or discharging pack current (${st.acceptanceProbe.rotatingSocAtLeast80NeutralOrDischargingSeconds} s on ${st.acceptanceProbe.nDrives} drives, ${st.acceptanceProbe.nDays} days${st.acceptanceProbe.supported?"":"; below the support floor, no interval"}): dissipation candidate / unresolved without thermal`,`${sh(st.acceptanceProbe.dissipationCandidateShare)} / ${sh(st.acceptanceProbe.unresolvedExceptThermalShare)}`],
     ["largest change of any share under the threshold sensitivities, including the warm-band cuts (percentage points)",`${st.sensitivityMaxPp.toFixed(1)}`]];
   return (
-    <Section title="Engine Rotation, Pack Flow, Coolant and Combustion Proxy as Separate Fields (descriptive)" accent="#64748b">
+    <Section sid="separate-fields" title="Engine Rotation, Pack Flow, Coolant and Combustion Proxy as Separate Fields (descriptive)" accent="#64748b">
       <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-ecf-note="1">Rotation is logged; combustion and purpose are not. Each engine-rotating second (rpm above {B.params.rpm_on}) carries four separate fields: rotation level, net pack flow (deadband {B.params.flow_db} A), coolant context (the last logged coolant sample, valid up to {B.params.cool_age} s) and a combustion proxy (calculated boost class; the app-calculated fuel rate is a sub-flag, not independent evidence). Candidate labels are not exclusive and none states the purpose of the engine; a second without a candidate is unresolved. The thermal-context label fires on every cold-coolant second, so the unresolved share is shown with and without it; the warming and warm values stay a descriptive field. The bands are analysis bands, not identified thresholds. The cadence groups are not pooled. The earlier dissipation, motoring and start panels are unchanged.</div>
       <ExampleTrace which="T7"/>
       {keys.map(k=>{const st=B.strata[k]; return (
@@ -6044,7 +6108,7 @@ function CsrSensitivityView(){
     ...Object.keys(famB).map(n=>csrRow(famB[n],st.familyB_windowSet[n],"#0d9488")),
     csrRow("placebo: pseudo load-offs inside long rests",st.placebo,"#94a3b8",true)];
   return (
-    <Section title="How cell-voltage spread changes after the load falls: sensitivity to pairing, fill and gaps (exploratory)" accent="#64748b" collapsed={true} collapsedLabel="Show the sensitivity results">
+    <Section sid="cell-spread-relaxation-sensitivity" title="How cell-voltage spread changes after the load falls: sensitivity to pairing, fill and gaps (exploratory)" accent="#64748b" collapsed={true} collapsedLabel="Show the sensitivity results">
       <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-csr-note="1">This is a sensitivity of the exploratory relaxation result above; the published block and its text are unchanged. The highest-cell and lowest-cell voltages are polled in a cycle, not at the same instant, and the published resampling averages them to 1 s and carries values forward for up to 3 s. Each row changes one step. Re-measured rows use the same rest windows; window-set rows change which windows exist (added and dropped counts are shown). The native pair-level row is a separate estimand: the published onset averages the last loaded row and the first rest row and so contains an ohmic load term. The channel resolution is 1 mV, so magnitudes lie on a 0.5 mV lattice and a median of about 1 mV is at the resolution floor, not a measured widening. The cadence groups are not pooled, and no cell diagnosis, balance or health statement is made.</div>
       {keys.map(k=>{const st=B.strata[k]; return (
         <div key={k} style={{marginTop:8}} data-csr-stratum={k}>
@@ -13680,41 +13744,42 @@ export default function App() {
 
       {/* ── CHARTS ── */}
       {tab==="charts"&&(<>
-        <Section seasonAware title="C — Cycle Rate by Driving Condition (gross throughput)" accent="#60a5fa">
+        <ReaderGuide tab="charts"/>
+        <Section sid="cycle-rate" seasonAware title="C — Cycle Rate by Driving Condition (gross throughput)" accent="#60a5fa">
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}><strong>How much energy passes through the battery per 100 km.</strong> The unit is the gross capacity turnover (GTC), counted per 100 km. Gross throughput adds energy out (discharge) and energy in (charge). It is the basis for cell wear, so it differs from the net-discharge basis used for efficiency. One GTC equals {xbRefUnit()} of gross throughput ({xbRated() ? xbLab("rated") : "assumed pack capacity — unverified"}). The conventional full-cycle equivalent (FCE) reported elsewhere divides by twice the nominal capacity, so it is not the same number. Use the toggle to switch between the drive-type view and the speed-zone view.</div>
           <CycleRateChart/>
         </Section>
-        <Section seasonAware title="E — Engine ON/OFF Cycling by Drive Type & Speed" accent="#fb923c">
+        <Section sid="engine-cycling" seasonAware title="E — Engine ON/OFF Cycling by Drive Type & Speed" accent="#fb923c">
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}><strong>How often and for how long the engine runs.</strong> Engine speed above {S.engineStartRate?.detector?.rpmThreshold ?? "—"} rpm counts as ON. Runs shorter than {S.engineStartRate?.detector?.minRunS ?? "—"} s are filtered out, and short sensor gaps (up to {S.engineStartRate?.detector?.ffillLimitS ?? "—"} s) are filled with the last reading. The charts show engine starts, engine-on durations and engine-on time shares. A "start" is the moment engine speed rises above the threshold. It is not a verified ignition or cold-start event. The charts are descriptive, so no wear or mechanism is inferred from them. The third view shows the share of logged samples with engine speed above 300 rpm, by speed zone. Samples are counted at the logger's own rate, not weighted by time. Speed and drive class are mixed together in this view, so the difference between zones cannot be attributed to either one. Sample: n={S.engineOnDrives} drives that logged both speed and engine speed, {S.dateRange}. Five early-May files lack the speed channel and are left out of this chart only. The starts view shows the median of the per-drive start rates with their spread. In the All view the pooled rate (total starts divided by total distance) is shown beside it with its confidence interval. Rates from drives of about 1 km are unstable because the distance is so small (see the footnote).</div>
           <EngineCyclingChart/>
           <EngineStartRate/>
         </Section>
-        <Section title="P — Accumulated Turnover · Exposure Scenarios · Power-Fade Status" accent="#a78bfa">
+        <Section sid="turnover-scenarios" title="P — Accumulated Turnover · Exposure Scenarios · Power-Fade Status" accent="#a78bfa">
           <div style={{fontSize:11,color:"#64748b",marginBottom:6}}><strong>History:</strong> the cumulative curve covers {S.daysSpan+1} calendar days of logged data ({S.dateRange}), not only driving days. Battery ageing has two separate mechanisms, capacity fade and power fade. The evidence for them differs in kind, so they are treated separately below.</div>
           <div style={{fontSize:11,color:"#64748b",marginBottom:6}}><strong>Capacity fade</strong> (loss of usable amp-hours) shows <em>no observable signal</em> in this record and <strong>cannot be measured directly from this telemetry</strong>. The “Exposure scenarios” view below therefore shows how fast battery <em>cycling exposure</em> (GTC) builds up under different driving and seasonal-use scenarios. It does not predict remaining capacity, state of health (SOH) or a replacement date. <strong>No crossing-year or end-of-life figure is produced</strong>; the scenarios are compared on turnover rate alone.</div>
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}><strong>Power fade</strong> (a rise in battery resistance, tracked by a proxy) is estimated from a regression on load-excited samples. The result: {trendLabel(S.powerFade?.ci95MohmPerMo,"slope")}. It is reported with the half-width of its 95% interval and the monitoring window that would be needed, not with an extrapolated year. The main estimate adjusts partly for high-voltage current density. The equivalence test (TOST) uses the sensitivity design without that term (Health tab).</div>
           <CycleProjectionChart/>
         </Section>
-        <Section seasonAware title="R — Regenerative Energy Analysis" accent="#22c55e">
+        <Section sid="regen" seasonAware title="R — Regenerative Energy Analysis" accent="#22c55e">
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}>Four views: apparent kinetic-energy (KE) recovery by braking speed, apparent KE recovery by battery temperature, charge by operating state, and contribution by speed zone. Apparent recovery is the energy added to the battery divided by the KE the car lost while slowing, using an assumed vehicle mass.</div>
           <RegenChart/>
         </Section>
-        <Section title="0 — BMS SoC vs Driver Display (VCM) — Non-Linear Mapping" accent="#22c55e">
+        <Section sid="bms-vcm" title="0 — BMS SoC vs Driver Display (VCM) — Non-Linear Mapping" accent="#22c55e">
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}>{S.socVcmPoints.length} paired readings from all drives. The horizontal axis is the battery's own state of charge (SoC) as the BMS reports it. The vertical axis is the percentage the driver sees on the dashboard. The two are not the same scale. Hover for exact values.</div>
           <BmsVcmChart/>
         </Section>
-        <Section title="1 — Peak Charge Current, Power and C-Rate vs Battery Temperature Risk Map" accent="#ef4444">
+        <Section sid="crate-risk" title="1 — Peak Charge Current, Power and C-Rate vs Battery Temperature Risk Map" accent="#ef4444">
           {xbRated() && <div data-exposure-crate-tag="true" style={{fontSize:10,color:"#1e3a8a",background:"#eff6ff",border:"1px solid #bfdbfe",borderRadius:6,padding:"5px 8px",marginBottom:8}}>{xbLab("crate")}; {xbLab("rated")}.</div>}
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}>Similar drives are drawn as one representative dot (switch to "Every drive" for one dot per drive). The vertical axis shows the drive's peak charge current (A, the default), peak charge power (kW) or C-rate; use the selector to switch. C-rate is the current relative to battery capacity, here {xbRated() ? "the rated 5 Ah capacity (documentary)" : "the unverified 2.1 kWh capacity"}. The horizontal axis is the battery temperature at the moment of that peak current, not the drive's overall peak temperature. The red zone marks a cold battery combined with a high charge rate, where lithium plating is a risk.</div>
           <div style={{fontSize:10,color:"#92400e",background:"#fffbeb",border:"1px solid #fde68a",borderRadius:6,padding:"6px 9px",marginBottom:8}}>The red-zone boundary is general lithium-ion guidance, not a rating for this pack. {(() => { const n = (S.cRatePoints||[]).filter(p=>p[0] < (S.cRateRefLines?.zones?.coldBelowC ?? "—")).length; return n>0 ? <>{n} of {S.cRatePoints?.length ?? "—"} points fall inside it (coldest {Math.min(...(S.cRatePoints||[]).map(p=>p[0]))}°C). They show that a cold pack and a raised charge current occurred together. They do not show that plating happened. A charge event with a truly cold pack (below 15°C) and any actual plating outcome are still not observed here.</> : <>No drive in this record falls inside it. The risk of charging a truly cold pack at a high C-rate comes from battery chemistry, not from these logs.</>; })()}</div>
           <CRateRiskMap/>
         </Section>
-        <Section seasonAware title="2 — Engine Warm-Up Curve" accent="#f97316">
+        <Section sid="warmup-curve" seasonAware title="2 — Engine Warm-Up Curve" accent="#f97316">
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}>The horizontal axis is trip distance. The vertical axis is the highest engine coolant temperature (°C) reached on the trip. A filled dot means the coolant reached its normal operating temperature (80°C or more). An empty dot means it did not.</div>
           <WarmupCurve/>
           <ThermalSupport part="curve"/>
         </Section>
-        <Section seasonAware title="3 — Battery SoC Band by Speed" accent="#60a5fa">
+        <Section sid="soc-by-speed" seasonAware title="3 — Battery SoC Band by Speed" accent="#60a5fa">
           {(() => {
             const byLbl = Object.fromEntries(S.socBySpeed.map(r => [r[0], r]));
             // row = [label, name, min, q1, med, q3, max]
@@ -13746,7 +13811,7 @@ export default function App() {
             two significant figures inside a Sankey, which reads as a result.
             The section now separates architecture (fact) from bus accounting
             (measured) and names the removed quantities explicitly. */}
-        <Section seasonAware title="4 — e-POWER Architecture · Logged pack-terminal energy accounting" accent="#4ade80">
+        <Section sid="architecture" seasonAware title="4 — e-POWER Architecture · Logged pack-terminal energy accounting" accent="#4ade80">
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}>
             This is a series hybrid: the engine has <strong>no mechanical path to the wheels</strong>. It turns a generator, and the traction motor is the only part that drives the axle.
             In this study the battery is treated as a power buffer on the shared high-voltage DC bus, not as an energy reservoir (nominal {capKwhText()} kWh, assumed and unverified). The conclusions summarise the evidence.
@@ -13765,7 +13830,7 @@ export default function App() {
                real 1 Hz-resampled logged data, M12 target-torque-based charge-mode shading). All numbers below
                bind to socPatterns.meta; nothing is hand-typed. ── */}
         {socPatterns&&(
-        <Section title="S — SoC Oscillation Patterns by Driving Regime — Illustrative" accent="#0ea5e9">
+        <Section sid="soc-patterns" title="S — SoC Oscillation Patterns by Driving Regime — Illustrative" accent="#0ea5e9">
           <div style={{fontSize:11,fontWeight:700,color:"#92400e",background:"#fef3c7",border:"1px solid #f59e0b",borderRadius:6,padding:8,marginBottom:8}}>These panels illustrate typical behaviour. They use real logged data from two representative drives that passed the outlier screen (ens_outlier_v2). They are not a basis for estimating battery degradation. Source drives: {socPatterns.meta.hwFile} and {socPatterns.meta.ubFile}. The script that produced the panels is not in the repository, so they cannot be regenerated and serve only as an illustration.</div>
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}>
             The black line is the battery state of charge (SoC) and the grey line is vehicle speed (right axis). The shading shows the charge mode, sorted by target torque and engine state. This classifier is a proxy based on commanded torque. It does not prove that the charge came from one single physical source. The modes are: <span style={{color:socPatterns.meta.modeColors["1"],fontWeight:700}}>engine off + regen braking</span> (engine-off / braking charge) · <span style={{color:socPatterns.meta.modeColors["2"],fontWeight:700}}>engine on + regen braking</span> (engine-on / braking overlap) · <span style={{color:socPatterns.meta.modeColors["3"],fontWeight:700}}>engine on, non-negative torque</span> (engine-on / non-braking charge). No shading means discharge or idle. Thresholds: charge current above {socPatterns.meta.thresholds.chgA} A (the battery system reports charge as positive), engine speed above {socPatterns.meta.thresholds.engRpm} rpm, and target torque below {socPatterns.meta.thresholds.tqRegenNm} N·m for active regeneration. These are the same thresholds as in the energy split used elsewhere in the study, so the shading agrees with the charge-decomposition columns of the drive table.
@@ -13803,43 +13868,44 @@ export default function App() {
         <Section seasonAware title="Warm-up fuel trajectory after the first engine start (logged rate; descriptive associations)" accent="#0f766e"><FuelWarmup/></Section>
       </>)}
       {tab==="distribution"&&(<>
-        <Section seasonAware title="Drive Type Distribution"><DriveTypeChart/></Section>
-        <Section seasonAware title={`Speed Range Distribution (${S.totalDrives} drives / ${S.totalKm.toFixed(1)} km)`}><SpeedChart/></Section>
-        <Section seasonAware title="Motor Torque vs Speed — Accel / Cruise / Regen"><TorqueChart/></Section>
-        <Section seasonAware title="Steady-Speed Motor-Torque Distribution (two bands)"><TerrainChart/></Section>
-        <Section title="Buffer-Saturation Dissipation at Low Speed" accent="#7c3aed"><LowSpeedDissipation/></Section>
-        <Section seasonAware title="Crawl &amp; Stop-Go — Pack Energy per Cycle" accent="#0891b2"><CrawlStopGo/></Section>
-        <Section seasonAware title="Accel / Decel Dynamics Envelopes by Speed" accent="#ea580c"><AccelDecelEnvelopes/></Section>
-        <Section seasonAware title="Engine RPM &ndash; Speed Synchronisation (series-hybrid decoupling)" accent="#7c3aed"><RpmSpeedSync/></Section>
-        <Section seasonAware title="Observed engine-start contexts (RPM-on onsets may include motoring)" accent="#7c3aed"><EngineStartContext/></Section>
-        <Section seasonAware title="Net pack-energy recovery (generator and regen contributions not separately metered)" accent="#16a34a"><BufferDebtRecovery/></Section>
-        <Section title="Within-Drive Driving-State Taxonomy (idle / accel / cruise / decel)" accent="#2563eb"><DrivingStateTaxonomy/></Section>
-        <Section seasonAware title="Departure / Arrival vs Matched Mid-Trip" accent="#ea580c"><DepartureArrival/></Section>
-        <Section seasonAware title="Engine Operating-Point State Machine" accent="#7c3aed"><EngineStateMachine/></Section>
-        <Section seasonAware title="Coolant / Oil Warm-Up &amp; Thermal Lag" accent="#ea580c"><ThermalWarmupLag/><ThermalSupport part="lag"/><TimeToThresholdPanel/></Section>
-        <Section seasonAware title="Battery, engine and boost timing around engine start" accent="#7c3aed"><HandoffSequence/></Section>
-        <Section seasonAware title="Cell-Spread Transient / Relaxation (exploratory)" accent="#2563eb"><CellSpreadRelaxation/></Section>
-        <Section seasonAware title="VGT-A Tracking &amp; Air-Path Map (subset)" accent="#0891b2"><VgtAirPath/></Section>
-        <Section seasonAware title="High-SoC Regen Reduction (thin)" accent="#16a34a"><HighSocRegen/></Section>
-        <Section seasonAware title="Energy-Shifting Behaviour (exploratory)" accent="#7c3aed"><EnergyShifting/></Section>
-        <Section title="Barometric / Air-Density Compensation (exploratory)" accent="#2563eb"><BaroCompensation/></Section>
-        <Section title="HV Aux/Climate Load vs Ambient (exploratory)" accent="#ea580c"><AuxLoadAmbient/></Section>
-        <Section title="Selected cell-channel snapshots (case study; asynchronously polled channels, not a simultaneous complete-pack array)" accent="#b45309"><FullCellCaseStudy/></Section>
+        <ReaderGuide tab="distribution"/>
+        <Section sid="drive-type" seasonAware title="Drive Type Distribution"><DriveTypeChart/></Section>
+        <Section sid="speed-range" seasonAware title={`Speed Range Distribution (${S.totalDrives} drives / ${S.totalKm.toFixed(1)} km)`}><SpeedChart/></Section>
+        <Section sid="torque-speed" seasonAware title="Motor Torque vs Speed — Accel / Cruise / Regen"><TorqueChart/></Section>
+        <Section sid="steady-torque" seasonAware title="Steady-Speed Motor-Torque Distribution (two bands)"><TerrainChart/></Section>
+        <Section sid="buffer-saturation" title="Buffer-Saturation Dissipation at Low Speed" accent="#7c3aed"><LowSpeedDissipation/></Section>
+        <Section sid="crawl-stopgo" seasonAware title="Crawl &amp; Stop-Go — Pack Energy per Cycle" accent="#0891b2"><CrawlStopGo/></Section>
+        <Section sid="accel-decel" seasonAware title="Accel / Decel Dynamics Envelopes by Speed" accent="#ea580c"><AccelDecelEnvelopes/></Section>
+        <Section sid="rpm-speed-sync" seasonAware title="Engine RPM &ndash; Speed Synchronisation (series-hybrid decoupling)" accent="#7c3aed"><RpmSpeedSync/></Section>
+        <Section sid="engine-start-contexts" seasonAware title="Observed engine-start contexts (RPM-on onsets may include motoring)" accent="#7c3aed"><EngineStartContext/></Section>
+        <Section sid="net-pack-recovery" seasonAware title="Net pack-energy recovery (generator and regen contributions not separately metered)" accent="#16a34a"><BufferDebtRecovery/></Section>
+        <Section sid="driving-state-taxonomy" title="Within-Drive Driving-State Taxonomy (idle / accel / cruise / decel)" accent="#2563eb"><DrivingStateTaxonomy/></Section>
+        <Section sid="departure-arrival" seasonAware title="Departure / Arrival vs Matched Mid-Trip" accent="#ea580c"><DepartureArrival/></Section>
+        <Section sid="operating-point-state-machine" seasonAware title="Engine Operating-Point State Machine" accent="#7c3aed"><EngineStateMachine/></Section>
+        <Section sid="coolant-oil-warmup" seasonAware title="Coolant / Oil Warm-Up &amp; Thermal Lag" accent="#ea580c"><ThermalWarmupLag/><ThermalSupport part="lag"/><TimeToThresholdPanel/></Section>
+        <Section sid="start-timing" seasonAware title="Battery, engine and boost timing around engine start" accent="#7c3aed"><HandoffSequence/></Section>
+        <Section sid="cell-spread-transient" seasonAware title="Cell-Spread Transient / Relaxation (exploratory)" accent="#2563eb"><CellSpreadRelaxation/></Section>
+        <Section sid="vgt-air-path" seasonAware title="VGT-A Tracking &amp; Air-Path Map (subset)" accent="#0891b2"><VgtAirPath/></Section>
+        <Section sid="high-soc-regen" seasonAware title="High-SoC Regen Reduction (thin)" accent="#16a34a"><HighSocRegen/></Section>
+        <Section sid="energy-shifting" seasonAware title="Energy-Shifting Behaviour (exploratory)" accent="#7c3aed"><EnergyShifting/></Section>
+        <Section sid="barometric" title="Barometric / Air-Density Compensation (exploratory)" accent="#2563eb"><BaroCompensation/></Section>
+        <Section sid="aux-climate-load" title="HV Aux/Climate Load vs Ambient (exploratory)" accent="#ea580c"><AuxLoadAmbient/></Section>
+        <Section sid="cell-channel-snapshots" title="Selected cell-channel snapshots (case study; asynchronously polled channels, not a simultaneous complete-pack array)" accent="#b45309"><FullCellCaseStudy/></Section>
         <CellObservabilityView/>
         <CsrSensitivityView/>
         <SignalValidityView/>
         <ChannelDependencyView/>
         <EngineContextFieldsView/>
         <ColdNeutralContextLine/>
-        <Section title="Mountain-Road Pattern — Grade, Buffer State and Dissipation" accent="#7c3aed"><MountainPattern/></Section>
-        {S.gradeClassShares && <Section title={S.gradeClassShares.title} accent="#7c3aed"><GradeClassShares/></Section>}
-        <Section seasonAware title="Engine-Off Travel — Distance Share &amp; Longest Engine-Off Run" accent="#059669"><EvTraction/></Section>
+        <Section sid="mountain-road" title="Mountain-Road Pattern — Grade, Buffer State and Dissipation" accent="#7c3aed"><MountainPattern/></Section>
+        {S.gradeClassShares && <Section sid="grade-class-shares" title={S.gradeClassShares.title} accent="#7c3aed"><GradeClassShares/></Section>}
+        <Section sid="engine-off-travel" seasonAware title="Engine-Off Travel — Distance Share &amp; Longest Engine-Off Run" accent="#059669"><EvTraction/></Section>
         {S.regimeTransition && (()=>{const RT=S.regimeTransition;
           const LBL={urban:"Urban",mixed:"Mixed",mixed_highway:"Mixed-Hwy",highway:"Highway"};
           const cell=(fr,to)=>RT.cells.find(x=>x.from===fr&&x.to===to)||{};
           const heat=p=>p==null?"#f8fafc":`rgba(139,92,246,${0.08+0.62*p})`;
           return (
-          <Section title={`Drive-Type Regime Transition Matrix (${RT.nTransitions} transitions)`} accent="#8b5cf6">
+          <Section sid="regime-transition" title={`Drive-Type Regime Transition Matrix (${RT.nTransitions} transitions)`} accent="#8b5cf6">
             <div style={{fontSize:10,color:"#64748b",marginBottom:8}}>This table shows how often one type of drive is followed by another. Drives are taken in date and time order across the whole corpus. Each cell is P(next drive = <em>column</em> | this drive = <em>row</em>): the probability that the next drive is the column type, given that this drive was the row type. The raw transition count is beneath. Only the drive immediately before is used (a first-order Markov structure). Cells built on fewer than {RT.minCellSuppress} observations are <span style={{color:"#b45309"}}>suppressed</span> as a small-count flag. They still count in the row total and are never deleted. {RT.chainBreaksUnknown} drives of unknown type break the chain and add no transition.</div>
             <div style={{overflowX:"auto"}}>
             <table style={{borderCollapse:"collapse",fontSize:10,color:"#334155",minWidth:420}}>
@@ -13885,13 +13951,14 @@ export default function App() {
 
       {/* ── HIGHWAY VS CITY ── */}
       {tab==="highway vs city"&&(<>
-        <Section title="Comparison by drive class and thermal cohort (typed)" seasonAware={true}>
+        <ReaderGuide tab="highway vs city"/>
+        <Section sid="cmp-typed" title="Comparison by drive class and thermal cohort (typed)" seasonAware={true}>
           <ComparisonCube/>
         </Section>
-        <Section title="Urban-only Warm vs Shoulder contrast" seasonAware={true}>
+        <Section sid="cmp-urban-warm-shoulder" title="Urban-only Warm vs Shoulder contrast" seasonAware={true}>
           <UrbanSeasonContrast/>
         </Section>
-        <Section title="Comparison — all-data reference (not season-filtered)">
+        <Section sid="cmp-all-data" title="Comparison — all-data reference (not season-filtered)">
           {/* M70 (2026-07-29): rows may carry a `note` declaring their
               statistical basis. Added because the tab now shows two SoC bands
               — the typical one (median session floor→ceiling + IQR) and the
@@ -13936,7 +14003,7 @@ export default function App() {
             120+ km/h". The 80-120 km/h statistic is an engine-on discharge
             share (SoC steering + load-point quantization + transient
             blending), not generator saturation -- see Evidence below. */}
-        <Section title="High-Speed Power Blending & SoC Steering (120+ km/h)">
+        <Section sid="high-speed-blending" title="High-Speed Power Blending & SoC Steering (120+ km/h)">
           <div style={{padding:10,background:"#ffffff",borderRadius:8,fontSize:11,color:"#374151",lineHeight:1.7,border:"1px solid #e2e8f0"}}>
             <p style={{marginTop:0}}><strong>Mechanism.</strong> The wheels are driven only by the traction motor. The 1.5 L VC-Turbo engine drives only the generator and is never coupled to the axle. At steady cruise the generator must supply the motor's power demand, and that demand climbs steeply above 100 km/h because drag grows roughly with the cube of speed. When demand exceeds generator output, the HV battery supplies the shortfall. Within 80-120 km/h the logs do not show that limit being reached: no event meeting the declared saturation screen occurs below ~140 km/h, and the logged calculated load leaves room that the controller does not use in discharge seconds. Engine-on battery discharge there is therefore consistent with control strategy, not a demonstrated generator limit. Generator output and reserve are not metered.</p>
             <HighwayStatesView/>
@@ -14023,7 +14090,7 @@ export default function App() {
         {/* M627 (spec analyses/M626_spec.md Rev 1): the possible power the BMS reports, logged / app-calculated, both column names (hp until 2026-09-30, kW after), per era.
             Every figure binds to S.headroomUtilization; nothing here is typed. */}
         {S.headroomUtilization && S.headroomUtilization.nFilesCovered > 0 && (
-        <Section title="BMS Headroom Utilization">
+        <Section sid="bms-headroom" title="BMS Headroom Utilization">
           <div style={{padding:10,background:"#f1f5f9",borderRadius:8,fontSize:11,color:"#374151",lineHeight:1.7,border:"1px solid #e2e8f0"}}>
             {(() => { const h = S.headroomUtilization, cv = h.coverage || {}, ce = h.ceiling || {}, er = h.eras || {}, un = h.unit || {};
               const f3 = x => x == null ? "—" : Number(x).toFixed(3);
@@ -14043,7 +14110,7 @@ export default function App() {
           </div>
         </Section>
         )}
-        <Section seasonAware title="Turbo Pattern">
+        <Section sid="turbo-pattern" seasonAware title="Turbo Pattern">
           {(() => {
             // M76 (2026-07-29): this whole block was hand-typed against a
             // 49-drive-era corpus (per M75's audit: actually 138 of 194
@@ -14099,7 +14166,7 @@ export default function App() {
             </>);
           })()}
         </Section>
-        <Section seasonAware title="Engine RPM Distribution" accent="#3b82f6">
+        <Section sid="rpm-distribution" seasonAware title="Engine RPM Distribution" accent="#3b82f6">
           <div style={{fontSize:10,color:"#64748b",marginBottom:8}}>
             Result: this chart shows how much of the total logged time, not just how many samples, the engine spends at each rpm, on the same 1&nbsp;Hz grid used elsewhere in this study.
             Note: the Turbo Pattern chart above shows how often boost is active (above 0.1 bar) in each rpm band, which is a share of engine-on time, not time in the band.
