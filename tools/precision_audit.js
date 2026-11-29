@@ -7,7 +7,7 @@ if (typeof globalThis.MessageChannel === 'undefined') { globalThis.MessageChanne
 const html = fs.readFileSync(process.env.XT_HTML || 'xtrail_dashboard.html', 'utf8'); const errs = [];
 const dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, beforeParse(w) { w.MessageChannel = globalThis.MessageChannel; w.console.error = (...a) => errs.push(a.join(' ')); w.console.warn = () => {}; } });
 const d = dom.window.document, sleep = ms => new Promise(r => setTimeout(r, ms)), click = el => el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
-const TABS = ['overview', 'charts', 'fuel', 'distribution', 'highway vs city', 'thermal', 'records', 'health', 'cross-vehicle', 'conclusions'];
+const TABS = ['overview', 'charts', 'fuel', 'distribution', 'highway vs city', 'thermal', 'records', 'health', 'conclusions'];
 const NUM = /(?<![\w.])-?\d[\d,]*\.(\d+)(?![\d])/g;
 const hist = {}, seen = new Map();
 function scan(tab, mode) {

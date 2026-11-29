@@ -9,7 +9,7 @@ const errs=[];
 const dom=new JSDOM(HTML,{runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){w.MessageChannel=globalThis.MessageChannel;w.console.error=(...a)=>errs.push(a.join(' '));}});
 const d=dom.window.document;const click=el=>el.dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
 const btns=()=>[...d.querySelectorAll('button')];
-const TABS=['overview','charts','fuel','distribution','highway vs city','thermal','records','health','cross-vehicle','conclusions'];
+const TABS=['overview','charts','fuel','distribution','highway vs city','thermal','records','health','conclusions'];
 (async()=>{
   await sleep(900);
   const pts=A.cRatePointsAK;const tiers={};Object.values(B.kwViewX).forEach(v=>{tiers[v.tier]=(tiers[v.tier]||0)+1;});

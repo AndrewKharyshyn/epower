@@ -11,7 +11,7 @@ const BT=A.crawlStopGo.byDriveType, DT=['urban','mixed','mixed_highway','highway
 (async()=>{
   await sleep(1000);
   let host=null;
-  const TABS=['overview','charts','fuel','distribution','highway vs city','thermal','records','health','cross-vehicle','conclusions'];
+  const TABS=['overview','charts','fuel','distribution','highway vs city','thermal','records','health','conclusions'];
   for(const nm of TABS){ const b=[...d.querySelectorAll('button')].find(x=>x.textContent.trim().toLowerCase()===nm); if(!b) continue; click(b); await sleep(300); host=d.querySelector('[data-stopgo-dt-forest]'); if(host) break; }
   ok('forest block present',!!host); if(!host){process.exit(1);}
   const cw=host.closest('[data-chart-with-table]'); ok('inside ChartWithTable with the tiles behind the toggle',!!cw&&!!cw.querySelector('details')&&cw.querySelector('details').textContent.includes('cyc/drive'));

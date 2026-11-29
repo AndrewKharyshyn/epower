@@ -752,7 +752,7 @@ const GLOSSARY_MTAGS = [
   ["M116 / M118","Engine-start buffer-impulse quantification; ramp-latency / plateau segmentation"],
   ["M119 / M119-v2","SoC-hysteresis probability surface; five-variable engine start/stop hazard model"],
   ["M124","Class-conditional vehicle-mass assumption"],
-  ["M128\u2013M135","e-4ORCE AWD cross-check rail (segregated; capacity-independent quantities, GTC assumption-normalised)"],
+  ["M128\u2013M135","e-4ORCE AWD cross-check rail (discontinued 2026-11-29; not rendered; it entered no estimate of the primary study)"],
   ["M140","BMS possible-power headroom utilization"],
   ["M141\u2013M143","Heat-soak carryover; thermal step response; drive-type regime transition matrix"],
   ["M146","Rainflow depth-of-discharge histogram"],
@@ -12545,454 +12545,6 @@ function TerrainChart() {
   );
 }
 
-/* ─── CROSS-VEHICLE RAIL (M127) ──────────────────────────────────────────────
-   Segregated e-4ORCE AWD cross-check. Renders S.crossVehicle only. Every figure
-   is CAP_KWH-invariant (%, A, 1/h, mΩ, mV, °C); no energy/kWh quantity is shown,
-   because the AWD pack capacity is independently unverified. Resistance uses the
-   identical main-corpus estimator and is drawn as a temperature-annotated scatter
-   (n=9, no binning / no trend fit). Tolerant of an absent block so a build without
-   crossVehicle in summary_arrays.json renders a notice, not a crash. */
-function CrossVehicle() {
-  const cv = S.crossVehicle;
-  if (!cv) return (
-    <Section title="Cross-vehicle Rail — e-4ORCE AWD">
-      <div style={{fontSize:12,color:"#64748b"}}>The crossVehicle block is not present in this build of summary_arrays.json.</div>
-    </Section>
-  );
-  const m = cv._meta;
-  const fS = s => (s && s.n) ? (s.p50 + " [" + s.p05 + "–" + s.p95 + "]") : "—";
-  const rows = [
-    ["SoC operating band (%)",        cv.socWindow.socBand],
-    ["SoC minimum (%)",               cv.socWindow.socMin],
-    ["SoC maximum (%)",               cv.socWindow.socMax],
-    ["Dual peak C-rate (1/h)",        cv.cRate.dualPeakCrate],
-    ["Peak discharge current (A)",    cv.cRate.peakIdischarge],
-    ["Regen peak current (A)",        cv.cRate.regenPeakA],
-    ["Cell spread, mean (mV)",        cv.cellSpread.mean],
-    ["Cell spread, p95 (mV)",         cv.cellSpread.p95],
-  ];
-  // resistance scatter geometry
-  const pts = cv.resistance.auxScatter || [];
-  const pri = cv.resistance.primary || {};
-  const W=700,H=290,PL=56,PR=18,PT=16,PB=44;
-  const xs = pts.map(p=>p.ambientC).filter(v=>v!=null);
-  const rv = [].concat(pts.map(p=>p.vregMohm), pts.map(p=>p.vsagMohm),
-    [pri.vregMohm&&pri.vregMohm.p05, pri.vregMohm&&pri.vregMohm.p95]).filter(v=>v!=null);
-  const xmin = xs.length? Math.floor(Math.min(...xs)-1):15;
-  const xmax = xs.length? Math.ceil(Math.max(...xs)+1):30;
-  const ymin = rv.length? Math.floor((Math.min(...rv)-5)/10)*10:80;
-  const ymax = rv.length? Math.ceil((Math.max(...rv)+5)/10)*10:180;
-  const X = v => PL + (v-xmin)/(xmax-xmin)*(W-PL-PR);
-  const Y = v => H-PB - (v-ymin)/(ymax-ymin)*(H-PT-PB);
-  const xticks=[]; for(let t=xmin;t<=xmax;t+=Math.max(1,Math.round((xmax-xmin)/6))) xticks.push(t);
-  const yticks=[]; for(let t=ymin;t<=ymax;t+=20) yticks.push(t);
-  const pv = pri.vregMohm||{};
-
-  // M129 — matched-stratum comparison rows (#1 battery cycling, #2 engine duty,
-  // #3 SoC oscillation). Tolerant of an older summary_arrays.json build that
-  // predates M129 (bs undefined -> bsRows stays empty, section hides itself).
-  const bs = cv.byStratum;
-  const bsMetrics = bs ? [
-    ["Engine on-duty (%)", bs.engineCycling && bs.engineCycling.engineOnPct],
-    ["SoC operating band (%)", bs.socOscillation && bs.socOscillation.socBand],
-    ["Rainflow DoD, weighted (%)", bs.batteryCycling && bs.batteryCycling.dodWmeanPct],
-    ["Rainflow SoC mean, weighted (%)", bs.batteryCycling && bs.batteryCycling.socMeanWtdPct],
-    // M135: kWh-throughput framing of #1, deferred at M129 pending the M128
-    // energy-column admission. Supplementary to the two SoC-% rows above,
-    // not a replacement -- tolerant the same way (older builds -> hidden).
-    ["GTC per 100km (kWh-throughput; e-4ORCE pack capacity assumed equal to the primary vehicle's unverified 2.1 kWh)", bs.batteryCycling && bs.batteryCycling.kwhThroughputFraming
-      && bs.batteryCycling.kwhThroughputFraming.gtcPer100km],
-  ].filter(m => m[1]) : [];
-  const bsRows = [];
-  bsMetrics.forEach(([label, m]) => {
-    ["urban","mixed"].forEach(st => {
-      const r = m.byStratum[st];
-      if (r && r.aux && r.aux.n) bsRows.push({label, st, r});
-    });
-  });
-
-  // M130 — event-level engine/buffer detectors (#2, #3)
-  const ed = cv.eventDetectors;
-  const eodRows = [];
-  if (ed && ed.engineOnDuration) {
-    ["urban","mixed"].forEach(st => {
-      const r = ed.engineOnDuration.byStratum[st];
-      if (r && r.aux && r.aux.onFraction != null) eodRows.push({st, p:r.primary, a:r.aux});
-    });
-  }
-  const socBinsShared = [45,50,55,60,65,70];
-  const shRows = (ed && ed.socHysteresis && ed.socHysteresis.primary && ed.socHysteresis.aux)
-    ? socBinsShared.map(bin => {
-        const findBin = arr => (arr||[]).find(b => b.socBin === bin);
-        return {
-          bin,
-          pStart: findBin(ed.socHysteresis.primary.startProbBySoc),
-          aStart: findBin(ed.socHysteresis.aux.startProbBySoc),
-          pStop: findBin(ed.socHysteresis.primary.stopProbBySoc),
-          aStop: findBin(ed.socHysteresis.aux.stopProbBySoc),
-        };
-      }).filter(r => r.aStart || r.aStop)
-    : [];
-
-  // M131 — turbo pattern (#5)
-  const tp = cv.turboPattern;
-  const rpmOcc = tp ? tp.rpmOccupancy : null;
-  const boostRows = tp ? (tp.boostByRpm||[]).filter(b => b.primary && b.aux && b.primary.n) : [];
-
-  // M132 — pure-electric (#4)
-  const pe = cv.pureElectric;
-
-  return (
-    <>
-      <Section title="Cross-vehicle Rail — e-4ORCE AWD (segregated)" accent="#7c3aed">
-        <div style={{fontSize:11,color:"#64748b",marginBottom:8}}>
-          {m.nAux}-drive cross-check on the <strong>{m.auxVehicle}</strong>, compared against the {m.nPrimary}-drive primary corpus (<strong>{m.primaryVehicle}</strong>). {m.admissibility}
-        </div>
-        <div style={{fontSize:10,color:"#7c3aed",background:"#faf5ff",border:"1px solid #e9d5ff",borderRadius:6,padding:"7px 9px",marginBottom:10}}>
-          Segregation: e-4ORCE drives are never admitted to the primary corpus; this rail is built from a separate master. Rows are capacity-independent (%, A, Ω, mV, °C) except GTC per 100 km, which assumes an equal 2.1 kWh capacity on both vehicles and is assumption-normalised. Resistance estimator — {m.resistanceEstimator}
-        </div>
-        <div style={{overflowX:"auto"}}>
-          <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}>
-            <thead>
-              <tr style={{textAlign:"left",color:"#475569",borderBottom:"2px solid #e2e8f0"}}>
-                <th style={{padding:"6px 8px"}}>Metric (capacity-independent unless marked)</th>
-                <th style={{padding:"6px 8px"}}>Primary FWD — median [p05–p95]</th>
-                <th style={{padding:"6px 8px"}}>e-4ORCE AWD — median [p05–p95]</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r,i)=>(
-                <tr key={i} style={{borderBottom:"1px solid #f1f5f9"}}>
-                  <td style={{padding:"6px 8px",fontWeight:600,color:"#0f172a"}}>{r[0]}</td>
-                  <td style={{padding:"6px 8px",color:"#334155"}}>{fS(r[1].primary)} <span style={{color:"#94a3b8"}}>(n={r[1].primary.n})</span></td>
-                  <td style={{padding:"6px 8px",color:"#6d28d9",fontWeight:600}}>{fS(r[1].aux)} <span style={{color:"#a78bfa"}}>(n={r[1].aux.n})</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div style={{fontSize:10,color:"#64748b",marginTop:8}}>
-          The AWD holds essentially the same SoC operating band as the FWD corpus while sustaining comparable transient C-rate — buffer behaviour consistent across a heavier dual-motor platform within this 9-drive auxiliary comparison — a cross-check, not an independent validation. The AWD rear-motor PIDs are not on the OBD bus, so this is a pack / front-motor-level comparison.
-        </div>
-      </Section>
-
-      <Section title="Internal Resistance vs Ambient — e-4ORCE (temperature-annotated)" accent="#7c3aed">
-        <div style={{fontSize:11,color:"#64748b",marginBottom:8}}>
-          Per-drive pack resistance against externally-recorded ambient temperature. With n={pts.length} there is no binning and no trend fit: internal resistance is temperature-dependent, and the point cloud discloses that coupling without asserting a precision the data cannot support. The shaded band is the primary FWD corpus vreg p05–p95 level (median dashed) for reference.
-        </div>
-        <svg viewBox={"0 0 "+W+" "+H} style={{width:"100%",height:"auto",background:"#fff"}}>
-          {/* primary vreg level band + median */}
-          {pv.n ? <rect x={PL} y={Y(pv.p95)} width={W-PL-PR} height={Math.max(0,Y(pv.p05)-Y(pv.p95))} fill="#dbeafe" opacity="0.6"/> : null}
-          {pv.n ? <line x1={PL} x2={W-PR} y1={Y(pv.p50)} y2={Y(pv.p50)} stroke="#2563eb" strokeWidth="1.5" strokeDasharray="5 4"/> : null}
-          {/* axes */}
-          <line x1={PL} y1={H-PB} x2={W-PR} y2={H-PB} stroke="#94a3b8" strokeWidth="1"/>
-          <line x1={PL} y1={PT} x2={PL} y2={H-PB} stroke="#94a3b8" strokeWidth="1"/>
-          {yticks.map((t,i)=>(
-            <g key={"y"+i}>
-              <line x1={PL-4} y1={Y(t)} x2={W-PR} y2={Y(t)} stroke="#eef2f7" strokeWidth="1"/>
-              <text x={PL-8} y={Y(t)+3} textAnchor="end" fontSize="9" fill="#64748b">{t}</text>
-            </g>
-          ))}
-          {xticks.map((t,i)=>(
-            <g key={"x"+i}>
-              <text x={X(t)} y={H-PB+15} textAnchor="middle" fontSize="9" fill="#64748b">{t}</text>
-            </g>
-          ))}
-          {/* vsag (cross-check) open circles */}
-          {pts.map((p,i)=> p.vsagMohm!=null && p.ambientC!=null ? (
-            <circle key={"s"+i} cx={X(p.ambientC)} cy={Y(p.vsagMohm)} r="5" fill="none" stroke="#ef4444" strokeWidth="1.6"/>
-          ):null)}
-          {/* vreg (primary) filled circles */}
-          {pts.map((p,i)=> p.vregMohm!=null && p.ambientC!=null ? (
-            <circle key={"v"+i} cx={X(p.ambientC)} cy={Y(p.vregMohm)} r="4.5" fill="#7c3aed" opacity="0.9"/>
-          ):null)}
-          <text x={(PL+W-PR)/2} y={H-6} textAnchor="middle" fontSize="10" fill="#475569">Ambient (°C)</text>
-          <text x={14} y={(PT+H-PB)/2} textAnchor="middle" fontSize="10" fill="#475569" transform={"rotate(-90 14 "+((PT+H-PB)/2)+")"}>Pack resistance (mΩ)</text>
-        </svg>
-        <div style={{display:"flex",gap:16,flexWrap:"wrap",fontSize:10,color:"#475569",marginTop:6}}>
-          <span><span style={{display:"inline-block",width:10,height:10,borderRadius:5,background:"#7c3aed",marginRight:4,verticalAlign:"middle"}}/>vreg (Huber, primary estimate)</span>
-          <span><span style={{display:"inline-block",width:10,height:10,borderRadius:5,border:"1.6px solid #ef4444",marginRight:4,verticalAlign:"middle"}}/>v-sag (independent cross-check)</span>
-          <span><span style={{display:"inline-block",width:14,height:8,background:"#dbeafe",marginRight:4,verticalAlign:"middle"}}/>primary FWD vreg p05–p95 (median dashed)</span>
-        </div>
-        <div style={{fontSize:9,color:"#94a3b8",marginTop:6}}>{cv.resistance.note}</div>
-      </Section>
-
-      {/* M129/M135 — matched-stratum comparison: #1 battery cycling (SoC-% + kWh-throughput), #2 engine duty, #3 SoC oscillation */}
-      {bsRows.length > 0 && (
-        <Section title="Matched-Stratum Comparison — #1 / #2 / #3 (M129, +M135 kWh-throughput)" accent="#7c3aed">
-          <div style={{fontSize:10,color:"#7c3aed",background:"#faf5ff",border:"1px solid #e9d5ff",borderRadius:6,padding:"7px 9px",marginBottom:10}}>
-            Urban / mixed strata only — the aux rail has no highway coverage. n_aux = 5 urban / 4 mixed: descriptive / hypothesis-generating, not confirmatory (Mann-Whitney U, two-sided).
-          </div>
-          <div style={{overflowX:"auto"}}>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}>
-              <thead>
-                <tr style={{textAlign:"left",color:"#475569",borderBottom:"2px solid #e2e8f0"}}>
-                  <th style={{padding:"6px 8px"}}>Metric</th>
-                  <th style={{padding:"6px 8px"}}>Stratum</th>
-                  <th style={{padding:"6px 8px"}}>Primary median [IQR] (n)</th>
-                  <th style={{padding:"6px 8px"}}>e-4ORCE median (n; values)</th>
-                  <th style={{padding:"6px 8px"}}>MWU p</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bsRows.map((row,i)=>(
-                  <tr key={i} style={{borderBottom:"1px solid #f1f5f9"}}>
-                    <td style={{padding:"6px 8px",fontWeight:600,color:"#0f172a"}}>{row.st==="urban"?row.label:""}</td>
-                    <td style={{padding:"6px 8px",color:"#334155",textTransform:"capitalize"}}>{row.st}</td>
-                    <td style={{padding:"6px 8px",color:"#334155"}}>{row.r.primary.median} [{row.r.primary.q25}–{row.r.primary.q75}] <span style={{color:"#94a3b8"}}>(n={row.r.primary.n})</span></td>
-                    <td style={{padding:"6px 8px",color:"#6d28d9",fontWeight:600}}>{row.r.aux.median} <span style={{color:"#a78bfa"}}>(n={row.r.aux.n}; {row.r.aux.values.join(", ")})</span></td>
-                    <td style={{padding:"6px 8px",color: row.r.mwuP<0.05 ? "#dc2626":"#64748b"}}>{fmtMwuP(row.r.mwuP)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div style={{fontSize:9,color:"#94a3b8",marginTop:6}}>{bs._note}</div>
-        </Section>
-      )}
-
-      {/* M130 — event-level engine/buffer detectors: #2 engine start-stop, #3 SoC hysteresis */}
-      {ed && (
-        <Section title="Event-Level Engine &amp; Buffer Detectors — #2 / #3" accent="#7c3aed">
-          <div style={{fontSize:10,color:"#7c3aed",background:"#faf5ff",border:"1px solid #e9d5ff",borderRadius:6,padding:"7px 9px",marginBottom:10}}>
-            Identical main-corpus detectors (_RawAccum, M116, M118, M119) run on the 9 aux frames — no reimplementation. Engine on/off cycling is matched (stratified); buffer-impulse and SoC-hysteresis rate fields are pooled and confounded by the aux lacking highway coverage — per-event fields and the prob-vs-SoC shape are stratum-robust.
-          </div>
-
-          {eodRows.length > 0 && (
-            <>
-              <div style={{fontSize:11,fontWeight:700,color:"#0f172a",marginBottom:6}}>Engine on/off cycling (matched)</div>
-              <div style={{overflowX:"auto",marginBottom:14}}>
-                <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}>
-                  <thead>
-                    <tr style={{textAlign:"left",color:"#475569",borderBottom:"2px solid #e2e8f0"}}>
-                      <th style={{padding:"6px 8px"}}>Stratum</th>
-                      <th style={{padding:"6px 8px"}}>On-fraction, primary → aux</th>
-                      <th style={{padding:"6px 8px"}}>Starts/10min, primary → aux</th>
-                      <th style={{padding:"6px 8px"}}>Median burst (s), primary → aux</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {eodRows.map((row,i)=>(
-                      <tr key={i} style={{borderBottom:"1px solid #f1f5f9"}}>
-                        <td style={{padding:"6px 8px",fontWeight:600,color:"#0f172a",textTransform:"capitalize"}}>{row.st}</td>
-                        <td style={{padding:"6px 8px",color:"#334155"}}>{row.p.onFraction}% → <strong style={{color:"#6d28d9"}}>{row.a.onFraction}%</strong></td>
-                        <td style={{padding:"6px 8px",color:"#334155"}}>{row.p.segsPer10min} → <strong style={{color:"#6d28d9"}}>{row.a.segsPer10min}</strong></td>
-                        <td style={{padding:"6px 8px",color:"#334155"}}>{row.p.median}s → <strong style={{color:"#6d28d9"}}>{row.a.median}s</strong></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
-
-          {ed.bufferImpulse && ed.bufferImpulse.primary && ed.bufferImpulse.aux && (
-            <>
-              <div style={{fontSize:11,fontWeight:700,color:"#0f172a",marginBottom:6}}>Buffer impulse — M116 (pooled; per-event fields robust)</div>
-              <div style={{overflowX:"auto",marginBottom:14}}>
-                <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}>
-                  <thead>
-                    <tr style={{textAlign:"left",color:"#475569",borderBottom:"2px solid #e2e8f0"}}>
-                      <th style={{padding:"6px 8px"}}>Field</th>
-                      <th style={{padding:"6px 8px"}}>Primary</th>
-                      <th style={{padding:"6px 8px"}}>e-4ORCE</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr style={{borderBottom:"1px solid #f1f5f9"}}>
-                      <td style={{padding:"6px 8px",color:"#0f172a"}}>Events/100km <span style={{color:"#dc2626",fontSize:9}}>(pooled, confounded)</span></td>
-                      <td style={{padding:"6px 8px",color:"#334155"}}>{ed.bufferImpulse.primary.eventsPer100km}</td>
-                      <td style={{padding:"6px 8px",color:"#6d28d9",fontWeight:600}}>{ed.bufferImpulse.aux.eventsPer100km}</td>
-                    </tr>
-                    <tr style={{borderBottom:"1px solid #f1f5f9"}}>
-                      <td style={{padding:"6px 8px",color:"#0f172a"}}>Peak power, median (kW)</td>
-                      <td style={{padding:"6px 8px",color:"#334155"}}>{ed.bufferImpulse.primary.peakKw.median}</td>
-                      <td style={{padding:"6px 8px",color:"#6d28d9",fontWeight:600}}>{ed.bufferImpulse.aux.peakKw.median}</td>
-                    </tr>
-                    <tr style={{borderBottom:"1px solid #f1f5f9"}}>
-                      <td style={{padding:"6px 8px",color:"#0f172a"}}>Duration, median (s)</td>
-                      <td style={{padding:"6px 8px",color:"#334155"}}>{ed.bufferImpulse.primary.durationS.median}</td>
-                      <td style={{padding:"6px 8px",color:"#6d28d9",fontWeight:600}}>{ed.bufferImpulse.aux.durationS.median}</td>
-                    </tr>
-                    <tr style={{borderBottom:"1px solid #f1f5f9"}}>
-                      <td style={{padding:"6px 8px",color:"#0f172a"}}>Recovery, median (s)</td>
-                      <td style={{padding:"6px 8px",color:"#334155"}}>{ed.bufferImpulse.primary.recoveryS.median}</td>
-                      <td style={{padding:"6px 8px",color:"#6d28d9",fontWeight:600}}>{ed.bufferImpulse.aux.recoveryS.median}</td>
-                    </tr>
-                    <tr>
-                      <td style={{padding:"6px 8px",color:"#0f172a"}}>Impulse time fraction (%)</td>
-                      <td style={{padding:"6px 8px",color:"#334155"}}>{ed.bufferImpulse.primary.impulseTimeFractionPct}</td>
-                      <td style={{padding:"6px 8px",color:"#6d28d9",fontWeight:600}}>{ed.bufferImpulse.aux.impulseTimeFractionPct}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
-
-          {ed.rampLatency && ed.rampLatency.primary && ed.rampLatency.aux && (
-            <div style={{fontSize:10,color:"#64748b",marginBottom:14}}>
-              Ramp latency — M118 (pooled, confounded): {ed.rampLatency.primary.nEvents} events (primary) vs {ed.rampLatency.aux.nEvents} events (e-4ORCE); median latency {ed.rampLatency.primary.rampLatencyS.median}s → <strong style={{color:"#6d28d9"}}>{ed.rampLatency.aux.rampLatencyS.median}s</strong>.
-            </div>
-          )}
-
-          {shRows.length > 0 && (
-            <>
-              <div style={{fontSize:11,fontWeight:700,color:"#0f172a",marginBottom:6}}>SoC-dependent engine trigger — M119 (pooled; prob-vs-SoC shape robust)</div>
-              <div style={{overflowX:"auto"}}>
-                <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}>
-                  <thead>
-                    <tr style={{textAlign:"left",color:"#475569",borderBottom:"2px solid #e2e8f0"}}>
-                      <th style={{padding:"6px 8px"}}>SoC bin (%)</th>
-                      <th style={{padding:"6px 8px"}}>P(start|off), primary → aux</th>
-                      <th style={{padding:"6px 8px"}}>P(stop|on), primary → aux</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {shRows.map((row,i)=>(
-                      <tr key={i} style={{borderBottom:"1px solid #f1f5f9"}}>
-                        <td style={{padding:"6px 8px",fontWeight:600,color:"#0f172a"}}>{row.bin}</td>
-                        <td style={{padding:"6px 8px",color:"#334155"}}>{row.pStart? (row.pStart.prob*100).toFixed(1):"—"}% → <strong style={{color:"#6d28d9"}}>{row.aStart? (row.aStart.prob*100).toFixed(1):"—"}%</strong></td>
-                        <td style={{padding:"6px 8px",color:"#334155"}}>{row.pStop? (row.pStop.prob*100).toFixed(1):"—"}% → <strong style={{color:"#6d28d9"}}>{row.aStop? (row.aStop.prob*100).toFixed(1):"—"}%</strong></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
-        </Section>
-      )}
-
-      {/* M131 — turbo / engine operating map: #5 */}
-      {tp && rpmOcc && (
-        <Section title="Turbo / Engine Operating Map — #5" accent="#7c3aed">
-          <div style={{fontSize:10,color:"#7c3aed",background:"#faf5ff",border:"1px solid #e9d5ff",borderRadius:6,padding:"7px 9px",marginBottom:10}}>
-            {tp._meta.finding}
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginBottom:14}}>
-            {["urban","mixed"].map(st => rpmOcc[st] ? (
-              <div key={st}>
-                <div style={{fontSize:11,fontWeight:700,color:"#0f172a",marginBottom:6,textTransform:"capitalize"}}>{st} — engine RPM occupancy (% of rpm ≥ 300 time, rpm ≥ 300 basis, 1 Hz grid)</div>
-                <table style={{width:"100%",borderCollapse:"collapse",fontSize:10}}>
-                  <thead>
-                    <tr style={{textAlign:"left",color:"#475569",borderBottom:"1px solid #e2e8f0"}}>
-                      <th style={{padding:"4px 6px"}}>RPM bin</th>
-                      <th style={{padding:"4px 6px"}}>Primary %</th>
-                      <th style={{padding:"4px 6px"}}>Aux %</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rpmOcc[st].bins.map((b,i)=>(
-                      <tr key={i} style={{borderBottom:"1px solid #f8fafc"}}>
-                        <td style={{padding:"4px 6px",color:"#334155"}}>{b}</td>
-                        <td style={{padding:"4px 6px",color:"#334155"}}>{rpmOcc[st].primaryPct[i]}</td>
-                        <td style={{padding:"4px 6px",color:"#6d28d9",fontWeight:600}}>{rpmOcc[st].auxPct[i]}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null)}
-          </div>
-          {boostRows.length > 0 && (
-            <>
-              <div style={{fontSize:11,fontWeight:700,color:"#0f172a",marginBottom:6}}>Boost vs engine RPM (pooled corpus, shared low/mid envelope)</div>
-              <div style={{overflowX:"auto"}}>
-                <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}>
-                  <thead>
-                    <tr style={{textAlign:"left",color:"#475569",borderBottom:"2px solid #e2e8f0"}}>
-                      <th style={{padding:"6px 8px"}}>RPM bin</th>
-                      <th style={{padding:"6px 8px"}}>n, primary / aux</th>
-                      <th style={{padding:"6px 8px"}}>Mean active boost (bar), primary → aux</th>
-                      <th style={{padding:"6px 8px"}}>Max boost (bar), primary → aux</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {boostRows.map((row,i)=>(
-                      <tr key={i} style={{borderBottom:"1px solid #f1f5f9", opacity: row.reliableAux?1:0.5}}>
-                        <td style={{padding:"6px 8px",fontWeight:600,color:"#0f172a"}}>{row.rpm}{!row.reliableAux && <span style={{fontSize:9,color:"#dc2626",marginLeft:4}}>aux n&lt;1000</span>}</td>
-                        <td style={{padding:"6px 8px",color:"#334155"}}>{row.primary.n} / {row.aux.n}</td>
-                        <td style={{padding:"6px 8px",color:"#334155"}}>{row.primary.meanActive} → <strong style={{color:"#6d28d9"}}>{row.aux.meanActive}</strong></td>
-                        <td style={{padding:"6px 8px",color:"#334155"}}>{row.primary.maxBoost} → <strong style={{color:"#6d28d9"}}>{row.aux.maxBoost}</strong></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
-          <div style={{fontSize:9,color:"#94a3b8",marginTop:6}}>{tp._meta.confound}</div>
-        </Section>
-      )}
-
-      {/* M132 — pure-electric (engine-off) movement + energy: #4 */}
-      {pe && (
-        <Section title="Pure-Electric (Engine-Off) Movement &amp; Energy — #4" accent="#7c3aed">
-          <div style={{fontSize:10,color:"#7c3aed",background:"#faf5ff",border:"1px solid #e9d5ff",borderRadius:6,padding:"7px 9px",marginBottom:10}}>
-            EV state = engine RPM ≤ 400. n_valid={pe._meta.nValid}/{pe._meta.nDrives} (ev_valid gates broken-odometer drives). {pe._meta.confound}
-          </div>
-
-          <div style={{fontSize:11,fontWeight:700,color:"#0f172a",marginBottom:6}}>EV traction share (matched)</div>
-          <div style={{overflowX:"auto",marginBottom:14}}>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}>
-              <thead>
-                <tr style={{textAlign:"left",color:"#475569",borderBottom:"2px solid #e2e8f0"}}>
-                  <th style={{padding:"6px 8px"}}>Stratum</th>
-                  <th style={{padding:"6px 8px"}}>Median EV dist %, primary → aux</th>
-                  <th style={{padding:"6px 8px"}}>Runs/10km, primary → aux</th>
-                  <th style={{padding:"6px 8px"}}>Run median km, primary → aux</th>
-                </tr>
-              </thead>
-              <tbody>
-                {["urban","mixed"].map(st => {
-                  const r = pe.byStratumTraction[st];
-                  if (!r || !r.aux || !r.aux.n) return null;
-                  return (
-                    <tr key={st} style={{borderBottom:"1px solid #f1f5f9"}}>
-                      <td style={{padding:"6px 8px",fontWeight:600,color:"#0f172a",textTransform:"capitalize"}}>{st} <span style={{color:"#94a3b8",fontWeight:400}}>(aux n={r.aux.n})</span></td>
-                      <td style={{padding:"6px 8px",color:"#334155"}}>{r.primary.medianPct}% → <strong style={{color:"#6d28d9"}}>{r.aux.medianPct}%</strong></td>
-                      <td style={{padding:"6px 8px",color:"#334155"}}>{r.primary.runsPer10km} → <strong style={{color:"#6d28d9"}}>{r.aux.runsPer10km}</strong></td>
-                      <td style={{padding:"6px 8px",color:"#334155"}}>{r.primary.runMedianKm} → <strong style={{color:"#6d28d9"}}>{r.aux.runMedianKm}</strong></td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          <div style={{fontSize:11,fontWeight:700,color:"#0f172a",marginBottom:6}}>EV energy intensity, raw (matched)</div>
-          <div style={{overflowX:"auto"}}>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}>
-              <thead>
-                <tr style={{textAlign:"left",color:"#475569",borderBottom:"2px solid #e2e8f0"}}>
-                  <th style={{padding:"6px 8px"}}>Stratum</th>
-                  <th style={{padding:"6px 8px"}}>Primary median (n)</th>
-                  <th style={{padding:"6px 8px"}}>e-4ORCE median (n; values)</th>
-                  <th style={{padding:"6px 8px"}}>MWU p</th>
-                </tr>
-              </thead>
-              <tbody>
-                {["urban","mixed"].map(st => {
-                  const r = pe.evEnergyIntensity[st];
-                  if (!r || !r.aux || !r.aux.n) return null;
-                  return (
-                    <tr key={st} style={{borderBottom:"1px solid #f1f5f9"}}>
-                      <td style={{padding:"6px 8px",fontWeight:600,color:"#0f172a",textTransform:"capitalize"}}>{st}</td>
-                      <td style={{padding:"6px 8px",color:"#334155"}}>{r.primary.median} kWh/100km <span style={{color:"#94a3b8"}}>(n={r.primary.n})</span></td>
-                      <td style={{padding:"6px 8px",color:"#6d28d9",fontWeight:600}}>{r.aux.median} kWh/100km <span style={{color:"#a78bfa"}}>(n={r.aux.n}; {r.aux.values.join(", ")})</span></td>
-                      <td style={{padding:"6px 8px",color: r.mwuP<0.05 ? "#dc2626":"#64748b"}}>{fmtMwuP(r.mwuP)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </Section>
-      )}
-    </>
-  );
-}
 
 /* ─── MAIN APP ───────────────────────────────────────────────────────────── */
 // ---- Seasonal cohort selector (5-mode global filter) — Phase-1 front-end.
@@ -13896,7 +13448,7 @@ function CompareControls({sel,onToggle}){
 
 export default function App() {
   const tabSlug = t => t.replace(/\s+/g, "-");
-  const [tab, setTab] = useState(() => { try { const h = (window.location.hash || "").replace(/^#/, ""); const hit = ["overview","charts","fuel","distribution","highway vs city","thermal","records","health","cross-vehicle","conclusions"].find(t => tabSlug(t) === h); return hit || "overview"; } catch (e) { return "overview"; } });
+  const [tab, setTab] = useState(() => { try { const h = (window.location.hash || "").replace(/^#/, ""); const hit = ["overview","charts","fuel","distribution","highway vs city","thermal","records","health","conclusions"].find(t => tabSlug(t) === h); return hit || "overview"; } catch (e) { return "overview"; } });
   // M774: the current tab is addressable (#thermal, #highway-vs-city, ...); failures (sandboxed or about:blank pages) are ignored.
   React.useEffect(() => { try { const h = "#" + tabSlug(tab); if (window.location.hash !== h) window.history.replaceState(null, "", h); } catch (e) {} }, [tab]);
   const [cohort, setCohort] = useState("all");
@@ -13910,7 +13462,7 @@ export default function App() {
   });
   const [showGlossary, setShowGlossary] = useState(false);
   const [sessionsExpanded, setSessionsExpanded] = useState(false);
-  const tabs = ["overview","charts","fuel","distribution","highway vs city","thermal","records","health","cross-vehicle","conclusions"];
+  const tabs = ["overview","charts","fuel","distribution","highway vs city","thermal","records","health","conclusions"];
   const typeColor = t => t==="city"?"#3b82f6":t==="highway"?"#f97316":"#eab308";
   // M31: shared lookup so narrative prose cites the same computed SoC-band
   // figures as the Comparison tab instead of separately hand-typed numbers
@@ -13963,9 +13515,9 @@ export default function App() {
       <CohortSelector cohort={cohort} setCohort={setCohort}/>
       {cohort==="compare" && <CompareControls sel={cmpSel} onToggle={cmpToggle}/>}
 
-      {/* M774: the ten tabs are grouped under six destinations (labels are not buttons; tab keys, order and button text are unchanged). */}
+      {/* M774: the nine tabs are grouped under five destinations (M805 removed Cross-vehicle; a group with no tab is not drawn) (labels are not buttons; tab keys, order and button text are unchanged). */}
       <nav className="xt-nav" aria-label="Dashboard sections">
-        {[["Summary",["overview","conclusions"]],["Battery & driving",["charts","distribution","highway vs city","records"]],["Fuel",["fuel"]],["Temperature",["thermal"]],["Battery health",["health"]],["Data & methods",["cross-vehicle"]]].map(([g,ts])=>(
+        {[["Summary",["overview","conclusions"]],["Battery & driving",["charts","distribution","highway vs city","records"]],["Fuel",["fuel"]],["Temperature",["thermal"]],["Battery health",["health"]]].filter(([g,ts])=>ts.length>0).map(([g,ts])=>(
           <div key={g} className="xt-nav-group" role="group" aria-label={g}>
             <div className="xt-nav-label">{g}</div>
             <div className="xt-nav-btns">
@@ -15171,11 +14723,7 @@ export default function App() {
       </>)}
 
       {/* ── CONCLUSIONS ── */}
-      {tab==="cross-vehicle"&&(<>
-        <CrossVehicle/>
-      </>)}
-
-      {tab==="conclusions"&&(<>
+            {tab==="conclusions"&&(<>
         <Section title="What the evidence supports" accent="#15803d" lead="Each statement below is one conclusion, the kind of evidence behind it (its label) and a link to the register group that holds the figures and caveats.">
           <div style={{fontSize:11,color:"#64748b",lineHeight:1.7,marginBottom:10}} data-conclusions-caveat="1">
             <p style={{marginTop:0}}>Each statement is qualified: open the evidence register for coverage, counts and intervals. A label is an evidence tier, not a confidence level. Corpus at build time: <MetricHighlight>{S.totalDrives}</MetricHighlight> logged front-wheel-drive drives, <MetricHighlight>{Math.round(S.totalKm).toLocaleString("en-US")} km</MetricHighlight>, <MetricHighlight>{S.totalHours.toFixed(0)} h</MetricHighlight> across {S.dateRange}; {S.eligibility?.analysisRows} clean drives after {S.eligibility?.canonicalExclusions} canonical exclusions. Each statement carries its evidence tier:</p>
@@ -15238,7 +14786,7 @@ export default function App() {
           </GeneralGroup>
 
           <GeneralGroup title="Study boundaries & transferability" evidence={["Validation, uncertainty & evidence limits"]}>
-            <GeneralConclusion status="limited" text={`This is single-vehicle observational telemetry over ${M294.dateRange} (${M294.regimesObserved} regimes analysed; Cold: ${M294.coldNote}), with an assumed pack capacity; the second vehicle is excluded and no cross-vehicle validation exists (its logs are shown descriptively on the Cross-vehicle tab and enter no estimate); it makes no fleet-level or causal claims and quotes no end-of-life year.`} />
+            <GeneralConclusion status="limited" text={`This is single-vehicle observational telemetry over ${M294.dateRange} (${M294.regimesObserved} regimes analysed; Cold: ${M294.coldNote}), with an assumed pack capacity; the second vehicle is excluded and no cross-vehicle validation exists (no second-vehicle result enters any estimate); it makes no fleet-level or causal claims and quotes no end-of-life year.`} />
             <GeneralConclusion status="limited" text={coldCoverageSentence()} />
           </GeneralGroup>
         </Section>
@@ -15925,11 +15473,11 @@ export default function App() {
                 <li>The physical generator-to-traction direct/buffered split, motor, inverter and wheel efficiency, and an engine BSFC surface: no generator-output, inverter or wheel power channel is logged (only the battery branch, polled asynchronously), and the reconstruction uses an assumed BSFC prior with only RPM occupancy logged; generator and traction quantities are reconstructed, model-derived estimates.</li>
                 <li>High-frequency pack DCIR: current and voltage are polled asynchronously at low rate, so the V-regression (voltage-sag) resistance is a load-, temperature- and cadence-sensitive proxy however many rows the fit has.</li>
                 <li>Separate heat capacity and cooling conductance: a one-pole thermal response with unknown heat input, airflow/HVAC state and parking history does not separate them.</li>
-                <li>Winter consumption or winter ageing: the Cold class (ambient &le;5 &deg;C, at the class boundary, uncalibrated vehicle reading) is {S.cohortMeta?.cold?.observed ?? 0} drive{(S.cohortMeta?.cold?.observed ?? 0)===1?"":"s"} on {S.cohortMeta?.cold?.nDaysObserved ?? 0} date{(S.cohortMeta?.cold?.nDaysObserved ?? 0)===1?"":"s"}{coldObservedInfo().dates.length?` (${coldObservedInfo().dates.join(", ")})`:""}. Fleet-wide AWD/FWD effects: the e-4ORCE AWD cross-vehicle rail is one separate, sparse vehicle segregated from the primary corpus.</li>
+                <li>Winter consumption or winter ageing: the Cold class (ambient &le;5 &deg;C, at the class boundary, uncalibrated vehicle reading) is {S.cohortMeta?.cold?.observed ?? 0} drive{(S.cohortMeta?.cold?.observed ?? 0)===1?"":"s"} on {S.cohortMeta?.cold?.nDaysObserved ?? 0} date{(S.cohortMeta?.cold?.nDaysObserved ?? 0)===1?"":"s"}{coldObservedInfo().dates.length?` (${coldObservedInfo().dates.join(", ")})`:""}. Fleet-wide AWD/FWD effects: there is no second vehicle in the study.</li>
                 <li>A causal controller reason from RPM, SoC or boost association, or the cause of an observed speed or run boundary from where a classifier mask ends.</li>
               </ul>
             </div>
-            <p style={{marginTop:0}}>This study is single-vehicle observational telemetry with sparse e-4ORCE cross-validation only — no laboratory or workshop battery measurement, no matched-route or multi-vehicle experiment, no direct chemistry or verified-capacity measurement, and no causal or fleet-level claim.</p>
+            <p style={{marginTop:0}}>This study is single-vehicle observational telemetry — no laboratory or workshop battery measurement, no matched-route or multi-vehicle experiment, no direct chemistry or verified-capacity measurement, and no causal or fleet-level claim.</p>
             {S.oemTechReview && (
             <p><strong style={{color:"#15803d"}}>Manufacturer-literature cross-check:</strong> {S.oemTechReview._provenance} Six comparisons were made between the manufacturer's technical literature and this study's own pipeline-computed outputs. Each is cited where it is relevant. They are the series-hybrid topology (Architecture section) and the {S.oemTechReview.generatorMotorGap?.generatorKw}/{S.oemTechReview.generatorMotorGap?.frMotorKw} kW generator/motor gap, used as a specification-level anchor for the buffer role (Architecture section). Next come the {S.oemTechReview.fixedPointOperation?.bestThermalRpm} rpm best-thermal fixed point and the {S.oemTechReview.engineFloor?.statedFloorRpm}+ rpm floor, compared with the engine-speed occupancy logged in this corpus (Engine RPM Distribution section). Then the manufacturer's description of torque blending, battery first and engine second, is compared with the blend-share finding (Power Blending section). Then the {S.oemTechReview.maxOutputPoint?.kw} kW / {S.oemTechReview.maxOutputPoint?.rpm} rpm rated maximum-output point is compared with the top-speed plateau (nearLimiter panel). Last, the electric-controlled brake that the manufacturer describes for dissipating regeneration after a full charge is compared with this corpus's own motored-dissipation signature (Buffer-Saturation Dissipation section, with a caveat that the residual mechanism is unresolved). <strong style={{color:"#0f172a"}}>What this source does NOT confirm:</strong> {(S.oemTechReview.notConfirmedByThisSource?.items||[]).map((it,i)=>(<span key={i}>{it}{i<((S.oemTechReview.notConfirmedByThisSource?.items||[]).length-1)?"; ":". "}</span>))}Pack capacity, cell chemistry, and every degradation-rate figure in this study remain exactly as they stood before this cross-check (unaffected, not corroborated).</p>)}
             <p><strong style={{color:"#fbbf24"}}>Accepted but not yet actionable:</strong> a controlled capacity/HPPC reference campaign (the only route to a defensible SOH baseline), a full winter of cold-start logging, parked pack-temperature and SoC-at-rest series for the calendar-aging model, and multi-vehicle replication. Until the first two exist, this study reports <strong>how hard the battery has been worked and {spreadSpans()===false?"that the cell-spread proxy shows a "+spreadDir()+" conditional slope (not a capacity or SOH change)":"that no degradation trend is resolved in this window"}</strong> — it does not, and cannot, translate that into an 80% SOH date.</p>
