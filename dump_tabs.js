@@ -14,7 +14,7 @@ const leaves=[];
   for(const b of btns().filter(b=>!TABS.includes(b.textContent.trim().toLowerCase())&&!b.hasAttribute('data-cohort-btn')&&!b.hasAttribute('data-cmp-btn')&&/▸|▶|show|expand|more|details/i.test(b.textContent)).slice(0,150)){click(b);await sleep(3);}
   await sleep(120);
   for(const m of ['all','warm','shoulder','cold','compare']){const b=d.querySelector(`button[data-cohort-btn="${m}"]`);if(!b||b.disabled)continue;click(b);await sleep(180);
-   const cl=d.getElementById('root').cloneNode(true);cl.querySelectorAll('script,style').forEach(x=>x.remove());
+   const cl=d.getElementById('root').cloneNode(true);cl.querySelectorAll('script,style,[data-reader-guide]').forEach(x=>x.remove());
    fs.writeFileSync(`tabtext/${t.replace(/ /g,'_')}__${m}.txt`,cl.textContent);
    // M368 (gate A3): per-LEAF own text (table cells are not concatenated) carrying a number with >=5 decimals
    for(const el of d.getElementById('root').querySelectorAll('*')){if(el.tagName==='SCRIPT'||el.tagName==='STYLE')continue;

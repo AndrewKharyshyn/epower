@@ -6,8 +6,8 @@ Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.htm
 | Order | Milestone | Type | Content | Gate |
 |---|---|---|---|---|
 | 0 | M803 (in review) | wording | Conclusions W1-W4: regime tier, bound cold sentence, second-vehicle entry removed | CI green, owner "green" |
-| 1 | M804 | wording | Cold wording: `M294.coldNote` follows `cohortMeta.cold.inferenceAvailable` (about 8 uses); replace the false "no cold-pack thermal behaviour observed" (coldest probe 1 C, Nov 08); bound urban share (`cohortMeta.cold.routeMix` are rounded percentages of Cold drives, the earlier "99 vs 77" note was a rounding misreading); check "all six indicators are warm-season baselines" | Director wording review |
-| 2 | M805 | structure | Discontinue the second vehicle and the Cross-vehicle tab (owner 2026-11-29): tab, nav, tab-list tests (M774), remaining text; record in `CLAUDE.md` Owner decisions; Director decides whether `crossVehicle` and its stage stay dormant or go | Director review |
+| 1 | M804 (done) | wording | Cold wording: `M294.coldNote` follows `cohortMeta.cold.inferenceAvailable` (about 8 uses); replace the false "no cold-pack thermal behaviour observed" (coldest probe 1 C, Nov 08); bound urban share (`cohortMeta.cold.routeMix` are rounded percentages of Cold drives, the earlier "99 vs 77" note was a rounding misreading); check "all six indicators are warm-season baselines" | Director wording review |
+| 2 | M805 (done) | structure | Discontinue the second vehicle and the Cross-vehicle tab (owner 2026-11-29): tab, nav, tab-list tests (M774), remaining text; record in `CLAUDE.md` Owner decisions; Director decides whether `crossVehicle` and its stage stay dormant or go | Director review |
 | 3 | M806 | Wave D | Battery & driving: Charts, Distribution (battery part), Highway vs city | Director wording review per tab |
 | 4 | M807 | Wave D | Fuel | same |
 | 5 | M808 | Wave D | Temperature (includes the heat-soak fit-quality disclosure decision, item F1) | same |
@@ -35,3 +35,6 @@ M119 refit and the clean-room raw-to-master rebuild; regeneration stage MF; PCL-
 
 ## 4. Rules that apply to every milestone
 Numbers from `S.*` keys only; wording ladder (no "typical", no "measured" for logged, app-calculated or model-derived quantities, "at least" for cloud movement, "not established" is not "no degradation", no battery-life conclusion); old wordings added to `language_gate.py` with the milestone id; the dashboard change rule (send the rendered file, commit with sources); one PR per milestone, merge commit, tag `M###`.
+
+## 5. Follow-ups filed by the M806 Director review
+F12 reorder the Battery & driving sections by reader question and move the thermal and fuel sections (with M807/M808); F13 representative-drive buffering figure (with F3); F14 shared speed-band scales and above-130 km/h coverage (new figures, own specs).
