@@ -194,7 +194,7 @@ function coldObservedInfo(){
   const cm = (S.cohortMeta && S.cohortMeta.cold) || {};
   const rows = ((S.ambientTable && S.ambientTable.rows) || []).filter(r => r.c === "cold");
   const dates = [...new Set(rows.map(r => r.d))];
-  return { n: (cm.nObserved != null ? cm.nObserved : rows.length), dates, ambC: rows.map(r => r.m).filter(x => x != null) };
+  return { n: (cm.observed != null ? cm.observed : (cm.nObserved != null ? cm.nObserved : rows.length)), dates, ambC: rows.map(r => r.m).filter(x => x != null) };
 }
 const M294 = (() => {
   const mc = S.metricConvention || {};
@@ -240,7 +240,7 @@ const M294 = (() => {
     dateRange: dr,
     regimesObserved: regimes.length ? regimes.join("/") : "—",
     coldObserved: (cc.cold || 0) > 0,
-    coldNote: (() => { const o = coldObservedInfo(); return `${o.n} observed ${o.n === 1 ? "drive" : "drives"}${o.dates.length ? ` on ${o.dates.length} ${o.dates.length === 1 ? "date" : "dates"} (${o.dates.join(", ")})` : ""}, below the minimum support (descriptive only, no statistics)`; })(),
+    coldNote: (() => { const o = coldObservedInfo(), cm = (S.cohortMeta && S.cohortMeta.cold) || {}; if (cm.inferenceAvailable) return `${o.n} observed ${o.n === 1 ? "drive" : "drives"} on ${cm.nDaysObserved} ${cm.nDaysObserved === 1 ? "day" : "days"} (${cm.dateFrom} to ${cm.dateTo}); exploratory (M608)`; return `${o.n} observed ${o.n === 1 ? "drive" : "drives"}${o.dates.length ? ` on ${o.dates.length} ${o.dates.length === 1 ? "date" : "dates"} (${o.dates.join(", ")})` : ""}, below the minimum support (descriptive only, no statistics)`; })(),
     packTempMin: ((S.records || []).find(r => r.metric === "Battery temp min") || {}).value || "\u2014",
   };
 })();
@@ -397,8 +397,11 @@ function GeneralConclusion({ status, text, metric }) {
     </div>
   );
 }
+// M804: bound cold-coverage facts (coldest single pack-probe reading, recorded sub-zero starts); replaces stale "no cold-pack behaviour" wordings.
+function coldProbeSentence(){ const r=((S.records||[]).find(x=>x.metric==="Battery temp min"))||null; if(!r||!r.value) return "The coldest pack-probe reading is not available in this build."; const pm=/pack mean (-?\d+(?:\.\d+)?)\s*°?C/.exec(r.note||""); return `The coldest single pack-probe reading logged was ${r.value} (drive ${r.drive}${pm?`; pack mean ${pm[1]} °C on that drive`:""}); pack behaviour below that is not observed.`; }
+function subZeroStarts(){ const rows=((S.ambientTable&&S.ambientTable.rows)||[]).filter(r=>r.m!=null&&r.m<0); return {n:rows.length, days:new Set(rows.map(r=>r.d)).size}; }
 // M803: bound cold-coverage statement (replaces the stale "winter cold-start not yet captured" wording).
-function coldCoverageSentence(){ const c=S.cohortMeta&&S.cohortMeta.cold, r=S.ambientTable&&S.ambientTable.rangeC; if(!c||c.observed==null||!r||r[0]==null) return "Cold-class coverage is not available in this build."; return `The Cold thermal class is observed on ${c.observed} drives on ${c.nDaysObserved} days (${c.dateFrom} to ${c.dateTo}) and is exploratory. No drive has a recorded start ambient below ${r[0]} °C, so behaviour below that ambient is not established.`; }
+function coldCoverageSentence(){ const c=S.cohortMeta&&S.cohortMeta.cold, r=S.ambientTable&&S.ambientTable.rangeC; if(!c||c.observed==null||!r||r[0]==null) return "Cold-class coverage is not available in this build."; return `The Cold thermal class is observed on ${c.observed} drives on ${c.nDaysObserved} days (${c.dateFrom} to ${c.dateTo}) and is exploratory; ${c.routeMix&&c.routeMix.urban!=null?`${c.routeMix.urban} % of them are urban by drive type (rounded). `:""}No drive has a recorded start ambient below ${r[0]} °C, so behaviour below that ambient is not established.`; }
 // M802: opens the evidence-register disclosure and scrolls to the register group a conclusion group rests on.
 function openRegisterGroup(t){ try{ const d=document.querySelector("[data-register-details]"); if(d) d.open=true; const el=document.getElementById(regGroupId(t)); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}); }catch(e){} }
 function GeneralGroup({ title, evidence, children }) {
@@ -717,7 +720,7 @@ const GLOSSARY_ABBR = [
   ["EFC (Rainflow)","A separate cycle count from ASTM-style rainflow decomposition of the raw SoC trace \u2014 sums counted depth-of-discharge (DoD) fractions rather than integrating current. Differs from FCE / standard EFC on this corpus by " + (S.ledgerCrossCheck?.matchedAll ? Math.abs(S.ledgerCrossCheck.matchedAll.excessPct).toFixed(1) + "% (" + (S.ledgerCrossCheck.matchedAll.excessPct > 0 ? "above" : "below") + " coulometric FCE on the current exposure reference; the sign and size depend on the reference)" : "a few percent") + "; a definitional offset (different algorithm, different signal path), not a measurement disagreement."],
   ["SOH","State of Health \u2014 remaining capacity/performance vs new (%). The 80% figure used here is generic guidance, not a pack rating."],
   ["CI","Confidence Interval \u2014 the plausible range; one that spans zero means 'not distinguishable from no effect.'"],
-  ["C-rate","Charge/discharge current relative to pack capacity (1C = full pack in 1 h). Cold-pack C-rate is not observed in this corpus."],
+  ["C-rate","Charge/discharge current relative to pack capacity (1C = full pack in 1 h). "+`${M294.nColdPts} of ${M294.nPts} co-timed points lie below the ${M294.coldC} °C reference zone (derived with the assumed pack capacity).`],
   ["DCIR","DC internal resistance from a current step; only a proxy exists here (voltage and current are on separate timestamps)."],
   ["IQR","Interquartile Range \u2014 the middle 50% (25th\u201375th percentile)."],
 ];
@@ -2844,7 +2847,7 @@ function CycleProjectionChart() {
     }, {
       t: "Temperature",
       c: "#b45309",
-      d: "Warm-season thermal exposure comes from logged BMS sensor readings; the cold-season tail is modeled because representative cold-pack data is absent."
+      d: "Warm-season thermal exposure comes from logged BMS sensor readings; the cold-season tail beyond the observed Cold class is assumption-driven and not validated against cold-pack data."
     }, {
       t: "Calendar aging",
       c: "#0d9488",
@@ -2928,7 +2931,7 @@ function CycleProjectionChart() {
         color: "#334155",
         lineHeight: 1.6
       }
-    }, /*#__PURE__*/React.createElement("li", null, "Current capacity loss in Ah, kWh or percent."), /*#__PURE__*/React.createElement("li", null, "Current battery state-of-health (SOH)."), /*#__PURE__*/React.createElement("li", null, "The year the battery reaches 80% capacity."), /*#__PURE__*/React.createElement("li", null, "A validated battery-replacement date."), /*#__PURE__*/React.createElement("li", null, "The effect of winter operation until cold-pack data is collected."), /*#__PURE__*/React.createElement("li", null, "Fleet-wide battery durability from one primary vehicle.")))), /*#__PURE__*/React.createElement("div", {
+    }, /*#__PURE__*/React.createElement("li", null, "Current capacity loss in Ah, kWh or percent."), /*#__PURE__*/React.createElement("li", null, "Current battery state-of-health (SOH)."), /*#__PURE__*/React.createElement("li", null, "The year the battery reaches 80% capacity."), /*#__PURE__*/React.createElement("li", null, "A validated battery-replacement date."), /*#__PURE__*/React.createElement("li", null, "The effect of operation below the recorded ambient and pack-temperature floor."), /*#__PURE__*/React.createElement("li", null, "Fleet-wide battery durability from one primary vehicle.")))), /*#__PURE__*/React.createElement("div", {
       style: {
         marginTop: 10,
         background: "#f8fafc",
@@ -4755,7 +4758,7 @@ function WarmupCurve() {
             Reaching {op}&#176;C (M173, all cold+warm drives, native drive-type class): urban {_h80.urban||"\u2014"}; mixed {_h80.mixed||"\u2014"}; mixed highway {_h80.mixed_highway||"\u2014"}; highway {_h80.highway||"\u2014"}.
           </div>
         )}
-        <div style={{marginTop:4,fontSize:9,color:"#94a3b8"}}>Distance-from-start is speed-integrated on the 1 Hz grid; each class point requires &#8805;{wc.minN} drives. Winter sub-zero cold-starts remain absent — the coldest observed anchor is ~{Math.min(...series.map(s=>s.d.points[0].med))}&#176;C.</div>
+        <div style={{marginTop:4,fontSize:9,color:"#94a3b8"}}>Distance-from-start is speed-integrated on the 1 Hz grid; each class point requires &#8805;{wc.minN} drives. Recorded sub-zero starts: {subZeroStarts().n} on {subZeroStarts().days} {subZeroStarts().days===1?"day":"days"}; the coldest observed anchor is ~{Math.min(...series.map(s=>s.d.points[0].med))}&#176;C.</div>
       </div>
     </div>
   );
@@ -5553,7 +5556,7 @@ function HealthStatusCard(){
      t:`An apparent scale of the logged BMS SoC is estimable${S.capacityBasis?.ahPer100?.point!=null ? ": "+S.capacityBasis.ahPer100.point+" Ah ("+S.capacityBasis.kWhPer100?.point+" kWh) per 100 SoC points, day-bootstrap 95% CI ["+S.capacityBasis.ahPer100.bootstrapCI95?.join(", ")+"] Ah / ["+S.capacityBasis.kWhPer100?.bootstrapCI95?.join(", ")+"] kWh, "+S.capacityBasis.population?.nDrives+" drives on "+S.capacityBasis.population?.nDays+" days ("+S.capacityBasis.population?.nEvents?.toLocaleString("en-US")+" events), range over the method variants ["+S.capacityBasis.ahPer100.methodRange?.join(", ")+"] Ah" : ""}. It is the scale of the logged signal, not full capacity, accessible capacity or state of health: physical full capacity and capacity fade are not identified (passive OBD logging never leaves the SoC window, so no relaxed-OCV coulomb count exists; current-sensor gain and any BMS SoC remapping are not separable). It does not show whether 2.1 kWh is a gross capacity and the fitted scale the usable part, and 2.1 kWh stays an assumed constant. The 5 Ah figure is a documentary reference (the manufacturer's Article 10 disclosure), not a pack test of this vehicle.`},
     {k:"Cool-pack charging exposure", ev:"observed exposure / outcome unobserved",
      g:<span style={{fontSize:9,color:"#334155"}}>peaks &lt;{M294.coldC}°C: {M294.coldSentence}</span>,
-     t:`coldest co-timed ${M294.minPtT}°C; plating occurrence and winter cold-pack behaviour unmeasured (Cold class: ${S.cohortMeta?.cold?.observed ?? 0} observed drives, ${S.cohortMeta?.cold?.eligibleForCohortView ?? 0} analysed as a cohort).`},
+     t:`coldest co-timed ${M294.minPtT}°C; plating occurrence is unmeasured (no plating channel) and behaviour below the coldest co-timed point is not observed (Cold class: ${S.cohortMeta?.cold?.observed ?? 0} observed drives, ${S.cohortMeta?.cold?.eligibleForCohortView ?? 0} analysed as a cohort).`},
   ];
   return <div data-health-status-card="1" style={{overflowX:"auto"}}>
     <table style={{width:"100%",borderCollapse:"collapse",fontSize:10}}>
@@ -15253,7 +15256,7 @@ export default function App() {
               title="The traction battery behaves as a power buffer, not an energy reservoir"
               metric={`gross throughput ${M294.grossKwh?.toLocaleString("en-US")} kWh = ${M294.grossOverDischarge}× gross discharge (${M294.dischargeKwh?.toLocaleString("en-US")} kWh) · charge/discharge ${M294.chargeOverDischarge}`}
               text="Propulsion energy comes from fuel via the generator. The pack repeatedly absorbs and releases short bursts to balance power. Gross throughput (charge plus discharge) is about twice gross discharge because charge and discharge are nearly equal. The per-drive SoC change is small by comparison, so the pack ends near where it began. Net SoC change is a percentage, not an energy, and is not converted to kWh without a capacity/OCV model."
-              caveat={`One vehicle, ${S.dateRange}; ${S.cohortMeta?.warm?.observed ?? "—"} Warm, ${S.cohortMeta?.shoulder?.observed ?? "—"} Shoulder and ${S.cohortMeta?.cold?.observed ?? "—"} Cold observed drives; winter cold-pack behaviour is unobserved. This interprets a usage pattern and was not tested against an alternative such as a controller SoC policy. It is not a measured chemistry or capacity. Pack kWh (integrated from logged BMS V and I) do not depend on pack capacity; GTC/FCE and C-rate are normalised by ${xbRated() ? "the rated 5 Ah reference (documentary) and scale inversely with it" : "the unverified 2.1 kWh constant and scale with it"}; rainflow EFC uses SoC percentage amplitudes and does not.`}
+              caveat={`One vehicle, ${S.dateRange}; ${S.cohortMeta?.warm?.observed ?? "—"} Warm, ${S.cohortMeta?.shoulder?.observed ?? "—"} Shoulder and ${S.cohortMeta?.cold?.observed ?? "—"} Cold observed drives; pack behaviour below the coldest logged probe reading is not observed. This interprets a usage pattern and was not tested against an alternative such as a controller SoC policy. It is not a measured chemistry or capacity. Pack kWh (integrated from logged BMS V and I) do not depend on pack capacity; GTC/FCE and C-rate are normalised by ${xbRated() ? "the rated 5 Ah reference (documentary) and scale inversely with it" : "the unverified 2.1 kWh constant and scale with it"}; rainflow EFC uses SoC percentage amplitudes and does not.`}
             />
             <ConclusionItem status="derived"
               title="High-speed engine-on discharge is consistent with control strategy, not generator saturation"
@@ -15365,7 +15368,7 @@ export default function App() {
               title="Pack thermal soft ceiling under sustained highway load"
               metric={`peak ${S.tPeakC}\u00B0C hottest probe / ${S.tPeakPackMeanC}\u00B0C pack-mean maximum, each its own maximum in the drive (${S.tPeakDrive})`}
               text={`Under sustained highway load the hottest probe holds ${S.thermalHighwayBand?.highwayLoC}\u2013${S.thermalHighwayBand?.highwayHiC}\u00B0C (median ${S.thermalHighwayBand?.highwayMedianC}\u00B0C), running a small, consistent ~${S.thermalHighwayBand?.gapMedianC}\u00B0C above the 4-sensor mean. Observed exposure only: no applicable pack-specific thermal margin is established by these logs.`}
-              coverage={`Observed ${M294.dateRange} temperature regimes (${M294.regimesObserved} analysed; Cold: ${M294.coldNote}); no cold-pack thermal behaviour observed.`}
+              coverage={`Observed ${M294.dateRange} temperature regimes (${M294.regimesObserved} analysed; Cold: ${M294.coldNote}). ${coldProbeSentence()}`}
             />
             <ConclusionItem status="modelled"
               title="Pack warm-up is fast relative to inter-drive cooling (descriptive; soak fit unvalidated)"
@@ -15563,7 +15566,7 @@ export default function App() {
             <p>• <strong style={{color:"#0f172a"}}>What this section does.</strong> The study estimates the energy exchanged by the battery and counts gross throughput against the selected reference ({xbRefText()}). The optional scenarios below depend on assumed inputs. Battery life or remaining capacity would need pack-specific evidence that this corpus does not contain.</p>
             <p>• <strong style={{color:"#0f172a"}}>Three battery metrics answer three different questions.</strong> <strong style={{color:"#4ade80"}}>Net discharge</strong> (net SoC change per km) shows SoC drift only; it is a signed balance, not a measure of load. Gross discharge per 100 km shows the work the battery delivered. <strong style={{color:"#fbbf24"}}>Gross throughput</strong> (discharge plus charge through the cells) shows cycling and wear. None of them is a fuel-efficiency figure. The logged fuel rate is app-calculated (air-flow based) and covers only a subset of drives, and generator output is inferred, not logged.</p>
             <p>• <strong style={{color:"#0f172a"}}>No crossing year is quoted.</strong> The study reports the Selected-blend accumulation <em>rate</em> and its climatic-stress modelling. Turning that rate into years would need a verified threshold and a validated end-of-life, which the corpus does not provide.</p>
-            <p>• <strong style={{color:"#0f172a"}}>Drive mix.</strong> Each drive is classed by the share of its moving time spent at highway or urban speed. The Selected mix is {S.observedMix?.selectedShare.highway}/{S.observedMix?.selectedShare.city}/{S.observedMix?.selectedShare.mixed} highway/urban/mixed (highway-dominant). Every cycle-intensity input is {M294.dateRange} data only ({M294.regimesObserved} analysed; Cold: {M294.coldNote}). <span style={{color:"#fbbf24"}}>Winter cold-start driving is the largest known gap: no sub-zero mornings or cold-pack C-rate demand are logged, and whether short winter trips reach engine optimum is unobserved. It is NOT included in this number.</span> The calendar-aging scenario is assumption-driven and separate from winter driving stress. Until winter data exists, the warm-season rate describes warm-season exposure only. It is neither a bound on annual intensity nor a life estimate.</p>
+            <p>• <strong style={{color:"#0f172a"}}>Drive mix.</strong> Each drive is classed by the share of its moving time spent at highway or urban speed. The Selected mix is {S.observedMix?.selectedShare.highway}/{S.observedMix?.selectedShare.city}/{S.observedMix?.selectedShare.mixed} highway/urban/mixed (highway-dominant). Every cycle-intensity input is {M294.dateRange} data only ({M294.regimesObserved} analysed; Cold: {M294.coldNote}). <span style={{color:"#fbbf24"}}>Cold-start coverage below the recorded floor is the largest known gap: {subZeroStarts().n} recorded sub-zero {subZeroStarts().n===1?"start":"starts"} on {subZeroStarts().days} {subZeroStarts().days===1?"day":"days"}, the coldest co-timed C-rate point is {M294.minPtT} °C, and whether short winter trips reach engine optimum is not observed. It is NOT included in this number.</span> The calendar-aging scenario is assumption-driven and separate from winter driving stress. Until winter data exists, the warm-season rate describes warm-season exposure only. It is neither a bound on annual intensity nor a life estimate.</p>
             <Collapsible title="Optional literature-based scenarios and damage cross-checks (unvalidated for this pack; no lifespan, crossing-year or SOH claim): expand for the scenario details" subtitle={`Calendar-aging scenario, cycle-throughput accumulation, rainflow damage-weighted and SoC-window cross-checks. The activation energy, the damage exponent and the ${S.scenarioThresholdGtc?.toLocaleString("en-US") ?? "—"}-turnover reference are literature or planning values, not validated for this pack; none of them is a lifespan estimate. Optional reading.`}>
               <div style={{fontSize:11,color:"#64748b",lineHeight:1.8}}>
               <p style={{paddingLeft:12}}>↑ <strong style={{color:"#a78bfa"}}>Calendar-aging scenario</strong> (a monthly Arrhenius-type model with an assumed activation energy; a scenario, not a measurement, and not validated for this pack). Under those assumptions cold winters (regional Jan {S.seasonalLife?.monthly?.find(m=>m.month==="Jan")?.tAmbC}°C → {S.seasonalLife?.monthly?.find(m=>m.month==="Jan")?.calendarFactor}× relative rate) offset warm summers (Jul {S.seasonalLife?.monthly?.find(m=>m.month==="Jul")?.tAmbC}°C → {S.seasonalLife?.monthly?.find(m=>m.month==="Jul")?.calendarFactor}×), giving a net annual factor of {S.seasonalLife?.calendarAnnualFactor}× the 25°C isothermal reference. <strong>These are calendar-only scenarios, distinct from the cycle-life projection.</strong></p>
@@ -15713,7 +15716,7 @@ export default function App() {
 
           {/* ── What this batch cannot show ─────────────────────────────────── */}
           <div style={{marginTop:8,padding:"10px 12px",background:"#f8fafc",borderRadius:8,fontSize:10,color:"#64748b",lineHeight:1.7}}>
-            <strong style={{color:"#64748b"}}>What this dataset cannot show.</strong> All six indicators above are warm-season baselines. Low temperature is generally associated with higher internal resistance (literature expectation, not observed in this corpus), so the behaviour of every indicator above at start ambients below the recorded floor ({S.ambientTable?.rangeC?.[0]} °C) is not established, which is a main gap. The sustained 140+ km/h load regime, where power fade is most consequential, remains uncaptured as a hold: 140+ km/h has been reached only transiently ({S.highSpeedCensus?.bands?.find(b=>b.kmh===140)?.totalS ?? "—"} s total, longest continuous streak {S.highSpeedCensus?.bands?.find(b=>b.kmh===140)?.maxStreakS ?? "—"} s — high-speed census). And because V and I are logged on separate polling timestamps in this export, a precise DC internal-resistance figure cannot be isolated; the voltage-sag proxy is order-of-magnitude only, so the resistance axis must be tracked through voltage-sag-under-matched-load and the vreg proxy trend rather than a single absolute number.
+            <strong style={{color:"#64748b"}}>What this dataset cannot show.</strong> The six indicator baselines are pooled over the whole corpus, which includes {S.cohortMeta?.cold?.observed} Cold-class drives; no indicator is reported per thermal class, and the intake-air indicator has {S.meta?.intakeAir?.byCohort?.cold?.nDrivesValid ?? "—"} valid Cold-class drives. Low temperature is generally associated with higher internal resistance (literature expectation, not observed in this corpus), so the behaviour of every indicator above at start ambients below the recorded floor ({S.ambientTable?.rangeC?.[0]} °C) is not established, which is a main gap. The sustained 140+ km/h load regime, where power fade is most consequential, remains uncaptured as a hold: 140+ km/h has been reached only transiently ({S.highSpeedCensus?.bands?.find(b=>b.kmh===140)?.totalS ?? "—"} s total, longest continuous streak {S.highSpeedCensus?.bands?.find(b=>b.kmh===140)?.maxStreakS ?? "—"} s — high-speed census). And because V and I are logged on separate polling timestamps in this export, a precise DC internal-resistance figure cannot be isolated; the voltage-sag proxy is order-of-magnitude only, so the resistance axis must be tracked through voltage-sag-under-matched-load and the vreg proxy trend rather than a single absolute number.
           </div>
         </Section>
 
