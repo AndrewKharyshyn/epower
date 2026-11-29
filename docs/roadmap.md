@@ -8,7 +8,7 @@ Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.htm
 | 0 | M803 (in review) | wording | Conclusions W1-W4: regime tier, bound cold sentence, second-vehicle entry removed | CI green, owner "green" |
 | 1 | M804 (done) | wording | Cold wording: `M294.coldNote` follows `cohortMeta.cold.inferenceAvailable` (about 8 uses); replace the false "no cold-pack thermal behaviour observed" (coldest probe 1 C, Nov 08); bound urban share (`cohortMeta.cold.routeMix` are rounded percentages of Cold drives, the earlier "99 vs 77" note was a rounding misreading); check "all six indicators are warm-season baselines" | Director wording review |
 | 2 | M805 (done) | structure | Discontinue the second vehicle and the Cross-vehicle tab (owner 2026-11-29): tab, nav, tab-list tests (M774), remaining text; record in `CLAUDE.md` Owner decisions; Director decides whether `crossVehicle` and its stage stay dormant or go | Director review |
-| 3 | M806 | Wave D | Battery & driving: Charts, Distribution (battery part), Highway vs city | Director wording review per tab |
+| 3 | M806 (done) | Wave D | Battery & driving: Charts, Distribution (battery part), Highway vs city | Director wording review per tab |
 | 4 | M807 | Wave D | Fuel | same |
 | 5 | M808 | Wave D | Temperature (includes the heat-soak fit-quality disclosure decision, item F1) | same |
 | 6 | M809 | Wave D | Battery health (keeps "not established" visible; no degradation or life wording) | same |
