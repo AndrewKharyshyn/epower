@@ -397,6 +397,8 @@ function GeneralConclusion({ status, text, metric }) {
     </div>
   );
 }
+// M803: bound cold-coverage statement (replaces the stale "winter cold-start not yet captured" wording).
+function coldCoverageSentence(){ const c=S.cohortMeta&&S.cohortMeta.cold, r=S.ambientTable&&S.ambientTable.rangeC; if(!c||c.observed==null||!r||r[0]==null) return "Cold-class coverage is not available in this build."; return `The Cold thermal class is observed on ${c.observed} drives on ${c.nDaysObserved} days (${c.dateFrom} to ${c.dateTo}) and is exploratory. No drive has a recorded start ambient below ${r[0]} °C, so behaviour below that ambient is not established.`; }
 // M802: opens the evidence-register disclosure and scrolls to the register group a conclusion group rests on.
 function openRegisterGroup(t){ try{ const d=document.querySelector("[data-register-details]"); if(d) d.open=true; const el=document.getElementById(regGroupId(t)); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}); }catch(e){} }
 function GeneralGroup({ title, evidence, children }) {
@@ -15208,7 +15210,7 @@ export default function App() {
           </GeneralGroup>
 
           <GeneralGroup title="Driving-condition effects" evidence={["Validation, uncertainty & evidence limits"]}>
-            <GeneralConclusion status="measured" text="Operating regime is sequenced, not random: same-type drives cluster together above the independence baseline across the logged period." metric={`κ=${S.regimeTransition?.persistence?.kappa}`} />
+            <GeneralConclusion status="derived" text="Operating regime is sequenced, not random: same-type drives cluster together above the independence baseline across the logged period." metric={`κ=${S.regimeTransition?.persistence?.kappa}`} />
           </GeneralGroup>
 
           <GeneralGroup title="Thermal behaviour" evidence={["Thermal behaviour"]}>
@@ -15233,8 +15235,8 @@ export default function App() {
           </GeneralGroup>
 
           <GeneralGroup title="Study boundaries & transferability" evidence={["Validation, uncertainty & evidence limits"]}>
-            <GeneralConclusion status="limited" text={`This is single-vehicle observational telemetry over ${M294.dateRange} (${M294.regimesObserved} regimes analysed; Cold: ${M294.coldNote}), with an assumed pack capacity and only sparse second-vehicle cross-validation; it makes no fleet-level or causal claims and quotes no end-of-life year.`} />
-            <GeneralConclusion status="limited" text="Winter cold-start driving — the highest-priority gap — is not yet captured and may be added naturally in later months as a future extension." />
+            <GeneralConclusion status="limited" text={`This is single-vehicle observational telemetry over ${M294.dateRange} (${M294.regimesObserved} regimes analysed; Cold: ${M294.coldNote}), with an assumed pack capacity; the second vehicle is excluded and no cross-vehicle validation exists (its logs are shown descriptively on the Cross-vehicle tab and enter no estimate); it makes no fleet-level or causal claims and quotes no end-of-life year.`} />
+            <GeneralConclusion status="limited" text={coldCoverageSentence()} />
           </GeneralGroup>
         </Section>
 
@@ -15413,10 +15415,10 @@ export default function App() {
           </EvidenceGroup>
 
           <EvidenceGroup title="Validation, uncertainty & evidence limits">
-            <ConclusionItem status="measured"
+            <ConclusionItem status="derived"
               title="Operating-regime sequencing is not memoryless"
               metric={`self-transition ${(S.regimeTransition?.selfTransitionShare*100).toFixed(1)}% vs independence ${(S.regimeTransition?.persistence?.expectedSameStateIndep*100).toFixed(1)}% · \u03BA=${S.regimeTransition?.persistence?.kappa} · permutation ${fmtP(S.regimeTransition?.persistence?.permutationP)}`}
-              text={`Drive-type regime clusters above the independence baseline (mutual information ${S.regimeTransition?.persistence?.mutualInfoNats} nats), confirmed by a G-test and a label-permutation test. Same-type drives follow each other more than chance — a description of usage sequencing, not a causal mechanism.`}
+              text={`Drive-type regime clusters above the independence baseline (mutual information ${S.regimeTransition?.persistence?.mutualInfoNats} nats), supported by a G-test and a label-permutation test; the drive-type labels are classified, not observed. Same-type drives follow each other more than chance — a description of usage sequencing, not a causal mechanism.`}
             />
             <ConclusionItem status="limited"
               title="Canonical exclusion labels are seed-stable on the current master; the historical full refit is not file-identical"
@@ -15429,15 +15431,9 @@ export default function App() {
               text={`The two-pass SoC-anchored solve returns the constant current that balances the SoC ledger against the integrated current, under the assumed capacity and without a resistive-loss term. The interval is the day-to-day variability of that fit, not an uncertainty of a sensor zero. Assumed-capacity scenarios from the same model (not a confidence interval): ${offsetCapBand()}. With an I\u00b2R term the offset is not separable from zero (dual report in capacityBasis.offsetModelTest; that variant is not adopted). The stationary Ready-mode current (${S.offsetUncertainty?.readyIdleA} \u00b1 ${S.offsetUncertainty?.readyIdleSdA} A) carries auxiliary load and is not a zero reference. Net-draw metrics are reported with this offset applied; gross throughput is not offset-adjusted (rows D1\u2013D3 of the integration scenarios show the effect). Calibrating a sensor zero needs a zero-current reference.`}
             />
             <ConclusionItem status="limited"
-              title="e-4ORCE AWD appears only as sparse, capacity-invariant cross-validation"
-              metric={`${S.crossVehicle?._meta?.nAux} AWD drives vs ${S.crossVehicle?._meta?.nPrimary} FWD · pack cell-spread aux ${S.crossVehicle?.cellSpread?.mean?.aux?.p50} vs FWD ${S.crossVehicle?.cellSpread?.mean?.primary?.p50} mV`}
-              text="A handful of second-vehicle logs are used only where signals and conditions are comparable, on capacity-invariant quantities (%, A, Ω, mV, °C). Where they overlap, pack-level behaviour is consistent with the primary vehicle."
-              caveat="Not a matched FWD-vs-AWD experiment; the AWD rear-motor PIDs are not on the OBD bus, and the sample is too small for a difference test."
-            />
-            <ConclusionItem status="limited"
-              title="Pack capacity is assumed, and the corpus is single-season"
+              title={`Pack capacity is assumed, and the corpus is one vehicle over ${S.dateRange}`}
               metric={`CAP_KWH = ${S.constantProvenance?.CAP_KWH?.value} kWh (${S.constantProvenance?.CAP_KWH?.verified ? "verified" : "UNVERIFIED"}) · coverage ${S.dateRange}`}
-              text={`The ${capKwhText()} kWh figure (legacy reference; SoC-bookkeeping role): ${capSrcText()}. GTC/FCE and C-rate scale inversely with the exposure reference (${xbRated() ? xbLab("rated") : "this constant"}); logged pack-terminal kWh and SoC-derived rainflow EFC do not. All measured inputs span ${M294.dateRange} (${M294.regimesObserved} regimes analysed; Cold: ${M294.coldNote}) — winter cold-start driving, the study's highest-priority gap, is not yet captured.`}
+              text={`The ${capKwhText()} kWh figure (legacy reference; SoC-bookkeeping role): ${capSrcText()}. GTC/FCE and C-rate scale inversely with the exposure reference (${xbRated() ? xbLab("rated") : "this constant"}); logged pack-terminal kWh and SoC-derived rainflow EFC do not. All logged inputs span ${M294.dateRange} (${M294.regimesObserved} regimes analysed). ${coldCoverageSentence()}`}
               caveat="This dashboard does not estimate end-of-life or 80% state-of-health, and quotes no crossing year."
             />
           </EvidenceGroup>
@@ -15717,7 +15713,7 @@ export default function App() {
 
           {/* ── What this batch cannot show ─────────────────────────────────── */}
           <div style={{marginTop:8,padding:"10px 12px",background:"#f8fafc",borderRadius:8,fontSize:10,color:"#64748b",lineHeight:1.7}}>
-            <strong style={{color:"#64748b"}}>What this dataset cannot show.</strong> All six indicators above are warm-season baselines. Low temperature is generally associated with higher internal resistance (literature expectation, not observed in this corpus), so winter behaviour of every indicator above remains unobserved and is the highest-priority gap. The sustained 140+ km/h load regime, where power fade is most consequential, remains uncaptured as a hold: 140+ km/h has been reached only transiently ({S.highSpeedCensus?.bands?.find(b=>b.kmh===140)?.totalS ?? "—"} s total, longest continuous streak {S.highSpeedCensus?.bands?.find(b=>b.kmh===140)?.maxStreakS ?? "—"} s — high-speed census). And because V and I are logged on separate polling timestamps in this export, a precise DC internal-resistance figure cannot be isolated; the voltage-sag proxy is order-of-magnitude only, so the resistance axis must be tracked through voltage-sag-under-matched-load and the vreg proxy trend rather than a single absolute number.
+            <strong style={{color:"#64748b"}}>What this dataset cannot show.</strong> All six indicators above are warm-season baselines. Low temperature is generally associated with higher internal resistance (literature expectation, not observed in this corpus), so the behaviour of every indicator above at start ambients below the recorded floor ({S.ambientTable?.rangeC?.[0]} °C) is not established, which is a main gap. The sustained 140+ km/h load regime, where power fade is most consequential, remains uncaptured as a hold: 140+ km/h has been reached only transiently ({S.highSpeedCensus?.bands?.find(b=>b.kmh===140)?.totalS ?? "—"} s total, longest continuous streak {S.highSpeedCensus?.bands?.find(b=>b.kmh===140)?.maxStreakS ?? "—"} s — high-speed census). And because V and I are logged on separate polling timestamps in this export, a precise DC internal-resistance figure cannot be isolated; the voltage-sag proxy is order-of-magnitude only, so the resistance axis must be tracked through voltage-sag-under-matched-load and the vreg proxy trend rather than a single absolute number.
           </div>
         </Section>
 

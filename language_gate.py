@@ -687,6 +687,8 @@ RULES = [
          rx=r"\bparking consistent (?:pairs?|gaps?|set)\b|\bthe car stood still (?:between|during|in) (?:the|these|those) (?:pairs?|gaps?)\b|\b(?:typical|usual) (?:retained|remaining) (?:battery |pack )?heat\b|\bparked pairs\b"),
     Rule("M798-cellspread-weekly-wording", "regex", "M798 (spec analyses/M798_spec.md Rev 2, Director review): the weekly adjusted cell-spread chart shows model-derived fits to an adjusted series; the level shift is never said to explain or confirm the rise, the later look is never 'confirmed', and no battery degradation or health conclusion is drawn from it",
          rx=r"\b(?:the )?(?:level )?(?:shift|step) (?:confirms|proves|explains) (?:the |a )?(?:rise|increase|trend)\b|\bcell spread (?:rise|increase|trend) (?:is|was) (?:confirmed|proven)\b|\blater check (?:confirms|proves|confirmed)\b|\bbattery degradation (?:is |was )?(?:proven|confirmed)\b"),
+    Rule("M803-conclusions-wording", "regex", "M803 (spec analyses/M803_spec.md Rev 2, Director review): the Conclusions tab no longer says that winter cold-start driving is not yet captured (the Cold class is observed; coverage is the bound sentence), no longer calls the corpus single-season, and no longer claims second-vehicle cross-validation or consistency with a second vehicle (the second vehicle is excluded).",
+         rx=r"\bwinter cold start driving\b[^.]{0,60}\bnot yet captured\b|\bhighest priority gap\b|\bsingle season\b|\bsparse second vehicle cross validation\b|\bconsistent with the primary vehicle\b"),
 ]
 
 _SCAN_CACHE = {}
