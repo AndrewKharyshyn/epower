@@ -26,3 +26,20 @@ Andrii (chat, 2026-11-29): navigation aids are not wanted on any tab (see `CLAUD
 1. Is a carried block spliced from the M799 JSON an acceptable carrier (versus recomputing in `compute_summary_arrays.py`, which would change a pipeline script)?
 2. Is the proposed sentence correctly bounded (no implication that either convention is right; "inside the other's interval" for tau is a statement about the two published intervals and is computed by the script)?
 3. Is placing the line inside the fit-quality block (not at the section lead) right?
+
+## 5. Director review (Rev 1: revise) and applied changes (Rev 2; section 5 overrides sections 0 to 4 where they differ)
+Checked against the JSON by the Director: 114/128 changed, 215/706 pairs, fit set 531 to 525, tau 11.1 [9.69, 12.82] versus 10.83 [9.76, 12.32] (each point inside the other's interval), 17 F2 flags (3 point-sign, 8 zero-inclusion, 2 zero-denominator support, 2 statement objects, 3 leave-one-day-out leaves; they are not 17 restated statements); F1 and F3 empty. The JSON has no `nDrives`: `drives.withAlternative` is 709, master 717.
+C1 Remove "Neither convention is called corrected or more accurate"; use "This is a sensitivity record; neither convention is preferred."
+C2 Remove "the physical summaries above do not depend on it" (overclaims: `medShedC` changes 1 to 2 in the 1-3 h bin; 633 changed leaves). Use: "No decay-fit estimate leaves its registered interval and no gap-bin median moves by more than its registered day-clustered interval half-width." (the script computes both booleans from the JSON; a clause is omitted when its boolean is false).
+C3 Registered definition: "the mean of the sensors present at the first and last grid second".
+C4 "{f2Flags} sign, interval or statement flags of the held-out fit quality (blocked-day and leave-one-day-out) change".
+C5 "(both inside the other's interval)" is rendered from a script-computed boolean `tau.mutualOverlap`, omitted when false; both intervals are printed with the published interval label.
+C6 Basis fields: `nDrivesWithAlternative` (709), `nDrivesMaster` (717), `nPairs` (706), `driveMasterMd5` and `specRev` copied from the JSON; the splice also writes whether that MD5 equals the current master's.
+C7 Scope: "applies to the pack cells; coolant and oil are not affected"; `affectedCells` (including the paths of the leave-one-day-out leaves) mapped to display labels by the script.
+C8 "temperature drop" becomes "start-minus-end pack temperature".
+Answers: Q1 yes (carried splice with staleness label and isolation diff). Q2 yes after C1 to C5; the overlap statement concerns the two published intervals only, not equivalence. Q3 yes, inside the block (all 17 flags are in `soakFitQuality`), with the pack-only scope of C7.
+
+## 6. Implementation record
+- `tools/m808_splice.py` writes `heatSoakCarryover.startConventionSensitivity` (one leaf; deep diff proves nothing else changed; `masterMd5MatchesCurrent` true at splice). Values computed by the script from the M799 JSON: 114/128 changed values, 215 of 706 pairs, fit set 531 to 525, tau intervals and `mutualOverlap` true, both containment booleans true, 17 flags in cells pooled, gap < 1 h and gap >= 1 h. The M799 `alternative` string is stored without its last sentence (the verdict-free wording is written in the page).
+- Deviation from section 2.3: no `build_html.js` injected-block table entry. The leaf is nested inside an existing arrays key and carries its own `status` ("carried at the registered basis"), and the disclosure line prints the basis (706 pairs, 709 drives, corpus 717); the table gate is for top-level injected blocks. `test_m808_startconvention_view.js` (CI list) fails if the leaf is dropped by a later `heatSoakCarryover` rebuild, so a re-splice is required then (`docs/open_items.md`).
+- Gate rule `M808-heldout-convention-wording` added to `language_gate.py`.

@@ -43445,7 +43445,55 @@
     "reading": "share of the line's held-out log squared error that comes from pairs parked 12 h or longer; with the outcome-selection floor and shape misfit confounded there, the negative log-scale R2 and the log-MSE skill are driven by that tail"
    }
   },
-  "method": "Consecutive chronological drive pairs; degC shed and above-ambient retained fraction vs soak gap. Newtonian soak tau from ln(resid/init excess) vs gap (recorded-ambient pairs, init excess >3C), slope by Sen's slope -- median of all pairwise (y_j-y_i)/(x_j-x_i) (M242) -- rather than a squared-gap-weighted least-squares slope, so neither a single multi-day parked gap nor a cluster of very-short, noise-dominated gaps can dominate the estimate. tauFitIntercept is the fit's own check of the through-origin assumption (median residual at gap=0); small values support it. M429 (audit F06): the tau interval resamples whole arrival-day clusters (calendar day of the following drive), 4000 draws, seed 42, percentile of the draw slopes mapped by tau = -1/slope; draws with a non-negative slope are counted (tau unbounded), not dropped; earlier releases resampled the pairs i.i.d. M430 (audit F05): soakFitQuality reports the held-out (blocked-day cross-validated) error of the same single-exponential line against persistence, a constant level and empirical gap-bin medians, with the in-sample R2 printed (a negative value means the through-origin line is worse than a free-level mean on the log scale)."
+  "method": "Consecutive chronological drive pairs; degC shed and above-ambient retained fraction vs soak gap. Newtonian soak tau from ln(resid/init excess) vs gap (recorded-ambient pairs, init excess >3C), slope by Sen's slope -- median of all pairwise (y_j-y_i)/(x_j-x_i) (M242) -- rather than a squared-gap-weighted least-squares slope, so neither a single multi-day parked gap nor a cluster of very-short, noise-dominated gaps can dominate the estimate. tauFitIntercept is the fit's own check of the through-origin assumption (median residual at gap=0); small values support it. M429 (audit F06): the tau interval resamples whole arrival-day clusters (calendar day of the following drive), 4000 draws, seed 42, percentile of the draw slopes mapped by tau = -1/slope; draws with a non-negative slope are counted (tau unbounded), not dropped; earlier releases resampled the pairs i.i.d. M430 (audit F05): soakFitQuality reports the held-out (blocked-day cross-validated) error of the same single-exponential line against persistence, a constant level and empirical gap-bin medians, with the in-sample R2 printed (a negative value means the through-origin line is worse than a free-level mean on the log scale).",
+  "startConventionSensitivity": {
+   "sourceSpec": "M799",
+   "specRev": "analyses/M799_spec.md Rev 2",
+   "result": "analyses/M799_pm_convention_sensitivity.json",
+   "alternative": "pm_start and pm_end replaced by the first and last grid second at which all four pack sensors have a value (whole-second bins, ffill limit 3, gate -40..80 C); pm_peak and pm_min unchanged.",
+   "basis": {
+    "nDrivesWithAlternative": 709,
+    "nDrivesMaster": 717,
+    "nPairs": 706,
+    "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+    "masterMd5MatchesCurrent": true
+   },
+   "pmStartChangedDrives": 114,
+   "pmEndChangedDrives": 128,
+   "pairsWithChangedDelta": 215,
+   "fitSet": {
+    "registered": 531,
+    "alternative": 525
+   },
+   "tau": {
+    "registered": 11.1,
+    "alternative": 10.83,
+    "registeredCI": [
+     9.69,
+     12.82
+    ],
+    "alternativeCI": [
+     9.76,
+     12.32
+    ],
+    "mutualOverlap": true
+   },
+   "decayEstimatesInsideRegisteredIntervals": true,
+   "binMediansInsideRegisteredIntervals": true,
+   "f2Flags": 17,
+   "affectedCells": [
+    "pooled",
+    "gapLt1h",
+    "gapGe1h"
+   ],
+   "affectedCellLabels": [
+    "pooled",
+    "gap < 1 h",
+    "gap ≥ 1 h"
+   ],
+   "scope": "pack held-out fit quality only; coolant and oil thermal decay are not affected",
+   "status": "carried at the registered basis (not refreshed at ingestion)"
+  }
  },
  "interDriveCarryover": {
   "nPairs": 706,

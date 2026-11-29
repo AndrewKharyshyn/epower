@@ -693,6 +693,8 @@ RULES = [
          rx=r"winter cold pack behaviour (?:is )?(?:unobserved|unmeasured)|no cold pack thermal behaviour observed|cold pack c rate is not observed in this corpus|representative cold pack data is absent|no sub zero mornings|winter sub zero cold starts remain absent|until cold pack data is collected|all six indicators above are warm season baselines"),
     Rule("M805-second-vehicle-wording", "regex", "M805 (spec analyses/M805_spec.md Rev 2, Director review): the second vehicle and the Cross-vehicle tab are discontinued (owner 2026-11-29); the retired pointers and the sparse cross-validation wording must not return.",
          rx=r"shown descriptively on the cross vehicle tab|sparse e 4orce cross validation|e 4orce awd cross vehicle rail is one separate sparse vehicle"),
+    Rule("M808-heldout-convention-wording", "regex", "M808 (spec analyses/M808_spec.md Rev 2, Director review): the held-out heat-soak fit-quality statements depend on the pack-temperature start-sample convention (M799 sensitivity record); they must not be described as convention-independent and neither convention is called corrected or more accurate.",
+         rx=r"(?:held out|fit quality) (?:statements? )?(?:is|are) (?:independent of|not affected by) the (?:pack temperature )?(?:start sample )?convention|convention independent (?:fit quality|held out)|start sample convention (?:is|was) (?:corrected|more accurate)"),
 ]
 
 _SCAN_CACHE = {}
