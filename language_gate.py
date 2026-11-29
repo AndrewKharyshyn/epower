@@ -691,6 +691,8 @@ RULES = [
          rx=r"\bwinter cold start driving\b[^.]{0,60}\bnot yet captured\b|\bhighest priority gap\b|\bsingle season\b|\bsparse second vehicle cross validation\b|\bconsistent with the primary vehicle\b"),
     Rule("M804-cold-coverage-wording", "regex", "M804 (spec analyses/M804_spec.md Rev 2, Director review): cold-coverage statements are bound to the observed Cold class, the coldest logged probe reading and the recorded sub-zero starts; the old absolute wordings (no cold-pack behaviour observed, cold-pack C-rate not observed, winter sub-zero starts absent, all indicators warm-season baselines) contradict the payload.",
          rx=r"winter cold pack behaviour (?:is )?(?:unobserved|unmeasured)|no cold pack thermal behaviour observed|cold pack c rate is not observed in this corpus|representative cold pack data is absent|no sub zero mornings|winter sub zero cold starts remain absent|until cold pack data is collected|all six indicators above are warm season baselines"),
+    Rule("M805-second-vehicle-wording", "regex", "M805 (spec analyses/M805_spec.md Rev 2, Director review): the second vehicle and the Cross-vehicle tab are discontinued (owner 2026-11-29); the retired pointers and the sparse cross-validation wording must not return.",
+         rx=r"shown descriptively on the cross vehicle tab|sparse e 4orce cross validation|e 4orce awd cross vehicle rail is one separate sparse vehicle"),
 ]
 
 _SCAN_CACHE = {}
