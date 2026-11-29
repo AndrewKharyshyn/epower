@@ -25,8 +25,11 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   const lead = d.querySelector('[data-summary-lead]');
   t('the lead is drawn on the opening tab', !!lead);
   if (!lead) { console.log('SUMMARY LEAD TEST FAILED'); process.exit(1); }
-  const sec = lead.parentElement, first = [...d.querySelectorAll('h2')].find(h => /What this study found|Dataset/.test(h.textContent));
-  t('the lead comes before the Dataset section', first && /What this study found/.test(first.textContent));
+  const sec = lead.parentElement, h2s = [...d.querySelectorAll('h2')].map(h => h.textContent);
+  const iLead = h2s.findIndex(x => /What this study found/.test(x)), iData = h2s.findIndex(x => /^Dataset/.test(x));
+  t('the lead comes after the Dataset section (owner 2026-11-29: end of the Overview tab)', iLead > iData && iData >= 0);
+  const tiles = [...d.querySelectorAll('.xt-tile')].filter(x => x.querySelector('h2'));
+  t('the lead is the last section of the Overview tab', tiles[tiles.length - 1] === sec);
   const text = sec.textContent, cm = A.cloudMonthlyCoverage.totals;
   t('the opening sentence prints the logged drives, km and the date range', text.includes(String(A.totalDrives || '')) || /This study logged \d+ drives and [\d,]+ km/.test(text));
   t('three findings each with a caveat on the same screen', ['buffer', 'cloud', 'spread'].every(k => !!sec.querySelector(`[data-summary-finding="${k}"] [data-summary-caveat]`)));

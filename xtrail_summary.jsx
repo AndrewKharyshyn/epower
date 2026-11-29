@@ -282,70 +282,6 @@ function Section({ title, children, accent="#60a5fa", seasonAware=false, lead=nu
     </div>
   );
 }
-// M806 (analyses/M806_spec.md Rev 2): reader guide for the Battery & driving tabs. Static words, no figures; entries are the rendered section titles (verbatim, read from the DOM) grouped by reader question through the section sid; an entry whose section is not rendered in the current mode is hidden, never an error.
-/*M806-GUIDE-BEGIN*/
-const READER_GUIDES = {
-  charts: {
-    intro: "This tab shows how the traction battery and the engine are used while driving: how much energy passes through the battery per 100 km, how the engine cycles, how much energy braking returns and where the state of charge sits at different speeds. Each section keeps its own caveats.",
-    key: ["Charging = energy flowing into the high-voltage battery (from the generator or from regenerative braking).", "Discharging = energy flowing out of it to the motor and auxiliaries.", "SoC (state of charge) = the battery management system's own estimate, in percent, reported over OBD and logged; it is not the driver-display percentage and not a capacity figure."],
-    groups: [
-      ["How the battery is used", ["cycle-rate","regen","bms-vcm","soc-by-speed","architecture"]],
-      ["Battery limits and exposure scenarios", ["crate-risk","turnover-scenarios","soc-patterns"]],
-      ["How the engine runs", ["engine-cycling"]],
-      ["Thermal (moves to Temperature in a later step)", ["warmup-curve"]],
-    ],
-  },
-  distribution: {
-    intro: "This tab describes how the car was driven (drive types, speeds, stops, grades) and how the battery and engine behaved in those states. Signal-validity and cell-channel sections are listed under Data & methods.",
-    groups: [
-      ["Driving mix", ["drive-type","speed-range","driving-state-taxonomy","departure-arrival","engine-off-travel","regime-transition","mountain-road","grade-class-shares"]],
-      ["Battery energy flow", ["torque-speed","steady-torque","buffer-saturation","crawl-stopgo","accel-decel","net-pack-recovery","high-soc-regen","energy-shifting"]],
-      ["Engine behaviour", ["rpm-speed-sync","engine-start-contexts","operating-point-state-machine","start-timing","vgt-air-path"]],
-      ["Thermal and environment (move to Temperature in a later step)", ["coolant-oil-warmup","barometric","aux-climate-load"]],
-      ["Data & methods", ["cell-spread-transient","cell-channel-snapshots","cell-observability","cell-spread-relaxation-sensitivity","declared-validity","check-independence","separate-fields"]],
-    ],
-  },
-  "highway vs city": {
-    intro: "This tab compares drive classes and thermal cohorts and shows engine and battery behaviour at high speed. Each section keeps its own caveats.",
-    groups: [
-      ["Compare drive classes", ["cmp-typed","cmp-urban-warm-shoulder","cmp-all-data"]],
-      ["High-speed driving", ["high-speed-blending","bms-headroom","turbo-pattern","rpm-distribution"]],
-    ],
-  },
-};
-/*M806-GUIDE-END*/
-function ReaderGuide({ tab }) {
-  const g = READER_GUIDES[tab];
-  const cohort = React.useContext(CohortCtx);
-  const [present, setPresent] = React.useState({});
-  React.useEffect(() => {
-    const m = {};
-    (g ? g.groups : []).forEach(([, sids]) => sids.forEach(sid => { const el = document.getElementById("sec-" + sid); if (el) { const h = el.querySelector("h2"); m[sid] = h ? h.textContent : sid; } }));
-    setPresent(m);
-  }, [tab, cohort]);
-  if (!g) return null;
-  const go = sid => { const el = document.getElementById("sec-" + sid); if (!el) return; let d = el.closest("details"); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); } if (el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  return (
-    <div className="xt-tile" data-reader-guide={tab} style={{ marginBottom:24, background:"#f8fafc", borderRadius:10, padding:"16px 24px", border:"1px solid #e2e8f0" }}>
-      <h2 style={{ fontSize:15, fontWeight:700, color:"#1e293b", margin:"0 0 8px 0" }}>What this tab answers</h2>
-      <p style={{ fontSize:13, color:"#0f172a", lineHeight:1.55, margin:"0 0 8px 0" }}>{g.intro}</p>
-      {g.key && <ul data-reader-guide-key="1" style={{ fontSize:12, color:"#334155", margin:"0 0 10px 18px", padding:0, lineHeight:1.5 }}>{g.key.map((k, i) => <li key={i}>{k}</li>)}</ul>}
-      <div style={{ fontSize:12, fontWeight:600, color:"#334155", marginBottom:4 }}>Jump to</div>
-      {g.groups.map(([name, sids]) => {
-        const vis = sids.filter(sid => present[sid]);
-        if (!vis.length) return null;
-        return (
-          <div key={name} data-guide-group={name} style={{ marginBottom:6 }}>
-            <div style={{ fontSize:11, color:"#64748b", marginBottom:2 }}>{name}</div>
-            <div style={{ display:"flex", flexWrap:"wrap", gap:4 }}>
-              {vis.map(sid => <button key={sid} data-guide-link={sid} onClick={() => go(sid)} style={{ fontSize:11, padding:"2px 8px", borderRadius:5, border:"1px solid #cbd5e1", background:"#fff", color:"#1e293b", cursor:"pointer", textAlign:"left" }}>{present[sid]}</button>)}
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 // M774 (owner request 2026-11-25): evidence stays on the page but behind one labelled disclosure, so the headline and chart read first.
 function Notes({ title="How we calculated it", children }) {
   return <details className="xt-notes" style={{ margin:"12px 0 4px", border:"1px solid #e2e8f0", borderRadius:8, background:"#f8fafc", padding:"8px 14px" }}>
@@ -13605,7 +13541,6 @@ export default function App() {
 
       {/* ── OVERVIEW ── */}
       {tab==="overview"&&(<>
-        <SummaryLead go={setTab}/>
         <Section title="Dataset">
           <div style={{fontSize:10.5,color:"#64748b",lineHeight:1.55,marginBottom:8}}>This study follows one front-wheel-drive Nissan X-Trail e-POWER. The cards below show how many drives, kilometres and hours the logger captured. The paragraph under them shows how much of that record each kind of chart can use.</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:8,marginBottom:12}}>
@@ -13740,11 +13675,11 @@ export default function App() {
         </Section>
       <CohortObservedNote/>
         <CohortSupportBlock/>
+        <SummaryLead go={setTab}/>
       </>)}
 
       {/* ── CHARTS ── */}
       {tab==="charts"&&(<>
-        <ReaderGuide tab="charts"/>
         <Section sid="cycle-rate" seasonAware title="C — Cycle Rate by Driving Condition (gross throughput)" accent="#60a5fa">
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}><strong>How much energy passes through the battery per 100 km.</strong> The unit is the gross capacity turnover (GTC), counted per 100 km. Gross throughput adds energy out (discharge) and energy in (charge). It is the basis for cell wear, so it differs from the net-discharge basis used for efficiency. One GTC equals {xbRefUnit()} of gross throughput ({xbRated() ? xbLab("rated") : "assumed pack capacity — unverified"}). The conventional full-cycle equivalent (FCE) reported elsewhere divides by twice the nominal capacity, so it is not the same number. Use the toggle to switch between the drive-type view and the speed-zone view.</div>
           <CycleRateChart/>
@@ -13868,7 +13803,6 @@ export default function App() {
         <Section seasonAware title="Warm-up fuel trajectory after the first engine start (logged rate; descriptive associations)" accent="#0f766e"><FuelWarmup/></Section>
       </>)}
       {tab==="distribution"&&(<>
-        <ReaderGuide tab="distribution"/>
         <Section sid="drive-type" seasonAware title="Drive Type Distribution"><DriveTypeChart/></Section>
         <Section sid="speed-range" seasonAware title={`Speed Range Distribution (${S.totalDrives} drives / ${S.totalKm.toFixed(1)} km)`}><SpeedChart/></Section>
         <Section sid="torque-speed" seasonAware title="Motor Torque vs Speed — Accel / Cruise / Regen"><TorqueChart/></Section>
@@ -13951,7 +13885,6 @@ export default function App() {
 
       {/* ── HIGHWAY VS CITY ── */}
       {tab==="highway vs city"&&(<>
-        <ReaderGuide tab="highway vs city"/>
         <Section sid="cmp-typed" title="Comparison by drive class and thermal cohort (typed)" seasonAware={true}>
           <ComparisonCube/>
         </Section>

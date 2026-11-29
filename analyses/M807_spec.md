@@ -1,37 +1,19 @@
-# M807 spec: Wave D, Fuel destination: a reader guide on the Fuel tab (audit section 1, Fuel row)
+# M807 spec: remove the reader guide ("What this tab answers" and "Jump to") and do not add it to Fuel (owner decision 2026-11-29)
 
-Rev 1. Committed BEFORE the page is changed. Author: main session (Sonnet). Structure and wording only: no new analysis, no new payload value, no estimator, no number typed. Director wording review required. Same mechanism as M806 (`READER_GUIDES`, `ReaderGuide`, `Section sid`).
+Rev 2. Supersedes Rev 1 (a Fuel reader guide, Director-reviewed, never implemented). Structure only: no payload value, pipeline script, estimator or statement text changes.
 
-## 0. Verified state (read from `xtrail_summary.jsx`, `tab==="fuel"`, line ~13858, and `tabtext/fuel__all.txt`)
-- The tab opens with `FuelBasisBanner` (what the fuel data are, coverage chart by month, status table) and a one-line cross-link to Charts and Distribution, then 8 top-level `Section`s: Generator to Traction Electrical Energy (inside `GeneratorTractionRecon`, model-derived), SoC-Balanced Fuel Consumption (accumulator subset), Cold-start fuel-rate association, Fuel data consistency (rate integral versus counter), Fuel consumption versus trip length, Fuel use across trips and over time, Fuel used while stopped, Warm-up fuel trajectory.
-- No section has an id and the tab has no statement of what it answers or a jump list. The order follows build history, not reader questions.
-- The banner already states the wording ladder for fuel: "logged/app-calculated", "not an ECU measurement", "No fuel cost is shown" (FUEL-13 rejected).
+## 0. Owner decision (verbatim, 2026-11-29)
+"\"What this tab answers\" is a useless part and should be removed and not be added. I do not need \"Jump to\" sections an any tab. This is not a simplification of the narratives."
 
-## 1. What changes (display only)
-1. Explicit stable `sid` on the 8 sections (`gtr-electrical`, `soc-balanced-fuel`, `thermal-fuel-penalty`, `fuel-agreement`, `fuel-vs-trip-length`, `fuel-distribution-trend`, `fuel-states`, `fuel-warmup`). `GeneratorTractionRecon` renders its `Section` with `sid="gtr-electrical"`.
-2. `<ReaderGuide tab="fuel"/>` as the first child of the Fuel tab (above the banner). Intro (static, no figures): "This tab shows what the logger's fuel data are and how much of the record has them, how consistent the two logged fuel signals are, how fuel use varies with trip length, over time and by driving state, and how fuel energy relates to the battery energy model. Fuel quantities are logged or app-calculated by the logger app; generator, traction and efficiency quantities are model-derived. No fuel cost is shown."
-3. Jump groups (entries are the rendered h2 titles, verbatim, hidden when not rendered):
-   - "Is the fuel data usable?": fuel-agreement.
-   - "How much fuel is used": fuel-vs-trip-length, fuel-distribution-trend, fuel-states.
-   - "Fuel and battery energy (model-derived)": gtr-electrical, soc-balanced-fuel.
-   - "Warm-up and cold start (thermal; relates to the Temperature tab)": fuel-warmup, thermal-fuel-penalty.
-4. A three-line key (no "measured"): "Fuel rate (L/h) and fuel counter (L) = values the logger app (Car Scanner) calculates from the car's data; they are logged, not an ECU measurement." "Fuel energy = logged litres times an assumed lower heating value; it is an energy-accounting figure, not an efficiency verdict." "Model-derived = reconstructed by the study's model, with its assumptions stated in the section."
-5. No section is collapsed, moved or reworded. Moving the thermal fuel sections to Temperature is part of M808 (F12).
+## 1. What changes
+1. The `ReaderGuide` component, the `READER_GUIDES` constant and the four `<ReaderGuide tab=.../>` uses (Charts, Distribution, Highway vs city, from M806) are removed. No guide, intro paragraph, key or jump list is added to Fuel or to any later tab (M808 to M811 follow this).
+2. Tests removed: `test_m806_reader_guide.js` and its CI list line; `dump_tabs.js` no longer strips `[data-reader-guide]`.
+3. Kept (inert, invisible): the optional `sid` prop on `Section` and the `sec-<sid>` ids on 47 sections; they add no text and no behaviour. Their removal would be a separate tooling change.
+4. The three-line charge/discharge/SoC key that M806 placed in the guide is removed with it; if the owner wants a definition of those terms on the page, it needs its own request.
+5. The owner remark "this is not a simplification of the narratives" is recorded: the audit's request to simplify the narrative is NOT met by navigation aids; narrative simplification (plain-language findings, fewer dense paragraphs) remains the goal and is a separate matter for later milestones.
+6. Second owner request, same day (verbatim): "\"What this study found\" section should be moved to the end of the Overview tab." `SummaryLead` is rendered after `CohortSupportBlock`, the last element of the Overview tab, instead of first; its text, bindings and links are unchanged. `test_summary_lead_view.js` now asserts the lead comes after Dataset and is the last section. M801 spec item 1 (block above "Dataset") is superseded by this.
 
-## 2. Rules (frozen before the page is changed)
-- No existing text, number, status or payload binding changes. A hash test over the 5 `fuel__*.txt` dumps (with `[data-reader-guide]` removed by `dump_tabs.js`) equals the pre-change hash, recorded below before the edit.
-- Wording ladder: no "typical", no "measured" for logged, app-calculated or model-derived quantities (the key says "not an ECU measurement", which the existing banner already uses), no fuel cost, no efficiency or battery-life conclusion. Guide buttons avoid the words show, expand, more, details (the dump script clicks them).
-- Tab keys, button text, order and hashes unchanged; the M801/M802/M806 links stay valid.
-- Semantic gate, language gate, jsdom validation, existing fuel view tests pass. New JS test `test_m807_fuel_guide.js` (CI list): guide present in ALL and Compare modes, every rendered section of the tab has a sid and appears in exactly one group, titles verbatim, hidden entries, click scrolls, wording ladder, text hash.
-- Dashboard change rule applies; `drive_master.csv` MD5 checked before and after.
-
-## 3. Out of scope
-Moving sections (M808), a pooled at-least-2-km fuel figure (F2/M812, own spec, blind audit), fuel cost, rewording section text, the Ukrainian companion.
-
-## 4. Questions for the Director
-1. Is the grouping by reader question acceptable, with the thermal fuel sections kept in place and labelled as relating to Temperature?
-2. Is the three-line key worded correctly (logged/app-calculated, no "measured", no efficiency claim)?
-3. Should the guide sit above or below `FuelBasisBanner` (the banner states data coverage, which a reader needs before reading any fuel figure)?
-
-## 4a. Pre-change hash (recorded before the page is changed)
-sha256 over the 5 `tabtext/fuel__*.txt` dumps (sorted; each preceded by the name `tabtext` + backslash + file name), 2026-11-29, from the M806 build: `e9de2e8c0b3aa0025dddf9e2dbe62d29053adf8f18dee4753b2f3a554d6caa97`.
+## 2. Verification (frozen)
+- The dumped tab text of Charts, Distribution and Highway vs city (15 files) and of Fuel (5 files) hashes to the pre-guide values (`2eca3f5e9de19cbb7f63715cdfe1041ffc4b0cbcbf5436e45536f8c64a774e21` and `e9de2e8c0b3aa0025dddf9e2dbe62d29053adf8f18dee4753b2f3a554d6caa97`), i.e. the page text is exactly as before M806; the rendered page contains no `data-reader-guide` and no "What this tab answers".
+- Semantic gate, language gate, jsdom validation, release check and the local CI mirror pass. `drive_master.csv` MD5 unchanged.
+- Dashboard change rule applies (rendered file sent, committed with sources).

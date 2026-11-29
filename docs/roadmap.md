@@ -9,8 +9,8 @@ Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.htm
 | 1 | M804 (done) | wording | Cold wording: `M294.coldNote` follows `cohortMeta.cold.inferenceAvailable` (about 8 uses); replace the false "no cold-pack thermal behaviour observed" (coldest probe 1 C, Nov 08); bound urban share (`cohortMeta.cold.routeMix` are rounded percentages of Cold drives, the earlier "99 vs 77" note was a rounding misreading); check "all six indicators are warm-season baselines" | Director wording review |
 | 2 | M805 (done) | structure | Discontinue the second vehicle and the Cross-vehicle tab (owner 2026-11-29): tab, nav, tab-list tests (M774), remaining text; record in `CLAUDE.md` Owner decisions; Director decides whether `crossVehicle` and its stage stay dormant or go | Director review |
 | 3 | M806 (done) | Wave D | Battery & driving: Charts, Distribution (battery part), Highway vs city | Director wording review per tab |
-| 4 | M807 | Wave D | Fuel | same |
-| 5 | M808 | Wave D | Temperature (includes the heat-soak fit-quality disclosure decision, item F1) | same |
+| 4 | M807 | structure | Remove the M806 reader guide (owner 2026-11-29: no "What this tab answers", no "Jump to" on any tab; none added to later tabs) | owner "green" |
+| 5 | M808 (no guide) | Wave D | Temperature (includes the heat-soak fit-quality disclosure decision, item F1) | same |
 | 6 | M809 | Wave D | Battery health (keeps "not established" visible; no degradation or life wording) | same |
 | 7 | M810 | Wave D | Data & methods: remaining Distribution sections, Records as "Selected drives", the session ledger as a searchable table | same |
 | 8 | M811 | Wave D closeout | Per-statement anchors for the Conclusions register (the M802 Director preference), final navigation and hash check, FullHD and laptop screenshots | same |
@@ -38,3 +38,5 @@ Numbers from `S.*` keys only; wording ladder (no "typical", no "measured" for lo
 
 ## 5. Follow-ups filed by the M806 Director review
 F12 reorder the Battery & driving sections by reader question and move the thermal and fuel sections (with M807/M808); F13 representative-drive buffering figure (with F3); F14 shared speed-band scales and above-130 km/h coverage (new figures, own specs).
+
+Owner decision 2026-11-29: no tab guide, intro box or "Jump to" list on any tab (M807 removes the M806 guide). M808 to M811 change content (findings, wording, section order, disclosures), not navigation aids; F12 (reordering) stays valid as a content change.
