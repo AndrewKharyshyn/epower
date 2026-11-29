@@ -12135,6 +12135,51 @@ function CellSpreadWeeklyView(){
     </Section>
   );
 }
+// M801 (analyses/M801_spec.md Rev 2, Wave D Summary): a plain-language lead at the top of the Overview tab; every figure is read from an existing S.* key, the findings restate existing evidence-register entries.
+/*M801-MODEL-BEGIN*/
+function summaryLeadModel(I){
+  const fin=v=>typeof v==="number"&&isFinite(v);
+  if(!I||!fin(I.nDrives)||!fin(I.km)||!I.dateRange) return null;
+  const fmt=v=>Number(v).toLocaleString("en-US");
+  const out={opening:`This study logged ${fmt(I.nDrives)} drives and ${fmt(Math.round(I.km))} km on one front-wheel-drive Nissan X-Trail e-POWER over ${I.dateRange}.`,findings:[]};
+  if(I.grossOverDischarge!=null&&I.grossOverDischarge!==""&&fin(Number(I.grossOverDischarge))) out.findings.push({key:"buffer",badges:["derived"],tab:"conclusions",
+    heading:"The traction battery behaves as a power buffer, not an energy reservoir.",
+    figure:`Gross throughput (charge plus discharge) is ${I.grossOverDischarge} times gross discharge, because charge and discharge are nearly equal, while the per-drive change in state of charge is small by comparison.`,
+    caveat:`One vehicle, ${I.dateRange}; this interprets a usage pattern and was not tested against an alternative such as a controller SoC policy; not a measured capacity.`});
+  if(I.cloud&&fin(I.cloud.outsideKm)&&fin(I.cloud.obdKm)) out.findings.push({key:"cloud",badges:["limited"],tab:null,
+    heading:"The OBD logs do not cover all of the car's movement.",
+    figure:`Under the counting rule below, MyNISSAN shows at least ${fmt(Math.round(I.cloud.outsideKm))} km of speed-supported movement outside the OBD logs, against ${fmt(Math.round(I.cloud.obdKm))} km logged in the same snapshot.`,
+    caveat:`The cloud export is an auxiliary source with its own gaps (${I.cloud.status}).`,rule:I.cloud.rule||null});
+  if(I.stepStatement) out.findings.push({key:"spread",badges:["modelled","notEstablished"],tab:"health",
+    heading:"Loaded cell-voltage spread fits a later level shift better than a steady trend; capacity loss was not measured.",
+    figure:`In the loaded p95 cell-voltage spread series: ${I.stepStatement}`,
+    caveat:"The shift date was chosen after viewing the data; cadence, balancing and season are not ruled out; degradation is neither established nor excluded."});
+  return out;
+}
+/*M801-MODEL-END*/
+function SummaryLead({ go }){
+  const dr=S.meta?.dateRange||S.dateRange, cm=S.cloudMonthlyCoverage, st=S.cellSpreadStep;
+  const M=summaryLeadModel({nDrives:S.totalDrives,km:S.totalKm,dateRange:dr,grossOverDischarge:M294&&M294.grossOverDischarge,
+    cloud:cm&&cm.totals?{outsideKm:cm.totals.cloudOutsideKm,obdKm:cm.totals.obdKm,status:cm.status,rule:cm.ruleLabel}:null,stepStatement:st&&st.statement});
+  if(!M) return null;
+  const link=(label,tab)=>(<button type="button" data-summary-link={tab} onClick={()=>go(tab)} style={{fontSize:10.5,border:"none",background:"none",color:"#2563eb",cursor:"pointer",textDecoration:"underline",padding:0}}>{label}</button>);
+  return (
+    <Section title="What this study found" accent="#2563eb" lead={M.opening}>
+      <div data-summary-lead="1" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:12}}>
+        {M.findings.map(f=>(
+          <div key={f.key} data-summary-finding={f.key} style={{padding:10,border:"1px solid #e2e8f0",borderRadius:8,background:"#f8fafc"}}>
+            <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:4}}>{f.badges.map(b=><EvidenceBadge key={b} status={b}/>)}</div>
+            <div style={{fontSize:13,fontWeight:700,color:"#0f172a",lineHeight:1.4,marginBottom:4}}>{f.heading}</div>
+            <div style={{fontSize:11,color:"#334155",lineHeight:1.55,marginBottom:4}}>{f.figure}</div>
+            <div style={{fontSize:10,color:"#64748b",lineHeight:1.5,marginBottom:4}} data-summary-caveat="1">{f.caveat}</div>
+            {f.rule&&<details style={{fontSize:10,color:"#64748b",marginBottom:4}}><summary style={{cursor:"pointer"}}>How we calculated it</summary><div>{f.rule}</div></details>}
+            {f.tab&&<div>{link("Read the evidence",f.tab)}</div>}
+          </div>))}
+      </div>
+      <div data-summary-where="1" style={{fontSize:10.5,color:"#64748b",marginTop:8}}>Where to look: Summary, Battery &amp; driving, Fuel, Temperature, Battery health, and Data &amp; methods are the six groups of tabs in the navigation above; the evidence-status labels are explained on the {link("Conclusions tab","conclusions")}.</div>
+    </Section>
+  );
+}
 function BoxRows({ rows, xLabel, ariaLabel, fmt, color="#0891b2", lblW=150 }) {
   const ok=rows.filter(r=>[r.q25,r.q50,r.q75].every(v=>typeof v==="number"));
   if(!ok.length) return null;
@@ -13935,6 +13980,7 @@ export default function App() {
 
       {/* ── OVERVIEW ── */}
       {tab==="overview"&&(<>
+        <SummaryLead go={setTab}/>
         <Section title="Dataset">
           <div style={{fontSize:10.5,color:"#64748b",lineHeight:1.55,marginBottom:8}}>This study follows one front-wheel-drive Nissan X-Trail e-POWER. The cards below show how many drives, kilometres and hours the logger captured. The paragraph under them shows how much of that record each kind of chart can use.</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:8,marginBottom:12}}>
@@ -13944,12 +13990,15 @@ export default function App() {
             <Kpi label="Odometer" value={S.odometer.toLocaleString("en-US")} unit="km" color="#a78bfa" sub={`dash reading as of ${S.odometerAsOf}; external, not derivable from the logs`}/>
             <Kpi label="Logged share of lifetime odometer" value={(S.totalKm/S.odometer*100).toFixed(1)} unit="%" color="#f59e0b" sub={`${S.totalKm.toFixed(1)} km logged / ${S.odometer.toLocaleString("en-US")} km dash odometer (as of ${S.odometerAsOf}); the odometer includes pre-logging km, and ${S.kmLoggedAfterOdometerDate} km of the logged total were logged after that reading`}/>
           </div>
+          <div data-analysis-rows-line="1" style={{fontSize:10.5,color:"#475569",lineHeight:1.55,marginBottom:6}}>{S.eligibility&&S.eligibility.analysisRows} clean drives after {S.eligibility&&S.eligibility.canonicalExclusions} canonical exclusions.</div>
+          <details data-how-counted="1" style={{marginBottom:8}}><summary style={{fontSize:11,color:"#334155",cursor:"pointer"}}>How we calculated it: counts by basis and data health</summary>
           {(()=>{ const F=(S.eligibility&&S.eligibility.families)||[]; const f=n=>F.find(x=>x.family===n); const h=f("Headline totals (km, kWh, GTC, duration)"), ci=f("Current-integral energy metrics"), ev=f("EV traction census (M53)");
             if(!h||!ci||!ev) throw new Error("Counts-by-basis families missing from S.eligibility");
             return <div data-counts-by-basis="1" style={{fontSize:10.5,color:"#64748b",lineHeight:1.55,marginBottom:8}}>
               <strong style={{color:"#334155"}}>Counts by basis.</strong> Each chart can use only part of the record, so the counts differ by basis. Logged distance: {h.km.toLocaleString("en-US")} km over {h.n} drives on {h.days} days (all rows, unfiltered). Analysis rows: {S.eligibility.analysisRows}, after {S.eligibility.canonicalExclusions} canonical exclusions. Energy metrics that integrate the battery current: {ci.n} drives on {ci.days} days ({ci.km.toLocaleString("en-US")} km). Drives eligible for engine-off (EV) run analysis (ev_valid): {ev.n} on {ev.days} days ({ev.km.toLocaleString("en-US")} km). Rainflow cycle counting used {S.rfDodHistogram?.nFilesUsed} SoC traces (SoC is the battery state of charge). The other {h.n-ci.n} drives have no usable current trace, so their energy is missing, not counted as zero energy. They add nothing to energy or GTC sums but stay in the distance and duration totals. Gross capacity turnover (GTC) counts the energy cycled through the battery, charge plus discharge, divided by the selected reference capacity.
             </div>; })()}
           {S.meta&&S.meta.intakeAir&&S.meta.intakeAir.status==="unavailable"&&<div data-intake-air-overview="1" style={{fontSize:10.5,color:"#64748b",lineHeight:1.55,marginBottom:8}}><strong style={{color:"#334155"}}>Data health.</strong><IntakeAirNote what="No figure uses imputed intake-air values; thermal classes are set by the logged ambient readout, not by this channel."/></div>}
+          </details>
         </Section>
         <CloudMonthlyCoverageView/>
         <BetweenDriveLoggingView/>

@@ -42,7 +42,7 @@ async function load(hp){
 const TABS=['overview','charts','fuel','distribution','highway vs city','thermal','records','health','cross-vehicle','conclusions'];
 const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);else console.log('  ok:',m);};
 const btn=(P,m)=>P.d.querySelector(`button[data-cohort-btn="${m}"]`);
-const openAll=async(P)=>{for(const b of [...P.d.querySelectorAll('button')].filter(b=>!TABS.includes(b.textContent.trim().toLowerCase())&&!b.hasAttribute('data-cohort-btn')&&!b.hasAttribute('data-cmp-btn')).slice(0,200)){P.click(b);await sleep(4);}await sleep(150);};
+const openAll=async(P)=>{for(const b of [...P.d.querySelectorAll('button')].filter(b=>!TABS.includes(b.textContent.trim().toLowerCase())&&!b.hasAttribute('data-cohort-btn')&&!b.hasAttribute('data-cmp-btn')&&!b.hasAttribute('data-summary-link')).slice(0,200)){P.click(b);await sleep(4);}await sleep(150);};
 const tabTo=async(P,t)=>{P.click([...P.d.querySelectorAll('button')].find(b=>b.textContent.trim().toLowerCase()===t));await sleep(220);};
 
 (async()=>{
