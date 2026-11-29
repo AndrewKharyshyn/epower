@@ -36,3 +36,6 @@ R3. The register is collapsed by default and opens on a link click or on the URL
 R4. Frozen statements promoted by the reorder that need a wording pass (filed here as numbered Director items W1 to W4, to be done in a separate wording milestone, referenced in the CHANGELOG entry): W1 the regime-persistence statement carries the "measured" tier although kappa is a derived statistic; W2 "Winter cold-start driving ... is not yet captured" is stale after the cold cohort (M608); W3 "only sparse second-vehicle cross-validation" conflicts with the owner decision that there is no second vehicle; W4 the legend line "Measured (recorded by the logger)" must say that fuel quantities are logged/app-calculated. Q3 is accepted on this basis.
 R5. The byte-identity test hashes the text AND status (and metric expression text) props of all statements, not only the text.
 Answers: Q1 yes with R2 and R3. Q2 group-level links are enough for this step. Q3 yes, conditional on R4.
+
+## 6. Implementation record
+Deviation from R3: the URL hash `#register` is not implemented (the hash carries the tab slug since M774); a link click opens the register (tested). The structure test is `test_conclusions_structure_view.js`.
