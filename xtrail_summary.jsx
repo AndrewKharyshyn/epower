@@ -373,9 +373,10 @@ function ConclusionItem({ status, title, metric, text, caveat, caveatKind, cover
     </div>
   );
 }
+function regGroupId(t){ return "reg-"+String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
 function EvidenceGroup({ title, children }) {
   return (
-    <div style={{marginBottom:14}}>
+    <div id={regGroupId(title)} data-register-group={title} style={{marginBottom:14}}>
       <div style={{fontSize:10.5,fontWeight:700,color:"#334155",textTransform:"uppercase",letterSpacing:0.8,
         margin:"2px 0 7px 0",paddingBottom:3,borderBottom:"1px solid #e2e8f0"}}>{title}</div>
       {children}
@@ -396,11 +397,14 @@ function GeneralConclusion({ status, text, metric }) {
     </div>
   );
 }
-function GeneralGroup({ title, children }) {
+// M802: opens the evidence-register disclosure and scrolls to the register group a conclusion group rests on.
+function openRegisterGroup(t){ try{ const d=document.querySelector("[data-register-details]"); if(d) d.open=true; const el=document.getElementById(regGroupId(t)); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start"}); }catch(e){} }
+function GeneralGroup({ title, evidence, children }) {
   return (
     <div style={{marginBottom:12}}>
       <div style={{fontSize:11,fontWeight:700,color:"#0f172a",margin:"0 0 2px 0"}}>{title}</div>
       {children}
+      {evidence&&evidence.length>0&&<div style={{fontSize:10,color:"#64748b",marginTop:2}} data-evidence-links="1">Evidence: {evidence.map((t,i)=>(<button key={t} type="button" data-evidence-link={t} onClick={()=>openRegisterGroup(t)} style={{fontSize:10,border:"none",background:"none",color:"#2563eb",cursor:"pointer",textDecoration:"underline",padding:0,marginLeft:i?6:0}}>{t}</button>))}</div>}
     </div>
   );
 }
@@ -15167,15 +15171,79 @@ export default function App() {
       </>)}
 
       {tab==="conclusions"&&(<>
-        <Section title="What Was Observed and What Remains Inferred">
-          {/* Evidence register (conclusions-enhancement pass). Every figure binds to a
-              pipeline S.* key; every finding carries an explicit evidence-status label.
-              Reader-facing prose only — revision/audit history lives in CHANGELOG.md. */}
-          <div style={{fontSize:11,color:"#64748b",lineHeight:1.7,marginBottom:12}}>
-            <p style={{marginTop:0}}>An <strong style={{color:"#0f172a"}}>evidence register</strong>: each entry is one finding, its bound key figure(s), what it means, and an explicit evidence-status label. Corpus at build time — <MetricHighlight>{S.totalDrives}</MetricHighlight> logged front-wheel-drive drives, <MetricHighlight>{Math.round(S.totalKm).toLocaleString("en-US")} km</MetricHighlight>, <MetricHighlight>{S.totalHours.toFixed(0)} h</MetricHighlight> across {S.dateRange}; {S.eligibility?.analysisRows} clean drives after {S.eligibility?.canonicalExclusions} canonical exclusions. Status labels separate measurement from inference:</p>
+        <Section title="What the evidence supports" accent="#15803d" lead="Each statement below is one conclusion, the kind of evidence behind it (its label) and a link to the register group that holds the figures and caveats.">
+          <div style={{fontSize:11,color:"#64748b",lineHeight:1.7,marginBottom:10}} data-conclusions-caveat="1">
+            <p style={{marginTop:0}}>Each statement is qualified: open the evidence register for coverage, counts and intervals. A label is an evidence tier, not a confidence level. Corpus at build time: <MetricHighlight>{S.totalDrives}</MetricHighlight> logged front-wheel-drive drives, <MetricHighlight>{Math.round(S.totalKm).toLocaleString("en-US")} km</MetricHighlight>, <MetricHighlight>{S.totalHours.toFixed(0)} h</MetricHighlight> across {S.dateRange}; {S.eligibility?.analysisRows} clean drives after {S.eligibility?.canonicalExclusions} canonical exclusions. Each statement carries its evidence tier:</p>
             <div style={{display:"flex",flexWrap:"wrap",gap:6,marginTop:7}}>
               <EvidenceBadge status="measured"/><EvidenceBadge status="derived"/><EvidenceBadge status="modelled"/><EvidenceBadge status="validated"/><EvidenceBadge status="scenario"/><EvidenceBadge status="limited"/><EvidenceBadge status="notEstablished"/><EvidenceBadge status="hypothesis"/>
             </div>
+          </div>
+
+          <GeneralGroup title="System architecture" evidence={["Architecture & control behaviour"]}>
+            <GeneralConclusion status="derived" text={`The traction battery is described as a power buffer, not the vehicle's energy source: fuel is the energy source, the generator converts it, and the pack is consistent with smoothing power delivery through repeated shallow charge–discharge on this logged data (one vehicle, ${S.dateRange}; not tested against an alternative such as a controller SoC policy).`} />
+            <GeneralConclusion status="derived" text="Restarts are covered by brief, bounded battery impulses and the generator ramps through discrete load points rather than a continuous sweep, occupying a small fraction of driving time." metric={`~${S.bufferImpulse?.impulseTimeFractionPct}% of time`} />
+          </GeneralGroup>
+
+          <GeneralGroup title="Battery buffering & energy flow" evidence={["Energy flow & battery buffering"]}>
+            <GeneralConclusion status="derived" text={`${M294.engOnPct}% of observed pack charge occurred with the engine on; ${M294.engOffBrakePct}% occurred during engine-off braking; a further ${M294.overlapPct}% overlapped braking and engine-on, where the physical generator/regen split is unidentified. Net SoC change is a poor work metric because the buffer usually lands near where it started.`} metric={`engine-off braking ${M294.engOffBrakePct}%`} />
+            <GeneralConclusion status="derived" text="Total energy cycled through the cells is large relative to net discharge, and its numerical uncertainty is small and skewed upward." metric={`${S.grossThroughputKwh?.toLocaleString("en-US")} kWh gross`} />
+          </GeneralGroup>
+
+          <GeneralGroup title="SoC control" evidence={["SoC management"]}>
+            <GeneralConclusion status="measured" text={`The SoC ceiling is higher during highway driving; in subsequent urban drives ${M294.socFirstElevH != null ? `an elevation is resolved only within ${M294.socFirstElevH} h` : "no elevation is resolved at any tested window"}. This is consistent with demand-triggered adaptation; non-significance does not prove a reset mechanism.`} metric={`+${ceilDeltaMed} pp ceiling`} />
+            <GeneralConclusion status="derived" text="Near the top of the buffer the logged signature is consistent with the engine being motored to dissipate surplus regen (the unfuelled state is inferred, not measured), and the operating window narrows at the highest speeds." />
+          </GeneralGroup>
+
+          <GeneralGroup title="Engine & generator behaviour" evidence={["Engine & generator operation"]}>
+            <GeneralConclusion status="modelled" text="Engine start/stop timing is well-described by a five-variable model of SoC, speed, temperature, recent demand and state duration, which clearly out-predicts SoC alone — a behavioural description, not the manufacturer's algorithm." metric={`PR-AUC ${S.socHysteresisV2?.ladder?.start?.fiveVarDur?.prAuc}`} />
+            <GeneralConclusion status="derived" text="Engine runtime is associated with demand-related buffering behaviour rather than road speed (descriptive), consistent with the generator-only role stated by the manufacturer." metric={S.engineRuntime ? `${S.engineRuntime.totals.supportedOnPer10kKm.toFixed(1)} h/10,000 km (RPM-supported on-time)` : `${S.engineHoursPer10k} h/10,000 km (duration-scaled)`} />
+          </GeneralGroup>
+
+          <GeneralGroup title="High-speed power blending" evidence={["High-speed operation"]}>
+            <GeneralConclusion status="derived" text="High-speed engine-on discharge is consistent with control strategy — transient blending plus SoC steering — rather than generator saturation; no event meets the declared sustained-saturation screen and calculated-load headroom was still logged at the top speed reached." metric={`~${S.blendShareMeanPct}% blending`} />
+          </GeneralGroup>
+
+          <GeneralGroup title="Regenerative braking" evidence={["Regenerative braking"]}>
+            <GeneralConclusion status="derived" text="Apparent kinetic-energy recovery is the energy returned to the battery divided by the kinetic energy of the speed drop (assumed mass; no correction for grade or losses). It is low at crawl speeds and higher at higher speeds. The ratio does not say why." metric={`earlier extraction method (not the one shown on the Regeneration tab) · all drives · apparent ratio 50\u2013110 km/h ${S.regenCaptureMeta?.plateauLo}–${S.regenCaptureMeta?.plateauHi}%`} />
+          </GeneralGroup>
+
+          <GeneralGroup title="Driving-condition effects" evidence={["Validation, uncertainty & evidence limits"]}>
+            <GeneralConclusion status="measured" text="Operating regime is sequenced, not random: same-type drives cluster together above the independence baseline across the logged period." metric={`κ=${S.regimeTransition?.persistence?.kappa}`} />
+          </GeneralGroup>
+
+          <GeneralGroup title="Thermal behaviour" evidence={["Thermal behaviour"]}>
+            <GeneralConclusion status="measured" text={`Within the observed ${M294.dateRange} window (${M294.regimesObserved} analysed; Cold: ${M294.coldNote}) the pack showed a bounded thermal ceiling under sustained highway load, with a small, consistent probe-to-mean gradient.`} metric={`${S.tPeakC}°C peak`} />
+            <GeneralConclusion status="measured" text="Between drives, a warm pack keeps part of its temperature excess above ambient across short gaps. The first-order cooling fit summarises these pairs and depends on the mix of gap lengths. Its in-sample R² is negative (held-out errors are on the Thermal tab), so no cooling time constant is claimed as a pack property." metric={`soak fit R² ${S.heatSoakCarryover?.tauFitR2}`} />
+          </GeneralGroup>
+
+          <GeneralGroup title="Cycling & depth of discharge" evidence={["Cycling & depth of discharge"]}>
+            <GeneralConclusion status="derived" text="Most cycling is shallow. If deeper cycles are weighted more heavily (generic k=2), the weighted cycle sum is far below the flat cycle count. This is a scenario only: k is not validated for this pack, and it does not show that the throughput convention is conservative." metric={`${S.rfDodHistogram?.le2PctShare}% ≤2% DoD`} />
+          </GeneralGroup>
+
+          <GeneralGroup title="Battery-health evidence" evidence={["Battery-health indicators"]}>
+            <GeneralConclusion status={spreadConclusion().status} text={`${spreadConclusion().short} Equivalence is not established for the spread trend.`} />
+            <GeneralConclusion status={resistanceConclusion().status} text={`${resistanceConclusion().title}. Equivalence is not established either; the record is too short to separate stability from slow drift.`} />
+            <GeneralConclusion status="limited" text="Capacity state of health (SOH) cannot be identified from this telemetry. A power-fade proxy can be tracked, but it comes from a regression on loaded drives, not from an isolated resistance measurement. The cell-voltage spread is a second, separate indicator." />
+            <GeneralConclusion status="hypothesis" text="For a hard-cycled power buffer, power fade (a rising internal resistance) may matter more than capacity loss. This is a hypothesis. Testing it needs a controlled capacity and pulse-power (HPPC) reference campaign and observations of degraded packs." />
+          </GeneralGroup>
+
+          <GeneralGroup title="Model performance & uncertainty" evidence={["Validation, uncertainty & evidence limits"]}>
+            <GeneralConclusion status="modelled" text="Rare events are scored with PR-AUC (precision-recall area) and calibration, using cross-validation on blocks of whole days so that seconds from one day are not split between folds. Predictive skill describes behaviour; it is not causal proof." />
+            <GeneralConclusion status="derived" text="The uncertainty of the energy integral comes from a Monte Carlo simulation: inputs are varied within stated tolerances and the spread of results is reported as a 95% sensitivity interval. It is not a statistical confidence interval from repeated measurements. Scenario inputs (mass, mix, threshold) are shown as what-if cases, not as probabilities." />
+          </GeneralGroup>
+
+          <GeneralGroup title="Study boundaries & transferability" evidence={["Validation, uncertainty & evidence limits"]}>
+            <GeneralConclusion status="limited" text={`This is single-vehicle observational telemetry over ${M294.dateRange} (${M294.regimesObserved} regimes analysed; Cold: ${M294.coldNote}), with an assumed pack capacity and only sparse second-vehicle cross-validation; it makes no fleet-level or causal claims and quotes no end-of-life year.`} />
+            <GeneralConclusion status="limited" text="Winter cold-start driving — the highest-priority gap — is not yet captured and may be added naturally in later months as a future extension." />
+          </GeneralGroup>
+        </Section>
+
+        <Section title="Evidence register" accent="#2563eb">
+          <details className="xt-notes" data-register-details="1" style={{border:"1px solid #e2e8f0",borderRadius:8,background:"#f8fafc",padding:"8px 14px"}}>
+            <summary style={{fontSize:12,fontWeight:600,color:"#334155"}}>Show the evidence register</summary>
+            <div style={{marginTop:8}}>
+          <div style={{fontSize:11,color:"#64748b",lineHeight:1.7,marginBottom:12}}>
+            <p style={{marginTop:0}}>An <strong style={{color:"#0f172a"}}>evidence register</strong>: each entry is one finding, its bound key figure(s), what it means, and an explicit evidence-status label, with its coverage and caveats.</p>
           </div>
 
           <EvidenceGroup title="Architecture & control behaviour">
@@ -15373,70 +15441,8 @@ export default function App() {
               caveat="This dashboard does not estimate end-of-life or 80% state-of-health, and quotes no crossing year."
             />
           </EvidenceGroup>
-        </Section>
-
-        <Section title="General Conclusions" accent="#15803d">
-          <div style={{fontSize:11,color:"#64748b",lineHeight:1.7,marginBottom:10}}>
-            <p style={{marginTop:0}}>A concise synthesis grouped by topic. The register above is the evidence; each statement carries its evidence tier — Measured (recorded by the logger), Derived (computed from measurements), Modelled (fitted/reconstructed under stated assumptions), Hypothesis ("consistent with…; requires…"), Limited / Not established ("cannot be identified from these signals"). Figures bind to the same pipeline keys.</p>
-          </div>
-
-          <GeneralGroup title="System architecture">
-            <GeneralConclusion status="derived" text={`The traction battery is described as a power buffer, not the vehicle's energy source: fuel is the energy source, the generator converts it, and the pack is consistent with smoothing power delivery through repeated shallow charge–discharge on this logged data (one vehicle, ${S.dateRange}; not tested against an alternative such as a controller SoC policy).`} />
-            <GeneralConclusion status="derived" text="Restarts are covered by brief, bounded battery impulses and the generator ramps through discrete load points rather than a continuous sweep, occupying a small fraction of driving time." metric={`~${S.bufferImpulse?.impulseTimeFractionPct}% of time`} />
-          </GeneralGroup>
-
-          <GeneralGroup title="Battery buffering & energy flow">
-            <GeneralConclusion status="derived" text={`${M294.engOnPct}% of observed pack charge occurred with the engine on; ${M294.engOffBrakePct}% occurred during engine-off braking; a further ${M294.overlapPct}% overlapped braking and engine-on, where the physical generator/regen split is unidentified. Net SoC change is a poor work metric because the buffer usually lands near where it started.`} metric={`engine-off braking ${M294.engOffBrakePct}%`} />
-            <GeneralConclusion status="derived" text="Total energy cycled through the cells is large relative to net discharge, and its numerical uncertainty is small and skewed upward." metric={`${S.grossThroughputKwh?.toLocaleString("en-US")} kWh gross`} />
-          </GeneralGroup>
-
-          <GeneralGroup title="SoC control">
-            <GeneralConclusion status="measured" text={`The SoC ceiling is higher during highway driving; in subsequent urban drives ${M294.socFirstElevH != null ? `an elevation is resolved only within ${M294.socFirstElevH} h` : "no elevation is resolved at any tested window"}. This is consistent with demand-triggered adaptation; non-significance does not prove a reset mechanism.`} metric={`+${ceilDeltaMed} pp ceiling`} />
-            <GeneralConclusion status="derived" text="Near the top of the buffer the logged signature is consistent with the engine being motored to dissipate surplus regen (the unfuelled state is inferred, not measured), and the operating window narrows at the highest speeds." />
-          </GeneralGroup>
-
-          <GeneralGroup title="Engine & generator behaviour">
-            <GeneralConclusion status="modelled" text="Engine start/stop timing is well-described by a five-variable model of SoC, speed, temperature, recent demand and state duration, which clearly out-predicts SoC alone — a behavioural description, not the manufacturer's algorithm." metric={`PR-AUC ${S.socHysteresisV2?.ladder?.start?.fiveVarDur?.prAuc}`} />
-            <GeneralConclusion status="derived" text="Engine runtime is associated with demand-related buffering behaviour rather than road speed (descriptive), consistent with the generator-only role stated by the manufacturer." metric={S.engineRuntime ? `${S.engineRuntime.totals.supportedOnPer10kKm.toFixed(1)} h/10,000 km (RPM-supported on-time)` : `${S.engineHoursPer10k} h/10,000 km (duration-scaled)`} />
-          </GeneralGroup>
-
-          <GeneralGroup title="High-speed power blending">
-            <GeneralConclusion status="derived" text="High-speed engine-on discharge is consistent with control strategy — transient blending plus SoC steering — rather than generator saturation; no event meets the declared sustained-saturation screen and calculated-load headroom was still logged at the top speed reached." metric={`~${S.blendShareMeanPct}% blending`} />
-          </GeneralGroup>
-
-          <GeneralGroup title="Regenerative braking">
-            <GeneralConclusion status="derived" text="Apparent kinetic-energy recovery is the energy returned to the battery divided by the kinetic energy of the speed drop (assumed mass; no correction for grade or losses). It is low at crawl speeds and higher at higher speeds. The ratio does not say why." metric={`earlier extraction method (not the one shown on the Regeneration tab) · all drives · apparent ratio 50\u2013110 km/h ${S.regenCaptureMeta?.plateauLo}–${S.regenCaptureMeta?.plateauHi}%`} />
-          </GeneralGroup>
-
-          <GeneralGroup title="Driving-condition effects">
-            <GeneralConclusion status="measured" text="Operating regime is sequenced, not random: same-type drives cluster together above the independence baseline across the logged period." metric={`κ=${S.regimeTransition?.persistence?.kappa}`} />
-          </GeneralGroup>
-
-          <GeneralGroup title="Thermal behaviour">
-            <GeneralConclusion status="measured" text={`Within the observed ${M294.dateRange} window (${M294.regimesObserved} analysed; Cold: ${M294.coldNote}) the pack showed a bounded thermal ceiling under sustained highway load, with a small, consistent probe-to-mean gradient.`} metric={`${S.tPeakC}°C peak`} />
-            <GeneralConclusion status="measured" text="Between drives, a warm pack keeps part of its temperature excess above ambient across short gaps. The first-order cooling fit summarises these pairs and depends on the mix of gap lengths. Its in-sample R² is negative (held-out errors are on the Thermal tab), so no cooling time constant is claimed as a pack property." metric={`soak fit R² ${S.heatSoakCarryover?.tauFitR2}`} />
-          </GeneralGroup>
-
-          <GeneralGroup title="Cycling & depth of discharge">
-            <GeneralConclusion status="derived" text="Most cycling is shallow. If deeper cycles are weighted more heavily (generic k=2), the weighted cycle sum is far below the flat cycle count. This is a scenario only: k is not validated for this pack, and it does not show that the throughput convention is conservative." metric={`${S.rfDodHistogram?.le2PctShare}% ≤2% DoD`} />
-          </GeneralGroup>
-
-          <GeneralGroup title="Battery-health evidence">
-            <GeneralConclusion status={spreadConclusion().status} text={`${spreadConclusion().short} Equivalence is not established for the spread trend.`} />
-            <GeneralConclusion status={resistanceConclusion().status} text={`${resistanceConclusion().title}. Equivalence is not established either; the record is too short to separate stability from slow drift.`} />
-            <GeneralConclusion status="limited" text="Capacity state of health (SOH) cannot be identified from this telemetry. A power-fade proxy can be tracked, but it comes from a regression on loaded drives, not from an isolated resistance measurement. The cell-voltage spread is a second, separate indicator." />
-            <GeneralConclusion status="hypothesis" text="For a hard-cycled power buffer, power fade (a rising internal resistance) may matter more than capacity loss. This is a hypothesis. Testing it needs a controlled capacity and pulse-power (HPPC) reference campaign and observations of degraded packs." />
-          </GeneralGroup>
-
-          <GeneralGroup title="Model performance & uncertainty">
-            <GeneralConclusion status="modelled" text="Rare events are scored with PR-AUC (precision-recall area) and calibration, using cross-validation on blocks of whole days so that seconds from one day are not split between folds. Predictive skill describes behaviour; it is not causal proof." />
-            <GeneralConclusion status="derived" text="The uncertainty of the energy integral comes from a Monte Carlo simulation: inputs are varied within stated tolerances and the spread of results is reported as a 95% sensitivity interval. It is not a statistical confidence interval from repeated measurements. Scenario inputs (mass, mix, threshold) are shown as what-if cases, not as probabilities." />
-          </GeneralGroup>
-
-          <GeneralGroup title="Study boundaries & transferability">
-            <GeneralConclusion status="limited" text={`This is single-vehicle observational telemetry over ${M294.dateRange} (${M294.regimesObserved} regimes analysed; Cold: ${M294.coldNote}), with an assumed pack capacity and only sparse second-vehicle cross-validation; it makes no fleet-level or causal claims and quotes no end-of-life year.`} />
-            <GeneralConclusion status="limited" text="Winter cold-start driving — the highest-priority gap — is not yet captured and may be added naturally in later months as a future extension." />
-          </GeneralGroup>
+            </div>
+          </details>
         </Section>
 
         <Section title="Methods & Statistics" accent="#7c3aed" collapsed={true} collapsedLabel="Show the methods and statistics">

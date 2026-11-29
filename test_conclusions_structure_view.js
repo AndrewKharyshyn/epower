@@ -1,0 +1,45 @@
+// M802 (analyses/M802_spec.md Rev 2, Wave D Conclusions): structure test. Statement source (text, status, metric) is byte-identical to the pre-M802 hashes; synthesis comes before the register; the register is collapsed and opens on a link click; every GeneralGroup links to an existing register group.
+const fs = require('fs'), crypto = require('crypto');
+const src = fs.readFileSync('xtrail_summary.jsx', 'utf8').split('\n');
+let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
+const idx = (re, from = 0) => { for (let i = from; i < src.length; i++) if (re.test(src[i])) return i; return -1; };
+const hash = lines => crypto.createHash('sha256').update(lines.filter(x => !/^\s*<\/?(Evidence|General)Group/.test(x)).join('\n'), 'utf8').digest('hex');
+const tab = idx(/tab==="conclusions"&&/);
+const gg1 = idx(/<GeneralGroup title=/, tab), eg1 = idx(/<EvidenceGroup title=/, tab);
+const lastIdx = (re, from, to) => { let r = -1; for (let i = from; i < to; i++) if (re.test(src[i])) r = i; return r; };
+const regEnd = lastIdx(/^\s*<\/EvidenceGroup>/, eg1, eg1 + 400), genEnd = lastIdx(/^\s*<\/GeneralGroup>/, gg1, gg1 + 100);
+t('synthesis comes before the register in the source', gg1 > 0 && eg1 > gg1);
+t('register statements (text, status, metric) are byte-identical to the pre-M802 source', hash(src.slice(eg1, regEnd + 1)) === 'b8ca11ba10b631a8508c86562fdb6d8b26863988f419c55409477ee63b575a34');
+t('synthesis statements (text, status, metric) are byte-identical to the pre-M802 source', hash(src.slice(gg1, genEnd + 1)) === 'c96984af509ba22d05c1c6221afa1ea6ec2f71a9a268b6fb2203cb5c1640180b');
+const regTitles = src.slice(eg1, regEnd + 1).map(x => (x.match(/<EvidenceGroup title="([^"]+)"/) || [])[1]).filter(Boolean);
+const gens = src.slice(gg1, genEnd + 1).map(x => x.match(/<GeneralGroup title="([^"]+)" evidence=\{\["([^"]+)"\]\}>/)).filter(Boolean);
+const nGen = src.slice(gg1, genEnd + 1).filter(x => /<GeneralGroup title=/.test(x)).length;
+t('10 register groups and 12 synthesis groups', regTitles.length === 10 && nGen === 12);
+t('every synthesis group has a link and its target is a register group', gens.length === nGen && gens.every(g => regTitles.includes(g[2])));
+if (typeof globalThis.MessageChannel === 'undefined') { globalThis.MessageChannel = class { constructor() { this.port1 = { onmessage: null, postMessage: d => setImmediate(() => this.port2.onmessage && this.port2.onmessage({ data: d })) }; this.port2 = { onmessage: null, postMessage: d => setImmediate(() => this.port1.onmessage && this.port1.onmessage({ data: d })) }; } }; }
+const { JSDOM } = require('jsdom');
+const HTML = fs.readFileSync(process.env.XT_HTML || 'xtrail_dashboard.html', 'utf8');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const dom = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, beforeParse(w) { w.MessageChannel = globalThis.MessageChannel; w.console.error = () => {}; w.console.warn = () => {}; w.HTMLElement.prototype.scrollIntoView = function () { w.__scrolled = this.id; }; } });
+const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+(async () => {
+  await sleep(900);
+  click([...d.querySelectorAll('button')].find(b => b.textContent.trim().toLowerCase() === 'conclusions')); await sleep(500);
+  const h2 = [...d.querySelectorAll('h2')].map(h => h.textContent);
+  const iS = h2.findIndex(x => /What the evidence supports/.test(x)), iR = h2.findIndex(x => /^Evidence register/.test(x));
+  t('the synthesis section precedes the evidence register section', iS >= 0 && iR > iS);
+  t('the old titles are gone', !h2.some(x => /General Conclusions|What Was Observed and What Remains Inferred/.test(x)));
+  const det = d.querySelector('[data-register-details]');
+  t('the register is collapsed by default', !!det && !det.open);
+  const caveat = d.querySelector('[data-conclusions-caveat]');
+  t('the legend and the one-line caveat sit above the synthesis', !!caveat && /evidence tier, not a confidence level/.test(caveat.textContent) && /Derived/.test(caveat.textContent) && /Not established/.test(caveat.textContent));
+  const links = [...d.querySelectorAll('[data-evidence-link]')];
+  t('all 12 synthesis groups show an evidence link', d.querySelectorAll('[data-evidence-links]').length === 12 && links.length === 12);
+  const target = links.find(b => b.getAttribute('data-evidence-link') === 'Battery-health indicators'); click(target); await sleep(200);
+  t('a link click opens the register and scrolls to the group', det.open && dom.window.__scrolled === 'reg-battery-health-indicators' && !!d.getElementById('reg-battery-health-indicators'));
+  const text = d.getElementById('reg-battery-health-indicators') ? d.getElementById('reg-battery-health-indicators').textContent : '';
+  t('the register group carries its entries after opening', text.length > 200);
+  const syn = d.querySelector('[data-conclusions-caveat]').parentElement.textContent;
+  t('no new wording of stable, no degradation or battery life in the lead and caveat', !/\bstable\b|no degradation|battery life|\btypical\b|\bproven\b/i.test(d.querySelector('[data-section-lead]') ? d.querySelector('[data-section-lead]').textContent + caveat.textContent : caveat.textContent));
+  console.log(f ? 'CONCLUSIONS STRUCTURE TEST FAILED' : 'CONCLUSIONS STRUCTURE TEST PASSED'); process.exit(f ? 1 : 0);
+})();
