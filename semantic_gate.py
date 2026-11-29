@@ -817,7 +817,11 @@ _cm = (A.get("cohortMeta") or {}).get("cold") or {}
 _crow = [r for r in (A.get("ambientTable") or {}).get("rows", []) if r.get("c") == "cold"]
 _cd = sorted({r["d"] for r in _crow})
 _cn = _cm.get("nObserved", len(_crow))
-_cexp = f"Cold: {_cn} observed {'drive' if _cn == 1 else 'drives'} on {len(_cd)} {'date' if len(_cd) == 1 else 'dates'} ({', '.join(_cd)}), below the minimum support"
+# M804: when the Cold class meets the count rule (inferenceAvailable) the note is "N observed drives on D days (from to to); exploratory (M608)" (no date list); below the rule it keeps the M327 wording with the date list
+if _cm.get("inferenceAvailable"):
+    _cexp = f"Cold: {_cm.get('observed', _cn)} observed {'drive' if _cm.get('observed', _cn) == 1 else 'drives'} on {_cm.get('nDaysObserved')} {'day' if _cm.get('nDaysObserved') == 1 else 'days'} ({_cm.get('dateFrom')} to {_cm.get('dateTo')}); exploratory (M608)"
+else:
+    _cexp = f"Cold: {_cn} observed {'drive' if _cn == 1 else 'drives'} on {len(_cd)} {'date' if len(_cd) == 1 else 'dates'} ({', '.join(_cd)}), below the minimum support"
 ok("A2 REQUIRED Cold observed count and date shown from the payload", any(_cexp in t for t in T.values()), _cexp)
 # W3a (M328): precision wording bound to the payload value; the cell-spread conclusion says 'not resolved'
 _mde = A.get("powerFade", {}).get("mdeRisePctPerYr")

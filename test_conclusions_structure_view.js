@@ -9,8 +9,8 @@ const gg1 = idx(/<GeneralGroup title=/, tab), eg1 = idx(/<EvidenceGroup title=/,
 const lastIdx = (re, from, to) => { let r = -1; for (let i = from; i < to; i++) if (re.test(src[i])) r = i; return r; };
 const regEnd = lastIdx(/^\s*<\/EvidenceGroup>/, eg1, eg1 + 400), genEnd = lastIdx(/^\s*<\/GeneralGroup>/, gg1, gg1 + 100);
 t('synthesis comes before the register in the source', gg1 > 0 && eg1 > gg1);
-t('register statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803 for the W1-W3 edits)', hash(src.slice(eg1, regEnd + 1)) === 'a0cc3d0a33d11f24e7b885c57f6897110fa8990a1dc12a6c810230ac29f2b2ed');
-t('synthesis statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803 for the W1-W3 edits)', hash(src.slice(gg1, genEnd + 1)) === '83d81728e91ea2b908fae7f5a7349514a29099e97054ca25dab531a3dbfef58d');
+t('register statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803 and M804)', hash(src.slice(eg1, regEnd + 1)) === '5d5deb9647df24c23a2052f49cd243ab5938571e984eb5a516160c3bba5d3ae8');
+t('synthesis statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803 and M804)', hash(src.slice(gg1, genEnd + 1)) === '83d81728e91ea2b908fae7f5a7349514a29099e97054ca25dab531a3dbfef58d');
 const regTitles = src.slice(eg1, regEnd + 1).map(x => (x.match(/<EvidenceGroup title="([^"]+)"/) || [])[1]).filter(Boolean);
 const gens = src.slice(gg1, genEnd + 1).map(x => x.match(/<GeneralGroup title="([^"]+)" evidence=\{\["([^"]+)"\]\}>/)).filter(Boolean);
 const nGen = src.slice(gg1, genEnd + 1).filter(x => /<GeneralGroup title=/.test(x)).length;
@@ -44,9 +44,18 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   // M803 (spec Rev 2): W1 tier, W2 bound cold-coverage sentence, W3 removed second-vehicle entry, no stale wording
   const A = JSON.parse(fs.readFileSync('summary_arrays.json', 'utf8')), cm = A.cohortMeta.cold, rg = A.ambientTable.rangeC;
   const all = d.getElementById('root').textContent;
-  t('the cold-coverage sentence is bound to cohortMeta.cold and the ambient floor', all.includes('The Cold thermal class is observed on ' + cm.observed + ' drives on ' + cm.nDaysObserved + ' days (' + cm.dateFrom + ' to ' + cm.dateTo + ') and is exploratory. No drive has a recorded start ambient below ' + rg[0] + ' °C'));
+  t('the cold-coverage sentence is bound to cohortMeta.cold and the ambient floor', all.includes('The Cold thermal class is observed on ' + cm.observed + ' drives on ' + cm.nDaysObserved + ' days (' + cm.dateFrom + ' to ' + cm.dateTo + ') and is exploratory; ' + cm.routeMix.urban + ' % of them are urban by drive type (rounded). No drive has a recorded start ambient below ' + rg[0] + ' °C'));
   t('the stale winter, single-season and second-vehicle wordings are gone', !/highest-priority gap|single-season|sparse second-vehicle|consistent with the primary vehicle|e-4ORCE AWD appears only/.test(all));
   const reg = d.querySelector('[data-register-group="Validation, uncertainty & evidence limits"]');
   t('the regime-sequencing register entry carries the Derived badge', !!d.getElementById('root') && /Operating-regime sequencing is not memoryless[\s\S]{0,40}Derived/.test(all));
+  // M804 (spec Rev 2): bound cold wording, coldNote follows inferenceAvailable, no-data rule agrees with the payload
+  const rec = A.records.find(r => r.metric === 'Battery temp min');
+  t('the coldest probe sentence is bound to the records row', all.includes('The coldest single pack-probe reading logged was ') && all.includes('(drive ' + rec.drive) && /pack behaviour below that is not observed/.test(all));
+  t('the cold note names the observed Cold class as exploratory when inference is available', cm.inferenceAvailable === true && all.includes(cm.observed + ' observed drives on ' + cm.nDaysObserved + ' days (' + cm.dateFrom + ' to ' + cm.dateTo + '); exploratory (M608)') && !/below the minimum support \(descriptive only/.test(all));
+  const sz = A.ambientTable.rows.filter(r => r.m != null && r.m < 0);
+  t('the sub-zero start count is bound to the ambient rows', all.includes(sz.length + ' recorded sub-zero starts on ' + new Set(sz.map(r => r.d)).size + ' day'));
+  const minN = A.seasonalCharts._meta.cohortSuppressedBelowMinSupport.minDrivesForStatistics;
+  const mm = /const COHORT_MIN_SUPPORT_DRIVES = (\d+);/.exec(src.join(String.fromCharCode(10)));
+  t('the page no-data rule (COHORT_MIN_SUPPORT_DRIVES) equals the payload minimum, so it agrees with inferenceAvailable', !!mm && Number(mm[1]) === minN);
   console.log(f ? 'CONCLUSIONS STRUCTURE TEST FAILED' : 'CONCLUSIONS STRUCTURE TEST PASSED'); process.exit(f ? 1 : 0);
 })();

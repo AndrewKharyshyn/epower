@@ -689,6 +689,8 @@ RULES = [
          rx=r"\b(?:the )?(?:level )?(?:shift|step) (?:confirms|proves|explains) (?:the |a )?(?:rise|increase|trend)\b|\bcell spread (?:rise|increase|trend) (?:is|was) (?:confirmed|proven)\b|\blater check (?:confirms|proves|confirmed)\b|\bbattery degradation (?:is |was )?(?:proven|confirmed)\b"),
     Rule("M803-conclusions-wording", "regex", "M803 (spec analyses/M803_spec.md Rev 2, Director review): the Conclusions tab no longer says that winter cold-start driving is not yet captured (the Cold class is observed; coverage is the bound sentence), no longer calls the corpus single-season, and no longer claims second-vehicle cross-validation or consistency with a second vehicle (the second vehicle is excluded).",
          rx=r"\bwinter cold start driving\b[^.]{0,60}\bnot yet captured\b|\bhighest priority gap\b|\bsingle season\b|\bsparse second vehicle cross validation\b|\bconsistent with the primary vehicle\b"),
+    Rule("M804-cold-coverage-wording", "regex", "M804 (spec analyses/M804_spec.md Rev 2, Director review): cold-coverage statements are bound to the observed Cold class, the coldest logged probe reading and the recorded sub-zero starts; the old absolute wordings (no cold-pack behaviour observed, cold-pack C-rate not observed, winter sub-zero starts absent, all indicators warm-season baselines) contradict the payload.",
+         rx=r"winter cold pack behaviour (?:is )?(?:unobserved|unmeasured)|no cold pack thermal behaviour observed|cold pack c rate is not observed in this corpus|representative cold pack data is absent|no sub zero mornings|winter sub zero cold starts remain absent|until cold pack data is collected|all six indicators above are warm season baselines"),
 ]
 
 _SCAN_CACHE = {}
