@@ -1,0 +1,37 @@
+# Dashboard and follow-up roadmap (written 2026-11-29, after M802; M803 in review)
+
+Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.html`) and the follow-ups filed by Director reviews. Milestone numbers are proposals: renumber from the CHANGELOG head. Every milestone follows the `new-analysis` chain where it adds a figure or method (spec, Director review, implementation, blind audit where needed, CHANGELOG, release check, local CI mirror, PR, "green", merge, tag). Wording-only and structure-only milestones need a spec and a Director wording review, no blind audit. Disk is ground truth (`STATE.md`, CHANGELOG head, `git log`); `docs/open_items.md` holds the ingestion-gated backlog.
+
+## 1. Scheduled sequence
+| Order | Milestone | Type | Content | Gate |
+|---|---|---|---|---|
+| 0 | M803 (in review) | wording | Conclusions W1-W4: regime tier, bound cold sentence, second-vehicle entry removed | CI green, owner "green" |
+| 1 | M804 | wording | Cold wording: `M294.coldNote` follows `cohortMeta.cold.inferenceAvailable` (about 8 uses); replace the false "no cold-pack thermal behaviour observed" (coldest probe 1 C, Nov 08); bound urban share (`cohortMeta.cold.routeMix` are rounded percentages of Cold drives, the earlier "99 vs 77" note was a rounding misreading); check "all six indicators are warm-season baselines" | Director wording review |
+| 2 | M805 | structure | Discontinue the second vehicle and the Cross-vehicle tab (owner 2026-11-29): tab, nav, tab-list tests (M774), remaining text; record in `CLAUDE.md` Owner decisions; Director decides whether `crossVehicle` and its stage stay dormant or go | Director review |
+| 3 | M806 | Wave D | Battery & driving: Charts, Distribution (battery part), Highway vs city | Director wording review per tab |
+| 4 | M807 | Wave D | Fuel | same |
+| 5 | M808 | Wave D | Temperature (includes the heat-soak fit-quality disclosure decision, item F1) | same |
+| 6 | M809 | Wave D | Battery health (keeps "not established" visible; no degradation or life wording) | same |
+| 7 | M810 | Wave D | Data & methods: remaining Distribution sections, Records as "Selected drives", the session ledger as a searchable table | same |
+| 8 | M811 | Wave D closeout | Per-statement anchors for the Conclusions register (the M802 Director preference), final navigation and hash check, FullHD and laptop screenshots | same |
+
+## 2. Follow-ups, each scheduled
+| Id | Item | Origin | Scheduled as | Needs |
+|---|---|---|---|---|
+| F1 | Disclosure line next to the heat-soak fit-quality block, bound to a script-written key (the held-out statements depend on the start-sample convention) | M799 Director | inside M808 | owner decision, Director review |
+| F2 | Fuel finding on the Summary lead: a pooled at-least-2-km fuel-logged-trip figure with a day-clustered interval, wording "logged / app-calculated", never "typical" | M801 | M812 after M807 | new spec, blind audit, Director |
+| F3 | Worked buffering example (one drive, battery power against engine state) for the Summary lead | M801 | M813 after M806 | spec, Director |
+| F4 | `pm_peak` / `pm_min` diagnostic (drives whose peak or minimum pack mean changes under all-four-sensor seconds) and the bin-phase (whole-second versus offset bins) convention axis | M799 | M814, report-only | spec, Director |
+| F5 | Refresh the M751 heat-soak gap sensitivity block (carried at the registered basis, 706 pairs) | M799 | next ingestion | ingestion |
+| F6 | Verify the `stopgo_per_drive` and `cell_spread_weekly` ingestion stages in a full ingestion | M798 and earlier | next ingestion | ingestion |
+| F7 | T9 trace rests on 4 drives: re-check support at the next ingestion | M797 | next ingestion | ingestion |
+| F8 | Regime-persistence permutation test: confirm it is day-blocked, add a day-blocked version if not | M803 Director | M815, analysis | spec, blind audit, Director |
+| F9 | "Pack-temperature" claims check: the same stale cold wording may exist in other tabs (grep for winter, cold-pack, unmeasured) | M803 | inside M804 | Director |
+| F10 | Rounding-rule observation: pack-mean `pm_start`/`pm_end` use integer rounding with ties to even; half-up changes 107 and 132 drives | M799 audit | with F4 | spec |
+| F11 | Owner question closed by M805 (Cross-vehicle tab) | M803 | M805 | done on merge |
+
+## 3. Ingestion-gated and parked (unchanged, see `CLAUDE.md` and `docs/open_items.md`)
+M119 refit and the clean-room raw-to-master rebuild; regeneration stage MF; PCL-1 (not run); road-load versus fuel cross-validation (no vehicle road-load data); Wave E (BMS limits versus pack temperature) and the queued owner chart items of 2026-11-27 (status after M787 to be re-verified before work starts); the winter-engine-ambient spec (revisit at the 2027-02-11 look); M747 Stage 1 compute.
+
+## 4. Rules that apply to every milestone
+Numbers from `S.*` keys only; wording ladder (no "typical", no "measured" for logged, app-calculated or model-derived quantities, "at least" for cloud movement, "not established" is not "no degradation", no battery-life conclusion); old wordings added to `language_gate.py` with the milestone id; the dashboard change rule (send the rendered file, commit with sources); one PR per milestone, merge commit, tag `M###`.
