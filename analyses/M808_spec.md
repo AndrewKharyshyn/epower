@@ -1,0 +1,45 @@
+# M808 spec: Wave D, Temperature: disclosure line beside the heat-soak held-out fit-quality block (follow-up F1 of M799; owner delegated the choice 2026-11-29)
+
+Rev 1. Committed BEFORE the page is changed. Author: main session (Sonnet). Wording and one carried payload block; no new estimator, no recomputation of any published heat-soak value. Director review required.
+
+## 0. Owner direction
+Andrii (chat, 2026-11-29): navigation aids are not wanted on any tab (see `CLAUDE.md`, M807); on the M808 scope question ("disclosure only", "reorder only" or "skip") the answer was "You choose the option, I do not know". The main session chose the documented follow-up, the F1 disclosure only: it is the one open Director recommendation for this tab (M799 section 9), changes no figure, and adds no intro box or jump list. The reorder of Temperature sections (F12) and the audit's new warm-up lead figure stay separate items.
+
+## 1. Verified state
+- `heatSoakCarryover.soakFitQuality` (pack) and `interDriveCarryover.thermalDecay.{coolant,oil}.fitQuality` render the held-out (blocked-day cross-validated) fit-quality block (`data-soak-fitq`, `xtrail_summary.jsx` about line 14428) with statements S1 to S3 per cell (pooled, gap < 1 h, gap >= 1 h).
+- M799 (`analyses/M799_pm_convention_sensitivity.json`, spec `analyses/M799_spec.md` section 9, blind audit accepted, Director decision "accept as a start-sample convention sensitivity record") found: replacing the pack-mean start/end sample by the first/last second with all four sensors changes `pm_start` on 114 and `pm_end` on 128 drives, 215 of 706 pairs change their delta, the fit set goes 531 to 525 pairs, tau 11.1 h [9.69, 12.82] to 10.83 h [9.76, 12.32]; the physical summaries do not depend on the convention; 17 F2 flags, all inside `soakFitQuality` (held-out statements: pooled and leave-one-day-out S2/S3 restate differently, the gap < 1 h cell changes the zero inclusion of five skill intervals, `gapGe1h` `skillMedAElog_B2` changes sign). Neither convention is called corrected, true or more accurate.
+- The M799 result is NOT in the payload. A disclosure line must bind to a script-written key (M799 recommendation).
+
+## 2. What changes
+1. A carried payload block `S.heatSoakCarryover.startConventionSensitivity` is spliced into `summary_arrays.json` by `tools/m808_splice.py` from `analyses/M799_pm_convention_sensitivity.json` (additive splice: deep diff proves only this leaf changed; `_artifactStamps` handled as in `tools/m627_splice.py`). Fields (all copied by the script, none typed): `sourceSpec` ("M799"), `basis` (nDrives, nPairs of the registered run), `alternative` (the definition string of the JSON), `pmStartChangedDrives`, `pmEndChangedDrives`, `pairsWithChangedDelta` and `nPairs`, `fitSet` (registered and alternative n), `tau` (registered and alternative point and interval), `f2Flags` (count, all located in `soakFitQuality`), `affectedCells` (list derived from the flags: the cell names that have a flag), `status` "carried at the registered basis (not refreshed at ingestion)".
+2. One disclosure line immediately under the heading of the fit-quality block (inside `data-soak-fitq`), rendered only when the key exists: "Start-sample convention. These held-out statements use the registered pack-temperature start and end sample (the mean of the sensors at the first and last second). In a sensitivity run that instead takes the first and last second with all four sensors present, {pmStartChangedDrives} start and {pmEndChangedDrives} end values change, {pairsWithChangedDelta} of {nPairs} pairs change their temperature drop and the fit set goes from {fitSet.registered} to {fitSet.alternative} pairs; the time constant moves from {tau.registered} h to {tau.alternative} h (both inside the other's interval) and {f2Flags} held-out statements or intervals restate differently, in the {affectedCells} cells. Neither convention is called corrected or more accurate; the physical summaries above do not depend on it. Carried at the registered basis ({basis.nPairs} pairs)." Numbers are bound; the sentence has no verdict word.
+3. `build_html.js` staleness table gets a carried entry for the block (like the other carried blocks) so the build and the release gate label it; the ingestion checklist (`docs/open_items.md`) gets "refresh M799 sensitivity at the next ingestion" (F5 neighbour). No pipeline stage is added.
+4. Language gate rule `M808-heldout-convention-wording` forbids stating the held-out cells as convention-independent ("convention-independent", "does not depend on the start sample" next to fit quality); old wording none exists.
+5. Test `test_m808_startconvention_view.js`: the line is present beside the fit-quality block, every figure equals the payload leaf, wording ladder (no "corrected", "true", "more accurate", "error", "typical", "measured"), absent when the key is absent.
+
+## 3. Rules
+- No existing text, number or binding changes; `drive_master.csv` MD5 unchanged; payload isolation diff: only the new leaf plus stamps.
+- Wording ladder: the quantities are model-derived or logged; "sensitivity" not "correction"; "not established" is not "no degradation"; no battery-life wording.
+- Dashboard change rule applies (rendered file sent; sources committed together).
+
+## 4. Questions for the Director
+1. Is a carried block spliced from the M799 JSON an acceptable carrier (versus recomputing in `compute_summary_arrays.py`, which would change a pipeline script)?
+2. Is the proposed sentence correctly bounded (no implication that either convention is right; "inside the other's interval" for tau is a statement about the two published intervals and is computed by the script)?
+3. Is placing the line inside the fit-quality block (not at the section lead) right?
+
+## 5. Director review (Rev 1: revise) and applied changes (Rev 2; section 5 overrides sections 0 to 4 where they differ)
+Checked against the JSON by the Director: 114/128 changed, 215/706 pairs, fit set 531 to 525, tau 11.1 [9.69, 12.82] versus 10.83 [9.76, 12.32] (each point inside the other's interval), 17 F2 flags (3 point-sign, 8 zero-inclusion, 2 zero-denominator support, 2 statement objects, 3 leave-one-day-out leaves; they are not 17 restated statements); F1 and F3 empty. The JSON has no `nDrives`: `drives.withAlternative` is 709, master 717.
+C1 Remove "Neither convention is called corrected or more accurate"; use "This is a sensitivity record; neither convention is preferred."
+C2 Remove "the physical summaries above do not depend on it" (overclaims: `medShedC` changes 1 to 2 in the 1-3 h bin; 633 changed leaves). Use: "No decay-fit estimate leaves its registered interval and no gap-bin median moves by more than its registered day-clustered interval half-width." (the script computes both booleans from the JSON; a clause is omitted when its boolean is false).
+C3 Registered definition: "the mean of the sensors present at the first and last grid second".
+C4 "{f2Flags} sign, interval or statement flags of the held-out fit quality (blocked-day and leave-one-day-out) change".
+C5 "(both inside the other's interval)" is rendered from a script-computed boolean `tau.mutualOverlap`, omitted when false; both intervals are printed with the published interval label.
+C6 Basis fields: `nDrivesWithAlternative` (709), `nDrivesMaster` (717), `nPairs` (706), `driveMasterMd5` and `specRev` copied from the JSON; the splice also writes whether that MD5 equals the current master's.
+C7 Scope: "applies to the pack cells; coolant and oil are not affected"; `affectedCells` (including the paths of the leave-one-day-out leaves) mapped to display labels by the script.
+C8 "temperature drop" becomes "start-minus-end pack temperature".
+Answers: Q1 yes (carried splice with staleness label and isolation diff). Q2 yes after C1 to C5; the overlap statement concerns the two published intervals only, not equivalence. Q3 yes, inside the block (all 17 flags are in `soakFitQuality`), with the pack-only scope of C7.
+
+## 6. Implementation record
+- `tools/m808_splice.py` writes `heatSoakCarryover.startConventionSensitivity` (one leaf; deep diff proves nothing else changed; `masterMd5MatchesCurrent` true at splice). Values computed by the script from the M799 JSON: 114/128 changed values, 215 of 706 pairs, fit set 531 to 525, tau intervals and `mutualOverlap` true, both containment booleans true, 17 flags in cells pooled, gap < 1 h and gap >= 1 h. The M799 `alternative` string is stored without its last sentence (the verdict-free wording is written in the page).
+- Deviation from section 2.3: no `build_html.js` injected-block table entry. The leaf is nested inside an existing arrays key and carries its own `status` ("carried at the registered basis"), and the disclosure line prints the basis (706 pairs, 709 drives, corpus 717); the table gate is for top-level injected blocks. `test_m808_startconvention_view.js` (CI list) fails if the leaf is dropped by a later `heatSoakCarryover` rebuild, so a re-splice is required then (`docs/open_items.md`).
+- Gate rule `M808-heldout-convention-wording` added to `language_gate.py`.
