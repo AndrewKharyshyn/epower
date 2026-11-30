@@ -1264,9 +1264,9 @@ ok("C M465 Compare cube shows the Cold column with the exploratory marker, and t
    (not _cold_on) or ("exploratory" in _hvc.lower() and "cold" in _hvc.lower() and any("exploratory, no interval" in t or "exploratory): point estimate only" in t for t in T.values())),
    "cold compare text")
 ok("C M465 urban contrast Cold cells carry no interval and no difference in the payload", all((b.get("cold") is None) or (b["cold"].get("ci95") is None and "difference" not in b["cold"]) for b in _uc.get("bands", [])))
-# a leaked token is a rendered value, not the word used in prose ("... is NaN for this leg"): flag NaN/undefined
-# adjacent to a number/unit/punctuation slot, and any 'Infinity'. M779: "an undefined value" is the verbatim wording of the bmsPowerMap monotone note (prose, not a leaked token).
-LEAK = re.compile(r"\bundefined\b(?![- ]?(behaviou?r|by|for|value))(?<!load undefined)|(?<![A-Za-z(])(?<![A-Za-z_] )NaN(?=\s?(%|kWh|km|mV|mΩ|°|/|\)|–|,\s*\d))|\bInfinity\b|\$\{")
+# M820: a leaked token is a rendered value, not the word used in prose ("... is NaN for this leg"). The single pattern lives in leak_tokens.json (shared with validate_jsdom.js through leak_tokens.js);
+# any bare undefined is flagged except before behaviour/behavior, by, for, value or after "load " (M779: "an undefined value" is the verbatim wording of the bmsPowerMap monotone note), NaN next to a number, unit or punctuation slot, any Infinity and any "${".
+LEAK = re.compile(json.load(open("leak_tokens.json", encoding="utf-8"))["pattern"])
 leak = [k for k, t in T.items() if LEAK.search(t)]
 ok("C no leaked NaN/undefined/Infinity in any tab/mode", not leak, str(leak[:4]))
 
