@@ -5,7 +5,7 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
-// M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
+// M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
   "all": "31e3b097ed961686603346c7c3c7d1fc83aa11191849b3c4aa00ec89f5c5a6be",
@@ -43,18 +43,18 @@ const PIN_OTHER = {
   "compare": "46414491f30101a670f21a5ad827842b63ebde0c7e40c4d6aacb62c6600a77dc"
  },
  "thermal": {
-  "all": "63d3a8f2953cf3cf23f9b093ae7104b20b7fb3379bfcb3d4acc35efc009e3875",
-  "warm": "8e108ed08751936f62103f2d7ba4091310bdeb944b1bb2a0e147cb9134284476",
-  "shoulder": "8e108ed08751936f62103f2d7ba4091310bdeb944b1bb2a0e147cb9134284476",
-  "cold": "28eefbec3500ab52f390fff3d91194e1c609f8f72193e00cecb7810e560c4e3f",
-  "compare": "d62be2d975a2058aeeef70b06e9b8532934e7d85e946bd6a6dd46dffc790e73b"
+  "all": "97a3c130fc1aa57c186c4c11a225bc29e45b992f777ee7eb6dc197a4afa648a1",
+  "warm": "fb438caaf6f9fce7a7f0e41ed537b068b0143d3644fa24549fc0195df7f80af7",
+  "shoulder": "fb438caaf6f9fce7a7f0e41ed537b068b0143d3644fa24549fc0195df7f80af7",
+  "cold": "93289ba8884134f774a1ccb74e4b24feba803a8a28b80bc96aafe0369f10277f",
+  "compare": "3621802737aa0ec127b4f9d38ad4ab5052385ec6398a7b136bfd102b079e614c"
  },
  "records": {
-  "all": "341bbfaf4a4acf7fb406540f8ce0b0111f8c57e3d041893ac8846f8b6b49510d",
-  "warm": "9b584ec3b2f24bdaa80d49d84591d478b46060a6495feeedbcec5b05a0ef84fc",
-  "shoulder": "9b584ec3b2f24bdaa80d49d84591d478b46060a6495feeedbcec5b05a0ef84fc",
-  "cold": "9b584ec3b2f24bdaa80d49d84591d478b46060a6495feeedbcec5b05a0ef84fc",
-  "compare": "31b91ac272ed2ef666319716bbff2045c7fe136abcaf1afdf758c8938f6753bb"
+  "all": "04965199489af7b479e734a9e38ff8ecf0d83cc4803393a86c1336769f0c5016",
+  "warm": "8af298b3c3f68b13cb33a80892f5fc3c12cf6b50f95153e972cfbac2c48ae636",
+  "shoulder": "8af298b3c3f68b13cb33a80892f5fc3c12cf6b50f95153e972cfbac2c48ae636",
+  "cold": "8af298b3c3f68b13cb33a80892f5fc3c12cf6b50f95153e972cfbac2c48ae636",
+  "compare": "98a9ffb8f06b02527a5f1e282f290201266e1dc5d1f634492b0c8cbb3c631fef"
  },
  "health": {
   "all": "5f236a5d58d2f9d9a996dce389592c6656e39254117ae0e8b52344ff3dd1b282",
@@ -72,11 +72,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "b81e37e658d41cd93951ed6ac5b8d831344a145d4907ba44c1493208c4ba4b06",
- "warm": "4ba8fe482dbdf73059b306ff5d9ae9d11ec7257868d8ef381c4faef83ff868ac",
- "shoulder": "4ba8fe482dbdf73059b306ff5d9ae9d11ec7257868d8ef381c4faef83ff868ac",
- "cold": "4ba8fe482dbdf73059b306ff5d9ae9d11ec7257868d8ef381c4faef83ff868ac",
- "compare": "7f53f25c7b30d6675cd452a3e831bf1c45f1eb87e391960cab537f62c4e36559"
+ "all": "20161bcde8bc69bb5bb76b66562e3294f4caa9671fc650f7e670b3d997801fe2",
+ "warm": "487514deefa65df1aa1b0e9d14068e55fca4e8afb2d98aaf3577bf8e4d832d14",
+ "shoulder": "487514deefa65df1aa1b0e9d14068e55fca4e8afb2d98aaf3577bf8e4d832d14",
+ "cold": "487514deefa65df1aa1b0e9d14068e55fca4e8afb2d98aaf3577bf8e4d832d14",
+ "compare": "a87527bc52eb30a8b3014b2742345dd4e5a59d751ae1834a7f0e75971918ea73"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

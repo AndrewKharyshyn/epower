@@ -80,6 +80,7 @@ function buildS(config, arrays) {
     pidEpoch: A.pidEpoch || null,                                 // M582a: header-derived PID-set class (tools/pid_epoch.py)
     fuelContract: A.fuelContract || null,                       // M334: Fuel-tab disclosure block (tools/fuel_contract.py)  // M307/F03: raw-provenance sensitivity notice
     belowAmbient: A.belowAmbient || null,
+    batteryVsAmbientPeakConvention: A.batteryVsAmbientPeakConvention || null,   // M817: sensitivity of the Thermal-tab peak delta list to the peak convention (tools/battery_ambient_peak_sensitivity.py)
     // M46 (2026-07-20): motored-engine overcharge-dissipation census.
     dissipationCensus: A.dissipationCensus || null,
     tPeakC: m.tPeakC, tPeakPackMeanC: m.tPeakPackMeanC, tPeakDrive: m.tPeakDrive,
@@ -14211,7 +14212,7 @@ export default function App() {
           })()}
 
           <div style={{marginTop:4,fontSize:9,color:"#94a3b8"}} data-temp-range-note="1">Panels share one °C scale (taken from the data, so values below 0 °C are drawn left of the dashed 0 °C line) so groups stay directly comparable. Ambient rows are 5 °C wide on the recorded ambient (the mean of the readings recorded for the drive) and every observed ambient range is shown; a drive recorded at exactly 5.0 °C is in the Cold cohort but in the 5 to &lt;10 °C row. The regime tag on a row is the regime of the row&apos;s lower edge (thresholds of the thermal cohorts), not a classification of each drive. Rows with fewer than 5 drives draw no interquartile box. Extremes come from every drive with a recorded ambient, not from the canonical-clean set; these rows are not cohort counts.</div>
-          <div style={{marginTop:8,fontSize:10,color:"#64748b"}}>Sensor 1 is the hottest of the four battery probes. Its range is {S.sensorSummary[0].lo}-{S.sensorSummary[0].hi}°C across {S.totalDrives} drives and {S.totalKm.toFixed(1)} km ({S.dateRange}). The highest Sensor 1 reading is {S.tPeakC}°C, on {S.tPeakDrive}. The highest pack mean on that drive is {S.tPeakPackMeanC}°C. Each is a maximum within the drive, and the two did not necessarily happen at the same moment. The mean of the four sensors settles at {S.batteryThermalMeta?.plateauLoC}-{S.batteryThermalMeta?.plateauHiC}°C. The spread between sensors grows from {S.batteryThermalMeta?.spreadKeyOnC}°C at key-on to about {S.batteryThermalMeta?.spreadPlateauC}°C once the pack is warm. Sensor 1 is always the hottest and Sensor 4 the coolest, so the ordering is stable and is not random scatter. Measured at the same moment, the gap between the hottest probe and the four-sensor mean is small: median about {S.thermalHighwayBand?.gapMedianC}°C, up to about {S.thermalHighwayBand?.gapMaxC}°C. This is a small, consistently ordered spread, not a large fixed difference across the pack. Two points affect how to read the ranges. (1) {/* ambient coverage is bound live from the rows below */}{(() => {
+          <div style={{marginTop:8,fontSize:10,color:"#64748b"}}>Sensor 1 is the hottest of the four battery probes. Its range is {S.sensorSummary[0].lo}-{S.sensorSummary[0].hi}°C across {S.totalDrives} drives and {S.totalKm.toFixed(1)} km ({S.dateRange}). The highest Sensor 1 reading is {S.tPeakC}°C, on {S.tPeakDrive}. The highest pack mean on that drive is {S.tPeakPackMeanC}°C. Each is a maximum within the drive, and the two did not necessarily happen at the same moment. A pack mean here is the mean of the sensors logged in each second (up to four). The mean of the four sensors settles at {S.batteryThermalMeta?.plateauLoC}-{S.batteryThermalMeta?.plateauHiC}°C. The spread between sensors grows from {S.batteryThermalMeta?.spreadKeyOnC}°C at key-on to about {S.batteryThermalMeta?.spreadPlateauC}°C once the pack is warm. Sensor 1 is always the hottest and Sensor 4 the coolest, so the ordering is stable and is not random scatter. Measured at the same moment, the gap between the hottest probe and the four-sensor mean is small: median about {S.thermalHighwayBand?.gapMedianC}°C, up to about {S.thermalHighwayBand?.gapMaxC}°C. This is a small, consistently ordered spread, not a large fixed difference across the pack. Two points affect how to read the ranges. (1) {/* ambient coverage is bound live from the rows below */}{(() => {
               const ambRows = S.batteryTempRanges.filter(r => r.group === "ambient");
               const nAmb = ambRows.reduce((s, r) => s + r.n, 0);
               const ambFloor = Math.min(...ambRows.map(r => r.lo));
@@ -14238,7 +14239,7 @@ export default function App() {
             })()} No drive shows unbounded temperature climb within its logged duration; the highest peak is a finite maximum, not an established equilibrium.</div>
         </Section>
         <Section title={`Battery vs Driver-Recorded Ambient (${S.batteryVsAmbient.length} drives)`} accent="#22c55e">
-          <div style={{fontSize:10,color:"#64748b",marginBottom:8}}>Pack-mean (4-sensor) battery temperature vs the ambient explicitly recorded per drive, joined in the pipeline (M33). Ambient is a manual field — the OBD logs carry no outside-air channel — so only drives with a recorded ambient appear. Delta = battery minus ambient at start and at peak.</div>
+          <div style={{fontSize:10,color:"#64748b",marginBottom:8}}>Mean of the pack temperature sensors logged in each second (up to four; seconds with fewer than four sensors are included) against the ambient explicitly recorded per drive, joined in the pipeline (M33). Ambient is a manual field — the OBD logs carry no outside-air channel — so only drives with a recorded ambient appear. Start delta = the first pack mean minus the START ambient reading; peak delta = the peak pack mean minus the END ambient reading.</div>
           <div style={{fontFamily:"monospace",fontSize:10,color:"#64748b",lineHeight:1.9,background:"#f8fafc",padding:10,borderRadius:6,maxHeight:300,overflowY:"auto"}}>
             {S.batteryVsAmbient.map(d=>{
               const amb=d.ambStart===d.ambEnd?`${d.ambStart}°C`:`${d.ambStart}→${d.ambEnd}°C`;
@@ -14247,7 +14248,12 @@ export default function App() {
               return <div key={d.label+"_"+d.time}>{d.label} ({d.time}, amb {amb}): bat {d.batStart}→{d.batEnd}°C (pk{d.batPeak}°C)  start <span style={{color:col(d.deltaStart)}}>{fmt(d.deltaStart)}</span> → peak <span style={{color:col(d.deltaPeak)}}>{fmt(d.deltaPeak)}</span> vs ambient</div>;
             })}
           </div>
-          <div style={{marginTop:8,fontSize:10,color:"#64748b"}}>Two recurring patterns bracket the range: <strong style={{color:"#60a5fa"}}>below-ambient morning/garage starts</strong> (cool overnight park or garage soak — battery starts colder than outside air, e.g. Jun29 D1 at −11°C against a 33°C outdoor day) and <strong style={{color:"#f97316"}}>sustained-highway heat accumulation</strong> (pack driven +16 to +26°C above ambient on long fast legs). Both are expected given the conditions. {/* M244: the "three Jul11 drives" exclusion was retired by M241's full ambient backfill — they now carry a value and appear above. Bind the residual gap to its real cause instead of re-hardcoding a new snapshot. */}{(() => {
+          <div style={{marginTop:8,fontSize:10,color:"#64748b"}}>{(()=>{ const BA=S.belowAmbient, PC=S.batteryVsAmbientPeakConvention, LR=PC&&PC.listRows, M=PC&&PC.m799StartEndCounts, fmtN=v=>Number(v).toLocaleString("en-US");
+            return <>
+              {BA&&<>Below-ambient starts: <strong style={{color:"#60a5fa"}}>{fmtN(BA.n)}</strong> drives start colder than the recorded ambient; the largest gap is {BA.maxDeltaC}°C ({BA.maxDeltaDrive}). </>}
+              {LR&&<>Peak deltas reach +{LR.deltaPeakRegistered.largest}°C with the registered peak ({fmtN(LR.deltaPeakRegistered.atOrAbove15)} rows at +15°C or more) and +{LR.deltaPeakAllFour.largest}°C if only seconds with all four sensors are used ({fmtN(LR.deltaPeakAllFour.atOrAbove15)} rows). </>}
+              {LR&&M&&<span data-peak-convention="1">If only seconds with all four sensors are used, the peak is lower in {fmtN(LR.nBatPeakLower)} of {fmtN(PC.basis.nDrivesWithAllFourSensors)} drives ({fmtN(LR.nBatPeak2COrMore)} by 2°C or more); start values change in {fmtN(M.pmStartChangedDrives)} and end values in {fmtN(M.pmEndChangedDrives)} of {fmtN(M.nDrivesWithAlternative)} drives (M799); neither convention is preferred. </span>}
+            </>; })()}{/* M244: the "three Jul11 drives" exclusion was retired by M241's full ambient backfill — they now carry a value and appear above. Bind the residual gap to its real cause instead of re-hardcoding a new snapshot. */}{(() => {
             const gap = S.totalDrives - S.batteryVsAmbient.length;
             return <>Ambient coverage is now complete across the corpus ({S.batteryVsAmbient.length} of {S.totalDrives} drives, including the three Jul11 drives that previously lacked a recorded value). The remaining {gap} drives are absent not for missing ambient but because they predate any pack-temperature channel entirely — they are excluded from every battery-temperature analysis, not just this one.</>;
           })()}</div>
@@ -14637,7 +14643,7 @@ export default function App() {
                 maximum across all four pack temperature sensors, not Sensor 1 alone.
                 In this dataset the peak was recorded by
                 Sensor {bt.sensor}. "Battery temp (pack mean)" above is the highest value of the
-                four-sensor mean. It is a separate, lower figure by construction.
+                pack mean (the mean of the pack temperature sensors available in each second, up to four). It is a separate, lower figure by construction.
               </div>
             ) : null;
           })()}
@@ -14968,7 +14974,7 @@ export default function App() {
             <ConclusionItem status="measured"
               title="Pack thermal soft ceiling under sustained highway load"
               metric={`peak ${S.tPeakC}\u00B0C hottest probe / ${S.tPeakPackMeanC}\u00B0C pack-mean maximum, each its own maximum in the drive (${S.tPeakDrive})`}
-              text={`Under sustained highway load the hottest probe holds ${S.thermalHighwayBand?.highwayLoC}\u2013${S.thermalHighwayBand?.highwayHiC}\u00B0C (median ${S.thermalHighwayBand?.highwayMedianC}\u00B0C), running a small, consistent ~${S.thermalHighwayBand?.gapMedianC}\u00B0C above the 4-sensor mean. Observed exposure only: no applicable pack-specific thermal margin is established by these logs.`}
+              text={`Under sustained highway load the hottest probe holds ${S.thermalHighwayBand?.highwayLoC}\u2013${S.thermalHighwayBand?.highwayHiC}\u00B0C (median ${S.thermalHighwayBand?.highwayMedianC}\u00B0C), running a small, consistent ~${S.thermalHighwayBand?.gapMedianC}\u00B0C above the pack mean (up to four sensors per second). Observed exposure only: no applicable pack-specific thermal margin is established by these logs.`}
               coverage={`Observed ${M294.dateRange} temperature regimes (${M294.regimesObserved} analysed; Cold: ${M294.coldNote}). ${coldProbeSentence()}`}
             />
             <ConclusionItem status="modelled"
