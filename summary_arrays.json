@@ -11889,7 +11889,66 @@
    "carryoverLinkKey": "interDriveCarryover",
    "note": "Explicit link to interDriveCarryover (M223.1): both share the SAME consecutive-chronological-pair construction (_full_datetimes) and the SAME parking-gap bins (reused verbatim here as conditionalTransitions.byParkingGapBin). interDriveCarryover characterizes the thermal/SoC state each gap leaves behind; byParkingGapBin here characterizes how that SAME gap relates to which regime the next drive turns out to be."
   },
-  "hardeningMethod": "M223.2 (P1.5, enhancement plan): statistical hardening layer over regimeTransition's (M142) first-order countMatrix -- Jeffreys-Dirichlet + day-clustered-bootstrap per-cell uncertainty, independence-residual heatmap, a day-block-preserving label-permutation test (seed=42, 4000 draws), a second-order (previous-two-drive-type) model with BIC/likelihood-ratio comparison against a first-order re-fit on the identical triples sample, transitions conditioned on parking-gap bin / time-of-day / weekday (the SAME gap bins interDriveCarryover/M223.1 uses), leave-one-day-out predictive log-likelihood, row-wise Shannon entropy and expected run length, and an explicit link back to interDriveCarryover. regimeTransition's own pre-existing fields (countMatrix, cells, stationary, persistence, sessionVariants, etc.) are computed by _regime_transition, UNCHANGED by this function."
+  "hardeningMethod": "M223.2 (P1.5, enhancement plan): statistical hardening layer over regimeTransition's (M142) first-order countMatrix -- Jeffreys-Dirichlet + day-clustered-bootstrap per-cell uncertainty, independence-residual heatmap, a day-block-preserving label-permutation test (seed=42, 4000 draws), a second-order (previous-two-drive-type) model with BIC/likelihood-ratio comparison against a first-order re-fit on the identical triples sample, transitions conditioned on parking-gap bin / time-of-day / weekday (the SAME gap bins interDriveCarryover/M223.1 uses), leave-one-day-out predictive log-likelihood, row-wise Shannon entropy and expected run length, and an explicit link back to interDriveCarryover. regimeTransition's own pre-existing fields (countMatrix, cells, stationary, persistence, sessionVariants, etc.) are computed by _regime_transition, UNCHANGED by this function.",
+  "permutationTestDayBlocks": {
+   "sourceSpec": "analyses/M813_spec.md Rev 2",
+   "statistic": "mean consecutive-day similarity: 1 - total variation distance between the drive-type share vectors of consecutive day-blocks within a run",
+   "null": "order of the day-blocks permuted within each stratum of each run (day composition and internal order unchanged); one-sided; separate rng stream",
+   "primary": {
+    "statistic": 0.78654,
+    "p": 0.0002,
+    "nPermutations": 5000,
+    "seed": 42,
+    "nAcrossDayPairs": 138,
+    "nStrataWithTwoOrMoreBlocks": 2,
+    "strata": "run"
+   },
+   "S1_isoWeek": {
+    "statistic": 0.78654,
+    "p": 0.0238,
+    "nPermutations": 5000,
+    "seed": 42,
+    "nAcrossDayPairs": 138,
+    "nStrataWithTwoOrMoreBlocks": 25,
+    "strata": "run x ISO year-week"
+   },
+   "S2_month": {
+    "statistic": 0.78654,
+    "p": 0.0016,
+    "nPermutations": 5000,
+    "seed": 42,
+    "nAcrossDayPairs": 138,
+    "nStrataWithTwoOrMoreBlocks": 8,
+    "strata": "run x calendar month"
+   },
+   "descriptive": {
+    "withinDaySameStateShare": 0.838,
+    "nWithinDayPairs": 574,
+    "acrossDaySameStateShare": 0.7754,
+    "nAcrossDayPairs": 138,
+    "note": "overnight carry-over (last drive of a day against the first drive of the next day); descriptive, not a test"
+   },
+   "nRuns": 2,
+   "nDayBlocks": 140,
+   "nDays": 140,
+   "decisionRule": {
+    "primaryP<0.05": true,
+    "S1P<0.05": true,
+    "keepStatementAsWritten": true,
+    "rule": "keep the synthesis statement as written only if the primary test and S1 both give p < 0.05; a failure is \"not established at this support\", never \"absent\""
+   },
+   "scope": "consecutive-day resemblance of drive-type composition across the logged period; does not separate slow drift from persistence (the primary null permutes days across the whole run); not an article figure",
+   "otherTests": {
+    "globalShuffle": {
+     "p": 0.0002,
+     "nullPreserves": "the regime marginal only (all drive types of all runs shuffled globally); not day-blocked"
+    },
+    "withinDay": {
+     "p": 0.00025,
+     "nullPreserves": "each calendar day composition and the day order (labels shuffled within a day); tests within-day order only"
+    }
+   }
+  }
  },
  "seasonalLife": {
   "basis": "M28 model-based all-year extrapolation (the cold tail below the lowest logged pack-probe reading is modelled, not observed; assumption-driven, superseded by real winter logs)",

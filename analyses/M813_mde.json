@@ -1,0 +1,36 @@
+{
+ "sourceSpec": "analyses/M813_spec.md Rev 2 R4",
+ "reps": 200,
+ "nPermutationsPerTest": 499,
+ "nDayBlocks": 140,
+ "marginalNotUrbanOnlyDay": 0.3429,
+ "grid": [
+  {
+   "lam": 0.0,
+   "powerPrimary": 0.03,
+   "powerS1": 0.03
+  },
+  {
+   "lam": 0.1,
+   "powerPrimary": 0.165,
+   "powerS1": 0.12
+  },
+  {
+   "lam": 0.2,
+   "powerPrimary": 0.51,
+   "powerS1": 0.355
+  },
+  {
+   "lam": 0.3,
+   "powerPrimary": 0.71,
+   "powerS1": 0.525
+  },
+  {
+   "lam": 0.5,
+   "powerPrimary": 0.99,
+   "powerS1": 0.835
+  }
+ ],
+ "mde80": 0.5,
+ "note": "report only; lam is the extra probability that a day repeats the previous day's class (urban-only day or not); a non-rejection is 'not established at this support', never 'absent'"
+}

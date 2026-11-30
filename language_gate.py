@@ -695,6 +695,8 @@ RULES = [
          rx=r"shown descriptively on the cross vehicle tab|sparse e 4orce cross validation|e 4orce awd cross vehicle rail is one separate sparse vehicle"),
     Rule("M808-heldout-convention-wording", "regex", "M808 (spec analyses/M808_spec.md Rev 2, Director review): the held-out heat-soak fit-quality statements depend on the pack-temperature start-sample convention (M799 sensitivity record); they must not be described as convention-independent and neither convention is called corrected or more accurate.",
          rx=r"(?:held out|fit quality) (?:statements? )?(?:is|are) (?:independent of|not affected by) the (?:pack temperature )?(?:start sample )?convention|convention independent (?:fit quality|held out)|start sample convention (?:is|was) (?:corrected|more accurate)"),
+    Rule("M813-withinday-corroboration", "regex", "M813 (spec analyses/M813_spec.md Rev 2, Director decision): the within-day shuffle test preserves each day composition and tests within-day order only; it is not independent corroboration of persistence across days and not a different mechanism, and the G-test and label-permutation p values are not day-clustered.",
+         rx=r"independent corroboration \(?m223\.?2\)?|completely different mechanism|corroborating the persistence finding|confirms the observed persistence"),
 ]
 
 _SCAN_CACHE = {}
