@@ -189,6 +189,7 @@ jobs:
           python tests/synthetic/test_post_splices.py
           python tests/synthetic/test_fuel_headline.py
           python tests/synthetic/test_regime_daypermute.py
+          python tests/synthetic/test_pm_peakmin_diagnostic.py
           python tests/synthetic/test_m377_pin.py
           python tests/synthetic/test_gtr_family_splice.py
           python tests/synthetic/test_gtr_closure_ack.py

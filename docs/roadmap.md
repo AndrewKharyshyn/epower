@@ -20,14 +20,14 @@ Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.htm
 |---|---|---|---|---|
 | F1 | Disclosure line next to the heat-soak fit-quality block, bound to a script-written key (the held-out statements depend on the start-sample convention) | M799 Director | inside M808 | owner decision, Director review |
 | F2 | Fuel finding on the Summary lead: a pooled at-least-2-km fuel-logged-trip figure with a day-clustered interval, wording "logged / app-calculated", never "typical" | M801 | M812 after M807 | new spec, blind audit, Director |
-| F3 | One-drive illustration of pack power changing sign while the engine rotates (not a worked example of buffering) on the Summary lead | M801 | M814 (done, in review) | spec, Director |
+| F3 | One-drive illustration of pack power changing sign while the engine rotates (not a worked example of buffering) on the Summary lead | M801 | M814 (done) | spec, Director |
 | F4 | `pm_peak` / `pm_min` diagnostic (drives whose peak or minimum pack mean changes under all-four-sensor seconds) and the bin-phase (whole-second versus offset bins) convention axis | M799 | M814, report-only | spec, Director |
 | F5 | Refresh the M751 heat-soak gap sensitivity block (carried at the registered basis, 706 pairs) | M799 | next ingestion | ingestion |
 | F6 | Verify the `stopgo_per_drive` and `cell_spread_weekly` ingestion stages in a full ingestion | M798 and earlier | next ingestion | ingestion |
 | F7 | T9 trace rests on 4 drives: re-check support at the next ingestion | M797 | next ingestion | ingestion |
-| F8 | Regime-persistence permutation test: confirm it is day-blocked, add a day-blocked version if not | M803 Director | M813 (done, in review) | spec, blind audit, Director |
+| F8 | Regime-persistence permutation test: confirm it is day-blocked, add a day-blocked version if not | M803 Director | M813 (done) | spec, blind audit, Director |
 | F9 | "Pack-temperature" claims check: the same stale cold wording may exist in other tabs (grep for winter, cold-pack, unmeasured) | M803 | inside M804 | Director |
-| F10 | Rounding-rule observation: pack-mean `pm_start`/`pm_end` use integer rounding with ties to even; half-up changes 107 and 132 drives | M799 audit | with F4 | spec |
+| F10 | Rounding-rule observation: pack-mean `pm_start`/`pm_end` use integer rounding with ties to even | M799 audit | M815 (done: half-up changes 50 to 85 drives per quantity, always +1 C; the audit-prose 107/132 not reproduced) | spec |
 | F11 | Owner question closed by M805 (Cross-vehicle tab) | M803 | M805 | done on merge |
 
 ## 3. Ingestion-gated and parked (unchanged, see `CLAUDE.md` and `docs/open_items.md`)
@@ -43,3 +43,4 @@ Owner decision 2026-11-29: no tab guide, intro box or "Jump to" list on any tab 
 
 ## 6. Follow-ups filed by M810 and M811 (2026-11-30)
 F16 Records as "Selected drives": recordings that explain a result, with trace, coverage and date (new figures; own spec; the extremes ledger stays). F17 Statement wording pass on the Conclusions tab: the engine-runtime association (the register item restates "demand not speed" without a statistic), "large relative to net discharge" (no register item quantifies it), and badge mismatches between a statement and its register item (restart: derived against measured; soak: measured against modelled). F18 Give the spread-trend and resistance register items stable keys so their statements can carry per-statement links (their titles are dynamic). F19 The `NaN` prose in the moved Distribution sections is legitimate text; the jsdom leaked-token check reads the last rendered tab (kept as Conclusions); a text-aware check would be a tooling change.
+F20 (filed by M815) Propagation spec for the all-four-sensor pack mean on `pm_peak` and `pm_min` (variant A; the registered peak is lower in 346 drives and the minimum higher in 283; 148 and 76 drives by 2 C or more): consumers `prevPeakBatteryC` (linked adjacent-drive table) and `deltaPeak` (`batteryVsAmbient`); needs its own spec, a targeted blind audit and a Director decision; nothing is changed until then. F21 (filed by M815) the M799 audit-prose half-up counts (107 and 132) are not reproduced by the R-versus-H comparison (85 and 66 for pm_start and pm_end); if the prose came from a different comparison it should be re-derived from a script before it is cited.
