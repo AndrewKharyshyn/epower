@@ -1,3 +1,13 @@
+## M816 (2026-11-30): Project instructions refresh: CLAUDE.md owner-decision history moved to docs/owner_decisions.md, skills and agents updated, MIGRATION.md archived
+
+**Rationale.** Tooling and documentation only (no payload, dashboard or figure change). CLAUDE.md (about 31 KB) kept the binding rules and moved the verbatim older owner decisions (F03, audit v3, regeneration a-g) and closed open items to docs/owner_decisions.md; added the ci_local step, the standing M119-v2 stale-carry waiver and the MyNISSAN cloud standing facts. Skills ingest-drive and new-analysis gained the PR/merge/tag flow, ci_local, the language-gate and encoding rules; agents gained a brief schema; owner-level open items from retired memory notes recorded in docs/open_items.md; MIGRATION.md moved to docs/history/; docs/overview.md marks the e-4ORCE rail discontinued (M805); .gitignore covers local scratch. The docs/roadmap.md status rows are left to the M810 branch (parallel session).
+
+**State.** `drive_master.csv` 717 rows, MD5 `d514d6009d6d9a0a168ad4fb09b9bb98`.
+
+**Delta flags.** none.
+
+**Files.** `CLAUDE.md`, `.claude/agents/analytical-auditor.md`, `.claude/agents/data-worker.md`, `.claude/agents/research-director.md`, `.claude/skills/ingest-drive/SKILL.md`, `.claude/skills/new-analysis/SKILL.md`, `.gitattributes`, `.gitignore`, `docs/owner_decisions.md`, `docs/open_items.md`, `docs/overview.md`, `docs/workflow-and-tools.md`, `docs/history/MIGRATION.md`.
+
 ## M811 (2026-11-30): Wave D closeout: per-statement evidence links on Conclusions, final navigation and text guard
 
 **Rationale.** Structure only (spec analyses/M811_spec.md Rev 2, Director-reviewed). 17 of the 22 Conclusions statements carry 21 inline links labelled 'evidence' (register item title in aria-label and title) to their specific register item; register items get stable ids. No statement, status, metric or payload binding changes; the Conclusions text differs from M810 by exactly the link labels (checked in five modes). New test pins digit-masked per-tab text and the navigation (six groups, ten tabs, hash resolution). Statement wording passes and badge mismatches filed as follow-ups; Records rename remains F16.

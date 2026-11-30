@@ -1,4 +1,4 @@
-# Workflow and tools (imported from Claude memory `workflow-and-tools`, last updated 2026-09-22)
+# Workflow and tools (imported from Claude memory `workflow-and-tools`, last updated 2026-09-22; header reviewed 2026-11-30)
 
 Ground truth for state is `python tools/state.py`. Statements here predate M299; where they conflict with disk/CHANGELOG, disk wins.
 
@@ -67,7 +67,7 @@ The old chat sandbox had a ~270 s command limit, killed background processes, an
 `tools/run_ingest.py` snapshots the working tree (everything except `raw/`, `raw_only/`, `raw_cache/`, `runs/`, `audit/`, `.git`, `node_modules`, caches; files above 30 MB are hashed, not copied) into `runs/<ts>/journal/` before the first stage.
 A failed stage, an exception or SIGINT/SIGTERM restores every changed file, removes created files, re-creates deleted files and re-hashes the tree (`rolled_back`, or `rollback_failed` with the mismatches, exit 4). A green run is committed: `journal.json` keeps the write set (changed / created / deleted) and the undeclared writes, the snapshot copies are deleted.
 A killed runner leaves the journal `started` and `runs/.release.lock`: the next run refuses to start (exit 5) until `python tools/run_ingest.py --recover`. Flags: `--keep-on-failure` (inspect the mixed state; journal stays open), `--no-journal` (development only).
-Not covered: `raw/` is never modified by a rollback (raw files added by a failed run are listed in `status.json` under `journal.rawAdded`); there is still no single-pointer release directory (blocked by the flat-tree rule in MIGRATION.md): readers can see the mixed state during a run, the lock file and the journal mark that window.
+Not covered: `raw/` is never modified by a rollback (raw files added by a failed run are listed in `status.json` under `journal.rawAdded`); there is still no single-pointer release directory (blocked by the flat-tree rule recorded in CLAUDE.md (Layout)): readers can see the mixed state during a run, the lock file and the journal mark that window.
 
 ## Gate stops and reruns (M609)
 An ingestion takes hours; a failed gate must cost only the stage that failed and the stages after it, never the whole run. Rules that make that work:
