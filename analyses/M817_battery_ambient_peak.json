@@ -1,0 +1,65 @@
+{
+ "basis": {
+  "V0": "the registered run equals the published batteryVsAmbient list leaf for leaf",
+  "V1": "the number of drives with a changed peak equals the M815 count (346 of 709)",
+  "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+  "nDrivesPeakChangedAllDrives": 346,
+  "nDrivesWithAllFourSensors": 709,
+  "script_sha256": "bba3d20d52a80069f467ef6ec0aa4a97110b6ad5f50e6ab27ae937bfabbf9fda"
+ },
+ "definition": {
+  "allFourSeconds": "peak = maximum of the pack mean on 1 s grid seconds where all four sensors have a value (tools/pm_peakmin_diagnostic.py variant A); drives without an all-four second keep the registered value",
+  "deltaPeak": "peak pack mean minus the END ambient reading (a bare integer rounding of an integer minus a float, ties to even); deltaStart = first pack mean minus the START ambient reading",
+  "registered": "peak = maximum of the 1 s pack-mean series that includes seconds with fewer than four sensors (compute_summary_arrays._battery_temp_traj)"
+ },
+ "listRows": {
+  "batPeakByAbsDiff": {
+   "1": 198,
+   "2": 98,
+   "3+": 50
+  },
+  "deltaPeakAllFour": {
+   "atOrAbove15": 211,
+   "atOrAbove20": 100,
+   "atOrAbove26": 27,
+   "largest": 35
+  },
+  "deltaPeakRegistered": {
+   "atOrAbove15": 228,
+   "atOrAbove20": 119,
+   "atOrAbove26": 39,
+   "largest": 39
+  },
+  "largestAbsBatPeakChange": 5,
+  "longDrives10kmOrMore": {
+   "deltaPeakAllFour": {
+    "atOrAbove15": 114,
+    "atOrAbove20": 66,
+    "atOrAbove26": 20,
+    "largest": 35
+   },
+   "deltaPeakRegistered": {
+    "atOrAbove15": 120,
+    "atOrAbove20": 73,
+    "atOrAbove26": 29,
+    "largest": 39
+   },
+   "nRows": 186
+  },
+  "nBatPeak2COrMore": 148,
+  "nBatPeakChanged": 346,
+  "nBatPeakHigher": 0,
+  "nBatPeakLower": 346,
+  "nDeltaPeakChanged": 346,
+  "nDeltaPeakRerounded": 0,
+  "nRows": 710
+ },
+ "m799StartEndCounts": {
+  "nDrivesWithAlternative": 709,
+  "pmEndChangedDrives": 128,
+  "pmStartChangedDrives": 114
+ },
+ "scope": "descriptive sensitivity of the per-drive list on the Thermal tab; the registered values stay in the list; neither convention is preferred; the master T_pack_mean_max (Records) is not touched",
+ "sourceSpec": "analyses/M817_spec.md Rev 2 (follow-up of M815)",
+ "status": "report only; a redefinition would need its own spec, Director review and the owner's decision (all four of start, end, peak and minimum)"
+}

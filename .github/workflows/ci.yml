@@ -190,6 +190,7 @@ jobs:
           python tests/synthetic/test_fuel_headline.py
           python tests/synthetic/test_regime_daypermute.py
           python tests/synthetic/test_pm_peakmin_diagnostic.py
+          python tests/synthetic/test_battery_ambient_peak.py
           python tests/synthetic/test_m377_pin.py
           python tests/synthetic/test_gtr_family_splice.py
           python tests/synthetic/test_gtr_closure_ack.py
@@ -444,6 +445,7 @@ jobs:
           node test_m810_methods_tab_view.js
           node test_m811_evidence_links_view.js
           node test_m814_buffer_example_view.js
+          node test_m817_battery_ambient_view.js
           node test_m805_no_cross_vehicle.js
           node test_common_support_view.js
           node test_cell_observability_view.js

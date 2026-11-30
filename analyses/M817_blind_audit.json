@@ -1,0 +1,51 @@
+{
+ "milestone": "M817",
+ "auditor": "analytical-auditor (Sonnet, blind: definitions and data paths only)",
+ "auditorFigures": {
+  "nRows": 709,
+  "registered": {
+   "largest": 39,
+   "atOrAbove15": 228,
+   "atOrAbove20": 119,
+   "atOrAbove26": 39
+  },
+  "allFour": {
+   "largest": 35,
+   "atOrAbove15": 211,
+   "atOrAbove20": 100,
+   "atOrAbove26": 27
+  },
+  "peakDiffers": 346,
+  "lowerBy": {
+   "1": 198,
+   "2": 98,
+   "3": 31,
+   "4": 18,
+   "5": 1
+  },
+  "higher": 0,
+  "rerounded": 0
+ },
+ "builderFigures": {
+  "nRows": 710,
+  "registered": {
+   "largest": 39,
+   "atOrAbove15": 228,
+   "atOrAbove20": 119,
+   "atOrAbove26": 39
+  },
+  "allFour": {
+   "largest": 35,
+   "atOrAbove15": 211,
+   "atOrAbove20": 100,
+   "atOrAbove26": 27
+  },
+  "peakDiffers": 346,
+  "by2COrMore": 148,
+  "higher": 0,
+  "rerounded": 0
+ },
+ "rowCountDifference": "the published list has 710 rows; the auditor's 709 rows are the drives with all four sensor columns; one listed drive has fewer than four sensors, keeps its registered peak under both conventions and changes no count; the auditor's 10 km subset has 185 rows against 186 here for the same reason",
+ "auditorChoices": "ambientByDrive keys normalised to 14 digits; midnight rollover by a backward time jump over 12 h; grid from the first to the last clock-second; ffill limit 3; gate -40..80 inclusive; Python round for the peak and the delta",
+ "pass": true
+}

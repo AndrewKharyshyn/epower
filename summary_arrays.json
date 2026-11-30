@@ -71665,6 +71665,27 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-11-28T17:28:24.359139+00:00"
+  },
+  "batteryVsAmbientPeakConvention": {
+   "corpusHash": "d514d6009d6d9a0a168ad4fb09b9bb98",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "b25a29c7bcf2c4b9b9231421e1315502",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2026-11-30T17:04:14.896770+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
+   },
+   "computationStatus": "computed",
+   "computationStatusNote": "M817: computed by tools/battery_ambient_peak_sensitivity.py from the raw bytes; additive, no published value recomputed; not M299-reproducible.",
+   "includedInReleaseAt": "2026-11-30T17:04:14.896770+00:00",
+   "inputBasis": {
+    "nDrives": 717,
+    "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   },
+   "computedAt": "2026-11-30T17:04:14.896770+00:00"
   }
  },
  "ambientTable": {
@@ -493091,5 +493112,70 @@
    "no test between L and S is shown; a slope or step interval that includes zero says only that the interval includes zero",
    "not a battery-life or health statement"
   ]
+ },
+ "batteryVsAmbientPeakConvention": {
+  "sourceSpec": "analyses/M817_spec.md Rev 2 (follow-up of M815)",
+  "definition": {
+   "registered": "peak = maximum of the 1 s pack-mean series that includes seconds with fewer than four sensors (compute_summary_arrays._battery_temp_traj)",
+   "allFourSeconds": "peak = maximum of the pack mean on 1 s grid seconds where all four sensors have a value (tools/pm_peakmin_diagnostic.py variant A); drives without an all-four second keep the registered value",
+   "deltaPeak": "peak pack mean minus the END ambient reading (a bare integer rounding of an integer minus a float, ties to even); deltaStart = first pack mean minus the START ambient reading"
+  },
+  "basis": {
+   "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+   "nDrivesWithAllFourSensors": 709,
+   "nDrivesPeakChangedAllDrives": 346,
+   "V0": "the registered run equals the published batteryVsAmbient list leaf for leaf",
+   "V1": "the number of drives with a changed peak equals the M815 count (346 of 709)",
+   "script_sha256": "bba3d20d52a80069f467ef6ec0aa4a97110b6ad5f50e6ab27ae937bfabbf9fda"
+  },
+  "listRows": {
+   "nRows": 710,
+   "nBatPeakChanged": 346,
+   "nDeltaPeakChanged": 346,
+   "batPeakByAbsDiff": {
+    "1": 198,
+    "2": 98,
+    "3+": 50
+   },
+   "nBatPeakLower": 346,
+   "nBatPeakHigher": 0,
+   "nBatPeak2COrMore": 148,
+   "largestAbsBatPeakChange": 5,
+   "nDeltaPeakRerounded": 0,
+   "deltaPeakRegistered": {
+    "largest": 39,
+    "atOrAbove15": 228,
+    "atOrAbove20": 119,
+    "atOrAbove26": 39
+   },
+   "deltaPeakAllFour": {
+    "largest": 35,
+    "atOrAbove15": 211,
+    "atOrAbove20": 100,
+    "atOrAbove26": 27
+   },
+   "longDrives10kmOrMore": {
+    "nRows": 186,
+    "deltaPeakRegistered": {
+     "largest": 39,
+     "atOrAbove15": 120,
+     "atOrAbove20": 73,
+     "atOrAbove26": 29
+    },
+    "deltaPeakAllFour": {
+     "largest": 35,
+     "atOrAbove15": 114,
+     "atOrAbove20": 66,
+     "atOrAbove26": 20
+    }
+   }
+  },
+  "m799StartEndCounts": {
+   "pmStartChangedDrives": 114,
+   "pmEndChangedDrives": 128,
+   "nDrivesWithAlternative": 709
+  },
+  "scope": "descriptive sensitivity of the per-drive list on the Thermal tab; the registered values stay in the list; neither convention is preferred; the master T_pack_mean_max (Records) is not touched",
+  "status": "report only; a redefinition would need its own spec, Director review and the owner's decision (all four of start, end, peak and minimum)"
  }
 }

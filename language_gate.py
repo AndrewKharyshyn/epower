@@ -699,6 +699,8 @@ RULES = [
          rx=r"independent corroboration \(?m223\.?2\)?|completely different mechanism|corroborating the persistence finding|confirms the observed persistence"),
     Rule("M814-buffer-example-wording", "regex", "M814 (spec analyses/M814_spec.md Rev 2, Director review): the Summary drawing of the T7 window is an illustration of sign alternation chosen by a fixed rule that requires both signs, not a worked example of buffering and not evidence of the energy balance; generator output is not logged.",
          rx=r"worked example of (?:the )?(?:battery )?buffer(?:ing)?|chosen to show the pattern|pack (?:charges and discharges|absorbs and supplies) while the engine runs|demonstrates (?:the )?(?:battery )?buffer(?:ing)?"),
+    Rule("M817-battery-ambient-wording", "regex", "M817 (spec analyses/M817_spec.md Rev 2, Director review): the pack mean behind the battery-versus-ambient list is the mean of the pack sensors logged in each second (up to four; seconds with fewer than four sensors are included) and the peak delta is taken against the END ambient reading; the hand-typed range and its causal glosses are retired; neither peak convention is corrected or in error.",
+         rx=r"pack mean 4 sensor battery temperature|pack driven \+?16 to \+?26|long fast legs|both are expected given the conditions|delta battery minus ambient at start and at peak"),
 ]
 
 _SCAN_CACHE = {}
