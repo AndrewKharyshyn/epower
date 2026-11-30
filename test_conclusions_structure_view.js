@@ -3,7 +3,7 @@ const fs = require('fs'), crypto = require('crypto');
 const src = fs.readFileSync('xtrail_summary.jsx', 'utf8').split('\n');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const idx = (re, from = 0) => { for (let i = from; i < src.length; i++) if (re.test(src[i])) return i; return -1; };
-const hash = lines => crypto.createHash('sha256').update(lines.filter(x => !/^\s*<\/?(Evidence|General)Group/.test(x)).join('\n'), 'utf8').digest('hex');
+const hash = lines => crypto.createHash('sha256').update(lines.filter(x => !/^\s*<\/?(Evidence|General)Group/.test(x)).join('\n').replace(/ items=\{\[.*?\]\} \/>/g, ' />'), 'utf8').digest('hex');
 const tab = idx(/tab==="conclusions"&&/);
 const gg1 = idx(/<GeneralGroup title=/, tab), eg1 = idx(/<EvidenceGroup title=/, tab);
 const lastIdx = (re, from, to) => { let r = -1; for (let i = from; i < to; i++) if (re.test(src[i])) r = i; return r; };

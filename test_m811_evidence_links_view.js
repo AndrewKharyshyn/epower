@@ -1,0 +1,119 @@
+// M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// Run `node dump_tabs.js` first. Pins = digit-masked text of the M810 build (digits and number runs become #, so an ingestion that only changes numbers does not break it; any wording change does and must be repinned deliberately).
+const fs = require('fs'), crypto = require('crypto');
+let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
+const H = x => crypto.createHash('sha256').update(x).digest('hex');
+const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
+const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
+const PIN_OTHER = {
+ "overview": {
+  "all": "adc5c736847460241236a616cbdfe50093b651c871529828a4d8563c89edfe70",
+  "warm": "bdd1e38804073304d63bd89e3d2c6f9c523276445205846f7b0c3e54c977a62c",
+  "shoulder": "825b161fd53f8e88d607c999c3bb7e3b024d6022a9ad7e67a4fad1cb3e371c9b",
+  "cold": "ac677b3f86dee2bb65ac546f35bb128b64979c3ea8a1a059ea423a80ee7c4006",
+  "compare": "a49e424d8944d5e52777b6f7d766a798e8b316e3d2ff2f4b832b360545451d42"
+ },
+ "charts": {
+  "all": "1374f7c8f10254c9052191f7f4adc091103d973b0c412ff8c2e203e46b77b8e2",
+  "warm": "e099feb3ae656786b9dc175b11d20cce427e241461173e8a735c450a19fa9c94",
+  "shoulder": "f9d73f587144627223ad4decab11ecb27da68e5caca948c08be502f8be579e6e",
+  "cold": "c00fbb65b9b97aa4771c01d1115bb52b9f11c7c225350469f0cce47979da2890",
+  "compare": "f7b0c3ec5df7a70f0ef6d1083770a5bfa972bb13a6c6cc8fa73bcf9f7a6a3e01"
+ },
+ "fuel": {
+  "all": "f6fec9a5ed7e77e933caccaf598ea45fb9351126a46c051bdc835815147645ad",
+  "warm": "8bfc235fe7bfee2faa0a49629177b21617166ea02ed0b499acc418b7765ee92a",
+  "shoulder": "06c63904b714235e01d468ab8a0a22581d43a7604140e3c4efa83d67da1fe113",
+  "cold": "798efce117d6e5f37b4409eb105195f8bac46caa54f764f56055553b8e3dc019",
+  "compare": "bb881b5c46e27e597a946f7377035ad48f01f989294874f8b47fc5978881cea2"
+ },
+ "distribution": {
+  "all": "4c1008b0b59a59efd2a3805fa3ca6b283b43f0b761d64a64a0eb44d3eedbd2af",
+  "warm": "a9ad1eb60f41aaa47664f0af7f68dd59ebd81dfccf02146ac887319abc7d44bc",
+  "shoulder": "2f254f6a6e217f07085b49e342982c75fee2eed35741131c7d6b06f9c0a11bf9",
+  "cold": "3abadd27ecaad81c1313921aefd56e8d647ea149e717e5424a7e1bdaaf998149",
+  "compare": "c9e433cce11f1030e0cab9dca5b3a556fbbd379035e271885d121f4d77a1493e"
+ },
+ "highway vs city": {
+  "all": "1a4dc08801ed5732efd2d23654c667e523593b441ce041d6bcef026a839ab148",
+  "warm": "270142821d296e5f21b159b9db17f61f69d0d7fab5e4c914ace5fa22ee4ed34d",
+  "shoulder": "f08eda11bcaaac7b0b61af7a7e698643360158961dfbc49d426c4e4439ca6031",
+  "cold": "7ec894ad8da3d52a17ffb8288fac242418f6ab21c377be271f1d526ddaa16f15",
+  "compare": "46414491f30101a670f21a5ad827842b63ebde0c7e40c4d6aacb62c6600a77dc"
+ },
+ "thermal": {
+  "all": "63d3a8f2953cf3cf23f9b093ae7104b20b7fb3379bfcb3d4acc35efc009e3875",
+  "warm": "8e108ed08751936f62103f2d7ba4091310bdeb944b1bb2a0e147cb9134284476",
+  "shoulder": "8e108ed08751936f62103f2d7ba4091310bdeb944b1bb2a0e147cb9134284476",
+  "cold": "28eefbec3500ab52f390fff3d91194e1c609f8f72193e00cecb7810e560c4e3f",
+  "compare": "d62be2d975a2058aeeef70b06e9b8532934e7d85e946bd6a6dd46dffc790e73b"
+ },
+ "records": {
+  "all": "341bbfaf4a4acf7fb406540f8ce0b0111f8c57e3d041893ac8846f8b6b49510d",
+  "warm": "9b584ec3b2f24bdaa80d49d84591d478b46060a6495feeedbcec5b05a0ef84fc",
+  "shoulder": "9b584ec3b2f24bdaa80d49d84591d478b46060a6495feeedbcec5b05a0ef84fc",
+  "cold": "9b584ec3b2f24bdaa80d49d84591d478b46060a6495feeedbcec5b05a0ef84fc",
+  "compare": "31b91ac272ed2ef666319716bbff2045c7fe136abcaf1afdf758c8938f6753bb"
+ },
+ "health": {
+  "all": "5f236a5d58d2f9d9a996dce389592c6656e39254117ae0e8b52344ff3dd1b282",
+  "warm": "98a56e3589b9fc7102830e7edb4eb1cf1127704bddcb6081fef07198f2d7c123",
+  "shoulder": "98a56e3589b9fc7102830e7edb4eb1cf1127704bddcb6081fef07198f2d7c123",
+  "cold": "98a56e3589b9fc7102830e7edb4eb1cf1127704bddcb6081fef07198f2d7c123",
+  "compare": "b655eb46dff769cc63b0259c7262a0f93a94abe896e1bd34a0e90232e7b48650"
+ },
+ "methods": {
+  "all": "ec8813a92fec3e51bfc1f541b7e82718865d352a8bc6fc4331faaba60f7820d3",
+  "warm": "0dca6b3a0a3ca8aeab5a8bf151c43c75f3d2b58b8b4d6db84f28b12fad367d75",
+  "shoulder": "0dca6b3a0a3ca8aeab5a8bf151c43c75f3d2b58b8b4d6db84f28b12fad367d75",
+  "cold": "f30d3c355a4acfd5a67b53f7d729086c8569bf29d84a4698727a6028c9c80c1d",
+  "compare": "a5c738f3dec26fac6a8bd25fa82443453c78ff0225a236d4256661e6c50d8f1d"
+ }
+};
+const PIN_CONCL = {
+ "all": "45a9c8bec7c5808fc93dd6b4b48209571011889e39a57915daf52bd46a220019",
+ "warm": "a16e823484915d3ce84a38a6a30753e3cf729bebe2091f9bde724f9284c054d2",
+ "shoulder": "a16e823484915d3ce84a38a6a30753e3cf729bebe2091f9bde724f9284c054d2",
+ "cold": "a16e823484915d3ce84a38a6a30753e3cf729bebe2091f9bde724f9284c054d2",
+ "compare": "e876d02bfc9ba5dacf57999dacb5446ebf9341692414b0a3845a02319e0c36a4"
+};
+const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
+for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);
+if (typeof globalThis.MessageChannel === 'undefined') { globalThis.MessageChannel = class { constructor() { this.port1 = { onmessage: null, postMessage: d => setImmediate(() => this.port2.onmessage && this.port2.onmessage({ data: d })) }; this.port2 = { onmessage: null, postMessage: d => setImmediate(() => this.port1.onmessage && this.port1.onmessage({ data: d })) }; } }; }
+const { JSDOM } = require('jsdom');
+const HTML = fs.readFileSync(process.env.XT_HTML || 'xtrail_dashboard.html', 'utf8');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const mk = url => new JSDOM(HTML, { url, runScripts: 'dangerously', pretendToBeVisual: true, beforeParse(w) { w.MessageChannel = globalThis.MessageChannel; w.console.error = () => {}; w.console.warn = () => {}; } });
+const slug = s => s.replace(/\s+/g, '-');
+const itemId = s => 'reg-item-' + String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+(async () => {
+  const dom = mk('http://localhost/xtrail_dashboard.html#conclusions'); await sleep(900);
+  const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  const nav = d.querySelector('nav.xt-nav');
+  const groups = [...nav.querySelectorAll('.xt-nav-group')].map(g => [g.querySelector('.xt-nav-label').textContent, [...g.querySelectorAll('button[id^="tab-"]')].map(b => b.textContent.trim().toLowerCase())]);
+  const want = [['Summary', ['overview', 'conclusions']], ['Battery & driving', ['charts', 'distribution', 'highway vs city', 'records']], ['Fuel', ['fuel']], ['Temperature', ['thermal']], ['Battery health', ['health']], ['Data & methods', ['methods']]];
+  t('navigation: six groups, ten tabs, frozen order, no empty group', JSON.stringify(groups) === JSON.stringify(want));
+  const links = [...d.querySelectorAll('[data-statement-link]')];
+  t('21 statement links on 17 statements', links.length === 21 && new Set(links.map(b => b.parentElement)).size === 17);
+  t('group-level evidence links unchanged (12)', d.querySelectorAll('[data-evidence-link]').length === 12 && d.querySelectorAll('[data-evidence-links]').length === 12);
+  t('every statement link has the fixed visible word and the item title in aria-label and title', links.every(b => /^evidence( [12])?$/.test(b.textContent.trim()) && b.getAttribute('aria-label') === 'Evidence: ' + b.getAttribute('data-statement-link') && b.getAttribute('title') === b.getAttribute('data-statement-link')));
+  const ids = [...d.querySelectorAll('[id^="reg-item-"]')].map(e => e.id);
+  const groupIds = [...d.querySelectorAll('[data-register-group]')].map(g => g.id);
+  t('register item ids are unique, at least 26 and distinct from group ids', new Set(ids).size === ids.length && ids.length >= 26 && !ids.some(i => groupIds.includes(i)));
+  t('every statement link target exists as a register item', links.every(b => ids.includes(itemId(b.getAttribute('data-statement-link')))));
+  const det = d.querySelector('[data-register-details]'); t('the register is closed before a click', !!det && !det.open);
+  click(links.find(b => b.getAttribute('data-statement-link').startsWith('The generator steps'))); await sleep(200);
+  t('a statement link opens the register disclosure', det.open === true);
+  const lab = links.map(b => b.textContent.trim()).join('').replace(/[0-9]/g, '#');
+  for (const m of MODES) {
+    const own = [...mask(rd('conclusions', m))];
+    for (const ch of lab) { const i = own.indexOf(ch); if (i >= 0) own.splice(i, 1); }
+    t('conclusions / ' + m + ': digit-masked text minus the link labels has the M810 characters', H(own.sort().join('')) === PIN_CONCL[m]);
+  }
+  for (const tb of ['overview', 'conclusions', 'charts', 'distribution', 'highway vs city', 'records', 'fuel', 'thermal', 'health', 'methods']) {
+    const dm = mk('http://localhost/xtrail_dashboard.html#' + slug(tb)); await sleep(700);
+    const cur = dm.window.document.querySelector('nav.xt-nav [aria-current="page"]'); t('#' + slug(tb) + ' opens ' + tb, !!cur && cur.textContent.trim().toLowerCase() === tb); dm.window.close();
+  }
+  const gl = [...nav.querySelectorAll('button')].find(b => /Methods & Glossary/.test(b.textContent)); click(gl); await sleep(250); t('the glossary opens', gl.getAttribute('aria-pressed') === 'true');
+  console.log(f ? 'M811 EVIDENCE LINKS TEST FAILED' : 'M811 EVIDENCE LINKS TEST PASSED'); process.exit(f ? 1 : 0);
+})();

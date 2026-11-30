@@ -9,11 +9,11 @@ Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.htm
 | 1 | M804 (done) | wording | Cold wording: `M294.coldNote` follows `cohortMeta.cold.inferenceAvailable` (about 8 uses); replace the false "no cold-pack thermal behaviour observed" (coldest probe 1 C, Nov 08); bound urban share (`cohortMeta.cold.routeMix` are rounded percentages of Cold drives, the earlier "99 vs 77" note was a rounding misreading); check "all six indicators are warm-season baselines" | Director wording review |
 | 2 | M805 (done) | structure | Discontinue the second vehicle and the Cross-vehicle tab (owner 2026-11-29): tab, nav, tab-list tests (M774), remaining text; record in `CLAUDE.md` Owner decisions; Director decides whether `crossVehicle` and its stage stay dormant or go | Director review |
 | 3 | M806 (done) | Wave D | Battery & driving: Charts, Distribution (battery part), Highway vs city | Director wording review per tab |
-| 4 | M807 | structure | Remove the M806 reader guide (owner 2026-11-29: no "What this tab answers", no "Jump to" on any tab; none added to later tabs) | owner "green" |
+| 4 | M807 (done) | structure | Remove the M806 reader guide (owner 2026-11-29: no "What this tab answers", no "Jump to" on any tab; none added to later tabs) | owner "green" |
 | 5 | M808 (done; no guide) | Wave D | Temperature (includes the heat-soak fit-quality disclosure decision, item F1) | same |
 | 6 | M809 (done) | Wave D | Battery health (keeps "not established" visible; no degradation or life wording) | same |
-| 7 | M810 | Wave D | Data & methods: remaining Distribution sections, Records as "Selected drives", the session ledger as a searchable table | same |
-| 8 | M811 | Wave D closeout | Per-statement anchors for the Conclusions register (the M802 Director preference), final navigation and hash check, FullHD and laptop screenshots | same |
+| 7 | M810 (done) | Wave D | Data & methods: new tab "methods" (restores the glossary button hidden since M805), Sessions and eight validity / cell-channel sections moved there, sessions filter; Records rename dropped and filed as F16 | same |
+| 8 | M811 (in review) | Wave D closeout | Per-statement evidence links (17 of 22 statements, 21 links, label "evidence"), final navigation and digit-masked text guard, FullHD and laptop screenshots | same |
 
 ## 2. Follow-ups, each scheduled
 | Id | Item | Origin | Scheduled as | Needs |
@@ -40,3 +40,6 @@ Numbers from `S.*` keys only; wording ladder (no "typical", no "measured" for lo
 F12 reorder the Battery & driving sections by reader question and move the thermal and fuel sections (with M807/M808); F13 representative-drive buffering figure (with F3); F14 shared speed-band scales and above-130 km/h coverage (new figures, own specs).
 
 Owner decision 2026-11-29: no tab guide, intro box or "Jump to" list on any tab (M807 removes the M806 guide). M808 to M811 change content (findings, wording, section order, disclosures), not navigation aids; F12 (reordering) stays valid as a content change.
+
+## 6. Follow-ups filed by M810 and M811 (2026-11-30)
+F16 Records as "Selected drives": recordings that explain a result, with trace, coverage and date (new figures; own spec; the extremes ledger stays). F17 Statement wording pass on the Conclusions tab: the engine-runtime association (the register item restates "demand not speed" without a statistic), "large relative to net discharge" (no register item quantifies it), and badge mismatches between a statement and its register item (restart: derived against measured; soak: measured against modelled). F18 Give the spread-trend and resistance register items stable keys so their statements can carry per-statement links (their titles are dynamic). F19 The `NaN` prose in the moved Distribution sections is legitimate text; the jsdom leaked-token check reads the last rendered tab (kept as Conclusions); a text-aware check would be a tooling change.
