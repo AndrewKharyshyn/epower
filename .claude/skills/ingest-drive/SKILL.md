@@ -5,7 +5,7 @@ description: Routine ingestion of new drive CSVs into the corpus with the full v
 
 Trigger (M508): this skill starts automatically when the SessionStart hook `.claude/hooks/new-drives-check.sh` (`tools/new_raw_files.py`) reports raw CSVs that are not in `raw_manifest.json`; you can also run `python tools/new_raw_files.py` yourself. The ambient temperatures of the new drives are needed before `run_ingest.py` (see the protocol below); ask Andrii for them if they are missing.
 
-Preconditions: new CSVs are in `raw/` (do not modify existing files). `export XT_RAW_DIR=$PWD/raw`.
+Preconditions: new CSVs are in `raw/` (do not modify existing files). Run every command with `PYTHONUTF8=1 XT_RAW_DIR=$PWD/raw XT_INGEST_LABEL=M### XT_ALLOW_STALE_CARRY=1` (M### = next number after the CHANGELOG head). M119-v2 is recomputed on demand only, so the stale-carry waiver is standing (owner 2026-11-20): never ask about it, disclose the carry in the CHANGELOG entry and the report. The ODO Andrii gives is as of the newest drive in the batch (CLAUDE.md, ODO reading date).
 
 1. Dispatch `data-worker`: `python tools/state.py` then `python tools/run_ingest.py --dry-run`; confirm the list of new
    files vs `raw_manifest.json` (typed roles; comparison/e4ORCE files are never canonical).
@@ -19,7 +19,7 @@ Preconditions: new CSVs are in `raw/` (do not modify existing files). `export XT
 5. If `delta_report.json` has flags (KPI outside previous CI, effect-size or cumulative drift, changed method, new gate
    failure): dispatch `analytical-auditor` (blind) then `research-director` with the JSON briefs. Otherwise no audit.
 6. `python tools/changelog_draft.py --id M### --title "..." --rationale "..."` (prepends by concatenation). Then
-   `python tools/state.py`, `python release_check.py`, commit and tag `M###`.
+   `python tools/state.py`, `python release_check.py` and `python tools/ci_local.py` (release_check does not run the CI unit list), then commit on the milestone branch (tag only after the merge, see step 9).
 7. Report to Andrii: what changed (files), gate results, flags. No number is quoted unless taken from a script output.
    FIRST LINE of the report (M396, owner request 2026-10-09): the logger PID polling cadence. Read `delta_report.json` -> `cadenceMonitor` (and `analyses/cadence_monitor.json`): state plainly whether
    fast polling is confirmed on the new drives or a `cadence_slow_while_fast_expected` FLAG was raised (first slow drive and time, how many new drives are slow, the median interval, and whether it is slower
@@ -28,7 +28,8 @@ Preconditions: new CSVs are in `raw/` (do not modify existing files). `export XT
    `sessionGroups` + `sessions` row per new day from the master and regenerates `sessionLedgerAudit`; `release_check.py` fails if the newest
    drive date is uncovered. Confirm the new days render in the dashboard before reporting done.
 8. Dashboard: if `xtrail_dashboard.html` changed in content, follow the "Dashboard change rule" in `CLAUDE.md`: show it here
-   (`SendUserFile`, `display: "render"`) with a one-line list of what changed, and commit + push it to GitHub with its sources.
+   (the session's file-display tool, `SendUserFile` with `display: "render"` where available) with a one-line list of what changed, and commit + push it to GitHub with its sources.
+9. Pull request and merge (CLAUDE.md, Version control): push the milestone branch, open the PR yourself, wait for every CI check including `release-gate` to be green on the PR head, merge with a merge commit (`expectedHeadSha`), tag `M###` on the merged `main`, then `git fetch origin main && git checkout -B <branch> origin/main`. Never merge on red or pending CI.
 
 ## What changes at the first ingestion after the audit follow-up (M496-M507)
 - Caches: the raw-frame cache (`raw_cache/`), `regen_cache/` and the three per-drive sidecars are keyed by the code that builds them (M498); the first run rebuilds them once (about 70 s for the frames, more for `regen_v2`); this is expected, not a failure.

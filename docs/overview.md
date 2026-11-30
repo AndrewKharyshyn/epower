@@ -1,4 +1,4 @@
-# Study overview (imported from Claude memory `overview`, last updated 2026-09-20; trimmed of stale "current state")
+# Study overview (imported from Claude memory `overview`, last updated 2026-09-20, header and the e-4ORCE and P_aux wording reviewed 2026-11-30; trimmed of stale "current state")
 
 For the CURRENT state run `python tools/state.py` (writes STATE.md); counts, dates and the corpus MD5 are not repeated here.
 
@@ -12,14 +12,14 @@ Targets: Applied Energy or IEEE TVT. Interactive React/JSX dashboard (`xtrail_su
 - `VEHICLE_MASS_KG` is class-conditional (M124): highway/mixed_highway 2000 kg; urban/mixed 1860/1920 kg per filename MD5.
 - Two-pass current-sensor offset ~ -0.4 A (recalibrates each ingestion); FWD estimate is SoC-anchored.
 
-## e-4ORCE cross-validation rail
+## e-4ORCE cross-validation rail (DISCONTINUED 2026-11-29, M805: dormant, not rendered; `crossVehicle` and its stage stay in the repo)
 - 9 AWD drives on a segregated rail (`ingest_e4orce.py`, `crosscheck_vehicles.py`); pack shared with the FWD car; CAP-dependent columns admitted via `_CAP_ADMITTED` (M128/M135).
 - Self-estimated offset -0.5474 A (CI [-0.70, -0.29]); main-rail -0.4130 A lies inside. Cross-vehicle analyses #1-#5 complete (M129-M133); #6 (acceleration) permanently deferred (AWD-confounded).
 
 ## Generator->traction reconstruction sub-study
 - Model-derived (Path B: fuel flow -> BSFC surface with 217 g/kWh floor -> generator brake -> DC-bus balance), modules `fuel_recon.py`, `recon_engine.py`, `model_constants.py`; `drive_master.csv` read-only.
 - Fuel channel caveats: the logged fuel rate/counter (app-calculated by the logger) is present on a subset of drives; coverage is not repeated here; highway f_gen rests on few drives.
-- P_aux is directly measured at standstill (Parasitic Draws / `auxLoadAmbient`, median ~1.2 kW, scaling 1.0->1.9 kW with ambient); in-motion aux is not separable.
+- P_aux is taken from standstill draws (logged channels, not a model output) (Parasitic Draws / `auxLoadAmbient`, median ~1.2 kW, scaling 1.0->1.9 kW with ambient); in-motion aux is not separable.
 - History: the M245-M249 headline f_gen 0.60-0.69 was invalidated by a battery-current sign error (see findings-and-methods.md); the live value is `generatorTractionRecon.corpus.fGen` with its interval and variant range in `gtrClosure.fGen` (read the payload; no number is typed here).
 - Pending: BEV side-by-side (section 17); engine load/MAP in `classify_regime()`; E10-vs-E0 anchor residual; fuel/oil/AFR/MAP pipeline integration; rebuilding per-second sub-analyses (speedSplit, simultaneity, crossval, rpmFinding, sensitivity) to the current basis (files `speed_split.py`, `simultaneity_gtr.py`, `crossval_gtr.py`, `sensitivity_gtr.py`, `rpm_opt_pass.py` now exist).
 

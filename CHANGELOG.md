@@ -1,3 +1,14 @@
+## M816 (2026-11-30): Project instructions refresh: CLAUDE.md owner-decision history moved to docs/owner_decisions.md, skills and agents updated, MIGRATION.md archived
+
+**Rationale.** Tooling and documentation only (no payload, dashboard or figure change). CLAUDE.md (about 31 KB) kept the binding rules and moved the verbatim older owner decisions (F03, audit v3, regeneration a-g) and closed open items to docs/owner_decisions.md; added the ci_local step, the standing M119-v2 stale-carry waiver and the MyNISSAN cloud standing facts. Skills ingest-drive and new-analysis gained the PR/merge/tag flow, ci_local, the language-gate and encoding rules; agents gained a brief schema; owner-level open items from retired memory notes recorded in docs/open_items.md; MIGRATION.md moved to docs/history/; docs/overview.md marks the e-4ORCE rail discontinued (M805); .gitignore covers local scratch. The docs/roadmap.md status rows are left to the M810 branch (parallel session).
+
+**State.** `drive_master.csv` 717 rows, MD5 `d514d6009d6d9a0a168ad4fb09b9bb98`.
+
+**Delta flags.** none.
+
+**Files.** `CLAUDE.md`, `.claude/agents/analytical-auditor.md`, `.claude/agents/data-worker.md`, `.claude/agents/research-director.md`, `.claude/skills/ingest-drive/SKILL.md`, `.claude/skills/new-analysis/SKILL.md`, `.gitattributes`, `.gitignore`, `docs/owner_decisions.md`, `docs/open_items.md`, `docs/overview.md`, `docs/workflow-and-tools.md`, `docs/history/MIGRATION.md`.
+
+
 ## M810 (2026-11-30): Data & methods tab: glossary reachable again, Sessions and seven validity sections moved, sessions filter
 
 **Rationale.** Structure only (spec analyses/M810_spec.md Rev 2, Director-reviewed). M805 removed the only tab of the nav group Data & methods, which hid the Methods & Glossary button; the tab 'methods' restores the group and the glossary. Sessions (grouped by phase) with its per-day panel and the seven Distribution sections of the M806 appendix (validity, observability, dependency, engine context fields, cold-neutral line, relaxation sensitivity, transient, case study) moved there with text unchanged (character-multiset test, five modes; other tabs byte-identical). The per-day panel gets a substring filter over date, note and type. No payload, estimator or S.* binding change; drive_master.csv MD5 unchanged; Records rename filed as F16.

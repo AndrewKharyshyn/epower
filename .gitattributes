@@ -1,4 +1,4 @@
 * -text
 
-# Raw drive CSVs are large. Decide storage in MIGRATION.md section 4, then uncomment for Git LFS:
+# Raw drive CSVs are large. Decide storage in docs/history/MIGRATION.md section 4, then uncomment for Git LFS:
 # raw/*.csv filter=lfs diff=lfs merge=lfs -text
