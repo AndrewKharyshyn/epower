@@ -85,6 +85,8 @@ assert "M813-withinday-corroboration" in lg.scan_text("Independent corroboration
 assert "M813-withinday-corroboration" not in lg.scan_text("Within-day order test (M223.2). It tests within-day order only, not resemblance across days.")
 assert "M817-battery-ambient-wording" in lg.scan_text("Pack-mean (4-sensor) battery temperature vs the ambient. Pack driven +16 to +26 C above ambient on long fast legs. Both are expected given the conditions.")
 assert "M817-battery-ambient-wording" not in lg.scan_text("Mean of the pack temperature sensors logged in each second (up to four; seconds with fewer than four sensors are included).")
+assert "M818-conclusions-wording" in lg.scan_text("Engine runtime is associated with demand-related buffering behaviour rather than road speed. Total energy cycled through the cells is large relative to net discharge. Each engine restart is buffered.")
+assert "M818-conclusions-wording" not in lg.scan_text("Dependence on demand or road speed is not tested here. Gross throughput is 2.067 times gross discharge.")
 for ok_text in ["f_gen is a model-derived sensitivity index, not a metered split", "net traction/fuel index (model-derived)", "not a measured round-trip inefficiency",
                 "Fuel is logged volume x assumed E10 LHV (the logged fuel rate is app-calculated)", "Net pack energy recovers half the debt", "assumed high-load (boost proxy)",
                 "Path A and Path B share priors, so this is a consistency check on M265, not an independent corroboration"]:

@@ -5,7 +5,7 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
-// M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
+// M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
   "all": "31e3b097ed961686603346c7c3c7d1fc83aa11191849b3c4aa00ec89f5c5a6be",
@@ -72,11 +72,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "20161bcde8bc69bb5bb76b66562e3294f4caa9671fc650f7e670b3d997801fe2",
- "warm": "487514deefa65df1aa1b0e9d14068e55fca4e8afb2d98aaf3577bf8e4d832d14",
- "shoulder": "487514deefa65df1aa1b0e9d14068e55fca4e8afb2d98aaf3577bf8e4d832d14",
- "cold": "487514deefa65df1aa1b0e9d14068e55fca4e8afb2d98aaf3577bf8e4d832d14",
- "compare": "a87527bc52eb30a8b3014b2742345dd4e5a59d751ae1834a7f0e75971918ea73"
+ "all": "5006d9c1e47d864125f84c55d56c2003ac23f1ba09e119ac4f44ac8ea212880b",
+ "warm": "85f5363993e3df6209d208619ab47745f7711ece2d33c59c080560c6891d813c",
+ "shoulder": "85f5363993e3df6209d208619ab47745f7711ece2d33c59c080560c6891d813c",
+ "cold": "85f5363993e3df6209d208619ab47745f7711ece2d33c59c080560c6891d813c",
+ "compare": "17f47b4c01384a22761fe71e364ebf099a3809011b4c0fcf2f6e1f147b5fd826"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

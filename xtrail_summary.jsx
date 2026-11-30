@@ -14787,28 +14787,29 @@ export default function App() {
           <div style={{fontSize:11,color:"#64748b",lineHeight:1.7,marginBottom:10}} data-conclusions-caveat="1">
             <p style={{marginTop:0}}>Each statement is qualified: open the evidence register for coverage, counts and intervals. A label is an evidence tier, not a confidence level. Corpus at build time: <MetricHighlight>{S.totalDrives}</MetricHighlight> logged front-wheel-drive drives, <MetricHighlight>{Math.round(S.totalKm).toLocaleString("en-US")} km</MetricHighlight>, <MetricHighlight>{S.totalHours.toFixed(0)} h</MetricHighlight> across {S.dateRange}; {S.eligibility?.analysisRows} clean drives after {S.eligibility?.canonicalExclusions} canonical exclusions. Each statement carries its evidence tier:</p>
             <div style={{display:"flex",flexWrap:"wrap",gap:6,marginTop:7}}>
-              <EvidenceBadge status="measured"/><EvidenceBadge status="derived"/><EvidenceBadge status="modelled"/><EvidenceBadge status="validated"/><EvidenceBadge status="scenario"/><EvidenceBadge status="limited"/><EvidenceBadge status="notEstablished"/><EvidenceBadge status="hypothesis"/>
+              <EvidenceBadge status="derived"/><EvidenceBadge status="modelled"/><EvidenceBadge status="validated"/><EvidenceBadge status="scenario"/><EvidenceBadge status="limited"/><EvidenceBadge status="notEstablished"/><EvidenceBadge status="hypothesis"/>
             </div>
+            <div data-conclusions-legend-defs="1" style={{fontSize:10,color:"#64748b",marginTop:6}}>Derived: computed from logged channels by a stated rule or selection. Modelled: taken from a fitted model whose assumptions and fit quality are stated.</div>
           </div>
 
           <GeneralGroup title="System architecture" evidence={["Architecture & control behaviour"]}>
             <GeneralConclusion status="derived" text={`The traction battery is described as a power buffer, not the vehicle's energy source: fuel is the energy source, the generator converts it, and the pack is consistent with smoothing power delivery through repeated shallow charge–discharge on this logged data (one vehicle, ${S.dateRange}; not tested against an alternative such as a controller SoC policy).`} items={["The traction battery behaves as a power buffer, not an energy reservoir"]} />
-            <GeneralConclusion status="derived" text="Restarts are covered by brief, bounded battery impulses and the generator ramps through discrete load points rather than a continuous sweep, occupying a small fraction of driving time." metric={`~${S.bufferImpulse?.impulseTimeFractionPct}% of time`} items={["Each engine restart is buffered by a brief, bounded battery impulse", "The generator steps between discrete load points, not a continuous ramp"]} />
+            <GeneralConclusion status="derived" text={`Engine restarts coincide with brief, bounded battery discharge impulses on ${S.startEventReconcile?.bufferGatePct}% of start triggers, and engine speed steps through discrete plateaus consistent with discrete generator load points; impulses occupy ~${S.bufferImpulse?.impulseTimeFractionPct}% of time.`} metric={`~${S.bufferImpulse?.impulseTimeFractionPct}% of time`} items={["Engine restarts that pass the current gate show a brief, bounded battery impulse", "The generator steps between discrete load points, not a continuous ramp"]} />
           </GeneralGroup>
 
           <GeneralGroup title="Battery buffering & energy flow" evidence={["Energy flow & battery buffering"]}>
             <GeneralConclusion status="derived" text={`${M294.engOnPct}% of observed pack charge occurred with the engine on; ${M294.engOffBrakePct}% occurred during engine-off braking; a further ${M294.overlapPct}% overlapped braking and engine-on, where the physical generator/regen split is unidentified. Net SoC change is a poor work metric because the buffer usually lands near where it started.`} metric={`engine-off braking ${M294.engOffBrakePct}%`} items={["Pack charge by operating state: most charge arrives while the engine is on; engine-off braking is the clearest regenerative proxy"]} />
-            <GeneralConclusion status="derived" text="Total energy cycled through the cells is large relative to net discharge, and its numerical uncertainty is small and skewed upward." metric={`${S.grossThroughputKwh?.toLocaleString("en-US")} kWh gross`} items={["Cumulative throughput and cycle-equivalents (capacity-scaled)", "The gross-throughput figure carries a small, right-skewed uncertainty"]} />
+            <GeneralConclusion status="derived" text={`Gross throughput (charge plus discharge) is ${M294.grossOverDischarge} times gross discharge because charge and discharge are nearly equal (charge/discharge ${M294.chargeOverDischarge}); its integration and alignment uncertainty (a Monte Carlo sensitivity range, not a confidence interval) is small and skewed upward.`} metric={`${S.grossThroughputKwh?.toLocaleString("en-US")} kWh gross`} items={["Cumulative throughput and cycle-equivalents (capacity-scaled)", "The gross-throughput figure carries a small, right-skewed uncertainty"]} />
           </GeneralGroup>
 
           <GeneralGroup title="SoC control" evidence={["SoC management"]}>
-            <GeneralConclusion status="measured" text={`The SoC ceiling is higher during highway driving; in subsequent urban drives ${M294.socFirstElevH != null ? `an elevation is resolved only within ${M294.socFirstElevH} h` : "no elevation is resolved at any tested window"}. This is consistent with demand-triggered adaptation; non-significance does not prove a reset mechanism.`} metric={`+${ceilDeltaMed} pp ceiling`} items={["Highway SoC band is higher — chiefly a raised ceiling, not a uniform shift", "The highway ceiling elevation is concurrent with highway driving and is not resolved afterwards"]} />
+            <GeneralConclusion status="derived" text={`The SoC ceiling is higher during highway driving; in subsequent urban drives ${M294.socFirstElevH != null ? `an elevation is resolved only within ${M294.socFirstElevH} h` : "no elevation is resolved at any tested window"}. This is consistent with demand-triggered adaptation; non-significance does not prove a reset mechanism.`} metric={`+${ceilDeltaMed} pp ceiling`} items={["Highway SoC band is higher — chiefly a raised ceiling, not a uniform shift", "The highway ceiling elevation is concurrent with highway driving and is not resolved afterwards"]} />
             <GeneralConclusion status="derived" text="Near the top of the buffer the logged signature is consistent with the engine being motored to dissipate surplus regen (the unfuelled state is inferred, not measured), and the operating window narrows at the highest speeds." items={["Near the SoC ceiling the data show a threshold dissipation signature consistent with active defence", "Operating band narrows at the highest speeds"]} />
           </GeneralGroup>
 
           <GeneralGroup title="Engine & generator behaviour" evidence={["Engine & generator operation"]}>
             <GeneralConclusion status="modelled" text="Engine start/stop timing is well-described by a five-variable model of SoC, speed, temperature, recent demand and state duration, which clearly out-predicts SoC alone — a behavioural description, not the manufacturer's algorithm." metric={`PR-AUC ${S.socHysteresisV2?.ladder?.start?.fiveVarDur?.prAuc}`} items={["Engine start/stop is well-described by a five-variable duration-aware hazard model"]} />
-            <GeneralConclusion status="derived" text="Engine runtime is associated with demand-related buffering behaviour rather than road speed (descriptive), consistent with the generator-only role stated by the manufacturer." metric={S.engineRuntime ? `${S.engineRuntime.totals.supportedOnPer10kKm.toFixed(1)} h/10,000 km (RPM-supported on-time)` : `${S.engineHoursPer10k} h/10,000 km (duration-scaled)`} items={["Engine (generator) rotating time and its distance-normalized rate"]} />
+            <GeneralConclusion status="derived" text={S.engineRuntime ? `Engine rotating time (logged engine speed above 400 rpm; rotating, not necessarily fuelled) is ${S.engineRuntime.totals.supportedOnPer10kKm.toFixed(1)} h per 10,000 km of RPM-supported time (95% day-clustered interval ${S.engineRuntime.rateIntervals.supportedOnPer10kKm.ci95[0].toFixed(1)}\u2013${S.engineRuntime.rateIntervals.supportedOnPer10kKm.ci95[1].toFixed(1)}, ${S.engineRuntime.rateIntervals.supportedOnPer10kKm.nDays} days, ${S.engineRuntime.totals.nDrives} drives). The manufacturer states a generator-only role; dependence on demand or road speed is not tested here.` : `Engine rotating time is estimated from duration-scaled engine-on time (${S.engineHoursPer10k} h per 10,000 km). The manufacturer states a generator-only role; dependence on demand or road speed is not tested here.`} metric={S.engineRuntime ? `${S.engineRuntime.totals.supportedOnPer10kKm.toFixed(1)} h/10,000 km (RPM-supported on-time)` : `${S.engineHoursPer10k} h/10,000 km (duration-scaled)`} items={["Engine (generator) rotating time and its distance-normalized rate"]} />
           </GeneralGroup>
 
           <GeneralGroup title="High-speed power blending" evidence={["High-speed operation"]}>
@@ -14824,8 +14825,8 @@ export default function App() {
           </GeneralGroup>
 
           <GeneralGroup title="Thermal behaviour" evidence={["Thermal behaviour"]}>
-            <GeneralConclusion status="measured" text={`Within the observed ${M294.dateRange} window (${M294.regimesObserved} analysed; Cold: ${M294.coldNote}) the pack showed a bounded thermal ceiling under sustained highway load, with a small, consistent probe-to-mean gradient.`} metric={`${S.tPeakC}°C peak`} items={["Pack thermal soft ceiling under sustained highway load"]} />
-            <GeneralConclusion status="measured" text="Between drives, a warm pack keeps part of its temperature excess above ambient across short gaps. The first-order cooling fit summarises these pairs and depends on the mix of gap lengths. Its in-sample R² is negative (held-out errors are on the Thermal tab), so no cooling time constant is claimed as a pack property." metric={`soak fit R² ${S.heatSoakCarryover?.tauFitR2}`} items={["Pack warm-up is fast relative to inter-drive cooling (descriptive; soak fit unvalidated)"]} />
+            <GeneralConclusion status="derived" text={`Within the observed ${M294.dateRange} window (${M294.regimesObserved} analysed; Cold: ${M294.coldNote}) the hottest probe stayed within an observed band under sustained highway load (not a thermal limit), with a small, consistent probe-to-mean gradient.`} metric={`${S.tPeakC}°C hottest-probe peak`} items={["Pack thermal soft ceiling under sustained highway load"]} />
+            <GeneralConclusion status="modelled" text="Between drives, a warm pack keeps part of its temperature excess above ambient across multi-hour gaps. The first-order cooling fit summarises these pairs and depends on the mix of gap lengths. Its in-sample R² is negative (held-out errors are on the Thermal tab), so no cooling time constant is claimed as a pack property." metric={`soak fit R² ${S.heatSoakCarryover?.tauFitR2}`} items={["Pack warm-up is fast relative to inter-drive cooling (descriptive; soak fit unvalidated)"]} />
           </GeneralGroup>
 
           <GeneralGroup title="Cycling & depth of discharge" evidence={["Cycling & depth of discharge"]}>
@@ -14871,13 +14872,13 @@ export default function App() {
               text={`The 80–120 km/h joint share (battery discharging while the engine turns, as a share of all band time: mean ${S.deficitMeanPct}%, ${S.deficitValidN} eligible drives) decomposes into transient power blending and SoC steering at a partial engine load. No event meets the declared sustained-saturation screen. At the ${S.nearLimiter?.vmaxKmh}\u00A0km/h corpus ceiling (${S.nearLimiter?.drive}) calculated engine load was ~${S.nearLimiter?.loadHeadroomPp} pp below the pooled maximum (generator output and reserve are not metered).`}
               coverage={`80–120 km/h statistic gated on \u2265120 s band time (${S.deficitValidN} drives); the sustained >140 km/h hold that would most stress the buffer remains uncaptured.`}
             />
-            <ConclusionItem status="measured"
-              title="Each engine restart is buffered by a brief, bounded battery impulse"
+            <ConclusionItem status="derived"
+              title="Engine restarts that pass the current gate show a brief, bounded battery impulse"
               metric={`median ${S.bufferImpulse?.energyWh?.median} Wh / ${S.bufferImpulse?.peakKw?.median} kW peak · ${S.bufferImpulse?.eventsPer100km}/100 km`}
-              text={`Across ${S.bufferImpulse?.nEvents?.toLocaleString("en-US")} detected engine-start events, the pack covers the generator's spool-up with a short discharge impulse before the engine contributes. These impulses occupy only ${S.bufferImpulse?.impulseTimeFractionPct}% of driving time — the buffering role is frequent but individually small.`}
+              text={`Of ${S.startEventReconcile?.nStartTriggers?.toLocaleString("en-US")} start triggers, ${S.startEventReconcile?.bufferGatePct}% pass the buffer-impulse gate (${S.bufferImpulse?.nEvents?.toLocaleString("en-US")} detected events); at those events the pack discharges a short impulse around the engine start. These impulses occupy only ${S.bufferImpulse?.impulseTimeFractionPct}% of driving time — frequent but individually small. Triggers that do not pass the gate are not described by this entry.`}
               caveat="Median/p95 are the headline figures; a rare large single event can coincide with a driver-demand transition rather than engine-lag buffering alone."
             />
-            <ConclusionItem status="measured"
+            <ConclusionItem status="derived"
               title="The generator steps between discrete load points, not a continuous ramp"
               metric={`ramp latency median ${S.rampLatency?.rampLatencyS?.median} s · ${S.rampLatency?.zeroLatencyPct}% at/below telemetry resolution · plateau dwell median ${S.rampLatency?.plateauDwellS?.median} s`}
               text={`Engine-start ramps resolve into discrete RPM plateaus (${S.rampLatency?.nPlateaus?.toLocaleString("en-US")} plateaus), consistent with the load-point quantization the blend analysis inferred independently. Plateau-to-plateau transitions cluster around ${S.rampLatency?.transitionSpeedKmh?.median} km/h.`}
@@ -14902,7 +14903,7 @@ export default function App() {
               text="A Monte Carlo jointly propagating I/V-alignment tolerance, ADC quantization and integration-gap truncation gives a narrow interval, skewed upward because gap-truncation and most alignment error can only add energy, never remove it."
               caveat="Quantifies numerical/alignment uncertainty in the integral only — not model, capacity or sensor-bias uncertainty."
             />
-            <ConclusionItem status="measured"
+            <ConclusionItem status="derived"
               title="Lowest sustained-highway battery-work intensity"
               metric={`${S.batteryDrawGross?.floorWarmHwy?.kwh100} kWh/100 km (median ${S.batteryDrawGross?.floorWarmHwy?.medianKwh100})`}
               text={`Minimum gross throughput per 100 km among ${S.batteryDrawGross?.floorWarmHwy?.n} warm-engine drives at sustained 65–90 km/h (${S.batteryDrawGross?.floorWarmHwy?.drive}, ${S.batteryDrawGross?.floorWarmHwy?.ctx}). This is a battery-work floor, not a fuel-economy figure; the logged fuel rate is app-calculated (not an ECU measurement) and covers only a subset of drives.`}
@@ -14916,20 +14917,20 @@ export default function App() {
           </EvidenceGroup>
 
           <EvidenceGroup title="SoC management">
-            <ConclusionItem status="measured"
+            <ConclusionItem status="derived"
               title="Highway SoC band is higher — chiefly a raised ceiling, not a uniform shift"
               metric={`urban ${sbs.urban?.floorMed}\u2013${sbs.urban?.ceilMed}% vs highway ${sbs.highway?.floorMed}\u2013${sbs.highway?.ceilMed}% (ceiling +${ceilDeltaMed} pp, floor +${floorDeltaMed} pp)`}
-              text="The controller holds more headroom at speed so the buffer can cover transient deficits without the engine chasing peak load. A designed operating ceiling, not a fault."
+              text="Consistent with the controller holding more headroom at speed so the pack can cover transient deficits; the design intent of the controller is not identified."
             />
             <ConclusionItem status="derived"
               title="The highway ceiling elevation is concurrent with highway driving and is not resolved afterwards"
               metric={`highway ceiling median ${S.socBandReset?.highwayCeilMedPct}% vs urban baseline ${S.socBandReset?.baselineCeilMedPct}% · later urban drives: ≤6 h ${M294.socWin6?.ceilMedPct ?? "—"}% (${fmtP(M294.socWin6?.pVsBaseline)}), ≤24 h ${M294.socWin24?.ceilMedPct ?? "—"}% (${fmtP(M294.socWin24?.pVsBaseline)})`}
               text={`Ordering all drives on wall-clock time, hours-since-highway does not predict the later urban ceiling monotonically (Spearman \u03C1=${S.socBandReset?.rhoHoursVsCeiling}). ${M294.socFirstElevH != null ? `An elevation remains resolved in urban drives within ${M294.socFirstElevH} h of highway driving; none is resolved at longer windows.` : `No ceiling elevation is resolved in later urban drives at any tested window (≤6 h onward).`} A non-significant later window does not prove a reset or controller memory; the data fit demand-triggered adaptation.`}
             />
-            <ConclusionItem status="measured"
+            <ConclusionItem status="derived"
               title="Operating band narrows at the highest speeds"
-              metric={`120+ km/h band median SoC ${S.socBySpeed?.[4]?.[3]}% (${S.socBySpeed?.[4]?.[2]}\u2013${S.socBySpeed?.[4]?.[6]}% observed)`}
-              text={`Median session SoC by speed band (${S.socBySpeedMeta?.nDrives} drives) tightens as speed rises: the fast-highway band shows the narrowest window, consistent with the buffer being worked hardest at sustained high load.`}
+              metric={`120+ km/h band pooled time-sample SoC median ${S.socBySpeed?.[4]?.[4]}% (IQR ${S.socBySpeed?.[4]?.[3]}\u2013${S.socBySpeed?.[4]?.[5]}%)`}
+              text={`Pooled time-sample SoC percentiles by speed band (${S.socBySpeedMeta?.nDrives} drives) tighten as speed rises: the fast-highway band shows the narrowest window, consistent with the buffer being worked hardest at sustained high load.`}
             />
             <ConclusionItem status="derived"
               title="Near the SoC ceiling the data show a threshold dissipation signature consistent with active defence"
@@ -14948,7 +14949,7 @@ export default function App() {
             <ConclusionItem status="derived"
               title="Engine (generator) rotating time and its distance-normalized rate"
               metric={S.engineRuntime ? `${S.engineRuntime.totals.supportedOnHours.toFixed(1)} h engine-on in RPM-supported time (duration-scaled, imputed: ${S.engineOnHours} h) · ${S.engineRuntime.totals.supportedOnPer10kKm.toFixed(1)} h per 10,000 km` : `${S.engineOnHours} h duration-scaled engine-on estimate · ${S.engineHoursPer10k} h per 10,000 km`}
-              text="Per the manufacturer-stated topology the 1.5 L unit drives a generator only; its logged runtime is reported per distance so it is comparable as the corpus grows, and is described as associated with demand rather than road speed (descriptive)."
+              text="Per the manufacturer-stated topology the 1.5 L unit drives a generator only. Rotating time (logged engine speed above 400 rpm; rotating, not necessarily fuelled) is reported per distance so it is comparable as the corpus grows, with a day-clustered interval for the rate. Dependence on demand or road speed is not tested here."
             />
           </EvidenceGroup>
 
@@ -14971,7 +14972,7 @@ export default function App() {
           </EvidenceGroup>
 
           <EvidenceGroup title="Thermal behaviour">
-            <ConclusionItem status="measured"
+            <ConclusionItem status="derived"
               title="Pack thermal soft ceiling under sustained highway load"
               metric={`peak ${S.tPeakC}\u00B0C hottest probe / ${S.tPeakPackMeanC}\u00B0C pack-mean maximum, each its own maximum in the drive (${S.tPeakDrive})`}
               text={`Under sustained highway load the hottest probe holds ${S.thermalHighwayBand?.highwayLoC}\u2013${S.thermalHighwayBand?.highwayHiC}\u00B0C (median ${S.thermalHighwayBand?.highwayMedianC}\u00B0C), running a small, consistent ~${S.thermalHighwayBand?.gapMedianC}\u00B0C above the pack mean (up to four sensors per second). Observed exposure only: no applicable pack-specific thermal margin is established by these logs.`}
@@ -14988,15 +14989,15 @@ export default function App() {
               metric={`range up to ${S.motorTemp?.maxC}\u00B0C · r=${S.motorTemp?.rPack} vs pack temp, r=${S.motorTemp?.rSpeed} vs speed`}
               text={`Pooled across ${S.motorTemp?.nDrives} equipped drives, motor temperature correlates more strongly with battery/coolant temperature than with vehicle speed, and runs ~${S.motorTemp?.deltaMeanC}\u00B0C above the pack mean. This is an association, compatible with a shared coolant environment. The loop topology and the motor's thermal limit are not identified, so no margin-to-limit is claimed.`}
             />
-            <ConclusionItem status="measured"
+            <ConclusionItem status="derived"
               title="Short-trip engine warm-up failure is common, not universal"
               metric={`${S.shortTripWarmup?.pctCrossed80}% (${S.shortTripWarmup?.nCrossed80} of ${S.shortTripWarmup?.n}) of <5 km trips still cross 80\u00B0C coolant`}
-              text={`Dwell time (idling/traffic), not distance alone, determines warm-up; trips that stay below 80\u00B0C top out near ${S.shortTripWarmup?.cleanMaxC}\u00B0C.`}
+              text="The share of short trips that cross 80°C coolant is reported here; the determinants of warm-up (dwell time, idling, traffic, ambient temperature) are not tested."
             />
           </EvidenceGroup>
 
           <EvidenceGroup title="High-speed operation">
-            <ConclusionItem status="measured"
+            <ConclusionItem status="derived"
               title="The speed ceiling is not shown to be electrically imposed"
               metric={`${S.nearLimiter?.vmaxKmh} km/h reached (${S.nearLimiter?.drive}) with ~${S.nearLimiter?.loadHeadroomPp} pp calculated-load headroom ·${S.nearLimiter?.at150?.pBatMeanKw} kW mean battery draw above 150 km/h`}
               text="At the corpus top speed the logged calculated load and boost still showed headroom — consistent with, not a demonstration of, a programmed limiter, and not a demonstrated electrical-architecture limit; generator output is not metered."
