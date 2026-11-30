@@ -279,6 +279,39 @@ def main():
     f11["trend"] = {"primaryWindowDays": 14, "secondaryWindowDays": 7, "windowAnchor": str(anchor.date()) + " (Monday)", "nonOverlapping": True,
                     "emptyWindows": "gaps (no interpolation)", "windows14": trend(14), "windows7": trend(7)}
     f11["limits"] = "short-trip and thermal-composition drift can be misread as a change over time; composition annotations are per window; rates are not SoC-corrected"
+    # M812 (analyses/M812_spec.md Rev 2): pooled L/100 km of the FUEL-11 primary set (reset == False, km >= 2; threshold and population from M337).
+    # Computed from the unrounded table with the same ratio_ci; E2 (quartiles) is NOT recomputed, the lead binds to fuel11.distribution.primary_km_ge_2.
+    def _h_est(df, num="V_cnt", cluster="day"):
+        g = df if cluster == "day" else df.assign(day=df[cluster])
+        r = ratio_ci(g, num, "km", 100.0)
+        r["support"] = support(r["nDays"])
+        if r["support"] == "points only":
+            r["ci95"] = None
+        return r
+    assert len(primary) == recon["fuel11PrimaryTrips"] and int(primary.day.nunique()) == f11["distribution"]["primary_km_ge_2"]["nDays"], "M812: headline set differs from the FUEL-11 primary set"
+    e1 = _h_est(primary)
+    p_int = primary[np.isfinite(primary.V_int)]
+    s1 = _h_est(p_int, "V_int"); s1["nDroppedNoRateIntegral"] = int(len(primary) - len(p_int))
+    s2 = _h_est(ok[ok.km >= 1.5]); s3 = _h_est(ok[ok.km >= 2.5])
+    ts = pd.to_datetime(primary.id.astype(str).str.extract(r"(\d{8}_\d{6})")[0], format="%Y%m%d_%H%M%S", errors="coerce")
+    svc = (ts - pd.Timedelta(hours=4)).dt.strftime("%Y-%m-%d")
+    p7 = primary.assign(serviceDay=svc.fillna(primary.day)); s7 = _h_est(p7, cluster="serviceDay"); s7["nStartTimeUnparsed"] = int(ts.isna().sum())
+    s8 = _h_est(primary.assign(isoWeek=pd.to_datetime(primary.day).dt.strftime("%G-W%V")), cluster="isoWeek")
+    sens = {"S1_rateIntegral": s1, "S2_threshold1p5km": s2, "S3_threshold2p5km": s3,
+            "S4_noGapTrips": _h_est(primary[~primary.gap]), "S5_hashPassTrips": _h_est(primary[primary.hashPass]),
+            "S6_warmCohort": _h_est(primary[primary.cohort == "warm"]), "S7_serviceDay0400": s7, "S8_isoWeekBlocks": s8}
+    stop = [k for k in ("S1_rateIntegral", "S2_threshold1p5km", "S3_threshold2p5km")
+            if e1["ci95"] is None or not (e1["ci95"][0] <= sens[k]["est"] <= e1["ci95"][1])]
+    _vals = [e1["est"]] + [sens[k]["est"] for k in ("S1_rateIntegral", "S2_threshold1p5km", "S3_threshold2p5km")]
+    h2 = {"sourceSpec": "analyses/M812_spec.md Rev 2 (population and threshold: M337 FUEL-11 primary)",
+          "eligibility": "ELIG-A, reset == False, km >= 2.0; trip fuel = counter delta; gap and hashPass trips are not excluded (as in fuel01); rate = 100*sum(V_cnt)/sum(km), ratio of sums",
+          "e1": e1, "firstDay": str(primary.day.min()), "lastDay": str(primary.day.max()),
+          "e2Source": "fuelAnalytics.fuel11.distribution.primary_km_ge_2 (trip-weighted q25, q50, q75 with day-clustered intervals; not recomputed here)",
+          "sensitivities": sens,
+          "stopRule": {"checked": ["S1_rateIntegral", "S2_threshold1p5km", "S3_threshold2p5km"], "pointsOutsidePrimaryInterval": stop,
+                       "display": "range" if stop else "single", "range": [round(min(_vals), 5), round(max(_vals), 5)] if stop else None},
+          "scope": "fuel-logged trips only; logged/app-calculated counter, rates not SoC-corrected; fuel coverage starts in August; not an annual or official figure",
+          "status": "derived, limited coverage; no subset contrast is drawn (S4 to S8 are descriptive)"}
     trips = [{"id": r.id, "day": r.day, "km": round(r.km, 3), "V_cnt": round(r.V_cnt, 4), "V_int": None if not np.isfinite(r.V_int) else round(r.V_int, 4),
               "durationS": None if not np.isfinite(r.durationS) else round(r.durationS, 0), "dSocPp": None if not np.isfinite(r.dSocPp) else round(r.dSocPp, 1),
               "startCoolant": None if not np.isfinite(r.startCoolant) else round(r.startCoolant, 1), "tempBand": r.tempBand, "tempSource": r.tempSource,
@@ -287,7 +320,7 @@ def main():
              "schemaVersion": 1, "basis": "logged/app-calculated fuel counter and rate (Car Scanner ELM OBD2); raw/ = sha256-verified originals (M366); not M299-reproducible",
              "inputs": {"driveMasterMd5": hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest()},
              "method": "day-clustered percentile bootstrap (seed 42, 4000 draws), ratio-of-sums; day = trip start date; interval only with >=7 distinct days (5-6 low-cluster, <5 points only)",
-             "reconciliation": recon, "fuel12": f12r, "fuel01": f01r, "fuel11": f11, "trips": trips}
+             "reconciliation": recon, "fuel12": f12r, "fuel01": f01r, "fuel11": f11, "headline2km": h2, "trips": trips}
     json.dump(block, open(os.path.join("analyses", "M337_fuel_analytics_preview.json"), "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False, default=float)
     print(json.dumps({"reconciliation": recon, "fuel12": {k: f12r[k] for k in ("aggregate", "alsoOverMeanVolume", "perTripRelMedianIqr", "nFlag5pct", "stopRuleTriggered")},
                       "variants": variants, "f03": sens_f03}, indent=1, default=float))
