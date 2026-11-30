@@ -19,3 +19,5 @@ Procedure:
 Return JSON (under 2 KB): {"claim": str, "reproduced": {"n_drives": int, "n_days": int, "estimate": float, "ci95": [lo, hi]},
 "agrees": bool, "abs_diff": float, "method_concerns": [str], "language_concerns": [str], "verdict": "accept|revise|reject", "audit_files": [paths]}.
 Do not modify pipeline files. Do not soften a disagreement.
+
+Brief you receive: {"claim", "data_path", "spec_path"|null, "scope", "stop_condition"}. Effort: high (Opus for article-bound or thesis-level claims). Stay inside the stated scope (for example "resampling unit and leakage only" versus "full method review"); stop when it is covered. Scratch scripts pass `encoding="utf-8"` to every open/read_text/write_text (CLAUDE.md, Python file encoding).

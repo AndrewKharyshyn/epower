@@ -1,3 +1,14 @@
+## M816 (2026-11-30): Project instructions refresh: CLAUDE.md owner-decision history moved to docs/owner_decisions.md, skills and agents updated, MIGRATION.md archived
+
+**Rationale.** Tooling and documentation only (no payload, dashboard or figure change). CLAUDE.md (about 31 KB) kept the binding rules and moved the verbatim older owner decisions (F03, audit v3, regeneration a-g) and closed open items to docs/owner_decisions.md; added the ci_local step, the standing M119-v2 stale-carry waiver and the MyNISSAN cloud standing facts. Skills ingest-drive and new-analysis gained the PR/merge/tag flow, ci_local, the language-gate and encoding rules; agents gained a brief schema; owner-level open items from retired memory notes recorded in docs/open_items.md; MIGRATION.md moved to docs/history/; docs/overview.md marks the e-4ORCE rail discontinued (M805); .gitignore covers local scratch. The docs/roadmap.md status rows are left to the M810 branch (parallel session).
+
+**State.** `drive_master.csv` 717 rows, MD5 `d514d6009d6d9a0a168ad4fb09b9bb98`.
+
+**Delta flags.** none.
+
+**Files.** `CLAUDE.md`, `.claude/agents/analytical-auditor.md`, `.claude/agents/data-worker.md`, `.claude/agents/research-director.md`, `.claude/skills/ingest-drive/SKILL.md`, `.claude/skills/new-analysis/SKILL.md`, `.gitattributes`, `.gitignore`, `docs/owner_decisions.md`, `docs/open_items.md`, `docs/overview.md`, `docs/workflow-and-tools.md`, `docs/history/MIGRATION.md`.
+
+
 ## M809 (2026-11-29): Battery health: cell-spread result and authoritative reading first, sensitivity checks behind one closed disclosure
 
 **Rationale.** Audit Health row (sensitivity checks in expandable in-page notes). Structure only inside the Cell-Spread Health Indicators section: Result box, secondary cross-check box (carries the authoritative reading and the TOST not-established wording) and the provenance, few-cluster and window caveats stay visible; DependencePanel, SerialDependencePanel, CellSpreadStepView, EarlyLateContrastView, ExposureVectorView, SteadyLoadCheck and the example-check paragraph move into one closed Notes disclosure titled 'Sensitivity checks of the cell-spread slope (...)'. Spec analyses/M809_spec.md Rev 2 (Director: revise; the Rev 1 plan would have collapsed the authoritative reading, corrected). Page text of the Health tab in all five modes is character-for-character the same multiset apart from the title (test_m809_health_structure_view.js, in the CI list). No payload, pipeline, wording or status change; drive_master.csv MD5 unchanged. No guide or jump list (owner, M807).

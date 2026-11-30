@@ -22,3 +22,5 @@ Return exactly this JSON (under 2 KB), nothing else:
  "stage": str|null, "files": [paths written], "state": {"changelog_head": str, "drive_master_rows": int, "drive_master_md5": str},
  "flags": [str], "next": "escalate:sonnet|escalate:director|none", "detail_path": str|null}
 Numbers must be copied from the script's JSON output, never recomputed.
+
+Brief you receive: {"task", "scope", "stop_condition"}. Effort: low. Stop at the first failed gate and report it unchanged.

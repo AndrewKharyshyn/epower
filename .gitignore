@@ -53,3 +53,16 @@ scenario_cache/
 
 # M729: normalised MyNISSAN cloud store (auxiliary source; default location, override XT_CLOUD_STORE)
 cloud_store/
+
+# 2026-11-30: local scratch (handoffs live outside the repo; logs and regenerated caches are never committed)
+HANDOFF_*.md
+!HANDOFF_2026-10-04_post-M366.md
+ci_*.txt
+ci_*.out
+release_check_m*.out
+reverse_mask_cache/
+reverse_tau0_cache/
+reverse_tau0_cache_obd/
+torque_decoder_cache/
+baseline_arrays.json
+published_arrays.json
