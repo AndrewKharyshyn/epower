@@ -7,7 +7,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok
 const dom = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, beforeParse(w) { w.MessageChannel = globalThis.MessageChannel; w.console.error = () => {}; } });
 const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
 (async () => {
-  await sleep(900); click([...d.querySelectorAll('button')].find(b => b.textContent.trim().toLowerCase() === 'distribution')); await sleep(500);
+  await sleep(900); click([...d.querySelectorAll('button')].find(b => b.textContent.trim().toLowerCase() === 'methods')); await sleep(500);
   for (const k of Object.keys(B.strata)) {
     const c = d.querySelector(`[data-csr-chart="${k}"]`); ok(k + ': chart drawn', !!c); if (!c) continue;
     const st = B.strata[k], n = 1 + Object.keys(st.familyA_fixedWindows).length + Object.keys(st.familyB_windowSet).length + 1;

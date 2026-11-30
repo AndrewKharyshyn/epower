@@ -787,7 +787,7 @@ if _xb:
     ok("A2 REQUIRED M415 Charts dumps (All / Warm / Shoulder): the exposure-basis note with the rated label, the factor line, the legacy values and the threshold-scenario label",
        len(_charts415) >= 3 and all(("Exposure basis (M415)" in t and _xb["labels"]["rated"] in t and _xb["factor"]["line"] in t and _xb["labels"]["thresholdScenario"] in t
                                      and ("%.1f GTC, %.1f FCE" % (_xb["legacy"]["meta"]["gtcSum"], _xb["legacy"]["meta"]["fceSum"])) in t) for t in _charts415.values()))
-    ok("A2 REQUIRED M415 session-ledger section header carries the legacy-basis tag (Overview dumps)", all(_xb["labels"]["ledger"] in t for k, t in T.items() if k.startswith("overview__") and not k.endswith("__compare")))
+    ok("A2 REQUIRED M415 session-ledger section header carries the legacy-basis tag (Methods dumps)", all(_xb["labels"]["ledger"] in t for k, t in T.items() if k.startswith("methods__") and not k.endswith("__compare")))
     ok("A2 REQUIRED M415 C-rate map shows the rated C-rate label and no assumed-capacity wording is paired with the rated values (Charts All dump)",
        _xb["labels"]["crate"] in T.get("charts__all", "") and "C-rate scales with the unverified CAP_KWH" not in T.get("charts__all", ""))
     ok("M415 cycleBySpeed Ah accumulator is consistent with the kWh accumulator (same 1 Hz-grid definition: the zone Ah / sidecar Ah ratio equals the zone kWh / sidecar kWh ratio within 0.5 %)",
@@ -1301,7 +1301,7 @@ if _rd and _cmp:
 
 # ---------- M605: cold-coolant pack-neutral context line equals the payload (counts only, no rate/table) ----------
 _cn = A.get("coldNeutralContext")
-_cnt = T.get("distribution__all", "")
+_cnt = T.get("methods__all", "")
 if _cn:
     _bad = []
     for _k, _st in _cn["strata"].items():

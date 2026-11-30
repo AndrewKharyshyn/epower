@@ -1,0 +1,66 @@
+// M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// Run `node dump_tabs.js` first (writes tabtext/). Pinned hashes = M809 build (Overview + Distribution character multiset per mode; other tabs byte hash over the five modes).
+const fs = require('fs'), crypto = require('crypto');
+let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
+const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
+const PIN_COMBINED = {
+ "all": "2327931b4a6d4c66839931e29ffc3c9f275c34577e9a8259e179fd302aed3be3",
+ "warm": "8cd8c615abf028eb91d02fd3715d87f7bc96c38430cc8af460b1cb838852ffc6",
+ "shoulder": "ea36c8437cdb1f9de4357dc39cc0bc8147a3dd13cb91fd34935d87c430f44021",
+ "cold": "6c0881baed1f71c5af9322bdb2cfe965a6c4e9a245441a2d56de6a81dfc153ff",
+ "compare": "01fe3ba6bacc680071ad3d30bbcdcac2b53a242000986dfca4bd095b4f835d30"
+};
+const PIN_OTHER = {
+ "charts": "daf5cd392598e7f90f584d97b6c67e57a691d1d5a1f48854bb782a46f40f352c",
+ "fuel": "259db5960e478cb95076e91114a27b08e9e673bdf19e1860a019aea4776fc45e",
+ "highway vs city": "1d13de4a3967691ae2dab24c248b074b7ba098b2506e2f7205542acdcd92b8b6",
+ "thermal": "d1b06e95067994b8ab8c89dd1820af6588f36eebf2978cb008d3e8258ee696f2",
+ "records": "4421fe4d2b755e6da7a91193eb4a60d9842c5ac102a87cea8c0a7f925bf50cc8",
+ "health": "f3573b2aee86a5ff3bd6f3bcded413925945ddec069618f7e565a43d6c0b47bb",
+ "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
+};
+const NAV = 'Data&methodsmethods?Methods&Glossary';
+const H = x => crypto.createHash('sha256').update(x).digest('hex');
+const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8').replace(/\s+/g, '').replace(NAV, '');
+for (const m of MODES) {
+  const o = rd('overview', m), d = rd('distribution', m), x = rd('methods', m);
+  let i = 0; while (i < x.length && o[i] === x[i] && d[i] === x[i]) i++;
+  t('Overview + Distribution + Methods (page header removed) equal the pre-change Overview + Distribution characters: ' + m, H([...(o + d + x.slice(i))].sort().join('')) === PIN_COMBINED[m]);
+}
+for (const tab of Object.keys(PIN_OTHER)) t('tab text unchanged: ' + tab, H(MODES.map(m => H(rd(tab, m))).join('')) === PIN_OTHER[tab]);
+if (typeof globalThis.MessageChannel === 'undefined') { globalThis.MessageChannel = class { constructor() { this.port1 = { onmessage: null, postMessage: d => setImmediate(() => this.port2.onmessage && this.port2.onmessage({ data: d })) }; this.port2 = { onmessage: null, postMessage: d => setImmediate(() => this.port1.onmessage && this.port1.onmessage({ data: d })) }; } }; }
+const { JSDOM } = require('jsdom');
+const HTML = fs.readFileSync(process.env.XT_HTML || 'xtrail_dashboard.html', 'utf8');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const mk = url => new JSDOM(HTML, { url, runScripts: 'dangerously', pretendToBeVisual: true, beforeParse(w) { w.MessageChannel = globalThis.MessageChannel; w.console.error = () => {}; w.console.warn = () => {}; } });
+(async () => {
+  const dom = mk('http://localhost/xtrail_dashboard.html#methods'); await sleep(900);
+  const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  const nav = d.querySelector('nav.xt-nav');
+  const grp = [...nav.querySelectorAll('.xt-nav-group')].find(g => (g.querySelector('.xt-nav-label') || {}).textContent === 'Data & methods');
+  t('the group "Data & methods" is drawn with the tab "methods"', !!grp && !!grp.querySelector('#tab-methods'));
+  t('the #methods hash opens the tab', ((nav.querySelector('[aria-current="page"]') || {}).textContent || '').trim().toLowerCase() === 'methods');
+  const secs = [...d.querySelectorAll('h2, [data-section-title]')].map(e => e.textContent);
+  const root = () => d.querySelector('.xt-root'), rt = () => root().textContent; const body = rt();
+  for (const s of ['Sessions (grouped by phase)', 'Declared Validity Rules of Logged Channels', 'Observability of the Logged Cell-Voltage Channels', 'How independent are the checks?', 'Cell-Spread Transient / Relaxation', 'Selected cell-channel snapshots']) t('the Methods tab shows: ' + s, body.includes(s));
+  const gl = [...nav.querySelectorAll('button')].find(b => /Methods & Glossary/.test(b.textContent));
+  t('the glossary button is in the nav', !!gl);
+  click(gl); await sleep(300); const open = rt().length;
+  t('the glossary opens', gl.getAttribute('aria-pressed') === 'true');
+  click(gl); await sleep(300); t('the glossary closes', gl.getAttribute('aria-pressed') === 'false' && rt().length < open);
+  const expandBtn = [...d.querySelectorAll('button')].find(b => /individual sessions/.test(b.textContent));
+  t('the per-day sessions disclosure exists', !!expandBtn);
+  click(expandBtn); await sleep(300);
+  const inp = d.querySelector('[data-sessions-filter] input');
+  t('the sessions filter input is drawn after expanding', !!inp);
+  const txt0 = rt();
+  const setV = v => { const proto = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, 'value'); proto.set.call(inp, v); inp.dispatchEvent(new dom.window.Event('input', { bubbles: true })); };
+  setV('zzzz-no-such-session'); await sleep(300);
+  const cnt = d.querySelector('[data-sessions-filter-count]');
+  t('a non-matching filter leaves zero sessions shown', !!cnt && /^0 of \d+ sessions shown/.test(cnt.textContent.trim()));
+  setV(''); await sleep(300);
+  t('an empty filter restores the page text exactly', rt() === txt0);
+  click([...nav.querySelectorAll('button')].find(b => b.textContent.trim().toLowerCase() === 'overview')); await sleep(400);
+  t('the Overview no longer carries the Sessions section', rt().indexOf('Sessions (grouped by phase)') < 0);
+  console.log(f ? 'M810 METHODS TAB TEST FAILED' : 'M810 METHODS TAB TEST PASSED'); process.exit(f ? 1 : 0);
+})();

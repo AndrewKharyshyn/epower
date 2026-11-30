@@ -46,7 +46,7 @@ const fails=[]; const ok=(c,m)=>{ if(!c) fails.push(m); else console.log('  ok:'
   await toggle('shoulder');
   // (3) rpm basis: the single-cohort chart carries the basis line; the Compare chart carries it in its title
   await tab('highway vs city');
-  const TABS=['overview','charts','fuel','distribution','highway vs city','thermal','records','health','conclusions'];
+  const TABS=['overview','charts','fuel','distribution','highway vs city','thermal','records','health','conclusions','methods'];
   const expand=async()=>{ for(const b of [...d.querySelectorAll('button')].filter(b=>!TABS.includes(b.textContent.trim().toLowerCase())&&!b.hasAttribute('data-cohort-btn')&&!b.hasAttribute('data-cmp-btn')&&/▸|▶|show|expand|more|details/i.test(b.textContent)).slice(0,150)){ click(b); await sleep(3); } await sleep(150); };
   click(d.querySelector('button[data-cohort-btn="all"]')); await sleep(200); await expand();
   ok(d.querySelectorAll('[data-rpm-basis="ge300"]').length>0,'single-cohort rpm chart states its basis');

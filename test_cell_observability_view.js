@@ -15,8 +15,8 @@ const pc=(x,n=2)=>x==null?'\u2014':`${(100*x).toFixed(n)} %`;
   await sleep(900);
   ok('payload: known answers closed, strata only, no pooled key, no unexplained raw file',!Object.values(B.knownAnswer.misses).some(v=>v)&&!('pooled' in B)&&Object.keys(B.strata).every(k=>/^(maxMin|maxMinG01)\|/.test(k))&&B.reconciliation.rawNotInMasterByRole.unexplained===0);
   ok('payload: G01 band test not run while the scale ratio is outside 0.9-1.1',Object.values(B.strata).every(s=>Object.values(s.otherChannels).every(v=>v.bandTestRun===(v.scaleRatioToMaxMinMidMedianOfDrives>=0.9&&v.scaleRatioToMaxMinMidMedianOfDrives<=1.1))));
-  const tab=btns().find(b=>b.textContent.trim().toLowerCase()==='distribution');
-  ok('Distribution tab button',!!tab);if(tab){click(tab);await sleep(500);}
+  const tab=btns().find(b=>b.textContent.trim().toLowerCase()==='methods');
+  ok('Methods tab button',!!tab);if(tab){click(tab);await sleep(500);}
   const note=d.querySelector('[data-cellobs-note]');
   ok('panel rendered',!!note);
   if(note){

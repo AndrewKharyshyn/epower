@@ -5,7 +5,7 @@
 // (font size x the svg's viewBox scale) and the overlapping text-box pairs (intersection above 20 % of the smaller box). Also reports horizontal page overflow.
 window.__scanCompare = async function () {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const TABS = ['overview', 'charts', 'fuel', 'distribution', 'highway vs city', 'thermal', 'records', 'health', 'conclusions'];
+  const TABS = ['overview', 'charts', 'fuel', 'distribution', 'highway vs city', 'thermal', 'records', 'health','conclusions','methods'];
   const click = el => el && el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   const btns = () => [...document.querySelectorAll('button')];
   const out = { width: innerWidth, frames: 0, texts: 0, small: 0, overlap: 0, kinds: {}, worst: [], pageOverflowPx: 0 };
