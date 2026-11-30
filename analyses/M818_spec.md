@@ -1,0 +1,33 @@
+# M818 spec: Conclusions statement wording pass (roadmap F17; items filed by the M811 Director review)
+
+Rev 1. Committed BEFORE the page is changed. Author: main session (Sonnet). Wording and evidence-tier labels only: no payload value, estimator or figure changes. Director wording review required (a Director ruling on every tier change). No article use.
+
+## 0. Verified state (read from `xtrail_summary.jsx`, Conclusions tab, M817 build)
+- 22 statements ("What the evidence supports") link to 26 register items (the register is closed by default; `EVIDENCE_STATUS`: measured, derived, modelled, validated, scenario, hypothesis, limited, notEstablished). The M811 Director review filed these items:
+  1. Engine runtime (`GeneralConclusion` and register item "Engine (generator) rotating time and its distance-normalized rate", both status derived): the text says engine runtime "is associated with demand-related buffering behaviour rather than road speed (descriptive)"; the register item restates it ("described as associated with demand rather than road speed (descriptive)") but no statistic in either entry tests an association with demand or with road speed; the figure shown is a rate (RPM-supported on-time per 10,000 km).
+  2. "Total energy cycled through the cells is large relative to net discharge, and its numerical uncertainty is small and skewed upward" (derived): no register item quantifies "large relative to net discharge"; the payload figure that exists is the ratio of gross throughput to GROSS discharge (`M294.grossOverDischarge`, already printed on the Summary lead), not to net discharge.
+  3. Tier mismatches between a statement and its register item: (a) the warm-pack statement ("Between drives, a warm pack keeps part of its temperature excess above ambient across short gaps ... in-sample R2 is negative ... no cooling time constant is claimed") is labelled measured while its register item "Pack warm-up is fast relative to inter-drive cooling (descriptive; soak fit unvalidated)" is modelled; (b) the restart statement is derived while both of its register items ("Each engine restart is buffered by a brief, bounded battery impulse", "The generator steps between discrete load points, not a continuous ramp") are measured, although the events are detected by rules from logged channels and generator output is not logged.
+- Register items now labelled measured (8): the two above, "Lowest sustained-highway battery-work intensity", "Highway SoC band is higher", "Operating band narrows at the highest speeds", "Pack thermal soft ceiling under sustained highway load", "Short-trip engine warm-up failure is common, not universal", "The speed ceiling is not shown to be electrically imposed". The repository's language rules say generator and traction quantities are estimated, reconstructed or model-derived, never measured; logged-channel statistics (SoC, pack temperature, speed as the logger reports them) are "logged", and the legend defines the labels.
+
+## 1. Proposed changes (the Director gives the final wording and tiers)
+W1 Engine runtime: remove the unsupported association. Statement: "Engine rotating time is reported per distance: {supportedOnPer10kKm} h of RPM-supported engine-on time per 10,000 km (logged; duration-scaled and imputed figures are shown in the register). The manufacturer states a generator-only role; no association of runtime with demand or road speed is tested here." (numbers bound; status derived). Register item text changed to the same content; its title unchanged (the M811 evidence link keys on it).
+W2 Gross throughput: "Gross throughput (charge plus discharge) is {M294.grossOverDischarge} times gross discharge; its numerical uncertainty is small and skewed upward." (bound; status derived); "net discharge" is dropped.
+W3 Warm-pack statement label: measured -> modelled (matches its register item and its own text, which cites a negative in-sample R2 of a first-order fit), or derived if the Director prefers; the statement text is unchanged.
+W4 Restart items: register items 1 and 2 of 3(b): measured -> derived (events detected by rules from logged pack power and rpm; generator output is not logged); the restart statement stays derived. Titles unchanged.
+W5 The other six "measured" register items are reviewed one by one by the Director (each a statistic of a logged channel: SoC band, pack temperature ceiling, speed ceiling, warm-up failure rate, battery-work intensity): keep "measured" with the legend wording that says "recorded by the logger", or relabel; the Director gives a ruling per item. No wording of those items changes unless the ruling says so.
+
+## 2. Rules (frozen before the page is changed)
+- Only the entries named above change; every other statement and register entry is byte-identical (the structure test pins the statement and register source; the pins are re-pinned deliberately and each pin diff is checked to contain only the named lines).
+- Wording ladder: no "typical", no "measured" for generator, traction or model-derived quantities, no battery-life wording; numbers bound to `S.*` keys only; old wording recorded in `language_gate.py` (rule `M818-conclusions-wording`).
+- The M811 evidence links keep working (every `items` title must still exist; titles are unchanged).
+- Gates: semantic gate, language gate, jsdom, release check, `test_conclusions_structure_view.js` (re-pinned), `test_m811_evidence_links_view.js` (re-pinned; the Conclusions masked pin changes by the named wording only), a REQUIRED semantic check for W1 and W2 numbers, a view test for the changed statements and labels. Dashboard change rule applies. `drive_master.csv` MD5 checked before and after.
+
+## 3. Out of scope
+New analyses (a statistic testing runtime against demand or speed would be a new analysis), the six unreviewed register items' text beyond the Director's ruling, the synthesis statement of regime persistence (M813), the spread and resistance statements (dynamic titles, F18), the Ukrainian companion.
+
+## 4. Questions for the Director
+1. W1: is dropping the association claim right, or does an existing payload block (for example engine-on share by speed band) already support a bounded statement that should be cited instead?
+2. W2: is the gross-to-gross-discharge ratio the right bound figure, and is "small and skewed upward" fully supported by the right-skewed-uncertainty item?
+3. W3: modelled or derived for the warm-pack statement?
+4. W4 and W5: should the logged-channel statistics keep "measured" (legend: recorded by the logger) or become "derived"/"logged"? A ruling per item, and whether the legend line needs a change.
+5. Any other statement in the 22 whose label or wording the Director wants changed in this pass.
