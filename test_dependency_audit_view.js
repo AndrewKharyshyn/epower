@@ -13,8 +13,8 @@ const btns=()=>[...d.querySelectorAll('button')];
   await sleep(900);
   ok('payload: 13 claims, coverage closed, every declared class equals the computed class',B.claims.length===13&&!B.coverage.ledgerChecksWithoutClaim.length&&!B.coverage.scanHitsWithoutClaim.length&&!B.coverage.controlClaimsWithoutHit.length&&B.claims.every(c=>c.id==='E6'||c.declaredClass===c.computedClass));
   ok('payload: classes (E1 coding, E2 shared, E3 circular, E4/E5/E6 model adequacy: E6 since M565 R2b, its pre-registered shared_raw_input stays recorded as not met)',['coding_check_only','shared_raw_input','circular','model_adequacy','model_adequacy','model_adequacy'].every((k,i)=>B.claims.find(c=>c.id==='E'+(i+1)).computedClass===k));
-  const tab=btns().find(b=>b.textContent.trim().toLowerCase()==='distribution');
-  ok('Distribution tab button',!!tab);if(tab){click(tab);await sleep(500);}
+  const tab=btns().find(b=>b.textContent.trim().toLowerCase()==='methods');
+  ok('Methods tab button',!!tab);if(tab){click(tab);await sleep(500);}
   const note=d.querySelector('[data-depend-note]');
   ok('panel rendered',!!note);
   if(note){
