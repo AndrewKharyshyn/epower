@@ -13,7 +13,7 @@ Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.htm
 | 5 | M808 (done; no guide) | Wave D | Temperature (includes the heat-soak fit-quality disclosure decision, item F1) | same |
 | 6 | M809 (done) | Wave D | Battery health (keeps "not established" visible; no degradation or life wording) | same |
 | 7 | M810 (done) | Wave D | Data & methods: new tab "methods" (restores the glossary button hidden since M805), Sessions and eight validity / cell-channel sections moved there, sessions filter; Records rename dropped and filed as F16 | same |
-| 8 | M811 (in review) | Wave D closeout | Per-statement evidence links (17 of 22 statements, 21 links, label "evidence"), final navigation and digit-masked text guard, FullHD and laptop screenshots | same |
+| 8 | M811 (done) | Wave D closeout | Per-statement evidence links (17 of 22 statements, 21 links, label "evidence"), final navigation and digit-masked text guard, FullHD and laptop screenshots | same |
 
 ## 2. Follow-ups, each scheduled
 | Id | Item | Origin | Scheduled as | Needs |
