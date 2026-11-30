@@ -21,7 +21,7 @@ const cnt={}; A.ambientTable.rows.forEach(r=>{cnt[r.d]=(cnt[r.d]||0)+1;});
 (async()=>{
   await sleep(1000);
   let host=null;
-  for(const nm of ['overview','charts','fuel','distribution','highway vs city','thermal','records','health','conclusions']){ const b=[...d.querySelectorAll('button')].find(x=>x.textContent.trim().toLowerCase()===nm); if(!b) continue; click(b); await sleep(300); host=d.querySelector('[data-drive-calendar]'); if(host) break; }
+  for(const nm of ['overview','charts','fuel','distribution','highway vs city','thermal','records','health','conclusions','methods']){ const b=[...d.querySelectorAll('button')].find(x=>x.textContent.trim().toLowerCase()===nm); if(!b) continue; click(b); await sleep(300); host=d.querySelector('[data-drive-calendar]'); if(host) break; }
   ok('calendar present',!!host); if(!host){process.exit(1);}
   const cells=[...host.querySelectorAll('[data-cal-day]')]; const days=Object.keys(cnt);
   ok('one square per calendar day from first to last logged day (>= '+days.length+' logged days)',cells.length>=days.length);

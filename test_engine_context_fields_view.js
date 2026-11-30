@@ -12,8 +12,8 @@ const btns=()=>[...d.querySelectorAll('button')];
 (async()=>{
   await sleep(900);
   ok('payload: strata, params, known answer residual 0',!!B&&Object.keys(B.strata).length>=2&&B.knownAnswer.residualSeconds===0&&B.params.rpm_on===400);
-  const tab=btns().find(b=>b.textContent.trim().toLowerCase()==='distribution');
-  ok('Distribution tab button',!!tab);if(tab){click(tab);await sleep(500);}
+  const tab=btns().find(b=>b.textContent.trim().toLowerCase()==='methods');
+  ok('Methods tab button',!!tab);if(tab){click(tab);await sleep(500);}
   const note=d.querySelector('[data-ecf-note]');
   ok('panel rendered',!!note);
   if(note){

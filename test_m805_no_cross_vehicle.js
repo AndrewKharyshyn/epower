@@ -14,7 +14,7 @@ const mk = url => new JSDOM(HTML, { url, runScripts: 'dangerously', pretendToBeV
   const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
   const nav = d.querySelector('nav.xt-nav');
   const btns = [...nav.querySelectorAll('button')].map(b => b.textContent.trim());
-  t('nine tabs in the navigation', btns.length === 9);
+  t('ten tabs plus the glossary button in the navigation', btns.length === 11);
   t('no nav button or label says Cross-vehicle', !/cross-vehicle/i.test(nav.textContent));
   t('no nav group is empty', [...nav.querySelectorAll('.xt-nav-group')].every(g => g.querySelectorAll('button').length > 0));
   t('an old #cross-vehicle hash falls back to Overview', /overview/i.test((nav.querySelector('[aria-current="page"]') || {}).textContent || ''));

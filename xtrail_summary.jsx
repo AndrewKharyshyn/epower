@@ -13448,7 +13448,7 @@ function CompareControls({sel,onToggle}){
 
 export default function App() {
   const tabSlug = t => t.replace(/\s+/g, "-");
-  const [tab, setTab] = useState(() => { try { const h = (window.location.hash || "").replace(/^#/, ""); const hit = ["overview","charts","fuel","distribution","highway vs city","thermal","records","health","conclusions"].find(t => tabSlug(t) === h); return hit || "overview"; } catch (e) { return "overview"; } });
+  const [tab, setTab] = useState(() => { try { const h = (window.location.hash || "").replace(/^#/, ""); const hit = ["overview","charts","fuel","distribution","highway vs city","thermal","records","health","conclusions","methods"].find(t => tabSlug(t) === h); return hit || "overview"; } catch (e) { return "overview"; } });
   // M774: the current tab is addressable (#thermal, #highway-vs-city, ...); failures (sandboxed or about:blank pages) are ignored.
   React.useEffect(() => { try { const h = "#" + tabSlug(tab); if (window.location.hash !== h) window.history.replaceState(null, "", h); } catch (e) {} }, [tab]);
   const [cohort, setCohort] = useState("all");
@@ -13461,8 +13461,9 @@ export default function App() {
     const next={...prev,[k]:!prev[k]}; if(!full(next)) next.all=false; return next;
   });
   const [showGlossary, setShowGlossary] = useState(false);
+  const [sessionsFilter, setSessionsFilter] = useState("");   // M810: plain substring filter over the rendered per-day rows (date, note, type)
   const [sessionsExpanded, setSessionsExpanded] = useState(false);
-  const tabs = ["overview","charts","fuel","distribution","highway vs city","thermal","records","health","conclusions"];
+  const tabs = ["overview","charts","fuel","distribution","highway vs city","thermal","records","health","conclusions","methods"];
   const typeColor = t => t==="city"?"#3b82f6":t==="highway"?"#f97316":"#eab308";
   // M31: shared lookup so narrative prose cites the same computed SoC-band
   // figures as the Comparison tab instead of separately hand-typed numbers
@@ -13517,7 +13518,7 @@ export default function App() {
 
       {/* M774: the nine tabs are grouped under five destinations (M805 removed Cross-vehicle; a group with no tab is not drawn) (labels are not buttons; tab keys, order and button text are unchanged). */}
       <nav className="xt-nav" aria-label="Dashboard sections">
-        {[["Summary",["overview","conclusions"]],["Battery & driving",["charts","distribution","highway vs city","records"]],["Fuel",["fuel"]],["Temperature",["thermal"]],["Battery health",["health"]]].filter(([g,ts])=>ts.length>0).map(([g,ts])=>(
+        {[["Summary",["overview","conclusions"]],["Battery & driving",["charts","distribution","highway vs city","records"]],["Fuel",["fuel"]],["Temperature",["thermal"]],["Battery health",["health"]],["Data & methods",["methods"]]].filter(([g,ts])=>ts.length>0).map(([g,ts])=>(
           <div key={g} className="xt-nav-group" role="group" aria-label={g}>
             <div className="xt-nav-label">{g}</div>
             <div className="xt-nav-btns">
@@ -13562,98 +13563,6 @@ export default function App() {
         </Section>
         <CloudMonthlyCoverageView/>
         <BetweenDriveLoggingView/>
-        <Section title="Sessions (grouped by phase)">
-          {S.ambientTable&&S.ambientTable.rows&&<DriveCalendar dates={S.ambientTable.rows.map(r=>r.d)}/>}
-          {xbRated() && <div data-exposure-ledger-tag="true" style={{fontSize:10,color:"#1e3a8a",background:"#eff6ff",border:"1px solid #bfdbfe",borderRadius:6,padding:"5px 8px",marginBottom:8}}>{xbLab("ledger")}.</div>}
-          <div style={{fontSize:10,color:"#64748b",marginBottom:8}}>The timeline groups {S.totalDrives} drives, logged on {S.loggedDates} dates, into {S.sessionGroups.length} phases. The phase list shows changes in routes, weather and logging. Bar length shows distance; colour shows the dominant drive type.</div>
-          {/* M78 (2026-07-30): the partial-timeline warning is now conditional.
-              Phase groups reconcile all logged drives, so the unconditional warning
-              rendered a self-contradiction ("194 of 194 ... not yet grouped").
-              The guard is retained but fires only when coverage is genuinely
-              incomplete, so it re-appears automatically if future drives are
-              ingested before being grouped. */}
-          {(()=>{ const gd=S.sessionGroups.reduce((a,g)=>a+g.drives,0);
-                  const gk=S.sessionGroups.reduce((a,g)=>a+g.km,0);
-                  return gd < S.totalDrives; })() && (
-          <div style={{fontSize:9,color:"#b45309",marginBottom:8}}>⚠ The phase groups are written by hand and cover only part of the record: {S.sessionGroups.reduce((a,g)=>a+g.drives,0)} of {S.totalDrives} drives / {S.sessionGroups.reduce((a,g)=>a+g.km,0).toFixed(0)} of {S.totalKm.toFixed(0)} km, ending {S.sessionGroups[S.sessionGroups.length-1].name}. Later drives are in the full dataset and the detailed session list, but not yet in a phase.</div>
-          )}
-          {S.sessionGroups.map(g=>{
-            const kmScale = Math.max(1100, ...S.sessionGroups.map(x=>x.km));   // M502 (audit DB-07): a group above 1100 km no longer overflows its track
-            const pct = Math.max(g.km/kmScale*100, 1);
-            const shortBar = pct < 18;
-            return (
-              <div key={g.name} style={{marginBottom:9}}>
-                <div style={{display:"flex",gap:8,alignItems:"center",marginBottom:2}}>
-                  <span style={{width:74,fontSize:10,color:typeColor(g.type),flexShrink:0,fontWeight:700}}>{g.name}</span>
-                  <div style={{flex:1,background:"#f8fafc",borderRadius:3,height:18,position:"relative"}}>
-                    <div style={{width:`${pct}%`,height:"100%",background:typeColor(g.type)+"99",borderRadius:3}}/>
-                    <span style={{
-                      position:"absolute", top:0, left: shortBar ? `${pct+1}%` : "5px",
-                      fontSize:9, color: shortBar ? "#94a3b8" : "#fff",
-                      lineHeight:"18px", whiteSpace:"nowrap"
-                    }}>{g.km.toFixed(0)}km · {g.drives} drives</span>
-                  </div>
-                </div>
-                <div style={{fontSize:9,color:"#64748b",paddingLeft:82}}><strong style={{color:"#64748b"}}>{g.phase}.</strong> {g.note}</div>
-              </div>
-            );
-          })}
-          <button onClick={()=>setSessionsExpanded(v=>!v)} style={{
-            marginTop:6,padding:"4px 10px",borderRadius:5,border:"1px solid #e2e8f0",fontSize:10,
-            background:"#ffffff",color:"#1e293b",cursor:"pointer"
-          }}>{sessionsExpanded?"▲ Hide per-day detail":`▼ Show all ${S.sessions.length} individual sessions`}</button>
-          {/* M62 (2026-07-28): standing reconciliation of these hand-typed
-              ledger rows against drive_master.csv. This table previously summed
-              to 186 drives against a 194-drive master -- an entire day (Jul 15)
-              had no row, Jul 14 described 4 of its 9 drives, and two rows had
-              count-only drift. Rather than fix six numbers that would drift
-              again, the check now runs every build and states its own result. */}
-          {S.sessionLedgerAudit && (()=>{
-            const L=S.sessionLedgerAudit, se=L.sessions||{}, sg=L.sessionGroups||{};
-            const clean=(se.driveShortfall===0)&&(sg.driveShortfall===0)&&
-                        !se.nMismatched&&!sg.nMismatched;
-            return (
-              <div style={{marginTop:8,fontSize:9,lineHeight:1.6,
-                color:clean?"#166534":"#b45309",
-                background:clean?"#f0fdf4":"#fffbeb",
-                border:`1px solid ${clean?"#bbf7d0":"#fde68a"}`,
-                borderRadius:6,padding:"6px 8px"}}>
-                <strong>Check against the drive table:</strong>{" "}
-                {clean
-                  ? <>the session list ({se.cfgDrives} drives, {se.cfgKm} km) and the phase groups ({sg.cfgDrives} drives, {sg.cfgKm} km) both match
-                      the {L.masterDrives}-drive / {L.masterKm} km drive table: 0 mismatched rows, 0 drives missing.</>
-                  : <>sessions {se.cfgDrives} drives vs master {L.masterDrives} (shortfall {se.driveShortfall});
-                      {" "}{se.nMismatched} mismatched row(s), groups {sg.nMismatched}.</>}
-                {(se.nUnresolvedNames>0) && <> {se.nUnresolvedNames} row(s) use non-date names
-                  ({(se.unresolvedNames||[]).join(", ")}) and are reported rather than auto-corrected.</>}
-              </div>
-            );
-          })()}
-          {sessionsExpanded && (
-            <div style={{marginTop:8,borderTop:"1px solid #e2e8f0",paddingTop:8}}>
-              {S.sessions.map(s=>{
-                const pct = Math.max(s.km/Math.max(...S.sessions.map(x=>x.km))*100, 0.5);
-                const shortBar = pct < 15;
-                return (
-                  <div key={s.name} style={{marginBottom:7}}>
-                    <div style={{display:"flex",gap:8,alignItems:"center",marginBottom:2}}>
-                      <span style={{width:62,fontSize:10,color:typeColor(s.type),flexShrink:0,fontWeight:700}}>{s.name}</span>
-                      <div style={{flex:1,background:"#f8fafc",borderRadius:3,height:16,position:"relative"}}>
-                        <div style={{width:`${pct}%`,height:"100%",background:typeColor(s.type)+"99",borderRadius:3}}/>
-                        <span style={{
-                          position:"absolute", top:0, left: shortBar ? `${pct+1}%` : "4px",
-                          fontSize:9, color: shortBar ? "#94a3b8" : "#fff",
-                          lineHeight:"16px", whiteSpace:"nowrap"
-                        }}>{s.km.toFixed(1)}km · {s.drives}drv</span>
-                      </div>
-                    </div>
-                    <div style={{fontSize:9,color:"#64748b",paddingLeft:70}}>{s.note}</div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </Section>
         <Section seasonAware title="Battery Operating Map">
           {/* M51 (2026-07-22): S.socBands is now the PIPELINE array, not the
               frozen config one (config key renamed socBands_superseded).
@@ -13818,19 +13727,11 @@ export default function App() {
         <Section sid="operating-point-state-machine" seasonAware title="Engine Operating-Point State Machine" accent="#7c3aed"><EngineStateMachine/></Section>
         <Section sid="coolant-oil-warmup" seasonAware title="Coolant / Oil Warm-Up &amp; Thermal Lag" accent="#ea580c"><ThermalWarmupLag/><ThermalSupport part="lag"/><TimeToThresholdPanel/></Section>
         <Section sid="start-timing" seasonAware title="Battery, engine and boost timing around engine start" accent="#7c3aed"><HandoffSequence/></Section>
-        <Section sid="cell-spread-transient" seasonAware title="Cell-Spread Transient / Relaxation (exploratory)" accent="#2563eb"><CellSpreadRelaxation/></Section>
         <Section sid="vgt-air-path" seasonAware title="VGT-A Tracking &amp; Air-Path Map (subset)" accent="#0891b2"><VgtAirPath/></Section>
         <Section sid="high-soc-regen" seasonAware title="High-SoC Regen Reduction (thin)" accent="#16a34a"><HighSocRegen/></Section>
         <Section sid="energy-shifting" seasonAware title="Energy-Shifting Behaviour (exploratory)" accent="#7c3aed"><EnergyShifting/></Section>
         <Section sid="barometric" title="Barometric / Air-Density Compensation (exploratory)" accent="#2563eb"><BaroCompensation/></Section>
         <Section sid="aux-climate-load" title="HV Aux/Climate Load vs Ambient (exploratory)" accent="#ea580c"><AuxLoadAmbient/></Section>
-        <Section sid="cell-channel-snapshots" title="Selected cell-channel snapshots (case study; asynchronously polled channels, not a simultaneous complete-pack array)" accent="#b45309"><FullCellCaseStudy/></Section>
-        <CellObservabilityView/>
-        <CsrSensitivityView/>
-        <SignalValidityView/>
-        <ChannelDependencyView/>
-        <EngineContextFieldsView/>
-        <ColdNeutralContextLine/>
         <Section sid="mountain-road" title="Mountain-Road Pattern — Grade, Buffer State and Dissipation" accent="#7c3aed"><MountainPattern/></Section>
         {S.gradeClassShares && <Section sid="grade-class-shares" title={S.gradeClassShares.title} accent="#7c3aed"><GradeClassShares/></Section>}
         <Section sid="engine-off-travel" seasonAware title="Engine-Off Travel — Distance Share &amp; Longest Engine-Off Run" accent="#059669"><EvTraction/></Section>
@@ -14552,6 +14453,113 @@ export default function App() {
       </>)}
 
       {/* ── RECORDS ── */}
+      {tab==="methods"&&(<>
+        <Section title="Sessions (grouped by phase)">
+          {S.ambientTable&&S.ambientTable.rows&&<DriveCalendar dates={S.ambientTable.rows.map(r=>r.d)}/>}
+          {xbRated() && <div data-exposure-ledger-tag="true" style={{fontSize:10,color:"#1e3a8a",background:"#eff6ff",border:"1px solid #bfdbfe",borderRadius:6,padding:"5px 8px",marginBottom:8}}>{xbLab("ledger")}.</div>}
+          <div style={{fontSize:10,color:"#64748b",marginBottom:8}}>The timeline groups {S.totalDrives} drives, logged on {S.loggedDates} dates, into {S.sessionGroups.length} phases. The phase list shows changes in routes, weather and logging. Bar length shows distance; colour shows the dominant drive type.</div>
+          {/* M78 (2026-07-30): the partial-timeline warning is now conditional.
+              Phase groups reconcile all logged drives, so the unconditional warning
+              rendered a self-contradiction ("194 of 194 ... not yet grouped").
+              The guard is retained but fires only when coverage is genuinely
+              incomplete, so it re-appears automatically if future drives are
+              ingested before being grouped. */}
+          {(()=>{ const gd=S.sessionGroups.reduce((a,g)=>a+g.drives,0);
+                  const gk=S.sessionGroups.reduce((a,g)=>a+g.km,0);
+                  return gd < S.totalDrives; })() && (
+          <div style={{fontSize:9,color:"#b45309",marginBottom:8}}>⚠ The phase groups are written by hand and cover only part of the record: {S.sessionGroups.reduce((a,g)=>a+g.drives,0)} of {S.totalDrives} drives / {S.sessionGroups.reduce((a,g)=>a+g.km,0).toFixed(0)} of {S.totalKm.toFixed(0)} km, ending {S.sessionGroups[S.sessionGroups.length-1].name}. Later drives are in the full dataset and the detailed session list, but not yet in a phase.</div>
+          )}
+          {S.sessionGroups.map(g=>{
+            const kmScale = Math.max(1100, ...S.sessionGroups.map(x=>x.km));   // M502 (audit DB-07): a group above 1100 km no longer overflows its track
+            const pct = Math.max(g.km/kmScale*100, 1);
+            const shortBar = pct < 18;
+            return (
+              <div key={g.name} style={{marginBottom:9}}>
+                <div style={{display:"flex",gap:8,alignItems:"center",marginBottom:2}}>
+                  <span style={{width:74,fontSize:10,color:typeColor(g.type),flexShrink:0,fontWeight:700}}>{g.name}</span>
+                  <div style={{flex:1,background:"#f8fafc",borderRadius:3,height:18,position:"relative"}}>
+                    <div style={{width:`${pct}%`,height:"100%",background:typeColor(g.type)+"99",borderRadius:3}}/>
+                    <span style={{
+                      position:"absolute", top:0, left: shortBar ? `${pct+1}%` : "5px",
+                      fontSize:9, color: shortBar ? "#94a3b8" : "#fff",
+                      lineHeight:"18px", whiteSpace:"nowrap"
+                    }}>{g.km.toFixed(0)}km · {g.drives} drives</span>
+                  </div>
+                </div>
+                <div style={{fontSize:9,color:"#64748b",paddingLeft:82}}><strong style={{color:"#64748b"}}>{g.phase}.</strong> {g.note}</div>
+              </div>
+            );
+          })}
+          <button onClick={()=>setSessionsExpanded(v=>!v)} style={{
+            marginTop:6,padding:"4px 10px",borderRadius:5,border:"1px solid #e2e8f0",fontSize:10,
+            background:"#ffffff",color:"#1e293b",cursor:"pointer"
+          }}>{sessionsExpanded?"▲ Hide per-day detail":`▼ Show all ${S.sessions.length} individual sessions`}</button>
+          {/* M62 (2026-07-28): standing reconciliation of these hand-typed
+              ledger rows against drive_master.csv. This table previously summed
+              to 186 drives against a 194-drive master -- an entire day (Jul 15)
+              had no row, Jul 14 described 4 of its 9 drives, and two rows had
+              count-only drift. Rather than fix six numbers that would drift
+              again, the check now runs every build and states its own result. */}
+          {S.sessionLedgerAudit && (()=>{
+            const L=S.sessionLedgerAudit, se=L.sessions||{}, sg=L.sessionGroups||{};
+            const clean=(se.driveShortfall===0)&&(sg.driveShortfall===0)&&
+                        !se.nMismatched&&!sg.nMismatched;
+            return (
+              <div style={{marginTop:8,fontSize:9,lineHeight:1.6,
+                color:clean?"#166534":"#b45309",
+                background:clean?"#f0fdf4":"#fffbeb",
+                border:`1px solid ${clean?"#bbf7d0":"#fde68a"}`,
+                borderRadius:6,padding:"6px 8px"}}>
+                <strong>Check against the drive table:</strong>{" "}
+                {clean
+                  ? <>the session list ({se.cfgDrives} drives, {se.cfgKm} km) and the phase groups ({sg.cfgDrives} drives, {sg.cfgKm} km) both match
+                      the {L.masterDrives}-drive / {L.masterKm} km drive table: 0 mismatched rows, 0 drives missing.</>
+                  : <>sessions {se.cfgDrives} drives vs master {L.masterDrives} (shortfall {se.driveShortfall});
+                      {" "}{se.nMismatched} mismatched row(s), groups {sg.nMismatched}.</>}
+                {(se.nUnresolvedNames>0) && <> {se.nUnresolvedNames} row(s) use non-date names
+                  ({(se.unresolvedNames||[]).join(", ")}) and are reported rather than auto-corrected.</>}
+              </div>
+            );
+          })()}
+          {sessionsExpanded && (
+            <div style={{marginTop:8,borderTop:"1px solid #e2e8f0",paddingTop:8}}>
+              <label data-sessions-filter="1" style={{display:"block",fontSize:10,color:"#64748b",marginBottom:8}}>
+                <input type="search" value={sessionsFilter} onChange={e=>setSessionsFilter(e.target.value)} aria-label="Filter the per-day sessions by date, note or type" placeholder="Filter by date, note or type"
+                  style={{fontSize:11,padding:"3px 7px",border:"1px solid #cbd5e1",borderRadius:5,width:260,maxWidth:"100%"}}/>
+                {sessionsFilter.trim()!=="" && <span data-sessions-filter-count="1" style={{marginLeft:8}}>{S.sessions.filter(s=>[s.name,s.note,s.type].some(v=>String(v==null?"":v).toLowerCase().includes(sessionsFilter.trim().toLowerCase()))).length} of {S.sessions.length} sessions shown</span>}
+              </label>
+              {S.sessions.filter(s=>sessionsFilter.trim()===""||[s.name,s.note,s.type].some(v=>String(v==null?"":v).toLowerCase().includes(sessionsFilter.trim().toLowerCase()))).map(s=>{
+                const pct = Math.max(s.km/Math.max(...S.sessions.map(x=>x.km))*100, 0.5);
+                const shortBar = pct < 15;
+                return (
+                  <div key={s.name} style={{marginBottom:7}}>
+                    <div style={{display:"flex",gap:8,alignItems:"center",marginBottom:2}}>
+                      <span style={{width:62,fontSize:10,color:typeColor(s.type),flexShrink:0,fontWeight:700}}>{s.name}</span>
+                      <div style={{flex:1,background:"#f8fafc",borderRadius:3,height:16,position:"relative"}}>
+                        <div style={{width:`${pct}%`,height:"100%",background:typeColor(s.type)+"99",borderRadius:3}}/>
+                        <span style={{
+                          position:"absolute", top:0, left: shortBar ? `${pct+1}%` : "4px",
+                          fontSize:9, color: shortBar ? "#94a3b8" : "#fff",
+                          lineHeight:"16px", whiteSpace:"nowrap"
+                        }}>{s.km.toFixed(1)}km · {s.drives}drv</span>
+                      </div>
+                    </div>
+                    <div style={{fontSize:9,color:"#64748b",paddingLeft:70}}>{s.note}</div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </Section>
+        <CellObservabilityView/>
+        <CsrSensitivityView/>
+        <SignalValidityView/>
+        <ChannelDependencyView/>
+        <EngineContextFieldsView/>
+        <ColdNeutralContextLine/>
+        <Section sid="cell-spread-transient" seasonAware title="Cell-Spread Transient / Relaxation (exploratory)" accent="#2563eb"><CellSpreadRelaxation/></Section>
+        <Section sid="cell-channel-snapshots" title="Selected cell-channel snapshots (case study; asynchronously polled channels, not a simultaneous complete-pack array)" accent="#b45309"><FullCellCaseStudy/></Section>
+      </>)}
       {tab==="records"&&(<>
         <Section title={`Dataset Extremes (${S.records.filter(r=>!r.auditOnly).length} metrics)`}>
           {/* M37 (2026-07-15): each row now carries r.note -- the mechanistic

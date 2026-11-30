@@ -13,8 +13,8 @@ const btns=()=>[...d.querySelectorAll('button')];
   await sleep(900);
   const bms=B.entries.find(e=>e.id==='bms_12v_supply');
   ok('payload: partition identity, no non-zero BMS 12 V value, no unexplained raw file, master intake inside the bound',bms.filesRuleHolds+bms.filesRuleNotHolding===bms.filesWithSamples&&bms.nonZeroValuesInDeclaredChannel===0&&B.reconciliation.rawNotInMasterByRole.unexplained===0&&B.masterIntakeCheck.rowsOutsideBound===0);
-  const tab=btns().find(b=>b.textContent.trim().toLowerCase()==='distribution');
-  ok('Distribution tab button',!!tab);if(tab){click(tab);await sleep(500);}
+  const tab=btns().find(b=>b.textContent.trim().toLowerCase()==='methods');
+  ok('Methods tab button',!!tab);if(tab){click(tab);await sleep(500);}
   const note=d.querySelector('[data-validity-note]');
   ok('panel rendered',!!note);
   if(note){

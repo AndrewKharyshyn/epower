@@ -31,7 +31,7 @@ async function load(hp){
   const d=dom.window.document, click=el=>el.dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
   return {d,click,errors,win:dom.window};
 }
-const TABS=['overview','charts','fuel','distribution','highway vs city','thermal','records','health','conclusions'];
+const TABS=['overview','charts','fuel','distribution','highway vs city','thermal','records','health','conclusions','methods'];
 const fails=[];const ok=(c,m)=>{if(!c)fails.push(m);else console.log('  ok:',m);};
 const tabTo=async(P,t)=>{P.click([...P.d.querySelectorAll('button')].find(b=>b.textContent.trim().toLowerCase()===t));await sleep(220);};
 const openAll=async(P)=>{for(const b of [...P.d.querySelectorAll('button')].filter(b=>!TABS.includes(b.textContent.trim().toLowerCase())&&!b.hasAttribute('data-cohort-btn')&&!b.hasAttribute('data-cmp-btn'))){try{P.click(b);}catch(e){} }await sleep(120);};
