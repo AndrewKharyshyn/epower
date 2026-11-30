@@ -1072,6 +1072,15 @@ if _er and _se and _bi and _sb and _cc:
     ok("A2 REQUIRED M818 Conclusions: the gross-to-gross-discharge ratio equals 1 plus the charge-to-discharge ratio (the near-definitional reason is stated)", all(_ratio_ok(t) for t in _cc.values()))
     ok("A2 REQUIRED M818 Conclusions: no Measured badge on the tab, the legend defines Derived and Modelled, and the engine-runtime entries do not claim a demand or speed association",
        all("Measured" not in t and "Derived: computed from logged channels by a stated rule or selection." in t and not re.search(r"associated with demand", t) and "dependence on demand or road speed is not tested here" in t.lower().replace("dependence", "dependence") for t in _cc.values()))
+# M819 (analyses/M819_spec.md Rev 2): the Thermal-tab Sensor-1 gap sentences are bound to eolBaselines.s1Delta and thermalHighwayBand and carry no typed range.
+_s1 = (A.get("eolBaselines") or {}).get("s1Delta"); _hb = A.get("thermalHighwayBand")
+if _s1 and _hb:
+    _g = lambda v: "%g" % v
+    _need19 = ("Over {:,} logged rows from %s files with all four probes present, Sensor 1 minus the four-probe mean of the same row has median %s \u00b0C, 90th percentile %s \u00b0C and maximum %s \u00b0C (pooled rows, not weighted by drive or day; no interval).".format(_s1["nSamples"]) % (_s1["nFiles"], _g(_s1["medianC"]), _g(_s1["p90C"]), _g(_s1["maxC"])),
+               "the median over drives of the per-drive maximum gap is about %s\u00b0C, up to about %s\u00b0C." % (_g(_hb["gapMedianC"]), _g(_hb["gapMaxC"])))
+    _th = {k: t for k, t in T.items() if k.startswith("thermal__") and not k.endswith("__compare")}
+    ok("A2 REQUIRED M819 Thermal: the Sensor-1 minus four-probe-mean statistics and the per-drive maximum gap equal the payload in every Thermal dump; the typed range and the co-timed wording are not rendered",
+       bool(_th) and all(all(x in t for x in _need19) and not re.search(r"cooler at equilibrium|co-timed hottest-probe|Measured at the same moment", t) for t in _th.values()), [x[:50] for x in _need19 if not all(x in t for t in _th.values())])
 ok("A2 REQUIRED M361 Overview data-health line from meta.intakeAir (counts equal the payload; no cause language)", any(_ia_line in t for k, t in T.items() if k.startswith("overview__")))
 ok("A2 REQUIRED M361 Battery Thermal Pattern: availability sentence, per-class counts, pre-outage gap, pack probes use all drives", any(all(x in t for x in (_ia_line, "Drives with a value by thermal class: Warm %d of %d" % (_ia["byCohort"]["warm"]["nDrivesValid"], _ia["byCohort"]["warm"]["nDrives"]), "pre-outage figure", "the four pack probes use all drives")) for k, t in T.items() if k.startswith("thermal__") or k.startswith("charts__") or k.startswith("health__") or k.startswith("records__")))
 ok("A2 REQUIRED M361 Records intake rows: pre-outage scope and no routing wording", any("Pre-outage scope: drives up to %s" % _ia["lastValidDate"] in t and "among drives that carry a value" in t for k, t in T.items() if k.startswith("records__")))

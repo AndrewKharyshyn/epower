@@ -87,6 +87,8 @@ assert "M817-battery-ambient-wording" in lg.scan_text("Pack-mean (4-sensor) batt
 assert "M817-battery-ambient-wording" not in lg.scan_text("Mean of the pack temperature sensors logged in each second (up to four; seconds with fewer than four sensors are included).")
 assert "M818-conclusions-wording" in lg.scan_text("Engine runtime is associated with demand-related buffering behaviour rather than road speed. Total energy cycled through the cells is large relative to net discharge. Each engine restart is buffered.")
 assert "M818-conclusions-wording" not in lg.scan_text("Dependence on demand or road speed is not tested here. Gross throughput is 2.067 times gross discharge.")
+assert "M819-sensor1-gap-wording" in lg.scan_text("See the 4-sensor chart above for the pack mean, which runs ~4-6 C cooler at equilibrium. Sensor 1 is always the hottest.")
+assert "M819-sensor1-gap-wording" not in lg.scan_text("Sensor 1 minus the four-probe mean of the same row has median 2.5 C (pooled rows, no interval).")
 for ok_text in ["f_gen is a model-derived sensitivity index, not a metered split", "net traction/fuel index (model-derived)", "not a measured round-trip inefficiency",
                 "Fuel is logged volume x assumed E10 LHV (the logged fuel rate is app-calculated)", "Net pack energy recovers half the debt", "assumed high-load (boost proxy)",
                 "Path A and Path B share priors, so this is a consistency check on M265, not an independent corroboration"]:
