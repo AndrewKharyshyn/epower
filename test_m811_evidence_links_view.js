@@ -5,13 +5,14 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
+// M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
-  "all": "adc5c736847460241236a616cbdfe50093b651c871529828a4d8563c89edfe70",
-  "warm": "bdd1e38804073304d63bd89e3d2c6f9c523276445205846f7b0c3e54c977a62c",
-  "shoulder": "825b161fd53f8e88d607c999c3bb7e3b024d6022a9ad7e67a4fad1cb3e371c9b",
-  "cold": "ac677b3f86dee2bb65ac546f35bb128b64979c3ea8a1a059ea423a80ee7c4006",
-  "compare": "a49e424d8944d5e52777b6f7d766a798e8b316e3d2ff2f4b832b360545451d42"
+  "all": "118b5225e3047b8694fb5b781b4801c5ac3ccbc30fc13820d1bec080e1a81f16",
+  "warm": "b377bafbbc6259bb564efba6d4a4107b67c9a221541504eff1a3f2ff78b801cc",
+  "shoulder": "43a16afe3f24a3e777624c2dd02b7916a7a8bada6127eb1f3881768bc9668d3c",
+  "cold": "0e08037f7d21b94efa32185c1343190ced9af6288cd10a0e69ddf8b838544eba",
+  "compare": "7c092bd36f66d5c08987081e031516e97a9bb95291f9d675c4fc11922aa54bbe"
  },
  "charts": {
   "all": "1374f7c8f10254c9052191f7f4adc091103d973b0c412ff8c2e203e46b77b8e2",

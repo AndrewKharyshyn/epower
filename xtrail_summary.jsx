@@ -12159,6 +12159,19 @@ function summaryLeadModel(I){
     heading:"The traction battery behaves as a power buffer, not an energy reservoir.",
     figure:`Gross throughput (charge plus discharge) is ${I.grossOverDischarge} times gross discharge, because charge and discharge are nearly equal, while the per-drive change in state of charge is small by comparison.`,
     caveat:`One vehicle, ${I.dateRange}; this interprets a usage pattern and was not tested against an alternative such as a controller SoC policy; not a measured capacity.`});
+  // M812 (analyses/M812_spec.md Rev 2, section 9; Director decision): pooled fuel of logged trips of about 2 km or more, read from fuelAnalytics.headline2km and the FUEL-11 quartiles. display "range" (a pre-registered stop rule fired) shows the range of point estimates, never one figure; display "single" shows the pooled figure with its interval.
+  if(I.fuel&&fin(I.fuel.nTrips)&&fin(I.fuel.nDays)&&fin(I.fuel.q25)&&fin(I.fuel.q75)&&I.fuel.firstDay&&I.fuel.lastDay){
+    const F=I.fuel, d1=v=>Number(v).toFixed(1), basis=`${fmt(F.nTrips)} trips on ${fmt(F.nDays)} days at 2 km, ${F.firstDay} to ${F.lastDay}`;
+    const mid=`The middle half of trips used ${d1(F.q25)} to ${d1(F.q75)} L/100 km.`;
+    if(F.display==="range"&&F.range&&fin(F.range[0])&&fin(F.range[1])) out.findings.push({key:"fuel",badges:["derived","limited"],tab:"fuel",
+      heading:"Fuel use on trips of about 2 km or more depends on the distance threshold.",
+      figure:`Fuel-logged trips of about 2 km or more: pooled (distance-weighted) ${d1(F.range[0])} to ${d1(F.range[1])} L/100 km, logged / app-calculated, depending on the pre-registered distance threshold (1.5 to 2.5 km) and fuel quantity. This is a range of point estimates, not an interval (${basis}). ${mid}`,
+      caveat:`Fuel-logged trips only (${F.firstDay} to ${F.lastDay}); not SoC-corrected; not an annual or official figure.`});
+    else if(F.display==="single"&&fin(F.est)&&F.ci&&fin(F.ci[0])&&fin(F.ci[1])) out.findings.push({key:"fuel",badges:["derived","limited"],tab:"fuel",
+      heading:"Fuel use on trips of about 2 km or more.",
+      figure:`Fuel-logged trips of about 2 km or more: pooled (distance-weighted) ${d1(F.est)} L/100 km, 95% interval ${d1(F.ci[0])} to ${d1(F.ci[1])}, logged / app-calculated (${basis}). ${mid}`,
+      caveat:`Fuel-logged trips only (${F.firstDay} to ${F.lastDay}); not SoC-corrected; not an annual or official figure.`});
+  }
   if(I.cloud&&fin(I.cloud.outsideKm)&&fin(I.cloud.obdKm)) out.findings.push({key:"cloud",badges:["limited"],tab:null,
     heading:"The OBD logs do not cover all of the car's movement.",
     figure:`Under the counting rule below, MyNISSAN shows at least ${fmt(Math.round(I.cloud.outsideKm))} km of speed-supported movement outside the OBD logs, against ${fmt(Math.round(I.cloud.obdKm))} km logged in the same snapshot.`,
@@ -12173,7 +12186,8 @@ function summaryLeadModel(I){
 function SummaryLead({ go }){
   const dr=S.meta?.dateRange||S.dateRange, cm=S.cloudMonthlyCoverage, st=S.cellSpreadStep;
   const M=summaryLeadModel({nDrives:S.totalDrives,km:S.totalKm,dateRange:dr,grossOverDischarge:M294&&M294.grossOverDischarge,
-    cloud:cm&&cm.totals?{outsideKm:cm.totals.cloudOutsideKm,obdKm:cm.totals.obdKm,status:cm.status,rule:cm.ruleLabel}:null,stepStatement:st&&st.statement});
+    cloud:cm&&cm.totals?{outsideKm:cm.totals.cloudOutsideKm,obdKm:cm.totals.obdKm,status:cm.status,rule:cm.ruleLabel}:null,stepStatement:st&&st.statement,
+    fuel:(()=>{ const fa=S.fuelAnalytics, h=fa&&fa.headline2km, q=fa&&fa.fuel11&&fa.fuel11.distribution&&fa.fuel11.distribution.primary_km_ge_2, w=q&&q.est&&q.est.tripWeighted; return (h&&h.e1&&h.stopRule&&w)?{display:h.stopRule.display,range:h.stopRule.range,est:h.e1.est,ci:h.e1.ci95,nTrips:h.e1.nTrips,nDays:h.e1.nDays,firstDay:h.firstDay,lastDay:h.lastDay,q25:w.q25,q75:w.q75}:null; })()});
   if(!M) return null;
   const link=(label,tab)=>(<button type="button" data-summary-link={tab} onClick={()=>go(tab)} style={{fontSize:10.5,border:"none",background:"none",color:"#2563eb",cursor:"pointer",textDecoration:"underline",padding:0}}>{label}</button>);
   return (

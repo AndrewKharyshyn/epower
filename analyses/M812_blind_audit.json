@@ -1,0 +1,86 @@
+{
+ "milestone": "M812",
+ "claim": "pooled L/100 km, fuel-logged trips >= 2 km, reset==False, day-clustered bootstrap seed 42, 4000 draws",
+ "auditor": "analytical-auditor (Sonnet, blind: claim and raw paths only)",
+ "auditorFigures": {
+  "E1": [
+   5.7091,
+   [
+    5.5488,
+    5.935
+   ],
+   338,
+   85
+  ],
+  "S1": [
+   5.7134,
+   [
+    5.5525,
+    5.9391
+   ],
+   338,
+   85
+  ],
+  "S2": [
+   5.7635,
+   [
+    5.5975,
+    5.9965
+   ],
+   391,
+   85
+  ],
+  "S3": [
+   5.4875,
+   [
+    5.3268,
+    5.6495
+   ],
+   233,
+   82
+  ]
+ },
+ "builderFigures": {
+  "E1": [
+   5.70909,
+   [
+    5.54876,
+    5.93495
+   ],
+   338,
+   85
+  ],
+  "S1": [
+   5.71297,
+   [
+    5.55252,
+    5.93927
+   ],
+   338,
+   85
+  ],
+  "S2": [
+   5.76346,
+   [
+    5.59752,
+    5.99646
+   ],
+   391,
+   85
+  ],
+  "S3": [
+   5.48752,
+   [
+    5.32676,
+    5.6495
+   ],
+   233,
+   82
+  ]
+ },
+ "tripIdSetsIdentical": true,
+ "acceptance": "identical trip-id set, n trips, n days; estimate |diff| <= 0.01 L/100 km (spec Rev 2 R5)",
+ "auditorChoices": "master distance_km (0.1 km rounding; 11 trips within 1.95-2.05 km); left-Riemann rate integral (trapezoid differs <0.001); bootstrap rng.integers(0,nDays,(4000,nDays)) default_rng(42)",
+ "maxAbsEstimateDiff": 0.0004299999999997084,
+ "pass": true
+}

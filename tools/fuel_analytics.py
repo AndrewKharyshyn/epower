@@ -310,6 +310,7 @@ def main():
           "sensitivities": sens,
           "stopRule": {"checked": ["S1_rateIntegral", "S2_threshold1p5km", "S3_threshold2p5km"], "pointsOutsidePrimaryInterval": stop,
                        "display": "range" if stop else "single", "range": [round(min(_vals), 5), round(max(_vals), 5)] if stop else None},
+          "cutoffRounding": {"nTripsWithin1p95To2p05km": int(((ok.km >= 1.95) & (ok.km <= 2.05)).sum()), "note": "trip km comes from the master (0.1 km rounding), so the 2 km cutoff is sensitive to rounding for trips near it; S2 and S3 move the cutoff"},
           "scope": "fuel-logged trips only; logged/app-calculated counter, rates not SoC-corrected; fuel coverage starts in August; not an annual or official figure",
           "status": "derived, limited coverage; no subset contrast is drawn (S4 to S8 are descriptive)"}
     trips = [{"id": r.id, "day": r.day, "km": round(r.km, 3), "V_cnt": round(r.V_cnt, 4), "V_int": None if not np.isfinite(r.V_int) else round(r.V_int, 4),

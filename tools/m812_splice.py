@@ -28,9 +28,9 @@ def diff(x, y, p=""):
         return [d for k in set(x) | set(y) for d in diff(x.get(k), y.get(k), p + "/" + k)]
     return [] if x == y else [p]
 d = diff(A, B)
-if d != ["/fuelAnalytics/headline2km"]:
+if not d or any(not (x == "/fuelAnalytics/headline2km" or x.startswith("/fuelAnalytics/headline2km/")) for x in d):
     sys.exit("deep diff lies outside the new leaf: " + str(d[:5]))
-print("deep diff: only", d[0])
+print("deep diff: only inside /fuelAnalytics/headline2km (%d leaf paths)" % len(d))
 if not dry:
     with open(ARR, "w", encoding="utf-8", newline="\n") as f:
         json.dump(B, f, ensure_ascii=False, indent=1)

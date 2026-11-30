@@ -159476,6 +159476,10 @@
      5.76346
     ]
    },
+   "cutoffRounding": {
+    "nTripsWithin1p95To2p05km": 11,
+    "note": "trip km comes from the master (0.1 km rounding), so the 2 km cutoff is sensitive to rounding for trips near it; S2 and S3 move the cutoff"
+   },
    "scope": "fuel-logged trips only; logged/app-calculated counter, rates not SoC-corrected; fuel coverage starts in August; not an annual or official figure",
    "status": "derived, limited coverage; no subset contrast is drawn (S4 to S8 are descriptive)"
   }
