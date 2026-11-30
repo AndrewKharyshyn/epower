@@ -3,13 +3,13 @@
 const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
-// M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
+// M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
 const PIN_COMBINED = {
- "all": "ac4920f8637fd9b3f50477484a24ff1c48162fad1db86d0f5eaca8319378ee9c",
- "warm": "ea571a65109c512f8bb9aef78db4d9081710fb0809387931bc0506ee7c2ebe77",
- "shoulder": "2defb9b9f82005d7c5b18e1d6cf6a4d3d01af99bba38264f21965f3ef31de7c4",
- "cold": "a826b0a6d90593012743f12328a3145910a3c3fb133de1702e79109e4f2538e7",
- "compare": "57773b2004169db09e3711e09eeaa25ca1e7862404790fdd07f4f697cdb8fab2"
+ "all": "c1c530cb60d4ab0d514b496da62828142ad9fe8f75ff936fa78cbaa92f593b37",
+ "warm": "b0b57fe68387bacd45ccb3e43014c8f4975023af907b3c23c019cd5fe68b9cc4",
+ "shoulder": "233d2114d33a406d88c2ce89ae3c1f2773d4c362d6d57c44e5cae55449310650",
+ "cold": "99aa807d9f611c412b706136ad731002e70fddcf41708e68dde9adca33e6e16d",
+ "compare": "5b81189c1e4afc45f33eecb4226ba35ea0263b1faecc1778b8e35f1c46f3f9de"
 };
 const PIN_OTHER = {
  "charts": "daf5cd392598e7f90f584d97b6c67e57a691d1d5a1f48854bb782a46f40f352c",

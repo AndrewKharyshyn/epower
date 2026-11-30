@@ -5954,8 +5954,8 @@ function TraceStack({ id, title, data, panels, marks=[], span=null, ariaLabel })
   );
 }
 function ExampleTrace({ which }) {
-  const B=S.exampleTraces; if(!B||!B.traces||!B.traces[which]) return null;
-  const T=B.traces[which], sel=B.selection||{};
+  const B=S.exampleTraces, src=which==="T7buffer"?"T7":which; if(!B||!B.traces||!B.traces[src]) return null;
+  const T=B.traces[src], sel=B.selection||{};
   const f1=v=>Number(v).toFixed(1), f0=v=>Number(v).toFixed(0);
   const RPM={key:"rpm",name:"engine rpm",color:"#2563eb"}, SPD={key:"speed",name:"speed",color:"#0d9488"};
   if(which==="T8"){
@@ -5964,6 +5964,13 @@ function ExampleTrace({ which }) {
       <TraceStack id="T8" title="Longest engine-off run in the log (a record)" data={T} span={{a:R.startS,b:R.endS}} ariaLabel={`Speed and engine rpm around the longest engine-off run: ${R.km} km in ${R.durationS} s, ${T.month}`}
         panels={[{label:"Vehicle speed",unit:"km/h",lines:[SPD],floor:0},{label:"Engine rpm",unit:"rpm",lines:[RPM],refs:[{y:400,label:"400 rpm cutoff"}],floor:0}]}/>
       <div style={{fontSize:9,color:"#64748b"}} data-trace-caption="T8">{T.month}, {T.cadence}-polled drive. The shaded stretch is the longest engine-off run under the rule (rpm at or below the 400 rpm cutoff, debounced): {R.km} km of integrated distance (odometer-scaled) in {R.durationS} s; {R.debouncedEngineOnSeconds} debounced engine-on seconds inside it and {R.rawRpmAbove400Seconds} raw samples above the cutoff. The 30 s before and after are shown. Logged speed and engine rpm on a 1 s grid, relative seconds; this is the extreme run, not an example of the usual one.</div>
+    </div>);
+  }
+  if(which==="T7buffer"){
+    return (<div data-example-trace="T7-buffer" style={{margin:"8px 0"}}>
+      <TraceStack id="T7b" title="Engine rpm, logged pack power and target torque in one drive window" data={T} ariaLabel={`Engine rpm, logged pack power and target torque in one drive window, ${T.month}`}
+        panels={[{label:"Engine rpm",unit:"rpm",lines:[RPM],refs:[{y:400,label:"400 rpm cutoff"}],floor:0},{label:"Logged pack power (discharge positive)",unit:"kW",lines:[{key:"powerKw",name:"pack power",color:"#7c3aed"}],refs:[{y:0,label:"zero"}]},{label:"Target torque",unit:"N\u00B7m",lines:[{key:"torqueNm",name:"target torque",color:"#475569"}],refs:[{y:0,label:"zero"}]}]}/>
+      <div style={{fontSize:9,color:"#64748b"}} data-trace-caption="T7-buffer">One drive from {T.month}, chosen by a fixed rule that requires both signs at the first engine start ({sel.T7.eligible} of {sel.T7.candidates} windows qualify; {T.engineRotationSeconds} s of rotation, closest to the median). It is not an average or representative drive and not evidence of how often this occurs or of the energy balance. While rpm was above the 400 rpm cutoff, logged pack power was above +1 kW for {T.dischargeSeconds} s and below -1 kW with target torque at or above zero (not braking) for {T.chargeSeconds} s. Rotation is not combustion. Generator output is not logged, so reading this as the pack absorbing and supplying the engine-traction difference is an interpretation. Pack power = logged current x voltage.</div>
     </div>);
   }
   if(which==="T7"){
@@ -12205,6 +12212,10 @@ function SummaryLead({ go }){
             {f.tab&&<div>{link("Read the evidence",f.tab)}</div>}
           </div>))}
       </div>
+      {S.exampleTraces&&S.exampleTraces.traces&&S.exampleTraces.traces.T7&&(<div data-summary-example="1" style={{marginTop:12,padding:10,border:"1px solid #e2e8f0",borderRadius:8,background:"#f8fafc"}}>
+        <div style={{fontSize:13,fontWeight:700,color:"#0f172a",lineHeight:1.4,marginBottom:4}}>Illustration of the buffer finding: pack power changes sign while the engine rotates (one drive)</div>
+        <ExampleTrace which="T7buffer"/>
+      </div>)}
       <div data-summary-where="1" style={{fontSize:10.5,color:"#64748b",marginTop:8}}>Where to look: Summary, Battery &amp; driving, Fuel, Temperature, Battery health, and Data &amp; methods are the six groups of tabs in the navigation above; the evidence-status labels are explained on the {link("Conclusions tab","conclusions")}.</div>
     </Section>
   );

@@ -23,7 +23,7 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   for (const b of [...d.querySelectorAll('button')].filter(b => b.parentElement && b.parentElement.tagName !== 'DETAILS')) {
     const label = b.textContent.trim(); if (!/^[a-z][a-z &]+$/.test(label) || label.length > 40) continue;   // tab buttons only (cohort buttons start with a capital)
     click(b); await sleep(300);
-    d.querySelectorAll('[data-example-trace]').forEach(e => { const k = e.getAttribute('data-example-trace'); if (!seen[k]) seen[k] = { tab: label, el: e }; });
+    d.querySelectorAll('[data-example-trace]').forEach(e => { const k = e.getAttribute('data-example-trace'); if (k === 'T7-buffer') return; /* M814: the Summary drawing is tested in test_m814_buffer_example_view.js */ if (!seen[k]) seen[k] = { tab: label, el: e }; });
     if (Object.keys(seen).length === 3) break;
   }
   for (const k of ['T7', 'T8', 'T9']) {
