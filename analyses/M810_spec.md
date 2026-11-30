@@ -1,6 +1,6 @@
 # M810 spec: Wave D, Data & methods: a destination for the methods, validity and session sections (audit section 1, Summary / Distribution / Records rows)
 
-Rev 1. Committed BEFORE the page is changed. Author: main session (Sonnet). Structure only: no payload value, estimator or statement text changes; no guide, intro box or jump list (owner 2026-11-29). Director review required (structure and wording).
+Rev 2 (section 5 overrides sections 0 to 4 where they differ). Committed BEFORE the page is changed. Author: main session (Sonnet). Structure only: no payload value, estimator or statement text changes; no guide, intro box or jump list (owner 2026-11-29). Director review required (structure and wording).
 
 ## 0. Verified state (read from `xtrail_summary.jsx` on main at M809)
 - The nav group "Data & methods" has no tab since M805 (the second-vehicle tab was its only member). The nav omits an empty group, and the button "? Methods & Glossary" (`showGlossary`, `<Glossary/>`) is rendered INSIDE that group, so the glossary is currently unreachable from the page. This is a regression from M805 and is the first thing M810 repairs.
@@ -32,3 +32,14 @@ New figures (representative drive, selected-drive traces, shared speed-band scal
 3. Should the Records rename ("Selected drives") be dropped from M810 and filed as a new-figure milestone, as proposed?
 4. Are there sections in the Distribution or Health tabs, beyond the seven listed, that belong under Data & methods (the M806 appendix lists only those seven; Health's "Methods & Statistics" and "Methodology & Data Provenance" are already collapsed there)?
 5. Is a plain substring filter (no ranking, no highlighting) adequate for the "searchable table" request?
+
+## 5. Director review (Rev 1: revise) and applied changes (Rev 2)
+Answers: Q1 key "methods", button text "Methods" (a raw `&` breaks `#tab-data-&-methods` selectors and the dump file names); Q2 move the whole Sessions section (the ledger rule names the section, not a host tab; no CLAUDE.md edit, which would also need the owner); Q3 yes, Records rename dropped and filed as F16 (new-figure milestone); Q4 no section beyond the seven, plus `ColdNeutralContextLine`; Q5 a substring filter is adequate if it matches only rendered fields.
+R1. Section 0 corrected: all seven sections have exactly one host, Distribution (about lines 13821-13832; five via `CellObservabilityView`, `CsrSensitivityView`, `SignalValidityView`, `ChannelDependencyView`, `EngineContextFieldsView`); the group "Data & methods" is absent from the nav array (the length filter is dead code for it); the key text in 1.1 is the single key `methods`.
+R2. Add `["Data & methods",["methods"]]` to the nav array and `"methods"` to the hash-resolver list and to `tabs`.
+R3. `ColdNeutralContextLine` (trailing line of `separate-fields`) moves with it; `semantic_gate.py` M605 (line ~1304, `distribution__all`) is repointed to the methods dumps.
+R4. Tab lists updated in `dump_tabs.js`, `validate_jsdom.js` (10 tabs), `test_m805*`, `test_drive_calendar.js`, `test_cold_fixture.js`, `test_compare_lines.js`, `test_kw_peak_view.js`, `test_motored_share_view.js`, `test_probe_rank_view.js`, `test_stopgo_forest.js`, `test_m643_compare_ui.js`, `test_soakheldout_chart.js`, `tools/precision_audit.js`, `tools/ui_scan_compare.js` (harnesses that click every non-tab button must not click the new tab).
+R5. `semantic_gate.py` line ~790 (M415 ledger tag, `overview__` dumps) repointed to `methods__` dumps.
+R6. The filter matches the rendered fields only (date, note, type); `S.sessions` has no phase field. The km/drives text and type colour are kept.
+R7. No CLAUDE.md edit (section 2 bullet on CLAUDE.md is withdrawn).
+R8. New test also asserts: `#methods` resolves, the glossary opens and closes, an empty filter gives byte-identical DOM text. Item 4 of section 1 (SummaryLead re-pointing) is moot: no lead link targets a moved section.
