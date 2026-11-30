@@ -1,0 +1,48 @@
+{
+ "milestone": "M813",
+ "auditor": "analytical-auditor (Sonnet, blind: claim and data path only)",
+ "auditorFigures": {
+  "runs": 2,
+  "dayBlocks": 140,
+  "days": 140,
+  "withinDayPairs": 574,
+  "acrossDayPairs": 138,
+  "S": 0.78654,
+  "primary": {
+   "seed42": 0.0002,
+   "seed7": 0.0002
+  },
+  "S1_isoWeek": {
+   "seed42": 0.0238,
+   "seed7": 0.0178,
+   "strataWithTwoOrMoreBlocks": 25
+  },
+  "S2_month": {
+   "seed42": 0.0028,
+   "seed7": 0.002,
+   "strataWithTwoOrMoreBlocks": 8
+  }
+ },
+ "builderFigures": {
+  "runs": 2,
+  "dayBlocks": 140,
+  "days": 140,
+  "withinDayPairs": 574,
+  "acrossDayPairs": 138,
+  "S": 0.78654,
+  "primary": 0.0002,
+  "S1_isoWeek": 0.0238,
+  "S2_month": 0.0016
+ },
+ "countsAndStatisticIdentical": true,
+ "primaryPIdentical": true,
+ "S1PseedSame": true,
+ "S2DifferenceInSE": 1.9,
+ "S1SeedSpread": {
+  "seed42": 0.0238,
+  "seed7": 0.0178,
+  "note": "Monte Carlo noise (about 2.9 SE at N=5000); every value below 0.05"
+ },
+ "pass": true,
+ "acceptance": "counts and S exact; p within 3 Monte Carlo SE (spec R9)"
+}

@@ -5577,6 +5577,8 @@ function HealthStatusCard(){
 // M351 (p23.16): one p-value formatter. Payload p-values are rounded to 4 dp, so 0 means p < 0.00005 and is shown as p<0.001.
 function fmtMwuP(p){ return (typeof p==='number'&&isFinite(p))?(p<0.001?'<0.001':String(p)):'n/a'; }   // M502 (audit DB-08): a rounded 0 is shown as a floor
 function fmtP(p){ return (typeof p==='number'&&isFinite(p))?(p<0.001?'p<0.001':'p='+p.toFixed(4)):'p n/a'; }
+// M813: permutation p value; at the floor 1/(N+1) it is printed as a bound, never as zero
+function fmtPperm(p,n){ if(!(typeof p==='number'&&isFinite(p))||!(n>0)) return 'p n/a'; const f=1/(n+1); return p<=f+1e-5?'p<'+f.toFixed(4):'p='+p.toFixed(4); }   // the payload rounds p to 5 decimals; the next possible value is 2/(N+1)
 // M427 (audit F01): trend status wording is derived from the released interval, never a fixed sentence.
 function ciSpansZero(ci){ return (Array.isArray(ci)&&typeof ci[0]==='number'&&typeof ci[1]==='number')?(ci[0]<=0&&ci[1]>=0):null; }
 function trendLabel(ci,noun){ const sp=ciSpansZero(ci); return sp===null?'unavailable':sp?'trend not resolved (95% interval includes 0)':((ci[0]>0?'positive ':'negative ')+(noun||'slope')+' (95% interval excludes 0; conditional on the model, not a capacity or SOH change)'); }
@@ -13782,13 +13784,17 @@ export default function App() {
               Self-transition share <strong style={{color:"#0f172a"}}>{(RT.selfTransitionShare*100).toFixed(0)}%</strong>. A drive type tends to be followed by the same type, most strongly for Urban ({(cell("urban","urban").p*100).toFixed(0)}%). The clearest switching between types is Highway to Mixed-Hwy and back ({cell("highway","mixed_highway").count} and {cell("mixed_highway","highway").count} transitions). Fast driving therefore clusters together instead of alternating with urban driving. A long-run (stationary) mix computed from the transition table {RT.stationary && <span>(Urban {(RT.stationary.urban*100).toFixed(0)}% / Mixed {(RT.stationary.mixed*100).toFixed(0)}% / Mixed-Hwy {(RT.stationary.mixed_highway*100).toFixed(0)}% / Highway {(RT.stationary.highway*100).toFixed(0)}%)</span>} sits almost exactly on the observed mix (Urban {(RT.empiricalMarginal.urban*100).toFixed(0)}% / Mixed {(RT.empiricalMarginal.mixed*100).toFixed(0)}% / Mixed-Hwy {(RT.empiricalMarginal.mixed_highway*100).toFixed(0)}% / Highway {(RT.empiricalMarginal.highway*100).toFixed(0)}%). That agreement holds <em>by construction</em> for a table fitted to one sequence, so it is not a test of independence. {RT.persistence && <span>The direct tests of dependence between neighbouring drives are the informative ones. Across {RT.persistence.nTransitions} transitions, the observed chance of the same type is {(RT.persistence.observedSameState*100).toFixed(1)}%, against {(RT.persistence.expectedSameStateIndep*100).toFixed(1)}% expected if drive types were independent. Agreement beyond chance (Cohen's κ; 0 is chance level) is {RT.persistence.kappa}. The information that one drive type shares with the next is {RT.persistence.mutualInfoNats} nats (0 would mean independent). The likelihood-ratio statistic is G={RT.persistence.gTest} on {RT.persistence.gTestDf} degrees of freedom. A label-permutation test (shuffling the drive-type labels) gives p{RT.persistence.permutationP<=0.0002?"<0.0002":"="+RT.persistence.permutationP}. Drive types therefore show a detectable but moderate short-range tendency to repeat: same-type drives cluster instead of following a memoryless sequence. {RT.sessionVariants && <span>Counting only transitions within one driving session leaves this essentially unchanged. Cohen's κ ranges from {RT.sessionVariants[3].persistence.kappa} when sessions are split at idle gaps over 12 h to {RT.sessionVariants[0].persistence.kappa} at gaps over 1 h, with permutation p{RT.sessionVariants[0].persistence.permutationP<=0.0002?"<0.0002":"="+RT.sessionVariants[0].persistence.permutationP} throughout. So the effect is present within sessions and does not come from pooling across long idle gaps. </span>}</span>} {RT.nSuppressedCells} of {RT.cells.length} cells are suppressed (marked <span style={{color:"#b45309"}}>[n]*</span>).
               {RT.permutationTest && (
                 <div style={{marginTop:8}}>
-                  <strong style={{color:"#0f172a"}}>Independent corroboration (M223.2).</strong> A second,
-                  differently-constructed test — shuffling drive-type labels <em>within day blocks</em> (not
-                  run segments, unlike the label-permutation test above) and comparing the observed matrix's
-                  departure from independence (G={RT.permutationTest.gStatObserved}) against{" "}
-                  {RT.permutationTest.nPermutations.toLocaleString("en-US")} such day-structure-preserving reshuffles —
-                  rejects that null at p{RT.permutationTest.permutationP<=0.0002?"<0.0002":"="+RT.permutationTest.permutationP},
-                  corroborating the persistence finding above via a completely different mechanism.
+                  <strong style={{color:"#0f172a"}}>Within-day order test (M223.2).</strong> Shuffling drive-type labels within each
+                  calendar day keeps each day's composition and the day order, and compares G={RT.permutationTest.gStatObserved} with{" "}
+                  {RT.permutationTest.nPermutations.toLocaleString("en-US")} reshuffles. The result {RT.permutationTest.permutationP<0.05?"rejects":"does not reject"} that null at
+                  p{RT.permutationTest.permutationP<=0.0002?"<0.0002":"="+RT.permutationTest.permutationP}. It tests within-day order only, not resemblance across days.
+                  {RT.permutationTestDayBlocks&&(()=>{ const DB=RT.permutationTestDayBlocks, P=DB.primary, W=DB.S1_isoWeek; return (<>
+                    {" "}<strong style={{color:"#0f172a"}}>Day-blocked test (M813).</strong>{" "}
+                    {DB.decisionRule&&DB.decisionRule.keepStatementAsWritten
+                      ? "Permuting the order of whole days within each run, consecutive days' drive-type mixes resemble each other more than a random ordering of the same days"
+                      : "Resemblance across days is not established at this support"}
+                    {" "}({fmtPperm(P.p,P.nPermutations)}; within ISO weeks, {W.nStrataWithTwoOrMoreBlocks} weeks with 2 or more days, {fmtPperm(W.p,W.nPermutations)}; {P.nAcrossDayPairs} across-day pairs, {DB.nDays} days, {DB.nRuns} runs).
+                    {" "}These are permutation p values, not intervals. Slow drift in route or season is not separated from day-to-day persistence.</>); })()}
                   {RT.secondOrder && RT.secondOrder.bicImprovement!=null && (
                     <> A second-order model (conditioning on the previous <em>two</em> drive types, not just
                     one) does <strong>not</strong> improve on the first-order matrix shown above
@@ -15004,8 +15010,8 @@ export default function App() {
           <EvidenceGroup title="Validation, uncertainty & evidence limits">
             <ConclusionItem status="derived"
               title="Operating-regime sequencing is not memoryless"
-              metric={`self-transition ${(S.regimeTransition?.selfTransitionShare*100).toFixed(1)}% vs independence ${(S.regimeTransition?.persistence?.expectedSameStateIndep*100).toFixed(1)}% · \u03BA=${S.regimeTransition?.persistence?.kappa} · permutation ${fmtP(S.regimeTransition?.persistence?.permutationP)}`}
-              text={`Drive-type regime clusters above the independence baseline (mutual information ${S.regimeTransition?.persistence?.mutualInfoNats} nats), supported by a G-test and a label-permutation test; the drive-type labels are classified, not observed. Same-type drives follow each other more than chance — a description of usage sequencing, not a causal mechanism.`}
+              metric={`self-transition ${(S.regimeTransition?.selfTransitionShare*100).toFixed(1)}% vs independence ${(S.regimeTransition?.persistence?.expectedSameStateIndep*100).toFixed(1)}% · \u03BA=${S.regimeTransition?.persistence?.kappa} · permutation ${fmtP(S.regimeTransition?.persistence?.permutationP)}${S.regimeTransition?.permutationTestDayBlocks?` \u00B7 day-block ${fmtPperm(S.regimeTransition.permutationTestDayBlocks.primary.p,S.regimeTransition.permutationTestDayBlocks.primary.nPermutations)}`:""}`}
+              text={`Drive-type regime clusters above the independence baseline (mutual information ${S.regimeTransition?.persistence?.mutualInfoNats} nats), supported by a G-test, a label-permutation test (neither day-clustered) and a day-blocked permutation test; the drive-type labels are classified, not observed. Same-type drives follow each other more than chance — a description of usage sequencing, not a causal mechanism.`}
             />
             <ConclusionItem status="limited"
               title="Canonical exclusion labels are seed-stable on the current master; the historical full refit is not file-identical"
@@ -15108,9 +15114,9 @@ export default function App() {
               cannot="It describes sequencing, not any causal driver of it."/>
             <MethodCard name="G-test & label-permutation test" tag={fmtP(S.regimeTransition?.persistence?.permutationP)}
               what="A G-test of independence and a permutation test that reshuffles the drive-type labels to build a null distribution."
-              why="Confirms the observed persistence is not an artefact of the marginal frequencies."
-              output={`Permutation ${fmtP(S.regimeTransition?.persistence?.permutationP)} — the sequence is not memoryless.`}
-              cannot="It rejects independence; it does not identify a mechanism."/>
+              why="Tests whether persistence exceeds what the marginal frequencies give."
+              output={`Permutation ${fmtP(S.regimeTransition?.persistence?.permutationP)} — the sequence is not memoryless.${S.regimeTransition?.permutationTestDayBlocks?` Day-blocked (M813): ${fmtPperm(S.regimeTransition.permutationTestDayBlocks.primary.p,S.regimeTransition.permutationTestDayBlocks.primary.nPermutations)}; within ISO weeks ${fmtPperm(S.regimeTransition.permutationTestDayBlocks.S1_isoWeek.p,S.regimeTransition.permutationTestDayBlocks.S1_isoWeek.nPermutations)}.`:""}`}
+              cannot={`It rejects independence; it does not identify a mechanism.${S.regimeTransition?.permutationTestDayBlocks?` Neither test is day-clustered: the G-test counts ${S.regimeTransition.nTransitions} transitions as independent and the label shuffle treats drives as exchangeable, so both p values may overstate significance; the day-blocked test addresses resemblance across days.`:""}`}/>
           </Collapsible>
 
           <Collapsible title="Uncertainty & sensitivity" subtitle="Monte Carlo propagation vs deterministic scenario envelopes.">

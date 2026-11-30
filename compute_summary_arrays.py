@@ -7590,6 +7590,144 @@ def _regime_transition_hardening(dm, min_cell=5, n_perm=4000, seed=42):
 
 
 
+# ---- M813 (analyses/M813_spec.md Rev 2): day-block permutation test of regime persistence ACROSS days ----
+# Governing statistic: mean consecutive-day similarity = 1 - total variation distance between the drive-type share vectors of consecutive
+# day-blocks of a run. Null: permute the order of the day-blocks within each stratum of each run (every day's composition and internal order unchanged).
+# The existing persistence.permutationP (global label shuffle) and permutationTest (within-day shuffle) are NOT modified and use their own rng streams.
+def _daypermute_blocks(segments, seg_days):
+    """Split each run into day-blocks: consecutive drives with the same day key; a day split by a chain break is two blocks (runs differ).
+    Returns a list (one per run) of lists of (dayKey, [class index, ...])."""
+    runs = []
+    for seg, sdays in zip(segments, seg_days):
+        blocks = []
+        for cls, dv in zip(seg, sdays):
+            if blocks and blocks[-1][0] == dv:
+                blocks[-1][1].append(cls)
+            else:
+                blocks.append((dv, [cls]))
+        runs.append(blocks)
+    return runs
+
+
+def _daypermute_shares(blocks, n):
+    """Share vectors (k x n) of the day-blocks of one run."""
+    out = np.zeros((len(blocks), n))
+    for i, (_, labs) in enumerate(blocks):
+        for c in labs:
+            out[i][c] += 1.0
+        out[i] /= len(labs)
+    return out
+
+
+def _daypermute_sim_sum(shares, order):
+    """Sum and count of 1 - TV over consecutive blocks of one run in the given order."""
+    if len(order) < 2:
+        return 0.0, 0
+    v = shares[order]
+    tv = 0.5 * np.abs(v[1:] - v[:-1]).sum(axis=1)
+    return float((1.0 - tv).sum()), int(len(tv))
+
+
+def _daypermute_strata(blocks, how):
+    """Stratum label per block: None (whole run), 'week' (ISO year-week of the day key) or 'month'."""
+    if how is None:
+        return [0] * len(blocks)
+    out = []
+    for dv, _ in blocks:
+        if how == 'month':
+            out.append(str(dv)[:7])
+        else:
+            iso = pd.Timestamp(str(dv)).isocalendar()
+            out.append('%d-W%02d' % (int(iso[0]), int(iso[1])))
+    return out
+
+
+def _regime_daypermute_core(runs, n, n_perm=5000, seed=42, strata=None):
+    """runs: output of _daypermute_blocks. Returns the observed mean consecutive-day similarity, the one-sided permutation p, the number of
+    across-day pairs and the number of strata (over all runs) with at least two day-blocks. Separate rng stream (default_rng(seed))."""
+    shares = [_daypermute_shares(b, n) for b in runs]
+    strat = [_daypermute_strata(b, strata) for b in runs]
+    pos_by = []                                         # per run: list of index arrays, one per stratum
+    n_eff = 0
+    for lab in strat:
+        groups = {}
+        for i, s in enumerate(lab):
+            groups.setdefault(s, []).append(i)
+        pos_by.append([np.array(g) for g in groups.values()])
+        n_eff += sum(1 for g in groups.values() if len(g) >= 2)
+    obs_sum = obs_cnt = 0
+    for sh in shares:
+        s, c = _daypermute_sim_sum(sh, np.arange(len(sh))); obs_sum += s; obs_cnt += c
+    if obs_cnt == 0:
+        return None
+    S = obs_sum / obs_cnt
+    rng = np.random.default_rng(seed)
+    ge = 0
+    for _ in range(n_perm):
+        tot = 0.0
+        for sh, groups in zip(shares, pos_by):
+            order = np.arange(len(sh))
+            for g in groups:
+                if len(g) >= 2:
+                    order[g] = rng.permutation(g)
+            tot += _daypermute_sim_sum(sh, order)[0]
+        if tot / obs_cnt >= S - 1e-12:
+            ge += 1
+    return {'statistic': S, 'p': (1 + ge) / (n_perm + 1), 'nPermutations': n_perm, 'seed': seed,
+            'nAcrossDayPairs': obs_cnt, 'nStrataWithTwoOrMoreBlocks': n_eff}
+
+
+def _daypermute_descriptive(runs):
+    """Descriptive only (no test): within-day and across-day same-state shares (overnight carry-over = last drive of a day vs first of the next)."""
+    w_same = w_n = a_same = a_n = 0
+    for blocks in runs:
+        for _, labs in blocks:
+            for a, b in zip(labs[:-1], labs[1:]):
+                w_same += int(a == b); w_n += 1
+        for (_, l0), (_, l1) in zip(blocks[:-1], blocks[1:]):
+            a_same += int(l0[-1] == l1[0]); a_n += 1
+    return {'withinDaySameStateShare': round(w_same / w_n, 4) if w_n else None, 'nWithinDayPairs': w_n,
+            'acrossDaySameStateShare': round(a_same / a_n, 4) if a_n else None, 'nAcrossDayPairs': a_n,
+            'note': 'overnight carry-over (last drive of a day against the first drive of the next day); descriptive, not a test'}
+
+
+def _regime_transition_daypermute(dm, n_perm=5000, seed=42):
+    """M813: builds the same primary chronological chain as _regime_transition_hardening (unknown-type drives break a run; default max_gap_h=None) and
+    returns the day-block permutation block regimeTransition.permutationTestDayBlocks (additive key)."""
+    d = (_full_datetimes(dm).dropna(subset=['ts_full']).sort_values('ts_full').reset_index(drop=True))
+    idx = {c: i for i, c in enumerate(CLASS_ORDER)}
+    n = len(CLASS_ORDER)
+    segments, seg_days, cur, cur_days = [], [], [], []
+    for _, r in d.iterrows():
+        cls = r['drive_type'] if r['drive_type'] in idx else None
+        day = str(r['ts_full'])[:10]
+        if cls is None:
+            if cur:
+                segments.append(cur); seg_days.append(cur_days); cur, cur_days = [], []
+            continue
+        cur.append(idx[cls]); cur_days.append(day)
+    if cur:
+        segments.append(cur); seg_days.append(cur_days)
+    runs = _daypermute_blocks(segments, seg_days)
+    prim = _regime_daypermute_core(runs, n, n_perm, seed, None)
+    if prim is None:
+        return None
+    s1 = _regime_daypermute_core(runs, n, n_perm, seed, 'week'); s2 = _regime_daypermute_core(runs, n, n_perm, seed, 'month')
+    rnd = lambda r: None if r is None else {'statistic': round(r['statistic'], 5), 'p': round(r['p'], 5), 'nPermutations': r['nPermutations'], 'seed': r['seed'],
+                                            'nAcrossDayPairs': r['nAcrossDayPairs'], 'nStrataWithTwoOrMoreBlocks': r['nStrataWithTwoOrMoreBlocks']}
+    P, W, M = rnd(prim), rnd(s1), rnd(s2)
+    return {'sourceSpec': 'analyses/M813_spec.md Rev 2',
+            'statistic': 'mean consecutive-day similarity: 1 - total variation distance between the drive-type share vectors of consecutive day-blocks within a run',
+            'null': 'order of the day-blocks permuted within each stratum of each run (day composition and internal order unchanged); one-sided; separate rng stream',
+            'primary': dict(P, strata='run'), 'S1_isoWeek': dict(W, strata='run x ISO year-week'), 'S2_month': dict(M, strata='run x calendar month'),
+            'descriptive': _daypermute_descriptive(runs),
+            'nRuns': len(runs), 'nDayBlocks': int(sum(len(b) for b in runs)), 'nDays': int(len({dv for b in runs for dv, _ in b})),
+            'decisionRule': {'primaryP<0.05': bool(P['p'] < 0.05), 'S1P<0.05': bool(W['p'] < 0.05) if W else None,
+                             'keepStatementAsWritten': bool(P['p'] < 0.05 and W is not None and W['p'] < 0.05),
+                             'rule': 'keep the synthesis statement as written only if the primary test and S1 both give p < 0.05; a failure is "not established at this support", never "absent"'},
+            'scope': 'consecutive-day resemblance of drive-type composition across the logged period; does not separate slow drift from persistence (the primary null permutes days across the whole run); not an article figure'}
+
+
 def _ambient_reader():
     """M755: the shared ambientByDrive reader (tools/ambient_protocol.py); every site reads the entries through it, so a plain-number entry is never skipped silently."""
     import sys as _sys_ar
@@ -17460,6 +17598,12 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
             # field even if that expectation were ever violated.
             _rth.pop('nTransitions', None)
             arrays['regimeTransition'].update(_rth)
+        # M813 (analyses/M813_spec.md Rev 2): day-block permutation test of persistence across days; additive key, separate rng stream, existing keys untouched.
+        _rtd = _regime_transition_daypermute(dm)
+        if _rtd is not None:
+            _rp = (arrays['regimeTransition'].get('persistence') or {}); _rw = (arrays['regimeTransition'].get('permutationTest') or {})
+            _rtd['otherTests'] = {'globalShuffle': {'p': _rp.get('permutationP'), 'nullPreserves': 'the regime marginal only (all drive types of all runs shuffled globally); not day-blocked'}, 'withinDay': {'p': _rw.get('permutationP'), 'nullPreserves': 'each calendar day composition and the day order (labels shuffled within a day); tests within-day order only'}}
+            arrays['regimeTransition']['permutationTestDayBlocks'] = _rtd
     if seasonal_cfg is not None:
         # M92 (2026-08-06): obs_mix left at its default (None) deliberately --
         # _seasonal_projection recomputes it internally at full precision on

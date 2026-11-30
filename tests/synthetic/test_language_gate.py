@@ -81,6 +81,8 @@ for old in ["The pattern is the buffer thesis in miniature", "This is the per-se
 assert lg.scan_text("a bidirectional pattern consistent with a power-buffer role (a state-mix description, not a validation of the generator split)") == []
 assert "W1-enrichment" in lg.scan_text("enrichment") and lg.scan_text("isolates enrichment cold friction from duty cycle") == ["M427-F18-isolates"]        # M427 (audit F18) supersedes the earlier W1b allowance: matched cells give a conditional contrast, they do not isolate
 assert "W1-independentcorrob" in lg.scan_text("an independent corroboration of M265.")
+assert "M813-withinday-corroboration" in lg.scan_text("Independent corroboration (M223.2). A second test corroborating the persistence finding above via a completely different mechanism.")
+assert "M813-withinday-corroboration" not in lg.scan_text("Within-day order test (M223.2). It tests within-day order only, not resemblance across days.")
 for ok_text in ["f_gen is a model-derived sensitivity index, not a metered split", "net traction/fuel index (model-derived)", "not a measured round-trip inefficiency",
                 "Fuel is logged volume x assumed E10 LHV (the logged fuel rate is app-calculated)", "Net pack energy recovers half the debt", "assumed high-load (boost proxy)",
                 "Path A and Path B share priors, so this is a consistency check on M265, not an independent corroboration"]:
