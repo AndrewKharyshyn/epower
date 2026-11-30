@@ -5,14 +5,14 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
-// M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
+// M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
-  "all": "118b5225e3047b8694fb5b781b4801c5ac3ccbc30fc13820d1bec080e1a81f16",
-  "warm": "b377bafbbc6259bb564efba6d4a4107b67c9a221541504eff1a3f2ff78b801cc",
-  "shoulder": "43a16afe3f24a3e777624c2dd02b7916a7a8bada6127eb1f3881768bc9668d3c",
-  "cold": "0e08037f7d21b94efa32185c1343190ced9af6288cd10a0e69ddf8b838544eba",
-  "compare": "7c092bd36f66d5c08987081e031516e97a9bb95291f9d675c4fc11922aa54bbe"
+  "all": "31e3b097ed961686603346c7c3c7d1fc83aa11191849b3c4aa00ec89f5c5a6be",
+  "warm": "a1dc9647e07880c489ccfdd76b87a1d4a0d79b32c816ba606d5688f02f4e0736",
+  "shoulder": "616891c524ceddba44f4b1d51e1c53faa7b4132ac91d7d1c6978e8684cf666f1",
+  "cold": "1d962f5aef99fc2b5f37f5e5911755192ece796044f824bd533f7aaac97704b9",
+  "compare": "0ca566b95b5284bbe0dd79145cfa4b809c66b00cacc496de9dfbbc2e96aa9873"
  },
  "charts": {
   "all": "1374f7c8f10254c9052191f7f4adc091103d973b0c412ff8c2e203e46b77b8e2",

@@ -697,6 +697,8 @@ RULES = [
          rx=r"(?:held out|fit quality) (?:statements? )?(?:is|are) (?:independent of|not affected by) the (?:pack temperature )?(?:start sample )?convention|convention independent (?:fit quality|held out)|start sample convention (?:is|was) (?:corrected|more accurate)"),
     Rule("M813-withinday-corroboration", "regex", "M813 (spec analyses/M813_spec.md Rev 2, Director decision): the within-day shuffle test preserves each day composition and tests within-day order only; it is not independent corroboration of persistence across days and not a different mechanism, and the G-test and label-permutation p values are not day-clustered.",
          rx=r"independent corroboration \(?m223\.?2\)?|completely different mechanism|corroborating the persistence finding|confirms the observed persistence"),
+    Rule("M814-buffer-example-wording", "regex", "M814 (spec analyses/M814_spec.md Rev 2, Director review): the Summary drawing of the T7 window is an illustration of sign alternation chosen by a fixed rule that requires both signs, not a worked example of buffering and not evidence of the energy balance; generator output is not logged.",
+         rx=r"worked example of (?:the )?(?:battery )?buffer(?:ing)?|chosen to show the pattern|pack (?:charges and discharges|absorbs and supplies) while the engine runs|demonstrates (?:the )?(?:battery )?buffer(?:ing)?"),
 ]
 
 _SCAN_CACHE = {}

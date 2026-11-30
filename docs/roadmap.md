@@ -20,7 +20,7 @@ Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.htm
 |---|---|---|---|---|
 | F1 | Disclosure line next to the heat-soak fit-quality block, bound to a script-written key (the held-out statements depend on the start-sample convention) | M799 Director | inside M808 | owner decision, Director review |
 | F2 | Fuel finding on the Summary lead: a pooled at-least-2-km fuel-logged-trip figure with a day-clustered interval, wording "logged / app-calculated", never "typical" | M801 | M812 after M807 | new spec, blind audit, Director |
-| F3 | Worked buffering example (one drive, battery power against engine state) for the Summary lead | M801 | M813 after M806 | spec, Director |
+| F3 | One-drive illustration of pack power changing sign while the engine rotates (not a worked example of buffering) on the Summary lead | M801 | M814 (done, in review) | spec, Director |
 | F4 | `pm_peak` / `pm_min` diagnostic (drives whose peak or minimum pack mean changes under all-four-sensor seconds) and the bin-phase (whole-second versus offset bins) convention axis | M799 | M814, report-only | spec, Director |
 | F5 | Refresh the M751 heat-soak gap sensitivity block (carried at the registered basis, 706 pairs) | M799 | next ingestion | ingestion |
 | F6 | Verify the `stopgo_per_drive` and `cell_spread_weekly` ingestion stages in a full ingestion | M798 and earlier | next ingestion | ingestion |
