@@ -13,6 +13,16 @@ t('badges equal the register entries', M.findings[0].badges.join() === 'derived'
 t('the cloud figure says at least and names the snapshot', /at least 1,793 km of speed-supported movement outside the OBD logs, against 11,057 km logged in the same snapshot/.test(M.findings[1].figure) && /auxiliary snapshot/.test(M.findings[1].caveat));
 t('the spread finding prefixes the published statement and carries the post hoc caveat', M.findings[2].figure.startsWith('In the loaded p95 cell-voltage spread series: ') && /chosen after viewing the data/.test(M.findings[2].caveat) && /neither established nor excluded/.test(M.findings[2].caveat));
 t('a missing input drops its finding and malformed input returns null', summaryLeadModel({ ...I, cloud: null }).findings.length === 2 && summaryLeadModel({ ...I, stepStatement: null, grossOverDischarge: null, cloud: null }).findings.length === 0 && summaryLeadModel(undefined) === null);
+// M812: the fuel finding (known-answer inputs for the model function; the view test below reads the payload).
+const FU = { display: 'range', range: [5.488, 5.763], est: 5.709, ci: [5.549, 5.935], nTrips: 338, nDays: 85, firstDay: '2026-08-12', lastDay: '2026-11-20', q25: 4.89, q75: 8.346 };
+const MF = summaryLeadModel({ ...I, fuel: FU });
+t('M812: with fuel the finding sits second (after the buffer finding) with badges derived and limited and a link to the Fuel tab', MF.findings.length === 4 && MF.findings[1].key === 'fuel' && MF.findings[1].badges.join() === 'derived,limited' && MF.findings[1].tab === 'fuel');
+t('M812: range display prints the range of point estimates, says it is not an interval and prints no single pooled figure with an interval', /pooled \(distance-weighted\) 5\.5 to 5\.8 L\/100 km, logged \/ app-calculated, depending on the pre-registered distance threshold \(1\.5 to 2\.5 km\) and fuel quantity\. This is a range of point estimates, not an interval \(338 trips on 85 days at 2 km, 2026-08-12 to 2026-11-20\)\. The middle half of trips used 4\.9 to 8\.3 L\/100 km\./.test(MF.findings[1].figure) && !/interval 5\./.test(MF.findings[1].figure));
+t('M812: the caveat says fuel-logged trips only, not SoC-corrected, not an annual or official figure', /Fuel-logged trips only \(2026-08-12 to 2026-11-20\); not SoC-corrected; not an annual or official figure\./.test(MF.findings[1].caveat));
+const MS = summaryLeadModel({ ...I, fuel: { ...FU, display: 'single' } });
+t('M812: single display prints the pooled figure with its 95% interval', /pooled \(distance-weighted\) 5\.7 L\/100 km, 95% interval 5\.5 to 5\.9/.test(MS.findings[1].figure));
+t('M812: an unusable fuel input (no range, NaN, unknown display) drops the finding', [{ ...FU, range: null }, { ...FU, q25: NaN }, { ...FU, display: 'x' }, { ...FU, nTrips: undefined }].every(x => summaryLeadModel({ ...I, fuel: x }).findings.length === 3));
+t('M812: no forbidden wording in the fuel finding', !/typical|measured|battery life|degrad/i.test(MF.findings[1].heading + MF.findings[1].figure + MF.findings[1].caveat));
 if (typeof globalThis.MessageChannel === 'undefined') { globalThis.MessageChannel = class { constructor() { this.port1 = { onmessage: null, postMessage: d => setImmediate(() => this.port2.onmessage && this.port2.onmessage({ data: d })) }; this.port2 = { onmessage: null, postMessage: d => setImmediate(() => this.port1.onmessage && this.port1.onmessage({ data: d })) }; } }; }
 const { JSDOM } = require('jsdom');
 const HTML = fs.readFileSync(process.env.XT_HTML || 'xtrail_dashboard.html', 'utf8');
@@ -32,9 +42,12 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   t('the lead is the last section of the Overview tab', tiles[tiles.length - 1] === sec);
   const text = sec.textContent, cm = A.cloudMonthlyCoverage.totals;
   t('the opening sentence prints the logged drives, km and the date range', text.includes(String(A.totalDrives || '')) || /This study logged \d+ drives and [\d,]+ km/.test(text));
-  t('three findings each with a caveat on the same screen', ['buffer', 'cloud', 'spread'].every(k => !!sec.querySelector(`[data-summary-finding="${k}"] [data-summary-caveat]`)));
+  t('four findings each with a caveat on the same screen', ['buffer', 'fuel', 'cloud', 'spread'].every(k => !!sec.querySelector(`[data-summary-finding="${k}"] [data-summary-caveat]`)));
   t('the cloud figure is bound to the payload totals', text.includes('at least ' + Math.round(cm.cloudOutsideKm).toLocaleString('en-US') + ' km') && text.includes(Math.round(cm.obdKm).toLocaleString('en-US') + ' km logged'));
   t('the rule sits inside a disclosure, not on the lead', !!sec.querySelector('[data-summary-finding="cloud"] details'));
+  const H2 = A.fuelAnalytics.headline2km, Q = A.fuelAnalytics.fuel11.distribution.primary_km_ge_2.est.tripWeighted, d1 = v => Number(v).toFixed(1), fx = (sec.querySelector('[data-summary-finding="fuel"]') || {}).textContent || '';
+  t('M812: the fuel finding follows the payload (range or single figure, trips, days, dates, quartiles)', (H2.stopRule.display === 'range' ? fx.includes(d1(H2.stopRule.range[0]) + ' to ' + d1(H2.stopRule.range[1]) + ' L/100 km') : fx.includes(d1(H2.e1.est) + ' L/100 km')) && fx.includes(H2.e1.nTrips + ' trips on ' + H2.e1.nDays + ' days') && fx.includes(H2.firstDay + ' to ' + H2.lastDay) && fx.includes(d1(Q.q25) + ' to ' + d1(Q.q75) + ' L/100 km'));
+  t('M812: the fuel finding links to the Fuel tab and its badges are Derived and Limited coverage', !!sec.querySelector('[data-summary-finding="fuel"] [data-summary-link="fuel"]') && /Derived/.test(fx) && /Limited coverage/.test(fx));
   const how = d.querySelector('[data-how-counted]');
   t('counts by basis and data health are behind "How we calculated it" with one visible line', !!how && !!how.querySelector('[data-counts-by-basis]') && !!d.querySelector('[data-analysis-rows-line]') && /clean drives after \d+ canonical exclusions/.test(d.querySelector('[data-analysis-rows-line]').textContent));
   t('the badges are printed with text labels', /Derived/.test(text) && /Limited coverage/.test(text) && /Modelled/.test(text) && /Not established/.test(text));

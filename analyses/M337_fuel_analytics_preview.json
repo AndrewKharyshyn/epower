@@ -1266,6 +1266,128 @@
   },
   "limits": "short-trip and thermal-composition drift can be misread as a change over time; composition annotations are per window; rates are not SoC-corrected"
  },
+ "headline2km": {
+  "sourceSpec": "analyses/M812_spec.md Rev 2 (population and threshold: M337 FUEL-11 primary)",
+  "eligibility": "ELIG-A, reset == False, km >= 2.0; trip fuel = counter delta; gap and hashPass trips are not excluded (as in fuel01); rate = 100*sum(V_cnt)/sum(km), ratio of sums",
+  "e1": {
+   "est": 5.70909,
+   "ci95": [
+    5.54876,
+    5.93495
+   ],
+   "nTrips": 338,
+   "nDays": 85,
+   "support": "ci"
+  },
+  "firstDay": "2026-08-12",
+  "lastDay": "2026-11-20",
+  "e2Source": "fuelAnalytics.fuel11.distribution.primary_km_ge_2 (trip-weighted q25, q50, q75 with day-clustered intervals; not recomputed here)",
+  "sensitivities": {
+   "S1_rateIntegral": {
+    "est": 5.71297,
+    "ci95": [
+     5.55252,
+     5.93927
+    ],
+    "nTrips": 338,
+    "nDays": 85,
+    "support": "ci",
+    "nDroppedNoRateIntegral": 0
+   },
+   "S2_threshold1p5km": {
+    "est": 5.76346,
+    "ci95": [
+     5.59752,
+     5.99646
+    ],
+    "nTrips": 391,
+    "nDays": 85,
+    "support": "ci"
+   },
+   "S3_threshold2p5km": {
+    "est": 5.48752,
+    "ci95": [
+     5.32676,
+     5.6495
+    ],
+    "nTrips": 233,
+    "nDays": 82,
+    "support": "ci"
+   },
+   "S4_noGapTrips": {
+    "est": 5.73898,
+    "ci95": [
+     5.57469,
+     5.9442
+    ],
+    "nTrips": 318,
+    "nDays": 83,
+    "support": "ci"
+   },
+   "S5_hashPassTrips": {
+    "est": 5.87027,
+    "ci95": [
+     5.66861,
+     6.21727
+    ],
+    "nTrips": 255,
+    "nDays": 67,
+    "support": "ci"
+   },
+   "S6_warmCohort": {
+    "est": 5.48918,
+    "ci95": [
+     5.24031,
+     5.73699
+    ],
+    "nTrips": 157,
+    "nDays": 47,
+    "support": "ci"
+   },
+   "S7_serviceDay0400": {
+    "est": 5.70909,
+    "ci95": [
+     5.54876,
+     5.93495
+    ],
+    "nTrips": 338,
+    "nDays": 85,
+    "support": "ci",
+    "nStartTimeUnparsed": 0
+   },
+   "S8_isoWeekBlocks": {
+    "est": 5.70909,
+    "ci95": [
+     5.49586,
+     6.16341
+    ],
+    "nTrips": 338,
+    "nDays": 14,
+    "support": "ci"
+   }
+  },
+  "stopRule": {
+   "checked": [
+    "S1_rateIntegral",
+    "S2_threshold1p5km",
+    "S3_threshold2p5km"
+   ],
+   "pointsOutsidePrimaryInterval": [
+    "S3_threshold2p5km"
+   ],
+   "display": "range",
+   "range": [
+    5.48752,
+    5.76346
+   ]
+  },
+  "cutoffRounding": {
+   "nTripsWithin1p95To2p05km": 11,
+   "note": "trip km comes from the master (0.1 km rounding), so the 2 km cutoff is sensitive to rounding for trips near it; S2 and S3 move the cutoff"
+  },
+  "scope": "fuel-logged trips only; logged/app-calculated counter, rates not SoC-corrected; fuel coverage starts in August; not an annual or official figure",
+  "status": "derived, limited coverage; no subset contrast is drawn (S4 to S8 are descriptive)"
+ },
  "trips": [
   {
    "id": "20260812_085229.csv",
