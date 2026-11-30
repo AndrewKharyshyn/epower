@@ -20,12 +20,12 @@ Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.htm
 |---|---|---|---|---|
 | F1 | Disclosure line next to the heat-soak fit-quality block, bound to a script-written key (the held-out statements depend on the start-sample convention) | M799 Director | inside M808 | owner decision, Director review |
 | F2 | Fuel finding on the Summary lead: a pooled at-least-2-km fuel-logged-trip figure with a day-clustered interval, wording "logged / app-calculated", never "typical" | M801 | M812 after M807 | new spec, blind audit, Director |
-| F3 | One-drive illustration of pack power changing sign while the engine rotates (not a worked example of buffering) on the Summary lead | M801 | M814 (done, in review) | spec, Director |
+| F3 | One-drive illustration of pack power changing sign while the engine rotates (not a worked example of buffering) on the Summary lead | M801 | M814 (done) | spec, Director |
 | F4 | `pm_peak` / `pm_min` diagnostic (drives whose peak or minimum pack mean changes under all-four-sensor seconds) and the bin-phase (whole-second versus offset bins) convention axis | M799 | M814, report-only | spec, Director |
 | F5 | Refresh the M751 heat-soak gap sensitivity block (carried at the registered basis, 706 pairs) | M799 | next ingestion | ingestion |
 | F6 | Verify the `stopgo_per_drive` and `cell_spread_weekly` ingestion stages in a full ingestion | M798 and earlier | next ingestion | ingestion |
 | F7 | T9 trace rests on 4 drives: re-check support at the next ingestion | M797 | next ingestion | ingestion |
-| F8 | Regime-persistence permutation test: confirm it is day-blocked, add a day-blocked version if not | M803 Director | M813 (done, in review) | spec, blind audit, Director |
+| F8 | Regime-persistence permutation test: confirm it is day-blocked, add a day-blocked version if not | M803 Director | M813 (done) | spec, blind audit, Director |
 | F9 | "Pack-temperature" claims check: the same stale cold wording may exist in other tabs (grep for winter, cold-pack, unmeasured) | M803 | inside M804 | Director |
 | F10 | Rounding-rule observation: pack-mean `pm_start`/`pm_end` use integer rounding with ties to even; half-up changes 107 and 132 drives | M799 audit | with F4 | spec |
 | F11 | Owner question closed by M805 (Cross-vehicle tab) | M803 | M805 | done on merge |
