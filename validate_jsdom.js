@@ -4,7 +4,7 @@
 // dispatchEvent(MouseEvent{bubbles:true}) rather than .click().
 const fs = require('fs');
 const { JSDOM } = require('jsdom');
-const LT = require('./leak_tokens.js');   // M820: the shared text-aware leaked-token check (same pattern as semantic_gate.py)
+const LT = require('./leak_tokens.js');   // M820: the shared text-aware leaked-token check (the same pattern as the semantic gate)
 
 if (typeof globalThis.MessageChannel === 'undefined') {
   globalThis.MessageChannel = class {

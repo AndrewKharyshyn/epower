@@ -1,4 +1,4 @@
-// M820 (analyses/M820_spec.md Rev 2): the text-aware leaked-token check, shared with semantic_gate.py through leak_tokens.json (one pattern, no flags).
+// M820 (analyses/M820_spec.md Rev 2): the text-aware leaked-token check, shared with the semantic gate through leak_tokens.json (one pattern, no flags).
 // A leaked token is a rendered value (a bare undefined, NaN next to a number or unit, Infinity, an unresolved template), not the word used in prose. Known gaps are pinned in tests/leak_token_cases.json.
 const fs = require('fs'), path = require('path');
 const SPEC = JSON.parse(fs.readFileSync(path.join(__dirname, 'leak_tokens.json'), 'utf8'));
