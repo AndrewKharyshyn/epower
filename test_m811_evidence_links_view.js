@@ -5,7 +5,7 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
-// M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
+// M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
   "all": "31e3b097ed961686603346c7c3c7d1fc83aa11191849b3c4aa00ec89f5c5a6be",
@@ -43,11 +43,11 @@ const PIN_OTHER = {
   "compare": "46414491f30101a670f21a5ad827842b63ebde0c7e40c4d6aacb62c6600a77dc"
  },
  "thermal": {
-  "all": "97a3c130fc1aa57c186c4c11a225bc29e45b992f777ee7eb6dc197a4afa648a1",
-  "warm": "fb438caaf6f9fce7a7f0e41ed537b068b0143d3644fa24549fc0195df7f80af7",
-  "shoulder": "fb438caaf6f9fce7a7f0e41ed537b068b0143d3644fa24549fc0195df7f80af7",
-  "cold": "93289ba8884134f774a1ccb74e4b24feba803a8a28b80bc96aafe0369f10277f",
-  "compare": "3621802737aa0ec127b4f9d38ad4ab5052385ec6398a7b136bfd102b079e614c"
+  "all": "032928914508aa7cf435acf9b84651afa5c4447830d949f8ee6027b9a9caa694",
+  "warm": "715c55f7914d72fc934cc97d5de2d11a553d8daa18586b8eda90d76d0e966c02",
+  "shoulder": "715c55f7914d72fc934cc97d5de2d11a553d8daa18586b8eda90d76d0e966c02",
+  "cold": "86f2d89ebfebbbcf0c92f07c593748f5bd846c2b05791e32d66d34b20192cf14",
+  "compare": "f9d45da54d9c94683e2b39e17f19fd1b79abe5b0813bcf383c41cf3a778ca062"
  },
  "records": {
   "all": "04965199489af7b479e734a9e38ff8ecf0d83cc4803393a86c1336769f0c5016",
@@ -95,13 +95,14 @@ const itemId = s => 'reg-item-' + String(s).toLowerCase().replace(/[^a-z0-9]+/g,
   const want = [['Summary', ['overview', 'conclusions']], ['Battery & driving', ['charts', 'distribution', 'highway vs city', 'records']], ['Fuel', ['fuel']], ['Temperature', ['thermal']], ['Battery health', ['health']], ['Data & methods', ['methods']]];
   t('navigation: six groups, ten tabs, frozen order, no empty group', JSON.stringify(groups) === JSON.stringify(want));
   const links = [...d.querySelectorAll('[data-statement-link]')];
-  t('21 statement links on 17 statements', links.length === 21 && new Set(links.map(b => b.parentElement)).size === 17);
+  t('23 statement links on 19 statements (M819: the spread and resistance statements carry one each)', links.length === 23 && new Set(links.map(b => b.parentElement)).size === 19);
   t('group-level evidence links unchanged (12)', d.querySelectorAll('[data-evidence-link]').length === 12 && d.querySelectorAll('[data-evidence-links]').length === 12);
   t('every statement link has the fixed visible word and the item title in aria-label and title', links.every(b => /^evidence( [12])?$/.test(b.textContent.trim()) && b.getAttribute('aria-label') === 'Evidence: ' + b.getAttribute('data-statement-link') && b.getAttribute('title') === b.getAttribute('data-statement-link')));
   const ids = [...d.querySelectorAll('[id^="reg-item-"]')].map(e => e.id);
   const groupIds = [...d.querySelectorAll('[data-register-group]')].map(g => g.id);
   t('register item ids are unique, at least 26 and distinct from group ids', new Set(ids).size === ids.length && ids.length >= 26 && !ids.some(i => groupIds.includes(i)));
-  t('every statement link target exists as a register item', links.every(b => ids.includes(itemId(b.getAttribute('data-statement-link')))));
+  t('every statement link target exists as a register item (resolved by data-statement-link-id)', links.every(b => ids.includes(b.getAttribute('data-statement-link-id'))));
+  t('string items resolve to the slug of their title; stable-rid items use the reg-item-rid- prefix (2), unique against slugs and group ids', links.filter(b => !/^reg-item-rid-/.test(b.getAttribute('data-statement-link-id'))).every(b => b.getAttribute('data-statement-link-id') === itemId(b.getAttribute('data-statement-link'))) && links.filter(b => /^reg-item-rid-/.test(b.getAttribute('data-statement-link-id'))).length === 2 && ids.filter(i => /^reg-item-rid-/.test(i)).length === 2);
   const det = d.querySelector('[data-register-details]'); t('the register is closed before a click', !!det && !det.open);
   click(links.find(b => b.getAttribute('data-statement-link').startsWith('The generator steps'))); await sleep(200);
   t('a statement link opens the register disclosure', det.open === true);
