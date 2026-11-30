@@ -10,7 +10,7 @@ Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.htm
 | 2 | M805 (done) | structure | Discontinue the second vehicle and the Cross-vehicle tab (owner 2026-11-29): tab, nav, tab-list tests (M774), remaining text; record in `CLAUDE.md` Owner decisions; Director decides whether `crossVehicle` and its stage stay dormant or go | Director review |
 | 3 | M806 (done) | Wave D | Battery & driving: Charts, Distribution (battery part), Highway vs city | Director wording review per tab |
 | 4 | M807 | structure | Remove the M806 reader guide (owner 2026-11-29: no "What this tab answers", no "Jump to" on any tab; none added to later tabs) | owner "green" |
-| 5 | M808 (no guide) | Wave D | Temperature (includes the heat-soak fit-quality disclosure decision, item F1) | same |
+| 5 | M808 (done; no guide) | Wave D | Temperature (includes the heat-soak fit-quality disclosure decision, item F1) | same |
 | 6 | M809 | Wave D | Battery health (keeps "not established" visible; no degradation or life wording) | same |
 | 7 | M810 | Wave D | Data & methods: remaining Distribution sections, Records as "Selected drives", the session ledger as a searchable table | same |
 | 8 | M811 | Wave D closeout | Per-statement anchors for the Conclusions register (the M802 Director preference), final navigation and hash check, FullHD and laptop screenshots | same |
