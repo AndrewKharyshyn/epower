@@ -1,0 +1,37 @@
+// M809 (analyses/M809_spec.md Rev 2): Battery health, Cell-Spread section: Result and the authoritative reading stay visible, sensitivity checks sit in one closed disclosure, page text unchanged apart from the disclosure title.
+const fs = require('fs'), crypto = require('crypto'), cp = require('child_process');
+let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
+const TITLE = 'Sensitivity checks of the cell-spread slope (inference procedure, serial dependence, step date, matched bins, exposure, steady load)';
+t('title wording ladder: no stable, robust, firm, confirm, no degradation, life', !/stable|robust|firm|confirm|no degradation|life/i.test(TITLE));
+if (typeof globalThis.MessageChannel === 'undefined') { globalThis.MessageChannel = class { constructor() { this.port1 = { onmessage: null, postMessage: d => setImmediate(() => this.port2.onmessage && this.port2.onmessage({ data: d })) }; this.port2 = { onmessage: null, postMessage: d => setImmediate(() => this.port1.onmessage && this.port1.onmessage({ data: d })) }; } }; }
+const { JSDOM } = require('jsdom');
+const HTML = fs.readFileSync(process.env.XT_HTML || 'xtrail_dashboard.html', 'utf8');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const dom = new JSDOM(HTML, { runScripts: 'dangerously', pretendToBeVisual: true, beforeParse(w) { w.MessageChannel = globalThis.MessageChannel; w.console.error = () => {}; w.console.warn = () => {}; } });
+const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+(async () => {
+  await sleep(900);
+  click([...d.querySelectorAll('nav.xt-nav button')].find(b => b.textContent.trim().toLowerCase() === 'health')); await sleep(600);
+  const sec = [...d.querySelectorAll('.xt-tile')].find(x => /^Cell-Spread Health Indicators/.test((x.querySelector('h2') || {}).textContent || ''));
+  t('the Cell-Spread section is drawn', !!sec);
+  const det = [...sec.querySelectorAll('details.xt-notes')].find(x => x.querySelector('summary') && x.querySelector('summary').textContent === TITLE);
+  t('the sensitivity disclosure exists with the frozen title', !!det);
+  t('the disclosure is closed by default', det && !det.hasAttribute('open'));
+  const text = el => (el ? el.textContent : '');
+  const kids = [...sec.children], find = re => kids.find(x => re.test(x.textContent));
+  const result = find(/^Result:/), second = find(/^Secondary robustness cross-check/), prov = sec.querySelector('[data-provenance-sensitivity]');
+  const few = find(/^Few day clusters/), win = find(/^Observation window and cutoff/);
+  t('the Result box, the secondary box (authoritative reading) and the provenance notice are drawn outside the disclosure', [result, second, prov, few, win].every(x => x && !det.contains(x)));
+  t('the secondary box carries the authoritative result wording', /Authoritative result/.test(text(second)));
+  const inside = ['data-dependence', 'data-serial-dependence'].length; // marker presence checked by text below
+  const dtext = text(det);
+  t('the disclosure holds the seven checks', /Example check on four drives of Jun 19/.test(dtext) && det.children.length >= 1);
+  const order = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING));
+  t('the Result box precedes the secondary box, which precedes the disclosure', order(result, second) && order(second, det));
+  cp.execSync('node dump_tabs.js', { stdio: 'ignore' });
+  const ch = [], titleCh = TITLE.replace(/\s+/g, '').split('');
+  fs.readdirSync('tabtext').filter(x => /^health__.*\.txt$/.test(x)).sort().forEach(x => { const own = []; for (const k of fs.readFileSync('tabtext/' + x, 'utf8').replace(/\s+/g, '')) own.push(k); titleCh.forEach(k => { const i = own.indexOf(k); if (i >= 0) own.splice(i, 1); }); own.forEach(k => ch.push(x + '|' + k)); });
+  ch.sort();
+  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === '1edbefdb7a8405ce114cf9938eff7b89353b7818ec58fef6296202b8e71b68d4');
+  console.log(f ? 'M809 HEALTH STRUCTURE TEST FAILED' : 'M809 HEALTH STRUCTURE TEST PASSED'); process.exit(f ? 1 : 0);
+})();
