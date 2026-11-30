@@ -1006,7 +1006,7 @@ _all_t = " ".join(T.values())
 ok("A2 REQUIRED M364 qualified thesis wording present (consistent with ... not a test; described as a power buffer; Pack Energy per Cycle title)", all(x in _all_t for x in ("this reading is an interpretation, not a test", "it does not by itself establish it", "it does not by itself test the power-buffer description", "Crawl & Stop-Go — Pack Energy per Cycle", "described as a power buffer", "not tested against an alternative such as a controller SoC policy")))
 ok("A2 REQUIRED M364 conclusion scope is bound (S.dateRange and observed counts from cohortMeta), no typed season", "${S.dateRange}; ${S.cohortMeta?.warm?.observed" in _src and "warm and shoulder season" not in _src)
 _meas = [i + 1 for i, ln in enumerate(_src.split(chr(10))) if 'EvidenceBadge status="measured"' in ln]
-ok("A2 REQUIRED M364 badge audit: only the two non-thesis Measured badges (AFR, departure speed artefact; M624: the oil/coolant lag badge is Derived because coolant and oil are logged / app-calculated) and the register legend remain (%d: %s)" % (len(_meas), _meas), len(_meas) == 3)
+ok("A2 REQUIRED M364 badge audit: only the two non-thesis Measured badges (AFR, departure speed artefact; M624: the oil/coolant lag badge is Derived because coolant and oil are logged / app-calculated) remain; M818: the register legend no longer carries a Measured badge, its key lists Derived and Modelled with definitions (%d: %s)" % (len(_meas), _meas), len(_meas) == 2)
 # M363 (D-13 remainder + engine-cycling section text)
 _esr = json.load(open("summary_arrays.json", encoding="utf-8"))
 _det = _esr["engineStartRate"]["detector"]
@@ -1055,6 +1055,23 @@ if _pc and _ba:
     _th = {k: t for k, t in T.items() if k.startswith("thermal__") and not k.endswith("__compare")}
     ok("A2 REQUIRED M817 Thermal battery-vs-ambient section: definitions, below-ambient figures, peak deltas under both conventions and the disclosure equal the payload in every Thermal dump", bool(_th) and all(all(x in t.replace("\u00b0", "\u00b0") for x in _need) for t in _th.values()), [x[:40] for x in _need if not all(x in t for t in _th.values())])
     ok("A2 REQUIRED M817 Thermal battery-vs-ambient section: the typed range and its glosses are not rendered", all(not re.search(r"\+16 to \+26|long fast legs|Both are expected given the conditions|Pack-mean \(4-sensor\)", t) for t in _th.values()))
+# M818 (analyses/M818_spec.md Rev 2, Director wording): the Conclusions entries state the engine rotating-time rate with its interval, the gross-throughput ratio consistent with the charge ratio, the restart gate share and the speed-band SoC percentiles from the payload; no Measured badge remains on the tab.
+_er = A.get("engineRuntime"); _se = A.get("startEventReconcile"); _bi = A.get("bufferImpulse"); _sb = A.get("socBySpeed")
+_cc = {k: t for k, t in T.items() if k.startswith("conclusions__") and not k.endswith("__compare")}
+if _er and _se and _bi and _sb and _cc:
+    _ri = _er["rateIntervals"]["supportedOnPer10kKm"]
+    _w1 = "is %.1f h per 10,000 km of RPM-supported time (95%% day-clustered interval %.1f\u2013%.1f, %d days, %d drives)" % (_er["totals"]["supportedOnPer10kKm"], _ri["ci95"][0], _ri["ci95"][1], _ri["nDays"], _er["totals"]["nDrives"])
+    _w4 = "Engine restarts coincide with brief, bounded battery discharge impulses on %s%% of start triggers" % _se["bufferGatePct"]
+    _w4b = "Of {:,} start triggers, %s%% pass the buffer-impulse gate ({:,} detected events)".format(_se["nStartTriggers"], _bi["nEvents"]) % _se["bufferGatePct"]
+    _bd = _sb[4]; _w5 = "120+ km/h band pooled time-sample SoC median %s%% (IQR %s\u2013%s%%)" % (_bd[4], _bd[3], _bd[5])
+    ok("A2 REQUIRED M818 Conclusions: the engine rotating-time rate and interval, the restart gate share and counts and the speed-band SoC median and IQR equal the payload in every Conclusions dump",
+       all(_w1 in t and _w4 in t and _w4b in t and _w5 in t for t in _cc.values()), [x[:50] for x in (_w1, _w4, _w4b, _w5) if not all(x in t for t in _cc.values())])
+    def _ratio_ok(t):
+        m = re.search(r"Gross throughput \(charge plus discharge\) is ([0-9.]+) times gross discharge because charge and discharge are nearly equal \(charge/discharge ([0-9.]+)\)", t)
+        return bool(m) and abs(float(m.group(1)) - 1.0 - float(m.group(2))) <= 0.0015
+    ok("A2 REQUIRED M818 Conclusions: the gross-to-gross-discharge ratio equals 1 plus the charge-to-discharge ratio (the near-definitional reason is stated)", all(_ratio_ok(t) for t in _cc.values()))
+    ok("A2 REQUIRED M818 Conclusions: no Measured badge on the tab, the legend defines Derived and Modelled, and the engine-runtime entries do not claim a demand or speed association",
+       all("Measured" not in t and "Derived: computed from logged channels by a stated rule or selection." in t and not re.search(r"associated with demand", t) and "dependence on demand or road speed is not tested here" in t.lower().replace("dependence", "dependence") for t in _cc.values()))
 ok("A2 REQUIRED M361 Overview data-health line from meta.intakeAir (counts equal the payload; no cause language)", any(_ia_line in t for k, t in T.items() if k.startswith("overview__")))
 ok("A2 REQUIRED M361 Battery Thermal Pattern: availability sentence, per-class counts, pre-outage gap, pack probes use all drives", any(all(x in t for x in (_ia_line, "Drives with a value by thermal class: Warm %d of %d" % (_ia["byCohort"]["warm"]["nDrivesValid"], _ia["byCohort"]["warm"]["nDrives"]), "pre-outage figure", "the four pack probes use all drives")) for k, t in T.items() if k.startswith("thermal__") or k.startswith("charts__") or k.startswith("health__") or k.startswith("records__")))
 ok("A2 REQUIRED M361 Records intake rows: pre-outage scope and no routing wording", any("Pre-outage scope: drives up to %s" % _ia["lastValidDate"] in t and "among drives that carry a value" in t for k, t in T.items() if k.startswith("records__")))
