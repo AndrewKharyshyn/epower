@@ -1,0 +1,99 @@
+{
+ "drives": {
+  "none": 233,
+  "hp": 256,
+  "kW": 228
+ },
+ "census": {
+  "hp": {
+   "n_files": 256,
+   "top": [
+    [
+     63.75,
+     208
+    ],
+    [
+     63.8,
+     34
+    ],
+    [
+     53.2,
+     2
+    ]
+   ],
+   "step_median": 0.25
+  },
+  "kW": {
+   "n_files": 228,
+   "top": [
+    [
+     63.75,
+     159
+    ],
+    [
+     57.25,
+     3
+    ],
+    [
+     44.5,
+     3
+    ]
+   ],
+   "step_median": 0.25
+  }
+ },
+ "cells": {
+  "hp|fast": {
+   "n_state": 30434,
+   "ON": 29186,
+   "BELOW": 1248,
+   "NONE": 0,
+   "n_total_kept": 30434,
+   "below_ke_share": 0.0475483838238989,
+   "below_drives": 29,
+   "below_days": 17
+  },
+  "hp|slow": {
+   "n_state": 15076,
+   "ON": 11951,
+   "BELOW": 3125,
+   "NONE": 36,
+   "n_total_kept": 15112,
+   "below_ke_share": 0.15675601151516963,
+   "below_drives": 79,
+   "below_days": 25
+  },
+  "kW|fast": {
+   "n_state": 29270,
+   "ON": 17603,
+   "BELOW": 11667,
+   "NONE": 0,
+   "n_total_kept": 29270,
+   "below_ke_share": 0.30800658137402237,
+   "below_drives": 125,
+   "below_days": 33
+  },
+  "kW|slow": {
+   "n_state": 10338,
+   "ON": 8623,
+   "BELOW": 1715,
+   "NONE": 0,
+   "n_total_kept": 10338,
+   "below_ke_share": 0.1304069346993402,
+   "below_drives": 29,
+   "below_days": 14
+  }
+ },
+ "cell_kW_fast_10_20_55_66": {
+  "ON": {
+   "n": 968,
+   "drives": 30,
+   "days": 22
+  },
+  "BELOW": {
+   "n": 2704,
+   "drives": 61,
+   "days": 31
+  }
+ }
+}
