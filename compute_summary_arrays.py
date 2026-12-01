@@ -7663,6 +7663,7 @@ def _regime_daypermute_core(runs, n, n_perm=5000, seed=42, strata=None):
     S = obs_sum / obs_cnt
     rng = np.random.default_rng(seed)
     ge = 0
+    null_vals = []                                      # M821: the null statistic of every permutation (no extra rng call)
     for _ in range(n_perm):
         tot = 0.0
         for sh, groups in zip(shares, pos_by):
@@ -7671,10 +7672,15 @@ def _regime_daypermute_core(runs, n, n_perm=5000, seed=42, strata=None):
                 if len(g) >= 2:
                     order[g] = rng.permutation(g)
             tot += _daypermute_sim_sum(sh, order)[0]
+        null_vals.append(tot / obs_cnt)
         if tot / obs_cnt >= S - 1e-12:
             ge += 1
+    nv = np.asarray(null_vals, dtype=float)
     return {'statistic': S, 'p': (1 + ge) / (n_perm + 1), 'nPermutations': n_perm, 'seed': seed,
-            'nAcrossDayPairs': obs_cnt, 'nStrataWithTwoOrMoreBlocks': n_eff}
+            'nAcrossDayPairs': obs_cnt, 'nStrataWithTwoOrMoreBlocks': n_eff,
+            'nullMean': float(nv.mean()), 'nullSD': float(nv.std(ddof=1)) if len(nv) > 1 else None,
+            'nullQuantiles': {'q025': float(np.quantile(nv, 0.025, method='linear')), 'q975': float(np.quantile(nv, 0.975, method='linear'))},
+            'nNullGeObserved': int(ge), 'nNullTiesWithObserved': int(np.sum(np.abs(nv - S) <= 1e-12)), '_null': nv.tolist()}
 
 
 def _daypermute_descriptive(runs):
@@ -7714,9 +7720,12 @@ def _regime_transition_daypermute(dm, n_perm=5000, seed=42):
         return None
     s1 = _regime_daypermute_core(runs, n, n_perm, seed, 'week'); s2 = _regime_daypermute_core(runs, n, n_perm, seed, 'month')
     rnd = lambda r: None if r is None else {'statistic': round(r['statistic'], 5), 'p': round(r['p'], 5), 'nPermutations': r['nPermutations'], 'seed': r['seed'],
-                                            'nAcrossDayPairs': r['nAcrossDayPairs'], 'nStrataWithTwoOrMoreBlocks': r['nStrataWithTwoOrMoreBlocks']}
+                                            'nAcrossDayPairs': r['nAcrossDayPairs'], 'nStrataWithTwoOrMoreBlocks': r['nStrataWithTwoOrMoreBlocks'],
+                                            'nullMean': round(r['nullMean'], 5), 'nullSD': None if r['nullSD'] is None else round(r['nullSD'], 5),
+                                            'nullQuantiles': {k: round(v, 5) for k, v in r['nullQuantiles'].items()},
+                                            'nNullGeObserved': r['nNullGeObserved'], 'nNullTiesWithObserved': r['nNullTiesWithObserved']}
     P, W, M = rnd(prim), rnd(s1), rnd(s2)
-    return {'sourceSpec': 'analyses/M813_spec.md Rev 2',
+    return {'sourceSpec': 'analyses/M813_spec.md Rev 2', 'nullSummarySpec': 'analyses/M821_spec.md Rev 2 (null mean, SD and 2.5/97.5 % quantiles of the permutation statistic: where S falls under exchangeable day order, not an interval of S)',
             'statistic': 'mean consecutive-day similarity: 1 - total variation distance between the drive-type share vectors of consecutive day-blocks within a run',
             'null': 'order of the day-blocks permuted within each stratum of each run (day composition and internal order unchanged); one-sided; separate rng stream',
             'primary': dict(P, strata='run'), 'S1_isoWeek': dict(W, strata='run x ISO year-week'), 'S2_month': dict(M, strata='run x calendar month'),

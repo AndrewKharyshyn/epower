@@ -11901,7 +11901,15 @@
     "seed": 42,
     "nAcrossDayPairs": 138,
     "nStrataWithTwoOrMoreBlocks": 2,
-    "strata": "run"
+    "strata": "run",
+    "nullMean": 0.72483,
+    "nullSD": 0.01227,
+    "nullQuantiles": {
+     "q025": 0.70281,
+     "q975": 0.75038
+    },
+    "nNullGeObserved": 0,
+    "nNullTiesWithObserved": 0
    },
    "S1_isoWeek": {
     "statistic": 0.78654,
@@ -11910,7 +11918,15 @@
     "seed": 42,
     "nAcrossDayPairs": 138,
     "nStrataWithTwoOrMoreBlocks": 25,
-    "strata": "run x ISO year-week"
+    "strata": "run x ISO year-week",
+    "nullMean": 0.76697,
+    "nullSD": 0.00939,
+    "nullQuantiles": {
+     "q025": 0.74912,
+     "q975": 0.78631
+    },
+    "nNullGeObserved": 118,
+    "nNullTiesWithObserved": 0
    },
    "S2_month": {
     "statistic": 0.78654,
@@ -11919,7 +11935,15 @@
     "seed": 42,
     "nAcrossDayPairs": 138,
     "nStrataWithTwoOrMoreBlocks": 8,
-    "strata": "run x calendar month"
+    "strata": "run x calendar month",
+    "nullMean": 0.74815,
+    "nullSD": 0.01232,
+    "nullQuantiles": {
+     "q025": 0.72423,
+     "q975": 0.77315
+    },
+    "nNullGeObserved": 7,
+    "nNullTiesWithObserved": 0
    },
    "descriptive": {
     "withinDaySameStateShare": 0.838,
@@ -11947,7 +11971,8 @@
      "p": 0.00025,
      "nullPreserves": "each calendar day composition and the day order (labels shuffled within a day); tests within-day order only"
     }
-   }
+   },
+   "nullSummarySpec": "analyses/M821_spec.md Rev 2 (null mean, SD and 2.5/97.5 % quantiles of the permutation statistic: where S falls under exchangeable day order, not an interval of S)"
   }
  },
  "seasonalLife": {
