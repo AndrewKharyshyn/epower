@@ -31,7 +31,7 @@ Scope: the independent-audit implementation (reader-facing `xtrail_dashboard.htm
 | F11 | Owner question closed by M805 (Cross-vehicle tab) | M803 | M805 | done on merge |
 
 ## 3. Ingestion-gated and parked (unchanged, see `CLAUDE.md` and `docs/open_items.md`)
-M119 refit and the clean-room raw-to-master rebuild; regeneration stage MF; PCL-1 (not run); road-load versus fuel cross-validation (no vehicle road-load data); Wave E (BMS limits versus pack temperature) and the queued owner chart items of 2026-11-27 (status after M787 to be re-verified before work starts); the winter-engine-ambient spec (revisit at the 2027-02-11 look); M747 Stage 1 compute.
+M119 refit and the clean-room raw-to-master rebuild; regeneration stage MF; PCL-1 (not run); road-load versus fuel cross-validation (no vehicle road-load data); Wave E (BMS limits versus pack temperature: ALREADY BUILT as `bmsPowerMap` and `BmsPowerMapView`, M658/M779; merged with stage MF into one chart by M823, spec `analyses/M823_spec.md`) and the queued owner chart items of 2026-11-27 (status after M787 to be re-verified before work starts); the winter-engine-ambient spec (revisit at the 2027-02-11 look); M747 Stage 1 compute.
 
 ## 4. Rules that apply to every milestone
 Numbers from `S.*` keys only; wording ladder (no "typical", no "measured" for logged, app-calculated or model-derived quantities, "at least" for cloud movement, "not established" is not "no degradation", no battery-life conclusion); old wordings added to `language_gate.py` with the milestone id; the dashboard change rule (send the rendered file, commit with sources); one PR per milestone, merge commit, tag `M###`.
