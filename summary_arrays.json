@@ -71758,6 +71758,27 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-11-30T17:04:14.896770+00:00"
+  },
+  "bmsRegenState": {
+   "corpusHash": "d514d6009d6d9a0a168ad4fb09b9bb98",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "b25a29c7bcf2c4b9b9231421e1315502",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2026-12-01T09:42:28.778618+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
+   },
+   "computationStatus": "computed",
+   "computationStatusNote": "M825: derived by tools/m825_bms_regen_state.py from the raw possible-power channel, the v2 interval cache and drive_master.csv (spec analyses/M823_spec.md Rev 2); association only, display held",
+   "includedInReleaseAt": "2026-12-01T09:42:28.778618+00:00",
+   "computedAt": "2026-12-01T09:42:28.778618+00:00",
+   "inputBasis": {
+    "nDrives": 717,
+    "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   }
   }
  },
  "ambientTable": {
@@ -493249,5 +493270,792 @@
   },
   "scope": "descriptive sensitivity of the per-drive list on the Thermal tab; the registered values stay in the list; neither convention is preferred; the master T_pack_mean_max (Records) is not touched",
   "status": "report only; a redefinition would need its own spec, Director review and the owner's decision (all four of start, end, peak and minimum)"
+ },
+ "bmsRegenState": {
+  "spec": "analyses/M823_spec.md",
+  "specVersion": "Rev 2",
+  "methodVersion": "M825-r1",
+  "display": "held (not rendered; an audit and a Director ruling on the rendered text follow the next ingestion)",
+  "label": "BMS-reported possible input power (logged / app-calculated by the Car Scanner ELM OBD2 app) and the cadence-stratified native apparent KE recovery (assumed mass) of braking intervals on versus below its logged plateau; association only, not a temperature effect, no limit claim",
+  "definitions": {
+   "thresholdKw": {
+    "kW": 63.5,
+    "hp": 63.5
+   },
+   "thresholdBasis": "modal per-file plateau 63.75 kW minus one quantisation step 0.25 kW (analyses/M823_phase0.json)",
+   "ageRuleS": 30.0,
+   "ageSensitivitiesS": [
+    10.0,
+    60.0
+   ],
+   "partAFlagKw": 63.7,
+   "state": "ON: every held sample at or above the threshold; BELOW: any held sample below it; NONE: no sample held within the age rule (excluded)",
+   "stratum": "ev_rpm_dt_med_s < 1.0 s fast, otherwise slow",
+   "population": "all drives, non-trimmed v2 intervals (variant base); the on and below states are never contrasted or differenced",
+   "keWeight": "sum of iv_dv2 (speed-squared change)"
+  },
+  "census": {
+   "kW": {
+    "nDrives": 228,
+    "modalPlateauKw": 63.75,
+    "quantisationStepKw": 0.25,
+    "matchesFrozen": true
+   },
+   "hp": {
+    "nDrives": 256,
+    "modalPlateauKw": 63.75,
+    "quantisationStepKw": 0.25,
+    "matchesFrozen": true
+   }
+  },
+  "reconciliation": {
+   "driveMasterRows": 717,
+   "byCategory": {
+    "noChannel": 233,
+    "channel_hp": 256,
+    "channel_kW": 228
+   },
+   "closes": true
+  },
+  "eraStratum": {
+   "kW|fast": {
+    "coverage": {
+     "nIntervalsKept": 29270,
+     "nDrives": 167,
+     "nDays": 33,
+     "keWeightTotal": 2553874.0,
+     "states": {
+      "ON": {
+       "nIntervals": 17603,
+       "nDrives": 98,
+       "nDays": 29,
+       "keShare": 0.6919934186259776
+      },
+      "BELOW": {
+       "nIntervals": 11667,
+       "nDrives": 125,
+       "nDays": 33,
+       "keShare": 0.30800658137402237
+      },
+      "NONE": {
+       "nIntervals": 0,
+       "nDrives": 0,
+       "nDays": 0,
+       "keShare": 0.0
+      }
+     }
+    },
+    "belowKeShareOfIntervalsWithState": 0.30800658137402237,
+    "futility": {
+     "belowKeShare": 0.30800658137402237,
+     "belowDays": 33,
+     "keFloorShare": 0.02,
+     "daysFloor": 5,
+     "futile": false
+    },
+    "status": "computed",
+    "partB": {
+     "socBandPct": [
+      55.0,
+      66.0
+     ],
+     "nDaysOwn": 33,
+     "bootstrap": {
+      "draws": 4000,
+      "seed": 42,
+      "interval": "95% percentile, calendar day = cluster, ON and BELOW share the draws"
+     },
+     "byTempBin": {
+      "0–10°C": {
+       "ON": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "BELOW": {
+        "n": 357,
+        "nPlateau": 95,
+        "drives": 16,
+        "days": 11,
+        "eff": 51.79,
+        "ci95": [
+         40.15,
+         59.7
+        ],
+        "precisionHalfWidth": 9.78,
+        "massRange": [
+         50.98,
+         52.62
+        ],
+        "status": "supported"
+       },
+       "bothSupported": false
+      },
+      "10–20°C": {
+       "ON": {
+        "n": 767,
+        "nPlateau": 201,
+        "drives": 30,
+        "days": 22,
+        "eff": 54.08,
+        "ci95": [
+         48.35,
+         57.89
+        ],
+        "precisionHalfWidth": 4.77,
+        "massRange": [
+         53.24,
+         54.95
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 2214,
+        "nPlateau": 490,
+        "drives": 61,
+        "days": 31,
+        "eff": 60.55,
+        "ci95": [
+         57.1,
+         63.68
+        ],
+        "precisionHalfWidth": 3.29,
+        "massRange": [
+         59.66,
+         61.47
+        ],
+        "status": "supported"
+       },
+       "bothSupported": true
+      },
+      "20–30°C": {
+       "ON": {
+        "n": 4727,
+        "nPlateau": 1201,
+        "drives": 55,
+        "days": 24,
+        "eff": 62.95,
+        "ci95": [
+         60.01,
+         65.43
+        ],
+        "precisionHalfWidth": 2.71,
+        "massRange": [
+         62.09,
+         63.84
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 34,
+        "nPlateau": 9,
+        "drives": 7,
+        "days": 7,
+        "eff": 84.99,
+        "ci95": [
+         65.34,
+         93.8
+        ],
+        "precisionHalfWidth": 14.23,
+        "massRange": [
+         84.37,
+         85.62
+        ],
+        "status": "thin"
+       },
+       "bothSupported": false
+      },
+      "30–40°C": {
+       "ON": {
+        "n": 2036,
+        "nPlateau": 372,
+        "drives": 17,
+        "days": 9,
+        "eff": 66.24,
+        "ci95": [
+         62.4,
+         69.45
+        ],
+        "precisionHalfWidth": 3.53,
+        "massRange": [
+         65.91,
+         66.57
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      }
+     },
+     "nSupportedBothStates": 1
+    }
+   },
+   "kW|slow": {
+    "coverage": {
+     "nIntervalsKept": 10338,
+     "nDrives": 61,
+     "nDays": 15,
+     "keWeightTotal": 1342697.0,
+     "states": {
+      "ON": {
+       "nIntervals": 8623,
+       "nDrives": 50,
+       "nDays": 11,
+       "keShare": 0.8695930653006598
+      },
+      "BELOW": {
+       "nIntervals": 1715,
+       "nDrives": 29,
+       "nDays": 14,
+       "keShare": 0.1304069346993402
+      },
+      "NONE": {
+       "nIntervals": 0,
+       "nDrives": 0,
+       "nDays": 0,
+       "keShare": 0.0
+      }
+     }
+    },
+    "belowKeShareOfIntervalsWithState": 0.1304069346993402,
+    "futility": {
+     "belowKeShare": 0.1304069346993402,
+     "belowDays": 14,
+     "keFloorShare": 0.02,
+     "daysFloor": 5,
+     "futile": false
+    },
+    "status": "computed",
+    "partB": {
+     "socBandPct": [
+      55.0,
+      66.0
+     ],
+     "nDaysOwn": 14,
+     "bootstrap": {
+      "draws": 4000,
+      "seed": 42,
+      "interval": "95% percentile, calendar day = cluster, ON and BELOW share the draws"
+     },
+     "byTempBin": {
+      "0–10°C": {
+       "ON": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "BELOW": {
+        "n": 79,
+        "nPlateau": 31,
+        "drives": 5,
+        "days": 5,
+        "eff": 46.86,
+        "ci95": [
+         0.0,
+         51.43
+        ],
+        "precisionHalfWidth": 25.71,
+        "massRange": [
+         46.13,
+         47.62
+        ],
+        "status": "thin"
+       },
+       "bothSupported": false
+      },
+      "10–20°C": {
+       "ON": {
+        "n": 46,
+        "nPlateau": 15,
+        "drives": 5,
+        "days": 3,
+        "eff": 37.05,
+        "ci95": null,
+        "precisionHalfWidth": null,
+        "massRange": [
+         36.47,
+         37.64
+        ],
+        "status": "failed"
+       },
+       "BELOW": {
+        "n": 227,
+        "nPlateau": 33,
+        "drives": 15,
+        "days": 8,
+        "eff": 55.04,
+        "ci95": [
+         47.53,
+         61.38
+        ],
+        "precisionHalfWidth": 6.93,
+        "massRange": [
+         54.25,
+         55.86
+        ],
+        "status": "supported"
+       },
+       "bothSupported": false
+      },
+      "20–30°C": {
+       "ON": {
+        "n": 1094,
+        "nPlateau": 195,
+        "drives": 22,
+        "days": 8,
+        "eff": 64.26,
+        "ci95": [
+         59.56,
+         69.35
+        ],
+        "precisionHalfWidth": 4.89,
+        "massRange": [
+         63.37,
+         65.18
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      },
+      "30–40°C": {
+       "ON": {
+        "n": 1404,
+        "nPlateau": 194,
+        "drives": 29,
+        "days": 4,
+        "eff": 60.57,
+        "ci95": [
+         55.68,
+         62.59
+        ],
+        "precisionHalfWidth": 3.46,
+        "massRange": [
+         59.93,
+         61.23
+        ],
+        "status": "thin"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      }
+     },
+     "nSupportedBothStates": 0
+    }
+   },
+   "hp|fast": {
+    "coverage": {
+     "nIntervalsKept": 30434,
+     "nDrives": 100,
+     "nDays": 22,
+     "keWeightTotal": 2503471.0,
+     "states": {
+      "ON": {
+       "nIntervals": 29186,
+       "nDrives": 100,
+       "nDays": 22,
+       "keShare": 0.9524516161761011
+      },
+      "BELOW": {
+       "nIntervals": 1248,
+       "nDrives": 29,
+       "nDays": 17,
+       "keShare": 0.0475483838238989
+      },
+      "NONE": {
+       "nIntervals": 0,
+       "nDrives": 0,
+       "nDays": 0,
+       "keShare": 0.0
+      }
+     }
+    },
+    "belowKeShareOfIntervalsWithState": 0.0475483838238989,
+    "futility": {
+     "belowKeShare": 0.0475483838238989,
+     "belowDays": 17,
+     "keFloorShare": 0.02,
+     "daysFloor": 5,
+     "futile": false
+    },
+    "status": "computed",
+    "partB": {
+     "socBandPct": [
+      55.0,
+      66.0
+     ],
+     "nDaysOwn": 22,
+     "bootstrap": {
+      "draws": 4000,
+      "seed": 42,
+      "interval": "95% percentile, calendar day = cluster, ON and BELOW share the draws"
+     },
+     "byTempBin": {
+      "10–20°C": {
+       "ON": {
+        "n": 275,
+        "nPlateau": 46,
+        "drives": 11,
+        "days": 7,
+        "eff": 59.51,
+        "ci95": [
+         45.62,
+         67.18
+        ],
+        "precisionHalfWidth": 10.78,
+        "massRange": [
+         58.58,
+         60.47
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 142,
+        "nPlateau": 11,
+        "drives": 7,
+        "days": 6,
+        "eff": 66.22,
+        "ci95": [
+         47.9,
+         77.37
+        ],
+        "precisionHalfWidth": 14.74,
+        "massRange": [
+         65.18,
+         67.28
+        ],
+        "status": "thin"
+       },
+       "bothSupported": false
+      },
+      "20–30°C": {
+       "ON": {
+        "n": 3879,
+        "nPlateau": 999,
+        "drives": 50,
+        "days": 21,
+        "eff": 61.78,
+        "ci95": [
+         57.99,
+         65.12
+        ],
+        "precisionHalfWidth": 3.57,
+        "massRange": [
+         60.83,
+         62.76
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 74,
+        "nPlateau": 41,
+        "drives": 4,
+        "days": 4,
+        "eff": 54.95,
+        "ci95": [
+         0.02,
+         67.28
+        ],
+        "precisionHalfWidth": 33.63,
+        "massRange": [
+         54.09,
+         55.84
+        ],
+        "status": "thin"
+       },
+       "bothSupported": false
+      },
+      "30–40°C": {
+       "ON": {
+        "n": 6947,
+        "nPlateau": 1487,
+        "drives": 57,
+        "days": 19,
+        "eff": 63.8,
+        "ci95": [
+         61.73,
+         66.0
+        ],
+        "precisionHalfWidth": 2.14,
+        "massRange": [
+         62.93,
+         64.69
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      },
+      "40–50°C": {
+       "ON": {
+        "n": 406,
+        "nPlateau": 64,
+        "drives": 6,
+        "days": 2,
+        "eff": 62.84,
+        "ci95": null,
+        "precisionHalfWidth": null,
+        "massRange": [
+         62.22,
+         63.48
+        ],
+        "status": "failed"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      }
+     },
+     "nSupportedBothStates": 0
+    }
+   },
+   "hp|slow": {
+    "coverage": {
+     "nIntervalsKept": 15112,
+     "nDrives": 156,
+     "nDays": 27,
+     "keWeightTotal": 1642320.0,
+     "states": {
+      "ON": {
+       "nIntervals": 11951,
+       "nDrives": 138,
+       "nDays": 26,
+       "keShare": 0.8416569243509182
+      },
+      "BELOW": {
+       "nIntervals": 3125,
+       "nDrives": 79,
+       "nDays": 25,
+       "keShare": 0.15646098202542744
+      },
+      "NONE": {
+       "nIntervals": 36,
+       "nDrives": 1,
+       "nDays": 1,
+       "keShare": 0.0018820936236543426
+      }
+     }
+    },
+    "belowKeShareOfIntervalsWithState": 0.15675601151516963,
+    "futility": {
+     "belowKeShare": 0.15675601151516963,
+     "belowDays": 25,
+     "keFloorShare": 0.02,
+     "daysFloor": 5,
+     "futile": false
+    },
+    "status": "computed",
+    "partB": {
+     "socBandPct": [
+      55.0,
+      66.0
+     ],
+     "nDaysOwn": 26,
+     "bootstrap": {
+      "draws": 4000,
+      "seed": 42,
+      "interval": "95% percentile, calendar day = cluster, ON and BELOW share the draws"
+     },
+     "byTempBin": {
+      "10–20°C": {
+       "ON": {
+        "n": 391,
+        "nPlateau": 59,
+        "drives": 33,
+        "days": 18,
+        "eff": 56.64,
+        "ci95": [
+         50.17,
+         61.05
+        ],
+        "precisionHalfWidth": 5.44,
+        "massRange": [
+         55.76,
+         57.56
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 476,
+        "nPlateau": 53,
+        "drives": 33,
+        "days": 14,
+        "eff": 56.63,
+        "ci95": [
+         47.86,
+         66.0
+        ],
+        "precisionHalfWidth": 9.07,
+        "massRange": [
+         55.75,
+         57.55
+        ],
+        "status": "supported"
+       },
+       "bothSupported": true
+      },
+      "20–30°C": {
+       "ON": {
+        "n": 2416,
+        "nPlateau": 269,
+        "drives": 79,
+        "days": 24,
+        "eff": 66.09,
+        "ci95": [
+         63.48,
+         68.19
+        ],
+        "precisionHalfWidth": 2.36,
+        "massRange": [
+         65.05,
+         67.15
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 7,
+        "nPlateau": 0,
+        "drives": 3,
+        "days": 3,
+        "eff": 47.69,
+        "ci95": null,
+        "precisionHalfWidth": null,
+        "massRange": [
+         46.94,
+         48.45
+        ],
+        "status": "failed"
+       },
+       "bothSupported": false
+      },
+      "30–40°C": {
+       "ON": {
+        "n": 1650,
+        "nPlateau": 188,
+        "drives": 38,
+        "days": 13,
+        "eff": 63.86,
+        "ci95": [
+         59.5,
+         66.56
+        ],
+        "precisionHalfWidth": 3.53,
+        "massRange": [
+         62.98,
+         64.75
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      }
+     },
+     "nSupportedBothStates": 1
+    }
+   }
+  },
+  "decision": "Part B has at least two supported cells",
+  "sensitivities": {
+   "age10s": {
+    "kW|fast": {
+     "nBelow": 11661,
+     "nNone": 10
+    },
+    "kW|slow": {
+     "nBelow": 1653,
+     "nNone": 529
+    },
+    "hp|fast": {
+     "nBelow": 1248,
+     "nNone": 1
+    },
+    "hp|slow": {
+     "nBelow": 2826,
+     "nNone": 1243
+    }
+   },
+   "age60s": {
+    "kW|fast": {
+     "nBelow": 11667,
+     "nNone": 0
+    },
+    "kW|slow": {
+     "nBelow": 1715,
+     "nNone": 0
+    },
+    "hp|fast": {
+     "nBelow": 1248,
+     "nNone": 0
+    },
+    "hp|slow": {
+     "nBelow": 3125,
+     "nNone": 36
+    }
+   },
+   "partAFlag63.70kW": {
+    "kW|fast": {
+     "nBelow": 11776
+    },
+    "kW|slow": {
+     "nBelow": 1745
+    },
+    "hp|fast": {
+     "nBelow": 1295
+    },
+    "hp|slow": {
+     "nBelow": 3149
+    }
+   }
+  },
+  "disclosures": [
+   "Part B is an association: below-plateau states co-occur with cold, high SoC and preceding charge, and the comparison is unadjusted for speed and demand.",
+   "The two logger eras are never pooled or contrasted; the kW era coincides with the fast-polled regime; the B6 cadence-invariance check stays FAILED and is shown beside the regeneration chart.",
+   "An interval below the plateau is not evidence that the battery imposed a limit."
+  ],
+  "provenance": {
+   "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+   "extractorHash": "21ae05969782502f",
+   "scriptSha256": "ceb6d6e67d5595e99b96de416f1bf1de379263293c3a217585f6e6c10aa42b14",
+   "nDrivesWithChannel": 484
+  }
  }
 }
