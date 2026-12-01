@@ -1,0 +1,82 @@
+{
+ "spec": "analyses/M826_spec.md Rev 2",
+ "source": "tabtext/_leaf_candidates.json (dump_tabs.js)",
+ "statesScanned": 50,
+ "elementsScanned": 156997,
+ "candidateLeavesRaw": 885,
+ "candidateLeavesDistinct": 187,
+ "wordLeaves": {
+  "NaN": {
+   "nDistinctLeaves": 15,
+   "shortestLengths": [
+    908,
+    1272,
+    1350,
+    1351,
+    1352
+   ],
+   "shortest": [
+    "Eligibility aligned to canonical-clean (ens_outlier_v2) in M375 (a definition change, not a correction; the key nProduction now counts canonical-clean fuel-instrumented drives). Previous counts 261 / 260 / 2003.9 km (nProduction / nDrives / km), now 487 / 487 / 4325.0 km. Excluded fuel-instrumented drives: 20260513_182950 (urban, 20.7 km, f_gen NaN); 20260813_144601 (urban, 0.9 km, f_gen present). All-view corpus values are unchanged at published precision; Warm: corpus fuelChem 47.64 to 47.63; driveTypeSplit[0] fGen 0.3903 to 0.3899; driveTypeSplit[0] genToTraction 7.59 to 7.58; driveTypeSplit[0] km 993.1 to 992.2; driveTypeSplit[0] n 161 to 160; driveTypeSplit[0] tractionGross 19.45 to 19.44; flows engineLoss 30.49 to 30.48; flows fuelChem 47.64 to 47.63; flows genToTraction 9.08 to 9.07; kmProduction 1712.6 to 1711.7; nDrives 178 to 177; nProduction 178 to 177; Shoulder: nProduction 81 to 80.",
+    "Record run: ( urban , 3.41 km / 328 s, peak 69 km/h). — 9 channel-gated, 0 outlier-gated . The +/-3 s nearest-sample channel alignment and the symmetric 3 s state debounce can move the engine-off boundaries in either direction (an engine-on run shorter than 3 s inside an engine-off run is absorbed, which raises the EV share; an engine-off run shorter than 3 s inside an engine-on run is absorbed, which lowers it): every EV distance and time figure is an estimated RPM-defined engine-off share, not a one-sided bound. Detector settings (threshold, sample age, debounce, alignment) give a sensitivity range, not a confidence interval; unknown RPM is never counted as engine-off (M427, audit F04). Runs at the top of the distribution recover 30-50% of throughput as regen mid-run, so the observed maximum is not a buffer-drain range; runMaxUnassistedKm is. M62: the census rests on nValid of nDrives (supportPct); the balance is channel-gated. Drives whose ensemble outlier flags were never fitted (NaN) are treated as non-outliers and INCLUDED -- see nUnflaggedIncluded / kmUnflaggedIncluded for how much distance that assumption admits. The barometric PID is 1 kPa (~83 m) quantised and cannot resolve run-scale gradient, so no terrain attribution is made for long runs.",
+    "Record run: ( urban , 3.85 km / 263 s, peak 72 km/h). — 28 channel-gated, 1 outlier-gated ; 5 drives ( 19.7 km) carry no fitted outlier flag and are included as clean . The +/-3 s nearest-sample channel alignment and the symmetric 3 s state debounce can move the engine-off boundaries in either direction (an engine-on run shorter than 3 s inside an engine-off run is absorbed, which raises the EV share; an engine-off run shorter than 3 s inside an engine-on run is absorbed, which lowers it): every EV distance and time figure is an estimated RPM-defined engine-off share, not a one-sided bound. Detector settings (threshold, sample age, debounce, alignment) give a sensitivity range, not a confidence interval; unknown RPM is never counted as engine-off (M427, audit F04). Runs at the top of the distribution recover 30-50% of throughput as regen mid-run, so the observed maximum is not a buffer-drain range; runMaxUnassistedKm is. M62: the census rests on nValid of nDrives (supportPct); the balance is channel-gated. Drives whose ensemble outlier flags were never fitted (NaN) are treated as non-outliers and INCLUDED -- see nUnflaggedIncluded / kmUnflaggedIncluded for how much distance that assumption admits. The barometric PID is 1 kPa (~83 m) quantised and cannot resolve run-scale gradient, so no terrain attribution is made for long runs."
+   ]
+  },
+  "undefined": {
+   "nDistinctLeaves": 6,
+   "shortestLengths": [
+    92,
+    176,
+    176,
+    176,
+    184
+   ],
+   "shortest": [
+    "CAP_KWH=2.1 assumed (verified:false); the basis of the Nissan-published 2.1 kWh is undefined",
+    "The Kaplan-Meier (product-limit) estimate describes the time to 60 °C had the drive continued (route and load undefined); the observed share before key-off is shown beside it .",
+    "The Kaplan-Meier (product-limit) estimate describes the time to 70 °C had the drive continued (route and load undefined); the observed share before key-off is shown beside it ."
+   ]
+  },
+  "Infinity": {
+   "nDistinctLeaves": 0,
+   "shortestLengths": [],
+   "shortest": []
+  },
+  "null": {
+   "nDistinctLeaves": 34,
+   "shortestLengths": [
+    14,
+    24,
+    42,
+    42,
+    44
+   ],
+   "shortest": [
+    "null mechanism",
+    "white day effects (null)",
+    "Cold : not observed (n=0) — null, not zero"
+   ]
+  }
+ },
+ "ruleHits": {
+  "L1_or_L1node_or_L2": 0,
+  "examples": []
+ },
+ "pythonOriginTokenHits": {
+  "nan": 0,
+  "None": 0,
+  "inf": 0,
+  "-inf": 0
+ },
+ "pythonOriginTokensIncluded": true,
+ "proseSamples": [
+  "null mechanism",
+  "white day effects (null)",
+  "Cold : not observed (n=0) — null, not zero",
+  "CAP_KWH=2.1 assumed (verified:false); the basis of the Nissan-published 2.1 kWh is undefined",
+  "The Kaplan-Meier (product-limit) estimate describes the time to 70 °C had the drive continued (route and load undefined); the observed share before key-off is shown beside it .",
+  "The Kaplan-Meier (product-limit) estimate describes the time to 60 °C had the drive continued (route and load undefined); the observed share before key-off is shown beside it .",
+  "Eligibility aligned to canonical-clean (ens_outlier_v2) in M375 (a definition change, not a correction; the key nProduction now counts canonical-clean fuel-instrumented drives). Previous counts 261 / 260 / 2003.9 km (nProduction / nDrives / km), now 487 / 487 / 4325.0 km. Excluded fuel-instrumented drives: 20260513_182950 (urban, 20.7 km, f_gen NaN); 20260813_144601 (urban, 0.9 km, f_gen present). All-view corpus values are unchanged at published precision; Warm: corpus fuelChem 47.64 to 47.63; driveTypeSplit[0] fGen 0.3903 to 0.3899; driveTypeSplit[0] genToTraction 7.59 to 7.58; driveTypeSplit[0] km 993.1 to 992.2; driveTypeSplit[0] n 161 to 160; driveTypeSplit[0] tractionGross 19.45 to 19.44; flows engineLoss 30.49 to 30.48; flows fuelChem 47.64 to 47.63; flows genToTraction 9.08 to 9.07; kmProduction 1712.6 to 1711.7; nDrives 178 to 177; nProduction 178 to 177; Shoulder: nProduction 81 to 80.",
+  "Record run: ( urban , 3.41 km / 328 s, peak 69 km/h). — 9 channel-gated, 0 outlier-gated . The +/-3 s nearest-sample channel alignment and the symmetric 3 s state debounce can move the engine-off boundaries in either direction (an engine-on run shorter than 3 s inside an engine-off run is absorbed, which raises the EV share; an engine-off run shorter than 3 s inside an engine-on run is absorbed, which lowers it): every EV distance and time figure is an estimated RPM-defined engine-off share, not a one-sided bound. Detector settings (threshold, sample age, debounce, alignment) give a sensitivity range, not a confidence interval; unknown RPM is never counted as engine-off (M427, audit F04). Runs at the top of the distribution recover 30-50% of throughput as regen mid-run, so the observed maximum is not a buffer-drain range; runMaxUnassistedKm is. M62: the census rests on nValid of nDrives (supportPct); the balance is channel-gated. Drives whose ensemble outlier flags were never fitted (NaN) are treated as non-outliers and INCLUDED -- see nUnflaggedIncluded / kmUnflaggedIncluded for how much distance that assumption admits. The barometric PID is 1 kPa (~83 m) quantised and cannot resolve run-scale gradient, so no terrain attribution is made for long runs.",
+  "Record run: ( urban , 3.85 km / 263 s, peak 72 km/h). — 28 channel-gated, 1 outlier-gated ; 5 drives ( 19.7 km) carry no fitted outlier flag and are included as clean . The +/-3 s nearest-sample channel alignment and the symmetric 3 s state debounce can move the engine-off boundaries in either direction (an engine-on run shorter than 3 s inside an engine-off run is absorbed, which raises the EV share; an engine-off run shorter than 3 s inside an engine-on run is absorbed, which lowers it): every EV distance and time figure is an estimated RPM-defined engine-off share, not a one-sided bound. Detector settings (threshold, sample age, debounce, alignment) give a sensitivity range, not a confidence interval; unknown RPM is never counted as engine-off (M427, audit F04). Runs at the top of the distribution recover 30-50% of throughput as regen mid-run, so the observed maximum is not a buffer-drain range; runMaxUnassistedKm is. M62: the census rests on nValid of nDrives (supportPct); the balance is channel-gated. Drives whose ensemble outlier flags were never fitted (NaN) are treated as non-outliers and INCLUDED -- see nUnflaggedIncluded / kmUnflaggedIncluded for how much distance that assumption admits. The barometric PID is 1 kPa (~83 m) quantised and cannot resolve run-scale gradient, so no terrain attribution is made for long runs."
+ ]
+}

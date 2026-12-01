@@ -56,6 +56,7 @@ const click = el => el.dispatchEvent(new window.MouseEvent('click', { bubbles: t
     await sleep(60);
     { const cl = root.cloneNode(true); cl.querySelectorAll('script,style').forEach(x => x.remove());   // the same text the semantic gate dumps (root minus script and style)
       LT.leakContexts(cl.textContent).forEach(c => leakFails.push(`rendered tab '${lbl}' contains a leaked token: ...${c}...`)); }
+    LT.leafLeaks(root).forEach(x => leakFails.push(`rendered tab '${lbl}' has a leaf-level leaked token (${x.why}): ${x.text}`));   // M826
   }
   await sleep(200);
   const v2 = doc.body.innerHTML.includes('P(engine start next second)') ||
@@ -184,7 +185,7 @@ const click = el => el.dispatchEvent(new window.MouseEvent('click', { bubbles: t
         const b = byMode(m); if (!b || b.disabled) continue;
         const e0 = errors.length; click(b); await sleep(140);
         if (errors.length > e0) semFail.push(`cohort selector: console error on tab '${t}' in mode '${m}': ${errors[e0].slice(0, 120)}`);
-        { const cl0 = doc.getElementById('root').cloneNode(true); cl0.querySelectorAll('script,style').forEach(x => x.remove()); LT.leakContexts(cl0.textContent).forEach(c => semFail.push(`cohort selector: leaked token on tab '${t}' in mode '${m}': ...${c}...`)); }
+        { const cl0 = doc.getElementById('root').cloneNode(true); cl0.querySelectorAll('script,style').forEach(x => x.remove()); LT.leakContexts(cl0.textContent).forEach(c => semFail.push(`cohort selector: leaked token on tab '${t}' in mode '${m}': ...${c}...`)); } LT.leafLeaks(doc.getElementById('root')).forEach(x => semFail.push(`cohort selector: leaf-level leaked token (${x.why}) on tab '${t}' in mode '${m}': ${x.text}`));
         { const cl = doc.body.cloneNode(true); cl.querySelectorAll('script,style').forEach(x => x.remove()); const mm = (cl.textContent || '').match(/.{0,30}\\u[0-9a-fA-F]{4}.{0,15}/); if (mm) semFail.push(`literal unicode escape rendered on tab '${t}' mode '${m}': ...${mm[0]}...`); }
         if (m === 'compare') { kpiCiSeen += doc.querySelectorAll('[data-kpi-ci]').length; ecdfSeen += doc.querySelectorAll('[data-cmp-ecdf]').length; violinSeen += doc.querySelectorAll('[data-cmp-violin]').length; violinShapes += doc.querySelectorAll('[data-cmp-violin] polygon').length; }
       }

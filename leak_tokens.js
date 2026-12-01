@@ -14,4 +14,42 @@ function leakContexts(text) {
   return out;
 }
 function hasLeak(text) { return leakContexts(text).length > 0; }
-module.exports = { leakContexts, hasLeak, PATTERN: SPEC.pattern };
+// M826 (analyses/M826_spec.md Rev 2): leaf-level rules on an element's own text (shared definition: leak_tokens.json "leaf"; the semantic gate applies the same rules in Python to the candidates dump_tabs.js writes).
+const LEAF = SPEC.leaf;
+const escRe = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const wordRe = () => new RegExp(LEAF.wordPrefix + '(?:' + LEAF.shortWords.map(escRe).join('|') + ')' + LEAF.wordSuffix);
+const normText = t => String(t || '').replace(/\s+/g, ' ').trim();
+const cpLen = t => [...t].length;
+// reason ('L1', 'L1node', 'L2') or null for one leaf: own text and the list of its single text nodes
+function leafFlag(own, nodeTexts) {
+  const tokens = LEAF.l1Tokens.concat(LEAF.l1PythonTokens || []);
+  const o = normText(own);
+  if (tokens.includes(o)) return 'L1';
+  if ((nodeTexts || []).some(n => tokens.includes(normText(n)))) return 'L1node';
+  if (o && cpLen(o) <= LEAF.shortMax && wordRe().test(o)) return 'L2';
+  return null;
+}
+function leafOf(el) {
+  const nodes = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue);
+  return { own: normText(nodes.join(' ')), nodes: nodes.map(normText).filter(Boolean) };
+}
+function leafLeaks(root) {
+  const out = [];
+  for (const el of root.querySelectorAll('*')) {
+    if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+    const l = leafOf(el), why = leafFlag(l.own, l.nodes);
+    if (why) out.push({ why, text: l.own.slice(0, 120) });
+  }
+  return out;
+}
+// candidates for the Python gate: a broader case-insensitive prefilter than the rules (so the gate decides), plus the scan counters
+const CAND = /nan|undefined|infin|null|none|\binf\b|\[object|invalid date/i;
+function leafCandidates(root, tab, mode, acc) {
+  for (const el of root.querySelectorAll('*')) {
+    if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+    acc.elementsScanned++;
+    const l = leafOf(el);
+    if (l.own && (CAND.test(l.own) || l.nodes.some(n => CAND.test(n)))) acc.candidates.push({ tab, mode, text: l.own, nodeTexts: l.nodes.filter(n => CAND.test(n)) });
+  }
+}
+module.exports = { leakContexts, hasLeak, PATTERN: SPEC.pattern, leafFlag, leafLeaks, leafCandidates, normText };
