@@ -3,7 +3,7 @@
 const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
-// M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
+// M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
 const PIN_COMBINED = {
  "all": "c1c530cb60d4ab0d514b496da62828142ad9fe8f75ff936fa78cbaa92f593b37",
  "warm": "b0b57fe68387bacd45ccb3e43014c8f4975023af907b3c23c019cd5fe68b9cc4",
@@ -15,7 +15,7 @@ const PIN_OTHER = {
  "charts": "daf5cd392598e7f90f584d97b6c67e57a691d1d5a1f48854bb782a46f40f352c",
  "fuel": "259db5960e478cb95076e91114a27b08e9e673bdf19e1860a019aea4776fc45e",
  "highway vs city": "1d13de4a3967691ae2dab24c248b074b7ba098b2506e2f7205542acdcd92b8b6",
- "thermal": "60c9c91505f9963b0b342368d519b2256df688f5181cd154d65b58a14d164188",
+ "thermal": "d1cdb9842699897fb3d6c905d28e9f06d35b7836cead6d500e5bb827df6e143f",
  "records": "d3bbe458f098587de16818a5d47fbf3b38069c0d49a8a039970d3b935b02f5c2",
  "health": "f3573b2aee86a5ff3bd6f3bcded413925945ddec069618f7e565a43d6c0b47bb",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"

@@ -5,7 +5,7 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
-// M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
+// M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
   "all": "31e3b097ed961686603346c7c3c7d1fc83aa11191849b3c4aa00ec89f5c5a6be",
@@ -43,11 +43,11 @@ const PIN_OTHER = {
   "compare": "46414491f30101a670f21a5ad827842b63ebde0c7e40c4d6aacb62c6600a77dc"
  },
  "thermal": {
-  "all": "032928914508aa7cf435acf9b84651afa5c4447830d949f8ee6027b9a9caa694",
-  "warm": "715c55f7914d72fc934cc97d5de2d11a553d8daa18586b8eda90d76d0e966c02",
-  "shoulder": "715c55f7914d72fc934cc97d5de2d11a553d8daa18586b8eda90d76d0e966c02",
-  "cold": "86f2d89ebfebbbcf0c92f07c593748f5bd846c2b05791e32d66d34b20192cf14",
-  "compare": "f9d45da54d9c94683e2b39e17f19fd1b79abe5b0813bcf383c41cf3a778ca062"
+  "all": "d582b00f635dbc6ec36c39ccfa85ba8d0dc8155e7d7f654dfb6c2a3550ea3169",
+  "warm": "c0a9ef670964c0119ec79935a79a1555ce3a3f72f1ae98ea30a8cf2882a2f7a7",
+  "shoulder": "c0a9ef670964c0119ec79935a79a1555ce3a3f72f1ae98ea30a8cf2882a2f7a7",
+  "cold": "fbf69fcf0bab74f0dd28a53bc56daf405d84893b68e502a60ffc4f540331efb7",
+  "compare": "5792c93d5845dd9fe2e434144456746dc2098723b995544b3484e93fceb585cb"
  },
  "records": {
   "all": "04965199489af7b479e734a9e38ff8ecf0d83cc4803393a86c1336769f0c5016",

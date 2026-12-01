@@ -190,6 +190,7 @@ jobs:
           python tests/synthetic/test_fuel_headline.py
           python tests/synthetic/test_regime_daypermute.py
           python tests/synthetic/test_m821_null_summary.py
+          python tests/synthetic/test_s1_delta_interval.py
           python tests/synthetic/test_pm_peakmin_diagnostic.py
           python tests/synthetic/test_battery_ambient_peak.py
           python tests/synthetic/test_leak_tokens.py
