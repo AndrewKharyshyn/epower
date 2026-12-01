@@ -4,6 +4,7 @@
 // dispatchEvent(MouseEvent{bubbles:true}) rather than .click().
 const fs = require('fs');
 const { JSDOM } = require('jsdom');
+const LT = require('./leak_tokens.js');   // M820: the shared text-aware leaked-token check (the same pattern as the semantic gate)
 
 if (typeof globalThis.MessageChannel === 'undefined') {
   globalThis.MessageChannel = class {
@@ -39,10 +40,11 @@ const click = el => el.dispatchEvent(new window.MouseEvent('click', { bubbles: t
   }
   // tab buttons = the 10 capitalized nav buttons at the top
   const tabLabels = ['overview', 'charts', 'fuel', 'distribution', 'highway vs city', 'thermal',
-                     'records', 'health', 'methods', 'conclusions'];  // M810: conclusions stays last because the leaked-token check below reads the last rendered tab, and the Methods tab carries the (legitimate) prose word NaN of the moved Distribution sections
+                     'records', 'health', 'methods', 'conclusions'];
   const allBtns = () => Array.from(doc.querySelectorAll('button'));
   const tabButtons = allBtns().filter(b => tabLabels.includes(b.textContent.trim().toLowerCase()));
   let tabsClicked = 0, innerClicked = 0;
+  const leakFails = [];   // M820: leaked tokens found on any tab (merged into semFail below, which is declared after this loop)
   for (const lbl of tabLabels) {
     const btn = allBtns().find(b => b.textContent.trim().toLowerCase() === lbl);
     if (!btn) { console.error('FAIL: missing tab ' + lbl); continue; }
@@ -52,6 +54,8 @@ const click = el => el.dispatchEvent(new window.MouseEvent('click', { bubbles: t
     const inner = allBtns().filter(b => !tabLabels.includes(b.textContent.trim().toLowerCase()));
     for (const ib of inner.slice(0, 40)) { click(ib); innerClicked++; await sleep(20); }
     await sleep(60);
+    { const cl = root.cloneNode(true); cl.querySelectorAll('script,style').forEach(x => x.remove());   // the same text the semantic gate dumps (root minus script and style)
+      LT.leakContexts(cl.textContent).forEach(c => leakFails.push(`rendered tab '${lbl}' contains a leaked token: ...${c}...`)); }
   }
   await sleep(200);
   const v2 = doc.body.innerHTML.includes('P(engine start next second)') ||
@@ -67,6 +71,7 @@ const click = el => el.dispatchEvent(new window.MouseEvent('click', { bubbles: t
   // sentence; these checks assert scientific-content correctness.
   // ============================================================
   const semFail = [], semWarn = [];
+  leakFails.forEach(x => semFail.push(x));
 
   // -- (a) recover the inlined arrays object from the built HTML.
   // build_html.js injects `const arrays = <minified JSON>;` on its own line.
@@ -123,8 +128,7 @@ const click = el => el.dispatchEvent(new window.MouseEvent('click', { bubbles: t
 
   // (f) rendered-DOM hygiene: no leaked undefined/NaN/placeholder, no blank provenance.
   const rootText = (doc.getElementById('root') || {}).textContent || '';
-  const badTokens = ['undefined', 'NaN', 'Infinity', '${'];
-  badTokens.forEach(t => { if (rootText.includes(t)) semFail.push(`rendered DOM contains leaked token '${t}'`); });
+  // M820: the leaked-token check runs on every tab in the loop above and on every tab and cohort mode below (shared pattern, text-aware); the naive substring test of the last tab is retired.
   // blank release-provenance sentence: "... build time,  drives /  km, pipeline v."
   if (/build time,\s+drives\s*\/\s+km/.test(rootText))
     semFail.push('release-provenance sentence rendered BLANK (no corpus counts)');
@@ -180,6 +184,7 @@ const click = el => el.dispatchEvent(new window.MouseEvent('click', { bubbles: t
         const b = byMode(m); if (!b || b.disabled) continue;
         const e0 = errors.length; click(b); await sleep(140);
         if (errors.length > e0) semFail.push(`cohort selector: console error on tab '${t}' in mode '${m}': ${errors[e0].slice(0, 120)}`);
+        { const cl0 = doc.getElementById('root').cloneNode(true); cl0.querySelectorAll('script,style').forEach(x => x.remove()); LT.leakContexts(cl0.textContent).forEach(c => semFail.push(`cohort selector: leaked token on tab '${t}' in mode '${m}': ...${c}...`)); }
         { const cl = doc.body.cloneNode(true); cl.querySelectorAll('script,style').forEach(x => x.remove()); const mm = (cl.textContent || '').match(/.{0,30}\\u[0-9a-fA-F]{4}.{0,15}/); if (mm) semFail.push(`literal unicode escape rendered on tab '${t}' mode '${m}': ...${mm[0]}...`); }
         if (m === 'compare') { kpiCiSeen += doc.querySelectorAll('[data-kpi-ci]').length; ecdfSeen += doc.querySelectorAll('[data-cmp-ecdf]').length; violinSeen += doc.querySelectorAll('[data-cmp-violin]').length; violinShapes += doc.querySelectorAll('[data-cmp-violin] polygon').length; }
       }

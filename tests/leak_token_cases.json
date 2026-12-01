@@ -1,0 +1,50 @@
+{
+ "_note": "M820 parity table, read by tests/synthetic/test_leak_tokens.py and test_leak_tokens.js. prose: verbatim contexts from the rendered tab dumps (must NOT be flagged); leak: must be flagged; knownGap: NOT flagged by design in both engines (documented limit).",
+ "prose": [
+  "had the drive continued (route and load undefined); the observed share before k",
+  "semble outlier flags were never fitted (NaN) are treated as non-outliers ",
+  " 20260513_182950 (urban, 20.7 km, f_gen NaN); 20260813_144601 (urban, 0.9",
+  " cell-spread and resistance proxies) is NaN, f_domain is NaN (not False -",
+  "resistance proxies) is NaN, f_domain is NaN (not False -- the row lacks a",
+  "rows are excluded from the ML ensemble (NaN feature vector) rather than f",
+  "nce-proxy floor, so vsag_R_pack_mohm is NaN for this leg only (a genuine ",
+  "SAG_MIN_LOAD=15, so vsag_R_pack_mohm is NaN for this leg only (a genuine ",
+  " vreg load window resolved (vreg_R_pack NaN). Throughput 24.00/100km, net",
+  "1.5C, motor 81C. hub-adjusted spread is NaN for this leg (Huber down-weig",
+  "stent with the 23/194 corpus-wide Huber-NaN rate, not a new defect. D2 (1",
+  " vreg load window resolved (vreg_R_pack NaN). Loaded spread p95 19.2mV ra",
+  "nresolved. vsag_R_pack also unresolved (NaN) - no clean rest/load window ",
+  "n three contiguous supported bins or an undefined value)Later logs (2026-09-30 ",
+  "n three contiguous supported bins or an undefined value)an ordering of the logg",
+  "route and load undefined)",
+  "(an undefined value)",
+  "an undefined behaviour of the model",
+  "an undefined behavior",
+  "undefined by construction",
+  "undefined for this leg"
+ ],
+ "leak": [
+  "Value: NaN%",
+  "12 NaN kWh",
+  "NaN m\u03a9",
+  "NaN\u00b0C",
+  "(1.2\u2013NaN)",
+  "NaN, 4",
+  "NaN\u00a0%",
+  "-Infinity",
+  "Infinity",
+  "undefined%",
+  "undefined km",
+  "a bare undefined",
+  "${x}"
+ ],
+ "knownGap": [
+  "Loaded spread NaN mV.",
+  "share NaN%",
+  "(NaN%",
+  "ratio NaN (",
+  "p=NaN,",
+  "Valueundefined",
+  "RatioNaN%"
+ ]
+}

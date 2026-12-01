@@ -1,0 +1,5 @@
+{
+ "pattern": "\\bundefined\\b(?![- ]?(behaviou?r|by|for|value))(?<!load undefined)|(?<![A-Za-z(])(?<![A-Za-z_] )NaN(?=\\s?(%|kWh|km|mV|m\u03a9|\u00b0|/|\\)|\u2013|,\\s*\\d))|\\bInfinity\\b|\\$\\{",
+ "flags": "",
+ "note": "A leaked token is a rendered value, not the word used in prose. Flagged: any bare 'undefined' except before behaviour/behavior, by, for, value or after 'load ' (M779: 'an undefined value' is the verbatim wording of the bmsPowerMap monotone note); 'NaN' next to a number, unit or punctuation slot (percent, kWh, km, mV, m-omega, degree, slash, closing parenthesis, en dash, comma plus digit) when not preceded by a letter, a letter plus space or an opening parenthesis; any 'Infinity'; any '${'. Non-ASCII characters are \\u escapes (omega U+03A9, degree U+00B0, en dash U+2013): both Python re and JavaScript RegExp read them; no flags; every look-behind is fixed width. Known gaps (not flagged by design, pinned in tests/leak_token_cases.json): a leak glued to a letter or preceded by a word and a space, e.g. 'share NaN%'. M820 spec Rev 2."
+}
