@@ -1,0 +1,114 @@
+{
+ "spec": "analyses/M821_spec.md Rev 2",
+ "candidatesFrozenBeforeRun": [
+  "C0",
+  "C1",
+  "C2",
+  "C3",
+  "C5",
+  "C6a",
+  "C6b"
+ ],
+ "c4": "dropped (undefined as written)",
+ "inputs": {
+  "drives_float.csv": {
+   "sha256": "2b7ce0fb4274affe5c93e9db0b1d9f53deccd7028ed36a681c9206e3ee47a903",
+   "rows": 717
+  },
+  "build_float.py": {
+   "sha256": "e240c00b65a9f3da6f8ce4293305ae42c831cc48bf35e20610095557ce1e34c3"
+  },
+  "M815_record": {
+   "sha256": "749c9465160ad9c282d618ebe7bc4dc7014c66dddaa33ccef6ed0c939114771c"
+  }
+ },
+ "targetUnderTest": "the two M799 audit-prose counts (identifiers of retracted prose, not results)",
+ "candidates": {
+  "C0": {
+   "description": "recount on drives_float.csv floats: registered ties-to-even versus registered half-up",
+   "pm_start": {
+    "nChanged": 85,
+    "nCompared": 709
+   },
+   "pm_end": {
+    "nChanged": 66,
+    "nCompared": 709
+   },
+   "matches107and132": false
+  },
+  "C1": {
+   "description": "M815 reimplementation (read from the record): registered rule versus half-up",
+   "pm_start": {
+    "nChanged": 85,
+    "nCompared": 710
+   },
+   "pm_end": {
+    "nChanged": 66,
+    "nCompared": 710
+   },
+   "matches107and132": false
+  },
+  "C2": {
+   "description": "all-four floats: ties-to-even versus half-up",
+   "pm_start": {
+    "nChanged": 106,
+    "nCompared": 709
+   },
+   "pm_end": {
+    "nChanged": 85,
+    "nCompared": 709
+   },
+   "matches107and132": false
+  },
+  "C3": {
+   "description": "registered ties-to-even versus all-four half-up (the combined change)",
+   "pm_start": {
+    "nChanged": 184,
+    "nCompared": 709
+   },
+   "pm_end": {
+    "nChanged": 192,
+    "nCompared": 709
+   },
+   "matches107and132": false
+  },
+  "C5": {
+   "description": "registered ties-to-even versus half-up applied to the mean pre-rounded to 0.1 C",
+   "pm_start": {
+    "nChanged": 85,
+    "nCompared": 709
+   },
+   "pm_end": {
+    "nChanged": 66,
+    "nCompared": 709
+   },
+   "matches107and132": false
+  },
+  "C6a": {
+   "description": "registered ties-to-even versus int(x + 0.5) (truncation toward zero)",
+   "pm_start": {
+    "nChanged": 85,
+    "nCompared": 709
+   },
+   "pm_end": {
+    "nChanged": 66,
+    "nCompared": 709
+   },
+   "matches107and132": false
+  },
+  "C6b": {
+   "description": "registered ties-to-even versus Decimal ROUND_HALF_UP (ties away from zero)",
+   "pm_start": {
+    "nChanged": 85,
+    "nCompared": 709
+   },
+   "pm_end": {
+    "nChanged": 66,
+    "nCompared": 709
+   },
+   "matches107and132": false
+  }
+ },
+ "anyMatch": false,
+ "closure": "not reproduced by the registered candidates C0 to C6; the defining comparison is unknown; do not cite; the script-written R-versus-H counts (M815) stand"
+}
