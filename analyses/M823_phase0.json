@@ -1,0 +1,843 @@
+{
+ "spec": "analyses/M823_spec.md Rev 2",
+ "specSha256": "708cbf8061764753e7a78a8dfa5f0a0327c7df78daac7ac17c657e60608b3b7a",
+ "scriptSha256": "5cf6b55b5845c4e225bdb20436e0525d8b6998dd12eded3b91957cadad610954",
+ "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+ "countsOnly": true,
+ "reconciliation": {
+  "driveMasterRows": 717,
+  "accounted": 717,
+  "closes": true,
+  "byCategory": {
+   "noChannel": 233,
+   "channel_hp": 256,
+   "channel_kW": 228
+  }
+ },
+ "channelCensus": {
+  "kW": {
+   "nDrives": 228,
+   "samplesPerDrive": {
+    "min": 15,
+    "median": 67.5,
+    "max": 1060
+   },
+   "sampleGapS": {
+    "p50": 7.640000000000327,
+    "p90": 11.419399999999975,
+    "p99": 14.28672000000001,
+    "shareAbove10s": 0.23142575774154722,
+    "shareAbove30s": 0.000109421162052741,
+    "shareAbove60s": 3.6473720684247e-05
+   },
+   "perFileMaximumKwModes": [
+    [
+     63.75,
+     159
+    ],
+    [
+     57.25,
+     3
+    ],
+    [
+     44.5,
+     3
+    ],
+    [
+     56.0,
+     3
+    ],
+    [
+     63.5,
+     3
+    ],
+    [
+     46.75,
+     3
+    ]
+   ],
+   "modalPlateauKw": 63.75,
+   "quantisationStepKw": 0.25
+  },
+  "hp": {
+   "nDrives": 256,
+   "samplesPerDrive": {
+    "min": 5,
+    "median": 54.0,
+    "max": 777
+   },
+   "sampleGapS": {
+    "p50": 6.698,
+    "p90": 11.971999999999994,
+    "p99": 14.364279999999994,
+    "shareAbove10s": 0.30036630036630035,
+    "shareAbove30s": 7.253472600007254e-05,
+    "shareAbove60s": 7.253472600007254e-05
+   },
+   "perFileMaximumKwModes": [
+    [
+     63.75,
+     208
+    ],
+    [
+     63.8,
+     34
+    ],
+    [
+     53.2,
+     2
+    ],
+    [
+     57.8,
+     2
+    ],
+    [
+     40.5,
+     1
+    ],
+    [
+     59.2,
+     1
+    ]
+   ],
+   "modalPlateauKw": 63.75,
+   "quantisationStepKw": 0.25
+  }
+ },
+ "frozenThresholdKw": {
+  "kW": 63.5,
+  "hp": 63.5
+ },
+ "partAFlagKw": 63.7,
+ "agePrimaryS": 30.0,
+ "kept": {
+  "nIntervalsAllDrives": 141108
+ },
+ "eraStratum": {
+  "kW|fast": {
+   "nIntervalsKept": 29270,
+   "nDrives": 167,
+   "nDays": 33,
+   "KEtotal_v2": 2553874.0,
+   "states": {
+    "ON": {
+     "nIntervals": 17603,
+     "nDrives": 98,
+     "nDays": 29,
+     "KEshare": 0.6919934186259776
+    },
+    "BELOW": {
+     "nIntervals": 11667,
+     "nDrives": 125,
+     "nDays": 33,
+     "KEshare": 0.30800658137402237
+    },
+    "NONE": {
+     "nIntervals": 0,
+     "nDrives": 0,
+     "nDays": 0,
+     "KEshare": 0.0
+    }
+   },
+   "BELOW_KEshareOfIntervalsWithState": 0.30800658137402237
+  },
+  "kW|slow": {
+   "nIntervalsKept": 10338,
+   "nDrives": 61,
+   "nDays": 15,
+   "KEtotal_v2": 1342697.0,
+   "states": {
+    "ON": {
+     "nIntervals": 8623,
+     "nDrives": 50,
+     "nDays": 11,
+     "KEshare": 0.8695930653006598
+    },
+    "BELOW": {
+     "nIntervals": 1715,
+     "nDrives": 29,
+     "nDays": 14,
+     "KEshare": 0.1304069346993402
+    },
+    "NONE": {
+     "nIntervals": 0,
+     "nDrives": 0,
+     "nDays": 0,
+     "KEshare": 0.0
+    }
+   },
+   "BELOW_KEshareOfIntervalsWithState": 0.1304069346993402
+  },
+  "hp|fast": {
+   "nIntervalsKept": 30434,
+   "nDrives": 100,
+   "nDays": 22,
+   "KEtotal_v2": 2503471.0,
+   "states": {
+    "ON": {
+     "nIntervals": 29186,
+     "nDrives": 100,
+     "nDays": 22,
+     "KEshare": 0.9524516161761011
+    },
+    "BELOW": {
+     "nIntervals": 1248,
+     "nDrives": 29,
+     "nDays": 17,
+     "KEshare": 0.0475483838238989
+    },
+    "NONE": {
+     "nIntervals": 0,
+     "nDrives": 0,
+     "nDays": 0,
+     "KEshare": 0.0
+    }
+   },
+   "BELOW_KEshareOfIntervalsWithState": 0.0475483838238989
+  },
+  "hp|slow": {
+   "nIntervalsKept": 15112,
+   "nDrives": 156,
+   "nDays": 27,
+   "KEtotal_v2": 1642320.0,
+   "states": {
+    "ON": {
+     "nIntervals": 11951,
+     "nDrives": 138,
+     "nDays": 26,
+     "KEshare": 0.8416569243509182
+    },
+    "BELOW": {
+     "nIntervals": 3125,
+     "nDrives": 79,
+     "nDays": 25,
+     "KEshare": 0.15646098202542744
+    },
+    "NONE": {
+     "nIntervals": 36,
+     "nDrives": 1,
+     "nDays": 1,
+     "KEshare": 0.0018820936236543426
+    }
+   },
+   "BELOW_KEshareOfIntervalsWithState": 0.15675601151516963
+  }
+ },
+ "futility": {
+  "kW|fast": {
+   "belowKEshare": 0.30800658137402237,
+   "belowDays": 33,
+   "passesKEfloor": true,
+   "passesDaysFloor": true,
+   "futile": false
+  },
+  "kW|slow": {
+   "belowKEshare": 0.1304069346993402,
+   "belowDays": 14,
+   "passesKEfloor": true,
+   "passesDaysFloor": true,
+   "futile": false
+  },
+  "hp|fast": {
+   "belowKEshare": 0.0475483838238989,
+   "belowDays": 17,
+   "passesKEfloor": true,
+   "passesDaysFloor": true,
+   "futile": false
+  },
+  "hp|slow": {
+   "belowKEshare": 0.15675601151516963,
+   "belowDays": 25,
+   "passesKEfloor": true,
+   "passesDaysFloor": true,
+   "futile": false
+  }
+ },
+ "cells": {
+  "soc55to66": {
+   "cells": [
+    {
+     "era": "kW",
+     "stratum": "fast",
+     "tempBin": "0–10°C",
+     "ON": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "BELOW": {
+      "n": 452,
+      "drives": 16,
+      "days": 11
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "kW",
+     "stratum": "fast",
+     "tempBin": "10–20°C",
+     "ON": {
+      "n": 968,
+      "drives": 30,
+      "days": 22
+     },
+     "BELOW": {
+      "n": 2704,
+      "drives": 61,
+      "days": 31
+     },
+     "NONE": 0,
+     "supportedBothStates": true
+    },
+    {
+     "era": "kW",
+     "stratum": "fast",
+     "tempBin": "20–30°C",
+     "ON": {
+      "n": 5928,
+      "drives": 56,
+      "days": 24
+     },
+     "BELOW": {
+      "n": 43,
+      "drives": 7,
+      "days": 7
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "kW",
+     "stratum": "fast",
+     "tempBin": "30–40°C",
+     "ON": {
+      "n": 2408,
+      "drives": 17,
+      "days": 9
+     },
+     "BELOW": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "kW",
+     "stratum": "slow",
+     "tempBin": "0–10°C",
+     "ON": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "BELOW": {
+      "n": 110,
+      "drives": 5,
+      "days": 5
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "kW",
+     "stratum": "slow",
+     "tempBin": "10–20°C",
+     "ON": {
+      "n": 61,
+      "drives": 5,
+      "days": 3
+     },
+     "BELOW": {
+      "n": 260,
+      "drives": 15,
+      "days": 8
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "kW",
+     "stratum": "slow",
+     "tempBin": "20–30°C",
+     "ON": {
+      "n": 1289,
+      "drives": 22,
+      "days": 8
+     },
+     "BELOW": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "kW",
+     "stratum": "slow",
+     "tempBin": "30–40°C",
+     "ON": {
+      "n": 1598,
+      "drives": 29,
+      "days": 4
+     },
+     "BELOW": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "hp",
+     "stratum": "fast",
+     "tempBin": "10–20°C",
+     "ON": {
+      "n": 321,
+      "drives": 11,
+      "days": 7
+     },
+     "BELOW": {
+      "n": 153,
+      "drives": 7,
+      "days": 6
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "hp",
+     "stratum": "fast",
+     "tempBin": "20–30°C",
+     "ON": {
+      "n": 4878,
+      "drives": 50,
+      "days": 21
+     },
+     "BELOW": {
+      "n": 115,
+      "drives": 4,
+      "days": 4
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "hp",
+     "stratum": "fast",
+     "tempBin": "30–40°C",
+     "ON": {
+      "n": 8434,
+      "drives": 57,
+      "days": 19
+     },
+     "BELOW": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "hp",
+     "stratum": "fast",
+     "tempBin": "40–50°C",
+     "ON": {
+      "n": 470,
+      "drives": 6,
+      "days": 2
+     },
+     "BELOW": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "hp",
+     "stratum": "slow",
+     "tempBin": "10–20°C",
+     "ON": {
+      "n": 450,
+      "drives": 33,
+      "days": 18
+     },
+     "BELOW": {
+      "n": 529,
+      "drives": 33,
+      "days": 14
+     },
+     "NONE": 0,
+     "supportedBothStates": true
+    },
+    {
+     "era": "hp",
+     "stratum": "slow",
+     "tempBin": "20–30°C",
+     "ON": {
+      "n": 2685,
+      "drives": 79,
+      "days": 24
+     },
+     "BELOW": {
+      "n": 7,
+      "drives": 3,
+      "days": 3
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "hp",
+     "stratum": "slow",
+     "tempBin": "30–40°C",
+     "ON": {
+      "n": 1838,
+      "drives": 38,
+      "days": 13
+     },
+     "BELOW": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    }
+   ],
+   "nSupportedCellsBothStates": 2
+  },
+  "allSoc": {
+   "cells": [
+    {
+     "era": "kW",
+     "stratum": "fast",
+     "tempBin": "0–10°C",
+     "ON": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "BELOW": {
+      "n": 1146,
+      "drives": 20,
+      "days": 13
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "kW",
+     "stratum": "fast",
+     "tempBin": "10–20°C",
+     "ON": {
+      "n": 1560,
+      "drives": 49,
+      "days": 27
+     },
+     "BELOW": {
+      "n": 8608,
+      "drives": 100,
+      "days": 32
+     },
+     "NONE": 0,
+     "supportedBothStates": true
+    },
+    {
+     "era": "kW",
+     "stratum": "fast",
+     "tempBin": "20–30°C",
+     "ON": {
+      "n": 9911,
+      "drives": 57,
+      "days": 24
+     },
+     "BELOW": {
+      "n": 1787,
+      "drives": 33,
+      "days": 19
+     },
+     "NONE": 0,
+     "supportedBothStates": true
+    },
+    {
+     "era": "kW",
+     "stratum": "fast",
+     "tempBin": "30–40°C",
+     "ON": {
+      "n": 6037,
+      "drives": 18,
+      "days": 10
+     },
+     "BELOW": {
+      "n": 21,
+      "drives": 3,
+      "days": 2
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "kW",
+     "stratum": "slow",
+     "tempBin": "0–10°C",
+     "ON": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "BELOW": {
+      "n": 213,
+      "drives": 6,
+      "days": 6
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "kW",
+     "stratum": "slow",
+     "tempBin": "10–20°C",
+     "ON": {
+      "n": 158,
+      "drives": 9,
+      "days": 7
+     },
+     "BELOW": {
+      "n": 856,
+      "drives": 21,
+      "days": 10
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "kW",
+     "stratum": "slow",
+     "tempBin": "20–30°C",
+     "ON": {
+      "n": 2072,
+      "drives": 22,
+      "days": 8
+     },
+     "BELOW": {
+      "n": 260,
+      "drives": 11,
+      "days": 6
+     },
+     "NONE": 0,
+     "supportedBothStates": true
+    },
+    {
+     "era": "kW",
+     "stratum": "slow",
+     "tempBin": "30–40°C",
+     "ON": {
+      "n": 3776,
+      "drives": 30,
+      "days": 4
+     },
+     "BELOW": {
+      "n": 4,
+      "drives": 1,
+      "days": 1
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "hp",
+     "stratum": "fast",
+     "tempBin": "10–20°C",
+     "ON": {
+      "n": 555,
+      "drives": 13,
+      "days": 9
+     },
+     "BELOW": {
+      "n": 194,
+      "drives": 7,
+      "days": 6
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "hp",
+     "stratum": "fast",
+     "tempBin": "20–30°C",
+     "ON": {
+      "n": 9321,
+      "drives": 51,
+      "days": 21
+     },
+     "BELOW": {
+      "n": 941,
+      "drives": 22,
+      "days": 15
+     },
+     "NONE": 0,
+     "supportedBothStates": true
+    },
+    {
+     "era": "hp",
+     "stratum": "fast",
+     "tempBin": "30–40°C",
+     "ON": {
+      "n": 18298,
+      "drives": 60,
+      "days": 19
+     },
+     "BELOW": {
+      "n": 110,
+      "drives": 9,
+      "days": 7
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "hp",
+     "stratum": "fast",
+     "tempBin": "40–50°C",
+     "ON": {
+      "n": 976,
+      "drives": 8,
+      "days": 3
+     },
+     "BELOW": {
+      "n": 0,
+      "drives": 0,
+      "days": 0
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    },
+    {
+     "era": "hp",
+     "stratum": "slow",
+     "tempBin": "10–20°C",
+     "ON": {
+      "n": 797,
+      "drives": 48,
+      "days": 24
+     },
+     "BELOW": {
+      "n": 1435,
+      "drives": 49,
+      "days": 17
+     },
+     "NONE": 36,
+     "supportedBothStates": true
+    },
+    {
+     "era": "hp",
+     "stratum": "slow",
+     "tempBin": "20–30°C",
+     "ON": {
+      "n": 4222,
+      "drives": 85,
+      "days": 24
+     },
+     "BELOW": {
+      "n": 658,
+      "drives": 34,
+      "days": 20
+     },
+     "NONE": 0,
+     "supportedBothStates": true
+    },
+    {
+     "era": "hp",
+     "stratum": "slow",
+     "tempBin": "30–40°C",
+     "ON": {
+      "n": 3152,
+      "drives": 40,
+      "days": 13
+     },
+     "BELOW": {
+      "n": 12,
+      "drives": 3,
+      "days": 3
+     },
+     "NONE": 0,
+     "supportedBothStates": false
+    }
+   ],
+   "nSupportedCellsBothStates": 6
+  }
+ },
+ "sensitivities": {
+  "age10s": {
+   "kW|fast": {
+    "belowKEshare": 0.3079669451780562,
+    "nBelow": 11661,
+    "nNone": 10
+   },
+   "kW|slow": {
+    "belowKEshare": 0.13219070503795202,
+    "nBelow": 1653,
+    "nNone": 529
+   },
+   "hp|fast": {
+    "belowKEshare": 0.0475483838238989,
+    "nBelow": 1248,
+    "nNone": 1
+   },
+   "hp|slow": {
+    "belowKEshare": 0.154249253522395,
+    "nBelow": 2826,
+    "nNone": 1243
+   }
+  },
+  "age60s": {
+   "kW|fast": {
+    "belowKEshare": 0.30800658137402237,
+    "nBelow": 11667,
+    "nNone": 0
+   },
+   "kW|slow": {
+    "belowKEshare": 0.1304069346993402,
+    "nBelow": 1715,
+    "nNone": 0
+   },
+   "hp|fast": {
+    "belowKEshare": 0.0475483838238989,
+    "nBelow": 1248,
+    "nNone": 0
+   },
+   "hp|slow": {
+    "belowKEshare": 0.15675601151516963,
+    "nBelow": 3125,
+    "nNone": 36
+   }
+  },
+  "partAFlag63.70kW": {
+   "kW|fast": {
+    "belowKEshare": 0.3118458467410687,
+    "nBelow": 11776
+   },
+   "kW|slow": {
+    "belowKEshare": 0.1326561390991415,
+    "nBelow": 1745
+   },
+   "hp|fast": {
+    "belowKEshare": 0.048664434299418684,
+    "nBelow": 1295
+   },
+   "hp|slow": {
+    "belowKEshare": 0.15792241352489494,
+    "nBelow": 3149
+   }
+  }
+ },
+ "decision": "PASS: Phase 1 may proceed"
+}
