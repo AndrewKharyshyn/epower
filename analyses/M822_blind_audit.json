@@ -1,0 +1,30 @@
+{
+ "nRows": 4532210,
+ "nFiles": 709,
+ "nDays": 139,
+ "median": 2.5,
+ "p90": 4.25,
+ "max": 6.0,
+ "medianCI95": [
+  1.75,
+  3.0
+ ],
+ "p90CI95": [
+  3.75,
+  4.5
+ ],
+ "dayWeightedMedian": 1.0,
+ "dayWeightedMedianCI95": [
+  0.75,
+  1.0
+ ],
+ "notes": [
+  "717 master rows; 8 lack the HV temp sensor columns (not contributing); 709 files contribute.",
+  "raw filenames differ from drive_master names (20260511_185709.csv -> '2026-05-11 18-57-09.csv'; underscore variant -> space); mapped by name.",
+  "Gate before ffill: 4532210 rows; gate after ffill: 4532208 rows, identical stats and intervals; insensitive.",
+  "Values are quantised (0.25 C steps), so percentiles and CI bounds sit on the grid.",
+  "Unlimited-ffill sensitivity launched but not required; not reported.",
+  "Pooled median CI is wide vs day-weighted: pooled rows are dominated by long drives."
+ ],
+ "script": "analyses/M822_audit/audit.py"
+}

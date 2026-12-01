@@ -1076,8 +1076,14 @@ if _er and _se and _bi and _sb and _cc:
 _s1 = (A.get("eolBaselines") or {}).get("s1Delta"); _hb = A.get("thermalHighwayBand")
 if _s1 and _hb:
     _g = lambda v: "%g" % v
-    _need19 = ("Over {:,} logged rows from %s files with all four probes present, Sensor 1 minus the four-probe mean of the same row has median %s \u00b0C, 90th percentile %s \u00b0C and maximum %s \u00b0C (pooled rows, not weighted by drive or day; no interval).".format(_s1["nSamples"]) % (_s1["nFiles"], _g(_s1["medianC"]), _g(_s1["p90C"]), _g(_s1["maxC"])),
-               "the median over drives of the per-drive maximum gap is about %s\u00b0C, up to about %s\u00b0C." % (_g(_hb["gapMedianC"]), _g(_hb["gapMaxC"])))
+    _dc = _s1.get("dayClustered")                      # M822 (analyses/M822_spec.md Rev 2): the interval clause is bound to eolBaselines.s1Delta.dayClustered
+    _dsm = _dc["daySensitivity"]["medianOfDayMedians"] if _dc else None
+    _dsout = bool(_dc and (_dsm["point"] < _dc["median"]["lo"] or _dsm["point"] > _dc["median"]["hi"]))
+    _first19 = ("Over {:,} logged rows from %s files with all four probes present, Sensor 1 minus the four-probe mean of the same row has median %s \u00b0C (95%% day-clustered interval %s to %s \u00b0C over %s days), 90th percentile %s \u00b0C (interval %s to %s \u00b0C) and maximum %s \u00b0C (pooled rows weighted by logging cadence; no interval for the maximum; not a sensor measurement uncertainty).".format(_s1["nSamples"]) % (_s1["nFiles"], _g(_s1["medianC"]), _g(_dc["median"]["loR1"]), _g(_dc["median"]["hiR1"]), _dc["nDays"], _g(_s1["p90C"]), _g(_dc["p90"]["loR1"]), _g(_dc["p90"]["hiR1"]), _g(_s1["maxC"]))) if _dc else \
+        ("Over {:,} logged rows from %s files with all four probes present, Sensor 1 minus the four-probe mean of the same row has median %s \u00b0C, 90th percentile %s \u00b0C and maximum %s \u00b0C (pooled rows, not weighted by drive or day; no interval).".format(_s1["nSamples"]) % (_s1["nFiles"], _g(_s1["medianC"]), _g(_s1["p90C"]), _g(_s1["maxC"])))
+    _sens19 = (("The median of the per-day medians, with each day weighted equally, is %s \u00b0C (interval %s to %s \u00b0C), which lies outside the pooled-row interval: the pooled figure depends on how days are weighted." % (_g(_dsm["pointR1"]), _g(_dsm["loR1"]), _g(_dsm["hiR1"]))),) if _dsout else ()
+    _need19 = (_first19,) + _sens19 + (
+               "the median over drives of the per-drive maximum gap is about %s\u00b0C, up to about %s\u00b0C." % (_g(_hb["gapMedianC"]), _g(_hb["gapMaxC"])),)
     _th = {k: t for k, t in T.items() if k.startswith("thermal__") and not k.endswith("__compare")}
     ok("A2 REQUIRED M819 Thermal: the Sensor-1 minus four-probe-mean statistics and the per-drive maximum gap equal the payload in every Thermal dump; the typed range and the co-timed wording are not rendered",
        bool(_th) and all(all(x in t for x in _need19) and not re.search(r"cooler at equilibrium|co-timed hottest-probe|Measured at the same moment", t) for t in _th.values()), [x[:50] for x in _need19 if not all(x in t for t in _th.values())])

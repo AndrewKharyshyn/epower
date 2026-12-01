@@ -705,6 +705,8 @@ RULES = [
          rx=r"associated with demand related buffering behaviour rather than road speed|large relative to net discharge|each engine restart is buffered|covers the generator s spool up|designed operating ceiling not a fault|dwell time idling traffic not distance alone determines warm up|showed a bounded thermal ceiling|median session soc by speed band"),
     Rule("M819-sensor1-gap-wording", "regex", "M819 (spec analyses/M819_spec.md Rev 2, Director review): the Sensor-1 gap statements are bound to the payload and say what they are (rows with all four probes; the median over drives of the per-drive maximum gap to the pack mean); the typed range, the equilibrium claim, the co-timed and measured-at-the-same-moment wording and the claim that Sensor 1 is always the hottest are retired.",
          rx=r"runs 4 6 c cooler at equilibrium|see the 4 sensor chart above for the pack mean|measured at the same moment the gap between the hottest probe|sensor 1 is always the hottest|co timed hottest probe minus pack mean gap"),
+    Rule("M822-s1delta-no-interval", "regex", "M822 (spec analyses/M822_spec.md Rev 2, Director review): the Sensor-1 gap median and 90th percentile now carry a day-clustered interval; the old clause 'pooled rows, not weighted by drive or day; no interval' is retired for them (the maximum keeps 'no interval'); the interval is not a sensor measurement uncertainty and no equilibrium or typical wording is used.",
+         rx=r"pooled rows not weighted by drive or day no interval"),
 ]
 
 _SCAN_CACHE = {}

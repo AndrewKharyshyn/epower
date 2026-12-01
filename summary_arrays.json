@@ -16799,7 +16799,54 @@
    "medianC": 2.5,
    "p90C": 4.2,
    "maxC": 6.0,
-   "hottestPct": 87
+   "hottestPct": 87,
+   "dayClustered": {
+    "estimand": "pooled-row median and 90th percentile of Sensor 1 minus the four-probe mean of the same row (rows weighted by logging cadence); not a sensor measurement uncertainty",
+    "interval": "day-clustered percentile bootstrap, 95%, seed 42, 4000 draws; the interval is reported as computed (a degenerate or lattice-valued interval is not widened)",
+    "nRows": 4532208,
+    "nFiles": 709,
+    "nDrives": 709,
+    "nDays": 139,
+    "nUniqueValues": 28,
+    "median": {
+     "point": 2.5,
+     "lo": 1.75,
+     "hi": 3.0,
+     "pointR1": 2.5,
+     "loR1": 1.8,
+     "hiR1": 3.0
+    },
+    "p90": {
+     "point": 4.25,
+     "lo": 3.75,
+     "hi": 4.5,
+     "pointR1": 4.2,
+     "loR1": 3.8,
+     "hiR1": 4.5
+    },
+    "daySensitivity": {
+     "medianOfDayMedians": {
+      "point": 1.0,
+      "lo": 0.75,
+      "hi": 1.0,
+      "pointR1": 1.0,
+      "loR1": 0.8,
+      "hiR1": 1.0
+     },
+     "nDays": 139
+    },
+    "sourceSpec": "analyses/M822_spec.md Rev 2",
+    "accounting": {
+     "masterRows": 717,
+     "filesWithAllFourRows": 709,
+     "skipped": {
+      "loaderNone": 0,
+      "exception": 0,
+      "duplicateFile": 0,
+      "noAllFourRow": 8
+     }
+    }
+   }
   },
   "intakeBelowPackMedianC": 9.8,
   "gapP95Mv": 11.0,

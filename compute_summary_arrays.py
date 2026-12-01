@@ -3962,6 +3962,7 @@ class _RawAccum:
         self.eol_loaded = []        # spread mV samples at |I| > 50 A
         self.eol_rest = []          # spread mV samples at |I| < 5 A
         self.eol_s1d = []           # T1 - mean(T1..T4) per valid row (C)
+        self.eol_s1d_fn = []        # M822: the file of each eol_s1d array (day key for the day-clustered interval)
         self.eol_intkd = []         # pack mean - intake air per valid row (C)
         self.eol_spread_files = 0   # files contributing paired spread+I
         self.eol_temp_files = 0     # files contributing 4-sensor rows
@@ -4315,6 +4316,7 @@ class _RawAccum:
                 Mo43 = M43[ok43]
                 pk43 = Mo43.mean(axis=1)
                 self.eol_s1d.append((Mo43[:, 0] - pk43).astype(np.float32))
+                self.eol_s1d_fn.append(fn)
                 self.eol_temp_files += 1
                 if Tin is not None:
                     dd = pk43 - Tin.values[ok43]
@@ -5084,7 +5086,9 @@ class _RawAccum:
                                  if s1.size else None),
                         'hottestPct': (round(self.hot_count['T1']
                                              / self.hotcold_tot * 100)
-                                       if self.hotcold_tot else None)},
+                                       if self.hotcold_tot else None),
+                        'dayClustered': _s1_delta_interval_mod().day_clustered(
+                            self.eol_s1d, [_day_key(f) for f in self.eol_s1d_fn])},
             'intakeBelowPackMedianC': _q(ik, 50),
         }
         if eol['loaded']['p95Mv'] is not None and \
@@ -7735,6 +7739,16 @@ def _regime_transition_daypermute(dm, n_perm=5000, seed=42):
                              'keepStatementAsWritten': bool(P['p'] < 0.05 and W is not None and W['p'] < 0.05),
                              'rule': 'keep the synthesis statement as written only if the primary test and S1 both give p < 0.05; a failure is "not established at this support", never "absent"'},
             'scope': 'consecutive-day resemblance of drive-type composition across the logged period; does not separate slow drift from persistence (the primary null permutes days across the whole run); not an article figure'}
+
+
+def _s1_delta_interval_mod():
+    """M822: the shared day-clustered interval estimator (tools/s1_delta_interval.py), also used by the splice script (one estimator)."""
+    import sys as _sys_s1
+    _tools_s1 = _os_xf.path.join(_os_xf.path.dirname(_os_xf.path.abspath(__file__)), 'tools')
+    if _tools_s1 not in _sys_s1.path:
+        _sys_s1.path.insert(0, _tools_s1)
+    import s1_delta_interval as _s1i
+    return _s1i
 
 
 def _ambient_reader():
