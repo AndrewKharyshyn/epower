@@ -1275,6 +1275,12 @@ ok("C M465 urban contrast Cold cells carry no interval and no difference in the 
 LEAK = re.compile(json.load(open("leak_tokens.json", encoding="utf-8"))["pattern"])
 leak = [k for k, t in T.items() if LEAK.search(t)]
 ok("C no leaked NaN/undefined/Infinity in any tab/mode", not leak, str(leak[:4]))
+# M826 (analyses/M826_spec.md Rev 2): leaf-level rules (an element's own text; shared definition leak_tokens.json "leaf") applied in Python to the candidates that dump_tabs.js writes; a missing or empty file fails.
+import leaf_leaks as _LL
+_lc_p = P("tabtext/_leaf_candidates.json")
+_lc = json.load(open(_lc_p, encoding="utf-8")) if os.path.exists(_lc_p) else None
+_lc_ok, _lc_iss = _LL.check_candidates(_lc, list(T))
+ok("C M826 no leaked token at leaf level (exact NaN, undefined, Infinity, null, [object Object], Invalid Date as a whole text node; short leaf with NaN, undefined or Infinity) in any tab/mode", _lc_ok, _lc_iss[:4])
 
 # ---------- D. payload integrity ----------
 ok("D no record won by a canonically invalid drive",

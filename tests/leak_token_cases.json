@@ -26,11 +26,11 @@
  "leak": [
   "Value: NaN%",
   "12 NaN kWh",
-  "NaN m\u03a9",
-  "NaN\u00b0C",
-  "(1.2\u2013NaN)",
+  "NaN mΩ",
+  "NaN°C",
+  "(1.2–NaN)",
   "NaN, 4",
-  "NaN\u00a0%",
+  "NaN %",
   "-Infinity",
   "Infinity",
   "undefined%",
@@ -46,5 +46,44 @@
   "p=NaN,",
   "Valueundefined",
   "RatioNaN%"
+ ],
+ "leafProse": [
+  "null mechanism",
+  "white day effects (null)",
+  "Cold : not observed (n=0) — null, not zero",
+  "CAP_KWH=2.1 assumed (verified:false); the basis of the Nissan-published 2.1 kWh is undefined",
+  "The Kaplan-Meier (product-limit) estimate describes the time to 70 °C had the drive continued (route and load undefined); the observed share before key-off is shown beside it .",
+  "The Kaplan-Meier (product-limit) estimate describes the time to 60 °C had the drive continued (route and load undefined); the observed share before key-off is shown beside it .",
+  "Eligibility aligned to canonical-clean (ens_outlier_v2) in M375 (a definition change, not a correction; the key nProduction now counts canonical-clean fuel-instrumented drives). Previous counts 261 / 260 / 2003.9 km (nProduction / nDrives / km), now 487 / 487 / 4325.0 km. Excluded fuel-instrumented drives: 20260513_182950 (urban, 20.7 km, f_gen NaN); 20260813_144601 (urban, 0.9 km, f_gen present).",
+  "Record run: ( urban , 3.41 km / 328 s, peak 69 km/h). — 9 channel-gated, 0 outlier-gated . The +/-3 s nearest-sample channel alignment and the symmetric 3 s state debounce can move the engine-off boundaries in either direction (an engine-on run shorter than 3 s inside an engine-off run is absorbed, which raises the EV share; an engine-off run shorter than 3 s inside an engine-on run is absorbed, w",
+  "Record run: ( urban , 3.85 km / 263 s, peak 72 km/h). — 28 channel-gated, 1 outlier-gated ; 5 drives ( 19.7 km) carry no fitted outlier flag and are included as clean . The +/-3 s nearest-sample channel alignment and the symmetric 3 s state debounce can move the engine-off boundaries in either direction (an engine-on run shorter than 3 s inside an engine-off run is absorbed, which raises the EV sh"
+ ],
+ "leafLeak": [
+  "NaN",
+  "undefined",
+  "Infinity",
+  "-Infinity",
+  "null",
+  "[object Object]",
+  "Invalid Date",
+  "share NaN%",
+  "Loaded spread NaN mV.",
+  "ratio NaN (",
+  "p=NaN,",
+  "(NaN%",
+  "Rate: undefined",
+  "x Infinity y"
+ ],
+ "leafLeakNodeText": [
+  [
+   "Share ",
+   "NaN",
+   "% of drives and a long sentence that goes on for more than sixty characters so that only the single node rule applies"
+  ]
+ ],
+ "leafKnownGap": [
+  "Valueundefined",
+  "RatioNaN%",
+  "cell_NaN_total"
  ]
 }
