@@ -1,0 +1,16 @@
+{
+ "milestone": "M827",
+ "date": "2026-12-02",
+ "role": "research-director (Opus), brief of the main session (items I1-I8)",
+ "decision": "I2 accept (conditional scoped ack, M721 template); effective only after I3 passes",
+ "text": "M827 GTR family refresh. The f_gen >= 0.5 axis set is the same 6 axes as M721, each 0.000-0.001 lower; none crossed upward. Ack axis strings and fgen byte-exact from the stop record, bound to master MD5 and the O axes sha256.",
+ "conditions": [
+  "Ack takes effect only after I3 passes: alphaStar and nInfeasible on the pre-existing drives under the current code must equal the published 0.624/30, then the new drives alone with thermal class; blind audit for any estimate outside its previous CI.",
+  "(c) gtrClosure BASE day-clustered CI (seed 42, 4000 draws) contains 0.5, and closure f_gen stays inside its last published CI; otherwise STOP and re-brief.",
+  "Do not open or merge the PR until I1-I8 conditions hold."
+ ],
+ "wording": [
+  "f_gen is estimated/reconstructed/model-derived, never measured.",
+  "Point estimate near 0.5 within an interval that contains 0.5; side of 0.5 not established. Show CI and n."
+ ]
+}

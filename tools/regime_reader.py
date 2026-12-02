@@ -3,7 +3,10 @@ fast iff period < THRESHOLD_S (strict), slow iff period >= THRESHOLD_S, None for
 Threshold 1.10 s and the guard zone are the owner decision of M578 (analyses/M379_rev4_addendum.md), chosen post hoc; historical assignments are unchanged. Pure, no I/O.
 The window-median crossing test of tools/timing_support.py uses THRESHOLD_S only (window medians are not drive periods)."""
 THRESHOLD_S = 1.10
-GUARD_ZONE = (1.06, 1.135)
+# M827 (owner, Andrii chat 2026-12-01: every drive is fast or slow, no 'unclassified'; new guard zone left to the agent): three new periods (1.072, 1.087, 1.092 s) filled the
+# former zone [1.06, 1.135); the largest empty gap is now 1.092-1.137 s, so the 1.10 s threshold stays (no historical assignment changes) and the zone narrows to [1.095, 1.135).
+# Post hoc by construction (chosen after seeing the periods); the three drives are 'fast' by the unchanged strict rule.
+GUARD_ZONE = (1.095, 1.135)
 
 
 def regime_of(period):

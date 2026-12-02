@@ -9,9 +9,9 @@ sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import regime_reader as RR
 
 # ---- boundaries (strict '<' for fast, guard zone STOP, missing -> None)
-assert RR.THRESHOLD_S == 1.10 and RR.GUARD_ZONE == (1.06, 1.135)
-assert RR.regime_of(0.8) == "fast" and RR.regime_of(1.059) == "fast" and RR.regime_of(1.135) == "slow" and RR.regime_of(1.2) == "slow"
-for bad in (1.06, 1.0999, 1.10, 1.134):
+assert RR.THRESHOLD_S == 1.10 and RR.GUARD_ZONE == (1.095, 1.135)
+assert RR.regime_of(0.8) == "fast" and RR.regime_of(1.059) == "fast" and RR.regime_of(1.072) == "fast" and RR.regime_of(1.087) == "fast" and RR.regime_of(1.092) == "fast" and RR.regime_of(1.135) == "slow" and RR.regime_of(1.2) == "slow"
+for bad in (1.095, 1.0999, 1.10, 1.134):
     try:
         RR.regime_of(bad)
     except SystemExit as e:

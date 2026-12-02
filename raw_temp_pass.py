@@ -30,7 +30,7 @@ ALIASES = {
     "batt_intake": ["[BMS] HV Battery Intake Air Temperature (℃)"],
     "vcm_coolant": ["[VCM] HV Coolant Temperature (℃)"],
     "motor": ["[VCM] Traction motor temperature (℃)"],
-    "eng_oil": ["Температура олії у двигуні (℃)"],
+    "eng_oil": ["Температура олії у двигуні (℃)", "Температура моторної оливи (℃)"],   # M827: renamed from 2026-11-21
     "eng_coolant": ["Температура охолодної рідини (℃)"],
     # M710 (R4): vehicle speed, used ONLY to find the first movement for the native start rule (pack_temp_start_native_c)
     "spd_vcm": ["[VCM] Vehicle Speed (km/h)"],
