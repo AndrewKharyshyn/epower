@@ -18,6 +18,7 @@ DT_CAP=5.0
 # in all 491 earlier files that carry both (exact array equality, script-checked M827), so it is read as the flow channel when the old name is absent.
 FLOW_ALIAS='Миттєва витрата палива (л/год) (L/h)'
 OIL_ALIAS='Температура моторної оливи (℃)'     # M827: the oil-temperature PID renamed by the logger app from 2026-11-21 (never both in one file)
+OIL_ALIAS_ON=True      # M827: sensitivity switch (tools/m827_alias_sensitivity.py sets it False to show the closure without the oil rename; default True)
 
 def _ser(df,t,c):
     if c not in df.columns: return None
@@ -42,7 +43,7 @@ def load_drive(f, offset_A):
     df=pd.read_csv(BASE+f, low_memory=False, usecols=lambda c: c in _USECOLS)   # M383: only the channels this module reads
     t=_parse_time(df['time'])
     if CH['flow'] not in df.columns and FLOW_ALIAS in df.columns: df[CH['flow']]=df[FLOW_ALIAS]
-    if CH['oil'] not in df.columns and OIL_ALIAS in df.columns: df[CH['oil']]=df[OIL_ALIAS]
+    if OIL_ALIAS_ON and CH['oil'] not in df.columns and OIL_ALIAS in df.columns: df[CH['oil']]=df[OIL_ALIAS]
     flow=_ser(df,t,CH['flow'])
     if flow is None or len(flow)<10: return None
     g=flow.rename(columns={'v':'flow'})

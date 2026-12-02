@@ -702,6 +702,21 @@
    ]
   },
   {
+   "id": "alias_sensitivity",
+   "title": "M827: closure sensitivity to the logger-app channel renames (central vs oil rename not mapped), sibling key generatorTractionRecon.gtrClosure.aliasSensitivity; STOP if the central row does not reproduce the published closure headline (Director ruling analyses/M827_closure_director_ruling.json)",
+   "cmd": [
+    "python3",
+    "tools/m827_alias_sensitivity.py"
+   ],
+   "needs": [
+    "fgen_mix_standardised"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
    "id": "energy_support_ladder",
    "title": "M641: energy support-policy ladder (cap-at-c and drop-above-g re-integration with the pipeline's own integrator), per-drive support tag and coverage statement; per-drive known-answer against the stored discharge / charge columns (STOP on any mismatch); additive key energySupportLadder and the leaf energyUncertaintyMC.labelNumericalSensitivity (spec analyses/M641_spec.md Rev 1)",
    "cmd": [

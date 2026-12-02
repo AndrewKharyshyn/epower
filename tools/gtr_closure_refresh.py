@@ -17,7 +17,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 REL_BAND, ABS_BAND, ABS_SWITCH, NDAYS_BAND = 0.10, 0.01, 0.1, 0.20
 ALLOW = ["/generatorTractionRecon/gtrClosure", "/generatorTractionRecon/staleBlocks"]
-SIBLING_KEYS = ("fGenMixStandardised",)       # M741: sibling keys written INTO gtrClosure by a later stage (M639 stage fgen_mix_standardised); not part of this refresh: excluded from the diff, carried through the splice, recomputed by their own stage later in the same run
+SIBLING_KEYS = ("fGenMixStandardised", "aliasSensitivity")       # M741: sibling keys written INTO gtrClosure by a later stage (M639 stage fgen_mix_standardised); not part of this refresh: excluded from the diff, carried through the splice, recomputed by their own stage later in the same run
 DOC_LISTS = ("/scope/excludedNoBatteryInputs", "/scope/excludedWithoutPublishedRow", "/scope/publishedRowsWithFgenOne")
 UNITS = {"fractions": "0-1 unless the leaf name ends in Pct", "per100km": "kWh per 100 km", "scope": "counts, days, km"}
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
