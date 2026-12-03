@@ -106,6 +106,8 @@ if os.path.exists("summary_arrays.json") and os.path.exists("raw_manifest.json")
         C = copy.deepcopy(R)
         for k in deps:
             C["_artifactStamps"][k].update(corpusHash=new_master, generatedAt="2026-12-01T00:00:00+00:00", computationStatus="computed")
+            for _f in ("carriedForward", "basisNDrives"):                                   # M827: blocks that ship carried become computed in this synthetic pass
+                C["_artifactStamps"][k].pop(_f, None)
         stages = sorted({p for d in deps.values() for p in d["producerStages"]})
         envr = {"XT_RUN_STAGES_OK": ",".join(stages), "XT_RUN_STARTED_AT": "2026-12-01T00:00:00+00:00"}
         n1, _ = AP.derive_all(C, cfg, deps, new_master, new_manifest, envr, ROOT, False, None, "M999", None)

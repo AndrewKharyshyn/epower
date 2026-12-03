@@ -89,7 +89,11 @@ def verify_declared(A, cfg, deps, live_manifest, live_master=None, root=None):
             problems.append("%s: stamp not derived from the declared dependencies" % k); continue
         up = s.get("upstreamHashes") or {}
         # M519 (R01): the two stored representations of the identity must agree, and the stored master / input-file identities must equal the live ones (an uncomputed dependency change must not pass)
-        for a, b, what in ((di.get("corpusHash"), up.get("driveMasterMd5"), "corpusHash"), (di.get("configSectionHashes") or {}, up.get("configSectionHashes") or {}, "configSectionHashes"),
+        # M827: a block carried at an older corpus basis (computationStatus carriedForward) keeps the master of its OWN basis as upstreamHashes.driveMasterMd5 (stamp_basis.check requires it equal to
+        # inputBasis.masterMd5) while declaredIdentity.corpusHash stays the live master; for such a stamp the identity pair compared is (inputBasis.masterMd5, upstream), never a silent pass.
+        _carried = str(s.get("computationStatus", "")).startswith("carriedForward") and (s.get("inputBasis") or {}).get("masterMd5")
+        _up_ref = (s.get("inputBasis") or {}).get("masterMd5") if _carried else di.get("corpusHash")
+        for a, b, what in ((_up_ref, up.get("driveMasterMd5"), "corpusHash"), (di.get("configSectionHashes") or {}, up.get("configSectionHashes") or {}, "configSectionHashes"),
                            (di.get("inputFileMd5") or {}, up.get("inputFileMd5") or {}, "inputFileMd5")):
             if a != b:
                 problems.append("%s: declaredIdentity.%s and upstreamHashes disagree" % (k, what))
