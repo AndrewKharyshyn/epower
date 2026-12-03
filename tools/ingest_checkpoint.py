@@ -220,6 +220,7 @@ class Checkpoints:
         return v
 
     def _use_map_uncached(self, rel):
+        """M829 (audit C1): conservative. Whole file (None) unless every reference to the module in this file is a provable attribute use of an import alias."""
         try:
             tree = ast.parse(open(os.path.join(self.root, rel), encoding="utf-8", errors="replace").read())
         except (OSError, SyntaxError):
@@ -227,60 +228,100 @@ class Checkpoints:
         targets = {t: os.path.basename(t)[:-3] for t in NARROWED_MODULES}
         out, aliases, names = {}, {t: set() for t in NARROWED_MODULES}, {t: set() for t in NARROWED_MODULES}
         whole = set()
-        dynamic = any(isinstance(n, ast.Name) and n.id in _DYNAMIC or isinstance(n, ast.Attribute) and n.attr in _DYNAMIC for n in ast.walk(tree))
-        for n in ast.walk(tree):
+        nodes = list(ast.walk(tree))
+        dynamic = any(isinstance(n, ast.Name) and n.id in _DYNAMIC or isinstance(n, ast.Attribute) and n.attr in _DYNAMIC for n in nodes)
+        dynamic = dynamic or any(isinstance(n, ast.Attribute) and n.attr in ("modules", "__dict__") or isinstance(n, ast.Name) and n.id in ("inspect", "runpy", "importlib") for n in nodes)
+        for n in nodes:
             if isinstance(n, ast.Import):
                 for a in n.names:
                     for t, mod in targets.items():
-                        if a.name == mod or a.name == t[:-3].replace("/", "."):
-                            (aliases[t].add(a.asname) if a.asname else aliases[t].add(a.name)) if (a.asname or "." not in a.name) else whole.add(t)
-            elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0:
+                        dotted = t[:-3].replace("/", ".")
+                        if a.name == mod or a.name == dotted:
+                            if a.asname or "." not in a.name:
+                                aliases[t].add(a.asname or a.name)
+                            else:
+                                whole.add(t)                     # `import tools.stamp_common` without `as`: the use is `tools.stamp_common.x`
+            elif isinstance(n, ast.ImportFrom):
                 for t, mod in targets.items():
-                    if n.module in (mod, t[:-3].replace("/", ".")):
+                    pkg = os.path.dirname(t).replace("/", ".")
+                    if n.level and (n.module == mod or any(a.name == mod for a in n.names)):
+                        whole.add(t)                             # relative import of the module
+                    elif n.level == 0 and n.module in (mod, pkg + "." + mod):
                         for a in n.names:
                             if a.name == "*":
                                 whole.add(t)
                             else:
                                 names[t].add(a.name)
-                    elif n.module == os.path.dirname(t).replace("/", "."):          # from tools import stamp_common
-                        for a in n.names:
-                            if a.name == mod:
-                                aliases[t].add(a.asname or a.name)
-            elif isinstance(n, ast.Constant) and isinstance(n.value, str) and any(n.value.replace("\\", "/").endswith(mod + ".py") for mod in targets.values()):
-                whole.update(t for t, mod in targets.items() if n.value.replace("\\", "/").endswith(mod + ".py"))       # a file path in a string: not a provable import use (a bare module name is covered by `dynamic`)
-        attr_values = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name)}
+                    elif n.level == 0 and any(a.name == mod for a in n.names):
+                        if n.module == pkg:                      # from tools import stamp_common [as X]
+                            for a in n.names:
+                                if a.name == mod:
+                                    aliases[t].add(a.asname or a.name)
+                        else:
+                            whole.add(t)                         # the module reached through another package / module
+            elif isinstance(n, ast.Constant) and isinstance(n.value, str):
+                v = n.value.replace(chr(92), "/")
+                for t, mod in targets.items():
+                    if v == mod or v.endswith(mod + ".py") or v.endswith("/" + mod):
+                        whole.add(t)                             # a file path to the module as a string: not a provable import use (a bare module name is covered by the sys.modules / importlib / __import__ rule)
+            elif isinstance(n, ast.Attribute):
+                for t, mod in targets.items():
+                    if n.attr == mod:
+                        whole.add(t)                             # `pkg.stamp_common` / `a.stamp_common.x`: reached through another object
+        attr_values = {id(n.value) for n in nodes if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name)}
         for t in NARROWED_MODULES:
             al = aliases[t]
-            if t in whole or dynamic or (not al and not names[t]):
+            if t in whole or dynamic or (not al and not names[t]):          # an imported but never used alias is whole, never empty
                 out[t] = None
                 continue
-            used = set(names[t])
-            ok = True
-            for n in ast.walk(tree):
+            used, ok = set(names[t]), True
+            for n in nodes:
                 if isinstance(n, ast.Name) and n.id in al and id(n) not in attr_values:
                     ok = False
                 elif isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in al:
                     used.add(n.attr)
+            if al and not any(isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in al for n in nodes) and not names[t]:
+                ok = False
             out[t] = frozenset(used) if ok else None
         return out
 
     def _symbol_sha(self, rel, used):
-        """Hash of a module's used-symbol view: every top-level statement that is not a def or class (imports, constants, dispatch tables, the __main__ block, the docstring) plus the definitions reachable from `used`
-        through names (byte-exact source text, decorators included). A module that uses a dynamic-name facility, or cannot be parsed, hashes whole."""
+        """Hash of a module's used-symbol view: every top-level statement that is not a plain def (imports, constants, dispatch tables, the docstring) plus the plain definitions reachable from `used` through names,
+        in SOURCE ORDER with an excluded definition replaced by a placeholder of its name (byte-exact source text of what is kept). The `if __name__ == "__main__":` block never runs on import and is excluded.
+        M829 (audit C1): the module hashes WHOLE when it uses a decorator, a class, a call in a def's defaults or annotations, an `if __name__` test that is not a plain `==`, sys.modules / __dict__ / inspect,
+        a dynamic-name facility, or binds a name by both a def and an assignment (constructs whose import-time effects a name walk does not see), or cannot be parsed."""
         p = os.path.join(self.root, rel)
         text = open(p, encoding="utf-8", errors="replace", newline="").read()
         try:
             tree = ast.parse(text)
         except SyntaxError:
             return RJ._sha(p)
-        if any(isinstance(n, ast.Name) and n.id in _DYNAMIC or isinstance(n, ast.Attribute) and n.attr in _DYNAMIC for n in ast.walk(tree)):
+        walk = list(ast.walk(tree))
+        if any(isinstance(n, ast.Name) and n.id in _DYNAMIC or isinstance(n, ast.Attribute) and n.attr in _DYNAMIC for n in walk):
             return RJ._sha(p)
+        if any(isinstance(n, ast.Attribute) and n.attr in ("modules", "__dict__") or isinstance(n, ast.Name) and n.id in ("inspect", "runpy", "importlib") for n in walk):
+            return RJ._sha(p)
+        for n in walk:
+            if isinstance(n, ast.ClassDef) or isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.decorator_list:
+                return RJ._sha(p)
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+                dflt = list(n.args.defaults) + [d for d in n.args.kw_defaults if d is not None]
+                ann = [x for x in ([n.returns] if getattr(n, "returns", None) else []) + [a.annotation for a in n.args.args + n.args.kwonlyargs if a.annotation]]
+                if any(isinstance(x, ast.Call) for d in dflt + ann for x in ast.walk(d)):
+                    return RJ._sha(p)
+        defs = {n.name: n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+        bound = [t.id for n in tree.body if isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign)) for t in ((n.targets if isinstance(n, ast.Assign) else [n.target])) if isinstance(t, ast.Name)]
+        if any(b in defs for b in bound):
+            return RJ._sha(p)
+
+        def is_name_test(n):
+            return isinstance(n, ast.If) and isinstance(n.test, ast.Compare) and isinstance(n.test.left, ast.Name) and n.test.left.id == "__name__"
+        for n in tree.body:
+            if is_name_test(n) and not (len(n.test.ops) == 1 and isinstance(n.test.ops[0], ast.Eq) and isinstance(n.test.comparators[0], ast.Constant) and n.test.comparators[0].value == "__main__" and not n.orelse):
+                return RJ._sha(p)
         lines = text.splitlines(keepends=True)
-        defs = {n.name: n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
-        def is_main_block(n):               # `if __name__ == "__main__":` never runs when the module is imported
-            return (isinstance(n, ast.If) and isinstance(n.test, ast.Compare) and isinstance(n.test.left, ast.Name) and n.test.left.id == "__name__"
-                    and len(n.test.comparators) == 1 and isinstance(n.test.comparators[0], ast.Constant) and n.test.comparators[0].value == "__main__" and not n.orelse)
-        fixed = [n for n in tree.body if n not in defs.values() and not is_main_block(n)]
+        main_blocks = [n for n in tree.body if is_name_test(n)]
+        fixed = [n for n in tree.body if n not in defs.values() and n not in main_blocks]
 
         def refs(node):
             return {x.id for x in ast.walk(node) if isinstance(x, ast.Name)} | {x.attr for x in ast.walk(node) if isinstance(x, ast.Attribute)}
@@ -296,9 +337,15 @@ class Checkpoints:
             todo.extend(r for r in refs(defs[d]) if r in defs and r not in keep)
 
         def seg(n):
-            start = min([n.lineno] + [x.lineno for x in getattr(n, "decorator_list", [])])
-            return "".join(lines[start - 1:n.end_lineno])
-        parts = [("stmt", seg(n)) for n in fixed] + [("def", seg(defs[d])) for d in sorted(keep)]
+            return "".join(lines[n.lineno - 1:n.end_lineno])
+        parts = []
+        for n in tree.body:
+            if n in main_blocks:
+                parts.append(("main", ""))
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                parts.append(("def", seg(n)) if n.name in keep else ("skip", n.name))
+            else:
+                parts.append(("stmt", seg(n)))
         return _h("symbols", json.dumps(parts))
 
     def narrow_for(self, stage):

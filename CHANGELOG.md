@@ -1,3 +1,14 @@
+## M829 (2026-12-03): Ingestion tooling phase 1: raw pre-scan, weak-point register, dry tail, used-symbol chain keys, observer stages, nested-worktree guard fix
+
+**Rationale.** Owner wants an ingestion to pass in one flight: a discovery phase validates the new raw files and exercises every failure class seen before, and a fix of pure-check code must not restart the early chain (M827 repeated 1587 of 1820 minutes). R2 tools/raw_prescan.py, R5 analyses/ingest_failure_classes.json + tools/failure_register.py + tools/dry_tail.py, R4 used-symbol views of stamp_common/leaf_guard and observer stages in tools/ingest_checkpoint.py; guard fix; blind review applied; spec analyses/M829_spec.md; open questions: leaf_guard collectable, ingest_core keyed on leaf_guard_rules, one-time chain-key change (35 of 122 stages).
+
+**State.** `drive_master.csv` 717 rows, MD5 `d514d6009d6d9a0a168ad4fb09b9bb98`.
+
+**Delta flags.** none.
+
+**Files.** `analyses/M829_spec.md`, `tools/raw_prescan.py`, `tools/failure_register.py`, `tools/dry_tail.py`, `tools/ingest_checkpoint.py`, `tools/guard_paths.py`, `tools/run_ingest.py`, `tools/ingest_stages.json`.
+
+
 ## M826 (2026-12-01): Leaf-level leaked-token rules for the semantic gate and the jsdom validation (F24)
 
 **Rationale.** Closes the documented gap of the M820 text-aware pattern (a leak preceded by a word and a space, e.g. 'share NaN%'): rules on an element's own text, one shared definition (leak_tokens.json leaf): L1 exact whole text or single text node (NaN, undefined, Infinity, null, [object Object], Invalid Date, plus nan, None, inf, -inf because the inventory shows zero hits), L2 short leaf (60 code points or fewer) with NaN, undefined or Infinity as a whole word. validate_jsdom.js applies them on every tab and in the cohort loop; dump_tabs.js writes tabtext/_leaf_candidates.json and the semantic gate applies the rules in Python (a missing or empty file fails). Script-written inventory analyses/M826_inventory.json (50 states, 156,997 elements: zero hits; shortest prose leaf with NaN 908 characters, with undefined 92). Parity tests in both engines, negative control on a real DOM. Limits stated: glued tokens, SVG/chart ticks and attributes (F25), long leaves rely on the M820 pattern. Director review Rev 2 (analyses/M826_spec.md). Tooling only: no page, payload or figure change; drive_master.csv MD5 unchanged.

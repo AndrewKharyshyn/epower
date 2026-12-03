@@ -119,6 +119,66 @@ def part_symbols():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def part_fallbacks():
+    """Blind-review fixes (C1): constructs whose import-time effects a name walk does not see hash the WHOLE module (importer side and module side). Each case: the carry user of a verify-only edit must change."""
+    imp_cases = {                     # importer variants that must NOT get a narrowed view
+        "sysmod": "import stamp_common as sc\nimport sys\nsc.carry(1)\nsys.modules['stamp_common'].verify(1)\n",
+        "relative": "import stamp_common as sc\nsc.carry(1)\nfrom .stamp_common import verify\n",
+        "unused_alias": "import stamp_common as sc\n",
+        "via_other": "from a import stamp_common as X\nX.carry(1)\n",
+        "attr_chain": "import stamp_common as sc\nsc.carry(1)\nimport pkg\npkg.stamp_common.verify(1)\n",
+        "mflag": "import stamp_common as sc\nsc.carry(1)\nimport subprocess\nsubprocess.run(['python', '-m', 'stamp_common'])\n"}
+    mod_cases = {                     # module variants that must hash whole even for a clean importer
+        "decorator": SC.replace("def verify(x):", "@deco\ndef verify(x):").replace("LIMIT = 3\n", "LIMIT = 3\n\n\ndef deco(f):\n    return f\n"),
+        "classdef": SC.replace("def verify(x):", "class K:\n    y = _only_verify(1)\n\n\ndef verify(x):"),
+        "call_default": SC.replace("def verify(x):", "def verify(x, d=_helper(1)):"),
+        "name_test_ne": SC.replace('if __name__ == "__main__":', 'if __name__ != "__main__":'),
+        "def_and_assign": SC + "\nverify = None\n",
+        "sysmodules": SC.replace("def verify(x):\n    return _only_verify(x)", "def verify(x):\n    import sys\n    return sys.modules[__name__]"),
+        "dict_dispatch": SC.replace("def verify(x):\n    return _only_verify(x)", "def verify(x):\n    return globals()['_only_verify'](x)")}
+    for name, body in imp_cases.items():
+        tmp = tempfile.mkdtemp(prefix="xt_m829c_")
+        try:
+            tools = os.path.join(tmp, "tools")
+            T.write(os.path.join(tools, "stamp_common.py"), SC)
+            T.write(os.path.join(tools, "u.py"), body)
+            T.write(os.path.join(tools, "a.py"), "import stamp_common\n")          # a re-exporting module for the `from a import stamp_common` case
+            T.write(os.path.join(tools, "pkg.py"), "import stamp_common\n")
+            s = [{"id": "u", "cmd": ["python3", "tools/u.py"]}]
+            h1 = ICP.Checkpoints(tmp, s).code_hash(s[0])
+            sub(os.path.join(tools, "stamp_common.py"), "    return _only_verify(x)", "    return _only_verify(x) + 0")
+            assert ICP.Checkpoints(tmp, s).code_hash(s[0]) != h1, "importer variant %s must hash the whole module" % name
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    for name, body in mod_cases.items():
+        tmp = tempfile.mkdtemp(prefix="xt_m829c_")
+        try:
+            tools = os.path.join(tmp, "tools")
+            T.write(os.path.join(tools, "stamp_common.py"), body)
+            T.write(os.path.join(tools, "u.py"), USERS["a_carry"])
+            s = [{"id": "u", "cmd": ["python3", "tools/u.py"]}]
+            h1 = ICP.Checkpoints(tmp, s).code_hash(s[0])
+            t = open(os.path.join(tools, "stamp_common.py"), encoding="utf-8", newline="").read()
+            T.write(os.path.join(tools, "stamp_common.py"), t.replace("def verify(x", "def _unused_probe():\n    return 1\n\n\ndef verify(x", 1))
+            assert ICP.Checkpoints(tmp, s).code_hash(s[0]) != h1, "module variant %s must hash whole" % name
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    tmp = tempfile.mkdtemp(prefix="xt_m829c_")                # control: the clean module and importer still narrow, and the source order of the kept parts matters
+    try:
+        tools = os.path.join(tmp, "tools")
+        T.write(os.path.join(tools, "stamp_common.py"), SC)
+        T.write(os.path.join(tools, "u.py"), USERS["a_carry"])
+        s = [{"id": "u", "cmd": ["python3", "tools/u.py"]}]
+        h1 = ICP.Checkpoints(tmp, s).code_hash(s[0])
+        T.write(os.path.join(tools, "stamp_common.py"), SC.replace("def _only_verify(x):\n    return x - 1", "def _only_verify(x):\n    return x - 7"))
+        assert ICP.Checkpoints(tmp, s).code_hash(s[0]) == h1, "control: an unreachable definition does not change the carry user"
+        a, b = "def _helper(x):\n    return x + LIMIT\n\n\n", "def _only_verify(x):\n    return x - 1\n\n\n"
+        T.write(os.path.join(tools, "stamp_common.py"), SC.replace(a + b, b + a))
+        assert ICP.Checkpoints(tmp, s).code_hash(s[0]) != h1, "the order of definitions is part of the view (placeholders keep their place)"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def part_real_tree():
     """The real modules and stage scripts, copied into a temp root: the pure-check code is outside the early stages' view and the used code is inside it."""
     stages = {s["id"]: s for s in json.load(open(os.path.join(REPO, "tools", "ingest_stages.json"), encoding="utf-8"))["stages"]}
@@ -211,18 +271,20 @@ def part_stage_list():
                 if other["id"] == s["id"]:
                     continue
                 assert o not in other.get("cmd", []) and o not in (other.get("outputs") or []), "%s is read or written by %s" % (o, other["id"])
+            base = os.path.basename(o)[:-5]                      # the basename without .json: a reader that joins the path in pieces is caught too
             for root, _d, files in os.walk(REPO):
-                if any(x in root for x in (os.sep + ".git", "node_modules", os.sep + "runs", os.sep + "analyses")):
+                if any(x in root for x in (os.sep + ".git", "node_modules", os.sep + "runs")):
                     continue
                 for f in files:
-                    if f.endswith((".py", ".js", ".jsx", ".sh")) and f != "ingest_checkpoint.py":
+                    if f.endswith((".py", ".js", ".jsx", ".sh")) and f not in ("ingest_checkpoint.py", "dry_tail.py") and not f.startswith("test_") and "_spec" not in f and not (os.path.basename(root) == "analyses" and f[:1] == "M" and f[1:2].isdigit()):      # one-off milestone scripts of analyses/ (M649_edit2.py wrote the stage definition) are history, not readers
                         p = os.path.join(root, f)
                         txt = open(p, encoding="utf-8", errors="replace").read()
-                        assert o not in txt or f.startswith("test_") or f == "ingest_stages.json", "%s names the observer output %s" % (p, o)
+                        assert base not in txt, "%s names the observer output %s" % (p, o)
 
 
 def main():
     part_symbols()
+    part_fallbacks()
     part_real_tree()
     part_observer()
     part_stage_list()

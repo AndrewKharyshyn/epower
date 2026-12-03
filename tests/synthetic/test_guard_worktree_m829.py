@@ -30,7 +30,10 @@ def main():
         # the integrity-anchored patterns still apply inside a nested worktree (the hook entry point)
         hook = os.path.join(REPO, "tools", "guard_paths.py")
         raw_csv = os.path.join(wt, "raw", "2026-12-01 10-00-00.csv")
-        for p, want in ((raw_csv, 2), (raw_csv.replace(chr(92), "/"), 2), (os.path.join(wt, "drive_master.csv"), 2), (os.path.join(wt, "raw", "notes.txt"), 0)):
+        for p, want in ((raw_csv, 2), (raw_csv.replace(chr(92), "/"), 2), (os.path.join(wt, "drive_master.csv"), 2), (os.path.join(wt, "raw", "notes.txt"), 0),
+                     (os.path.join(wt, "Drive_Master.CSV"), 2), (os.path.join(wt, "drive_master.csv."), 2), (os.path.join(wt, "drive_master.csv::$DATA"), 2),
+                     (wt.replace(chr(92), "/") + "/raw/sub" + chr(92) + "x.csv", 2),            # blocked before M829 (the backslash was swallowed by [^/]+): still blocked
+                     (os.path.join(wt, "drive_master.csv.bak"), 0)):
             r = subprocess.run([sys.executable, hook], input=json.dumps({"tool_input": {"file_path": p}}), capture_output=True, text=True, encoding="utf-8")
             assert r.returncode == want, (p, r.returncode, r.stderr)
     finally:
