@@ -452,6 +452,8 @@ def guard(prev, cur, rules):
         for r in rules:
             b = match(r["pathTemplate"], p, bool(r.get("matchPrefix")))
             if b is not None and CONDITIONS[r["condition"]](prev, cur, p, b, r):
+                if "maxCount" in r and expected.get(r["id"], 0) >= r["maxCount"]:       # M827 (Director): a rule may carry a count bound; leaves beyond it are unexpected
+                    continue
                 expected[r["id"]] = expected.get(r["id"], 0) + 1
                 ok = True
                 break

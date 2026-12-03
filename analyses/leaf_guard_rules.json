@@ -1076,5 +1076,151 @@
   "prevNonEmpty": true,
   "curValue": [],
   "audit": "M725 independent audit; conditions tightened where the audit found them vacuous"
+ },
+ {
+  "id": "m827-soc-cold-candidate-shared-endpoint",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): the cold candidate of the stop side moved from level 12.5 C to 10.0 C (events 120 -> 122, days 34 -> 28) and the shared-endpoint counts of the previous candidate (level 15.0 C) are no longer defined for the new level (sharedEndpointC null). Index shift: a new colder level is the candidate; no S.* key binds nAtSharedEndpoint.",
+  "milestone": "M827",
+  "pathTemplate": "socHysteresisV2/tempLadderMonitor/sides/stop/coldCandidate/nAtSharedEndpoint/{key}",
+  "condition": "field_changed",
+  "maxCount": 2,
+  "entryDepth": 5,
+  "field": "level"
+ },
+ {
+  "id": "m827-between-drive-partial-month",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): the month 2026-11 became complete (drives 111 -> 187, driving days 20 -> 30, calendar days 20 -> 30) so the 'partial month' label is no longer produced.",
+  "milestone": "M827",
+  "pathTemplate": "betweenDriveLogging/months/{i}/labels/{i}",
+  "condition": "field_changed",
+  "maxCount": 1,
+  "entryDepth": 3,
+  "field": "labels",
+  "prevValue": [
+   "partial month"
+  ],
+  "curValue": []
+ },
+ {
+  "id": "m827-bms-degenerate-shrunk",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): with the added drives fewer BMS possible-power quantiles have a degenerate interval (the list of degenerate interval names is shorter and still non-empty; every kept name was already listed).",
+  "milestone": "M827",
+  "pathTemplate": "bmsPowerMap/eras/{key}/{key}/cells/{key}/degenerateIntervals/{i}",
+  "condition": "list_shortened_nonempty",
+  "maxCount": 7
+ },
+ {
+  "id": "m827-bms-ladder-degenerate-shrunk",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): as m827-bms-degenerate-shrunk, for the SoC 55-66 ladder rows.",
+  "milestone": "M827",
+  "pathTemplate": "bmsPowerMap/eras/{key}/{key}/ladderSoc55to66/{key}/degenerateIntervals/{i}",
+  "condition": "list_shortened_nonempty",
+  "maxCount": 2
+ },
+ {
+  "id": "m827-bms-ladder-reason",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): a SoC 55-66 ladder row crossed its support floor (14 drives on 10 days, status 'exploratory'; before 2 drives, 'not shown'), so the reason text is no longer produced.",
+  "milestone": "M827",
+  "pathTemplate": "bmsPowerMap/eras/{key}/{key}/ladderSoc55to66/{key}/reason",
+  "condition": "field_changed",
+  "maxCount": 2,
+  "entryDepth": 6,
+  "field": "status",
+  "prevValue": "not shown",
+  "curValueNot": "not shown"
+ },
+ {
+  "id": "m827-cellspread-variants-outside-v0",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): with the added rest windows fewer relaxation-sensitivity variants fall outside the V0 interval (the flag list is shorter and still non-empty).",
+  "milestone": "M827",
+  "pathTemplate": "cellSpreadRelaxationSensitivity/flags/{key}/variantOutsideV0Interval/{i}",
+  "condition": "list_shortened_nonempty",
+  "maxCount": 2
+ },
+ {
+  "id": "m827-powerduration-bracket-not-triggered",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): the no-interpolation bracket of the fast-stratum 120 s discharge window is no longer triggered (triggered true -> false), so its bracket list is empty.",
+  "milestone": "M827",
+  "pathTemplate": "powerDurationUninterrupted/strata/{key}/byW/{key}/{key}/bracketTriggered/brackets/{i}",
+  "condition": "field_changed",
+  "maxCount": 1,
+  "entryDepth": 7,
+  "field": "triggered",
+  "prevValue": true,
+  "curValue": false
+ },
+ {
+  "id": "m827-regen-v2-flagAbove100",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): the cold 110-120 km/h cell of the observed regeneration view now has n=6 on 2 drives (effective recovery 69-70 %, was one event at 111 %, status 'failed' unchanged), so the above-100 % flag is no longer set. Cell status stays 'failed' and is not displayed as an estimate; regen_std_state checked at this ingestion.",
+  "milestone": "M827",
+  "pathTemplate": "regenCaptureV2/cohorts/cold/views/speedStart/noSocCondition/110-120/flagAbove100",
+  "condition": "field_changed",
+  "maxCount": 1,
+  "entryDepth": 7,
+  "field": "eff"
+ },
+ {
+  "id": "m827-regen-v2-flagAbove100-cadence",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): as m827-regen-v2-flagAbove100, for the cadence-stratified fast-regime speed cells (noSocCondition and allSoc).",
+  "milestone": "M827",
+  "pathTemplate": "regenCaptureV2/cohorts/cold/cadence/byRegime/fast/speed/{key}/110-120/flagAbove100",
+  "condition": "field_changed",
+  "maxCount": 2,
+  "entryDepth": 9,
+  "field": "eff"
+ },
+ {
+  "id": "m827-regen-v2-flagAbove100-bridge",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): as m827-regen-v2-flagAbove100, for the instantaneous-binning bridge cell.",
+  "milestone": "M827",
+  "pathTemplate": "regenCaptureV2/cohorts/cold/bridge/S5_instantaneousBinning/bySpeed/110-120/flagAbove100",
+  "condition": "field_changed",
+  "maxCount": 1,
+  "entryDepth": 7,
+  "field": "eff"
+ },
+ {
+  "id": "m827-regen-temperature-dropped-groups",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): the 0-10 C temperature group is no longer dropped from the availability block (support crossed with the added cold drives); the dropped-group list is empty.",
+  "milestone": "M827",
+  "pathTemplate": "regenSocStandardized/cohorts/{key}/temperature/availability/droppedGroups/{i}",
+  "condition": "field_changed",
+  "maxCount": 2,
+  "entryDepth": 5,
+  "field": "droppedGroups",
+  "prevNonEmpty": true,
+  "curValue": []
+ },
+ {
+  "id": "m827-regen-display-temperature-dropped-groups",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): as m827-regen-temperature-dropped-groups, for the displayed fast-stratum standardized view.",
+  "milestone": "M827",
+  "pathTemplate": "regenDisplayV2/cohorts/{key}/strata/{key}/standardized/temperature/availability/droppedGroups/{i}",
+  "condition": "field_changed",
+  "maxCount": 1,
+  "entryDepth": 8,
+  "field": "droppedGroups",
+  "prevNonEmpty": true,
+  "curValue": []
+ },
+ {
+  "id": "m827-regen-speed-dropped-groups",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): the 10-20 km/h speed group is no longer dropped from the cold-cohort availability block (support crossed); the list is shorter and still non-empty.",
+  "milestone": "M827",
+  "pathTemplate": "regenSocStandardized/cohorts/{key}/speed/availability/droppedGroups/{i}",
+  "condition": "list_shortened_nonempty",
+  "maxCount": 1
+ },
+ {
+  "id": "m827-seasonal-fit-months-below-observed",
+  "rationale": "M827 (79 drives 2026-11-21..2026-12-01, all cold class; each lost leaf documented old/new in the CHANGELOG): the lowest observed ambient moved from -1.0 C to -11.0 C with the cold drives, so no climatology month lies below it any more (the list is empty).",
+  "milestone": "M827",
+  "pathTemplate": "seasonalFits/{key}/monthsBelowLowestObservedAmbient/{i}",
+  "condition": "field_changed",
+  "maxCount": 2,
+  "entryDepth": 2,
+  "field": "monthsBelowLowestObservedAmbient",
+  "prevNonEmpty": true,
+  "curValue": []
  }
 ]
