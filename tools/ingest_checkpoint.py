@@ -20,12 +20,14 @@ STAGE_ENV_ONLY = {"XT_ALLOW_STALE_CARRY": ("build_html",)}          # M575: read
 EXTRA_EXCLUDE_TOP = {"regen_cache"}                      # content-keyed cache: not part of the data state
 CODELIKE_PREFIX = ("docs/", "tests/", "snapshots/")
 CODELIKE_FILES = ("tools/ingest_stages.json", "CHANGELOG.md", "CLAUDE.md", "STATE.md", "state.json")
-NO_CODE_HASH = ("CHANGELOG.md", "STATE.md", "state.json")          # M621 (P-02a): documentation written every milestone; still code-like (excluded from the data state) but never part of a stage's code hash
+NO_CODE_HASH = ("CHANGELOG.md", "STATE.md", "state.json", "CLAUDE.md")          # M621 (P-02a): documentation written every milestone (M828: CLAUDE.md too: standing rules are never executed, and it sat in the closure of the first stage only); still code-like (excluded from the data state) but never part of a stage's code hash
 NARROW_VIEWS = {"refresh_cohort_meta": {"xtrail_summary.jsx": r"COHORT_MIN_SUPPORT_DRIVES\s*=\s*\d+"}}   # M621 (P-02a): stage id -> file -> the only lines of it the stage reads (a jsx wording fix must not restart at this stage)
 CI_YML = ".github/workflows/ci.yml"
 LEAF_RULES = "analyses/leaf_guard_rules.json"      # M827: declared rules of the lost-leaf guard; tracked through the code hash of the leaf_guard stage only (MASKED_INPUTS), so a rule edit reruns that stage and not the whole chain
 UNTRACKED = {CI_YML, LEAF_RULES}      # M722: outside the data state and the code-like state: an edit of ci.yml between runs (a new test line) must not discard the whole chain. It is tracked through the code hash of the stage that reads/writes it (MASKED_INPUTS), and that stage is rerun_on_resume so its anchor is rewritten after a restore
 MASKED_INPUTS = {"ci_anchor": {CI_YML: r"(--expect-master-md5\s+)[0-9a-f]{32}"}, "leaf_guard": {LEAF_RULES: r"([\s\S]*)"}}      # stage id -> file -> regex whose group 1 is kept and the rest of the match masked (the stage rewrites exactly that value, so it differs before and after the stage)
+ACCEPTED_PATTERN = "analyses/M713/accepted_failure_pattern.json"
+STAGE_INPUTS = {"scenario_refresh": (ACCEPTED_PATTERN,), "leaf_guard_early": (LEAF_RULES,)}      # M828 (audit): decision files that a stage reads by a path built at run time (not a string constant, so the closure walk misses it) and that are outside the data state (ack inputs): hashed raw into that stage's code term
 MAX_BYTES = RJ.MAX_COPY_BYTES
 _PATH_RE = re.compile(r"^[\w./\\-]+$")
 
@@ -55,6 +57,7 @@ class Checkpoints:
         self.store = store or os.path.join(self.root, STORE)
         self._closure = {}
         self._shacache = {}
+        self._refscache = {}
         self.chain_dir = None
         self.key = None
         self.prev = None          # {rel: sha} data state after the last restored / saved stage
@@ -123,6 +126,18 @@ class Checkpoints:
         return None
 
     def _refs(self, rel):
+        """M828: memoised per (file, size, mtime): the closure walk used to re-parse every shared module once per stage root (about 240 s for the 122 stages)."""
+        try:
+            st = os.stat(os.path.join(self.root, rel))
+            k = (rel, st.st_size, st.st_mtime_ns)
+        except OSError:
+            return self._refs_uncached(rel)
+        v = self._refscache.get(k)
+        if v is None:
+            v = self._refscache[k] = self._refs_uncached(rel)
+        return set(v)
+
+    def _refs_uncached(self, rel):
         """Repository files referenced by one source file: local imports and string constants naming existing files."""
         p = os.path.join(self.root, rel)
         try:
@@ -155,7 +170,7 @@ class Checkpoints:
                         if r and not r.startswith("raw/"):
                             out.add(r)
         else:
-            for tok in re.findall(r"[\w./\\-]+\.(?:py|js|sh|md)\b", text):
+            for tok in re.findall(r"[\w./\\-]+\.(?:py|jsx|js|sh|md)\b", text):
                 r = self._resolve(tok.replace("\\", "/"), rel)
                 if r:
                     out.add(r)
@@ -201,6 +216,9 @@ class Checkpoints:
         masked = [(f, self._masked_sha(f, pat)) for f, pat in sorted(MASKED_INPUTS.get(stage["id"], {}).items()) if os.path.isfile(os.path.join(self.root, f))]
         if masked:
             body = body + masked
+        extra = [(f, RJ._sha(os.path.join(self.root, f))) for f in sorted(STAGE_INPUTS.get(stage["id"], ())) if os.path.isfile(os.path.join(self.root, f))]
+        if extra:
+            body = body + extra
         definition = {k: stage.get(k) for k in ("id", "cmd", "env", "outputs")}
         envs = []
         for v in STAGE_ENV:
@@ -211,6 +229,11 @@ class Checkpoints:
         if envs:                                                # unchanged hash for stages that do not read a set variable (checkpoints stay valid)
             return _h(json.dumps(definition, sort_keys=True), json.dumps(body), json.dumps(envs))
         return _h(json.dumps(definition, sort_keys=True), json.dumps(body))
+
+    def chain_code(self, stage):
+        """M828 (R1a): the code term of a stage's chain key. A gate stage (`"gate": true` in tools/ingest_stages.json) writes no data, so downstream data cannot depend on its code: it contributes a constant and its own
+        code hash is recorded in the entry (gateCode) and compared on restore. Fail closed: a gate stage that does write a file ends the chain (see save)."""
+        return "gate" if stage.get("gate") else self.code_hash(stage)
 
     # ------------------------------------------------------------------ chain
     def begin(self):
@@ -243,8 +266,10 @@ class Checkpoints:
             if i >= len(entries):
                 break
             name, e = entries[i]
-            key = _h(key, s["id"], self.code_hash(s))
+            key = _h(key, s["id"], self.chain_code(s))
             if e.get("id") != s["id"] or e.get("key") != key or not e.get("restorable") or s.get("resumable") is False:
+                break
+            if s.get("gate") and not s.get("rerun_on_resume") and e.get("gateCode") != self.code_hash(s):         # M828 (audit): the gate's own code changed (or the entry predates gate keys): restore stops before it, so it is decided on the state at its own position; a gate that always re-runs on resume (static_preflight) needs no check
                 break
             applied.append((name, e))
             k = i + 1
@@ -311,7 +336,11 @@ class Checkpoints:
             written = {r: s for r, s in data.items() if self.prev.get(r) != s}
             deleted = sorted(r for r in self.prev if r not in data)
             restorable = aux == self.prev_aux and all(sizes[r] <= MAX_BYTES for r in written)
-            self.key = _h(self.key, stage["id"], self.code_hash(stage))
+            if stage.get("gate") and (written or deleted):                       # M828: fail closed: a gate stage must write nothing, otherwise its code would matter downstream
+                self.notes.append("gate stage %s wrote %d file(s): chain ends here (a gate stage must write no data)" % (stage["id"], len(written) + len(deleted)))
+                self.dead = True
+                return
+            self.key = _h(self.key, stage["id"], self.chain_code(stage))
             ed = self._entry_dir(i, stage["id"])
             os.makedirs(ed, exist_ok=True)
             if i == 0 and getattr(self, "base_parts", None):                     # M610a: the parts of the base key, so a later miss can say what differed
@@ -322,7 +351,8 @@ class Checkpoints:
             else:
                 self.notes.append("stage %s not checkpointed (writes a source/doc file or a file above %d bytes)" % (stage["id"], MAX_BYTES))
             tmp = os.path.join(ed, "entry.json.tmp")
-            json.dump({"id": stage["id"], "key": self.key, "post": _h(json.dumps(sorted(data.items()))), "written": written, "deleted": deleted, "restorable": restorable},
+            json.dump({"id": stage["id"], "key": self.key, "post": _h(json.dumps(sorted(data.items()))), "written": written, "deleted": deleted, "restorable": restorable,
+                       **({"gateCode": self.code_hash(stage)} if stage.get("gate") else {})},
                       open(tmp, "w", encoding="utf-8", newline="\n"))
             os.replace(tmp, os.path.join(ed, "entry.json"))
             if i == 0 and getattr(self, "run_started_at", None):                  # M611: the start of the run that began this chain; a resumed run adopts it (one coherent stamp instant)

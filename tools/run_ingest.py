@@ -224,7 +224,7 @@ def main():
             if collect_token and len(SP.load_records(rd)) > n_stops0:          # M610b (Director R2): the stage recorded a stop and withheld (or provisionally passed) its effect
                 rec["collectedStops"] = len(SP.load_records(rd)) - n_stops0
             status["stages"].append(rec)
-            if rec["status"] == "ok" and cp is not None and idx >= k_restored and not a.collect_stops:      # M610b: a collect pass saves no checkpoints (its state is provisional)
+            if rec["status"] == "ok" and cp is not None and idx >= k_restored and (not a.collect_stops or (not gate_failures and not SP.load_records(rd))):      # M610b: the state after a stop is provisional; M828 (R6): a collect pass keeps the checkpoints of the clean prefix (stages before its first stop or collected failure: identical to a real run)
                 cp.save(s)
             if rec["status"] == "gate_failed" and collect_token and a.continue_on_gate_failure and s["id"] not in COLLECT_HARD_STOPS:      # M722: a discovery pass records a plain gate failure and goes on, so every stop of the batch is found in one pass (later stages may fail only as a consequence: flagged)
                 tail_ = open(log, errors="replace", encoding="utf-8").read().splitlines()[-12:]

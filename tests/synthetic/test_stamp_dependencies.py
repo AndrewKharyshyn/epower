@@ -120,6 +120,26 @@ if os.path.exists("summary_arrays.json") and os.path.exists("raw_manifest.json")
         assert SB.check(D) == [], SB.check(D)
         n2, _ = AP.derive_all(D, cfg, deps, new_master, new_manifest, envr, ROOT, False, None, "M999", None)
         assert all(n2[k] == D["_artifactStamps"][k] for k in deps)
+        # M828 (R4, cross-gate contract): blocks that are carried forward at the master of their own basis while the live master moves must satisfy stamp_basis.check (upstream == inputBasis.masterMd5)
+        # AND the M513 verify_declared (identity pair) at the same time; before M828 the two contradicted each other and only release_check (stage 120 of 122) found it
+        carried_keys = [k for k in ("cloudCrossChecks", "cloudMonthlyCoverage", "gradeClassShares", "heatSoakGapSensitivity") if k in deps]
+        if carried_keys:
+            C2 = copy.deepcopy(R)
+            for k in carried_keys:
+                C2["_artifactStamps"][k].update(corpusHash=new_master, generatedAt="2026-12-01T00:00:00+00:00", computationStatus="carriedForward", carriedForward=True,
+                                                basisNDrives=C2["meta"]["totalDrives"] - 79)
+                C2["_artifactStamps"][k]["inputBasis"] = {"nDrives": C2["meta"]["totalDrives"] - 79, "masterMd5": live_master, "source": "test"}
+            n3, _ = AP.derive_all(C2, cfg, deps, new_master, new_manifest, envr, ROOT, False, None, "M999", None)
+            D3 = {**C2, "_artifactStamps": n3}
+            D3["_artifactStamps"] = SB.derive(D3)
+            bad3 = [x for x in SB.check(D3) if x[0] in carried_keys]
+            assert bad3 == [], bad3
+            pb3, _ = SC.verify_declared(D3, cfg, {k: deps[k] for k in carried_keys}, new_manifest, new_master, ROOT)
+            assert not [x for x in pb3 if "disagree" in x], pb3
+            for k in carried_keys:                                                                        # negative control: the pre-M828 pairing (upstream = live master) is rejected by stamp_basis
+                bad = copy.deepcopy(D3)
+                bad["_artifactStamps"][k]["upstreamHashes"]["driveMasterMd5"] = new_master
+                assert any(x[0] == k for x in SB.check(bad)), k
 # M519 (R01): a dependency changes but the producer did not run -> the computational identity does not advance (no new hash, no new lineage entry, computedAt kept), the drift is reported,
 # an in-place overwrite by restamp_blocks is undone, and the release gate fails until the producer runs or replay evidence is supplied
 st5n, rep5n = run(A2, cfg=dict(CFG, ambientByDrive={"x.csv": [10, 99]}))
