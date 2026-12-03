@@ -96,6 +96,7 @@ jobs:
           python tests/synthetic/test_scenario_gates_pattern.py
           python tests/synthetic/test_leaf_guard_m721.py
           python tests/synthetic/test_leaf_guard_m827.py
+          python tests/synthetic/test_stamp_carried_upstream.py
           python tests/synthetic/test_ingest_resume_chain.py
           python tests/synthetic/test_exposure_state.py
           python tests/synthetic/test_exposure_odometer.py
