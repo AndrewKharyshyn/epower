@@ -824,9 +824,13 @@ else:
     _cexp = f"Cold: {_cn} observed {'drive' if _cn == 1 else 'drives'} on {len(_cd)} {'date' if len(_cd) == 1 else 'dates'} ({', '.join(_cd)}), below the minimum support"
 ok("A2 REQUIRED Cold observed count and date shown from the payload", any(_cexp in t for t in T.values()), _cexp)
 # W3a (M328): precision wording bound to the payload value; the cell-spread conclusion says 'not resolved'
+def _jsn(x):
+    """M827: number as the dashboard (JavaScript) prints it: a whole float has no trailing .0 (13.0 -> 13), so prose bound to a payload value is compared in that form."""
+    return str(int(x)) if isinstance(x, float) and x == x and x not in (float("inf"), float("-inf")) and x == int(x) else str(x)
+
 _mde = A.get("powerFade", {}).get("mdeRisePctPerYr")
 ok("A2 REQUIRED power-fade precision stated as a CI half-width with the payload value",
-   any(f"95% CI half-width ±{_mde}%/yr" in t for t in T.values()), str(_mde))
+   any(f"95% CI half-width ±{_jsn(_mde)}%/yr" in t for t in T.values()), str(_mde))
 _cs95 = (A.get("powerFade") or {}).get("cadenceSensitivity") or {}
 ok("A2 REQUIRED M395 powerFade cadence statement rendered from the payload (partial density adjustment, specification range, every interval spans zero, no fade rate claimed)",
    _cs95.get("status") == "ok" and any(f"across {_cs95['nSpecs']} cadence-handling specifications the slope ranges from {_cs95['slopeMin']} to {_cs95['slopeMax']} m\u03A9/month" in t and "no fade rate is claimed" in t for t in T.values()),
@@ -1242,7 +1246,7 @@ ei = A["seasonalCharts"]["charts"]["EnergyIntensity"]["data"]
 ok("B EnergyIntensity headline is the clean basis", str(ei["all"].get("eligibility","")).startswith("canonical_clean")
    and "publishedBasisSensitivity" in ei["shoulder"])
 rf = A["rfDodHistogram"]
-ok("B rainflow prose == payload", f"{rf['le2PctShare']}% of counted cycles" in conc and f"deepest reaches {rf['maxDodPct']}%" in conc)
+ok("B rainflow prose == payload", f"{_jsn(rf['le2PctShare'])}% of counted cycles" in conc and f"deepest reaches {_jsn(rf['maxDodPct'])}%" in conc)
 dr = A["meta"]["dateRange"]
 ok("B observed date range bound in Conclusions", dr in conc, dr)
 cube_all = T.get("highway_vs_city__all", "")
