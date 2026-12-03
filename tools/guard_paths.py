@@ -28,6 +28,7 @@ PROTECTED = [
 ]
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+NESTED_CHECKOUTS = (".claude/worktrees/",)
 
 
 def pid_alive(pid):
@@ -83,6 +84,8 @@ def blocked_by_run(path, root=ROOT):
         return run
     if rel.startswith("..") or os.path.isabs(rel):
         return None
+    if rel.startswith(NESTED_CHECKOUTS):                 # M829: a nested git worktree (.claude/worktrees/<name>/...) is another checkout, not part of the live run's tree (.claude is excluded from its data state and journal)
+        return None
     sys.path.insert(0, os.path.join(root, "tools"))
     try:
         import release_journal as RJ
@@ -100,7 +103,7 @@ def main():
         return 0
     path = (payload.get("tool_input") or {}).get("file_path", "") or ""
     for pat in PROTECTED:
-        if re.search(pat, path):
+        if re.search(pat, path.replace(chr(92), "/")):          # M829: Windows hook paths use backslashes; the patterns use "/" (a raw CSV path with backslashes was not matched)
             sys.stderr.write(
                 f"BLOCKED: {path} is integrity-anchored (raw data / drive_master.csv / raw_manifest.json / frozen winter freeze files). "
                 "Only pipeline scripts may write it; edit scripts, not data.\n")
