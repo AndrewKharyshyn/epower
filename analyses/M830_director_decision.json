@@ -1,0 +1,37 @@
+{
+ "milestone": "M830",
+ "spec": "analyses/M830_spec.md",
+ "blindAudit": "analyses/M830_audit.json (M776 and M739 refresh: verdict accept; scope excludes gradeClassShares)",
+ "leafGuardRuling": {
+  "decision": "accept",
+  "meaning": "15 lost leaves are a key rename: the step count of each FABDEM step set is embedded in the dict key; the 5-class lists persist under the renamed keys; no method change; no class outside its previous interval",
+  "conditions": [
+   "ack analyses/M830_lost_leaf_ack.json pinned to master MD5 ce842f32, 15 exact leaf paths with previous values extracted by script; valid once, not to be reused or widened",
+   "no leaf_guard.py change in M830; script check: exactly 3 keys with the same prefixes, 5 finite percentages each summing to 100 within rounding, embedded step counts equal those in grade_shares_retest.json",
+   "rule id m830-gradeClassShares-key-rename, condition lost_leaf_ack",
+   "CHANGELOG states gradeClassShares is outside the M830_audit.json scope; evidence is nested control R1 plus the in-interval delta record; auxiliary, not an article figure"
+  ],
+  "language": [
+   "keys renamed (step count embedded in key), never values lost or corrected",
+   "grade shares are estimated from DEM/cloud data, never measured"
+  ],
+  "followUp": "tooling milestone: move the step count out of the key into a value field; until then every refresh needs a new ack",
+  "needsAndriiSignoff": false
+ },
+ "mixedBasisDecisions": {
+  "cloudMonthlyCoverage": "refreshed on 796 (M739 then M776)",
+  "gradeClassShares": "promoted from the labelled retest on 796 (M746 Rev 5 path, nested control passed, delta not escalated)",
+  "cloudCrossChecks": "stays carried on the 717 basis: its sources M730, M734 and M766 are not re-run (tools pinned, no addenda); it reads the frozen copy analyses/M739_unlogged_exposure_717.json",
+  "heatSoakGapSensitivity": "stays carried (owner)"
+ },
+ "leafGuardRulingExtension": {
+  "decision": "accept",
+  "scope": "4 more lost leaves: _artifactStamps/{cloudMonthlyCoverage,gradeClassShares}/{carriedForward,basisNDrives}; gate M419 requires a computed stamp to carry no carry flags; same ack, same master pin, valid once; exact-key rules m830-stamp-*; CHANGELOG cites the audit basis per block (cloudMonthlyCoverage: blind audit accept; gradeClassShares: nested control R1 plus the delta record); follow-up: general carried-to-computed stamp transition condition in the tooling milestone",
+  "needsAndriiSignoff": false
+ },
+ "leafGuardRulingExtension2": {
+  "decision": "accept",
+  "scope": "2 lost stamp leaves of cloudCrossChecks (declaredIdentity and upstreamHashes inputFileMd5 under the old M739 path): path rename of an unchanged input to the frozen 717 copy; block byte-identical; stays carried on the 717 basis; script check cited in the CHANGELOG",
+  "needsAndriiSignoff": false
+ }
+}

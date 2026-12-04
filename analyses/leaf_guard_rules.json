@@ -1222,5 +1222,61 @@
   "field": "monthsBelowLowestObservedAmbient",
   "prevNonEmpty": true,
   "curValue": []
+ },
+ {
+  "id": "m830-gradeClassShares-key-rename",
+  "rationale": "M830 (Director ruling, analyses/M830_director_decision.json): the step count of each FABDEM step set is embedded in the dict key, so the refresh to 796 drives renames three keys; the 5-class lists persist under the renamed keys. The 15 lost leaves are pinned (path and previous value) in the acknowledgement, valid for this master only.",
+  "milestone": "M830",
+  "pathTemplate": "gradeClassShares/fabdemSensitivityStepSharePct/{key}/{i}",
+  "condition": "lost_leaf_ack",
+  "ackFile": "analyses/M830_lost_leaf_ack.json"
+ },
+ {
+  "id": "m830-stamp-carriedforward-cloudMonthlyCoverage",
+  "rationale": "M830 (Director ruling extension, analyses/M830_director_decision.json): the block was refreshed on the 796-drive master, so its stamp is computed and carries no carry flags (semantic gate M419); the lost leaf is pinned (path and previous value) in the acknowledgement, valid for this master only.",
+  "milestone": "M830",
+  "pathTemplate": "_artifactStamps/cloudMonthlyCoverage/carriedForward",
+  "condition": "lost_leaf_ack",
+  "ackFile": "analyses/M830_lost_leaf_ack.json"
+ },
+ {
+  "id": "m830-stamp-basisndrives-cloudMonthlyCoverage",
+  "rationale": "M830 (Director ruling extension, analyses/M830_director_decision.json): the block was refreshed on the 796-drive master, so its stamp is computed and carries no carry flags (semantic gate M419); the lost leaf is pinned (path and previous value) in the acknowledgement, valid for this master only.",
+  "milestone": "M830",
+  "pathTemplate": "_artifactStamps/cloudMonthlyCoverage/basisNDrives",
+  "condition": "lost_leaf_ack",
+  "ackFile": "analyses/M830_lost_leaf_ack.json"
+ },
+ {
+  "id": "m830-stamp-carriedforward-gradeClassShares",
+  "rationale": "M830 (Director ruling extension, analyses/M830_director_decision.json): the block was refreshed on the 796-drive master, so its stamp is computed and carries no carry flags (semantic gate M419); the lost leaf is pinned (path and previous value) in the acknowledgement, valid for this master only.",
+  "milestone": "M830",
+  "pathTemplate": "_artifactStamps/gradeClassShares/carriedForward",
+  "condition": "lost_leaf_ack",
+  "ackFile": "analyses/M830_lost_leaf_ack.json"
+ },
+ {
+  "id": "m830-stamp-basisndrives-gradeClassShares",
+  "rationale": "M830 (Director ruling extension, analyses/M830_director_decision.json): the block was refreshed on the 796-drive master, so its stamp is computed and carries no carry flags (semantic gate M419); the lost leaf is pinned (path and previous value) in the acknowledgement, valid for this master only.",
+  "milestone": "M830",
+  "pathTemplate": "_artifactStamps/gradeClassShares/basisNDrives",
+  "condition": "lost_leaf_ack",
+  "ackFile": "analyses/M830_lost_leaf_ack.json"
+ },
+ {
+  "id": "m830-stamp-crosschecks-declared",
+  "rationale": "M830 (Director ruling extension, analyses/M830_director_decision.json): the declared M739 input of cloudCrossChecks moved to the frozen 717-basis copy (same bytes); the stamp's md5 map is keyed by path, so the old-path leaf is pinned (path and previous value) in the acknowledgement, valid for this master only.",
+  "milestone": "M830",
+  "pathTemplate": "_artifactStamps/cloudCrossChecks/declaredIdentity/inputFileMd5/{key}",
+  "condition": "lost_leaf_ack",
+  "ackFile": "analyses/M830_lost_leaf_ack.json"
+ },
+ {
+  "id": "m830-stamp-crosschecks-upstream",
+  "rationale": "M830 (Director ruling extension, analyses/M830_director_decision.json): the declared M739 input of cloudCrossChecks moved to the frozen 717-basis copy (same bytes); the stamp's md5 map is keyed by path, so the old-path leaf is pinned (path and previous value) in the acknowledgement, valid for this master only.",
+  "milestone": "M830",
+  "pathTemplate": "_artifactStamps/cloudCrossChecks/upstreamHashes/inputFileMd5/{key}",
+  "condition": "lost_leaf_ack",
+  "ackFile": "analyses/M830_lost_leaf_ack.json"
  }
 ]

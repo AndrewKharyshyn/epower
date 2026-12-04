@@ -125,7 +125,7 @@ if src is not None:
     # fail closed: a changed source, a missing source, a wrong registered master
     tmp = tempfile.mkdtemp()
     for fn in cp.PINS:
-        shutil.copy(os.path.join(cp.A_DIR, fn), os.path.join(tmp, fn))
+        shutil.copy(os.path.join(cp.A_DIR, cp.FILE_OF.get(fn, fn)), os.path.join(tmp, cp.FILE_OF.get(fn, fn)))
     cp.load(tmp)
     with open(os.path.join(tmp, "M730_clock_offset.json"), "ab") as f:
         f.write(b" ")

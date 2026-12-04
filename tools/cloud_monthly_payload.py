@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """M776 (spec analyses/M776_spec.md Rev 2): additive payload block `cloudMonthlyCoverage`: monthly OBD distance beside speed-supported cloud movement outside the OBD logs (auxiliary, not an article figure).
 Reads ONLY the registered results analyses/M776_cloud_monthly.json and analyses/M739_unlogged_exposure.json, each pinned by file sha256 (PINS; recorded in the CHANGELOG entry); a mismatch or a missing file writes nothing and exits 3 (fails closed).
-Every number is copied from a registered field; every string is written here. Aggregates only: no coordinates, no per-drive tracks. The M776 result is a snapshot of the registered corpus (717 drives); refreshing it is a re-run of
+Every number is copied from a registered field; every string is written here. Aggregates only: no coordinates, no per-drive tracks. The M776 result is a snapshot of the registered corpus (796 drives, M830); refreshing it is a re-run of
 tools/cloud_monthly_coverage.py, a new pin and a CHANGELOG entry (open item for the next ingestion).
 Writes only /cloudMonthlyCoverage in summary_arrays.json (deep-diff guarded). Idempotent.
 Usage: python tools/cloud_monthly_payload.py [--splice] [--dry-run] [--check]   (no flag = print the block)"""
@@ -10,10 +10,11 @@ import copy, hashlib, json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 A_DIR = os.path.join(ROOT, "analyses")
 PINS = {
-    "M776_cloud_monthly.json": "ed7c2c9b14c644bc421b549e2f05a98b569400660a5e314ebd8b6b4bbb0e3ec4",
-    "M739_unlogged_exposure.json": "9bd34b87e06fe053f267d92ea7cb988db822814b54e650a73b95c1645f5fb07f",
+    "M776_cloud_monthly.json": "7dd3227f8b6da5165cf03c8b78a822e3761480f703efa830d66925ee72a913e0",
+    "M739_unlogged_exposure.json": "058ec32200d660dfa52bed82c80d1d7516d70aeac4fd91c748660bf361d21967",
 }
-REGISTERED_MASTER = "d514d6009d6d9a0a168ad4fb09b9bb98"
+REGISTERED_MASTER = "ce842f32d43aa213a46a3d45bb0b0248"
+REGISTERED_DRIVES = 796
 KEY = "cloudMonthlyCoverage"
 MONTH_FIELDS = ("month", "partial", "obdKm", "obdDrives", "obdDays", "cloudOutsideKm", "cloudOutsideSteps", "cloudOutsideDays",
                 "e2SensitivityMinKm", "e2SensitivityMaxKm", "e2SensitivityMinKmGap35Plus", "e2SensitivityMaxKmGap35Plus", "small",
@@ -55,8 +56,8 @@ def build(src):
     shortest = {k: v for k, v in short.items() if k.startswith("0/") and v.get("supported")}
     block = {
         "label": "OBD-logged distance and speed-supported cloud movement outside the logs, by month",
-        "status": "auxiliary; not an article figure; snapshot registered on 717 drives (master d514d600; %d start inside the export span %s to %s); not recomputed with later drives" % (
-            sum(r["obdDrives"] for r in m["months"]), m["exportSpanKyiv"][0][:10], m["exportSpanKyiv"][1][:10]),
+        "status": "auxiliary; not an article figure; snapshot registered on %d drives (master ce842f32, M830 refresh; %d start inside the export span %s to %s); not recomputed with later drives" % (
+            REGISTERED_DRIVES, sum(r["obdDrives"] for r in m["months"]), m["exportSpanKyiv"][0][:10], m["exportSpanKyiv"][1][:10]),
         "spec": "analyses/M776_spec.md Rev 2.1", "specSha256": m["specSha256"],
         "registeredMasterMd5": REGISTERED_MASTER,
         "sourceSha256": [fn for fn in PINS],
@@ -103,19 +104,28 @@ def splice(block, dry=False, path=None):
     A = json.loads(raw)
     B = copy.deepcopy(A)
     B[KEY] = block
-    if KEY not in (B.get("_artifactStamps") or {}):
+    stale_stamp = KEY not in (B.get("_artifactStamps") or {}) or A.get(KEY) != block or B["_artifactStamps"][KEY].get("computationStatus") == "carriedForward"   # M830: a refreshed or re-labelled block gets a fresh computed stamp
+    if stale_stamp:
         import datetime
         st = copy.deepcopy(B["_artifactStamps"]["cloudCrossChecks"])
-        for k in ("declaredIdentity", "stampLineage", "carriedForward", "upstreamHashes"):
+        for k in ("declaredIdentity", "stampLineage", "carriedForward", "upstreamHashes", "basisNDrives", "inputBasis"):
             st.pop(k, None)
         now = datetime.datetime.now(datetime.timezone.utc).isoformat()
         st.update(corpusHash=REGISTERED_MASTER, generatedAt=now, includedInReleaseAt=now, computedAt=now, computationStatus="computed",
                   computationStatusNote="M776: copied by tools/cloud_monthly_payload.py from the registered monthly cloud-movement result (auxiliary; spec analyses/M776_spec.md Rev 2)")
+        old_st = (A.get("_artifactStamps") or {}).get(KEY)
+        if old_st:   # M830: keep the lineage of the superseded stamp; a refreshed block is computed, so it carries no carry flags (semantic gate M419)
+            st["stampLineage"] = old_st.get("stampLineage", [])
         B["_artifactStamps"][KEY] = st
+    run_at = os.environ.get("XT_RUN_STARTED_AT")      # M830: inside an ingestion run the stamp pass sets computedAt to the run start, so the inclusion time must not precede it (semantic gate M419)
+    cur_st = (B.get("_artifactStamps") or {}).get(KEY)
+    if run_at and isinstance(cur_st, dict) and str(cur_st.get("includedInReleaseAt") or "") < run_at:
+        import datetime as _dt
+        cur_st["generatedAt"] = cur_st["includedInReleaseAt"] = _dt.datetime.now(_dt.timezone.utc).isoformat()   # stamp_basis keeps includedInReleaseAt == generatedAt
     bad = [d for d in walk(A, B) if not d.startswith("/" + KEY) and not d.startswith("/_artifactStamps/" + KEY)]
     if bad:
         raise Stop("deep diff outside %s: %s" % (KEY, bad[:4]))
-    if A.get(KEY) == block and KEY in (A.get("_artifactStamps") or {}):
+    if A == B:
         return False
     if not dry:
         with open(P, "w", encoding="utf-8", newline="") as f:
