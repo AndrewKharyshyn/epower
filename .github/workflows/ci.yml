@@ -113,6 +113,7 @@ jobs:
           python tests/synthetic/test_winter_extractors.py
           python tests/synthetic/test_winter_extractors_b.py
           python tests/synthetic/test_winter_p6.py
+          python tests/synthetic/test_winter_v2_support.py
           python tests/synthetic/test_winter_p2_band.py
           python tests/synthetic/test_winter_score_v4.py
           python tools/m731_vendor.py --check
