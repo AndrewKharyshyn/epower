@@ -28,6 +28,8 @@ UNTRACKED = {CI_YML, LEAF_RULES}      # M722: outside the data state and the cod
 MASKED_INPUTS = {"ci_anchor": {CI_YML: r"(--expect-master-md5\s+)[0-9a-f]{32}"}, "leaf_guard": {LEAF_RULES: r"([\s\S]*)"}}      # stage id -> file -> regex whose group 1 is kept and the rest of the match masked (the stage rewrites exactly that value, so it differs before and after the stage)
 ACCEPTED_PATTERN = "analyses/M713/accepted_failure_pattern.json"
 STAGE_INPUTS = {"scenario_refresh": (ACCEPTED_PATTERN,), "leaf_guard_early": (LEAF_RULES,)}      # M828 (audit): decision files that a stage reads by a path built at run time (not a string constant, so the closure walk misses it) and that are outside the data state (ack inputs): hashed raw into that stage's code term
+NARROWED_MODULES = ("tools/stamp_common.py", "tools/leaf_guard.py")      # M829 (R4a): modules whose code hash, when IMPORTED by a stage (not the stage's own script), covers only the top-level statements that always run plus the definitions the importers can reach (used-symbol view): a pure-check fix (verify_declared; the leaf guard's own check and report code) no longer restarts the data stages that import the module for another function. Anything not provably an attribute use (a bare name, a star import, getattr/globals, a path string, a non-python referrer) hashes the whole file
+_DYNAMIC = {"getattr", "setattr", "globals", "locals", "vars", "eval", "exec", "__import__", "import_module"}
 MAX_BYTES = RJ.MAX_COPY_BYTES
 _PATH_RE = re.compile(r"^[\w./\\-]+$")
 
@@ -179,19 +181,172 @@ class Checkpoints:
 
     def closure(self, rel, narrow=()):
         """Static closure: source files are followed for imports and named files; any other referenced file (documentation, CHANGELOG) is a leaf."""
+        return self.closure_views(rel, narrow)[0]
+
+    def closure_views(self, rel, narrow=()):
+        """-> (sorted files, {narrowed module: None (whole file) | frozenset of the attribute names its importers use}). M829 (R4a): the second part drives the used-symbol hash of NARROWED_MODULES."""
         key = (rel, tuple(sorted(narrow)))
         if key in self._closure:
             return self._closure[key]
-        seen, todo = set(), [rel]
+        seen, todo, uses = set(), [rel], {}
+        if rel in NARROWED_MODULES:
+            uses[rel] = None                                  # the stage's own script: always the whole file
         while todo:
             r = todo.pop()
             if r in seen:
                 continue
             seen.add(r)
             if r.endswith(SRC_EXT) and r not in narrow:       # a narrowed file is hashed by its read lines only and not followed
-                todo.extend(self._refs(r) - seen)
-        self._closure[key] = sorted(seen)
+                refs = self._refs(r)
+                um = self._use_map(r) if r.endswith(".py") else {}
+                for t in refs:
+                    if t in NARROWED_MODULES:
+                        u = um.get(t)                          # missing (a string / non-python reference) = whole file
+                        uses[t] = None if (u is None or (t in uses and uses[t] is None)) else (uses.get(t, frozenset()) | u)
+                todo.extend(refs - seen)
+        self._closure[key] = (sorted(seen), uses)
         return self._closure[key]
+
+    def _use_map(self, rel):
+        """{narrowed module: frozenset of attribute names the file uses, or None for 'whole module'} for the imports of NARROWED_MODULES in one python file (memoised)."""
+        try:
+            st = os.stat(os.path.join(self.root, rel))
+            k = ("uses", rel, st.st_size, st.st_mtime_ns)
+        except OSError:
+            return {}
+        v = self._refscache.get(k)
+        if v is None:
+            v = self._refscache[k] = self._use_map_uncached(rel)
+        return v
+
+    def _use_map_uncached(self, rel):
+        """M829 (audit C1): conservative. Whole file (None) unless every reference to the module in this file is a provable attribute use of an import alias."""
+        try:
+            tree = ast.parse(open(os.path.join(self.root, rel), encoding="utf-8", errors="replace").read())
+        except (OSError, SyntaxError):
+            return {}
+        targets = {t: os.path.basename(t)[:-3] for t in NARROWED_MODULES}
+        out, aliases, names = {}, {t: set() for t in NARROWED_MODULES}, {t: set() for t in NARROWED_MODULES}
+        whole = set()
+        nodes = list(ast.walk(tree))
+        dynamic = any(isinstance(n, ast.Name) and n.id in _DYNAMIC or isinstance(n, ast.Attribute) and n.attr in _DYNAMIC for n in nodes)
+        dynamic = dynamic or any(isinstance(n, ast.Attribute) and n.attr in ("modules", "__dict__") or isinstance(n, ast.Name) and n.id in ("inspect", "runpy", "importlib") for n in nodes)
+        for n in nodes:
+            if isinstance(n, ast.Import):
+                for a in n.names:
+                    for t, mod in targets.items():
+                        dotted = t[:-3].replace("/", ".")
+                        if a.name == mod or a.name == dotted:
+                            if a.asname or "." not in a.name:
+                                aliases[t].add(a.asname or a.name)
+                            else:
+                                whole.add(t)                     # `import tools.stamp_common` without `as`: the use is `tools.stamp_common.x`
+            elif isinstance(n, ast.ImportFrom):
+                for t, mod in targets.items():
+                    pkg = os.path.dirname(t).replace("/", ".")
+                    if n.level and (n.module == mod or any(a.name == mod for a in n.names)):
+                        whole.add(t)                             # relative import of the module
+                    elif n.level == 0 and n.module in (mod, pkg + "." + mod):
+                        for a in n.names:
+                            if a.name == "*":
+                                whole.add(t)
+                            else:
+                                names[t].add(a.name)
+                    elif n.level == 0 and any(a.name == mod for a in n.names):
+                        if n.module == pkg:                      # from tools import stamp_common [as X]
+                            for a in n.names:
+                                if a.name == mod:
+                                    aliases[t].add(a.asname or a.name)
+                        else:
+                            whole.add(t)                         # the module reached through another package / module
+            elif isinstance(n, ast.Constant) and isinstance(n.value, str):
+                v = n.value.replace(chr(92), "/")
+                for t, mod in targets.items():
+                    if v == mod or v.endswith(mod + ".py") or v.endswith("/" + mod):
+                        whole.add(t)                             # a file path to the module as a string: not a provable import use (a bare module name is covered by the sys.modules / importlib / __import__ rule)
+            elif isinstance(n, ast.Attribute):
+                for t, mod in targets.items():
+                    if n.attr == mod:
+                        whole.add(t)                             # `pkg.stamp_common` / `a.stamp_common.x`: reached through another object
+        attr_values = {id(n.value) for n in nodes if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name)}
+        for t in NARROWED_MODULES:
+            al = aliases[t]
+            if t in whole or dynamic or (not al and not names[t]):          # an imported but never used alias is whole, never empty
+                out[t] = None
+                continue
+            used, ok = set(names[t]), True
+            for n in nodes:
+                if isinstance(n, ast.Name) and n.id in al and id(n) not in attr_values:
+                    ok = False
+                elif isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in al:
+                    used.add(n.attr)
+            if al and not any(isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in al for n in nodes) and not names[t]:
+                ok = False
+            out[t] = frozenset(used) if ok else None
+        return out
+
+    def _symbol_sha(self, rel, used):
+        """Hash of a module's used-symbol view: every top-level statement that is not a plain def (imports, constants, dispatch tables, the docstring) plus the plain definitions reachable from `used` through names,
+        in SOURCE ORDER with an excluded definition replaced by a placeholder of its name (byte-exact source text of what is kept). The `if __name__ == "__main__":` block never runs on import and is excluded.
+        M829 (audit C1): the module hashes WHOLE when it uses a decorator, a class, a call in a def's defaults or annotations, an `if __name__` test that is not a plain `==`, sys.modules / __dict__ / inspect,
+        a dynamic-name facility, or binds a name by both a def and an assignment (constructs whose import-time effects a name walk does not see), or cannot be parsed."""
+        p = os.path.join(self.root, rel)
+        text = open(p, encoding="utf-8", errors="replace", newline="").read()
+        try:
+            tree = ast.parse(text)
+        except SyntaxError:
+            return RJ._sha(p)
+        walk = list(ast.walk(tree))
+        if any(isinstance(n, ast.Name) and n.id in _DYNAMIC or isinstance(n, ast.Attribute) and n.attr in _DYNAMIC for n in walk):
+            return RJ._sha(p)
+        if any(isinstance(n, ast.Attribute) and n.attr in ("modules", "__dict__") or isinstance(n, ast.Name) and n.id in ("inspect", "runpy", "importlib") for n in walk):
+            return RJ._sha(p)
+        for n in walk:
+            if isinstance(n, ast.ClassDef) or isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.decorator_list:
+                return RJ._sha(p)
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+                dflt = list(n.args.defaults) + [d for d in n.args.kw_defaults if d is not None]
+                ann = [x for x in ([n.returns] if getattr(n, "returns", None) else []) + [a.annotation for a in n.args.args + n.args.kwonlyargs if a.annotation]]
+                if any(isinstance(x, ast.Call) for d in dflt + ann for x in ast.walk(d)):
+                    return RJ._sha(p)
+        defs = {n.name: n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+        bound = [t.id for n in tree.body if isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign)) for t in ((n.targets if isinstance(n, ast.Assign) else [n.target])) if isinstance(t, ast.Name)]
+        if any(b in defs for b in bound):
+            return RJ._sha(p)
+
+        def is_name_test(n):
+            return isinstance(n, ast.If) and isinstance(n.test, ast.Compare) and isinstance(n.test.left, ast.Name) and n.test.left.id == "__name__"
+        for n in tree.body:
+            if is_name_test(n) and not (len(n.test.ops) == 1 and isinstance(n.test.ops[0], ast.Eq) and isinstance(n.test.comparators[0], ast.Constant) and n.test.comparators[0].value == "__main__" and not n.orelse):
+                return RJ._sha(p)
+        lines = text.splitlines(keepends=True)
+        main_blocks = [n for n in tree.body if is_name_test(n)]
+        fixed = [n for n in tree.body if n not in defs.values() and n not in main_blocks]
+
+        def refs(node):
+            return {x.id for x in ast.walk(node) if isinstance(x, ast.Name)} | {x.attr for x in ast.walk(node) if isinstance(x, ast.Attribute)}
+        todo = [d for d in defs if d in used]
+        for n in fixed:
+            todo.extend(r for r in refs(n) if r in defs)
+        keep = set()
+        while todo:
+            d = todo.pop()
+            if d in keep:
+                continue
+            keep.add(d)
+            todo.extend(r for r in refs(defs[d]) if r in defs and r not in keep)
+
+        def seg(n):
+            return "".join(lines[n.lineno - 1:n.end_lineno])
+        parts = []
+        for n in tree.body:
+            if n in main_blocks:
+                parts.append(("main", ""))
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                parts.append(("def", seg(n)) if n.name in keep else ("skip", n.name))
+            else:
+                parts.append(("stmt", seg(n)))
+        return _h("symbols", json.dumps(parts))
 
     def narrow_for(self, stage):
         """M621: files the stage reads only in part (see NARROW_VIEWS); shared with tools/stage_order.py so the lint and the hash agree."""
@@ -207,12 +362,15 @@ class Checkpoints:
 
     def code_hash(self, stage):
         narrow = NARROW_VIEWS.get(stage["id"], {})
-        files = set()
+        files, uses = set(), {}
         for a in stage["cmd"]:
             r = self._resolve(a.replace("\\", "/")) if _PATH_RE.match(a) else None
             if r and is_codelike(r) and r not in NO_CODE_HASH:           # M722: a data file named on the command line (`--out analyses/x.json`, an input) is covered by the data state; hashing its content made the key of a stage that writes its own named output differ before and after the stage ran, so the chain broke at that stage
-                files |= set(self.closure(r, tuple(narrow)))
-        body = [(f, self._narrow_sha(f, narrow[f]) if f in narrow else RJ._sha(os.path.join(self.root, f))) for f in sorted(files) if os.path.isfile(os.path.join(self.root, f))]
+                fl, us = self.closure_views(r, tuple(narrow))
+                files |= set(fl)
+                for t, u in us.items():                                   # M829 (R4a): None (whole file) dominates over any used-symbol set
+                    uses[t] = None if (u is None or (t in uses and uses[t] is None)) else (uses.get(t, frozenset()) | u)
+        body = [(f, self._narrow_sha(f, narrow[f]) if f in narrow else self._symbol_sha(f, uses[f]) if uses.get(f) is not None else RJ._sha(os.path.join(self.root, f))) for f in sorted(files) if os.path.isfile(os.path.join(self.root, f))]
         masked = [(f, self._masked_sha(f, pat)) for f, pat in sorted(MASKED_INPUTS.get(stage["id"], {}).items()) if os.path.isfile(os.path.join(self.root, f))]
         if masked:
             body = body + masked
@@ -233,7 +391,7 @@ class Checkpoints:
     def chain_code(self, stage):
         """M828 (R1a): the code term of a stage's chain key. A gate stage (`"gate": true` in tools/ingest_stages.json) writes no data, so downstream data cannot depend on its code: it contributes a constant and its own
         code hash is recorded in the entry (gateCode) and compared on restore. Fail closed: a gate stage that does write a file ends the chain (see save)."""
-        return "gate" if stage.get("gate") else self.code_hash(stage)
+        return "gate" if stage.get("gate") else "observer" if stage.get("observer") else self.code_hash(stage)
 
     # ------------------------------------------------------------------ chain
     def begin(self):
@@ -261,7 +419,7 @@ class Checkpoints:
     def try_restore(self):
         """Restore the longest valid prefix. -> (k, info). Raises CheckpointError when the restored tree does not match the recorded state (caller rolls back)."""
         entries = self._load_entries()
-        k, key, applied = 0, self.base, []
+        k, key, applied, stale_observers = 0, self.base, [], []
         for i, s in enumerate(self.stages):
             if i >= len(entries):
                 break
@@ -271,6 +429,8 @@ class Checkpoints:
                 break
             if s.get("gate") and not s.get("rerun_on_resume") and e.get("gateCode") != self.code_hash(s):         # M828 (audit): the gate's own code changed (or the entry predates gate keys): restore stops before it, so it is decided on the state at its own position; a gate that always re-runs on resume (static_preflight) needs no check
                 break
+            if s.get("observer") and e.get("observerCode") != self.code_hash(s):              # M829 (R4b): an observer's code changed (or the entry predates the flag): its stored report is stale, the chain is not broken (nothing downstream reads it); listed in the info
+                stale_observers.append(s["id"])
             applied.append((name, e))
             k = i + 1
         if not k:
@@ -295,6 +455,9 @@ class Checkpoints:
         self.prev, self.prev_aux, self.key, self.n = data, aux, applied[-1][1]["key"], k
         self._stale_tail = [name for name, _e in entries[k:]]              # M575: the stale tail is removed lazily, at the first save of this run: a run killed before any new stage finished keeps the stored chain
         info = {"restoredStages": k, "lastRestored": applied[-1][1]["id"], "firstExecuted": self.stages[k]["id"] if k < len(self.stages) else None}
+        stale_observers = [x for x in stale_observers if x in [a[1]["id"] for a in applied]]
+        if stale_observers:
+            info["staleObserverReports"] = stale_observers
         if k < len(entries) or k < len(self.stages):
             info["reason"] = "stage %s: code or earlier inputs changed, or no checkpoint" % (self.stages[k]["id"] if k < len(self.stages) else "-")
         return k, info
@@ -340,6 +503,12 @@ class Checkpoints:
                 self.notes.append("gate stage %s wrote %d file(s): chain ends here (a gate stage must write no data)" % (stage["id"], len(written) + len(deleted)))
                 self.dead = True
                 return
+            if stage.get("observer"):                                            # M829 (R4b): fail closed: an observer may write only its declared outputs (nothing downstream may depend on its code)
+                stray = sorted((set(written) | set(deleted)) - set(stage.get("outputs") or []))
+                if stray:
+                    self.notes.append("observer stage %s wrote undeclared file(s) %s: chain ends here" % (stage["id"], ", ".join(stray[:3])))
+                    self.dead = True
+                    return
             self.key = _h(self.key, stage["id"], self.chain_code(stage))
             ed = self._entry_dir(i, stage["id"])
             os.makedirs(ed, exist_ok=True)
@@ -352,7 +521,7 @@ class Checkpoints:
                 self.notes.append("stage %s not checkpointed (writes a source/doc file or a file above %d bytes)" % (stage["id"], MAX_BYTES))
             tmp = os.path.join(ed, "entry.json.tmp")
             json.dump({"id": stage["id"], "key": self.key, "post": _h(json.dumps(sorted(data.items()))), "written": written, "deleted": deleted, "restorable": restorable,
-                       **({"gateCode": self.code_hash(stage)} if stage.get("gate") else {})},
+                       **({"gateCode": self.code_hash(stage)} if stage.get("gate") else {}), **({"observerCode": self.code_hash(stage)} if stage.get("observer") else {})},
                       open(tmp, "w", encoding="utf-8", newline="\n"))
             os.replace(tmp, os.path.join(ed, "entry.json"))
             if i == 0 and getattr(self, "run_started_at", None):                  # M611: the start of the run that began this chain; a resumed run adopts it (one coherent stamp instant)

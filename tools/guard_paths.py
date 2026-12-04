@@ -28,6 +28,14 @@ PROTECTED = [
 ]
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+NESTED_CHECKOUTS = (".claude/worktrees/",)
+
+
+def _spellings(path):
+    """The path as given, slash-normalised, and with an NTFS stream suffix (::$DATA) and trailing dots / spaces removed (Windows resolves those to the same file)."""
+    p = path.replace(chr(92), "/")
+    q = re.sub(r"[. ]+$", "", re.sub(r"::\$\w+$", "", p))
+    return [path, p, q]
 
 
 def pid_alive(pid):
@@ -83,6 +91,8 @@ def blocked_by_run(path, root=ROOT):
         return run
     if rel.startswith("..") or os.path.isabs(rel):
         return None
+    if rel.startswith(NESTED_CHECKOUTS):                 # M829: a nested git worktree (.claude/worktrees/<name>/...) is another checkout, not part of the live run's tree (.claude is excluded from its data state and journal)
+        return None
     sys.path.insert(0, os.path.join(root, "tools"))
     try:
         import release_journal as RJ
@@ -100,7 +110,7 @@ def main():
         return 0
     path = (payload.get("tool_input") or {}).get("file_path", "") or ""
     for pat in PROTECTED:
-        if re.search(pat, path):
+        if any(re.search(pat, c, re.I) for c in _spellings(path)):          # M829 (audit C3): Windows hook paths use backslashes, differ in case, carry trailing dots / spaces or an NTFS data-stream suffix; the original spelling is still tried first, so nothing blocked before is unblocked
             sys.stderr.write(
                 f"BLOCKED: {path} is integrity-anchored (raw data / drive_master.csv / raw_manifest.json / frozen winter freeze files). "
                 "Only pipeline scripts may write it; edit scripts, not data.\n")

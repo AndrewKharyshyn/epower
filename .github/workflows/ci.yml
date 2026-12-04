@@ -98,6 +98,11 @@ jobs:
           python tests/synthetic/test_leaf_guard_m827.py
           python tests/synthetic/test_ingest_resume_chain.py
           python tests/synthetic/test_ingest_tooling_m828.py
+          python tests/synthetic/test_ingest_hoist_m829.py
+          python tests/synthetic/test_raw_prescan.py
+          python tests/synthetic/test_failure_register.py
+          python tests/synthetic/test_dry_tail.py
+          python tests/synthetic/test_guard_worktree_m829.py
           python tests/synthetic/test_stamp_carried_upstream.py
           python tests/synthetic/test_stamp_basis_registered.py
           python tests/synthetic/test_fuel_flow_alias.py

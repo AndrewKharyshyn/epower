@@ -1,3 +1,14 @@
+## M829 (2026-12-03): Ingestion tooling phase 1: raw pre-scan, weak-point register, dry tail, used-symbol chain keys, observer stages, nested-worktree guard fix
+
+**Rationale.** Owner wants an ingestion to pass in one flight: a discovery phase validates the new raw files and exercises every failure class seen before, and a fix of pure-check code must not restart the early chain (M827 repeated 1587 of 1820 minutes). R2 tools/raw_prescan.py, R5 analyses/ingest_failure_classes.json + tools/failure_register.py + tools/dry_tail.py, R4 used-symbol views of stamp_common/leaf_guard and observer stages in tools/ingest_checkpoint.py; guard fix; blind review applied; spec analyses/M829_spec.md; open questions: leaf_guard collectable, ingest_core keyed on leaf_guard_rules, one-time chain-key change (35 of 122 stages).
+
+**State.** `drive_master.csv` 717 rows, MD5 `d514d6009d6d9a0a168ad4fb09b9bb98`.
+
+**Delta flags.** none.
+
+**Files.** `analyses/M829_spec.md`, `tools/raw_prescan.py`, `tools/failure_register.py`, `tools/dry_tail.py`, `tools/ingest_checkpoint.py`, `tools/guard_paths.py`, `tools/run_ingest.py`, `tools/ingest_stages.json`.
+
+
 ## M831 (2026-12-04): Winter freeze v2: pre-registered spec Rev 3, support counter, v1 hash record (no fit, no payload change)
 
 **Rationale.** Winter E1 trigger (first sub-zero pack reading, M827) requires v2 as a new version (Director M827 section 4). Spec analyses/M831_spec.md Rev 3 (sha256 bc5b37cda4dce43e201e92885e71b0a93550ee5cb1b8cc28e82948597c25f651, commits f5b4b9d8 Rev 1, f867400c Rev 2, dfb67e95 Rev 3) frozen before any v2 outcome; blind audit reproduced the support counts (sub-zero cell 4 drives/2 days, window 11/7, ambient<20 523/114; verdict revise, B1-B3 applied in Rev 2) and the Director ruled revise-minor (R1-R5 applied in Rev 3, no Andrii sign-off). Status on master ce842f32: curvature not estimable (sub-zero cell below the 10 drives/5 days floor); no v2 parameter, prediction or score exists; v1 files byte-identical (tools/winter_v2_freeze.py --check, 19 files); v1 scored from the freeze file only. Payload block and dashboard untouched. No article figure.

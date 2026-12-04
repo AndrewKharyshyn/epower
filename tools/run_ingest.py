@@ -190,6 +190,7 @@ def main():
         for idx, s in enumerate(stages):
             if idx < k_restored and not s.get("rerun_on_resume"):     # rerun_on_resume: stage writes state outside the checkpointed data state (raw_only/); idempotent, re-executed after a restore
                 status["stages"].append({"id": s["id"], "rc": 0, "seconds": 0.0, "status": "restored_from_checkpoint",
+                                         **({"staleObserverReport": True} if s["id"] in (status.get("checkpoint") or {}).get("staleObserverReports", []) else {}),      # M829: an observer restored although its code changed (its report is from the earlier code)
                                          "outputs": {o: sha(os.path.join(ROOT, o)) for o in s.get("outputs", [])},
                                          **({"outputsNormalised": {o: __import__("state_hash").normalised_sha(os.path.join(ROOT, o)) for o in s.get("outputs", [])}} if a.record_normalised else {})})
                 continue
