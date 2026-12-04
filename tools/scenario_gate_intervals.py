@@ -191,6 +191,17 @@ def swept(M, base, mask, obs_days_cache, override):
     return {"startsSim": round(sc["starts_sim"], 1), "D1": round(sc["D1"], 4), "D2": round(sc["D2"], 2), "withinBoth": bool(abs(sc["D1"]) <= TOL_START and abs(sc["D2"]) <= TOL_HOT_PTS)}
 
 
+def dump_daily(M, par, mask, path):
+    """Per replayed day: simulated and observed tallies (for an independent reproduction of the intervals)."""
+    sim, days = replay_days(M, par, mask)
+    obs = observed_days(M, days)
+    cols = {"day": days, "sim_starts_lt15": sim["ws15"], "obs_starts_lt15": obs["starts"], "sim_ah": sim["ah"], "sim_arr_cyc_Ea50": sim["arr_cyc"][:, 1], "obs_ah_T": obs["ahT"], "obs_afah_50": obs["af"]}
+    for i, l in enumerate(SF.TLAB):
+        cols["sim_ah_T_%s" % l] = sim["ahT"][:, i]
+        cols["obs_ah_T_%s" % l] = obs["bins"][:, i]
+    pd.DataFrame(cols).to_csv(path, index=False, encoding="utf-8")
+
+
 def sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 
@@ -200,6 +211,7 @@ def main(argv=None):
     ap.add_argument("--dir", default=os.path.join(ROOT, "analyses", "M713"))
     ap.add_argument("--out", default=os.path.join(ROOT, "analyses", "M832", "gate_intervals.json"))
     ap.add_argument("--nparam", type=int, default=NPARAM)
+    ap.add_argument("--daily-only", action="store_true")
     ap.add_argument("--nboot", type=int, default=NBOOT)
     a = ap.parse_args(argv)
     M = SE.load_model(a.dir, "production")
@@ -208,6 +220,13 @@ def main(argv=None):
     R = {"milestone": "M832", "spec": "analyses/M832_spec.md", "specCommit": subprocess.run(["git", "log", "-1", "--format=%H", "--", "analyses/M832_spec.md"], capture_output=True, text=True, cwd=ROOT).stdout.strip(),
          "masterMd5": hashlib.md5(open(os.path.join(ROOT, "drive_master.csv"), "rb").read()).hexdigest(), "scriptSha256": sha(os.path.abspath(__file__)),
          "engineSha256": sha(os.path.join(ROOT, "tools", "scenario_engine.py")), "freeze": "analyses/M832/freeze.json"}
+    if a.daily_only:
+        F, tr = park_train_frame()
+        inp, ix, args, xs, th = holdout_params(M, tr)
+        st = json.load(open(os.path.join(ROOT, "analyses", "M709", "park_model.json"), encoding="utf-8"))["validation_fitMayAug_testSepNov"]
+        dump_daily(M, par_of(M, xs, np.array([st["tau_h"], st["offset_C"]])), autumn, os.path.join(os.path.dirname(a.out), "gs2b_daily_tallies.csv"))
+        dump_daily(M, M.params, allm, os.path.join(os.path.dirname(a.out), "gs2_daily_tallies.csv"))
+        return 0
     g2, _, _, _ = score_gate(M, M.params, allm, a.nboot)
     g2["gate"] = "G-S2 in-sample consistency check (full-sample parameters)"
     g2["tolerance"] = {"D3": TOL_AF, "D1": TOL_START}
