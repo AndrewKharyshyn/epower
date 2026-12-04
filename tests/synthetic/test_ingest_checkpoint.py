@@ -117,7 +117,7 @@ def main():
         # 4. a failure after a restore still rolls back to the exact pre-run bytes
         assert rc == 1 and tree_hash(root) == pre, "rollback after a resumed run must restore the pre-run bytes"
         # 5. a stage-definition change in a (code of the first stage) invalidates everything
-        write(os.path.join(root, "tools", "a.py"), "import toylib\ntoylib.run('a', 'data/in.txt', 'data/a.txt')  # edited\n")
+        write(os.path.join(root, "tools", "a.py"), "import toylib\ntoylib.run('a', 'data/in.txt', 'data/a.txt')\nEDITED = 1\n")      # M828: a real code edit (a comment-only edit no longer changes the key)
         rc, st, _ = run(root, L("7"), "--resume")
         assert executed(L("7")) == ["a", "b", "c"], executed(L("7"))
         assert not st["checkpoint"]["resumed"], st["checkpoint"]

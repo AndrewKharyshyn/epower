@@ -21,6 +21,7 @@ for i, a in enumerate(sys.argv):
 ALLOW_DRIFT = "--allow-drift" in sys.argv
 
 COUNTER, RATE = CH["used"], CH["flow"]
+from recon_engine import FLOW_ALIAS as RE_ALIAS
 LIFETIME_COUNTER = "Використане паливо(загальний) (L)"
 NATIVE_PID = ["Витрата палива в автомобілі (g/sec)", "Витрата палива у двигуні (g/sec)"]    # standard OBD fuel-rate PID (g/s)
 COST_PREFIX = "Вартість палива"                                                         # O3: counted for drift detection only, never surfaced
@@ -32,6 +33,8 @@ KNOWN_OTHER = {   # fuel-like headers seen in the corpus (one-time scan 2026-10-
     "Середня витрата палива (л/100 км) 10 sec (L/100km)", "Тиск у паливній рампі (kPa)", "Commanded Fuel Rail Pressure (kPa)",
     "Співвідношення паливо/повітря ()", "G03 Engine air/fuel ()", "Економайзер палива (на основі стану паливної системи та положення дросельної заслінки) ()",
     "Датчик кисню 1 (широкополосний) Корекція співвідношення паливно-повітряної суміші ()", "Fuel_Group_1 ()", "Fuel Group ()",
+    # M827: three PIDs new from 2026-11-21 (79 drives), not read by the pipeline (its counter/rate columns are unchanged and present)
+    "Швидкість витрати палива двигуном (L/h)", "Заданий тиск у паливній рампі (kPa)", "Задане еквівалентне співвідношення паливо/повітря ()",
     "Моментальний момент, що крутить (від витрати палива) (N⋅m)",   # app-calculated torque from fuel rate; new PID from 2026-10-01 (18 drives); not read by the pipeline
 } | set(NATIVE_PID)
 FUEL_LIKE = re.compile(r"(?i)паливо|палив|fuel|л/год|л/100|l/h|l/100")
@@ -52,16 +55,17 @@ for f, date in zip(dm["file"], dm["date"]):
     for c in hdr:
         if FUEL_LIKE.search(c) and c not in KNOWN_OTHER and c not in (COUNTER, RATE) and not c.startswith(COST_PREFIX):
             drift.setdefault(c, []).append(k)
-    r = {"key": k, "date": str(date), "counterCol": COUNTER in hdr, "rateCol": RATE in hdr, "lifetimeCol": LIFETIME_COUNTER in hdr,
+    rcol = RATE if RATE in hdr else (RE_ALIAS if RE_ALIAS in hdr else None)   # M827: alias column from 2026-11-21
+    r = {"key": k, "date": str(date), "counterCol": COUNTER in hdr, "rateCol": rcol is not None, "lifetimeCol": LIFETIME_COUNTER in hdr,
          "nativePid": any(c in hdr for c in NATIVE_PID), "counterOk": False, "rateOk": False, "rateN": 0}
-    use = [c for c in (COUNTER, RATE) if c in hdr]
+    use = [c for c in (COUNTER, rcol) if c is not None and c in hdr]
     if use:
         d = pd.read_csv(p, usecols=use, low_memory=False)
         if COUNTER in d:
             v = pd.to_numeric(d[COUNTER], errors="coerce").dropna()
             r["counterOk"] = bool(len(v) >= 2 and v.max() > v.min())
-        if RATE in d:
-            v = pd.to_numeric(d[RATE], errors="coerce").dropna()
+        if rcol in d:
+            v = pd.to_numeric(d[rcol], errors="coerce").dropna()
             r["rateN"] = int(len(v)); r["rateOk"] = bool((v > 0).any())
     rows.append(r)
 df = pd.DataFrame(rows)

@@ -21,6 +21,7 @@ for p_ in (ROOT, os.path.join(ROOT, "tools")):
 
 SPEC = "analyses/M460_spec.md"
 FUEL, USED = "Витрати палива (L/h)", "Використане паливо (L)"
+FLOW_ALIAS = "Миттєва витрата палива (л/год) (L/h)"
 PLAUS_MAX_LH = 40.0                       # Rev 1.1 (b): a logged rate above this is treated as unknown
 RPM_OFF = 400.0
 DEBOUNCE = 3
@@ -61,6 +62,7 @@ def eval_drive(csv_bytes, tol="3s"):
         spd = V._series(df, t, "speed_obd", lo=0, hi=260)
     if eng is None or spd is None or len(eng) < 20:
         return {"skip": "no rpm or speed channel"}
+    if FUEL not in df.columns and FLOW_ALIAS in df.columns: df[FUEL] = df[FLOW_ALIAS]   # M827 alias column (identical values)
     fuel_all = _fuel_series(df, t, FUEL)
     if fuel_all is None or len(fuel_all) < 20:
         return {"skip": "no fuel-rate channel"}

@@ -13265,6 +13265,8 @@ _VGT_BOOST = '\u0420\u043e\u0437\u0440\u0430\u0445\u0443\u043d\u043a\u043e\u0432
 _VGT_RPM = '\u041e\u0431\u0435\u0440\u0442\u0438 \u0434\u0432\u0438\u0433\u0443\u043d\u0430 (rpm)'
 _VGT_MAF = '\u041c\u0430\u0441\u043e\u0432\u0430 \u0432\u0438\u0442\u0440\u0430\u0442\u0430 \u043f\u043e\u0432\u0456\u0442\u0440\u044f (g/sec)'
 _VGT_AFR = '\u0421\u043f\u0456\u0432\u0432\u0456\u0434\u043d\u043e\u0448\u0435\u043d\u043d\u044f \u043f\u0430\u043b\u0438\u0432\u043e/\u043f\u043e\u0432\u0456\u0442\u0440\u044f ()'
+_VGT_RENAMED = {'Положення турбіни зі змінною геометрією A (%)': _VGT_ACT, 'Задане положення турбіни зі змінною геометрією A (%)': _VGT_CMD,
+                'Задане еквівалентне співвідношення паливо/повітря ()': _VGT_AFR}   # M827: new logger names -> the names this block reads
 _VGT_POS_EDGES = [0, 20, 40, 60, 80, 100.01]
 _VGT_ENG_ON = 400.0
 
@@ -13280,11 +13282,12 @@ def _vgt_drive(fn, raw_loader, raw_dir):
             return None
     if not raw:
         return None
-    want = (_VGT_CMD, _VGT_ACT, _VGT_BOOST, _VGT_RPM, _VGT_MAF, _VGT_AFR, 'time')
+    want = (_VGT_CMD, _VGT_ACT, _VGT_BOOST, _VGT_RPM, _VGT_MAF, _VGT_AFR, 'time') + tuple(_VGT_RENAMED)
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
     except Exception:
         return None
+    df = df.rename(columns={k: v for k, v in _VGT_RENAMED.items() if k in df.columns and v not in df.columns})   # M827: renamed by the logger app from 2026-11-21
     if _VGT_ACT not in df.columns or _VGT_CMD not in df.columns:
         return None
     act = pd.to_numeric(df[_VGT_ACT], errors='coerce')

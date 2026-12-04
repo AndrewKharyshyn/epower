@@ -33,7 +33,7 @@ def main():
         T.write(os.path.join(root, "tools", "c.py"), "import toylib\ntoylib.run('c', 'data/b.txt', 'data/c.txt', True)\n")
         rc, st, _ = T.run(root, L("3"), "--fresh")
         assert rc == 1 and T.executed(L("3")) == ["a", "b", "c"]
-        T.write(os.path.join(root, "tools", "b.py"), "import toylib, toylib2\ntoylib.run('b', 'data/a.txt', 'data/b.txt')  # edited\n")
+        T.write(os.path.join(root, "tools", "b.py"), "import toylib, toylib2\ntoylib.run('b', 'data/a.txt', 'data/b.txt')\nEDITED = 1\n")      # M828: a real code edit (a comment-only edit no longer changes the key)
         T.write(os.path.join(root, "tools", "c.py"), "import toylib\ntoylib.run('c', 'data/b.txt', 'data/c.txt', False)\n")
         rc, st, _ = T.run(root, L("4"))
         assert T.executed(L("4")) == ["b", "c"] and rc == 0, (T.executed(L("4")), st.get("checkpoint"))

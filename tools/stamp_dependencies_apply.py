@@ -70,6 +70,7 @@ def derive_all(A, cfg, deps, live_master, live_manifest, env, root, backfill=Fal
             live = SC.identity(d, live_master, cfg, root, raw_hash, raw_src)
             drift = [x for x in ("corpusHash", "configSectionHashes", "inputFileMd5") if json.dumps(live.get(x), sort_keys=True) != json.dumps(prior.get(x), sort_keys=True)]
             new, appended = SC.derive_stamp(s, copy.deepcopy(prior), milestone, "identity kept (producer not run)", now_iso)
+            carry_upstream_basis(s, new)          # M827: the same rule as below; a carried block keeps the master of its own basis as upstream hash also when its producer did not run in this run
             new["computedAt"], new["computedAtNote"] = computed_at, note
             if note is None:
                 new.pop("computedAtNote", None)
@@ -80,6 +81,7 @@ def derive_all(A, cfg, deps, live_master, live_manifest, env, root, backfill=Fal
             continue
         ident = SC.identity(d, live_master, cfg, root, raw_hash, raw_src)
         new, appended = SC.derive_stamp(s, ident, milestone, "identity values changed (master, raw manifest, config section or input file)" , now_iso)
+        carry_upstream_basis(s, new)
         new["computedAt"], new["computedAtNote"] = computed_at, note
         if note is None:
             new.pop("computedAtNote", None)
@@ -88,6 +90,17 @@ def derive_all(A, cfg, deps, live_master, live_manifest, env, root, backfill=Fal
         stamps[k] = new
         report[k] = {"lineageAppended": appended, "rawIdentity": ("written" if (raw_dep and raw_hash) else ("absent" if raw_dep else "not a dependency")), "ran": ran}
     return stamps, report
+
+
+def carry_upstream_basis(old, new):
+    """M827: a block carried at an older corpus basis (computationStatus carriedForward) keeps the master of its own basis as upstreamHashes.driveMasterMd5 (stamp_basis.check: inputBasis.masterMd5 == upstream);
+    the live master stays in corpusHash. Blocks that are not carried are unchanged."""
+    if not str(new.get("computationStatus", old.get("computationStatus", ""))).startswith("carriedForward"):
+        return new
+    basis = ((old.get("inputBasis") or new.get("inputBasis") or {}).get("masterMd5"))
+    if basis and isinstance(new.get("upstreamHashes"), dict):
+        new["upstreamHashes"]["driveMasterMd5"] = basis
+    return new
 
 
 def main(argv=None):

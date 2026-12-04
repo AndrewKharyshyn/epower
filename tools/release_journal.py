@@ -27,9 +27,24 @@ def skip_root_file(rel_dir, name):
     return rel_dir == "." and name.endswith(EXCLUDE_ROOT_SUFFIX)
 
 
+_ACK_DEFAULT = ("analyses/leaf_guard_rules.json", "analyses/M321_acknowledgements.json")
+
+
+import functools
+
+
+@functools.lru_cache(maxsize=1)
+def _ack_files():
+    """M828 (R3a): the explicit list of human decision files (tools/ack_inputs.json next to this module); the two historic files when the list is absent or unreadable."""
+    try:
+        return tuple(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ack_inputs.json"), encoding="utf-8"))["files"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return _ACK_DEFAULT
+
+
 def is_ack_input(rel):
     """M575/M609: gate acknowledgements, Director rulings and the leaf-guard rule list are human inputs, not run outputs: consulted only by the stage that stops on them."""
-    return rel in ("analyses/leaf_guard_rules.json", "analyses/M321_acknowledgements.json") or (rel.startswith("analyses/") and re.search(r"(_ack|_ruling|_director_ruling)[^/]*\.json$", rel) is not None)
+    return rel in _ack_files() or (rel.startswith("analyses/") and re.search(r"(_ack|_ruling|_director_ruling)[^/]*\.json$", rel) is not None)
 LOCK = os.path.join("runs", ".release.lock")
 
 

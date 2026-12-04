@@ -33,7 +33,7 @@ def _has_fuel(fp):
         cols = pd.read_csv(fp, nrows=0, low_memory=False).columns
     except Exception:
         return False
-    return any(FUEL_FLOW_COL.lower() in c.lower() for c in cols)
+    return any(FUEL_FLOW_COL.lower() in c.lower() or c == RE.FLOW_ALIAS for c in cols)   # M827: alias column from 2026-11-21
 
 # Charge-sustaining band (P0-4, audit F-05). The documented convention is a
 # drive whose net SoC change is within +/-2 percentage points ("charge

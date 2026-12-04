@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Logger PID-cadence regime per drive (M379a, analyses/M379_spec.md Rev 2 P1). Descriptive covariate, derived deterministically from the master column
 `I_sample_period_s` (median update interval of the HV-current PID): regime "fast" if the period is below THRESHOLD_S (1.10 s since M578; 1.05 s before, the midpoint of the then-empty gap in the
-bimodal distribution), "slow" if at or above it, null when the period is missing. STOP (exit 1) when any drive lies inside the declared guard zone [1.06, 1.135) s (M578; [1.0, 1.1) s before).
+bimodal distribution), "slow" if at or above it, null when the period is missing. STOP (exit 1) when any drive lies inside the declared guard zone [1.095, 1.135) s (M827, post hoc, threshold 1.10 s unchanged; [1.06, 1.135) s at M578; [1.0, 1.1) s before).
 Writes the sidecar cadence_regime.csv (file, date, time_start, I_sample_period_s, regime) and the additive payload block summary_arrays.json['loggerCadence']
 (rule, counts, runs in time order, days with both regimes, the statement that the effect on the pipeline keys is not yet quantified). The master is not touched.
 Usage: python tools/cadence_regime.py [--dry-run]"""

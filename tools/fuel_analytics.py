@@ -42,6 +42,7 @@ def temp_band(x):
 
 def read_trip(path):
     df = pd.read_csv(path, low_memory=False)
+    if RATE not in df.columns and RE.FLOW_ALIAS in df.columns: df[RATE] = df[RE.FLOW_ALIAS]   # M827
     t = _ft(df["time"])
     out = {"colCounter": CNT in df.columns, "colRate": RATE in df.columns}
     c = pd.to_numeric(df[CNT], errors="coerce") if CNT in df.columns else pd.Series(dtype=float)

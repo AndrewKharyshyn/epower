@@ -1,0 +1,37 @@
+{
+ "stage": "cloud_auxiliary",
+ "spec": "analyses/M746_spec.md Rev 5",
+ "verified": false,
+ "startedAt": "2026-12-04T00:04:13+0200",
+ "tools": {
+  "import": {
+   "status": "skipped_no_new_input"
+  },
+  "coverage": {
+   "status": "skipped_no_store"
+  },
+  "clock_offset": {
+   "status": "skipped_no_store"
+  },
+  "tyre": {
+   "status": "skipped_no_store"
+  },
+  "thermal": {
+   "status": "skipped_no_store"
+  },
+  "grade": {
+   "status": "skipped_no_store"
+  },
+  "grade_shares": {
+   "status": "skipped_no_store"
+  },
+  "unlogged": {
+   "status": "skipped_no_store"
+  }
+ },
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "integrity": {
+  "protectedUnchanged": true
+ },
+ "finishedAt": "2026-12-04T00:04:28+0200"
+}

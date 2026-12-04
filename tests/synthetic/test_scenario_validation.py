@@ -48,4 +48,10 @@ X[2, names.index("winter_shift")] = -12.0
 Y = SS.run(M, names, X)
 assert Y["gtc_5Ah_rated"][1] > Y["gtc_5Ah_rated"][2] and set(SS.OUTS) <= set(Y)
 assert Y["ahShare_T_lt10"][2] > Y["ahShare_T_lt10"][0], "a severe winter shift raises the share of Ah below 10 C"
+# M827 Director ruling I1: the recorded hold-out window is September-November (spec M712 s8; month >= 9 had admitted 2026-12-01), and the park offset is disclosed against the spec bracket
+import json as _json, os as _os
+_v = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "analyses", "M713", "scenario_validation.json"), encoding="utf-8"))["G-S2b"]
+assert _v["window"]["months"] == [9, 10, 11] and _v["window"]["nCalendarDays"] <= 91, _v["window"]
+assert _v["parkOffsetBracket"]["specBracket_C"] == [0.0, 2.7] and isinstance(_v["parkOffsetBracket"]["outsideBracket"], bool)
+assert "(month >= 9) & (month <= 11)" in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "tools", "scenario_validation.py"), encoding="utf-8").read()
 print("test_scenario_validation: ok")

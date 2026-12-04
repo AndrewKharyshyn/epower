@@ -1,28 +1,28 @@
 {
  "changelogHead": {
   "date": "2026-12-01",
-  "milestone": "M826"
+  "milestone": "M827"
  },
- "dateRange": "May 11 \u2013 Nov 20, 2026",
- "gitHead": "78c9f564",
+ "dateRange": "May 11 \u2013 Dec 01, 2026",
+ "gitHead": "8fb1eb79",
  "historicalArtifacts": {
   "determinism_check.json": "446-drive standalone artifact, historical",
   "raw_manifest.json note": "describes the 446-drive snapshot, historical"
  },
- "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
  "payloadBlocks": 240,
  "rawCorpus": {
-  "manifestSha256": "b3140da86bc8fe323b2f2cbfb322569a8792360f05892cc204106ada109ab45e",
-  "snapshotId": "2026-11-20_1a16ce4c4e38f6d2"
+  "manifestSha256": "b96511958ddf65acbb55a4da6a98a2c5984f45a16e9d548afe011a79ffb489c0",
+  "snapshotId": "2026-12-03_0a25bc53acdd3a29"
  },
  "sha256": {
-  "cohort_arrays.json": "e41fc9d40aa600edac0739018409e152a83c5694972bf60f4ebf277e813c5699",
-  "compute_summary_arrays.py": "0d351e931a869de668882ae4f2833861459b1f700da046a69b53a8c6dc424b60",
-  "drive_master.csv": "d9c5488ef4c6c6c7241f59dbf2766a36ec1d601ef396c402708e4c4c2c6b72f9",
-  "summary_arrays.json": "87bffd9269c665feda1087e3039f33758f3c8bdd518efd6aa3605013d6fc6321",
-  "summary_config.json": "98c32111f48e5bc544edfb592f8fdc1a5614acc5792900af467216128a137ac2",
-  "xtrail_dashboard.html": "40f36f38e038ec988b2eed52ca4cde0861df3f7ed2b934ba0e6a2fdc6dc6641a",
-  "xtrail_summary.jsx": "68ed3de669a73241eee59ac8cb78dcf29733abc4c11ba983d3cf800890bf51f6"
+  "cohort_arrays.json": "ea1f8cefb74324a2353b5d838036aeec9ee652231fbadf135ec3a1b6534f01f2",
+  "compute_summary_arrays.py": "0198b3febe8b97d03141aaa8639840c0a6ccb83ffad1c0d83ce720645e1e1569",
+  "drive_master.csv": "3b295c47b7eb5a20d0bb61a34f02a53c68d5af80ee34238446906ff3f5470f13",
+  "summary_arrays.json": "6a3b92cb52f07a90de5b43fcb53f1a33845d274b42742a1b5da7ec9157421879",
+  "summary_config.json": "f6ee85674711cef533becd84dc59501d4dfe4f18365da90a6915c1f98bbe32dd",
+  "xtrail_dashboard.html": "b6ab553487fab1e7a63a8307c9fe5bca8680b2202f277e6527de5fb0fcddc182",
+  "xtrail_summary.jsx": "9d3eb37d6e2227ba6899fbacafafa39cd0756eb12d0f67e50973393c70e5c7d5"
  },
- "totalDrives": 717
+ "totalDrives": 796
 }

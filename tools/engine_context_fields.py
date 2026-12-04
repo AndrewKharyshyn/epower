@@ -124,6 +124,7 @@ def _grid(df):
     import compute_summary_arrays as C
     df, _ = C._apply_speed_priority(df)
     g = df.set_index(C._ft(df["time"]))
+    if "Витрати палива (L/h)" not in g.columns and "Миттєва витрата палива (л/год) (L/h)" in g.columns: g = g.assign(**{"Витрати палива (L/h)": g["Миттєва витрата палива (л/год) (L/h)"]})   # M827 alias
     keep = [c for c in COLS if c in g.columns]
     g = g[keep].apply(pd.to_numeric, errors="coerce").rename(columns=COLS)
     return g.resample("1s").mean().ffill(limit=3), df
@@ -134,7 +135,7 @@ def drive_record(b):
     hdr = list(pd.read_csv(io.BytesIO(b), nrows=0).columns)
     if "time" not in hdr:
         return {"ok": False, "why": "no time column"}
-    need = lambda c: c in COLS or c == "time" or c == C._SPEED_OBD_RAW or c == COOL
+    need = lambda c: c in COLS or c == "Миттєва витрата палива (л/год) (L/h)" or c == "time" or c == C._SPEED_OBD_RAW or c == COOL
     df = pd.read_csv(io.BytesIO(b), usecols=lambda c: need(c), low_memory=False)
     g, df2 = _grid(df)
     fu = g["fuel"].to_numpy(float) if "fuel" in g else np.array([])

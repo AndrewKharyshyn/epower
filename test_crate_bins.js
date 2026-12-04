@@ -56,7 +56,7 @@ async function load(html) {
   const ax = [...d.querySelectorAll('svg text')].map(x => x.textContent);
   const minT = Math.min(...pts.map(p => p[0]));
   t('the x axis starts at 0 C so the drives below 8 C (clipped before) are plotted', minT < 8 ? ax.includes('0°C') : true);
-  t('no zero line while no drive is below 0 C', !d.querySelector('[data-zero-line]'));
+  t('the 0 C line is drawn exactly when a drive is below 0 C (M827: the corpus now holds sub-zero drives)', !!d.querySelector('[data-zero-line]') === (minT < 0));
   const note = d.querySelector('[data-crate-group-note]'); t('the note explains grouping, colour, size and the never-merged drives', !!note && /one dot at their median/.test(note.textContent) && /dot area grows/.test(note.textContent) && /never merged/.test(note.textContent));
   const tg = [...d.querySelectorAll('[data-crate-mode]')]; t('two mode buttons, grouped pressed', tg.length === 2 && tg.find(b => b.getAttribute('data-crate-mode') === 'grouped').getAttribute('aria-pressed') === 'true');
   tg.find(b => b.getAttribute('data-crate-mode') === 'drives').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true })); await sleep(300);

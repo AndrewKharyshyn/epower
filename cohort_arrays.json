@@ -55,13 +55,13 @@
    "metrics": {
     "regen_share_of_charge": {
      "All observations": {
-      "n": 702,
-      "value": 28.27279202279202,
-      "pooled_median": 24.4,
-      "p10": 6.6,
-      "p90": 47.5,
-      "day_weighted_mean": 27.697020688152076,
-      "vs_warm_pct": 2.36
+      "n": 781,
+      "value": 28.0,
+      "pooled_median": 23.5,
+      "p10": 5.1,
+      "p90": 48.3,
+      "day_weighted_mean": 27.306374770124773,
+      "vs_warm_pct": 1.37
      },
      "Warm": {
       "n": 416,
@@ -82,24 +82,24 @@
       "vs_warm_pct": 9.01
      },
      "Cold": {
-      "n": 77,
-      "value": 26.807792207792204,
-      "pooled_median": 15.4,
-      "p10": 2.7400000000000007,
-      "p90": 90.94000000000008,
-      "day_weighted_mean": 25.08782708032708,
-      "vs_warm_pct": -2.94
+      "n": 156,
+      "value": 26.183974358974357,
+      "pooled_median": 15.05,
+      "p10": 2.1,
+      "p90": 100.0,
+      "day_weighted_mean": 24.083879970604105,
+      "vs_warm_pct": -5.2
      }
     },
     "regen_peak_Crate": {
      "All observations": {
-      "n": 607,
-      "value": 15.973476112026358,
-      "pooled_median": 12.0,
-      "p10": 7.4,
-      "p90": 34.2,
-      "day_weighted_mean": 16.278760098376885,
-      "vs_warm_pct": -7.57
+      "n": 666,
+      "value": 15.486336336336336,
+      "pooled_median": 11.8,
+      "p10": 7.2,
+      "p90": 32.9,
+      "day_weighted_mean": 15.872259033483523,
+      "vs_warm_pct": -10.39
      },
      "Warm": {
       "n": 389,
@@ -120,24 +120,24 @@
       "vs_warm_pct": -18.82
      },
      "Cold": {
-      "n": 55,
-      "value": 12.48,
+      "n": 114,
+      "value": 11.442105263157895,
       "pooled_median": 9.2,
-      "p10": 7.24,
-      "p90": 19.3,
-      "day_weighted_mean": 13.613460317460317,
-      "vs_warm_pct": -27.79
+      "p10": 6.83,
+      "p90": 18.77,
+      "day_weighted_mean": 12.289353968253968,
+      "vs_warm_pct": -33.79
      }
     },
     "motor_regen_lower_pct": {
      "All observations": {
-      "n": 702,
-      "value": 24.12777777777778,
-      "pooled_median": 20.6,
-      "p10": 4.910000000000001,
-      "p90": 39.68,
-      "day_weighted_mean": 23.37726173866685,
-      "vs_warm_pct": 3.91
+      "n": 781,
+      "value": 24.057362355953906,
+      "pooled_median": 19.9,
+      "p10": 4.2,
+      "p90": 41.4,
+      "day_weighted_mean": 23.18016307828808,
+      "vs_warm_pct": 3.61
      },
      "Warm": {
       "n": 416,
@@ -158,24 +158,24 @@
       "vs_warm_pct": 11.4
      },
      "Cold": {
-      "n": 77,
-      "value": 24.31168831168831,
-      "pooled_median": 13.7,
-      "p10": 2.4600000000000004,
-      "p90": 80.34000000000002,
-      "day_weighted_mean": 22.60815556357223,
-      "vs_warm_pct": 4.7
+      "n": 156,
+      "value": 23.86602564102564,
+      "pooled_median": 13.55,
+      "p10": 1.9,
+      "p90": 81.94999999999999,
+      "day_weighted_mean": 21.894002673571638,
+      "vs_warm_pct": 2.78
      }
     },
     "motor_regen_upper_pct": {
      "All observations": {
-      "n": 702,
-      "value": 50.5102564102564,
-      "pooled_median": 49.0,
-      "p10": 31.620000000000005,
-      "p90": 70.6,
-      "day_weighted_mean": 48.824212723610536,
-      "vs_warm_pct": -1.65
+      "n": 781,
+      "value": 50.21626120358515,
+      "pooled_median": 48.6,
+      "p10": 30.7,
+      "p90": 71.0,
+      "day_weighted_mean": 48.356055792930796,
+      "vs_warm_pct": -2.22
      },
      "Warm": {
       "n": 416,
@@ -196,27 +196,27 @@
       "vs_warm_pct": -4.55
      },
      "Cold": {
-      "n": 77,
-      "value": 49.99090909090909,
-      "pooled_median": 46.3,
-      "p10": 31.38,
-      "p90": 84.96000000000004,
-      "day_weighted_mean": 46.95544312169312,
-      "vs_warm_pct": -2.66
+      "n": 156,
+      "value": 48.782051282051285,
+      "pooled_median": 44.75,
+      "p10": 28.9,
+      "p90": 85.05,
+      "day_weighted_mean": 45.27507208308932,
+      "vs_warm_pct": -5.01
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -247,15 +247,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -268,12 +268,12 @@
    "metrics": {
     "pack_temp_start_c": {
      "All observations": {
-      "n": 710,
-      "value": 24.22799718309859,
-      "pooled_median": 23.667,
-      "p10": 13.4917,
-      "p90": 36.01670000000001,
-      "day_weighted_mean": 23.61541350431315,
+      "n": 789,
+      "value": 22.869031685678074,
+      "pooled_median": 22.333,
+      "p10": 11.0,
+      "p90": 35.75,
+      "day_weighted_mean": 22.53011593601395,
       "hist": {
        "edges": [
         -10,
@@ -291,22 +291,22 @@
         50
        ],
        "counts": [
-        0,
-        0,
         2,
-        24,
-        80,
-        143,
-        137,
+        2,
+        14,
+        46,
+        97,
+        162,
+        142,
         118,
         111,
         76,
         19,
         0
        ],
-       "n": 710
+       "n": 789
       },
-      "vs_warm_pct": -13.51
+      "vs_warm_pct": -18.36
      },
      "Warm": {
       "n": 419,
@@ -391,12 +391,12 @@
       "vs_warm_pct": -29.15
      },
      "Cold": {
-      "n": 77,
-      "value": 15.805779220779222,
-      "pooled_median": 14.5,
-      "p10": 7.833,
-      "p90": 25.133400000000005,
-      "day_weighted_mean": 15.00904758898509,
+      "n": 156,
+      "value": 13.197647435897437,
+      "pooled_median": 13.4585,
+      "p10": 4.833,
+      "p90": 21.271,
+      "day_weighted_mean": 12.622499046068873,
       "hist": {
        "edges": [
         -10,
@@ -414,33 +414,33 @@
         50
        ],
        "counts": [
-        0,
-        0,
-        1,
-        12,
-        28,
-        16,
-        12,
+        2,
+        2,
+        13,
+        34,
+        45,
+        35,
+        17,
         7,
         0,
         1,
         0,
         0
        ],
-       "n": 77
+       "n": 156
       },
-      "vs_warm_pct": -43.58
+      "vs_warm_pct": -52.89
      }
     },
     "pack_temp_time_mean_c": {
      "All observations": {
-      "n": 710,
-      "value": 25.844442253521127,
-      "pooled_median": 25.8855,
-      "p10": 14.0808,
-      "p90": 37.051,
-      "day_weighted_mean": 25.602221051924268,
-      "vs_warm_pct": -13.24
+      "n": 789,
+      "value": 24.41059569074778,
+      "pooled_median": 24.253,
+      "p10": 12.1434,
+      "p90": 36.781800000000004,
+      "day_weighted_mean": 24.465941250691913,
+      "vs_warm_pct": -18.05
      },
      "Warm": {
       "n": 419,
@@ -461,24 +461,24 @@
       "vs_warm_pct": -28.29
      },
      "Cold": {
-      "n": 77,
-      "value": 16.841688311688312,
-      "pooled_median": 15.25,
-      "p10": 9.5122,
-      "p90": 26.741200000000003,
-      "day_weighted_mean": 16.693318099647268,
-      "vs_warm_pct": -43.46
+      "n": 156,
+      "value": 14.148820512820512,
+      "pooled_median": 14.005500000000001,
+      "p10": 5.7989999999999995,
+      "p90": 22.472,
+      "day_weighted_mean": 14.156065771680426,
+      "vs_warm_pct": -52.5
      }
     },
     "pack_temp_max_c": {
      "All observations": {
-      "n": 710,
-      "value": 28.07182957746479,
-      "pooled_median": 28.25,
-      "p10": 16.0,
-      "p90": 40.0,
-      "day_weighted_mean": 28.008709738693845,
-      "vs_warm_pct": -12.05
+      "n": 789,
+      "value": 26.668671736375156,
+      "pooled_median": 26.25,
+      "p10": 14.0,
+      "p90": 39.55000000000001,
+      "day_weighted_mean": 26.88854913098307,
+      "vs_warm_pct": -16.45
      },
      "Warm": {
       "n": 419,
@@ -499,24 +499,24 @@
       "vs_warm_pct": -25.71
      },
      "Cold": {
-      "n": 77,
-      "value": 19.253246753246753,
-      "pooled_median": 16.5,
-      "p10": 11.3,
-      "p90": 28.5,
-      "day_weighted_mean": 19.251926006092674,
-      "vs_warm_pct": -39.68
+      "n": 156,
+      "value": 16.622326923076923,
+      "pooled_median": 16.0,
+      "p10": 8.0,
+      "p90": 26.5,
+      "day_weighted_mean": 16.740904257619775,
+      "vs_warm_pct": -47.92
      }
     },
     "pack_spread_time_mean_c": {
      "All observations": {
-      "n": 709,
-      "value": 2.566861777150917,
-      "pooled_median": 1.942,
-      "p10": 0.5836,
-      "p90": 5.926800000000002,
-      "day_weighted_mean": 2.4808399225075486,
-      "vs_warm_pct": -7.02
+      "n": 788,
+      "value": 2.5348629441624366,
+      "pooled_median": 1.964,
+      "p10": 0.613,
+      "p90": 5.676000000000003,
+      "day_weighted_mean": 2.4528359606689607,
+      "vs_warm_pct": -8.18
      },
      "Warm": {
       "n": 419,
@@ -537,27 +537,27 @@
       "vs_warm_pct": -20.79
      },
      "Cold": {
-      "n": 77,
-      "value": 2.564,
-      "pooled_median": 2.192,
-      "p10": 1.032,
-      "p90": 4.093200000000001,
-      "day_weighted_mean": 2.660164417989418,
-      "vs_warm_pct": -7.12
+      "n": 156,
+      "value": 2.4038141025641027,
+      "pooled_median": 2.138,
+      "p10": 1.025,
+      "p90": 3.8645,
+      "day_weighted_mean": 2.4472967032967037,
+      "vs_warm_pct": -12.93
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -588,15 +588,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -609,13 +609,13 @@
    "metrics": {
     "vcm_coolant_start_c": {
      "All observations": {
-      "n": 711,
-      "value": 25.779184247538677,
+      "n": 790,
+      "value": 24.8373417721519,
       "pooled_median": 26.0,
-      "p10": 16.0,
-      "p90": 35.0,
-      "day_weighted_mean": 25.493020005787862,
-      "vs_warm_pct": -10.89
+      "p10": 14.0,
+      "p90": 34.0,
+      "day_weighted_mean": 24.635965846147965,
+      "vs_warm_pct": -14.14
      },
      "Warm": {
       "n": 419,
@@ -636,24 +636,24 @@
       "vs_warm_pct": -24.1
      },
      "Cold": {
-      "n": 77,
-      "value": 19.318181818181817,
-      "pooled_median": 21.0,
-      "p10": 9.0,
-      "p90": 28.0,
-      "day_weighted_mean": 17.71958774250441,
-      "vs_warm_pct": -33.22
+      "n": 156,
+      "value": 17.82051282051282,
+      "pooled_median": 19.0,
+      "p10": 5.0,
+      "p90": 27.0,
+      "day_weighted_mean": 16.205538666314528,
+      "vs_warm_pct": -38.4
      }
     },
     "engine_coolant_start_c": {
      "All observations": {
-      "n": 710,
-      "value": 46.55211267605634,
-      "pooled_median": 48.0,
-      "p10": 18.0,
-      "p90": 73.0,
-      "day_weighted_mean": 43.90826414523223,
-      "vs_warm_pct": -9.02
+      "n": 789,
+      "value": 45.464512040557665,
+      "pooled_median": 47.0,
+      "p10": 17.0,
+      "p90": 72.0,
+      "day_weighted_mean": 43.01481474483119,
+      "vs_warm_pct": -11.15
      },
      "Warm": {
       "n": 421,
@@ -674,24 +674,24 @@
       "vs_warm_pct": -20.49
      },
      "Cold": {
-      "n": 77,
-      "value": 37.467532467532465,
-      "pooled_median": 40.0,
-      "p10": 10.200000000000001,
-      "p90": 58.7,
-      "day_weighted_mean": 34.36960778419112,
-      "vs_warm_pct": -26.78
+      "n": 156,
+      "value": 36.56730769230769,
+      "pooled_median": 39.25,
+      "p10": 8.0,
+      "p90": 58.75,
+      "day_weighted_mean": 33.304811615587475,
+      "vs_warm_pct": -28.54
      }
     },
     "oil_temp_start_c": {
      "All observations": {
-      "n": 706,
-      "value": 42.53116147308782,
-      "pooled_median": 43.0,
-      "p10": 17.0,
-      "p90": 67.0,
-      "day_weighted_mean": 40.21459146369219,
-      "vs_warm_pct": -9.19
+      "n": 785,
+      "value": 41.496815286624205,
+      "pooled_median": 42.0,
+      "p10": 16.0,
+      "p90": 66.0,
+      "day_weighted_mean": 39.367091741591736,
+      "vs_warm_pct": -11.4
      },
      "Warm": {
       "n": 420,
@@ -712,27 +712,27 @@
       "vs_warm_pct": -21.25
      },
      "Cold": {
-      "n": 77,
-      "value": 34.396103896103895,
-      "pooled_median": 35.0,
-      "p10": 9.600000000000001,
-      "p90": 55.400000000000006,
-      "day_weighted_mean": 31.280008417508416,
-      "vs_warm_pct": -26.56
+      "n": 156,
+      "value": 33.31089743589744,
+      "pooled_median": 36.0,
+      "p10": 7.0,
+      "p90": 55.0,
+      "day_weighted_mean": 30.285368941403426,
+      "vs_warm_pct": -28.88
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -763,15 +763,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -784,13 +784,13 @@
    "metrics": {
     "rf_n_cycles": {
      "All observations": {
-      "n": 715,
-      "value": 16.547552447552448,
+      "n": 794,
+      "value": 15.39735516372796,
       "pooled_median": 5.5,
       "p10": 1.5,
-      "p90": 40.10000000000002,
-      "day_weighted_mean": 18.34938756082373,
-      "vs_warm_pct": -18.6
+      "p90": 37.200000000000045,
+      "day_weighted_mean": 17.442229544943363,
+      "vs_warm_pct": -24.25
      },
      "Warm": {
       "n": 421,
@@ -811,24 +811,24 @@
       "vs_warm_pct": -39.51
      },
      "Cold": {
-      "n": 77,
-      "value": 7.857142857142857,
-      "pooled_median": 3.5,
+      "n": 156,
+      "value": 6.403846153846154,
+      "pooled_median": 3.0,
       "p10": 1.0,
-      "p90": 14.600000000000037,
-      "day_weighted_mean": 13.691194684944684,
-      "vs_warm_pct": -61.35
+      "p90": 11.75,
+      "day_weighted_mean": 10.703336175318935,
+      "vs_warm_pct": -68.5
      }
     },
     "rf_efc": {
      "All observations": {
-      "n": 715,
-      "value": 0.6869230769230769,
-      "pooled_median": 0.2675,
-      "p10": 0.1175,
-      "p90": 1.6575,
-      "day_weighted_mean": 0.7719406198116304,
-      "vs_warm_pct": -17.87
+      "n": 794,
+      "value": 0.646073677581864,
+      "pooled_median": 0.25875000000000004,
+      "p10": 0.11,
+      "p90": 1.5912500000000005,
+      "day_weighted_mean": 0.7385096503003575,
+      "vs_warm_pct": -22.75
      },
      "Warm": {
       "n": 421,
@@ -849,27 +849,27 @@
       "vs_warm_pct": -38.9
      },
      "Cold": {
-      "n": 77,
-      "value": 0.36574675324675326,
-      "pooled_median": 0.205,
-      "p10": 0.07300000000000001,
-      "p90": 0.6665000000000019,
-      "day_weighted_mean": 0.5479231100689435,
-      "vs_warm_pct": -56.27
+      "n": 156,
+      "value": 0.32048076923076924,
+      "pooled_median": 0.20625,
+      "p10": 0.06875,
+      "p90": 0.51875,
+      "day_weighted_mean": 0.45767087701570464,
+      "vs_warm_pct": -61.68
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -900,15 +900,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -921,13 +921,13 @@
    "metrics": {
     "engine_on_pct": {
      "All observations": {
-      "n": 717,
-      "value": 32.660111576011154,
-      "pooled_median": 29.3,
-      "p10": 15.760000000000002,
-      "p90": 58.67999999999999,
-      "day_weighted_mean": 33.10528050161029,
-      "vs_warm_pct": 0.89
+      "n": 796,
+      "value": 33.48052763819096,
+      "pooled_median": 30.3,
+      "p10": 15.3,
+      "p90": 60.4,
+      "day_weighted_mean": 34.047666041925915,
+      "vs_warm_pct": 3.42
      },
      "Warm": {
       "n": 423,
@@ -948,26 +948,26 @@
       "vs_warm_pct": -3.5
      },
      "Cold": {
-      "n": 77,
-      "value": 38.248051948051945,
-      "pooled_median": 36.8,
-      "p10": 4.740000000000005,
-      "p90": 67.60000000000001,
-      "day_weighted_mean": 42.40289381914382,
-      "vs_warm_pct": 18.15
+      "n": 156,
+      "value": 39.60448717948718,
+      "pooled_median": 39.8,
+      "p10": 0.0,
+      "p90": 68.85,
+      "day_weighted_mean": 43.81561297897505,
+      "vs_warm_pct": 22.34
      }
     },
     "starts_per_100km": {
      "All observations": {
       "n": 0,
-      "value": 982.8629403489648,
-      "paired_n": 705,
-      "paired_km": 10861.84,
+      "value": 1012.3017279336749,
+      "paired_n": 784,
+      "paired_km": 11174.04,
       "pooled_median": null,
       "p10": null,
       "p90": null,
       "day_weighted_mean": null,
-      "vs_warm_pct": 7.18
+      "vs_warm_pct": 10.39
      },
      "Warm": {
       "n": 0,
@@ -993,28 +993,28 @@
      },
      "Cold": {
       "n": 0,
-      "value": 1375.900576368876,
-      "paired_n": 77,
-      "paired_km": 555.2,
+      "value": 1613.673045884252,
+      "paired_n": 156,
+      "paired_km": 867.4,
       "pooled_median": null,
       "p10": null,
       "p90": null,
       "day_weighted_mean": null,
-      "vs_warm_pct": 50.04
+      "vs_warm_pct": 75.97
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -1045,15 +1045,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -1066,13 +1066,13 @@
    "metrics": {
     "soc_mean_wtd_pct": {
      "All observations": {
-      "n": 715,
-      "value": 62.515748251748256,
-      "pooled_median": 62.44,
-      "p10": 55.664,
-      "p90": 69.646,
-      "day_weighted_mean": 62.6701618485927,
-      "vs_warm_pct": 2.14
+      "n": 794,
+      "value": 62.81023929471033,
+      "pooled_median": 62.725,
+      "p10": 55.683,
+      "p90": 71.09700000000001,
+      "day_weighted_mean": 63.01478672953508,
+      "vs_warm_pct": 2.62
      },
      "Warm": {
       "n": 421,
@@ -1093,23 +1093,23 @@
       "vs_warm_pct": 4.77
      },
      "Cold": {
-      "n": 77,
-      "value": 65.12415584415585,
-      "pooled_median": 65.75,
-      "p10": 55.8,
-      "p90": 74.152,
-      "day_weighted_mean": 65.13655034471702,
-      "vs_warm_pct": 6.4
+      "n": 156,
+      "value": 65.30211538461538,
+      "pooled_median": 65.68,
+      "p10": 56.38,
+      "p90": 74.66499999999999,
+      "day_weighted_mean": 66.00733339457477,
+      "vs_warm_pct": 6.69
      }
     },
     "soc_range_span_pp": {
      "All observations": {
-      "n": 715,
-      "value": 19.94825174825175,
+      "n": 794,
+      "value": 20.03274559193955,
       "pooled_median": 19.0,
       "p10": 11.5,
       "p90": 30.5,
-      "day_weighted_mean": 20.622050427901492,
+      "day_weighted_mean": 20.76200478980084,
       "hist": {
        "edges": [
         0,
@@ -1127,20 +1127,20 @@
        ],
        "counts": [
         7,
-        28,
-        166,
-        188,
-        130,
-        109,
-        65,
-        20,
-        2,
+        32,
+        180,
+        208,
+        148,
+        119,
+        75,
+        22,
+        3,
         0,
         0
        ],
-       "n": 715
+       "n": 794
       },
-      "vs_warm_pct": 0.72
+      "vs_warm_pct": 1.14
      },
      "Warm": {
       "n": 421,
@@ -1221,12 +1221,12 @@
       "vs_warm_pct": -0.19
      },
      "Cold": {
-      "n": 77,
-      "value": 21.227272727272727,
-      "pooled_median": 19.5,
-      "p10": 11.5,
-      "p90": 33.60000000000001,
-      "day_weighted_mean": 21.694942480359146,
+      "n": 156,
+      "value": 21.009615384615383,
+      "pooled_median": 19.75,
+      "p10": 11.25,
+      "p90": 33.0,
+      "day_weighted_mean": 22.021537322830426,
       "hist": {
        "edges": [
         0,
@@ -1244,34 +1244,34 @@
        ],
        "counts": [
         0,
-        2,
-        16,
-        22,
-        14,
-        9,
-        9,
-        5,
-        0,
+        6,
+        30,
+        42,
+        32,
+        19,
+        19,
+        7,
+        1,
         0,
         0
        ],
-       "n": 77
+       "n": 156
       },
-      "vs_warm_pct": 7.17
+      "vs_warm_pct": 6.07
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -1302,15 +1302,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -1323,12 +1323,12 @@
    "metrics": {
     "ambient_time_mean_c": {
      "All observations": {
-      "n": 717,
-      "value": 16.322791771269177,
-      "pooled_median": 17.2,
-      "p10": 5.0,
-      "p90": 27.0,
-      "day_weighted_mean": 16.94769655288565,
+      "n": 796,
+      "value": 14.59100716080402,
+      "pooled_median": 16.0,
+      "p10": 2.0,
+      "p90": 26.5,
+      "day_weighted_mean": 15.586681722909765,
       "hist": {
        "edges": [
         -15,
@@ -1345,10 +1345,10 @@
         40
        ],
        "counts": [
-        0,
-        0,
-        2,
-        62,
+        3,
+        1,
+        40,
+        99,
         104,
         126,
         150,
@@ -1357,9 +1357,9 @@
         29,
         2
        ],
-       "n": 717
+       "n": 796
       },
-      "vs_warm_pct": -25.48
+      "vs_warm_pct": -33.39
      },
      "Warm": {
       "n": 423,
@@ -1440,12 +1440,12 @@
       "vs_warm_pct": -53.64
      },
      "Cold": {
-      "n": 77,
-      "value": 3.0378792207792205,
-      "pooled_median": 3.0,
-      "p10": 0.6000000000000005,
-      "p90": 5.0,
-      "day_weighted_mean": 3.048499494949495,
+      "n": 156,
+      "value": 0.9289532051282051,
+      "pooled_median": 2.0,
+      "p10": -4.0,
+      "p90": 4.125,
+      "day_weighted_mean": 1.1870137529137528,
       "hist": {
        "edges": [
         -15,
@@ -1462,10 +1462,10 @@
         40
        ],
        "counts": [
-        0,
-        0,
-        2,
-        62,
+        3,
+        1,
+        40,
+        99,
         13,
         0,
         0,
@@ -1474,20 +1474,20 @@
         0,
         0
        ],
-       "n": 77
+       "n": 156
       },
-      "vs_warm_pct": -86.13
+      "vs_warm_pct": -95.76
      }
     },
     "pack_temp_time_mean_c": {
      "All observations": {
-      "n": 710,
-      "value": 25.844442253521127,
-      "pooled_median": 25.8855,
-      "p10": 14.0808,
-      "p90": 37.051,
-      "day_weighted_mean": 25.602221051924268,
-      "vs_warm_pct": -13.24
+      "n": 789,
+      "value": 24.41059569074778,
+      "pooled_median": 24.253,
+      "p10": 12.1434,
+      "p90": 36.781800000000004,
+      "day_weighted_mean": 24.465941250691913,
+      "vs_warm_pct": -18.05
      },
      "Warm": {
       "n": 419,
@@ -1508,27 +1508,27 @@
       "vs_warm_pct": -28.29
      },
      "Cold": {
-      "n": 77,
-      "value": 16.841688311688312,
-      "pooled_median": 15.25,
-      "p10": 9.5122,
-      "p90": 26.741200000000003,
-      "day_weighted_mean": 16.693318099647268,
-      "vs_warm_pct": -43.46
+      "n": 156,
+      "value": 14.148820512820512,
+      "pooled_median": 14.005500000000001,
+      "p10": 5.7989999999999995,
+      "p90": 22.472,
+      "day_weighted_mean": 14.156065771680426,
+      "vs_warm_pct": -52.5
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -1559,15 +1559,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -1600,16 +1600,16 @@
    "metrics": {
     "gross_throughput_kwh_per100km": {
      "All observations": {
-      "n": 701,
+      "n": 780,
       "eligibility": "canonical_clean",
-      "value": 17.962899134531597,
-      "paired_n": 701,
-      "paired_km": 10833.44,
-      "pooled_median": 32.599999999999994,
-      "p10": 17.818041237113405,
-      "p90": 43.675,
-      "day_weighted_mean": 30.826074997240386,
-      "vs_warm_pct": 4.41
+      "value": 18.26186114032034,
+      "paired_n": 780,
+      "paired_km": 11145.64,
+      "pooled_median": 32.90793650793651,
+      "p10": 18.08486741056777,
+      "p90": 44.42512711864408,
+      "day_weighted_mean": 31.03749422476901,
+      "vs_warm_pct": 6.14
      },
      "Warm": {
       "n": 415,
@@ -1636,30 +1636,30 @@
       "vs_warm_pct": 16.55
      },
      "Cold": {
-      "n": 77,
+      "n": 156,
       "eligibility": "canonical_clean",
-      "value": 20.780835734870315,
-      "paired_n": 77,
-      "paired_km": 555.2,
-      "pooled_median": 35.61666666666667,
-      "p10": 22.83266666666667,
-      "p90": 47.73,
-      "day_weighted_mean": 33.72309440112141,
-      "vs_warm_pct": 20.78
+      "value": 23.608093151948353,
+      "paired_n": 156,
+      "paired_km": 867.4,
+      "pooled_median": 35.45175438596492,
+      "p10": 22.44278822055138,
+      "p90": 46.76,
+      "day_weighted_mean": 33.70319206427812,
+      "vs_warm_pct": 37.22
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -1690,15 +1690,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -1803,10 +1803,10 @@
      "cohortB": "cold",
      "estimatorVersion": "seasonal_adjust_v2.0.0",
      "nA": 415,
-     "nB": 77,
+     "nB": 156,
      "nDaysA": 99,
-     "nDaysB": 18,
-     "nDays": 115,
+     "nDaysB": 29,
+     "nDays": 126,
      "covariates": [
       "speed_mean_moving",
       "stationary_pct",
@@ -1814,90 +1814,84 @@
       "distance_km"
      ],
      "inputAudit": {
-      "nInCohorts": 500,
+      "nInCohorts": 579,
       "nDroppedNonFinite": 8,
       "nSingletonClusters": 0
      },
      "nBootRequested": 4000,
-     "nBootValid": 3974,
-     "bootFailureRate": 0.0065,
-     "bootFailureReasons": {
-      "rank_deficient": 21,
-      "insufficient_support": 5
-     },
+     "nBootValid": 4000,
+     "bootFailureRate": 0.0,
+     "bootFailureReasons": {},
      "seed": 42,
      "status": "available",
-     "adjustedDiff": -1.5153,
-     "rawDiff": 4.0432,
-     "rawDiffOnSupport": 0.3222,
-     "overlapWeightedDiff": -2.052,
-     "estimatorGap": -0.5368,
+     "adjustedDiff": -2.2932,
+     "rawDiff": 4.1483,
+     "rawDiffOnSupport": 1.313,
+     "overlapWeightedDiff": -2.6368,
+     "estimatorGap": -0.3436,
      "modelDependent": false,
      "ci95": [
-      -3.8917,
-      3.762
+      -3.6918,
+      -0.2908
      ],
      "ci90": [
-      -3.3416,
-      0.5161
+      -3.4305,
+      -0.7217
      ],
-     "bootSe": 2.063,
-     "pBoot": 0.1535,
-     "bootBias": 0.1609,
+     "bootSe": 1.076,
+     "pBoot": 0.039,
+     "bootBias": 0.2091,
      "nOnSupport": {
-      "A": 302,
-      "B": 74
+      "A": 348,
+      "B": 153
      },
      "outcomeModel": "per_cohort_ols",
      "commonSupport": {
       "ok": true,
       "method": "categorical strata + propensity min-max overlap + overlap-weight ESS",
-      "overlap": 0.845,
-      "overlapMin": 0.728,
+      "overlap": 0.91,
+      "overlapMin": 0.839,
       "retainedFraction": {
-       "A": 0.728,
-       "B": 0.961
+       "A": 0.839,
+       "B": 0.981
       },
       "propensityRange": [
-       0.0551,
-       0.4024
+       0.0481,
+       0.6297
       ],
       "sharedStrata": [
+       "mixed",
        "urban"
       ],
       "trimmedStrata": [
        "highway",
-       "mixed",
        "mixed_highway"
       ],
       "ess": {
-       "A": 264.5,
-       "B": 73.4
+       "A": 290.8,
+       "B": 148.3
       },
       "smdUnweighted": {
-       "speed_mean_moving": 0.499,
-       "stationary_pct": 0.454,
-       "pct_highway": 0.306,
-       "distance_km": 0.317
+       "speed_mean_moving": 0.569,
+       "stationary_pct": 0.52,
+       "pct_highway": 0.372,
+       "distance_km": 0.394
       },
       "smdOverlapWeighted": {
-       "speed_mean_moving": 0.004,
-       "stationary_pct": 0.069,
-       "pct_highway": 0.128,
-       "distance_km": 0.029
+       "speed_mean_moving": 0.009,
+       "stationary_pct": 0.016,
+       "pct_highway": 0.026,
+       "distance_km": 0.009
       },
-      "balanceOk": false,
+      "balanceOk": true,
       "reason": null
      },
      "warnings": [
-      "residual_imbalance: max |SMD| after overlap weighting = 0.13 (> 0.1)",
-      "estimand_restricted_to_shared_strata: highway,mixed,mixed_highway rows excluded (78)",
-      "substantial_trimming: contrast describes a subset of each cohort"
+      "estimand_restricted_to_shared_strata: highway,mixed_highway rows excluded (52)"
      ],
      "estimand": "average B-minus-A difference over the common-support population (shared strata and propensity overlap); not the pooled-corpus ATE",
      "interpretation": "seasonal operating difference standardized to the common-support composition; may include unmeasured cabin-heating/defrost demand (no HVAC telemetry)",
-     "compositionCaption": "raw cold-minus-warm difference is composition-confounded (route, load and season move with the thermal class); the adjusted estimate is on the common-support population only",
-     "label": "exploratory; covariate balance not achieved (largest overlap-weighted SMD 0.128 on pct_highway, tolerance 0.1); 3974 valid bootstrap draws of 4000 requested; stored, not rendered"
+     "compositionCaption": "raw cold-minus-warm difference is composition-confounded (route, load and season move with the thermal class); the adjusted estimate is on the common-support population only"
     }
    }
   },
@@ -1908,12 +1902,12 @@
    "metrics": {
     "speed_mean_moving": {
      "All observations": {
-      "n": 714,
-      "value": 31.791176470588237,
-      "pooled_median": 25.1,
-      "p10": 17.53,
-      "p90": 56.3,
-      "day_weighted_mean": 33.30729235645307,
+      "n": 793,
+      "value": 30.963808322824715,
+      "pooled_median": 24.8,
+      "p10": 17.4,
+      "p90": 53.360000000000014,
+      "day_weighted_mean": 32.57368404774034,
       "hist": {
        "edges": [
         0,
@@ -1930,19 +1924,19 @@
        ],
        "counts": [
         1,
-        138,
-        319,
-        95,
-        60,
-        39,
+        161,
+        366,
+        100,
+        62,
+        41,
         26,
         16,
         13,
         5
        ],
-       "n": 712
+       "n": 791
       },
-      "vs_warm_pct": -9.78
+      "vs_warm_pct": -12.13
      },
      "Warm": {
       "n": 421,
@@ -2019,12 +2013,12 @@
       "vs_warm_pct": -22.19
      },
      "Cold": {
-      "n": 77,
-      "value": 25.205194805194804,
+      "n": 156,
+      "value": 24.334615384615383,
       "pooled_median": 22.2,
-      "p10": 17.54,
-      "p90": 32.580000000000005,
-      "day_weighted_mean": 27.97074294532628,
+      "p10": 17.3,
+      "p90": 31.6,
+      "day_weighted_mean": 26.175128769697736,
       "hist": {
        "edges": [
         0,
@@ -2041,33 +2035,33 @@
        ],
        "counts": [
         0,
-        17,
-        50,
-        5,
-        2,
-        1,
+        40,
+        97,
+        10,
+        4,
+        3,
         1,
         0,
         1,
         0
        ],
-       "n": 77
+       "n": 156
       },
-      "vs_warm_pct": -28.47
+      "vs_warm_pct": -30.94
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -2098,15 +2092,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -2120,12 +2114,12 @@
    "metrics": {
     "distance_km": {
      "All observations": {
-      "n": 717,
-      "value": 15.428507670850767,
-      "pooled_median": 2.7,
+      "n": 796,
+      "value": 14.289497487437187,
+      "pooled_median": 2.55,
       "p10": 1.1,
-      "p90": 35.679999999999914,
-      "day_weighted_mean": 17.384331580554985,
+      "p90": 33.0,
+      "day_weighted_mean": 16.4637863141975,
       "hist": {
        "edges": [
         0,
@@ -2141,20 +2135,20 @@
         50
        ],
        "counts": [
-        454,
-        74,
-        36,
-        24,
-        20,
-        20,
-        17,
+        518,
+        83,
+        38,
+        25,
+        21,
+        21,
+        18,
         2,
         15,
         3
        ],
-       "n": 665
+       "n": 744
       },
-      "vs_warm_pct": -21.17
+      "vs_warm_pct": -26.99
      },
      "Warm": {
       "n": 423,
@@ -2231,12 +2225,12 @@
       "vs_warm_pct": -47.55
      },
      "Cold": {
-      "n": 77,
-      "value": 7.210389610389611,
-      "pooled_median": 2.4,
-      "p10": 0.8600000000000001,
-      "p90": 10.44000000000002,
-      "day_weighted_mean": 15.492300585217253,
+      "n": 156,
+      "value": 5.56025641025641,
+      "pooled_median": 2.3,
+      "p10": 0.8,
+      "p90": 8.0,
+      "day_weighted_mean": 11.385040601161291,
       "hist": {
        "edges": [
         0,
@@ -2252,34 +2246,34 @@
         50
        ],
        "counts": [
-        62,
-        7,
-        1,
+        126,
+        16,
+        3,
+        3,
         2,
-        1,
-        1,
-        1,
+        2,
+        2,
         0,
         0,
         0
        ],
-       "n": 75
+       "n": 154
       },
-      "vs_warm_pct": -63.16
+      "vs_warm_pct": -71.59
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -2310,15 +2304,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -2332,12 +2326,12 @@
    "metrics": {
     "stationary_pct": {
      "All observations": {
-      "n": 717,
-      "value": 21.266248256624824,
-      "pooled_median": 19.3,
-      "p10": 6.4,
-      "p90": 38.54,
-      "day_weighted_mean": 21.553862880618198,
+      "n": 796,
+      "value": 21.860175879396987,
+      "pooled_median": 19.7,
+      "p10": 6.75,
+      "p90": 39.4,
+      "day_weighted_mean": 22.12877004026675,
       "hist": {
        "edges": [
         0,
@@ -2353,20 +2347,20 @@
         50
        ],
        "counts": [
-        47,
-        88,
-        127,
-        119,
-        104,
-        82,
-        45,
-        43,
-        26,
-        13
+        48,
+        92,
+        133,
+        133,
+        117,
+        95,
+        53,
+        49,
+        33,
+        17
        ],
-       "n": 694
+       "n": 770
       },
-      "vs_warm_pct": 8.54
+      "vs_warm_pct": 11.58
      },
      "Warm": {
       "n": 423,
@@ -2443,12 +2437,12 @@
       "vs_warm_pct": 16.91
      },
      "Cold": {
-      "n": 77,
-      "value": 25.845454545454544,
-      "pooled_median": 25.1,
-      "p10": 12.3,
-      "p90": 42.90000000000001,
-      "day_weighted_mean": 24.559474106140772,
+      "n": 156,
+      "value": 26.55705128205128,
+      "pooled_median": 25.45,
+      "p10": 12.6,
+      "p90": 44.05,
+      "day_weighted_mean": 26.43272116772117,
       "hist": {
        "edges": [
         0,
@@ -2464,34 +2458,34 @@
         50
        ],
        "counts": [
-        4,
-        1,
-        12,
-        9,
-        12,
-        11,
-        9,
-        10,
-        6,
-        1
+        5,
+        5,
+        18,
+        23,
+        25,
+        24,
+        17,
+        16,
+        13,
+        5
        ],
-       "n": 75
+       "n": 151
       },
-      "vs_warm_pct": 31.92
+      "vs_warm_pct": 35.55
      }
     }
    },
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -2522,15 +2516,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }
@@ -2546,28 +2540,28 @@
      "All observations": [
       {
        "elapsed_s": 30,
-       "mean_c": 42.51,
-       "n": 699
+       "mean_c": 41.47,
+       "n": 778
       },
       {
        "elapsed_s": 60,
-       "mean_c": 42.59,
-       "n": 704
+       "mean_c": 41.54,
+       "n": 783
       },
       {
        "elapsed_s": 120,
-       "mean_c": 43.96,
-       "n": 704
+       "mean_c": 42.83,
+       "n": 783
       },
       {
        "elapsed_s": 300,
-       "mean_c": 52.66,
-       "n": 692
+       "mean_c": 51.11,
+       "n": 770
       },
       {
        "elapsed_s": 600,
-       "mean_c": 61.07,
-       "n": 623
+       "mean_c": 60.28,
+       "n": 686
       }
      ],
      "Warm": [
@@ -2627,28 +2621,28 @@
      "Cold": [
       {
        "elapsed_s": 30,
-       "mean_c": 34.42,
-       "n": 77
+       "mean_c": 33.32,
+       "n": 156
       },
       {
        "elapsed_s": 60,
-       "mean_c": 34.45,
-       "n": 77
+       "mean_c": 33.33,
+       "n": 156
       },
       {
        "elapsed_s": 120,
-       "mean_c": 34.86,
-       "n": 77
+       "mean_c": 33.78,
+       "n": 156
       },
       {
        "elapsed_s": 300,
-       "mean_c": 41.11,
-       "n": 76
+       "mean_c": 39.23,
+       "n": 154
       },
       {
        "elapsed_s": 600,
-       "mean_c": 54.79,
-       "n": 62
+       "mean_c": 53.64,
+       "n": 125
       }
      ]
     },
@@ -2656,28 +2650,28 @@
      "All observations": [
       {
        "elapsed_s": 30,
-       "mean_c": 46.11,
-       "n": 696
+       "mean_c": 44.96,
+       "n": 775
       },
       {
        "elapsed_s": 60,
-       "mean_c": 45.9,
-       "n": 704
+       "mean_c": 44.68,
+       "n": 783
       },
       {
        "elapsed_s": 120,
-       "mean_c": 49.5,
-       "n": 705
+       "mean_c": 47.94,
+       "n": 784
       },
       {
        "elapsed_s": 300,
-       "mean_c": 65.57,
-       "n": 693
+       "mean_c": 63.58,
+       "n": 771
       },
       {
        "elapsed_s": 600,
-       "mean_c": 71.54,
-       "n": 621
+       "mean_c": 70.63,
+       "n": 684
       }
      ],
      "Warm": [
@@ -2737,28 +2731,28 @@
      "Cold": [
       {
        "elapsed_s": 30,
-       "mean_c": 36.75,
-       "n": 77
+       "mean_c": 35.77,
+       "n": 156
       },
       {
        "elapsed_s": 60,
-       "mean_c": 36.03,
-       "n": 77
+       "mean_c": 34.91,
+       "n": 156
       },
       {
        "elapsed_s": 120,
-       "mean_c": 36.51,
-       "n": 77
+       "mean_c": 35.22,
+       "n": 156
       },
       {
        "elapsed_s": 300,
-       "mean_c": 51.3,
-       "n": 76
+       "mean_c": 48.6,
+       "n": 154
       },
       {
        "elapsed_s": 600,
-       "mean_c": 63.45,
-       "n": 62
+       "mean_c": 62.58,
+       "n": 125
       }
      ]
     }
@@ -2772,15 +2766,15 @@
    ],
    "coverage": {
     "All observations": {
-     "n_drives": 717,
-     "km": 11062.24,
-     "independent_days": 141,
+     "n_drives": 796,
+     "km": 11374.44,
+     "independent_days": 152,
      "date_range": [
       "2026-05-11",
-      "2026-11-20"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       37.0
      ]
     },
@@ -2811,15 +2805,15 @@
      ]
     },
     "Cold": {
-     "n_drives": 77,
-     "km": 555.2,
-     "independent_days": 18,
+     "n_drives": 156,
+     "km": 867.4,
+     "independent_days": 29,
      "date_range": [
       "2026-09-30",
-      "2026-11-16"
+      "2026-12-01"
      ],
      "ambient_range_c": [
-      -1.0,
+      -11.0,
       5.0
      ]
     }

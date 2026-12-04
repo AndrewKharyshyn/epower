@@ -5,19 +5,19 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
 const PIN_COMBINED = {
- "all": "c1c530cb60d4ab0d514b496da62828142ad9fe8f75ff936fa78cbaa92f593b37",
- "warm": "b0b57fe68387bacd45ccb3e43014c8f4975023af907b3c23c019cd5fe68b9cc4",
- "shoulder": "233d2114d33a406d88c2ce89ae3c1f2773d4c362d6d57c44e5cae55449310650",
- "cold": "99aa807d9f611c412b706136ad731002e70fddcf41708e68dde9adca33e6e16d",
- "compare": "5b81189c1e4afc45f33eecb4226ba35ea0263b1faecc1778b8e35f1c46f3f9de"
+ "all": "9e80c6be8d39c2dba3f329d585f8f8597afc182716528bd820b5beb9bb0a746c",
+ "warm": "d9d3597f1f53e6cce0e376fce4becac5a39f17e48140e4c3aac1cabf4c1d3a31",
+ "shoulder": "5328259dd62a6777db668f491708a35e8668e2dc8ca2d824befaa42ea338b809",
+ "cold": "44df54ae72faac619f53b042073420c1623b8c14c2fe1f8330f11fb44300f540",
+ "compare": "dcd4c64185418775f8c21bffe836914086653396631b9e12c2bff70ed9c65578"
 };
 const PIN_OTHER = {
- "charts": "daf5cd392598e7f90f584d97b6c67e57a691d1d5a1f48854bb782a46f40f352c",
- "fuel": "259db5960e478cb95076e91114a27b08e9e673bdf19e1860a019aea4776fc45e",
- "highway vs city": "1d13de4a3967691ae2dab24c248b074b7ba098b2506e2f7205542acdcd92b8b6",
- "thermal": "d1cdb9842699897fb3d6c905d28e9f06d35b7836cead6d500e5bb827df6e143f",
- "records": "d3bbe458f098587de16818a5d47fbf3b38069c0d49a8a039970d3b935b02f5c2",
- "health": "f3573b2aee86a5ff3bd6f3bcded413925945ddec069618f7e565a43d6c0b47bb",
+ "charts": "5d8d3d4fe0fcc23695920bbb739c575a2677e23e4d4ac9c64bada8fd378690c6",
+ "fuel": "1e09aba4ccba2c9233b0044282770d910be1a4eb5ec543053f95f12fa6879c37",
+ "highway vs city": "486b509dfd4968822892df5533a4e881da04073005cf8c16bdd48ad397a7d1ef",
+ "thermal": "31a705f83350992d166222a5a1419935f502b070ad66fbde6fd23f34a127cabd",
+ "records": "29030e657b0728af624abb38ff8d057f4c1d484a7a69e0302bdfc7093466137e",
+ "health": "c1a9f6d58b4d5315b12d7cfb9613fb842dc57e231590b0bd936f887b7dea4708",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 const NAV = 'Data&methodsmethods?Methods&Glossary';

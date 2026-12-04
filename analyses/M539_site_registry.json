@@ -185,6 +185,13 @@
    "migration": "wave2-check boundary"
   },
   {
+   "file": "tools/m827_alias_sensitivity.py",
+   "anchor": "g[\"on_raw\"] = (g[\"rpm\"].fillna(0) > 400).values",
+   "family": "rule-400",
+   "rule": "engine-on / EV-state rule rpm 400 (strict > for on; < or <= for EV off in the master pipeline)",
+   "migration": "wave2-check boundary (M827: same expression as tools/gtr_interval_sens.py, which the stage reuses)"
+  },
+  {
    "file": "tools/m427_splice.py",
    "anchor": "SUBS18 = [('(isolates enrichment+cold-friction; day-clustere",
    "family": "doc-400",

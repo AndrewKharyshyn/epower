@@ -1,0 +1,8 @@
+{
+ "note": "M828 (R3a): human decision files that are inputs of a run, not run outputs. They are outside the data state (an edit does not invalidate the checkpoint chain; the stage that reads one tracks it through its code hash via the file named in its code) and a rollback does not delete one written after the snapshot. Add a file here only if a human edits it between runs by a recorded decision.",
+ "files": [
+  "analyses/leaf_guard_rules.json",
+  "analyses/M321_acknowledgements.json",
+  "analyses/M713/accepted_failure_pattern.json"
+ ]
+}

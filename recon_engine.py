@@ -14,6 +14,11 @@ CH = {
  'oil':'Температура олії у двигуні (℃)',
 }
 DT_CAP=5.0
+# M827: from 2026-11-21 the logger no longer writes the 'Витрати палива (L/h)' column; the same app-calculated rate is in this column. Identical values
+# in all 491 earlier files that carry both (exact array equality, script-checked M827), so it is read as the flow channel when the old name is absent.
+FLOW_ALIAS='Миттєва витрата палива (л/год) (L/h)'
+OIL_ALIAS='Температура моторної оливи (℃)'     # M827: the oil-temperature PID renamed by the logger app from 2026-11-21 (never both in one file)
+OIL_ALIAS_ON=True      # M827: sensitivity switch (tools/m827_alias_sensitivity.py sets it False to show the closure without the oil rename; default True)
 
 def _ser(df,t,c):
     if c not in df.columns: return None
@@ -21,7 +26,7 @@ def _ser(df,t,c):
     if not m.any(): return None
     return pd.DataFrame({'t':t.values[m],'v':v.values[m]}).sort_values('t').reset_index(drop=True)
 
-_USECOLS=set(CH.values())|{'time'}
+_USECOLS=set(CH.values())|{'time',FLOW_ALIAS,OIL_ALIAS}
 
 def _parse_time(s):
     """M383 (audit F21): explicit-format fast path for HH:MM:SS.fraction; any other form (or a malformed row) falls back to the original
@@ -37,6 +42,8 @@ def _parse_time(s):
 def load_drive(f, offset_A):
     df=pd.read_csv(BASE+f, low_memory=False, usecols=lambda c: c in _USECOLS)   # M383: only the channels this module reads
     t=_parse_time(df['time'])
+    if CH['flow'] not in df.columns and FLOW_ALIAS in df.columns: df[CH['flow']]=df[FLOW_ALIAS]
+    if OIL_ALIAS_ON and CH['oil'] not in df.columns and OIL_ALIAS in df.columns: df[CH['oil']]=df[OIL_ALIAS]
     flow=_ser(df,t,CH['flow'])
     if flow is None or len(flow)<10: return None
     g=flow.rename(columns={'v':'flow'})

@@ -3,6 +3,7 @@
  "stages": [
   {
    "id": "static_preflight",
+   "gate": true,
    "title": "M610a (R3): read-only pre-run checks (stage list and needs, ambients for every new raw drive, ODO as-of date, language gate on config and jsx, ack/ruling files, leaf_guard rules); the checks that cannot be decided before the run are listed in the output",
    "cmd": [
     "python3",
@@ -17,6 +18,7 @@
   },
   {
    "id": "preflight",
+   "gate": true,
    "title": "Import/integrity check (presence + master MD5 + raw manifest names)",
    "cmd": [
     "python3",
@@ -695,6 +697,21 @@
    "needs": [
     "gtr_closure_refresh",
     "hot_tail_sample_occupancy"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
+   "id": "alias_sensitivity",
+   "title": "M827: closure sensitivity to the logger-app channel renames (central vs oil rename not mapped), sibling key generatorTractionRecon.gtrClosure.aliasSensitivity; STOP if the central row does not reproduce the published closure headline (Director ruling analyses/M827_closure_director_ruling.json)",
+   "cmd": [
+    "python3",
+    "tools/m827_alias_sensitivity.py"
+   ],
+   "needs": [
+    "fgen_mix_standardised"
    ],
    "verified": false,
    "outputs": [
@@ -1607,6 +1624,7 @@
   },
   {
    "id": "dump_tabs",
+   "rerun_on_resume": true,
    "title": "M649 (P-03): render every tab x All/Warm/Shoulder/Compare to text (dump_tabs.js) right after the build, so the language gate runs at ingestion and not only at the release gate",
    "cmd": [
     "node",
@@ -1622,6 +1640,7 @@
   },
   {
    "id": "semantic_gate",
+   "gate": true,
    "title": "M649 (P-03): semantic/language gate (forbidden wording, prose == payload, mode behaviour) on the rendered tab dumps, at ingestion time; the clean-environment release gate repeats it (reads_prior_state waiver: the string release_identity.json occurs in a wording rule text of language_gate.py, the gate does not read the file)",
    "cmd": [
     "python3",
@@ -1640,6 +1659,7 @@
   },
   {
    "id": "jsdom",
+   "gate": true,
    "title": "9-tab jsdom validation + semantic assertions",
    "cmd": [
     "node",
@@ -1664,6 +1684,7 @@
   },
   {
    "id": "release_check",
+   "gate": true,
    "title": "Clean-environment release gate (authoritative)",
    "cmd": [
     "python3",

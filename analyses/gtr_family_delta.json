@@ -1,5 +1,5 @@
 {
- "label": "M721",
+ "label": "M827",
  "bands": {
   "speedSplitFgenAbs": 0.05,
   "simultaneityShareAbsPP": 5.0,
@@ -8,55 +8,55 @@
  "blocks": {
   "sensitivity": {
    "nDrives": {
-    "previous": 435,
-    "new": 487
+    "previous": 487,
+    "new": 566
    },
    "nDays": {
-    "previous": 76,
-    "new": 87
+    "previous": 87,
+    "new": 98
    },
-   "nDaysRelativeChange": 0.1447,
+   "nDaysRelativeChange": 0.1264,
    "maxAbsMove": {
-    "gen100": 0.26,
-    "trac100": 0.21,
-    "fgen": 0.003,
-    "etaBus": 0.002
+    "gen100": 0.53,
+    "trac100": 0.42,
+    "fgen": 0.005,
+    "etaBus": 0.003
    }
   },
   "simultaneity": {
    "nDrives": {
-    "previous": 435,
-    "new": 487
+    "previous": 487,
+    "new": 566
    },
    "nDays": {
-    "previous": 76,
-    "new": 87
+    "previous": 87,
+    "new": 98
    },
-   "nDaysRelativeChange": 0.1447,
+   "nDaysRelativeChange": 0.1264,
    "maxAbsMovePP": {
-    "genPlusBattDischarge": 0.7,
-    "chargesAndDrives": 0.5,
-    "genAloneNeutral": 0.6,
-    "fullyBanked": 0.6
+    "genPlusBattDischarge": 0.3,
+    "chargesAndDrives": 0.7,
+    "genAloneNeutral": 2.6,
+    "fullyBanked": 1.7
    },
    "rowMovePP": {
     "urban": {
-     "genPlusBattDischarge": -0.1,
-     "chargesAndDrives": -0.5,
-     "genAloneNeutral": 0.6,
-     "fullyBanked": 0.0
+     "genPlusBattDischarge": -0.3,
+     "chargesAndDrives": -0.7,
+     "genAloneNeutral": 2.6,
+     "fullyBanked": -1.7
     },
     "mixed": {
-     "genPlusBattDischarge": 0.5,
-     "chargesAndDrives": -0.4,
-     "genAloneNeutral": -0.1,
-     "fullyBanked": -0.1
+     "genPlusBattDischarge": 0.0,
+     "chargesAndDrives": 0.2,
+     "genAloneNeutral": 0.1,
+     "fullyBanked": -0.3
     },
     "mixed_highway": {
-     "genPlusBattDischarge": -0.7,
-     "chargesAndDrives": 0.4,
-     "genAloneNeutral": -0.3,
-     "fullyBanked": 0.6
+     "genPlusBattDischarge": 0.0,
+     "chargesAndDrives": 0.0,
+     "genAloneNeutral": 0.0,
+     "fullyBanked": 0.0
     },
     "highway": {
      "genPlusBattDischarge": 0.0,
@@ -68,49 +68,49 @@
   },
   "speedSplit": {
    "nDrives": {
-    "previous": 435,
-    "new": 487
+    "previous": 487,
+    "new": 566
    },
    "nDays": {
-    "previous": 76,
-    "new": 87
+    "previous": 87,
+    "new": 98
    },
-   "nDaysRelativeChange": 0.1447,
-   "maxAbsMoveFgen": 0.0151
+   "nDaysRelativeChange": 0.1264,
+   "maxAbsMoveFgen": 0.0376
   }
  },
  "flipAcknowledgement": {
-  "ruling": "analyses/M721_gtr_director_ruling.json",
-  "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-  "sensitivityAxesSha256": "3fc5f358edd3df8f50a40693c9470490d7216a65ba49e5c16b722df2a865149b",
+  "ruling": "analyses/M827_gtr_director_ruling.json",
+  "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "sensitivityAxesSha256": "0cc5bddc61be06bd58dba10ab9ca650d322b2219b32949ac16144d32fb5ed45d",
   "acknowledged": [
    {
     "axis": "BASE (central)",
-    "fgen": 0.507
+    "fgen": 0.504
    },
    {
     "axis": "BSFC optimistic (-6%)",
-    "fgen": 0.526
+    "fgen": 0.523
    },
    {
     "axis": "OPT band wide (1750-2250)",
-    "fgen": 0.507
+    "fgen": 0.504
    },
    {
     "axis": "P_aux high (1.2kW)",
-    "fgen": 0.528
+    "fgen": 0.524
    },
    {
     "axis": "cold penalty OFF",
-    "fgen": 0.526
+    "fgen": 0.525
    },
    {
     "axis": "η_gen high (0.97)",
-    "fgen": 0.514
+    "fgen": 0.511
    }
   ],
   "scope": "sensitivity f_gen >= 0.5 stop only; the frozen M373 flip list is unchanged"
  },
- "changedPaths": 116,
+ "changedPaths": 122,
  "stops": []
 }

@@ -84,5 +84,23 @@
    "W3i:stop"
   ],
   "note": "W1 (seasonal shift of corpus pack-T distribution), W2 (12.5 C band, start 162 events/48 event days; stop 120 events/34 event days) and W3 (start/stop range extension; observed min 1.5 C start / 2.25 C stop) acknowledged (Director 2026-11-20); new-spec obligations deferred, not discharged: no level fitted, no refit; M119-v2 fit (606-drive basis) not evaluated below 9 C; out-of-basis support below the level gate (start 3802 s/25 events/14 days, stop 3218 s/9 events/13 days); a new spec is required before any further acknowledgement once out-of-basis support passes the level gate on either side; associational only, pack temperature confounded with season, date and pack age"
+ },
+ {
+  "warningSetHash": "81af8ed875323527de2f9ea25ce6cc91b0ea09c46fb221512fa7e862202f1241",
+  "ref": "M827 Ingestion of 79 drives (2026-11-21..2026-12-01)",
+  "date": "2026-12-01",
+  "selectionCodeSha256": "43adc2c074b574d18f169a734408d0ac8ca26fae1c7cf06d630131c794d9d322",
+  "basisNDrives": 606,
+  "warningCodes": [
+   "W1:start:P5",
+   "W1:stop:P5",
+   "W2:start:10",
+   "W2:stop:10",
+   "W3:start",
+   "W3:stop",
+   "W3i:start",
+   "W3i:stop"
+  ],
+  "note": "Report-only acknowledgement of M321 warn-newspec (W1 shift, W2 10 C cold candidate, W3 range -6.25..45.75 C vs fit basis 9..45.75 C) after the M827 cold-season ingestion. W1 is seasonal and confounded (season, route, load and period move together). Out-of-basis support below the 100-event gate on both sides (M608/M616 stop rule; counts read by the tool, see CHANGELOG M827). No refit; the M119-v2 ladder stays carried on its fit basis and is not extrapolated below 9 C. Director ruling M827. The next gate crossing needs a reviewed analyses/M###_spec.md."
  }
 ]
