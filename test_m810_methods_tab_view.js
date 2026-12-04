@@ -5,11 +5,11 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
 const PIN_COMBINED = {
- "all": "9e80c6be8d39c2dba3f329d585f8f8597afc182716528bd820b5beb9bb0a746c",
- "warm": "d9d3597f1f53e6cce0e376fce4becac5a39f17e48140e4c3aac1cabf4c1d3a31",
- "shoulder": "5328259dd62a6777db668f491708a35e8668e2dc8ca2d824befaa42ea338b809",
- "cold": "44df54ae72faac619f53b042073420c1623b8c14c2fe1f8330f11fb44300f540",
- "compare": "dcd4c64185418775f8c21bffe836914086653396631b9e12c2bff70ed9c65578"
+ "all": "8a43dd732f49ac77dd330ef99d530ecd9464e0e9c7ef0f94e0146d2356e12d2c",
+ "warm": "6af37ee3c64e975ba70774ba40b7c612a93b134837ea9572379986088e9f49b9",
+ "shoulder": "c600f7d132ee4085368c5b0992b22dd47b59feac11d415b8c9214a27ef1b2e31",
+ "cold": "d6ea42c21076be1b70984a27afccfb99317ff96ddc97c8a895c528dabdfed654",
+ "compare": "dc1b66768ab9b65f08e8260885f5b1b13a6f4932316a7aaaa0ef937bc72885f4"
 };
 const PIN_OTHER = {
  "charts": "5d8d3d4fe0fcc23695920bbb739c575a2677e23e4d4ac9c64bada8fd378690c6",
