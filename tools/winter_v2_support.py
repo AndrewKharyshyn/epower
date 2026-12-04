@@ -22,11 +22,12 @@ def counts(frame, ambient):
     fr["day"] = pd.to_datetime(fr["day"]).dt.strftime("%Y-%m-%d")
     fr["amb"] = fr["key"].astype(str).map(ambient) if ambient is not None else float("nan")
     t = fr["Tlo_min"]
-    sub0 = cell(fr[t < 0.0])
+    sub0 = cell(fr[(t < 0.0) & (fr["h_lt0"].astype(float) * 3600.0 >= wem.E1_MIN_SECONDS)])   # Rev 2 A4: >= 20 s below 0 C
+    single = cell(fr[(t < 0.0) & (fr["h_lt0"].astype(float) * 3600.0 < wem.E1_MIN_SECONDS)])
     win = cell(fr[(t >= wem.WINDOW_LO) & (t <= wem.WINDOW_HI)])
     amb = cell(fr[fr["amb"].notna() & (fr["amb"] < wem.AMBIENT_MAX)])
     armed = bool(sub0["meetsFloor"] and win["meetsFloor"])
-    return {"subZeroCell": sub0, "probeWindowCell": win, "ambientBelow20Cell": amb, "curvatureArmed": armed,
+    return {"subZeroCell": sub0, "singleSampleSubZero": single, "probeWindowCell": win, "ambientBelow20Cell": amb, "curvatureArmed": armed,
             "status": "armed: curvature fit may run" if armed else "not estimable: below the pre-registered floor, no curvature parameter, no v2 prediction"}
 
 

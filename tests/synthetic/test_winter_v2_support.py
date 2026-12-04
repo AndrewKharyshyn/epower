@@ -7,7 +7,7 @@ import winter_v2_support as s  # noqa: E402
 
 
 def frame(rows):
-    return pd.DataFrame(rows, columns=["key", "day", "Tlo_min"])
+    return pd.DataFrame(rows, columns=["key", "day", "Tlo_min"]).assign(h_lt0=lambda d: (d["Tlo_min"] < 0) * 60.0 / 3600.0)
 
 
 def test_cells_and_floor():
