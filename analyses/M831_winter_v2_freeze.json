@@ -1,0 +1,27 @@
+{
+ "milestone": "M831",
+ "note": "v1 winter files that must stay byte-identical; v2 is a new version with new file names",
+ "spec": "analyses/M831_spec.md",
+ "specSha256": "bc5b37cda4dce43e201e92885e71b0a93550ee5cb1b8cc28e82948597c25f651",
+ "v1Files": {
+  "analyses/M717_frozen_sources/README.md": "a65146763e4044d7c06c13882c7fbdc30be659014677cced921566f30ed97f29",
+  "analyses/M717_frozen_sources/analyses__M713__scenario_gates.json": "94eb2b40ee4182706f2aa99a2b2ec5783b055679ac615d10a294061c30627085",
+  "analyses/M717_frozen_sources/analyses__M713__scenario_results_production.json": "bf03c721ae44905572a3c1ec908dd66dde9ac5c86099bca0864b0705bf2d6f6c",
+  "analyses/M717_frozen_sources/analyses__M713__state_params.json": "0dda8c93f54ee222eb698d9cf326f274275e7d505732f67774a05f0992e6fdda",
+  "analyses/M717_frozen_sources/index.json": "01f19d581376c0508786779393732ce13d98bc4adc6326fa1ae84515bd376645",
+  "analyses/M717_winter_predictions.json": "be114a313161f2d4035b39e5f02173c8ed27e2f260d487af437152b8d2971d55",
+  "analyses/M732_extractor_registry.json": "49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e",
+  "analyses/M732_spec.md": "2fe3456ab183cb64647b4020b7b4e314c15b2e36fbbb9a34b8a4c292869382da",
+  "tools/winter_extractors.py": "7d8ae215e9316cb6d9bc198130e5ebcaeb37145308493ee2c7296a17c2e4b4f6",
+  "tools/winter_extractors_b.py": "78c27c6efdca32973483a490e58aeb5b9486f301ac8c6103d1e2ea953818ed3c",
+  "tools/winter_extractors_b_check.py": "0895c1266a7c0ee95087c347433ea5c07de5d37e26124ccd689e45c3388bf8de",
+  "tools/winter_extractors_b_freeze.py": "09d07bfb45e29e8e931ab46af34fef90480b8bb1d849bc6d30286837115abcff",
+  "tools/winter_extractors_c_freeze.py": "a69096cfc4de1ba205ff4581f19f024c37e5c392b02b938c44b28d068fd63bf2",
+  "tools/winter_extractors_check.py": "5cabc6ce6ecb5422082edc9fefb4ecc37be874bc84fd4251ebfd6d8fa24245ae",
+  "tools/winter_extractors_d_freeze.py": "30590600472b7fc1705b7ead0b95ee8d314208fa0496e9ddcbb52abc0a0a5614",
+  "tools/winter_extractors_e_freeze.py": "c518daaa626a8eca0664c9245a75dc845e3f3b421a03dac67b32fd40ef1918ba",
+  "tools/winter_extractors_freeze.py": "1f73dedcb4a1fa3aef07bb696e90cc4af53d29d1f16ce6c9e0eec3086daf82c7",
+  "tools/winter_freeze.py": "62675473cedd6869467b535a7c836504b5e6e26d6271fd084363adc11ffc14e9",
+  "tools/winter_score.py": "760dc982e3774ab6bd5d30a7a520516c0643a601f4e06d906570426463bf613f"
+ }
+}
