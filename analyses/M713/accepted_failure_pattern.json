@@ -36,5 +36,10 @@
    }
   },
   "note": "observed starts below 15 C rose from 64 to 156 with the 79 new cold drives: the movement is a change of composition, not a model improvement"
+ },
+ "m832Update": {
+  "ruling": "research-director M832 (analyses/M832/director_ruling.json): restricted S1 credit for G-S2b only, evaluated at master ce842f32d43aa213a46a3d45bb0b0248; supersedes the M827 reasons 'no interval' and 'parameter-fragile' (interval and parameter spread now reported, analyses/M832/gate_intervals.json); the nDays 77 above is superseded by 76",
+  "gates": "failing set stays {G-S2}; G-S2b baseline relErrors unchanged (starts 0.0132, hot share -0.198); cleanHoldout stays false; no existing field changed; a later G-S2b exit from tolerance gives exit 1 and goes to the Director; reruns never upgrade the credit",
+  "creditStatus": "S1-restricted (not a validation, not a clean hold-out); cold outputs NOT SUPPORTED"
  }
 }
