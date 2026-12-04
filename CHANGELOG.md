@@ -9,6 +9,19 @@
 **Files.** `analyses/M829_spec.md`, `tools/raw_prescan.py`, `tools/failure_register.py`, `tools/dry_tail.py`, `tools/ingest_checkpoint.py`, `tools/guard_paths.py`, `tools/run_ingest.py`, `tools/ingest_stages.json`.
 
 
+## M831 (2026-12-04): Winter freeze v2: pre-registered spec Rev 3, support counter, v1 hash record (no fit, no payload change)
+
+**Rationale.** Winter E1 trigger (first sub-zero pack reading, M827) requires v2 as a new version (Director M827 section 4). Spec analyses/M831_spec.md Rev 3 (sha256 bc5b37cda4dce43e201e92885e71b0a93550ee5cb1b8cc28e82948597c25f651, commits f5b4b9d8 Rev 1, f867400c Rev 2, dfb67e95 Rev 3) frozen before any v2 outcome; blind audit reproduced the support counts (sub-zero cell 4 drives/2 days, window 11/7, ambient<20 523/114; verdict revise, B1-B3 applied in Rev 2) and the Director ruled revise-minor (R1-R5 applied in Rev 3, no Andrii sign-off). Status on master ce842f32: curvature not estimable (sub-zero cell below the 10 drives/5 days floor); no v2 parameter, prediction or score exists; v1 files byte-identical (tools/winter_v2_freeze.py --check, 19 files); v1 scored from the freeze file only. Payload block and dashboard untouched. No article figure.
+
+**State.** `drive_master.csv` 796 rows, MD5 `ce842f32d43aa213a46a3d45bb0b0248`.
+
+**Gates (runs/20261204T094718Z).** state=ok -> ok.
+
+**Delta flags.** powerFade: reading changed (powerFade.A0: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A1: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A3: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A4: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A5: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.E0: withinSeedNoiseOfZero -> excludesZero); gtrClosure: count leaf (share of set size) beyond the escalation band @ /alphaStar/nInfeasibleDrivesBaseline; gtrClosure: point-only leaf beyond the escalation band (10% relative, 0.01 absolute when |previous| < 0.1) @ /alphaStar/variantMin; winterFreeze: first sub-zero pack reading (E1): refit as a NEW VERSION, route to the Director.
+
+**Files.** `analyses/M831_spec.md`, `analyses/M831_winter_v2_freeze.json`, `analyses/M831_v2_support.json`, `tools/winter_v2_support.py`, `tools/winter_v2_freeze.py`, `tests/synthetic/test_winter_v2_support.py`, `.github/workflows/ci.yml`.
+
+
 ## M828 (2026-12-04): Ingestion tooling phase 0: gate-stage chain keys, declared inputs, live-run guard, run_tail
 
 **Rationale.** Tooling milestone, phase 0 of the ingestion process-improvement roadmap (spec analyses/M828_spec.md; owner instruction 2026-12-03: the ingestion should pass in one flight, a failure must not invalidate completed work). Evidence: M827 needed about 16 runs, 1819.7 min executed, 232.4 min unique, 1587.4 min repeated (ingest_cost_report); the first stage static_preflight wrote nothing but its key was link 1 of the checkpoint chain, so any code, rule or document fix restarted the whole chain (3.5-4.5 h). No analysis, no payload change, no article figure, no gate threshold, rule or accepted pattern edited by this milestone.
