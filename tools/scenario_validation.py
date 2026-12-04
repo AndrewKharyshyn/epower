@@ -79,9 +79,12 @@ def holdout(M):
     xs = ES.fit_drive(ix, inp["T0"], inp["i2"], inp["dt_h"], inp["A_dr"], inp["Tobs"], inp["T_end"], M.params["EaR"])
     pk = json.load(open(os.path.join(ROOT, "analyses", "M709", "park_model.json"), encoding="utf-8"))["validation_fitMayAug_testSepNov"]
     par = dict(M.params, alpha=float(xs[0]), tau_d=float(xs[1]), c0=float(xs[2]), c1=float(xs[3]), tau_p=pk["tau_h"], off_s=pk["offset_C"], off_a=pk["offset_C"], off_w=pk["offset_C"])
-    acc, n_, days = _replay(M, par, month >= 9)
+    autumn = (month >= 9) & (month <= 11)         # M827 Director ruling I1: the pre-registered hold-out window is September-November (spec M712 s8); month >= 9 had admitted 2026-12-01 (first winter data)
+    acc, n_, days = _replay(M, par, autumn)
     sc = _scores(M, acc, days)
     ge = sc["ahShare_ge35"]
+    sc["window"] = {"months": [9, 10, 11], "nCalendarDays": int(len(days)), "nDriveDays": int(M.D.loc[M.D["day"].isin(set(days)), "day"].nunique()), "note": "nDays counts replayed calendar days of the window; nDriveDays counts the days that have drives (M827 Director ruling I1)"}
+    sc["parkOffsetBracket"] = {"offset_C": pk["offset_C"], "specBracket_C": [0.0, 2.7], "outsideBracket": bool(not (0.0 <= pk["offset_C"] <= 2.7)), "note": "the May-August park offset used by the hold-out is disclosed against the spec bracket (M827 Director ruling I1)"}
     sc["fit"] = {"driveParams_MayAug": {"alpha": round(float(xs[0]), 6), "tau_d": round(float(xs[1]), 4), "c0": round(float(xs[2]), 3), "c1": round(float(xs[3]), 4), "nDrives": int(len(ix))},
                  "park_MayAug": {"tau_h": pk["tau_h"], "offset_C": pk["offset_C"], "source": "analyses/M709/park_model.json validation_fitMayAug_testSepNov"}}
     sc["hotShareBracket"] = {"holdoutBiasPoints": ge["diffPoints"], "note": "the hot-share bias bound is taken from this hold-out (spec Rev 1.1 R5), not from the in-sample 6 points"}
@@ -89,7 +92,7 @@ def holdout(M):
     chk = {}
     for lab, ov in (("fullSample", M.params), ("driveParamsMayAugOnly", dict(M.params, alpha=float(xs[0]), tau_d=float(xs[1]), c0=float(xs[2]), c1=float(xs[3]))),
                     ("parkMayAugOnly", dict(M.params, tau_p=pk["tau_h"], off_s=pk["offset_C"], off_a=pk["offset_C"], off_w=pk["offset_C"])), ("allMayAug", par)):
-        a_, n2, d2 = _replay(M, ov, month >= 9)
+        a_, n2, d2 = _replay(M, ov, autumn)
         s2 = _scores(M, a_, d2)
         chk[lab] = {"startsBelow15C_sim": s2["startsBelow15C"]["sim"], "ahShare_ge35_sim": s2["ahShare_ge35"]["sim"]}
     sc["parameterCheck"] = chk

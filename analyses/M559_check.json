@@ -2,332 +2,332 @@
  "milestone": "M559",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 717,
+  "cacheHits": 796,
   "extracted": 0,
   "noRaw": 0,
   "notOk": 11
  },
  "knownAnswer": {
   "n": {
-   "drives": 706,
-   "legacyEqNew": 706
+   "drives": 785,
+   "legacyEqNew": 785
   },
   "misses": {},
-  "legacyMotoredSecondsFromCache": 1924,
-  "dissipationCensusPayloadMotoredSamples": 1924,
+  "legacyMotoredSecondsFromCache": 2304,
+  "dissipationCensusPayloadMotoredSamples": 2304,
   "residualSeconds": 0
  },
- "extractorSourceHash": "96fe44e278026ac1",
+ "extractorSourceHash": "96ffaf9b00de5bea",
  "eligible": {
-  "masterRows": 717,
-  "withRaw": 717,
-  "ok": 706,
-  "canonClean": 704,
-  "fuelAllZeroOrMissing": 255,
+  "masterRows": 796,
+  "withRaw": 796,
+  "ok": 785,
+  "canonClean": 783,
+  "fuelAllZeroOrMissing": 264,
   "noBoostOrLoad": 51,
   "noCoolant": 0
  },
  "strata": {
   "fast": {
-   "nDrives": 256,
-   "nDays": 55,
-   "rotatingSeconds": 109283,
+   "nDrives": 325,
+   "nDays": 66,
+   "rotatingSeconds": 134862,
    "flow": {
     "charging": {
-     "share": 0.639935,
+     "share": 0.633121,
      "ci95": [
-      0.582631,
-      0.71734
+      0.585447,
+      0.691023
      ],
-     "pairs": 109283,
-     "violations": 69934,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 85384,
+     "nDrives": 325,
+     "nDays": 66
     },
     "neutral": {
-     "share": 0.080461,
+     "share": 0.104373,
      "ci95": [
-      0.060591,
-      0.098704
+      0.082251,
+      0.127078
      ],
-     "pairs": 109283,
-     "violations": 8793,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 14076,
+     "nDrives": 325,
+     "nDays": 66
     },
     "discharging": {
-     "share": 0.279495,
+     "share": 0.262416,
      "ci95": [
-      0.213593,
-      0.327247
+      0.207008,
+      0.307263
      ],
-     "pairs": 109283,
-     "violations": 30544,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 35390,
+     "nDrives": 325,
+     "nDays": 66
     },
     "unknown": {
-     "share": 0.00011,
+     "share": 8.9e-05,
      "ci95": [
-      4e-05,
-      0.000211
+      3.3e-05,
+      0.00017
      ],
-     "pairs": 109283,
+     "pairs": 134862,
      "violations": 12,
-     "nDrives": 256,
-     "nDays": 55
+     "nDrives": 325,
+     "nDays": 66
     }
    },
    "thermal": {
     "cold": {
-     "share": 0.235737,
+     "share": 0.280665,
      "ci95": [
-      0.168684,
-      0.333638
+      0.211649,
+      0.369049
      ],
-     "pairs": 109283,
-     "violations": 25762,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 37851,
+     "nDrives": 325,
+     "nDays": 66
     },
     "warming": {
-     "share": 0.256966,
+     "share": 0.302761,
      "ci95": [
-      0.196919,
-      0.337989
+      0.237265,
+      0.382235
      ],
-     "pairs": 109283,
-     "violations": 28082,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 40831,
+     "nDrives": 325,
+     "nDays": 66
     },
     "warm": {
-     "share": 0.507224,
+     "share": 0.416515,
      "ci95": [
-      0.338048,
-      0.629392
+      0.253577,
+      0.549321
      ],
-     "pairs": 109283,
-     "violations": 55431,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 56172,
+     "nDrives": 325,
+     "nDays": 66
     },
     "unknown": {
-     "share": 7.3e-05,
+     "share": 5.9e-05,
      "ci95": [
-      1.8e-05,
-      0.00016
+      1.5e-05,
+      0.000128
      ],
-     "pairs": 109283,
+     "pairs": 134862,
      "violations": 8,
-     "nDrives": 256,
-     "nDays": 55
+     "nDrives": 325,
+     "nDays": 66
     }
    },
    "comb": {
     "motored": {
-     "share": 0.055635,
+     "share": 0.08723,
      "ci95": [
-      0.038499,
-      0.080949
+      0.060233,
+      0.121607
      ],
-     "pairs": 109283,
-     "violations": 6080,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 11764,
+     "nDrives": 325,
+     "nDays": 66
     },
     "ambiguous": {
-     "share": 0.045771,
+     "share": 0.063331,
      "ci95": [
-      0.034755,
-      0.062034
+      0.047261,
+      0.08315
      ],
-     "pairs": 109283,
-     "violations": 5002,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 8541,
+     "nDrives": 325,
+     "nDays": 66
     },
     "fuelled": {
-     "share": 0.898566,
+     "share": 0.849416,
      "ci95": [
-      0.859199,
-      0.92585
+      0.798244,
+      0.890571
      ],
-     "pairs": 109283,
-     "violations": 98198,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 114554,
+     "nDrives": 325,
+     "nDays": 66
     },
     "no_signal": {
-     "share": 2.7e-05,
+     "share": 2.2e-05,
      "ci95": [
       0.0,
-      0.0001
+      8e-05
      ],
-     "pairs": 109283,
+     "pairs": 134862,
      "violations": 3,
-     "nDrives": 256,
-     "nDays": 55
+     "nDrives": 325,
+     "nDays": 66
     }
    },
    "rotation": {
     "low": {
-     "share": 0.018146,
+     "share": 0.016491,
      "ci95": [
-      0.016231,
-      0.020197
+      0.014538,
+      0.018408
      ],
-     "pairs": 109283,
-     "violations": 1983,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 2224,
+     "nDrives": 325,
+     "nDays": 66
     },
     "mid": {
-     "share": 0.566383,
+     "share": 0.612241,
      "ci95": [
-      0.50181,
-      0.654116
+      0.542765,
+      0.695369
      ],
-     "pairs": 109283,
-     "violations": 61896,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 82568,
+     "nDrives": 325,
+     "nDays": 66
     },
     "high": {
-     "share": 0.415472,
+     "share": 0.371268,
      "ci95": [
-      0.328042,
-      0.480089
+      0.288443,
+      0.440513
      ],
-     "pairs": 109283,
-     "violations": 45404,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 50070,
+     "nDrives": 325,
+     "nDays": 66
     }
    },
    "fuelFlagShareOfFuelled": {
-    "share": 0.981048,
+    "share": 0.981354,
     "ci95": [
-     0.978884,
-     0.983009
+     0.979461,
+     0.983115
     ],
-    "pairs": 98198,
-    "violations": 96337,
-    "nDrives": 256,
-    "nDays": 55
+    "pairs": 114554,
+    "violations": 112418,
+    "nDrives": 325,
+    "nDays": 66
    },
    "labels": {
     "generation_net_charge": {
-     "share": 0.59345,
+     "share": 0.57524,
      "ci95": [
-      0.542126,
-      0.662112
+      0.533776,
+      0.627375
      ],
-     "pairs": 109283,
-     "violations": 64854,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 77578,
+     "nDrives": 325,
+     "nDays": 66
     },
     "generation_with_pack_discharge": {
-     "share": 0.228197,
+     "share": 0.201932,
      "ci95": [
-      0.15225,
-      0.282288
+      0.135801,
+      0.256589
      ],
-     "pairs": 109283,
-     "violations": 24938,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 27233,
+     "nDrives": 325,
+     "nDays": 66
     },
     "thermal_context": {
-     "share": 0.235737,
+     "share": 0.280665,
      "ci95": [
-      0.168684,
-      0.333638
+      0.211649,
+      0.369049
      ],
-     "pairs": 109283,
-     "violations": 25762,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 37851,
+     "nDrives": 325,
+     "nDays": 66
     },
     "dissipation_candidate": {
-     "share": 0.002965,
+     "share": 0.00499,
      "ci95": [
-      0.001232,
-      0.004942
+      0.002923,
+      0.007329
      ],
-     "pairs": 109283,
-     "violations": 324,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 673,
+     "nDrives": 325,
+     "nDays": 66
     }
    },
    "unresolvedNoCandidate": {
-    "share": 0.136901,
+    "share": 0.158532,
     "ci95": [
-     0.115827,
-     0.157493
+     0.136832,
+     0.181236
     ],
-    "pairs": 109283,
-    "violations": 14961,
-    "nDrives": 256,
-    "nDays": 55
+    "pairs": 134862,
+    "violations": 21380,
+    "nDrives": 325,
+    "nDays": 66
    },
    "unresolvedExceptThermal": {
-    "share": 0.175389,
+    "share": 0.217837,
     "ci95": [
-     0.153329,
-     0.202976
+     0.185265,
+     0.258206
     ],
-    "pairs": 109283,
-    "violations": 19167,
-    "nDrives": 256,
-    "nDays": 55
+    "pairs": 134862,
+    "violations": 29378,
+    "nDrives": 325,
+    "nDays": 66
    },
    "spinUpShare": {
-    "share": 0.135959,
+    "share": 0.124587,
     "ci95": [
-     0.12067,
-     0.153038
+     0.110501,
+     0.139602
     ],
-    "pairs": 109283,
-    "violations": 14858,
-    "nDrives": 256,
-    "nDays": 55
+    "pairs": 134862,
+    "violations": 16802,
+    "nDrives": 325,
+    "nDays": 66
    },
    "mixedFunctions": {
     "nLabels0": {
-     "share": 0.136901,
+     "share": 0.158532,
      "ci95": [
-      0.115827,
-      0.157493
+      0.136832,
+      0.181236
      ],
-     "pairs": 109283,
-     "violations": 14961,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 21380,
+     "nDrives": 325,
+     "nDays": 66
     },
     "nLabels1": {
-     "share": 0.665849,
+     "share": 0.620108,
      "ci95": [
-      0.584653,
-      0.721275
+      0.540913,
+      0.679367
      ],
-     "pairs": 109283,
-     "violations": 72766,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 83629,
+     "nDrives": 325,
+     "nDays": 66
     },
     "nLabels2": {
-     "share": 0.197249,
+     "share": 0.22136,
      "ci95": [
-      0.142128,
-      0.277601
+      0.168063,
+      0.290164
      ],
-     "pairs": 109283,
-     "violations": 21556,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 29853,
+     "nDrives": 325,
+     "nDays": 66
     },
     "nLabels3p": {
      "share": 0.0,
@@ -335,349 +335,349 @@
       0.0,
       0.0
      ],
-     "pairs": 109283,
+     "pairs": 134862,
      "violations": 0,
-     "nDrives": 256,
-     "nDays": 55
+     "nDrives": 325,
+     "nDays": 66
     }
    },
    "acceptanceProbe": {
-    "rotatingSocAtLeast80NeutralOrDischargingSeconds": 1826,
-    "nDrives": 47,
-    "nDays": 27,
+    "rotatingSocAtLeast80NeutralOrDischargingSeconds": 5320,
+    "nDrives": 86,
+    "nDays": 38,
     "supported": true,
     "exploratory": true,
     "dissipationCandidateShare": {
-     "share": 0.021906,
+     "share": 0.013534,
      "ci95": [
-      0.006666,
-      0.041722
+      0.007612,
+      0.021872
      ],
-     "pairs": 1826,
-     "violations": 40,
-     "nDrives": 47,
-     "nDays": 27
+     "pairs": 5320,
+     "violations": 72,
+     "nDrives": 86,
+     "nDays": 38
     },
     "unresolvedNoCandidateShare": {
-     "share": 0.698248,
+     "share": 0.561842,
      "ci95": [
-      0.606266,
-      0.779071
+      0.44049,
+      0.698676
      ],
-     "pairs": 1826,
-     "violations": 1275,
-     "nDrives": 47,
-     "nDays": 27
+     "pairs": 5320,
+     "violations": 2989,
+     "nDrives": 86,
+     "nDays": 38
     },
     "unresolvedExceptThermalShare": {
-     "share": 0.83954,
+     "share": 0.902256,
      "ci95": [
-      0.768646,
-      0.89838
+      0.86326,
+      0.928849
      ],
-     "pairs": 1826,
-     "violations": 1533,
-     "nDrives": 47,
-     "nDays": 27
+     "pairs": 5320,
+     "violations": 4800,
+     "nDrives": 86,
+     "nDays": 38
     }
    },
    "unresolvedReasons": {
     "noSignal": {
-     "share": 2.7e-05,
+     "share": 2.2e-05,
      "ci95": [
       0.0,
-      0.0001
+      8e-05
      ],
-     "pairs": 109283,
+     "pairs": 134862,
      "violations": 3,
-     "nDrives": 256,
-     "nDays": 55
+     "nDrives": 325,
+     "nDays": 66
     },
     "fuelMissing": {
-     "share": 0.014952,
+     "share": 0.013443,
      "ci95": [
-      0.012978,
-      0.016856
+      0.011468,
+      0.015298
      ],
-     "pairs": 109283,
-     "violations": 1634,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 1813,
+     "nDrives": 325,
+     "nDays": 66
     },
     "other": {
-     "share": 0.121922,
+     "share": 0.145067,
      "ci95": [
-      0.099789,
-      0.143784
+      0.122266,
+      0.169042
      ],
-     "pairs": 109283,
-     "violations": 13324,
-     "nDrives": 256,
-     "nDays": 55
+     "pairs": 134862,
+     "violations": 19564,
+     "nDrives": 325,
+     "nDays": 66
     }
    },
    "thermalBandTable": {
     "coolWarm75": {
      "warming": {
-      "share": 0.207681,
+      "share": 0.255906,
       "ci95": [
-       0.154512,
-       0.281018
+       0.195828,
+       0.332008
       ],
-      "pairs": 109283,
-      "violations": 22696,
-      "nDrives": 256,
-      "nDays": 55
+      "pairs": 134862,
+      "violations": 34512,
+      "nDrives": 325,
+      "nDays": 66
      },
      "warm": {
-      "share": 0.556509,
+      "share": 0.46337,
       "ci95": [
-       0.392075,
-       0.673218
+       0.302623,
+       0.590484
       ],
-      "pairs": 109283,
-      "violations": 60817,
-      "nDrives": 256,
-      "nDays": 55
+      "pairs": 134862,
+      "violations": 62491,
+      "nDrives": 325,
+      "nDays": 66
      },
      "cold": {
-      "share": 0.235737,
+      "share": 0.280665,
       "ci95": [
-       0.168684,
-       0.333638
+       0.211649,
+       0.369049
       ],
-      "pairs": 109283,
-      "violations": 25762,
-      "nDrives": 256,
-      "nDays": 55
+      "pairs": 134862,
+      "violations": 37851,
+      "nDrives": 325,
+      "nDays": 66
      }
     },
     "base": {
      "warming": {
-      "share": 0.256966,
+      "share": 0.302761,
       "ci95": [
-       0.196919,
-       0.337989
+       0.237265,
+       0.382235
       ],
-      "pairs": 109283,
-      "violations": 28082,
-      "nDrives": 256,
-      "nDays": 55
+      "pairs": 134862,
+      "violations": 40831,
+      "nDrives": 325,
+      "nDays": 66
      },
      "warm": {
-      "share": 0.507224,
+      "share": 0.416515,
       "ci95": [
-       0.338048,
-       0.629392
+       0.253577,
+       0.549321
       ],
-      "pairs": 109283,
-      "violations": 55431,
-      "nDrives": 256,
-      "nDays": 55
+      "pairs": 134862,
+      "violations": 56172,
+      "nDrives": 325,
+      "nDays": 66
      },
      "cold": {
-      "share": 0.235737,
+      "share": 0.280665,
       "ci95": [
-       0.168684,
-       0.333638
+       0.211649,
+       0.369049
       ],
-      "pairs": 109283,
-      "violations": 25762,
-      "nDrives": 256,
-      "nDays": 55
+      "pairs": 134862,
+      "violations": 37851,
+      "nDrives": 325,
+      "nDays": 66
      }
     },
     "coolWarm85": {
      "warming": {
-      "share": 0.689476,
+      "share": 0.658436,
       "ci95": [
-       0.616792,
-       0.741942
+       0.592413,
+       0.709929
       ],
-      "pairs": 109283,
-      "violations": 75348,
-      "nDrives": 256,
-      "nDays": 55
+      "pairs": 134862,
+      "violations": 88798,
+      "nDrives": 325,
+      "nDays": 66
      },
      "warm": {
-      "share": 0.074714,
+      "share": 0.06084,
       "ci95": [
-       0.045739,
-       0.101516
+       0.034125,
+       0.086569
       ],
-      "pairs": 109283,
-      "violations": 8165,
-      "nDrives": 256,
-      "nDays": 55
+      "pairs": 134862,
+      "violations": 8205,
+      "nDrives": 325,
+      "nDays": 66
      },
      "cold": {
-      "share": 0.235737,
+      "share": 0.280665,
       "ci95": [
-       0.168684,
-       0.333638
+       0.211649,
+       0.369049
       ],
-      "pairs": 109283,
-      "violations": 25762,
-      "nDrives": 256,
-      "nDays": 55
+      "pairs": 134862,
+      "violations": 37851,
+      "nDrives": 325,
+      "nDays": 66
      }
     }
    },
    "crossTable": {
     "charging|cold|ambiguous|F|-": {
-     "seconds": 1117,
-     "nDrives": 110,
-     "nDays": 49,
+     "seconds": 1667,
+     "nDrives": 150,
+     "nDays": 60,
      "supported": true
     },
     "charging|cold|ambiguous|F|S": {
-     "seconds": 70,
-     "nDrives": 33,
-     "nDays": 23,
+     "seconds": 103,
+     "nDrives": 47,
+     "nDays": 34,
      "supported": false
     },
     "charging|cold|ambiguous|n|-": {
-     "seconds": 2,
-     "nDrives": 2,
-     "nDays": 2,
-     "supported": false
-    },
-    "charging|cold|ambiguous|n|S": {
-     "seconds": 14,
-     "nDrives": 13,
-     "nDays": 12,
-     "supported": false
-    },
-    "charging|cold|fuelled|F|-": {
-     "seconds": 17387,
-     "nDrives": 217,
-     "nDays": 54,
-     "supported": true
-    },
-    "charging|cold|fuelled|F|S": {
-     "seconds": 772,
-     "nDrives": 119,
-     "nDays": 50,
-     "supported": true
-    },
-    "charging|cold|fuelled|n|-": {
-     "seconds": 16,
-     "nDrives": 14,
-     "nDays": 14,
-     "supported": false
-    },
-    "charging|cold|fuelled|n|S": {
-     "seconds": 53,
-     "nDrives": 39,
-     "nDays": 30,
-     "supported": false
-    },
-    "charging|cold|motored|F|-": {
-     "seconds": 21,
-     "nDrives": 8,
-     "nDays": 8,
-     "supported": false
-    },
-    "charging|cold|motored|F|S": {
-     "seconds": 22,
-     "nDrives": 17,
-     "nDays": 14,
-     "supported": false
-    },
-    "charging|cold|motored|n|-": {
-     "seconds": 27,
-     "nDrives": 5,
+     "seconds": 7,
+     "nDrives": 6,
      "nDays": 5,
      "supported": false
     },
-    "charging|cold|motored|n|S": {
-     "seconds": 19,
-     "nDrives": 4,
-     "nDays": 4,
+    "charging|cold|ambiguous|n|S": {
+     "seconds": 22,
+     "nDrives": 21,
+     "nDays": 17,
      "supported": false
     },
-    "charging|warming|ambiguous|F|-": {
-     "seconds": 994,
-     "nDrives": 58,
-     "nDays": 27,
+    "charging|cold|fuelled|F|-": {
+     "seconds": 24106,
+     "nDrives": 286,
+     "nDays": 65,
      "supported": true
     },
-    "charging|warming|ambiguous|F|S": {
-     "seconds": 251,
-     "nDrives": 99,
-     "nDays": 48,
+    "charging|cold|fuelled|F|S": {
+     "seconds": 955,
+     "nDrives": 150,
+     "nDays": 60,
      "supported": true
     },
-    "charging|warming|ambiguous|n|-": {
-     "seconds": 10,
-     "nDrives": 10,
-     "nDays": 9,
+    "charging|cold|fuelled|n|-": {
+     "seconds": 32,
+     "nDrives": 24,
+     "nDays": 22,
      "supported": false
     },
-    "charging|warming|ambiguous|n|S": {
-     "seconds": 27,
-     "nDrives": 23,
-     "nDays": 20,
+    "charging|cold|fuelled|n|S": {
+     "seconds": 77,
+     "nDrives": 55,
+     "nDays": 38,
      "supported": false
     },
-    "charging|warming|fuelled|F|-": {
-     "seconds": 15549,
-     "nDrives": 217,
-     "nDays": 54,
-     "supported": true
-    },
-    "charging|warming|fuelled|F|S": {
-     "seconds": 1774,
-     "nDrives": 192,
-     "nDays": 53,
-     "supported": true
-    },
-    "charging|warming|fuelled|n|-": {
-     "seconds": 26,
-     "nDrives": 20,
+    "charging|cold|motored|F|-": {
+     "seconds": 81,
+     "nDrives": 22,
      "nDays": 16,
      "supported": false
     },
+    "charging|cold|motored|F|S": {
+     "seconds": 32,
+     "nDrives": 26,
+     "nDays": 21,
+     "supported": false
+    },
+    "charging|cold|motored|n|-": {
+     "seconds": 119,
+     "nDrives": 18,
+     "nDays": 15,
+     "supported": false
+    },
+    "charging|cold|motored|n|S": {
+     "seconds": 22,
+     "nDrives": 7,
+     "nDays": 7,
+     "supported": false
+    },
+    "charging|warming|ambiguous|F|-": {
+     "seconds": 2009,
+     "nDrives": 94,
+     "nDays": 38,
+     "supported": true
+    },
+    "charging|warming|ambiguous|F|S": {
+     "seconds": 350,
+     "nDrives": 126,
+     "nDays": 58,
+     "supported": true
+    },
+    "charging|warming|ambiguous|n|-": {
+     "seconds": 16,
+     "nDrives": 14,
+     "nDays": 13,
+     "supported": false
+    },
+    "charging|warming|ambiguous|n|S": {
+     "seconds": 43,
+     "nDrives": 35,
+     "nDays": 28,
+     "supported": false
+    },
+    "charging|warming|fuelled|F|-": {
+     "seconds": 20518,
+     "nDrives": 273,
+     "nDays": 65,
+     "supported": true
+    },
+    "charging|warming|fuelled|F|S": {
+     "seconds": 2153,
+     "nDrives": 228,
+     "nDays": 63,
+     "supported": true
+    },
+    "charging|warming|fuelled|n|-": {
+     "seconds": 36,
+     "nDrives": 28,
+     "nDays": 24,
+     "supported": false
+    },
     "charging|warming|fuelled|n|S": {
-     "seconds": 110,
-     "nDrives": 68,
-     "nDays": 42,
+     "seconds": 147,
+     "nDrives": 88,
+     "nDays": 52,
      "supported": false
     },
     "charging|warming|motored|F|-": {
-     "seconds": 261,
-     "nDrives": 44,
-     "nDays": 28,
+     "seconds": 483,
+     "nDrives": 67,
+     "nDays": 39,
      "supported": true
     },
     "charging|warming|motored|F|S": {
-     "seconds": 199,
-     "nDrives": 100,
-     "nDays": 45,
-     "supported": false
+     "seconds": 266,
+     "nDrives": 130,
+     "nDays": 56,
+     "supported": true
     },
     "charging|warming|motored|n|-": {
-     "seconds": 366,
-     "nDrives": 35,
-     "nDays": 26,
+     "seconds": 693,
+     "nDrives": 61,
+     "nDays": 37,
      "supported": true
     },
     "charging|warming|motored|n|S": {
-     "seconds": 86,
-     "nDrives": 27,
-     "nDays": 23,
+     "seconds": 155,
+     "nDrives": 43,
+     "nDays": 33,
      "supported": false
     },
     "charging|warm|ambiguous|F|-": {
-     "seconds": 55,
-     "nDrives": 18,
-     "nDays": 11,
+     "seconds": 59,
+     "nDrives": 19,
+     "nDays": 12,
      "supported": false
     },
     "charging|warm|ambiguous|F|S": {
-     "seconds": 377,
-     "nDrives": 68,
-     "nDays": 30,
+     "seconds": 386,
+     "nDrives": 71,
+     "nDays": 33,
      "supported": true
     },
     "charging|warm|ambiguous|n|-": {
@@ -687,21 +687,21 @@
      "supported": false
     },
     "charging|warm|ambiguous|n|S": {
-     "seconds": 31,
-     "nDrives": 19,
-     "nDays": 14,
+     "seconds": 33,
+     "nDrives": 21,
+     "nDays": 16,
      "supported": false
     },
     "charging|warm|fuelled|F|-": {
-     "seconds": 25822,
-     "nDrives": 96,
-     "nDays": 35,
+     "seconds": 26258,
+     "nDrives": 104,
+     "nDays": 41,
      "supported": true
     },
     "charging|warm|fuelled|F|S": {
-     "seconds": 3550,
-     "nDrives": 97,
-     "nDays": 36,
+     "seconds": 3588,
+     "nDrives": 103,
+     "nDays": 41,
      "supported": true
     },
     "charging|warm|fuelled|n|-": {
@@ -711,178 +711,178 @@
      "supported": false
     },
     "charging|warm|fuelled|n|S": {
-     "seconds": 249,
-     "nDrives": 60,
-     "nDays": 32,
+     "seconds": 254,
+     "nDrives": 63,
+     "nDays": 35,
      "supported": true
     },
     "charging|warm|motored|F|-": {
-     "seconds": 90,
-     "nDrives": 29,
-     "nDays": 17,
+     "seconds": 92,
+     "nDrives": 30,
+     "nDays": 18,
      "supported": false
     },
     "charging|warm|motored|F|S": {
-     "seconds": 513,
-     "nDrives": 72,
-     "nDays": 33,
+     "seconds": 525,
+     "nDrives": 80,
+     "nDays": 40,
      "supported": true
     },
     "charging|warm|motored|n|-": {
-     "seconds": 18,
-     "nDrives": 11,
-     "nDays": 9,
+     "seconds": 31,
+     "nDrives": 14,
+     "nDays": 12,
      "supported": false
     },
     "charging|warm|motored|n|S": {
-     "seconds": 19,
-     "nDrives": 14,
-     "nDays": 11,
-     "supported": false
-    },
-    "discharging|cold|ambiguous|F|-": {
-     "seconds": 566,
-     "nDrives": 91,
-     "nDays": 45,
-     "supported": true
-    },
-    "discharging|cold|ambiguous|F|S": {
-     "seconds": 68,
-     "nDrives": 48,
-     "nDays": 32,
-     "supported": false
-    },
-    "discharging|cold|ambiguous|n|-": {
-     "seconds": 2,
-     "nDrives": 2,
-     "nDays": 2,
-     "supported": false
-    },
-    "discharging|cold|ambiguous|n|S": {
-     "seconds": 70,
-     "nDrives": 60,
-     "nDays": 36,
-     "supported": false
-    },
-    "discharging|cold|fuelled|F|-": {
-     "seconds": 2931,
-     "nDrives": 200,
-     "nDays": 54,
-     "supported": true
-    },
-    "discharging|cold|fuelled|F|S": {
-     "seconds": 558,
-     "nDrives": 179,
-     "nDays": 54,
-     "supported": true
-    },
-    "discharging|cold|fuelled|n|-": {
-     "seconds": 5,
-     "nDrives": 4,
-     "nDays": 4,
-     "supported": false
-    },
-    "discharging|cold|fuelled|n|S": {
-     "seconds": 138,
-     "nDrives": 100,
-     "nDays": 50,
-     "supported": false
-    },
-    "discharging|cold|motored|F|-": {
-     "seconds": 328,
-     "nDrives": 11,
-     "nDays": 11,
-     "supported": true
-    },
-    "discharging|cold|motored|F|S": {
-     "seconds": 25,
-     "nDrives": 15,
+     "seconds": 29,
+     "nDrives": 17,
      "nDays": 14,
      "supported": false
     },
-    "discharging|cold|motored|n|-": {
-     "seconds": 73,
-     "nDrives": 6,
-     "nDays": 6,
+    "discharging|cold|ambiguous|F|-": {
+     "seconds": 757,
+     "nDrives": 127,
+     "nDays": 56,
+     "supported": true
+    },
+    "discharging|cold|ambiguous|F|S": {
+     "seconds": 95,
+     "nDrives": 62,
+     "nDays": 39,
      "supported": false
+    },
+    "discharging|cold|ambiguous|n|-": {
+     "seconds": 9,
+     "nDrives": 7,
+     "nDays": 7,
+     "supported": false
+    },
+    "discharging|cold|ambiguous|n|S": {
+     "seconds": 92,
+     "nDrives": 79,
+     "nDays": 44,
+     "supported": false
+    },
+    "discharging|cold|fuelled|F|-": {
+     "seconds": 4157,
+     "nDrives": 264,
+     "nDays": 65,
+     "supported": true
+    },
+    "discharging|cold|fuelled|F|S": {
+     "seconds": 717,
+     "nDrives": 232,
+     "nDays": 65,
+     "supported": true
+    },
+    "discharging|cold|fuelled|n|-": {
+     "seconds": 20,
+     "nDrives": 12,
+     "nDays": 11,
+     "supported": false
+    },
+    "discharging|cold|fuelled|n|S": {
+     "seconds": 169,
+     "nDrives": 123,
+     "nDays": 60,
+     "supported": false
+    },
+    "discharging|cold|motored|F|-": {
+     "seconds": 671,
+     "nDrives": 27,
+     "nDays": 22,
+     "supported": true
+    },
+    "discharging|cold|motored|F|S": {
+     "seconds": 53,
+     "nDrives": 23,
+     "nDays": 20,
+     "supported": false
+    },
+    "discharging|cold|motored|n|-": {
+     "seconds": 348,
+     "nDrives": 20,
+     "nDays": 16,
+     "supported": true
     },
     "discharging|cold|motored|n|S": {
-     "seconds": 21,
-     "nDrives": 12,
-     "nDays": 10,
-     "supported": false
-    },
-    "discharging|warming|ambiguous|F|-": {
-     "seconds": 183,
-     "nDrives": 34,
-     "nDays": 23,
-     "supported": false
-    },
-    "discharging|warming|ambiguous|F|S": {
-     "seconds": 87,
-     "nDrives": 56,
-     "nDays": 33,
-     "supported": false
-    },
-    "discharging|warming|ambiguous|n|-": {
-     "seconds": 28,
-     "nDrives": 18,
-     "nDays": 15,
-     "supported": false
-    },
-    "discharging|warming|ambiguous|n|S": {
-     "seconds": 77,
-     "nDrives": 54,
-     "nDays": 36,
-     "supported": false
-    },
-    "discharging|warming|fuelled|F|-": {
-     "seconds": 2287,
-     "nDrives": 151,
-     "nDays": 51,
-     "supported": true
-    },
-    "discharging|warming|fuelled|F|S": {
-     "seconds": 650,
-     "nDrives": 126,
-     "nDays": 48,
-     "supported": true
-    },
-    "discharging|warming|fuelled|n|-": {
-     "seconds": 47,
-     "nDrives": 19,
+     "seconds": 46,
+     "nDrives": 22,
      "nDays": 17,
      "supported": false
     },
+    "discharging|warming|ambiguous|F|-": {
+     "seconds": 289,
+     "nDrives": 58,
+     "nDays": 34,
+     "supported": true
+    },
+    "discharging|warming|ambiguous|F|S": {
+     "seconds": 111,
+     "nDrives": 74,
+     "nDays": 41,
+     "supported": false
+    },
+    "discharging|warming|ambiguous|n|-": {
+     "seconds": 47,
+     "nDrives": 30,
+     "nDays": 23,
+     "supported": false
+    },
+    "discharging|warming|ambiguous|n|S": {
+     "seconds": 106,
+     "nDrives": 75,
+     "nDays": 46,
+     "supported": false
+    },
+    "discharging|warming|fuelled|F|-": {
+     "seconds": 2992,
+     "nDrives": 187,
+     "nDays": 62,
+     "supported": true
+    },
+    "discharging|warming|fuelled|F|S": {
+     "seconds": 775,
+     "nDrives": 151,
+     "nDays": 58,
+     "supported": true
+    },
+    "discharging|warming|fuelled|n|-": {
+     "seconds": 62,
+     "nDrives": 27,
+     "nDays": 23,
+     "supported": false
+    },
     "discharging|warming|fuelled|n|S": {
-     "seconds": 272,
-     "nDrives": 117,
-     "nDays": 48,
+     "seconds": 351,
+     "nDrives": 140,
+     "nDays": 58,
      "supported": true
     },
     "discharging|warming|motored|F|-": {
-     "seconds": 908,
-     "nDrives": 52,
-     "nDays": 30,
+     "seconds": 1464,
+     "nDrives": 80,
+     "nDays": 41,
      "supported": true
     },
     "discharging|warming|motored|F|S": {
-     "seconds": 154,
-     "nDrives": 68,
-     "nDays": 38,
-     "supported": false
+     "seconds": 217,
+     "nDrives": 90,
+     "nDays": 48,
+     "supported": true
     },
     "discharging|warming|motored|n|-": {
-     "seconds": 814,
-     "nDrives": 41,
-     "nDays": 27,
+     "seconds": 1334,
+     "nDrives": 65,
+     "nDays": 38,
      "supported": true
     },
     "discharging|warming|motored|n|S": {
-     "seconds": 139,
-     "nDrives": 34,
-     "nDays": 26,
-     "supported": false
+     "seconds": 221,
+     "nDrives": 55,
+     "nDays": 36,
+     "supported": true
     },
     "discharging|warm|ambiguous|F|-": {
      "seconds": 50,
@@ -891,9 +891,9 @@
      "supported": false
     },
     "discharging|warm|ambiguous|F|S": {
-     "seconds": 134,
-     "nDrives": 51,
-     "nDays": 27,
+     "seconds": 136,
+     "nDrives": 52,
+     "nDays": 28,
      "supported": false
     },
     "discharging|warm|ambiguous|n|-": {
@@ -909,27 +909,27 @@
      "supported": true
     },
     "discharging|warm|fuelled|F|-": {
-     "seconds": 16181,
-     "nDrives": 79,
-     "nDays": 32,
+     "seconds": 16304,
+     "nDrives": 84,
+     "nDays": 36,
      "supported": true
     },
     "discharging|warm|fuelled|F|S": {
-     "seconds": 2499,
-     "nDrives": 81,
-     "nDays": 33,
+     "seconds": 2524,
+     "nDrives": 85,
+     "nDays": 36,
      "supported": true
     },
     "discharging|warm|fuelled|n|-": {
-     "seconds": 104,
-     "nDrives": 18,
-     "nDays": 12,
+     "seconds": 105,
+     "nDrives": 19,
+     "nDays": 13,
      "supported": false
     },
     "discharging|warm|fuelled|n|S": {
-     "seconds": 714,
-     "nDrives": 80,
-     "nDays": 35,
+     "seconds": 723,
+     "nDrives": 84,
+     "nDays": 38,
      "supported": true
     },
     "discharging|warm|motored|F|-": {
@@ -939,93 +939,93 @@
      "supported": false
     },
     "discharging|warm|motored|F|S": {
-     "seconds": 102,
-     "nDrives": 44,
-     "nDays": 24,
-     "supported": false
-    },
-    "discharging|warm|motored|n|-": {
-     "seconds": 24,
-     "nDrives": 14,
-     "nDays": 10,
-     "supported": false
-    },
-    "discharging|warm|motored|n|S": {
-     "seconds": 16,
-     "nDrives": 14,
-     "nDays": 11,
-     "supported": false
-    },
-    "neutral|cold|ambiguous|F|-": {
-     "seconds": 184,
-     "nDrives": 42,
+     "seconds": 103,
+     "nDrives": 45,
      "nDays": 25,
      "supported": false
     },
-    "neutral|cold|ambiguous|F|S": {
-     "seconds": 14,
-     "nDrives": 11,
+    "discharging|warm|motored|n|-": {
+     "seconds": 26,
+     "nDrives": 15,
      "nDays": 11,
      "supported": false
     },
-    "neutral|cold|ambiguous|n|-": {
-     "seconds": 2,
-     "nDrives": 2,
-     "nDays": 2,
-     "supported": false
-    },
-    "neutral|cold|ambiguous|n|S": {
-     "seconds": 5,
-     "nDrives": 5,
-     "nDays": 4,
-     "supported": false
-    },
-    "neutral|cold|fuelled|F|-": {
-     "seconds": 782,
-     "nDrives": 178,
-     "nDays": 54,
-     "supported": true
-    },
-    "neutral|cold|fuelled|F|S": {
-     "seconds": 92,
-     "nDrives": 56,
-     "nDays": 37,
-     "supported": false
-    },
-    "neutral|cold|fuelled|n|-": {
-     "seconds": 1,
-     "nDrives": 1,
-     "nDays": 1,
-     "supported": false
-    },
-    "neutral|cold|fuelled|n|S": {
-     "seconds": 14,
-     "nDrives": 14,
+    "discharging|warm|motored|n|S": {
+     "seconds": 27,
+     "nDrives": 16,
      "nDays": 13,
      "supported": false
     },
-    "neutral|cold|motored|F|-": {
-     "seconds": 334,
-     "nDrives": 8,
-     "nDays": 8,
+    "neutral|cold|ambiguous|F|-": {
+     "seconds": 1034,
+     "nDrives": 65,
+     "nDays": 36,
+     "supported": true
+    },
+    "neutral|cold|ambiguous|F|S": {
+     "seconds": 32,
+     "nDrives": 21,
+     "nDays": 19,
      "supported": false
     },
-    "neutral|cold|motored|F|S": {
-     "seconds": 8,
-     "nDrives": 5,
+    "neutral|cold|ambiguous|n|-": {
+     "seconds": 3,
+     "nDrives": 3,
+     "nDays": 3,
+     "supported": false
+    },
+    "neutral|cold|ambiguous|n|S": {
+     "seconds": 6,
+     "nDrives": 6,
      "nDays": 5,
      "supported": false
     },
-    "neutral|cold|motored|n|-": {
-     "seconds": 14,
-     "nDrives": 6,
+    "neutral|cold|fuelled|F|-": {
+     "seconds": 1188,
+     "nDrives": 234,
+     "nDays": 65,
+     "supported": true
+    },
+    "neutral|cold|fuelled|F|S": {
+     "seconds": 119,
+     "nDrives": 73,
+     "nDays": 47,
+     "supported": false
+    },
+    "neutral|cold|fuelled|n|-": {
+     "seconds": 7,
+     "nDrives": 7,
      "nDays": 6,
      "supported": false
     },
+    "neutral|cold|fuelled|n|S": {
+     "seconds": 18,
+     "nDrives": 17,
+     "nDays": 16,
+     "supported": false
+    },
+    "neutral|cold|motored|F|-": {
+     "seconds": 1006,
+     "nDrives": 22,
+     "nDays": 17,
+     "supported": true
+    },
+    "neutral|cold|motored|F|S": {
+     "seconds": 15,
+     "nDrives": 11,
+     "nDays": 9,
+     "supported": false
+    },
+    "neutral|cold|motored|n|-": {
+     "seconds": 54,
+     "nDrives": 19,
+     "nDays": 16,
+     "supported": false
+    },
     "neutral|cold|motored|n|S": {
-     "seconds": 2,
-     "nDrives": 2,
-     "nDays": 2,
+     "seconds": 7,
+     "nDrives": 6,
+     "nDays": 6,
      "supported": false
     },
     "neutral|unknown|no_signal|n|S": {
@@ -1035,81 +1035,81 @@
      "supported": false
     },
     "neutral|warming|ambiguous|F|-": {
-     "seconds": 294,
-     "nDrives": 33,
-     "nDays": 19,
+     "seconds": 762,
+     "nDrives": 59,
+     "nDays": 30,
      "supported": true
     },
     "neutral|warming|ambiguous|F|S": {
-     "seconds": 40,
-     "nDrives": 26,
-     "nDays": 20,
+     "seconds": 50,
+     "nDrives": 34,
+     "nDays": 26,
      "supported": false
     },
     "neutral|warming|ambiguous|n|-": {
-     "seconds": 2,
-     "nDrives": 2,
-     "nDays": 2,
-     "supported": false
-    },
-    "neutral|warming|ambiguous|n|S": {
      "seconds": 4,
      "nDrives": 4,
      "nDays": 4,
      "supported": false
     },
+    "neutral|warming|ambiguous|n|S": {
+     "seconds": 13,
+     "nDrives": 11,
+     "nDays": 9,
+     "supported": false
+    },
     "neutral|warming|fuelled|F|-": {
-     "seconds": 879,
-     "nDrives": 136,
-     "nDays": 48,
+     "seconds": 1367,
+     "nDrives": 171,
+     "nDays": 59,
      "supported": true
     },
     "neutral|warming|fuelled|F|S": {
-     "seconds": 130,
-     "nDrives": 75,
-     "nDays": 42,
+     "seconds": 174,
+     "nDrives": 92,
+     "nDays": 51,
      "supported": false
     },
     "neutral|warming|fuelled|n|-": {
-     "seconds": 5,
-     "nDrives": 4,
-     "nDays": 4,
+     "seconds": 13,
+     "nDrives": 11,
+     "nDays": 9,
      "supported": false
     },
     "neutral|warming|fuelled|n|S": {
-     "seconds": 45,
-     "nDrives": 33,
-     "nDays": 21,
+     "seconds": 60,
+     "nDrives": 45,
+     "nDays": 30,
      "supported": false
     },
     "neutral|warming|motored|F|-": {
-     "seconds": 1168,
-     "nDrives": 35,
-     "nDays": 22,
+     "seconds": 3184,
+     "nDrives": 61,
+     "nDays": 33,
      "supported": true
     },
     "neutral|warming|motored|F|S": {
-     "seconds": 68,
-     "nDrives": 32,
-     "nDays": 21,
+     "seconds": 94,
+     "nDrives": 45,
+     "nDays": 29,
      "supported": false
     },
     "neutral|warming|motored|n|-": {
-     "seconds": 107,
-     "nDrives": 29,
-     "nDays": 20,
-     "supported": false
+     "seconds": 203,
+     "nDrives": 51,
+     "nDays": 31,
+     "supported": true
     },
     "neutral|warming|motored|n|S": {
-     "seconds": 41,
-     "nDrives": 22,
-     "nDays": 18,
+     "seconds": 69,
+     "nDrives": 36,
+     "nDays": 26,
      "supported": false
     },
     "neutral|warm|ambiguous|F|-": {
-     "seconds": 3,
-     "nDrives": 3,
-     "nDays": 2,
+     "seconds": 9,
+     "nDrives": 4,
+     "nDays": 3,
      "supported": false
     },
     "neutral|warm|ambiguous|F|S": {
@@ -1125,15 +1125,15 @@
      "supported": false
     },
     "neutral|warm|fuelled|F|-": {
-     "seconds": 4213,
-     "nDrives": 75,
-     "nDays": 33,
+     "seconds": 4239,
+     "nDrives": 80,
+     "nDays": 37,
      "supported": true
     },
     "neutral|warm|fuelled|F|S": {
-     "seconds": 272,
-     "nDrives": 61,
-     "nDays": 27,
+     "seconds": 275,
+     "nDrives": 63,
+     "nDays": 28,
      "supported": true
     },
     "neutral|warm|fuelled|n|-": {
@@ -1167,9 +1167,9 @@
      "supported": false
     },
     "neutral|warm|motored|n|S": {
-     "seconds": 1,
-     "nDrives": 1,
-     "nDays": 1,
+     "seconds": 2,
+     "nDrives": 2,
+     "nDays": 2,
      "supported": false
     },
     "unknown|cold|fuelled|F|-": {
@@ -1203,61 +1203,61 @@
      "supported": false
     }
    },
-   "crossTableSupportedCells": 33,
+   "crossTableSupportedCells": 41,
    "sensitivityPp": {
     "flow1A": {
-     "label_generation_net_charge": 1.253,
-     "label_generation_with_pack_discharge": 1.37,
+     "label_generation_net_charge": 1.24,
+     "label_generation_with_pack_discharge": 1.26,
      "label_thermal_context": 0.0,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 2.271,
-     "flow_charging": 1.824,
-     "flow_discharging": 1.827,
+     "nLabels0": 2.055,
+     "flow_charging": 2.339,
+     "flow_discharging": 1.994,
      "thermal_cold": 0.0,
      "thermal_warm": 0.0
     },
     "flow5A": {
-     "label_generation_net_charge": 3.754,
-     "label_generation_with_pack_discharge": 3.766,
+     "label_generation_net_charge": 3.685,
+     "label_generation_with_pack_discharge": 3.407,
      "label_thermal_context": 0.0,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 6.339,
-     "flow_charging": 4.765,
-     "flow_discharging": 5.032,
+     "nLabels0": 5.664,
+     "flow_charging": 5.209,
+     "flow_discharging": 5.095,
      "thermal_cold": 0.0,
      "thermal_warm": 0.0
     },
     "rpm600": {
-     "label_generation_net_charge": 0.513,
-     "label_generation_with_pack_discharge": 0.186,
-     "label_thermal_context": 0.195,
-     "label_dissipation_candidate": 0.005,
-     "nLabels0": 0.677,
-     "flow_charging": 0.107,
-     "flow_discharging": 0.115,
-     "thermal_cold": 0.195,
-     "thermal_warm": 0.154
+     "label_generation_net_charge": 0.46,
+     "label_generation_with_pack_discharge": 0.148,
+     "label_thermal_context": 0.208,
+     "label_dissipation_candidate": 0.004,
+     "nLabels0": 0.597,
+     "flow_charging": 0.109,
+     "flow_discharging": 0.128,
+     "thermal_cold": 0.208,
+     "thermal_warm": 0.169
     },
     "coolCold55": {
      "label_generation_net_charge": 0.0,
      "label_generation_with_pack_discharge": 0.0,
-     "label_thermal_context": 7.17,
+     "label_thermal_context": 8.499,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 1.932,
+     "nLabels0": 2.775,
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
-     "thermal_cold": 7.17,
+     "thermal_cold": 8.499,
      "thermal_warm": 0.0
     },
     "coolCold65": {
      "label_generation_net_charge": 0.0,
      "label_generation_with_pack_discharge": 0.0,
-     "label_thermal_context": 10.306,
+     "label_thermal_context": 12.518,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 4.103,
+     "nLabels0": 5.458,
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
-     "thermal_cold": 10.306,
+     "thermal_cold": 12.518,
      "thermal_warm": 0.0
     },
     "coolWarm75": {
@@ -1269,7 +1269,7 @@
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
      "thermal_cold": 0.0,
-     "thermal_warm": 4.929
+     "thermal_warm": 4.685
     },
     "coolWarm85": {
      "label_generation_net_charge": 0.0,
@@ -1280,11 +1280,11 @@
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
      "thermal_cold": 0.0,
-     "thermal_warm": 43.251
+     "thermal_warm": 35.568
     },
     "fuel005": {
      "label_generation_net_charge": 0.001,
-     "label_generation_with_pack_discharge": 0.003,
+     "label_generation_with_pack_discharge": 0.002,
      "label_thermal_context": 0.0,
      "label_dissipation_candidate": 0.0,
      "nLabels0": 0.004,
@@ -1294,319 +1294,319 @@
      "thermal_warm": 0.0
     },
     "fuel010": {
-     "label_generation_net_charge": 0.015,
-     "label_generation_with_pack_discharge": 0.025,
+     "label_generation_net_charge": 0.017,
+     "label_generation_with_pack_discharge": 0.023,
      "label_thermal_context": 0.0,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 0.038,
+     "nLabels0": 0.034,
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
      "thermal_cold": 0.0,
      "thermal_warm": 0.0
     }
    },
-   "sensitivityMaxPp": 43.251
+   "sensitivityMaxPp": 35.568
   },
   "slow": {
-   "nDrives": 408,
-   "nDays": 88,
-   "rotatingSeconds": 267668,
+   "nDrives": 409,
+   "nDays": 89,
+   "rotatingSeconds": 267808,
    "flow": {
     "charging": {
-     "share": 0.558457,
+     "share": 0.558609,
      "ci95": [
-      0.525555,
-      0.604629
+      0.526145,
+      0.604431
      ],
-     "pairs": 267668,
-     "violations": 149481,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 149600,
+     "nDrives": 409,
+     "nDays": 89
     },
     "neutral": {
-     "share": 0.069807,
+     "share": 0.069778,
      "ci95": [
-      0.057654,
-      0.079635
+      0.057856,
+      0.079703
      ],
-     "pairs": 267668,
-     "violations": 18685,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 18687,
+     "nDrives": 409,
+     "nDays": 89
     },
     "discharging": {
-     "share": 0.371191,
+     "share": 0.371068,
      "ci95": [
-      0.334283,
-      0.397615
+      0.334127,
+      0.396714
      ],
-     "pairs": 267668,
-     "violations": 99356,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 99375,
+     "nDrives": 409,
+     "nDays": 89
     },
     "unknown": {
      "share": 0.000545,
      "ci95": [
-      0.000308,
-      0.000886
+      0.000307,
+      0.000871
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 146,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     }
    },
    "thermal": {
     "cold": {
-     "share": 0.10157,
+     "share": 0.101868,
      "ci95": [
-      0.073701,
-      0.145556
+      0.073827,
+      0.144848
      ],
-     "pairs": 267668,
-     "violations": 27187,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 27281,
+     "nDrives": 409,
+     "nDays": 89
     },
     "warming": {
-     "share": 0.123694,
+     "share": 0.123801,
      "ci95": [
-      0.094721,
-      0.16624
+      0.096273,
+      0.165579
      ],
-     "pairs": 267668,
-     "violations": 33109,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 33155,
+     "nDrives": 409,
+     "nDays": 89
     },
     "warm": {
-     "share": 0.774642,
+     "share": 0.774238,
      "ci95": [
-      0.68955,
-      0.829775
+      0.692207,
+      0.828527
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 207347,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     },
     "unknown": {
      "share": 9.3e-05,
      "ci95": [
       4.7e-05,
-      0.000161
+      0.000157
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 25,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     }
    },
    "comb": {
     "motored": {
-     "share": 0.021672,
+     "share": 0.021661,
      "ci95": [
-      0.016599,
-      0.028594
+      0.016427,
+      0.028641
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 5801,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     },
     "ambiguous": {
-     "share": 0.02307,
+     "share": 0.023058,
      "ci95": [
-      0.019044,
-      0.028764
+      0.01896,
+      0.028739
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 6175,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     },
     "fuelled": {
-     "share": 0.786515,
+     "share": 0.786627,
      "ci95": [
-      0.657803,
-      0.885987
+      0.65904,
+      0.886188
      ],
-     "pairs": 267668,
-     "violations": 210525,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 210665,
+     "nDrives": 409,
+     "nDays": 89
     },
     "no_signal": {
-     "share": 0.168743,
+     "share": 0.168654,
      "ci95": [
-      0.064854,
-      0.302053
+      0.063638,
+      0.299844
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 45167,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     }
    },
    "rotation": {
     "low": {
-     "share": 0.019517,
+     "share": 0.019507,
      "ci95": [
-      0.017628,
-      0.021661
+      0.017701,
+      0.021711
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 5224,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     },
     "mid": {
-     "share": 0.435596,
+     "share": 0.43582,
      "ci95": [
-      0.402094,
-      0.481808
+      0.403111,
+      0.482346
      ],
-     "pairs": 267668,
-     "violations": 116595,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 116716,
+     "nDrives": 409,
+     "nDays": 89
     },
     "high": {
-     "share": 0.544888,
+     "share": 0.544674,
      "ci95": [
-      0.498126,
-      0.578873
+      0.497931,
+      0.577651
      ],
-     "pairs": 267668,
-     "violations": 145849,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 145868,
+     "nDrives": 409,
+     "nDays": 89
     }
    },
    "fuelFlagShareOfFuelled": {
-    "share": 0.246056,
+    "share": 0.246548,
     "ci95": [
-     0.127572,
-     0.423299
+     0.124131,
+     0.423685
     ],
-    "pairs": 210525,
-    "violations": 51801,
-    "nDrives": 355,
-    "nDays": 88
+    "pairs": 210665,
+    "violations": 51939,
+    "nDrives": 356,
+    "nDays": 89
    },
    "labels": {
     "generation_net_charge": {
-     "share": 0.133961,
+     "share": 0.134335,
      "ci95": [
-      0.076698,
-      0.2165
+      0.076081,
+      0.214585
      ],
-     "pairs": 267668,
-     "violations": 35857,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 35976,
+     "nDrives": 409,
+     "nDays": 89
     },
     "generation_with_pack_discharge": {
-     "share": 0.046849,
+     "share": 0.046888,
      "ci95": [
-      0.016443,
-      0.095745
+      0.016291,
+      0.096458
      ],
-     "pairs": 267668,
-     "violations": 12540,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 12557,
+     "nDrives": 409,
+     "nDays": 89
     },
     "thermal_context": {
-     "share": 0.10157,
+     "share": 0.101868,
      "ci95": [
-      0.073701,
-      0.145556
+      0.073827,
+      0.144848
      ],
-     "pairs": 267668,
-     "violations": 27187,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 27281,
+     "nDrives": 409,
+     "nDays": 89
     },
     "dissipation_candidate": {
-     "share": 0.004356,
+     "share": 0.004354,
      "ci95": [
-      0.001774,
-      0.007986
+      0.00179,
+      0.008271
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 1166,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     }
    },
    "unresolvedNoCandidate": {
-    "share": 0.764223,
+    "share": 0.763823,
     "ci95": [
-     0.635367,
-     0.853502
+     0.634313,
+     0.853752
     ],
-    "pairs": 267668,
+    "pairs": 267808,
     "violations": 204558,
-    "nDrives": 408,
-    "nDays": 88
+    "nDrives": 409,
+    "nDays": 89
    },
    "unresolvedExceptThermal": {
-    "share": 0.814834,
+    "share": 0.814423,
     "ci95": [
-     0.690767,
-     0.901275
+     0.690437,
+     0.9011
     ],
-    "pairs": 267668,
-    "violations": 218105,
-    "nDrives": 408,
-    "nDays": 88
+    "pairs": 267808,
+    "violations": 218109,
+    "nDrives": 409,
+    "nDays": 89
    },
    "spinUpShare": {
-    "share": 0.161839,
+    "share": 0.161769,
     "ci95": [
-     0.14825,
-     0.178658
+     0.148541,
+     0.179312
     ],
-    "pairs": 267668,
-    "violations": 43319,
-    "nDrives": 408,
-    "nDays": 88
+    "pairs": 267808,
+    "violations": 43323,
+    "nDrives": 409,
+    "nDays": 89
    },
    "mixedFunctions": {
     "nLabels0": {
-     "share": 0.764223,
+     "share": 0.763823,
      "ci95": [
-      0.635367,
-      0.853502
+      0.634313,
+      0.853752
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 204558,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     },
     "nLabels1": {
-     "share": 0.184819,
+     "share": 0.184909,
      "ci95": [
-      0.107965,
-      0.300563
+      0.107997,
+      0.299468
      ],
-     "pairs": 267668,
-     "violations": 49470,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 49520,
+     "nDrives": 409,
+     "nDays": 89
     },
     "nLabels2": {
-     "share": 0.050959,
+     "share": 0.051268,
      "ci95": [
-      0.031967,
-      0.079455
+      0.032324,
+      0.080513
      ],
-     "pairs": 267668,
-     "violations": 13640,
-     "nDrives": 408,
-     "nDays": 88
+     "pairs": 267808,
+     "violations": 13730,
+     "nDrives": 409,
+     "nDays": 89
     },
     "nLabels3p": {
      "share": 0.0,
@@ -1614,10 +1614,10 @@
       0.0,
       0.0
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 0,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     }
    },
    "acceptanceProbe": {
@@ -1662,143 +1662,143 @@
    },
    "unresolvedReasons": {
     "noSignal": {
-     "share": 0.156007,
+     "share": 0.155925,
      "ci95": [
-      0.055938,
-      0.285265
+      0.054089,
+      0.282258
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 41758,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     },
     "fuelMissing": {
-     "share": 0.566511,
+     "share": 0.566215,
      "ci95": [
-      0.389861,
-      0.704624
+      0.393157,
+      0.708464
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 151637,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     },
     "other": {
-     "share": 0.041705,
+     "share": 0.041683,
      "ci95": [
-      0.031018,
-      0.057131
+      0.030653,
+      0.056735
      ],
-     "pairs": 267668,
+     "pairs": 267808,
      "violations": 11163,
-     "nDrives": 408,
-     "nDays": 88
+     "nDrives": 409,
+     "nDays": 89
     }
    },
    "thermalBandTable": {
     "coolWarm75": {
      "warming": {
-      "share": 0.080577,
+      "share": 0.080707,
       "ci95": [
-       0.058566,
-       0.113018
+       0.059449,
+       0.113042
       ],
-      "pairs": 267668,
-      "violations": 21568,
-      "nDrives": 408,
-      "nDays": 88
+      "pairs": 267808,
+      "violations": 21614,
+      "nDrives": 409,
+      "nDays": 89
      },
      "warm": {
-      "share": 0.817759,
+      "share": 0.817332,
       "ci95": [
-       0.741858,
-       0.867453
+       0.74383,
+       0.86585
       ],
-      "pairs": 267668,
+      "pairs": 267808,
       "violations": 218888,
-      "nDrives": 408,
-      "nDays": 88
+      "nDrives": 409,
+      "nDays": 89
      },
      "cold": {
-      "share": 0.10157,
+      "share": 0.101868,
       "ci95": [
-       0.073701,
-       0.145556
+       0.073827,
+       0.144848
       ],
-      "pairs": 267668,
-      "violations": 27187,
-      "nDrives": 408,
-      "nDays": 88
+      "pairs": 267808,
+      "violations": 27281,
+      "nDrives": 409,
+      "nDays": 89
      }
     },
     "base": {
      "warming": {
-      "share": 0.123694,
+      "share": 0.123801,
       "ci95": [
-       0.094721,
-       0.16624
+       0.096273,
+       0.165579
       ],
-      "pairs": 267668,
-      "violations": 33109,
-      "nDrives": 408,
-      "nDays": 88
+      "pairs": 267808,
+      "violations": 33155,
+      "nDrives": 409,
+      "nDays": 89
      },
      "warm": {
-      "share": 0.774642,
+      "share": 0.774238,
       "ci95": [
-       0.68955,
-       0.829775
+       0.692207,
+       0.828527
       ],
-      "pairs": 267668,
+      "pairs": 267808,
       "violations": 207347,
-      "nDrives": 408,
-      "nDays": 88
+      "nDrives": 409,
+      "nDays": 89
      },
      "cold": {
-      "share": 0.10157,
+      "share": 0.101868,
       "ci95": [
-       0.073701,
-       0.145556
+       0.073827,
+       0.144848
       ],
-      "pairs": 267668,
-      "violations": 27187,
-      "nDrives": 408,
-      "nDays": 88
+      "pairs": 267808,
+      "violations": 27281,
+      "nDrives": 409,
+      "nDays": 89
      }
     },
     "coolWarm85": {
      "warming": {
-      "share": 0.719974,
+      "share": 0.719769,
       "ci95": [
-       0.695432,
-       0.739064
+       0.694827,
+       0.738375
       ],
-      "pairs": 267668,
-      "violations": 192714,
-      "nDrives": 408,
-      "nDays": 88
+      "pairs": 267808,
+      "violations": 192760,
+      "nDrives": 409,
+      "nDays": 89
      },
      "warm": {
-      "share": 0.178363,
+      "share": 0.17827,
       "ci95": [
-       0.145689,
-       0.204287
+       0.146216,
+       0.203368
       ],
-      "pairs": 267668,
+      "pairs": 267808,
       "violations": 47742,
-      "nDrives": 408,
-      "nDays": 88
+      "nDrives": 409,
+      "nDays": 89
      },
      "cold": {
-      "share": 0.10157,
+      "share": 0.101868,
       "ci95": [
-       0.073701,
-       0.145556
+       0.073827,
+       0.144848
       ],
-      "pairs": 267668,
-      "violations": 27187,
-      "nDrives": 408,
-      "nDays": 88
+      "pairs": 267808,
+      "violations": 27281,
+      "nDrives": 409,
+      "nDays": 89
      }
     }
    },
@@ -1828,9 +1828,9 @@
      "supported": false
     },
     "charging|cold|fuelled|F|-": {
-     "seconds": 10756,
-     "nDrives": 161,
-     "nDays": 36,
+     "seconds": 10829,
+     "nDrives": 162,
+     "nDays": 37,
      "supported": true
     },
     "charging|cold|fuelled|F|S": {
@@ -1924,9 +1924,9 @@
      "supported": false
     },
     "charging|warming|fuelled|F|-": {
-     "seconds": 9321,
-     "nDrives": 153,
-     "nDays": 36,
+     "seconds": 9367,
+     "nDrives": 154,
+     "nDays": 37,
      "supported": true
     },
     "charging|warming|fuelled|F|S": {
@@ -2110,15 +2110,15 @@
      "supported": false
     },
     "discharging|cold|fuelled|F|-": {
-     "seconds": 1801,
-     "nDrives": 141,
-     "nDays": 36,
+     "seconds": 1816,
+     "nDrives": 142,
+     "nDays": 37,
      "supported": true
     },
     "discharging|cold|fuelled|F|S": {
-     "seconds": 405,
-     "nDrives": 137,
-     "nDays": 36,
+     "seconds": 407,
+     "nDrives": 138,
+     "nDays": 37,
      "supported": true
     },
     "discharging|cold|fuelled|n|-": {
@@ -2128,9 +2128,9 @@
      "supported": true
     },
     "discharging|cold|fuelled|n|S": {
-     "seconds": 404,
-     "nDrives": 154,
-     "nDays": 68,
+     "seconds": 406,
+     "nDrives": 155,
+     "nDays": 69,
      "supported": true
     },
     "discharging|cold|motored|F|-": {
@@ -2374,9 +2374,9 @@
      "supported": false
     },
     "neutral|cold|fuelled|F|-": {
-     "seconds": 564,
-     "nDrives": 118,
-     "nDays": 35,
+     "seconds": 566,
+     "nDrives": 119,
+     "nDays": 36,
      "supported": true
     },
     "neutral|cold|fuelled|F|S": {
@@ -2743,13 +2743,13 @@
    "crossTableSupportedCells": 60,
    "sensitivityPp": {
     "flow1A": {
-     "label_generation_net_charge": 0.272,
-     "label_generation_with_pack_discharge": 0.304,
+     "label_generation_net_charge": 0.271,
+     "label_generation_with_pack_discharge": 0.305,
      "label_thermal_context": 0.0,
      "label_dissipation_candidate": 0.0,
      "nLabels0": 0.477,
      "flow_charging": 1.59,
-     "flow_discharging": 1.834,
+     "flow_discharging": 1.833,
      "thermal_cold": 0.0,
      "thermal_warm": 0.0
     },
@@ -2758,19 +2758,19 @@
      "label_generation_with_pack_discharge": 0.769,
      "label_thermal_context": 0.0,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 1.224,
-     "flow_charging": 4.304,
-     "flow_discharging": 5.155,
+     "nLabels0": 1.223,
+     "flow_charging": 4.302,
+     "flow_discharging": 5.153,
      "thermal_cold": 0.0,
      "thermal_warm": 0.0
     },
     "rpm600": {
-     "label_generation_net_charge": 0.17,
+     "label_generation_net_charge": 0.171,
      "label_generation_with_pack_discharge": 0.058,
      "label_thermal_context": 0.119,
      "label_dissipation_candidate": 0.011,
-     "nLabels0": 0.263,
-     "flow_charging": 0.099,
+     "nLabels0": 0.264,
+     "flow_charging": 0.098,
      "flow_discharging": 0.049,
      "thermal_cold": 0.119,
      "thermal_warm": 0.121
@@ -2778,23 +2778,23 @@
     "coolCold55": {
      "label_generation_net_charge": 0.0,
      "label_generation_with_pack_discharge": 0.0,
-     "label_thermal_context": 2.627,
+     "label_thermal_context": 2.634,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 1.342,
+     "nLabels0": 1.341,
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
-     "thermal_cold": 2.627,
+     "thermal_cold": 2.634,
      "thermal_warm": 0.0
     },
     "coolCold65": {
      "label_generation_net_charge": 0.0,
      "label_generation_with_pack_discharge": 0.0,
-     "label_thermal_context": 2.778,
+     "label_thermal_context": 2.793,
      "label_dissipation_candidate": 0.0,
      "nLabels0": 1.538,
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
-     "thermal_cold": 2.778,
+     "thermal_cold": 2.793,
      "thermal_warm": 0.0
     },
     "coolWarm75": {
@@ -2806,7 +2806,7 @@
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
      "thermal_cold": 0.0,
-     "thermal_warm": 4.312
+     "thermal_warm": 4.309
     },
     "coolWarm85": {
      "label_generation_net_charge": 0.0,
@@ -2817,7 +2817,7 @@
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
      "thermal_cold": 0.0,
-     "thermal_warm": 59.628
+     "thermal_warm": 59.597
     },
     "fuel005": {
      "label_generation_net_charge": 0.001,
@@ -2842,308 +2842,308 @@
      "thermal_warm": 0.0
     }
    },
-   "sensitivityMaxPp": 59.628
+   "sensitivityMaxPp": 59.597
   },
   "slow_fuelValid": {
-   "nDrives": 192,
-   "nDays": 36,
-   "rotatingSeconds": 57280,
+   "nDrives": 193,
+   "nDays": 37,
+   "rotatingSeconds": 57420,
    "flow": {
     "charging": {
-     "share": 0.668959,
+     "share": 0.669401,
      "ci95": [
-      0.592051,
-      0.762056
+      0.592987,
+      0.764852
      ],
-     "pairs": 57280,
-     "violations": 38318,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 38437,
+     "nDrives": 193,
+     "nDays": 37
     },
     "neutral": {
-     "share": 0.067249,
+     "share": 0.067119,
      "ci95": [
-      0.045551,
-      0.087309
+      0.045643,
+      0.087184
      ],
-     "pairs": 57280,
-     "violations": 3852,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 3854,
+     "nDrives": 193,
+     "nDays": 37
     },
     "discharging": {
-     "share": 0.26353,
+     "share": 0.263218,
      "ci95": [
-      0.187251,
-      0.321467
+      0.184953,
+      0.321495
      ],
-     "pairs": 57280,
-     "violations": 15095,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 15114,
+     "nDrives": 193,
+     "nDays": 37
     },
     "unknown": {
-     "share": 0.000262,
+     "share": 0.000261,
      "ci95": [
-      2.1e-05,
-      0.000761
+      2.3e-05,
+      0.000718
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 15,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     }
    },
    "thermal": {
     "cold": {
-     "share": 0.278561,
+     "share": 0.279519,
      "ci95": [
-      0.177692,
-      0.454228
+      0.176369,
+      0.458105
      ],
-     "pairs": 57280,
-     "violations": 15956,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 16050,
+     "nDrives": 193,
+     "nDays": 37
     },
     "warming": {
-     "share": 0.249633,
+     "share": 0.249826,
      "ci95": [
-      0.164434,
-      0.365864
+      0.163907,
+      0.367007
      ],
-     "pairs": 57280,
-     "violations": 14299,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 14345,
+     "nDrives": 193,
+     "nDays": 37
     },
     "warm": {
-     "share": 0.471718,
+     "share": 0.470568,
      "ci95": [
-      0.199203,
-      0.649979
+      0.193552,
+      0.653519
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 27020,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     },
     "unknown": {
      "share": 8.7e-05,
      "ci95": [
       0.0,
-      0.000286
+      0.000277
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 5,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     }
    },
    "comb": {
     "motored": {
-     "share": 0.030726,
+     "share": 0.030651,
      "ci95": [
-      0.02042,
-      0.047833
+      0.019929,
+      0.047799
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 1760,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     },
     "ambiguous": {
-     "share": 0.046648,
+     "share": 0.046534,
      "ci95": [
-      0.034455,
-      0.066378
+      0.034305,
+      0.066919
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 2672,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     },
     "fuelled": {
-     "share": 0.922538,
+     "share": 0.922727,
      "ci95": [
-      0.889091,
-      0.943366
+      0.889004,
+      0.943593
      ],
-     "pairs": 57280,
-     "violations": 52843,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 52983,
+     "nDrives": 193,
+     "nDays": 37
     },
     "no_signal": {
      "share": 8.7e-05,
      "ci95": [
       0.0,
-      0.000366
+      0.000349
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 5,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     }
    },
    "rotation": {
     "low": {
-     "share": 0.016009,
+     "share": 0.01597,
      "ci95": [
-      0.013248,
-      0.019159
+      0.013138,
+      0.019098
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 917,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     },
     "mid": {
-     "share": 0.554976,
+     "share": 0.55573,
      "ci95": [
-      0.475325,
-      0.667481
+      0.47579,
+      0.67057
      ],
-     "pairs": 57280,
-     "violations": 31789,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 31910,
+     "nDrives": 193,
+     "nDays": 37
     },
     "high": {
-     "share": 0.429015,
+     "share": 0.4283,
      "ci95": [
-      0.317363,
-      0.509576
+      0.314561,
+      0.508181
      ],
-     "pairs": 57280,
-     "violations": 24574,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 24593,
+     "nDrives": 193,
+     "nDays": 37
     }
    },
    "fuelFlagShareOfFuelled": {
-    "share": 0.980281,
+    "share": 0.980296,
     "ci95": [
-     0.977428,
-     0.982685
+     0.977475,
+     0.982743
     ],
-    "pairs": 52843,
-    "violations": 51801,
-    "nDrives": 192,
-    "nDays": 36
+    "pairs": 52983,
+    "violations": 51939,
+    "nDrives": 193,
+    "nDays": 37
    },
    "labels": {
     "generation_net_charge": {
-     "share": 0.625995,
+     "share": 0.626541,
      "ci95": [
-      0.555813,
-      0.7135
+      0.555561,
+      0.716148
      ],
-     "pairs": 57280,
-     "violations": 35857,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 35976,
+     "nDrives": 193,
+     "nDays": 37
     },
     "generation_with_pack_discharge": {
-     "share": 0.218925,
+     "share": 0.218687,
      "ci95": [
-      0.132369,
-      0.286444
+      0.131576,
+      0.285442
      ],
-     "pairs": 57280,
-     "violations": 12540,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 12557,
+     "nDrives": 193,
+     "nDays": 37
     },
     "thermal_context": {
-     "share": 0.278561,
+     "share": 0.279519,
      "ci95": [
-      0.177692,
-      0.454228
+      0.176369,
+      0.458105
      ],
-     "pairs": 57280,
-     "violations": 15956,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 16050,
+     "nDrives": 193,
+     "nDays": 37
     },
     "dissipation_candidate": {
-     "share": 0.002514,
+     "share": 0.002508,
      "ci95": [
-      0.000455,
-      0.006597
+      0.000405,
+      0.006342
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 144,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     }
    },
    "unresolvedNoCandidate": {
-    "share": 0.108572,
+    "share": 0.108307,
     "ci95": [
-     0.079964,
-     0.128453
+     0.080725,
+     0.128018
     ],
-    "pairs": 57280,
+    "pairs": 57420,
     "violations": 6219,
-    "nDrives": 192,
-    "nDays": 36
+    "nDrives": 193,
+    "nDays": 37
    },
    "unresolvedExceptThermal": {
-    "share": 0.152566,
+    "share": 0.152264,
     "ci95": [
-     0.135341,
-     0.170282
+     0.135231,
+     0.170134
     ],
-    "pairs": 57280,
-    "violations": 8739,
-    "nDrives": 192,
-    "nDays": 36
+    "pairs": 57420,
+    "violations": 8743,
+    "nDrives": 193,
+    "nDays": 37
    },
    "spinUpShare": {
-    "share": 0.140642,
+    "share": 0.140369,
     "ci95": [
-     0.126391,
-     0.158928
+     0.125911,
+     0.158299
     ],
-    "pairs": 57280,
-    "violations": 8056,
-    "nDrives": 192,
-    "nDays": 36
+    "pairs": 57420,
+    "violations": 8060,
+    "nDrives": 193,
+    "nDays": 37
    },
    "mixedFunctions": {
     "nLabels0": {
-     "share": 0.108572,
+     "share": 0.108307,
      "ci95": [
-      0.079964,
-      0.128453
+      0.080725,
+      0.128018
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 6219,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     },
     "nLabels1": {
-     "share": 0.656861,
+     "share": 0.65613,
      "ci95": [
-      0.524547,
-      0.728862
+      0.522748,
+      0.729177
      ],
-     "pairs": 57280,
-     "violations": 37625,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 37675,
+     "nDrives": 193,
+     "nDays": 37
     },
     "nLabels2": {
-     "share": 0.234567,
+     "share": 0.235563,
      "ci95": [
-      0.148595,
-      0.386184
+      0.14736,
+      0.390415
      ],
-     "pairs": 57280,
-     "violations": 13436,
-     "nDrives": 192,
-     "nDays": 36
+     "pairs": 57420,
+     "violations": 13526,
+     "nDrives": 193,
+     "nDays": 37
     },
     "nLabels3p": {
      "share": 0.0,
@@ -3151,10 +3151,10 @@
       0.0,
       0.0
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 0,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     }
    },
    "acceptanceProbe": {
@@ -3202,140 +3202,140 @@
      "share": 8.7e-05,
      "ci95": [
       0.0,
-      0.000366
+      0.000349
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 5,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     },
     "fuelMissing": {
-     "share": 0.015503,
+     "share": 0.015465,
      "ci95": [
-      0.012279,
-      0.017992
+      0.012099,
+      0.017985
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 888,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     },
     "other": {
-     "share": 0.092982,
+     "share": 0.092755,
      "ci95": [
-      0.065219,
-      0.112904
+      0.065589,
+      0.112683
      ],
-     "pairs": 57280,
+     "pairs": 57420,
      "violations": 5326,
-     "nDrives": 192,
-     "nDays": 36
+     "nDrives": 193,
+     "nDays": 37
     }
    },
    "thermalBandTable": {
     "coolWarm75": {
      "warming": {
-      "share": 0.194396,
+      "share": 0.194723,
       "ci95": [
-       0.125797,
-       0.291364
+       0.12539,
+       0.292533
       ],
-      "pairs": 57280,
-      "violations": 11135,
-      "nDrives": 192,
-      "nDays": 36
+      "pairs": 57420,
+      "violations": 11181,
+      "nDrives": 193,
+      "nDays": 37
      },
      "warm": {
-      "share": 0.526955,
+      "share": 0.52567,
       "ci95": [
-       0.26456,
-       0.690958
+       0.259908,
+       0.69317
       ],
-      "pairs": 57280,
+      "pairs": 57420,
       "violations": 30184,
-      "nDrives": 192,
-      "nDays": 36
+      "nDrives": 193,
+      "nDays": 37
      },
      "cold": {
-      "share": 0.278561,
+      "share": 0.279519,
       "ci95": [
-       0.177692,
-       0.454228
+       0.176369,
+       0.458105
       ],
-      "pairs": 57280,
-      "violations": 15956,
-      "nDrives": 192,
-      "nDays": 36
+      "pairs": 57420,
+      "violations": 16050,
+      "nDrives": 193,
+      "nDays": 37
      }
     },
     "base": {
      "warming": {
-      "share": 0.249633,
+      "share": 0.249826,
       "ci95": [
-       0.164434,
-       0.365864
+       0.163907,
+       0.367007
       ],
-      "pairs": 57280,
-      "violations": 14299,
-      "nDrives": 192,
-      "nDays": 36
+      "pairs": 57420,
+      "violations": 14345,
+      "nDrives": 193,
+      "nDays": 37
      },
      "warm": {
-      "share": 0.471718,
+      "share": 0.470568,
       "ci95": [
-       0.199203,
-       0.649979
+       0.193552,
+       0.653519
       ],
-      "pairs": 57280,
+      "pairs": 57420,
       "violations": 27020,
-      "nDrives": 192,
-      "nDays": 36
+      "nDrives": 193,
+      "nDays": 37
      },
      "cold": {
-      "share": 0.278561,
+      "share": 0.279519,
       "ci95": [
-       0.177692,
-       0.454228
+       0.176369,
+       0.458105
       ],
-      "pairs": 57280,
-      "violations": 15956,
-      "nDrives": 192,
-      "nDays": 36
+      "pairs": 57420,
+      "violations": 16050,
+      "nDrives": 193,
+      "nDays": 37
      }
     },
     "coolWarm85": {
      "warming": {
-      "share": 0.656198,
+      "share": 0.655399,
       "ci95": [
-       0.524397,
-       0.728296
+       0.522433,
+       0.72856
       ],
-      "pairs": 57280,
-      "violations": 37587,
-      "nDrives": 192,
-      "nDays": 36
+      "pairs": 57420,
+      "violations": 37633,
+      "nDrives": 193,
+      "nDays": 37
      },
      "warm": {
-      "share": 0.065154,
+      "share": 0.064995,
       "ci95": [
-       0.018587,
-       0.098537
+       0.01792,
+       0.098331
       ],
-      "pairs": 57280,
+      "pairs": 57420,
       "violations": 3732,
-      "nDrives": 192,
-      "nDays": 36
+      "nDrives": 193,
+      "nDays": 37
      },
      "cold": {
-      "share": 0.278561,
+      "share": 0.279519,
       "ci95": [
-       0.177692,
-       0.454228
+       0.176369,
+       0.458105
       ],
-      "pairs": 57280,
-      "violations": 15956,
-      "nDrives": 192,
-      "nDays": 36
+      "pairs": 57420,
+      "violations": 16050,
+      "nDrives": 193,
+      "nDays": 37
      }
     }
    },
@@ -3365,9 +3365,9 @@
      "supported": false
     },
     "charging|cold|fuelled|F|-": {
-     "seconds": 10756,
-     "nDrives": 161,
-     "nDays": 36,
+     "seconds": 10829,
+     "nDrives": 162,
+     "nDays": 37,
      "supported": true
     },
     "charging|cold|fuelled|F|S": {
@@ -3431,9 +3431,9 @@
      "supported": false
     },
     "charging|warming|fuelled|F|-": {
-     "seconds": 9321,
-     "nDrives": 153,
-     "nDays": 36,
+     "seconds": 9367,
+     "nDrives": 154,
+     "nDays": 37,
      "supported": true
     },
     "charging|warming|fuelled|F|S": {
@@ -3593,21 +3593,21 @@
      "supported": false
     },
     "discharging|cold|fuelled|F|-": {
-     "seconds": 1801,
-     "nDrives": 141,
-     "nDays": 36,
+     "seconds": 1816,
+     "nDrives": 142,
+     "nDays": 37,
      "supported": true
     },
     "discharging|cold|fuelled|F|S": {
-     "seconds": 405,
-     "nDrives": 137,
-     "nDays": 36,
+     "seconds": 407,
+     "nDrives": 138,
+     "nDays": 37,
      "supported": true
     },
     "discharging|cold|fuelled|n|S": {
-     "seconds": 96,
-     "nDrives": 67,
-     "nDays": 32,
+     "seconds": 98,
+     "nDrives": 68,
+     "nDays": 33,
      "supported": false
     },
     "discharging|cold|motored|F|-": {
@@ -3797,9 +3797,9 @@
      "supported": false
     },
     "neutral|cold|fuelled|F|-": {
-     "seconds": 564,
-     "nDrives": 118,
-     "nDays": 35,
+     "seconds": 566,
+     "nDrives": 119,
+     "nDays": 36,
      "supported": true
     },
     "neutral|cold|fuelled|F|S": {
@@ -4016,58 +4016,58 @@
    "crossTableSupportedCells": 22,
    "sensitivityPp": {
     "flow1A": {
-     "label_generation_net_charge": 1.269,
+     "label_generation_net_charge": 1.266,
      "label_generation_with_pack_discharge": 1.423,
      "label_thermal_context": 0.0,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 2.231,
-     "flow_charging": 1.494,
-     "flow_discharging": 1.739,
+     "nLabels0": 2.226,
+     "flow_charging": 1.491,
+     "flow_discharging": 1.738,
      "thermal_cold": 0.0,
      "thermal_warm": 0.0
     },
     "flow5A": {
-     "label_generation_net_charge": 3.467,
-     "label_generation_with_pack_discharge": 3.593,
+     "label_generation_net_charge": 3.459,
+     "label_generation_with_pack_discharge": 3.586,
      "label_thermal_context": 0.0,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 5.719,
-     "flow_charging": 4.075,
-     "flow_discharging": 4.382,
+     "nLabels0": 5.705,
+     "flow_charging": 4.065,
+     "flow_discharging": 4.373,
      "thermal_cold": 0.0,
      "thermal_warm": 0.0
     },
     "rpm600": {
-     "label_generation_net_charge": 0.63,
-     "label_generation_with_pack_discharge": 0.212,
-     "label_thermal_context": 0.259,
+     "label_generation_net_charge": 0.629,
+     "label_generation_with_pack_discharge": 0.211,
+     "label_thermal_context": 0.26,
      "label_dissipation_candidate": 0.004,
-     "nLabels0": 0.825,
+     "nLabels0": 0.824,
      "flow_charging": 0.112,
      "flow_discharging": 0.109,
-     "thermal_cold": 0.259,
+     "thermal_cold": 0.26,
      "thermal_warm": 0.212
     },
     "coolCold55": {
      "label_generation_net_charge": 0.0,
      "label_generation_with_pack_discharge": 0.0,
-     "label_thermal_context": 6.99,
+     "label_thermal_context": 7.012,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 1.339,
+     "nLabels0": 1.336,
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
-     "thermal_cold": 6.99,
+     "thermal_cold": 7.012,
      "thermal_warm": 0.0
     },
     "coolCold65": {
      "label_generation_net_charge": 0.0,
      "label_generation_with_pack_discharge": 0.0,
-     "label_thermal_context": 7.842,
+     "label_thermal_context": 7.903,
      "label_dissipation_candidate": 0.0,
-     "nLabels0": 2.053,
+     "nLabels0": 2.048,
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
-     "thermal_cold": 7.842,
+     "thermal_cold": 7.903,
      "thermal_warm": 0.0
     },
     "coolWarm75": {
@@ -4079,7 +4079,7 @@
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
      "thermal_cold": 0.0,
-     "thermal_warm": 5.524
+     "thermal_warm": 5.51
     },
     "coolWarm85": {
      "label_generation_net_charge": 0.0,
@@ -4090,11 +4090,11 @@
      "flow_charging": 0.0,
      "flow_discharging": 0.0,
      "thermal_cold": 0.0,
-     "thermal_warm": 40.656
+     "thermal_warm": 40.557
     },
     "fuel005": {
      "label_generation_net_charge": 0.005,
-     "label_generation_with_pack_discharge": 0.004,
+     "label_generation_with_pack_discharge": 0.003,
      "label_thermal_context": 0.0,
      "label_dissipation_candidate": 0.0,
      "nLabels0": 0.002,
@@ -4115,8 +4115,8 @@
      "thermal_warm": 0.0
     }
    },
-   "sensitivityMaxPp": 40.656
+   "sensitivityMaxPp": 40.557
   }
  },
- "rawListSha256": "2ef43c7fd16c480aad20caa12e8753f8ca0eb7f9b8a11db50b39888ca0f9f704"
+ "rawListSha256": "a7a1bbfa726e7e9f513fa29d23af9b4d62c3384c3855f6beb5724302f46ac550"
 }

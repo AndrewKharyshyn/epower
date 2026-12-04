@@ -2,16 +2,16 @@
  "milestone": "M560",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 717,
+  "cacheHits": 796,
   "extracted": 0,
   "noRaw": 0,
   "notCovered": 13
  },
  "knownAnswer": {
-  "nDrivesCovered": 704,
-  "nWindows": 906,
-  "storedNDrivesCovered": 704,
-  "storedNRestWindows": 906,
+  "nDrivesCovered": 783,
+  "nWindows": 940,
+  "storedNDrivesCovered": 783,
+  "storedNRestWindows": 940,
   "medianMagnitude": 1.0,
   "storedMedian": 1.0,
   "reproducesStored": true,
@@ -20,133 +20,97 @@
  "extractorSourceHash": "e64fb75769ae096b",
  "strata": {
   "fast": {
-   "nDrives": 132,
-   "nDays": 51,
-   "nWindows": 270,
+   "nDrives": 160,
+   "nDays": 60,
+   "nWindows": 303,
    "V0": {
-    "n": 270,
-    "nDays": 51,
+    "n": 303,
+    "nDays": 60,
     "median": 1.0,
-    "p25": -0.75,
+    "p25": -0.5,
     "p75": 3.0,
     "ci95": [
      0.5,
-     1.25
+     1.5
     ],
-    "shareAbove1mV": 0.4815,
-    "shareOnHalfMvLattice": 0.7519
+    "shareAbove1mV": 0.4983,
+    "shareOnHalfMvLattice": 0.769
    },
    "V0_halfCategoriesStrict": null,
    "familyA_fixedWindows": {
     "V3": {
-     "n": 270,
-     "nDays": 51,
-     "median": 1.38,
-     "p25": 0.0,
-     "p75": 3.0,
-     "ci95": [
-      1.0,
-      1.5
-     ],
-     "shareAbove1mV": 0.5111,
-     "shareOnHalfMvLattice": 0.8,
-     "notRemeasurable": 0,
-     "differenceOfMediansMv": 0.38,
-     "insideV0Interval": false
-    },
-    "V4": {
-     "n": 270,
-     "nDays": 51,
-     "median": 1.38,
-     "p25": 0.0,
-     "p75": 3.0,
-     "ci95": [
-      1.0,
-      1.5
-     ],
-     "shareAbove1mV": 0.5111,
-     "shareOnHalfMvLattice": 0.8,
-     "notRemeasurable": 0,
-     "differenceOfMediansMv": 0.38,
-     "insideV0Interval": false
-    },
-    "V8": {
-     "n": 270,
-     "nDays": 51,
+     "n": 303,
+     "nDays": 60,
      "median": 1.5,
      "p25": 0.0,
-     "p75": 3.5,
+     "p75": 3.0,
+     "ci95": [
+      1.0,
+      1.5
+     ],
+     "shareAbove1mV": 0.5281,
+     "shareOnHalfMvLattice": 0.8185,
+     "notRemeasurable": 0,
+     "differenceOfMediansMv": 0.5,
+     "insideV0Interval": true
+    },
+    "V4": {
+     "n": 303,
+     "nDays": 60,
+     "median": 1.5,
+     "p25": 0.0,
+     "p75": 3.0,
+     "ci95": [
+      1.0,
+      1.5
+     ],
+     "shareAbove1mV": 0.5281,
+     "shareOnHalfMvLattice": 0.8185,
+     "notRemeasurable": 0,
+     "differenceOfMediansMv": 0.5,
+     "insideV0Interval": true
+    },
+    "V8": {
+     "n": 303,
+     "nDays": 60,
+     "median": 2.0,
+     "p25": 0.0,
+     "p75": 4.0,
      "ci95": [
       1.0,
       2.0
      ],
-     "shareAbove1mV": 0.5259,
+     "shareAbove1mV": 0.5347,
      "shareOnHalfMvLattice": 1.0,
      "notRemeasurable": 0,
-     "differenceOfMediansMv": 0.5,
+     "differenceOfMediansMv": 1.0,
      "insideV0Interval": false,
-     "straddlingPairsExcluded": 27,
-     "differenceVsV0MaxAbsMedianMv": 0.5
+     "straddlingPairsExcluded": 30,
+     "differenceVsV0MaxAbsMedianMv": 1.0
     }
    },
    "trailingFill": {
     "windowsWithTrailingFill": 3,
-    "shareOfV0": 0.0111,
+    "shareOfV0": 0.0099,
     "V0WithoutThem": {
-     "n": 267,
-     "nDays": 51,
+     "n": 300,
+     "nDays": 60,
      "median": 1.0,
-     "p25": -0.75,
+     "p25": -0.5,
      "p75": 3.0,
      "ci95": [
       0.5,
-      1.37
+      1.5
      ],
-     "shareAbove1mV": 0.4831,
-     "shareOnHalfMvLattice": 0.7528
+     "shareAbove1mV": 0.5,
+     "shareOnHalfMvLattice": 0.77
     },
     "note": "an onset or asymptote second lies after a channel's last real sample and is forward-filled (up to 3 s) past the end of that channel's data; a published-construction artefact of the 1 s grid"
    },
    "familyB_windowSet": {
     "V1_fillMM0": {
-     "n": 267,
-     "nDays": 51,
-     "median": 1.0,
-     "p25": -0.75,
-     "p75": 3.0,
-     "ci95": [
-      0.5,
-      1.25
-     ],
-     "shareAbove1mV": 0.4607,
-     "shareOnHalfMvLattice": 0.7378,
-     "added": 8,
-     "dropped": 11,
-     "keptShareOfV0": 0.9593,
-     "differenceOfMediansMv": 0.0,
-     "insideV0Interval": true
-    },
-    "V2_fillMM1": {
-     "n": 269,
-     "nDays": 51,
-     "median": 1.0,
-     "p25": -0.75,
-     "p75": 3.0,
-     "ci95": [
-      0.5,
-      1.25
-     ],
-     "shareAbove1mV": 0.4647,
-     "shareOnHalfMvLattice": 0.7509,
-     "added": 0,
-     "dropped": 1,
-     "keptShareOfV0": 0.9963,
-     "differenceOfMediansMv": 0.0,
-     "insideV0Interval": true
-    },
-    "V9a_fillI0": {
-     "n": 265,
-     "nDays": 51,
+     "n": 294,
+     "nDays": 60,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -154,88 +118,124 @@
       0.5,
       1.5
      ],
-     "shareAbove1mV": 0.4792,
-     "shareOnHalfMvLattice": 0.7472,
+     "shareAbove1mV": 0.4694,
+     "shareOnHalfMvLattice": 0.7585,
+     "added": 10,
+     "dropped": 19,
+     "keptShareOfV0": 0.9373,
+     "differenceOfMediansMv": 0.0,
+     "insideV0Interval": true
+    },
+    "V2_fillMM1": {
+     "n": 302,
+     "nDays": 60,
+     "median": 1.0,
+     "p25": -0.5,
+     "p75": 3.0,
+     "ci95": [
+      0.5,
+      1.5
+     ],
+     "shareAbove1mV": 0.4735,
+     "shareOnHalfMvLattice": 0.7682,
+     "added": 0,
+     "dropped": 1,
+     "keptShareOfV0": 0.9967,
+     "differenceOfMediansMv": 0.0,
+     "insideV0Interval": true
+    },
+    "V9a_fillI0": {
+     "n": 295,
+     "nDays": 60,
+     "median": 1.0,
+     "p25": -0.5,
+     "p75": 3.0,
+     "ci95": [
+      0.5,
+      1.5
+     ],
+     "shareAbove1mV": 0.4881,
+     "shareOnHalfMvLattice": 0.7627,
      "added": 3,
-     "dropped": 8,
-     "keptShareOfV0": 0.9704,
+     "dropped": 11,
+     "keptShareOfV0": 0.9637,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V9b_fillI1": {
-     "n": 269,
-     "nDays": 51,
+     "n": 302,
+     "nDays": 60,
      "median": 1.0,
-     "p25": -0.75,
+     "p25": -0.5,
      "p75": 3.0,
      "ci95": [
       0.5,
-      1.25
+      1.5
      ],
-     "shareAbove1mV": 0.4647,
-     "shareOnHalfMvLattice": 0.7509,
+     "shareAbove1mV": 0.4735,
+     "shareOnHalfMvLattice": 0.7682,
      "added": 0,
      "dropped": 1,
-     "keptShareOfV0": 0.9963,
+     "keptShareOfV0": 0.9967,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V6_freshOnly": {
-     "n": 205,
-     "nDays": 44,
-     "median": 0.75,
-     "p25": -0.5,
-     "p75": 2.75,
-     "ci95": [
-      0.5,
-      1.0
-     ],
-     "shareAbove1mV": 0.4585,
-     "shareOnHalfMvLattice": 0.7512,
-     "added": 0,
-     "dropped": 65,
-     "keptShareOfV0": 0.7593,
-     "differenceOfMediansMv": -0.25,
-     "insideV0Interval": true
-    },
-    "V7_strictContiguity": {
-     "n": 268,
-     "nDays": 51,
+     "n": 223,
+     "nDays": 53,
      "median": 1.0,
-     "p25": -0.75,
-     "p75": 3.0,
+     "p25": -0.5,
+     "p75": 2.87,
      "ci95": [
       0.5,
       1.25
      ],
-     "shareAbove1mV": 0.4813,
-     "shareOnHalfMvLattice": 0.7537,
+     "shareAbove1mV": 0.4798,
+     "shareOnHalfMvLattice": 0.7713,
+     "added": 0,
+     "dropped": 80,
+     "keptShareOfV0": 0.736,
+     "differenceOfMediansMv": 0.0,
+     "insideV0Interval": true
+    },
+    "V7_strictContiguity": {
+     "n": 301,
+     "nDays": 60,
+     "median": 1.0,
+     "p25": -0.5,
+     "p75": 3.0,
+     "ci95": [
+      0.5,
+      1.5
+     ],
+     "shareAbove1mV": 0.4983,
+     "shareOnHalfMvLattice": 0.7708,
      "added": 0,
      "dropped": 2,
-     "keptShareOfV0": 0.9926,
+     "keptShareOfV0": 0.9934,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true,
      "halfTimeCategoryCountsSeconds": {
-      "1": 56,
-      "0": 46,
-      "2": 20,
-      "none": 139,
-      "3plus": 7
+      "1": 66,
+      "0": 54,
+      "2": 21,
+      "none": 151,
+      "3plus": 9
      }
     }
    },
    "placebo": {
-    "n": 122,
-    "nDays": 43,
+    "n": 152,
+    "nDays": 52,
     "median": 0.0,
-    "p25": -0.5,
-    "p75": 1.19,
+    "p25": -0.75,
+    "p75": 1.0,
     "ci95": [
      0.0,
      0.5
     ],
-    "shareAbove1mV": 0.2541,
-    "shareOnHalfMvLattice": 0.8525,
+    "shareAbove1mV": 0.2434,
+    "shareOnHalfMvLattice": 0.8816,
     "v0InsidePlaceboIQR": true,
     "placeboMedianAtLeastV0": false
    },
@@ -246,12 +246,12 @@
    }
   },
   "slow": {
-   "nDrives": 253,
-   "nDays": 79,
-   "nWindows": 636,
+   "nDrives": 254,
+   "nDays": 80,
+   "nWindows": 637,
    "V0": {
-    "n": 636,
-    "nDays": 79,
+    "n": 637,
+    "nDays": 80,
     "median": 1.0,
     "p25": -0.5,
     "p75": 3.0,
@@ -259,14 +259,14 @@
      1.0,
      1.5
     ],
-    "shareAbove1mV": 0.5377,
-    "shareOnHalfMvLattice": 1.0
+    "shareAbove1mV": 0.5385,
+    "shareOnHalfMvLattice": 0.9984
    },
    "V0_halfCategoriesStrict": null,
    "familyA_fixedWindows": {
     "V3": {
-     "n": 636,
-     "nDays": 79,
+     "n": 637,
+     "nDays": 80,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -274,15 +274,15 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.4843,
-     "shareOnHalfMvLattice": 1.0,
+     "shareAbove1mV": 0.4851,
+     "shareOnHalfMvLattice": 0.9984,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V4": {
-     "n": 636,
-     "nDays": 79,
+     "n": 637,
+     "nDays": 80,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -290,15 +290,15 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.4843,
-     "shareOnHalfMvLattice": 1.0,
+     "shareAbove1mV": 0.4851,
+     "shareOnHalfMvLattice": 0.9984,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V8": {
-     "n": 636,
-     "nDays": 79,
+     "n": 637,
+     "nDays": 80,
      "median": 2.0,
      "p25": -0.5,
      "p75": 4.0,
@@ -306,7 +306,7 @@
       1.5,
       2.0
      ],
-     "shareAbove1mV": 0.5629,
+     "shareAbove1mV": 0.5636,
      "shareOnHalfMvLattice": 1.0,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 1.0,
@@ -319,8 +319,8 @@
     "windowsWithTrailingFill": 7,
     "shareOfV0": 0.011,
     "V0WithoutThem": {
-     "n": 629,
-     "nDays": 78,
+     "n": 630,
+     "nDays": 79,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -328,33 +328,33 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.539,
-     "shareOnHalfMvLattice": 1.0
+     "shareAbove1mV": 0.5397,
+     "shareOnHalfMvLattice": 0.9984
     },
     "note": "an onset or asymptote second lies after a channel's last real sample and is forward-filled (up to 3 s) past the end of that channel's data; a published-construction artefact of the 1 s grid"
    },
    "familyB_windowSet": {
     "V1_fillMM0": {
-     "n": 369,
-     "nDays": 66,
+     "n": 370,
+     "nDays": 67,
      "median": 1.5,
      "p25": 0.0,
-     "p75": 2.5,
+     "p75": 2.88,
      "ci95": [
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.5014,
-     "shareOnHalfMvLattice": 1.0,
+     "shareAbove1mV": 0.5027,
+     "shareOnHalfMvLattice": 0.9973,
      "added": 114,
      "dropped": 381,
-     "keptShareOfV0": 0.4009,
+     "keptShareOfV0": 0.4019,
      "differenceOfMediansMv": 0.5,
      "insideV0Interval": true
     },
     "V2_fillMM1": {
-     "n": 599,
-     "nDays": 79,
+     "n": 600,
+     "nDays": 80,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -362,17 +362,17 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.4942,
-     "shareOnHalfMvLattice": 1.0,
+     "shareAbove1mV": 0.495,
+     "shareOnHalfMvLattice": 0.9983,
      "added": 6,
      "dropped": 43,
-     "keptShareOfV0": 0.9324,
+     "keptShareOfV0": 0.9325,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V9a_fillI0": {
-     "n": 365,
-     "nDays": 65,
+     "n": 366,
+     "nDays": 66,
      "median": 1.5,
      "p25": 0.0,
      "p75": 3.0,
@@ -380,17 +380,17 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.5288,
-     "shareOnHalfMvLattice": 1.0,
+     "shareAbove1mV": 0.5301,
+     "shareOnHalfMvLattice": 0.9973,
      "added": 74,
      "dropped": 345,
-     "keptShareOfV0": 0.4575,
+     "keptShareOfV0": 0.4584,
      "differenceOfMediansMv": 0.5,
      "insideV0Interval": true
     },
     "V9b_fillI1": {
-     "n": 596,
-     "nDays": 79,
+     "n": 597,
+     "nDays": 80,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -398,11 +398,11 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.4966,
-     "shareOnHalfMvLattice": 1.0,
+     "shareAbove1mV": 0.4975,
+     "shareOnHalfMvLattice": 0.9983,
      "added": 4,
      "dropped": 44,
-     "keptShareOfV0": 0.9308,
+     "keptShareOfV0": 0.9309,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
@@ -419,14 +419,14 @@
      "shareAbove1mV": 0.7143,
      "shareOnHalfMvLattice": 1.0,
      "added": 0,
-     "dropped": 622,
+     "dropped": 623,
      "keptShareOfV0": 0.022,
      "differenceOfMediansMv": 0.75,
      "insideV0Interval": false
     },
     "V7_strictContiguity": {
-     "n": 625,
-     "nDays": 78,
+     "n": 626,
+     "nDays": 79,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -434,8 +434,8 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.5392,
-     "shareOnHalfMvLattice": 1.0,
+     "shareAbove1mV": 0.5399,
+     "shareOnHalfMvLattice": 0.9984,
      "added": 0,
      "dropped": 11,
      "keptShareOfV0": 0.9827,
@@ -446,7 +446,7 @@
       "none": 288,
       "2": 70,
       "1": 75,
-      "0": 158
+      "0": 159
      }
     }
    },
@@ -473,8 +473,8 @@
   }
  },
  "pooledV0": {
-  "n": 906,
-  "nDays": 124,
+  "n": 940,
+  "nDays": 133,
   "median": 1.0,
   "p25": -0.5,
   "p75": 3.0,
@@ -482,12 +482,12 @@
    1.0,
    1.5
   ],
-  "shareAbove1mV": 0.521,
-  "shareOnHalfMvLattice": 0.926,
+  "shareAbove1mV": 0.5255,
+  "shareOnHalfMvLattice": 0.9245,
   "storedInterval": [
    1.0,
    1.5
   ]
  },
- "rawListSha256": "448876ef16f226e3ba8ce50a7bf9d2ef82c543daaf75f2e616209ba6bbb99118"
+ "rawListSha256": "047184c1306a6446e3c08d20605216be451f17b4252da3f9f85ec6e1f13695bf"
 }

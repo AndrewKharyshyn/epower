@@ -1,36 +1,36 @@
 {
  "G-S0": {
   "pass": true,
-  "maxAbsRelDiff": 8.405612971466296e-16,
-  "nEligibleDays": 143,
+  "maxAbsRelDiff": 1.3071898536222563e-15,
+  "nEligibleDays": 154,
   "totals": {
    "km": [
-    10820.087777777788,
-    10820.087777777779
+    11132.212500000014,
+    11132.2125
    ],
    "ah": [
-    5536.255431649587,
-    5536.25543164959
+    5785.674362242706,
+    5785.674362242708
    ],
    "kwh": [
-    2007.99681735648,
-    2007.9968173564805
+    2099.0716324761906,
+    2099.0716324761906
    ],
    "eng_starts": [
-    8698.0,
-    8698.0
+    9011.0,
+    9011.0
    ],
    "drives": [
-    685.0,
-    685.0
+    764.0,
+    764.0
    ]
   }
  },
  "G-S1": {
   "pass": true,
-  "targetKm": 21044.52,
-  "expectedKmAtTilt": 21044.52,
-  "tilt_per100km": -0.1634,
+  "targetKm": 20928.05,
+  "expectedKmAtTilt": 20928.05,
+  "tilt_per100km": -0.14933,
   "relError": 0.0,
   "odometerTarget": "latest dash odometer / years since registration (summary_config.json), not typed"
  },
@@ -249,224 +249,224 @@
    },
    "pools": {
     "summer": 77,
-    "autumn": 66,
-    "all": 143,
-    "window": 194
+    "autumn": 77,
+    "all": 154,
+    "window": 205
    },
    "metrics": {
     "annual_km": {
      "production": [
-      21059.3153,
-      15773.4087,
-      27319.2303
+      20957.0371,
+      16016.8546,
+      26970.859
      ],
      "prototype": [
       21099.7695,
       15441.8401,
       27815.1793
      ],
-     "relDiffOfMean": -0.0019
+     "relDiffOfMean": -0.0068
     },
     "drives": {
      "production": [
-      2240.2029,
-      2000.6607,
-      2488.5568
+      2282.9379,
+      2038.8406,
+      2532.0554
      ],
      "prototype": [
       2239.6445,
       1980.6829,
       2515.8689
      ],
-     "relDiffOfMean": 0.0002
+     "relDiffOfMean": 0.0193
     },
     "ah_throughput": {
      "production": [
-      12498.055,
-      10267.0195,
-      15079.6689
+      12477.1034,
+      10408.3072,
+      14773.3378
      ],
      "prototype": [
       12373.9516,
       10068.2761,
       14973.7628
      ],
-     "relDiffOfMean": 0.01
+     "relDiffOfMean": 0.0083
     },
     "gtc_5Ah_rated": {
      "production": [
-      2499.611,
-      2053.4039,
-      3015.9338
+      2495.4207,
+      2081.6614,
+      2954.6676
      ],
      "prototype": [
       2474.7903,
       2013.6552,
       2994.7526
      ],
-     "relDiffOfMean": 0.01
+     "relDiffOfMean": 0.0083
     },
     "gtc_2p1kWh_legacy": {
      "production": [
-      2157.2868,
-      1771.5816,
-      2604.7107
+      2154.9618,
+      1796.9627,
+      2551.3359
      ],
      "prototype": [
       2134.9067,
       1737.8052,
       2584.7591
      ],
-     "relDiffOfMean": 0.0105
+     "relDiffOfMean": 0.0094
     },
     "fce_5Ah_rated": {
      "production": [
-      1249.8055,
-      1026.7019,
-      1507.9669
+      1247.7103,
+      1040.8307,
+      1477.3338
      ],
      "prototype": [
       1237.3952,
       1006.8276,
       1497.3763
      ],
-     "relDiffOfMean": 0.01
+     "relDiffOfMean": 0.0083
     },
     "ahShare_T_lt10": {
      "production": [
-      0.0802,
-      0.0619,
-      0.1019
+      0.0888,
+      0.0697,
+      0.111
      ],
      "prototype": [
       0.062,
       0.0466,
       0.0802
      ],
-     "relDiffOfMean": 0.2935
+     "relDiffOfMean": 0.4323
     },
     "ahShare_T_ge35": {
      "production": [
-      0.2039,
-      0.1278,
-      0.2868
+      0.206,
+      0.1277,
+      0.2888
      ],
      "prototype": [
       0.1929,
       0.1167,
       0.2756
      ],
-     "relDiffOfMean": 0.057
+     "relDiffOfMean": 0.0679
     },
     "ahShare_T_ge40": {
      "production": [
-      0.0809,
-      0.0315,
-      0.142
+      0.0905,
+      0.0369,
+      0.1565
      ],
      "prototype": [
       0.0773,
       0.0298,
       0.136
      ],
-     "relDiffOfMean": 0.0466
+     "relDiffOfMean": 0.1708
     },
     "hotTail_ah_ge35": {
      "production": [
-      2570.4729,
-      1408.0696,
-      3983.9551
+      2593.5743,
+      1418.224,
+      4022.9692
      ],
      "prototype": [
       2408.3359,
       1271.1372,
       3786.0286
      ],
-     "relDiffOfMean": 0.0673
+     "relDiffOfMean": 0.0769
     },
     "coldChargeIndex_AhxC_lt10": {
      "production": [
-      4452.9378,
-      3935.0824,
-      4999.4012
+      4703.6985,
+      4168.6064,
+      5248.9377
      ],
      "prototype": [
       3485.2212,
       3000.334,
       3953.362
      ],
-     "relDiffOfMean": 0.2777
+     "relDiffOfMean": 0.3496
     },
     "warmups_Tstart_lt15": {
      "production": [
-      987.2928,
-      871.3079,
-      1103.7088
+      1034.7762,
+      917.9512,
+      1157.1564
      ],
      "prototype": [
       876.5441,
       762.9888,
       993.4428
      ],
-     "relDiffOfMean": 0.1263
+     "relDiffOfMean": 0.1805
     },
     "arrCycleAF_Ea50": {
      "production": [
-      1.2886,
-      1.1299,
-      1.4485
+      1.2817,
+      1.1146,
+      1.4593
      ],
      "prototype": [
       1.2913,
       1.1367,
       1.4492
      ],
-     "relDiffOfMean": -0.0021
+     "relDiffOfMean": -0.0074
     },
     "arrCalendarAF_year_Ea50": {
      "production": [
-      0.7176,
-      0.6702,
-      0.7671
+      0.7089,
+      0.6617,
+      0.7571
      ],
      "prototype": [
       0.7462,
       0.6998,
       0.7959
      ],
-     "relDiffOfMean": -0.0383
+     "relDiffOfMean": -0.05
     },
     "parkedShareOfCalendarDose_Ea50": {
      "production": [
-      0.8896,
-      0.8658,
-      0.9111
+      0.8889,
+      0.8647,
+      0.9099
      ],
      "prototype": [
       0.8934,
       0.8696,
       0.915
      ],
-     "relDiffOfMean": -0.0043
+     "relDiffOfMean": -0.005
     },
     "parked_meanPackT": {
      "production": [
-      16.9638,
-      16.1782,
-      17.8168
+      16.6633,
+      15.8495,
+      17.4937
      ],
      "prototype": [
       17.9095,
       17.1562,
       18.7183
      ],
-     "relDiffOfMean": -0.0528
+     "relDiffOfMean": -0.0696
     },
     "engine_starts": {
      "production": [
-      18016.5435,
-      13894.6453,
-      22829.1097
+      18016.104,
+      14232.9129,
+      22475.7114
      ],
      "prototype": [
       17531.1858,
@@ -485,55 +485,55 @@
    "pass": false
   },
   "ahShare_ge35": {
-   "sim": 0.3805,
-   "obs": 0.441,
-   "diffPoints": -6.05,
-   "relError": -0.1372
+   "sim": 0.3629,
+   "obs": 0.422,
+   "diffPoints": -5.91,
+   "relError": -0.1401
   },
   "arrCycleAF_Ea50": {
-   "sim": 1.7437,
-   "obs": 1.7333,
-   "relError": 0.006
+   "sim": 1.7014,
+   "obs": 1.6802,
+   "relError": 0.0126
   },
   "startsBelow15C": {
-   "sim": 126.0,
-   "obs": 101,
-   "relError": 0.2475
+   "sim": 189.0,
+   "obs": 156,
+   "relError": 0.2115
   },
-  "nDays": 143
+  "nDays": 154
  },
  "G-S2b": {
-  "pass": false,
+  "pass": true,
   "gate": {
    "name": "G-S2b month-blocked hold-out",
-   "pass": false,
+   "pass": true,
    "tolerance": "|hot share diff| <= 8 points and |starts below 15 C relative error| <= 15 %",
    "relativeHotShareError": -0.198,
    "cleanHoldout": false
   },
   "ahShare_ge35": {
-   "sim": 0.1097,
-   "obs": 0.1368,
-   "diffPoints": -2.71,
+   "sim": 0.097,
+   "obs": 0.1209,
+   "diffPoints": -2.39,
    "relError": -0.198
   },
   "arrCycleAF_Ea50": {
-   "sim": 1.1747,
-   "obs": 1.1834,
-   "relError": -0.0074
+   "sim": 1.1164,
+   "obs": 1.105,
+   "relError": 0.0104
   },
   "startsBelow15C": {
-   "sim": 114.0,
-   "obs": 99,
-   "relError": 0.1515
+   "sim": 153.0,
+   "obs": 151,
+   "relError": 0.0132
   },
-  "nDays": 66,
+  "nDays": 76,
   "fit": {
    "driveParams_MayAug": {
-    "alpha": 0.011735,
-    "tau_d": 0.8362,
-    "c0": 27.657,
-    "c1": 0.1357,
+    "alpha": 0.011755,
+    "tau_d": 0.8376,
+    "c0": 27.646,
+    "c1": 0.1359,
     "nDrives": 285
    },
    "park_MayAug": {
@@ -544,36 +544,35 @@
   },
   "parameterCheck": {
    "fullSample": {
-    "startsBelow15C_sim": 125.0,
-    "ahShare_ge35_sim": 0.0687
+    "startsBelow15C_sim": 185.0,
+    "ahShare_ge35_sim": 0.0565
    },
    "driveParamsMayAugOnly": {
-    "startsBelow15C_sim": 101.0,
-    "ahShare_ge35_sim": 0.1109
+    "startsBelow15C_sim": 143.0,
+    "ahShare_ge35_sim": 0.0981
    },
    "parkMayAugOnly": {
-    "startsBelow15C_sim": 138.0,
-    "ahShare_ge35_sim": 0.0683
+    "startsBelow15C_sim": 196.0,
+    "ahShare_ge35_sim": 0.0556
    },
    "allMayAug": {
-    "startsBelow15C_sim": 114.0,
-    "ahShare_ge35_sim": 0.1097
+    "startsBelow15C_sim": 153.0,
+    "ahShare_ge35_sim": 0.097
    }
   },
   "hotShareBracket": {
-   "holdoutBiasPoints": -2.71,
+   "holdoutBiasPoints": -2.39,
    "note": "the hot-share bias bound is taken from this hold-out (spec Rev 1.1 R5), not from the in-sample 6 points"
   }
  },
  "supportStatus": {
   "ruling": "Director M713: option A (keep the M709 one offset, offset bracket [0, 2.7] C as an ASSUMPTION range, G-S2 / G-S2b shown beside every cold figure); option B only as a pre-registered M708 Rev 3 post-result deviation acknowledged by Andrii; option C rejected as baseline (sensitivity only)",
   "failedGates": [
-   "G-S2",
-   "G-S2b"
+   "G-S2"
   ],
   "nonThermal (annual km, drives, Ah, GTC, FCE, engine starts)": "supported: pass G-S0, G-S1, G-S3, unaffected by the park step",
-  "cold outputs (Ah and charge Ah below 10 / 0 C, cold-charge index, starts and Ah while pack < 15 C, coldest start)": "NOT SUPPORTED (model-derived; G-S2 / G-S2b failed on starts below 15 C: simulated +25 % / +15 %); not displayed, not used in the article",
-  "hot share (Ah at or above 35 / 40 C, pack mean)": "reported as a BRACKET: biased low by -6.0 points (-14 %) in-sample and -2.7 points (-20 %) in the hold-out; bias bound from the hold-out",
+  "cold outputs (Ah and charge Ah below 10 / 0 C, cold-charge index, starts and Ah while pack < 15 C, coldest start)": "NOT SUPPORTED (model-derived; G-S2 fails (in-sample check); starts below 15 C simulated +21 % in-sample and +1 % in the month-blocked hold-out, which is not a clean hold-out); not displayed, not used in the article",
+  "hot share (Ah at or above 35 / 40 C, pack mean)": "reported as a BRACKET: biased low by -5.9 points (-14 %) in-sample and -2.4 points (-20 %) in the hold-out; bias bound from the hold-out",
   "calendar and cycle dose indices": "exposure-weighted indices; sensitive to the parked temperature (offset bracket reported); not ageing"
  },
  "G-S4": {
@@ -585,105 +584,105 @@
    "gtc_5Ah_rated": [
     [
      "f_a",
-     0.48
+     0.559
     ],
     [
      "kappa",
-     0.332
-    ],
-    [
-     "w_off",
-     0.123
+     0.306
     ],
     [
      "winter_shift",
-     0.055
+     0.061
+    ],
+    [
+     "w_off",
+     0.06
     ]
    ],
    "calendarDose_hEq": [
     [
      "tau_p",
-     0.408
+     0.383
     ],
     [
      "c1",
-     0.24
+     0.248
     ],
     [
      "off_w",
-     0.161
+     0.172
     ],
     [
      "winter_shift",
-     0.144
+     0.14
     ]
    ],
    "calendarDose_SoCweighted_hEq": [
     [
      "gamma",
-     0.349
+     0.382
     ],
     [
      "tau_p",
-     0.25
+     0.222
     ],
     [
      "c1",
-     0.104
+     0.099
     ],
     [
      "off_w",
-     0.097
+     0.098
     ]
    ],
    "cycleDose_AhEq": [
     [
      "c1",
-     0.428
+     0.433
     ],
     [
      "Ea_age",
-     0.361
+     0.355
     ],
     [
      "kappa",
-     0.108
+     0.093
     ],
     [
-     "f_a",
-     0.043
+     "w_off",
+     0.057
     ]
    ],
    "coldChargeIndex_AhxC_lt10": [
     [
      "winter_shift",
-     0.58
+     0.587
     ],
     [
      "tau_p",
-     0.089
-    ],
-    [
-     "kappa",
-     0.057
+     0.084
     ],
     [
      "EaR",
-     0.039
+     0.05
+    ],
+    [
+     "kappa",
+     0.044
     ]
    ],
    "coldCharge_ah_lt0": [
     [
      "winter_shift",
-     0.742
+     0.746
     ],
     [
      "tau_p",
-     0.141
+     0.11
     ],
     [
      "EaR",
-     0.037
+     0.042
     ],
     [
      "off_w",
@@ -693,55 +692,55 @@
    "ahShare_T_lt10": [
     [
      "winter_shift",
-     0.645
+     0.629
     ],
     [
      "tau_p",
-     0.116
+     0.11
     ],
     [
      "EaR",
-     0.044
+     0.054
     ],
     [
      "off_w",
-     0.035
+     0.038
     ]
    ],
    "ahShare_T_ge35": [
     [
      "c1",
-     0.919
+     0.911
     ],
     [
      "EaR",
-     0.083
+     0.099
     ],
     [
      "tau_p",
-     0.036
+     0.033
     ],
     [
      "off_w",
-     0.02
+     0.017
     ]
    ],
    "warmups_Tstart_lt15": [
     [
-     "w_off",
-     0.274
+     "f_a",
+     0.256
     ],
     [
      "winter_shift",
-     0.241
+     0.246
     ],
     [
-     "f_a",
-     0.212
+     "w_off",
+     0.209
     ],
     [
      "tau_p",
-     0.176
+     0.185
     ]
    ]
   }
@@ -792,104 +791,103 @@
  },
  "leaveOneDayOut": {
   "draws": 120,
-  "nDays": 143,
+  "nDays": 154,
   "daysMovingAMetricBeyondItsEexpHalfWidth": [],
-  "maxInfluenceOverHalfWidth": 0.222
+  "maxInfluenceOverHalfWidth": 0.237
  },
  "integrationRule": {
   "note": "S2 on the PROJECT integration rule (Ah sidecar, master kWh) against the zero-order-hold frame (prototype rule)",
   "relDiffOfMeans": {
-   "ah_throughput": -0.0346,
-   "gtc_5Ah_rated": -0.0346,
-   "gtc_2p1kWh_legacy": -0.0345
+   "ah_throughput": -0.0341,
+   "gtc_5Ah_rated": -0.0341,
+   "gtc_2p1kWh_legacy": -0.034
   },
   "projectRuleS2": {
    "ah_throughput": [
-    12065.4796,
-    9944.168,
-    14513.0068
+    12051.9613,
+    10077.8846,
+    14250.7204
    ],
    "gtc_5Ah_rated": [
-    2413.0959,
-    1988.8336,
-    2902.6014
+    2410.3923,
+    2015.5769,
+    2850.1441
    ],
    "gtc_2p1kWh_legacy": [
-    2082.8589,
-    1716.3726,
-    2507.8537
+    2081.765,
+    1740.356,
+    2460.3531
    ],
    "annual_km": [
-    21059.3153,
-    15773.4087,
-    27319.2303
+    20957.0371,
+    16016.8546,
+    26970.859
    ]
   }
  },
  "E_exp_vs_E_real_S2": {
   "annual_km": {
    "E_exp": [
-    21159.9103,
-    16864.9012,
-    26102.4083
+    20944.2728,
+    17416.7138,
+    25315.9346
    ],
    "E_real": [
-    21059.3153,
-    15773.4087,
-    27319.2303
+    20957.0371,
+    16016.8546,
+    26970.859
    ]
   },
   "gtc_5Ah_rated": {
    "E_exp": [
-    2506.3713,
-    2148.7349,
-    2905.258
+    2495.5612,
+    2175.9044,
+    2866.7431
    ],
    "E_real": [
-    2499.611,
-    2053.4039,
-    3015.9338
+    2495.4207,
+    2081.6614,
+    2954.6676
    ]
   },
   "coldChargeIndex_AhxC_lt10": {
    "E_exp": [
-    4456.2091,
-    4015.6372,
-    4894.4257
+    4714.2098,
+    4250.683,
+    5162.3345
    ],
    "E_real": [
-    4452.9378,
-    3935.0824,
-    4999.4012
+    4703.6985,
+    4168.6064,
+    5248.9377
    ]
   }
  },
  "acceptedFailures": {
   "ruling": "Director M713 option A; gate exit code accepts the pre-ruled failure pattern, gate results unchanged",
   "gates": [
-   "G-S2",
-   "G-S2b"
+   "G-S2"
   ],
   "relErrors": {
    "G-S2": {
     "startsBelow15C": {
-     "x": 0.2475,
+     "x": 0.2115,
      "baseline": 0.2812,
-     "diff": -0.0337,
+     "diff": -0.0697,
      "direction": "toward zero"
     },
     "ahShare_ge35": {
-     "x": -0.1372,
+     "x": -0.1401,
      "baseline": -0.128,
-     "diff": -0.0092,
+     "diff": -0.0121,
      "direction": "away from zero or equal"
     }
    },
    "G-S2b": {
     "startsBelow15C": {
-     "x": 0.1515,
+     "x": 0.0132,
      "baseline": 0.3226,
-     "diff": -0.1711,
+     "diff": -0.3094,
      "direction": "toward zero"
     },
     "ahShare_ge35": {
@@ -900,6 +898,6 @@
     }
    }
   },
-  "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
+  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
  }
 }

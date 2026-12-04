@@ -18,7 +18,7 @@ assert MS["faithfulness"]["passed"] and MS["descriptive"] is True and MS["displa
 P = MS["pooled"]
 assert P["intervalShown"] and P["nDaysWithMotored"] >= 10 and P["zeroNumeratorDrawShare"] < 0.025 and P["ci95Pct"][0] < P["pct"] < P["ci95Pct"][1]
 assert "gridOnlyFfillSensitivity_postHoc_auditorFound" in MS and "NOT the pipeline convention" in MS["gridOnlyFfillSensitivity_postHoc_auditorFound"]["note"]
-assert MS["allMasterDaysResampling"]["nDays"] == 141      # M721: 130 at 665 drives; M608: 126 at 632 drives; M578: 124 days at 621 drives, 121 at 606 and "escalates to the Director" in MS["escalationRule"]
+assert MS["allMasterDaysResampling"]["nDays"] == 152      # M827: 141 at 717 drives; M721: 130 at 665 drives; M608: 126 at 632 drives; M578: 124 days at 621 drives, 121 at 606 and "escalates to the Director" in MS["escalationRule"]
 # M721: the cold interval is shown from the pre-registered 5-day floor (M608 owner decision), exploratory
 assert MS["cohorts"]["cold"]["intervalShown"] == (MS["cohorts"]["cold"]["nDays"] >= 5) and (MS["cohorts"]["cold"]["ci95Pct"] is None) == (not MS["cohorts"]["cold"]["intervalShown"]) and MS["cohorts"]["warm"]["intervalShown"] and MS["cohorts"]["shoulder"]["intervalShown"]
 # pooled display: the pooled hours of the real payload and the pooled block

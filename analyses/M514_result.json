@@ -3,7 +3,7 @@
  "spec": "analyses/M514_spec.md (Rev 2)",
  "specSha256": "7d57dfa49e9e7bcb0f0d86f0225248959284571bb8aedcdfbb92d0e1f534cbcc",
  "scriptSha256": "4eba094286023161ae8d744cfe4bd010fbba82d6ea5ea9483f626f7debd1f818",
- "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
  "seed": 42,
  "nBoot": 4000,
  "factors": {
@@ -21,28 +21,28 @@
   "rule": "gridChange = (current class, round(voltage step, 6)) differs from the frozen modal pair; undefined classes leave F*"
  },
  "pairedSet": {
-  "nDrives": 309,
-  "nDays": 115,
+  "nDrives": 329,
+  "nDays": 124,
   "nGridChangeDrives": 47,
   "nGridChangeDays": 21,
   "g2Subset": {
-   "nDrives": 262,
-   "nDays": 94
+   "nDrives": 282,
+   "nDays": 103
   },
   "knots": [
-   26.96667,
-   34.2
+   25.73333,
+   34.0
   ]
  },
  "fidelity": {
-  "slope": 1.1905,
-  "publishedSlope": 1.1904,
-  "n": 312,
-  "publishedN": 312,
-  "nDays": 115,
-  "publishedNDays": 115,
-  "slopeUnrounded": 1.19052,
-  "publishedSlopeConverted": 1.1905,
+  "slope": 1.7132,
+  "publishedSlope": 1.713,
+  "n": 332,
+  "publishedN": 332,
+  "nDays": 124,
+  "publishedNDays": 124,
+  "slopeUnrounded": 1.71319,
+  "publishedSlopeConverted": 1.71314,
   "scaleFactor": 1.00008,
   "slopeTolerance": 6e-05,
   "passed": true
@@ -50,32 +50,32 @@
  "reference": {
   "id": "A0G0C1T0",
   "note": "A0,G0,C1,T0 evaluated on F*; the published S1 estimate remains the only primary",
-  "slope": 1.14526,
+  "slope": 1.66057,
   "dayCi95": [
-   -0.0622,
-   2.55602
+   0.26253,
+   3.20749
   ],
   "restrictionDeltaVsPublishedS1": {
-   "slope": -0.04514,
-   "nDrivesF": 309,
-   "nDrivesS1": 312,
-   "nDaysF": 115,
-   "nDaysS1": 115
+   "slope": -0.05243,
+   "nDrivesF": 329,
+   "nDrivesS1": 332,
+   "nDaysF": 124,
+   "nDaysS1": 124
   }
  },
  "cells": [
   {
    "id": "A0G0C0T0",
-   "slope": 1.2515,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 19.36948,
+   "slope": 1.79901,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 19.5868,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.08773,
-     2.58962
+     0.47228,
+     3.20727
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -85,10 +85,10 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.05808,
-     2.69568
+     0.13715,
+     3.75846
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -96,15 +96,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.16561,
-     2.56846
+     0.14858,
+     3.69242
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03365,
-     0.02437
+     0.05367,
+     0.05254
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -112,38 +112,38 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.31316,
-     2.74734
+     -0.14296,
+     3.84277
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03185,
-     0.0349
+     0.04567,
+     0.04362
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -0.42766,
-    0.52148
+    -0.41263,
+    0.61241
    ]
   },
   {
    "id": "A0G0C0T1",
-   "slope": 0.75189,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 18.18281,
+   "slope": 1.00661,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 18.33632,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.10486,
-     1.78338
+     0.10929,
+     1.96758
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -151,10 +151,10 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.1378,
-     1.76554
+     0.07587,
+     2.04276
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -162,54 +162,54 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.17695,
-     1.74593
+     -0.00577,
+     2.14833
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02249,
-     0.024
+     0.03246,
+     0.03454
     ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
    },
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.18869,
-     1.84037
+     -0.05517,
+     2.03887
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.01893,
-     0.02125
+     0.02677,
+     0.00748
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.37098,
-    0.41478
+    -1.76655,
+    0.30148
    ]
   },
   {
    "id": "A0G0C0T2",
-   "slope": 0.75784,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 30.80076,
+   "slope": 0.91532,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 30.94513,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.11554,
-     1.76298
+     0.02644,
+     1.904
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -217,8 +217,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.14591,
-     1.73661
+     -0.00443,
+     1.89507
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -228,15 +228,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.22487,
-     1.75299
+     -0.11105,
+     2.04687
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02042,
-     0.02388
+     0.02779,
+     0.02014
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -244,38 +244,38 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.28276,
-     1.83498
+     -0.18662,
+     1.96939
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02148,
-     0.01735
+     0.02549,
+     0.02118
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.38333,
-    0.45395
+    -1.86781,
+    0.27274
    ]
   },
   {
    "id": "A0G0C1T0",
-   "slope": 1.14526,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 35.59425,
+   "slope": 1.66057,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 36.04132,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.0622,
-     2.55602
+     0.26253,
+     3.20749
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -283,8 +283,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.19907,
-     2.86234
+     -0.05921,
+     3.78774
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -294,15 +294,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.3927,
-     2.70572
+     -0.15514,
+     3.78714
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02742,
-     0.03702
+     0.06128,
+     0.0475
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -310,15 +310,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.58398,
-     2.92857
+     -0.50218,
+     4.01325
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03058,
-     0.0466
+     0.04852,
+     0.06031
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -327,18 +327,18 @@
   },
   {
    "id": "A0G0C1T1",
-   "slope": 0.67758,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 33.21874,
+   "slope": 0.96154,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 33.98338,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.25772,
-     1.74815
+     0.03263,
+     2.01063
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -346,8 +346,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.19678,
-     1.66799
+     -0.00167,
+     1.98186
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -357,15 +357,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.30492,
-     1.65984
+     -0.11641,
+     2.10858
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.01971,
-     0.02563
+     0.03675,
+     0.02913
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -373,36 +373,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.33011,
-     1.75027
+     -0.12269,
+     1.9803
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.01872,
-     0.0308
+     0.02437,
+     0.02615
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.41753,
-    0.33311
+    -1.80477,
+    0.27979
    ]
   },
   {
    "id": "A0G0C1T2",
-   "slope": 0.62475,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 41.76004,
+   "slope": 0.84472,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 41.7988,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.27906,
-     1.68598
+     -0.04048,
+     1.89677
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -412,8 +412,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.25064,
-     1.60189
+     -0.08633,
+     1.84273
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -423,15 +423,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.35817,
-     1.63333
+     -0.20067,
+     2.00321
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.0288,
-     0.01671
+     0.02786,
+     0.0126
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -439,36 +439,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.41122,
-     1.6335
+     -0.24473,
+     1.8466
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.01486,
-     0.01724
+     0.02398,
+     0.0236
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.49391,
-    0.29035
+    -1.93058,
+    0.2198
    ]
   },
   {
    "id": "A0G0C2T0",
-   "slope": 0.29622,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 37.31799,
+   "slope": 0.2233,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 37.90346,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -1.16538,
-     1.75368
+     -1.30086,
+     1.7978
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -478,8 +478,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -1.25451,
-     1.97692
+     -1.45694,
+     2.14412
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -489,15 +489,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -1.40457,
-     2.30841
+     -1.60754,
+     2.30213
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.0369,
-     0.02824
+     0.04346,
+     0.06721
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -505,36 +505,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -1.2819,
-     2.53747
+     -1.63341,
+     2.75114
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02621,
-     0.06261
+     0.03091,
+     0.07249
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.96567,
-    0.02834
+    -2.73664,
+    -0.39006
    ]
   },
   {
    "id": "A0G0C2T1",
-   "slope": 0.52042,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 35.16602,
+   "slope": 0.56589,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 36.05304,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.6581,
-     1.60799
+     -0.59493,
+     1.63734
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -544,8 +544,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.55021,
-     1.52897
+     -0.59393,
+     1.64501
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -555,15 +555,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.64164,
-     1.71138
+     -0.70167,
+     1.81991
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03353,
-     0.03184
+     0.02529,
+     0.01876
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -571,36 +571,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.74649,
-     1.74405
+     -0.67899,
+     1.80245
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02693,
-     0.04178
+     0.03053,
+     0.03539
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -2.01149,
-    0.51093
+    -2.752,
+    0.30442
    ]
   },
   {
    "id": "A0G0C2T2",
-   "slope": 0.40775,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 43.59543,
+   "slope": 0.49122,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 43.9772,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.71864,
-     1.4722
+     -0.58145,
+     1.53909
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -610,8 +610,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.58588,
-     1.39621
+     -0.47162,
+     1.51781
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -621,15 +621,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.67126,
-     1.62269
+     -0.60282,
+     1.73901
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03268,
-     0.02623
+     0.0208,
+     0.03065
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -637,36 +637,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.75902,
-     1.62072
+     -0.62639,
+     1.68118
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03125,
-     0.04363
+     0.01749,
+     0.04497
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -2.06685,
-    0.35119
+    -2.66665,
+    0.17212
    ]
   },
   {
    "id": "A0G1C0T0",
-   "slope": 1.58906,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 19.89764,
+   "slope": 2.12561,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 20.09193,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.32418,
-     3.10466
+     0.69525,
+     3.69511
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -676,65 +676,65 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     0.09836,
-     3.48943
+     0.30633,
+     4.43165
     ],
     "reading": "positive",
-    "failedDraws": 4,
-    "failedShare": 0.001,
+    "failedDraws": 7,
+    "failedShare": 0.00175,
     "decisive": true
    },
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     0.05829,
-     3.27716
+     0.33498,
+     4.36515
     ],
     "reading": "positive",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
+    "failedDraws": 11,
+    "failedShare": 0.00275,
     "endpointMcSd": [
-     0.02975,
-     0.02468
+     0.03937,
+     0.05274
     ],
-    "endpointWithinMcErrorOfZero": true,
-    "decisive": false
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
    },
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.09324,
-     3.55988
+     0.00136,
+     4.65282
     ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
+    "reading": "positive",
+    "failedDraws": 100,
+    "failedShare": 0.025,
     "endpointMcSd": [
-     0.02877,
-     0.02734
+     0.04161,
+     0.07195
     ],
-    "endpointWithinMcErrorOfZero": false,
+    "endpointWithinMcErrorOfZero": true,
     "decisive": false
    },
    "pairedDifferenceFromReferenceDay": [
-    -0.14068,
-    1.09368
+    -0.16665,
+    1.14035
    ]
   },
   {
    "id": "A0G1C0T1",
-   "slope": 0.90721,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 18.6617,
+   "slope": 1.14845,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 18.76549,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.01169,
-     1.99916
+     0.19967,
+     2.21348
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -742,26 +742,26 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.01272,
-     2.06542
+     0.15599,
+     2.29654
     ],
-    "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
+    "reading": "positive",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
     "decisive": true
    },
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.07417,
-     2.02083
+     0.11189,
+     2.37205
     ],
-    "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
+    "reading": "positive",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
     "endpointMcSd": [
-     0.02922,
-     0.01769
+     0.02312,
+     0.02641
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -769,36 +769,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.07012,
-     2.22215
+     0.0478,
+     2.35342
     ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
+    "reading": "positive",
+    "failedDraws": 100,
+    "failedShare": 0.025,
     "endpointMcSd": [
-     0.03738,
-     0.03313
+     0.02775,
+     0.02758
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.2072,
-    0.5964
+    -1.59732,
+    0.44555
    ]
   },
   {
    "id": "A0G1C0T2",
-   "slope": 0.9296,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 31.66932,
+   "slope": 1.05805,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 31.87381,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.00176,
-     2.01208
+     0.12582,
+     2.11405
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -808,92 +808,26 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.00487,
-     2.09446
+     0.08687,
+     2.14123
     ],
-    "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
+    "reading": "positive",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
     "decisive": true
    },
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.08897,
-     2.05928
-    ],
-    "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.02196,
-     0.0136
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.14656,
-     2.25532
-    ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.0391,
-     0.0352
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.20779,
-    0.65576
-   ]
-  },
-  {
-   "id": "A0G1C1T0",
-   "slope": 1.51748,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 36.28117,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     0.2248,
-     3.1686
+     0.00142,
+     2.27841
     ],
     "reading": "positive",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     0.05264,
-     3.62112
-    ],
-    "reading": "positive",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.06798,
-     3.40778
-    ],
-    "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
+    "failedDraws": 11,
+    "failedShare": 0.00275,
     "endpointMcSd": [
-     0.02616,
-     0.0532
+     0.02261,
+     0.03044
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
@@ -901,366 +835,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.25337,
-     3.7174
+     -0.07155,
+     2.27899
     ],
     "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
+    "failedDraws": 100,
+    "failedShare": 0.025,
     "endpointMcSd": [
-     0.03436,
-     0.04398
+     0.02981,
+     0.03192
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": false
    },
    "pairedDifferenceFromReferenceDay": [
-    0.05213,
-    1.02272
+    -1.6973,
+    0.40621
    ]
   },
   {
-   "id": "A0G1C1T1",
-   "slope": 0.84851,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 33.77835,
+   "id": "A0G1C1T0",
+   "slope": 2.02017,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 36.73944,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.13129,
-     2.0057
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.11745,
-     1.93569
-    ],
-    "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.142,
-     1.92972
-    ],
-    "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.02603,
-     0.0171
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.20608,
-     2.06752
-    ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.03541,
-     0.02232
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.24655,
-    0.53246
-   ]
-  },
-  {
-   "id": "A0G1C1T2",
-   "slope": 0.81242,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 42.65689,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.13833,
-     1.97275
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.14263,
-     1.94389
-    ],
-    "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.20781,
-     1.89665
-    ],
-    "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.02951,
-     0.02563
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.28484,
-     2.06056
-    ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.02928,
-     0.01872
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.29793,
-    0.51129
-   ]
-  },
-  {
-   "id": "A0G1C2T0",
-   "slope": 0.81765,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 37.95946,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.62119,
-     2.42716
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.70475,
-     2.93216
-    ],
-    "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.83799,
-     3.11567
-    ],
-    "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.02333,
-     0.0652
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.77297,
-     3.74626
-    ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.02657,
-     0.06244
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.42169,
-    0.73304
-   ]
-  },
-  {
-   "id": "A0G1C2T1",
-   "slope": 0.76435,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 35.67991,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.38307,
-     1.89346
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.3613,
-     1.7762
-    ],
-    "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.41462,
-     1.96445
-    ],
-    "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.02396,
-     0.02766
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.42265,
-     2.1483
-    ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.04707,
-     0.03249
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.79393,
-    0.79935
-   ]
-  },
-  {
-   "id": "A0G1C2T2",
-   "slope": 0.67666,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 44.37172,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.41509,
-     1.81133
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.30815,
-     1.7589
-    ],
-    "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.36178,
-     1.92557
-    ],
-    "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.02799,
-     0.04125
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.43446,
-     2.15988
-    ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.03493,
-     0.03296
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.75335,
-    0.66414
-   ]
-  },
-  {
-   "id": "A0G2C0T0",
-   "slope": 1.33267,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 19.10781,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     0.02753,
-     2.88259
+     0.55623,
+     3.73036
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -1270,26 +874,26 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.22428,
-     3.29868
+     0.19256,
+     4.53132
     ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
+    "reading": "positive",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
     "decisive": true
    },
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.27512,
-     3.03208
+     0.17587,
+     4.48263
     ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
+    "reading": "positive",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
     "endpointMcSd": [
-     0.05202,
-     0.03227
+     0.0381,
+     0.07323
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1297,15 +901,411 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.46809,
-     3.30203
+     -0.20766,
+     4.80931
+    ],
+    "reading": "includesZero",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.05906,
+     0.04741
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    0.02896,
+    0.99528
+   ]
+  },
+  {
+   "id": "A0G1C1T1",
+   "slope": 1.1189,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 34.50273,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.14759,
+     2.26496
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.06864,
+     2.21045
+    ],
+    "reading": "positive",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     0.01052,
+     2.31772
+    ],
+    "reading": "positive",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.03803,
+     0.02343
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.02041,
+     2.27906
+    ],
+    "reading": "includesZero",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.03355,
+     0.03099
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -1.63972,
+    0.43996
+   ]
+  },
+  {
+   "id": "A0G1C1T2",
+   "slope": 1.00166,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 42.75166,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.08902,
+     2.16796
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.00169,
+     2.11391
+    ],
+    "reading": "includesZero",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.08354,
+     2.20914
+    ],
+    "reading": "includesZero",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.02534,
+     0.02351
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.11344,
+     2.15252
+    ],
+    "reading": "includesZero",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.03098,
+     0.03347
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -1.77681,
+    0.37578
+   ]
+  },
+  {
+   "id": "A0G1C2T0",
+   "slope": 0.77083,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 38.53269,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.69609,
+     2.453
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.86792,
+     3.2132
+    ],
+    "reading": "includesZero",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.94966,
+     3.46805
+    ],
+    "reading": "includesZero",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.03469,
+     0.07813
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.98639,
+     3.95276
+    ],
+    "reading": "includesZero",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.02501,
+     0.07483
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -2.09045,
+    0.31063
+   ]
+  },
+  {
+   "id": "A0G1C2T1",
+   "slope": 0.8021,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 36.52595,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.35004,
+     1.94436
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.3828,
+     1.87911
+    ],
+    "reading": "includesZero",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.40127,
+     2.05736
+    ],
+    "reading": "includesZero",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.0248,
+     0.02579
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.3855,
+     2.15272
+    ],
+    "reading": "includesZero",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.03563,
+     0.04365
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -2.42485,
+    0.54858
+   ]
+  },
+  {
+   "id": "A0G1C2T2",
+   "slope": 0.732,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 44.74113,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.31776,
+     1.8654
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.22948,
+     1.88508
+    ],
+    "reading": "includesZero",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.29454,
+     2.03832
+    ],
+    "reading": "includesZero",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.02058,
+     0.03244
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.3296,
+     2.15519
+    ],
+    "reading": "includesZero",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.01382,
+     0.03868
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -2.37094,
+    0.46166
+   ]
+  },
+  {
+   "id": "A0G2C0T0",
+   "slope": 1.7777,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 19.34405,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.35591,
+     3.44791
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.00655,
+     4.08865
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.06736,
+     3.98907
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03797,
-     0.04536
+     0.06088,
+     0.0576
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.3692,
+     4.2848
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.0446,
+     0.06742
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1317,25 +1317,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A0G0C0T0",
-    "slope": 1.33267,
+    "slope": 1.7777,
     "dayCi95": [
-     0.02753,
-     2.88259
+     0.35591,
+     3.44791
     ]
    }
   },
   {
    "id": "A0G2C0T1",
-   "slope": 0.71157,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 18.52779,
+   "slope": 0.9286,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 18.68215,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.23157,
-     1.81926
+     -0.03411,
+     2.01237
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1345,8 +1345,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.194,
-     1.8267
+     -0.05298,
+     2.01798
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1356,15 +1356,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.31949,
-     1.84883
+     -0.13624,
+     2.11392
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03247,
-     0.01791
+     0.03267,
+     0.02082
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1372,15 +1372,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.32615,
-     1.98346
+     -0.22505,
+     2.08441
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03088,
-     0.03813
+     0.02363,
+     0.02874
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1392,25 +1392,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A0G0C0T1",
-    "slope": 0.71157,
+    "slope": 0.9286,
     "dayCi95": [
-     -0.23157,
-     1.81926
+     -0.03411,
+     2.01237
     ]
    }
   },
   {
    "id": "A0G2C0T2",
-   "slope": 0.76017,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 29.88787,
+   "slope": 0.8999,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 29.98964,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.16067,
-     1.84919
+     -0.03103,
+     1.98954
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1420,8 +1420,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.19519,
-     1.87442
+     -0.08046,
+     1.93649
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1431,15 +1431,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.31985,
-     1.9011
+     -0.21613,
+     2.08539
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.0201,
-     0.02644
+     0.02367,
+     0.01858
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1447,15 +1447,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.40024,
-     2.05596
+     -0.3544,
+     2.07642
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.04194,
-     0.03995
+     0.02665,
+     0.02981
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1467,25 +1467,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A0G0C0T2",
-    "slope": 0.76017,
+    "slope": 0.8999,
     "dayCi95": [
-     -0.16067,
-     1.84919
+     -0.03103,
+     1.98954
     ]
    }
   },
   {
    "id": "A0G2C1T0",
-   "slope": 1.35386,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 33.80998,
+   "slope": 1.83389,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 34.41225,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.03393,
-     3.13313
+     0.32774,
+     3.77019
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -1495,10 +1495,10 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.14855,
-     3.73465
+     0.00218,
+     4.54435
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -1506,15 +1506,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.28687,
-     3.34851
+     -0.1723,
+     4.45827
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03896,
-     0.05881
+     0.05551,
+     0.05363
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1522,15 +1522,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.53915,
-     3.5917
+     -0.502,
+     4.67808
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03031,
-     0.05454
+     0.0327,
+     0.05782
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1542,25 +1542,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A0G0C1T0",
-    "slope": 1.35386,
+    "slope": 1.83389,
     "dayCi95": [
-     0.03393,
-     3.13313
+     0.32774,
+     3.77019
     ]
    }
   },
   {
    "id": "A0G2C1T1",
-   "slope": 0.59031,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 31.8331,
+   "slope": 0.8737,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 32.65026,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.40126,
-     1.72775
+     -0.14096,
+     2.04738
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1570,8 +1570,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.34172,
-     1.66866
+     -0.13883,
+     1.97457
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1581,15 +1581,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.4878,
-     1.62381
+     -0.31312,
+     2.08234
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02488,
-     0.02856
+     0.05164,
+     0.02471
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1597,15 +1597,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.61307,
-     1.76776
+     -0.43766,
+     1.99091
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03231,
-     0.02394
+     0.0437,
+     0.03071
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1617,25 +1617,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A0G0C1T1",
-    "slope": 0.59031,
+    "slope": 0.8737,
     "dayCi95": [
-     -0.40126,
-     1.72775
+     -0.14096,
+     2.04738
     ]
    }
   },
   {
    "id": "A0G2C1T2",
-   "slope": 0.5847,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 40.02306,
+   "slope": 0.82384,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 40.16553,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.36954,
-     1.66438
+     -0.15669,
+     1.97472
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1645,8 +1645,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.35609,
-     1.72773
+     -0.16311,
+     1.96058
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1656,15 +1656,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.49047,
-     1.65883
+     -0.33894,
+     2.0695
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02456,
-     0.03149
+     0.03774,
+     0.02285
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1672,15 +1672,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.6988,
-     1.80451
+     -0.52025,
+     1.98891
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.04037,
-     0.02013
+     0.03309,
+     0.02092
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1692,25 +1692,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A0G0C1T2",
-    "slope": 0.5847,
+    "slope": 0.82384,
     "dayCi95": [
-     -0.36954,
-     1.66438
+     -0.15669,
+     1.97472
     ]
    }
   },
   {
    "id": "A0G2C2T0",
-   "slope": 0.74685,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 35.46283,
+   "slope": 0.72418,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 36.19816,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.7608,
-     2.49063
+     -0.84655,
+     2.53481
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1720,8 +1720,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.7232,
-     3.11507
+     -0.89055,
+     3.45552
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1731,15 +1731,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.92312,
-     3.34157
+     -1.01441,
+     3.58761
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.01391,
-     0.05402
+     0.03067,
+     0.07106
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1747,15 +1747,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.83478,
-     3.92123
+     -1.03009,
+     4.11319
     ],
     "reading": "includesZero",
-    "failedDraws": 1,
-    "failedShare": 0.00025,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.03994,
-     0.05846
+     0.02717,
+     0.09352
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1767,25 +1767,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A0G0C2T0",
-    "slope": 0.74685,
+    "slope": 0.72418,
     "dayCi95": [
-     -0.7608,
-     2.49063
+     -0.84655,
+     2.53481
     ]
    }
   },
   {
    "id": "A0G2C2T1",
-   "slope": 0.54833,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 33.72956,
+   "slope": 0.59235,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 34.68103,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.75609,
-     1.66703
+     -0.73183,
+     1.77171
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1795,8 +1795,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.76631,
-     1.60239
+     -0.77706,
+     1.73356
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1806,15 +1806,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.88411,
-     1.77714
+     -0.75252,
+     1.9508
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.04408,
-     0.02436
+     0.03433,
+     0.02004
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1822,15 +1822,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.98553,
-     1.92915
+     -0.87531,
+     2.04725
     ],
     "reading": "includesZero",
-    "failedDraws": 1,
-    "failedShare": 0.00025,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.03899,
-     0.04237
+     0.04027,
+     0.02378
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1842,25 +1842,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A0G0C2T1",
-    "slope": 0.54833,
+    "slope": 0.59235,
     "dayCi95": [
-     -0.75609,
-     1.66703
+     -0.73183,
+     1.77171
     ]
    }
   },
   {
    "id": "A0G2C2T2",
-   "slope": 0.50126,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 41.64923,
+   "slope": 0.60438,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 42.02091,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.62742,
-     1.56237
+     -0.47136,
+     1.72594
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1870,8 +1870,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.4962,
-     1.59084
+     -0.34687,
+     1.82233
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -1881,15 +1881,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.63936,
-     1.79998
+     -0.4503,
+     2.00474
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03469,
-     0.02478
+     0.02608,
+     0.02044
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1897,15 +1897,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.78171,
-     1.9775
+     -0.62341,
+     2.13068
     ],
     "reading": "includesZero",
-    "failedDraws": 1,
-    "failedShare": 0.00025,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.02232,
-     0.04551
+     0.01406,
+     0.05181
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1917,25 +1917,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A0G0C2T2",
-    "slope": 0.50126,
+    "slope": 0.60438,
     "dayCi95": [
-     -0.62742,
-     1.56237
+     -0.47136,
+     1.72594
     ]
    }
   },
   {
    "id": "A1G0C0T0",
-   "slope": 1.52308,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 19.39774,
+   "slope": 2.06658,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 19.61585,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.35289,
-     2.87205
+     0.72914,
+     3.50664
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -1945,8 +1945,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     0.22215,
-     3.02479
+     0.4011,
+     4.03633
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -1956,15 +1956,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     0.10481,
-     2.89509
+     0.41561,
+     3.97302
     ],
     "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03683,
-     0.02744
+     0.04058,
+     0.05197
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -1972,36 +1972,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.03493,
-     3.06501
+     0.14149,
+     4.14556
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02372,
-     0.03523
+     0.04466,
+     0.03713
     ],
-    "endpointWithinMcErrorOfZero": true,
-    "decisive": false
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -0.11529,
-    0.80503
+    -0.1145,
+    0.87535
    ]
   },
   {
    "id": "A1G0C0T1",
-   "slope": 1.03552,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 18.18389,
+   "slope": 1.29172,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 18.34071,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.16476,
-     2.07127
+     0.37508,
+     2.29739
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -2011,8 +2011,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     0.18022,
-     2.04616
+     0.3894,
+     2.31879
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -2022,15 +2022,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     0.09591,
-     2.06786
+     0.26143,
+     2.42071
     ],
     "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02258,
-     0.02306
+     0.03422,
+     0.02632
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -2038,36 +2038,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     0.13132,
-     2.12495
+     0.25395,
+     2.34074
     ],
     "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.01287,
-     0.03162
+     0.01841,
+     0.01405
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.0456,
-    0.67386
+    -1.43611,
+    0.57096
    ]
   },
   {
    "id": "A1G0C0T2",
-   "slope": 1.04173,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 30.82392,
+   "slope": 1.20187,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 30.96596,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.14828,
-     2.0814
+     0.30122,
+     2.23071
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -2077,8 +2077,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     0.15498,
-     2.03133
+     0.28836,
+     2.17329
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -2088,15 +2088,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     0.05349,
-     2.06908
+     0.18346,
+     2.37065
     ],
     "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02206,
-     0.02129
+     0.02404,
+     0.02095
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -2104,36 +2104,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     0.01854,
-     2.13293
+     0.11877,
+     2.28037
     ],
     "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02021,
-     0.02708
+     0.02192,
+     0.01583
     ],
-    "endpointWithinMcErrorOfZero": true,
-    "decisive": false
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.05667,
-    0.72388
+    -1.52621,
+    0.54907
    ]
   },
   {
    "id": "A1G0C1T0",
-   "slope": 1.23359,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 35.58011,
+   "slope": 1.76058,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 36.02612,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.0337,
-     2.66094
+     0.36811,
+     3.31622
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -2143,10 +2143,10 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.08743,
-     2.92933
+     0.07541,
+     3.88622
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -2154,609 +2154,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.30291,
-     2.81213
+     -0.04098,
+     3.86695
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02981,
-     0.04252
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.45604,
-     3.0094
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.02298,
-     0.03784
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -0.00154,
-    0.1899
-   ]
-  },
-  {
-   "id": "A1G0C1T1",
-   "slope": 0.77631,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 33.18057,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.16188,
-     1.85896
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.08644,
-     1.78771
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.21027,
-     1.77184
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.02203,
-     0.02847
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.22549,
-     1.85521
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.02098,
-     0.0244
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.30188,
-    0.44203
-   ]
-  },
-  {
-   "id": "A1G0C1T2",
-   "slope": 0.72243,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 41.76158,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.18748,
-     1.8049
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.1496,
-     1.71593
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.25249,
-     1.74649
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.02763,
-     0.01514
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.29843,
-     1.74035
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.01866,
-     0.02153
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.3943,
-    0.39178
-   ]
-  },
-  {
-   "id": "A1G0C2T0",
-   "slope": 0.40902,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 37.30299,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -1.05409,
-     1.87207
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -1.11647,
-     2.08549
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -1.26908,
-     2.4318
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.0398,
-     0.02373
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -1.17423,
-     2.65076
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.03139,
-     0.06647
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.85434,
-    0.15205
-   ]
-  },
-  {
-   "id": "A1G0C2T1",
-   "slope": 0.62673,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 35.1258,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.55545,
-     1.74483
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.45508,
-     1.63826
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.55363,
-     1.86238
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.03189,
-     0.03504
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.67772,
-     1.87708
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.03405,
-     0.04341
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.90059,
-    0.6261
-   ]
-  },
-  {
-   "id": "A1G0C2T2",
-   "slope": 0.51691,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 43.59872,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.6153,
-     1.61408
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.4745,
-     1.52745
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.57919,
-     1.77875
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.03727,
-     0.03367
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.65741,
-     1.74998
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.03301,
-     0.04069
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.9633,
-    0.47731
-   ]
-  },
-  {
-   "id": "A1G1C0T0",
-   "slope": 1.85676,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 19.92645,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     0.59182,
-     3.3751
-    ],
-    "reading": "positive",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     0.38903,
-     3.78401
-    ],
-    "reading": "positive",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     0.31271,
-     3.56626
-    ],
-    "reading": "positive",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.03402,
-     0.02324
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     0.16182,
-     3.85173
-    ],
-    "reading": "positive",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.02967,
-     0.03389
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    0.13721,
-    1.39842
-   ]
-  },
-  {
-   "id": "A1G1C0T1",
-   "slope": 1.19297,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 18.6629,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     0.27073,
-     2.29395
-    ],
-    "reading": "positive",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     0.2992,
-     2.40772
-    ],
-    "reading": "positive",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     0.21105,
-     2.35539
-    ],
-    "reading": "positive",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.03035,
-     0.01689
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     0.24538,
-     2.55386
-    ],
-    "reading": "positive",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.03431,
-     0.03825
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -0.87264,
-    0.88129
-   ]
-  },
-  {
-   "id": "A1G1C0T2",
-   "slope": 1.21422,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 31.69117,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     0.25805,
-     2.33303
-    ],
-    "reading": "positive",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     0.29695,
-     2.40218
-    ],
-    "reading": "positive",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     0.18849,
-     2.39104
-    ],
-    "reading": "positive",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.02293,
-     0.02135
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     0.1484,
-     2.60995
-    ],
-    "reading": "positive",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.03692,
-     0.04026
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -0.88504,
-    0.92773
-   ]
-  },
-  {
-   "id": "A1G1C1T0",
-   "slope": 1.59794,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 36.26642,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     0.31371,
-     3.23957
-    ],
-    "reading": "positive",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     0.15011,
-     3.69221
-    ],
-    "reading": "positive",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     0.04432,
-     3.47134
-    ],
-    "reading": "positive",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.03075,
-     0.05777
+     0.05524,
+     0.04895
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
@@ -2764,65 +2170,131 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.12509,
-     3.75713
-    ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.04013,
-     0.04673
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    0.12159,
-    1.10441
-   ]
-  },
-  {
-   "id": "A1G1C1T1",
-   "slope": 0.94466,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 33.73943,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.04295,
-     2.11879
+     -0.37221,
+     4.08347
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
+    "endpointMcSd": [
+     0.04672,
+     0.06405
+    ],
+    "endpointWithinMcErrorOfZero": false,
     "decisive": true
    },
-   "week": {
+   "pairedDifferenceFromReferenceDay": [
+    0.01517,
+    0.20147
+   ]
+  },
+  {
+   "id": "A1G0C1T1",
+   "slope": 1.07538,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 33.94754,
+   "day": {
     "fewBlocks": false,
     "ci95": [
-     0.00314,
-     2.02075
+     0.14114,
+     2.14863
     ],
     "reading": "positive",
-    "failedDraws": 4,
-    "failedShare": 0.001,
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.11586,
+     2.09762
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "decisive": true
    },
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.05582,
-     2.05418
+     -0.00931,
+     2.2357
     ],
     "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.0227,
-     0.01643
+     0.0396,
+     0.02472
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     0.00885,
+     2.12073
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.02323,
+     0.02384
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -1.6928,
+    0.39605
+   ]
+  },
+  {
+   "id": "A1G0C1T2",
+   "slope": 0.95896,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 41.79587,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.06211,
+     2.04419
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.03675,
+     1.94502
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.10199,
+     2.14303
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.02801,
+     0.01324
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -2830,36 +2302,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.09493,
-     2.17529
+     -0.10222,
+     1.98372
     ],
     "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.03128,
-     0.02673
+     0.02255,
+     0.02062
     ],
     "endpointWithinMcErrorOfZero": false,
-    "decisive": false
+    "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.15383,
-    0.63932
+    -1.81498,
+    0.32417
    ]
   },
   {
-   "id": "A1G1C1T2",
-   "slope": 0.9065,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 42.65769,
+   "id": "A1G0C2T0",
+   "slope": 0.34384,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 37.88757,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.04061,
-     2.08274
+     -1.14376,
+     1.9209
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -2869,26 +2341,26 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.03754,
-     2.04811
+     -1.32188,
+     2.27114
     ],
     "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "decisive": true
    },
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.10707,
-     1.99838
+     -1.49821,
+     2.43824
     ],
     "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.02875,
-     0.02395
+     0.04048,
+     0.0777
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -2896,36 +2368,36 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.18548,
-     2.14903
+     -1.49223,
+     2.90986
     ],
     "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.02512,
-     0.02252
+     0.03652,
+     0.07063
     ],
     "endpointWithinMcErrorOfZero": false,
-    "decisive": false
+    "decisive": true
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.19101,
-    0.61356
+    -2.62878,
+    -0.24671
    ]
   },
   {
-   "id": "A1G1C2T0",
-   "slope": 0.92033,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 37.94385,
+   "id": "A1G0C2T1",
+   "slope": 0.67769,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 36.01492,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.51862,
-     2.55018
+     -0.47975,
+     1.77157
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -2935,26 +2407,26 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.56768,
-     3.04744
+     -0.48291,
+     1.7728
     ],
     "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "decisive": true
    },
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.70268,
-     3.25958
+     -0.62882,
+     1.95774
     ],
     "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.02312,
-     0.06912
+     0.03501,
+     0.02527
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -2962,168 +2434,168 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.65206,
-     3.89092
+     -0.58373,
+     1.93321
     ],
     "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.02041,
+     0.02819,
+     0.03926
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -2.62602,
+    0.41039
+   ]
+  },
+  {
+   "id": "A1G0C2T2",
+   "slope": 0.60535,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 43.97704,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.47326,
+     1.68764
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.34653,
+     1.64789
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.53018,
+     1.88135
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.01869,
+     0.02509
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.53624,
+     1.84128
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.02162,
+     0.04883
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -2.5153,
+    0.29193
+   ]
+  },
+  {
+   "id": "A1G1C0T0",
+   "slope": 2.38945,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 20.12155,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.94982,
+     3.9629
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.56378,
+     4.68781
+    ],
+    "reading": "positive",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     0.59476,
+     4.65216
+    ],
+    "reading": "positive",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.03541,
+     0.04992
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     0.27873,
+     4.9466
+    ],
+    "reading": "positive",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.03853,
      0.06281
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": false
    },
    "pairedDifferenceFromReferenceDay": [
-    -1.33551,
-    0.85722
+    0.11477,
+    1.4183
    ]
   },
   {
-   "id": "A1G1C2T1",
-   "slope": 0.86753,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 35.63899,
+   "id": "A1G1C0T1",
+   "slope": 1.43564,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 18.77011,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.3088,
-     2.03963
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.25432,
-     1.9064
-    ],
-    "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.34091,
-     2.10652
-    ],
-    "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.02175,
-     0.02759
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.36023,
-     2.28948
-    ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.04592,
-     0.03678
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.68699,
-    0.91978
-   ]
-  },
-  {
-   "id": "A1G1C2T2",
-   "slope": 0.78147,
-   "n": 309,
-   "nDays": 115,
-   "nWeeks": 27,
-   "conditionNumber": 44.374,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.34507,
-     1.94657
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.20115,
-     1.86683
-    ],
-    "reading": "includesZero",
-    "failedDraws": 4,
-    "failedShare": 0.001,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.27705,
-     2.08586
-    ],
-    "reading": "includesZero",
-    "failedDraws": 15,
-    "failedShare": 0.00375,
-    "endpointMcSd": [
-     0.01967,
-     0.04456
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.33864,
-     2.28145
-    ],
-    "reading": "includesZero",
-    "failedDraws": 123,
-    "failedShare": 0.03075,
-    "endpointMcSd": [
-     0.03445,
-     0.03802
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "pairedDifferenceFromReferenceDay": [
-    -1.67339,
-    0.78909
-   ]
-  },
-  {
-   "id": "A1G2C0T0",
-   "slope": 1.62492,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 19.13103,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     0.30707,
-     3.19387
+     0.46753,
+     2.54246
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -3133,26 +2605,290 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     0.08358,
-     3.65532
+     0.47821,
+     2.5706
+    ],
+    "reading": "positive",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     0.39403,
+     2.68535
+    ],
+    "reading": "positive",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.02673,
+     0.02704
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     0.34494,
+     2.66397
+    ],
+    "reading": "positive",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.02076,
+     0.03177
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -1.27231,
+    0.73138
+   ]
+  },
+  {
+   "id": "A1G1C0T2",
+   "slope": 1.34588,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 31.89321,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.39937,
+     2.44002
     ],
     "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
    },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.40703,
+     2.4451
+    ],
+    "reading": "positive",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.00576,
-     3.40598
+     0.28796,
+     2.58634
     ],
-    "reading": "includesZero",
+    "reading": "positive",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.02455,
+     0.02993
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     0.20692,
+     2.61625
+    ],
+    "reading": "positive",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.02591,
+     0.03535
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -1.38657,
+    0.70099
+   ]
+  },
+  {
+   "id": "A1G1C1T0",
+   "slope": 2.11441,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 36.72376,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.64898,
+     3.8403
+    ],
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.31523,
+     4.57119
+    ],
+    "reading": "positive",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     0.27002,
+     4.54769
+    ],
+    "reading": "positive",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
     "endpointMcSd": [
-     0.05647,
-     0.04105
+     0.03746,
+     0.06899
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.0661,
+     4.86038
+    ],
+    "reading": "includesZero",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.05094,
+     0.04822
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    0.11747,
+    1.09556
+   ]
+  },
+  {
+   "id": "A1G1C1T1",
+   "slope": 1.23185,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 34.46625,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.24734,
+     2.39089
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.19567,
+     2.33377
+    ],
+    "reading": "positive",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     0.13232,
+     2.44345
+    ],
+    "reading": "positive",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.04227,
+     0.02758
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     0.12098,
+     2.40835
+    ],
+    "reading": "positive",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.03126,
+     0.03176
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -1.53543,
+    0.57034
+   ]
+  },
+  {
+   "id": "A1G1C1T2",
+   "slope": 1.11447,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 42.74816,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.18648,
+     2.30488
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.11066,
+     2.22343
+    ],
+    "reading": "positive",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     0.03272,
+     2.33747
+    ],
+    "reading": "positive",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.02689,
+     0.02529
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
@@ -3160,15 +2896,279 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.18843,
-     3.6704
+     0.00892,
+     2.27489
+    ],
+    "reading": "positive",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.02926,
+     0.02511
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -1.65001,
+    0.51156
+   ]
+  },
+  {
+   "id": "A1G1C2T0",
+   "slope": 0.88266,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 38.51622,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.59726,
+     2.57229
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.72411,
+     3.32574
+    ],
+    "reading": "includesZero",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.83371,
+     3.58545
+    ],
+    "reading": "includesZero",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.0409,
+     0.08224
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.8653,
+     4.09314
+    ],
+    "reading": "includesZero",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.02469,
+     0.07115
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -1.9448,
+    0.44002
+   ]
+  },
+  {
+   "id": "A1G1C2T1",
+   "slope": 0.91225,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 36.48721,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.26725,
+     2.08342
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.2835,
+     2.02015
+    ],
+    "reading": "includesZero",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.32526,
+     2.21979
+    ],
+    "reading": "includesZero",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.02299,
+     0.02222
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.29735,
+     2.3119
+    ],
+    "reading": "includesZero",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.02934,
+     0.05173
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -2.3379,
+    0.68139
+   ]
+  },
+  {
+   "id": "A1G1C2T2",
+   "slope": 0.84371,
+   "n": 329,
+   "nDays": 124,
+   "nWeeks": 29,
+   "conditionNumber": 44.73996,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.22085,
+     2.00651
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.10024,
+     2.0154
+    ],
+    "reading": "includesZero",
+    "failedDraws": 7,
+    "failedShare": 0.00175,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.21083,
+     2.1866
+    ],
+    "reading": "includesZero",
+    "failedDraws": 11,
+    "failedShare": 0.00275,
+    "endpointMcSd": [
+     0.02316,
+     0.0233
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.22896,
+     2.31805
+    ],
+    "reading": "includesZero",
+    "failedDraws": 100,
+    "failedShare": 0.025,
+    "endpointMcSd": [
+     0.01154,
+     0.03636
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": false
+   },
+   "pairedDifferenceFromReferenceDay": [
+    -2.26379,
+    0.60269
+   ]
+  },
+  {
+   "id": "A1G2C0T0",
+   "slope": 2.06505,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 19.36916,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.61824,
+     3.77007
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.27938,
+     4.42443
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     0.1732,
+     4.30256
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.06189,
+     0.05514
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.10079,
+     4.56446
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03569,
-     0.0591
+     0.04923,
+     0.04652
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3180,25 +3180,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A1G0C0T0",
-    "slope": 1.62492,
+    "slope": 2.06505,
     "dayCi95": [
-     0.30707,
-     3.19387
+     0.61824,
+     3.77007
     ]
    }
   },
   {
    "id": "A1G2C0T1",
-   "slope": 1.02131,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 18.51962,
+   "slope": 1.23716,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 18.67843,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.07475,
-     2.16726
+     0.25108,
+     2.37118
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -3208,8 +3208,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     0.1277,
-     2.19846
+     0.26984,
+     2.35006
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -3219,34 +3219,34 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.01408,
-     2.21214
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.02691,
-     0.02229
-    ],
-    "endpointWithinMcErrorOfZero": true,
-    "decisive": false
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     0.00798,
-     2.3755
+     0.18997,
+     2.45926
     ],
     "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03077,
-     0.0388
+     0.03285,
+     0.02317
     ],
-    "endpointWithinMcErrorOfZero": true,
-    "decisive": false
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     0.09381,
+     2.4155
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.01714,
+     0.02337
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
    },
    "subset": "G2: gridChange drives excluded",
    "pairedDifferenceFromG0OnSameSubsetDay": [
@@ -3255,25 +3255,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A1G0C0T1",
-    "slope": 1.02131,
+    "slope": 1.23716,
     "dayCi95": [
-     0.07475,
-     2.16726
+     0.25108,
+     2.37118
     ]
    }
   },
   {
    "id": "A1G2C0T2",
-   "slope": 1.06669,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 29.90994,
+   "slope": 1.20704,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 30.00882,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.12593,
-     2.19605
+     0.2386,
+     2.35032
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -3283,8 +3283,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     0.1218,
-     2.26912
+     0.24255,
+     2.2734
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -3294,31 +3294,31 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.01168,
-     2.27711
+     0.08263,
+     2.44857
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.01411,
-     0.02828
+     0.02939,
+     0.02438
     ],
-    "endpointWithinMcErrorOfZero": true,
-    "decisive": false
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
    },
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.08089,
-     2.45108
+     -0.02235,
+     2.40498
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.04356,
-     0.05021
+     0.02097,
+     0.03473
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
@@ -3330,25 +3330,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A1G0C0T2",
-    "slope": 1.06669,
+    "slope": 1.20704,
     "dayCi95": [
-     0.12593,
-     2.19605
+     0.2386,
+     2.35032
     ]
    }
   },
   {
    "id": "A1G2C1T0",
-   "slope": 1.44392,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 33.79148,
+   "slope": 1.939,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 34.39298,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     0.11602,
-     3.22775
+     0.40989,
+     3.89851
     ],
     "reading": "positive",
     "failedDraws": 0,
@@ -3358,10 +3358,10 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.03194,
-     3.8138
+     0.12072,
+     4.66414
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -3369,31 +3369,31 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.18686,
-     3.40599
+     -0.04829,
+     4.55875
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.04008,
-     0.05713
+     0.05287,
+     0.05591
     ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
    },
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.39574,
-     3.646
+     -0.36957,
+     4.73836
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02784,
-     0.05628
+     0.02844,
+     0.06105
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3405,25 +3405,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A1G0C1T0",
-    "slope": 1.44392,
+    "slope": 1.939,
     "dayCi95": [
-     0.11602,
-     3.22775
+     0.40989,
+     3.89851
     ]
    }
   },
   {
    "id": "A1G2C1T1",
-   "slope": 0.69865,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 31.78506,
+   "slope": 0.99908,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 32.60614,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.31182,
-     1.86615
+     -0.029,
+     2.20317
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -3433,8 +3433,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.22193,
-     1.80045
+     -0.0418,
+     2.10691
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -3444,15 +3444,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.36204,
-     1.76403
+     -0.17479,
+     2.24178
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.0232,
-     0.03262
+     0.04296,
+     0.02346
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3460,15 +3460,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.47832,
-     1.9017
+     -0.2897,
+     2.14687
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02825,
-     0.01616
+     0.03999,
+     0.03437
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3480,25 +3480,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A1G0C1T1",
-    "slope": 0.69865,
+    "slope": 0.99908,
     "dayCi95": [
-     -0.31182,
-     1.86615
+     -0.029,
+     2.20317
     ]
    }
   },
   {
    "id": "A1G2C1T2",
-   "slope": 0.69052,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 40.01998,
+   "slope": 0.94803,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 40.15753,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.27176,
-     1.8045
+     -0.03719,
+     2.12945
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -3508,8 +3508,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.23616,
-     1.85318
+     -0.02723,
+     2.10276
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -3519,15 +3519,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.39475,
-     1.80757
+     -0.22787,
+     2.22085
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02333,
-     0.02825
+     0.04184,
+     0.02736
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3535,15 +3535,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.57641,
-     1.92771
+     -0.35621,
+     2.13924
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03341,
-     0.02212
+     0.03116,
+     0.02195
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3555,25 +3555,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A1G0C1T2",
-    "slope": 0.69052,
+    "slope": 0.94803,
     "dayCi95": [
-     -0.27176,
-     1.8045
+     -0.03719,
+     2.12945
     ]
    }
   },
   {
    "id": "A1G2C2T0",
-   "slope": 0.86289,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 35.44329,
+   "slope": 0.84983,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 36.178,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.63695,
-     2.62299
+     -0.72195,
+     2.68912
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -3583,8 +3583,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.57924,
-     3.25258
+     -0.73355,
+     3.60938
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -3594,15 +3594,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.80652,
-     3.49076
+     -0.87543,
+     3.77925
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.01664,
-     0.05955
+     0.03152,
+     0.07774
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3610,15 +3610,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.70343,
-     4.07885
+     -0.89377,
+     4.27304
     ],
     "reading": "includesZero",
-    "failedDraws": 1,
-    "failedShare": 0.00025,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.03505,
-     0.06307
+     0.024,
+     0.08491
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3630,25 +3630,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A1G0C2T0",
-    "slope": 0.86289,
+    "slope": 0.84983,
     "dayCi95": [
-     -0.63695,
-     2.62299
+     -0.72195,
+     2.68912
     ]
    }
   },
   {
    "id": "A1G2C2T1",
-   "slope": 0.66848,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 33.67873,
+   "slope": 0.71995,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 34.63391,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.64346,
-     1.82468
+     -0.61782,
+     1.92391
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -3658,8 +3658,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.63522,
-     1.72056
+     -0.6199,
+     1.9104
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -3669,15 +3669,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.81171,
-     1.98397
+     -0.63728,
+     2.15543
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.04231,
-     0.02676
+     0.02374,
+     0.01985
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3685,15 +3685,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.90794,
-     2.10294
+     -0.7712,
+     2.22036
     ],
     "reading": "includesZero",
-    "failedDraws": 1,
-    "failedShare": 0.00025,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.04184,
-     0.04298
+     0.04027,
+     0.03223
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3705,25 +3705,25 @@
    ],
    "g0OnSameSubset": {
     "id": "A1G0C2T1",
-    "slope": 0.66848,
+    "slope": 0.71995,
     "dayCi95": [
-     -0.64346,
-     1.82468
+     -0.61782,
+     1.92391
     ]
    }
   },
   {
    "id": "A1G2C2T2",
-   "slope": 0.62189,
-   "n": 262,
-   "nDays": 94,
-   "nWeeks": 23,
-   "conditionNumber": 41.64786,
+   "slope": 0.73125,
+   "n": 282,
+   "nDays": 103,
+   "nWeeks": 25,
+   "conditionNumber": 42.0155,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.54406,
-     1.719
+     -0.3947,
+     1.89435
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -3733,8 +3733,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.39337,
-     1.74186
+     -0.21337,
+     1.99978
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -3744,15 +3744,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     -0.55789,
-     1.96756
+     -0.34409,
+     2.18147
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.03131,
-     0.02511
+     0.03041,
+     0.02289
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3760,15 +3760,15 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.66679,
-     2.14466
+     -0.52527,
+     2.33491
     ],
     "reading": "includesZero",
-    "failedDraws": 1,
-    "failedShare": 0.00025,
+    "failedDraws": 0,
+    "failedShare": 0.0,
     "endpointMcSd": [
-     0.03119,
-     0.04316
+     0.02282,
+     0.05361
     ],
     "endpointWithinMcErrorOfZero": false,
     "decisive": true
@@ -3780,10 +3780,10 @@
    ],
    "g0OnSameSubset": {
     "id": "A1G0C2T2",
-    "slope": 0.62189,
+    "slope": 0.73125,
     "dayCi95": [
-     -0.54406,
-     1.719
+     -0.3947,
+     1.89435
     ]
    }
   }
@@ -3791,242 +3791,550 @@
  "summary": {
   "nCells": 54,
   "slopeRange": [
-   0.29622,
-   1.85676
+   0.2233,
+   2.38945
   ],
   "nPositiveSlopes": 54,
-  "spreadRatio": 0.59603,
+  "spreadRatio": 0.73555,
   "intervalCounts": {
    "day": {
     "decisive": 54,
-    "excludeZero": 18,
-    "positive": 18
+    "excludeZero": 29,
+    "positive": 29
    },
    "week": {
     "decisive": 54,
-    "excludeZero": 13,
-    "positive": 13
+    "excludeZero": 25,
+    "positive": 25
    },
    "M7": {
-    "decisive": 48,
-    "excludeZero": 6,
-    "positive": 6
+    "decisive": 46,
+    "excludeZero": 15,
+    "positive": 15
    },
    "M14": {
-    "decisive": 32,
-    "excludeZero": 1,
-    "positive": 1
+    "decisive": 34,
+    "excludeZero": 4,
+    "positive": 4
    }
   },
   "levelMeansDescriptive": {
    "A": {
-    "0": 0.83059,
-    "1": 0.99507
+    "0": 1.04831,
+    "1": 1.22032
    },
    "G": {
-    "0": 0.79547,
-    "1": 1.06363,
-    "2": 0.87939
+    "0": 1.02501,
+    "1": 1.28045,
+    "2": 1.0975
    },
    "C": {
-    "0": 1.1427,
-    "1": 0.95386,
-    "2": 0.64193
+    "0": 1.43887,
+    "1": 1.29337,
+    "2": 0.67071
    },
    "T": {
-    "0": 1.19572,
-    "1": 0.78624,
-    "2": 0.75653
+    "0": 1.51926,
+    "1": 0.9766,
+    "2": 0.90709
    }
   },
   "supportMarginDescriptive": {
    "A0G0C1T0": {
-    "nDrivesWithNVregSamplesAtLeast2xMin": 200,
-    "n": 309
+    "nDrivesWithNVregSamplesAtLeast2xMin": 208,
+    "n": 329
    },
    "A0G1C1T0": {
-    "nDrivesWithNVregSamplesAtLeast2xMin": 200,
-    "n": 309
+    "nDrivesWithNVregSamplesAtLeast2xMin": 208,
+    "n": 329
    },
    "A0G2C1T0": {
-    "nDrivesWithNVregSamplesAtLeast2xMin": 172,
-    "n": 262
+    "nDrivesWithNVregSamplesAtLeast2xMin": 180,
+    "n": 282
    },
    "A1G0C1T0": {
-    "nDrivesWithNVregSamplesAtLeast2xMin": 200,
-    "n": 309
+    "nDrivesWithNVregSamplesAtLeast2xMin": 208,
+    "n": 329
    },
    "A1G1C1T0": {
-    "nDrivesWithNVregSamplesAtLeast2xMin": 200,
-    "n": 309
+    "nDrivesWithNVregSamplesAtLeast2xMin": 208,
+    "n": 329
    },
    "A1G2C1T0": {
-    "nDrivesWithNVregSamplesAtLeast2xMin": 172,
-    "n": 262
+    "nDrivesWithNVregSamplesAtLeast2xMin": 180,
+    "n": 282
    }
   }
  },
  "ladder": {
   "level": "L1",
-  "referenceReading": "includesZero",
-  "spreadRatio": 0.59603,
-  "referenceDayHalfWidth": 1.30911,
+  "referenceReading": "positive",
+  "spreadRatio": 0.73555,
+  "referenceDayHalfWidth": 1.47248,
   "nCells": 54,
   "nDayDecisive": 54,
   "nonDecisiveShare": 0.0,
-  "nIntervalsDiffering": 38,
+  "nIntervalsDiffering": 115,
   "differing": [
    [
     "A0G0C0T0",
-    "day"
-   ],
-   [
-    "A0G1C0T0",
-    "day"
-   ],
-   [
-    "A0G1C0T0",
-    "week"
-   ],
-   [
-    "A0G1C0T2",
-    "day"
-   ],
-   [
-    "A0G1C1T0",
-    "day"
-   ],
-   [
-    "A0G1C1T0",
-    "week"
-   ],
-   [
-    "A0G2C0T0",
-    "day"
-   ],
-   [
-    "A0G2C1T0",
-    "day"
-   ],
-   [
-    "A1G0C0T0",
-    "day"
-   ],
-   [
-    "A1G0C0T0",
-    "week"
-   ],
-   [
-    "A1G0C0T0",
-    "M7"
-   ],
-   [
-    "A1G0C0T1",
-    "day"
-   ],
-   [
-    "A1G0C0T1",
-    "week"
-   ],
-   [
-    "A1G0C0T1",
-    "M7"
-   ],
-   [
-    "A1G0C0T1",
     "M14"
    ],
    [
-    "A1G0C0T2",
-    "day"
+    "A0G0C0T1",
+    "M14"
    ],
    [
-    "A1G0C0T2",
+    "A0G0C0T2",
     "week"
    ],
    [
-    "A1G0C0T2",
+    "A0G0C0T2",
     "M7"
+   ],
+   [
+    "A0G0C0T2",
+    "M14"
+   ],
+   [
+    "A0G0C1T0",
+    "week"
+   ],
+   [
+    "A0G0C1T0",
+    "M7"
+   ],
+   [
+    "A0G0C1T0",
+    "M14"
+   ],
+   [
+    "A0G0C1T1",
+    "week"
+   ],
+   [
+    "A0G0C1T1",
+    "M7"
+   ],
+   [
+    "A0G0C1T1",
+    "M14"
+   ],
+   [
+    "A0G0C1T2",
+    "day"
+   ],
+   [
+    "A0G0C1T2",
+    "week"
+   ],
+   [
+    "A0G0C1T2",
+    "M7"
+   ],
+   [
+    "A0G0C1T2",
+    "M14"
+   ],
+   [
+    "A0G0C2T0",
+    "day"
+   ],
+   [
+    "A0G0C2T0",
+    "week"
+   ],
+   [
+    "A0G0C2T0",
+    "M7"
+   ],
+   [
+    "A0G0C2T0",
+    "M14"
+   ],
+   [
+    "A0G0C2T1",
+    "day"
+   ],
+   [
+    "A0G0C2T1",
+    "week"
+   ],
+   [
+    "A0G0C2T1",
+    "M7"
+   ],
+   [
+    "A0G0C2T1",
+    "M14"
+   ],
+   [
+    "A0G0C2T2",
+    "day"
+   ],
+   [
+    "A0G0C2T2",
+    "week"
+   ],
+   [
+    "A0G0C2T2",
+    "M7"
+   ],
+   [
+    "A0G0C2T2",
+    "M14"
+   ],
+   [
+    "A0G1C1T2",
+    "week"
+   ],
+   [
+    "A0G1C1T2",
+    "M7"
+   ],
+   [
+    "A0G1C2T0",
+    "day"
+   ],
+   [
+    "A0G1C2T0",
+    "week"
+   ],
+   [
+    "A0G1C2T0",
+    "M7"
+   ],
+   [
+    "A0G1C2T1",
+    "day"
+   ],
+   [
+    "A0G1C2T1",
+    "week"
+   ],
+   [
+    "A0G1C2T1",
+    "M7"
+   ],
+   [
+    "A0G1C2T2",
+    "day"
+   ],
+   [
+    "A0G1C2T2",
+    "week"
+   ],
+   [
+    "A0G1C2T2",
+    "M7"
+   ],
+   [
+    "A0G2C0T0",
+    "M14"
+   ],
+   [
+    "A0G2C0T1",
+    "day"
+   ],
+   [
+    "A0G2C0T1",
+    "week"
+   ],
+   [
+    "A0G2C0T1",
+    "M7"
+   ],
+   [
+    "A0G2C0T1",
+    "M14"
+   ],
+   [
+    "A0G2C0T2",
+    "day"
+   ],
+   [
+    "A0G2C0T2",
+    "week"
+   ],
+   [
+    "A0G2C0T2",
+    "M7"
+   ],
+   [
+    "A0G2C0T2",
+    "M14"
+   ],
+   [
+    "A0G2C1T0",
+    "M7"
+   ],
+   [
+    "A0G2C1T0",
+    "M14"
+   ],
+   [
+    "A0G2C1T1",
+    "day"
+   ],
+   [
+    "A0G2C1T1",
+    "week"
+   ],
+   [
+    "A0G2C1T1",
+    "M7"
+   ],
+   [
+    "A0G2C1T1",
+    "M14"
+   ],
+   [
+    "A0G2C1T2",
+    "day"
+   ],
+   [
+    "A0G2C1T2",
+    "week"
+   ],
+   [
+    "A0G2C1T2",
+    "M7"
+   ],
+   [
+    "A0G2C1T2",
+    "M14"
+   ],
+   [
+    "A0G2C2T0",
+    "day"
+   ],
+   [
+    "A0G2C2T0",
+    "week"
+   ],
+   [
+    "A0G2C2T0",
+    "M7"
+   ],
+   [
+    "A0G2C2T0",
+    "M14"
+   ],
+   [
+    "A0G2C2T1",
+    "day"
+   ],
+   [
+    "A0G2C2T1",
+    "week"
+   ],
+   [
+    "A0G2C2T1",
+    "M7"
+   ],
+   [
+    "A0G2C2T1",
+    "M14"
+   ],
+   [
+    "A0G2C2T2",
+    "day"
+   ],
+   [
+    "A0G2C2T2",
+    "week"
+   ],
+   [
+    "A0G2C2T2",
+    "M7"
+   ],
+   [
+    "A0G2C2T2",
+    "M14"
    ],
    [
     "A1G0C1T0",
-    "day"
+    "M14"
    ],
    [
-    "A1G1C0T0",
-    "day"
-   ],
-   [
-    "A1G1C0T0",
-    "week"
-   ],
-   [
-    "A1G1C0T0",
+    "A1G0C1T2",
     "M7"
    ],
    [
-    "A1G1C0T1",
+    "A1G0C1T2",
+    "M14"
+   ],
+   [
+    "A1G0C2T0",
     "day"
    ],
    [
-    "A1G1C0T1",
+    "A1G0C2T0",
     "week"
    ],
    [
-    "A1G1C0T1",
+    "A1G0C2T0",
     "M7"
    ],
    [
-    "A1G1C0T2",
+    "A1G0C2T0",
+    "M14"
+   ],
+   [
+    "A1G0C2T1",
     "day"
    ],
    [
-    "A1G1C0T2",
+    "A1G0C2T1",
     "week"
    ],
    [
-    "A1G1C0T2",
+    "A1G0C2T1",
     "M7"
    ],
    [
-    "A1G1C1T0",
+    "A1G0C2T1",
+    "M14"
+   ],
+   [
+    "A1G0C2T2",
     "day"
    ],
    [
-    "A1G1C1T0",
+    "A1G0C2T2",
     "week"
    ],
    [
-    "A1G1C1T1",
+    "A1G0C2T2",
+    "M7"
+   ],
+   [
+    "A1G0C2T2",
+    "M14"
+   ],
+   [
+    "A1G1C2T0",
+    "day"
+   ],
+   [
+    "A1G1C2T0",
     "week"
+   ],
+   [
+    "A1G1C2T0",
+    "M7"
+   ],
+   [
+    "A1G1C2T1",
+    "day"
+   ],
+   [
+    "A1G1C2T1",
+    "week"
+   ],
+   [
+    "A1G1C2T1",
+    "M7"
+   ],
+   [
+    "A1G1C2T2",
+    "day"
+   ],
+   [
+    "A1G1C2T2",
+    "week"
+   ],
+   [
+    "A1G1C2T2",
+    "M7"
    ],
    [
     "A1G2C0T0",
-    "day"
-   ],
-   [
-    "A1G2C0T0",
-    "week"
-   ],
-   [
-    "A1G2C0T1",
-    "day"
-   ],
-   [
-    "A1G2C0T1",
-    "week"
-   ],
-   [
-    "A1G2C0T2",
-    "day"
-   ],
-   [
-    "A1G2C0T2",
-    "week"
+    "M14"
    ],
    [
     "A1G2C1T0",
+    "M14"
+   ],
+   [
+    "A1G2C1T1",
     "day"
+   ],
+   [
+    "A1G2C1T1",
+    "week"
+   ],
+   [
+    "A1G2C1T1",
+    "M7"
+   ],
+   [
+    "A1G2C1T1",
+    "M14"
+   ],
+   [
+    "A1G2C1T2",
+    "day"
+   ],
+   [
+    "A1G2C1T2",
+    "week"
+   ],
+   [
+    "A1G2C1T2",
+    "M7"
+   ],
+   [
+    "A1G2C1T2",
+    "M14"
+   ],
+   [
+    "A1G2C2T0",
+    "day"
+   ],
+   [
+    "A1G2C2T0",
+    "week"
+   ],
+   [
+    "A1G2C2T0",
+    "M7"
+   ],
+   [
+    "A1G2C2T0",
+    "M14"
+   ],
+   [
+    "A1G2C2T1",
+    "day"
+   ],
+   [
+    "A1G2C2T1",
+    "week"
+   ],
+   [
+    "A1G2C2T1",
+    "M7"
+   ],
+   [
+    "A1G2C2T1",
+    "M14"
+   ],
+   [
+    "A1G2C2T2",
+    "day"
+   ],
+   [
+    "A1G2C2T2",
+    "week"
+   ],
+   [
+    "A1G2C2T2",
+    "M7"
+   ],
+   [
+    "A1G2C2T2",
+    "M14"
    ]
   ],
   "l2Needs": "blind audit and Director decision before display"

@@ -2,18 +2,18 @@
  "milestone": "M550",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 717,
+  "cacheHits": 796,
   "extracted": 0,
   "noRaw": 0,
   "notOk": 14
  },
  "knownAnswer": {
   "n": {
-   "peakKw": 703,
-   "peakI": 703,
-   "t1PeakI": 497,
-   "t1PeakIFallbackSkipped": 180,
-   "peakDis": 703
+   "peakKw": 782,
+   "peakI": 782,
+   "t1PeakI": 537,
+   "t1PeakIFallbackSkipped": 214,
+   "peakDis": 782
   },
   "misses": {
    "peakKw": 0,
@@ -31,77 +31,77 @@
  "extractorSourceHash": "c20db1cb44d3b344",
  "summary": {
   "population": {
-   "akPlotted": 677,
-   "withExtraction": 677,
+   "akPlotted": 751,
+   "withExtraction": 751,
    "canonicalClean": null
   },
   "classKw": {
-   "cotimed": 313,
-   "nearby": 180,
-   "late": 184,
+   "cotimed": 324,
+   "nearby": 209,
+   "late": 218,
    "none": 0
   },
   "classI": {
-   "cotimed": 316,
-   "nearby": 181,
+   "cotimed": 332,
+   "nearby": 205,
    "late": 0,
-   "none": 180
+   "none": 214
   },
-  "nViewA": 677,
-  "nViewKw": 677,
-  "nViewKwWithin3s": 493,
+  "nViewA": 751,
+  "nViewKw": 751,
+  "nViewKwWithin3s": 533,
   "ageAbsKwS": {
-   "p50": 1.259,
-   "p90": 5.167,
-   "p99": 7.137
+   "p50": 1.467,
+   "p90": 5.095,
+   "p99": 7.134
   },
   "ageAbsIS": {
-   "p50": 1.217,
-   "p90": 5.085,
-   "p99": 7.137
+   "p50": 1.377,
+   "p90": 4.985,
+   "p99": 7.134
   },
   "vAgeKwS": {
-   "p50": -0.121,
+   "p50": -0.122,
    "p90": -0.06,
    "p99": -0.048
   },
   "gapS": {
    "p50": 0.0,
-   "p90": 0.889,
-   "p99": 714.669
+   "p90": 0.936,
+   "p99": 512.67
   },
-  "nGapOver3s": 51,
+  "nGapOver3s": 58,
   "noneShareByCadence": {
    "fast": {
-    "n": 264,
+    "n": 337,
     "noneShareKw": 0.0,
     "tiersKw": {
-     "cotimed": 70,
-     "nearby": 130,
-     "late": 64,
+     "cotimed": 81,
+     "nearby": 159,
+     "late": 97,
      "none": 0
     },
     "tiersI": {
-     "cotimed": 71,
-     "nearby": 130,
+     "cotimed": 87,
+     "nearby": 154,
      "late": 0,
-     "none": 63
+     "none": 96
     }
    },
    "slow": {
-    "n": 413,
+    "n": 414,
     "noneShareKw": 0.0,
     "tiersKw": {
      "cotimed": 243,
      "nearby": 50,
-     "late": 120,
+     "late": 121,
      "none": 0
     },
     "tiersI": {
      "cotimed": 245,
      "nearby": 51,
      "late": 0,
-     "none": 117
+     "none": 118
     }
    }
   },
@@ -112,8 +112,8 @@
     0.0,
     0.0
    ],
-   "nDrives": 484,
-   "nDays": 132
+   "nDrives": 522,
+   "nDays": 143
   },
   "absDt1": {
    "p50": 0.0,
@@ -122,44 +122,44 @@
   },
   "sensitivityTolerance": {
    "lateTier": {
-    "n": 184,
+    "n": 218,
     "bounds": "3 s < |age| <= 10 s",
     "absDt1VsPeakI": {
      "p50": 0.0,
-     "p90": 1.0,
-     "p99": 1.88
+     "p90": 1.6,
+     "p99": 2.0
     },
-    "nWithBothValues": 13,
+    "nWithBothValues": 15,
     "absAgeS": {
-     "p50": 4.569,
-     "p90": 6.69
+     "p50": 4.383,
+     "p90": 6.615
     }
    },
    "beyond10s": 0
   },
   "nTies": 0,
   "nChannel": {
-   "reg": 132,
-   "egc": 530,
-   "dual": 15
+   "reg": 142,
+   "egc": 590,
+   "dual": 19
   },
-  "globalMinIdDiagnosticDiffers": 2,
+  "globalMinIdDiagnosticDiffers": 3,
   "dischargePeak": {
    "tiersDis": {
-    "cotimed": 316,
-    "nearby": 209,
-    "late": 152,
+    "cotimed": 333,
+    "nearby": 238,
+    "late": 180,
     "none": 0
    },
    "tiersDisByCadence": {
     "fast": {
-     "cotimed": 74,
-     "nearby": 148,
-     "late": 42,
+     "cotimed": 90,
+     "nearby": 177,
+     "late": 70,
      "none": 0
     },
     "slow": {
-     "cotimed": 242,
+     "cotimed": 243,
      "nearby": 61,
      "late": 110,
      "none": 0
@@ -167,28 +167,28 @@
    }
   },
   "tiersAC": {
-   "cotimed": 316,
-   "nearby": 181,
-   "late": 180,
+   "cotimed": 332,
+   "nearby": 205,
+   "late": 214,
    "none": 0
   },
   "tiersACByCadence": {
    "fast": {
-    "n": 264,
+    "n": 337,
     "tiersAC": {
-     "cotimed": 71,
-     "nearby": 130,
-     "late": 63,
+     "cotimed": 87,
+     "nearby": 154,
+     "late": 96,
      "none": 0
     },
     "noneShareAC": 0.0
    },
    "slow": {
-    "n": 413,
+    "n": 414,
     "tiersAC": {
      "cotimed": 245,
      "nearby": 51,
-     "late": 117,
+     "late": 118,
      "none": 0
     },
     "noneShareAC": 0.0
@@ -198,17 +198,17 @@
   "noneShareAC": 0.0,
   "acVsLegacy": {
    "movedFallbackDrives": {
-    "n": 180,
-    "nDays": 66,
+    "n": 214,
+    "nDays": 75,
     "signedMedian": -1.0,
     "absMedian": 1.0,
     "absP90": 4.0,
-    "nMoved": 151,
+    "nMoved": 179,
     "maxSigned": 0.0
    },
    "movedNonFallbackDrives": {
-    "n": 497,
-    "nDays": 134,
+    "n": 537,
+    "nDays": 145,
     "signedMedian": 0.0,
     "absMedian": 0.0,
     "absP90": 0.0,
@@ -218,18 +218,18 @@
    "coldZoneAndPeak": {
     "coldBelowC": 20,
     "legacy": {
-     "nPoints": 677,
-     "nCold": 155,
-     "minT": 3.0
+     "nPoints": 751,
+     "nCold": 212,
+     "minT": -6.0
     },
     "within3s": {
-     "nPoints": 497,
-     "nCold": 101,
-     "minT": 3.0
+     "nPoints": 537,
+     "nCold": 132,
+     "minT": -6.0
     },
     "late": {
-     "nPoints": 180,
-     "nCold": 66
+     "nPoints": 214,
+     "nCold": 95
     },
     "highestCratePeak": {
      "cRate": 42.6,
@@ -239,21 +239,21 @@
      "ageS": 0.169
     },
     "likeForLike": {
-     "n": 677,
-     "legacyNCold": 155,
-     "tierRuleNCold": 167,
+     "n": 751,
+     "legacyNCold": 212,
+     "tierRuleNCold": 227,
      "byCadence": {
       "fast": {
-       "n": 264,
-       "legacyNCold": 95,
-       "within3sNCold": 69,
-       "lateNCold": 33
+       "n": 337,
+       "legacyNCold": 151,
+       "within3sNCold": 100,
+       "lateNCold": 61
       },
       "slow": {
-       "n": 413,
-       "legacyNCold": 60,
+       "n": 414,
+       "legacyNCold": 61,
        "within3sNCold": 32,
-       "lateNCold": 33
+       "lateNCold": 34
       }
      }
     },
@@ -263,8 +263,8 @@
    "note": "signed move = new x minus legacy x (T1_at_peak_Crate, the drive-maximum T1 for fallback drives)"
   }
  },
- "nKwViewX": 677,
- "nAcViewX": 677,
+ "nKwViewX": 751,
+ "nAcViewX": 751,
  "acConsistencyMisses": [],
- "rawListSha256": "2ef43c7fd16c480aad20caa12e8753f8ca0eb7f9b8a11db50b39888ca0f9f704"
+ "rawListSha256": "a7a1bbfa726e7e9f513fa29d23af9b4d62c3384c3855f6beb5724302f46ac550"
 }

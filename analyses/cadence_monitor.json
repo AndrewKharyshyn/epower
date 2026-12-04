@@ -66,26 +66,50 @@
    "reference_fast_median_s": 0.919,
    "reference_slow_median_s": 1.407,
    "slower_than_reference_slow": false
+  },
+  {
+   "action": "check the app PID / polling settings (HV-current channel); fast polling was re-activated on 2026-10-09 and is expected",
+   "after_fast_in_batch_or_before": true,
+   "first_slow_date": "2026-11-21",
+   "first_slow_file": "2026-11-21_15-22-49.csv",
+   "first_slow_time": "15:23:06.544",
+   "flag": "cadence_slow_while_fast_expected",
+   "median_interval_new_slow_s": 1.199,
+   "n_fast_new": 78,
+   "n_new": 79,
+   "n_slow_new": 1,
+   "recorded_with_last_file": "2026-12-01_08-21-19.csv",
+   "reference_fast_median_s": 0.94,
+   "reference_slow_median_s": 1.407,
+   "slower_than_reference_slow": false
   }
  ],
  "last_regime": "fast",
  "last_seen": [
-  "2026-11-20",
-  "09:29:50.448",
-  "2026-11-20_09-29-36.csv"
+  "2026-12-01",
+  "08:21:35.804",
+  "2026-12-01_08-21-19.csv"
  ],
  "last_update": {
   "flags": [
    {
-    "flag": "fast_polling_confirmed",
-    "info": true,
-    "median_interval_new_s": 0.94,
-    "n_fast_new": 52,
-    "n_new": 52
+    "action": "check the app PID / polling settings (HV-current channel); fast polling was re-activated on 2026-10-09 and is expected",
+    "after_fast_in_batch_or_before": true,
+    "first_slow_date": "2026-11-21",
+    "first_slow_file": "2026-11-21_15-22-49.csv",
+    "first_slow_time": "15:23:06.544",
+    "flag": "cadence_slow_while_fast_expected",
+    "median_interval_new_slow_s": 1.199,
+    "n_fast_new": 78,
+    "n_new": 79,
+    "n_slow_new": 1,
+    "reference_fast_median_s": 0.94,
+    "reference_slow_median_s": 1.407,
+    "slower_than_reference_slow": false
    }
   ],
-  "n_flags": 0,
-  "n_new_drives": 52
+  "n_flags": 1,
+  "n_new_drives": 79
  },
  "n_drives_at_bootstrap": 554,
  "rule": "regime per drive from the sidecar (fast: master I_sample_period_s < 1.05 s, M379a); flag = a new drive is slow while fast polling is expected (owner re-activated it 2026-10-09); report-only; thresholds fixed and not tuned (analyses/M396_spec.md)"

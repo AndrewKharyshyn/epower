@@ -2,8 +2,8 @@
  "milestone": "M606",
  "specRev": 1,
  "stats": {
-  "cacheHits": 665,
-  "extracted": 52,
+  "cacheHits": 717,
+  "extracted": 79,
   "noRaw": 0,
   "notOk": 0
  },
@@ -70,9 +70,9 @@
   "binS": 10.0
  },
  "population": {
-  "drives": 717,
-  "readable": 717,
-  "days": 141
+  "drives": 796,
+  "readable": 796,
+  "days": 152
  },
  "channels": {
   "intake": {
@@ -80,14 +80,14 @@
     "firstValidDate": "2026-05-11",
     "lastValidDate": "2026-08-24",
     "nValid": 270,
-    "nAfterLastValid": 439
+    "nAfterLastValid": 518
    },
    "byStratum": {
     "fast": {
-     "nDrives": 280,
-     "nDays": 56,
+     "nDrives": 358,
+     "nDays": 67,
      "flags": {
-      "absent": 98,
+      "absent": 176,
       "ok": 41,
       "empty": 141
      },
@@ -96,13 +96,13 @@
      "nSentinel100": 17526
     },
     "slow": {
-     "nDrives": 425,
-     "nDays": 88,
+     "nDrives": 426,
+     "nDays": 89,
      "flags": {
       "gappy": 19,
       "ok": 205,
       "empty": 200,
-      "absent": 1
+      "absent": 2
      },
      "medianOfDriveMedianIntervalS": 1.2735000000000554,
      "nOutOfWindow": 11528,
@@ -124,7 +124,7 @@
    "sensitivities": {
     "cov25": {
      "fast": {
-      "absent": 98,
+      "absent": 176,
       "ok": 41,
       "empty": 141
      },
@@ -132,7 +132,7 @@
       "gappy": 19,
       "ok": 205,
       "empty": 200,
-      "absent": 1
+      "absent": 2
      },
      "unknown": {
       "partial": 1,
@@ -142,7 +142,7 @@
     },
     "cov75": {
      "fast": {
-      "absent": 98,
+      "absent": 176,
       "ok": 41,
       "empty": 141
      },
@@ -151,7 +151,7 @@
       "ok": 204,
       "partial": 4,
       "empty": 200,
-      "absent": 1
+      "absent": 2
      },
      "unknown": {
       "partial": 1,
@@ -161,7 +161,7 @@
     },
     "gap30": {
      "fast": {
-      "absent": 98,
+      "absent": 176,
       "ok": 41,
       "empty": 141
      },
@@ -169,7 +169,7 @@
       "gappy": 39,
       "ok": 185,
       "empty": 200,
-      "absent": 1
+      "absent": 2
      },
      "unknown": {
       "partial": 1,
@@ -180,7 +180,7 @@
     },
     "gap120": {
      "fast": {
-      "absent": 98,
+      "absent": 176,
       "ok": 41,
       "empty": 141
      },
@@ -188,7 +188,7 @@
       "ok": 218,
       "gappy": 6,
       "empty": 200,
-      "absent": 1
+      "absent": 2
      },
      "unknown": {
       "partial": 1,
@@ -198,7 +198,7 @@
     },
     "windowV6": {
      "fast": {
-      "absent": 98,
+      "absent": 176,
       "ok": 41,
       "empty": 141
      },
@@ -206,7 +206,7 @@
       "gappy": 19,
       "ok": 205,
       "empty": 200,
-      "absent": 1
+      "absent": 2
      },
      "unknown": {
       "partial": 1,
@@ -216,7 +216,7 @@
     },
     "windowRev0": {
      "fast": {
-      "absent": 98,
+      "absent": 176,
       "ok": 41,
       "empty": 141
      },
@@ -224,7 +224,7 @@
       "gappy": 19,
       "ok": 205,
       "empty": 200,
-      "absent": 1
+      "absent": 2
      },
      "unknown": {
       "partial": 1,
@@ -237,31 +237,31 @@
   "engineCoolant": {
    "epoch": {
     "firstValidDate": "2026-05-11",
-    "lastValidDate": "2026-11-20",
-    "nValid": 710,
+    "lastValidDate": "2026-12-01",
+    "nValid": 789,
     "nAfterLastValid": 0
    },
    "byStratum": {
     "fast": {
-     "nDrives": 280,
-     "nDays": 56,
+     "nDrives": 358,
+     "nDays": 67,
      "flags": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
-     "medianOfDriveMedianIntervalS": 4.339500000000022,
+     "medianOfDriveMedianIntervalS": 4.614750000000029,
      "nOutOfWindow": 0,
      "nSentinel100": 0
     },
     "slow": {
-     "nDrives": 425,
-     "nDays": 88,
+     "nDrives": 426,
+     "nDays": 89,
      "flags": {
       "gappy": 20,
-      "ok": 404,
+      "ok": 405,
       "partial": 1
      },
-     "medianOfDriveMedianIntervalS": 4.301500000000004,
+     "medianOfDriveMedianIntervalS": 4.3462499999999835,
      "nOutOfWindow": 0,
      "nSentinel100": 0
     },
@@ -281,11 +281,11 @@
     "cov25": {
      "fast": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
      "slow": {
       "gappy": 20,
-      "ok": 404,
+      "ok": 405,
       "partial": 1
      },
      "unknown": {
@@ -296,11 +296,11 @@
     "cov75": {
      "fast": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
      "slow": {
       "gappy": 18,
-      "ok": 403,
+      "ok": 404,
       "partial": 4
      },
      "unknown": {
@@ -311,12 +311,12 @@
     "gap30": {
      "fast": {
       "partial": 2,
-      "ok": 277,
+      "ok": 355,
       "gappy": 1
      },
      "slow": {
       "gappy": 45,
-      "ok": 379,
+      "ok": 380,
       "partial": 1
      },
      "unknown": {
@@ -327,11 +327,11 @@
     "gap120": {
      "fast": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
      "slow": {
       "gappy": 9,
-      "ok": 415,
+      "ok": 416,
       "partial": 1
      },
      "unknown": {
@@ -342,11 +342,11 @@
     "windowV6": {
      "fast": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
      "slow": {
       "gappy": 20,
-      "ok": 404,
+      "ok": 405,
       "partial": 1
      },
      "unknown": {
@@ -357,11 +357,11 @@
     "windowRev0": {
      "fast": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
      "slow": {
       "gappy": 20,
-      "ok": 404,
+      "ok": 405,
       "partial": 1
      },
      "unknown": {
@@ -374,31 +374,31 @@
   "hvCoolant": {
    "epoch": {
     "firstValidDate": "2026-05-11",
-    "lastValidDate": "2026-11-20",
-    "nValid": 711,
+    "lastValidDate": "2026-12-01",
+    "nValid": 790,
     "nAfterLastValid": 0
    },
    "byStratum": {
     "fast": {
-     "nDrives": 280,
-     "nDays": 56,
+     "nDrives": 358,
+     "nDays": 67,
      "flags": {
       "gappy": 1,
-      "ok": 275,
+      "ok": 353,
       "partial": 4
      },
-     "medianOfDriveMedianIntervalS": 0.8637500000000085,
+     "medianOfDriveMedianIntervalS": 0.9635000000000744,
      "nOutOfWindow": 0,
      "nSentinel100": 0
     },
     "slow": {
-     "nDrives": 425,
-     "nDays": 88,
+     "nDrives": 426,
+     "nDays": 89,
      "flags": {
-      "ok": 408,
+      "ok": 409,
       "gappy": 17
      },
-     "medianOfDriveMedianIntervalS": 2.1389999999999816,
+     "medianOfDriveMedianIntervalS": 2.145499999999977,
      "nOutOfWindow": 12,
      "nSentinel100": 0
     },
@@ -419,11 +419,11 @@
     "cov25": {
      "fast": {
       "gappy": 1,
-      "ok": 275,
+      "ok": 353,
       "partial": 4
      },
      "slow": {
-      "ok": 408,
+      "ok": 409,
       "gappy": 17
      },
      "unknown": {
@@ -435,11 +435,11 @@
     "cov75": {
      "fast": {
       "gappy": 1,
-      "ok": 275,
+      "ok": 353,
       "partial": 4
      },
      "slow": {
-      "ok": 403,
+      "ok": 404,
       "gappy": 13,
       "partial": 9
      },
@@ -452,11 +452,11 @@
     "gap30": {
      "fast": {
       "gappy": 1,
-      "ok": 275,
+      "ok": 353,
       "partial": 4
      },
      "slow": {
-      "ok": 386,
+      "ok": 387,
       "gappy": 39
      },
      "unknown": {
@@ -468,11 +468,11 @@
     },
     "gap120": {
      "fast": {
-      "ok": 276,
+      "ok": 354,
       "partial": 4
      },
      "slow": {
-      "ok": 418,
+      "ok": 419,
       "gappy": 7
      },
      "unknown": {
@@ -484,11 +484,11 @@
     "windowV6": {
      "fast": {
       "gappy": 1,
-      "ok": 275,
+      "ok": 353,
       "partial": 4
      },
      "slow": {
-      "ok": 408,
+      "ok": 409,
       "gappy": 17
      },
      "unknown": {
@@ -500,11 +500,11 @@
     "windowRev0": {
      "fast": {
       "gappy": 1,
-      "ok": 275,
+      "ok": 353,
       "partial": 4
      },
      "slow": {
-      "ok": 408,
+      "ok": 409,
       "gappy": 17
      },
      "unknown": {
@@ -518,32 +518,32 @@
   "engineIntake": {
    "epoch": {
     "firstValidDate": "2026-05-11",
-    "lastValidDate": "2026-11-20",
-    "nValid": 491,
+    "lastValidDate": "2026-12-01",
+    "nValid": 570,
     "nAfterLastValid": 0
    },
    "byStratum": {
     "fast": {
-     "nDrives": 280,
-     "nDays": 56,
+     "nDrives": 358,
+     "nDays": 67,
      "flags": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
-     "medianOfDriveMedianIntervalS": 0.8640000000000185,
+     "medianOfDriveMedianIntervalS": 0.9030000000000484,
      "nOutOfWindow": 0,
      "nSentinel100": 0
     },
     "slow": {
-     "nDrives": 425,
-     "nDays": 88,
+     "nDrives": 426,
+     "nDays": 89,
      "flags": {
       "partial": 3,
       "absent": 219,
-      "ok": 202,
+      "ok": 203,
       "gappy": 1
      },
-     "medianOfDriveMedianIntervalS": 1.4367499999999964,
+     "medianOfDriveMedianIntervalS": 1.436000000000007,
      "nOutOfWindow": 0,
      "nSentinel100": 0
     },
@@ -563,12 +563,12 @@
     "cov25": {
      "fast": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
      "slow": {
       "partial": 3,
       "absent": 219,
-      "ok": 202,
+      "ok": 203,
       "gappy": 1
      },
      "unknown": {
@@ -579,12 +579,12 @@
     "cov75": {
      "fast": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
      "slow": {
       "partial": 3,
       "absent": 219,
-      "ok": 202,
+      "ok": 203,
       "gappy": 1
      },
      "unknown": {
@@ -595,14 +595,14 @@
     "gap30": {
      "fast": {
       "partial": 2,
-      "ok": 277,
+      "ok": 355,
       "gappy": 1
      },
      "slow": {
       "partial": 3,
       "absent": 219,
       "gappy": 6,
-      "ok": 197
+      "ok": 198
      },
      "unknown": {
       "partial": 5,
@@ -612,12 +612,12 @@
     "gap120": {
      "fast": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
      "slow": {
       "partial": 3,
       "absent": 219,
-      "ok": 202,
+      "ok": 203,
       "gappy": 1
      },
      "unknown": {
@@ -628,12 +628,12 @@
     "windowV6": {
      "fast": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
      "slow": {
       "partial": 3,
       "absent": 219,
-      "ok": 202,
+      "ok": 203,
       "gappy": 1
      },
      "unknown": {
@@ -644,12 +644,12 @@
     "windowRev0": {
      "fast": {
       "partial": 2,
-      "ok": 278
+      "ok": 356
      },
      "slow": {
       "partial": 3,
       "absent": 219,
-      "ok": 202,
+      "ok": 203,
       "gappy": 1
      },
      "unknown": {
@@ -1000,93 +1000,117 @@
    }
   },
   "2026-11|fast": {
-   "nDrives": 101,
-   "nDays": 19,
+   "nDrives": 176,
+   "nDays": 29,
    "flags": {
     "intake": {
      "empty": 4,
-     "absent": 97
+     "absent": 172
     },
     "engineCoolant": {
-     "ok": 101
+     "ok": 176
     },
     "hvCoolant": {
      "partial": 4,
-     "ok": 97
+     "ok": 172
     },
     "engineIntake": {
-     "ok": 101
+     "ok": 176
     }
    },
    "ledgerKinds": {
-    "pair": 99,
+    "pair": 174,
     "trapezoid": 2
    },
    "outcome": {
-    "rightCensored": 90,
-    "reached": 11
+    "rightCensored": 154,
+    "reached": 22
    }
   },
   "2026-11|slow": {
-   "nDrives": 10,
-   "nDays": 3,
+   "nDrives": 11,
+   "nDays": 4,
    "flags": {
     "intake": {
      "empty": 9,
-     "absent": 1
+     "absent": 2
     },
     "engineCoolant": {
      "gappy": 1,
-     "ok": 9
+     "ok": 10
     },
     "hvCoolant": {
-     "ok": 10
+     "ok": 11
     },
     "engineIntake": {
-     "ok": 10
+     "ok": 11
     }
    },
    "ledgerKinds": {
-    "pair": 10
+    "pair": 11
    },
    "outcome": {
     "reached": 3,
-    "rightCensored": 7
+    "rightCensored": 8
+   }
+  },
+  "2026-12|fast": {
+   "nDrives": 3,
+   "nDays": 1,
+   "flags": {
+    "intake": {
+     "absent": 3
+    },
+    "engineCoolant": {
+     "ok": 3
+    },
+    "hvCoolant": {
+     "ok": 3
+    },
+    "engineIntake": {
+     "ok": 3
+    }
+   },
+   "ledgerKinds": {
+    "pair": 3
+   },
+   "outcome": {
+    "rightCensored": 3
    }
   }
  },
  "matrixTotals": {
-  "drives": 717,
-  "readable": 717
+  "drives": 796,
+  "readable": 796
  },
  "manualLedger": {
   "kinds": {
    "trapezoidal": 28,
-   "endpointPair": 620,
+   "endpointPair": 699,
    "singleValue": 69
   },
   "sourceClass": {
-   "vehicle_uncalibrated": 717
+   "vehicle_uncalibrated": 796
   },
   "readingTimes": "inferred (not logged)",
   "freshness": "not observable from the committed ledger"
  },
  "ambientPid": {
-  "drivesWithColumn": 187,
-  "drivesWithValid": 187,
+  "drivesWithColumn": 250,
+  "drivesWithValid": 250,
   "role": "coverage only"
  },
  "reconciliation": {
   "outcomeVsThermalSupportLedger": {
    "mine": {
     "notEligible:distanceNotPositive": 3,
-    "rightCensored": 348,
+    "rightCensored": 416,
     "notEligible:noValidCoolant": 6,
-    "reached": 360
+    "reached": 371
    },
    "ledger": {
-    "reached": 360,
-    "rightCensored": 348,
+    "reached": 371,
+    "rightCensored": 416,
     "notEligible:distanceNotPositive": 3,
     "notEligible:noValidCoolant": 6
    },
@@ -1104,13 +1128,13 @@
     "equal": true
    },
    "nDrivesAfterLastValid": {
-    "raw": 439,
-    "meta": 439,
+    "raw": 518,
+    "meta": 518,
     "equal": true
    },
    "nDrivesNoValue": {
-    "raw": 447,
-    "meta": 447,
+    "raw": 526,
+    "meta": 526,
     "equal": true
    }
   },
@@ -1119,6 +1143,6 @@
   "ok": true
  },
  "outcomeRule": "M418 hvcEngine80C (tools/thermal_support_ledger.raw_record): reached = coolant >= WARM_ENGINE_C (80 C); no cold-start gate; excluded by rule = notEligible:<reason>",
- "sidecarRows": 717,
- "rawListSha256": "2ef43c7fd16c480aad20caa12e8753f8ca0eb7f9b8a11db50b39888ca0f9f704"
+ "sidecarRows": 796,
+ "rawListSha256": "a7a1bbfa726e7e9f513fa29d23af9b4d62c3384c3855f6beb5724302f46ac550"
 }

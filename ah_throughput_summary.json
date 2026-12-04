@@ -4,26 +4,26 @@
  "matchedSupport": {
   "max_abs_diff_kwh_charge": 5.0000000000105516e-05,
   "max_abs_diff_kwh_discharge": 4.999999999999449e-05,
-  "n_compared": 703,
-  "n_master": 717,
+  "n_compared": 782,
+  "n_master": 796,
   "n_no_pairs": 14,
   "n_raw_missing": 0,
-  "n_with_pairs": 703,
+  "n_with_pairs": 782,
   "null_pattern_mismatch": [],
   "ok": true,
   "outside_voltage_band": [],
   "over_tolerance": [],
   "rows_equal_to_master": true,
-  "v_equiv_median_V": 361.162
+  "v_equiv_median_V": 361.5015
  },
  "methodVersion": 1,
- "nDrivesWithPairs": 703,
+ "nDrivesWithPairs": 782,
  "status": "ok",
  "totals": {
-  "ahCharge": 2721.363,
-  "ahDischarge": 2644.0908,
-  "ahNet": -77.2723,
-  "ahThroughput": 5365.4538,
-  "kwhThroughputSameLoop": 1946.1869
+  "ahCharge": 2846.0862,
+  "ahDischarge": 2764.2214,
+  "ahNet": -81.8648,
+  "ahThroughput": 5610.3076,
+  "kwhThroughputSameLoop": 2035.5884
  }
 }

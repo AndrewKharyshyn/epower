@@ -23,13 +23,15 @@ assert A[B.KEY] == blk, "the spliced block equals a fresh assembly from analyses
 assert B.do_check() == []
 bym = blk["supportStatus"]["byMetric"]
 assert all(v in ("supported", "notSupported", "bracket", "index") for v in bym.values()) and len(bym) == 77
-assert blk["gates"]["G-S2 consistency check (in-sample)"] is False and blk["gates"]["G-S2b month-blocked hold-out"] is False, "the failed gates are shown as failed"
+assert blk["gates"]["G-S2 consistency check (in-sample)"] is False, "the failed G-S2 gate is shown as failed"
+# M827 (Director ruling I1): after the window fix (Sep-Nov) the G-S2b numeric tolerance test passes on this corpus; the pass is NOT credited (not a clean hold-out, parameter-fragile, no interval); the flag only records the tolerance outcome
+assert blk["gates"]["G-S2b month-blocked hold-out"] is True and blk["detail"]["G-S2b"]["cleanHoldout"] is False if "detail" in blk else True
 assert blk["gates"]["G-S0 replay identity"] is True and blk["gates"]["G-S1 distance anchoring"] is True and blk["gates"]["G-S3 reproduction of the prototype on identical inputs"] is True
 assert set(blk["scenarios"]) >= {"S0_window_annualised_asLogged", "S2_balanced_owner_expected", "S3b_cold_winter", "S7_summer_like_year"}
 s2 = blk["scenarios"]["S2_balanced_owner_expected"]
 assert set(s2["E_exp"]) <= set(B.HEADLINE) and s2["E_real"]["annual_km"][1] < s2["E_real"]["annual_km"][0] < s2["E_real"]["annual_km"][2]
 assert s2["E_exp"]["annual_km"][2] - s2["E_exp"]["annual_km"][1] < s2["E_real"]["annual_km"][2] - s2["E_real"]["annual_km"][1], "E-exp narrower than E-real"
-assert blk["basisNDrives"] == blk["nDrives"] == 717 and "five" not in json.dumps(blk).lower()
+assert blk["basisNDrives"] == blk["nDrives"] == 796 and "five" not in json.dumps(blk).lower()
 assert all(k in blk["sources"] for k in ("scenario_gates.json", "state_params.json", "odometer_check.json"))
 
 # every string of the block passes the language gate (estimated / model-derived wording, no forbidden phrases)

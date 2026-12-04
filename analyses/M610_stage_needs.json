@@ -105,6 +105,24 @@
    "stage": "engine_on_rule",
    "file": "rpm_opt_band_sidecar.csv",
    "status": "unreviewed"
+  },
+  {
+   "stage": "build_html",
+   "file": "tabtext/_precision_leaves.json",
+   "status": "unreviewed",
+   "note": "M828: surfaced by the .jsx closure walk (the dashboard source reads the previous run's copy); pending the Director review table, not a new dependency"
+  },
+  {
+   "stage": "build_html",
+   "file": "release_identity.json",
+   "status": "unreviewed",
+   "note": "M828: surfaced by the .jsx closure walk (the dashboard source reads the previous run's copy); pending the Director review table, not a new dependency"
+  },
+  {
+   "stage": "jsdom",
+   "file": "release_identity.json",
+   "status": "unreviewed",
+   "note": "M828: surfaced by the .jsx closure walk (the dashboard source reads the previous run's copy); pending the Director review table, not a new dependency"
   }
  ]
 }

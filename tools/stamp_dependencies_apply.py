@@ -70,6 +70,7 @@ def derive_all(A, cfg, deps, live_master, live_manifest, env, root, backfill=Fal
             live = SC.identity(d, live_master, cfg, root, raw_hash, raw_src)
             drift = [x for x in ("corpusHash", "configSectionHashes", "inputFileMd5") if json.dumps(live.get(x), sort_keys=True) != json.dumps(prior.get(x), sort_keys=True)]
             new, appended = SC.derive_stamp(s, copy.deepcopy(prior), milestone, "identity kept (producer not run)", now_iso)
+            carry_upstream_basis(s, new)          # M827: the same rule as below; a carried block keeps the master of its own basis as upstream hash also when its producer did not run in this run
             new["computedAt"], new["computedAtNote"] = computed_at, note
             if note is None:
                 new.pop("computedAtNote", None)

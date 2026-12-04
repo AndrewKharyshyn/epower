@@ -1400,6 +1400,146 @@
      "rule": "report-only (not a gate): bT sign flip, or |delta bT| > half the width of the bT day-clustered bootstrap CI"
     }
    }
+  },
+  {
+   "milestone": "M317",
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "generatedAtUtc": "2026-12-03T18:13:06.193841+00:00",
+   "gitCommit": "8fb1eb79c6ea22cb0b35d02474f777e59b05dc0b",
+   "codeKey": {
+    "m19b_sha256": "af4fd6a87847f6d386d20c3499e9690dfbb95593e3f451e60b7a2c86b22561e7",
+    "huber_slope_ci_sha256": "1026fea2720585756ce665e0d527811a82d61d762c11c77930c42eba96bf344a",
+    "python": "3.12.10",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scikit_learn": "1.8.0",
+    "SPREAD_T_REF": 25.0,
+    "epsilon": 1.35,
+    "max_iter": 500,
+    "n_boot": 4000,
+    "seed": 42
+   },
+   "data": {
+    "nRowsMaster": 796,
+    "nEligible": 761,
+    "nClean": 760,
+    "nDays": 148,
+    "exclusion": "ens_outlier_v2",
+    "keepSetSha256": "72c41ce8f2852f5744090a82268edd806e205b3fd87a43242880697db812029c"
+   },
+   "firstStage": {
+    "intercept": 23.139161642790555,
+    "bT": -0.22644999485208891,
+    "bI": 0.06179111790658473,
+    "I_ref": 92.65,
+    "n_iter": 40,
+    "scale": 2.939839129724529
+   },
+   "slopeI": {
+    "label": "OLS slope of the Huber-adjusted series; CI = day-clustered bootstrap with an OLS first stage (NOT a Huber-slope CI); months = days / 30.44",
+    "value": 0.902,
+    "ci95": [
+     0.6,
+     1.03
+    ],
+    "nClean": 760
+   },
+   "slopeII": {
+    "label": "second-stage Huber slope of the stored (0.1-rounded) adjusted series; months = total_seconds / (30.4375 x 86400)",
+    "point_slope_mv_per_month": 0.8217834510419781,
+    "n": 760,
+    "n_days": 148,
+    "seed": 42,
+    "headline": "S1",
+    "S1": {
+     "method": "S1 (day-clustered, two-stage; headline)",
+     "n_groups": 148,
+     "n_draws": 4000,
+     "failed_draws": 0,
+     "nonconverged_draws": 0,
+     "inconclusive": false,
+     "ci95": [
+      0.6182156009527997,
+      1.0804300673004434
+     ],
+     "half_width": 0.23110723317382187
+    },
+    "conditional": {
+     "method": "conditional (day-clustered, first stage held fixed; conservative sensitivity)",
+     "n_groups": 148,
+     "n_draws": 4000,
+     "failed_draws": 0,
+     "nonconverged_draws": 0,
+     "inconclusive": false,
+     "ci95": [
+      0.5057805192971038,
+      1.1844933519522978
+     ],
+     "half_width": 0.339356416327597,
+     "materially_wider_than_S1": true,
+     "half_width_ratio_to_S1": 1.4683937480760632
+    },
+    "S2": {
+     "method": "S2 (7-day blocks, conditional; uncalibrated)",
+     "n_groups": 28,
+     "n_draws": 4000,
+     "failed_draws": 0,
+     "nonconverged_draws": 0,
+     "inconclusive": false,
+     "ci95": [
+      0.322772484248679,
+      1.4600492817934987
+     ],
+     "half_width": 0.5686383987724098,
+     "materially_wider_than_S1": true,
+     "half_width_ratio_to_S1": 2.4604958960532484
+    },
+    "S2_S1": {
+     "method": "S2-S1 (7-day blocks, two-stage; uncalibrated)",
+     "n_groups": 28,
+     "n_draws": 4000,
+     "failed_draws": 0,
+     "nonconverged_draws": 0,
+     "inconclusive": false,
+     "ci95": [
+      0.5545852336131438,
+      1.244223789088551
+     ],
+     "half_width": 0.3448192777377036,
+     "materially_wider_than_S1": true,
+     "half_width_ratio_to_S1": 1.4920315258084367
+    }
+   },
+   "stability": {
+    "leaveLast8Days": {
+     "leftOutDays": [
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01"
+     ],
+     "nRows": 709,
+     "bT": -0.14727253236775995,
+     "bI": 0.05511293769510792,
+     "deltaBT": 0.07917746248432897,
+     "deltaBI": -0.006678180211476807
+    },
+    "bT_ci95_day_clustered_bootstrap": [
+     -0.31122444181834713,
+     -0.138403730230671
+    ],
+    "bT_bootstrap_failed_draws": 0,
+    "flag": {
+     "raised": false,
+     "bT_sign_flip": false,
+     "abs_deltaBT_gt_half_ci_width": false,
+     "rule": "report-only (not a gate): bT sign flip, or |delta bT| > half the width of the bT day-clustered bootstrap CI"
+    }
+   }
   }
  ]
 }

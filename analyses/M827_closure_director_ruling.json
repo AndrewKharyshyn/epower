@@ -1,0 +1,15 @@
+{
+ "milestone": "M827",
+ "date": "2026-12-02",
+ "role": "research-director (Opus), brief of the main session after the scoped blind audit",
+ "decision": "accept (escalations of the closure refresh), conditional",
+ "text": "Blind audit reproduced the 564-drive / 98-day closure (alpha* 0.6328 [0.6155, 0.6497], f_gen 0.5036, 41 infeasible; max difference 0.0002); the 485 pre-existing drives equal the published values. The nInfeasible 30->41 and variantMin 0.218->0.242 moves come from the 79 new cold-class drives plus the logger-app input-mapping change (new cold infeasible 11/79 vs old cold 9/77). The fuel-rate rename is equal sample for sample; the oil-temperature rename is assumed equivalent on indirect evidence only. Wording: closure diagnostics moved with the corpus (n=564, 98 days): new cold-class drives plus logger channel renames; never corrected/fixed/improved/validated; oil mapping 'assumed equivalent (indirect evidence)'; pooled alpha* within its interval, new-only subset differs, composition-confounded.",
+ "conditions": [
+  "Payload sensitivity row (gtrClosure.aliasSensitivity, oil rename off) script-written and shown beside the central value before the escalations are acknowledged.",
+  "Fuel-name precedence deterministic in code with a test (old column wins when both names are present).",
+  "State in the CHANGELOG whether VGT enters any GTR/closure input (it does not: not read by recon_engine, gtr_*, m639_fgen_mix, fuel_recon).",
+  "Recheck the oil-minus-coolant offset at the next warm-season ingestion on more than 30 warm new files.",
+  "CHANGELOG lists the new channel names verbatim, the audit JSON path, both rows (alias on/off), the deviation statement (input mapping changed; equivalence indirect for oil) and the M119-v2 carry."
+ ],
+ "ownerDecision": "none: no new Andrii approval exists or is implied"
+}

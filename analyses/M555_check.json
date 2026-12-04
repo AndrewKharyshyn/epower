@@ -2,15 +2,15 @@
  "milestone": "M555",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 717,
+  "cacheHits": 796,
   "extracted": 0,
   "noRaw": 0,
   "notOk": 6
  },
  "knownAnswer": {
   "n": {
-   "counts": 1970,
-   "resolutionAgrees": 589
+   "counts": 2128,
+   "resolutionAgrees": 747
   },
   "misses": {
    "counts": 0,
@@ -23,12 +23,12 @@
  },
  "extractorSourceHash": "064adf8a140c4918",
  "reconciliation": {
-  "rawFilesInRaw": 728,
-  "masterRows": 717,
-  "masterRowsWithRaw": 717,
+  "rawFilesInRaw": 807,
+  "masterRows": 796,
+  "masterRowsWithRaw": 796,
   "rawNotInMaster": 11,
   "eraCounts": {
-   "maxMin": 323,
+   "maxMin": 402,
    "maxMinG01": 385,
    "none": 6,
    "perCell": 3
@@ -39,7 +39,7 @@
    "comparison_only (typedExclusions)": 2,
    "unexplained": 0,
    "manifestRoles": {
-    "canonical": 717,
+    "canonical": 796,
     "comparison_only": 2,
     "auxiliary": 9,
     "derived": 2
@@ -47,19 +47,19 @@
   }
  },
  "packFilter": {
-  "packSamples": 763038,
+  "packSamples": 818800,
   "removed": 4,
   "removedShare": 5e-06
  },
  "strata": {
   "maxMin|fast": {
-   "nDrives": 94,
-   "nDays": 17,
+   "nDrives": 172,
+   "nDays": 28,
    "channels": {
     "[BMS] Max Cell Voltage (V)": {
-     "drivesWithSamples": 94,
+     "drivesWithSamples": 172,
      "coverageClassCounts": {
-      "complete": 94,
+      "complete": 172,
       "partial": 0,
       "sparse": 0
      },
@@ -67,19 +67,19 @@
      "rateRatioMedianOfDrives": 1.0,
      "exactCoTimedShareMedianOfDrives": 0.0,
      "offsetMedianS": 0.041,
-     "offsetP95OfDrivesS": 0.0808,
+     "offsetP95OfDrivesS": 0.083,
      "within0p25MedianOfDrives": 1.0,
-     "ageMedianS": 0.9,
-     "ageP95MedianOfDrivesS": 1.2477,
+     "ageMedianS": 0.9008,
+     "ageP95MedianOfDrivesS": 1.2606,
      "ageCensoredShareMedianOfDrives": 0.0019,
      "driveShareWithAgeP95Over3s": 0.0,
-     "carriedForwardShareMedianOfDrives": 0.0573,
+     "carriedForwardShareMedianOfDrives": 0.0616,
      "beyondLimitShareMedianOfDrives": 0.0
     },
     "[BMS] Min Cell Voltage (V)": {
-     "drivesWithSamples": 94,
+     "drivesWithSamples": 172,
      "coverageClassCounts": {
-      "complete": 94,
+      "complete": 172,
       "partial": 0,
       "sparse": 0
      },
@@ -87,66 +87,66 @@
      "rateRatioMedianOfDrives": 1.0,
      "exactCoTimedShareMedianOfDrives": 0.0,
      "offsetMedianS": 0.0855,
-     "offsetP95OfDrivesS": 0.1532,
-     "within0p25MedianOfDrives": 0.9966,
-     "ageMedianS": 0.8535,
-     "ageP95MedianOfDrivesS": 1.199,
+     "offsetP95OfDrivesS": 0.156,
+     "within0p25MedianOfDrives": 0.9969,
+     "ageMedianS": 0.855,
+     "ageP95MedianOfDrivesS": 1.2111,
      "ageCensoredShareMedianOfDrives": 0.0019,
      "driveShareWithAgeP95Over3s": 0.0,
-     "carriedForwardShareMedianOfDrives": 0.0585,
+     "carriedForwardShareMedianOfDrives": 0.0612,
      "beyondLimitShareMedianOfDrives": 0.0
     }
    },
    "maxMinConsistency": {
     "statistic": "day-clustered pooled share of Max < Min - resolution among paired samples",
     "polling": {
-     "share": 0.005814,
+     "share": 0.005981,
      "ci95": [
-      0.004675,
-      0.00677
+      0.005271,
+      0.006659
      ],
-     "pairs": 74819,
-     "violations": 435,
-     "nDrives": 94,
-     "nDays": 17
+     "pairs": 130240,
+     "violations": 779,
+     "nDrives": 172,
+     "nDays": 28
     },
-    "unmatchedMax": 6,
+    "unmatchedMax": 9,
     "unmatchedMin": 1,
     "nearest0.25": {
-     "share": 0.005802,
+     "share": 0.005975,
      "ci95": [
-      0.004677,
-      0.006744
+      0.005271,
+      0.006647
      ],
-     "pairs": 74797,
-     "violations": 434,
-     "nDrives": 94,
-     "nDays": 17,
+     "pairs": 130200,
+     "violations": 778,
+     "nDrives": 172,
+     "nDays": 28,
      "reuse": 0
     },
     "nearest0.5": {
-     "share": 0.005814,
+     "share": 0.005982,
      "ci95": [
-      0.004676,
-      0.006771
+      0.005271,
+      0.00666
      ],
-     "pairs": 74816,
-     "violations": 435,
-     "nDrives": 94,
-     "nDays": 17,
+     "pairs": 130232,
+     "violations": 779,
+     "nDrives": 172,
+     "nDays": 28,
      "reuse": 0
     },
     "nearest1.5": {
-     "share": 0.005814,
+     "share": 0.005981,
      "ci95": [
-      0.004675,
-      0.00677
+      0.00527,
+      0.006659
      ],
-     "pairs": 74825,
-     "violations": 435,
-     "nDrives": 94,
-     "nDays": 17,
-     "reuse": 7
+     "pairs": 130249,
+     "violations": 779,
+     "nDrives": 172,
+     "nDays": 28,
+     "reuse": 12
     }
    },
    "completeSetDriveShare": {
@@ -160,13 +160,13 @@
    "otherChannels": {}
   },
   "maxMin|slow": {
-   "nDrives": 223,
-   "nDays": 55,
+   "nDrives": 224,
+   "nDays": 56,
    "channels": {
     "[BMS] Max Cell Voltage (V)": {
-     "drivesWithSamples": 223,
+     "drivesWithSamples": 224,
      "coverageClassCounts": {
-      "complete": 223,
+      "complete": 224,
       "partial": 0,
       "sparse": 0
      },
@@ -176,83 +176,83 @@
      "offsetMedianS": 0.047,
      "offsetP95OfDrivesS": 0.085,
      "within0p25MedianOfDrives": 0.9996,
-     "ageMedianS": 1.2265,
-     "ageP95MedianOfDrivesS": 1.889,
-     "ageCensoredShareMedianOfDrives": 0.0015,
-     "driveShareWithAgeP95Over3s": 0.0852,
-     "carriedForwardShareMedianOfDrives": 0.2583,
+     "ageMedianS": 1.2263,
+     "ageP95MedianOfDrivesS": 1.8844,
+     "ageCensoredShareMedianOfDrives": 0.0016,
+     "driveShareWithAgeP95Over3s": 0.0848,
+     "carriedForwardShareMedianOfDrives": 0.2553,
      "beyondLimitShareMedianOfDrives": 0.0
     },
     "[BMS] Min Cell Voltage (V)": {
-     "drivesWithSamples": 223,
+     "drivesWithSamples": 224,
      "coverageClassCounts": {
-      "complete": 223,
+      "complete": 224,
       "partial": 0,
       "sparse": 0
      },
      "coverageMedianOfDrives": 1.0,
      "rateRatioMedianOfDrives": 1.0,
      "exactCoTimedShareMedianOfDrives": 0.0,
-     "offsetMedianS": 0.0865,
+     "offsetMedianS": 0.0867,
      "offsetP95OfDrivesS": 0.168,
-     "within0p25MedianOfDrives": 0.9925,
-     "ageMedianS": 1.181,
-     "ageP95MedianOfDrivesS": 1.8271,
-     "ageCensoredShareMedianOfDrives": 0.0015,
-     "driveShareWithAgeP95Over3s": 0.0762,
-     "carriedForwardShareMedianOfDrives": 0.2583,
+     "within0p25MedianOfDrives": 0.9924,
+     "ageMedianS": 1.1795,
+     "ageP95MedianOfDrivesS": 1.827,
+     "ageCensoredShareMedianOfDrives": 0.0016,
+     "driveShareWithAgeP95Over3s": 0.0759,
+     "carriedForwardShareMedianOfDrives": 0.2553,
      "beyondLimitShareMedianOfDrives": 0.0
     }
    },
    "maxMinConsistency": {
     "statistic": "day-clustered pooled share of Max < Min - resolution among paired samples",
     "polling": {
-     "share": 0.006928,
+     "share": 0.006936,
      "ci95": [
-      0.006224,
-      0.007674
+      0.006256,
+      0.007651
      ],
-     "pairs": 320875,
-     "violations": 2223,
-     "nDrives": 223,
-     "nDays": 55
+     "pairs": 321210,
+     "violations": 2228,
+     "nDrives": 224,
+     "nDays": 56
     },
     "unmatchedMax": 19,
     "unmatchedMin": 19,
     "nearest0.25": {
-     "share": 0.006913,
+     "share": 0.006921,
      "ci95": [
-      0.00621,
-      0.00766
+      0.006246,
+      0.007629
      ],
-     "pairs": 320552,
-     "violations": 2216,
-     "nDrives": 223,
-     "nDays": 55,
+     "pairs": 320887,
+     "violations": 2221,
+     "nDrives": 224,
+     "nDays": 56,
      "reuse": 6
     },
     "nearest0.5": {
-     "share": 0.006929,
+     "share": 0.006937,
      "ci95": [
-      0.006225,
-      0.007675
+      0.006256,
+      0.007652
      ],
-     "pairs": 320832,
-     "violations": 2223,
-     "nDrives": 223,
-     "nDays": 55,
+     "pairs": 321167,
+     "violations": 2228,
+     "nDrives": 224,
+     "nDays": 56,
      "reuse": 6
     },
     "nearest1.5": {
-     "share": 0.006931,
+     "share": 0.006939,
      "ci95": [
-      0.006228,
-      0.007676
+      0.006261,
+      0.007657
      ],
-     "pairs": 320882,
-     "violations": 2224,
-     "nDrives": 223,
-     "nDays": 55,
+     "pairs": 321217,
+     "violations": 2229,
+     "nDrives": 224,
+     "nDays": 56,
      "reuse": 11
     }
    },
@@ -690,10 +690,10 @@
    ]
   }
  ],
- "unknownCadenceDriveSharePct": 0.71,
+ "unknownCadenceDriveSharePct": 0.64,
  "resolutionCrossCheck": [
-  589,
+  747,
   0
  ],
- "rawListSha256": "2ef43c7fd16c480aad20caa12e8753f8ca0eb7f9b8a11db50b39888ca0f9f704"
+ "rawListSha256": "a7a1bbfa726e7e9f513fa29d23af9b4d62c3384c3855f6beb5724302f46ac550"
 }

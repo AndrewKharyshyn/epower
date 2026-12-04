@@ -1,22 +1,22 @@
 {
  "milestone": "M362",
  "mode": "--splice",
- "nDrives": 714,
+ "nDrives": 793,
  "control": {
   "knownAnswerMismatches": [],
   "pooledVsM343": {
    "urban": {
-    "pooledRecomputed": 97.333,
-    "M343": 97.30543,
-    "nHere": 618,
-    "nM343": 616,
+    "pooledRecomputed": 97.568,
+    "M343": 97.54356,
+    "nHere": 696,
+    "nM343": 694,
     "ok": true
    },
    "mixed": {
-    "pooledRecomputed": 72.838,
-    "M343": 72.83763,
-    "nHere": 34,
-    "nM343": 34,
+    "pooledRecomputed": 72.048,
+    "M343": 72.04824,
+    "nHere": 35,
+    "nM343": 35,
     "ok": true
    },
    "mixed_highway": {
@@ -38,26 +38,26 @@
  "summary": {
   "all": {
    "urban": {
-    "n": 618,
-    "nDays": 130,
-    "p10": 41.7,
-    "p25": 58.8,
-    "median": 90.9,
-    "p75": 129.2,
-    "p90": 170.4,
-    "nShort": 181,
+    "n": 696,
+    "nDays": 141,
+    "p10": 40.0,
+    "p25": 55.6,
+    "median": 88.6,
+    "p75": 129.1,
+    "p90": 173.9,
+    "nShort": 210,
     "shortKm": 2.0,
     "maxDrive": "2026-09-27_17-49-23.csv",
     "maxKm": 1.2
    },
    "mixed": {
-    "n": 34,
-    "nDays": 28,
-    "p10": 42.4,
-    "p25": 57.9,
-    "median": 70.6,
-    "p75": 85.3,
-    "p90": 101.9,
+    "n": 35,
+    "nDays": 29,
+    "p10": 40.5,
+    "p25": 57.1,
+    "median": 69.8,
+    "p75": 84.6,
+    "p90": 101.8,
     "nShort": 0,
     "shortKm": 2.0,
     "maxDrive": "2026-10-08_08-34-36.csv",
@@ -201,22 +201,22 @@
  },
  "sensitivityExcludingShort": {
   "urban": {
-   "nShort": 181,
-   "shortShare": 0.293,
-   "median": 90.9,
-   "pooled": 97.33,
-   "medianExcludingShort": 91.6,
-   "pooledExcludingShort": 97.34,
-   "nExcludingShort": 437
+   "nShort": 210,
+   "shortShare": 0.302,
+   "median": 88.6,
+   "pooled": 97.57,
+   "medianExcludingShort": 90.9,
+   "pooledExcludingShort": 97.82,
+   "nExcludingShort": 486
   },
   "mixed": {
    "nShort": 0,
    "shortShare": 0.0,
-   "median": 70.6,
-   "pooled": 72.84,
-   "medianExcludingShort": 70.6,
-   "pooledExcludingShort": 72.84,
-   "nExcludingShort": 34
+   "median": 69.8,
+   "pooled": 72.05,
+   "medianExcludingShort": 69.8,
+   "pooledExcludingShort": 72.05,
+   "nExcludingShort": 35
   },
   "mixed_highway": {
    "nShort": 0,

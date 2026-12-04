@@ -169,7 +169,7 @@ def main(argv=None):
         g["acceptedFailures"] = {"ruling": "Director M713 option A; gate exit code accepts the pre-ruled failure pattern, gate results unchanged", "gates": sorted(k for k in ("G-S2", "G-S2b") if g[k]["pass"] is False),
                                  "relErrors": {k: {nm: {"x": g[k][nm]["relError"], "baseline": BASE[k][nm + "_relError"], "diff": round(g[k][nm]["relError"] - BASE[k][nm + "_relError"], 4), "direction": "toward zero" if abs(g[k][nm]["relError"]) < abs(BASE[k][nm + "_relError"]) else "away from zero or equal"} for nm in ("startsBelow15C", "ahShare_ge35")} for k in ("G-S2", "G-S2b")}, "masterMd5": hashlib.md5(open(os.path.join(ROOT, "drive_master.csv"), "rb").read()).hexdigest()}
         json.dump(g, open(os.path.join(a.dir, "scenario_gates.json"), "w", encoding="utf-8"), indent=1)
-        print("[scenario_gates] failure pattern equals the accepted M713 pattern: exit 0 (G-S2 / G-S2b stay FAILED)")
+        print("[scenario_gates] failure pattern equals the accepted pattern: exit 0 (pass states: " + ", ".join("%s %s" % (k, "pass" if g[k]["pass"] else "FAILED") for k in ("G-S2", "G-S2b")) + "; a G-S2b pass is not credited, M827 Director ruling I1)")
         return 0
     fails = [k for k, v in g.items() if isinstance(v, dict) and v.get("pass") is False]
     if not fails:

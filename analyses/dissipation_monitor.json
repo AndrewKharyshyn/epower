@@ -10389,6 +10389,3164 @@
     "PUB": 2
    }
   },
+  "2026-11-21_09-46-52.csv": {
+   "T_pack": 9.4,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_09-46-52.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -37.2,
+     "dur_s": 13,
+     "end_s": 530.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1604.4,
+     "rpm_slope_per_s": 21.78,
+     "soc_mean": 82.0,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 517.0
+    }
+   ],
+   "grid_s": 1162,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": 16.1,
+     "dur_s": 3,
+     "end_s": 543.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2319.7,
+     "rpm_slope_per_s": -122.0,
+     "soc_mean": 80.2,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 540.0
+    },
+    {
+     "I_mean": -10.7,
+     "dur_s": 3,
+     "end_s": 590.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2298.0,
+     "rpm_slope_per_s": -113.0,
+     "soc_mean": 79.0,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 587.0
+    },
+    {
+     "I_mean": -5.6,
+     "dur_s": 3,
+     "end_s": 851.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2098.0,
+     "rpm_slope_per_s": -57.0,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 848.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-21_12-05-35.csv": {
+   "T_pack": 12.8,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_12-05-35.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 243,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-21_12-12-20.csv": {
+   "T_pack": 13.9,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_12-12-20.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 218,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-21_14-40-18.csv": {
+   "T_pack": 13.1,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_14-40-18.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 293,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-21_15-09-11.csv": {
+   "T_pack": 15.5,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_15-09-11.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 227,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-21_15-22-49.csv": {
+   "T_pack": 15.2,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_15-22-49.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 422,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-21_15-40-22.csv": {
+   "T_pack": 16.8,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_15-40-22.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 397,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 3,
+    "PUB": 3
+   }
+  },
+  "2026-11-21_15-51-24.csv": {
+   "T_pack": 19.3,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_15-51-24.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 839,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-21_17-02-58.csv": {
+   "T_pack": 19.6,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_17-02-58.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 337,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-21_17-56-52.csv": {
+   "T_pack": 20.1,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_17-56-52.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 1088,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-21_21-57-53.csv": {
+   "T_pack": 14.3,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-21",
+   "detector_version": 2,
+   "file": "2026-11-21_21-57-53.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 500,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-22_05-46-08.csv": {
+   "T_pack": 6.2,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-22",
+   "detector_version": 2,
+   "file": "2026-11-22_05-46-08.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": 1.3,
+     "dur_s": 10,
+     "end_s": 778.0,
+     "fuel_mean": 0.01,
+     "rpm_mean": 1843.1,
+     "rpm_slope_per_s": -11.06,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 768.0
+    },
+    {
+     "I_mean": -2.3,
+     "dur_s": 14,
+     "end_s": 884.0,
+     "fuel_mean": 0.01,
+     "rpm_mean": 1539.6,
+     "rpm_slope_per_s": -0.12,
+     "soc_mean": 79.0,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 870.0
+    }
+   ],
+   "grid_s": 1066,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": 3.4,
+     "dur_s": 3,
+     "end_s": 744.0,
+     "fuel_mean": 0.63,
+     "rpm_mean": 2277.0,
+     "rpm_slope_per_s": -140.0,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 741.0
+    },
+    {
+     "I_mean": -5.7,
+     "dur_s": 3,
+     "end_s": 857.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2102.3,
+     "rpm_slope_per_s": -89.5,
+     "soc_mean": 79.0,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 854.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-22_13-25-29.csv": {
+   "T_pack": 4.4,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-22",
+   "detector_version": 2,
+   "file": "2026-11-22_13-25-29.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 289,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-22_13-43-41.csv": {
+   "T_pack": 5.6,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-22",
+   "detector_version": 2,
+   "file": "2026-11-22_13-43-41.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 232,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-22_13-59-57.csv": {
+   "T_pack": 7.6,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-22",
+   "detector_version": 2,
+   "file": "2026-11-22_13-59-57.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 295,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-22_14-13-57.csv": {
+   "T_pack": 11.3,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-22",
+   "detector_version": 2,
+   "file": "2026-11-22_14-13-57.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 534,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": 23.8,
+     "dur_s": 9,
+     "end_s": 470.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2587.4,
+     "rpm_slope_per_s": -98.31,
+     "soc_mean": 80.1,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 461.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-22_15-00-53.csv": {
+   "T_pack": 15.4,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-22",
+   "detector_version": 2,
+   "file": "2026-11-22_15-00-53.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 821,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": 1.2,
+     "dur_s": 7,
+     "end_s": 270.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2664.0,
+     "rpm_slope_per_s": -34.43,
+     "soc_mean": 80.0,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 263.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-22_16-00-47.csv": {
+   "T_pack": 19.8,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-22",
+   "detector_version": 2,
+   "file": "2026-11-22_16-00-47.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": 58.6,
+     "dur_s": 13,
+     "end_s": 404.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1499.5,
+     "rpm_slope_per_s": 0.12,
+     "soc_mean": 74.9,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 391.0
+    }
+   ],
+   "grid_s": 1366,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": -16.7,
+     "dur_s": 3,
+     "end_s": 238.0,
+     "fuel_mean": 0.98,
+     "rpm_mean": 3018.3,
+     "rpm_slope_per_s": 269.0,
+     "soc_mean": 79.8,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 235.0
+    },
+    {
+     "I_mean": -3.6,
+     "dur_s": 10,
+     "end_s": 258.0,
+     "fuel_mean": 0.68,
+     "rpm_mean": 2859.4,
+     "rpm_slope_per_s": -18.17,
+     "soc_mean": 79.8,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 248.0
+    },
+    {
+     "I_mean": -15.2,
+     "dur_s": 5,
+     "end_s": 275.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2718.4,
+     "rpm_slope_per_s": 53.05,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 270.0
+    },
+    {
+     "I_mean": -0.9,
+     "dur_s": 10,
+     "end_s": 286.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2711.6,
+     "rpm_slope_per_s": -46.97,
+     "soc_mean": 79.3,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 276.0
+    },
+    {
+     "I_mean": 6.9,
+     "dur_s": 3,
+     "end_s": 290.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2398.0,
+     "rpm_slope_per_s": 31.5,
+     "soc_mean": 79.0,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 287.0
+    },
+    {
+     "I_mean": -19.6,
+     "dur_s": 5,
+     "end_s": 304.0,
+     "fuel_mean": 0.69,
+     "rpm_mean": 2347.6,
+     "rpm_slope_per_s": -71.7,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 299.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [
+    {
+     "I_mean": -3.6,
+     "dur_s": 10,
+     "end_s": 258.0,
+     "fuel_mean": 0.68,
+     "rpm_mean": 2859.4,
+     "rpm_slope_per_s": -18.17,
+     "soc_mean": 79.8,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 248.0
+    }
+   ],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-22_18-11-03.csv": {
+   "T_pack": 20.2,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-22",
+   "detector_version": 2,
+   "file": "2026-11-22_18-11-03.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 423,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-22_19-33-55.csv": {
+   "T_pack": 19.6,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-22",
+   "detector_version": 2,
+   "file": "2026-11-22_19-33-55.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 436,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-22_20-02-53.csv": {
+   "T_pack": 20.9,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-22",
+   "detector_version": 2,
+   "file": "2026-11-22_20-02-53.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 363,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": -13.1,
+     "dur_s": 3,
+     "end_s": 201.0,
+     "fuel_mean": 1.92,
+     "rpm_mean": 2497.7,
+     "rpm_slope_per_s": 399.5,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 198.0
+    },
+    {
+     "I_mean": 16.6,
+     "dur_s": 4,
+     "end_s": 219.0,
+     "fuel_mean": 0.55,
+     "rpm_mean": 2703.5,
+     "rpm_slope_per_s": -129.2,
+     "soc_mean": 79.9,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 215.0
+    },
+    {
+     "I_mean": 26.0,
+     "dur_s": 5,
+     "end_s": 236.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2447.8,
+     "rpm_slope_per_s": -3.7,
+     "soc_mean": 78.9,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 231.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-23_07-46-29.csv": {
+   "T_pack": 5.1,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-23",
+   "detector_version": 2,
+   "file": "2026-11-23_07-46-29.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 494,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-23_08-02-40.csv": {
+   "T_pack": 7.8,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-23",
+   "detector_version": 2,
+   "file": "2026-11-23_08-02-40.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 273,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-23_08-09-34.csv": {
+   "T_pack": 8.8,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-23",
+   "detector_version": 2,
+   "file": "2026-11-23_08-09-34.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 882,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-23_20-58-34.csv": {
+   "T_pack": 9.3,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-23",
+   "detector_version": 2,
+   "file": "2026-11-23_20-58-34.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -4.3,
+     "dur_s": 10,
+     "end_s": 957.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1780.0,
+     "rpm_slope_per_s": -12.41,
+     "soc_mean": 79.4,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 947.0
+    }
+   ],
+   "grid_s": 1844,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": 2.0,
+     "dur_s": 4,
+     "end_s": 743.0,
+     "fuel_mean": 0.49,
+     "rpm_mean": 2255.1,
+     "rpm_slope_per_s": -84.25,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 739.0
+    },
+    {
+     "I_mean": -0.8,
+     "dur_s": 6,
+     "end_s": 808.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2180.0,
+     "rpm_slope_per_s": -39.49,
+     "soc_mean": 78.8,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 802.0
+    },
+    {
+     "I_mean": -3.2,
+     "dur_s": 6,
+     "end_s": 819.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2352.3,
+     "rpm_slope_per_s": -2.51,
+     "soc_mean": 79.0,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 813.0
+    },
+    {
+     "I_mean": 22.0,
+     "dur_s": 4,
+     "end_s": 841.0,
+     "fuel_mean": 1.16,
+     "rpm_mean": 2319.0,
+     "rpm_slope_per_s": -162.2,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 837.0
+    },
+    {
+     "I_mean": 11.6,
+     "dur_s": 4,
+     "end_s": 898.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2658.2,
+     "rpm_slope_per_s": -85.9,
+     "soc_mean": 79.4,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 894.0
+    },
+    {
+     "I_mean": -2.8,
+     "dur_s": 4,
+     "end_s": 903.0,
+     "fuel_mean": 1.09,
+     "rpm_mean": 2343.5,
+     "rpm_slope_per_s": 29.0,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 899.0
+    },
+    {
+     "I_mean": 3.1,
+     "dur_s": 4,
+     "end_s": 916.0,
+     "fuel_mean": 0.83,
+     "rpm_mean": 2164.8,
+     "rpm_slope_per_s": -53.9,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 912.0
+    },
+    {
+     "I_mean": -1.0,
+     "dur_s": 3,
+     "end_s": 944.0,
+     "fuel_mean": 0.63,
+     "rpm_mean": 2201.0,
+     "rpm_slope_per_s": -72.75,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 941.0
+    },
+    {
+     "I_mean": -0.1,
+     "dur_s": 5,
+     "end_s": 1000.0,
+     "fuel_mean": 0.87,
+     "rpm_mean": 2266.0,
+     "rpm_slope_per_s": -21.2,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 995.0
+    },
+    {
+     "I_mean": -18.2,
+     "dur_s": 3,
+     "end_s": 1037.0,
+     "fuel_mean": 0.25,
+     "rpm_mean": 2510.3,
+     "rpm_slope_per_s": -122.0,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 1034.0
+    },
+    {
+     "I_mean": 6.0,
+     "dur_s": 3,
+     "end_s": 1041.0,
+     "fuel_mean": 0.65,
+     "rpm_mean": 2388.0,
+     "rpm_slope_per_s": -225.5,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 1038.0
+    },
+    {
+     "I_mean": 10.3,
+     "dur_s": 4,
+     "end_s": 1056.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2338.0,
+     "rpm_slope_per_s": -58.4,
+     "soc_mean": 78.1,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 1052.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-23_21-41-38.csv": {
+   "T_pack": 15.3,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-23",
+   "detector_version": 2,
+   "file": "2026-11-23_21-41-38.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 516,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-24_07-52-32.csv": {
+   "T_pack": 6.0,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-24",
+   "detector_version": 2,
+   "file": "2026-11-24_07-52-32.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -3.3,
+     "dur_s": 12,
+     "end_s": 553.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1604.1,
+     "rpm_slope_per_s": -19.41,
+     "soc_mean": 79.4,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 541.0
+    },
+    {
+     "I_mean": -5.3,
+     "dur_s": 13,
+     "end_s": 603.0,
+     "fuel_mean": 0.02,
+     "rpm_mean": 1580.6,
+     "rpm_slope_per_s": -23.51,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 590.0
+    }
+   ],
+   "grid_s": 764,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-24_08-11-37.csv": {
+   "T_pack": 8.5,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-24",
+   "detector_version": 2,
+   "file": "2026-11-24_08-11-37.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 262,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-24_08-26-14.csv": {
+   "T_pack": 10.1,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-24",
+   "detector_version": 2,
+   "file": "2026-11-24_08-26-14.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 921,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-24_20-50-21.csv": {
+   "T_pack": 14.0,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-24",
+   "detector_version": 2,
+   "file": "2026-11-24_20-50-21.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -12.9,
+     "dur_s": 14,
+     "end_s": 1300.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1548.1,
+     "rpm_slope_per_s": -18.81,
+     "soc_mean": 79.1,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 1286.0
+    }
+   ],
+   "grid_s": 2948,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": 3.6,
+     "dur_s": 4,
+     "end_s": 717.0,
+     "fuel_mean": 0.14,
+     "rpm_mean": 2280.5,
+     "rpm_slope_per_s": -94.0,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 713.0
+    },
+    {
+     "I_mean": 10.9,
+     "dur_s": 4,
+     "end_s": 758.0,
+     "fuel_mean": 0.2,
+     "rpm_mean": 2242.0,
+     "rpm_slope_per_s": -161.2,
+     "soc_mean": 79.9,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 754.0
+    },
+    {
+     "I_mean": -3.2,
+     "dur_s": 4,
+     "end_s": 820.0,
+     "fuel_mean": 0.38,
+     "rpm_mean": 2279.8,
+     "rpm_slope_per_s": -81.9,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 816.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-25_07-44-56.csv": {
+   "T_pack": 9.4,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-25",
+   "detector_version": 2,
+   "file": "2026-11-25_07-44-56.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -12.7,
+     "dur_s": 19,
+     "end_s": 439.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1648.1,
+     "rpm_slope_per_s": -9.19,
+     "soc_mean": 80.0,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 420.0
+    },
+    {
+     "I_mean": -4.7,
+     "dur_s": 13,
+     "end_s": 511.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1643.9,
+     "rpm_slope_per_s": -13.07,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 498.0
+    },
+    {
+     "I_mean": -0.9,
+     "dur_s": 12,
+     "end_s": 1454.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1663.8,
+     "rpm_slope_per_s": -30.0,
+     "soc_mean": 78.3,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 1442.0
+    }
+   ],
+   "grid_s": 1878,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": -0.3,
+     "dur_s": 3,
+     "end_s": 392.0,
+     "fuel_mean": 0.3,
+     "rpm_mean": 2195.3,
+     "rpm_slope_per_s": -99.0,
+     "soc_mean": 80.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 389.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-26_07-50-13.csv": {
+   "T_pack": 2.4,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_07-50-13.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -5.8,
+     "dur_s": 13,
+     "end_s": 488.0,
+     "fuel_mean": 0.03,
+     "rpm_mean": 1582.7,
+     "rpm_slope_per_s": 3.0,
+     "soc_mean": 78.6,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 475.0
+    }
+   ],
+   "grid_s": 888,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-26_08-06-49.csv": {
+   "T_pack": 4.0,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_08-06-49.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 227,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-26_08-22-24.csv": {
+   "T_pack": 4.5,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_08-22-24.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 305,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-26_08-36-26.csv": {
+   "T_pack": 7.9,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_08-36-26.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -2.1,
+     "dur_s": 11,
+     "end_s": 353.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1587.0,
+     "rpm_slope_per_s": -16.2,
+     "soc_mean": 80.1,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 342.0
+    }
+   ],
+   "grid_s": 459,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": -4.1,
+     "dur_s": 3,
+     "end_s": 323.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2162.0,
+     "rpm_slope_per_s": 6.0,
+     "soc_mean": 79.7,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 320.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-26_14-14-28.csv": {
+   "T_pack": 7.4,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_14-14-28.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 864,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": 6.2,
+     "dur_s": 4,
+     "end_s": 530.0,
+     "fuel_mean": 0.99,
+     "rpm_mean": 2289.8,
+     "rpm_slope_per_s": -1.1,
+     "soc_mean": 80.0,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 526.0
+    },
+    {
+     "I_mean": 2.7,
+     "dur_s": 5,
+     "end_s": 623.0,
+     "fuel_mean": 0.94,
+     "rpm_mean": 2337.2,
+     "rpm_slope_per_s": -22.4,
+     "soc_mean": 79.6,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 618.0
+    },
+    {
+     "I_mean": 4.7,
+     "dur_s": 4,
+     "end_s": 647.0,
+     "fuel_mean": 0.66,
+     "rpm_mean": 2331.2,
+     "rpm_slope_per_s": -20.5,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 643.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 3,
+    "PUB": 3
+   }
+  },
+  "2026-11-26_17-01-01.csv": {
+   "T_pack": 7.8,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_17-01-01.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 488,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 3,
+    "PUB": 3
+   }
+  },
+  "2026-11-26_17-17-13.csv": {
+   "T_pack": 10.0,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_17-17-13.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 295,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-26_17-24-12.csv": {
+   "T_pack": 10.7,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_17-24-12.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 375,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-26_17-32-11.csv": {
+   "T_pack": 13.7,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_17-32-11.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 275,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-26_18-41-31.csv": {
+   "T_pack": 12.8,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_18-41-31.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 403,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-26_18-52-46.csv": {
+   "T_pack": 16.4,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_18-52-46.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 441,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-26_19-53-31.csv": {
+   "T_pack": 16.7,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_19-53-31.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 646,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-26_20-08-10.csv": {
+   "T_pack": 24.7,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-26",
+   "detector_version": 2,
+   "file": "2026-11-26_20-08-10.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 2866,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-27_07-55-20.csv": {
+   "T_pack": 5.8,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_07-55-20.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -3.6,
+     "dur_s": 13,
+     "end_s": 409.0,
+     "fuel_mean": 0.02,
+     "rpm_mean": 1588.5,
+     "rpm_slope_per_s": -25.53,
+     "soc_mean": 79.9,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 396.0
+    }
+   ],
+   "grid_s": 475,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-27_08-10-48.csv": {
+   "T_pack": 10.0,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_08-10-48.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 489,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-27_10-49-35.csv": {
+   "T_pack": 9.5,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_10-49-35.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 706,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": 15.3,
+     "dur_s": 4,
+     "end_s": 322.0,
+     "fuel_mean": 0.61,
+     "rpm_mean": 2235.2,
+     "rpm_slope_per_s": -48.5,
+     "soc_mean": 79.8,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 318.0
+    },
+    {
+     "I_mean": 12.6,
+     "dur_s": 5,
+     "end_s": 366.0,
+     "fuel_mean": 0.03,
+     "rpm_mean": 2365.2,
+     "rpm_slope_per_s": -43.0,
+     "soc_mean": 79.9,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 361.0
+    },
+    {
+     "I_mean": -2.3,
+     "dur_s": 3,
+     "end_s": 426.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2594.7,
+     "rpm_slope_per_s": -192.5,
+     "soc_mean": 80.0,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 423.0
+    },
+    {
+     "I_mean": -1.2,
+     "dur_s": 6,
+     "end_s": 433.0,
+     "fuel_mean": 0.48,
+     "rpm_mean": 2305.8,
+     "rpm_slope_per_s": -50.43,
+     "soc_mean": 79.7,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 427.0
+    },
+    {
+     "I_mean": 5.3,
+     "dur_s": 3,
+     "end_s": 437.0,
+     "fuel_mean": 1.28,
+     "rpm_mean": 2150.0,
+     "rpm_slope_per_s": -4.5,
+     "soc_mean": 79.7,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 434.0
+    },
+    {
+     "I_mean": -10.7,
+     "dur_s": 4,
+     "end_s": 475.0,
+     "fuel_mean": 0.56,
+     "rpm_mean": 2279.5,
+     "rpm_slope_per_s": -65.8,
+     "soc_mean": 79.4,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 471.0
+    },
+    {
+     "I_mean": 11.5,
+     "dur_s": 8,
+     "end_s": 525.0,
+     "fuel_mean": 0.57,
+     "rpm_mean": 2519.1,
+     "rpm_slope_per_s": -112.68,
+     "soc_mean": 79.4,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 517.0
+    },
+    {
+     "I_mean": 11.7,
+     "dur_s": 4,
+     "end_s": 544.0,
+     "fuel_mean": 1.08,
+     "rpm_mean": 2418.9,
+     "rpm_slope_per_s": -144.95,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 540.0
+    },
+    {
+     "I_mean": -6.9,
+     "dur_s": 4,
+     "end_s": 568.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2311.6,
+     "rpm_slope_per_s": -79.65,
+     "soc_mean": 79.6,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 564.0
+    },
+    {
+     "I_mean": 40.9,
+     "dur_s": 9,
+     "end_s": 660.0,
+     "fuel_mean": 0.14,
+     "rpm_mean": 2708.8,
+     "rpm_slope_per_s": -80.12,
+     "soc_mean": 80.8,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 651.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-27_11-11-23.csv": {
+   "T_pack": 13.3,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_11-11-23.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": 20.9,
+     "dur_s": 15,
+     "end_s": 111.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1499.9,
+     "rpm_slope_per_s": 0.12,
+     "soc_mean": 77.5,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 96.0
+    }
+   ],
+   "grid_s": 1292,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-27_14-11-44.csv": {
+   "T_pack": 11.4,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_14-11-44.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 395,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-27_14-29-15.csv": {
+   "T_pack": 14.7,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_14-29-15.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 828,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-27_14-53-08.csv": {
+   "T_pack": 16.7,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_14-53-08.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 804,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-27_15-28-35.csv": {
+   "T_pack": 18.2,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_15-28-35.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 272,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-27_15-44-00.csv": {
+   "T_pack": 19.1,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_15-44-00.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 180,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-27_15-55-32.csv": {
+   "T_pack": 19.5,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_15-55-32.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 575,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-27_16-22-41.csv": {
+   "T_pack": 19.6,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_16-22-41.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -4.5,
+     "dur_s": 10,
+     "end_s": 1044.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1568.0,
+     "rpm_slope_per_s": -18.76,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 1034.0
+    }
+   ],
+   "grid_s": 1544,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-27_19-35-29.csv": {
+   "T_pack": 14.6,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-27",
+   "detector_version": 2,
+   "file": "2026-11-27_19-35-29.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 455,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-28_09-55-15.csv": {
+   "T_pack": -0.2,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_09-55-15.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 353,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-28_10-14-44.csv": {
+   "T_pack": 3.0,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_10-14-44.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 122,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-28_10-20-05.csv": {
+   "T_pack": 4.9,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_10-20-05.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 449,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-28_11-54-09.csv": {
+   "T_pack": 5.8,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_11-54-09.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 439,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-28_12-05-16.csv": {
+   "T_pack": 8.4,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_12-05-16.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 255,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-28_12-20-19.csv": {
+   "T_pack": 9.2,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_12-20-19.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 393,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-28_14-41-35.csv": {
+   "T_pack": 9.1,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_14-41-35.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": 2.2,
+     "dur_s": 10,
+     "end_s": 466.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1823.5,
+     "rpm_slope_per_s": -22.77,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 456.0
+    }
+   ],
+   "grid_s": 604,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-28_15-25-13.csv": {
+   "T_pack": 11.9,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_15-25-13.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -0.0,
+     "dur_s": 10,
+     "end_s": 791.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1647.0,
+     "rpm_slope_per_s": -11.42,
+     "soc_mean": 79.0,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 781.0
+    },
+    {
+     "I_mean": -3.8,
+     "dur_s": 13,
+     "end_s": 1096.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1729.3,
+     "rpm_slope_per_s": -9.58,
+     "soc_mean": 79.2,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 1083.0
+    }
+   ],
+   "grid_s": 1631,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": -10.5,
+     "dur_s": 3,
+     "end_s": 831.0,
+     "fuel_mean": 0.05,
+     "rpm_mean": 2112.3,
+     "rpm_slope_per_s": -81.0,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 828.0
+    },
+    {
+     "I_mean": -9.7,
+     "dur_s": 3,
+     "end_s": 895.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2290.3,
+     "rpm_slope_per_s": -226.0,
+     "soc_mean": 79.3,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 892.0
+    },
+    {
+     "I_mean": -6.2,
+     "dur_s": 3,
+     "end_s": 1022.0,
+     "fuel_mean": 1.4,
+     "rpm_mean": 2146.3,
+     "rpm_slope_per_s": -80.5,
+     "soc_mean": 79.7,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 1019.0
+    },
+    {
+     "I_mean": -13.4,
+     "dur_s": 5,
+     "end_s": 1054.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2778.2,
+     "rpm_slope_per_s": -109.7,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 1049.0
+    },
+    {
+     "I_mean": 23.0,
+     "dur_s": 7,
+     "end_s": 1067.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2379.1,
+     "rpm_slope_per_s": -91.98,
+     "soc_mean": 79.3,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 1060.0
+    },
+    {
+     "I_mean": -2.1,
+     "dur_s": 4,
+     "end_s": 1162.0,
+     "fuel_mean": 0.5,
+     "rpm_mean": 2654.8,
+     "rpm_slope_per_s": 18.8,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 1158.0
+    },
+    {
+     "I_mean": 6.8,
+     "dur_s": 5,
+     "end_s": 1168.0,
+     "fuel_mean": 1.24,
+     "rpm_mean": 2195.4,
+     "rpm_slope_per_s": -36.5,
+     "soc_mean": 79.6,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 1163.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-28_16-00-12.csv": {
+   "T_pack": 14.7,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_16-00-12.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 905,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": -6.4,
+     "dur_s": 5,
+     "end_s": 635.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2433.2,
+     "rpm_slope_per_s": -38.8,
+     "soc_mean": 79.7,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 630.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-28_16-22-12.csv": {
+   "T_pack": 17.2,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_16-22-12.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 418,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-28_16-38-58.csv": {
+   "T_pack": 18.4,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_16-38-58.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 576,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-28_17-07-05.csv": {
+   "T_pack": 19.0,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-28",
+   "detector_version": 2,
+   "file": "2026-11-28_17-07-05.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 416,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-29_15-19-50.csv": {
+   "T_pack": 9.7,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-29",
+   "detector_version": 2,
+   "file": "2026-11-29_15-19-50.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 1743,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": 13.4,
+     "dur_s": 10,
+     "end_s": 486.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 2455.1,
+     "rpm_slope_per_s": -50.19,
+     "soc_mean": 79.7,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 476.0
+    },
+    {
+     "I_mean": -8.7,
+     "dur_s": 7,
+     "end_s": 507.0,
+     "fuel_mean": 0.26,
+     "rpm_mean": 2175.9,
+     "rpm_slope_per_s": -23.71,
+     "soc_mean": 79.6,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 500.0
+    },
+    {
+     "I_mean": -11.8,
+     "dur_s": 6,
+     "end_s": 616.0,
+     "fuel_mean": 0.44,
+     "rpm_mean": 2470.0,
+     "rpm_slope_per_s": -98.0,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 610.0
+    },
+    {
+     "I_mean": 3.0,
+     "dur_s": 3,
+     "end_s": 620.0,
+     "fuel_mean": 1.67,
+     "rpm_mean": 2228.7,
+     "rpm_slope_per_s": -58.5,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 617.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-29_16-34-18.csv": {
+   "T_pack": 14.6,
+   "band": "10-15C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-29",
+   "detector_version": 2,
+   "file": "2026-11-29_16-34-18.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 386,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-29_17-01-48.csv": {
+   "T_pack": 15.1,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-29",
+   "detector_version": 2,
+   "file": "2026-11-29_17-01-48.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 404,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-29_17-41-18.csv": {
+   "T_pack": 22.3,
+   "band": "15-25C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-29",
+   "detector_version": 2,
+   "file": "2026-11-29_17-41-18.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 2674,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-30_07-50-26.csv": {
+   "T_pack": 2.1,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-30",
+   "detector_version": 2,
+   "file": "2026-11-30_07-50-26.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -8.3,
+     "dur_s": 18,
+     "end_s": 569.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1629.8,
+     "rpm_slope_per_s": -12.45,
+     "soc_mean": 80.1,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 551.0
+    }
+   ],
+   "grid_s": 659,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-30_08-08-18.csv": {
+   "T_pack": 7.4,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-30",
+   "detector_version": 2,
+   "file": "2026-11-30_08-08-18.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -3.5,
+     "dur_s": 10,
+     "end_s": 435.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1891.0,
+     "rpm_slope_per_s": -21.05,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 425.0
+    },
+    {
+     "I_mean": -5.5,
+     "dur_s": 10,
+     "end_s": 1003.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1522.3,
+     "rpm_slope_per_s": -8.79,
+     "soc_mean": 79.7,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 993.0
+    }
+   ],
+   "grid_s": 1103,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 1,
+    "PUB": 1
+   }
+  },
+  "2026-11-30_08-30-59.csv": {
+   "T_pack": 9.8,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-30",
+   "detector_version": 2,
+   "file": "2026-11-30_08-30-59.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 466,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-11-30_17-03-36.csv": {
+   "T_pack": 5.8,
+   "band": "5-10C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-11-30",
+   "detector_version": 2,
+   "file": "2026-11-30_17-03-36.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 1363,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": -5.4,
+     "dur_s": 4,
+     "end_s": 1078.0,
+     "fuel_mean": 0.34,
+     "rpm_mean": 2307.5,
+     "rpm_slope_per_s": -36.6,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 1074.0
+    },
+    {
+     "I_mean": -3.3,
+     "dur_s": 4,
+     "end_s": 1111.0,
+     "fuel_mean": 0.28,
+     "rpm_mean": 2099.0,
+     "rpm_slope_per_s": -57.8,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 1107.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 1
+   }
+  },
+  "2026-12-01_07-46-38.csv": {
+   "T_pack": -6.0,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-12-01",
+   "detector_version": 2,
+   "file": "2026-12-01_07-46-38.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [
+    {
+     "I_mean": -10.0,
+     "dur_s": 15,
+     "end_s": 505.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1582.1,
+     "rpm_slope_per_s": -21.05,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 490.0
+    },
+    {
+     "I_mean": -10.4,
+     "dur_s": 10,
+     "end_s": 534.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1642.0,
+     "rpm_slope_per_s": -3.6,
+     "soc_mean": 79.3,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 524.0
+    },
+    {
+     "I_mean": -4.3,
+     "dur_s": 11,
+     "end_s": 617.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1582.8,
+     "rpm_slope_per_s": -14.85,
+     "soc_mean": 79.0,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 606.0
+    },
+    {
+     "I_mean": -8.5,
+     "dur_s": 17,
+     "end_s": 682.0,
+     "fuel_mean": 0.0,
+     "rpm_mean": 1619.9,
+     "rpm_slope_per_s": -8.25,
+     "soc_mean": 79.1,
+     "speed_mean": null,
+     "sustained": true,
+     "t0_s": 665.0
+    }
+   ],
+   "grid_s": 801,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": -10.6,
+     "dur_s": 3,
+     "end_s": 557.0,
+     "fuel_mean": 0.72,
+     "rpm_mean": 2091.2,
+     "rpm_slope_per_s": 37.5,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 554.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-12-01_08-06-00.csv": {
+   "T_pack": -5.1,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-12-01",
+   "detector_version": 2,
+   "file": "2026-12-01_08-06-00.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 322,
+   "pub_evaluable": true,
+   "pub_events": [],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
+  "2026-12-01_08-21-19.csv": {
+   "T_pack": -3.4,
+   "band": "<5C",
+   "channels": [
+    "I",
+    "boost",
+    "fuel",
+    "load",
+    "rpm",
+    "soc",
+    "thr"
+   ],
+   "date": "2026-12-01",
+   "detector_version": 2,
+   "file": "2026-12-01_08-21-19.csv",
+   "fuel_evaluable": true,
+   "fuel_only_sustained": [],
+   "grid_s": 403,
+   "pub_evaluable": true,
+   "pub_events": [
+    {
+     "I_mean": -0.4,
+     "dur_s": 3,
+     "end_s": 212.0,
+     "fuel_mean": 0.78,
+     "rpm_mean": 2233.3,
+     "rpm_slope_per_s": -97.0,
+     "soc_mean": 79.5,
+     "speed_mean": null,
+     "sustained": false,
+     "t0_s": 209.0
+    }
+   ],
+   "pub_sustained_unconfirmed": [],
+   "unknown_s": {
+    "FUEL": 2,
+    "PUB": 2
+   }
+  },
   "20260511_185709.csv": {
    "T_pack": 32.5,
    "band": ">=25C",
@@ -21413,156 +24571,605 @@
    "recorded_with_n_drives": 717,
    "rpm_mean": 1750.8,
    "soc_mean": 79.5
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 13,
+   "file": "2026-11-21_09-46-52.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1604.4,
+   "soc_mean": 82.0
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 10,
+   "file": "2026-11-22_05-46-08.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1843.1,
+   "soc_mean": 79.5
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 14,
+   "file": "2026-11-22_05-46-08.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1539.6,
+   "soc_mean": 79.0
+  },
+  {
+   "band": "15-25C",
+   "dur_s": 13,
+   "file": "2026-11-22_16-00-47.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1499.5,
+   "soc_mean": 74.9
+  },
+  {
+   "band": "15-25C",
+   "dur_s": 10,
+   "file": "2026-11-22_16-00-47.csv",
+   "flag": "census_event_not_fuel_confirmed",
+   "fuel_mean_Lh": 0.68,
+   "recorded_with_n_drives": 796
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 10,
+   "file": "2026-11-23_20-58-34.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1780.0,
+   "soc_mean": 79.4
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 12,
+   "file": "2026-11-24_07-52-32.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1604.1,
+   "soc_mean": 79.4
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 13,
+   "file": "2026-11-24_07-52-32.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1580.6,
+   "soc_mean": 79.5
+  },
+  {
+   "band": "10-15C",
+   "dur_s": 14,
+   "file": "2026-11-24_20-50-21.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1548.1,
+   "soc_mean": 79.1
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 19,
+   "file": "2026-11-25_07-44-56.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1648.1,
+   "soc_mean": 80.0
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 13,
+   "file": "2026-11-25_07-44-56.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1643.9,
+   "soc_mean": 79.5
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 12,
+   "file": "2026-11-25_07-44-56.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1663.8,
+   "soc_mean": 78.3
+  },
+  {
+   "T_pack": 2.4,
+   "band": "<5C",
+   "dur_s": 13,
+   "file": "2026-11-26_07-50-13.csv",
+   "flag": "first_sustained_in_band",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1582.7,
+   "soc_mean": 78.6,
+   "source": "FUEL"
+  },
+  {
+   "band": "<5C",
+   "dur_s": 13,
+   "file": "2026-11-26_07-50-13.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1582.7,
+   "soc_mean": 78.6
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 11,
+   "file": "2026-11-26_08-36-26.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1587.0,
+   "soc_mean": 80.1
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 13,
+   "file": "2026-11-27_07-55-20.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1588.5,
+   "soc_mean": 79.9
+  },
+  {
+   "band": "10-15C",
+   "dur_s": 15,
+   "file": "2026-11-27_11-11-23.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1499.9,
+   "soc_mean": 77.5
+  },
+  {
+   "band": "15-25C",
+   "dur_s": 10,
+   "file": "2026-11-27_16-22-41.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1568.0,
+   "soc_mean": 79.5
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 10,
+   "file": "2026-11-28_14-41-35.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1823.5,
+   "soc_mean": 79.5
+  },
+  {
+   "band": "10-15C",
+   "dur_s": 10,
+   "file": "2026-11-28_15-25-13.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1647.0,
+   "soc_mean": 79.0
+  },
+  {
+   "band": "10-15C",
+   "dur_s": 13,
+   "file": "2026-11-28_15-25-13.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1729.3,
+   "soc_mean": 79.2
+  },
+  {
+   "band": "<5C",
+   "dur_s": 18,
+   "file": "2026-11-30_07-50-26.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1629.8,
+   "soc_mean": 80.1
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 10,
+   "file": "2026-11-30_08-08-18.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1891.0,
+   "soc_mean": 79.5
+  },
+  {
+   "band": "5-10C",
+   "dur_s": 10,
+   "file": "2026-11-30_08-08-18.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1522.3,
+   "soc_mean": 79.7
+  },
+  {
+   "band": "<5C",
+   "dur_s": 15,
+   "file": "2026-12-01_07-46-38.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1582.1,
+   "soc_mean": 79.5
+  },
+  {
+   "band": "<5C",
+   "dur_s": 10,
+   "file": "2026-12-01_07-46-38.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1642.0,
+   "soc_mean": 79.3
+  },
+  {
+   "band": "<5C",
+   "dur_s": 11,
+   "file": "2026-12-01_07-46-38.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1582.8,
+   "soc_mean": 79.0
+  },
+  {
+   "band": "<5C",
+   "dur_s": 17,
+   "file": "2026-12-01_07-46-38.csv",
+   "flag": "fuel_event_not_in_census",
+   "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+   "recorded_with_n_drives": 796,
+   "rpm_mean": 1619.9,
+   "soc_mean": 79.1
   }
  ],
  "last_update": {
   "flags": [
    {
     "band": "5-10C",
-    "dur_s": 12,
-    "file": "2026-11-10_18-37-20.csv",
-    "flag": "fuel_event_not_in_census",
-    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
-    "rpm_mean": 1637.8,
-    "soc_mean": 79.0
-   },
-   {
-    "band": "10-15C",
-    "dur_s": 14,
-    "file": "2026-11-11_08-11-53.csv",
-    "flag": "fuel_event_not_in_census",
-    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
-    "rpm_mean": 1701.4,
-    "soc_mean": 79.3
-   },
-   {
-    "band": "10-15C",
-    "dur_s": 12,
-    "file": "2026-11-11_08-11-53.csv",
-    "flag": "fuel_event_not_in_census",
-    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
-    "rpm_mean": 1594.8,
-    "soc_mean": 79.0
-   },
-   {
-    "band": "5-10C",
     "dur_s": 13,
-    "file": "2026-11-13_07-42-29.csv",
+    "file": "2026-11-21_09-46-52.csv",
     "flag": "fuel_event_not_in_census",
     "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
-    "rpm_mean": 1498.3,
-    "soc_mean": 79.4
-   },
-   {
-    "band": "5-10C",
-    "dur_s": 14,
-    "file": "2026-11-13_07-42-29.csv",
-    "flag": "fuel_event_not_in_census",
-    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
-    "rpm_mean": 1644.6,
-    "soc_mean": 79.1
-   },
-   {
-    "band": "5-10C",
-    "dur_s": 15,
-    "file": "2026-11-16_07-59-52.csv",
-    "flag": "fuel_event_not_in_census",
-    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
-    "rpm_mean": 1606.0,
-    "soc_mean": 80.0
+    "rpm_mean": 1604.4,
+    "soc_mean": 82.0
    },
    {
     "band": "5-10C",
     "dur_s": 10,
-    "file": "2026-11-16_07-59-52.csv",
+    "file": "2026-11-22_05-46-08.csv",
     "flag": "fuel_event_not_in_census",
     "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
-    "rpm_mean": 1576.6,
-    "soc_mean": 79.2
+    "rpm_mean": 1843.1,
+    "soc_mean": 79.5
    },
    {
-    "band": "10-15C",
+    "band": "5-10C",
     "dur_s": 14,
-    "file": "2026-11-18_07-55-13.csv",
+    "file": "2026-11-22_05-46-08.csv",
     "flag": "fuel_event_not_in_census",
     "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
-    "rpm_mean": 1567.7,
-    "soc_mean": 82.0
+    "rpm_mean": 1539.6,
+    "soc_mean": 79.0
    },
    {
-    "band": "10-15C",
-    "dur_s": 20,
-    "file": "2026-11-18_07-55-13.csv",
+    "band": "15-25C",
+    "dur_s": 13,
+    "file": "2026-11-22_16-00-47.csv",
     "flag": "fuel_event_not_in_census",
     "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
-    "rpm_mean": 1607.7,
-    "soc_mean": 80.6
+    "rpm_mean": 1499.5,
+    "soc_mean": 74.9
+   },
+   {
+    "band": "15-25C",
+    "dur_s": 10,
+    "file": "2026-11-22_16-00-47.csv",
+    "flag": "census_event_not_fuel_confirmed",
+    "fuel_mean_Lh": 0.68
+   },
+   {
+    "band": "5-10C",
+    "dur_s": 10,
+    "file": "2026-11-23_20-58-34.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1780.0,
+    "soc_mean": 79.4
    },
    {
     "band": "5-10C",
     "dur_s": 12,
-    "file": "2026-11-20_08-45-35.csv",
+    "file": "2026-11-24_07-52-32.csv",
     "flag": "fuel_event_not_in_census",
     "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
-    "rpm_mean": 1750.8,
+    "rpm_mean": 1604.1,
+    "soc_mean": 79.4
+   },
+   {
+    "band": "5-10C",
+    "dur_s": 13,
+    "file": "2026-11-24_07-52-32.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1580.6,
     "soc_mean": 79.5
+   },
+   {
+    "band": "10-15C",
+    "dur_s": 14,
+    "file": "2026-11-24_20-50-21.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1548.1,
+    "soc_mean": 79.1
+   },
+   {
+    "band": "5-10C",
+    "dur_s": 19,
+    "file": "2026-11-25_07-44-56.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1648.1,
+    "soc_mean": 80.0
+   },
+   {
+    "band": "5-10C",
+    "dur_s": 13,
+    "file": "2026-11-25_07-44-56.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1643.9,
+    "soc_mean": 79.5
+   },
+   {
+    "band": "5-10C",
+    "dur_s": 12,
+    "file": "2026-11-25_07-44-56.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1663.8,
+    "soc_mean": 78.3
+   },
+   {
+    "T_pack": 2.4,
+    "band": "<5C",
+    "dur_s": 13,
+    "file": "2026-11-26_07-50-13.csv",
+    "flag": "first_sustained_in_band",
+    "rpm_mean": 1582.7,
+    "soc_mean": 78.6,
+    "source": "FUEL"
+   },
+   {
+    "band": "<5C",
+    "dur_s": 13,
+    "file": "2026-11-26_07-50-13.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1582.7,
+    "soc_mean": 78.6
+   },
+   {
+    "band": "5-10C",
+    "dur_s": 11,
+    "file": "2026-11-26_08-36-26.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1587.0,
+    "soc_mean": 80.1
+   },
+   {
+    "band": "5-10C",
+    "dur_s": 13,
+    "file": "2026-11-27_07-55-20.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1588.5,
+    "soc_mean": 79.9
+   },
+   {
+    "band": "10-15C",
+    "dur_s": 15,
+    "file": "2026-11-27_11-11-23.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1499.9,
+    "soc_mean": 77.5
+   },
+   {
+    "band": "15-25C",
+    "dur_s": 10,
+    "file": "2026-11-27_16-22-41.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1568.0,
+    "soc_mean": 79.5
+   },
+   {
+    "band": "5-10C",
+    "dur_s": 10,
+    "file": "2026-11-28_14-41-35.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1823.5,
+    "soc_mean": 79.5
+   },
+   {
+    "band": "10-15C",
+    "dur_s": 10,
+    "file": "2026-11-28_15-25-13.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1647.0,
+    "soc_mean": 79.0
+   },
+   {
+    "band": "10-15C",
+    "dur_s": 13,
+    "file": "2026-11-28_15-25-13.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1729.3,
+    "soc_mean": 79.2
+   },
+   {
+    "band": "<5C",
+    "dur_s": 18,
+    "file": "2026-11-30_07-50-26.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1629.8,
+    "soc_mean": 80.1
+   },
+   {
+    "band": "5-10C",
+    "dur_s": 10,
+    "file": "2026-11-30_08-08-18.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1891.0,
+    "soc_mean": 79.5
+   },
+   {
+    "band": "5-10C",
+    "dur_s": 10,
+    "file": "2026-11-30_08-08-18.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1522.3,
+    "soc_mean": 79.7
+   },
+   {
+    "band": "<5C",
+    "dur_s": 15,
+    "file": "2026-12-01_07-46-38.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1582.1,
+    "soc_mean": 79.5
+   },
+   {
+    "band": "<5C",
+    "dur_s": 10,
+    "file": "2026-12-01_07-46-38.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1642.0,
+    "soc_mean": 79.3
+   },
+   {
+    "band": "<5C",
+    "dur_s": 11,
+    "file": "2026-12-01_07-46-38.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1582.8,
+    "soc_mean": 79.0
+   },
+   {
+    "band": "<5C",
+    "dur_s": 17,
+    "file": "2026-12-01_07-46-38.csv",
+    "flag": "fuel_event_not_in_census",
+    "note": "fuel-indicated unfuelled (unconfirmed by census; low-power fuelled generation not ruled out)",
+    "rpm_mean": 1619.9,
+    "soc_mean": 79.1
    }
   ],
-  "n_flags": 10,
-  "n_new_drives": 52,
+  "n_flags": 28,
+  "n_new_drives": 79,
   "new_files": [
-   "2026-11-10_18-37-20.csv",
-   "2026-11-10_19-50-35.csv",
-   "2026-11-11_07-39-56.csv",
-   "2026-11-11_07-58-19.csv",
-   "2026-11-11_08-11-53.csv",
-   "2026-11-11_21-31-01.csv",
-   "2026-11-12_07-41-46.csv",
-   "2026-11-12_07-59-30.csv",
-   "2026-11-12_08-15-52.csv",
-   "2026-11-13_07-42-29.csv",
-   "2026-11-13_08-00-59.csv",
-   "2026-11-13_08-08-59.csv",
-   "2026-11-13_14-48-59.csv",
-   "2026-11-13_15-11-13.csv",
-   "2026-11-13_15-21-54.csv",
-   "2026-11-13_19-30-07.csv",
-   "2026-11-13_19-47-07.csv",
-   "2026-11-13_19-53-24.csv",
-   "2026-11-14_12-01-16.csv",
-   "2026-11-14_12-16-15.csv",
-   "2026-11-14_14-17-28.csv",
-   "2026-11-14_14-59-42.csv",
-   "2026-11-14_15-14-59.csv",
-   "2026-11-14_16-17-50.csv",
-   "2026-11-15_11-51-48.csv",
-   "2026-11-15_12-10-30.csv",
-   "2026-11-15_13-03-41.csv",
-   "2026-11-15_13-19-44.csv",
-   "2026-11-15_14-58-00.csv",
-   "2026-11-15_17-30-10.csv",
-   "2026-11-15_18-19-13.csv",
-   "2026-11-15_19-25-52.csv",
-   "2026-11-16_07-42-22.csv",
-   "2026-11-16_07-59-52.csv",
-   "2026-11-16_13-44-16.csv",
-   "2026-11-16_13-55-34.csv",
-   "2026-11-16_14-19-33.csv",
-   "2026-11-17_18-19-16.csv",
-   "2026-11-17_18-27-50.csv",
-   "2026-11-17_19-46-57.csv",
-   "2026-11-17_20-11-10.csv",
-   "2026-11-18_07-55-13.csv",
-   "2026-11-18_08-13-18.csv",
-   "2026-11-18_09-05-34.csv",
-   "2026-11-18_20-12-38.csv",
-   "2026-11-19_07-36-43.csv",
-   "2026-11-19_07-51-36.csv",
-   "2026-11-19_08-19-42.csv",
-   "2026-11-20_08-45-35.csv",
-   "2026-11-20_09-02-32.csv",
-   "2026-11-20_09-17-51.csv",
-   "2026-11-20_09-29-36.csv"
+   "2026-11-21_09-46-52.csv",
+   "2026-11-21_12-05-35.csv",
+   "2026-11-21_12-12-20.csv",
+   "2026-11-21_14-40-18.csv",
+   "2026-11-21_15-09-11.csv",
+   "2026-11-21_15-22-49.csv",
+   "2026-11-21_15-40-22.csv",
+   "2026-11-21_15-51-24.csv",
+   "2026-11-21_17-02-58.csv",
+   "2026-11-21_17-56-52.csv",
+   "2026-11-21_21-57-53.csv",
+   "2026-11-22_05-46-08.csv",
+   "2026-11-22_13-25-29.csv",
+   "2026-11-22_13-43-41.csv",
+   "2026-11-22_13-59-57.csv",
+   "2026-11-22_14-13-57.csv",
+   "2026-11-22_15-00-53.csv",
+   "2026-11-22_16-00-47.csv",
+   "2026-11-22_18-11-03.csv",
+   "2026-11-22_19-33-55.csv",
+   "2026-11-22_20-02-53.csv",
+   "2026-11-23_07-46-29.csv",
+   "2026-11-23_08-02-40.csv",
+   "2026-11-23_08-09-34.csv",
+   "2026-11-23_20-58-34.csv",
+   "2026-11-23_21-41-38.csv",
+   "2026-11-24_07-52-32.csv",
+   "2026-11-24_08-11-37.csv",
+   "2026-11-24_08-26-14.csv",
+   "2026-11-24_20-50-21.csv",
+   "2026-11-25_07-44-56.csv",
+   "2026-11-26_07-50-13.csv",
+   "2026-11-26_08-06-49.csv",
+   "2026-11-26_08-22-24.csv",
+   "2026-11-26_08-36-26.csv",
+   "2026-11-26_14-14-28.csv",
+   "2026-11-26_17-01-01.csv",
+   "2026-11-26_17-17-13.csv",
+   "2026-11-26_17-24-12.csv",
+   "2026-11-26_17-32-11.csv",
+   "2026-11-26_18-41-31.csv",
+   "2026-11-26_18-52-46.csv",
+   "2026-11-26_19-53-31.csv",
+   "2026-11-26_20-08-10.csv",
+   "2026-11-27_07-55-20.csv",
+   "2026-11-27_08-10-48.csv",
+   "2026-11-27_10-49-35.csv",
+   "2026-11-27_11-11-23.csv",
+   "2026-11-27_14-11-44.csv",
+   "2026-11-27_14-29-15.csv",
+   "2026-11-27_14-53-08.csv",
+   "2026-11-27_15-28-35.csv",
+   "2026-11-27_15-44-00.csv",
+   "2026-11-27_15-55-32.csv",
+   "2026-11-27_16-22-41.csv",
+   "2026-11-27_19-35-29.csv",
+   "2026-11-28_09-55-15.csv",
+   "2026-11-28_10-14-44.csv",
+   "2026-11-28_10-20-05.csv",
+   "2026-11-28_11-54-09.csv",
+   "..."
   ]
  },
  "note": "report-only; hypothesis (cold pack => more unfuelled dissipation) not yet observed until a cold drive has a sustained event; fuel rate is logged / app-calculated; thresholds set on data >= 9.7 C pack temperature, unvalidated for cold; pack temperature is the temperature axis (intake-air channel unavailable since 2026-08-24)",
@@ -21570,28 +25177,28 @@
  "summary": {
   "coverage_by_pack_temperature_band": {
    "10-15C": {
-    "drives": 67,
-    "drives_pub_evaluable": 65,
-    "drives_with_sustained": 11,
-    "sustained_events": 17
+    "drives": 86,
+    "drives_pub_evaluable": 84,
+    "drives_with_sustained": 14,
+    "sustained_events": 21
    },
    "15-25C": {
-    "drives": 251,
-    "drives_pub_evaluable": 234,
-    "drives_with_sustained": 13,
-    "sustained_events": 17
+    "drives": 276,
+    "drives_pub_evaluable": 259,
+    "drives_with_sustained": 15,
+    "sustained_events": 20
    },
    "5-10C": {
-    "drives": 17,
-    "drives_pub_evaluable": 17,
-    "drives_with_sustained": 7,
-    "sustained_events": 9
+    "drives": 41,
+    "drives_pub_evaluable": 41,
+    "drives_with_sustained": 16,
+    "sustained_events": 23
    },
    "<5C": {
-    "drives": 1,
-    "drives_pub_evaluable": 1,
-    "drives_with_sustained": 0,
-    "sustained_events": 0
+    "drives": 12,
+    "drives_pub_evaluable": 12,
+    "drives_with_sustained": 3,
+    "sustained_events": 6
    },
    ">=25C": {
     "drives": 374,
@@ -21606,22 +25213,20 @@
     "sustained_events": 0
    }
   },
-  "drives_with_fuel_channels": 487,
-  "grid_s_total": 924229,
-  "n_drives": 717,
-  "n_sustained_events": 66,
+  "drives_with_fuel_channels": 566,
+  "grid_s_total": 979994,
+  "n_drives": 796,
+  "n_sustained_events": 93,
   "sustained_rpm_mean_range": [
    1498.3,
    3593.8
   ],
   "sustained_soc_mean_max": 84.8,
-  "sustained_soc_mean_min": 76.9,
+  "sustained_soc_mean_min": 74.9,
   "unknown_s_total": {
-   "FUEL": 7993,
-   "PUB": 17276
+   "FUEL": 8125,
+   "PUB": 17407
   },
-  "validation_gap_bands_without_sustained_event": [
-   "<5C"
-  ]
+  "validation_gap_bands_without_sustained_event": []
  }
 }
