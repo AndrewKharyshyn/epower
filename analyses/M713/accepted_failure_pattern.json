@@ -18,7 +18,7 @@
  "arrCycleAF_tolerance": 0.05,
  "note": "exit 0 only if the false gates are exactly these, G-S0/G-S1/G-S3 are true, G-S4 is null, each gate fails only through starts below 15 C (sim > obs) and the hot share (sim < obs), arrCycleAF_Ea50 is within tolerance, no relError moved more than maxMovement from the baseline and cleanHoldout is unchanged; else exit 1 and escalate to the Director. pass fields are never altered.",
  "m827Update": {
-  "ruling": "research-director M827 (scenario gate pattern), effective only after the scoped blind audit of G-S2 / G-S2b on master ce842f32d43aa213a46a3d45bb0b0248 passes",
+  "ruling": "research-director M827 (scenario gate pattern); the scoped blind audit of G-S2 / G-S2b on master ce842f32d43aa213a46a3d45bb0b0248 was INCONCLUSIVE (simulated side not reproducible from the spec alone), so the earlier condition is not met; research-director M827 ruling I1 revises it: the hold-out window is restored to September-November (76 days after the fix, tools/scenario_validation.py), the validation and gates were re-run, G-S2b still passes its pre-registered tolerance, and the pass-flip escalation is answered as follows: {G-S2} is accepted as an exit-code tooling deviation only; the G-S2b pass is NOT credited (not a clean hold-out, parameter-fragile, moved with observed composition, no interval, not a validation, not evidence of model skill); cold outputs stay not supported; the G-S2b relErrors are reported at every ingestion",
   "change": "accepted failing set {G-S2, G-S2b} -> {G-S2}: G-S2b passes (month-blocked hold-out within tolerance, cleanHoldout false, not a clean hold-out, not a validation)",
   "comparisonBaseline": "unchanged (fixed M713 baseline above, Director M721 rule); maxMovement stays 0.05",
   "recorded": {

@@ -53,7 +53,7 @@ def main():
         os.chdir(tmp)
         os.makedirs("analyses")
         row = lambda a, f: {"axis": a, "gen100": 1.0, "trac100": 2.0, "fgen": f, "etaBus": 0.9}
-        O = {"sensitivity": {"rows": [row("A1", 0.6), row("A2", 0.4)]}, "simultaneity": {"rows": [{"type": "urban"}]}}
+        O = {"sensitivity": {"axes": [row("A1", 0.6), row("A2", 0.4)]}, "simultaneity": {"rows": [{"type": "urban"}]}}
         json.dump(O, open("analyses/M377_O_blocks.json", "w", encoding="utf-8"))
         json.dump({}, open("summary_arrays.json", "w", encoding="utf-8"))
         open("drive_master.csv", "w", encoding="utf-8").write("x\n")

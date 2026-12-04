@@ -129,6 +129,8 @@ if os.path.exists("summary_arrays.json") and os.path.exists("raw_manifest.json")
                 C2["_artifactStamps"][k].update(corpusHash=new_master, generatedAt="2026-12-01T00:00:00+00:00", computationStatus="carriedForward", carriedForward=True,
                                                 basisNDrives=C2["meta"]["totalDrives"] - 79)
                 C2["_artifactStamps"][k]["inputBasis"] = {"nDrives": C2["meta"]["totalDrives"] - 79, "masterMd5": live_master, "source": "test"}
+                if isinstance(C2.get(k), dict) and "registeredMasterMd5" in C2[k]:                      # M827: the block declares its basis master; the fixture basis master is live_master
+                    C2[k]["registeredMasterMd5"] = live_master
             n3, _ = AP.derive_all(C2, cfg, deps, new_master, new_manifest, envr, ROOT, False, None, "M999", None)
             D3 = {**C2, "_artifactStamps": n3}
             D3["_artifactStamps"] = SB.derive(D3)

@@ -53,7 +53,9 @@ assert R.STAMP_POLICY["restartTemperature"][0] == "regen"
 # the committed block: frozen-basis reproduction gates pass, no flags, the targets are matched, the language gate is clean
 A = json.load(open("summary_arrays.json", encoding="utf-8"))
 b = A[S.KEY]
-assert b["nDrives"] == 717 and b["exclusions"]["eligible"] == 691 and b["deltaFlags"] == []
+assert b["nDrives"] == 796 and b["exclusions"]["eligible"] == 770      # M827: 717 / 691 before the 79-drive cold-season batch
+# M827: the block carries exactly one falsifier flag (2026-11-28 09-55-15 -> 10-14-44, 13.5 min gap, mean rise 2.0 C on whole-degree probes, confirmed on raw rows); it is recorded and escalated (CHANGELOG M827), not suppressed
+assert len(b["deltaFlags"]) == 1 and b["deltaFlags"][0].startswith("E1 <1 h: 1 pair(s) with a 4-probe-mean rise of 2 C or more") and b["E1_primary_flaggedKept"]["<1 h"]["nGe2Pairs"] == 1, b["deltaFlags"]
 assert (b["reproductionGates"]["evaluated"] and all(v["pass"] for v in b["reproductionGates"]["gates"].values())) or (b["reproductionGates"]["evaluated"] is False and "665-drive basis" in b["reproductionGates"]["basis"])      # M721: the frozen 665-drive reproduction gates are not evaluated on a larger corpus
 T = json.load(open("analyses/M708_targets.json", encoding="utf-8"))["E1"]
 for cls, tv in (T.items() if b["reproductionGates"]["evaluated"] else []):      # M721: the exploratory M708 targets are the 665-drive basis; compared only while the reproduction gates are evaluated

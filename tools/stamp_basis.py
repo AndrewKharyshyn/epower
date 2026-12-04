@@ -67,7 +67,7 @@ def derive(A):
             # M463: a carried stamp without a block-declared basis (the regen blocks) states its input basis as the carried basis recorded by restamp_ingest (never the live corpus size)
             # M468 (audit F03): the master of a carried block is the one the block itself records (masterMd5 / studyBasis.masterMd5, else the stamp's upstream driveMasterMd5), never the live master of the stamping pass
             Bk = A.get(k) if isinstance(A.get(k), dict) else {}
-            own_md5 = Bk.get("masterMd5") or (Bk.get("studyBasis") or {}).get("masterMd5") or (s.get("upstreamHashes") or {}).get("driveMasterMd5")
+            own_md5 = Bk.get("masterMd5") or (Bk.get("studyBasis") or {}).get("masterMd5") or Bk.get("registeredMasterMd5") or (s.get("upstreamHashes") or {}).get("driveMasterMd5")      # M827: the cloud-import blocks declare their basis master as registeredMasterMd5; without it a re-stamp fell back to the live master (stamp_basis was not idempotent after stamp_dependencies)
             s["inputBasis"] = ({"nDrives": s["basisNDrives"], "masterMd5": own_md5, "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"} if own_md5
                                else {"nDrives": s["basisNDrives"], "masterMd5": s.get("corpusHash"), "source": "carried stamp: basisNDrives, corpusHash"})
             s["computedAt"] = s.get("generatedAt")

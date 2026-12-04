@@ -2,13 +2,13 @@
  "milestone": "M551",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 717,
+  "cacheHits": 796,
   "extracted": 0,
   "noRaw": 0,
   "notOk": 14
  },
  "reconciliation": {
-  "nCompared": 703,
+  "nCompared": 782,
   "nMisses": 0,
   "examples": [],
   "tolerance": {
@@ -18,33 +18,59 @@
  },
  "extractorSourceHash": "772068daba38f2fd",
  "populations": {
-  "withPairs": 703,
+  "withPairs": 782,
   "excludedNullOrAnomaly": 0,
-  "eligibleCanonicalClean": 701,
+  "eligibleCanonicalClean": 780,
   "notOk": 14
  },
  "strata": {
   "fast": {
-   "nDrives": 279,
-   "nDays": 55,
-   "nRunsAll": 34994,
-   "nRunsComplete": 34437,
-   "censoredRunSharePct": 1.592,
-   "censoredEnergySharePct": 3.955,
+   "nDrives": 357,
+   "nDays": 66,
+   "nRunsAll": 41463,
+   "nRunsComplete": 40752,
+   "censoredRunSharePct": 1.715,
+   "censoredEnergySharePct": 4.749,
    "hours": null,
    "overall": {
     "label": "all runs",
-    "nComplete": 34437,
-    "nAll": 34994,
+    "nComplete": 40752,
+    "nAll": 41463,
     "energyWh": {
      "completeOnly": {
       "median": {
-       "value": 3.5481,
+       "value": 3.2359,
        "ci95": [
-        3.0903,
-        4.2658
+        2.6915,
+        3.7154
        ],
-       "nDays": 55
+       "nDays": 66
+      },
+      "p90": {
+       "value": 42.658,
+       "ci95": [
+        38.9045,
+        44.6684
+       ],
+       "nDays": 66
+      },
+      "p99": {
+       "value": 169.8244,
+       "ci95": [
+        162.181,
+        177.8279
+       ],
+       "nDays": 66
+      }
+     },
+     "allRunsCensoredAsLowerBounds": {
+      "median": {
+       "value": 3.3884,
+       "ci95": [
+        2.8184,
+        3.8905
+       ],
+       "nDays": 66
       },
       "p90": {
        "value": 44.6684,
@@ -52,33 +78,7 @@
         40.738,
         46.7735
        ],
-       "nDays": 55
-      },
-      "p99": {
-       "value": 169.8244,
-       "ci95": [
-        154.8817,
-        177.8279
-       ],
-       "nDays": 55
-      }
-     },
-     "allRunsCensoredAsLowerBounds": {
-      "median": {
-       "value": 3.7154,
-       "ci95": [
-        3.0903,
-        4.4668
-       ],
-       "nDays": 55
-      },
-      "p90": {
-       "value": 44.6684,
-       "ci95": [
-        42.658,
-        48.9779
-       ],
-       "nDays": 55
+       "nDays": 66
       },
       "p99": {
        "value": 169.8244,
@@ -86,7 +86,7 @@
         162.181,
         186.2087
        ],
-       "nDays": 55
+       "nDays": 66
       }
      }
     },
@@ -98,23 +98,23 @@
         2.9512,
         3.2359
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p90": {
        "value": 16.9824,
        "ci95": [
-        15.4882,
+        16.2181,
         18.6209
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p99": {
-       "value": 61.6595,
+       "value": 64.5654,
        "ci95": [
         58.8844,
         67.6083
        ],
-       "nDays": 55
+       "nDays": 66
       }
      },
      "allRunsCensoredAsLowerBounds": {
@@ -122,123 +122,123 @@
        "value": 3.0903,
        "ci95": [
         2.9512,
-        3.3884
+        3.2359
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p90": {
        "value": 18.6209,
        "ci95": [
-        16.9824,
-        21.3796
+        17.7828,
+        20.4414
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p99": {
-       "value": 77.6247,
+       "value": 81.2831,
        "ci95": [
-        67.6083,
-        85.1138
+        70.7946,
+        89.1251
        ],
-       "nDays": 55
+       "nDays": 66
       }
      }
     },
     "below0.5Wh": {
      "countSharePct": {
-      "pct": 23.321,
+      "pct": 25.52,
       "ci95Pct": [
-       21.18,
-       25.574
+       23.114,
+       28.045
       ],
-      "nDays": 55
+      "nDays": 66
      },
      "energySharePct": {
-      "pct": 0.235,
+      "pct": 0.254,
       "ci95Pct": [
-       0.201,
-       0.274
+       0.221,
+       0.291
       ],
-      "nDays": 55
+      "nDays": 66
      }
     },
     "below1Wh": {
      "countSharePct": {
-      "pct": 31.53,
+      "pct": 33.628,
       "ci95Pct": [
-       28.764,
-       34.283
+       30.866,
+       36.316
       ],
-      "nDays": 55
+      "nDays": 66
      },
      "energySharePct": {
-      "pct": 0.611,
+      "pct": 0.638,
       "ci95Pct": [
-       0.531,
-       0.699
+       0.566,
+       0.719
       ],
-      "nDays": 55
+      "nDays": 66
      }
     },
     "below2Wh": {
      "countSharePct": {
-      "pct": 41.078,
+      "pct": 43.019,
       "ci95Pct": [
-       38.063,
-       44.011
+       40.127,
+       45.788
       ],
-      "nDays": 55
+      "nDays": 66
      },
      "energySharePct": {
-      "pct": 1.486,
+      "pct": 1.529,
       "ci95Pct": [
-       1.334,
-       1.652
+       1.387,
+       1.683
       ],
-      "nDays": 55
+      "nDays": 66
      }
     },
     "bin": "0.02 decade (log10 Wh and log10 s)"
    },
    "discharge": {
     "label": "discharge runs",
-    "nComplete": 17117,
-    "nAll": 17622,
+    "nComplete": 20254,
+    "nAll": 20877,
     "energyWh": {
      "completeOnly": {
       "median": {
-       "value": 4.8978,
+       "value": 4.2658,
        "ci95": [
-        4.0738,
-        5.6234
+        3.5481,
+        5.1286
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p90": {
        "value": 42.658,
        "ci95": [
         40.738,
-        46.7735
+        44.6684
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p99": {
-       "value": 117.4898,
+       "value": 112.2018,
        "ci95": [
         107.1519,
         123.0269
        ],
-       "nDays": 55
+       "nDays": 66
       }
      },
      "allRunsCensoredAsLowerBounds": {
       "median": {
-       "value": 5.1286,
+       "value": 4.6774,
        "ci95": [
-        4.2658,
-        6.166
+        3.8905,
+        5.6234
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p90": {
        "value": 44.6684,
@@ -246,7 +246,7 @@
         42.658,
         46.7735
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p99": {
        "value": 117.4898,
@@ -254,7 +254,7 @@
         112.2018,
         123.0269
        ],
-       "nDays": 55
+       "nDays": 66
       }
      }
     },
@@ -263,10 +263,10 @@
       "median": {
        "value": 3.7154,
        "ci95": [
-        3.5481,
-        4.0738
+        3.3884,
+        3.8905
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p90": {
        "value": 19.4984,
@@ -274,7 +274,7 @@
         18.6209,
         21.3796
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p99": {
        "value": 64.5654,
@@ -282,17 +282,17 @@
         58.8844,
         70.7946
        ],
-       "nDays": 55
+       "nDays": 66
       }
      },
      "allRunsCensoredAsLowerBounds": {
       "median": {
        "value": 3.8905,
        "ci95": [
-        3.7154,
-        4.2708
+        3.5481,
+        4.2658
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p90": {
        "value": 23.4423,
@@ -300,129 +300,129 @@
         21.3796,
         25.704
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p99": {
        "value": 93.3254,
        "ci95": [
-        81.2831,
-        97.7237
+        85.1138,
+        102.3293
        ],
-       "nDays": 55
+       "nDays": 66
       }
      }
     },
     "below0.5Wh": {
      "countSharePct": {
-      "pct": 20.004,
+      "pct": 22.346,
       "ci95Pct": [
-       17.857,
-       22.287
+       19.958,
+       24.943
       ],
-      "nDays": 55
+      "nDays": 66
      },
      "energySharePct": {
-      "pct": 0.222,
+      "pct": 0.236,
       "ci95Pct": [
-       0.184,
-       0.265
+       0.201,
+       0.275
       ],
-      "nDays": 55
+      "nDays": 66
      }
     },
     "below1Wh": {
      "countSharePct": {
-      "pct": 27.715,
+      "pct": 29.861,
       "ci95Pct": [
-       24.876,
-       30.67
+       27.075,
+       32.726
       ],
-      "nDays": 55
+      "nDays": 66
      },
      "energySharePct": {
-      "pct": 0.598,
+      "pct": 0.616,
       "ci95Pct": [
-       0.505,
-       0.702
+       0.534,
+       0.712
       ],
-      "nDays": 55
+      "nDays": 66
      }
     },
     "below2Wh": {
      "countSharePct": {
-      "pct": 36.525,
+      "pct": 38.432,
       "ci95Pct": [
-       33.338,
-       39.79
+       35.442,
+       41.385
       ],
-      "nDays": 55
+      "nDays": 66
      },
      "energySharePct": {
-      "pct": 1.46,
+      "pct": 1.485,
       "ci95Pct": [
-       1.282,
-       1.659
+       1.324,
+       1.669
       ],
-      "nDays": 55
+      "nDays": 66
      }
     },
     "bin": "0.02 decade (log10 Wh and log10 s)"
    },
    "charge": {
     "label": "charge runs",
-    "nComplete": 17320,
-    "nAll": 17372,
+    "nComplete": 20498,
+    "nAll": 20586,
     "energyWh": {
      "completeOnly": {
       "median": {
-       "value": 2.6915,
+       "value": 2.3442,
        "ci95": [
-        2.2387,
-        3.0903
+        1.9498,
+        2.8184
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p90": {
-       "value": 44.6684,
+       "value": 40.738,
        "ci95": [
-        40.738,
-        48.9779
+        37.1535,
+        46.7735
        ],
-       "nDays": 55
-      },
-      "p99": {
-       "value": 204.1738,
-       "ci95": [
-        194.9845,
-        223.8721
-       ],
-       "nDays": 55
-      }
-     },
-     "allRunsCensoredAsLowerBounds": {
-      "median": {
-       "value": 2.6915,
-       "ci95": [
-        2.2387,
-        3.2359
-       ],
-       "nDays": 55
-      },
-      "p90": {
-       "value": 44.6684,
-       "ci95": [
-        40.738,
-        51.2861
-       ],
-       "nDays": 55
+       "nDays": 66
       },
       "p99": {
        "value": 213.7962,
        "ci95": [
-        194.9845,
+        204.1738,
         223.8721
        ],
-       "nDays": 55
+       "nDays": 66
+      }
+     },
+     "allRunsCensoredAsLowerBounds": {
+      "median": {
+       "value": 2.3442,
+       "ci95": [
+        1.9498,
+        2.8184
+       ],
+       "nDays": 66
+      },
+      "p90": {
+       "value": 42.658,
+       "ci95": [
+        37.1535,
+        46.7735
+       ],
+       "nDays": 66
+      },
+      "p99": {
+       "value": 213.7962,
+       "ci95": [
+        204.1738,
+        234.4229
+       ],
+       "nDays": 66
       }
      }
     },
@@ -434,7 +434,7 @@
         2.4547,
         2.6915
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p90": {
        "value": 14.1254,
@@ -442,15 +442,15 @@
         12.8825,
         14.7911
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p99": {
-       "value": 58.8844,
+       "value": 61.6595,
        "ci95": [
-        56.2341,
-        67.6083
+        58.8844,
+        70.7946
        ],
-       "nDays": 55
+       "nDays": 66
       }
      },
      "allRunsCensoredAsLowerBounds": {
@@ -460,118 +460,118 @@
         2.4547,
         2.6915
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p90": {
        "value": 14.1254,
        "ci95": [
-        12.8825,
+        13.4896,
         15.4882
        ],
-       "nDays": 55
+       "nDays": 66
       },
       "p99": {
-       "value": 61.6595,
+       "value": 64.5654,
        "ci95": [
-        56.2341,
-        70.7946
+        58.8844,
+        70.878
        ],
-       "nDays": 55
+       "nDays": 66
       }
      }
     },
     "below0.5Wh": {
      "countSharePct": {
-      "pct": 26.599,
+      "pct": 28.656,
       "ci95Pct": [
-       24.292,
-       28.866
+       26.158,
+       31.147
       ],
-      "nDays": 55
+      "nDays": 66
      },
      "energySharePct": {
-      "pct": 0.247,
+      "pct": 0.27,
       "ci95Pct": [
-       0.215,
-       0.283
+       0.237,
+       0.308
       ],
-      "nDays": 55
+      "nDays": 66
      }
     },
     "below1Wh": {
      "countSharePct": {
-      "pct": 35.3,
+      "pct": 37.35,
       "ci95Pct": [
-       32.463,
-       38.01
+       34.453,
+       40.086
       ],
-      "nDays": 55
+      "nDays": 66
      },
      "energySharePct": {
-      "pct": 0.622,
+      "pct": 0.657,
       "ci95Pct": [
-       0.548,
-       0.7
+       0.588,
+       0.734
       ],
-      "nDays": 55
+      "nDays": 66
      }
     },
     "below2Wh": {
      "countSharePct": {
-      "pct": 45.577,
+      "pct": 47.551,
       "ci95Pct": [
-       42.518,
-       48.423
+       44.545,
+       50.421
       ],
-      "nDays": 55
+      "nDays": 66
      },
      "energySharePct": {
-      "pct": 1.509,
+      "pct": 1.566,
       "ci95Pct": [
-       1.369,
-       1.659
+       1.437,
+       1.71
       ],
-      "nDays": 55
+      "nDays": 66
      }
     },
     "bin": "0.02 decade (log10 Wh and log10 s)"
    },
    "deadbandSensitivity": {
     "1A": {
-     "nComplete": 32233,
-     "below1WhCountSharePct": 27.791,
-     "below1WhEnergySharePct": 0.589,
-     "residualDischargeKwh": 0.3608,
-     "residualChargeKwh": 0.1037
+     "nComplete": 37308,
+     "below1WhCountSharePct": 28.493,
+     "below1WhEnergySharePct": 0.604,
+     "residualDischargeKwh": 0.4136,
+     "residualChargeKwh": 0.175
     },
     "2A": {
-     "nComplete": 31003,
-     "below1WhCountSharePct": 24.111,
-     "below1WhEnergySharePct": 0.564,
-     "residualDischargeKwh": 1.9313,
-     "residualChargeKwh": 0.4102
+     "nComplete": 35681,
+     "below1WhCountSharePct": 24.332,
+     "below1WhEnergySharePct": 0.572,
+     "residualDischargeKwh": 2.3664,
+     "residualChargeKwh": 0.6453
     },
     "5A": {
-     "nComplete": 29708,
-     "below1WhCountSharePct": 17.473,
-     "below1WhEnergySharePct": 0.542,
-     "residualDischargeKwh": 15.6901,
-     "residualChargeKwh": 2.8105
+     "nComplete": 34135,
+     "below1WhCountSharePct": 17.551,
+     "below1WhEnergySharePct": 0.545,
+     "residualDischargeKwh": 18.6315,
+     "residualChargeKwh": 3.7653
     }
    }
   },
   "slow": {
-   "nDrives": 422,
-   "nDays": 88,
-   "nRunsAll": 73735,
-   "nRunsComplete": 72668,
-   "censoredRunSharePct": 1.447,
-   "censoredEnergySharePct": 2.876,
+   "nDrives": 423,
+   "nDays": 89,
+   "nRunsAll": 73763,
+   "nRunsComplete": 72694,
+   "censoredRunSharePct": 1.449,
+   "censoredEnergySharePct": 2.901,
    "hours": null,
    "overall": {
     "label": "all runs",
-    "nComplete": 72668,
-    "nAll": 73735,
+    "nComplete": 72694,
+    "nAll": 73763,
     "energyWh": {
      "completeOnly": {
       "median": {
@@ -580,7 +580,7 @@
         5.1286,
         6.166
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 51.2861,
@@ -588,7 +588,7 @@
         48.9779,
         53.7032
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 169.8244,
@@ -596,7 +596,7 @@
         162.181,
         177.8279
        ],
-       "nDays": 88
+       "nDays": 89
       }
      },
      "allRunsCensoredAsLowerBounds": {
@@ -606,7 +606,7 @@
         5.1286,
         6.4565
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 51.2861,
@@ -614,7 +614,7 @@
         48.9779,
         53.7032
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 169.8244,
@@ -622,7 +622,7 @@
         162.181,
         177.8279
        ],
-       "nDays": 88
+       "nDays": 89
       }
      }
     },
@@ -634,7 +634,7 @@
         3.5481,
         3.8905
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 16.9824,
@@ -642,7 +642,7 @@
         16.2181,
         18.6209
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 58.8844,
@@ -650,7 +650,7 @@
         53.7032,
         61.6595
        ],
-       "nDays": 88
+       "nDays": 89
       }
      },
      "allRunsCensoredAsLowerBounds": {
@@ -660,7 +660,7 @@
         3.7154,
         4.0738
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 18.6209,
@@ -668,7 +668,7 @@
         16.9824,
         19.4984
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 67.6083,
@@ -676,18 +676,18 @@
         61.6595,
         74.131
        ],
-       "nDays": 88
+       "nDays": 89
       }
      }
     },
     "below0.5Wh": {
      "countSharePct": {
-      "pct": 17.854,
+      "pct": 17.853,
       "ci95Pct": [
-       16.594,
-       18.97
+       16.581,
+       19.0
       ],
-      "nDays": 88
+      "nDays": 89
      },
      "energySharePct": {
       "pct": 0.165,
@@ -695,17 +695,17 @@
        0.149,
        0.181
       ],
-      "nDays": 88
+      "nDays": 89
      }
     },
     "below1Wh": {
      "countSharePct": {
-      "pct": 24.884,
+      "pct": 24.881,
       "ci95Pct": [
-       23.26,
-       26.302
+       23.254,
+       26.308
       ],
-      "nDays": 88
+      "nDays": 89
      },
      "energySharePct": {
       "pct": 0.446,
@@ -713,33 +713,33 @@
        0.406,
        0.484
       ],
-      "nDays": 88
+      "nDays": 89
      }
     },
     "below2Wh": {
      "countSharePct": {
-      "pct": 33.743,
+      "pct": 33.739,
       "ci95Pct": [
-       31.864,
-       35.411
+       31.808,
+       35.409
       ],
-      "nDays": 88
+      "nDays": 89
      },
      "energySharePct": {
       "pct": 1.146,
       "ci95Pct": [
-       1.058,
+       1.057,
        1.23
       ],
-      "nDays": 88
+      "nDays": 89
      }
     },
     "bin": "0.02 decade (log10 Wh and log10 s)"
    },
    "discharge": {
     "label": "discharge runs",
-    "nComplete": 36150,
-    "nAll": 37108,
+    "nComplete": 36163,
+    "nAll": 37122,
     "energyWh": {
      "completeOnly": {
       "median": {
@@ -748,23 +748,23 @@
         5.8884,
         7.4131
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 48.9779,
        "ci95": [
-        46.7735,
+        48.9779,
         51.2861
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 134.8963,
        "ci95": [
-        123.0269,
+        128.825,
         141.2538
        ],
-       "nDays": 88
+       "nDays": 89
       }
      },
      "allRunsCensoredAsLowerBounds": {
@@ -774,7 +774,7 @@
         6.166,
         7.7625
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 51.2861,
@@ -782,7 +782,7 @@
         48.9779,
         51.2861
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 134.8963,
@@ -790,7 +790,7 @@
         128.825,
         141.2538
        ],
-       "nDays": 88
+       "nDays": 89
       }
      }
     },
@@ -802,7 +802,7 @@
         4.0738,
         4.6774
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 19.4984,
@@ -810,7 +810,7 @@
         18.6209,
         20.4174
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 61.6595,
@@ -818,7 +818,7 @@
         56.2341,
         67.6083
        ],
-       "nDays": 88
+       "nDays": 89
       }
      },
      "allRunsCensoredAsLowerBounds": {
@@ -828,7 +828,7 @@
         4.2658,
         4.6774
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 22.3872,
@@ -836,7 +836,7 @@
         20.4174,
         23.4423
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 81.2831,
@@ -844,18 +844,18 @@
         74.131,
         93.3254
        ],
-       "nDays": 88
+       "nDays": 89
       }
      }
     },
     "below0.5Wh": {
      "countSharePct": {
-      "pct": 15.364,
+      "pct": 15.358,
       "ci95Pct": [
-       14.168,
-       16.415
+       14.169,
+       16.419
       ],
-      "nDays": 88
+      "nDays": 89
      },
      "energySharePct": {
       "pct": 0.155,
@@ -863,51 +863,51 @@
        0.138,
        0.171
       ],
-      "nDays": 88
+      "nDays": 89
      }
     },
     "below1Wh": {
      "countSharePct": {
-      "pct": 21.917,
+      "pct": 21.909,
       "ci95Pct": [
-       20.318,
-       23.328
+       20.31,
+       23.333
       ],
-      "nDays": 88
+      "nDays": 89
      },
      "energySharePct": {
-      "pct": 0.432,
+      "pct": 0.431,
       "ci95Pct": [
        0.387,
        0.474
       ],
-      "nDays": 88
+      "nDays": 89
      }
     },
     "below2Wh": {
      "countSharePct": {
-      "pct": 30.656,
+      "pct": 30.645,
       "ci95Pct": [
-       28.627,
-       32.428
+       28.561,
+       32.444
       ],
-      "nDays": 88
+      "nDays": 89
      },
      "energySharePct": {
-      "pct": 1.158,
+      "pct": 1.157,
       "ci95Pct": [
-       1.049,
-       1.262
+       1.047,
+       1.261
       ],
-      "nDays": 88
+      "nDays": 89
      }
     },
     "bin": "0.02 decade (log10 Wh and log10 s)"
    },
    "charge": {
     "label": "charge runs",
-    "nComplete": 36518,
-    "nAll": 36627,
+    "nComplete": 36531,
+    "nAll": 36641,
     "energyWh": {
      "completeOnly": {
       "median": {
@@ -916,7 +916,7 @@
         4.2658,
         5.3703
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 53.7032,
@@ -924,7 +924,7 @@
         51.2861,
         56.2341
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 194.9845,
@@ -932,7 +932,7 @@
         186.2087,
         204.1738
        ],
-       "nDays": 88
+       "nDays": 89
       }
      },
      "allRunsCensoredAsLowerBounds": {
@@ -942,7 +942,7 @@
         4.2658,
         5.3703
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 53.7032,
@@ -950,7 +950,7 @@
         51.2861,
         56.2341
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 194.9845,
@@ -958,7 +958,7 @@
         186.2087,
         204.1738
        ],
-       "nDays": 88
+       "nDays": 89
       }
      }
     },
@@ -970,7 +970,7 @@
         3.2359,
         3.3884
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 14.7911,
@@ -978,7 +978,7 @@
         13.4896,
         15.4882
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 53.7032,
@@ -986,7 +986,7 @@
         51.2861,
         58.8844
        ],
-       "nDays": 88
+       "nDays": 89
       }
      },
      "allRunsCensoredAsLowerBounds": {
@@ -996,7 +996,7 @@
         3.2359,
         3.3884
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p90": {
        "value": 14.7911,
@@ -1004,7 +1004,7 @@
         14.1254,
         15.4882
        ],
-       "nDays": 88
+       "nDays": 89
       },
       "p99": {
        "value": 53.7032,
@@ -1012,18 +1012,18 @@
         51.2861,
         58.8844
        ],
-       "nDays": 88
+       "nDays": 89
       }
      }
     },
     "below0.5Wh": {
      "countSharePct": {
-      "pct": 20.319,
+      "pct": 20.322,
       "ci95Pct": [
-       18.847,
-       21.618
+       18.845,
+       21.664
       ],
-      "nDays": 88
+      "nDays": 89
      },
      "energySharePct": {
       "pct": 0.175,
@@ -1031,35 +1031,35 @@
        0.157,
        0.192
       ],
-      "nDays": 88
+      "nDays": 89
      }
     },
     "below1Wh": {
      "countSharePct": {
-      "pct": 27.822,
+      "pct": 27.823,
       "ci95Pct": [
-       26.028,
-       29.415
+       26.02,
+       29.412
       ],
-      "nDays": 88
+      "nDays": 89
      },
      "energySharePct": {
       "pct": 0.459,
       "ci95Pct": [
        0.42,
-       0.496
+       0.495
       ],
-      "nDays": 88
+      "nDays": 89
      }
     },
     "below2Wh": {
      "countSharePct": {
-      "pct": 36.798,
+      "pct": 36.802,
       "ci95Pct": [
-       34.81,
-       38.536
+       34.781,
+       38.563
       ],
-      "nDays": 88
+      "nDays": 89
      },
      "energySharePct": {
       "pct": 1.136,
@@ -1067,36 +1067,36 @@
        1.059,
        1.208
       ],
-      "nDays": 88
+      "nDays": 89
      }
     },
     "bin": "0.02 decade (log10 Wh and log10 s)"
    },
    "deadbandSensitivity": {
     "1A": {
-     "nComplete": 68582,
-     "below1WhCountSharePct": 21.691,
+     "nComplete": 68605,
+     "below1WhCountSharePct": 21.686,
      "below1WhEnergySharePct": 0.425,
-     "residualDischargeKwh": 0.5316,
+     "residualDischargeKwh": 0.5317,
      "residualChargeKwh": 0.1135
     },
     "2A": {
-     "nComplete": 66046,
-     "below1WhCountSharePct": 19.022,
+     "nComplete": 66070,
+     "below1WhCountSharePct": 19.018,
      "below1WhEnergySharePct": 0.41,
-     "residualDischargeKwh": 2.7205,
-     "residualChargeKwh": 0.5714
+     "residualDischargeKwh": 2.7215,
+     "residualChargeKwh": 0.5712
     },
     "5A": {
-     "nComplete": 62274,
-     "below1WhCountSharePct": 12.548,
+     "nComplete": 62298,
+     "below1WhCountSharePct": 12.545,
      "below1WhEnergySharePct": 0.356,
-     "residualDischargeKwh": 27.6199,
-     "residualChargeKwh": 4.6626
+     "residualDischargeKwh": 27.643,
+     "residualChargeKwh": 4.6637
     }
    }
   }
  },
  "unknownCadenceDriveSharePct": 0.0,
- "rawListSha256": "2ef43c7fd16c480aad20caa12e8753f8ca0eb7f9b8a11db50b39888ca0f9f704"
+ "rawListSha256": "a7a1bbfa726e7e9f513fa29d23af9b4d62c3384c3855f6beb5724302f46ac550"
 }

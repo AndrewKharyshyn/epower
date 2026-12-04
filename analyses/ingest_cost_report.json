@@ -2073,31 +2073,762 @@
      "missReason": "data file added: analyses/M638_known_answer_corpus.json; data file removed: .github/workflows/ci.yml"
     }
    ]
+  },
+  {
+   "firstRun": "20261201T114942Z",
+   "lastRun": "20261203T170159Z",
+   "nRuns": 18,
+   "result": "ok",
+   "open": false,
+   "executedMin": 2295.6,
+   "uniqueMin": 287.4,
+   "repeatedMin": 2008.1,
+   "repeatedShare": 6.986,
+   "stops": [
+    {
+     "run": "20261201T114942Z",
+     "stage": "ingest_core",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "}"
+    },
+    {
+     "run": "20261201T120610Z",
+     "stage": "timing_support",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "STOP: a drive lies inside the declared guard zone [1.060, 1.135) s (period 1.087): the bimodal assumption no longer holds (Director)"
+    },
+    {
+     "run": "20261201T132056Z",
+     "stage": "m321_ladder_monitor",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "{\"status\": \"warn-newspec\", \"warnings\": [\"W1 shift of the corpus pack-temperature distribution (start): P5 17.75 -> 13 C (>= one grid step); seasonal and confoun"
+    },
+    {
+     "run": "20261201T144858Z",
+     "stage": "m321_ladder_monitor",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "{\"status\": \"warn-newspec\", \"warnings\": [\"W1 shift of the corpus pack-temperature distribution (start): P5 17.75 -> 13 C (>= one grid step); seasonal and confoun"
+    },
+    {
+     "run": "20261201T145429Z",
+     "stage": "gtr_family_refresh",
+     "rc": 3,
+     "class": "escalation",
+     "cause": "STOP (Director): reading flip: sensitivity f_gen >= 0.5 on an axis"
+    },
+    {
+     "run": "20261201T160641Z",
+     "stage": "gtr_family_refresh",
+     "rc": 1,
+     "class": "hard",
+     "cause": "{\"nPreviousLeaves\": 340055, \"nLost\": 117, \"expectedByRule\": {\"m608-coldCandidates-nAtSharedEndpoint\": 4, \"m608-heatSoak-lodo-k10\": 1, \"m578-carryover-lodo-k10\":"
+    },
+    {
+     "run": "20261201T192856Z",
+     "stage": "gtr_closure_refresh",
+     "rc": 3,
+     "class": "escalation",
+     "cause": "{\"nPreviousLeaves\": 340055, \"nLost\": 117, \"expectedByRule\": {\"m608-coldCandidates-nAtSharedEndpoint\": 4, \"m608-heatSoak-lodo-k10\": 1, \"m578-carryover-lodo-k10\":"
+    },
+    {
+     "run": "20261202T053631Z",
+     "stage": "gtr_closure_refresh",
+     "rc": 3,
+     "class": "escalation",
+     "cause": "STOP (Director): estimate outside previous 95% CI @ /alphaStar; ESCALATION count leaf (share of set size) beyond the escalation band @ /alphaStar/nInfeasibleDri"
+    },
+    {
+     "run": "20261202T081723Z",
+     "stage": "gtr_family_refresh",
+     "rc": 3,
+     "class": "escalation",
+     "cause": "STOP (Director): reading flip: sensitivity f_gen >= 0.5 on an axis; flip acknowledgement refused: bound to different O sensitivity axes; acknowledged flips [{'a"
+    },
+    {
+     "run": "20261202T095856Z",
+     "stage": "scenario_refresh",
+     "rc": 1,
+     "class": "hard",
+     "cause": "{\"nPreviousLeaves\": 340055, \"nLost\": 117, \"expectedByRule\": {\"m608-coldCandidates-nAtSharedEndpoint\": 4, \"m608-heatSoak-lodo-k10\": 1, \"m578-carryover-lodo-k10\":"
+    },
+    {
+     "run": "20261202T142917Z",
+     "stage": "gtr_closure_refresh",
+     "rc": 3,
+     "class": "escalation",
+     "cause": "STOP (Director): ESCALATION count leaf (share of set size) beyond the escalation band @ /alphaStar/nInfeasibleDrivesBaseline; ESCALATION point-only leaf beyond "
+    },
+    {
+     "run": "20261202T163229Z",
+     "stage": "scenario_refresh",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "[scenario_refresh] STOPPED at step gates"
+    },
+    {
+     "run": "20261202T214623Z",
+     "stage": "leaf_guard",
+     "rc": 1,
+     "class": "hard",
+     "cause": "{\"nPreviousLeaves\": 340055, \"nLost\": 117, \"expectedByRule\": {\"m608-coldCandidates-nAtSharedEndpoint\": 4, \"m608-heatSoak-lodo-k10\": 1, \"m578-carryover-lodo-k10\":"
+    },
+    {
+     "run": "20261203T010847Z",
+     "stage": "semantic_gate",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "SEMANTIC GATE: 2034 passed, 3 failed"
+    },
+    {
+     "run": "20261203T043729Z",
+     "stage": "semantic_gate",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "SEMANTIC GATE: 2035 passed, 2 failed"
+    },
+    {
+     "run": "20261203T073130Z",
+     "stage": "release_check",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "RELEASE CHECK FAILED: M513 declared stamp: cloudCrossChecks: declaredIdentity.corpusHash and upstreamHashes disagree; M513 declared stamp: cloudMonthlyCoverage:"
+    },
+    {
+     "run": "20261203T114953Z",
+     "stage": "release_check",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "RELEASE CHECK FAILED: M513 declared stamp: cloudCrossChecks: declaredIdentity.corpusHash and upstreamHashes disagree; M513 declared stamp: cloudMonthlyCoverage:"
+    }
+   ],
+   "resumeAttempts": [
+    {
+     "run": "20261201T120610Z",
+     "resumed": true,
+     "restoredStages": 2,
+     "reason": "stage ingest_core: code or earlier inputs changed, or no checkpoint",
+     "missReason": null
+    },
+    {
+     "run": "20261201T132056Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": "first stage changed or chain not restorable",
+     "missReason": null
+    },
+    {
+     "run": "20261201T144858Z",
+     "resumed": true,
+     "restoredStages": 16,
+     "reason": "stage m321_ladder_monitor: code or earlier inputs changed, or no checkpoint",
+     "missReason": null
+    },
+    {
+     "run": "20261201T145429Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": "first stage changed or chain not restorable",
+     "missReason": null
+    },
+    {
+     "run": "20261201T160641Z",
+     "resumed": true,
+     "restoredStages": 19,
+     "reason": "stage gtr_family_refresh: code or earlier inputs changed, or no checkpoint",
+     "missReason": null
+    },
+    {
+     "run": "20261201T192856Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": "first stage changed or chain not restorable",
+     "missReason": null
+    },
+    {
+     "run": "20261202T053631Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": "no valid checkpoint chain for this base state",
+     "missReason": "data file changed: .gitattributes, .gitignore, ah_throughput.csv, ah_throughput_summary.json, ambient_samples.json, analyses/M321_tpack_cache.json, analyses/M337_fuel_analytics_preview.json, analyses/M339_fuel_analytics2_preview.json (+98 more); data file added: analyses/M638_known_answer_corpus.json, analyses/M713/refresh_state.json, analyses/M717_frozen_sources/analyses__M713__scenario_gates.json, analyses/M717_frozen_sources/analyses__M713__scenario_results_production.json, analyses/M717_frozen_sources/analyses__M713__state_params.json, analyses/M717_frozen_sources/index.json, analyses/M717_winter_exposure_log.json, analyses/M723_director_review_rev1.json (+1297 more); data file removed: .github/workflows/ci.yml, HANDOFF_2026-10-03_post-M357.md, HANDOFF_2026-10-09_pre-ingestion.md, HANDOFF_2026-10-15_post-M445.md, HANDOFF_2026-11-16_self-audit-implementation.md, HANDOFF_2026-11-17_combined-audit-implementation.md, MIGRATION.md, ci_fail.txt (+12 more); environment differs: git blobs of summary_arrays/summary_config/drive_master at HEAD, raw listing"
+    },
+    {
+     "run": "20261202T081723Z",
+     "resumed": true,
+     "restoredStages": 2,
+     "reason": "stage ingest_core: code or earlier inputs changed, or no checkpoint",
+     "missReason": null
+    },
+    {
+     "run": "20261202T095856Z",
+     "resumed": true,
+     "restoredStages": 2,
+     "reason": "stage ingest_core: code or earlier inputs changed, or no checkpoint",
+     "missReason": null
+    },
+    {
+     "run": "20261202T142917Z",
+     "resumed": true,
+     "restoredStages": 2,
+     "reason": "stage ingest_core: code or earlier inputs changed, or no checkpoint",
+     "missReason": null
+    },
+    {
+     "run": "20261202T163229Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": "first stage changed or chain not restorable",
+     "missReason": null
+    },
+    {
+     "run": "20261202T214623Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": "no valid checkpoint chain for this base state",
+     "missReason": "data file changed: analyses/M713/accepted_failure_pattern.json"
+    },
+    {
+     "run": "20261203T010847Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": "first stage changed or chain not restorable",
+     "missReason": null
+    },
+    {
+     "run": "20261203T043729Z",
+     "resumed": true,
+     "restoredStages": 4,
+     "reason": "stage ci_anchor: code or earlier inputs changed, or no checkpoint",
+     "missReason": null
+    },
+    {
+     "run": "20261203T073130Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": "first stage changed or chain not restorable",
+     "missReason": null
+    },
+    {
+     "run": "20261203T114953Z",
+     "resumed": true,
+     "restoredStages": 10,
+     "reason": "stage compute_seasonal: code or earlier inputs changed, or no checkpoint",
+     "missReason": null
+    },
+    {
+     "run": "20261203T170159Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": "no valid checkpoint chain for this base state",
+     "missReason": "data file added: tools/ack_inputs.json; data file removed: analyses/M713/accepted_failure_pattern.json"
+    }
+   ]
+  },
+  {
+   "firstRun": "20261204T053650Z",
+   "lastRun": "20261204T053650Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 73.5,
+   "uniqueMin": 73.5,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T070741Z",
+   "lastRun": "20261204T070741Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T071009Z",
+   "lastRun": "20261204T071009Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T071234Z",
+   "lastRun": "20261204T071234Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.1,
+   "uniqueMin": 0.1,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T072505Z",
+   "lastRun": "20261204T072505Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T072728Z",
+   "lastRun": "20261204T072728Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T073002Z",
+   "lastRun": "20261204T073002Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.1,
+   "uniqueMin": 0.1,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T073231Z",
+   "lastRun": "20261204T073231Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.6,
+   "uniqueMin": 0.6,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T073525Z",
+   "lastRun": "20261204T074013Z",
+   "nRuns": 2,
+   "result": "ok",
+   "open": false,
+   "executedMin": 1.4,
+   "uniqueMin": 1.4,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [
+    {
+     "run": "20261204T073525Z",
+     "stage": "semantic_gate",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "SEMANTIC GATE: 2036 passed, 1 failed"
+    }
+   ],
+   "resumeAttempts": [
+    {
+     "run": "20261204T074013Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": null,
+     "missReason": null
+    }
+   ]
+  },
+  {
+   "firstRun": "20261204T074239Z",
+   "lastRun": "20261204T074239Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T074509Z",
+   "lastRun": "20261204T074509Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T075509Z",
+   "lastRun": "20261204T075509Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T075739Z",
+   "lastRun": "20261204T075739Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T080006Z",
+   "lastRun": "20261204T080006Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.1,
+   "uniqueMin": 0.1,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T080245Z",
+   "lastRun": "20261204T080245Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T080517Z",
+   "lastRun": "20261204T080517Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T080751Z",
+   "lastRun": "20261204T080751Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.1,
+   "uniqueMin": 0.1,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T081024Z",
+   "lastRun": "20261204T081024Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.6,
+   "uniqueMin": 0.6,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T081332Z",
+   "lastRun": "20261204T082620Z",
+   "nRuns": 2,
+   "result": "ok",
+   "open": false,
+   "executedMin": 1.4,
+   "uniqueMin": 1.4,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [
+    {
+     "run": "20261204T081332Z",
+     "stage": "semantic_gate",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "SEMANTIC GATE: 2036 passed, 1 failed"
+    }
+   ],
+   "resumeAttempts": [
+    {
+     "run": "20261204T082620Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": null,
+     "missReason": null
+    }
+   ]
+  },
+  {
+   "firstRun": "20261204T082849Z",
+   "lastRun": "20261204T082849Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.1,
+   "uniqueMin": 0.1,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T083628Z",
+   "lastRun": "20261204T083628Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T084147Z",
+   "lastRun": "20261204T084147Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T084425Z",
+   "lastRun": "20261204T084425Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.1,
+   "uniqueMin": 0.1,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T084656Z",
+   "lastRun": "20261204T084656Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.7,
+   "uniqueMin": 0.7,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T085009Z",
+   "lastRun": "20261204T085557Z",
+   "nRuns": 2,
+   "result": "ok",
+   "open": false,
+   "executedMin": 2.1,
+   "uniqueMin": 2.1,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [
+    {
+     "run": "20261204T085009Z",
+     "stage": "semantic_gate",
+     "rc": 1,
+     "class": "escalation",
+     "cause": "SEMANTIC GATE: 2036 passed, 1 failed"
+    }
+   ],
+   "resumeAttempts": [
+    {
+     "run": "20261204T085557Z",
+     "resumed": false,
+     "restoredStages": 0,
+     "reason": null,
+     "missReason": null
+    }
+   ]
+  },
+  {
+   "firstRun": "20261204T085835Z",
+   "lastRun": "20261204T085835Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T090115Z",
+   "lastRun": "20261204T090115Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T090350Z",
+   "lastRun": "20261204T090350Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.6,
+   "uniqueMin": 0.6,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T090705Z",
+   "lastRun": "20261204T090705Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 2.0,
+   "uniqueMin": 2.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T091141Z",
+   "lastRun": "20261204T091141Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.9,
+   "uniqueMin": 0.9,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T091510Z",
+   "lastRun": "20261204T091510Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T092528Z",
+   "lastRun": "20261204T092528Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 12.0,
+   "uniqueMin": 12.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
+  },
+  {
+   "firstRun": "20261204T094718Z",
+   "lastRun": "20261204T094718Z",
+   "nRuns": 1,
+   "result": "ok",
+   "open": false,
+   "executedMin": 0.0,
+   "uniqueMin": 0.0,
+   "repeatedMin": 0.0,
+   "repeatedShare": 0.0,
+   "stops": [],
+   "resumeAttempts": []
   }
  ],
  "totals": {
   "stopsByClass": {
    "environment": 12,
-   "hard": 61,
-   "escalation": 46
+   "hard": 64,
+   "escalation": 63
   },
   "stopsByStage": {
-   "release_check": 23,
-   "leaf_guard": 15,
-   "ingest_core": 14,
-   "gtr_family_refresh": 14,
+   "release_check": 25,
+   "gtr_family_refresh": 17,
+   "leaf_guard": 16,
+   "ingest_core": 15,
    "build_html": 9,
+   "m321_ladder_monitor": 6,
+   "gtr_closure_refresh": 6,
    "urban_week_block": 6,
    "restamp_ingest": 5,
-   "m321_ladder_monitor": 4,
+   "semantic_gate": 5,
    "static_preflight": 4,
-   "gtr_closure_refresh": 3,
+   "scenario_refresh": 4,
    "refresh_master_seasonal": 2,
    "regen_v2": 2,
    "engine_on_blocks": 2,
    "cadence_regime": 2,
    "powerfade_temperature_specs": 2,
-   "scenario_refresh": 2,
    "preflight": 1,
    "f03_provenance_build": 1,
    "fuel_contract_build": 1,
@@ -2107,7 +2838,8 @@
    "m483_wording_splice": 1,
    "resistance_joint_matrix": 1,
    "thermal_provenance": 1,
-   "hot_tail_sample_occupancy": 1
+   "hot_tail_sample_occupancy": 1,
+   "timing_support": 1
   },
   "lateHardStopsByCause": {
    "build_html": {
@@ -2134,11 +2866,12 @@
     "{\"nPreviousLeaves\": 118500, \"nLost\": 22, \"expectedByRule\": {}, \"nUnexpected\": 22}": 1,
     "{\"nPreviousLeaves\": 231476, \"nLost\": 3804, \"expectedByRule\": {\"placeholder-row-observed-DriveTypeChart\": 6, \"placeholder-row-observed-DriveDurationDist\": 6, \"pl": 1,
     "{\"nPreviousLeaves\": 281779, \"nLost\": 224, \"expectedByRule\": {\"m466-regen-narrative-thin\": 5, \"m466-regen-row-ciSuppressed\": 1, \"cellspread-rows-moved-to-complem": 1,
-    "{\"nPreviousLeaves\": 281779, \"nLost\": 103, \"expectedByRule\": {\"m466-regen-narrative-thin\": 5, \"m466-regen-row-ciSuppressed\": 1, \"cellspread-rows-moved-to-complem": 1
+    "{\"nPreviousLeaves\": 281779, \"nLost\": 103, \"expectedByRule\": {\"m466-regen-narrative-thin\": 5, \"m466-regen-row-ciSuppressed\": 1, \"cellspread-rows-moved-to-complem": 1,
+    "{\"nPreviousLeaves\": 340055, \"nLost\": 117, \"expectedByRule\": {\"m608-coldCandidates-nAtSharedEndpoint\": 4, \"m608-heatSoak-lodo-k10\": 1, \"m578-carryover-lodo-k10\":": 1
    }
   },
-  "scopeBatches": 29,
-  "runsAllTime": 148,
-  "runsNotOkAllTime": 119
+  "scopeBatches": 63,
+  "runsAllTime": 202,
+  "runsNotOkAllTime": 139
  }
 }

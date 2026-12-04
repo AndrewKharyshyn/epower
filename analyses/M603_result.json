@@ -8,10 +8,10 @@
   "ci": "percentile 95%"
  },
  "population": {
-  "canonicalCleanDrives": 683,
-  "withSteadyS": 437,
-  "days": 132,
-  "lostToFloor": 246,
+  "canonicalCleanDrives": 760,
+  "withSteadyS": 494,
+  "days": 142,
+  "lostToFloor": 266,
   "supportMet": true
  },
  "releasedReference": {
@@ -26,138 +26,138 @@
  },
  "primary": {
   "steadyTheilSen": {
-   "est": 0.4756,
+   "est": 0.7328,
    "ci95Day": [
-    0.1194,
-    0.801
+    0.3878,
+    1.0593
    ],
    "ci95Week": [
-    -0.0899,
-    1.0661
+    0.0405,
+    1.3588
    ],
-   "nDrives": 437,
-   "nDays": 132,
-   "nWeeks": 26
+   "nDrives": 494,
+   "nDays": 142,
+   "nWeeks": 28
   },
   "loadedTheilSen": {
-   "est": 0.3542,
+   "est": 0.7609,
    "ci95Day": [
-    -0.0558,
-    0.7914
+    0.2879,
+    1.2682
    ],
    "ci95Week": [
-    -0.5411,
-    1.1414
+    -0.2045,
+    1.7395
    ],
-   "nDrives": 437,
-   "nDays": 132,
-   "nWeeks": 26
+   "nDrives": 494,
+   "nDays": 142,
+   "nWeeks": 28
   },
   "steadyModel": {
-   "est": 0.5072,
-   "se": 0.1232,
+   "est": 0.7625,
+   "se": 0.1493,
    "ci95": [
-    0.2636,
-    0.7508
+    0.4673,
+    1.0576
    ],
-   "n": 437,
-   "G": 132,
-   "aic": 2167.86,
-   "r2": 0.1468,
+   "n": 494,
+   "G": 142,
+   "aic": 2568.3,
+   "r2": 0.2427,
    "cr2": {
-    "est": 0.5072,
-    "se": 0.1245,
-    "df": 43.21,
+    "est": 0.7625,
+    "se": 0.1512,
+    "df": 49.74,
     "ci95": [
-     0.2561,
-     0.7583
+     0.4587,
+     1.0662
     ]
    },
    "cr2tG1": {
-    "est": 0.5072,
+    "est": 0.7625,
     "ci95": [
-     0.2609,
-     0.7535
+     0.4635,
+     1.0614
     ],
     "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
    },
-   "halfWidth": 0.2436,
-   "mde80": 0.345
+   "halfWidth": 0.2952,
+   "mde80": 0.418
   },
   "loadedModel": {
-   "est": 0.8613,
-   "se": 0.1662,
+   "est": 1.2455,
+   "se": 0.2079,
    "ci95": [
-    0.5325,
-    1.19
+    0.8346,
+    1.6565
    ],
-   "n": 437,
-   "G": 132,
-   "aic": 2358.7,
-   "r2": 0.2133,
+   "n": 494,
+   "G": 142,
+   "aic": 2837.83,
+   "r2": 0.268,
    "cr2": {
-    "est": 0.8613,
-    "se": 0.1684,
-    "df": 43.21,
+    "est": 1.2455,
+    "se": 0.2111,
+    "df": 49.74,
     "ci95": [
-     0.5217,
-     1.2008
+     0.8215,
+     1.6696
     ]
    },
    "cr2tG1": {
-    "est": 0.8613,
+    "est": 1.2455,
     "ci95": [
-     0.5282,
-     1.1944
+     0.8282,
+     1.6628
     ],
     "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
    },
-   "halfWidth": 0.3287,
-   "mde80": 0.4654
+   "halfWidth": 0.411,
+   "mde80": 0.5821
   },
   "difference": {
-   "est": -0.3541,
+   "est": -0.4831,
    "ci95": [
-    -0.5891,
-    -0.1331
+    -0.7383,
+    -0.2555
    ],
-   "nDrives": 437,
-   "nDays": 132,
-   "slopeSteady": 0.5072,
-   "slopeLoaded": 0.8613
+   "nDrives": 494,
+   "nDays": 142,
+   "slopeSteady": 0.7625,
+   "slopeLoaded": 1.2455
   },
   "grade": "ATTENUATED"
  },
  "strata": {
   "fast": {
    "reported": true,
-   "est": 1.5453,
+   "est": 1.8899,
    "ci95Day": [
-    1.1026,
-    1.9524
+    1.4675,
+    2.414
    ],
    "ci95Week": [
-    0.8275,
-    2.3229
+    1.2365,
+    2.8966
    ],
-   "nDrives": 213,
-   "nDays": 55,
-   "nWeeks": 10
+   "nDrives": 269,
+   "nDays": 65,
+   "nWeeks": 12
   },
   "slow": {
    "reported": true,
-   "est": 0.1068,
+   "est": 0.1537,
    "ci95Day": [
-    -0.3394,
-    0.4824
+    -0.2899,
+    0.5371
    ],
    "ci95Week": [
-    -0.499,
-    0.669
+    -0.4074,
+    0.7248
    ],
-   "nDrives": 224,
-   "nDays": 83,
-   "nWeeks": 22
+   "nDrives": 225,
+   "nDays": 84,
+   "nWeeks": 23
   },
   "beforeStep": {
    "reported": true,
@@ -176,24 +176,24 @@
   },
   "fromStep": {
    "reported": true,
-   "est": 1.5677,
+   "est": 2.4584,
    "ci95Day": [
-    0.0328,
-    2.8535
+    1.3234,
+    3.6915
    ],
    "ci95Week": [
-    -0.3044,
-    4.7732
+    1.1544,
+    5.38
    ],
-   "nDrives": 160,
-   "nDays": 37,
-   "nWeeks": 7
+   "nDrives": 217,
+   "nDays": 47,
+   "nWeeks": 9
   }
  },
  "matchedContexts": {
-  "nCommon": 9,
-  "nPositive": 9,
-  "medianDifferenceMv": 1.85,
+  "nCommon": 10,
+  "nPositive": 10,
+  "medianDifferenceMv": 2.125,
   "contextKeys": [
    "slow",
    "t1bin",
@@ -207,8 +207,8 @@
   },
   "label": "conditional on a post hoc split date (2026-10-01, M573)",
   "medianDifferenceCi95Day": [
-   0.9,
-   3.35
+   1.3,
+   3.6
   ]
  },
  "qualifyingShare": {
@@ -228,9 +228,14 @@
    "share": 0.5832
   },
   "fast|2026-11": {
-   "qualifying": 4974,
-   "loaded": 6542,
-   "share": 0.7603
+   "qualifying": 7956,
+   "loaded": 9674,
+   "share": 0.8224
+  },
+  "fast|2026-12": {
+   "qualifying": 4,
+   "loaded": 1,
+   "share": 4.0
   },
   "slow|2026-05": {
    "qualifying": 1158,
@@ -263,633 +268,633 @@
    "share": 0.6546
   },
   "slow|2026-11": {
-   "qualifying": 221,
-   "loaded": 315,
-   "share": 0.7016
+   "qualifying": 255,
+   "loaded": 338,
+   "share": 0.7544
   }
  },
  "sensitivity": {
   "floor10": {
    "steadyTheilSen": {
-    "est": 0.6002,
+    "est": 0.8561,
     "ci95Day": [
-     0.3149,
-     0.9036
+     0.5371,
+     1.1583
     ],
     "ci95Week": [
-     0.0,
-     1.1676
+     0.2219,
+     1.4304
     ],
-    "nDrives": 577,
-    "nDays": 136,
-    "nWeeks": 27
+    "nDrives": 641,
+    "nDays": 146,
+    "nWeeks": 29
    },
    "loadedTheilSen": {
-    "est": 0.4566,
+    "est": 0.8494,
     "ci95Day": [
-     0.014,
-     0.8561
+     0.4058,
+     1.3071
     ],
     "ci95Week": [
-     -0.3369,
-     1.197
+     -0.0667,
+     1.7277
     ],
-    "nDrives": 577,
-    "nDays": 136,
-    "nWeeks": 27
+    "nDrives": 641,
+    "nDays": 146,
+    "nWeeks": 29
    },
    "steadyModel": {
-    "est": 0.6269,
-    "se": 0.1116,
+    "est": 0.8871,
+    "se": 0.1363,
     "ci95": [
-     0.4061,
-     0.8477
+     0.6176,
+     1.1566
     ],
-    "n": 577,
-    "G": 136,
-    "aic": 2887.41,
-    "r2": 0.1641,
+    "n": 641,
+    "G": 146,
+    "aic": 3348.85,
+    "r2": 0.2491,
     "cr2": {
-     "est": 0.6269,
-     "se": 0.1132,
-     "df": 41.18,
+     "est": 0.8871,
+     "se": 0.1384,
+     "df": 45.59,
      "ci95": [
-      0.3983,
-      0.8555
+      0.6085,
+      1.1658
      ]
     },
     "cr2tG1": {
-     "est": 0.6269,
+     "est": 0.8871,
      "ci95": [
-      0.403,
-      0.8508
+      0.6136,
+      1.1607
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.2208,
-    "mde80": 0.3125
+    "halfWidth": 0.2695,
+    "mde80": 0.3816
    },
    "loadedModel": {
-    "est": 0.925,
-    "se": 0.1459,
+    "est": 1.3035,
+    "se": 0.1828,
     "ci95": [
-     0.6365,
-     1.2135
+     0.9423,
+     1.6647
     ],
-    "n": 577,
-    "G": 136,
-    "aic": 3182.5,
-    "r2": 0.217,
+    "n": 641,
+    "G": 146,
+    "aic": 3709.03,
+    "r2": 0.2782,
     "cr2": {
-     "est": 0.925,
-     "se": 0.1478,
-     "df": 41.18,
+     "est": 1.3035,
+     "se": 0.1857,
+     "df": 45.59,
      "ci95": [
-      0.6266,
-      1.2234
+      0.9295,
+      1.6775
      ]
     },
     "cr2tG1": {
-     "est": 0.925,
+     "est": 1.3035,
      "ci95": [
-      0.6328,
-      1.2173
+      0.9364,
+      1.6706
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.2885,
-    "mde80": 0.4085
+    "halfWidth": 0.3612,
+    "mde80": 0.5118
    },
    "difference": {
-    "est": -0.2981,
+    "est": -0.4164,
     "ci95": [
-     -0.5231,
-     -0.1013
+     -0.6407,
+     -0.204
     ],
-    "nDrives": 577,
-    "nDays": 136,
-    "slopeSteady": 0.6269,
-    "slopeLoaded": 0.925
+    "nDrives": 641,
+    "nDays": 146,
+    "slopeSteady": 0.8871,
+    "slopeLoaded": 1.3035
    },
    "grade": "ATTENUATED"
   },
   "floor40": {
    "steadyTheilSen": {
-    "est": 0.2569,
+    "est": 0.5676,
     "ci95Day": [
-     -0.0,
-     0.6216
+     0.1805,
+     0.9512
     ],
     "ci95Week": [
-     -0.2698,
-     0.8696
+     0.0,
+     1.234
     ],
-    "nDrives": 259,
-    "nDays": 111,
-    "nWeeks": 26
+    "nDrives": 286,
+    "nDays": 121,
+    "nWeeks": 28
    },
    "loadedTheilSen": {
-    "est": 0.0,
+    "est": 0.4427,
     "ci95Day": [
-     -0.4476,
-     0.4287
+     -0.0,
+     0.9819
     ],
     "ci95Week": [
-     -0.7404,
-     0.7609
+     -0.3712,
+     1.5219
     ],
-    "nDrives": 259,
-    "nDays": 111,
-    "nWeeks": 26
+    "nDrives": 286,
+    "nDays": 121,
+    "nWeeks": 28
    },
    "steadyModel": {
-    "est": 0.3161,
-    "se": 0.1437,
+    "est": 0.4818,
+    "se": 0.1478,
     "ci95": [
-     0.0313,
-     0.6008
+     0.1892,
+     0.7745
     ],
-    "n": 259,
-    "G": 111,
-    "aic": 1290.86,
-    "r2": 0.0772,
+    "n": 286,
+    "G": 121,
+    "aic": 1476.2,
+    "r2": 0.1488,
     "cr2": {
-     "est": 0.3161,
-     "se": 0.146,
-     "df": 28.84,
+     "est": 0.4818,
+     "se": 0.1495,
+     "df": 33.48,
      "ci95": [
-      0.0174,
-      0.6147
+      0.1779,
+      0.7858
      ]
     },
     "cr2tG1": {
-     "est": 0.3161,
+     "est": 0.4818,
      "ci95": [
-      0.0268,
-      0.6053
+      0.1859,
+      0.7778
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.2848,
-    "mde80": 0.4024
+    "halfWidth": 0.2926,
+    "mde80": 0.4138
    },
    "loadedModel": {
-    "est": 0.6015,
-    "se": 0.1893,
+    "est": 0.8787,
+    "se": 0.2069,
     "ci95": [
-     0.2263,
-     0.9766
+     0.469,
+     1.2883
     ],
-    "n": 259,
-    "G": 111,
-    "aic": 1374.96,
-    "r2": 0.157,
+    "n": 286,
+    "G": 121,
+    "aic": 1616.54,
+    "r2": 0.1648,
     "cr2": {
-     "est": 0.6015,
-     "se": 0.1938,
-     "df": 28.84,
+     "est": 0.8787,
+     "se": 0.2103,
+     "df": 33.48,
      "ci95": [
-      0.2051,
-      0.9979
+      0.451,
+      1.3063
      ]
     },
     "cr2tG1": {
-     "est": 0.6015,
+     "est": 0.8787,
      "ci95": [
-      0.2175,
-      0.9855
+      0.4622,
+      1.2951
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.3751,
-    "mde80": 0.53
+    "halfWidth": 0.4097,
+    "mde80": 0.5793
    },
    "difference": {
-    "est": -0.2854,
+    "est": -0.3968,
     "ci95": [
-     -0.5712,
-     -0.005
+     -0.6957,
+     -0.1239
     ],
-    "nDrives": 259,
-    "nDays": 111,
-    "slopeSteady": 0.3161,
-    "slopeLoaded": 0.6015
+    "nDrives": 286,
+    "nDays": 121,
+    "slopeSteady": 0.4818,
+    "slopeLoaded": 0.8787
    },
    "grade": "ATTENUATED"
   },
   "fixedWindowSlew": {
    "steadyTheilSen": {
-    "est": 0.6341,
+    "est": 1.0919,
     "ci95Day": [
-     0.0,
-     1.0777
+     0.6194,
+     1.5939
     ],
     "ci95Week": [
-     -0.4427,
-     1.2489
+     0.0351,
+     1.9152
     ],
-    "nDrives": 159,
-    "nDays": 63,
-    "nWeeks": 17
+    "nDrives": 203,
+    "nDays": 73,
+    "nWeeks": 19
    },
    "loadedTheilSen": {
-    "est": 0.2289,
+    "est": 1.1786,
     "ci95Day": [
-     -0.4123,
-     1.0638
+     0.2316,
+     2.0033
     ],
     "ci95Week": [
-     -0.7981,
-     1.3662
+     -0.1637,
+     2.5457
     ],
-    "nDrives": 159,
-    "nDays": 63,
-    "nWeeks": 17
+    "nDrives": 203,
+    "nDays": 73,
+    "nWeeks": 19
    },
    "steadyModel": {
-    "est": 0.92,
-    "se": 0.2729,
+    "est": 1.2894,
+    "se": 0.2976,
     "ci95": [
-     0.3745,
-     1.4654
+     0.6961,
+     1.8826
     ],
-    "n": 159,
-    "G": 63,
-    "aic": 817.2,
-    "r2": 0.1465,
+    "n": 203,
+    "G": 73,
+    "aic": 1103.85,
+    "r2": 0.2455,
     "cr2": {
-     "est": 0.92,
-     "se": 0.2767,
-     "df": 11.92,
+     "est": 1.2894,
+     "se": 0.3039,
+     "df": 17.62,
      "ci95": [
-      0.3167,
-      1.5232
+      0.65,
+      1.9287
      ]
     },
     "cr2tG1": {
-     "est": 0.92,
+     "est": 1.2894,
      "ci95": [
-      0.3669,
-      1.473
+      0.6837,
+      1.8951
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.5454,
-    "mde80": 0.7641
+    "halfWidth": 0.5933,
+    "mde80": 0.8333
    },
    "loadedModel": {
-    "est": 1.4595,
-    "se": 0.274,
+    "est": 2.1189,
+    "se": 0.3828,
     "ci95": [
-     0.9117,
-     2.0073
+     1.3559,
+     2.8819
     ],
-    "n": 159,
-    "G": 63,
-    "aic": 837.41,
-    "r2": 0.224,
+    "n": 203,
+    "G": 73,
+    "aic": 1178.08,
+    "r2": 0.3094,
     "cr2": {
-     "est": 1.4595,
-     "se": 0.2787,
-     "df": 11.92,
+     "est": 2.1189,
+     "se": 0.394,
+     "df": 17.62,
      "ci95": [
-      0.8517,
-      2.0673
+      1.2897,
+      2.948
      ]
     },
     "cr2tG1": {
-     "est": 1.4595,
+     "est": 2.1189,
      "ci95": [
-      0.9023,
-      2.0167
+      1.3334,
+      2.9044
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.5478,
-    "mde80": 0.7672
+    "halfWidth": 0.763,
+    "mde80": 1.0718
    },
    "difference": {
-    "est": -0.5395,
+    "est": -0.8295,
     "ci95": [
-     -1.0276,
-     -0.0834
+     -1.4033,
+     -0.3711
     ],
-    "nDrives": 159,
-    "nDays": 63,
-    "slopeSteady": 0.92,
-    "slopeLoaded": 1.4595
+    "nDrives": 203,
+    "nDays": 73,
+    "slopeSteady": 1.2894,
+    "slopeLoaded": 2.1189
    },
    "grade": "ATTENUATED"
   },
   "subsample20": {
    "steadyTheilSen": {
-    "est": 0.5887,
+    "est": 0.7833,
     "ci95Day": [
-     0.2908,
-     0.9059
+     0.4859,
+     1.0991
     ],
     "ci95Week": [
-     0.0134,
-     1.1507
+     0.1951,
+     1.3317
     ],
-    "nDrives": 437,
-    "nDays": 132,
-    "nWeeks": 26
+    "nDrives": 494,
+    "nDays": 142,
+    "nWeeks": 28
    },
    "loadedTheilSen": {
-    "est": 0.3542,
+    "est": 0.7609,
     "ci95Day": [
-     -0.0558,
-     0.7914
+     0.2879,
+     1.2682
     ],
     "ci95Week": [
-     -0.5411,
-     1.1414
+     -0.2045,
+     1.7395
     ],
-    "nDrives": 437,
-    "nDays": 132,
-    "nWeeks": 26
+    "nDrives": 494,
+    "nDays": 142,
+    "nWeeks": 28
    },
    "steadyModel": {
-    "est": 0.5529,
-    "se": 0.1215,
+    "est": 0.7958,
+    "se": 0.1477,
     "ci95": [
-     0.3125,
-     0.7933
+     0.5039,
+     1.0877
     ],
-    "n": 437,
-    "G": 132,
-    "aic": 2264.12,
-    "r2": 0.109,
+    "n": 494,
+    "G": 142,
+    "aic": 2663.45,
+    "r2": 0.2033,
     "cr2": {
-     "est": 0.5529,
-     "se": 0.1229,
-     "df": 43.21,
+     "est": 0.7958,
+     "se": 0.1496,
+     "df": 49.74,
      "ci95": [
-      0.3052,
-      0.8006
+      0.4952,
+      1.0963
      ]
     },
     "cr2tG1": {
-     "est": 0.5529,
+     "est": 0.7958,
      "ci95": [
-      0.3099,
-      0.7959
+      0.5,
+      1.0916
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.2404,
-    "mde80": 0.3402
+    "halfWidth": 0.2919,
+    "mde80": 0.4136
    },
    "loadedModel": {
-    "est": 0.8613,
-    "se": 0.1662,
+    "est": 1.2455,
+    "se": 0.2079,
     "ci95": [
-     0.5325,
-     1.19
+     0.8346,
+     1.6565
     ],
-    "n": 437,
-    "G": 132,
-    "aic": 2358.7,
-    "r2": 0.2133,
+    "n": 494,
+    "G": 142,
+    "aic": 2837.83,
+    "r2": 0.268,
     "cr2": {
-     "est": 0.8613,
-     "se": 0.1684,
-     "df": 43.21,
+     "est": 1.2455,
+     "se": 0.2111,
+     "df": 49.74,
      "ci95": [
-      0.5217,
-      1.2008
+      0.8215,
+      1.6696
      ]
     },
     "cr2tG1": {
-     "est": 0.8613,
+     "est": 1.2455,
      "ci95": [
-      0.5282,
-      1.1944
+      0.8282,
+      1.6628
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.3287,
-    "mde80": 0.4654
+    "halfWidth": 0.411,
+    "mde80": 0.5821
    },
    "difference": {
-    "est": -0.3084,
+    "est": -0.4498,
     "ci95": [
-     -0.5518,
-     -0.0702
+     -0.7076,
+     -0.1985
     ],
-    "nDrives": 437,
-    "nDays": 132,
-    "slopeSteady": 0.5529,
-    "slopeLoaded": 0.8613
+    "nDrives": 494,
+    "nDays": 142,
+    "slopeSteady": 0.7958,
+    "slopeLoaded": 1.2455
    },
    "grade": "ATTENUATED"
   },
   "lagCap0.2s": {
    "steadyTheilSen": {
-    "est": 0.4756,
+    "est": 0.7334,
     "ci95Day": [
-     0.1201,
-     0.801
+     0.3898,
+     1.0637
     ],
     "ci95Week": [
-     -0.09,
-     1.0683
+     0.0417,
+     1.3617
     ],
-    "nDrives": 437,
-    "nDays": 132,
-    "nWeeks": 26
+    "nDrives": 494,
+    "nDays": 142,
+    "nWeeks": 28
    },
    "loadedTheilSen": {
-    "est": 0.3542,
+    "est": 0.7609,
     "ci95Day": [
-     -0.0558,
-     0.7914
+     0.2879,
+     1.2682
     ],
     "ci95Week": [
-     -0.5411,
-     1.1414
+     -0.2045,
+     1.7395
     ],
-    "nDrives": 437,
-    "nDays": 132,
-    "nWeeks": 26
+    "nDrives": 494,
+    "nDays": 142,
+    "nWeeks": 28
    },
    "steadyModel": {
-    "est": 0.507,
-    "se": 0.1232,
+    "est": 0.7622,
+    "se": 0.1494,
     "ci95": [
-     0.2633,
-     0.7508
+     0.4669,
+     1.0575
     ],
-    "n": 437,
-    "G": 132,
-    "aic": 2168.36,
-    "r2": 0.1467,
+    "n": 494,
+    "G": 142,
+    "aic": 2568.67,
+    "r2": 0.2424,
     "cr2": {
-     "est": 0.507,
-     "se": 0.1246,
-     "df": 43.21,
+     "est": 0.7622,
+     "se": 0.1513,
+     "df": 49.74,
      "ci95": [
-      0.2559,
-      0.7582
+      0.4584,
+      1.066
      ]
     },
     "cr2tG1": {
-     "est": 0.507,
+     "est": 0.7622,
      "ci95": [
-      0.2606,
-      0.7534
+      0.4632,
+      1.0612
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.2438,
-    "mde80": 0.345
+    "halfWidth": 0.2953,
+    "mde80": 0.4183
    },
    "loadedModel": {
-    "est": 0.8613,
-    "se": 0.1662,
+    "est": 1.2455,
+    "se": 0.2079,
     "ci95": [
-     0.5325,
-     1.19
+     0.8346,
+     1.6565
     ],
-    "n": 437,
-    "G": 132,
-    "aic": 2358.7,
-    "r2": 0.2133,
+    "n": 494,
+    "G": 142,
+    "aic": 2837.83,
+    "r2": 0.268,
     "cr2": {
-     "est": 0.8613,
-     "se": 0.1684,
-     "df": 43.21,
+     "est": 1.2455,
+     "se": 0.2111,
+     "df": 49.74,
      "ci95": [
-      0.5217,
-      1.2008
+      0.8215,
+      1.6696
      ]
     },
     "cr2tG1": {
-     "est": 0.8613,
+     "est": 1.2455,
      "ci95": [
-      0.5282,
-      1.1944
+      0.8282,
+      1.6628
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.3287,
-    "mde80": 0.4654
+    "halfWidth": 0.411,
+    "mde80": 0.5821
    },
    "difference": {
-    "est": -0.3543,
+    "est": -0.4833,
     "ci95": [
-     -0.589,
-     -0.1336
+     -0.7384,
+     -0.2553
     ],
-    "nDrives": 437,
-    "nDays": 132,
-    "slopeSteady": 0.507,
-    "slopeLoaded": 0.8613
+    "nDrives": 494,
+    "nDays": 142,
+    "slopeSteady": 0.7622,
+    "slopeLoaded": 1.2455
    },
    "grade": "ATTENUATED"
   },
   "interpolatedPairing": {
    "steadyTheilSen": {
-    "est": 0.4955,
+    "est": 0.7593,
     "ci95Day": [
-     0.1642,
-     0.8176
+     0.4104,
+     1.0706
     ],
     "ci95Week": [
-     -0.1157,
-     1.0731
+     0.1045,
+     1.3582
     ],
-    "nDrives": 437,
-    "nDays": 132,
-    "nWeeks": 26
+    "nDrives": 494,
+    "nDays": 142,
+    "nWeeks": 28
    },
    "loadedTheilSen": {
-    "est": 0.3542,
+    "est": 0.7609,
     "ci95Day": [
-     -0.0558,
-     0.7914
+     0.2879,
+     1.2682
     ],
     "ci95Week": [
-     -0.5411,
-     1.1414
+     -0.2045,
+     1.7395
     ],
-    "nDrives": 437,
-    "nDays": 132,
-    "nWeeks": 26
+    "nDrives": 494,
+    "nDays": 142,
+    "nWeeks": 28
    },
    "steadyModel": {
-    "est": 0.4964,
-    "se": 0.1218,
+    "est": 0.7452,
+    "se": 0.1463,
     "ci95": [
-     0.2556,
-     0.7373
+     0.456,
+     1.0345
     ],
-    "n": 437,
-    "G": 132,
-    "aic": 2162.2,
-    "r2": 0.1458,
+    "n": 494,
+    "G": 142,
+    "aic": 2560.62,
+    "r2": 0.2437,
     "cr2": {
-     "est": 0.4964,
-     "se": 0.1232,
-     "df": 43.21,
+     "est": 0.7452,
+     "se": 0.1482,
+     "df": 49.74,
      "ci95": [
-      0.2481,
-      0.7448
+      0.4476,
+      1.0429
      ]
     },
     "cr2tG1": {
-     "est": 0.4964,
+     "est": 0.7452,
      "ci95": [
-      0.2528,
-      0.7401
+      0.4523,
+      1.0381
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.2408,
-    "mde80": 0.341
+    "halfWidth": 0.2893,
+    "mde80": 0.4096
    },
    "loadedModel": {
-    "est": 0.8613,
-    "se": 0.1662,
+    "est": 1.2455,
+    "se": 0.2079,
     "ci95": [
-     0.5325,
-     1.19
+     0.8346,
+     1.6565
     ],
-    "n": 437,
-    "G": 132,
-    "aic": 2358.7,
-    "r2": 0.2133,
+    "n": 494,
+    "G": 142,
+    "aic": 2837.83,
+    "r2": 0.268,
     "cr2": {
-     "est": 0.8613,
-     "se": 0.1684,
-     "df": 43.21,
+     "est": 1.2455,
+     "se": 0.2111,
+     "df": 49.74,
      "ci95": [
-      0.5217,
-      1.2008
+      0.8215,
+      1.6696
      ]
     },
     "cr2tG1": {
-     "est": 0.8613,
+     "est": 1.2455,
      "ci95": [
-      0.5282,
-      1.1944
+      0.8282,
+      1.6628
      ],
      "note": "CR2 standard error with a t(G-1) interval (the spec-literal variant)"
     },
-    "halfWidth": 0.3287,
-    "mde80": 0.4654
+    "halfWidth": 0.411,
+    "mde80": 0.5821
    },
    "difference": {
-    "est": -0.3649,
+    "est": -0.5003,
     "ci95": [
-     -0.5998,
-     -0.1457
+     -0.7553,
+     -0.2688
     ],
-    "nDrives": 437,
-    "nDays": 132,
-    "slopeSteady": 0.4964,
-    "slopeLoaded": 0.8613
+    "nDrives": 494,
+    "nDays": 142,
+    "slopeSteady": 0.7452,
+    "slopeLoaded": 1.2455
    },
    "grade": "ATTENUATED"
   },
@@ -1005,19 +1010,19 @@
  },
  "finalGrade": "UNDECIDED",
  "leaveOneWeekOut": {
-  "min": 0.4205,
-  "max": 0.6146,
-  "nWeeks": 26
+  "min": 0.5623,
+  "max": 0.8854,
+  "nWeeks": 28
  },
  "basis": "raw/ = sha256-verified originals (M366)",
  "reconciliation": {
-  "nCompared": 684,
+  "nCompared": 761,
   "mismatchP95": 0,
   "mismatchN": 0
  },
  "sidecars": {
-  "steady_load_spread.csv": "51b95eac3c28fb281f04b9a76cf886e1546c5922a0d3945de71cf796df5c57ad",
-  "steady_load_contexts.csv": "1f93d667562771e38dfe4bf1a7c1a78d51e41a7083bf9fae8fb4a6335d68f0a2",
-  "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
+  "steady_load_spread.csv": "b362102bf912836fd282bb8e7d447f153ba21fec5549f29e4fa4776f3d0f8e3d",
+  "steady_load_contexts.csv": "3921bec10006325e5bfefa31a2863543ee354cb453bd35dce2bf6ae77a44fa0e",
+  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
  }
 }

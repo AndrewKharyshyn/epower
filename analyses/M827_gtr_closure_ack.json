@@ -1,0 +1,17 @@
+{
+ "ruling": "analyses/M827_closure_director_ruling.json",
+ "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "perDriveSha256": "78c64695ac006ca11827ffd42854b162205ad8ddcf7b8304e53294076a490c2c",
+ "stopsSha256": "68d3ac9b91458ca9bd9f43d025319f77cb688babdafa5b0366657311fffc5827",
+ "stops": [],
+ "escalations": [
+  {
+   "rule": "count leaf (share of set size) beyond the escalation band",
+   "path": "/alphaStar/nInfeasibleDrivesBaseline"
+  },
+  {
+   "rule": "point-only leaf beyond the escalation band (10% relative, 0.01 absolute when |previous| < 0.1)",
+   "path": "/alphaStar/variantMin"
+  }
+ ]
+}

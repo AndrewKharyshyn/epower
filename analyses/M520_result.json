@@ -6,7 +6,7 @@
  "spec": "analyses/M520_spec.md (Rev 2.1)",
  "specSha256": "724f92c463a9a6ebeba920f826a0b393f452d46bf20f48d0fa0bc16d836e09e7",
  "scriptSha256": "7cc066e587a54f7d295be7b70f02db0123c0e400124f381d121ee321161eea7b",
- "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
  "m514ScriptSha256": "4eba094286023161ae8d744cfe4bd010fbba82d6ea5ea9483f626f7debd1f818",
  "seed": 42,
  "nBoot": 4000,
@@ -16,26 +16,26 @@
  },
  "populations": {
   "A0": {
-   "nDrives": 200,
-   "nDays": 86,
+   "nDrives": 208,
+   "nDays": 93,
    "nGridChangeDrives": 28,
    "nGridChangeDays": 16,
    "g2Subset": {
-    "nDrives": 172,
-    "nDays": 70
+    "nDrives": 180,
+    "nDays": 77
    },
    "gridChangeRuleMet": true,
    "g2SubsetRuleMet": true,
    "populationRuleMet": true
   },
   "A1": {
-   "nDrives": 200,
-   "nDays": 86,
+   "nDrives": 208,
+   "nDays": 93,
    "nGridChangeDrives": 28,
    "nGridChangeDays": 16,
    "g2Subset": {
-    "nDrives": 172,
-    "nDays": 70
+    "nDrives": 180,
+    "nDays": 77
    },
    "gridChangeRuleMet": true,
    "g2SubsetRuleMet": true,
@@ -45,18 +45,18 @@
  "cells": [
   {
    "id": "A0G0C1T0",
-   "slope": 0.95304,
-   "n": 200,
-   "nDays": 86,
-   "nWeeks": 25,
-   "conditionNumber": 38.66814,
+   "slope": 1.39546,
+   "n": 208,
+   "nDays": 93,
+   "nWeeks": 26,
+   "conditionNumber": 38.5678,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.09323,
-     2.18191
+     0.09037,
+     2.98418
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -64,10 +64,10 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.09841,
-     2.11948
+     0.03377,
+     3.38384
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -75,15 +75,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     0.05151,
-     2.01422
+     0.04454,
+     3.4273
     ],
     "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.01129,
-     0.02811
+     0.03485,
+     0.06566
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
@@ -91,52 +91,52 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     0.02012,
-     1.96335
+     -0.1173,
+     3.50704
     ],
-    "reading": "positive",
+    "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.01543,
-     0.0187
+     0.03961,
+     0.06788
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
    },
    "readingAcrossProcedures": {
-    "day": "includesZero",
-    "week": "includesZero",
+    "day": "positive",
+    "week": "positive",
     "M7": null,
     "M14": null
    },
    "sizeMatchedNull": {
     "nDraws": 2000,
-    "k": 200,
+    "k": 208,
     "nullQuantiles": {
-     "p2.5": 0.14473,
-     "p50": 1.11063,
-     "p97.5": 2.30553
+     "p2.5": 0.57471,
+     "p50": 1.65203,
+     "p97.5": 2.89769
     },
-    "observedSlope": 0.95304,
-    "fractionOfNullAtOrBelowObserved": 0.393,
+    "observedSlope": 1.39546,
+    "fractionOfNullAtOrBelowObserved": 0.3465,
     "insideCentral95": true
    }
   },
   {
    "id": "A0G1C1T0",
-   "slope": 1.04903,
-   "n": 200,
-   "nDays": 86,
-   "nWeeks": 25,
-   "conditionNumber": 39.26731,
+   "slope": 1.53549,
+   "n": 208,
+   "nDays": 93,
+   "nWeeks": 26,
+   "conditionNumber": 39.15256,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.06436,
-     2.42408
+     0.17288,
+     3.32312
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -144,26 +144,26 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.16841,
-     2.44181
+     0.03394,
+     3.99183
     ],
-    "reading": "includesZero",
-    "failedDraws": 5,
-    "failedShare": 0.00125,
+    "reading": "positive",
+    "failedDraws": 4,
+    "failedShare": 0.001,
     "decisive": true
    },
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     0.05857,
-     2.22369
+     0.09309,
+     3.90151
     ],
     "reading": "positive",
-    "failedDraws": 13,
-    "failedShare": 0.00325,
+    "failedDraws": 10,
+    "failedShare": 0.0025,
     "endpointMcSd": [
-     0.01247,
-     0.03382
+     0.02778,
+     0.0557
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
@@ -171,52 +171,52 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     0.0486,
-     2.24021
+     -0.05662,
+     4.07856
     ],
-    "reading": "positive",
-    "failedDraws": 112,
-    "failedShare": 0.028,
+    "reading": "includesZero",
+    "failedDraws": 95,
+    "failedShare": 0.02375,
     "endpointMcSd": [
-     0.01913,
-     0.03237
+     0.0455,
+     0.08645
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
    },
    "readingAcrossProcedures": {
-    "day": "includesZero",
-    "week": "includesZero",
+    "day": "positive",
+    "week": "positive",
     "M7": null,
     "M14": null
    },
    "sizeMatchedNull": {
     "nDraws": 2000,
-    "k": 200,
+    "k": 208,
     "nullQuantiles": {
-     "p2.5": 0.49328,
-     "p50": 1.49358,
-     "p97.5": 2.74263
+     "p2.5": 0.90997,
+     "p50": 1.99427,
+     "p97.5": 3.47778
     },
-    "observedSlope": 1.04903,
-    "fractionOfNullAtOrBelowObserved": 0.183,
+    "observedSlope": 1.53549,
+    "fractionOfNullAtOrBelowObserved": 0.2165,
     "insideCentral95": true
    }
   },
   {
    "id": "A0G2C1T0",
-   "slope": 1.01899,
-   "n": 172,
-   "nDays": 70,
-   "nWeeks": 21,
-   "conditionNumber": 37.15542,
+   "slope": 1.46866,
+   "n": 180,
+   "nDays": 77,
+   "nWeeks": 22,
+   "conditionNumber": 37.07879,
    "day": {
     "fewBlocks": false,
     "ci95": [
-     -0.17783,
-     2.38754
+     0.01825,
+     3.39935
     ],
-    "reading": "includesZero",
+    "reading": "positive",
     "failedDraws": 0,
     "failedShare": 0.0,
     "decisive": true
@@ -224,8 +224,8 @@
    "week": {
     "fewBlocks": false,
     "ci95": [
-     -0.14745,
-     2.3948
+     -0.127,
+     3.97825
     ],
     "reading": "includesZero",
     "failedDraws": 0,
@@ -235,15 +235,15 @@
    "M7": {
     "fewBlocks": false,
     "ci95": [
-     0.02229,
-     2.2558
+     -0.08358,
+     4.02262
     ],
-    "reading": "positive",
+    "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.0152,
-     0.02467
+     0.04331,
+     0.05755
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
@@ -251,277 +251,277 @@
    "M14": {
     "fewBlocks": false,
     "ci95": [
-     -0.07168,
-     2.26347
+     -0.19986,
+     4.19882
     ],
     "reading": "includesZero",
     "failedDraws": 0,
     "failedShare": 0.0,
     "endpointMcSd": [
-     0.02919,
-     0.04326
+     0.04238,
+     0.09183
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "subset": "G2: gridChange drives excluded",
+   "readingAcrossProcedures": {
+    "day": "positive",
+    "week": "includesZero",
+    "M7": null,
+    "M14": "includesZero"
+   },
+   "sizeMatchedNull": {
+    "nDraws": 2000,
+    "k": 180,
+    "nullQuantiles": {
+     "p2.5": 0.66166,
+     "p50": 1.82516,
+     "p97.5": 3.25681
+    },
+    "observedSlope": 1.46866,
+    "fractionOfNullAtOrBelowObserved": 0.3055,
+    "insideCentral95": true
+   }
+  },
+  {
+   "id": "A1G0C1T0",
+   "slope": 1.44319,
+   "n": 208,
+   "nDays": 93,
+   "nWeeks": 26,
+   "conditionNumber": 38.58196,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.13199,
+     3.01352
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.10328,
+     3.39002
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     0.08769,
+     3.46683
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.03306,
+     0.06415
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.07223,
+     3.5454
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.04202,
+     0.05695
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "readingAcrossProcedures": {
+    "day": "positive",
+    "week": "positive",
+    "M7": null,
+    "M14": null
+   },
+   "sizeMatchedNull": {
+    "nDraws": 2000,
+    "k": 208,
+    "nullQuantiles": {
+     "p2.5": 0.6956,
+     "p50": 1.74057,
+     "p97.5": 3.09919
+    },
+    "observedSlope": 1.44319,
+    "fractionOfNullAtOrBelowObserved": 0.302,
+    "insideCentral95": true
+   }
+  },
+  {
+   "id": "A1G1C1T0",
+   "slope": 1.58022,
+   "n": 208,
+   "nDays": 93,
+   "nWeeks": 26,
+   "conditionNumber": 39.16605,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.20067,
+     3.35397
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     0.09516,
+     4.00621
+    ],
+    "reading": "positive",
+    "failedDraws": 4,
+    "failedShare": 0.001,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     0.14358,
+     3.8948
+    ],
+    "reading": "positive",
+    "failedDraws": 10,
+    "failedShare": 0.0025,
+    "endpointMcSd": [
+     0.02677,
+     0.048
+    ],
+    "endpointWithinMcErrorOfZero": false,
+    "decisive": true
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.00323,
+     4.08022
+    ],
+    "reading": "includesZero",
+    "failedDraws": 95,
+    "failedShare": 0.02375,
+    "endpointMcSd": [
+     0.04318,
+     0.09118
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "readingAcrossProcedures": {
+    "day": "positive",
+    "week": "positive",
+    "M7": "positive",
+    "M14": null
+   },
+   "sizeMatchedNull": {
+    "nDraws": 2000,
+    "k": 208,
+    "nullQuantiles": {
+     "p2.5": 1.02148,
+     "p50": 2.09003,
+     "p97.5": 3.61463
+    },
+    "observedSlope": 1.58022,
+    "fractionOfNullAtOrBelowObserved": 0.201,
+    "insideCentral95": true
+   }
+  },
+  {
+   "id": "A1G2C1T0",
+   "slope": 1.52517,
+   "n": 180,
+   "nDays": 77,
+   "nWeeks": 22,
+   "conditionNumber": 37.09364,
+   "day": {
+    "fewBlocks": false,
+    "ci95": [
+     0.07361,
+     3.42819
+    ],
+    "reading": "positive",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "week": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.06233,
+     4.00231
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "decisive": true
+   },
+   "M7": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.00841,
+     4.04644
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.03482,
+     0.05928
+    ],
+    "endpointWithinMcErrorOfZero": true,
+    "decisive": false
+   },
+   "M14": {
+    "fewBlocks": false,
+    "ci95": [
+     -0.13713,
+     4.20648
+    ],
+    "reading": "includesZero",
+    "failedDraws": 0,
+    "failedShare": 0.0,
+    "endpointMcSd": [
+     0.04327,
+     0.09571
     ],
     "endpointWithinMcErrorOfZero": true,
     "decisive": false
    },
    "subset": "G2: gridChange drives excluded",
    "readingAcrossProcedures": {
-    "day": "includesZero",
+    "day": "positive",
     "week": "includesZero",
     "M7": null,
     "M14": null
    },
    "sizeMatchedNull": {
     "nDraws": 2000,
-    "k": 172,
+    "k": 180,
     "nullQuantiles": {
-     "p2.5": 0.31456,
-     "p50": 1.32089,
-     "p97.5": 2.63164
+     "p2.5": 0.80449,
+     "p50": 1.92855,
+     "p97.5": 3.33621
     },
-    "observedSlope": 1.01899,
-    "fractionOfNullAtOrBelowObserved": 0.2925,
-    "insideCentral95": true
-   }
-  },
-  {
-   "id": "A1G0C1T0",
-   "slope": 1.0162,
-   "n": 200,
-   "nDays": 86,
-   "nWeeks": 25,
-   "conditionNumber": 38.68416,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.06311,
-     2.27134
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.0479,
-     2.22358
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     0.09241,
-     2.10689
-    ],
-    "reading": "positive",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.01714,
-     0.02925
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     0.08547,
-     2.05252
-    ],
-    "reading": "positive",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.01616,
-     0.01672
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "readingAcrossProcedures": {
-    "day": "includesZero",
-    "week": "includesZero",
-    "M7": "positive",
-    "M14": "positive"
-   },
-   "sizeMatchedNull": {
-    "nDraws": 2000,
-    "k": 200,
-    "nullQuantiles": {
-     "p2.5": 0.28355,
-     "p50": 1.23723,
-     "p97.5": 2.35671
-    },
-    "observedSlope": 1.0162,
-    "fractionOfNullAtOrBelowObserved": 0.3305,
-    "insideCentral95": true
-   }
-  },
-  {
-   "id": "A1G1C1T0",
-   "slope": 1.11095,
-   "n": 200,
-   "nDays": 86,
-   "nWeeks": 25,
-   "conditionNumber": 39.28295,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.0255,
-     2.51507
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.14116,
-     2.51417
-    ],
-    "reading": "includesZero",
-    "failedDraws": 5,
-    "failedShare": 0.00125,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     0.10627,
-     2.30896
-    ],
-    "reading": "positive",
-    "failedDraws": 13,
-    "failedShare": 0.00325,
-    "endpointMcSd": [
-     0.01705,
-     0.03328
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     0.10435,
-     2.31473
-    ],
-    "reading": "positive",
-    "failedDraws": 112,
-    "failedShare": 0.028,
-    "endpointMcSd": [
-     0.02616,
-     0.0318
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": false
-   },
-   "readingAcrossProcedures": {
-    "day": "includesZero",
-    "week": "includesZero",
-    "M7": "positive",
-    "M14": null
-   },
-   "sizeMatchedNull": {
-    "nDraws": 2000,
-    "k": 200,
-    "nullQuantiles": {
-     "p2.5": 0.60162,
-     "p50": 1.58007,
-     "p97.5": 2.90329
-    },
-    "observedSlope": 1.11095,
-    "fractionOfNullAtOrBelowObserved": 0.198,
-    "insideCentral95": true
-   }
-  },
-  {
-   "id": "A1G2C1T0",
-   "slope": 1.09346,
-   "n": 172,
-   "nDays": 70,
-   "nWeeks": 21,
-   "conditionNumber": 37.17292,
-   "day": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.14254,
-     2.4751
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "week": {
-    "fewBlocks": false,
-    "ci95": [
-     -0.10602,
-     2.47268
-    ],
-    "reading": "includesZero",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "decisive": true
-   },
-   "M7": {
-    "fewBlocks": false,
-    "ci95": [
-     0.07588,
-     2.35841
-    ],
-    "reading": "positive",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.01259,
-     0.0318
-    ],
-    "endpointWithinMcErrorOfZero": false,
-    "decisive": true
-   },
-   "M14": {
-    "fewBlocks": false,
-    "ci95": [
-     0.00085,
-     2.37809
-    ],
-    "reading": "positive",
-    "failedDraws": 0,
-    "failedShare": 0.0,
-    "endpointMcSd": [
-     0.03007,
-     0.05226
-    ],
-    "endpointWithinMcErrorOfZero": true,
-    "decisive": false
-   },
-   "subset": "G2: gridChange drives excluded",
-   "readingAcrossProcedures": {
-    "day": "includesZero",
-    "week": "includesZero",
-    "M7": "positive",
-    "M14": null
-   },
-   "sizeMatchedNull": {
-    "nDraws": 2000,
-    "k": 172,
-    "nullQuantiles": {
-     "p2.5": 0.4419,
-     "p50": 1.40797,
-     "p97.5": 2.69908
-    },
-    "observedSlope": 1.09346,
-    "fractionOfNullAtOrBelowObserved": 0.2915,
+    "observedSlope": 1.52517,
+    "fractionOfNullAtOrBelowObserved": 0.2715,
     "insideCentral95": true
    }
   }
@@ -530,76 +530,76 @@
   "nCells": 6,
   "nPositiveSlopes": 6,
   "slopeRange": [
-   0.95304,
-   1.11095
+   1.39546,
+   1.58022
   ],
   "intervalCounts": {
    "day": {
     "decisive": 6,
-    "excludeZero": 0,
-    "positive": 0
+    "excludeZero": 6,
+    "positive": 6
    },
    "week": {
     "decisive": 6,
-    "excludeZero": 0,
-    "positive": 0
+    "excludeZero": 4,
+    "positive": 4
    },
    "M7": {
-    "decisive": 3,
-    "excludeZero": 3,
-    "positive": 3
-   },
-   "M14": {
     "decisive": 1,
     "excludeZero": 1,
     "positive": 1
+   },
+   "M14": {
+    "decisive": 1,
+    "excludeZero": 0,
+    "positive": 0
    }
   },
   "proceduresDiffer": true,
   "readingAcrossProcedures": "procedure-dependent or mixed",
-  "escalationK": 0,
+  "escalationK": 6,
   "note": "six cells share one dataset and are not six independent results; no multiplicity control (6 cells x 4 procedures, re-looked at every ingestion); post hoc, exploratory; not part of the M514 ladder"
  },
  "selectionDiagnostic": {
   "A0": {
-   "nRetained": 200,
-   "nExcluded": 109,
-   "daysLost": 29,
+   "nRetained": 208,
+   "nExcluded": 121,
+   "daysLost": 31,
    "standardizedMeanDifference": {
-    "months": -0.25364,
-    "T_pack_mean_avg": 0.7917,
-    "eff_dt_s": -0.01068,
-    "coverage_frac": -0.12666,
-    "distance_km": 1.10096,
-    "duration_s": 1.40989
+    "months": -0.32679,
+    "T_pack_mean_avg": 0.81433,
+    "eff_dt_s": 0.01857,
+    "coverage_frac": -0.11876,
+    "distance_km": 1.09085,
+    "duration_s": 1.4128
    },
    "sampleCountSlopePerMonth": {
-    "slope": -121.24583,
+    "slope": -129.33836,
     "dayCi95": [
-     -238.07356,
-     -18.39825
+     -227.48502,
+     -36.25257
     ],
     "excludesZero": true
    },
    "flag": "selection aliased with calendar"
   },
   "A1": {
-   "nRetained": 200,
-   "nExcluded": 109,
-   "daysLost": 29,
+   "nRetained": 208,
+   "nExcluded": 121,
+   "daysLost": 31,
    "standardizedMeanDifference": {
-    "months": -0.25364,
-    "T_pack_mean_avg": 0.7917,
-    "eff_dt_s": -0.01068,
-    "coverage_frac": -0.12666,
-    "distance_km": 1.10096,
-    "duration_s": 1.40989
+    "months": -0.32679,
+    "T_pack_mean_avg": 0.81433,
+    "eff_dt_s": 0.01857,
+    "coverage_frac": -0.11876,
+    "distance_km": 1.09085,
+    "duration_s": 1.4128
    },
    "sampleCountSlopePerMonth": {
-    "slope": -119.64385,
+    "slope": -127.8253,
     "dayCi95": [
-     -236.45706,
-     -16.87781
+     -226.10699,
+     -34.1491
     ],
     "excludesZero": true
    },

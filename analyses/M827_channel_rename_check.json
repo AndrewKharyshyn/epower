@@ -1,0 +1,155 @@
+{
+ "oldWindow": [
+  "2026-10-20",
+  "2026-11-21"
+ ],
+ "nOldFiles": 111,
+ "nNewFiles": 79,
+ "pairs": {
+  "fuelRate": {
+   "oldName": "Витрати палива (L/h)",
+   "newName": "Миттєва витрата палива (л/год) (L/h)",
+   "nFilesOld": 491,
+   "nFilesNew": 571,
+   "nFilesBoth": 491,
+   "lastOldNameFile": "2026-11-20 09-29-36.csv",
+   "firstNewNameFile": "2026-05-11 18-57-09.csv",
+   "elementwiseEqualFiles": 491
+  },
+  "oilTemperature": {
+   "oldName": "Температура олії у двигуні (℃)",
+   "newName": "Температура моторної оливи (℃)",
+   "nFilesOld": 708,
+   "nFilesNew": 79,
+   "nFilesBoth": 0,
+   "lastOldNameFile": "2026-11-20 09-29-36.csv",
+   "firstNewNameFile": "2026-11-21 09-46-52.csv"
+  },
+  "vgtActualA": {
+   "oldName": "Variable Geometry Turbo A Position (%)",
+   "newName": "Положення турбіни зі змінною геометрією A (%)",
+   "nFilesOld": 487,
+   "nFilesNew": 79,
+   "nFilesBoth": 0,
+   "lastOldNameFile": "2026-11-20 09-29-36.csv",
+   "firstNewNameFile": "2026-11-21 09-46-52.csv"
+  },
+  "vgtCommandedA": {
+   "oldName": "Commanded Variable Geometry Turbo A Position (%)",
+   "newName": "Задане положення турбіни зі змінною геометрією A (%)",
+   "nFilesOld": 487,
+   "nFilesNew": 79,
+   "nFilesBoth": 0,
+   "lastOldNameFile": "2026-11-20 09-29-36.csv",
+   "firstNewNameFile": "2026-11-21 09-46-52.csv"
+  },
+  "vgtCommandedB": {
+   "oldName": "Commanded Variable Geometry Turbo B Position (%)",
+   "newName": "Задане положення турбіни зі змінною геометрією B (%)",
+   "nFilesOld": 487,
+   "nFilesNew": 79,
+   "nFilesBoth": 0,
+   "lastOldNameFile": "2026-11-20 09-29-36.csv",
+   "firstNewNameFile": "2026-11-21 09-46-52.csv"
+  },
+  "railPressureCommanded": {
+   "oldName": "Commanded Fuel Rail Pressure (kPa)",
+   "newName": "Заданий тиск у паливній рампі (kPa)",
+   "nFilesOld": 486,
+   "nFilesNew": 79,
+   "nFilesBoth": 0,
+   "lastOldNameFile": "2026-11-20 09-29-36.csv",
+   "firstNewNameFile": "2026-11-21 09-46-52.csv"
+  },
+  "airFuelRatio": {
+   "oldName": "Співвідношення паливо/повітря ()",
+   "newName": "Задане еквівалентне співвідношення паливо/повітря ()",
+   "nFilesOld": 485,
+   "nFilesNew": 79,
+   "nFilesBoth": 0,
+   "lastOldNameFile": "2026-11-20 09-29-36.csv",
+   "firstNewNameFile": "2026-11-21 09-46-52.csv"
+  },
+  "throttleCommanded": {
+   "oldName": "Задане положення дросельної заслінки (РХХ) (%)",
+   "newName": "Задане положення приводу дросельної заслінки (%)",
+   "nFilesOld": 486,
+   "nFilesNew": 79,
+   "nFilesBoth": 0,
+   "lastOldNameFile": "2026-11-20 09-29-36.csv",
+   "firstNewNameFile": "2026-11-21 09-46-52.csv"
+  }
+ },
+ "fuelRateIntegralOverCounter": {
+  "old": {
+   "n": 97,
+   "median": 0.9992,
+   "iqr": [
+    0.998,
+    1.0008
+   ],
+   "p5_p95": [
+    0.9942,
+    1.004
+   ]
+  },
+  "new": {
+   "n": 67,
+   "median": 0.999,
+   "iqr": [
+    0.9973,
+    1.0001
+   ],
+   "p5_p95": [
+    0.993,
+    1.0013
+   ]
+  }
+ },
+ "oilMinusCoolant": {
+  "old": {
+   "n": 111,
+   "medianEndGapC": -5.0,
+   "medianPeakGapC": -12.0,
+   "medianCorr": 0.908
+  },
+  "new": {
+   "n": 79,
+   "medianEndGapC": -5.0,
+   "medianPeakGapC": -12.0,
+   "medianCorr": 0.917
+  }
+ },
+ "columnsOnlyInNewFiles": [
+  "Задане еквівалентне співвідношення паливо/повітря ()",
+  "Задане положення приводу дросельної заслінки (%)",
+  "Задане положення турбіни зі змінною геометрією A (%)",
+  "Задане положення турбіни зі змінною геометрією B (%)",
+  "Заданий тиск у паливній рампі (kPa)",
+  "Положення турбіни зі змінною геометрією A (%)",
+  "Температура моторної оливи (℃)",
+  "Швидкість витрати палива двигуном (L/h)"
+ ],
+ "columnsOnlyInOldFiles": [
+  "Commanded Fuel Rail Pressure (kPa)",
+  "Commanded Variable Geometry Turbo A Position (%)",
+  "Commanded Variable Geometry Turbo B Position (%)",
+  "G01 Cell Voltage  (V)",
+  "Latitude",
+  "Longtitude",
+  "Variable Geometry Turbo A Position (%)",
+  "[BMS] HV Battery Intake Air Temperature (℃)",
+  "[VCM] Available Motor Maximum Output (%)",
+  "[VCM] HV Battery Available Charge Display (%)",
+  "[VCM] Motor Regenerable Power Maximum (%)",
+  "[VCM] Refrigerant Pressure Sensor (MPa)",
+  "[VCM] Vehicle Speed (km/h)",
+  "[VCM] Water Pump 1 (%)",
+  "[VCM] Water Pump 1 Current Speed Duty (%)",
+  "[VCM] Water Pump 1 Target Duty (%)",
+  "Витрати палива (L/h)",
+  "Задане положення дросельної заслінки (РХХ) (%)",
+  "Співвідношення паливо/повітря ()",
+  "Температура олії у двигуні (℃)"
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "796": {
+  "label": "796 drives",
+  "n": 332,
+  "nDays": 124,
+  "specs": {
+   "E0": {
+    "slope": 1.7144,
+    "ci95": [
+     0.34,
+     3.2561
+    ],
+    "lowerBySeed": [
+     0.34,
+     0.3723,
+     0.3154,
+     0.3771,
+     0.3906,
+     0.3541,
+     0.3478,
+     0.3677,
+     0.321
+    ],
+    "band": 0.1504,
+    "reading": "excludesZero",
+    "plainReading": "excludesZero"
+   },
+   "A0": {
+    "slope": 1.8255,
+    "ci95": [
+     0.5274,
+     3.1903
+    ],
+    "lowerBySeed": [
+     0.5274,
+     0.5883,
+     0.4833,
+     0.5556,
+     0.5899,
+     0.5242,
+     0.5091,
+     0.5526,
+     0.5323
+    ],
+    "band": 0.2133,
+    "reading": "excludesZero",
+    "plainReading": "excludesZero"
+   },
+   "A1": {
+    "slope": 1.8596,
+    "ci95": [
+     0.469,
+     3.4284
+    ],
+    "lowerBySeed": [
+     0.469,
+     0.5242,
+     0.466,
+     0.5122,
+     0.5255,
+     0.489,
+     0.4645,
+     0.5048,
+     0.4877
+    ],
+    "band": 0.1219,
+    "reading": "excludesZero",
+    "plainReading": "excludesZero"
+   },
+   "A3": {
+    "slope": 2.0644,
+    "ci95": [
+     0.6841,
+     3.6369
+    ],
+    "lowerBySeed": [
+     0.6841,
+     0.7391,
+     0.6755,
+     0.7272,
+     0.7539,
+     0.6738,
+     0.6849,
+     0.7134,
+     0.723
+    ],
+    "band": 0.1602,
+    "reading": "excludesZero",
+    "plainReading": "excludesZero"
+   },
+   "A4": {
+    "slope": 1.8243,
+    "ci95": [
+     0.4692,
+     3.3775
+    ],
+    "lowerBySeed": [
+     0.4692,
+     0.5005,
+     0.4572,
+     0.4991,
+     0.5377,
+     0.4903,
+     0.458,
+     0.4934,
+     0.4655
+    ],
+    "band": 0.161,
+    "reading": "excludesZero",
+    "plainReading": "excludesZero"
+   },
+   "A5": {
+    "slope": 1.7001,
+    "ci95": [
+     0.3363,
+     3.3034
+    ],
+    "lowerBySeed": [
+     0.3363,
+     0.3713,
+     0.324,
+     0.4102,
+     0.3525,
+     0.3725,
+     0.3586,
+     0.3885,
+     0.3614
+    ],
+    "band": 0.1725,
+    "reading": "excludesZero",
+    "plainReading": "excludesZero"
+   }
+  }
+ },
+ "717": {
+  "label": "first 717 drives",
+  "n": 312,
+  "nDays": 115,
+  "specs": {
+   "E0": {
+    "slope": 1.1906,
+    "ci95": [
+     0.0079,
+     2.6145
+    ],
+    "lowerBySeed": [
+     0.0079,
+     -0.1058,
+     -0.1123,
+     -0.0535,
+     -0.0591,
+     -0.0562,
+     -0.0131,
+     -0.0471,
+     -0.1341
+    ],
+    "band": 0.2839,
+    "reading": "withinSeedNoiseOfZero",
+    "plainReading": "excludesZero"
+   },
+   "A0": {
+    "slope": 1.2734,
+    "ci95": [
+     0.1405,
+     2.6078
+    ],
+    "lowerBySeed": [
+     0.1405,
+     0.0643,
+     0.0711,
+     0.0855,
+     0.0949,
+     0.0774,
+     0.1407,
+     0.0781,
+     0.0158
+    ],
+    "band": 0.2497,
+    "reading": "withinSeedNoiseOfZero",
+    "plainReading": "excludesZero"
+   },
+   "A1": {
+    "slope": 1.2242,
+    "ci95": [
+     0.0008,
+     2.6455
+    ],
+    "lowerBySeed": [
+     0.0008,
+     -0.0766,
+     -0.0785,
+     -0.0443,
+     -0.0113,
+     -0.0288,
+     0.0162,
+     -0.0036,
+     -0.1047
+    ],
+    "band": 0.2418,
+    "reading": "withinSeedNoiseOfZero",
+    "plainReading": "excludesZero"
+   },
+   "A3": {
+    "slope": 1.3781,
+    "ci95": [
+     0.1732,
+     2.8112
+    ],
+    "lowerBySeed": [
+     0.1732,
+     0.1059,
+     0.0908,
+     0.1241,
+     0.1219,
+     0.1388,
+     0.1649,
+     0.1539,
+     0.0576
+    ],
+    "band": 0.2312,
+    "reading": "withinSeedNoiseOfZero",
+    "plainReading": "excludesZero"
+   },
+   "A4": {
+    "slope": 1.2132,
+    "ci95": [
+     0.0325,
+     2.6093
+    ],
+    "lowerBySeed": [
+     0.0325,
+     -0.0636,
+     -0.052,
+     -0.0212,
+     -0.0023,
+     -0.0025,
+     0.0163,
+     0.001,
+     -0.1108
+    ],
+    "band": 0.2864,
+    "reading": "withinSeedNoiseOfZero",
+    "plainReading": "excludesZero"
+   },
+   "A5": {
+    "slope": 1.0889,
+    "ci95": [
+     -0.1006,
+     2.4833
+    ],
+    "lowerBySeed": [
+     -0.1006,
+     -0.1841,
+     -0.1879,
+     -0.1368,
+     -0.1371,
+     -0.1465,
+     -0.1305,
+     -0.1233,
+     -0.227
+    ],
+    "band": 0.2527,
+    "reading": "withinSeedNoiseOfZero",
+    "plainReading": "includesZero"
+   }
+  }
+ }
+}

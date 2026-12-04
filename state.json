@@ -1,25 +1,25 @@
 {
- "generated_utc": "2026-11-22T04:08:42+00:00",
- "changelog_head": "## M731 (2026-11-22): Winter-freeze extractor of P6 and realised-ambient band of P2 specified (Rev 2.2), checked on the frozen basis only, blind-reproduced and frozen in registry v3 (winter_score v4);",
+ "generated_utc": "2026-12-04T13:02:48+00:00",
+ "changelog_head": "## M828 (2026-12-04): Ingestion tooling phase 0: gate-stage chain keys, declared inputs, live-run guard, run_tail",
  "drive_master": {
-  "rows": 717,
+  "rows": 796,
   "cols": 190,
-  "md5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-  "bytes": 758916
+  "md5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "bytes": 840025
  },
  "summary_arrays": {
-  "top_level_keys": 229,
-  "meta_totalDrives": 717,
-  "meta_dateRange": "May 11 \u2013 Nov 20, 2026",
-  "md5": "4e0964fc2dc9ba5206a8744737f9cffc"
+  "top_level_keys": 240,
+  "meta_totalDrives": 796,
+  "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
+  "md5": "59435ec1c51793aad321795231d7941a"
  },
  "raw": {
   "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
-  "csv_files_on_disk": 728,
+  "csv_files_on_disk": 807,
   "manifest": {
-   "snapshotId": "2026-11-20_1a16ce4c4e38f6d2",
+   "snapshotId": "2026-12-03_0a25bc53acdd3a29",
    "roles": {
-    "canonical": 717,
+    "canonical": 796,
     "comparison_only": 2,
     "auxiliary": 9,
     "derived": 2
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "b8e986b",
+  "head": "8fb1eb79",
   "dirty": true
  },
  "python": "3.12.10"

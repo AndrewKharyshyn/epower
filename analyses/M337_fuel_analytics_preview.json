@@ -3,23 +3,23 @@
  "schemaVersion": 1,
  "basis": "logged/app-calculated fuel counter and rate (Car Scanner ELM OBD2); raw/ = sha256-verified originals (M366); not M299-reproducible",
  "inputs": {
-  "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
+  "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
  },
  "method": "day-clustered percentile bootstrap (seed 42, 4000 draws), ratio-of-sums; day = trip start date; interval only with >=7 distinct days (5-6 low-cluster, <5 points only)",
  "reconciliation": {
-  "canonicalDrives": 717,
-  "fuelContractUsable": 449,
+  "canonicalDrives": 796,
+  "fuelContractUsable": 519,
   "removedByCanonicalCleanMask": 1,
   "excludedReset": 0,
-  "analysisEligible": 448,
+  "analysisEligible": 518,
   "kmBelow0p5NotInRatePanels": 3,
-  "fuel01Trips": 445,
-  "fuel11PrimaryTrips": 338,
+  "fuel01Trips": 515,
+  "fuel11PrimaryTrips": 388,
   "auditReference": 234,
   "withoutFuelData": {
    "noCounterColumn": 226,
-   "counterFlatOrRateUnusable": 42,
-   "flatShareUnder2km": 0.905,
+   "counterFlatOrRateUnusable": 51,
+   "flatShareUnder2km": 0.922,
    "note": "selection on a counter increment > 0 is resolution-driven and may bias short-trip band rates upward"
   },
   "noRaw": 0,
@@ -31,79 +31,79 @@
  "fuel12": {
   "definition": "sum(V_int - V_cnt)/sum(V_cnt); positive = rate integral above counter; V_cnt = counter(last valid) - counter(first valid); V_int = rate integral on the rate's own valid sample times inside that window, each step using the time since the PREVIOUS valid rate sample (for the first in-window sample that sample may lie before the window), dt capped at 5 s",
   "aggregate": {
-   "est": 0.00067,
+   "est": 0.00061,
    "ci95": [
-    0.00019,
-    0.00131
+    0.00016,
+    0.00119
    ],
-   "nTrips": 448,
-   "nDays": 85
+   "nTrips": 518,
+   "nDays": 96
   },
-  "alsoOverMeanVolume": 0.00067,
+  "alsoOverMeanVolume": 0.00061,
   "perTripRelMedianIqr": [
    0.0,
    -1e-05,
-   0.00028
+   0.00012
   ],
-  "nRelativeShown": 436,
-  "nBelowFloor": 12,
+  "nRelativeShown": 503,
+  "nBelowFloor": 15,
   "nFlag5pct": 0,
   "integrationVariants": {
    "trapezoid": {
-    "est": 0.00057,
+    "est": 0.00047,
     "ci95": [
-     6e-05,
-     0.00119
+     -0.0,
+     0.00105
     ],
-    "nTrips": 448,
-    "nDays": 85
+    "nTrips": 518,
+    "nDays": 96
    },
    "cap2s": {
-    "est": -0.00204,
+    "est": -0.0019,
     "ci95": [
-     -0.00454,
-     -8e-05
+     -0.00397,
+     -0.00017
     ],
-    "nTrips": 448,
-    "nDays": 85
+    "nTrips": 518,
+    "nDays": 96
    },
    "cap10s": {
-    "est": 0.00071,
+    "est": 0.00064,
     "ci95": [
-     0.00024,
-     0.00132
+     0.00021,
+     0.00121
     ],
-    "nTrips": 448,
-    "nDays": 85
+    "nTrips": 518,
+    "nDays": 96
    },
    "gapFreeTripsBase": {
-    "est": 0.00075,
+    "est": 0.00068,
     "ci95": [
-     0.00024,
-     0.00142
+     0.00021,
+     0.00128
     ],
-    "nTrips": 425,
-    "nDays": 83
+    "nTrips": 494,
+    "nDays": 94
    },
    "gappedTripsBase": {
     "est": -0.00013,
     "ci95": [
      -0.00056,
-     0.00134
+     0.00125
     ],
-    "nTrips": 23,
-    "nDays": 16
+    "nTrips": 24,
+    "nDays": 17
    }
   },
   "f03Sensitivity": {
    "hashPass": {
-    "est": 0.00067,
+    "est": 0.00059,
     "ci95": [
-     9e-05,
-     0.00146
+     8e-05,
+     0.00128
     ],
-    "nTrips": 351,
-    "nDays": 70
+    "nTrips": 421,
+    "nDays": 81
    },
    "hashFail": {
     "est": 0.00068,
@@ -135,222 +135,222 @@
   "bands": [
    {
     "band": "0.5-2",
-    "nTrips": 107,
-    "nDays": 56,
+    "nTrips": 127,
+    "nDays": 63,
     "support": "ci",
     "pooledL100": {
-     "est": 9.84256,
+     "est": 9.94868,
      "ci95": [
-      8.85943,
-      10.91417
+      9.03162,
+      10.84261
      ],
-     "nTrips": 107,
-     "nDays": 56
+     "nTrips": 127,
+     "nDays": 63
     },
     "byStartTemp": {
      "<40C": {
-      "nTrips": 44,
-      "nDays": 33,
+      "nTrips": 54,
+      "nDays": 37,
       "support": "ci",
       "pooledL100": {
-       "est": 13.42643,
+       "est": 13.07559,
        "ci95": [
-        11.42091,
-        15.63405
+        11.5414,
+        14.89257
        ],
-       "nTrips": 44,
-       "nDays": 33
+       "nTrips": 54,
+       "nDays": 37
       }
      },
      "40-60C": {
-      "nTrips": 42,
-      "nDays": 29,
+      "nTrips": 51,
+      "nDays": 35,
       "support": "ci",
       "pooledL100": {
-       "est": 7.81854,
+       "est": 8.09591,
        "ci95": [
-        6.92129,
-        8.74155
+        7.18984,
+        9.02091
        ],
-       "nTrips": 42,
-       "nDays": 29
+       "nTrips": 51,
+       "nDays": 35
       }
      },
      ">=60C": {
-      "nTrips": 21,
-      "nDays": 15,
+      "nTrips": 22,
+      "nDays": 16,
       "support": "ci",
       "pooledL100": {
-       "est": 6.73472,
+       "est": 6.72472,
        "ci95": [
-        5.94315,
-        7.47158
+        5.95617,
+        7.38508
        ],
-       "nTrips": 21,
-       "nDays": 15
+       "nTrips": 22,
+       "nDays": 16
       }
      }
     }
    },
    {
     "band": "2-5",
-    "nTrips": 205,
-    "nDays": 70,
+    "nTrips": 240,
+    "nDays": 80,
     "support": "ci",
     "pooledL100": {
-     "est": 8.30458,
+     "est": 8.80567,
      "ci95": [
-      7.85166,
-      8.81257
+      8.29213,
+      9.36881
      ],
-     "nTrips": 205,
-     "nDays": 70
+     "nTrips": 240,
+     "nDays": 80
     },
     "byStartTemp": {
      "<40C": {
-      "nTrips": 85,
-      "nDays": 55,
+      "nTrips": 107,
+      "nDays": 64,
       "support": "ci",
       "pooledL100": {
-       "est": 11.34624,
+       "est": 11.78172,
        "ci95": [
-        10.59372,
-        12.0783
+        11.13938,
+        12.43786
        ],
-       "nTrips": 85,
-       "nDays": 55
+       "nTrips": 107,
+       "nDays": 64
       }
      },
      "40-60C": {
-      "nTrips": 69,
-      "nDays": 41,
+      "nTrips": 80,
+      "nDays": 48,
       "support": "ci",
       "pooledL100": {
-       "est": 6.54962,
+       "est": 6.98392,
        "ci95": [
-        6.14919,
-        6.94937
+        6.49608,
+        7.4608
        ],
-       "nTrips": 69,
-       "nDays": 41
+       "nTrips": 80,
+       "nDays": 48
       }
      },
      ">=60C": {
-      "nTrips": 51,
-      "nDays": 33,
+      "nTrips": 53,
+      "nDays": 35,
       "support": "ci",
       "pooledL100": {
-       "est": 5.84893,
+       "est": 5.84253,
        "ci95": [
-        5.41573,
-        6.29533
+        5.43545,
+        6.30457
        ],
-       "nTrips": 51,
-       "nDays": 33
+       "nTrips": 53,
+       "nDays": 35
       }
      }
     }
    },
    {
     "band": "5-10",
-    "nTrips": 42,
-    "nDays": 30,
+    "nTrips": 51,
+    "nDays": 36,
     "support": "ci",
     "pooledL100": {
-     "est": 6.3638,
+     "est": 6.72555,
      "ci95": [
-      5.87637,
-      6.96569
+      6.14637,
+      7.42063
      ],
-     "nTrips": 42,
-     "nDays": 30
+     "nTrips": 51,
+     "nDays": 36
     },
     "byStartTemp": {
      "<40C": {
-      "nTrips": 12,
-      "nDays": 10,
+      "nTrips": 16,
+      "nDays": 14,
       "support": "ci",
       "pooledL100": {
-       "est": 7.19047,
+       "est": 8.40882,
        "ci95": [
-        5.84574,
-        9.24226
+        6.82707,
+        10.69954
        ],
-       "nTrips": 12,
-       "nDays": 10
+       "nTrips": 16,
+       "nDays": 14
       }
      },
      "40-60C": {
-      "nTrips": 21,
-      "nDays": 19,
+      "nTrips": 23,
+      "nDays": 21,
       "support": "ci",
       "pooledL100": {
-       "est": 6.0613,
+       "est": 6.04325,
        "ci95": [
-        5.47937,
-        6.7218
+        5.51743,
+        6.6612
        ],
-       "nTrips": 21,
-       "nDays": 19
+       "nTrips": 23,
+       "nDays": 21
       }
      },
      ">=60C": {
-      "nTrips": 9,
-      "nDays": 8,
+      "nTrips": 12,
+      "nDays": 11,
       "support": "ci",
       "pooledL100": {
-       "est": 6.03597,
+       "est": 5.92177,
        "ci95": [
-        5.4556,
-        6.9164
+        5.35902,
+        6.62583
        ],
-       "nTrips": 9,
-       "nDays": 8
+       "nTrips": 12,
+       "nDays": 11
       }
      }
     }
    },
    {
     "band": "10-20",
-    "nTrips": 36,
-    "nDays": 31,
+    "nTrips": 39,
+    "nDays": 34,
     "support": "ci",
     "pooledL100": {
-     "est": 5.13277,
+     "est": 5.2084,
      "ci95": [
-      4.85007,
-      5.44885
+      4.90329,
+      5.49713
      ],
-     "nTrips": 36,
-     "nDays": 31
+     "nTrips": 39,
+     "nDays": 34
     },
     "byStartTemp": {
      "<40C": {
-      "nTrips": 12,
-      "nDays": 11,
+      "nTrips": 14,
+      "nDays": 13,
       "support": "ci",
       "pooledL100": {
-       "est": 4.96716,
+       "est": 5.18138,
        "ci95": [
-        4.65036,
-        5.40592
+        4.78598,
+        5.65282
        ],
-       "nTrips": 12,
-       "nDays": 11
+       "nTrips": 14,
+       "nDays": 13
       }
      },
      "40-60C": {
-      "nTrips": 15,
-      "nDays": 14,
+      "nTrips": 16,
+      "nDays": 15,
       "support": "ci",
       "pooledL100": {
-       "est": 5.24136,
+       "est": 5.24073,
        "ci95": [
-        4.77254,
-        5.73907
+        4.80415,
+        5.70642
        ],
-       "nTrips": 15,
-       "nDays": 14
+       "nTrips": 16,
+       "nDays": 15
       }
      },
      ">=60C": {
@@ -371,72 +371,72 @@
    },
    {
     "band": "20+",
-    "nTrips": 55,
-    "nDays": 26,
+    "nTrips": 58,
+    "nDays": 28,
     "support": "ci",
     "pooledL100": {
-     "est": 5.22135,
+     "est": 5.23202,
      "ci95": [
-      4.93038,
-      5.40229
+      4.96817,
+      5.40949
      ],
-     "nTrips": 55,
-     "nDays": 26
+     "nTrips": 58,
+     "nDays": 28
     },
     "byStartTemp": {
      "<40C": {
-      "nTrips": 21,
-      "nDays": 16,
+      "nTrips": 22,
+      "nDays": 17,
       "support": "ci",
       "pooledL100": {
-       "est": 5.08509,
+       "est": 5.11327,
        "ci95": [
-        4.76466,
-        5.32448
+        4.80484,
+        5.34573
        ],
-       "nTrips": 21,
-       "nDays": 16
+       "nTrips": 22,
+       "nDays": 17
       }
      },
      "40-60C": {
-      "nTrips": 16,
-      "nDays": 13,
+      "nTrips": 17,
+      "nDays": 14,
       "support": "ci",
       "pooledL100": {
-       "est": 5.11486,
+       "est": 5.12712,
        "ci95": [
-        4.66662,
-        5.47447
+        4.70482,
+        5.46039
        ],
-       "nTrips": 16,
-       "nDays": 13
+       "nTrips": 17,
+       "nDays": 14
       }
      },
      ">=60C": {
-      "nTrips": 18,
-      "nDays": 11,
+      "nTrips": 19,
+      "nDays": 12,
       "support": "ci",
       "pooledL100": {
-       "est": 5.40066,
+       "est": 5.39683,
        "ci95": [
-        4.85351,
-        5.63785
+        4.85683,
+        5.63313
        ],
-       "nTrips": 18,
-       "nDays": 11
+       "nTrips": 19,
+       "nDays": 12
       }
      }
     }
    }
   ],
   "pooledAll": {
-   "est": 5.8545,
+   "est": 6.03952,
    "ci95": [
-    5.67219,
-    6.12086
+    5.81641,
+    6.36878
    ],
-   "nTrips": 445,
-   "nDays": 85
+   "nTrips": 515,
+   "nDays": 96
   },
   "shortTripsNotInRatePanels": {
    "n": 3,
@@ -447,255 +447,255 @@
  "fuel11": {
   "distribution": {
    "primary_km_ge_2": {
-    "nTrips": 338,
-    "nDays": 85,
+    "nTrips": 388,
+    "nDays": 96,
     "support": "ci",
     "est": {
      "tripWeighted": {
-      "q10": 4.432,
-      "q25": 4.89,
-      "q50": 6.039,
-      "q75": 8.346,
-      "q90": 12.884
+      "q10": 4.47,
+      "q25": 5.032,
+      "q50": 6.387,
+      "q75": 9.303,
+      "q90": 13.557
      },
      "distanceWeighted": {
-      "q10": 4.328,
-      "q25": 4.711,
-      "q50": 5.436,
-      "q75": 5.831,
-      "q90": 7.043
-     }
-    },
-    "ci95": {
-     "trip_q10": [
-      4.247,
-      4.541
-     ],
-     "trip_q25": [
-      4.752,
-      5.086
-     ],
-     "trip_q50": [
-      5.744,
-      6.5
-     ],
-     "trip_q75": [
-      7.799,
-      9.537
-     ],
-     "trip_q90": [
-      10.743,
-      14.069
-     ],
-     "dist_q10": [
-      4.206,
-      4.521
-     ],
-     "dist_q25": [
-      4.523,
-      5.02
-     ],
-     "dist_q50": [
-      5.061,
-      5.631
-     ],
-     "dist_q75": [
-      5.703,
-      6.035
-     ],
-     "dist_q90": [
-      6.114,
-      8.255
-     ]
-    }
-   },
-   "sens_km_ge_0.5": {
-    "nTrips": 445,
-    "nDays": 85,
-    "support": "ci",
-    "est": {
-     "tripWeighted": {
-      "q10": 4.446,
-      "q25": 5.081,
-      "q50": 6.632,
-      "q75": 9.537,
-      "q90": 14.091
-     },
-     "distanceWeighted": {
-      "q10": 4.328,
-      "q25": 4.711,
+      "q10": 4.374,
+      "q25": 4.74,
       "q50": 5.469,
       "q75": 5.831,
-      "q90": 7.353
+      "q90": 7.462
      }
     },
     "ci95": {
      "trip_q10": [
-      4.247,
-      4.545
+      4.314,
+      4.581
      ],
      "trip_q25": [
-      4.887,
-      5.304
+      4.836,
+      5.208
      ],
      "trip_q50": [
-      6.244,
-      7.033
+      5.971,
+      6.92
      ],
      "trip_q75": [
-      8.632,
-      10.28
+      8.302,
+      10.333
      ],
      "trip_q90": [
-      13.033,
-      15.977
+      12.155,
+      15.293
      ],
      "dist_q10": [
-      4.206,
-      4.521
+      4.218,
+      4.523
      ],
      "dist_q25": [
-      4.523,
-      5.02
+      4.539,
+      5.03
      ],
      "dist_q50": [
-      5.098,
+      5.128,
       5.673
      ],
      "dist_q75": [
       5.703,
-      6.114
+      6.165
      ],
      "dist_q90": [
-      6.5,
-      8.945
+      6.555,
+      9.136
      ]
     }
    },
-   "sens_km_ge_5": {
-    "nTrips": 133,
-    "nDays": 59,
+   "sens_km_ge_0.5": {
+    "nTrips": 515,
+    "nDays": 96,
     "support": "ci",
     "est": {
      "tripWeighted": {
-      "q10": 4.258,
-      "q25": 4.603,
-      "q50": 5.136,
-      "q75": 5.849,
-      "q90": 7.116
+      "q10": 4.474,
+      "q25": 5.194,
+      "q50": 6.958,
+      "q75": 10.242,
+      "q90": 15.198
      },
      "distanceWeighted": {
-      "q10": 4.316,
-      "q25": 4.635,
-      "q50": 5.275,
-      "q75": 5.726,
-      "q90": 6.035
+      "q10": 4.374,
+      "q25": 4.752,
+      "q50": 5.508,
+      "q75": 6.035,
+      "q90": 8.273
      }
     },
     "ci95": {
      "trip_q10": [
-      4.054,
-      4.469
+      4.316,
+      4.581
      ],
      "trip_q25": [
-      4.507,
-      4.752
+      5.03,
+      5.475
      ],
      "trip_q50": [
-      4.938,
-      5.436
+      6.459,
+      7.462
      ],
      "trip_q75": [
-      5.651,
-      6.285
+      9.3,
+      10.905
      ],
      "trip_q90": [
-      6.564,
-      7.955
+      13.745,
+      16.155
+     ],
+     "dist_q10": [
+      4.219,
+      4.523
+     ],
+     "dist_q25": [
+      4.542,
+      5.032
+     ],
+     "dist_q50": [
+      5.154,
+      5.673
+     ],
+     "dist_q75": [
+      5.726,
+      6.432
+     ],
+     "dist_q90": [
+      6.993,
+      9.952
+     ]
+    }
+   },
+   "sens_km_ge_5": {
+    "nTrips": 148,
+    "nDays": 69,
+    "support": "ci",
+    "est": {
+     "tripWeighted": {
+      "q10": 4.285,
+      "q25": 4.63,
+      "q50": 5.198,
+      "q75": 6.116,
+      "q90": 7.266
+     },
+     "distanceWeighted": {
+      "q10": 4.316,
+      "q25": 4.692,
+      "q50": 5.275,
+      "q75": 5.743,
+      "q90": 6.114
+     }
+    },
+    "ci95": {
+     "trip_q10": [
+      4.109,
+      4.47
+     ],
+     "trip_q25": [
+      4.523,
+      4.817
+     ],
+     "trip_q50": [
+      5.04,
+      5.473
+     ],
+     "trip_q75": [
+      5.761,
+      6.459
+     ],
+     "trip_q90": [
+      6.828,
+      9.066
      ],
      "dist_q10": [
       4.206,
-      4.521
+      4.523
      ],
      "dist_q25": [
-      4.481,
-      4.94
+      4.521,
+      5.02
      ],
      "dist_q50": [
-      4.94,
+      5.03,
       5.631
      ],
      "dist_q75": [
-      5.469,
+      5.508,
       5.831
      ],
      "dist_q90": [
-      5.784,
-      6.194
+      5.831,
+      6.387
      ]
     }
    },
    "byCohort": {
     "cold": {
-     "nTrips": 52,
-     "nDays": 15,
+     "nTrips": 102,
+     "nDays": 26,
      "support": "ci",
      "est": {
       "tripWeighted": {
-       "q10": 4.646,
-       "q25": 5.433,
-       "q50": 8.18,
-       "q75": 13.324,
-       "q90": 16.144
+       "q10": 4.899,
+       "q25": 6.274,
+       "q50": 9.032,
+       "q75": 12.855,
+       "q90": 16.945
       },
       "distanceWeighted": {
-       "q10": 4.74,
-       "q25": 5.436,
+       "q10": 4.898,
+       "q25": 5.425,
        "q50": 5.831,
-       "q75": 5.831,
-       "q90": 10.136
+       "q75": 7.391,
+       "q90": 12.715
       }
      },
      "ci95": {
       "trip_q10": [
-       4.563,
-       5.322
+       4.635,
+       5.369
       ],
       "trip_q25": [
-       4.898,
-       7.291
+       5.425,
+       7.142
       ],
       "trip_q50": [
-       6.828,
-       10.136
+       7.955,
+       10.419
       ],
       "trip_q75": [
-       9.752,
-       14.343
+       12.054,
+       14.348
       ],
       "trip_q90": [
-       14.522,
-       17.61
+       15.769,
+       18.201
       ],
       "dist_q10": [
        4.581,
-       5.469
+       5.425
       ],
       "dist_q25": [
-       4.581,
+       4.925,
        5.831
       ],
       "dist_q50": [
-       4.925,
-       6.828
+       5.469,
+       6.612
       ],
       "dist_q75": [
-       5.726,
+       5.831,
        11.129
       ],
       "dist_q90": [
-       5.831,
-       16.048
+       9.297,
+       15.769
       ]
      }
     },
@@ -973,21 +973,36 @@
     {
      "start": "2026-11-16",
      "days": 14,
-     "nTrips": 19,
-     "nDays": 5,
-     "litres": 5.506,
-     "km": 65.9,
-     "support": "low-cluster CI",
-     "shareKmInTripsUnder5km": 0.531,
-     "shareTripsStartCoolantUnder40C": 0.579,
+     "nTrips": 82,
+     "nDays": 14,
+     "litres": 29.285,
+     "km": 352.4,
+     "support": "ci",
+     "shareKmInTripsUnder5km": 0.419,
+     "shareTripsStartCoolantUnder40C": 0.573,
      "pooledL100": {
-      "est": 8.35508,
+      "est": 8.31015,
       "ci95": [
-       7.00839,
-       11.30627
+       7.43995,
+       9.34207
       ],
-      "nTrips": 19,
-      "nDays": 5
+      "nTrips": 82,
+      "nDays": 14
+     }
+    },
+    {
+     "start": "2026-11-30",
+     "days": 14,
+     "nTrips": 7,
+     "nDays": 2,
+     "litres": 2.656,
+     "km": 19.8,
+     "support": "points only",
+     "shareKmInTripsUnder5km": 0.742,
+     "shareTripsStartCoolantUnder40C": 0.429,
+     "pooledL100": {
+      "est": 13.4163,
+      "ci95": null
      }
     }
    ],
@@ -1245,21 +1260,56 @@
     {
      "start": "2026-11-16",
      "days": 7,
-     "nTrips": 19,
-     "nDays": 5,
-     "litres": 5.506,
-     "km": 65.9,
-     "support": "low-cluster CI",
-     "shareKmInTripsUnder5km": 0.531,
-     "shareTripsStartCoolantUnder40C": 0.579,
+     "nTrips": 38,
+     "nDays": 7,
+     "litres": 11.003,
+     "km": 129.8,
+     "support": "ci",
+     "shareKmInTripsUnder5km": 0.559,
+     "shareTripsStartCoolantUnder40C": 0.632,
      "pooledL100": {
-      "est": 8.35508,
+      "est": 8.47657,
       "ci95": [
-       7.00839,
-       11.30627
+       7.42475,
+       10.15639
       ],
-      "nTrips": 19,
-      "nDays": 5
+      "nTrips": 38,
+      "nDays": 7
+     }
+    },
+    {
+     "start": "2026-11-23",
+     "days": 7,
+     "nTrips": 44,
+     "nDays": 7,
+     "litres": 18.282,
+     "km": 222.6,
+     "support": "ci",
+     "shareKmInTripsUnder5km": 0.337,
+     "shareTripsStartCoolantUnder40C": 0.523,
+     "pooledL100": {
+      "est": 8.21311,
+      "ci95": [
+       7.11646,
+       9.76786
+      ],
+      "nTrips": 44,
+      "nDays": 7
+     }
+    },
+    {
+     "start": "2026-11-30",
+     "days": 7,
+     "nTrips": 7,
+     "nDays": 2,
+     "litres": 2.656,
+     "km": 19.8,
+     "support": "points only",
+     "shareKmInTripsUnder5km": 0.742,
+     "shareTripsStartCoolantUnder40C": 0.429,
+     "pooledL100": {
+      "est": 13.4163,
+      "ci95": null
      }
     }
    ]
@@ -1270,68 +1320,68 @@
   "sourceSpec": "analyses/M812_spec.md Rev 2 (population and threshold: M337 FUEL-11 primary)",
   "eligibility": "ELIG-A, reset == False, km >= 2.0; trip fuel = counter delta; gap and hashPass trips are not excluded (as in fuel01); rate = 100*sum(V_cnt)/sum(km), ratio of sums",
   "e1": {
-   "est": 5.70909,
+   "est": 5.87833,
    "ci95": [
-    5.54876,
-    5.93495
+    5.67885,
+    6.16172
    ],
-   "nTrips": 338,
-   "nDays": 85,
+   "nTrips": 388,
+   "nDays": 96,
    "support": "ci"
   },
   "firstDay": "2026-08-12",
-  "lastDay": "2026-11-20",
+  "lastDay": "2026-12-01",
   "e2Source": "fuelAnalytics.fuel11.distribution.primary_km_ge_2 (trip-weighted q25, q50, q75 with day-clustered intervals; not recomputed here)",
   "sensitivities": {
    "S1_rateIntegral": {
-    "est": 5.71297,
+    "est": 5.88196,
     "ci95": [
-     5.55252,
-     5.93927
+     5.682,
+     6.165
     ],
-    "nTrips": 338,
-    "nDays": 85,
+    "nTrips": 388,
+    "nDays": 96,
     "support": "ci",
     "nDroppedNoRateIntegral": 0
    },
    "S2_threshold1p5km": {
-    "est": 5.76346,
+    "est": 5.95389,
     "ci95": [
-     5.59752,
-     5.99646
+     5.74254,
+     6.26058
     ],
-    "nTrips": 391,
-    "nDays": 85,
+    "nTrips": 455,
+    "nDays": 96,
     "support": "ci"
    },
    "S3_threshold2p5km": {
-    "est": 5.48752,
+    "est": 5.59809,
     "ci95": [
-     5.32676,
-     5.6495
+     5.44053,
+     5.77917
     ],
-    "nTrips": 233,
-    "nDays": 82,
+    "nTrips": 263,
+    "nDays": 92,
     "support": "ci"
    },
    "S4_noGapTrips": {
-    "est": 5.73898,
+    "est": 5.91812,
     "ci95": [
-     5.57469,
-     5.9442
+     5.71376,
+     6.19929
     ],
-    "nTrips": 318,
-    "nDays": 83,
+    "nTrips": 367,
+    "nDays": 94,
     "support": "ci"
    },
    "S5_hashPassTrips": {
-    "est": 5.87027,
+    "est": 6.07835,
     "ci95": [
-     5.66861,
-     6.21727
+     5.8212,
+     6.54886
     ],
-    "nTrips": 255,
-    "nDays": 67,
+    "nTrips": 305,
+    "nDays": 78,
     "support": "ci"
    },
    "S6_warmCohort": {
@@ -1345,24 +1395,24 @@
     "support": "ci"
    },
    "S7_serviceDay0400": {
-    "est": 5.70909,
+    "est": 5.87833,
     "ci95": [
-     5.54876,
-     5.93495
+     5.67885,
+     6.16172
     ],
-    "nTrips": 338,
-    "nDays": 85,
+    "nTrips": 388,
+    "nDays": 96,
     "support": "ci",
     "nStartTimeUnparsed": 0
    },
    "S8_isoWeekBlocks": {
-    "est": 5.70909,
+    "est": 5.87833,
     "ci95": [
-     5.49586,
-     6.16341
+     5.5734,
+     6.50128
     ],
-    "nTrips": 338,
-    "nDays": 14,
+    "nTrips": 388,
+    "nDays": 16,
     "support": "ci"
    }
   },
@@ -1377,12 +1427,12 @@
    ],
    "display": "range",
    "range": [
-    5.48752,
-    5.76346
+    5.59809,
+    5.95389
    ]
   },
   "cutoffRounding": {
-   "nTripsWithin1p95To2p05km": 11,
+   "nTripsWithin1p95To2p05km": 15,
    "note": "trip km comes from the master (0.1 km rounding), so the 2 km cutoff is sensitive to rounding for trips near it; S2 and S3 move the cutoff"
   },
   "scope": "fuel-logged trips only; logged/app-calculated counter, rates not SoC-corrected; fuel coverage starts in August; not an annual or official figure",
@@ -8553,6 +8603,1126 @@
    "tempBand": "40-60C",
    "tempSource": "coolant",
    "cohort": "shoulder",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261121_094652.csv",
+   "day": "2026-11-21",
+   "km": 4.0,
+   "V_cnt": 0.6117,
+   "V_int": 0.6117,
+   "durationS": 1161.0,
+   "dSocPp": 22.0,
+   "startCoolant": 8.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261121_121220.csv",
+   "day": "2026-11-21",
+   "km": 1.1,
+   "V_cnt": 0.1933,
+   "V_int": 0.1933,
+   "durationS": 217.0,
+   "dSocPp": 17.0,
+   "startCoolant": 38.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261121_144018.csv",
+   "day": "2026-11-21",
+   "km": 1.9,
+   "V_cnt": 0.2435,
+   "V_int": 0.2435,
+   "durationS": 292.0,
+   "dSocPp": 8.5,
+   "startCoolant": 23.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261121_152249.csv",
+   "day": "2026-11-21",
+   "km": 1.8,
+   "V_cnt": 0.1741,
+   "V_int": 0.1741,
+   "durationS": 421.0,
+   "dSocPp": -2.0,
+   "startCoolant": 38.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261121_154022.csv",
+   "day": "2026-11-21",
+   "km": 1.9,
+   "V_cnt": 0.1443,
+   "V_int": 0.1443,
+   "durationS": 396.0,
+   "dSocPp": 1.0,
+   "startCoolant": 56.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261121_155124.csv",
+   "day": "2026-11-21",
+   "km": 6.0,
+   "V_cnt": 0.2467,
+   "V_int": 0.2467,
+   "durationS": 838.0,
+   "dSocPp": -13.0,
+   "startCoolant": 64.0,
+   "tempBand": ">=60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261121_170258.csv",
+   "day": "2026-11-21",
+   "km": 1.9,
+   "V_cnt": 0.2159,
+   "V_int": 0.2159,
+   "durationS": 336.0,
+   "dSocPp": 13.5,
+   "startCoolant": 38.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261121_175652.csv",
+   "day": "2026-11-21",
+   "km": 4.0,
+   "V_cnt": 0.3728,
+   "V_int": 0.3728,
+   "durationS": 1087.0,
+   "dSocPp": 5.5,
+   "startCoolant": 39.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261121_215753.csv",
+   "day": "2026-11-21",
+   "km": 2.2,
+   "V_cnt": 0.2818,
+   "V_int": 0.2818,
+   "durationS": 499.0,
+   "dSocPp": 7.5,
+   "startCoolant": 18.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261122_054608.csv",
+   "day": "2026-11-22",
+   "km": 4.0,
+   "V_cnt": 0.5086,
+   "V_int": 0.5085,
+   "durationS": 1065.0,
+   "dSocPp": -1.0,
+   "startCoolant": 6.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261122_132529.csv",
+   "day": "2026-11-22",
+   "km": 1.5,
+   "V_cnt": 0.0225,
+   "V_int": 0.0225,
+   "durationS": 288.0,
+   "dSocPp": -16.0,
+   "startCoolant": 8.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261122_134341.csv",
+   "day": "2026-11-22",
+   "km": 0.7,
+   "V_cnt": 0.0543,
+   "V_int": 0.0543,
+   "durationS": 230.0,
+   "dSocPp": -9.5,
+   "startCoolant": 15.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261122_135957.csv",
+   "day": "2026-11-22",
+   "km": 1.9,
+   "V_cnt": 0.3112,
+   "V_int": 0.3112,
+   "durationS": 294.0,
+   "dSocPp": 28.5,
+   "startCoolant": 31.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261122_141357.csv",
+   "day": "2026-11-22",
+   "km": 3.6,
+   "V_cnt": 0.2571,
+   "V_int": 0.2571,
+   "durationS": 533.0,
+   "dSocPp": 0.0,
+   "startCoolant": 59.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261122_150053.csv",
+   "day": "2026-11-22",
+   "km": 7.1,
+   "V_cnt": 0.4654,
+   "V_int": 0.4654,
+   "durationS": 820.0,
+   "dSocPp": 5.5,
+   "startCoolant": 42.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261122_160047.csv",
+   "day": "2026-11-22",
+   "km": 13.3,
+   "V_cnt": 0.6956,
+   "V_int": 0.6957,
+   "durationS": 1365.0,
+   "dSocPp": -12.5,
+   "startCoolant": 42.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261122_181103.csv",
+   "day": "2026-11-22",
+   "km": 2.6,
+   "V_cnt": 0.3213,
+   "V_int": 0.3213,
+   "durationS": 422.0,
+   "dSocPp": 22.5,
+   "startCoolant": 30.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261122_193355.csv",
+   "day": "2026-11-22",
+   "km": 2.2,
+   "V_cnt": 0.1778,
+   "V_int": 0.1778,
+   "durationS": 435.0,
+   "dSocPp": 0.0,
+   "startCoolant": 35.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261122_200253.csv",
+   "day": "2026-11-22",
+   "km": 2.2,
+   "V_cnt": 0.1987,
+   "V_int": 0.1987,
+   "durationS": 362.0,
+   "dSocPp": -0.5,
+   "startCoolant": 50.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261123_074629.csv",
+   "day": "2026-11-23",
+   "km": 2.4,
+   "V_cnt": 0.27,
+   "V_int": 0.27,
+   "durationS": 493.0,
+   "dSocPp": 3.0,
+   "startCoolant": 4.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261123_080934.csv",
+   "day": "2026-11-23",
+   "km": 2.4,
+   "V_cnt": 0.4037,
+   "V_int": 0.4037,
+   "durationS": 881.0,
+   "dSocPp": 13.0,
+   "startCoolant": 34.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261123_205834.csv",
+   "day": "2026-11-23",
+   "km": 13.2,
+   "V_cnt": 0.8728,
+   "V_int": 0.8728,
+   "durationS": 1843.0,
+   "dSocPp": -20.0,
+   "startCoolant": 17.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261123_214138.csv",
+   "day": "2026-11-23",
+   "km": 2.5,
+   "V_cnt": 0.1895,
+   "V_int": 0.1895,
+   "durationS": 514.0,
+   "dSocPp": 5.5,
+   "startCoolant": 59.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261124_075232.csv",
+   "day": "2026-11-24",
+   "km": 2.4,
+   "V_cnt": 0.4985,
+   "V_int": 0.4985,
+   "durationS": 763.0,
+   "dSocPp": 19.0,
+   "startCoolant": 5.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261124_082614.csv",
+   "day": "2026-11-24",
+   "km": 4.2,
+   "V_cnt": 0.4184,
+   "V_int": 0.4183,
+   "durationS": 920.0,
+   "dSocPp": 12.5,
+   "startCoolant": 38.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261124_205021.csv",
+   "day": "2026-11-24",
+   "km": 18.4,
+   "V_cnt": 1.1692,
+   "V_int": 1.1692,
+   "durationS": 2947.0,
+   "dSocPp": -28.0,
+   "startCoolant": 15.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261125_074456.csv",
+   "day": "2026-11-25",
+   "km": 5.2,
+   "V_cnt": 0.8888,
+   "V_int": 0.8887,
+   "durationS": 1877.0,
+   "dSocPp": 27.5,
+   "startCoolant": 5.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_075013.csv",
+   "day": "2026-11-26",
+   "km": 2.3,
+   "V_cnt": 0.4214,
+   "V_int": 0.4213,
+   "durationS": 887.0,
+   "dSocPp": 1.5,
+   "startCoolant": 2.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_082224.csv",
+   "day": "2026-11-26",
+   "km": 1.1,
+   "V_cnt": 0.0766,
+   "V_int": 0.0766,
+   "durationS": 304.0,
+   "dSocPp": -6.0,
+   "startCoolant": 40.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_083626.csv",
+   "day": "2026-11-26",
+   "km": 2.7,
+   "V_cnt": 0.3308,
+   "V_int": 0.3308,
+   "durationS": 458.0,
+   "dSocPp": 16.5,
+   "startCoolant": 49.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_141428.csv",
+   "day": "2026-11-26",
+   "km": 3.8,
+   "V_cnt": 0.4489,
+   "V_int": 0.4489,
+   "durationS": 863.0,
+   "dSocPp": 0.5,
+   "startCoolant": 12.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": true,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_170101.csv",
+   "day": "2026-11-26",
+   "km": 2.3,
+   "V_cnt": 0.2392,
+   "V_int": 0.2392,
+   "durationS": 487.0,
+   "dSocPp": 0.5,
+   "startCoolant": 21.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_171713.csv",
+   "day": "2026-11-26",
+   "km": 1.3,
+   "V_cnt": 0.0124,
+   "V_int": 0.0125,
+   "durationS": 294.0,
+   "dSocPp": -13.0,
+   "startCoolant": 54.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_172412.csv",
+   "day": "2026-11-26",
+   "km": 2.1,
+   "V_cnt": 0.2273,
+   "V_int": 0.2273,
+   "durationS": 373.0,
+   "dSocPp": 7.5,
+   "startCoolant": 42.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_184131.csv",
+   "day": "2026-11-26",
+   "km": 2.2,
+   "V_cnt": 0.2649,
+   "V_int": 0.2649,
+   "durationS": 402.0,
+   "dSocPp": 16.0,
+   "startCoolant": 32.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_185246.csv",
+   "day": "2026-11-26",
+   "km": 2.2,
+   "V_cnt": 0.1442,
+   "V_int": 0.1441,
+   "durationS": 440.0,
+   "dSocPp": -5.0,
+   "startCoolant": 65.0,
+   "tempBand": ">=60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_195331.csv",
+   "day": "2026-11-26",
+   "km": 2.1,
+   "V_cnt": 0.2891,
+   "V_int": 0.2891,
+   "durationS": 645.0,
+   "dSocPp": 7.0,
+   "startCoolant": 39.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261126_200810.csv",
+   "day": "2026-11-26",
+   "km": 27.0,
+   "V_cnt": 1.414,
+   "V_int": 1.4139,
+   "durationS": 2865.0,
+   "dSocPp": -20.0,
+   "startCoolant": 62.0,
+   "tempBand": ">=60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_075520.csv",
+   "day": "2026-11-27",
+   "km": 2.4,
+   "V_cnt": 0.4067,
+   "V_int": 0.4067,
+   "durationS": 474.0,
+   "dSocPp": 23.0,
+   "startCoolant": 2.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_081048.csv",
+   "day": "2026-11-27",
+   "km": 2.5,
+   "V_cnt": 0.2258,
+   "V_int": 0.2258,
+   "durationS": 488.0,
+   "dSocPp": 0.0,
+   "startCoolant": 54.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_104935.csv",
+   "day": "2026-11-27",
+   "km": 5.2,
+   "V_cnt": 0.5455,
+   "V_int": 0.5455,
+   "durationS": 705.0,
+   "dSocPp": 4.5,
+   "startCoolant": 16.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_111123.csv",
+   "day": "2026-11-27",
+   "km": 5.6,
+   "V_cnt": 0.357,
+   "V_int": 0.357,
+   "durationS": 1291.0,
+   "dSocPp": -10.0,
+   "startCoolant": 67.0,
+   "tempBand": ">=60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_141144.csv",
+   "day": "2026-11-27",
+   "km": 2.0,
+   "V_cnt": 0.1724,
+   "V_int": 0.1724,
+   "durationS": 394.0,
+   "dSocPp": -6.0,
+   "startCoolant": 20.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_142915.csv",
+   "day": "2026-11-27",
+   "km": 4.9,
+   "V_cnt": 0.4209,
+   "V_int": 0.4209,
+   "durationS": 827.0,
+   "dSocPp": 8.0,
+   "startCoolant": 48.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_145308.csv",
+   "day": "2026-11-27",
+   "km": 5.9,
+   "V_cnt": 0.2938,
+   "V_int": 0.2938,
+   "durationS": 803.0,
+   "dSocPp": -13.0,
+   "startCoolant": 58.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_152835.csv",
+   "day": "2026-11-27",
+   "km": 1.5,
+   "V_cnt": 0.1275,
+   "V_int": 0.1275,
+   "durationS": 270.0,
+   "dSocPp": 0.5,
+   "startCoolant": 50.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_155532.csv",
+   "day": "2026-11-27",
+   "km": 1.8,
+   "V_cnt": 0.2457,
+   "V_int": 0.2458,
+   "durationS": 574.0,
+   "dSocPp": 16.5,
+   "startCoolant": 44.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_162241.csv",
+   "day": "2026-11-27",
+   "km": 3.0,
+   "V_cnt": 0.3627,
+   "V_int": 0.3627,
+   "durationS": 1544.0,
+   "dSocPp": -0.5,
+   "startCoolant": 51.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261127_193529.csv",
+   "day": "2026-11-27",
+   "km": 1.6,
+   "V_cnt": 0.2316,
+   "V_int": 0.2316,
+   "durationS": 454.0,
+   "dSocPp": 4.5,
+   "startCoolant": 21.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261128_095515.csv",
+   "day": "2026-11-28",
+   "km": 2.0,
+   "V_cnt": 0.1542,
+   "V_int": 0.1543,
+   "durationS": 352.0,
+   "dSocPp": -9.0,
+   "startCoolant": -3.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261128_102005.csv",
+   "day": "2026-11-28",
+   "km": 2.0,
+   "V_cnt": 0.4143,
+   "V_int": 0.4143,
+   "durationS": 447.0,
+   "dSocPp": 30.0,
+   "startCoolant": 33.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261128_115409.csv",
+   "day": "2026-11-28",
+   "km": 1.9,
+   "V_cnt": 0.1986,
+   "V_int": 0.1986,
+   "durationS": 437.0,
+   "dSocPp": -1.0,
+   "startCoolant": 25.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261128_122019.csv",
+   "day": "2026-11-28",
+   "km": 1.9,
+   "V_cnt": 0.2618,
+   "V_int": 0.2618,
+   "durationS": 392.0,
+   "dSocPp": 10.5,
+   "startCoolant": 37.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261128_144135.csv",
+   "day": "2026-11-28",
+   "km": 2.4,
+   "V_cnt": 0.3016,
+   "V_int": 0.3016,
+   "durationS": 602.0,
+   "dSocPp": 4.0,
+   "startCoolant": 19.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261128_152513.csv",
+   "day": "2026-11-28",
+   "km": 8.5,
+   "V_cnt": 0.7756,
+   "V_int": 0.7757,
+   "durationS": 1630.0,
+   "dSocPp": -3.5,
+   "startCoolant": 36.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261128_160012.csv",
+   "day": "2026-11-28",
+   "km": 5.0,
+   "V_cnt": 0.3083,
+   "V_int": 0.3083,
+   "durationS": 905.0,
+   "dSocPp": -3.0,
+   "startCoolant": 67.0,
+   "tempBand": ">=60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261128_162212.csv",
+   "day": "2026-11-28",
+   "km": 1.7,
+   "V_cnt": 0.1113,
+   "V_int": 0.1113,
+   "durationS": 417.0,
+   "dSocPp": -7.0,
+   "startCoolant": 60.0,
+   "tempBand": ">=60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261128_163858.csv",
+   "day": "2026-11-28",
+   "km": 2.0,
+   "V_cnt": 0.166,
+   "V_int": 0.166,
+   "durationS": 575.0,
+   "dSocPp": -1.0,
+   "startCoolant": 57.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261128_170705.csv",
+   "day": "2026-11-28",
+   "km": 1.8,
+   "V_cnt": 0.1616,
+   "V_int": 0.1615,
+   "durationS": 416.0,
+   "dSocPp": 3.5,
+   "startCoolant": 52.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261129_151950.csv",
+   "day": "2026-11-29",
+   "km": 22.6,
+   "V_cnt": 1.4253,
+   "V_int": 1.4253,
+   "durationS": 1742.0,
+   "dSocPp": -10.5,
+   "startCoolant": 15.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261129_163418.csv",
+   "day": "2026-11-29",
+   "km": 1.2,
+   "V_cnt": 0.123,
+   "V_int": 0.123,
+   "durationS": 385.0,
+   "dSocPp": -4.5,
+   "startCoolant": 43.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261129_170148.csv",
+   "day": "2026-11-29",
+   "km": 2.5,
+   "V_cnt": 0.2443,
+   "V_int": 0.2443,
+   "durationS": 403.0,
+   "dSocPp": 9.0,
+   "startCoolant": 49.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261129_174118.csv",
+   "day": "2026-11-29",
+   "km": 30.9,
+   "V_cnt": 1.667,
+   "V_int": 1.667,
+   "durationS": 2673.0,
+   "dSocPp": -10.0,
+   "startCoolant": 49.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261130_075026.csv",
+   "day": "2026-11-30",
+   "km": 2.4,
+   "V_cnt": 0.4496,
+   "V_int": 0.4496,
+   "durationS": 658.0,
+   "dSocPp": 19.0,
+   "startCoolant": -1.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261130_080818.csv",
+   "day": "2026-11-30",
+   "km": 4.8,
+   "V_cnt": 0.501,
+   "V_int": 0.501,
+   "durationS": 1102.0,
+   "dSocPp": 1.5,
+   "startCoolant": 50.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261130_083059.csv",
+   "day": "2026-11-30",
+   "km": 2.5,
+   "V_cnt": 0.1212,
+   "V_int": 0.1212,
+   "durationS": 464.0,
+   "dSocPp": -11.5,
+   "startCoolant": 69.0,
+   "tempBand": ">=60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261130_170336.csv",
+   "day": "2026-11-30",
+   "km": 5.1,
+   "V_cnt": 0.7611,
+   "V_int": 0.7611,
+   "durationS": 1362.0,
+   "dSocPp": 12.5,
+   "startCoolant": 0.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261201_074638.csv",
+   "day": "2026-12-01",
+   "km": 2.4,
+   "V_cnt": 0.4785,
+   "V_int": 0.4785,
+   "durationS": 800.0,
+   "dSocPp": 1.5,
+   "startCoolant": -6.0,
+   "tempBand": "<40C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261201_080600.csv",
+   "day": "2026-12-01",
+   "km": 0.7,
+   "V_cnt": 0.0465,
+   "V_int": 0.0465,
+   "durationS": 321.0,
+   "dSocPp": -9.5,
+   "startCoolant": 52.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
+   "gap": false,
+   "hashPass": true,
+   "reset": false
+  },
+  {
+   "id": "20261201_082119.csv",
+   "day": "2026-12-01",
+   "km": 1.9,
+   "V_cnt": 0.2985,
+   "V_int": 0.2985,
+   "durationS": 402.0,
+   "dSocPp": 10.5,
+   "startCoolant": 45.0,
+   "tempBand": "40-60C",
+   "tempSource": "coolant",
+   "cohort": "cold",
    "gap": false,
    "hashPass": true,
    "reset": false

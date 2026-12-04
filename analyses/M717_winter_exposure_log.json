@@ -80,6 +80,87 @@
     "E3_liveRefitAfterF": true
    },
    "reading": "exposure and support counts only; no prediction metric; model-derived frame; not evaluable is not no effect"
+  },
+  {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "nDrivesMaster": 796,
+   "nDrivesFrame": 796,
+   "spec": "analyses/M726_spec.md",
+   "freezeTimestampLocal": "2026-11-17 19:01:29",
+   "guardHours": 1,
+   "clockAssumption": "logger clock = Europe/Kyiv local time",
+   "frozenBasis": {
+    "throughDay": "2026-11-09",
+    "nDrives": 665,
+    "hours": {
+     "below0": 0.0,
+     "below5": 0.1153,
+     "below10": 1.75
+    },
+    "coldest": {
+     "probeMinC": 1.0,
+     "day": "2026-11-08"
+    },
+    "tStartMinC": 1.5,
+    "ambientRangeC": [
+     -1.0,
+     37.0
+    ]
+   },
+   "postBasisPreFreeze": {
+    "nDrives": 37,
+    "hours": {
+     "below0": 0.0,
+     "below5": 0.0872,
+     "below10": 1.7056
+    },
+    "coldest": {
+     "probeMinC": 2.0,
+     "day": "2026-11-15"
+    },
+    "nProbeMinBelow5": 1
+   },
+   "scoringSet": {
+    "nDrives": 91,
+    "nDaysFirst": "2026-11-17",
+    "hours": {
+     "below0": 0.4925,
+     "below5": 1.9039,
+     "below10": 6.5031
+    },
+    "coldest": {
+     "probeMinC": -7.0,
+     "day": "2026-12-01"
+    },
+    "nProbeMinBelow5": 18,
+    "nProbeMinBelow0": 4
+   },
+   "support": {
+    "P3_P4_P6_probeWindow": {
+     "nDrives": 9,
+     "nDays": 5,
+     "meetsSupportRule": false
+    },
+    "P5_P7_ambientBelow20": {
+     "nDrives": 91,
+     "nDays": 15,
+     "meetsSupportRule": true
+    },
+    "P1_P2_restartPairs": null,
+    "P1_P2_note": "restart pairs and the realised ambient are not counted by this monitor"
+   },
+   "events": {
+    "E1_firstSubZero": true,
+    "E1_driveDays": [
+     "2026-11-28",
+     "2026-12-01"
+    ],
+    "E1_singleSampleFlagOnly": false,
+    "probeResolutionC": 1.0,
+    "E2_postFreezeColdDrives": 18,
+    "E3_liveRefitAfterF": true
+   },
+   "reading": "exposure and support counts only; no prediction metric; model-derived frame; not evaluable is not no effect"
   }
  ]
 }

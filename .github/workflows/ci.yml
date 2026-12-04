@@ -99,6 +99,7 @@ jobs:
           python tests/synthetic/test_ingest_resume_chain.py
           python tests/synthetic/test_ingest_tooling_m828.py
           python tests/synthetic/test_stamp_carried_upstream.py
+          python tests/synthetic/test_stamp_basis_registered.py
           python tests/synthetic/test_fuel_flow_alias.py
           python tests/synthetic/test_exposure_state.py
           python tests/synthetic/test_exposure_odometer.py

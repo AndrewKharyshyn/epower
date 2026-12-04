@@ -3,78 +3,78 @@
  "spec": "analyses/M712_spec.md",
  "specSha256": "009fcb9548b8bdf700bfc6f4dd3ae41ee1478f4faa7089ddb794f25b00e94240",
  "frame": {
-  "exposure_drives.csv": "4eb02c0dda744f268a09d3baa4ac908580461e2f0c8fc799f1cd9c08be4f773f",
-  "exposure_slices.npz": "8cf140ee69e56d408e59d380451b3e99047746f7074237699c9d0c0332e0f74d"
+  "exposure_drives.csv": "6fd2d4c4d150d4dc84f722255dbec5f083ca83d4db367f004092576b38d2da39",
+  "exposure_slices.npz": "6d19b4711c11a14cdd5f91e53fabc721307d8ec4363a29cc18b5bdb81b30f1a8"
  },
  "scriptSha256": "9d55f6c9c0ac5db8b5ddd94cfeb50558c624160ce67e068192fe88fc8c2b3c39",
- "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
  "R_T": {
-  "EaR_kJmol": 17.207,
+  "EaR_kJmol": 17.337,
   "EaR_ci": [
-   16.032,
-   18.35
+   16.293,
+   18.354
   ],
-  "n": 418,
-  "nDays": 131,
-  "R25_mohm": 111.0,
-  "ratio_R_0C_vs_25C": 1.888,
-  "ratio_R_minus10C_vs_25C": 2.517,
+  "n": 452,
+  "nDays": 141,
+  "R25_mohm": 110.57,
+  "ratio_R_0C_vs_25C": 1.897,
+  "ratio_R_minus10C_vs_25C": 2.535,
   "label": "own pulse-resistance proxy (dV/dI slope, |dI| >= 20 A), reconstructed, not a DCIR measurement; extrapolation below the observed range assumes one activation energy"
  },
  "drive": {
   "alpha_C_per_A2h": [
-   0.013252,
-   0.011996,
-   0.014623
+   0.013981,
+   0.01269,
+   0.015603
   ],
   "tau_d_h": [
-   1.022887,
-   0.956331,
-   1.107811
+   1.079177,
+   0.991308,
+   1.172117
   ],
   "c0_C": [
-   23.172976,
-   21.224021,
-   24.643122
+   21.097371,
+   18.840917,
+   22.950827
   ],
   "c1": [
-   0.234563,
-   0.188451,
-   0.304586
+   0.287604,
+   0.226292,
+   0.362007
   ],
-  "n": 696,
-  "nDays": 137,
+  "n": 775,
+  "nDays": 148,
   "bootDraws": 1000,
-  "mae_Tend_C": 0.74,
-  "bias_Tend_C": -0.037,
-  "mae_persistence_C": 3.181,
+  "mae_Tend_C": 0.773,
+  "bias_Tend_C": -0.029,
+  "mae_persistence_C": 3.124,
   "label": "in-drive pack thermal model per slice: I^2 heating x fR(T) plus relaxation to Tc = c0 + c1 x ambient (cabin-air side not logged: effective parameters)"
  },
  "limitMap": {
   "b0_kW_at_0C_soc60": [
-   34.0366,
-   33.2156,
-   35.0099
+   34.2437,
+   33.2517,
+   35.1923
   ],
   "bT_kW_perC": [
-   1.5584,
-   1.4875,
-   1.6182
+   1.5493,
+   1.4821,
+   1.6204
   ],
   "bS_kW_perSocPt": [
-   -1.0307,
-   -1.0635,
-   -0.9924
+   -1.0374,
+   -1.0636,
+   -1.0088
   ],
-  "n_s": 116870,
-  "nDays": 71,
-  "zeroCrossing_C_soc60": -21.84,
+  "n_s": 168392,
+  "nDays": 82,
+  "zeroCrossing_C_soc60": -22.1,
   "label": "BMS-reported charge-limit register (not delivered power) below 20 C; the logged range ends near the observed minimum, below that the map is a linear EXTRAPOLATION"
  },
  "diurnalAmbient": {
   "autumn": {
-   "amp": 5.476,
-   "hpk": 15.448
+   "amp": 4.771,
+   "hpk": 15.387
   },
   "summer": {
    "amp": 6.656,
@@ -102,21 +102,21 @@
   "nDays": 125
  },
  "params_for_scenarios": {
-  "EaR": 17.207,
+  "EaR": 17.337,
   "park": {
    "tau": 9.105,
    "off": 0.469
   },
   "drive": {
-   "alpha": 0.013251894889951554,
-   "tau_d": 1.0228870796889433,
-   "c0": 23.17297644572314,
-   "c1": 0.2345626359471153
+   "alpha": 0.013981011404763691,
+   "tau_d": 1.0791773619895604,
+   "c0": 21.09737066950522,
+   "c1": 0.28760375707188995
   },
   "diurnal": {
    "autumn": [
-    5.476,
-    15.448
+    4.771,
+    15.387
    ],
    "summer": [
     6.656,
@@ -124,47 +124,47 @@
    ]
   },
   "pin": {
-   "b0": 34.03658989893145,
-   "bT": 1.5583782199625136,
-   "bS": -1.0306846342644111
+   "b0": 34.24374241673086,
+   "bT": 1.5492926996094605,
+   "bS": -1.0373606441882348
   }
  },
  "prototypeComparison": {
   "note": "comparison-only against the untracked prototype thermal_params.json (park constants there are SUPERSEDED by M709)",
   "EaR": [
    17.58,
-   17.207
+   17.337
   ],
   "drive": {
    "alpha": [
     0.013092616533440916,
-    0.013251894889951554
+    0.013981011404763691
    ],
    "tau_d": [
     0.9868421268108802,
-    1.0228870796889433
+    1.0791773619895604
    ],
    "c0": [
     23.87718030153828,
-    23.17297644572314
+    21.09737066950522
    ],
    "c1": [
     0.22009957278334358,
-    0.2345626359471153
+    0.28760375707188995
    ]
   },
   "pin": {
    "b0": [
     33.92209912775893,
-    34.03658989893145
+    34.24374241673086
    ],
    "bT": [
     1.5529405996001375,
-    1.5583782199625136
+    1.5492926996094605
    ],
    "bS": [
     -1.0096520783208103,
-    -1.0306846342644111
+    -1.0373606441882348
    ]
   },
   "diurnal": {
@@ -184,8 +184,8 @@
      15.53
     ],
     [
-     5.476,
-     15.448
+     4.771,
+     15.387
     ]
    ]
   }

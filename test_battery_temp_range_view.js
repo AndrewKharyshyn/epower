@@ -35,7 +35,7 @@ async function load(html) {
   ok('generated ordering sentence follows the strict rule', up ? /observed median peak is higher in each successive row \(descriptive, no interval\)/.test(body) : /No ordering of the median peak across the ambient rows is stated/.test(body));
   ok('no typed "rises steadily across the three ambient bins" claim', !/three ambient bins/.test(body));
   // planted negative minimum: the scale extends, the 0 C line appears, the value is drawn left of it
-  const html1 = html0.replace('"label":"-5 to <0 C","lo":20,', '"label":"-5 to <0 C","lo":-7,');
+  const html1 = html0.replace(/("label":"-5 to <0 C","lo":)-?[0-9.]+,/, '$1-7,');
   ok('the planted copy differs from the page', html1 !== html0);
   d = await load(html1);
   const p1 = [...d.querySelectorAll('[data-temp-interval-plot]')].find(p => p.querySelector('[data-temp-row="-5 to <0 C"]')); ok('planted copy: ambient panel present', !!p1);

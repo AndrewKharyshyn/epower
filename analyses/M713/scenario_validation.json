@@ -1,49 +1,49 @@
 {
  "G-S2": {
-  "nDays": 143,
+  "nDays": 154,
   "ahShare_ge35": {
-   "sim": 0.3805,
-   "obs": 0.441,
-   "diffPoints": -6.05,
-   "relError": -0.1372
+   "sim": 0.3629,
+   "obs": 0.422,
+   "diffPoints": -5.91,
+   "relError": -0.1401
   },
   "ahShare_lt15": {
-   "sim": 0.041,
-   "obs": 0.0388
+   "sim": 0.0641,
+   "obs": 0.0615
   },
   "arrCycleAF_Ea50": {
-   "sim": 1.7437,
-   "obs": 1.7333,
-   "relError": 0.006
+   "sim": 1.7014,
+   "obs": 1.6802,
+   "relError": 0.0126
   },
   "startsBelow15C": {
-   "sim": 126.0,
-   "obs": 101,
-   "relError": 0.2475
+   "sim": 189.0,
+   "obs": 156,
+   "relError": 0.2115
   },
   "ahByTbin": {
    "sim": [
-    0.0,
-    5.8,
-    43.47,
-    177.65,
-    391.75,
-    615.89,
-    893.7,
-    1301.33,
-    1107.61,
-    875.36,
-    123.69
+    4.86,
+    18.92,
+    96.44,
+    250.75,
+    480.12,
+    671.49,
+    886.1,
+    1277.31,
+    1012.43,
+    924.51,
+    162.74
    ],
    "obs": [
-    0.0,
-    4.39,
-    49.4,
-    161.2,
-    349.54,
-    553.16,
-    744.82,
-    1231.99,
+    4.22,
+    22.14,
+    102.85,
+    226.56,
+    416.42,
+    580.44,
+    756.13,
+    1235.14,
     1739.22,
     695.64,
     6.91
@@ -55,61 +55,80 @@
   }
  },
  "G-S2b": {
-  "nDays": 66,
+  "nDays": 76,
   "ahShare_ge35": {
-   "sim": 0.1097,
-   "obs": 0.1368,
-   "diffPoints": -2.71,
+   "sim": 0.097,
+   "obs": 0.1209,
+   "diffPoints": -2.39,
    "relError": -0.198
   },
   "ahShare_lt15": {
-   "sim": 0.0942,
-   "obs": 0.1132
+   "sim": 0.1243,
+   "obs": 0.165
   },
   "arrCycleAF_Ea50": {
-   "sim": 1.1747,
-   "obs": 1.1834,
-   "relError": -0.0074
+   "sim": 1.1164,
+   "obs": 1.105,
+   "relError": 0.0104
   },
   "startsBelow15C": {
-   "sim": 114.0,
-   "obs": 99,
-   "relError": 0.1515
+   "sim": 153.0,
+   "obs": 151,
+   "relError": 0.0132
   },
   "ahByTbin": {
    "sim": [
-    0.0,
-    4.47,
-    35.07,
-    136.96,
-    295.85,
-    356.7,
-    407.77,
-    431.51,
+    2.07,
+    13.03,
+    62.24,
+    186.28,
+    351.25,
+    426.96,
+    433.92,
+    438.87,
     197.35,
     8.22,
     0.0
    ],
    "obs": [
-    0.0,
-    4.39,
-    49.4,
-    158.35,
-    280.14,
-    337.44,
-    323.03,
-    464.81,
+    1.11,
+    22.14,
+    102.85,
+    223.71,
+    347.03,
+    364.73,
+    334.34,
+    467.97,
     256.33,
     0.0,
     0.0
    ]
   },
+  "window": {
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "nCalendarDays": 76,
+   "nDriveDays": 76,
+   "note": "nDays counts replayed calendar days of the window; nDriveDays counts the days that have drives (M827 Director ruling I1)"
+  },
+  "parkOffsetBracket": {
+   "offset_C": -0.248,
+   "specBracket_C": [
+    0.0,
+    2.7
+   ],
+   "outsideBracket": true,
+   "note": "the May-August park offset used by the hold-out is disclosed against the spec bracket (M827 Director ruling I1)"
+  },
   "fit": {
    "driveParams_MayAug": {
-    "alpha": 0.011735,
-    "tau_d": 0.8362,
-    "c0": 27.657,
-    "c1": 0.1357,
+    "alpha": 0.011755,
+    "tau_d": 0.8376,
+    "c0": 27.646,
+    "c1": 0.1359,
     "nDrives": 285
    },
    "park_MayAug": {
@@ -119,30 +138,30 @@
    }
   },
   "hotShareBracket": {
-   "holdoutBiasPoints": -2.71,
+   "holdoutBiasPoints": -2.39,
    "note": "the hot-share bias bound is taken from this hold-out (spec Rev 1.1 R5), not from the in-sample 6 points"
   },
   "parameterCheck": {
    "fullSample": {
-    "startsBelow15C_sim": 125.0,
-    "ahShare_ge35_sim": 0.0687
+    "startsBelow15C_sim": 185.0,
+    "ahShare_ge35_sim": 0.0565
    },
    "driveParamsMayAugOnly": {
-    "startsBelow15C_sim": 101.0,
-    "ahShare_ge35_sim": 0.1109
+    "startsBelow15C_sim": 143.0,
+    "ahShare_ge35_sim": 0.0981
    },
    "parkMayAugOnly": {
-    "startsBelow15C_sim": 138.0,
-    "ahShare_ge35_sim": 0.0683
+    "startsBelow15C_sim": 196.0,
+    "ahShare_ge35_sim": 0.0556
    },
    "allMayAug": {
-    "startsBelow15C_sim": 114.0,
-    "ahShare_ge35_sim": 0.1097
+    "startsBelow15C_sim": 153.0,
+    "ahShare_ge35_sim": 0.097
    }
   },
   "gate": {
    "name": "G-S2b month-blocked hold-out",
-   "pass": false,
+   "pass": true,
    "tolerance": "|hot share diff| <= 8 points and |starts below 15 C relative error| <= 15 %",
    "relativeHotShareError": -0.198,
    "cleanHoldout": false
