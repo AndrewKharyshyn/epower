@@ -1,0 +1,31 @@
+{
+ "milestone": "M831",
+ "spec": "analyses/M831_spec.md",
+ "basisMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "nDrivesMaster": 796,
+ "nDrivesFrame": 796,
+ "floor": {
+  "drives": 10,
+  "days": 5
+ },
+ "fitSetCounts": {
+  "subZeroCell": {
+   "nDrives": 4,
+   "nDays": 2,
+   "meetsFloor": false
+  },
+  "probeWindowCell": {
+   "nDrives": 11,
+   "nDays": 7,
+   "meetsFloor": true
+  },
+  "ambientBelow20Cell": {
+   "nDrives": 523,
+   "nDays": 114,
+   "meetsFloor": true
+  },
+  "curvatureArmed": false,
+  "status": "not estimable: below the pre-registered floor, no curvature parameter, no v2 prediction"
+ },
+ "reading": "support counts only; not estimable is not no effect"
+}
