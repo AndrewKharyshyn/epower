@@ -1,0 +1,74 @@
+{
+ "claim": "M832 G-S2b/G-S2 intervals (scoped blind audit; no tools/tests/M827_audit/gate_intervals.json read)",
+ "verdict": "PARTIAL",
+ "tasks": {
+  "1_observed": {
+   "reproduced": "yes",
+   "n_drives": 488,
+   "n_days": 76,
+   "note": "Sep-Nov frame has 488 drives/77 drive-days; 151 starts<15C, hot share 12.09% on the 76 scored days (Sep 6 excluded, 0 starts). Matches tallies columns exactly (max abs diff <1e-13) for both files; G-S2 156 obs starts, 144 drive-days+10 zero-drive = 154."
+  },
+  "2_bootstrap": {
+   "reproduced": "yes",
+   "estimate": {
+    "D1": 0.01325,
+    "D2_pts": -2.394,
+    "hot_relErr": -0.198
+   },
+   "ci95": {
+    "D1": [
+     -0.0834,
+     0.1439
+    ],
+    "D2": [
+     -4.101,
+     -0.882
+    ]
+   },
+   "gs2": {
+    "D1": 0.2115,
+    "ci": [
+     0.0918,
+     0.3739
+    ],
+    "D3": 0.01257,
+    "D3_ci": [
+     -0.0295,
+     0.0499
+    ]
+   },
+   "note": "seed 42, 4000 draws, day clusters, paired; matches claim to 3 dp; sums match 153/151, 189/156"
+  },
+  "3_simulated": {
+   "reproduced": "partial",
+   "note": "Own drive fit on May-Aug (285 drives, n matches): alpha .01206 tau .810 c0 27.64 c1 .1386 vs claim .01175/.8376/27.65/.1359. Own chain replay with CLAIMED params: 154 starts (claim 153), hot diff -3.26 pts (claim -2.39); with own fit 151 starts, -2.70 pts. Both within tolerance; exact sim not reproduced."
+  }
+ },
+ "abs_diff_vs_claim": {
+  "D1": 0.0,
+  "D2_pts": 0.0,
+  "sim_starts_own_replay": 1,
+  "hot_diff_own_replay_pts": 0.87
+ },
+ "method_concerns": [
+  "Eligible-day rule is not in the spec: 8 drive-days (May 11-15, Aug 13, Aug 16, Sep 6) are dropped; I recovered it as any drive with current coverage <0.5 (threshold between 0.434 and 0.646). Spec still says 148 drive-days, output says 144. Sep 6 is dropped whole although 6 of 7 drives are fine.",
+  "Interval is day-composition conditional on one chained trajectory (spec 2.6); my weekly-block sensitivity widens D1 to [-0.088,+0.246] and D2 to [-4.3,-0.78]; the D1 upper bound then exceeds +0.15.",
+  "Starts evidence is ~76% November (109 sim/115 obs of 153/151); 50 of 76 days carry an observed start<15C. Hot share is underestimated in Sep (-3.7 pts) and Oct (-3.8) but not Nov (+0.6): the aggregate -2.4 pts hides a month pattern.",
+  "Replay is sensitive to the park offset: own replay D1 = -0.013 (off 0), -0.060 (0.469), -0.106 (1.0), -0.318 (2.7). Fitted offset is outside the stated [0,2.7] bracket.",
+  "Ambient reconstruction uses whole-corpus Sep-Nov amp/hpk (not clean); two autumn amp values exist (M709 5.8 vs M713b 4.771).",
+  "Params fitted on same chain data order; no day leakage found in the score window but EaR fitted on whole corpus (disclosed).",
+  "ambientByDrive has mixed formats (scalar, 1-, 3-, 4-element lists, two key styles); mapping of list elements to start/end is undocumented."
+ ],
+ "language_concerns": [
+  "G-S2 starts relError +0.2115 is OUTSIDE the |D1|<=0.15 tolerance and its whole interval [0.092,0.374] straddles/exceeds it; D2 in-sample interval [-8.40,-3.57] crosses -8 pts. Must be reported as 'outside tolerance', not blurred with G-S2b.",
+  "G-S2b: within tolerance at the point, intervals inside bands (D1 [-0.083,0.144] is only 0.006 from 0.15). Supports only 'within tolerance'; no validation/skill/predictive wording. Hot share relError -0.198 must accompany any quote.",
+  "Interval carries no coverage claim (conditional on trajectory and ambient)."
+ ],
+ "audit_files": [
+  "audit/gs2_obs.py",
+  "audit/gs2_boot.py",
+  "audit/gs2_fit.py",
+  "audit/gs2_sim.py",
+  "analyses/M832/blind_audit.json"
+ ]
+}

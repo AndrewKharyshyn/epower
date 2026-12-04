@@ -191,6 +191,35 @@ def swept(M, base, mask, obs_days_cache, override):
     return {"startsSim": round(sc["starts_sim"], 1), "D1": round(sc["D1"], 4), "D2": round(sc["D2"], 2), "withinBoth": bool(abs(sc["D1"]) <= TOL_START and abs(sc["D2"]) <= TOL_HOT_PTS)}
 
 
+def extras(M, par, mask):
+    """Spec s9.5 (non-gating): monthly D1 / D2 of the score window and a run with 2026-09-06 forced eligible."""
+    sim, days = replay_days(M, par, mask)
+    obs = observed_days(M, days)
+    mon = {}
+    for m in (9, 10, 11):
+        w = np.array([int(d[5:7]) == m for d in days], float)
+        if w.sum() > 0:
+            sc = scores(sim, obs, w)
+            mon[str(m)] = {"nDays": int(w.sum()), "startsSim": round(sc["starts_sim"], 1), "startsObs": int(sc["starts_obs"]), "D1": round(sc["D1"], 4), "D2": round(sc["D2"], 2), "D2h": round(sc["D2h"], 4)}
+    out = {"monthly": mon}
+    i6 = int(np.flatnonzero(M.cal["day"].values == "2026-09-06")[0])
+    was = bool(M.ok[i6])
+    ok0 = M.ok
+    M.ok = ok0.copy()
+    M.ok[i6] = True
+    try:
+        sim6, d6 = replay_days(M, par, mask)
+        if not np.isfinite(sim6["ws15"]).all():
+            raise ValueError("non-finite")
+        sc = scores(sim6, observed_days(M, d6))
+        out["sep06Included"] = {"wasEligible": was, "nDays": int(len(d6)), "startsSim": round(sc["starts_sim"], 1), "startsObs": int(sc["starts_obs"]), "D1": round(sc["D1"], 4), "D2": round(sc["D2"], 2)}
+    except Exception as e:
+        out["sep06Included"] = {"wasEligible": was, "note": "not evaluable: %s" % e}
+    finally:
+        M.ok = ok0
+    return out
+
+
 def dump_daily(M, par, mask, path):
     """Per replayed day: simulated and observed tallies (for an independent reproduction of the intervals)."""
     sim, days = replay_days(M, par, mask)
@@ -224,6 +253,7 @@ def main(argv=None):
         F, tr = park_train_frame()
         inp, ix, args, xs, th = holdout_params(M, tr)
         st = json.load(open(os.path.join(ROOT, "analyses", "M709", "park_model.json"), encoding="utf-8"))["validation_fitMayAug_testSepNov"]
+        json.dump(extras(M, par_of(M, xs, np.array([st["tau_h"], st["offset_C"]])), autumn), open(os.path.join(os.path.dirname(a.out), "gate_extras.json"), "w", encoding="utf-8"), indent=1)
         dump_daily(M, par_of(M, xs, np.array([st["tau_h"], st["offset_C"]])), autumn, os.path.join(os.path.dirname(a.out), "gs2b_daily_tallies.csv"))
         dump_daily(M, M.params, allm, os.path.join(os.path.dirname(a.out), "gs2_daily_tallies.csv"))
         return 0
