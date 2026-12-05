@@ -1,5 +1,5 @@
 {
- "note": "M610a: file-level order findings of tools/stage_order.py present when the lint was introduced; status unreviewed = pending the Director review table (spec E3). A new finding not listed here fails the lint.",
+ "note": "M610a: file-level order findings of tools/stage_order.py present when the lint was introduced; status unreviewed = pending the Director review table (spec E3). A new finding not listed here fails the lint. M836 (Director ruling 2, 2026-12-05): the three findings of build_html and jsdom (tabtext/_precision_leaves.json, release_identity.json) were exempt false positives, reached through a filename mention with no read (not 'reads the previous run's copy'); they are waived by exact file in reads_prior_state and removed from this baseline.",
  "fileLevelBaseline": [
   {
    "stage": "preflight",
@@ -105,24 +105,6 @@
    "stage": "engine_on_rule",
    "file": "rpm_opt_band_sidecar.csv",
    "status": "unreviewed"
-  },
-  {
-   "stage": "build_html",
-   "file": "tabtext/_precision_leaves.json",
-   "status": "unreviewed",
-   "note": "M828: surfaced by the .jsx closure walk (the dashboard source reads the previous run's copy); pending the Director review table, not a new dependency"
-  },
-  {
-   "stage": "build_html",
-   "file": "release_identity.json",
-   "status": "unreviewed",
-   "note": "M828: surfaced by the .jsx closure walk (the dashboard source reads the previous run's copy); pending the Director review table, not a new dependency"
-  },
-  {
-   "stage": "jsdom",
-   "file": "release_identity.json",
-   "status": "unreviewed",
-   "note": "M828: surfaced by the .jsx closure walk (the dashboard source reads the previous run's copy); pending the Director review table, not a new dependency"
   }
  ]
 }

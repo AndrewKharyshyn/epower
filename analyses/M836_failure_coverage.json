@@ -1,0 +1,365 @@
+{
+ "schema": 1,
+ "source": "analyses/ingest_failure_classes.json (script-written by tools/failure_register.py --coverage --write, M836)",
+ "layers": [
+  "raw_prescan",
+  "static_preflight",
+  "dry_tail",
+  "collect_pass",
+  "sandbox"
+ ],
+ "nClasses": 28,
+ "uncovered": [],
+ "rows": [
+  {
+   "id": "stamp_contradiction_m513",
+   "status": "partial",
+   "layers": [
+    "dry_tail",
+    "collect_pass"
+   ],
+   "checks": [
+    "stamp_contract",
+    "release_check",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "missing_ingest_label",
+   "status": "caught",
+   "layers": [
+    "static_preflight"
+   ],
+   "checks": [
+    "static_preflight"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "ci_anchor_mismatch",
+   "status": "caught",
+   "layers": [
+    "static_preflight"
+   ],
+   "checks": [
+    "static_preflight"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "ambient_or_odo_missing",
+   "status": "caught",
+   "layers": [
+    "raw_prescan",
+    "static_preflight"
+   ],
+   "checks": [
+    "prescan",
+    "static_preflight"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "raw_conflict_or_manifest_mismatch",
+   "status": "partial",
+   "layers": [
+    "raw_prescan",
+    "static_preflight"
+   ],
+   "checks": [
+    "prescan",
+    "static_preflight"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "channel_rename_unknown_column",
+   "status": "caught",
+   "layers": [
+    "raw_prescan"
+   ],
+   "checks": [
+    "prescan"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "oil_temperature_dropped",
+   "status": "caught",
+   "layers": [
+    "raw_prescan"
+   ],
+   "checks": [
+    "prescan"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "cadence_regime_stop",
+   "status": "caught",
+   "layers": [
+    "raw_prescan",
+    "collect_pass"
+   ],
+   "checks": [
+    "prescan",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "unit_or_scale_change",
+   "status": "caught",
+   "layers": [
+    "raw_prescan"
+   ],
+   "checks": [
+    "prescan"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "raw_file_integrity",
+   "status": "caught",
+   "layers": [
+    "raw_prescan"
+   ],
+   "checks": [
+    "prescan"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "gtr_flip_band_ack",
+   "status": "discovery_only",
+   "layers": [
+    "dry_tail",
+    "collect_pass"
+   ],
+   "checks": [
+    "ack_inputs",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "gtr_closure_escalation_ack",
+   "status": "discovery_only",
+   "layers": [
+    "dry_tail",
+    "collect_pass"
+   ],
+   "checks": [
+    "ack_inputs",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "urban_week_block_ack",
+   "status": "discovery_only",
+   "layers": [
+    "dry_tail",
+    "collect_pass"
+   ],
+   "checks": [
+    "ack_inputs",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "m321_ladder_ack",
+   "status": "discovery_only",
+   "layers": [
+    "dry_tail",
+    "collect_pass"
+   ],
+   "checks": [
+    "ack_inputs",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "scenario_accepted_pattern",
+   "status": "partial",
+   "layers": [
+    "dry_tail",
+    "collect_pass"
+   ],
+   "checks": [
+    "ack_inputs",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "leaf_guard_loss",
+   "status": "partial",
+   "layers": [
+    "static_preflight",
+    "dry_tail",
+    "collect_pass"
+   ],
+   "checks": [
+    "static_preflight",
+    "leaf_guard_tests",
+    "leaf_guard_report",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "session_ledger_audit",
+   "status": "discovery_only",
+   "layers": [
+    "dry_tail",
+    "collect_pass"
+   ],
+   "checks": [
+    "release_check",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "semantic_gate_float_format",
+   "status": "caught",
+   "layers": [
+    "dry_tail"
+   ],
+   "checks": [
+    "language_tests",
+    "semantic_gate"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "language_gate_wording",
+   "status": "caught",
+   "layers": [
+    "static_preflight",
+    "dry_tail"
+   ],
+   "checks": [
+    "static_preflight",
+    "language_tests",
+    "semantic_gate"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "leaked_token",
+   "status": "caught",
+   "layers": [
+    "dry_tail"
+   ],
+   "checks": [
+    "jsdom",
+    "semantic_gate"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "late_gate_failures",
+   "status": "partial",
+   "layers": [
+    "dry_tail",
+    "collect_pass"
+   ],
+   "checks": [
+    "release_check",
+    "jsdom",
+    "ci_list_sync",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "ack_file_loss_on_recover",
+   "status": "caught",
+   "layers": [
+    "dry_tail"
+   ],
+   "checks": [
+    "ack_inputs",
+    "chain_keys",
+    "guard_ack_matrix"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "chain_invalidation_by_code_fix",
+   "status": "partial",
+   "layers": [
+    "dry_tail"
+   ],
+   "checks": [
+    "chain_keys"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "live_run_edit",
+   "status": "partial",
+   "layers": [
+    "dry_tail"
+   ],
+   "checks": [
+    "chain_keys",
+    "guard_ack_matrix"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "windows_encoding",
+   "status": "caught",
+   "layers": [
+    "dry_tail"
+   ],
+   "checks": [
+    "encoding_guard"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "ci_unit_list_gap",
+   "status": "caught",
+   "layers": [
+    "dry_tail"
+   ],
+   "checks": [
+    "ci_list_sync"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "splice_parity_or_exact_string",
+   "status": "discovery_only",
+   "layers": [
+    "collect_pass",
+    "sandbox"
+   ],
+   "checks": [
+    "sandbox_preflight",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "reproduction_or_known_answer_stop",
+   "status": "discovery_only",
+   "layers": [
+    "collect_pass",
+    "sandbox"
+   ],
+   "checks": [
+    "sandbox_preflight",
+    "collect_pass"
+   ],
+   "acceptedException": null
+  }
+ ]
+}
