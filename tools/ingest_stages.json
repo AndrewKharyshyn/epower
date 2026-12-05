@@ -658,6 +658,32 @@
    ]
   },
   {
+   "id": "powerfade_window_sensitivity",
+   "title": "M833: window sensitivities of the six cadence-covariate readings of the resistance-proxy months coefficient (warm-season-only pack temperature >= 18 C; leave-last-N-days N 0-20), M723 estimator, day-cluster bootstrap seeds 42-50; additive payload block powerFadeWindowSensitivity + stamp; spec analyses/M833_spec.md",
+   "cmd": [
+    "python3",
+    "tools/powerfade_window_sens.py"
+   ],
+   "verified": false,
+   "reads": [
+    "drive_master.csv",
+    "powerfade_density.csv",
+    "powerfade_density_alt.csv",
+    "arrays:powerFade",
+    "arrays:powerFadeEquivalence"
+   ],
+   "writes": [
+    "arrays:powerFadeWindowSensitivity"
+   ],
+   "needs": [
+    "powerfade_covariates",
+    "powerfade_temperature_specs"
+   ],
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
    "id": "winter_temperature_controls",
    "title": "M634: pre-registered temperature controls (linear, quadratic, Arrhenius, support-flagged spline) of the resistance-proxy and cell-spread months coefficients, day-blocked cross-validation, retention rule, per-look attainability; additive payload block powerFadeTemperatureControls + stamp (spec analyses/M622_spec.md Rev 1)",
    "cmd": [

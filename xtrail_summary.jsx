@@ -64,6 +64,7 @@ function buildS(config, arrays) {
     windowCaveat: A.windowCaveat || null,
     powerFadeEquivalence: A.powerFadeEquivalence || null,
     powerFadeTemperatureSpecs: A.powerFadeTemperatureSpecs || null,
+    powerFadeWindowSensitivity: A.powerFadeWindowSensitivity || null,
     cloudCrossChecks: A.cloudCrossChecks || null,                       // M749
     powerFadeTemperatureControls: A.powerFadeTemperatureControls || null,   // M634 (spec analyses/M622_spec.md Rev 1)
     resistanceJointSensitivity: A.resistanceJointSensitivity || null,   // M514
@@ -3152,6 +3153,7 @@ function CycleProjectionChart() {
               {f?.acrossSpecifications ? `; across the seven specifications the slope runs from ${f.acrossSpecifications.slopeMin} to ${f.acrossSpecifications.slopeMax} and the seed-42 lower endpoint from ${f.acrossSpecifications.lowerEndpointMinSeed42} to ${f.acrossSpecifications.lowerEndpointMaxSeed42} mΩ/month.` : "."}{" "}
               This is a sensitivity of an estimated resistance proxy trend: an interval that includes zero means the trend is not established; the published specification stays the only reading and no fade rate is claimed. {f?.bandPermissiveness}
               {(() => { const q = S.powerFadeTemperatureSpecs; const t2 = q?.specs?.T2, t1 = q?.specs?.T1; return q?.decision && t2 && t1 ? ` Temperature-form caveat (M499, same ${q.window?.spanMonths}-month window with cold-season drives, model-derived, estimated proxy; M827 Director ruling): the reading depends on how temperature enters the model; quadratic pack temperature gives ${t1.slope} mΩ/month with a day-clustered 95 % interval of [${t1.dayCi95[0]}, ${t1.dayCi95[1]}]${t1.dayIncludesZero ? ", which includes zero" : ", which excludes zero"}, piecewise-linear pack temperature gives ${t2.slope} [${t2.dayCi95[0]}, ${t2.dayCi95[1]}]${t2.dayIncludesZero ? ", which includes zero" : ", which excludes zero"} (outcome: ${q.decision.outcome}); this is an estimated trend in a window containing seasonal change, not a fade or degradation rate, and the trend is not established beyond season and temperature specification.` : ""; })()}
+              {(() => { const w = S.powerFadeWindowSensitivity; const dw = w?.displayed?.W, dl = w?.displayed?.L; return dw?.sentence && dl?.sentence ? ` Window sensitivities (M833, model-derived, estimated resistance-proxy trend; the same six specifications on ${w.commonSet?.nDrives} drives, ${w.commonSet?.nDays} days, day-clustered bootstrap): ${dw.sentence} (${w.packTemperatureSubset?.n} drives on ${w.packTemperatureSubset?.nDays} days). ${dl.sentence} ${w.limits}.${(dw.pending || dl.pending) ? " A newer wording is computed and awaits review." : ""}` : ""; })()}
             </div>
           ); })()}
         </div>
