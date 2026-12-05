@@ -15,7 +15,7 @@ import mynissan_coverage as mc
 import mynissan_thermal as th
 
 ROOT = mi.ROOT
-PINNED_MD5 = "d514d6009d6d9a0a168ad4fb09b9bb98"
+PINNED_MD5 = "ce842f32d43aa213a46a3d45bb0b0248"
 STEP_MAX_S, STEP_MAX_KMH, JOIN_S, PAD = 35.0, mc.PHYSICAL_MAX_KMH, 120.0, 60.0
 UNLOGGED_MAX, MATCHED_MIN = 0.10, 0.90
 CLASSES = ((0.0, 30.0), (30.0, 80.0), (80.0, 1e9))

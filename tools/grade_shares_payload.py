@@ -151,6 +151,15 @@ def walk(a, b, path=""):
         yield path
 
 
+def master_of(block):
+    """Master MD5 of the corpus the block was computed on: the registered one, or the retest source file's masterMd5 (M746 Rev 5)."""
+    rel = block.get("sourceFile")
+    if rel and rel != SRC_REL:
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+            return json.load(f)["masterMd5"]
+    return REGISTERED_MASTER
+
+
 def splice(block, dry=False, path=None):
     P = path or os.path.join(ROOT, "summary_arrays.json")
     with open(P, encoding="utf-8", newline="") as f:
@@ -158,19 +167,28 @@ def splice(block, dry=False, path=None):
     A = json.loads(raw)
     B = copy.deepcopy(A)
     B[KEY] = block
-    if KEY not in (B.get("_artifactStamps") or {}):
+    stale_stamp = KEY not in (B.get("_artifactStamps") or {}) or A.get(KEY) != block or B["_artifactStamps"][KEY].get("computationStatus") == "carriedForward"   # M830: a refreshed or re-labelled block gets a fresh computed stamp
+    if stale_stamp:
         import datetime
         st = copy.deepcopy(B["_artifactStamps"]["powerFadeTemperatureSpecs"])
-        for k in ("declaredIdentity", "stampLineage", "carriedForward", "upstreamHashes"):
+        for k in ("declaredIdentity", "stampLineage", "carriedForward", "upstreamHashes", "basisNDrives", "inputBasis"):
             st.pop(k, None)
         now = datetime.datetime.now(datetime.timezone.utc).isoformat()
-        st.update(corpusHash=REGISTERED_MASTER, generatedAt=now, includedInReleaseAt=now, computedAt=now, computationStatus="computed",
+        st.update(corpusHash=master_of(block), generatedAt=now, includedInReleaseAt=now, computedAt=now, computationStatus="computed",
                   computationStatusNote="M767: copied by tools/grade_shares_payload.py from the registered grade-class share result (carried; spec analyses/M767_spec.md Rev 2)")
+        old_st = (A.get("_artifactStamps") or {}).get(KEY)
+        if old_st:   # M830: keep the lineage of the superseded stamp; a refreshed block is computed, so it carries no carry flags (semantic gate M419)
+            st["stampLineage"] = old_st.get("stampLineage", [])
         B["_artifactStamps"][KEY] = st
+    run_at = os.environ.get("XT_RUN_STARTED_AT")      # M830: inside an ingestion run the stamp pass sets computedAt to the run start, so the inclusion time must not precede it (semantic gate M419)
+    cur_st = (B.get("_artifactStamps") or {}).get(KEY)
+    if run_at and isinstance(cur_st, dict) and str(cur_st.get("includedInReleaseAt") or "") < run_at:
+        import datetime as _dt
+        cur_st["generatedAt"] = cur_st["includedInReleaseAt"] = _dt.datetime.now(_dt.timezone.utc).isoformat()   # stamp_basis keeps includedInReleaseAt == generatedAt
     bad = [d for d in walk(A, B) if not d.startswith("/" + KEY) and not d.startswith("/_artifactStamps/" + KEY)]
     if bad:
         raise Stop("deep diff outside %s: %s" % (KEY, bad[:4]))
-    if A.get(KEY) == block and KEY in (A.get("_artifactStamps") or {}):
+    if A == B:
         return False
     if not dry:
         with open(P, "w", encoding="utf-8", newline="") as f:
@@ -227,6 +245,8 @@ def main(argv=None):
             ok = cur == block
             print("grade_shares_payload: block %s" % ("present and equal to its recorded source" if ok else "MISSING or different"))
             return 0 if ok else 1
+        if not src and isinstance(A.get(KEY), dict) and A[KEY].get("sourceFile") not in (None, SRC_REL):
+            src = A[KEY]["sourceFile"]   # M830: a block promoted from a labelled retest keeps its recorded source (the ingestion stage never reverts it to the registered 717 file)
         if src:
             rel = src.replace("\\", "/")
             block = build(load(ROOT, rel, None), None, rel)

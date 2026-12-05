@@ -70121,12 +70121,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-03T21:50:31.183011+00:00",
+   "generatedAt": "2026-12-04T22:00:11.605447+00:00",
    "pipelineVersion": 6,
    "computationStatus": "carriedForward",
    "computationStatusNote": "M827: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M749 registered-result block (auxiliary, cloud), carried at its own corpus basis; the M827 cloud export was imported into the store but the registered analyses behind this block are not re-run at ingestion",
-   "includedInReleaseAt": "2026-12-03T21:50:31.183011+00:00",
-   "computedAt": "2026-12-03T17:01:59.354797+00:00",
+   "includedInReleaseAt": "2026-12-04T22:00:11.605447+00:00",
+   "computedAt": "2026-12-04T21:56:04.073371+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -70143,7 +70143,7 @@
     "inputFileMd5": {
      "analyses/M730_clock_offset.json": "607686272c05896f5a62c3b214dba1f3",
      "analyses/M734_thermal_forcing.json": "de6c5625200232481711d5481ea7964b",
-     "analyses/M739_unlogged_exposure.json": "2030235d4476944c4b649a000fd7d6ff",
+     "analyses/M739_unlogged_exposure_717.json": "2030235d4476944c4b649a000fd7d6ff",
      "analyses/M766_odometer_agreement_P.json": "0fe8e18f4850d5353bb10de6cf3e04ba",
      "analyses/M765_director_decision.json": "562e1ed2e7d089b0da1048a3ebb208aa"
     }
@@ -70203,6 +70203,22 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-03T21:50:40.502055+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "analyses/M730_clock_offset.json": "607686272c05896f5a62c3b214dba1f3",
+       "analyses/M734_thermal_forcing.json": "de6c5625200232481711d5481ea7964b",
+       "analyses/M739_unlogged_exposure.json": "2030235d4476944c4b649a000fd7d6ff",
+       "analyses/M766_odometer_agreement_P.json": "0fe8e18f4850d5353bb10de6cf3e04ba",
+       "analyses/M765_director_decision.json": "562e1ed2e7d089b0da1048a3ebb208aa"
+      }
+     },
+     "supersededAtMilestone": "M513",
+     "supersededAt": "2026-12-04T21:25:09.883794+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "upstreamHashes": {
@@ -70211,7 +70227,7 @@
     "inputFileMd5": {
      "analyses/M730_clock_offset.json": "607686272c05896f5a62c3b214dba1f3",
      "analyses/M734_thermal_forcing.json": "de6c5625200232481711d5481ea7964b",
-     "analyses/M739_unlogged_exposure.json": "2030235d4476944c4b649a000fd7d6ff",
+     "analyses/M739_unlogged_exposure_717.json": "2030235d4476944c4b649a000fd7d6ff",
      "analyses/M766_odometer_agreement_P.json": "0fe8e18f4850d5353bb10de6cf3e04ba",
      "analyses/M765_director_decision.json": "562e1ed2e7d089b0da1048a3ebb208aa"
     }
@@ -70225,30 +70241,17 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-03T21:50:31.183011+00:00",
+   "generatedAt": "2026-12-04T22:00:12.703042+00:00",
    "pipelineVersion": 6,
-   "computationStatus": "carriedForward",
-   "computationStatusNote": "M827: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M776 registered snapshot (auxiliary, cloud), carried at its own corpus basis; refreshing it is a re-run of tools/cloud_monthly_coverage.py with a new pin (new milestone)",
-   "includedInReleaseAt": "2026-12-03T21:50:31.183011+00:00",
-   "computedAt": "2026-12-03T17:01:59.354797+00:00",
+   "computationStatus": "computed",
+   "computationStatusNote": "M776: copied by tools/cloud_monthly_payload.py from the registered monthly cloud-movement result (auxiliary; spec analyses/M776_spec.md Rev 2)",
+   "includedInReleaseAt": "2026-12-04T22:00:12.703042+00:00",
+   "computedAt": "2026-12-04T21:56:04.073371+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
-   "inputBasis": {
-    "nDrives": 717,
-    "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-    "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"
-   },
-   "declaredIdentity": {
-    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
-    "configSectionHashes": {},
-    "inputFileMd5": {
-     "analyses/M776_cloud_monthly.json": "c2ce5a1d6129908a46b676e954fd7fef",
-     "analyses/M739_unlogged_exposure.json": "2030235d4476944c4b649a000fd7d6ff"
-    }
-   },
    "stampLineage": [
     {
      "identity": {
@@ -70271,18 +70274,38 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-03T21:50:40.502055+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
+      "generatedAt": "2026-12-04T19:11:21.036520+00:00"
+     },
+     "supersededAtMilestone": "M513",
+     "supersededAt": "2026-12-04T19:17:35.633167+00:00",
+     "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
-   "upstreamHashes": {
-    "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+   "inputBasis": {
+    "nDrives": 796,
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   },
+   "declaredIdentity": {
+    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "analyses/M776_cloud_monthly.json": "c2ce5a1d6129908a46b676e954fd7fef",
-     "analyses/M739_unlogged_exposure.json": "2030235d4476944c4b649a000fd7d6ff"
+     "analyses/M776_cloud_monthly.json": "e4d9fd7bd334a7cbf078c9618921f2b6",
+     "analyses/M739_unlogged_exposure.json": "81c11ae4ee461b7d24fda1f81cb51168"
     }
    },
-   "carriedForward": true,
-   "basisNDrives": 717
+   "upstreamHashes": {
+    "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "configSectionHashes": {},
+    "inputFileMd5": {
+     "analyses/M776_cloud_monthly.json": "e4d9fd7bd334a7cbf078c9618921f2b6",
+     "analyses/M739_unlogged_exposure.json": "81c11ae4ee461b7d24fda1f81cb51168"
+    }
+   }
   },
   "cohortContrast": {
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -71964,29 +71987,17 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-03T21:50:31.183011+00:00",
+   "generatedAt": "2026-12-04T22:00:13.980117+00:00",
    "pipelineVersion": 6,
-   "computationStatus": "carriedForward",
-   "computationStatusNote": "M827: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M767 registered grade-class shares, carried at their own corpus basis (owner 2026-11-24: refreshed when a cloud refresh stage exists; none is built)",
-   "includedInReleaseAt": "2026-12-03T21:50:31.183011+00:00",
-   "computedAt": "2026-12-03T17:01:59.354797+00:00",
+   "computationStatus": "computed",
+   "computationStatusNote": "M767: copied by tools/grade_shares_payload.py from the registered grade-class share result (carried; spec analyses/M767_spec.md Rev 2)",
+   "includedInReleaseAt": "2026-12-04T22:00:13.980117+00:00",
+   "computedAt": "2026-12-04T21:56:04.073371+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
-   "inputBasis": {
-    "nDrives": 717,
-    "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-    "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"
-   },
-   "declaredIdentity": {
-    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
-    "configSectionHashes": {},
-    "inputFileMd5": {
-     "analyses/M767_grade_class_shares.json": "da28715254178a84d9e275a5eb2654f5"
-    }
-   },
    "stampLineage": [
     {
      "identity": {
@@ -72008,17 +72019,36 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-03T21:50:40.502055+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
+      "generatedAt": "2026-12-04T19:11:22.297898+00:00"
+     },
+     "supersededAtMilestone": "M513",
+     "supersededAt": "2026-12-04T19:17:35.633167+00:00",
+     "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
-   "upstreamHashes": {
-    "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+   "inputBasis": {
+    "nDrives": 796,
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   },
+   "declaredIdentity": {
+    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
     "configSectionHashes": {},
     "inputFileMd5": {
      "analyses/M767_grade_class_shares.json": "da28715254178a84d9e275a5eb2654f5"
     }
    },
-   "carriedForward": true,
-   "basisNDrives": 717
+   "upstreamHashes": {
+    "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "configSectionHashes": {},
+    "inputFileMd5": {
+     "analyses/M767_grade_class_shares.json": "da28715254178a84d9e275a5eb2654f5"
+    }
+   }
   },
   "heatSoakDelta": {
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -123305,10 +123335,10 @@
  },
  "cloudMonthlyCoverage": {
   "label": "OBD-logged distance and speed-supported cloud movement outside the logs, by month",
-  "status": "auxiliary; not an article figure; snapshot registered on 717 drives (master d514d600; 713 start inside the export span 2026-05-10 to 2026-11-19); not recomputed with later drives",
+  "status": "auxiliary; not an article figure; snapshot registered on 796 drives (master ce842f32, M830 refresh; 796 start inside the export span 2026-05-10 to 2026-12-01); not recomputed with later drives",
   "spec": "analyses/M776_spec.md Rev 2.1",
   "specSha256": "b7ab20334b90984a1e9c4f2c2f986defae37b011164ba8a783c0c7b8e615f704",
-  "registeredMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+  "registeredMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
   "sourceSha256": [
    "M776_cloud_monthly.json",
    "M739_unlogged_exposure.json"
@@ -123474,29 +123504,55 @@
    },
    {
     "month": "2026-11",
-    "partial": true,
-    "obdKm": 595.8,
-    "obdDrives": 107,
-    "obdDays": 19,
-    "cloudOutsideKm": 166.0,
-    "cloudOutsideSteps": 851,
-    "cloudOutsideDays": 16,
+    "partial": false,
+    "obdKm": 908.6,
+    "obdDrives": 187,
+    "obdDays": 30,
+    "cloudOutsideKm": 198.7,
+    "cloudOutsideSteps": 1058,
+    "cloudOutsideDays": 23,
     "e2SensitivityMinKm": 0.5,
-    "e2SensitivityMaxKm": 166.1,
-    "e2SensitivityMinKmGap35Plus": 165.7,
-    "e2SensitivityMaxKmGap35Plus": 166.1,
+    "e2SensitivityMaxKm": 198.8,
+    "e2SensitivityMinKmGap35Plus": 198.5,
+    "e2SensitivityMaxKmGap35Plus": 198.8,
     "small": false,
     "g1Km": 3.3,
     "g1N": 3,
-    "g2Km": 52.4,
-    "g2N": 9,
+    "g2Km": 77.5,
+    "g2N": 14,
     "definitionRangeKm": [
-     166.0,
-     169.3
+     198.7,
+     202.0
     ],
-    "cloudInsideLogsKm": 561.1,
-    "captureInsideLogs": 0.942,
+    "cloudInsideLogsKm": 867.6,
+    "captureInsideLogs": 0.955,
     "belowResolution": false
+   },
+   {
+    "month": "2026-12",
+    "partial": true,
+    "obdKm": 5.0,
+    "obdDrives": 3,
+    "obdDays": 1,
+    "cloudOutsideKm": 0.0,
+    "cloudOutsideSteps": 0,
+    "cloudOutsideDays": 0,
+    "e2SensitivityMinKm": 0.0,
+    "e2SensitivityMaxKm": 0.0,
+    "e2SensitivityMinKmGap35Plus": 0.0,
+    "e2SensitivityMaxKmGap35Plus": 0.0,
+    "small": true,
+    "g1Km": 0.0,
+    "g1N": 0,
+    "g2Km": 0.0,
+    "g2N": 0,
+    "definitionRangeKm": [
+     0.0,
+     0.0
+    ],
+    "cloudInsideLogsKm": 5.2,
+    "captureInsideLogs": 1.032,
+    "belowResolution": true
    }
   ],
   "monthUnknown": [
@@ -123507,16 +123563,16 @@
    }
   ],
   "totals": {
-   "obdKm": 11056.6,
-   "cloudOutsideKm": 1793.3,
+   "obdKm": 11374.4,
+   "cloudOutsideKm": 1826.0,
    "g1Km": 117.4,
-   "g2Km": 1782.1,
-   "cloudInsideLogsKm": 9654.9
+   "g2Km": 1807.2,
+   "cloudInsideLogsKm": 9966.6
   },
   "crossReferenceM739": {
-   "m739StrictUnitsKm": 1917.9,
-   "m776E2TotalKm": 1793.3,
-   "relativeDifference": -0.065,
+   "m739StrictUnitsKm": 1950.2,
+   "m776E2TotalKm": 1826.0,
+   "relativeDifference": -0.0637,
    "explanation": "M739 joins steps into movement units (pauses up to 120 s) with a 60 s pad and a different support rule; M776 counts single steps with a 45 s pad, so the totals are close but not equal. The difference is reported, not reconciled."
   },
   "d4": {
@@ -123570,7 +123626,7 @@
    }
   },
   "rejectedSteps": {
-   "rej_nosupport": 294,
+   "rej_nosupport": 307,
    "rej_negative": 18,
    "rej_speed": 8
   },
@@ -123774,7 +123830,8 @@
    "2026-10-26",
    "2026-10-27",
    "2026-10-28",
-   "2026-10-30"
+   "2026-10-30",
+   "2026-11-20"
   ],
   "cloudHoles24h": [
    {
@@ -123896,28 +123953,33 @@
     "from": "2026-11-16",
     "to": "2026-11-17",
     "hours": 25.3
+   },
+   {
+    "from": "2026-11-19",
+    "to": "2026-11-21",
+    "hours": 39.1
    }
   ],
   "obdWindows": {
-   "rawFiles": 719,
+   "rawFiles": 798,
    "notInMaster": 2
   },
   "m739Reference": {
-   "aggregateSignedDifferenceRelative": -0.06278192429898471,
+   "aggregateSignedDifferenceRelative": -0.06145742024314262,
    "aggregateInterval95Day": [
-    -0.10407487404837806,
-    -0.029429513017240765
+    -0.10153534384146758,
+    -0.029484051981671058
    ],
    "shortestTercileStrata": {
     "0/weekday": {
-     "nDrives": 128,
-     "nDays": 56,
-     "aggregateSignedDifferenceRelative": -0.24499511718749994
+     "nDrives": 136,
+     "nDays": 59,
+     "aggregateSignedDifferenceRelative": -0.2402586877593361
     },
     "0/weekend": {
-     "nDrives": 85,
-     "nDays": 29,
-     "aggregateSignedDifferenceRelative": -0.05112251722368785
+     "nDrives": 101,
+     "nDays": 31,
+     "aggregateSignedDifferenceRelative": -0.08421049586521842
     }
    },
    "reading": "cloud step distance of logged drives, relative to their OBD distance"
@@ -229841,25 +229903,25 @@
   }
  },
  "gradeClassShares": {
-  "basis": "computed on the registered corpus of 717 drives (master MD5 d514d600...; M762 DEM manifest sha256 c115d1c3...); later drives are not included",
+  "basis": "retest on 796 drives (master MD5 ce842f32...); M762 DEM manifest sha256 c115d1c3...; the registered result (717 drives) is unchanged",
   "registeredMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-  "corpusDrives": 717,
-  "sourceFile": "analyses/M767_grade_class_shares.json",
-  "sourceSha256": "b86d3aacbcb12b59d718180d2f086dd8aa605c5d8d254426824d591849a72052",
-  "resultToolSha256": "1d86c907df4e6efae0889fb2332fadff300f24d9d22141178bf147d3099e22d9",
+  "corpusDrives": 796,
+  "sourceFile": "analyses/cloud_retests/grade_shares_ce842f32/grade_shares_retest.json",
+  "sourceSha256": "93baa3bcf54b31e878c6b77fb5ade0a1dae4fc4133c1aa6f2e14b98ec13beb6f",
+  "resultToolSha256": "07f1c27e2c13a42ab44c9923fa4d0e31f6009d63420b1f3f936824003917f050",
   "seed": 42,
   "nBoot": 4000,
-  "status": "carried block, auxiliary; not an article figure; not refreshed by ingestion",
+  "status": "auxiliary block from a labelled retest; descriptive monitoring only; not an article figure; the promotion step records the source file",
   "staleness": {
-   "carried": true,
-   "corpusDrives": 717,
+   "carried": false,
+   "corpusDrives": 796,
    "refreshedAt": null
   },
   "title": "Grade-class shares of the covered driving (estimated DEM step grade, cloud-step scale)",
   "stepSet": {
-   "steps": 11088,
-   "days": 134,
-   "km": 6373.2
+   "steps": 11331,
+   "days": 143,
+   "km": 6477.9
   },
   "classes": [
    {
@@ -229872,206 +229934,206 @@
     "km": 193.0,
     "intervalShown": true,
     "stepSharePct": {
-     "est": 3.37,
+     "est": 3.3,
      "ci95": [
-      2.68,
-      4.08
+      2.59,
+      3.99
      ],
      "raw": {
-      "est": 3.373015873015873,
+      "est": 3.300679551672403,
       "ci95": [
-       2.6773727859359253,
-       4.076442512305349
+       2.5944004846783817,
+       3.990210744175898
       ]
      }
     },
     "kmSharePct": {
-     "est": 3.03,
+     "est": 2.98,
      "ci95": [
-      2.4,
-      3.66
+      2.35,
+      3.62
      ],
      "raw": {
-      "est": 3.027648668224669,
+      "est": 2.9786830454500883,
       "ci95": [
-       2.4042625510638844,
-       3.661597273509709
+       2.3489732017094065,
+       3.622731895619084
       ]
      }
     },
     "products": {
-     "FABDEM": 3.37,
-     "NASADEM": 3.61,
-     "AW3D30": 3.63,
-     "GLO-30": 3.45
+     "FABDEM": 3.3,
+     "NASADEM": 3.55,
+     "AW3D30": 3.59,
+     "GLO-30": 3.4
     },
     "productsRaw": {
-     "FABDEM": 3.373015873015873,
-     "NASADEM": 3.6075036075036073,
-     "AW3D30": 3.6345598845598848,
-     "GLO-30": 3.454184704184704
+     "FABDEM": 3.300679551672403,
+     "NASADEM": 3.547789250728091,
+     "AW3D30": 3.5919159827023215,
+     "GLO-30": 3.397758362015709
     },
-    "bracketMinPct": 3.37,
-    "bracketMaxPct": 3.63,
+    "bracketMinPct": 3.3,
+    "bracketMaxPct": 3.59,
     "sourceDependent": false
    },
    {
     "label": "-3 to -1 pp",
     "plainLabel": "Gentle downhill",
     "plainRange": "falls 1 to 3 m per 100 m",
-    "steps": 1273,
-    "days": 88,
-    "drives": 195,
-    "km": 720.4,
+    "steps": 1292,
+    "days": 95,
+    "drives": 205,
+    "km": 728.3,
     "intervalShown": true,
     "stepSharePct": {
-     "est": 11.48,
+     "est": 11.4,
      "ci95": [
-      10.06,
-      12.85
+      10.08,
+      12.69
      ],
      "raw": {
-      "est": 11.480880230880231,
+      "est": 11.40234754214103,
       "ci95": [
-       10.060038264168204,
-       12.85330363513692
+       10.077555967846429,
+       12.694403848226434
       ]
      }
     },
     "kmSharePct": {
-     "est": 11.3,
+     "est": 11.24,
      "ci95": [
       9.94,
-      12.68
+      12.5
      ],
      "raw": {
-      "est": 11.303259733232988,
+      "est": 11.242424161368342,
       "ci95": [
-       9.9401818233082,
-       12.682668404015956
+       9.94494436813224,
+       12.502021446439315
       ]
      }
     },
     "products": {
-     "FABDEM": 11.48,
-     "NASADEM": 13.66,
-     "AW3D30": 13.2,
-     "GLO-30": 12.71
+     "FABDEM": 11.4,
+     "NASADEM": 13.63,
+     "AW3D30": 13.11,
+     "GLO-30": 12.58
     },
     "productsRaw": {
-     "FABDEM": 11.480880230880231,
-     "NASADEM": 13.663419913419913,
-     "AW3D30": 13.203463203463203,
-     "GLO-30": 12.707431457431456
+     "FABDEM": 11.40234754214103,
+     "NASADEM": 13.62633483364222,
+     "AW3D30": 13.114464742741152,
+     "GLO-30": 12.576118612655545
     },
-    "bracketMinPct": 11.48,
-    "bracketMaxPct": 13.66,
+    "bracketMinPct": 11.4,
+    "bracketMaxPct": 13.63,
     "sourceDependent": true
    },
    {
     "label": "-1 to 1 pp",
     "plainLabel": "Level",
     "plainRange": "within 1 m per 100 m",
-    "steps": 7837,
-    "days": 134,
-    "drives": 466,
-    "km": 4565.2,
+    "steps": 8044,
+    "days": 143,
+    "drives": 511,
+    "km": 4655.2,
     "intervalShown": true,
     "stepSharePct": {
-     "est": 70.68,
+     "est": 70.99,
      "ci95": [
-      67.22,
-      74.25
+      67.71,
+      74.44
      ],
      "raw": {
-      "est": 70.68001443001442,
+      "est": 70.9910864001412,
       "ci95": [
-       67.21987677934142,
-       74.25339690342561
+       67.70753857279168,
+       74.43586953559772
       ]
      }
     },
     "kmSharePct": {
-     "est": 71.63,
+     "est": 71.86,
      "ci95": [
-      68.13,
-      75.01
+      68.59,
+      75.21
      ],
      "raw": {
-      "est": 71.63190574011156,
+      "est": 71.86277122087472,
       "ci95": [
-       68.13193611051874,
-       75.01232247754079
+       68.58750763553647,
+       75.21038469088775
       ]
      }
     },
     "products": {
-     "FABDEM": 70.68,
-     "NASADEM": 65.41,
-     "AW3D30": 66.42,
-     "GLO-30": 67.63
+     "FABDEM": 70.99,
+     "NASADEM": 65.68,
+     "AW3D30": 66.72,
+     "GLO-30": 67.96
     },
     "productsRaw": {
-     "FABDEM": 70.68001443001442,
-     "NASADEM": 65.41305916305916,
-     "AW3D30": 66.42316017316018,
-     "GLO-30": 67.63167388167388
+     "FABDEM": 70.9910864001412,
+     "NASADEM": 65.67822787044392,
+     "AW3D30": 66.71961874503575,
+     "GLO-30": 67.95516724031418
     },
-    "bracketMinPct": 65.41,
-    "bracketMaxPct": 70.68,
+    "bracketMinPct": 65.68,
+    "bracketMaxPct": 70.99,
     "sourceDependent": true
    },
    {
     "label": "1 to 3 pp",
     "plainLabel": "Gentle uphill",
     "plainRange": "rises 1 to 3 m per 100 m",
-    "steps": 1234,
-    "days": 90,
-    "drives": 201,
-    "km": 699.3,
+    "steps": 1251,
+    "days": 96,
+    "drives": 210,
+    "km": 706.2,
     "intervalShown": true,
     "stepSharePct": {
-     "est": 11.13,
+     "est": 11.04,
      "ci95": [
-      9.86,
-      12.32
+      9.79,
+      12.19
      ],
      "raw": {
-      "est": 11.129148629148629,
+      "est": 11.040508339952343,
       "ci95": [
-       9.856181609383972,
-       12.317489359298039
+       9.792107136541581,
+       12.188033592707813
       ]
      }
     },
     "kmSharePct": {
-     "est": 10.97,
+     "est": 10.9,
      "ci95": [
-      9.77,
-      12.19
+      9.7,
+      12.05
      ],
      "raw": {
-      "est": 10.972926405699281,
+      "est": 10.901419842048437,
       "ci95": [
-       9.771064105828774,
-       12.186718354121007
+       9.69922582874846,
+       12.054699842047018
       ]
      }
     },
     "products": {
-     "FABDEM": 11.13,
-     "NASADEM": 13.59,
-     "AW3D30": 13.13,
-     "GLO-30": 12.72
+     "FABDEM": 11.04,
+     "NASADEM": 13.5,
+     "AW3D30": 13.04,
+     "GLO-30": 12.66
     },
     "productsRaw": {
-     "FABDEM": 11.129148629148629,
-     "NASADEM": 13.59126984126984,
-     "AW3D30": 13.131313131313133,
-     "GLO-30": 12.716450216450218
+     "FABDEM": 11.040508339952343,
+     "NASADEM": 13.502779984114376,
+     "AW3D30": 13.043861971582386,
+     "GLO-30": 12.65554673020916
     },
-    "bracketMinPct": 11.13,
-    "bracketMaxPct": 13.59,
+    "bracketMinPct": 11.04,
+    "bracketMaxPct": 13.5,
     "sourceDependent": true
    },
    {
@@ -230084,84 +230146,84 @@
     "km": 195.3,
     "intervalShown": true,
     "stepSharePct": {
-     "est": 3.34,
+     "est": 3.27,
      "ci95": [
-      2.7,
-      3.96
+      2.62,
+      3.87
      ],
      "raw": {
-      "est": 3.336940836940837,
+      "est": 3.2653781660930195,
       "ci95": [
-       2.703396317521668,
-       3.957257018095601
+       2.6238789698339815,
+       3.8659469644894617
       ]
      }
     },
     "kmSharePct": {
-     "est": 3.06,
+     "est": 3.01,
      "ci95": [
-      2.42,
-      3.69
+      2.37,
+      3.63
      ],
      "raw": {
-      "est": 3.064259452731513,
+      "est": 3.014701730258425,
       "ci95": [
-       2.4247722752214886,
-       3.694858350614849
+       2.365823683962617,
+       3.6261599588148403
       ]
      }
     },
     "products": {
-     "FABDEM": 3.34,
-     "NASADEM": 3.72,
-     "AW3D30": 3.61,
-     "GLO-30": 3.49
+     "FABDEM": 3.27,
+     "NASADEM": 3.64,
+     "AW3D30": 3.53,
+     "GLO-30": 3.42
     },
     "productsRaw": {
-     "FABDEM": 3.336940836940837,
-     "NASADEM": 3.7247474747474745,
-     "AW3D30": 3.6075036075036073,
-     "GLO-30": 3.49025974025974
+     "FABDEM": 3.2653781660930195,
+     "NASADEM": 3.644868061071397,
+     "AW3D30": 3.530138557938399,
+     "GLO-30": 3.415409054805401
     },
-    "bracketMinPct": 3.34,
-    "bracketMaxPct": 3.72,
+    "bracketMinPct": 3.27,
+    "bracketMaxPct": 3.64,
     "sourceDependent": false
    }
   ],
   "misclassificationPct": {
-   "NASADEM": 15.7,
+   "NASADEM": 15.6,
    "AW3D30": 14.6,
-   "GLO-30": 9.4
+   "GLO-30": 9.3
   },
   "coverage": {
-   "loggedKm": 11062.2,
-   "coveredKm": 6373.2,
-   "coveredSharePct": 57.6,
-   "drives": 717,
-   "drivesWithCoveredStep": 474,
+   "loggedKm": 11374.4,
+   "coveredKm": 6477.9,
+   "coveredSharePct": 57.0,
+   "drives": 796,
+   "drivesWithCoveredStep": 520,
    "raw": {
-    "loggedKm": 11062.24,
-    "coveredKm": 6373.175790534543,
-    "coveredSharePct": 57.61198265933973
+    "loggedKm": 11374.439999999999,
+    "coveredKm": 6477.942399426376,
+    "coveredSharePct": 56.95174794914191
    },
    "byLength": {
     "10 km and longer": {
-     "drives": 189,
-     "loggedKm": 9578.4,
-     "coveredKm": 5983.9,
-     "coveredSharePct": 62.5
+     "drives": 195,
+     "loggedKm": 9703.8,
+     "coveredKm": 6045.9,
+     "coveredSharePct": 62.3
     },
     "2 to 10 km": {
-     "drives": 344,
-     "loggedKm": 1261.5,
-     "coveredKm": 365.3,
-     "coveredSharePct": 29.0
+     "drives": 388,
+     "loggedKm": 1411.3,
+     "coveredKm": 403.3,
+     "coveredSharePct": 28.6
     },
     "below 2 km": {
-     "drives": 184,
-     "loggedKm": 222.3,
-     "coveredKm": 24.0,
-     "coveredSharePct": 10.8
+     "drives": 213,
+     "loggedKm": 259.3,
+     "coveredKm": 28.8,
+     "coveredSharePct": 11.1
     }
    },
    "byMonth": {
@@ -230202,18 +230264,24 @@
      "coveredSharePct": 38.0
     },
     "2026-11": {
-     "drives": 111,
-     "loggedKm": 601.4,
-     "coveredKm": 275.4,
-     "coveredSharePct": 45.8
+     "drives": 187,
+     "loggedKm": 908.6,
+     "coveredKm": 380.2,
+     "coveredSharePct": 41.8
+    },
+    "2026-12": {
+     "drives": 3,
+     "loggedKm": 5.0,
+     "coveredKm": 0.0,
+     "coveredSharePct": 0.0
     }
    },
    "byCohort": {
     "cold": {
-     "drives": 77,
-     "loggedKm": 555.2,
-     "coveredKm": 313.7,
-     "coveredSharePct": 56.5
+     "drives": 156,
+     "loggedKm": 867.4,
+     "coveredKm": 418.4,
+     "coveredSharePct": 48.2
     },
     "shoulder": {
      "drives": 217,
@@ -230230,19 +230298,19 @@
    },
    "speedMix": {
     "all_logged": {
-     "urban_pct": 46.3,
-     "highway_pct": 23.8,
-     "mixed_pct": 29.9
+     "urban_pct": 47.5,
+     "highway_pct": 23.2,
+     "mixed_pct": 29.3
     },
     "covered": {
-     "urban_pct": 40.8,
-     "highway_pct": 25.3,
-     "mixed_pct": 33.9
+     "urban_pct": 41.5,
+     "highway_pct": 24.9,
+     "mixed_pct": 33.6
     },
     "uncovered_remainder": {
-     "urban_pct": 53.8,
-     "highway_pct": 21.8,
-     "mixed_pct": 24.4
+     "urban_pct": 55.5,
+     "highway_pct": 20.9,
+     "mixed_pct": 23.6
     }
    }
   },
@@ -230253,26 +230321,26 @@
    "sharePct": 0.24
   },
   "fabdemSensitivityStepSharePct": {
-   "pre_mask_set_11682_steps": [
-    3.54,
-    11.7,
-    70.04,
-    11.27,
-    3.45
+   "pre_mask_set_11934_steps": [
+    3.46,
+    11.63,
+    70.34,
+    11.19,
+    3.38
    ],
-   "no_glo_flag_set_11577_steps": [
-    3.42,
-    11.7,
-    70.23,
-    11.29,
-    3.36
+   "no_glo_flag_set_11829_steps": [
+    3.35,
+    11.63,
+    70.52,
+    11.21,
+    3.29
    ],
-   "primary_set_11088_steps": [
-    3.37,
-    11.48,
-    70.68,
-    11.13,
-    3.34
+   "primary_set_11331_steps": [
+    3.3,
+    11.4,
+    70.99,
+    11.04,
+    3.27
    ]
   },
   "limits": [
@@ -230284,17 +230352,17 @@
    "the M757 placebo failure stands; regeneration, apparent KE recovery, fuel and traction energy by grade class stay locked (M762 8.8 and R4)"
   ],
   "notes": {
-   "lead": "Estimated grade-class shares of the COVERED driving: the share of the 11,088 cloud-step stretches (300 to 900 m, at 8 km/h or more) in each class of the estimated FABDEM step grade, with day-clustered 95 % intervals. The step-count share is primary; the kilometre-weighted share is a secondary view of the same classes. Selection: consecutive cloud rows at most 120 s apart, no first or last step of a drive, speed 8 km/h or more, then the DEM masks.",
-   "coverage": "The covered stretches are 6373.2 km of the 11062.2 km logged (57.6 %): the shares describe where the covered driving takes place, not all driving. Coverage is selected by drive length (10 km and longer 62.5 %; 2 to 10 km 29.0 %; below 2 km 10.8 %) and varies by month (2026-05 57.4 %; 2026-06 60.6 %; 2026-07 77.3 %; 2026-08 52.5 %; 2026-09 41.9 %; 2026-10 38.0 %; 2026-11 45.8 %).",
+   "lead": "Estimated grade-class shares of the COVERED driving: the share of the 11,331 cloud-step stretches (300 to 900 m, at 8 km/h or more) in each class of the estimated FABDEM step grade, with day-clustered 95 % intervals. The step-count share is primary; the kilometre-weighted share is a secondary view of the same classes. Selection: consecutive cloud rows at most 120 s apart, no first or last step of a drive, speed 8 km/h or more, then the DEM masks.",
+   "coverage": "The covered stretches are 6477.9 km of the 11374.4 km logged (57.0 %): the shares describe where the covered driving takes place, not all driving. Coverage is selected by drive length (10 km and longer 62.3 %; 2 to 10 km 28.6 %; below 2 km 11.1 %) and varies by month (2026-05 57.4 %; 2026-06 60.6 %; 2026-07 77.3 %; 2026-08 52.5 %; 2026-09 41.9 %; 2026-10 38.0 %; 2026-11 41.8 %; 2026-12 0.0 %).",
    "products": "Four elevation products classify the same stretches; the bracket is their minimum and maximum, not an interval. Classes where another product lies outside the FABDEM interval: -3 to -1 pp, -1 to 1 pp, 1 to 3 pp; stable across products: below -3 pp, above 3 pp. GLO-30 is FABDEM's base (not independent), and FABDEM is the most central product: random DEM noise moves share out of the -1 to 1 pp class, so the bracket is not symmetric.",
-   "labels": "Estimated DEM step grade (inter-product DEM error only, assumption-conditional, common-mode error not identified; not the error against the road grade). Not per-stretch labels: the class of a stretch differs between FABDEM and NASADEM on 15.7 % and AW3D30 on 14.6 % of the stretches.",
+   "labels": "Estimated DEM step grade (inter-product DEM error only, assumption-conditional, common-mode error not identified; not the error against the road grade). Not per-stretch labels: the class of a stretch differs between FABDEM and NASADEM on 15.6 % and AW3D30 on 14.6 % of the stretches.",
    "excluded": "27 stretches (0.24 %) with an estimated grade beyond 8 pp (15 steeper than -8, 12 steeper than +8) are excluded as likely bridges, cuttings or position artefacts; the outer classes therefore cover 3 to 8 pp.",
    "locked": "Regeneration, apparent KE recovery, fuel and traction energy by grade class are not shown here: they are a separate analysis (M768) that needs its own review before display.",
    "plain": {
-    "what": "How much of the driving we can place on the map goes downhill, uphill or on the level. Each short stretch of road (300 to 900 m) is given an estimated slope from one public elevation map (FABDEM); the bar splits all 11,088 stretches into five slope groups.",
+    "what": "How much of the driving we can place on the map goes downhill, uphill or on the level. Each short stretch of road (300 to 900 m) is given an estimated slope from one public elevation map (FABDEM); the bar splits all 11,331 stretches into five slope groups.",
     "slope": "Slope is metres of rise per 100 m driven (1 % = 1 m per 100 m). Gentle means 1 to 3 %, steep means more than 3 %.",
-    "coverage": "These stretches are 57.6 % of the logged kilometres (6373.2 of 11062.2 km; the logged kilometres include every drive, also those flagged as outliers). Longer drives are over-represented, so read the bar as the driving we could map, not all driving.",
-    "uncertainty": "The elevation maps are not exact. About 15.7 % of stretches fall in a different slope group on NASADEM than on FABDEM (AW3D30: 14.6 %). FABDEM, the map used here, gives the highest level share: the other maps put up to 5.3 points less in level and up to 2.5 points more in each gentle group. The steep groups stay within about 0.4 points on every map. The 95 % range in brackets covers day-to-day variation only, not differences between maps (for level, the NASADEM share of 65.41 % lies below it).",
+    "coverage": "These stretches are 57.0 % of the logged kilometres (6477.9 of 11374.4 km; the logged kilometres include every drive, also those flagged as outliers). Longer drives are over-represented, so read the bar as the driving we could map, not all driving.",
+    "uncertainty": "The elevation maps are not exact. About 15.6 % of stretches fall in a different slope group on NASADEM than on FABDEM (AW3D30: 14.6 %). FABDEM, the map used here, gives the highest level share: the other maps put up to 5.3 points less in level and up to 2.5 points more in each gentle group. The steep groups stay within about 0.4 points on every map. The 95 % range in brackets covers day-to-day variation only, not differences between maps (for level, the NASADEM share of 65.68 % lies below it).",
     "use": "Energy, regeneration and fuel by slope group are not shown here (separate analysis M768, under review). This is not an energy result."
    },
    "unsupported": "interval not shown: fewer than 20 stretches or 5 days in the class"

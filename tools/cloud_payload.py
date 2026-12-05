@@ -19,6 +19,7 @@ PINS = {
     "M766_odometer_agreement_P.json": "516ab32b55978edac91967f1be391abf517263d4667fb1cbc23bd71079c19dc4",
     "M765_director_decision.json": "38e9e94b847e57ede2e97e5a4905ea4d2f0ab4beb516383d3d57ddab9a59082d",
 }
+FILE_OF = {"M739_unlogged_exposure.json": "M739_unlogged_exposure_717.json"}   # M830: the registered 717-basis M739 result is kept under this name; the block keys stay unchanged
 REGISTERED_MASTER = "d514d6009d6d9a0a168ad4fb09b9bb98"
 KEY = "cloudCrossChecks"
 U2_CLASSES = ("below30", "30to80", "above80", "length_t1", "length_t2", "length_t3", "weekend", "night")
@@ -35,7 +36,7 @@ def sha256(path):
 def load(a_dir=A_DIR, pins=PINS):
     out = {}
     for fn, want in pins.items():
-        p = os.path.join(a_dir, fn)
+        p = os.path.join(a_dir, FILE_OF.get(fn, fn))
         if not os.path.exists(p):
             raise Stop("missing registered source %s" % fn)
         if sha256(p) != want:
@@ -195,10 +196,15 @@ def splice(block, dry=False, path=None):
         st.update(corpusHash=REGISTERED_MASTER, generatedAt=now, includedInReleaseAt=now, computedAt=now, computationStatus="computed",
                   computationStatusNote="M749: copied by tools/cloud_payload.py from the registered MyNISSAN cloud-export results (auxiliary; spec analyses/M749_spec.md Rev 2)")
         B["_artifactStamps"][KEY] = st
+    run_at = os.environ.get("XT_RUN_STARTED_AT")      # M830: inside an ingestion run the stamp pass sets computedAt to the run start, so the inclusion time must not precede it (semantic gate M419)
+    cur_st = (B.get("_artifactStamps") or {}).get(KEY)
+    if run_at and isinstance(cur_st, dict) and str(cur_st.get("includedInReleaseAt") or "") < run_at:
+        import datetime as _dt
+        cur_st["generatedAt"] = cur_st["includedInReleaseAt"] = _dt.datetime.now(_dt.timezone.utc).isoformat()   # stamp_basis keeps includedInReleaseAt == generatedAt
     bad = [d for d in walk(A, B) if not d.startswith("/" + KEY) and not d.startswith("/_artifactStamps/" + KEY)]
     if bad:
         raise Stop("deep diff outside %s: %s" % (KEY, bad[:4]))
-    if A.get(KEY) == block and KEY in (A.get("_artifactStamps") or {}):
+    if A == B:
         return False
     if not dry:
         with open(P, "w", encoding="utf-8", newline="") as f:

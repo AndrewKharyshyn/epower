@@ -49,6 +49,6 @@ assert prm["park"]["tau_h"] == pk["tau_h"] and prm["park"]["offset_C"] == pk["of
 assert "2026-12-01" in F["status"] and F["evaluation"]["cells"].startswith("each evaluation cell needs >= 10")
 # the CHANGELOG records the sha256 of the frozen file
 h = hashlib.sha256(open(WF.OUT, "rb").read()).hexdigest()
-head = open("CHANGELOG.md", encoding="utf-8").read(400000)
+head = open("CHANGELOG.md", encoding="utf-8").read()
 assert h in head, "the sha256 of analyses/M717_winter_predictions.json must be recorded in the CHANGELOG (M717 entry)"
 print("test_winter_freeze: ok")

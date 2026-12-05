@@ -8,11 +8,11 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
-  "all": "785f84c7ea9d1ec5dae80809b765810eee824cfaae470d417640df74295bc637",
-  "warm": "1101932084fd4ef9b2f216f40cba01b9a613bb958ac4eef21f599eebd6ce4e29",
-  "shoulder": "fa39bd935227ceca813896e29d213ceb5a03462536e477d576b5547a78f3f439",
-  "cold": "787dfa4ddc613cd85ca19816c67919fb8f91014947e3bb664846c85269cd3fa3",
-  "compare": "305159033529b28bef42731dd32df6f970587397a6e776eb548df27e9cc956ed"
+  "all": "626f417ac20592df638fb8302dbf22e2777e5d6b58baee2e7ed88378195b5ce3",
+  "warm": "ffcb8e33abe8ed9dddac9d164fd58c65e23bbee0c016b5dd08d43d144dff844d",
+  "shoulder": "b32e19b9e5cdf382f721b8da365ce407d73ef7cafb131e113aef51d2e3d200e3",
+  "cold": "ae914f47e8e6ea92a46542d9a2b45e912e3ebac777c3b1d197b9043da4d48021",
+  "compare": "df27eb58d7bb796a1eea69297daace56d1c387fce5d96b2dd2cb48fe2aba1d5f"
  },
  "charts": {
   "all": "0e2389ae3bc7da24509d36a178a51109aea5438b68dd64e8cda8a65f3629d990",
@@ -29,11 +29,11 @@ const PIN_OTHER = {
   "compare": "a96e58caacd63a675ccbe4a785b752f92d193ecd3ca6ed8a8cbfc2cc2730e2ee"
  },
  "distribution": {
-  "all": "558e270d6995ca51851fd575606215662ffb4246add1c7ba8380597d67ab42ac",
-  "warm": "6940144e17f51e940181c83baf6e994f22ef9e4317aa972c40e92436e0e3d6c1",
-  "shoulder": "52f5d34c50efb9a1e04b4264e656bd1bdd0d0c6b3e134b3fafc25236065b7598",
-  "cold": "4c009dca33709691ffa73b01a553d3ec5d04d5b968ca7610bc3becc000b72273",
-  "compare": "c61259cf5abdcffe39f7af3622a2e4825532eb786be73409816dbd31d5754938"
+  "all": "caa7131ab7b5acd42c7223d39c98c23196a6a8b001c87238ba76ed542727ec7b",
+  "warm": "7ad4e52e5691d74e3bbe031775757f2f9bca4b5de47c271750a8a31e572d6d01",
+  "shoulder": "2a054717400cfe082141413e32eeb438d7d8394b73240eb1eafb0e07a6fb7ede",
+  "cold": "49179abdece298e1a56017b1d8a0ce512a5d7bce57041ced17614f8fc98e5991",
+  "compare": "81e17a56b882901d9c08787d217b4d8950995cdb5fd9b8114ecbd32706f30563"
  },
  "highway vs city": {
   "all": "6213aed5f2c538e4f87c5aa394165504e053c070fae484a1fd22d52515113c77",
