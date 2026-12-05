@@ -105,7 +105,7 @@ def main(argv=None):
 
     gl, sc = best_global(drives)
     bests = np.array([x["best"] for x in drives])
-    res = {"milestone": "M730", "spec": "analyses/M730_spec.md Rev 1", "role": "auxiliary", "n_drives": len(drives), "n_days": len({x["date"] for x in drives}),
+    res = {"milestone": "M730", "spec": "analyses/M730_spec.md Rev 1", "role": "auxiliary", "masterMd5": __import__("hashlib").md5(open(a.master, "rb").read()).hexdigest(), "masterRows": len(master), "n_drives": len(drives), "n_days": len({x["date"] for x in drives}),
            "pooled_best_offset_s": gl, "pooled_median_abs_err_at_0": sc[0], "pooled_median_abs_err_at_best": sc[gl],
            "per_drive_best": {"median": float(np.median(bests)), "p10": float(np.percentile(bests, 10)), "p90": float(np.percentile(bests, 90)),
                               "share_within_30s": float(np.mean(np.abs(bests) <= 30)), "share_within_60s": float(np.mean(np.abs(bests) <= 60))}}

@@ -255,7 +255,9 @@ def main(argv=None):
         if bad:
             raise Stop("control R0': %d per-drive fields of the 717 registered drives differ under rule B (first %s)" % (len(bad), bad[:3]))
         sub717B = dfB[dfB["file"].isin(files717)].reset_index(drop=True)
-        sub717B.loc[sub717B["file"].isin(relabelled), "E_int_reason"] = "outside_span"       # Rev 3.1, control frame only
+        for _n in ESTIMATORS:                                                                # Rev 3.1, control frame only
+            _m = sub717B["file"].isin(relabelled) & sub717B[_n + "_dist"].isna()
+            sub717B.loc[_m, _n + "_reason"] = "outside_span"
         bB = blocks(sub717B, ts, vs, a.nb, lambda s, m: "")
         diffs = []
         for k in ("P0_coverage", "P0_selection_check", "P1_agreement"):
