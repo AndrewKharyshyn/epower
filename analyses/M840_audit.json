@@ -1,0 +1,54 @@
+{
+ "milestone": "M840",
+ "auditor": "analytical-auditor (blind, Sonnet), two briefs",
+ "X4_M730": {
+  "verdict": "accept",
+  "reproduced": {
+   "n_drives": 579,
+   "n_days": 148,
+   "median_s": 17,
+   "ci95_day": [
+    17,
+    17
+   ],
+   "pooled_best_offset_s": 16,
+   "p10": 13,
+   "p90": 27
+  },
+  "claimed": {
+   "n_drives": 573,
+   "n_days": 148,
+   "p90": 26
+  },
+  "note": "auditor eligibility reading (>=8 matches and SD>=3 counted at the best offset) gives 6 more drives; headline values equal; the day interval has zero width because offsets are integer seconds"
+ },
+ "X1_M766_rev3": {
+  "first_run": {
+   "verdict": "revise",
+   "cause": "auditor code compared km with metres in the 180 km/h step test (dt*180/3.6), so no fast steps were flagged: n 472, 1.204 %, availability 667, 8 jump drives; three drives differed"
+  },
+  "rerun_after_unit_fix": {
+   "verdict": "accept",
+   "reproduced": {
+    "n_drives": 470,
+    "n_days": 141,
+    "relative_pct": 1.1512,
+    "ci95": [
+     0.9494,
+     1.393
+    ],
+    "median_km": 0.10326,
+    "median_ci95": [
+     0.09063,
+     0.12031
+    ],
+    "E_int_available": 664,
+    "jump_drives": 13
+   },
+   "max_abs_diff": 0,
+   "note": "the earlier row is the endpoint of a flat bracket; later-row reading gives 1.111 %, interpolation 1.137 %; not specified in the spec, recorded as the implemented rule"
+  }
+ },
+ "X2_M739": "no re-run in M840; the 796 result was blind-audited at M830 (analyses/M830_audit.json)",
+ "recorded_by": "main session from the auditors' returned briefs"
+}

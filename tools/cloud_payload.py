@@ -13,14 +13,15 @@ from decimal import Decimal, ROUND_HALF_UP
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 A_DIR = os.path.join(ROOT, "analyses")
 PINS = {
-    "M730_clock_offset.json": "930a54ee4a18e8577322d209086cad80cdf2aaca76e47a89dbd43b3fa761b3bf",
+    "M730_clock_offset.json": "896fcd66e7072ebd5f5f3f79ebf8eb4738ded8356c59fc4c9e7a29b256704353",
     "M734_thermal_forcing.json": "3df29a57a5246d029cb6d7778ce1bd0bcaac9080fade286ae8ee4aa8372fb6b6",
-    "M739_unlogged_exposure.json": "9bd34b87e06fe053f267d92ea7cb988db822814b54e650a73b95c1645f5fb07f",
-    "M766_odometer_agreement_P.json": "516ab32b55978edac91967f1be391abf517263d4667fb1cbc23bd71079c19dc4",
+    "M739_unlogged_exposure.json": "058ec32200d660dfa52bed82c80d1d7516d70aeac4fd91c748660bf361d21967",
+    "M766_odometer_agreement_P.json": "15b1dd482b6c26ccf4c5892d5db4029b5cbb958abe191fef099d6130a8c372ec",
     "M765_director_decision.json": "38e9e94b847e57ede2e97e5a4905ea4d2f0ab4beb516383d3d57ddab9a59082d",
 }
-FILE_OF = {"M739_unlogged_exposure.json": "M739_unlogged_exposure_717.json"}   # M830: the registered 717-basis M739 result is kept under this name; the block keys stay unchanged
-REGISTERED_MASTER = "d514d6009d6d9a0a168ad4fb09b9bb98"
+FILE_OF = {}   # M840: X2 (M739), X4 (M730) and X1 (M766) now read their 796-basis results; the 717-basis copies (*_717.*) stay on disk for provenance; X3 (M734) stays the registered 717-basis result
+REGISTERED_MASTER = "d514d6009d6d9a0a168ad4fb09b9bb98"      # the 717-drive master: basis of the carried note X3 (M734)
+MASTER_796 = "ce842f32d43aa213a46a3d45bb0b0248"             # M840: basis of the refreshed notes X1, X2, X4
 KEY = "cloudCrossChecks"
 U2_CLASSES = ("below30", "30to80", "above80", "length_t1", "length_t2", "length_t3", "weekend", "night")
 
@@ -76,7 +77,7 @@ def short_word(word):
 def build_x1(res, dec):
     """Note X1 (spec analyses/M766_spec.md Rev 2): logged distance versus the cloud-reported, interpolated odometer under the REVISED jump rule P (M765). Copies the registered M766 result and the Director's disclosure sentence;
     carries NO absolute cloud odometer, no cloud km, no 'reading' string and no B (M752 window rule) number."""
-    if res["masterMd5"] != REGISTERED_MASTER or res.get("rule") != "P (revised rule, M765)":
+    if res["masterMd5"] != MASTER_796 or res.get("rule") != "P (revised rule, M765)":
         raise Stop("the registered M766 result was not computed on the registered master under rule P")
     if not res["control_R0"]["reproduced_leaf_by_leaf"] or not res["consistency_R2"]["equals_M765_P"]:
         raise Stop("the M766 result does not carry a passed control and M765 consistency")
@@ -135,21 +136,29 @@ def build_x1(res, dec):
 
 def build(src, pins=PINS):
     m30, m34, m39 = (src[k] for k in ("M730_clock_offset.json", "M734_thermal_forcing.json", "M739_unlogged_exposure.json"))
-    if m39["masterMd5"] != REGISTERED_MASTER or m34["masterMd5"] != REGISTERED_MASTER:
-        raise Stop("a registered source was not computed on the registered master")
+    if m39["masterMd5"] != MASTER_796 or m30.get("masterMd5") != MASTER_796 or m34["masterMd5"] != REGISTERED_MASTER:
+        raise Stop("a registered source was not computed on its registered master")
     n_master = int(m39["alignment"]["drives_in_master"])
     span = m39["alignment"]["export_range_kyiv"]
-    basis = "snapshot registered on %d drives (master d514d600, export span %s to %s); not recomputed with later drives" % (n_master, span[0][:10], span[1][:10])
+    n34 = int(m34["alignment"]["drives_in_master"]) if isinstance(m34.get("alignment"), dict) and m34["alignment"].get("drives_in_master") else 717
+    n_x1 = int(src["M766_odometer_agreement_P.json"]["masterRows"])
+    lab_new = "refreshed on %d drives (master ce842f32, M840)" % n_master
+    basis = ("mixed basis: notes X1, X2 and X4 %s, export span %s to %s; note X3 is carried: registered snapshot on %d drives (master d514d600), not recomputed with later drives (its stop rule needs a winter re-specification)"
+             % (lab_new, span[0][:10], span[1][:10], n34))
     tail = "auxiliary; not an article figure"
     u1, v1, u2 = m39["U1_unlogged"], m39["V1_reconstruction_error"], m39["U2_representativeness"]["km_weighted_primary"]
     t1 = m34["T1_ambient"]["screened_minus_manual"]
     if m30.get("n_days") is None or t1.get("n_days") is None or u1.get("days") is None:
         raise Stop("a note source carries no n_days: that note is dropped by rule")
     x1 = build_x1(src["M766_odometer_agreement_P.json"], src["M765_director_decision.json"])
+    if n_x1 != n_master:
+        raise Stop("X1 and X2 sources have different drive counts")
+    x1["basisLabel"] = "basis: " + lab_new
     block = {
-        "basis": basis, "registeredMasterMd5": REGISTERED_MASTER, "sourceSha256": dict(pins), "status": tail,
+        "basis": basis, "registeredMasterMd5": REGISTERED_MASTER, "refreshedMasterMd5": MASTER_796, "refreshedNotes": ["x1LoggedDistance", "x2BetweenDriveLogging", "x4Timestamps"], "carriedNotes": ["x3Ambient"], "sourceSha256": dict(pins), "status": tail,
         "x1LoggedDistance": x1,
         "x2BetweenDriveLogging": {
+            "basisLabel": "basis: " + lab_new,
             "label": "Independent cross-check (auxiliary): the cloud export shows %d strict movement units on %d days outside logged drives (units are odometer-step bursts, not trips)." % (int(u1["strict_units"]), int(u1["days"])),
             "strictUnits": int(u1["strict_units"]), "days": int(u1["days"]),
             "direction": {"timeBelow30": direction(u2["below30"]), "timeAbove80": direction(u2["above80"]), "longUnits": direction(u2["length_t3"])},
@@ -157,12 +166,14 @@ def build(src, pins=PINS):
             "note": "Descriptive; not an effect. The cloud export comes from the same vehicle, so this checks what was recorded, not sensor accuracy. The gap kilometres above are not replaced or corrected, and no cloud kilometres or hours are shown here",
         },
         "x3Ambient": {
+            "basisLabel": "basis: carried, registered snapshot on %d drives (master d514d600), not recomputed with later drives" % n34,
             "label": "Independent cross-check (auxiliary): screened cloud ambient minus driver-recorded ambient",
             "nDrives": int(t1["n_drives"]), "nDays": int(t1["n_days"]), "median": r(t1["median"], 3), "ci95Day": [r(x, 3) for x in t1["ci95_day_bootstrap"]],
             "medianAbs": r(t1["median_abs"], 2), "p90Abs": r(t1["p90_abs"], 2),
             "caveat": "In-sample: the screening was tuned on these drives; likely the same vehicle sensor, so it checks recording, not sensor accuracy; no ambient value is replaced",
         },
         "x4Timestamps": {
+            "basisLabel": "basis: " + lab_new,
             "label": "Estimated cloud-to-OBD clock offset (auxiliary)",
             "medianPerDriveBestS": r(m30["per_drive_best"]["median"], 1), "pooledS": m30["pooled_best_offset_s"], "dayBootstrapCi95S": [float(x) for x in m30["median_best_offset_ci95_day_bootstrap"]],
             "nDrives": int(m30["n_drives"]), "nDays": int(m30["n_days"]), "adoptGlobalOffset": bool(m30["decision_rule"]["adopt_global_offset"]),

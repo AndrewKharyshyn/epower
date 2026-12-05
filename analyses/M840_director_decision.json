@@ -1,0 +1,28 @@
+{
+ "milestone": "M840",
+ "director": "research-director (Opus)",
+ "decision": "accept",
+ "rulings": {
+  "Q1": "X4, X2, X1 accepted as pre-registered refreshes (no estimand, rule, seed or decision-rule change); X1 796 interval overlaps the 717 interval and the verdict words are unchanged, so no Director trigger fires",
+  "Q2": "mixed-basis block acceptable with a basisLabel on every note and the mixture stated at block level; X3 stays carried (stop rule E1)",
+  "Q3": "Rev 3.1 needs nothing further; disclose it"
+ },
+ "conditions": [
+  "C1 CHANGELOG states Rev 3.1 (4 relabelled drives), the failed first X1 audit and its cause, and the sha256 of the _717 files",
+  "C2 no comparison or sum across notes on different bases; X3 label states 717 and carried because E1 fired",
+  "C3 wording: refreshed auxiliary cross-check, never validated/confirmed/measured; X1 verdict text only from verdict_three; X4 'estimated clock offset, not adopted'",
+  "C4 not an article figure",
+  "C5 display audit: render == payload == result before merge"
+ ],
+ "flags": [
+  "F1 X4 eligibility ambiguity 573 vs 579 documented; zero-width day interval is integer-second resolution",
+  "F2 X1 flat-bracket row endpoint (earlier row) recorded as the implemented rule; later-row sensitivity at the next refresh",
+  "F3 X2 readings versus the 717 intervals: strict units 331 to 342, days 85 to 89, U2 directions unchanged (below30 larger, above80 smaller, long units smaller), V1 median 0.0648 inside the 717 interval [0.0596, 0.0695]: none outside"
+ ],
+ "sha256_717_files": {
+  "M730_clock_offset_717.json": "930a54ee4a18e8577322d209086cad80cdf2aaca76e47a89dbd43b3fa761b3bf",
+  "M730_clock_offset_drives_717.csv": "9d6b7029626f3def267ed42262ae42489f889ad26d6c079b9a8ad354c0e90ebc",
+  "M739_unlogged_exposure_717.json": "9bd34b87e06fe053f267d92ea7cb988db822814b54e650a73b95c1645f5fb07f",
+  "M766_odometer_agreement_P_717.json": "516ab32b55978edac91967f1be391abf517263d4667fb1cbc23bd71079c19dc4"
+ }
+}
