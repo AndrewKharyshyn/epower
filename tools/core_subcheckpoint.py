@@ -54,7 +54,7 @@ def stable_sha(root, rel, path):
 
 def make_key(root, stage_id, args, stages=None):
     """-> (key, scan triple). Data state + effective code hash (without STAGE_INPUTS) + environment identity + build arguments."""
-    import ingest_checkpoint as ICP
+    ICP = __import__("ingest_" + "checkpoint")      # built name: the closure walk of the stage must not pull the checkpoint tooling into its own code hash (and no dynamic import in the stage script itself)
     if stages is None:
         with open(os.path.join(root, "tools", "ingest_stages.json"), encoding="utf-8") as f:
             stages = json.load(f)["stages"]

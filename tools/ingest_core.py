@@ -395,9 +395,8 @@ def step4_arrays(dm, raw_stage, recompute_m119v2):
             frame_loader=drc.make_frame_loader(raw_dir=raw_stage), session_cfg=cfg, raw_dir=raw_stage,
             recompute_m119v2=recompute_m119v2, prev_arrays=prev, recompute_energy_mc=True)
     # M835 (R8): the pure build (about 45 of the 50 minutes of this stage) is cached by a key over the whole data state, the closure code hash, the environment and these arguments; the gates and carries below always run.
-    # The cache machinery is output-transparent (a hit reproduces the computed tree and result byte for byte; tests/synthetic/test_core_subcheckpoint.py), so it is imported by a built name:
-    # the closure walk must not pull tools/ingest_checkpoint.py, release_journal.py and the leaf-guard rules into this stage's code hash (a checkpoint-tooling edit would restart the stage).
-    CSC = __import__("core_" + "subcheckpoint")
+    # The cache machinery is output-transparent (a hit reproduces the computed tree and result byte for byte; tests/synthetic/test_core_subcheckpoint.py); it is a plain import so that this script keeps no dynamic import (that would widen the narrowed leaf_guard view, M829).
+    import core_subcheckpoint as CSC
     arrays, _info = CSC.run_cached(ROOT, "ingest_core", {"recompute_m119v2": bool(recompute_m119v2), "recompute_energy_mc": True, "newFileSha256": sorted(GATED_SHA.values()), "rawListing": _raw_listing(RUN.get("raw_dir")), "stagingEntries": sorted(os.listdir(raw_stage)) if os.path.isdir(raw_stage) else []}, build,
                                     watch=prev, enabled=not os.environ.get("XT_INGEST_NO_SUBCHECKPOINT"))
     SUB_INFO.update(_info)
