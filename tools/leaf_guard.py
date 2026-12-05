@@ -10,7 +10,7 @@ names a block, e.g. a block that is null in the current arrays).
 Conditions (registered below): stamp_hash_changed | parent_null_in_current | sibling_present(sibling) | field_changed(entryDepth, field) |
 cohort_min_support_crossed | placeholder_row_observed | moved_to_complement_list | field_changed_and_empty (M426, analyses/M426_spec.md).
 Usage: python tools/leaf_guard.py [--previous git:HEAD | PATH] [--current summary_arrays.json] [--rules PATH] [--out PATH]"""
-import argparse, json, os, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
@@ -415,17 +415,96 @@ def cond_lost_leaf_ack(prev, cur, path, bound, rule):
         return False
 
 
+def _live_master():
+    """(md5, data-row count) of the live drive_master.csv."""
+    import hashlib
+    fp = os.path.join(ROOT, "drive_master.csv")
+    raw = open(fp, "rb").read()
+    return hashlib.md5(raw).hexdigest(), max(0, len(raw.splitlines()) - 1)
+
+
+def _parse_ts(x):
+    import datetime
+    try:
+        return datetime.datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+
+
+def cond_stamp_carried_to_computed(prev, cur, path, bound, rule):
+    """M834 (Director ruling, analyses/M834_spec.md section 2): a stamp carry leaf (_artifactStamps/<k>/carriedForward | basisNDrives) may vanish when block <k> moved from carried to COMPUTED under a declared producer:
+    previous stamp carriedForward is exactly True; current stamp computationStatus 'computed', no carry flag, corpusHash == live drive_master.csv MD5, computedAt parses and is later than the previous computedAt/generatedAt;
+    the block is declared in tools/stamp_dependencies.json with a producer stage; the current block body exists, does not declare itself carried and carries basis evidence (corpusDrives/nDrives equal to the live row count
+    and greater than the previous basisNDrives, and/or registeredMasterMd5 equal to the live MD5; at least one, every present one must match). Nothing else is licensed."""
+    k = bound.get("key")
+    try:
+        if path[-1] not in rule["fields"] or len(path) != 3:
+            return False
+        ps, cs = prev["_artifactStamps"][k], cur["_artifactStamps"][k]
+        md5, nrows = _live_master()
+        if ps.get("carriedForward") is not True or cs.get("computationStatus") != "computed" or "carriedForward" in cs or cs.get("corpusHash") != md5:
+            return False
+        c_at, p_at = _parse_ts(cs.get("computedAt")), _parse_ts(ps.get("computedAt") or ps.get("generatedAt"))
+        if c_at is None or (p_at is not None and c_at <= p_at):
+            return False
+        dep = json.load(open(os.path.join(ROOT, "tools", "stamp_dependencies.json"), encoding="utf-8"))["blocks"].get(k)
+        if not dep or not dep.get("producerStages"):
+            return False
+        body = cur.get(k)
+        if not isinstance(body, dict) or body.get("carriedForward") is True or (body.get("staleness") or {}).get("carried") is True:
+            return False
+        ev = []
+        for f in ("corpusDrives", "nDrives"):
+            if f in body:
+                pb = ps.get("basisNDrives")
+                ev.append(body[f] == nrows and isinstance(pb, int) and body[f] > pb)
+        if "registeredMasterMd5" in body:
+            ev.append(body["registeredMasterMd5"] == md5)
+        return bool(ev) and all(ev)
+    except (KeyError, IndexError, TypeError, AttributeError, OSError, ValueError):
+        return False
+
+
+_STEPKEY = re.compile(r"^(pre_mask_set|no_glo_flag_set|primary_set)_(\d+)_steps$")
+_STABLE = ("pre_mask_set", "no_glo_flag_set", "primary_set")
+
+
+def cond_key_step_count_normalised(prev, cur, path, bound, rule):
+    """M834 (Director ruling, section 3): ONE-SHOT migration of gradeClassShares/fabdemSensitivityStepSharePct keys that embed the step count. Expected only when the previous payload has no stable key and the current has no
+    _<n>_steps key; each stable key has exactly one old key; the count is recorded in fabdemSensitivityStepCounts[stable] (positive int equal to the old key's number); the new list has 5 finite values summing to 100 +- 0.5."""
+    import math
+    try:
+        pd_, cd = prev["gradeClassShares"]["fabdemSensitivityStepSharePct"], cur["gradeClassShares"]["fabdemSensitivityStepSharePct"]
+        counts = cur["gradeClassShares"]["fabdemSensitivityStepCounts"]
+        if any(x in pd_ for x in _STABLE) or any(_STEPKEY.match(x) for x in cd):
+            return False
+        m = _STEPKEY.match(path[-2])
+        if not m or len(path) != 4:
+            return False
+        stable = m.group(1)
+        olds = [x for x in pd_ if (_STEPKEY.match(x) or [None])[0] and _STEPKEY.match(x).group(1) == stable]
+        if olds != [path[-2]]:
+            return False
+        n = counts.get(stable)
+        if not (isinstance(n, int) and not isinstance(n, bool) and n > 0 and n == int(m.group(2))):
+            return False
+        lst = cd.get(stable)
+        return (isinstance(lst, list) and len(lst) == len(pd_[path[-2]]) == 5 and all(isinstance(v, (int, float)) and math.isfinite(v) for v in lst) and abs(sum(lst) - 100) <= 0.5)
+    except (KeyError, IndexError, TypeError, AttributeError, ValueError):
+        return False
+
+
 CONDITIONS = {"entry_state_pinned": cond_entry_state_pinned, "field_changed": cond_field_changed, "stamp_hash_changed": cond_stamp_hash_changed, "parent_null_in_current": cond_parent_null_in_current, "sibling_present": cond_sibling_present,
               "field_changed_and_empty": cond_field_changed_and_empty, "cohort_min_support_crossed": cond_cohort_min_support_crossed, "placeholder_row_observed": cond_placeholder_row_observed, "moved_to_complement_list": cond_moved_to_complement_list,
               "refit_recompute_transition": cond_refit_recompute_transition, "f03_list_cleared_by_refit": cond_f03_list_cleared_by_refit, "fit_attempts_shortened_converged": cond_fit_attempts_shortened_converged,
               "list_shortened_nonempty": cond_list_shortened_nonempty, "ancestor_list_shortened_nonempty": cond_ancestor_list_shortened_nonempty, "two_part_switch": cond_two_part_switch, "trendslope_flip_ack": cond_trendslope_flip_ack, "stamp_computed_at_set": cond_stamp_computed_at_set, "lodo_matches_k10": cond_lodo_matches_k10,
-              "lost_leaf_ack": cond_lost_leaf_ack}
+              "lost_leaf_ack": cond_lost_leaf_ack, "stamp_carried_to_computed": cond_stamp_carried_to_computed, "key_step_count_normalised": cond_key_step_count_normalised}
 
 
 REQUIRED_PARAMS = {"entry_state_pinned": ("entryDepth", "prevPath", "prevValue", "curPath", "curValue"), "sibling_present": ("sibling",), "field_changed": ("entryDepth", "field"), "field_changed_and_empty": ("entryDepth", "field"), "placeholder_row_observed": ("entryDepth", "allowedLeaves", "observedFields"),
                    "moved_to_complement_list": ("listField", "complementField"), "trendslope_flip_ack": ("listField", "complementField", "ackFile"), "stamp_computed_at_set": ("keys",),
                    "refit_recompute_transition": ("prevMode", "curMode", "prevCorpus", "curCorpus"), "f03_list_cleared_by_refit": ("prevMode", "curMode", "prevCorpus", "curCorpus"),
-                   "two_part_switch": ("threshold",), "ancestor_list_shortened_nonempty": ("listDepth",), "lost_leaf_ack": ("ackFile",)}
+                   "two_part_switch": ("threshold",), "ancestor_list_shortened_nonempty": ("listDepth",), "lost_leaf_ack": ("ackFile",), "stamp_carried_to_computed": ("fields",)}
 
 
 def check_rules(rules):
