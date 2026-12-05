@@ -12,7 +12,10 @@ import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-REGISTERED_MASTER = "d514d6009d6d9a0a168ad4fb09b9bb98"
+# Rev 3 (M837): no master pin; the block is recomputed on the live master at every ingestion (stage peak_convention_payload). The Rev 2 master was d514d600 (717 drives).
+BASIS717_MASTER = "d514d6009d6d9a0a168ad4fb09b9bb98"
+BASIS717_FILES = os.path.join("analyses", "M837_basis717_files.json")
+CONTROL_717 = {"peak": (346, 709), "start": 114, "end": 128}  # M815 / M799 recorded counts on the 717-drive basis (Rev 3 control V1')
 KEY = "batteryVsAmbientPeakConvention"
 REC = os.path.join("analyses", "M817_battery_ambient_peak.json")
 ARR = "summary_arrays.json"
@@ -44,8 +47,9 @@ def row_stats(reg, alt):
             "longDrives10kmOrMore": {"nRows": len(long_reg), "deltaPeakRegistered": census(long_reg, "deltaPeak") if long_reg else None, "deltaPeakAllFour": census(long_alt, "deltaPeak") if long_alt else None}}
 
 
-def build_block(stats, basis, m799):
-    return {"sourceSpec": "analyses/M817_spec.md Rev 2 (follow-up of M815)",
+def build_block(stats, basis, m799, n_drives=None):
+    return {"registeredMasterMd5": basis.get("driveMasterMd5"), "corpusDrives": n_drives,
+            "sourceSpec": "analyses/M817_spec.md Rev 2, refreshed under analyses/M837_spec.md (Rev 3 addendum: 796-drive master)",
             "definition": {"registered": "peak = maximum of the 1 s pack-mean series that includes seconds with fewer than four sensors (compute_summary_arrays._battery_temp_traj)",
                            "allFourSeconds": "peak = maximum of the pack mean on 1 s grid seconds where all four sensors have a value (tools/pm_peakmin_diagnostic.py variant A); drives without an all-four second keep the registered value",
                            "deltaPeak": "peak pack mean minus the END ambient reading (a bare integer rounding of an integer minus a float, ties to even); deltaStart = first pack mean minus the START ambient reading"},
@@ -63,7 +67,7 @@ def splice_block(A, block, md5):
     B[KEY] = block
     st = copy.deepcopy(A["_artifactStamps"]["fuelContract"])
     st.update(corpusHash=md5, generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(), computationStatus="computed",
-              computationStatusNote="M817: computed by tools/battery_ambient_peak_sensitivity.py from the raw bytes; additive, no published value recomputed; not M299-reproducible.",
+              computationStatusNote="M817/M837: computed by tools/battery_ambient_peak_sensitivity.py from the raw bytes on the 796-drive master (Rev 3 refresh of the 717-drive block); no published value recomputed; not M299-reproducible.",
               upstreamHashes={"driveMasterMd5": md5})
     st.pop("carriedForward", None)
     st["includedInReleaseAt"] = st["computedAt"] = st["generatedAt"]
@@ -83,8 +87,6 @@ def main():
     import pm_peakmin_diagnostic as D
     dm = pd.read_csv("drive_master.csv", low_memory=False)
     md5 = hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest()
-    if md5 != REGISTERED_MASTER:
-        raise Stop("master MD5 %s differs from the registered master" % md5)
     A = json.load(open(ARR, encoding="utf-8")); cfg = json.load(open("summary_config.json", encoding="utf-8"))
     ambient = cfg.get("ambientByDrive")
     fl = drc.make_frame_loader()
@@ -95,6 +97,8 @@ def main():
     cols = list(C._T_SENS_RAW)
     traj_alt = copy.deepcopy(traj)
     n_four = changed = 0
+    f717 = set(json.load(open(BASIS717_FILES, encoding="utf-8"))["files"])
+    cnt = {"all": [0, 0, 0, 0], "717": [0, 0, 0, 0]}  # nCompared, pm_peak changed, pm_start changed, pm_end changed
     for fn in dm["file"]:
         if fn not in traj or "pm_peak" not in traj[fn]:
             continue
@@ -117,17 +121,24 @@ def main():
         n_four += 1
         if q["pm_peak"] != traj[fn]["pm_peak"]:
             changed += 1
+        for grp in (("all", "717") if fn in f717 else ("all",)):
+            cnt[grp][0] += 1; cnt[grp][1] += int(q["pm_peak"] != traj[fn]["pm_peak"])
+            cnt[grp][2] += int(q["pm_start"] != traj[fn]["pm_start"]); cnt[grp][3] += int(q["pm_end"] != traj[fn]["pm_end"])
         traj_alt[fn]["pm_peak"] = q["pm_peak"]
+    # V1' (Rev 3): on the drives of the 717-drive master the run reproduces the recorded M815 pm_peak count and the M799 pm_start / pm_end counts
     m815 = json.load(open(os.path.join("analyses", "M815_pm_peakmin_diagnostic.json"), encoding="utf-8"))["results"]["A"]["pm_peak"]
-    if (changed, n_four) != (m815["nChanged"], m815["nCompared"]):
-        raise Stop("V1 failed: %s drives changed of %s, M815 recorded %s of %s" % (changed, n_four, m815["nChanged"], m815["nCompared"]))
+    if (m815["nChanged"], m815["nCompared"]) != CONTROL_717["peak"]:
+        raise Stop("control constants disagree with the M815 record")
+    if (cnt["717"][1], cnt["717"][0]) != CONTROL_717["peak"] or cnt["717"][2] != CONTROL_717["start"] or cnt["717"][3] != CONTROL_717["end"]:
+        raise Stop("V1' failed on the 717-drive subset: got %s, recorded %s" % (cnt["717"], CONTROL_717))
     rows_alt = C._battery_vs_ambient(dm, traj_alt, ambient)
     stats = row_stats(json.loads(json.dumps(rows_reg, default=float)), json.loads(json.dumps(rows_alt, default=float)))
-    m = A["heatSoakCarryover"]["startConventionSensitivity"]
     block = build_block(stats, {"driveMasterMd5": md5, "nDrivesWithAllFourSensors": n_four, "nDrivesPeakChangedAllDrives": changed,
-                                "V0": "the registered run equals the published batteryVsAmbient list leaf for leaf", "V1": "the number of drives with a changed peak equals the M815 count (%d of %d)" % (changed, n_four),
+                                "V0": "the registered run equals the published batteryVsAmbient list leaf for leaf",
+                                "V1": "on the %d drives of the 717-drive master (analyses/M837_basis717_files.json) the run reproduces the recorded counts: pm_peak %d of %d (M815), pm_start %d and pm_end %d changed (M799)" % (len(f717), CONTROL_717["peak"][0], CONTROL_717["peak"][1], CONTROL_717["start"], CONTROL_717["end"]),
+                                "previousBasis": {"driveMasterMd5": BASIS717_MASTER, "nDrivesWithAllFourSensors": cnt["717"][0], "nDrivesPeakChanged": cnt["717"][1]},
                                 "script_sha256": hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()},
-                        {"pmStartChangedDrives": m["pmStartChangedDrives"], "pmEndChangedDrives": m["pmEndChangedDrives"], "nDrivesWithAlternative": m["basis"]["nDrivesWithAlternative"]})
+                        {"pmStartChangedDrives": cnt["all"][2], "pmEndChangedDrives": cnt["all"][3], "nDrivesWithAlternative": cnt["all"][0]}, n_drives=int(len(dm)))
     block = json.loads(json.dumps(block, default=float))
     with open(REC, "w", encoding="utf-8", newline="\n") as f:
         json.dump(block, f, indent=1, ensure_ascii=False, sort_keys=True)

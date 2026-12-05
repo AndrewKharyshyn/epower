@@ -44,7 +44,7 @@ rows = C._battery_vs_ambient(dm, traj, {"f1.csv": [19.7, 21.3, 19.2]})
 ok("(b) delta start = 33 - 19.7 rounded = 13; delta peak = 41 - 19.2 (the LAST ambient value) = 22", rows[0]["deltaStart"] == 13 and rows[0]["deltaPeak"] == 22 and rows[0]["ambEnd"] == 19.2, rows[0])
 
 # (c) the block
-blk = B.build_block(s, {"driveMasterMd5": "x"}, {"pmStartChangedDrives": 114, "pmEndChangedDrives": 128, "nDrivesWithAlternative": 709})
+blk = B.build_block(s, {"driveMasterMd5": "x"}, {"pmStartChangedDrives": 114, "pmEndChangedDrives": 128, "nDrivesWithAlternative": 709}, n_drives=796)
 txt = json.dumps(blk).lower()
 ok("(c) the block carries both definitions, neither convention preferred, master untouched, and no forbidden wording", "peak = maximum" in txt and "neither convention is preferred" in txt and "t_pack_mean_max" in txt and not any(w in txt for w in ("corrected", "more accurate", "measured", "typical")), txt[:200])
 
@@ -54,6 +54,12 @@ Bn = B.splice_block(A, blk, "md5new")
 ok("(d) the splice adds exactly the new key and its stamp (carriedForward removed, master hash set) and leaves the rest identical",
    (Bn["x"] == A["x"] and B.KEY in Bn and B.KEY in Bn["_artifactStamps"] and "carriedForward" not in Bn["_artifactStamps"][B.KEY] and Bn["_artifactStamps"][B.KEY]["corpusHash"] == "md5new" and Bn["_artifactStamps"]["x"] == A["_artifactStamps"]["x"] and set(Bn) == {"x", "_artifactStamps", B.KEY}))
 ok("(d) the input is not mutated", B.KEY not in A and B.KEY not in A["_artifactStamps"])
+
+# (e) M837 Rev 3: the refresh replaces the carried 717-drive block; the block names its master (no pin: recomputed on the live master) and the 717 control constants are recorded
+Aold = {"x": {"a": 1}, B.KEY: {"old": 1}, "_artifactStamps": {"fuelContract": {"corpusHash": "m", "computedAt": "t"}, B.KEY: {"carriedForward": True, "basisNDrives": 717}, "x": {"k": 1}}}
+Bn2 = B.splice_block(Aold, blk, "md5new")
+ok("(e) the refresh replaces the old block and its carried stamp and nothing else", Bn2[B.KEY] == blk and Bn2["x"] == Aold["x"] and "carriedForward" not in Bn2["_artifactStamps"][B.KEY] and Bn2["_artifactStamps"]["x"] == Aold["_artifactStamps"]["x"])
+ok("(e) the block names its master (no pin: recomputed on the live master) and the 717 control constants equal the M815 record", blk["registeredMasterMd5"] == "x" and B.BASIS717_MASTER == "d514d6009d6d9a0a168ad4fb09b9bb98" and B.CONTROL_717 == {"peak": (346, 709), "start": 114, "end": 128})
 
 print("test_battery_ambient_peak: " + ("FAILED %d" % len(fails) if fails else "OK"))
 sys.exit(1 if fails else 0)

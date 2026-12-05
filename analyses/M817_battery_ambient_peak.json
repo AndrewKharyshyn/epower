@@ -1,12 +1,18 @@
 {
  "basis": {
   "V0": "the registered run equals the published batteryVsAmbient list leaf for leaf",
-  "V1": "the number of drives with a changed peak equals the M815 count (346 of 709)",
-  "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-  "nDrivesPeakChangedAllDrives": 346,
-  "nDrivesWithAllFourSensors": 709,
-  "script_sha256": "bba3d20d52a80069f467ef6ec0aa4a97110b6ad5f50e6ab27ae937bfabbf9fda"
+  "V1": "on the 717 drives of the 717-drive master (analyses/M837_basis717_files.json) the run reproduces the recorded counts: pm_peak 346 of 709 (M815), pm_start 114 and pm_end 128 changed (M799)",
+  "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "nDrivesPeakChangedAllDrives": 395,
+  "nDrivesWithAllFourSensors": 788,
+  "previousBasis": {
+   "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+   "nDrivesPeakChanged": 346,
+   "nDrivesWithAllFourSensors": 709
+  },
+  "script_sha256": "4f6557272c03d48844bc112b1e5060a17f55102683534ed4f6a6b8552dabd598"
  },
+ "corpusDrives": 796,
  "definition": {
   "allFourSeconds": "peak = maximum of the pack mean on 1 s grid seconds where all four sensors have a value (tools/pm_peakmin_diagnostic.py variant A); drives without an all-four second keep the registered value",
   "deltaPeak": "peak pack mean minus the END ambient reading (a bare integer rounding of an integer minus a float, ties to even); deltaStart = first pack mean minus the START ambient reading",
@@ -14,52 +20,53 @@
  },
  "listRows": {
   "batPeakByAbsDiff": {
-   "1": 198,
-   "2": 98,
-   "3+": 50
+   "1": 229,
+   "2": 114,
+   "3+": 52
   },
   "deltaPeakAllFour": {
-   "atOrAbove15": 211,
-   "atOrAbove20": 100,
-   "atOrAbove26": 27,
+   "atOrAbove15": 247,
+   "atOrAbove20": 113,
+   "atOrAbove26": 29,
    "largest": 35
   },
   "deltaPeakRegistered": {
-   "atOrAbove15": 228,
-   "atOrAbove20": 119,
-   "atOrAbove26": 39,
+   "atOrAbove15": 268,
+   "atOrAbove20": 140,
+   "atOrAbove26": 42,
    "largest": 39
   },
   "largestAbsBatPeakChange": 5,
   "longDrives10kmOrMore": {
    "deltaPeakAllFour": {
-    "atOrAbove15": 114,
-    "atOrAbove20": 66,
-    "atOrAbove26": 20,
+    "atOrAbove15": 119,
+    "atOrAbove20": 70,
+    "atOrAbove26": 22,
     "largest": 35
    },
    "deltaPeakRegistered": {
-    "atOrAbove15": 120,
-    "atOrAbove20": 73,
-    "atOrAbove26": 29,
+    "atOrAbove15": 125,
+    "atOrAbove20": 78,
+    "atOrAbove26": 31,
     "largest": 39
    },
-   "nRows": 186
+   "nRows": 192
   },
-  "nBatPeak2COrMore": 148,
-  "nBatPeakChanged": 346,
+  "nBatPeak2COrMore": 166,
+  "nBatPeakChanged": 395,
   "nBatPeakHigher": 0,
-  "nBatPeakLower": 346,
-  "nDeltaPeakChanged": 346,
+  "nBatPeakLower": 395,
+  "nDeltaPeakChanged": 395,
   "nDeltaPeakRerounded": 0,
-  "nRows": 710
+  "nRows": 789
  },
  "m799StartEndCounts": {
-  "nDrivesWithAlternative": 709,
-  "pmEndChangedDrives": 128,
-  "pmStartChangedDrives": 114
+  "nDrivesWithAlternative": 788,
+  "pmEndChangedDrives": 138,
+  "pmStartChangedDrives": 131
  },
+ "registeredMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
  "scope": "descriptive sensitivity of the per-drive list on the Thermal tab; the registered values stay in the list; neither convention is preferred; the master T_pack_mean_max (Records) is not touched",
- "sourceSpec": "analyses/M817_spec.md Rev 2 (follow-up of M815)",
+ "sourceSpec": "analyses/M817_spec.md Rev 2, refreshed under analyses/M837_spec.md (Rev 3 addendum: 796-drive master)",
  "status": "report only; a redefinition would need its own spec, Director review and the owner's decision (all four of start, end, peak and minimum)"
 }

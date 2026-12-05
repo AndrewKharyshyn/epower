@@ -69862,24 +69862,63 @@
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
    "corpusHashSource": "file:drive_master.csv",
    "configHash": "249865eaf54afba07e65f7710d5df046",
-   "fullConfigHash": "b25a29c7bcf2c4b9b9231421e1315502",
+   "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-03T21:50:31.183011+00:00",
+   "generatedAt": "2026-12-05T16:41:43.839164+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
-    "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
+    "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "rawManifestCorpusHash": "0a25bc53acdd3a2920ab33502d2d5648221848432b8b41a7cdded9e7490df732",
+    "rawIdentitySource": "ingest run 2026-12-05T16:40:49.864588+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run",
+    "configSectionHashes": {
+     "ambientByDrive": "ba48a5d241fb3f14ab0ea45ddd444391"
+    },
+    "inputFileMd5": {
+     "analyses/M837_basis717_files.json": "85f343b06eaa48da73eb80c1b5c2c2be",
+     "analyses/M815_pm_peakmin_diagnostic.json": "a51ee9a13779995145d1807976224cfd"
+    }
    },
-   "computationStatus": "carriedForward",
-   "computationStatusNote": "M827: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M817: sensitivity of the Thermal-tab peak delta list to the peak convention (tools/battery_ambient_peak_sensitivity.py), recorded at its master MD5; folded into the builder at the next ingestion",
-   "includedInReleaseAt": "2026-12-03T21:50:31.183011+00:00",
+   "computationStatus": "computed",
+   "computationStatusNote": "M817/M837: computed by tools/battery_ambient_peak_sensitivity.py from the raw bytes on the 796-drive master (Rev 3 refresh of the 717-drive block); no published value recomputed; not M299-reproducible.",
+   "includedInReleaseAt": "2026-12-05T16:41:43.839164+00:00",
    "inputBasis": {
-    "nDrives": 717,
-    "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-    "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"
+    "nDrives": 796,
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-03T21:50:31.183011+00:00",
-   "carriedForward": true,
-   "basisNDrives": 717
+   "computedAt": "2026-12-05T16:40:49.864588+00:00",
+   "declaredIdentity": {
+    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
+    "configSectionHashes": {
+     "ambientByDrive": "ba48a5d241fb3f14ab0ea45ddd444391"
+    },
+    "inputFileMd5": {
+     "analyses/M837_basis717_files.json": "85f343b06eaa48da73eb80c1b5c2c2be",
+     "analyses/M815_pm_peakmin_diagnostic.json": "a51ee9a13779995145d1807976224cfd"
+    },
+    "rawManifestCorpusHash": "0a25bc53acdd3a2920ab33502d2d5648221848432b8b41a7cdded9e7490df732",
+    "rawIdentitySource": "ingest run 2026-12-05T16:40:49.864588+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run"
+   },
+   "stampLineage": [
+    {
+     "identity": {
+      "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
+      "upstreamHashes": {
+       "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+      },
+      "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
+      "generatedAt": "2026-12-05T16:41:43.839164+00:00"
+     },
+     "supersededAtMilestone": "M513",
+     "supersededAt": "2026-12-05T16:41:49.564575+00:00",
+     "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
+    }
+   ],
+   "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
+   "dependencies": {
+    "declaredIn": "tools/stamp_dependencies.json",
+    "milestone": "M513"
+   }
   },
   "betweenDriveLogging": {
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -70121,12 +70160,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-04T22:00:11.605447+00:00",
+   "generatedAt": "2026-12-05T16:40:58.284495+00:00",
    "pipelineVersion": 6,
    "computationStatus": "carriedForward",
    "computationStatusNote": "M827: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M749 registered-result block (auxiliary, cloud), carried at its own corpus basis; the M827 cloud export was imported into the store but the registered analyses behind this block are not re-run at ingestion",
-   "includedInReleaseAt": "2026-12-04T22:00:11.605447+00:00",
-   "computedAt": "2026-12-04T21:56:04.073371+00:00",
+   "includedInReleaseAt": "2026-12-05T16:40:58.284495+00:00",
+   "computedAt": "2026-12-05T16:40:49.864588+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -70241,12 +70280,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-04T22:00:12.703042+00:00",
+   "generatedAt": "2026-12-05T16:40:59.419095+00:00",
    "pipelineVersion": 6,
    "computationStatus": "computed",
    "computationStatusNote": "M776: copied by tools/cloud_monthly_payload.py from the registered monthly cloud-movement result (auxiliary; spec analyses/M776_spec.md Rev 2)",
-   "includedInReleaseAt": "2026-12-04T22:00:12.703042+00:00",
-   "computedAt": "2026-12-04T21:56:04.073371+00:00",
+   "includedInReleaseAt": "2026-12-05T16:40:59.419095+00:00",
+   "computedAt": "2026-12-05T16:40:49.864588+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -71987,12 +72026,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-04T22:00:13.980117+00:00",
+   "generatedAt": "2026-12-05T16:41:01.775629+00:00",
    "pipelineVersion": 6,
    "computationStatus": "computed",
    "computationStatusNote": "M767: copied by tools/grade_shares_payload.py from the registered grade-class share result (carried; spec analyses/M767_spec.md Rev 2)",
-   "includedInReleaseAt": "2026-12-04T22:00:13.980117+00:00",
-   "computedAt": "2026-12-04T21:56:04.073371+00:00",
+   "includedInReleaseAt": "2026-12-05T16:41:01.775629+00:00",
+   "computedAt": "2026-12-05T16:40:49.864588+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -72079,12 +72118,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-03T21:50:31.183011+00:00",
+   "generatedAt": "2026-12-05T16:41:00.616267+00:00",
    "pipelineVersion": 6,
    "computationStatus": "carriedForward",
    "computationStatusNote": "M827: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M758 registered M756 rerun of the heat-soak gap sensitivity, carried at its own corpus basis (spec 7.2: not refreshed by ingestion)",
-   "includedInReleaseAt": "2026-12-03T21:50:31.183011+00:00",
-   "computedAt": "2026-12-03T17:01:59.354797+00:00",
+   "includedInReleaseAt": "2026-12-05T16:41:00.616267+00:00",
+   "computedAt": "2026-12-05T16:40:49.864588+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -101375,66 +101414,73 @@
   ]
  },
  "batteryVsAmbientPeakConvention": {
-  "sourceSpec": "analyses/M817_spec.md Rev 2 (follow-up of M815)",
+  "registeredMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "corpusDrives": 796,
+  "sourceSpec": "analyses/M817_spec.md Rev 2, refreshed under analyses/M837_spec.md (Rev 3 addendum: 796-drive master)",
   "definition": {
    "registered": "peak = maximum of the 1 s pack-mean series that includes seconds with fewer than four sensors (compute_summary_arrays._battery_temp_traj)",
    "allFourSeconds": "peak = maximum of the pack mean on 1 s grid seconds where all four sensors have a value (tools/pm_peakmin_diagnostic.py variant A); drives without an all-four second keep the registered value",
    "deltaPeak": "peak pack mean minus the END ambient reading (a bare integer rounding of an integer minus a float, ties to even); deltaStart = first pack mean minus the START ambient reading"
   },
   "basis": {
-   "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-   "nDrivesWithAllFourSensors": 709,
-   "nDrivesPeakChangedAllDrives": 346,
+   "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "nDrivesWithAllFourSensors": 788,
+   "nDrivesPeakChangedAllDrives": 395,
    "V0": "the registered run equals the published batteryVsAmbient list leaf for leaf",
-   "V1": "the number of drives with a changed peak equals the M815 count (346 of 709)",
-   "script_sha256": "bba3d20d52a80069f467ef6ec0aa4a97110b6ad5f50e6ab27ae937bfabbf9fda"
+   "V1": "on the 717 drives of the 717-drive master (analyses/M837_basis717_files.json) the run reproduces the recorded counts: pm_peak 346 of 709 (M815), pm_start 114 and pm_end 128 changed (M799)",
+   "previousBasis": {
+    "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+    "nDrivesWithAllFourSensors": 709,
+    "nDrivesPeakChanged": 346
+   },
+   "script_sha256": "4f6557272c03d48844bc112b1e5060a17f55102683534ed4f6a6b8552dabd598"
   },
   "listRows": {
-   "nRows": 710,
-   "nBatPeakChanged": 346,
-   "nDeltaPeakChanged": 346,
+   "nRows": 789,
+   "nBatPeakChanged": 395,
+   "nDeltaPeakChanged": 395,
    "batPeakByAbsDiff": {
-    "1": 198,
-    "2": 98,
-    "3+": 50
+    "1": 229,
+    "2": 114,
+    "3+": 52
    },
-   "nBatPeakLower": 346,
+   "nBatPeakLower": 395,
    "nBatPeakHigher": 0,
-   "nBatPeak2COrMore": 148,
+   "nBatPeak2COrMore": 166,
    "largestAbsBatPeakChange": 5,
    "nDeltaPeakRerounded": 0,
    "deltaPeakRegistered": {
     "largest": 39,
-    "atOrAbove15": 228,
-    "atOrAbove20": 119,
-    "atOrAbove26": 39
+    "atOrAbove15": 268,
+    "atOrAbove20": 140,
+    "atOrAbove26": 42
    },
    "deltaPeakAllFour": {
     "largest": 35,
-    "atOrAbove15": 211,
-    "atOrAbove20": 100,
-    "atOrAbove26": 27
+    "atOrAbove15": 247,
+    "atOrAbove20": 113,
+    "atOrAbove26": 29
    },
    "longDrives10kmOrMore": {
-    "nRows": 186,
+    "nRows": 192,
     "deltaPeakRegistered": {
      "largest": 39,
-     "atOrAbove15": 120,
-     "atOrAbove20": 73,
-     "atOrAbove26": 29
+     "atOrAbove15": 125,
+     "atOrAbove20": 78,
+     "atOrAbove26": 31
     },
     "deltaPeakAllFour": {
      "largest": 35,
-     "atOrAbove15": 114,
-     "atOrAbove20": 66,
-     "atOrAbove26": 20
+     "atOrAbove15": 119,
+     "atOrAbove20": 70,
+     "atOrAbove26": 22
     }
    }
   },
   "m799StartEndCounts": {
-   "pmStartChangedDrives": 114,
-   "pmEndChangedDrives": 128,
-   "nDrivesWithAlternative": 709
+   "pmStartChangedDrives": 131,
+   "pmEndChangedDrives": 138,
+   "nDrivesWithAlternative": 788
   },
   "scope": "descriptive sensitivity of the per-drive list on the Thermal tab; the registered values stay in the list; neither convention is preferred; the master T_pack_mean_max (Records) is not touched",
   "status": "report only; a redefinition would need its own spec, Director review and the owner's decision (all four of start, end, peak and minimum)"

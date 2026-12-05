@@ -149,7 +149,12 @@ def splice(block, dry=False, path=None):
     bad = [d for d in walk(A, B) if not d.startswith("/" + KEY) and not d.startswith("/_artifactStamps/" + KEY)]
     if bad:
         raise Stop("deep diff outside %s: %s" % (KEY, bad[:4]))
-    if A.get(KEY) == block and KEY in (A.get("_artifactStamps") or {}):
+    run_at = os.environ.get("XT_RUN_STARTED_AT")      # M837 (as M830 cloud_payload): inside an ingestion run the stamp pass sets computedAt to the run start, so the inclusion time must not precede it (semantic gate M419)
+    cur_st = (B.get("_artifactStamps") or {}).get(KEY)
+    if run_at and isinstance(cur_st, dict) and str(cur_st.get("includedInReleaseAt") or "") < run_at:
+        import datetime as _dt
+        cur_st["generatedAt"] = cur_st["includedInReleaseAt"] = _dt.datetime.now(_dt.timezone.utc).isoformat()   # stamp_basis keeps includedInReleaseAt == generatedAt
+    if B == A:
         return False
     if not dry:
         with open(P, "w", encoding="utf-8", newline="") as f:

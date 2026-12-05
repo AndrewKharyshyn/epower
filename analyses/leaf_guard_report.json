@@ -1,7 +1,10 @@
 {
- "nPreviousLeaves": 353643,
- "nLost": 0,
- "expectedByRule": {},
+ "nPreviousLeaves": 355126,
+ "nLost": 2,
+ "expectedByRule": {
+  "m834-stamp-carried-to-computed-carriedForward": 1,
+  "m834-stamp-carried-to-computed-basisNDrives": 1
+ },
  "nUnexpected": 0,
  "unexpected": [],
  "previous": "git:HEAD",
@@ -134,6 +137,9 @@
   "m830-stamp-carriedforward-gradeClassShares",
   "m830-stamp-basisndrives-gradeClassShares",
   "m830-stamp-crosschecks-declared",
-  "m830-stamp-crosschecks-upstream"
+  "m830-stamp-crosschecks-upstream",
+  "m834-stamp-carried-to-computed-carriedForward",
+  "m834-stamp-carried-to-computed-basisNDrives",
+  "m834-gradeClassShares-step-count-keys"
  ]
 }
