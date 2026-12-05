@@ -530,6 +530,22 @@
    "inputFiles": [
     "analyses/M767_grade_class_shares.json"
    ]
+  },
+  "batteryVsAmbientPeakConvention": {
+   "producer": "tools/battery_ambient_peak_sensitivity.py",
+   "producerStages": [
+    "peak_convention_payload"
+   ],
+   "readsRaw": true,
+   "readsRawManifest": false,
+   "rawNote": "reads the raw drive frames (raw_cache keyed by raw sha256) for the 1 s pack-mean series",
+   "configSections": [
+    "ambientByDrive"
+   ],
+   "inputFiles": [
+    "analyses/M837_basis717_files.json",
+    "analyses/M815_pm_peakmin_diagnostic.json"
+   ]
   }
  }
 }

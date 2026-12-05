@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-04T22:33:39+00:00",
- "changelog_head": "## M830 (2026-12-05): Cloud auxiliary refresh on the 796-drive master: cloudMonthlyCoverage (M739 then M776 re-run), gradeClassShares promoted from the labelled retest; cloudCrossChecks stays carried ",
+ "generated_utc": "2026-12-05T16:54:05+00:00",
+ "changelog_head": "## M835 (2026-12-05): Ingestion tooling B: ingest_core sub-checkpoint (R8), declared comment-only reads (R9), leaf_guard collectable in a discovery pass (Director ruling 1) (no figure, no displayed nu",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -8,13 +8,13 @@
   "bytes": 840025
  },
  "summary_arrays": {
-  "top_level_keys": 240,
+  "top_level_keys": 241,
   "meta_totalDrives": 796,
   "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "69504b007254948e6ed05e2c1ee4a587"
+  "md5": "59b5bc88520848b0e9f6e2b040186ba3"
  },
  "raw": {
-  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
+  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\.claude\\worktrees\\m837-refresh-carried-d4383a\\raw",
   "csv_files_on_disk": 807,
   "manifest": {
    "snapshotId": "2026-12-03_0a25bc53acdd3a29",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "9c2581d0",
+  "head": "9b205dff",
   "dirty": true
  },
  "python": "3.12.10"
