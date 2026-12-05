@@ -230344,27 +230344,32 @@
    "sharePct": 0.24
   },
   "fabdemSensitivityStepSharePct": {
-   "pre_mask_set_11934_steps": [
+   "pre_mask_set": [
     3.46,
     11.63,
     70.34,
     11.19,
     3.38
    ],
-   "no_glo_flag_set_11829_steps": [
+   "no_glo_flag_set": [
     3.35,
     11.63,
     70.52,
     11.21,
     3.29
    ],
-   "primary_set_11331_steps": [
+   "primary_set": [
     3.3,
     11.4,
     70.99,
     11.04,
     3.27
    ]
+  },
+  "fabdemSensitivityStepCounts": {
+   "pre_mask_set": 11934,
+   "no_glo_flag_set": 11829,
+   "primary_set": 11331
   },
   "limits": [
    "inter-product DEM error only, assumption-conditional (uncorrelated errors); common-mode error is not identified; not the error against the road grade",

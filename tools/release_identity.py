@@ -46,5 +46,7 @@ if __name__ == "__main__":
     if a.check:
         cur = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {}
         bad = [k for k in ("masterMd5", "payloadBlocks", "sha256", "rawCorpus") if cur.get(k) != blk[k]]
+        if "sha256" in bad:                                   # M834: name the files whose digest differs (the bare key list hid which shipped file changed on a clean checkout)
+            print("release_identity sha256 differs for: %s" % [f for f in sorted(set(cur.get("sha256", {})) | set(blk["sha256"])) if cur.get("sha256", {}).get(f) != blk["sha256"].get(f)])
         print("release_identity stale: %s" % bad if bad else "release_identity current"); sys.exit(1 if bad else 0)
     json.dump(blk, open(out, "w", encoding="utf-8", newline="\n"), indent=1, sort_keys=True); print("wrote release_identity.json", blk["changelogHead"], blk["payloadBlocks"])

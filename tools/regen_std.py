@@ -428,7 +428,7 @@ def spec_sha():
 
 
 def frozen_ok():
-    return ("M444 spec sha256 " + spec_sha()) in open("CHANGELOG.md", encoding="utf-8").read(80000)
+    return ("M444 spec sha256 " + spec_sha()) in open("CHANGELOG.md", encoding="utf-8").read()
 
 
 if __name__ == "__main__":
