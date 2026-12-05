@@ -42,6 +42,7 @@ EST_CHANGES = []
 EST_VALIDITY_NOTES = []          # M614 (R1): changes of the mixed-model validity flags are reported here, never a stop
 RECAL = {}
 RUN = {"dir": None}
+SUB_INFO = {}           # M835 (R8): outcome of the sub-checkpoint of the arrays build (hit / key / notes), copied into the report
 PHASES, _T = [], {"t0": None}
 
 
@@ -380,11 +381,19 @@ def step4_arrays(dm, raw_stage, recompute_m119v2):
         with open(os.path.join(raw_stage, fn), "rb") as f:
             return f.read()
     drc.add_missing(list(dm["file"].astype(str)), raw_stage, verbose=False)
-    arrays = csa.build_summary_arrays(
-        dm, loader, with_raw=True, odometer_km=cfg.get("vehicle", {}).get("odometerKm"),
-        seasonal_cfg=cfg.get("seasonalAssumptions"), ambient_by_drive=cfg.get("ambientByDrive"),
-        frame_loader=drc.make_frame_loader(raw_dir=raw_stage), session_cfg=cfg, raw_dir=raw_stage,
-        recompute_m119v2=recompute_m119v2, prev_arrays=prev, recompute_energy_mc=True)
+    def build():
+        return csa.build_summary_arrays(
+            dm, loader, with_raw=True, odometer_km=cfg.get("vehicle", {}).get("odometerKm"),
+            seasonal_cfg=cfg.get("seasonalAssumptions"), ambient_by_drive=cfg.get("ambientByDrive"),
+            frame_loader=drc.make_frame_loader(raw_dir=raw_stage), session_cfg=cfg, raw_dir=raw_stage,
+            recompute_m119v2=recompute_m119v2, prev_arrays=prev, recompute_energy_mc=True)
+    # M835 (R8): the pure build (about 45 of the 50 minutes of this stage) is cached by a key over the whole data state, the closure code hash, the environment and these arguments; the gates and carries below always run.
+    # The cache machinery is output-transparent (a hit reproduces the computed tree and result byte for byte; tests/synthetic/test_core_subcheckpoint.py), so it is imported by a built name:
+    # the closure walk must not pull tools/ingest_checkpoint.py, release_journal.py and the leaf-guard rules into this stage's code hash (a checkpoint-tooling edit would restart the stage).
+    CSC = __import__("core_" + "subcheckpoint")
+    arrays, _info = CSC.run_cached(ROOT, "ingest_core", {"recompute_m119v2": bool(recompute_m119v2), "recompute_energy_mc": True, "newFileSha256": sorted(GATED_SHA.values()), "stagingEntries": sorted(os.listdir(raw_stage)) if os.path.isdir(raw_stage) else []}, build,
+                                    watch=prev, enabled=not os.environ.get("XT_INGEST_NO_SUBCHECKPOINT"))
+    SUB_INFO.update(_info)
     if (arrays.get("energyUncertaintyMC") or {}).get("recomputeMode") != "fresh":
         raise Gate("energyUncertaintyMC.recomputeMode != 'fresh' (recompute_energy_mc must run on every ingestion)")
     if (cfg.get("sessions") or cfg.get("sessionGroups")) and not arrays.get("sessionLedgerAudit"):
@@ -494,6 +503,7 @@ def main():
         if md5(os.path.join(ROOT, "drive_master.csv")) != m0:
             raise Gate("crosscheck inject changed drive_master.csv")
         mark("crosscheck_inject")
+        report["coreSubCheckpoint"] = dict(SUB_INFO)
         report.update(carried_forward_keys_stale_until_stage_runs=list(CARRIED), carried_leaf_nodes_stale_until_stage_runs=list(CARRIED_LEAVES), stamp_notes_inherited=list(INHERITED_NOTES), estimator_validity_notes=list(EST_VALIDITY_NOTES), estimator_changes_acknowledged={"changes": list(EST_CHANGES), "reason": ACK["reason"]}, recalibration=({"soft_flags": RECAL.get("soft_flags"), "hard_flags": RECAL.get("hard_flags"), "acknowledged": ACK["recal"]} if RECAL else None), status="ok", rows_after=len(dm_disk), md5_after=m0, backup=os.path.relpath(bdir, ROOT))
         # M324 GateA2: per-file signal-representation record (additive, atomic; written last so a failed earlier step leaves no orphan entry)
         import signal_representation as sr

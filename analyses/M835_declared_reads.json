@@ -1,0 +1,9 @@
+{
+  "note": "M835 (R9, spec analyses/M835_spec.md): referrers whose FULL-LINE COMMENT mentions of a file name are not reads. For a listed referrer, a file-name token edge is dropped from the checkpoint closure (tools/ingest_checkpoint.py _refs_uncached, shared with tools/stage_order.py) only when every occurrence of that target is on a line whose stripped text starts with //, /*, * or #. Any other occurrence keeps the edge (fail closed). Python files are never listed (their string constants and imports are real edges). Editing this file restarts exactly the stages whose closure holds a listed referrer.",
+  "commentOnlyReferrers": {
+    "xtrail_summary.jsx": "dashboard source: milestone and spec file names appear in comments; its real reads are require/import and string literals, which stay edges",
+    "build_html.js": "dashboard builder: file names in header comments; real reads (require, fs paths in code) stay edges",
+    "validate_jsdom.js": "jsdom validation: file names in comments; real reads stay edges",
+    "test_starts_view.js": "jsdom test helper: file names in comments; real reads stay edges"
+  }
+}

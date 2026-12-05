@@ -80,6 +80,9 @@ jobs:
           python tests/synthetic/test_ingest_resume_robust.py
           python tests/synthetic/test_stop_protocol.py
           python tests/synthetic/test_collect_pass.py
+          python tests/synthetic/test_core_subcheckpoint.py
+          python tests/synthetic/test_collect_leaf_guard.py
+          python tests/synthetic/test_declared_reads.py
           python tests/synthetic/test_collect_hooks.py
           python tests/synthetic/test_pilot_tools.py
           python tests/synthetic/test_resume_miss_reason.py
