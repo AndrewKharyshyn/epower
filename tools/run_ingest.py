@@ -17,6 +17,46 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 COLLECT_HARD_STOPS = ("static_preflight", "preflight", "ingest_core", "leaf_guard_early", "leaf_guard", "ci_anchor", "release_check")      # M722: integrity gates still end a discovery pass (everything after them would run on an invalid state)
 
 
+COLLECT_RELEASED = ("leaf_guard",)      # M835 (Director ruling 1 of group A, C1): leaves the hard-stop list ONLY for a run holding a collect token; a real run keeps it hard. C7 (leaf_guard_early may leave): not used, Director review of M835 (simplest reading: its non-zero rc is a crash and ends the pass)
+LEAF_GUARD_COLLECT_REPORT = "leaf_guard_collect_report.json"
+LEAF_GUARD_RULING = "analyses/M835_director_ruling_leaf_guard_collect.json"
+
+
+def hard_stops(collect):
+    """C1: the stages that end a pass at once. A real run (collect False) uses the full list."""
+    return tuple(x for x in COLLECT_HARD_STOPS if not (collect and x in COLLECT_RELEASED))
+
+
+def collect_cmd(cmd, report_path):
+    """C3: the leaf_guard command of a collect pass writes its report under runs/<ts>/ (never analyses/leaf_guard_report.json). Same script, same rules, no skip flag. A command without --out is returned unchanged plus --out."""
+    cmd = list(cmd)
+    if "--out" in cmd and cmd.index("--out") + 1 < len(cmd):
+        cmd[cmd.index("--out") + 1] = report_path
+        return cmd
+    return cmd + ["--out", report_path]
+
+
+def leaf_guard_finding(stage_id, returncode, report_path, log_path=None):
+    """C2/C7: a failing leaf_guard is a collectable finding only when it is clean: stage `leaf_guard`, rc exactly 1, a report written by this execution that parses, nUnexpected an int > 0 and a non-empty `unexpected` list.
+    Traceback in the log / other rc / unreadable or empty report / nUnexpected != len(unexpected) / any other stage -> None (a hard stop). -> {"nUnexpected", "paths", "report"}."""
+    if stage_id != "leaf_guard" or returncode != 1 or not report_path or not os.path.isfile(report_path):
+        return None
+    try:
+        with open(report_path, encoding="utf-8") as f:
+            rep = json.load(f)
+        n, un = rep["nUnexpected"], rep["unexpected"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if not isinstance(n, int) or isinstance(n, bool) or n <= 0 or not isinstance(un, list) or not un or n != len(un):
+        return None
+    if log_path and os.path.isfile(log_path):
+        with open(log_path, encoding="utf-8", errors="replace") as f:
+            if "Traceback (most recent call last)" in f.read():
+                return None
+    paths = [(u.get("path") or u.get("leaf") or "?") if isinstance(u, dict) else str(u) for u in un[:20]]
+    return {"nUnexpected": n, "paths": [str(x)[:200] for x in paths], "report": os.path.relpath(report_path, ROOT)}
+
+
 def sha(path):
     if not os.path.isfile(path):
         return None
@@ -160,6 +200,7 @@ def main():
     status = {"run": ts, "stages": [], "result": "ok", "runStartedAt": run_started_at}
     rc_final = 0
     cp, k_restored = None, 0
+    collect_nosave = False
     gate_failures = []                                            # M722: plain gate failures recorded by a collect pass
     try:
         if journal is not None and full_run and not skip_ids and not a.skip_unchanged and not a.no_checkpoints:
@@ -206,11 +247,19 @@ def main():
                 senv["XT_RUN_STARTED_AT"] = run_started_at
                 if k_restored > 0:
                     senv["XT_RESUME_RESTORED"] = ",".join(x["id"] for x in stages[:k_restored])      # M722: which stages this run restored from the chain (read by the static preflight anchor check)
+                if a.fresh or a.no_checkpoints:
+                    senv["XT_INGEST_NO_SUBCHECKPOINT"] = "1"      # M835 (R8): --fresh / --no-checkpoints also bypass the sub-checkpoint of ingest_core
                 if collect_token:
                     senv[SP.TOKEN_ENV], senv[SP.DIR_ENV] = collect_token, rd
                 for k, v in (s.get("env") or {}).items():          # per-stage env; "$ROOT" expands to the repo root
                     senv[k] = v.replace("$ROOT", ROOT)
-                r, launch_error = launch(s["cmd"], cwd=ROOT, env=senv, stdout=lf, stderr=subprocess.STDOUT)
+                lg_report, cmd_ = None, s["cmd"]
+                if collect_token and s["id"] == "leaf_guard":              # M835 (C3): the discovery report lives in the run directory; a stale file never counts
+                    lg_report = os.path.join(rd, LEAF_GUARD_COLLECT_REPORT)
+                    if os.path.exists(lg_report):
+                        os.remove(lg_report)
+                    cmd_ = collect_cmd(cmd_, lg_report)
+                r, launch_error = launch(cmd_, cwd=ROOT, env=senv, stdout=lf, stderr=subprocess.STDOUT)
                 if launch_error:
                     lf.write("run_ingest: the stage could not be launched: %s (command %r)\n" % (launch_error, s["cmd"]))
             rec = {"id": s["id"], "rc": r.returncode, "seconds": round(time.time() - t0, 1),
@@ -225,11 +274,16 @@ def main():
             if collect_token and len(SP.load_records(rd)) > n_stops0:          # M610b (Director R2): the stage recorded a stop and withheld (or provisionally passed) its effect
                 rec["collectedStops"] = len(SP.load_records(rd)) - n_stops0
             status["stages"].append(rec)
-            if rec["status"] == "ok" and cp is not None and idx >= k_restored and (not a.collect_stops or (not gate_failures and not SP.load_records(rd))):      # M610b: the state after a stop is provisional; M828 (R6): a collect pass keeps the checkpoints of the clean prefix (stages before its first stop or collected failure: identical to a real run)
+            if collect_token and s["id"] == "leaf_guard":
+                collect_nosave = True                      # M835 (C2 of the design review): the collect command writes its report elsewhere, so this stage and everything after it are never checkpointed in a discovery pass
+            if rec["status"] == "ok" and cp is not None and idx >= k_restored and not collect_nosave and (not a.collect_stops or (not gate_failures and not SP.load_records(rd))):      # M610b: the state after a stop is provisional; M828 (R6): a collect pass keeps the checkpoints of the clean prefix (stages before its first stop or collected failure: identical to a real run)
                 cp.save(s)
-            if rec["status"] == "gate_failed" and collect_token and a.continue_on_gate_failure and s["id"] not in COLLECT_HARD_STOPS:      # M722: a discovery pass records a plain gate failure and goes on, so every stop of the batch is found in one pass (later stages may fail only as a consequence: flagged)
+            lg_finding = leaf_guard_finding(s["id"], r.returncode, lg_report, log) if (rec["status"] == "gate_failed" and collect_token and s["id"] in COLLECT_RELEASED) else None
+            if rec["status"] == "gate_failed" and collect_token and a.continue_on_gate_failure and s["id"] not in hard_stops(True) and (s["id"] not in COLLECT_RELEASED or lg_finding):      # M722: a discovery pass records a plain gate failure and goes on, so every stop of the batch is found in one pass (later stages may fail only as a consequence: flagged)
                 tail_ = open(log, errors="replace", encoding="utf-8").read().splitlines()[-12:]
-                gate_failures.append({"stage": s["id"], "returncode": r.returncode, "log": os.path.relpath(log, ROOT), "afterEarlierFailure": bool(gate_failures), "lastLines": [x[:300] for x in tail_]})
+                gate_failures.append({"stage": s["id"], "returncode": r.returncode, "log": os.path.relpath(log, ROOT), "afterEarlierFailure": bool(gate_failures), "lastLines": [x[:300] for x in tail_],
+                                      **({"collectedFinding": dict(lg_finding, ruling=LEAF_GUARD_RULING, note="C4: acks drafted from this report need their own Director ruling and take effect only when the real-run leaf_guard validates them (masterMd5 bound); nothing here writes an ack or the rules")} if lg_finding else {}),
+                                      **({"possibleConsequenceOf": ["leaf_guard"]} if any(g_["stage"] == "leaf_guard" for g_ in gate_failures) else {})})      # M835 (C6): a failure after a collected leaf_guard may be its consequence
                 rec["status"] = "gate_failed_collected"
                 continue
             if rec["status"] != "ok":
@@ -261,6 +315,12 @@ def main():
             status.setdefault("checkpoint", {})["notes"] = cp.notes[:5]
         if status["result"] == "ok":
             cp.discard()                                          # a green full run needs no chain
+            if not collect_token:
+                try:
+                    import core_subcheckpoint as CSC_
+                    CSC_.discard(ROOT)                                # M835 (R8, review R8-3): the sub-entry is removed only after a green REAL run (a collect pass leaves it for the real run after a rules change)
+                except Exception as ex_:                          # an optimisation: never fails a green run (a toy root without the module, an unreadable store)
+                    print("run_ingest: sub-checkpoint cleanup skipped: %r" % (ex_,), file=sys.stderr)
     if journal is not None:
         declared = {o for st in cfg["stages"] for o in (st.get("outputs") or [])}
         if collect_token:

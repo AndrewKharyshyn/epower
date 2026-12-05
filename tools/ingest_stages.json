@@ -1645,6 +1645,11 @@
     "build_html.js"
    ],
    "verified": true,
+   "reads_prior_state": [
+    "tabtext/_precision_leaves.json",
+    "release_identity.json"
+   ],
+   "reads_prior_state_reason": "M836 (Director ruling 2, analyses/groupA_director_rulings_2026-12-05.json): both are false positives of the .jsx closure walk (a filename mention, no read): tabtext/_precision_leaves.json is written by dump_tabs.js and read by semantic_gate.py, release_identity.json hashes xtrail_dashboard.html (the dependency runs the other way). Exact files, never '*'. tests/synthetic/test_m836_guard_and_matrix.py fails if build_html.js, validate_jsdom.js or xtrail_summary.jsx gain a literal of either name",
    "outputs": [
     "xtrail_dashboard.html"
    ]
@@ -1693,8 +1698,24 @@
     "validate_jsdom.js"
    ],
    "verified": true,
+   "reads_prior_state": [
+    "release_identity.json"
+   ],
+   "reads_prior_state_reason": "M836 (Director ruling 2): false positive of the closure walk; validate_jsdom.js reads only xtrail_dashboard.html and the COHORT_MIN_SUPPORT_DRIVES line of the jsx. Exact file, never '*'",
    "reads": [
     "xtrail_dashboard.html"
+   ]
+  },
+  {
+   "id": "winter_v2_support",
+   "title": "M836 (spec analyses/M836_spec.md; tool M831): REPORT-ONLY support counts of the winter v2 fit set on the final master (counts only, no fit, no prediction metric); writes analyses/M831_v2_support.json; placed after the master and the dashboard are final and before release_identity so the identity covers the file",
+   "cmd": [
+    "python3",
+    "tools/winter_v2_support.py"
+   ],
+   "verified": false,
+   "outputs": [
+    "analyses/M831_v2_support.json"
    ]
   },
   {

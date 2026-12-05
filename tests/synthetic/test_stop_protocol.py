@@ -67,10 +67,11 @@ def main():
         SP.close_token(rd)
         # 6. gate table
         gt = json.load(open(os.path.join(REPO, "analyses", "M610_gate_table.json"), encoding="utf-8"))["gates"]
-        yes = {g["tool"] for g in gt if g["collectable"]}
+        yes = {g["tool"] for g in gt if g["collectable"] and g.get("collectMode") != "runner"}
         assert yes == {"gtr_family_refresh_splice", "gtr_closure_refresh", "urban_week_block", "urban_balance"}, yes
+        assert {g["tool"] for g in gt if g.get("collectMode") == "runner"} == {"leaf_guard"}      # M835 (C8): collected by the runner under the Director ruling, no try_collect hook
         no = {g["tool"] for g in gt if not g["collectable"]}
-        assert {"m338_lhv_splice", "m471_etabus_splice", "m473_splice", "m510_fuel_routemix_splice", "m511_fuel_eligibility_splice", "cold_neutral_context", "ingest_core", "leaf_guard", "release_check"} <= no
+        assert {"m338_lhv_splice", "m471_etabus_splice", "m473_splice", "m510_fuel_routemix_splice", "m511_fuel_eligibility_splice", "cold_neutral_context", "ingest_core", "release_check"} <= no
         for g in gt:
             assert g["reason"], g
         # every converted tool really calls the hook, and no other tool does
