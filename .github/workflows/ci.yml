@@ -110,6 +110,7 @@ jobs:
           python tests/synthetic/test_exposure_odometer.py
           python tests/synthetic/test_scenario_engine.py
           python tests/synthetic/test_scenario_validation.py
+          python tests/synthetic/test_scenario_gate_intervals.py
           python tests/synthetic/test_exposure_scenarios_block.py
           python tests/synthetic/test_stamp_policy_ondemand.py
           python tests/synthetic/test_restart_stage.py

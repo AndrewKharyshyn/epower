@@ -147,8 +147,8 @@ def default_params(state, odo, offset_mode="one", prototype_park=None):
 
 
 # ----------------------------------------------------------------------------------------- simulation ---------------------------------------------------
-def simulate(M, src, tgt_shift, par, src_is_summer_pool, use_transform=True):
-    """src [B,365] source day index per synthetic day; tgt_shift [B,365] or [365] extra ambient shift (C); par dict of scalars or [B] arrays; src_is_summer_pool [B,365] bool (which odometer factor applies)."""
+def simulate(M, src, tgt_shift, par, src_is_summer_pool, use_transform=True, trace=None):
+    """trace (M832, default None): a list that receives, after each synthetic day, a copy of the cumulative accumulators (ahT, ws15, arr_cyc, ah); results are unchanged. src [B,365] source day index per synthetic day; tgt_shift [B,365] or [365] extra ambient shift (C); par dict of scalars or [B] arrays; src_is_summer_pool [B,365] bool (which odometer factor applies)."""
     P, cal, K = M.P, M.cal, M.K
     Bn = src.shape[0]
     p = {k: (np.broadcast_to(np.asarray(v, float), (Bn,)).copy()) for k, v in par.items()}
@@ -271,6 +271,8 @@ def simulate(M, src, tgt_shift, par, src_is_summer_pool, use_transform=True):
             acc["eng_starts"][ix] += P["eng_starts"][sj, j] * fx
             T[ix] = Tcur; t_prev[ix] = t0 + P["dur"][sj, j]; A_prev[ix] = A_e; soc_prev[ix] = P["soc_end"][sj, j]; have[ix] = True
             amp_prev[ix] = amp[ix]; hpk_prev[ix] = hpk[ix]; off_prev[ix] = off[ix]
+        if trace is not None:
+            trace.append({"ahT": acc["ahT"].copy(), "ws15": acc["ws15"].copy(), "arr_cyc": acc["arr_cyc"].copy(), "ah": acc["ahc"] + acc["ahd"]})
     return acc
 
 

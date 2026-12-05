@@ -1,0 +1,258 @@
+{
+ "milestone": "M832",
+ "spec": "analyses/M832_spec.md",
+ "specCommit": "f9bd79ab3093d51164192e1afba4b6461768c4e1",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "scriptSha256": "636ed06d5a2f9ee8bce8eddc265551cf704f161ddf87c710a161032b8c472542",
+ "engineSha256": "a3f1f3a8df886bf014277a7db2f54f5cb7b162d5e3fc936635b65da519e754a0",
+ "freeze": "analyses/M832/freeze.json",
+ "G-S2": {
+  "nCalendarDays": 154,
+  "nDriveDays": 144,
+  "startsBelow15C": {
+   "sim": 189.0,
+   "obs": 156,
+   "relError": 0.2115,
+   "ci95": [
+    0.0918,
+    0.3739
+   ]
+  },
+  "hotShareDiffPoints": {
+   "est": -5.91,
+   "ci95": [
+    -8.4,
+    -3.57
+   ]
+  },
+  "hotShareRelError": -0.1401,
+  "intervalKind": "day-composition interval (conditional on the replayed trajectory, parameters, ambient and EaR; no coverage claim)",
+  "weeklyBlockSensitivity": {
+   "block": 7,
+   "D1": [
+    0.0851,
+    0.4792
+   ],
+   "D2": [
+    -8.0837,
+    -3.5595
+   ],
+   "nDraws": 4000,
+   "seed": 42,
+   "gating": false
+  },
+  "arrCycleAF_Ea50": {
+   "relError": 0.0126,
+   "ci95": [
+    -0.0295,
+    0.0499
+   ]
+  },
+  "bootstrap": {
+   "nDraws": 4000,
+   "droppedZeroObservedStarts": 0,
+   "seed": 42
+  },
+  "gate": "G-S2 in-sample consistency check (full-sample parameters)",
+  "tolerance": {
+   "D3": 0.05,
+   "D1": 0.15
+  }
+ },
+ "G-S2b": {
+  "nCalendarDays": 76,
+  "nDriveDays": 76,
+  "startsBelow15C": {
+   "sim": 153.0,
+   "obs": 151,
+   "relError": 0.0132,
+   "ci95": [
+    -0.0834,
+    0.1439
+   ]
+  },
+  "hotShareDiffPoints": {
+   "est": -2.39,
+   "ci95": [
+    -4.1,
+    -0.88
+   ]
+  },
+  "hotShareRelError": -0.198,
+  "intervalKind": "day-composition interval (conditional on the replayed trajectory, parameters, ambient and EaR; no coverage claim)",
+  "weeklyBlockSensitivity": {
+   "block": 7,
+   "D1": [
+    -0.0881,
+    0.2456
+   ],
+   "D2": [
+    -4.3009,
+    -0.7755
+   ],
+   "nDraws": 4000,
+   "seed": 42,
+   "gating": false
+  },
+  "arrCycleAF_Ea50": {
+   "relError": 0.0104,
+   "ci95": [
+    -0.021,
+    0.0404
+   ]
+  },
+  "bootstrap": {
+   "nDraws": 4000,
+   "droppedZeroObservedStarts": 0,
+   "seed": 42
+  },
+  "gate": "G-S2b May-August fit, September-November score (not a clean hold-out)",
+  "tolerance": {
+   "D1": 0.15,
+   "D2_points": 8.0
+  },
+  "fit": {
+   "drive_MayAug": {
+    "alpha": 0.01175477311868143,
+    "tau_d": 0.837559146384577,
+    "c0": 27.645567806824914,
+    "c1": 0.13590622527140722,
+    "nDrives": 285
+   },
+   "park_MayAug_refit": {
+    "tau_h": 9.2234,
+    "offset_C": -0.2476,
+    "differsBeyondSpecTolerance": false,
+    "nPairs": 269,
+    "nDays": 70
+   },
+   "park_M709_stored": {
+    "tau_h": 9.223,
+    "offset_C": -0.248,
+    "nTrain": 269,
+    "nTest": 327,
+    "nTestDays": 55,
+    "MAE_M2": null,
+    "MAE_persistence": null,
+    "M2_minus_persistence_lt1h": null,
+    "note": "not a clean hold-out: ambient amp/hpk fitted on the whole corpus; model form and gap classes chosen after full-sample results; split confounded with slow polling and the software update"
+   }
+  },
+  "parkPrimary": {
+   "tau_h": 9.223,
+   "offset_C": -0.248,
+   "source": "stored M709 validation_fitMayAug_testSepNov"
+  },
+  "offsetOutsideSpecBracket": true,
+  "ablation": {
+   "fullSample": {
+    "startsSim": 185.0,
+    "D1": 0.2252,
+    "D2": -6.44,
+    "withinBoth": false
+   },
+   "driveMayAugOnly": {
+    "startsSim": 143.0,
+    "D1": -0.053,
+    "D2": -2.28,
+    "withinBoth": true
+   },
+   "parkMayAugOnly": {
+    "startsSim": 196.0,
+    "D1": 0.298,
+    "D2": -6.53,
+    "withinBoth": false
+   },
+   "allMayAug": {
+    "startsSim": 153.0,
+    "D1": 0.0132,
+    "D2": -2.39,
+    "withinBoth": true
+   }
+  },
+  "offsetAndAmplitudeSweep": {
+   "fitted": {
+    "startsSim": 153.0,
+    "D1": 0.0132,
+    "D2": -2.39,
+    "withinBoth": true
+   },
+   "refit": {
+    "startsSim": 153.0,
+    "D1": 0.0132,
+    "D2": -2.39,
+    "withinBoth": true
+   },
+   "0.0": {
+    "startsSim": 148.0,
+    "D1": -0.0199,
+    "D2": -2.29,
+    "withinBoth": true
+   },
+   "0.469": {
+    "startsSim": 141.0,
+    "D1": -0.0662,
+    "D2": -2.2,
+    "withinBoth": true
+   },
+   "1.0": {
+    "startsSim": 134.0,
+    "D1": -0.1126,
+    "D2": -2.09,
+    "withinBoth": true
+   },
+   "2.7": {
+    "startsSim": 103.0,
+    "D1": -0.3179,
+    "D2": -1.41,
+    "withinBoth": false
+   },
+   "autumnAmp_x0.7": {
+    "startsSim": 150.0,
+    "D1": -0.0066,
+    "D2": -2.64,
+    "withinBoth": true
+   },
+   "autumnAmp_x1.3": {
+    "startsSim": 156.0,
+    "D1": 0.0331,
+    "D2": -2.22,
+    "withinBoth": true
+   }
+  },
+  "parameterBootstrap": {
+   "nRequested": 400,
+   "nUsed": 400,
+   "failedFits": 0,
+   "fitsAtParameterBound": 0,
+   "D1_p2.5_50_97.5": [
+    -0.0796,
+    0.0199,
+    0.1192
+   ],
+   "D2_p2.5_50_97.5": [
+    -6.6173,
+    -2.3467,
+    0.6145
+   ],
+   "seed": 42,
+   "resampledDays": 71
+  },
+  "fragility": {
+   "shareBoth": 0.995,
+   "shareStarts": 0.995,
+   "shareHot": 1.0,
+   "mcSE": 0.0035,
+   "fragile": false
+  },
+  "creditIndicators": {
+   "C1_pointWithinTolerances": true,
+   "C2_intervalsInsideToleranceBands": true,
+   "C3_notParameterFragile": true,
+   "C4_support": true,
+   "allHold": true,
+   "note": "indicators only; the credit decision and any wording belong to the research-director (spec s6)"
+  },
+  "observedStartsDays": 50
+ }
+}

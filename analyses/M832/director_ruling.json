@@ -1,0 +1,39 @@
+{
+ "milestone": "M832",
+ "ruling": "research-director M832 final ruling: ACCEPT, restricted S1 for G-S2b only",
+ "evaluatedAt": {
+  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "note": "credit is evaluated once at this master; later reruns never upgrade it"
+ },
+ "basis": "s9.6 re-audit criterion met (analyses/M832/blind_audit.json audit2): 153 simulated starts exact, D2 differs by 0.0013 point, independent 400-draw parameter bootstrap share 1.000 (>= 0.907); C1-C4 hold (gate_intervals.json)",
+ "allowedWording": {
+  "G-S2b": "The replay with May-August-fitted parameters reproduces the Sep-Nov starts below 15 C (relError +0.013, day-composition interval -0.083 to 0.144) and hot share (-2.4 pt, -4.1 to -0.9; relError -0.198) within the pre-registered tolerances, parameter spread beside it. A consistency check on one vehicle, carried mostly by November; weekly-block D1 upper bound 0.246 exceeds the tolerance; not a clean hold-out, not a validation; model-derived.",
+  "G-S2": "In-sample, starts below 15 C fall outside the pre-registered tolerance (relError +0.21, interval 0.09 to 0.37); hot share -5.9 pt (-8.4 to -3.6); cycle Arrhenius factor within tolerance (+0.013). Accepted failure; model-derived."
+ },
+ "forbidden": [
+  "validated",
+  "validation",
+  "skill",
+  "predictive",
+  "hold-out passed"
+ ],
+ "limits": [
+  "not a clean hold-out: amp/hpk and EaR from the whole corpus",
+  "D1 upper bound 0.1439 is 0.006 below the tolerance",
+  "Sep/Oct support thin (12 and 24 observed starts), no per-month claim; Sep and Oct overestimate starts and underestimate hot share by about 3.8 pt",
+  "interval conditional on one chained trajectory, no coverage claim",
+  "park objective not pinned down"
+ ],
+ "coldOutputs": "stay NOT SUPPORTED; S1 does not extend to them; revisit only with a pre-registered winter gate",
+ "acceptedFailureFile": "m832Update appended; failing set stays {G-S2}; a later G-S2b exit from tolerance gives exit 1 and goes to the Director",
+ "deviations": {
+  "D1": "G-S2 drive-day count 148 -> 144",
+  "D2": "ladder outcome 'not evaluable' is not in s6",
+  "D3": "spec s9 written after the outcome",
+  "D4": "EaR value 17.337 (Rev 1 printed 17.58)",
+  "D5": "park refit tau 9.63 / offset -0.379 (plain least squares per the auditor) run as an extra sweep point only; primary stays the stored M709 values",
+  "D6": "drive-fit residual compares the mid-slice temperature (mean of slice start and end) with Tobs (not stated in s2.1)",
+  "D7": "bootstrap day frame: all May-August calendar days of the pair and drive tables; zero-weight days dropped from the fit"
+ },
+ "numbersBoundTo": "analyses/M832/gate_intervals.json, gate_extras.json (never typed)"
+}
