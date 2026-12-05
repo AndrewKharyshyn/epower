@@ -27,7 +27,8 @@ LEAF_RULES = "analyses/leaf_guard_rules.json"      # M827: declared rules of the
 UNTRACKED = {CI_YML, LEAF_RULES}      # M722: outside the data state and the code-like state: an edit of ci.yml between runs (a new test line) must not discard the whole chain. It is tracked through the code hash of the stage that reads/writes it (MASKED_INPUTS), and that stage is rerun_on_resume so its anchor is rewritten after a restore
 MASKED_INPUTS = {"ci_anchor": {CI_YML: r"(--expect-master-md5\s+)[0-9a-f]{32}"}, "leaf_guard": {LEAF_RULES: r"([\s\S]*)"}}      # stage id -> file -> regex whose group 1 is kept and the rest of the match masked (the stage rewrites exactly that value, so it differs before and after the stage)
 ACCEPTED_PATTERN = "analyses/M713/accepted_failure_pattern.json"
-STAGE_INPUTS = {"scenario_refresh": (ACCEPTED_PATTERN,), "leaf_guard_early": (LEAF_RULES,)}      # M828 (audit): decision files that a stage reads by a path built at run time (not a string constant, so the closure walk misses it) and that are outside the data state (ack inputs): hashed raw into that stage's code term
+STAGE_INPUTS = {"scenario_refresh": (ACCEPTED_PATTERN,), "leaf_guard_early": (LEAF_RULES,), "ingest_core": (LEAF_RULES,)}      # M828 (audit): decision files that a stage reads by a path built at run time (not a string constant, so the closure walk misses it) and that are outside the data state (ack inputs): hashed raw into that stage's code term
+DECLARED_READS = "analyses/M835_declared_reads.json"      # M835 (R9): referrers whose comment-only file-name mentions are not reads (the declaration is hashed into the code hash of every stage whose closure holds one)
 NARROWED_MODULES = ("tools/stamp_common.py", "tools/leaf_guard.py")      # M829 (R4a): modules whose code hash, when IMPORTED by a stage (not the stage's own script), covers only the top-level statements that always run plus the definitions the importers can reach (used-symbol view): a pure-check fix (verify_declared; the leaf guard's own check and report code) no longer restarts the data stages that import the module for another function. Anything not provably an attribute use (a bare name, a star import, getattr/globals, a path string, a non-python referrer) hashes the whole file
 _DYNAMIC = {"getattr", "setattr", "globals", "locals", "vars", "eval", "exec", "__import__", "import_module"}
 MAX_BYTES = RJ.MAX_COPY_BYTES
@@ -43,6 +44,21 @@ is_ack_input = RJ.is_ack_input          # M609: single definition shared with th
 
 def is_codelike(rel):
     return is_ack_input(rel) or rel.endswith(SRC_EXT) or rel in CODELIKE_FILES or rel.startswith(CODELIKE_PREFIX) or (rel.startswith("analyses/") and rel.endswith(".md"))
+
+
+def _on_comment_line(text, pos, rel=""):
+    """M835 (R9): True when the line holding offset `pos` is a full-line comment (`//`, `/*`, `*`, `#`). An inline trailing comment or any code on the line is NOT a comment line (fail closed)."""
+    a = text.rfind(chr(10), 0, pos) + 1
+    b = text.find(chr(10), pos)
+    line = text[a:b if b >= 0 else len(text)].strip()
+    if "*/" in line and line.rsplit("*/", 1)[1].strip():
+        return False                                         # code after a closing */ on the same line
+    if line.startswith("*") and not line.startswith("*/"):   # a continuation line counts only inside a block comment that was opened at the start of an earlier line (a `*` line in a template literal is code)
+        opened = max((m.start() for m in re.finditer(r"(?m)^[ 	]*/\*", text[:a])), default=-1)
+        closed = text.rfind("*/", 0, a)
+        if opened < 0 or closed > opened:
+            return False
+    return line.startswith(("//", "/*", "*") + (("#",) if rel.endswith(".sh") else ()))      # `#` is a comment only in shell (a JS #private field or shebang is code)
 
 
 def _h(*parts):
@@ -67,6 +83,7 @@ class Checkpoints:
         self.n = 0                # number of stages in the stored chain so far
         self.dead = False         # the chain ended (a stage could not be checkpointed)
         self.notes = []
+        self.dropped = set()      # M835 (R9): (referrer, target) pairs whose comment-only edge was dropped (listed for the audit)
 
     # ------------------------------------------------------------------ state
     def _sha(self, p):
@@ -109,7 +126,7 @@ class Checkpoints:
         """M610a: the parts of the environment identity, by name (their values joined in this order are the identity)."""
         raw = os.path.join(self.root, "raw")
         listing = sorted((f, os.path.getsize(os.path.join(raw, f)), os.stat(os.path.join(raw, f)).st_mtime_ns) for f in os.listdir(raw)) if os.path.isdir(raw) else []
-        xt = {k: v for k, v in sorted(os.environ.items()) if k.startswith("XT_") and k != "XT_RAW_DIR" and not k.startswith("XT_ACK_") and k not in STAGE_ENV}      # M575: acks are consulted only by the stage that stops on them
+        xt = {k: v for k, v in sorted(os.environ.items()) if k.startswith("XT_") and k != "XT_RAW_DIR" and not k.startswith("XT_ACK_") and not k.startswith("XT_RUN_") and k != "XT_RESUME_RESTORED" and k not in STAGE_ENV}      # M575: acks are consulted only by the stage that stops on them
         import subprocess
         try:                                                   # blobs of the files that stages read from git (leaf_guard git:HEAD, m321 update): a code-only commit does not change them
             head = subprocess.run(["git", "rev-parse", "HEAD:summary_arrays.json", "HEAD:summary_config.json", "HEAD:drive_master.csv"], cwd=self.root, capture_output=True, text=True, timeout=30).stdout
@@ -120,6 +137,25 @@ class Checkpoints:
                 "tool versions": json.dumps(RF._versions(), sort_keys=True, default=str), "git blobs of summary_arrays/summary_config/drive_master at HEAD": head}
 
     # ------------------------------------------------------------------ code hash
+    def declared_referrers(self):
+        """M835 (R9): {referrer: reason} from analyses/M835_declared_reads.json (memoised by size and mtime; a missing or unreadable file declares nothing = the old, broader closure)."""
+        p = os.path.join(self.root, DECLARED_READS)
+        try:
+            st = os.stat(p)
+            k = (st.st_size, st.st_mtime_ns)
+            if getattr(self, "_decl", (None,))[0] != k:
+                with open(p, encoding="utf-8") as f:
+                    self._decl = (k, dict(json.load(f).get("commentOnlyReferrers") or {}))
+                self._refscache.clear()
+                self._closure.clear()
+            return self._decl[1]
+        except (OSError, ValueError, AttributeError, TypeError):
+            if getattr(self, "_decl", (None,))[0] is not None:
+                self._decl = (None, {})
+                self._refscache.clear()
+                self._closure.clear()
+            return {}
+
     def _resolve(self, name, rel_to=None):
         for base in ([os.path.dirname(rel_to)] if rel_to else []) + ["", "tools"]:
             p = os.path.normpath(os.path.join(self.root, base, name))
@@ -172,10 +208,18 @@ class Checkpoints:
                         if r and not r.startswith("raw/"):
                             out.add(r)
         else:
-            for tok in re.findall(r"[\w./\\-]+\.(?:py|jsx|js|sh|md)\b", text):
-                r = self._resolve(tok.replace("\\", "/"), rel)
+            declared = rel in self.declared_referrers()
+            in_code = {}
+            for m in re.finditer(r"[\w./\\-]+\.(?:py|jsx|js|sh|md)\b", text):
+                r = self._resolve(m.group(0).replace("\\", "/"), rel)
                 if r:
                     out.add(r)
+                    if not declared or not r.endswith(".md") or not _on_comment_line(text, m.start(), rel):
+                        in_code[r] = True             # M835 (R9, review R9-2): only .md targets can be dropped; any occurrence outside a full-line comment keeps the edge
+            if declared:
+                dropped = {r for r in out if not in_code.get(r)}
+                self.dropped.update((rel, r) for r in dropped)
+                out = out - dropped
         out.discard(rel)
         return {r for r in out if is_codelike(r) and r not in NO_CODE_HASH}      # data files are covered by the data state, not by the code hash
 
@@ -360,7 +404,7 @@ class Checkpoints:
         text = open(os.path.join(self.root, rel), encoding="utf-8", errors="replace", newline="").read()
         return _h(pattern, re.sub(pattern, r"\g<1><masked>", text))
 
-    def code_hash(self, stage):
+    def code_hash(self, stage, inputs=True):
         narrow = NARROW_VIEWS.get(stage["id"], {})
         files, uses = set(), {}
         for a in stage["cmd"]:
@@ -374,7 +418,10 @@ class Checkpoints:
         masked = [(f, self._masked_sha(f, pat)) for f, pat in sorted(MASKED_INPUTS.get(stage["id"], {}).items()) if os.path.isfile(os.path.join(self.root, f))]
         if masked:
             body = body + masked
-        extra = [(f, RJ._sha(os.path.join(self.root, f))) for f in sorted(STAGE_INPUTS.get(stage["id"], ())) if os.path.isfile(os.path.join(self.root, f))]
+        extra = [(f, RJ._sha(os.path.join(self.root, f))) for f in sorted(STAGE_INPUTS.get(stage["id"], ())) if inputs and os.path.isfile(os.path.join(self.root, f))]
+        decl = self.declared_referrers()
+        if decl and any(f in decl for f in files) and os.path.isfile(os.path.join(self.root, DECLARED_READS)):
+            extra.append((DECLARED_READS, RJ._sha(os.path.join(self.root, DECLARED_READS))))            # M835 (R9): editing the declaration restarts exactly the stages whose closure holds a declared referrer
         if extra:
             body = body + extra
         definition = {k: stage.get(k) for k in ("id", "cmd", "env", "outputs")}
