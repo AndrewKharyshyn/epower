@@ -103,6 +103,7 @@ jobs:
           python tests/synthetic/test_failure_register.py
           python tests/synthetic/test_dry_tail.py
           python tests/synthetic/test_guard_worktree_m829.py
+          python tests/synthetic/test_m836_guard_and_matrix.py
           python tests/synthetic/test_stamp_carried_upstream.py
           python tests/synthetic/test_stamp_basis_registered.py
           python tests/synthetic/test_fuel_flow_alias.py

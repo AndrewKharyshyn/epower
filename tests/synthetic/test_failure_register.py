@@ -34,7 +34,7 @@ def part_real():
     assert "prescan" in cls(REG, "channel_rename_unknown_column")["checks"] and "prescan" in cls(REG, "oil_temperature_dropped")["checks"]
     assert "prescan" in cls(REG, "cadence_regime_stop")["checks"] and "stamp_contract" in cls(REG, "stamp_contradiction_m513")["checks"]
     assert "ack_inputs" in cls(REG, "ack_file_loss_on_recover")["checks"] and "collect_pass" in cls(REG, "leaf_guard_loss")["checks"]
-    assert "open question" in cls(REG, "leaf_guard_loss")["residual"].lower()
+    assert "director ruling 1" in cls(REG, "leaf_guard_loss")["collectPolicy"].lower()          # M836: the open question was ruled on 2026-12-05
     m = FR.matrix(REG, {"prescan": "PASS"})
     assert "channel_rename_unknown_column" in m and "prescan:PASS" in m
     assert FR.main(["--register", os.path.join(REPO, "analyses", "ingest_failure_classes.json")]) == 0
