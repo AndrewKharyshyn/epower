@@ -51,8 +51,13 @@ def _on_comment_line(text, pos, rel=""):
     a = text.rfind(chr(10), 0, pos) + 1
     b = text.find(chr(10), pos)
     line = text[a:b if b >= 0 else len(text)].strip()
-    if line.startswith("/*") and "*/" in line and line.split("*/", 1)[1].strip():
-        return False                                         # code after the closing */ on the same line
+    if "*/" in line and line.rsplit("*/", 1)[1].strip():
+        return False                                         # code after a closing */ on the same line
+    if line.startswith("*") and not line.startswith("*/"):   # a continuation line counts only inside a block comment that was opened at the start of an earlier line (a `*` line in a template literal is code)
+        opened = max((m.start() for m in re.finditer(r"(?m)^[ 	]*/\*", text[:a])), default=-1)
+        closed = text.rfind("*/", 0, a)
+        if opened < 0 or closed > opened:
+            return False
     return line.startswith(("//", "/*", "*") + (("#",) if rel.endswith(".sh") else ()))      # `#` is a comment only in shell (a JS #private field or shebang is code)
 
 

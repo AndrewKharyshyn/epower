@@ -110,6 +110,7 @@ def main():
         write(os.path.join(x, "raw_manifest.json"), json.dumps({"snapshotId": "s", "generatedUtc": "t1", "files": [1]}))
         write(os.path.join(x, "summary_config.json"), json.dumps({"auditMetadata": {"determinism": {"generatedAt": "t1", "n": 1}}}))
         cc = []; assert attempt(x, cc)["hit"] and not cc
+        assert json.loads(read(os.path.join(x, "raw_manifest.json")))["generatedUtc"] == "t1" and json.loads(read(os.path.join(x, "summary_config.json")))["auditMetadata"]["determinism"]["generatedAt"] == "t1", "a hit must keep the CURRENT run's stamps, not restore the earlier ones"
         write(os.path.join(x, "raw_manifest.json"), json.dumps({"snapshotId": "s2", "generatedUtc": "t1", "files": [1]}))
         cc = []; assert not attempt(x, cc)["hit"] and cc
         # 4. corrupt entry (arrays bytes, delta file, missing entry.json) is a miss, never an error

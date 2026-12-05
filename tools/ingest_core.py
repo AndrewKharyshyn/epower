@@ -41,7 +41,7 @@ INHERITED_NOTES = []
 EST_CHANGES = []
 EST_VALIDITY_NOTES = []          # M614 (R1): changes of the mixed-model validity flags are reported here, never a stop
 RECAL = {}
-RUN = {"dir": None}
+RUN = {"dir": None, "raw_dir": None}
 SUB_INFO = {}           # M835 (R8): outcome of the sub-checkpoint of the arrays build (hit / key / notes), copied into the report
 PHASES, _T = [], {"t0": None}
 
@@ -371,6 +371,13 @@ def estimator_gate_keep(prev, arrays, ack=None, run_dir=None):
         raise
 
 
+def _raw_listing(d):
+    """(name, size, mtime_ns) of the effective raw directory (XT_RAW_DIR may point outside the checkout; the environment part of the key lists only ROOT/raw)."""
+    if not d or not os.path.isdir(d):
+        return []
+    return sorted((f, os.path.getsize(os.path.join(d, f)), os.stat(os.path.join(d, f)).st_mtime_ns) for f in os.listdir(d))
+
+
 def step4_arrays(dm, raw_stage, recompute_m119v2):
     import compute_summary_arrays as csa
     import drive_raw_cache as drc
@@ -391,7 +398,7 @@ def step4_arrays(dm, raw_stage, recompute_m119v2):
     # The cache machinery is output-transparent (a hit reproduces the computed tree and result byte for byte; tests/synthetic/test_core_subcheckpoint.py), so it is imported by a built name:
     # the closure walk must not pull tools/ingest_checkpoint.py, release_journal.py and the leaf-guard rules into this stage's code hash (a checkpoint-tooling edit would restart the stage).
     CSC = __import__("core_" + "subcheckpoint")
-    arrays, _info = CSC.run_cached(ROOT, "ingest_core", {"recompute_m119v2": bool(recompute_m119v2), "recompute_energy_mc": True, "newFileSha256": sorted(GATED_SHA.values()), "stagingEntries": sorted(os.listdir(raw_stage)) if os.path.isdir(raw_stage) else []}, build,
+    arrays, _info = CSC.run_cached(ROOT, "ingest_core", {"recompute_m119v2": bool(recompute_m119v2), "recompute_energy_mc": True, "newFileSha256": sorted(GATED_SHA.values()), "rawListing": _raw_listing(RUN.get("raw_dir")), "stagingEntries": sorted(os.listdir(raw_stage)) if os.path.isdir(raw_stage) else []}, build,
                                     watch=prev, enabled=not os.environ.get("XT_INGEST_NO_SUBCHECKPOINT"))
     SUB_INFO.update(_info)
     if (arrays.get("energyUncertaintyMC") or {}).get("recomputeMode") != "fresh":
@@ -417,6 +424,7 @@ def main():
     ACK["reason"] = a.ack_estimator_change
     mark("start")
     ACK["recal"] = a.ack_recalibration
+    RUN["raw_dir"] = a.raw_dir
     import pandas as pd
     report = {"tool": "ingest_core", "started": dt.datetime.now(dt.timezone.utc).isoformat(), "raw_dir": a.raw_dir}
     dm_old = pd.read_csv(os.path.join(ROOT, "drive_master.csv"), low_memory=False)

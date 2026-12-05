@@ -34,7 +34,7 @@ def main():
         write(os.path.join(root, "analyses", "spec.md"), "v1")
         write(os.path.join(root, "lib.js"), "module.exports = 1;\n")
         # (a) declared referrer, comment-only .md mention: editing the spec does not change the stage key; the edge is listed as dropped
-        write(os.path.join(root, "web.js"), "// see analyses/spec.md\n/* analyses/spec.md */\n * analyses/spec.md\nconst l = require('./lib.js');\n")
+        write(os.path.join(root, "web.js"), "// see analyses/spec.md\n/* analyses/spec.md */\n/*\n * analyses/spec.md\n */\nconst l = require('./lib.js');\n")
         h1, cp = hashes(root)
         assert ("web.js", "analyses/spec.md") in cp.dropped and "analyses/spec.md" not in cp.closure("web.js"), cp.dropped
         write(os.path.join(root, "analyses", "spec.md"), "v2")
@@ -49,6 +49,13 @@ def main():
             write(os.path.join(root, "analyses", "spec.md"), "v1"); ha, cpa = hashes(root)
             write(os.path.join(root, "analyses", "spec.md"), "v2"); hb, _ = hashes(root)
             assert ha != hb and "analyses/spec.md" in cpa.closure("web.js"), body
+        # (b2) review findings: code after a closing */ on a `*` line, and a `*` line inside a template literal, keep the edge
+        for body in ("/* c\n */ const t = require('analyses/spec.md');\n", "const t = `\n * analyses/spec.md\n`;\n", " * analyses/spec.md\n"):
+            write(os.path.join(root, "web.js"), body)
+            write(os.path.join(root, "analyses", "spec.md"), "v1"); ha, cpa = hashes(root)
+            assert "analyses/spec.md" in cpa.closure("web.js"), body
+        write(os.path.join(root, "web.js"), "/*\n * analyses/spec.md\n */\nconst a = 1;\n")
+        assert "analyses/spec.md" not in hashes(root)[1].closure("web.js"), "a continuation line inside a real block comment is dropped"
         # (c) not declared: the old, broader closure (comment mention is an edge)
         write(os.path.join(root, "web.js"), "// analyses/spec.md\n")
         write(os.path.join(root, "analyses", "spec.md"), "v1"); ha, _ = hashes(root, declared=False)

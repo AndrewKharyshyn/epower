@@ -61,11 +61,14 @@ def make_key(root, stage_id, args, stages=None):
     cp = ICP.Checkpoints(root, stages)
     stage = next(s for s in stages if s["id"] == stage_id)
     data, aux, sizes = cp.scan()
+    masked = dict(data)                      # the key sees the masked sha; `data` stays the real state (the delta must not treat the volatile files as written by the build)
     for rel, path in VOLATILE.items():
-        if rel in data:
-            data[rel] = stable_sha(root, rel, path)
+        if rel in masked:
+            masked[rel] = stable_sha(root, rel, path)
     env = cp.env_components()
-    key = ICP._h(VERSION, json.dumps(sorted(data.items())), cp.code_hash(stage, inputs=False), ICP._h(*env.values()), json.dumps(args, sort_keys=True, default=str))
+    with open(os.path.abspath(__file__), "rb") as f:
+        own = _sha_bytes(f.read())           # the cache's own code is part of the key (it is outside the stage code hash): a fix to the key logic invalidates old entries
+    key = ICP._h(VERSION, own, json.dumps(sorted(masked.items())), cp.code_hash(stage, inputs=False), ICP._h(*env.values()), json.dumps(args, sort_keys=True, default=str))
     return key, (cp, data, aux, sizes)
 
 
@@ -142,8 +145,8 @@ def run_cached(root, stage_id, args, build_fn, max_bytes=30_000_000, stages=None
         if json.dumps(json.loads(text), **DUMP) != text:
             raise RuntimeError("the result is not stable under the JSON round trip")
         data1, aux1, sizes1 = cp.scan()
-        written = {r: s for r, s in data1.items() if data0.get(r) != s}
-        deleted = sorted(r for r in data0 if r not in data1)
+        written = {r: s for r, s in data1.items() if data0.get(r) != s and r not in VOLATILE}      # review: the volatile stamp files are the current run's, never part of the delta
+        deleted = sorted(r for r in data0 if r not in data1 and r not in VOLATILE)
         if aux1 != aux0:
             raise RuntimeError("a code-like file changed during the build")
         if any(sizes1[r] > max_bytes for r in written):

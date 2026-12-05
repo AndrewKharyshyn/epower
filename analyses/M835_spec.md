@@ -59,3 +59,10 @@ Director (research-director, 2026-12-05): approve with conditions R8-1..R8-6, R9
 - R9-1/R9-2: only `.md` targets are dropped; `#` counts as a comment only in `.sh`; a line with code after `*/` keeps the edge; the dropped (referrer, target) pairs are listed (`Checkpoints.dropped`, test).
 - C-1: a Traceback in the leaf_guard log, or nUnexpected != len(unexpected), is not collected. C-2: a collect pass never checkpoints leaf_guard or any later stage. C-3: C7 is not used: `leaf_guard_early` stays in hard_stops(True) (its non-zero rc ends the pass). C-4: the CHANGELOG states that the `leaf guard` row of ingest_failure_classes.json (second half of C8) is sibling C's.
 Measured effect of R9 (this tree): closure of build_html / semantic_gate / jsdom / release_identity / release_check 232 -> 173 files, static_preflight 258 -> 199.
+
+## Rev 3 (blind audit, analytical-auditor, verdict revise; all findings addressed)
+- Volatile stamp files were part of the saved delta, so a hit restored the earlier stamps over the current run's: the key now uses a masked COPY of the state, the delta excludes the two volatile files (test: a hit keeps the current stamps).
+- Raw directory: the effective `a.raw_dir` listing (name, size, mtime) is a key argument (XT_RAW_DIR may point outside the checkout); the cache module's own bytes are part of the key (it is outside the stage code hash).
+- R9 comment test: a `*` line counts only inside a block comment opened at the start of an earlier line and not yet closed; code after any `*/` on the line keeps the edge (tests: `*/ require(...)`, template-literal `*` line).
+- Known limit, unchanged: the build embeds one `datetime.now` (`_artifactStamps.generatedAt`, compute_summary_arrays.py); a hit returns the earlier run's value. restamp_ingest / stamp_dependencies re-issue the stamps later in the chain and the stage-level checkpoint restore has the same property (M611); the report records `builtAt`. No gate compares the two found.
+- Claim 3 (leaf_guard collect): no break found by the audit.
