@@ -33,7 +33,7 @@ def spec_sha():
 
 
 def frozen_ok():
-    return ("M442 spec sha256 " + spec_sha()) in open("CHANGELOG.md", encoding="utf-8").read(60000)
+    return ("M442 spec sha256 " + spec_sha()) in open("CHANGELOG.md", encoding="utf-8").read()
 
 
 def tables(files, variants, workers=5):

@@ -5,7 +5,7 @@ Reads ONLY the registered result analyses/M767_grade_class_shares.json, pinned b
 percent two decimals, half up on the decimal repr, the frozen M760 rule); every string is written here. The cohort block (E2) is NOT copied (result only, never displayed). The block is computed on the registered corpus (master d514d600..., 717 drives)
 and is NOT refreshed by ingestion (carried). Writes only /gradeClassShares and its artifact stamp in summary_arrays.json (deep-diff guarded). Idempotent.
 Usage: python tools/grade_shares_payload.py [--splice] [--dry-run] [--check]   (no flag = print the block)"""
-import copy, hashlib, json, os, sys
+import copy, hashlib, json, os, re, sys
 from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -49,6 +49,22 @@ def r1(x):
 
 
 FLOORS = {"days": 30, "km": 100.0, "steps": 1000}
+
+
+_STEP_KEY = re.compile(r"^(.+?)_(\d+)_steps$")
+
+
+def _stable_key(k):
+    """M834: 'primary_set_11331_steps' -> 'primary_set' (the registered result embeds the step count in the key)."""
+    m = _STEP_KEY.match(k)
+    return m.group(1) if m else k
+
+
+def _step_count(k):
+    m = _STEP_KEY.match(k)
+    if not m:
+        raise Stop("sensitivity key %r carries no step count" % k)
+    return int(m.group(2))
 
 
 def build(res, pin=SRC_SHA, rel=SRC_REL):
@@ -117,7 +133,8 @@ def build(res, pin=SRC_SHA, rel=SRC_REL):
         "misclassificationPct": {"NASADEM": r1(mis["N"]), "AW3D30": r1(mis["A"]), "GLO-30": r1(mis["G"])},
         "coverage": cov,
         "excludedAbove8pp": {"steps": int(exc["n_steps"]), "belowMinus8": int(exc["below_minus_8"]), "above8": int(exc["above_8"]), "sharePct": r2(exc["share_of_steps_after_masks_pct"])},
-        "fabdemSensitivityStepSharePct": {k: [r2(v) for v in vals] for k, vals in sens.items()},
+        "fabdemSensitivityStepSharePct": {_stable_key(k): [r2(v) for v in vals] for k, vals in sens.items()},   # M834: the step count is no longer part of the key (it changed at every refresh and tripped leaf_guard)
+        "fabdemSensitivityStepCounts": {_stable_key(k): _step_count(k) for k in sens},
         "limits": list(res["limits"]),
         "notes": {
             "lead": "Estimated grade-class shares of the COVERED driving: the share of the %s cloud-step stretches (300 to 900 m, at 8 km/h or more) in each class of the estimated FABDEM step grade, with day-clustered 95 %% intervals. The step-count share is primary; the kilometre-weighted share is a secondary view of the same classes. Selection: consecutive cloud rows at most 120 s apart, no first or last step of a drive, speed 8 km/h or more, then the DEM masks." % format(n_all, ","),

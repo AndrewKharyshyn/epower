@@ -190,7 +190,7 @@ def spec_sha():
 
 
 def frozen_ok():
-    return ("M460 spec sha256 " + spec_sha()) in open("CHANGELOG.md", encoding="utf-8").read(150000)
+    return ("M460 spec sha256 " + spec_sha()) in open("CHANGELOG.md", encoding="utf-8").read()
 
 
 def build(workers=5, smoke_files=None):

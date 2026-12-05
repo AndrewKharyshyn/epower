@@ -1278,5 +1278,35 @@
   "pathTemplate": "_artifactStamps/cloudCrossChecks/upstreamHashes/inputFileMd5/{key}",
   "condition": "lost_leaf_ack",
   "ackFile": "analyses/M830_lost_leaf_ack.json"
+ },
+ {
+  "id": "m834-stamp-carried-to-computed-carriedForward",
+  "rationale": "M834 (Director ruling, analyses/M834_spec.md section 2): a block that moved from carried to computed under its declared producer drops the stamp carry flag; expected only with carried-then-computed stamps, live-master corpusHash, later computedAt and basis evidence in the block body. General rule, replaces per-master pinning for the stamp carry leaves only.",
+  "milestone": "M834",
+  "pathTemplate": "_artifactStamps/{key}/carriedForward",
+  "condition": "stamp_carried_to_computed",
+  "fields": [
+   "carriedForward",
+   "basisNDrives"
+  ]
+ },
+ {
+  "id": "m834-stamp-carried-to-computed-basisNDrives",
+  "rationale": "M834 (Director ruling, analyses/M834_spec.md section 2): a block that moved from carried to computed under its declared producer drops the stamp carry flag; expected only with carried-then-computed stamps, live-master corpusHash, later computedAt and basis evidence in the block body. General rule, replaces per-master pinning for the stamp carry leaves only.",
+  "milestone": "M834",
+  "pathTemplate": "_artifactStamps/{key}/basisNDrives",
+  "condition": "stamp_carried_to_computed",
+  "fields": [
+   "carriedForward",
+   "basisNDrives"
+  ]
+ },
+ {
+  "id": "m834-gradeClassShares-step-count-keys",
+  "rationale": "M834 (Director ruling, section 3): one-shot migration of the fabdemSensitivityStepSharePct keys that embedded the step count to stable keys plus fabdemSensitivityStepCounts; inert after the migration.",
+  "milestone": "M834",
+  "pathTemplate": "gradeClassShares/fabdemSensitivityStepSharePct/{key}/{i}",
+  "condition": "key_step_count_normalised",
+  "maxCount": 15
  }
 ]

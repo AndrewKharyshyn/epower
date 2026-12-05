@@ -38,7 +38,7 @@ def sha_file(p):
 
 
 def frozen_ok(schedule_path):
-    head = open("CHANGELOG.md", encoding="utf-8").read(80000)
+    head = open("CHANGELOG.md", encoding="utf-8").read()
     sched_sha = PS.read(schedule_path)[4]
     return ("PCL1 spec sha256 " + sha_file(SPEC)) in head and sched_sha is not None and ("PCL1 schedule sha256 " + sched_sha) in head
 
