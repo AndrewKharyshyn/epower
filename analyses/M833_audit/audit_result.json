@@ -1,0 +1,378 @@
+{
+ "claim1_reproduced": true,
+ "claim1": {
+  "n_drives": 332,
+  "n_days": 124,
+  "slopes_ci": {
+   "E0": [
+    1.713,
+    0.335,
+    3.254
+   ],
+   "A0": [
+    1.826,
+    0.527,
+    3.191
+   ],
+   "A1": [
+    1.859,
+    0.472,
+    3.429
+   ],
+   "A3": [
+    2.065,
+    0.684,
+    3.637
+   ],
+   "A4": [
+    1.825,
+    0.47,
+    3.379
+   ],
+   "A5": [
+    1.7,
+    0.336,
+    3.304
+   ]
+  }
+ },
+ "claim2_reproduced": true,
+ "claim2": {
+  "n_drives": 288,
+  "n_days": 111,
+  "slopes_ci": {
+   "E0": [
+    0.786,
+    -0.274,
+    2.07
+   ],
+   "A0": [
+    0.898,
+    -0.134,
+    2.101
+   ],
+   "A1": [
+    0.756,
+    -0.323,
+    2.019
+   ],
+   "A3": [
+    0.827,
+    -0.254,
+    2.126
+   ],
+   "A4": [
+    0.786,
+    -0.282,
+    2.05
+   ],
+   "A5": [
+    0.668,
+    -0.437,
+    1.919
+   ]
+  }
+ },
+ "claim3_reproduced": false,
+ "claim3": {
+  "lastDays_match": {
+   "10": "2026-11-18",
+   "12": "2026-11-16",
+   "15": "2026-11-13",
+   "20": "2026-11-06"
+  },
+  "n_excluding_zero_default_rng(PCG64,integers)": {
+   "0": 6,
+   "7": 6,
+   "9": 4,
+   "10": 2,
+   "12": 2,
+   "15": 5,
+   "20": 1
+  },
+  "n_excluding_zero_RandomState_randint": {
+   "0": 6,
+   "7": 6,
+   "9": 3,
+   "10": 2,
+   "12": 0,
+   "15": 5,
+   "20": 2
+  },
+  "claimed": {
+   "0": 6,
+   "7": 5,
+   "9": 0,
+   "10": 0,
+   "12": 0,
+   "15": 1,
+   "20": 1
+  },
+  "drives_days": {
+   "7": [
+    319,
+    117
+   ],
+   "9": [
+    312,
+    115
+   ],
+   "10": [
+    311,
+    114
+   ],
+   "12": [
+    309,
+    112
+   ],
+   "15": [
+    299,
+    109
+   ],
+   "20": [
+    282,
+    104
+   ]
+  }
+ },
+ "concerns": [
+  "N=7 (6 vs 5) and N=15 (5 vs 1) disagree under both RNG implementations; N=9-12 and 20 counts flip with the RNG stream because lower endpoints sit within about 0.0-0.2 mohm/month of zero, so the counts are not robust.",
+  "Claim 3 counts depend on unspecified RNG implementation (Generator.integers vs RandomState.randint) and on the leave-N rule (eligible days only, as specified).",
+  "ens_outlier_v2 has 12 NaN rows in master; none survive the density-csv join (all 332 joined rows are False), so no effect.",
+  "Master duration_s collides with alt csv duration_s; I used the alt csv one as specified.",
+  "Bootstrap resamples calendar days (cluster); no row-level resampling. Slope is a single-period trend; T>=18 subset is a post hoc split, and 6 specs x 7 windows is multiplicity-heavy; zero-crossing flips under day drops indicate fragility, not absence of trend."
+ ],
+ "verdict": "claims 1-2 accept; claim 3 revise (state counts as RNG-dependent or report the intervals, not counts)",
+ "claim3_threeState": {
+  "counts_N0_7_9_10_12_15_20": [
+   6,
+   5,
+   0,
+   0,
+   0,
+   1,
+   1
+  ],
+  "claimed": [
+   6,
+   5,
+   0,
+   0,
+   0,
+   1,
+   1
+  ],
+  "cells_N10_12_15_20": {
+   "10": {
+    "E0": "includesZero",
+    "A0": "withinSeedNoiseOfZero",
+    "A1": "withinSeedNoiseOfZero",
+    "A3": "withinSeedNoiseOfZero",
+    "A4": "withinSeedNoiseOfZero",
+    "A5": "includesZero"
+   },
+   "12": {
+    "E0": "withinSeedNoiseOfZero",
+    "A0": "withinSeedNoiseOfZero",
+    "A1": "withinSeedNoiseOfZero",
+    "A3": "withinSeedNoiseOfZero",
+    "A4": "includesZero",
+    "A5": "includesZero"
+   },
+   "15": {
+    "E0": "withinSeedNoiseOfZero",
+    "A0": "excludesZero",
+    "A1": "withinSeedNoiseOfZero",
+    "A3": "withinSeedNoiseOfZero",
+    "A4": "withinSeedNoiseOfZero",
+    "A5": "withinSeedNoiseOfZero"
+   },
+   "20": {
+    "E0": "withinSeedNoiseOfZero",
+    "A0": "excludesZero",
+    "A1": "withinSeedNoiseOfZero",
+    "A3": "withinSeedNoiseOfZero",
+    "A4": "withinSeedNoiseOfZero",
+    "A5": "includesZero"
+   }
+  },
+  "detail": {
+   "10": {
+    "E0": {
+     "lo": -0.138,
+     "hi": 2.605,
+     "range": 0.067,
+     "band": 0.133,
+     "reading": "includesZero"
+    },
+    "A0": {
+     "lo": 0.02,
+     "hi": 2.575,
+     "range": 0.082,
+     "band": 0.164,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A1": {
+     "lo": -0.131,
+     "hi": 2.633,
+     "range": 0.071,
+     "band": 0.142,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A3": {
+     "lo": 0.043,
+     "hi": 2.746,
+     "range": 0.073,
+     "band": 0.147,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A4": {
+     "lo": -0.111,
+     "hi": 2.623,
+     "range": 0.072,
+     "band": 0.145,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A5": {
+     "lo": -0.241,
+     "hi": 2.505,
+     "range": 0.069,
+     "band": 0.138,
+     "reading": "includesZero"
+    }
+   },
+   "12": {
+    "E0": {
+     "lo": -0.131,
+     "hi": 2.537,
+     "range": 0.068,
+     "band": 0.135,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A0": {
+     "lo": 0.011,
+     "hi": 2.515,
+     "range": 0.076,
+     "band": 0.152,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A1": {
+     "lo": -0.109,
+     "hi": 2.571,
+     "range": 0.061,
+     "band": 0.122,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A3": {
+     "lo": 0.037,
+     "hi": 2.718,
+     "range": 0.045,
+     "band": 0.1,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A4": {
+     "lo": -0.101,
+     "hi": 2.547,
+     "range": 0.05,
+     "band": 0.1,
+     "reading": "includesZero"
+    },
+    "A5": {
+     "lo": -0.227,
+     "hi": 2.415,
+     "range": 0.065,
+     "band": 0.131,
+     "reading": "includesZero"
+    }
+   },
+   "15": {
+    "E0": {
+     "lo": 0.075,
+     "hi": 2.72,
+     "range": 0.143,
+     "band": 0.286,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A0": {
+     "lo": 0.187,
+     "hi": 2.614,
+     "range": 0.084,
+     "band": 0.169,
+     "reading": "excludesZero"
+    },
+    "A1": {
+     "lo": 0.047,
+     "hi": 2.722,
+     "range": 0.115,
+     "band": 0.231,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A3": {
+     "lo": 0.159,
+     "hi": 2.825,
+     "range": 0.123,
+     "band": 0.246,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A4": {
+     "lo": 0.061,
+     "hi": 2.694,
+     "range": 0.113,
+     "band": 0.227,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A5": {
+     "lo": -0.076,
+     "hi": 2.562,
+     "range": 0.116,
+     "band": 0.233,
+     "reading": "withinSeedNoiseOfZero"
+    }
+   },
+   "20": {
+    "E0": {
+     "lo": -0.084,
+     "hi": 2.342,
+     "range": 0.066,
+     "band": 0.132,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A0": {
+     "lo": 0.124,
+     "hi": 2.329,
+     "range": 0.058,
+     "band": 0.116,
+     "reading": "excludesZero"
+    },
+    "A1": {
+     "lo": -0.091,
+     "hi": 2.318,
+     "range": 0.068,
+     "band": 0.136,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A3": {
+     "lo": -0.112,
+     "hi": 2.272,
+     "range": 0.063,
+     "band": 0.126,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A4": {
+     "lo": -0.012,
+     "hi": 2.391,
+     "range": 0.073,
+     "band": 0.146,
+     "reading": "withinSeedNoiseOfZero"
+    },
+    "A5": {
+     "lo": -0.212,
+     "hi": 2.301,
+     "range": 0.07,
+     "band": 0.139,
+     "reading": "includesZero"
+    }
+   }
+  }
+ }
+}

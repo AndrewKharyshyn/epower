@@ -31,6 +31,10 @@ def readings_of(arr):
     oc = dig(arr, ["powerFadeTemperatureSpecs", "decision", "outcome"])
     if oc:
         out["powerFadeTemperatureSpecs.decision"] = oc
+    for k in ("W", "L"):                                                  # M833 spec section 6(b): the computed ladder id of the window sensitivities
+        lid = dig(arr, ["powerFadeWindowSensitivity", "computed", k, "id"])
+        if lid:
+            out["powerFadeWindowSensitivity." + k] = lid
     return out
 
 
