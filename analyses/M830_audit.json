@@ -1,0 +1,29 @@
+{
+ "claim": "M830 refresh on 796-drive master (MD5 ce842f32): M776 Nov/Dec 2026 + totals, M739 strict unlogged 1950.25 km / 342 units, V1 distance bias -0.0615 (718 drives)",
+ "reproduced": {
+  "m776_2026-11": {"obdKm": 908.6, "obdDrives": 187, "obdDays": 30, "cloudOutsideKm": 198.7, "steps": 1058, "g1Km": 3.3, "g2Km": 77.5},
+  "m776_2026-12": {"obdKm": 5.0, "obdDrives": 3, "cloudOutsideKm": 0.0, "g1Km": 0.0, "g2Km": 0.0},
+  "m776_totals": {"obdKm": 11374.4, "cloudOutsideKm": 1826.0, "g1Km": 117.4, "g2Km": 1807.1, "note": "g2 1807.1 exact (claimed 1807.2 = sum of rounded months incl. month-unknown 2.5)"},
+  "m739": {"units": 1265, "strict_units": 1059, "strict_unlogged_units": 342, "strict_unlogged_km": 1950.25, "n_drives": 718, "n_days": 146, "estimate": -0.061457, "ci95": [-0.101535, -0.029484], "median_abs_rel_err": 0.022076}
+ },
+ "agrees": true,
+ "abs_diff": 0.1,
+ "abs_diff_note": "max over claimed figures: 0.1 km (g2 total, rounding). M739 and Nov/Dec agree to the printed precision.",
+ "closed_months_vs_HEAD_717": "May-Oct identical to git HEAD analyses/M776_cloud_monthly.json (E1, E2, steps, days, G1, G2); 'month unknown' identical; no flag. Nov changes 595.8->908.6 km because it was partial on the 717 basis.",
+ "method_concerns": [
+  "M776 window start is ambiguous in spec s3 ('Kyiv start time'). My literal reading (master date+time_start = first logged sample) gives Jun g1/g2 0.7/202.3 vs claimed 0.0/203.0, Oct E2 560.5 vs 560.3 (1516 vs 1512 steps), Oct g1/g2 94.7/901.2 vs 96.2/899.7, totals E2 1825.8, G1 116.5 (+2.5 month-unknown), G2 1805.5. Exact match to every month and total only when the window starts at the file-name timestamp (median 19 s, max 631 s before first sample) and ends at that start + duration_s. Nov/Dec agree under both readings. Max effect 1.5 km/month; the file-name window can end up to 10 min before the logged data end, which the 45 s pad does not cover. Pin the reading in the spec.",
+  "M739 'strict' unit is not defined in spec text. I recovered it only by search: strict = unit cloud km >= 1.0 (1059/1265 units; 342/446 unlogged; 1950.25 of 1984.18 km). The 1 km floor comes from the M729 brief, not M739 Rev 2.1.",
+  "M739 windows = master drives only (2 comparison-only files not windows), unlike M776 (they are windows). 446/1984.18 crude reproduces only with master-only windows; with all raw files 443/1914.6. Inconsistent convention across the two analyses; undocumented in M739 spec.",
+  "M739 'inside export span' for V1 must be whole drive (end <= last odometer sample) to give 718/795; start-only gives 719 (bias -0.0614). The last drive (2026-12-01 08-21-19, 1.9 km) ends after the last odometer row.",
+  "M739 V2 recall not in claim scope; my 0.8478 vs 0.8453 stored (2 drives), not investigated.",
+  "Zero-increment odometer pairs are 'ignored' (skipped as pairs) in my reading; not tested against the alternative of dropping them from the series."
+ ],
+ "language_concerns": [
+  "V1 distance bias is R1 'not met' (CI upper bound -0.029 is within the 0.05 magnitude but lower bound -0.10 exceeds it); 1950.25 km must stay 'lower-biased cloud total', not exposure.",
+  "Claimed G2 total 1807.2 is a sum of rounded months, true value 1807.1."
+ ],
+ "verdict": "accept",
+ "verdict_note": "All stated claims reproduce within rounding; concerns are spec-pinning items, none changes a claimed figure by more than 0.1 km.",
+ "blind_note": "Own code written from specs and data only (scratch dir). I viewed the author's result JSON files (M776/M739 outputs, not code) AFTER my first full M776 and M739 runs, and used them to localise the window-start and 'strict' differences; I did not read tools/*.py or analyses/M776_audit.",
+ "audit_files": ["C:/Users/AndriiKharyshyn/Downloads/X-Trail Investigation/Repo/xtrail-repo/analyses/M830_audit.json", "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/014377932914/scratchpad/win.py", "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/014377932914/scratchpad/m776.py", "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/014377932914/scratchpad/var.py", "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/014377932914/scratchpad/m739.py", "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/014377932914/scratchpad/m739e.py", "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/014377932914/scratchpad/m739f.py"]
+}

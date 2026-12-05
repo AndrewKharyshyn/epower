@@ -66,7 +66,7 @@ try:
         shutil.copy(os.path.join(cmp_.A_DIR, fn), os.path.join(d, fn))
     p = os.path.join(d, "M776_cloud_monthly.json")
     t = open(p, encoding="utf-8").read()
-    open(p, "w", encoding="utf-8", newline="").write(t.replace("1793", "1794", 1))
+    open(p, "w", encoding="utf-8", newline="").write(t + " ")
     try:
         cmp_.load(d)
         raise SystemExit("pin mismatch not detected")
