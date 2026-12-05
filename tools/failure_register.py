@@ -8,7 +8,7 @@ Every failure class seen so far maps to the discovery check(s) that catch it (or
   * the classes required by the owner's brief are present.
 RULE (standing, recorded in the register and in analyses/M829_spec.md): every NEW failure of a real run adds a row (a class, or a stage added to an existing class) in the same change that fixes it. `--runs-dir DIR`
 enforces it: a failure.json whose stage no class names is an error.
-Usage: python tools/failure_register.py [--register FILE] [--runs-dir DIR] [--matrix]      Exit 0 valid, 1 invalid."""
+Usage: python tools/failure_register.py [--register FILE] [--runs-dir DIR] [--matrix] | --coverage [--write]   (M836: class -> discovery layer matrix, analyses/M836_failure_coverage.json)      Exit 0 valid, 1 invalid."""
 import glob, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -110,7 +110,41 @@ def matrix(reg, results=None):
     return "\n".join(lines)
 
 
+COVERAGE_FILE = os.path.join(ROOT, "analyses", "M836_failure_coverage.json")
+LAYERS = ("raw_prescan", "static_preflight", "dry_tail", "collect_pass", "sandbox")
+CHECK_LAYER = {"prescan": "raw_prescan", "static_preflight": "static_preflight", "collect_pass": "collect_pass", "sandbox_preflight": "sandbox"}      # every other check (builtin, test, late, leaf_guard_report) runs in the dry tail
+
+
+def check_layer(cid, check):
+    if cid in CHECK_LAYER:
+        return CHECK_LAYER[cid]
+    return "collect_pass" if check.get("kind") == "discovery" else "dry_tail"
+
+
+def coverage(reg):
+    """M836: script-written matrix class -> discovery layers. A class is covered when at least one of its checks maps to a known layer, or it carries an acceptedException {reason, ruling}. -> dict (deterministic)."""
+    rows, uncovered = [], []
+    for c in reg["classes"]:
+        layers = sorted({check_layer(k, reg["checks"][k]) for k in c.get("checks", []) if k in reg["checks"]}, key=LAYERS.index)
+        exc = c.get("acceptedException")
+        ok = bool(layers) or (isinstance(exc, dict) and (exc.get("reason") or "").strip() and (exc.get("ruling") or "").strip())
+        rows.append({"id": c["id"], "status": c["status"], "layers": layers, "checks": c["checks"], "acceptedException": exc})
+        if not ok:
+            uncovered.append(c["id"])
+    return {"schema": 1, "source": "analyses/ingest_failure_classes.json (script-written by tools/failure_register.py --coverage --write, M836)", "layers": list(LAYERS), "nClasses": len(rows),
+            "uncovered": uncovered, "rows": rows}
+
+
 def main(argv):
+    if argv and argv[0] == "--coverage":
+        cov = coverage(load())
+        if "--write" in argv:
+            with open(COVERAGE_FILE, "w", encoding="utf-8", newline=chr(10)) as f:
+                f.write(json.dumps(cov, indent=1, ensure_ascii=False) + chr(10))
+        for r in cov["rows"]:
+            print("%-38s %-15s %s" % (r["id"], r["status"], ",".join(r["layers"]) or ("EXCEPTION" if r["acceptedException"] else "NONE")))
+        print("coverage: %d classes, %d uncovered" % (cov["nClasses"], len(cov["uncovered"])))
+        return 1 if cov["uncovered"] else 0
     path, runs, show = REGISTER, None, False
     i = 0
     while i < len(argv):
