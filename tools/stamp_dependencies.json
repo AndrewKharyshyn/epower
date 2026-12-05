@@ -546,6 +546,19 @@
     "analyses/M837_basis717_files.json",
     "analyses/M815_pm_peakmin_diagnostic.json"
    ]
+  },
+  "heatSoakDelta": {
+   "producer": "tools/heatsoak_delta.py",
+   "producerStages": [
+    "heatsoak_delta_payload"
+   ],
+   "readsRaw": false,
+   "readsRawManifest": false,
+   "rawNote": "no raw read at ingestion; the block is rebuilt from the tracked per-pair sidecar heatsoak_pair_delta.csv (rebuilt on demand with --rebuild together with the M751 block); refreshed with heatSoakGapSensitivity (M837 D2)",
+   "configSections": [],
+   "inputFiles": [
+    "heatsoak_pair_delta.csv"
+   ]
   }
  }
 }

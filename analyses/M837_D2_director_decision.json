@@ -1,0 +1,16 @@
+{
+ "milestone": "M837",
+ "part": "D2",
+ "decision": "accept",
+ "by": "research-director (Opus)",
+ "flags": "one decision change versus the 717 result escalated and accepted: 12-24 h set C not distinguishable -> material (shift 9.09 pp, CI [1.31, 16.91], n 56 on 56 days)",
+ "needsAndriiSignoff": false,
+ "conditions": [
+  "labelled estimated sensitivity, lower bound, not an article figure; never measured / temperature effect / proven / confirmed / significant",
+  "12-24 h C shown with the script-written verdict and the qualifier: boundary result, interval lower bound near zero, shift equals the full set-A median, below MDE, unadjusted for multiple comparisons, changed from not distinguishable at the 717 basis",
+  "12-24 h B never said to exclude zero",
+  "audit note script-written, references analyses/M837_D2_blind_audit.json",
+  "follow-ups done: rounding sensitivity (12-24 h C stays excluded under truncation), the tool-vs-audit n difference explained by the initial-excess > 0 rule",
+  "re-check the cell at the next refresh before any wording change"
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "milestone": "M837",
+ "part": "D2",
+ "auditor": "analytical-auditor (Sonnet, blind: definitions and data paths only)",
+ "verdictByAuditor": "accept after follow-up (see followUp)",
+ "pairs": {
+  "claimed": 785,
+  "reproduced": 785,
+  "withAmbient": 773
+ },
+ "cells": {
+  "6-12 B": {
+   "tool": {
+    "n": 38,
+    "days": 34,
+    "shiftPp": 6.06,
+    "ci": [
+     1.78,
+     13.94
+    ]
+   },
+   "audit": {
+    "n": 43,
+    "days": 38,
+    "shiftPp": 6.06,
+    "ci": [
+     1.51,
+     13.69
+    ]
+   }
+  },
+  "6-12 C": {
+   "tool": {
+    "n": 53,
+    "days": 48,
+    "shiftPp": 5.56,
+    "ci": [
+     1.6,
+     10.92
+    ]
+   },
+   "audit": {
+    "n": 58,
+    "days": 51,
+    "shiftPp": 5.16,
+    "ci": [
+     1.3,
+     10.5
+    ]
+   }
+  },
+  "12-24 B": {
+   "tool": {
+    "n": 44,
+    "days": 44,
+    "shiftPp": 9.09,
+    "ci": [
+     0.0,
+     15.6
+    ]
+   },
+   "audit": {
+    "n": 47,
+    "days": 47,
+    "shiftPp": 7.38,
+    "ci": [
+     0.0,
+     15.62
+    ]
+   }
+  },
+  "12-24 C": {
+   "tool": {
+    "n": 56,
+    "days": 56,
+    "shiftPp": 9.09,
+    "ci": [
+     1.31,
+     16.91
+    ]
+   },
+   "audit": {
+    "n": 59,
+    "days": 59,
+    "shiftPp": 10.0,
+    "ci": [
+     1.4,
+     16.67
+    ]
+   }
+  }
+ },
+ "agreement": "interval exclusion of zero agrees in all four cells (12-24 h B lower bound 0.0 in both: boundary, not excluded; 12-24 h C excludes zero in both, which is the cell whose decision changed from not distinguishable to material); n larger by 3-5 pairs in the audit (unstated exclusion in the tool, not identified); pm_start rounding rule (round vs truncation) changes 6-12 h B to 3.98 [0.62, 11.75] and 12-24 h B to 6.47 [-1.11, 14.54]",
+ "methodConcerns": [
+  "ratio fragile near zero denominators at 12-24 h and 24 h+; quantised integer temperatures; interval endpoints land on 0.0",
+  "A-B and A-C nested, no multiplicity correction over 6 bins x 2 contrasts; bins tested post hoc",
+  "day clustering on arrival day only; shared drives across days",
+  "shift is a difference between pair sets, not a temperature effect; do not claim excludes-zero for 12-24 h B"
+ ],
+ "followUp": {
+  "explanation": "the tool, like the published heatSoakCarryover, gives a pair a retained fraction only if pm_end_prev - ambient_next > 0; with that rule the audit reproduces n, days and point shifts exactly in all four cells (CI endpoints within 0.1-0.6 pp, bootstrap RNG detail); 785 pairs, 729 with a ratio",
+  "cells": {
+   "6-12 B": [
+    38,
+    34,
+    6.06,
+    [
+     1.9,
+     14.05
+    ]
+   ],
+   "6-12 C": [
+    53,
+    48,
+    5.56,
+    [
+     1.32,
+     11.34
+    ]
+   ],
+   "12-24 B": [
+    44,
+    44,
+    9.09,
+    [
+     0.0,
+     15.48
+    ]
+   ],
+   "12-24 C": [
+    56,
+    56,
+    9.09,
+    [
+     1.31,
+     16.67
+    ]
+   ]
+  },
+  "truncationInsteadOfRounding": {
+   "6-12 B": [
+    5.42,
+    [
+     1.25,
+     12.78
+    ]
+   ],
+   "6-12 C": [
+    4.58,
+    [
+     1.44,
+     10.81
+    ]
+   ],
+   "12-24 B": [
+    7.7,
+    [
+     -0.16,
+     14.6
+    ]
+   ],
+   "12-24 C": [
+    7.7,
+    [
+     2.17,
+     16.34
+    ]
+   ]
+  },
+  "conclusion": "zero-exclusion agrees in all four cells and 12-24 h C stays excluded under truncation; 12-24 h B includes or touches zero (not established as nonzero)"
+ }
+}
