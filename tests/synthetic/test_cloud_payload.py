@@ -121,6 +121,11 @@ if src is not None:
         assert not rule.hits(t), t
     assert "not an article figure" in blk["status"] and "717 drives" in blk["basis"] and "not recomputed with later drives" in blk["basis"]
     assert "measurement error" not in flat
+    # M840: mixed basis, every note carries its own basis label; X3 is the only carried note
+    assert blk["basis"].startswith("mixed basis") and blk["carriedNotes"] == ["x3Ambient"] and set(blk["refreshedNotes"]) == {"x1LoggedDistance", "x2BetweenDriveLogging", "x4Timestamps"}
+    for k in ("x1LoggedDistance", "x2BetweenDriveLogging", "x3Ambient", "x4Timestamps"):
+        lab = blk[k]["basisLabel"]
+        assert lab.startswith("basis: ") and (("carried" in lab and "717 drives" in lab) if k in blk["carriedNotes"] else ("refreshed on 796 drives" in lab)), (k, lab)
 
     # fail closed: a changed source, a missing source, a wrong registered master
     tmp = tempfile.mkdtemp()

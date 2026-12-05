@@ -4250,7 +4250,7 @@ function CloudCrossCheckLogging(){
   const dir=(k,w)=>d[k]==="larger"?"a larger "+w:d[k]==="smaller"?"a smaller "+w:"no distinguishable difference in "+w;
   return (
     <div style={{fontSize:9,color:"#475569",lineHeight:1.6,marginTop:6,paddingTop:6,borderTop:"1px dashed #cbd5e1"}} data-cloud-xcheck="logging">
-      {X.label} Compared with logged drives they have {dir("timeBelow30","time share below 30 km/h")}, {dir("timeAbove80","share above 80 km/h")} and {d.longUnits==="smaller"?"fewer long units":d.longUnits==="larger"?"more long units":"no distinguishable difference in long units"} (descriptive; {["timeBelow30","timeAbove80","longUnits"].every(k=>d[k]==="larger"||d[k]==="smaller")?"day intervals exclude zero":"day-clustered intervals"}; not an effect). Export reconstruction error of the speed-class time shares on {e.validationDrives} logged drives over {e.validationDays} days: median total-variation distance {e.medianTotalVariation} [{(e.ci95Day||[]).join(", ")}]. {X.note}. {C.basis}; {C.status}.
+      {X.label} Compared with logged drives they have {dir("timeBelow30","time share below 30 km/h")}, {dir("timeAbove80","share above 80 km/h")} and {d.longUnits==="smaller"?"fewer long units":d.longUnits==="larger"?"more long units":"no distinguishable difference in long units"} (descriptive; {["timeBelow30","timeAbove80","longUnits"].every(k=>d[k]==="larger"||d[k]==="smaller")?"day intervals exclude zero":"day-clustered intervals"}; not an effect). Export reconstruction error of the speed-class time shares on {e.validationDrives} logged drives over {e.validationDays} days: median total-variation distance {e.medianTotalVariation} [{(e.ci95Day||[]).join(", ")}]. {X.note}. {X.basisLabel||C.basis}; {C.status}.
     </div>
   );
 }
@@ -4270,7 +4270,7 @@ function CloudCrossCheckDistance(){
         <ul style={{margin:"2px 0 0 14px",padding:0}}>{(X.disclosures||[]).map((d,i)=><li key={i}>{d}</li>)}</ul>
         <div>Anchor: difference {X.anchor.differenceKm} km (n = {X.anchor.n}).</div>
       </details>
-      <div>{C.basis}; {C.status}.</div>
+      <div>{X.basisLabel||C.basis}; {C.status}.</div>
     </div>
   );
 }
@@ -4281,7 +4281,7 @@ function CloudCrossCheckThermal(){
     <div style={{fontSize:9,color:"#64748b",margin:"0 0 10px 0",lineHeight:1.6}} data-cloud-xcheck="thermal">
       <div>{A.label}: median {A.median} C [{A.ci95Day.join(", ")}], median absolute difference {A.medianAbs} C, 90th percentile {A.p90Abs} C ({A.nDrives} drives, {A.nDays} days). {A.caveat}.</div>
       <div>{T.label}: median per-drive best {T.medianPerDriveBestS} s, day-bootstrap 95 % interval [{T.dayBootstrapCi95S.join(", ")}] s, pooled {T.pooledS} s ({T.nDrives} drives, {T.nDays} days). Offset convention of the registered source: {T.convention}. {T.note}.</div>
-      <div>{C.basis}; {C.status}.</div>
+      <div>Ambient note {A.basisLabel||C.basis}. Timestamp note {T.basisLabel||C.basis}; {C.status}.</div>
     </div>
   );
 }

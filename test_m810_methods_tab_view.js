@@ -3,19 +3,19 @@
 const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
-// M838 (D2): the thermal pin was re-pinned after the heat-soak gap sensitivity block was recomputed on the 796-drive master (analyses/M837_spec.md D2); M837 (D1): the thermal pin was re-pinned after the peak-convention disclosure was recomputed on the 796-drive master and lost its "(M799)" label (deliberate, analyses/M837_spec.md D1); M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
+// M840: the Overview/Distribution and thermal pins were re-pinned after the cloud cross-check notes were refreshed on the 796-drive master and carry a per-note basis label (analyses/M840_spec.md; text of the cloud notes only). M838 (D2): the thermal pin was re-pinned after the heat-soak gap sensitivity block was recomputed on the 796-drive master (analyses/M837_spec.md D2); M837 (D1): the thermal pin was re-pinned after the peak-convention disclosure was recomputed on the 796-drive master and lost its "(M799)" label (deliberate, analyses/M837_spec.md D1); M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
 const PIN_COMBINED = {
- "all": "8a43dd732f49ac77dd330ef99d530ecd9464e0e9c7ef0f94e0146d2356e12d2c",
- "warm": "6af37ee3c64e975ba70774ba40b7c612a93b134837ea9572379986088e9f49b9",
- "shoulder": "c600f7d132ee4085368c5b0992b22dd47b59feac11d415b8c9214a27ef1b2e31",
- "cold": "d6ea42c21076be1b70984a27afccfb99317ff96ddc97c8a895c528dabdfed654",
- "compare": "dc1b66768ab9b65f08e8260885f5b1b13a6f4932316a7aaaa0ef937bc72885f4"
+ "all": "b8b0a94974cf4313086941825823c29f3a079343be1c89dcbb79804d39e54eb0",
+ "warm": "457355c5ce971ba322c7eaea6671bc8c9e724a7166a71f9b2f795dc3e5daee08",
+ "shoulder": "16332974f901250a5668468bc60254fdb32ed2486862e92f0a9b061fdc5fd73a",
+ "cold": "77a77d6a3793bc3c12247a726c84945257b25db1b87d352f1e517c352667311f",
+ "compare": "9df65bca03e6e68267295a32c53c17561b7489e4652f38427189dde04bc9dbe7"
 };
 const PIN_OTHER = {
  "charts": "5d8d3d4fe0fcc23695920bbb739c575a2677e23e4d4ac9c64bada8fd378690c6",
  "fuel": "1e09aba4ccba2c9233b0044282770d910be1a4eb5ec543053f95f12fa6879c37",
  "highway vs city": "486b509dfd4968822892df5533a4e881da04073005cf8c16bdd48ad397a7d1ef",
- "thermal": "28fce01332a43a1d1fa00eb15d0ad21857f46c7d47fb99db09dfa5b0c81e581a",
+ "thermal": "48c58fa7a5fd37e6ff3375727eeb54810e7719ec10d1a511ace1eb251b7d0114",
  "records": "29030e657b0728af624abb38ff8d057f4c1d484a7a69e0302bdfc7093466137e",
  "health": "c1a9f6d58b4d5315b12d7cfb9613fb842dc57e231590b0bd936f887b7dea4708",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"

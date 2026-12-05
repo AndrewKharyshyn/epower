@@ -27,3 +27,6 @@ By how many seconds does the cloud displayed-speed series lag the OBD speed, is 
 
 ## Language and scope
 Cloud speed is "displayed/logged by the vehicle cloud"; the offset is an estimate with a CI, not a known constant; the lag mixes acquisition, export and sampling differences. No change to any frozen output, payload or figure. Tooling: `tools/mynissan_clock_offset.py`; outputs `analyses/M730_clock_offset.json` and `analyses/M730_clock_offset_drives.csv`. A blind reproduction is requested after the first run (analytical-auditor, definitions in words only).
+
+## Rev 1.1 (M840, documentation only; no rule or number changed)
+Recorded implemented rule for the eligibility screen (Director flag F1 of M840): the match count (at least 8) and the cloud-speed standard deviation (at least 3 km/h) are evaluated at offset 0 in `tools/mynissan_clock_offset.py`. A blind auditor who counts them at each drive's best offset obtains 579 instead of 573 eligible drives on the 796-drive master with the same headline values. The day-bootstrap interval of integer-second medians can have zero width (796 basis [17, 17] s); it reflects the 1 s resolution, not precision. Refreshed on the 796-drive master in M840 (spec `analyses/M840_spec.md`).

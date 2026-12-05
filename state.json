@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-05T19:07:39+00:00",
- "changelog_head": "## M837 (2026-12-05): Group D part 1: batteryVsAmbientPeakConvention refreshed from the 717-drive to the 796-drive master (M817 Rev 3 addendum); heatSoakGapPayload stamp inclusion time",
+ "generated_utc": "2026-12-05T22:31:30+00:00",
+ "changelog_head": "## M840 (2026-12-06): cloudCrossChecks refreshed to the 796-drive master for notes X1 (M766 Rev 3, per-drive control), X2 (M739) and X4 (M730); X3 (M734) stays carried at 717; the block is now mixed-b",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -11,10 +11,10 @@
   "top_level_keys": 241,
   "meta_totalDrives": 796,
   "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "97f92469513543e0745a4880a9c6eb7c"
+  "md5": "4915383fc38480c3ec18d15ef6683bde"
  },
  "raw": {
-  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\.claude\\worktrees\\m837-refresh-carried-d4383a\\raw",
+  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\.claude\\worktrees\\m840-cloud-xchecks-d49aca\\raw",
   "csv_files_on_disk": 807,
   "manifest": {
    "snapshotId": "2026-12-03_0a25bc53acdd3a29",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "bc10577b",
+  "head": "df223298",
   "dirty": true
  },
  "python": "3.12.10"

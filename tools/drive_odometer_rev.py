@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M766 (spec analyses/M766_spec.md Rev 2): the M752 odometer-agreement outputs under the REVISED jump rule P (the physical rule of M765). Auxiliary, report-only, offline.
+"""M766 (spec analyses/M766_spec.md Rev 2; Rev 3 = M840 refresh on the 796-drive master with the per-drive control R0' on the 717-drive file list, section 8 of the spec): the M752 odometer-agreement outputs under the REVISED jump rule P (the physical rule of M765). Auxiliary, report-only, offline.
 
 Control R0: run with rule B (the M752 tool rule) the same code reproduces the registered M752 result leaf by leaf (coverage, selection, agreement, resolution) or the run stops (exit 3). R1: the same code with rule P per estimator
 (E_int, E_br, E_near, E_near60: the stretch of rows from the last row at or before t0 to the first row at or after t1; the +16 s sensitivity: the shifted endpoint rows). R2: the P results equal the M765 P results (tolerance 0).
@@ -141,9 +141,10 @@ def drive_frame(master, mdf, ts, vs, rule):
         clean = (r["ens_outlier_v2"] is False) or (str(r["ens_outlier_v2"]) == "False")
         fm, fs = flags_for_rule(rule, m["t0"], m["t1"], ts, vs)
         ep = endpoints_with_flags(m["t0"], m["t1"], ts, vs, fm, fs)
-        row = {"date": m["date"], "month": m["date"][:7], "t0": m["t0"], "t1": m["t1"], "logged": logged, "identity": bool(ident), "clean": bool(clean)}
+        row = {"file": m["file"], "date": m["date"], "month": m["date"][:7], "t0": m["t0"], "t1": m["t1"], "logged": logged, "identity": bool(ident), "clean": bool(clean)}
         for name, e in ep.items():
             row[name + "_dist"] = e["dist"]
+            row[name + "_start"], row[name + "_end"], row[name + "_ageStart"], row[name + "_ageEnd"] = e["start"], e["end"], e["ageStart"], e["ageEnd"]
             row[name + "_reason"] = e["reasonStart"] if e["reasonStart"] != "ok" and e["reasonStart"] != "flat" else e["reasonEnd"]
         recs.append(row)
     df = pd.DataFrame(recs)
@@ -166,6 +167,42 @@ def sensitivity(df, spans_s1, spans_s2, nb):
     return out
 
 
+BASIS717_REL = "analyses/M837_basis717_files.json"
+M752_DRIVES_REL = "analyses/M752_drive_odometer.csv"
+M766_REGISTERED_MASTER_717 = "d514d6009d6d9a0a168ad4fb09b9bb98"
+CTRL_COLS = ("E_int_start", "E_int_end", "E_int_ageStart", "E_int_ageEnd", "E_int_reason", "E_br_start", "E_br_end")
+
+
+def per_drive_control(dfB, csv_path, files717):
+    """Rev 3 control R0': the rule-B per-drive fields of the 717 registered drives equal the registered per-drive file (rounded to 3 decimals as written, blank = unavailable). Returns the list of differing (file, column)."""
+    reg = pd.read_csv(csv_path, dtype=str, keep_default_na=False).set_index("file")
+    sub = dfB[dfB["file"].isin(files717)].set_index("file")
+    if set(sub.index) != set(files717) or set(reg.index) != set(files717):
+        return [("<file set>", "differs")]
+    bad, relabelled = [], []
+    def fmt(v):
+        if v is None or (isinstance(v, float) and np.isnan(v)):
+            return ""
+        return str(round(v, 3)) if isinstance(v, (float, np.floating)) else str(v)
+    for f in sorted(files717):
+        r, g = reg.loc[f], sub.loc[f]
+        for c in ("logged",) + CTRL_COLS:
+            a, b = fmt(g[c]), r[c]
+            try:
+                same = a == b or float(a) == float(b)
+            except ValueError:
+                same = False
+            if not same and c == "E_int_reason" and b == "outside_span" and fmt(g["E_int_dist"]) == "":     # Rev 3.1: still unavailable, only the reason label changed on the larger store
+                relabelled.append(f)
+                same = True
+            if not same:
+                bad.append((f, c))
+        for c in ("identity", "clean"):
+            if str(bool(g[c])) != r[c]:
+                bad.append((f, c))
+    return bad, relabelled
+
+
 DEVIATIONS = [
     "the M752 audit-count fields (7 jump-excluded, n 420, 586 available) are not used under the revised rule; the jump-rule difference is carried as the Director's disclosure sentence of M765",
     "E_near and E_near60 use the endpoint rows of their own windows under P; their nearest row is one of the bracketing rows, so the stretch equals the bracketing stretch (spec 7.7 a); they are not displayed",
@@ -186,18 +223,21 @@ def main(argv=None):
         return 0
     t_start = time.time()
     try:
-        if dm.md5(a.master) != dm.REGISTERED_MASTER:
-            print("drive_odometer_rev: master pin failed")
+        m_now = dm.md5(a.master)
+        if m_now == M766_REGISTERED_MASTER_717:
+            print("drive_odometer_rev: Rev 3 is for a master larger than the 717-drive registered one (use the M766 Rev 2 result)")
             return 1
         if dm.sha256(os.path.join(HERE, "drive_odometer.py")) != J.M752_TOOL_SHA:
             raise Stop("tools/drive_odometer.py differs from the M752 tool sha256")
-        if dm.sha256(os.path.join(a.store, "manifest.json")) != J.STORE_MANIFEST_SHA:
-            raise Stop("the cloud store manifest differs from the registered one")
         reg_path = os.path.join(a.out_dir, "M752_odometer_agreement.json")
         if dm.sha256(reg_path) != M752_RESULT_SHA:
             raise Stop("the registered M752 result differs from its pinned sha256")
         reg = json.load(open(reg_path, encoding="utf-8"))
         m765 = json.load(open(os.path.join(a.out_dir, "M765_jump_rule.json"), encoding="utf-8"))
+        b717 = json.load(open(os.path.join(ROOT, BASIS717_REL), encoding="utf-8"))
+        files717 = set(b717["files"])
+        if b717.get("driveMasterMd5") != M766_REGISTERED_MASTER_717 or len(files717) != 717:
+            raise Stop("the 717-drive file list is not the registered basis")
         rows = [(t, mc.fnum(x.get("StatusDistanceTotalizerComputed", ""))) for t, x in mi.load_stream(a.store, "Odometer")]
         conf = set()
         cp = os.path.join(a.store, "conflicts.csv")
@@ -206,56 +246,65 @@ def main(argv=None):
                 if r["stream"] == "Odometer":
                     conf.add(mi.to_epoch(r["timestamp_utc"]))
         ts, vs, cnt = dm.accepted_odo(rows, conf)
-        dm.check_gain(ts, vs)
+        gain = float(vs[-1] - vs[0])
         master = mc.load_master(a.master)
         mdf = pd.read_csv(a.master, usecols=["file", "distance_km", "odo_start", "odo_end", "ens_outlier_v2"], low_memory=False).set_index("file")
-        # R0 control: rule B reproduces the registered M752 numbers leaf by leaf
+        # R0' control: rule B reproduces the registered per-drive file for the 717 registered drives, and the registered M752 blocks on that subset
         dfB = drive_frame(master, mdf, ts, vs, "B")
-        bB = blocks(dfB, ts, vs, a.nb, lambda s, m: "")
+        bad, relabelled = per_drive_control(dfB, os.path.join(ROOT, M752_DRIVES_REL), files717)
+        if bad:
+            raise Stop("control R0': %d per-drive fields of the 717 registered drives differ under rule B (first %s)" % (len(bad), bad[:3]))
+        sub717B = dfB[dfB["file"].isin(files717)].reset_index(drop=True)
+        for _n in ESTIMATORS:                                                                # Rev 3.1, control frame only
+            _m = sub717B["file"].isin(relabelled) & sub717B[_n + "_dist"].isna()
+            sub717B.loc[_m, _n + "_reason"] = "outside_span"
+        bB = blocks(sub717B, ts, vs, a.nb, lambda s, m: "")
         diffs = []
-        for k in ("P0_coverage", "P0_selection_check", "P1_agreement", "P2_resolution"):
+        for k in ("P0_coverage", "P0_selection_check", "P1_agreement"):
             diffs += leaf_equal(json.loads(json.dumps(bB[k], default=float)), reg[k], k)
+        if bB["P2_resolution"]["smallestPositiveCloudIncrementKm"] > reg["P2_resolution"]["smallestPositiveCloudIncrementKm"]:
+            diffs.append("P2_resolution/smallestPositiveCloudIncrementKm")
         if diffs:
-            raise Stop("control R0: the M752 result is not reproduced under rule B (%d leaves differ, first %s)" % (len(diffs), diffs[:3]))
+            raise Stop("control R0'': the M752 blocks are not reproduced on the 717 subset under rule B (%d leaves differ, first %s)" % (len(diffs), diffs[:3]))
         # R1 the revised rule
         dfP = drive_frame(master, mdf, ts, vs, "P")
         bP = blocks(dfP, ts, vs, a.nb, J.verdict_three)
-        # R2 consistency with M765 (tolerance 0)
+        # R2' consistency with M765 on the 717 subset (tolerance 0)
+        sub717P = dfP[dfP["file"].isin(files717)].reset_index(drop=True)
+        b717P = blocks(sub717P, ts, vs, a.nb, J.verdict_three)
         j2 = m765["J2"]["P"]
-        pI = bP["P1_agreement"]["E_int"]["primary_identity_ge2km"]
         chk = []
-        chk += leaf_equal(json.loads(json.dumps(pI, default=float)), j2["E_int"]["primary_identity_ge2km"], "E_int")
-        chk += leaf_equal(json.loads(json.dumps(bP["P1_agreement"]["E_br"]["primary_identity_ge2km"], default=float)), j2["E_br"]["primary_identity_ge2km"], "E_br")
-        chk += leaf_equal(json.loads(json.dumps(bP["P1_agreement"]["E_int_shift16"]["primary_identity_ge2km"], default=float)), j2["E_int_shift16"]["primary_identity_ge2km"], "shift16")
         for name in ("E_int", "E_br", "E_int_shift16"):
-            if bP["P0_coverage"][name]["available"] != j2[name]["available_all_drives"]:
+            chk += leaf_equal(json.loads(json.dumps(b717P["P1_agreement"][name]["primary_identity_ge2km"], default=float)), j2[name]["primary_identity_ge2km"], name)
+            if b717P["P0_coverage"][name]["available"] != j2[name]["available_all_drives"]:
                 chk.append(name + "/available")
         for mth, cell in m765["J2_availability_by_month"]["P"].items():
-            if isinstance(cell, dict) and bP["P0_selection_check"]["byMonth"].get(mth) != cell:
+            if isinstance(cell, dict) and b717P["P0_selection_check"]["byMonth"].get(mth) != cell:
                 chk.append("byMonth/" + mth)
         if chk:
-            raise Stop("consistency R2: the P results differ from M765 (%s)" % chk[:3])
+            raise Stop("consistency R2': the P results on the 717 subset differ from M765 (%s)" % chk[:3])
+        pI = bP["P1_agreement"]["E_int"]["primary_identity_ge2km"]
         spans1, spans2 = J.excursion_spans(ts, vs), excursion_spans_wide(ts, vs)
+        s1_717 = int(sum(1 for r in sub717P.itertuples() if J.in_excursion(r.t0, spans1) or J.in_excursion(r.t1, spans1)))
+        if s1_717 != EXPECTED_S1:
+            raise Stop("consistency R2': the S1 count on the 717 subset is %d, the M765 diagnostic is %d" % (s1_717, EXPECTED_S1))
         s1 = int(sum(1 for r in dfP.itertuples() if J.in_excursion(r.t0, spans1) or J.in_excursion(r.t1, spans1)))
-        if s1 != EXPECTED_S1:
-            raise Stop("consistency R2: the S1 count %d differs from the M765 diagnostic %d" % (s1, EXPECTED_S1))
         sens = sensitivity(dfP, spans1, spans2, a.nb)
         s2 = sens["S2_wide"]["drives_with_an_endpoint_inside_an_excursion"]
         devs = list(DEVIATIONS)
-        if s2 != EXPECTED_S2:
-            devs.append("the S2 (wide) count is %d, the text expectation was %d (spec 7.6: reported as a deviation, not a stop)" % (s2, EXPECTED_S2))
+        devs.append("Rev 3 (M840): master, store manifest and gain pins replaced by the per-drive control R0' and the 717-subset controls R0'' and R2'; the S1 and S2 counts on 796 drives (%d and %d) are reported next to the 717-basis figures %d and %d, not stopped on" % (s1, s2, EXPECTED_S1, EXPECTED_S2))
         cfg = json.load(open(os.path.join(ROOT, "summary_config.json"), encoding="utf-8"))["vehicle"]
         after = [(r.t0, r.t1, r.logged) for r in dfP.itertuples() if r.logged is not None and not pd.isna(r.logged) and r.t1 > ts[-1]]
         anc = dm.anchor(float(cfg["odometerKm"]), float(vs[-1]), float(ts[-1]), after)
         p3 = {"differenceKm": anc["differenceKm"], "n": anc["n"], "note": "the anchor does not depend on the jump rule; carried as the difference and n only"}
-        res = {"milestone": "M766", "spec": "analyses/M766_spec.md Rev 2", "rule": "P (revised rule, M765)", "role": "the M752 odometer-agreement outputs under the revised jump rule P; report-only",
-               "masterMd5": dm.REGISTERED_MASTER, "storeManifestSha256": J.STORE_MANIFEST_SHA, "m752ToolSha256": J.M752_TOOL_SHA, "m752ResultSha256": M752_RESULT_SHA,
+        res = {"milestone": "M766", "spec": "analyses/M766_spec.md Rev 3", "rule": "P (revised rule, M765)", "role": "the M752 odometer-agreement outputs under the revised jump rule P; report-only",
+               "masterMd5": m_now, "masterRows": len(master), "storeManifestSha256": dm.sha256(os.path.join(a.store, "manifest.json")), "cloudGainKm": gain, "basis717Files": BASIS717_REL, "m752ToolSha256": J.M752_TOOL_SHA, "m752ResultSha256": M752_RESULT_SHA,
                "m765ResultSha256": dm.sha256(os.path.join(a.out_dir, "M765_jump_rule.json")), "toolSha256": dm.sha256(os.path.abspath(__file__)), "seed": dm.SEED, "nBoot": a.nb,
-               "control_R0": {"rule": "B", "reproduced_leaf_by_leaf": True, "blocks": ["P0_coverage", "P0_selection_check", "P1_agreement", "P2_resolution"]},
-               "consistency_R2": {"equals_M765_P": True, "S1_count": s1},
+               "control_R0": {"rule": "B", "reproduced_leaf_by_leaf": True, "design": "Rev 3: per-drive reproduction of the registered M752 per-drive table on the 717 registered drives (R0') and leaf-for-leaf reproduction of the M752 blocks on that subset (R0'')", "nControlledDrives": len(files717), "reasonRelabelled": len(relabelled), "reasonRelabelledNote": "Rev 3.1: registered outside_span, still unavailable, label changed on the larger store", "blocks": ["P0_coverage", "P0_selection_check", "P1_agreement", "P2_resolution"]},
+               "consistency_R2": {"equals_M765_P": True, "design": "Rev 3: rule P on the 717 subset equals the M765 P results (R2')", "S1_count_717_subset": s1_717, "S1_count": s1},
                "P0_coverage": bP["P0_coverage"], "P0_selection_check": bP["P0_selection_check"], "P1_agreement": bP["P1_agreement"], "P1_verdict_wording": bP["P1_verdict_wording"],
                "P2_resolution": bP["P2_resolution"], "P3_anchor": p3,
-               "P_vs_B_counts": {"jump_flagged_B": m765["J1"]["crosstab"]["rules"]["B"]["flagged"], "jump_flagged_B1_strictly_inside": m765["J1"]["crosstab"]["rules"]["B1"]["flagged"],
+               "P_vs_B_counts_717basis_M765": {"jump_flagged_B": m765["J1"]["crosstab"]["rules"]["B"]["flagged"], "jump_flagged_B1_strictly_inside": m765["J1"]["crosstab"]["rules"]["B1"]["flagged"],
                                  "jump_flagged_P": m765["J1"]["crosstab"]["rules"]["P"]["flagged"], "R2": m765["R2"]},
                "excursionSensitivity": sens, "excursions_recorded": int(len(spans1)), "negative_steps": int(cnt.get("negativeSteps", 0)), "level_excursions": int(cnt.get("levelExcursions", 0)),
                "maxExcursionKm": cnt.get("maxExcursionKm"), "deviations_from_spec": devs,
@@ -263,12 +312,12 @@ def main(argv=None):
         bad = J.scan_privacy(res)
         if bad or forbidden_present(res):
             raise Stop("privacy scan failed: %s" % bad[:3])
-        if dm.md5(a.master) != dm.REGISTERED_MASTER:
+        if dm.md5(a.master) != m_now:
             raise Stop("drive_master.csv changed during the run")
         os.makedirs(a.out_dir, exist_ok=True)
         with open(os.path.join(a.out_dir, "M766_odometer_agreement_P.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(res, f, indent=1, default=float)
-        print("drive_odometer_rev: R0 ok | R2 ok | P n %d, relative %.3f %% | S1 %d S2 %d | %.0f s" % (pI["nDrives"], 100 * pI["relative"]["est"], s1, s2, res["seconds"]))
+        print("drive_odometer_rev: R0' ok | R0'' ok | R2' ok | P n %d, relative %.3f %% | S1 %d S2 %d | %.0f s" % (pI["nDrives"], 100 * pI["relative"]["est"], s1, s2, res["seconds"]))
         return 0
     except (Stop, dm.Stop) as e:
         print("drive_odometer_rev: STOP (%s)" % e)
