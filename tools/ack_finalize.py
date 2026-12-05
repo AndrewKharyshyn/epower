@@ -62,7 +62,7 @@ def propose(kind, target, body, run_dir, master_md5, gate=None, root=ROOT):
     if not (rel == "runs" or rel.startswith("runs/")):
         raise Refused("a draft must live under runs/ (got %s)" % rel)
     draft = {"schema": 1, "proposed": True, "active": False, "kind": kind, "gate": gate, "target": target.replace(os.sep, "/"), "masterMd5": master_md5,
-             "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "body": body,
+             "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="microseconds"), "body": body,
              "next": "needs a recorded Director ruling, then: python tools/ack_finalize.py finalize <this file> --ruling analyses/<ruling>.json"}
     draft["draftSha256"] = draft_digest(draft)
     d = os.path.join(run_dir, "ack_proposed")

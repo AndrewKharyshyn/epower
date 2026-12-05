@@ -116,7 +116,7 @@ def ruling_for(root, draft, md5, name="M999_director_ruling.json", decided="2999
     d = json.load(open(draft, encoding="utf-8"))
     w(os.path.join(root, "analyses", name), json.dumps({"approvedDrafts": [{"draftSha256": d["draftSha256"], "target": d["target"], "masterMd5": md5, "decidedAt": decided}]}))
     git(root, "add", "analyses/" + name)
-    git(root, "commit", "-q", "-m", "ruling " + name)
+    git(root, "commit", "-q", "--allow-empty", "-m", "ruling " + name)
     return "analyses/" + name
 
 
