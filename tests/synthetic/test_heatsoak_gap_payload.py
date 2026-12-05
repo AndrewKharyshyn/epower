@@ -77,13 +77,13 @@ for s in ("A", "B", "C"):
 assert "kShiftVsA" not in blk["tau"]["A"] and blk["tau"]["B"]["kShiftVsA"] == 0.015 and blk["tau"]["C"]["verdictK"] == "small"
 assert blk["overall"] == res["overall"]
 # labels and staleness
-assert blk["staleness"] == {"carried": True, "corpusDrives": 717, "refreshedAt": None}
-assert "registered corpus of 717 drives" in blk["basis"] and "later drives are not included" in blk["basis"] and M[:8] in blk["basis"]
+assert blk["staleness"] == {"carried": False, "corpusDrives": 796, "refreshedAt": "M837"}
+assert "corpus of 796 drives" in blk["basis"] and "recomputed once at M837" in blk["basis"] and M[:8] in blk["basis"] and hp.GAP_TABLE_SHA[:8] in blk["basis"]
 assert blk["setLabels"]["A"] == "all pairs, registered corpus" and "published" not in blk["setLabels"]["A"]
-assert "not an article figure" in blk["status"] and "not refreshed by ingestion" in blk["status"]
+assert "not an article figure" in blk["status"] and "not re-run at every ingestion" in blk["status"]
 for k in ("estimated", "lower bound", "sensitivity", "no OBD record"):
     assert k in json.dumps(blk), k
-assert "cloud coverage" in blk["notes"]["setB"] and "not leaf-exactly" in blk["notes"]["audit"]
+assert "cloud coverage" in blk["notes"]["setB"] and "M837_D2_blind_audit" in blk["notes"]["audit"] and "boundary result" in blk["notes"]["audit"]
 
 rule = [r for r in LG.RULES if r.rid == "M758-heatsoak-gap-wording"][0]
 for t in strings(blk):
@@ -167,3 +167,8 @@ if real is not None:
     for t in strings(rb):
         assert not rule.hits(t), t
 print("test_heatsoak_gap_payload: OK")
+
+# M837 Director condition: a material cell whose shift is below its own minimum detectable shift carries the qualifier; one above it keeps the plain word
+assert hp.verdict_word({"verdict": "material", "shiftPp": 9.09, "mdePp": 11.27, "ci95Pp": [1.31, 16.91]}) == hp.MATERIAL_BOUNDARY
+assert hp.verdict_word({"verdict": "material", "shiftPp": 8.1, "mdePp": 5.0, "ci95Pp": [2.85, 17.97]}) == "material"
+print("test_heatsoak_gap_payload M837 additions OK")

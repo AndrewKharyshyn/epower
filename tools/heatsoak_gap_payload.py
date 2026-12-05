@@ -4,18 +4,20 @@
 Reads ONLY the registered result analyses/M756_rerun/M751_heatsoak_gap_sensitivity.json, pinned by sha256 (a mismatch or a missing file writes nothing and exits 3).
 Every number is copied from a registered field (tolerance 0); every string is written here except the registered overall wording (copied, spec 7.5/R2) and the registered verdict words.
 Single displayed basis (spec 7.1): the M756 rerun on the M755 ambient basis. Sets shown: B and C, C first; C1 is left out (spec 7.3).
-The block is computed on the registered corpus (master d514d600..., 717 drives) and is NOT refreshed by ingestion (carried; spec 7.2). It never fails a gate on a stale basis.
+M837 D2 (analyses/M837_spec.md Rev 2): the block is recomputed once on the 796-drive master ce842f32 (gap table analyses/M837_cloud_gaps_796.csv; result analyses/M837_rerun/); it is NOT re-run at every ingestion (the next ingestion marks it carried at the 796 basis). It never fails a gate on a stale basis.
 R1 (spec 7.6): the displayed set-A 6-12 h median must equal the live heatSoakCarryover 6-12 h median in summary_arrays.json while the live master is the registered one.
 Writes only /heatSoakGapSensitivity and its artifact stamp in summary_arrays.json (deep-diff guarded). Idempotent.
 Usage: python tools/heatsoak_gap_payload.py [--splice] [--dry-run] [--check]   (no flag = print the block)"""
 import copy, hashlib, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SRC_REL = "analyses/M756_rerun/M751_heatsoak_gap_sensitivity.json"
-SRC_SHA = "2ea781c96575569d89d7733c8931c9fcdc8eb0d90866a31e31e587b603b23c8c"
-REGISTERED_MASTER = "d514d6009d6d9a0a168ad4fb09b9bb98"
-GAP_TABLE_SHA = "d1d3f8e9da732e7c58212c3bcf5718e05304a186df4f45e567d8799c704d159f"
+SRC_REL = "analyses/M837_rerun/M751_heatsoak_gap_sensitivity.json"
+SRC_SHA = "2d94286d44a180269602b9a59d3c032d7431a0110a23eda7519140cb54097f2e"
+REGISTERED_MASTER = "ce842f32d43aa213a46a3d45bb0b0248"
+N_DRIVES = 796
+GAP_TABLE_SHA = "b18349bc573036eb0da626326cb17d5e6315b241207937151101390e0b874d72"
 KEY = "heatSoakGapSensitivity"
+MATERIAL_BOUNDARY = "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
 BOUNDARY = "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
 SETS = ("C", "B")           # C first (spec 7.3)
 
@@ -42,6 +44,8 @@ def load(root=ROOT, rel=SRC_REL, pin=SRC_SHA):
 def verdict_word(cell):
     """Registered verdict word; a 'not distinguishable' cell whose interval lower bound is exactly 0.0 with a positive point shift gets the Director boundary wording (spec 7.5)."""
     v = cell["verdict"]
+    if v == "material" and cell.get("shiftPp") is not None and cell.get("mdePp") is not None and cell["shiftPp"] < cell["mdePp"]:
+        return MATERIAL_BOUNDARY    # M837 Director condition: a material cell below its own MDE carries the qualifier
     if v == "not distinguishable" and cell.get("ci95Pp") and cell["ci95Pp"][0] == 0.0 and cell.get("shiftPp", 0) > 0:
         return BOUNDARY
     return v
@@ -84,13 +88,13 @@ def build(res, pin=SRC_SHA):
             d.update(kShiftVsA=t["kShiftVsA"], kShiftCI95=list(t["kShiftCI95"]), verdictK=t["verdictK"])
         tau[s] = d
     n_pairs = sum(r["pairsInBin"] for r in rows)
-    basis = ("computed on the registered corpus of %d drives (master MD5 %s...; all pairs, set A), cloud gap table M729 sha256 %s..., ambient read through the shared reader (M755 basis); "
-             "later drives are not included" % (717, REGISTERED_MASTER[:8], GAP_TABLE_SHA[:8]))
+    basis = ("recomputed on the corpus of %d drives (master MD5 %s...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 %s...), ambient read through the shared reader (M755 basis); "
+             "recomputed once at M837, not at every ingestion" % (N_DRIVES, REGISTERED_MASTER[:8], GAP_TABLE_SHA[:8]))
     block = {
-        "basis": basis, "registeredMasterMd5": REGISTERED_MASTER, "corpusDrives": 717, "pairsRegistered": res["reconciliation"]["pairs"],
+        "basis": basis, "registeredMasterMd5": REGISTERED_MASTER, "corpusDrives": N_DRIVES, "pairsRegistered": res["reconciliation"]["pairs"],
         "sourceFile": SRC_REL, "sourceSha256": pin, "resultToolSha256": res["toolSha256"], "seed": res["seed"], "nBoot": res["nBoot"],
-        "status": "carried sensitivity block, auxiliary; not an article figure; not refreshed by ingestion",
-        "staleness": {"carried": True, "corpusDrives": 717, "refreshedAt": None},
+        "status": "estimated sensitivity block, auxiliary; not an article figure; recomputed once on the current corpus, not re-run at every ingestion",
+        "staleness": {"carried": False, "corpusDrives": N_DRIVES, "refreshedAt": "M837"},
         "setLabels": {"A": "all pairs, registered corpus", "C": "pairs without definite estimated unlogged movement (set C)",
                       "B": "stationary-consistent pairs only (set B)"},
         "bins": rows, "tau": tau, "overall": res["overall"], "unloggedPairCounts": {k: int(v) for k, v in res["unlogged_shares"].items()},
@@ -101,7 +105,7 @@ def build(res, pin=SRC_SHA):
             "setB": "Set B also selects on cloud coverage; B and C do not bracket the truth (cloud recall is below 1), so both are lower bounds.",
             "ambient": "Ambient is the hand-entered driving-time value, as in the table above.",
             "sensitivity": "A sensitivity of the registered-corpus median, not a replacement of any displayed figure.",
-            "audit": "The blind reproduction reproduced these cells within construction differences, not leaf-exactly (6-12 h A-C 6.52 vs 7.19 pp; tau B 9.79 vs 9.53 h; 12-24 h point estimates differ). The tau fit conditions on the outcome (residual excess above 0.5 C).",
+            "audit": "A blind reproduction (analyses/M837_D2_blind_audit.json) reproduced the pair counts, day counts and point shifts of the 6-12 h and 12-24 h cells; interval endpoints differ by up to 0.6 pp. At the earlier 717-drive basis the 12-24 h cell without definite unlogged movement read not distinguishable; this refresh changed it, and it stays a boundary result: the interval lower bound is close to zero, the ratio is fragile near zero denominators and no correction for multiple comparisons is applied. The tau fit conditions on the outcome (residual excess above 0.5 C).",
             "days": "Day counts are the calendar days of the arrival clusters in the registered result.",
             "unsupported": "not estimable at this support",
         },
@@ -137,14 +141,20 @@ def splice(block, dry=False, path=None):
         raise Stop("R1: displayed set-A 6-12 h median differs from the live heatSoakCarryover (%s)" % msg)
     B = copy.deepcopy(A)
     B[KEY] = block
-    if KEY not in (B.get("_artifactStamps") or {}):
+    if KEY not in (B.get("_artifactStamps") or {}) or (B["_artifactStamps"][KEY] or {}).get("carriedForward") or (B["_artifactStamps"][KEY] or {}).get("corpusHash") != REGISTERED_MASTER:   # M837: a carried stamp is rebuilt as computed on the live master
         import datetime
-        st = copy.deepcopy(B["_artifactStamps"]["powerFadeTemperatureSpecs"])
-        for k in ("declaredIdentity", "stampLineage", "carriedForward", "upstreamHashes"):
-            st.pop(k, None)
+        old = B["_artifactStamps"].get(KEY)
+        if old:    # M837: keep the existing stamp (lineage, declared identity) and move it from carried to computed
+            st = copy.deepcopy(old)
+            for k in ("carriedForward", "basisNDrives"):
+                st.pop(k, None)
+        else:
+            st = copy.deepcopy(B["_artifactStamps"]["powerFadeTemperatureSpecs"])
+            for k in ("declaredIdentity", "stampLineage", "carriedForward", "basisNDrives", "upstreamHashes"):
+                st.pop(k, None)
         now = datetime.datetime.now(datetime.timezone.utc).isoformat()
         st.update(corpusHash=REGISTERED_MASTER, generatedAt=now, includedInReleaseAt=now, computedAt=now, computationStatus="computed",
-                  computationStatusNote="M758: copied by tools/heatsoak_gap_payload.py from the registered M756 rerun result (carried; spec analyses/M758_spec.md Rev 2)")
+                  computationStatusNote="M758/M837: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2)")
         B["_artifactStamps"][KEY] = st
     bad = [d for d in walk(A, B) if not d.startswith("/" + KEY) and not d.startswith("/_artifactStamps/" + KEY)]
     if bad:

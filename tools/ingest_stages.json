@@ -1570,6 +1570,18 @@
    ]
   },
   {
+   "id": "heatsoak_delta_payload",
+   "title": "M837 D2 (coupled with M758/M797): rebuilds the additive block heatSoakDelta from the tracked per-pair sidecar heatsoak_pair_delta.csv (no raw read, no --rebuild; the sidecar is rebuilt on demand together with the M751 block); STOP (exit 2) unless the sidecar reproduces the published heat-soak bins and the M751 set sizes; deep-diff guarded; its stamp is derived by the stamp_dependencies stage",
+   "cmd": [
+    "python3",
+    "tools/heatsoak_delta.py"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
    "id": "grade_shares_payload",
    "title": "M767 (spec analyses/M767_spec.md Rev 2): additive CARRIED payload block gradeClassShares (grade-class shares of the covered driving, copied from the registered result pinned by sha256); not refreshed by ingestion; fails closed (exit 3, nothing written) on a pin mismatch or a missing source; byte-identical on unchanged sources; its stamp is derived by the stamp_dependencies stage",
    "cmd": [

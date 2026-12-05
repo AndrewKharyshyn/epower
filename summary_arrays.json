@@ -69864,12 +69864,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-05T16:41:43.839164+00:00",
+   "generatedAt": "2026-12-05T18:54:57.651792+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "rawManifestCorpusHash": "0a25bc53acdd3a2920ab33502d2d5648221848432b8b41a7cdded9e7490df732",
-    "rawIdentitySource": "ingest run 2026-12-05T16:40:49.864588+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-05T18:53:53.587305+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {
      "ambientByDrive": "ba48a5d241fb3f14ab0ea45ddd444391"
     },
@@ -69880,13 +69880,13 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M817/M837: computed by tools/battery_ambient_peak_sensitivity.py from the raw bytes on the 796-drive master (Rev 3 refresh of the 717-drive block); no published value recomputed; not M299-reproducible.",
-   "includedInReleaseAt": "2026-12-05T16:41:43.839164+00:00",
+   "includedInReleaseAt": "2026-12-05T18:54:57.651792+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-05T16:40:49.864588+00:00",
+   "computedAt": "2026-12-05T18:53:53.587305+00:00",
    "declaredIdentity": {
     "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
     "configSectionHashes": {
@@ -69897,7 +69897,7 @@
      "analyses/M815_pm_peakmin_diagnostic.json": "a51ee9a13779995145d1807976224cfd"
     },
     "rawManifestCorpusHash": "0a25bc53acdd3a2920ab33502d2d5648221848432b8b41a7cdded9e7490df732",
-    "rawIdentitySource": "ingest run 2026-12-05T16:40:49.864588+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-05T18:53:53.587305+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -69907,10 +69907,10 @@
        "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
       },
       "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
-      "generatedAt": "2026-12-05T16:41:43.839164+00:00"
+      "generatedAt": "2026-12-05T18:54:57.651792+00:00"
      },
      "supersededAtMilestone": "M513",
-     "supersededAt": "2026-12-05T16:41:49.564575+00:00",
+     "supersededAt": "2026-12-05T18:55:03.808539+00:00",
      "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
@@ -70160,12 +70160,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-05T16:40:58.284495+00:00",
+   "generatedAt": "2026-12-05T18:54:02.416913+00:00",
    "pipelineVersion": 6,
    "computationStatus": "carriedForward",
    "computationStatusNote": "M827: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M749 registered-result block (auxiliary, cloud), carried at its own corpus basis; the M827 cloud export was imported into the store but the registered analyses behind this block are not re-run at ingestion",
-   "includedInReleaseAt": "2026-12-05T16:40:58.284495+00:00",
-   "computedAt": "2026-12-05T16:40:49.864588+00:00",
+   "includedInReleaseAt": "2026-12-05T18:54:02.416913+00:00",
+   "computedAt": "2026-12-05T18:53:53.587305+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -70280,12 +70280,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-05T16:40:59.419095+00:00",
+   "generatedAt": "2026-12-05T18:54:03.546939+00:00",
    "pipelineVersion": 6,
    "computationStatus": "computed",
    "computationStatusNote": "M776: copied by tools/cloud_monthly_payload.py from the registered monthly cloud-movement result (auxiliary; spec analyses/M776_spec.md Rev 2)",
-   "includedInReleaseAt": "2026-12-05T16:40:59.419095+00:00",
-   "computedAt": "2026-12-05T16:40:49.864588+00:00",
+   "includedInReleaseAt": "2026-12-05T18:54:03.546939+00:00",
+   "computedAt": "2026-12-05T18:53:53.587305+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -72026,12 +72026,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-05T16:41:01.775629+00:00",
+   "generatedAt": "2026-12-05T18:54:16.967344+00:00",
    "pipelineVersion": 6,
    "computationStatus": "computed",
    "computationStatusNote": "M767: copied by tools/grade_shares_payload.py from the registered grade-class share result (carried; spec analyses/M767_spec.md Rev 2)",
-   "includedInReleaseAt": "2026-12-05T16:41:01.775629+00:00",
-   "computedAt": "2026-12-05T16:40:49.864588+00:00",
+   "includedInReleaseAt": "2026-12-05T18:54:16.967344+00:00",
+   "computedAt": "2026-12-05T18:53:53.587305+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -72093,24 +72093,53 @@
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
    "corpusHashSource": "file:drive_master.csv",
    "configHash": "249865eaf54afba07e65f7710d5df046",
-   "fullConfigHash": "b25a29c7bcf2c4b9b9231421e1315502",
+   "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-03T21:50:31.183011+00:00",
+   "generatedAt": "2026-12-05T18:54:15.520374+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
-    "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
+    "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "configSectionHashes": {},
+    "inputFileMd5": {
+     "heatsoak_pair_delta.csv": "8578f5d3f100cc7e3b867e58373ef1b6"
+    }
    },
-   "computationStatus": "carriedForward",
-   "computationStatusNote": "M827: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M797: frozen to the registered M751 pairs (706 pairs, master d514d600); not re-run at ingestion, refreshed together with the M751 block",
-   "includedInReleaseAt": "2026-12-03T21:50:31.183011+00:00",
+   "computationStatus": "computed",
+   "computationStatusNote": "M797: computed by tools/heatsoak_delta.py from the raw bytes through the M751 pairing functions; additive, no published value recomputed; not M299-reproducible.",
+   "includedInReleaseAt": "2026-12-05T18:54:15.520374+00:00",
    "inputBasis": {
-    "nDrives": 717,
-    "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-    "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"
+    "nDrives": 796,
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-03T21:50:31.183011+00:00",
-   "carriedForward": true,
-   "basisNDrives": 717
+   "computedAt": "2026-12-05T18:53:53.587305+00:00",
+   "declaredIdentity": {
+    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
+    "configSectionHashes": {},
+    "inputFileMd5": {
+     "heatsoak_pair_delta.csv": "8578f5d3f100cc7e3b867e58373ef1b6"
+    }
+   },
+   "stampLineage": [
+    {
+     "identity": {
+      "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
+      "upstreamHashes": {
+       "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+      },
+      "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
+      "generatedAt": "2026-12-05T18:54:15.520374+00:00"
+     },
+     "supersededAtMilestone": "M513",
+     "supersededAt": "2026-12-05T18:55:03.808539+00:00",
+     "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
+    }
+   ],
+   "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
+   "dependencies": {
+    "declaredIn": "tools/stamp_dependencies.json",
+    "milestone": "M513"
+   }
   },
   "heatSoakGapSensitivity": {
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -72118,21 +72147,21 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-05T16:41:00.616267+00:00",
+   "generatedAt": "2026-12-05T18:54:04.751754+00:00",
    "pipelineVersion": 6,
-   "computationStatus": "carriedForward",
-   "computationStatusNote": "M827: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M758 registered M756 rerun of the heat-soak gap sensitivity, carried at its own corpus basis (spec 7.2: not refreshed by ingestion)",
-   "includedInReleaseAt": "2026-12-05T16:41:00.616267+00:00",
-   "computedAt": "2026-12-05T16:40:49.864588+00:00",
+   "computationStatus": "computed",
+   "computationStatusNote": "M758/M837: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2)",
+   "includedInReleaseAt": "2026-12-05T18:54:04.751754+00:00",
+   "computedAt": "2026-12-05T18:53:53.587305+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "inputBasis": {
-    "nDrives": 717,
-    "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-    "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"
+    "nDrives": 796,
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "declaredIdentity": {
     "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -72165,14 +72194,12 @@
     }
    ],
    "upstreamHashes": {
-    "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+    "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "configSectionHashes": {},
     "inputFileMd5": {
      "analyses/M756_rerun/M751_heatsoak_gap_sensitivity.json": "c742c4caa41304bc7d29b10d68445b55"
     }
-   },
-   "carriedForward": true,
-   "basisNDrives": 717
+   }
   },
   "highwaySessionGtc": {
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -230446,6 +230473,8 @@
   "_provenance": "GENERATED by tools/heatsoak_delta.py (M797). Do not hand-edit.",
   "schemaVersion": 1,
   "specRev": "analyses/M797_spec.md Rev 2",
+  "registeredMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "corpusDrives": 796,
   "definition": "per pair of consecutive logged drives: pack temperature at the start of the next drive minus pack temperature at the end of the previous drive, degrees C (negative = cooler start, positive = warmer start), by the published gap bins. Pairs, pack-temperature convention and bins are those of S.heatSoakCarryover; the sets are those of S.heatSoakGapSensitivity (M751): A all pairs, C = A minus pairs with definite estimated unlogged movement (unclassified pairs stay in C), B = pairs consistent with a stationary car by the cloud odometer (needs cloud coverage)",
   "setLabels": {
    "A": "All gaps",
@@ -230454,16 +230483,16 @@
   },
   "coverage": {
    "A": {
-    "pairs": 706,
+    "pairs": 785,
     "share": 1.0
    },
    "C": {
-    "pairs": 613,
-    "share": 0.8683
+    "pairs": 684,
+    "share": 0.8713
    },
    "B": {
-    "pairs": 504,
-    "share": 0.7139
+    "pairs": 573,
+    "share": 0.7299
    }
   },
   "bins": [
@@ -230473,8 +230502,8 @@
     "label": "0-1 h",
     "sets": {
      "A": {
-      "n": 376,
-      "days": 117,
+      "n": 427,
+      "days": 127,
       "median": 0.0,
       "p25": 0.0,
       "p75": 1.0,
@@ -230488,8 +230517,8 @@
       "values": null
      },
      "C": {
-      "n": 356,
-      "days": 116,
+      "n": 405,
+      "days": 126,
       "median": 0.0,
       "p25": 0.0,
       "p75": 1.0,
@@ -230503,8 +230532,8 @@
       "values": null
      },
      "B": {
-      "n": 302,
-      "days": 109,
+      "n": 350,
+      "days": 119,
       "median": 0.0,
       "p25": 0.0,
       "p75": 1.0,
@@ -230525,10 +230554,10 @@
     "label": "1-3 h",
     "sets": {
      "A": {
-      "n": 109,
-      "days": 72,
+      "n": 120,
+      "days": 77,
       "median": -1.0,
-      "p25": -2.0,
+      "p25": -2.25,
       "p75": 0.0,
       "ci95": [
        -2.0,
@@ -230540,10 +230569,10 @@
       "values": null
      },
      "C": {
-      "n": 96,
-      "days": 68,
+      "n": 106,
+      "days": 73,
       "median": -1.0,
-      "p25": -2.0,
+      "p25": -2.75,
       "p75": 0.0,
       "ci95": [
        -2.0,
@@ -230555,11 +230584,11 @@
       "values": null
      },
      "B": {
-      "n": 76,
-      "days": 54,
+      "n": 86,
+      "days": 59,
       "median": -1.0,
       "p25": -2.0,
-      "p75": 0.0,
+      "p75": -0.25,
       "ci95": [
        -2.0,
        -1.0
@@ -230577,8 +230606,8 @@
     "label": "3-6 h",
     "sets": {
      "A": {
-      "n": 47,
-      "days": 41,
+      "n": 49,
+      "days": 43,
       "median": -2.0,
       "p25": -4.0,
       "p75": 0.0,
@@ -230592,14 +230621,14 @@
       "values": null
      },
      "C": {
-      "n": 40,
-      "days": 35,
-      "median": -2.5,
+      "n": 42,
+      "days": 37,
+      "median": -3.0,
       "p25": -4.0,
       "p75": -1.0,
       "ci95": [
        -4.0,
-       -1.5
+       -2.0
       ],
       "supported": true,
       "countListOnly": false,
@@ -230607,8 +230636,8 @@
       "values": null
      },
      "B": {
-      "n": 35,
-      "days": 30,
+      "n": 37,
+      "days": 32,
       "median": -3.0,
       "p25": -4.0,
       "p75": -1.0,
@@ -230629,14 +230658,14 @@
     "label": "6-12 h",
     "sets": {
      "A": {
-      "n": 73,
-      "days": 55,
-      "median": -9.0,
+      "n": 80,
+      "days": 61,
+      "median": -10.0,
       "p25": -16.0,
-      "p75": 0.0,
+      "p75": -0.75,
       "ci95": [
        -12.0,
-       -5.0
+       -6.0
       ],
       "supported": true,
       "countListOnly": false,
@@ -230644,13 +230673,13 @@
       "values": null
      },
      "C": {
-      "n": 51,
-      "days": 45,
-      "median": -13.0,
-      "p25": -16.5,
-      "p75": -5.5,
+      "n": 58,
+      "days": 51,
+      "median": -12.5,
+      "p25": -16.75,
+      "p75": -6.5,
       "ci95": [
-       -16.0,
+       -15.0,
        -11.0
       ],
       "supported": true,
@@ -230659,14 +230688,14 @@
       "values": null
      },
      "B": {
-      "n": 37,
-      "days": 33,
+      "n": 43,
+      "days": 38,
       "median": -12.0,
       "p25": -16.0,
-      "p75": -5.0,
+      "p75": -5.5,
       "ci95": [
-       -16.0,
-       -9.0
+       -15.0,
+       -9.5
       ],
       "supported": true,
       "countListOnly": false,
@@ -230681,11 +230710,11 @@
     "label": "12-24 h",
     "sets": {
      "A": {
-      "n": 76,
-      "days": 76,
+      "n": 83,
+      "days": 83,
       "median": -14.0,
       "p25": -18.0,
-      "p75": -10.75,
+      "p75": -10.0,
       "ci95": [
        -16.0,
        -12.0
@@ -230696,9 +230725,9 @@
       "values": null
      },
      "C": {
-      "n": 56,
-      "days": 56,
-      "median": -15.5,
+      "n": 59,
+      "days": 59,
+      "median": -16.0,
       "p25": -18.0,
       "p75": -12.0,
       "ci95": [
@@ -230711,14 +230740,14 @@
       "values": null
      },
      "B": {
-      "n": 44,
-      "days": 44,
+      "n": 47,
+      "days": 47,
       "median": -16.0,
       "p25": -18.0,
       "p75": -12.0,
       "ci95": [
        -17.0,
-       -13.5
+       -14.0
       ],
       "supported": true,
       "countListOnly": false,
@@ -230733,11 +230762,11 @@
     "label": "24 h and longer",
     "sets": {
      "A": {
-      "n": 25,
-      "days": 25,
+      "n": 26,
+      "days": 26,
       "median": -12.0,
-      "p25": -16.0,
-      "p75": -9.0,
+      "p25": -15.5,
+      "p75": -8.25,
       "ci95": [
        -14.0,
        -10.0
@@ -230776,17 +230805,17 @@
   ],
   "sensitivityAllSensors": {
    "label": "sensitivity: start and end taken at grid seconds where all four pack sensors have a value",
-   "pairsUsed": 706,
+   "pairsUsed": 785,
    "pairsExcludedNoAllSensorValue": 0,
-   "pairsChangedTotal": 215,
+   "pairsChangedTotal": 240,
    "bins": [
     {
      "gapLoH": 0,
      "gapHiH": 1,
      "sets": {
       "A": {
-       "n": 376,
-       "days": 117,
+       "n": 427,
+       "days": 127,
        "median": 0.0,
        "p25": -1.0,
        "p75": 0.0,
@@ -230800,8 +230829,8 @@
        "values": null
       },
       "C": {
-       "n": 356,
-       "days": 116,
+       "n": 405,
+       "days": 126,
        "median": 0.0,
        "p25": -1.0,
        "p75": 0.0,
@@ -230815,8 +230844,8 @@
        "values": null
       },
       "B": {
-       "n": 302,
-       "days": 109,
+       "n": 350,
+       "days": 119,
        "median": 0.0,
        "p25": 0.0,
        "p75": 0.0,
@@ -230830,19 +230859,19 @@
        "values": null
       }
      },
-     "pairsChangedVsPrimary": 120,
-     "pairsInBinWithBoth": 376
+     "pairsChangedVsPrimary": 137,
+     "pairsInBinWithBoth": 427
     },
     {
      "gapLoH": 1,
      "gapHiH": 3,
      "sets": {
       "A": {
-       "n": 109,
-       "days": 72,
+       "n": 120,
+       "days": 77,
        "median": -2.0,
-       "p25": -2.0,
-       "p75": 0.0,
+       "p25": -2.25,
+       "p75": -1.0,
        "ci95": [
         -2.0,
         -1.0
@@ -230853,10 +230882,10 @@
        "values": null
       },
       "C": {
-       "n": 96,
-       "days": 68,
+       "n": 106,
+       "days": 73,
        "median": -2.0,
-       "p25": -2.0,
+       "p25": -3.0,
        "p75": -1.0,
        "ci95": [
         -2.0,
@@ -230868,11 +230897,11 @@
        "values": null
       },
       "B": {
-       "n": 76,
-       "days": 54,
+       "n": 86,
+       "days": 59,
        "median": -2.0,
-       "p25": -2.0,
-       "p75": -0.75,
+       "p25": -2.75,
+       "p75": -1.0,
        "ci95": [
         -2.0,
         -1.0
@@ -230883,22 +230912,22 @@
        "values": null
       }
      },
-     "pairsChangedVsPrimary": 38,
-     "pairsInBinWithBoth": 109
+     "pairsChangedVsPrimary": 45,
+     "pairsInBinWithBoth": 120
     },
     {
      "gapLoH": 3,
      "gapHiH": 6,
      "sets": {
       "A": {
-       "n": 47,
-       "days": 41,
+       "n": 49,
+       "days": 43,
        "median": -2.0,
        "p25": -4.0,
-       "p75": -0.5,
+       "p75": -1.0,
        "ci95": [
-        -3.01,
-        -1.0
+        -4.0,
+        -1.5
        ],
        "supported": true,
        "countListOnly": false,
@@ -230906,9 +230935,9 @@
        "values": null
       },
       "C": {
-       "n": 40,
-       "days": 35,
-       "median": -2.0,
+       "n": 42,
+       "days": 37,
+       "median": -2.5,
        "p25": -4.0,
        "p75": -1.0,
        "ci95": [
@@ -230921,14 +230950,14 @@
        "values": null
       },
       "B": {
-       "n": 35,
-       "days": 30,
-       "median": -2.0,
+       "n": 37,
+       "days": 32,
+       "median": -3.0,
        "p25": -4.0,
        "p75": -1.0,
        "ci95": [
         -4.0,
-        -1.0
+        -1.5
        ],
        "supported": true,
        "countListOnly": false,
@@ -230937,21 +230966,21 @@
       }
      },
      "pairsChangedVsPrimary": 13,
-     "pairsInBinWithBoth": 47
+     "pairsInBinWithBoth": 49
     },
     {
      "gapLoH": 6,
      "gapHiH": 12,
      "sets": {
       "A": {
-       "n": 73,
-       "days": 55,
-       "median": -9.0,
+       "n": 80,
+       "days": 61,
+       "median": -10.0,
        "p25": -16.0,
-       "p75": 0.0,
+       "p75": -1.0,
        "ci95": [
         -12.0,
-        -4.0
+        -5.0
        ],
        "supported": true,
        "countListOnly": false,
@@ -230959,14 +230988,14 @@
        "values": null
       },
       "C": {
-       "n": 51,
-       "days": 45,
+       "n": 58,
+       "days": 51,
        "median": -12.0,
        "p25": -17.0,
-       "p75": -5.0,
+       "p75": -5.75,
        "ci95": [
         -15.0,
-        -10.0
+        -11.0
        ],
        "supported": true,
        "countListOnly": false,
@@ -230974,14 +231003,14 @@
        "values": null
       },
       "B": {
-       "n": 37,
-       "days": 33,
+       "n": 43,
+       "days": 38,
        "median": -12.0,
-       "p25": -17.0,
+       "p25": -16.5,
        "p75": -5.0,
        "ci95": [
-        -16.0,
-        -9.0
+        -14.0,
+        -9.5
        ],
        "supported": true,
        "countListOnly": false,
@@ -230989,22 +231018,22 @@
        "values": null
       }
      },
-     "pairsChangedVsPrimary": 22,
-     "pairsInBinWithBoth": 73
+     "pairsChangedVsPrimary": 23,
+     "pairsInBinWithBoth": 80
     },
     {
      "gapLoH": 12,
      "gapHiH": 24,
      "sets": {
       "A": {
-       "n": 76,
-       "days": 76,
+       "n": 83,
+       "days": 83,
        "median": -15.0,
        "p25": -18.0,
-       "p75": -11.0,
+       "p75": -10.5,
        "ci95": [
         -16.0,
-        -12.5
+        -12.0
        ],
        "supported": true,
        "countListOnly": false,
@@ -231012,14 +231041,14 @@
        "values": null
       },
       "C": {
-       "n": 56,
-       "days": 56,
+       "n": 59,
+       "days": 59,
        "median": -16.0,
        "p25": -18.0,
        "p75": -12.0,
        "ci95": [
         -17.0,
-        -14.5
+        -15.0
        ],
        "supported": true,
        "countListOnly": false,
@@ -231027,13 +231056,13 @@
        "values": null
       },
       "B": {
-       "n": 44,
-       "days": 44,
+       "n": 47,
+       "days": 47,
        "median": -16.0,
        "p25": -18.0,
-       "p75": -12.0,
+       "p75": -12.5,
        "ci95": [
-        -17.5,
+        -17.0,
         -14.0
        ],
        "supported": true,
@@ -231043,21 +231072,21 @@
       }
      },
      "pairsChangedVsPrimary": 16,
-     "pairsInBinWithBoth": 76
+     "pairsInBinWithBoth": 83
     },
     {
      "gapLoH": 24,
      "gapHiH": null,
      "sets": {
       "A": {
-       "n": 25,
-       "days": 25,
+       "n": 26,
+       "days": 26,
        "median": -12.0,
        "p25": -15.0,
-       "p75": -9.0,
+       "p75": -8.25,
        "ci95": [
-        -15.0,
-        -10.0
+        -14.0,
+        -9.5
        ],
        "supported": true,
        "countListOnly": false,
@@ -231090,7 +231119,7 @@
       }
      },
      "pairsChangedVsPrimary": 6,
-     "pairsInBinWithBoth": 25
+     "pairsInBinWithBoth": 26
     }
    ],
    "reading": "the primary convention takes the first logged grid second, a mean of the pack sensors reporting at that second (may be fewer than four); this sensitivity requires all four. Neither version is presented as the better value; the gap between them is the size of the start-sample convention effect"
@@ -231107,23 +231136,23 @@
   },
   "resolution": "pack temperature is logged at 1 C resolution, so deltas and their quartiles are mostly whole degrees with ties; the median delta is not medTStart minus medTEnd",
   "basis": {
-   "registeredPairs": 706,
-   "corpusDrives": 717,
-   "registeredMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+   "registeredPairs": 785,
+   "corpusDrives": 796,
+   "registeredMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
    "note": "frozen to the M751 registered pairs; pairs added by later ingestions are not classified and are not drawn until the M751 block is refreshed"
   },
   "reconciliation": {
    "identityMisses": 0,
    "identityOk": true,
-   "pairs": 706
+   "pairs": 785
   },
   "provenance": {
-   "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-   "methodHash": "b75ca891627dc99a",
+   "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "methodHash": "139e76a93d6b506d",
    "sidecar": {
     "file": "heatsoak_pair_delta.csv",
-    "sha256": "fcaf64fcf362e1b0595ec0b47cb7ba1f525e912f922a4cfb2e09266d8bae1dac",
-    "rows": 706
+    "sha256": "768394852c2ebff32e58c1c11fad1cadaa27cbf8c46429c9060a9641cd445336",
+    "rows": 785
    }
   },
   "limits": [
@@ -231133,20 +231162,20 @@
   ]
  },
  "heatSoakGapSensitivity": {
-  "basis": "computed on the registered corpus of 717 drives (master MD5 d514d600...; all pairs, set A), cloud gap table M729 sha256 d1d3f8e9..., ambient read through the shared reader (M755 basis); later drives are not included",
-  "registeredMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-  "corpusDrives": 717,
-  "pairsRegistered": 706,
-  "sourceFile": "analyses/M756_rerun/M751_heatsoak_gap_sensitivity.json",
-  "sourceSha256": "2ea781c96575569d89d7733c8931c9fcdc8eb0d90866a31e31e587b603b23c8c",
-  "resultToolSha256": "7535aa14f3dc622f0e9d638efbf0ff7bcc7c585be7434af84f9b56ea70fddef3",
+  "basis": "recomputed on the corpus of 796 drives (master MD5 ce842f32...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 b18349bc...), ambient read through the shared reader (M755 basis); recomputed once at M837, not at every ingestion",
+  "registeredMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "corpusDrives": 796,
+  "pairsRegistered": 785,
+  "sourceFile": "analyses/M837_rerun/M751_heatsoak_gap_sensitivity.json",
+  "sourceSha256": "2d94286d44a180269602b9a59d3c032d7431a0110a23eda7519140cb54097f2e",
+  "resultToolSha256": "4c437111c632b9f2a61968a7ffdd37261103c0f9c4c0ca192262b489b73225d1",
   "seed": 42,
   "nBoot": 4000,
-  "status": "carried sensitivity block, auxiliary; not an article figure; not refreshed by ingestion",
+  "status": "estimated sensitivity block, auxiliary; not an article figure; recomputed once on the current corpus, not re-run at every ingestion",
   "staleness": {
-   "carried": true,
-   "corpusDrives": 717,
-   "refreshedAt": null
+   "carried": false,
+   "corpusDrives": 796,
+   "refreshedAt": "M837"
   },
   "setLabels": {
    "A": "all pairs, registered corpus",
@@ -231159,15 +231188,15 @@
     "gapHiH": 1,
     "label": "0-1 h",
     "allPairs": {
-     "nAmb": 350,
+     "nAmb": 401,
      "med": 1.0
     },
-    "pairsInBin": 376,
-    "pairsStationaryConsistent": 302,
-    "pairsWithMovementOrUnknown": 74,
+    "pairsInBin": 427,
+    "pairsStationaryConsistent": 350,
+    "pairsWithMovementOrUnknown": 77,
     "C": {
-     "nAmb": 331,
-     "days": 112,
+     "nAmb": 380,
+     "days": 122,
      "med": 1.0,
      "supported": true,
      "shiftPp": 0.0,
@@ -231179,8 +231208,8 @@
      "verdict": "not distinguishable"
     },
     "B": {
-     "nAmb": 279,
-     "days": 105,
+     "nAmb": 327,
+     "days": 115,
      "med": 1.0,
      "supported": true,
      "shiftPp": 0.0,
@@ -231197,36 +231226,36 @@
     "gapHiH": 3,
     "label": "1-3 h",
     "allPairs": {
-     "nAmb": 96,
+     "nAmb": 107,
      "med": 0.8824
     },
-    "pairsInBin": 109,
-    "pairsStationaryConsistent": 76,
-    "pairsWithMovementOrUnknown": 33,
+    "pairsInBin": 120,
+    "pairsStationaryConsistent": 86,
+    "pairsWithMovementOrUnknown": 34,
     "C": {
-     "nAmb": 84,
-     "days": 61,
-     "med": 0.8824,
+     "nAmb": 94,
+     "days": 66,
+     "med": 0.875,
      "supported": true,
-     "shiftPp": 0.0,
+     "shiftPp": 0.74,
      "ci95Pp": [
-      -1.02,
-      1.44
+      -0.74,
+      1.79
      ],
-     "mdePp": 1.56,
+     "mdePp": 1.79,
      "verdict": "not distinguishable"
     },
     "B": {
-     "nAmb": 64,
-     "days": 47,
-     "med": 0.8824,
+     "nAmb": 74,
+     "days": 52,
+     "med": 0.875,
      "supported": true,
-     "shiftPp": 0.0,
+     "shiftPp": 0.74,
      "ci95Pp": [
-      -1.83,
-      1.79
+      -1.79,
+      2.48
      ],
-     "mdePp": 2.36,
+     "mdePp": 2.52,
      "verdict": "not distinguishable"
     }
    },
@@ -231235,37 +231264,37 @@
     "gapHiH": 6,
     "label": "3-6 h",
     "allPairs": {
-     "nAmb": 41,
-     "med": 0.7222
+     "nAmb": 43,
+     "med": 0.7143
     },
-    "pairsInBin": 47,
-    "pairsStationaryConsistent": 35,
+    "pairsInBin": 49,
+    "pairsStationaryConsistent": 37,
     "pairsWithMovementOrUnknown": 12,
     "C": {
-     "nAmb": 34,
-     "days": 30,
-     "med": 0.7,
+     "nAmb": 36,
+     "days": 32,
+     "med": 0.6833,
      "supported": true,
-     "shiftPp": 2.22,
+     "shiftPp": 3.1,
      "ci95Pp": [
       0.0,
-      7.66
+      7.07
      ],
-     "mdePp": 6.02,
+     "mdePp": 5.79,
      "verdict": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
     },
     "B": {
-     "nAmb": 29,
-     "days": 25,
-     "med": 0.7,
+     "nAmb": 31,
+     "days": 27,
+     "med": 0.6667,
      "supported": true,
-     "shiftPp": 2.22,
+     "shiftPp": 4.76,
      "ci95Pp": [
-      -0.18,
-      10.0
+      0.0,
+      9.4
      ],
-     "mdePp": 8.04,
-     "verdict": "not distinguishable"
+     "mdePp": 7.29,
+     "verdict": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
     }
    },
    {
@@ -231273,37 +231302,37 @@
     "gapHiH": 12,
     "label": "6-12 h",
     "allPairs": {
-     "nAmb": 66,
-     "med": 0.3537
+     "nAmb": 73,
+     "med": 0.3333
     },
-    "pairsInBin": 73,
-    "pairsStationaryConsistent": 37,
-    "pairsWithMovementOrUnknown": 36,
+    "pairsInBin": 80,
+    "pairsStationaryConsistent": 43,
+    "pairsWithMovementOrUnknown": 37,
     "C": {
-     "nAmb": 46,
-     "days": 42,
-     "med": 0.2817,
+     "nAmb": 53,
+     "days": 48,
+     "med": 0.2778,
      "supported": true,
-     "shiftPp": 7.19,
+     "shiftPp": 5.56,
      "ci95Pp": [
-      2.45,
-      12.98
+      1.6,
+      10.92
      ],
-     "mdePp": 7.46,
-     "verdict": "material"
+     "mdePp": 6.84,
+     "verdict": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
     },
     "B": {
-     "nAmb": 32,
-     "days": 29,
+     "nAmb": 38,
+     "days": 34,
      "med": 0.2727,
      "supported": true,
-     "shiftPp": 8.1,
+     "shiftPp": 6.06,
      "ci95Pp": [
-      2.85,
-      17.97
+      1.78,
+      13.94
      ],
-     "mdePp": 10.48,
-     "verdict": "material"
+     "mdePp": 8.88,
+     "verdict": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
     }
    },
    {
@@ -231311,36 +231340,36 @@
     "gapHiH": 24,
     "label": "12-24 h",
     "allPairs": {
-     "nAmb": 73,
-     "med": 0.0625
+     "nAmb": 80,
+     "med": 0.0909
     },
-    "pairsInBin": 76,
-    "pairsStationaryConsistent": 44,
-    "pairsWithMovementOrUnknown": 32,
+    "pairsInBin": 83,
+    "pairsStationaryConsistent": 47,
+    "pairsWithMovementOrUnknown": 36,
     "C": {
-     "nAmb": 53,
-     "days": 53,
+     "nAmb": 56,
+     "days": 56,
      "med": 0.0,
      "supported": true,
-     "shiftPp": 6.25,
+     "shiftPp": 9.09,
      "ci95Pp": [
-      0.0,
-      15.95
+      1.31,
+      16.91
      ],
-     "mdePp": 11.36,
-     "verdict": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     "mdePp": 11.27,
+     "verdict": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
     },
     "B": {
-     "nAmb": 41,
-     "days": 41,
+     "nAmb": 44,
+     "days": 44,
      "med": 0.0,
      "supported": true,
-     "shiftPp": 6.25,
+     "shiftPp": 9.09,
      "ci95Pp": [
       0.0,
-      14.31
+      15.6
      ],
-     "mdePp": 11.32,
+     "mdePp": 11.4,
      "verdict": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
     }
    },
@@ -231349,12 +231378,12 @@
     "gapHiH": null,
     "label": "24 h and longer",
     "allPairs": {
-     "nAmb": 24,
-     "med": -0.0109
+     "nAmb": 25,
+     "med": 0.0
     },
-    "pairsInBin": 25,
+    "pairsInBin": 26,
     "pairsStationaryConsistent": 10,
-    "pairsWithMovementOrUnknown": 15,
+    "pairsWithMovementOrUnknown": 16,
     "C": {
      "nAmb": 14,
      "days": 14,
@@ -231373,75 +231402,75 @@
   ],
   "tau": {
    "A": {
-    "nPairsWithAmbient": 706,
-    "nFit": 531,
-    "tauH": 11.1,
+    "nPairsWithAmbient": 785,
+    "nFit": 607,
+    "tauH": 10.68,
     "tauCI": [
-     9.69,
-     12.82
+     9.6,
+     12.2
     ],
-    "decayRateK": 0.09012,
+    "decayRateK": 0.09359,
     "decayRateKCI": [
-     0.07798,
-     0.10321
+     0.082,
+     0.10417
     ]
    },
    "C": {
-    "nPairsWithAmbient": 613,
-    "nFit": 460,
-    "tauH": 9.34,
+    "nPairsWithAmbient": 684,
+    "nFit": 528,
+    "tauH": 9.1,
     "tauCI": [
-     8.52,
-     10.42
+     8.4,
+     9.89
     ],
-    "decayRateK": 0.10705,
+    "decayRateK": 0.10984,
     "decayRateKCI": [
-     0.096,
-     0.11731
+     0.1011,
+     0.11903
     ],
-    "kShiftVsA": 0.01693,
+    "kShiftVsA": 0.01625,
     "kShiftCI95": [
-     0.01054,
-     0.02386
+     0.01033,
+     0.02328
     ],
     "verdictK": "small"
    },
    "B": {
-    "nPairsWithAmbient": 504,
-    "nFit": 375,
-    "tauH": 9.53,
+    "nPairsWithAmbient": 573,
+    "nFit": 441,
+    "tauH": 9.26,
     "tauCI": [
-     8.54,
-     10.95
+     8.42,
+     10.28
     ],
-    "decayRateK": 0.1049,
+    "decayRateK": 0.10799,
     "decayRateKCI": [
-     0.09134,
-     0.11714
+     0.09728,
+     0.11876
     ],
-    "kShiftVsA": 0.01478,
+    "kShiftVsA": 0.0144,
     "kShiftCI95": [
-     0.0059,
-     0.02383
+     0.00741,
+     0.02315
     ],
     "verdictK": "small"
    }
   },
   "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
   "unloggedPairCounts": {
-   "S": 504,
-   "D": 93,
-   "U": 103,
-   "X": 6
+   "S": 573,
+   "D": 101,
+   "U": 109,
+   "X": 2
   },
-  "pairsTotal": 706,
+  "pairsTotal": 785,
   "notes": {
    "lead": "Sensitivity of the retained-heat medians in the gap bins above to estimated unlogged driving between logged drives (estimated, lower bound). The explanation above is unchanged.",
    "unlogged": "Unlogged means no OBD record. The classes come from the cloud odometer and geolocation gap table (estimated, not an OBD record); undetected unlogged driving stays in the subsets, so the shifts are lower bounds.",
    "setB": "Set B also selects on cloud coverage; B and C do not bracket the truth (cloud recall is below 1), so both are lower bounds.",
    "ambient": "Ambient is the hand-entered driving-time value, as in the table above.",
    "sensitivity": "A sensitivity of the registered-corpus median, not a replacement of any displayed figure.",
-   "audit": "The blind reproduction reproduced these cells within construction differences, not leaf-exactly (6-12 h A-C 6.52 vs 7.19 pp; tau B 9.79 vs 9.53 h; 12-24 h point estimates differ). The tau fit conditions on the outcome (residual excess above 0.5 C).",
+   "audit": "A blind reproduction (analyses/M837_D2_blind_audit.json) reproduced the pair counts, day counts and point shifts of the 6-12 h and 12-24 h cells; interval endpoints differ by up to 0.6 pp. At the earlier 717-drive basis the 12-24 h cell without definite unlogged movement read not distinguishable; this refresh changed it, and it stays a boundary result: the interval lower bound is close to zero, the ratio is fragile near zero denominators and no correction for multiple comparisons is applied. The tau fit conditions on the outcome (residual excess above 0.5 C).",
    "days": "Day counts are the calendar days of the arrival clusters in the registered result.",
    "unsupported": "not estimable at this support"
   }

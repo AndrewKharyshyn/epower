@@ -5,7 +5,7 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
-// M837 (D1): thermal pins re-pinned (peak-convention disclosure on the 796-drive master, analyses/M837_spec.md D1); M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
+// M838 (D2): thermal pins re-pinned (heat-soak gap sensitivity recomputed on the 796-drive corpus, analyses/M837_spec.md D2); M837 (D1): thermal pins re-pinned (peak-convention disclosure on the 796-drive master, analyses/M837_spec.md D1); M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
   "all": "626f417ac20592df638fb8302dbf22e2777e5d6b58baee2e7ed88378195b5ce3",
@@ -43,11 +43,11 @@ const PIN_OTHER = {
   "compare": "0704ed3357056d2c93e234da9f556024e6607dc451326a3131779cc67270b232"
  },
  "thermal": {
-  "all": "38371efd6de10156db7f6f5514f4f5f1b3b4ba60662238d8f331c230b6189fb2",
-  "warm": "3e64465c010e18dc5ef074992c39a814215f24f9af921dc04f579c85f7ceb15a",
-  "shoulder": "3e64465c010e18dc5ef074992c39a814215f24f9af921dc04f579c85f7ceb15a",
-  "cold": "3a07f0376303a493b23638facfabfbe7fae0e56702184ec7d3f9fe3f77eb5b8e",
-  "compare": "44c21583fb6179f1c485935333fb8701a8928fda26497cfa8dfb125e9c1e0eae"
+  "all": "937cbfe03f32c928d9e6a43916b4858c64dd5453ac9dcc8b3c9a7801d8a1cb29",
+  "warm": "6ac8808a2dfa83da1fbbe8dc31572ea1492c59ecec5f8c818ab1a4a2bac389c2",
+  "shoulder": "6ac8808a2dfa83da1fbbe8dc31572ea1492c59ecec5f8c818ab1a4a2bac389c2",
+  "cold": "428d016cf2d90e25632cc357aa0d5489dc519f07c2f88ddee1186a5328a9af5f",
+  "compare": "d203afe17d7e47fbee3000f43496fd39a6518ea77ce7e8864df04f5368725d50"
  },
  "records": {
   "all": "8c7d65b825618464c2426a42de3d4a0dad57c12ecadbed058c0c610fbc32ba25",
