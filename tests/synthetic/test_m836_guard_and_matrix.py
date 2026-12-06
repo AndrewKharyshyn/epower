@@ -79,10 +79,8 @@ def test_m610_guard():
         for n in names:
             assert n not in txt, "%s gained a literal of %s: the M836 waiver (Director ruling 2) assumed it has none; re-review the reads_prior_state entry" % (f, n)
     st = {s["id"]: s for s in json.load(open(os.path.join(REPO, "tools", "ingest_stages.json"), encoding="utf-8"))["stages"]}
-    assert st["build_html"]["reads_prior_state"] == ["tabtext/_precision_leaves.json", "release_identity.json"]
-    assert st["jsdom"]["reads_prior_state"] == ["release_identity.json"]
-    for s in ("build_html", "jsdom"):
-        assert "*" not in st[s]["reads_prior_state"] and st[s].get("reads_prior_state_reason")
+    for s in ("build_html", "jsdom"):                       # M841: the closure walker ignores comment/prose tokens, so the three M836 waivers are gone
+        assert not st[s].get("reads_prior_state") and not st[s].get("reads_prior_state_reason"), "%s: a new waiver needs its own Director ruling" % s
     base = json.load(open(os.path.join(REPO, "analyses", "M610_stage_needs.json"), encoding="utf-8"))["fileLevelBaseline"]
     assert not [b for b in base if b["stage"] in ("build_html", "jsdom")], "waived findings must leave the baseline"
 
