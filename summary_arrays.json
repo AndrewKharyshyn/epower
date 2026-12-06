@@ -69864,12 +69864,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-06T10:00:04.204462+00:00",
+   "generatedAt": "2026-12-06T11:40:30.417755+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "rawManifestCorpusHash": "0a25bc53acdd3a2920ab33502d2d5648221848432b8b41a7cdded9e7490df732",
-    "rawIdentitySource": "ingest run 2026-12-06T09:58:27.564603+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-06T11:38:19.408124+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {
      "ambientByDrive": "ba48a5d241fb3f14ab0ea45ddd444391"
     },
@@ -69880,13 +69880,13 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M817/M837: computed by tools/battery_ambient_peak_sensitivity.py from the raw bytes on the 796-drive master (Rev 3 refresh of the 717-drive block); no published value recomputed; not M299-reproducible.",
-   "includedInReleaseAt": "2026-12-06T10:00:04.204462+00:00",
+   "includedInReleaseAt": "2026-12-06T11:40:30.417755+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-06T09:58:27.564603+00:00",
+   "computedAt": "2026-12-06T11:38:19.408124+00:00",
    "declaredIdentity": {
     "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
     "configSectionHashes": {
@@ -69897,7 +69897,7 @@
      "analyses/M815_pm_peakmin_diagnostic.json": "a51ee9a13779995145d1807976224cfd"
     },
     "rawManifestCorpusHash": "0a25bc53acdd3a2920ab33502d2d5648221848432b8b41a7cdded9e7490df732",
-    "rawIdentitySource": "ingest run 2026-12-06T09:58:27.564603+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-06T11:38:19.408124+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -69907,10 +69907,10 @@
        "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
       },
       "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
-      "generatedAt": "2026-12-06T10:00:04.204462+00:00"
+      "generatedAt": "2026-12-06T11:40:30.417755+00:00"
      },
      "supersededAtMilestone": "M513",
-     "supersededAt": "2026-12-06T10:00:12.419583+00:00",
+     "supersededAt": "2026-12-06T11:40:36.449817+00:00",
      "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
@@ -70160,12 +70160,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-06T09:58:41.014407+00:00",
+   "generatedAt": "2026-12-06T11:39:13.632817+00:00",
    "pipelineVersion": 6,
    "computationStatus": "carriedForward",
    "computationStatusNote": "M827: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M749 registered-result block (auxiliary, cloud), carried at its own corpus basis; the M827 cloud export was imported into the store but the registered analyses behind this block are not re-run at ingestion",
-   "includedInReleaseAt": "2026-12-06T09:58:41.014407+00:00",
-   "computedAt": "2026-12-06T09:58:27.564603+00:00",
+   "includedInReleaseAt": "2026-12-06T11:39:13.632817+00:00",
+   "computedAt": "2026-12-06T11:38:19.408124+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -70312,12 +70312,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-06T09:58:42.254396+00:00",
+   "generatedAt": "2026-12-06T11:39:14.747316+00:00",
    "pipelineVersion": 6,
    "computationStatus": "computed",
    "computationStatusNote": "M776: copied by tools/cloud_monthly_payload.py from the registered monthly cloud-movement result (auxiliary; spec analyses/M776_spec.md Rev 2)",
-   "includedInReleaseAt": "2026-12-06T09:58:42.254396+00:00",
-   "computedAt": "2026-12-06T09:58:27.564603+00:00",
+   "includedInReleaseAt": "2026-12-06T11:39:14.747316+00:00",
+   "computedAt": "2026-12-06T11:38:19.408124+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -72058,12 +72058,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-06T09:59:00.754325+00:00",
+   "generatedAt": "2026-12-06T11:39:33.273658+00:00",
    "pipelineVersion": 6,
    "computationStatus": "computed",
    "computationStatusNote": "M767: copied by tools/grade_shares_payload.py from the registered grade-class share result (carried; spec analyses/M767_spec.md Rev 2)",
-   "includedInReleaseAt": "2026-12-06T09:59:00.754325+00:00",
-   "computedAt": "2026-12-06T09:58:27.564603+00:00",
+   "includedInReleaseAt": "2026-12-06T11:39:33.273658+00:00",
+   "computedAt": "2026-12-06T11:38:19.408124+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -72127,7 +72127,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-06T09:58:58.503698+00:00",
+   "generatedAt": "2026-12-06T11:39:31.300223+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -72138,13 +72138,13 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M797: computed by tools/heatsoak_delta.py from the raw bytes through the M751 pairing functions; additive, no published value recomputed; not M299-reproducible.",
-   "includedInReleaseAt": "2026-12-06T09:58:58.503698+00:00",
+   "includedInReleaseAt": "2026-12-06T11:39:31.300223+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-06T09:58:27.564603+00:00",
+   "computedAt": "2026-12-06T11:38:19.408124+00:00",
    "declaredIdentity": {
     "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
     "configSectionHashes": {},
@@ -72160,10 +72160,10 @@
        "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
       },
       "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
-      "generatedAt": "2026-12-06T09:58:58.503698+00:00"
+      "generatedAt": "2026-12-06T11:39:31.300223+00:00"
      },
      "supersededAtMilestone": "M513",
-     "supersededAt": "2026-12-06T10:00:12.419583+00:00",
+     "supersededAt": "2026-12-06T11:40:36.449817+00:00",
      "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
@@ -72179,12 +72179,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-06T09:58:43.582091+00:00",
+   "generatedAt": "2026-12-06T11:39:15.979920+00:00",
    "pipelineVersion": 6,
    "computationStatus": "computed",
    "computationStatusNote": "M758/M837: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2)",
-   "includedInReleaseAt": "2026-12-06T09:58:43.582091+00:00",
-   "computedAt": "2026-12-06T09:58:27.564603+00:00",
+   "includedInReleaseAt": "2026-12-06T11:39:15.979920+00:00",
+   "computedAt": "2026-12-06T11:38:19.408124+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
