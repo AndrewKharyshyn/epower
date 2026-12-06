@@ -15,7 +15,6 @@ import mynissan_import as mi
 import mynissan_coverage as mc
 
 ROOT = mi.ROOT
-PINNED_MD5 = "ce842f32d43aa213a46a3d45bb0b0248"            # M842: the 796-drive master
 REGISTERED_717_MD5 = "d514d6009d6d9a0a168ad4fb09b9bb98"    # basis of the registered M734 result (control only)
 READ_COLS = ("file", "date", "time_start", "local_iso", "duration_s", "distance_km", "drive_type", "ens_outlier_v2", "ens_invalid")   # columns of drive_master.csv this tool reads (M842 Rev 2.1)
 BASIS717_FILE = os.path.join(ROOT, "analyses", "M837_basis717_files.json")
@@ -116,6 +115,47 @@ def audit_case(c):
     out["A4_cloud_speed_in_gap"] = None if c.get("gap_speed_max") is None else bool(c["gap_speed_max"] > 0)
     out["unexplained"] = bool(all(v is False for v in out.values()))
     return out
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for ch in iter(lambda: f.read(1 << 20), b""):
+            h.update(ch)
+    return h.hexdigest()
+
+
+def _sha256_text(t):
+    return hashlib.sha256(t.encode("utf-8")).hexdigest()
+
+
+def escalation(res, reg):
+    """M842 spec 3d / R1 / Rev 3: triggers that make the result go to the Director (script-written; the stage never decides by itself)."""
+    trig = []
+    fr = res.get("fullRangeClaim", {})
+    t3 = res.get("T3_parked_forcing", {})
+    if fr.get("T3", {}).get("fullRangeClaim"):
+        trig.append("full-range claim armed for T3 (first or every supported sub-zero stratum): blind audit and Director before merge")
+    if fr.get("T1", {}).get("fullRangeClaim"):
+        trig.append("full-range claim armed for T1")
+    if (t3.get("strata_Ac_primary") or {}).get("anySignDisagreement"):
+        trig.append("sign disagreement across supported strata (T3)")
+    for nm, c in ((t3.get("strata_Ac_primary") or {}).get("strata") or {}).items():
+        if nm == STRATA[0][0] and c.get("status") != "not estimable":
+            trig.append("sub-zero stratum left 'not estimable' (now %s): blind audit and Director before merge" % c.get("status"))
+    try:
+        pt = t3["contrasts"]["F2_cloud_const_minus_F0"]["mean_abs_error_difference"]
+        r0 = reg["T3_parked_forcing"]["contrasts"]["F2_cloud_const_minus_F0"]
+        lo, hi = r0["ci95_day_bootstrap"]
+        if not (lo <= pt <= hi):
+            trig.append("pooled F2-F0 point outside the registered 717 interval")
+        if (t3["contrasts"]["F2_cloud_const_minus_F0"]["verdict"] != r0["verdict"]):
+            trig.append("pooled verdict word changed against the registered 717 result")
+    except Exception as ex:
+        trig.append("registered comparison unavailable: %s" % ex)
+    if res.get("T2_Q1_Q2", {}).get("primary_180s", {}).get("escalate_to_Director"):
+        trig.append("T2 primary: ambient effect interval excludes zero or screened estimate outside the matched-control interval (as registered)")
+    return {"triggers": trig, "escalate_to_Director": bool(trig)}
 
 
 def stratum_of(x):
@@ -417,6 +457,7 @@ def main(argv=None):
     ap.add_argument("--cache-dir", default=os.path.join(ROOT, "seasonal_fits_cache"))
     ap.add_argument("--gaps", default=None, help="gap-class table; default M837_cloud_gaps_796.csv, in --control the registered M729_cloud_gaps.csv")
     ap.add_argument("--nb", type=int, default=NB_DEFAULT)
+    ap.add_argument("--stage", action="store_true", help="ingestion stage (M842 Rev 3): skip when store, master, tool and spec are unchanged since the last result; run the permanent 717 control first, then the live-master run")
     ap.add_argument("--control", action="store_true", help="reproduction control R0'' on the 717 registered files (M842 spec section 5)")
     ap.add_argument("--registered-dir", default=os.path.join(ROOT, "analyses"), help="where the registered 717 result files are read for the control")
     ap.add_argument("--registered-suffix", default="_717", help="suffix of the reference files in --registered-dir (M734_thermal_forcing<sfx>.json, M734_ambient_drives<sfx>.csv, M734_park_gaps<sfx>.csv)")
@@ -432,17 +473,36 @@ def main(argv=None):
     frozen = [os.path.join(ROOT, "analyses", "M717_winter_predictions.json")]
     frozen_before = {p: mc.md5(p) for p in frozen if os.path.exists(p)}
     use_f = bool(a.control)    # Rev 2 group rule (primary = before F) only in the control; the 796 run has one primary basis
-    res = {"milestone": "M734", "spec": "analyses/M734_spec.md Rev 2 + analyses/M842_spec.md Rev 1", "role": "auxiliary", "masterMd5": master_md5, "pinnedMd5": PINNED_MD5, "registeredMasterMd5": REGISTERED_717_MD5,
-           "mode": "control_R0pp_717_files" if a.control else "primary_796", "gates": {}}
-    res["gates"]["R3_master_pinned"] = bool(master_md5 == PINNED_MD5)
-    log = json.load(open(os.path.join(ROOT, "analyses", "M717_winter_exposure_log.json"), encoding="utf-8"))["records"][-1]
-    h0 = sum((log.get(k) or {}).get("hours", {}).get("below0", 0.0) for k in ("frozenBasis", "postBasisPreFreeze", "scoringSet"))
+    n_master_rows = int(len(pd.read_csv(a.master, usecols=["file"])))
+    tool_sha, spec_sha = _sha256(os.path.abspath(__file__)), _sha256(os.path.join(ROOT, "analyses", "M842_spec.md"))
+    store_sha = _sha256(os.path.join(a.store, "manifest.json"))
+    fingerprint = _sha256_text("|".join([master_md5, store_sha, tool_sha, spec_sha, _sha256(BASIS717_FILE)]))
+    out_json = os.path.join(a.out_dir, "M734_thermal_forcing.json")
+    if a.stage and not a.control and os.path.exists(out_json):
+        try:
+            last = json.load(open(out_json, encoding="utf-8")).get("stage", {}).get("inputFingerprint")
+        except Exception:
+            last = None
+        if last == fingerprint:
+            print("mynissan_thermal: skipped_up_to_date (master, cloud store, tool and spec unchanged since the last result)"); return 0
+    if a.stage and not a.control:
+        import subprocess, tempfile
+        ctl_dir = tempfile.mkdtemp(prefix="m842_ctl_")
+        cmd = [sys.executable, os.path.abspath(__file__), "--control", "--store", a.store, "--out-dir", ctl_dir, "--master", a.master, "--raw-dir", a.raw_dir, "--cache-dir", a.cache_dir, "--nb", str(a.nb),
+               "--registered-dir", a.registered_dir, "--registered-suffix", a.registered_suffix]
+        rc = subprocess.run(cmd, cwd=ROOT).returncode
+        if rc != 0:
+            print("mynissan_thermal: STOP, the permanent 717 control failed (exit %d); no result replaced" % rc); return 3
+    res = {"milestone": "M734", "spec": "analyses/M734_spec.md Rev 2 + analyses/M842_spec.md Rev 3", "role": "auxiliary", "masterMd5": master_md5, "masterRows": n_master_rows, "registeredMasterMd5": REGISTERED_717_MD5,
+           "mode": "control_R0pp_717_files" if a.control else "primary_live_master", "gates": {},
+           "stage": {"inputFingerprint": fingerprint, "toolSha256": tool_sha, "specSha256": spec_sha, "storeManifestSha256": store_sha, "permanentControlPassed": bool(a.stage and not a.control)}}
+    res["gates"]["R3_master_recorded"] = True
+    try:
+        log = json.load(open(os.path.join(ROOT, "analyses", "M717_winter_exposure_log.json"), encoding="utf-8"))["records"][-1]
+        h0 = sum((log.get(k) or {}).get("hours", {}).get("below0", 0.0) for k in ("frozenBasis", "postBasisPreFreeze", "scoringSet"))
+    except Exception:
+        h0 = None    # information only: an absent or unreadable log never stops the tool
     res["E1_info"] = {"hours_below_0C_in_exposure_log": h0, "stop": False, "role": "information only (read-only look at the winter exposure log); stop rule E1 is replaced by the per-stratum support rule of analyses/M842_spec.md 3a; nothing is scored or written in the winter files"}
-    if master_md5 != PINNED_MD5:
-        res["gates"]["stopped"] = True
-        os.makedirs(a.out_dir, exist_ok=True)
-        json.dump(res, open(os.path.join(a.out_dir, "M734_thermal_forcing.json"), "w", encoding="utf-8"), indent=1)
-        print("mynissan_thermal: pinned-master gate failed", res["gates"]); return 1
     b717 = json.load(open(BASIS717_FILE, encoding="utf-8"))
     files717 = set(b717["files"])
     if len(files717) != int(b717["nDrives"]) or b717["driveMasterMd5"] != REGISTERED_717_MD5:
@@ -855,6 +915,12 @@ def main(argv=None):
     lowest1 = t1.get("strata", {}).get(STRATA[0][0])
     fr["T1"]["wording"] = "evaluated over the full observed temperature range" if fr["T1"]["fullRangeClaim"] else ("evaluated above 0 C; below 0 C: %s (%d drives, %d days)" % (lowest1["status"], lowest1["n"], lowest1["nDays"]) if lowest1 else "strata not available")
     res["fullRangeClaim"] = fr
+    if not a.control:
+        try:
+            reg_ = json.load(open(os.path.join(a.registered_dir, "M734_thermal_forcing%s.json" % a.registered_suffix), encoding="utf-8"))
+        except Exception:
+            reg_ = {}
+        res["escalation"] = escalation(res, reg_)
     res["basis"] = {"drives_registered717": int((R.basis == "registered717").sum()), "drives_post717": int((R.basis == "post717").sum()), "rev2_group_rule_used": bool(use_f),
                     "note": "796 primary: one basis, every drive labelled; excluded_near_F drives enter the primary set; folds are rebuilt on the enlarged gap set"}
     # ---- gates and outputs
