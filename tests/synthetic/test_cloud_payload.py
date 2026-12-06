@@ -119,17 +119,30 @@ if src is not None:
                 yield from strings(v)
     for t in strings(blk):
         assert not rule.hits(t), t
-    assert "not an article figure" in blk["status"] and "717 drives" in blk["basis"] and "not recomputed with later drives" in blk["basis"]
+    assert "not an article figure" in blk["status"] and blk["basis"].startswith(("basis: ", "mixed basis"))
     assert "measurement error" not in flat
-    # M840: mixed basis, every note carries its own basis label; X3 is the only carried note
-    assert blk["basis"].startswith("mixed basis") and blk["carriedNotes"] == ["x3Ambient"] and set(blk["refreshedNotes"]) == {"x1LoggedDistance", "x2BetweenDriveLogging", "x4Timestamps"}
+    # M842: every note carries its own basis label; X3 is read under stage provenance (live master, permanent control passed), no carried note
+    assert blk["carriedNotes"] == [] and set(blk["refreshedNotes"]) == {"x1LoggedDistance", "x2BetweenDriveLogging", "x3Ambient", "x4Timestamps"}
     for k in ("x1LoggedDistance", "x2BetweenDriveLogging", "x3Ambient", "x4Timestamps"):
         lab = blk[k]["basisLabel"]
-        assert lab.startswith("basis: ") and (("carried" in lab and "717 drives" in lab) if k in blk["carriedNotes"] else ("refreshed on 796 drives" in lab)), (k, lab)
+        assert lab.startswith("basis: ") and "refreshed on" in lab and "drives (master" in lab, (k, lab)
+    assert blk["x3Provenance"]["masterMd5"] == m34["masterMd5"] and blk["x3Provenance"]["inputFingerprint"] == m34["stage"]["inputFingerprint"]
+    # X3 strata: statuses and counts from the result; a value only when supported and n >= 200; the sentence passes the language rule (checked below with every string)
+    st3 = blk["x3Ambient"]["strata"]
+    assert set(st3) == {"below 0 C", "0 to 5 C", "5 to 15 C", "15 C or warmer"} and all(v["status"] in ("not estimable", "exploratory", "supported") for v in st3.values())
+    assert all(("median" in v) == (v["status"] == "supported" and v["nDrives"] >= 200) for v in st3.values())
+    assert blk["x3Ambient"]["fullRangeClaim"]["T3"] == bool(m34["fullRangeClaim"]["T3"]["fullRangeClaim"]) and "below 0 C" in blk["x3Ambient"]["strataSentence"]
+    # X3 provenance fails closed
+    for mut in (lambda m: m["stage"].update(permanentControlPassed=False), lambda m: m["gates"].update(R8a_717_rows_identical_on_read_columns=False), lambda m: m.update(mode="control_R0pp_717_files"), lambda m: m.pop("masterRows")):
+        bad_src = copy.deepcopy(src); mut(bad_src["M734_thermal_forcing.json"])
+        try:
+            cp.build(bad_src); raise SystemExit("an X3 source without stage provenance must stop")
+        except (cp.Stop, KeyError):
+            pass
 
     # fail closed: a changed source, a missing source, a wrong registered master
     tmp = tempfile.mkdtemp()
-    for fn in cp.PINS:
+    for fn in list(cp.PINS) + [cp.LIVE_X3]:
         shutil.copy(os.path.join(cp.A_DIR, cp.FILE_OF.get(fn, fn)), os.path.join(tmp, cp.FILE_OF.get(fn, fn)))
     cp.load(tmp)
     with open(os.path.join(tmp, "M730_clock_offset.json"), "ab") as f:

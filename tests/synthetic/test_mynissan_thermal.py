@@ -110,6 +110,36 @@ assert rep["allSupported"] is False and rep["strata"]["5 to 15 C"]["n"] == 0 and
 # E1 is information, not a stop: the source no longer contains a stop on the exposure log
 src = open(os.path.join(ROOT, "tools", "mynissan_thermal.py"), encoding="utf-8").read()
 assert "E1_stop_check" not in src.split("def main")[1].split("res[\"E1_info\"]")[0] and '"stop": False' in src
-assert th.PINNED_MD5 == "ce842f32d43aa213a46a3d45bb0b0248" and th.REGISTERED_717_MD5 == "d514d6009d6d9a0a168ad4fb09b9bb98"
+assert not hasattr(th, "PINNED_MD5") and th.REGISTERED_717_MD5 == "d514d6009d6d9a0a168ad4fb09b9bb98"       # Rev 3: live master, no fixed pin
+
+# ---- arming path (Rev 3): a corpus that gains sub-zero drives moves the sub-zero stratum not estimable -> exploratory -> supported by itself; the escalation block follows
+def planted(n_sub, days_sub, n_warm=60, days_warm=20):
+    Ac = np.concatenate([np.full(n_sub, -3.0), np.full(n_warm, 20.0)])
+    dates = np.array(["2026-12-%02d" % (1 + i % days_sub) for i in range(n_sub)] + ["2026-06-%02d" % (1 + i % days_warm) for i in range(n_warm)])
+    G = pd.DataFrame({"date": dates, "Ac": Ac, "Am": Ac, "A0c": Ac, "A1c": Ac}); n_ = len(G)
+    r_ = np.random.default_rng(5)
+    e = {k: np.abs(r_.normal(0.5, 0.1, n_)) for k in names}; e["F2_cloud_const"] = e["F2_cloud_const"] - 0.2
+    sg = {k: r_.normal(0, 0.2, n_) for k in names}; h = {k: (r_.random(n_) < 0.85).astype(float) for k in names}
+    return th.stratum_report(G, "Ac", e, sg, h, h, np.ones(n_, bool), np.zeros(n_, int), 100, Ac + 8, Ac + 3, np.full(n_, 4.0))
+r0 = planted(6, 3)          # data as of now: few sub-zero gaps on few days
+r1 = planted(30, 5)         # first winter data: enough units and days, few effective days
+r2 = planted(60, 20)        # enough winter data
+assert [r["strata"]["below 0 C"]["status"] for r in (r0, r1, r2)] == ["not estimable", "exploratory", "supported"]
+assert "F2_minus_F0" not in r0["strata"]["below 0 C"] and "F2_minus_F0" in r1["strata"]["below 0 C"] and r1["strata"]["below 0 C"]["reading"].startswith("exploratory")
+assert r0["strata"]["below 0 C"]["missingToSupported"]["units"] == 4 and r0["strata"]["below 0 C"]["missingToSupported"]["days"] == 2
+# the rules did not move: identical input in the warm stratum gives identical status in all three states
+assert r0["strata"]["15 C or warmer"]["status"] == r1["strata"]["15 C or warmer"]["status"] == r2["strata"]["15 C or warmer"]["status"]
+def res_of(rep_):
+    fr = {"T3": {"fullRangeClaim": bool(rep_["allSupported"] and not rep_["anySignDisagreement"])}, "T1": {"fullRangeClaim": False}}
+    return {"fullRangeClaim": fr, "T3_parked_forcing": {"strata_Ac_primary": rep_, "contrasts": {"F2_cloud_const_minus_F0": {"mean_abs_error_difference": -0.06, "verdict": "difference supported"}}}, "T2_Q1_Q2": {}}
+reg = {"T3_parked_forcing": {"contrasts": {"F2_cloud_const_minus_F0": {"ci95_day_bootstrap": [-0.109, -0.019], "verdict": "difference supported"}}}}
+assert th.escalation(res_of(r0), reg) == {"triggers": [], "escalate_to_Director": False}              # sub-zero hours do not stop or escalate while not estimable
+assert th.escalation(res_of(r1), reg)["escalate_to_Director"] is True and any("sub-zero" in t for t in th.escalation(res_of(r1), reg)["triggers"])
+r2["strata"]["5 to 15 C"] = dict(r2["strata"]["15 C or warmer"]); r2["strata"]["0 to 5 C"] = dict(r2["strata"]["15 C or warmer"]); r2["allSupported"] = all(c["status"] == "supported" for c in r2["strata"].values())
+assert th.escalation(res_of(r2), reg)["escalate_to_Director"] is True
+out_of = res_of(r0); out_of["T3_parked_forcing"]["contrasts"]["F2_cloud_const_minus_F0"]["mean_abs_error_difference"] = 0.5
+assert any("outside the registered 717 interval" in t for t in th.escalation(out_of, reg)["triggers"])
+# stage skip rules: no store -> skipped (exit 0) in stage mode too
+assert th.main(["--stage", "--store", os.path.join(tmp, "nostore"), "--out-dir", tmp]) == 0
 
 print("test_mynissan_thermal: OK")

@@ -14,7 +14,6 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 A_DIR = os.path.join(ROOT, "analyses")
 PINS = {
     "M730_clock_offset.json": "896fcd66e7072ebd5f5f3f79ebf8eb4738ded8356c59fc4c9e7a29b256704353",
-    "M734_thermal_forcing.json": "3df29a57a5246d029cb6d7778ce1bd0bcaac9080fade286ae8ee4aa8372fb6b6",
     "M739_unlogged_exposure.json": "058ec32200d660dfa52bed82c80d1d7516d70aeac4fd91c748660bf361d21967",
     "M766_odometer_agreement_P.json": "15b1dd482b6c26ccf4c5892d5db4029b5cbb958abe191fef099d6130a8c372ec",
     "M765_director_decision.json": "38e9e94b847e57ede2e97e5a4905ea4d2f0ab4beb516383d3d57ddab9a59082d",
@@ -34,6 +33,20 @@ def sha256(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
+LIVE_X3 = "M734_thermal_forcing.json"   # M842 Rev 3: note X3 is read under stage provenance (live master, permanent 717 control passed, spec M842), not under a fixed sha256
+
+
+def check_x3_provenance(m34):
+    st = m34.get("stage") or {}
+    g = m34.get("gates") or {}
+    if m34.get("mode") != "primary_live_master" or "M842_spec" not in str(m34.get("spec")) or st.get("permanentControlPassed") is not True:
+        raise Stop("the X3 source is not a stage result with a passed permanent control")
+    if g.get("R8a_717_rows_identical_on_read_columns") is not True or g.get("R3_master_unchanged") is not True or g.get("R3_frozen_unchanged") is not True:
+        raise Stop("the X3 source carries a failed provenance gate")
+    if not m34.get("masterMd5") or not m34.get("masterRows"):
+        raise Stop("the X3 source records no master")
+
+
 def load(a_dir=A_DIR, pins=PINS):
     out = {}
     for fn, want in pins.items():
@@ -43,6 +56,11 @@ def load(a_dir=A_DIR, pins=PINS):
         if sha256(p) != want:
             raise Stop("registered source %s differs from its pinned sha256" % fn)
         out[fn] = json.load(open(p, encoding="utf-8"))
+    p = os.path.join(a_dir, LIVE_X3)
+    if not os.path.exists(p):
+        raise Stop("missing source %s" % LIVE_X3)
+    out[LIVE_X3] = json.load(open(p, encoding="utf-8"))
+    check_x3_provenance(out[LIVE_X3])
     return out
 
 
@@ -134,17 +152,38 @@ def build_x1(res, dec):
     }
     return x1
 
+def x3_strata(m34):
+    """M842 spec 3a/3b/7: stratum support words and counts of the driver-recorded ambient, plus the script-written full-range wording; a stratum value is shown only when supported and n >= 200 drives."""
+    st1 = m34["T1_ambient"]["strata"]
+    fr = m34["fullRangeClaim"]
+    out = {}
+    for nm, c in st1.items():
+        e = {"status": c["status"], "nDrives": int(c["n"]), "nDays": int(c["nDays"])}
+        if c["status"] == "supported" and c["n"] >= 200 and c.get("median_diff") is not None:
+            e["median"] = r(c["median_diff"], 3)
+            e["ci95Day"] = [r(x, 3) for x in c["ci95_day_bootstrap"]]
+        out[nm] = e
+    parts = ["%s: %s (%d drives, %d days)" % (nm, e["status"], e["nDrives"], e["nDays"]) for nm, e in out.items()]
+    t3 = fr.get("T3") or {}
+    sent = "Strata of the driver-recorded ambient, %s. Parked-pack comparison (model-derived, auxiliary): %s." % ("; ".join(parts), t3.get("wording", "not available"))
+    return {"strata": out, "strataSentence": sent, "fullRangeClaim": {"T1": bool((fr.get("T1") or {}).get("fullRangeClaim")), "T3": bool(t3.get("fullRangeClaim"))},
+            "escalateToDirector": bool((m34.get("escalation") or {}).get("escalate_to_Director"))}
+
+
 def build(src, pins=PINS):
     m30, m34, m39 = (src[k] for k in ("M730_clock_offset.json", "M734_thermal_forcing.json", "M739_unlogged_exposure.json"))
-    if m39["masterMd5"] != MASTER_796 or m30.get("masterMd5") != MASTER_796 or m34["masterMd5"] != REGISTERED_MASTER:
+    if m39["masterMd5"] != MASTER_796 or m30.get("masterMd5") != MASTER_796:
         raise Stop("a registered source was not computed on its registered master")
+    check_x3_provenance(m34)
     n_master = int(m39["alignment"]["drives_in_master"])
     span = m39["alignment"]["export_range_kyiv"]
-    n34 = int(m34["alignment"]["drives_in_master"]) if isinstance(m34.get("alignment"), dict) and m34["alignment"].get("drives_in_master") else 717
+    n34 = int(m34["masterRows"])
+    same = (m34["masterMd5"] == MASTER_796)
+    lab34 = "refreshed on %d drives (master %s, M842 stage)" % (n34, m34["masterMd5"][:8])
     n_x1 = int(src["M766_odometer_agreement_P.json"]["masterRows"])
     lab_new = "refreshed on %d drives (master ce842f32, M840)" % n_master
-    basis = ("mixed basis: notes X1, X2 and X4 %s, export span %s to %s; note X3 is carried: registered snapshot on %d drives (master d514d600), not recomputed with later drives (its stop rule needs a winter re-specification)"
-             % (lab_new, span[0][:10], span[1][:10], n34))
+    basis = (("basis: all four notes on %d drives (master ce842f32); X3 under the M842 stage, X1, X2 and X4 refreshed with M840; export span %s to %s" % (n_master, span[0][:10], span[1][:10])) if same else
+             ("mixed basis: notes X1, X2 and X4 %s, export span %s to %s; note X3 %s" % (lab_new, span[0][:10], span[1][:10], lab34)))
     tail = "auxiliary; not an article figure"
     u1, v1, u2 = m39["U1_unlogged"], m39["V1_reconstruction_error"], m39["U2_representativeness"]["km_weighted_primary"]
     t1 = m34["T1_ambient"]["screened_minus_manual"]
@@ -155,7 +194,7 @@ def build(src, pins=PINS):
         raise Stop("X1 and X2 sources have different drive counts")
     x1["basisLabel"] = "basis: " + lab_new
     block = {
-        "basis": basis, "registeredMasterMd5": REGISTERED_MASTER, "refreshedMasterMd5": MASTER_796, "refreshedNotes": ["x1LoggedDistance", "x2BetweenDriveLogging", "x4Timestamps"], "carriedNotes": ["x3Ambient"], "sourceSha256": dict(pins), "status": tail,
+        "basis": basis, "registeredMasterMd5": REGISTERED_MASTER, "refreshedMasterMd5": MASTER_796, "refreshedNotes": ["x1LoggedDistance", "x2BetweenDriveLogging", "x3Ambient", "x4Timestamps"], "carriedNotes": [], "x3Provenance": {"masterMd5": m34["masterMd5"], "masterRows": n34, "toolSha256": m34["stage"]["toolSha256"], "specSha256": m34["stage"]["specSha256"], "inputFingerprint": m34["stage"]["inputFingerprint"]}, "sourceSha256": dict(pins), "status": tail,
         "x1LoggedDistance": x1,
         "x2BetweenDriveLogging": {
             "basisLabel": "basis: " + lab_new,
@@ -166,11 +205,12 @@ def build(src, pins=PINS):
             "note": "Descriptive; not an effect. The cloud export comes from the same vehicle, so this checks what was recorded, not sensor accuracy. The gap kilometres above are not replaced or corrected, and no cloud kilometres or hours are shown here",
         },
         "x3Ambient": {
-            "basisLabel": "basis: carried, registered snapshot on %d drives (master d514d600), not recomputed with later drives" % n34,
+            "basisLabel": "basis: " + lab34,
             "label": "Independent cross-check (auxiliary): screened cloud ambient minus driver-recorded ambient",
             "nDrives": int(t1["n_drives"]), "nDays": int(t1["n_days"]), "median": r(t1["median"], 3), "ci95Day": [r(x, 3) for x in t1["ci95_day_bootstrap"]],
             "medianAbs": r(t1["median_abs"], 2), "p90Abs": r(t1["p90_abs"], 2),
             "caveat": "In-sample: the screening was tuned on these drives; likely the same vehicle sensor, so it checks recording, not sensor accuracy; no ambient value is replaced",
+            **x3_strata(m34),
         },
         "x4Timestamps": {
             "basisLabel": "basis: " + lab_new,

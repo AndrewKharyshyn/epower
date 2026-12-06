@@ -4281,6 +4281,7 @@ function CloudCrossCheckThermal(){
     <div style={{fontSize:9,color:"#64748b",margin:"0 0 10px 0",lineHeight:1.6}} data-cloud-xcheck="thermal">
       <div>{A.label}: median {A.median} C [{A.ci95Day.join(", ")}], median absolute difference {A.medianAbs} C, 90th percentile {A.p90Abs} C ({A.nDrives} drives, {A.nDays} days). {A.caveat}.</div>
       <div>{T.label}: median per-drive best {T.medianPerDriveBestS} s, day-bootstrap 95 % interval [{T.dayBootstrapCi95S.join(", ")}] s, pooled {T.pooledS} s ({T.nDrives} drives, {T.nDays} days). Offset convention of the registered source: {T.convention}. {T.note}.</div>
+      {A.strataSentence?<div data-cloud-xcheck-strata="1">{A.strataSentence}</div>:null}
       <div>Ambient note {A.basisLabel||C.basis}. Timestamp note {T.basisLabel||C.basis}; {C.status}.</div>
     </div>
   );
