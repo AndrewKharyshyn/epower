@@ -17,7 +17,8 @@ const Z=A.fuelWarmup, bands=Object.keys(Z.bands).filter(b=>b!=='oil-fallback'), 
   let exp=0;
   bands.forEach(b=>Z.groups['all|'+b].intervalConsumption.forEach(e=>{ if(e.est==null) return; exp++;
     const key=Z.bands[b]+', '+e.fromKm+': '+f1(e.est); const t=titles.find(x=>x.startsWith(key));
-    ok(b+' '+e.fromKm+' km: value'+(e.ci95?' and interval':' (points only)')+' equal the payload',!!t&&(e.ci95?t.includes('('+f1(e.ci95[0])+', '+f1(e.ci95[1])+')'):!t.includes('(')));
+    // M843: BandSeries tooltip wording is '(95% interval lo to hi)'
+    ok(b+' '+e.fromKm+' km: value'+(e.ci95?' and interval':' (points only)')+' equal the payload',!!t&&(e.ci95?t.includes('(95% interval '+f1(e.ci95[0])+' to '+f1(e.ci95[1])+')'):!t.includes('(')));
   }));
   ok('point count equals payload ('+exp+')',titles.length===exp);
   console.log(fails?'FAILED '+fails:'ALL PASS'); process.exit(fails?1:0);

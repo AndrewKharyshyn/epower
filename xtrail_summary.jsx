@@ -434,6 +434,32 @@ function ambientCsv(rows) {
   return [head.join(",")].concat(rows.map(r=>[r.d,r.t,r.n,r.k,r.a[0],r.a.slice(1,-1).join(";"),r.a[r.a.length-1],r.m,r.c,r.p,r.o,r.w,
     at(r.ow,0),at(r.ow,1),at(r.ow,2),at(r.ow,3),at(r.ow,4),at(r.cw,0),at(r.cw,1),at(r.cw,2),at(r.cw,3),at(r.cw,4),r.cs,r.f].map(esc).join(","))).join("\n")+"\n";
 }
+// M843: ambient temperature per drive over the study window. Drawn from S.ambientTable.rows only (driver-recorded readings): per calendar day the range of all readings (grey bar), per drive the mean reading (dot, thermal-class colour). A day without drives is empty, never zero.
+function AmbientTimeline({ rows }) {
+  const R = (rows || []).filter(r => Array.isArray(r.a) && r.a.length && typeof r.m === "number");
+  if (!R.length) return null;
+  const ms = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86400000;
+  const d0 = ms(R[0].d), d1 = ms(R[R.length - 1].d) || d0 + 1;
+  const all = R.flatMap(r => r.a), lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5;
+  const W = 540, H = 200, PL = 36, PR = 10, PT = 8, PB = 30, pw = W - PL - PR, ph = H - PT - PB;
+  const xS = d => PL + (ms(d) - d0) / Math.max(d1 - d0, 1) * pw, yS = v => PT + (hi - v) / (hi - lo) * ph;
+  const byDay = {}; R.forEach(r => { const o = byDay[r.d] || (byDay[r.d] = { lo: Infinity, hi: -Infinity }); r.a.forEach(v => { if (v < o.lo) o.lo = v; if (v > o.hi) o.hi = v; }); });
+  const COL = { warm: "#ea580c", shoulder: "#ca8a04", cold: "#2563eb" };
+  const ticks = []; for (let v = lo; v <= hi; v += 5) ticks.push(v);
+  const months = []; R.forEach(r => { const k = r.d.slice(0, 7); if (!months.includes(k)) months.push(k); });
+  return (
+    <div data-ambient-timeline="1" style={{ marginBottom: 10 }}>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Driver-recorded ambient temperature per drive over the study window; bar = range of the readings of the day, dot = mean reading of a drive, colour = thermal class">
+        {ticks.map(v => (<g key={v}><line x1={PL} x2={W - PR} y1={yS(v)} y2={yS(v)} stroke={v === 0 ? "#475569" : "#f1f5f9"} strokeWidth={v === 0 ? 1 : 1} strokeDasharray={v === 0 ? "3 3" : undefined} /><text x={PL - 4} y={yS(v) + 3} textAnchor="end" fontSize={8} fill="#94a3b8">{v}</text></g>))}
+        {Object.keys(byDay).map(d => <line key={d} x1={xS(d)} x2={xS(d)} y1={yS(byDay[d].hi)} y2={yS(byDay[d].lo)} stroke="#cbd5e1" strokeWidth={2.2} />)}
+        {R.map((r, i) => <circle key={i} cx={xS(r.d)} cy={yS(r.m)} r={1.7} fill={COL[r.c] || "#64748b"} opacity={0.75}><title>{`${r.d} ${r.t}: mean ${r.m} °C (${r.c})`}</title></circle>)}
+        {months.map(k => <text key={k} x={xS(k + "-01") < PL ? PL : xS(k + "-01")} y={PT + ph + 12} fontSize={8} fill="#64748b">{k}</text>)}
+        <text x={10} y={PT + ph / 2} textAnchor="middle" fontSize={8.5} fill="#64748b" transform={`rotate(-90 10 ${PT + ph / 2})`}>ambient, °C</text>
+      </svg>
+      <div style={{ fontSize: 9.5, color: "#64748b" }}><span style={{ color: COL.warm, fontWeight: 700 }}>●</span> warm <span style={{ color: COL.shoulder, fontWeight: 700 }}>●</span> shoulder <span style={{ color: COL.cold, fontWeight: 700 }}>●</span> cold (thermal class of the drive) · grey bar = lowest to highest reading of the day · dashed line = 0 °C · {R.length} drives. Driver-recorded dashboard readings, uncalibrated.</div>
+    </div>
+  );
+}
 function AmbientTempTable({ T }) {
   const rows = T.rows || [];
   const fmt = v => (Number.isInteger(v) ? String(v) : v.toFixed(1));
@@ -1108,7 +1134,7 @@ function bandSeriesModel(series, opts){
   return {series:out,xmin,xmax,xlog,xticks,ymin:fixed?lo:yticks[0],ymax:fixed?hi:yticks[yticks.length-1],yticks:fixed?yticks.filter(v=>v>=lo-1e-9&&v<=hi+1e-9):yticks};
 }
 /*M570-MODEL-END*/
-function BandSeries({ series, xLabel, yLabel, xlog=false, zero=false, refLine, ylim, fmt, ariaLabel, caption }) {
+function BandSeries({ series, xLabel, yLabel, xlog=false, zero=false, refLine, ylim, fmt, ariaLabel, caption, pointLabels=false }) {
   const M = bandSeriesModel(series, { xlog, zero, ref: refLine, ylim });
   if (!M.series.some(s => s.pts.some(p => p.kind !== "none"))) return null;
   const W = 540, H = 236, PL = 52, PR = 16, PT = 8, PB = 44, pw = W - PL - PR, ph = H - PT - PB, ins = 16;
@@ -1147,9 +1173,10 @@ function BandSeries({ series, xLabel, yLabel, xlog=false, zero=false, refLine, y
                 const cx = xS(p.x) + dx(i), cy = yS(p.est);
                 return (
                   <g key={k} data-band-point={p.kind}>
-                    <title>{`${s.label}, ${p.xl !== undefined ? p.xl : p.x}: ${fv(p.est)}${p.kind === "interval" ? ` (${fv(p.lo)}, ${fv(p.hi)})` : ""}`}</title>
+                    <title>{`${s.label}, ${p.xl !== undefined ? p.xl : p.x}: ${fv(p.est)}${p.kind === "interval" ? ` (95% interval ${fv(p.lo)} to ${fv(p.hi)})` : ""}`}</title>
                     {p.kind === "interval" && <g><line x1={cx} y1={yS(p.lo)} x2={cx} y2={yS(p.hi)} stroke={c} strokeWidth={1.4} /><line x1={cx - 2.5} y1={yS(p.lo)} x2={cx + 2.5} y2={yS(p.lo)} stroke={c} strokeWidth={1} /><line x1={cx - 2.5} y1={yS(p.hi)} x2={cx + 2.5} y2={yS(p.hi)} stroke={c} strokeWidth={1} /></g>}
                     <circle cx={cx} cy={cy} r={2.8} fill={p.kind === "interval" && !p.hollow ? c : "#fff"} stroke={c} strokeWidth={1.4} />
+                    {pointLabels && <text x={cx} y={cy - 6} textAnchor="middle" fontSize={7} fill="#334155" data-point-label="1">{fv(p.est)}</text>}
                   </g>
                 );
               })}
@@ -1593,7 +1620,7 @@ function EngineStartRate(){
     <div style={{fontSize:11,fontWeight:700,color:"#334155",marginBottom:4}}>Engine-start rate (RPM onsets), pooled ratio of sums</div>
     {coh==="all"&&<div data-engine-start-purpose="1" style={{fontSize:11,color:"#475569",marginBottom:6}}>The pooled rate for each drive class is the diamond in the starts chart above. This block adds the rate for each thermal cohort and the detector details.</div>}
     {coh==="all"&&<div style={{fontSize:12,color:"#0f172a",marginBottom:6}}><strong>{f1(A.est)} RPM onsets per 100 km</strong> (95% CI {ci(A)}; {A.nTrips} drives, {A.nDays} days, {A.km} km).</div>}
-    <ChartWithTable chart={<IntervalForest xLabel="RPM onsets per 100 km (95% CI)" ariaLabel="Engine-start rate (RPM onsets per 100 km) by group with its 95% CI" fmt={f1} zero={false}
+    <ChartWithTable chart={<IntervalForest dotLabels xLabel="RPM onsets per 100 km (95% CI)" ariaLabel="Engine-start rate (RPM onsets per 100 km) by group with its 95% CI" fmt={f1} zero={false}
       rows={[...showCoh.map(c=>[c==="all"?"All data":(COHORT_META[c]||{label:c}).label,P[c]])].filter(([,e])=>e).map(([label,e])=>({label,est:e.est,lo:e.ci95?.[0],hi:e.ci95?.[1],sub:`${e.nTrips} drives, ${e.nDays} days`}))}/>}>
     <table style={{fontSize:10,borderCollapse:"collapse"}}><thead><tr style={{color:"#64748b"}}><th style={{padding:"2px 8px",textAlign:"left"}}>group</th><th style={{padding:"2px 8px"}}>onsets/100 km</th><th style={{padding:"2px 8px"}}>95% CI</th><th style={{padding:"2px 8px"}}>drives</th><th style={{padding:"2px 8px"}}>days</th><th style={{padding:"2px 8px"}}>onsets</th><th style={{padding:"2px 8px"}}>km</th><th style={{padding:"2px 8px",textAlign:"left"}}>support</th></tr></thead><tbody>
       {showCoh.map(c=>rowOf(c==="all"?"All data":(COHORT_META[c]||{label:c}).label,P[c]))}
@@ -1680,19 +1707,20 @@ function EngineCyclingChart() {
               <text x={xP(d.dot)} y={cy+3} textAnchor="middle" fill="#ffffff" fontSize={6.5} fontWeight={700}>{Math.round(d.dot)}</text>
               {d.spreadNote&&<text x={xP(d.dot)+12} y={cy+3} fill="#94a3b8" fontSize={7}>{d.spreadNote}</text>}
               {d.diamond&&<g data-starts-pooled="1">
-                {d.diamond.lo!=null&&<line x1={xP(d.diamond.lo)} y1={cy+17} x2={xP(d.diamond.hi)} y2={cy+17} stroke="#0f172a" strokeWidth={1.2} opacity={0.7}/>}
-                <rect x={xP(d.diamond.est)-4} y={cy+13} width={8} height={8} fill="#0f172a" transform={`rotate(45 ${xP(d.diamond.est)} ${cy+17})`}/>
-                <text x={xP(d.diamond.hi!=null?d.diamond.hi:d.diamond.est)+6} y={cy+20} fill="#0f172a" fontSize={7}>{f1(d.diamond.est)} pooled{d.diamond.lo!=null?` (95% CI ${f1(d.diamond.lo)}–${f1(d.diamond.hi)}; n=${d.diamond.n} drives, ${d.diamond.days} days)`:""}</text>
+                {d.diamond.lo!=null&&<line x1={xP(d.diamond.lo)} y1={cy+17} x2={xP(d.diamond.hi)} y2={cy+17} stroke={d.color} strokeWidth={1.2} opacity={0.8}/>}
+                <rect x={xP(d.diamond.est)-2.5} y={cy+14.5} width={5} height={5} fill={d.color} stroke="#fff" strokeWidth={0.6} transform={`rotate(45 ${xP(d.diamond.est)} ${cy+17})`}/>
+                <text x={xP(d.diamond.hi!=null?d.diamond.hi:d.diamond.est)+6} y={cy+20} fill={d.color} fontSize={7} fontWeight={600}>{f1(d.diamond.est)} pooled{d.diamond.lo!=null?` (${f1(d.diamond.lo)}–${f1(d.diamond.hi)})`:""}<title>{`pooled ${f1(d.diamond.est)}${d.diamond.lo!=null?`, 95% CI ${f1(d.diamond.lo)}–${f1(d.diamond.hi)}`:""}; n=${d.diamond.n} drives, ${d.diamond.days} days`}</title></text>
               </g>}
             </g>
           );
         })}
         <line x1={PL} y1={PT} x2={PL} y2={PT+ph} stroke="#9ca3af" strokeWidth={1.5}/>
         <line x1={PL} y1={PT+ph} x2={PL+pw} y2={PT+ph} stroke="#9ca3af" strokeWidth={1.5}/>
-        <text x={PL+pw/2} y={H-4} textAnchor="middle" fill="#64748b" fontSize={8.5}>Engine starts (RPM onsets) per 100 km · ● median · bar P25–P75 · whisker P10–P90 (per-drive, descriptive, not a CI){_coh==="all"?" · ◆ pooled (sum starts ÷ sum km) with 95% CI":""}</text>
+        <text x={PL+pw/2} y={H-4} textAnchor="middle" fill="#64748b" fontSize={8.5}>Engine starts (RPM onsets) per 100 km</text>
       </svg>
+      <div data-starts-legend="1" style={{display:"flex",flexWrap:"wrap",gap:"2px 14px",fontSize:10,color:"#475569",margin:"2px 0 4px"}}><span>● median of per-drive rates</span><span>bar = P25–P75</span><span>whisker = P10–P90 (per-drive, descriptive, not a CI)</span>{_coh==="all"&&<span>◆ pooled (sum starts ÷ sum km) with 95% CI, in the drive-type colour</span>}</div>
       <div data-starts-footnote="1" style={{fontSize:9.5,color:"#64748b",lineHeight:1.6,marginTop:4}}>
-        Counts are detector-defined RPM onsets (RPM &gt; 300 for ≥ 2 s on a 1 Hz grid), not verified ignition or cold-start events; extremes are valid detector counts on short drives.
+        Counts are detector-defined RPM onsets (RPM &gt; 300 for ≥ 2 s on a 1 Hz grid), not verified ignition or cold-start events; extremes are valid detector counts on short drives. The ON-duration and By-speed views use the project engine-on rule (RPM &gt; 400); this onset detector keeps RPM &gt; 300, so the three views do not share one threshold{(()=>{const o=S.engineStartRate&&S.engineStartRate.onsetSensitivity400&&S.engineStartRate.onsetSensitivity400.pooledPrimaryDrives; return o?` (count-only sensitivity: ${o.events300} onsets at 300 rpm, ${o.events400} at 400 rpm, ${o.nDrives} drives)`:"";})()}.
         A rate per 100 km on a drive of about 1 km is denominator-unstable (one or two starts read as hundreds): the bar no longer headlines the minimum–maximum{D.filter(d=>d.maxText).map(d=>`; ${d.maxText}`).join("")}.
         The median is a drive-weighted descriptive statistic (days with many short drives weigh more); the diamond is km-weighted and comes from the pooled estimator (day-clustered bootstrap, calendar day as the resampling cluster) on its own drive set, so the two markers differ by construction and are not tuned to agree.
         The {D[0]&&D[0].shortKm!=null?D[0].shortKm:2} km mark is a descriptive display threshold, never an exclusion. Spread is shown from {STARTS_MIN_IQR_N} drives on ≥ {STARTS_MIN_IQR_DAYS} days (P10–P90 from {STARTS_MIN_WHISKER_N} drives). raw/ = sha256-verified originals (M366).
@@ -3381,7 +3409,7 @@ function CycleProjectionChart() {
       )}
       {view !== "projection" && (
       <div style={{marginTop:8,padding:8,background:"#f1f5f9",borderRadius:6,fontSize:10,color:"#64748b"}}>
-        {view==="history" && (<><strong style={{color:"#0f172a"}}>Road trips dominate throughput:</strong> three highway sessions (Jun 9–14, 6 days + Jun 19, 1 day + Jun 21, 1 day — {hwySessionsDays??"—"} days total{hwySessionsPctSpan!=null?`, ${hwySessionsPctSpan.toFixed(0)}% of the ${daysIncl}-day span`:""}) added {hwySessionsTotal!=null?hwySessionsTotal.toFixed(1):"—"} of {gtcTotal.toFixed(1)} cycles (gross-throughput basis, {xbRated() ? "rated 5 Ah reference" : "2.1kWh/cycle"}) — <strong style={{color:"#f97316"}}>{hwySessionsPctTotal!=null?hwySessionsPctTotal.toFixed(0):"—"}% of the entire total</strong>. {maxDayJump && (maxDayJump.day===39 ? "Jun 19 alone (696km in one day)" : `${maxDayJump.label} alone`)} still holds the single largest one-day accumulation ({maxDayJump?maxDayJump.delta.toFixed(1):"—"} cycles); Jun 21 (day total, including its 207km highway leg) added {j21Delta!=null?j21Delta.toFixed(1):"—"} more, confirming that high-km days dominate cumulative cycle count regardless of their low per-km intensity.</>)}
+        {view==="history" && (<><strong style={{color:"#0f172a"}}>Road trips add disproportionately to throughput:</strong> three highway sessions (Jun 9–14, 6 days + Jun 19, 1 day + Jun 21, 1 day — {hwySessionsDays??"—"} days total{hwySessionsPctSpan!=null?`, ${hwySessionsPctSpan.toFixed(0)}% of the ${daysIncl}-day span`:""}) added {hwySessionsTotal!=null?hwySessionsTotal.toFixed(1):"—"} of {gtcTotal.toFixed(1)} cycles (gross-throughput basis, {xbRated() ? "rated 5 Ah reference" : "2.1kWh/cycle"}) — <strong style={{color:"#f97316"}}>{hwySessionsPctTotal!=null?hwySessionsPctTotal.toFixed(0):"—"}% of the entire total</strong>, a larger share than their share of the days, but not the majority. {maxDayJump && (maxDayJump.day===39 ? "Jun 19 alone" : `${maxDayJump.label} alone`)} holds the single largest one-day accumulation ({maxDayJump?maxDayJump.delta.toFixed(1):"—"} cycles); Jun 21 (day total, including its 207km highway leg) added {j21Delta!=null?j21Delta.toFixed(1):"—"} more: high-km days weigh more in the cumulative cycle count than their number of days suggests, despite their low per-km intensity.</>)}
         {view==="power" && (<><strong style={{color:"#0f172a"}}>Power fade is reported separately from capacity fade, and deliberately without a crossing year.</strong> {S.fadeModes?.power?.whyNotProjected} {S.fadeModes?.power?.relevance} <strong style={{color:"#b45309"}}>Read the null result with its precision:</strong> at n={S.powerFade?.nClean} load-excited drives over a {S.powerFade?.windowMo}-month window the interval half-width is ±{S.powerFade?.mdeRisePctPerYr}%/yr (a bootstrap CI half-width, not a power calculation), so “no resolved power-fade trend” means only that fade faster than this precision is not seen, not “nothing happening”. The level itself ({S.powerFade?.rMedianMohm} mΩ median) is a load-excited in-drive proxy, not relaxed-OCV resistance, and the strong temperature coefficient ({S.powerFade?.bTMohmPerDegC} mΩ/°C) means any seasonal shift in logging conditions would swamp an uncontrolled trend — which is why the slope is temperature-controlled and day-cluster bootstrapped ({S.powerFade?.nBoot.toLocaleString("en-US")} resamples) rather than fitted raw.</>)}
         {view==="official" && S.officialDisclosureCorrelation && (<><strong style={{color:"#0f172a"}}>M79 (2026-07-31):</strong> the manufacturer's own {S.officialDisclosureCorrelation.official?.regulation} battery durability filing is cross-checked here against this dashboard's logged-data and modeled figures — external reference, not a validation and not a new measurement. {S.officialDisclosureCorrelation.verdictHeadline} <strong style={{color:"#b45309"}}>An arithmetic scenario with no evidentiary weight:</strong> the disclosed {S.officialDisclosureCorrelation.official?.expectedLifeKm?.toLocaleString("en-US")} km / {S.officialDisclosureCorrelation.official?.capacityFadePct}% reference point maps, through this study's own estimated gtcPerKm (from logged current; assumed capacity), onto {S.officialDisclosureCorrelation.capacityFadeAnchor?.rangeLowGtc?.toLocaleString("en-US")}–{S.officialDisclosureCorrelation.capacityFadeAnchor?.rangeHighGtc?.toLocaleString("en-US")} GTC — a band that {S.officialDisclosureCorrelation.capacityFadeAnchor?.bracketsThreshold ? "includes" : "does not include"} the {S.officialDisclosureCorrelation.capacityFadeAnchor?.scenarioThresholdGtc?.toLocaleString("en-US")}-GTC scenario threshold used throughout Section P; it neither calibrates nor verifies that threshold, because both rest on this study's own intensities and assumed capacity (see capacityFadeAnchor.note). Every figure on this panel is pipeline-bound to {"{...officialDisclosure, ...batterySupplier, ...vehicle}"} in config plus the live drive_master.csv, so it recomputes automatically as the corpus grows or the odometer is refreshed — nothing on this panel is a session-typed literal.</>)}
       </div>
@@ -5632,7 +5660,7 @@ function EnergyPacketsView(){
         {[["completeOnly","Complete runs"],["allRunsCensoredAsLowerBounds","All runs, edge-cut ones as lower bounds"]].map(([k,l])=>(<button key={k} data-packets-basis={k} aria-pressed={basis===k} onClick={()=>setBasis(k)} style={{fontSize:10,padding:"3px 8px",borderRadius:4,cursor:"pointer",border:"1px solid #cbd5e1",background:basis===k?"#0f172a":"#fff",color:basis===k?"#fff":"#334155"}}>{l}</button>))}
       </div>
       <div data-packets-chart="1">
-        <IntervalForest rows={forestRows} zero={false} xLabel="energy per run, Wh (log axis)" fmt={unl} dotLabels={false} lblW={150} ariaLabel="Energy of one charge or discharge run: median, 90th and 99th percentile with day-clustered 95% intervals, log axis" caption="Most runs move little energy; a few long ones move far more. Runs cut by a logging gap can only be longer than logged, so the lower-bound view shifts the upper percentiles up." />
+        <IntervalForest rows={forestRows} zero={false} xLabel="energy per run, Wh (log axis)" fmt={unl} dotLabels={true} lblW={150} ariaLabel="Energy of one charge or discharge run: median, 90th and 99th percentile with day-clustered 95% intervals, log axis" caption="Most runs move little energy; a few long ones move far more. Runs cut by a logging gap can only be longer than logged, so the lower-bound view shifts the upper percentiles up." />
       </div>
       <div style={{fontSize:10.5,color:"#334155",fontWeight:600,margin:"8px 0 2px"}}>Many small runs, little of the energy (runs below 1 Wh)</div>
       <div data-packets-share-strip="1"><ShareStrip rows={shareRows} ariaLabel="Share of runs and share of energy that sit in runs below 1 Wh" lblW={190} fmt={v=>(100*v).toFixed(v<0.1?2:1)+" %"} /></div>
@@ -6217,6 +6245,7 @@ function BmsPowerMapView(){
         return (<div key={d} data-bms-dir={d} style={{margin:"12px 0 6px"}}>
           <div style={{fontSize:13,fontWeight:700,color:"#0f172a"}}>{ttl}, per pack-temperature bin</div>
           <div style={{fontSize:11.5,color:"#475569",marginBottom:4}}>{gloss}</div>
+          <div data-bms-plain="1" style={{fontSize:10.5,color:"#475569",marginBottom:4}}>Reading the percentage: it is the share of logged time in which the BMS-reported limit sat at or above {flag} kW, the highest value this channel logs. A 0.0 % cell means the limit never reached that value in that temperature bin; it does not mean the pack refused charge, because the limit below the maximum is still tens of kW (see the median below). The two logging periods are different resolutions and different seasons, so they are drawn side by side and not pooled into one number. The "below the logged maximum" rows use only the samples under {flag} kW, so they depend on the outcome and are not a typical limit.</div>
           <div data-bms-share="1"><IntervalForest zero={false} refLine={null} xLabel={"share of time at the logged maximum ("+flag+" kW or above), %"} ariaLabel={ttl+": share of time at the logged maximum"} fmt={v=>Number(v).toFixed(1)} lblW={118} dotLabels={true} dotUnit="%" rows={mkAll(d,c=>({est:c.maxShare,lo:ci(c,"maxShare")[0],hi:ci(c,"maxShare")[1]}),100)}/></div>
           <div style={{fontSize:12,fontWeight:600,color:"#334155",margin:"6px 0 0"}}>Below the logged maximum (selected on the outcome): median, kW</div>
           <div data-bms-belowmax="1"><IntervalForest zero={false} xLabel="median of the values below the logged maximum, kW" ariaLabel={ttl+": below-maximum median"} refLine={Number(flag)} refText={"logged maximum flag ("+flag+" kW)"} fmt={v=>Number(v).toFixed(2)} lblW={118} dotLabels={true} dotUnit=" kW" rows={mkAll(d,c=>({est:c.belowMaxMedian,lo:ci(c,"belowMaxMedian")[0],hi:ci(c,"belowMaxMedian")[1]}),1)}/></div>
@@ -6263,7 +6292,7 @@ function CloudMonthlyCoverageView(){
       <div data-cmc-legend="1" style={{display:"flex",flexWrap:"wrap",gap:"4px 18px",fontSize:12,color:"#334155",margin:"4px 0 8px"}}>
         <span><span style={{display:"inline-block",width:16,height:10,background:"#64748b",borderRadius:2,marginRight:6}}/>OBD: distance in the logged drives</span>
         <span><span style={{display:"inline-block",width:16,height:10,background:hatch,borderRadius:2,marginRight:6}}/>MyNISSAN: at least this far, outside the OBD logs</span>
-        <span><span style={{display:"inline-block",width:16,height:10,border:"1.5px dashed #0f766e",borderRadius:2,marginRight:6}}/>definition range (adds long-gap movement with unresolved timing; not an interval)</span>
+        <span><span style={{display:"inline-block",width:16,height:10,border:"1.5px dashed #0f766e",borderRadius:2,marginRight:6}}/>definition range (adds the odometer rise across cloud gaps longer than 35 s, whose timing and speed support cannot be resolved; a choice of definition, not an interval)</span>
       </div>
       <ChartWithTable chart={<div data-cmc-bars="1" style={{display:"grid",gridTemplateColumns:"120px 1fr 200px",gap:"8px 10px",alignItems:"center",fontSize:12,color:"#334155"}}>
         {B.months.map(m=>(<React.Fragment key={m.month}>
@@ -6480,14 +6509,14 @@ function ParkedTimeBudgetView(){
   return (
     <Section title="Modelled Parked Pack Temperature Hours Beside Logged Driving Hours (exploratory)" accent="#64748b">
       <div style={{fontSize:10.5,color:"#0f172a",lineHeight:1.6,marginBottom:6}} data-pt-caption="1">
-        Window of {f(ac.windowHours)} h from the first key-on to the last key-off ({W.nDrives} drives): {f(ac.drivingHours)} h of driving are logged; {f(ac.parkedAssignedHours)} h are parked time in {W.nGapsAssigned} gaps, and the pack temperature in these gaps is modelled, not measured; {f(ac.unassignedGapHours)} h in {W.nGapsUnassigned} gaps have no end-of-drive pack temperature and are not assigned. The logger records only while the car is on. Parked temperature is modelled from the cool-down relaxation fitted in the seasonal quantities above (time constant {f(B.tauAxis&&B.tauAxis[0]&&B.tauAxis[0].tauH,2)} h) and the driver-recorded ambient at the two bounding drives, with assumed outdoor parking (owner statement 2026-11-16). Endpoint-checked only: the model is compared with the observed temperature at the next key-on, never inside a gap. This is an hours-by-temperature budget of one May-to-November window, not lifetime exposure and not an ageing estimate.
+        Window of {f(ac.windowHours)} h from the first key-on to the last key-off ({W.nDrives} drives): {f(ac.drivingHours)} h of driving are logged; {f(ac.parkedAssignedHours)} h are parked time in {W.nGapsAssigned} gaps, and the pack temperature in these gaps is modelled, not measured; {f(ac.unassignedGapHours)} h in {W.nGapsUnassigned} gaps have no end-of-drive pack temperature and are not assigned. The logger records only while the car is on. Parked temperature is modelled from the cool-down relaxation fitted in the seasonal quantities above (time constant {f(B.tauAxis&&B.tauAxis[0]&&B.tauAxis[0].tauH,2)} h) and the driver-recorded ambient at the two bounding drives, with assumed outdoor parking (owner statement 2026-11-16). Endpoint-checked only: the model is compared with the observed temperature at the next key-on, never inside a gap. This is an hours-by-temperature budget of one study window (first key-on to last key-off), not lifetime exposure and not an ageing estimate.
       </div>
       <div data-pt-chart="1" style={{margin:"8px 0"}}>
         <ShareStrip rows={[{label:"Study window",parts:[{key:"d",label:"driving (logged)",share:ac.drivingHours/ac.windowHours,color:"#2563eb"},{key:"p",label:"parked (modelled)",share:ac.parkedAssignedHours/ac.windowHours,color:"#94a3b8"},{key:"u",label:"unassigned gaps",share:ac.unassignedGapHours/ac.windowHours,color:"#f59e0b"}]}]} ariaLabel="Where the hours of the study window go: logged driving, modelled parked time and unassigned gaps" fmt={v=>(100*v).toFixed(1)+" %"} lblW={90}/>
         <div style={{fontSize:9.5,color:"#475569",margin:"2px 0 0 90px"}} data-pt-legend="1"><span style={{color:"#2563eb",fontWeight:700}}>■</span> driving (logged) {ac.drivingHours.toFixed(0)} h · <span style={{color:"#94a3b8",fontWeight:700}}>■</span> parked (modelled) {ac.parkedAssignedHours.toFixed(0)} h · <span style={{color:"#f59e0b",fontWeight:700}}>■</span> unassigned gaps {ac.unassignedGapHours.toFixed(0)} h of {ac.windowHours.toFixed(0)} h</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:12,marginTop:4}}>
           <HoursBars id="drv" color="#2563eb" title="Driving hours by pack temperature band (logged, sensor T1)" xLabel="hours" rows={bands.map(r=>({label:r.band+" °C",hours:r.drivingCleanHours}))}/>
-          <HoursBars id="prk" color="#64748b" pattern={true} title="Parked hours by band (modelled, probe mean)" xLabel="hours; line = range over the assumption grid" rows={bands.map(r=>({label:r.band+" °C",hours:r.status!=="not shown"?r.parkedModelledHours:null,lo:r.grid?.min,hi:r.grid?.max,note:"not shown (not zero)"}))}/>
+          <HoursBars id="prk" color="#64748b" pattern={true} title="Parked hours by band (modelled, probe mean)" xLabel="hours; line = range over the assumption grid" rows={bands.map(r=>({label:r.band+" °C"+(r.status==="not shown"?" (few gaps)":""),hours:r.parkedModelledHours,lo:r.grid?.min,hi:r.grid?.max,note:"not available"}))}/>
         </div>
         <div style={{fontSize:9,color:"#94a3b8",marginTop:2}}>Filled bars are logged driving hours; hatched bars are modelled parked hours from a different sensor definition, so the two panels are aligned by band and not added into one stack. Unassigned gap hours stay visible in the strip above.</div>
       </div>
@@ -6495,11 +6524,11 @@ function ParkedTimeBudgetView(){
       <table style={{width:"100%",fontSize:9,borderCollapse:"collapse",marginTop:6}}>
         <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>pack temperature band, deg C</th><th>driving hours (logged, sensor T1)</th><th>parked hours (modelled)</th><th>range over the assumption grid</th><th>gaps / days</th><th>support</th></tr></thead>
         <tbody>
-          {bands.map(r=>(<tr key={r.band} data-pt-band={r.band} style={{borderTop:"1px solid #e2e8f0"}}><td>{r.band}</td><td>{f(r.drivingCleanHours,2)}</td>{r.status!=="not shown"?(<><td>{f(r.parkedModelledHours)}</td><td>{br(r.grid)}</td><td>{r.nGaps} / {r.nDays}</td><td>{r.status}</td></>):(<><td>not shown</td><td>not shown (not zero)</td><td>{r.nGaps} / {r.nDays}</td><td>not shown</td></>)}</tr>))}
+          {bands.map(r=>(<tr key={r.band} data-pt-band={r.band} style={{borderTop:"1px solid #e2e8f0"}}><td>{r.band}</td><td>{f(r.drivingCleanHours,2)}</td><><td>{f(r.parkedModelledHours)}</td><td>{br(r.grid)}</td><td>{r.nGaps} / {r.nDays}</td><td>{r.status==="not shown"?"below the support floor, exploratory":r.status}</td></></tr>))}
         </tbody>
       </table>
       <div style={{fontSize:9,color:"#475569",lineHeight:1.6,marginTop:4}} data-pt-bands-note="1">
-        Driving hours (sensor T1) and parked hours (mean of the pack probes, modelled) use different sensors and are not summed into one total. The range is the pre-registered assumption grid (time constant, ambient shift, solar and shelter offset, share of indoor parking), not a confidence interval. Bands below 5 deg C are not shown: the primary assigns zero hours there, while the cold end of the assumption grid does not (the range for the bands below 10 deg C in the table below exceeds the range of the 5-10 band); the primary zero is conditional on an ambient reference that is likely warm-biased and is not a statement that the pack was never that cold. The offset between sensor T1 and the probe mean is not estimated (per-probe values are not stored); a sensor offset of +-1 deg C is assumed (verified:false) and appears only as a one-at-a-time sensitivity of the parked start temperature in the payload. Support: not shown below 10 gaps or 5 days; exploratory when the effective number of arrival days is below 10; supported otherwise; the status comes from the primary only.
+        Driving hours (sensor T1) and parked hours (mean of the pack probes, modelled) use different sensors and are not summed into one total. The range is the pre-registered assumption grid (time constant, ambient shift, solar and shelter offset, share of indoor parking), not a confidence interval. The bands below 5 deg C rest on few gaps and days (gaps / days column) and are drawn as exploratory, including the sub-zero band; their range over the assumption grid is wide, and the ambient reference is the driver-recorded reading at the bounding drives and is likely warm-biased, so these hours are an order of magnitude, not a count, and are not a statement that the pack was never that cold. The offset between sensor T1 and the probe mean is not estimated (per-probe values are not stored); a sensor offset of +-1 deg C is assumed (verified:false) and appears only as a one-at-a-time sensitivity of the parked start temperature in the payload. Support: not shown below 10 gaps or 5 days; exploratory when the effective number of arrival days is below 10; supported otherwise; the status comes from the primary only.
       </div>
       <div style={{fontSize:10,color:"#334155",lineHeight:1.6,marginTop:8}} data-pt-q-head="1"><strong>Cold and hot parked hours.</strong> Same thresholds as the cold-charging screens S1 and S2; no charging occurs while parked. Each figure is shown only with its range over the assumption grid and the grid cells that give its ends.</div>
       <table style={{width:"100%",fontSize:9,borderCollapse:"collapse",marginTop:4}}>
@@ -6547,10 +6576,16 @@ function SeasonalFitsView(){
   const bs=D.bandSupport||{};
   return (
     <Section title="Fitted Seasonal Quantities Beside the M28 Priors (exploratory)" accent="#64748b">
-      <div data-sf-multiples="1" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:12,marginBottom:8}}>
-        <MiniEstimate title="Battery use per km: change per 1 °C colder" unit="fraction per °C below 15 °C" est={q1.estimate} lo={q1.ci95?.[0]} hi={q1.ci95?.[1]} band={pri.lo!=null?[pri.lo,pri.hi]:null} bandLabel="earlier assumption (M28)" fmt={v=>Number(v).toFixed(4)}/>
-        <MiniEstimate title="Battery temperature change per 1 °C outside" unit="°C per °C" est={q2.estimate} lo={q2.ci95?.[0]} hi={q2.ci95?.[1]} fmt={v=>Number(v).toFixed(2)}/>
-        <MiniEstimate title="Cooling time between drives" unit="hours" est={q3.tauH} lo={q3.ci95?.[0]} hi={q3.ci95?.[1]} fmt={v=>Number(v).toFixed(1)}/>
+      <div data-sf-multiples="1" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:12,marginBottom:8}}>
+        <div><div style={{fontSize:11,fontWeight:700,color:"#0f172a"}}>Battery use per km: change per 1 °C colder (fraction per °C below 15 °C)</div>
+          <IntervalForest zero={true} dotLabels xLabel="fraction per °C colder (a negative value = less battery use per km when colder)" ariaLabel="Fitted battery-use slope with its interval, beside the earlier M28 assumption band" fmt={v=>Number(v).toFixed(4)} lblW={120} caption="The M28 band is an earlier assumption, drawn as a range and not tested."
+            rows={[{label:"Fitted (this study)",est:q1.estimate,lo:q1.ci95?.[0],hi:q1.ci95?.[1],color:"#2563eb"}].concat(pri.lo!=null?[{label:"Earlier assumption (M28)",range:true,lo:pri.lo,hi:pri.hi,color:"#94a3b8",valueText:`${Number(pri.lo).toFixed(3)} to ${Number(pri.hi).toFixed(3)}`}]:[])}/></div>
+        <div><div style={{fontSize:11,fontWeight:700,color:"#0f172a"}}>Battery temperature change per 1 °C outside (°C per °C)</div>
+          <IntervalForest zero={false} dotLabels xLabel="°C per °C" ariaLabel="Fitted pack-temperature coupling to ambient with its interval" fmt={v=>Number(v).toFixed(2)} lblW={120} caption="M28 has no counterpart quantity, so nothing is drawn beside it."
+            rows={[{label:"Fitted (this study)",est:q2.estimate,lo:q2.ci95?.[0],hi:q2.ci95?.[1],color:"#2563eb"}]}/></div>
+        <div><div style={{fontSize:11,fontWeight:700,color:"#0f172a"}}>Cooling time between drives (hours)</div>
+          <IntervalForest zero={false} dotLabels xLabel="hours" ariaLabel="Fitted cool-down time constant with its interval" fmt={v=>Number(v).toFixed(1)} lblW={120} caption="The M28 prior is a retention band, a different quantity; it is printed in the table below."
+            rows={[{label:"Fitted (this study)",est:q3.tauH,lo:q3.ci95?.[0],hi:q3.ci95?.[1],color:"#2563eb"}]}/></div>
       </div>
       <div style={{fontSize:9,color:"#94a3b8",marginBottom:6}}>Dot = fitted value, line = day-clustered interval (sampling variability only); shaded band = the earlier assumption, printed beside and not tested. Associations by thermal class, not temperature effects. The consumption association is unresolved where its interval includes zero.</div>
       <div style={{fontSize:10.5,color:"#0f172a",lineHeight:1.6,marginBottom:6}} data-sf-caption="1">
@@ -8976,7 +9011,7 @@ function DetectorSensitivityPanel(){
       {" "}{Object.entries(D.axisRanges).map(([k,v])=>`${AX[k]} ${rng(v.sharePct,1)}%`).join("; ")}.
       The RPM threshold moves the share most, and it is a definition choice (how much engine spin-down counts as engine-off), not an error estimate. The alignment-tolerance effect is partly coverage loss and one-directional by construction (a second without an engine reading is never counted as engine-off); the debounce acts in opposite directions on different drives.
       These are ranges over declared conventions, not confidence intervals and not a bound on the true share; they are deterministic given the data and are not merged with, or compared with, the sampling interval.
-      <ChartWithTable chart={<IntervalForest xLabel="Paired effect, pp (95% day-clustered CI)" ariaLabel="Detector sensitivity: paired effect on the engine-off distance share, one axis at a time"
+      <ChartWithTable chart={<IntervalForest dotLabels xLabel="Paired effect, pp (95% day-clustered CI)" ariaLabel="Detector sensitivity: paired effect on the engine-off distance share, one axis at a time"
         fmt={v=>sg(v,2)} caption="Muted rows are stress rows or not comparable (see the table)."
         rows={rows.map(r=>({label:`${AX[r.axis]||(r.axis==="G"?"coverage gate":r.axis)}: ${r.value}`,est:r.detectorPp,lo:r.detectorPpCi95?.[0],hi:r.detectorPpCi95?.[1],muted:!(r.role==="core"&&r.comparable),sub:roleText(r),note:"not evaluable"}))}/>}>
       <table style={{borderCollapse:"collapse",margin:"6px 0"}}><thead><tr><th style={th}>One axis at a time</th><th style={th}>Setting</th><th style={th}>Paired effect, pp (95% day-clustered CI)</th><th style={th}>Common support (drives / km)</th><th style={th}>Support lost / gained, pp</th><th style={th}>Role</th></tr></thead>
@@ -9279,7 +9314,7 @@ function LowSpeedDissipation() {
           <Row k="Episodes ≥ 5 s" v={`${EP.n} (median ${EP.medDurS}s)`}/>
           <Row k="Longest" v={`${EP.longestS}s — ${EP.longestDrive}`} c="#7c3aed"/>
           <div style={{fontSize:9,color:"#64748b",marginTop:5,lineHeight:1.6}}>
-            This is a <strong style={{color:"#0f172a"}}>low-speed process</strong>. Only {SR.pctInHwyGate}% of
+            The motoring definition has <strong style={{color:"#0f172a"}}>no speed cap</strong>; the speeds are an observed result. Only {SR.pctInHwyGate}% of
             motored samples fall inside the highway terrain gate, which is why that chart was blind
             to it and why M48 added the {S.terrainCoverage?.lowBand} band.
           </div>
@@ -9431,7 +9466,7 @@ function AuxLoadAmbient() {
 
       <Caveat kind="caution">
         Exploratory, no causality claim — there is no HVAC state channel (AC compressor on/off, fan speed,
-        cabin setpoint), so the correlation cannot be attributed to a specific mechanism. Ambient below 15 °C is limited: bins below 15 °C (drives, days): {bins.filter(b => ["<5", "5-10", "10-15"].includes(b.ambientBinC)).map(b => `${b.ambientBinC} °C: ${b.n}, ${b.nDays}`).join("; ") || "none reported"}; nothing below {S.ambientTable?.rangeC?.[0]} °C is logged, and the Cold class is {M294.coldNote}. Single vehicle /
+        cabin setpoint), so the correlation cannot be attributed to a specific mechanism. Bins below 15 °C (drives, days): {bins.filter(b => ["<5", "5-10", "10-15"].includes(b.ambientBinC)).map(b => `${b.ambientBinC} °C: ${b.n}, ${b.nDays}`).join("; ") || "none reported"}; nothing below {S.ambientTable?.rangeC?.[0]} °C is logged, and the Cold class is {M294.coldNote}. Single vehicle /
         ~single driver — descriptive.
       </Caveat>
     </div>
@@ -9634,7 +9669,7 @@ function HighSocRegen() {
   return (
     <div>
       <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 10 }}>
-        <span style={{ display: "inline-block", fontSize: 8, fontWeight: 700, color: "#b45309", border: "1px solid #fde68a", background: "#fffbeb", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>THIN</span>
+        <span style={{ display: "inline-block", fontSize: 8, fontWeight: 700, color: "#b45309", border: "1px solid #fde68a", background: "#fffbeb", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>DESCRIPTIVE · CONFOUNDED</span>
         Does the pack accept less charge power near the top of its SoC band? {haveDc ? (
           <>Primary evidence is the <strong style={{ color: "#0f172a" }}>demand-controlled subset</strong> —
           samples that cannot plausibly be anything other than regenerative braking (engine off, speed&gt;3 km/h,
@@ -10103,7 +10138,7 @@ function FuelVsTripLength(){
       </div></div>)}
     <div style={{fontSize:10,color:"#64748b",margin:"2px 0 6px"}}>Identical trips in both panels ({R.fuel01Trips} trips with distance ≥ 0.5 km). {coh!=="compare"&&<>Colour = first logged engine-coolant temperature (oil as fallback):{" "}{Object.keys(FX_TEMP_COL).map(k=><span key={k} style={{marginRight:8}}><span style={{display:"inline-block",width:8,height:8,borderRadius:4,background:FX_TEMP_COL[k],marginRight:3}}></span>{k}</span>)}</>}</div>
     {coh==="all"&&<div>
-      <ChartWithTable chart={<IntervalForest xLabel="pooled L/100 km (95% CI)" zero={false} ariaLabel="Pooled fuel consumption by trip-distance band with its day-clustered 95% CI" fmt={v=>v.toFixed(2)}
+      <ChartWithTable chart={<IntervalForest dotLabels xLabel="pooled L/100 km (95% CI)" zero={false} ariaLabel="Pooled fuel consumption by trip-distance band with its day-clustered 95% CI" fmt={v=>v.toFixed(2)}
         caption="Descriptive pooled ratios of summed litres to summed km; trip length is confounded with start temperature, speed mix and season, so no cause is attributed. A band without an interval is points only."
         rows={[...F.bands.map(b=>({label:`${b.band} km`,est:b.pooledL100?b.pooledL100.est:null,lo:b.pooledL100?.ci95?.[0],hi:b.pooledL100?.ci95?.[1],sub:`${b.nTrips} trips, ${b.nDays} days`,note:"points only"})),{label:"all ≥ 0.5 km",est:F.pooledAll.est,lo:F.pooledAll.ci95?.[0],hi:F.pooledAll.ci95?.[1],sub:`${F.pooledAll.nTrips} trips, ${F.pooledAll.nDays} days`,color:"#0f172a"}]}/>}>
       <table style={{fontSize:10,borderCollapse:"collapse"}}><thead><tr style={{color:"#64748b"}}><th style={{padding:"2px 8px",textAlign:"left"}}>distance band (km)</th><th style={{padding:"2px 8px"}}>trips · days</th><th style={{padding:"2px 8px"}}>pooled L/100 km (95% CI)</th><th style={{padding:"2px 8px",textAlign:"left"}}>support</th></tr></thead>
@@ -10363,7 +10398,7 @@ function FuelBasisBanner(){
   if(!FC) return <div data-fuel-banner="1" style={{padding:10,background:"#fef2f2",border:"1px solid #fecaca",borderRadius:8,marginBottom:10,fontSize:11,color:"#991b1b"}}>Fuel contract block missing from the payload (tools/fuel_contract.py was not run).</div>;
   const cv=FC.coverage||{}, rc=FC.recon||{}, mo=cv.byMonth||{}, nat=cv.nativeObdFuelRatePid_gPerS||{};
   const th={textAlign:"left",padding:"2px 8px",color:"#64748b",fontWeight:600}, td={padding:"2px 8px",color:"#334155"};
-  return <div data-fuel-banner="1" style={{padding:"10px 12px",background:"#fffbeb",border:"1px solid #fde68a",borderRadius:8,marginBottom:10,fontSize:11,color:"#92400e",lineHeight:1.65}}>
+  return <div data-fuel-banner="1" style={{padding:"10px 12px",background:"#fff",border:"1px solid #e2e8f0",borderRadius:8,marginBottom:10,fontSize:11,color:"#334155",lineHeight:1.65}}>
     <strong>What the fuel data are, and how much of the record has them.</strong> The fuel rate (L/h) and the fuel counter (L) are <strong>logged/app-calculated</strong> values: the logger app (Car Scanner) computes them. They are not an ECU measurement. The fuel columns are present in {cv.rate?.columnPresent} of {cv.nCanonical} canonical files ({cv.bothUsable} with a usable rate and counter). The first files with the columns date from {cv.firstDateWithFuelColumns}; a usable rate and counter appear only from {Object.keys(mo).sort().find(m=>mo[m].usableBoth>0)}. The standard OBD fuel-rate signal (g/s) exists in only {nat.filesWithColumn} files and is a different quantity. How each result is built: fuel energy is <strong>logged volume × an assumed lower heating value</strong>. Generator, traction, battery-to-traction and efficiency quantities are <strong>model-derived</strong>. The corrected SoC-balanced value is a <strong>scenario</strong>. The cold-start view is an <strong>association</strong>. All fuel views read raw-derived keys (see the F03 provenance notice). No fuel cost is shown.
     <ChartWithTable chart={<div data-fuel-coverage-chart="1"><BandSeries zero={true} ylim={[0,1]} xLabel="month of the file date" yLabel="share of that month's files" fmt={v=>Number(v).toFixed(2)} ariaLabel="Share of files with fuel columns and with a usable rate and counter, by month"
       caption="Open dots: shares of the month's files (counts are in the table); no interval applies because these are file counts, not estimates."
@@ -10584,7 +10619,7 @@ function ShareForest({ items, h, ariaLabel }) {
         : { label: it.label + ": " + nm, color: col, note: "not supported", sub: it.sub });
     });
   });
-  return <IntervalForest rows={rows} zero={false} xLabel={"share of cold starts reaching the threshold within " + h + " s (95% day-clustered interval)"} ariaLabel={ariaLabel} fmt={v => Number(v).toFixed(3)} lblW={210} caption="Blue = observed share before key-off; orange = Kaplan-Meier (product-limit) estimate. Same ledger values as the table below."/>;
+  return <IntervalForest dotLabels rows={rows} zero={false} xLabel={"share of cold starts reaching the threshold within " + h + " s (95% day-clustered interval)"} ariaLabel={ariaLabel} fmt={v => Number(v).toFixed(3)} lblW={210} caption="Blue = observed share before key-off; orange = Kaplan-Meier (product-limit) estimate. Same ledger values as the table below."/>;
 }
 
 // M789 (audit Wave B #4, owner plan 2026-11-27; display of S.thermalSupportLedger.timeToThreshold, no new payload): at-a-glance chart of the observed share of cold starts that reached coolant 80 C and oil 70 C within 5, 10 and 15 minutes, one axis for both fluids, with a support strip
@@ -10608,7 +10643,7 @@ function TteGlance({ K, pct=(v=>(100*v).toFixed(0)+" %") }) {
       <div style={{display:"flex",gap:6,marginBottom:6}}>
         {[[false,"Observed share"],[true,"If the drive continued"]].map(([v,l])=>(<button key={String(v)} data-tte-km={String(v)} aria-pressed={km===v} onClick={()=>setKm(v)} style={{fontSize:10,padding:"3px 8px",borderRadius:4,cursor:"pointer",border:"1px solid #cbd5e1",background:km===v?"#0f172a":"#fff",color:km===v?"#fff":"#334155"}}>{l}</button>))}
       </div>
-      <IntervalForest rows={rows} zero={true} xLabel="share of logged cold starts that reached the temperature (95% day-clustered interval)" fmt={v=>(100*v).toFixed(0)+" %"} lblW={190} ariaLabel="Share of cold starts that reached coolant 80 degrees C and oil 70 degrees C within 5, 10 and 15 minutes" caption={km?"Blue = observed share before the drive ended; orange squares = Kaplan-Meier (product-limit) estimate of what might have happened had drives continued. That estimate assumes the drives still running are informative about comparable drives that stopped.":"Observed share before the drive ended; it needs no assumption. A short trip ending before the target is part of real-world warm-up. A share with sensor loss is a lower bound."} />
+      <IntervalForest dotLabels rows={rows} zero={true} xLabel="share of logged cold starts that reached the temperature (95% day-clustered interval)" fmt={v=>(100*v).toFixed(0)+" %"} lblW={190} ariaLabel="Share of cold starts that reached coolant 80 degrees C and oil 70 degrees C within 5, 10 and 15 minutes" caption={km?"Blue = observed share before the drive ended; orange squares = Kaplan-Meier (product-limit) estimate of what might have happened had drives continued. That estimate assumes the drives still running are informative about comparable drives that stopped.":"Observed share before the drive ended; it needs no assumption. A short trip ending before the target is part of real-world warm-up. A share with sensor loss is a lower bound."} />
       <div style={{fontSize:10.5,color:"#334155",fontWeight:600,margin:"8px 0 2px"}}>What happened to the cold starts</div>
       <div data-tte-glance-strip="1"><ShareStrip rows={strip} lblW={110} ariaLabel="Outcome of the logged cold starts" fmt={v=>(100*v).toFixed(0)+" %"} /></div>
     </div>
@@ -10641,7 +10676,7 @@ function TimeToThresholdPanel() {
           {" "}{c.n} cold starts on {c.days} days (effective days {f(c.essDays,1)}); {c.reached} reached it; right-censored (observation ended before the threshold): {c.censoredTripEnd} at trip end, {c.censoredChannelLoss} by channel loss; {c.eventsAfterGapOver10s} events after a gap over 10 s; start temperature quartiles {q(c.startC)} {"°"}C; lag to the first valid sample {q(c.lagToFirstValidS)} s{fl==="oil"?`; ${c.atOrAboveAtStart} already at or above the threshold at the start (time 0)`:""}. {R.R4}.
           <div>This {R.R1}.</div>
           <div>The Kaplan-Meier (product-limit) estimate {String(R.R2).replace("c C", t+" °C")}.</div>
-          <ChartWithTable chart={<BandSeries xLabel="within (s)" yLabel="share of cold starts" ylim={[0,1]} fmt={v=>f(v,1)} ariaLabel={`${NAME[fl]} ${t} °C: observed share before key-off and Kaplan-Meier (product-limit) estimate of the share reached, by horizon`}
+          <ChartWithTable chart={<BandSeries pointLabels xLabel="within (s)" yLabel="share of cold starts (%)" ylim={[0,1]} fmt={v=>(100*v).toFixed(0)+" %"} ariaLabel={`${NAME[fl]} ${t} °C: observed share before key-off and Kaplan-Meier (product-limit) estimate of the share reached, by horizon`}
             caption="Blue: observed share that reached the target before the drive ended. Orange: Kaplan-Meier (product-limit) estimate of what might have happened had drives continued. Intervals are 95% intervals. The grey bar is the worst-case (Manski) range, which is not a confidence interval. Gaps mark times with too little data."
             series={[{label:"Observed share before key-off (95% CI)",color:"#2563eb",pts:c.horizons.map(h=>({x:h.h,xl:String(h.h),est:h.supported?h.E1.point:null,lo:h.supported?h.E1.ci95?.[0]:null,hi:h.supported?h.E1.ci95?.[1]:null,bound:h.supported&&h.bounds?[h.bounds.low.point,h.bounds.high.point]:null}))},
               {label:"Kaplan-Meier (product-limit) estimate (95% CI)",color:"#ea580c",pts:c.horizons.map(h=>({x:h.h,xl:String(h.h),est:h.supported?h.E2.point:null,lo:h.supported?h.E2.ci95?.[0]:null,hi:h.supported?h.E2.ci95?.[1]:null}))}]}/>}>
@@ -11887,6 +11922,7 @@ function AccelDecelEnvelopes() {
         })}
         <polyline points={linePts(accByBin)} fill="none" stroke="#ea580c" strokeWidth={2} />
         <polyline points={linePts(decByBin)} fill="none" stroke="#2563eb" strokeWidth={2} />
+        {order.map((b, i) => [["accel", accByBin, "#ea580c", -4], ["decel", decByBin, "#2563eb", 8]].map(([phn, byBin, col, dy]) => { const r = byBin[b]; return (r && r.battKw && r.battKw.median != null) ? <text key={"vl" + b + phn} x={xB(i)} y={yK(r.battKw.median) + dy} textAnchor="middle" fontSize={6} fill={col} data-ad-value={phn}>{Math.round(r.battKw.median * 10) / 10}</text> : null; }))}
         {order.map((b, i) => (
           <text key={b} x={xB(i)} y={tickY} textAnchor="middle" fill="#94a3b8" fontSize={6.5}
                 transform={order.length > 8 ? `rotate(-30 ${xB(i)} ${tickY})` : undefined}>{b}</text>))}
@@ -11901,7 +11937,8 @@ function AccelDecelEnvelopes() {
       </div>
 
       {/* per-bin dynamics table */}
-      <div style={{ fontSize: 9, color: "#64748b", marginBottom: 4, letterSpacing: 0.3 }}>PER-BAND MEDIANS (accel ▲ / decel ▼) — accel(g) · battery kW · engine RPM · boost · target torque</div>
+      <details data-ad-bands="1" style={{ marginBottom: 8 }}>
+      <summary style={{ fontSize: 9, color: "#64748b", marginBottom: 4, letterSpacing: 0.3, cursor: "pointer" }}>PER-BAND MEDIANS (accel ▲ / decel ▼) — accel(g) · battery kW · engine RPM · boost · target torque (click to expand)</summary>
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "6px 8px", marginBottom: 8 }}>
         <div style={{ display: "grid", gridTemplateColumns: "0.9fr 0.5fr 0.8fr 0.8fr 0.7fr 0.9fr", gap: 4, fontSize: 8.5, color: "#94a3b8", fontWeight: 700, paddingBottom: 3, borderBottom: "1px solid #e2e8f0" }}>
           <span>km/h · phase</span><span style={{ textAlign: "right" }}>g</span><span style={{ textAlign: "right" }}>batt kW</span><span style={{ textAlign: "right" }}>RPM</span><span style={{ textAlign: "right" }}>boost</span><span style={{ textAlign: "right" }}>tq tgt</span>
@@ -11922,6 +11959,7 @@ function AccelDecelEnvelopes() {
             </div>);
         }))}
       </div>
+      </details>
 
       {/* threshold sensitivity + jerk */}
       {TS.length > 0 && (
@@ -12039,7 +12077,7 @@ function HeatSoakDeltaView(){
   const DW=420, DPL=86, DPR=14, dRow=22, DH=DB.rows.length*dRow+26, dx=v=>DPL+Math.max(0,Math.min(1,v))*(DW-DPL-DPR);
   const r612=DB.rows.find(r=>/^6/.test(r.label));
   return (
-    <div data-heatsoak-delta="1" style={{marginTop:12,padding:10,background:"#fff7ed",border:"1px solid #fed7aa",borderRadius:8,fontSize:10,color:"#64748b",lineHeight:1.6}}>
+    <div data-heatsoak-delta="1" style={{marginTop:12,padding:10,background:"#fff",border:"1px solid #e2e8f0",borderRadius:8,fontSize:10,color:"#64748b",lineHeight:1.6}}>
       <div style={{fontWeight:700,color:"#9a3412",marginBottom:4}}>How much the pack temperature changed between the end of one logged drive and the start of the next</div>
       <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center",marginBottom:4}} role="group" aria-label="Pair set">
         {["A","C","B"].map(k=>(<button key={k} type="button" data-delta-set={k} aria-pressed={setKey===k} onClick={()=>setSetKey(k)} style={{fontSize:10,padding:"2px 8px",borderRadius:5,border:"1px solid "+(setKey===k?"#ea580c":"#cbd5e1"),background:setKey===k?"#ffedd5":"#fff",color:"#334155",cursor:"pointer"}}>{D.setLabels[k]}</button>))}
@@ -12072,6 +12110,8 @@ function HeatSoakDeltaView(){
             <line x1={dx(r.a)} x2={dx(r.b)} y1={14+i*dRow} y2={14+i*dRow} stroke="#fdba74" strokeWidth={3}/>
             <circle cx={dx(r.a)} cy={14+i*dRow} r={4} fill="#ea580c"><title>{`All pairs ${pct(r.a)} (n=${r.nA})`}</title></circle>
             <circle cx={dx(r.b)} cy={14+i*dRow} r={4} fill="#fff" stroke="#0f766e" strokeWidth={1.8}><title>{`Set B ${pct(r.b)} (n=${r.nB})`}</title></circle>
+            <text x={dx(r.a)+(r.a<=r.b?-7:7)} y={14+i*dRow+2.5} textAnchor={r.a<=r.b?"end":"start"} fontSize={7} fill="#c2410c" data-db-value="a">{pct(r.a)}</text>
+            <text x={dx(r.b)+(r.a<=r.b?7:-7)} y={14+i*dRow+2.5} textAnchor={r.a<=r.b?"start":"end"} fontSize={7} fill="#0f766e" data-db-value="b">{pct(r.b)}</text>
           </g>))}
         </svg>
         <div data-delta-db-note="1">Filled dot = all pairs, open dot = set B; only bins whose set B cell meets the M751 support rule are drawn. Counts are pairs with a recorded ambient (the retained share needs it), not all pairs.{r612?` At ${r612.label}: ${pct(r612.a)} on all pairs (n=${r612.nA}) and ${pct(r612.b)} on set B (n=${r612.nB}, ${r612.daysB} days); shift ${r612.shift} pp, interval [${r612.ci[0]}, ${r612.ci[1]}], ${r612.verdict} (sensitivity block below). The set B shift is a lower bound on the contamination shift, not a correction.`:""}</div>
@@ -13753,8 +13793,7 @@ export default function App() {
         <Section sid="drive-type" seasonAware title="Drive Type Distribution"><DriveTypeChart/></Section>
         <Section sid="speed-range" seasonAware title={`Speed Range Distribution (${S.totalDrives} drives / ${S.totalKm.toFixed(1)} km)`}><SpeedChart/></Section>
         <Section sid="torque-speed" seasonAware title="Motor Torque vs Speed — Accel / Cruise / Regen"><TorqueChart/></Section>
-        <Section sid="steady-torque" seasonAware title="Steady-Speed Motor-Torque Distribution (two bands)"><TerrainChart/></Section>
-        <Section sid="buffer-saturation" title="Buffer-Saturation Dissipation at Low Speed" accent="#7c3aed"><LowSpeedDissipation/></Section>
+        <Section sid="buffer-saturation" title="Buffer-Saturation Dissipation (motored engine)" accent="#7c3aed"><LowSpeedDissipation/></Section>
         <Section sid="crawl-stopgo" seasonAware title="Crawl &amp; Stop-Go — Pack Energy per Cycle" accent="#0891b2"><CrawlStopGo/></Section>
         <Section sid="accel-decel" seasonAware title="Accel / Decel Dynamics Envelopes by Speed" accent="#ea580c"><AccelDecelEnvelopes/></Section>
         <Section sid="rpm-speed-sync" seasonAware title="Engine RPM &ndash; Speed Synchronisation (series-hybrid decoupling)" accent="#7c3aed"><RpmSpeedSync/></Section>
@@ -13766,7 +13805,7 @@ export default function App() {
         <Section sid="coolant-oil-warmup" seasonAware title="Coolant / Oil Warm-Up &amp; Thermal Lag" accent="#ea580c"><ThermalWarmupLag/><ThermalSupport part="lag"/><TimeToThresholdPanel/></Section>
         <Section sid="start-timing" seasonAware title="Battery, engine and boost timing around engine start" accent="#7c3aed"><HandoffSequence/></Section>
         <Section sid="vgt-air-path" seasonAware title="VGT-A Tracking &amp; Air-Path Map (subset)" accent="#0891b2"><VgtAirPath/></Section>
-        <Section sid="high-soc-regen" seasonAware title="High-SoC Regen Reduction (thin)" accent="#16a34a"><HighSocRegen/></Section>
+        <Section sid="high-soc-regen" seasonAware title="High-SoC Regen Reduction (descriptive, confounded)" accent="#16a34a"><HighSocRegen/></Section>
         <Section sid="energy-shifting" seasonAware title="Energy-Shifting Behaviour (exploratory)" accent="#7c3aed"><EnergyShifting/></Section>
         <Section sid="barometric" title="Barometric / Air-Density Compensation (exploratory)" accent="#2563eb"><BaroCompensation/></Section>
         <Section sid="aux-climate-load" title="HV Aux/Climate Load vs Ambient (exploratory)" accent="#ea580c"><AuxLoadAmbient/></Section>
@@ -13879,7 +13918,7 @@ export default function App() {
             120+ km/h". The 80-120 km/h statistic is an engine-on discharge
             share (SoC steering + load-point quantization + transient
             blending), not generator saturation -- see Evidence below. */}
-        <Section sid="high-speed-blending" title="High-Speed Power Blending & SoC Steering (120+ km/h)">
+        <Section sid="high-speed-blending" title="High-Speed Power Blending & SoC Steering (80–120 km/h)">
           <div style={{padding:10,background:"#ffffff",borderRadius:8,fontSize:11,color:"#374151",lineHeight:1.7,border:"1px solid #e2e8f0"}}>
             <p style={{marginTop:0}}><strong>Mechanism.</strong> The wheels are driven only by the traction motor. The 1.5 L VC-Turbo engine drives only the generator and is never coupled to the axle. At steady cruise the generator must supply the motor's power demand, and that demand climbs steeply above 100 km/h because drag grows roughly with the cube of speed. When demand exceeds generator output, the HV battery supplies the shortfall. Within 80-120 km/h the logs do not show that limit being reached: no event meeting the declared saturation screen occurs below ~140 km/h, and the logged calculated load leaves room that the controller does not use in discharge seconds. Engine-on battery discharge there is therefore consistent with control strategy, not a demonstrated generator limit. Generator output and reserve are not metered.</p>
             <HighwayStatesView/>
@@ -13979,6 +14018,8 @@ export default function App() {
               return (<>
               <p style={{marginTop:0}}><strong>What this is.</strong> The BMS reports a possible input power and a possible output power: the limit the BMS reports (logged / app-calculated). The logger wrote them as <code>(hp)</code> columns until 2026-09-30 and as <code>(kW)</code> columns after it; both are read, and <code>(hp)</code> is converted with the metric horsepower factor (the factor is in the methodology text). A utilisation is the logged I &times; V power (charge-positive raw) aligned to the nearest possible-power sample, divided by the BMS-reported limit; it is not a physical capability. {cv.drivesWithChannel} of {cv.scannedDrives} corpus drives carry the channel ({cv.drivesAnalysed} analysed); files are selected by header, not by date.</p>
               <p><strong style={{color:"#0f172a"}}>Coverage by era.</strong> {eraNames.map(e => { const c = (cv.byEra || {})[e] || {}; return `${e}: ${c.drives} drives, ${c.dateFrom} to ${c.dateTo}, ${c.nChargeEvents} charge and ${c.nDischargeEvents} discharge events, median channel gap ${c.medianChannelGapS} s, median match rate ${c.medianMatchRate}`; }).join("; ")}. The channel is polled far less densely than ordinary BMS current and voltage, so a few utilisations exceed 1.0, most plausibly a stale match during fast current transients; none is clipped.</p>
+              {(() => { const mk = (key) => [["charge","Input (charge)"],["discharge","Output (discharge)"]].flatMap(([dir,nm]) => [["both eras", dir === "charge" ? h.chargeUtilization : h.dischargeUtilization], ...eraNames.map(e => [e + " era", er[e] && er[e][dir]])].map(([lab, st]) => st && typeof st[key] === "number" ? { label: nm + ", " + lab, est: st[key], lo: st.ci95DayCluster && st.ci95DayCluster[key] ? st.ci95DayCluster[key][0] : null, hi: st.ci95DayCluster && st.ci95DayCluster[key] ? st.ci95DayCluster[key][1] : null, sub: st.nEvents + " events, " + st.nDrives + " drives, " + st.nDays + " days", color: dir === "charge" ? "#2563eb" : "#ea580c" } : null).filter(Boolean));
+                return (<div data-headroom-chart="1"><IntervalForest dotLabels zero={false} refLine={1} refText="utilisation 1 (limit reached)" xLabel="median utilisation of the BMS-reported limit (95% day-clustered interval)" ariaLabel="Median utilisation of the BMS-reported possible power by direction and logging period" fmt={v => Number(v).toFixed(3)} lblW={190} rows={mk("median")} caption="Utilisation = logged power divided by the BMS-reported limit; descriptive, not a physical capability." /><IntervalForest dotLabels zero={false} refLine={1} refText="utilisation 1 (limit reached)" xLabel="95th percentile of utilisation (95% day-clustered interval)" ariaLabel="95th percentile of utilisation of the BMS-reported possible power by direction and logging period" fmt={v => Number(v).toFixed(3)} lblW={190} rows={mk("p95")} /></div>); })()}
               <div style={{overflowX:"auto"}}>{table("charge", "Input (charge)")}{table("discharge", "Output (discharge)")}</div>
               <p><strong style={{color:"#0f172a"}}>Reported limit and a possible ceiling.</strong> The output limit is {h.outputCeilingConstant ? "the same value in every analysed sample" : `not constant (${h.outputCeilingRangeKw && h.outputCeilingRangeKw[0]} to ${h.outputCeilingRangeKw && h.outputCeilingRangeKw[1]} kW)`}. The reported limit may be saturated at {ce.valueKw} kW ({ce.basis}); samples at or above {Number(ce.valueKw - ce.toleranceKw).toFixed(2)} kW: {Object.keys(ce.byEra || {}).map(e => { const c = ce.byEra[e]; return `${e} era, input ${c.inputSamplesAtCeiling} of ${c.inputSamples}, output ${c.outputSamplesAtCeiling} of ${c.outputSamples} (${c.filesWithSamplesAtCeiling} files)`; }).join("; ")}. Events whose reported limit is below that value (<code>belowCeiling</code>: {h.chargeUtilization && h.chargeUtilization.belowCeiling ? `charge ${h.chargeUtilization.belowCeiling.nEvents} events on ${h.chargeUtilization.belowCeiling.nDrives} drives and ${h.chargeUtilization.belowCeiling.nDays} days, median ${f3(h.chargeUtilization.belowCeiling.median)}` : "charge none"}; {h.dischargeUtilization && h.dischargeUtilization.belowCeiling ? `discharge ${h.dischargeUtilization.belowCeiling.nEvents} events on ${h.dischargeUtilization.belowCeiling.nDrives} drives and ${h.dischargeUtilization.belowCeiling.nDays} days, median ${f3(h.dischargeUtilization.belowCeiling.median)}` : "discharge none"}) are descriptive and conditional on the reported limit being below that value; this is not a censoring correction.</p>
               <p style={{marginBottom:0}}><strong style={{color:"#0f172a"}}>Unit check.</strong> Share of converted possible-power samples on a multiple of {un.gridKw} kW: {Object.keys(un.eras || {}).map(e => `${e} ${f3(un.eras[e].share)}`).join(", ")}{un.eras && un.eras.hp && un.eras.hp.shareMechanicalFactor != null ? `; with the mechanical horsepower factor the hp share would be ${f3(un.eras.hp.shareMechanicalFactor)}` : ""}. Data-quality observation, not interpreted: {Object.keys(un.eras || {}).map(e => `${e} era ${f3(un.eras[e].shareOnQuarterKwGrid)} of samples on the usual 0.25 kW grid${un.eras[e].filesOffQuarterKwGrid ? `, ${un.eras[e].filesOffQuarterKwGrid} files off it (${un.eras[e].offQuarterDateFrom} to ${un.eras[e].offQuarterDateTo})` : ""}`).join("; ")}. The two eras differ in channel polling gap and both cover 2026-09-30; they are shown side by side, no contrast between them is drawn, and nothing here shows that the limit constrained driving. {cv.rawFilesNote}.</p>
@@ -14264,9 +14305,9 @@ export default function App() {
             return <>Ambient coverage is now complete across the corpus ({S.batteryVsAmbient.length} of {S.totalDrives} drives, including the three Jul11 drives that previously lacked a recorded value). The remaining {gap} drives are absent not for missing ambient but because they predate any pack-temperature channel entirely — they are excluded from every battery-temperature analysis, not just this one.</>;
           })()}</div>
         </Section>
-        <Section title="Coolant-Temperature Channels (loop topology not verified)">
+        <Section title="Coolant-Temperature Channels (two separate circuits, owner-stated)">
           <div style={{fontSize:11,color:"#64748b",lineHeight:1.7}}>
-            <p style={{marginTop:0}}>The logger records two coolant-temperature channels. The <strong style={{color:"#60a5fa"}}>VCM HV coolant channel</strong> has a maximum of only <strong>{S.hvCoolantPeakC}°C</strong> across the whole dataset. The <strong style={{color:"#f97316"}}>engine coolant channel</strong> reaches <strong>{S.engCoolantPeakC}°C</strong>. The difference in range is logged. Its cause is not identified. It fits separate temperature control for the power electronics and the engine. Two temperature channels cannot show how the cooling circuits are built, and no manufacturer circuit diagram is cited here. Any description with two loops is a hypothesis that needs the manufacturer's documentation. Traction-motor temperature (peak {S.motorTemp?.maxC ?? "—"}°C) tracks pack temperature (r={S.motorTemp?.rPack ?? "—"}) more closely than it tracks engine state. This association fits motor and battery sharing a similar low-temperature environment, but it does not show that they do.</p>
+            <p style={{marginTop:0}}>The logger records two coolant-temperature channels. The <strong style={{color:"#60a5fa"}}>VCM HV coolant channel</strong> has a maximum of only <strong>{S.hvCoolantPeakC}°C</strong> across the whole dataset. The <strong style={{color:"#f97316"}}>engine coolant channel</strong> reaches <strong>{S.engCoolantPeakC}°C</strong>. The difference in range follows from the vehicle layout, as stated by the owner: the e-POWER car has two separate coolant circuits, one for the engine (which also supplies cabin heating) and one for the inverter and power electronics, each with its own reservoir and its own service interval. Two separate circuits run at different temperatures, so the two channels are expected to differ; the channel-to-circuit mapping is inferred from the channel names and the logged ranges, and no manufacturer circuit diagram is cited here. Traction-motor temperature (peak {S.motorTemp?.maxC ?? "—"}°C) tracks pack temperature (r={S.motorTemp?.rPack ?? "—"}) more closely than it tracks engine state. This association fits motor and battery sharing a similar low-temperature environment, but it does not show that they do.</p>
             {/* M37 (2026-07-15): both figures were hand-typed (246 kPa / 1.47 bar) and had
                 drifted from the master as later drives raised the ceiling. Now bound to the
                 Records tab's own pipeline-computed extrema. */}
@@ -14304,9 +14345,9 @@ export default function App() {
         {S.heatSoakCarryover && (()=>{const H=S.heatSoakCarryover;return (
           <Section title={`Heat-Soak Carryover (${H.nPairs} drive pairs)`} accent="#f97316">
             <div style={{fontSize:10,color:"#64748b",marginBottom:8}}>How much end-of-drive pack heat survives the park before the next key-on, as a function of the intervening soak gap. For every consecutive chronological drive pair with pack-temperature on both ends, the pack-mean temperature shed during the gap and — where the next drive carries a recorded ambient — the retained above-ambient fraction (residual excess ÷ initial excess). {H.nPairsAmbient} of {H.nPairs} pairs carry an ambient reference.</div>
-            <ChartWithTable chart={<div data-heatsoak-forest="1"><IntervalForest zero={true} refLine={null} xLabel="median retained share of above-ambient pack heat, by parking gap (%; no interval is printed in the payload)" ariaLabel="Median retained share of above-ambient pack heat by parking-gap bin" fmt={v=>Number(v).toFixed(0)} lblW={120}
+            <ChartWithTable chart={<div data-heatsoak-forest="1"><IntervalForest dotLabels zero={true} refLine={null} xLabel="median retained share of above-ambient pack heat, by parking gap (%; no interval is printed in the payload)" ariaLabel="Median retained share of above-ambient pack heat by parking-gap bin" fmt={v=>Number(v).toFixed(0)} lblW={120}
               caption="Dot = median of the pairs in the gap bin that carry a recorded ambient (n in the label); an open dot has no interval because the payload prints none. Ambient is the hand-entered driving-time value, so long-gap bins sit near or below zero by construction."
-              rows={H.gapBins.map(b=>{const lab=b.gapHiH==null?`${b.gapLoH}h+`:`${b.gapLoH}–${b.gapHiH}h`;return typeof b.medRetainedFrac==="number"?{label:`gap ${lab} (${b.n} pairs, ${b.nAmb} with ambient)`,est:b.medRetainedFrac*100,color:"#f97316"}:{label:`gap ${lab} (${b.n} pairs)`,color:"#f97316",note:"no ambient reference"};})}/></div>}>
+              rows={H.gapBins.map(b=>{const lab=b.gapHiH==null?`${b.gapLoH}h+`:`${b.gapLoH}–${b.gapHiH}h`;return typeof b.medRetainedFrac==="number"?{label:`gap ${lab}`,est:b.medRetainedFrac*100,color:"#f97316"}:{label:`gap ${lab}`,color:"#f97316",note:"no ambient reference"};})}/></div>}>
             <div style={{fontFamily:"monospace",fontSize:10,color:"#64748b",lineHeight:1.9,background:"#f8fafc",padding:10,borderRadius:6}}>
               {H.gapBins.map((b,i)=>{const lab=b.gapHiH==null?`${b.gapLoH}h+`:`${b.gapLoH}–${b.gapHiH}h`;
                 const rf=b.medRetainedFrac;const col=rf==null?"#94a3b8":rf>=0.7?"#ef4444":rf>=0.3?"#f97316":"#22c55e";
@@ -14411,7 +14452,7 @@ export default function App() {
                 <div style={{marginTop:4}}>In-sample log-scale R² ({fits.map(([n, q]) => `${n} ${f3(q.inSample?.rSquared)}`).join(" / ")}): the through-origin line fits ln(retained fraction) worse than a constant mean. Share of the line's held-out log squared error that comes from pairs parked 12 h or longer (post-hoc, not pre-registered): {fits.map(([n, q]) => `${n} ${f1(100 * (q.postHoc?.logSqErrShareGapGe12h ?? NaN))} % from ${f1(100 * (q.postHoc?.shareOfScoredPairsGapGe12h ?? NaN))} % of the pairs`).join("; ")}. At those gaps, the outcome-selection floor and a misfit of the curve's shape cannot be told apart. Held out, for gaps of 1 h or longer: {fits.map(([n, q]) => `${n} ${ge1(q)}`).join("; ")}. So a negative R² alone does not mean there is no decay where an improvement over persistence is established. It also does not show that one exponential describes the soak.</div>
                 <ChartWithTable label="Show the bin values" chart={<div data-soak-heldout-chart="1" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:10,marginTop:6}}>
                   {fits.map(([name, q], fi) => { const bs = (q.bins || []).filter(b => b.nPairs > 0); const col = ["#2563eb","#ea580c","#059669"][fi % 3]; return (<div key={name}><div style={{fontSize:10,fontWeight:700,color:"#334155"}}>{name}</div>
-                    <BandSeries zero={true} ylim={[0,1.05]} xLabel="parking-gap bin (h)" yLabel="median retained fraction (held-out)" fmt={v=>Number(v).toFixed(2)} ariaLabel={`${name}: median observed and model-predicted retained fraction by parking-gap bin, held-out pairs`}
+                    <BandSeries pointLabels zero={true} ylim={[0,1.05]} xLabel="parking-gap bin (h)" yLabel="median retained fraction, 0–1 (held-out)" fmt={v=>Number(v).toFixed(2)} ariaLabel={`${name}: median observed and model-predicted retained fraction by parking-gap bin, held-out pairs`}
                       caption="Solid = observed, dashed = predicted by the single-exponential line fitted on the other blocks; open points, no interval is printed for these medians. Bins are ordinal (the last bin has no upper edge); the last bins hold few pairs (see the table), so a large difference there is not a pack property."
                       series={[{label:"observed",color:col,pts:bs.map((b,i)=>({x:i,xl:b.bin.replace(" h",""),est:b.medianObservedRetained}))},{label:"predicted",color:col,dash:"4 3",pts:bs.map((b,i)=>({x:i,xl:b.bin.replace(" h",""),est:b.medianPredictedRetained}))}]}/></div>); })}
                 </div>}>
@@ -14476,6 +14517,7 @@ export default function App() {
         {S.bmsPowerMap&&<Section title="BMS-reported possible input and output power by pack temperature (logged / app-calculated; exploratory)" accent="#0d9488"><BmsPowerMapView/></Section>}
         {S.ambientTable && S.ambientTable.rows && S.ambientTable.rows.length>0 && (
           <Section title="Ambient Temperature per Drive — Start / Interim / End" accent="#0ea5e9">
+            <AmbientTimeline rows={S.ambientTable.rows}/>
             <div style={{fontSize:10.5,color:"#64748b",lineHeight:1.6,marginBottom:10}}>
               These are outside-temperature readings taken by the driver from the vehicle display, for all {S.ambientTable.nDrives} drives on {S.ambientTable.nDays} days ({S.ambientTable.rangeC[0]}–{S.ambientTable.rangeC[1]}°C). Each drive has the temperature at its start and at its end.
               Some drives also have interim readings taken during the drive, in time order ({S.ambientTable.nInterimDrives} drives have them). The values are entered by hand from the dashboard readout.

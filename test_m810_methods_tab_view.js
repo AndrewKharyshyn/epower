@@ -3,20 +3,20 @@
 const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
-// M842: the thermal pin was re-pinned after the X3 note carries the stratum sentence and a live-master basis label (analyses/M842_spec.md; text of the cloud note only). M840: the Overview/Distribution and thermal pins were re-pinned after the cloud cross-check notes were refreshed on the 796-drive master and carry a per-note basis label (analyses/M840_spec.md; text of the cloud notes only). M838 (D2): the thermal pin was re-pinned after the heat-soak gap sensitivity block was recomputed on the 796-drive master (analyses/M837_spec.md D2); M837 (D1): the thermal pin was re-pinned after the peak-convention disclosure was recomputed on the 796-drive master and lost its "(M799)" label (deliberate, analyses/M837_spec.md D1); M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
+// M843: the Overview/Distribution and thermal pins were re-pinned after the display batch (wording of the road-trip note, coolant-circuit note, parked-temperature note, new charts; analyses/M843_spec.md). M842: the thermal pin was re-pinned after the X3 note carries the stratum sentence and a live-master basis label (analyses/M842_spec.md; text of the cloud note only). M840: the Overview/Distribution and thermal pins were re-pinned after the cloud cross-check notes were refreshed on the 796-drive master and carry a per-note basis label (analyses/M840_spec.md; text of the cloud notes only). M838 (D2): the thermal pin was re-pinned after the heat-soak gap sensitivity block was recomputed on the 796-drive master (analyses/M837_spec.md D2); M837 (D1): the thermal pin was re-pinned after the peak-convention disclosure was recomputed on the 796-drive master and lost its "(M799)" label (deliberate, analyses/M837_spec.md D1); M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
 const PIN_COMBINED = {
- "all": "b8b0a94974cf4313086941825823c29f3a079343be1c89dcbb79804d39e54eb0",
- "warm": "457355c5ce971ba322c7eaea6671bc8c9e724a7166a71f9b2f795dc3e5daee08",
- "shoulder": "16332974f901250a5668468bc60254fdb32ed2486862e92f0a9b061fdc5fd73a",
- "cold": "77a77d6a3793bc3c12247a726c84945257b25db1b87d352f1e517c352667311f",
- "compare": "9df65bca03e6e68267295a32c53c17561b7489e4652f38427189dde04bc9dbe7"
+ "all": "d2cbc052b3e1d48d0f4be8502ae82f21a0d331d0b34686f0641c1f24ed7c8ce3",
+ "warm": "072de37220360568caed04de4aa354d200c61007d123176359513d3e2644d68e",
+ "shoulder": "7ef39a01034668bf50a336c3737372f770d7c78343d1f45e01eafed4a1316c4a",
+ "cold": "be233bf41a9487bcfdab589f2bdfe95090b849c97c6a5227493db1d71389f130",
+ "compare": "f93d3c4633481230aa8bde8f8bbfe22058438c5f8ca45a8a736d1e87c85ed150"
 };
 const PIN_OTHER = {
- "charts": "5d8d3d4fe0fcc23695920bbb739c575a2677e23e4d4ac9c64bada8fd378690c6",
- "fuel": "1e09aba4ccba2c9233b0044282770d910be1a4eb5ec543053f95f12fa6879c37",
- "highway vs city": "486b509dfd4968822892df5533a4e881da04073005cf8c16bdd48ad397a7d1ef",
- "thermal": "a8383cbba11addc047616771a905026279c08d06d4afa300a64f0e502b8d4701",
- "records": "29030e657b0728af624abb38ff8d057f4c1d484a7a69e0302bdfc7093466137e",
+ "charts": "42d49934da4d5b30469d28863eb372fe7e44fb6ee3559743854459d5adaa2776",
+ "fuel": "267c61e67eb549c5918a84d84c257bf6090d41a359f4dde11c6d5e787a633e06",
+ "highway vs city": "fdbd10e732848f817f864f2a46ade094c8d06245b21c3f27013a371a7c3e4bb8",
+ "thermal": "dfada232dc91e79d754a61cce9839bcc9e325d59b31d4d66a532f9d319d3ab44",
+ "records": "21cb730be22bc937027a6ccb088e829898444fec64c9fcb8bc0d7bda6b137726",
  "health": "c1a9f6d58b4d5315b12d7cfb9613fb842dc57e231590b0bd936f887b7dea4708",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
