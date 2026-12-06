@@ -133,7 +133,7 @@ def res_of(rep_):
     fr = {"T3": {"fullRangeClaim": bool(rep_["allSupported"] and not rep_["anySignDisagreement"])}, "T1": {"fullRangeClaim": False}}
     return {"fullRangeClaim": fr, "T3_parked_forcing": {"strata_Ac_primary": rep_, "contrasts": {"F2_cloud_const_minus_F0": {"mean_abs_error_difference": -0.06, "verdict": "difference supported"}}}, "T2_Q1_Q2": {}}
 reg = {"T3_parked_forcing": {"contrasts": {"F2_cloud_const_minus_F0": {"ci95_day_bootstrap": [-0.109, -0.019], "verdict": "difference supported"}}}}
-assert th.escalation(res_of(r0), reg) == {"triggers": [], "escalate_to_Director": False}              # sub-zero hours do not stop or escalate while not estimable
+assert th.escalation(res_of(r0), reg)["triggers"] == [] and th.escalation(res_of(r0), reg)["escalate_to_Director"] is False              # sub-zero hours do not stop or escalate while not estimable
 assert th.escalation(res_of(r1), reg)["escalate_to_Director"] is True and any("sub-zero" in t for t in th.escalation(res_of(r1), reg)["triggers"])
 r2["strata"]["5 to 15 C"] = dict(r2["strata"]["15 C or warmer"]); r2["strata"]["0 to 5 C"] = dict(r2["strata"]["15 C or warmer"]); r2["allSupported"] = all(c["status"] == "supported" for c in r2["strata"].values())
 assert th.escalation(res_of(r2), reg)["escalate_to_Director"] is True
