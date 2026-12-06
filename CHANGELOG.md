@@ -1,3 +1,13 @@
+## M844 (2026-12-06): Commit the three GTR closure per-drive baseline CSVs that tracked records pin (data files only, no code, no figure)
+
+**Rationale.** analyses/closure_baselines/perdrive_485drives.csv (sha256 a4ee4a65...) and perdrive_564drives.csv (sha256 78c64695...) were pinned by sha256 in tracked records (gtr_closure_delta.json, gtr_closure_record.json, M377c_closure_diag.json, M721/M827 gtr_closure acks, delta_report.json) but had never been committed, so a fresh clone could not re-verify them; both files verified byte-identical to the pinned shas before commit. perdrive_433drives_recal_d514d600.csv (sha256 ed9bb676..., the recalibrated 433-drive baseline of the tracked family, not pinned by any record) is committed with them. No tool, payload, dashboard or figure change; drive_master.csv unchanged. Owner request 2026-12-06. Local gates: encoding guard and test_closure_attribution; the full release gate runs in the PR CI.
+
+**State.** `drive_master.csv` 796 rows, MD5 `ce842f32d43aa213a46a3d45bb0b0248`.
+
+**Delta flags.** powerFade: reading changed (powerFade.A0: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A1: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A3: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A4: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A5: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.E0: withinSeedNoiseOfZero -> excludesZero); gtrClosure: count leaf (share of set size) beyond the escalation band @ /alphaStar/nInfeasibleDrivesBaseline; gtrClosure: point-only leaf beyond the escalation band (10% relative, 0.01 absolute when |previous| < 0.1) @ /alphaStar/variantMin; winterFreeze: first sub-zero pack reading (E1): refit as a NEW VERSION, route to the Director.
+
+**Files.** `analyses/closure_baselines/perdrive_485drives.csv`, `analyses/closure_baselines/perdrive_564drives.csv`, `analyses/closure_baselines/perdrive_433drives_recal_d514d600.csv`, `CHANGELOG.md`.
+
 ## M843 (2026-12-06): Dashboard display batch 1 (owner review 2026-12-06): value labels, legends, retitles, stale wording, coolant-circuit narrative, new ambient timeline, headroom and seasonal-fit forests; steady-torque section removed
 
 **Rationale.** Display-only changes bound to existing S.* keys (engineStartRate.onsetSensitivity400, ambientTable.rows, headroomUtilization, seasonalFits, parkedTimeBudget, highwaySessionGtc); no payload, estimate or method changed. The RPM 300/400 onset threshold is kept and disclosed (unification deferred to a spec); the sub-zero parked band is now drawn as exploratory (owner request), the coolant note states the owner-stated two-circuit layout, M810/M811 text pins and the A2/A7 gate checks were re-pinned deliberately, review answers in analyses/dashboard_review_2026-12-06_answers.md.
@@ -9,7 +19,6 @@
 **Delta flags.** powerFade: reading changed (powerFade.A0: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A1: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A3: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A4: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.A5: withinSeedNoiseOfZero -> excludesZero); powerFade: reading changed (powerFade.E0: withinSeedNoiseOfZero -> excludesZero); gtrClosure: count leaf (share of set size) beyond the escalation band @ /alphaStar/nInfeasibleDrivesBaseline; gtrClosure: point-only leaf beyond the escalation band (10% relative, 0.01 absolute when |previous| < 0.1) @ /alphaStar/variantMin; winterFreeze: first sub-zero pack reading (E1): refit as a NEW VERSION, route to the Director.
 
 **Files.** `xtrail_summary.jsx`, `xtrail_dashboard.html`, `semantic_gate.py`, `test_m810_methods_tab_view.js`, `test_m811_evidence_links_view.js`, `test_heatsoak_forest.js`, `test_parked_seasonal_charts.js`.
-
 
 ## M842 (2026-12-06): X3 (M734 cloud thermal forcing) re-specified for the full observed temperature range: stop rule E1 replaced by a per-stratum support rule, 796-drive live master, permanent 717 control, ingestion stage thermal_forcing (arm-on-support); sub-zero stratum exploratory, no full-range claim
 
