@@ -63,9 +63,20 @@ def _on_comment_line(text, pos, rel=""):
 
 _REF_TOKEN = re.compile(r"[\w./\\-]+\.(?:py|jsx|js|sh|md)\b")
 _PATHLIKE = re.compile(r"^[\w./\\-]+$")
-_CMD_PREFIX = re.compile(r"^\s*(?:python3?|node|bash|sh|npx|npm|cd)\b")
+_CMD_PREFIX = re.compile(r"^\s*(?:\w+=\S*\s+)*(?:python3?|py|node|bash|sh|npx|npm|cd)\b")      # optional leading VAR=value assignments
 _REGEX_PREV = set("(,=:[!&|?{};+-*%<>~^") | {""}
 _REGEX_KW = ("return", "typeof", "case", "in", "of", "delete", "void", "throw", "new", "else", "do")
+
+
+def docstring_ids(tree):
+    """M841: ids of the string Constant nodes that are docstrings (first statement of a module, class or function): prose, never a read target."""
+    ids = set()
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and n.body:
+            b = n.body[0]
+            if isinstance(b, ast.Expr) and isinstance(b.value, ast.Constant) and isinstance(b.value.value, str):
+                ids.add(id(b.value))
+    return ids
 
 
 def _code_positions(text, rel):
@@ -270,7 +281,10 @@ class Checkpoints:
             except SyntaxError:
                 tree = None
             if tree is not None:
+                docs = docstring_ids(tree)
                 for n in ast.walk(tree):
+                    if id(n) in docs:
+                        continue
                     mods = []
                     if isinstance(n, ast.Import):
                         mods = [a.name for a in n.names]

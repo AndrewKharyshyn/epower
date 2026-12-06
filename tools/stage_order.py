@@ -52,7 +52,9 @@ def _string_constants_uncached(root, rel):
         tree = ast.parse(open(os.path.join(root, rel), encoding="utf-8", errors="replace").read())
     except (OSError, SyntaxError):
         return set()
-    return {n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and len(n.value) < 200}
+    import ingest_checkpoint as ICP                                    # M841: docstrings are prose, not read targets
+    docs = ICP.docstring_ids(tree)
+    return {n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and len(n.value) < 200 and id(n) not in docs}
 
 
 def load_baseline(root):
