@@ -1226,7 +1226,7 @@ _uc = A["comparisonCube"]["urbanContrast"]["bands"]                             
 ok("A2 REQUIRED M629 urban Cold note: every payload band with a Cold value is named with its drives and days, and the false 'no urban trips of 3 km or longer' sentence is absent",
    all(("%s (%d drives, %d days" % (b["band"], b["cold"]["nDrives"], b["cold"]["nDays"])) in T.get("highway_vs_city__all", "") for b in _uc if b.get("cold")) and any(b.get("cold") for b in _uc)
    and "Cold has no urban trips of 3 km" not in T.get("highway_vs_city__all", ""))
-ok("A2 REQUIRED HVAC caveat states sub-15 C ambient is limited", any("Ambient below 15 °C is limited" in t for t in T.values()))
+ok("A2 REQUIRED HVAC caveat gives the sub-15 C ambient bins with their drives and days (M843: replaces the earlier 'is limited' sentence; 358 drives are below 15 C)", any("Bins below 15 °C (drives, days):" in t for t in T.values()))
 
 # ---------- B. prose == payload ----------
 mc = A["metricConvention"]
@@ -1498,15 +1498,15 @@ if _pt.get("B3"):
         _g = _b3[_k]["grid"]
         _need.append(f"modelled parked hours {_lab}{_b3[_k]['primary']:.1f} h{_g['min']:.1f} to {_g['max']:.1f} h; low end: ")
     for _r in _pt["B1"]["bands"]:
-        if _r["status"] != "not shown":
-            _need.append(f"{_r['band']}{_r['drivingCleanHours']:.2f}{_r['parkedModelledHours']:.1f}{_r['grid']['min']:.1f} to {_r['grid']['max']:.1f} h{_r['nGaps']} / {_r['nDays']}{_r['status']}")
+        if True:   # M843 (owner request 2026-12-06): every band, including the sub-zero one below the support floor, is drawn and tabled
+            _need.append(f"{_r['band']}{_r['drivingCleanHours']:.2f}{_r['parkedModelledHours']:.1f}{_r['grid']['min']:.1f} to {_r['grid']['max']:.1f} h{_r['nGaps']} / {_r['nDays']}{'below the support floor, exploratory' if _r['status'] == 'not shown' else _r['status']}")
     for _c, _v in _pt["B4"]["byClass"].items():
         if "maeModelC" in _v:
             _need.append(f"{_c}{_v['n']}{_v['maeModelC']:.2f}{_v['maePersistenceC']:.2f}{_v['maeFullRelaxationC']:.2f}{_v['signedBiasModelC']:.2f}{'yes' if _v['modelBeatsBetterReference'] else 'no'}{_v['placeboMae5thPercentileC']:.2f}{'yes' if _v['skillDropsUnderPlacebo'] else 'no'}")
     _miss = [x for x in _need if x not in _th]
     ok("A7 M688 parked-time display: window hours, bands, cold and hot hours with their grid ranges, the share in long gaps and the endpoint check equal parkedTimeBudget", not _miss, f"missing: {_miss[:3]}")
-    ok("A7 M688 display: modelled not measured, endpoint-checked only, ranges are a grid not an interval, bands below 5 C not shown (not zero) with the warm-bias caveat, mixed sensors not summed",
-       "modelled, not measured" in _th and "Endpoint-checked only" in _th and "not a confidence interval" in _th and "not a statement that the pack was never that cold" in _th and "not summed into one total" in _th and "(owner statement 2026-11-16)" in _th and "not shown (not zero)" in _th and "validated only" not in _th)
+    ok("A7 M688 display: modelled not measured, endpoint-checked only, ranges are a grid not an interval, bands below 5 C drawn as exploratory (M843) with the warm-bias caveat, mixed sensors not summed",
+       "modelled, not measured" in _th and "Endpoint-checked only" in _th and "not a confidence interval" in _th and "not a statement that the pack was never that cold" in _th and "not summed into one total" in _th and "(owner statement 2026-11-16)" in _th and "drawn as exploratory, including the sub-zero band" in _th and "validated only" not in _th)
 
 # ---------- A7 (M715): the legacy-scenario note and the Thermal time-constant wording equal the payload blocks exposureScenarios and restartTemperature ----------
 _xs, _rt = A.get("exposureScenarios") or {}, A.get("restartTemperature") or {}
