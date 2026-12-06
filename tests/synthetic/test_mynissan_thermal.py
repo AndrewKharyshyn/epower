@@ -67,4 +67,49 @@ guard = os.path.join(ROOT, "tools", "guard_paths.py")
 payload = json.dumps({"tool_input": {"file_path": "analyses/M717_winter_predictions.json"}})
 rc = subprocess.run([sys.executable, guard], input=payload, text=True, capture_output=True).returncode
 assert rc == 2
+# ---- M842 (analyses/M842_spec.md Rev 2): strata edges, support ladder, leaf comparison, E1 not a stop, planted sub-zero offset in one stratum
+assert [th.stratum_of(x) for x in (-5.0, -0.001, 0.0, 4.999, 5.0, 14.999, 15.0, 30.0)] == ["below 0 C", "below 0 C", "0 to 5 C", "0 to 5 C", "5 to 15 C", "5 to 15 C", "15 C or warmer", "15 C or warmer"]
+assert th.stratum_of(None) is None and th.stratum_of(float("nan")) is None
+assert th.support_status(9, 9, 9.0) == "not estimable" and th.support_status(10, 4, 9.0) == "not estimable"
+assert th.support_status(10, 5, 9.99) == "exploratory" and th.support_status(10, 5, 10.0) == "supported" and th.support_status(10, 5, None) == "exploratory"
+mt = th.missing_to_support(4, 2, 1.5)
+assert mt == {"units": 6, "days": 3, "essDays": 8.5}
+cs = th.cell_support(["2026-01-%02d" % (i % 12 + 1) for i in range(36)])
+assert cs["status"] == "supported" and cs["nDays"] == 12 and cs["n"] == 36
+cs2 = th.cell_support(["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04"] * 3)
+assert cs2["status"] == "not estimable" and cs2["missingToSupported"]["days"] == 1        # 4 days < 5
+# heavily clustered days: >= 10 drives on >= 5 days but one day dominates -> exploratory
+cs3 = th.cell_support(["2026-02-01"] * 40 + ["2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-06"])
+assert cs3["status"] == "exploratory" and cs3["essDays"] < 10
+# leaf comparison: tolerance, skipped keys, additions allowed only with extra_ok, loose F4 subtree
+A = {"a": 1.0, "b": [1, 2, {"c": 0.5}], "gates": {"x": 1}, "models": {"F4_cloud_diurnal": {"mae": 0.5}}}
+B = {"a": 1.0 + 1e-12, "b": [1, 2, {"c": 0.5}], "gates": {"x": 2}, "new": 1, "models": {"F4_cloud_diurnal": {"mae": 0.5 + 5e-7}}}
+assert th.compare_leaves(A, B, skip=("gates",), extra_ok=True) == []
+assert th.compare_leaves(A, B, skip=("gates",), extra_ok=False) == ["/new (missing)"]
+B["b"][2]["c"] = 0.5001
+assert th.compare_leaves(A, B, skip=("gates",), extra_ok=True) == ["/b[2]/c"]
+# stratum_report on a planted set: sub-zero gaps (6 gaps on 3 days) are not estimable, the 0-5 band has 30 gaps on 8 days
+import pandas as pd
+rng = np.random.default_rng(1)
+n = 70
+Ac = np.concatenate([np.full(6, -2.0), np.full(30, 2.0), np.full(34, 20.0)])
+dates = np.array(["2026-03-%02d" % (1 + i % 3) for i in range(6)] + ["2026-03-%02d" % (1 + i % 8) for i in range(30)] + ["2026-04-%02d" % (1 + i % 12) for i in range(34)])
+G = pd.DataFrame({"date": dates, "Ac": Ac, "Am": Ac, "A0c": Ac, "A1c": Ac})
+T0 = Ac + 8.0; T1v = Ac + 3.0; g = np.full(n, 4.0)
+names = ["F0_manual_const", "F2_cloud_const", "persistence", "full_relaxation"]
+err = {k: np.abs(rng.normal(0.5, 0.1, n)) for k in names}
+sgn = {k: rng.normal(0, 0.2, n) for k in names}
+hit = {k: (rng.random(n) < 0.85).astype(float) for k in names}
+# planted: F2 better than F0 only in the warm stratum
+err["F2_cloud_const"][70 - 34:] -= 0.3
+rep = th.stratum_report(G, "Ac", err, sgn, hit, hit, np.ones(n, bool), np.zeros(n, int), 200, T0, T1v, g)
+assert rep["strata"]["below 0 C"]["status"] == "not estimable" and "models" not in rep["strata"]["below 0 C"]
+assert rep["strata"]["below 0 C"]["gapsWithEndpointBelow0"] == 6 and rep["strata"]["15 C or warmer"]["status"] in ("supported", "exploratory")
+assert rep["strata"]["15 C or warmer"]["F2_minus_F0"]["mean_abs_error_difference"] < -0.2
+assert rep["allSupported"] is False and rep["strata"]["5 to 15 C"]["n"] == 0 and rep["strata"]["5 to 15 C"]["status"] == "not estimable"
+# E1 is information, not a stop: the source no longer contains a stop on the exposure log
+src = open(os.path.join(ROOT, "tools", "mynissan_thermal.py"), encoding="utf-8").read()
+assert "E1_stop_check" not in src.split("def main")[1].split("res[\"E1_info\"]")[0] and '"stop": False' in src
+assert th.PINNED_MD5 == "ce842f32d43aa213a46a3d45bb0b0248" and th.REGISTERED_717_MD5 == "d514d6009d6d9a0a168ad4fb09b9bb98"
+
 print("test_mynissan_thermal: OK")
