@@ -187,6 +187,7 @@ jobs:
           python tests/synthetic/test_leaf_guard.py
           python tests/synthetic/test_leaf_guard_lost_ack.py
           python tests/synthetic/test_leaf_guard_m834.py
+          python tests/synthetic/test_m841_walker.py
           python tests/synthetic/test_changelog_whole_file.py
           python tests/synthetic/test_semantic_gate_b_format.py
           python tests/synthetic/test_cold_support_sync.py

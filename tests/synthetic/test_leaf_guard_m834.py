@@ -69,3 +69,15 @@ assert run(gcs(["foo_1_steps"]), gcs(["foo"], {"foo": 1}))["nUnexpected"] == 5  
 other = {"zz": {"fabdemSensitivityStepSharePct": {"primary_set_5_steps": [1, 2, 3, 4, 90]}}}
 assert run(other, {"zz": {}})["nUnexpected"] == 5                                      # rename-like loss under another block fails
 print("test_leaf_guard_m834: OK")
+
+# M841 (spec section 2): the rule is key-generic; the M838 blocks heatSoakGapSensitivity and heatSoakDelta are covered (carried -> computed passes, a wrong corpusHash does not)
+_deps = json.load(open(os.path.join(ROOT, "tools", "stamp_dependencies.json"), encoding="utf-8"))["blocks"]
+for _b in ("heatSoakGapSensitivity", "heatSoakDelta"):
+    assert _deps[_b].get("producerStages"), _b
+    BLOCK = _b
+    PREV, CUR = payload(True), payload(False)
+    _r = run(PREV, CUR)
+    assert _r["nUnexpected"] == 0 and _r["nLost"] == 2, (_b, _r)
+    _c = copy.deepcopy(CUR); _c["_artifactStamps"][_b]["corpusHash"] = "other"
+    assert run(PREV, _c)["nUnexpected"] == 2, _b
+

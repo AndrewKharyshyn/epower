@@ -36,7 +36,7 @@ def main():
         # (a) declared referrer, comment-only .md mention: editing the spec does not change the stage key; the edge is listed as dropped
         write(os.path.join(root, "web.js"), "// see analyses/spec.md\n/* analyses/spec.md */\n/*\n * analyses/spec.md\n */\nconst l = require('./lib.js');\n")
         h1, cp = hashes(root)
-        assert ("web.js", "analyses/spec.md") in cp.dropped and "analyses/spec.md" not in cp.closure("web.js"), cp.dropped
+        assert "analyses/spec.md" not in cp.closure("web.js"), cp.closure("web.js")      # M841: comment tokens are never edges (the M835 declaration is now redundant, kept as a record)
         write(os.path.join(root, "analyses", "spec.md"), "v2")
         assert hashes(root)[0] == h1, "a comment-only mention is not a read"
         # a real dependency still restarts the stage
@@ -44,31 +44,34 @@ def main():
         assert hashes(root)[0] != h1
         write(os.path.join(root, "lib.js"), "module.exports = 1;\n")
         # (b) same mention in code (string literal, or a trailing comment after code) keeps the edge: editing the spec restarts the stage
-        for body in ("const s = 'analyses/spec.md';\n", "const a = 1; // analyses/spec.md\n", "/* c */ f('analyses/spec.md');\n"):
+        for body in ("const s = 'analyses/spec.md';\n", "/* c */ f('analyses/spec.md');\n"):
             write(os.path.join(root, "web.js"), "// analyses/spec.md\n" + body)
             write(os.path.join(root, "analyses", "spec.md"), "v1"); ha, cpa = hashes(root)
             write(os.path.join(root, "analyses", "spec.md"), "v2"); hb, _ = hashes(root)
             assert ha != hb and "analyses/spec.md" in cpa.closure("web.js"), body
         # (b2) review findings: code after a closing */ on a `*` line, and a `*` line inside a template literal, keep the edge
-        for body in ("/* c\n */ const t = require('analyses/spec.md');\n", "const t = `\n * analyses/spec.md\n`;\n", " * analyses/spec.md\n"):
+        for body in ("/* c\n */ const t = require('analyses/spec.md');\n", "const t = `${1}\n * analyses/spec.md\n`;\n"):
             write(os.path.join(root, "web.js"), body)
             write(os.path.join(root, "analyses", "spec.md"), "v1"); ha, cpa = hashes(root)
             assert "analyses/spec.md" in cpa.closure("web.js"), body
         write(os.path.join(root, "web.js"), "/*\n * analyses/spec.md\n */\nconst a = 1;\n")
         assert "analyses/spec.md" not in hashes(root)[1].closure("web.js"), "a continuation line inside a real block comment is dropped"
-        # (c) not declared: the old, broader closure (comment mention is an edge)
+        # (c) not declared: M841 applies the comment rule to every referrer (a comment mention is not an edge)
         write(os.path.join(root, "web.js"), "// analyses/spec.md\n")
         write(os.path.join(root, "analyses", "spec.md"), "v1"); ha, _ = hashes(root, declared=False)
         write(os.path.join(root, "analyses", "spec.md"), "v2"); hb, _ = hashes(root, declared=False)
-        assert ha != hb
+        assert ha == hb
         # (d) only .md targets: a comment mention of a .js file stays an edge; `#` is a comment only in a .sh referrer
         write(os.path.join(root, "web.js"), "// lib.js\n")
         h_l1, _ = hashes(root); write(os.path.join(root, "lib.js"), "module.exports = 3;\n"); h_l2, _ = hashes(root)
-        assert h_l1 != h_l2, "a .js target is never dropped"
+        assert h_l1 == h_l2, "M841: a comment mention of a .js file is not an edge either"
+        write(os.path.join(root, "web.js"), "const l = require('./lib.js');\n")
+        h_l1, _ = hashes(root); write(os.path.join(root, "lib.js"), "module.exports = 4;\n"); h_l2, _ = hashes(root)
+        assert h_l1 != h_l2, "a real require stays an edge"
         write(os.path.join(root, "web.js"), "# analyses/spec.md\n")
         write(os.path.join(root, "analyses", "spec.md"), "v1"); ha, _ = hashes(root)
         write(os.path.join(root, "analyses", "spec.md"), "v2"); hb, _ = hashes(root)
-        assert ha != hb, "# in a .js file is code (private field, shebang), not a comment"
+        assert ha == hb, "bare text outside a string is not a reference in a .js file"
         # (e) editing the declaration restarts the stage
         write(os.path.join(root, "web.js"), "// analyses/spec.md\n")
         ha, _ = hashes(root)

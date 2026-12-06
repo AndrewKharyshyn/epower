@@ -61,6 +61,87 @@ def _on_comment_line(text, pos, rel=""):
     return line.startswith(("//", "/*", "*") + (("#",) if rel.endswith(".sh") else ()))      # `#` is a comment only in shell (a JS #private field or shebang is code)
 
 
+_REF_TOKEN = re.compile(r"[\w./\\-]+\.(?:py|jsx|js|sh|md)\b")
+_PATHLIKE = re.compile(r"^[\w./\\-]+$")
+_CMD_PREFIX = re.compile(r"^\s*(?:python3?|node|bash|sh|npx|npm|cd)\b")
+_REGEX_PREV = set("(,=:[!&|?{};+-*%<>~^") | {""}
+_REGEX_KW = ("return", "typeof", "case", "in", "of", "delete", "void", "throw", "new", "else", "do")
+
+
+def _code_positions(text, rel):
+    """M841: -> `text` with every non-code position blanked to spaces (same length, newlines kept). Blanked: comments (JS `//` and `/* */`; shell `#` comments only: shell text is otherwise kept), everything outside string literals (JS/JSX prose,
+    identifiers: a repository file can only be referenced through a string), and the content of string literals that are neither one path-like token (`x.json`, `./lib/y.js`) nor a command line
+    starting with python / node / bash / sh / npx (`python semantic_gate.py`). Template literals containing `${` are kept whole (fail closed). The lexer handles quotes, templates, regex literals and
+    comments; an unterminated quote ends at the line end (JSX text with an apostrophe)."""
+    n = len(text)
+    sh = rel.endswith(".sh")
+    if sh:                                                        # shell: everything except `#` comments is command text (`python3 "$(S x.py)"`) and is kept
+        out, i = list(text), 0
+        while i < n:
+            if text[i] in "\"'":                                  # quoted text: a `#` inside is not a comment
+                j = text.find(text[i], i + 1)
+                i = n if j < 0 else j + 1
+            elif text[i] == "#" and (i == 0 or text[i - 1] in " \t\n;"):
+                j = text.find("\n", i)
+                j = n if j < 0 else j
+                out[i:j] = " " * (j - i)
+                i = j
+            else:
+                i += 1
+        return "".join(out)
+    out = [c if c == "\n" else " " for c in text]
+    i = 0
+    prev, prev_word = "", ""                                      # last significant char / word outside literals and comments
+    while i < n:
+        c = text[i]
+        if text.startswith("//", i):
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if c == "/" and (prev in _REGEX_PREV or prev_word in _REGEX_KW):
+            j, incls = i + 1, False                               # regex literal: skipped, never a reference
+            while j < n and text[j] != "\n":
+                if text[j] == "\\":
+                    j += 1
+                elif text[j] == "[":
+                    incls = True
+                elif text[j] == "]":
+                    incls = False
+                elif text[j] == "/" and not incls:
+                    break
+                j += 1
+            i, prev, prev_word = j + 1, ")", ""
+            continue
+        if c in "\"'`":
+            j = i + 1
+            while j < n and text[j] != c:
+                if text[j] == "\\":
+                    j += 1
+                elif text[j] == "\n" and c != "`":
+                    break
+                j += 1
+            body = text[i + 1:j]
+            if (c == "`" and "${" in body) or _PATHLIKE.match(body.strip() or " ") or _CMD_PREFIX.match(body):
+                out[i + 1:j] = text[i + 1:j]
+            i, prev, prev_word = j + 1, '"', ""
+            continue
+        if c.isalnum() or c in "_$":
+            k = i
+            while k < n and (text[k].isalnum() or text[k] in "_$"):
+                k += 1
+            prev_word, prev = text[i:k], text[k - 1]
+            i = k
+            continue
+        if not c.isspace():
+            prev, prev_word = c, ""
+        i += 1
+    return "".join(out)
+
+
 def _h(*parts):
     h = hashlib.sha256()
     for p in parts:
@@ -210,7 +291,8 @@ class Checkpoints:
         else:
             declared = rel in self.declared_referrers()
             in_code = {}
-            for m in re.finditer(r"[\w./\\-]+\.(?:py|jsx|js|sh|md)\b", text):
+            code = _code_positions(text, rel)                  # M841: tokens in comments, JSX/prose text and prose string literals create no edge
+            for m in _REF_TOKEN.finditer(code):
                 r = self._resolve(m.group(0).replace("\\", "/"), rel)
                 if r:
                     out.add(r)
