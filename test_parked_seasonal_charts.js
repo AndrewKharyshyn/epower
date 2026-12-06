@@ -13,10 +13,10 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   ok('legend gives driving, parked and unassigned hours from the accounting', leg.includes(ac.drivingHours.toFixed(0) + ' h') && leg.includes(ac.parkedAssignedHours.toFixed(0) + ' h') && leg.includes(ac.unassignedGapHours.toFixed(0) + ' h'));
   const bands = P.B1.bands, drv = pt.querySelector('[data-hours-bars="drv"]'), prk = pt.querySelector('[data-hours-bars="prk"]');
   ok('one row per band in both panels (' + bands.length + ')', drv.querySelectorAll('[data-hours-row]').length === bands.length && prk.querySelectorAll('[data-hours-row]').length === bands.length);
-  ok('bands the table does not show stay "not shown", never zero', bands.filter(b => b.status === 'not shown').length === prk.querySelectorAll('[data-hours-row="none"]').length);
+  ok('M843: every band is drawn from its modelled hours; a band below the support floor is labelled "few gaps", never zero or hidden', prk.querySelectorAll('[data-hours-row="none"]').length === 0 && bands.filter(b => b.status === 'not shown').every(b => [...prk.querySelectorAll('[data-hours-row]')].some(r => r.textContent.includes(b.band) && r.textContent.includes('few gaps'))));
   ok('parked bars are hatched, driving bars are filled', prk.innerHTML.includes('url(#hb-prk)') && !drv.innerHTML.includes('url(#hb-drv)'));
-  const m = [...d.querySelectorAll('[data-mini-estimate]')]; ok('three small multiples', m.length === 3);
-  ok('the consumption multiple carries the earlier-assumption band; the others do not', m[0].querySelector('[data-mini-band]') !== null && m[1].querySelector('[data-mini-band]') === null && m[2].querySelector('[data-mini-band]') === null);
+  const m = [...d.querySelectorAll('[data-sf-multiples] > div')]; ok('three small multiples (M843: forest charts)', m.length === 3);
+  ok('the consumption multiple carries the earlier-assumption band; the others do not', m[0].querySelector('[data-forest-row="range"]') !== null && m[1].querySelector('[data-forest-row="range"]') === null && m[2].querySelector('[data-forest-row="range"]') === null);
   ok('fitted values printed from the payload', m[1].textContent.includes(F.Q2.primary.estimate.toFixed(2)) && m[2].textContent.includes(F.Q3.primary.tauH.toFixed(1)));
   console.log(fails ? 'PARKED SEASONAL CHART TEST FAILED' : 'PARKED SEASONAL CHART TEST PASSED'); process.exit(fails ? 1 : 0);
 })();

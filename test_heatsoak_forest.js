@@ -15,7 +15,7 @@ const bins=A.heatSoakCarryover.gapBins;
   const cw=host.closest('[data-chart-with-table]'); ok('inside ChartWithTable with the listing behind the toggle',!!cw&&!!cw.querySelector('details')&&cw.querySelector('details').textContent.includes('sheds'));
   const rows=[...host.querySelectorAll('[data-forest-row]')]; ok('one row per gap bin ('+bins.length+')',rows.length===bins.length);
   bins.forEach((b,i)=>{ const r=rows[i]; if(!r) return;
-    if(typeof b.medRetainedFrac==='number') ok('bin '+i+': value and n equal the payload',r.getAttribute('data-forest-row')!=='none'&&r.textContent.includes(String(Math.round(b.medRetainedFrac*100)))&&r.textContent.includes(b.n+' pairs'));
+    if(typeof b.medRetainedFrac==='number') ok('bin '+i+': value and n equal the payload',r.getAttribute('data-forest-row')!=='none'&&r.textContent.includes(String(Math.round(b.medRetainedFrac*100)))&&r.textContent.includes('gap ')&&!r.textContent.includes(' pairs'));   // M843: the y label is the gap only; the counts (n, with ambient) stay in the table behind the toggle
     else ok('bin '+i+': no ratio is text',r.getAttribute('data-forest-row')==='none'); });
   console.log(fails?'FAILED '+fails:'ALL PASS'); process.exit(fails?1:0);
 })();
