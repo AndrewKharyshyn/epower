@@ -137,6 +137,11 @@ assert th.escalation(res_of(r0), reg) == {"triggers": [], "escalate_to_Director"
 assert th.escalation(res_of(r1), reg)["escalate_to_Director"] is True and any("sub-zero" in t for t in th.escalation(res_of(r1), reg)["triggers"])
 r2["strata"]["5 to 15 C"] = dict(r2["strata"]["15 C or warmer"]); r2["strata"]["0 to 5 C"] = dict(r2["strata"]["15 C or warmer"]); r2["allSupported"] = all(c["status"] == "supported" for c in r2["strata"].values())
 assert th.escalation(res_of(r2), reg)["escalate_to_Director"] is True
+acc = {"statuses": {"T1": {}, "T3": {nm: c["status"] for nm, c in r0["strata"].items()}}, "pooledF2F0": {"ci95": [-0.109, -0.019]}, "T2escalateFlag": False}
+assert th.escalation(res_of(r0), reg, acc)["triggers"] == [] and th.escalation(res_of(r0), reg, acc)["keyedTo"] == "accepted state"
+assert any("changed status not estimable -> exploratory" in t for t in th.escalation(res_of(r1), reg, acc)["triggers"])
+r1b = planted(30, 5); acc1 = {"statuses": {"T1": {}, "T3": {nm: c["status"] for nm, c in r1b["strata"].items()}}, "pooledF2F0": {"ci95": [-0.109, -0.019]}, "T2escalateFlag": False}
+assert th.escalation(res_of(r1b), reg, acc1)["triggers"] == []        # once the exploratory state is accepted it does not escalate again at every run
 out_of = res_of(r0); out_of["T3_parked_forcing"]["contrasts"]["F2_cloud_const_minus_F0"]["mean_abs_error_difference"] = 0.5
 assert any("outside the registered 717 interval" in t for t in th.escalation(out_of, reg)["triggers"])
 # stage skip rules: no store -> skipped (exit 0) in stage mode too

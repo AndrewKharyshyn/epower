@@ -129,33 +129,54 @@ def _sha256_text(t):
     return hashlib.sha256(t.encode("utf-8")).hexdigest()
 
 
-def escalation(res, reg):
-    """M842 spec 3d / R1 / Rev 3: triggers that make the result go to the Director (script-written; the stage never decides by itself)."""
+ACCEPTED_STATE = os.path.join(ROOT, "analyses", "M842_accepted_state.json")
+
+
+def escalation(res, reg, accepted=None):
+    """M842 spec 3d / R1 / Rev 3 / Rev 3.1: triggers that make the result go to the Director (script-written; the stage never decides by itself). Keyed to TRANSITIONS against the last
+    accepted state (statuses per stratum, pooled interval, T2 flag); without an accepted state the Rev 3 absolute rule applies (sub-zero stratum leaving 'not estimable')."""
     trig = []
     fr = res.get("fullRangeClaim", {})
     t3 = res.get("T3_parked_forcing", {})
+    s3 = (t3.get("strata_Ac_primary") or {}).get("strata") or {}
+    s1 = (res.get("T1_ambient") or {}).get("strata") or {}
     if fr.get("T3", {}).get("fullRangeClaim"):
-        trig.append("full-range claim armed for T3 (first or every supported sub-zero stratum): blind audit and Director before merge")
+        trig.append("full-range claim armed for T3: blind audit and Director before merge")
     if fr.get("T1", {}).get("fullRangeClaim"):
-        trig.append("full-range claim armed for T1")
+        trig.append("full-range claim armed for T1: blind audit and Director before merge")
     if (t3.get("strata_Ac_primary") or {}).get("anySignDisagreement"):
         trig.append("sign disagreement across supported strata (T3)")
-    for nm, c in ((t3.get("strata_Ac_primary") or {}).get("strata") or {}).items():
-        if nm == STRATA[0][0] and c.get("status") != "not estimable":
-            trig.append("sub-zero stratum left 'not estimable' (now %s): blind audit and Director before merge" % c.get("status"))
+    if accepted:
+        for tag, cur in (("T1", s1), ("T3", s3)):
+            for nm, c in cur.items():
+                old = ((accepted.get("statuses") or {}).get(tag) or {}).get(nm)
+                if old is not None and old != c.get("status"):
+                    trig.append("%s stratum '%s' changed status %s -> %s against the accepted state: blind audit and Director before merge" % (tag, nm, old, c.get("status")))
+    else:
+        for nm, c in s3.items():
+            if nm == STRATA[0][0] and c.get("status") != "not estimable":
+                trig.append("sub-zero stratum left 'not estimable' (now %s): blind audit and Director before merge" % c.get("status"))
     try:
         pt = t3["contrasts"]["F2_cloud_const_minus_F0"]["mean_abs_error_difference"]
         r0 = reg["T3_parked_forcing"]["contrasts"]["F2_cloud_const_minus_F0"]
         lo, hi = r0["ci95_day_bootstrap"]
         if not (lo <= pt <= hi):
             trig.append("pooled F2-F0 point outside the registered 717 interval")
+        if accepted and accepted.get("pooledF2F0"):
+            alo, ahi = accepted["pooledF2F0"]["ci95"]
+            if not (alo <= pt <= ahi):
+                trig.append("pooled F2-F0 point outside the last accepted interval")
         if (t3["contrasts"]["F2_cloud_const_minus_F0"]["verdict"] != r0["verdict"]):
             trig.append("pooled verdict word changed against the registered 717 result")
     except Exception as ex:
         trig.append("registered comparison unavailable: %s" % ex)
-    if res.get("T2_Q1_Q2", {}).get("primary_180s", {}).get("escalate_to_Director"):
-        trig.append("T2 primary: ambient effect interval excludes zero or screened estimate outside the matched-control interval (as registered)")
-    return {"triggers": trig, "escalate_to_Director": bool(trig)}
+    t2flag = bool(res.get("T2_Q1_Q2", {}).get("primary_180s", {}).get("escalate_to_Director"))
+    if accepted is None:
+        if t2flag:
+            trig.append("T2 primary: ambient effect interval excludes zero or screened estimate outside the matched-control interval (as registered)")
+    elif t2flag != bool(accepted.get("T2escalateFlag")):
+        trig.append("T2 primary escalation flag changed against the accepted state")
+    return {"triggers": trig, "escalate_to_Director": bool(trig), "keyedTo": "accepted state" if accepted else "absolute rule (no accepted state)"}
 
 
 def stratum_of(x):
@@ -905,12 +926,20 @@ def main(argv=None):
         fr["T3"] = {"allSupported": bool(t3s["allSupported"]), "anySignDisagreement": bool(t3s["anySignDisagreement"]), "oppositeSignFlags": t3s["oppositeSignFlags"], "statuses": {nm: c["status"] for nm, c in t3s["strata"].items()},
                     "observedGapAmbientMinMax": [float(G.Ac.min()), float(G.Ac.max())],
                     "missingToSupported": {nm: c["missingToSupported"] for nm, c in t3s["strata"].items() if c["status"] != "supported"}}
-        fr["T3"]["fullRangeClaim"] = bool(fr["T3"]["allSupported"] and not fr["T3"]["anySignDisagreement"])
+        t3m = t3.get("strata_Am_manual") or {}
+        fr["T3"]["allSupportedAm"] = bool(t3m.get("allSupported"))
+        s0 = t3s["strata"][STRATA[0][0]]
+        last_folds = set(range(max(0, len(blocks) - 2), len(blocks)))
+        fr["T3"]["s0InLastFoldsOnly"] = bool(s0["foldsContaining"] and set(s0["foldsContaining"]) <= last_folds)
+        fr["T3"]["qualifier"] = "transfer check: the sub-zero gaps lie in the last folds, so tau and the interval quantiles come from other days" if fr["T3"]["s0InLastFoldsOnly"] else None
+        fr["T3"]["fullRangeClaim"] = bool(fr["T3"]["allSupported"] and fr["T3"]["allSupportedAm"] and not fr["T3"]["anySignDisagreement"])
         lowest = t3s["strata"][STRATA[0][0]]
         fr["T3"]["wording"] = ("evaluated over the full observed temperature range" if fr["T3"]["fullRangeClaim"] else
                                "evaluated above 0 C; below 0 C: %s (%d gaps, %d days)" % (lowest["status"], lowest["n"], lowest["nDays"]))
         if "F2_cloud_const_minus_F0" in t3.get("contrasts", {}):
-            t3["contrasts"]["F2_cloud_const_minus_F0"]["verdictWording"] = t3["contrasts"]["F2_cloud_const_minus_F0"]["verdict"] + "; " + fr["T3"]["wording"]
+            c_ = t3["contrasts"]["F2_cloud_const_minus_F0"]
+            c_["verdictWording"] = (c_["verdict"] + "; " + fr["T3"]["wording"] + "; composition by stratum of the mean gap ambient: " + c_["composition_by_stratum_Ac"] +
+                                    ("; points of opposite sign to the other strata (R2 flag, conservative: also set on supported strata): " + ", ".join(t3s["oppositeSignFlags"]) if t3s["oppositeSignFlags"] else ""))
     fr["T1"]["fullRangeClaim"] = bool(fr["T1"]["allSupported"])
     lowest1 = t1.get("strata", {}).get(STRATA[0][0])
     fr["T1"]["wording"] = "evaluated over the full observed temperature range" if fr["T1"]["fullRangeClaim"] else ("evaluated above 0 C; below 0 C: %s (%d drives, %d days)" % (lowest1["status"], lowest1["n"], lowest1["nDays"]) if lowest1 else "strata not available")
@@ -920,7 +949,11 @@ def main(argv=None):
             reg_ = json.load(open(os.path.join(a.registered_dir, "M734_thermal_forcing%s.json" % a.registered_suffix), encoding="utf-8"))
         except Exception:
             reg_ = {}
-        res["escalation"] = escalation(res, reg_)
+        try:
+            acc_ = json.load(open(ACCEPTED_STATE, encoding="utf-8")) if os.path.exists(ACCEPTED_STATE) else None
+        except Exception:
+            acc_ = None
+        res["escalation"] = escalation(res, reg_, acc_)
     res["basis"] = {"drives_registered717": int((R.basis == "registered717").sum()), "drives_post717": int((R.basis == "post717").sum()), "rev2_group_rule_used": bool(use_f),
                     "note": "796 primary: one basis, every drive labelled; excluded_near_F drives enter the primary set; folds are rebuilt on the enlarged gap set"}
     # ---- gates and outputs

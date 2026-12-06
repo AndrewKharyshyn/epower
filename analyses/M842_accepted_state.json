@@ -1,0 +1,27 @@
+{
+ "note": "state accepted by the Director for M842 (analyses/M842_director_decision.json); the stage keys its escalation to transitions against this file (spec Rev 3.1); changing it is itself a Director act",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "statuses": {
+  "T1": {
+   "below 0 C": "exploratory",
+   "0 to 5 C": "supported",
+   "5 to 15 C": "supported",
+   "15 C or warmer": "supported"
+  },
+  "T3": {
+   "below 0 C": "exploratory",
+   "0 to 5 C": "supported",
+   "5 to 15 C": "supported",
+   "15 C or warmer": "supported"
+  }
+ },
+ "pooledF2F0": {
+  "point": -0.05005981490667552,
+  "ci95": [
+   -0.09282334050288472,
+   -0.013902178821352734
+  ],
+  "verdict": "difference supported"
+ },
+ "T2escalateFlag": true
+}
