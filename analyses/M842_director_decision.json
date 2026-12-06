@@ -1,0 +1,31 @@
+{
+ "milestone": "M842",
+ "reviewed": "analyses/M734_thermal_forcing.json (796-drive live-master result, stage run) against analyses/M842_spec.md Rev 3 with blind audit analyses/M842_audit.json",
+ "reviewer": "research-director (Opus)",
+ "decision": "accept after a wording-only revision (no new audit or Director round needed); no published figure changes; no owner sign-off needed",
+ "meaning": "Cloud-screened constant forcing (F2) lowers the held-out parked-pack mean absolute error against manual forcing (F0): pooled difference -0.050 C, day interval [-0.093, -0.014], 362 gaps on 127 days; the point lies inside the registered 717 interval and the verdict word is unchanged. Evaluated above 0 C: the sub-zero stratum is exploratory (T1 35 drives on 8 days; T3 25 gaps on 6 days, all in the last fold, a transfer check). No full-range claim. No supported-stratum sign disagreement.",
+ "revisions_done": [
+  "pooled verdict wording carries the stratum composition and names the opposite-sign strata (Rev 3.1)",
+  "escalation keyed to transitions against analyses/M842_accepted_state.json (Rev 3.1)",
+  "full-range claim for T3 needs the sub-zero stratum supported under Ac and Am, with a transfer-check qualifier while it lies in the last folds (Rev 3.1)"
+ ],
+ "deviations": [
+  "oppositeSignFlag (R2) is set also on the supported 0 to 5 C stratum: conservative over-flagging, not a finding; never call a supported stratum exploratory",
+  "the 717 reproduction control needed two clarifications recorded before any 796 number (spec Rev 2.1 R8a restricted to read columns; Rev 2.2 control frame restriction, external published tau reference excluded, F4 tolerance 1e-6)",
+  "the audit reproduced counts, strata, pooled and stratum contrasts and Q1/Q2; it did not check the control, escalation logic or code (covered by the gate record and tests)"
+ ],
+ "language": [
+  "X3 line may carry the script-written stratum sentence (status word and counts, no sub-zero value)",
+  "never 'all temperatures', 'holds in cold', 'not supported' or 'no difference' for an exploratory or not-estimable stratum; S0 reads 'not established'",
+  "pack quantities estimated / model-derived; ambient cloud displayed / logged; strata half-open, 0 C belongs to 0 to 5 C; the T1 sub-zero interval [0, 0] reflects the 1 C display quantisation"
+ ],
+ "at_first_sub_zero_ingestion": [
+  "the permanent control passes leaf for leaf",
+  "any stratum status change, supported sign disagreement or full-range claim blocks the merge until blind audit and Director are recorded",
+  "a full-range claim needs the sub-zero stratum supported under Ac and Am with the transfer-check qualifier while it sits in the last folds"
+ ],
+ "follow_ups": [
+  "disclose X3 sub-zero exposure if winter v2 (M831) is ever specified; X3 is not evidence for v2"
+ ],
+ "needs_andrii_signoff": false
+}

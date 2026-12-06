@@ -1,63 +1,90 @@
 {
  "milestone": "M734",
- "spec": "analyses/M734_spec.md Rev 2",
+ "spec": "analyses/M734_spec.md Rev 2 + analyses/M842_spec.md Rev 3",
  "role": "auxiliary",
- "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
- "pinnedMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "masterRows": 796,
+ "registeredMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+ "mode": "primary_live_master",
  "gates": {
-  "R3_master_pinned": true,
+  "R3_master_recorded": true,
+  "R8a_717_rows_identical_on_read_columns": true,
   "R1_T1": "not testable (565-log subset not identifiable); live values reported",
   "R2_reproduce_published": {
-   "Q1_replicated_primary_drives": -0.00326,
-   "Q2_replicated_primary_drives": 0.57835,
-   "Q1_published": -0.00308,
-   "Q2_published": 0.59272
+   "Q1_replicated_primary_drives": -0.0034,
+   "Q2_replicated_primary_drives": 0.65162,
+   "Q1_published": -0.0034,
+   "Q2_published": 0.65162
   },
   "R2_all_717_match_1e-5": true,
   "R1_T3": "not testable (223-gap subset not identifiable); live reference reported",
   "R3_frozen_unchanged": true,
   "R3_master_unchanged": true
  },
- "E1_stop_check": {
-  "hours_below_0C_in_exposure_log": 0.0,
+ "stage": {
+  "inputFingerprint": "09599a8ca4e9eec7b86e5854373843b2a54e3e2de8dc8818178460204c87ed41",
+  "toolSha256": "d5c814f2f35c1b6db61bf0a79286f635911f05214a1365d307eb5097aad602f9",
+  "specSha256": "450296eac13b8f1ee484b08a7413c591778aedbb627729380601fb9acc4b98a9",
+  "storeManifestSha256": "4eb404faa0be7c617471692fdbfd444493d8089693b4c8dfbdd4127bfcbe6f34",
+  "permanentControlPassed": true
+ },
+ "E1_info": {
+  "hours_below_0C_in_exposure_log": 0.4925,
   "stop": false,
-  "note": "M726 event E1 needs >= 10 grid samples below 0 C with a passing GateA2 check; any sub-zero hour stops the tool for a re-spec"
+  "role": "information only (read-only look at the winter exposure log); stop rule E1 is replaced by the per-stratum support rule of analyses/M842_spec.md 3a; nothing is scored or written in the winter files"
+ },
+ "R8a_other_columns_differing_rows": {
+  "note": "information only; none is read by this tool (M842 spec Rev 2.1)",
+  "columns": {
+   "I_offset_2p_A_applied": 703,
+   "I_offset_A_applied": 703,
+   "cell_spread_loaded_p95_adj_hub_mv": 657,
+   "cell_spread_loaded_p95_adj_mv": 659,
+   "energy_residual_kwh_corr": 493,
+   "energy_residual_kwh_corr2p": 520,
+   "net_draw_kwh_corr": 493,
+   "net_draw_kwh_corr2p": 519,
+   "net_draw_per100km_corr": 146,
+   "net_draw_per100km_corr2p": 153,
+   "offset_2p_kwh_removed": 519,
+   "offset_kwh_removed": 493
+  }
  },
  "resolution": {
   "ambient_quantum_C": 1.0,
-  "ambient_samples": 38349,
+  "ambient_samples": 40540,
   "ambient_min_max": [
-   -1.0,
+   -11.0,
    38.0
   ],
   "median_ambient_interval_s": 30.0,
   "median_speed_interval_s": 30.0,
-  "speed_samples": 38368
+  "speed_samples": 40558
  },
  "T1_ambient": {
   "definition": "screened (180 s after sustained movement) minus manual ambient",
-  "n_primary_drives": 702,
-  "n_post_F_drives": 12,
+  "n_primary_drives": 796,
+  "n_post_F_drives": 0,
   "coverage": {
-   "with_m0": 647,
-   "screened120": 547,
-   "screened180": 506,
-   "screened300": 394,
-   "screened180_speed5": 495,
+   "with_m0": 735,
+   "screened120": 626,
+   "screened180": 572,
+   "screened300": 442,
+   "screened180_speed5": 557,
    "drift_flagged": 1,
-   "with_manual": 702
+   "with_manual": 796
   },
   "screened_minus_manual": {
-   "n_drives": 506,
-   "n_days": 133,
+   "n_drives": 572,
+   "n_days": 147,
    "median": 0.0,
    "ci95_day_bootstrap": [
     0.0,
     0.0
    ],
-   "median_abs": 0.2104999999999999,
-   "p90_abs": 1.7199999999999989,
-   "share_abs_gt_3C": 0.037549407114624504
+   "median_abs": 0.13299999999999912,
+   "p90_abs": 1.5851999999999984,
+   "share_abs_gt_3C": 0.033216783216783216
   },
   "cohort_switches": {
    "n": 12,
@@ -85,20 +112,99 @@
     "essDays": 69.93
    },
    "5 to 15 C": {
-    "n_drives": 146,
-    "n_days": 58,
+    "n_drives": 155,
+    "n_days": 61,
     "median_diff": 0.0,
     "status": "supported",
-    "essDays": 45.55
+    "essDays": 48.34
    },
    "below 5 C": {
-    "n_drives": 44,
-    "n_days": 16,
+    "n_drives": 101,
+    "n_days": 27,
     "median_diff": 0.0,
     "status": "supported",
-    "essDays": 11.66
+    "essDays": 18.45
    }
   },
+  "strata": {
+   "below 0 C": {
+    "n": 35,
+    "nDays": 8,
+    "essDays": 4.96,
+    "status": "exploratory",
+    "missingToSupported": {
+     "units": 0,
+     "days": 0,
+     "essDays": 5.04
+    },
+    "median_diff": 0.0,
+    "ci95_day_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "median_abs": 0.0,
+    "p90_abs": 0.06420000000000015,
+    "reading": "exploratory: no verdict wording"
+   },
+   "0 to 5 C": {
+    "n": 66,
+    "nDays": 22,
+    "essDays": 16.25,
+    "status": "supported",
+    "missingToSupported": {
+     "units": 0,
+     "days": 0,
+     "essDays": 0.0
+    },
+    "median_diff": 0.0,
+    "ci95_day_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "median_abs": 0.0,
+    "p90_abs": 0.41000000000000014,
+    "reading": "supported"
+   },
+   "5 to 15 C": {
+    "n": 155,
+    "nDays": 61,
+    "essDays": 48.34,
+    "status": "supported",
+    "missingToSupported": {
+     "units": 0,
+     "days": 0,
+     "essDays": 0.0
+    },
+    "median_diff": 0.0,
+    "ci95_day_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "median_abs": 0.0,
+    "p90_abs": 0.7212000000000006,
+    "reading": "supported"
+   },
+   "15 C or warmer": {
+    "n": 316,
+    "nDays": 94,
+    "essDays": 69.93,
+    "status": "supported",
+    "missingToSupported": {
+     "units": 0,
+     "days": 0,
+     "essDays": 0.0
+    },
+    "median_diff": 0.0,
+    "ci95_day_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "median_abs": 0.37400000000000055,
+    "p90_abs": 2.1614999999999984,
+    "reading": "supported"
+   }
+  },
+  "strata_note": "M842 strata by the manual drive-mean ambient; by_band (legacy three bands) is kept for the control and its below-5 band contains the sub-zero drives",
   "by_month": {
    "2026-05": {
     "n_drives": 30,
@@ -125,29 +231,33 @@
     "median_diff": 0.0
    },
    "2026-11": {
-    "n_drives": 68,
+    "n_drives": 132,
+    "median_diff": 0.0
+   },
+   "2026-12": {
+    "n_drives": 2,
     "median_diff": 0.0
    }
   },
   "baseline_vs_manual": {
-   "n_drives": 637,
-   "median_abs": 0.28600000000000136,
-   "p90_abs": 2.082599999999999,
+   "n_drives": 725,
+   "median_abs": 0.21799999999999997,
+   "p90_abs": 1.8948000000000005,
    "n_abs_gt_3C": 37,
    "R1_note": "handoff targets (565 logs, median 0.28 C, P90 2.23 C) are unverified known-answer targets; the 565-log subset cannot be identified here, so R1 for T1 is not testable; live-set values are shown for comparison only"
   },
   "clock_offset_sensitivity": {
    "note": "cloud timestamps shifted by +-16 s (M730 estimate, not applied in the primary); screened mean minus the unshifted screened mean on the same drives",
    "+16 s": {
-    "n_drives": 505,
+    "n_drives": 571,
     "median_diff_C": 0.0,
     "p90_abs_diff_C": 0.0004285714285714448,
     "max_abs_diff_C": 0.08977777777777796
    },
    "-16 s": {
-    "n_drives": 502,
+    "n_drives": 568,
     "median_diff_C": 0.0,
-    "p90_abs_diff_C": 0.0004437499999962349,
+    "p90_abs_diff_C": 0.0004285714285714448,
     "max_abs_diff_C": 0.11699999999999999
    }
   }
@@ -156,29 +266,29 @@
   "primary_180s": {
    "label": "primary_180s",
    "published": {
-    "nDrives": 674,
-    "nDays": 133
+    "nDrives": 766,
+    "nDays": 148
    },
    "subset": {
-    "nDrives": 497,
-    "nDays": 130,
-    "essDays": 35.58,
-    "largestDayShare": 0.076,
+    "nDrives": 563,
+    "nDays": 144,
+    "essDays": 37.99,
+    "largestDayShare": 0.074,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 44,
-     "nDays": 16,
-     "essDays": 4.76,
-     "largestDayShare": 0.383,
-     "status": "exploratory"
+     "nDrives": 101,
+     "nDays": 27,
+     "essDays": 10.06,
+     "largestDayShare": 0.239,
+     "status": "supported"
     },
     "5 to 15 C": {
-     "nDrives": 142,
-     "nDays": 55,
-     "essDays": 15.26,
-     "largestDayShare": 0.195,
+     "nDrives": 151,
+     "nDays": 58,
+     "essDays": 16.05,
+     "largestDayShare": 0.189,
      "status": "supported"
     },
     "15 C or warmer": {
@@ -190,117 +300,212 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.00326,
+    "published_all_drives_estimate": -0.0034,
     "matched_control": {
-     "estimate": -0.00241,
+     "estimate": -0.00335,
      "ci95": [
-      -0.006530543110301484,
-      0.0015765564194707724
+      -0.007690794533534145,
+      0.0001247399407886192
      ]
     },
     "screened": {
-     "estimate": -0.00256,
+     "estimate": -0.00344,
      "ci95": [
-      -0.0067389575135555525,
-      0.0015229926805220223
+      -0.007870674044423716,
+      0.00014054567843588376
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -0.00015,
+     "estimate": -9e-05,
      "ci95_paired": [
-      -0.0006765362917792658,
-      0.0004486459541185361
+      -0.00036238349902965075,
+      0.0001687969221412199
      ]
     },
-    "subset_effect_control_minus_published": 0.00085,
+    "subset_effect_control_minus_published": 5e-05,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.57835,
+    "published_all_drives_estimate": 0.65162,
     "matched_control": {
-     "estimate": 0.5605,
+     "estimate": 0.63724,
      "ci95": [
-      0.4720922155432047,
-      0.6485110738866564
+      0.5678183825563973,
+      0.708421168313895
      ]
     },
     "screened": {
-     "estimate": 0.58012,
+     "estimate": 0.65255,
      "ci95": [
-      0.4937377493386674,
-      0.6664085345325386
+      0.5852424529845824,
+      0.7224947425526415
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01962,
+     "estimate": 0.01531,
      "ci95_paired": [
-      0.0030626550314908907,
-      0.03819447200645855
+      0.00365460253788274,
+      0.029622960973842555
      ]
     },
-    "subset_effect_control_minus_published": -0.01785,
+    "subset_effect_control_minus_published": -0.01438,
     "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
    "status": "evaluated",
    "screened_subset_vs_published_set": {
     "median_distance_km": [
-     3.9,
-     2.9
+     3.6,
+     2.6
     ],
     "median_duration_min": [
-     13.036666666666667,
-     10.085833333333333
+     12.688333333333333,
+     9.791666666666666
     ],
     "class_share": {
      "highway": [
-      0.03621730382293763,
-      0.032640949554896145
+      0.03197158081705151,
+      0.028720626631853787
      ],
      "mixed": [
-      0.05432595573440644,
-      0.050445103857566766
+      0.0497335701598579,
+      0.04569190600522193
      ],
      "mixed_highway": [
-      0.07042253521126761,
-      0.05637982195845697
+      0.06216696269982238,
+      0.04960835509138381
      ],
      "urban": [
-      0.8390342052313883,
-      0.8605341246290801
+      0.8561278863232682,
+      0.8759791122715405
      ]
     },
     "note": "pairs are [screened subset, published set]"
    },
    "escalate_to_Director": true
   },
+  "strata_support": {
+   "definition": "drives of the Q1/Q2 analysis frame by manual drive-mean ambient (all drives = published set; screened subset = matched-control drives)",
+   "all_drives": {
+    "below 0 C": {
+     "n": 43,
+     "nDays": 8,
+     "essDays": 5.33,
+     "status": "exploratory",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 4.67
+     }
+    },
+    "0 to 5 C": {
+     "n": 97,
+     "nDays": 22,
+     "essDays": 15.5,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     }
+    },
+    "5 to 15 C": {
+     "n": 216,
+     "nDays": 61,
+     "essDays": 48.6,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     }
+    },
+    "15 C or warmer": {
+     "n": 410,
+     "nDays": 99,
+     "essDays": 72.02,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     }
+    }
+   },
+   "screened_subset": {
+    "below 0 C": {
+     "n": 35,
+     "nDays": 8,
+     "essDays": 4.96,
+     "status": "exploratory",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 5.04
+     }
+    },
+    "0 to 5 C": {
+     "n": 66,
+     "nDays": 22,
+     "essDays": 16.25,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     }
+    },
+    "5 to 15 C": {
+     "n": 151,
+     "nDays": 58,
+     "essDays": 46.44,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     }
+    },
+    "15 C or warmer": {
+     "n": 311,
+     "nDays": 93,
+     "essDays": 68.74,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     }
+    }
+   }
+  },
   "cutoff_120s": {
    "label": "cutoff_120s",
    "published": {
-    "nDrives": 674,
-    "nDays": 133
+    "nDrives": 766,
+    "nDays": 148
    },
    "subset": {
-    "nDrives": 538,
-    "nDays": 130,
-    "essDays": 36.05,
-    "largestDayShare": 0.076,
+    "nDrives": 617,
+    "nDays": 144,
+    "essDays": 38.62,
+    "largestDayShare": 0.073,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 49,
-     "nDays": 16,
-     "essDays": 4.89,
-     "largestDayShare": 0.377,
-     "status": "exploratory"
+     "nDrives": 117,
+     "nDays": 27,
+     "essDays": 10.49,
+     "largestDayShare": 0.232,
+     "status": "supported"
     },
     "5 to 15 C": {
-     "nDrives": 153,
-     "nDays": 55,
-     "essDays": 15.59,
-     "largestDayShare": 0.192,
+     "nDrives": 164,
+     "nDays": 58,
+     "essDays": 16.45,
+     "largestDayShare": 0.186,
      "status": "supported"
     },
     "15 C or warmer": {
@@ -312,57 +517,57 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.00326,
+    "published_all_drives_estimate": -0.0034,
     "matched_control": {
-     "estimate": -0.0024,
+     "estimate": -0.00351,
      "ci95": [
-      -0.006499197539533158,
-      0.0013910288251035069
+      -0.007392119522425784,
+      -0.00023600892639762366
      ]
     },
     "screened": {
-     "estimate": -0.00262,
+     "estimate": -0.00363,
      "ci95": [
-      -0.006713059612113784,
-      0.0012477887267055765
+      -0.0075732345660171506,
+      -0.00028891183855030557
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -0.00022,
+     "estimate": -0.00013,
      "ci95_paired": [
-      -0.0008069159383747304,
-      0.00035491526444235926
+      -0.00041331441195621504,
+      0.00012695121581146886
      ]
     },
-    "subset_effect_control_minus_published": 0.00086,
+    "subset_effect_control_minus_published": -0.00011,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.57835,
+    "published_all_drives_estimate": 0.65162,
     "matched_control": {
-     "estimate": 0.58178,
+     "estimate": 0.65496,
      "ci95": [
-      0.4948284062897364,
-      0.6675461820806655
+      0.587702626347984,
+      0.7253958673841252
      ]
     },
     "screened": {
-     "estimate": 0.60014,
+     "estimate": 0.66847,
      "ci95": [
-      0.5155470420972933,
-      0.6858477876209821
+      0.6018450232849865,
+      0.7392615597566558
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01836,
+     "estimate": 0.01351,
      "ci95_paired": [
-      -0.003200562677069084,
-      0.04012989839978012
+      0.0006735895866721964,
+      0.028283545266537632
      ]
     },
-    "subset_effect_control_minus_published": 0.00343,
-    "ambient_effect_interval_excludes_zero": false,
+    "subset_effect_control_minus_published": 0.00335,
+    "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
    "status": "evaluated"
@@ -370,29 +575,29 @@
   "cutoff_300s": {
    "label": "cutoff_300s",
    "published": {
-    "nDrives": 674,
-    "nDays": 133
+    "nDrives": 766,
+    "nDays": 148
    },
    "subset": {
-    "nDrives": 388,
-    "nDays": 126,
-    "essDays": 34.01,
-    "largestDayShare": 0.079,
+    "nDrives": 436,
+    "nDays": 140,
+    "essDays": 36.14,
+    "largestDayShare": 0.076,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 35,
-     "nDays": 13,
-     "essDays": 4.46,
-     "largestDayShare": 0.397,
+     "nDrives": 76,
+     "nDays": 24,
+     "essDays": 9.2,
+     "largestDayShare": 0.255,
      "status": "exploratory"
     },
     "5 to 15 C": {
-     "nDrives": 106,
-     "nDays": 50,
-     "essDays": 13.93,
-     "largestDayShare": 0.206,
+     "nDrives": 113,
+     "nDays": 53,
+     "essDays": 14.65,
+     "largestDayShare": 0.2,
      "status": "supported"
     },
     "15 C or warmer": {
@@ -404,56 +609,56 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.00326,
+    "published_all_drives_estimate": -0.0034,
     "matched_control": {
-     "estimate": -0.00521,
+     "estimate": -0.00583,
      "ci95": [
-      -0.010599034542974839,
-      -0.0004499523445136799
+      -0.009550041455941063,
+      -0.002597398899752952
      ]
     },
     "screened": {
-     "estimate": -0.00533,
+     "estimate": -0.00592,
      "ci95": [
-      -0.010743500857825692,
-      -0.0005334036090673215
+      -0.009677692308802907,
+      -0.002622475961273687
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -0.00013,
+     "estimate": -9e-05,
      "ci95_paired": [
-      -0.0006320169331396567,
-      0.0004197788497262226
+      -0.0003609138023104107,
+      0.00017512511387451845
      ]
     },
-    "subset_effect_control_minus_published": -0.00194,
+    "subset_effect_control_minus_published": -0.00243,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.57835,
+    "published_all_drives_estimate": 0.65162,
     "matched_control": {
-     "estimate": 0.5612,
+     "estimate": 0.64686,
      "ci95": [
-      0.47211305451370766,
-      0.6512060715880496
+      0.5743132225626327,
+      0.7209521378466688
      ]
     },
     "screened": {
-     "estimate": 0.57442,
+     "estimate": 0.65858,
      "ci95": [
-      0.4870104591355613,
-      0.6627128409493874
+      0.5870831929148764,
+      0.731092042577401
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01322,
+     "estimate": 0.01172,
      "ci95_paired": [
-      0.00014342500248825665,
-      0.02798045210786679
+      0.0014676454667998718,
+      0.022905004596650097
      ]
     },
-    "subset_effect_control_minus_published": -0.01715,
+    "subset_effect_control_minus_published": -0.00475,
     "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
@@ -462,29 +667,29 @@
   "speed_gt_5_start": {
    "label": "speed_gt_5_start",
    "published": {
-    "nDrives": 674,
-    "nDays": 133
+    "nDrives": 766,
+    "nDays": 148
    },
    "subset": {
-    "nDrives": 487,
-    "nDays": 130,
-    "essDays": 35.47,
-    "largestDayShare": 0.077,
+    "nDrives": 549,
+    "nDays": 144,
+    "essDays": 37.82,
+    "largestDayShare": 0.074,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 44,
-     "nDays": 16,
-     "essDays": 4.76,
-     "largestDayShare": 0.383,
+     "nDrives": 97,
+     "nDays": 27,
+     "essDays": 9.95,
+     "largestDayShare": 0.242,
      "status": "exploratory"
     },
     "5 to 15 C": {
-     "nDrives": 139,
-     "nDays": 55,
-     "essDays": 15.18,
-     "largestDayShare": 0.195,
+     "nDrives": 148,
+     "nDays": 58,
+     "essDays": 15.97,
+     "largestDayShare": 0.19,
      "status": "supported"
     },
     "15 C or warmer": {
@@ -496,56 +701,56 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.00326,
+    "published_all_drives_estimate": -0.0034,
     "matched_control": {
-     "estimate": -0.00236,
+     "estimate": -0.00341,
      "ci95": [
-      -0.006487213004726213,
-      0.0016659111132206808
+      -0.007934049120768026,
+      0.0002193962799382705
      ]
     },
     "screened": {
-     "estimate": -0.00245,
+     "estimate": -0.00347,
      "ci95": [
-      -0.006719287960366976,
-      0.0016998512575650045
+      -0.00806926795503773,
+      0.00022252190680821336
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -9e-05,
+     "estimate": -6e-05,
      "ci95_paired": [
-      -0.0006156313282322898,
-      0.0005152848692415226
+      -0.0003254439075642497,
+      0.0002181044192662241
      ]
     },
-    "subset_effect_control_minus_published": 0.0009,
+    "subset_effect_control_minus_published": -1e-05,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.57835,
+    "published_all_drives_estimate": 0.65162,
     "matched_control": {
-     "estimate": 0.5631,
+     "estimate": 0.64926,
      "ci95": [
-      0.47415339937972223,
-      0.6506640685456745
+      0.5773270038197541,
+      0.7194502678966785
      ]
     },
     "screened": {
-     "estimate": 0.58285,
+     "estimate": 0.66499,
      "ci95": [
-      0.49563031501381344,
-      0.6688729596610484
+      0.596045933776543,
+      0.7347269258962863
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01976,
+     "estimate": 0.01573,
      "ci95_paired": [
-      0.0033429173939905467,
-      0.03838762191873238
+      0.0036002813425365155,
+      0.0304976748588292
      ]
     },
-    "subset_effect_control_minus_published": -0.01525,
+    "subset_effect_control_minus_published": -0.00236,
     "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
@@ -554,29 +759,29 @@
   "drift_free_only": {
    "label": "drift_free_only",
    "published": {
-    "nDrives": 674,
-    "nDays": 133
+    "nDrives": 766,
+    "nDays": 148
    },
    "subset": {
-    "nDrives": 496,
-    "nDays": 130,
-    "essDays": 35.57,
-    "largestDayShare": 0.076,
+    "nDrives": 562,
+    "nDays": 144,
+    "essDays": 37.98,
+    "largestDayShare": 0.074,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 44,
-     "nDays": 16,
-     "essDays": 4.76,
-     "largestDayShare": 0.383,
-     "status": "exploratory"
+     "nDrives": 101,
+     "nDays": 27,
+     "essDays": 10.06,
+     "largestDayShare": 0.239,
+     "status": "supported"
     },
     "5 to 15 C": {
-     "nDrives": 142,
-     "nDays": 55,
-     "essDays": 15.26,
-     "largestDayShare": 0.195,
+     "nDrives": 151,
+     "nDays": 58,
+     "essDays": 16.05,
+     "largestDayShare": 0.189,
      "status": "supported"
     },
     "15 C or warmer": {
@@ -588,207 +793,973 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.00326,
+    "published_all_drives_estimate": -0.0034,
     "matched_control": {
-     "estimate": -0.00242,
+     "estimate": -0.00336,
      "ci95": [
-      -0.0065474296965612085,
-      0.0015733487980591212
+      -0.007710206178527999,
+      0.00012465435277771674
      ]
     },
     "screened": {
-     "estimate": -0.00257,
+     "estimate": -0.00345,
      "ci95": [
-      -0.006757316720395999,
-      0.0015229940942805271
+      -0.007874147897590649,
+      0.00013589230908833702
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -0.00015,
+     "estimate": -9e-05,
      "ci95_paired": [
-      -0.0006782070918285334,
-      0.0004486530381843749
+      -0.0003628532084245007,
+      0.00016898965777698355
      ]
     },
-    "subset_effect_control_minus_published": 0.00084,
+    "subset_effect_control_minus_published": 4e-05,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.57835,
+    "published_all_drives_estimate": 0.65162,
     "matched_control": {
-     "estimate": 0.55677,
+     "estimate": 0.63455,
      "ci95": [
-      0.467922282644469,
-      0.6452739565169417
+      0.5646693477190493,
+      0.7057659811342579
      ]
     },
     "screened": {
-     "estimate": 0.57633,
+     "estimate": 0.64986,
      "ci95": [
-      0.4891412716512842,
-      0.6638425303356315
+      0.5831252436011807,
+      0.7193847514382818
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01956,
+     "estimate": 0.01531,
      "ci95_paired": [
-      0.003059162632841196,
-      0.03809328104390759
+      0.003629987729438586,
+      0.029652735104490735
      ]
     },
-    "subset_effect_control_minus_published": -0.02157,
+    "subset_effect_control_minus_published": -0.01706,
     "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
    "status": "evaluated"
   },
+  "below0_manual_excluded": {
+   "label": "below0_manual_excluded",
+   "published": {
+    "nDrives": 723,
+    "nDays": 143
+   },
+   "subset": {
+    "nDrives": 528,
+    "nDays": 139,
+    "essDays": 36.56,
+    "largestDayShare": 0.075,
+    "status": "supported"
+   },
+   "subset_band_support": {
+    "below 5 C": {
+     "nDrives": 66,
+     "nDays": 22,
+     "essDays": 6.5,
+     "largestDayShare": 0.321,
+     "status": "exploratory"
+    },
+    "5 to 15 C": {
+     "nDrives": 151,
+     "nDays": 58,
+     "essDays": 16.05,
+     "largestDayShare": 0.189,
+     "status": "supported"
+    },
+    "15 C or warmer": {
+     "nDrives": 311,
+     "nDays": 93,
+     "essDays": 25.3,
+     "largestDayShare": 0.095,
+     "status": "supported"
+    }
+   },
+   "Q1": {
+    "published_all_drives_estimate": -0.00304,
+    "matched_control": {
+     "estimate": -0.00213,
+     "ci95": [
+      -0.006218750715820753,
+      0.0017024072195466282
+     ]
+    },
+    "screened": {
+     "estimate": -0.00227,
+     "ci95": [
+      -0.00645411637333423,
+      0.0016643200734729469
+     ]
+    },
+    "ambient_effect_screened_minus_control": {
+     "estimate": -0.00014,
+     "ci95_paired": [
+      -0.0005625834323592503,
+      0.00029417841733290074
+     ]
+    },
+    "subset_effect_control_minus_published": 0.00091,
+    "ambient_effect_interval_excludes_zero": false,
+    "screened_outside_control_interval": false
+   },
+   "Q2": {
+    "published_all_drives_estimate": 0.63026,
+    "matched_control": {
+     "estimate": 0.61004,
+     "ci95": [
+      0.5278492871379916,
+      0.6945257396626671
+     ]
+    },
+    "screened": {
+     "estimate": 0.62839,
+     "ci95": [
+      0.5506619408594657,
+      0.7103668042921585
+     ]
+    },
+    "ambient_effect_screened_minus_control": {
+     "estimate": 0.01835,
+     "ci95_paired": [
+      0.0031259309439540034,
+      0.0363726206971793
+     ]
+    },
+    "subset_effect_control_minus_published": -0.02022,
+    "ambient_effect_interval_excludes_zero": true,
+    "screened_outside_control_interval": false
+   },
+   "status": "evaluated",
+   "reading": "descriptive only: published estimator on the drives with manual ambient at or above 0 C; the linear cold term max(15 - ambient, 0) extends below 0 by construction (untested linearity)"
+  },
   "kept_unchanged": "ambient_start_c and ambient_end_c (Q2 start-on-start, Q3) keep their published values in T2; the cloud endpoint ambient enters only in T3",
   "reading": "associations by thermal class; a Q2 slope change is an errors-in-variables sensitivity, never a correction; verdict only on primary_180s"
  },
  "T3_parked_forcing": {
-  "n_pairs_eligible": 690,
-  "n_primary_with_probe_endpoints_and_manual_ambient": 665,
-  "n_cloud_stationary_subset": 321,
-  "n_days": 113,
+  "n_pairs_eligible": 769,
+  "n_primary_with_probe_endpoints_and_manual_ambient": 759,
+  "n_cloud_stationary_subset": 362,
+  "n_days": 127,
   "note": "next-start ambient is observed together with the pack outcome: a consistency comparison, not a forecast; screened endpoints use samples after M0+180 s only",
+  "strata_Ac_primary": {
+   "assignedBy": "Ac",
+   "strata": {
+    "below 0 C": {
+     "n": 25,
+     "nDays": 6,
+     "essDays": 4.03,
+     "status": "exploratory",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 5.97
+     },
+     "displayFloor_n_ge_200_gaps": false,
+     "foldsContaining": [
+      9
+     ],
+     "note": "tau and conformal quantiles of the held-out folds come from the other days; a stratum concentrated in the last folds is a transfer check",
+     "gapsAtExactly0C": 0,
+     "gapsWithEndpointBelow0": 25,
+     "gapsWhoseCloudEndpointsCross0": 1,
+     "gapsWhosePackEndpointsCross0": 2,
+     "models": {
+      "F0_manual_const": {
+       "median_abs_error": 0.5770578555688317,
+       "p90_abs_error": 0.9173523183024248,
+       "mae": 0.5524041826226949,
+       "mean_signed_error_pred_minus_obs": -0.41784996131798985
+      },
+      "F2_cloud_const": {
+       "median_abs_error": 0.5802582225283146,
+       "p90_abs_error": 0.9255197569338155,
+       "mae": 0.5533120932466293,
+       "mean_signed_error_pred_minus_obs": -0.42527484068888194
+      },
+      "persistence": {
+       "median_abs_error": 0.75,
+       "p90_abs_error": 12.300000000000006,
+       "mae": 3.91,
+       "mean_signed_error_pred_minus_obs": 3.71
+      },
+      "full_relaxation": {
+       "median_abs_error": 13.5,
+       "p90_abs_error": 21.3,
+       "mae": 13.488821981424149,
+       "mean_signed_error_pred_minus_obs": -13.488821981424149
+      }
+     },
+     "F2_minus_F0": {
+      "mean_abs_error_difference": 0.0009079106239344093,
+      "ci95_day_bootstrap": [
+       -0.008503194677924758,
+       0.005845539866513832
+      ],
+      "complement_point": -0.05384080344752196,
+      "oppositeSignFlag": true,
+      "signDisagreement": false
+     },
+     "F2_coverage": {
+      "coverage80": 0.96,
+      "ci80": [
+       0.8571428571428571,
+       1.0
+      ],
+      "coverage90": 1.0,
+      "ci90": [
+       1.0,
+       1.0
+      ]
+     },
+     "descriptive_in_sample_tau_h": {
+      "F0": 8.619220844964069,
+      "F2": 8.619220844964069,
+      "note": "in-sample cell fit, not used for any prediction or verdict"
+     },
+     "reading": "exploratory: not established either way, no verdict wording"
+    },
+    "0 to 5 C": {
+     "n": 35,
+     "nDays": 19,
+     "essDays": 14.41,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     },
+     "displayFloor_n_ge_200_gaps": false,
+     "foldsContaining": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "note": "tau and conformal quantiles of the held-out folds come from the other days; a stratum concentrated in the last folds is a transfer check",
+     "gapsAtExactly0C": 8,
+     "gapsWithEndpointBelow0": 1,
+     "gapsWhoseCloudEndpointsCross0": 1,
+     "gapsWhosePackEndpointsCross0": 0,
+     "models": {
+      "F0_manual_const": {
+       "median_abs_error": 0.46511738190123175,
+       "p90_abs_error": 1.3516171357266844,
+       "mae": 0.7047262249733353,
+       "mean_signed_error_pred_minus_obs": -0.09958784364401048
+      },
+      "F2_cloud_const": {
+       "median_abs_error": 0.4714951961355105,
+       "p90_abs_error": 1.376705584878283,
+       "mae": 0.7112839603324966,
+       "mean_signed_error_pred_minus_obs": -0.11094802159244543
+      },
+      "persistence": {
+       "median_abs_error": 1.75,
+       "p90_abs_error": 16.65,
+       "mae": 5.857142857142857,
+       "mean_signed_error_pred_minus_obs": 5.642857142857143
+      },
+      "full_relaxation": {
+       "median_abs_error": 11.05,
+       "p90_abs_error": 19.4775,
+       "mae": 11.58658292061764,
+       "mean_signed_error_pred_minus_obs": -11.456821015855734
+      }
+     },
+     "F2_minus_F0": {
+      "mean_abs_error_difference": 0.006557735359161373,
+      "ci95_day_bootstrap": [
+       -0.006270431306227242,
+       0.02009995545265989
+      ],
+      "complement_point": -0.05611979735103115,
+      "oppositeSignFlag": true,
+      "signDisagreement": false
+     },
+     "F2_coverage": {
+      "coverage80": 0.7714285714285715,
+      "ci80": [
+       0.6129032258064516,
+       0.9117647058823529
+      ],
+      "coverage90": 0.9428571428571428,
+      "ci90": [
+       0.8666666666666667,
+       1.0
+      ]
+     },
+     "descriptive_in_sample_tau_h": {
+      "F0": 7.7531568071241495,
+      "F2": 7.7531568071241495,
+      "note": "in-sample cell fit, not used for any prediction or verdict"
+     },
+     "reading": "supported cell: verdict wording of the registered contrast allowed only for the pooled primary; no stratum verdict"
+    },
+    "5 to 15 C": {
+     "n": 89,
+     "nDays": 51,
+     "essDays": 38.27,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     },
+     "displayFloor_n_ge_200_gaps": false,
+     "foldsContaining": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "note": "tau and conformal quantiles of the held-out folds come from the other days; a stratum concentrated in the last folds is a transfer check",
+     "gapsAtExactly0C": 0,
+     "gapsWithEndpointBelow0": 0,
+     "gapsWhoseCloudEndpointsCross0": 0,
+     "gapsWhosePackEndpointsCross0": 0,
+     "models": {
+      "F0_manual_const": {
+       "median_abs_error": 0.33745270311221987,
+       "p90_abs_error": 1.121518409200713,
+       "mae": 0.5527813441112939,
+       "mean_signed_error_pred_minus_obs": 0.0015551377828017876
+      },
+      "F2_cloud_const": {
+       "median_abs_error": 0.3551614849719513,
+       "p90_abs_error": 0.9526646276574348,
+       "mae": 0.5183274346138413,
+       "mean_signed_error_pred_minus_obs": -0.04675800515137883
+      },
+      "persistence": {
+       "median_abs_error": 0.5,
+       "p90_abs_error": 15.600000000000001,
+       "mae": 4.331460674157303,
+       "mean_signed_error_pred_minus_obs": 4.179775280898877
+      },
+      "full_relaxation": {
+       "median_abs_error": 8.25,
+       "p90_abs_error": 19.036580882352943,
+       "mae": 9.26073580295423,
+       "mean_signed_error_pred_minus_obs": -9.182084117560972
+      }
+     },
+     "F2_minus_F0": {
+      "mean_abs_error_difference": -0.03445390949745253,
+      "ci95_day_bootstrap": [
+       -0.09904862770698097,
+       0.006225551924434679
+      ],
+      "complement_point": -0.055147454399059576,
+      "oppositeSignFlag": false,
+      "signDisagreement": false
+     },
+     "F2_coverage": {
+      "coverage80": 0.8764044943820225,
+      "ci80": [
+       0.8048780487804879,
+       0.9425287356321839
+      ],
+      "coverage90": 0.9775280898876404,
+      "ci90": [
+       0.9418604651162791,
+       1.0
+      ]
+     },
+     "descriptive_in_sample_tau_h": {
+      "F0": 7.46892718367292,
+      "F2": 7.377599133482927,
+      "note": "in-sample cell fit, not used for any prediction or verdict"
+     },
+     "reading": "supported cell: verdict wording of the registered contrast allowed only for the pooled primary; no stratum verdict"
+    },
+    "15 C or warmer": {
+     "n": 213,
+     "nDays": 76,
+     "essDays": 58.24,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     },
+     "displayFloor_n_ge_200_gaps": true,
+     "foldsContaining": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "note": "tau and conformal quantiles of the held-out folds come from the other days; a stratum concentrated in the last folds is a transfer check",
+     "gapsAtExactly0C": 0,
+     "gapsWithEndpointBelow0": 0,
+     "gapsWhoseCloudEndpointsCross0": 0,
+     "gapsWhosePackEndpointsCross0": 0,
+     "models": {
+      "F0_manual_const": {
+       "median_abs_error": 0.34776227726426967,
+       "p90_abs_error": 2.749099968418348,
+       "mae": 0.8687972157533348,
+       "mean_signed_error_pred_minus_obs": 0.1739667615025641
+      },
+      "F2_cloud_const": {
+       "median_abs_error": 0.3322756637671631,
+       "p90_abs_error": 2.482600522070876,
+       "mae": 0.7969311427293335,
+       "mean_signed_error_pred_minus_obs": 0.09338854251509698
+      },
+      "persistence": {
+       "median_abs_error": 0.75,
+       "p90_abs_error": 12.75,
+       "mae": 3.3427230046948355,
+       "mean_signed_error_pred_minus_obs": 3.143192488262911
+      },
+      "full_relaxation": {
+       "median_abs_error": 6.537500000000001,
+       "p90_abs_error": 14.700000000000003,
+       "mae": 7.252619766947347,
+       "mean_signed_error_pred_minus_obs": -6.6679344217405925
+      }
+     },
+     "F2_minus_F0": {
+      "mean_abs_error_difference": -0.07186607302400128,
+      "ci95_day_bootstrap": [
+       -0.14045491594990894,
+       -0.015222780552828621
+      ],
+      "complement_point": -0.018887110349693065,
+      "oppositeSignFlag": false,
+      "signDisagreement": false
+     },
+     "F2_coverage": {
+      "coverage80": 0.7605633802816901,
+      "ci80": [
+       0.705607476635514,
+       0.811322823568355
+      ],
+      "coverage90": 0.8450704225352113,
+      "ci90": [
+       0.8037383177570093,
+       0.8830673424781429
+      ]
+     },
+     "descriptive_in_sample_tau_h": {
+      "F0": 7.825028829945791,
+      "F2": 7.719164428542891,
+      "note": "in-sample cell fit, not used for any prediction or verdict"
+     },
+     "reading": "supported cell: verdict wording of the registered contrast allowed only for the pooled primary; no stratum verdict"
+    }
+   },
+   "anySignDisagreement": false,
+   "oppositeSignFlags": [
+    "below 0 C",
+    "0 to 5 C"
+   ],
+   "allSupported": false
+  },
+  "strata_Am_manual": {
+   "assignedBy": "Am",
+   "strata": {
+    "below 0 C": {
+     "n": 25,
+     "nDays": 6,
+     "essDays": 4.03,
+     "status": "exploratory",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 5.97
+     },
+     "displayFloor_n_ge_200_gaps": false,
+     "foldsContaining": [
+      9
+     ],
+     "note": "tau and conformal quantiles of the held-out folds come from the other days; a stratum concentrated in the last folds is a transfer check",
+     "gapsAtExactly0C": 0,
+     "gapsWithEndpointBelow0": 25,
+     "gapsWhoseCloudEndpointsCross0": 1,
+     "gapsWhosePackEndpointsCross0": 2,
+     "models": {
+      "F0_manual_const": {
+       "median_abs_error": 0.5770578555688317,
+       "p90_abs_error": 0.9173523183024248,
+       "mae": 0.5524041826226949,
+       "mean_signed_error_pred_minus_obs": -0.41784996131798985
+      },
+      "F2_cloud_const": {
+       "median_abs_error": 0.5802582225283146,
+       "p90_abs_error": 0.9255197569338155,
+       "mae": 0.5533120932466293,
+       "mean_signed_error_pred_minus_obs": -0.42527484068888194
+      },
+      "persistence": {
+       "median_abs_error": 0.75,
+       "p90_abs_error": 12.300000000000006,
+       "mae": 3.91,
+       "mean_signed_error_pred_minus_obs": 3.71
+      },
+      "full_relaxation": {
+       "median_abs_error": 13.5,
+       "p90_abs_error": 21.3,
+       "mae": 13.488821981424149,
+       "mean_signed_error_pred_minus_obs": -13.488821981424149
+      }
+     },
+     "F2_minus_F0": {
+      "mean_abs_error_difference": 0.0009079106239344093,
+      "ci95_day_bootstrap": [
+       -0.008503194677924758,
+       0.005845539866513832
+      ],
+      "complement_point": -0.05384080344752196,
+      "oppositeSignFlag": true,
+      "signDisagreement": false
+     },
+     "F2_coverage": {
+      "coverage80": 0.96,
+      "ci80": [
+       0.8571428571428571,
+       1.0
+      ],
+      "coverage90": 1.0,
+      "ci90": [
+       1.0,
+       1.0
+      ]
+     },
+     "descriptive_in_sample_tau_h": {
+      "F0": 8.619220844964069,
+      "F2": 8.619220844964069,
+      "note": "in-sample cell fit, not used for any prediction or verdict"
+     },
+     "reading": "exploratory: not established either way, no verdict wording"
+    },
+    "0 to 5 C": {
+     "n": 34,
+     "nDays": 19,
+     "essDays": 14.1,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     },
+     "displayFloor_n_ge_200_gaps": false,
+     "foldsContaining": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "note": "tau and conformal quantiles of the held-out folds come from the other days; a stratum concentrated in the last folds is a transfer check",
+     "gapsAtExactly0C": 8,
+     "gapsWithEndpointBelow0": 1,
+     "gapsWhoseCloudEndpointsCross0": 1,
+     "gapsWhosePackEndpointsCross0": 0,
+     "models": {
+      "F0_manual_const": {
+       "median_abs_error": 0.4385811107509747,
+       "p90_abs_error": 1.3857043562708478,
+       "mae": 0.7101634847591761,
+       "mean_signed_error_pred_minus_obs": -0.08722691574369482
+      },
+      "F2_cloud_const": {
+       "median_abs_error": 0.47101549483813443,
+       "p90_abs_error": 1.4116398518688489,
+       "mae": 0.7164577753259033,
+       "mean_signed_error_pred_minus_obs": -0.09846489721114456
+      },
+      "persistence": {
+       "median_abs_error": 1.75,
+       "p90_abs_error": 16.675,
+       "mae": 6.022058823529412,
+       "mean_signed_error_pred_minus_obs": 5.8161764705882355
+      },
+      "full_relaxation": {
+       "median_abs_error": 11.507142857142858,
+       "p90_abs_error": 19.59875,
+       "mae": 11.634297544333284,
+       "mean_signed_error_pred_minus_obs": -11.500719112960734
+      }
+     },
+     "F2_minus_F0": {
+      "mean_abs_error_difference": 0.006294290566726936,
+      "ci95_day_bootstrap": [
+       -0.007030965366959313,
+       0.02027121367922532
+      ],
+      "complement_point": -0.055901399010625775,
+      "oppositeSignFlag": true,
+      "signDisagreement": false
+     },
+     "F2_coverage": {
+      "coverage80": 0.7647058823529411,
+      "ci80": [
+       0.6045348837209302,
+       0.9090909090909091
+      ],
+      "coverage90": 0.9411764705882353,
+      "ci90": [
+       0.8620689655172413,
+       1.0
+      ]
+     },
+     "descriptive_in_sample_tau_h": {
+      "F0": 7.7531568071241495,
+      "F2": 7.7531568071241495,
+      "note": "in-sample cell fit, not used for any prediction or verdict"
+     },
+     "reading": "supported cell: verdict wording of the registered contrast allowed only for the pooled primary; no stratum verdict"
+    },
+    "5 to 15 C": {
+     "n": 87,
+     "nDays": 48,
+     "essDays": 36.57,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     },
+     "displayFloor_n_ge_200_gaps": false,
+     "foldsContaining": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "note": "tau and conformal quantiles of the held-out folds come from the other days; a stratum concentrated in the last folds is a transfer check",
+     "gapsAtExactly0C": 0,
+     "gapsWithEndpointBelow0": 0,
+     "gapsWhoseCloudEndpointsCross0": 0,
+     "gapsWhosePackEndpointsCross0": 0,
+     "models": {
+      "F0_manual_const": {
+       "median_abs_error": 0.34912803400217207,
+       "p90_abs_error": 0.9776514272028487,
+       "mae": 0.5219334899229606,
+       "mean_signed_error_pred_minus_obs": -0.05715748610272797
+      },
+      "F2_cloud_const": {
+       "median_abs_error": 0.34424573913840106,
+       "p90_abs_error": 0.947696394349063,
+       "mae": 0.5113266498521843,
+       "mean_signed_error_pred_minus_obs": -0.07337281429271753
+      },
+      "persistence": {
+       "median_abs_error": 0.5,
+       "p90_abs_error": 14.5,
+       "mae": 4.120689655172414,
+       "mean_signed_error_pred_minus_obs": 3.9597701149425286
+      },
+      "full_relaxation": {
+       "median_abs_error": 8.5,
+       "p90_abs_error": 16.850000000000005,
+       "mae": 9.139548833154043,
+       "mean_signed_error_pred_minus_obs": -9.059089063039101
+      }
+     },
+     "F2_minus_F0": {
+      "mean_abs_error_difference": -0.010606840070776592,
+      "ci95_day_bootstrap": [
+       -0.03848269804792804,
+       0.0102648337539236
+      ],
+      "complement_point": -0.06254130149112355,
+      "oppositeSignFlag": false,
+      "signDisagreement": false
+     },
+     "F2_coverage": {
+      "coverage80": 0.8850574712643678,
+      "ci80": [
+       0.8192739041271468,
+       0.9479200487012986
+      ],
+      "coverage90": 0.9770114942528736,
+      "ci90": [
+       0.9390243902439024,
+       1.0
+      ]
+     },
+     "descriptive_in_sample_tau_h": {
+      "F0": 7.551425016081921,
+      "F2": 7.423122706672203,
+      "note": "in-sample cell fit, not used for any prediction or verdict"
+     },
+     "reading": "supported cell: verdict wording of the registered contrast allowed only for the pooled primary; no stratum verdict"
+    },
+    "15 C or warmer": {
+     "n": 216,
+     "nDays": 77,
+     "essDays": 57.46,
+     "status": "supported",
+     "missingToSupported": {
+      "units": 0,
+      "days": 0,
+      "essDays": 0.0
+     },
+     "displayFloor_n_ge_200_gaps": true,
+     "foldsContaining": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "note": "tau and conformal quantiles of the held-out folds come from the other days; a stratum concentrated in the last folds is a transfer check",
+     "gapsAtExactly0C": 0,
+     "gapsWithEndpointBelow0": 0,
+     "gapsWhoseCloudEndpointsCross0": 0,
+     "gapsWhosePackEndpointsCross0": 0,
+     "models": {
+      "F0_manual_const": {
+       "median_abs_error": 0.3450852088861591,
+       "p90_abs_error": 2.7757208653469547,
+       "mae": 0.8766805201403826,
+       "mean_signed_error_pred_minus_obs": 0.19280633963610233
+      },
+      "F2_cloud_const": {
+       "median_abs_error": 0.34452806751892595,
+       "p90_abs_error": 2.475067111007432,
+       "mae": 0.7959603277564656,
+       "mean_signed_error_pred_minus_obs": 0.09989980412107728
+      },
+      "persistence": {
+       "median_abs_error": 0.75,
+       "p90_abs_error": 13.0,
+       "mae": 3.4224537037037037,
+       "mean_signed_error_pred_minus_obs": 3.2256944444444446
+      },
+      "full_relaxation": {
+       "median_abs_error": 6.49375,
+       "p90_abs_error": 14.8875,
+       "mae": 7.332578861354608,
+       "mean_signed_error_pred_minus_obs": -6.756014145942391
+      }
+     },
+     "F2_minus_F0": {
+      "mean_abs_error_difference": -0.08072019238391691,
+      "ci95_day_bootstrap": [
+       -0.1528617783580296,
+       -0.020985624633832675
+      ],
+      "complement_point": -0.00469925644719512,
+      "oppositeSignFlag": false,
+      "signDisagreement": false
+     },
+     "F2_coverage": {
+      "coverage80": 0.7592592592592593,
+      "ci80": [
+       0.7038834951456311,
+       0.8105726872246696
+      ],
+      "coverage90": 0.8472222222222222,
+      "ci90": [
+       0.8055555555555556,
+       0.8868778280542986
+      ]
+     },
+     "descriptive_in_sample_tau_h": {
+      "F0": 7.46892718367292,
+      "F2": 7.518317095739233,
+      "note": "in-sample cell fit, not used for any prediction or verdict"
+     },
+     "reading": "supported cell: verdict wording of the registered contrast allowed only for the pooled primary; no stratum verdict"
+    }
+   },
+   "anySignDisagreement": false,
+   "oppositeSignFlags": [
+    "below 0 C",
+    "0 to 5 C"
+   ],
+   "allSupported": false
+  },
+  "pooled_composition": {
+   "below 0 C": {
+    "n": 25,
+    "nDays": 6,
+    "status": "exploratory"
+   },
+   "0 to 5 C": {
+    "n": 35,
+    "nDays": 19,
+    "status": "supported"
+   },
+   "5 to 15 C": {
+    "n": 89,
+    "nDays": 51,
+    "status": "supported"
+   },
+   "15 C or warmer": {
+    "n": 213,
+    "nDays": 76,
+    "status": "supported"
+   }
+  },
   "folds": 10,
   "models": {
    "F0_manual_const": {
-    "mae": 0.783018281318025,
-    "median_abs_error": 0.3820239404752357,
-    "p90_abs_error": 1.900259681102824,
-    "n_gaps": 321,
-    "n_days": 113,
+    "mae": 0.7533891409419877,
+    "median_abs_error": 0.3755105484433994,
+    "p90_abs_error": 1.7372778279912702,
+    "n_gaps": 362,
+    "n_days": 127,
     "tau_per_fold_h": [
-     7.746,
-     7.551,
      7.753,
-     7.558,
-     7.558,
-     7.469,
-     7.558,
-     7.551,
      7.746,
-     7.479
+     7.859,
+     7.753,
+     7.692,
+     7.753,
+     7.692,
+     7.815,
+     7.753,
+     7.551
     ]
    },
    "F2_cloud_const": {
-    "mae": 0.7233641913913533,
-    "median_abs_error": 0.36298859085852087,
-    "p90_abs_error": 1.842929986990061,
-    "n_gaps": 321,
-    "n_days": 113,
+    "mae": 0.7033293260353123,
+    "median_abs_error": 0.37397977116768444,
+    "p90_abs_error": 1.629438523111969,
+    "n_gaps": 362,
+    "n_days": 127,
     "tau_per_fold_h": [
-     7.545,
-     7.551,
+     7.712,
      7.719,
-     7.525,
-     7.525,
-     7.462,
+     7.746,
+     7.692,
      7.551,
-     7.522,
+     7.746,
      7.551,
-     7.462
+     7.692,
+     7.699,
+     7.522
     ]
    },
    "F3_cloud_linear": {
-    "mae": 0.740821129156847,
-    "median_abs_error": 0.35285613953166006,
-    "p90_abs_error": 1.7357452729734177,
-    "n_gaps": 321,
-    "n_days": 113,
+    "mae": 0.7160574441062015,
+    "median_abs_error": 0.3795998489233181,
+    "p90_abs_error": 1.6256254548914124,
+    "n_gaps": 362,
+    "n_days": 127,
     "tau_per_fold_h": [
-     7.585,
-     7.585,
+     7.733,
+     7.753,
+     7.818,
+     7.733,
+     7.685,
+     7.818,
      7.719,
-     7.585,
-     7.585,
-     7.551,
-     7.719,
-     7.578,
-     7.585,
-     7.578
+     7.733,
+     7.733,
+     7.585
     ]
    },
    "F4_cloud_diurnal": {
-    "mae": 0.59464100996959,
-    "median_abs_error": 0.35629659436727934,
-    "p90_abs_error": 1.5319578116826378,
-    "n_gaps": 321,
-    "n_days": 113,
+    "mae": 0.5664553620791946,
+    "median_abs_error": 0.3486727863574366,
+    "p90_abs_error": 1.3703316252880562,
+    "n_gaps": 362,
+    "n_days": 127,
     "tau_per_fold_h": [
-     8.218,
-     8.645,
-     8.408,
-     7.806,
-     7.977,
-     8.22,
-     8.095,
-     7.906,
-     8.301,
-     8.265
+     8.197,
+     8.289,
+     8.097,
+     7.675,
+     8.036,
+     7.99,
+     7.734,
+     8.131,
+     8.151,
+     7.993
     ]
    },
    "persistence": {
-    "mae": 3.793613707165109,
+    "mae": 3.8680939226519335,
     "median_abs_error": 0.75,
-    "p90_abs_error": 14.75,
-    "n_gaps": 321,
-    "n_days": 113,
+    "p90_abs_error": 14.5,
+    "n_gaps": 362,
+    "n_days": 127,
     "tau_per_fold_h": []
    },
    "full_relaxation": {
-    "mae": 8.183236445620963,
-    "median_abs_error": 7.277777777777779,
-    "p90_abs_error": 16.5,
-    "n_gaps": 321,
-    "n_days": 113,
+    "mae": 8.596034388342355,
+    "median_abs_error": 7.699999999999999,
+    "p90_abs_error": 17.390882352941176,
+    "n_gaps": 362,
+    "n_days": 127,
     "tau_per_fold_h": []
    }
   },
   "contrasts": {
    "F2_cloud_const_minus_F0": {
-    "mean_abs_error_difference": -0.059654089926671705,
+    "mean_abs_error_difference": -0.05005981490667552,
     "ci95_day_bootstrap": [
-     -0.10876785090943336,
-     -0.019394605121165746
+     -0.09282334050288472,
+     -0.013902178821352734
     ],
     "interval_excludes_zero": true,
-    "verdict": "difference supported"
+    "verdict": "difference supported",
+    "composition_by_stratum_Ac": "below 0 C: n=25 gaps, 6 days; 0 to 5 C: n=35 gaps, 19 days; 5 to 15 C: n=89 gaps, 51 days; 15 C or warmer: n=213 gaps, 76 days",
+    "verdictWording": "difference supported; evaluated above 0 C; below 0 C: exploratory (25 gaps, 6 days); composition by stratum of the mean gap ambient: below 0 C: n=25 gaps, 6 days; 0 to 5 C: n=35 gaps, 19 days; 5 to 15 C: n=89 gaps, 51 days; 15 C or warmer: n=213 gaps, 76 days; points of opposite sign to the other strata (R2 flag, conservative: also set on supported strata): below 0 C, 0 to 5 C"
    },
    "F3_cloud_linear_minus_F0": {
-    "mean_abs_error_difference": -0.04219715216117812,
+    "mean_abs_error_difference": -0.0373316968357862,
     "ci95_day_bootstrap": [
-     -0.10756468287517597,
-     0.012784804198292907
+     -0.09088271897872484,
+     0.013386585782262182
     ],
     "interval_excludes_zero": false,
     "verdict": "descriptive"
    },
    "F4_cloud_diurnal_minus_F0": {
-    "mean_abs_error_difference": -0.18837727134843502,
+    "mean_abs_error_difference": -0.18693377886279317,
     "ci95_day_bootstrap": [
-     -0.2883606328290881,
-     -0.0928848324885691
+     -0.2804272349224039,
+     -0.09673398444751967
     ],
     "interval_excludes_zero": true,
     "verdict": "descriptive"
    },
    "persistence_minus_F0": {
-    "mean_abs_error_difference": 3.0105954258470837,
+    "mean_abs_error_difference": 3.114704781709946,
     "ci95_day_bootstrap": [
-     2.4575152930093673,
-     3.591339423714232
+     2.5995222569539633,
+     3.66806598740602
     ],
     "interval_excludes_zero": true,
     "verdict": "descriptive"
    },
    "full_relaxation_minus_F0": {
-    "mean_abs_error_difference": 7.400218164302936,
+    "mean_abs_error_difference": 7.842645247400366,
     "ci95_day_bootstrap": [
-     6.4800578236599256,
-     8.302261126980287
+     6.909474375524675,
+     8.7357369178093
     ],
     "interval_excludes_zero": true,
     "verdict": "descriptive"
@@ -797,124 +1768,17 @@
   "split_conformal_coverage": {
    "F0_manual_const": {
     "all": {
-     "n_gaps": 321,
-     "n_days": 113,
-     "coverage80": 0.8006230529595015,
+     "n_gaps": 362,
+     "n_days": 127,
+     "coverage80": 0.8066298342541437,
      "ci80": [
-      0.7590749135154479,
-      0.8390110672218071
+      0.7652167907758828,
+      0.8451490813648295
      ],
-     "coverage90": 0.897196261682243,
+     "coverage90": 0.9033149171270718,
      "ci90": [
-      0.8655172413793103,
-      0.924924924924925
-     ],
-     "status": "supported"
-    },
-    "15 C or warmer": {
-     "n_gaps": 213,
-     "n_days": 76,
-     "coverage80": 0.7793427230046949,
-     "ci80": [
-      0.7254848093083387,
-      0.8267374333587204
-     ],
-     "coverage90": 0.8685446009389671,
-     "ci90": [
-      0.8258334216663133,
-      0.9061069542253521
-     ],
-     "status": "supported"
-    },
-    "5 to 15 C": {
-     "n_gaps": 83,
-     "n_days": 48,
-     "coverage80": 0.8674698795180723,
-     "ci80": [
-      0.7951807228915663,
-      0.9324362283631947
-     ],
-     "coverage90": 0.963855421686747,
-     "ci90": [
-      0.9166666666666666,
-      1.0
-     ],
-     "status": "supported"
-    },
-    "below 5 C": {
-     "n_gaps": 25,
-     "n_days": 13,
-     "coverage80": 0.76,
-     "ci80": [
-      0.5862068965517241,
-      0.9166666666666666
-     ],
-     "coverage90": 0.92,
-     "ci90": [
-      0.8181818181818182,
-      1.0
-     ],
-     "status": "supported"
-    },
-    "gap_short": {
-     "n_gaps": 107,
-     "n_days": 66,
-     "coverage80": 1.0,
-     "ci80": [
-      1.0,
-      1.0
-     ],
-     "coverage90": 1.0,
-     "ci90": [
-      1.0,
-      1.0
-     ],
-     "status": "supported"
-    },
-    "gap_mid": {
-     "n_gaps": 107,
-     "n_days": 63,
-     "coverage80": 0.9626168224299065,
-     "ci80": [
-      0.9230769230769231,
-      0.9911504424778761
-     ],
-     "coverage90": 1.0,
-     "ci90": [
-      1.0,
-      1.0
-     ],
-     "status": "supported"
-    },
-    "gap_long": {
-     "n_gaps": 107,
-     "n_days": 76,
-     "coverage80": 0.4392523364485981,
-     "ci80": [
-      0.35,
-      0.5247649764976499
-     ],
-     "coverage90": 0.6915887850467289,
-     "ci90": [
-      0.6063829787234043,
-      0.7735931091058246
-     ],
-     "status": "supported"
-    }
-   },
-   "F2_cloud_const": {
-    "all": {
-     "n_gaps": 321,
-     "n_days": 113,
-     "coverage80": 0.8006230529595015,
-     "ci80": [
-      0.7585117577486347,
-      0.8426247927795174
-     ],
-     "coverage90": 0.9003115264797508,
-     "ci90": [
-      0.869185367311454,
-      0.9281050857843137
+      0.8753707048552876,
+      0.9298713550600343
      ],
      "status": "supported"
     },
@@ -923,52 +1787,52 @@
      "n_days": 76,
      "coverage80": 0.7746478873239436,
      "ci80": [
-      0.7222147950089126,
-      0.823282200811359
+      0.7184431833720771,
+      0.8247863247863247
      ],
-     "coverage90": 0.8685446009389671,
+     "coverage90": 0.8591549295774648,
      "ci90": [
-      0.8258334216663133,
-      0.9061069542253521
+      0.8172515183103698,
+      0.8968643545872708
      ],
      "status": "supported"
     },
     "5 to 15 C": {
-     "n_gaps": 83,
-     "n_days": 48,
-     "coverage80": 0.891566265060241,
+     "n_gaps": 89,
+     "n_days": 51,
+     "coverage80": 0.8539325842696629,
      "ci80": [
-      0.8222222222222222,
-      0.9555637254901962
+      0.7789473684210526,
+      0.9222222222222223
      ],
-     "coverage90": 0.9759036144578314,
+     "coverage90": 0.9662921348314607,
      "ci90": [
-      0.9366953945596552,
+      0.9204545454545454,
       1.0
      ],
      "status": "supported"
     },
     "below 5 C": {
-     "n_gaps": 25,
-     "n_days": 13,
-     "coverage80": 0.72,
+     "n_gaps": 60,
+     "n_days": 24,
+     "coverage80": 0.85,
      "ci80": [
-      0.5263157894736842,
-      0.9090909090909091
+      0.7187299679487179,
+      0.94
      ],
-     "coverage90": 0.92,
+     "coverage90": 0.9666666666666667,
      "ci90": [
-      0.8181818181818182,
+      0.9107142857142857,
       1.0
      ],
      "status": "supported"
     },
     "gap_short": {
-     "n_gaps": 107,
-     "n_days": 66,
-     "coverage80": 0.9813084112149533,
+     "n_gaps": 121,
+     "n_days": 74,
+     "coverage80": 0.9752066115702479,
      "ci80": [
-      0.9519230769230769,
+      0.9454509943181818,
       1.0
      ],
      "coverage90": 1.0,
@@ -979,12 +1843,12 @@
      "status": "supported"
     },
     "gap_mid": {
-     "n_gaps": 107,
-     "n_days": 63,
-     "coverage80": 0.9532710280373832,
+     "n_gaps": 120,
+     "n_days": 69,
+     "coverage80": 0.9583333333333334,
      "ci80": [
-      0.91,
-      0.9900990099009901
+      0.9181818181818182,
+      0.9913793103448276
      ],
      "coverage90": 1.0,
      "ci90": [
@@ -994,17 +1858,124 @@
      "status": "supported"
     },
     "gap_long": {
-     "n_gaps": 107,
-     "n_days": 76,
-     "coverage80": 0.4672897196261682,
+     "n_gaps": 121,
+     "n_days": 86,
+     "coverage80": 0.48760330578512395,
      "ci80": [
-      0.37254901960784315,
-      0.5588235294117647
+      0.4,
+      0.5726495726495726
      ],
-     "coverage90": 0.7009345794392523,
+     "coverage90": 0.7107438016528925,
      "ci90": [
-      0.6176470588235294,
-      0.7826189499589828
+      0.6324786324786325,
+      0.7863247863247863
+     ],
+     "status": "supported"
+    }
+   },
+   "F2_cloud_const": {
+    "all": {
+     "n_gaps": 362,
+     "n_days": 127,
+     "coverage80": 0.8038674033149171,
+     "ci80": [
+      0.7630047099122244,
+      0.8430851063829787
+     ],
+     "coverage90": 0.8977900552486188,
+     "ci90": [
+      0.8703703703703703,
+      0.9250663267421134
+     ],
+     "status": "supported"
+    },
+    "15 C or warmer": {
+     "n_gaps": 213,
+     "n_days": 76,
+     "coverage80": 0.7605633802816901,
+     "ci80": [
+      0.705607476635514,
+      0.811322823568355
+     ],
+     "coverage90": 0.8450704225352113,
+     "ci90": [
+      0.8037383177570093,
+      0.8830673424781429
+     ],
+     "status": "supported"
+    },
+    "5 to 15 C": {
+     "n_gaps": 89,
+     "n_days": 51,
+     "coverage80": 0.8764044943820225,
+     "ci80": [
+      0.8048780487804879,
+      0.9425287356321839
+     ],
+     "coverage90": 0.9775280898876404,
+     "ci90": [
+      0.9418604651162791,
+      1.0
+     ],
+     "status": "supported"
+    },
+    "below 5 C": {
+     "n_gaps": 60,
+     "n_days": 24,
+     "coverage80": 0.85,
+     "ci80": [
+      0.7187299679487179,
+      0.94
+     ],
+     "coverage90": 0.9666666666666667,
+     "ci90": [
+      0.9107142857142857,
+      1.0
+     ],
+     "status": "supported"
+    },
+    "gap_short": {
+     "n_gaps": 121,
+     "n_days": 74,
+     "coverage80": 0.9752066115702479,
+     "ci80": [
+      0.9454509943181818,
+      1.0
+     ],
+     "coverage90": 1.0,
+     "ci90": [
+      1.0,
+      1.0
+     ],
+     "status": "supported"
+    },
+    "gap_mid": {
+     "n_gaps": 120,
+     "n_days": 69,
+     "coverage80": 0.9416666666666667,
+     "ci80": [
+      0.896,
+      0.9798789314383473
+     ],
+     "coverage90": 1.0,
+     "ci90": [
+      1.0,
+      1.0
+     ],
+     "status": "supported"
+    },
+    "gap_long": {
+     "n_gaps": 121,
+     "n_days": 86,
+     "coverage80": 0.49586776859504134,
+     "ci80": [
+      0.4036657009496218,
+      0.584
+     ],
+     "coverage90": 0.6942148760330579,
+     "ci90": [
+      0.614662803798487,
+      0.7698412698412699
      ],
      "status": "supported"
     }
@@ -1012,40 +1983,40 @@
   },
   "month_blocked_secondary": {
    "train_gaps": 163,
-   "test_gaps": 158,
-   "test_days": 58,
-   "mae_F0": 0.6640613933498961,
-   "mae_F2": 0.6312991243979623,
+   "test_gaps": 199,
+   "test_days": 72,
+   "mae_F0": 0.6403227748857859,
+   "mae_F2": 0.6123169404343634,
    "tau_F0_h": 7.338801198278935,
    "tau_F2_h": 7.429648964882159,
    "note": "transfer check that mixes season with the hold-out; not a clean hold-out"
   },
-  "published_tau_in_sample_h": 7.873,
+  "published_tau_in_sample_h": 7.894,
   "diurnal_params_cloud": {
    "autumn": {
-    "amp": 5.757710930602265,
-    "hpk": 15.291779662120533
+    "amp": 4.900380983255271,
+    "hpk": 15.222405383951543
    },
    "summer": {
-    "amp": 7.000804219828681,
-    "hpk": 16.24979081831203
+    "amp": 7.000804219828682,
+    "hpk": 16.249790818312025
    }
   },
   "F3_closed_form": "T(g) = A0 + b g - b/k + (T0 - A0 + b/k) exp(-k g), b = (A1 - A0)/g, k = 1/tau",
   "F1_manual_control": {
    "definition": "published n02 construction (temperature scale, n02.l1_tau, same folds) on the same gaps",
-   "mae": 0.783018281318025,
+   "mae": 0.7533891409419877,
    "max_abs_difference_in_prediction_error_vs_F0": 0.0,
    "reading": "identical to F0 by construction; the check compares two independent tau optimisers"
   },
   "F0_manual_full_primary_base": {
-   "n_gaps": 665,
-   "median_abs_error_C": 0.3805855501525923,
-   "mae_C": 1.1153396479926143,
+   "n_gaps": 759,
+   "median_abs_error_C": 0.39095572174395876,
+   "mae_C": 1.0882257851033112,
    "R1_note": "handoff 223-gap rule (stationary-consistent, 0.5-36 h, four probes, both ambients) is not identifiable from the live data, so R1 for T3 is not testable; this is the live primary-base reference"
   },
   "warm_rise_audit": {
-   "n_cases": 10,
+   "n_cases": 11,
    "cases": [
     {
      "prev": "20260517_120100.csv",
@@ -1226,6 +2197,24 @@
       "first_probe_lag_s": 1.33,
       "gap_speed_max": 0.0
      }
+    },
+    {
+     "prev": "2026-11-26_08-22-24.csv",
+     "next": "2026-11-26_08-36-26.csv",
+     "date": "2026-11-26",
+     "gap_h": 0.147,
+     "rise_C": 1.25,
+     "A1_ambient_rise_ge_2C": null,
+     "A2_first_probe_after_60s": false,
+     "A3_probe_spread_gt_2C": false,
+     "A4_cloud_speed_in_gap": false,
+     "unexplained": false,
+     "inputs": {
+      "dA": null,
+      "spread": 1.0,
+      "first_probe_lag_s": 1.45,
+      "gap_speed_max": 0.0
+     }
     }
    ],
    "n_unexplained": 3,
@@ -1236,22 +2225,80 @@
   }
  },
  "T4_coolant": {
-  "drives_with_end_snapshot": 593,
-  "paired_within_15s": 525,
+  "drives_with_end_snapshot": 668,
+  "paired_within_15s": 599,
   "note": "residual = cloud minus OBD engine coolant; no coolant model fitted",
   "after_log_end": {
-   "n": 86,
-   "n_days": 65,
+   "n": 92,
+   "n_days": 69,
    "median": -3.0,
    "p90_abs": 3.0,
-   "median_age_s": 3.950000047683716
+   "median_age_s": 3.9000000953674316
   },
   "inside_log": {
-   "n": 439,
-   "n_days": 126,
+   "n": 507,
+   "n_days": 137,
    "median": -2.0,
    "p90_abs": 3.0,
-   "median_age_s": -9.5
+   "median_age_s": -9.900000095367432
   }
+ },
+ "fullRangeClaim": {
+  "T1": {
+   "allSupported": false,
+   "statuses": {
+    "below 0 C": "exploratory",
+    "0 to 5 C": "supported",
+    "5 to 15 C": "supported",
+    "15 C or warmer": "supported"
+   },
+   "observedManualAmbientMinMax": [
+    -11.0,
+    37.0
+   ],
+   "fullRangeClaim": false,
+   "wording": "evaluated above 0 C; below 0 C: exploratory (35 drives, 8 days)"
+  },
+  "T3": {
+   "allSupported": false,
+   "anySignDisagreement": false,
+   "oppositeSignFlags": [
+    "below 0 C",
+    "0 to 5 C"
+   ],
+   "statuses": {
+    "below 0 C": "exploratory",
+    "0 to 5 C": "supported",
+    "5 to 15 C": "supported",
+    "15 C or warmer": "supported"
+   },
+   "observedGapAmbientMinMax": [
+    -8.5,
+    34.21486928104575
+   ],
+   "missingToSupported": {
+    "below 0 C": {
+     "units": 0,
+     "days": 0,
+     "essDays": 5.97
+    }
+   },
+   "allSupportedAm": false,
+   "s0InLastFoldsOnly": true,
+   "qualifier": "transfer check: the sub-zero gaps lie in the last folds, so tau and the interval quantiles come from other days",
+   "fullRangeClaim": false,
+   "wording": "evaluated above 0 C; below 0 C: exploratory (25 gaps, 6 days)"
+  }
+ },
+ "escalation": {
+  "triggers": [],
+  "escalate_to_Director": false,
+  "keyedTo": "accepted state"
+ },
+ "basis": {
+  "drives_registered717": 717,
+  "drives_post717": 79,
+  "rev2_group_rule_used": false,
+  "note": "796 primary: one basis, every drive labelled; excluded_near_F drives enter the primary set; folds are rebuilt on the enlarged gap set"
  }
 }

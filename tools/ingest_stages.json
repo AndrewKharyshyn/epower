@@ -1531,6 +1531,21 @@
    ]
   },
   {
+   "id": "thermal_forcing",
+   "title": "M842 (spec analyses/M842_spec.md Rev 3, arm-on-support): X3 cloud thermal forcing on the LIVE master; runs the permanent 717-drive reproduction control first (STOP, exit 3, nothing replaced on any difference), then the stratified run (strata below 0, 0 to 5, 5 to 15, 15 C or warmer; each stratum labelled not estimable / exploratory / supported by the frozen support rule, so the sub-zero stratum arms itself when support is met; report-only, no stop on sub-zero hours; winter v1 and v2 untouched). Needs XT_CLOUD_STORE (<Investigation>/mynissan_store); skips with exit 0 without a store or when master, store, tool and spec are unchanged since the last result. A first non-'not estimable' sub-zero stratum, a full-range claim, a sign disagreement or a pooled reading outside the registered 717 interval sets escalation.escalate_to_Director: blind audit and Director before merge (docs/open_items.md checklist)",
+   "cmd": [
+    "python3",
+    "tools/mynissan_thermal.py",
+    "--stage"
+   ],
+   "verified": false,
+   "outputs": [
+    "analyses/M734_thermal_forcing.json",
+    "analyses/M734_park_gaps.csv",
+    "analyses/M734_ambient_drives.csv"
+   ]
+  },
+  {
    "id": "cloud_payload",
    "title": "M749 (spec analyses/M749_spec.md Rev 4): additive payload block cloudCrossChecks (cross-check notes X2 between-drive logging, X3 ambient, X4 timestamps from the registered MyNISSAN cloud-export results, auxiliary, pinned by file sha256; X1 held back); copies registered values only, never the M746 retests; fails closed (exit 3, nothing written) on a pin mismatch or a missing source; byte-identical on unchanged sources; its stamp is derived by the stamp_dependencies stage",
    "cmd": [

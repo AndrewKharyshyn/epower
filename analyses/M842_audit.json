@@ -1,0 +1,28 @@
+{
+ "milestone": "M842",
+ "auditor": "analytical-auditor (Sonnet), blind: claim and data paths plus the pre-registered specs only; did not read the tool, tests or result files",
+ "note": "the auditor's file was lost to an ingestion journal rollback of an untracked file; this record is the auditor's hand-back report transcribed by the main session",
+ "reproduced": [
+  "T1: 572 drives on 147 days, median difference 0.0; strata n 35/66/155/316, days 8/22/61/94, essDays 4.96/16.25/48.34/69.93, status exploratory/supported/supported/supported",
+  "T3 gap set: 362 gaps on 127 days (769 eligible, 564 stationary_consistent, 561 with probes and both manual ambients, 362 with both cloud endpoints); pooled F2-F0 -0.05006 [-0.09282, -0.01390] (F0 0.7534, F2 0.7033)",
+  "T3 strata by Ac: n 25/35/89/213, days 6/19/51/76, essDays 4.03/14.41/38.27/58.24, F2-F0 +0.0009/+0.0066/-0.0345/-0.0719; all 25 sub-zero gaps in fold 9; statuses as claimed",
+  "Q2 ambient effect +0.01531 [0.00365, 0.02962]; Q1 -0.0000909 [-0.00036, 0.00017] (180 s, 563 drives on 144 days)"
+ ],
+ "differed": [],
+ "max_estimate_gap": "under 1e-4 (rounding)",
+ "max_interval_gap": "1e-4",
+ "ambiguous_rules": [
+  "essDays weights for T1: unit weights per drive reproduce the claim",
+  "drives without a sustained-movement start must have no screened ambient (a NaN mishandling gave 633 instead of 572)",
+  "70 % represented-time rule: samples to the padded end, denominator unpadded end minus (M0 + cutoff), adjacent intervals of at most 35 s",
+  "F0 forcing: (previous ambient_end_c + next ambient_start_c)/2, tau per fold with n02.l1_tau, folds = array_split of sorted arrival days of the gap set",
+  "pack probe endpoints re-extracted from raw (at least 3 probes within 60 s)"
+ ],
+ "not_checked": [
+  "F3, F4, conformal coverage, warm-rise audit, T4",
+  "R0'' control, escalation logic",
+  "code review"
+ ],
+ "stratum_by_Am_differences_seen": "+0.0009/+0.0063/-0.0106/-0.0807 on n 25/34/87/216 (counts only reviewed)",
+ "verdict": "accept for the four claim items"
+}

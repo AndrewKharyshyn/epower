@@ -1308,5 +1308,21 @@
   "pathTemplate": "gradeClassShares/fabdemSensitivityStepSharePct/{key}/{i}",
   "condition": "key_step_count_normalised",
   "maxCount": 15
+ },
+ {
+  "id": "m842-crosschecks-carriednotes",
+  "rationale": "M842 (Director decision analyses/M842_director_decision.json): the list of carried notes is now empty: note X3 is read under stage provenance on the live master; the lost leaf is pinned (path and previous value) in the acknowledgement, valid for this master only.",
+  "milestone": "M842",
+  "pathTemplate": "cloudCrossChecks/carriedNotes/0",
+  "condition": "lost_leaf_ack",
+  "ackFile": "analyses/M842_lost_leaf_ack.json"
+ },
+ {
+  "id": "m842-crosschecks-x3-sourcesha",
+  "rationale": "M842 (Director decision analyses/M842_director_decision.json): note X3 is read under stage provenance (live master, permanent 717 control, spec M842) instead of a fixed file sha256; the registered 717 file is kept as M734_thermal_forcing_717.json; the lost leaf is pinned (path and previous value) in the acknowledgement, valid for this master only.",
+  "milestone": "M842",
+  "pathTemplate": "cloudCrossChecks/sourceSha256/M734_thermal_forcing.json",
+  "condition": "lost_leaf_ack",
+  "ackFile": "analyses/M842_lost_leaf_ack.json"
  }
 ]
