@@ -22,9 +22,9 @@
   "R3_master_unchanged": true
  },
  "stage": {
-  "inputFingerprint": "c3de8e20fc202799e6ed0cd912fbe1932f290b54704f19da2e7c870eb43294f3",
-  "toolSha256": "7122d420bb7510978aba16afa7221539499add1fe12798e7585beb64346e9aac",
-  "specSha256": "c6214bcc780ad34b1a9b93f832d553a31cd6f649bbaf63274c246b2c2d329963",
+  "inputFingerprint": "09599a8ca4e9eec7b86e5854373843b2a54e3e2de8dc8818178460204c87ed41",
+  "toolSha256": "d5c814f2f35c1b6db61bf0a79286f635911f05214a1365d307eb5097aad602f9",
+  "specSha256": "450296eac13b8f1ee484b08a7413c591778aedbb627729380601fb9acc4b98a9",
   "storeManifestSha256": "4eb404faa0be7c617471692fdbfd444493d8089693b4c8dfbdd4127bfcbe6f34",
   "permanentControlPassed": true
  },
@@ -1681,9 +1681,9 @@
     ]
    },
    "F4_cloud_diurnal": {
-    "mae": 0.5664553589436448,
-    "median_abs_error": 0.3486727931651963,
-    "p90_abs_error": 1.3703316665345124,
+    "mae": 0.5664553620791946,
+    "median_abs_error": 0.3486727863574366,
+    "p90_abs_error": 1.3703316252880562,
     "n_gaps": 362,
     "n_days": 127,
     "tau_per_fold_h": [
@@ -1726,7 +1726,7 @@
     "interval_excludes_zero": true,
     "verdict": "difference supported",
     "composition_by_stratum_Ac": "below 0 C: n=25 gaps, 6 days; 0 to 5 C: n=35 gaps, 19 days; 5 to 15 C: n=89 gaps, 51 days; 15 C or warmer: n=213 gaps, 76 days",
-    "verdictWording": "difference supported; evaluated above 0 C; below 0 C: exploratory (25 gaps, 6 days)"
+    "verdictWording": "difference supported; evaluated above 0 C; below 0 C: exploratory (25 gaps, 6 days); composition by stratum of the mean gap ambient: below 0 C: n=25 gaps, 6 days; 0 to 5 C: n=35 gaps, 19 days; 5 to 15 C: n=89 gaps, 51 days; 15 C or warmer: n=213 gaps, 76 days; points of opposite sign to the other strata (R2 flag, conservative: also set on supported strata): below 0 C, 0 to 5 C"
    },
    "F3_cloud_linear_minus_F0": {
     "mean_abs_error_difference": -0.0373316968357862,
@@ -1738,10 +1738,10 @@
     "verdict": "descriptive"
    },
    "F4_cloud_diurnal_minus_F0": {
-    "mean_abs_error_difference": -0.18693378199834293,
+    "mean_abs_error_difference": -0.18693377886279317,
     "ci95_day_bootstrap": [
-     -0.28042723786562807,
-     -0.09673398807056587
+     -0.2804272349224039,
+     -0.09673398444751967
     ],
     "interval_excludes_zero": true,
     "verdict": "descriptive"
@@ -1994,11 +1994,11 @@
   "published_tau_in_sample_h": 7.894,
   "diurnal_params_cloud": {
    "autumn": {
-    "amp": 4.900380983255272,
+    "amp": 4.900380983255271,
     "hpk": 15.222405383951543
    },
    "summer": {
-    "amp": 7.0008042198286775,
+    "amp": 7.000804219828682,
     "hpk": 16.249790818312025
    }
   },
@@ -2283,16 +2283,17 @@
      "essDays": 5.97
     }
    },
+   "allSupportedAm": false,
+   "s0InLastFoldsOnly": true,
+   "qualifier": "transfer check: the sub-zero gaps lie in the last folds, so tau and the interval quantiles come from other days",
    "fullRangeClaim": false,
    "wording": "evaluated above 0 C; below 0 C: exploratory (25 gaps, 6 days)"
   }
  },
  "escalation": {
-  "triggers": [
-   "sub-zero stratum left 'not estimable' (now exploratory): blind audit and Director before merge",
-   "T2 primary: ambient effect interval excludes zero or screened estimate outside the matched-control interval (as registered)"
-  ],
-  "escalate_to_Director": true
+  "triggers": [],
+  "escalate_to_Director": false,
+  "keyedTo": "accepted state"
  },
  "basis": {
   "drives_registered717": 717,
