@@ -64,7 +64,7 @@ def _on_comment_line(text, pos, rel=""):
 _REF_TOKEN = re.compile(r"[\w./\\-]+\.(?:py|jsx|js|sh|md)\b")
 _PATHLIKE = re.compile(r"^[\w./\\-]+$")
 _CMD_PREFIX = re.compile(r"^\s*(?:\w+=\S*\s+)*(?:python3?|py|node|bash|sh|npx|npm|cd)\b")      # optional leading VAR=value assignments
-_REGEX_PREV = set("(,=:[!&|?{};+-*%<>~^") | {""}
+_REGEX_PREV = set("(,=:[!&|?{;+-*%~^") | {""}
 _REGEX_KW = ("return", "typeof", "case", "in", "of", "delete", "void", "throw", "new", "else", "do")
 
 
