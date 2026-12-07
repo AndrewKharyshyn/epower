@@ -6,14 +6,14 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M845: Overview/Distribution/Charts/Highway-vs-City pins re-pinned after the engine On/Off definitions were unified on rpm > 400 (wording of the engine-start, ON-duration, By-speed, turbo and regeneration notes; analyses/M845_spec.md Rev 2).
 // M843: the Overview/Distribution and thermal pins were re-pinned after the display batch (wording of the road-trip note, coolant-circuit note, parked-temperature note, new charts; analyses/M843_spec.md). M842: the thermal pin was re-pinned after the X3 note carries the stratum sentence and a live-master basis label (analyses/M842_spec.md; text of the cloud note only). M840: the Overview/Distribution and thermal pins were re-pinned after the cloud cross-check notes were refreshed on the 796-drive master and carry a per-note basis label (analyses/M840_spec.md; text of the cloud notes only). M838 (D2): the thermal pin was re-pinned after the heat-soak gap sensitivity block was recomputed on the 796-drive master (analyses/M837_spec.md D2); M837 (D1): the thermal pin was re-pinned after the peak-convention disclosure was recomputed on the 796-drive master and lost its "(M799)" label (deliberate, analyses/M837_spec.md D1); M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
 const PIN_COMBINED = {
- "all": "9a685d391c1b4adf3c06578388c7e8b9d344050d15a451975a0e376efe5b4d0d",
- "warm": "f7bddf2841b2a38a08cdad955a08fb764165b4080beb6b8b5fd3667ef801017c",
- "shoulder": "d43860949ade5f294da0b19c378c74ca40d5b307387fae668c23ab68b6fd92b4",
- "cold": "a7ef766b0148660ccb61eb7f6988b729b1f20090cca91525eb95ff86f3f68e24",
- "compare": "01d78a04045077f14f4a3b1b091537499c4f8915a0792311b3807201552b7fb1"
+ "all": "6872b48dd2acfc67cd995a4f34dc21490b92cbc2852187ba06b5e88767b6749e",
+ "warm": "9262875a612c7b510cbd25b55c1667dceff2f3646d6b4b65ce059df5e0d7814f",
+ "shoulder": "55f7df175fa064ea7ef449459ea607c04f0a42de0178a6018972b2d2530cbcc6",
+ "cold": "e20fb341ca7e5e0bf1a9cfebf8ab5fcd76fd413e279ccd5dd221da082fe80cdc",
+ "compare": "285151fd5214406b4cc0d818e617da72fdc7d9d4e51ec639c5ef21ce97e4c3c6"
 };
 const PIN_OTHER = {
- "charts": "6852ffbdff5a56aa7a5285dc0415434c3a281a0001ea434def1159cdb2e10f92",
+ "charts": "712b39aaebcabec6108afa9acc7d803292c421cabdb68b523c0e23cc7a088305",
  "fuel": "267c61e67eb549c5918a84d84c257bf6090d41a359f4dde11c6d5e787a633e06",
  "highway vs city": "2552deb4abb40c81e7bbae8448c8d2a3a3438fd7958406f71e8b49dc76fb7375",
  "thermal": "dfada232dc91e79d754a61cce9839bcc9e325d59b31d4d66a532f9d319d3ab44",

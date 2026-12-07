@@ -58094,12 +58094,30 @@
   "interceptKw": 0.987,
   "byAmbientBin": [
    {
-    "ambientBinC": "<5",
-    "n": 137,
-    "nDays": 27,
-    "medianKw": 1.32,
-    "p25Kw": 1.03,
-    "p75Kw": 1.53
+    "ambientBinC": "-5 to 0",
+    "n": 38,
+    "nDays": 6,
+    "medianKw": 1.345,
+    "p25Kw": 1.185,
+    "p75Kw": 1.468,
+    "ci95Kw": [
+     1.25,
+     1.43
+    ],
+    "supported": true
+   },
+   {
+    "ambientBinC": "0-5",
+    "n": 95,
+    "nDays": 22,
+    "medianKw": 1.29,
+    "p25Kw": 0.75,
+    "p75Kw": 1.54,
+    "ci95Kw": [
+     0.91,
+     1.38
+    ],
+    "supported": true
    },
    {
     "ambientBinC": "5-10",
@@ -58107,7 +58125,12 @@
     "nDays": 32,
     "medianKw": 1.18,
     "p25Kw": 0.548,
-    "p75Kw": 1.373
+    "p75Kw": 1.373,
+    "ci95Kw": [
+     0.86,
+     1.29
+    ],
+    "supported": true
    },
    {
     "ambientBinC": "10-15",
@@ -58115,7 +58138,12 @@
     "nDays": 46,
     "medianKw": 0.86,
     "p25Kw": 0.52,
-    "p75Kw": 1.09
+    "p75Kw": 1.09,
+    "ci95Kw": [
+     0.75,
+     1.06
+    ],
+    "supported": true
    },
    {
     "ambientBinC": "15-20",
@@ -58123,7 +58151,12 @@
     "nDays": 58,
     "medianKw": 1.01,
     "p25Kw": 0.92,
-    "p75Kw": 1.1
+    "p75Kw": 1.1,
+    "ci95Kw": [
+     0.96,
+     1.06
+    ],
+    "supported": true
    },
    {
     "ambientBinC": "20-25",
@@ -58131,7 +58164,12 @@
     "nDays": 56,
     "medianKw": 1.2,
     "p25Kw": 1.07,
-    "p75Kw": 1.43
+    "p75Kw": 1.43,
+    "ci95Kw": [
+     1.14,
+     1.25
+    ],
+    "supported": true
    },
    {
     "ambientBinC": "25-30",
@@ -58139,7 +58177,12 @@
     "nDays": 28,
     "medianKw": 1.46,
     "p25Kw": 1.35,
-    "p75Kw": 1.9
+    "p75Kw": 1.9,
+    "ci95Kw": [
+     1.38,
+     1.735
+    ],
+    "supported": true
    },
    {
     "ambientBinC": ">=30",
@@ -58147,11 +58190,41 @@
     "nDays": 13,
     "medianKw": 1.915,
     "p25Kw": 1.692,
-    "p75Kw": 2.282
+    "p75Kw": 2.282,
+    "ci95Kw": [
+     1.76,
+     2.07
+    ],
+    "supported": true
    }
   ],
-  "interpretation": "Across the supported bins at and above 15 C the median standstill draw increases from 1.01 kW in the 15-20 C bin to 1.92 kW in the >=30 C bin. Supported bins below 15 C: <5 C: 1.32 kW (137 drives, 27 days); 5-10 C: 1.18 kW (100 drives, 32 days); 10-15 C: 0.86 kW (121 drives, 46 days). Whether low-ambient values reflect heating load is not identified. Standstill draw is a climate-load proxy: there is no HVAC state channel (compressor on/off, fan speed, setpoint), so this is a descriptive correlation, NOT a mechanism claim; cooling and heating loads are both possible readings and neither is identified. The Cold class is thinly observed and concentrated, see cohortSupport.",
-  "methodology": "Extends standstillStats (M26): per-drive standstill_draw_kw (key-on, stationary median draw, from drive_master, ens-unfiltered to match the M26 scope) paired with the drive-start ambient temperature (ambientByDrive[file][0]). Spearman rank correlation (day-clustered bootstrap, seed 42, 4000 draws); an OLS slope (kW/C) is reported as a descriptive summary, not a causal estimate. Binned median/IQR by ambient band (right-open bins with explicit open ends, M623; a bin is reported at n >= 5 drives, the sentence compares bins with n >= 10 drives on >= 5 days). EXPLORATORY -- no HVAC state channel, no causality claim. Single vehicle / ~single driver."
+  "profile": {
+   "minimumBinC": "10-15",
+   "minimumMedianKw": 0.86,
+   "coldArmBinsC": [
+    "-5 to 0",
+    "0-5",
+    "5-10"
+   ],
+   "warmArmBinsC": [
+    "15-20",
+    "20-25",
+    "25-30",
+    ">=30"
+   ],
+   "basis": "supported bins only (>= 10 drives on >= 5 days); descriptive, the shape was seen before the M849 spec was written"
+  },
+  "omittedBelowReportingMinimum": [
+   {
+    "ambientBinC": "<-5",
+    "n": 4,
+    "nDays": 2
+   }
+  ],
+  "slopeIsSensitivity": true,
+  "binning": "M849 D1: bins <-5, -5 to 0, 0-5, 5-10, ... >=30 C (edges fixed before any result); the single OLS slope is a labelled sensitivity, the primary reading is the binned profile with day-clustered intervals",
+  "interpretation": "Across the supported bins at and above 15 C the median standstill draw increases from 1.01 kW in the 15-20 C bin to 1.92 kW in the >=30 C bin. Supported bins below 15 C: -5 to 0 C: 1.34 kW (38 drives, 6 days); 0-5 C: 1.29 kW (95 drives, 22 days); 5-10 C: 1.18 kW (100 drives, 32 days); 10-15 C: 0.86 kW (121 drives, 46 days). Whether low-ambient values reflect heating load is not identified. Standstill draw is a climate-load proxy: there is no HVAC state channel (compressor on/off, fan speed, setpoint), so this is a descriptive correlation, NOT a mechanism claim; cooling and heating loads are both possible readings and neither is identified. The Cold class is thinly observed and concentrated, see cohortSupport.",
+  "methodology": "Extends standstillStats (M26): per-drive standstill_draw_kw (key-on, stationary median draw, from drive_master, ens-unfiltered to match the M26 scope) paired with the drive-start ambient temperature (ambientByDrive[file][0]). Spearman rank correlation (day-clustered bootstrap, seed 42, 4000 draws); an OLS slope (kW/C) is reported as a descriptive summary, not a causal estimate. Binned median/IQR by ambient band (right-open bins with explicit open ends, M623; a bin is reported at n >= 5 drives, the sentence compares bins with n >= 10 drives on >= 5 days). EXPLORATORY -- no HVAC state channel, no causality claim. Single vehicle / ~single driver. M849 D1: bins below 5 C are split (<-5, -5 to 0, 0-5), every bin carries a day-clustered percentile bootstrap interval of its median (seed 42, 4000 draws) and a support flag (>= 10 drives on >= 5 days; below it the bin is exploratory); the OLS slope is kept as a labelled sensitivity."
  },
  "fullCellCaseStudy": {
   "caseStudyOnly": true,

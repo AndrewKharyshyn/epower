@@ -56,3 +56,32 @@ F16 discarded by the owner (2026-12-01: "will not be useful for me"); not to be 
 Owner decisions 2026-12-01: Stage MF (BMS possible input/output power) is wanted and is merged with Wave E (BMS charge and discharge limits versus pack temperature, Thermal tab) into ONE chart: next new analysis after M822 (new spec through the `new-analysis` chain; reuse `analyses/M457_inventory/`); PCL-1 is dropped (the polling rate is the logger app setting, no switching to slow without an app reset); M747 Stage 1 stays parked (long compute); F16 discarded (above).
 
 F24 done (M826, in review): leaf-level own-text leaked-token rules (`leak_tokens.json` "leaf": L1 exact whole text or any single text node, including the Python-origin tokens nan, None, inf, -inf (zero inventory hits); L2 short leaf of at most 60 code points with NaN, undefined or Infinity as a whole word), applied by `validate_jsdom.js` (every tab and the cohort loop) and, in Python, by the semantic gate to the candidates `dump_tabs.js` writes (`tabtext/_leaf_candidates.json`); inventory `analyses/M826_inventory.json`. Limits: glued tokens ("Valueundefined"), jsdom SVG and chart ticks, long leaves (the M820 pattern only). F25 (filed by M826) `title` and `aria-label` attribute values: L1-exact only, with its own inventory.
+
+## 7. Added 2026-12-07 (after M845 merged; Director review of specs A-E; owner request to include the unanswered and unverified items of the 2026-12-06 dashboard review)
+Source: owner review of 2026-12-06 (25 items and 4 extra questions); answers in `analyses/dashboard_review_2026-12-06_answers.md`; item status matched against the repo on 2026-12-07. Milestone numbers are proposals; renumber from the CHANGELOG head. One payload branch at a time.
+
+### 7.1 Scheduled sequence (Director order, `analyses/M846_spec.md` to `M850_spec.md`)
+| Order | Milestone | Type | Content | Gate |
+|---|---|---|---|---|
+| 0 | M845 (done, PR 522, tag M845) | method | One engine On/Off rule, rpm > 400 everywhere | done |
+| 1 | M849 (spec Rev 2 written, not frozen) | payload + display | D1 sub-zero bins in the aux/climate view, D2 grey the thin regen cells, D4 starts wording; D3 moved to M847 | Director freeze, blind audit D1, owner answers (D2 grey vs hide) |
+| 2 | M847 (spec needs Rev 2) | new analysis | Charge acceptance near the upper SoC limit plus the cold-versus-warm motoring split (from M849 D3) | Director freeze, blind audit on the headline cells, owner answer (contrast outside the Compare charts) |
+| 3 | M850 (spec needs Rev 2) | new analysis | Continuous SoC episodes (primary drop limit, day-blocked drift fit, null of random pairs) | Director freeze, blind audit, Director decision |
+| 4 | M848 (spec needs Rev 2) | new analysis | Cold pack heating at standstill (engine-off control, resolution check) | after the winter data; blind audit if displayed |
+| 5 | M846 (spec needs Rev 2) | new analysis | Inferred reverse movement; frozen now, validated only after the owner's annotated drives arrive; the shift-position PID is absent and will not be provided (owner 2026-12-07) | blind audit, Director, owner sign-off if the regen display primary changes |
+
+### 7.2 Display batch 2 (open items of the 2026-12-06 review; display-only unless stated)
+Proposed as M851, run in sequence with the payload milestones (never in parallel with another payload branch); each line is its own commit and may be dropped separately.
+| Id | Review item | Content | Needs |
+|---|---|---|---|
+| F26 | 16 Q | Answer: is the Generator->Traction section fully covered by charts, or does some data still lack a chart (inventory of the block keys against the drawn views) | read-only answer, then a spec if a chart is missing |
+| F27 | 22 Q | Answer and, if confirmed, remove the outdated M28 prior assumptions from the seasonal-fit view (list what is still displayed beside the fitted quantities and which assumptions are superseded) | Director wording review |
+| F28 | 19 A2 | Verify and shorten the heat-soak Y-axis labels to the gap range only ("0-1 h"); the pair counts stay in the table | display, text pin |
+| F29 | 9 A1, 12 | Verify the value labels on the ten-minute chart (item 9) and the detector-sensitivity range (item 12, no explicit request: confirm with the owner whether anything is wanted) | display |
+| F30 | 4 Q1 | Bind the hand-typed "696 km" SVG label (`xtrail_summary.jsx` ~2206) to a payload key (anti-pattern: hardcoded literal) | display, S.* binding |
+| F31 | 24 Q3 | One plain-words sentence defining `maxShare` beside the 0.0 % in the BMS possible-power view | Director wording review |
+| F32 | extra: BMS Headroom | Chart of the share of input samples at the 63.75 kW ceiling by era (the forest of median and p95 utilisation was added in M843) | display from `S.headroomUtilization`, no new estimate |
+| F33 | 10 | Decide whether the hard-coded `'thin': True` flag of `highSocRegen` (`compute_summary_arrays.py` ~13712) gets a payload label change; the displayed title is already "descriptive, confounded" (M843) | Director ruling; payload change only if approved |
+
+### 7.3 Answered, no work
+Items 1, 2 Q2 (wording in M849 D4), 4, 5 (display in M849 D2), 6 (section removed), 7 Q1 and Q3, 20, 23 Q2, 24 Q1 and Q2 (a single pooled value across the two logger eras needs its own spec and is not planned: era coincides with season), and the DEM-use question are answered in `analyses/dashboard_review_2026-12-06_answers.md`.

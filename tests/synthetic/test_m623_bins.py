@@ -7,15 +7,15 @@ import compute_summary_arrays as C
 
 # D1: edges, labels, NaN
 labs = C._aux_bin_labels()
-assert labs == ['<5', '5-10', '10-15', '15-20', '20-25', '25-30', '>=30'], labs
-x = [4.9, 5.0, 9.9, 10.0, 14.9, 15.0, 29.9, 30.0, 45.0, float('nan')]
+assert labs == ['<-5', '-5 to 0', '0-5', '5-10', '10-15', '15-20', '20-25', '25-30', '>=30'], labs      # M849 D1: the sub-5 bin is split
+x = [-5.1, -5.0, -0.1, 0.0, 4.9, 5.0, 9.9, 10.0, 14.9, 15.0, 29.9, 30.0, 45.0, float('nan')]
 got = [labs[i] if i >= 0 else None for i in C._aux_bin_index(x)]
-assert got == ['<5', '5-10', '5-10', '10-15', '10-15', '15-20', '25-30', '>=30', '>=30', None], got
+assert got == ['<-5', '-5 to 0', '-5 to 0', '0-5', '0-5', '5-10', '5-10', '10-15', '10-15', '15-20', '25-30', '>=30', '>=30', None], got
 
 # D1: sentence branches
 def B(lab, n, d, med): return {'ambientBinC': lab, 'n': n, 'nDays': d, 'medianKw': med}
-inc = C._aux_sentence([B('<5', 20, 6, 1.2), B('15-20', 30, 9, 1.0), B('20-25', 30, 9, 1.4), B('25-30', 12, 5, 1.9)])
-assert 'increases from 1.00 kW in the 15-20 C bin to 1.90 kW in the 25-30 C bin' in inc and '<5 C: 1.20 kW (20 drives, 6 days)' in inc, inc
+inc = C._aux_sentence([B('0-5', 20, 6, 1.2), B('15-20', 30, 9, 1.0), B('20-25', 30, 9, 1.4), B('25-30', 12, 5, 1.9)])
+assert 'increases from 1.00 kW in the 15-20 C bin to 1.90 kW in the 25-30 C bin' in inc and '0-5 C: 1.20 kW (20 drives, 6 days)' in inc, inc
 non = C._aux_sentence([B('15-20', 30, 9, 1.0), B('20-25', 30, 9, 1.8), B('25-30', 30, 9, 1.4)])
 assert 'do not increase monotonically' in non and 'No bin below 15 C' in non, non
 thin = C._aux_sentence([B('15-20', 30, 9, 1.0), B('20-25', 30, 4, 1.8)])           # 4 days: below the floor, listed, not compared
@@ -33,7 +33,7 @@ for i in range(60):
     amb[f] = [a]
 blk = C._aux_load_ambient(pd.DataFrame(rows), ambient_by_drive=amb)
 lab = [b['ambientBinC'] for b in blk['byAmbientBin']]
-assert lab == ['<5', '20-25', '>=30'], lab                                           # empty bins omitted, not zero-filled
+assert lab == ['0-5', '20-25', '>=30'], lab                                           # empty bins omitted, not zero-filled
 assert blk['byAmbientBin'][0]['n'] == 20 and all(b['nDays'] >= 1 for b in blk['byAmbientBin'])
 assert 'rises monotonically above' not in blk['interpretation']
 
