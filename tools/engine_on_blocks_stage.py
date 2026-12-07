@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """M545 (analyses/M545_spec.md Rev 2): wave 3 of the engine-on migration: additive top-level payload blocks engineOnDurationRule, engineOnBySpeedRule, turboByRpmRule, turboBySpeedCtxRule, hvcTurboActivityRule (+ stamps): the
-engine-on blocks of _RawAccum under the project rule (rpm > 400, strict) next to the stored rpm > 300 blocks, all drives and the three season cohorts, with day-clustered intervals. The stored blocks are not touched.
+engine-on blocks of _RawAccum under the project rule (rpm > 400, strict), all drives and the three season cohorts, with day-clustered intervals. Since M845 (owner 2026-12-06) the stored blocks carry the same rule (ENGINE_ON_STORED_RPM = 400) and agree with these to the unit (gate G1); the former rpm > 300 values live only in engineRpmUnification.former300.
 
 Per-drive sidecar engine_on_blocks_sidecar.json (tracked, deterministic JSON, LF): the sufficient statistics of ONE drive from _RawAccum(eng_on_rpm=400).add(...) (run lengths, on / valid / segment counts, per-zone native counts,
 per-band and per-zone turbo counts, per-drive hvc counts). It stores NO drive class, cohort, cadence stratum, date or rendered label: these are joined from the master at aggregation, so a refit cannot leave the cache stale. Cache key per
 drive: raw-file SHA-256; global key (meta): sha of the entry function + tools/engine_on_blocks.py + grid-convention version + loader code key + threshold. Aggregation never rereads raw CSVs. Run lengths merge by CONCATENATION (exact medians),
 counts by summation.
-Gates (STOP, nothing written): E1 the per-drive rule seconds equal engine_on_rule_sidecar.csv gt400 on every drive; drive set = the stored blocks' set (engineOnDrives equal); with --g300 also G1: the aggregator on entries built at threshold 300 reproduces the
+Gates (STOP, nothing written): E1 the per-drive rule seconds equal engine_on_rule_sidecar.csv gt400 on every drive; drive set = the stored blocks' set (engineOnDrives equal); with --g300 (flag name kept; M845) also G1: the aggregator on entries built at the stored gate (now 400) reproduces the
 stored five blocks and the cohort charts byte for byte. Usage: python tools/engine_on_blocks_stage.py [--dry-run] [--check] [--rebuild] [--g300]"""
 import copy, datetime, hashlib, inspect, json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -227,8 +227,8 @@ def by_cohort(entries, rows, **kw):
 
 
 def g300(dm, rows, A):
-    """G1: the aggregator on entries built at threshold 300 reproduces the stored blocks and the cohort charts byte for byte (nothing is read from or written to the sidecar)"""
-    ent, _ = compute_entries(dm, 300, None)
+    """G1: the aggregator on entries built at the stored gate (M845: 400, was 300) reproduces the stored blocks and the cohort charts byte for byte (nothing is read from or written to the sidecar)"""
+    ent, _ = compute_entries(dm, EOB.ENGINE_ON_STORED_RPM, None)
     res = by_cohort(ent, rows, with_ci=False, stored_wording=True)
     res["all"][0]["hvcTurboActivity"]["city"] = res["all"][0]["hvcTurboActivity"]["urban"]       # the stored block carries the M86 alias
     sc = A["seasonalCharts"]["charts"]
@@ -314,19 +314,13 @@ def build_blocks(dm, A, rebuild=False):
     out = {}
     for key in KEYS:
         st = STORED[key]
-        blk = {"estimand": BASIS[key], "basis": "rpm > 400 (strict) on the pipeline convention of the stored block; a deterministic re-definition on the same data, not a correction; the stored rpm > 300 block is unchanged (key %s)" % st,
+        blk = {"estimand": BASIS[key], "basis": "rpm > 400 (strict) on the pipeline convention of the stored block; the stored block (key %s) carries the same rule since M845 and agrees to the unit (gate G1); the former rpm > 300 values are kept only in engineRpmUnification.former300" % st,
                "rule": {"thresholdRpm": THR, "boundary": "gt", "name": "engine-on (rpm > 400)", "storedKey": st}, "descriptive": True, "displayed": False, "pooled": res["all"][0][st], "byCohort": {c: res[c][0][st] for c in COHORTS[1:]},
                "detail": {"pooled": res["all"][1].get(st), "byCohort": {c: res[c][1].get(st) for c in COHORTS[1:]}},
                "limits": ["logged rpm and boost are app-reported, not measured", "native-row blocks are shares of logged samples at the native cadence, not time-weighted (M521)", "no 300-versus-400 contrast or difference interval is drawn",
                           "fewer than %d calendar days: exploratory, no interval reading" % MIN_DAYS, "the day bootstrap does not capture serial day correlation; convenience sample"],
                "provenance": prov}
         if key == "hvcTurboActivityRule":
-            sb = {}
-            for k, v in (A.get(st) or {}).items():
-                m = re.match(r"([\d.]+)% of engine-on time \(n=([\d,]+)", v or "")
-                if m and k != "city":
-                    sb[k] = {"sharePct": float(m.group(1)), "n": int(m.group(2).replace(",", "")), "label": "stored basis (rpm > 300, native rows)"}
-            blk["storedBasis"] = sb
             blk["pooled"]["city"] = blk["pooled"]["urban"]
         out[key] = blk
     return out, gates

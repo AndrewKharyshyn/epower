@@ -7,7 +7,7 @@ import glob, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REGISTRY = os.path.join(ROOT, "analyses", "M539_site_registry.json")
 PAT = re.compile(r"\b(rr|rp|er|rpm|eng_rpm|e_rpm|rv)\b[^#\n]{0,45}?(>=|<=|>|<)\s*(300|400)(?:\.0)?\b|_ENG_ON\s*=\s*(300|400)|\bRPM_ON\s*=\s*(300|400)")
-SKIP = re.compile(r"^tools/(m5\d\d|engine_on_)")
+SKIP = re.compile(r"^tools/(m5\d\d|m845_|engine_on_)")
 
 
 def files():

@@ -14,6 +14,7 @@ if __name__ == "__main__":
 for p_ in (ROOT, os.path.join(ROOT, "tools")):
     if p_ not in sys.path:
         sys.path.insert(0, p_)
+import engine_on_rule as _EOR
 
 AGES = (2, 5, 10)
 B_DRAWS, SEED = 4000, 42
@@ -69,7 +70,7 @@ def extract_drive(df, cond_class, fn, day, C=None, i_off=0.0):
     rp_raw = rq["eng_rpm"].values
     rp = np.where(np.isnan(rp_raw), 0.0, rp_raw)
     Iv, Vv = rq["I"].values, rq["V"].values
-    eng_off = rp <= 300
+    eng_off = rp <= _EOR.ENGINE_OFF_PROXY_RPM            # M845: unified engine-off proxy (rpm <= 400)
     v_prev = np.concatenate([sp[:1], sp[:-1]])
     decel = sp < v_prev
     P = (-Iv) * Vv / 1000.0

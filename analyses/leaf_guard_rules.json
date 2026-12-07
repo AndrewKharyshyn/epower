@@ -1324,5 +1324,80 @@
   "pathTemplate": "cloudCrossChecks/sourceSha256/M734_thermal_forcing.json",
   "condition": "lost_leaf_ack",
   "ackFile": "analyses/M842_lost_leaf_ack.json"
- }
+ },
+ {
+  "id": "m845-onset-sensitivity-renamed",
+  "rationale": "M845: the RPM onset detector moved from rpm > 300 to the unified rule rpm > 400; the labelled count-only sensitivity block changed its direction (onsetSensitivity400 at the former default becomes onsetSensitivity300 at the former threshold), so the old block's leaves vanish and the new block carries the same counts under the new name.",
+  "milestone": "M845",
+  "pathTemplate": "engineStartRate/onsetSensitivity400",
+  "matchPrefix": true,
+  "condition": "entry_state_pinned",
+  "entryDepth": 0,
+  "prevPath": [
+   "engineStartRate",
+   "detector",
+   "rpmThreshold"
+  ],
+  "prevValue": 300,
+  "curPath": [
+   "engineStartRate",
+   "detector",
+   "rpmThreshold"
+  ],
+  "curValue": 400
+ },
+ {
+  "id": "m845-engine-on-rule-separate-names",
+  "rationale": "M845: the onset detector and the regen proxy now use the unified rule, so two of the four names in engineOnRule.rule.separateNames (constructs that kept their own 300) no longer exist; the list is shortened and sameRuleSinceM845 records the change.",
+  "milestone": "M845",
+  "pathTemplate": "engineOnRule/rule/separateNames/{i}",
+  "condition": "entry_state_pinned",
+  "entryDepth": 0,
+  "prevPath": [
+   "engineStartRate",
+   "detector",
+   "rpmThreshold"
+  ],
+  "prevValue": 300,
+  "curPath": [
+   "engineStartRate",
+   "detector",
+   "rpmThreshold"
+  ],
+  "curValue": 400
+ },
+ {
+  "id": "m845-regen-study-recomputed-stamp",
+  "rationale": "M845: the M441 regeneration study was re-run at the unified rule on the live 796-drive master (computed), so the carried-forward markers (carriedForward, basisNDrives) of its previous stamp vanish.",
+  "milestone": "M845",
+  "pathTemplate": "_artifactStamps/regenCaptureV2Study/carriedForward",
+  "condition": "entry_state_pinned",
+  "entryDepth": 2,
+  "prevPath": [
+   "computationStatus"
+  ],
+  "prevValue": "carriedForward",
+  "curPath": [
+   "computationStatus"
+  ],
+  "curValue": "computed"
+ },
+ {
+  "id": "m845-regen-study-recomputed-stamp-basis",
+  "rationale": "Same as m845-regen-study-recomputed-stamp (basisNDrives).",
+  "milestone": "M845",
+  "pathTemplate": "_artifactStamps/regenCaptureV2Study/basisNDrives",
+  "condition": "entry_state_pinned",
+  "entryDepth": 2,
+  "prevPath": [
+   "computationStatus"
+  ],
+  "prevValue": "carriedForward",
+  "curPath": [
+   "computationStatus"
+  ],
+  "curValue": "computed"
+ },
+  {"id": "m845-stored-basis-removed", "rationale": "M845: the stored engine-on gate now equals the unified rule (rpm > 400), so the *Rule siblings no longer carry a separate storedBasis comparison block (the stored and rule blocks agree to the unit); former values live in engineRpmUnification.former300.", "milestone": "M845", "pathTemplate": "hvcTurboActivityRule/storedBasis", "matchPrefix": true, "condition": "entry_state_pinned", "entryDepth": 0, "prevPath": ["engineStartRate", "detector", "rpmThreshold"], "prevValue": 300, "curPath": ["engineStartRate", "detector", "rpmThreshold"], "curValue": 400},
+  {"id": "m845-regenV2H-row-flagAbove100", "rationale": "M845: the regen engine-off proxy moved to rpm <= 400; the flagAbove100 marker (written only while eff > 100) may vanish only from a row whose eff changed.", "milestone": "M845", "pathTemplate": "regenCaptureV2H/cohorts/{key}/views/{key}/{key}/{key}/flagAbove100", "condition": "field_changed", "entryDepth": 7, "field": "eff"}
 ]

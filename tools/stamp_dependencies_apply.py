@@ -87,6 +87,9 @@ def derive_all(A, cfg, deps, live_master, live_manifest, env, root, backfill=Fal
             new.pop("computedAtNote", None)
         if new.get("computedAt") is None and not new.get("computedAtNote"):
             new["computedAtNote"] = "calculation time not recorded"
+        if ran and new.get("computedAt") and str(new.get("generatedAt") or "") < str(new["computedAt"]):
+            # M845: a producer that ran OK in this run but wrote a byte-identical block keeps its older generatedAt; the stamp is re-issued by this pass, so the release inclusion is the stamping pass (never earlier than the calculation, stamp_basis.check)
+            new["generatedAt"] = new["includedInReleaseAt"] = now_iso
         stamps[k] = new
         report[k] = {"lineageAppended": appended, "rawIdentity": ("written" if (raw_dep and raw_hash) else ("absent" if raw_dep else "not a dependency")), "ran": ran}
     return stamps, report

@@ -1103,7 +1103,9 @@ ok("A2 REQUIRED M362 starts chart rendered with the new caption and footnote in 
 ok("A2 REQUIRED M362 chart wording (detector-defined RPM onsets, not ignition or cold-start events; denominator-unstable; descriptive display threshold; M343 pooled diamond with CI; F03) and no min-max headline",
    bool(_est_t) and all(all(x in t for x in ("detector-defined RPM onsets", "not verified ignition or cold-start events", "denominator-unstable", "descriptive display threshold, never an exclusion", "raw/ = sha256-verified originals (M366)")) for t in _est_t))
 ok("A2 REQUIRED M362 urban row n and short-drive count bound to the payload (All dump)", any(("n=%d drives, %d days" % (_urb["n"], _urb["nDays"])) in t and ("%d under %s km" % (_urb["nShort"], int(_urb["shortKm"]))) in t for k, t in T.items() if k.endswith("__all") and "Engine starts (RPM onsets) per 100 km" in t))
-ok("A2 REQUIRED M362 urban maximum described as a short drive in the footnote (All dump)", any(("Urban maximum %d per 100 km on a %s km drive" % (_urb["hi"], _urb["maxKm"])) in t for k, t in T.items() if k.endswith("__all") and "Engine starts (RPM onsets) per 100 km" in t))
+# M845: the maximum is described only when it falls on a short drive (maxKm < shortKm, the jsx rule); at the unified rpm > 400 rule the urban maximum is on a longer drive, so the footnote must then omit it
+_urb_short = _urb["maxKm"] < _urb["shortKm"]
+ok("A2 REQUIRED M362 urban maximum described as a short drive in the footnote when the maximum is on a short drive, omitted otherwise (All dump)", any((("Urban maximum %d per 100 km on a %s km drive" % (_urb["hi"], _urb["maxKm"])) in t) == _urb_short for k, t in T.items() if k.endswith("__all") and "Engine starts (RPM onsets) per 100 km" in t))
 # M360 (GTR Sankey default-visible with explicit residual branches; Director ruling analyses/M360_spec.md)
 _zc = json.load(open("summary_arrays.json", encoding="utf-8"))["generatorTractionRecon"]["gtrClosure"]
 _pcs = lambda v: ("+" if v > 0 else "") + ("%.2f" % (v * 100)) + "%"

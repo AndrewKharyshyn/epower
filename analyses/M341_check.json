@@ -185,10 +185,22 @@
    "class": "core(category_B)",
    "topLevelStatus": "computed",
    "parityEvaluated": true,
-   "parityMode": "exact",
+   "parityMode": "superset",
    "additiveStoredLeaves": {
-    "count": 0,
-    "keys": []
+    "count": 44,
+    "keys": [
+     "[i]/maxDrive",
+     "[i]/maxKm",
+     "[i]/median",
+     "[i]/n",
+     "[i]/nDays",
+     "[i]/nShort",
+     "[i]/p10",
+     "[i]/p25",
+     "[i]/p75",
+     "[i]/p90",
+     "[i]/shortKm"
+    ]
    },
    "framesLoadedAllRows": 796,
    "parity": true,
@@ -1096,24 +1108,24 @@
   }
  },
  "timings": {
-  "category_B_all_s": 84.9,
+  "category_B_all_s": 71.1,
   "category_B_warm_s": 0.0,
   "category_B_shoulder_s": 0.0,
-  "category_B_cold_s": 0.0,
-  "ThermalWarmupLag_all_s": 25.8,
-  "ThermalFuelPenalty_all_s": 331.2,
-  "HighSocRegen_all_s": 95.9,
-  "BufferDebtRecovery_all_s": 137.7,
-  "HandoffSequence_all_s": 59.0,
-  "EngineStartContext_all_s": 65.9,
-  "CellSpreadRelaxation_all_s": 27.2,
-  "DepartureArrival_all_s": 51.0,
-  "RpmSpeedSync_all_s": 35.3,
-  "EnergyShifting_all_s": 34.2,
-  "VgtAirPath_all_s": 89.6,
-  "EngineStateMachine_all_s": 47.9,
-  "AccelDecelEnvelopes_all_s": 42.2,
-  "CrawlStopGo_all_s": 279.0,
+  "category_B_cold_s": 0.1,
+  "ThermalWarmupLag_all_s": 22.3,
+  "ThermalFuelPenalty_all_s": 259.9,
+  "HighSocRegen_all_s": 84.5,
+  "BufferDebtRecovery_all_s": 107.0,
+  "HandoffSequence_all_s": 34.3,
+  "EngineStartContext_all_s": 43.9,
+  "CellSpreadRelaxation_all_s": 23.0,
+  "DepartureArrival_all_s": 37.3,
+  "RpmSpeedSync_all_s": 25.6,
+  "EnergyShifting_all_s": 25.3,
+  "VgtAirPath_all_s": 78.4,
+  "EngineStateMachine_all_s": 31.6,
+  "AccelDecelEnvelopes_all_s": 30.6,
+  "CrawlStopGo_all_s": 220.6,
   "ThermalWarmupLag_warm_s": 0.0,
   "ThermalFuelPenalty_warm_s": 0.0,
   "HighSocRegen_warm_s": 0.0,
@@ -1133,7 +1145,7 @@
   "HighSocRegen_shoulder_s": 0.0,
   "BufferDebtRecovery_shoulder_s": 0.0,
   "HandoffSequence_shoulder_s": 0.0,
-  "EngineStartContext_shoulder_s": 0.0,
+  "EngineStartContext_shoulder_s": 0.1,
   "CellSpreadRelaxation_shoulder_s": 0.0,
   "DepartureArrival_shoulder_s": 0.0,
   "RpmSpeedSync_shoulder_s": 0.0,
@@ -1252,5 +1264,5 @@
  "parityFailed": [
   "RpmSpeedSync"
  ],
- "totalSeconds": 366.5
+ "totalSeconds": 290.8
 }

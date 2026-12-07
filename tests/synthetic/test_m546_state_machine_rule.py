@@ -46,25 +46,28 @@ n = 240
 rp = np.array(([0.0] * 20 + [350.0] * 10 + [400.0] * 5 + [900.0] * 30 + [2000.0] * 40 + [0.0] * 15) * 2, float)[:n]
 fr = pd.DataFrame({"time": pd.date_range("2026-01-01 10:00:00", periods=n, freq="1s").strftime("%H:%M:%S.%f").str[:-3], RPM: rp,
                    "[VCM] Vehicle Speed (km/h)": np.linspace(0, 110, n), BOOST: np.where(rp > 1500, 0.4, 0.0)})
-a1, a2 = C._RawAccum(), C._RawAccum(eng_on_rpm=C.ENGINE_ON_STORED_RPM)
+a1, a2 = C._RawAccum(eng_on_rpm=300), C._RawAccum(eng_on_rpm=C.ENGINE_ON_STORED_RPM)      # M845: the stored gate is now the rule; the former gate (300) is the explicit argument
 a1.add(fr.copy(), 5.0, "urban", "L", "f.csv"); a2.add(fr.copy(), 5.0, "urban", "L", "f.csv")
+a1b = C._RawAccum(eng_on_rpm=300); a1b.add(fr.copy(), 5.0, "urban", "L", "f.csv")
 for k in ("eod", "eod_on", "turbo_rpm", "turbo_spd", "hvc_turbo"):
-    assert json.dumps(getattr(a1, k), sort_keys=True, default=float) == json.dumps(getattr(a2, k), sort_keys=True, default=float), k
-assert (a1.eng_on == a2.eng_on).all() and (a1.eng_tot == a2.eng_tot).all() and a1.eng_on.sum() > 0
+    assert json.dumps(getattr(a1, k), sort_keys=True, default=float) == json.dumps(getattr(a1b, k), sort_keys=True, default=float), k
+assert (a1.eng_on == a1b.eng_on).all() and (a1.eng_tot == a1b.eng_tot).all() and a1.eng_on.sum() > 0
 a3 = C._RawAccum(eng_on_rpm=400); a3.add(fr.copy(), 5.0, "urban", "L", "f.csv")
 assert a3.eng_on.sum() < a1.eng_on.sum()                      # the 350 and 400 rpm rows leave the engine-on count at the rule gate
+assert (a2.eng_on == a3.eng_on).all()                             # M845: the stored gate equals the rule gate
 
 # ---- onset sensitivity: counts only, containment ----
-O = A["engineStartRate"]["onsetSensitivity400"]
+O = A["engineStartRate"]["onsetSensitivity300"]          # M845: the sensitivity is now the FORMER threshold
 assert O["displayed"] is False and O["countsOnly"] is True and O["containment"]["everyAbove400RunInsideAbove300Run"] is True and O["containment"]["driveSetNested"] is True
 assert "per100km" not in json.dumps(O) and "ci95" not in json.dumps(O)
 assert O["pooledPrimaryDrives"]["events400"] != O["pooledPrimaryDrives"]["events300"]       # counts are NOT nested: runs split
+assert O["pooledPrimaryDrives"]["events400"] == 9042 and O["byClass"]["urban"]["events400"] == 3873 and O["byClass"]["highway"]["events400"] == 1537       # known answers pre-registered by M546 (791 canonical drives) and reproduced by M845
 import engine_start_rate as ES
 x = pd.DataFrame({"eng_rpm": [0, 500, 500, 350, 500, 500, 0, 350, 350, 350, 0.0]})
-s3, l3, _ = ES.onsets(x, 300); s4, l4, _ = ES.onsets(x, 400)
+s3, l3, _ = ES.onsets(x, 300); s4, l4, _ = ES.onsets(x, 400)       # M845: onsets(x) now equals onsets(x, 400)
 assert len(s3) == 2 and len(s4) == 2 and list(s3) == [1, 7] and list(s4) == [1, 4]       # one > 300 run splits into two > 400 runs; a > 300 run of only 350 rpm drops out
 assert all((x["eng_rpm"].values[j:j + int(L)] > 300).all() for j, L in zip(s4, l4))
-assert ES.onsets(x)[0].tolist() == s3.tolist()                  # the default is the detector of record
+assert ES.onsets(x)[0].tolist() == s4.tolist()                  # M845: the default is the detector of record (the unified rule)
 
 # ---- dwell sensitivity file (counts only, not in the payload) ----
 D = json.load(open("analyses/M546_dwell_sensitivity.json", encoding="utf-8"))

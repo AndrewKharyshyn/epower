@@ -1,0 +1,64 @@
+{
+ "milestone": "M845",
+ "auditor": "analytical-auditor (blind: claim + raw path only)",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "round1": {
+  "grid": "last value per second, row-agnostic 15 s fill",
+  "onsets400": 9322,
+  "onsets300": 8770,
+  "verdict": "not reproduced (+3.1 %); cause localized in round 2 to the grid definition (last-per-second versus row-ffill plus 1 s mean)",
+  "claim2Level": "auditor level about 49 % versus displayed 69 % under different definitions (assumed mass 2000 kg, own interval unit, own cadence cut): level NOT reproduced, unresolved, not an M845 claim"
+ },
+ "round2": {
+  "spec": "row-ffill 15 rows, rpm>=0, drop bad time, 1 s mean, ffill 15 s, run >= 2 s",
+  "excl_ens_outlier_794": {
+   "o400": 9062,
+   "o300": 8580,
+   "drivesWithOnset400": 743
+  },
+  "claim": {
+   "excl": [
+    9042,
+    8572
+   ],
+   "all796": [
+    9068,
+    8596
+   ],
+   "drives": 742
+  },
+  "all796": {
+   "o400": 9086,
+   "o300": 8602
+  },
+  "diffVsClaim": {
+   "excl400": 20,
+   "excl300": 8,
+   "drives": 1
+  },
+  "verdict": "near-reproduced within +0.2 % (400) and +0.1 % (300); residual 6-20 onsets not localized (time parsing details)",
+  "regenDelta": {
+   "slowDrives": 427,
+   "days": 90,
+   "ratio300": 0.4874,
+   "ratio400": 0.487,
+   "deltaPp": -0.043,
+   "ci95Pp": [
+    -0.167,
+    0.085
+   ],
+   "intervalsAdded1sPairs": 2326,
+   "addedRatio": 0.482,
+   "retainedRatio": 0.487,
+   "agreesWithAuthor": true,
+   "authorDeltaPp": -0.05
+  }
+ },
+ "verdict": "accept for the onset counts and the regen delta; the regen LEVEL discrepancy is carried unresolved from before M845 (M446 displayed levels use native v2 intervals, cadence strata and class masses the auditor did not reproduce)",
+ "files": [
+  "%TEMP%/m845_audit/r2a.py",
+  "r2b.py",
+  "r2b.csv",
+  "audit.json"
+ ]
+}

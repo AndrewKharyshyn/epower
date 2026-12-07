@@ -45,6 +45,9 @@ assert bad(lambda X: X["_artifactStamps"]["cohortMeta"].update(computedAt="2999-
 # M468 (audit F03): a carried block's input master is the one it records itself, never the live master; a fresh refit is 'computed' without a NOT-recomputed note
 for k in ("regenCaptureV2Study", "regenCaptureV2HStudy", "regenSocStandardizedStudy"):
     ib = st[k]["inputBasis"]
+    if st[k]["computationStatus"] == "computed":      # M845: the M441 study was re-run at the unified rpm > 400 on the live master; a fresh study is computed, not carried (same pattern as socHysteresisV2 below)
+        assert ib["masterMd5"] == A[k]["masterMd5"] == st[k]["corpusHash"] and "NOT recomputed" not in st[k]["computationStatusNote"], k
+        continue
     assert ib["nDrives"] == st[k]["basisNDrives"] < A["meta"]["totalDrives"] and ib["masterMd5"] == A[k]["masterMd5"] == st[k]["upstreamHashes"]["driveMasterMd5"] != st[k]["corpusHash"], k
     assert bad(lambda X, k=k: X["_artifactStamps"][k]["inputBasis"].update(masterMd5=X["_artifactStamps"][k]["corpusHash"])), "the live master on a carried smaller basis must fail"
 sh = st["socHysteresisV2"]

@@ -1,0 +1,39 @@
+{
+  "milestone": "M845",
+  "spec": "analyses/M845_spec.md Rev 2, section 2 (site classification, Director change 8)",
+  "generatedAs": "classification written BEFORE coding from tools/engine_on_sites.py (registry analyses/M539_site_registry.json), a grep over cohort_arrays.py, the seasonal scripts, xtrail_summary.jsx, summary_config.json and the ramp/buffer detectors, and re-verified after coding by the tripwire (python tools/engine_on_sites.py exits 0)",
+  "decision": "an rpm literal is an engine On/Off TEST when it separates 'engine on' from 'engine off' for a displayed quantity; everything else (hysteresis/trigger, fuelled-state floor, motored definition, histogram edges, load-ramp detectors) is a different construct",
+  "inScope": [
+    {"file": "compute_summary_arrays.py", "site": "_RawAccum.add onset detector (on = rpm > onset_rpm, run >= MIN_ENGINE_START_S)", "former": "> 300", "now": "> ENGINE_ONSET_RPM = 400 (engine_on_rule.ONSET_RPM)", "feeds": "engineStartsByType, hvcEngineTriggerSoC, hvcEngineStopSoC, socBands (+ cohort copies via regen_seasonal_raw)"},
+    {"file": "compute_summary_arrays.py", "site": "_RawAccum.add regen capture engine-off (eng_off = rp <= off_proxy_rpm)", "former": "<= 300", "now": "<= ENGINE_OFF_PROXY_RPM = 400", "feeds": "regenCaptureMeasured, regenCaptureMeasuredMassUncertainty, regenByTempMeasured, regenByZone"},
+    {"file": "compute_summary_arrays.py", "site": "_high_soc_regen_aggregate / _high_soc_regen_covariates_aggregate (regenByZone's own engine-off flag)", "former": "<= 300", "now": "<= ENGINE_OFF_PROXY_RPM = 400", "feeds": "highSocRegen (+ cohort copies)"},
+    {"file": "compute_summary_arrays.py / tools/engine_on_blocks.py", "site": "ENGINE_ON_STORED_RPM (stored gate of engineOnDuration, engineOnBySpeed, turboByRpm, turboBySpeedCtx, hvcTurboActivity)", "former": "300", "now": "400 (mirrors the rule; equality pinned by tests/synthetic/test_m845_rpm_unify.py)", "feeds": "the five stored engine-on blocks (they now agree with the *Rule siblings to the unit, gate G1 of tools/engine_on_blocks_stage.py); former values kept in engineRpmUnification.former300"},
+    {"file": "tools/engine_start_rate.py", "site": "onsets(hz, thr)", "former": "300 (default)", "now": "ONSET_RPM = 400 (default); 300 is the labelled count-only onsetSensitivity300", "feeds": "engineStartRate (pooled rate per 100 km, day-clustered intervals)"},
+    {"file": "tools/start_hazard.py", "site": "drive_rows thr and the at-risk state", "former": "300", "now": "ONSET_RPM = 400; the thr300 variant replaces thr400", "feeds": "engineStartHazard (on-demand study, CARRIED at the 665-drive basis, not recomputed in M845: a basis change would be mixed with the threshold change)"},
+    {"file": "tools/regen_v2.py", "site": "POLICY engineOffRpm (engine-off interval = rpm known and <= thr at both ends, no native sample > thr inside)", "former": "300", "now": "ENGINE_OFF_PROXY_RPM = 400", "feeds": "regenCaptureV2, regenCaptureV2H, regenSocStandardized, regenDisplayV2 (regen_v2 stage)"},
+    {"file": "tools/m440_regen_sens.py", "site": "eng_off = rp <= thr", "former": "300", "now": "ENGINE_OFF_PROXY_RPM = 400", "feeds": "M440 regeneration sensitivity (on-demand)"},
+    {"file": "crosscheck_events.py", "site": "csa._RawAccum(eng_on_rpm=csa.ENGINE_ON_STORED_RPM) (default onset and gate now follow the rule)", "former": "300", "now": "400 for the NEXT call", "feeds": "crossVehicle.eventDetectors / turboPattern / pureElectric", "carry": "crossVehicle is DORMANT (M805: not rendered, not recomputed, the crosscheck stage is not run in M845); the stored e-4ORCE blocks stay at their former basis and are labelled carried in the CHANGELOG entry; the next time crosscheck_events.inject runs it uses the unified rule"}
+  ],
+  "keptAsLabelledSensitivity": [
+    {"file": "tools/highway_share.py, tools/highway_states.py", "site": "RPM_THR_SENS = 300 variants (E300 / D300, floor300s)", "reason": "primary is already 400; the 300 variants are labelled sensitivities, not an On/Off definition of a displayed quantity"},
+    {"file": "tools/rpm_opt_band.py, rpm_opt_pass.py", "site": "unsuffixed leaves on the stored rpm >= 300 occupancy-histogram basis (bin 0 = below 300 rpm)", "reason": "histogram bin edges, not an engine On/Off test; the displayed OPT-band shares are the Rule siblings at rpm > 400 (M543); the unsuffixed leaves stay labelled stored-bin basis"},
+    {"file": "compute_summary_arrays.py", "site": "RPM_HIST_EDGES (0, 300, 1400, ...) / rpmDistribution", "reason": "occupancy histogram edges (pinned by tests since M539); the note in the payload states that only the engine-on blocks moved to rpm > 400"},
+    {"file": "tools/engine_on_rule.py", "site": "BAND_LO_RPM = 300, low_rpm_band(), legacy_ge300()", "reason": "the closed 300-400 band report of M539 (evidence, not a threshold)"}
+  ],
+  "deferred": [
+    {"file": "tools/reverse_tau0.py, tools/reverse_mask.py", "site": "RPM_OFF = 300 (reverse-episode torque noise floor and engine-off subset of the current-sign check)", "reason": "not an engine On/Off definition of a published figure; the stored reverseInference payload is not recomputed in M845; spec A (M846) re-derives the reverse analysis on the current corpus and takes its engine-off subset from the unified proxy"},
+    {"file": "tools/grade_energy_flows.py (analyses/M768_grade_energy_flows.json)", "site": "300 rpm proxy primary, master 400 rpm charge as sensitivity", "reason": "auxiliary offline report (needs external DEM tiles, absent here); no payload key in summary_arrays.json and no dashboard binding; recorded historical convention, to be unified when the report is next run"}
+  ],
+  "outOfScope": [
+    {"file": "m119v2_model.py", "site": "RPM_OFF = 100, RPM_ON = 800 hysteresis", "construct": "M119-v2 start/stop state machine hysteresis (carried block under the standing waiver)"},
+    {"file": "compute_summary_arrays.py (_engine_start_triggers)", "site": "> 800 after <= 100", "construct": "engine-start trigger event (cranking sequence), not an on/off threshold"},
+    {"file": "tools/rpm_fuel_state.py", "site": "1400 rpm fuelled-state floor", "construct": "fuelled/unfuelled state classification above the engine-on gate"},
+    {"file": "compute_summary_arrays.py (dissipation census, motored share)", "site": "2000 rpm, boost, load", "construct": "motored definition"},
+    {"file": "tools/cold_neutral_context.py", "site": "500 rpm", "construct": "cold-neutral context window"},
+    {"file": "compute_summary_arrays.py (ramp / buffer-impulse detectors, lines 5980, 6353, 9492, 10845)", "site": "rpm-rate and ramp thresholds", "construct": "ramp and buffer-impulse detectors on rpm changes, not an on/off test"},
+    {"file": "xtrail_summary.jsx, summary_config.json", "site": "text only", "construct": "wording; every 300 rpm statement about an engine-on definition was rewritten (language rule M845-one-engine-on-threshold); the remaining 300 statements describe the histogram bin 0 or the 300-400 band"}
+  ],
+  "O1": "upheld: none of the out-of-scope detectors is a plain engine On/Off test on the logged rpm channel (they are hysteresis, trigger, fuelled/motored-state or ramp constructs)",
+  "reverseTools": "see deferred",
+  "tripwire": "python tools/engine_on_sites.py exits 0 with the updated registry; tests/synthetic/test_m845_rpm_unify.py and test_engine_on_rule.py pin the constants"
+}

@@ -1720,7 +1720,7 @@ function EngineCyclingChart() {
       </svg>
       <div data-starts-legend="1" style={{display:"flex",flexWrap:"wrap",gap:"2px 14px",fontSize:10,color:"#475569",margin:"2px 0 4px"}}><span>● median of per-drive rates</span><span>bar = P25–P75</span><span>whisker = P10–P90 (per-drive, descriptive, not a CI)</span>{_coh==="all"&&<span>◆ pooled (sum starts ÷ sum km) with 95% CI, in the drive-type colour</span>}</div>
       <div data-starts-footnote="1" style={{fontSize:9.5,color:"#64748b",lineHeight:1.6,marginTop:4}}>
-        Counts are detector-defined RPM onsets (RPM &gt; 300 for ≥ 2 s on a 1 Hz grid), not verified ignition or cold-start events; extremes are valid detector counts on short drives. The ON-duration and By-speed views use the project engine-on rule (RPM &gt; 400); this onset detector keeps RPM &gt; 300, so the three views do not share one threshold{(()=>{const o=S.engineStartRate&&S.engineStartRate.onsetSensitivity400&&S.engineStartRate.onsetSensitivity400.pooledPrimaryDrives; return o?` (count-only sensitivity: ${o.events300} onsets at 300 rpm, ${o.events400} at 400 rpm, ${o.nDrives} drives)`:"";})()}.
+        Counts are detector-defined RPM onsets (RPM &gt; 400 for ≥ 2 s on a 1 Hz grid), not verified ignition or cold-start events; extremes are valid detector counts on short drives. The onset detector, the ON-duration view and the By-speed view all use the one project engine-on rule (RPM &gt; 400){(()=>{const o=S.engineStartRate&&S.engineStartRate.onsetSensitivity300&&S.engineStartRate.onsetSensitivity300.pooledPrimaryDrives; return o?` (count-only sensitivity at the former threshold: ${o.events300} onsets at 300 rpm, ${o.events400} at 400 rpm, ${o.nDrives} drives)`:"";})()}.
         A rate per 100 km on a drive of about 1 km is denominator-unstable (one or two starts read as hundreds): the bar no longer headlines the minimum–maximum{D.filter(d=>d.maxText).map(d=>`; ${d.maxText}`).join("")}.
         The median is a drive-weighted descriptive statistic (days with many short drives weigh more); the diamond is km-weighted and comes from the pooled estimator (day-clustered bootstrap, calendar day as the resampling cluster) on its own drive set, so the two markers differ by construction and are not tuned to agree.
         The {D[0]&&D[0].shortKm!=null?D[0].shortKm:2} km mark is a descriptive display threshold, never an exclusion. Spread is shown from {STARTS_MIN_IQR_N} drives on ≥ {STARTS_MIN_IQR_DAYS} days (P10–P90 from {STARTS_MIN_WHISKER_N} drives). raw/ = sha256-verified originals (M366).
@@ -1838,12 +1838,12 @@ function EngineCyclingChart() {
           const D=_eod||[], u=D.find(x=>x.label==="Urban"), h=D.find(x=>x.label==="Highway");
           if(!u||!h) return "";
           const _ci=(k)=>{ const d=(_coh==="all"&&_eodR&&_eodR.detail&&_eodR.detail.pooled)?_eodR.detail.pooled[k]:null; return (d&&d.medianCi95&&!d.exploratory)?`, median 95% CI ${d.medianCi95[0]}\u2013${d.medianCi95[1]} s over ${d.nDays} days`:""; };
-          const _bs=_eodR?" Run lengths: engine-on runs under rpm > 400 on the 1 Hz grid (run-boundary re-definition, deterministic, same data; the stored rpm > 300 runs are the compare-mode basis).":"";
+          const _bs=_eodR?" Run lengths: engine-on runs under rpm > 400 on the 1 Hz grid (the same rule as the starts and By-speed views).":"";
           return `Urban median ${u.median}s (p90 ${u.p90}s, ${u.onFraction}% ON${_ci("urban")}) vs highway median ${h.median}s (p90 ${h.p90}s, ${h.onFraction}% ON${_ci("highway")}); an observed difference between drive classes, with no mechanism or purpose inferred.${_bs}`;
         })()} <strong style={{color:"#7c3aed"}}>M57 (2026-07-27):</strong> this view was a hand-maintained config block bucketed by trip <em>distance</em> — a basis M21 retired everywhere else — and its figures had the urban/highway relationship inverted. It is now pipeline-computed on drive_type, consistent with every other conditioned view in this dashboard.{" "}
         <strong style={{color:"#0f172a"}}>By Speed</strong>: {(()=>{
           const Z=_eob||[]; const top=Z.length?Z.reduce((x,y)=>y.pct>x.pct?y:x):null; const cross=Z.find(z=>z.pct>=50);
-          const _thr=_eobR?400:300, _bn=_eobR?"rpm > 400, native rows":"rpm > 300";
+          const _thr=400, _bn="rpm > 400, native rows";
           return top?`share of logged samples with ${_bn} (native cadence, not time-weighted; pooled, descriptive) is ${top.pct}% in the ${top.zone} km/h zone${cross?` and first reaches 50% in the ${cross.zone} km/h zone`:""}`:`share of logged samples with rpm > ${_thr} by speed zone is not available`;
         })()} — an observed association; speed and drive class are confounded, and the controller logic is not observed here.
       </div>
@@ -12885,7 +12885,7 @@ const COMPARE_SPECS={
     cats:d=>{ if(!Array.isArray(d))return[]; const t=d.reduce((a,x)=>a+(x.drives||0),0)||1; return d.map(x=>({label:x.label,value:(x.drives||0)/t*100})); }},
   SpeedDist:{kind:"bars",title:"Time-in-speed distribution (%)",unit:"%",digits:1,
     cats:d=>(d&&Array.isArray(d.zones))?d.zones.map((z,i)=>({label:z,value:(d.overall||[])[i]})):[]},
-  TurboByRpm:{kind:"bars",title:"Turbo active share by RPM band (%; stored basis, rpm > 300)",unit:"%",digits:0,
+  TurboByRpm:{kind:"bars",title:"Turbo active share by RPM band (%; rpm > 400, native rows)",unit:"%",digits:0,
     cats:d=>Array.isArray(d)?d.map(x=>({label:x.rpm,value:x.activePct})):[]},
   TerrainTorqueDist:{kind:"bars",title:"Torque / terrain distribution (%)",unit:"%",digits:1,
     cats:d=>Array.isArray(d)?d.map(x=>({label:x.label||x.bin,value:x.pct})):[]},
@@ -12999,9 +12999,9 @@ const COMPARE_SPECS={
   // ---- multi-chart section sub-charts (C / E / R) ----
   CycleBySpeed:{kind:"bars",title:"Cycling rate by speed zone (GTC/100km)",unit:"GTC/100km",digits:1,
     cats:d=>Array.isArray(d)?d.map(x=>({label:x.zone,value:x.rate})):[]},
-  EngineOnDuration:{kind:"box",boxDef:"p10 to p90",whiskDef:"min to max",title:"Engine-on segment duration by class (stored basis, rpm > 300) \u2014 box: min\u00b7p10\u00b7med\u00b7p90\u00b7max",unit:"s",digits:0,log:true,
+  EngineOnDuration:{kind:"box",boxDef:"p10 to p90",whiskDef:"min to max",title:"Engine-on segment duration by class (rpm > 400) \u2014 box: min\u00b7p10\u00b7med\u00b7p90\u00b7max",unit:"s",digits:0,log:true,
     cats:d=>Array.isArray(d)?d.map(x=>({label:x.label,med:x.median,q1:x.p10,q3:x.p90,wlo:x.min,whi:x.max,n:x.nSegments})):[]},
-  EngineOnBySpeed:{kind:"bars",title:"Share of logged samples with rpm > 300 by speed zone (%; stored basis)",unit:"%",digits:0,
+  EngineOnBySpeed:{kind:"bars",title:"Share of logged samples with rpm > 400 by speed zone (%; native rows)",unit:"%",digits:0,
     cats:d=>Array.isArray(d)?d.map(x=>({label:x.zone,value:x.pct})):[]},
   RegenCaptureMeasured:{kind:"lines",title:"Apparent KE recovery proxy vs speed (%)",unit:"%",digits:1,
     xlabels:d=>Array.isArray(d)?d.map(r=>String(r[0])):[], y:d=>Array.isArray(d)?d.map(r=>r[1]):[]},
@@ -13646,7 +13646,7 @@ export default function App() {
               frozen config one (config key renamed socBands_superseded).
               Same _RawAccum that feeds the Comparison-tab "Engine trigger /
               stop SoC" strings, so the two panels cannot disagree. */}
-          <div style={{fontSize:10,color:"#64748b",marginBottom:6}}><strong>Where the battery sits when the engine starts and stops.</strong> The scale is the battery management system's own state of charge (SoC, %), which is not the percentage on the car's dashboard. Each bar spans the middle half of the SoC values (25th to 75th percentile) at which the engine started or stopped. The pooled sample is every qualifying engine run (above 300 rpm and long enough to pass the minimum-start filter) in all {S.totalDrives} drives. Drives are split into city, mixed and highway, as on the Comparison tab. The median is printed below each bar. The pp figure between the trigger and stop labels is the loop width, the stop median minus the trigger median.</div>
+          <div style={{fontSize:10,color:"#64748b",marginBottom:6}}><strong>Where the battery sits when the engine starts and stops.</strong> The scale is the battery management system's own state of charge (SoC, %), which is not the percentage on the car's dashboard. Each bar spans the middle half of the SoC values (25th to 75th percentile) at which the engine started or stopped. The pooled sample is every qualifying engine run (above 400 rpm and long enough to pass the minimum-start filter) in all {S.totalDrives} drives. Drives are split into city, mixed and highway, as on the Comparison tab. The median is printed below each bar. The pp figure between the trigger and stop labels is the loop width, the stop median minus the trigger median.</div>
           <BatteryOperatingMap/>
           <div style={{marginTop:8,fontSize:10,color:"#64748b"}}>
             {(()=>{const g=Object.fromEntries(S.socBands.map(b=>[b.cls+"_"+b.phase,b]));
@@ -13672,7 +13672,7 @@ export default function App() {
           <CycleRateChart/>
         </Section>
         <Section sid="engine-cycling" seasonAware title="E — Engine ON/OFF Cycling by Drive Type & Speed" accent="#fb923c">
-          <div style={{fontSize:11,color:"#64748b",marginBottom:10}}><strong>How often and for how long the engine runs.</strong> Engine speed above {S.engineStartRate?.detector?.rpmThreshold ?? "—"} rpm counts as ON. Runs shorter than {S.engineStartRate?.detector?.minRunS ?? "—"} s are filtered out, and short sensor gaps (up to {S.engineStartRate?.detector?.ffillLimitS ?? "—"} s) are filled with the last reading. The charts show engine starts, engine-on durations and engine-on time shares. A "start" is the moment engine speed rises above the threshold. It is not a verified ignition or cold-start event. The charts are descriptive, so no wear or mechanism is inferred from them. The third view shows the share of logged samples with engine speed above 300 rpm, by speed zone. Samples are counted at the logger's own rate, not weighted by time. Speed and drive class are mixed together in this view, so the difference between zones cannot be attributed to either one. Sample: n={S.engineOnDrives} drives that logged both speed and engine speed, {S.dateRange}. Five early-May files lack the speed channel and are left out of this chart only. The starts view shows the median of the per-drive start rates with their spread. In the All view the pooled rate (total starts divided by total distance) is shown beside it with its confidence interval. Rates from drives of about 1 km are unstable because the distance is so small (see the footnote).</div>
+          <div style={{fontSize:11,color:"#64748b",marginBottom:10}}><strong>How often and for how long the engine runs.</strong> Engine speed above {S.engineStartRate?.detector?.rpmThreshold ?? "—"} rpm counts as ON. Runs shorter than {S.engineStartRate?.detector?.minRunS ?? "—"} s are filtered out, and short sensor gaps (up to {S.engineStartRate?.detector?.ffillLimitS ?? "—"} s) are filled with the last reading. The charts show engine starts, engine-on durations and engine-on time shares. A "start" is the moment engine speed rises above the threshold. It is not a verified ignition or cold-start event. The charts are descriptive, so no wear or mechanism is inferred from them. The third view shows the share of logged samples with engine speed above 400 rpm, by speed zone. Samples are counted at the logger's own rate, not weighted by time. Speed and drive class are mixed together in this view, so the difference between zones cannot be attributed to either one. Sample: n={S.engineOnDrives} drives that logged both speed and engine speed, {S.dateRange}. Five early-May files lack the speed channel and are left out of this chart only. The starts view shows the median of the per-drive start rates with their spread. In the All view the pooled rate (total starts divided by total distance) is shown beside it with its confidence interval. Rates from drives of about 1 km are unstable because the distance is so small (see the footnote).</div>
           <EngineCyclingChart/>
           <EngineStartRate/>
         </Section>
@@ -13889,7 +13889,7 @@ export default function App() {
               palette (urban/mixed/mixed_highway/highway) so the same class
               reads as the same color on every chart, not just this table. */}
           {S.highwayVsCity.map(r=>{
-            // M545: the Turbo activity row reads hvcTurboActivityRule (engine-on native rows, rpm > 400); the stored rpm > 300 share is quoted once per cell as the labelled stored basis (no difference drawn)
+            // M545: the Turbo activity row reads hvcTurboActivityRule (engine-on native rows, rpm > 400); the stored block carries the same rule since M845 (no second basis is quoted)
             const _hvR=r.metric==="Turbo activity"?engineOnBlockRule("hvcTurboActivityRule"):null;
             const cell=(k)=>{ if(!_hvR||!_hvR.pooled[k]) return r[k]; const sb=_hvR.storedBasis&&_hvR.storedBasis[k]; return <>{_hvR.pooled[k]}{sb&&<span style={{display:"block",fontSize:8,fontWeight:400,color:"#94a3b8"}}>{sb.label}: {sb.sharePct.toFixed(1)}% (n={sb.n.toLocaleString("en-US")})</span>}</>; };
             const note=_hvR?"engine-on native rows, rpm > 400 (logged samples, not time-weighted; all drives, pooled, not changed by the cohort selector)":r.note;
@@ -14039,7 +14039,7 @@ export default function App() {
             // new S.turboMeta coverage counter, so it can't drift again.
             const _tR=engineOnBlockRule("turboByRpmRule"), _tsR=engineOnBlockRule("turboBySpeedCtxRule");
             const D = _tR ? _tR.pooled : S.turboByRpm, T = _tsR ? _tsR.pooled : S.turboBySpeedCtx, tm = S.turboMeta;
-            const _tb = (_tR && _tsR) ? "rpm > 400, native rows" : "rpm > 300";
+            const _tb = "rpm > 400, native rows";
             const totalN = D.reduce((a, d) => a + d.n, 0);
             const totalAct = D.reduce((a, d) => a + d.n * d.activePct / 100, 0);
             const overallPct = totalN ? (totalAct / totalN * 100) : null;

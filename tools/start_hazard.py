@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M701 (spec analyses/M701_spec.md Rev 1 + errata 13): demand-aware hazard of RPM onsets (> 300 rpm, run >= 2 s) during engine-off spells.
+"""M701 (spec analyses/M701_spec.md Rev 1 + errata 13): demand-aware hazard of RPM onsets (> 400 rpm since M845, run >= 2 s) during engine-off spells.
 Discrete-time cloglog hazard on 2 s intervals (log-width offset), time-since-spell-start spline, covariates up to second t-1 (LOCF <= 15 s), pedal D 2 s maximum primary.
 Primary quantity: day-blocked cross-validated per-day log-likelihood gain of M1 (with pedal) over M0 (without), identical rows. Sign condition: log hazard ratio P75 vs P25 (scalar).
 Modes:  python tools/start_hazard.py --pilot N | --study OUT.json [--workers W] | --sim OUT.json [--reps R]"""
@@ -7,6 +7,7 @@ import os, sys, json, hashlib, time, warnings
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import numpy as np, pandas as pd
+from engine_on_rule import ONSET_RPM      # M845: onset threshold = the project engine-on rule (rpm > 400)
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from patsy import build_design_matrices
@@ -65,7 +66,7 @@ def rollmax(x, L):
     return s.values
 
 
-def drive_rows(hz, thr=300, lag=2, excl="first60", rev=None, age_max=None, width=2):
+def drive_rows(hz, thr=ONSET_RPM, lag=2, excl="first60", rev=None, age_max=None, width=2):
     """Person-period blocks of `width` s for one drive. Covariates for a block starting at grid second k use samples <= k-1."""
     n = len(hz)
     rpm = hz["rpm"].values; nanr = ~np.isfinite(rpm); on = np.nan_to_num(rpm) > thr
@@ -158,7 +159,7 @@ def collect(files=None, variants=None, workers=1):
         hz = build_grid(df)
         if hz is None or hz["rpm"].notna().sum() == 0:
             continue
-        rpm = hz["rpm"].values; off = ~(np.nan_to_num(rpm) > 300)
+        rpm = hz["rpm"].values; off = ~(np.nan_to_num(rpm) > ONSET_RPM)
         pc = float(np.isfinite(hz["ped"].values[off]).mean()) if off.any() else 0.0
         tc = float(np.isfinite(hz["tt"].values[off]).mean()) if off.any() else 0.0
         sha = sha_by(fn); rev = None
@@ -297,7 +298,7 @@ def eligible_ok(df, minD=10, minDays=5):
 
 def run_study(out, files=None):
     t0 = time.time()
-    variants = {"primary": {}, "lag0": {"lag": 0}, "lag5": {"lag": 5}, "thr400": {"thr": 400}, "cool60": {"excl": "cool60"}, "withStart": {"excl": "none"},
+    variants = {"primary": {}, "lag0": {"lag": 0}, "lag5": {"lag": 5}, "thr300": {"thr": 300}, "cool60": {"excl": "cool60"}, "withStart": {"excl": "none"},
                 "revIncluded": {"rev": False}, "age5": {"age_max": 5}, "everySecond": {"width": 1}}
     tabs, cov = collect(files, variants)
     res = {"spec": "analyses/M701_spec.md Rev 1 + errata 13", "seed": SEED, "scriptSha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest()}
@@ -314,9 +315,9 @@ def run_study(out, files=None):
     cv = cv_gain(P, F1, F0)
     ok, parts = supported(cv, hr)
     res["primary"] = {"hazardRatioP75vsP25": hr, "monotonicity": monotone(r1, P), "cvGain": cv, "supported": ok, "supportParts": parts,
-                      "nonSupportNote": "supported = consistent with the OEM statement that RPM onset (> 300 rpm, run >= 2 s) depends on demand and SoC; otherwise not established"}
+                      "nonSupportNote": "supported = consistent with the OEM statement that RPM onset (> 400 rpm since M845, run >= 2 s) depends on demand and SoC; otherwise not established"}
     res["sensitivities"] = {}
-    for name in ("lag0", "lag5", "thr400", "cool60", "withStart", "revIncluded", "age5", "everySecond"):
+    for name in ("lag0", "lag5", "thr300", "cool60", "withStart", "revIncluded", "age5", "everySecond"):
         T = tabs[name]; Q = T[T["pedEl"] & np.isfinite(T[["soc", "speed", "dur", "ped"]]).all(axis=1)].reset_index(drop=True)
         if not eligible_ok(Q):
             res["sensitivities"][name] = {"status": "not estimable"}; continue
@@ -419,7 +420,7 @@ def assemble(study, sim, perdrive, md5):
         "files": {"study": "analyses/M701_study.json", "simulation": "analyses/M701_sim.json", "feasibility": "analyses/M701_feasibility.json", "audit": "analyses/M701_audit.json",
                   "supersededRun1": "analyses/M701_study_run1_superseded.json"},
         "status": "not established: the pedal hazard-ratio interval includes 1 and the fitted pedal curve is not monotone",
-        "estimand": "hazard of an RPM onset (> 300 rpm, run >= 2 s) per second of engine-off time, discrete time on 2 s intervals; estimated from logged channels",
+        "estimand": "hazard of an RPM onset (> 400 rpm since M845, run >= 2 s) per second of engine-off time, discrete time on 2 s intervals; estimated from logged channels",
         "population": {"drives": fp["nDrives"], "days": fp["nDays"], "intervals": fp["nBlocks"], "onsets": fp["nEvents"], "pedalLoggedFrom": first_ped,
                        "eligibility": "pedal coverage > 90 % of engine-off seconds after a 15 s last-observation carry-forward (the feasibility table of the same spec is the raw coverage before the carry-forward and is smaller)"},
         "pedalContrast": {"label": "log hazard ratio of the 2 s maximum pedal D, day-weighted 75th versus 25th percentile, other covariates at their medians", "q25": hr["q25"], "q75": hr["q75"], "hazardRatio": hr["hr"],

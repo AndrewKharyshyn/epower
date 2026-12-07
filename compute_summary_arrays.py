@@ -55,6 +55,10 @@ def _load_engine_on_blocks():
 
 _EOB = _load_engine_on_blocks()
 ENGINE_ON_STORED_RPM = _EOB.ENGINE_ON_STORED_RPM
+# M845 (owner 2026-12-06): the RPM onset detector and the regen engine-off proxy use the one project threshold (tools/engine_on_rule.THRESHOLD_RPM = 400); equality is pinned by tests/synthetic/test_m845_rpm_unify.py.
+# _RawAccum takes both as constructor arguments so the labelled 300 sensitivities (onsetSensitivity300, regenSensitivity300) run the same code.
+ENGINE_ONSET_RPM = ENGINE_ON_STORED_RPM
+ENGINE_OFF_PROXY_RPM = ENGINE_ON_STORED_RPM
 engine_on_runs, engine_on_by_speed = _EOB.engine_on_runs, _EOB.engine_on_by_speed
 turbo_by_rpm_band, turbo_by_speed_zone, hvc_turbo_counts = _EOB.turbo_by_rpm_band, _EOB.turbo_by_speed_zone, _EOB.hvc_turbo_counts
 try:
@@ -3777,7 +3781,9 @@ def _soc_level_sensitivity(dm, cfg):
 class _RawAccum:
     """Pooled accumulators fed one raw file at a time; O(rows) total."""
 
-    def __init__(self, eng_on_rpm=ENGINE_ON_STORED_RPM):
+    def __init__(self, eng_on_rpm=ENGINE_ON_STORED_RPM, onset_rpm=None, off_proxy_rpm=None):
+        self.onset_rpm = ENGINE_ONSET_RPM if onset_rpm is None else onset_rpm              # M845: RPM onset detector threshold (> onset_rpm, run >= MIN_ENGINE_START_S)
+        self.off_proxy_rpm = ENGINE_OFF_PROXY_RPM if off_proxy_rpm is None else off_proxy_rpm   # M845: regen engine-off proxy (rpm <= off_proxy_rpm)
         # M545: the engine-on gate of the five engine-on blocks (engineOnDuration, engineOnBySpeed, turbo*, hvcTurbo); the stored payload uses ENGINE_ON_STORED_RPM
         self.eng_on_rpm = eng_on_rpm
         # socBySpeed: per zone collect all SoC samples (weighted by dt via repeat-free
@@ -4060,7 +4066,7 @@ class _RawAccum:
                         self.cy_km[i] += float(np.nansum(kmv[mm]))
 
         # ---- M57: engineOnDuration (engine-on segment lengths by drive_type) ----
-        # Segment = maximally contiguous run of eng_rpm > 300 on the 1 Hz grid
+        # Segment = maximally contiguous run of eng_rpm > ENGINE_ON_STORED_RPM (400 since M845) on the 1 Hz grid
         # (same engine-on threshold engineOnBySpeed uses, so the two views are
         # consistent by construction).
         if 'eng_rpm' in hz.columns and cond_class is not None:
@@ -4330,7 +4336,7 @@ class _RawAccum:
             sp = rq['speed'].values
             rp = rq['eng_rpm'].fillna(0).values
             Iv, Vv = rq['I'].values, rq['V'].values
-            eng_off = rp <= 300
+            eng_off = rp <= self.off_proxy_rpm
             v_prev = np.concatenate([sp[:1], sp[:-1]])
             decel = sp < v_prev
             P = (-Iv) * Vv / 1000.0            # +discharge; charge is negative
@@ -4400,7 +4406,7 @@ class _RawAccum:
             cls = _cond_class(cond_class)
             er = hz['eng_rpm'].values
             if cls and er.size:
-                on = np.nan_to_num(er, nan=0.0) > 300     # NaN -> off boundary
+                on = np.nan_to_num(er, nan=0.0) > self.onset_rpm     # NaN -> off boundary
                 edges = np.diff(np.concatenate([[0], on.astype(int), [0]]))
                 starts_idx = np.where(edges == 1)[0]       # original-index run starts
                 stops_idx = np.where(edges == -1)[0] - 1   # original-index run ends (last True)
@@ -13429,7 +13435,7 @@ _HR_SOC = '[BMS] HV State of charge (%)'
 # M226.2 (P1.2, enhancement plan): speed/rpm/pack-temp, read in the SAME
 # per-file pass as I/V/soc above (added to _hr_grid's `keep` dict below) --
 # not a second raw pass. rpm/eng-off convention matches regenByZone's own
-# (rpm<=300 -- a DIFFERENT threshold from this session's usual
+# (rpm<=400 since M845 (was 300) -- a DIFFERENT threshold from this session's usual
 # _engine_start_triggers <=100/>800 convention, reused here deliberately
 # for consistency with "the same granularity as regenByZone's existing raw
 # pass," per the plan's explicit instruction).
@@ -13480,7 +13486,7 @@ def _high_soc_regen(dm, frame_loader=None):
     ORIGINAL unfiltered envelope is kept (it is what the released dashboard
     figures are actually computed from and remains useful descriptively),
     alongside a NEW demandControlledRegen block restricted to
-    rpm<=300 (engine off/idle) & speed>3 km/h & deceleration>0 & target
+    rpm<=400 (engine-off proxy; M845 unified threshold) & speed>3 km/h & deceleration>0 & target
     torque<0 -- samples that cannot plausibly be anything OTHER than
     regenerative braking. Both are reported; neither silently stands in
     for the other."""
@@ -13516,7 +13522,7 @@ def _high_soc_regen(dm, frame_loader=None):
         torque = g['torque'].values if 'torque' in g.columns else _np.full(len(g), _np.nan)
         v_prev = _np.concatenate([speed[:1], speed[:-1]])
         decel = v_prev - speed                          # km/h per 1s sample; >0 == slowing
-        eng_off = _np.nan_to_num(rpm, nan=9999.0) <= 300  # regenByZone's own threshold
+        eng_off = _np.nan_to_num(rpm, nan=9999.0) <= ENGINE_OFF_PROXY_RPM  # regenByZone's own threshold (M845: the unified engine-off proxy)
         decelerating = _np.nan_to_num(decel, nan=-1.0) > 0
         eng_off_all.append(eng_off[m])
         decel_all.append(decelerating[m])
@@ -13659,7 +13665,7 @@ def _high_soc_regen_aggregate(chg, soc, dts, eng_off_flag, decelerating_flag,
     non_decel_share = round(100.0 * float((~decelerating_flag).mean()), 2)
 
     # M231 (audit F06 required response): demand-controlled regen-only
-    # subset -- rpm<=300 & speed>3 km/h & deceleration>0 & torque<0.
+    # subset -- rpm<=400 (M845; was 300) & speed>3 km/h & deceleration>0 & torque<0.
     # Samples meeting all four conditions cannot plausibly be anything
     # other than regenerative braking (unlike the unfiltered population
     # above, which mixes in engine-on generator charging and non-
@@ -13692,7 +13698,7 @@ def _high_soc_regen_aggregate(chg, soc, dts, eng_off_flag, decelerating_flag,
                 'peakBinP95Boot': r_peak_boot,
                 'highSocP95Boot': r_contrast_boot,
                 'methodology': (
-                    'Restricted to rpm<=300 (engine off/idle) & speed>3 km/h '
+                    'Restricted to rpm<=400 (engine-off proxy; M845 unified threshold) & speed>3 km/h '
                     '& instantaneous deceleration (speed[t-1]-speed[t])>0 & '
                     'target motor torque<0 (motor braking, not propulsion) '
                     '-- a demand-controlled subset that cannot plausibly be '
@@ -13815,7 +13821,7 @@ def _high_soc_regen_covariates(dm, frame_loader=None):
         dis_kw = np.where(chg < 0, -chg, 0.0)        # discharge magnitude, kW
         v_prev = np.concatenate([speed[:1], speed[:-1]])
         decel_rate = v_prev - speed                   # km/h per 1 s sample
-        eng_off = np.nan_to_num(rpm, nan=9999.0) <= 300  # regenByZone's own threshold
+        eng_off = np.nan_to_num(rpm, nan=9999.0) <= ENGINE_OFF_PROXY_RPM  # regenByZone's own threshold (M845: the unified engine-off proxy)
         prior_dis = np.concatenate([dis_kw[:1], dis_kw[:-1]])
         idx = np.where(m)[0]
         # contiguous-run length each qualifying sample belongs to (bonus
@@ -18836,8 +18842,8 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
                 'raw-cache pass, no SLIM_COLS/schema change; eng_rpm and boost '
                 'were already cached, calc-load was cached but not previously '
                 'wired into this accumulator, wired in here via RAW_MAP). '
-                'Bins: a dedicated <300 rpm "engine off" bucket (engineOnBySpeed/'
-                'engineOnDuration/turbo threshold), 300-800 idle/crank, then '
+                'Bins: a dedicated <300 rpm bucket (bin 0 of the stored histogram; since '
+                'M845 the engine-on blocks use the project rule rpm > 400), 300-800 idle/crank, then '
                 '400 rpm-wide bins to 4500+. Pooled + per-CLASS_ORDER-class + a '
                 'fuelled-vs-motored split reusing the M46/M48 dissipation-'
                 'census classifier thresholds verbatim (RPM_MIN=2000, '

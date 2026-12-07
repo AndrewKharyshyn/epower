@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """M343 (spec analyses/M343_spec.md rev 2): engine-start (RPM-onset) rate per 100 km from the RELEASED detector, pooled as a ratio of sums with day-clustered CIs.
 Detector, reproduced verbatim from compute_summary_arrays._RawAccum.add: 1 Hz grid hz = frame.resample('1s').mean().ffill(limit=15) after the pipeline's per-column ffill(limit=15),
-rpm > 300 (NaN = off), run-length encoded, only runs >= MIN_ENGINE_START_S (2 s) are starts. Known answer: the per-drive starts/100 km equals the value the released _RawAccum.add appends
+rpm > 400 (NaN = off; M845, was 300), run-length encoded, only runs >= MIN_ENGINE_START_S (2 s) are starts. Known answer: the per-drive starts/100 km equals the value the released _RawAccum.add appends
 (exact float equality, per drive and per class n); a mismatch STOPS. Reads the pipeline frame cache (basis raw/, F03 provenance-sensitive); never writes drive_master.csv.
 Modes: --check (known answer + estimates -> analyses/M343_check.json, no payload write) | --splice (check + additive write of S.engineStartRate).
 Usage: python tools/engine_start_rate.py --check|--splice"""
@@ -11,6 +11,7 @@ os.chdir(ROOT); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, 
 import numpy as np, pandas as pd
 from drive_raw_cache import fast_time as _ft   # M386 (audit F21): exact, faster replacement of pd.to_datetime on raw time strings
 import compute_summary_arrays as C
+from engine_on_rule import ONSET_RPM      # M845: the one engine-on threshold (rpm > 400)
 import drive_raw_cache as drc
 import fuel_analytics as fa
 
@@ -44,8 +45,8 @@ def build_hz(df, lim=15):
     return g1.resample("1s").mean().ffill(limit=lim)
 
 
-def onsets(hz, thr=300):
-    """thr = 300 is the detector of record ('RPM onset (> 300 rpm, run >= 2 s)'); thr = 400 is the M546 count-only sensitivity (never displayed)"""
+def onsets(hz, thr=ONSET_RPM):
+    """M845: thr = ONSET_RPM (400, the project engine-on rule) is the detector of record ('RPM onset (> 400 rpm, run >= 2 s)'); thr = 300 is the labelled count-only sensitivity (the pre-M845 detector, never the headline)"""
     er = hz["eng_rpm"].values
     on = np.nan_to_num(er, nan=0.0) > thr
     edges = np.diff(np.concatenate([[0], on.astype(int), [0]]))
@@ -53,6 +54,18 @@ def onsets(hz, thr=300):
     seg_len = np.where(edges == -1)[0] - s_idx
     q = seg_len >= C.MIN_ENGINE_START_S
     return s_idx[q], seg_len[q], bool(on.size and on[0] and q.size and (s_idx.size and s_idx[0] == 0 and q[0]))
+
+
+def flicker(hz, s_idx):
+    """M845 (spec change 7), report only, no hysteresis: (number of detector onsets whose preceding engine-off gap, counted from the previous second above the threshold, is <= 2 s; seconds with 380 <= rpm <= 420)"""
+    r = np.nan_to_num(hz["eng_rpm"].values, nan=0.0)
+    on = r > ONSET_RPM
+    n_short = 0
+    for j in s_idx:
+        prev = np.flatnonzero(on[:j])
+        if prev.size and (j - prev[-1] - 1) <= 2:
+            n_short += 1
+    return n_short, int(((r >= 380) & (r <= 420)).sum())
 
 
 def band(v):
@@ -92,9 +105,10 @@ def main():
             continue
         s_idx, seg, lc = onsets(hz)
         n = int(len(s_idx))
-        s4, seg4, _lc4 = onsets(hz, 400)                                    # M546 count-only sensitivity
+        s3, seg3, _lc3 = onsets(hz, 300)                                    # M845: labelled count-only sensitivity at the former threshold
         on300 = np.nan_to_num(hz["eng_rpm"].values, nan=0.0) > 300
-        contained = bool(all(on300[j:j + int(L)].all() for j, L in zip(s4, seg4)))      # every > 400 run (>= 2 s) lies inside a > 300 run
+        contained = bool(all(on300[j:j + int(L)].all() for j, L in zip(s_idx, seg)))      # every > 400 run (>= 2 s) lies inside a > 300 run
+        fl_n, fl_d = flicker(hz, s_idx)                                    # M845 change 7: report-only flicker evidence near the threshold
         mine = (n / km * 100) if (km and km > 0 and cls) else None
         if rel is not None or mine is not None:
             known["nCompared"] += 1
@@ -106,13 +120,13 @@ def main():
         bnd = [band(float(tc[j])) for j in s_idx]
         mot = [bool(np.isfinite(np.nanmean(load[j:j + 3])) and np.nanmean(load[j:j + 3]) < MOTORED_LOAD) if np.isfinite(load[j:j + 3]).any() else False for j in s_idx]
         rows.append({"file": fn, "day": str(fn)[:10] if "-" in str(fn)[:5] else f"{str(fn)[:4]}-{str(fn)[4:6]}-{str(fn)[6:8]}", "km": float(km) if km else 0.0, "cls": cls or "unknown",
-                     "cohort": coh.get(fn, "unknown"), "n": n, "n400": int(len(s4)), "contained400": contained, "first": 1 if n else 0, "restarts": max(n - 1, 0), "leftCensored": bool(lc), "canonClean": bool(not bad.iloc[i]),
+                     "cohort": coh.get(fn, "unknown"), "n": n, "n300": int(len(s3)), "contained400": contained, "flickerOnsets": fl_n, "rpm380to420S": fl_d, "first": 1 if n else 0, "restarts": max(n - 1, 0), "leftCensored": bool(lc), "canonClean": bool(not bad.iloc[i]),
                      "motoredFlag": int(sum(mot)), **{f"b_{b}": int(sum(1 for x in bnd if x == b)) for b in BANDS}})
     d = pd.DataFrame(rows)
     d["day"] = d["day"].str.replace(r"^(\d{4})-(\d{2})-(\d{2}).*$", r"\1-\2-\3", regex=True)
     res = {"milestone": "M343", "mode": mode, "nDrivesProcessed": int(len(d)), "knownAnswer": {"nCompared": known["nCompared"], "nMismatches": len(known["mismatches"]), "mismatchExamples": known["mismatches"][:5],
                                                                                          "perClassN": known["classN"], "rule": "exact per-drive float equality with the released _RawAccum.add append"},
-           "detector": {"gridS": 1, "ffillLimitS": 15, "rpmThreshold": 300, "minRunS": int(C.MIN_ENGINE_START_S), "nanIsOff": True, "coolantChannel": "T_coolant (engine coolant, clip -40..150), 1 s grid value at the onset sample (ffill limit 15 s)",
+           "detector": {"gridS": 1, "ffillLimitS": 15, "rpmThreshold": int(ONSET_RPM), "minRunS": int(C.MIN_ENGINE_START_S), "nanIsOff": True, "coolantChannel": "T_coolant (engine coolant, clip -40..150), 1 s grid value at the onset sample (ffill limit 15 s)",
                         "motoredProxy": f"calculated load < {MOTORED_LOAD}% in the first 3 s of a run (M82 proxy; flag only)"}}
     if res["knownAnswer"]["nMismatches"]:
         json.dump(res, open(OUT, "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False, default=float)
@@ -181,16 +195,17 @@ def main():
                              "shareWithin30min": round(float((gap <= 30).mean()), 3),
                              "note": "file start from the file key, end = start + duration_s; a restart across a file boundary is counted as a trip-first start, so the first/restart split is a file-boundary artefact, not a cold-start measure"}
     res["sensitivity"] = sens
-    # M546 (analyses/M546_spec.md Rev 2, Director R2): COUNT-ONLY onset sensitivity at 400 rpm. A > 300 run can split into several > 400 runs, so the event count is not nested; the tested property is containment (each > 400 run of >= 2 s lies inside a
-    # > 300 run; drives with a > 400 onset are a subset of drives with a > 300 onset). No rate, no interval, no dependants (trigger / stop SoC, socBands are not recomputed); never displayed; the detector keeps its name.
+    # M845 (analyses/M845_spec.md Rev 2): the detector of record is now rpm > 400 (the project engine-on rule). The former threshold (> 300) is kept as a labelled COUNT-ONLY sensitivity on the SAME drives
+    # (M546 recorded the reverse comparison before the owner decision of 2026-12-06). A > 300 run can contain several > 400 runs, so counts are not nested; containment (every > 400 run of >= 2 s lies inside a > 300 run) is the tested property.
     def cnt(sub):
-        return {"nDrives": int(len(sub)), "events300": int(sub.n.sum()), "events400": int(sub.n400.sum()), "drivesWithOnset300": int((sub.n > 0).sum()), "drivesWithOnset400": int((sub.n400 > 0).sum())}
-    res["onsetSensitivity400"] = {"name": "count-only sensitivity of the RPM onset detector at rpm > 400 (run >= 2 s); the detector of record is 'RPM onset (> 300 rpm, run >= 2 s)'", "displayed": False, "countsOnly": True,
+        return {"nDrives": int(len(sub)), "events400": int(sub.n.sum()), "events300": int(sub.n300.sum()), "drivesWithOnset400": int((sub.n > 0).sum()), "drivesWithOnset300": int((sub.n300 > 0).sum())}
+    res["onsetSensitivity300"] = {"name": "count-only sensitivity of the RPM onset detector at the former threshold rpm > 300 (run >= 2 s); the detector of record is 'RPM onset (> 400 rpm, run >= 2 s)' (M845)", "displayed": False, "countsOnly": True,
                                   "pooledPrimaryDrives": cnt(prim), "byClass": {c: cnt(prim[prim.cls == c]) for c in ("urban", "mixed", "mixed_highway", "highway") if (prim.cls == c).any()},
                                   "allProcessedDrives": cnt(d),
-                                  "containment": {"everyAbove400RunInsideAbove300Run": bool(d.contained400.all()), "driveSetNested": bool(((d.n400 > 0) <= (d.n > 0)).all()),
+                                  "containment": {"everyAbove400RunInsideAbove300Run": bool(d.contained400.all()), "driveSetNested": bool(((d.n > 0) <= (d.n300 > 0)).all()),
                                                   "note": "event counts are not nested (a run above 300 can split into several above 400); the property is containment"},
-                                  "limits": ["counts only; no rate per 100 km, no interval, never displayed", "trigger / stop SoC and socBands are not recomputed at 400"]}
+                                  "flicker": {"onsetsWithPrecedingOffGapLe2s": int(prim.flickerOnsets.sum()), "secondsInRpm380to420": int(prim.rpm380to420S.sum()), "nOnsets": int(prim.n.sum()), "note": "report only, no hysteresis added (M845 change 7)"},
+                                  "limits": ["counts only; no rate per 100 km, no interval, never displayed", "trigger / stop SoC and socBands at 300 are not recomputed"]}
     pub = {x["label"]: x for x in (A.get("engineStartsByType") or [])}
     res["publishedEngineStartsByType"] = {"avgPerDriveRates": {k: v.get("avg") for k, v in pub.items()}, "note": published_note(pub),
                                           "seasonalContractCoverageAll": (A["seasonalCharts"]["charts"]["EngineStartsByType"].get("coverage") or {}).get("all")}
@@ -205,8 +220,8 @@ def main():
                  "basis": "RPM onsets from the released detector on the pipeline frame cache (raw/ = sha256-verified originals (M366)); not M299-reproducible; RPM onsets are not current-direction reversals and not fuel-on starts",
                  "inputs": {"driveMasterMd5": hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest()}, "method": "ratio of sums, day-clustered percentile bootstrap (seed 42, 4000 draws); interval only with >= 7 distinct days (5-6 low-cluster, < 5 points only)",
                  "detector": res["detector"], "primary": res["primary"], "byClass": res["byClass"], "decomposition": res["decomposition"], "byCoolantBand": res["byCoolantBand"], "flags": res["flags"],
-                 "sensitivity": res["sensitivity"], "onsetSensitivity400": res["onsetSensitivity400"], "fileGapContext": res["fileGapContext"], "knownAnswer": res["knownAnswer"], "publishedEngineStartsByType": res["publishedEngineStartsByType"],
-                 "limits": ["a trip is one master file: restarts across a file boundary are first starts", "ffill(limit=15) is applied twice (raw columns and the 1 s grid) and can bridge gaps of ~15-30 s, merging runs", "the 1 s mean can cross the 300 rpm threshold", "rpm > 300 also counts generator-motored spin-ups: named RPM onsets, not fuel-on starts",
+                 "sensitivity": res["sensitivity"], "onsetSensitivity300": res["onsetSensitivity300"], "fileGapContext": res["fileGapContext"], "knownAnswer": res["knownAnswer"], "publishedEngineStartsByType": res["publishedEngineStartsByType"],
+                 "limits": ["a trip is one master file: restarts across a file boundary are first starts", "ffill(limit=15) is applied twice (raw columns and the 1 s grid) and can bridge gaps of ~15-30 s, merging runs", "the 1 s mean can cross the 400 rpm threshold", "rpm > 400 also counts generator-motored spin-ups: named RPM onsets, not fuel-on starts",
                             "coolant band is the start context at onset, not a cold-start or thermal-penalty claim", "F10.r1 stays partly open: cold thermal starts and fuel-on starts are not separated"]}
     block_out = json.loads(json.dumps(block_out, default=float))
     A2 = json.load(open(ARR, encoding="utf-8"))
