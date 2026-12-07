@@ -9424,6 +9424,67 @@ function FullCellCaseStudy() {
 
 
 // M847 (spec analyses/M847_spec.md Rev 3; display of S.socCeilingView, no typed number): charge acceptance near the upper SoC limit, by SoC band and thermal class.
+function SocEpisodesView() {
+  const V = S.socEpisodes;
+  if (!V || !V.configs) return null;
+  const P = V.configs["outOfDay_L2.0"];
+  if (!P) return null;
+  const th = { textAlign: "left", fontSize: 9, color: "#64748b", padding: "3px 6px", borderBottom: "1px solid #e2e8f0" };
+  const td = { fontSize: 10, padding: "3px 6px", borderBottom: "1px solid #f1f5f9" };
+  const f1 = v => (v == null ? "—" : Number(v).toFixed(1));
+  const f2 = v => (v == null ? "—" : Number(v).toFixed(2));
+  const sh = v => (v == null ? "—" : `${(v*100).toFixed(1)} %`);
+  const mc = o => (o && o.mean != null) ? `${f1(o.mean)}${o.ci95 ? ` (${f1(o.ci95[0])}–${f1(o.ci95[1])})` : ""}` : "—";
+  const mc2 = o => (o && o.mean != null) ? `${f2(o.mean)}${o.ci95 ? ` (${f2(o.ci95[0])}–${f2(o.ci95[1])})` : ""}` : "—";
+  const outcomeNames = { eligible: "eligible (odometer-continuous, engine off at both boundaries)", engineOnBoundary: "engine on at a boundary (no link)", engineStateUnknown: "engine state unknown at a boundary (no rpm sample in the 10 s window)", excludedDrive: "an excluded drive or missing SoC (chain broken)", odometerDiscontinuity: "odometer step above 0.2 km (an unlogged drive cannot be excluded)", nonPositiveGap: "non-positive gap" };
+  const oc = P.outcomes;
+  const stratRows = V.gapStrata.map(g => ({ g, r: P.nullTable[g] })).concat([{ g: "all gaps", r: P.nullTable["all gaps"] }]);
+  const ep = (blk, k) => blk && blk[k];
+  const kinds = ["2", "3", "4+", "all linked (2+)"];
+  const epRow = (blk, k) => { const e = ep(blk, k); if (!e) return null; return (
+    <tr key={k}><td style={td}>{k === "all linked (2+)" ? "all linked episodes (2+ drives)" : `${k} drives`}</td><td style={td}>{e.nEpisodes}</td><td style={td}>{e.nDrives}</td><td style={td}>{e.nDays}{e.status === "supported" ? "" : " †"}</td>
+      <td style={td}>{mc(e.swing)}</td><td style={td}>{mc(e.perDriveSiblingMeanSwing)}</td><td style={td}>{mc(e.maxConstituentSwing)}</td><td style={td}>{mc2(e.E)}</td><td style={td}>{e.nMultiDay}</td></tr>); };
+  const epTbl = (title, blk) => (
+    <div style={{ marginBottom: 10 }}>
+      <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>{title}</div>
+      <table style={{ borderCollapse: "collapse", width: "100%" }}><thead><tr><th style={th}>episode length</th><th style={th}>episodes</th><th style={th}>drives</th><th style={th}>days</th><th style={th}>episode swing (pp)</th><th style={th}>mean per-drive swing of its drives (pp)</th><th style={th}>largest single-drive swing (pp)</th><th style={th}>episode swing minus largest single-drive swing, E (pp)</th><th style={th}>multi-day</th></tr></thead>
+        <tbody>{kinds.map(k => epRow(blk, k))}</tbody></table>
+    </div>);
+  const E = V.EContrast, big = V.largeDropStratum, fp = V.fitPopulation, cfgNames = Object.keys(V.configs);
+  const lab = n => { const c = V.configs[n]; return n.startsWith("inSample") ? "in-sample drift expectation" : (n.startsWith("outOfDeparture") ? "leave out departure day" : `drop limit ${c.L.toFixed(1)} pp`) + (n.startsWith("outOfDay") ? " (leave out arrival day)" : ""); };
+  return (
+    <div data-soc-episodes="1">
+      <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 8 }}>
+        Adjacent logged drives are linked when no unlogged movement lies between them, the engine is off at both boundaries and the SoC step is consistent with continuation of the SoC trajectory after the expected parked drift (observed step not above +0.5 pp; residual after the day-blocked drift expectation not below −{P.L.toFixed(1)} pp). Intervals are day-clustered 95 % percentile bootstrap (seed 42, 4000 draws). † exploratory (fewer than 10 episodes or 5 days). Descriptive; the SoC channel is the BMS state of charge (0.5 pp resolution).
+      </div>
+      <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>CONSECUTIVE-DRIVE PAIRS BY OUTCOME ({V.nPairsTotal} pairs, {V.nIncluded} included drives)</div>
+      <table style={{ borderCollapse: "collapse", width: "100%", marginBottom: 8 }}><tbody>
+        {Object.keys(V.pairOutcomes).map(k => <tr key={k}><td style={td}>{outcomeNames[k] || k}</td><td style={td}>{V.pairOutcomes[k]}</td></tr>)}
+        <tr><td style={td}>of the eligible pairs: linked / broken by a rise / broken by a drop</td><td style={td}>{oc.linked} / {oc.brokenRise} / {oc.brokenDrop}</td></tr>
+      </tbody></table>
+      <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>CONTINUITY RULE AGAINST RANDOM SUCCESSORS, BY GAP LENGTH (share of pairs passing the rule; null = a drive of the same thermal class, another calendar day, within ±30 days, at the same gap)</div>
+      <table style={{ borderCollapse: "collapse", width: "100%", marginBottom: 8 }}><thead><tr><th style={th}>gap</th><th style={th}>pairs</th><th style={th}>days</th><th style={th}>adjacent pairs pass</th><th style={th}>random successors pass</th><th style={th}>difference (95 %)</th><th style={th}>reading</th></tr></thead><tbody>
+        {stratRows.map(({ g, r }) => r && <tr key={g}><td style={td}>{g}</td><td style={td}>{r.nPairs}</td><td style={td}>{r.nDays}</td><td style={td}>{sh(r.observedShare)}</td><td style={td}>{sh(r.nullShare)}</td><td style={td}>{r.diffCi95 ? `${(r.diffCi95[0]*100).toFixed(1)} to ${(r.diffCi95[1]*100).toFixed(1)} pp` : "—"}</td><td style={td}>{r.status}</td></tr>)}
+      </tbody></table>
+      {E && <div style={{ fontSize: 10, color: "#475569", lineHeight: 1.6, margin: "6px 0" }}>Pre-registered check at pair level (k = 2): E of real linked pairs {f2(E.realMeanE)} pp against {f2(E.nullMeanE)} pp for random successors passing the same rule; difference interval {f2(E.diffCi95[0])} to {f2(E.diffCi95[1])} pp{E.falsified ? ", containing zero: the pre-registered falsifier fires, so the extra swing of linked episodes is not distinguishable from random successors (pair level) and the episode tables below are descriptive, not a headline." : "."} An episode swing spans a longer logged window and is at least its largest constituent swing by construction; it is not an effect relative to the per-drive mean.</div>}
+      {epTbl("LINKED EPISODES, GAP STRATA WHERE THE RULE IS INFORMATIVE (descriptive; pre-registered falsifier fired, see note)", P.episodesInformativeStrataOnly)}
+      {epTbl("LINKED EPISODES, ALL GAP STRATA (sensitivity)", P.episodesAllStrata)}
+      <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>ROBUSTNESS (the headline holds only if its direction and informative status hold across these)</div>
+      <table style={{ borderCollapse: "collapse", width: "100%", marginBottom: 8 }}><thead><tr><th style={th}>variant</th><th style={th}>linked pairs</th><th style={th}>linked episodes</th><th style={th}>E (pp)</th><th style={th}>pass share ≤ 0.5 h: adjacent / random</th><th style={th}>informative strata</th></tr></thead><tbody>
+        {cfgNames.map(n => { const c = V.configs[n], a = c.episodesAllStrata["all linked (2+)"], s0 = c.nullTable[V.gapStrata[0]]; return (
+          <tr key={n}><td style={td}>{lab(n)}</td><td style={td}>{c.outcomes.linked}</td><td style={td}>{a ? a.nEpisodes : "—"}</td><td style={td}>{a ? mc2(a.E) : "—"}</td><td style={td}>{s0 ? `${sh(s0.observedShare)} / ${sh(s0.nullShare)}` : "—"}</td><td style={td}>{c.informativeStrata.join(", ") || "none"}</td></tr>); })}
+      </tbody></table>
+      <div style={{ fontSize: 9, color: "#94a3b8", lineHeight: 1.6 }}>
+        Mean single-drive swing over all {V.perDriveReference.allIncluded.n} included drives {mc(V.perDriveReference.allIncluded)} pp. E = episode swing minus the largest swing of a single constituent drive (not distinguishable from random successors at pair level).
+        {big && <> Large drops: {big.nPairs} eligible pairs step down by 5 pp or more (median {f1(big.medianStepPp)} pp), spread over {big.nDays} days, not concentrated in one day (maximum {sh(big.maxDayShare)}) or one thermal class (maximum {sh(big.maxClassShare)}; threshold 80 %), so the pre-registered tail falsifier does not fire; the cause of the large drops is not established.</>}
+        {P.episodesAllStrata._longest && <> Episodes can include long parked gaps (longest {f1(P.episodesAllStrata._longest.spanH)} h across {P.episodesAllStrata._longest.drives} drives); links over 24 h are not distinguishable from chance (1–3 d) or not testable ({"> 3 d"}) and are excluded from the informative-strata table (its longest link {f1(P.episodesInformativeStrataOnly._maxLinkGapH)} h).</>}
+        {fp && <> The drift expectation is refit leaving out each arrival day on the {fp.nPairs} eligible pairs (jump {f2(fp.inSample.jump)} pp, slope {f2(fp.inSample.slope)} pp/h in-sample); it differs from the released all-pairs standby fit ({f2(fp.releasedCarOffStandby.jump_pp_per_keycycle)} pp, {f2(fp.releasedCarOffStandby.slope_pp_per_h)} pp/h) by construction.</>}
+        {" "}Limits: logging stops 10–15 s before key-off and starts 20–30 s after key-on, so the SoC step includes that unlogged time; the parked-drift model is not validated beyond days; odometer continuity is the only movement test (the MyNISSAN movement check is not applied); the boundary diagnostic uses speed only; {V.dstGapsInEligible} eligible gap crosses a daylight-saving change (flagged, kept). Engine state unknown is checked before engine on at a boundary; an independent read moves 1–3 pairs between these classes, with no change in sign or status. Not an article figure (Opus audit and Andrii’s sign-off required).
+      </div>
+    </div>
+  );
+}
+
 function SocCeilingView() {
   const V = S.socCeilingView;
   if (!V || !V.cells) return null;
@@ -14577,6 +14638,7 @@ export default function App() {
         <ParkedTimeBudgetView/>
         {S.bmsPowerMap&&<Section title="BMS-reported possible input and output power by pack temperature (logged / app-calculated; exploratory)" accent="#0d9488"><BmsPowerMapView/></Section>}
         {S.socCeilingView&&<Section sid="soc-ceiling" title="BMS-reported possible input power near the upper SoC limit, by thermal class (descriptive, confounded)" accent="#0d9488"><SocCeilingView/></Section>}
+        {S.socEpisodes&&<Section sid="soc-episodes" title="Linked SoC episodes across adjacent logged drives (descriptive)" accent="#0d9488"><SocEpisodesView/></Section>}
         {S.ambientTable && S.ambientTable.rows && S.ambientTable.rows.length>0 && (
           <Section title="Ambient Temperature per Drive — Start / Interim / End" accent="#0ea5e9">
             <AmbientTimeline rows={S.ambientTable.rows}/>

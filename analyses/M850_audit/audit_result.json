@@ -1,0 +1,165 @@
+{
+ "n_drives": 796,
+ "n_pairs": 795,
+ "outcome_counts": {
+  "eligible": 581,
+  "engine_on": 165,
+  "unknown": 35,
+  "excluded": 7,
+  "odo": 7
+ },
+ "outcome_counts_unknown_first": {
+  "eligible": 581,
+  "engine_on": 163,
+  "unknown": 37,
+  "excluded": 7,
+  "odo": 7
+ },
+ "eligible_L2": {
+  "linked": 469,
+  "broken_drop": 88,
+  "broken_rise": 24
+ },
+ "eligible_L1": {
+  "linked": 427,
+  "broken_drop": 130,
+  "broken_rise": 24
+ },
+ "eligible_L3": {
+  "linked": 496,
+  "broken_drop": 61,
+  "broken_rise": 24
+ },
+ "fit_all": [
+  0.9896610472394614,
+  0.06838811196681532
+ ],
+ "n_eligible": 581,
+ "n_days_eligible": 146,
+ "n_episodes": 161,
+ "mean_swing": 28.751552795031056,
+ "top3_by_drives": [
+  {
+   "start": "2026-09-12_13-33-36.csv",
+   "n": 16,
+   "swing": 29.5,
+   "dur_h": 30.901105555555553,
+   "ndays": 2
+  },
+  {
+   "start": "2026-10-03_16-02-23.csv",
+   "n": 15,
+   "swing": 34.5,
+   "dur_h": 39.80719972222222,
+   "ndays": 3
+  },
+  {
+   "start": "2026-10-15_09-37-09.csv",
+   "n": 13,
+   "swing": 35.0,
+   "dur_h": 56.276539166666666,
+   "ndays": 3
+  }
+ ],
+ "top3_by_duration": [
+  {
+   "start": "2026-10-17_22-01-20.csv",
+   "n": 10,
+   "swing": 36.0,
+   "dur_h": 369.77638333333334,
+   "ndays": 3
+  },
+  {
+   "start": "20260603_122008.csv",
+   "n": 3,
+   "swing": 31.5,
+   "dur_h": 146.4602602777778,
+   "ndays": 2
+  },
+  {
+   "start": "20260629_180647.csv",
+   "n": 5,
+   "swing": 22.0,
+   "dur_h": 138.60396138888888,
+   "ndays": 3
+  }
+ ],
+ "top3_by_swing": [
+  {
+   "start": "20260721_172632.csv",
+   "n": 11,
+   "swing": 42.0,
+   "dur_h": 43.489448055555556,
+   "ndays": 3
+  },
+  {
+   "start": "2026-11-24_20-50-21.csv",
+   "n": 2,
+   "swing": 42.0,
+   "dur_h": 11.431379722222221,
+   "ndays": 2
+  },
+  {
+   "start": "20260719_154351.csv",
+   "n": 2,
+   "swing": 40.5,
+   "dur_h": 1.5747183333333332,
+   "ndays": 1
+  }
+ ],
+ "null_shortgap": [
+  {
+   "L": 2.0,
+   "stratum": "<=0.5h",
+   "n_pairs": 238,
+   "n_days": 100,
+   "skipped": 7,
+   "obs_share": 0.9537815126050421,
+   "null_expected": 0.14633643170336624,
+   "null_single_draw": 0.18067226890756302,
+   "diff_ci95": [
+    0.75,
+    0.8554216867469879
+   ],
+   "informative": true
+  },
+  {
+   "L": 1.0,
+   "stratum": "<=0.5h",
+   "n_pairs": 238,
+   "n_days": 100,
+   "skipped": 7,
+   "obs_share": 0.8781512605042017,
+   "null_expected": 0.10742651157278899,
+   "null_single_draw": 0.1134453781512605,
+   "diff_ci95": [
+    0.7079182455282564,
+    0.8264840182648401
+   ],
+   "informative": true
+  },
+  {
+   "L": 3.0,
+   "stratum": "<=0.5h",
+   "n_pairs": 238,
+   "n_days": 100,
+   "skipped": 7,
+   "obs_share": 0.9705882352941176,
+   "null_expected": 0.18566944612832784,
+   "null_single_draw": 0.21008403361344538,
+   "diff_ci95": [
+    0.7260234304754853,
+    0.8340258022432006
+   ],
+   "informative": true
+  }
+ ],
+ "strata_counts": {
+  "0.5-12h": 257,
+  "<=0.5h": 245,
+  "12-24h": 61,
+  "1-3d": 14,
+  ">3d": 4
+ },
+ "ambiguity": "(1) engine-on vs unknown precedence: any rpm>400 in either window counts as engine_on first (alt order reported); (2) 'longest' episode = most drives, ties by wall duration (also listed by duration and by swing); (3) null candidates: canon, SoC present, known engine-off head (rpm sample, none >400), +-30 d of true successor, other arrival day, same class as true successor, excluding the predecessor drive itself, expectation = pair's own leave-day-out fit; (4) rpm window by logged timestamps (rows with rpm sample), not a resampled 1 s grid; (5) gap from master date+time_start/end with midnight roll."
+}
