@@ -5,7 +5,7 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M845: Overview/Distribution/Charts/Highway-vs-City pins re-pinned after the engine On/Off definitions were unified on rpm > 400 (wording of the engine-start, ON-duration, By-speed, turbo and regeneration notes; analyses/M845_spec.md Rev 2).
 // M843: the Overview/Distribution and thermal pins were re-pinned after the display batch (wording of the road-trip note, coolant-circuit note, parked-temperature note, new charts; analyses/M843_spec.md). M842: the thermal pin was re-pinned after the X3 note carries the stratum sentence and a live-master basis label (analyses/M842_spec.md; text of the cloud note only). M840: the Overview/Distribution and thermal pins were re-pinned after the cloud cross-check notes were refreshed on the 796-drive master and carry a per-note basis label (analyses/M840_spec.md; text of the cloud notes only). M838 (D2): the thermal pin was re-pinned after the heat-soak gap sensitivity block was recomputed on the 796-drive master (analyses/M837_spec.md D2); M837 (D1): the thermal pin was re-pinned after the peak-convention disclosure was recomputed on the 796-drive master and lost its "(M799)" label (deliberate, analyses/M837_spec.md D1); M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
-// M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed.
+// M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
  "all": "6872b48dd2acfc67cd995a4f34dc21490b92cbc2852187ba06b5e88767b6749e",
  "warm": "9262875a612c7b510cbd25b55c1667dceff2f3646d6b4b65ce059df5e0d7814f",
@@ -16,8 +16,8 @@ const PIN_COMBINED = {
 const PIN_OTHER = {
  "charts": "712b39aaebcabec6108afa9acc7d803292c421cabdb68b523c0e23cc7a088305",
  "fuel": "267c61e67eb549c5918a84d84c257bf6090d41a359f4dde11c6d5e787a633e06",
- "highway vs city": "2552deb4abb40c81e7bbae8448c8d2a3a3438fd7958406f71e8b49dc76fb7375",
- "thermal": "7c3611351c77bf33d8f6c561873b895d382d0e43a7fbc209a422acc6f2813d9a",
+ "highway vs city": "a6a46ab53dfd54807c9001a6d1a496f8b78d7ee540f2630283a9bad6d24d87a8",
+ "thermal": "9be60b821c9691db451a7ead77488b918acd11d084f1324fe71c8be23503a53a",
  "records": "21cb730be22bc937027a6ccb088e829898444fec64c9fcb8bc0d7bda6b137726",
  "health": "c1a9f6d58b4d5315b12d7cfb9613fb842dc57e231590b0bd936f887b7dea4708",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"

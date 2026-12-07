@@ -46,4 +46,11 @@ assert H.build(H.EF.exposure_frame(dm, H.EF.RATED)) == blk, "payload block diffe
 md5 = hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest()
 new, ch, bad = H.splice(A, blk, md5)
 assert not bad and ch == [] or all(c.startswith("/highwaySessionGtc") or c.startswith("/_artifactStamps/highwaySessionGtc") for c in ch), ch
+# M851 (F30): the session distance is the master distance_km summed over the declared dates (known answer: 2026-06-19 = the sum over that date)
+j19 = next(s for s in blk["sessions"] if s["id"] == "jun19")
+assert abs(j19["km"] - round(float(dm[dm["date"] == "2026-06-19"]["distance_km"].sum()), 1)) < 1e-9 and blk["perDayKm"]["2026-06-19"] == j19["km"]
+ah3 = ah.copy(); ah3["distance_km"] = [1.0, 2.0, 3.0, 4.5]
+b3 = H.build(ah3, sess)
+assert b3["sessions"][0]["km"] == 9.5 and b3["perDayKm"] == {"2026-01-02": 5.0, "2026-01-03": 4.5}
+assert H.build(ah, sess)["sessions"][0]["km"] is None          # no distance column: no leaf value, nothing zero-filled
 print("test_highway_session_gtc OK")
