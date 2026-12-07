@@ -14483,12 +14483,13 @@ def _baro_compensation(dm, raw_loader=None, raw_dir=None):
 # channel (AC compressor on/off, fan speed, cabin setpoint), so this is a descriptive correlation, not a mechanism claim. M623
 # (analyses/M623_spec.md Rev 1): the bins are right-open [a, b) with explicit open ends ('<5', '>=30'); before M623 every ambient value
 # below 15 C was reported in the '10-15' bin. Which ambient range is observed is read from the data (ambientRangeC), not stated here.
-_AUX_EDGES = [5, 10, 15, 20, 25, 30]          # inner edges; bins are (-inf,5) [5,10) ... [25,30) [30,+inf)
+_AUX_EDGES_M623 = [5, 10, 15, 20, 25, 30]       # the edges up to M848 (control of the M849 known-answer check)
+_AUX_EDGES = [-5, 0, 5, 10, 15, 20, 25, 30]     # M849 D1 (edges fixed in analyses/M849_spec.md Rev 2): bins are (-inf,-5) [-5,0) [0,5) [5,10) ... [25,30) [30,+inf)
 
 
 def _aux_bin_labels(edges=None):
     e = _AUX_EDGES if edges is None else edges
-    return ['<%g' % e[0]] + ['%g-%g' % (e[i], e[i + 1]) for i in range(len(e) - 1)] + ['>=%g' % e[-1]]
+    return ['<%g' % e[0]] + [('%g to %g' if e[i] < 0 else '%g-%g') % (e[i], e[i + 1]) for i in range(len(e) - 1)] + ['>=%g' % e[-1]]
 
 
 def _aux_bin_index(x, edges=None):
@@ -14498,6 +14499,36 @@ def _aux_bin_index(x, edges=None):
     x = _np.asarray(x, float)
     idx = _np.digitize(x, e)
     return _np.where(_np.isfinite(x), idx, -1)
+
+
+_AUX_M849_OFF = False                                  # True only in the known-answer control (tools/m849_aux_splice.py): reproduces the pre-M849 block
+
+
+def _aux_bin_ci(v, d, nb=4000, seed=42):
+    """Day-clustered percentile bootstrap of the median of one ambient bin: resample calendar days with replacement (seed 42, 4000 draws); None below 5 days."""
+    import numpy as _np
+    v = _np.asarray(v, float); d = _np.asarray(d)
+    uniq = _np.unique(d)
+    if uniq.size < 5:
+        return None
+    by = [v[d == u] for u in uniq]
+    rng = _np.random.default_rng(seed)
+    meds = _np.empty(nb)
+    for i in range(nb):
+        s = rng.integers(0, uniq.size, uniq.size)
+        meds[i] = _np.median(_np.concatenate([by[j] for j in s]))
+    return [round(float(_np.percentile(meds, 2.5)), 3), round(float(_np.percentile(meds, 97.5)), 3)]
+
+
+def _aux_profile(bins):
+    """M849 D1: the binned profile with its minimum and both arms, from the supported bins only (descriptive; the V-shape was seen before the spec and is disclosed, not a finding)."""
+    ok = [b for b in bins if b.get('supported')]
+    if len(ok) < 3:
+        return None
+    k = min(range(len(ok)), key=lambda i: ok[i]['medianKw'])
+    return {'minimumBinC': ok[k]['ambientBinC'], 'minimumMedianKw': ok[k]['medianKw'],
+            'coldArmBinsC': [b['ambientBinC'] for b in ok[:k]], 'warmArmBinsC': [b['ambientBinC'] for b in ok[k + 1:]],
+            'basis': 'supported bins only (>= 10 drives on >= 5 days); descriptive, the shape was seen before the M849 spec was written'}
 
 
 def _aux_sentence(bins, edges=None, min_n=10, min_days=5):
@@ -14552,15 +14583,24 @@ def _aux_load_ambient(dm, ambient_by_drive=None):
 
     labels = _aux_bin_labels()
     bins = []
+    omitted = []                    # M849: non-empty bins below the reporting minimum (n < 5 drives) are listed, never silently dropped
     bi = _aux_bin_index(x)
     for i, lab in enumerate(labels):
         m = bi == i
         if m.sum() >= 5:
             v = y[m]
-            bins.append({'ambientBinC': lab, 'n': int(m.sum()), 'nDays': int(_np.unique(dts[m]).size),
-                        'medianKw': round(float(_np.median(v)), 3),
-                        'p25Kw': round(float(_np.percentile(v, 25)), 3),
-                        'p75Kw': round(float(_np.percentile(v, 75)), 3)})
+            nd_ = int(_np.unique(dts[m]).size)
+            b_ = {'ambientBinC': lab, 'n': int(m.sum()), 'nDays': nd_,
+                  'medianKw': round(float(_np.median(v)), 3),
+                  'p25Kw': round(float(_np.percentile(v, 25)), 3),
+                  'p75Kw': round(float(_np.percentile(v, 75)), 3)}
+            if not _AUX_M849_OFF:
+                # M849 D1: day-clustered percentile bootstrap of the bin median (seed 42, 4000 draws); the support floor is the M623 floor (>= 10 drives on >= 5 days), below it the bin is exploratory
+                b_['ci95Kw'] = _aux_bin_ci(v, dts[m])
+                b_['supported'] = bool(b_['n'] >= 10 and nd_ >= 5)
+            bins.append(b_)
+        elif m.sum() > 0 and not _AUX_M849_OFF:
+            omitted.append({'ambientBinC': lab, 'n': int(m.sum()), 'nDays': int(_np.unique(dts[m]).size)})
 
     def dayboot_corr(nb=4000, seed=42):
         uniq = _np.unique(dts)
@@ -14599,6 +14639,8 @@ def _aux_load_ambient(dm, ambient_by_drive=None):
         'slopeKwPerC': round(float(coef[1]), 4),
         'interceptKw': round(float(coef[0]), 3),
         'byAmbientBin': bins,
+        **({} if _AUX_M849_OFF else {'profile': _aux_profile(bins), 'omittedBelowReportingMinimum': omitted, 'slopeIsSensitivity': True,
+                                     'binning': 'M849 D1: bins <-5, -5 to 0, 0-5, 5-10, ... >=30 C (edges fixed before any result); the single OLS slope is a labelled sensitivity, the primary reading is the binned profile with day-clustered intervals'}),
         'interpretation': (
             _aux_sentence(bins) + ' Standstill draw is a climate-load proxy: there is no HVAC state channel (compressor on/off, fan speed, setpoint), '
             'so this is a descriptive correlation, NOT a mechanism claim; cooling and heating loads are both possible readings and neither is identified. '
@@ -14611,7 +14653,8 @@ def _aux_load_ambient(dm, ambient_by_drive=None):
             'bootstrap, seed 42, 4000 draws); an OLS slope (kW/C) is reported as a '
             'descriptive summary, not a causal estimate. Binned median/IQR by '
             'ambient band (right-open bins with explicit open ends, M623; a bin is reported at n >= 5 drives, the sentence compares bins with n >= 10 drives on >= 5 days). EXPLORATORY -- no HVAC state channel, no causality claim. '
-            'Single vehicle / ~single driver.')}
+            'Single vehicle / ~single driver.'
+            + ('' if _AUX_M849_OFF else ' M849 D1: bins below 5 C are split (<-5, -5 to 0, 0-5), every bin carries a day-clustered percentile bootstrap interval of its median (seed 42, 4000 draws) and a support flag (>= 10 drives on >= 5 days; below it the bin is exploratory); the OLS slope is kept as a labelled sensitivity.'))}
 
 
 

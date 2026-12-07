@@ -1,0 +1,95 @@
+{
+ "milestone": "M849",
+ "item": "D1",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "nDrives": 796,
+ "controlReproducesStored": true,
+ "preExistingBinsUnchanged": true,
+ "newBins": {
+  "-5 to 0": {
+   "n": 38,
+   "nDays": 6,
+   "medianKw": 1.345,
+   "ci95Kw": [
+    1.25,
+    1.43
+   ],
+   "supported": true
+  },
+  "0-5": {
+   "n": 95,
+   "nDays": 22,
+   "medianKw": 1.29,
+   "ci95Kw": [
+    0.91,
+    1.38
+   ],
+   "supported": true
+  }
+ },
+ "formerSub5": {
+  "n": 137,
+  "nDays": 27,
+  "medianKw": 1.32,
+  "p25Kw": 1.03,
+  "p75Kw": 1.53
+ },
+ "omittedBelowReportingMinimum": [
+  {
+   "ambientBinC": "<-5",
+   "n": 4,
+   "nDays": 2
+  }
+ ],
+ "pinnedLeavesUnchanged": {
+  "spearmanCorr": true,
+  "spearmanCorrBoot": true,
+  "slopeKwPerC": true,
+  "interceptKw": true,
+  "nDrives": true,
+  "nDays": true,
+  "ambientRangeC": true
+ },
+ "edgeConventionSensitivity": {
+  "convention": "right-open [a, b), the M623 convention; -5.0 falls in '-5 to 0'",
+  "nAtExactlyMinus5": 5,
+  "strictlyBelowMinus5": {
+   "n": 4,
+   "nDays": 2
+  },
+  "atOrBelowMinus5": {
+   "n": 9,
+   "nDays": 3
+  },
+  "note": "sensitivity only, no re-binning: at or below -5 C reaches the 5-drive reporting minimum, strictly below does not"
+ },
+ "retiredBin": {
+  "label": "<5",
+  "n": 137,
+  "nDays": 27,
+  "medianKw": 1.32,
+  "p25Kw": 1.03,
+  "p75Kw": 1.53
+ },
+ "profile": {
+  "minimumBinC": "10-15",
+  "minimumMedianKw": 0.86,
+  "coldArmBinsC": [
+   "-5 to 0",
+   "0-5",
+   "5-10"
+  ],
+  "warmArmBinsC": [
+   "15-20",
+   "20-25",
+   "25-30",
+   ">=30"
+  ],
+  "basis": "supported bins only (>= 10 drives on >= 5 days); descriptive, the shape was seen before the M849 spec was written"
+ },
+ "isolation": {
+  "changedTopLevel": []
+ },
+ "spec": "analyses/M849_spec.md",
+ "specSha256": "1ec734b4338e74ec844bb16544e57ab37d01970875c6d5124b8e6c84a67fab41"
+}

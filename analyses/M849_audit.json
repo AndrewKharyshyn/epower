@@ -1,0 +1,117 @@
+{
+ "bins": [
+  {
+   "label": "[-5,0)",
+   "n": 38,
+   "nDays": 6,
+   "median": 1.345,
+   "ci95": [
+    1.25,
+    1.43
+   ],
+   "supported": true
+  },
+  {
+   "label": "[0,5)",
+   "n": 95,
+   "nDays": 22,
+   "median": 1.29,
+   "ci95": [
+    0.91,
+    1.38
+   ],
+   "supported": true
+  },
+  {
+   "label": "[5,10)",
+   "n": 100,
+   "nDays": 32,
+   "median": 1.18,
+   "ci95": [
+    0.86,
+    1.29
+   ],
+   "supported": true
+  },
+  {
+   "label": "[10,15)",
+   "n": 121,
+   "nDays": 46,
+   "median": 0.86,
+   "ci95": [
+    0.75,
+    1.06
+   ],
+   "supported": true
+  },
+  {
+   "label": "[15,20)",
+   "n": 146,
+   "nDays": 58,
+   "median": 1.01,
+   "ci95": [
+    0.96,
+    1.06
+   ],
+   "supported": true
+  },
+  {
+   "label": "[20,25)",
+   "n": 160,
+   "nDays": 56,
+   "median": 1.2,
+   "ci95": [
+    1.14,
+    1.25
+   ],
+   "supported": true
+  },
+  {
+   "label": "[25,30)",
+   "n": 77,
+   "nDays": 28,
+   "median": 1.46,
+   "ci95": [
+    1.38,
+    1.735
+   ],
+   "supported": true
+  },
+  {
+   "label": ">=30",
+   "n": 28,
+   "nDays": 13,
+   "median": 1.915,
+   "ci95": [
+    1.76,
+    2.07
+   ],
+   "supported": true
+  }
+ ],
+ "omitted": [
+  {
+   "label": "<-5",
+   "n": 4,
+   "nDays": 2
+  }
+ ],
+ "minSupported": {
+  "label": "[10,15)",
+  "n": 121,
+  "nDays": 46,
+  "median": 0.86,
+  "ci95": [
+   0.75,
+   1.06
+  ],
+  "supported": true
+ },
+ "nDrives": 769,
+ "nDays": 148,
+ "method_notes": [
+  "Day is resampling unit; pooled-drive median per draw; seed42 rng.integers over days (draw scheme may differ from author's, CI may differ slightly)",
+  "Edges right-open via >=lo,<hi; -5.0 -> [-5,0), 0.0 -> [0,5)",
+  "Start ambient only; bins unadjusted for confounding (season, trip type); 9 bins unadjusted multiplicity; n>=5 reported with CI at >=5 days but unsupported"
+ ]
+}

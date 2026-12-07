@@ -1723,6 +1723,7 @@ function EngineCyclingChart() {
         Counts are detector-defined RPM onsets (RPM &gt; 400 for ≥ 2 s on a 1 Hz grid), not verified ignition or cold-start events; extremes are valid detector counts on short drives. The onset detector, the ON-duration view and the By-speed view all use the one project engine-on rule (RPM &gt; 400){(()=>{const o=S.engineStartRate&&S.engineStartRate.onsetSensitivity300&&S.engineStartRate.onsetSensitivity300.pooledPrimaryDrives; return o?` (count-only sensitivity at the former threshold: ${o.events300} onsets at 300 rpm, ${o.events400} at 400 rpm, ${o.nDrives} drives)`:"";})()}.
         A rate per 100 km on a drive of about 1 km is denominator-unstable (one or two starts read as hundreds): the bar no longer headlines the minimum–maximum{D.filter(d=>d.maxText).map(d=>`; ${d.maxText}`).join("")}.
         The median is a drive-weighted descriptive statistic (days with many short drives weigh more); the diamond is km-weighted and comes from the pooled estimator (day-clustered bootstrap, calendar day as the resampling cluster) on its own drive set, so the two markers differ by construction and are not tuned to agree.
+        {D.filter(d=>d.nShort>0&&d.diamond&&d.hasMed&&d.diamond.est>d.median).map(d=>(<span key={d.label} data-starts-skew="1">{" "}{d.label}: the median is drive-weighted and the pooled ratio {f1(d.diamond.est)} is km-weighted; per-drive rates are right-skewed (P90 {f1(d.p90)} against a median of {f1(d.median)}; {d.nShort} of {d.n} drives are shorter than {d.shortKm} km, where one or two starts read as a high rate), which is consistent with the pooled ratio sitting above the median.</span>))}
         The {D[0]&&D[0].shortKm!=null?D[0].shortKm:2} km mark is a descriptive display threshold, never an exclusion. Spread is shown from {STARTS_MIN_IQR_N} drives on ≥ {STARTS_MIN_IQR_DAYS} days (P10–P90 from {STARTS_MIN_WHISKER_N} drives). raw/ = sha256-verified originals (M366).
       </div>
       </div>
@@ -3587,15 +3588,17 @@ function RegenV2Panel({D,coh,cohName,view,stratum,sel,basis}){
                 const r=p.pick.rows[l], x=xOf(i,k), col=REGEN_STRATUM_COLOR[p.s];
                 if(!r||r.eff==null||!bset(r)) return (<g key={p.s}><title>{tip(l,r,p.s)}</title><rect x={x-(isLine?4:bw/2)} y={PT+ph-10} width={isLine?8:bw} height={10} fill="none" stroke="#cbd5e1" strokeDasharray="3 3"/><text x={x} y={PT+ph-12} textAnchor="middle" fill="#94a3b8" fontSize={6}>{r&&r.status==="failed"?"failed":r&&r.status==="empty"&&r.statusReason&&r.statusReason.indexOf("unsupported")===0?"n/a":"no data"}</text></g>);
                 const thin=r.status==="thin";
+                const grey=thin&&!r.ci95;      // M849 D2: a thin cell without a day interval is drawn grey (not hidden): its level is not an efficiency and rests on too few drives and days
+                const col2=grey?"#94a3b8":col;
                 return (
-                  <g key={p.s}>
+                  <g key={p.s} data-regen-grey={grey?"1":undefined}>
                     <title>{tip(l,r,p.s)}</title>
                     {isLine
-                      ?<circle cx={x} cy={yP(r.eff)} r={thin?2.4:3} fill={thin?"#ffffff":col} stroke={col} strokeWidth={thin?1.2:0} strokeDasharray={thin?"2 1.5":undefined}/>
-                      :<rect x={x-bw/2} y={yP(r.eff)} width={bw} height={Math.max(PT+ph-yP(r.eff),0)} fill={thin?"none":col} stroke={col} strokeWidth={thin?1.5:0} strokeDasharray={thin?"4 3":undefined} opacity={thin?0.7:0.85} rx={2}/>}
+                      ?<circle cx={x} cy={yP(r.eff)} r={thin?2.4:3} fill={thin?"#ffffff":col2} stroke={col2} strokeWidth={thin?1.2:0} strokeDasharray={thin?"2 1.5":undefined}/>
+                      :<rect x={x-bw/2} y={yP(r.eff)} width={bw} height={Math.max(PT+ph-yP(r.eff),0)} fill={thin?"none":col2} stroke={col2} strokeWidth={thin?1.5:0} strokeDasharray={thin?"4 3":undefined} opacity={thin?0.7:0.85} rx={2}/>}
                     {r.ci95&&(<g stroke="#0f172a" strokeWidth={1}><line x1={x} y1={yP(r.ci95[0])} x2={x} y2={yP(r.ci95[1])}/><line x1={x-2.5} y1={yP(r.ci95[0])} x2={x+2.5} y2={yP(r.ci95[0])}/><line x1={x-2.5} y1={yP(r.ci95[1])} x2={x+2.5} y2={yP(r.ci95[1])}/></g>)}
                     {r.bNat!=null&&(<line x1={x+(isLine?4:bw/2+2)} y1={yP(r.eff-r.bNat)} x2={x+(isLine?4:bw/2+2)} y2={yP(r.eff+r.bNat)} stroke="#b45309" strokeWidth={1.4} strokeDasharray="2 1.5"/>)}
-                    {(<text data-regen-dot-label={isLine?"speed":"bar"} x={x} y={(isLine&&k>0)?yP(r.ci95?r.ci95[0]:r.eff)+9:yP(r.eff)-(r.ci95?Math.max(yP(r.eff)-yP(r.ci95[1]),0)+3:4)} textAnchor="middle" fill="#0f172a" fontSize={isLine?7.5:7} fontWeight={700}>{thin?"~":""}{regenFmt(r.eff,1)}%</text>)}
+                    {(<text data-regen-dot-label={isLine?"speed":"bar"} x={x} y={(isLine&&k>0)?yP(r.ci95?r.ci95[0]:r.eff)+9:yP(r.eff)-(r.ci95?Math.max(yP(r.eff)-yP(r.ci95[1]),0)+3:4)} textAnchor="middle" fill={grey?"#94a3b8":"#0f172a"} fontSize={isLine?7.5:7} fontWeight={700}>{thin?"~":""}{regenFmt(r.eff,1)}%</text>)}
                   </g>
                 );
               })}
@@ -3622,6 +3625,7 @@ function RegenV2Panel({D,coh,cohName,view,stratum,sel,basis}){
       )}
       {live.length>1&&(<div data-regen-note="both" style={{marginTop:6,padding:6,background:"#fef2f2",border:"1px solid #fecaca",borderRadius:6,fontSize:9.5,color:"#7f1d1d"}}>Not a contrast: the two polling strata differ in date, season and temperature, and the logger resolution differs; no difference between them is computed or drawn.</div>)}
       {live.map((p,k)=>p.sb&&p.sb.design&&p.sb.design.days<5?(<div key={p.s} data-regen-note="exploratory" style={{marginTop:6,padding:6,background:"#fffbeb",border:"1px solid #fde68a",borderRadius:6,fontSize:9.5,color:"#78350f"}}>{REGEN_STRATUM_LABEL[p.s]}: exploratory, {p.sb.design.days} calendar day{p.sb.design.days===1?"":"s"} and {p.sb.design.drives} drive{p.sb.design.drives===1?"":"s"} in this selection; no interval is computed. The 5-calendar-day floor governs these totals; the 5-ISO-week floor applies only to the week-block sensitivity and the SOC-standardised view.</div>):null)}
+      <div data-regen-note="levels" style={{marginTop:6,padding:6,background:"#f8fafc",border:"1px solid #e2e8f0",borderRadius:6,fontSize:9.5,color:"#475569"}}>Reading the levels: the ratio is battery-side charge energy over the kinetic energy lost in decelerations. It does not account for aerodynamic drag, rolling resistance or the potential-energy change, so a level near 100 % is not an efficiency. Grey bars and dots are thin cells without a day interval (below the support floors for samples, drives or days); they are shown for completeness and are exploratory, not results.</div>
       {b6&&(<div data-regen-badge="b6" style={{marginTop:6,padding:6,background:"#fef2f2",border:"1px solid #fecaca",borderRadius:6,fontSize:9.5,color:"#7f1d1d"}}><strong>B6 cadence-invariance check FAILED</strong> ({b6.supportedCellsFailing} of {b6.nSupportedCells} supported cells failed this sampling-rate check, in which the samples within each fast-polled drive are thinned to a slower rate). The bar levels therefore depend on how finely the logger samples. The bracket b_nat shows how much, but it is a sensitivity check on data already seen, not a correction. A direct fast-versus-slow comparison cannot be tested, and the paired-cadence protocol was not run.</div>)}
       {live.map(p=>(
         <Collapsible key={p.s} title={`Cell details – ${REGEN_STRATUM_LABEL[p.s]} (${p.sb.design.drives} drives, ${p.sb.design.days} days)`} subtitle="Estimate, day interval, assumed-mass range, resolution bracket, plateau convention range, support" defaultOpen={false}>
@@ -9425,7 +9429,7 @@ function AuxLoadAmbient() {
   const boot = C.spearmanCorrBoot || {};
   const ci = o => (o && o.ci95) ? `${o.ci95[0]}–${o.ci95[1]}` : "—";
   const bins = C.byAmbientBin || [];
-  const mx = Math.max(...bins.map(b => b.p75Kw || 0), 1);
+  const mx = Math.max(...bins.map(b => Math.max(b.p75Kw || 0, (b.ci95Kw && b.ci95Kw[1]) || 0)), 1);
 
   return (
     <div>
@@ -9439,7 +9443,7 @@ function AuxLoadAmbient() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8, marginBottom: 12 }}>
         <Kpi label="ambient ↔ standstill draw" value={C.spearmanCorr} unit="ρ" color="#dc2626"
              sub={`95% CI ${ci(boot)}`} />
-        <Kpi label="slope" value={C.slopeKwPerC} unit="kW/°C" color="#ea580c" sub="descriptive, not causal" />
+        <Kpi label={C.slopeIsSensitivity ? "linear slope (sensitivity)" : "slope"} value={C.slopeKwPerC} unit="kW/°C" color="#ea580c" sub={C.slopeIsSensitivity ? "one straight line over a non-monotone binned profile; descriptive, not causal" : "descriptive, not causal"} />
         <Kpi label="draw range" value={`${C.standstillDrawRangeKw?.[0]}–${C.standstillDrawRangeKw?.[1]}`} unit="kW" color="#2563eb" sub="across the corpus" />
       </div>
 
@@ -9451,22 +9455,26 @@ function AuxLoadAmbient() {
       </Callout>
 
       {/* draw by ambient bin */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "8px 0 4px 2px", letterSpacing: 0.3 }}>STANDSTILL DRAW by AMBIENT BAND — median ● · IQR bar</div>
+      <div style={{ fontSize: 9, color: "#64748b", margin: "8px 0 4px 2px", letterSpacing: 0.3 }}>STANDSTILL DRAW by AMBIENT BAND — median ● · IQR bar · whisker = day-clustered 95 % interval of the median · * = exploratory (fewer than 10 drives or 5 days) · † = fewer than 10 days, interval marginal</div>
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "8px 10px", marginBottom: 8 }}>
         {bins.map(b => (
           <div key={b.ambientBinC} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-            <span style={{ width: 60, fontSize: 9, color: "#475569", flexShrink: 0 }}>{b.ambientBinC}°C</span>
+            <span style={{ width: 60, fontSize: 9, color: "#475569", flexShrink: 0, opacity: b.supported === false ? 0.6 : 1 }}>{b.ambientBinC}°C{b.supported === false ? " *" : (b.nDays < 10 ? " †" : "")}</span>
             <div style={{ flex: 1, position: "relative", height: 14, background: "#eef2f6", borderRadius: 3 }}>
               <div style={{ position: "absolute", left: `${b.p25Kw / mx * 100}%`, width: `${(b.p75Kw - b.p25Kw) / mx * 100}%`, top: 4, height: 6, background: "#fed7aa", borderRadius: 3 }} />
+              {b.ci95Kw && <div data-aux-ci="1" style={{ position: "absolute", left: `${b.ci95Kw[0] / mx * 100}%`, width: `${(b.ci95Kw[1] - b.ci95Kw[0]) / mx * 100}%`, top: 6, height: 2, background: "#9a3412" }} />}
               <div style={{ position: "absolute", left: `calc(${b.medianKw / mx * 100}% - 3px)`, top: 2, width: 6, height: 10, background: "#ea580c", borderRadius: 2 }} />
             </div>
-            <span style={{ width: 110, fontSize: 9, color: "#ea580c", fontWeight: 700, textAlign: "right" }}>{b.medianKw} kW <span style={{ color: "#94a3b8", fontWeight: 400 }}>n={b.n} · {b.nDays} d</span></span>
+            <span style={{ width: 190, fontSize: 9, color: "#ea580c", fontWeight: 700, textAlign: "right" }}>{b.medianKw} kW <span style={{ color: "#94a3b8", fontWeight: 400 }}>n={b.n} · {b.nDays} d{b.ci95Kw ? ` · ${b.ci95Kw[0]}–${b.ci95Kw[1]}` : ""}</span></span>
           </div>))}
       </div>
 
+      {C.profile && <div data-aux-profile="1" style={{ fontSize: 10, color: "#64748b", lineHeight: 1.6, marginBottom: 6 }}>
+        Binned profile (supported bins only): lowest median {C.profile.minimumMedianKw} kW at {C.profile.minimumBinC} °C, with a colder arm ({C.profile.coldArmBinsC.join(", ")} °C) and a warmer arm ({C.profile.warmArmBinsC.join(", ")} °C). The shape was seen before this view was specified: it is descriptive, not a finding. A bin marked * has fewer than 10 drives or 5 days and is exploratory; a bin marked † rests on fewer than 10 days, so its interval comes from few resampled days and is marginal.
+      </div>}
       <Caveat kind="caution">
         Exploratory, no causality claim — there is no HVAC state channel (AC compressor on/off, fan speed,
-        cabin setpoint), so the correlation cannot be attributed to a specific mechanism. Bins below 15 °C (drives, days): {bins.filter(b => ["<5", "5-10", "10-15"].includes(b.ambientBinC)).map(b => `${b.ambientBinC} °C: ${b.n}, ${b.nDays}`).join("; ") || "none reported"}; nothing below {S.ambientTable?.rangeC?.[0]} °C is logged, and the Cold class is {M294.coldNote}. Single vehicle /
+        cabin setpoint), so the correlation cannot be attributed to a specific mechanism. Bins below 15 °C (drives, days): {bins.filter(b => ["<-5", "-5 to 0", "0-5", "5-10", "10-15"].includes(b.ambientBinC)).map(b => `${b.ambientBinC} °C: ${b.n}, ${b.nDays}`).join("; ") || "none reported"}{(C.omittedBelowReportingMinimum || []).length > 0 && `; not drawn (fewer than 5 drives): ${C.omittedBelowReportingMinimum.map(o => `${o.ambientBinC} °C: ${o.n}, ${o.nDays}`).join("; ")}`}; nothing below {S.ambientTable?.rangeC?.[0]} °C is logged, and the Cold class is {M294.coldNote}. Single vehicle /
         ~single driver — descriptive.
       </Caveat>
     </div>

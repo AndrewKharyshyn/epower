@@ -10,6 +10,11 @@ Status: DRAFT Rev 2, pre-registered before any result; applies the Director revi
 - Stage and stamp: D1 gets an ingestion stage (or a `carried` `STAMP_POLICY` entry plus a line in `tests/synthetic/test_stamp_policy_ondemand.py`, M716 rule). The thermal class is the one cohort definition of M314 (cold / shoulder / warm from the driver-recorded ambient), not a new cut.
 
 
+## Rev 2.1 (2026-12-07, before any M849 result was shown): corrections found while implementing D1
+- The support floor of the aux-load view is the M623 floor (a bin is reported at n >= 5 drives, compared at >= 10 drives on >= 5 days), not the regeneration floors (n >= 200 samples) quoted above; D1 uses the M623 floor.
+- Bin labels are "<-5", "-5 to 0", "0-5" (right-open at the upper edge, so -5.0 falls in "-5 to 0"). The "<-5" bin holds 4 drives on 2 days (the 9 drives on 3 days of the review were counted at <= -5): it is below the reporting minimum, so it is LISTED in `omittedBelowReportingMinimum`, not dropped silently and not shown as a bar.
+- No new ingestion stage: `auxLoadAmbient` is rebuilt by the arrays build at every ingestion and carries its own stamp; the splice tool `tools/m849_aux_splice.py` applies the change once, with the control (the same builder at the pre-M849 edges reproduces the stored block exactly).
+
 ## D1. Sub-zero bins in the HV aux/climate load view (`auxLoadAmbient`)
 Current bins stop at "<5": 42 drives on 7 days start below 0 C (9 drives on 3 days at <= -5 C) and are pooled with 0-5 C. New bins "<-5", "-5 to 0", "0 to 5" (ambient, C; edges fixed here, before any result) with the existing support floors (n >= 200 and >= 10 drives on >= 5 days; below them the bin is exploratory and says so); the single OLS slope (0.0141 kW/C) is replaced by the binned profile with the minimum and both arms shown (the profile is V-shaped: minimum about 0.86 kW at 10-15 C); the linear slope is kept as a labelled sensitivity. Day-clustered percentile bootstrap (seed 42, 4000 draws), n drives and days per bin. Primary reading: the binned medians with intervals; no inferential claim about the V-shape. Accept D1 if every displayed bin carries its n, drives and days and the pre-existing bins reproduce their stored values on the same drives (known-answer control); reject if the new bins change the pre-existing ones.
 
