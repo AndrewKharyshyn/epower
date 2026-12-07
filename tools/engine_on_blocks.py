@@ -4,7 +4,8 @@ and the strict comparison `rpm > thr`. _RawAccum calls them at ENGINE_ON_STORED_
 Array semantics are those of the former inline code: NaN is never engine-on; the grid kernel returns run lengths of the contiguous engine-on runs on the 1 Hz grid (NaN breaks a run); native-row kernels use native rows."""
 import numpy as np
 
-ENGINE_ON_STORED_RPM = 300      # the stored (legacy) engine-on gate of _RawAccum; the project rule (rpm > 400) is tools/engine_on_rule.py
+ENGINE_ON_STORED_RPM = 400      # M845: the stored engine-on gate of _RawAccum is now the project rule (tools/engine_on_rule.THRESHOLD_RPM, mirrored here because this module is path-imported without tools/ on sys.path); a test pins equality
+LEGACY_STORED_RPM = 300         # the pre-M845 stored gate (labelled sensitivity only)
 GRID_VERSION = "M543-floor-to-second-mean"
 
 

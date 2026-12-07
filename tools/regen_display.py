@@ -466,11 +466,11 @@ def build(workers=5, arrays=None):
                         "note": "the pre-registered cadence-invariance check B6 (fast-polled drives against their thinned version) FAILED; shown beside the display; the condition (2) of M441 Rev 2.2 is not discharged (M446 Rev 1.1 D1)"},
         "gates": gates,
         "label": "cadence-stratified native apparent battery-side KE recovery (assumed masses), resolution-conditional; fast-polled and slow-polled drives are not comparable; not a correction of the legacy values",
-        "reading": ("Native v2 apparent KE recovery (ratio of sums over engine-off deceleration intervals, assumed class masses, 300 rpm engine-off proxy) for each polling stratum separately. A level depends on the logger's sampling "
+        "reading": ("Native v2 apparent KE recovery (ratio of sums over engine-off deceleration intervals, assumed class masses, engine-off proxy rpm <= 400) for each polling stratum separately. A level depends on the logger's sampling "
                     "resolution; the resolution bracket b_nat is the largest change of the cell value when the drives of the stratum are thinned (fast-polled by 2 and 3, slow-polled by 2). The day-clustered interval, the assumed-mass range, "
                     "the resolution bracket and the plateau convention range are separate and are never combined. The two strata differ in date, season and temperature and are not contrasted; the fast-versus-slow comparison of M442 (G2) is not testable "
                     "and the paired-cadence protocol PCL-1 was not run. Observed uses the actual SOC mix; SOC-standardized uses one common reference mix over the stated common-support bands and adjusts for SOC composition only."),
-        "disclosures": ["engine off is the RPM <= 300 proxy; assumed class masses; the field name eff is a label for the apparent KE recovery ratio, not an efficiency",
+        "disclosures": ["engine off is the RPM <= 400 proxy (the unified engine On/Off rule, M845); assumed class masses; the field name eff is a label for the apparent KE recovery ratio, not an efficiency",
                         "temperature, SOC, speed, demand, day, season and the polling stratum are confounded in the logged data; all values are unadjusted and descriptive",
                         "the cadence-invariance study B6 FAILED for the fast-polled stratum; the M442 gate G2 is not testable; PCL-1 was not run",
                         "the 0-10 km/h and >= 130 km/h speed bins are in the payload only (payloadOnly)"],

@@ -2,55 +2,36 @@
  "stage": "cloud_auxiliary",
  "spec": "analyses/M746_spec.md Rev 5",
  "verified": false,
- "startedAt": "2026-12-06T13:56:23+0200",
+ "startedAt": "2026-12-07T10:39:03+0200",
  "tools": {
   "import": {
    "status": "skipped_no_new_input"
   },
   "coverage": {
-   "status": "skipped_up_to_date",
-   "fingerprint": "ce4de0dd9c8c3b7301ca3587bb14208741c406073a741c5a35cabc86dfc4b29b",
-   "outputs": {
-    "M729_cloud_coverage.csv": "b6fcc8a4cfbf8b83ae7dcadaf1726e15f7e5f969c2c85ca277461485a3a75b65",
-    "M729_cloud_gaps.csv": "b18349bc573036eb0da626326cb17d5e6315b241207937151101390e0b874d72",
-    "M729_cloud_brief.json": "3c63829a2ea720e4c6a84c35ec620615967f2b932116e34a79d5e1e0030094f6"
-   },
-   "promotedTo": "analyses/cloud_retests/coverage_ce842f32"
+   "status": "skipped_no_store"
   },
   "clock_offset": {
-   "status": "skipped_up_to_date",
-   "fingerprint": "e81e422b591e4f89a25c8f6241a4c4ecfc461264bf473dea0698d2c678bbddc6",
-   "outputs": {
-    "M730_clock_offset.json": "3c7721816267eee15f354de6b7e98f62b7e2ee8160b5bf012d611cff2f3109b1",
-    "M730_clock_offset_drives.csv": "da9000621d6cae5053b8f3bcbad2ed9239a83a3a617e950a14e712793fcf9939"
-   },
-   "promotedTo": "analyses/cloud_retests/clock_offset_ce842f32"
+   "status": "skipped_no_store"
   },
   "tyre": {
-   "status": "skipped_up_to_date",
-   "fingerprint": "7a63e6267a02064f8fe3592ab50c729f3c31ec7f89f5041ec2eebde5897e973a",
-   "outputs": {
-    "M733_tyre_pressure.json": "50d412a5e0fb3ae991df0d00b32ade0f449d4ae0fc3df1c1b72c34e7e2d90546",
-    "M733_tyre_snapshots.csv": "f98f92221baedbf176fcf4b5895f366c530bbfe8725b06ce5e54b6f2acb81b20"
-   },
-   "promotedTo": "analyses/cloud_retests/tyre_ce842f32"
+   "status": "skipped_no_store"
   },
   "thermal": {
-   "status": "skipped_pinned_master"
+   "status": "skipped_no_store"
   },
   "grade": {
-   "status": "skipped_pinned_master"
+   "status": "skipped_no_store"
   },
   "grade_shares": {
-   "status": "skipped_no_dem"
+   "status": "skipped_no_store"
   },
   "unlogged": {
-   "status": "skipped_pinned_master"
+   "status": "skipped_no_store"
   }
  },
  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
  "integrity": {
   "protectedUnchanged": true
  },
- "finishedAt": "2026-12-06T13:56:24+0200"
+ "finishedAt": "2026-12-07T10:39:19+0200"
 }

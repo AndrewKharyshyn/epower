@@ -4,17 +4,17 @@
  "sites": [
   {
    "file": "compute_summary_arrays.py",
-   "anchor": "eng_off = rp <= 300",
-   "family": "regen-proxy-300",
-   "rule": "engine-off proxy rpm <= 300 (owner decision 2026-10-14 (g)); NaN policy per site",
-   "migration": "none (decision g)"
+   "anchor": "eng_off = rp <= self.off_proxy_rpm",
+   "family": "regen-proxy-400",
+   "rule": "engine-off proxy rpm <= 400 (the project rule, tools/engine_on_rule.ENGINE_OFF_PROXY_RPM); M845 owner decision 2026-12-06 reverses decision (g) of 2026-10-14; NaN policy per site",
+   "migration": "done M845 (the constructor argument off_proxy_rpm defaults to the rule; 300 only in the labelled regenSensitivity300 run)"
   },
   {
    "file": "compute_summary_arrays.py",
-   "anchor": "on = np.nan_to_num(er, nan=0.0) > 300     # NaN -> off bound",
-   "family": "event-onset-300",
-   "rule": "RPM onset (> 300 rpm, run >= 2 s; NaN = off); keeps its own name (Director Q3)",
-   "migration": "none (event detector)"
+   "anchor": "on = np.nan_to_num(er, nan=0.0) > self.onset_rpm",
+   "family": "event-onset-400",
+   "rule": "RPM onset (> 400 rpm, run >= 2 s; NaN = off) reads tools/engine_on_rule.ONSET_RPM; M845 owner decision 2026-12-06 supersedes Director Q3 of M539",
+   "migration": "done M845"
   },
   {
    "file": "compute_summary_arrays.py",
@@ -46,24 +46,24 @@
   },
   {
    "file": "compute_summary_arrays.py",
-   "anchor": "rpm<=300 (engine off/idle) & speed>3 km/h & deceleration>0 &",
-   "family": "regen-proxy-300",
+   "anchor": "rpm<=400 (engine-off proxy; M845 unified threshold) & speed>3 km/h & deceleration>0 &",
+   "family": "regen-proxy-400",
    "rule": "text only inside a regen description",
-   "migration": "none (decision g)"
+   "migration": "done M845"
   },
   {
    "file": "compute_summary_arrays.py",
-   "anchor": "eng_off = _np.nan_to_num(rpm, nan=9999.0) <= 300  # regenByZ",
-   "family": "regen-proxy-300",
-   "rule": "engine-off proxy rpm <= 300 (owner decision 2026-10-14 (g)); NaN policy per site",
-   "migration": "none (decision g)"
+   "anchor": "eng_off = _np.nan_to_num(rpm, nan=9999.0) <= ENGINE_OFF_PROXY_RPM",
+   "family": "regen-proxy-400",
+   "rule": "engine-off proxy rpm <= 400 (the project rule, tools/engine_on_rule.ENGINE_OFF_PROXY_RPM); M845 owner decision 2026-12-06 reverses decision (g) of 2026-10-14; NaN policy per site",
+   "migration": "done M845"
   },
   {
    "file": "compute_summary_arrays.py",
-   "anchor": "eng_off = np.nan_to_num(rpm, nan=9999.0) <= 300  # regenByZo",
-   "family": "regen-proxy-300",
-   "rule": "engine-off proxy rpm <= 300 (owner decision 2026-10-14 (g)); NaN policy per site",
-   "migration": "none (decision g)"
+   "anchor": "eng_off = np.nan_to_num(rpm, nan=9999.0) <= ENGINE_OFF_PROXY_RPM",
+   "family": "regen-proxy-400",
+   "rule": "engine-off proxy rpm <= 400 (the project rule, tools/engine_on_rule.ENGINE_OFF_PROXY_RPM); M845 owner decision 2026-12-06 reverses decision (g) of 2026-10-14; NaN policy per site",
+   "migration": "done M845"
   },
   {
    "file": "compute_summary_arrays.py",
@@ -158,10 +158,10 @@
   },
   {
    "file": "tools/engine_start_rate.py",
-   "anchor": "rpm > 300 (NaN = off), run-length encoded, only runs >= MIN_",
-   "family": "doc-300",
+   "anchor": "rpm > 400 (NaN = off; M845, was 300), run-length encoded, only runs >= MIN_",
+   "family": "doc-400",
    "rule": "text only (docstring / language)",
-   "migration": "wave2"
+   "migration": "done M845"
   },
   {
    "file": "tools/fuel_analytics2.py",
@@ -200,10 +200,10 @@
   },
   {
    "file": "tools/m440_regen_sens.py",
-   "anchor": "eng_off = rp <= 300",
-   "family": "regen-proxy-300",
-   "rule": "engine-off proxy rpm <= 300 (owner decision 2026-10-14 (g)); NaN policy per site",
-   "migration": "none (decision g)"
+   "anchor": "eng_off = rp <= _EOR.ENGINE_OFF_PROXY_RPM",
+   "family": "regen-proxy-400",
+   "rule": "engine-off proxy rpm <= 400 (the project rule, tools/engine_on_rule.ENGINE_OFF_PROXY_RPM); M845 owner decision 2026-12-06 reverses decision (g) of 2026-10-14; NaN policy per site",
+   "migration": "done M845"
   },
   {
    "file": "tools/rpm_opt_band.py",
@@ -229,15 +229,15 @@
   {
    "file": "tools/engine_start_rate.py",
    "anchor": "on300 = np.nan_to_num(hz[\"eng_rpm\"].values, nan=0.0) > 300",
-   "family": "event-onset-300",
-   "rule": "containment check of the M546 count-only onset sensitivity: every > 400 run lies inside a > 300 run of the detector of record (RPM onset keeps its own name) ; the detector itself is now onsets(hz, thr=300) (thr is an argument, default 300 = the detector of record; thr=400 is the count-only sensitivity)",
-   "migration": "none (event detector)"
+   "family": "doc-300",
+   "rule": "containment check of the M845 onset sensitivity: every > 400 run (the detector of record) lies inside a > 300 run (the labelled former detector); thr is the argument of onsets(hz, thr), default ONSET_RPM",
+   "migration": "done M845"
   },
   {
    "file": "tools/engine_start_rate.py",
-   "anchor": "res[\"onsetSensitivity400\"] = {\"name\"",
-   "family": "doc-400",
-   "rule": "text only (name of the count-only onset sensitivity at rpm > 400, never displayed)",
+   "anchor": "res[\"onsetSensitivity300\"] = {\"name\"",
+   "family": "doc-300",
+   "rule": "text only (name of the count-only onset sensitivity at the FORMER rpm > 300, never displayed; M845)",
    "migration": "none"
   },
   {
@@ -266,21 +266,21 @@
    "anchor": "RPM_OFF = 300.0",
    "family": "regen-proxy-300",
    "rule": "engine-off proxy rpm < 300 (owner decision 2026-10-14 (g)); used for the standstill torque noise floor tau0 and the engine-off subset of the current-sign check of the reverse-episode analysis (M698); not an engine-on definition for any published figure; NaN policy: a sample without an aligned rpm is excluded",
-   "migration": "none (decision g)"
+   "migration": "M846 (spec A re-derives the reverse analysis and takes the engine-off subset from the unified proxy; the stored reverseInference payload is not recomputed in M845 and is labelled)"
   },
   {
    "file": "tools/reverse_mask.py",
    "anchor": "RPM_OFF = 300.0",
    "family": "regen-proxy-300",
    "rule": "engine-off proxy rpm < 300 (owner decision 2026-10-14 (g)); used for the standstill torque noise floor tau0 and the engine-off subset of the current-sign check of the reverse-episode analysis (M698); not an engine-on definition for any published figure; NaN policy: a sample without an aligned rpm is excluded",
-   "migration": "none (decision g)"
+   "migration": "M846 (as tools/reverse_tau0.py)"
   },
   {
    "file": "tools/start_hazard.py",
-   "anchor": "rpm = hz[\"rpm\"].values; off = ~(np.nan_to_num(rpm) > 300)",
-   "family": "event-onset-300",
-   "rule": "RPM onset (> 300 rpm, run >= 2 s; NaN = off) is the event of the M701 hazard and engine-off (rpm <= 300) is its risk state; the detector of record (RPM onset keeps its own name); NaN seconds are not at risk",
-   "migration": "none (event detector)"
+   "anchor": "rpm = hz[\"rpm\"].values; off = ~(np.nan_to_num(rpm) > ONSET_RPM)",
+   "family": "event-onset-400",
+   "rule": "RPM onset (> 400 rpm, run >= 2 s; NaN = off) is the event of the M701 hazard and engine-off (rpm <= 400) is its risk state; reads tools/engine_on_rule.ONSET_RPM (M845); NaN seconds are not at risk",
+   "migration": "done M845"
   },
   {
    "file": "tools/start_hazard_feasibility.py",
@@ -351,11 +351,47 @@
    "family": "rule-400",
    "rule": "engine-on / engine-off rule rpm 400 as in the master pipeline (engine-off = known rpm <= 400 debounced 3 s, engine-on = rpm > 400); display of example traces (M795), no new threshold",
    "migration": "none"
+  },
+  {
+   "file": "compute_summary_arrays.py",
+   "anchor": "rpm<=400 (engine-off proxy; M845 unified threshold) & speed>3 km/h & deceleration>0 & target",
+   "family": "regen-proxy-400",
+   "rule": "text only inside a regen description",
+   "migration": "done M845"
+  },
+  {
+   "file": "tools/engine_start_rate.py",
+   "anchor": "from engine_on_rule import ONSET_RPM",
+   "family": "doc-400",
+   "rule": "import of the one onset threshold (comment mentions rpm > 400)",
+   "migration": "done M845"
+  },
+  {
+   "file": "tools/m440_regen_sens.py",
+   "anchor": "unified engine-off proxy (rpm <= 400)",
+   "family": "regen-proxy-400",
+   "rule": "comment",
+   "migration": "done M845"
+  },
+  {
+   "file": "tools/regen_v2.py",
+   "anchor": "import engine_on_rule as _EOR",
+   "family": "regen-proxy-400",
+   "rule": "import of the one engine-off proxy threshold (comment mentions rpm <= 400)",
+   "migration": "done M845"
+  },
+  {
+   "file": "tools/start_hazard.py",
+   "anchor": "from engine_on_rule import ONSET_RPM",
+   "family": "event-onset-400",
+   "rule": "import of the one onset threshold (comment mentions rpm > 400)",
+   "migration": "done M845"
   }
  ],
  "knownBoundaryNotes": [
   "compute_drive_summary_v6.py: the EV mask for torque uses fillna(0) < 400 while the EV debounce uses <= 400 (they differ only at exactly 400 rpm; 0.015 h in the corpus); not changed in wave 1",
   "engineStateMachine uses rpm >= 400 for 'low' (_ESM_EDGES), engine_runtime uses > 400: harmonised in wave 2",
-  "M545 G0: the four stored _RawAccum engine-on gates (engineOnDuration, engineOnBySpeed, turbo, hvcTurbo) now call the pure kernels of tools/engine_on_blocks.py with ENGINE_ON_STORED_RPM = 300 (stored payload byte-identical); the threshold argument is not a literal, so these sites no longer match the tripwire."
+  "M545 G0: the four stored _RawAccum engine-on gates (engineOnDuration, engineOnBySpeed, turbo, hvcTurbo) now call the pure kernels of tools/engine_on_blocks.py with ENGINE_ON_STORED_RPM = 300 (stored payload byte-identical); the threshold argument is not a literal, so these sites no longer match the tripwire.",
+  "M845 (owner 2026-12-06): the RPM onset detector, the start hazard, the regen engine-off proxy and the stored engine-on gate (ENGINE_ON_STORED_RPM) now read the one rule threshold (rpm > 400, strict; engine-off proxy rpm <= 400). Former 300 values live only in labelled sensitivity keys (onsetSensitivity300, regenSensitivity300). Reverse-episode tools (tools/reverse_tau0.py, tools/reverse_mask.py, RPM_OFF = 300) are not an engine-on definition of any published figure and follow in M846."
  ]
 }

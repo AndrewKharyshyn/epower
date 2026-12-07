@@ -1,0 +1,241 @@
+{
+ "milestone": "M845",
+ "kind": "directorPreMergeChecks",
+ "a_starts": {
+  "pooled_all": {
+   "previous": [
+    75.50534,
+    [
+     69.35978,
+     83.15334
+    ]
+   ],
+   "now": [
+    79.64527,
+    [
+     73.33816,
+     87.41336
+    ]
+   ],
+   "nowInsidePreviousCi": true,
+   "previousInsideNowCi": true
+  },
+  "pooled_warm": {
+   "previous": [
+    73.70901,
+    [
+     66.89276,
+     82.61162
+    ]
+   ],
+   "now": [
+    77.96098,
+    [
+     70.92336,
+     87.16747
+    ]
+   ],
+   "nowInsidePreviousCi": true,
+   "previousInsideNowCi": true
+  },
+  "pooled_shoulder": {
+   "previous": [
+    79.29531,
+    [
+     66.50898,
+     97.32145
+    ]
+   ],
+   "now": [
+    83.32805,
+    [
+     69.82852,
+     101.94079
+    ]
+   ],
+   "nowInsidePreviousCi": true,
+   "previousInsideNowCi": true
+  },
+  "pooled_cold": {
+   "previous": [
+    83.00669,
+    [
+     69.94134,
+     104.20269
+    ]
+   ],
+   "now": [
+    86.35001,
+    [
+     73.53314,
+     108.18278
+    ]
+   ],
+   "nowInsidePreviousCi": true,
+   "previousInsideNowCi": true
+  },
+  "byType": {
+   "Urban": {
+    "previousAvg": 101,
+    "nowAvg": 103,
+    "previousMedian": 88.6,
+    "nowMedian": 90.9
+   },
+   "Mixed": {
+    "previousAvg": 70,
+    "nowAvg": 74,
+    "previousMedian": 69.8,
+    "nowMedian": 71.4
+   },
+   "Mixed Highway": {
+    "previousAvg": 76,
+    "nowAvg": 81,
+    "previousMedian": 67.3,
+    "nowMedian": 75.2
+   },
+   "Highway": {
+    "previousAvg": 46,
+    "nowAvg": 49,
+    "previousMedian": 41.2,
+    "nowMedian": 43.8
+   }
+  },
+  "orderPreviousByMedian": [
+   "Urban",
+   "Mixed",
+   "Mixed Highway",
+   "Highway"
+  ],
+  "orderNowByMedian": [
+   "Urban",
+   "Mixed Highway",
+   "Mixed",
+   "Highway"
+  ],
+  "orderPreviousByAvg": [
+   "Urban",
+   "Mixed Highway",
+   "Mixed",
+   "Highway"
+  ],
+  "orderNowByAvg": [
+   "Urban",
+   "Mixed Highway",
+   "Mixed",
+   "Highway"
+  ],
+  "byClassNow": {
+   "urban": {
+    "est": 100.20854,
+    "ci95": [
+     94.0359,
+     106.88376
+    ],
+    "nTrips": 694,
+    "nDays": 141,
+    "support": "ci",
+    "nStarts": 3873,
+    "km": 3864.9
+   },
+   "mixed": {
+    "est": 75.22218,
+    "ci95": [
+     66.62386,
+     84.32705
+    ],
+    "nTrips": 35,
+    "nDays": 29,
+    "support": "ci",
+    "nStarts": 711,
+    "km": 945.2
+   },
+   "mixed_highway": {
+    "est": 82.5561,
+    "ci95": [
+     74.27605,
+     92.02262
+    ],
+    "nTrips": 39,
+    "nDays": 28,
+    "support": "ci",
+    "nStarts": 2921,
+    "km": 3538.2
+   },
+   "highway": {
+    "est": 51.1566,
+    "ci95": [
+     42.95983,
+     61.00264
+    ],
+    "nTrips": 23,
+    "nDays": 14,
+    "support": "ci",
+    "nStarts": 1537,
+    "km": 3004.5
+   }
+  },
+  "byClassPrevious": {
+   "urban": {
+    "est": 97.54356,
+    "ci95": [
+     91.76791,
+     103.81204
+    ],
+    "nTrips": 694,
+    "nDays": 141,
+    "support": "ci",
+    "nStarts": 3770,
+    "km": 3864.9
+   },
+   "mixed": {
+    "est": 72.04824,
+    "ci95": [
+     64.48524,
+     79.69994
+    ],
+    "nTrips": 35,
+    "nDays": 29,
+    "support": "ci",
+    "nStarts": 681,
+    "km": 945.2
+   },
+   "mixed_highway": {
+    "est": 76.25346,
+    "ci95": [
+     68.81508,
+     84.63744
+    ],
+    "nTrips": 39,
+    "nDays": 28,
+    "support": "ci",
+    "nStarts": 2698,
+    "km": 3538.2
+   },
+   "highway": {
+    "est": 47.36229,
+    "ci95": [
+     39.86351,
+     56.42981
+    ],
+    "nTrips": 23,
+    "nDays": 14,
+    "support": "ci",
+    "nStarts": 1423,
+    "km": 3004.5
+   }
+  }
+ },
+ "b_d_regenStatus": {
+  "nSharedCells": 3378,
+  "nStatusChanged": 77,
+  "transitions": {
+   "empty->failed": 23,
+   "failed->thin": 38,
+   "thin->supported": 16
+  },
+  "nDowngrades": 0,
+  "nUpgrades": 77,
+  "nSupportedLevelCellsOutsidePreviousCi": 0,
+  "note": "cells with a status change change the displayed wording (supported level / thin exploratory / below support): the pre-registered stop rule (spec section 5, change 2) reads 'changes its wording-ladder rung'; reported for the owner"
+ }
+}

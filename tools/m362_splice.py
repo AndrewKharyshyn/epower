@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """M362 (spec analyses/M362_spec.md): distribution summary of the per-drive engine-start rate (RPM onsets per 100 km) per drive class, spliced additively into
 engineStartsByType and seasonalCharts.charts.EngineStartsByType.data.{all,warm,shoulder}.
-Detector = tools/engine_start_rate (RPM > 300, 1 Hz grid, runs >= MIN_ENGINE_START_S). KNOWN ANSWER (a mismatch STOPS): per class and cohort the per-drive rates reproduce the stored
+Detector = tools/engine_start_rate (RPM > 400 since M845, was 300; 1 Hz grid, runs >= MIN_ENGINE_START_S). KNOWN ANSWER (a mismatch STOPS): per class and cohort the per-drive rates reproduce the stored
 lo / hi / avg (rounded as the pipeline rounds them) and the recomputed pooled rate agrees with engineStartRate.byClass[*].est (all) within 0.05 (report only: M343 is on the canonical-clean drive set, this chart on all classed drives with distance > 0, so n differs, see check JSON). New fields only: n, nDays, p10, p25, median, p75, p90 (numpy linear / type 7),
 nShort (distance < SHORT_KM = descriptive display threshold, never an exclusion), shortKm, maxDrive, maxKm. NO pooled field is written: the chart's pooled diamond binds to engineStartRate.byClass (M343) only. lo/hi/avg and every other key are byte-identical (deep-diff allow-list). Reads the pipeline frame cache; never writes the master.
 Modes: --check (writes analyses/M362_check.json, no payload write) | --splice. Usage: python tools/m362_splice.py --check|--splice"""
@@ -17,6 +17,7 @@ import engine_start_rate as E
 ARR = os.path.join(ROOT, "summary_arrays.json")
 OUT = os.path.join(ROOT, "analyses", "M362_check.json")
 SHORT_KM = 2.0
+CLEAN = set()
 canon = lambda o: json.dumps(o, sort_keys=True, ensure_ascii=False, default=float)
 
 
@@ -60,6 +61,8 @@ def main():
     dm = pd.read_csv("drive_master.csv", low_memory=False)
     reg = pd.read_csv("seasonal_drive_master.csv", low_memory=False)[["file", "thermal_regime"]]
     pdv = per_drive(dm).merge(reg, on="file", how="left")
+    global CLEAN
+    CLEAN = set(dm.loc[~C._canonical_bad(dm).values, "file"])      # M845: canonical-clean files (the M343 set)
     subsets = {"all": pdv, "warm": pdv[pdv.thermal_regime == "warm"], "shoulder": pdv[pdv.thermal_regime == "shoulder"]}
     stored = {"all": A["engineStartsByType"], **{m: A["seasonalCharts"]["charts"]["EngineStartsByType"]["data"][m] for m in ("warm", "shoulder")}}
     res = {"milestone": "M362", "mode": mode, "nDrives": int(len(pdv)), "control": {"knownAnswerMismatches": [], "pooledVsM343": {}}, "summary": {}}
@@ -80,7 +83,9 @@ def main():
         g = pdv[pdv.cls == ck]; gl = g[g.km >= SHORT_KM]
         est = (A.get("engineStartRate", {}).get("byClass", {}).get(ck) or {}).get("est")
         pooled = float(g["n"].sum() / g["km"].sum() * 100.0)
-        res["control"]["pooledVsM343"][ck] = {"pooledRecomputed": round(pooled, 3), "M343": est, "nHere": int(len(g)), "nM343": (A.get("engineStartRate", {}).get("byClass", {}).get(ck) or {}).get("nTrips"), "ok": est is not None and abs(pooled - est) <= 0.05}
+        gc = g[g.file.isin(CLEAN)]                      # M845: the control compares on the canonical-clean set M343 uses (the chart itself keeps all classed drives); at the unified threshold the two extra non-clean urban drives moved the all-classed pooled rate by 0.06
+        pooled_c = float(gc["n"].sum() / gc["km"].sum() * 100.0)
+        res["control"]["pooledVsM343"][ck] = {"pooledRecomputed": round(pooled, 3), "pooledCanonClean": round(pooled_c, 3), "M343": est, "nHere": int(len(g)), "nClean": int(len(gc)), "nM343": (A.get("engineStartRate", {}).get("byClass", {}).get(ck) or {}).get("nTrips"), "ok": est is not None and abs(pooled_c - est) <= 0.05}
         sens[ck] = {"nShort": int((g.km < SHORT_KM).sum()), "shortShare": round(float((g.km < SHORT_KM).mean()), 3), "median": round(float(g.rate.median()), 1), "pooled": round(pooled, 2),
                     "medianExcludingShort": round(float(gl.rate.median()), 1) if len(gl) else None, "pooledExcludingShort": round(float(gl.n.sum() / gl.km.sum() * 100.0), 2) if len(gl) else None, "nExcludingShort": int(len(gl))}
     res["sensitivityExcludingShort"] = sens
@@ -106,6 +111,8 @@ def main():
                     assert k in NEWK and path.endswith("]"), (path, k)
                     continue
                 assert k in b, (path, k)
+                if k in NEWK and path.endswith("]"):
+                    continue                # M845: the additive per-class distribution keys are recomputed (values change with the onset threshold); only these may differ
                 walk(a[k], b[k], f"{path}/{k}")
         elif isinstance(a, list) and isinstance(b, list):
             assert len(a) == len(b), path

@@ -1,7 +1,17 @@
 {
  "nPreviousLeaves": 355213,
- "nLost": 0,
- "expectedByRule": {},
+ "nLost": 76,
+ "expectedByRule": {
+  "m845-regen-study-recomputed-stamp": 1,
+  "m845-regen-study-recomputed-stamp-basis": 1,
+  "m845-engine-on-rule-separate-names": 2,
+  "m845-onset-sensitivity-renamed": 38,
+  "m845-stored-basis-removed": 12,
+  "m845-regenV2H-row-flagAbove100": 3,
+  "m466-regen-narrative-thin": 6,
+  "m466-regen-row-flagAbove100": 3,
+  "m466-regen-row-ciSuppressed": 10
+ },
  "nUnexpected": 0,
  "unexpected": [],
  "previous": "git:HEAD",
@@ -139,6 +149,12 @@
   "m834-stamp-carried-to-computed-basisNDrives",
   "m834-gradeClassShares-step-count-keys",
   "m842-crosschecks-carriednotes",
-  "m842-crosschecks-x3-sourcesha"
+  "m842-crosschecks-x3-sourcesha",
+  "m845-onset-sensitivity-renamed",
+  "m845-engine-on-rule-separate-names",
+  "m845-regen-study-recomputed-stamp",
+  "m845-regen-study-recomputed-stamp-basis",
+  "m845-stored-basis-removed",
+  "m845-regenV2H-row-flagAbove100"
  ]
 }

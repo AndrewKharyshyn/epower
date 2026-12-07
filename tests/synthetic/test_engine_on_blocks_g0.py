@@ -104,5 +104,5 @@ assert len(lo) == 5 and len(hi) == 5 and lo.sum() > hi.sum()      # 1 run split 
 
 # _RawAccum wiring
 import compute_summary_arrays as C
-assert C.ENGINE_ON_STORED_RPM == 300 and C._RawAccum().eng_on_rpm == 300 and C._RawAccum(eng_on_rpm=400).eng_on_rpm == 400
-print("OK test_engine_on_blocks_g0: 300 random frames kernel == frozen inline code, strict boundary, taxonomy, _RawAccum default 300")
+assert C.ENGINE_ON_STORED_RPM == 400 and C._RawAccum().eng_on_rpm == 400 and C._RawAccum(eng_on_rpm=300).eng_on_rpm == 300      # M845: the stored gate is the project rule
+print("OK test_engine_on_blocks_g0: 300 random frames kernel == frozen inline code, strict boundary, taxonomy, _RawAccum default 400 (M845)")

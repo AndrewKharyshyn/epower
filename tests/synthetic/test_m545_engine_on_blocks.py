@@ -66,7 +66,7 @@ d = A["engineOnDurationRule"]["detail"]["pooled"]
 assert all(v["nDays"] >= 1 and v["nDrives"] >= 1 for v in d.values()) and all((v["medianCi95"] is None) == (v["nDays"] < 2) for v in d.values())
 assert A["engineOnBySpeedRule"]["detail"]["pooled"]["nDrives"] == A["engineOnDrives"]
 assert sum(z["onRows"] for z in A["engineOnBySpeedRule"]["detail"]["pooled"]["zones"]) > 0 and all(z["ci95"] for z in A["engineOnBySpeedRule"]["detail"]["pooled"]["zones"])
-assert all("stored basis (rpm > 300, native rows)" == v["label"] for v in A["hvcTurboActivityRule"]["storedBasis"].values())
+assert "storedBasis" not in A["hvcTurboActivityRule"]      # M845: the stored block carries the same rule, no separate 300 share
 # cohort lists have the stored shape
 assert set(A["turboByRpmRule"]["pooled"][0]) == set(A["turboByRpm"][0]) and set(A["engineOnBySpeedRule"]["pooled"][0]) == set(A["engineOnBySpeed"][0]) and set(A["engineOnDurationRule"]["pooled"][0]) == set(A["engineOnDuration"][0])
 
@@ -76,13 +76,13 @@ assert "function engineOnBlockRule(key)" in src and "b.rule.thresholdRpm===400" 
 assert sum(len(re.findall(r"S\[key\]|S\.(?:engineOnDurationRule|engineOnBySpeedRule|turboByRpmRule|turboBySpeedCtxRule|hvcTurboActivityRule)", l)) for l in src.split("\n") if not l.strip().startswith("//")) == 1       # one direct reader: the accessor
 assert 'cohortOrRule("EngineOnDuration"' in src and 'cohortOrRule("EngineOnBySpeed"' in src and 'cohortOrRule("TurboByRpm"' in src
 assert 'engineOnBlockRule("turboBySpeedCtxRule")' in src and 'engineOnBlockRule("hvcTurboActivityRule")' in src
-assert "stored basis (rpm > 300" in src or "sb.label" in src
-assert "run-boundary re-definition, deterministic, same data" in src and "not the rpm &gt; 400 rule" in src
-assert 'stored basis, rpm > 300' in src
+assert "stored basis (rpm > 300" not in src      # M845: the former stored basis wording is retired
+assert "run-boundary re-definition" not in src and "not the rpm &gt; 400 rule" in src
+assert 'stored basis, rpm > 300' not in src
 # ---- crosscheck_events: the aux side uses the same kernels and gate as the primary side ----
 cc = open("crosscheck_events.py", encoding="utf-8").read()
 assert "csa._RawAccum(eng_on_rpm=csa.ENGINE_ON_STORED_RPM)" in cc and "Engine-on basis (M545)" in cc
-assert C._RawAccum().eng_on_rpm == C.ENGINE_ON_STORED_RPM == 300
+assert C._RawAccum().eng_on_rpm == C.ENGINE_ON_STORED_RPM == 400      # M845: the stored gate is the project rule
 import inspect
 assert "_RawAccum()" in inspect.getsource(C.build_summary_arrays) or "_RawAccum()" in open("compute_summary_arrays.py", encoding="utf-8").read()
 # ---- language ----

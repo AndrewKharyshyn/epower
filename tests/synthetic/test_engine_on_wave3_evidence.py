@@ -17,10 +17,10 @@ assert W.classify_runs(np.array([0, 1, 1, 0], dtype=bool), np.array([0, 0, 0, 0]
 # tools/engine_on_blocks.py), so the tool is ARCHIVAL (its recorded outputs are the M544 evidence); the registry anchors must be absent from the live source and the constant must be 300
 import compute_summary_arrays as C
 src = inspect.getsource(C._RawAccum)
-assert C.ENGINE_ON_STORED_RPM == 300
+assert C.ENGINE_ON_STORED_RPM == 400      # M845: the stored gate is the project rule (was 300 when this archival evidence was recorded)
 for old, new, cnt in W.ANCHORS:
     assert src.count(old) == 0, ("literal gate reappeared", old)
-assert src.count("rp <= 300") >= 1 and src.count(W.ONSET[0]) == 1                  # regeneration proxy and onset detector exist and are not anchors
+assert src.count("rp <= self.off_proxy_rpm") >= 1 and src.count(W.ONSET[0]) == 0 and "> self.onset_rpm" in src            # M845: the regeneration proxy and the onset detector read their named thresholds (archival anchors gone)
 # recorded evidence (present after the run)
 p = "analyses/M544_evidence.json"
 if os.path.exists(p):

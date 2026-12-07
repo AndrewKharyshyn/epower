@@ -4,7 +4,7 @@ extract_drive(df, ...) works on NATIVE samples (raw rows with a numeric in-range
   - speed intervals = spans between consecutive native speed samples (dt in (0, 5] s; longer spans are gaps and are never bridged);
   - current and voltage are interpolated piecewise-linearly through EVERY native sample (each bracketing gap <= 5 s); charge energy = integral of max(I V / 1000, 0) (BMS current is charge-positive), EXACT since regen-v2.3 (M475): pieces are cut at every
     native I and V sample time and every 10 km/h speed crossing, I V is a quadratic on a piece and its positive part is integrated in closed form (Simpson is exact; the piece is cut at the zero of I); before regen-v2.3: trapezoid on equal slices of <= 0.05 s (kept for the boxcar path);
-  - engine-off = RPM known and <= 300 at both interval ends (latest native sample, age <= 5 s) and no native RPM sample inside above 300; unknown is never off;
+  - engine-off = RPM known and <= 400 at both interval ends (latest native sample, age <= 5 s) and no native RPM sample inside above 400 (M845; was 300); unknown is never off;
   - episodes: maximal runs of consecutive valid engine-off intervals with v1 <= v0; leading/trailing plateaus are trimmed (reported, not in the estimator); inner plateaus enter with KE 0 and their charge;
   - speed bins by the INSTANTANEOUS speed (linear inside an interval): each piece's exact KE loss and charge go to the 10 km/h bin of its mid-point speed (bins 0..12, bin 13 = overflow >= 130 km/h); a bin is touched when the exact overlap is >= touchMinS (half a former slice);
   - pack temperature (all four probes, age <= 10 s) and SOC (age <= 10 s, 0-100) are attributes at the interval START.
@@ -18,8 +18,9 @@ for p_ in (ROOT, os.path.join(ROOT, "tools")):
     if p_ not in sys.path:
         sys.path.insert(0, p_)
 
-EXTRACTOR_VERSION = "regen-v2.3"
-POLICY = {"dtMaxS": 5.0, "rpmAgeS": 5.0, "tempAgeS": 10.0, "socAgeS": 10.0, "ivGapS": 5.0, "sliceS": 0.05, "integration": "exact-piecewise", "touchMinS": 0.025, "engineOffRpm": 300.0, "speedBinKmh": 10, "nSpeedBins": 14, "overflowFromKmh": 130,
+import engine_on_rule as _EOR          # M845: the engine-off proxy threshold is the project rule (rpm <= 400); the environment variable XT_REGEN_ENGINE_OFF_RPM exists ONLY for the labelled regenSensitivity300 run (tools/m845_regen_sensitivity.py); the value is recorded in policy / policyHash of every payload block
+EXTRACTOR_VERSION = "regen-v2.3"      # unchanged label (pinned by semantic_gate); the M845 threshold change is recorded in the payload and CHANGELOG
+POLICY = {"dtMaxS": 5.0, "rpmAgeS": 5.0, "tempAgeS": 10.0, "socAgeS": 10.0, "ivGapS": 5.0, "sliceS": 0.05, "integration": "exact-piecewise", "touchMinS": 0.025, "engineOffRpm": float(os.environ.get("XT_REGEN_ENGINE_OFF_RPM") or _EOR.ENGINE_OFF_PROXY_RPM), "speedBinKmh": 10, "nSpeedBins": 14, "overflowFromKmh": 130,
           "speedRange": [0, 260], "voltageRange": [200, 450], "tempRange": [-40, 90], "socRange": [0, 100]}
 POLICY_HASH = hashlib.sha256(json.dumps(POLICY, sort_keys=True).encode()).hexdigest()[:16]
 NB = POLICY["nSpeedBins"]
