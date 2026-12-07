@@ -1,0 +1,87 @@
+{
+ "milestone": "M850",
+ "kind": "blind audit (claim + data path only; frozen spec Rev 3)",
+ "auditor": "analytical-auditor (Sonnet), independent script analyses/M850_audit/audit_m850.py, result analyses/M850_audit/audit_result.json",
+ "verdict": "reproduced within tolerance (pair classes differ by 1-3 pairs because of the rpm boundary window read)",
+ "result": {
+  "audit": {
+   "pairs": {
+    "eligible": 581,
+    "engineOnBoundary": 165,
+    "engineStateUnknown": 35,
+    "excludedDrive": 7,
+    "odometerDiscontinuity": 7
+   },
+   "L2": {
+    "linked": 469,
+    "brokenDrop": 88,
+    "brokenRise": 24
+   },
+   "L1": {
+    "linked": 427
+   },
+   "L3": {
+    "linked": 496
+   },
+   "shortGapL2": {
+    "nPairs": 238,
+    "observed": 0.9538,
+    "nullExpected": 0.1463,
+    "diffCi95": [
+     0.75,
+     0.8554
+    ],
+    "informative": true
+   },
+   "nEpisodes2plus": 161,
+   "meanEpisodeSwingPp": 28.75
+  }
+ },
+ "authorVsAudit": {
+  "author": {
+   "pairs": {
+    "eligible": 582,
+    "engineOnBoundary": 162,
+    "engineStateUnknown": 37,
+    "excludedDrive": 7,
+    "odometerDiscontinuity": 7
+   },
+   "L2": {
+    "linked": 469,
+    "brokenDrop": 89,
+    "brokenRise": 24
+   },
+   "L1linked": 427,
+   "L3linked": 495,
+   "shortGapL2": {
+    "nPairs": 239,
+    "observed": 0.9498,
+    "nullShare": 0.1468,
+    "diffCi95": [
+     0.732,
+     0.87
+    ],
+    "status": "informative"
+   },
+   "nEpisodes2plus": 161,
+   "meanEpisodeSwingPp": 28.75
+  },
+  "agreement": "linked (469), broken-rise (24), L1 linked (427), 2+ episodes (161) and the mean episode swing (28.75 pp) agree exactly; observed and null short-gap pass shares agree to 0.004; informative status agrees at L = 1, 2 and 3; eligible 582 vs 581, engine-on 162 vs 165, unknown 37 vs 35, broken-drop 89 vs 88, L3 linked 495 vs 496 differ by 1-3 pairs; the short-gap difference interval is [0.73, 0.87] (author) vs [0.75, 0.86] (audit): different bootstrap implementations of the same rule, same reading",
+  "ambiguitiesResolved": [
+   "precedence of engine-on versus unknown at a boundary was not fixed by the spec: the author checks unknown first (37 / 162), the audit engine-on first (35 / 165); only these two classes move, the eligible set differs by one pair; recorded as a clarification, no result changes sign or status",
+   "the 10 s boundary window: author reads a resampled 1 s grid of the cached frames, audit reads the logged rows with an rpm sample; the same cause",
+   "'longest episode' is not defined by the spec (drives, wall time or swing); the audit reports all three; one episode spans 370 h (10 drives over about 15 days of parking), so chains can contain long parked gaps",
+   "the audit also excluded the predecessor drive from the null pool, as the author did; canonical-clean follows tools/m646_cohort_contrast.load()"
+  ]
+ },
+ "directorDecision": {
+  "verdict": "accept with changes",
+  "ruling": "M850 Director: accept with changes; continuity rule informative <= 24 h (audit reproduced), R6 E falsifier fired so episode tables are descriptive, not headline; deviations (no MyNISSAN check, speed-only diagnostic, E at k=2) accepted as recorded; unknown-before-engine-on precedence fixed as a clarification (1-3 pairs); no article figure.",
+  "requiredChanges": "title, table titles and the E sentence above the tables, E column and note, construction sentence, tail sentence, longest-episode block with a test (no link over 24 h in the informative table) and no cap, precedence footnote, not-an-article-figure statement: all applied",
+  "followUps": [
+   "E null for chains of three or more drives (new revision)",
+   "pack-current boundary diagnostic"
+  ],
+  "needsAndriiSignoff": false
+ }
+}

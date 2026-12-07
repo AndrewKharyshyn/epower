@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-07T16:02:39+00:00",
- "changelog_head": "## M847 (2026-12-07): Possible input power and motoring near the upper SoC limit by thermal class (socCeilingView), cold-versus-warm motoring split moved from M849 D3",
+ "generated_utc": "2026-12-07T19:07:03+00:00",
+ "changelog_head": "## M850 (2026-12-07): Linked SoC episodes across adjacent logged drives (additive key socEpisodes, descriptive)",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -8,10 +8,10 @@
   "bytes": 840025
  },
  "summary_arrays": {
-  "top_level_keys": 243,
+  "top_level_keys": 244,
   "meta_totalDrives": 796,
   "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "1221f18c71ccf5f723f13f12c3b087dc"
+  "md5": "796d8ff340016f1cca0de74db285a48e"
  },
  "raw": {
   "raw_dir": "C:/Users/AndriiKharyshyn/Downloads/X-Trail Investigation/Repo/xtrail-repo/raw",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "23d6673b",
+  "head": "a905fb4a",
   "dirty": true
  },
  "python": "3.12.10"
