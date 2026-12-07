@@ -1,0 +1,2248 @@
+{
+ "cells": {
+  "warm": {
+   "<40": {
+    "band": "<40",
+    "class": "warm",
+    "seconds": 0.0,
+    "nDrives": 0,
+    "nDays": 0,
+    "status": "not shown"
+   },
+   "40-50": {
+    "band": "40-50",
+    "class": "warm",
+    "seconds": 17060.0,
+    "nDrives": 245,
+    "nDays": 95,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "50-55": {
+    "band": "50-55",
+    "class": "warm",
+    "seconds": 53424.0,
+    "nDrives": 356,
+    "nDays": 97,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000181,
+     "ci95": [
+      0.0,
+      0.000407
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.000181,
+     "ci95": [
+      0.0,
+      0.000407
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 1.147518,
+     "ci95": [
+      0.0,
+      2.557824
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 1.147518,
+     "ci95": [
+      0.0,
+      2.557824
+     ]
+    }
+   },
+   "55-60": {
+    "band": "55-60",
+    "class": "warm",
+    "seconds": 96625.0,
+    "nDrives": 399,
+    "nDays": 100,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000436,
+     "ci95": [
+      0.000145,
+      0.000811
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.001777,
+     "ci95": [
+      0.001102,
+      0.002641
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 1.444173,
+     "ci95": [
+      0.475999,
+      2.716372
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 5.879846,
+     "ci95": [
+      3.523468,
+      8.963619
+     ]
+    }
+   },
+   "60-63": {
+    "band": "60-63",
+    "class": "warm",
+    "seconds": 112000.0,
+    "nDrives": 396,
+    "nDays": 99,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000475,
+     "ci95": [
+      0.00032,
+      0.000673
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.00452,
+     "ci95": [
+      0.003823,
+      0.005457
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 1.388375,
+     "ci95": [
+      0.898554,
+      1.964662
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 13.215272,
+     "ci95": [
+      10.552146,
+      16.097236
+     ]
+    }
+   },
+   "63-66": {
+    "band": "63-66",
+    "class": "warm",
+    "seconds": 122849.0,
+    "nDrives": 353,
+    "nDays": 97,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000326,
+     "ci95": [
+      0.000184,
+      0.000482
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.00607,
+     "ci95": [
+      0.005089,
+      0.007151
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.884639,
+     "ci95": [
+      0.476983,
+      1.318427
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 16.49591,
+     "ci95": [
+      12.89714,
+      20.072374
+     ]
+    }
+   },
+   "66-69": {
+    "band": "66-69",
+    "class": "warm",
+    "seconds": 111984.0,
+    "nDrives": 297,
+    "nDays": 90,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 8.5e-05,
+     "ci95": [
+      0.0,
+      0.000188
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.006142,
+     "ci95": [
+      0.005127,
+      0.007435
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.179912,
+     "ci95": [
+      0.0,
+      0.398065
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 12.953671,
+     "ci95": [
+      10.040358,
+      16.052946
+     ]
+    }
+   },
+   "69-72": {
+    "band": "69-72",
+    "class": "warm",
+    "seconds": 63307.0,
+    "nDrives": 221,
+    "nDays": 79,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000144,
+     "ci95": [
+      0.0,
+      0.000317
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.008505,
+     "ci95": [
+      0.006839,
+      0.010345
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.22658,
+     "ci95": [
+      0.0,
+      0.505763
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 13.36821,
+     "ci95": [
+      9.812164,
+      16.950049
+     ]
+    }
+   },
+   "72-100": {
+    "band": "72-100",
+    "class": "warm",
+    "seconds": 34174.0,
+    "nDrives": 167,
+    "nDays": 62,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.179089,
+     "ci95": [
+      0.080768,
+      0.268531
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.218165,
+     "ci95": [
+      0.11568,
+      0.311154
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 268.449714,
+     "ci95": [
+      104.853215,
+      465.644245
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 327.024673,
+     "ci95": [
+      147.878797,
+      540.951683
+     ]
+    }
+   }
+  },
+  "shoulder": {
+   "<40": {
+    "band": "<40",
+    "class": "shoulder",
+    "seconds": 0.0,
+    "nDrives": 0,
+    "nDays": 0,
+    "status": "not shown"
+   },
+   "40-50": {
+    "band": "40-50",
+    "class": "shoulder",
+    "seconds": 5432.0,
+    "nDrives": 101,
+    "nDays": 55,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000554,
+     "ci95": [
+      0.0,
+      0.001773
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.001385,
+     "ci95": [
+      0.0,
+      0.004431
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 6.804811,
+     "ci95": [
+      0.0,
+      20.880785
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 17.012027,
+     "ci95": [
+      0.0,
+      52.201962
+     ]
+    }
+   },
+   "50-55": {
+    "band": "50-55",
+    "class": "shoulder",
+    "seconds": 17193.0,
+    "nDrives": 147,
+    "nDays": 59,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000168,
+     "ci95": [
+      0.0,
+      0.000563
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.000168,
+     "ci95": [
+      0.0,
+      0.000563
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.989517,
+     "ci95": [
+      0.0,
+      3.193023
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 0.989517,
+     "ci95": [
+      0.0,
+      3.193023
+     ]
+    }
+   },
+   "55-60": {
+    "band": "55-60",
+    "class": "shoulder",
+    "seconds": 32930.0,
+    "nDrives": 170,
+    "nDays": 61,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.000856,
+     "ci95": [
+      0.00016,
+      0.002036
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 3.123246,
+     "ci95": [
+      0.582689,
+      7.539082
+     ]
+    }
+   },
+   "60-63": {
+    "band": "60-63",
+    "class": "shoulder",
+    "seconds": 35440.0,
+    "nDrives": 178,
+    "nDays": 61,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000476,
+     "ci95": [
+      0.000197,
+      0.000837
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.004103,
+     "ci95": [
+      0.00257,
+      0.005248
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 1.630728,
+     "ci95": [
+      0.666416,
+      2.930134
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 14.065027,
+     "ci95": [
+      8.714078,
+      18.419162
+     ]
+    }
+   },
+   "63-66": {
+    "band": "63-66",
+    "class": "shoulder",
+    "seconds": 40332.0,
+    "nDrives": 178,
+    "nDays": 61,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 6.3e-05,
+     "ci95": [
+      0.0,
+      0.000153
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.007474,
+     "ci95": [
+      0.004358,
+      0.010395
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.201042,
+     "ci95": [
+      0.0,
+      0.494728
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 23.924028,
+     "ci95": [
+      13.909285,
+      33.176494
+     ]
+    }
+   },
+   "66-69": {
+    "band": "66-69",
+    "class": "shoulder",
+    "seconds": 36138.0,
+    "nDrives": 173,
+    "nDays": 60,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.007956,
+     "ci95": [
+      0.005177,
+      0.010673
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 22.327553,
+     "ci95": [
+      14.562126,
+      30.141517
+     ]
+    }
+   },
+   "69-72": {
+    "band": "69-72",
+    "class": "shoulder",
+    "seconds": 25351.0,
+    "nDrives": 158,
+    "nDays": 57,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000518,
+     "ci95": [
+      0.0,
+      0.001084
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.004666,
+     "ci95": [
+      0.003102,
+      0.006066
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 1.320396,
+     "ci95": [
+      0.0,
+      2.64191
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 11.883562,
+     "ci95": [
+      8.155137,
+      16.224883
+     ]
+    }
+   },
+   "72-100": {
+    "band": "72-100",
+    "class": "shoulder",
+    "seconds": 30938.0,
+    "nDrives": 130,
+    "nDays": 53,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.043336,
+     "ci95": [
+      0.01402,
+      0.07623
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.07055,
+     "ci95": [
+      0.037172,
+      0.107673
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 245.583459,
+     "ci95": [
+      95.767857,
+      376.389787
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 399.799308,
+     "ci95": [
+      239.645116,
+      543.588825
+     ]
+    }
+   }
+  },
+  "cold": {
+   "<40": {
+    "band": "<40",
+    "class": "cold",
+    "seconds": 0.0,
+    "nDrives": 0,
+    "nDays": 0,
+    "status": "not shown"
+   },
+   "40-50": {
+    "band": "40-50",
+    "class": "cold",
+    "seconds": 2812.0,
+    "nDrives": 53,
+    "nDays": 25,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "50-55": {
+    "band": "50-55",
+    "class": "cold",
+    "seconds": 7853.0,
+    "nDrives": 86,
+    "nDays": 26,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "55-60": {
+    "band": "55-60",
+    "class": "cold",
+    "seconds": 12342.0,
+    "nDrives": 118,
+    "nDays": 28,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000461,
+     "ci95": [
+      0.0,
+      0.00101
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.000923,
+     "ci95": [
+      0.000245,
+      0.001651
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 2.325337,
+     "ci95": [
+      0.0,
+      4.832108
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 4.650675,
+     "ci95": [
+      1.348462,
+      7.902708
+     ]
+    }
+   },
+   "60-63": {
+    "band": "60-63",
+    "class": "cold",
+    "seconds": 12278.0,
+    "nDrives": 128,
+    "nDays": 28,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000365,
+     "ci95": [
+      0.0,
+      0.000691
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.002189,
+     "ci95": [
+      0.000281,
+      0.003407
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 1.534108,
+     "ci95": [
+      0.0,
+      2.616715
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 9.20465,
+     "ci95": [
+      1.392868,
+      12.950049
+     ]
+    }
+   },
+   "63-66": {
+    "band": "63-66",
+    "class": "cold",
+    "seconds": 13744.0,
+    "nDrives": 131,
+    "nDays": 28,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000344,
+     "ci95": [
+      0.0,
+      0.001337
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.003961,
+     "ci95": [
+      0.001922,
+      0.005014
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 1.360688,
+     "ci95": [
+      0.0,
+      5.40932
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 15.647914,
+     "ci95": [
+      8.216182,
+      19.468112
+     ]
+    }
+   },
+   "66-69": {
+    "band": "66-69",
+    "class": "cold",
+    "seconds": 16176.0,
+    "nDrives": 135,
+    "nDays": 29,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.000158,
+     "ci95": [
+      0.0,
+      0.000384
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.004582,
+     "ci95": [
+      0.002248,
+      0.005973
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.597874,
+     "ci95": [
+      0.0,
+      1.42983
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 17.338348,
+     "ci95": [
+      9.239939,
+      22.296123
+     ]
+    }
+   },
+   "69-72": {
+    "band": "69-72",
+    "class": "cold",
+    "seconds": 12340.0,
+    "nDrives": 132,
+    "nDays": 28,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.004681,
+     "ci95": [
+      0.002276,
+      0.006882
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 18.070954,
+     "ci95": [
+      10.940341,
+      24.65582
+     ]
+    }
+   },
+   "72-100": {
+    "band": "72-100",
+    "class": "cold",
+    "seconds": 40615.0,
+    "nDrives": 115,
+    "nDays": 27,
+    "status": "supported",
+    "motPrimaryPerEngineS": {
+     "est": 0.023698,
+     "ci95": [
+      0.016668,
+      0.03158
+     ]
+    },
+    "motSidecarPerEngineS": {
+     "est": 0.053238,
+     "ci95": [
+      0.043286,
+      0.064399
+     ]
+    },
+    "motPrimaryPer100km": {
+     "est": 318.511355,
+     "ci95": [
+      237.716093,
+      403.414725
+     ]
+    },
+    "motSidecarPer100km": {
+     "est": 715.521075,
+     "ci95": [
+      571.017184,
+      878.332775
+     ]
+    }
+   }
+  }
+ },
+ "contrast": {
+  "shoulder": {
+   "motPrimaryPerEngineS": {
+    "basesBands": [
+     "40-50",
+     "50-55",
+     "55-60",
+     "60-63",
+     "63-66",
+     "66-69",
+     "69-72",
+     "72-100"
+    ],
+    "referenceMassCovered": 1.0,
+    "est": {
+     "shoulder": 0.00518,
+     "warm": 0.020891
+    },
+    "diff": -0.015711,
+    "ci95": [
+     -0.026825,
+     -0.003812
+    ],
+    "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+    "exploratory": false
+   },
+   "motSidecarPerEngineS": {
+    "basesBands": [
+     "40-50",
+     "50-55",
+     "55-60",
+     "60-63",
+     "63-66",
+     "66-69",
+     "69-72",
+     "72-100"
+    ],
+    "referenceMassCovered": 1.0,
+    "est": {
+     "shoulder": 0.012251,
+     "warm": 0.029098
+    },
+    "diff": -0.016847,
+    "ci95": [
+     -0.028561,
+     -0.004529
+    ],
+    "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+    "exploratory": false
+   },
+   "motPrimaryPer100km": {
+    "basesBands": [
+     "40-50",
+     "50-55",
+     "55-60",
+     "60-63",
+     "63-66",
+     "66-69",
+     "69-72",
+     "72-100"
+    ],
+    "referenceMassCovered": 1.0,
+    "est": {
+     "shoulder": 18.350175,
+     "warm": 20.121284
+    },
+    "diff": -1.771109,
+    "ci95": [
+     -20.110667,
+     13.56115
+    ],
+    "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+    "exploratory": false
+   },
+   "motSidecarPer100km": {
+    "basesBands": [
+     "40-50",
+     "50-55",
+     "55-60",
+     "60-63",
+     "63-66",
+     "66-69",
+     "69-72",
+     "72-100"
+    ],
+    "referenceMassCovered": 1.0,
+    "est": {
+     "shoulder": 43.791467,
+     "warm": 35.09886
+    },
+    "diff": 8.692607,
+    "ci95": [
+     -10.801487,
+     25.21309
+    ],
+    "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+    "exploratory": false
+   }
+  },
+  "cold": {
+   "motPrimaryPerEngineS": {
+    "basesBands": [
+     "40-50",
+     "50-55",
+     "55-60",
+     "60-63",
+     "63-66",
+     "66-69",
+     "69-72",
+     "72-100"
+    ],
+    "referenceMassCovered": 1.0,
+    "est": {
+     "cold": 0.002964,
+     "warm": 0.020891
+    },
+    "diff": -0.017927,
+    "ci95": [
+     -0.028296,
+     -0.006667
+    ],
+    "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+    "exploratory": true
+   },
+   "motSidecarPerEngineS": {
+    "basesBands": [
+     "40-50",
+     "50-55",
+     "55-60",
+     "60-63",
+     "63-66",
+     "66-69",
+     "69-72",
+     "72-100"
+    ],
+    "referenceMassCovered": 1.0,
+    "est": {
+     "cold": 0.008543,
+     "warm": 0.029098
+    },
+    "diff": -0.020555,
+    "ci95": [
+     -0.031694,
+     -0.00873
+    ],
+    "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+    "exploratory": true
+   },
+   "motPrimaryPer100km": {
+    "basesBands": [
+     "40-50",
+     "50-55",
+     "55-60",
+     "60-63",
+     "63-66",
+     "66-69",
+     "69-72",
+     "72-100"
+    ],
+    "referenceMassCovered": 1.0,
+    "est": {
+     "cold": 23.988922,
+     "warm": 20.121284
+    },
+    "diff": 3.867637,
+    "ci95": [
+     -12.168959,
+     17.200051
+    ],
+    "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+    "exploratory": true
+   },
+   "motSidecarPer100km": {
+    "basesBands": [
+     "40-50",
+     "50-55",
+     "55-60",
+     "60-63",
+     "63-66",
+     "66-69",
+     "69-72",
+     "72-100"
+    ],
+    "referenceMassCovered": 1.0,
+    "est": {
+     "cold": 63.163292,
+     "warm": 35.09886
+    },
+    "diff": 28.064432,
+    "ci95": [
+     7.410969,
+     45.766238
+    ],
+    "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+    "exploratory": true
+   }
+  }
+ },
+ "support": {
+  "warm": {
+   "nDrives": 417,
+   "nDays": 100
+  },
+  "shoulder": {
+   "nDrives": 213,
+   "nDays": 62
+  },
+  "cold": {
+   "nDrives": 156,
+   "nDays": 29
+  },
+  "era_hp": {
+   "warm": {
+    "nDrives": 65,
+    "nDays": 13
+   },
+   "shoulder": {
+    "nDrives": 55,
+    "nDays": 17
+   },
+   "cold": {
+    "nDrives": 2,
+    "nDays": 1
+   }
+  },
+  "era_kW": {
+   "warm": {
+    "nDrives": 36,
+    "nDays": 8
+   },
+   "shoulder": {
+    "nDrives": 116,
+    "nDays": 29
+   },
+   "cold": {
+    "nDrives": 154,
+    "nDays": 28
+   }
+  }
+ },
+ "cellsByEra": {
+  "hp": {
+   "warm": {
+    "<40": {
+     "band": "<40",
+     "class": "warm",
+     "seconds": 0.0,
+     "nDrives": 0,
+     "nDays": 0,
+     "status": "not shown"
+    },
+    "40-50": {
+     "band": "40-50",
+     "class": "warm",
+     "seconds": 1629.0,
+     "nDrives": 31,
+     "nDays": 11,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "50-55": {
+     "band": "50-55",
+     "class": "warm",
+     "seconds": 6926.0,
+     "nDrives": 54,
+     "nDays": 11,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.986854,
+      "ci95": [
+       0.964593,
+       1.0
+      ]
+     }
+    },
+    "55-60": {
+     "band": "55-60",
+     "class": "warm",
+     "seconds": 12066.0,
+     "nDrives": 61,
+     "nDays": 13,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.959784,
+      "ci95": [
+       0.892412,
+       0.995965
+      ]
+     }
+    },
+    "60-63": {
+     "band": "60-63",
+     "class": "warm",
+     "seconds": 7306.0,
+     "nDrives": 61,
+     "nDays": 13,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.926489,
+      "ci95": [
+       0.839752,
+       0.986117
+      ]
+     }
+    },
+    "63-66": {
+     "band": "63-66",
+     "class": "warm",
+     "seconds": 7456.0,
+     "nDrives": 48,
+     "nDays": 13,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.934748,
+      "ci95": [
+       0.841041,
+       0.994209
+      ]
+     }
+    },
+    "66-69": {
+     "band": "66-69",
+     "class": "warm",
+     "seconds": 5510.0,
+     "nDrives": 34,
+     "nDays": 12,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.85984,
+      "ci95": [
+       0.602329,
+       0.966344
+      ]
+     }
+    },
+    "69-72": {
+     "band": "69-72",
+     "class": "warm",
+     "seconds": 2649.0,
+     "nDrives": 19,
+     "nDays": 9,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.854497,
+      "ci95": [
+       0.464516,
+       0.978914
+      ]
+     }
+    },
+    "72-100": {
+     "band": "72-100",
+     "class": "warm",
+     "seconds": 1380.0,
+     "nDrives": 12,
+     "nDays": 6,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.81087,
+      "ci95": [
+       0.609858,
+       0.891947
+      ]
+     }
+    }
+   },
+   "shoulder": {
+    "<40": {
+     "band": "<40",
+     "class": "shoulder",
+     "seconds": 0.0,
+     "nDrives": 0,
+     "nDays": 0,
+     "status": "not shown"
+    },
+    "40-50": {
+     "band": "40-50",
+     "class": "shoulder",
+     "seconds": 2035.0,
+     "nDrives": 30,
+     "nDays": 16,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "50-55": {
+     "band": "50-55",
+     "class": "shoulder",
+     "seconds": 4480.0,
+     "nDrives": 39,
+     "nDays": 16,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.968492,
+      "ci95": [
+       0.941105,
+       0.990338
+      ]
+     }
+    },
+    "55-60": {
+     "band": "55-60",
+     "class": "shoulder",
+     "seconds": 6860.0,
+     "nDrives": 42,
+     "nDays": 17,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.914453,
+      "ci95": [
+       0.840788,
+       0.963409
+      ]
+     }
+    },
+    "60-63": {
+     "band": "60-63",
+     "class": "shoulder",
+     "seconds": 4570.0,
+     "nDrives": 45,
+     "nDays": 17,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.806783,
+      "ci95": [
+       0.680608,
+       0.90944
+      ]
+     }
+    },
+    "63-66": {
+     "band": "63-66",
+     "class": "shoulder",
+     "seconds": 4872.0,
+     "nDrives": 47,
+     "nDays": 17,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.775883,
+      "ci95": [
+       0.564339,
+       0.910852
+      ]
+     }
+    },
+    "66-69": {
+     "band": "66-69",
+     "class": "shoulder",
+     "seconds": 4542.0,
+     "nDrives": 44,
+     "nDays": 15,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.620013,
+      "ci95": [
+       0.317397,
+       0.80801
+      ]
+     }
+    },
+    "69-72": {
+     "band": "69-72",
+     "class": "shoulder",
+     "seconds": 3233.0,
+     "nDrives": 38,
+     "nDays": 15,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.25495,
+      "ci95": [
+       0.07728,
+       0.455668
+      ]
+     }
+    },
+    "72-100": {
+     "band": "72-100",
+     "class": "shoulder",
+     "seconds": 7435.0,
+     "nDrives": 31,
+     "nDays": 14,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.035378,
+      "ci95": [
+       0.005591,
+       0.108859
+      ]
+     }
+    }
+   },
+   "cold": {
+    "<40": {
+     "band": "<40",
+     "class": "cold",
+     "seconds": 0.0,
+     "nDrives": 0,
+     "nDays": 0,
+     "status": "not shown"
+    },
+    "40-50": {
+     "band": "40-50",
+     "class": "cold",
+     "seconds": 50.0,
+     "nDrives": 1,
+     "nDays": 1,
+     "status": "not shown"
+    },
+    "50-55": {
+     "band": "50-55",
+     "class": "cold",
+     "seconds": 91.0,
+     "nDrives": 1,
+     "nDays": 1,
+     "status": "not shown"
+    },
+    "55-60": {
+     "band": "55-60",
+     "class": "cold",
+     "seconds": 255.0,
+     "nDrives": 2,
+     "nDays": 1,
+     "status": "not shown"
+    },
+    "60-63": {
+     "band": "60-63",
+     "class": "cold",
+     "seconds": 108.0,
+     "nDrives": 2,
+     "nDays": 1,
+     "status": "not shown"
+    },
+    "63-66": {
+     "band": "63-66",
+     "class": "cold",
+     "seconds": 75.0,
+     "nDrives": 2,
+     "nDays": 1,
+     "status": "not shown"
+    },
+    "66-69": {
+     "band": "66-69",
+     "class": "cold",
+     "seconds": 65.0,
+     "nDrives": 1,
+     "nDays": 1,
+     "status": "not shown"
+    },
+    "69-72": {
+     "band": "69-72",
+     "class": "cold",
+     "seconds": 15.0,
+     "nDrives": 1,
+     "nDays": 1,
+     "status": "not shown"
+    },
+    "72-100": {
+     "band": "72-100",
+     "class": "cold",
+     "seconds": 0.0,
+     "nDrives": 0,
+     "nDays": 0,
+     "status": "not shown"
+    }
+   }
+  },
+  "kW": {
+   "warm": {
+    "<40": {
+     "band": "<40",
+     "class": "warm",
+     "seconds": 0.0,
+     "nDrives": 0,
+     "nDays": 0,
+     "status": "not shown"
+    },
+    "40-50": {
+     "band": "40-50",
+     "class": "warm",
+     "seconds": 666.0,
+     "nDrives": 15,
+     "nDays": 7,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.993994,
+      "ci95": [
+       0.986666,
+       1.0
+      ]
+     }
+    },
+    "50-55": {
+     "band": "50-55",
+     "class": "warm",
+     "seconds": 3125.0,
+     "nDrives": 31,
+     "nDays": 8,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.95008,
+      "ci95": [
+       0.877702,
+       1.0
+      ]
+     }
+    },
+    "55-60": {
+     "band": "55-60",
+     "class": "warm",
+     "seconds": 4921.0,
+     "nDrives": 36,
+     "nDays": 8,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.940626,
+      "ci95": [
+       0.840321,
+       0.999281
+      ]
+     }
+    },
+    "60-63": {
+     "band": "60-63",
+     "class": "warm",
+     "seconds": 3463.0,
+     "nDrives": 35,
+     "nDays": 8,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.818024,
+      "ci95": [
+       0.576378,
+       0.977445
+      ]
+     }
+    },
+    "63-66": {
+     "band": "63-66",
+     "class": "warm",
+     "seconds": 3028.0,
+     "nDrives": 32,
+     "nDays": 7,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.789822,
+      "ci95": [
+       0.530851,
+       0.952284
+      ]
+     }
+    },
+    "66-69": {
+     "band": "66-69",
+     "class": "warm",
+     "seconds": 1853.0,
+     "nDrives": 19,
+     "nDays": 6,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.595032,
+      "ci95": [
+       0.209575,
+       0.872916
+      ]
+     }
+    },
+    "69-72": {
+     "band": "69-72",
+     "class": "warm",
+     "seconds": 716.0,
+     "nDrives": 11,
+     "nDays": 6,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.723464,
+      "ci95": [
+       0.239919,
+       0.939687
+      ]
+     }
+    },
+    "72-100": {
+     "band": "72-100",
+     "class": "warm",
+     "seconds": 178.0,
+     "nDrives": 3,
+     "nDays": 3,
+     "status": "not shown"
+    }
+   },
+   "shoulder": {
+    "<40": {
+     "band": "<40",
+     "class": "shoulder",
+     "seconds": 0.0,
+     "nDrives": 0,
+     "nDays": 0,
+     "status": "not shown"
+    },
+    "40-50": {
+     "band": "40-50",
+     "class": "shoulder",
+     "seconds": 2254.0,
+     "nDrives": 52,
+     "nDays": 26,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.830524,
+      "ci95": [
+       0.708047,
+       0.926579
+      ]
+     }
+    },
+    "50-55": {
+     "band": "50-55",
+     "class": "shoulder",
+     "seconds": 9201.0,
+     "nDrives": 78,
+     "nDays": 27,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.840669,
+      "ci95": [
+       0.766562,
+       0.899591
+      ]
+     }
+    },
+    "55-60": {
+     "band": "55-60",
+     "class": "shoulder",
+     "seconds": 19940.0,
+     "nDrives": 94,
+     "nDays": 28,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.853297,
+      "ci95": [
+       0.761957,
+       0.919125
+      ]
+     }
+    },
+    "60-63": {
+     "band": "60-63",
+     "class": "shoulder",
+     "seconds": 25080.0,
+     "nDrives": 96,
+     "nDays": 28,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.889946,
+      "ci95": [
+       0.765987,
+       0.943927
+      ]
+     }
+    },
+    "63-66": {
+     "band": "63-66",
+     "class": "shoulder",
+     "seconds": 28634.0,
+     "nDrives": 95,
+     "nDays": 28,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.872653,
+      "ci95": [
+       0.767538,
+       0.926471
+      ]
+     }
+    },
+    "66-69": {
+     "band": "66-69",
+     "class": "shoulder",
+     "seconds": 25869.0,
+     "nDrives": 97,
+     "nDays": 29,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.77538,
+      "ci95": [
+       0.592075,
+       0.865419
+      ]
+     }
+    },
+    "69-72": {
+     "band": "69-72",
+     "class": "shoulder",
+     "seconds": 19057.0,
+     "nDrives": 91,
+     "nDays": 28,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.564826,
+      "ci95": [
+       0.347838,
+       0.705623
+      ]
+     }
+    },
+    "72-100": {
+     "band": "72-100",
+     "class": "shoulder",
+     "seconds": 19383.0,
+     "nDrives": 79,
+     "nDays": 28,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.194784,
+      "ci95": [
+       0.065009,
+       0.32908
+      ]
+     }
+    }
+   },
+   "cold": {
+    "<40": {
+     "band": "<40",
+     "class": "cold",
+     "seconds": 0.0,
+     "nDrives": 0,
+     "nDays": 0,
+     "status": "not shown"
+    },
+    "40-50": {
+     "band": "40-50",
+     "class": "cold",
+     "seconds": 2762.0,
+     "nDrives": 52,
+     "nDays": 24,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.607182,
+      "ci95": [
+       0.448819,
+       0.759492
+      ]
+     }
+    },
+    "50-55": {
+     "band": "50-55",
+     "class": "cold",
+     "seconds": 7762.0,
+     "nDrives": 85,
+     "nDays": 25,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.647771,
+      "ci95": [
+       0.533032,
+       0.739605
+      ]
+     }
+    },
+    "55-60": {
+     "band": "55-60",
+     "class": "cold",
+     "seconds": 12087.0,
+     "nDrives": 116,
+     "nDays": 27,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.527231,
+      "ci95": [
+       0.394954,
+       0.6486
+      ]
+     }
+    },
+    "60-63": {
+     "band": "60-63",
+     "class": "cold",
+     "seconds": 12170.0,
+     "nDrives": 126,
+     "nDays": 27,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.553683,
+      "ci95": [
+       0.35445,
+       0.713016
+      ]
+     }
+    },
+    "63-66": {
+     "band": "63-66",
+     "class": "cold",
+     "seconds": 13669.0,
+     "nDrives": 129,
+     "nDays": 27,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.490819,
+      "ci95": [
+       0.268923,
+       0.659154
+      ]
+     }
+    },
+    "66-69": {
+     "band": "66-69",
+     "class": "cold",
+     "seconds": 16111.0,
+     "nDrives": 134,
+     "nDays": 28,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.409176,
+      "ci95": [
+       0.176699,
+       0.59235
+      ]
+     }
+    },
+    "69-72": {
+     "band": "69-72",
+     "class": "cold",
+     "seconds": 12325.0,
+     "nDrives": 131,
+     "nDays": 27,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.245112,
+      "ci95": [
+       0.075472,
+       0.427042
+      ]
+     }
+    },
+    "72-100": {
+     "band": "72-100",
+     "class": "cold",
+     "seconds": 40615.0,
+     "nDrives": 115,
+     "nDays": 27,
+     "status": "supported",
+     "ppAtMaxShare": {
+      "est": 0.0163,
+      "ci95": [
+       0.000251,
+       0.046741
+      ]
+     }
+    }
+   }
+  }
+ },
+ "contrastByEra": {
+  "hp": {
+   "shoulder": {
+    "ppAtMaxShare": {
+     "basesBands": [
+      "40-50",
+      "50-55",
+      "55-60",
+      "60-63",
+      "63-66",
+      "66-69",
+      "69-72",
+      "72-100"
+     ],
+     "referenceMassCovered": 1.0,
+     "est": {
+      "shoulder": 0.71482,
+      "warm": 0.921577
+     },
+     "diff": -0.206757,
+     "ci95": [
+      -0.319001,
+      -0.086821
+     ],
+     "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+     "exploratory": false
+    }
+   }
+  },
+  "kW": {
+   "shoulder": {
+    "ppAtMaxShare": {
+     "basesBands": [
+      "40-50",
+      "50-55",
+      "55-60",
+      "60-63",
+      "63-66",
+      "66-69",
+      "69-72"
+     ],
+     "referenceMassCovered": 0.7886,
+     "est": {
+      "shoulder": 0.805711,
+      "warm": 0.791772
+     },
+     "diff": 0.013939,
+     "ci95": [
+      -0.183378,
+      0.257081
+     ],
+     "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+     "exploratory": false
+    }
+   },
+   "cold": {
+    "ppAtMaxShare": {
+     "basesBands": [
+      "40-50",
+      "50-55",
+      "55-60",
+      "60-63",
+      "63-66",
+      "66-69",
+      "69-72"
+     ],
+     "referenceMassCovered": 0.7886,
+     "est": {
+      "cold": 0.474154,
+      "warm": 0.791772
+     },
+     "diff": -0.317618,
+     "ci95": [
+      -0.541523,
+      -0.052433
+     ],
+     "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
+     "exploratory": true
+    }
+   }
+  }
+ },
+ "sensitivity": {
+  "routeStratified": {
+   "strata": "urban / non-urban (M646 collapse of drive_type)",
+   "primaryPerEngineS": {
+    "shoulder": {
+     "diff": -0.024921,
+     "ci95": [
+      -0.038206,
+      -0.002921
+     ],
+     "nCellsUsed": 14,
+     "referenceMassCovered": 0.9864
+    },
+    "cold": {
+     "diff": -0.054786,
+     "ci95": [
+      -0.081015,
+      -0.008322
+     ],
+     "nCellsUsed": 8,
+     "referenceMassCovered": 0.4716
+    }
+   }
+  },
+  "edgeShift-1": {
+   "edges": [
+    39,
+    49,
+    54,
+    59,
+    62,
+    65,
+    68,
+    71
+   ],
+   "primaryPerEngineS": {
+    "shoulder": {
+     "diff": -0.010792,
+     "ci95": [
+      -0.021313,
+      -0.00089
+     ],
+     "nCellsUsed": 8,
+     "referenceMassCovered": 1.0
+    },
+    "cold": {
+     "diff": -0.012721,
+     "ci95": [
+      -0.022415,
+      -0.003587
+     ],
+     "nCellsUsed": 8,
+     "referenceMassCovered": 1.0
+    }
+   }
+  },
+  "edgeShift+1": {
+   "edges": [
+    41,
+    51,
+    56,
+    61,
+    64,
+    67,
+    70,
+    73
+   ],
+   "primaryPerEngineS": {
+    "shoulder": {
+     "diff": -0.02307,
+     "ci95": [
+      -0.03415,
+      -0.009149
+     ],
+     "nCellsUsed": 8,
+     "referenceMassCovered": 1.0
+    },
+    "cold": {
+     "diff": -0.025541,
+     "ci95": [
+      -0.035569,
+      -0.012016
+     ],
+     "nCellsUsed": 8,
+     "referenceMassCovered": 1.0
+    }
+   }
+  }
+ },
+ "rawContrast": {
+  "definition": "unstandardised pooled ratio of sums over all bands, per class, day-clustered bootstrap (class-stratified)",
+  "primaryPerEngineS": {
+   "shoulder": {
+    "est": {
+     "shoulder": 0.006022,
+     "warm": 0.005621
+    },
+    "diff": 0.0004,
+    "ci95": [
+     -0.006063,
+     0.006809
+    ]
+   },
+   "cold": {
+    "est": {
+     "cold": 0.010435,
+     "warm": 0.005621
+    },
+    "diff": 0.004814,
+    "ci95": [
+     -0.001259,
+     0.010045
+    ]
+   }
+  }
+ },
+ "bandContribution": {
+  "definition": "weight x (class estimate minus warm estimate) per supported band, point estimates, primary per engine-second",
+  "byClass": {
+   "shoulder": {
+    "contributionByBand": {
+     "40-50": 2.4e-05,
+     "50-55": -1e-06,
+     "55-60": -5.6e-05,
+     "60-63": 0.0,
+     "63-66": -5.4e-05,
+     "66-69": -1.3e-05,
+     "69-72": 2.5e-05,
+     "72-100": -0.015636
+    },
+    "total": -0.015711,
+    "band72to100Share": 0.9952
+   },
+   "cold": {
+    "contributionByBand": {
+     "40-50": 0.0,
+     "50-55": -1.3e-05,
+     "55-60": 3e-06,
+     "60-63": -2.4e-05,
+     "63-66": 4e-06,
+     "66-69": 1.1e-05,
+     "69-72": -9e-06,
+     "72-100": -0.017898
+    },
+    "total": -0.017926,
+    "band72to100Share": 0.9984
+   }
+  }
+ },
+ "coverage": {
+  "nDrivesMaster": 796,
+  "nTallied": 791,
+  "nSkipped": 5,
+  "skipped": {
+   "20260723_200033.csv": "fewer than 120 s with SoC",
+   "20260809_130557.csv": "fewer than 120 s with SoC",
+   "20260816_124817.csv": "no SoC channel",
+   "20260816_144003.csv": "no SoC channel",
+   "2026-10-03_10-03-24.csv": "fewer than 120 s with SoC"
+  },
+  "notInFrameStore": []
+ },
+ "control": {
+  "motoredSecondsAllDrives": 2304.0,
+  "motoredSecondsCanonicalClean": 2304.0,
+  "lowSpeedDissipationTotalMotoredS": 2304,
+  "reproducesReleased": true,
+  "nDrivesWithTally": 791,
+  "nDrivesError": 0
+ },
+ "regenAssembled": {
+  "source": "highSocRegen (released, unchanged)",
+  "envelopeBySoc": [
+   {
+    "socBin": "40-50",
+    "n": 10030,
+    "medianKw": 5.67,
+    "p95Kw": 22.28,
+    "p99Kw": 31.83
+   },
+   {
+    "socBin": "50-55",
+    "n": 26813,
+    "medianKw": 8.67,
+    "p95Kw": 25.95,
+    "p99Kw": 34.72
+   },
+   {
+    "socBin": "55-60",
+    "n": 44782,
+    "medianKw": 7.95,
+    "p95Kw": 29.33,
+    "p99Kw": 38.5
+   },
+   {
+    "socBin": "60-63",
+    "n": 51277,
+    "medianKw": 8.43,
+    "p95Kw": 34.71,
+    "p99Kw": 41.42
+   },
+   {
+    "socBin": "63-66",
+    "n": 65734,
+    "medianKw": 9.94,
+    "p95Kw": 34.08,
+    "p99Kw": 40.02
+   },
+   {
+    "socBin": "66-69",
+    "n": 64232,
+    "medianKw": 10.56,
+    "p95Kw": 31.27,
+    "p99Kw": 39.15
+   },
+   {
+    "socBin": "69-72",
+    "n": 39470,
+    "medianKw": 10.56,
+    "p95Kw": 29.75,
+    "p99Kw": 38.78
+   },
+   {
+    "socBin": "72+",
+    "n": 37395,
+    "medianKw": 6.93,
+    "p95Kw": 26.43,
+    "p99Kw": 35.42
+   }
+  ],
+  "declineByStratum": [
+   {
+    "decelBand": "low",
+    "peakSocBin": "63-66",
+    "peakP95Kw": 26.38,
+    "highSocP95Kw": 21.72,
+    "declines": true
+   },
+   {
+    "decelBand": "mid",
+    "peakSocBin": "60-63",
+    "peakP95Kw": 31.09,
+    "highSocP95Kw": 25.74,
+    "declines": true
+   },
+   {
+    "decelBand": "high",
+    "peakSocBin": "60-63",
+    "peakP95Kw": 39.33,
+    "highSocP95Kw": 33.52,
+    "declines": true
+   }
+  ],
+  "thin": true
+ },
+ "deviations": {
+  "H1": "the pre-registered cell (warm class, kW era, SoC 72-100) has too few drives and days to estimate (not estimable at support); the shoulder kW-era 72-100 cell is an ordinary table cell, not a substitute headline",
+  "H2": "regen P50 with an interval for 69-72 versus 72-100 was not computed in M847: the released highSocRegen envelope (point medians, no interval) is shown unchanged; no new interval is claimed",
+  "hpConversion": "hp-era possible-power rows are not audited at the released hp conversion factor (the blind audit used 0.7457; the pipeline uses the metric factor)",
+  "coverage": "the tally covers drives with a SoC channel and at least 120 s; skipped drives are listed under coverage"
+ },
+ "milestone": "M847",
+ "spec": "analyses/M847_spec.md",
+ "specSha256": "0bab29b52fa012fb321f5f81636548284f24d63aad161eebbe32e2b46d2dc961",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "bands": [
+  "<40",
+  "40-50",
+  "50-55",
+  "55-60",
+  "60-63",
+  "63-66",
+  "66-69",
+  "69-72",
+  "72-100"
+ ],
+ "metrics": {
+  "motPrimaryPerEngineS": [
+   3,
+   2,
+   1.0
+  ],
+  "motSidecarPerEngineS": [
+   4,
+   2,
+   1.0
+  ],
+  "motPrimaryPer100km": [
+   3,
+   1,
+   100.0
+  ],
+  "motSidecarPer100km": [
+   4,
+   1,
+   100.0
+  ],
+  "ppAtMaxShare": [
+   6,
+   5,
+   1.0
+  ]
+ },
+ "method": "day-clustered percentile bootstrap, seed 42, 4000 draws, stratified by class (not paired); engine-on rpm > 400 (engine_on_rule); logged maximum flag input possible power >= 63.70 kW in both eras",
+ "label": "difference between thermal classes (season, route, load, SoC ceiling and period move together), never a temperature effect; SoC band is a mediator: matched bands estimate the difference at a given SoC, not the total difference; Cold exploratory"
+}

@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-07T12:20:49+00:00",
- "changelog_head": "## M849 (2026-12-07): Dashboard follow-ups of the 2026-12-06 review: sub-zero aux-load bins (D1), grey thin regeneration cells and levels note (D2), starts pooled-versus-median note (D4); D3 moved to ",
+ "generated_utc": "2026-12-07T16:02:39+00:00",
+ "changelog_head": "## M847 (2026-12-07): Possible input power and motoring near the upper SoC limit by thermal class (socCeilingView), cold-versus-warm motoring split moved from M849 D3",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -8,13 +8,13 @@
   "bytes": 840025
  },
  "summary_arrays": {
-  "top_level_keys": 242,
+  "top_level_keys": 243,
   "meta_totalDrives": 796,
   "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "a4f64eb42ca3f7390731fb2985e3ccfc"
+  "md5": "1221f18c71ccf5f723f13f12c3b087dc"
  },
  "raw": {
-  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
+  "raw_dir": "C:/Users/AndriiKharyshyn/Downloads/X-Trail Investigation/Repo/xtrail-repo/raw",
   "csv_files_on_disk": 807,
   "manifest": {
    "snapshotId": "2026-12-03_0a25bc53acdd3a29",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "cda78676",
+  "head": "23d6673b",
   "dirty": true
  },
  "python": "3.12.10"

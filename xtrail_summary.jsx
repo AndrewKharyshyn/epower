@@ -9423,6 +9423,59 @@ function FullCellCaseStudy() {
 }
 
 
+// M847 (spec analyses/M847_spec.md Rev 3; display of S.socCeilingView, no typed number): charge acceptance near the upper SoC limit, by SoC band and thermal class.
+function SocCeilingView() {
+  const V = S.socCeilingView;
+  if (!V || !V.cells) return null;
+  const classes = ["warm", "shoulder", "cold"];
+  const ci = o => (o && o.ci95) ? ` (${(o.ci95[0]*100).toFixed(1)}–${(o.ci95[1]*100).toFixed(1)})` : "";
+  const pct = o => (o && o.est != null) ? `${(o.est*100).toFixed(1)} %${ci(o)}` : "—";
+  const mark = c => c.status === "supported" ? "" : (c.status === "exploratory" ? " †" : "");
+  const cellTxt = (c, mk) => (!c || c.status === "not shown" || !c[mk]) ? "—" : `${pct(c[mk])}${mark(c)}`;
+  const th = { textAlign: "left", fontSize: 9, color: "#64748b", padding: "3px 6px", borderBottom: "1px solid #e2e8f0" };
+  const td = { fontSize: 10, padding: "3px 6px", borderBottom: "1px solid #f1f5f9" };
+  const era = e => V.cellsByEra && V.cellsByEra[e];
+  const row = (b, getter) => (<tr key={b}><td style={td}>{b}</td>{classes.map(c => <td key={c} style={td}>{getter(c, b)}</td>)}</tr>);
+  const tbl = (title, getter, note) => (
+    <div style={{ marginBottom: 10 }}>
+      <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>{title}</div>
+      <table style={{ borderCollapse: "collapse", width: "100%" }}><thead><tr><th style={th}>SoC band</th>{classes.map(c => <th key={c} style={th}>{c}</th>)}</tr></thead>
+        <tbody>{V.bands.map(b => row(b, getter))}</tbody></table>
+      {note && <div style={{ fontSize: 9, color: "#94a3b8", marginTop: 2 }}>{note}</div>}
+    </div>);
+  const con = (c, mk, scale, unit) => { const x = V.contrast && V.contrast[c] && V.contrast[c][mk]; if (!x) return "—"; const f = v => (v*scale).toFixed(scale === 100 ? 2 : 1); return `${f(x.diff)} ${unit}${x.ci95 ? ` (${f(x.ci95[0])} to ${f(x.ci95[1])})` : ""}${x.exploratory ? " †" : ""}`; };
+  const eraCon = (e, c) => { const x = V.contrastByEra && V.contrastByEra[e] && V.contrastByEra[e][c] && V.contrastByEra[e][c].ppAtMaxShare; return x ? `${(x.diff*100).toFixed(1)} pp${x.ci95 ? ` (${(x.ci95[0]*100).toFixed(1)} to ${(x.ci95[1]*100).toFixed(1)})` : ""}` : "—"; };
+  const taper = (V.regenAssembled && V.regenAssembled.declineByStratum) || [];
+  const raw = V.rawContrast && V.rawContrast.primaryPerEngineS;
+  const rawTxt = c => { const x = raw && raw[c]; return x ? `${(x.diff*100).toFixed(2)} pp (${(x.ci95[0]*100).toFixed(2)} to ${(x.ci95[1]*100).toFixed(2)})` : "—"; };
+  const bc = V.bandContribution && V.bandContribution.byClass;
+  const sens = V.sensitivity;
+  const sensTxt = o => { const x = o && o.primaryPerEngineS && o.primaryPerEngineS.cold; return x ? `${(x.diff*100).toFixed(2)} pp${x.ci95 ? ` (${(x.ci95[0]*100).toFixed(2)} to ${(x.ci95[1]*100).toFixed(2)})` : ""}` : "—"; };
+  return (
+    <div data-soc-ceiling="1">
+      <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 8 }}>
+        BMS-reported possible input power (logged / app-calculated) at or above the logged maximum, and unfuelled motoring at the SoC ceiling, by SoC band and thermal class.
+        {" "}{V.label}. Intervals are day-clustered 95 % percentile bootstrap (seed 42, 4000 draws), stratified by class, not paired. † exploratory (fewer than 10 drives or 5 days); — not shown.
+      </div>
+      {["hp", "kW"].map(e => era(e) && tbl(`SHARE OF BMS INPUT-POWER TIME AT THE LOGGED MAXIMUM — logger era ${e} (not pooled across eras)`, (c, b) => cellTxt(era(e)[c][b], "ppAtMaxShare")))}
+      {tbl("MOTORED SECONDS PER ENGINE-SECOND (primary: rpm > 2000, boost < -0.70, load < 8 %; engine-on rpm > 400)", (c, b) => cellTxt(V.cells[c][b], "motPrimaryPerEngineS"))}
+      {tbl("MOTORED SECONDS PER ENGINE-SECOND (boost-verified rpm > 1400 variant, reported beside the primary, neither chosen)", (c, b) => cellTxt(V.cells[c][b], "motSidecarPerEngineS"))}
+      <div style={{ fontSize: 9, color: "#64748b", margin: "8px 0 3px", letterSpacing: 0.3 }}>DIFFERENCE BETWEEN THERMAL CLASSES vs warm (a difference between classes, not a temperature effect; Cold exploratory, no verdict)</div>
+      <table style={{ borderCollapse: "collapse", width: "100%", marginBottom: 8 }}><thead><tr><th style={th}>measure</th><th style={th}>shoulder minus warm</th><th style={th}>cold minus warm</th></tr></thead><tbody>
+        {[["motored s per engine-second, primary, SoC-standardised (pp)", "motPrimaryPerEngineS", 100], ["motored s per engine-second, boost-verified variant, SoC-standardised (pp)", "motSidecarPerEngineS", 100], ["motored s per 100 km, primary, SoC-standardised (s)", "motPrimaryPer100km", 1], ["motored s per 100 km, boost-verified variant, SoC-standardised (s)", "motSidecarPer100km", 1]].map(([l, mk, s]) => (
+          <tr key={mk}><td style={td}>{l}</td><td style={td}>{con("shoulder", mk, s, s === 100 ? "pp" : "s")}</td><td style={td}>{con("cold", mk, s, s === 100 ? "pp" : "s")}</td></tr>))}
+        {raw && <tr><td style={td}>motored s per engine-second, primary, raw pooled over all bands (pp)</td><td style={td}>{rawTxt("shoulder")}</td><td style={td}>{rawTxt("cold")}</td></tr>}
+        {["hp", "kW"].map(e => <tr key={e}><td style={td}>share at logged maximum, era {e}, SoC-standardised</td><td style={td}>{eraCon(e, "shoulder")}</td><td style={td}>{eraCon(e, "cold")}</td></tr>)}
+      </tbody></table>
+      <div style={{ fontSize: 9, color: "#94a3b8", lineHeight: 1.6 }}>
+        Reference mass covered by the bands supported in both classes: {["shoulder", "cold"].map(c => `${c} ${(((V.contrast[c]||{}).motPrimaryPerEngineS||{}).referenceMassCovered*100).toFixed(0)} %`).join(", ")} (motoring); kW era maximum share {(((((V.contrastByEra||{}).kW||{}).cold||{}).ppAtMaxShare||{}).referenceMassCovered*100).toFixed(0)} % for cold (the 72–100 band is not supported for warm in the kW era).
+        {bc && <> The 72–100 band carries {(bc.cold.band72to100Share*100).toFixed(0)} % of the standardised cold difference and {(bc.shoulder.band72to100Share*100).toFixed(0)} % of the shoulder difference; the per-engine-second and per-100-km contrasts can differ in sign.</>}
+        {sens && <> Sensitivities (primary, per engine-second, cold minus warm): SoC edges −1 / +1 point {sensTxt(sens["edgeShift-1"])} / {sensTxt(sens["edgeShift+1"])}; urban / non-urban strata {sensTxt(sens.routeStratified)} ({((((sens.routeStratified||{}).primaryPerEngineS||{}).cold||{}).referenceMassCovered*100).toFixed(0)} % of the reference mass).</>}
+        {" "}SoC band is a mediator: matched bands give the difference at a given SoC, not the total difference. The pre-registered cell warm, kW era, 72–100 is not estimable at support. The regeneration envelope and the decline by decel tercile (no interval) are shown unchanged under the high-SoC regeneration section ({taper.length} strata). hp-era values are not audited at the released conversion.
+      </div>
+    </div>);
+}
+
 function AuxLoadAmbient() {
   const C = S.auxLoadAmbient;
   if (!C || !C.byAmbientBin) return null;
@@ -14523,6 +14576,7 @@ export default function App() {
         <SeasonalFitsView/>
         <ParkedTimeBudgetView/>
         {S.bmsPowerMap&&<Section title="BMS-reported possible input and output power by pack temperature (logged / app-calculated; exploratory)" accent="#0d9488"><BmsPowerMapView/></Section>}
+        {S.socCeilingView&&<Section sid="soc-ceiling" title="BMS-reported possible input power near the upper SoC limit, by thermal class (descriptive, confounded)" accent="#0d9488"><SocCeilingView/></Section>}
         {S.ambientTable && S.ambientTable.rows && S.ambientTable.rows.length>0 && (
           <Section title="Ambient Temperature per Drive — Start / Interim / End" accent="#0ea5e9">
             <AmbientTimeline rows={S.ambientTable.rows}/>
