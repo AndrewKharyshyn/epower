@@ -21,7 +21,7 @@ Current bins stop at "<5": 42 drives on 7 days start below 0 C (9 drives on 3 da
 ## D2. Thin and suppressed regeneration cells (`regenDisplayV2`)
 Cells with status "thin" and a suppressed interval (for example fast polled, 90-100 km/h, SoC 72-100 %: n 23, 5 drives, 4 days, apparent KE recovery 99.1 %) are greyed by default (not hidden: the cell and its n stay readable); the payload is unchanged. Added note: the ratio contains neither aerodynamic drag, rolling resistance nor the potential-energy change, so levels near 100 % are not an efficiency. Rule `M446-stratified-display` already forbids contrasts; this adds only a display state.
 
-## D3. (moved to M847)
+## D3. (moved to M847; owner answered yes 2026-12-07)
 The cold-versus-warm motoring split (`lowSpeedDissipation`) is specified in M847 together with the SoC-ceiling taper, because the cold drives reach higher SoC ceilings and the contrast is only readable at matched SoC. Placement of that contrast outside the Compare charts needs the owner (M646 scope, see Owner inputs).
 
 ## D4. Starts-chart pooled versus median wording
