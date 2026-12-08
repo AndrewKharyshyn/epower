@@ -1,0 +1,411 @@
+{
+ "outcomes": {
+  "Y1a": {
+   "outcome": "Y1a",
+   "n": 183,
+   "nDays": 183,
+   "core": "C(season)",
+   "metric": "Brier skill",
+   "outerSkillOfNestedProcedure": 0.12560573538069925,
+   "outerSkillCI95": [
+    0.050602289532159485,
+    0.18905374451002704
+   ],
+   "inclusionFrequencyOutOf5": {
+    "weekend": 0,
+    "month": 0,
+    "ambient": 0,
+    "meanSpeed": 0,
+    "stationaryPct": 0,
+    "tripsPerDay": 0,
+    "socStart": 0,
+    "fastShare": 3
+   },
+   "finalSet": [
+    "fastShare"
+   ],
+   "composableInFinalSet": {
+    "fastShare": false
+   },
+   "candidates": {
+    "weekend": {
+     "gain": 0.0009414002571783058,
+     "p": 0.477,
+     "block": "own",
+     "term": "weekend",
+     "holm": false
+    },
+    "month": {
+     "gain": -0.10872254855366963,
+     "p": 0.86175,
+     "block": "season",
+     "term": "C(month)",
+     "holm": false
+    },
+    "fastShare": {
+     "gain": 0.12293411750796213,
+     "p": 0.00325,
+     "block": "era",
+     "term": "fastShare",
+     "holm": true,
+     "gainOverSelected": 0.12293411750796213,
+     "pOverSelected": 0.00325
+    }
+   },
+   "candidatesNotTestedForOutcome": [
+    "ambient",
+    "meanSpeed",
+    "stationaryPct",
+    "tripsPerDay",
+    "socStart"
+   ]
+  },
+  "Y1b": {
+   "outcome": "Y1b",
+   "n": 141,
+   "nDays": 141,
+   "core": "C(thermal)",
+   "metric": "MAE skill",
+   "outerSkillOfNestedProcedure": 0.5201506661950935,
+   "outerSkillCI95": [
+    0.36852553388193277,
+    0.6271687177851669
+   ],
+   "inclusionFrequencyOutOf5": {
+    "weekend": 0,
+    "month": 1,
+    "ambient": 0,
+    "meanSpeed": 5,
+    "stationaryPct": 0,
+    "tripsPerDay": 0,
+    "socStart": 0,
+    "fastShare": 0
+   },
+   "finalSet": [
+    "meanSpeed"
+   ],
+   "composableInFinalSet": {
+    "meanSpeed": false
+   },
+   "candidates": {
+    "weekend": {
+     "gain": 0.008364222745889367,
+     "p": 0.417,
+     "block": "own",
+     "term": "weekend",
+     "holm": false
+    },
+    "month": {
+     "gain": 0.10613003613432087,
+     "p": 0.044,
+     "block": "season",
+     "term": "C(month)",
+     "holm": false
+    },
+    "ambient": {
+     "gain": -0.1617903346309541,
+     "p": 0.97125,
+     "block": "season",
+     "term": "ambient",
+     "holm": false
+    },
+    "meanSpeed": {
+     "gain": 0.7561453834629082,
+     "p": 0.0,
+     "block": "route",
+     "term": "meanSpeed",
+     "holm": true
+    },
+    "stationaryPct": {
+     "gain": 0.4163205804641985,
+     "p": 0.0,
+     "block": "route",
+     "term": "stationaryPct",
+     "holm": true
+    },
+    "fastShare": {
+     "gain": 0.03698308601827725,
+     "p": 0.05775,
+     "block": "era",
+     "term": "fastShare",
+     "holm": false,
+     "gainOverSelected": -0.03234148411595811,
+     "pOverSelected": 0.99975
+    }
+   },
+   "candidatesNotTestedForOutcome": [
+    "tripsPerDay",
+    "socStart"
+   ]
+  },
+  "Y2": {
+   "outcome": "Y2",
+   "n": 141,
+   "nDays": 141,
+   "core": "C(thermal) * hwShare",
+   "metric": "MAE skill",
+   "outerSkillOfNestedProcedure": 0.6403870687019175,
+   "outerSkillCI95": [
+    0.5728689945030934,
+    0.6971233103766531
+   ],
+   "inclusionFrequencyOutOf5": {
+    "weekend": 0,
+    "month": 0,
+    "ambient": 0,
+    "meanSpeed": 5,
+    "stationaryPct": 0,
+    "tripsPerDay": 0,
+    "socStart": 0,
+    "fastShare": 0
+   },
+   "finalSet": [
+    "meanSpeed"
+   ],
+   "composableInFinalSet": {
+    "meanSpeed": false
+   },
+   "candidates": {
+    "weekend": {
+     "gain": -0.009516774714452834,
+     "p": 0.81775,
+     "block": "own",
+     "term": "weekend",
+     "holm": false
+    },
+    "month": {
+     "gain": 0.01005910404731805,
+     "p": 0.33375,
+     "block": "season",
+     "term": "C(month)",
+     "holm": false
+    },
+    "ambient": {
+     "gain": -0.003972084378948231,
+     "p": 0.7555,
+     "block": "season",
+     "term": "ambient",
+     "holm": false
+    },
+    "meanSpeed": {
+     "gain": 0.41206858075903385,
+     "p": 0.0,
+     "block": "route",
+     "term": "meanSpeed",
+     "holm": true
+    },
+    "stationaryPct": {
+     "gain": 0.14956703185387926,
+     "p": 0.0,
+     "block": "route",
+     "term": "stationaryPct",
+     "holm": true
+    },
+    "tripsPerDay": {
+     "gain": -0.0042477651200587396,
+     "p": 0.77,
+     "block": "route",
+     "term": "tripsPerDay",
+     "holm": false
+    },
+    "socStart": {
+     "gain": -0.009681689615109844,
+     "p": 0.9085,
+     "block": "own",
+     "term": "socStart",
+     "holm": false
+    },
+    "fastShare": {
+     "gain": -0.03556635340973521,
+     "p": 0.992,
+     "block": "era",
+     "term": "fastShare",
+     "holm": false,
+     "gainOverSelected": -0.02751685659060411,
+     "pOverSelected": 0.9965
+    }
+   },
+   "candidatesNotTestedForOutcome": []
+  },
+  "Y3": {
+   "outcome": "Y3",
+   "n": 141,
+   "nDays": 141,
+   "core": "C(thermal) * hwShare",
+   "metric": "MAE skill",
+   "outerSkillOfNestedProcedure": 0.6404005283737967,
+   "outerSkillCI95": [
+    0.5728899508160148,
+    0.6971414669060289
+   ],
+   "inclusionFrequencyOutOf5": {
+    "weekend": 0,
+    "month": 0,
+    "ambient": 0,
+    "meanSpeed": 5,
+    "stationaryPct": 0,
+    "tripsPerDay": 0,
+    "socStart": 0,
+    "fastShare": 0
+   },
+   "finalSet": [
+    "meanSpeed"
+   ],
+   "composableInFinalSet": {
+    "meanSpeed": false
+   },
+   "candidates": {
+    "weekend": {
+     "gain": -0.009518795594844778,
+     "p": 0.81775,
+     "block": "own",
+     "term": "weekend",
+     "holm": false
+    },
+    "month": {
+     "gain": 0.010053216074029347,
+     "p": 0.334,
+     "block": "season",
+     "term": "C(month)",
+     "holm": false
+    },
+    "ambient": {
+     "gain": -0.003974693469480941,
+     "p": 0.7555,
+     "block": "season",
+     "term": "ambient",
+     "holm": false
+    },
+    "meanSpeed": {
+     "gain": 0.4120704230167327,
+     "p": 0.0,
+     "block": "route",
+     "term": "meanSpeed",
+     "holm": true
+    },
+    "stationaryPct": {
+     "gain": 0.149580900967601,
+     "p": 0.0,
+     "block": "route",
+     "term": "stationaryPct",
+     "holm": true
+    },
+    "tripsPerDay": {
+     "gain": -0.004250592452165787,
+     "p": 0.77025,
+     "block": "route",
+     "term": "tripsPerDay",
+     "holm": false
+    },
+    "socStart": {
+     "gain": -0.009687489052898946,
+     "p": 0.909,
+     "block": "own",
+     "term": "socStart",
+     "holm": false
+    },
+    "fastShare": {
+     "gain": -0.035571674513182834,
+     "p": 0.992,
+     "block": "era",
+     "term": "fastShare",
+     "holm": false,
+     "gainOverSelected": -0.027526518335425992,
+     "pOverSelected": 0.9965
+    }
+   },
+   "candidatesNotTestedForOutcome": []
+  },
+  "Y4": {
+   "outcome": "Y4",
+   "n": 141,
+   "nDays": 141,
+   "core": "C(thermal)",
+   "metric": "MAE skill",
+   "outerSkillOfNestedProcedure": 0.023547999991805648,
+   "outerSkillCI95": [
+    -0.09087420194543304,
+    0.11842273179727775
+   ],
+   "inclusionFrequencyOutOf5": {
+    "weekend": 0,
+    "month": 0,
+    "ambient": 0,
+    "meanSpeed": 0,
+    "stationaryPct": 4,
+    "tripsPerDay": 0,
+    "socStart": 0,
+    "fastShare": 0
+   },
+   "finalSet": [
+    "stationaryPct"
+   ],
+   "composableInFinalSet": {
+    "stationaryPct": false
+   },
+   "candidates": {
+    "weekend": {
+     "gain": -0.0017940462900750047,
+     "p": 0.51375,
+     "block": "own",
+     "term": "weekend",
+     "holm": false
+    },
+    "month": {
+     "gain": 0.018708638051367566,
+     "p": 0.35025,
+     "block": "season",
+     "term": "C(month)",
+     "holm": false
+    },
+    "ambient": {
+     "gain": -0.060880927676439336,
+     "p": 0.953,
+     "block": "season",
+     "term": "ambient",
+     "holm": false
+    },
+    "stationaryPct": {
+     "gain": 0.19726023520913394,
+     "p": 0.00025,
+     "block": "route",
+     "term": "stationaryPct",
+     "holm": true
+    },
+    "fastShare": {
+     "gain": 0.010881876813897165,
+     "p": 0.2785,
+     "block": "era",
+     "term": "fastShare",
+     "holm": false,
+     "gainOverSelected": -0.008284424197206375,
+     "pOverSelected": 0.8755
+    }
+   },
+   "candidatesNotTestedForOutcome": [
+    "meanSpeed",
+    "tripsPerDay",
+    "socStart"
+   ]
+  }
+ },
+ "notAvailable": [
+  "cloud factors (cloud_store absent)",
+  "tyre pressure (no payload key)",
+  "public-holiday table (dropped from the candidates, spec section 20)",
+  "soak and warm-up day features (carried as the fitted Q2 / Q3 inputs, not selected here)"
+ ],
+ "provenance": {
+  "specSha256": "8b81126e0d282e1a2d14ab6eb56e97fbaf36a08d14ef9b7da7de25ab970e7169",
+  "supportedMonths": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "rule": "inner-CV gain >= 2 % of baseline MAE, Holm alpha 0.05 (one-sided day bootstrap, seed 42, 4000), support floors, one per collinear block, era last; final set = chosen in >= 3 of 5 outer folds",
+  "disclosure": "selection and the full-data candidate table reuse the same days; outer-fold skill is of the nested procedure; descriptive, no article figure"
+ }
+}
