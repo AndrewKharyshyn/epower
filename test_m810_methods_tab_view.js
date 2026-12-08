@@ -5,24 +5,25 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M845: Overview/Distribution/Charts/Highway-vs-City pins re-pinned after the engine On/Off definitions were unified on rpm > 400 (wording of the engine-start, ON-duration, By-speed, turbo and regeneration notes; analyses/M845_spec.md Rev 2).
 // M843: the Overview/Distribution and thermal pins were re-pinned after the display batch (wording of the road-trip note, coolant-circuit note, parked-temperature note, new charts; analyses/M843_spec.md). M842: the thermal pin was re-pinned after the X3 note carries the stratum sentence and a live-master basis label (analyses/M842_spec.md; text of the cloud note only). M840: the Overview/Distribution and thermal pins were re-pinned after the cloud cross-check notes were refreshed on the 796-drive master and carry a per-note basis label (analyses/M840_spec.md; text of the cloud notes only). M838 (D2): the thermal pin was re-pinned after the heat-soak gap sensitivity block was recomputed on the 796-drive master (analyses/M837_spec.md D2); M837 (D1): the thermal pin was re-pinned after the peak-convention disclosure was recomputed on the 796-drive master and lost its "(M799)" label (deliberate, analyses/M837_spec.md D1); M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
+// M855: Overview/Distribution/Fuel/Highway-vs-City/Thermal/Health pins re-pinned after display-only chart wording and legend edits (xtrail_summary.jsx; recomputed from the current build text).
 // M854: the charts pin was re-pinned after the one C3 sentence of the Engine cycling view (S.engineStartHazard.speedBandContrast, All cohort only; analyses/M854_spec.md).
 // M853: the thermal pin was re-pinned after the registered-sensitivity table (allYearModel.sensitivities, analyses/M853_spec.md).
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "6872b48dd2acfc67cd995a4f34dc21490b92cbc2852187ba06b5e88767b6749e",
- "warm": "9262875a612c7b510cbd25b55c1667dceff2f3646d6b4b65ce059df5e0d7814f",
- "shoulder": "55f7df175fa064ea7ef449459ea607c04f0a42de0178a6018972b2d2530cbcc6",
- "cold": "e20fb341ca7e5e0bf1a9cfebf8ab5fcd76fd413e279ccd5dd221da082fe80cdc",
- "compare": "285151fd5214406b4cc0d818e617da72fdc7d9d4e51ec639c5ef21ce97e4c3c6"
+ "all": "71574421a35b4f5b6796ba99cd5a53b14cdec3e12821561a0b945f126303dabd",
+ "warm": "a7c0f743fa66fe01ecfeac03c28ded2f27e48855ecc92537ac4cabda2dc5ef65",
+ "shoulder": "3f62e0e7f22f0039c2c59df116ee22f0d0ea43206951a30deacacad4197a52df",
+ "cold": "9910635b2060d21e5b5c94b4840eb8886aa7b4c5d4c58f4278f06b4911618465",
+ "compare": "23619bcd53e7a12dfe0d82c1fb7cf5bbb47326dc381dcba58c49ea52218b1c6c"
 };
 const PIN_OTHER = {
- "charts": "8ed756e98498b11f0ae9aad92d81425f60d1df61239a99327743bc0ceb2b6545",
- "fuel": "267c61e67eb549c5918a84d84c257bf6090d41a359f4dde11c6d5e787a633e06",
- "highway vs city": "a6a46ab53dfd54807c9001a6d1a496f8b78d7ee540f2630283a9bad6d24d87a8",
- "thermal": "ad6f8afa9deaf243bc4fe0664ea1ba6cd27f59e3ed30a3e45221789bf0bae83e",
+ "charts": "fe2bb0634be2962a0ff78ba97aa96941e2b515b4eb9eb9c265b28de676bfec7d",
+ "fuel": "efe097b766a0740c7a55e0a90b15091f19e9932dc4e79ac807377d6af86fc7a9",
+ "highway vs city": "bcb01a03fef77680edbec75fe4d847b82883310109d825c9e73e68779dcfc235",
+ "thermal": "8afd7b9230d3e3b72e7b496f7b061b2d531027564b232fd8473b05e303c72637",
  "records": "21cb730be22bc937027a6ccb088e829898444fec64c9fcb8bc0d7bda6b137726",
- "health": "c1a9f6d58b4d5315b12d7cfb9613fb842dc57e231590b0bd936f887b7dea4708",
+ "health": "e29b35555ea6d38d28ad05b689fa383a6f52de58cdbcb1792b8de9036b1e0cb7",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 const NAV = 'Data&methodsmethods?Methods&Glossary';
