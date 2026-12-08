@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-08T17:22:31+00:00",
- "changelog_head": "## M863 (2026-12-08): N-11 step 1: read-only inventory of how every displayed metric family handles logger cadence (no estimate; draft M864 spec for the Director)",
+ "generated_utc": "2026-12-08T20:54:29+00:00",
+ "changelog_head": "## M858 (2026-12-08): Engine RPM Distribution on the one engine On/Off rule (rpm > 400): bin 0 = engine-off proxy (rpm <= 400), former rpm >= 300 basis kept as rpmDistributionSensitivity300 (completes",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -8,13 +8,13 @@
   "bytes": 840025
  },
  "summary_arrays": {
-  "top_level_keys": 245,
+  "top_level_keys": 246,
   "meta_totalDrives": 796,
   "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "ec36334915377a6fecf5df6b00fd9bd3"
+  "md5": "268c7a15b4b3710b59dfc33e1782e4ad"
  },
  "raw": {
-  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
+  "raw_dir": "C:/Users/AndriiKharyshyn/Downloads/X-Trail Investigation/Repo/xtrail-repo/raw",
   "csv_files_on_disk": 807,
   "manifest": {
    "snapshotId": "2026-12-03_0a25bc53acdd3a29",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "c0b059e7",
+  "head": "ab61e5df",
   "dirty": true
  },
  "python": "3.12.10"

@@ -1,0 +1,590 @@
+{
+ "milestone": "M858",
+ "mode": "--splice",
+ "spec": "analyses/M858_spec.md",
+ "specSha256": "68afa4860b691506ecd3b239dfb9937151a4cb6fa12959d09d16d93b5e7d2c36",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "nDrives": 796,
+ "scriptSha256": "c2e692fa43953dfc4b86ebe4a360dbf6c2db1037e8d009434b2ecef5fe901acb",
+ "builderSha256": "2ad50b24d3b7405fb6d6f3b10b5bcbde2b1c8331a6a5773c2de3f635d0bef12d",
+ "generatedAt": "2026-12-08T20:51:56.552682+00:00",
+ "target": {
+  "file": "analyses/M858_target.json",
+  "sha256": "3f0cd02e8413f4136146d05dc87a65a27e1f90dc89b00a71ffaeb6cd3d9a6d63",
+  "targetSha256": "852401c7854b2049546322f12a832353b9b707a61da9e96c9fb3dac299820bc1",
+  "generatedAt": "2026-12-08T20:51:56.600596+00:00"
+ },
+ "seconds": {
+  "builder": 84.2
+ },
+ "A1": {
+  "gate": "former300 build reproduces the stored rpmDistribution and seasonalCharts RpmDistribution.data (all cohorts), canonical JSON, additive outOfRange leaves ignored",
+  "passed": true,
+  "differingLeaves": {},
+  "nDifferingLeaves": {
+   "pooled": 0,
+   "cohort:warm": 0,
+   "cohort:shoulder": 0,
+   "cohort:cold": 0,
+   "cohort:all": 0
+  }
+ },
+ "A2": {
+  "gate": "bins 2..12, fuelled / motored / fuelledLoadProxy, existing coverage leaves identical to the stored block (pooled, byClass, every cohort)",
+  "passed": true,
+  "differingLeaves": {}
+ },
+ "A3": {
+  "gate": "rule400 integer seconds equal the pre-registered target per drive, per class, per cohort, pooled; hours = round(seconds/3600, 3)",
+  "perGroup": {
+   "pooled": {
+    "secondsEqualTarget": true,
+    "ruleBinsSeconds": [
+     558552,
+     14696,
+     1222,
+     49081,
+     2305,
+     19875,
+     19083,
+     233036,
+     7364,
+     20041,
+     23024,
+     16816,
+     6607
+    ],
+    "bandSeconds": 6212
+   },
+   "cohort:warm": {
+    "secondsEqualTarget": true,
+    "ruleBinsSeconds": [
+     351237,
+     10188,
+     794,
+     16037,
+     922,
+     10236,
+     11274,
+     163661,
+     5708,
+     15296,
+     18913,
+     14504,
+     6044
+    ],
+    "bandSeconds": 4539
+   },
+   "cohort:shoulder": {
+    "secondsEqualTarget": true,
+    "ruleBinsSeconds": [
+     143864,
+     3058,
+     289,
+     13289,
+     649,
+     5179,
+     4228,
+     47257,
+     1244,
+     3592,
+     3412,
+     1936,
+     484
+    ],
+    "bandSeconds": 1261
+   },
+   "cohort:cold": {
+    "secondsEqualTarget": true,
+    "ruleBinsSeconds": [
+     63451,
+     1450,
+     139,
+     19755,
+     734,
+     4460,
+     3581,
+     22118,
+     412,
+     1153,
+     699,
+     376,
+     79
+    ],
+    "bandSeconds": 412
+   },
+   "class:urban": {
+    "secondsEqualTarget": true,
+    "ruleBinsSeconds": [
+     384802,
+     6197,
+     610,
+     44447,
+     1732,
+     17585,
+     11441,
+     92331,
+     1499,
+     2566,
+     2271,
+     1201,
+     633
+    ],
+    "bandSeconds": 2646
+   },
+   "class:mixed": {
+    "secondsEqualTarget": true,
+    "ruleBinsSeconds": [
+     43159,
+     1107,
+     68,
+     1401,
+     108,
+     537,
+     1171,
+     21050,
+     400,
+     884,
+     911,
+     640,
+     307
+    ],
+    "bandSeconds": 492
+   },
+   "class:mixed_highway": {
+    "secondsEqualTarget": true,
+    "ruleBinsSeconds": [
+     88085,
+     4782,
+     372,
+     1885,
+     299,
+     1244,
+     4347,
+     70208,
+     2535,
+     7041,
+     8214,
+     5871,
+     2308
+    ],
+    "bandSeconds": 2010
+   },
+   "class:highway": {
+    "secondsEqualTarget": true,
+    "ruleBinsSeconds": [
+     42365,
+     2606,
+     172,
+     1204,
+     166,
+     509,
+     2124,
+     49447,
+     2930,
+     9550,
+     11628,
+     9104,
+     3359
+    ],
+    "bandSeconds": 1063
+   }
+  },
+  "perDrive": {
+   "nDrives": 796,
+   "nTargetDrives": 796,
+   "nDifferent": 0,
+   "different": []
+  },
+  "roundingVsStored": {
+   "bin0": 0.0005555555555645242,
+   "bin1": 0.00044444444444469156,
+   "tol": 0.001
+  },
+  "hoursEqualRoundedSeconds": true,
+  "pairedFormerSeconds": true,
+  "passed": true
+ },
+ "A4": {
+  "gate": "section 2.2 identity vs S.engineOnRule (engineOnSeconds, validSeconds, N_above, N_below) and bin-0 share vs 100 - engineOnPctOfValid within 0.05 pp",
+  "perGroup": {
+   "pooled": {
+    "sumBins1to12Eq": true,
+    "bin0Eq": true,
+    "nAbove6000": 0,
+    "nBelow0": 0,
+    "bin0PctVsComplementPp": 0.0182,
+    "within0p05": true
+   },
+   "cohort:warm": {
+    "sumBins1to12Eq": true,
+    "bin0Eq": true,
+    "nAbove6000": 0,
+    "nBelow0": 0,
+    "bin0PctVsComplementPp": 0.0146,
+    "within0p05": true
+   },
+   "cohort:shoulder": {
+    "sumBins1to12Eq": true,
+    "bin0Eq": true,
+    "nAbove6000": 0,
+    "nBelow0": 0,
+    "bin0PctVsComplementPp": 0.0346,
+    "within0p05": true
+   },
+   "cohort:cold": {
+    "sumBins1to12Eq": true,
+    "bin0Eq": true,
+    "nAbove6000": 0,
+    "nBelow0": 0,
+    "bin0PctVsComplementPp": 0.0128,
+    "within0p05": true
+   },
+   "class:urban": {
+    "sumBins1to12Eq": true,
+    "bin0Eq": true,
+    "nAbove6000": 0,
+    "nBelow0": 0,
+    "bin0PctVsComplementPp": 0.0286,
+    "within0p05": true
+   },
+   "class:mixed": {
+    "sumBins1to12Eq": true,
+    "bin0Eq": true,
+    "nAbove6000": 0,
+    "nBelow0": 0,
+    "bin0PctVsComplementPp": 0.0422,
+    "within0p05": true
+   },
+   "class:mixed_highway": {
+    "sumBins1to12Eq": true,
+    "bin0Eq": true,
+    "nAbove6000": 0,
+    "nBelow0": 0,
+    "bin0PctVsComplementPp": 0.0301,
+    "within0p05": true
+   },
+   "class:highway": {
+    "sumBins1to12Eq": true,
+    "bin0Eq": true,
+    "nAbove6000": 0,
+    "nBelow0": 0,
+    "bin0PctVsComplementPp": 0.0434,
+    "within0p05": true
+   }
+  },
+  "passed": true,
+  "outOfRange": {
+   "below0": 0,
+   "above6000": 0
+  }
+ },
+ "A6": {
+  "tolerancePp": 0.1,
+  "engineStateMachineOffPooledPct": 57.62,
+  "newPooledPct0": 57.5,
+  "gapPp": 0.12,
+  "withinTolerance": false,
+  "branch": "clause rewritten (listed in the isolation diff)",
+  "engineStateMachineRule": "no occupancy.off leaf in engineStateMachineRule (report only)"
+ },
+ "isolation": {
+  "changedTopLevelKeys": [
+   "_artifactStamps",
+   "_provenance",
+   "engineRpmUnification",
+   "engineStateMachine",
+   "rpmDistribution",
+   "rpmDistributionSensitivity300",
+   "rpmOptBand",
+   "seasonalCharts"
+  ],
+  "allChangedLeaves": {
+   "/rpmDistribution": [
+    "/bins[0]",
+    "/bins[1]",
+    "/byClass/highway/hours[0]",
+    "/byClass/highway/hours[1]",
+    "/byClass/highway/pct[0]",
+    "/byClass/highway/pct[1]",
+    "/byClass/mixed/hours[0]",
+    "/byClass/mixed/hours[1]",
+    "/byClass/mixed/pct[0]",
+    "/byClass/mixed/pct[1]",
+    "/byClass/mixed_highway/hours[0]",
+    "/byClass/mixed_highway/hours[1]",
+    "/byClass/mixed_highway/pct[0]",
+    "/byClass/mixed_highway/pct[1]",
+    "/byClass/urban/hours[0]",
+    "/byClass/urban/hours[1]",
+    "/byClass/urban/pct[0]",
+    "/byClass/urban/pct[1]",
+    "/coverage/outOfRangeAbove6000Seconds",
+    "/coverage/outOfRangeBelow0Seconds",
+    "/coverage/outOfRangeSeconds",
+    "/params/basis",
+    "/params/binBoundary",
+    "/params/engineOffRule",
+    "/params/engineOnThresholdRpm",
+    "/params/formerBasisKey",
+    "/pooledHours[0]",
+    "/pooledHours[1]",
+    "/pooledPct[0]",
+    "/pooledPct[1]"
+   ],
+   "/seasonalCharts/charts/RpmDistribution/data/warm": [
+    "/bins[0]",
+    "/bins[1]",
+    "/byClass/highway/hours[0]",
+    "/byClass/highway/hours[1]",
+    "/byClass/highway/pct[0]",
+    "/byClass/highway/pct[1]",
+    "/byClass/mixed/hours[0]",
+    "/byClass/mixed/hours[1]",
+    "/byClass/mixed/pct[0]",
+    "/byClass/mixed/pct[1]",
+    "/byClass/mixed_highway/hours[0]",
+    "/byClass/mixed_highway/hours[1]",
+    "/byClass/mixed_highway/pct[0]",
+    "/byClass/mixed_highway/pct[1]",
+    "/byClass/urban/hours[0]",
+    "/byClass/urban/hours[1]",
+    "/byClass/urban/pct[0]",
+    "/byClass/urban/pct[1]",
+    "/coverage/outOfRangeAbove6000Seconds",
+    "/coverage/outOfRangeBelow0Seconds",
+    "/coverage/outOfRangeSeconds",
+    "/params/basis",
+    "/params/binBoundary",
+    "/params/engineOffRule",
+    "/params/engineOnThresholdRpm",
+    "/params/formerBasisKey",
+    "/pooledHours[0]",
+    "/pooledHours[1]",
+    "/pooledPct[0]",
+    "/pooledPct[1]"
+   ],
+   "/seasonalCharts/charts/RpmDistribution/data/shoulder": [
+    "/bins[0]",
+    "/bins[1]",
+    "/byClass/highway/hours[0]",
+    "/byClass/highway/hours[1]",
+    "/byClass/highway/pct[0]",
+    "/byClass/highway/pct[1]",
+    "/byClass/mixed/hours[0]",
+    "/byClass/mixed/hours[1]",
+    "/byClass/mixed/pct[0]",
+    "/byClass/mixed/pct[1]",
+    "/byClass/mixed_highway/hours[0]",
+    "/byClass/mixed_highway/hours[1]",
+    "/byClass/mixed_highway/pct[0]",
+    "/byClass/mixed_highway/pct[1]",
+    "/byClass/urban/hours[0]",
+    "/byClass/urban/hours[1]",
+    "/byClass/urban/pct[0]",
+    "/byClass/urban/pct[1]",
+    "/coverage/outOfRangeAbove6000Seconds",
+    "/coverage/outOfRangeBelow0Seconds",
+    "/coverage/outOfRangeSeconds",
+    "/params/basis",
+    "/params/binBoundary",
+    "/params/engineOffRule",
+    "/params/engineOnThresholdRpm",
+    "/params/formerBasisKey",
+    "/pooledHours[0]",
+    "/pooledHours[1]",
+    "/pooledPct[0]",
+    "/pooledPct[1]"
+   ],
+   "/seasonalCharts/charts/RpmDistribution/data/cold": [
+    "/bins[0]",
+    "/bins[1]",
+    "/byClass/highway/hours[0]",
+    "/byClass/highway/hours[1]",
+    "/byClass/highway/pct[0]",
+    "/byClass/highway/pct[1]",
+    "/byClass/mixed/hours[0]",
+    "/byClass/mixed/hours[1]",
+    "/byClass/mixed/pct[0]",
+    "/byClass/mixed/pct[1]",
+    "/byClass/mixed_highway/hours[0]",
+    "/byClass/mixed_highway/hours[1]",
+    "/byClass/mixed_highway/pct[0]",
+    "/byClass/mixed_highway/pct[1]",
+    "/byClass/urban/hours[0]",
+    "/byClass/urban/hours[1]",
+    "/byClass/urban/pct[0]",
+    "/byClass/urban/pct[1]",
+    "/coverage/outOfRangeAbove6000Seconds",
+    "/coverage/outOfRangeBelow0Seconds",
+    "/coverage/outOfRangeSeconds",
+    "/params/basis",
+    "/params/binBoundary",
+    "/params/engineOffRule",
+    "/params/engineOnThresholdRpm",
+    "/params/formerBasisKey",
+    "/pooledHours[0]",
+    "/pooledHours[1]",
+    "/pooledPct[0]",
+    "/pooledPct[1]"
+   ],
+   "/seasonalCharts/charts/RpmDistribution/data/all": [
+    "/bins[0]",
+    "/bins[1]",
+    "/byClass/highway/hours[0]",
+    "/byClass/highway/hours[1]",
+    "/byClass/highway/pct[0]",
+    "/byClass/highway/pct[1]",
+    "/byClass/mixed/hours[0]",
+    "/byClass/mixed/hours[1]",
+    "/byClass/mixed/pct[0]",
+    "/byClass/mixed/pct[1]",
+    "/byClass/mixed_highway/hours[0]",
+    "/byClass/mixed_highway/hours[1]",
+    "/byClass/mixed_highway/pct[0]",
+    "/byClass/mixed_highway/pct[1]",
+    "/byClass/urban/hours[0]",
+    "/byClass/urban/hours[1]",
+    "/byClass/urban/pct[0]",
+    "/byClass/urban/pct[1]",
+    "/coverage/outOfRangeAbove6000Seconds",
+    "/coverage/outOfRangeBelow0Seconds",
+    "/coverage/outOfRangeSeconds",
+    "/params/basis",
+    "/params/binBoundary",
+    "/params/engineOffRule",
+    "/params/engineOnThresholdRpm",
+    "/params/formerBasisKey",
+    "/pooledHours[0]",
+    "/pooledHours[1]",
+    "/pooledPct[0]",
+    "/pooledPct[1]"
+   ]
+  },
+  "otherChangedLeaves": {
+   "engineRpmUnification": [
+    "/rpmDistributionNote"
+   ],
+   "rpmOptBand": [
+    "/formerBasisNote"
+   ],
+   "engineStateMachine": [
+    "/methodology"
+   ],
+   "_artifactStamps": [
+    "/rpmDistribution/computationStatusNote",
+    "/rpmDistribution/computedAt",
+    "/rpmDistribution/generatedAt",
+    "/rpmDistribution/includedInReleaseAt",
+    "/rpmDistributionSensitivity300"
+   ],
+   "_provenance": [
+    "/current_basis_recompute/rpmDistribution"
+   ]
+  },
+  "unexpectedTopLevel": [],
+  "violations": [],
+  "passed": true
+ },
+ "driveMasterMd5After": "ce842f32d43aa213a46a3d45bb0b0248",
+ "nDays": 152,
+ "pooledAfter": {
+  "bins": [
+   "0-400 (engine-off proxy)",
+   "400-1400 (transient)"
+  ],
+  "pooledHours": [
+   155.153,
+   4.082
+  ],
+  "pooledPct": [
+   57.5,
+   1.5
+  ]
+ },
+ "gatesPassed": true,
+ "languageCrossCheck": {
+  "rules": [
+   "M522-band-occupancy",
+   "M541-engine-on-label",
+   "M858-rpm-distribution-one-rule"
+  ],
+  "payloadHits": [],
+  "domHits": [],
+  "passed": true,
+  "note": "strings inside rpmDistributionSensitivity300 / formerBasisNote / text carrying former or sensitivity are the labelled former basis and are exempt (spec section 8)"
+ },
+ "A5": {
+  "gate": "displayed figures outside the bin-0 / bin-1 bars, their percentages, the transient-band sentence and the removed / rewritten basis texts are unchanged",
+  "changedFiles": [
+   "distribution__all.txt",
+   "distribution__cold.txt",
+   "distribution__shoulder.txt",
+   "distribution__warm.txt",
+   "fuel__all.txt",
+   "fuel__cold.txt",
+   "fuel__shoulder.txt",
+   "fuel__warm.txt",
+   "highway_vs_city__all.txt",
+   "highway_vs_city__cold.txt",
+   "highway_vs_city__compare.txt",
+   "highway_vs_city__shoulder.txt",
+   "highway_vs_city__warm.txt"
+  ],
+  "nHunks": 166,
+  "hunksOutsideRegisteredTopics": [],
+  "stableStrings": {
+   "peak-bin label": {
+    "string": "1975-2025 rpm",
+    "perFileEqualCounts": true
+   },
+   "OPT-band share": {
+    "string": "61.0% of engine-on time",
+    "perFileEqualCounts": true
+   },
+   "mode centre c2000": {
+    "string": "1999.66 rpm (95 % CI 1999.60–1999.71)",
+    "perFileEqualCounts": true
+   },
+   "mode centre c2000n": {
+    "string": "1999.59 rpm (95 % CI 1999.56–1999.62)",
+    "perFileEqualCounts": true
+   },
+   "mode centre c1500": {
+    "string": "1499.85 rpm (95 % CI 1499.79–1499.91)",
+    "perFileEqualCounts": true
+   },
+   "mode centre c1500n": {
+    "string": "1499.64 rpm (95 % CI 1499.60–1499.69)",
+    "perFileEqualCounts": true
+   },
+   "mode centre c1589": {
+    "string": "1589.01 rpm (95 % CI 1588.87–1589.15)",
+    "perFileEqualCounts": true
+   },
+   "mode centre c1589n": {
+    "string": "1588.75 rpm (95 % CI 1588.68–1588.83)",
+    "perFileEqualCounts": true
+   },
+   "motored share": {
+    "string": "1.2 %",
+    "perFileEqualCounts": true
+   }
+  },
+  "passed": true
+ },
+ "tests": [
+  "test_m858_rpm_hist_rule",
+  "test_m522_band_binding",
+  "test_m541_display_rebind",
+  "test_m525_display",
+  "test_m524_xlines",
+  "test_engine_on_rule_block",
+  "test_engine_on_rule_cohort",
+  "test_engine_state_machine_g0",
+  "test_compare_lines.js",
+  "test_m643_compare_ui.js",
+  "test_m810.js",
+  "test_m811.js"
+ ]
+}
