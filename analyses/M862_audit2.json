@@ -1,0 +1,57 @@
+{
+ "milestone": "M862",
+ "kind": "second blind audit record (auditor hand-back, transcribed)",
+ "auditor": "analytical-auditor (Sonnet), fresh; never saw the result file or the first audit",
+ "verdict": "not confirmed (RC8): the second audit fails, so the milestone STOPS as pre-registered",
+ "reproduced": {
+  "gate": "NOT reproduced exactly: the best of about 25 reconstructions of the 1 Hz grid gave 9055 starts on 794 non-invalid drives (stored 9042 on 791); the spec text does not pin the grid construction (bin edge, per-second aggregation, row handling)",
+  "dropCounts": "836 / 466 / 2340 not reproduced: with floor-bin grids noNativeOnset is structurally 0; the audit reconstruction gave 0 / 439 / 936 after filters",
+  "fastStratum": {
+   "highDemand": 480,
+   "pairs": 288,
+   "unmatchedShare": 0.4,
+   "days": 57,
+   "medianR1PairDiff": 13.56,
+   "ci95": [
+    4.87,
+    28.34
+   ],
+   "signTest": "35 positive against 22 negative days, p = 0.111",
+   "resolvedShare": 0.646,
+   "rawUnmatchedDiff": 29.34,
+   "plateauConditioned": "+4.3 on 177 pairs [-7.4, +10.5]"
+  },
+  "slowDescriptive": {
+   "pairs": 487,
+   "median": 21.52,
+   "ci95": [
+    11.02,
+    27.33
+   ],
+   "sign": "44 against 19 days, p = 0.0022"
+  }
+ },
+ "againstAuthor": {
+  "median": "13.56 against 10.0 (within 5)",
+  "lowerBound": "+4.87 against -2.9 (differs by 7.8, beyond 5)",
+  "ladder": "Mixed (interval excludes zero, sign test does not) against 'difference not established'",
+  "resolvedShare": "0.646 against 0.54 (beyond 0.01)",
+  "counts": "pairs 288 against 297, drives and days differ"
+ },
+ "consequence": "RC8 acceptance fails twice (first audit, second audit): the C4 result is NOT accepted, not spliced, not displayed; the milestone stops; no CHANGELOG entry, no PR",
+ "rootCause": [
+  "the spec never pins the construction of the 1 Hz grid of the released detector (a text-only blind reproduction cannot match the stored gate 9,042); the detector of record is code, not text",
+  "the high-demand definition, the motored proxy and the reverse mask also needed reading choices",
+  "the primary median is fragile (pair-difference spread about 250 rpm/s): the ladder reading flips between 'not established' and 'mixed' with small definition changes"
+ ],
+ "descriptiveSignAcrossBothAudits": "every reconstruction (first audit, second audit, author) finds the matched median difference positive (+10 to +17 rpm/s) in the fast stratum and positive in the slow stratum; whether it is distinguishable from zero depends on definition details; no statement beyond that is supported",
+ "files": [
+  "analyses/M862_audit2/common.py",
+  "events.py",
+  "run1.py",
+  "analyse.py",
+  "gate*.py",
+  "events.csv",
+  "pairs_fast.csv"
+ ]
+}

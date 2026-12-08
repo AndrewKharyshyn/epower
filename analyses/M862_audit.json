@@ -1,0 +1,38 @@
+{
+ "milestone": "M862",
+ "kind": "blind audit record (auditor hand-back, transcribed)",
+ "auditor": "analytical-auditor (Sonnet), blind: spec and data only; tools/c4_rpm_rise.py and the result files were read_forbidden",
+ "verdict": "fail (numeric reproduction of the primary estimate, resolved share and plateau reading; gate, counts and pair counts reproduce)",
+ "reproduced": {
+  "gate": "9042 starts on 791 trips: exact",
+  "nativeEvents": "9041 with onset; no PRE within 2 s 499 (author 984); no POST in [+3,+4] s 1253 (author 1929); both present 7551",
+  "afterFilters": "6142 (author 6145); high-demand events in the fast stratum 477 (author 477); reverse mask removed 0 events in the audit reconstruction",
+  "matchedFast": "299 pairs, unmatched share 0.373, 56 days, 142 drives (author 299, 0.37)"
+ },
+ "disagreements": {
+  "medianR1PairDiff": "+17.3 rpm/s, day bootstrap [+4.3, +31.2] against the author's +10.9 [-2.7, +18.8]",
+  "signTest": "34 positive against 22 negative days, p = 0.14 (author 36 against 21, p = 0.063)",
+  "rawUnmatched": "+20.5 (author +19.8)",
+  "resolvedShare": "0.91 (author 0.61)",
+  "plateauConditioned": "-0.3 on 99 pairs [-23.9, +26.7] (author -8.6 on about 200 pairs)"
+ },
+ "consequence": "under the audit's numbers the interval excludes zero while the sign test does not, so the registered ladder would read Mixed, not 'difference not established'; the verdict depends on definition choices: the C4 result is NOT accepted, not spliced and not displayed",
+ "ambiguities_to_fix_in_a_spec_Rev_3_before_any_rerun": [
+  "the PRE 2 s window: measured from the native onset sample (author) or from the grid onset second (likely audit): different PRE/POST drop counts",
+  "the first plateau: native-sample based or 1 Hz grid based: decides the resolved share (rule R) and the plateau-conditioned reading",
+  "'same speed band': the same 10 km/h bin (+17.3) or a +-10 km/h caliper (+9.9 [-6.7, +28.3] in the audit); the spec says bin, the median is fragile (pair-difference SD about 250 rpm/s)",
+  "the event clock: fast_time rewrites dates, so event days must come from the master date, not from the cached clock"
+ ],
+ "other_findings": [
+  "the slow-polled stratum (descriptive) is positive in the audit too: +17.6 [+11.6, +24.2], 52 against 13 days",
+  "all audit sensitivities are positive (bin reading): acc0.7 +19.2, acc1.5 +10.6, win2 +14.2, win5 +17.3, same-day +7.4, pre-onset +9.9",
+  "the audit's plateau-conditioned result does not support calling the difference a level effect (-0.3, wide)"
+ ],
+ "files": [
+  "analyses/M862_audit/a1_gate.py",
+  "a2_events.py",
+  "a3_match.py",
+  "audit_results.json",
+  "events_audit.csv"
+ ]
+}
