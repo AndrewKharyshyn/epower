@@ -105,6 +105,19 @@ def test_cloud_snapshot_pinned():
     assert km[6] > 0 and set(km) >= {5, 6, 7}
 
 
+def test_s1_decomposition_known_answer():
+    seasons = A.month_seasons(A.kyiv_monthly_means())
+    mm = {6: np.array([80.0, 10.0, 10.0]), 7: np.array([40.0, 10.0, 50.0]), 11: np.array([100.0, 0.0, 0.0])}
+    rk = {6: 3000.0, 7: 1000.0, 11: 1000.0}
+    dec = A.s1_decomposition(mm, {m: {"supported": True} for m in mm}, seasons, rk, {6: 0.0, 7: 0.0, 11: 500.0})
+    # within warm: (3000*80 + 1000*40)/4000 = 70 ; cold = 100 ; calendar warm 5 / cold 5 -> 85
+    assert abs(dec["S1a_kmWithinSeasonCalendarBetween"]["city"] - 85.0) < 1e-9
+    assert abs(dec["S1b_kmPooledAllSupportedMonths"]["city"] - (3000 * 80 + 1000 * 40 + 1000 * 100) / 5000) < 1e-9
+    assert dec["unloggedKmBoundOnS1b"]["allCity"]["city"] >= dec["S1b_kmPooledAllSupportedMonths"]["city"]
+    assert dec["unloggedKmBoundOnS1b"]["allHighway"]["highway"] > dec["S1b_kmPooledAllSupportedMonths"]["highway"]
+    assert abs(dec["unloggedShareOfRealKmByMonth"]["11"] - 0.5) < 1e-12
+
+
 if __name__ == "__main__":
     n = 0
     for k, v in sorted(globals().items()):

@@ -170,6 +170,11 @@ CLOUD_MONTHLY_SHA256 = "7dd3227f8b6da5165cf03c8b78a822e3761480f703efa830d66925ee
 S1_ESCALATE_PP = 5.0
 
 
+def cloud_outside_by_month(path=CLOUD_MONTHLY):
+    j = json.loads(open(path, "rb").read().decode("utf-8"))
+    return {int(str(r["month"])[5:7]): float(r["cloudOutsideKm"]) for r in j["months"] if len(str(r["month"])) == 7 and str(r["month"])[4] == "-"}
+
+
 def real_km_by_month(path=CLOUD_MONTHLY, check=True):
     """real monthly km = logged OBD km + speed-supported cloud movement outside the logs (registered M776 snapshot, pinned)."""
     raw = open(path, "rb").read()
@@ -193,7 +198,37 @@ def s1_real_km_mix(month_mix, real_km):
     return np.sum([wi * month_mix[m] for wi, m in zip(w, ms)], axis=0) / w.sum()
 
 
-def build(sc, a1_means=None, real_km=None):
+def s1_decomposition(month_mix, support, seasons, real_km, unlogged_km):
+    """Scripted decomposition of the headline vs real-km weighting gap (Director ruling, 2026-12-08):
+    headline = equal month weight, calendar 5/2/5 season weights; S1a = km weights WITHIN season, same calendar season weights;
+    S1b = km weights pooled over all supported months (no season calendar); plus the bound that the unlogged-km mix assumption
+    (all city / all highway) puts on S1b."""
+    ms = [m for m in month_mix if m in real_km and real_km[m] > 0]
+    if not ms:
+        return None
+    cal = {s: sum(1 for m in range(1, 13) if seasons[m] == s) for s in SEASONS}
+    by = {s: [m for m in ms if seasons[m] == s] for s in SEASONS}
+    obs = [s for s in SEASONS if by[s]]
+    seas = {s: np.sum([real_km[m] * month_mix[m] for m in by[s]], axis=0) / sum(real_km[m] for m in by[s]) for s in obs}
+    w = np.array([cal[s] for s in obs], float)
+    s1a = np.sum([wi * seas[s] for wi, s in zip(w, obs)], axis=0) / w.sum()
+    tot = sum(real_km[m] for m in ms)
+    s1b = np.sum([real_km[m] * month_mix[m] for m in ms], axis=0) / tot
+    bound = {}
+    for name, ext in (("allCity", np.array([100.0, 0.0, 0.0])), ("allHighway", np.array([0.0, 0.0, 100.0]))):
+        adj = 0.0
+        for m in ms:
+            u = min(max(unlogged_km.get(m, 0.0) / real_km[m], 0.0), 1.0)
+            adj = adj + real_km[m] * ((1 - u) * month_mix[m] + u * ext)
+        bound[name] = dict(zip(CLASSES, np.round(adj / tot, 3).tolist()))
+    unlogged_share = {str(m): round(unlogged_km.get(m, 0.0) / real_km[m], 4) for m in ms}
+    return {"headlineEqualMonthCalendarWeights": None, "S1a_kmWithinSeasonCalendarBetween": dict(zip(CLASSES, np.round(s1a, 3).tolist())),
+            "S1b_kmPooledAllSupportedMonths": dict(zip(CLASSES, np.round(s1b, 3).tolist())),
+            "unloggedKmBoundOnS1b": bound, "unloggedShareOfRealKmByMonth": unlogged_share,
+            "reading": "method disagreement: calendar-month composition versus distribution of logged km; not a measure of accuracy"}
+
+
+def build(sc, a1_means=None, real_km=None, unlogged_km=None):
     d = eligible(sc)
     means = a1_means if a1_means is not None else kyiv_monthly_means()
     seasons = month_seasons(means)
@@ -228,6 +263,10 @@ def build(sc, a1_means=None, real_km=None):
             s1 = {"exactPct": dict(zip(CLASSES, np.round(mix1, 3).tolist())), "roundedPct": largest_remainder(dict(zip(CLASSES, mix1))),
                   "differenceToHeadlinePp": {c: round(v, 3) for c, v in diff.items()}, "weights": "logged OBD km + speed-supported cloud movement outside the logs (M776 snapshot)",
                   "methodDisagreement": bool(max(abs(v) for v in diff.values()) > S1_ESCALATE_PP)}
+    if s1 is not None and unlogged_km is not None:
+        dec = s1_decomposition(month_mix, sup, seasons, real_km, unlogged_km)
+        dec["headlineEqualMonthCalendarWeights"] = dict(zip(CLASSES, np.round(comp["allYear"], 3).tolist()))
+        s1["decomposition"] = dec
     out["sensitivityS1_realKmWeights"] = s1
     out["provenance"] = {"method": "equal weight per calendar month; day-clustered bootstrap seed 42, 4000 draws", "specSha256": hashlib.sha256(open(SPEC, "rb").read()).hexdigest()}
     return out
@@ -240,7 +279,7 @@ def main(argv):
         print(json.dumps({str(m): v for m, v in support_table(d).items()}, indent=1))
         return 0
     if "--build" in argv:
-        res = build(sc, real_km=real_km_by_month())
+        res = build(sc, real_km=real_km_by_month(), unlogged_km=cloud_outside_by_month())
         with open(OUT, "w", encoding="utf-8", newline="\n") as f:
             json.dump(res, f, indent=1, ensure_ascii=False)
         print("wrote", OUT)

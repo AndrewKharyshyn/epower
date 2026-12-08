@@ -429,7 +429,45 @@
    "highway": 19.299
   },
   "weights": "logged OBD km + speed-supported cloud movement outside the logs (M776 snapshot)",
-  "methodDisagreement": true
+  "methodDisagreement": true,
+  "decomposition": {
+   "headlineEqualMonthCalendarWeights": {
+    "city": 53.38,
+    "mixed": 8.149,
+    "highway": 38.471
+   },
+   "S1a_kmWithinSeasonCalendarBetween": {
+    "city": 49.875,
+    "mixed": 7.683,
+    "highway": 42.442
+   },
+   "S1b_kmPooledAllSupportedMonths": {
+    "city": 33.857,
+    "mixed": 8.373,
+    "highway": 57.77
+   },
+   "unloggedKmBoundOnS1b": {
+    "allCity": {
+     "city": 41.328,
+     "mixed": 7.292,
+     "highway": 51.38
+    },
+    "allHighway": {
+     "city": 29.421,
+     "mixed": 7.292,
+     "highway": 63.287
+    }
+   },
+   "unloggedShareOfRealKmByMonth": {
+    "6": 0.1374,
+    "7": 0.0098,
+    "8": 0.0473,
+    "9": 0.1852,
+    "10": 0.2471,
+    "11": 0.1794
+   },
+   "reading": "method disagreement: calendar-month composition versus distribution of logged km; not a measure of accuracy"
+  }
  },
  "provenance": {
   "method": "equal weight per calendar month; day-clustered bootstrap seed 42, 4000 draws",
