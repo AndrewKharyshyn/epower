@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""M852 (analyses/M852_spec.md, frozen 2026-12-08): estimated drive-class distance mix of this vehicle,
+equal weight per calendar month, averaged by season, then the all-year mix (the usage-mix part of the
+"All-year model"). Master-only: reads the tracked sidecar driving_mix_sidecar.csv (keyed to the master MD5)
+and the stored Kyiv series analyses/M852_kyiv_monthly_1991_2025.csv (sha256 verified).
+
+Rules (spec sections 15-20, later sections govern):
+  - eligible drive: ens_outlier_v2 clean, drive_type known, distance_km > 0; classes city / mixed / highway
+    (mixed_highway merged into highway, tie-break order city > mixed > highway);
+  - month support floor: >= 10 drives on >= 5 days, >= 5 effective days (1 / sum(day km share^2)), >= 100 km;
+    calendar months are pooled across years;
+  - season of a calendar month from the UNROUNDED 1991-2025 monthly mean: cold <= 5 C, shoulder 5 < t < 15,
+    warm >= 15; month counts 5 / 2 / 5 of 12;
+  - season mix = unweighted mean of the supported months' mixes; all-year = sum_s (months_s / 12) x season mix over
+    observed seasons, renormalised, plus a bracket from the unobserved share (gap rule, 20 % bound);
+  - rounding once by largest remainder from exact values; all-year computed from exact seasonal values;
+  - interval: day-clustered percentile bootstrap (seed 42, 4000 draws), days re-drawn within each month.
+The first result on the real corpus is read only after the winter ingestion and the frozen month support table.
+Usage: python tools/allyear_mix.py --support   (month support table only, no mixes)
+       python tools/allyear_mix.py --build     (writes analyses/M852_allyear_mix.json)"""
+import hashlib, json, math, os, sys
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+import numpy as np, pandas as pd
+
+CLASSES = ("city", "mixed", "highway")
+CLASS_OF = {"urban": "city", "mixed": "mixed", "mixed_highway": "highway", "highway": "highway"}
+SEASONS = ("cold", "shoulder", "warm")
+NB, SEED = 4000, 42
+FLOOR_DRIVES, FLOOR_DAYS, FLOOR_EFF_DAYS, FLOOR_KM = 10, 5, 5.0, 100.0
+COLD_MAX, WARM_MIN = 5.0, 15.0
+GAP_BOUND = 0.20
+SIDECAR = os.path.join(ROOT, "driving_mix_sidecar.csv")
+KYIV = os.path.join(ROOT, "analyses", "M852_kyiv_monthly_1991_2025.csv")
+KYIV_SHA256 = "9a86e9a5cec79b37cd51d2d6a8184c45d01ef2a63d07cb09167eca0e4c561077"
+OUT = os.path.join(ROOT, "analyses", "M852_allyear_mix.json")
+SPEC = os.path.join(ROOT, "analyses", "M852_spec.md")
+
+
+def kyiv_monthly_means(path=KYIV, check=True):
+    raw = open(path, "rb").read()
+    if check and hashlib.sha256(raw).hexdigest() != KYIV_SHA256:
+        raise SystemExit("STOP: Kyiv series sha256 mismatch")
+    df = pd.read_csv(path, encoding="utf-8", na_values=["MISSING"])
+    cols = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+    return [float(df[c].mean()) for c in cols]
+
+
+def season_of(t):
+    return "cold" if t <= COLD_MAX else ("warm" if t >= WARM_MIN else "shoulder")
+
+
+def month_seasons(means):
+    return {m + 1: season_of(t) for m, t in enumerate(means)}
+
+
+def eligible(sc):
+    d = sc.copy()
+    d["ens_outlier_v2"] = d["ens_outlier_v2"].map(lambda v: str(v).strip().lower() in ("true", "1", "1.0"))
+    d["distance_km"] = pd.to_numeric(d["distance_km"], errors="coerce")
+    d = d[(~d["ens_outlier_v2"]) & d["drive_type"].isin(CLASS_OF) & (d["distance_km"] > 0)].copy()
+    d["cls"] = d["drive_type"].map(CLASS_OF)
+    d["month"] = pd.to_datetime(d["date"]).dt.month
+    return d
+
+
+def effective_days(day_km):
+    s = np.asarray(day_km, float)
+    s = s[s > 0]
+    if s.size == 0:
+        return 0.0
+    p = s / s.sum()
+    return float(1.0 / np.sum(p * p))
+
+
+def support_table(d):
+    rows = {}
+    for m in range(1, 13):
+        g = d[d["month"] == m]
+        dk = g.groupby("date")["distance_km"].sum().values if len(g) else np.array([])
+        r = {"drives": int(len(g)), "days": int(g["date"].nunique()), "km": round(float(g["distance_km"].sum()), 1),
+             "effectiveDays": round(effective_days(dk), 2),
+             "years": sorted(set(pd.to_datetime(g["date"]).dt.year.astype(int).tolist())) if len(g) else []}
+        r["supported"] = bool(r["drives"] >= FLOOR_DRIVES and r["days"] >= FLOOR_DAYS and r["effectiveDays"] >= FLOOR_EFF_DAYS and r["km"] >= FLOOR_KM)
+        rows[m] = r
+    return rows
+
+
+def largest_remainder(shares_pct):
+    """shares_pct: dict class -> exact percent (sums to ~100). Whole percent summing to 100, ties by CLASSES order."""
+    exact = [shares_pct[c] for c in CLASSES]
+    fl = [math.floor(x + 1e-12) for x in exact]
+    rem = 100 - sum(fl)
+    order = sorted(range(len(CLASSES)), key=lambda i: (-(exact[i] - fl[i]), i))
+    for i in order[:max(rem, 0)]:
+        fl[i] += 1
+    return {c: int(v) for c, v in zip(CLASSES, fl)}
+
+
+def _month_matrix(g):
+    pv = g.pivot_table(index="date", columns="cls", values="distance_km", aggfunc="sum", fill_value=0.0)
+    return pv.reindex(columns=list(CLASSES), fill_value=0.0).values.astype(float)
+
+
+def _mix(M):
+    tot = M.sum(-1, keepdims=True)
+    return 100.0 * M / tot
+
+
+def compose(month_mix, support, seasons):
+    """month_mix: {month: (3,) pct}. Returns seasonal exact mixes, all-year exact mix and gap accounting."""
+    season_mix, months_by = {}, {s: [] for s in SEASONS}
+    for m, mix in month_mix.items():
+        if support[m]["supported"]:
+            months_by[seasons[m]].append(m)
+    cal = {s: sum(1 for m in range(1, 13) if seasons[m] == s) for s in SEASONS}
+    for s in SEASONS:
+        if months_by[s]:
+            season_mix[s] = np.mean([month_mix[m] for m in months_by[s]], axis=0)
+    observed = [s for s in SEASONS if s in season_mix]
+    if not observed:
+        return {"seasonMix": {}, "allYear": None, "monthsBySeason": months_by, "calendarMonths": cal, "unobservedCalendarShare": 1.0}
+    w = np.array([cal[s] for s in observed], float)
+    allyear = np.sum([wi * season_mix[s] for wi, s in zip(w, observed)], axis=0) / w.sum()
+    unobs = 1.0 - w.sum() / 12.0
+    return {"seasonMix": season_mix, "allYear": allyear, "monthsBySeason": months_by, "calendarMonths": cal, "unobservedCalendarShare": float(unobs)}
+
+
+def bracket(season_mix, cal, observed_share):
+    """lo / hi of the all-year class share when the unobserved calendar share takes the min / max of the observed seasons."""
+    if not season_mix:
+        return None
+    arr = np.array([season_mix[s] for s in season_mix])
+    obs_w = np.array([cal[s] for s in season_mix], float) / 12.0
+    base = np.sum(arr * obs_w[:, None], axis=0)
+    miss = 1.0 - obs_w.sum()
+    lo = base + miss * arr.min(0)
+    hi = base + miss * arr.max(0)
+    return lo, hi
+
+
+def bootstrap(d, support, seasons, nb=NB, seed=SEED):
+    rng = np.random.default_rng(seed)
+    mats = {m: _month_matrix(d[d["month"] == m]) for m in range(1, 13) if support[m]["supported"]}
+    sup = {m: support[m] for m in mats}
+    draws_month = {m: np.empty((nb, 3)) for m in mats}
+    for m, M in mats.items():
+        n = M.shape[0]
+        idx = rng.integers(0, n, size=(nb, n))
+        draws_month[m] = _mix(M[idx].sum(1))
+    seas = {s: [] for s in SEASONS}
+    for m in mats:
+        seas[seasons[m]].append(m)
+    cal = {s: sum(1 for m in range(1, 13) if seasons[m] == s) for s in SEASONS}
+    sm, ay_num, ay_w = {}, np.zeros((nb, 3)), 0.0
+    for s in SEASONS:
+        if seas[s]:
+            sm[s] = np.mean([draws_month[m] for m in seas[s]], axis=0)
+            ay_num += cal[s] * sm[s]
+            ay_w += cal[s]
+    ay = ay_num / ay_w if ay_w else None
+    return draws_month, sm, ay
+
+
+def ci(x):
+    return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
+
+
+def build(sc, a1_means=None):
+    d = eligible(sc)
+    means = a1_means if a1_means is not None else kyiv_monthly_means()
+    seasons = month_seasons(means)
+    sup = support_table(d)
+    mats = {m: _month_matrix(d[d["month"] == m]) for m in range(1, 13) if sup[m]["supported"]}
+    month_mix = {m: _mix(M.sum(0)) for m, M in mats.items()}
+    comp = compose(month_mix, sup, seasons)
+    dm, sm, ay = bootstrap(d, sup, seasons)
+    out = {"a1": {"monthlyMeanC": [round(x, 3) for x in means], "seasonOfMonth": {str(m): s for m, s in seasons.items()}, "seriesSha256": KYIV_SHA256},
+           "supportTable": {str(m): sup[m] for m in sup},
+           "months": {}, "seasons": {}, "allYear": None}
+    for m, mix in month_mix.items():
+        out["months"][str(m)] = {"mixPct": dict(zip(CLASSES, np.round(mix, 3).tolist())), "season": seasons[m],
+                                 "ci95": {c: [round(v, 3) for v in ci(dm[m][:, i])] for i, c in enumerate(CLASSES)}}
+    for s, mix in comp["seasonMix"].items():
+        out["seasons"][s] = {"exactPct": dict(zip(CLASSES, np.round(mix, 3).tolist())), "roundedPct": largest_remainder(dict(zip(CLASSES, mix))),
+                             "months": comp["monthsBySeason"][s], "ci95": {c: [round(v, 3) for v in ci(sm[s][:, i])] for i, c in enumerate(CLASSES)}}
+    if comp["allYear"] is not None:
+        a = comp["allYear"]
+        lo, hi = bracket(comp["seasonMix"], comp["calendarMonths"], comp["unobservedCalendarShare"])
+        out["allYear"] = {"exactPct": dict(zip(CLASSES, np.round(a, 3).tolist())), "roundedPct": largest_remainder(dict(zip(CLASSES, a))),
+                          "ci95": {c: [round(v, 3) for v in ci(ay[:, i])] for i, c in enumerate(CLASSES)},
+                          "monthsObserved": int(sum(1 for m in sup if sup[m]["supported"])), "monthsOfTwelve": 12,
+                          "unobservedCalendarShare": round(comp["unobservedCalendarShare"], 4),
+                          "headlineRangeOnly": bool(comp["unobservedCalendarShare"] > GAP_BOUND),
+                          "bracketPct": {"lo": dict(zip(CLASSES, np.round(lo, 3).tolist())), "hi": dict(zip(CLASSES, np.round(hi, 3).tolist()))}}
+    out["sensitivityS1_realKmWeights"] = None
+    out["provenance"] = {"method": "equal weight per calendar month; day-clustered bootstrap seed 42, 4000 draws", "specSha256": hashlib.sha256(open(SPEC, "rb").read()).hexdigest()}
+    return out
+
+
+def main(argv):
+    sc = pd.read_csv(SIDECAR, encoding="utf-8")
+    if "--support" in argv:
+        d = eligible(sc)
+        print(json.dumps({str(m): v for m, v in support_table(d).items()}, indent=1))
+        return 0
+    if "--build" in argv:
+        res = build(sc)
+        with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(res, f, indent=1, ensure_ascii=False)
+        print("wrote", OUT)
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
