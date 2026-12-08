@@ -34,8 +34,10 @@ def native_event(t, rpm, t_on_grid, thr=ONSET_RPM):
         return {"drop": "noNativeOnset"}
     t0 = t[i_on]
     j = i_on - 1
-    if j < 0 or t0 - t[j] > PRE_MAX_S:
+    if j < 0:
         return {"drop": "noPreSample"}
+    pre_ok_native = bool(t0 - t[j] <= PRE_MAX_S)                       # spec 9.3: age measured from the NATIVE onset sample
+    pre_ok_grid = bool(t_on_grid - t[j] <= PRE_MAX_S)                  # registered sensitivity: age measured from the grid onset second
     k = int(np.searchsorted(t, t0 + POST_LO, side="left"))
     if k >= len(t) or t[k] > t0 + POST_HI:
         return {"drop": "noPostSample"}
@@ -59,8 +61,16 @@ def native_event(t, rpm, t_on_grid, thr=ONSET_RPM):
     else:
         plateau_bin = float(first[1])
         resolved = bool(first[0] - j >= 2)         # at least one native sample strictly between the PRE sample and the first plateau sample
-    return {"drop": None, "tOnset": float(t0), "rpmPre": float(rpm[j]), "rpmPost": float(rpm[k]), "dtElapsed": float(t[k] - t[j]), "dRpm": float(rpm[k] - rpm[j]),
+    return {"drop": (None if pre_ok_native else "noPreSample"), "preOkNative": pre_ok_native, "preOkGrid": pre_ok_grid, "tOnset": float(t0), "rpmPre": float(rpm[j]), "rpmPost": float(rpm[k]), "dtElapsed": float(t[k] - t[j]), "dRpm": float(rpm[k] - rpm[j]),
             "R1": float(r1), "R2": float(r2), "R2step": float(r2dt), "plateauBin": plateau_bin, "resolved": resolved}
+
+
+def dedupe_native(tn, rn):
+    """spec 9.2: samples with equal times keep the later one (tn ascending)."""
+    if len(tn) > 1:
+        keep = np.append(tn[1:] != tn[:-1], True)
+        return tn[keep], rn[keep]
+    return tn, rn
 
 
 def accel_features(speed, i_on):
@@ -117,6 +127,7 @@ def extract(out_csv):
         tn = ((ts[m] - hz.index[0]).dt.total_seconds()).values.astype(float)
         rn = rp[m].values.astype(float)
         o = np.argsort(tn, kind="stable"); tn, rn = tn[o], rn[o]
+        tn, rn = dedupe_native(tn, rn)                                   # spec 9.2
         med_int = float(np.median(np.diff(tn))) if len(tn) > 2 else np.nan
         speed = pd.to_numeric(d2["speed"], errors="coerce").ffill(limit=15).values if "speed" in d2 else None
         g = pd.DataFrame({"t": ts, "speed": pd.to_numeric(d2["speed"], errors="coerce") if "speed" in d2 else np.nan,
@@ -139,7 +150,7 @@ def extract(out_csv):
             in_rev = bool(rev and any(int(a) <= j <= int(b) for a, b in rev))
             lo, hi = int(j), min(len(g1), int(j) + 6)
             boost_cov = float(np.isfinite(g1["boost"].values[lo:hi]).mean()) if hi > lo else 0.0
-            row = {"thr": thr_row, "file": fn, "day": str(fn)[:10] if "-" in str(fn)[:5] else f"{str(fn)[:4]}-{str(fn)[4:6]}-{str(fn)[6:8]}", "gridOnsetS": int(j), "keyOnS": float(j),
+            row = {"thr": thr_row, "file": fn, "day": str(r["date"])[:10], "gridOnsetS": int(j), "keyOnS": float(j),
                    "drop": ev["drop"], "medRpmIntervalS": med_int, "cadence": cadm.get(fn, "unknown"), "thermal": cls.get(fn, "unknown"), "motored": mot, "inReverse": in_rev,
                    "speed": float(sp1[j]) if j < len(sp1) else np.nan, "soc": float(g1["soc"].values[j]) if j < len(g1) else np.nan, "coolant": float(tc[j]) if j < len(tc) else np.nan,
                    "boostCov5s": boost_cov, **accel_features(sp1, int(j))}
@@ -158,11 +169,15 @@ def extract(out_csv):
 
 
 # ------------------------------------------------------------------ analysis
-def _filters(ev, include_motored=False, thr=None):
+def _filters(ev, include_motored=False, thr=None, pre_grid=False):
     """C4 filters after the gate, each count reported."""
     ev = ev[ev["thr"] == (int(ONSET_RPM) if thr is None else thr)]
     counts = {"events": int(len(ev))}
-    e = ev[ev["drop"].isna()]; counts["afterNativeDrops"] = int(len(e))
+    if pre_grid:
+        e = ev[(ev["drop"].isna() | (ev["drop"] == "noPreSample")) & (ev["preOkGrid"] == True)]
+    else:
+        e = ev[ev["drop"].isna()]
+    counts["afterNativeDrops"] = int(len(e))
     e = e[e["keyOnS"] >= KEYON_S]; counts["afterKeyOn60s"] = int(len(e))
     e = e[~e["inReverse"]]; counts["afterReverseMask"] = int(len(e))
     e = e[e["medRpmIntervalS"] <= RES_GATE_S]; counts["afterResolutionGate"] = int(len(e))
@@ -181,7 +196,7 @@ def _cool(v):
     return "unknown" if not np.isfinite(v) else ("<60" if v < 60 else ">=60")
 
 
-def match(e, hi_mask, same_day_only=False):
+def match(e, hi_mask, same_day_only=False, speed_caliper=False):
     """greedy in chronological order of the high-demand events; nearest unused comparison event, same-day candidates first; calipers fixed in the spec."""
     e = e.copy()
     e["tAbs"] = pd.to_datetime(e["day"]).astype("int64") // 10**9 + e["gridOnsetS"]
@@ -191,7 +206,8 @@ def match(e, hi_mask, same_day_only=False):
     Cc = e[~hi_mask]
     used, pairs = set(), []
     for _, h in H.iterrows():
-        cand = Cc[(Cc["cadence"] == h["cadence"]) & (Cc["sbin"] == h["sbin"]) & ((Cc["soc"] - h["soc"]).abs() <= SOC_CALIPER) & (Cc["thermal"] == h["thermal"]) & (Cc["cool"] == h["cool"]) & (~Cc.index.isin(used))]
+        sp = ((Cc["speed"] - h["speed"]).abs() <= SPEED_BIN) if speed_caliper else (Cc["sbin"] == h["sbin"])
+        cand = Cc[(Cc["cadence"] == h["cadence"]) & sp & ((Cc["soc"] - h["soc"]).abs() <= SOC_CALIPER) & (Cc["thermal"] == h["thermal"]) & (Cc["cool"] == h["cool"]) & (~Cc.index.isin(used))]
         if len(cand) == 0:
             continue
         same = cand[cand["day"] == h["day"]]
@@ -201,7 +217,8 @@ def match(e, hi_mask, same_day_only=False):
             pool = same if len(same) else cand
         if len(pool) == 0:
             continue
-        pick = (pool["tAbs"] - h["tAbs"]).abs().idxmin()
+        pool = pool.assign(_dt=(pool["tAbs"] - h["tAbs"]).abs()).sort_values(["_dt", "file", "gridOnsetS"])      # spec 9.6: ties by file name then offset
+        pick = pool.index[0]
         used.add(pick)
         pairs.append((h.name, pick))
     return pairs, int(hi_mask.sum()), len(pairs)
@@ -238,9 +255,9 @@ def sign_test(p, col="diff"):
     return {"pos": pos, "neg": neg, "p": float(binomtest(pos, pos + neg, 0.5).pvalue), "days": int(len(dm))}
 
 
-def summarise(e, thr=ACC_THR, win=3, pre_only=False, same_day_only=False, label="primary"):
+def summarise(e, thr=ACC_THR, win=3, pre_only=False, same_day_only=False, label="primary", speed_caliper=False):
     hi = _flag(e, thr, win, pre_only)
-    pairs, nH, nP = match(e, pd.Series(hi, index=e.index), same_day_only)
+    pairs, nH, nP = match(e, pd.Series(hi, index=e.index), same_day_only, speed_caliper)
     out = {"label": label, "nHighDemand": nH, "nPairs": nP, "unmatchedShare": float(1 - nP / nH) if nH else None}
     if nP == 0:
         return {**out, "status": "not estimable: no matched pairs"}
@@ -319,6 +336,11 @@ def analyze(events_csv, out_json):
     sens["onset300"] = summarise(e300[e300["cadence"] == "fast"].reset_index(drop=True), label="onset threshold 300 rpm (the M701 basis)")
     sens["onset300"]["filterCounts"] = c300
     sens["pedalDemand"] = {"label": "pedal or target-torque demand definition", "status": "not run: no demand-channel threshold was registered in the spec and pedal exists only from mid-August (recorded deviation; 7 of the 8 counted sensitivities are estimable)"}
+    sens_extra = {"speedCaliper10": summarise(ef, speed_caliper=True, label="speed caliper +-10 km/h instead of the 10 km/h bin")}
+    eg, cg = _filters(ev, pre_grid=True)
+    sens_extra["preAgeFromGridSecond"] = summarise(eg[eg["cadence"] == "fast"].reset_index(drop=True), label="PRE age measured from the grid onset second")
+    sens_extra["preAgeFromGridSecond"]["filterCounts"] = cg
+    res["sensitivitiesRegisteredNotCounted"] = sens_extra
     res["sensitivities"] = sens
     res["thermalStrata"] = {c: summarise(ef[ef["thermal"] == c].reset_index(drop=True), label=f"{c} class") for c in ("cold", "shoulder", "warm")}
     e_m, _ = _filters(ev, include_motored=True)

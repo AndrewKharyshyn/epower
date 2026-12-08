@@ -83,6 +83,42 @@ def test_floors_and_filters():
     assert c["afterKeyOn60s"] == len(ev2) - 5 and c["afterReverseMask"] == c["afterKeyOn60s"] - 3 and c["afterResolutionGate"] == c["afterReverseMask"] - 2 and c["afterMotoredExcluded"] == c["afterResolutionGate"] - 4
 
 
+def test_rev3_pre_age_native_versus_grid():
+    t = np.array([0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.2, 10.4, 11.4, 12.4, 13.4, 14.4]); r = np.zeros(len(t)); r[9:] = [600.0, 1100.0, 1500.0, 1500.0, 1500.0]
+    e = C4.native_event(t, r, 10.0)                                                              # native onset sample at 10.4 s, PRE at 8.2 s
+    assert e["drop"] == "noPreSample" and e["preOkNative"] is False and e["preOkGrid"] is True    # 2.2 s from the native onset, 1.8 s from the grid second
+
+
+def test_rev3_equal_timestamps_keep_the_later_sample():
+    tn, rn = C4.dedupe_native(np.array([1.0, 2.0, 2.0, 3.0]), np.array([10.0, 20.0, 25.0, 30.0]))
+    assert list(tn) == [1.0, 2.0, 3.0] and list(rn) == [10.0, 25.0, 30.0]
+
+
+def test_rev3_plateau_runs_by_native_samples_and_resolved_count():
+    t = np.arange(0.0, 20.0, 1.0); r = np.zeros(20); r[10], r[11], r[12], r[13], r[14], r[15:] = 700.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0
+    e = C4.native_event(t, r, 10.0)
+    assert e["plateauBin"] == 1000.0 and e["resolved"] is True                                    # bins 3 (700), then 4 (1000, a run of >= 3 s from t=11): onset sample lies between PRE and the plateau
+    t2 = np.arange(0.0, 20.0, 1.0); r2 = np.zeros(20); r2[10:] = 900.0
+    assert C4.native_event(t2, r2, 10.0)["resolved"] is False                                     # the onset sample already starts the plateau: nothing strictly between
+
+
+def test_rev3_same_bin_versus_caliper_reading():
+    ev = table(n_days=6)
+    ev.loc[ev["accMax3"] > 1.0, "speed"] = 39.5                                                    # high-demand events in the 30 km/h bin
+    ev.loc[ev["accMax3"] <= 1.0, "speed"] = 40.5                                                   # comparison events in the 40 km/h bin, 1 km/h away
+    e, _ = C4._filters(ev)
+    e = e.copy(); e["tAbs"] = pd.to_datetime(e["day"]).astype("int64") // 10**9 + e["gridOnsetS"]; hi = pd.Series(C4._flag(e), index=e.index)
+    assert C4.match(e, hi)[2] == 0 and C4.match(e, hi, speed_caliper=True)[2] == int(hi.sum())
+
+
+def test_rev3_tie_break_file_then_offset():
+    ev = table(n_days=2)
+    e, _ = C4._filters(ev); e = e.copy(); e["tAbs"] = pd.to_datetime(e["day"]).astype("int64") // 10**9 + e["gridOnsetS"]
+    hi = pd.Series(C4._flag(e), index=e.index)
+    p1 = C4.match(e, hi)[0]; p2 = C4.match(e.sample(frac=1.0, random_state=1), hi.reindex(e.sample(frac=1.0, random_state=1).index))[0]
+    assert sorted((e.loc[a, "file"], e.loc[a, "gridOnsetS"], e.loc[b, "file"], e.loc[b, "gridOnsetS"]) for a, b in p1) == sorted((e.loc[a, "file"], e.loc[a, "gridOnsetS"], e.loc[b, "file"], e.loc[b, "gridOnsetS"]) for a, b in p2)
+
+
 if __name__ == "__main__":
     n = 0
     for k, v in sorted(globals().items()):
