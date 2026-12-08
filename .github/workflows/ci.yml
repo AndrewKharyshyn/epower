@@ -274,6 +274,7 @@ jobs:
           python tests/synthetic/test_m864_decimation.py
           python tests/synthetic/test_m864_leaf.py
           python tests/synthetic/test_m866_display.py
+          python tests/synthetic/test_m867_cadence_refresh.py
           python tests/synthetic/test_engine_on_rule_block.py
           python tests/synthetic/test_engine_on_rule_cohort.py
           python tests/synthetic/test_engine_on_wave3_evidence.py
