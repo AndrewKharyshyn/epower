@@ -66,12 +66,12 @@ Source: owner review of 2026-12-06 (25 items and 4 extra questions); answers in 
 | 0 | M845 (done, PR 522, tag M845) | method | One engine On/Off rule, rpm > 400 everywhere | done |
 | 1 | M849 (spec Rev 2 written, not frozen) | payload + display | D1 sub-zero bins in the aux/climate view, D2 grey the thin regen cells, D4 starts wording; D3 moved to M847 | Director freeze, blind audit D1, owner answers (D2 grey vs hide) |
 | 2 | M847 (spec Rev 2 written, not frozen) | new analysis | Charge acceptance near the upper SoC limit plus the cold-versus-warm motoring split (from M849 D3) | Director freeze, blind audit on the headline cells, owner answer received 2026-12-07 (yes) |
-| 3 | M850 (done, PR pending, tag M850) | new analysis | Linked SoC episodes (primary drop limit 2 pp, day-blocked drift fit, null of random pairs); spec Rev 3 frozen, blind audit reproduced, Director accept with changes | done |
+| 3 | M850 (done, PR 525, tag M850) | new analysis | Linked SoC episodes (primary drop limit 2 pp, day-blocked drift fit, null of random pairs); spec Rev 3 frozen, blind audit reproduced, Director accept with changes | done |
 | 4 | M848 (spec needs Rev 2) | new analysis | Cold pack heating at standstill (engine-off control, resolution check) | after the winter data; blind audit if displayed |
 | 5 | M846 (spec needs Rev 2) | new analysis | Inferred reverse movement; frozen now, validated only after the owner's annotated drives arrive; the shift-position PID is absent and will not be provided (owner 2026-12-07) | blind audit, Director, owner sign-off if the regen display primary changes |
 
 ### 7.2 Display batch 2 (open items of the 2026-12-06 review; display-only unless stated)
-M851 (done: F26 answered, F27, F28, F30, F31, F32, F33 closed; F29 closed: verified, no change (owner delegated, 2026-12-07); PR pending), run in sequence with the payload milestones (never in parallel with another payload branch); each line is its own commit and may be dropped separately.
+M851 (done, PR 526, tag M851: F26 answered, F27, F28, F30, F31, F32, F33 closed; F29 closed: verified, no change (owner delegated, 2026-12-07)), run in sequence with the payload milestones (never in parallel with another payload branch); each line is its own commit and may be dropped separately.
 | Id | Review item | Content | Needs |
 |---|---|---|---|
 | F26 | 16 Q | Answer: is the Generator->Traction section fully covered by charts, or does some data still lack a chart (inventory of the block keys against the drawn views) | read-only answer, then a spec if a chart is missing |
@@ -85,3 +85,8 @@ M851 (done: F26 answered, F27, F28, F30, F31, F32, F33 closed; F29 closed: verif
 
 ### 7.3 Answered, no work
 Items 1, 2 Q2 (wording in M849 D4), 4, 5 (display in M849 D2), 6 (section removed), 7 Q1 and Q3, 20, 23 Q2, 24 Q1 and Q2 (a single pooled value across the two logger eras needs its own spec and is not planned: era coincides with season), and the DEM-use question are answered in `analyses/dashboard_review_2026-12-06_answers.md`.
+
+### 7.4 Added 2026-12-08
+| Order | Milestone | Type | Content | Gate |
+|---|---|---|---|---|
+| 6 | M852 (spec frozen, Rev 8 + amendments, `analyses/M852_spec.md`; usage-mix tool built, month support table frozen) | new analysis | "All-year model" rebuilt from logged real-use data (estimated mix by month and season, Kyiv 1991-2025 monthly means, stage-0 factor selection, exposure and a relative stress index); replaces the display of the assumption-based all-year block; rolling: recomputed at each ingestion | remaining parts (Y1-Y4, stage 0, stress index, display), blind audit, Director decision, Andrii sign-off for any article use |

@@ -1,0 +1,420 @@
+{
+ "a1": {
+  "monthlyMeanC": [
+   -2.903,
+   -2.097,
+   2.766,
+   10.035,
+   15.646,
+   19.623,
+   21.5,
+   20.683,
+   15.114,
+   8.811,
+   2.814,
+   -1.566
+  ],
+  "seasonOfMonth": {
+   "1": "cold",
+   "2": "cold",
+   "3": "cold",
+   "4": "shoulder",
+   "5": "warm",
+   "6": "warm",
+   "7": "warm",
+   "8": "warm",
+   "9": "warm",
+   "10": "shoulder",
+   "11": "cold",
+   "12": "cold"
+  },
+  "seriesSha256": "9a86e9a5cec79b37cd51d2d6a8184c45d01ef2a63d07cb09167eca0e4c561077"
+ },
+ "supportTable": {
+  "1": {
+   "drives": 0,
+   "days": 0,
+   "km": 0.0,
+   "effectiveDays": 0.0,
+   "years": [],
+   "supported": false
+  },
+  "2": {
+   "drives": 0,
+   "days": 0,
+   "km": 0.0,
+   "effectiveDays": 0.0,
+   "years": [],
+   "supported": false
+  },
+  "3": {
+   "drives": 0,
+   "days": 0,
+   "km": 0.0,
+   "effectiveDays": 0.0,
+   "years": [],
+   "supported": false
+  },
+  "4": {
+   "drives": 0,
+   "days": 0,
+   "km": 0.0,
+   "effectiveDays": 0.0,
+   "years": [],
+   "supported": false
+  },
+  "5": {
+   "drives": 34,
+   "days": 9,
+   "km": 337.6,
+   "effectiveDays": 2.94,
+   "years": [
+    2026
+   ],
+   "supported": false
+  },
+  "6": {
+   "drives": 63,
+   "days": 18,
+   "km": 2594.9,
+   "effectiveDays": 6.59,
+   "years": [
+    2026
+   ],
+   "supported": true
+  },
+  "7": {
+   "drives": 93,
+   "days": 20,
+   "km": 2870.3,
+   "effectiveDays": 7.74,
+   "years": [
+    2026
+   ],
+   "supported": true
+  },
+  "8": {
+   "drives": 110,
+   "days": 26,
+   "km": 2129.6,
+   "effectiveDays": 13.44,
+   "years": [
+    2026
+   ],
+   "supported": true
+  },
+  "9": {
+   "drives": 186,
+   "days": 30,
+   "km": 799.8,
+   "effectiveDays": 12.5,
+   "years": [
+    2026
+   ],
+   "supported": true
+  },
+  "10": {
+   "drives": 115,
+   "days": 17,
+   "km": 1707.0,
+   "effectiveDays": 6.37,
+   "years": [
+    2026
+   ],
+   "supported": true
+  },
+  "11": {
+   "drives": 187,
+   "days": 30,
+   "km": 908.6,
+   "effectiveDays": 13.24,
+   "years": [
+    2026
+   ],
+   "supported": true
+  },
+  "12": {
+   "drives": 3,
+   "days": 1,
+   "km": 5.0,
+   "effectiveDays": 1.0,
+   "years": [
+    2026
+   ],
+   "supported": false
+  }
+ },
+ "months": {
+  "6": {
+   "mixPct": {
+    "city": 7.993,
+    "mixed": 3.291,
+    "highway": 88.716
+   },
+   "season": "warm",
+   "ci95": {
+    "city": [
+     3.344,
+     19.323
+    ],
+    "mixed": [
+     0.0,
+     10.926
+    ],
+    "highway": [
+     74.106,
+     94.978
+    ]
+   }
+  },
+  "7": {
+   "mixPct": {
+    "city": 28.157,
+    "mixed": 6.815,
+    "highway": 65.028
+   },
+   "season": "warm",
+   "ci95": {
+    "city": [
+     13.322,
+     58.525
+    ],
+    "mixed": [
+     1.556,
+     18.424
+    ],
+    "highway": [
+     31.018,
+     81.383
+    ]
+   }
+  },
+  "8": {
+   "mixPct": {
+    "city": 37.364,
+    "mixed": 12.049,
+    "highway": 50.587
+   },
+   "season": "warm",
+   "ci95": {
+    "city": [
+     25.047,
+     57.738
+    ],
+    "mixed": [
+     5.985,
+     21.018
+    ],
+    "highway": [
+     25.158,
+     66.767
+    ]
+   }
+  },
+  "9": {
+   "mixPct": {
+    "city": 75.62,
+    "mixed": 12.503,
+    "highway": 11.877
+   },
+   "season": "warm",
+   "ci95": {
+    "city": [
+     50.979,
+     100.0
+    ],
+    "mixed": [
+     0.0,
+     22.393
+    ],
+    "highway": [
+     0.0,
+     27.516
+    ]
+   }
+  },
+  "10": {
+   "mixPct": {
+    "city": 32.431,
+    "mixed": 13.005,
+    "highway": 54.564
+   },
+   "season": "shoulder",
+   "ci95": {
+    "city": [
+     13.868,
+     79.755
+    ],
+    "mixed": [
+     5.427,
+     21.14
+    ],
+    "highway": [
+     1.198,
+     73.838
+    ]
+   }
+  },
+  "11": {
+   "mixPct": {
+    "city": 77.856,
+    "mixed": 5.69,
+    "highway": 16.454
+   },
+   "season": "cold",
+   "ci95": {
+    "city": [
+     52.598,
+     100.0
+    ],
+    "mixed": [
+     0.0,
+     10.991
+    ],
+    "highway": [
+     0.0,
+     38.549
+    ]
+   }
+  }
+ },
+ "seasons": {
+  "cold": {
+   "exactPct": {
+    "city": 77.856,
+    "mixed": 5.69,
+    "highway": 16.454
+   },
+   "roundedPct": {
+    "city": 78,
+    "mixed": 6,
+    "highway": 16
+   },
+   "months": [
+    11
+   ],
+   "ci95": {
+    "city": [
+     52.598,
+     100.0
+    ],
+    "mixed": [
+     0.0,
+     10.991
+    ],
+    "highway": [
+     0.0,
+     38.549
+    ]
+   }
+  },
+  "shoulder": {
+   "exactPct": {
+    "city": 32.431,
+    "mixed": 13.005,
+    "highway": 54.564
+   },
+   "roundedPct": {
+    "city": 32,
+    "mixed": 13,
+    "highway": 55
+   },
+   "months": [
+    10
+   ],
+   "ci95": {
+    "city": [
+     13.868,
+     79.755
+    ],
+    "mixed": [
+     5.427,
+     21.14
+    ],
+    "highway": [
+     1.198,
+     73.838
+    ]
+   }
+  },
+  "warm": {
+   "exactPct": {
+    "city": 37.283,
+    "mixed": 8.664,
+    "highway": 54.052
+   },
+   "roundedPct": {
+    "city": 37,
+    "mixed": 9,
+    "highway": 54
+   },
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "ci95": {
+    "city": [
+     29.7,
+     49.577
+    ],
+    "mixed": [
+     4.672,
+     13.142
+    ],
+    "highway": [
+     41.397,
+     60.712
+    ]
+   }
+  }
+ },
+ "allYear": {
+  "exactPct": {
+   "city": 53.38,
+   "mixed": 8.149,
+   "highway": 38.471
+  },
+  "roundedPct": {
+   "city": 53,
+   "mixed": 8,
+   "highway": 39
+  },
+  "ci95": {
+   "city": [
+    42.378,
+    68.069
+   ],
+   "mixed": [
+    4.748,
+    11.302
+   ],
+   "highway": [
+    24.992,
+    48.219
+   ]
+  },
+  "monthsObserved": 6,
+  "monthsOfTwelve": 12,
+  "unobservedCalendarShare": 0.5,
+  "headlineRangeOnly": true,
+  "bracketPct": {
+   "lo": {
+    "city": 25.615,
+    "mixed": 6.092,
+    "highway": 29.874
+   },
+   "hi": {
+    "city": 60.546,
+    "mixed": 10.949,
+    "highway": 68.294
+   }
+  }
+ },
+ "sensitivityS1_realKmWeights": null,
+ "provenance": {
+  "method": "equal weight per calendar month; day-clustered bootstrap seed 42, 4000 draws",
+  "specSha256": "a5ddadaa8254e685ff8a9a2212b4320db497dc32079e99fedd2243cb90b3fb10"
+ }
+}
