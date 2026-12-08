@@ -25,7 +25,7 @@ cell = L["strata"]["fast"]["byW"]["5"]["discharge"]["cells"]["p95"]
 assert cell["label"] == "resolution-limited by decimation" and abs(cell["b"] - 2.636) < 0.01        # the audited cell
 blob = json.dumps(L).lower()
 for w in ("cadence-corrected", "cadence corrected", "true peak", "more accurate", "underestimate", "true value"):
-    assert w not in blob.replace("not a correction, not a cadence effect, not a true peak", ""), w
+    assert w not in blob, w
 # the displayed values are unchanged and the parent stamp is independent of the leaf
 assert "exact" in A["powerDuration"]["strata"]["fast"]["byW"]["5"]["discharge"] and "powerDuration" in A["_artifactStamps"]
 print("OK test_m864_leaf")
