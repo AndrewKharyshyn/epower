@@ -3,7 +3,8 @@
 const fs = require('fs');
 const src = fs.readFileSync('xtrail_summary.jsx', 'utf8');
 const m = src.match(/\/\*M797-MODEL-BEGIN\*\/([\s\S]*?)\/\*M797-MODEL-END\*\//); if (!m) { console.error('FAIL: model not found'); process.exit(1); }
-const { heatSoakDeltaModel, heatSoakDumbbellModel } = new Function(m[1] + ';return {heatSoakDeltaModel,heatSoakDumbbellModel};')();
+// M855: the marked block now also holds the JSX component HeatSoakDots; only the pure models are evaluated here.
+const { heatSoakDeltaModel, heatSoakDumbbellModel } = new Function(m[1].slice(m[1].indexOf('function heatSoakDeltaModel')) + ';return {heatSoakDeltaModel,heatSoakDumbbellModel};')();
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const cl = (n, med, ci) => ({ n, days: n, median: med, p25: med - 2, p75: med + 2, ci95: ci || null, supported: !!ci, countListOnly: n < 10, fewPairs: false, values: n < 10 ? [1, 2] : null });
 const D = { setLabels: { A: 'All gaps', C: 'C', B: 'B' }, coverage: { A: { pairs: 10, share: 1 }, C: { pairs: 8, share: 0.8 }, B: { pairs: 5, share: 0.5 } },
