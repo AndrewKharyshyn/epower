@@ -9483,6 +9483,19 @@ function AllYearModelView() {
       <div data-ay-stress="1" style={{ fontSize: 10, color: "#0f172a", lineHeight: 1.6, marginBottom: 8 }}>
         <strong>Generic-weight stress index (not fitted to this pack):</strong> {f2(st.lo.point)} / {f2(st.mid.point)} / {f2(st.hi.point)} (low / mid / high weights; 1.00 is the neutral reference; interval at mid {rng(st.mid.ci95, f2)}). It weights drive time below 10 C and at or above 35 C; it contains no years, no parked hours and no calendar term. Winter is not observed, so the cold part is a floor of what the Jun to Nov profile shows.
       </div>
+      {V.sensitivities && (() => { const Z = V.sensitivities, vn = Object.keys(Z.variants); return (
+        <div data-ay-sensitivities="1">
+          <div style={{ fontSize: 10, fontWeight: 700, color: "#334155", margin: "8px 0 2px" }}>Sensitivity to the season assignment, the temperatures and the exposure reference (every registered variant)</div>
+          <table style={{ width: "100%", borderCollapse: "collapse", marginBottom: 4 }}>
+            <thead><tr><th style={th}>variant</th><th style={th}>what changes</th><th style={th}>observed months: cold / shoulder / warm</th><th style={th}>composition point: urban / mixed / highway, %</th><th style={th}>distance, km</th><th style={th}>{"FCE (V7: Rainflow-EFC)"}</th><th style={th}>stress index (mid)</th><th style={th}>moves versus V0</th></tr></thead>
+            <tbody>{vn.map(n => { const v = Z.variants[n], mv = v.moves; return (
+              <tr key={n}><td style={td}>{n}</td><td style={td}>{v.description}{v.fceRatioRatedOverLegacy ? `; rated-over-legacy FCE ratio ${f2(v.fceRatioRatedOverLegacy)}, rated value for ${v.ahThroughputCoverage.drivesWithRatedValue} of ${v.ahThroughputCoverage.eligibleDrives} drives` : ""}{v.boundaryAmbiguousMonths && v.boundaryAmbiguousMonths.length ? `; month(s) ${v.boundaryAmbiguousMonths.map(m => mname(m)).join(", ")} near a season boundary` : ""}</td>
+                <td style={td}>{["cold", "shoulder", "warm"].map(s => (v.monthsBySeason[s] || []).map(m => mname(m)).join(" ") || "none").join(" / ")}</td>
+                <td style={td}>{f1(v.mixExactPct.city)} / {f1(v.mixExactPct.mixed)} / {f1(v.mixExactPct.highway)}</td><td style={td}>{f0(v.annual.km)}</td><td style={td}>{f0(v.annual.fce)}</td><td style={td}>{f2(v.stressMid)}</td>
+                <td style={td}>{mv ? (mv.anyMove ? [...mv.mixClassesMoved.map(x => `${x.class} ${x.differencePp > 0 ? "+" : ""}${f1(x.differencePp)} pp`), ...mv.annualMoved.map(x => `${x.quantity} ${x.relativeDifference > 0 ? "+" : ""}${f1(x.relativeDifference * 100)} %`), ...(mv.stressMoved ? [`stress ${f2(mv.stressMidDifference)}`] : [])].join("; ") : "none") : "reference"}</td></tr>); })}</tbody>
+          </table>
+          <div style={{ fontSize: 9, color: "#475569", lineHeight: 1.5, marginBottom: 6 }}>A variant moves a quantity when it differs from the reference by more than {Z.thresholds.mixPp} percentage points (mix), {Math.round(Z.thresholds.annualRelative * 100)} % (annual quantities) or {Z.thresholds.stressMidAbsolute} (stress index); a move is reported, never swapped for the headline. The headline range does not depend on the season assignment ({Z.headlineBracketInvariantAcrossSeasonVariants ? "checked" : "not confirmed"}). A reference change of the FCE (V4) rescales it without changing the mix. Not run: {(Z.notRun || []).join("; ")}.</div>
+        </div>); })()}
       <div style={{ fontSize: 10, fontWeight: 700, color: "#334155", margin: "8px 0 2px" }}>Which factors the logs support (stage 0, descriptive)</div>
       <table data-ay-stage0="1" style={{ width: "100%", borderCollapse: "collapse", marginBottom: 4 }}>
         <thead><tr><th style={th}>outcome</th><th style={th}>factors kept (chosen in at least 3 of 5 outer folds)</th><th style={th}>out-of-sample skill versus the median (95% interval)</th></tr></thead>

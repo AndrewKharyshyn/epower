@@ -4,6 +4,7 @@ const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
+// M853: thermal re-pinned again (registered-sensitivity table).
 // M852: thermal re-pinned (All-year model section, M28 prior rows removed, legacy blend and Arrhenius paragraphs rewritten) and the Conclusions pins re-pinned for one rewritten sentence of the winter-risk statement (the all-year description; analyses/M852_spec.md sections 24-25, Director wording rulings).
 // M847: the thermal pins were re-pinned after the new BMS input-power section (S.socCeilingView). M850: re-pinned again after the linked SoC episodes section (S.socEpisodes). M851: thermal and highway-vs-city re-pinned after display batch 2.
 const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
@@ -46,11 +47,11 @@ const PIN_OTHER = {
   "compare": "56a3dd8b2cbb96f6317831679a056b175ea2bee36e78e6810c696508bf50fb09"
  },
  "thermal": {
-  "all": "0569a36ca1683c82061d1feb672454576efa4c08dc1f2961171f4a588e59c4a4",
-  "warm": "051bdc62bae184fa4ca0a23d58e4ec110abd00bf0e9e0509d50360471abaff49",
-  "shoulder": "051bdc62bae184fa4ca0a23d58e4ec110abd00bf0e9e0509d50360471abaff49",
-  "cold": "191b0d63ab38553b8ac0f46f0cfa89ffbf64f642dd8e3e514d46ed73aeaac10d",
-  "compare": "c72ecbfbe4f7443a5e0412c7a51b3dac789a4aab32e94693797b5eaa1c3c82d8"
+  "all": "295fe6c79ad42d9fe3e3c3460bcdc3ccccb85fcb1a7e055e175e8ba6099d0376",
+  "warm": "852272e2abac7f88ac5699b71280b3f0dbe8d271dc401ae84892bdf726099453",
+  "shoulder": "852272e2abac7f88ac5699b71280b3f0dbe8d271dc401ae84892bdf726099453",
+  "cold": "b469cccdc2b6d0e0bcd9657006d36db82396aceee19e07d90241cc3c16a67fd1",
+  "compare": "c39199cf55fb43991a3a5bbef027096584b7d597be9f6ae5664e8524c3349ed6"
  },
  "records": {
   "all": "816d4d45f915b27df514e263a81c1dbf9737b5ec900b78c4e7f9232b3201cf66",

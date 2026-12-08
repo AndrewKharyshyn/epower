@@ -1,0 +1,33 @@
+{
+ "milestone": "M853",
+ "kind": "scoped blind reproduction (required because the V4 move flag fired); auditor hand-back transcribed",
+ "auditor": "analytical-auditor (Sonnet), blind: claims and data paths only",
+ "verdict": "pass_with_notes",
+ "reproduced": {
+  "V1": "seasons cold Nov, shoulder Sep+Oct, warm Jun-Aug; composition point 54.11/8.02/37.86; km 18451; FCE 867.0",
+  "V2": "shoulder Sep+Oct, warm Jun-Aug (May unsupported); composition 56.57/8.47/34.96; km 17157; FCE 828.3",
+  "V4": "rated FCE 996.6 against legacy 862.2 (summed ratio 1.1576); 780 of 791 drives with a rated value; stress unchanged"
+ },
+ "perDriveRatioRatedOverLegacy": {
+  "median": 1.1618,
+  "iqr": [
+   1.1524,
+   1.1727
+  ],
+  "minMax": [
+   1.105,
+   1.218
+  ],
+  "reading": "near-constant rescale with a narrow spread, not strictly constant (per-drive ratio varies about 10 to 22 percent)"
+ },
+ "notes": [
+  "stress index mid reproduced at 1.327 (V0 and V4) and 1.295 (V2) against 1.323 and 1.291: a constant offset of 0.004, below the 0.05 move threshold, cause not traced (aggregation of band hours); the M852 audit reproduced the V0 value 1.323",
+  "month support: May cannot be excluded from the allowed files alone (the effective-days floor is in the M852 spec text); the frozen support table excludes it",
+  "the V4 move flag (FCE +15.6 %) is a reference rescale, as the spec anticipates; V1 and V2 composition shifts are below 5 pp and the stress shifts below 0.05",
+  "V1 (the printed 1991-2020 normal) was reproduced here and then WITHDRAWN by the owner (spec Rev 3); its numbers are not published"
+ ],
+ "files": [
+  "analyses/M853_audit/repro.py",
+  "analyses/M853_audit/result.json"
+ ]
+}

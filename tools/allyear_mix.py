@@ -45,12 +45,12 @@ def kyiv_monthly_means(path=KYIV, check=True):
     return [float(df[c].mean()) for c in cols]
 
 
-def season_of(t):
-    return "cold" if t <= COLD_MAX else ("warm" if t >= WARM_MIN else "shoulder")
+def season_of(t, cold=COLD_MAX, warm=WARM_MIN):
+    return "cold" if t <= cold else ("warm" if t >= warm else "shoulder")
 
 
-def month_seasons(means):
-    return {m + 1: season_of(t) for m, t in enumerate(means)}
+def month_seasons(means, cold=COLD_MAX, warm=WARM_MIN):
+    return {m + 1: season_of(t, cold, warm) for m, t in enumerate(means)}
 
 
 def eligible(sc):
@@ -238,10 +238,10 @@ def s1_decomposition(month_mix, support, seasons, real_km, unlogged_km):
             "reading": "method disagreement: calendar-month composition versus distribution of logged km; not a measure of accuracy"}
 
 
-def build(sc, a1_means=None, real_km=None, unlogged_km=None):
+def build(sc, a1_means=None, real_km=None, unlogged_km=None, thresholds=None):
     d = eligible(sc)
     means = a1_means if a1_means is not None else kyiv_monthly_means()
-    seasons = month_seasons(means)
+    seasons = month_seasons(means, *(thresholds or (COLD_MAX, WARM_MIN)))
     sup = support_table(d)
     mats = {m: _month_matrix(d[d["month"] == m]) for m in range(1, 13) if sup[m]["supported"]}
     month_mix = {m: _mix(M.sum(0)) for m, M in mats.items()}

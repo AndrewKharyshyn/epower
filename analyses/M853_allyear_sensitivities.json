@@ -1,0 +1,1020 @@
+{
+ "variants": {
+  "V0": {
+   "seasonOfMonth": {
+    "1": "cold",
+    "2": "cold",
+    "3": "cold",
+    "4": "shoulder",
+    "5": "warm",
+    "6": "warm",
+    "7": "warm",
+    "8": "warm",
+    "9": "warm",
+    "10": "shoulder",
+    "11": "cold",
+    "12": "cold"
+   },
+   "monthMeansC": [
+    -2.9,
+    -2.1,
+    2.77,
+    10.04,
+    15.65,
+    19.62,
+    21.5,
+    20.68,
+    15.11,
+    8.81,
+    2.81,
+    -1.57
+   ],
+   "supportedMonthsBySeason": {
+    "cold": [
+     11
+    ],
+    "shoulder": [
+     10
+    ],
+    "warm": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "mix": {
+    "exactPct": {
+     "city": 53.38,
+     "mixed": 8.149,
+     "highway": 38.471
+    },
+    "bracketPct": {
+     "lo": {
+      "city": 25.615,
+      "mixed": 6.092,
+      "highway": 29.874
+     },
+     "hi": {
+      "city": 60.546,
+      "mixed": 10.949,
+      "highway": 68.294
+     }
+    },
+    "ci95": {
+     "city": [
+      42.378,
+      68.069
+     ],
+     "mixed": [
+      4.748,
+      11.302
+     ],
+     "highway": [
+      24.992,
+      48.219
+     ]
+    },
+    "gapShare": 0.5
+   },
+   "annual": {
+    "km": {
+     "point": 18429.74710215054,
+     "bracket": [
+      15862.602666666666,
+      27861.67870967742
+     ]
+    },
+    "kWh": {
+     "point": 3621.081938191413,
+     "bracket": [
+      3317.8512422511985,
+      4838.885751724196
+     ]
+    },
+    "fce": {
+     "point": 862.163038970578,
+     "bracket": [
+      789.9704486861552,
+      1152.1170598950853
+     ]
+    },
+    "driveH": {
+     "point": 500.347724327957,
+     "bracket": [
+      463.5257648148148,
+      588.5427607526882
+     ]
+    }
+   },
+   "stressIndex": {
+    "lo": 1.161326562922425,
+    "mid": 1.32265312584485,
+    "hi": 1.4839796887672752
+   },
+   "description": "reference: 1991-2025 Kyiv means, cold <= 5 C / warm >= 15 C, legacy 2.1 kWh FCE reference"
+  },
+  "V2": {
+   "seasonOfMonth": {
+    "1": "cold",
+    "2": "cold",
+    "3": "cold",
+    "4": "shoulder",
+    "5": "shoulder",
+    "6": "warm",
+    "7": "warm",
+    "8": "warm",
+    "9": "shoulder",
+    "10": "shoulder",
+    "11": "cold",
+    "12": "cold"
+   },
+   "monthMeansC": [
+    -2.9,
+    -2.1,
+    2.77,
+    10.04,
+    15.65,
+    19.62,
+    21.5,
+    20.68,
+    15.11,
+    8.81,
+    2.81,
+    -1.57
+   ],
+   "supportedMonthsBySeason": {
+    "cold": [
+     11
+    ],
+    "shoulder": [
+     9,
+     10
+    ],
+    "warm": [
+     6,
+     7,
+     8
+    ]
+   },
+   "mix": {
+    "exactPct": {
+     "city": 56.575,
+     "mixed": 8.468,
+     "highway": 34.957
+    },
+    "bracketPct": {
+     "lo": {
+      "city": 25.615,
+      "mixed": 6.092,
+      "highway": 29.874
+     },
+     "hi": {
+      "city": 60.546,
+      "mixed": 10.949,
+      "highway": 68.294
+     }
+    },
+    "ci95": {
+     "city": [
+      45.267,
+      71.879
+     ],
+     "mixed": [
+      4.686,
+      11.725
+     ],
+     "highway": [
+      21.494,
+      44.686
+     ]
+    },
+    "gapShare": 0.5
+   },
+   "annual": {
+    "km": {
+     "point": 17157.265562724016,
+     "bracket": [
+      15862.602666666666,
+      27861.67870967742
+     ]
+    },
+    "kWh": {
+     "point": 3478.9471802076478,
+     "bracket": [
+      3317.8512422511985,
+      4838.885751724196
+     ]
+    },
+    "fce": {
+     "point": 828.3219082407678,
+     "bracket": [
+      789.9704486861552,
+      1152.1170598950853
+     ]
+    },
+    "driveH": {
+     "point": 489.33857576662683,
+     "bracket": [
+      463.5257648148148,
+      588.5427607526882
+     ]
+    }
+   },
+   "stressIndex": {
+    "lo": 1.14525219502821,
+    "mid": 1.29050439005642,
+    "hi": 1.4357565850846297
+   },
+   "description": "thresholds cold <= 7 C / warm >= 18 C",
+   "movesVersusV0": {
+    "mixClassesMoved": [],
+    "annualMoved": [],
+    "stressMoved": false,
+    "stressMidDifference": -0.0321,
+    "methodDisagreement": false,
+    "anyMove": false,
+    "escalate": false,
+    "seasonAssignmentDiffersFromV0": true
+   }
+  },
+  "V3": {
+   "seasonOfMonth": {
+    "1": "cold",
+    "2": "cold",
+    "3": "cold",
+    "4": "shoulder",
+    "5": "warm",
+    "6": "warm",
+    "7": "warm",
+    "8": "warm",
+    "9": "warm",
+    "10": "shoulder",
+    "11": "cold",
+    "12": "cold"
+   },
+   "monthMeansC": [
+    -2.9,
+    -2.1,
+    2.77,
+    10.04,
+    15.65,
+    23.12,
+    21.43,
+    24.74,
+    15.36,
+    10.95,
+    2.76,
+    -1.57
+   ],
+   "supportedMonthsBySeason": {
+    "cold": [
+     11
+    ],
+    "shoulder": [
+     10
+    ],
+    "warm": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "mix": {
+    "exactPct": {
+     "city": 53.38,
+     "mixed": 8.149,
+     "highway": 38.471
+    },
+    "bracketPct": {
+     "lo": {
+      "city": 25.615,
+      "mixed": 6.092,
+      "highway": 29.874
+     },
+     "hi": {
+      "city": 60.546,
+      "mixed": 10.949,
+      "highway": 68.294
+     }
+    },
+    "ci95": {
+     "city": [
+      42.378,
+      68.069
+     ],
+     "mixed": [
+      4.748,
+      11.302
+     ],
+     "highway": [
+      24.992,
+      48.219
+     ]
+    },
+    "gapShare": 0.5
+   },
+   "annual": {
+    "km": {
+     "point": 18429.74710215054,
+     "bracket": [
+      15862.602666666666,
+      27861.67870967742
+     ]
+    },
+    "kWh": {
+     "point": 3621.081938191413,
+     "bracket": [
+      3317.8512422511985,
+      4838.885751724196
+     ]
+    },
+    "fce": {
+     "point": 862.163038970578,
+     "bracket": [
+      789.9704486861552,
+      1152.1170598950853
+     ]
+    },
+    "driveH": {
+     "point": 500.347724327957,
+     "bracket": [
+      463.5257648148148,
+      588.5427607526882
+     ]
+    }
+   },
+   "stressIndex": {
+    "lo": 1.161326562922425,
+    "mid": 1.32265312584485,
+    "hi": 1.4839796887672752
+   },
+   "boundaryAmbiguousMonths": [
+    9
+   ],
+   "note": "drive-time driver-recorded ambient, not a 24 h mean; hybrid with the 1991-2025 means for unsupported months",
+   "description": "season from the logged monthly ambient (unsupported months keep the 1991-2025 mean)",
+   "movesVersusV0": {
+    "mixClassesMoved": [],
+    "annualMoved": [],
+    "stressMoved": false,
+    "stressMidDifference": 0.0,
+    "methodDisagreement": false,
+    "anyMove": false,
+    "escalate": false,
+    "seasonAssignmentDiffersFromV0": false
+   }
+  },
+  "V4": {
+   "seasonOfMonth": {
+    "1": "cold",
+    "2": "cold",
+    "3": "cold",
+    "4": "shoulder",
+    "5": "warm",
+    "6": "warm",
+    "7": "warm",
+    "8": "warm",
+    "9": "warm",
+    "10": "shoulder",
+    "11": "cold",
+    "12": "cold"
+   },
+   "monthMeansC": [
+    -2.9,
+    -2.1,
+    2.77,
+    10.04,
+    15.65,
+    19.62,
+    21.5,
+    20.68,
+    15.11,
+    8.81,
+    2.81,
+    -1.57
+   ],
+   "supportedMonthsBySeason": {
+    "cold": [
+     11
+    ],
+    "shoulder": [
+     10
+    ],
+    "warm": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "mix": {
+    "exactPct": {
+     "city": 53.38,
+     "mixed": 8.149,
+     "highway": 38.471
+    },
+    "bracketPct": {
+     "lo": {
+      "city": 25.615,
+      "mixed": 6.092,
+      "highway": 29.874
+     },
+     "hi": {
+      "city": 60.546,
+      "mixed": 10.949,
+      "highway": 68.294
+     }
+    },
+    "ci95": {
+     "city": [
+      42.378,
+      68.069
+     ],
+     "mixed": [
+      4.748,
+      11.302
+     ],
+     "highway": [
+      24.992,
+      48.219
+     ]
+    },
+    "gapShare": 0.5
+   },
+   "annual": {
+    "km": {
+     "point": 18429.74710215054,
+     "bracket": [
+      15862.602666666666,
+      27861.67870967742
+     ]
+    },
+    "kWh": {
+     "point": 3621.081938191413,
+     "bracket": [
+      3317.8512422511985,
+      4838.885751724196
+     ]
+    },
+    "fce": {
+     "point": 996.5732634067333,
+     "bracket": [
+      916.2144773157172,
+      1332.4078868501538
+     ]
+    },
+    "driveH": {
+     "point": 500.347724327957,
+     "bracket": [
+      463.5257648148148,
+      588.5427607526882
+     ]
+    }
+   },
+   "stressIndex": {
+    "lo": 1.161326562922425,
+    "mid": 1.32265312584485,
+    "hi": 1.4839796887672752
+   },
+   "fceRatioRatedOverLegacy": 1.1575635280726937,
+   "ahThroughputCoverage": {
+    "drivesWithRatedValue": 780,
+    "eligibleDrives": 791
+   },
+   "description": "rated-basis FCE (5 Ah reference)",
+   "movesVersusV0": {
+    "mixClassesMoved": [],
+    "annualMoved": [
+     {
+      "quantity": "fce",
+      "relativeDifference": 0.1559
+     }
+    ],
+    "stressMoved": false,
+    "stressMidDifference": 0.0,
+    "methodDisagreement": false,
+    "anyMove": true,
+    "escalate": true,
+    "seasonAssignmentDiffersFromV0": false
+   }
+  },
+  "V5": {
+   "seasonOfMonth": {
+    "1": "cold",
+    "2": "cold",
+    "3": "cold",
+    "4": "shoulder",
+    "5": "shoulder",
+    "6": "warm",
+    "7": "warm",
+    "8": "warm",
+    "9": "shoulder",
+    "10": "shoulder",
+    "11": "cold",
+    "12": "cold"
+   },
+   "monthMeansC": [
+    -4.0,
+    -3.2,
+    1.67,
+    8.94,
+    14.55,
+    18.52,
+    20.4,
+    19.58,
+    14.01,
+    7.71,
+    1.71,
+    -2.67
+   ],
+   "supportedMonthsBySeason": {
+    "cold": [
+     11
+    ],
+    "shoulder": [
+     9,
+     10
+    ],
+    "warm": [
+     6,
+     7,
+     8
+    ]
+   },
+   "mix": {
+    "exactPct": {
+     "city": 56.575,
+     "mixed": 8.468,
+     "highway": 34.957
+    },
+    "bracketPct": {
+     "lo": {
+      "city": 25.615,
+      "mixed": 6.092,
+      "highway": 29.874
+     },
+     "hi": {
+      "city": 60.546,
+      "mixed": 10.949,
+      "highway": 68.294
+     }
+    },
+    "ci95": {
+     "city": [
+      45.267,
+      71.879
+     ],
+     "mixed": [
+      4.686,
+      11.725
+     ],
+     "highway": [
+      21.494,
+      44.686
+     ]
+    },
+    "gapShare": 0.5
+   },
+   "annual": {
+    "km": {
+     "point": 17157.265562724016,
+     "bracket": [
+      15862.602666666666,
+      27861.67870967742
+     ]
+    },
+    "kWh": {
+     "point": 3478.9471802076478,
+     "bracket": [
+      3317.8512422511985,
+      4838.885751724196
+     ]
+    },
+    "fce": {
+     "point": 828.3219082407678,
+     "bracket": [
+      789.9704486861552,
+      1152.1170598950853
+     ]
+    },
+    "driveH": {
+     "point": 489.33857576662683,
+     "bracket": [
+      463.5257648148148,
+      588.5427607526882
+     ]
+    }
+   },
+   "stressIndex": {
+    "lo": 1.14525219502821,
+    "mid": 1.29050439005642,
+    "hi": 1.4357565850846297
+   },
+   "description": "A1 shifted by -1.1 C in every month",
+   "movesVersusV0": {
+    "mixClassesMoved": [],
+    "annualMoved": [],
+    "stressMoved": false,
+    "stressMidDifference": -0.0321,
+    "methodDisagreement": false,
+    "anyMove": false,
+    "escalate": false,
+    "seasonAssignmentDiffersFromV0": true
+   }
+  },
+  "V6": {
+   "seasonOfMonth": {
+    "1": "cold",
+    "2": "cold",
+    "3": "cold",
+    "4": "shoulder",
+    "5": "warm",
+    "6": "warm",
+    "7": "warm",
+    "8": "warm",
+    "9": "warm",
+    "10": "shoulder",
+    "11": "cold",
+    "12": "cold"
+   },
+   "monthMeansC": [
+    -1.8,
+    -1.0,
+    3.87,
+    11.14,
+    16.75,
+    20.72,
+    22.6,
+    21.78,
+    16.21,
+    9.91,
+    3.91,
+    -0.47
+   ],
+   "supportedMonthsBySeason": {
+    "cold": [
+     11
+    ],
+    "shoulder": [
+     10
+    ],
+    "warm": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "mix": {
+    "exactPct": {
+     "city": 53.38,
+     "mixed": 8.149,
+     "highway": 38.471
+    },
+    "bracketPct": {
+     "lo": {
+      "city": 25.615,
+      "mixed": 6.092,
+      "highway": 29.874
+     },
+     "hi": {
+      "city": 60.546,
+      "mixed": 10.949,
+      "highway": 68.294
+     }
+    },
+    "ci95": {
+     "city": [
+      42.378,
+      68.069
+     ],
+     "mixed": [
+      4.748,
+      11.302
+     ],
+     "highway": [
+      24.992,
+      48.219
+     ]
+    },
+    "gapShare": 0.5
+   },
+   "annual": {
+    "km": {
+     "point": 18429.74710215054,
+     "bracket": [
+      15862.602666666666,
+      27861.67870967742
+     ]
+    },
+    "kWh": {
+     "point": 3621.081938191413,
+     "bracket": [
+      3317.8512422511985,
+      4838.885751724196
+     ]
+    },
+    "fce": {
+     "point": 862.163038970578,
+     "bracket": [
+      789.9704486861552,
+      1152.1170598950853
+     ]
+    },
+    "driveH": {
+     "point": 500.347724327957,
+     "bracket": [
+      463.5257648148148,
+      588.5427607526882
+     ]
+    }
+   },
+   "stressIndex": {
+    "lo": 1.161326562922425,
+    "mid": 1.32265312584485,
+    "hi": 1.4839796887672752
+   },
+   "description": "A1 shifted by +1.1 C in every month",
+   "movesVersusV0": {
+    "mixClassesMoved": [],
+    "annualMoved": [],
+    "stressMoved": false,
+    "stressMidDifference": 0.0,
+    "methodDisagreement": false,
+    "anyMove": false,
+    "escalate": false,
+    "seasonAssignmentDiffersFromV0": false
+   }
+  },
+  "V7": {
+   "seasonOfMonth": {
+    "1": "cold",
+    "2": "cold",
+    "3": "cold",
+    "4": "shoulder",
+    "5": "warm",
+    "6": "warm",
+    "7": "warm",
+    "8": "warm",
+    "9": "warm",
+    "10": "shoulder",
+    "11": "cold",
+    "12": "cold"
+   },
+   "monthMeansC": [
+    -2.9,
+    -2.1,
+    2.77,
+    10.04,
+    15.65,
+    19.62,
+    21.5,
+    20.68,
+    15.11,
+    8.81,
+    2.81,
+    -1.57
+   ],
+   "supportedMonthsBySeason": {
+    "cold": [
+     11
+    ],
+    "shoulder": [
+     10
+    ],
+    "warm": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "mix": {
+    "exactPct": {
+     "city": 53.38,
+     "mixed": 8.149,
+     "highway": 38.471
+    },
+    "bracketPct": {
+     "lo": {
+      "city": 25.615,
+      "mixed": 6.092,
+      "highway": 29.874
+     },
+     "hi": {
+      "city": 60.546,
+      "mixed": 10.949,
+      "highway": 68.294
+     }
+    },
+    "ci95": {
+     "city": [
+      42.378,
+      68.069
+     ],
+     "mixed": [
+      4.748,
+      11.302
+     ],
+     "highway": [
+      24.992,
+      48.219
+     ]
+    },
+    "gapShare": 0.5
+   },
+   "annual": {
+    "km": {
+     "point": 18429.74710215054,
+     "bracket": [
+      15862.602666666666,
+      27861.67870967742
+     ]
+    },
+    "kWh": {
+     "point": 3621.081938191413,
+     "bracket": [
+      3317.8512422511985,
+      4838.885751724196
+     ]
+    },
+    "fce": {
+     "point": 898.6227488132042,
+     "bracket": [
+      837.609860961127,
+      1203.8290213449745
+     ]
+    },
+    "driveH": {
+     "point": 500.347724327957,
+     "bracket": [
+      463.5257648148148,
+      588.5427607526882
+     ]
+    }
+   },
+   "stressIndex": {
+    "lo": 1.161326562922425,
+    "mid": 1.32265312584485,
+    "hi": 1.4839796887672752
+   },
+   "note": "Rainflow-EFC from the master column rf_efc; a different EFC quantity, shown separately from FCE",
+   "description": "Rainflow-EFC replaces FCE for Y3 (a different EFC quantity)",
+   "movesVersusV0": {
+    "mixClassesMoved": [],
+    "annualMoved": [],
+    "stressMoved": false,
+    "stressMidDifference": 0.0,
+    "methodDisagreement": false,
+    "anyMove": false,
+    "escalate": false,
+    "seasonAssignmentDiffersFromV0": false
+   }
+  },
+  "V8": {
+   "seasonOfMonth": {
+    "1": "cold",
+    "2": "cold",
+    "3": "cold",
+    "4": "shoulder",
+    "5": "warm",
+    "6": "warm",
+    "7": "warm",
+    "8": "warm",
+    "9": "warm",
+    "10": "shoulder",
+    "11": "cold",
+    "12": "cold"
+   },
+   "monthMeansC": [
+    -3.2,
+    -2.4,
+    1.8,
+    9.3,
+    15.5,
+    19.5,
+    21.3,
+    20.5,
+    15.1,
+    9.3,
+    3.7,
+    -0.9
+   ],
+   "supportedMonthsBySeason": {
+    "cold": [
+     11
+    ],
+    "shoulder": [
+     10
+    ],
+    "warm": [
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "mix": {
+    "exactPct": {
+     "city": 53.38,
+     "mixed": 8.149,
+     "highway": 38.471
+    },
+    "bracketPct": {
+     "lo": {
+      "city": 25.615,
+      "mixed": 6.092,
+      "highway": 29.874
+     },
+     "hi": {
+      "city": 60.546,
+      "mixed": 10.949,
+      "highway": 68.294
+     }
+    },
+    "ci95": {
+     "city": [
+      42.378,
+      68.069
+     ],
+     "mixed": [
+      4.748,
+      11.302
+     ],
+     "highway": [
+      24.992,
+      48.219
+     ]
+    },
+    "gapShare": 0.5
+   },
+   "annual": {
+    "km": {
+     "point": 18429.74710215054,
+     "bracket": [
+      15862.602666666666,
+      27861.67870967742
+     ]
+    },
+    "kWh": {
+     "point": 3621.081938191413,
+     "bracket": [
+      3317.8512422511985,
+      4838.885751724196
+     ]
+    },
+    "fce": {
+     "point": 862.163038970578,
+     "bracket": [
+      789.9704486861552,
+      1152.1170598950853
+     ]
+    },
+    "driveH": {
+     "point": 500.347724327957,
+     "bracket": [
+      463.5257648148148,
+      588.5427607526882
+     ]
+    }
+   },
+   "stressIndex": {
+    "lo": 1.161326562922425,
+    "mid": 1.32265312584485,
+    "hi": 1.4839796887672752
+   },
+   "description": "the earlier user-supplied monthly temperature table (source and period undeclared)",
+   "movesVersusV0": {
+    "mixClassesMoved": [],
+    "annualMoved": [],
+    "stressMoved": false,
+    "stressMidDifference": 0.0,
+    "methodDisagreement": false,
+    "anyMove": false,
+    "escalate": false,
+    "seasonAssignmentDiffersFromV0": false
+   }
+  }
+ },
+ "reading": "registered sensitivities of the All-year model; a move is reported with its size, never swapped for the headline",
+ "thresholds": {
+  "mixPp": 5.0,
+  "annualRelative": 0.1,
+  "stressMidAbsolute": 0.05
+ },
+ "anyMoveFlagFired": true,
+ "blindReproductionRequired": true,
+ "headlineBracketInvariantAcrossSeasonVariants": true,
+ "notRun": [
+  "bootstrap inclusion frequency of the stage-0 selection (needs hundreds of nested reruns)",
+  "1 Hz sample occupancy for the drive hours by pack-temperature band (a new extractor)"
+ ],
+ "provenance": {
+  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "specSha256": "9865c6b653169b3e3202c19f02e10882d2b76d5b5f471a2403fcd066404eb64c",
+  "parentSpecSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab",
+  "ahThroughputSha256": "cc0d89d2ba4e7dd79528a943a30b874dcac1c898e8e1dd97332c1258b695dac0"
+ }
+}

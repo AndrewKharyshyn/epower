@@ -121,9 +121,9 @@ def ci(x):
     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
 
 
-def build(d, first, last, a1_means=None, cloud_km=None):
+def build(d, first, last, a1_means=None, cloud_km=None, thresholds=None):
     means = a1_means if a1_means is not None else AM.kyiv_monthly_means()
-    seasons = AM.month_seasons(means)
+    seasons = AM.month_seasons(means, *(thresholds or (AM.COLD_MAX, AM.WARM_MIN)))
     sc = pd.DataFrame({"date": d["date"], "drive_type": d["drive_type"], "distance_km": d["distance_km"], "ens_outlier_v2": False})
     support = AM.support_table(AM.eligible(sc))
     tabs = day_tables(d, first, last)
