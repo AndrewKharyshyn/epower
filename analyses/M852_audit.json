@@ -1,0 +1,35 @@
+{
+ "milestone": "M852",
+ "kind": "blind audit record (auditor hand-back, transcribed)",
+ "auditor": "analytical-auditor (Sonnet), blind: claim and data paths only; tools/allyear_*.py and the M852 result JSONs were read_forbidden",
+ "verdict": "pass_with_notes",
+ "reproduced": {
+  "monthSupport": true,
+  "seasonMixes": true,
+  "allYearExact": true,
+  "bracket": true,
+  "S1": true,
+  "annualKmAndS2": true,
+  "hoursAndStress": true,
+  "stage0Selection": "true on selection (meanSpeed and shortTripShare enter; month, weekend, ambient, soakGapH, coldStartShare do not; tyreKpa rejected by coverage at 79.7 % of days in the auditor's frame)"
+ },
+ "discrepancies": [
+  "none beyond rounding; pooled day-clustered S1 and mix intervals were not recomputed",
+  "stage-0 gains in the audit are a simplified single-level 5-fold ISO-week version (not nested); direction and selection agree, magnitudes may differ"
+ ],
+ "methodFindings": [
+  "scope limit: no code review (seed, bootstrap unit, fold leakage in the author's code unchecked)",
+  "display honest only if the bracket leads and '6 of 12 months observed' appears; the cold season rests on November alone and September sits far from Jun-Aug, so the claim that mixes differ by season is not established",
+  "unsupported months inherit observed routes; every month is one year (2026); do not call it typical, representative or a seasonal or temperature effect",
+  "tyreKpa coverage is 0.3 pp under the 80 % rule and 50 % at drive level: fragile to the unit, did not enter either way",
+  "stage 0 reuses the same days for selection and estimation: disclose inclusion frequency; Y1b mean-speed exclusion is post-hoc"
+ ],
+ "files": [
+  "analyses/M852_audit/a1_support_mix.py",
+  "a2_mix_km.py",
+  "a3_hours.py",
+  "a4_stage0.py",
+  "stage0_result.json",
+  "audit_result.json"
+ ]
+}
