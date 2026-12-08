@@ -263,6 +263,7 @@ jobs:
           python tests/synthetic/test_m850_soc_episodes.py
           python tests/synthetic/test_m851_display.py
           python tests/synthetic/test_m852_allyear_mix.py
+          python tests/synthetic/test_m852_allyear_exposure.py
           python tests/synthetic/test_engine_on_rule_block.py
           python tests/synthetic/test_engine_on_rule_cohort.py
           python tests/synthetic/test_engine_on_wave3_evidence.py
