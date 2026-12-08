@@ -1,0 +1,3382 @@
+{
+ "spec": "analyses/M863_spec.md",
+ "specSha256": "461ac294f1c2964aab647a8f28621cbcb27529e9a54d5b0f7bd570a20536be1b",
+ "scriptSha256": "0e605a00d8509bc7006743c54e897b5e6c8fa4e8996be78f438a33fdf07beb9a",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "nBlocks": 240,
+ "countsByTreatment": {
+  "none": 144,
+  "cadenceTextOnly": 44,
+  "regimeStrata": 33,
+  "emulation": 6,
+  "keyNamesOnly": 12,
+  "decimationBracket": 1
+ },
+ "rankedFamilies": {
+  "bmsPowerMap": {
+   "treatment": "regimeStrata",
+   "nCadenceKeyNames": 12,
+   "nCadenceStrings": 1,
+   "basis": null,
+   "rank": 1,
+   "family": "peaks, power-duration, C-rate"
+  },
+  "powerDuration": {
+   "treatment": "regimeStrata",
+   "nCadenceKeyNames": 26,
+   "nCadenceStrings": 2,
+   "basis": null,
+   "rank": 1,
+   "family": "peaks, power-duration, C-rate"
+  },
+  "powerDurationUninterrupted": {
+   "treatment": "regimeStrata",
+   "nCadenceKeyNames": 91,
+   "nCadenceStrings": 2,
+   "basis": null,
+   "rank": 1,
+   "family": "peaks, power-duration, C-rate"
+  },
+  "powerPeakTemperature": {
+   "treatment": "regimeStrata",
+   "nCadenceKeyNames": 12,
+   "nCadenceStrings": 1,
+   "basis": null,
+   "rank": 1,
+   "family": "peaks, power-duration, C-rate"
+  },
+  "engineOnDuration": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "bufferImpulse": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "rampLatency": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "engineStateMachine": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": {
+    "nDays": 152
+   },
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "handoffSequence": {
+   "treatment": "cadenceTextOnly",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "basis": {
+    "nDays": 148
+   },
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "engineStartHazard": {
+   "treatment": "regimeStrata",
+   "nCadenceKeyNames": 7,
+   "nCadenceStrings": 2,
+   "basis": null,
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "engineStartRate": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "exposureVector": {
+   "treatment": "regimeStrata",
+   "nCadenceKeyNames": 3,
+   "nCadenceStrings": 1,
+   "basis": null,
+   "rank": 3,
+   "family": "charge-current screens"
+  },
+  "socHysteresis": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 4,
+   "family": "rainflow, SoC hysteresis, linked SoC episodes"
+  },
+  "socHysteresisV2": {
+   "treatment": "cadenceTextOnly",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "basis": {
+    "nDays": 121
+   },
+   "rank": 4,
+   "family": "rainflow, SoC hysteresis, linked SoC episodes"
+  },
+  "socEpisodes": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "nDrives": 796
+   },
+   "rank": 4,
+   "family": "rainflow, SoC hysteresis, linked SoC episodes"
+  },
+  "generatorTractionRecon": {
+   "treatment": "cadenceTextOnly",
+   "nCadenceKeyNames": 8,
+   "nCadenceStrings": 1,
+   "basis": {
+    "nDrives": 566
+   },
+   "rank": 5,
+   "family": "generator-traction reconstruction"
+  },
+  "socCeilingView": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": 6,
+   "family": "SoC ceiling view"
+  },
+  "warmupPoints": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "shortTripWarmup": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "warmupCurve": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "heatSoakCarryover": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "fuelWarmup": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "heatSoakDelta": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "heatSoakGapSensitivity": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "seasonalLife": {
+   "treatment": "none",
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 8,
+   "family": "All-year model inputs"
+  },
+  "allYearModel": {
+   "treatment": "keyNamesOnly",
+   "nCadenceKeyNames": 32,
+   "nCadenceStrings": 0,
+   "basis": null,
+   "rank": 8,
+   "family": "All-year model inputs"
+  }
+ },
+ "blocksWithNoCadenceHandling": [
+  "auxLoadAmbient",
+  "baroCompensation",
+  "batteryDrawGross",
+  "batteryThermalCurve",
+  "batteryThermalMeta",
+  "batteryVsAmbient",
+  "batteryVsAmbientPeakConvention",
+  "belowAmbient",
+  "bufferDebtRecovery",
+  "bufferImpulse",
+  "cRateAxes",
+  "cRatePoints",
+  "cRatePointsAK",
+  "cRateRefLines",
+  "cRateRefLinesAK",
+  "cellHealthTrend",
+  "cellSpreadWeekly",
+  "cohortContrast",
+  "cohortDistributions",
+  "cohortMeta",
+  "comparisonCube",
+  "constantProvenance",
+  "contaminationSensitivity",
+  "coverageMap",
+  "cycleBySpeed",
+  "cycleBySpeedMeta",
+  "cycleByType",
+  "cycleCumulative",
+  "cycleLife",
+  "dailyFingerprints",
+  "departureArrival",
+  "dissipationCensus",
+  "dodSocLevelSensitivity",
+  "driveDurationDist",
+  "driveTypes",
+  "efficiencyBands",
+  "eligibility",
+  "energyPath",
+  "energyShifting",
+  "energyUncertaintyMC",
+  "engineDwellSurvival",
+  "engineHoursByType",
+  "engineOnBySpeed",
+  "engineOnDrives",
+  "engineOnDuration",
+  "engineRpmUnification",
+  "engineStartContext",
+  "engineStartRate",
+  "engineStartsByType",
+  "engineStateMachine",
+  "exposureBasis",
+  "fewClusterCoverage",
+  "fuelAnalytics",
+  "fuelContract",
+  "fuelStates",
+  "fuelWarmup",
+  "fullCellCaseStudy",
+  "gpsAltitudeCoverage",
+  "headroomUtilization",
+  "heatSoakCarryover",
+  "heatSoakDelta",
+  "heatSoakGapSensitivity",
+  "highSocRegen",
+  "highSpeedCensus",
+  "highwaySessionGtc",
+  "highwayShare",
+  "highwayVsCity",
+  "hvcEngine80C",
+  "hvcEngineStopSoC",
+  "hvcEngineTriggerSoC",
+  "hvcTurboActivity",
+  "jun20Batch",
+  "kLadderScenarios",
+  "ledgerCrossCheck",
+  "masterRefitAudit",
+  "masterRefitProvenance",
+  "metricConvention",
+  "motorTemp",
+  "mountainPattern",
+  "nearLimiter",
+  "observedMix",
+  "observedMixDetail",
+  "offsetUncertainty",
+  "parkedTimeBudget",
+  "powerFadeTemperatureControls",
+  "powerFadeTemperatureSpecs",
+  "provenanceSensitivity",
+  "rampLatency",
+  "rawManifest",
+  "recordsContract",
+  "regenByTempMeasured",
+  "regenByType",
+  "regenByTypeMeta",
+  "regenByZone",
+  "regenCaptureMeasured",
+  "regenCaptureMeasuredMassUncertainty",
+  "regenCaptureMeta",
+  "resistanceSupportRestricted",
+  "rfCycleCumulative",
+  "rfDodHistogram",
+  "riskColdEngineBattery",
+  "riskDischargeShare",
+  "rpmDistribution",
+  "seasonalLife",
+  "sensorSummary",
+  "sessionLedgerAudit",
+  "shortTripWarmup",
+  "signalResolution",
+  "signalValidity",
+  "socBalancedFuel",
+  "socBandReset",
+  "socBandStats",
+  "socBands",
+  "socBySpeed",
+  "socBySpeedMeta",
+  "socCeilingView",
+  "socControlSurface",
+  "socEpisodes",
+  "socHysteresis",
+  "socVcmMapping",
+  "socVcmPoints",
+  "speedDist",
+  "spreadFitProvenance",
+  "standstillStats",
+  "startEventChain",
+  "startEventReconcile",
+  "stopGoPerDrive",
+  "terrainCoverage",
+  "terrainTorqueDist",
+  "terrainTorqueDistLow",
+  "thermalConvergence",
+  "thermalHighwayBand",
+  "thermalStepResponse",
+  "thermalWarmupLag",
+  "torqueBySpeed",
+  "turboByRpm",
+  "turboBySpeedCtx",
+  "turboMeta",
+  "urbanContrastBalance",
+  "urbanContrastBlocks",
+  "vgtAirPath",
+  "warmupCurve",
+  "warmupPoints",
+  "windowCaveat"
+ ],
+ "blocksWithStrataOrBetter": [
+  "bmsPowerMap",
+  "capacityAnchors",
+  "cellSpreadRelaxationSensitivity",
+  "changePoints",
+  "channelDependency",
+  "coldNeutralContext",
+  "commonSupportBridge",
+  "degradationTrends",
+  "dependenceSensitivity",
+  "energyPackets",
+  "engineContextFields",
+  "engineOnRule",
+  "engineStartHazard",
+  "evTraction",
+  "exposureVector",
+  "fadeModes",
+  "integrationScenarios",
+  "loggerCadence",
+  "motoredShare",
+  "oemCrossCheckC1",
+  "oemCrossCheckC2",
+  "pidEpoch",
+  "powerDuration",
+  "powerDurationUninterrupted",
+  "powerFade",
+  "powerPeakTemperature",
+  "regenCaptureV2",
+  "regenCaptureV2H",
+  "regenDisplayV2",
+  "regenLegacySensitivity",
+  "reverseInference",
+  "rpmModeCentres",
+  "rpmOptBand",
+  "steadyLoadSpread",
+  "stepResistance",
+  "temperatureProbeRanking",
+  "thermalProvenance",
+  "torqueDecoder",
+  "vregAlignmentSensitivity",
+  "windowUse"
+ ],
+ "toRefreshNotNew": "M379b energy keys (loggerCadence): stale basis (130 drives, 26 days, August to October; the fast regime is now 358 drives on 67 days and pools two PID sets)",
+ "rows": {
+  "turboMeta": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDrives": 740
+   },
+   "rank": null,
+   "family": null
+  },
+  "standstillStats": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "carOffStandby": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "cross-day dependence (shared drives, multi-day re-anchoring regimes) may leave the arrival-day interval too narrow",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "driveTypes": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "engineHoursByType": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "driveDurationDist": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "regenByType": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "regenByTypeMeta": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDrives": 782
+   },
+   "rank": null,
+   "family": null
+  },
+  "cycleByType": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "efficiencyBands": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cycleCumulative": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "rfCycleCumulative": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "warmupPoints": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "cRatePoints": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "records": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "Fastest instantaneous sample in the corpus -- verified as real drive data, not a logging artefact. The 140+ km/h regime is reached only in brief excursions (see the M39 dwell census), never held long enough to characterise -- one of the two",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cycleLife": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cellHealthTrend": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "socBandStats": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "evTraction": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "evTraction/zeroFuelVariant/population/PF_fuelPollMix/fast",
+    "evTraction/zeroFuelVariant/population/PF_fuelPollMix/slow",
+    "evTraction/zeroFuelVariant/population/PF_rpmPollMix/fast",
+    "evTraction/zeroFuelVariant/population/PF_rpmPollMix/slow",
+    "evTraction/zeroFuelVariant/strata/fuelPoll=fast",
+    "evTraction/zeroFuelVariant/strata/fuelPoll=slow",
+    "evTraction/zeroFuelVariant/strata/rpmPoll=fast",
+    "evTraction/zeroFuelVariant/strata/rpmPoll=slow"
+   ],
+   "nCadenceKeyNames": 8,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "on demand: re-run when the detector, the gates or the polling regime changes, or after about 14 calendar days of new drives; each ingestion carries this block forward unchanged",
+   "basis": {
+    "nDrives": 796
+   },
+   "rank": null,
+   "family": null
+  },
+  "batteryDrawGross": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "thermalHighwayBand": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "shortTripWarmup": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "metricConvention": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "riskColdEngineBattery": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "energyPath": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "sessionLedgerAudit": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "jun20Batch": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "socBandReset": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "regimeTransition": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 4,
+   "firstExcerpt": "First-order Markov transition matrix over the drive-type regime taxonomy, chronological drive-to-drive. Cells with 1<=count<5 suppressed (stability flag, still counted in row denominator). Unknown-type drives break the chain.",
+   "basis": {
+    "nDays": 151
+   },
+   "rank": null,
+   "family": null
+  },
+  "seasonalLife": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 8,
+   "family": "All-year model inputs"
+  },
+  "powerFade": {
+   "treatment": "emulation",
+   "cadenceKeyNames": [
+    "powerFade/cadenceAdjustment",
+    "powerFade/cadenceControlled",
+    "powerFade/cadenceCovariates",
+    "powerFade/cadenceCovariates/distributions/coverageFracByRegime",
+    "powerFade/cadenceCovariates/distributions/coverageFracByRegime/fast",
+    "powerFade/cadenceCovariates/distributions/coverageFracByRegime/slow",
+    "powerFade/cadenceCovariates/distributions/effDtSByRegime",
+    "powerFade/cadenceCovariates/distributions/effDtSByRegime/fast"
+   ],
+   "nCadenceKeyNames": 47,
+   "nCadenceStrings": 15,
+   "firstExcerpt": "partial: HV-current median interval + coverage covariates (M170); see cadenceSensitivity",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "fadeModes": {
+   "treatment": "emulation",
+   "cadenceKeyNames": [
+    "fadeModes/power/trend/cadenceAdjustment",
+    "fadeModes/power/trend/cadenceControlled",
+    "fadeModes/power/trend/cadenceCovariates",
+    "fadeModes/power/trend/cadenceCovariates/distributions/coverageFracByRegime",
+    "fadeModes/power/trend/cadenceCovariates/distributions/coverageFracByRegime/fast",
+    "fadeModes/power/trend/cadenceCovariates/distributions/coverageFracByRegime/slow",
+    "fadeModes/power/trend/cadenceCovariates/distributions/effDtSByRegime",
+    "fadeModes/power/trend/cadenceCovariates/distributions/effDtSByRegime/fast"
+   ],
+   "nCadenceKeyNames": 24,
+   "nCadenceStrings": 13,
+   "firstExcerpt": "partial: HV-current median interval + coverage covariates (M170); see cadenceSensitivity",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "officialDisclosureCorrelation": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "officialDisclosureCorrelation/capacityFadeAnchor/bracketsThreshold"
+   ],
+   "nCadenceKeyNames": 1,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "dodSocLevelSensitivity": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "kLadderScenarios": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "rfDodHistogram": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "speedDist": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "socBySpeed": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "socBySpeedMeta": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDrives": 794
+   },
+   "rank": null,
+   "family": null
+  },
+  "engineOnBySpeed": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "engineOnDrives": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cycleBySpeed": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cycleBySpeedMeta": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDrives": 783
+   },
+   "rank": null,
+   "family": null
+  },
+  "engineOnDuration": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "torqueBySpeed": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "terrainTorqueDist": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "terrainTorqueDistLow": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "terrainCoverage": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "batteryThermalCurve": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "batteryThermalMeta": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "turboByRpm": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "rpmDistribution": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "turboBySpeedCtx": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "socVcmPoints": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "sensorSummary": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "regenByZone": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "regenCaptureMeasured": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "regenCaptureMeasuredMassUncertainty": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "regenByTempMeasured": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "engineStartsByType": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "hvcEngineTriggerSoC": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "hvcEngineStopSoC": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "socBands": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "hvcTurboActivity": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "hvcEngine80C": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "warmupCurve": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "eolBaselines": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "pooled-row median and 90th percentile of Sensor 1 minus the four-probe mean of the same row (rows weighted by logging cadence); not a sensor measurement uncertainty",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "thermalConvergence": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "batteryVsAmbient": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "batteryTempRanges": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "batteryTempRanges/0/regime",
+    "batteryTempRanges/1/regime",
+    "batteryTempRanges/10/regime",
+    "batteryTempRanges/2/regime",
+    "batteryTempRanges/3/regime",
+    "batteryTempRanges/4/regime",
+    "batteryTempRanges/5/regime",
+    "batteryTempRanges/6/regime"
+   ],
+   "nCadenceKeyNames": 11,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "belowAmbient": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "motorTemp": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDrives": 761
+   },
+   "rank": null,
+   "family": null
+  },
+  "highSpeedCensus": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDrives": 796
+   },
+   "rank": null,
+   "family": null
+  },
+  "nearLimiter": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "bufferImpulse": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "rampLatency": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "startEventReconcile": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "socHysteresis": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 4,
+   "family": "rainflow, SoC hysteresis, linked SoC episodes"
+  },
+  "socHysteresisV2": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "M222.1 (enhancement plan): rolling-origin (forward-chaining) CV of the already-selected five-variable duration-aware spec, reported alongside (never replacing) the existing blocked-day CV. Independent of the recompute_m119v2 gate -- this ca",
+   "basis": {
+    "nDays": 121
+   },
+   "rank": 4,
+   "family": "rainflow, SoC hysteresis, linked SoC episodes"
+  },
+  "headroomUtilization": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "heatSoakCarryover": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "interDriveCarryover": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "M223.1 (P0.1, enhancement plan): extends heatSoakCarryover's pack-only Newtonian-cooling tau fit (ln(resid/init excess) vs parking gap, Sen's slope, percentile bootstrap CI, seed=42) to the engine-coolant and oil channels, using the identic",
+   "basis": {
+    "nDays": 149
+   },
+   "rank": null,
+   "family": null
+  },
+  "thermalStepResponse": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "dissipationCensus": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "lowSpeedDissipation": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "lowSpeedDissipation/relief/mwuMotoredHighVsLow",
+    "lowSpeedDissipation/speedRegime"
+   ],
+   "nCadenceKeyNames": 2,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "crawlStopGo": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "crawlStopGo/byDriveType/highway/startsLowSpeedAbs",
+    "crawlStopGo/byDriveType/mixed/startsLowSpeedAbs",
+    "crawlStopGo/byDriveType/mixed_highway/startsLowSpeedAbs",
+    "crawlStopGo/byDriveType/unknown/startsLowSpeedAbs",
+    "crawlStopGo/byDriveType/urban/startsLowSpeedAbs"
+   ],
+   "nCadenceKeyNames": 5,
+   "nCadenceStrings": 3,
+   "firstExcerpt": "Per-drive 1 Hz grid. STOP = speed<1.5 km/h sustained >=3 s; LAUNCH/APPROACH = transient to/from 15 km/h (cap 20 s); STOP-GO CYCLE = consecutive-stop pair with inter-stop speed peak <=30 km/h. Energy p_dis=(-I)*V/1000 kW (M11 discharge-posit",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "accelDecelEnvelopes": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "Jerk = |d(accel_g)/dt| on the native logged-cadence grid; noisy and cadence-limited. Descriptive/exploratory only (candidate P), NOT a headline.",
+   "basis": {
+    "nDays": 152
+   },
+   "rank": null,
+   "family": null
+  },
+  "rpmSpeedSync": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "Per-drive best speed-RPM cross-correlation lag over ±2 s. At the logged cadence this is near the resolvable floor -- exploratory/descriptive only, no timing claim.",
+   "basis": {
+    "nDays": 151
+   },
+   "rank": null,
+   "family": null
+  },
+  "engineStartContext": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDays": 151
+   },
+   "rank": null,
+   "family": null
+  },
+  "bufferDebtRecovery": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDays": 138
+   },
+   "rank": null,
+   "family": null
+  },
+  "drivingStateTaxonomy": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "Within-drive per-second kinematic state on a 1 Hz grid (speed via M167 priority; accel from the logged accel(g) sensor, schema-v6): idle speed<3.0 km/h; accel accg>=+0.020 g; decel accg<=-0.020 g; cruise otherwise (moving). Per drive: state",
+   "basis": {
+    "nDays": 152
+   },
+   "rank": null,
+   "family": null
+  },
+  "departureArrival": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDays": 152
+   },
+   "rank": null,
+   "family": null
+  },
+  "engineStateMachine": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDays": 152
+   },
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "engineDwellSurvival": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDays": 152
+   },
+   "rank": null,
+   "family": null
+  },
+  "dailyFingerprints": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDays": 151
+   },
+   "rank": null,
+   "family": null
+  },
+  "thermalWarmupLag": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDays": 148
+   },
+   "rank": null,
+   "family": null
+  },
+  "socBalancedFuel": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDrives": 497,
+    "nDays": 96
+   },
+   "rank": null,
+   "family": null
+  },
+  "handoffSequence": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "Handoff = canonical engine start (_engine_start_triggers, reused from M116). Around each start t0, coarse event times on a 1 Hz grid: battery-discharge peak (argmax of p=(-I)*V over [t0-8,t0+30]); load-point reached (first rpm>=1400 at/afte",
+   "basis": {
+    "nDays": 148
+   },
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "startEventChain": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cellSpreadRelaxation": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "Exploratory. Over 940 rest windows (783 drives, 133 days) the median logged max-min cell spread is 11 mV at load-off (IQR 9-13.5) and 10 mV at rest (IQR 8-11.13). The median relaxation magnitude is 1 mV (day-clustered 95% CI 1 to 1.5), at t",
+   "basis": {
+    "nDays": 133
+   },
+   "rank": null,
+   "family": null
+  },
+  "vgtAirPath": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDays": 92
+   },
+   "rank": null,
+   "family": null
+  },
+  "highSocRegen": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "socControlSurface": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "energyShifting": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDays": 151
+   },
+   "rank": null,
+   "family": null
+  },
+  "baroCompensation": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDays": 136
+   },
+   "rank": null,
+   "family": null
+  },
+  "auxLoadAmbient": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDrives": 769,
+    "nDays": 148
+   },
+   "rank": null,
+   "family": null
+  },
+  "fullCellCaseStudy": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "thermalFuelPenalty": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "Confounded: warm-up window is early/low-speed/urban (regime) and can bank fuel to the pack (SoC drift median disclosed). See combustionPenalty and dutyCycle for the regime/operating-point-controlled decomposition.",
+   "basis": {
+    "nDays": 83
+   },
+   "rank": null,
+   "family": null
+  },
+  "mountainPattern": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cRateRefLines": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cRatePointsAK": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cRateRefLinesAK": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cRateAxes": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "socVcmMapping": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "highwayVsCity": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "riskDischargeShare": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "eligibility": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "degradationTrends": {
+   "treatment": "emulation",
+   "cadenceKeyNames": [
+    "degradationTrends/resistanceVreg/cadenceControlled"
+   ],
+   "nCadenceKeyNames": 1,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "sensitivity_cadence_uncontrolled",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "observedMix": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "offsetUncertainty": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDrives": 780,
+    "nDays": 148
+   },
+   "rank": null,
+   "family": null
+  },
+  "contaminationSensitivity": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "ledgerCrossCheck": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "constantProvenance": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "determinism": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "Self-audit P3-1 (2026-09-03). This harness proves bit-identical seed-stability ONLY for the ML16 ensemble-outlier stage (postprocess_master: KMeans/IsolationForest/LOF/MAD -> ens_* columns), run twice from scratch on the current master. It ",
+   "basis": {
+    "nDrives": 796
+   },
+   "rank": null,
+   "family": null
+  },
+  "gpsAltitudeCoverage": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "coverageMap": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "rawManifest": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "regenCaptureMeta": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "energyUncertaintyMC": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "evidenceLedger": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 4,
+   "firstExcerpt": "Drive-type regime transition structure",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "ambientTable": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "ambientTable/regimeOverrides",
+    "ambientTable/regimeOverrides/0/assignedRegime",
+    "ambientTable/regimeOverrides/0/physicalRegime"
+   ],
+   "nCadenceKeyNames": 3,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "nDrives": 796,
+    "nDays": 152
+   },
+   "rank": null,
+   "family": null
+  },
+  "assumptionsRegistry": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 6,
+   "firstExcerpt": "BSFC (regime table)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "batteryVsAmbientPeakConvention": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "betweenDriveLogging": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "betweenDriveLogging/bridgedAcrossResetRegime"
+   ],
+   "nCadenceKeyNames": 1,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "A step excluded as an anomaly (backward step, reset regime, forward jump) or as R1-adjacent hides whatever was unlogged there; such steps are counted in the payload (S.betweenDriveLogging), not quantified.",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "bmsPowerMap": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "bmsPowerMap/eras/hp/input/cadenceRegimeSensitivity",
+    "bmsPowerMap/eras/hp/input/cadenceRegimeSensitivity/fast",
+    "bmsPowerMap/eras/hp/input/cadenceRegimeSensitivity/slow",
+    "bmsPowerMap/eras/hp/output/cadenceRegimeSensitivity",
+    "bmsPowerMap/eras/hp/output/cadenceRegimeSensitivity/fast",
+    "bmsPowerMap/eras/hp/output/cadenceRegimeSensitivity/slow",
+    "bmsPowerMap/eras/kW/input/cadenceRegimeSensitivity",
+    "bmsPowerMap/eras/kW/input/cadenceRegimeSensitivity/fast"
+   ],
+   "nCadenceKeyNames": 12,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "dropped samples (missing pack temperature or SoC) are not random; the cadence-regime sensitivity pools SoC and is not like-for-like",
+   "basis": null,
+   "rank": 1,
+   "family": "peaks, power-duration, C-rate"
+  },
+  "bmsRegenState": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "bmsRegenState/eraStratum/hp|fast",
+    "bmsRegenState/eraStratum/hp|slow",
+    "bmsRegenState/eraStratum/kW|fast",
+    "bmsRegenState/eraStratum/kW|slow",
+    "bmsRegenState/sensitivities/age10s/hp|fast",
+    "bmsRegenState/sensitivities/age10s/hp|slow",
+    "bmsRegenState/sensitivities/age10s/kW|fast",
+    "bmsRegenState/sensitivities/age10s/kW|slow"
+   ],
+   "nCadenceKeyNames": 16,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "BMS-reported possible input power (logged / app-calculated by the Car Scanner ELM OBD2 app) and the cadence-stratified native apparent KE recovery (assumed mass) of braking intervals on versus below its logged plateau; association only, not",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "capacityAnchors": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "capacityAnchors/E3_quarterly/strata/fast",
+    "capacityAnchors/E3_quarterly/strata/slow"
+   ],
+   "nCadenceKeyNames": 2,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "quarterly is the decision unit; a step needs a prior and a following quarter, so with 3 quarter(s) at most 1 can be judged; period, season, cadence and SoC window move together (cadence B6 check stays failed): stratified cells are the compa",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "capacityBasis": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "capacityBasis/ahPer100/methodRangeEntries/B_fast_regime",
+    "capacityBasis/ahPer100/methodRangeEntries/B_slow_regime"
+   ],
+   "nCadenceKeyNames": 2,
+   "nCadenceStrings": 3,
+   "firstExcerpt": "descriptive; confounded with season and with the fast/slow logging regime; says nothing about fade",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cellObservability": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "cellObservability/flags/maxMinG01|fast",
+    "cellObservability/flags/maxMinG01|slow",
+    "cellObservability/flags/maxMin|fast",
+    "cellObservability/flags/maxMin|slow",
+    "cellObservability/flags/unknownCadenceDriveSharePct",
+    "cellObservability/strata/maxMinG01|fast",
+    "cellObservability/strata/maxMinG01|slow",
+    "cellObservability/strata/maxMin|fast"
+   ],
+   "nCadenceKeyNames": 9,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "primary = the logger's polling cycle (each Max takes the first Min at or after it before the next Max, capped at 1.5 s, one-to-one); sensitivity = nearest within 0.25 / 0.5 / 1.5 s with reuse",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cellSpreadRelaxationSensitivity": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "cellSpreadRelaxationSensitivity/flags/fast",
+    "cellSpreadRelaxationSensitivity/flags/fastSlowSignDiffer",
+    "cellSpreadRelaxationSensitivity/flags/slow",
+    "cellSpreadRelaxationSensitivity/strata/fast",
+    "cellSpreadRelaxationSensitivity/strata/slow"
+   ],
+   "nCadenceKeyNames": 5,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "the cadence strata are not pooled; no cell diagnosis, balance, health or ageing statement",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cellSpreadStep": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "cellSpreadStep/cadence",
+    "cellSpreadStep/cadence/byPeriod/2026-05/slowShare",
+    "cellSpreadStep/cadence/byPeriod/2026-06/slowShare",
+    "cellSpreadStep/cadence/byPeriod/2026-07/slowShare",
+    "cellSpreadStep/cadence/byPeriod/2026-08/slowShare",
+    "cellSpreadStep/cadence/byPeriod/2026-09/slowShare",
+    "cellSpreadStep/cadence/byPeriod/2026-10/slowShare",
+    "cellSpreadStep/cadence/byPeriod/Oct10-17/slowShare"
+   ],
+   "nCadenceKeyNames": 14,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "slow: I_sample_period_s >= 1.10 s (M379a, amended M578, 1.10 s)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cellSpreadWeekly": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "changePoints": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "changePoints/series/X5/regimeCounts",
+    "changePoints/series/X5/regimeCounts/fast",
+    "changePoints/series/X5/regimeCounts/slow"
+   ],
+   "nCadenceKeyNames": 3,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "cadence_regime.csv:I_sample_period_s",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "channelDependency": {
+   "treatment": "emulation",
+   "cadenceKeyNames": [
+    "channelDependency/claims/7/poolControlOverlap/nSlowOk",
+    "channelDependency/claims/7/poolControlOverlap/nSlowWithRaw"
+   ],
+   "nCadenceKeyNames": 2,
+   "nCadenceStrings": 19,
+   "firstExcerpt": "/loggerCadence/sensitivity/grossThroughputRatio/slowToSlowerControl",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cloudCrossChecks": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "cloudCrossChecks/x1LoggedDistance/sensitivity/bracketedEndpoints"
+   ],
+   "nCadenceKeyNames": 1,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cloudMonthlyCoverage": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "the pre-registered step-gap grid {25, 35, 45} s contains a value below the nominal 30 s cloud cadence, so at 25 s almost every step is reclassified as a gap increment; the e2Sensitivity*Gap35Plus fields repeat the full factorial without tha",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cohortContrast": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cohortDistributions": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cohortMeta": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "cohortSupport": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "assigned class = seasonal_drive_master.thermal_regime_raw (after the M426 owner reassignment, before the support gate); physical class = thermal_regime_physical (threshold class before any reassignment)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "coldNeutralContext": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "coldNeutralContext/strata/fast",
+    "coldNeutralContext/strata/slow",
+    "coldNeutralContext/strata/slow_fuelValid"
+   ],
+   "nCadenceKeyNames": 3,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "strata are cadence groups and are never pooled; support is judged per stratum (200 s, 10 interval-bearing drives, 5 interval-bearing days)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "commonSupportBridge": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "commonSupportBridge/flags/fast",
+    "commonSupportBridge/flags/slow",
+    "commonSupportBridge/flags/unknownCadenceDriveSharePct",
+    "commonSupportBridge/strata/fast",
+    "commonSupportBridge/strata/slow"
+   ],
+   "nCadenceKeyNames": 5,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "logger cadence regime (fast / slow / unknown); no pooled headline, no contrast between strata",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "comparisonCube": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "crossVehicle": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "rpmOccupancy is matched (byStratum urban/mixed). boostByRpm is RPM-conditioned so largely stratum-robust; aux bins with n < 1000 flagged reliableAux=false (aux lacks highway => high-RPM bins sparse). High-boost regime uncovered by the aux; ",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "dependenceSensitivity": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "dependenceSensitivity/trendSlopes/cellSpread/byLoggingRegime",
+    "dependenceSensitivity/trendSlopes/cellSpread/byLoggingRegime/fast",
+    "dependenceSensitivity/trendSlopes/cellSpread/byLoggingRegime/slow",
+    "dependenceSensitivity/trendSlopes/cellSpread/seedSpread/dayPairsLowerRange",
+    "dependenceSensitivity/trendSlopes/resistanceVreg/byLoggingRegime",
+    "dependenceSensitivity/trendSlopes/resistanceVreg/byLoggingRegime/fast",
+    "dependenceSensitivity/trendSlopes/resistanceVreg/byLoggingRegime/slow",
+    "dependenceSensitivity/trendSlopes/resistanceVreg/seedSpread/dayPairsLowerRange"
+   ],
+   "nCadenceKeyNames": 8,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "sensitivities of conditional intervals to the choice of resampling unit and to small-cluster bias; they do not remove season, logging-regime or calendar-drift confounding and do not change the released estimators",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "earlyLateContrast": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "earlyLateContrast/outcomes/Y1/sensitivities/b_cadence_fast",
+    "earlyLateContrast/outcomes/Y1/sensitivities/b_cadence_slow",
+    "earlyLateContrast/outcomes/Y2/sensitivities/b_cadence_fast",
+    "earlyLateContrast/outcomes/Y2/sensitivities/b_cadence_slow",
+    "earlyLateContrast/outcomes/Y2/slowOnlyDescriptive",
+    "earlyLateContrast/outcomes/Y3/sensitivities/b_cadence_fast",
+    "earlyLateContrast/outcomes/Y3/sensitivities/b_cadence_slow",
+    "earlyLateContrast/outcomes/Y3/slowOnlyDescriptive"
+   ],
+   "nCadenceKeyNames": 8,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "Cadence is part of the cell key and all early drives of the window are slow-polled, so fast-polled late drives cannot match: the matched late share has a structural ceiling (the share of slow-polled late drives) and 'weakly overlapping' is ",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "energyPackets": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "energyPackets/flags/fast",
+    "energyPackets/flags/slow",
+    "energyPackets/flags/unknownCadenceDriveSharePct",
+    "energyPackets/strata/fast",
+    "energyPackets/strata/fast/charge/durationS/allRunsCensoredAsLowerBounds",
+    "energyPackets/strata/fast/charge/energyWh/allRunsCensoredAsLowerBounds",
+    "energyPackets/strata/fast/discharge/durationS/allRunsCensoredAsLowerBounds",
+    "energyPackets/strata/fast/discharge/energyWh/allRunsCensoredAsLowerBounds"
+   ],
+   "nCadenceKeyNames": 17,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "logger cadence regime (fast / slow / unknown); no pooled headline, no contrast between strata",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "energySupportLadder": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "cadence-artefact row: zero-fills intervals longer than 1.6 s, mostly a statement about the logger cadence",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "engineContextFields": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "engineContextFields/flags/fast",
+    "engineContextFields/flags/slow",
+    "engineContextFields/flags/slow_fuelValid",
+    "engineContextFields/strata/fast",
+    "engineContextFields/strata/slow",
+    "engineContextFields/strata/slow_fuelValid"
+   ],
+   "nCadenceKeyNames": 6,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "strata are cadence groups from the existing regime rule and are never pooled; the legacy panels are unchanged",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "engineOnBySpeedRule": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "native-row blocks are shares of logged samples at the native cadence, not time-weighted (M521)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "engineOnDurationRule": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "native-row blocks are shares of logged samples at the native cadence, not time-weighted (M521)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "engineOnRule": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "engineOnRule/aggregatorSensitivity/byCadenceStratum",
+    "engineOnRule/aggregatorSensitivity/byCadenceStratum/fast",
+    "engineOnRule/aggregatorSensitivity/byCadenceStratum/slow",
+    "engineOnRule/bandByCadenceStratum",
+    "engineOnRule/bandByCadenceStratum/fast",
+    "engineOnRule/bandByCadenceStratum/slow"
+   ],
+   "nCadenceKeyNames": 6,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "thermal_regime of seasonal_drive_master.csv (every label present; the M426 overrides and the M310 _insufficient relabel are already applied)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "engineRuntime": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "engineRuntime/byClass/0/bracketHours",
+    "engineRuntime/byClass/1/bracketHours",
+    "engineRuntime/byClass/2/bracketHours",
+    "engineRuntime/byClass/3/bracketHours",
+    "engineRuntime/cleanSensitivity/bracketHours",
+    "engineRuntime/totals/bracketHours",
+    "engineRuntime/unclassified/bracketHours"
+   ],
+   "nCadenceKeyNames": 7,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "engineStartHazard": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "engineStartHazard/cadenceStrata",
+    "engineStartHazard/cadenceStrata/fast",
+    "engineStartHazard/cadenceStrata/slow",
+    "engineStartHazard/speedBandContrast/strata/M0_fast",
+    "engineStartHazard/speedBandContrast/strata/M0_slow",
+    "engineStartHazard/speedBandContrast/strata/M1_fast",
+    "engineStartHazard/speedBandContrast/strata/M1_slow"
+   ],
+   "nCadenceKeyNames": 7,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "epoch-confounded: pedal is logged only from 2026-08-14 onward; season, the battery software update and logger cadence change with it and cannot be separated; a simulated epoch confound gives a false-positive rate of 0.172 (criterion 0.075)",
+   "basis": null,
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "engineStartRate": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 2,
+   "family": "event detectors"
+  },
+  "engineStateMachineRule": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "thermal_regime of seasonal_drive_master.csv",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "exampleTraces": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "exampleTraces/traces/T8/cadence"
+   ],
+   "nCadenceKeyNames": 1,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "exposureBasis": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "exposureScenarios": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "exposureScenarios/diagnostics/startsBelow15C_byParkConstants/M709_park_offset_0 (lower bracket)",
+    "exposureScenarios/diagnostics/startsBelow15C_byParkConstants/M709_park_offset_2.7 (upper bracket)",
+    "exposureScenarios/stateModel/park/offsetBracketForSensitivity",
+    "exposureScenarios/supportStatus/byGroup/bracket"
+   ],
+   "nCadenceKeyNames": 4,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "not a clean hold-out: ambient amplitude and peak hour were fitted on the whole corpus; the split is confounded with slow polling and the battery software update",
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "nDrives": 796
+   },
+   "rank": null,
+   "family": null
+  },
+  "exposureVector": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "exposureVector/Q5_screens_clean/sensitivityCadence",
+    "exposureVector/Q5_screens_clean/sensitivityCadence/fast",
+    "exposureVector/Q5_screens_clean/sensitivityCadence/slow"
+   ],
+   "nCadenceKeyNames": 3,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "The 25 A screen and the upper charge-current quantiles depend on the logging cadence (piecewise-linear sampling cuts peaks; the cadence-invariance check B6 stays FAILED); the cold charge Ah share is open to the uncorrected current offset.",
+   "basis": null,
+   "rank": 3,
+   "family": "charge-current screens"
+  },
+  "fewClusterCoverage": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "fuelAnalytics": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "fuelContract": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "fuelStates": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "fuelWarmup": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "generatorTractionRecon": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "generatorTractionRecon/eligibilityAlignment/excluded/0/regime",
+    "generatorTractionRecon/eligibilityAlignment/excluded/1/regime",
+    "generatorTractionRecon/regimeTable",
+    "generatorTractionRecon/regimeTable/0/regime",
+    "generatorTractionRecon/regimeTable/1/regime",
+    "generatorTractionRecon/regimeTable/2/regime",
+    "generatorTractionRecon/regimeTable/3/regime",
+    "generatorTractionRecon/regimeTable/4/regime"
+   ],
+   "nCadenceKeyNames": 8,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "ECU RPM + boost/load PIDs, used to classify BSFC regime per sample",
+   "basis": {
+    "nDrives": 566
+   },
+   "rank": 5,
+   "family": "generator-traction reconstruction"
+  },
+  "gradeClassShares": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "gradeClassShares/classes/0/bracketMaxPct",
+    "gradeClassShares/classes/0/bracketMinPct",
+    "gradeClassShares/classes/1/bracketMaxPct",
+    "gradeClassShares/classes/1/bracketMinPct",
+    "gradeClassShares/classes/2/bracketMaxPct",
+    "gradeClassShares/classes/2/bracketMinPct",
+    "gradeClassShares/classes/3/bracketMaxPct",
+    "gradeClassShares/classes/3/bracketMinPct"
+   ],
+   "nCadenceKeyNames": 10,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "heatSoakDelta": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "heatSoakGapSensitivity": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 7,
+   "family": "heat-soak and warm-up endpoints"
+  },
+  "highwaySessionGtc": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "highwayShare": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "highwayStates": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "Sf logger-cadence stratum",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "hvcTurboActivityRule": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "native-row blocks are shares of logged samples at the native cadence, not time-weighted (M521)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "integrationScenarios": {
+   "treatment": "emulation",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 12,
+   "firstExcerpt": "cadence",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "loggerCadence": {
+   "treatment": "emulation",
+   "cadenceKeyNames": [
+    "loggerCadence/counts/fast",
+    "loggerCadence/counts/slow",
+    "loggerCadence/daysWithBothRegimes",
+    "loggerCadence/nDaysByRegime",
+    "loggerCadence/nDaysByRegime/fast",
+    "loggerCadence/nDaysByRegime/slow",
+    "loggerCadence/regimeInconsistencies",
+    "loggerCadence/runs/0/regime"
+   ],
+   "nCadenceKeyNames": 57,
+   "nCadenceStrings": 12,
+   "firstExcerpt": "regime = fast if I_sample_period_s < 1.10 s, slow if >= 1.10 s, null if missing; I_sample_period_s = median update interval of the HV-current PID per drive (master column); the distribution is bimodal with an empty gap [1.095, 1.135) s that",
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "nDrives": 796
+   },
+   "rank": null,
+   "family": null
+  },
+  "masterRefitAudit": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "masterRefitProvenance": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "motoredShare": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "motoredShare/pollingRegimePeriods",
+    "motoredShare/pollingRegimePeriods/fast",
+    "motoredShare/pollingRegimePeriods/slow",
+    "motoredShare/tripwires/slowFastPeriodsDifferBeyondCombinedIntervals"
+   ],
+   "nCadenceKeyNames": 4,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "the polling-regime split is confounded with calendar date, season and ambient",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "observedMixDetail": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "oemCrossCheckC1": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "oemCrossCheckC1/rows/fast",
+    "oemCrossCheckC1/rows/slow"
+   ],
+   "nCadenceKeyNames": 2,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "fast-polled and slow-polled strata are reported separately and never pooled (the B6 cadence-invariance check is failed and stays shown); 12 drives without a cadence regime are outside both strata; cohorts all, cold, shoulder, warm within ea",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "oemCrossCheckC2": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "oemCrossCheckC2/rows/fast",
+    "oemCrossCheckC2/rows/slow"
+   ],
+   "nCadenceKeyNames": 2,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "fast-polled and slow-polled strata are reported separately and never pooled (the B6 cadence-invariance check is failed and stays shown); 12 drives without a cadence regime are outside both strata; cohorts all, cold, shoulder, warm within ea",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "parkedTimeBudget": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "pidEpoch": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "pidEpoch/periodByClassAndRegime",
+    "pidEpoch/periodByClassAndRegime/A/fast",
+    "pidEpoch/periodByClassAndRegime/A/slow",
+    "pidEpoch/periodByClassAndRegime/B/fast",
+    "pidEpoch/periodByClassAndRegime/B/slow",
+    "pidEpoch/periodByClassAndRegime/C/fast",
+    "pidEpoch/periodByClassAndRegime/C/slow",
+    "pidEpoch/periodByClassAndRegime/D/fast"
+   ],
+   "nCadenceKeyNames": 9,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "PID-set class is a header-derived, post hoc proxy for the logger configuration; the period contrast is descriptive and confounded with date, regime and drive mix; no cadence effect and no causal mechanism is claimed",
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "nDrives": 796
+   },
+   "rank": null,
+   "family": null
+  },
+  "powerDuration": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "powerDuration/flags/fast",
+    "powerDuration/flags/slow",
+    "powerDuration/flags/unknownCadenceDriveSharePct",
+    "powerDuration/rule/lowerBracket",
+    "powerDuration/strata/fast",
+    "powerDuration/strata/fast/byW/10/charge/gridLowerBracket",
+    "powerDuration/strata/fast/byW/10/discharge/gridLowerBracket",
+    "powerDuration/strata/fast/byW/120/charge/gridLowerBracket"
+   ],
+   "nCadenceKeyNames": 26,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "logger cadence regime (fast / slow / unknown); no pooled headline, no contrast between strata",
+   "basis": null,
+   "rank": 1,
+   "family": "peaks, power-duration, C-rate"
+  },
+  "powerDurationUninterrupted": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "powerDurationUninterrupted/flags/fast",
+    "powerDurationUninterrupted/flags/slow",
+    "powerDurationUninterrupted/rule/lowerBracket",
+    "powerDurationUninterrupted/strata/fast",
+    "powerDurationUninterrupted/strata/fast/byW/10/charge/bracketTriggered",
+    "powerDurationUninterrupted/strata/fast/byW/10/charge/bracketTriggered/brackets",
+    "powerDurationUninterrupted/strata/fast/byW/10/charge/eligibleShareByBracket",
+    "powerDurationUninterrupted/strata/fast/byW/10/charge/gridLowerBracket"
+   ],
+   "nCadenceKeyNames": 91,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "logger cadence regime (fast / slow / unknown); no pooled headline, no contrast between strata",
+   "basis": null,
+   "rank": 1,
+   "family": "peaks, power-duration, C-rate"
+  },
+  "powerFadeEquivalence": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "powerFadeEquivalence/cadenceRange",
+    "powerFadeEquivalence/reconciliation/cadenceControlled"
+   ],
+   "nCadenceKeyNames": 2,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "powerFadeTemperatureControls": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "powerFadeTemperatureSpecs": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "powerPeakTemperature": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "powerPeakTemperature/summary/acVsLegacy/coldZoneAndPeak/likeForLike/byCadence",
+    "powerPeakTemperature/summary/acVsLegacy/coldZoneAndPeak/likeForLike/byCadence/fast",
+    "powerPeakTemperature/summary/acVsLegacy/coldZoneAndPeak/likeForLike/byCadence/slow",
+    "powerPeakTemperature/summary/dischargePeak/tiersDisByCadence",
+    "powerPeakTemperature/summary/dischargePeak/tiersDisByCadence/fast",
+    "powerPeakTemperature/summary/dischargePeak/tiersDisByCadence/slow",
+    "powerPeakTemperature/summary/noneShareByCadence",
+    "powerPeakTemperature/summary/noneShareByCadence/fast"
+   ],
+   "nCadenceKeyNames": 12,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "summary statistics use the <= 3 s tiers only; the late tier (3-10 s) is a labelled sensitivity, paired 3-10 s apart under slow polling",
+   "basis": null,
+   "rank": 1,
+   "family": "peaks, power-duration, C-rate"
+  },
+  "provenanceSensitivity": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "recordsContract": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "regenCaptureV2": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "regenCaptureV2/cohorts/all/cadence",
+    "regenCaptureV2/cohorts/all/cadence/byRegime",
+    "regenCaptureV2/cohorts/all/cadence/byRegime/fast",
+    "regenCaptureV2/cohorts/all/cadence/byRegime/slow",
+    "regenCaptureV2/cohorts/all/cadence/mixByTemperatureBin/-10–0°C/fast",
+    "regenCaptureV2/cohorts/all/cadence/mixByTemperatureBin/-10–0°C/slow",
+    "regenCaptureV2/cohorts/all/cadence/mixByTemperatureBin/0–10°C/fast",
+    "regenCaptureV2/cohorts/all/cadence/mixByTemperatureBin/0–10°C/slow"
+   ],
+   "nCadenceKeyNames": 56,
+   "nCadenceStrings": 3,
+   "firstExcerpt": "Ratio of sums of battery-side charge energy to kinetic energy lost over the same engine-off deceleration intervals (consecutive native speed samples, actual duration, current and voltage interpolated, unknown RPM never engine-off). Cells ar",
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "regenCaptureV2H": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "regenCaptureV2H/cohorts/all/cadence",
+    "regenCaptureV2H/cohorts/all/cadence/byRegime",
+    "regenCaptureV2H/cohorts/all/cadence/byRegime/fast",
+    "regenCaptureV2H/cohorts/all/cadence/byRegime/slow",
+    "regenCaptureV2H/cohorts/all/cadence/mixByTemperatureBin/-10–0°C/fast",
+    "regenCaptureV2H/cohorts/all/cadence/mixByTemperatureBin/-10–0°C/slow",
+    "regenCaptureV2H/cohorts/all/cadence/mixByTemperatureBin/0–10°C/fast",
+    "regenCaptureV2H/cohorts/all/cadence/mixByTemperatureBin/0–10°C/slow"
+   ],
+   "nCadenceKeyNames": 56,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "regenCaptureV2HStudy": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "regenCaptureV2HStudy/G2/reportedAllEvenDaysUnpaired/speed/0-10/fastN",
+    "regenCaptureV2HStudy/G2/reportedAllEvenDaysUnpaired/speed/0-10/slowN",
+    "regenCaptureV2HStudy/G2/reportedAllEvenDaysUnpaired/speed/10-20/fastN",
+    "regenCaptureV2HStudy/G2/reportedAllEvenDaysUnpaired/speed/10-20/slowN",
+    "regenCaptureV2HStudy/G2/reportedAllEvenDaysUnpaired/speed/20-30/fastN",
+    "regenCaptureV2HStudy/G2/reportedAllEvenDaysUnpaired/speed/20-30/slowN",
+    "regenCaptureV2HStudy/G2/reportedAllEvenDaysUnpaired/speed/30-40/fastN",
+    "regenCaptureV2HStudy/G2/reportedAllEvenDaysUnpaired/speed/30-40/slowN"
+   ],
+   "nCadenceKeyNames": 57,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "max over f in {2,3} of |harmonized(native) - harmonized(decimated f)| (pp, point values) on all fast days; unsupported cells borrow the largest b of their view",
+   "basis": {
+    "masterMd5": "a641f34d7528d004b900c151cbde3d6d"
+   },
+   "rank": null,
+   "family": null
+  },
+  "regenCaptureV2Study": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "regenCaptureV2Study/cadenceInvariance",
+    "regenCaptureV2Study/cadenceInvariance/nFastDrives"
+   ],
+   "nCadenceKeyNames": 2,
+   "nCadenceStrings": 6,
+   "firstExcerpt": "Sensitivities are ranges over declared conventions, not confidence intervals. Cadence-invariance study: paired difference between the full-rate and the per-channel half-rate extraction on fast-cadence drives (days clustered); a cell fails i",
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "regenDisplayV2": {
+   "treatment": "decimationBracket",
+   "cadenceKeyNames": [
+    "regenDisplayV2/cohorts/all/strata/fast",
+    "regenDisplayV2/cohorts/all/strata/slow",
+    "regenDisplayV2/cohorts/cold/strata/fast",
+    "regenDisplayV2/cohorts/cold/strata/slow",
+    "regenDisplayV2/cohorts/shoulder/strata/fast",
+    "regenDisplayV2/cohorts/shoulder/strata/slow",
+    "regenDisplayV2/cohorts/warm/strata/fast",
+    "regenDisplayV2/cohorts/warm/strata/slow"
+   ],
+   "nCadenceKeyNames": 20,
+   "nCadenceStrings": 8,
+   "firstExcerpt": "b_nat = max over f of |v2(native) - v2(decimated f)| (pp, point values), per stratum and cell. Fast-polled: f in {2, 3}, native v2 table against the pooled stack of the f phase variants (charge and kinetic energy summed over the phases befo",
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "regenLegacySensitivity": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "regenLegacySensitivity/cohorts/all/ageStrata/gt10s/slowCadenceShare",
+    "regenLegacySensitivity/cohorts/all/ageStrata/gt1_le2s/slowCadenceShare",
+    "regenLegacySensitivity/cohorts/all/ageStrata/gt2_le3s/slowCadenceShare",
+    "regenLegacySensitivity/cohorts/all/ageStrata/gt3_le5s/slowCadenceShare",
+    "regenLegacySensitivity/cohorts/all/ageStrata/gt5_le10s/slowCadenceShare",
+    "regenLegacySensitivity/cohorts/all/ageStrata/le1s/slowCadenceShare",
+    "regenLegacySensitivity/cohorts/all/legacyByCadence",
+    "regenLegacySensitivity/cohorts/all/legacyByCadence/fast"
+   ],
+   "nCadenceKeyNames": 156,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "on demand: re-run when the extractor, the gates or the polling regime change, or after about 14 calendar days of new drives; each ingestion carries this block forward unchanged",
+   "basis": {
+    "masterMd5": "5556a0c6c8bcde0f6c64b8b9655208ed"
+   },
+   "rank": null,
+   "family": null
+  },
+  "regenSocStandardized": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "regenSocStandardized/cohorts/all/speed/bars/10-20/fastPolledKeShare",
+    "regenSocStandardized/cohorts/all/speed/bars/20-30/fastPolledKeShare",
+    "regenSocStandardized/cohorts/all/speed/bars/30-40/fastPolledKeShare",
+    "regenSocStandardized/cohorts/all/speed/bars/40-50/fastPolledKeShare",
+    "regenSocStandardized/cohorts/all/speed/bars/50-60/fastPolledKeShare",
+    "regenSocStandardized/cohorts/all/speed/bars/60-70/fastPolledKeShare",
+    "regenSocStandardized/cohorts/all/speed/bars/80-90/fastPolledKeShare",
+    "regenSocStandardized/cohorts/all/temperature/bars/0–10°C/fastPolledKeShare"
+   ],
+   "nCadenceKeyNames": 33,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "SOC-standardized apparent KE recovery (assumed mass): each bar is the KE-weighted combination over the common-support SOC bands of the joint-cell recoveries, standardized to the all-cohort reference SOC mix; it adjusts for the SOC compositi",
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "regenSocStandardizedStudy": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "regenSocStandardizedStudy/sensitivities/cohortAll/allInEpisodeIncludingTrimmedPlateaus/speed/bars/10-20/fastPolledKeShare",
+    "regenSocStandardizedStudy/sensitivities/cohortAll/allInEpisodeIncludingTrimmedPlateaus/speed/bars/20-30/fastPolledKeShare",
+    "regenSocStandardizedStudy/sensitivities/cohortAll/allInEpisodeIncludingTrimmedPlateaus/speed/bars/30-40/fastPolledKeShare",
+    "regenSocStandardizedStudy/sensitivities/cohortAll/allInEpisodeIncludingTrimmedPlateaus/speed/bars/40-50/fastPolledKeShare",
+    "regenSocStandardizedStudy/sensitivities/cohortAll/allInEpisodeIncludingTrimmedPlateaus/speed/bars/50-60/fastPolledKeShare",
+    "regenSocStandardizedStudy/sensitivities/cohortAll/allInEpisodeIncludingTrimmedPlateaus/speed/bars/60-70/fastPolledKeShare",
+    "regenSocStandardizedStudy/sensitivities/cohortAll/allInEpisodeIncludingTrimmedPlateaus/temperature/bars/10–20°C/fastPolledKeShare",
+    "regenSocStandardizedStudy/sensitivities/cohortAll/allInEpisodeIncludingTrimmedPlateaus/temperature/bars/20–30°C/fastPolledKeShare"
+   ],
+   "nCadenceKeyNames": 67,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "a641f34d7528d004b900c151cbde3d6d"
+   },
+   "rank": null,
+   "family": null
+  },
+  "resistanceJointSensitivity": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "C0 none | C1 eff_dt_s + coverage_frac (S1) | C2 C1 + fast-regime indicator (powerFade S3)",
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "resistanceSupportRestricted": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "restartTemperature": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "restartTemperature/E5_startColumn/fastPerDrive",
+    "restartTemperature/E5_startColumn/slowCalendar>=2026-09-06",
+    "restartTemperature/E5_startColumn/slowPerDrive"
+   ],
+   "nCadenceKeyNames": 3,
+   "nCadenceStrings": 3,
+   "firstExcerpt": "slow-polled = per-drive median T2-T4 polling period strictly above 10 s",
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "nDrives": 796
+   },
+   "rank": null,
+   "family": null
+  },
+  "reverseInference": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "reverseInference/strata/OBD/fast",
+    "reverseInference/strata/OBD/slow",
+    "reverseInference/strata/VCM/fast",
+    "reverseInference/strata/VCM/slow"
+   ],
+   "nCadenceKeyNames": 4,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "every rate is stratified by speed source and cadence regime; there is no pooled verdict across speed sources",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "rpmModeCentres": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "rpmModeCentres/pollingRegimePeriods",
+    "rpmModeCentres/pollingRegimePeriods/fast",
+    "rpmModeCentres/pollingRegimePeriods/slow",
+    "rpmModeCentres/tripwires/regime_difference_over1rpm"
+   ],
+   "nCadenceKeyNames": 4,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "the polling-regime split is confounded with calendar date, season and ambient",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "rpmOptBand": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "rpmOptBand/cadenceStrata",
+    "rpmOptBand/cadenceStrata/fast",
+    "rpmOptBand/cadenceStrata/slow",
+    "rpmOptBand/cadenceStrataRule",
+    "rpmOptBand/cadenceStrataRule/fast",
+    "rpmOptBand/cadenceStrataRule/slow"
+   ],
+   "nCadenceKeyNames": 6,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "share of engine-on time (rpm > 400, 1 Hz grid) with logged rpm in the closed band; the rpm >= 300 leaves (primary, edgeSensitivity, cadenceStrata, perDrive, anchored, ensOutlierV2Excluded) are unchanged and labelled",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "seasonalCharts": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [
+    "seasonalCharts/_meta/thermalRegimeVersion",
+    "seasonalCharts/charts/CrawlStopGo/data/all/byDriveType/highway/startsLowSpeedAbs",
+    "seasonalCharts/charts/CrawlStopGo/data/all/byDriveType/mixed/startsLowSpeedAbs",
+    "seasonalCharts/charts/CrawlStopGo/data/all/byDriveType/mixed_highway/startsLowSpeedAbs",
+    "seasonalCharts/charts/CrawlStopGo/data/all/byDriveType/unknown/startsLowSpeedAbs",
+    "seasonalCharts/charts/CrawlStopGo/data/all/byDriveType/urban/startsLowSpeedAbs",
+    "seasonalCharts/charts/CrawlStopGo/data/cold/byDriveType/highway/startsLowSpeedAbs",
+    "seasonalCharts/charts/CrawlStopGo/data/cold/byDriveType/mixed/startsLowSpeedAbs"
+   ],
+   "nCadenceKeyNames": 19,
+   "nCadenceStrings": 51,
+   "firstExcerpt": "thermal_regime",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "seasonalFits": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "seasonalFits/Q2/errorsInVariablesBracket"
+   ],
+   "nCadenceKeyNames": 1,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "serialDependence": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "sensitivities of conditional intervals to serial dependence between neighbouring days; they do not remove season, logging-regime or calendar-drift confounding and do not change the released estimators; 'not supported' is not evidence of abs",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "signalResolution": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "5556a0c6c8bcde0f6c64b8b9655208ed"
+   },
+   "rank": null,
+   "family": null
+  },
+  "signalValidity": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "spreadFitProvenance": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "steadyLoadSpread": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "steadyLoadSpread/qualifyingShare/fast|2026-08",
+    "steadyLoadSpread/qualifyingShare/fast|2026-09",
+    "steadyLoadSpread/qualifyingShare/fast|2026-10",
+    "steadyLoadSpread/qualifyingShare/fast|2026-11",
+    "steadyLoadSpread/qualifyingShare/fast|2026-12",
+    "steadyLoadSpread/qualifyingShare/slow|2026-05",
+    "steadyLoadSpread/qualifyingShare/slow|2026-06",
+    "steadyLoadSpread/qualifyingShare/slow|2026-07"
+   ],
+   "nCadenceKeyNames": 14,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "stepResistance": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "stepResistance/chargeDirectionSensitivity/fast",
+    "stepResistance/chargeDirectionSensitivity/slow",
+    "stepResistance/simulation/strata/fast",
+    "stepResistance/simulation/strata/slow",
+    "stepResistance/stepThresholdSensitivity/15/fast",
+    "stepResistance/stepThresholdSensitivity/15/slow",
+    "stepResistance/stepThresholdSensitivity/30/fast",
+    "stepResistance/stepThresholdSensitivity/30/slow"
+   ],
+   "nCadenceKeyNames": 12,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "estimated from logged channels; a time constant was not fitted (not identifiable at the logged cadence)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "stopGoPerDrive": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "temperatureProbeRanking": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "temperatureProbeRanking/detail/byCadence",
+    "temperatureProbeRanking/detail/byCadence/fast",
+    "temperatureProbeRanking/detail/byCadence/slow",
+    "temperatureProbeRanking/detail/sensitivityFresh5s/fast",
+    "temperatureProbeRanking/detail/sensitivityFresh5s/slow"
+   ],
+   "nCadenceKeyNames": 5,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "no cohort or cadence contrast is drawn; cold rests on 29 calendar days (an interval needs at least 5)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "thermalProvenance": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "thermalProvenance/channels/engineCoolant/byStratum/fast",
+    "thermalProvenance/channels/engineCoolant/byStratum/slow",
+    "thermalProvenance/channels/engineCoolant/sensitivities/cov25/fast",
+    "thermalProvenance/channels/engineCoolant/sensitivities/cov25/slow",
+    "thermalProvenance/channels/engineCoolant/sensitivities/cov75/fast",
+    "thermalProvenance/channels/engineCoolant/sensitivities/cov75/slow",
+    "thermalProvenance/channels/engineCoolant/sensitivities/gap120/fast",
+    "thermalProvenance/channels/engineCoolant/sensitivities/gap120/slow"
+   ],
+   "nCadenceKeyNames": 71,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "logging-cadence groups are never pooled; the gap thresholds act differently at the two logging cadences",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "thermalSupportLedger": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "warm, shoulder and cold reproduce the cohort variants of the thermal charts (seasonal_drive_master thermal_regime); the cold cohort (156 drives, 29 days) meets the minimum support",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "torqueDecoder": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "torqueDecoder/D4_timing/bestLagSecondsMedianByCadence",
+    "torqueDecoder/D4_timing/bestLagSecondsMedianByCadence/fast",
+    "torqueDecoder/D4_timing/bestLagSecondsMedianByCadence/slow",
+    "torqueDecoder/splits/byCadence",
+    "torqueDecoder/splits/byCadence/fast",
+    "torqueDecoder/splits/byCadence/slow"
+   ],
+   "nCadenceKeyNames": 6,
+   "nCadenceStrings": 4,
+   "firstExcerpt": "untested (no pairs within 0.5 s for almost every drive): the next target row lies a full polling cycle after the actual row (median 0.90 s over drives), so the adjacent preceding-target pair is the within-cycle pair and the following-target",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "turboByRpmRule": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "native-row blocks are shares of logged samples at the native cadence, not time-weighted (M521)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "turboBySpeedCtxRule": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "native-row blocks are shares of logged samples at the native cadence, not time-weighted (M521)",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "urbanContrastBalance": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "urbanContrastBlocks": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "vregAlignmentSensitivity": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "vregAlignmentSensitivity/proxyShiftVsA0/A1/byRegime",
+    "vregAlignmentSensitivity/proxyShiftVsA0/A1/byRegime/fast",
+    "vregAlignmentSensitivity/proxyShiftVsA0/A1/byRegime/slow",
+    "vregAlignmentSensitivity/proxyShiftVsA0/A2/byRegime",
+    "vregAlignmentSensitivity/proxyShiftVsA0/A2/byRegime/fast",
+    "vregAlignmentSensitivity/proxyShiftVsA0/A2/byRegime/slow",
+    "vregAlignmentSensitivity/proxyShiftVsA0/A3/byRegime",
+    "vregAlignmentSensitivity/proxyShiftVsA0/A3/byRegime/fast"
+   ],
+   "nCadenceKeyNames": 12,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "1574a8156a36c6ea4ea1dfdaafc7cc72"
+   },
+   "rank": null,
+   "family": null
+  },
+  "windowCaveat": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "windowUse": {
+   "treatment": "regimeStrata",
+   "cadenceKeyNames": [
+    "windowUse/flags/fast",
+    "windowUse/flags/slow",
+    "windowUse/flags/unknownCadenceDriveSharePct",
+    "windowUse/rule/lowerBracket",
+    "windowUse/strata/fast",
+    "windowUse/strata/fast/assumedWindow/1.5/shareLowerBracket",
+    "windowUse/strata/fast/assumedWindow/2.1/shareLowerBracket",
+    "windowUse/strata/fast/assumedWindow/3.0/shareLowerBracket"
+   ],
+   "nCadenceKeyNames": 16,
+   "nCadenceStrings": 2,
+   "firstExcerpt": "logger cadence regime (fast / slow / unknown); no pooled headline, no contrast between strata",
+   "basis": null,
+   "rank": null,
+   "family": null
+  },
+  "powerFadeWindowSensitivity": {
+   "treatment": "cadenceTextOnly",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 1,
+   "firstExcerpt": "window sensitivities of the six cadence-covariate readings of the resistance-proxy months coefficient (powerFade S1 design); estimated proxy trend, model-derived, a sensitivity beside the published reading, not a fade or degradation rate",
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": null,
+   "family": null
+  },
+  "engineRpmUnification": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "nDrives": 796
+   },
+   "rank": null,
+   "family": null
+  },
+  "socCeilingView": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   },
+   "rank": 6,
+   "family": "SoC ceiling view"
+  },
+  "socEpisodes": {
+   "treatment": "none",
+   "cadenceKeyNames": [],
+   "nCadenceKeyNames": 0,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "nDrives": 796
+   },
+   "rank": 4,
+   "family": "rainflow, SoC hysteresis, linked SoC episodes"
+  },
+  "allYearModel": {
+   "treatment": "keyNamesOnly",
+   "cadenceKeyNames": [
+    "allYearModel/exposure/annual/driveH/bracket",
+    "allYearModel/exposure/annual/driveH/pointInsideBracket",
+    "allYearModel/exposure/annual/fce/bracket",
+    "allYearModel/exposure/annual/fce/pointInsideBracket",
+    "allYearModel/exposure/annual/h_10to25/bracket",
+    "allYearModel/exposure/annual/h_10to25/pointInsideBracket",
+    "allYearModel/exposure/annual/h_25to35/bracket",
+    "allYearModel/exposure/annual/h_25to35/pointInsideBracket"
+   ],
+   "nCadenceKeyNames": 32,
+   "nCadenceStrings": 0,
+   "firstExcerpt": null,
+   "basis": null,
+   "rank": 8,
+   "family": "All-year model inputs"
+  }
+ },
+ "notComputed": "runtime per variant from runs/ and every cadence effect: M864 inputs, nothing is estimated here"
+}
