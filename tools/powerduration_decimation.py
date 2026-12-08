@@ -188,6 +188,61 @@ def compute(only=None, windows=WINDOWS, with_variants=True, limit=None):
     return dl, native, variants, medp, timing
 
 
+def run(out_path, windows=WINDOWS):
+    t0 = time.time()
+    import ah_throughput as AH
+    dl, native, variants, medp, timing = compute(windows=windows)
+    A = json.load(open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8"))["powerDuration"]
+    days = dict(zip(dl["file"], dl["day"]))
+    res = {"spec": "analyses/M864_spec.md", "specSha256": hashlib.sha256(open(os.path.join(ROOT, "analyses", "M864_spec.md"), "rb").read()).hexdigest(),
+           "scriptSha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(), "masterMd5": hashlib.md5(open(os.path.join(ROOT, "drive_master.csv"), "rb").read()).hexdigest(),
+           "timing": {k: round(v, 1) if isinstance(v, float) else v for k, v in timing.items()}, "strata": {}}
+    # gate 1: identity: f = 1 through the thinning path equals native on a sample; the b of identical variants is 0 (tested)
+    loader = AH.raw_loader()
+    ident_ok, n_id = True, 0
+    for fn in list(native)[:25]:
+        df, tt = load_frame(loader, fn)
+        again, _ = extremes_from_frame(df, tt, 1, 0, windows)
+        n_id += 1
+        ident_ok = ident_ok and all(again[W] == native[fn][W] for W in windows) and thin_frame(df, 1, 0) is df
+    res["gates"] = {"identity": {"passed": bool(ident_ok), "drivesChecked": n_id}}
+    cells, miss = 0, []
+    for cad, vkeys in (("fast", VARIANTS_FAST), ("slow", VARIANTS_SLOW)):
+        files = [f for f in dl[dl["cadence"] == cad]["file"] if f in native]
+        nat = {f: native[f] for f in files}
+        var = {k: {f: variants[k].get(f) for f in files} for k in vkeys}
+        base, b = aggregate(nat, var, windows)
+        medsp = [medp[f] for f in files if medp.get(f) is not None]
+        msp = float(np.median(medsp)) if medsp else None
+        blk = {"nDrives": len(files), "nDays": len({days[f] for f in files}), "samplePeriodMedianS": msp, "byW": {}}
+        for W in windows:
+            row = {"nDrivesSupported": int(sum(1 for f in files if nat[f][W][2])), "resolutionLimited": bool(msp is not None and W < 2 * msp)}
+            for dn in ("discharge", "charge"):
+                stored = (((A["strata"].get(cad) or {}).get("byW") or {}).get(str(W)) or {}).get(dn, {}).get("exact", {})
+                cellv = {}
+                for q in PCTS:
+                    nv, bv = base[(W, dn)][q], b[(W, dn)][q]
+                    sv = (stored.get(f"p{q}") or {})
+                    cells += 1
+                    if nv is not None and sv.get("value") is not None and abs(nv - sv["value"]) > STORED_TOL:
+                        miss.append((cad, W, dn, q, round(nv, 4), sv["value"]))
+                    half = (sv["ci95"][1] - sv["ci95"][0]) / 2.0 if sv.get("ci95") else None
+                    cellv[f"p{q}"] = {"native": nv, "b": bv, "storedValue": sv.get("value"), "storedHalfWidth": half,
+                                      "label": ("resolution-limited by decimation" if (bv is not None and half is not None and bv >= half) else None)}
+                fcts = sorted({k[0] for k in vkeys})
+                row[dn] = {"cells": cellv, "supportingInterval": {f"f{fc}": support_interval(nat, var, windows, days, W, dn, fc) for fc in fcts}}
+            blk["byW"][str(W)] = row
+        res["strata"][cad] = blk
+    res["nCells"] = cells
+    res["gates"]["nativeEqualsStored"] = {"passed": len(miss) == 0, "cellsCompared": cells, "tolerance": STORED_TOL, "misses": miss[:10], "nMisses": len(miss)}
+    res["fastListSha256"] = hashlib.sha256(json.dumps(sorted(f for f in dl[dl["cadence"] == "fast"]["file"] if f in native)).encode()).hexdigest()
+    res["status"] = "decimation resolution bracket b (f = 2, 3; sensitivity on data already seen)"
+    res["timing"]["totalWallS"] = round(time.time() - t0, 1)
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(res, f, indent=1, default=float)
+    return res
+
+
 def main(argv):
     if "--pilot" in argv:
         n = int(argv[argv.index("--pilot") + 1]) if len(argv) > argv.index("--pilot") + 1 and argv[argv.index("--pilot") + 1].isdigit() else 40
@@ -217,9 +272,9 @@ def main(argv):
         print(json.dumps(out))
         return 0
     if "--run" in argv:
-        out_path = argv[argv.index("--run") + 1]
-        dl, native, variants, medp, timing = compute()
-        return 0
+        res = run(argv[argv.index("--run") + 1])
+        print(json.dumps({"gates": res["gates"], "timing": res["timing"], "nCells": res["nCells"]}))
+        return 0 if res["gates"]["identity"]["passed"] and res["gates"]["nativeEqualsStored"]["passed"] else 2
     print(__doc__)
     return 2
 

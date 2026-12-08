@@ -1,0 +1,1034 @@
+{
+ "spec": "analyses/M864_spec.md",
+ "specSha256": "74156cc9771db485c62d5831ae5c7dc33b4a946a6936fb8f3bc9d12a5fb65e6f",
+ "scriptSha256": "e45eca60563dc8f92c6fba3c8b74d0483606b629f6d5cac22f6ae3a8dd389aa0",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "timing": {
+  "native": 7.0,
+  "variants": 98.1,
+  "nVariantRuns": 2631,
+  "totalWallS": 211.2
+ },
+ "strata": {
+  "fast": {
+   "nDrives": 357,
+   "nDays": 66,
+   "samplePeriodMedianS": 0.8989999999998872,
+   "byW": {
+    "5": {
+     "nDrivesSupported": 357,
+     "resolutionLimited": false,
+     "discharge": {
+      "cells": {
+       "p50": {
+        "native": 22.58951839330996,
+        "b": 1.0238374136686836,
+        "storedValue": 22.59,
+        "storedHalfWidth": 1.2364999999999995,
+        "label": null
+       },
+       "p90": {
+        "native": 31.958052941401075,
+        "b": 0.8028603548586174,
+        "storedValue": 31.958,
+        "storedHalfWidth": 0.7134999999999998,
+        "label": "resolution-limited by decimation"
+       },
+       "p95": {
+        "native": 33.781464881113784,
+        "b": 2.6357062283515256,
+        "storedValue": 33.781,
+        "storedHalfWidth": 1.5210000000000008,
+        "label": "resolution-limited by decimation"
+       },
+       "p99": {
+        "native": 40.04155339704592,
+        "b": 3.182345108404249,
+        "storedValue": 40.042,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.3252183965841162,
+        "ci95": [
+         0.275054365090476,
+         0.3877416908434519
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       },
+       "f3": {
+        "median": 0.7056097117828379,
+        "ci95": [
+         0.5380101379100317,
+         0.8007557802675613
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       }
+      }
+     },
+     "charge": {
+      "cells": {
+       "p50": {
+        "native": 30.16755986110593,
+        "b": 1.054085587122625,
+        "storedValue": 30.168,
+        "storedHalfWidth": 1.0265000000000004,
+        "label": "resolution-limited by decimation"
+       },
+       "p90": {
+        "native": 38.7946005024265,
+        "b": 0.2637824060138006,
+        "storedValue": 38.795,
+        "storedHalfWidth": 2.7585000000000015,
+        "label": null
+       },
+       "p95": {
+        "native": 43.06600513702256,
+        "b": 0.9135695471894086,
+        "storedValue": 43.066,
+        "storedHalfWidth": 4.314499999999999,
+        "label": null
+       },
+       "p99": {
+        "native": 57.35722662351603,
+        "b": 1.9380211520741828,
+        "storedValue": 57.357,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.31859951386394414,
+        "ci95": [
+         0.2631607392194599,
+         0.35768607500438065
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       },
+       "f3": {
+        "median": 0.6816031027070188,
+        "ci95": [
+         0.5252966701168233,
+         0.7453208115760237
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       }
+      }
+     }
+    },
+    "10": {
+     "nDrivesSupported": 357,
+     "resolutionLimited": false,
+     "discharge": {
+      "cells": {
+       "p50": {
+        "native": 17.31355116424582,
+        "b": 0.20397828069634252,
+        "storedValue": 17.314,
+        "storedHalfWidth": 1.0700000000000003,
+        "label": null
+       },
+       "p90": {
+        "native": 25.99130478862735,
+        "b": 0.4049962743688589,
+        "storedValue": 25.991,
+        "storedHalfWidth": 1.2279999999999998,
+        "label": null
+       },
+       "p95": {
+        "native": 27.73854980152484,
+        "b": 0.41591937833546666,
+        "storedValue": 27.739,
+        "storedHalfWidth": 1.0995000000000008,
+        "label": null
+       },
+       "p99": {
+        "native": 36.8060319607973,
+        "b": 0.29298798182155394,
+        "storedValue": 36.806,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.1433956453475176,
+        "ci95": [
+         0.1182248394207015,
+         0.1634301892654939
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       },
+       "f3": {
+        "median": 0.24594501181022466,
+        "ci95": [
+         0.1946764379563417,
+         0.2969682669707989
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       }
+      }
+     },
+     "charge": {
+      "cells": {
+       "p50": {
+        "native": 25.505479531398738,
+        "b": 0.5033430057877505,
+        "storedValue": 25.505,
+        "storedHalfWidth": 0.7370000000000001,
+        "label": null
+       },
+       "p90": {
+        "native": 33.266601376118444,
+        "b": 0.578257312995594,
+        "storedValue": 33.267,
+        "storedHalfWidth": 2.0184999999999977,
+        "label": null
+       },
+       "p95": {
+        "native": 36.76677301493133,
+        "b": 0.609699807624061,
+        "storedValue": 36.767,
+        "storedHalfWidth": 2.7545,
+        "label": null
+       },
+       "p99": {
+        "native": 43.07231769284042,
+        "b": 0.20685424194105195,
+        "storedValue": 43.072,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.12683896826976593,
+        "ci95": [
+         0.11376804085510983,
+         0.14184937688398236
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       },
+       "f3": {
+        "median": 0.28287452543559866,
+        "ci95": [
+         0.24918960053337802,
+         0.35359258949742767
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       }
+      }
+     }
+    },
+    "30": {
+     "nDrivesSupported": 357,
+     "resolutionLimited": false,
+     "discharge": {
+      "cells": {
+       "p50": {
+        "native": 9.555452629452036,
+        "b": 0.1139072587434183,
+        "storedValue": 9.555,
+        "storedHalfWidth": 0.5255000000000001,
+        "label": null
+       },
+       "p90": {
+        "native": 16.492076742349848,
+        "b": 0.17454153378771586,
+        "storedValue": 16.492,
+        "storedHalfWidth": 1.2929999999999993,
+        "label": null
+       },
+       "p95": {
+        "native": 18.069923564309267,
+        "b": 0.41052046966855,
+        "storedValue": 18.07,
+        "storedHalfWidth": 1.1434999999999995,
+        "label": null
+       },
+       "p99": {
+        "native": 21.494915744754284,
+        "b": 0.6782373699292789,
+        "storedValue": 21.495,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.03271860269354043,
+        "ci95": [
+         0.02582529791822097,
+         0.0402051669522816
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       },
+       "f3": {
+        "median": 0.05610510147689318,
+        "ci95": [
+         0.042922029407712614,
+         0.06695710926699316
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       }
+      }
+     },
+     "charge": {
+      "cells": {
+       "p50": {
+        "native": 17.556977245100825,
+        "b": 0.1272134735925583,
+        "storedValue": 17.557,
+        "storedHalfWidth": 0.4090000000000007,
+        "label": null
+       },
+       "p90": {
+        "native": 21.448336494287986,
+        "b": 0.08397831452559383,
+        "storedValue": 21.448,
+        "storedHalfWidth": 0.7385000000000002,
+        "label": null
+       },
+       "p95": {
+        "native": 22.939640405769918,
+        "b": 0.13173210984687067,
+        "storedValue": 22.94,
+        "storedHalfWidth": 0.9320000000000004,
+        "label": null
+       },
+       "p99": {
+        "native": 30.67960979193589,
+        "b": 0.35647834933036177,
+        "storedValue": 30.68,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.031374857241802445,
+        "ci95": [
+         0.02365918786950283,
+         0.041878631964504365
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       },
+       "f3": {
+        "median": 0.06822303702615073,
+        "ci95": [
+         0.0527145722643238,
+         0.08237371966508533
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       }
+      }
+     }
+    },
+    "60": {
+     "nDrivesSupported": 357,
+     "resolutionLimited": false,
+     "discharge": {
+      "cells": {
+       "p50": {
+        "native": 6.636689535627119,
+        "b": 0.0674369274110281,
+        "storedValue": 6.637,
+        "storedHalfWidth": 0.4554999999999998,
+        "label": null
+       },
+       "p90": {
+        "native": 10.468413404107752,
+        "b": 0.1359582983863922,
+        "storedValue": 10.468,
+        "storedHalfWidth": 0.9390000000000001,
+        "label": null
+       },
+       "p95": {
+        "native": 12.188610690807808,
+        "b": 0.2704095355275958,
+        "storedValue": 12.189,
+        "storedHalfWidth": 1.0104999999999995,
+        "label": null
+       },
+       "p99": {
+        "native": 14.237007010552436,
+        "b": 0.7063942804379941,
+        "storedValue": 14.237,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.013333561438959585,
+        "ci95": [
+         0.009201842032816538,
+         0.015042738238181641
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       },
+       "f3": {
+        "median": 0.015311249553966899,
+        "ci95": [
+         0.0047398081520988455,
+         0.027834650433799624
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       }
+      }
+     },
+     "charge": {
+      "cells": {
+       "p50": {
+        "native": 13.404105797476843,
+        "b": 0.28208099234332157,
+        "storedValue": 13.404,
+        "storedHalfWidth": 0.5015000000000001,
+        "label": null
+       },
+       "p90": {
+        "native": 17.41605144525341,
+        "b": 0.22274370691775403,
+        "storedValue": 17.416,
+        "storedHalfWidth": 0.5500000000000007,
+        "label": null
+       },
+       "p95": {
+        "native": 18.08822901513401,
+        "b": 0.16838354247749265,
+        "storedValue": 18.088,
+        "storedHalfWidth": 0.33200000000000074,
+        "label": null
+       },
+       "p99": {
+        "native": 19.886928856827172,
+        "b": 0.2155388703309041,
+        "storedValue": 19.887,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.012296761019484848,
+        "ci95": [
+         0.006665151634820177,
+         0.017140082161088088
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       },
+       "f3": {
+        "median": 0.034535186841612386,
+        "ci95": [
+         0.025962635146731472,
+         0.042137136770025875
+        ],
+        "nDrives": 357,
+        "nDays": 66
+       }
+      }
+     }
+    },
+    "120": {
+     "nDrivesSupported": 355,
+     "resolutionLimited": false,
+     "discharge": {
+      "cells": {
+       "p50": {
+        "native": 4.703655156317573,
+        "b": 0.07038269726261041,
+        "storedValue": 4.704,
+        "storedHalfWidth": 0.2150000000000003,
+        "label": null
+       },
+       "p90": {
+        "native": 6.759005216629129,
+        "b": 0.05986544652853117,
+        "storedValue": 6.759,
+        "storedHalfWidth": 0.3275000000000001,
+        "label": null
+       },
+       "p95": {
+        "native": 7.32284603975823,
+        "b": 0.17357912456674018,
+        "storedValue": 7.323,
+        "storedHalfWidth": 0.25550000000000006,
+        "label": null
+       },
+       "p99": {
+        "native": 8.19600113018841,
+        "b": 0.1386135378165528,
+        "storedValue": 8.196,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.005342309784730048,
+        "ci95": [
+         0.003184849517081423,
+         0.009101896800078002
+        ],
+        "nDrives": 355,
+        "nDays": 66
+       },
+       "f3": {
+        "median": 0.008507083805943338,
+        "ci95": [
+         0.002173659267282524,
+         0.01434324062597847
+        ],
+        "nDrives": 355,
+        "nDays": 66
+       }
+      }
+     },
+     "charge": {
+      "cells": {
+       "p50": {
+        "native": 7.770010194719847,
+        "b": 0.10033191931947776,
+        "storedValue": 7.77,
+        "storedHalfWidth": 0.6254999999999997,
+        "label": null
+       },
+       "p90": {
+        "native": 13.703788670574347,
+        "b": 0.3294720377104395,
+        "storedValue": 13.704,
+        "storedHalfWidth": 0.8804999999999996,
+        "label": null
+       },
+       "p95": {
+        "native": 14.889967411316713,
+        "b": 0.15858647507986667,
+        "storedValue": 14.89,
+        "storedHalfWidth": 0.5104999999999995,
+        "label": null
+       },
+       "p99": {
+        "native": 15.974281349951616,
+        "b": 0.07582743100129126,
+        "storedValue": 15.974,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.004817566361017711,
+        "ci95": [
+         0.0013663398660850312,
+         0.008701767483647743
+        ],
+        "nDrives": 355,
+        "nDays": 66
+       },
+       "f3": {
+        "median": 0.016187977775791396,
+        "ci95": [
+         0.009323764148124525,
+         0.025421875295825735
+        ],
+        "nDrives": 355,
+        "nDays": 66
+       }
+      }
+     }
+    }
+   }
+  },
+  "slow": {
+   "nDrives": 423,
+   "nDays": 89,
+   "samplePeriodMedianS": 1.4069999999999823,
+   "byW": {
+    "5": {
+     "nDrivesSupported": 423,
+     "resolutionLimited": false,
+     "discharge": {
+      "cells": {
+       "p50": {
+        "native": 24.969448451875053,
+        "b": 1.0003811250515593,
+        "storedValue": 24.969,
+        "storedHalfWidth": 1.4920000000000009,
+        "label": null
+       },
+       "p90": {
+        "native": 34.89544676360154,
+        "b": 1.9710372362312398,
+        "storedValue": 34.895,
+        "storedHalfWidth": 1.4905000000000008,
+        "label": "resolution-limited by decimation"
+       },
+       "p95": {
+        "native": 37.49503855631221,
+        "b": 2.8100777844131386,
+        "storedValue": 37.495,
+        "storedHalfWidth": 1.8049999999999997,
+        "label": "resolution-limited by decimation"
+       },
+       "p99": {
+        "native": 49.42612953194613,
+        "b": 0.621251378734506,
+        "storedValue": 49.426,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.5862741195941794,
+        "ci95": [
+         0.4712020509349699,
+         0.7350878903123146
+        ],
+        "nDrives": 423,
+        "nDays": 89
+       }
+      }
+     },
+     "charge": {
+      "cells": {
+       "p50": {
+        "native": 32.22321914979534,
+        "b": 0.439351232731811,
+        "storedValue": 32.223,
+        "storedHalfWidth": 1.6140000000000008,
+        "label": null
+       },
+       "p90": {
+        "native": 50.15911406238505,
+        "b": 0.6655023930054149,
+        "storedValue": 50.159,
+        "storedHalfWidth": 5.6615,
+        "label": null
+       },
+       "p95": {
+        "native": 56.77796931189688,
+        "b": 0.6332208352349404,
+        "storedValue": 56.778,
+        "storedHalfWidth": 4.344999999999999,
+        "label": null
+       },
+       "p99": {
+        "native": 66.6019380219905,
+        "b": 1.305766500474867,
+        "storedValue": 66.602,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.6479107209063883,
+        "ci95": [
+         0.5196041772073077,
+         0.7505852832867106
+        ],
+        "nDrives": 423,
+        "nDays": 89
+       }
+      }
+     }
+    },
+    "10": {
+     "nDrivesSupported": 423,
+     "resolutionLimited": false,
+     "discharge": {
+      "cells": {
+       "p50": {
+        "native": 19.636525092550322,
+        "b": 0.420284294647411,
+        "storedValue": 19.637,
+        "storedHalfWidth": 1.3179999999999996,
+        "label": null
+       },
+       "p90": {
+        "native": 28.435116033644796,
+        "b": 0.4364062522776475,
+        "storedValue": 28.435,
+        "storedHalfWidth": 1.359,
+        "label": null
+       },
+       "p95": {
+        "native": 30.47550988238967,
+        "b": 0.4887435170589409,
+        "storedValue": 30.476,
+        "storedHalfWidth": 0.9090000000000007,
+        "label": null
+       },
+       "p99": {
+        "native": 35.91013655235235,
+        "b": 2.970809765580526,
+        "storedValue": 35.91,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.2506110596580431,
+        "ci95": [
+         0.19316463388793892,
+         0.29613777544714204
+        ],
+        "nDrives": 423,
+        "nDays": 89
+       }
+      }
+     },
+     "charge": {
+      "cells": {
+       "p50": {
+        "native": 26.7204063200836,
+        "b": 0.4434193178353212,
+        "storedValue": 26.72,
+        "storedHalfWidth": 1.1225000000000005,
+        "label": null
+       },
+       "p90": {
+        "native": 39.29379188472172,
+        "b": 0.38017861123790553,
+        "storedValue": 39.294,
+        "storedHalfWidth": 3.412499999999998,
+        "label": null
+       },
+       "p95": {
+        "native": 45.12254716044852,
+        "b": 0.55704888628334,
+        "storedValue": 45.123,
+        "storedHalfWidth": 4.524999999999999,
+        "label": null
+       },
+       "p99": {
+        "native": 53.75945557434159,
+        "b": 1.9599342340180428,
+        "storedValue": 53.759,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.2533719923914788,
+        "ci95": [
+         0.1977749451053099,
+         0.3033400337571263
+        ],
+        "nDrives": 423,
+        "nDays": 89
+       }
+      }
+     }
+    },
+    "30": {
+     "nDrivesSupported": 423,
+     "resolutionLimited": false,
+     "discharge": {
+      "cells": {
+       "p50": {
+        "native": 10.70243438488164,
+        "b": 0.2542225090418375,
+        "storedValue": 10.702,
+        "storedHalfWidth": 0.9089999999999998,
+        "label": null
+       },
+       "p90": {
+        "native": 18.75605773261157,
+        "b": 0.26860569933660194,
+        "storedValue": 18.756,
+        "storedHalfWidth": 1.3125,
+        "label": null
+       },
+       "p95": {
+        "native": 20.571134197888977,
+        "b": 0.5198574811301864,
+        "storedValue": 20.571,
+        "storedHalfWidth": 1.4179999999999993,
+        "label": null
+       },
+       "p99": {
+        "native": 24.14108934128763,
+        "b": 0.4368651184029275,
+        "storedValue": 24.141,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.044872925378077966,
+        "ci95": [
+         0.029448666096245635,
+         0.06870464472559501
+        ],
+        "nDrives": 423,
+        "nDays": 89
+       }
+      }
+     },
+     "charge": {
+      "cells": {
+       "p50": {
+        "native": 18.237492308526132,
+        "b": 0.2787417062924398,
+        "storedValue": 18.237,
+        "storedHalfWidth": 0.41849999999999987,
+        "label": null
+       },
+       "p90": {
+        "native": 24.060507047196023,
+        "b": 0.1211427910242211,
+        "storedValue": 24.061,
+        "storedHalfWidth": 1.8874999999999993,
+        "label": null
+       },
+       "p95": {
+        "native": 27.08443667074299,
+        "b": 0.23085834134520056,
+        "storedValue": 27.084,
+        "storedHalfWidth": 2.1114999999999995,
+        "label": null
+       },
+       "p99": {
+        "native": 32.237894517653515,
+        "b": 0.21170529881771571,
+        "storedValue": 32.238,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.08090378539510823,
+        "ci95": [
+         0.05641707596696577,
+         0.09945396806674722
+        ],
+        "nDrives": 423,
+        "nDays": 89
+       }
+      }
+     }
+    },
+    "60": {
+     "nDrivesSupported": 423,
+     "resolutionLimited": false,
+     "discharge": {
+      "cells": {
+       "p50": {
+        "native": 7.111182449748075,
+        "b": 0.13577532357331634,
+        "storedValue": 7.111,
+        "storedHalfWidth": 0.48150000000000004,
+        "label": null
+       },
+       "p90": {
+        "native": 12.879075077899802,
+        "b": 0.041498135012053794,
+        "storedValue": 12.879,
+        "storedHalfWidth": 1.165,
+        "label": null
+       },
+       "p95": {
+        "native": 15.252594366283295,
+        "b": 0.15960993765462028,
+        "storedValue": 15.253,
+        "storedHalfWidth": 1.6039999999999992,
+        "label": null
+       },
+       "p99": {
+        "native": 18.29930833477635,
+        "b": 0.12394205729473207,
+        "storedValue": 18.299,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.027137736316825034,
+        "ci95": [
+         0.014755568435260713,
+         0.04336979805518748
+        ],
+        "nDrives": 423,
+        "nDays": 89
+       }
+      }
+     },
+     "charge": {
+      "cells": {
+       "p50": {
+        "native": 13.485907205146825,
+        "b": 0.32781268301190725,
+        "storedValue": 13.486,
+        "storedHalfWidth": 0.3205,
+        "label": "resolution-limited by decimation"
+       },
+       "p90": {
+        "native": 17.525500039090854,
+        "b": 0.18405243635132784,
+        "storedValue": 17.526,
+        "storedHalfWidth": 0.5180000000000007,
+        "label": null
+       },
+       "p95": {
+        "native": 18.688062666338368,
+        "b": 0.33618712479445634,
+        "storedValue": 18.688,
+        "storedHalfWidth": 0.7095000000000002,
+        "label": null
+       },
+       "p99": {
+        "native": 20.69359644641772,
+        "b": 0.21960812751282255,
+        "storedValue": 20.694,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.03467431201425342,
+        "ci95": [
+         0.02406642845281968,
+         0.04787563279962018
+        ],
+        "nDrives": 423,
+        "nDays": 89
+       }
+      }
+     }
+    },
+    "120": {
+     "nDrivesSupported": 420,
+     "resolutionLimited": false,
+     "discharge": {
+      "cells": {
+       "p50": {
+        "native": 4.77238741490855,
+        "b": 0.2661083923162946,
+        "storedValue": 4.772,
+        "storedHalfWidth": 0.3250000000000002,
+        "label": null
+       },
+       "p90": {
+        "native": 7.397676481445321,
+        "b": 0.14198603268822874,
+        "storedValue": 7.398,
+        "storedHalfWidth": 0.43249999999999966,
+        "label": null
+       },
+       "p95": {
+        "native": 9.060123561823545,
+        "b": 0.15664958304634524,
+        "storedValue": 9.06,
+        "storedHalfWidth": 1.1545000000000005,
+        "label": null
+       },
+       "p99": {
+        "native": 11.115007430446516,
+        "b": 0.31721772736222675,
+        "storedValue": 11.115,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.019465153347770325,
+        "ci95": [
+         0.01266130978071911,
+         0.026967081172394103
+        ],
+        "nDrives": 420,
+        "nDays": 89
+       }
+      }
+     },
+     "charge": {
+      "cells": {
+       "p50": {
+        "native": 7.736662829427974,
+        "b": 0.48290698654827446,
+        "storedValue": 7.737,
+        "storedHalfWidth": 0.3405,
+        "label": "resolution-limited by decimation"
+       },
+       "p90": {
+        "native": 12.09933550104106,
+        "b": 0.6684251873500386,
+        "storedValue": 12.099,
+        "storedHalfWidth": 0.6610000000000005,
+        "label": "resolution-limited by decimation"
+       },
+       "p95": {
+        "native": 13.652301283253271,
+        "b": 0.3599129467751032,
+        "storedValue": 13.652,
+        "storedHalfWidth": 0.5759999999999996,
+        "label": null
+       },
+       "p99": {
+        "native": 15.695803583238991,
+        "b": 0.10529198326590627,
+        "storedValue": 15.696,
+        "storedHalfWidth": null,
+        "label": null
+       }
+      },
+      "supportingInterval": {
+       "f2": {
+        "median": 0.02039133298093354,
+        "ci95": [
+         0.009361615577801796,
+         0.03207874916560094
+        ],
+        "nDrives": 420,
+        "nDays": 89
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "gates": {
+  "identity": {
+   "passed": true,
+   "drivesChecked": 25
+  },
+  "nativeEqualsStored": {
+   "passed": true,
+   "cellsCompared": 80,
+   "tolerance": 0.001,
+   "misses": [],
+   "nMisses": 0
+  }
+ },
+ "nCells": 80,
+ "fastListSha256": "6a5917ed038e003127830334ae48be42464ec17c1d0e9933d573cca66064734d",
+ "status": "decimation resolution bracket b (f = 2, 3; sensitivity on data already seen)"
+}
