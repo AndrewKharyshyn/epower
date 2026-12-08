@@ -12,7 +12,7 @@ Rules (spec sections 15-20, later sections govern):
   - season of a calendar month from the UNROUNDED 1991-2025 monthly mean: cold <= 5 C, shoulder 5 < t < 15,
     warm >= 15; month counts 5 / 2 / 5 of 12;
   - season mix = unweighted mean of the supported months' mixes; all-year = sum_s (months_s / 12) x season mix over
-    observed seasons, renormalised, plus a bracket from the unobserved share (gap rule, 20 % bound);
+    observed seasons, renormalised; gap share = calendar months without a supported month / 12 (> 20 %: headline is a range only, bracket from the supported months' min / max);
   - rounding once by largest remainder from exact values; all-year computed from exact seasonal values;
   - interval: day-clustered percentile bootstrap (seed 42, 4000 draws), days re-drawn within each month.
 The first result on the real corpus is read only after the winter ingestion and the frozen month support table.
@@ -121,21 +121,21 @@ def compose(month_mix, support, seasons):
         return {"seasonMix": {}, "allYear": None, "monthsBySeason": months_by, "calendarMonths": cal, "unobservedCalendarShare": 1.0}
     w = np.array([cal[s] for s in observed], float)
     allyear = np.sum([wi * season_mix[s] for wi, s in zip(w, observed)], axis=0) / w.sum()
-    unobs = 1.0 - w.sum() / 12.0
+    n_sup = sum(len(v) for v in months_by.values())
+    unobs = 1.0 - n_sup / 12.0          # gap rule counts calendar MONTHS without a supported month (spec 14C, 20 % bound)
     return {"seasonMix": season_mix, "allYear": allyear, "monthsBySeason": months_by, "calendarMonths": cal, "unobservedCalendarShare": float(unobs)}
 
 
-def bracket(season_mix, cal, observed_share):
-    """lo / hi of the all-year class share when the unobserved calendar share takes the min / max of the observed seasons."""
-    if not season_mix:
+def bracket(month_mix):
+    """lo / hi of the all-year class share when every month without a supported month takes the min / max of the
+    supported months' class shares (bracket between supported neighbours, spec 14C)."""
+    if not month_mix:
         return None
-    arr = np.array([season_mix[s] for s in season_mix])
-    obs_w = np.array([cal[s] for s in season_mix], float) / 12.0
-    base = np.sum(arr * obs_w[:, None], axis=0)
-    miss = 1.0 - obs_w.sum()
-    lo = base + miss * arr.min(0)
-    hi = base + miss * arr.max(0)
-    return lo, hi
+    arr = np.array(list(month_mix.values()))
+    n = len(arr)
+    base = arr.sum(0) / 12.0
+    miss = (12 - n) / 12.0
+    return base + miss * arr.min(0), base + miss * arr.max(0)
 
 
 def bootstrap(d, support, seasons, nb=NB, seed=SEED):
@@ -185,7 +185,7 @@ def build(sc, a1_means=None):
                              "months": comp["monthsBySeason"][s], "ci95": {c: [round(v, 3) for v in ci(sm[s][:, i])] for i, c in enumerate(CLASSES)}}
     if comp["allYear"] is not None:
         a = comp["allYear"]
-        lo, hi = bracket(comp["seasonMix"], comp["calendarMonths"], comp["unobservedCalendarShare"])
+        lo, hi = bracket(month_mix)
         out["allYear"] = {"exactPct": dict(zip(CLASSES, np.round(a, 3).tolist())), "roundedPct": largest_remainder(dict(zip(CLASSES, a))),
                           "ci95": {c: [round(v, 3) for v in ci(ay[:, i])] for i, c in enumerate(CLASSES)},
                           "monthsObserved": int(sum(1 for m in sup if sup[m]["supported"])), "monthsOfTwelve": 12,

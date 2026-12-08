@@ -55,7 +55,7 @@ def test_month_mix_equal_weight_not_km_weighted():
     comp = A.compose(mm, sup, seasons)
     assert np.allclose(comp["seasonMix"]["warm"], [60, 10, 30])          # equal weight, not km weighted
     assert np.allclose(comp["allYear"], comp["seasonMix"]["warm"])           # only warm observed -> renormalised
-    assert abs(comp["unobservedCalendarShare"] - 7 / 12) < 1e-12
+    assert abs(comp["unobservedCalendarShare"] - 10 / 12) < 1e-12      # 2 of 12 months supported
 
 
 def test_support_floor_and_all_year_weights():
@@ -68,7 +68,7 @@ def test_support_floor_and_all_year_weights():
     mm = {m: A._mix(A._month_matrix(e[e["month"] == m]).sum(0)) for m in (6, 10, 12)}
     c = A.compose(mm, sup, seasons)
     exp = (5 * mm[6] + 2 * mm[10] + 5 * mm[12]) / 12                         # calendar counts 5 / 2 / 5
-    assert np.allclose(c["allYear"], exp) and c["unobservedCalendarShare"] == 0.0
+    assert np.allclose(c["allYear"], exp) and abs(c["unobservedCalendarShare"] - 9 / 12) < 1e-12
 
 
 def test_ineligible_rows_dropped():
