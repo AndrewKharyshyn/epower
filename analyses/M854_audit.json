@@ -1,0 +1,73 @@
+{
+ "milestone": "M854",
+ "kind": "blind audit record (auditor hand-back, transcribed)",
+ "auditor": "analytical-auditor (Sonnet), blind: spec and raw data only; tools/c3_speed_contrast.py, tools/start_hazard.py and the result files were read_forbidden",
+ "verdict": "pass_with_notes",
+ "reproduced": {
+  "basis": "independent rebuild from drive_master and raw CSV (own 1 s grid, 15 s carry-forward, onset rpm > 400 run >= 2 s, first 60 s excluded, 2 s blocks, cloglog with offset, cr df 4 x4, thermal class, 1/99 winsor, day-cluster sandwich, unweighted medians)",
+  "M1": {
+   "nDrives": 561,
+   "nDays": 95,
+   "onsets": 3679,
+   "E1": 1.705,
+   "E1Ci95": [
+    1.51,
+    1.924
+   ],
+   "E2": 1.676
+  },
+  "M0All": {
+   "nDrives": 782,
+   "nDays": 148,
+   "onsets": 8916,
+   "E1": 2.076,
+   "E1Ci95": [
+    1.865,
+    2.31
+   ],
+   "E2": 2.08
+  },
+  "tertileCutsM1": [
+   60.5,
+   67.5
+  ],
+  "tertilesM1E1": {
+   "low": 33.9,
+   "mid": 3.85,
+   "high": 0.652,
+   "highCi95": [
+    0.52,
+    0.818
+   ]
+  },
+  "tertilesM0E1": {
+   "low": 27.5,
+   "mid": 3.38,
+   "high": 1.02,
+   "highCi95": [
+    0.877,
+    1.187
+   ]
+  }
+ },
+ "discrepancies": [
+  "days exact (95, 148); M0 drives exact (782); M1 drives 561 against 558 and onsets 3679 against 3553 (+3.5 %), 8916 against 8736 (+2 %): likely the reverse mask (M695) was not applied in the audit rebuild",
+  "E1 1.70 against 1.75 (M1) and 2.08 against 2.20 (M0-all); intervals overlap almost entirely; not adjusted to agree",
+  "tertiles: low 34 against 58 (M1), mid 3.85 against 4.5, high 0.65 against 0.68 (interval 0.52 to 0.82 against 0.51 to 0.90); signs and cut points agree",
+  "not done by the auditor: score bootstrap, strata, the 8 variants, the carry-forward alternative, the 665-drive reproduction gate"
+ ],
+ "methodFindings": [
+  "direction = mixed is correct under the ladder: the M1 high-SoC tertile has HR < 1 with an interval excluding 1; the M0-all high tertile is about 1 (interval includes 1), so the reversal rests on M1 only: use 'mixed' with that caveat",
+  "the low-SoC tertile hazard ratios (23 to 58) are a sparse-support extrapolation, not a stable estimate: the M1 low tertile has 99 at-risk seconds at 50-60 km/h (16 drives, 12 days) and 266 s in M0-all; raw onset rates per 1000 s at low SoC are about 10-13 at 20-40 km/h and 43-49 at 40-50 km/h; the data support a steep increase between the 30s and 40s km/h at low SoC and no magnitude beyond that: the figure must not be quoted as a size",
+  "the high-SoC reversal also appears in the raw rates (M1 high: about 11.6 and 10.6 per 1000 s at 20-40 km/h against 9.9 and 8.8 at 40-60 km/h); the overall E1 comes mainly from the low and mid SoC strata: SoC-speed confounding, as the spec anticipates",
+  "wording safe when the spec section 1 forbidden phrases are absent and the low-tertile ratios are reported as unstable or extrapolated; the auditor did not read the author's code and did not check the language gate or the ladder code"
+ ],
+ "files": [
+  "analyses/M854_audit/build_grid.py",
+  "fit.py",
+  "run1.py",
+  "run2.py",
+  "run3.py",
+  "run2.json"
+ ]
+}

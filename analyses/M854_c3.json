@@ -1,0 +1,1630 @@
+{
+ "spec": "analyses/M854_spec.md",
+ "seed": 42,
+ "scriptSha256": "510ecb603d96428eb518c366b006e6aaf02716b47f5478630ff00faab4923ad8",
+ "startHazardSha256": "adc25fbd6bb5b24324c53afe31e20f21c838b61487fcf08fc2286044aa70ed54",
+ "onsetRpm": 400.0,
+ "reproductionGate": {
+  "passed": true,
+  "reproduced": {
+   "nDrives": 427,
+   "nDays": 73,
+   "nBlocks": 119663,
+   "nEvents": 2822,
+   "logHR": 0.0032579185168093716
+  },
+  "carried": {
+   "nDrives": 427,
+   "nDays": 73,
+   "nBlocks": 119663,
+   "nEvents": 2822,
+   "logHR": 0.0032579185168093716
+  },
+  "files": 665
+ },
+ "primary": {
+  "label": "M1 primary (pedal-eligible drives)",
+  "nDrives": 558,
+  "nDays": 95,
+  "nBlocks": 144480,
+  "atRiskSeconds": 285247.0,
+  "nEvents": 3553,
+  "dateRange": [
+   "2026-08-13",
+   "2026-12-01"
+  ],
+  "bands": {
+   "20-40": {
+    "atRiskSeconds": 87122.0,
+    "onsets": 820,
+    "nDrives": 543,
+    "nDays": 95,
+    "socQuartiles": [
+     57.5,
+     62.5,
+     67.5
+    ],
+    "meetsFloor": true
+   },
+   "40-60": {
+    "atRiskSeconds": 36509.0,
+    "onsets": 901,
+    "nDrives": 363,
+    "nDays": 90,
+    "socQuartiles": [
+     63.0,
+     66.5,
+     69.5
+    ],
+    "meetsFloor": true
+   }
+  },
+  "status": "estimated",
+  "speedLo": 30.0,
+  "speedHi": 50.0,
+  "logHR": 0.562187513394189,
+  "hr": 1.7545063115672896,
+  "sandwichSE": 0.06640015344871017,
+  "sandwichCi95": [
+   1.5404016785379795,
+   1.9983699318291535
+  ],
+  "bandAveragedHR": 1.735516108290011,
+  "bandAveragedSandwichCi95": [
+   1.532165566506323,
+   1.938866650073699
+  ],
+  "curve": {
+   "stepKmh": 2.0,
+   "shareIncreasing": 1.0,
+   "speedAtMaximum": 60.0,
+   "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+  },
+  "scoreBootCi95": [
+   1.54226644499304,
+   2.0007834297222176
+  ],
+  "bandAveragedScoreBootCi95": [
+   1.545783746739219,
+   1.949762280893262
+  ],
+  "draws": 4000,
+  "bothIntervalsAboveOne": true,
+  "bandAveragedBothIntervalsAboveOne": true,
+  "bothIntervalsBelowOne": false
+ },
+ "m0All": {
+  "label": "M0-all (no demand, all clean drives)",
+  "nDrives": 782,
+  "nDays": 148,
+  "nBlocks": 256438,
+  "atRiskSeconds": 503832.0,
+  "nEvents": 8736,
+  "dateRange": [
+   "2026-05-15",
+   "2026-12-01"
+  ],
+  "bands": {
+   "20-40": {
+    "atRiskSeconds": 127723.0,
+    "onsets": 1499,
+    "nDrives": 765,
+    "nDays": 148,
+    "socQuartiles": [
+     58.0,
+     63.0,
+     67.5
+    ],
+    "meetsFloor": true
+   },
+   "40-60": {
+    "atRiskSeconds": 80166.0,
+    "onsets": 2451,
+    "nDrives": 547,
+    "nDays": 142,
+    "socQuartiles": [
+     64.0,
+     67.0,
+     70.0
+    ],
+    "meetsFloor": true
+   }
+  },
+  "status": "estimated",
+  "speedLo": 30.0,
+  "speedHi": 50.0,
+  "logHR": 0.7902876156730614,
+  "hr": 2.204030248746367,
+  "sandwichSE": 0.051817491224729534,
+  "sandwichCi95": [
+   1.991175828574352,
+   2.4396385631433857
+  ],
+  "bandAveragedHR": 2.176730944365487,
+  "bandAveragedSandwichCi95": [
+   1.981591336118097,
+   2.3718705526128776
+  ],
+  "curve": {
+   "stepKmh": 2.0,
+   "shareIncreasing": 1.0,
+   "speedAtMaximum": 60.0,
+   "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+  },
+  "scoreBootCi95": [
+   1.9998281219751477,
+   2.43464648706322
+  ],
+  "bandAveragedScoreBootCi95": [
+   1.9928342556571086,
+   2.377676648273716
+  ],
+  "draws": 4000,
+  "bothIntervalsAboveOne": true,
+  "bandAveragedBothIntervalsAboveOne": true,
+  "bothIntervalsBelowOne": false
+ },
+ "strata": {
+  "M1_fast": {
+   "label": "M1 fast-polled",
+   "nDrives": 356,
+   "nDays": 66,
+   "nBlocks": 93415,
+   "atRiskSeconds": 184352.0,
+   "nEvents": 2391,
+   "dateRange": [
+    "2026-08-14",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 55539.0,
+     "onsets": 548,
+     "nDrives": 343,
+     "nDays": 66,
+     "socQuartiles": [
+      58.0,
+      63.0,
+      68.0
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 24572.0,
+     "onsets": 603,
+     "nDrives": 234,
+     "nDays": 62,
+     "socQuartiles": [
+      63.5,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.5048883077640323,
+   "hr": 1.6568004583782956,
+   "sandwichSE": 0.07989999154143475,
+   "sandwichCi95": [
+    1.41663497629348,
+    1.9376817633463963
+   ],
+   "bandAveragedHR": 1.6236120426857787,
+   "bandAveragedSandwichCi95": [
+    1.401311532072346,
+    1.8459125532992116
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 0.65,
+    "speedAtMaximum": 46.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.4214653090350646,
+    1.943704597464631
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.4170243182661115,
+    1.8613587833951584
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "M0_fast": {
+   "label": "M0-all fast-polled",
+   "nDrives": 357,
+   "nDays": 66,
+   "nBlocks": 93563,
+   "atRiskSeconds": 184646.0,
+   "nEvents": 2392,
+   "dateRange": [
+    "2026-08-14",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 55565.0,
+     "onsets": 548,
+     "nDrives": 344,
+     "nDays": 66,
+     "socQuartiles": [
+      58.0,
+      63.0,
+      68.0
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 24572.0,
+     "onsets": 603,
+     "nDrives": 234,
+     "nDays": 62,
+     "socQuartiles": [
+      63.5,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.6817618419957063,
+   "hr": 1.977358458257753,
+   "sandwichSE": 0.07502805378838293,
+   "sandwichCi95": [
+    1.7069477883767088,
+    2.2906069529881754
+   ],
+   "bandAveragedHR": 2.0147448544542383,
+   "bandAveragedSandwichCi95": [
+    1.7398297115356836,
+    2.289659997372793
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 1.0,
+    "speedAtMaximum": 60.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.7081568676283871,
+    2.29355463185316
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.7600693228062316,
+    2.314948825435953
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "M1_slow": {
+   "label": "M1 slow-polled",
+   "nDrives": 202,
+   "nDays": 36,
+   "nBlocks": 51065,
+   "atRiskSeconds": 100895.0,
+   "nEvents": 1162,
+   "dateRange": [
+    "2026-08-13",
+    "2026-11-21"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 31583.0,
+     "onsets": 272,
+     "nDrives": 200,
+     "nDays": 36,
+     "socQuartiles": [
+      57.0,
+      62.0,
+      67.0
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 11937.0,
+     "onsets": 298,
+     "nDrives": 129,
+     "nDays": 34,
+     "socQuartiles": [
+      62.5,
+      66.0,
+      68.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.7302718864534511,
+   "hr": 2.075644870685427,
+   "sandwichSE": 0.10519243397207642,
+   "sandwichCi95": [
+    1.6889291952979597,
+    2.5509071908977536
+   ],
+   "bandAveragedHR": 2.090694852343504,
+   "bandAveragedSandwichCi95": [
+    1.711144721914092,
+    2.4702449827729156
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 1.0,
+    "speedAtMaximum": 60.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.7023931998484927,
+    2.53509735103007
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.7528989925419203,
+    2.489660085061042
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "M0_slow": {
+   "label": "M0-all slow-polled",
+   "nDrives": 425,
+   "nDays": 89,
+   "nBlocks": 162875,
+   "atRiskSeconds": 319186.0,
+   "nEvents": 6344,
+   "dateRange": [
+    "2026-05-15",
+    "2026-11-21"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 72158.0,
+     "onsets": 951,
+     "nDrives": 421,
+     "nDays": 89,
+     "socQuartiles": [
+      58.5,
+      63.0,
+      67.5
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 55594.0,
+     "onsets": 1848,
+     "nDrives": 313,
+     "nDays": 86,
+     "socQuartiles": [
+      64.5,
+      67.0,
+      70.0
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.784724994551458,
+   "hr": 2.191804099775166,
+   "sandwichSE": 0.07534223764860398,
+   "sandwichCi95": [
+    1.8909024630031508,
+    2.540588584437854
+   ],
+   "bandAveragedHR": 2.1892671781476136,
+   "bandAveragedSandwichCi95": [
+    1.9071000681281156,
+    2.4714342881671114
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 1.0,
+    "speedAtMaximum": 60.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.8872171429502613,
+    2.534335807700692
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.926168729670371,
+    2.4873961573097234
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  }
+ },
+ "variants": {
+  "primary": {
+   "label": "M1 primary (pedal-eligible drives)",
+   "nDrives": 558,
+   "nDays": 95,
+   "nBlocks": 144480,
+   "atRiskSeconds": 285247.0,
+   "nEvents": 3553,
+   "dateRange": [
+    "2026-08-13",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 87122.0,
+     "onsets": 820,
+     "nDrives": 543,
+     "nDays": 95,
+     "socQuartiles": [
+      57.5,
+      62.5,
+      67.5
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 36509.0,
+     "onsets": 901,
+     "nDrives": 363,
+     "nDays": 90,
+     "socQuartiles": [
+      63.0,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.562187513394189,
+   "hr": 1.7545063115672896,
+   "sandwichSE": 0.06640015344871017,
+   "sandwichCi95": [
+    1.5404016785379795,
+    1.9983699318291535
+   ],
+   "bandAveragedHR": 1.735516108290011,
+   "bandAveragedSandwichCi95": [
+    1.532165566506323,
+    1.938866650073699
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 1.0,
+    "speedAtMaximum": 60.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.54226644499304,
+    2.0007834297222176
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.545783746739219,
+    1.949762280893262
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "lag0": {
+   "label": "M1 variant lag0",
+   "nDrives": 558,
+   "nDays": 95,
+   "nBlocks": 144480,
+   "atRiskSeconds": 285247.0,
+   "nEvents": 3553,
+   "dateRange": [
+    "2026-08-13",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 87122.0,
+     "onsets": 820,
+     "nDrives": 543,
+     "nDays": 95,
+     "socQuartiles": [
+      57.5,
+      62.5,
+      67.5
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 36509.0,
+     "onsets": 901,
+     "nDrives": 363,
+     "nDays": 90,
+     "socQuartiles": [
+      63.0,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.5598304687723322,
+   "hr": 1.7503757317943567,
+   "sandwichSE": 0.07015656113044236,
+   "sandwichCi95": [
+    1.5255021109610205,
+    2.008397877944933
+   ],
+   "bandAveragedHR": 1.721017942029923,
+   "bandAveragedSandwichCi95": [
+    1.5104729131826704,
+    1.9315629708771755
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 0.8,
+    "speedAtMaximum": 50.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.5308870864357325,
+    2.005566716912908
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.5260479325122507,
+    1.9428374837892863
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "lag5": {
+   "label": "M1 variant lag5",
+   "nDrives": 558,
+   "nDays": 95,
+   "nBlocks": 144480,
+   "atRiskSeconds": 285247.0,
+   "nEvents": 3553,
+   "dateRange": [
+    "2026-08-13",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 87122.0,
+     "onsets": 820,
+     "nDrives": 543,
+     "nDays": 95,
+     "socQuartiles": [
+      57.5,
+      62.5,
+      67.5
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 36509.0,
+     "onsets": 901,
+     "nDrives": 363,
+     "nDays": 90,
+     "socQuartiles": [
+      63.0,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.5000027971785777,
+   "hr": 1.648725882474397,
+   "sandwichSE": 0.059087323898916994,
+   "sandwichCi95": [
+    1.4684268274669028,
+    1.8511627441662548
+   ],
+   "bandAveragedHR": 1.6567313288990442,
+   "bandAveragedSandwichCi95": [
+    1.481577832280524,
+    1.8318848255175644
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 1.0,
+    "speedAtMaximum": 60.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.4697413081999917,
+    1.8482941806823003
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.4893484798735834,
+    1.8389151944984434
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "thr300": {
+   "label": "M1 variant thr300",
+   "nDrives": 558,
+   "nDays": 95,
+   "nBlocks": 143247,
+   "atRiskSeconds": 282937.0,
+   "nEvents": 3417,
+   "dateRange": [
+    "2026-08-13",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 86675.0,
+     "onsets": 804,
+     "nDrives": 543,
+     "nDays": 95,
+     "socQuartiles": [
+      57.5,
+      62.5,
+      67.5
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 36029.0,
+     "onsets": 883,
+     "nDrives": 363,
+     "nDays": 90,
+     "socQuartiles": [
+      63.0,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.5515654033172095,
+   "hr": 1.7359683826571557,
+   "sandwichSE": 0.06284195028628267,
+   "sandwichCi95": [
+    1.534792481594085,
+    1.9635138051075758
+   ],
+   "bandAveragedHR": 1.7244433004012447,
+   "bandAveragedSandwichCi95": [
+    1.5306858832913546,
+    1.9182007175111349
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 1.0,
+    "speedAtMaximum": 60.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.5374258258619131,
+    1.9658944042082063
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.5435300953887878,
+    1.9332587582213314
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "cool60": {
+   "label": "M1 variant cool60",
+   "nDrives": 446,
+   "nDays": 95,
+   "nBlocks": 107182,
+   "atRiskSeconds": 211000.0,
+   "nEvents": 2916,
+   "dateRange": [
+    "2026-08-13",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 59216.0,
+     "onsets": 569,
+     "nDrives": 396,
+     "nDays": 93,
+     "socQuartiles": [
+      58.5,
+      63.5,
+      68.0
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 32821.0,
+     "onsets": 815,
+     "nDrives": 277,
+     "nDays": 86,
+     "socQuartiles": [
+      63.5,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.7019626730520985,
+   "hr": 2.0177089267555344,
+   "sandwichSE": 0.08259337823795504,
+   "sandwichCi95": [
+    1.7161435505020923,
+    2.3722661847943156
+   ],
+   "bandAveragedHR": 1.9217354340718025,
+   "bandAveragedSandwichCi95": [
+    1.6608812971101878,
+    2.182589571033417
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 0.7,
+    "speedAtMaximum": 48.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.711462094854097,
+    2.3610306245316077
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.6716516322433437,
+    2.1892483970145644
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "withStart": {
+   "label": "M1 variant withStart",
+   "nDrives": 558,
+   "nDays": 95,
+   "nBlocks": 159346,
+   "atRiskSeconds": 314934.0,
+   "nEvents": 3630,
+   "dateRange": [
+    "2026-08-13",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 89258.0,
+     "onsets": 837,
+     "nDrives": 549,
+     "nDays": 95,
+     "socQuartiles": [
+      57.5,
+      62.5,
+      67.5
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 36615.0,
+     "onsets": 911,
+     "nDrives": 365,
+     "nDays": 90,
+     "socQuartiles": [
+      63.0,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.5558592085930434,
+   "hr": 1.7434383186056992,
+   "sandwichSE": 0.06459061608759888,
+   "sandwichCi95": [
+    1.53612283320309,
+    1.978733148861935
+   ],
+   "bandAveragedHR": 1.739289769918997,
+   "bandAveragedSandwichCi95": [
+    1.5410832018809388,
+    1.9374963379570553
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 1.0,
+    "speedAtMaximum": 60.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.5391826284639527,
+    1.9741969570769735
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.554391616180605,
+    1.9469080878791691
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "revIncluded": {
+   "label": "M1 variant revIncluded",
+   "nDrives": 558,
+   "nDays": 95,
+   "nBlocks": 144480,
+   "atRiskSeconds": 285247.0,
+   "nEvents": 3553,
+   "dateRange": [
+    "2026-08-13",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 87122.0,
+     "onsets": 820,
+     "nDrives": 543,
+     "nDays": 95,
+     "socQuartiles": [
+      57.5,
+      62.5,
+      67.5
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 36509.0,
+     "onsets": 901,
+     "nDrives": 363,
+     "nDays": 90,
+     "socQuartiles": [
+      63.0,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.562187513394189,
+   "hr": 1.7545063115672896,
+   "sandwichSE": 0.06640015344871017,
+   "sandwichCi95": [
+    1.5404016785379795,
+    1.9983699318291535
+   ],
+   "bandAveragedHR": 1.735516108290011,
+   "bandAveragedSandwichCi95": [
+    1.532165566506323,
+    1.938866650073699
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 1.0,
+    "speedAtMaximum": 60.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.54226644499304,
+    2.0007834297222176
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.545783746739219,
+    1.949762280893262
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "age5": {
+   "label": "M1 variant age5",
+   "nDrives": 558,
+   "nDays": 95,
+   "nBlocks": 144414,
+   "atRiskSeconds": 285120.0,
+   "nEvents": 3553,
+   "dateRange": [
+    "2026-08-13",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 87122.0,
+     "onsets": 820,
+     "nDrives": 543,
+     "nDays": 95,
+     "socQuartiles": [
+      57.5,
+      62.5,
+      67.5
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 36509.0,
+     "onsets": 901,
+     "nDrives": 363,
+     "nDays": 90,
+     "socQuartiles": [
+      63.0,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.56257671018762,
+   "hr": 1.7551892926962176,
+   "sandwichSE": 0.06640250583856575,
+   "sandwichCi95": [
+    1.540994209558606,
+    1.999157059829488
+   ],
+   "bandAveragedHR": 1.736112040373412,
+   "bandAveragedSandwichCi95": [
+    1.532644284209617,
+    1.939579796537207
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 1.0,
+    "speedAtMaximum": 60.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.5430570439316704,
+    2.001578633993903
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.5463694672044408,
+    1.9508699452231515
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  },
+  "everySecond": {
+   "label": "M1 variant everySecond",
+   "nDrives": 558,
+   "nDays": 95,
+   "nBlocks": 285245,
+   "atRiskSeconds": 285245.0,
+   "nEvents": 3553,
+   "dateRange": [
+    "2026-08-13",
+    "2026-12-01"
+   ],
+   "bands": {
+    "20-40": {
+     "atRiskSeconds": 87079.0,
+     "onsets": 819,
+     "nDrives": 543,
+     "nDays": 95,
+     "socQuartiles": [
+      57.5,
+      62.5,
+      67.5
+     ],
+     "meetsFloor": true
+    },
+    "40-60": {
+     "atRiskSeconds": 36636.0,
+     "onsets": 941,
+     "nDrives": 366,
+     "nDays": 90,
+     "socQuartiles": [
+      63.0,
+      66.5,
+      69.5
+     ],
+     "meetsFloor": true
+    }
+   },
+   "status": "estimated",
+   "speedLo": 30.0,
+   "speedHi": 50.0,
+   "logHR": 0.6829298550478183,
+   "hr": 1.9796693880810754,
+   "sandwichSE": 0.07189484041526382,
+   "sandwichCi95": [
+    1.7194697662005243,
+    2.2792438478085204
+   ],
+   "bandAveragedHR": 1.9224720450565607,
+   "bandAveragedSandwichCi95": [
+    1.6755162682301077,
+    2.1694278218830134
+   ],
+   "curve": {
+    "stepKmh": 2.0,
+    "shareIncreasing": 1.0,
+    "speedAtMaximum": 60.0,
+    "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+   },
+   "scoreBootCi95": [
+    1.7205332769238606,
+    2.2731093828638227
+   ],
+   "bandAveragedScoreBootCi95": [
+    1.6928569521729224,
+    2.182766120454697
+   ],
+   "draws": 4000,
+   "bothIntervalsAboveOne": true,
+   "bandAveragedBothIntervalsAboveOne": true,
+   "bothIntervalsBelowOne": false
+  }
+ },
+ "socTertiles": {
+  "M1": {
+   "low": {
+    "label": "M1 SoC low tertile",
+    "nDrives": 454,
+    "nDays": 92,
+    "nBlocks": 45981,
+    "atRiskSeconds": 91160.0,
+    "nEvents": 1012,
+    "dateRange": [
+     "2026-08-14",
+     "2026-11-30"
+    ],
+    "bands": {
+     "20-40": {
+      "atRiskSeconds": 35108.0,
+      "onsets": 381,
+      "nDrives": 405,
+      "nDays": 91,
+      "socQuartiles": [
+       54.0,
+       56.5,
+       58.5
+      ],
+      "meetsFloor": true
+     },
+     "40-60": {
+      "atRiskSeconds": 5211.0,
+      "onsets": 233,
+      "nDrives": 268,
+      "nDays": 85,
+      "socQuartiles": [
+       56.0,
+       58.0,
+       59.5
+      ],
+      "meetsFloor": true
+     }
+    },
+    "status": "estimated",
+    "speedLo": 30.0,
+    "speedHi": 50.0,
+    "logHR": 4.055752068744993,
+    "hr": 57.72856252197017,
+    "sandwichSE": 0.2688106205133995,
+    "sandwichCi95": [
+     34.08588103105818,
+     97.77030342318132
+    ],
+    "bandAveragedHR": 112.81081021925415,
+    "bandAveragedSandwichCi95": [
+     44.61046010964935,
+     181.01116032885895
+    ],
+    "curve": {
+     "stepKmh": 2.0,
+     "shareIncreasing": 0.8,
+     "speedAtMaximum": 60.0,
+     "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+    },
+    "scoreBootCi95": [
+     34.30318873135563,
+     97.60400764666886
+    ],
+    "bandAveragedScoreBootCi95": [
+     59.339204578270255,
+     190.12678743955962
+    ],
+    "draws": 4000,
+    "bothIntervalsAboveOne": true,
+    "bandAveragedBothIntervalsAboveOne": true,
+    "bothIntervalsBelowOne": false
+   },
+   "mid": {
+    "label": "M1 SoC mid tertile",
+    "nDrives": 439,
+    "nDays": 93,
+    "nBlocks": 53943,
+    "atRiskSeconds": 106156.0,
+    "nEvents": 1703,
+    "dateRange": [
+     "2026-08-13",
+     "2026-11-30"
+    ],
+    "bands": {
+     "20-40": {
+      "atRiskSeconds": 30600.0,
+      "onsets": 209,
+      "nDrives": 394,
+      "nDays": 93,
+      "socQuartiles": [
+       62.5,
+       64.0,
+       66.0
+      ],
+      "meetsFloor": true
+     },
+     "40-60": {
+      "atRiskSeconds": 17745.0,
+      "onsets": 549,
+      "nDrives": 230,
+      "nDays": 85,
+      "socQuartiles": [
+       63.5,
+       65.0,
+       66.5
+      ],
+      "meetsFloor": true
+     }
+    },
+    "status": "estimated",
+    "speedLo": 30.0,
+    "speedHi": 50.0,
+    "logHR": 1.512879319665645,
+    "hr": 4.539783481723421,
+    "sandwichSE": 0.1282738721177285,
+    "sandwichCi95": [
+     3.5305812954315683,
+     5.837461974773636
+    ],
+    "bandAveragedHR": 3.7137618111603135,
+    "bandAveragedSandwichCi95": [
+     3.023253854671911,
+     4.4042697676487155
+    ],
+    "curve": {
+     "stepKmh": 2.0,
+     "shareIncreasing": 0.8,
+     "speedAtMaximum": 52.0,
+     "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+    },
+    "scoreBootCi95": [
+     3.5490804785725896,
+     5.809737918684154
+    ],
+    "bandAveragedScoreBootCi95": [
+     3.0863224996033116,
+     4.446170705917855
+    ],
+    "draws": 4000,
+    "bothIntervalsAboveOne": true,
+    "bandAveragedBothIntervalsAboveOne": true,
+    "bothIntervalsBelowOne": false
+   },
+   "high": {
+    "label": "M1 SoC high tertile",
+    "nDrives": 365,
+    "nDays": 92,
+    "nBlocks": 44556,
+    "atRiskSeconds": 87931.0,
+    "nEvents": 838,
+    "dateRange": [
+     "2026-08-13",
+     "2026-12-01"
+    ],
+    "bands": {
+     "20-40": {
+      "atRiskSeconds": 21414.0,
+      "onsets": 230,
+      "nDrives": 312,
+      "nDays": 91,
+      "socQuartiles": [
+       69.5,
+       71.0,
+       73.5
+      ],
+      "meetsFloor": true
+     },
+     "40-60": {
+      "atRiskSeconds": 13553.0,
+      "onsets": 119,
+      "nDrives": 192,
+      "nDays": 79,
+      "socQuartiles": [
+       69.0,
+       70.25,
+       72.0
+      ],
+      "meetsFloor": true
+     }
+    },
+    "status": "estimated",
+    "speedLo": 30.0,
+    "speedHi": 50.0,
+    "logHR": -0.3902213122373026,
+    "hr": 0.6769070501060857,
+    "sandwichSE": 0.14756109293680442,
+    "sandwichCi95": [
+     0.5069002428611169,
+     0.9039316136387481
+    ],
+    "bandAveragedHR": 0.7273113800298602,
+    "bandAveragedSandwichCi95": [
+     0.5457406551732991,
+     0.9088821048864213
+    ],
+    "curve": {
+     "stepKmh": 2.0,
+     "shareIncreasing": 0.35,
+     "speedAtMaximum": 34.0,
+     "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+    },
+    "scoreBootCi95": [
+     0.5090642806713389,
+     0.8953150777953393
+    ],
+    "bandAveragedScoreBootCi95": [
+     0.5699865120216449,
+     0.9281648692169114
+    ],
+    "draws": 4000,
+    "bothIntervalsAboveOne": false,
+    "bandAveragedBothIntervalsAboveOne": false,
+    "bothIntervalsBelowOne": true
+   },
+   "cutPoints": [
+    60.5,
+    67.5
+   ]
+  },
+  "M0": {
+   "low": {
+    "label": "M0-all SoC low tertile",
+    "nDrives": 660,
+    "nDays": 146,
+    "nBlocks": 74113,
+    "atRiskSeconds": 146754.0,
+    "nEvents": 1745,
+    "dateRange": [
+     "2026-05-15",
+     "2026-11-30"
+    ],
+    "bands": {
+     "20-40": {
+      "atRiskSeconds": 48154.0,
+      "onsets": 596,
+      "nDrives": 591,
+      "nDays": 145,
+      "socQuartiles": [
+       54.0,
+       56.5,
+       59.0
+      ],
+      "meetsFloor": true
+     },
+     "40-60": {
+      "atRiskSeconds": 7986.0,
+      "onsets": 404,
+      "nDrives": 395,
+      "nDays": 135,
+      "socQuartiles": [
+       56.0,
+       58.0,
+       59.5
+      ],
+      "meetsFloor": true
+     }
+    },
+    "status": "estimated",
+    "speedLo": 30.0,
+    "speedHi": 50.0,
+    "logHR": 3.1469515219231576,
+    "hr": 23.265033423140597,
+    "sandwichSE": 0.15933861925070694,
+    "sandwichCi95": [
+     17.024403729501138,
+     31.793288550947064
+    ],
+    "bandAveragedHR": 31.855533667996276,
+    "bandAveragedSandwichCi95": [
+     21.641663031517815,
+     42.06940430447474
+    ],
+    "curve": {
+     "stepKmh": 2.0,
+     "shareIncreasing": 0.85,
+     "speedAtMaximum": 60.0,
+     "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+    },
+    "scoreBootCi95": [
+     17.15948308412857,
+     31.620707888813154
+    ],
+    "bandAveragedScoreBootCi95": [
+     22.748495944243274,
+     42.415020543050424
+    ],
+    "draws": 4000,
+    "bothIntervalsAboveOne": true,
+    "bandAveragedBothIntervalsAboveOne": true,
+    "bothIntervalsBelowOne": false
+   },
+   "mid": {
+    "label": "M0-all SoC mid tertile",
+    "nDrives": 635,
+    "nDays": 145,
+    "nBlocks": 92838,
+    "atRiskSeconds": 181028.0,
+    "nEvents": 4567,
+    "dateRange": [
+     "2026-05-15",
+     "2026-11-30"
+    ],
+    "bands": {
+     "20-40": {
+      "atRiskSeconds": 44629.0,
+      "onsets": 417,
+      "nDrives": 573,
+      "nDays": 145,
+      "socQuartiles": [
+       62.5,
+       64.0,
+       65.5
+      ],
+      "meetsFloor": true
+     },
+     "40-60": {
+      "atRiskSeconds": 33663.0,
+      "onsets": 1430,
+      "nDrives": 380,
+      "nDays": 133,
+      "socQuartiles": [
+       63.5,
+       65.0,
+       66.0
+      ],
+      "meetsFloor": true
+     }
+    },
+    "status": "estimated",
+    "speedLo": 30.0,
+    "speedHi": 50.0,
+    "logHR": 1.2015443776389403,
+    "hr": 3.325248398518991,
+    "sandwichSE": 0.08226530532141339,
+    "sandwichCi95": [
+     2.8300783002605048,
+     3.907056886318413
+    ],
+    "bandAveragedHR": 3.2624134649001335,
+    "bandAveragedSandwichCi95": [
+     2.8176460909272705,
+     3.7071808388729965
+    ],
+    "curve": {
+     "stepKmh": 2.0,
+     "shareIncreasing": 1.0,
+     "speedAtMaximum": 60.0,
+     "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+    },
+    "scoreBootCi95": [
+     2.8346747108576666,
+     3.903411707708849
+    ],
+    "bandAveragedScoreBootCi95": [
+     2.8478243324026855,
+     3.7294479851991813
+    ],
+    "draws": 4000,
+    "bothIntervalsAboveOne": true,
+    "bandAveragedBothIntervalsAboveOne": true,
+    "bothIntervalsBelowOne": false
+   },
+   "high": {
+    "label": "M0-all SoC high tertile",
+    "nDrives": 538,
+    "nDays": 141,
+    "nBlocks": 89487,
+    "atRiskSeconds": 176050.0,
+    "nEvents": 2424,
+    "dateRange": [
+     "2026-05-15",
+     "2026-12-01"
+    ],
+    "bands": {
+     "20-40": {
+      "atRiskSeconds": 34940.0,
+      "onsets": 486,
+      "nDrives": 477,
+      "nDays": 140,
+      "socQuartiles": [
+       68.5,
+       70.5,
+       73.0
+      ],
+      "meetsFloor": true
+     },
+     "40-60": {
+      "atRiskSeconds": 38517.0,
+      "onsets": 617,
+      "nDrives": 326,
+      "nDays": 121,
+      "socQuartiles": [
+       68.5,
+       70.0,
+       72.0
+      ],
+      "meetsFloor": true
+     }
+    },
+    "status": "estimated",
+    "speedLo": 30.0,
+    "speedHi": 50.0,
+    "logHR": -0.04340145157216274,
+    "hr": 0.9575269122132787,
+    "sandwichSE": 0.08316386460555822,
+    "sandwichCi95": [
+     0.8135054717202657,
+     1.1270456308964685
+    ],
+    "bandAveragedHR": 1.002176118092768,
+    "bandAveragedSandwichCi95": [
+     0.8602393277006712,
+     1.1441129084848647
+    ],
+    "curve": {
+     "stepKmh": 2.0,
+     "shareIncreasing": 0.45,
+     "speedAtMaximum": 38.0,
+     "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+    },
+    "scoreBootCi95": [
+     0.8107192708163355,
+     1.1250811935913831
+    ],
+    "bandAveragedScoreBootCi95": [
+     0.8675021521093959,
+     1.1512688103368771
+    ],
+    "draws": 4000,
+    "bothIntervalsAboveOne": false,
+    "bandAveragedBothIntervalsAboveOne": false,
+    "bothIntervalsBelowOne": false
+   },
+   "cutPoints": [
+    60.5,
+    67.0
+   ]
+  }
+ },
+ "noForwardFill": {
+  "label": "M1 with a carry-forward limit of 1 s",
+  "nDrives": 556,
+  "nDays": 94,
+  "nBlocks": 143597,
+  "atRiskSeconds": 283099.0,
+  "nEvents": 3625,
+  "dateRange": [
+   "2026-08-14",
+   "2026-12-01"
+  ],
+  "bands": {
+   "20-40": {
+    "atRiskSeconds": 86653.0,
+    "onsets": 820,
+    "nDrives": 543,
+    "nDays": 94,
+    "socQuartiles": [
+     57.5,
+     62.5,
+     67.5
+    ],
+    "meetsFloor": true
+   },
+   "40-60": {
+    "atRiskSeconds": 36353.0,
+    "onsets": 887,
+    "nDrives": 363,
+    "nDays": 89,
+    "socQuartiles": [
+     63.0,
+     66.5,
+     69.5
+    ],
+    "meetsFloor": true
+   }
+  },
+  "status": "estimated",
+  "speedLo": 30.0,
+  "speedHi": 50.0,
+  "logHR": 0.5319286487274782,
+  "hr": 1.7022121140332556,
+  "sandwichSE": 0.06582207173073193,
+  "sandwichCi95": [
+   1.496183284066812,
+   1.9366117186430054
+  ],
+  "bandAveragedHR": 1.685862062762497,
+  "bandAveragedSandwichCi95": [
+   1.4883090389213534,
+   1.8834150866036405
+  ],
+  "curve": {
+   "stepKmh": 2.0,
+   "shareIncreasing": 1.0,
+   "speedAtMaximum": 60.0,
+   "speedAtMaximumNote": "a point of the fitted curve, not a threshold"
+  },
+  "scoreBootCi95": [
+   1.4992017512946858,
+   1.9357672988342747
+  ],
+  "bandAveragedScoreBootCi95": [
+   1.499853086860329,
+   1.8920500671617408
+  ],
+  "draws": 4000,
+  "bothIntervalsAboveOne": true,
+  "bandAveragedBothIntervalsAboveOne": true,
+  "bothIntervalsBelowOne": false
+ },
+ "ladder": {
+  "direction": "mixed (disagreement): no direction stated",
+  "parts": {
+   "m1BothIntervalsAboveOne": true,
+   "m0AllBothIntervalsAboveOne": true,
+   "strataVacuous": false,
+   "strataAllEstimableAbove": true,
+   "nonPrimaryVariantsSameSign": 8,
+   "nonPrimaryVariantsEstimated": 8,
+   "variantsRule": ">= 6 of 8 non-primary",
+   "tertileReversal": true
+  }
+ },
+ "status": "not established",
+ "statusNote": "pre-label of M703 section 10 item 7: the M701 pedal term is epoch-confounded (pedal logged only from mid-August); the descriptive direction is the separate field",
+ "direction": "mixed (disagreement): no direction stated",
+ "provenance": {
+  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "specSha256": "043896ae58ded284796799e5d673548e86033594be0e5d58c5ef1e4514f2083b",
+  "basis": "live corpus",
+  "onsetRule": "RPM onset (> 400 rpm, run >= 2 s), estimated from logged channels (engine_on_rule since M845)",
+  "carriedBlockBasis": "665 drives, rpm > 300, masterMd5 77bbe275f8c22eaf62d8636867764af3 (the carried M701 block is unchanged)",
+  "stampNote": "on demand: computed at the live corpus by M854; the restamp carries the leaf and never recomputes it",
+  "runtimeSeconds": 213
+ }
+}
