@@ -4,6 +4,7 @@ const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
+// M852: thermal re-pinned (All-year model section, M28 prior rows removed, legacy blend and Arrhenius paragraphs rewritten) and the Conclusions pins re-pinned for one rewritten sentence of the winter-risk statement (the all-year description; analyses/M852_spec.md sections 24-25, Director wording rulings).
 // M847: the thermal pins were re-pinned after the new BMS input-power section (S.socCeilingView). M850: re-pinned again after the linked SoC episodes section (S.socEpisodes). M851: thermal and highway-vs-city re-pinned after display batch 2.
 const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M845: Overview/Distribution/Charts/Highway-vs-City pins re-pinned after the engine On/Off definitions were unified on rpm > 400 (wording of the engine-start, ON-duration, By-speed, turbo and regeneration notes; analyses/M845_spec.md Rev 2).
@@ -45,11 +46,11 @@ const PIN_OTHER = {
   "compare": "56a3dd8b2cbb96f6317831679a056b175ea2bee36e78e6810c696508bf50fb09"
  },
  "thermal": {
-  "all": "c6b249a232671fbb504bd653dc16ce86c9002dca6a708dfd3938c4d7a55a91ee",
-  "warm": "eb8f3f1a3b1256daedc6a3b3bb33fc0590ca22975b79f5e62ef877e756f55087",
-  "shoulder": "eb8f3f1a3b1256daedc6a3b3bb33fc0590ca22975b79f5e62ef877e756f55087",
-  "cold": "a2e4e4a3821c65f7887e81146609e7ec75a138c66ea77de3fd92b92132ce71b7",
-  "compare": "4a0db48851b11a0e51bd1e5f1712318afc4777f9d7192884f68d94abbb9bbf16"
+  "all": "0569a36ca1683c82061d1feb672454576efa4c08dc1f2961171f4a588e59c4a4",
+  "warm": "051bdc62bae184fa4ca0a23d58e4ec110abd00bf0e9e0509d50360471abaff49",
+  "shoulder": "051bdc62bae184fa4ca0a23d58e4ec110abd00bf0e9e0509d50360471abaff49",
+  "cold": "191b0d63ab38553b8ac0f46f0cfa89ffbf64f642dd8e3e514d46ed73aeaac10d",
+  "compare": "c72ecbfbe4f7443a5e0412c7a51b3dac789a4aab32e94693797b5eaa1c3c82d8"
  },
  "records": {
   "all": "816d4d45f915b27df514e263a81c1dbf9737b5ec900b78c4e7f9232b3201cf66",
@@ -74,11 +75,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "de272e9a4a7ffc39208fcd959f3d21c74d438ac1997de0fc043473b142bc35e8",
- "warm": "b1219758e269257bf07eee478f4e0c897e92265c44c29c84c496c68a3bb4a63a",
- "shoulder": "b1219758e269257bf07eee478f4e0c897e92265c44c29c84c496c68a3bb4a63a",
- "cold": "b1219758e269257bf07eee478f4e0c897e92265c44c29c84c496c68a3bb4a63a",
- "compare": "228745ddd029102992b2715115eb18fcf5378899ee587ebe3ae98d9a34ea567c"
+ "all": "7d92d0f75095e082e4a9c780b12dd4532400573c7e326b5385a941a14b5069e9",
+ "warm": "dff2c3f31b911cda8c91f42a4e374047e86f85cbc5b71c3cd3e62668a3805a7f",
+ "shoulder": "dff2c3f31b911cda8c91f42a4e374047e86f85cbc5b71c3cd3e62668a3805a7f",
+ "cold": "dff2c3f31b911cda8c91f42a4e374047e86f85cbc5b71c3cd3e62668a3805a7f",
+ "compare": "5bfb359153462560d51f52d987cc3dc80bffb461809cf7f794df314c72d96444"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

@@ -214,7 +214,7 @@ def q1_q2(d, nb):
           "sensitivityMergedClasses": fit_with_ci(c, ["class", "ld"], "cold", "lahkm", max(nb // 4, 400), "dclassMerged")}
     g = q1["primary"]["estimate"]
     q1["fractionalSlopePerC"] = {"estimate": round(float(np.expm1(g)), 5), "ci95": None if q1["primary"]["ci95"] is None else [round(float(np.expm1(x)), 5) for x in q1["primary"]["ci95"]],
-                                 "conversion": "exp(g) - 1, to compare with the M28 prior consumptionSlopePerC (fractional consumption slope)"}
+                                 "conversion": "exp(g) - 1 (fractional consumption slope per degree C below 15 C)"}
     spread = [q1["primary"]["estimate"], q1["sensitivityClassOnly"]["estimate"], q1["sensitivityMergedClasses"]["estimate"]]
     hw = (q1["primary"]["ci95"][1] - q1["primary"]["ci95"][0]) / 2.0 if q1["primary"]["ci95"] else None
     q1["spread"] = {"maxMinusMin": round(max(spread) - min(spread), 5), "definitionDependent": bool(hw is not None and (max(spread) - min(spread)) > hw)}
@@ -450,7 +450,7 @@ def aggregate(d, nb=NB):
     r = q1_q2(d, nb)
     c = r.pop("_c")
     q3blk, base = q3(d, nb)
-    block = {"label": "fitted seasonal quantities beside the M28 priors (exploratory; estimated, never measured; no year output)", "spec": SPEC, "status": "exploratory",
+    block = {"label": "fitted seasonal quantities (exploratory; estimated, never measured; no year output)", "spec": SPEC, "status": "exploratory",
              "reading": ["Q1 and Q2 are associations by thermal class (season, route, load and period move together), never temperature effects",
                          "the ambient is the driver-recorded dashboard reading entered by hand; it carries reading error and whole-degree quantisation",
                          "the estimators of Q1 to Q3 were run on this corpus in the self-audit, so the current estimates are post hoc; 'supported' in the ladder means support only, not confirmatory status",
@@ -481,7 +481,7 @@ def aggregate(d, nb=NB):
     block["Q4"] = q4(d, c, r["Q2"], taus, base)
     block["disclosures"] = ["the sensitivity tau values in the Q4 grid (project definition, previous-drive maximum) are refitted on the live corpus at every run, not the earlier cited constants (no snapshot constants)",
                             "owner decision D-05 fixes the primary tau as the Q4 basis; the held-out gate supports using it; the fallback is pre-registered",
-                            "Q1 below 5 C and the comparison with the M28 consumption-slope prior are exploratory (few effective days, a large largest-day share); allowed reading: the fitted association does not overlap the prior band; never that the prior is refuted",
+                            "Q1 below 5 C is exploratory (few effective days, a large largest-day share); the fitted association is an association by thermal class, never a temperature effect and never a refutation of an earlier assumption",
                             "spec analyses/M666_spec.md Rev 1.2 (sections 8 to 10: Director review, implementation record, blind-audit reconciliation); no article use without the Opus audit and Andrii's sign-off"]
     block["Q4"]["primaryTau"] = "primary" if q3blk.get("heldOut", {}).get("gatePassed") else "none (D-05 not supported at the held-out gate; grid only)"
     return block

@@ -14512,7 +14512,7 @@
      "crossingYr": null
     },
     {
-     "label": "All-year model (M28)",
+     "label": "Earlier assumption-based all-year scenario",
      "color": "#ec4899",
      "primary": false,
      "basis": "seasonal re-weighting of the same estimated per-class intensities over Kyiv climate normals; the cold tail below the lowest logged pack-probe reading is modelled, not observed",
@@ -477911,7 +477911,7 @@
   }
  },
  "seasonalFits": {
-  "label": "fitted seasonal quantities beside the M28 priors (exploratory; estimated, never measured; no year output)",
+  "label": "fitted seasonal quantities (exploratory; estimated, never measured; no year output)",
   "spec": "analyses/M666_spec.md",
   "status": "exploratory",
   "reading": [
@@ -477998,7 +477998,7 @@
      -0.00701,
      -0.00036
     ],
-    "conversion": "exp(g) - 1, to compare with the M28 prior consumptionSlopePerC (fractional consumption slope)"
+    "conversion": "exp(g) - 1 (fractional consumption slope per degree C below 15 C)"
    },
    "spread": {
     "maxMinusMin": 0.00368,
@@ -478443,7 +478443,7 @@
   "disclosures": [
    "the sensitivity tau values in the Q4 grid (project definition, previous-drive maximum) are refitted on the live corpus at every run, not the earlier cited constants (no snapshot constants)",
    "owner decision D-05 fixes the primary tau as the Q4 basis; the held-out gate supports using it; the fallback is pre-registered",
-   "Q1 below 5 C and the comparison with the M28 consumption-slope prior are exploratory (few effective days, a large largest-day share); allowed reading: the fitted association does not overlap the prior band; never that the prior is refuted",
+   "Q1 below 5 C is exploratory (few effective days, a large largest-day share); the fitted association is an association by thermal class, never a temperature effect and never a refutation of an earlier assumption",
    "spec analyses/M666_spec.md Rev 1.2 (sections 8 to 10: Director review, implementation record, blind-audit reconciliation); no article use without the Opus audit and Andrii's sign-off"
   ],
   "provenance": {

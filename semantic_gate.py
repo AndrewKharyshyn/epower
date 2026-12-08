@@ -1478,13 +1478,12 @@ if _sf.get("Q3"):
     _ho = _sf["Q3"]["heldOut"]; _pr = _sf["Q1"]["priorM28CompareConsumptionSlope"]["prior"]
     _need = [f"Estimated from {_sf['data']['support']['nDrives']} drives on {_sf['data']['support']['nDays']} days",
              f"{_q1['estimate']:.4f}; fractional {_sf['Q1']['fractionalSlopePerC']['estimate']:.4f}; across the sensitivities", f"[{_q1['ci95'][0]:.4f}, {_q1['ci95'][1]:.4f}]",
-             f"consumption slope band {_pr['lo']:.3f} / {_pr['mid']:.3f} / {_pr['hi']:.3f}",
              f"{_q2['estimate']:.3f}; across the sensitivities", f"[{_q2['ci95'][0]:.3f}, {_q2['ci95'][1]:.3f}]",
              f"{_q3['tauH']:.2f} h; across the sensitivities", f"[{_q3['ci95'][0]:.2f}, {_q3['ci95'][1]:.2f}] h",
              f"{_ho['skillVsBetterReference']['estimate']:.3f}; skill = 1 - MAE model / MAE reference; MAE {_ho['maeModelC']:.2f} deg C vs persistence {_ho['maePersistenceC']:.2f}, full relaxation {_ho['maeFullRelaxationC']:.2f}",
-             "A positive value means colder drives use more battery Ah per km", "interval overlaps the prior band", "pair gaps of"]
+             "A positive value means colder drives use more battery Ah per km"]      # M852: the M28 prior band, its overlap statement and the retention-band gaps are no longer displayed
     _miss = [x for x in _need if x not in _th]
-    ok("A7 M685 seasonal-fits display: support counts, Q1 to Q3 estimates and intervals, the M28 prior band and the held-out skill equal seasonalFits", not _miss, f"missing: {_miss[:3]}")
+    ok("A7 M685 seasonal-fits display: support counts, Q1 to Q3 estimates and intervals, and the held-out skill equal seasonalFits (the M28 prior rows were removed in M852)", not _miss, f"missing: {_miss[:3]}")
     ok("A7 M685 display: associations not effects, Q4 not displayed, sampling variability only",
        "never temperature effects" in _th and "(Q4) is not displayed" in _th and "no coverage study" in _th and "exposure index is not a life" not in _th)
 

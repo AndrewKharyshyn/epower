@@ -265,6 +265,7 @@ jobs:
           python tests/synthetic/test_m852_allyear_mix.py
           python tests/synthetic/test_m852_allyear_exposure.py
           python tests/synthetic/test_m852_stage0.py
+          python tests/synthetic/test_m852_display.py
           python tests/synthetic/test_engine_on_rule_block.py
           python tests/synthetic/test_engine_on_rule_cohort.py
           python tests/synthetic/test_engine_on_wave3_evidence.py
