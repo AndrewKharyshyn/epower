@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-08T18:40:39+00:00",
- "changelog_head": "## M864 (2026-12-08): N-11 step 2: decimation resolution bracket b for the powerDuration percentiles (fast and slow strata; additive leaf, parent stamp untouched; display later)",
+ "generated_utc": "2026-12-08T20:51:19+00:00",
+ "changelog_head": "## M866 (2026-12-08): Display of the M864 decimation resolution bracket (p95, fast-polled group) in the Observed Power Demand section (display only; no payload change)",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "8f360dc4",
+  "head": "69faa2de",
   "dirty": true
  },
  "python": "3.12.10"
