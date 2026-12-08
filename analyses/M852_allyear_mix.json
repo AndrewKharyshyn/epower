@@ -412,9 +412,27 @@
    }
   }
  },
- "sensitivityS1_realKmWeights": null,
+ "sensitivityS1_realKmWeights": {
+  "exactPct": {
+   "city": 33.857,
+   "mixed": 8.373,
+   "highway": 57.77
+  },
+  "roundedPct": {
+   "city": 34,
+   "mixed": 8,
+   "highway": 58
+  },
+  "differenceToHeadlinePp": {
+   "city": -19.523,
+   "mixed": 0.225,
+   "highway": 19.299
+  },
+  "weights": "logged OBD km + speed-supported cloud movement outside the logs (M776 snapshot)",
+  "methodDisagreement": true
+ },
  "provenance": {
   "method": "equal weight per calendar month; day-clustered bootstrap seed 42, 4000 draws",
-  "specSha256": "a5ddadaa8254e685ff8a9a2212b4320db497dc32079e99fedd2243cb90b3fb10"
+  "specSha256": "6c37d8a0ed4f814ef25798a11f6712298b61159985a0efb0dbda5f4d8f04663e"
  }
 }

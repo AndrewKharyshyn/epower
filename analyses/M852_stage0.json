@@ -19,6 +19,10 @@
     "stationaryPct": 0,
     "tripsPerDay": 0,
     "socStart": 0,
+    "soakGapH": 0,
+    "coldStartShare": 0,
+    "shortTripShare": 0,
+    "tyreKpa": 0,
     "fastShare": 3
    },
    "finalSet": [
@@ -57,7 +61,11 @@
     "meanSpeed",
     "stationaryPct",
     "tripsPerDay",
-    "socStart"
+    "socStart",
+    "soakGapH",
+    "coldStartShare",
+    "shortTripShare",
+    "tyreKpa"
    ]
   },
   "Y1b": {
@@ -66,26 +74,30 @@
    "nDays": 141,
    "core": "C(thermal)",
    "metric": "MAE skill",
-   "outerSkillOfNestedProcedure": 0.5201506661950935,
+   "outerSkillOfNestedProcedure": 0.1762223901154356,
    "outerSkillCI95": [
-    0.36852553388193277,
-    0.6271687177851669
+    0.02655252110774624,
+    0.28731565298184797
    ],
    "inclusionFrequencyOutOf5": {
     "weekend": 0,
     "month": 1,
     "ambient": 0,
-    "meanSpeed": 5,
-    "stationaryPct": 0,
+    "meanSpeed": 0,
+    "stationaryPct": 5,
     "tripsPerDay": 0,
     "socStart": 0,
+    "soakGapH": 0,
+    "coldStartShare": 0,
+    "shortTripShare": 0,
+    "tyreKpa": 0,
     "fastShare": 0
    },
    "finalSet": [
-    "meanSpeed"
+    "stationaryPct"
    ],
    "composableInFinalSet": {
-    "meanSpeed": false
+    "stationaryPct": false
    },
    "candidates": {
     "weekend": {
@@ -109,13 +121,6 @@
      "term": "ambient",
      "holm": false
     },
-    "meanSpeed": {
-     "gain": 0.7561453834629082,
-     "p": 0.0,
-     "block": "route",
-     "term": "meanSpeed",
-     "holm": true
-    },
     "stationaryPct": {
      "gain": 0.4163205804641985,
      "p": 0.0,
@@ -123,19 +128,36 @@
      "term": "stationaryPct",
      "holm": true
     },
+    "soakGapH": {
+     "gain": -0.012731265721794173,
+     "p": 0.8765,
+     "block": "soak",
+     "term": "soakGapH",
+     "holm": false
+    },
+    "coldStartShare": {
+     "gain": 0.0241797140472415,
+     "p": 0.212,
+     "block": "soak",
+     "term": "coldStartShare",
+     "holm": false
+    },
     "fastShare": {
      "gain": 0.03698308601827725,
      "p": 0.05775,
      "block": "era",
      "term": "fastShare",
      "holm": false,
-     "gainOverSelected": -0.03234148411595811,
-     "pOverSelected": 0.99975
+     "gainOverSelected": 0.0011166585811371883,
+     "pOverSelected": 0.43925
     }
    },
    "candidatesNotTestedForOutcome": [
+    "meanSpeed",
     "tripsPerDay",
-    "socStart"
+    "socStart",
+    "shortTripShare",
+    "tyreKpa"
    ]
   },
   "Y2": {
@@ -144,10 +166,10 @@
    "nDays": 141,
    "core": "C(thermal) * hwShare",
    "metric": "MAE skill",
-   "outerSkillOfNestedProcedure": 0.6403870687019175,
+   "outerSkillOfNestedProcedure": 0.6519396297581437,
    "outerSkillCI95": [
-    0.5728689945030934,
-    0.6971233103766531
+    0.5825022364281741,
+    0.7108355214553201
    ],
    "inclusionFrequencyOutOf5": {
     "weekend": 0,
@@ -157,13 +179,19 @@
     "stationaryPct": 0,
     "tripsPerDay": 0,
     "socStart": 0,
+    "soakGapH": 0,
+    "coldStartShare": 0,
+    "shortTripShare": 5,
+    "tyreKpa": 0,
     "fastShare": 0
    },
    "finalSet": [
-    "meanSpeed"
+    "meanSpeed",
+    "shortTripShare"
    ],
    "composableInFinalSet": {
-    "meanSpeed": false
+    "meanSpeed": false,
+    "shortTripShare": false
    },
    "candidates": {
     "weekend": {
@@ -215,14 +243,42 @@
      "term": "socStart",
      "holm": false
     },
+    "soakGapH": {
+     "gain": -0.004383592044309164,
+     "p": 0.83975,
+     "block": "soak",
+     "term": "soakGapH",
+     "holm": false
+    },
+    "coldStartShare": {
+     "gain": -0.004852270469857212,
+     "p": 0.67875,
+     "block": "soak",
+     "term": "coldStartShare",
+     "holm": false
+    },
+    "shortTripShare": {
+     "gain": 0.21464189751522095,
+     "p": 0.0,
+     "block": "soak",
+     "term": "shortTripShare",
+     "holm": true
+    },
+    "tyreKpa": {
+     "gain": -0.007412696473587285,
+     "p": 0.81675,
+     "block": "own",
+     "term": "tyreKpa",
+     "holm": false
+    },
     "fastShare": {
      "gain": -0.03556635340973521,
      "p": 0.992,
      "block": "era",
      "term": "fastShare",
      "holm": false,
-     "gainOverSelected": -0.02751685659060411,
-     "pOverSelected": 0.9965
+     "gainOverSelected": -0.03919473878088699,
+     "pOverSelected": 0.99975
     }
    },
    "candidatesNotTestedForOutcome": []
@@ -233,10 +289,10 @@
    "nDays": 141,
    "core": "C(thermal) * hwShare",
    "metric": "MAE skill",
-   "outerSkillOfNestedProcedure": 0.6404005283737967,
+   "outerSkillOfNestedProcedure": 0.6519483321514554,
    "outerSkillCI95": [
-    0.5728899508160148,
-    0.6971414669060289
+    0.5825108797048067,
+    0.7108491255294501
    ],
    "inclusionFrequencyOutOf5": {
     "weekend": 0,
@@ -246,13 +302,19 @@
     "stationaryPct": 0,
     "tripsPerDay": 0,
     "socStart": 0,
+    "soakGapH": 0,
+    "coldStartShare": 0,
+    "shortTripShare": 5,
+    "tyreKpa": 0,
     "fastShare": 0
    },
    "finalSet": [
-    "meanSpeed"
+    "meanSpeed",
+    "shortTripShare"
    ],
    "composableInFinalSet": {
-    "meanSpeed": false
+    "meanSpeed": false,
+    "shortTripShare": false
    },
    "candidates": {
     "weekend": {
@@ -304,14 +366,42 @@
      "term": "socStart",
      "holm": false
     },
+    "soakGapH": {
+     "gain": -0.0043858490704257415,
+     "p": 0.83975,
+     "block": "soak",
+     "term": "soakGapH",
+     "holm": false
+    },
+    "coldStartShare": {
+     "gain": -0.004857720320300124,
+     "p": 0.67875,
+     "block": "soak",
+     "term": "coldStartShare",
+     "holm": false
+    },
+    "shortTripShare": {
+     "gain": 0.2146449256721908,
+     "p": 0.0,
+     "block": "soak",
+     "term": "shortTripShare",
+     "holm": true
+    },
+    "tyreKpa": {
+     "gain": -0.007418605037882277,
+     "p": 0.817,
+     "block": "own",
+     "term": "tyreKpa",
+     "holm": false
+    },
     "fastShare": {
      "gain": -0.035571674513182834,
      "p": 0.992,
      "block": "era",
      "term": "fastShare",
      "holm": false,
-     "gainOverSelected": -0.027526518335425992,
-     "pOverSelected": 0.9965
+     "gainOverSelected": -0.039196719032298925,
+     "pOverSelected": 0.99975
     }
    },
    "candidatesNotTestedForOutcome": []
@@ -322,10 +412,10 @@
    "nDays": 141,
    "core": "C(thermal)",
    "metric": "MAE skill",
-   "outerSkillOfNestedProcedure": 0.023547999991805648,
+   "outerSkillOfNestedProcedure": 0.02156216919073588,
    "outerSkillCI95": [
-    -0.09087420194543304,
-    0.11842273179727775
+    -0.09522074167244235,
+    0.11872672239511638
    ],
    "inclusionFrequencyOutOf5": {
     "weekend": 0,
@@ -335,6 +425,10 @@
     "stationaryPct": 4,
     "tripsPerDay": 0,
     "socStart": 0,
+    "soakGapH": 0,
+    "coldStartShare": 1,
+    "shortTripShare": 0,
+    "tyreKpa": 0,
     "fastShare": 0
    },
    "finalSet": [
@@ -372,6 +466,20 @@
      "term": "stationaryPct",
      "holm": true
     },
+    "soakGapH": {
+     "gain": -0.00693059098635615,
+     "p": 0.667,
+     "block": "soak",
+     "term": "soakGapH",
+     "holm": false
+    },
+    "coldStartShare": {
+     "gain": 0.06477039116015629,
+     "p": 0.046,
+     "block": "soak",
+     "term": "coldStartShare",
+     "holm": false
+    },
     "fastShare": {
      "gain": 0.010881876813897165,
      "p": 0.2785,
@@ -385,18 +493,18 @@
    "candidatesNotTestedForOutcome": [
     "meanSpeed",
     "tripsPerDay",
-    "socStart"
+    "socStart",
+    "shortTripShare",
+    "tyreKpa"
    ]
   }
  },
  "notAvailable": [
-  "cloud factors (cloud_store absent)",
-  "tyre pressure (no payload key)",
-  "public-holiday table (dropped from the candidates, spec section 20)",
-  "soak and warm-up day features (carried as the fitted Q2 / Q3 inputs, not selected here)"
+  "cloud grade shares and load proxy (carried class-level blocks, no day-level series on disk)",
+  "public-holiday table (dropped from the candidates, spec section 20)"
  ],
  "provenance": {
-  "specSha256": "8b81126e0d282e1a2d14ab6eb56e97fbaf36a08d14ef9b7da7de25ab970e7169",
+  "specSha256": "6c37d8a0ed4f814ef25798a11f6712298b61159985a0efb0dbda5f4d8f04663e",
   "supportedMonths": [
    6,
    7,

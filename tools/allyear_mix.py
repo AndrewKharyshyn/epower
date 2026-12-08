@@ -165,7 +165,35 @@ def ci(x):
     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
 
 
-def build(sc, a1_means=None):
+CLOUD_MONTHLY = os.path.join(ROOT, "analyses", "M776_cloud_monthly.json")
+CLOUD_MONTHLY_SHA256 = "7dd3227f8b6da5165cf03c8b78a822e3761480f703efa830d66925ee72a913e0"
+S1_ESCALATE_PP = 5.0
+
+
+def real_km_by_month(path=CLOUD_MONTHLY, check=True):
+    """real monthly km = logged OBD km + speed-supported cloud movement outside the logs (registered M776 snapshot, pinned)."""
+    raw = open(path, "rb").read()
+    if check and hashlib.sha256(raw).hexdigest() != CLOUD_MONTHLY_SHA256:
+        raise SystemExit("STOP: cloud monthly snapshot sha256 mismatch")
+    j = json.loads(raw.decode("utf-8"))
+    out = {}
+    for r in j["months"]:
+        if not (len(str(r["month"])) == 7 and str(r["month"])[4] == "-"):
+            continue                                                  # the "month unknown" bucket carries no calendar month
+        out[int(str(r["month"])[5:7])] = float(r["obdKm"]) + float(r["cloudOutsideKm"])
+    return out
+
+
+def s1_real_km_mix(month_mix, real_km):
+    """sensitivity S1: all-year mix with each supported month weighted by its real monthly km."""
+    ms = [m for m in month_mix if m in real_km and real_km[m] > 0]
+    if not ms:
+        return None
+    w = np.array([real_km[m] for m in ms], float)
+    return np.sum([wi * month_mix[m] for wi, m in zip(w, ms)], axis=0) / w.sum()
+
+
+def build(sc, a1_means=None, real_km=None):
     d = eligible(sc)
     means = a1_means if a1_means is not None else kyiv_monthly_means()
     seasons = month_seasons(means)
@@ -192,7 +220,15 @@ def build(sc, a1_means=None):
                           "unobservedCalendarShare": round(comp["unobservedCalendarShare"], 4),
                           "headlineRangeOnly": bool(comp["unobservedCalendarShare"] > GAP_BOUND),
                           "bracketPct": {"lo": dict(zip(CLASSES, np.round(lo, 3).tolist())), "hi": dict(zip(CLASSES, np.round(hi, 3).tolist()))}}
-    out["sensitivityS1_realKmWeights"] = None
+    s1 = None
+    if real_km is not None and comp["allYear"] is not None:
+        mix1 = s1_real_km_mix(month_mix, real_km)
+        if mix1 is not None:
+            diff = {c: float(mix1[i] - comp["allYear"][i]) for i, c in enumerate(CLASSES)}
+            s1 = {"exactPct": dict(zip(CLASSES, np.round(mix1, 3).tolist())), "roundedPct": largest_remainder(dict(zip(CLASSES, mix1))),
+                  "differenceToHeadlinePp": {c: round(v, 3) for c, v in diff.items()}, "weights": "logged OBD km + speed-supported cloud movement outside the logs (M776 snapshot)",
+                  "methodDisagreement": bool(max(abs(v) for v in diff.values()) > S1_ESCALATE_PP)}
+    out["sensitivityS1_realKmWeights"] = s1
     out["provenance"] = {"method": "equal weight per calendar month; day-clustered bootstrap seed 42, 4000 draws", "specSha256": hashlib.sha256(open(SPEC, "rb").read()).hexdigest()}
     return out
 
@@ -204,7 +240,7 @@ def main(argv):
         print(json.dumps({str(m): v for m, v in support_table(d).items()}, indent=1))
         return 0
     if "--build" in argv:
-        res = build(sc)
+        res = build(sc, real_km=real_km_by_month())
         with open(OUT, "w", encoding="utf-8", newline="\n") as f:
             json.dump(res, f, indent=1, ensure_ascii=False)
         print("wrote", OUT)

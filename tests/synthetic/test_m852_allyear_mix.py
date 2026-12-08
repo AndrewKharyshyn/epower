@@ -93,6 +93,18 @@ def test_bootstrap_deterministic_and_covers_point():
     assert all(lo[c] <= ay["exactPct"][c] + 1e-6 <= hi[c] + 2e-6 for c in A.CLASSES)
 
 
+def test_s1_real_km_weights_known_answer():
+    mm = {6: np.array([80.0, 10.0, 10.0]), 7: np.array([40.0, 10.0, 50.0])}
+    s1 = A.s1_real_km_mix(mm, {6: 3000.0, 7: 1000.0})
+    assert np.allclose(s1, [70.0, 10.0, 20.0])                       # 3:1 km weights
+    assert A.s1_real_km_mix(mm, {}) is None
+
+
+def test_cloud_snapshot_pinned():
+    km = A.real_km_by_month()
+    assert km[6] > 0 and set(km) >= {5, 6, 7}
+
+
 if __name__ == "__main__":
     n = 0
     for k, v in sorted(globals().items()):

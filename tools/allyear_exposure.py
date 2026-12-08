@@ -120,7 +120,7 @@ def ci(x):
     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
 
 
-def build(d, first, last, a1_means=None):
+def build(d, first, last, a1_means=None, cloud_km=None):
     means = a1_means if a1_means is not None else AM.kyiv_monthly_means()
     seasons = AM.month_seasons(means)
     sc = pd.DataFrame({"date": d["date"], "drive_type": d["drive_type"], "distance_km": d["distance_km"], "ens_outlier_v2": False})
@@ -150,17 +150,32 @@ def build(d, first, last, a1_means=None):
     sd = {k: stress({q: ann_d[q] for q in QS}, W_PLATING[k], W_HOT[k]) for k in ("lo", "mid", "hi")}
     sp = {k: float(stress(ann, W_PLATING[k], W_HOT[k])) for k in ("lo", "mid", "hi")}
     res["stressIndex"] = {k: {"point": sp[k], "ci95": ci(sd[k])} for k in sp}
+    if cloud_km is not None:
+        # sensitivity S2: km per calendar day including speed-supported cloud movement outside the logs (energy and FCE of that movement are unknown)
+        v2 = {}
+        for m in point:
+            v = dict(point[m]); v["km"] = v["km"] + cloud_km.get(m, 0.0) / n[m]; v2[m] = v
+        a2, _ = annual_from_months(v2, support, seasons)
+        res["sensitivityS2_kmInclCloudOutside"] = {"annualKm": float(a2["km"]), "note": "adds registered cloud movement outside the OBD logs (M776 snapshot); energy, FCE and hours of that movement are not estimated"}
     res["stressIndex"]["note"] = "generic-weight stress index (not fitted to this pack); 1.00 = all drive time at weight 1; no years, no parked hours, no Arrhenius term"
     res["monthly"] = {str(m): {q: float(point[m][q]) for q in QS} for m in point if support[m]["supported"]}
     res["rates"] = {"gross_kWh_per_100km": {q: None for q in ()}}
     return res
 
 
+def cloud_outside_km(path=AM.CLOUD_MONTHLY):
+    raw = open(path, "rb").read()
+    if hashlib.sha256(raw).hexdigest() != AM.CLOUD_MONTHLY_SHA256:
+        raise SystemExit("STOP: cloud monthly snapshot sha256 mismatch")
+    return {int(str(r["month"])[5:7]): float(r["cloudOutsideKm"]) for r in json.loads(raw.decode("utf-8"))["months"]
+            if len(str(r["month"])) == 7 and str(r["month"])[4] == "-"}
+
+
 def main(argv):
     d = load()
     first, last = d["date"].min(), d["date"].max()
     if "--build" in argv:
-        res = build(d, first, last)
+        res = build(d, first, last, cloud_km=cloud_outside_km())
         res["provenance"] = {"window": [first, last], "masterMd5": hashlib.md5(open(MASTER, "rb").read()).hexdigest(),
                              "specSha256": hashlib.sha256(open(AM.SPEC, "rb").read()).hexdigest(), "method": "equal weight per calendar month; calendar-day bootstrap seed 42, 4000 draws",
                              "years": sorted(set(pd.to_datetime(d["date"]).dt.year.astype(int)))}

@@ -30,10 +30,14 @@ CANDIDATES = {
     "weekend":      ("weekend", "cat", "own", True, ()),
     "month":        ("C(month)", "cat", "season", True, ()),
     "ambient":      ("ambient", "num", "season", True, ("Y1a",)),
-    "meanSpeed":    ("meanSpeed", "num", "route", False, ("Y1a", "Y4")),
+    "meanSpeed":    ("meanSpeed", "num", "route", False, ("Y1a", "Y1b", "Y4")),
     "stationaryPct": ("stationaryPct", "num", "route", False, ("Y1a",)),
     "tripsPerDay":  ("tripsPerDay", "num", "route", False, ("Y1a", "Y1b", "Y4")),
     "socStart":     ("socStart", "num", "own", False, ("Y1a", "Y1b", "Y4")),
+    "soakGapH":     ("soakGapH", "num", "soak", False, ("Y1a",)),
+    "coldStartShare": ("coldStartShare", "num", "soak", False, ("Y1a",)),
+    "shortTripShare": ("shortTripShare", "num", "soak", False, ("Y1a", "Y1b", "Y4")),
+    "tyreKpa":      ("tyreKpa", "num", "own", False, ("Y1a", "Y1b", "Y4")),
     "fastShare":    ("fastShare", "num", "era", False, ()),
 }
 OUTCOMES = {
@@ -43,15 +47,32 @@ OUTCOMES = {
     "Y3":  {"y": "y3", "kind": "gamma", "core": "C(thermal) * hwShare", "rows": "rate", "w": "km1"},
     "Y4":  {"y": "driveH", "kind": "gamma", "core": "C(thermal)", "rows": "drive"},
 }
-ABSENT = ["cloud factors (cloud_store absent)", "tyre pressure (no payload key)", "public-holiday table (dropped from the candidates, spec section 20)",
-          "soak and warm-up day features (carried as the fitted Q2 / Q3 inputs, not selected here)"]
+ABSENT = ["cloud grade shares and load proxy (carried class-level blocks, no day-level series on disk)", "public-holiday table (dropped from the candidates, spec section 20)"]
+COLD_START_GAP_H = 6.0
+SHORT_TRIP_KM = 5.0
 
 
-def build_days(master_path=None, sdm_path=None, cad_path=None):
+def add_gap(d):
+    """hours parked before each drive (previous drive end to this start, over ALL master rows in time order)."""
+    d = d.copy()
+    st = pd.to_datetime(d["date"] + " " + d["time_start"], errors="coerce")
+    en = pd.to_datetime(d["date"] + " " + d["time_end"], errors="coerce")
+    en = en.where(en >= st, en + pd.Timedelta(days=1))
+    o = np.argsort(st.values)
+    gap = np.full(len(d), np.nan)
+    sts, ens = st.values[o], en.values[o]
+    g = (sts[1:] - ens[:-1]) / np.timedelta64(1, "h")
+    gap[o[1:]] = np.where(g >= 0, g, np.nan)
+    d["gap_h"] = gap
+    return d
+
+
+def build_days(master_path=None, sdm_path=None, cad_path=None, tyre_path=None):
     master_path = master_path or os.path.join(ROOT, "drive_master.csv")
     sdm_path = sdm_path or os.path.join(ROOT, "seasonal_drive_master.csv")
     cad_path = cad_path or os.path.join(ROOT, "cadence_regime.csv")
     d = pd.read_csv(master_path, encoding="utf-8")
+    d = add_gap(d)
     d["ens_outlier_v2"] = d["ens_outlier_v2"].map(lambda v: str(v).strip().lower() in ("true", "1", "1.0"))
     d["distance_km"] = pd.to_numeric(d["distance_km"], errors="coerce")
     d = d[(~d["ens_outlier_v2"]) & d["drive_type"].isin(AM.CLASS_OF) & (d["distance_km"] > 0)].copy()
@@ -69,11 +90,23 @@ def build_days(master_path=None, sdm_path=None, cad_path=None):
     d["spd_w"] = pd.to_numeric(d["speed_mean"], errors="coerce").fillna(0) * d["distance_km"]
     d["stat_w"] = pd.to_numeric(d["stationary_pct"], errors="coerce").fillna(0) * d["dur_h"]
     d["soc"] = pd.to_numeric(d["soc_start"], errors="coerce")
+    d["cold"] = np.where(d["gap_h"].notna(), (d["gap_h"] >= COLD_START_GAP_H).astype(float), np.nan)
+    d["short"] = (d["distance_km"] < SHORT_TRIP_KM).astype(float)
+    tp = tyre_path if tyre_path is not None else os.path.join(ROOT, "analyses", "M733_tyre_snapshots.csv")
+    if os.path.exists(tp):
+        ty = pd.read_csv(tp, encoding="utf-8")
+        ty["tyre"] = ty[["fl_kpa", "fr_kpa", "rl_kpa", "rr_kpa"]].mean(axis=1)
+        d = d.merge(ty.groupby("file")["tyre"].mean().reset_index(), on="file", how="left")
+    else:
+        d["tyre"] = np.nan
     g = d.groupby("date")
     day = pd.DataFrame({"km": g["distance_km"].sum(), "km1": g["km1"].sum(), "gross1": g["gross1"].sum(), "fce1": g["fce1"].sum(),
                         "hwkm": g["hwkm"].sum(), "driveH": g["dur_h"].sum(), "spd_w": g["spd_w"].sum(), "stat_w": g["stat_w"].sum(),
                         "tripsPerDay": g.size(), "fastShare": g["fast"].mean(), "socStart": g["soc"].mean(),
-                        "ambient": g["ambient_time_mean_c"].mean()})
+                        "ambient": g["ambient_time_mean_c"].mean(), "coldStartShare": g["cold"].mean(), "shortTripShare": g["short"].mean(),
+                        "tyreKpa": g["tyre"].mean()})
+    first = d.sort_values("time_start").groupby("date").first()["gap_h"]
+    day["soakGapH"] = first.clip(upper=72.0)
     thermal = d.groupby(["date", "thermal_regime"])["distance_km"].sum().reset_index().sort_values("distance_km", ascending=False).drop_duplicates("date").set_index("date")["thermal_regime"]
     day["thermal"] = thermal
     full = pd.DataFrame(index=pd.date_range(d["date"].min(), d["date"].max(), freq="D").strftime("%Y-%m-%d"))

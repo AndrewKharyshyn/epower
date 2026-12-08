@@ -68,6 +68,26 @@ def test_excluded_candidates_per_outcome():
     assert "meanSpeed" in r["candidatesNotTestedForOutcome"] and "tripsPerDay" in r["candidatesNotTestedForOutcome"]
 
 
+def test_gap_feature_known_answer():
+    d = pd.DataFrame({"date": ["2026-06-01", "2026-06-01", "2026-06-02"], "time_start": ["08:00:00.000", "12:00:00.000", "07:00:00.000"],
+                      "time_end": ["08:30:00.000", "12:30:00.000", "07:20:00.000"]})
+    g = S.add_gap(d)["gap_h"].values
+    assert np.isnan(g[0])
+    assert abs(g[1] - 3.5) < 1e-9 and abs(g[2] - 18.5) < 1e-9
+
+
+def test_coverage_rule_rejects_sparse_factor():
+    day = synth_days()
+    day["tyreKpa"] = np.where(np.arange(len(day)) % 2 == 0, 240.0, np.nan)      # 50 % coverage
+    r = S.run_outcome(day, "Y2")
+    assert r["candidates"]["tyreKpa"].get("reason") == "coverage" and "tyreKpa" not in r["finalSet"]
+
+
+def test_new_candidates_exclusions():
+    r = S.run_outcome(synth_days().assign(soakGapH=1.0, coldStartShare=0.5, shortTripShare=0.5, tyreKpa=240.0), "Y1b")
+    assert "meanSpeed" in r["candidatesNotTestedForOutcome"] and "shortTripShare" in r["candidatesNotTestedForOutcome"]
+
+
 if __name__ == "__main__":
     n = 0
     for k, v in sorted(globals().items()):
