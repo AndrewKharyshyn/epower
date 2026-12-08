@@ -1624,6 +1624,21 @@
    ]
   },
   {
+   "id": "allyear_model",
+   "title": "M852 (spec analyses/M852_spec.md, frozen 2026-12-08): All-year model, rolling: rerun allyear_mix, allyear_exposure and allyear_stage0 on the live master and splice the additive payload key allYearModel + stamp (tools/allyear_stage.py); rules frozen, never retuned; months supported change with the corpus (gap rule, range-only below 80 % observed calendar months); needs analyses/M852_kyiv_monthly_1991_2025.csv and the pinned M776 cloud snapshot",
+   "cmd": [
+    "python3",
+    "tools/allyear_stage.py"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M852_allyear_mix.json",
+    "analyses/M852_allyear_exposure.json",
+    "analyses/M852_stage0.json"
+   ]
+  },
+  {
    "id": "stamp_basis",
    "title": "M422: artifact-stamp basis fields (includedInReleaseAt / computedAt / inputBasis, carried-block status) derived from the blocks' own fields; must run BEFORE leaf_guard (the arrays build recreates every stamp, so the M419 fields would otherwise be reported as 743 lost leaves); idempotent, writes only /_artifactStamps; restamp_ingest runs it again after re-issuing stamps",
    "cmd": [

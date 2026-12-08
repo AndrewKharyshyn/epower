@@ -23,7 +23,7 @@ assert 'replace("-inf","+")' in jsx and "24-inf h" in [b["bin"] for b in A["heat
 assert re.sub(r"^(\d+)-inf h$", r"\1 h or more", "24-inf h") == "24 h or more"
 
 # F27: the comparison rows carry the new label; the old label is gone from the source
-assert "Earlier assumption (M28)" not in jsx and jsx.count("All-year model (M28) input assumption (not fitted here)") >= 1
+assert "Earlier assumption (M28)" not in jsx and "input assumption (not fitted here)" not in jsx      # M852 superseded the M851 label: the comparison rows were removed
 
 # F32: ratio from bound counts only (hp 25,340 / 27,829; kW 18,764 / 34,654), no interval, caption names no contrast
 byE = A["headroomUtilization"]["ceiling"]["byEra"]

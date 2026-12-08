@@ -2807,7 +2807,7 @@ def _fade_modes(dm, cyc, seasonal, power_fade):
                      'climaticStress': bool(p.get('climaticStress', False)),
                      'crossingYr': _cross(p['accumulated'], p['rate'])})
     if seasonal and seasonal.get('rate') and seasonal.get('accumulated'):
-        rows.append({'label': 'All-year model (M28)', 'color': '#ec4899',
+        rows.append({'label': 'Earlier assumption-based all-year scenario', 'color': '#ec4899',
                      'primary': False,
                      'basis': ('seasonal re-weighting of the same estimated per-class '
                                'intensities over Kyiv climate normals; the cold '

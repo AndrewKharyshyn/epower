@@ -1,0 +1,582 @@
+{
+ "outcomes": {
+  "Y1a": {
+   "outcome": "Y1a",
+   "n": 183,
+   "nDays": 183,
+   "core": "C(season)",
+   "metric": "Brier skill",
+   "outerSkillOfNestedProcedure": 0.12560573538069925,
+   "outerSkillCI95": [
+    0.050602289532159485,
+    0.18905374451002704
+   ],
+   "inclusionFrequencyOutOf5": {
+    "weekend": 0,
+    "month": 0,
+    "ambient": 0,
+    "meanSpeed": 0,
+    "stationaryPct": 0,
+    "tripsPerDay": 0,
+    "socStart": 0,
+    "soakGapH": 0,
+    "coldStartShare": 0,
+    "shortTripShare": 0,
+    "tyreKpa": 0,
+    "fastShare": 3
+   },
+   "finalSet": [
+    "fastShare"
+   ],
+   "nOuterFitFailures": 0,
+   "composableInFinalSet": {
+    "fastShare": false
+   },
+   "candidates": {
+    "weekend": {
+     "gain": 0.0009414002571783058,
+     "p": 0.477,
+     "block": "own",
+     "term": "weekend",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "month": {
+     "gain": -0.10872254855366963,
+     "p": 0.86175,
+     "block": "season",
+     "term": "C(month)",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "fastShare": {
+     "gain": 0.12293411750796213,
+     "p": 0.00325,
+     "block": "era",
+     "term": "fastShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": true,
+     "gainOverSelected": 0.12293411750796213,
+     "pOverSelected": 0.00325
+    }
+   },
+   "candidatesNotTestedForOutcome": [
+    "ambient",
+    "meanSpeed",
+    "stationaryPct",
+    "tripsPerDay",
+    "socStart",
+    "soakGapH",
+    "coldStartShare",
+    "shortTripShare",
+    "tyreKpa"
+   ]
+  },
+  "Y1b": {
+   "outcome": "Y1b",
+   "n": 141,
+   "nDays": 141,
+   "core": "C(thermal)",
+   "metric": "MAE skill",
+   "outerSkillOfNestedProcedure": -0.2020029941008576,
+   "outerSkillCI95": [
+    -0.4137573695386255,
+    -0.06187339936274702
+   ],
+   "inclusionFrequencyOutOf5": {
+    "weekend": 0,
+    "month": 1,
+    "ambient": 0,
+    "meanSpeed": 0,
+    "stationaryPct": 0,
+    "tripsPerDay": 0,
+    "socStart": 0,
+    "soakGapH": 0,
+    "coldStartShare": 0,
+    "shortTripShare": 0,
+    "tyreKpa": 0,
+    "fastShare": 0
+   },
+   "finalSet": [],
+   "nOuterFitFailures": 0,
+   "composableInFinalSet": {},
+   "candidates": {
+    "weekend": {
+     "gain": 0.008364222745889367,
+     "p": 0.417,
+     "block": "own",
+     "term": "weekend",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "month": {
+     "gain": 0.10613003613432087,
+     "p": 0.044,
+     "block": "season",
+     "term": "C(month)",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "ambient": {
+     "gain": -0.1617903346309541,
+     "p": 0.97125,
+     "block": "season",
+     "term": "ambient",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "soakGapH": {
+     "gain": -0.012731265721794173,
+     "p": 0.8765,
+     "block": "soak",
+     "term": "soakGapH",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "coldStartShare": {
+     "gain": 0.0241797140472415,
+     "p": 0.212,
+     "block": "soak",
+     "term": "coldStartShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "fastShare": {
+     "gain": 0.03698308601827725,
+     "p": 0.05775,
+     "block": "era",
+     "term": "fastShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false,
+     "gainOverSelected": 0.03698308601827725,
+     "pOverSelected": 0.05775
+    }
+   },
+   "candidatesNotTestedForOutcome": [
+    "meanSpeed",
+    "stationaryPct",
+    "tripsPerDay",
+    "socStart",
+    "shortTripShare",
+    "tyreKpa"
+   ]
+  },
+  "Y2": {
+   "outcome": "Y2",
+   "n": 141,
+   "nDays": 141,
+   "core": "C(thermal) * hwShare",
+   "metric": "MAE skill",
+   "outerSkillOfNestedProcedure": 0.6519396297581437,
+   "outerSkillCI95": [
+    0.5825022364281741,
+    0.7108355214553201
+   ],
+   "inclusionFrequencyOutOf5": {
+    "weekend": 0,
+    "month": 0,
+    "ambient": 0,
+    "meanSpeed": 5,
+    "stationaryPct": 0,
+    "tripsPerDay": 0,
+    "socStart": 0,
+    "soakGapH": 0,
+    "coldStartShare": 0,
+    "shortTripShare": 5,
+    "tyreKpa": 0,
+    "fastShare": 0
+   },
+   "finalSet": [
+    "meanSpeed",
+    "shortTripShare"
+   ],
+   "nOuterFitFailures": 0,
+   "composableInFinalSet": {
+    "meanSpeed": false,
+    "shortTripShare": false
+   },
+   "candidates": {
+    "weekend": {
+     "gain": -0.009516774714452834,
+     "p": 0.81775,
+     "block": "own",
+     "term": "weekend",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "month": {
+     "gain": 0.01005910404731805,
+     "p": 0.33375,
+     "block": "season",
+     "term": "C(month)",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "ambient": {
+     "gain": -0.003972084378948231,
+     "p": 0.7555,
+     "block": "season",
+     "term": "ambient",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "meanSpeed": {
+     "gain": 0.41206858075903385,
+     "p": 0.0,
+     "block": "route",
+     "term": "meanSpeed",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": true
+    },
+    "stationaryPct": {
+     "gain": 0.14956703185387926,
+     "p": 0.0,
+     "block": "route",
+     "term": "stationaryPct",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": true
+    },
+    "tripsPerDay": {
+     "gain": -0.0042477651200587396,
+     "p": 0.77,
+     "block": "route",
+     "term": "tripsPerDay",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "socStart": {
+     "gain": -0.009681689615109844,
+     "p": 0.9085,
+     "block": "own",
+     "term": "socStart",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "soakGapH": {
+     "gain": -0.004383592044309164,
+     "p": 0.83975,
+     "block": "soak",
+     "term": "soakGapH",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "coldStartShare": {
+     "gain": -0.004852270469857212,
+     "p": 0.67875,
+     "block": "soak",
+     "term": "coldStartShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "shortTripShare": {
+     "gain": 0.21464189751522095,
+     "p": 0.0,
+     "block": "soak",
+     "term": "shortTripShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": true
+    },
+    "tyreKpa": {
+     "gain": -0.007412696473587285,
+     "p": 0.81675,
+     "block": "own",
+     "term": "tyreKpa",
+     "coverage": 0.8014,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "fastShare": {
+     "gain": -0.03556635340973521,
+     "p": 0.992,
+     "block": "era",
+     "term": "fastShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false,
+     "gainOverSelected": -0.03919473878088699,
+     "pOverSelected": 0.99975
+    }
+   },
+   "candidatesNotTestedForOutcome": []
+  },
+  "Y3": {
+   "outcome": "Y3",
+   "n": 141,
+   "nDays": 141,
+   "core": "C(thermal) * hwShare",
+   "metric": "MAE skill",
+   "outerSkillOfNestedProcedure": 0.6519483321514554,
+   "outerSkillCI95": [
+    0.5825108797048067,
+    0.7108491255294501
+   ],
+   "inclusionFrequencyOutOf5": {
+    "weekend": 0,
+    "month": 0,
+    "ambient": 0,
+    "meanSpeed": 5,
+    "stationaryPct": 0,
+    "tripsPerDay": 0,
+    "socStart": 0,
+    "soakGapH": 0,
+    "coldStartShare": 0,
+    "shortTripShare": 5,
+    "tyreKpa": 0,
+    "fastShare": 0
+   },
+   "finalSet": [
+    "meanSpeed",
+    "shortTripShare"
+   ],
+   "nOuterFitFailures": 0,
+   "composableInFinalSet": {
+    "meanSpeed": false,
+    "shortTripShare": false
+   },
+   "candidates": {
+    "weekend": {
+     "gain": -0.009518795594844778,
+     "p": 0.81775,
+     "block": "own",
+     "term": "weekend",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "month": {
+     "gain": 0.010053216074029347,
+     "p": 0.334,
+     "block": "season",
+     "term": "C(month)",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "ambient": {
+     "gain": -0.003974693469480941,
+     "p": 0.7555,
+     "block": "season",
+     "term": "ambient",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "meanSpeed": {
+     "gain": 0.4120704230167327,
+     "p": 0.0,
+     "block": "route",
+     "term": "meanSpeed",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": true
+    },
+    "stationaryPct": {
+     "gain": 0.149580900967601,
+     "p": 0.0,
+     "block": "route",
+     "term": "stationaryPct",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": true
+    },
+    "tripsPerDay": {
+     "gain": -0.004250592452165787,
+     "p": 0.77025,
+     "block": "route",
+     "term": "tripsPerDay",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "socStart": {
+     "gain": -0.009687489052898946,
+     "p": 0.909,
+     "block": "own",
+     "term": "socStart",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "soakGapH": {
+     "gain": -0.0043858490704257415,
+     "p": 0.83975,
+     "block": "soak",
+     "term": "soakGapH",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "coldStartShare": {
+     "gain": -0.004857720320300124,
+     "p": 0.67875,
+     "block": "soak",
+     "term": "coldStartShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "shortTripShare": {
+     "gain": 0.2146449256721908,
+     "p": 0.0,
+     "block": "soak",
+     "term": "shortTripShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": true
+    },
+    "tyreKpa": {
+     "gain": -0.007418605037882277,
+     "p": 0.817,
+     "block": "own",
+     "term": "tyreKpa",
+     "coverage": 0.8014,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "fastShare": {
+     "gain": -0.035571674513182834,
+     "p": 0.992,
+     "block": "era",
+     "term": "fastShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false,
+     "gainOverSelected": -0.039196719032298925,
+     "pOverSelected": 0.99975
+    }
+   },
+   "candidatesNotTestedForOutcome": []
+  },
+  "Y4": {
+   "outcome": "Y4",
+   "n": 141,
+   "nDays": 141,
+   "core": "C(thermal)",
+   "metric": "MAE skill",
+   "outerSkillOfNestedProcedure": -0.10378106655853508,
+   "outerSkillCI95": [
+    -0.20708754486088915,
+    -0.021596225835795187
+   ],
+   "inclusionFrequencyOutOf5": {
+    "weekend": 0,
+    "month": 0,
+    "ambient": 0,
+    "meanSpeed": 0,
+    "stationaryPct": 0,
+    "tripsPerDay": 0,
+    "socStart": 0,
+    "soakGapH": 0,
+    "coldStartShare": 1,
+    "shortTripShare": 0,
+    "tyreKpa": 0,
+    "fastShare": 0
+   },
+   "finalSet": [],
+   "nOuterFitFailures": 0,
+   "composableInFinalSet": {},
+   "candidates": {
+    "weekend": {
+     "gain": -0.0017940462900750047,
+     "p": 0.51375,
+     "block": "own",
+     "term": "weekend",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "month": {
+     "gain": 0.018708638051367566,
+     "p": 0.35025,
+     "block": "season",
+     "term": "C(month)",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "ambient": {
+     "gain": -0.060880927676439336,
+     "p": 0.953,
+     "block": "season",
+     "term": "ambient",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "soakGapH": {
+     "gain": -0.00693059098635615,
+     "p": 0.667,
+     "block": "soak",
+     "term": "soakGapH",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "coldStartShare": {
+     "gain": 0.06477039116015629,
+     "p": 0.046,
+     "block": "soak",
+     "term": "coldStartShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false
+    },
+    "fastShare": {
+     "gain": 0.010881876813897165,
+     "p": 0.2785,
+     "block": "era",
+     "term": "fastShare",
+     "coverage": 1.0,
+     "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)",
+     "holm": false,
+     "gainOverSelected": 0.010881876813897165,
+     "pOverSelected": 0.2785
+    }
+   },
+   "candidatesNotTestedForOutcome": [
+    "meanSpeed",
+    "stationaryPct",
+    "tripsPerDay",
+    "socStart",
+    "shortTripShare",
+    "tyreKpa"
+   ]
+  }
+ },
+ "notAvailable": [
+  "cloud grade shares and load proxy (carried class-level blocks, no day-level series on disk)",
+  "public-holiday table (dropped from the candidates, spec section 20)"
+ ],
+ "provenance": {
+  "specSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab",
+  "supportedMonths": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "rule": "inner-CV gain >= 2 % of baseline MAE, Holm alpha 0.05 (one-sided day bootstrap, seed 42, 4000), support floors, one per collinear block, era last; final set = chosen in >= 3 of 5 outer folds",
+  "disclosure": "selection and the full-data candidate table reuse the same days; outer-fold skill is of the nested procedure; descriptive, no article figure"
+ }
+}

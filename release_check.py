@@ -155,6 +155,20 @@ def payload_checks(arrays_path):
         newest and sla and all(newest not in ((sla.get(k) or {}).get("datesUncovered") or []) and (sla.get(k) or {}).get("nMismatched") == 0
                                for k in ("sessions", "sessionGroups")))
 
+    # (5a) M852: the All-year model block (tools/allyear_payload.py, ingestion stage allyear_model) is present, keyed to the LIVE master MD5 and to the frozen
+    #      spec text (a stale block after an ingestion, or after a spec edit without a rebuild, fails here), carries its labels, and holds no life-in-years wording.
+    aym = sa.get("allYearModel") or {}
+    _ay_prov = aym.get("provenance") or {}
+    try:
+        _ay_master = hashlib.md5((Path(SRC) / "drive_master.csv").read_bytes()).hexdigest()
+        _ay_spec = hashlib.sha256((Path(SRC) / "analyses" / "M852_spec.md").read_bytes()).hexdigest()
+    except Exception:
+        _ay_master = _ay_spec = None
+    checks["All-year model block present, keyed to the live master and the frozen spec, labelled, no life-in-years wording (M852)"] = bool(
+        aym and _ay_master and _ay_prov.get("masterMd5") == _ay_master and _ay_prov.get("specSha256") == _ay_spec
+        and bool((aym.get("labels") or {}).get("mixLabel")) and bool((aym.get("labels") or {}).get("stressLabel"))
+        and not any(w in json.dumps(aym).lower() for w in ("years to end of life", "battery life", "typical year", "average driver")))
+
     # (5b) M749: the additive cloud cross-check block (tools/cloud_payload.py, ingestion stage cloud_payload) is present, carries its status, basis and the three note items, X1 stays held back, and no
     #      cloud kilometre, hour or odometer value is in it (a whole-file arrays rewrite with the stage skipped would otherwise drop the key silently).
     cc = sa.get("cloudCrossChecks") or {}
