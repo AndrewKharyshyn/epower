@@ -12,7 +12,7 @@ assert "Z.thresholds.mixPp" in body and "Z.headlineBracketInvariantAcrossSeasonV
 spec = open(os.path.join(REPO, "analyses", "M853_spec.md"), "rb").read()
 import hashlib
 assert Z["provenance"]["specSha256"] == hashlib.sha256(spec).hexdigest()
-assert open(os.path.join(REPO, "analyses", "M853_spec.sha256")).read().split()[0] == hashlib.sha256(spec).hexdigest()   # the dated hash is the spec text
+assert open(os.path.join(REPO, "analyses", "M853_spec.sha256"), encoding="utf-8").read().split()[0] == hashlib.sha256(spec).hexdigest()   # the dated hash is the spec text
 v0 = Z["variants"]["V0"]; assert abs(v0["mixExactPct"]["city"] - A["allYearModel"]["mix"]["allYear"]["exactPct"]["city"]) < 1e-9   # V0 = the headline composition point
 assert Z["headlineBracketInvariantAcrossSeasonVariants"] is True and Z["blindReproductionRequired"] == Z["anyMoveFlagFired"]
 assert Z["variants"]["V4"]["moves"]["annualMoved"][0]["quantity"] == "fce" and 1.1 < Z["variants"]["V4"]["fceRatioRatedOverLegacy"] < 1.25
