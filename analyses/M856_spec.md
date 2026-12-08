@@ -171,14 +171,14 @@ Hits per pattern over rendered tab dumps / payload strings / summary_config.json
 
 | pattern | tabs | payload | config | jsx | resulting scope |
 |---|---|---|---|---|---|
-| `pooled` | 541 | 199 | 1 | 205 | SCOPED to the four compiled payload blocks and four data-* nodes |
-| `cadence (?:independent\|free)` | 0 | 0 | 0 | 0 | GLOBAL |
-| `(?:resolves?\|discharges?) (?:the )?(?:cadence invariance check )?b6` | 0 | 0 | 0 | 0 | GLOBAL |
-| `representative` | 45 | 9 | 0 | 9 | SCOPED |
-| `typical` | 157 | 10 | 19 | 17 | SCOPED |
-| `overall true` | 0 | 0 | 0 | 0 | GLOBAL |
-| `actual level` | 0 | 0 | 0 | 0 | GLOBAL |
-| `corrected` | 122 | 24 | 10 | 16 | SCOPED |
-| `(?:trend\|gradient\|rises\|falls\|increases\|decreases) (?:with\|across\|over)` | 19 | 3 | 0 | 4 | SCOPED (compiled series only, F7) |
+| `\bpooled\b` | 541 | 199 | 1 | 205 | SCOPED to the four compiled payload blocks and four data-* nodes |
+| `\bcadence (?:independent\|free)\b` | 0 | 0 | 0 | 0 | GLOBAL |
+| `\b(?:resolves?\|discharges?) (?:the )?(?:cadence invariance check )?b6\b` | 0 | 0 | 0 | 0 | GLOBAL |
+| `\brepresentative\b` | 45 | 9 | 0 | 9 | SCOPED |
+| `\btypical\b` | 157 | 10 | 19 | 17 | SCOPED |
+| `\boverall true\b` | 0 | 0 | 0 | 0 | GLOBAL |
+| `\bactual level\b` | 0 | 0 | 0 | 0 | GLOBAL |
+| `\bcorrected\b` | 122 | 24 | 10 | 16 | SCOPED |
+| `\b(?:trend\|gradient\|rises\|falls\|increases\|decreases) (?:with\|across\|over)\b` | 19 | 3 | 0 | 4 | SCOPED (compiled series only, F7) |
 
 The ledger text of the rule in `language_gate.py` repeats this table. This ledger is part of Rev 3 and precedes the freeze hash.
