@@ -90,3 +90,4 @@ Items 1, 2 Q2 (wording in M849 D4), 4, 5 (display in M849 D2), 6 (section remove
 | Order | Milestone | Type | Content | Gate |
 |---|---|---|---|---|
 | 6 | M852 (done, PR 527, tag M852; spec `analyses/M852_spec.md`) | new analysis | "All-year model" rebuilt from logged real-use data (estimated mix by month and season, Kyiv 1991-2025 monthly means, stage-0 factor selection, exposure and a relative stress index); replaces the display of the assumption-based all-year block; rolling: recomputed at each ingestion | remaining parts (Y1-Y4, stage 0, stress index, display), blind audit, Director decision, Andrii sign-off for any article use |
+| 7 | M853 (done, PR 528, tag M853; spec `analyses/M853_spec.md` Rev 3) | execution | Registered All-year model sensitivities (V0, V2 to V8; V1 withdrawn by the owner): one table, headline invariant to the season assignment; one move flag (V4 FCE +15.6 %, reference rescale) | done |
