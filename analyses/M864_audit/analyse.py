@@ -1,5 +1,5 @@
 import pickle, json, numpy as np
-rows = pickle.load(open('analyses/M864_audit/rows.pkl', 'rb'))
+rows = pickle.load(open('analyses/M864_audit/rows.pkl', 'rb', encoding="utf-8"))
 WS = [5, 10, 30, 60, 120]; Q = [50, 90, 95, 99]
 stored = json.load(open('summary_arrays.json', encoding='utf-8'))['powerDuration']['strata']
 def vec(rs, v, W, d):
@@ -26,5 +26,5 @@ for reg, fs in (('fast', (2, 3)), ('slow', (2,))):
             hw = (ci[1] - ci[0]) / 2 if ci else None
             out[f'{reg}|{dn}|{W}'] = dict(n=len(sup), days=len({r['date'] for r in sup}), b95=round(b[2], 3), b=[round(x, 3) for x in b], nat_vs_stored=round(sdiff, 5), hw95=hw)
             print(reg, dn, W, 'n', len(sup), 'b95', round(b[2], 3), 'stored diff', round(sdiff, 5), 'hw', hw)
-json.dump(out, open('analyses/M864_audit/result.json', 'w'), encoding='utf-8') if False else json.dump(out, open('analyses/M864_audit/result.json', 'w', encoding='utf-8'), indent=1)
+json.dump(out, open('analyses/M864_audit/result.json', 'w', encoding="utf-8"), encoding='utf-8') if False else json.dump(out, open('analyses/M864_audit/result.json', 'w', encoding='utf-8'), indent=1)
 # identity: (1,0) recomputed is the native itself by construction -> check separately
