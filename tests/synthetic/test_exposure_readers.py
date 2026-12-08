@@ -17,6 +17,7 @@ ROUTED = {"compute_summary_arrays.py": "build_summary_arrays: exposure_frame() a
 LEGACY_BY_DESIGN = {
     "tools/allyear_exposure.py": "M852 (spec analyses/M852_spec.md section 22): Y3 is FCE per km from the master column fce on the legacy 2.1 kWh reference, labelled verified:false; the rated-basis variant is a registered sensitivity",
     "tools/allyear_stage0.py": "M852: stage-0 outcome Y3 reads the master fce column (legacy 2.1 kWh reference) as the same labelled quantity as allyear_exposure.py",
+    "tools/allyear_sensitivity.py": "M853: V4 re-bases FCE through tools/exposure_frame.py (the routed reader) and V7 reads the master rf_efc and fce columns as labelled registered sensitivities of the M852 All-year model",
     "tools/allyear_payload.py": "M852: names the legacy FCE reference in its labels and reads the registered result files; no exposure column is recomputed here",
     "compute_drive_summary_v6.py": "producer of the legacy master columns (the master is never rewritten)",
     "energy_uncertainty_mc.py": "Q2: the energy Monte Carlo draws are kWh / 2.1 and stay legacy, labelled",
