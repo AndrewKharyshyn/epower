@@ -1,5 +1,6 @@
 import pickle, json, numpy as np
-rows = pickle.load(open('analyses/M864_audit/rows.pkl', 'rb', encoding="utf-8"))
+import pathlib
+rows = pickle.loads(pathlib.Path('analyses/M864_audit/rows.pkl').read_bytes())
 WS = [5, 10, 30, 60, 120]; Q = [50, 90, 95, 99]
 stored = json.load(open('summary_arrays.json', encoding='utf-8'))['powerDuration']['strata']
 def vec(rs, v, W, d):
