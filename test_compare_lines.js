@@ -109,7 +109,7 @@ const polys=f=>[...f.querySelectorAll('polyline')].map(p=>p.getAttribute('points
     const t=a.seasonalCharts.charts.TorqueBySpeed.data.shoulder; t.splice(3,1); });
   P=await load(hpD); f=await frame(P,'RPM time distribution');
   if(f){ const allBins=base.seasonalCharts.charts.RpmDistribution.data.all.bins; const labs=[...f.querySelectorAll('svg text')].map(t=>t.textContent).filter(t=>allBins.includes(t));
-    const exp=allBins.filter(b=>labs.includes(b)); ok(labs.length>=6&&JSON.stringify(labs)===JSON.stringify(exp),'D: bin labels follow the All order ('+labs.length+' shown)');
+    const exp=allBins.filter(b=>labs.includes(b)); ok(labs.length>=5&&JSON.stringify(labs)===JSON.stringify(exp),'D: bin labels follow the All order ('+labs.length+' shown)');
     ok(f.querySelector('[data-missing-support]'),'D: missing bin in Shoulder drawn as a gap marker'); } else fails.push('D: RpmDistribution frame not found');
   g=await frame(P,'Cruise torque vs speed'); ok(g&&g.querySelector('[data-missing-support]'),'D: TorqueBySpeed Shoulder missing band drawn as a gap');
   ok(P.errors.length===0,'D: no console errors'); P.win.close();

@@ -11,16 +11,16 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "71574421a35b4f5b6796ba99cd5a53b14cdec3e12821561a0b945f126303dabd",
- "warm": "a7c0f743fa66fe01ecfeac03c28ded2f27e48855ecc92537ac4cabda2dc5ef65",
- "shoulder": "3f62e0e7f22f0039c2c59df116ee22f0d0ea43206951a30deacacad4197a52df",
- "cold": "9910635b2060d21e5b5c94b4840eb8886aa7b4c5d4c58f4278f06b4911618465",
+ "all": "b3ab41c5bfae2b036ec186afed5dc5f64980699c691aa47418a3dceea227270f",
+ "warm": "84d88c5d364278e3d83e237d0c0cda5d2a481cb46b7698dbaf40cf3fbf950ab8",
+ "shoulder": "9667336d6c9e870f4ff4d484bee3a499a728e1adabd9db45d1b1ab8f35b2a341",
+ "cold": "e2411288e4bff1dd8835f5f82c99dce58b4d29eda5f46c2999525ca414dd4612",
  "compare": "23619bcd53e7a12dfe0d82c1fb7cf5bbb47326dc381dcba58c49ea52218b1c6c"
 };
 const PIN_OTHER = {
  "charts": "fe2bb0634be2962a0ff78ba97aa96941e2b515b4eb9eb9c265b28de676bfec7d",
- "fuel": "efe097b766a0740c7a55e0a90b15091f19e9932dc4e79ac807377d6af86fc7a9",
- "highway vs city": "bcb01a03fef77680edbec75fe4d847b82883310109d825c9e73e68779dcfc235",
+ "fuel": "d2f7153706b57e0d322a5432e499d9a5f79a394f8bd6e822cf926fc1defd0aed",
+ "highway vs city": "895461ac967b3a1afb3741f487e788986594b22b374c272eca0ac62ebde06790",
  "thermal": "8afd7b9230d3e3b72e7b496f7b061b2d531027564b232fd8473b05e303c72637",
  "records": "21cb730be22bc937027a6ccb088e829898444fec64c9fcb8bc0d7bda6b137726",
  "health": "e29b35555ea6d38d28ad05b689fa383a6f52de58cdbcb1792b8de9036b1e0cb7",

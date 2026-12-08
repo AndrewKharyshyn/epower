@@ -47,7 +47,7 @@ assert R.hits("and 0.8% of pooled engine time respectively") and R.hits("pooled 
 assert "of pooled engine time" not in jsx and "pooled agrees with the RPM-distribution" not in jsx
 
 # the 0 / 400 rpm cut: the ESM edges and the rpmDistribution threshold differ (so 1 - off is not the rpmDistribution engine-on time)
-assert A["engineStateMachine"]["stateEdgesRpm"] is not None and A["rpmDistribution"]["params"]["engineOnThresholdRpm"] == 300
+assert A["engineStateMachine"]["stateEdgesRpm"] is not None and A["rpmDistribution"]["params"]["engineOnThresholdRpm"] == 400 and A["rpmDistributionSensitivity300"]["params"]["engineOnThresholdRpm"] == 300      # M858: the primary is on the rule, the former 300 basis is the labelled sensitivity
 
 # gate-edit control (M373 required wording, semantic_gate.py): the updated check still fails when the wording or the Pgen_t > 0 sentence is removed
 GATE = open("semantic_gate.py", encoding="utf-8").read()

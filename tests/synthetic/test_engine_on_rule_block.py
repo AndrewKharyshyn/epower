@@ -36,13 +36,14 @@ idx = np.random.default_rng(42).integers(0, len(dd), (4000, len(dd)))
 r = dd["gt400"].values[idx].sum(1) / dd["n_valid"].values[idx].sum(1)
 lo, hi = np.percentile(r, [2.5, 97.5])
 assert abs(100 * lo - p["engineOnPctOfValid"]["ci95Pct"][0]) < 1e-3 and abs(100 * hi - p["engineOnPctOfValid"]["ci95Pct"][1]) < 1e-3
-# identity with the stored rpmDistribution (13 integer bins, rounded hours equal exactly)
+# identity with the stored former-basis histogram (13 integer bins, rounded hours equal exactly); M858: the former basis is rpmDistributionSensitivity300, the primary moved to the rule (bins from 1400 rpm equal)
 H = sc[["h%d" % k for k in range(13)]].values
-assert [round(float(v) / 3600, 3) for v in H.sum(0)] == A["rpmDistribution"]["pooledHours"]
+assert [round(float(v) / 3600, 3) for v in H.sum(0)] == A["rpmDistributionSensitivity300"]["pooledHours"]
+assert A["rpmDistribution"]["pooledHours"][2:] == A["rpmDistributionSensitivity300"]["pooledHours"][2:]
 assert (sc["ge300"].values == H[:, 1:].sum(1) + sc["gt6000"].values).all()
 cls = sc["file"].map(dm.set_index("file")["drive_type"]).values
 for k, v in B["byClass"].items():
-    assert [round(float(x) / 3600, 3) for x in H[cls == k].sum(0)] == A["rpmDistribution"]["byClass"][k]["hours"]
+    assert [round(float(x) / 3600, 3) for x in H[cls == k].sum(0)] == A["rpmDistributionSensitivity300"]["byClass"][k]["hours"]
     assert v["engineOnSeconds"] == int(sc[cls == k]["gt400"].sum()) and v["nDays"] >= 10
 assert sum(v["engineOnSeconds"] for v in B["byClass"].values()) + B.get("unclassified", {}).get("engineOnSeconds", 0) == p["engineOnSeconds"]
 assert B["unclassified"]["nDrives"] == int((~np.isin(cls, list(B["byClass"]))).sum())
