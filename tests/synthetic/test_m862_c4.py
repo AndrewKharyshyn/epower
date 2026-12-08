@@ -49,7 +49,7 @@ def table(n_days=40, effect=100.0, seed=3, resolved=True):
 def test_matching_calipers_and_same_day_first():
     ev = table(n_days=6)
     e, counts = C4._filters(ev)
-    assert counts["withSpeedAndSoc"] == len(ev)
+    assert counts["withSpeedAndSoc"] == len(ev) and counts["eligibleAfterCovariates"] == len(ev)
     e = e.copy(); e["tAbs"] = pd.to_datetime(e["day"]).astype("int64") // 10**9 + e["gridOnsetS"]
     hi = C4._flag(e)
     pairs, nH, nP = C4.match(e, pd.Series(hi, index=e.index))
@@ -90,8 +90,8 @@ def test_rev3_pre_age_native_versus_grid():
 
 
 def test_rev3_equal_timestamps_keep_the_later_sample():
-    tn, rn = C4.dedupe_native(np.array([1.0, 2.0, 2.0, 3.0]), np.array([10.0, 20.0, 25.0, 30.0]))
-    assert list(tn) == [1.0, 2.0, 3.0] and list(rn) == [10.0, 25.0, 30.0]
+    tn, rn = C4.dedupe_native(np.array([3000, 2000, 2000, 1000]), np.array([30.0, 20.0, 25.0, 10.0]))
+    assert list(tn) == [1.0, 2.0, 3.0] and list(rn) == [10.0, 25.0, 30.0]            # file order kept for the duplicate: the LAST row (25) wins; then sorted
 
 
 def test_rev3_plateau_runs_by_native_samples_and_resolved_count():
@@ -117,6 +117,25 @@ def test_rev3_tie_break_file_then_offset():
     hi = pd.Series(C4._flag(e), index=e.index)
     p1 = C4.match(e, hi)[0]; p2 = C4.match(e.sample(frac=1.0, random_state=1), hi.reindex(e.sample(frac=1.0, random_state=1).index))[0]
     assert sorted((e.loc[a, "file"], e.loc[a, "gridOnsetS"], e.loc[b, "file"], e.loc[b, "gridOnsetS"]) for a, b in p1) == sorted((e.loc[a, "file"], e.loc[a, "gridOnsetS"], e.loc[b, "file"], e.loc[b, "gridOnsetS"]) for a, b in p2)
+
+
+def test_rc_bins_half_up_and_onset_window_and_search_stop():
+    t = np.arange(0.0, 14.0, 1.0); r = np.zeros(14); r[6:] = 625.0                                  # 625 / 250 = 2.5: half up -> bin 3 (750), not half-to-even bin 2
+    e = C4.native_event(t, r, 6.0)
+    assert e["plateauBin"] == 750.0
+    assert C4.native_event(t, r, 4.5)["drop"] == "noNativeOnset"                                   # the first sample above the constant (t=6) is outside [4.5, 5.5)
+    assert C4.native_event(t, r, 6.0)["drop"] is None and C4.native_event(t, r, 5.5)["drop"] is None  # inclusive lower bound g <= t < g + 1
+    t2 = np.arange(0.0, 14.0, 1.0); r2 = np.zeros(14); r2[6:8] = 900.0; r2[8:10] = 300.0; r2[10:] = 1200.0   # the engine drops to <= the constant at t=8: the search stops, no plateau, unresolved
+    e2 = C4.native_event(t2, r2, 6.0)
+    assert e2["resolved"] is False and np.isnan(e2["plateauBin"])
+
+
+def test_rc_missing_covariates_are_ineligible_and_counted():
+    ev = table(n_days=4)
+    ev.loc[ev.index[:2], "coolant"] = np.nan
+    ev.loc[ev.index[2:3], "thermal"] = "unknown"
+    e, c = C4._filters(ev)
+    assert c["withSpeedAndSoc"] - c["eligibleAfterCovariates"] == 3 and len(e) == c["eligibleAfterCovariates"]
 
 
 if __name__ == "__main__":

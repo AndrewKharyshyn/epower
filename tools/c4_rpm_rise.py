@@ -25,52 +25,57 @@ MIN_DRIVES, MIN_DAYS, MIN_DAYS_CI = 10, 5, 7
 PLATEAU_BIN, PLATEAU_MIN_S = 250, 3.0
 
 
-def native_event(t, rpm, t_on_grid, thr=ONSET_RPM):
-    """t: native sample times in seconds (float, ascending), rpm: native values (finite). t_on_grid: the grid onset second. Returns the event record or a drop reason."""
-    i_on = int(np.searchsorted(t, t_on_grid, side="left"))
-    while i_on < len(t) and not rpm[i_on] > thr:
-        i_on += 1
-    if i_on >= len(t):
+def dedupe_native(tn_ms, rn):
+    """spec RC2: rows with missing rpm dropped upstream; per equal time (whole milliseconds) the LAST row in file order is kept; then a stable sort by time.
+    tn_ms: integer milliseconds in FILE order. Returns (seconds as float, rpm), ascending."""
+    d = pd.DataFrame({"t": np.asarray(tn_ms, dtype="int64"), "r": np.asarray(rn, float)})
+    d = d.drop_duplicates("t", keep="last").sort_values("t", kind="stable")
+    return d["t"].values / 1000.0, d["r"].values
+
+
+def native_event(t, rpm, g, thr=ONSET_RPM):
+    """spec RC1-RC3. t: native sample times (seconds, ascending, unique), rpm: finite values, g: the grid onset second on the native clock.
+    NATIVE ONSET = the first native sample with rpm > thr and time in [g, g + 1) (inclusive lower bound). All window comparisons are inclusive."""
+    cand = np.flatnonzero((t >= g) & (t < g + 1.0) & (rpm > thr))
+    if len(cand) == 0:
         return {"drop": "noNativeOnset"}
+    i_on = int(cand[0])
     t0 = t[i_on]
     j = i_on - 1
     if j < 0:
         return {"drop": "noPreSample"}
-    pre_ok_native = bool(t0 - t[j] <= PRE_MAX_S)                       # spec 9.3: age measured from the NATIVE onset sample
-    pre_ok_grid = bool(t_on_grid - t[j] <= PRE_MAX_S)                  # registered sensitivity: age measured from the grid onset second
+    pre_ok_native = bool(t0 - t[j] <= PRE_MAX_S)                       # age measured from the NATIVE onset sample (spec 9.3)
+    pre_ok_grid = bool(g - t[j] <= PRE_MAX_S)                          # registered sensitivity: age from the grid onset second
+    pre_over = bool(rpm[j] > thr)                                      # RC1: the PRE sample itself above the constant is counted
     k = int(np.searchsorted(t, t0 + POST_LO, side="left"))
     if k >= len(t) or t[k] > t0 + POST_HI:
-        return {"drop": "noPostSample"}
+        return {"drop": "noPostSample", "preOkNative": pre_ok_native, "preOkGrid": pre_ok_grid, "preOverThr": pre_over}
     r1 = (rpm[k] - rpm[j]) / (t[k] - t[j])
     last = int(np.searchsorted(t, t0 + 5.0, side="right")) - 1
     steps = [((rpm[i + 1] - rpm[i]) / (t[i + 1] - t[i]), t[i + 1] - t[i]) for i in range(j, max(last, j))] if last > j else []
     r2, r2dt = (max(steps, key=lambda s: s[0]) if steps else (np.nan, np.nan))
-    # first plateau: first run of >= PLATEAU_MIN_S in one 250 rpm bin after the onset (as rampLatency)
-    bins = np.round(rpm[i_on:] / PLATEAU_BIN).astype(int)
-    tt = t[i_on:]
-    a = 0
+    # RC3: first plateau: runs of consecutive native samples in one bin floor(rpm / 250 + 0.5); the search stops before the first later sample with rpm <= thr
+    stop = len(rpm)
+    low = np.flatnonzero(rpm[i_on + 1:] <= thr)
+    if len(low):
+        stop = i_on + 1 + int(low[0])
+    bins = np.floor(rpm[i_on:stop] / PLATEAU_BIN + 0.5).astype(int)
+    tt = t[i_on:stop]
+    a_ = 0
     first = None
-    for b in range(1, len(bins) + 1):
-        if b == len(bins) or bins[b] != bins[a]:
-            if tt[b - 1] - tt[a] >= PLATEAU_MIN_S:
-                first = (a + i_on, int(bins[a]) * PLATEAU_BIN)
+    for b_ in range(1, len(bins) + 1):
+        if b_ == len(bins) or bins[b_] != bins[a_]:
+            if tt[b_ - 1] - tt[a_] >= PLATEAU_MIN_S:
+                first = (a_ + i_on, int(bins[a_]) * PLATEAU_BIN)
                 break
-            a = b
+            a_ = b_
     if first is None:
-        plateau_bin, resolved = np.nan, False
+        plateau_bin, resolved = np.nan, False                          # no plateau: unresolved, stays in the denominator
     else:
         plateau_bin = float(first[1])
-        resolved = bool(first[0] - j >= 2)         # at least one native sample strictly between the PRE sample and the first plateau sample
-    return {"drop": (None if pre_ok_native else "noPreSample"), "preOkNative": pre_ok_native, "preOkGrid": pre_ok_grid, "tOnset": float(t0), "rpmPre": float(rpm[j]), "rpmPost": float(rpm[k]), "dtElapsed": float(t[k] - t[j]), "dRpm": float(rpm[k] - rpm[j]),
-            "R1": float(r1), "R2": float(r2), "R2step": float(r2dt), "plateauBin": plateau_bin, "resolved": resolved}
-
-
-def dedupe_native(tn, rn):
-    """spec 9.2: samples with equal times keep the later one (tn ascending)."""
-    if len(tn) > 1:
-        keep = np.append(tn[1:] != tn[:-1], True)
-        return tn[keep], rn[keep]
-    return tn, rn
+        resolved = bool(first[0] - j >= 2)                             # at least one native sample strictly between the PRE sample and the first plateau sample
+    return {"drop": (None if pre_ok_native else "noPreSample"), "preOkNative": pre_ok_native, "preOkGrid": pre_ok_grid, "preOverThr": pre_over, "tOnset": float(t0), "rpmPre": float(rpm[j]),
+            "rpmPost": float(rpm[k]), "dtElapsed": float(t[k] - t[j]), "dRpm": float(rpm[k] - rpm[j]), "R1": float(r1), "R2": float(r2), "R2step": float(r2dt), "plateauBin": plateau_bin, "resolved": resolved}
 
 
 def accel_features(speed, i_on):
@@ -124,12 +129,14 @@ def extract(out_csv):
         # native rpm samples (non-missing rows of the un-forward-filled column) and the 1 Hz auxiliaries
         rp = pd.to_numeric(d2["eng_rpm"], errors="coerce")
         m = rp.notna() & ts.notna()
-        tn = ((ts[m] - hz.index[0]).dt.total_seconds()).values.astype(float)
-        rn = rp[m].values.astype(float)
-        o = np.argsort(tn, kind="stable"); tn, rn = tn[o], rn[o]
-        tn, rn = dedupe_native(tn, rn)                                   # spec 9.2
-        med_int = float(np.median(np.diff(tn))) if len(tn) > 2 else np.nan
-        speed = pd.to_numeric(d2["speed"], errors="coerce").ffill(limit=15).values if "speed" in d2 else None
+        tn_ms = np.round((ts[m] - hz.index[0]).dt.total_seconds().values * 1000.0).astype("int64")    # file order, whole milliseconds
+        tn, rn = dedupe_native(tn_ms, rp[m].values.astype(float))
+        ivals = []
+        for j0 in s_idx:                                                    # RC4: intervals with both samples in [g - 5, g + 5] s, pooled over the drive's starts
+            w = tn[(tn >= j0 - 5.0) & (tn <= j0 + 5.0)]
+            if len(w) > 1:
+                ivals.extend(np.diff(w).tolist())
+        med_int = float(np.median(ivals)) if ivals else np.nan
         g = pd.DataFrame({"t": ts, "speed": pd.to_numeric(d2["speed"], errors="coerce") if "speed" in d2 else np.nan,
                           "soc": pd.to_numeric(d2["soc"], errors="coerce") if "soc" in d2 else np.nan,
                           "boost": pd.to_numeric(d2["boost"], errors="coerce") if "boost" in d2 else np.nan}).dropna(subset=["t"]).set_index("t")
@@ -184,6 +191,7 @@ def _filters(ev, include_motored=False, thr=None, pre_grid=False):
     if not include_motored:
         e = e[~e["motored"]]; counts["afterMotoredExcluded"] = int(len(e))
     e = e[np.isfinite(e["speed"]) & np.isfinite(e["soc"])]; counts["withSpeedAndSoc"] = int(len(e))
+    e = e[np.isfinite(e["coolant"]) & (e["thermal"] != "unknown")]; counts["eligibleAfterCovariates"] = int(len(e))        # RC5: missing coolant or pack-temperature class = ineligible, counted
     return e.reset_index(drop=True), counts
 
 
@@ -202,7 +210,7 @@ def match(e, hi_mask, same_day_only=False, speed_caliper=False):
     e["tAbs"] = pd.to_datetime(e["day"]).astype("int64") // 10**9 + e["gridOnsetS"]
     e["sbin"] = np.floor(e["speed"] / SPEED_BIN)
     e["cool"] = e["coolant"].map(_cool)
-    H = e[hi_mask].sort_values(["tAbs", "file"])
+    H = e[hi_mask].sort_values(["day", "file", "gridOnsetS"])        # RC5: order key (master date, file name, offset)
     Cc = e[~hi_mask]
     used, pairs = set(), []
     for _, h in H.iterrows():
@@ -346,6 +354,11 @@ def analyze(events_csv, out_json):
     e_m, _ = _filters(ev, include_motored=True)
     res["motoredIncluded"] = summarise(e_m[e_m["cadence"] == "fast"].reset_index(drop=True), label="motored-proxy onsets included")
     res["ladder"] = ladder(primary, sens, strata["fast"].get("rawContrast"))
+    pc = primary.get("plateauConditioned") or {}
+    ci_p, ci_c = primary.get("ci95"), pc.get("ci95")
+    sep = not (ci_p and (ci_p[0] > 0 or ci_p[1] < 0) and ci_c is not None and not (ci_c[0] > 0 or ci_c[1] < 0))
+    res["plateauReading"] = ("separable from the first-plateau level (the plateau-conditioned interval excludes zero or the primary does not)" if sep else
+                             "the difference is not separable from the first-plateau level (never a rate): the primary interval excludes zero while the plateau-conditioned interval includes zero")
     hi = _flag(ef)
     sub = ef[hi]
     res["boostCoverageForCompanionB"] = {"eventsHighDemand": int(len(sub)), "withBoost": int((sub["boostCov5s"] > 0.9).sum()), "drivesWithBoost": int(sub[sub["boostCov5s"] > 0.9]["file"].nunique()),
