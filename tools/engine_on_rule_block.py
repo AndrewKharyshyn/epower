@@ -126,7 +126,10 @@ def cohort_blocks(sc, dm, A, rg):
         H = v[hcols].values.astype(np.int64)
         ident = bool((v["ge300"].values == H[:, 1:].sum(1) + v["gt6000"].values).all())
         st = sd.get(k)
-        hrs_ok = None if not st else ([round(float(x) / 3600, 3) for x in H.sum(0)] == st["pooledHours"])
+        Hc = H
+        if st and (st.get("params") or {}).get("engineOnThresholdRpm") == ER.THRESHOLD_RPM:      # M858: the stored cohort histogram is on the one rule: former bin 0 + band, former bin 1 - band
+            Hc = H.copy(); _bd = (v["ge300"].values - v["gt400"].values).astype(np.int64); Hc[:, 0] += _bd; Hc[:, 1] -= _bd
+        hrs_ok = None if not st else ([round(float(x) / 3600, 3) for x in Hc.sum(0)] == st["pooledHours"])
         g2[k] = {"binsEqualStoredCohortHistogram": hrs_ok, "perDriveIdentityGe300": ident}
     counts = ((A.get("seasonalCharts") or {}).get("_meta") or {}).get("cohortCounts") or {}
     counts_ok = all(int(counts.get(k, -1)) == len(v) for k, v in sub.items() if k in counts)
@@ -159,14 +162,15 @@ def compute(sc, dm, A):
     out = {}
     hcols = ["h%d" % k for k in range(len(cs.RPM_HIST_EDGES) - 1)]
     H = sc[hcols].values.astype(np.int64)
-    rd = A["rpmDistribution"]
+    from rpm_dist_anchor import anchor_block        # M858 (ruling D2): the sidecar histogram is on the former edges; anchor on rpmDistributionSensitivity300
+    rd, bins_eq = anchor_block(A)
     cls = sc["file"].map(dm.set_index("file")["drive_type"]).fillna("unknown").values
     pooled_ok = [round(float(v) / 3600, 3) for v in H.sum(0)] == rd["pooledHours"]
     byc_ok = {k: ([round(float(v) / 3600, 3) for v in H[cls == k].sum(0)] == rd["byClass"][k]["hours"]) for k in rd["byClass"]}
     ident = bool(((sc["ge300"].values) == H[:, 1:].sum(1) + sc["gt6000"].values).all())
     out["faithfulness"] = {"pooledHoursEqualStored": bool(pooled_ok), "byClassHoursEqualStored": byc_ok, "nBins": len(hcols), "perDriveIdentityGe300": ident, "drivesWithRpmGt6000": int((sc["gt6000"] > 0).sum()),
                            "secondsRpmGt6000": int(sc["gt6000"].sum()), "driveCount": int(len(sc)), "storedDriveCount": int(rd["coverage"]["nDrives"])}
-    out["faithfulness"]["passed"] = bool(pooled_ok and all(byc_ok.values()) and ident and len(sc) == rd["coverage"]["nDrives"])
+    out["faithfulness"]["passed"] = bool(pooled_ok and all(byc_ok.values()) and ident and len(sc) == rd["coverage"]["nDrives"] and bins_eq)
     out["pooled"] = part(sc)
     out["byClass"] = {k: part(sc[cls == k]) for k in CLASSES if (cls == k).any()}
     un = ~np.isin(cls, CLASSES)

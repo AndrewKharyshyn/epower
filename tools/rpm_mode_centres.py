@@ -136,14 +136,15 @@ def compute(sc, dm, A, nb=NB):
     bc = ["b%d" % k for k in range(LO, HI)]
     B = sc[bc].values.astype(np.int64); days = sc["date"].astype(str).values
     out = {}
-    rd = A["rpmDistribution"]; ph = dict(zip(rd["bins"], rd["pooledHours"]))
+    from rpm_dist_anchor import anchor_block        # M858 (ruling D2): anchor on rpmDistributionSensitivity300 (bins from 1400 rpm are identical to the primary, asserted)
+    rd, bins_eq = anchor_block(A); ph = dict(zip(rd["bins"], rd["pooledHours"]))
     edges = [(1400, 1475, "1400-1475"), (1475, 1525, "1475-1525"), (1525, 1564, "1525-1564 (valley)"), (1564, 1614, "1564-1614"), (1614, 1975, "1614-1975 (valley)"), (1975, 2025, "1975-2025"), (2025, 2100, "2025-2100")]
     diffs = {lab: round(abs(round(float(mass(B, a, b).sum()) / 3600.0, 3) - ph[lab]), 6) for a, b, lab in edges}
     win_ok = all(int(sc["gn_" + n].sum()) == int(mass(B, a, b).sum()) for n, (a, b) in WINDOWS.items())
     n_rr = int((sc["n_rr"] > 0).sum())
     out["faithfulness"] = {"maxAbsDiffHours": max(diffs.values()), "tolHours": FAITH_TOL_H, "perBin": diffs, "windowCountsEqualBinSums": bool(win_ok), "driveCountWithRpm": n_rr, "rpmDistributionDriveCount": rd["coverage"]["nDrives"],
                            "driveCountInRange": int((B.sum(axis=1) > 0).sum()),
-                           "passed": bool(max(diffs.values()) <= FAITH_TOL_H and win_ok and n_rr == rd["coverage"]["nDrives"])}
+                           "passed": bool(max(diffs.values()) <= FAITH_TOL_H and win_ok and n_rr == rd["coverage"]["nDrives"] and bins_eq)}
     out["centres"] = {n: centre(sc, n, "g", None, nb) for n in WNAMES}
     out["centresNativeRows"] = {n: centre(sc, n, "n", None, nb) for n in WNAMES}
     # per-drive distribution (descriptive): drives with >= 60 samples in the window
