@@ -172,7 +172,14 @@ S1_ESCALATE_PP = 5.0
 
 def cloud_outside_by_month(path=CLOUD_MONTHLY):
     j = json.loads(open(path, "rb").read().decode("utf-8"))
-    return {int(str(r["month"])[5:7]): float(r["cloudOutsideKm"]) for r in j["months"] if len(str(r["month"])) == 7 and str(r["month"])[4] == "-"}
+    out = {}
+    for r in j["months"]:
+        if len(str(r["month"])) == 7 and str(r["month"])[4] == "-":
+            m = int(str(r["month"])[5:7])
+            if m in out:
+                raise SystemExit("STOP: the cloud snapshot holds the same calendar month in two years; a pooling rule is needed (spec section 15 pools calendar months)")
+            out[m] = float(r["cloudOutsideKm"])
+    return out
 
 
 def real_km_by_month(path=CLOUD_MONTHLY, check=True):
@@ -185,7 +192,10 @@ def real_km_by_month(path=CLOUD_MONTHLY, check=True):
     for r in j["months"]:
         if not (len(str(r["month"])) == 7 and str(r["month"])[4] == "-"):
             continue                                                  # the "month unknown" bucket carries no calendar month
-        out[int(str(r["month"])[5:7])] = float(r["obdKm"]) + float(r["cloudOutsideKm"])
+        m = int(str(r["month"])[5:7])
+        if m in out:
+            raise SystemExit("STOP: the cloud snapshot holds the same calendar month in two years; a pooling rule is needed (spec section 15 pools calendar months)")
+        out[m] = float(r["obdKm"]) + float(r["cloudOutsideKm"])
     return out
 
 
@@ -254,7 +264,9 @@ def build(sc, a1_means=None, real_km=None, unlogged_km=None):
                           "monthsObserved": int(sum(1 for m in sup if sup[m]["supported"])), "monthsOfTwelve": 12,
                           "unobservedCalendarShare": round(comp["unobservedCalendarShare"], 4),
                           "headlineRangeOnly": bool(comp["unobservedCalendarShare"] > GAP_BOUND),
-                          "bracketPct": {"lo": dict(zip(CLASSES, np.round(lo, 3).tolist())), "hi": dict(zip(CLASSES, np.round(hi, 3).tolist()))}}
+                          "bracketPct": {"lo": dict(zip(CLASSES, np.round(lo, 3).tolist())), "hi": dict(zip(CLASSES, np.round(hi, 3).tolist()))},
+                          "pointInsideBracket": {c: bool(lo[i] - 1e-9 <= a[i] <= hi[i] + 1e-9) for i, c in enumerate(CLASSES)},
+                          "bracketReading": "conditional range: unsupported months take the lowest and highest class share of the supported months; per-class ends do not sum to 100; not a bound on the unobserved months"}
     s1 = None
     if real_km is not None and comp["allYear"] is not None:
         mix1 = s1_real_km_mix(month_mix, real_km)

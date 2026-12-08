@@ -410,7 +410,13 @@
     "mixed": 10.949,
     "highway": 68.294
    }
-  }
+  },
+  "pointInsideBracket": {
+   "city": true,
+   "mixed": true,
+   "highway": true
+  },
+  "bracketReading": "conditional range: unsupported months take the lowest and highest class share of the supported months; per-class ends do not sum to 100; not a bound on the unobserved months"
  },
  "sensitivityS1_realKmWeights": {
   "exactPct": {
@@ -471,6 +477,6 @@
  },
  "provenance": {
   "method": "equal weight per calendar month; day-clustered bootstrap seed 42, 4000 draws",
-  "specSha256": "6c37d8a0ed4f814ef25798a11f6712298b61159985a0efb0dbda5f4d8f04663e"
+  "specSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab"
  }
 }

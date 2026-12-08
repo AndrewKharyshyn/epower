@@ -118,6 +118,23 @@ def test_s1_decomposition_known_answer():
     assert abs(dec["unloggedShareOfRealKmByMonth"]["11"] - 0.5) < 1e-12
 
 
+def test_duplicate_calendar_month_in_cloud_snapshot_stops():
+    import json, tempfile
+    j = {"months": [{"month": "2026-05", "obdKm": 1.0, "cloudOutsideKm": 2.0}, {"month": "2027-05", "obdKm": 1.0, "cloudOutsideKm": 2.0}]}
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump(j, f)
+    try:
+        A.cloud_outside_by_month(f.name)
+        assert False, "should stop"
+    except SystemExit as e:
+        assert "same calendar month" in str(e)
+    try:
+        A.real_km_by_month(f.name, check=False)
+        assert False, "should stop"
+    except SystemExit as e:
+        assert "same calendar month" in str(e)
+
+
 if __name__ == "__main__":
     n = 0
     for k, v in sorted(globals().items()):

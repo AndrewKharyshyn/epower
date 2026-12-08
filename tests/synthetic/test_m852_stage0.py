@@ -88,6 +88,31 @@ def test_new_candidates_exclusions():
     assert "meanSpeed" in r["candidatesNotTestedForOutcome"] and "shortTripShare" in r["candidatesNotTestedForOutcome"]
 
 
+def test_fit_failure_is_rejected_not_averaged():
+    day = synth_days()
+    orig = S.fit_predict
+    def bad(train, test, spec, terms):
+        if terms and "ambient" in terms[0]:
+            return np.full(len(test), np.nan)
+        return orig(train, test, spec, terms)
+    S.fit_predict = bad
+    try:
+        r = S.run_outcome(day, "Y2")
+    finally:
+        S.fit_predict = orig
+    c = r["candidates"]["ambient"]
+    assert c.get("reason") == "fitFailure" and c.get("nFailedRows", 0) > 0 and "ambient" not in r["finalSet"]
+    assert r["nOuterFitFailures"] == 0
+
+
+def test_mediators_excluded_and_past_only_era():
+    for o in ("Y1b", "Y4"):
+        r = S.run_outcome(synth_days(), o)
+        assert "stationaryPct" in r["candidatesNotTestedForOutcome"]
+    f = pd.Series([np.nan, 0.2, np.nan, 0.8, np.nan])
+    assert list(f.ffill().fillna(-1)) == [-1, 0.2, 0.2, 0.8, 0.8]          # no look-ahead: the leading gap stays missing
+
+
 if __name__ == "__main__":
     n = 0
     for k, v in sorted(globals().items()):

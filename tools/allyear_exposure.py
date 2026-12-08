@@ -44,7 +44,7 @@ def day_tables(d, first, last):
         g = d[d["month"] == m]
         t = pd.DataFrame(0.0, index=days.strftime("%Y-%m-%d"), columns=FIELDS)
         if len(g):
-            ok1 = (g["distance_km"] >= 1.0) & np.isfinite(pd.to_numeric(g["gross_throughput_kwh"], errors="coerce"))
+            ok1 = (g["distance_km"] >= 1.0) & np.isfinite(pd.to_numeric(g["gross_throughput_kwh"], errors="coerce")) & np.isfinite(pd.to_numeric(g["fce"], errors="coerce"))
             tp = pd.to_numeric(g["T_pack_mean_avg"], errors="coerce")
             dur = pd.to_numeric(g["duration_s"], errors="coerce").fillna(0.0)
             rows = pd.DataFrame({"date": g["date"], "km": g["distance_km"], "dur": dur})
@@ -84,12 +84,13 @@ def stress(h, w_plat, w_hot):
 def annual_from_months(vec_by_month, support, seasons):
     """vec_by_month: {month: dict q -> value (scalar or (nb,) array)}. Returns annual dict + gap accounting."""
     by = {s: [m for m in vec_by_month if support[m]["supported"] and seasons[m] == s] for s in AM.SEASONS}
+    sdays = {s: sum(DAYS_IN_MONTH[m - 1] for m in range(1, 13) if seasons[m] == s) for s in AM.SEASONS}      # from the data-assigned seasons (non-leap)
     ann, tot_days = {q: 0.0 for q in QS}, 0
     for s in AM.SEASONS:
         if by[s]:
             for q in QS:
-                ann[q] = ann[q] + SEASON_DAYS[s] * np.mean([vec_by_month[m][q] for m in by[s]], axis=0)
-            tot_days += SEASON_DAYS[s]
+                ann[q] = ann[q] + sdays[s] * np.mean([vec_by_month[m][q] for m in by[s]], axis=0)
+            tot_days += sdays[s]
     if tot_days == 0:
         return None, by
     scale = 365.0 / tot_days                                     # unobserved seasons: scaled up (point), bracketed separately
@@ -146,7 +147,8 @@ def build(d, first, last, a1_means=None, cloud_km=None):
     res = {"annual": {}, "gap": {"monthsSupported": sum(1 for m in support if support[m]["supported"]), "monthsOfTwelve": 12,
                                   "unobservedCalendarShare": round(unobs, 4), "headlineRangeOnly": bool(unobs > AM.GAP_BOUND)}}
     for q in QS:
-        res["annual"][q] = {"point": float(ann[q]), "ci95": ci(ann_d[q]), "bracket": [float(lo[q]), float(hi[q])]}
+        res["annual"][q] = {"point": float(ann[q]), "ci95": ci(ann_d[q]), "bracket": [float(lo[q]), float(hi[q])],
+                            "pointInsideBracket": bool(lo[q] - 1e-9 <= ann[q] <= hi[q] + 1e-9)}
     sd = {k: stress({q: ann_d[q] for q in QS}, W_PLATING[k], W_HOT[k]) for k in ("lo", "mid", "hi")}
     sp = {k: float(stress(ann, W_PLATING[k], W_HOT[k])) for k in ("lo", "mid", "hi")}
     res["stressIndex"] = {k: {"point": sp[k], "ci95": ci(sd[k])} for k in sp}
@@ -167,8 +169,7 @@ def cloud_outside_km(path=AM.CLOUD_MONTHLY):
     raw = open(path, "rb").read()
     if hashlib.sha256(raw).hexdigest() != AM.CLOUD_MONTHLY_SHA256:
         raise SystemExit("STOP: cloud monthly snapshot sha256 mismatch")
-    return {int(str(r["month"])[5:7]): float(r["cloudOutsideKm"]) for r in json.loads(raw.decode("utf-8"))["months"]
-            if len(str(r["month"])) == 7 and str(r["month"])[4] == "-"}
+    return AM.cloud_outside_by_month(path)
 
 
 def main(argv):

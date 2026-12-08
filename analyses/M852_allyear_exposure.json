@@ -9,7 +9,8 @@
    "bracket": [
     15862.602666666666,
     27861.67870967742
-   ]
+   ],
+   "pointInsideBracket": true
   },
   "kWh": {
    "point": 3621.081938191413,
@@ -20,7 +21,8 @@
    "bracket": [
     3317.8512422511985,
     4838.885751724196
-   ]
+   ],
+   "pointInsideBracket": true
   },
   "fce": {
    "point": 862.163038970578,
@@ -31,7 +33,8 @@
    "bracket": [
     789.9704486861552,
     1152.1170598950853
-   ]
+   ],
+   "pointInsideBracket": true
   },
   "driveH": {
    "point": 500.347724327957,
@@ -42,7 +45,8 @@
    "bracket": [
     463.5257648148148,
     588.5427607526882
-   ]
+   ],
+   "pointInsideBracket": true
   },
   "h_lt10": {
    "point": 43.551036379928306,
@@ -53,7 +57,8 @@
    "bracket": [
     8.82575,
     60.64317222222222
-   ]
+   ],
+   "pointInsideBracket": true
   },
   "h_10to25": {
    "point": 185.76767958482674,
@@ -64,7 +69,8 @@
    "bracket": [
     78.32884318996416,
     218.20547592592595
-   ]
+   ],
+   "pointInsideBracket": true
   },
   "h_25to35": {
    "point": 150.745329958184,
@@ -75,7 +81,8 @@
    "bracket": [
     121.85147407407408,
     242.25229659498208
-   ]
+   ],
+   "pointInsideBracket": true
   },
   "h_ge35": {
    "point": 116.74641025985665,
@@ -86,7 +93,8 @@
    "bracket": [
     92.29990000000001,
     289.05662634408606
-   ]
+   ],
+   "pointInsideBracket": true
   }
  },
  "gap": {
@@ -191,7 +199,7 @@
    "2026-12-01"
   ],
   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
-  "specSha256": "6c37d8a0ed4f814ef25798a11f6712298b61159985a0efb0dbda5f4d8f04663e",
+  "specSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab",
   "method": "equal weight per calendar month; calendar-day bootstrap seed 42, 4000 draws",
   "years": [
    2026
