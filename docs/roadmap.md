@@ -71,7 +71,7 @@ Source: owner review of 2026-12-06 (25 items and 4 extra questions); answers in 
 | 5 | M846 (spec needs Rev 2) | new analysis | Inferred reverse movement; frozen now, validated only after the owner's annotated drives arrive; the shift-position PID is absent and will not be provided (owner 2026-12-07) | blind audit, Director, owner sign-off if the regen display primary changes |
 
 ### 7.2 Display batch 2 (open items of the 2026-12-06 review; display-only unless stated)
-Proposed as M851, run in sequence with the payload milestones (never in parallel with another payload branch); each line is its own commit and may be dropped separately.
+M851 (done: F26 answered, F27, F28, F30, F31, F32, F33 closed; F29 closed: verified, no change (owner delegated, 2026-12-07); PR pending), run in sequence with the payload milestones (never in parallel with another payload branch); each line is its own commit and may be dropped separately.
 | Id | Review item | Content | Needs |
 |---|---|---|---|
 | F26 | 16 Q | Answer: is the Generator->Traction section fully covered by charts, or does some data still lack a chart (inventory of the block keys against the drawn views) | read-only answer, then a spec if a chart is missing |

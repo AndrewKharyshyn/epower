@@ -1,0 +1,197 @@
+{
+ "milestone": "M851",
+ "item": "F26",
+ "method": "HEURISTIC inventory: every top-level key of S.generatorTractionRecon counted in xtrail_summary.jsx; 'near chart markup' = a chart component or svg within 30 lines of a reference. Not a proof that a key is drawn.",
+ "nKeys": 27,
+ "keys": [
+  {
+   "key": "basis",
+   "type": "str",
+   "nRefs": 143,
+   "nRefsNearChartMarkup": 52,
+   "firstLine": 78
+  },
+  {
+   "key": "fuelBasis",
+   "type": "str",
+   "nRefs": 1,
+   "nRefsNearChartMarkup": 0,
+   "firstLine": 7211
+  },
+  {
+   "key": "nProduction",
+   "type": "int",
+   "nRefs": 5,
+   "nRefsNearChartMarkup": 3,
+   "firstLine": 7120
+  },
+  {
+   "key": "nDrives",
+   "type": "int",
+   "nRefs": 170,
+   "nRefsNearChartMarkup": 86,
+   "firstLine": 663
+  },
+  {
+   "key": "kmProduction",
+   "type": "float",
+   "nRefs": 6,
+   "nRefsNearChartMarkup": 5,
+   "firstLine": 7159
+  },
+  {
+   "key": "flows",
+   "type": "dict",
+   "nRefs": 15,
+   "nRefsNearChartMarkup": 13,
+   "firstLine": 5072
+  },
+  {
+   "key": "corpus",
+   "type": "dict",
+   "nRefs": 219,
+   "nRefsNearChartMarkup": 63,
+   "firstLine": 50
+  },
+  {
+   "key": "driveTypeSplit",
+   "type": "list",
+   "nRefs": 6,
+   "nRefsNearChartMarkup": 6,
+   "firstLine": 7158
+  },
+  {
+   "key": "glossary",
+   "type": "list",
+   "nRefs": 3,
+   "nRefsNearChartMarkup": 2,
+   "firstLine": 5570
+  },
+  {
+   "key": "regimeTable",
+   "type": "list",
+   "nRefs": 1,
+   "nRefsNearChartMarkup": 0,
+   "firstLine": 7268
+  },
+  {
+   "key": "audit",
+   "type": "list",
+   "nRefs": 97,
+   "nRefsNearChartMarkup": 52,
+   "firstLine": 35
+  },
+  {
+   "key": "crossval",
+   "type": "dict",
+   "nRefs": 3,
+   "nRefsNearChartMarkup": 1,
+   "firstLine": 7164
+  },
+  {
+   "key": "rpmFinding",
+   "type": "dict",
+   "nRefs": 3,
+   "nRefsNearChartMarkup": 1,
+   "firstLine": 7164
+  },
+  {
+   "key": "sensitivity",
+   "type": "list",
+   "nRefs": 130,
+   "nRefsNearChartMarkup": 49,
+   "firstLine": 76
+  },
+  {
+   "key": "limitations",
+   "type": "list",
+   "nRefs": 3,
+   "nRefsNearChartMarkup": 1,
+   "firstLine": 7164
+  },
+  {
+   "key": "sources",
+   "type": "dict",
+   "nRefs": 10,
+   "nRefsNearChartMarkup": 5,
+   "firstLine": 698
+  },
+  {
+   "key": "productionCheck",
+   "type": "dict",
+   "nRefs": 2,
+   "nRefsNearChartMarkup": 1,
+   "firstLine": 7159
+  },
+  {
+   "key": "simultaneity",
+   "type": "list",
+   "nRefs": 9,
+   "nRefsNearChartMarkup": 9,
+   "firstLine": 5570
+  },
+  {
+   "key": "speedSplit",
+   "type": "list",
+   "nRefs": 6,
+   "nRefsNearChartMarkup": 1,
+   "firstLine": 7165
+  },
+  {
+   "key": "_provenance",
+   "type": "str",
+   "nRefs": 2,
+   "nRefsNearChartMarkup": 0,
+   "firstLine": 3732
+  },
+  {
+   "key": "_staleness",
+   "type": "dict",
+   "nRefs": 1,
+   "nRefsNearChartMarkup": 1,
+   "firstLine": 7118
+  },
+  {
+   "key": "gtrClosure",
+   "type": "dict",
+   "nRefs": 3,
+   "nRefsNearChartMarkup": 3,
+   "firstLine": 7098
+  },
+  {
+   "key": "staleBlocks",
+   "type": "dict",
+   "nRefs": 2,
+   "nRefsNearChartMarkup": 2,
+   "firstLine": 7119
+  },
+  {
+   "key": "refreshedBlocks",
+   "type": "list",
+   "nRefs": 4,
+   "nRefsNearChartMarkup": 4,
+   "firstLine": 7052
+  },
+  {
+   "key": "eligibilityAlignment",
+   "type": "dict",
+   "nRefs": 2,
+   "nRefsNearChartMarkup": 0,
+   "firstLine": 7125
+  },
+  {
+   "key": "estimands",
+   "type": "dict",
+   "nRefs": 1,
+   "nRefsNearChartMarkup": 0,
+   "firstLine": 7221
+  },
+  {
+   "key": "commonSupport",
+   "type": "dict",
+   "nRefs": 2,
+   "nRefsNearChartMarkup": 0,
+   "firstLine": 7220
+  }
+ ]
+}

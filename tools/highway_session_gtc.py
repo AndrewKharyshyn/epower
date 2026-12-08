@@ -30,16 +30,26 @@ def daily_gtc(frame):
     return {str(k): float(v) for k, v in g.items()}
 
 
+def daily_km(frame):
+    """M851 (F30): distance per calendar date, the sum of the master distance_km column over the drives of the date (empty when the frame has no distance column)."""
+    if "distance_km" not in frame.columns:
+        return {}
+    g = frame.dropna(subset=["distance_km"]).groupby("date")["distance_km"].sum()
+    return {str(k): float(v) for k, v in g.items()}
+
+
 def build(frame, sessions=None):
     sessions = SESSIONS if sessions is None else sessions
     d = daily_gtc(frame)
+    km = daily_km(frame)
     declared = [x for s in sessions for x in s["dates"]]
     assert len(declared) == len(set(declared)), "a date is declared in two sessions"
     missing = [x for x in declared if x not in d]
     per_sess = []
     for s in sessions:
         vals = [d[x] for x in s["dates"] if x in d]
-        per_sess.append({"id": s["id"], "label": s["label"], "dates": s["dates"], "nDates": len(s["dates"]), "nDatesWithLedger": len(vals), "gtc": round(sum(vals), DP)})
+        per_sess.append({"id": s["id"], "label": s["label"], "dates": s["dates"], "nDates": len(s["dates"]), "nDatesWithLedger": len(vals), "gtc": round(sum(vals), DP),
+                         "km": (round(sum(km.get(x, 0.0) for x in s["dates"]), 1) if km else None)})
     total = sum(d[x] for x in declared if x in d)
     corpus = sum(d.values())
     return {
@@ -50,6 +60,7 @@ def build(frame, sessions=None):
         "sessions": per_sess,
         "declaredDates": declared, "nDeclaredDates": len(declared), "missingDates": missing,
         "perDay": {x: round(d[x], DP) for x in declared if x in d},
+        "perDayKm": ({x: round(km[x], 1) for x in declared if x in km} if km else None),
         "totalGtc": round(total, DP), "corpusGtc": round(corpus, DP), "sharePct": round(total / corpus * 100, 4) if corpus > 0 else None,
         "reading": ["the session totals sum the explicit inclusive dates; no cumulative end point is subtracted",
                     "GTC is estimated from the logged current with the rated 5 Ah documentary reference (verified:false); a project-specific throughput metric, not a rated cycle life"]}
