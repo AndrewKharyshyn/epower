@@ -1,0 +1,28 @@
+{
+ "null": {
+  "reps": 500,
+  "meanEstimate": -7.623108197643979e-05,
+  "planted": 0.0,
+  "coverageOfPlanted": 0.928,
+  "rejectionRateAtZeroTruth": 0.072
+ },
+ "planted": {
+  "reps": 500,
+  "meanEstimate": 0.4027293834209137,
+  "planted": 0.4,
+  "coverageOfPlanted": 0.938,
+  "rejectionRateAtZeroTruth": null
+ },
+ "plantedConfounded": {
+  "reps": 500,
+  "meanEstimate": 0.40053968783355937,
+  "planted": 0.4,
+  "coverageOfPlanted": 0.944,
+  "rejectionRateAtZeroTruth": null
+ },
+ "criteria": {
+  "sizeAtMost": 0.075,
+  "coverageAtLeast": 0.9,
+  "passed": true
+ }
+}

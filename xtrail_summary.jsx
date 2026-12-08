@@ -1725,6 +1725,12 @@ function EngineCyclingChart() {
         The median is a drive-weighted descriptive statistic (days with many short drives weigh more); the diamond is km-weighted and comes from the pooled estimator (day-clustered bootstrap, calendar day as the resampling cluster) on its own drive set, so the two markers differ by construction and are not tuned to agree.
         {D.filter(d=>d.nShort>0&&d.diamond&&d.hasMed&&d.diamond.est>d.median).map(d=>(<span key={d.label} data-starts-skew="1">{" "}{d.label}: the median is drive-weighted and the pooled ratio {f1(d.diamond.est)} is km-weighted; per-drive rates are right-skewed (P90 {f1(d.p90)} against a median of {f1(d.median)}; {d.nShort} of {d.n} drives are shorter than {d.shortKm} km, where one or two starts read as a high rate), which is consistent with the pooled ratio sitting above the median.</span>))}
         The {D[0]&&D[0].shortKm!=null?D[0].shortKm:2} km mark is a descriptive display threshold, never an exclusion. Spread is shown from {STARTS_MIN_IQR_N} drives on ≥ {STARTS_MIN_IQR_DAYS} days (P10–P90 from {STARTS_MIN_WHISKER_N} drives). raw/ = sha256-verified originals (M366).
+      {(() => { const C3 = S.engineStartHazard && S.engineStartHazard.speedBandContrast; if (_coh !== "all" || !C3 || !C3.primary) return null;     // corpus-wide view: the All cohort only
+        const mixed = String(C3.direction || "").startsWith("mixed");
+        const dirText = mixed ? "no stated direction (mixed: the pooled fits and the SoC-tertile refits disagree, and the high-SoC reversal rests on the pedal-eligible model only)" : String(C3.direction || "not stated");
+        return (<div data-c3-speed-band="1" style={{fontSize:9.5,color:"#64748b",lineHeight:1.6,marginTop:4}}>
+          {C3.provenance.onsetRule}: within this vehicle, comparing the fitted hazard at 40-60 km/h with 20-40 km/h gives {dirText}; status {C3.status} ({C3.primary.nDrives} drives, {C3.primary.nDays} days in the pedal-eligible model). Descriptive, not a between-vehicle comparison and not an article figure.
+        </div>); })()}
       </div>
       </div>
     );
