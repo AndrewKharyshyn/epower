@@ -725,6 +725,8 @@ RULES = [
          rx=r"runs 4 6 c cooler at equilibrium|see the 4 sensor chart above for the pack mean|measured at the same moment the gap between the hottest probe|sensor 1 is always the hottest|co timed hottest probe minus pack mean gap"),
     Rule("M822-s1delta-no-interval", "regex", "M822 (spec analyses/M822_spec.md Rev 2, Director review): the Sensor-1 gap median and 90th percentile now carry a day-clustered interval; the old clause 'pooled rows, not weighted by drive or day; no interval' is retired for them (the maximum keeps 'no interval'); the interval is not a sensor measurement uncertainty and no equilibrium or typical wording is used.",
          rx=r"pooled rows not weighted by drive or day no interval"),
+    Rule("M857-linked-descriptive", "regex", "M857 (spec analyses/M857_spec.md Rev 3, section 10): the SoC continuity contrast across adjacent logged drives is descriptive, not a causal effect: never a carry over effect, 'caused by the previous drive', proven continuity, a true trigger SoC, corrected bands, or 'no difference' read across linked drives; use 'linked across adjacent logged drives', 'carrying drive', 'receiving drive', 'consistent with continuation of the SoC trajectory'",
+         rx=r"\bcarry over effects?\b|\bcaused by the (?:previous|preceding) drive\b|\bproves?\b(?=.{0,60}\b(?:linked|continu\w+|boundar\w+))|\bproven (?:continuous|continuity)\b|\btrue (?:engine )?trigger soc\b|\bcorrected (?:soc )?bands?\b|\b(?:linked|continuing|continuity|boundary)\b.{0,60}\bno difference\b|\bno difference\b.{0,60}\b(?:linked|continuing|continuity|boundary)\b"),
 ]
 
 _SCAN_CACHE = {}
