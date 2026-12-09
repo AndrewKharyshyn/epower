@@ -1,0 +1,108 @@
+{
+ "milestone": "M857",
+ "spec": "analyses/M857_spec.md Rev 3",
+ "specSha256": "946955f4e9bfdd2ceec75ae5c6a7e940d041459f37c0d632d27015d6d65f2e84",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "generatedAt": "2026-12-09T08:52:40.888191+00:00",
+ "method": "known-answer targets read from the stored S.socBands and S.socEpisodes of summary_arrays.json BEFORE any M857 extraction or estimate; no M857 estimate exists at this point",
+ "socEpisodesMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "targets": {
+  "gateA_socBands": {
+   "urban|trigger": {
+    "lo": 56,
+    "hi": 67,
+    "med": 63.0,
+    "n": 3882
+   },
+   "urban|stop": {
+    "lo": 62,
+    "hi": 71,
+    "med": 66.0,
+    "n": 3894
+   },
+   "mixed|trigger": {
+    "lo": 62,
+    "hi": 66,
+    "med": 64.5,
+    "n": 711
+   },
+   "mixed|stop": {
+    "lo": 64,
+    "hi": 70,
+    "med": 67.0,
+    "n": 711
+   },
+   "mixed_highway|trigger": {
+    "lo": 64,
+    "hi": 67,
+    "med": 65.5,
+    "n": 2834
+   },
+   "mixed_highway|stop": {
+    "lo": 64,
+    "hi": 68,
+    "med": 66.0,
+    "n": 2837
+   },
+   "highway|trigger": {
+    "lo": 64,
+    "hi": 68,
+    "med": 65.5,
+    "n": 1501
+   },
+   "highway|stop": {
+    "lo": 63,
+    "hi": 68,
+    "med": 65.5,
+    "n": 1501
+   }
+  },
+  "gateB_socEpisodes": {
+   "pairOutcomes": {
+    "eligible": 582,
+    "engineOnBoundary": 162,
+    "engineStateUnknown": 37,
+    "excludedDrive": 7,
+    "odometerDiscontinuity": 7
+   },
+   "outcomesByConfig": {
+    "outOfDay_L2.0": {
+     "linked": 469,
+     "brokenRise": 24,
+     "brokenDrop": 89,
+     "nEligible": 582
+    },
+    "outOfDay_L1.0": {
+     "linked": 427,
+     "brokenRise": 24,
+     "brokenDrop": 131,
+     "nEligible": 582
+    },
+    "outOfDay_L3.0": {
+     "linked": 495,
+     "brokenRise": 24,
+     "brokenDrop": 63,
+     "nEligible": 582
+    },
+    "inSample_L2.0": {
+     "linked": 469,
+     "brokenRise": 24,
+     "brokenDrop": 89,
+     "nEligible": 582
+    },
+    "outOfDeparture_L2.0": {
+     "linked": 469,
+     "brokenRise": 24,
+     "brokenDrop": 89,
+     "nEligible": 582
+    }
+   },
+   "nEligible": 582
+  },
+  "control": {
+   "e3AllGapsCellSum": 582,
+   "note": "E3 cells (all gaps) must sum to the M850 eligible count; the gap-capped E3 sum must equal the count of eligible pairs with gap <= 24 h computed by the tool"
+  }
+ },
+ "targetSha256": "efca5d355042122248f58049504d5e661385eb22d2392bb70031922b53e0dc89"
+}
