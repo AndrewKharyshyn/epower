@@ -1,0 +1,512 @@
+{
+ "auditor": "third blind audit (fresh)",
+ "script": "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/304383661801/scratchpad/m862_audit3/a3.py",
+ "tolerance": "RC8 / 11.6",
+ "results": {
+  "nCleanDrives": 794,
+  "tableFilesNotClean": 0,
+  "tableRows": {
+   "300": 8574,
+   "400": 9044
+  },
+  "gateEligibleDrives": 791,
+  "rows400_gateEligible": 9042,
+  "rows400_ownGateElig": 9042,
+  "dayMismatch": 0,
+  "midnightWrapFiles": 0,
+  "dropCounts": {
+   "400": {
+    "noNativeOnset": 490,
+    "noPreSample": 237,
+    "noPostSample": 1189,
+    "kept": 7128,
+    "preAboveConst": 514
+   },
+   "300": {
+    "noNativeOnset": 346,
+    "noPreSample": 229,
+    "noPostSample": 1151,
+    "kept": 6848,
+    "preAboveConst": 356
+   }
+  },
+  "filterCounts": {
+   "400": {
+    "events": 9044,
+    "afterNativeDrops": 7128,
+    "afterKeyOn60s": 7046,
+    "afterReverseMask": 7046,
+    "driveNoGateInterval(excl,in events kept so far)": 0,
+    "afterResolutionGate": 6070,
+    "afterMotoredProxy": 5884,
+    "afterSpeedSoc": 5767,
+    "afterCoolantThermal": 5740,
+    "cadenceMissing": 0
+   },
+   "300": {
+    "events": 8574,
+    "afterNativeDrops": 6848,
+    "afterKeyOn60s": 6765,
+    "afterReverseMask": 6765,
+    "driveNoGateInterval(excl,in events kept so far)": 0,
+    "afterResolutionGate": 5833,
+    "afterMotoredProxy": 5656,
+    "afterSpeedSoc": 5547,
+    "afterCoolantThermal": 5521,
+    "cadenceMissing": 0
+   }
+  },
+  "strata": {
+   "fast": {
+    "nHighDemand": 471,
+    "nPairs": 298,
+    "unmatchedShare": 0.36730360934182593,
+    "nDrivesH": 141,
+    "nDrivesC": 139,
+    "nDays": 57,
+    "medianPairDiffR1": 10.561463206830638,
+    "status": "estimated",
+    "ci95": [
+     -2.2589463893880293,
+     27.739934771608773
+    ],
+    "signTest": {
+     "pos": 32,
+     "neg": 25,
+     "p": 0.42704285650325524
+    },
+    "resolvedShare": 0.5335570469798657,
+    "plateauConditioned": {
+     "n": 186,
+     "median": -4.31446843516062,
+     "nDays": 54,
+     "ci95": [
+      -11.864485466320474,
+      10.482607654684216
+     ]
+    },
+    "rawContrast": {
+     "nHigh": 471,
+     "nOther": 1694,
+     "differenceMedian": 21.60806077173754,
+     "differenceMean": 25.466010741261357
+    },
+    "sensitivities": {
+     "acc0.7": {
+      "nHighDemand": 661,
+      "nPairs": 375,
+      "unmatchedShare": 0.43267776096822996,
+      "nDrivesH": 156,
+      "nDrivesC": 166,
+      "nDays": 64,
+      "medianPairDiffR1": 19.13993642879069,
+      "status": "estimated",
+      "ci95": [
+       7.889830976579731,
+       30.964805005152527
+      ],
+      "signTest": {
+       "pos": 38,
+       "neg": 26,
+       "p": 0.16864291143970336
+      },
+      "resolvedShare": 0.5293333333333333,
+      "sign": 1
+     },
+     "acc1.5": {
+      "nHighDemand": 257,
+      "nPairs": 191,
+      "unmatchedShare": 0.25680933852140075,
+      "nDrivesH": 102,
+      "nDrivesC": 112,
+      "nDays": 47,
+      "medianPairDiffR1": 7.956240422902397,
+      "status": "estimated",
+      "ci95": [
+       -8.437579080154604,
+       29.364560111041964
+      ],
+      "signTest": {
+       "pos": 25,
+       "neg": 22,
+       "p": 0.7708669945730263
+      },
+      "resolvedShare": 0.5445026178010471,
+      "sign": 1
+     },
+     "win2": {
+      "nHighDemand": 446,
+      "nPairs": 291,
+      "unmatchedShare": 0.3475336322869955,
+      "nDrivesH": 139,
+      "nDrivesC": 135,
+      "nDays": 57,
+      "medianPairDiffR1": 10.514205780361976,
+      "status": "estimated",
+      "ci95": [
+       -2.9199042173679004,
+       28.342923313675726
+      ],
+      "signTest": {
+       "pos": 32,
+       "neg": 25,
+       "p": 0.42704285650325524
+      },
+      "resolvedShare": 0.5240549828178694,
+      "sign": 1
+     },
+     "win5": {
+      "nHighDemand": 519,
+      "nPairs": 333,
+      "unmatchedShare": 0.35838150289017345,
+      "nDrivesH": 153,
+      "nDrivesC": 148,
+      "nDays": 61,
+      "medianPairDiffR1": 14.622728737043985,
+      "status": "estimated",
+      "ci95": [
+       -0.3100164301272912,
+       28.342923313675726
+      ],
+      "signTest": {
+       "pos": 37,
+       "neg": 24,
+       "p": 0.12373144253809215
+      },
+      "resolvedShare": 0.5345345345345346,
+      "sign": 1
+     },
+     "sameDayOnly": {
+      "nHighDemand": 471,
+      "nPairs": 124,
+      "unmatchedShare": 0.7367303609341826,
+      "nDrivesH": 63,
+      "nDrivesC": 71,
+      "nDays": 34,
+      "medianPairDiffR1": 5.298383830973222,
+      "status": "estimated",
+      "ci95": [
+       -11.991722974525203,
+       30.695363236071444
+      ],
+      "signTest": {
+       "pos": 17,
+       "neg": 17,
+       "p": 1.0
+      },
+      "resolvedShare": 0.5806451612903226,
+      "sign": 1
+     },
+     "preOnsetWindow": {
+      "nHighDemand": 421,
+      "nPairs": 269,
+      "unmatchedShare": 0.36104513064133015,
+      "nDrivesH": 133,
+      "nDrivesC": 135,
+      "nDays": 56,
+      "medianPairDiffR1": 4.329127983063756,
+      "status": "estimated",
+      "ci95": [
+       -10.610410512537612,
+       14.99512898269478
+      ],
+      "signTest": {
+       "pos": 26,
+       "neg": 30,
+       "p": 0.6888797607233395
+      },
+      "resolvedShare": 0.5260223048327137,
+      "sign": 1
+     },
+     "onset300": {
+      "nHighDemand": 474,
+      "nPairs": 296,
+      "unmatchedShare": 0.3755274261603375,
+      "nDrivesH": 142,
+      "nDrivesC": 140,
+      "nDays": 57,
+      "medianPairDiffR1": 8.432019357108885,
+      "status": "estimated",
+      "ci95": [
+       -5.237520860605343,
+       19.493182901014563
+      ],
+      "signTest": {
+       "pos": 32,
+       "neg": 25,
+       "p": 0.42704285650325524
+      },
+      "resolvedShare": 0.5540540540540541,
+      "sign": 1
+     }
+    },
+    "ladder": {
+     "verdict": "differenceNotEstablished",
+     "altVerdict_intervalOnly": "differenceNotEstablished",
+     "sensitivitiesSameSign": 7,
+     "sensitivitiesEstimated": 7,
+     "threshold": 6
+    },
+    "plateauReading": "n/a: primary interval includes zero or pc not estimable"
+   },
+   "slow": {
+    "nHighDemand": 753,
+    "nPairs": 431,
+    "unmatchedShare": 0.4276228419654714,
+    "nDrivesH": 134,
+    "nDrivesC": 144,
+    "nDays": 63,
+    "medianPairDiffR1": 21.89807482847874,
+    "status": "estimated",
+    "ci95": [
+     14.707344737987597,
+     34.12459589832707
+    ],
+    "signTest": {
+     "pos": 43,
+     "neg": 20,
+     "p": 0.005152397042092064
+    },
+    "resolvedShare": 0.54292343387471,
+    "plateauConditioned": {
+     "n": 244,
+     "median": 2.2278741362080154,
+     "nDays": 56,
+     "ci95": [
+      -3.7804574552533268,
+      7.98383108444375
+     ]
+    },
+    "rawContrast": {
+     "nHigh": 753,
+     "nOther": 2822,
+     "differenceMedian": 3.1926888033120804,
+     "differenceMean": 33.303118210079674
+    },
+    "sensitivities": {
+     "acc0.7": {
+      "nHighDemand": 1164,
+      "nPairs": 674,
+      "unmatchedShare": 0.4209621993127147,
+      "nDrivesH": 149,
+      "nDrivesC": 155,
+      "nDays": 65,
+      "medianPairDiffR1": 16.99120824227485,
+      "status": "estimated",
+      "ci95": [
+       9.300699197305505,
+       24.754400266246762
+      ],
+      "signTest": {
+       "pos": 43,
+       "neg": 22,
+       "p": 0.012502546136489844
+      },
+      "resolvedShare": 0.5244807121661721,
+      "sign": 1
+     },
+     "acc1.5": {
+      "nHighDemand": 441,
+      "nPairs": 253,
+      "unmatchedShare": 0.42630385487528344,
+      "nDrivesH": 110,
+      "nDrivesC": 121,
+      "nDays": 59,
+      "medianPairDiffR1": 30.48242777185851,
+      "status": "estimated",
+      "ci95": [
+       16.923397793373457,
+       47.467046260302254
+      ],
+      "signTest": {
+       "pos": 43,
+       "neg": 16,
+       "p": 0.0005843646280443461
+      },
+      "resolvedShare": 0.5197628458498024,
+      "sign": 1
+     },
+     "win2": {
+      "nHighDemand": 718,
+      "nPairs": 408,
+      "unmatchedShare": 0.4317548746518106,
+      "nDrivesH": 129,
+      "nDrivesC": 139,
+      "nDays": 61,
+      "medianPairDiffR1": 18.828158127330227,
+      "status": "estimated",
+      "ci95": [
+       12.783705911746148,
+       33.18238551046778
+      ],
+      "signTest": {
+       "pos": 41,
+       "neg": 20,
+       "p": 0.009853448195259268
+      },
+      "resolvedShare": 0.5428921568627451,
+      "sign": 1
+     },
+     "win5": {
+      "nHighDemand": 800,
+      "nPairs": 461,
+      "unmatchedShare": 0.42374999999999996,
+      "nDrivesH": 139,
+      "nDrivesC": 143,
+      "nDays": 65,
+      "medianPairDiffR1": 19.007262012274794,
+      "status": "estimated",
+      "ci95": [
+       13.892953228002341,
+       28.36129260380619
+      ],
+      "signTest": {
+       "pos": 49,
+       "neg": 16,
+       "p": 5.084767048790175e-05
+      },
+      "resolvedShare": 0.5422993492407809,
+      "sign": 1
+     },
+     "sameDayOnly": {
+      "nHighDemand": 753,
+      "nPairs": 249,
+      "unmatchedShare": 0.6693227091633467,
+      "nDrivesH": 77,
+      "nDrivesC": 85,
+      "nDays": 37,
+      "medianPairDiffR1": 29.309551468702352,
+      "status": "estimated",
+      "ci95": [
+       11.451899065037566,
+       45.25219501161763
+      ],
+      "signTest": {
+       "pos": 24,
+       "neg": 13,
+       "p": 0.09887174959294498
+      },
+      "resolvedShare": 0.5763052208835341,
+      "sign": 1
+     },
+     "preOnsetWindow": {
+      "nHighDemand": 637,
+      "nPairs": 363,
+      "unmatchedShare": 0.43014128728414447,
+      "nDrivesH": 130,
+      "nDrivesC": 140,
+      "nDays": 60,
+      "medianPairDiffR1": 13.216584536998255,
+      "status": "estimated",
+      "ci95": [
+       3.6009980928729988,
+       18.170280845788795
+      ],
+      "signTest": {
+       "pos": 39,
+       "neg": 21,
+       "p": 0.027340133868077935
+      },
+      "resolvedShare": 0.5247933884297521,
+      "sign": 1
+     },
+     "onset300": {
+      "nHighDemand": 758,
+      "nPairs": 435,
+      "unmatchedShare": 0.4261213720316622,
+      "nDrivesH": 135,
+      "nDrivesC": 142,
+      "nDays": 63,
+      "medianPairDiffR1": 19.007262012274794,
+      "status": "estimated",
+      "ci95": [
+       12.472706299180174,
+       31.396462096497714
+      ],
+      "signTest": {
+       "pos": 44,
+       "neg": 19,
+       "p": 0.0022275315109880345
+      },
+      "resolvedShare": 0.5471264367816092,
+      "sign": 1
+     }
+    },
+    "ladder": {
+     "verdict": "observed",
+     "altVerdict_intervalOnly": "observed",
+     "sensitivitiesSameSign": 7,
+     "sensitivitiesEstimated": 7,
+     "threshold": 6
+    },
+    "plateauReading": "primary excludes zero; plateau-cond interval includes zero => not separable from first-plateau level"
+   }
+  }
+ },
+ "altReading_RC1_upperBoundInclusive": {
+  "dropCounts": {
+   "400": {
+    "noNativeOnset": 488,
+    "noPreSample": 237,
+    "noPostSample": 1189,
+    "kept": 7130,
+    "preAboveConst": 516
+   },
+   "300": {
+    "noNativeOnset": 344,
+    "noPreSample": 229,
+    "noPostSample": 1151,
+    "kept": 6850,
+    "preAboveConst": 358
+   }
+  },
+  "filterCounts": {
+   "400": {
+    "events": 9044,
+    "afterNativeDrops": 7130,
+    "afterKeyOn60s": 7048,
+    "afterReverseMask": 7048,
+    "driveNoGateInterval(excl,in events kept so far)": 0,
+    "afterResolutionGate": 6072,
+    "afterMotoredProxy": 5886,
+    "afterSpeedSoc": 5769,
+    "afterCoolantThermal": 5742,
+    "cadenceMissing": 0
+   },
+   "300": {
+    "events": 8574,
+    "afterNativeDrops": 6850,
+    "afterKeyOn60s": 6767,
+    "afterReverseMask": 6767,
+    "driveNoGateInterval(excl,in events kept so far)": 0,
+    "afterResolutionGate": 5835,
+    "afterMotoredProxy": 5658,
+    "afterSpeedSoc": 5549,
+    "afterCoolantThermal": 5523,
+    "cadenceMissing": 0
+   }
+  },
+  "fastMedian": 10.561463206830638,
+  "fastCI": [
+   -2.2589463893880293,
+   27.739934771608773
+  ],
+  "slowMedian": 21.89807482847874,
+  "slowCI": [
+   14.707344737987597,
+   34.12459589832707
+  ],
+  "note": "pairs/estimates identical; only 2 events at 400 differ"
+ },
+ "ambiguities": [
+  "RC1 onset window [g,g+1) vs RC2 inclusive: chose half-open; alt (inclusive) changes kept 400 events 7128->7130, no estimate change.",
+  "Pedal/torque sensitivity (6) absent: 7 counted sensitivities; ladder threshold kept at >=6 same-sign of the estimable ones (7/7 both strata).",
+  "Ladder when interval and sign test disagree: mixed; not triggered (fast: both include zero; slow: both exclude zero same side).",
+  "Raw contrast difference = difference of medians of R1 (means also reported).",
+  "Bootstrap draw: rng.integers(0,nd,nd) over sorted unique days, default_rng(42), np.percentile 2.5/97.5.",
+  "Filter-count keys are my naming of 8 steps: events, afterNativeDrops, afterKeyOn60s, afterReverseMask, afterResolutionGate, afterMotoredProxy, afterSpeedSoc, afterCoolantThermal.",
+  "Time distance uses offset differences of different drives literally per RC5.",
+  "Gate: windows inclusive both ends; intervals from all 400 rows of drive; no drive lacked an interval among kept events.",
+  "Saw analyses/M862_audit_inputs.csv.meta.json (author file, not on forbidden list): pooled dropCounts 836/466/2340 and clockCheck; my own computation was done before comparing; my per-threshold sums equal the meta pooled values."
+ ]
+}
