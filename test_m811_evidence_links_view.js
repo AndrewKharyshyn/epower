@@ -5,7 +5,7 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M855: overview, fuel, distribution, highway vs city, thermal, health re-pinned after display-only chart wording and legend edits (recomputed from the current build text).
-// M866: records re-pinned (decimation bracket block).
+// M867: conclusions re-pinned (logger-cadence refresh paragraph). M866: records re-pinned (decimation bracket block).
 // M854: charts re-pinned (the C3 sentence, All cohort only).
 // M853: thermal re-pinned again (registered-sensitivity table).
 // M852: thermal re-pinned (All-year model section, M28 prior rows removed, legacy blend and Arrhenius paragraphs rewritten) and the Conclusions pins re-pinned for one rewritten sentence of the winter-risk statement (the all-year description; analyses/M852_spec.md sections 24-25, Director wording rulings).
@@ -79,11 +79,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "7d92d0f75095e082e4a9c780b12dd4532400573c7e326b5385a941a14b5069e9",
- "warm": "dff2c3f31b911cda8c91f42a4e374047e86f85cbc5b71c3cd3e62668a3805a7f",
- "shoulder": "dff2c3f31b911cda8c91f42a4e374047e86f85cbc5b71c3cd3e62668a3805a7f",
- "cold": "dff2c3f31b911cda8c91f42a4e374047e86f85cbc5b71c3cd3e62668a3805a7f",
- "compare": "5bfb359153462560d51f52d987cc3dc80bffb461809cf7f794df314c72d96444"
+ "all": "ba3254725d3852d61db957320527188db2ca597300ce2ac610978761a6d52a45",
+ "warm": "822ce14dc323ed5e1bbd3bec52e599d769837b259cb84d860b40ccc4c4f4be4a",
+ "shoulder": "822ce14dc323ed5e1bbd3bec52e599d769837b259cb84d860b40ccc4c4f4be4a",
+ "cold": "822ce14dc323ed5e1bbd3bec52e599d769837b259cb84d860b40ccc4c4f4be4a",
+ "compare": "e0a42f67d360f00d017525303db11f0f941b660ff45e6bfaf8d350b3b4619ccb"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);
