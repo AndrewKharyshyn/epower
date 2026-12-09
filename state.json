@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-09T08:31:44+00:00",
- "changelog_head": "## M867 (2026-12-09): M857-pre tooling prerequisite: the M850 block socEpisodes becomes a computed ingestion stage (stage m850_refresh), restamp policy regen, comment-only fix of the stale '> 300 RPM'",
+ "generated_utc": "2026-12-09T09:08:26+00:00",
+ "changelog_head": "## M871 (2026-12-09): M857: SoC continuity applied to the Battery Operating Map: additive payload block socBandsLinked, stage soc_bands_linked; verdict falsified, display unchanged",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -8,10 +8,10 @@
   "bytes": 840025
  },
  "summary_arrays": {
-  "top_level_keys": 246,
+  "top_level_keys": 247,
   "meta_totalDrives": 796,
   "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "06169d0c9174094c248c46fa55c5042b"
+  "md5": "2d81df7697bde751280c2154a57b736d"
  },
  "raw": {
   "raw_dir": "C:/Users/AndriiKharyshyn/Downloads/X-Trail Investigation/Repo/xtrail-repo/raw",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "38a71bf7",
+  "head": "2e97237a",
   "dirty": true
  },
  "python": "3.12.10"
