@@ -1640,6 +1640,22 @@
    ]
   },
   {
+   "id": "m850_refresh",
+   "title": "M857-pre (Director ruling Q1 of analyses/M857_spec.md Rev 3): recompute the additive payload block socEpisodes (M850, spec analyses/M850_spec.md Rev 3) on the live master via tools/m850_refresh.py (tools/m850_soc_episodes.py --extract, --build, --splice; unchanged method, seed 42, 4000 draws, day-clustered); splices ONLY /socEpisodes and its stamp (deep-diff asserted); needs raw/ for the per-drive boundary tallies; runs before stamp_basis and restamp_ingest so the block is regenerated, not carried",
+   "cmd": [
+    "python3",
+    "tools/m850_refresh.py"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M850_soc_episodes.json"
+   ],
+   "writes": [
+    "arrays:socEpisodes"
+   ]
+  },
+  {
    "id": "stamp_basis",
    "title": "M422: artifact-stamp basis fields (includedInReleaseAt / computedAt / inputBasis, carried-block status) derived from the blocks' own fields; must run BEFORE leaf_guard (the arrays build recreates every stamp, so the M419 fields would otherwise be reported as 743 lost leaves); idempotent, writes only /_artifactStamps; restamp_ingest runs it again after re-issuing stamps",
    "cmd": [
