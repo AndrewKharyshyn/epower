@@ -386,6 +386,13 @@
    "family": "event-onset-400",
    "rule": "import of the one onset threshold (comment mentions rpm > 400)",
    "migration": "done M845"
+  },
+  {
+   "file": "compute_summary_arrays.py",
+   "anchor": "SOCHYST_FORMER_RPM = 500",
+   "family": "socHysteresis-former500",
+   "rule": "the pre-M876 stored gate of the legacy socHysteresis block, a NAMED sensitivity constant used only by the explicit former-gate record (socHysteresis.former500, the explicit-500 regression gate G1); the block itself reads the one rule (tools/engine_on_rule.py, rpm > 400); owner decision 2026-12-09",
+   "migration": "done M876 (spec analyses/M876_spec.md Rev 2)"
   }
  ],
  "knownBoundaryNotes": [

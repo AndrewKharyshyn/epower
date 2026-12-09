@@ -29658,58 +29658,58 @@
  },
  "socHysteresis": {
   "nDrivesCovered": 794,
-  "nAtRiskStart": 557018,
-  "nStarts": 9557,
-  "nAtRiskStop": 400156,
-  "nStops": 9437,
+  "nAtRiskStart": 552382,
+  "nStarts": 9160,
+  "nAtRiskStop": 404792,
+  "nStops": 9038,
   "startProbBySoc": [
    {
     "socBin": 45.0,
-    "n": 8905,
-    "k": 359,
-    "prob": 0.04031
+    "n": 8883,
+    "k": 356,
+    "prob": 0.04008
    },
    {
     "socBin": 50.0,
-    "n": 51503,
+    "n": 51411,
     "k": 678,
-    "prob": 0.01316
+    "prob": 0.01319
    },
    {
     "socBin": 55.0,
-    "n": 89766,
-    "k": 693,
-    "prob": 0.00772
+    "n": 89519,
+    "k": 681,
+    "prob": 0.00761
    },
    {
     "socBin": 60.0,
-    "n": 131160,
-    "k": 3094,
-    "prob": 0.02359
+    "n": 129850,
+    "k": 2889,
+    "prob": 0.02225
    },
    {
     "socBin": 65.0,
-    "n": 166215,
-    "k": 3539,
-    "prob": 0.02129
+    "n": 164294,
+    "k": 3416,
+    "prob": 0.02079
    },
    {
     "socBin": 70.0,
-    "n": 81021,
-    "k": 502,
-    "prob": 0.0062
+    "n": 80329,
+    "k": 493,
+    "prob": 0.00614
    },
    {
     "socBin": 75.0,
-    "n": 27034,
-    "k": 508,
-    "prob": 0.01879
+    "n": 26746,
+    "k": 471,
+    "prob": 0.01761
    },
    {
     "socBin": 80.0,
-    "n": 1403,
-    "k": 177,
-    "prob": 0.12616
+    "n": 1339,
+    "k": 169,
+    "prob": 0.12621
    }
   ],
   "stopProbBySoc": [
@@ -29721,51 +29721,51 @@
    },
    {
     "socBin": 45.0,
-    "n": 15921,
-    "k": 38,
-    "prob": 0.00239
+    "n": 15943,
+    "k": 35,
+    "prob": 0.0022
    },
    {
     "socBin": 50.0,
-    "n": 27200,
-    "k": 164,
-    "prob": 0.00603
+    "n": 27292,
+    "k": 161,
+    "prob": 0.0059
    },
    {
     "socBin": 55.0,
-    "n": 53117,
-    "k": 462,
-    "prob": 0.0087
+    "n": 53364,
+    "k": 450,
+    "prob": 0.00843
    },
    {
     "socBin": 60.0,
-    "n": 145718,
-    "k": 2893,
-    "prob": 0.01985
+    "n": 147028,
+    "k": 2642,
+    "prob": 0.01797
    },
    {
     "socBin": 65.0,
-    "n": 99120,
-    "k": 3785,
-    "prob": 0.03819
+    "n": 101041,
+    "k": 3694,
+    "prob": 0.03656
    },
    {
     "socBin": 70.0,
-    "n": 26414,
-    "k": 1308,
-    "prob": 0.04952
+    "n": 27106,
+    "k": 1316,
+    "prob": 0.04855
    },
    {
     "socBin": 75.0,
-    "n": 24230,
-    "k": 615,
-    "prob": 0.02538
+    "n": 24518,
+    "k": 584,
+    "prob": 0.02382
    },
    {
     "socBin": 80.0,
-    "n": 7698,
-    "k": 171,
-    "prob": 0.02221
+    "n": 7762,
+    "k": 155,
+    "prob": 0.01997
    },
    {
     "socBin": 85.0,
@@ -29778,156 +29778,156 @@
    {
     "socBin": 45.0,
     "speedBand": "low",
-    "n": 2720,
-    "k": 273,
-    "prob": 0.10037
+    "n": 2703,
+    "k": 270,
+    "prob": 0.09989
    },
    {
     "socBin": 45.0,
     "speedBand": "stationary",
-    "n": 6108,
+    "n": 6103,
     "k": 84,
-    "prob": 0.01375
+    "prob": 0.01376
    },
    {
     "socBin": 50.0,
     "speedBand": "low",
-    "n": 34050,
+    "n": 33987,
     "k": 658,
-    "prob": 0.01932
+    "prob": 0.01936
    },
    {
     "socBin": 50.0,
     "speedBand": "stationary",
-    "n": 17385,
+    "n": 17357,
     "k": 16,
     "prob": 0.00092
    },
    {
     "socBin": 55.0,
     "speedBand": "high",
-    "n": 171,
-    "k": 24,
-    "prob": 0.14035
+    "n": 147,
+    "k": 20,
+    "prob": 0.13605
    },
    {
     "socBin": 55.0,
     "speedBand": "low",
-    "n": 59611,
-    "k": 640,
-    "prob": 0.01074
+    "n": 59434,
+    "k": 632,
+    "prob": 0.01063
    },
    {
     "socBin": 55.0,
     "speedBand": "stationary",
-    "n": 29892,
+    "n": 29846,
     "k": 29,
     "prob": 0.00097
    },
    {
     "socBin": 60.0,
     "speedBand": "high",
-    "n": 14067,
-    "k": 1717,
-    "prob": 0.12206
+    "n": 13264,
+    "k": 1550,
+    "prob": 0.11686
    },
    {
     "socBin": 60.0,
     "speedBand": "low",
-    "n": 82525,
-    "k": 1352,
-    "prob": 0.01638
+    "n": 82058,
+    "k": 1314,
+    "prob": 0.01601
    },
    {
     "socBin": 60.0,
     "speedBand": "stationary",
-    "n": 34400,
+    "n": 34360,
     "k": 25,
     "prob": 0.00073
    },
    {
     "socBin": 65.0,
     "speedBand": "high",
-    "n": 43834,
-    "k": 2142,
-    "prob": 0.04887
+    "n": 42673,
+    "k": 2040,
+    "prob": 0.04781
    },
    {
     "socBin": 65.0,
     "speedBand": "low",
-    "n": 95487,
-    "k": 1349,
-    "prob": 0.01413
+    "n": 94757,
+    "k": 1328,
+    "prob": 0.01401
    },
    {
     "socBin": 65.0,
     "speedBand": "stationary",
-    "n": 26871,
+    "n": 26841,
     "k": 48,
     "prob": 0.00179
    },
    {
     "socBin": 70.0,
     "speedBand": "high",
-    "n": 19517,
-    "k": 162,
-    "prob": 0.0083
+    "n": 19116,
+    "k": 156,
+    "prob": 0.00816
    },
    {
     "socBin": 70.0,
     "speedBand": "low",
-    "n": 46744,
-    "k": 298,
-    "prob": 0.00638
+    "n": 46480,
+    "k": 295,
+    "prob": 0.00635
    },
    {
     "socBin": 70.0,
     "speedBand": "stationary",
-    "n": 14735,
+    "n": 14708,
     "k": 42,
-    "prob": 0.00285
+    "prob": 0.00286
    },
    {
     "socBin": 75.0,
     "speedBand": "high",
-    "n": 2903,
-    "k": 68,
-    "prob": 0.02342
+    "n": 2861,
+    "k": 64,
+    "prob": 0.02237
    },
    {
     "socBin": 75.0,
     "speedBand": "low",
-    "n": 15564,
-    "k": 369,
-    "prob": 0.02371
+    "n": 15353,
+    "k": 338,
+    "prob": 0.02202
    },
    {
     "socBin": 75.0,
     "speedBand": "stationary",
-    "n": 8563,
-    "k": 71,
-    "prob": 0.00829
+    "n": 8528,
+    "k": 69,
+    "prob": 0.00809
    },
    {
     "socBin": 80.0,
     "speedBand": "high",
-    "n": 43,
-    "k": 19,
-    "prob": 0.44186
+    "n": 38,
+    "k": 18,
+    "prob": 0.47368
    },
    {
     "socBin": 80.0,
     "speedBand": "low",
-    "n": 633,
-    "k": 124,
-    "prob": 0.19589
+    "n": 589,
+    "k": 117,
+    "prob": 0.19864
    },
    {
     "socBin": 80.0,
     "speedBand": "stationary",
-    "n": 726,
+    "n": 711,
     "k": 34,
-    "prob": 0.04683
+    "prob": 0.04782
    }
   ],
   "stopProbBySocSpeed": [
@@ -29962,163 +29962,163 @@
    {
     "socBin": 45.0,
     "speedBand": "low",
-    "n": 12994,
-    "k": 29,
-    "prob": 0.00223
+    "n": 13011,
+    "k": 26,
+    "prob": 0.002
    },
    {
     "socBin": 45.0,
     "speedBand": "stationary",
-    "n": 2506,
+    "n": 2511,
     "k": 8,
     "prob": 0.00319
    },
    {
     "socBin": 50.0,
     "speedBand": "high",
-    "n": 1021,
-    "k": 8,
-    "prob": 0.00784
+    "n": 1022,
+    "k": 7,
+    "prob": 0.00685
    },
    {
     "socBin": 50.0,
     "speedBand": "low",
-    "n": 23219,
-    "k": 124,
-    "prob": 0.00534
+    "n": 23282,
+    "k": 119,
+    "prob": 0.00511
    },
    {
     "socBin": 50.0,
     "speedBand": "stationary",
-    "n": 2956,
-    "k": 32,
-    "prob": 0.01083
+    "n": 2984,
+    "k": 35,
+    "prob": 0.01173
    },
    {
     "socBin": 55.0,
     "speedBand": "high",
-    "n": 23310,
-    "k": 60,
-    "prob": 0.00257
+    "n": 23334,
+    "k": 48,
+    "prob": 0.00206
    },
    {
     "socBin": 55.0,
     "speedBand": "low",
-    "n": 26458,
-    "k": 341,
-    "prob": 0.01289
+    "n": 26635,
+    "k": 334,
+    "prob": 0.01254
    },
    {
     "socBin": 55.0,
     "speedBand": "stationary",
-    "n": 3341,
-    "k": 61,
-    "prob": 0.01826
+    "n": 3387,
+    "k": 68,
+    "prob": 0.02008
    },
    {
     "socBin": 60.0,
     "speedBand": "high",
-    "n": 110276,
-    "k": 1770,
-    "prob": 0.01605
+    "n": 111079,
+    "k": 1549,
+    "prob": 0.01395
    },
    {
     "socBin": 60.0,
     "speedBand": "low",
-    "n": 33230,
-    "k": 1061,
-    "prob": 0.03193
+    "n": 33697,
+    "k": 1024,
+    "prob": 0.03039
    },
    {
     "socBin": 60.0,
     "speedBand": "stationary",
-    "n": 2202,
-    "k": 62,
-    "prob": 0.02816
+    "n": 2242,
+    "k": 69,
+    "prob": 0.03078
    },
    {
     "socBin": 65.0,
     "speedBand": "high",
-    "n": 71748,
-    "k": 2369,
-    "prob": 0.03302
+    "n": 72909,
+    "k": 2269,
+    "prob": 0.03112
    },
    {
     "socBin": 65.0,
     "speedBand": "low",
-    "n": 24797,
-    "k": 1381,
-    "prob": 0.05569
+    "n": 25527,
+    "k": 1388,
+    "prob": 0.05437
    },
    {
     "socBin": 65.0,
     "speedBand": "stationary",
-    "n": 2570,
-    "k": 34,
-    "prob": 0.01323
+    "n": 2600,
+    "k": 36,
+    "prob": 0.01385
    },
    {
     "socBin": 70.0,
     "speedBand": "high",
-    "n": 14604,
-    "k": 819,
-    "prob": 0.05608
+    "n": 15005,
+    "k": 806,
+    "prob": 0.05372
    },
    {
     "socBin": 70.0,
     "speedBand": "low",
-    "n": 8986,
-    "k": 455,
-    "prob": 0.05063
+    "n": 9250,
+    "k": 473,
+    "prob": 0.05114
    },
    {
     "socBin": 70.0,
     "speedBand": "stationary",
-    "n": 2824,
-    "k": 34,
-    "prob": 0.01204
+    "n": 2851,
+    "k": 37,
+    "prob": 0.01298
    },
    {
     "socBin": 75.0,
     "speedBand": "high",
-    "n": 1457,
-    "k": 80,
-    "prob": 0.05491
+    "n": 1499,
+    "k": 74,
+    "prob": 0.04937
    },
    {
     "socBin": 75.0,
     "speedBand": "low",
-    "n": 15393,
-    "k": 491,
-    "prob": 0.0319
+    "n": 15604,
+    "k": 460,
+    "prob": 0.02948
    },
    {
     "socBin": 75.0,
     "speedBand": "stationary",
-    "n": 7380,
-    "k": 44,
-    "prob": 0.00596
+    "n": 7415,
+    "k": 50,
+    "prob": 0.00674
    },
    {
     "socBin": 80.0,
     "speedBand": "high",
-    "n": 287,
-    "k": 8,
-    "prob": 0.02787
+    "n": 292,
+    "k": 6,
+    "prob": 0.02055
    },
    {
     "socBin": 80.0,
     "speedBand": "low",
-    "n": 3842,
-    "k": 138,
-    "prob": 0.03592
+    "n": 3886,
+    "k": 121,
+    "prob": 0.03114
    },
    {
     "socBin": 80.0,
     "speedBand": "stationary",
-    "n": 3569,
-    "k": 25,
-    "prob": 0.007
+    "n": 3584,
+    "k": 28,
+    "prob": 0.00781
    },
    {
     "socBin": 85.0,
@@ -30132,43 +30132,2944 @@
    {
     "socBin": 60.0,
     "stationaryProb": 0.00073,
-    "highwayProb": 0.12206,
-    "ratio": 167.2
+    "highwayProb": 0.11686,
+    "ratio": 160.1
    },
    {
     "socBin": 55.0,
     "stationaryProb": 0.00097,
-    "highwayProb": 0.14035,
-    "ratio": 144.7
+    "highwayProb": 0.13605,
+    "ratio": 140.3
    },
    {
     "socBin": 65.0,
     "stationaryProb": 0.00179,
-    "highwayProb": 0.04887,
-    "ratio": 27.3
+    "highwayProb": 0.04781,
+    "ratio": 26.7
    },
    {
     "socBin": 80.0,
-    "stationaryProb": 0.04683,
-    "highwayProb": 0.44186,
-    "ratio": 9.4
+    "stationaryProb": 0.04782,
+    "highwayProb": 0.47368,
+    "ratio": 9.9
    },
    {
     "socBin": 70.0,
-    "stationaryProb": 0.00285,
-    "highwayProb": 0.0083,
+    "stationaryProb": 0.00286,
+    "highwayProb": 0.00816,
     "ratio": 2.9
    }
   ],
-  "methodology": "Per-second state classification (1 Hz resampled grid, engine-on = rpm>500) across the corpus, distinct from the per-event M116/M118 detectors. Every second the engine is off is an at-risk sample for a start in the following second; every second it is on is at-risk for a stop. Marginal probability is tabulated by 5-point SoC bin; stratified probability adds a speed band (stationary <5, low 5-60, high >=60 km/h -- an independently-defined threshold for this per-second analysis only, NOT the same >=90 km/h boundary used by the drive_type Highway classifier (M115); the two serve different purposes and are not interchangeable). Both tables are filtered to cells with n>=30 to avoid presenting noisy small-sample estimates (e.g. a single-digit-n bin at the tails of the SoC range) with the same apparent weight as a well-supported one. Temperature and a recent-demand covariate were scoped out of this pass -- a full 4-way stratification fragments the sample too far for binned tables to remain trustworthy; that needs a regression-style model, not this pass. Replaces the dashboard's fixed per-class SoC hysteresis box with an actual probability surface: at matched SoC, P(start) differs by roughly two orders of magnitude between stationary and highway speed, showing SoC alone does not set the trigger point once demand is accounted for.",
+  "methodology": "Per-second state classification (1 Hz resampled grid, engine-on = rpm>400) across the corpus, distinct from the per-event M116/M118 detectors. Every second the engine is off is an at-risk sample for a start in the following second; every second it is on is at-risk for a stop. Marginal probability is tabulated by 5-point SoC bin; stratified probability adds a speed band (stationary <5, low 5-60, high >=60 km/h -- an independently-defined threshold for this per-second analysis only, NOT the same >=90 km/h boundary used by the drive_type Highway classifier (M115); the two serve different purposes and are not interchangeable). Both tables are filtered to cells with n>=30 to avoid presenting noisy small-sample estimates (e.g. a single-digit-n bin at the tails of the SoC range) with the same apparent weight as a well-supported one. Temperature and a recent-demand covariate were scoped out of this pass -- a full 4-way stratification fragments the sample too far for binned tables to remain trustworthy; that needs a regression-style model, not this pass. Replaces the dashboard's fixed per-class SoC hysteresis box with an actual probability surface: at matched SoC, P(start) differs by roughly two orders of magnitude between stationary and highway speed, showing SoC alone does not set the trigger point once demand is accounted for.",
+  "former500": {
+   "nDrivesCovered": 794,
+   "nAtRiskStart": 557018,
+   "nStarts": 9557,
+   "nAtRiskStop": 400156,
+   "nStops": 9437,
+   "startProbBySoc": [
+    {
+     "socBin": 45.0,
+     "n": 8905,
+     "k": 359,
+     "prob": 0.04031
+    },
+    {
+     "socBin": 50.0,
+     "n": 51503,
+     "k": 678,
+     "prob": 0.01316
+    },
+    {
+     "socBin": 55.0,
+     "n": 89766,
+     "k": 693,
+     "prob": 0.00772
+    },
+    {
+     "socBin": 60.0,
+     "n": 131160,
+     "k": 3094,
+     "prob": 0.02359
+    },
+    {
+     "socBin": 65.0,
+     "n": 166215,
+     "k": 3539,
+     "prob": 0.02129
+    },
+    {
+     "socBin": 70.0,
+     "n": 81021,
+     "k": 502,
+     "prob": 0.0062
+    },
+    {
+     "socBin": 75.0,
+     "n": 27034,
+     "k": 508,
+     "prob": 0.01879
+    },
+    {
+     "socBin": 80.0,
+     "n": 1403,
+     "k": 177,
+     "prob": 0.12616
+    }
+   ],
+   "stopProbBySoc": [
+    {
+     "socBin": 40.0,
+     "n": 562,
+     "k": 0,
+     "prob": 0.0
+    },
+    {
+     "socBin": 45.0,
+     "n": 15921,
+     "k": 38,
+     "prob": 0.00239
+    },
+    {
+     "socBin": 50.0,
+     "n": 27200,
+     "k": 164,
+     "prob": 0.00603
+    },
+    {
+     "socBin": 55.0,
+     "n": 53117,
+     "k": 462,
+     "prob": 0.0087
+    },
+    {
+     "socBin": 60.0,
+     "n": 145718,
+     "k": 2893,
+     "prob": 0.01985
+    },
+    {
+     "socBin": 65.0,
+     "n": 99120,
+     "k": 3785,
+     "prob": 0.03819
+    },
+    {
+     "socBin": 70.0,
+     "n": 26414,
+     "k": 1308,
+     "prob": 0.04952
+    },
+    {
+     "socBin": 75.0,
+     "n": 24230,
+     "k": 615,
+     "prob": 0.02538
+    },
+    {
+     "socBin": 80.0,
+     "n": 7698,
+     "k": 171,
+     "prob": 0.02221
+    },
+    {
+     "socBin": 85.0,
+     "n": 176,
+     "k": 1,
+     "prob": 0.00568
+    }
+   ],
+   "startProbBySocSpeed": [
+    {
+     "socBin": 45.0,
+     "speedBand": "low",
+     "n": 2720,
+     "k": 273,
+     "prob": 0.10037
+    },
+    {
+     "socBin": 45.0,
+     "speedBand": "stationary",
+     "n": 6108,
+     "k": 84,
+     "prob": 0.01375
+    },
+    {
+     "socBin": 50.0,
+     "speedBand": "low",
+     "n": 34050,
+     "k": 658,
+     "prob": 0.01932
+    },
+    {
+     "socBin": 50.0,
+     "speedBand": "stationary",
+     "n": 17385,
+     "k": 16,
+     "prob": 0.00092
+    },
+    {
+     "socBin": 55.0,
+     "speedBand": "high",
+     "n": 171,
+     "k": 24,
+     "prob": 0.14035
+    },
+    {
+     "socBin": 55.0,
+     "speedBand": "low",
+     "n": 59611,
+     "k": 640,
+     "prob": 0.01074
+    },
+    {
+     "socBin": 55.0,
+     "speedBand": "stationary",
+     "n": 29892,
+     "k": 29,
+     "prob": 0.00097
+    },
+    {
+     "socBin": 60.0,
+     "speedBand": "high",
+     "n": 14067,
+     "k": 1717,
+     "prob": 0.12206
+    },
+    {
+     "socBin": 60.0,
+     "speedBand": "low",
+     "n": 82525,
+     "k": 1352,
+     "prob": 0.01638
+    },
+    {
+     "socBin": 60.0,
+     "speedBand": "stationary",
+     "n": 34400,
+     "k": 25,
+     "prob": 0.00073
+    },
+    {
+     "socBin": 65.0,
+     "speedBand": "high",
+     "n": 43834,
+     "k": 2142,
+     "prob": 0.04887
+    },
+    {
+     "socBin": 65.0,
+     "speedBand": "low",
+     "n": 95487,
+     "k": 1349,
+     "prob": 0.01413
+    },
+    {
+     "socBin": 65.0,
+     "speedBand": "stationary",
+     "n": 26871,
+     "k": 48,
+     "prob": 0.00179
+    },
+    {
+     "socBin": 70.0,
+     "speedBand": "high",
+     "n": 19517,
+     "k": 162,
+     "prob": 0.0083
+    },
+    {
+     "socBin": 70.0,
+     "speedBand": "low",
+     "n": 46744,
+     "k": 298,
+     "prob": 0.00638
+    },
+    {
+     "socBin": 70.0,
+     "speedBand": "stationary",
+     "n": 14735,
+     "k": 42,
+     "prob": 0.00285
+    },
+    {
+     "socBin": 75.0,
+     "speedBand": "high",
+     "n": 2903,
+     "k": 68,
+     "prob": 0.02342
+    },
+    {
+     "socBin": 75.0,
+     "speedBand": "low",
+     "n": 15564,
+     "k": 369,
+     "prob": 0.02371
+    },
+    {
+     "socBin": 75.0,
+     "speedBand": "stationary",
+     "n": 8563,
+     "k": 71,
+     "prob": 0.00829
+    },
+    {
+     "socBin": 80.0,
+     "speedBand": "high",
+     "n": 43,
+     "k": 19,
+     "prob": 0.44186
+    },
+    {
+     "socBin": 80.0,
+     "speedBand": "low",
+     "n": 633,
+     "k": 124,
+     "prob": 0.19589
+    },
+    {
+     "socBin": 80.0,
+     "speedBand": "stationary",
+     "n": 726,
+     "k": 34,
+     "prob": 0.04683
+    }
+   ],
+   "stopProbBySocSpeed": [
+    {
+     "socBin": 40.0,
+     "speedBand": "high",
+     "n": 104,
+     "k": 0,
+     "prob": 0.0
+    },
+    {
+     "socBin": 40.0,
+     "speedBand": "low",
+     "n": 285,
+     "k": 0,
+     "prob": 0.0
+    },
+    {
+     "socBin": 40.0,
+     "speedBand": "stationary",
+     "n": 173,
+     "k": 0,
+     "prob": 0.0
+    },
+    {
+     "socBin": 45.0,
+     "speedBand": "high",
+     "n": 406,
+     "k": 1,
+     "prob": 0.00246
+    },
+    {
+     "socBin": 45.0,
+     "speedBand": "low",
+     "n": 12994,
+     "k": 29,
+     "prob": 0.00223
+    },
+    {
+     "socBin": 45.0,
+     "speedBand": "stationary",
+     "n": 2506,
+     "k": 8,
+     "prob": 0.00319
+    },
+    {
+     "socBin": 50.0,
+     "speedBand": "high",
+     "n": 1021,
+     "k": 8,
+     "prob": 0.00784
+    },
+    {
+     "socBin": 50.0,
+     "speedBand": "low",
+     "n": 23219,
+     "k": 124,
+     "prob": 0.00534
+    },
+    {
+     "socBin": 50.0,
+     "speedBand": "stationary",
+     "n": 2956,
+     "k": 32,
+     "prob": 0.01083
+    },
+    {
+     "socBin": 55.0,
+     "speedBand": "high",
+     "n": 23310,
+     "k": 60,
+     "prob": 0.00257
+    },
+    {
+     "socBin": 55.0,
+     "speedBand": "low",
+     "n": 26458,
+     "k": 341,
+     "prob": 0.01289
+    },
+    {
+     "socBin": 55.0,
+     "speedBand": "stationary",
+     "n": 3341,
+     "k": 61,
+     "prob": 0.01826
+    },
+    {
+     "socBin": 60.0,
+     "speedBand": "high",
+     "n": 110276,
+     "k": 1770,
+     "prob": 0.01605
+    },
+    {
+     "socBin": 60.0,
+     "speedBand": "low",
+     "n": 33230,
+     "k": 1061,
+     "prob": 0.03193
+    },
+    {
+     "socBin": 60.0,
+     "speedBand": "stationary",
+     "n": 2202,
+     "k": 62,
+     "prob": 0.02816
+    },
+    {
+     "socBin": 65.0,
+     "speedBand": "high",
+     "n": 71748,
+     "k": 2369,
+     "prob": 0.03302
+    },
+    {
+     "socBin": 65.0,
+     "speedBand": "low",
+     "n": 24797,
+     "k": 1381,
+     "prob": 0.05569
+    },
+    {
+     "socBin": 65.0,
+     "speedBand": "stationary",
+     "n": 2570,
+     "k": 34,
+     "prob": 0.01323
+    },
+    {
+     "socBin": 70.0,
+     "speedBand": "high",
+     "n": 14604,
+     "k": 819,
+     "prob": 0.05608
+    },
+    {
+     "socBin": 70.0,
+     "speedBand": "low",
+     "n": 8986,
+     "k": 455,
+     "prob": 0.05063
+    },
+    {
+     "socBin": 70.0,
+     "speedBand": "stationary",
+     "n": 2824,
+     "k": 34,
+     "prob": 0.01204
+    },
+    {
+     "socBin": 75.0,
+     "speedBand": "high",
+     "n": 1457,
+     "k": 80,
+     "prob": 0.05491
+    },
+    {
+     "socBin": 75.0,
+     "speedBand": "low",
+     "n": 15393,
+     "k": 491,
+     "prob": 0.0319
+    },
+    {
+     "socBin": 75.0,
+     "speedBand": "stationary",
+     "n": 7380,
+     "k": 44,
+     "prob": 0.00596
+    },
+    {
+     "socBin": 80.0,
+     "speedBand": "high",
+     "n": 287,
+     "k": 8,
+     "prob": 0.02787
+    },
+    {
+     "socBin": 80.0,
+     "speedBand": "low",
+     "n": 3842,
+     "k": 138,
+     "prob": 0.03592
+    },
+    {
+     "socBin": 80.0,
+     "speedBand": "stationary",
+     "n": 3569,
+     "k": 25,
+     "prob": 0.007
+    },
+    {
+     "socBin": 85.0,
+     "speedBand": "low",
+     "n": 173,
+     "k": 1,
+     "prob": 0.00578
+    }
+   ],
+   "stationaryVsHighwayContrast": [
+    {
+     "socBin": 60.0,
+     "stationaryProb": 0.00073,
+     "highwayProb": 0.12206,
+     "ratio": 167.2
+    },
+    {
+     "socBin": 55.0,
+     "stationaryProb": 0.00097,
+     "highwayProb": 0.14035,
+     "ratio": 144.7
+    },
+    {
+     "socBin": 65.0,
+     "stationaryProb": 0.00179,
+     "highwayProb": 0.04887,
+     "ratio": 27.3
+    },
+    {
+     "socBin": 80.0,
+     "stationaryProb": 0.04683,
+     "highwayProb": 0.44186,
+     "ratio": 9.4
+    },
+    {
+     "socBin": 70.0,
+     "stationaryProb": 0.00285,
+     "highwayProb": 0.0083,
+     "ratio": 2.9
+    }
+   ],
+   "methodology": "Per-second state classification (1 Hz resampled grid, engine-on = rpm>500) across the corpus, distinct from the per-event M116/M118 detectors. Every second the engine is off is an at-risk sample for a start in the following second; every second it is on is at-risk for a stop. Marginal probability is tabulated by 5-point SoC bin; stratified probability adds a speed band (stationary <5, low 5-60, high >=60 km/h -- an independently-defined threshold for this per-second analysis only, NOT the same >=90 km/h boundary used by the drive_type Highway classifier (M115); the two serve different purposes and are not interchangeable). Both tables are filtered to cells with n>=30 to avoid presenting noisy small-sample estimates (e.g. a single-digit-n bin at the tails of the SoC range) with the same apparent weight as a well-supported one. Temperature and a recent-demand covariate were scoped out of this pass -- a full 4-way stratification fragments the sample too far for binned tables to remain trustworthy; that needs a regression-style model, not this pass. Replaces the dashboard's fixed per-class SoC hysteresis box with an actual probability surface: at matched SoC, P(start) differs by roughly two orders of magnitude between stationary and highway speed, showing SoC alone does not set the trigger point once demand is accounted for.",
+   "startRatioClustered": {
+    "label": "estimated per-second start-hazard ratio, high speed vs stationary, SoC-standardised (Mantel-Haenszel); detector-derived starts (rpm > 500); descriptive, not an effect of speed",
+    "spec": "analyses/M497_spec.md",
+    "specSha256": "937653d9d53bd18d00353fccdbf8fcf0dd5d8265d37cfecee21fa663bce7b996",
+    "scriptSha256": "801c9a557bd256e85d03736bd8c340ba45241d3ef4515aece7be4cc572e26da5",
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "resultFile": "analyses/M497_result.json",
+    "resultSha256": "57cf9b101aa511bf6bae4d17d428955cd7cd03e6bf97d7afe0482d2d3b2924b6",
+    "seed": 42,
+    "B": 4000,
+    "resamplingUnit": "calendar day (co-primary: ISO week; Poisson regression clustered by day)",
+    "nDrivesCovered": 794,
+    "nDays": 152,
+    "nWeeks": 29,
+    "frozenBins": [
+     55.0,
+     60.0,
+     65.0,
+     70.0,
+     75.0,
+     80.0
+    ],
+    "R": 27.1,
+    "kStationary": 249,
+    "kHigh": 4132,
+    "nAtRiskStationary": 115187,
+    "nAtRiskHigh": 80535,
+    "daysWithStationaryStart": 82,
+    "weeksWithStationaryStart": 23,
+    "top3DayShareOfStationaryStarts": 0.161,
+    "dayBootstrap": {
+     "lo": 21.77,
+     "hi": 34.29,
+     "upperUnbounded": false
+    },
+    "weekBootstrap": {
+     "lo": 19.83,
+     "hi": 40.82,
+     "upperUnbounded": false,
+     "coPrimary": true
+    },
+    "poissonClusterByDay": {
+     "ratio": 31.24,
+     "lo": 23.63,
+     "hi": 41.28,
+     "method": "Poisson, SoC-bin fixed effects, offset log n, CR1 by calendar day, Wald on log scale"
+    },
+    "decision": {
+     "L": 19.83,
+     "widestInterval": "weekBootstrap",
+     "widest": {
+      "lo": 19.83,
+      "hi": 40.82,
+      "upperUnbounded": false
+     },
+     "wording": "at least an order of magnitude higher",
+     "thinSupport": false
+    },
+    "perBin": [
+     {
+      "socBin": 55.0,
+      "ratio": 144.7,
+      "kStationary": 29,
+      "kHigh": 24,
+      "lo": 72.83,
+      "hi": 311.92,
+      "upperUnbounded": false
+     },
+     {
+      "socBin": 60.0,
+      "ratio": 168.0,
+      "kStationary": 25,
+      "kHigh": 1717,
+      "lo": 115.37,
+      "hi": 271.79,
+      "upperUnbounded": false
+     },
+     {
+      "socBin": 65.0,
+      "ratio": 27.4,
+      "kStationary": 48,
+      "kHigh": 2142,
+      "lo": 20.38,
+      "hi": 38.82,
+      "upperUnbounded": false
+     },
+     {
+      "socBin": 70.0,
+      "ratio": 2.9,
+      "kStationary": 42,
+      "kHigh": 162,
+      "lo": 2.06,
+      "hi": 4.33,
+      "upperUnbounded": false
+     },
+     {
+      "socBin": 75.0,
+      "ratio": 2.8,
+      "kStationary": 71,
+      "kHigh": 68,
+      "lo": 1.89,
+      "hi": 4.23,
+      "upperUnbounded": false
+     },
+     {
+      "socBin": 80.0,
+      "ratio": 9.4,
+      "kStationary": 34,
+      "kHigh": 19,
+      "lo": 5.42,
+      "hi": 17.45,
+      "upperUnbounded": false
+     }
+    ],
+    "perBinRange": {
+     "min": 2.8,
+     "max": 168.0,
+     "binsWithStationaryStart": 6,
+     "eligibleBinsExcluded": 0
+    },
+    "sensitivities": {
+     "crudeRatioIgnoringSoc": 20.12,
+     "driveLevelBootstrap": {
+      "lo": 22.4,
+      "hi": 33.03,
+      "upperUnbounded": false
+     },
+     "leaveOneDayOut": {
+      "min": 26.1,
+      "max": 28.34,
+      "nInfinite": 0
+     },
+     "leaveOneBinOut": {
+      "55.0": 26.86,
+      "60.0": 13.24,
+      "65.0": 26.96,
+      "70.0": 37.25,
+      "75.0": 34.03,
+      "80.0": 27.53
+     },
+     "stationaryBelow2kmh": {
+      "R": 26.47,
+      "lo": 21.14,
+      "hi": 34.12,
+      "upperUnbounded": false
+     },
+     "firstStartPerDriveRemoved": {
+      "R": 31.08,
+      "lo": 24.46,
+      "hi": 40.48,
+      "upperUnbounded": false
+     },
+     "iidKatzOldHeadlineCell": {
+      "socBin": 60.0,
+      "ratio": 168.0,
+      "lo": 113.2,
+      "hi": 249.1,
+      "label": "iid per-second; anti-conservative; comparison only"
+     }
+    },
+    "previousHeadline": {
+     "socBin": 60.0,
+     "ratioPublished": 167.2,
+     "ratioFromCounts": 168.0,
+     "note": "a single SoC-bin ratio (the largest of the bin ratios) with an iid per-second interval, a different estimand; the published value is computed from probabilities rounded to 5 decimals, the counts give the second figure"
+    }
+   },
+   "decimationBracket": {
+    "_provenance": "GENERATED by tools/soc_hysteresis_decimation.py (M875, spec analyses/M875_spec.md Rev 2). Do not hand-edit. A decimation resolution bracket on data already seen: the released _soc_hysteresis_summary run on thinned frames (every column thinned together); never applied to a displayed value, never a correction, never a cadence effect.",
+    "basisRpmGate": 500,
+    "basisStatus": "pre-unification",
+    "wording": "decimation resolution bracket (thinned); at the rpm > 500 gate stored in the legacy block (spec R4); the block is to be recomputed at the one rule rpm > 400 (owner 2026-12-09); probabilities move mechanically with the grid density (the per-second denominator is the number of grid seconds); no displayed interval; magnitude only; 'support lost', never zero",
+    "definition": "b = max over f of the mean over phases of |S(native) - S(f, phase)| over cells supported (n >= 30) natively and in every variant of the stratum; f = 2, 3 (all phases) fast, f = 2 slow (its own b, never borrowed); cells lost in any variant are named with no b; per table the median and the maximum of b with the cell named, no headline; signed mean change beside b",
+    "gates": {
+     "G2a": {
+      "passed": true,
+      "nMisses": 0,
+      "examples": []
+     },
+     "G2b": {
+      "nAtRiskStart": {
+       "sumOfStrata": 557018,
+       "full": 557018
+      },
+      "nStarts": {
+       "sumOfStrata": 9557,
+       "full": 9557
+      },
+      "nAtRiskStop": {
+       "sumOfStrata": 400156,
+       "full": 400156
+      },
+      "nStops": {
+       "sumOfStrata": 9437,
+       "full": 9437
+      },
+      "passed": true
+     },
+     "G1": {
+      "passed": true,
+      "note": "f = 1 returns the unwrapped frame loader (executed as the equality of the full-corpus native call with the stored block, G2a)"
+     },
+     "cadenceRegimeSha256": "3d56d421c5ec5b43b4cf6ec94827f9404f4d03a777871f1672af46dd60ceb00d"
+    },
+    "population": {
+     "fast": 358,
+     "slow": 426,
+     "unknown": 12
+    },
+    "strata": {
+     "fast": {
+      "nDrives": 358,
+      "nDays": 67,
+      "tables": {
+       "start": {
+        "start|45|low|prob": {
+         "native": 0.10784,
+         "nNative": 816,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.11298,
+          "2,1": 0.11995,
+          "3,0": 0.1211,
+          "3,1": 0.12125,
+          "3,2": 0.10965
+         },
+         "b": 0.009493,
+         "signedMeanChange": 0.009145999999999993
+        },
+        "start|45|stationary|prob": {
+         "native": 0.01718,
+         "nNative": 2037,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01475,
+          "2,1": 0.01049,
+          "3,0": 0.01181,
+          "3,1": 0.00992,
+          "3,2": 0.01164
+         },
+         "b": 0.006057,
+         "signedMeanChange": -0.005458000000000002
+        },
+        "start|50|low|prob": {
+         "native": 0.01901,
+         "nNative": 13782,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01885,
+          "2,1": 0.01906,
+          "3,0": 0.01864,
+          "3,1": 0.01871,
+          "3,2": 0.01899
+         },
+         "b": 0.00023,
+         "signedMeanChange": -0.00015999999999999904
+        },
+        "start|50|stationary|prob": {
+         "native": 0.00172,
+         "nNative": 5829,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00172,
+          "2,1": 0.00173,
+          "3,0": 0.00172,
+          "3,1": 0.00173,
+          "3,2": 0.00192
+         },
+         "b": 7e-05,
+         "signedMeanChange": 4.4000000000000026e-05
+        },
+        "start|55|high|prob": {
+         "native": 0.11111,
+         "nNative": 36,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.09524,
+          "2,1": 0.06061,
+          "3,0": 0.08108,
+          "3,1": 0.06977,
+          "3,2": 0.05714
+         },
+         "b": 0.04178,
+         "signedMeanChange": -0.038342
+        },
+        "start|55|low|prob": {
+         "native": 0.00949,
+         "nNative": 23915,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00961,
+          "2,1": 0.00953,
+          "3,0": 0.00988,
+          "3,1": 0.00961,
+          "3,2": 0.00967
+         },
+         "b": 0.00023,
+         "signedMeanChange": 0.00017
+        },
+        "start|55|stationary|prob": {
+         "native": 0.00113,
+         "nNative": 10638,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00113,
+          "2,1": 0.00114,
+          "3,0": 0.00113,
+          "3,1": 0.00095,
+          "3,2": 0.00114
+         },
+         "b": 6.3e-05,
+         "signedMeanChange": -3.199999999999998e-05
+        },
+        "start|60|high|prob": {
+         "native": 0.11792,
+         "nNative": 3180,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.10616,
+          "2,1": 0.10487,
+          "3,0": 0.09636,
+          "3,1": 0.09295,
+          "3,2": 0.09647
+         },
+         "b": 0.02266,
+         "signedMeanChange": -0.018557999999999995
+        },
+        "start|60|low|prob": {
+         "native": 0.01206,
+         "nNative": 31682,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01172,
+          "2,1": 0.01147,
+          "3,0": 0.01122,
+          "3,1": 0.01122,
+          "3,2": 0.01144
+         },
+         "b": 0.000767,
+         "signedMeanChange": -0.0006459999999999993
+        },
+        "start|60|stationary|prob": {
+         "native": 0.00101,
+         "nNative": 13798,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00109,
+          "2,1": 0.00102,
+          "3,0": 0.00109,
+          "3,1": 0.0011,
+          "3,2": 0.00111
+         },
+         "b": 9e-05,
+         "signedMeanChange": 7.200000000000002e-05
+        },
+        "start|65|high|prob": {
+         "native": 0.04157,
+         "nNative": 9623,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.04121,
+          "2,1": 0.04061,
+          "3,0": 0.03994,
+          "3,1": 0.03795,
+          "3,2": 0.03792
+         },
+         "b": 0.002967,
+         "signedMeanChange": -0.002044000000000003
+        },
+        "start|65|low|prob": {
+         "native": 0.00916,
+         "nNative": 34610,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00898,
+          "2,1": 0.00943,
+          "3,0": 0.00864,
+          "3,1": 0.00901,
+          "3,2": 0.00903
+         },
+         "b": 0.000267,
+         "signedMeanChange": -0.00014199999999999977
+        },
+        "start|65|stationary|prob": {
+         "native": 0.00254,
+         "nNative": 11023,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00236,
+          "2,1": 0.00247,
+          "3,0": 0.00227,
+          "3,1": 0.00238,
+          "3,2": 0.00231
+         },
+         "b": 0.00022,
+         "signedMeanChange": -0.00018200000000000014
+        },
+        "start|70|high|prob": {
+         "native": 0.00519,
+         "nNative": 4819,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00514,
+          "2,1": 0.00495,
+          "3,0": 0.00435,
+          "3,1": 0.00452,
+          "3,2": 0.00451
+         },
+         "b": 0.00073,
+         "signedMeanChange": -0.0004960000000000002
+        },
+        "start|70|low|prob": {
+         "native": 0.00509,
+         "nNative": 19235,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00498,
+          "2,1": 0.00493,
+          "3,0": 0.00462,
+          "3,1": 0.00466,
+          "3,2": 0.00485
+         },
+         "b": 0.00038,
+         "signedMeanChange": -0.0002819999999999998
+        },
+        "start|70|stationary|prob": {
+         "native": 0.00386,
+         "nNative": 7505,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00385,
+          "2,1": 0.00389,
+          "3,0": 0.00374,
+          "3,1": 0.00389,
+          "3,2": 0.00389
+         },
+         "b": 6e-05,
+         "signedMeanChange": -8.000000000000281e-06
+        },
+        "start|75|high|prob": {
+         "native": 0.01581,
+         "nNative": 506,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01553,
+          "2,1": 0.01176,
+          "3,0": 0.01518,
+          "3,1": 0.01383,
+          "3,2": 0.0137
+         },
+         "b": 0.002165,
+         "signedMeanChange": -0.0018100000000000008
+        },
+        "start|75|low|prob": {
+         "native": 0.02434,
+         "nNative": 8423,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02259,
+          "2,1": 0.0233,
+          "3,0": 0.02095,
+          "3,1": 0.02032,
+          "3,2": 0.02114
+         },
+         "b": 0.003537,
+         "signedMeanChange": -0.0026800000000000005
+        },
+        "start|75|stationary|prob": {
+         "native": 0.00965,
+         "nNative": 6218,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00821,
+          "2,1": 0.00815,
+          "3,0": 0.00754,
+          "3,1": 0.00769,
+          "3,2": 0.00761
+         },
+         "b": 0.002037,
+         "signedMeanChange": -0.0018100000000000008
+        },
+        "start|80|low|prob": {
+         "native": 0.14508,
+         "nNative": 386,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.11663,
+          "2,1": 0.12864,
+          "3,0": 0.10256,
+          "3,1": 0.11494,
+          "3,2": 0.09762
+         },
+         "b": 0.04004,
+         "signedMeanChange": -0.03300199999999999
+        },
+        "start|80|stationary|prob": {
+         "native": 0.05684,
+         "nNative": 475,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.05691,
+          "2,1": 0.0574,
+          "3,0": 0.05117,
+          "3,1": 0.05219,
+          "3,2": 0.05568
+         },
+         "b": 0.003827,
+         "signedMeanChange": -0.002170000000000001
+        }
+       },
+       "stop": {
+        "stop|40|low|prob": {
+         "native": 0.0,
+         "nNative": 157,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+         },
+         "b": 0.0,
+         "signedMeanChange": 0.0
+        },
+        "stop|40|stationary|prob": {
+         "native": 0.0,
+         "nNative": 80,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+         },
+         "b": 0.0,
+         "signedMeanChange": 0.0
+        },
+        "stop|45|high|prob": {
+         "native": 0.0,
+         "nNative": 183,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+         },
+         "b": 0.0,
+         "signedMeanChange": 0.0
+        },
+        "stop|45|low|prob": {
+         "native": 0.00143,
+         "nNative": 4894,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00124,
+          "2,1": 0.00144,
+          "3,0": 0.00083,
+          "3,1": 0.00144,
+          "3,2": 0.00124
+         },
+         "b": 0.000267,
+         "signedMeanChange": -0.00019200000000000003
+        },
+        "stop|45|stationary|prob": {
+         "native": 0.0014,
+         "nNative": 714,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00278,
+          "2,1": 0.00141,
+          "3,0": 0.00277,
+          "3,1": 0.00281,
+          "3,2": 0.00141
+         },
+         "b": 0.00093,
+         "signedMeanChange": 0.0008359999999999999
+        },
+        "stop|50|high|prob": {
+         "native": 0.00529,
+         "nNative": 378,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00802,
+          "2,1": 0.00525,
+          "3,0": 0.00802,
+          "3,1": 0.00526,
+          "3,2": 0.00528
+         },
+         "b": 0.001385,
+         "signedMeanChange": 0.0010759999999999993
+        },
+        "stop|50|low|prob": {
+         "native": 0.00436,
+         "nNative": 9402,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00458,
+          "2,1": 0.00406,
+          "3,0": 0.00384,
+          "3,1": 0.00394,
+          "3,2": 0.00405
+         },
+         "b": 0.000417,
+         "signedMeanChange": -0.0002660000000000002
+        },
+        "stop|50|stationary|prob": {
+         "native": 0.00979,
+         "nNative": 1226,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00988,
+          "2,1": 0.0121,
+          "3,0": 0.01373,
+          "3,1": 0.01223,
+          "3,2": 0.01328
+         },
+         "b": 0.00329,
+         "signedMeanChange": 0.0024539999999999996
+        },
+        "stop|55|high|prob": {
+         "native": 0.00219,
+         "nNative": 4101,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00219,
+          "2,1": 0.00196,
+          "3,0": 0.00171,
+          "3,1": 0.00195,
+          "3,2": 0.00196
+         },
+         "b": 0.000317,
+         "signedMeanChange": -0.00023600000000000015
+        },
+        "stop|55|low|prob": {
+         "native": 0.01075,
+         "nNative": 10603,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01032,
+          "2,1": 0.01097,
+          "3,0": 0.01042,
+          "3,1": 0.01035,
+          "3,2": 0.01051
+         },
+         "b": 0.000325,
+         "signedMeanChange": -0.00023599999999999907
+        },
+        "stop|55|stationary|prob": {
+         "native": 0.01655,
+         "nNative": 1450,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01943,
+          "2,1": 0.01512,
+          "3,0": 0.01939,
+          "3,1": 0.01869,
+          "3,2": 0.01649
+         },
+         "b": 0.002155,
+         "signedMeanChange": 0.0012740000000000013
+        },
+        "stop|60|high|prob": {
+         "native": 0.01521,
+         "nNative": 22753,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01402,
+          "2,1": 0.0143,
+          "3,0": 0.01201,
+          "3,1": 0.01153,
+          "3,2": 0.01195
+         },
+         "b": 0.00338,
+         "signedMeanChange": -0.0024479999999999997
+        },
+        "stop|60|low|prob": {
+         "native": 0.02468,
+         "nNative": 11871,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02485,
+          "2,1": 0.02473,
+          "3,0": 0.02362,
+          "3,1": 0.02428,
+          "3,2": 0.02492
+         },
+         "b": 0.000567,
+         "signedMeanChange": -0.00020000000000000088
+        },
+        "stop|60|stationary|prob": {
+         "native": 0.01803,
+         "nNative": 1276,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01825,
+          "2,1": 0.01801,
+          "3,0": 0.01882,
+          "3,1": 0.01834,
+          "3,2": 0.01759
+         },
+         "b": 0.000513,
+         "signedMeanChange": 0.00017199999999999925
+        },
+        "stop|65|high|prob": {
+         "native": 0.02805,
+         "nNative": 16830,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02623,
+          "2,1": 0.02613,
+          "3,0": 0.02539,
+          "3,1": 0.02401,
+          "3,2": 0.02482
+         },
+         "b": 0.00331,
+         "signedMeanChange": -0.002733999999999999
+        },
+        "stop|65|low|prob": {
+         "native": 0.03635,
+         "nNative": 9711,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.03723,
+          "2,1": 0.03689,
+          "3,0": 0.03752,
+          "3,1": 0.0375,
+          "3,2": 0.03693
+         },
+         "b": 0.000967,
+         "signedMeanChange": 0.0008639999999999981
+        },
+        "stop|65|stationary|prob": {
+         "native": 0.00995,
+         "nNative": 1709,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00938,
+          "2,1": 0.01051,
+          "3,0": 0.00956,
+          "3,1": 0.01038,
+          "3,2": 0.0094
+         },
+         "b": 0.000565,
+         "signedMeanChange": -0.00010400000000000028
+        },
+        "stop|70|high|prob": {
+         "native": 0.05144,
+         "nNative": 4277,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.04981,
+          "2,1": 0.04907,
+          "3,0": 0.05016,
+          "3,1": 0.04805,
+          "3,2": 0.04893
+         },
+         "b": 0.002393,
+         "signedMeanChange": -0.0022359999999999975
+        },
+        "stop|70|low|prob": {
+         "native": 0.03379,
+         "nNative": 4883,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.03426,
+          "2,1": 0.03382,
+          "3,0": 0.03349,
+          "3,1": 0.03528,
+          "3,2": 0.03545
+         },
+         "b": 0.00115,
+         "signedMeanChange": 0.0006699999999999998
+        },
+        "stop|70|stationary|prob": {
+         "native": 0.01115,
+         "nNative": 2332,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01124,
+          "2,1": 0.01077,
+          "3,0": 0.01215,
+          "3,1": 0.01082,
+          "3,2": 0.01036
+         },
+         "b": 0.000707,
+         "signedMeanChange": -8.200000000000048e-05
+        },
+        "stop|75|high|prob": {
+         "native": 0.02395,
+         "nNative": 835,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02398,
+          "2,1": 0.02278,
+          "3,0": 0.02439,
+          "3,1": 0.0223,
+          "3,2": 0.02407
+         },
+         "b": 0.000737,
+         "signedMeanChange": -0.0004459999999999985
+        },
+        "stop|75|low|prob": {
+         "native": 0.02459,
+         "nNative": 12239,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02171,
+          "2,1": 0.02248,
+          "3,0": 0.01975,
+          "3,1": 0.01955,
+          "3,2": 0.01976
+         },
+         "b": 0.004903,
+         "signedMeanChange": -0.003940000000000001
+        },
+        "stop|75|stationary|prob": {
+         "native": 0.00488,
+         "nNative": 6552,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00566,
+          "2,1": 0.00625,
+          "3,0": 0.00643,
+          "3,1": 0.00659,
+          "3,2": 0.00658
+         },
+         "b": 0.001653,
+         "signedMeanChange": 0.0014220000000000003
+        },
+        "stop|80|high|prob": {
+         "native": 0.0,
+         "nNative": 49,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+         },
+         "b": 0.0,
+         "signedMeanChange": 0.0
+        },
+        "stop|80|low|prob": {
+         "native": 0.02819,
+         "nNative": 2412,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0253,
+          "2,1": 0.02643,
+          "3,0": 0.02061,
+          "3,1": 0.02479,
+          "3,2": 0.02172
+         },
+         "b": 0.005817,
+         "signedMeanChange": -0.00442
+        },
+        "stop|80|stationary|prob": {
+         "native": 0.00567,
+         "nNative": 3352,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00685,
+          "2,1": 0.00569,
+          "3,0": 0.00659,
+          "3,1": 0.00632,
+          "3,2": 0.00717
+         },
+         "b": 0.001023,
+         "signedMeanChange": 0.0008540000000000004
+        }
+       },
+       "startM": {
+        "startM|45|prob": {
+         "native": 0.04311,
+         "nNative": 2853,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.04327,
+          "2,1": 0.04223,
+          "3,0": 0.04271,
+          "3,1": 0.04247,
+          "3,2": 0.04085
+         },
+         "b": 0.0011,
+         "signedMeanChange": -0.0008040000000000033
+        },
+        "startM|50|prob": {
+         "native": 0.01387,
+         "nNative": 19614,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01376,
+          "2,1": 0.01395,
+          "3,0": 0.01361,
+          "3,1": 0.0137,
+          "3,2": 0.01399
+         },
+         "b": 0.000183,
+         "signedMeanChange": -6.8e-05
+        },
+        "startM|55|prob": {
+         "native": 0.00703,
+         "nNative": 34589,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00711,
+          "2,1": 0.00701,
+          "3,0": 0.00728,
+          "3,1": 0.00705,
+          "3,2": 0.00711
+         },
+         "b": 0.000117,
+         "signedMeanChange": 8.200000000000012e-05
+        },
+        "startM|60|prob": {
+         "native": 0.01581,
+         "nNative": 48756,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01487,
+          "2,1": 0.0147,
+          "3,0": 0.014,
+          "3,1": 0.01374,
+          "3,2": 0.0142
+         },
+         "b": 0.00183,
+         "signedMeanChange": -0.001508000000000001
+        },
+        "startM|65|prob": {
+         "native": 0.01348,
+         "nNative": 55256,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01332,
+          "2,1": 0.0135,
+          "3,0": 0.01288,
+          "3,1": 0.01274,
+          "3,2": 0.01277
+         },
+         "b": 0.000683,
+         "signedMeanChange": -0.00043800000000000056
+        },
+        "startM|70|prob": {
+         "native": 0.00482,
+         "nNative": 31559,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00474,
+          "2,1": 0.00469,
+          "3,0": 0.00437,
+          "3,1": 0.00446,
+          "3,2": 0.00457
+         },
+         "b": 0.000353,
+         "signedMeanChange": -0.00025399999999999956
+        },
+        "startM|75|prob": {
+         "native": 0.01802,
+         "nNative": 15147,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01646,
+          "2,1": 0.01676,
+          "3,0": 0.01526,
+          "3,1": 0.01499,
+          "3,2": 0.01545
+         },
+         "b": 0.002787,
+         "signedMeanChange": -0.0022360000000000014
+        },
+        "startM|80|prob": {
+         "native": 0.09745,
+         "nNative": 862,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.08482,
+          "2,1": 0.09332,
+          "3,0": 0.07549,
+          "3,1": 0.08197,
+          "3,2": 0.07692
+         },
+         "b": 0.019323,
+         "signedMeanChange": -0.014945999999999992
+        }
+       },
+       "stopM": {
+        "stopM|40|prob": {
+         "native": 0.0,
+         "nNative": 251,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0,
+          "2,1": 0.0,
+          "3,0": 0.0,
+          "3,1": 0.0,
+          "3,2": 0.0
+         },
+         "b": 0.0,
+         "signedMeanChange": 0.0
+        },
+        "stopM|45|prob": {
+         "native": 0.00138,
+         "nNative": 5791,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00139,
+          "2,1": 0.00139,
+          "3,0": 0.00104,
+          "3,1": 0.00157,
+          "3,2": 0.00122
+         },
+         "b": 0.00023,
+         "signedMeanChange": -5.799999999999998e-05
+        },
+        "stopM|50|prob": {
+         "native": 0.005,
+         "nNative": 11006,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00528,
+          "2,1": 0.00501,
+          "3,0": 0.0051,
+          "3,1": 0.00491,
+          "3,2": 0.00511
+         },
+         "b": 0.000145,
+         "signedMeanChange": 8.199999999999996e-05
+        },
+        "stopM|55|prob": {
+         "native": 0.0091,
+         "nNative": 16154,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00906,
+          "2,1": 0.00906,
+          "3,0": 0.00901,
+          "3,1": 0.00896,
+          "3,2": 0.00889
+         },
+         "b": 0.000147,
+         "signedMeanChange": -0.00010400000000000028
+        },
+        "stopM|60|prob": {
+         "native": 0.01844,
+         "nNative": 35900,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01775,
+          "2,1": 0.01786,
+          "3,0": 0.01609,
+          "3,1": 0.01598,
+          "3,2": 0.01642
+         },
+         "b": 0.002277,
+         "signedMeanChange": -0.0016200000000000012
+        },
+        "stopM|65|prob": {
+         "native": 0.02981,
+         "nNative": 28250,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02897,
+          "2,1": 0.02889,
+          "3,0": 0.02862,
+          "3,1": 0.02779,
+          "3,2": 0.02805
+         },
+         "b": 0.001657,
+         "signedMeanChange": -0.0013460000000000006
+        },
+        "stopM|70|prob": {
+         "native": 0.03576,
+         "nNative": 11492,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.03541,
+          "2,1": 0.03487,
+          "3,0": 0.03539,
+          "3,1": 0.03513,
+          "3,2": 0.03545
+         },
+         "b": 0.00062,
+         "signedMeanChange": -0.0005100000000000007
+        },
+        "stopM|75|prob": {
+         "native": 0.01799,
+         "nNative": 19626,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01644,
+          "2,1": 0.01707,
+          "3,0": 0.01551,
+          "3,1": 0.01535,
+          "3,2": 0.01553
+         },
+         "b": 0.002527,
+         "signedMeanChange": -0.002009999999999999
+        },
+        "stopM|80|prob": {
+         "native": 0.01497,
+         "nNative": 5813,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01452,
+          "2,1": 0.01419,
+          "3,0": 0.01232,
+          "3,1": 0.014,
+          "3,2": 0.01318
+         },
+         "b": 0.001803,
+         "signedMeanChange": -0.0013280000000000006
+        }
+       }
+      },
+      "tableSummary": {
+       "start": {
+        "nCellsDisplayedNative": 21,
+        "nCellsWithB": 21,
+        "nSupportLost": 0,
+        "medianB": 0.0007666666666666655,
+        "maxB": 0.041780000000000005,
+        "maxBCell": "start|55|high|prob",
+        "meanSignedChange": -0.004685238095238096
+       },
+       "stop": {
+        "nCellsDisplayedNative": 26,
+        "nCellsWithB": 26,
+        "nSupportLost": 0,
+        "medianB": 0.0008333333333333333,
+        "maxB": 0.005816666666666667,
+        "maxBCell": "stop|80|low|prob",
+        "meanSignedChange": -0.00030453846153846145
+       },
+       "startM": {
+        "nCellsDisplayedNative": 8,
+        "nCellsWithB": 8,
+        "nSupportLost": 0,
+        "medianB": 0.0008916666666666689,
+        "maxB": 0.019323333333333328,
+        "maxBCell": "startM|80|prob",
+        "meanSignedChange": -0.0025215
+       },
+       "stopM": {
+        "nCellsDisplayedNative": 9,
+        "nCellsWithB": 9,
+        "nSupportLost": 0,
+        "medianB": 0.0006200000000000025,
+        "maxB": 0.0025266666666666653,
+        "maxBCell": "stopM|75|prob",
+        "meanSignedChange": -0.0007660000000000003
+       }
+      },
+      "counts": {
+       "nDrivesCovered": {
+        "native": 358,
+        "b": 0.0,
+        "perVariant": {
+         "2,0": 358,
+         "2,1": 358,
+         "3,0": 358,
+         "3,1": 358,
+         "3,2": 358
+        }
+       },
+       "nAtRiskStart": {
+        "native": 208639,
+        "b": 395.3333,
+        "perVariant": {
+         "2,0": 208931,
+         "2,1": 208401,
+         "3,0": 208883,
+         "3,1": 208389,
+         "3,2": 207947
+        }
+       },
+       "nStarts": {
+        "native": 2665,
+        "b": 201.0,
+        "perVariant": {
+         "2,0": 2578,
+         "2,1": 2581,
+         "3,0": 2471,
+         "3,1": 2449,
+         "3,2": 2472
+        }
+       },
+       "nAtRiskStop": {
+        "native": 134283,
+        "b": 441.3333,
+        "perVariant": {
+         "2,0": 133954,
+         "2,1": 133976,
+         "3,0": 133875,
+         "3,1": 133872,
+         "3,2": 133778
+        }
+       },
+       "nStops": {
+        "native": 2565,
+        "b": 202.0,
+        "perVariant": {
+         "2,0": 2477,
+         "2,1": 2481,
+         "3,0": 2371,
+         "3,1": 2347,
+         "3,2": 2371
+        }
+       }
+      },
+      "contrast": {
+       "contrast|60|ratio": {
+        "native": 116.8,
+        "perVariant": {
+         "2,0": 97.4,
+         "2,1": 102.8,
+         "3,0": 88.4,
+         "3,1": 84.5,
+         "3,2": 86.9
+        }
+       },
+       "contrast|55|ratio": {
+        "native": 98.3,
+        "perVariant": {
+         "2,0": 84.3,
+         "2,1": 53.2,
+         "3,0": 71.8,
+         "3,1": 73.4,
+         "3,2": 50.1
+        }
+       },
+       "contrast|65|ratio": {
+        "native": 16.4,
+        "perVariant": {
+         "2,0": 17.5,
+         "2,1": 16.4,
+         "3,0": 17.6,
+         "3,1": 15.9,
+         "3,2": 16.4
+        }
+       },
+       "contrast|75|ratio": {
+        "native": 1.6,
+        "perVariant": {
+         "2,0": 1.9,
+         "2,1": 1.4,
+         "3,0": 2.0,
+         "3,1": 1.8,
+         "3,2": 1.8
+        }
+       },
+       "contrast|70|ratio": {
+        "native": 1.3,
+        "perVariant": {
+         "2,0": 1.3,
+         "2,1": 1.3,
+         "3,0": 1.2,
+         "3,1": 1.2,
+         "3,2": 1.2
+        }
+       },
+       "contrastTop5|bins": {
+        "native": [
+         55.0,
+         60.0,
+         65.0,
+         70.0,
+         75.0
+        ],
+        "perVariant": {
+         "2,0": [
+          55.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0
+         ],
+         "2,1": [
+          55.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0
+         ],
+         "3,0": [
+          55.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0
+         ],
+         "3,1": [
+          55.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0
+         ],
+         "3,2": [
+          55.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0
+         ]
+        }
+       }
+      },
+      "contrastTop5": {
+       "native": [
+        55.0,
+        60.0,
+        65.0,
+        70.0,
+        75.0
+       ],
+       "perVariant": {
+        "2,0": [
+         55.0,
+         60.0,
+         65.0,
+         70.0,
+         75.0
+        ],
+        "2,1": [
+         55.0,
+         60.0,
+         65.0,
+         70.0,
+         75.0
+        ],
+        "3,0": [
+         55.0,
+         60.0,
+         65.0,
+         70.0,
+         75.0
+        ],
+        "3,1": [
+         55.0,
+         60.0,
+         65.0,
+         70.0,
+         75.0
+        ],
+        "3,2": [
+         55.0,
+         60.0,
+         65.0,
+         70.0,
+         75.0
+        ]
+       },
+       "membershipChanged": {
+        "2,0": false,
+        "2,1": false,
+        "3,0": false,
+        "3,1": false,
+        "3,2": false
+       }
+      },
+      "diagnostics": {
+       "fast_2_0": {
+        "droppedValidGridSecondsShare": 0.00010778373339548342,
+        "bridgedTransitionShare": 0.00019782393669634025,
+        "gridDensityLimited": false,
+        "transitionsNative": 5230,
+        "transitionsThinned": 5055,
+        "transitionsLost": 228,
+        "transitionsGained": 53,
+        "drivesLost": 0
+       },
+       "fast_2_1": {
+        "droppedValidGridSecondsShare": 0.0015876252621765952,
+        "bridgedTransitionShare": 0.0,
+        "gridDensityLimited": false,
+        "transitionsNative": 5230,
+        "transitionsThinned": 5062,
+        "transitionsLost": 197,
+        "transitionsGained": 29,
+        "drivesLost": 0
+       },
+       "fast_3_0": {
+        "droppedValidGridSecondsShare": 0.00047774411559076135,
+        "bridgedTransitionShare": 0.00020652622883106156,
+        "gridDensityLimited": false,
+        "transitionsNative": 5230,
+        "transitionsThinned": 4842,
+        "transitionsLost": 418,
+        "transitionsGained": 30,
+        "drivesLost": 0
+       },
+       "fast_3_1": {
+        "droppedValidGridSecondsShare": 0.0019255418317408735,
+        "bridgedTransitionShare": 0.0006255212677231026,
+        "gridDensityLimited": false,
+        "transitionsNative": 5230,
+        "transitionsThinned": 4796,
+        "transitionsLost": 458,
+        "transitionsGained": 24,
+        "drivesLost": 0
+       },
+       "fast_3_2": {
+        "droppedValidGridSecondsShare": 0.003486949429037489,
+        "bridgedTransitionShare": 0.0,
+        "gridDensityLimited": false,
+        "transitionsNative": 5230,
+        "transitionsThinned": 4843,
+        "transitionsLost": 419,
+        "transitionsGained": 32,
+        "drivesLost": 0
+       }
+      }
+     },
+     "slow": {
+      "nDrives": 426,
+      "nDays": 89,
+      "tables": {
+       "start": {
+        "start|45|low|prob": {
+         "native": 0.09918,
+         "nNative": 1825,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.08462,
+          "2,1": 0.09003
+         },
+         "b": 0.011855,
+         "signedMeanChange": -0.011855000000000004
+        },
+        "start|45|stationary|prob": {
+         "native": 0.01219,
+         "nNative": 4020,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01531,
+          "2,1": 0.0156
+         },
+         "b": 0.003265,
+         "signedMeanChange": 0.0032650000000000005
+        },
+        "start|50|low|prob": {
+         "native": 0.01956,
+         "nNative": 20045,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01967,
+          "2,1": 0.01896
+         },
+         "b": 0.000355,
+         "signedMeanChange": -0.0002450000000000004
+        },
+        "start|50|stationary|prob": {
+         "native": 0.00053,
+         "nNative": 11376,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00116,
+          "2,1": 0.00117
+         },
+         "b": 0.000635,
+         "signedMeanChange": 0.000635
+        },
+        "start|55|high|prob": {
+         "native": 0.16807,
+         "nNative": 119,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.12403,
+          "2,1": 0.13913
+         },
+         "b": 0.03649,
+         "signedMeanChange": -0.036489999999999995
+        },
+        "start|55|low|prob": {
+         "native": 0.01149,
+         "nNative": 35154,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01108,
+          "2,1": 0.01139
+         },
+         "b": 0.000255,
+         "signedMeanChange": -0.000255
+        },
+        "start|55|stationary|prob": {
+         "native": 0.0009,
+         "nNative": 18914,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00076,
+          "2,1": 0.00099
+         },
+         "b": 0.000115,
+         "signedMeanChange": -2.4999999999999957e-05
+        },
+        "start|60|high|prob": {
+         "native": 0.12348,
+         "nNative": 10852,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.10471,
+          "2,1": 0.10337
+         },
+         "b": 0.01944,
+         "signedMeanChange": -0.019440000000000006
+        },
+        "start|60|low|prob": {
+         "native": 0.0192,
+         "nNative": 50115,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01836,
+          "2,1": 0.01885
+         },
+         "b": 0.000595,
+         "signedMeanChange": -0.0005949999999999983
+        },
+        "start|60|stationary|prob": {
+         "native": 0.00055,
+         "nNative": 20009,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00056,
+          "2,1": 0.00051
+         },
+         "b": 2.5e-05,
+         "signedMeanChange": -1.500000000000004e-05
+        },
+        "start|65|high|prob": {
+         "native": 0.05093,
+         "nNative": 34206,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.04588,
+          "2,1": 0.04579
+         },
+         "b": 0.005095,
+         "signedMeanChange": -0.005095000000000006
+        },
+        "start|65|low|prob": {
+         "native": 0.01705,
+         "nNative": 60396,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01664,
+          "2,1": 0.0167
+         },
+         "b": 0.00038,
+         "signedMeanChange": -0.00038000000000000013
+        },
+        "start|65|stationary|prob": {
+         "native": 0.00127,
+         "nNative": 15725,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00143,
+          "2,1": 0.0013
+         },
+         "b": 9.5e-05,
+         "signedMeanChange": 9.499999999999992e-05
+        },
+        "start|70|high|prob": {
+         "native": 0.00932,
+         "nNative": 14698,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00892,
+          "2,1": 0.00917
+         },
+         "b": 0.000275,
+         "signedMeanChange": -0.00027500000000000007
+        },
+        "start|70|low|prob": {
+         "native": 0.00725,
+         "nNative": 27460,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00753,
+          "2,1": 0.00739
+         },
+         "b": 0.00021,
+         "signedMeanChange": 0.00020999999999999968
+        },
+        "start|70|stationary|prob": {
+         "native": 0.0018,
+         "nNative": 7219,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00168,
+          "2,1": 0.00213
+         },
+         "b": 0.000225,
+         "signedMeanChange": 0.00010500000000000006
+        },
+        "start|75|high|prob": {
+         "native": 0.02503,
+         "nNative": 2397,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02097,
+          "2,1": 0.02319
+         },
+         "b": 0.00295,
+         "signedMeanChange": -0.0029500000000000012
+        },
+        "start|75|low|prob": {
+         "native": 0.02349,
+         "nNative": 6982,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02042,
+          "2,1": 0.02068
+         },
+         "b": 0.00294,
+         "signedMeanChange": -0.00294
+        },
+        "start|75|stationary|prob": {
+         "native": 0.00353,
+         "nNative": 2266,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00355,
+          "2,1": 0.00268
+         },
+         "b": 0.000435,
+         "signedMeanChange": -0.000415
+        },
+        "start|80|high|prob": {
+         "native": 0.42857,
+         "nNative": 42,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.38636,
+          "2,1": 0.35556
+         },
+         "b": 0.05761,
+         "signedMeanChange": -0.05761000000000002
+        },
+        "start|80|low|prob": {
+         "native": 0.2753,
+         "nNative": 247,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.20248,
+          "2,1": 0.208
+         },
+         "b": 0.07006,
+         "signedMeanChange": -0.07006
+        },
+        "start|80|stationary|prob": {
+         "native": 0.02811,
+         "nNative": 249,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02823,
+          "2,1": 0.02979
+         },
+         "b": 0.0009,
+         "signedMeanChange": 0.0009000000000000015
+        }
+       },
+       "stop": {
+        "stop|40|high|prob": {
+         "native": 0.0,
+         "nNative": 90,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0,
+          "2,1": 0.0
+         },
+         "b": 0.0,
+         "signedMeanChange": 0.0
+        },
+        "stop|40|low|prob": {
+         "native": 0.0,
+         "nNative": 128,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0,
+          "2,1": 0.0
+         },
+         "b": 0.0,
+         "signedMeanChange": 0.0
+        },
+        "stop|40|stationary|prob": {
+         "native": 0.0,
+         "nNative": 93,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0,
+          "2,1": 0.0
+         },
+         "b": 0.0,
+         "signedMeanChange": 0.0
+        },
+        "stop|45|high|prob": {
+         "native": 0.00448,
+         "nNative": 223,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00467,
+          "2,1": 0.00442
+         },
+         "b": 0.000125,
+         "signedMeanChange": 6.500000000000039e-05
+        },
+        "stop|45|low|prob": {
+         "native": 0.00276,
+         "nNative": 7967,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00217,
+          "2,1": 0.00254
+         },
+         "b": 0.000405,
+         "signedMeanChange": -0.00040499999999999976
+        },
+        "stop|45|stationary|prob": {
+         "native": 0.00393,
+         "nNative": 1783,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00391,
+          "2,1": 0.00399
+         },
+         "b": 4e-05,
+         "signedMeanChange": 1.999999999999962e-05
+        },
+        "stop|50|high|prob": {
+         "native": 0.0098,
+         "nNative": 612,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00832,
+          "2,1": 0.00966
+         },
+         "b": 0.00081,
+         "signedMeanChange": -0.00081
+        },
+        "stop|50|low|prob": {
+         "native": 0.00604,
+         "nNative": 13584,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00608,
+          "2,1": 0.00623
+         },
+         "b": 0.000115,
+         "signedMeanChange": 0.00011500000000000008
+        },
+        "stop|50|stationary|prob": {
+         "native": 0.01111,
+         "nNative": 1710,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01052,
+          "2,1": 0.0089
+         },
+         "b": 0.0014,
+         "signedMeanChange": -0.0014000000000000002
+        },
+        "stop|55|high|prob": {
+         "native": 0.00261,
+         "nNative": 19135,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00257,
+          "2,1": 0.00256
+         },
+         "b": 4.5e-05,
+         "signedMeanChange": -4.49999999999999e-05
+        },
+        "stop|55|low|prob": {
+         "native": 0.0144,
+         "nNative": 15628,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01426,
+          "2,1": 0.01382
+         },
+         "b": 0.00036,
+         "signedMeanChange": -0.0003599999999999992
+        },
+        "stop|55|stationary|prob": {
+         "native": 0.01954,
+         "nNative": 1842,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01801,
+          "2,1": 0.02039
+         },
+         "b": 0.00119,
+         "signedMeanChange": -0.0003399999999999983
+        },
+        "stop|60|high|prob": {
+         "native": 0.01623,
+         "nNative": 87432,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01427,
+          "2,1": 0.01429
+         },
+         "b": 0.00195,
+         "signedMeanChange": -0.0019500000000000012
+        },
+        "stop|60|low|prob": {
+         "native": 0.03578,
+         "nNative": 21132,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.03303,
+          "2,1": 0.03229
+         },
+         "b": 0.00312,
+         "signedMeanChange": -0.0031200000000000012
+        },
+        "stop|60|stationary|prob": {
+         "native": 0.04353,
+         "nNative": 896,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.03855,
+          "2,1": 0.03898
+         },
+         "b": 0.004765,
+         "signedMeanChange": -0.004764999999999998
+        },
+        "stop|65|high|prob": {
+         "native": 0.03454,
+         "nNative": 54918,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.03271,
+          "2,1": 0.033
+         },
+         "b": 0.001685,
+         "signedMeanChange": -0.001684999999999999
+        },
+        "stop|65|low|prob": {
+         "native": 0.06818,
+         "nNative": 15005,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.06034,
+          "2,1": 0.06267
+         },
+         "b": 0.006675,
+         "signedMeanChange": -0.006675000000000004
+        },
+        "stop|65|stationary|prob": {
+         "native": 0.01974,
+         "nNative": 861,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02347,
+          "2,1": 0.02227
+         },
+         "b": 0.00313,
+         "signedMeanChange": 0.003130000000000001
+        },
+        "stop|70|high|prob": {
+         "native": 0.058,
+         "nNative": 10327,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.05707,
+          "2,1": 0.05616
+         },
+         "b": 0.001385,
+         "signedMeanChange": -0.0013850000000000008
+        },
+        "stop|70|low|prob": {
+         "native": 0.07122,
+         "nNative": 4072,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.06673,
+          "2,1": 0.06887
+         },
+         "b": 0.00342,
+         "signedMeanChange": -0.0034200000000000064
+        },
+        "stop|70|stationary|prob": {
+         "native": 0.01633,
+         "nNative": 490,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01895,
+          "2,1": 0.01829
+         },
+         "b": 0.00229,
+         "signedMeanChange": 0.0022900000000000004
+        },
+        "stop|75|high|prob": {
+         "native": 0.09646,
+         "nNative": 622,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.07603,
+          "2,1": 0.08764
+         },
+         "b": 0.014625,
+         "signedMeanChange": -0.014625000000000006
+        },
+        "stop|75|low|prob": {
+         "native": 0.05992,
+         "nNative": 3121,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.05283,
+          "2,1": 0.05221
+         },
+         "b": 0.0074,
+         "signedMeanChange": -0.0074
+        },
+        "stop|75|stationary|prob": {
+         "native": 0.01622,
+         "nNative": 678,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01331,
+          "2,1": 0.01909
+         },
+         "b": 0.00289,
+         "signedMeanChange": -1.9999999999998318e-05
+        },
+        "stop|80|high|prob": {
+         "native": 0.03361,
+         "nNative": 238,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01626,
+          "2,1": 0.02212
+         },
+         "b": 0.01442,
+         "signedMeanChange": -0.01442
+        },
+        "stop|80|low|prob": {
+         "native": 0.04895,
+         "nNative": 1430,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.03887,
+          "2,1": 0.03564
+         },
+         "b": 0.011695,
+         "signedMeanChange": -0.011695
+        },
+        "stop|80|stationary|prob": {
+         "native": 0.02525,
+         "nNative": 198,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.04061,
+          "2,1": 0.04878
+         },
+         "b": 0.019445,
+         "signedMeanChange": 0.019444999999999997
+        },
+        "stop|85|low|prob": {
+         "native": 0.00578,
+         "nNative": 173,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00585,
+          "2,1": 0.0
+         },
+         "b": 0.002925,
+         "signedMeanChange": -0.0028550000000000003
+        }
+       },
+       "startM": {
+        "startM|45|prob": {
+         "native": 0.03949,
+         "nNative": 5875,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.03727,
+          "2,1": 0.03977
+         },
+         "b": 0.00125,
+         "signedMeanChange": -0.0009699999999999986
+        },
+        "startM|50|prob": {
+         "native": 0.01277,
+         "nNative": 31486,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01302,
+          "2,1": 0.01257
+         },
+         "b": 0.000225,
+         "signedMeanChange": 2.499999999999985e-05
+        },
+        "startM|55|prob": {
+         "native": 0.00813,
+         "nNative": 54270,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00776,
+          "2,1": 0.00806
+         },
+         "b": 0.00022,
+         "signedMeanChange": -0.00022000000000000014
+        },
+        "startM|60|prob": {
+         "native": 0.02854,
+         "nNative": 81048,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02562,
+          "2,1": 0.02579
+         },
+         "b": 0.002835,
+         "signedMeanChange": -0.002834999999999999
+        },
+        "startM|65|prob": {
+         "native": 0.0253,
+         "nNative": 110350,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.02357,
+          "2,1": 0.02359
+         },
+         "b": 0.00172,
+         "signedMeanChange": -0.0017199999999999993
+        },
+        "startM|70|prob": {
+         "native": 0.00706,
+         "nNative": 49402,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00708,
+          "2,1": 0.00716
+         },
+         "b": 6e-05,
+         "signedMeanChange": 5.9999999999999724e-05
+        },
+        "startM|75|prob": {
+         "native": 0.01992,
+         "nNative": 11647,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01725,
+          "2,1": 0.01769
+         },
+         "b": 0.00245,
+         "signedMeanChange": -0.002449999999999999
+        },
+        "startM|80|prob": {
+         "native": 0.17254,
+         "nNative": 539,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.13645,
+          "2,1": 0.14124
+         },
+         "b": 0.033695,
+         "signedMeanChange": -0.033695
+        }
+       },
+       "stopM": {
+        "stopM|40|prob": {
+         "native": 0.0,
+         "nNative": 311,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0,
+          "2,1": 0.0
+         },
+         "b": 0.0,
+         "signedMeanChange": 0.0
+        },
+        "stopM|45|prob": {
+         "native": 0.003,
+         "nNative": 9988,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00253,
+          "2,1": 0.00283
+         },
+         "b": 0.00032,
+         "signedMeanChange": -0.00031999999999999997
+        },
+        "stopM|50|prob": {
+         "native": 0.00673,
+         "nNative": 15910,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00676,
+          "2,1": 0.00664
+         },
+         "b": 6e-05,
+         "signedMeanChange": -2.9999999999999645e-05
+        },
+        "stopM|55|prob": {
+         "native": 0.00849,
+         "nNative": 36613,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00837,
+          "2,1": 0.00825
+         },
+         "b": 0.00018,
+         "signedMeanChange": -0.00017999999999999874
+        },
+        "stopM|60|prob": {
+         "native": 0.02022,
+         "nNative": 109470,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.01807,
+          "2,1": 0.01799
+         },
+         "b": 0.00219,
+         "signedMeanChange": -0.0021899999999999992
+        },
+        "stopM|65|prob": {
+         "native": 0.0415,
+         "nNative": 70789,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.0385,
+          "2,1": 0.03917
+         },
+         "b": 0.002665,
+         "signedMeanChange": -0.0026650000000000007
+        },
+        "stopM|70|prob": {
+         "native": 0.06025,
+         "nNative": 14889,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.05856,
+          "2,1": 0.05833
+         },
+         "b": 0.001805,
+         "signedMeanChange": -0.0018049999999999976
+        },
+        "stopM|75|prob": {
+         "native": 0.05836,
+         "nNative": 4421,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.04995,
+          "2,1": 0.05222
+         },
+         "b": 0.007275,
+         "signedMeanChange": -0.007275
+        },
+        "stopM|80|prob": {
+         "native": 0.04448,
+         "nNative": 1866,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.03606,
+          "2,1": 0.03545
+         },
+         "b": 0.008725,
+         "signedMeanChange": -0.008724999999999997
+        },
+        "stopM|85|prob": {
+         "native": 0.00568,
+         "nNative": 176,
+         "supportedInEveryVariant": true,
+         "perVariant": {
+          "2,0": 0.00568,
+          "2,1": 0.0
+         },
+         "b": 0.00284,
+         "signedMeanChange": -0.00284
+        }
+       }
+      },
+      "tableSummary": {
+       "start": {
+        "nCellsDisplayedNative": 22,
+        "nCellsWithB": 22,
+        "nSupportLost": 0,
+        "medianB": 0.0006149999999999992,
+        "maxB": 0.07006,
+        "maxBCell": "start|80|low|prob",
+        "meanSignedChange": -0.009247045454545456
+       },
+       "stop": {
+        "nCellsDisplayedNative": 28,
+        "nCellsWithB": 28,
+        "nSupportLost": 0,
+        "medianB": 0.0018175,
+        "maxB": 0.019444999999999997,
+        "maxBCell": "stop|80|stationary|prob",
+        "meanSignedChange": -0.0018682142857142866
+       },
+       "startM": {
+        "nCellsDisplayedNative": 8,
+        "nCellsWithB": 8,
+        "nSupportLost": 0,
+        "medianB": 0.0014850000000000002,
+        "maxB": 0.033695,
+        "maxBCell": "startM|80|prob",
+        "meanSignedChange": -0.005225625
+       },
+       "stopM": {
+        "nCellsDisplayedNative": 10,
+        "nCellsWithB": 10,
+        "nSupportLost": 0,
+        "medianB": 0.0019974999999999984,
+        "maxB": 0.008724999999999997,
+        "maxBCell": "stopM|80|prob",
+        "meanSignedChange": -0.002602999999999999
+       }
+      },
+      "counts": {
+       "nDrivesCovered": {
+        "native": 426,
+        "b": 0.0,
+        "perVariant": {
+         "2,0": 426,
+         "2,1": 426
+        }
+       },
+       "nAtRiskStart": {
+        "native": 344625,
+        "b": 2393.0,
+        "perVariant": {
+         "2,0": 342620,
+         "2,1": 341844
+        }
+       },
+       "nStarts": {
+        "native": 6859,
+        "b": 523.5,
+        "perVariant": {
+         "2,0": 6319,
+         "2,1": 6352
+        }
+       },
+       "nAtRiskStop": {
+        "native": 264433,
+        "b": 641.0,
+        "perVariant": {
+         "2,0": 263853,
+         "2,1": 263731
+        }
+       },
+       "nStops": {
+        "native": 6839,
+        "b": 524.5,
+        "perVariant": {
+         "2,0": 6297,
+         "2,1": 6332
+        }
+       }
+      },
+      "contrast": {
+       "contrast|60|ratio": {
+        "native": 224.5,
+        "perVariant": {
+         "2,0": 187.0,
+         "2,1": 202.7
+        }
+       },
+       "contrast|55|ratio": {
+        "native": 186.7,
+        "perVariant": {
+         "2,0": 163.2,
+         "2,1": 140.5
+        }
+       },
+       "contrast|65|ratio": {
+        "native": 40.1,
+        "perVariant": {
+         "2,0": 32.1,
+         "2,1": 35.2
+        }
+       },
+       "contrast|80|ratio": {
+        "native": 15.2,
+        "perVariant": {
+         "2,0": 13.7,
+         "2,1": 11.9
+        }
+       },
+       "contrast|75|ratio": {
+        "native": 7.1,
+        "perVariant": {
+         "2,0": 5.9,
+         "2,1": 8.7
+        }
+       },
+       "contrastTop5|bins": {
+        "native": [
+         55.0,
+         60.0,
+         65.0,
+         75.0,
+         80.0
+        ],
+        "perVariant": {
+         "2,0": [
+          55.0,
+          60.0,
+          65.0,
+          75.0,
+          80.0
+         ],
+         "2,1": [
+          55.0,
+          60.0,
+          65.0,
+          75.0,
+          80.0
+         ]
+        }
+       }
+      },
+      "contrastTop5": {
+       "native": [
+        55.0,
+        60.0,
+        65.0,
+        75.0,
+        80.0
+       ],
+       "perVariant": {
+        "2,0": [
+         55.0,
+         60.0,
+         65.0,
+         75.0,
+         80.0
+        ],
+        "2,1": [
+         55.0,
+         60.0,
+         65.0,
+         75.0,
+         80.0
+        ]
+       },
+       "membershipChanged": {
+        "2,0": false,
+        "2,1": false
+       }
+      },
+      "diagnostics": {
+       "slow_2_0": {
+        "droppedValidGridSecondsShare": 0.004241292634425187,
+        "bridgedTransitionShare": 0.006499682942295497,
+        "gridDensityLimited": false,
+        "transitionsNative": 13698,
+        "transitionsThinned": 12616,
+        "transitionsLost": 1205,
+        "transitionsGained": 123,
+        "drivesLost": 0
+       },
+       "slow_2_1": {
+        "droppedValidGridSecondsShare": 0.005714670114391862,
+        "bridgedTransitionShare": 0.006543677073478398,
+        "gridDensityLimited": false,
+        "transitionsNative": 13698,
+        "transitionsThinned": 12684,
+        "transitionsLost": 1136,
+        "transitionsGained": 122,
+        "drivesLost": 0
+       }
+      }
+     }
+    },
+    "note": "at the stored rpm > 500 gate of the legacy block; probabilities move mechanically with the grid density",
+    "blockB": "socEpisodes is NOT bracketed here (its own later milestone); socHysteresisV2, startRatioClustered and rf_efc are out of scope (named)",
+    "provenance": {
+     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+     "specSha256": "9d2261fb534e230931b0f8afe64e7c983fa0369c0fdccae726cb9c82e5f62219",
+     "scriptSha256": {
+      "soc_hysteresis_decimation.py": "0f5fb27f16af7c36",
+      "powerduration_decimation.py": "a8ec19447aca6fb2"
+     },
+     "timing": {
+      "seconds": 102
+     }
+    },
+    "displayStatus": "not displayed in this milestone (a later step after a rendered-text check)"
+   },
+   "_note": "labelled sensitivity at the former rpm > 500 gate; frozen by M876 (analyses/M876_former500.json); restored by the ingestion stage tools/m876_former500.py"
+  },
   "startRatioClustered": {
-   "label": "estimated per-second start-hazard ratio, high speed vs stationary, SoC-standardised (Mantel-Haenszel); detector-derived starts (rpm > 500); descriptive, not an effect of speed",
+   "label": "estimated per-second start-hazard ratio, high speed vs stationary, SoC-standardised (Mantel-Haenszel); detector-derived starts (the one engine On/Off rule, rpm > 400); descriptive, not an effect of speed",
+   "engineOnRule": {
+    "thresholdRpm": 400,
+    "strict": true,
+    "source": "tools/engine_on_rule.py"
+   },
    "spec": "analyses/M497_spec.md",
    "specSha256": "937653d9d53bd18d00353fccdbf8fcf0dd5d8265d37cfecee21fa663bce7b996",
    "scriptSha256": "801c9a557bd256e85d03736bd8c340ba45241d3ef4515aece7be4cc572e26da5",
    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
    "resultFile": "analyses/M497_result.json",
-   "resultSha256": "57cf9b101aa511bf6bae4d17d428955cd7cd03e6bf97d7afe0482d2d3b2924b6",
+   "resultSha256": "d62df9adb83ff596fb7560a931a2ea8cfa244833263f726a1b1e7c7409a32f01",
    "seed": 42,
    "B": 4000,
    "resamplingUnit": "calendar day (co-primary: ISO week; Poisson regression clustered by day)",
@@ -30183,37 +33084,37 @@
     75.0,
     80.0
    ],
-   "R": 27.1,
-   "kStationary": 249,
-   "kHigh": 4132,
-   "nAtRiskStationary": 115187,
-   "nAtRiskHigh": 80535,
+   "R": 25.94,
+   "kStationary": 247,
+   "kHigh": 3848,
+   "nAtRiskStationary": 114994,
+   "nAtRiskHigh": 78099,
    "daysWithStationaryStart": 82,
    "weeksWithStationaryStart": 23,
-   "top3DayShareOfStationaryStarts": 0.161,
+   "top3DayShareOfStationaryStarts": 0.162,
    "dayBootstrap": {
-    "lo": 21.77,
-    "hi": 34.29,
+    "lo": 20.76,
+    "hi": 32.93,
     "upperUnbounded": false
    },
    "weekBootstrap": {
-    "lo": 19.83,
-    "hi": 40.82,
+    "lo": 19.0,
+    "hi": 39.02,
     "upperUnbounded": false,
     "coPrimary": true
    },
    "poissonClusterByDay": {
-    "ratio": 31.24,
-    "lo": 23.63,
-    "hi": 41.28,
+    "ratio": 30.11,
+    "lo": 22.89,
+    "hi": 39.61,
     "method": "Poisson, SoC-bin fixed effects, offset log n, CR1 by calendar day, Wald on log scale"
    },
    "decision": {
-    "L": 19.83,
+    "L": 19.0,
     "widestInterval": "weekBootstrap",
     "widest": {
-     "lo": 19.83,
-     "hi": 40.82,
+     "lo": 19.0,
+     "hi": 39.02,
      "upperUnbounded": false
     },
     "wording": "at least an order of magnitude higher",
@@ -30222,117 +33123,117 @@
    "perBin": [
     {
      "socBin": 55.0,
-     "ratio": 144.7,
+     "ratio": 140.0,
      "kStationary": 29,
-     "kHigh": 24,
-     "lo": 72.83,
-     "hi": 311.92,
+     "kHigh": 20,
+     "lo": 68.62,
+     "hi": 317.73,
      "upperUnbounded": false
     },
     {
      "socBin": 60.0,
-     "ratio": 168.0,
+     "ratio": 160.6,
      "kStationary": 25,
-     "kHigh": 1717,
-     "lo": 115.37,
-     "hi": 271.79,
+     "kHigh": 1550,
+     "lo": 109.83,
+     "hi": 260.04,
      "upperUnbounded": false
     },
     {
      "socBin": 65.0,
-     "ratio": 27.4,
+     "ratio": 26.7,
      "kStationary": 48,
-     "kHigh": 2142,
-     "lo": 20.38,
-     "hi": 38.82,
+     "kHigh": 2040,
+     "lo": 19.95,
+     "hi": 37.91,
      "upperUnbounded": false
     },
     {
      "socBin": 70.0,
      "ratio": 2.9,
      "kStationary": 42,
-     "kHigh": 162,
-     "lo": 2.06,
-     "hi": 4.33,
+     "kHigh": 156,
+     "lo": 2.04,
+     "hi": 4.23,
      "upperUnbounded": false
     },
     {
      "socBin": 75.0,
      "ratio": 2.8,
-     "kStationary": 71,
-     "kHigh": 68,
-     "lo": 1.89,
-     "hi": 4.23,
+     "kStationary": 69,
+     "kHigh": 64,
+     "lo": 1.81,
+     "hi": 4.13,
      "upperUnbounded": false
     },
     {
      "socBin": 80.0,
-     "ratio": 9.4,
+     "ratio": 9.9,
      "kStationary": 34,
-     "kHigh": 19,
-     "lo": 5.42,
-     "hi": 17.45,
+     "kHigh": 18,
+     "lo": 5.73,
+     "hi": 18.17,
      "upperUnbounded": false
     }
    ],
    "perBinRange": {
     "min": 2.8,
-    "max": 168.0,
+    "max": 160.6,
     "binsWithStationaryStart": 6,
     "eligibleBinsExcluded": 0
    },
    "sensitivities": {
-    "crudeRatioIgnoringSoc": 20.12,
+    "crudeRatioIgnoringSoc": 19.4,
     "driveLevelBootstrap": {
-     "lo": 22.4,
-     "hi": 33.03,
+     "lo": 21.47,
+     "hi": 31.69,
      "upperUnbounded": false
     },
     "leaveOneDayOut": {
-     "min": 26.1,
-     "max": 28.34,
+     "min": 24.94,
+     "max": 27.14,
      "nInfinite": 0
     },
     "leaveOneBinOut": {
-     "55.0": 26.86,
-     "60.0": 13.24,
-     "65.0": 26.96,
-     "70.0": 37.25,
-     "75.0": 34.03,
-     "80.0": 27.53
+     "55.0": 25.74,
+     "60.0": 12.99,
+     "65.0": 25.47,
+     "70.0": 35.79,
+     "75.0": 32.42,
+     "80.0": 26.3
     },
     "stationaryBelow2kmh": {
-     "R": 26.47,
-     "lo": 21.14,
-     "hi": 34.12,
+     "R": 25.29,
+     "lo": 20.2,
+     "hi": 32.63,
      "upperUnbounded": false
     },
     "firstStartPerDriveRemoved": {
-     "R": 31.08,
-     "lo": 24.46,
-     "hi": 40.48,
+     "R": 29.77,
+     "lo": 23.38,
+     "hi": 38.72,
      "upperUnbounded": false
     },
     "iidKatzOldHeadlineCell": {
      "socBin": 60.0,
-     "ratio": 168.0,
-     "lo": 113.2,
-     "hi": 249.1,
+     "ratio": 160.6,
+     "lo": 108.2,
+     "hi": 238.3,
      "label": "iid per-second; anti-conservative; comparison only"
     }
    },
    "previousHeadline": {
     "socBin": 60.0,
-    "ratioPublished": 167.2,
-    "ratioFromCounts": 168.0,
+    "ratioPublished": 160.1,
+    "ratioFromCounts": 160.6,
     "note": "a single SoC-bin ratio (the largest of the bin ratios) with an iid per-second interval, a different estimand; the published value is computed from probabilities rounded to 5 decimals, the counts give the second figure"
    }
   },
   "decimationBracket": {
    "_provenance": "GENERATED by tools/soc_hysteresis_decimation.py (M875, spec analyses/M875_spec.md Rev 2). Do not hand-edit. A decimation resolution bracket on data already seen: the released _soc_hysteresis_summary run on thinned frames (every column thinned together); never applied to a displayed value, never a correction, never a cadence effect.",
-   "basisRpmGate": 500,
-   "basisStatus": "pre-unification",
-   "wording": "decimation resolution bracket (thinned); at the rpm > 500 gate stored in the legacy block (spec R4); the block is to be recomputed at the one rule rpm > 400 (owner 2026-12-09); probabilities move mechanically with the grid density (the per-second denominator is the number of grid seconds); no displayed interval; magnitude only; 'support lost', never zero",
+   "basisRpmGate": 400,
+   "basisStatus": "unified (M876): the one engine On/Off rule",
+   "wording": "decimation resolution bracket (thinned); at the one engine On/Off rule, rpm > 400 (owner 2026-12-09; M876 re-run of the frozen M875 spec and script); probabilities move mechanically with the grid density (the per-second denominator is the number of grid seconds); no displayed interval; magnitude only; 'support lost', never zero",
    "definition": "b = max over f of the mean over phases of |S(native) - S(f, phase)| over cells supported (n >= 30) natively and in every variant of the stratum; f = 2, 3 (all phases) fast, f = 2 slow (its own b, never borrowed); cells lost in any variant are named with no b; per table the median and the maximum of b with the cell named, no headline; signed mean change beside b",
    "gates": {
     "G2a": {
@@ -30342,20 +33243,20 @@
     },
     "G2b": {
      "nAtRiskStart": {
-      "sumOfStrata": 557018,
-      "full": 557018
+      "sumOfStrata": 552382,
+      "full": 552382
      },
      "nStarts": {
-      "sumOfStrata": 9557,
-      "full": 9557
+      "sumOfStrata": 9160,
+      "full": 9160
      },
      "nAtRiskStop": {
-      "sumOfStrata": 400156,
-      "full": 400156
+      "sumOfStrata": 404792,
+      "full": 404792
      },
      "nStops": {
-      "sumOfStrata": 9437,
-      "full": 9437
+      "sumOfStrata": 9038,
+      "full": 9038
      },
      "passed": true
     },
@@ -30372,23 +33273,33 @@
    },
    "strata": {
     "fast": {
+     "floorCells": [
+      {
+       "cell": "start|55|high|prob",
+       "nNative": 31,
+       "supportLostIn": [
+        "2,1",
+        "3,2"
+       ]
+      }
+     ],
      "nDrives": 358,
      "nDays": 67,
      "tables": {
       "start": {
        "start|45|low|prob": {
-        "native": 0.10784,
-        "nNative": 816,
+        "native": 0.10714,
+        "nNative": 812,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.11298,
-         "2,1": 0.11995,
-         "3,0": 0.1211,
-         "3,1": 0.12125,
-         "3,2": 0.10965
+         "2,0": 0.11232,
+         "2,1": 0.11931,
+         "3,0": 0.12155,
+         "3,1": 0.12048,
+         "3,2": 0.10911
         },
-        "b": 0.009493,
-        "signedMeanChange": 0.009145999999999993
+        "b": 0.009907,
+        "signedMeanChange": 0.009414000000000002
        },
        "start|45|stationary|prob": {
         "native": 0.01718,
@@ -30405,64 +33316,67 @@
         "signedMeanChange": -0.005458000000000002
        },
        "start|50|low|prob": {
-        "native": 0.01901,
-        "nNative": 13782,
+        "native": 0.01903,
+        "nNative": 13766,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01885,
-         "2,1": 0.01906,
-         "3,0": 0.01864,
-         "3,1": 0.01871,
-         "3,2": 0.01899
+         "2,0": 0.01888,
+         "2,1": 0.01909,
+         "3,0": 0.0186,
+         "3,1": 0.01872,
+         "3,2": 0.01903
         },
-        "b": 0.00023,
-        "signedMeanChange": -0.00015999999999999904
+        "b": 0.000247,
+        "signedMeanChange": -0.00016599999999999878
        },
        "start|50|stationary|prob": {
         "native": 0.00172,
-        "nNative": 5829,
+        "nNative": 5824,
         "supportedInEveryVariant": true,
         "perVariant": {
          "2,0": 0.00172,
          "2,1": 0.00173,
          "3,0": 0.00172,
-         "3,1": 0.00173,
-         "3,2": 0.00192
+         "3,1": 0.00174,
+         "3,2": 0.00193
         },
-        "b": 7e-05,
-        "signedMeanChange": 4.4000000000000026e-05
+        "b": 7.7e-05,
+        "signedMeanChange": 4.800000000000004e-05
        },
        "start|55|high|prob": {
-        "native": 0.11111,
-        "nNative": 36,
-        "supportedInEveryVariant": true,
+        "native": 0.09677,
+        "nNative": 31,
+        "supportedInEveryVariant": false,
         "perVariant": {
-         "2,0": 0.09524,
-         "2,1": 0.06061,
-         "3,0": 0.08108,
-         "3,1": 0.06977,
-         "3,2": 0.05714
+         "2,0": 0.11429,
+         "2,1": null,
+         "3,0": 0.0625,
+         "3,1": 0.07692,
+         "3,2": null
         },
-        "b": 0.04178,
-        "signedMeanChange": -0.038342
+        "b": null,
+        "supportLostIn": [
+         "2,1",
+         "3,2"
+        ]
        },
        "start|55|low|prob": {
-        "native": 0.00949,
-        "nNative": 23915,
+        "native": 0.00943,
+        "nNative": 23856,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00961,
-         "2,1": 0.00953,
-         "3,0": 0.00988,
-         "3,1": 0.00961,
-         "3,2": 0.00967
+         "2,0": 0.00955,
+         "2,1": 0.00947,
+         "3,0": 0.00983,
+         "3,1": 0.00956,
+         "3,2": 0.0096
         },
-        "b": 0.00023,
-        "signedMeanChange": 0.00017
+        "b": 0.000233,
+        "signedMeanChange": 0.00017200000000000063
        },
        "start|55|stationary|prob": {
         "native": 0.00113,
-        "nNative": 10638,
+        "nNative": 10620,
         "supportedInEveryVariant": true,
         "perVariant": {
          "2,0": 0.00113,
@@ -30475,36 +33389,36 @@
         "signedMeanChange": -3.199999999999998e-05
        },
        "start|60|high|prob": {
-        "native": 0.11792,
-        "nNative": 3180,
+        "native": 0.11235,
+        "nNative": 3053,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.10616,
-         "2,1": 0.10487,
-         "3,0": 0.09636,
-         "3,1": 0.09295,
-         "3,2": 0.09647
+         "2,0": 0.10059,
+         "2,1": 0.10023,
+         "3,0": 0.09237,
+         "3,1": 0.08955,
+         "3,2": 0.09114
         },
-        "b": 0.02266,
-        "signedMeanChange": -0.018557999999999995
+        "b": 0.02133,
+        "signedMeanChange": -0.017574000000000006
        },
        "start|60|low|prob": {
-        "native": 0.01206,
-        "nNative": 31682,
+        "native": 0.01197,
+        "nNative": 31576,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01172,
-         "2,1": 0.01147,
-         "3,0": 0.01122,
-         "3,1": 0.01122,
-         "3,2": 0.01144
+         "2,0": 0.01164,
+         "2,1": 0.01142,
+         "3,0": 0.01123,
+         "3,1": 0.01117,
+         "3,2": 0.01132
         },
-        "b": 0.000767,
-        "signedMeanChange": -0.0006459999999999993
+        "b": 0.00073,
+        "signedMeanChange": -0.000614
        },
        "start|60|stationary|prob": {
-        "native": 0.00101,
-        "nNative": 13798,
+        "native": 0.00102,
+        "nNative": 13785,
         "supportedInEveryVariant": true,
         "perVariant": {
          "2,0": 0.00109,
@@ -30513,162 +33427,162 @@
          "3,1": 0.0011,
          "3,2": 0.00111
         },
-        "b": 9e-05,
-        "signedMeanChange": 7.200000000000002e-05
+        "b": 8e-05,
+        "signedMeanChange": 6.199999999999999e-05
        },
        "start|65|high|prob": {
-        "native": 0.04157,
-        "nNative": 9623,
+        "native": 0.04076,
+        "nNative": 9445,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.04121,
-         "2,1": 0.04061,
-         "3,0": 0.03994,
-         "3,1": 0.03795,
-         "3,2": 0.03792
+         "2,0": 0.0402,
+         "2,1": 0.03949,
+         "3,0": 0.03924,
+         "3,1": 0.03723,
+         "3,2": 0.03667
         },
-        "b": 0.002967,
-        "signedMeanChange": -0.002044000000000003
+        "b": 0.003047,
+        "signedMeanChange": -0.002193999999999999
        },
        "start|65|low|prob": {
-        "native": 0.00916,
-        "nNative": 34610,
+        "native": 0.00918,
+        "nNative": 34434,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00898,
-         "2,1": 0.00943,
-         "3,0": 0.00864,
-         "3,1": 0.00901,
-         "3,2": 0.00903
+         "2,0": 0.009,
+         "2,1": 0.00945,
+         "3,0": 0.00868,
+         "3,1": 0.00905,
+         "3,2": 0.0091
         },
-        "b": 0.000267,
-        "signedMeanChange": -0.00014199999999999977
+        "b": 0.000237,
+        "signedMeanChange": -0.0001240000000000005
        },
        "start|65|stationary|prob": {
         "native": 0.00254,
-        "nNative": 11023,
+        "nNative": 11006,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00236,
+         "2,0": 0.00237,
          "2,1": 0.00247,
-         "3,0": 0.00227,
-         "3,1": 0.00238,
+         "3,0": 0.00237,
+         "3,1": 0.00239,
          "3,2": 0.00231
         },
-        "b": 0.00022,
-        "signedMeanChange": -0.00018200000000000014
+        "b": 0.000183,
+        "signedMeanChange": -0.00015800000000000007
        },
        "start|70|high|prob": {
-        "native": 0.00519,
-        "nNative": 4819,
+        "native": 0.00532,
+        "nNative": 4703,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00514,
-         "2,1": 0.00495,
-         "3,0": 0.00435,
-         "3,1": 0.00452,
-         "3,2": 0.00451
+         "2,0": 0.00528,
+         "2,1": 0.00486,
+         "3,0": 0.00446,
+         "3,1": 0.00464,
+         "3,2": 0.00462
         },
-        "b": 0.00073,
-        "signedMeanChange": -0.0004960000000000002
+        "b": 0.000747,
+        "signedMeanChange": -0.0005480000000000001
        },
        "start|70|low|prob": {
-        "native": 0.00509,
-        "nNative": 19235,
+        "native": 0.00512,
+        "nNative": 19129,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00498,
-         "2,1": 0.00493,
-         "3,0": 0.00462,
-         "3,1": 0.00466,
-         "3,2": 0.00485
+         "2,0": 0.00506,
+         "2,1": 0.00496,
+         "3,0": 0.00469,
+         "3,1": 0.00474,
+         "3,2": 0.00487
         },
-        "b": 0.00038,
-        "signedMeanChange": -0.0002819999999999998
+        "b": 0.000353,
+        "signedMeanChange": -0.0002560000000000003
        },
        "start|70|stationary|prob": {
-        "native": 0.00386,
-        "nNative": 7505,
+        "native": 0.00388,
+        "nNative": 7482,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00385,
-         "2,1": 0.00389,
-         "3,0": 0.00374,
-         "3,1": 0.00389,
-         "3,2": 0.00389
+         "2,0": 0.00387,
+         "2,1": 0.0039,
+         "3,0": 0.00375,
+         "3,1": 0.00391,
+         "3,2": 0.0039
         },
         "b": 6e-05,
-        "signedMeanChange": -8.000000000000281e-06
+        "signedMeanChange": -1.400000000000021e-05
        },
        "start|75|high|prob": {
-        "native": 0.01581,
-        "nNative": 506,
+        "native": 0.01429,
+        "nNative": 490,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01553,
-         "2,1": 0.01176,
-         "3,0": 0.01518,
-         "3,1": 0.01383,
-         "3,2": 0.0137
+         "2,0": 0.01406,
+         "2,1": 0.01215,
+         "3,0": 0.014,
+         "3,1": 0.01417,
+         "3,2": 0.01414
         },
-        "b": 0.002165,
-        "signedMeanChange": -0.0018100000000000008
+        "b": 0.001185,
+        "signedMeanChange": -0.0005860000000000008
        },
        "start|75|low|prob": {
-        "native": 0.02434,
-        "nNative": 8423,
+        "native": 0.02249,
+        "nNative": 8314,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02259,
-         "2,1": 0.0233,
-         "3,0": 0.02095,
-         "3,1": 0.02032,
-         "3,2": 0.02114
+         "2,0": 0.02195,
+         "2,1": 0.02203,
+         "3,0": 0.02028,
+         "3,1": 0.01895,
+         "3,2": 0.02029
         },
-        "b": 0.003537,
-        "signedMeanChange": -0.0026800000000000005
+        "b": 0.00265,
+        "signedMeanChange": -0.0017899999999999993
        },
        "start|75|stationary|prob": {
-        "native": 0.00965,
-        "nNative": 6218,
+        "native": 0.00937,
+        "nNative": 6189,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00821,
-         "2,1": 0.00815,
-         "3,0": 0.00754,
-         "3,1": 0.00769,
-         "3,2": 0.00761
+         "2,0": 0.00792,
+         "2,1": 0.00803,
+         "3,0": 0.00742,
+         "3,1": 0.00773,
+         "3,2": 0.00764
         },
-        "b": 0.002037,
-        "signedMeanChange": -0.0018100000000000008
+        "b": 0.001773,
+        "signedMeanChange": -0.0016219999999999997
        },
        "start|80|low|prob": {
-        "native": 0.14508,
-        "nNative": 386,
+        "native": 0.14888,
+        "nNative": 356,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.11663,
-         "2,1": 0.12864,
-         "3,0": 0.10256,
-         "3,1": 0.11494,
-         "3,2": 0.09762
+         "2,0": 0.12055,
+         "2,1": 0.12727,
+         "3,0": 0.10744,
+         "3,1": 0.115,
+         "3,2": 0.09948
         },
-        "b": 0.04004,
-        "signedMeanChange": -0.03300199999999999
+        "b": 0.041573,
+        "signedMeanChange": -0.034932000000000005
        },
        "start|80|stationary|prob": {
-        "native": 0.05684,
-        "nNative": 475,
+        "native": 0.0587,
+        "nNative": 460,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.05691,
-         "2,1": 0.0574,
-         "3,0": 0.05117,
-         "3,1": 0.05219,
-         "3,2": 0.05568
+         "2,0": 0.05882,
+         "2,1": 0.05936,
+         "3,0": 0.05022,
+         "3,1": 0.05591,
+         "3,2": 0.05312
         },
-        "b": 0.003827,
-        "signedMeanChange": -0.002170000000000001
+        "b": 0.005617,
+        "signedMeanChange": -0.0032140000000000016
        }
       },
       "stop": {
@@ -30715,18 +33629,18 @@
         "signedMeanChange": 0.0
        },
        "stop|45|low|prob": {
-        "native": 0.00143,
-        "nNative": 4894,
+        "native": 0.00122,
+        "nNative": 4898,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00124,
-         "2,1": 0.00144,
-         "3,0": 0.00083,
-         "3,1": 0.00144,
-         "3,2": 0.00124
+         "2,0": 0.00103,
+         "2,1": 0.00123,
+         "3,0": 0.00082,
+         "3,1": 0.00124,
+         "3,2": 0.00103
         },
-        "b": 0.000267,
-        "signedMeanChange": -0.00019200000000000003
+        "b": 0.000203,
+        "signedMeanChange": -0.0001499999999999999
        },
        "stop|45|stationary|prob": {
         "native": 0.0014,
@@ -30743,256 +33657,256 @@
         "signedMeanChange": 0.0008359999999999999
        },
        "stop|50|high|prob": {
-        "native": 0.00529,
-        "nNative": 378,
+        "native": 0.00264,
+        "nNative": 379,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00802,
-         "2,1": 0.00525,
-         "3,0": 0.00802,
-         "3,1": 0.00526,
-         "3,2": 0.00528
+         "2,0": 0.00267,
+         "2,1": 0.00262,
+         "3,0": 0.00531,
+         "3,1": 0.00262,
+         "3,2": 0.00264
         },
-        "b": 0.001385,
-        "signedMeanChange": 0.0010759999999999993
+        "b": 0.000897,
+        "signedMeanChange": 0.0005319999999999999
        },
        "stop|50|low|prob": {
-        "native": 0.00436,
-        "nNative": 9402,
+        "native": 0.00414,
+        "nNative": 9418,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00458,
-         "2,1": 0.00406,
-         "3,0": 0.00384,
-         "3,1": 0.00394,
-         "3,2": 0.00405
+         "2,0": 0.00425,
+         "2,1": 0.00384,
+         "3,0": 0.00341,
+         "3,1": 0.00383,
+         "3,2": 0.00372
         },
-        "b": 0.000417,
-        "signedMeanChange": -0.0002660000000000002
+        "b": 0.000487,
+        "signedMeanChange": -0.00032999999999999946
        },
        "stop|50|stationary|prob": {
-        "native": 0.00979,
-        "nNative": 1226,
+        "native": 0.01137,
+        "nNative": 1231,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00988,
-         "2,1": 0.0121,
-         "3,0": 0.01373,
-         "3,1": 0.01223,
-         "3,2": 0.01328
+         "2,0": 0.01148,
+         "2,1": 0.01363,
+         "3,0": 0.01605,
+         "3,1": 0.01299,
+         "3,2": 0.01488
         },
-        "b": 0.00329,
-        "signedMeanChange": 0.0024539999999999996
+        "b": 0.00327,
+        "signedMeanChange": 0.002436
        },
        "stop|55|high|prob": {
-        "native": 0.00219,
-        "nNative": 4101,
+        "native": 0.0017,
+        "nNative": 4106,
         "supportedInEveryVariant": true,
         "perVariant": {
          "2,0": 0.00219,
-         "2,1": 0.00196,
-         "3,0": 0.00171,
-         "3,1": 0.00195,
-         "3,2": 0.00196
+         "2,1": 0.00147,
+         "3,0": 0.00073,
+         "3,1": 0.00146,
+         "3,2": 0.00122
         },
-        "b": 0.000317,
-        "signedMeanChange": -0.00023600000000000015
+        "b": 0.000563,
+        "signedMeanChange": -0.0002859999999999999
        },
        "stop|55|low|prob": {
-        "native": 0.01075,
-        "nNative": 10603,
+        "native": 0.01069,
+        "nNative": 10662,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01032,
-         "2,1": 0.01097,
-         "3,0": 0.01042,
-         "3,1": 0.01035,
-         "3,2": 0.01051
+         "2,0": 0.01055,
+         "2,1": 0.01062,
+         "3,0": 0.01036,
+         "3,1": 0.0102,
+         "3,2": 0.01027
         },
-        "b": 0.000325,
-        "signedMeanChange": -0.00023599999999999907
+        "b": 0.000413,
+        "signedMeanChange": -0.00029
        },
        "stop|55|stationary|prob": {
-        "native": 0.01655,
-        "nNative": 1450,
+        "native": 0.01771,
+        "nNative": 1468,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01943,
-         "2,1": 0.01512,
-         "3,0": 0.01939,
-         "3,1": 0.01869,
-         "3,2": 0.01649
+         "2,0": 0.01918,
+         "2,1": 0.01769,
+         "3,0": 0.01924,
+         "3,1": 0.01985,
+         "3,2": 0.01896
         },
-        "b": 0.002155,
-        "signedMeanChange": 0.0012740000000000013
+        "b": 0.00164,
+        "signedMeanChange": 0.0012740000000000002
        },
        "stop|60|high|prob": {
-        "native": 0.01521,
-        "nNative": 22753,
+        "native": 0.01337,
+        "nNative": 22880,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01402,
-         "2,1": 0.0143,
-         "3,0": 0.01201,
-         "3,1": 0.01153,
-         "3,2": 0.01195
+         "2,0": 0.01245,
+         "2,1": 0.01264,
+         "3,0": 0.0108,
+         "3,1": 0.01041,
+         "3,2": 0.01048
         },
-        "b": 0.00338,
-        "signedMeanChange": -0.0024479999999999997
+        "b": 0.002807,
+        "signedMeanChange": -0.0020139999999999997
        },
        "stop|60|low|prob": {
-        "native": 0.02468,
-        "nNative": 11871,
+        "native": 0.0238,
+        "nNative": 11977,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02485,
-         "2,1": 0.02473,
-         "3,0": 0.02362,
-         "3,1": 0.02428,
-         "3,2": 0.02492
+         "2,0": 0.02395,
+         "2,1": 0.02347,
+         "3,0": 0.02345,
+         "3,1": 0.02303,
+         "3,2": 0.0237
         },
-        "b": 0.000567,
-        "signedMeanChange": -0.00020000000000000088
+        "b": 0.000407,
+        "signedMeanChange": -0.00028000000000000247
        },
        "stop|60|stationary|prob": {
-        "native": 0.01803,
-        "nNative": 1276,
+        "native": 0.01862,
+        "nNative": 1289,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01825,
-         "2,1": 0.01801,
-         "3,0": 0.01882,
-         "3,1": 0.01834,
-         "3,2": 0.01759
+         "2,0": 0.01887,
+         "2,1": 0.02009,
+         "3,0": 0.01862,
+         "3,1": 0.02131,
+         "3,2": 0.01888
         },
-        "b": 0.000513,
-        "signedMeanChange": 0.00017199999999999925
+        "b": 0.000983,
+        "signedMeanChange": 0.0009339999999999994
        },
        "stop|65|high|prob": {
-        "native": 0.02805,
-        "nNative": 16830,
+        "native": 0.02687,
+        "nNative": 17008,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02623,
-         "2,1": 0.02613,
-         "3,0": 0.02539,
-         "3,1": 0.02401,
-         "3,2": 0.02482
+         "2,0": 0.02466,
+         "2,1": 0.02497,
+         "3,0": 0.02418,
+         "3,1": 0.02301,
+         "3,2": 0.02343
         },
-        "b": 0.00331,
-        "signedMeanChange": -0.002733999999999999
+        "b": 0.00333,
+        "signedMeanChange": -0.0028200000000000018
        },
        "stop|65|low|prob": {
-        "native": 0.03635,
-        "nNative": 9711,
+        "native": 0.0354,
+        "nNative": 9887,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.03723,
-         "2,1": 0.03689,
-         "3,0": 0.03752,
-         "3,1": 0.0375,
-         "3,2": 0.03693
+         "2,0": 0.03619,
+         "2,1": 0.0363,
+         "3,0": 0.03637,
+         "3,1": 0.03687,
+         "3,2": 0.0361
         },
-        "b": 0.000967,
-        "signedMeanChange": 0.0008639999999999981
+        "b": 0.001047,
+        "signedMeanChange": 0.0009659999999999988
        },
        "stop|65|stationary|prob": {
-        "native": 0.00995,
-        "nNative": 1709,
+        "native": 0.00985,
+        "nNative": 1726,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00938,
-         "2,1": 0.01051,
-         "3,0": 0.00956,
-         "3,1": 0.01038,
-         "3,2": 0.0094
+         "2,0": 0.00871,
+         "2,1": 0.01042,
+         "3,0": 0.01006,
+         "3,1": 0.0097,
+         "3,2": 0.00989
         },
-        "b": 0.000565,
-        "signedMeanChange": -0.00010400000000000028
+        "b": 0.000855,
+        "signedMeanChange": -9.399999999999929e-05
        },
        "stop|70|high|prob": {
-        "native": 0.05144,
-        "nNative": 4277,
+        "native": 0.05008,
+        "nNative": 4393,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.04981,
-         "2,1": 0.04907,
-         "3,0": 0.05016,
-         "3,1": 0.04805,
-         "3,2": 0.04893
+         "2,0": 0.04812,
+         "2,1": 0.04732,
+         "3,0": 0.04765,
+         "3,1": 0.04666,
+         "3,2": 0.04652
         },
-        "b": 0.002393,
-        "signedMeanChange": -0.0022359999999999975
+        "b": 0.003137,
+        "signedMeanChange": -0.0028259999999999995
        },
        "stop|70|low|prob": {
-        "native": 0.03379,
-        "nNative": 4883,
+        "native": 0.03548,
+        "nNative": 4989,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.03426,
-         "2,1": 0.03382,
-         "3,0": 0.03349,
-         "3,1": 0.03528,
-         "3,2": 0.03545
+         "2,0": 0.03656,
+         "2,1": 0.03471,
+         "3,0": 0.03534,
+         "3,1": 0.03585,
+         "3,2": 0.03693
         },
-        "b": 0.00115,
-        "signedMeanChange": 0.0006699999999999998
+        "b": 0.000925,
+        "signedMeanChange": 0.0003980000000000025
        },
        "stop|70|stationary|prob": {
-        "native": 0.01115,
-        "nNative": 2332,
+        "native": 0.01104,
+        "nNative": 2355,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01124,
-         "2,1": 0.01077,
-         "3,0": 0.01215,
-         "3,1": 0.01082,
-         "3,2": 0.01036
+         "2,0": 0.01067,
+         "2,1": 0.01151,
+         "3,0": 0.01198,
+         "3,1": 0.01113,
+         "3,2": 0.01069
         },
-        "b": 0.000707,
-        "signedMeanChange": -8.200000000000048e-05
+        "b": 0.00046,
+        "signedMeanChange": 0.00015600000000000024
        },
        "stop|75|high|prob": {
-        "native": 0.02395,
-        "nNative": 835,
+        "native": 0.02233,
+        "nNative": 851,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02398,
-         "2,1": 0.02278,
-         "3,0": 0.02439,
-         "3,1": 0.0223,
-         "3,2": 0.02407
+         "2,0": 0.02233,
+         "2,1": 0.02235,
+         "3,0": 0.02243,
+         "3,1": 0.02199,
+         "3,2": 0.02361
         },
-        "b": 0.000737,
-        "signedMeanChange": -0.0004459999999999985
+        "b": 0.000573,
+        "signedMeanChange": 0.00021199999999999968
        },
        "stop|75|low|prob": {
-        "native": 0.02459,
-        "nNative": 12239,
+        "native": 0.02243,
+        "nNative": 12348,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02171,
-         "2,1": 0.02248,
-         "3,0": 0.01975,
-         "3,1": 0.01955,
-         "3,2": 0.01976
+         "2,0": 0.02044,
+         "2,1": 0.02091,
+         "3,0": 0.01917,
+         "3,1": 0.01747,
+         "3,2": 0.01888
         },
-        "b": 0.004903,
-        "signedMeanChange": -0.003940000000000001
+        "b": 0.003923,
+        "signedMeanChange": -0.0030559999999999984
        },
        "stop|75|stationary|prob": {
-        "native": 0.00488,
-        "nNative": 6552,
+        "native": 0.00577,
+        "nNative": 6581,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00566,
-         "2,1": 0.00625,
-         "3,0": 0.00643,
-         "3,1": 0.00659,
-         "3,2": 0.00658
+         "2,0": 0.0064,
+         "2,1": 0.00683,
+         "3,0": 0.0064,
+         "3,1": 0.00763,
+         "3,2": 0.00718
         },
-        "b": 0.001653,
-        "signedMeanChange": 0.0014220000000000003
+        "b": 0.0013,
+        "signedMeanChange": 0.001118
        },
        "stop|80|high|prob": {
         "native": 0.0,
@@ -31009,146 +33923,146 @@
         "signedMeanChange": 0.0
        },
        "stop|80|low|prob": {
-        "native": 0.02819,
-        "nNative": 2412,
+        "native": 0.02416,
+        "nNative": 2442,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.0253,
-         "2,1": 0.02643,
-         "3,0": 0.02061,
-         "3,1": 0.02479,
-         "3,2": 0.02172
+         "2,0": 0.02129,
+         "2,1": 0.02281,
+         "3,0": 0.0183,
+         "3,1": 0.0224,
+         "3,2": 0.01816
         },
-        "b": 0.005817,
-        "signedMeanChange": -0.00442
+        "b": 0.00454,
+        "signedMeanChange": -0.003568000000000001
        },
        "stop|80|stationary|prob": {
-        "native": 0.00567,
-        "nNative": 3352,
+        "native": 0.00653,
+        "nNative": 3367,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00685,
-         "2,1": 0.00569,
-         "3,0": 0.00659,
-         "3,1": 0.00632,
-         "3,2": 0.00717
+         "2,0": 0.008,
+         "2,1": 0.00626,
+         "3,0": 0.00657,
+         "3,1": 0.00719,
+         "3,2": 0.00714
         },
-        "b": 0.001023,
-        "signedMeanChange": 0.0008540000000000004
+        "b": 0.00087,
+        "signedMeanChange": 0.0005019999999999998
        }
       },
       "startM": {
        "startM|45|prob": {
-        "native": 0.04311,
-        "nNative": 2853,
+        "native": 0.04282,
+        "nNative": 2849,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.04327,
-         "2,1": 0.04223,
-         "3,0": 0.04271,
-         "3,1": 0.04247,
-         "3,2": 0.04085
+         "2,0": 0.04298,
+         "2,1": 0.04193,
+         "3,0": 0.04276,
+         "3,1": 0.04216,
+         "3,2": 0.04057
         },
-        "b": 0.0011,
-        "signedMeanChange": -0.0008040000000000033
+        "b": 0.00099,
+        "signedMeanChange": -0.0007399999999999962
        },
        "startM|50|prob": {
-        "native": 0.01387,
-        "nNative": 19614,
+        "native": 0.01388,
+        "nNative": 19592,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01376,
-         "2,1": 0.01395,
-         "3,0": 0.01361,
-         "3,1": 0.0137,
-         "3,2": 0.01399
+         "2,0": 0.01378,
+         "2,1": 0.01397,
+         "3,0": 0.01358,
+         "3,1": 0.01372,
+         "3,2": 0.01401
         },
-        "b": 0.000183,
+        "b": 0.000197,
         "signedMeanChange": -6.8e-05
        },
        "startM|55|prob": {
-        "native": 0.00703,
-        "nNative": 34589,
+        "native": 0.00696,
+        "nNative": 34507,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00711,
-         "2,1": 0.00701,
-         "3,0": 0.00728,
-         "3,1": 0.00705,
-         "3,2": 0.00711
+         "2,0": 0.00707,
+         "2,1": 0.00694,
+         "3,0": 0.00721,
+         "3,1": 0.007,
+         "3,2": 0.00704
         },
-        "b": 0.000117,
-        "signedMeanChange": 8.200000000000012e-05
+        "b": 0.000123,
+        "signedMeanChange": 9.200000000000007e-05
        },
        "startM|60|prob": {
-        "native": 0.01581,
-        "nNative": 48756,
+        "native": 0.01515,
+        "nNative": 48510,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01487,
-         "2,1": 0.0147,
-         "3,0": 0.014,
-         "3,1": 0.01374,
-         "3,2": 0.0142
+         "2,0": 0.01423,
+         "2,1": 0.01414,
+         "3,0": 0.01354,
+         "3,1": 0.01328,
+         "3,2": 0.01356
         },
-        "b": 0.00183,
-        "signedMeanChange": -0.001508000000000001
+        "b": 0.00169,
+        "signedMeanChange": -0.0014000000000000006
        },
        "startM|65|prob": {
-        "native": 0.01348,
-        "nNative": 55256,
+        "native": 0.01328,
+        "nNative": 54885,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01332,
-         "2,1": 0.0135,
-         "3,0": 0.01288,
-         "3,1": 0.01274,
-         "3,2": 0.01277
+         "2,0": 0.01308,
+         "2,1": 0.01325,
+         "3,0": 0.01274,
+         "3,1": 0.01259,
+         "3,2": 0.01253
         },
-        "b": 0.000683,
-        "signedMeanChange": -0.00043800000000000056
+        "b": 0.00066,
+        "signedMeanChange": -0.0004420000000000004
        },
        "startM|70|prob": {
-        "native": 0.00482,
-        "nNative": 31559,
+        "native": 0.00485,
+        "nNative": 31314,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00474,
+         "2,0": 0.00481,
          "2,1": 0.00469,
-         "3,0": 0.00437,
-         "3,1": 0.00446,
-         "3,2": 0.00457
+         "3,0": 0.00443,
+         "3,1": 0.00453,
+         "3,2": 0.0046
         },
-        "b": 0.000353,
-        "signedMeanChange": -0.00025399999999999956
+        "b": 0.00033,
+        "signedMeanChange": -0.0002380000000000002
        },
        "startM|75|prob": {
-        "native": 0.01802,
-        "nNative": 15147,
+        "native": 0.01681,
+        "nNative": 14993,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01646,
-         "2,1": 0.01676,
-         "3,0": 0.01526,
-         "3,1": 0.01499,
-         "3,2": 0.01545
+         "2,0": 0.01591,
+         "2,1": 0.01599,
+         "3,0": 0.01477,
+         "3,1": 0.01422,
+         "3,2": 0.01497
         },
-        "b": 0.002787,
-        "signedMeanChange": -0.0022360000000000014
+        "b": 0.002157,
+        "signedMeanChange": -0.0016379999999999982
        },
        "startM|80|prob": {
-        "native": 0.09745,
-        "nNative": 862,
+        "native": 0.09914,
+        "nNative": 817,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.08482,
-         "2,1": 0.09332,
-         "3,0": 0.07549,
-         "3,1": 0.08197,
-         "3,2": 0.07692
+         "2,0": 0.0867,
+         "2,1": 0.09322,
+         "3,0": 0.07655,
+         "3,1": 0.08314,
+         "3,2": 0.07589
         },
-        "b": 0.019323,
-        "signedMeanChange": -0.014945999999999992
+        "b": 0.020613,
+        "signedMeanChange": -0.016040000000000006
        }
       },
       "stopM": {
@@ -31167,155 +34081,155 @@
         "signedMeanChange": 0.0
        },
        "stopM|45|prob": {
-        "native": 0.00138,
-        "nNative": 5791,
+        "native": 0.00121,
+        "nNative": 5795,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00139,
-         "2,1": 0.00139,
+         "2,0": 0.00121,
+         "2,1": 0.00122,
          "3,0": 0.00104,
-         "3,1": 0.00157,
-         "3,2": 0.00122
+         "3,1": 0.00139,
+         "3,2": 0.00104
         },
-        "b": 0.00023,
-        "signedMeanChange": -5.799999999999998e-05
+        "b": 0.000173,
+        "signedMeanChange": -2.999999999999999e-05
        },
        "stopM|50|prob": {
-        "native": 0.005,
-        "nNative": 11006,
+        "native": 0.0049,
+        "nNative": 11028,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00528,
-         "2,1": 0.00501,
-         "3,0": 0.0051,
-         "3,1": 0.00491,
-         "3,2": 0.00511
+         "2,0": 0.005,
+         "2,1": 0.00491,
+         "3,0": 0.0049,
+         "3,1": 0.00481,
+         "3,2": 0.00491
         },
-        "b": 0.000145,
-        "signedMeanChange": 8.199999999999996e-05
+        "b": 5.5e-05,
+        "signedMeanChange": 6.000000000000276e-06
        },
        "stopM|55|prob": {
-        "native": 0.0091,
-        "nNative": 16154,
+        "native": 0.00905,
+        "nNative": 16236,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00906,
-         "2,1": 0.00906,
-         "3,0": 0.00901,
-         "3,1": 0.00896,
-         "3,2": 0.00889
+         "2,0": 0.0092,
+         "2,1": 0.00896,
+         "3,0": 0.00871,
+         "3,1": 0.00885,
+         "3,2": 0.00878
         },
-        "b": 0.000147,
-        "signedMeanChange": -0.00010400000000000028
+        "b": 0.00027,
+        "signedMeanChange": -0.00015000000000000083
        },
        "stopM|60|prob": {
-        "native": 0.01844,
-        "nNative": 35900,
+        "native": 0.01701,
+        "nNative": 36146,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01775,
-         "2,1": 0.01786,
-         "3,0": 0.01609,
-         "3,1": 0.01598,
-         "3,2": 0.01642
+         "2,0": 0.01649,
+         "2,1": 0.01648,
+         "3,0": 0.01527,
+         "3,1": 0.01497,
+         "3,2": 0.01514
         },
-        "b": 0.002277,
-        "signedMeanChange": -0.0016200000000000012
+        "b": 0.001883,
+        "signedMeanChange": -0.0013399999999999998
        },
        "stopM|65|prob": {
-        "native": 0.02981,
-        "nNative": 28250,
+        "native": 0.02879,
+        "nNative": 28621,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02897,
-         "2,1": 0.02889,
-         "3,0": 0.02862,
-         "3,1": 0.02779,
-         "3,2": 0.02805
+         "2,0": 0.02766,
+         "2,1": 0.02801,
+         "3,0": 0.02755,
+         "3,1": 0.02696,
+         "3,2": 0.02699
         },
-        "b": 0.001657,
-        "signedMeanChange": -0.0013460000000000006
+        "b": 0.001623,
+        "signedMeanChange": -0.001355999999999999
        },
        "stopM|70|prob": {
-        "native": 0.03576,
-        "nNative": 11492,
+        "native": 0.03604,
+        "nNative": 11737,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.03541,
-         "2,1": 0.03487,
-         "3,0": 0.03539,
-         "3,1": 0.03513,
-         "3,2": 0.03545
+         "2,0": 0.03573,
+         "2,1": 0.03482,
+         "3,0": 0.03529,
+         "3,1": 0.035,
+         "3,2": 0.03532
         },
-        "b": 0.00062,
-        "signedMeanChange": -0.0005100000000000007
+        "b": 0.000837,
+        "signedMeanChange": -0.0008080000000000032
        },
        "stopM|75|prob": {
-        "native": 0.01799,
-        "nNative": 19626,
+        "native": 0.01689,
+        "nNative": 19780,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01644,
-         "2,1": 0.01707,
-         "3,0": 0.01551,
-         "3,1": 0.01535,
-         "3,2": 0.01553
+         "2,0": 0.01585,
+         "2,1": 0.01629,
+         "3,0": 0.01507,
+         "3,1": 0.0144,
+         "3,2": 0.01518
         },
-        "b": 0.002527,
-        "signedMeanChange": -0.002009999999999999
+        "b": 0.002007,
+        "signedMeanChange": -0.001531999999999999
        },
        "stopM|80|prob": {
-        "native": 0.01497,
-        "nNative": 5813,
+        "native": 0.01383,
+        "nNative": 5858,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01452,
-         "2,1": 0.01419,
-         "3,0": 0.01232,
-         "3,1": 0.014,
-         "3,2": 0.01318
+         "2,0": 0.01354,
+         "2,1": 0.01306,
+         "3,0": 0.01138,
+         "3,1": 0.01354,
+         "3,2": 0.0117
         },
-        "b": 0.001803,
-        "signedMeanChange": -0.0013280000000000006
+        "b": 0.001623,
+        "signedMeanChange": -0.0011860000000000002
        }
       }
      },
      "tableSummary": {
       "start": {
        "nCellsDisplayedNative": 21,
-       "nCellsWithB": 21,
-       "nSupportLost": 0,
-       "medianB": 0.0007666666666666655,
-       "maxB": 0.041780000000000005,
-       "maxBCell": "start|55|high|prob",
-       "meanSignedChange": -0.004685238095238096
+       "nCellsWithB": 20,
+       "nSupportLost": 1,
+       "medianB": 0.0007383333333333332,
+       "maxB": 0.041573333333333344,
+       "maxBCell": "start|80|low|prob",
+       "meanSignedChange": -0.0029793000000000003
       },
       "stop": {
        "nCellsDisplayedNative": 26,
        "nCellsWithB": 26,
        "nSupportLost": 0,
-       "medianB": 0.0008333333333333333,
-       "maxB": 0.005816666666666667,
+       "medianB": 0.0008833333333333334,
+       "maxB": 0.0045400000000000015,
        "maxBCell": "stop|80|low|prob",
-       "meanSignedChange": -0.00030453846153846145
+       "meanSignedChange": -0.00024423076923076926
       },
       "startM": {
        "nCellsDisplayedNative": 8,
        "nCellsWithB": 8,
        "nSupportLost": 0,
-       "medianB": 0.0008916666666666689,
-       "maxB": 0.019323333333333328,
+       "medianB": 0.0008249999999999978,
+       "maxB": 0.020613333333333334,
        "maxBCell": "startM|80|prob",
-       "meanSignedChange": -0.0025215
+       "meanSignedChange": -0.00255925
       },
       "stopM": {
        "nCellsDisplayedNative": 9,
        "nCellsWithB": 9,
        "nSupportLost": 0,
-       "medianB": 0.0006200000000000025,
-       "maxB": 0.0025266666666666653,
+       "medianB": 0.0008366666666666684,
+       "maxB": 0.0020066666666666653,
        "maxBCell": "stopM|75|prob",
-       "meanSignedChange": -0.0007660000000000003
+       "meanSignedChange": -0.0007106666666666668
       }
      },
      "counts": {
@@ -31331,96 +34245,96 @@
        }
       },
       "nAtRiskStart": {
-       "native": 208639,
-       "b": 395.3333,
+       "native": 207470,
+       "b": 386.6667,
        "perVariant": {
-        "2,0": 208931,
-        "2,1": 208401,
-        "3,0": 208883,
-        "3,1": 208389,
-        "3,2": 207947
+        "2,0": 207730,
+        "2,1": 207198,
+        "3,0": 207649,
+        "3,1": 207180,
+        "3,2": 206779
        }
       },
       "nStarts": {
-       "native": 2665,
-       "b": 201.0,
+       "native": 2585,
+       "b": 182.0,
        "perVariant": {
-        "2,0": 2578,
-        "2,1": 2581,
-        "3,0": 2471,
-        "3,1": 2449,
-        "3,2": 2472
+        "2,0": 2509,
+        "2,1": 2508,
+        "3,0": 2417,
+        "3,1": 2391,
+        "3,2": 2401
        }
       },
       "nAtRiskStop": {
-       "native": 134283,
-       "b": 441.3333,
+       "native": 135452,
+       "b": 406.6667,
        "perVariant": {
-        "2,0": 133954,
-        "2,1": 133976,
-        "3,0": 133875,
-        "3,1": 133872,
-        "3,2": 133778
+        "2,0": 135155,
+        "2,1": 135179,
+        "3,0": 135109,
+        "3,1": 135081,
+        "3,2": 134946
        }
       },
       "nStops": {
-       "native": 2565,
-       "b": 202.0,
+       "native": 2485,
+       "b": 183.6667,
        "perVariant": {
-        "2,0": 2477,
-        "2,1": 2481,
-        "3,0": 2371,
-        "3,1": 2347,
-        "3,2": 2371
+        "2,0": 2407,
+        "2,1": 2408,
+        "3,0": 2317,
+        "3,1": 2288,
+        "3,2": 2299
        }
       }
      },
      "contrast": {
       "contrast|60|ratio": {
-       "native": 116.8,
+       "native": 110.1,
        "perVariant": {
-        "2,0": 97.4,
-        "2,1": 102.8,
-        "3,0": 88.4,
-        "3,1": 84.5,
-        "3,2": 86.9
+        "2,0": 92.3,
+        "2,1": 98.3,
+        "3,0": 84.7,
+        "3,1": 81.4,
+        "3,2": 82.1
        }
       },
       "contrast|55|ratio": {
-       "native": 98.3,
+       "native": 85.6,
        "perVariant": {
-        "2,0": 84.3,
-        "2,1": 53.2,
-        "3,0": 71.8,
-        "3,1": 73.4,
-        "3,2": 50.1
+        "2,0": 101.1,
+        "2,1": null,
+        "3,0": 55.3,
+        "3,1": 81.0,
+        "3,2": null
        }
       },
       "contrast|65|ratio": {
-       "native": 16.4,
+       "native": 16.0,
        "perVariant": {
-        "2,0": 17.5,
-        "2,1": 16.4,
-        "3,0": 17.6,
-        "3,1": 15.9,
-        "3,2": 16.4
+        "2,0": 17.0,
+        "2,1": 16.0,
+        "3,0": 16.6,
+        "3,1": 15.6,
+        "3,2": 15.9
        }
       },
       "contrast|75|ratio": {
-       "native": 1.6,
+       "native": 1.5,
        "perVariant": {
-        "2,0": 1.9,
-        "2,1": 1.4,
-        "3,0": 2.0,
+        "2,0": 1.8,
+        "2,1": 1.5,
+        "3,0": 1.9,
         "3,1": 1.8,
-        "3,2": 1.8
+        "3,2": 1.9
        }
       },
       "contrast|70|ratio": {
-       "native": 1.3,
+       "native": 1.4,
        "perVariant": {
-        "2,0": 1.3,
-        "2,1": 1.3,
+        "2,0": 1.4,
+        "2,1": 1.2,
         "3,0": 1.2,
         "3,1": 1.2,
         "3,2": 1.2
@@ -31443,7 +34357,6 @@
          75.0
         ],
         "2,1": [
-         55.0,
          60.0,
          65.0,
          70.0,
@@ -31464,7 +34377,6 @@
          75.0
         ],
         "3,2": [
-         55.0,
          60.0,
          65.0,
          70.0,
@@ -31490,7 +34402,6 @@
         75.0
        ],
        "2,1": [
-        55.0,
         60.0,
         65.0,
         70.0,
@@ -31511,7 +34422,6 @@
         75.0
        ],
        "3,2": [
-        55.0,
         60.0,
         65.0,
         70.0,
@@ -31520,238 +34430,239 @@
       },
       "membershipChanged": {
        "2,0": false,
-       "2,1": false,
+       "2,1": true,
        "3,0": false,
        "3,1": false,
-       "3,2": false
+       "3,2": true
       }
      },
      "diagnostics": {
       "fast_2_0": {
        "droppedValidGridSecondsShare": 0.00010778373339548342,
-       "bridgedTransitionShare": 0.00019782393669634025,
+       "bridgedTransitionShare": 0.0002034174125305126,
        "gridDensityLimited": false,
-       "transitionsNative": 5230,
-       "transitionsThinned": 5055,
-       "transitionsLost": 228,
-       "transitionsGained": 53,
+       "transitionsNative": 5070,
+       "transitionsThinned": 4916,
+       "transitionsLost": 208,
+       "transitionsGained": 54,
        "drivesLost": 0
       },
       "fast_2_1": {
        "droppedValidGridSecondsShare": 0.0015876252621765952,
        "bridgedTransitionShare": 0.0,
        "gridDensityLimited": false,
-       "transitionsNative": 5230,
-       "transitionsThinned": 5062,
-       "transitionsLost": 197,
-       "transitionsGained": 29,
+       "transitionsNative": 5070,
+       "transitionsThinned": 4916,
+       "transitionsLost": 189,
+       "transitionsGained": 35,
        "drivesLost": 0
       },
       "fast_3_0": {
        "droppedValidGridSecondsShare": 0.00047774411559076135,
-       "bridgedTransitionShare": 0.00020652622883106156,
+       "bridgedTransitionShare": 0.00021123785382340515,
        "gridDensityLimited": false,
-       "transitionsNative": 5230,
-       "transitionsThinned": 4842,
-       "transitionsLost": 418,
-       "transitionsGained": 30,
+       "transitionsNative": 5070,
+       "transitionsThinned": 4734,
+       "transitionsLost": 371,
+       "transitionsGained": 35,
        "drivesLost": 0
       },
       "fast_3_1": {
        "droppedValidGridSecondsShare": 0.0019255418317408735,
-       "bridgedTransitionShare": 0.0006255212677231026,
+       "bridgedTransitionShare": 0.0006411626415900834,
        "gridDensityLimited": false,
-       "transitionsNative": 5230,
-       "transitionsThinned": 4796,
-       "transitionsLost": 458,
-       "transitionsGained": 24,
+       "transitionsNative": 5070,
+       "transitionsThinned": 4679,
+       "transitionsLost": 419,
+       "transitionsGained": 28,
        "drivesLost": 0
       },
       "fast_3_2": {
        "droppedValidGridSecondsShare": 0.003486949429037489,
        "bridgedTransitionShare": 0.0,
        "gridDensityLimited": false,
-       "transitionsNative": 5230,
-       "transitionsThinned": 4843,
-       "transitionsLost": 419,
-       "transitionsGained": 32,
+       "transitionsNative": 5070,
+       "transitionsThinned": 4700,
+       "transitionsLost": 405,
+       "transitionsGained": 35,
        "drivesLost": 0
       }
      }
     },
     "slow": {
+     "floorCells": [],
      "nDrives": 426,
      "nDays": 89,
      "tables": {
       "start": {
        "start|45|low|prob": {
-        "native": 0.09918,
-        "nNative": 1825,
+        "native": 0.09879,
+        "nNative": 1812,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.08462,
-         "2,1": 0.09003
+         "2,0": 0.08518,
+         "2,1": 0.09002
         },
-        "b": 0.011855,
-        "signedMeanChange": -0.011855000000000004
+        "b": 0.01119,
+        "signedMeanChange": -0.011189999999999999
        },
        "start|45|stationary|prob": {
-        "native": 0.01219,
-        "nNative": 4020,
+        "native": 0.0122,
+        "nNative": 4015,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01531,
-         "2,1": 0.0156
+         "2,0": 0.01532,
+         "2,1": 0.01562
         },
-        "b": 0.003265,
-        "signedMeanChange": 0.0032650000000000005
+        "b": 0.00327,
+        "signedMeanChange": 0.0032699999999999995
        },
        "start|50|low|prob": {
-        "native": 0.01956,
-        "nNative": 20045,
+        "native": 0.0196,
+        "nNative": 19999,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01967,
-         "2,1": 0.01896
+         "2,0": 0.01972,
+         "2,1": 0.01901
         },
         "b": 0.000355,
-        "signedMeanChange": -0.0002450000000000004
+        "signedMeanChange": -0.0002349999999999991
        },
        "start|50|stationary|prob": {
         "native": 0.00053,
-        "nNative": 11376,
+        "nNative": 11353,
         "supportedInEveryVariant": true,
         "perVariant": {
          "2,0": 0.00116,
-         "2,1": 0.00117
+         "2,1": 0.00118
         },
-        "b": 0.000635,
-        "signedMeanChange": 0.000635
+        "b": 0.00064,
+        "signedMeanChange": 0.00064
        },
        "start|55|high|prob": {
-        "native": 0.16807,
-        "nNative": 119,
+        "native": 0.17,
+        "nNative": 100,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.12403,
-         "2,1": 0.13913
+         "2,0": 0.125,
+         "2,1": 0.14
         },
-        "b": 0.03649,
-        "signedMeanChange": -0.036489999999999995
+        "b": 0.0375,
+        "signedMeanChange": -0.037500000000000006
        },
        "start|55|low|prob": {
-        "native": 0.01149,
-        "nNative": 35154,
+        "native": 0.01136,
+        "nNative": 35038,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01108,
-         "2,1": 0.01139
+         "2,0": 0.01097,
+         "2,1": 0.01129
         },
-        "b": 0.000255,
-        "signedMeanChange": -0.000255
+        "b": 0.00023,
+        "signedMeanChange": -0.00023000000000000017
        },
        "start|55|stationary|prob": {
         "native": 0.0009,
-        "nNative": 18914,
+        "nNative": 18886,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00076,
+         "2,0": 0.00087,
          "2,1": 0.00099
         },
-        "b": 0.000115,
-        "signedMeanChange": -2.4999999999999957e-05
+        "b": 6e-05,
+        "signedMeanChange": 3.0000000000000024e-05
        },
        "start|60|high|prob": {
-        "native": 0.12348,
-        "nNative": 10852,
+        "native": 0.11839,
+        "nNative": 10178,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.10471,
-         "2,1": 0.10337
+         "2,0": 0.10144,
+         "2,1": 0.1005
         },
-        "b": 0.01944,
-        "signedMeanChange": -0.019440000000000006
+        "b": 0.01742,
+        "signedMeanChange": -0.01741999999999999
        },
        "start|60|low|prob": {
-        "native": 0.0192,
-        "nNative": 50115,
+        "native": 0.01865,
+        "nNative": 49761,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01836,
-         "2,1": 0.01885
+         "2,0": 0.01805,
+         "2,1": 0.01844
         },
-        "b": 0.000595,
-        "signedMeanChange": -0.0005949999999999983
+        "b": 0.000405,
+        "signedMeanChange": -0.0004049999999999991
        },
        "start|60|stationary|prob": {
         "native": 0.00055,
-        "nNative": 20009,
+        "nNative": 19982,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00056,
+         "2,0": 0.00061,
          "2,1": 0.00051
         },
-        "b": 2.5e-05,
-        "signedMeanChange": -1.500000000000004e-05
+        "b": 5e-05,
+        "signedMeanChange": 9.999999999999972e-06
        },
        "start|65|high|prob": {
-        "native": 0.05093,
-        "nNative": 34206,
+        "native": 0.04981,
+        "nNative": 33223,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.04588,
-         "2,1": 0.04579
+         "2,0": 0.04498,
+         "2,1": 0.0452
         },
-        "b": 0.005095,
-        "signedMeanChange": -0.005095000000000006
+        "b": 0.00472,
+        "signedMeanChange": -0.004720000000000002
        },
        "start|65|low|prob": {
-        "native": 0.01705,
-        "nNative": 60396,
+        "native": 0.01688,
+        "nNative": 59842,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01664,
-         "2,1": 0.0167
+         "2,0": 0.01644,
+         "2,1": 0.01635
         },
-        "b": 0.00038,
-        "signedMeanChange": -0.00038000000000000013
+        "b": 0.000485,
+        "signedMeanChange": -0.0004849999999999993
        },
        "start|65|stationary|prob": {
         "native": 0.00127,
-        "nNative": 15725,
+        "nNative": 15712,
         "supportedInEveryVariant": true,
         "perVariant": {
          "2,0": 0.00143,
-         "2,1": 0.0013
+         "2,1": 0.00137
         },
-        "b": 9.5e-05,
-        "signedMeanChange": 9.499999999999992e-05
+        "b": 0.00013,
+        "signedMeanChange": 0.0001299999999999999
        },
        "start|70|high|prob": {
-        "native": 0.00932,
-        "nNative": 14698,
+        "native": 0.00909,
+        "nNative": 14413,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00892,
-         "2,1": 0.00917
+         "2,0": 0.00862,
+         "2,1": 0.00892
         },
-        "b": 0.000275,
-        "signedMeanChange": -0.00027500000000000007
+        "b": 0.00032,
+        "signedMeanChange": -0.00032000000000000084
        },
        "start|70|low|prob": {
-        "native": 0.00725,
-        "nNative": 27460,
+        "native": 0.00718,
+        "nNative": 27302,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00753,
-         "2,1": 0.00739
+         "2,0": 0.00746,
+         "2,1": 0.00747
         },
-        "b": 0.00021,
-        "signedMeanChange": 0.00020999999999999968
+        "b": 0.000285,
+        "signedMeanChange": 0.0002850000000000001
        },
        "start|70|stationary|prob": {
         "native": 0.0018,
-        "nNative": 7219,
+        "nNative": 7215,
         "supportedInEveryVariant": true,
         "perVariant": {
          "2,0": 0.00168,
@@ -31761,59 +34672,59 @@
         "signedMeanChange": 0.00010500000000000006
        },
        "start|75|high|prob": {
-        "native": 0.02503,
-        "nNative": 2397,
+        "native": 0.02404,
+        "nNative": 2371,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02097,
-         "2,1": 0.02319
+         "2,0": 0.0204,
+         "2,1": 0.02305
         },
-        "b": 0.00295,
-        "signedMeanChange": -0.0029500000000000012
+        "b": 0.002315,
+        "signedMeanChange": -0.0023149999999999976
        },
        "start|75|low|prob": {
-        "native": 0.02349,
-        "nNative": 6982,
+        "native": 0.02194,
+        "nNative": 6881,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02042,
-         "2,1": 0.02068
+         "2,0": 0.01971,
+         "2,1": 0.01983
         },
-        "b": 0.00294,
-        "signedMeanChange": -0.00294
+        "b": 0.00217,
+        "signedMeanChange": -0.002170000000000002
        },
        "start|75|stationary|prob": {
-        "native": 0.00353,
-        "nNative": 2266,
+        "native": 0.00354,
+        "nNative": 2261,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00355,
-         "2,1": 0.00268
+         "2,0": 0.00356,
+         "2,1": 0.00269
         },
         "b": 0.000435,
-        "signedMeanChange": -0.000415
+        "signedMeanChange": -0.0004150000000000002
        },
        "start|80|high|prob": {
-        "native": 0.42857,
-        "nNative": 42,
+        "native": 0.45946,
+        "nNative": 37,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.38636,
-         "2,1": 0.35556
+         "2,0": 0.4,
+         "2,1": 0.375
         },
-        "b": 0.05761,
-        "signedMeanChange": -0.05761000000000002
+        "b": 0.07196,
+        "signedMeanChange": -0.07195999999999997
        },
        "start|80|low|prob": {
-        "native": 0.2753,
-        "nNative": 247,
+        "native": 0.27468,
+        "nNative": 233,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.20248,
-         "2,1": 0.208
+         "2,0": 0.20354,
+         "2,1": 0.20763
         },
-        "b": 0.07006,
-        "signedMeanChange": -0.07006
+        "b": 0.069095,
+        "signedMeanChange": -0.06909499999999998
        },
        "start|80|stationary|prob": {
         "native": 0.02811,
@@ -31873,26 +34784,26 @@
         "signedMeanChange": 6.500000000000039e-05
        },
        "stop|45|low|prob": {
-        "native": 0.00276,
-        "nNative": 7967,
+        "native": 0.00251,
+        "nNative": 7980,
         "supportedInEveryVariant": true,
         "perVariant": {
          "2,0": 0.00217,
-         "2,1": 0.00254
+         "2,1": 0.00241
         },
-        "b": 0.000405,
-        "signedMeanChange": -0.00040499999999999976
+        "b": 0.00022,
+        "signedMeanChange": -0.00022000000000000014
        },
        "stop|45|stationary|prob": {
-        "native": 0.00393,
-        "nNative": 1783,
+        "native": 0.00391,
+        "nNative": 1788,
         "supportedInEveryVariant": true,
         "perVariant": {
          "2,0": 0.00391,
-         "2,1": 0.00399
+         "2,1": 0.00397
         },
-        "b": 4e-05,
-        "signedMeanChange": 1.999999999999962e-05
+        "b": 3e-05,
+        "signedMeanChange": 2.9999999999999645e-05
        },
        "stop|50|high|prob": {
         "native": 0.0098,
@@ -31906,213 +34817,213 @@
         "signedMeanChange": -0.00081
        },
        "stop|50|low|prob": {
-        "native": 0.00604,
-        "nNative": 13584,
+        "native": 0.0058,
+        "nNative": 13630,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00608,
-         "2,1": 0.00623
+         "2,0": 0.00591,
+         "2,1": 0.00621
         },
-        "b": 0.000115,
-        "signedMeanChange": 0.00011500000000000008
+        "b": 0.00026,
+        "signedMeanChange": 0.0002600000000000007
        },
        "stop|50|stationary|prob": {
-        "native": 0.01111,
-        "nNative": 1710,
+        "native": 0.01154,
+        "nNative": 1733,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01052,
-         "2,1": 0.0089
+         "2,0": 0.011,
+         "2,1": 0.00936
         },
-        "b": 0.0014,
-        "signedMeanChange": -0.0014000000000000002
+        "b": 0.00136,
+        "signedMeanChange": -0.00136
        },
        "stop|55|high|prob": {
-        "native": 0.00261,
-        "nNative": 19135,
+        "native": 0.00209,
+        "nNative": 19154,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00257,
-         "2,1": 0.00256
+         "2,0": 0.00215,
+         "2,1": 0.00199
         },
-        "b": 4.5e-05,
-        "signedMeanChange": -4.49999999999999e-05
+        "b": 8e-05,
+        "signedMeanChange": -1.9999999999999836e-05
        },
        "stop|55|low|prob": {
-        "native": 0.0144,
-        "nNative": 15628,
+        "native": 0.01385,
+        "nNative": 15744,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01426,
-         "2,1": 0.01382
+         "2,0": 0.01358,
+         "2,1": 0.01351
         },
-        "b": 0.00036,
-        "signedMeanChange": -0.0003599999999999992
+        "b": 0.000305,
+        "signedMeanChange": -0.0003049999999999997
        },
        "stop|55|stationary|prob": {
-        "native": 0.01954,
-        "nNative": 1842,
+        "native": 0.02193,
+        "nNative": 1870,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01801,
-         "2,1": 0.02039
+         "2,0": 0.02196,
+         "2,1": 0.02017
         },
-        "b": 0.00119,
-        "signedMeanChange": -0.0003399999999999983
+        "b": 0.000895,
+        "signedMeanChange": -0.0008650000000000012
        },
        "stop|60|high|prob": {
-        "native": 0.01623,
-        "nNative": 87432,
+        "native": 0.01406,
+        "nNative": 88106,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01427,
-         "2,1": 0.01429
+         "2,0": 0.01234,
+         "2,1": 0.0125
         },
-        "b": 0.00195,
-        "signedMeanChange": -0.0019500000000000012
+        "b": 0.00164,
+        "signedMeanChange": -0.001639999999999999
        },
        "stop|60|low|prob": {
-        "native": 0.03578,
-        "nNative": 21132,
+        "native": 0.03379,
+        "nNative": 21486,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.03303,
-         "2,1": 0.03229
+         "2,0": 0.03183,
+         "2,1": 0.03105
         },
-        "b": 0.00312,
-        "signedMeanChange": -0.0031200000000000012
+        "b": 0.00235,
+        "signedMeanChange": -0.0023500000000000014
        },
        "stop|60|stationary|prob": {
-        "native": 0.04353,
-        "nNative": 896,
+        "native": 0.04875,
+        "nNative": 923,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.03855,
-         "2,1": 0.03898
+         "2,0": 0.04093,
+         "2,1": 0.04251
         },
-        "b": 0.004765,
-        "signedMeanChange": -0.004764999999999998
+        "b": 0.00703,
+        "signedMeanChange": -0.0070300000000000015
        },
        "stop|65|high|prob": {
-        "native": 0.03454,
-        "nNative": 54918,
+        "native": 0.03241,
+        "nNative": 55901,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.03271,
-         "2,1": 0.033
+         "2,0": 0.0306,
+         "2,1": 0.03105
         },
-        "b": 0.001685,
-        "signedMeanChange": -0.001684999999999999
+        "b": 0.001585,
+        "signedMeanChange": -0.0015850000000000013
        },
        "stop|65|low|prob": {
-        "native": 0.06818,
-        "nNative": 15005,
+        "native": 0.06639,
+        "nNative": 15559,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.06034,
-         "2,1": 0.06267
+         "2,0": 0.06003,
+         "2,1": 0.06093
         },
-        "b": 0.006675,
-        "signedMeanChange": -0.006675000000000004
+        "b": 0.00591,
+        "signedMeanChange": -0.0059100000000000055
        },
        "stop|65|stationary|prob": {
-        "native": 0.01974,
-        "nNative": 861,
+        "native": 0.02174,
+        "nNative": 874,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02347,
-         "2,1": 0.02227
+         "2,0": 0.02076,
+         "2,1": 0.02184
         },
-        "b": 0.00313,
-        "signedMeanChange": 0.003130000000000001
+        "b": 0.00054,
+        "signedMeanChange": -0.0004399999999999994
        },
        "stop|70|high|prob": {
-        "native": 0.058,
-        "nNative": 10327,
+        "native": 0.05522,
+        "nNative": 10612,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.05707,
-         "2,1": 0.05616
+         "2,0": 0.05421,
+         "2,1": 0.0544
         },
-        "b": 0.001385,
-        "signedMeanChange": -0.0013850000000000008
+        "b": 0.000915,
+        "signedMeanChange": -0.0009149999999999991
        },
        "stop|70|low|prob": {
-        "native": 0.07122,
-        "nNative": 4072,
+        "native": 0.06998,
+        "nNative": 4230,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.06673,
-         "2,1": 0.06887
+         "2,0": 0.06634,
+         "2,1": 0.06864
         },
-        "b": 0.00342,
-        "signedMeanChange": -0.0034200000000000064
+        "b": 0.00249,
+        "signedMeanChange": -0.002489999999999999
        },
        "stop|70|stationary|prob": {
-        "native": 0.01633,
-        "nNative": 490,
+        "native": 0.02227,
+        "nNative": 494,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01895,
-         "2,1": 0.01829
+         "2,0": 0.02714,
+         "2,1": 0.02213
         },
-        "b": 0.00229,
-        "signedMeanChange": 0.0022900000000000004
+        "b": 0.002505,
+        "signedMeanChange": 0.002364999999999999
        },
        "stop|75|high|prob": {
-        "native": 0.09646,
-        "nNative": 622,
+        "native": 0.08488,
+        "nNative": 648,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.07603,
-         "2,1": 0.08764
+         "2,0": 0.06761,
+         "2,1": 0.08383
         },
-        "b": 0.014625,
-        "signedMeanChange": -0.014625000000000006
+        "b": 0.00916,
+        "signedMeanChange": -0.009159999999999995
        },
        "stop|75|low|prob": {
-        "native": 0.05992,
-        "nNative": 3121,
+        "native": 0.05587,
+        "nNative": 3222,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.05283,
-         "2,1": 0.05221
+         "2,0": 0.05053,
+         "2,1": 0.04803
         },
-        "b": 0.0074,
-        "signedMeanChange": -0.0074
+        "b": 0.00659,
+        "signedMeanChange": -0.006590000000000002
        },
        "stop|75|stationary|prob": {
-        "native": 0.01622,
-        "nNative": 678,
+        "native": 0.01611,
+        "nNative": 683,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01331,
-         "2,1": 0.01909
+         "2,0": 0.01615,
+         "2,1": 0.01892
         },
-        "b": 0.00289,
-        "signedMeanChange": -1.9999999999998318e-05
+        "b": 0.001425,
+        "signedMeanChange": 0.001425000000000001
        },
        "stop|80|high|prob": {
-        "native": 0.03361,
-        "nNative": 238,
+        "native": 0.02469,
+        "nNative": 243,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01626,
-         "2,1": 0.02212
+         "2,0": 0.008,
+         "2,1": 0.01299
         },
-        "b": 0.01442,
-        "signedMeanChange": -0.01442
+        "b": 0.014195,
+        "signedMeanChange": -0.014195
        },
        "stop|80|low|prob": {
-        "native": 0.04895,
-        "nNative": 1430,
+        "native": 0.04294,
+        "nNative": 1444,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.03887,
-         "2,1": 0.03564
+         "2,0": 0.03284,
+         "2,1": 0.03183
         },
-        "b": 0.011695,
-        "signedMeanChange": -0.011695
+        "b": 0.010605,
+        "signedMeanChange": -0.010605
        },
        "stop|80|stationary|prob": {
         "native": 0.02525,
@@ -32139,92 +35050,92 @@
       },
       "startM": {
        "startM|45|prob": {
-        "native": 0.03949,
-        "nNative": 5875,
+        "native": 0.03927,
+        "nNative": 5857,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.03727,
-         "2,1": 0.03977
+         "2,0": 0.03737,
+         "2,1": 0.03971
         },
-        "b": 0.00125,
-        "signedMeanChange": -0.0009699999999999986
+        "b": 0.00117,
+        "signedMeanChange": -0.000729999999999998
        },
        "startM|50|prob": {
-        "native": 0.01277,
-        "nNative": 31486,
+        "native": 0.0128,
+        "nNative": 31417,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01302,
-         "2,1": 0.01257
+         "2,0": 0.01305,
+         "2,1": 0.0126
         },
         "b": 0.000225,
         "signedMeanChange": 2.499999999999985e-05
        },
        "startM|55|prob": {
-        "native": 0.00813,
-        "nNative": 54270,
+        "native": 0.00798,
+        "nNative": 54107,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00776,
-         "2,1": 0.00806
+         "2,0": 0.00767,
+         "2,1": 0.00795
         },
-        "b": 0.00022,
-        "signedMeanChange": -0.00022000000000000014
+        "b": 0.00017,
+        "signedMeanChange": -0.00016999999999999914
        },
        "startM|60|prob": {
-        "native": 0.02854,
-        "nNative": 81048,
+        "native": 0.0268,
+        "nNative": 79993,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02562,
-         "2,1": 0.02579
+         "2,0": 0.02436,
+         "2,1": 0.02455
         },
-        "b": 0.002835,
-        "signedMeanChange": -0.002834999999999999
+        "b": 0.002345,
+        "signedMeanChange": -0.0023450000000000016
        },
        "startM|65|prob": {
-        "native": 0.0253,
-        "nNative": 110350,
+        "native": 0.02468,
+        "nNative": 108800,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.02357,
-         "2,1": 0.02359
+         "2,0": 0.02302,
+         "2,1": 0.02306
         },
-        "b": 0.00172,
-        "signedMeanChange": -0.0017199999999999993
+        "b": 0.00164,
+        "signedMeanChange": -0.0016400000000000008
        },
        "startM|70|prob": {
-        "native": 0.00706,
-        "nNative": 49402,
+        "native": 0.00695,
+        "nNative": 48955,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00708,
-         "2,1": 0.00716
+         "2,0": 0.00694,
+         "2,1": 0.00712
         },
-        "b": 6e-05,
-        "signedMeanChange": 5.9999999999999724e-05
+        "b": 9e-05,
+        "signedMeanChange": 8.000000000000021e-05
        },
        "startM|75|prob": {
-        "native": 0.01992,
-        "nNative": 11647,
+        "native": 0.01876,
+        "nNative": 11515,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01725,
-         "2,1": 0.01769
+         "2,0": 0.01668,
+         "2,1": 0.01712
         },
-        "b": 0.00245,
-        "signedMeanChange": -0.002449999999999999
+        "b": 0.00186,
+        "signedMeanChange": -0.0018599999999999988
        },
        "startM|80|prob": {
-        "native": 0.17254,
-        "nNative": 539,
+        "native": 0.16923,
+        "nNative": 520,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.13645,
-         "2,1": 0.14124
+         "2,0": 0.13398,
+         "2,1": 0.13867
         },
-        "b": 0.033695,
-        "signedMeanChange": -0.033695
+        "b": 0.032905,
+        "signedMeanChange": -0.032905000000000004
        }
       },
       "stopM": {
@@ -32240,92 +35151,92 @@
         "signedMeanChange": 0.0
        },
        "stopM|45|prob": {
-        "native": 0.003,
-        "nNative": 9988,
+        "native": 0.0028,
+        "nNative": 10006,
         "supportedInEveryVariant": true,
         "perVariant": {
          "2,0": 0.00253,
-         "2,1": 0.00283
+         "2,1": 0.00273
         },
-        "b": 0.00032,
-        "signedMeanChange": -0.00031999999999999997
+        "b": 0.00017,
+        "signedMeanChange": -0.00017
        },
        "stopM|50|prob": {
-        "native": 0.00673,
-        "nNative": 15910,
+        "native": 0.00657,
+        "nNative": 15979,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00676,
-         "2,1": 0.00664
+         "2,0": 0.0066,
+         "2,1": 0.00667
         },
-        "b": 6e-05,
-        "signedMeanChange": -2.9999999999999645e-05
+        "b": 6.5e-05,
+        "signedMeanChange": 6.499999999999952e-05
        },
        "stopM|55|prob": {
-        "native": 0.00849,
-        "nNative": 36613,
+        "native": 0.00813,
+        "nNative": 36776,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.00837,
-         "2,1": 0.00825
+         "2,0": 0.00808,
+         "2,1": 0.00783
         },
-        "b": 0.00018,
-        "signedMeanChange": -0.00017999999999999874
+        "b": 0.000175,
+        "signedMeanChange": -0.0001749999999999998
        },
        "stopM|60|prob": {
-        "native": 0.02022,
-        "nNative": 109470,
+        "native": 0.01819,
+        "nNative": 110525,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.01807,
-         "2,1": 0.01799
+         "2,0": 0.01635,
+         "2,1": 0.0164
         },
-        "b": 0.00219,
-        "signedMeanChange": -0.0021899999999999992
+        "b": 0.001815,
+        "signedMeanChange": -0.0018150000000000006
        },
        "stopM|65|prob": {
-        "native": 0.0415,
-        "nNative": 70789,
+        "native": 0.03961,
+        "nNative": 72339,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.0385,
-         "2,1": 0.03917
+         "2,0": 0.03686,
+         "2,1": 0.03737
         },
-        "b": 0.002665,
-        "signedMeanChange": -0.0026650000000000007
+        "b": 0.002495,
+        "signedMeanChange": -0.0024950000000000007
        },
        "stopM|70|prob": {
-        "native": 0.06025,
-        "nNative": 14889,
+        "native": 0.05823,
+        "nNative": 15336,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.05856,
-         "2,1": 0.05833
+         "2,0": 0.05676,
+         "2,1": 0.05722
         },
-        "b": 0.001805,
-        "signedMeanChange": -0.0018049999999999976
+        "b": 0.00124,
+        "signedMeanChange": -0.001239999999999998
        },
        "stopM|75|prob": {
-        "native": 0.05836,
-        "nNative": 4421,
+        "native": 0.05403,
+        "nNative": 4553,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.04995,
-         "2,1": 0.05222
+         "2,0": 0.04777,
+         "2,1": 0.04888
         },
-        "b": 0.007275,
-        "signedMeanChange": -0.007275
+        "b": 0.005705,
+        "signedMeanChange": -0.005705000000000002
        },
        "stopM|80|prob": {
-        "native": 0.04448,
-        "nNative": 1866,
+        "native": 0.03873,
+        "nNative": 1885,
         "supportedInEveryVariant": true,
         "perVariant": {
-         "2,0": 0.03606,
-         "2,1": 0.03545
+         "2,0": 0.03035,
+         "2,1": 0.03137
         },
-        "b": 0.008725,
-        "signedMeanChange": -0.008724999999999997
+        "b": 0.00787,
+        "signedMeanChange": -0.00787
        },
        "stopM|85|prob": {
         "native": 0.00568,
@@ -32345,37 +35256,37 @@
        "nCellsDisplayedNative": 22,
        "nCellsWithB": 22,
        "nSupportLost": 0,
-       "medianB": 0.0006149999999999992,
-       "maxB": 0.07006,
-       "maxBCell": "start|80|low|prob",
-       "meanSignedChange": -0.009247045454545456
+       "medianB": 0.0005624999999999996,
+       "maxB": 0.07195999999999997,
+       "maxBCell": "start|80|high|prob",
+       "meanSignedChange": -0.009685909090909089
       },
       "stop": {
        "nCellsDisplayedNative": 28,
        "nCellsWithB": 28,
        "nSupportLost": 0,
-       "medianB": 0.0018175,
+       "medianB": 0.0013925000000000005,
        "maxB": 0.019444999999999997,
        "maxBCell": "stop|80|stationary|prob",
-       "meanSignedChange": -0.0018682142857142866
+       "meanSignedChange": -0.0016341071428571435
       },
       "startM": {
        "nCellsDisplayedNative": 8,
        "nCellsWithB": 8,
        "nSupportLost": 0,
-       "medianB": 0.0014850000000000002,
-       "maxB": 0.033695,
+       "medianB": 0.0014050000000000009,
+       "maxB": 0.032905000000000004,
        "maxBCell": "startM|80|prob",
-       "meanSignedChange": -0.005225625
+       "meanSignedChange": -0.0049431250000000005
       },
       "stopM": {
        "nCellsDisplayedNative": 10,
        "nCellsWithB": 10,
        "nSupportLost": 0,
-       "medianB": 0.0019974999999999984,
-       "maxB": 0.008724999999999997,
+       "medianB": 0.0015274999999999993,
+       "maxB": 0.00787,
        "maxBCell": "stopM|80|prob",
-       "meanSignedChange": -0.002602999999999999
+       "meanSignedChange": -0.0022245
       }
      },
      "counts": {
@@ -32388,72 +35299,72 @@
        }
       },
       "nAtRiskStart": {
-       "native": 344625,
-       "b": 2393.0,
+       "native": 341172,
+       "b": 2419.5,
        "perVariant": {
-        "2,0": 342620,
-        "2,1": 341844
+        "2,0": 339125,
+        "2,1": 338380
        }
       },
       "nStarts": {
-       "native": 6859,
-       "b": 523.5,
+       "native": 6542,
+       "b": 456.0,
        "perVariant": {
-        "2,0": 6319,
-        "2,1": 6352
+        "2,0": 6066,
+        "2,1": 6106
        }
       },
       "nAtRiskStop": {
-       "native": 264433,
-       "b": 641.0,
+       "native": 267886,
+       "b": 614.5,
        "perVariant": {
-        "2,0": 263853,
-        "2,1": 263731
+        "2,0": 267348,
+        "2,1": 267195
        }
       },
       "nStops": {
-       "native": 6839,
-       "b": 524.5,
+       "native": 6520,
+       "b": 456.0,
        "perVariant": {
-        "2,0": 6297,
-        "2,1": 6332
+        "2,0": 6043,
+        "2,1": 6085
        }
       }
      },
      "contrast": {
       "contrast|60|ratio": {
-       "native": 224.5,
+       "native": 215.3,
        "perVariant": {
-        "2,0": 187.0,
-        "2,1": 202.7
+        "2,0": 166.3,
+        "2,1": 197.1
        }
       },
       "contrast|55|ratio": {
-       "native": 186.7,
+       "native": 188.9,
        "perVariant": {
-        "2,0": 163.2,
-        "2,1": 140.5
+        "2,0": 143.7,
+        "2,1": 141.4
        }
       },
       "contrast|65|ratio": {
-       "native": 40.1,
+       "native": 39.2,
        "perVariant": {
-        "2,0": 32.1,
-        "2,1": 35.2
+        "2,0": 31.5,
+        "2,1": 33.0
        }
       },
       "contrast|80|ratio": {
-       "native": 15.2,
+       "native": 16.3,
        "perVariant": {
-        "2,0": 13.7,
-        "2,1": 11.9
+        "2,0": 14.2,
+        "2,1": 12.6
        }
       },
       "contrast|75|ratio": {
-       "native": 7.1,
+       "native": 6.8,
        "perVariant": {
-        "2,0": 5.9,
-        "2,1": 8.7
+        "2,0": 5.7,
+        "2,1": 8.6
        }
       },
       "contrastTop5|bins": {
@@ -32514,38 +35425,39 @@
      "diagnostics": {
       "slow_2_0": {
        "droppedValidGridSecondsShare": 0.004241292634425187,
-       "bridgedTransitionShare": 0.006499682942295497,
+       "bridgedTransitionShare": 0.006936989016434057,
        "gridDensityLimited": false,
-       "transitionsNative": 13698,
-       "transitionsThinned": 12616,
-       "transitionsLost": 1205,
-       "transitionsGained": 123,
+       "transitionsNative": 13062,
+       "transitionsThinned": 12109,
+       "transitionsLost": 1080,
+       "transitionsGained": 127,
        "drivesLost": 0
       },
       "slow_2_1": {
        "droppedValidGridSecondsShare": 0.005714670114391862,
-       "bridgedTransitionShare": 0.006543677073478398,
+       "bridgedTransitionShare": 0.0068903289311787385,
        "gridDensityLimited": false,
-       "transitionsNative": 13698,
-       "transitionsThinned": 12684,
-       "transitionsLost": 1136,
-       "transitionsGained": 122,
+       "transitionsNative": 13062,
+       "transitionsThinned": 12191,
+       "transitionsLost": 991,
+       "transitionsGained": 120,
        "drivesLost": 0
       }
      }
     }
    },
-   "note": "at the stored rpm > 500 gate of the legacy block; probabilities move mechanically with the grid density",
+   "note": "at the one engine On/Off rule, rpm > 400; probabilities move mechanically with the grid density",
+   "reportableLimit": "a cell at the n >= 30 display floor (listed per stratum in floorCells) loses support in some thinned variants and can leave the top-5 contrast; its rank is not robust to thinning; the floor is not raised after the result (M876 Director decision, spec Rev 2.1 D3)",
    "blockB": "socEpisodes is NOT bracketed here (its own later milestone); socHysteresisV2, startRatioClustered and rf_efc are out of scope (named)",
    "provenance": {
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
-    "specSha256": "9d2261fb534e230931b0f8afe64e7c983fa0369c0fdccae726cb9c82e5f62219",
+    "specSha256": "dae6057f05032d0dd6350bef34bcc5d9b75f1723d1a533b561e6951b638228e1",
     "scriptSha256": {
-     "soc_hysteresis_decimation.py": "0f5fb27f16af7c36",
+     "soc_hysteresis_decimation.py": "14116bcb1ca3ffcd",
      "powerduration_decimation.py": "a8ec19447aca6fb2"
     },
     "timing": {
-     "seconds": 102
+     "seconds": 80
     }
    },
    "displayStatus": "not displayed in this milestone (a later step after a rendered-text check)"
@@ -71464,7 +74376,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-03T18:00:40.813095+00:00",
+   "generatedAt": "2026-12-09T22:15:31.477663+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "0a25bc53acdd3a2920ab33502d2d5648221848432b8b41a7cdded9e7490df732",
@@ -71472,13 +74384,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-03T18:00:40.813095+00:00",
+   "includedInReleaseAt": "2026-12-09T22:15:31.477663+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-03T18:00:40.813095+00:00"
+   "computedAt": "2026-12-09T22:15:31.477663+00:00",
+   "computationStatusNote": "M876: recomputed at the one engine On/Off rule (rpm > 400) by tools/m876_apply.py from the cached frames (owner decision 2026-12-09, spec analyses/M876_spec.md Rev 2); the former rpm > 500 results are the labelled socHysteresis.former500"
   },
   "socHysteresisV2": {
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",

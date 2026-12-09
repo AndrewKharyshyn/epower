@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M876: highway vs city re-pinned (speed-band legend now >= 60 km/h; the threshold of the start-ratio sentence is bound to the payload).
 // Run `node dump_tabs.js` first (writes tabtext/). Pinned hashes = M809 build (Overview + Distribution character multiset per mode; other tabs byte hash over the five modes).
 const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
@@ -22,7 +23,7 @@ const PIN_COMBINED = {
 const PIN_OTHER = {
  "charts": "7f2e25a437d6ac828c56fe6a5f17e5d09264850d06a9eb4f7c96560efcb32d24",
  "fuel": "d2f7153706b57e0d322a5432e499d9a5f79a394f8bd6e822cf926fc1defd0aed",
- "highway vs city": "895461ac967b3a1afb3741f487e788986594b22b374c272eca0ac62ebde06790",
+ "highway vs city": "7f32d70cea12abf22f19dc9daea2d4cfab89db87abff59afcfaf19ddbb56f12e",
  "thermal": "345662157dedfda720e71af47cdcbd8f7d86a37129ad51e1534fb025473190cc",
  "records": "be90e0f1fe0f3edbaad873e1c8644a3dd81fd578cca2ac6069cc1ad916eeb3bf",
  "health": "e29b35555ea6d38d28ad05b689fa383a6f52de58cdbcb1792b8de9036b1e0cb7",

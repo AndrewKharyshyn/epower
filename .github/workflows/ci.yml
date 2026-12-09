@@ -283,6 +283,7 @@ jobs:
           python tests/synthetic/test_m869_event_detectors.py
           python tests/synthetic/test_m873_exposure_decimation.py
           python tests/synthetic/test_m875_soc_hysteresis_decimation.py
+          python tests/synthetic/test_m876_soc_hysteresis_rule.py
           python tests/synthetic/test_engine_on_rule_block.py
           python tests/synthetic/test_engine_on_rule_cohort.py
           python tests/synthetic/test_engine_on_wave3_evidence.py

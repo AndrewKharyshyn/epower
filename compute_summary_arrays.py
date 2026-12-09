@@ -6661,7 +6661,11 @@ def _soc_hysteresis_grid(fr):
     return g
 
 
-def _soc_hysteresis_transitions(fr, engine_on_rpm=500):
+# M876 (owner 2026-12-09, socHysteresis should also be unified to RPM400): the engine state of this legacy block is the one project rule (tools/engine_on_rule, rpm > 400 strict); the former gate is a NAMED, registered sensitivity constant, never a typed literal.
+SOCHYST_FORMER_RPM = 500          # the pre-M876 stored gate of the legacy block (labelled sensitivity socHysteresis.former500 only)
+
+
+def _soc_hysteresis_transitions(fr, engine_on_rpm=None):
     """Per-drive at-risk-for-start / at-risk-for-stop sample tables."""
     g = _soc_hysteresis_grid(fr)
     if g is None:
@@ -6669,7 +6673,7 @@ def _soc_hysteresis_transitions(fr, engine_on_rpm=500):
     g = g.dropna(subset=['rpm', 'soc'])
     if len(g) < 5:
         return None
-    g['engineOn'] = g['rpm'] > engine_on_rpm
+    g['engineOn'] = (_ER.engine_on(g['rpm'].to_numpy()) if engine_on_rpm is None else (g['rpm'] > engine_on_rpm))
     g['engineOnPrev'] = g['engineOn'].shift(1)
     at_risk_start = g[g['engineOnPrev'] == False].copy()
     at_risk_start['isStart'] = at_risk_start['engineOn']
@@ -6680,7 +6684,7 @@ def _soc_hysteresis_transitions(fr, engine_on_rpm=500):
     return at_risk_start[keep_s], at_risk_stop[keep_t]
 
 
-def _soc_hysteresis_summary(dm, frame_loader=None, min_n=30):
+def _soc_hysteresis_summary(dm, frame_loader=None, min_n=30, engine_on_rpm=None):
     """M119: corpus-wide SoC/speed start-stop probability surface."""
     if frame_loader is None:
         return None
@@ -6690,7 +6694,7 @@ def _soc_hysteresis_summary(dm, frame_loader=None, min_n=30):
         fr = frame_loader(row['file'])
         if fr is None:
             continue
-        res = _soc_hysteresis_transitions(fr)
+        res = _soc_hysteresis_transitions(fr, engine_on_rpm)
         if res is None:
             continue
         n_covered += 1
@@ -6753,9 +6757,10 @@ def _soc_hysteresis_summary(dm, frame_loader=None, min_n=30):
         out['stationaryVsHighwayContrast'] = sorted(
             contrasts, key=lambda c: -c['ratio'])[:5]
 
+    _thr = float(_ER.THRESHOLD_RPM) if engine_on_rpm is None else float(engine_on_rpm)
     out['methodology'] = (
         'Per-second state classification (1 Hz resampled grid, engine-on = '
-        'rpm>500) across the corpus, distinct from the per-event M116/M118 '
+        'rpm>' + str(int(_thr)) + ') across the corpus, distinct from the per-event M116/M118 '
         'detectors. Every second the engine is off is an at-risk sample for '
         'a start in the following second; every second it is on is at-risk '
         'for a stop. Marginal probability is tabulated by 5-point SoC bin; '

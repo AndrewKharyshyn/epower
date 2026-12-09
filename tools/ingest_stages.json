@@ -1558,6 +1558,18 @@
    ]
   },
   {
+   "id": "former500_restore",
+   "title": "M876: restore the labelled socHysteresis.former500 sensitivity (the block at the former rpm > 500 gate, a frozen archive analyses/M876_former500.json verified against its sha256), because the arrays rebuild drops additively spliced leaves; release_check asserts it exists",
+   "cmd": [
+    "python3",
+    "tools/m876_former500.py"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
    "id": "m483_wording_splice",
    "title": "M575: re-apply the M483 wording edit of the carried _provenance leaf seasonalLife.observedConstant (rebuilt from an untracked baseline on every ingestion); idempotent exact-string edit",
    "cmd": [

@@ -4,6 +4,8 @@ Idempotent; refuses to run if the result's masterMd5 or specSha256 differ from t
 import hashlib, json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import engine_on_rule as ER                      # M876: the engine-on gate is the one rule, never a typed number
 R = json.load(open("analyses/M497_result.json", encoding="utf-8"))
 P = "summary_arrays.json"
 A = json.load(open(P, encoding="utf-8"))
@@ -16,7 +18,8 @@ p, d, s = R["primary"], R["decision"], R["sensitivities"]
 old = A["socHysteresis"]["stationaryVsHighwayContrast"][0]
 ci = lambda o: {"lo": o.get("lo"), "hi": o.get("hi"), "upperUnbounded": o.get("upperUnbounded", False)}
 leaf = {
-    "label": "estimated per-second start-hazard ratio, high speed vs stationary, SoC-standardised (Mantel-Haenszel); detector-derived starts (rpm > 500); descriptive, not an effect of speed",
+    "label": "estimated per-second start-hazard ratio, high speed vs stationary, SoC-standardised (Mantel-Haenszel); detector-derived starts (the one engine On/Off rule, rpm > %d); descriptive, not an effect of speed" % int(ER.THRESHOLD_RPM),
+    "engineOnRule": {"thresholdRpm": int(ER.THRESHOLD_RPM), "strict": True, "source": "tools/engine_on_rule.py"},
     "spec": R["spec"], "specSha256": R["provenance"]["specSha256"], "scriptSha256": R["provenance"]["scriptSha256"], "masterMd5": md5,
     "resultFile": "analyses/M497_result.json", "resultSha256": hashlib.sha256(open("analyses/M497_result.json", "rb").read()).hexdigest(),
     "seed": R["provenance"]["seed"], "B": R["provenance"]["B"], "resamplingUnit": "calendar day (co-primary: ISO week; Poisson regression clustered by day)",

@@ -1,0 +1,59 @@
+{
+ "milestone": "M876",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "specSha256": "1c6f93eb4037811fafa00ed036e5408263875e96aa076f014a5e72ed7c94bc28",
+ "blockLevel": {
+  "top5ContrastMembershipChanged": false,
+  "supportStatusChangedCells": {
+   "startProbBySoc": [],
+   "stopProbBySoc": [],
+   "startProbBySocSpeed": [],
+   "stopProbBySocSpeed": []
+  },
+  "anySupportStatusChange": false,
+  "fired": false
+ },
+ "flicker": {
+  "validGridSeconds": 957968,
+  "secondsIn380to520rpm": 6278,
+  "densityIn380to520": 0.006553454812686854,
+  "offGapsLe2sBetweenOnRuns": {
+   "rule": 1368,
+   "former": 1509
+  }
+ },
+ "countsFormer500": {
+  "nDrivesCovered": 794,
+  "nAtRiskStart": 557018,
+  "nStarts": 9557,
+  "nAtRiskStop": 400156,
+  "nStops": 9437
+ },
+ "countsRule": {
+  "nDrivesCovered": 794,
+  "nAtRiskStart": 552382,
+  "nStarts": 9160,
+  "nAtRiskStop": 404792,
+  "nStops": 9038
+ },
+ "ratioLevel": {
+  "decisionRungChanged": false,
+  "thinSupportChanged": false,
+  "frozenBinsChanged": false,
+  "newRatioOutsideFormer500DayInterval": false,
+  "R": {
+   "former500": 27.1,
+   "rule": 25.94
+  },
+  "former500DayInterval": [
+   21.77,
+   34.29
+  ],
+  "ruleDayInterval": [
+   20.76,
+   32.93
+  ],
+  "pairedLogRatio_note": "log(R_rule / R_former500) = -0.0437",
+  "fired": false
+ }
+}
