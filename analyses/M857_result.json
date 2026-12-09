@@ -2,9 +2,9 @@
  "milestone": "M857",
  "spec": "analyses/M857_spec.md Rev 3 (frozen)",
  "specSha256": "946955f4e9bfdd2ceec75ae5c6a7e940d041459f37c0d632d27015d6d65f2e84",
- "scriptSha256": "8ec75321ed4dadd267c7c0ddcfcf591fc678ae438f2fe4061861db19c252a9de",
+ "scriptSha256": "770a9fefba8b55e0face36408830870c18fb4b496e9d94aec64e70e1d47b8c0e",
  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
- "generatedAt": "2026-12-09T08:57:28.678283+00:00",
+ "generatedAt": "2026-12-09T09:35:04.995596+00:00",
  "linkRule": {
   "source": "M850 Rev 3 (tools/m850_soc_episodes.py: load_drives, pairs, expectations, link_mask, episodes imported unchanged)",
   "configuration": "outOfDay_L2.0",
@@ -1830,7 +1830,9 @@
    ],
    "expectedPassesUnderNull": 0.25,
    "nPass95": 5,
-   "nPassFamilyAdjusted": 5
+   "nPassFamilyAdjusted": 5,
+   "nPassBothLegs": 0,
+   "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
   },
   "info": {
    "nXB": 412,
@@ -3171,7 +3173,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 420
@@ -3569,7 +3573,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 371
@@ -3996,7 +4002,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 437
@@ -4414,7 +4422,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 412
@@ -4832,7 +4842,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 412
@@ -5250,7 +5262,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 412
@@ -5668,7 +5682,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 412
@@ -6084,7 +6100,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 412
@@ -6502,7 +6520,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 412
@@ -6920,7 +6940,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 412
@@ -7327,7 +7349,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    },
    "nXB": 343
@@ -7567,7 +7591,9 @@
      "m": 5,
      "expectedPassesUnderNull": 0.25,
      "nPass95": 5,
-     "nPassFamilyAdjusted": 5
+     "nPassFamilyAdjusted": 5,
+     "nPassBothLegs": 0,
+     "nPassFamilyAdjustedLabel": "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     }
    }
   },

@@ -1,0 +1,157 @@
+{
+ "a": {
+  "linked": 475,
+  "brokenDrop": 90,
+  "brokenRise": 24,
+  "engineOnBoundary": 164,
+  "engineStateUnknown": 28,
+  "odometerDiscontinuity": 7,
+  "excludedDrive": 7,
+  "linked_le24h": 466,
+  "linked_gt24h": 9,
+  "pairs": 795,
+  "eligible_fit_pairs": 589
+ },
+ "b_urban": {
+  "cont": 381,
+  "new": 250,
+  "med_cont": 51.05,
+  "med_new": 52.0,
+  "delta1": -0.95,
+  "ci95": [
+   -2.0,
+   0.34
+  ],
+  "days": 141
+ },
+ "b_mixed_highway": {
+  "cont": 23,
+  "new": 13,
+  "med_cont": 55.0,
+  "med_new": 53.0,
+  "delta1": 2.0,
+  "ci95": [
+   -7.96,
+   9.0
+  ],
+  "days": 25
+ },
+ "c_tertile_edges": [
+  57.5,
+  64.5
+ ],
+ "c_excluded": 22,
+ "c_urban_T1_T2_T3": [
+  [
+   0.5,
+   [
+    -0.32,
+    0.5
+   ],
+   134,
+   83
+  ],
+  [
+   -0.36,
+   [
+    -0.93,
+    1.0
+   ],
+   138,
+   53
+  ],
+  [
+   -5.0,
+   [
+    -7.75,
+    -2.58
+   ],
+   107,
+   97
+  ]
+ ],
+ "c_mh_T1_T2_T3": [
+  [
+   1.95,
+   [
+    -2.0,
+    2.49
+   ],
+   5,
+   5
+  ],
+  [
+   -0.85,
+   [
+    -9.57,
+    3.25
+   ],
+   8,
+   3
+  ],
+  [
+   1.375,
+   [
+    -5.08,
+    9.74
+   ],
+   9,
+   3
+  ]
+ ],
+ "c_weighted": {
+  "urban": [
+   -1.6,
+   [
+    -2.62,
+    -0.68
+   ]
+  ],
+  "mixed_highway": [
+   0.81,
+   [
+    -3.15,
+    3.6
+   ]
+  ]
+ },
+ "d_cells_n": "urban>urban 331, urban>mixed 12, urban>mixed_highway 13, mixed>urban 16, mixed_highway>urban 13, other cells <=5; total 419 half-cycles; adjusted median (pp): 11.00, 15.30, 12.75, 11.10, 6.00",
+ "e": {
+  "mixed_highway>urban n13": {
+   "obs_adj": 6.0,
+   "null_mean": 10.74,
+   "null_ci": [
+    5.98,
+    14.96
+   ]
+  },
+  "urban>urban n331": {
+   "obs_adj": 11.0,
+   "null_mean": 12.07,
+   "null_ci": [
+    11.2,
+    12.99
+   ]
+  }
+ },
+ "f": {
+  "n_own": 3858,
+  "n_dom": 3479,
+  "med_own": 63.0,
+  "med_dom": 63.08,
+  "diff": 0.083
+ },
+ "g": "resampling unit = calendar date of the receiving (successor) drive; a pair spanning two days belongs to the successor day; whole days resampled, medians recomputed per replicate, np default_rng(42), 4000 draws, percentile 2.5/97.5; mixed_highway tertile cells drop NaN draws (<=111 of 4000)",
+ "conventions": [
+  "NaN ens_outlier_v2 (11 early drives) treated clean; excluded = v2 True or missing SoC (4 drives)",
+  "precedence excluded>odometer>engineOn>unknown>rise>drop; one pair fails both odo and engineOn",
+  "drift fit: Theil-Sen slope, jump=median(fall-slope*gap): all-eligible 0.992 pp, 0.068 pp/h (released 0.96/0.105 differs); LOO range jump .990-.993, slope .064-.070",
+  "linked gap>24h receivers (9) counted new",
+  "tertile edges pooled before the trigger exclusion",
+  "(e) random carrier any drive_type, same thermal_regime_raw, +-30d, other day"
+ ],
+ "audit_files": [
+  "analyses/M857_audit.json",
+  "scratchpad extract.py, analyze.py, out.json"
+ ]
+}

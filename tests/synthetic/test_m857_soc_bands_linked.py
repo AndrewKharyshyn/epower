@@ -163,6 +163,19 @@ A = {"socBands": sb, "other": [1, 2], "socEpisodes": {"x": 1}, "_artifactStamps"
 A2, changed = S.splice_into(A, {"milestone": "M857", "masterMd5": "abc", "x": 2}, now="2026-01-01T00:00:00+00:00")
 assert sorted(changed) == ["_artifactStamps", "socBandsLinked"] and A2["socBands"] == sb and A2["other"] == [1, 2] and A2["_artifactStamps"]["socBandsLinked"]["corpusHash"] == "abc"
 assert "socBandsLinked" not in A
+# reading mapping pin (Director condition): a cell failing the random-carrier null reads `not distinguishable from random pairing`; falsified iff neither (i) nor (ii)
+_rng = np.random.default_rng(1)
+def _cell(diff_c, null_c):
+    return {"support": "shown", "diffToWD": {"est": diff_c, "boot": _rng.normal(diff_c, 0.5, 4000)}, "realMinusNull": {"est": null_c, "boot": _rng.normal(null_c, 0.5, 4000)}}
+_cells = {"urban->urban": _cell(9.5, -0.5), "urban->mixed": _cell(9.5, 8.0), "mixed->urban": _cell(0.2, 0.0)}
+_fam = S.e2_family(_cells)
+assert _cells["urban->urban"]["reading"] == "not distinguishable from random pairing"
+assert _cells["urban->mixed"]["reading"] == "XB deeper" and _cells["mixed->urban"]["reading"] == "not resolved"
+assert _fam["m"] == 3 and _fam["nPassFamilyAdjusted"] == 2 and _fam["nPassBothLegs"] == 1 and "nPassFamilyAdjustedLabel" in _fam
+_cells2 = {"urban->urban": _cell(9.5, -0.5)}
+_f2 = S.e2_family(_cells2); assert _f2["nPassFamilyAdjusted"] == 1 and _f2["nPassBothLegs"] == 0
+assert S.verdict_from(False, False, [], [], True) == "falsified" and S.verdict_from(True, False, [], [], True) == "supported" and S.verdict_from(False, True, [], [], True) == "supported"
+assert S.verdict_from(False, False, ["urban"], [], True) == "comparator-dependent" and S.verdict_from(False, False, [], [], False) == "not testable"
 # ingestion stage: registered once, after m850_refresh and before the stamping stages; the block is regenerated (not carried) at restamp
 import restamp_ingest as RI
 _st = json.load(open(os.path.join(REPO, "tools", "ingest_stages.json"), encoding="utf-8"))["stages"]

@@ -610,7 +610,7 @@ def e2_family(cells):
     shown = [k for k, c in cells.items() if c.get("support") == "shown" and "diffToWD" in c]
     m = len(shown)
     fam = {"m": m, "cellsInFamily": shown, "expectedPassesUnderNull": 0.05 * m}
-    npass, nadj = 0, 0
+    npass, nadj, nboth = 0, 0, 0
     for k, c in cells.items():
         if "diffToWD" not in c:
             c["reading"] = "not testable" if c.get("support") == "not testable" else "no comparator"
@@ -627,6 +627,8 @@ def e2_family(cells):
                 npass += 1
             if excl0(c["diffToWD"]["ciFam"]):
                 nadj += 1
+                if rn and rn.get("ciFam") and excl0(rn["ciFam"]) and (rn["est"] > 0) == (est > 0):
+                    nboth += 1
         c["reading"] = "exploratory" if c["support"] != "shown" else "not resolved"
         if c["support"] == "shown" and abs(est) >= MATERIAL_PP and excl0(c["diffToWD"]["ciFam"]):
             sgn = 1 if est > 0 else -1
@@ -634,7 +636,8 @@ def e2_family(cells):
                 c["reading"] = "XB deeper" if sgn > 0 else "XB shallower"
             else:
                 c["reading"] = "not distinguishable from random pairing"
-    fam["nPass95"] = npass; fam["nPassFamilyAdjusted"] = nadj
+    fam["nPass95"] = npass; fam["nPassFamilyAdjusted"] = nadj; fam["nPassBothLegs"] = nboth
+    fam["nPassFamilyAdjustedLabel"] = "nPassFamilyAdjusted counts only the leg 'cross-boundary depth versus the within-drive comparator'; nPassBothLegs counts cells that also pass the random-carrier null in the same direction (computed by the tool; a cell needs both legs, and the 1.0 pp materiality, to read XB deeper / shallower)"
     return fam
 
 
@@ -900,6 +903,17 @@ def _jd(o):
     raise TypeError(type(o))
 
 
+def verdict_from(i_, ii_, dep_e1, dep_e2, any_testable):
+    """Spec 8 literal: supported iff (i) or (ii); falsified iff neither. Labelled refinements: comparator-dependent (an E1 class or E2 cell flips under a pre-registered comparator / limit), not testable (nothing meets the floor)."""
+    if i_ or ii_:
+        return "supported"
+    if dep_e1 or dep_e2:
+        return "comparator-dependent"
+    if not any_testable:
+        return "not testable"
+    return "falsified"
+
+
 def analyse(d, P, E, cfgs, rows, A, gates, master, spec_sha):
     EV = events_frame(d, rows)
     prim = cfgs[PRIMARY]
@@ -979,14 +993,7 @@ def analyse(d, P, E, cfgs, rows, A, gates, master, spec_sha):
     dep_e2 = [k for k, c in cells.items() if str(c.get("reading", "")).startswith("limit-dependent")]
     any_testable = bool([c for c in CLASS_ORDER if e1[c].get("status") == "shown"]) or fam.get("m", 0) > 0
     i_, ii_ = bool(shifted), bool(e2_hits)
-    if i_ or ii_:
-        verdict = "supported"
-    elif dep_e1 or dep_e2:
-        verdict = "comparator-dependent"
-    elif not any_testable:
-        verdict = "not testable"
-    else:
-        verdict = "falsified"
+    verdict = verdict_from(i_, ii_, dep_e1, dep_e2, any_testable)
     fals = {"i_atLeastOneClassE1Shifted": i_, "shiftedClasses": shifted, "ii_atLeastOneE2CellFamilyAdjustedPass": ii_, "e2Cells": e2_hits, "verdict": verdict, "comparatorOrLimitDependentE1": dep_e1, "limitDependentE2": dep_e2,
             "e2CellsNotDistinguishableFromRandomPairing": [k for k, c in cells.items() if c.get("reading") == "not distinguishable from random pairing"],
             "verdictRule": "literal spec 8: supported iff (i) or (ii) (each surviving the negative control where it applies; the control is defined on the E1 later-event cells only); falsified iff neither (i) nor (ii). Two labelled refinements of the non-supported outcome: "
