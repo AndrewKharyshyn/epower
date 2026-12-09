@@ -24,7 +24,8 @@ for k, v in B["byCohort"].items():
     assert abs(100 * lo - v["engineOnPctOfValid"]["ci95Pct"][0]) < 1e-3 and abs(100 * hi - v["engineOnPctOfValid"]["ci95Pct"][1]) < 1e-3, k
     hist = A["seasonalCharts"]["charts"]["RpmDistribution"]["data"][k]["pooledHours"]
     H = d[["h%d" % i for i in range(13)]].values
-    assert [round(float(x) / 3600, 3) for x in H.sum(0)] == hist
+    Tm = H.copy(); _band = (d["ge300"].values - d["gt400"].values); Tm[:, 0] += _band; Tm[:, 1] -= _band      # M858: the cohort histogram is on the one rule: former bin 0 + band, former bin 1 - band
+    assert [round(float(x) / 3600, 3) for x in Tm.sum(0)] == hist
     assert (d["ge300"].values == H[:, 1:].sum(1) + d["gt6000"].values).all()
 assert sum(v["engineOnSeconds"] for v in B["byCohort"].values()) == B["pooled"]["engineOnSeconds"] == int(sc["gt400"].sum())
 for _c, _v in B["byCohort"].items():        # M608: the rule (exploratory iff fewer than 10 calendar days), not a fixed cold state; cold reached 11 days at 665 drives

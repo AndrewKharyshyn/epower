@@ -1,0 +1,18 @@
+{
+ "task": "blind reproduction (M858)",
+ "claim": "On the 1 Hz pipeline grid (resample('1s').mean(), hold limit 15 native rows and 15 grid seconds; docs/conventions_of_record.md), engine-on = logged rpm > 400 (strict), engine-off proxy = rpm <= 400 (closed), histogram domain 0 <= rpm <= 6000.",
+ "reproduce": [
+  "(a) pooled and urban-class seconds for bin 0 (rpm <= 400) and bin 1 (400 < rpm < 1400)",
+  "(b) pooled seconds with rpm exactly 400, and counts of out-of-range seconds (rpm < 0 and rpm > 6000, separately)",
+  "(c) seconds in the bins 1475-1525, 1975-2025 and 3200-6000 (left-closed edges, last closed at 6000)",
+  "(d) bin 0 seconds for the cold thermal cohort (thermal_regime in seasonal_drive_master.csv)",
+  "(e) pooled sum of bins 1 to 12 versus the pooled count of seconds with rpm > 400"
+ ],
+ "dataPath": {
+  "rawDir": "raw/",
+  "master": "drive_master.csv",
+  "cohortLabels": "seasonal_drive_master.csv",
+  "manifest": "raw_manifest.json"
+ },
+ "stop": "after these numbers; return a JSON brief under 2 KB; report a match as exact seconds or a named convention difference"
+}
