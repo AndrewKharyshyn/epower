@@ -3549,8 +3549,8 @@ function RegenSensitivityNote({view}) {
 /* M451 (regen programme, stage ME; spec analyses/M446_spec.md Rev 1.1-1.4, Director rulings, owner sign-off): the cadence-stratified NATIVE display of the apparent KE recovery. Every figure binds to S.regenDisplayV2
    (script-written by tools/regen_display.py): rows per cohort x polling stratum x view x SOC selection, standardized bars per stratum, the day-clustered interval, the assumed-mass range, the resolution bracket b_nat and the
    plateau convention range (four separate quantities, never combined), support status with its reason, the step labels and the axis extent. No arithmetic on the estimates happens here. */
-const REGEN_STRATUM_LABEL={slow:"Slow-polled drives",fast:"Fast-polled drives"};
-const REGEN_STRATUM_COLOR={slow:"#2563eb",fast:"#ea580c"};
+const REGEN_STRATUM_LABEL={slow:"Slow-polled drives",fast:"Fast-polled drives",compiled:"Both (compiled)"};
+const REGEN_STRATUM_COLOR={slow:"#2563eb",fast:"#ea580c",compiled:"#0f766e"};
 const REGEN_VIEW_KEY={temp:"temperature",efficiency:"speed",zone:"zones10"};
 function regenSelLabel(s){ return s==="allSoc"?"All SOC":s==="below40"?"Below 40 %":s.replace("band ","SOC ").replace("-","–")+" %"; }
 function regenFmt(v,d=1){ return (typeof v==="number"&&isFinite(v))?v.toFixed(d):"—"; }
@@ -3566,6 +3566,7 @@ function regenV2Pick(sb,view,sel,basis){
     const st=sb.standardized&&sb.standardized[view];
     if(sel!=="allSoc") out.note="The SOC-standardized basis is defined for the All-SOC selection only; the observed rows of the selected SOC band are shown.";
     else if(!st) out.note="The SOC-standardized comparison is not defined for this view; observed rows are shown.";
+    else if(st.standardizedDisplayed===false) out.note="Observed only: the SOC-standardized bars of the compiled column are not shown for this view (the compiled bars lie outside the envelope of the two contributing strata or cannot be compared with them); observed rows are shown.";
     else if(!st.availability.available) out.note="The SOC-standardized comparison is unavailable here ("+(st.reason||"insufficient common support")+"); observed rows are shown.";
     else{
       const rows={};
@@ -3586,7 +3587,7 @@ function RegenV2Controls({D,stratum,setStratum,sel,setSel,basis,setBasis}){
   return (
     <div data-regen-controls="v2" style={{display:"flex",flexWrap:"wrap",gap:10,alignItems:"center",justifyContent:"center",marginBottom:8,fontSize:10,color:"#475569"}}>
       <span>Logger polling:</span>
-      {[["slow","Slow-polled"],["fast","Fast-polled"],["both","Both (side by side)"]].map(([k,l])=>(<button key={k} data-regen-stratum={k} onClick={()=>setStratum(k)} style={btn(stratum===k)}>{l}</button>))}
+      {[["slow","Slow-polled"],["fast","Fast-polled"],["both","Both (side by side)"]].concat(S.regenDisplayV2Compiled&&S.regenDisplayV2Compiled.cohorts?[["compiled","Both (compiled)"]]:[]).map(([k,l])=>(<button key={k} data-regen-stratum={k} onClick={()=>setStratum(k)} style={btn(stratum===k)}>{l}</button>))}
       <span style={{marginLeft:8}}>SOC:</span>
       <select data-regen-soc="sel" value={sel} onChange={e=>setSel(e.target.value)} style={{fontSize:10,padding:"2px 4px"}}>
         {(D.socSelections||["allSoc"]).map(s=>(<option key={s} value={s}>{regenSelLabel(s)}</option>))}
@@ -3600,7 +3601,9 @@ function RegenV2Panel({D,coh,cohName,view,stratum,sel,basis}){
   const vk=REGEN_VIEW_KEY[view];
   const cb=D.cohorts[coh];
   const strata=stratum==="both"?["slow","fast"]:[stratum];
-  const picks=strata.map(s=>({s,sb:cb.strata[s],pick:regenV2Pick(cb.strata[s],vk,sel,basis)}));
+  const RC=S.regenDisplayV2Compiled&&S.regenDisplayV2Compiled.cohorts&&S.regenDisplayV2Compiled.cohorts[coh];      // M856: the compiled column (never the default, never in Compare mode)
+  const sbOf=(s)=>s==="compiled"?(RC&&RC.views?{...RC,design:{days:RC.population.union.days,drives:RC.population.union.drives}}:null):cb.strata[s];
+  const picks=strata.map(s=>({s,sb:sbOf(s),pick:regenV2Pick(sbOf(s),vk,sel,basis)}));
   const live=picks.filter(p=>p.pick);
   const hi=live.map(p=>p.pick.extent?p.pick.extent[1]:null).filter(v=>v!=null);
   const AX=regenAxis(hi.length?Math.max(...hi):0), ymax=AX.ymax;
@@ -3671,6 +3674,22 @@ function RegenV2Panel({D,coh,cohName,view,stratum,sel,basis}){
       {live.length>1&&(<div data-regen-note="both" style={{marginTop:6,padding:6,background:"#fef2f2",border:"1px solid #fecaca",borderRadius:6,fontSize:9.5,color:"#7f1d1d"}}>Not a contrast: the two polling strata differ in date, season and temperature, and the logger resolution differs; no difference between them is computed or drawn.</div>)}
       {live.map((p,k)=>p.sb&&p.sb.design&&p.sb.design.days<5?(<div key={p.s} data-regen-note="exploratory" style={{marginTop:6,padding:6,background:"#fffbeb",border:"1px solid #fde68a",borderRadius:6,fontSize:9.5,color:"#78350f"}}>{REGEN_STRATUM_LABEL[p.s]}: exploratory, {p.sb.design.days} calendar day{p.sb.design.days===1?"":"s"} and {p.sb.design.drives} drive{p.sb.design.drives===1?"":"s"} in this selection; no interval is computed. The 5-calendar-day floor governs these totals; the 5-ISO-week floor applies only to the week-block sensitivity and the SOC-standardised view.</div>):null)}
       <div data-regen-note="levels" style={{marginTop:6,padding:6,background:"#f8fafc",border:"1px solid #e2e8f0",borderRadius:6,fontSize:9.5,color:"#475569"}}>Reading the levels: the ratio is battery-side charge energy over the kinetic energy lost in decelerations. It does not account for aerodynamic drag, rolling resistance or the potential-energy change, so a level near 100 % is not an efficiency. Grey bars and dots are thin cells without a day interval (below the support floors for samples, drives or days); they are shown for completeness and are exploratory, not results.</div>
+      {stratum==="compiled"&&RC&&RC.views&&RC.views[vk]&&(()=>{
+        const VB=RC.views[vk], OB=VB.bySoc[sel]||VB.bySoc.allSoc, rows=OB.rows, order=VB.order.filter(l=>!(rows[l]&&rows[l].payloadOnly));
+        const shares=order.map(l=>rows[l]&&rows[l].mix&&rows[l].mix.fastKeSharePct!=null?[l,rows[l].mix.fastKeSharePct]:null).filter(Boolean);
+        const heldN=order.filter(l=>rows[l]&&rows[l].held).length, B6=S.regenDisplayV2Compiled.b6Reference||b6;
+        return (<div data-regen-compiled="1" style={{marginTop:6,padding:8,background:"#f0fdfa",border:"1px solid #99f6e4",borderRadius:6,fontSize:9.5,color:"#134e4a",lineHeight:1.6}}>
+          <strong>Both (compiled): fast-polled and slow-polled drives (logger RPM sampling interval below / at or above 1 s) combined; fast-polled share {shares.length?regenFmt(Math.min(...shares.map(x=>x[1])),1)+" to "+regenFmt(Math.max(...shares.map(x=>x[1])),1)+" %":"not available"} of the kinetic energy of the bars shown.</strong> A mixture of two logger cadences, not a correction and not comparable with a single-cadence bar.
+          {B6&&<span data-regen-compiled-b6="1"> The cadence-invariance check B6 FAILED ({B6.supportedCellsFailing} of {B6.nSupportedCells} supported cells); the compiled column does not change that outcome.</span>}
+          <div data-regen-compiled-mix="1">Fast-polled share of the kinetic energy by bar: {shares.map(([l,v])=>l+": "+regenFmt(v,1)+" %").join("; ")||"not available"}. Population: {RC.population.union.drives} drives on {RC.population.union.days} days ({RC.population.daysWithBothGroups} days hold both cadences, counted once).</div>
+          <div data-regen-compiled-brackets="1">Resolution brackets of the contributing strata (pp): {order.map(l=>{const r=rows[l]; return r&&r.bNatStrata?l+": fast "+regenFmt(r.bNatStrata.fast,2)+", slow "+regenFmt(r.bNatStrata.slow,2):null;}).filter(Boolean).join("; ")||"not available"}. Adjacent steps: resolution not evaluable.</div>
+          {OB.flags&&OB.flags.F7&&(<div data-regen-compiled-f7="1">The shape across bins partly reflects the cadence / period mix (the fast-polled share varies by {regenFmt(OB.flags.F7SpreadPp,1)} pp across the bars shown).</div>)}
+          {order.filter(l=>rows[l]&&rows[l].f2Shown).length>0&&(<div data-regen-compiled-f2="1">{order.filter(l=>rows[l]&&rows[l].f2Shown).length} bar{order.filter(l=>rows[l]&&rows[l].f2Shown).length===1?"":"s"} ({order.filter(l=>rows[l]&&rows[l].f2Shown).join(", ")}): {rows[order.find(l=>rows[l]&&rows[l].f2Shown)].f2Label}.</div>)}
+          {heldN>0&&(<div data-regen-compiled-held="1">{heldN} bar{heldN===1?"":"s"}: not displayed pending review (supported only after combining the two cadences; neither cadence alone meets the support floor).</div>)}
+          {RC.exploratory&&(<div data-regen-compiled-exploratory="1">Cold cohort: exploratory.</div>)}
+          <div>A descriptive mixture: temperature, season, SOC, speed and the logger cadence move together; nothing here is adjusted for them.</div>
+        </div>);
+      })()}
       {b6&&(<div data-regen-badge="b6" style={{marginTop:6,padding:6,background:"#fef2f2",border:"1px solid #fecaca",borderRadius:6,fontSize:9.5,color:"#7f1d1d"}}><strong>B6 cadence-invariance check FAILED</strong> ({b6.supportedCellsFailing} of {b6.nSupportedCells} supported cells failed this sampling-rate check, in which the samples within each fast-polled drive are thinned to a slower rate). The bar levels therefore depend on how finely the logger samples. The bracket b_nat shows how much, but it is a sensitivity check on data already seen, not a correction. A direct fast-versus-slow comparison cannot be tested, and the paired-cadence protocol was not run.</div>)}
       {live.map(p=>(
         <Collapsible key={p.s} title={`Cell details – ${REGEN_STRATUM_LABEL[p.s]} (${p.sb.design.drives} drives, ${p.sb.design.days} days)`} subtitle="Estimate, day interval, assumed-mass range, resolution bracket, plateau convention range, support" defaultOpen={false}>
@@ -5700,10 +5719,11 @@ function HeadroomUtilCharts({ h, er, eraNames }) {
 function EnergyPacketsView(){
   const B=S.energyPackets, [st,setSt]=useState(null), [basis,setBasis]=useState("completeOnly");
   if(!B||!B.strata) return null;
-  const keys=Object.keys(B.strata).filter(k=>k!=="unknown"), cur=st&&B.strata[st]?st:keys[0], D=B.strata[cur];
+  const BC=S.energyPacketsCompiled&&S.energyPacketsCompiled.block?S.energyPacketsCompiled:null;      // M856: the compiled (both-cadence) view, never the default
+  const keys=Object.keys(B.strata).filter(k=>k!=="unknown").concat(BC?["compiled"]:[]), cur=st&&(B.strata[st]||(st==="compiled"&&BC))?st:keys[0], D=cur==="compiled"?BC.block:B.strata[cur];
   const f=(x,n=1)=>x==null?"—":Number(x).toFixed(n), iv=x=>x&&x.ci95?` (${f(x.ci95[0])}–${f(x.ci95[1])})`:"", pv=x=>x&&x.value!=null?`${f(x.value)}${iv(x)}`:"—", pc=x=>x&&x.pct!=null?`${f(x.pct,2)} %${x.ci95Pct?` (${f(x.ci95Pct[0],2)}–${f(x.ci95Pct[1],2)})`:""}`:"—";
   const rows=[["overall","All runs"],["discharge","Discharge runs"],["charge","Charge runs"]];
-  const lab={fast:"fast-polled drives",slow:"slow-polled drives"};
+  const lab={fast:"fast-polled drives",slow:"slow-polled drives",compiled:"Both cadences (compiled)"};
   // M785 (owner request 2026-11-27; display of S.energyPackets, no new payload): median, p90 and p99 of the run energy as dots with day-clustered intervals on a log axis (the energy spans three decades), plus the count share versus the energy share of runs below 1 Wh.
   const lg=v=>Math.log10(v), unl=v=>{ const x=Math.pow(10,v); return x>=100?x.toFixed(0):x>=10?x.toPrecision(2):x.toPrecision(2); };
   const fWh=x=>x==null?"—":Number(x)>=100?Number(x).toFixed(0):Number(x)>=10?Number(x).toFixed(1):Number(x).toFixed(2);
@@ -5723,6 +5743,11 @@ function EnergyPacketsView(){
         {keys.map(k=>(<button key={k} data-packets-stratum={k} onClick={()=>setSt(k)} style={{fontSize:10,padding:"3px 8px",borderRadius:4,cursor:"pointer",border:"1px solid #cbd5e1",background:cur===k?"#0f172a":"#fff",color:cur===k?"#fff":"#334155"}}>{lab[k]||k}</button>))}
       </div>
       <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-packets-support="1">{D.nDrives} drives on {D.nDays} days; {D.nRunsAll.toLocaleString("en-US")} runs, {D.nRunsComplete.toLocaleString("en-US")} complete; {f(D.censoredRunSharePct,2)} % of runs and {f(D.censoredEnergySharePct,2)} % of the run energy are censored at a segment edge (a logging gap or the file edge). Reconciliation to the released energy ledger: {B.reconciliation.nCompared} drives compared, {B.reconciliation.nMisses} misses.</div>
+      {cur==="compiled"&&BC&&(<div data-packets-compiled="1" style={{fontSize:9.5,color:"#134e4a",background:"#f0fdfa",border:"1px solid #99f6e4",borderRadius:6,padding:6,marginBottom:6,lineHeight:1.6}}>
+        <strong>Both cadences (compiled): fast and slow logger cadence regimes combined; fast share {f(BC.mix.fastRunSharePct,1)} % of runs, {f(BC.mix.fastDriveSharePct,1)} % of drives.</strong> A mixture of two logger cadences, not a correction and not comparable with a single-cadence value.
+        <div data-packets-compiled-mix="1">Runs: {BC.mix.runsFast.toLocaleString("en-US")} fast, {BC.mix.runsSlow.toLocaleString("en-US")} slow ({f(BC.mix.fastRunSharePct,1)} % fast); drives: {BC.mix.drivesFast} fast, {BC.mix.drivesSlow} slow ({f(BC.mix.fastDriveSharePct,1)} % fast); fast share of the run energy {f(BC.mix.fastRunEnergySharePct,1)} %. The run share and the drive share differ by construction because the run count depends on the logger cadence. {BC.population.daysWithBothGroups} days hold both regimes and count once.</div>
+        {BC.flags&&BC.flags.F7&&BC.flags.F7.driveShare&&BC.flags.F7.driveShare.flag&&(<div data-packets-compiled-f7="1">The shape across bins partly reflects the cadence / period mix.</div>)}
+      </div>)}
       <div style={{display:"flex",gap:6,marginBottom:6}} data-packets-basis-switch="1">
         {[["completeOnly","Complete runs"],["allRunsCensoredAsLowerBounds","All runs, edge-cut ones as lower bounds"]].map(([k,l])=>(<button key={k} data-packets-basis={k} aria-pressed={basis===k} onClick={()=>setBasis(k)} style={{fontSize:10,padding:"3px 8px",borderRadius:4,cursor:"pointer",border:"1px solid #cbd5e1",background:basis===k?"#0f172a":"#fff",color:basis===k?"#fff":"#334155"}}>{l}</button>))}
       </div>
@@ -5873,10 +5898,11 @@ function WindowScatter({ P, R, cur }) {
 function WindowUseView(){
   const B=S.windowUse, [st,setSt]=useState(null);
   if(!B||!B.strata) return null;
-  const keys=Object.keys(B.strata).filter(k=>k!=="unknown"), cur=st&&B.strata[st]?st:keys[0], D=B.strata[cur];
+  const BW=S.windowUseCompiled&&S.windowUseCompiled.block?S.windowUseCompiled:null;      // M856: the compiled (both-cadence) view, never the default; its verdict stays in the payload only
+  const keys=Object.keys(B.strata).filter(k=>k!=="unknown").concat(BW?["compiled"]:[]), cur=st&&(B.strata[st]||(st==="compiled"&&BW))?st:keys[0], D=cur==="compiled"?BW.block:B.strata[cur];
   const f=(x,n=2)=>x==null?"—":Number(x).toFixed(n), pv=(x,n=2)=>x&&x.value!=null?`${f(x.value,n)}${x.ci95?` (${f(x.ci95[0],n)}–${f(x.ci95[1],n)})`:""}`:"—";
   const pc=x=>x==null?"—":`${(100*x).toFixed(1)} %`;
-  const lab={fast:"fast-polled drives",slow:"slow-polled drives"}, rf=D.referenceFree, aw=D.assumedWindow, R=D.throughputOverExcursion, so=D.socVersusCharge, os=D.offsetSensitivity;
+  const lab={fast:"fast-polled drives",slow:"slow-polled drives",compiled:"Both cadences (compiled)"}, rf=D.referenceFree, aw=D.assumedWindow, R=D.throughputOverExcursion, so=D.socVersusCharge, os=D.offsetSensitivity;
   const fp=v=>Number(v).toFixed(0), fa=v=>Number(v).toFixed(1);
   const mkRows=(o,fm)=>[["p50","Median drive"],["p90","90th percentile"],["p95","95th percentile"]].map(([q,l])=>{ const x=o?.[q]; if(!x||x.value==null) return {kind:"none",label:l,note:"not available"};
     return x.ci95?{kind:"interval",label:l,est:x.value,lo:x.ci95[0],hi:x.ci95[1],valueText:`${fm(x.value)} (${fm(x.ci95[0])}–${fm(x.ci95[1])})`}:{kind:"point",label:l,est:x.value}; });
@@ -5912,7 +5938,13 @@ function WindowUseView(){
           <tr key={cap} data-window-cap={cap} style={{textAlign:"right",borderTop:"1px solid #e2e8f0"}}><td style={{textAlign:"left"}}>{cap} kWh{cap==="2.1"?" (CAP_KWH)":" (sensitivity)"}</td><td>{pc(r.shareUpper.p50.value)}</td><td>{pc(r.shareUpper.p95.value)}</td>{["0.25","0.5","1.0"].map(t=>(<td key={t}>{pc(r["drivesWithShareAtLeast"+t].share)}</td>))}</tr>
         ))}</tbody>
       </table>
-      <div style={{fontSize:9,color:"#94a3b8",marginTop:6}} data-window-footnote="1">Rule (fixed before the data): {R.rule}. Verdict at 1.5 kWh: {R["verdictAtCap1.5"]}; at 2.1 kWh: {R["verdictAtCap2.1"]}. Neither verdict is a proof, and "not supported" would not be evidence against buffer use. {os&&os.removedOffset?`With the logged current offset removed, ${os.removedOffset.classificationFlips} drive(s) change the share ≥ 100 % classification at 2.1 kWh (${f(100*os.removedOffset.shareAtLeast1At2p1,1)} % of drives remain at or above the line); the verdict is unchanged. `:""}{so?`Reported SoC versus integrated charge excursion: Spearman ${f(so.spearman)}, partial on duration ${f(so.partialOnDuration)} (0.5-point SoC steps; extremes are not time-aligned). `:""}Reported SoC confinement is a controller policy, not proof of capacity; the 5 Ah rated figure is a lead only and no capacity, depth-of-discharge or state-of-health quantity is estimated here.</div>
+      {cur!=="compiled"&&(<div style={{fontSize:9,color:"#94a3b8",marginTop:6}} data-window-footnote="1">Rule (fixed before the data): {R.rule}. Verdict at 1.5 kWh: {R["verdictAtCap1.5"]}; at 2.1 kWh: {R["verdictAtCap2.1"]}. Neither verdict is a proof, and "not supported" would not be evidence against buffer use. {os&&os.removedOffset?`With the logged current offset removed, ${os.removedOffset.classificationFlips} drive(s) change the share ≥ 100 % classification at 2.1 kWh (${f(100*os.removedOffset.shareAtLeast1At2p1,1)} % of drives remain at or above the line); the verdict is unchanged. `:""}{so?`Reported SoC versus integrated charge excursion: Spearman ${f(so.spearman)}, partial on duration ${f(so.partialOnDuration)} (0.5-point SoC steps; extremes are not time-aligned). `:""}Reported SoC confinement is a controller policy, not proof of capacity; the 5 Ah rated figure is a lead only and no capacity, depth-of-discharge or state-of-health quantity is estimated here.</div>)}
+      {cur==="compiled"&&BW&&(<div data-window-compiled="1" style={{fontSize:9.5,color:"#134e4a",background:"#f0fdfa",border:"1px solid #99f6e4",borderRadius:6,padding:6,marginTop:6,lineHeight:1.6}}>
+        <strong>Both cadences (compiled): fast and slow logger cadence regimes combined; fast share {BW.mix.fastDriveSharePct!=null?Number(BW.mix.fastDriveSharePct).toFixed(1):"—"} % of drives, {BW.mix.fastDaySharePct!=null?Number(BW.mix.fastDaySharePct).toFixed(1):"—"} % of days.</strong> A mixture of two logger cadences, not a correction and not comparable with a single-cadence value. <span data-window-compiled-verdict="1">Window-use verdict given per cadence stratum only.</span>
+        <div data-window-compiled-mix="1">Drives: {BW.mix.drivesFast} fast, {BW.mix.drivesSlow} slow; {BW.population.daysWithBothGroups} days hold both regimes and count once. CAP_KWH = 2.1 is verified: false.</div>
+        {BW.flags&&BW.flags.F7&&BW.flags.F7.flag&&(<div data-window-compiled-f7="1">The shape across bins partly reflects the cadence / period mix.</div>)}
+      </div>)}
+
       </Notes>
     </Section>
   );
@@ -6245,10 +6277,40 @@ function EarlyLateContrastView(){
     </Section>
   );
 }
+// M856 (spec analyses/M856_spec.md Rev 3 section 8; display of S.bmsPowerMapComposite, no typed number, no horsepower wording): the composite over all logs in kW beside the unchanged per-period view. Never the default; a held cell reads 'not displayed pending review'.
+function BmsCompositeView({C}){
+  const f1=(x)=>x==null?"n/a":Number(x).toFixed(1), f2=(x)=>x==null?"n/a":Number(x).toFixed(2), pc=(x,n=1)=>x==null?"n/a":(100*Number(x)).toFixed(n)+"%";
+  const binLab=(b)=>b+" to "+(Number(b)+5)+" °C";
+  const dirs=[["input","Possible input power"],["output","Possible output power"]];
+  return (<div data-bms-composite="1">
+    <p data-bms-composite-label="1" style={{fontSize:12,color:"#0f172a",lineHeight:1.55,margin:"0 0 6px"}}><strong>All logs (composite, kW): earlier and later logging periods combined; earlier-log share {C.input&&C.input.mix?f1(C.input.mix.earlierLogSecondsSharePct):"n/a"} % of seconds.</strong> The earlier logs were converted to kW by the pipeline on a coarser value step; a mixture of two logging periods, not a correction.</p>
+    {dirs.map(([d,ttl])=>{ const X=C[d]; if(!X) return null; const L=X.ladderSoc55to66||{}, Q=X.quantisation||{}, bins=Object.keys(L).sort((a,b)=>Number(a)-Number(b));
+      return (<div key={d} data-bms-composite-dir={d} style={{margin:"10px 0"}}>
+        <div style={{fontWeight:700,fontSize:13}}>{ttl}, SoC 55 to 66 %, all logs, kW</div>
+        <div data-bms-composite-quant="1" style={{fontSize:11,color:"#475569",lineHeight:1.55}}>Quantisation: the earlier logs carry a declared value step of {Q.declaredStepKw&&Q.declaredStepKw.earlierLogs} kW, the later logs {Q.declaredStepKw&&Q.declaredStepKw.laterLogs} kW; the composite mixes two value grids. Logged maxima: earlier logs {f2(Q.periodMaximaKw&&Q.periodMaximaKw.earlierLogs)} kW, later logs {f2(Q.periodMaximaKw&&Q.periodMaximaKw.laterLogs)} kW. Share at the logged maximum is given at {Q.loggedMaximumFlagKw} kW and at each period's own maximum.</div>
+        <table style={{width:"100%",fontSize:11,borderCollapse:"collapse"}}>
+          <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>pack temperature</th><th>status</th><th>drives / days / seconds</th><th>share at {Q.loggedMaximumFlagKw} kW or above</th><th>share at each period's own maximum</th><th>median</th><th>95th percentile</th><th>earlier-log share of seconds</th><th>notes</th></tr></thead>
+          <tbody>{bins.map(b=>{ const c=L[b]; if(!c||c.status==="not shown") return <tr key={b} data-bms-composite-row={d+"|"+b} style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td colSpan={8}>not observed at this support{c?" ("+c.nDrives+" drives, "+c.nDays+" days)":""}</td></tr>;
+            if(c.held) return <tr key={b} data-bms-composite-row={d+"|"+b} data-bms-composite-held="1" style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td colSpan={8}>not displayed pending review (supported only after combining the two logging periods; neither period alone meets the support floor)</td></tr>;
+            const mx=c.ci95&&c.ci95.maxShare, ow=c.maxShareAtOwnMaximum||{}, dj=((c.flags||{}).F4||[]).indexOf("maxShareIntervalsDisjoint")>=0;
+            return <tr key={b} data-bms-composite-row={d+"|"+b} style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td>{c.status}</td><td>{c.nDrives} / {c.nDays} / {f1(c.seconds)}</td><td>{pc(c.maxShare)}{mx?" ["+pc(mx[0])+", "+pc(mx[1])+"]":""}{dj?" (depends on the maximum definition)":""}</td><td>{pc(ow.value)}{ow.ci95?" ["+pc(ow.ci95[0])+", "+pc(ow.ci95[1])+"]":""}{dj?" (depends on the maximum definition)":""}</td><td>{c.medianAtLoggedMaximum?"at the logged maximum":f2(c.median)+" kW"}</td><td>{c.p95AtLoggedMaximum?"at the logged maximum":f2(c.p95)+" kW"}</td><td>{f1(c.mix&&c.mix.earlierLogSecondsSharePct)} %</td><td>{[c.f2Shown?c.f2Label:null,c.effectivelySingleEra?"effectively one period":null,c.estimatorDependent?"estimator-dependent":null,dj?"share at the logged maximum depends on the maximum definition":null].filter(Boolean).join("; ")}</td></tr>; })}</tbody>
+        </table>
+        {X.mix&&X.mix.F7ladder&&X.mix.F7ladder.flag&&(<div data-bms-composite-f7="1" style={{fontSize:11,color:"#92400e"}}>The shape across bins partly reflects the cadence / period mix (the earlier-log share varies by {f1(X.mix.F7ladder.spreadPp)} pp across the bins).</div>)}
+      </div>); })}
+    <div style={{fontSize:10.5,color:"#64748b"}}>Descriptive mixture of two logging periods; season, SoC, pack temperature, date and logging period move together. Below-maximum statistics are selected on the outcome. No difference between the periods or between the composite and a period is drawn.</div>
+  </div>);
+}
+function BmsPowerMapView(){
+  const [mode,setMode]=useState("period");
+  const C=S.bmsPowerMapComposite&&S.bmsPowerMapComposite.input?S.bmsPowerMapComposite:null;
+  if(!C) return <BmsPowerMapPeriodView/>;
+  const bt=(k,l)=>(<button key={k} data-bms-mode={k} aria-pressed={mode===k} onClick={()=>setMode(k)} style={{fontSize:10,padding:"3px 8px",borderRadius:4,cursor:"pointer",border:"1px solid #cbd5e1",background:mode===k?"#0f172a":"#fff",color:mode===k?"#fff":"#334155"}}>{l}</button>);
+  return (<div><div style={{display:"flex",gap:6,margin:"0 0 6px"}} data-bms-mode-switch="1">{bt("period","By logging period")}{bt("composite","All logs (composite, kW)")}</div>{mode==="composite"?<BmsCompositeView C={C}/>:<BmsPowerMapPeriodView/>}</div>);
+}
 // M683 (display of the M672 payload; Director check of the rendered text): between-drive logged share by month, bound to S.betweenDriveLogging only (no typed number). Descriptive; a gap is not measured unlogged driving.
 // M779 (spec analyses/M779_spec.md Rev 3, Director rulings; display of S.bmsPowerMap, no typed number, no new computation): the BMS-reported possible input and output power per pack-temperature bin at SoC 55 to 66 %.
 // Ladder first (share of time at the logged maximum), then the below-maximum median and p5 (selected on the outcome). One logger era at a time, never contrasted. Exploratory, not an article figure.
-function BmsPowerMapView(){
+function BmsPowerMapPeriodView(){
   const B=S.bmsPowerMap;
   const eraKeys=B&&B.eras?["hp","kW"].filter(e=>B.eras[e]):[];
   if(!B||!B.eras||!eraKeys.length) return null;

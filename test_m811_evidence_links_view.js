@@ -4,6 +4,7 @@ const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
+// M872 (M856): charts, thermal, records re-pinned (compiled-view labels; default views unchanged).
 // M855: overview, fuel, distribution, highway vs city, thermal, health re-pinned after display-only chart wording and legend edits (recomputed from the current build text).
 // M867: conclusions re-pinned (logger-cadence refresh paragraph). M866: records re-pinned (decimation bracket block).
 // M854: charts re-pinned (the C3 sentence, All cohort only).
@@ -22,10 +23,10 @@ const PIN_OTHER = {
   "compare": "f3783882bb3ed8b655798994af38689fe920c07485c6021c6b58253c1018553d"
  },
  "charts": {
-  "all": "bfc9dff2d048efdd3b2f6189063dd3560feeb47adde8f5b65b712de9b8ac0a2d",
-  "warm": "d538af03be039414a5c04af7645bacccaf7e90b6644d5510cf5742998ea9ce72",
-  "shoulder": "4f18dc05ca43cd7e882f42e136eef5474a22532edf855eb2258ced43f7bfc304",
-  "cold": "fbff5ccf113010e925e2eb42981acf50d72662eee75a9bca60a7133cecd86d51",
+  "all": "706b11d144c78807e07aa94dc1ca8d175cbbdb6deea8f343a18aa971a2be8ba4",
+  "warm": "9480e449aa050a2ff0dabc04e2cfc990a954f31b978f5833c16aaac04806be46",
+  "shoulder": "f9a241137394bb537fea45b6ecf71395a37940f59e71fb9697c7c9cc0fc40d7e",
+  "cold": "2e51f1335bd186bafea9281f54719e59a18b2b4a843adcd38d02de9d6563af30",
   "compare": "fc520bad1c0b45b0c621bdf0c258dc52f04f4710b4c4ae80d757358f549daba8"
  },
  "fuel": {
@@ -50,18 +51,18 @@ const PIN_OTHER = {
   "compare": "122cb5e39ce0ad68df6f40c880681c1bbc6c9a32b9295880454d3c7c3ba5edfa"
  },
  "thermal": {
-  "all": "2550d3011c669bb403c3f449e231599bdd6c36b7e23ad35c4d514639a0e6efd8",
-  "warm": "a7e452345a999487a58889cbe0473bea2313b132f12018495d5a9dd0031c9d65",
-  "shoulder": "a7e452345a999487a58889cbe0473bea2313b132f12018495d5a9dd0031c9d65",
-  "cold": "0436a0a6682d6c11d5eaa0ef2fb94e70c4568359409590c9a9b52924e664c2d9",
-  "compare": "9279caa7dcaa9a18f606df6a296f7fe9d1d1972be958fb3358baea28bf01894f"
+  "all": "c4d8d9d8b5a61a1c0e06fcd0dee7035ddc19faa0a601ad5f8b1efc04d546ab01",
+  "warm": "a3a1355596ac474087c20c03f07df86d376aa04e063eca725dab6700fa993245",
+  "shoulder": "a3a1355596ac474087c20c03f07df86d376aa04e063eca725dab6700fa993245",
+  "cold": "fd1b75c393627fb7cdb5cf608e9a59f880309f890c7c4c1556d6521dd75c8804",
+  "compare": "4b86c738854754817680f85060b0fa8ff77d3091e6067da2c30396bf5959b602"
  },
  "records": {
-  "all": "f80032bea042e963e3f48ed8139731e36aaf531cfdc47fbb500c9421dc25b07a",
-  "warm": "c30e4ad5bef01d53af7b8a632503bcb85273baf62a4cfa25dc9f1fd5c4bdc305",
-  "shoulder": "c30e4ad5bef01d53af7b8a632503bcb85273baf62a4cfa25dc9f1fd5c4bdc305",
-  "cold": "c30e4ad5bef01d53af7b8a632503bcb85273baf62a4cfa25dc9f1fd5c4bdc305",
-  "compare": "eb4b0cbd1c699d5c99323d7c6724ff799781e9c8cf4f7551f0ebe29c5e841fdc"
+  "all": "5370d7f9ae00fc81ab5cbf2347d115967eafbe8cd2fe94ed0a4dc3675d55352f",
+  "warm": "ee2a437775587d292d5a4b1a4814975ef3c2909258fe6783c686194050f666f2",
+  "shoulder": "ee2a437775587d292d5a4b1a4814975ef3c2909258fe6783c686194050f666f2",
+  "cold": "ee2a437775587d292d5a4b1a4814975ef3c2909258fe6783c686194050f666f2",
+  "compare": "756ce81d13b9336dfab763e9b823685a1dcb6ece31e4288b2f478c852c77eac5"
  },
  "health": {
   "all": "6602202be383f2dcf02f9fb48608fd5e8d3f6717795a04ed68ac94033043b4db",

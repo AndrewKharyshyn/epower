@@ -1,0 +1,26 @@
+{
+ "milestone": "M856",
+ "task": "blind reproduction (claim and data path only)",
+ "data": {
+  "master": "drive_master.csv",
+  "rawDir": "raw/ (sha256-verified originals, raw_manifest.json)",
+  "caches": [
+   "regen_cache/",
+   "packet_cache/",
+   "window_cache/",
+   "bms_map_cache/"
+  ],
+  "cadenceRegime": "cadence_regime.csv"
+ },
+ "claims": [
+  "Regenerative energy, cohort all, temperature view, All SOC: for the union of fast-polled (master ev_rpm_dt_med_s < 1.0 s) and slow-polled (>= 1.0 s) drives, report n (strict intervals), drives, days, eff and the 95 % day-clustered interval of three cells of your choice, the fast-polled share of the kinetic energy of the cells, and the number of calendar days that hold both groups.",
+  "Energy packets: for the union of fast and slow logger-cadence drives (cadence_regime.csv), the median energy of discharge runs (complete runs only) with its 95 % day-clustered interval, and the share of run energy below 1 Wh.",
+  "Window use: for the same union, the median of gross throughput over terminal-energy excursion (R) with its interval, and the share of drives whose excursion reaches 1.0 of an assumed 2.1 kWh window.",
+  "BMS possible input power, all logs combined in kW, SoC 55 to 66 %: median and the share of time at or above 63.70 kW of three pack-temperature bins, with status.",
+  "State which unit is resampled and whether a calendar day holding both groups counts once, for one such day.",
+  "Regenerative energy, cadence-weighted value of one cell: the fast-polled share of the cohort kinetic energy (All SOC, all cells) times the fast-polled value plus its complement times the slow-polled value.",
+  "List every compiled cell that is supported in the union while neither the fast-polled nor the slow-polled group alone meets the support floor, and every compiled SOC-standardized bar outside the envelope of the two group bars by more than max(1.0 pp, sum of resolution brackets).",
+  "BMS: for one bin, the time share at or above each logging period's own maximum value."
+ ],
+ "stop": "reproduction and resampling unit / leakage only; not a method review of the parent blocks"
+}

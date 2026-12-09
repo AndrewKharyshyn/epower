@@ -1378,6 +1378,68 @@
    ]
   },
   {
+   "id": "regen_compiled",
+   "title": "M856 (spec analyses/M856_spec.md Rev 3): compiled (both-cadence) column of regenDisplayV2 (additive payload block regenDisplayV2Compiled + stamp) from the per-drive cache; STOP when a hard gate fails (reproduction of the strata, reconciliation, mixture identity, one-cluster rule, reference-mix sha256); flags F1 F2 F5 F6 F7 written to the block; F2 cells stay held until a Director ruling; refuses to run unless CHANGELOG carries the M856 spec sha256; runtime recorded at the first ingestion run",
+   "cmd": [
+    "python3",
+    "tools/regen_compiled.py",
+    "--splice"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ],
+   "writes": [
+    "arrays:regenDisplayV2Compiled"
+   ],
+   "needs": [
+    "regen_v2"
+   ]
+  },
+  {
+   "id": "cadence_compiled",
+   "title": "M856: compiled (both-cadence) views of energyPackets and windowUse (additive payload blocks energyPacketsCompiled and windowUseCompiled + stamps) from the packet and window caches; reproduction gate against the published strata; the window-use verdict stays payload-only; needs raw/ for the file sha256; runtime recorded at the first ingestion run",
+   "cmd": [
+    "python3",
+    "tools/cadence_compiled.py",
+    "--splice"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ],
+   "writes": [
+    "arrays:energyPacketsCompiled",
+    "arrays:windowUseCompiled"
+   ],
+   "needs": [
+    "energy_packets",
+    "window_use"
+   ]
+  },
+  {
+   "id": "bms_power_map_composite",
+   "title": "M856: composite (all logs, kW) view of bmsPowerMap (additive payload block bmsPowerMapComposite + stamp) from bms_map_cache/; reproduction gate against S.bmsPowerMap.eras; dual maximum, F2 F4 F5 F7 written to the block; F2 bins stay held until a Director ruling; runtime recorded at the first ingestion run",
+   "cmd": [
+    "python3",
+    "tools/n06_composite.py",
+    "--splice"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ],
+   "writes": [
+    "arrays:bmsPowerMapComposite"
+   ],
+   "needs": [
+    "bms_power_map"
+   ],
+   "env": {
+    "XT_RAW_DIR": "$ROOT/raw_only"
+   }
+  },
+  {
    "id": "bms_regen_state",
    "title": "M825 (spec analyses/M823_spec.md Rev 2, stage MF merged with Wave E): apparent KE recovery of braking intervals ON versus BELOW the BMS-reported input-power plateau, per era x polling stratum x pack-temperature bin at SoC 55 to 66 %; per-drive channel samples cached by the raw sha256 and the extractor closure hash (bms_regen_cache/); reads the v2 interval cache (regen_cache/, read-only); ON and BELOW share the day-resample draws; additive payload block bmsRegenState + stamp; NOT DISPLAYED (association only, no difference drawn); needs raw/",
    "cmd": [

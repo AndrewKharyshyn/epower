@@ -1,0 +1,164 @@
+{
+ "task": "M856 blind reproduction round 2 (i)(ii)(vi)(vii)",
+ "regen_cells_temp_AllSOC_cohort_all": {
+  "10..20": {
+   "n": 16988,
+   "drives": 287,
+   "days": 105,
+   "eff": 58.72,
+   "ci": [
+    57.08,
+    60.23
+   ],
+   "fastKE": 0.709,
+   "daysBoth": 11,
+   "fast": [
+    12489,
+    165,
+    53
+   ],
+   "slow": [
+    4499,
+    122,
+    63
+   ]
+  },
+  "20..30": {
+   "n": 33424,
+   "drives": 348,
+   "days": 130,
+   "eff": 66.8,
+   "ci": [
+    65.15,
+    68.6
+   ],
+   "fastKE": 0.49,
+   "daysBoth": 4,
+   "fast": [
+    18865,
+    128,
+    51
+   ],
+   "slow": [
+    14559,
+    220,
+    83
+   ]
+  },
+  "30..40": {
+   "n": 57858,
+   "drives": 290,
+   "days": 89,
+   "eff": 68.81,
+   "ci": [
+    67.12,
+    70.5
+   ],
+   "fastKE": 0.272,
+   "daysBoth": 1,
+   "fast": [
+    20728,
+    79,
+    30
+   ],
+   "slow": [
+    37130,
+    211,
+    60
+   ]
+  }
+ },
+ "vi_cadence_weighted": {
+  "w": 0.325,
+  "20..30": {
+   "value": 67.34,
+   "ci": [
+    65.41,
+    69.44
+   ],
+   "fast": 65.12,
+   "slow": 68.41
+  },
+  "10..20": {
+   "value": 58.45,
+   "ci": [
+    56.38,
+    60.62
+   ]
+  },
+  "30..40": {
+   "value": 68.65,
+   "ci": [
+    67.04,
+    70.25
+   ]
+  }
+ },
+ "ii_packets": {
+  "complete_discharge_runs": 56421,
+  "drives": 780,
+  "days": 148,
+  "median_Wh_exact": 5.691,
+  "median_hist_bin_Wh": [
+   5.495,
+   5.754
+  ],
+  "ci_Wh_hist": [
+   5.13,
+   6.17
+  ],
+  "ci_Wh_exact_boot": [
+   5.14,
+   6.29
+  ]
+ },
+ "vii_F2_set_count": 23,
+ "vii_F2_set": [
+  "all|temperature|20..30|40-50",
+  "all|zone|110.0|All",
+  "all|zone|40.0|50-55",
+  "all|zone|60.0|60-63",
+  "all|zone|90.0|60-63",
+  "all|zone|100.0|60-63",
+  "all|zone|100.0|63-66",
+  "all|zone|90.0|69-72",
+  "warm|temperature|10..20|63-66",
+  "warm|zone|60.0|60-63",
+  "shoulder|temperature|0..10|All",
+  "shoulder|temperature|30..40|50-55",
+  "shoulder|zone|90.0|All",
+  "shoulder|zone|40.0|55-60",
+  "shoulder|zone|70.0|63-66",
+  "shoulder|zone|70.0|66-69",
+  "shoulder|zone|40.0|72-100",
+  "shoulder|zone|50.0|72-100",
+  "shoulder|zone|60.0|72-100",
+  "cold|temperature|0..10|50-55",
+  "cold|temperature|0..10|69-72",
+  "cold|zone|60.0|69-72",
+  "cold|zone|40.0|72-100"
+ ],
+ "vii_std_bars_outside_1pp": [],
+ "vii_std_max_gap_pp": 0.014,
+ "choices": [
+  "engine rpm col 'Oberty dvigatelya (rpm)'; speed col per master speed_source; I charge-positive col '[BMS] HV Battery Current (A)'",
+  "temp = mean of all four probes required; mean-of-available variant changes n by <1% (e.g. 20..30 n 33550, 130 d, eff 66.79)",
+  "drives = drives with >=1 estimator interval (strict-only identical)",
+  "interval with no valid I/V bracketing (gap>5 s) breaks the episode",
+  "CI resamples the cell's own days; cohort-days variant differs <=0.1 pp",
+  "'speed' and 'zones' views both implemented as 10 km/h bins of start speed (10-130); definition ambiguous, F2 zone members depend on it",
+  "cohorts all/warm/shoulder/cold (seasonal thermal_regime); SOC sel All + 9 bands",
+  "std ref mix = all-cohort KE share by 8 bands 40-100 (valid T and SOC); common support = bands supported in union, fast and slow; <40 excluded",
+  "packets: run censored if touching segment edge with nonzero P; hist median = bin containing 50% cumulative"
+ ],
+ "ambiguities_unresolved": [
+  "speed vs zones view bins",
+  "reference-mix population",
+  "day set D for cell bootstrap"
+ ],
+ "leakage": "none; no CV; resampling unit calendar day, seed 42, 4000 draws",
+ "audit_files": [
+  "analyses/M856_audit2.json",
+  "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/746230618135/scratchpad/aud2/{load,regen_iv,cells,run1,run2,run3,packets}.py"
+ ]
+}
