@@ -1,0 +1,15 @@
+{
+ "milestone": "M874 (closes the BMS-composite gap disclosed in M872)",
+ "purpose": "Reconciliation of the BMS composite blind audit (analyses/M874_bms_audit.json, M874_bms_audit_cells.json; brief analyses/M874_bms_audit_brief.json, value-blind with pre-registered definitions) against bmsPowerMapComposite; diff computed by the main session, not by the auditor",
+ "rowsCompared": 186,
+ "nMatch": 186,
+ "nMismatch": 0,
+ "matchRule": "drives and days exact; median within 0.05 kW; median CI bounds within 0.25 kW; share at the period's own maximum within 0.5 pp; effectivelySingleEra set identical",
+ "directions": [
+  "input",
+  "output"
+ ],
+ "ladderAndCells": "both the SoC 55-66 ladder and every (bin|SoC band) cell with data",
+ "auditorVariantB": "hold gap computed after the temperature/SoC drops: largest median difference from the primary 0.25 kW (stored per row in the cells file); not part of the match rule",
+ "verdict": "MATCH under the pre-registered rule; the BMS composite is now reproduced independently with fixed definitions (the earlier gap, round 1 of M856 being convention-bound, is closed). No article use."
+}

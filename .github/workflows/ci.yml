@@ -432,6 +432,7 @@ jobs:
           python tests/synthetic/test_m856_packets_window_compiled.py
           python tests/synthetic/test_m856_bms_composite.py
           python tests/synthetic/test_m856_language.py
+          python tests/synthetic/test_m874_esm_clause.py
           LIST
           awk -v i=${{ matrix.shard }} 'NR % 3 == i' ci_python_tests.txt > ci_shard.txt
           echo "shard ${{ matrix.shard }}: $(wc -l < ci_shard.txt) of $(wc -l < ci_python_tests.txt) lines"
@@ -513,6 +514,7 @@ jobs:
           node test_band_series.js
           node test_share_charts.js
           node test_m856_compiled_display.js
+          node test_m874_layout.js
   release-check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
