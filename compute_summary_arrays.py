@@ -5043,7 +5043,8 @@ class _RawAccum:
         # 'mixed' class was absent entirely. Built here from exactly the same
         # accumulator that feeds hvcEngine{Trigger,Stop}SoC above, so the
         # Operating Map and the Comparison-tab strings can no longer disagree:
-        # same segment detection (>300 RPM, >= MIN_ENGINE_START_S), same
+        # same segment detection (rpm > 400, the M845 rule of tools/engine_on_rule.py;
+        # >= MIN_ENGINE_START_S), same
         # class taxonomy (M86: native CLASS_ORDER, was a three-bucket
         # collapse), same 25-75 IQR convention. Colors now reuse the
         # dashboard-wide CLASS_COLOR palette (driveTypes/engineStartsByType)
