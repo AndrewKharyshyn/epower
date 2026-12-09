@@ -803,3 +803,47 @@ def cell_spread_trend_violations(ci95, texts):
             if ph in low:
                 bad.append((k, ph))
     return bad
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# M856 (spec analyses/M856_spec.md Rev 3, section 11; required change d): language rule `M856-compiled-wording` for the compiled (both-cadence / all-log) views.
+# Pre-freeze dry-run ledger (a text search on the M855 build over rendered tab dumps / payload strings / summary_config.json / xtrail_summary.jsx strings; hits tabs/payload/config/jsx):
+#   \bpooled\b 541/199/1/205 SCOPED | \bcadence (independent|free)\b 0/0/0/0 GLOBAL | \b(resolves?|discharges?) (the )?(cadence invariance check )?b6\b 0/0/0/0 GLOBAL
+#   \brepresentative\b 45/9/0/9 SCOPED | \btypical\b 157/10/19/17 SCOPED | \boverall true\b 0/0/0/0 GLOBAL | \bactual level\b 0/0/0/0 GLOBAL | \bcorrected\b 122/24/10/16 SCOPED
+#   \b(trend|gradient|rises|falls|increases|decreases) (with|across|over)\b 19/3/0/4 SCOPED (compiled series only, F7).
+# GLOBAL patterns are one Rule in RULES (enforced like every other rule). SCOPED patterns apply ONLY to the four compiled payload blocks (and, in the jsdom test, to the four data-* nodes and to any DOM text that
+# reproduces a compiled caption), so existing text such as the pooledReference label is not hit. The old wording is the rule; never rename a payload key.
+M856_COMPILED_KEYS = ("regenDisplayV2Compiled", "energyPacketsCompiled", "windowUseCompiled", "bmsPowerMapComposite")
+M856_NODES = ("data-regen-compiled", "data-packets-compiled", "data-window-compiled", "data-bms-composite")
+RULES.append(Rule("M856-compiled-wording", "regex", "M856 (spec Rev 3 section 11): the compiled / composite views are a mixture of two logger cadences or logging periods, not a correction and not comparable with a single-cadence value; never cadence independent or cadence free, "
+                  "never a resolved or discharged B6 check, never an overall true or actual level (GLOBAL patterns of the dry-run ledger)",
+                  rx=r"\bcadence (?:independent|free)\b|\b(?:resolves?|discharges?) (?:the )?(?:cadence invariance check )?b6\b|\boverall true\b|\bactual level\b", scope=("dom", "jsx", "payload")))
+M856_SCOPED = Rule("M856-compiled-wording", "regex", "M856 (spec Rev 3 section 11; SCOPED to the compiled blocks and nodes): the compiled column is never 'pooled', 'representative', 'typical' or 'corrected', and a compiled series carries no trend / gradient wording (F7)",
+                   rx=r"\bpooled\b|\brepresentative\b|\btypical\b|\bcorrected\b|\b(?:trend|gradient|rises|falls|increases|decreases) (?:with|across|over)\b", scope=("payload",))
+
+
+def compiled_payload_strings(A):
+    """String values under the four compiled payload blocks (never keys)."""
+    for k in M856_COMPILED_KEYS:
+        if k in A:
+            yield from payload_strings(A[k])
+
+
+def scan_compiled_payload(A):
+    """{rid: [examples]} of the SCOPED M856 rule over the compiled payload blocks only."""
+    out = {}
+    for s in compiled_payload_strings(A):
+        if M856_SCOPED.hits(s):
+            out.setdefault(M856_SCOPED.rid, []).append(s[:80])
+    return out
+
+
+def scan_compiled_dom(node_texts):
+    """node_texts: {data-* node name: rendered text}; the SCOPED rule over the four compiled nodes."""
+    return {k: True for k, t in node_texts.items() if k in M856_NODES and M856_SCOPED.hits(t)}
+
+
+def scan_compiled_leaks(A, dom_texts, min_len=30):
+    """Scope-leak check: a compiled caption (identified by its PAYLOAD source: a string value under a compiled key of at least min_len characters) that violates the scoped rule fails wherever it renders."""
+    caps = [s for s in set(compiled_payload_strings(A)) if len(s) >= min_len and M856_SCOPED.hits(s)]
+    return [(k, c[:60]) for k, t in dom_texts.items() for c in caps if norm(c) in norm(t)]
