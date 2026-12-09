@@ -1,0 +1,5524 @@
+{
+ "sets": {
+  "ALL": {
+   "nDrives": 357,
+   "nDays": 66,
+   "fast_to_slow": {
+    "nDriveSeedRuns": 7140,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9745955992503529,
+      "ci95": [
+       0.9729320948024993,
+       0.9765234357717347
+      ],
+      "seedSd": 0.0008492455452567172,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9748125438634727,
+      "ci95": [
+       0.9733598415836965,
+       0.9765483109996569
+      ],
+      "seedSd": 0.0012432384836578068,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9743943200369702,
+      "ci95": [
+       0.9725340337987485,
+       0.9765729406147476
+      ],
+      "seedSd": 0.0012533634836385309,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9999967543005517,
+      "ci95": [
+       0.9999907629033347,
+       1.0
+      ],
+      "seedSd": 9.990052113789625e-06,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0018413455743854319,
+      "ci95": [
+       0.0009416424253542605,
+       0.002871126086980819
+      ],
+      "seedSd": 0.0016892203468027753,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.002116232492997198,
+      "ci95": [
+       0.0011847374284743573,
+       0.003201464954163481
+      ],
+      "seedSd": 0.0017282164506422363,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00029694574214117714,
+      "ci95": [
+       0.00025368261844466405,
+       0.00035156826831471736
+      ],
+      "seedSd": 2.188374702418005e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 356,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.02101569397412025,
+      "ci95": [
+       -0.0006003434023745231,
+       0.042483026232335075
+      ],
+      "seedSd": 0.037823791376966016,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.011946778711484984,
+      "ci95": [
+       -0.0002169344679372107,
+       0.023527111646650077
+      ],
+      "seedSd": 0.018237825797884813,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.07435574229691867,
+      "ci95": [
+       -0.1333241631614121,
+       -0.014632795821030825
+      ],
+      "seedSd": 0.092720203468683,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_dist_pct": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.09706722689075528,
+      "ci95": [
+       -0.14451568273782153,
+       -0.053085751440850315
+      ],
+      "seedSd": 0.06871980361089355,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.5312464985994396,
+      "ci95": [
+       -1.7848472046957689,
+       -1.2932149498479644
+      ],
+      "seedSd": 0.17970755186187443,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 2.417240896358542,
+      "ci95": [
+       1.961391262512358,
+       2.949194461239185
+      ],
+      "seedSd": 0.32335527261521524,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.6376832299949325,
+      "ci95": [
+       0.624873914685732,
+       0.6500548889334262
+      ],
+      "seedSd": 0.000660149291893143,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 343,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.4049217413985996,
+      "ci95": [
+       0.38738644338727385,
+       0.42090878206226373
+      ],
+      "seedSd": 0.0024507699939143425,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9845890307127914,
+      "ci95": [
+       0.9826412969891247,
+       0.9867590735082618
+      ],
+      "seedSd": 0.001384084296781758,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9745942253363763,
+      "ci95": [
+       0.9729276932929884,
+       0.9765195972348336
+      ],
+      "seedSd": 0.0008489266924661446,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 2.2058823529408442e-05,
+      "ci95": [
+       -0.00015846820955348954,
+       0.00020354423893077295
+      ],
+      "seedSd": 0.00017721077996392205,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 320,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.246193131265664,
+      "ci95": [
+       -0.31210022910740076,
+       -0.1836917425132822
+      ],
+      "seedSd": 0.052276269963002525,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 352,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.01433246231108073,
+      "ci95": [
+       0.009666797003401747,
+       0.01959912462400943
+      ],
+      "seedSd": 0.003902857110204738,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 142,
+      "nDays": 59,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.0380384404812066,
+      "ci95": [
+       -1.9540586314637132,
+       -0.06992423350682528
+      ],
+      "seedSd": 0.8334971604604929,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.016771988795518198,
+      "ci95": [
+       0.015624039146676982,
+       0.01813676363997687
+      ],
+      "seedSd": 0.000985451615038869,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "fast_to_slower": {
+    "nDriveSeedRuns": 7140,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9109410097436202,
+      "ci95": [
+       0.9080290540586603,
+       0.9143354601323409
+      ],
+      "seedSd": 0.0016898467738953326,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9101936183424646,
+      "ci95": [
+       0.9070703864319674,
+       0.9138137097698791
+      ],
+      "seedSd": 0.002713774041661444,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9116344326000363,
+      "ci95": [
+       0.9086298012121798,
+       0.9151648001353501
+      ],
+      "seedSd": 0.0026353017313944962,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9999269717624149,
+      "ci95": [
+       0.9998631823259166,
+       0.9999665976636314
+      ],
+      "seedSd": 0.00010310962028620073,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0031794185992845923,
+      "ci95": [
+       0.00155595268375208,
+       0.004832777336971158
+      ],
+      "seedSd": 0.003835533368518486,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.004642072829131652,
+      "ci95": [
+       0.003020969276194372,
+       0.006385361225802084
+      ],
+      "seedSd": 0.0037967385538811805,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0016420659945529414,
+      "ci95": [
+       0.0014006983138970747,
+       0.001945269782909322
+      ],
+      "seedSd": 3.537522943227917e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 356,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.04788513809045632,
+      "ci95": [
+       0.005287593925937889,
+       0.09158708446546397
+      ],
+      "seedSd": 0.14014774220848467,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.06343137254901957,
+      "ci95": [
+       0.046792301007994024,
+       0.07918504434980272
+      ],
+      "seedSd": 0.0428254270055834,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.34005602240896393,
+      "ci95": [
+       0.10778450326855546,
+       0.5727957011281514
+      ],
+      "seedSd": 0.17493513305174432,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "ev_dist_pct": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.24030392156862704,
+      "ci95": [
+       -0.2984055370305364,
+       -0.18543519500276534
+      ],
+      "seedSd": 0.11167317003523235,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -4.461204481792716,
+      "ci95": [
+       -5.0323626915487445,
+       -3.96691609259604
+      ],
+      "seedSd": 0.264402507303861,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 6.927324929971987,
+      "ci95": [
+       6.017205544425019,
+       7.970343824525311
+      ],
+      "seedSd": 0.5308542251362903,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.3214232841713162,
+      "ci95": [
+       0.31465388574574804,
+       0.32806927437518263
+      ],
+      "seedSd": 0.00043938436020749417,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 343,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.09473169792852226,
+      "ci95": [
+       0.09023443351917408,
+       0.09893711565078529
+      ],
+      "seedSd": 0.0015363978637916243,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9588204529606159,
+      "ci95": [
+       0.9533651176762046,
+       0.9648435559533377
+      ],
+      "seedSd": 0.0012996376229296787,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.910940768997494,
+      "ci95": [
+       0.9080294679129889,
+       0.9143355649788025
+      ],
+      "seedSd": 0.0016899421638886638,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00017941176470588125,
+      "ci95": [
+       -0.0001316564741306469,
+       0.0004866590148009287
+      ],
+      "seedSd": 0.0003000789066386266,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 320,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.8438250521370829,
+      "ci95": [
+       -0.9417992394219721,
+       -0.7583719066733369
+      ],
+      "seedSd": 0.11532128067118726,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 338,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.02072231444479072,
+      "ci95": [
+       0.008403978760712713,
+       0.03210950068945627
+      ],
+      "seedSd": 0.007220519861299046,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 82,
+      "nDays": 45,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -4.977061364687963,
+      "ci95": [
+       -6.567649468805165,
+       -3.373505837315865
+      ],
+      "seedSd": 1.2292713723579147,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.6840726890756302,
+      "ci95": [
+       0.6744548991349495,
+       0.6943634795108519
+      ],
+      "seedSd": 0.0028836718889094213,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "fast_to_slow_poolA": {
+    "nDriveSeedRuns": 7140,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9751338324597127,
+      "ci95": [
+       0.973784491871035,
+       0.976755160413361
+      ],
+      "seedSd": 0.0011851747780426347,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9751079886319777,
+      "ci95": [
+       0.9736322249178974,
+       0.9768323856862189
+      ],
+      "seedSd": 0.0014516934255030557,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9751578101249909,
+      "ci95": [
+       0.9738372065442741,
+       0.9767451067979549
+      ],
+      "seedSd": 0.0013865547064390612,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.999987017202207,
+      "ci95": [
+       0.9999694653426728,
+       0.9999975735187442
+      ],
+      "seedSd": 2.6640138970098547e-05,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0013162019528453791,
+      "ci95": [
+       0.0005824886971524041,
+       0.002093740848333446
+      ],
+      "seedSd": 0.0014361154502163707,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0016072689075630254,
+      "ci95": [
+       0.0008684041773149326,
+       0.002392926902099868
+      ],
+      "seedSd": 0.0013725300027716766,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00035430224883529424,
+      "ci95": [
+       0.0002994978251738769,
+       0.0004208802199938278
+      ],
+      "seedSd": 3.200539053293156e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 356,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.03935966939445348,
+      "ci95": [
+       0.014530101463509614,
+       0.06316128084908298
+      ],
+      "seedSd": 0.04536477996946714,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.014187675070028365,
+      "ci95": [
+       0.0011216544841719956,
+       0.027165108514845448
+      ],
+      "seedSd": 0.018819096195590836,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.046260504201680555,
+      "ci95": [
+       -0.10309506899350647,
+       0.011129186553653829
+      ],
+      "seedSd": 0.08322314337050565,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_dist_pct": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.11133893557422951,
+      "ci95": [
+       -0.1502787891704082,
+       -0.07037212987984301
+      ],
+      "seedSd": 0.08379272841223837,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.3600700280112046,
+      "ci95": [
+       -1.5865066740823142,
+       -1.1486042650659016
+      ],
+      "seedSd": 0.1766600705293409,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 2.039285714285713,
+      "ci95": [
+       1.6134541298746288,
+       2.586140861742423
+      ],
+      "seedSd": 0.3050524864763908,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.6691270226601612,
+      "ci95": [
+       0.6556407460911238,
+       0.6821799727665759
+      ],
+      "seedSd": 0.0008076490569086796,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 343,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.4460481337918826,
+      "ci95": [
+       0.42651358951661117,
+       0.46347573583244167
+      ],
+      "seedSd": 0.0019528558187762012,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9878573810750994,
+      "ci95": [
+       0.986042542691682,
+       0.9898595897257484
+      ],
+      "seedSd": 0.0006280464511393252,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9751334812379294,
+      "ci95": [
+       0.9737848987053317,
+       0.9767585279055224
+      ],
+      "seedSd": 0.0011851771465295233,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 6.32352941176442e-05,
+      "ci95": [
+       -9.172475713003589e-05,
+       0.00021457510270454915
+      ],
+      "seedSd": 0.00016480398449494126,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 320,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.2710417919031647,
+      "ci95": [
+       -0.33630345733685274,
+       -0.20765304836850987
+      ],
+      "seedSd": 0.06498094187177071,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 352,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.013666964610305848,
+      "ci95": [
+       0.009634749619601963,
+       0.01816927897113346
+      ],
+      "seedSd": 0.0040835556276831554,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 142,
+      "nDays": 58,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -0.6964537363064267,
+      "ci95": [
+       -1.455569403419323,
+       0.10098943288548705
+      ],
+      "seedSd": 0.5813966661793423,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 357,
+      "nDays": 66,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.012369467787114837,
+      "ci95": [
+       0.011862198602010751,
+       0.01297139642857142
+      ],
+      "seedSd": 0.0005171849612733626,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "intervalMatch": {
+    "nRuns": 7140,
+    "slowPoolMean": 1.391850637978503,
+    "emulatedMeanWeighted": 1.4025634514358538,
+    "relDiffMean": 0.0076968125494485395,
+    "withinFivePercent": true,
+    "slowPoolMedian": 1.2639999999992142,
+    "emulatedMedianOfMedians": 1.3359999999956926
+   },
+   "intervalMatchPoolA": {
+    "nRuns": 7140,
+    "slowPoolMean": 1.3210013010408506,
+    "emulatedMeanWeighted": 1.3327434322602183,
+    "relDiffMean": 0.008888811245012285,
+    "withinFivePercent": true,
+    "slowPoolMedian": 1.2439999999915017,
+    "emulatedMedianOfMedians": 1.1670000000012806
+   }
+  },
+  "A": {
+   "nDrives": 182,
+   "nDays": 38,
+   "fast_to_slow": {
+    "nDriveSeedRuns": 3640,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9728833538347341,
+      "ci95": [
+       0.9710767228541156,
+       0.9747579155021031
+      ],
+      "seedSd": 0.0009921690913154205,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9733023659439067,
+      "ci95": [
+       0.971914206280904,
+       0.9748481228719618
+      ],
+      "seedSd": 0.0016566653296259035,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9724905241824311,
+      "ci95": [
+       0.9701829170322853,
+       0.9747654255112389
+      ],
+      "seedSd": 0.001670288452139007,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9999977510907212,
+      "ci95": [
+       0.9999918643752137,
+       1.0000000000000002
+      ],
+      "seedSd": 1.0057428046128767e-05,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.002666585891740106,
+      "ci95": [
+       0.0011830968004281264,
+       0.0046117692248980584
+      ],
+      "seedSd": 0.0031506171751135305,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.003205274725274724,
+      "ci95": [
+       0.0017421392479392546,
+       0.005188164764092291
+      ],
+      "seedSd": 0.003245960218923753,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0003483042181500017,
+      "ci95": [
+       0.00027121911276435884,
+       0.0004481950948542163
+      ],
+      "seedSd": 3.173530988750773e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 181,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.018772489579865072,
+      "ci95": [
+       -0.008281120535357164,
+       0.04876464364577214
+      ],
+      "seedSd": 0.054804615618486895,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.022664835164835303,
+      "ci95": [
+       0.009318150769994916,
+       0.03453815324698856
+      ],
+      "seedSd": 0.02807544033055146,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.05865384615384617,
+      "ci95": [
+       -0.15507991119725936,
+       0.04177251081680044
+      ],
+      "seedSd": 0.16867918746286947,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_dist_pct": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.11476373626373548,
+      "ci95": [
+       -0.18729984358638663,
+       -0.04596954890796278
+      ],
+      "seedSd": 0.09422542312845775,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.8244230769230774,
+      "ci95": [
+       -2.186573427121194,
+       -1.4703154411764698
+      ],
+      "seedSd": 0.3490041870539353,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 3.2973626373626366,
+      "ci95": [
+       2.5096521417025843,
+       4.229342056962026
+      ],
+      "seedSd": 0.6295645287139112,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.6071087528785589,
+      "ci95": [
+       0.5944218615922569,
+       0.6191401584243841
+      ],
+      "seedSd": 0.0009188011363394336,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 173,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.37699716830069707,
+      "ci95": [
+       0.3562145454431178,
+       0.3935329698955609
+      ],
+      "seedSd": 0.0026270744913453542,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9827143249679426,
+      "ci95": [
+       0.9804634089553219,
+       0.9849230936472538
+      ],
+      "seedSd": 0.001771394315636769,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9728766696484297,
+      "ci95": [
+       0.971066551900619,
+       0.9747531930592819
+      ],
+      "seedSd": 0.0009909591133890037,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -0.00019038461538461185,
+      "ci95": [
+       -0.00044580163853028123,
+       5.833333333333254e-05
+      ],
+      "seedSd": 0.00029895879733483823,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 167,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.25120568387035447,
+      "ci95": [
+       -0.36631014138547247,
+       -0.14684114914035107
+      ],
+      "seedSd": 0.07407496360397117,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 179,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.016630598843477402,
+      "ci95": [
+       0.010468170717513645,
+       0.022996299371270058
+      ],
+      "seedSd": 0.0055021064339724965,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 96,
+      "nDays": 37,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.6404188798052097,
+      "ci95": [
+       -2.529316559595564,
+       -0.7478317641143388
+      ],
+      "seedSd": 0.792461594260234,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.01764862637362637,
+      "ci95": [
+       0.01562546815408085,
+       0.020142844259814375
+      ],
+      "seedSd": 0.001989845993753087,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "fast_to_slower": {
+    "nDriveSeedRuns": 3640,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9069084743295482,
+      "ci95": [
+       0.9039484698083379,
+       0.9097283655822439
+      ],
+      "seedSd": 0.0021409658710176797,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9066253419952032,
+      "ci95": [
+       0.9039455128405196,
+       0.9092686095411945
+      ],
+      "seedSd": 0.0030504721515775177,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9071739148121064,
+      "ci95": [
+       0.9036321455740043,
+       0.9106736240393609
+      ],
+      "seedSd": 0.002973163949283986,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9999550218144201,
+      "ci95": [
+       0.9999031463751913,
+       0.9999848874380329
+      ],
+      "seedSd": 6.526121082264058e-05,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.004435847679861538,
+      "ci95": [
+       0.002129382199313533,
+       0.007039206063315481
+      ],
+      "seedSd": 0.0050042545595412906,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.006495192307692306,
+      "ci95": [
+       0.004104484170962198,
+       0.009447089942226887
+      ],
+      "seedSd": 0.00485211144026554,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0019901138585999996,
+      "ci95": [
+       0.0015734324491154623,
+       0.002514974422995015
+      ],
+      "seedSd": 4.5738545633094826e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 181,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.08404660724367002,
+      "ci95": [
+       0.02194464117021648,
+       0.1465339093203916
+      ],
+      "seedSd": 0.19175101399051006,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.07335164835164792,
+      "ci95": [
+       0.04855228346077198,
+       0.09730234319943563
+      ],
+      "seedSd": 0.06023613169990507,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.8058791208791213,
+      "ci95": [
+       0.5229438291139242,
+       1.0710671027964382
+      ],
+      "seedSd": 0.16742994324619254,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "ev_dist_pct": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.22542582417582432,
+      "ci95": [
+       -0.297830024509802,
+       -0.1517999331550809
+      ],
+      "seedSd": 0.15678845713135067,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -5.1690109890109905,
+      "ci95": [
+       -5.996741790975202,
+       -4.3593265125983
+      ],
+      "seedSd": 0.42336035663762567,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 8.609450549450546,
+      "ci95": [
+       7.095526758595163,
+       10.371841585061443
+      ],
+      "seedSd": 0.9351717776059626,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.3048302113758172,
+      "ci95": [
+       0.29855765060803624,
+       0.3108042439512975
+      ],
+      "seedSd": 0.0005192075449521869,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 173,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.08694216684583025,
+      "ci95": [
+       0.08202348467383402,
+       0.09104176118239998
+      ],
+      "seedSd": 0.0015815192244388466,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9554302527935519,
+      "ci95": [
+       0.9490957512131449,
+       0.9621688317005531
+      ],
+      "seedSd": 0.0020135908051093702,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9069020299828835,
+      "ci95": [
+       0.903941299633817,
+       0.9097205473709974
+      ],
+      "seedSd": 0.00214063742216942,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -6.923076923076577e-05,
+      "ci95": [
+       -0.0004694802405498297,
+       0.0003911851944167408
+      ],
+      "seedSd": 0.00055765391463546,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 167,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.8359006321721884,
+      "ci95": [
+       -0.9978545030065745,
+       -0.7000717272827226
+      ],
+      "seedSd": 0.09504818104047581,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 176,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.026874190048749844,
+      "ci95": [
+       0.010683455284104233,
+       0.042192624825661836
+      ],
+      "seedSd": 0.010572194068164741,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 60,
+      "nDays": 28,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -5.275270240734927,
+      "ci95": [
+       -6.669536296954582,
+       -3.8812592364438143
+      ],
+      "seedSd": 1.434932947822104,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.716479945054945,
+      "ci95": [
+       0.7103211470533556,
+       0.7227447790697675
+      ],
+      "seedSd": 0.003905589785091877,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "fast_to_slow_poolA": {
+    "nDriveSeedRuns": 3640,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9735801720624658,
+      "ci95": [
+       0.9722495741689233,
+       0.9751040171426127
+      ],
+      "seedSd": 0.0016866287535663611,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9735374899058684,
+      "ci95": [
+       0.9721258725618509,
+       0.9750920700120703
+      ],
+      "seedSd": 0.0020866149257366636,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9736201871750809,
+      "ci95": [
+       0.9722897409703348,
+       0.9752279644642919
+      ],
+      "seedSd": 0.0018274199894396555,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.999991004362884,
+      "ci95": [
+       0.9999737373770393,
+       1.0
+      ],
+      "seedSd": 2.3530264192012166e-05,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0014913495380379097,
+      "ci95": [
+       0.0004253048888043649,
+       0.0026162891705259796
+      ],
+      "seedSd": 0.002331925682904495,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0019874725274725276,
+      "ci95": [
+       0.0008761493749999995,
+       0.003189382363770251
+      ],
+      "seedSd": 0.002259724503686013,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00041823837404999993,
+      "ci95": [
+       0.00032432215024012805,
+       0.000535871219035645
+      ],
+      "seedSd": 5.191572676050069e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 181,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.03930019095100117,
+      "ci95": [
+       0.014883805723170732,
+       0.06510298214808205
+      ],
+      "seedSd": 0.05482996570275893,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.020989010989011108,
+      "ci95": [
+       0.0006144059136123862,
+       0.03977019230769194
+      ],
+      "seedSd": 0.026623431372560395,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.06054945054945059,
+      "ci95": [
+       -0.14603316336077857,
+       0.02082563615615169
+      ],
+      "seedSd": 0.12139481982272046,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_dist_pct": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.11566208791208811,
+      "ci95": [
+       -0.1703271830143542,
+       -0.05707617036105222
+      ],
+      "seedSd": 0.10765663688904985,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.6106043956043958,
+      "ci95": [
+       -1.9507597416530769,
+       -1.2722346502892101
+      ],
+      "seedSd": 0.2961818297362233,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 2.7767307692307686,
+      "ci95": [
+       2.0348115530303015,
+       3.721028002699055
+      ],
+      "seedSd": 0.482235911195429,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.6373149792167024,
+      "ci95": [
+       0.623865280563424,
+       0.6500104443215324
+      ],
+      "seedSd": 0.001059612784886899,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 173,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.41513802362323815,
+      "ci95": [
+       0.3912535329750013,
+       0.43396891710870705
+      ],
+      "seedSd": 0.0025176411004793663,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9865497343835867,
+      "ci95": [
+       0.98434040356951,
+       0.9887051327890549
+      ],
+      "seedSd": 0.0006930341521197703,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9735743139904119,
+      "ci95": [
+       0.9722428842269649,
+       0.9751005817402062
+      ],
+      "seedSd": 0.0016876197940686305,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -7.788461538461066e-05,
+      "ci95": [
+       -0.00029842537006578103,
+       0.00013538002130249579
+      ],
+      "seedSd": 0.0002990613234423199,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 167,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.2672312042581503,
+      "ci95": [
+       -0.37710137971346985,
+       -0.16042603859662014
+      ],
+      "seedSd": 0.08756970588653322,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 179,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.016325821125274587,
+      "ci95": [
+       0.011117212255487953,
+       0.022072216202270418
+      ],
+      "seedSd": 0.00409521706310915,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 96,
+      "nDays": 37,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.0099639264942588,
+      "ci95": [
+       -1.7635611881949074,
+       -0.22492821940828958
+      ],
+      "seedSd": 0.5326371620129278,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 182,
+      "nDays": 38,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.012820329670329663,
+      "ci95": [
+       0.012084946780406319,
+       0.013841719011013894
+      ],
+      "seedSd": 0.0009613708851743591,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "intervalMatch": {
+    "nRuns": 3640,
+    "slowPoolMean": 1.391850637978503,
+    "emulatedMeanWeighted": 1.3973090988023542,
+    "relDiffMean": 0.00392172886580644,
+    "withinFivePercent": true,
+    "slowPoolMedian": 1.2639999999992142,
+    "emulatedMedianOfMedians": 1.49299999998766
+   },
+   "intervalMatchPoolA": {
+    "nRuns": 3640,
+    "slowPoolMean": 1.3210013010408506,
+    "emulatedMeanWeighted": 1.3272284645844215,
+    "relDiffMean": 0.004713972301665592,
+    "withinFivePercent": true,
+    "slowPoolMedian": 1.2439999999915017,
+    "emulatedMedianOfMedians": 1.444999999999709
+   }
+  },
+  "B": {
+   "nDrives": 175,
+   "nDays": 29,
+   "fast_to_slow": {
+    "nDriveSeedRuns": 3500,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9777981833112116,
+      "ci95": [
+       0.9744335926462413,
+       0.9807749322782071
+      ],
+      "seedSd": 0.0013988230905124632,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9776814834285693,
+      "ci95": [
+       0.9743972747445222,
+       0.9808032551195327
+      ],
+      "seedSd": 0.0016018997307204077,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.977904364369386,
+      "ci95": [
+       0.9743632865704859,
+       0.9809462933523418
+      ],
+      "seedSd": 0.0019524665490998725,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9999941704558705,
+      "ci95": [
+       0.9999778694351642,
+       1.0
+      ],
+      "seedSd": 2.6070513903457938e-05,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0009830956443365702,
+      "ci95": [
+       0.00014102369374220468,
+       0.0018723789544677983
+      ],
+      "seedSd": 0.001482089967441246,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0009836285714285708,
+      "ci95": [
+       6.475390104495213e-05,
+       0.0019453432852037853
+      ],
+      "seedSd": 0.0014784234093938072,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00024353292709199955,
+      "ci95": [
+       0.00021118287905963945,
+       0.00028604702214987996
+      ],
+      "seedSd": 2.8987081551266258e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.023335808233321324,
+      "ci95": [
+       -0.010453591727017937,
+       0.05538830194424829
+      ],
+      "seedSd": 0.044531128175659254,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.0008000000000006554,
+      "ci95": [
+       -0.017804153726707378,
+       0.01915700640721398
+      ],
+      "seedSd": 0.02513834545986908,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.09068571428571408,
+      "ci95": [
+       -0.1587396767301764,
+       -0.025724122554660195
+      ],
+      "seedSd": 0.11609960537119379,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_dist_pct": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.0786628571428559,
+      "ci95": [
+       -0.13074407205326036,
+       -0.02464483011289511
+      ],
+      "seedSd": 0.1102161803471319,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.226342857142857,
+      "ci95": [
+       -1.5021625049348597,
+       -0.9875435714285717
+      ],
+      "seedSd": 0.21632730899886302,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 1.501914285714283,
+      "ci95": [
+       1.2626961962833874,
+       1.758192729128178
+      ],
+      "seedSd": 0.3379225481526001,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.6929975256010852,
+      "ci95": [
+       0.6873973815571611,
+       0.6988719303355169
+      ],
+      "seedSd": 0.0010719736721593476,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 170,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.47558058333650793,
+      "ci95": [
+       0.46652135143849294,
+       0.48805223043625195
+      ],
+      "seedSd": 0.005076009698611128,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.988261415627523,
+      "ci95": [
+       0.9842993827683836,
+       0.9918524927865756
+      ],
+      "seedSd": 0.0016712496000735838,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9778067937750606,
+      "ci95": [
+       0.9744449104888768,
+       0.9807826389461426
+      ],
+      "seedSd": 0.0013991095090960658,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00024299999999998954,
+      "ci95": [
+       2.9784078615200644e-05,
+       0.00046452879581150396
+      ],
+      "seedSd": 0.00013692487375430225,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 153,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.24072191371675347,
+      "ci95": [
+       -0.29966520859545487,
+       -0.18045638226929134
+      ],
+      "seedSd": 0.06761399498590852,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 173,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.011954621621491109,
+      "ci95": [
+       0.005187156375599024,
+       0.020050627673208407
+      ],
+      "seedSd": 0.00734977092329703,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 46,
+      "nDays": 22,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.2191033459341042,
+      "ci95": [
+       -1.8865719934127256,
+       2.672221623682371
+      ],
+      "seedSd": 1.8607623232833579,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0158602857142857,
+      "ci95": [
+       0.015057742885824009,
+       0.016590627692413217
+      ],
+      "seedSd": 0.0002718594127104482,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "fast_to_slower": {
+    "nDriveSeedRuns": 3500,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9184834645366956,
+      "ci95": [
+       0.912066017067377,
+       0.9247042903344624
+      ],
+      "seedSd": 0.0032498946969731586,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9169724018614296,
+      "ci95": [
+       0.9091708357885327,
+       0.9242701415789876
+      ],
+      "seedSd": 0.004848367411461276,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9198583265347959,
+      "ci95": [
+       0.9142977986890161,
+       0.9256441338600027
+      ],
+      "seedSd": 0.0048928589852677215,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9998542613967588,
+      "ci95": [
+       0.9996797745163558,
+       0.9999597328953964
+      ],
+      "seedSd": 0.00028021414470320795,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0018727323554845673,
+      "ci95": [
+       -0.0005895639461149454,
+       0.004048976945512959
+      ],
+      "seedSd": 0.004771392341705446,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.002714828571428571,
+      "ci95": [
+       0.0005836244809521512,
+       0.004730110839598996
+      ],
+      "seedSd": 0.004838681893378209,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0012800962159440002,
+      "ci95": [
+       0.001092039772060111,
+       0.0015390658081163213
+      ],
+      "seedSd": 5.26846408202163e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.010483847137703855,
+      "ci95": [
+       -0.049137020699401686,
+       0.06585717161893286
+      ],
+      "seedSd": 0.165386673428034,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.05311428571428607,
+      "ci95": [
+       0.03312825868984006,
+       0.07304140481801538
+      ],
+      "seedSd": 0.05129656408155987,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.14439999999999958,
+      "ci95": [
+       -0.36562769587512234,
+       0.10542314181161568
+      ],
+      "seedSd": 0.31492375971985703,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_dist_pct": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.255777142857142,
+      "ci95": [
+       -0.34349964111939296,
+       -0.17653918889611803
+      ],
+      "seedSd": 0.14174137856470193,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -3.725085714285713,
+      "ci95": [
+       -4.212592376387906,
+       -3.2562789205344576
+      ],
+      "seedSd": 0.27144923704471685,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 5.177914285714285,
+      "ci95": [
+       4.550917867851787,
+       5.83727620940687
+      ],
+      "seedSd": 0.37073319638266466,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.35144290249973914,
+      "ci95": [
+       0.3478952177587686,
+       0.35506093339448513
+      ],
+      "seedSd": 0.0008815418625376185,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 170,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.11444190956229304,
+      "ci95": [
+       0.11102034159328811,
+       0.11930402716603988
+      ],
+      "seedSd": 0.0030539669275157708,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9654615591639005,
+      "ci95": [
+       0.954906269686572,
+       0.9746993306603565
+      ],
+      "seedSd": 0.0025448895658580677,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9184949493838834,
+      "ci95": [
+       0.9120735066548089,
+       0.924706568103585
+      ],
+      "seedSd": 0.0032502332449816413,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0004379999999999943,
+      "ci95": [
+       -6.2187352524840715e-06,
+       0.0008410194174757212
+      ],
+      "seedSd": 0.00028081835297647645,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 153,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.8524745824255628,
+      "ci95": [
+       -0.9666821981255803,
+       -0.7524342787821265
+      ],
+      "seedSd": 0.22261446064703003,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 162,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.014038795270119078,
+      "ci95": [
+       -0.0037000736276978203,
+       0.03003501359690954
+      ],
+      "seedSd": 0.007330081928387477,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 22,
+      "nDays": 17,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -4.163764430014428,
+      "ci95": [
+       -8.730505054799698,
+       0.34443291062802467
+      ],
+      "seedSd": 3.1457349577265754,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.6503691428571429,
+      "ci95": [
+       0.6461661290152155,
+       0.6546097060924371
+      ],
+      "seedSd": 0.004905384279562894,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "fast_to_slow_poolA": {
+    "nDriveSeedRuns": 3500,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9780397990803985,
+      "ci95": [
+       0.9750620228460798,
+       0.9806398106155669
+      ],
+      "seedSd": 0.0015537102555782316,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9780915218129979,
+      "ci95": [
+       0.9746995463208961,
+       0.9809941776249265
+      ],
+      "seedSd": 0.0018622639319950977,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9779927384120006,
+      "ci95": [
+       0.9751879227562952,
+       0.9807654008627861
+      ],
+      "seedSd": 0.001980376823835926,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9999766818234815,
+      "ci95": [
+       0.999928228112875,
+       1.0
+      ],
+      "seedSd": 8.113004243192236e-05,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0011340484642451477,
+      "ci95": [
+       0.0001451288050683038,
+       0.002199276010565379
+      ],
+      "seedSd": 0.0014985455090353054,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0012118571428571432,
+      "ci95": [
+       0.00025326596140381606,
+       0.0022533196692552395
+      ],
+      "seedSd": 0.0014610988831336184,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0002878086786120004,
+      "ci95": [
+       0.0002460141504363425,
+       0.0003436489854428138
+      ],
+      "seedSd": 3.959046387999156e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.03942118709882414,
+      "ci95": [
+       -0.0009892933416359995,
+       0.08171335129878682
+      ],
+      "seedSd": 0.07140527357937901,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.007114285714286312,
+      "ci95": [
+       -0.007647223135063763,
+       0.023277298850576365
+      ],
+      "seedSd": 0.02494141793641337,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.03139999999999973,
+      "ci95": [
+       -0.10921356775416229,
+       0.044310075166430506
+      ],
+      "seedSd": 0.14442216134455568,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_dist_pct": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.10684285714285656,
+      "ci95": [
+       -0.1617894243727959,
+       -0.04762697866222674
+      ],
+      "seedSd": 0.10767014252724265,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.0995142857142859,
+      "ci95": [
+       -1.3232291594137306,
+       -0.9039618094178721
+      ],
+      "seedSd": 0.23184855792759243,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 1.2723428571428543,
+      "ci95": [
+       1.0496915306122412,
+       1.499045963655015
+      ],
+      "seedSd": 0.23405221446878988,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.7266802808293709,
+      "ci95": [
+       0.7208406776908691,
+       0.732846448990776
+      ],
+      "seedSd": 0.001478073950874815,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 170,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.5242614185942074,
+      "ci95": [
+       0.5149847097083827,
+       0.5368031468868265
+      ],
+      "seedSd": 0.00562093646785323,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.99041894680183,
+      "ci95": [
+       0.986781303872267,
+       0.9935838330225429
+      ],
+      "seedSd": 0.001100878288299739,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.978049795116516,
+      "ci95": [
+       0.9750729726687811,
+       0.9806464639110405
+      ],
+      "seedSd": 0.0015532662072757408,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00020999999999998925,
+      "ci95": [
+       2.249999999999132e-05,
+       0.00040362903225805194
+      ],
+      "seedSd": 0.00015633971108825132,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 153,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.2752010607705988,
+      "ci95": [
+       -0.3443014125271795,
+       -0.20338743786753588
+      ],
+      "seedSd": 0.104638488527288,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 173,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.010915893418517385,
+      "ci95": [
+       0.005082102916803224,
+       0.017705990753444936
+      ],
+      "seedSd": 0.006119504368538515,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 46,
+      "nDays": 21,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -0.04217160026225556,
+      "ci95": [
+       -1.7616876791285156,
+       1.9120797305630872
+      ],
+      "seedSd": 1.6745525275057083,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 175,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.01190057142857142,
+      "ci95": [
+       0.011317666880758323,
+       0.012416319480102684
+      ],
+      "seedSd": 0.00019999914070706936,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "intervalMatch": {
+    "nRuns": 3500,
+    "slowPoolMean": 1.391850637978503,
+    "emulatedMeanWeighted": 1.4108969661710302,
+    "relDiffMean": 0.013684175351020178,
+    "withinFivePercent": true,
+    "slowPoolMedian": 1.2639999999992142,
+    "emulatedMedianOfMedians": 1.202000000001135
+   },
+   "intervalMatchPoolA": {
+    "nRuns": 3500,
+    "slowPoolMean": 1.3210013010408506,
+    "emulatedMeanWeighted": 1.3414998421540263,
+    "relDiffMean": 0.015517426892028396,
+    "withinFivePercent": true,
+    "slowPoolMedian": 1.2439999999915017,
+    "emulatedMedianOfMedians": 1.1269999999949505
+   }
+  },
+  "B_excl": {
+   "nDrives": 160,
+   "nDays": 29,
+   "fast_to_slow": {
+    "nDriveSeedRuns": 3200,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9775968650443525,
+      "ci95": [
+       0.9741606478641792,
+       0.9806363839373149
+      ],
+      "seedSd": 0.0013049673310877603,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.977417701338229,
+      "ci95": [
+       0.9741347800424828,
+       0.9805484022426495
+      ],
+      "seedSd": 0.0015789483739252867,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9777595176880182,
+      "ci95": [
+       0.9741072125870551,
+       0.9809452432632841
+      ],
+      "seedSd": 0.0018748417730243383,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9999939068973922,
+      "ci95": [
+       0.9999766819129898,
+       1.0000000000000002
+      ],
+      "seedSd": 2.7249183250074186e-05,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00099075695611,
+      "ci95": [
+       0.00014396452959280278,
+       0.0019404156064270902
+      ],
+      "seedSd": 0.0015754186775498427,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0010226874999999993,
+      "ci95": [
+       9.420483812949561e-05,
+       0.002029685779008304
+      ],
+      "seedSd": 0.001575077680571827,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00024849304388999946,
+      "ci95": [
+       0.000216141164609148,
+       0.0002913757998218594
+      ],
+      "seedSd": 2.923100749406821e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.02374412563945664,
+      "ci95": [
+       -0.006127329706944059,
+       0.05325872692858453
+      ],
+      "seedSd": 0.05059122116794576,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.002687500000000678,
+      "ci95": [
+       -0.016124749331549153,
+       0.021061037016875166
+      ],
+      "seedSd": 0.026118955483064695,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.08809374999999983,
+      "ci95": [
+       -0.1630599699502624,
+       -0.013874951254386604
+      ],
+      "seedSd": 0.12668071964043467,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_dist_pct": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.07839374999999846,
+      "ci95": [
+       -0.12988776978417146,
+       -0.02527337707413305
+      ],
+      "seedSd": 0.11708933186466294,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.2573125,
+      "ci95": [
+       -1.5431955829037558,
+       -0.9983955785123975
+      ],
+      "seedSd": 0.2585830172482534,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 1.5282499999999974,
+      "ci95": [
+       1.2899280133928541,
+       1.7830949439368735
+      ],
+      "seedSd": 0.3315919659881626,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.6897495834287565,
+      "ci95": [
+       0.6846347382951975,
+       0.6953150150021882
+      ],
+      "seedSd": 0.001007330488021156,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 155,
+      "nDays": 28,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.47252798276652874,
+      "ci95": [
+       0.4641604319673483,
+       0.4839659702736174
+      ],
+      "seedSd": 0.005029809279669073,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9879989595157019,
+      "ci95": [
+       0.9839444800853744,
+       0.9917754378113743
+      ],
+      "seedSd": 0.0017863508609430256,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9776046987214271,
+      "ci95": [
+       0.9741692281483924,
+       0.9806401714682337
+      ],
+      "seedSd": 0.0013045358548469158,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00021656249999999028,
+      "ci95": [
+       1.390051173990207e-05,
+       0.00043924620015790437
+      ],
+      "seedSd": 0.00013482787821300575,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 141,
+      "nDays": 28,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.21918051630257648,
+      "ci95": [
+       -0.272193796433047,
+       -0.1643141647635854
+      ],
+      "seedSd": 0.07905701749119307,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 158,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.013051579370366858,
+      "ci95": [
+       0.006372778177676644,
+       0.021199801270734467
+      ],
+      "seedSd": 0.007629205692176445,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 41,
+      "nDays": 22,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.3421159490967986,
+      "ci95": [
+       -2.0121580084929747,
+       2.973342761746462
+      ],
+      "seedSd": 2.0130283130945426,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.01577968749999999,
+      "ci95": [
+       0.015067553228021963,
+       0.016446811234058504
+      ],
+      "seedSd": 0.00029930618097043243,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "fast_to_slower": {
+    "nDriveSeedRuns": 3200,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9176415279552396,
+      "ci95": [
+       0.9112044854366371,
+       0.9240743483375137
+      ],
+      "seedSd": 0.0034592056293330214,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9158447267983961,
+      "ci95": [
+       0.9081681754521163,
+       0.9232573441357117
+      ],
+      "seedSd": 0.005129189182448623,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9192727425836112,
+      "ci95": [
+       0.9137109306448511,
+       0.9252466312520582
+      ],
+      "seedSd": 0.005081220851119759,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9998598586400195,
+      "ci95": [
+       0.9996802285723396,
+       0.9999691218201122
+      ],
+      "seedSd": 0.00029659541737303574,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0017625335247456221,
+      "ci95": [
+       -0.0009180465781477493,
+       0.004301770924376436
+      ],
+      "seedSd": 0.005117490264671419,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0026370625000000005,
+      "ci95": [
+       0.0003305218232662186,
+       0.004950391242331288
+      ],
+      "seedSd": 0.005163028352041103,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0013207789752543754,
+      "ci95": [
+       0.0011174247750160488,
+       0.0015887872168098814
+      ],
+      "seedSd": 5.7242910486937694e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.02696810660050462,
+      "ci95": [
+       -0.04082015884852675,
+       0.09275492980317952
+      ],
+      "seedSd": 0.18053565315421718,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.046187500000000284,
+      "ci95": [
+       0.026581831345502464,
+       0.0661238417780918
+      ],
+      "seedSd": 0.0482327058589261,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.16565624999999948,
+      "ci95": [
+       -0.38447278551639164,
+       0.08093558394160628
+      ],
+      "seedSd": 0.3234561938406522,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_dist_pct": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.24773437499999923,
+      "ci95": [
+       -0.3237734382280494,
+       -0.1753925052176508
+      ],
+      "seedSd": 0.13193797117613892,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -3.7535624999999997,
+      "ci95": [
+       -4.2872366998386235,
+       -3.2421064074278347
+      ],
+      "seedSd": 0.27736713717182626,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 5.260374999999998,
+      "ci95": [
+       4.58055312210111,
+       5.962103559390045
+      ],
+      "seedSd": 0.39109071711453086,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.34953130799421933,
+      "ci95": [
+       0.346319538175096,
+       0.3529351228318348
+      ],
+      "seedSd": 0.0008523408509956223,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 155,
+      "nDays": 28,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.11329106927146285,
+      "ci95": [
+       0.11030163540987499,
+       0.11761083578987878
+      ],
+      "seedSd": 0.0031011129918639283,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9649664207340144,
+      "ci95": [
+       0.9541832150039522,
+       0.9746356161460668
+      ],
+      "seedSd": 0.002655336412347599,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.917651488964802,
+      "ci95": [
+       0.9112118081363374,
+       0.9240838759345202
+      ],
+      "seedSd": 0.00345986379257881,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00044624999999999515,
+      "ci95": [
+       -3.129944620251558e-06,
+       0.0008572276320078184
+      ],
+      "seedSd": 0.00017505755632452925,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 141,
+      "nDays": 28,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.8683367342706647,
+      "ci95": [
+       -0.9956528497643935,
+       -0.7563101891201435
+      ],
+      "seedSd": 0.23103072441690695,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 147,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.01582886841692996,
+      "ci95": [
+       -0.0036811974360950813,
+       0.03332825846415303
+      ],
+      "seedSd": 0.007303855838732009,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 21,
+      "nDays": 16,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -4.2230865457294,
+      "ci95": [
+       -8.96830741663942,
+       0.68012924382716
+      ],
+      "seedSd": 3.144233705184247,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.6506968750000001,
+      "ci95": [
+       0.6472067294520547,
+       0.6539938317632281
+      ],
+      "seedSd": 0.003800765753437081,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "fast_to_slow_poolA": {
+    "nDriveSeedRuns": 3200,
+    "keys": {
+     "gross_throughput_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9776855333824682,
+      "ci95": [
+       0.9746864330678562,
+       0.9804105895859211
+      ],
+      "seedSd": 0.00164146811448234,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_discharge_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9776936083868788,
+      "ci95": [
+       0.9743364384271216,
+       0.9807307319390864
+      ],
+      "seedSd": 0.00194275820461853,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "gross_charge_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9776782025405063,
+      "ci95": [
+       0.9748525765916071,
+       0.9805301346864985
+      ],
+      "seedSd": 0.002055462409088989,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "distance_km": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9999817206921765,
+      "ci95": [
+       0.9999309280959893,
+       1.0000000000000002
+      ],
+      "seedSd": 8.174754975019773e-05,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_kwh_corr": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.001175765528187505,
+      "ci95": [
+       8.618760928138841e-05,
+       0.0023374901278095483
+      ],
+      "seedSd": 0.001569802034291364,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "energy_residual_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00126565625,
+      "ci95": [
+       0.0002225370179521276,
+       0.002398064420881631
+      ],
+      "seedSd": 0.0015301627917324034,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "offset_kwh_removed": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.00029989072181250037,
+      "ci95": [
+       0.00025520585921069743,
+       0.00035707519696208097
+      ],
+      "seedSd": 4.2085726529736764e-05,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "net_draw_per100km_corr": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": 0.03660696018831082,
+      "ci95": [
+       -0.007148837627319035,
+       0.08293731834142085
+      ],
+      "seedSd": 0.06464002627570943,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "engine_on_pct": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": 0.0034687500000004355,
+      "ci95": [
+       -0.013272341577901765,
+       0.021683982963344922
+      ],
+      "seedSd": 0.02565304546786435,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "regen_share_of_charge": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.038968749999999754,
+      "ci95": [
+       -0.11110193032015016,
+       0.039514073581560116
+      ],
+      "seedSd": 0.16611122460310962,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_dist_pct": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original) [pp]",
+      "estimate": -0.08321562499999935,
+      "ci95": [
+       -0.14153253856942513,
+       -0.023691992991763437
+      ],
+      "seedSd": 0.10951514606819836,
+      "margin": [
+       -0.5,
+       0.5
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "peak_discharge_kw": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": -1.1485,
+      "ci95": [
+       -1.3833220859945254,
+       -0.9353783856022809
+      ],
+      "seedSd": 0.22411938415778132,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "peak_I_charge": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 1.304874999999998,
+      "ci95": [
+       1.0754743327125984,
+       1.5352893409943702
+      ],
+      "seedSd": 0.23553189037066508,
+      "class": "reported (one-sided bias; negative control)",
+      "movementDetected": true
+     },
+     "n_I_samples": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.7232292760742011,
+      "ci95": [
+       0.7179184824056467,
+       0.7290105336565298
+      ],
+      "seedSd": 0.0015881908516465412,
+      "class": "reported (scaling factor)"
+     },
+     "n_loaded_spread_samples": {
+      "nDrives": 155,
+      "nDays": 28,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.5206924441078555,
+      "ci95": [
+       0.5126102470278974,
+       0.5322356094185287
+      ],
+      "seedSd": 0.005545658138820794,
+      "class": "reported (scaling factor)"
+     },
+     "rf_efc": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9902052591751798,
+      "ci95": [
+       0.9865238206512422,
+       0.9935200398656182
+      ],
+      "seedSd": 0.0011121173439664362,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "fce": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "ratio of sums (emulated / original)",
+      "estimate": 0.9776943011685008,
+      "ci95": [
+       0.9746993960556887,
+       0.9804099758313651
+      ],
+      "seedSd": 0.0016408064656754336,
+      "margin": [
+       0.99,
+       1.01
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "soc_delta_kwh": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0002099999999999904,
+      "ci95": [
+       1.8347727272711362e-05,
+       0.00042206948311868396
+      ],
+      "seedSd": 0.00015294397193950333,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-insensitive within the pre-registered margin"
+     },
+     "ev_kwh_per100km": {
+      "nDrives": 141,
+      "nDays": 28,
+      "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+      "estimate": -0.2654818901306945,
+      "ci95": [
+       -0.3380769109656828,
+       -0.19139071920503717
+      ],
+      "seedSd": 0.09777495334374717,
+      "margin": [
+       -0.003,
+       0.003
+      ],
+      "class": "cadence-sensitive (outside the pre-registered margin)"
+     },
+     "standstill_draw_kw": {
+      "nDrives": 158,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.0116452503886298,
+      "ci95": [
+       0.005840599752168847,
+       0.01878198314755837
+      ],
+      "seedSd": 0.007227748514209482,
+      "class": "reported (no pre-registered margin)"
+     },
+     "vsag_R_pack_mohm": {
+      "nDrives": 41,
+      "nDays": 21,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.16764622626402742,
+      "ci95": [
+       -1.687070226270359,
+       2.1416585460713833
+      ],
+      "seedSd": 1.9290504885710726,
+      "class": "reported (no pre-registered margin)"
+     },
+     "iv_alignment_gap_s": {
+      "nDrives": 160,
+      "nDays": 29,
+      "statistic": "mean per-drive difference (emulated - original)",
+      "estimate": 0.011841562499999993,
+      "ci95": [
+       0.011315653114635156,
+       0.012283242551210423
+      ],
+      "seedSd": 0.0002152518701398064,
+      "class": "reported (no pre-registered margin)"
+     }
+    }
+   },
+   "intervalMatch": {
+    "nRuns": 3200,
+    "slowPoolMean": 1.391850637978503,
+    "emulatedMeanWeighted": 1.4101430923063412,
+    "relDiffMean": 0.013142541181290657,
+    "withinFivePercent": true,
+    "slowPoolMedian": 1.2639999999992142,
+    "emulatedMedianOfMedians": 1.2039999999979045
+   },
+   "intervalMatchPoolA": {
+    "nRuns": 3200,
+    "slowPoolMean": 1.3210013010408506,
+    "emulatedMeanWeighted": 1.3406068691342723,
+    "relDiffMean": 0.014841444953895166,
+    "withinFivePercent": true,
+    "slowPoolMedian": 1.2439999999915017,
+    "emulatedMedianOfMedians": 1.125
+   }
+  }
+ },
+ "slowControlA": {
+  "nDriveSeedRuns": 2000,
+  "keys": {
+   "gross_throughput_kwh": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "ratio of sums (emulated / original)",
+    "estimate": 0.9080372881152948,
+    "ci95": [
+     0.892787265035697,
+     0.9216080698627342
+    ],
+    "seedSd": 0.002935432798675293,
+    "margin": [
+     0.99,
+     1.01
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "gross_discharge_kwh": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "ratio of sums (emulated / original)",
+    "estimate": 0.9082496924906528,
+    "ci95": [
+     0.8916775210062001,
+     0.9230130900698756
+    ],
+    "seedSd": 0.0033793275578273096,
+    "margin": [
+     0.99,
+     1.01
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "gross_charge_kwh": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "ratio of sums (emulated / original)",
+    "estimate": 0.9078409016498639,
+    "ci95": [
+     0.8935954736659155,
+     0.9208343979186736
+    ],
+    "seedSd": 0.005189245938240901,
+    "margin": [
+     0.99,
+     1.01
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "distance_km": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "ratio of sums (emulated / original)",
+    "estimate": 0.9999544709524675,
+    "ci95": [
+     0.9998748978702463,
+     0.9999971684291686
+    ],
+    "seedSd": 0.00014548312776565,
+    "margin": [
+     0.99,
+     1.01
+    ],
+    "class": "cadence-insensitive within the pre-registered margin"
+   },
+   "net_draw_kwh_corr": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original)",
+    "estimate": 0.010425978363011998,
+    "ci95": [
+     0.003146337998909448,
+     0.01684515164767901
+    ],
+    "seedSd": 0.012242327045208548,
+    "margin": [
+     -0.003,
+     0.003
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "energy_residual_kwh": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original)",
+    "estimate": 0.014256300000000001,
+    "ci95": [
+     0.007441539813451157,
+     0.020691091034103413
+    ],
+    "seedSd": 0.012440511315858365,
+    "margin": [
+     -0.003,
+     0.003
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "offset_kwh_removed": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original)",
+    "estimate": 0.003562571636987998,
+    "ci95": [
+     0.0022069428326079756,
+     0.005582188543220225
+    ],
+    "seedSd": 0.00011336899540726358,
+    "margin": [
+     -0.003,
+     0.003
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "net_draw_per100km_corr": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+    "estimate": 0.10668185065713219,
+    "ci95": [
+     -0.014457749515659618,
+     0.2314556667997661
+    ],
+    "seedSd": 0.18616985225699076,
+    "margin": [
+     -0.003,
+     0.003
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "engine_on_pct": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original) [pp]",
+    "estimate": 0.07095000000000057,
+    "ci95": [
+     0.03500000000000064,
+     0.1069602525300294
+    ],
+    "seedSd": 0.056569914823675405,
+    "margin": [
+     -0.5,
+     0.5
+    ],
+    "class": "cadence-insensitive within the pre-registered margin"
+   },
+   "regen_share_of_charge": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original) [pp]",
+    "estimate": 1.6066000000000005,
+    "ci95": [
+     1.1634042582417587,
+     2.069282672684459
+    ],
+    "seedSd": 0.3172952136915698,
+    "margin": [
+     -0.5,
+     0.5
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "ev_dist_pct": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original) [pp]",
+    "estimate": -0.1530300000000019,
+    "ci95": [
+     -0.2489709663120591,
+     -0.05655247966761085
+    ],
+    "seedSd": 0.1737693846816279,
+    "margin": [
+     -0.5,
+     0.5
+    ],
+    "class": "cadence-insensitive within the pre-registered margin"
+   },
+   "peak_discharge_kw": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original)",
+    "estimate": -3.6678999999999995,
+    "ci95": [
+     -4.384795219072165,
+     -2.9581293052952193
+    ],
+    "seedSd": 0.5393066601519126,
+    "class": "reported (one-sided bias; negative control)",
+    "movementDetected": true
+   },
+   "peak_I_charge": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original)",
+    "estimate": 6.455649999999999,
+    "ci95": [
+     4.997582202561875,
+     8.110371626984128
+    ],
+    "seedSd": 0.9264565360327999,
+    "class": "reported (one-sided bias; negative control)",
+    "movementDetected": true
+   },
+   "n_I_samples": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "ratio of sums (emulated / original)",
+    "estimate": 0.5001497948831429,
+    "ci95": [
+     0.4735596664269673,
+     0.5342464046067262
+    ],
+    "seedSd": 0.0008655714676244074,
+    "class": "reported (scaling factor)"
+   },
+   "n_loaded_spread_samples": {
+    "nDrives": 97,
+    "nDays": 58,
+    "statistic": "ratio of sums (emulated / original)",
+    "estimate": 0.21924486594306555,
+    "ci95": [
+     0.2030856645480891,
+     0.23881821839431364
+    ],
+    "seedSd": 0.0044250392784652235,
+    "class": "reported (scaling factor)"
+   },
+   "rf_efc": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "ratio of sums (emulated / original)",
+    "estimate": 0.9546724156633041,
+    "ci95": [
+     0.9489491800939123,
+     0.9604727067790152
+    ],
+    "seedSd": 0.002867737820959497,
+    "margin": [
+     0.99,
+     1.01
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "fce": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "ratio of sums (emulated / original)",
+    "estimate": 0.908037075905463,
+    "ci95": [
+     0.8927912502039652,
+     0.921610556389355
+    ],
+    "seedSd": 0.0029354465973584847,
+    "margin": [
+     0.99,
+     1.01
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "soc_delta_kwh": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original)",
+    "estimate": -0.0002677499999999976,
+    "ci95": [
+     -0.0007339298717059634,
+     0.00017687859980139355
+    ],
+    "seedSd": 0.0005092628186124064,
+    "margin": [
+     -0.003,
+     0.003
+    ],
+    "class": "cadence-insensitive within the pre-registered margin"
+   },
+   "ev_kwh_per100km": {
+    "nDrives": 90,
+    "nDays": 56,
+    "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+    "estimate": -0.708893274853801,
+    "ci95": [
+     -0.924930901856764,
+     -0.5110585296220174
+    ],
+    "seedSd": 0.1584963379704504,
+    "margin": [
+     -0.003,
+     0.003
+    ],
+    "class": "cadence-sensitive (outside the pre-registered margin)"
+   },
+   "standstill_draw_kw": {
+    "nDrives": 92,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original)",
+    "estimate": 0.03793090707956436,
+    "ci95": [
+     0.017833742705740226,
+     0.060195693630712505
+    ],
+    "seedSd": 0.013868742371376159,
+    "class": "reported (no pre-registered margin)"
+   },
+   "vsag_R_pack_mohm": {
+    "nDrives": 37,
+    "nDays": 27,
+    "statistic": "mean per-drive difference (emulated - original)",
+    "estimate": -1.9760224434961307,
+    "ci95": [
+     -3.477659226273487,
+     -0.35364478979232783
+    ],
+    "seedSd": 1.4560069592614522,
+    "class": "reported (no pre-registered margin)"
+   },
+   "iv_alignment_gap_s": {
+    "nDrives": 100,
+    "nDays": 58,
+    "statistic": "mean per-drive difference (emulated - original)",
+    "estimate": 0.35025799999999996,
+    "ci95": [
+     0.2778539650493421,
+     0.4256645047169811
+    ],
+    "seedSd": 0.018368337345609297,
+    "class": "reported (no pre-registered margin)"
+   }
+  }
+ },
+ "noNewDataControl": {
+  "nDrives": 130,
+  "fast_to_slow": {
+   "nDriveSeedRuns": 2600,
+   "keys": {
+    "gross_throughput_kwh": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9741167061913416,
+     "ci95": [
+      0.9728475196305763,
+      0.975532539729406
+     ],
+     "seedSd": 0.0014929081894083673,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "gross_discharge_kwh": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.974258514918848,
+     "ci95": [
+      0.9730190447382875,
+      0.9755281964581735
+     ],
+     "seedSd": 0.0018383073954170801,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "gross_charge_kwh": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9739842014284554,
+     "ci95": [
+      0.9725056796240357,
+      0.9757068454448252
+     ],
+     "seedSd": 0.0019863919803710167,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "distance_km": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9999567847882451,
+     "ci95": [
+      0.9999275402497928,
+      0.9999841015878429
+     ],
+     "seedSd": 8.554132864833257e-05,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "net_draw_kwh_corr": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.0019449955098823045,
+     "ci95": [
+      0.0005317140941316585,
+      0.0035462156482308437
+     ],
+     "seedSd": 0.00270830522531078,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "energy_residual_kwh": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.0024519615384615365,
+     "ci95": [
+      0.0008252278482638147,
+      0.004249904283766776
+     ],
+     "seedSd": 0.002813177598640879,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "offset_kwh_removed": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.00032119679780999926,
+     "ci95": [
+      0.00025590264312365184,
+      0.00039934587667255097
+     ],
+     "seedSd": 2.8335149535414693e-05,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "net_draw_per100km_corr": {
+     "nDrives": 129,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+     "estimate": 0.03392795127941275,
+     "ci95": [
+      -0.013243211450096172,
+      0.08200299263011007
+     ],
+     "seedSd": 0.12039813398769142,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "engine_on_pct": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original) [pp]",
+     "estimate": 0.025269230769231127,
+     "ci95": [
+      0.01205534857287277,
+      0.03796035344827642
+     ],
+     "seedSd": 0.03479912995543938,
+     "margin": [
+      -0.5,
+      0.5
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "regen_share_of_charge": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original) [pp]",
+     "estimate": 0.04723076923076914,
+     "ci95": [
+      -0.03364469997266303,
+      0.1160072847682114
+     ],
+     "seedSd": 0.17711455929157516,
+     "margin": [
+      -0.5,
+      0.5
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "ev_dist_pct": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original) [pp]",
+     "estimate": -0.0979384615384611,
+     "ci95": [
+      -0.16500365853658475,
+      -0.02306961805555491
+     ],
+     "seedSd": 0.1014889942071967,
+     "margin": [
+      -0.5,
+      0.5
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "peak_discharge_kw": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": -1.9392307692307695,
+     "ci95": [
+      -2.3335226851851854,
+      -1.5399974489795925
+     ],
+     "seedSd": 0.3060558710440964,
+     "class": "reported (one-sided bias; negative control)",
+     "movementDetected": true
+    },
+    "peak_I_charge": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 3.247038461538461,
+     "ci95": [
+      2.26536108468737,
+      4.45309483975005
+     ],
+     "seedSd": 0.8318850384650808,
+     "class": "reported (one-sided bias; negative control)",
+     "movementDetected": true
+    },
+    "n_I_samples": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.5954137054027715,
+     "ci95": [
+      0.5849627421460084,
+      0.604899774515023
+     ],
+     "seedSd": 0.0007860720460542976,
+     "class": "reported (scaling factor)"
+    },
+    "n_loaded_spread_samples": {
+     "nDrives": 123,
+     "nDays": 26,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.3591837547642717,
+     "ci95": [
+      0.34070129839249236,
+      0.3792862469250101
+     ],
+     "seedSd": 0.0037818497863432994,
+     "class": "reported (scaling factor)"
+    },
+    "rf_efc": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9850074589756339,
+     "ci95": [
+      0.9833497697091953,
+      0.9866443026137138
+     ],
+     "seedSd": 0.0017175956203817862,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "fce": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9741115208933478,
+     "ci95": [
+      0.9728406622446234,
+      0.9755198232220945
+     ],
+     "seedSd": 0.001494651078788721,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "soc_delta_kwh": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": -0.0001857692307692282,
+     "ci95": [
+      -0.0005798567924267532,
+      0.00017647471137988033
+     ],
+     "seedSd": 0.0005396575785501184,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "ev_kwh_per100km": {
+     "nDrives": 121,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+     "estimate": -0.27484384515006544,
+     "ci95": [
+      -0.4225205052120669,
+      -0.14401347176009968
+     ],
+     "seedSd": 0.10360427305324629,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "standstill_draw_kw": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.015399654679685624,
+     "ci95": [
+      0.008728188959545738,
+      0.022165423994285297
+     ],
+     "seedSd": 0.005636236038711802,
+     "class": "reported (no pre-registered margin)"
+    },
+    "vsag_R_pack_mohm": {
+     "nDrives": 73,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": -1.0171570010715503,
+     "ci95": [
+      -2.488973515808996,
+      0.7305142915882679
+     ],
+     "seedSd": 0.9531057344253303,
+     "class": "reported (no pre-registered margin)"
+    },
+    "iv_alignment_gap_s": {
+     "nDrives": 130,
+     "nDays": 26,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.01873807692307692,
+     "ci95": [
+      0.016778171717171712,
+      0.02088023911691542
+     ],
+     "seedSd": 0.0034209655272431656,
+     "class": "reported (no pre-registered margin)"
+    }
+   }
+  },
+  "note": "the 130 drives of the M379b study re-run at the current code with the legacy per-drive seeds; compare with analyses/M379_cadence_sensitivity.json",
+  "maxAbsEstimateDiffVsM379": 2.3666659896295905e-05,
+  "maxSeedSdM379": 0.9531057344253303
+ },
+ "nearest": {
+  "A": {
+   "nDriveSeedRuns": 150,
+   "keys": {
+    "gross_throughput_kwh": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.975675757637022,
+     "ci95": [
+      0.9734185441262587,
+      0.9773776934130322
+     ],
+     "seedSd": 0.0030612282147154035,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "gross_discharge_kwh": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.975248657276702,
+     "ci95": [
+      0.9728231650740345,
+      0.9770553903266189
+     ],
+     "seedSd": 0.003787891110706865,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "gross_charge_kwh": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9760796770434331,
+     "ci95": [
+      0.972886599676789,
+      0.9789247766445297
+     ],
+     "seedSd": 0.0033598133968219504,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "distance_km": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "seedSd": 0.0,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "net_draw_kwh_corr": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.00033765196498666914,
+     "ci95": [
+      -0.0032050032271506504,
+      0.0044320765463848
+     ],
+     "seedSd": 0.004844834542762055,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "energy_residual_kwh": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.0006946666666666671,
+     "ci95": [
+      -0.0028565892857142865,
+      0.004853249999999999
+     ],
+     "seedSd": 0.004844021286309776,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "offset_kwh_removed": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.00035701470168,
+     "ci95": [
+      0.00021705836501322676,
+      0.0005657243654459083
+     ],
+     "seedSd": 0.0001050915135295819,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "net_draw_per100km_corr": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+     "estimate": -0.11604980747326214,
+     "ci95": [
+      -0.2836651588538459,
+      0.015813812068722472
+     ],
+     "seedSd": 0.0674598192890757,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "engine_on_pct": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original) [pp]",
+     "estimate": 0.04200000000000106,
+     "ci95": [
+      -0.0033333333333325603,
+      0.08758885941644767
+     ],
+     "seedSd": 0.037386866380826604,
+     "margin": [
+      -0.5,
+      0.5
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "regen_share_of_charge": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original) [pp]",
+     "estimate": -0.1613333333333339,
+     "ci95": [
+      -0.4200000000000004,
+      0.21655793103448204
+     ],
+     "seedSd": 0.323475913580388,
+     "margin": [
+      -0.5,
+      0.5
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "ev_dist_pct": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original) [pp]",
+     "estimate": -0.03379999999999991,
+     "ci95": [
+      -0.1924576302729529,
+      0.1915471428571424
+     ],
+     "seedSd": 0.15867920118556442,
+     "margin": [
+      -0.5,
+      0.5
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "peak_discharge_kw": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": -1.0213333333333332,
+     "ci95": [
+      -1.4176928571428578,
+      -0.6938448275862066
+     ],
+     "seedSd": 0.3916957436015301,
+     "class": "reported (one-sided bias; negative control)",
+     "movementDetected": true
+    },
+    "peak_I_charge": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 3.0713333333333335,
+     "ci95": [
+      1.2055043103448266,
+      5.909722222222223
+     ],
+     "seedSd": 0.5154588031819595,
+     "class": "reported (one-sided bias; negative control)",
+     "movementDetected": true
+    },
+    "n_I_samples": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.6303799899181449,
+     "ci95": [
+      0.5908556682051197,
+      0.6690577061334666
+     ],
+     "seedSd": 0.0010578297384253518,
+     "class": "reported (scaling factor)"
+    },
+    "n_loaded_spread_samples": {
+     "nDrives": 28,
+     "nDays": 21,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.43350434976578184,
+     "ci95": [
+      0.35724754478444415,
+      0.498128080488859
+     ],
+     "seedSd": 0.007882749146037848,
+     "class": "reported (scaling factor)"
+    },
+    "rf_efc": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9816066066066065,
+     "ci95": [
+      0.9770583311243037,
+      0.9849109166478366
+     ],
+     "seedSd": 0.003052129859271889,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "fce": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9756758477949373,
+     "ci95": [
+      0.9734247904355406,
+      0.9773746370649555
+     ],
+     "seedSd": 0.003055116044374938,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "soc_delta_kwh": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 1.3877787807814458e-18,
+     "ci95": [
+      0.0,
+      3.581364595565021e-18
+     ],
+     "seedSd": 0.0,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "ev_kwh_per100km": {
+     "nDrives": 27,
+     "nDays": 21,
+     "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+     "estimate": -0.24888888888888877,
+     "ci95": [
+      -0.5679407407407404,
+      0.09361199999999978
+     ],
+     "seedSd": 0.08982378725706039,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "standstill_draw_kw": {
+     "nDrives": 29,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.01931034482758623,
+     "ci95": [
+      0.0036104885057471545,
+      0.037308333333333346
+     ],
+     "seedSd": 0.008086923723833492,
+     "class": "reported (no pre-registered margin)"
+    },
+    "vsag_R_pack_mohm": {
+     "nDrives": 18,
+     "nDays": 16,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": -0.8085555555555525,
+     "ci95": [
+      -2.845949999999997,
+      1.2544806985294148
+     ],
+     "seedSd": 1.7122425378202697,
+     "class": "reported (no pre-registered margin)"
+    },
+    "iv_alignment_gap_s": {
+     "nDrives": 30,
+     "nDays": 22,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.013013333333333337,
+     "ci95": [
+      0.01150909090909091,
+      0.014961574074074075
+     ],
+     "seedSd": 0.0006243218543169691,
+     "class": "reported (no pre-registered margin)"
+    }
+   }
+  },
+  "B": {
+   "nDriveSeedRuns": 150,
+   "keys": {
+    "gross_throughput_kwh": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9819663403235823,
+     "ci95": [
+      0.9792664800888063,
+      0.9856487735842282
+     ],
+     "seedSd": 0.00246395566522652,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "gross_discharge_kwh": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9833871549475344,
+     "ci95": [
+      0.9796425732030675,
+      0.9880133979670411
+     ],
+     "seedSd": 0.0042227915301740375,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "gross_charge_kwh": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9808464076270568,
+     "ci95": [
+      0.9764528735915974,
+      0.9851939033690489
+     ],
+     "seedSd": 0.00451821052370307,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "distance_km": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "seedSd": 0.0,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "net_draw_kwh_corr": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.0028297246912266697,
+     "ci95": [
+      0.0008807154584901816,
+      0.004742340842932749
+     ],
+     "seedSd": 0.0033467842463971,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "energy_residual_kwh": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.002914666666666667,
+     "ci95": [
+      0.0010382729468599043,
+      0.004788219691119691
+     ],
+     "seedSd": 0.0033928328052594114,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "offset_kwh_removed": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.00022494197544000068,
+     "ci95": [
+      0.0001561462411129311,
+      0.00029953401708457503
+     ],
+     "seedSd": 3.748718150538918e-05,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "net_draw_per100km_corr": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+     "estimate": 0.10540576322375395,
+     "ci95": [
+      -0.07052772175481636,
+      0.23560454296850833
+     ],
+     "seedSd": 0.1936437727610416,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "engine_on_pct": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original) [pp]",
+     "estimate": 0.0033333333333313677,
+     "ci95": [
+      -0.05612903225806596,
+      0.0554299539170492
+     ],
+     "seedSd": 0.04606758320361787,
+     "margin": [
+      -0.5,
+      0.5
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "regen_share_of_charge": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original) [pp]",
+     "estimate": -0.1959999999999999,
+     "ci95": [
+      -0.343209285714286,
+      -0.07333333333333317
+     ],
+     "seedSd": 0.19665819190779832,
+     "margin": [
+      -0.5,
+      0.5
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "ev_dist_pct": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original) [pp]",
+     "estimate": 0.07720000000000032,
+     "ci95": [
+      -0.04491664516129011,
+      0.21914764705882497
+     ],
+     "seedSd": 0.22837233243591917,
+     "margin": [
+      -0.5,
+      0.5
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "peak_discharge_kw": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": -1.1900000000000002,
+     "ci95": [
+      -2.1318581871345033,
+      -0.45499456521739223
+     ],
+     "seedSd": 0.8558718751464301,
+     "class": "reported (one-sided bias; negative control)",
+     "movementDetected": true
+    },
+    "peak_I_charge": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 1.140666666666666,
+     "ci95": [
+      0.6881230158730135,
+      1.5731615079365084
+     ],
+     "seedSd": 0.28929416017457227,
+     "class": "reported (one-sided bias; negative control)",
+     "movementDetected": true
+    },
+    "n_I_samples": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.7480617020047372,
+     "ci95": [
+      0.7382618732302313,
+      0.7577581408360282
+     ],
+     "seedSd": 0.00406315938462248,
+     "class": "reported (scaling factor)"
+    },
+    "n_loaded_spread_samples": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.5651639344262296,
+     "ci95": [
+      0.5440126983214684,
+      0.5821353187664472
+     ],
+     "seedSd": 0.01287024138574828,
+     "class": "reported (scaling factor)"
+    },
+    "rf_efc": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9909863317325454,
+     "ci95": [
+      0.9883349519263731,
+      0.9941432229833044
+     ],
+     "seedSd": 0.003151936314399933,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "fce": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "ratio of sums (emulated / original)",
+     "estimate": 0.9820144108329713,
+     "ci95": [
+      0.9793017376723933,
+      0.9857057483156697
+     ],
+     "seedSd": 0.0024800459752434066,
+     "margin": [
+      0.99,
+      1.01
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "soc_delta_kwh": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.00013999999999999945,
+     "ci95": [
+      -0.0003937499999999994,
+      0.0008399999999999974
+     ],
+     "seedSd": 0.00019170289512680788,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-insensitive within the pre-registered margin"
+    },
+    "ev_kwh_per100km": {
+     "nDrives": 24,
+     "nDays": 15,
+     "statistic": "mean per-drive difference (emulated - original) [kWh/100km]",
+     "estimate": -0.12366666666666615,
+     "ci95": [
+      -0.3362619565217391,
+      0.0785655652173919
+     ],
+     "seedSd": 0.27815603759400936,
+     "margin": [
+      -0.003,
+      0.003
+     ],
+     "class": "cadence-sensitive (outside the pre-registered margin)"
+    },
+    "standstill_draw_kw": {
+     "nDrives": 29,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.011931034482758595,
+     "ci95": [
+      -0.004188368055555594,
+      0.03599999999999995
+     ],
+     "seedSd": 0.01647499368066307,
+     "class": "reported (no pre-registered margin)"
+    },
+    "vsag_R_pack_mohm": {
+     "n": 2,
+     "note": "too few paired drives"
+    },
+    "iv_alignment_gap_s": {
+     "nDrives": 30,
+     "nDays": 17,
+     "statistic": "mean per-drive difference (emulated - original)",
+     "estimate": 0.010966666666666661,
+     "ci95": [
+      0.009442846320346318,
+      0.012457142857142852
+     ],
+     "seedSd": 0.0002981423969999718,
+     "class": "reported (no pre-registered margin)"
+    }
+   }
+  }
+ },
+ "classChangesVersusM379": {
+  "ALL": {
+   "net_draw_kwh_corr": {
+    "m379": "cadence-sensitive (outside the pre-registered margin)",
+    "m867": "cadence-insensitive within the pre-registered margin"
+   }
+  },
+  "A": {},
+  "B": {
+   "net_draw_kwh_corr": {
+    "m379": "cadence-sensitive (outside the pre-registered margin)",
+    "m867": "cadence-insensitive within the pre-registered margin"
+   },
+   "energy_residual_kwh": {
+    "m379": "cadence-sensitive (outside the pre-registered margin)",
+    "m867": "cadence-insensitive within the pre-registered margin"
+   }
+  },
+  "B_excl": {
+   "net_draw_kwh_corr": {
+    "m379": "cadence-sensitive (outside the pre-registered margin)",
+    "m867": "cadence-insensitive within the pre-registered margin"
+   },
+   "energy_residual_kwh": {
+    "m379": "cadence-sensitive (outside the pre-registered margin)",
+    "m867": "cadence-insensitive within the pre-registered margin"
+   }
+  }
+ },
+ "flagsAcrossSets": {
+  "net_draw_kwh_corr": {
+   "ALL": "cadence-insensitive within the pre-registered margin",
+   "A": "cadence-sensitive (outside the pre-registered margin)",
+   "B": "cadence-insensitive within the pre-registered margin",
+   "B_excl": "cadence-insensitive within the pre-registered margin"
+  },
+  "energy_residual_kwh": {
+   "ALL": "cadence-sensitive (outside the pre-registered margin)",
+   "A": "cadence-sensitive (outside the pre-registered margin)",
+   "B": "cadence-insensitive within the pre-registered margin",
+   "B_excl": "cadence-insensitive within the pre-registered margin"
+  }
+ },
+ "headlineQuarterRule": {
+  "headlineKpi": "EnergyIntensity.all (kWh/100km, canonical-clean)",
+  "ciHalfWidth": 1.8722795077285568,
+  "quarter": 0.4680698769321392,
+  "ALL": {
+   "shift": 0.02101569397412025,
+   "shiftBelowQuarter": true
+  },
+  "B": {
+   "shift": 0.023335808233321324,
+   "shiftBelowQuarter": true
+  }
+ },
+ "strata": {
+  "rule": "stratum B = the raw header contains '[VCM] Motor Power Consumption (%)', else A",
+  "nA": 182,
+  "nB": 175,
+  "nBExcl": 160,
+  "calendarDiscordantDrives": [],
+  "daysSplitAcrossStrata": [
+   "2026-11-03"
+  ],
+  "periodMedianS": {
+   "A": 0.8165,
+   "B": 0.945
+  },
+  "transitionDrivesWithG01InB": [
+   "2026-11-03 15-07-48",
+   "2026-11-03 15-23-37",
+   "2026-11-03 19-55-57"
+  ]
+ },
+ "pools": {
+  "primary": {
+   "nDrives": 40,
+   "meanLt5": 1.391850637978503,
+   "medianLt5": 1.2639999999992142
+  },
+  "sens": {
+   "nDrives": 40,
+   "meanLt5": 1.3210013010408506,
+   "medianLt5": 1.2439999999915017
+  }
+ },
+ "meta": {
+  "milestone": "M867",
+  "specSha256": "92ff087507b5c43488bb3a2cfee98e3c95f22cad1896240d529099b7d652fc0c",
+  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "bootstrap": {
+   "draws": 4000,
+   "seed": 42,
+   "unit": "calendar day"
+  },
+  "nStudyDrives": 357,
+  "nStudyDays": 66,
+  "nControlSlowA": 100,
+  "scriptSha256": {
+   "cadence_refresh.py": "c676182789cad014",
+   "cadence_sensitivity.py": "b32a84a1b4056ced",
+   "cadence_emulate.py": "ae770fc825a97829"
+  },
+  "runtimeS": 4962,
+  "nTaskErrors": 0,
+  "errors": [],
+  "limits": [
+   "emulated sampling sensitivity, not a cadence or PID-set effect; fast -> slow direction only",
+   "A and B differ in emulation dose (native about 0.82 s versus 0.95 s, same target) and in conditions (season, drive mix): an A versus B difference is not a PID-set effect",
+   "keys of analyze_bytes only; the generator / traction path and the fuel keys are not covered",
+   "about 20 keys x 4 sets x 2 doses: flags are escalations, not findings"
+  ]
+ }
+}
