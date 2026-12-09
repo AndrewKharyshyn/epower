@@ -1,6 +1,15 @@
-# M874 spec, Rev 1 (draft, 2026-12-09): four stale state-machine clauses in the cohort payload copies and two cosmetic layout leftovers; wording- and layout-only milestone
+# M874 spec, Rev 2 (2026-12-09; Director wording review of Rev 1: accept with changes, rulings Q1-Q4 and required changes applied; Rev 1 was a draft): four stale state-machine clauses in the cohort payload copies and two cosmetic layout leftovers; wording- and layout-only milestone
 
 Class: wording/structure only (new-analysis skill: spec and Director wording review; no new estimator, no new figure, no blind audit). `needs_andrii_signoff: false` (no article figure).
+
+## Rev 1 -> Rev 2 changes (Director wording review)
+
+- Q1 accepted: verbatim reuse of `_ESM_OFF_CLAUSE` on the four non-strict cohort leaves; the splice asserts `count(FORMER) == 1` per leaf and that the stored header is the non-strict one; the `strict_off` sentence is never used.
+- Q2: the `off rpm<400; low 400-1400` header is out of scope; recorded as a follow-up in `docs/open_items.md` (own milestone; first check `analyses/M845_site_classification.json` whether the state machine is a separate construct).
+- Q3: rule `M874-esm-off-clause-former` is added regardless (the "not added if already covered" branch is dropped); the M858 rule (`language_gate.py` line 420) targets RPM-distribution wording; exemption only for strings that literally contain "former" or "sensitivity".
+- Q4: B1 order fixed: (i) alternating offsets; (ii) hide the smaller-n label only if (i) fails the minimum-distance check on real data, deterministic rule; (iii) last resort. Non-default-view check that every value stays in DOM text added.
+- 2.1: the claim that semantic gate A2 does not see the copies is dropped (A2 scans payload string values; the miss happened because no rule covered the former clause).
+- 5.7: CHANGELOG rationale says "replaced with the M858 clause", never "corrected" or "error".
 
 ## 1. Owner request (verbatim, chat 2026-12-09)
 
@@ -18,7 +27,7 @@ The OLD clause `Pooled "off" matches rpmDistribution.pooledPct[0] and evTraction
 3. `seasonalCharts.charts.EngineStateMachine.data.shoulder.methodology`
 4. `seasonalCharts.charts.EngineStateMachine.data.cold.methodology`
 
-M858 (spec `analyses/M858_spec.md` Rev 3, deviation 1, gate A6) rewrote only the top-level `engineStateMachine.methodology` (`tools/m858_rpm_dist_refresh.py` line 268-269). The four cohort copies are not rendered in any tab dump (the semantic gate A2 does not see them), so the miss was silent. The clause is false on the current basis (the gap versus `rpmDistribution.pooledPct[0]` exceeds the pre-registered 0.1 pp; the occupancy chart is on the engine-off proxy rpm <= 400, 1 Hz pipeline grid, the state machine on its own state grid).
+M858 (spec `analyses/M858_spec.md` Rev 3, deviation 1, gate A6) rewrote only the top-level `engineStateMachine.methodology` (`tools/m858_rpm_dist_refresh.py` line 268-269). The four cohort copies are not rendered in any tab dump (the semantic gate A2 does not see them), so the miss was silent: no language rule covered the former clause (the semantic gate A2 scans payload string values, but only for rules that exist). The clause is false on the current basis (the gap versus `rpmDistribution.pooledPct[0]` exceeds the pre-registered 0.1 pp; the occupancy chart is on the engine-off proxy rpm <= 400, 1 Hz pipeline grid, the state machine on its own state grid).
 
 ### 2.2 Change (verbatim, no new wording)
 
@@ -39,9 +48,9 @@ The cohort copies are produced by `_engine_state_machine()` (`compute_summary_ar
 
 A regression test `tests/synthetic/test_m874_esm_clause.py` (one line in the CI python list, M563) asserts: no payload string anywhere contains the former clause (regex on the normalised form); the four cohort leaves contain the M858 clause verbatim; the builder constant is the single source.
 
-### 2.5 Language gate
+### 2.5 Language gate (Director ruling Q3)
 
-`language_gate.py` rule `M858-...` was checked by grep (`Pooled off matches`): the existing M858 rule text covers the RPM-distribution wording, not this clause. Add rule `M874-esm-off-clause-former` (scope: payload string values, dom, jsx; OLD normalised forms: "pooled off matches rpmdistribution pooledpct 0 and evtraction evpcttime", "independent pooled computations over the same classified seconds"), ledger id M874, context exemption for strings labelled "former"/"sensitivity" (the M845/M858 pattern). If a grep at run time shows an existing rule already forbids the normalised form, the new rule is not added and the milestone records which rule covers it (the script reports which). The new rule is run against the rewritten payload and must report zero hits.
+Add rule `M874-esm-off-clause-former` to `language_gate.py` unconditionally (scope: payload string values, dom, jsx; OLD normalised forms: "pooled off matches rpmdistribution pooledpct 0 and evtraction evpcttime", "independent pooled computations over the same classified seconds"; ledger id M874). The M858 rule at line 420 targets RPM-distribution wording and is not relied on. Context exemption only for strings that literally contain "former" or "sensitivity". The rule must report 0 hits on the rewritten payload and on the rebuilt dashboard.
 
 ## 3. Part B: layout-only display tweaks in `xtrail_summary.jsx`
 
@@ -49,7 +58,7 @@ No new content, no `S.*` key change, no payload change, default-view text unchan
 
 ### 3.1 B1: RegenV2Panel, "Both (side by side)" value labels at the right end
 
-`RegenV2Panel` (line 3600; stratum buttons line 3590 region). In the side-by-side view the value labels of the two strata collide for the last speed bins (110-120 and 120-130 km/h). Fix, in order of preference, chosen by the implementer and recorded: (i) place the slow-polled label above and the fast-polled label below the point (alternating offsets) in the side-by-side view only; (ii) if two labels are closer than a minimum vertical distance (computed from the plotted y positions, constant named in code), hide the label of the stratum with the smaller n (the value stays in the `<title>` tooltip and the table); (iii) font size reduction only as a last resort and not below the smallest size already used in the panel. The single-stratum views and the compiled view are not changed. No value is dropped from the DOM text of the default view: hidden labels remain available as `<title>` text, so tab text dumps keep every number.
+`RegenV2Panel` (line 3600). In the side-by-side view the value labels of the two strata collide for the last speed bins (110-120 and 120-130 km/h). Fixed order (Director ruling Q4): (i) alternating label offsets (slow-polled label above, fast-polled below the point), side-by-side view only; (ii) only if (i) fails the minimum-distance check on real data: hide the label of the stratum with the smaller n, a fixed deterministic rule (smaller n hidden; ties: fast-polled hidden), the value stays in the `<title>` tooltip and the table, no new caption, both strata stay drawn, no contrast implied; (iii) smaller font as a last resort, not below the smallest size already used in the panel. Single-stratum and compiled views are unchanged. Non-default-view check (script): in the side-by-side view every value label's number is present in DOM text (visible `<text>`, `<title>` or table) for both strata and all bins.
 
 ### 3.2 B2: AmbientSequenceLines, clipped last x label
 
@@ -71,7 +80,7 @@ Re-verify by grep before coding (no list is final):
 3. Builder assertion of 2.4 passes (no code change) or the code change is reported and approved.
 4. Language gate: new or covering rule reports 0 hits on the rewritten payload and on the rebuilt dashboard; `semantic_gate.py` A2 green.
 5. `node build_html.js` succeeds; `node validate_jsdom.js` (300 ms per tab) green; default-view tab dumps byte-identical to the pre-change dumps for every tab (script diff). Regen side-by-side and Ambient label checks of section 4 pass.
-6. `python tests/synthetic/test_encoding_guard.py`, `python tools/ci_local.py`, `python release_check.py` green; CHANGELOG `M874` entry via `tools/changelog_draft.py` (the model writes only the rationale line).
+6. `python tests/synthetic/test_encoding_guard.py`, `python tools/ci_local.py`, `python release_check.py` green; CHANGELOG `M874` entry via `tools/changelog_draft.py` (the model writes only the rationale line; the rationale says "replaced with the M858 clause", never "corrected" or "error").
 7. Dashboard change rule (CLAUDE.md): the rebuilt `xtrail_dashboard.html` is presented (one line: layout-only, no `S.*` binding changed; the two charts named) and committed with `xtrail_summary.jsx`, `summary_arrays.json`, `cohort_arrays.json` on the branch; the agent opens and merges the PR on a green `release-gate`.
 
 ## 6. What cannot be known before running
@@ -85,7 +94,7 @@ Re-verify by grep before coding (no list is final):
 ## 7. Director questions (wording only)
 
 - Q1: Is applying `_ESM_OFF_CLAUSE` verbatim to the four cohort copies (no cohort-specific rewording) accepted as within the M858 ratification, so that no new Director wording decision is needed beyond this review?
-- Q2: The same four strings still open with the state definition `off rpm<400; low 400-1400; ...` (non-strict `<`), while the project rule is engine-off proxy rpm <= 400 (M845). Is this header in scope of the "stale clause" request (then a follow-up milestone, since it concerns the strict_off wording of M546), or deliberately left as the state-grid definition? Rev 1 leaves it unchanged and lists it as an open finding.
+- Q2 (RULED out of scope, follow-up line in `docs/open_items.md`): The same four strings still open with the state definition `off rpm<400; low 400-1400; ...` (non-strict `<`), while the project rule is engine-off proxy rpm <= 400 (M845). Is this header in scope of the "stale clause" request (then a follow-up milestone, since it concerns the strict_off wording of M546), or deliberately left as the state-grid definition? Rev 1 leaves it unchanged and lists it as an open finding.
 - Q3: Is a separate language rule `M874-esm-off-clause-former` wanted if the M858 rule's normalised forms already catch the former clause, or is one rule per ledger id preferred regardless?
 - Q4: For B1, is hiding the smaller stratum's label (value kept in tooltip and table) acceptable wording-wise, or must both labels always be visible (then alternating offsets only)?
 
