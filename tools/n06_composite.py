@@ -172,8 +172,10 @@ def build(raw_dir=None, A=None):
     gates["mixtureIdentity"] = {"checked": 0, "breaches": []}
     gates["oneClusterRule"] = {"daysInBothPeriods": None, "checked": 0, "breaches": 0}
     held, fcounts = [], {"F2": 0, "F4": 0, "F5": 0, "F7": 0, "effectivelySingleEra": 0}
-    ruling = json.load(open(RULING, encoding="utf-8")) if os.path.exists(RULING) else None
-    shown_ok = set((ruling or {}).get("shown", []))
+    import m856_o7 as O7
+    ruling, shown_ok, ruling_sha = O7.load_ruling(RULING)
+    prev_h = O7.prev_entries(A, "bmsPowerMapComposite")
+    pend = []
     for dname in ("input", "output"):
         cdir = comp[dname]; cgdir = cg[dname]
         files = [f for f in sorted(stats) if f in meta and dname in stats[f]["dir"]]
@@ -244,14 +246,10 @@ def build(raw_dir=None, A=None):
                 fcounts["F2"] += 1
                 crit = f2_criteria(pub_early, pub_late, early_share, bool(f5), tbin)
                 k2 = "bms/%s/%s" % (dname, key)
-                shown = bool(crit["eligible"] and k2 in shown_ok)
-                held.append({"key": k2, "direction": dname, "cell": key, "criteria": crit, "shown": shown, "ruling": "recorded" if ruling else "pending",
-                             "support": {"earlier": {k: (pub_early or {}).get(k) for k in ("status", "nDrives", "nDays", "essDays")}, "later": {k: (pub_late or {}).get(k) for k in ("status", "nDrives", "nDays", "essDays")},
-                                         "composite": {k: comp_rec.get(k) for k in ("status", "nDrives", "nDays", "essDays")}}, "earlierLogSecondsSharePct": early_share})
-                if not shown:
-                    comp_rec["valuesPayloadOnly"] = {k: comp_rec.pop(k, None) for k in ("median", "p5", "p95", "maxShare", "belowMaxMedian", "belowMaxP5", "medianOfMedians", "ci95", "maxShareAtFlag", "maxShareAtOwnMaximum", "maxShareAtFlagCi95", "sensitivities")}
-                    comp_rec["held"] = True
-                    comp_rec["status"] = "held"
+                ent = {"key": k2, "direction": dname, "cell": key, "criteria": crit, "ruling": "recorded" if ruling else "pending",
+                       "support": {"earlier": {k: (pub_early or {}).get(k) for k in ("status", "nDrives", "nDays", "essDays")}, "later": {k: (pub_late or {}).get(k) for k in ("status", "nDrives", "nDays", "essDays")},
+                                   "composite": {k: comp_rec.get(k) for k in ("status", "nDrives", "nDays", "essDays")}}, "earlierLogSecondsSharePct": early_share}
+                pend.append((ent, comp_rec, dname))
             return early_share
         pe, pl = pub["eras"]["hp"].get(dname, {}), pub["eras"]["kW"].get(dname, {})
         cell_shares, lad_shares = [], []
@@ -269,6 +267,19 @@ def build(raw_dir=None, A=None):
                 lad_shares.append(s_)
         f7c, f7l = f7_spread(cell_shares), f7_spread(lad_shares)
         fcounts["F7"] += int(f7c["flag"]) + int(f7l["flag"])
+        for ent, rec_, dn in [x for x in pend if x[2] == dname]:
+            is_lad = ent["cell"].startswith("ladder|")
+            ent["signature"] = {"F4": sorted(rec_["flags"].get("F4") or []), "F7": bool((f7l if is_lad else f7c)["flag"])}
+            dec = O7.decide(ent["key"], ent["criteria"]["eligible"], shown_ok, prev_h.get(ent["key"]), ent["signature"])
+            ent.update(shown=dec["shown"], decision=dec["reason"], autoHold=dec["autoHold"])
+            held.append(ent)
+            if dec["shown"]:
+                rec_["f2Shown"] = True
+                rec_["f2Label"] = O7.F2_LABEL
+            else:
+                rec_["valuesPayloadOnly"] = {k: rec_.pop(k, None) for k in ("median", "p5", "p95", "maxShare", "belowMaxMedian", "belowMaxP5", "medianOfMedians", "ci95", "maxShareAtFlag", "maxShareAtOwnMaximum", "maxShareAtFlagCi95", "sensitivities")}
+                rec_["held"] = True
+                rec_["status"] = "held"
         tot_s = sum(stats[f]["dir"][dname]["seconds"] for f in files); early_s = sum(stats[f]["dir"][dname]["seconds"] for f in files if e_of[f] == "hp")
         cdir["quantisation"] = {"declaredStepKw": {"earlierLogs": N.GRID_STEP["hp"], "laterLogs": N.GRID_STEP["kW"]}, "estimatorDependentMinHalfWidthKw": N.GRID_STEP["hp"],
                                 "periodMaximaKw": {"earlierLogs": round(own_max[dname]["hp"], 3), "laterLogs": round(own_max[dname]["kW"], 3)}, "loggedMaximumFlagKw": N.MAX_FLAG_KW,
@@ -289,7 +300,7 @@ def build(raw_dir=None, A=None):
              "conversion": {"factorKwPerLoggedUnit": 0.73549875, "source": "metric unit factor of the pipeline (M626); earlier logs converted by the pipeline, later logs logged natively in kW"},
              "population": {"drivesWithChannel": len(stats), "canonicalCleanDrives": len(meta)},
              "input": out["input"], "output": out["output"], "gates": g, "flags": {"counts": fcounts, "F7ThresholdPp": F7_PP, "F2criteria": "analyses/M856_spec.md section 9.2 BMS analogues"},
-             "heldCells": held, "heldRuling": {"file": RULING, "present": bool(ruling)}, "sensitivities": {"commonGrid": "per cell and ladder bin under sensitivities.commonGrid (later-log values rounded to 0.1 kW before the quantiles)"},
+             "heldCells": held, "heldRuling": {"file": RULING, "present": bool(ruling), "sha256": ruling_sha, "nShow": len(shown_ok)}, "sensitivities": {"commonGrid": "per cell and ladder bin under sensitivities.commonGrid (later-log values rounded to 0.1 kW before the quantiles)"},
              "disclosures": ["a mixture of two logging periods; descriptive, unadjusted for confounding (season, SoC, pack temperature, date and logging period move together)",
                              "below-maximum statistics are selected on the outcome (as in M658)", "the composite is not differenced against the per-period values; the per-period view stays unchanged",
                              "maxShare is reported at 63.70 kW (maxShareAtFlag) and at each period's own maximum (maxShareAtOwnMaximum)"],

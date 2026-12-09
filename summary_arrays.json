@@ -75697,15 +75697,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-09T12:26:46.207994+00:00",
+   "generatedAt": "2026-12-09T12:52:22.715712+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M856: derived by tools/regen_compiled.py from the per-drive cache; additive compiled (both-cadence) column of the apparent KE recovery; descriptive mixture, not a correction",
-   "includedInReleaseAt": "2026-12-09T12:26:46.207994+00:00",
-   "computedAt": "2026-12-09T12:26:46.207994+00:00",
+   "includedInReleaseAt": "2026-12-09T12:52:22.715712+00:00",
+   "computedAt": "2026-12-09T12:52:22.715712+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -75760,15 +75760,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-09T12:32:26.476583+00:00",
+   "generatedAt": "2026-12-09T12:59:38.232905+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M856: derived by tools/n06_composite.py from the cached per-drive possible-power statistics; additive composite (all logs, kW) view; descriptive mixture, not a correction",
-   "includedInReleaseAt": "2026-12-09T12:32:26.476583+00:00",
-   "computedAt": "2026-12-09T12:32:26.476583+00:00",
+   "includedInReleaseAt": "2026-12-09T12:59:38.232905+00:00",
+   "computedAt": "2026-12-09T12:59:38.232905+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -548452,8 +548452,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 106,
@@ -548474,7 +548473,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 51.03
+    "fastKeSharePct": 51.03,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "all/speed/allSoc/110-120",
@@ -548489,8 +548494,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 72,
@@ -548511,7 +548515,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 33.5
+    "fastKeSharePct": 33.5,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "all/speed/band 60-63/60-70",
@@ -548526,8 +548536,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 62,
@@ -548548,7 +548557,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 23.95
+    "fastKeSharePct": 23.95,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "all/speed/band 60-63/80-90",
@@ -548563,8 +548578,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 52,
@@ -548585,7 +548599,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 21.51
+    "fastKeSharePct": 21.51,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "all/speed/band 60-63/100-110",
@@ -548600,8 +548620,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 49,
@@ -548622,7 +548641,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 20.61
+    "fastKeSharePct": 20.61,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "all/speed/band 63-66/100-110",
@@ -548637,8 +548662,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 55,
@@ -548659,7 +548683,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 22.08
+    "fastKeSharePct": 22.08,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "all/speed/band 69-72/90-100",
@@ -548674,8 +548704,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 62,
@@ -548696,7 +548725,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 20.46
+    "fastKeSharePct": 20.46,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "all/zones10/band 40-50/10-30",
@@ -548711,8 +548746,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 108,
@@ -548733,7 +548767,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 43.31
+    "fastKeSharePct": 43.31,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "all/zones10/band 69-72/90-120",
@@ -548748,8 +548788,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 85,
@@ -548770,7 +548809,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 24.42
+    "fastKeSharePct": 24.42,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "warm/temperature/band 63-66/10–20°C",
@@ -548785,8 +548830,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 176,
@@ -548807,7 +548851,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 40.07
+    "fastKeSharePct": 40.07,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "warm/speed/band 60-63/50-60",
@@ -548822,8 +548872,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 128,
@@ -548844,7 +548893,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 32.09
+    "fastKeSharePct": 32.09,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "warm/zones10/band 69-72/90-120",
@@ -548859,8 +548914,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 38,
@@ -548881,7 +548935,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 10.28
+    "fastKeSharePct": 10.28,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "shoulder/temperature/allSoc/0–10°C",
@@ -548896,8 +548956,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 388,
@@ -548918,7 +548977,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 71.68
+    "fastKeSharePct": 71.68,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "shoulder/temperature/band 50-55/30–40°C",
@@ -548933,8 +548998,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 231,
@@ -548955,7 +549019,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 54.81
+    "fastKeSharePct": 54.81,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "shoulder/speed/allSoc/90-100",
@@ -548970,8 +549040,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 193,
@@ -548992,7 +549061,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 65.92
+    "fastKeSharePct": 65.92,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "shoulder/speed/band 60-63/40-50",
@@ -549007,8 +549082,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 116,
@@ -549029,7 +549103,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 32.25
+    "fastKeSharePct": 32.25,
+    "signature": {
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "shoulder/speed/band 63-66/70-80",
@@ -549044,8 +549124,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 125,
@@ -549066,7 +549145,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 47.01
+    "fastKeSharePct": 47.01,
+    "signature": {
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "shoulder/speed/band 66-69/70-80",
@@ -549081,8 +549166,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 180,
@@ -549103,7 +549187,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 47.3
+    "fastKeSharePct": 47.3,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "shoulder/speed/band 72-100/40-50",
@@ -549118,8 +549208,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 165,
@@ -549140,7 +549229,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 43.66
+    "fastKeSharePct": 43.66,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "shoulder/zones10/allSoc/90-120",
@@ -549155,8 +549250,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 260,
@@ -549177,7 +549271,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 66.09
+    "fastKeSharePct": 66.09,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "shoulder/zones10/band 72-100/60-90",
@@ -549192,8 +549292,7 @@
      "notCold": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 108,
@@ -549214,7 +549313,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 38.96
+    "fastKeSharePct": 38.96,
+    "signature": {
+     "F7": false
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "cold/temperature/band 50-55/0–10°C",
@@ -549229,8 +549334,7 @@
      "notCold": false,
      "eligible": false
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 196,
@@ -549251,7 +549355,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 95.87
+    "fastKeSharePct": 95.87,
+    "signature": {
+     "F7": false
+    },
+    "shown": false,
+    "decision": "not in the Director ruling",
+    "autoHold": false
    },
    {
     "key": "cold/temperature/band 69-72/0–10°C",
@@ -549266,8 +549376,7 @@
      "notCold": false,
      "eligible": false
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 199,
@@ -549288,7 +549397,13 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 94.49
+    "fastKeSharePct": 94.49,
+    "signature": {
+     "F7": false
+    },
+    "shown": false,
+    "decision": "not in the Director ruling",
+    "autoHold": false
    },
    {
     "key": "cold/speed/band 69-72/40-50",
@@ -549303,8 +549418,7 @@
      "notCold": false,
      "eligible": false
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "fast": {
       "n": 198,
@@ -549325,12 +549439,20 @@
       "status": "supported"
      }
     },
-    "fastKeSharePct": 97.74
+    "fastKeSharePct": 97.74,
+    "signature": {
+     "F7": false
+    },
+    "shown": false,
+    "decision": "not in the Director ruling",
+    "autoHold": false
    }
   ],
   "heldRuling": {
    "file": "analyses/M856_director_F2.json",
-   "present": false,
+   "present": true,
+   "sha256": "e74d3eae45bf7ecca475c4e998ce069ea0c659aad16e5f7c977097a579a4b8a6",
+   "nShow": 32,
    "note": "every supportedOnlyCompiled cell is held (rendered 'not displayed pending review') until a Director ruling is recorded; the criteria only record eligibility"
   },
   "cohorts": {
@@ -550228,7 +550350,17 @@
           "drives": 59,
           "days": 42,
           "keKwh": 0.17786,
-          "status": "held",
+          "eff": 48.96,
+          "ci95": [
+           26.45,
+           68.96
+          ],
+          "precisionHalfWidth": 21.25,
+          "massRange": [
+           48.2,
+           49.74
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 51.03,
            "fastStrictIntervalSharePct": 48.85,
@@ -550259,55 +550391,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.487,
           "bNatStrata": {
            "fast": 10.17,
            "slow": 20.45
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 46.79,
+           "keptPlusTrimmed": 49.92
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 49.27,
+            "ci95": [
+             23.17,
+             72.99
+            ]
+           },
+           "ensClean": {
+            "eff": 48.96,
+            "ci95": [
+             26.45,
+             68.96
+            ],
+            "n": 217,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 48.96,
-           "ci95": [
-            26.45,
-            68.96
-           ],
-           "precisionHalfWidth": 21.25,
-           "massRange": [
-            48.2,
-            49.74
-           ],
-           "conventionRange": {
-            "strictOnly": 46.79,
-            "keptPlusTrimmed": 49.92
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.487,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 49.27,
-             "ci95": [
-              23.17,
-              72.99
-             ]
-            },
-            "ensClean": {
-             "eff": 48.96,
-             "ci95": [
-              26.45,
-              68.96
-             ],
-             "n": 217,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "30–40°C": {
           "n": 384,
@@ -550491,27 +550610,40 @@
           }
          }
         },
-        "steps": [],
+        "steps": [
+         {
+          "a": "20–30°C",
+          "b": "30–40°C",
+          "stepPp": -20.39,
+          "ci95Days": [
+           -46.35,
+           8.61
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
+         }
+        ],
         "narrative": {
-         "nSupported": 1,
+         "nSupported": 2,
          "thin": [
           "0–10°C",
           "10–20°C"
          ],
          "effMin": 28.57,
          "effMinLabel": "30–40°C",
-         "effMax": 28.57,
-         "effMaxLabel": "30–40°C"
+         "effMax": 48.96,
+         "effMaxLabel": "20–30°C"
         },
         "extent": [
          0.0,
-         50.36
+         68.96
         ],
         "flags": {
          "F7": false,
          "F7SpreadPp": 31.43,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 3
+         "nCellsInShareRange": 4
         }
        },
        "band 50-55": {
@@ -555919,7 +556051,17 @@
           "drives": 50,
           "days": 35,
           "keKwh": 2.39495,
-          "status": "held",
+          "eff": 62.59,
+          "ci95": [
+           58.17,
+           66.32
+          ],
+          "precisionHalfWidth": 4.07,
+          "massRange": [
+           62.25,
+           62.94
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 33.5,
            "fastStrictIntervalSharePct": 35.82,
@@ -555950,58 +556092,46 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.3343,
           "bNatStrata": {
            "fast": 3.71,
            "slow": 1.578
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 62.59,
+           "keptPlusTrimmed": 63.13
+          },
+          "ci95Weeks": [
+           59.01,
+           66.08
+          ],
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 62.42,
+            "ci95": [
+             57.66,
+             66.15
+            ]
+           },
+           "ensClean": {
+            "eff": 62.59,
+            "ci95": [
+             58.17,
+             66.32
+            ],
+            "n": 201,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 62.59,
-           "ci95": [
-            58.17,
-            66.32
-           ],
-           "precisionHalfWidth": 4.07,
-           "massRange": [
-            62.25,
-            62.94
-           ],
-           "conventionRange": {
-            "strictOnly": 62.59,
-            "keptPlusTrimmed": 63.13
-           },
-           "ci95Weeks": [
-            59.01,
-            66.08
-           ],
-           "envelopePosition": 0.3343,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 62.42,
-             "ci95": [
-              57.66,
-              66.15
-             ]
-            },
-            "ensClean": {
-             "eff": 62.59,
-             "ci95": [
-              58.17,
-              66.32
-             ],
-             "n": 201,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "120-130": {
           "n": 77,
@@ -556273,10 +556403,22 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "100-110",
+          "b": "110-120",
+          "stepPp": -9.97,
+          "ci95Days": [
+           -15.38,
+           -5.56
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 10,
+         "nSupported": 11,
          "thin": [
           "120-130"
          ],
@@ -556293,7 +556435,7 @@
          "F7": false,
          "F7SpreadPp": 23.62,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 11
+         "nCellsInShareRange": 12
         }
        },
        "band 40-50": {
@@ -559578,7 +559720,17 @@
           "drives": 81,
           "days": 47,
           "keKwh": 1.06538,
-          "status": "held",
+          "eff": 50.73,
+          "ci95": [
+           42.35,
+           59.99
+          ],
+          "precisionHalfWidth": 8.82,
+          "massRange": [
+           50.27,
+           51.19
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 23.95,
            "fastStrictIntervalSharePct": 25.2,
@@ -559609,55 +559761,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.2399,
           "bNatStrata": {
            "fast": 2.205,
            "slow": 3.07
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 47.66,
+           "keptPlusTrimmed": 56.28
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 51.12,
+            "ci95": [
+             43.05,
+             60.43
+            ]
+           },
+           "ensClean": {
+            "eff": 50.73,
+            "ci95": [
+             42.35,
+             59.99
+            ],
+            "n": 246,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 50.73,
-           "ci95": [
-            42.35,
-            59.99
-           ],
-           "precisionHalfWidth": 8.82,
-           "massRange": [
-            50.27,
-            51.19
-           ],
-           "conventionRange": {
-            "strictOnly": 47.66,
-            "keptPlusTrimmed": 56.28
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.2399,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 51.12,
-             "ci95": [
-              43.05,
-              60.43
-             ]
-            },
-            "ensClean": {
-             "eff": 50.73,
-             "ci95": [
-              42.35,
-              59.99
-             ],
-             "n": 246,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "70-80": {
           "n": 131,
@@ -559745,7 +559884,17 @@
           "drives": 56,
           "days": 41,
           "keKwh": 2.13098,
-          "status": "held",
+          "eff": 63.52,
+          "ci95": [
+           58.89,
+           68.27
+          ],
+          "precisionHalfWidth": 4.69,
+          "massRange": [
+           63.32,
+           63.73
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 21.51,
            "fastStrictIntervalSharePct": 24.53,
@@ -559776,55 +559925,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.7844,
           "bNatStrata": {
            "fast": 4.4,
            "slow": 0.492
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 63.44,
+           "keptPlusTrimmed": 63.89
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 63.27,
+            "ci95": [
+             58.94,
+             68.14
+            ]
+           },
+           "ensClean": {
+            "eff": 63.52,
+            "ci95": [
+             58.89,
+             68.27
+            ],
+            "n": 212,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 63.52,
-           "ci95": [
-            58.89,
-            68.27
-           ],
-           "precisionHalfWidth": 4.69,
-           "massRange": [
-            63.32,
-            63.73
-           ],
-           "conventionRange": {
-            "strictOnly": 63.44,
-            "keptPlusTrimmed": 63.89
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.7844,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 63.27,
-             "ci95": [
-              58.94,
-              68.14
-             ]
-            },
-            "ensClean": {
-             "eff": 63.52,
-             "ci95": [
-              58.89,
-              68.27
-             ],
-             "n": 212,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "90-100": {
           "n": 348,
@@ -559912,7 +560048,17 @@
           "drives": 50,
           "days": 32,
           "keKwh": 2.45149,
-          "status": "held",
+          "eff": 68.52,
+          "ci95": [
+           64.55,
+           72.52
+          ],
+          "precisionHalfWidth": 3.98,
+          "massRange": [
+           68.32,
+           68.72
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 20.61,
            "fastStrictIntervalSharePct": 22.69,
@@ -559943,55 +560089,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.2064,
           "bNatStrata": {
            "fast": 0.412,
            "slow": 2.722
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 68.52,
+           "keptPlusTrimmed": 68.55
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 68.9,
+            "ci95": [
+             64.89,
+             72.45
+            ]
+           },
+           "ensClean": {
+            "eff": 68.52,
+            "ci95": [
+             64.55,
+             72.52
+            ],
+            "n": 216,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 68.52,
-           "ci95": [
-            64.55,
-            72.52
-           ],
-           "precisionHalfWidth": 3.98,
-           "massRange": [
-            68.32,
-            68.72
-           ],
-           "conventionRange": {
-            "strictOnly": 68.52,
-            "keptPlusTrimmed": 68.55
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.2064,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 68.9,
-             "ci95": [
-              64.89,
-              72.45
-             ]
-            },
-            "ensClean": {
-             "eff": 68.52,
-             "ci95": [
-              64.55,
-              72.52
-             ],
-             "n": 216,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "110-120": {
           "n": 58,
@@ -560274,38 +560407,74 @@
          },
          {
           "a": "50-60",
-          "b": "90-100",
-          "stepPp": 4.6,
+          "b": "60-70",
+          "stepPp": -13.74,
           "ci95Days": [
-           -3.06,
-           13.12
+           -22.23,
+           -3.58
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
+         },
+         {
+          "a": "60-70",
+          "b": "80-90",
+          "stepPp": 12.79,
+          "ci95Days": [
+           2.86,
+           22.49
           ],
           "gapBetween": true,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
+         },
+         {
+          "a": "80-90",
+          "b": "90-100",
+          "stepPp": 5.55,
+          "ci95Days": [
+           -0.72,
+           12.52
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
+         },
+         {
+          "a": "90-100",
+          "b": "100-110",
+          "stepPp": -0.55,
+          "ci95Days": [
+           -6.66,
+           5.56
+          ],
+          "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 6,
+         "nSupported": 9,
          "thin": [
           "70-80",
           "110-120",
           "120-130"
          ],
-         "effMin": 54.16,
-         "effMinLabel": "10-20",
+         "effMin": 50.73,
+         "effMinLabel": "60-70",
          "effMax": 69.75,
          "effMaxLabel": "20-30"
         },
         "extent": [
-         45.2,
+         42.35,
          79.81
         ],
         "flags": {
          "F7": false,
-         "F7SpreadPp": 24.02,
+         "F7SpreadPp": 32.11,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 9
+         "nCellsInShareRange": 12
         }
        },
        "band 63-66": {
@@ -561126,7 +561295,17 @@
           "drives": 58,
           "days": 39,
           "keKwh": 2.48129,
-          "status": "held",
+          "eff": 71.94,
+          "ci95": [
+           68.18,
+           75.97
+          ],
+          "precisionHalfWidth": 3.89,
+          "massRange": [
+           71.73,
+           72.14
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 22.08,
            "fastStrictIntervalSharePct": 23.5,
@@ -561157,55 +561336,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.3333,
           "bNatStrata": {
            "fast": 1.565,
            "slow": 1.115
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 71.71,
+           "keptPlusTrimmed": 72.71
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 71.94,
+            "ci95": [
+             67.71,
+             76.11
+            ]
+           },
+           "ensClean": {
+            "eff": 71.94,
+            "ci95": [
+             68.18,
+             75.97
+            ],
+            "n": 234,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 71.94,
-           "ci95": [
-            68.18,
-            75.97
-           ],
-           "precisionHalfWidth": 3.89,
-           "massRange": [
-            71.73,
-            72.14
-           ],
-           "conventionRange": {
-            "strictOnly": 71.71,
-            "keptPlusTrimmed": 72.71
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.3333,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 71.94,
-             "ci95": [
-              67.71,
-              76.11
-             ]
-            },
-            "ensClean": {
-             "eff": 71.94,
-             "ci95": [
-              68.18,
-              75.97
-             ],
-             "n": 234,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "110-120": {
           "n": 83,
@@ -561528,28 +561694,40 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "90-100",
+          "b": "100-110",
+          "stepPp": 0.6,
+          "ci95Days": [
+           -5.06,
+           5.94
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 9,
+         "nSupported": 10,
          "thin": [
           "110-120",
           "120-130"
          ],
          "effMin": 52.9,
          "effMinLabel": "10-20",
-         "effMax": 71.34,
-         "effMaxLabel": "90-100"
+         "effMax": 71.94,
+         "effMaxLabel": "100-110"
         },
         "extent": [
          50.58,
-         75.52
+         75.97
         ],
         "flags": {
          "F7": false,
          "F7SpreadPp": 19.66,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 11
+         "nCellsInShareRange": 12
         }
        },
        "band 66-69": {
@@ -563508,7 +563686,17 @@
           "drives": 51,
           "days": 35,
           "keKwh": 1.72692,
-          "status": "held",
+          "eff": 79.12,
+          "ci95": [
+           68.84,
+           89.47
+          ],
+          "precisionHalfWidth": 10.31,
+          "massRange": [
+           78.88,
+           79.35
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 20.46,
            "fastStrictIntervalSharePct": 27.56,
@@ -563539,55 +563727,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.205,
           "bNatStrata": {
            "fast": 4.33,
            "slow": 2.467
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 76.79,
+           "keptPlusTrimmed": 82.35
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 79.66,
+            "ci95": [
+             66.38,
+             89.72
+            ]
+           },
+           "ensClean": {
+            "eff": 79.12,
+            "ci95": [
+             68.84,
+             89.47
+            ],
+            "n": 225,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 79.12,
-           "ci95": [
-            68.84,
-            89.47
-           ],
-           "precisionHalfWidth": 10.31,
-           "massRange": [
-            78.88,
-            79.35
-           ],
-           "conventionRange": {
-            "strictOnly": 76.79,
-            "keptPlusTrimmed": 82.35
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.205,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 79.66,
-             "ci95": [
-              66.38,
-              89.72
-             ]
-            },
-            "ensClean": {
-             "eff": 79.12,
-             "ci95": [
-              68.84,
-              89.47
-             ],
-             "n": 225,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "100-110": {
           "n": 65,
@@ -563918,10 +564093,22 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "80-90",
+          "b": "90-100",
+          "stepPp": 5.79,
+          "ci95Days": [
+           -6.04,
+           18.25
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 8,
+         "nSupported": 9,
          "thin": [
           "100-110"
          ],
@@ -563938,7 +564125,7 @@
          "F7": false,
          "F7SpreadPp": 26.47,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 9
+         "nCellsInShareRange": 10
         }
        },
        "band 72-100": {
@@ -566126,7 +566313,17 @@
           "drives": 72,
           "days": 56,
           "keKwh": 0.27818,
-          "status": "held",
+          "eff": 51.04,
+          "ci95": [
+           40.75,
+           60.6
+          ],
+          "precisionHalfWidth": 9.93,
+          "massRange": [
+           50.29,
+           51.83
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 43.31,
            "fastStrictIntervalSharePct": 46.96,
@@ -566157,55 +566354,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.5668,
           "bNatStrata": {
            "fast": 1.82,
            "slow": 4.206
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 50.25,
+           "keptPlusTrimmed": 55.58
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 51.53,
+            "ci95": [
+             39.74,
+             61.57
+            ]
+           },
+           "ensClean": {
+            "eff": 51.04,
+            "ci95": [
+             40.75,
+             60.6
+            ],
+            "n": 230,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 51.04,
-           "ci95": [
-            40.75,
-            60.6
-           ],
-           "precisionHalfWidth": 9.93,
-           "massRange": [
-            50.29,
-            51.83
-           ],
-           "conventionRange": {
-            "strictOnly": 50.25,
-            "keptPlusTrimmed": 55.58
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.5668,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 51.53,
-             "ci95": [
-              39.74,
-              61.57
-             ]
-            },
-            "ensClean": {
-             "eff": 51.04,
-             "ci95": [
-              40.75,
-              60.6
-             ],
-             "n": 230,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "30-60": {
           "n": 44,
@@ -566427,20 +566611,24 @@
         },
         "steps": [],
         "narrative": {
-         "nSupported": 0,
+         "nSupported": 1,
          "thin": [
           "30-60"
-         ]
+         ],
+         "effMin": 51.04,
+         "effMinLabel": "10-30",
+         "effMax": 51.04,
+         "effMaxLabel": "10-30"
         },
         "extent": [
-         45.7,
+         40.75,
          89.25
         ],
         "flags": {
          "F7": false,
-         "F7SpreadPp": null,
+         "F7SpreadPp": 10.64,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 1
+         "nCellsInShareRange": 2
         }
        },
        "band 50-55": {
@@ -568827,7 +569015,17 @@
           "drives": 52,
           "days": 36,
           "keKwh": 2.34273,
-          "status": "held",
+          "eff": 79.97,
+          "ci95": [
+           70.06,
+           91.64
+          ],
+          "precisionHalfWidth": 10.79,
+          "massRange": [
+           79.71,
+           80.23
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 24.42,
            "fastStrictIntervalSharePct": 30.25,
@@ -568858,55 +569056,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.2441,
           "bNatStrata": {
            "fast": 3.02,
            "slow": 0.777
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 76.65,
+           "keptPlusTrimmed": 86.16
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 80.3,
+            "ci95": [
+             68.54,
+             92.17
+            ]
+           },
+           "ensClean": {
+            "eff": 79.97,
+            "ci95": [
+             70.06,
+             91.64
+            ],
+            "n": 281,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 79.97,
-           "ci95": [
-            70.06,
-            91.64
-           ],
-           "precisionHalfWidth": 10.79,
-           "massRange": [
-            79.71,
-            80.23
-           ],
-           "conventionRange": {
-            "strictOnly": 76.65,
-            "keptPlusTrimmed": 86.16
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.2441,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 80.3,
-             "ci95": [
-              68.54,
-              92.17
-             ]
-            },
-            "ensClean": {
-             "eff": 79.97,
-             "ci95": [
-              70.06,
-              91.64
-             ],
-             "n": 281,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "120-130": {
           "n": 8,
@@ -568995,25 +569180,37 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "60-90",
+          "b": "90-120",
+          "stepPp": 9.15,
+          "ci95Days": [
+           -2.5,
+           22.61
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 3,
+         "nSupported": 4,
          "thin": [],
          "effMin": 62.77,
          "effMinLabel": "10-30",
-         "effMax": 76.92,
-         "effMaxLabel": "30-60"
+         "effMax": 79.97,
+         "effMaxLabel": "90-120"
         },
         "extent": [
          60.35,
-         79.84
+         91.64
         ],
         "flags": {
          "F7": false,
          "F7SpreadPp": 18.76,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 3
+         "nCellsInShareRange": 4
         }
        },
        "band 72-100": {
@@ -573166,7 +573363,17 @@
           "drives": 33,
           "days": 20,
           "keKwh": 0.55895,
-          "status": "held",
+          "eff": 60.25,
+          "ci95": [
+           51.19,
+           69.69
+          ],
+          "precisionHalfWidth": 9.25,
+          "massRange": [
+           59.31,
+           61.22
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 40.07,
            "fastStrictIntervalSharePct": 55.17,
@@ -573197,55 +573404,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.5989,
           "bNatStrata": {
            "fast": 5.405,
            "slow": 2.195
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 59.66,
+           "keptPlusTrimmed": 61.47
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 62.05,
+            "ci95": [
+             49.04,
+             73.35
+            ]
+           },
+           "ensClean": {
+            "eff": 60.25,
+            "ci95": [
+             51.19,
+             69.69
+            ],
+            "n": 319,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 60.25,
-           "ci95": [
-            51.19,
-            69.69
-           ],
-           "precisionHalfWidth": 9.25,
-           "massRange": [
-            59.31,
-            61.22
-           ],
-           "conventionRange": {
-            "strictOnly": 59.66,
-            "keptPlusTrimmed": 61.47
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.5989,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 62.05,
-             "ci95": [
-              49.04,
-              73.35
-             ]
-            },
-            "ensClean": {
-             "eff": 60.25,
-             "ci95": [
-              51.19,
-              69.69
-             ],
-             "n": 319,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "20–30°C": {
           "n": 3148,
@@ -573521,6 +573715,18 @@
         },
         "steps": [
          {
+          "a": "10–20°C",
+          "b": "20–30°C",
+          "stepPp": 5.15,
+          "ci95Days": [
+           -4.48,
+           14.61
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
+         },
+         {
           "a": "20–30°C",
           "b": "30–40°C",
           "stepPp": -0.35,
@@ -573546,22 +573752,22 @@
          }
         ],
         "narrative": {
-         "nSupported": 3,
+         "nSupported": 4,
          "thin": [],
-         "effMin": 65.05,
-         "effMinLabel": "30–40°C",
+         "effMin": 60.25,
+         "effMinLabel": "10–20°C",
          "effMax": 66.89,
          "effMaxLabel": "40–50°C"
         },
         "extent": [
-         62.69,
+         51.19,
          70.8
         ],
         "flags": {
          "F7": false,
-         "F7SpreadPp": 26.33,
+         "F7SpreadPp": 37.98,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 3
+         "nCellsInShareRange": 4
         }
        },
        "band 66-69": {
@@ -579872,7 +580078,17 @@
           "drives": 78,
           "days": 49,
           "keKwh": 1.20622,
-          "status": "held",
+          "eff": 63.59,
+          "ci95": [
+           55.67,
+           71.59
+          ],
+          "precisionHalfWidth": 7.96,
+          "massRange": [
+           62.85,
+           64.35
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 32.09,
            "fastStrictIntervalSharePct": 39.51,
@@ -579903,55 +580119,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.6789,
           "bNatStrata": {
            "fast": 3.662,
            "slow": 5.779
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 61.22,
+           "keptPlusTrimmed": 69.29
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 64.41,
+            "ci95": [
+             55.12,
+             73.08
+            ]
+           },
+           "ensClean": {
+            "eff": 63.59,
+            "ci95": [
+             55.67,
+             71.59
+            ],
+            "n": 324,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 63.59,
-           "ci95": [
-            55.67,
-            71.59
-           ],
-           "precisionHalfWidth": 7.96,
-           "massRange": [
-            62.85,
-            64.35
-           ],
-           "conventionRange": {
-            "strictOnly": 61.22,
-            "keptPlusTrimmed": 69.29
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.6789,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 64.41,
-             "ci95": [
-              55.12,
-              73.08
-             ]
-            },
-            "ensClean": {
-             "eff": 63.59,
-             "ci95": [
-              55.67,
-              71.59
-             ],
-             "n": 324,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "60-70": {
           "n": 199,
@@ -580615,11 +580818,23 @@
          },
          {
           "a": "40-50",
-          "b": "90-100",
-          "stepPp": 4.4,
+          "b": "50-60",
+          "stepPp": -1.45,
           "ci95Days": [
-           -1.75,
-           11.26
+           -9.14,
+           6.27
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
+         },
+         {
+          "a": "50-60",
+          "b": "90-100",
+          "stepPp": 5.85,
+          "ci95Days": [
+           -3.46,
+           15.62
           ],
           "gapBetween": true,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
@@ -580627,7 +580842,7 @@
          }
         ],
         "narrative": {
-         "nSupported": 5,
+         "nSupported": 6,
          "thin": [
           "60-70",
           "70-80",
@@ -580649,7 +580864,7 @@
          "F7": false,
          "F7SpreadPp": 27.32,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 11
+         "nCellsInShareRange": 12
         }
        },
        "band 63-66": {
@@ -589057,7 +589272,17 @@
           "drives": 43,
           "days": 29,
           "keKwh": 1.86285,
-          "status": "held",
+          "eff": 81.01,
+          "ci95": [
+           69.75,
+           96.61
+          ],
+          "precisionHalfWidth": 13.43,
+          "massRange": [
+           80.81,
+           81.22
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 10.28,
            "fastStrictIntervalSharePct": 17.12,
@@ -589088,55 +589313,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.1028,
           "bNatStrata": {
            "fast": 4.357,
            "slow": 1.73
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 77.21,
+           "keptPlusTrimmed": 88.5
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 83.33,
+            "ci95": [
+             66.79,
+             96.62
+            ]
+           },
+           "ensClean": {
+            "eff": 81.01,
+            "ci95": [
+             69.75,
+             96.61
+            ],
+            "n": 222,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 81.01,
-           "ci95": [
-            69.75,
-            96.61
-           ],
-           "precisionHalfWidth": 13.43,
-           "massRange": [
-            80.81,
-            81.22
-           ],
-           "conventionRange": {
-            "strictOnly": 77.21,
-            "keptPlusTrimmed": 88.5
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.1028,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 83.33,
-             "ci95": [
-              66.79,
-              96.62
-             ]
-            },
-            "ensClean": {
-             "eff": 81.01,
-             "ci95": [
-              69.75,
-              96.61
-             ],
-             "n": 222,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "120-130": {
           "n": 1,
@@ -589223,25 +589435,37 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "60-90",
+          "b": "90-120",
+          "stepPp": 8.19,
+          "ci95Days": [
+           -4.87,
+           25.0
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 3,
+         "nSupported": 4,
          "thin": [],
          "effMin": 63.52,
          "effMinLabel": "10-30",
-         "effMax": 77.69,
-         "effMaxLabel": "30-60"
+         "effMax": 81.01,
+         "effMaxLabel": "90-120"
         },
         "extent": [
          60.12,
-         80.89
+         96.61
         ],
         "flags": {
          "F7": false,
-         "F7SpreadPp": 20.46,
+         "F7SpreadPp": 21.27,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 3
+         "nCellsInShareRange": 4
         }
        },
        "band 72-100": {
@@ -590565,7 +590789,17 @@
           "drives": 13,
           "days": 10,
           "keKwh": 0.61655,
-          "status": "held",
+          "eff": 46.31,
+          "ci95": [
+           30.05,
+           51.7
+          ],
+          "precisionHalfWidth": 10.83,
+          "massRange": [
+           45.59,
+           47.06
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 71.68,
            "fastStrictIntervalSharePct": 75.93,
@@ -590594,58 +590828,46 @@
             "ciSuppressed": "days<5"
            }
           },
+          "envelopePosition": 0.7194,
           "bNatStrata": {
            "fast": 2.886,
            "slow": 7.313
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 45.1,
+           "keptPlusTrimmed": 48.04
+          },
+          "ci95Weeks": [
+           19.39,
+           49.57
+          ],
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 45.88,
+            "ci95": [
+             27.78,
+             51.64
+            ]
+           },
+           "ensClean": {
+            "eff": 46.31,
+            "ci95": [
+             30.05,
+             51.7
+            ],
+            "n": 511,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 46.31,
-           "ci95": [
-            30.05,
-            51.7
-           ],
-           "precisionHalfWidth": 10.83,
-           "massRange": [
-            45.59,
-            47.06
-           ],
-           "conventionRange": {
-            "strictOnly": 45.1,
-            "keptPlusTrimmed": 48.04
-           },
-           "ci95Weeks": [
-            19.39,
-            49.57
-           ],
-           "envelopePosition": 0.7194,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 45.88,
-             "ci95": [
-              27.78,
-              51.64
-             ]
-            },
-            "ensClean": {
-             "eff": 46.31,
-             "ci95": [
-              30.05,
-              51.7
-             ],
-             "n": 511,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "10–20°C": {
           "n": 7040,
@@ -591003,6 +591225,18 @@
         },
         "steps": [
          {
+          "a": "0–10°C",
+          "b": "10–20°C",
+          "stepPp": 13.1,
+          "ci95Days": [
+           7.34,
+           28.53
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
+         },
+         {
           "a": "10–20°C",
           "b": "20–30°C",
           "stepPp": 6.43,
@@ -591028,22 +591262,22 @@
          }
         ],
         "narrative": {
-         "nSupported": 3,
+         "nSupported": 4,
          "thin": [],
-         "effMin": 59.41,
-         "effMinLabel": "10–20°C",
+         "effMin": 46.31,
+         "effMinLabel": "0–10°C",
          "effMax": 70.31,
          "effMaxLabel": "30–40°C"
         },
         "extent": [
-         56.93,
+         30.05,
          75.7
         ],
         "flags": {
          "F7": false,
-         "F7SpreadPp": 23.31,
+         "F7SpreadPp": 32.16,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 3
+         "nCellsInShareRange": 4
         }
        },
        "band 40-50": {
@@ -591821,7 +592055,17 @@
           "drives": 17,
           "days": 12,
           "keKwh": 0.62518,
-          "status": "held",
+          "eff": 51.45,
+          "ci95": [
+           39.71,
+           58.19
+          ],
+          "precisionHalfWidth": 9.24,
+          "massRange": [
+           50.81,
+           52.1
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 54.81,
            "fastStrictIntervalSharePct": 58.93,
@@ -591850,55 +592094,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.5481,
           "bNatStrata": {
            "fast": 5.413,
            "slow": 6.123
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 50.71,
+           "keptPlusTrimmed": 53.51
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 51.11,
+            "ci95": [
+             39.44,
+             58.91
+            ]
+           },
+           "ensClean": {
+            "eff": 51.45,
+            "ci95": [
+             39.71,
+             58.19
+            ],
+            "n": 392,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 51.45,
-           "ci95": [
-            39.71,
-            58.19
-           ],
-           "precisionHalfWidth": 9.24,
-           "massRange": [
-            50.81,
-            52.1
-           ],
-           "conventionRange": {
-            "strictOnly": 50.71,
-            "keptPlusTrimmed": 53.51
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.5481,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 51.11,
-             "ci95": [
-              39.44,
-              58.91
-             ]
-            },
-            "ensClean": {
-             "eff": 51.45,
-             "ci95": [
-              39.71,
-              58.19
-             ],
-             "n": 392,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "40–50°C": {
           "n": 0,
@@ -591989,15 +592220,27 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "20–30°C",
+          "b": "30–40°C",
+          "stepPp": -11.77,
+          "ci95Days": [
+           -25.74,
+           -2.46
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 2,
+         "nSupported": 3,
          "thin": [
           "0–10°C"
          ],
-         "effMin": 51.51,
-         "effMinLabel": "10–20°C",
+         "effMin": 51.45,
+         "effMinLabel": "30–40°C",
          "effMax": 63.22,
          "effMaxLabel": "20–30°C"
         },
@@ -592009,7 +592252,7 @@
          "F7": false,
          "F7SpreadPp": 28.52,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 3
+         "nCellsInShareRange": 4
         }
        },
        "band 55-60": {
@@ -596316,7 +596559,17 @@
           "drives": 18,
           "days": 12,
           "keKwh": 2.51006,
-          "status": "held",
+          "eff": 68.66,
+          "ci95": [
+           60.97,
+           72.93
+          ],
+          "precisionHalfWidth": 5.98,
+          "massRange": [
+           68.4,
+           68.92
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 65.92,
            "fastStrictIntervalSharePct": 69.93,
@@ -596347,58 +596600,46 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.6596,
           "bNatStrata": {
            "fast": 2.67,
            "slow": 0.009
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 67.84,
+           "keptPlusTrimmed": 69.75
+          },
+          "ci95Weeks": [
+           61.88,
+           74.39
+          ],
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 67.11,
+            "ci95": [
+             59.4,
+             70.38
+            ]
+           },
+           "ensClean": {
+            "eff": 68.66,
+            "ci95": [
+             60.97,
+             72.93
+            ],
+            "n": 276,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 68.66,
-           "ci95": [
-            60.97,
-            72.93
-           ],
-           "precisionHalfWidth": 5.98,
-           "massRange": [
-            68.4,
-            68.92
-           ],
-           "conventionRange": {
-            "strictOnly": 67.84,
-            "keptPlusTrimmed": 69.75
-           },
-           "ci95Weeks": [
-            61.88,
-            74.39
-           ],
-           "envelopePosition": 0.6596,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 67.11,
-             "ci95": [
-              59.4,
-              70.38
-             ]
-            },
-            "ensClean": {
-             "eff": 68.66,
-             "ci95": [
-              60.97,
-              72.93
-             ],
-             "n": 276,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "100-110": {
           "n": 91,
@@ -596768,10 +597009,22 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "80-90",
+          "b": "90-100",
+          "stepPp": 5.38,
+          "ci95Days": [
+           -11.73,
+           10.3
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 8,
+         "nSupported": 9,
          "thin": [
           "100-110",
           "110-120",
@@ -596790,7 +597043,7 @@
          "F7": false,
          "F7SpreadPp": 39.44,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 11
+         "nCellsInShareRange": 12
         }
        },
        "band 40-50": {
@@ -599682,7 +599935,17 @@
           "drives": 60,
           "days": 34,
           "keKwh": 1.01102,
-          "status": "held",
+          "eff": 66.47,
+          "ci95": [
+           58.82,
+           74.44
+          ],
+          "precisionHalfWidth": 7.81,
+          "massRange": [
+           65.58,
+           67.37
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 32.25,
            "fastStrictIntervalSharePct": 37.79,
@@ -599713,55 +599976,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.6778,
           "bNatStrata": {
            "fast": 2.082,
            "slow": 4.518
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 65.4,
+           "keptPlusTrimmed": 70.54
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 65.24,
+            "ci95": [
+             58.1,
+             72.32
+            ]
+           },
+           "ensClean": {
+            "eff": 66.47,
+            "ci95": [
+             58.82,
+             74.44
+            ],
+            "n": 307,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 66.47,
-           "ci95": [
-            58.82,
-            74.44
-           ],
-           "precisionHalfWidth": 7.81,
-           "massRange": [
-            65.58,
-            67.37
-           ],
-           "conventionRange": {
-            "strictOnly": 65.4,
-            "keptPlusTrimmed": 70.54
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.6778,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 65.24,
-             "ci95": [
-              58.1,
-              72.32
-             ]
-            },
-            "ensClean": {
-             "eff": 66.47,
-             "ci95": [
-              58.82,
-              74.44
-             ],
-             "n": 307,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "50-60": {
           "n": 120,
@@ -600407,10 +600657,22 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "30-40",
+          "b": "40-50",
+          "stepPp": 3.64,
+          "ci95Days": [
+           -4.3,
+           11.62
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 3,
+         "nSupported": 4,
          "thin": [
           "50-60",
           "60-70",
@@ -600433,7 +600695,7 @@
          "F7": true,
          "F7SpreadPp": 61.56,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 10
+         "nCellsInShareRange": 11
         },
         "f7Sentence": "the shape across bins partly reflects the cadence mix"
        },
@@ -601012,7 +601274,17 @@
           "drives": 28,
           "days": 19,
           "keKwh": 1.63168,
-          "status": "held",
+          "eff": 64.24,
+          "ci95": [
+           55.62,
+           74.59
+          ],
+          "precisionHalfWidth": 9.49,
+          "massRange": [
+           63.84,
+           64.65
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 47.01,
            "fastStrictIntervalSharePct": 50.2,
@@ -601043,55 +601315,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.4701,
           "bNatStrata": {
            "fast": 1.971,
            "slow": 1.328
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 63.33,
+           "keptPlusTrimmed": 65.57
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 63.3,
+            "ci95": [
+             58.46,
+             76.22
+            ]
+           },
+           "ensClean": {
+            "eff": 64.24,
+            "ci95": [
+             55.62,
+             74.59
+            ],
+            "n": 249,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 64.24,
-           "ci95": [
-            55.62,
-            74.59
-           ],
-           "precisionHalfWidth": 9.49,
-           "massRange": [
-            63.84,
-            64.65
-           ],
-           "conventionRange": {
-            "strictOnly": 63.33,
-            "keptPlusTrimmed": 65.57
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.4701,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 63.3,
-             "ci95": [
-              58.46,
-              76.22
-             ]
-            },
-            "ensClean": {
-             "eff": 64.24,
-             "ci95": [
-              55.62,
-              74.59
-             ],
-             "n": 249,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "80-90": {
           "n": 185,
@@ -601560,10 +601819,22 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "60-70",
+          "b": "70-80",
+          "stepPp": 4.12,
+          "ci95Days": [
+           -4.93,
+           14.94
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 6,
+         "nSupported": 7,
          "thin": [
           "80-90",
           "90-100",
@@ -601583,7 +601854,7 @@
          "F7": true,
          "F7SpreadPp": 56.07,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 10
+         "nCellsInShareRange": 11
         },
         "f7Sentence": "the shape across bins partly reflects the cadence mix"
        },
@@ -602162,7 +602433,17 @@
           "drives": 31,
           "days": 19,
           "keKwh": 2.13381,
-          "status": "held",
+          "eff": 66.15,
+          "ci95": [
+           56.58,
+           77.69
+          ],
+          "precisionHalfWidth": 10.55,
+          "massRange": [
+           65.79,
+           66.5
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 47.3,
            "fastStrictIntervalSharePct": 52.79,
@@ -602193,55 +602474,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.473,
           "bNatStrata": {
            "fast": 2.36,
            "slow": 5.061
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 65.48,
+           "keptPlusTrimmed": 69.27
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 64.97,
+            "ci95": [
+             58.04,
+             74.33
+            ]
+           },
+           "ensClean": {
+            "eff": 66.15,
+            "ci95": [
+             56.58,
+             77.69
+            ],
+            "n": 341,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 66.15,
-           "ci95": [
-            56.58,
-            77.69
-           ],
-           "precisionHalfWidth": 10.55,
-           "massRange": [
-            65.79,
-            66.5
-           ],
-           "conventionRange": {
-            "strictOnly": 65.48,
-            "keptPlusTrimmed": 69.27
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.473,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 64.97,
-             "ci95": [
-              58.04,
-              74.33
-             ]
-            },
-            "ensClean": {
-             "eff": 66.15,
-             "ci95": [
-              56.58,
-              77.69
-             ],
-             "n": 341,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "80-90": {
           "n": 148,
@@ -602675,10 +602943,22 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "60-70",
+          "b": "70-80",
+          "stepPp": -1.97,
+          "ci95Days": [
+           -13.05,
+           12.08
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 6,
+         "nSupported": 7,
          "thin": [
           "80-90",
           "90-100",
@@ -602698,7 +602978,7 @@
          "F7": false,
          "F7SpreadPp": 22.35,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 9
+         "nCellsInShareRange": 10
         }
        },
        "band 69-72": {
@@ -604115,7 +604395,17 @@
           "drives": 49,
           "days": 31,
           "keKwh": 1.35139,
-          "status": "held",
+          "eff": 84.66,
+          "ci95": [
+           71.79,
+           97.82
+          ],
+          "precisionHalfWidth": 13.01,
+          "massRange": [
+           83.62,
+           85.72
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 43.66,
            "fastStrictIntervalSharePct": 48.1,
@@ -604146,55 +604436,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.564,
           "bNatStrata": {
            "fast": 3.455,
            "slow": 3.199
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 84.27,
+           "keptPlusTrimmed": 86.25
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 84.83,
+            "ci95": [
+             69.74,
+             96.46
+            ]
+           },
+           "ensClean": {
+            "eff": 84.66,
+            "ci95": [
+             71.79,
+             97.82
+            ],
+            "n": 343,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 84.66,
-           "ci95": [
-            71.79,
-            97.82
-           ],
-           "precisionHalfWidth": 13.01,
-           "massRange": [
-            83.62,
-            85.72
-           ],
-           "conventionRange": {
-            "strictOnly": 84.27,
-            "keptPlusTrimmed": 86.25
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.564,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 84.83,
-             "ci95": [
-              69.74,
-              96.46
-             ]
-            },
-            "ensClean": {
-             "eff": 84.66,
-             "ci95": [
-              71.79,
-              97.82
-             ],
-             "n": 343,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "50-60": {
           "n": 312,
@@ -604778,19 +605055,31 @@
          },
          {
           "a": "30-40",
-          "b": "50-60",
-          "stepPp": 4.72,
+          "b": "40-50",
+          "stepPp": 1.68,
           "ci95Days": [
-           -6.68,
-           12.34
+           -7.78,
+           10.49
           ],
-          "gapBetween": true,
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
+         },
+         {
+          "a": "40-50",
+          "b": "50-60",
+          "stepPp": 3.04,
+          "ci95Days": [
+           -5.38,
+           10.49
+          ],
+          "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 4,
+         "nSupported": 5,
          "thin": [
           "60-70",
           "70-80"
@@ -604802,13 +605091,13 @@
         },
         "extent": [
          21.85,
-         97.69
+         97.82
         ],
         "flags": {
          "F7": false,
          "F7SpreadPp": 33.85,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 6
+         "nCellsInShareRange": 7
         }
        },
        "below40": {
@@ -605634,7 +605923,17 @@
           "drives": 19,
           "days": 12,
           "keKwh": 3.73561,
-          "status": "held",
+          "eff": 69.4,
+          "ci95": [
+           63.13,
+           73.48
+          ],
+          "precisionHalfWidth": 5.18,
+          "massRange": [
+           69.04,
+           69.77
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 66.09,
            "fastStrictIntervalSharePct": 71.43,
@@ -605665,58 +605964,46 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.6607,
           "bNatStrata": {
            "fast": 2.999,
            "slow": 0.469
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 68.85,
+           "keptPlusTrimmed": 70.52
+          },
+          "ci95Weeks": [
+           63.08,
+           75.07
+          ],
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 67.86,
+            "ci95": [
+             62.35,
+             69.61
+            ]
+           },
+           "ensClean": {
+            "eff": 69.4,
+            "ci95": [
+             63.13,
+             73.48
+            ],
+            "n": 364,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 69.4,
-           "ci95": [
-            63.13,
-            73.48
-           ],
-           "precisionHalfWidth": 5.18,
-           "massRange": [
-            69.04,
-            69.77
-           ],
-           "conventionRange": {
-            "strictOnly": 68.85,
-            "keptPlusTrimmed": 70.52
-           },
-           "ci95Weeks": [
-            63.08,
-            75.07
-           ],
-           "envelopePosition": 0.6607,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 67.86,
-             "ci95": [
-              62.35,
-              69.61
-             ]
-            },
-            "ensClean": {
-             "eff": 69.4,
-             "ci95": [
-              63.13,
-              73.48
-             ],
-             "n": 364,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "120-130": {
           "n": 15,
@@ -605809,10 +606096,22 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "60-90",
+          "b": "90-120",
+          "stepPp": 4.08,
+          "ci95Days": [
+           -6.28,
+           8.85
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 3,
+         "nSupported": 4,
          "thin": [
           "120-130"
          ],
@@ -605829,7 +606128,7 @@
          "F7": false,
          "F7SpreadPp": 35.58,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 4
+         "nCellsInShareRange": 5
         }
        },
        "band 40-50": {
@@ -608691,7 +608990,17 @@
           "drives": 27,
           "days": 13,
           "keKwh": 1.38547,
-          "status": "held",
+          "eff": 71.88,
+          "ci95": [
+           50.26,
+           91.39
+          ],
+          "precisionHalfWidth": 20.57,
+          "massRange": [
+           71.21,
+           72.56
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 38.96,
            "fastStrictIntervalSharePct": 39.13,
@@ -608722,55 +609031,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.6105,
           "bNatStrata": {
            "fast": 3.656,
            "slow": 1.91
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 69.73,
+           "keptPlusTrimmed": 83.61
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 71.45,
+            "ci95": [
+             49.22,
+             87.29
+            ]
+           },
+           "ensClean": {
+            "eff": 71.88,
+            "ci95": [
+             50.26,
+             91.39
+            ],
+            "n": 276,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 71.88,
-           "ci95": [
-            50.26,
-            91.39
-           ],
-           "precisionHalfWidth": 20.57,
-           "massRange": [
-            71.21,
-            72.56
-           ],
-           "conventionRange": {
-            "strictOnly": 69.73,
-            "keptPlusTrimmed": 83.61
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.6105,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 71.45,
-             "ci95": [
-              49.22,
-              87.29
-             ]
-            },
-            "ensClean": {
-             "eff": 71.88,
-             "ci95": [
-              50.26,
-              91.39
-             ],
-             "n": 276,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "90-120": {
           "n": 15,
@@ -608885,10 +609181,22 @@
           "gapBetween": false,
           "basis": "observed cells of the selected SOC (not SOC-standardized)",
           "label": "resolution not evaluable"
+         },
+         {
+          "a": "30-60",
+          "b": "60-90",
+          "stepPp": -13.09,
+          "ci95Days": [
+           -28.16,
+           3.73
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
          }
         ],
         "narrative": {
-         "nSupported": 2,
+         "nSupported": 3,
          "thin": [],
          "effMin": 64.26,
          "effMinLabel": "10-30",
@@ -608896,14 +609204,14 @@
          "effMaxLabel": "30-60"
         },
         "extent": [
-         61.4,
+         50.26,
          94.54
         ],
         "flags": {
          "F7": false,
          "F7SpreadPp": 7.63,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 2
+         "nCellsInShareRange": 3
         }
        },
        "below40": {
@@ -611116,9 +611424,9 @@
         ],
         "flags": {
          "F7": false,
-         "F7SpreadPp": 9.04,
+         "F7SpreadPp": 18.64,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 2
+         "nCellsInShareRange": 3
         }
        },
        "band 55-60": {
@@ -613586,7 +613894,7 @@
          "F7": false,
          "F7SpreadPp": 2.1,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 2
+         "nCellsInShareRange": 3
         }
        },
        "band 72-100": {
@@ -621745,7 +622053,7 @@
          "F7": false,
          "F7SpreadPp": 11.45,
          "F7ThresholdPp": 40.0,
-         "nCellsInShareRange": 7
+         "nCellsInShareRange": 8
         }
        },
        "band 72-100": {
@@ -627129,7 +627437,7 @@
    "the primary follows the regen strata (all drives, no ens_outlier_v2 mask); the canonical-clean table is a sensitivity (flag F6)"
   ],
   "refresh": "recomputed at every ingestion by the stage regen_compiled (needs regen_v2); per-drive cache only",
-  "buildSeconds": 117
+  "buildSeconds": 167
  },
  "energyPacketsCompiled": {
   "milestone": "M856",
@@ -633532,7 +633840,38 @@
      "nDays": 20,
      "seconds": 7022.4,
      "essDays": 10.06,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -633552,6 +633891,29 @@
       "earlierLogDriveSharePct": 60.0
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 0.3023,
+      "ci95": [
+       0.0289,
+       0.6104
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [
@@ -633559,70 +633921,46 @@
       ],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 0.3023,
-       "ci95": [
-        0.0289,
-        0.6104
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "35|60-63": {
      "nDrives": 47,
      "nDays": 21,
      "seconds": 9719.8,
      "essDays": 10.08,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -633642,6 +633980,29 @@
       "earlierLogDriveSharePct": 59.57
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 0.4167,
+      "ci95": [
+       0.104,
+       0.7135
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [
@@ -633649,70 +634010,46 @@
       ],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 0.4167,
-       "ci95": [
-        0.104,
-        0.7135
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "35|63-66": {
      "nDrives": 52,
      "nDays": 25,
      "seconds": 12698.1,
      "essDays": 10.17,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -633732,6 +634069,29 @@
       "earlierLogDriveSharePct": 61.54
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 0.4584,
+      "ci95": [
+       0.1205,
+       0.735
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [
@@ -633739,63 +634099,8 @@
       ],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 0.4584,
-       "ci95": [
-        0.1205,
-        0.735
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "35|66-69": {
      "nDrives": 50,
@@ -633889,7 +634194,38 @@
      "nDays": 23,
      "seconds": 7269.6,
      "essDays": 10.65,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -633909,6 +634245,29 @@
       "earlierLogDriveSharePct": 65.91
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 0.4889,
+      "ci95": [
+       0.1212,
+       0.7563
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [
@@ -633916,63 +634275,8 @@
       ],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 0.4889,
-       "ci95": [
-        0.1212,
-        0.7563
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "35|72-100": {
      "nDrives": 29,
@@ -635100,7 +635404,38 @@
      "nDays": 25,
      "seconds": 29440.3,
      "essDays": 10.83,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -635120,6 +635455,29 @@
       "earlierLogDriveSharePct": 59.65
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 0.4074,
+      "ci95": [
+       0.1053,
+       0.6882
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [
@@ -635127,63 +635485,8 @@
       ],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 0.4074,
-       "ci95": [
-        0.1053,
-        0.6882
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "40": {
      "nDrives": 9,
@@ -635468,13 +635771,13 @@
      "flag": true,
      "spreadPp": 91.6,
      "thresholdPp": 40.0,
-     "n": 52
+     "n": 56
     },
     "F7ladder": {
      "flag": true,
-     "spreadPp": 57.89,
+     "spreadPp": 59.26,
      "thresholdPp": 40.0,
-     "n": 7
+     "n": 8
     },
     "mixSentenceWhenF7": "the shape across bins partly reflects the logging-period mix"
    }
@@ -640351,7 +640654,38 @@
      "nDays": 20,
      "seconds": 7025.1,
      "essDays": 10.04,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -640371,75 +640705,74 @@
       "earlierLogDriveSharePct": 58.7
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 1.0,
-       "ci95": [
-        1.0,
-        1.0
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "35|60-63": {
      "nDrives": 47,
      "nDays": 21,
      "seconds": 9729.0,
      "essDays": 10.07,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -640459,75 +640792,74 @@
       "earlierLogDriveSharePct": 59.57
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 1.0,
-       "ci95": [
-        1.0,
-        1.0
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "35|63-66": {
      "nDrives": 53,
      "nDays": 25,
      "seconds": 12555.5,
      "essDays": 10.18,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -640547,75 +640879,74 @@
       "earlierLogDriveSharePct": 60.38
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 1.0,
-       "ci95": [
-        1.0,
-        1.0
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "35|66-69": {
      "nDrives": 50,
      "nDays": 25,
      "seconds": 13267.5,
      "essDays": 10.01,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -640635,75 +640966,74 @@
       "earlierLogDriveSharePct": 62.0
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 1.0,
-       "ci95": [
-        1.0,
-        1.0
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "35|69-72": {
      "nDrives": 44,
      "nDays": 23,
      "seconds": 7203.5,
      "essDays": 10.64,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -640723,68 +641053,36 @@
       "earlierLogDriveSharePct": 65.91
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 1.0,
-       "ci95": [
-        1.0,
-        1.0
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "35|72-100": {
      "nDrives": 29,
@@ -641899,7 +642197,38 @@
      "nDays": 25,
      "seconds": 29309.7,
      "essDays": 10.83,
-     "status": "held",
+     "status": "supported",
+     "median": 63.75,
+     "p5": 63.75,
+     "p95": 63.75,
+     "maxShare": 1.0,
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": 63.75,
+     "ci95": {
+      "median": [
+       63.75,
+       63.75
+      ],
+      "p5": [
+       63.75,
+       63.75
+      ],
+      "p95": [
+       63.75,
+       63.75
+      ],
+      "maxShare": [
+       1.0,
+       1.0
+      ],
+      "belowMaxMedian": null,
+      "belowMaxP5": null,
+      "medianOfMedians": [
+       63.75,
+       63.75
+      ]
+     },
      "bootDropRate": 0.0,
      "medianAtLoggedMaximum": true,
      "p95AtLoggedMaximum": true,
@@ -641919,68 +642248,36 @@
       "earlierLogDriveSharePct": 58.62
      },
      "effectivelySingleEra": false,
+     "maxShareAtFlag": 1.0,
+     "maxShareAtOwnMaximum": {
+      "value": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "maxShareAtFlagCi95": [
+      1.0,
+      1.0
+     ],
+     "sensitivities": {
+      "commonGrid": {
+       "median": 63.75,
+       "ci95": [
+        63.75,
+        63.8
+       ],
+       "maxShare": 1.0,
+       "gridKw": 0.1
+      }
+     },
      "flags": {
       "F5commonGrid": false,
       "F4": [],
       "F2": true
      },
-     "valuesPayloadOnly": {
-      "median": 63.75,
-      "p5": 63.75,
-      "p95": 63.75,
-      "maxShare": 1.0,
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": 63.75,
-      "ci95": {
-       "median": [
-        63.75,
-        63.75
-       ],
-       "p5": [
-        63.75,
-        63.75
-       ],
-       "p95": [
-        63.75,
-        63.75
-       ],
-       "maxShare": [
-        1.0,
-        1.0
-       ],
-       "belowMaxMedian": null,
-       "belowMaxP5": null,
-       "medianOfMedians": [
-        63.75,
-        63.75
-       ]
-      },
-      "maxShareAtFlag": 1.0,
-      "maxShareAtOwnMaximum": {
-       "value": 1.0,
-       "ci95": [
-        1.0,
-        1.0
-       ]
-      },
-      "maxShareAtFlagCi95": [
-       1.0,
-       1.0
-      ],
-      "sensitivities": {
-       "commonGrid": {
-        "median": 63.75,
-        "ci95": [
-         63.75,
-         63.8
-        ],
-        "maxShare": 1.0,
-        "gridKw": 0.1
-       }
-      }
-     },
-     "held": true
+     "f2Shown": true,
+     "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
     },
     "40": {
      "nDrives": 9,
@@ -642230,13 +642527,13 @@
      "flag": true,
      "spreadPp": 91.61,
      "thresholdPp": 40.0,
-     "n": 51
+     "n": 56
     },
     "F7ladder": {
      "flag": true,
-     "spreadPp": 57.9,
+     "spreadPp": 59.37,
      "thresholdPp": 40.0,
-     "n": 7
+     "n": 8
     },
     "mixSentenceWhenF7": "the shape across bins partly reflects the logging-period mix"
    }
@@ -642288,8 +642585,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642310,7 +642606,16 @@
       "essDays": 10.06
      }
     },
-    "earlierLogSecondsSharePct": 69.77
+    "earlierLogSecondsSharePct": 69.77,
+    "signature": {
+     "F4": [
+      "maxShareIntervalsDisjoint"
+     ],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "bms/input/35|60-63",
@@ -642323,8 +642628,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642345,7 +642649,16 @@
       "essDays": 10.08
      }
     },
-    "earlierLogSecondsSharePct": 58.33
+    "earlierLogSecondsSharePct": 58.33,
+    "signature": {
+     "F4": [
+      "maxShareIntervalsDisjoint"
+     ],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "bms/input/35|63-66",
@@ -642358,8 +642671,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642380,7 +642692,16 @@
       "essDays": 10.17
      }
     },
-    "earlierLogSecondsSharePct": 54.16
+    "earlierLogSecondsSharePct": 54.16,
+    "signature": {
+     "F4": [
+      "maxShareIntervalsDisjoint"
+     ],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "bms/input/35|69-72",
@@ -642393,8 +642714,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642415,7 +642735,16 @@
       "essDays": 10.65
      }
     },
-    "earlierLogSecondsSharePct": 51.11
+    "earlierLogSecondsSharePct": 51.11,
+    "signature": {
+     "F4": [
+      "maxShareIntervalsDisjoint"
+     ],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "bms/input/ladder|35",
@@ -642428,8 +642757,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642450,7 +642778,16 @@
       "essDays": 10.83
      }
     },
-    "earlierLogSecondsSharePct": 59.26
+    "earlierLogSecondsSharePct": 59.26,
+    "signature": {
+     "F4": [
+      "maxShareIntervalsDisjoint"
+     ],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "bms/output/35|55-60",
@@ -642463,8 +642800,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642485,7 +642821,14 @@
       "essDays": 10.04
      }
     },
-    "earlierLogSecondsSharePct": 69.74
+    "earlierLogSecondsSharePct": 69.74,
+    "signature": {
+     "F4": [],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "bms/output/35|60-63",
@@ -642498,8 +642841,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642520,7 +642862,14 @@
       "essDays": 10.07
      }
     },
-    "earlierLogSecondsSharePct": 58.38
+    "earlierLogSecondsSharePct": 58.38,
+    "signature": {
+     "F4": [],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "bms/output/35|63-66",
@@ -642533,8 +642882,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642555,7 +642903,14 @@
       "essDays": 10.18
      }
     },
-    "earlierLogSecondsSharePct": 54.34
+    "earlierLogSecondsSharePct": 54.34,
+    "signature": {
+     "F4": [],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "bms/output/35|66-69",
@@ -642568,8 +642923,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642590,7 +642944,14 @@
       "essDays": 10.01
      }
     },
-    "earlierLogSecondsSharePct": 50.65
+    "earlierLogSecondsSharePct": 50.65,
+    "signature": {
+     "F4": [],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "bms/output/35|69-72",
@@ -642603,8 +642964,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642625,7 +642985,14 @@
       "essDays": 10.64
      }
     },
-    "earlierLogSecondsSharePct": 51.07
+    "earlierLogSecondsSharePct": 51.07,
+    "signature": {
+     "F4": [],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    },
    {
     "key": "bms/output/ladder|35",
@@ -642638,8 +643005,7 @@
      "notColdBin": true,
      "eligible": true
     },
-    "shown": false,
-    "ruling": "pending",
+    "ruling": "recorded",
     "support": {
      "earlier": {
       "status": "exploratory",
@@ -642660,12 +643026,21 @@
       "essDays": 10.83
      }
     },
-    "earlierLogSecondsSharePct": 59.37
+    "earlierLogSecondsSharePct": 59.37,
+    "signature": {
+     "F4": [],
+     "F7": true
+    },
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false
    }
   ],
   "heldRuling": {
    "file": "analyses/M856_director_F2.json",
-   "present": false
+   "present": true,
+   "sha256": "e74d3eae45bf7ecca475c4e998ce069ea0c659aad16e5f7c977097a579a4b8a6",
+   "nShow": 32
   },
   "sensitivities": {
    "commonGrid": "per cell and ladder bin under sensitivities.commonGrid (later-log values rounded to 0.1 kW before the quantiles)"

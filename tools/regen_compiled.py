@@ -140,8 +140,9 @@ def build(arrays=None, workers=5):
              "reconciliation": {"maxAbsKe": 0.0, "maxAbsCharge": 0.0, "maxAbsStrictN": 0.0}, "mixtureIdentity": {"cellsChecked": 0, "breaches": 0, "examples": []}, "oneClusterRule": {"checked": 0, "breaches": 0}}
     out_c = {}
     held_cells, flag_counts = [], {"F1": 0, "F1NotEvaluable": 0, "F2": 0, "F3": 0, "F5": 0, "F6": 0, "F7": 0}
-    ruling = json.load(open(RULING, encoding="utf-8")) if os.path.exists(RULING) else None
-    shown_ok = set((ruling or {}).get("shown", []))
+    import m856_o7 as O7
+    ruling, shown_ok, ruling_sha = O7.load_ruling(RULING)
+    prev_h = O7.prev_entries(A, "regenDisplayV2Compiled")
     SELS, VIEWS = RD.SELS, RD.VIEWS
     for c, cm in masks.items():
         if cm.sum() == 0:
@@ -211,7 +212,7 @@ def build(arrays=None, workers=5):
                     dr = w_c * rf + (1.0 - w_c) * rs
                     for j, l in enumerate(labels):
                         cw[l] = pct_interval(dr[:, j])
-                rows, shares = {}, []
+                rows, shares, pend = {}, [], []
                 conv = RD.convention_values(co_u, v, s)
                 wk = RD.week_interval(co_u, v, s, counts_w, widx) if s == "allSoc" else {}
                 for l in labels:
@@ -274,15 +275,10 @@ def build(arrays=None, workers=5):
                     if f2:
                         crit = f2_criteria(gf.get("status"), gs.get("status"), r["mix"]["fastKeSharePct"], bool(f5), bool(f6), c)
                         key = "/".join([c, v, s, l])
-                        shown = bool(crit["eligible"] and key in shown_ok)
-                        held_cells.append({"key": key, "cohort": c, "view": v, "soc": s, "label": l, "criteria": crit, "shown": shown, "ruling": "recorded" if ruling else "pending",
-                                           "support": {"fast": {k: gf.get(k) for k in ("n", "drives", "days", "status")}, "slow": {k: gs.get(k) for k in ("n", "drives", "days", "status")},
-                                                       "compiled": {k: r.get(k) for k in ("n", "drives", "days", "status")}}, "fastKeSharePct": r["mix"]["fastKeSharePct"]})
-                        if not shown:
-                            r["valuesPayloadOnly"] = {k: r.pop(k, None) for k in ("eff", "ci95", "precisionHalfWidth", "massRange", "conventionRange", "ci95Weeks", "envelopePosition", "sensitivities", "effOffset")}
-                            r["held"] = True
-                            r["status"] = "held"
-                            r["statusReason"] = "supported only after combining the two cadences; not displayed pending review"
+                        ent = {"key": key, "cohort": c, "view": v, "soc": s, "label": l, "criteria": crit, "ruling": "recorded" if ruling else "pending",
+                               "support": {"fast": {k: gf.get(k) for k in ("n", "drives", "days", "status")}, "slow": {k: gs.get(k) for k in ("n", "drives", "days", "status")},
+                                           "compiled": {k: r.get(k) for k in ("n", "drives", "days", "status")}}, "fastKeSharePct": r["mix"]["fastKeSharePct"]}
+                        pend.append((ent, r))
                     for k_ in ("F2", "F5", "F6"):
                         flag_counts[k_] += int(bool(r["flags"].get(k_)))
                     rows[l] = r
@@ -290,6 +286,19 @@ def build(arrays=None, workers=5):
                         shares.append(r["mix"]["fastKeSharePct"])
                 f7 = f7_flag(shares)
                 flag_counts["F7"] += int(f7)
+                for ent, r in pend:
+                    ent["signature"] = {"F7": f7}
+                    dec = O7.decide(ent["key"], ent["criteria"]["eligible"], shown_ok, prev_h.get(ent["key"]), ent["signature"])
+                    ent.update(shown=dec["shown"], decision=dec["reason"], autoHold=dec["autoHold"])
+                    held_cells.append(ent)
+                    if dec["shown"]:
+                        r["f2Shown"] = True
+                        r["f2Label"] = O7.F2_LABEL
+                    else:
+                        r["valuesPayloadOnly"] = {k: r.pop(k, None) for k in ("eff", "ci95", "precisionHalfWidth", "massRange", "conventionRange", "ci95Weeks", "envelopePosition", "sensitivities", "effOffset")}
+                        r["held"] = True
+                        r["status"] = "held"
+                        r["statusReason"] = "supported only after combining the two cadences; " + O7.HELD_LABEL
                 drawn = [l for l in labels if not (v == "speed" and l in RD.PAYLOAD_ONLY_SPEED)]
                 vis = {l: ({**rows[l], "status": "held"} if rows[l].get("held") else rows[l]) for l in labels}
                 st_ = RD.steps_of(co_u, v, s, labels, vis, {})
@@ -353,7 +362,7 @@ def build(arrays=None, workers=5):
         "b6Reference": dict(b6, doesNotChangeB6Outcome=True),
         "label": "Both (compiled): fast-polled and slow-polled drives (logger RPM sampling interval below / at or above 1 s) combined; fast-polled share X % of the kinetic energy of this bar. A mixture of two logger cadences, not a correction and not comparable with a single-cadence bar.",
         "gates": gates, "flags": {"counts": flag_counts, "F2cells": f2_total, "F2criteria": "analyses/M856_spec.md section 5: (i) both strata thin (ii) fast KE share in [10, 90] % (iii) no F5, no F6 (iv) not cold"},
-        "heldCells": held_cells, "heldRuling": {"file": RULING, "present": bool(ruling), "note": "every supportedOnlyCompiled cell is held (rendered 'not displayed pending review') until a Director ruling is recorded; the criteria only record eligibility"},
+        "heldCells": held_cells, "heldRuling": {"file": RULING, "present": bool(ruling), "sha256": ruling_sha, "nShow": len(shown_ok), "note": "a supportedOnlyCompiled cell is shown only if the Director ruling file lists its key, it still meets the criteria (i)-(iv) and the floor, and O7 does not escalate it (tools/m856_o7.py); every other cell is held (rendered 'not displayed pending review')"},
         "cohorts": out_c,
         "disclosures": ["a mixture of two logger cadences; unadjusted for confounding (temperature, season, SOC, speed, route, date and the cadence move together); not a correction and not comparable with a single-cadence bar",
                         "the cadence-invariance check B6 FAILED and stays shown; the compiled column does not change that outcome",

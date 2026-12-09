@@ -77,7 +77,10 @@ const BAD=/\bpooled\b|\bcorrected\b|more accurate|\btrue (level|value)\b|\brepre
     ok('BMS composite node renders with the label and the quantisation caveat and both maxima',!!n&&/All logs \(composite, kW\)/.test(n.textContent)&&/Quantisation/.test(n.textContent)&&/Logged maxima: earlier logs/.test(n.textContent)&&/each period's own maximum/.test(n.textContent));
     ok('BMS composite contains no horsepower wording',!!n&&!/horse ?power|\bhp\b/i.test(n.textContent));
     ok('BMS composite: no forbidden wording',!!n&&!BAD.test(n.textContent));
-    ok('BMS composite: a held bin reads "not displayed pending review" when the payload holds one',(C.heldCells.length>0)===(!!n&&/not displayed pending review/.test(n.textContent)||C.heldCells.length>0&&C.heldCells.every(h=>h.direction!=='input'&&h.direction!=='output'||h.cell.indexOf('ladder|')!==0)),'held='+C.heldCells.length);
+    const bh=C.heldCells.filter(h=>!h.shown).length;
+    ok('BMS composite: shown F2 bins carry the fixed label; a held bin (if any) reads "not displayed pending review"',/supported only after combining the two cadences; neither cadence alone meets the support floor/.test(n.textContent)===(C.heldCells.some(h=>h.shown))&&(bh===0||/not displayed pending review/.test(n.textContent)));
+    const dj=Object.values(C.input.ladderSoc55to66).some(c=>c.flags&&(c.flags.F4||[]).indexOf('maxShareIntervalsDisjoint')>=0&&!c.held);
+    ok('BMS composite: bins with disjoint maximum-share intervals say the share depends on the maximum definition',!dj||/depends on the maximum definition/.test(n.textContent));
     click(d.querySelector('[data-bms-mode="period"]'));await sleep(200);
     ok('BMS: switching back shows the unchanged per-period view',!!d.querySelector('[data-bms-map]')&&!d.querySelector('[data-bms-composite]'));
   }
@@ -101,6 +104,11 @@ const BAD=/\bpooled\b|\bcorrected\b|more accurate|\btrue (level|value)\b|\brepre
     click(d.querySelector('button[data-regen-basis="standardized"]'));await sleep(300);
     const nb=d.querySelector('[data-regen-note="basis"]');
     ok('a compiled view with F1 > 0 or not evaluable offers Observed only',!!nb&&/Observed only/.test(nb.textContent)&&d.querySelector('[data-regen-v2="panel"]').getAttribute('data-basis')==='observed');}
+  const sh1=R.heldCells.find(x=>x.shown);
+  ok('payload: 32 cells shown by the Director ruling (21 regen, 11 BMS), 3 held',R.heldCells.filter(x=>x.shown).length===21&&C.heldCells.filter(x=>x.shown).length===11&&R.heldCells.filter(x=>!x.shown).length+C.heldCells.filter(x=>!x.shown).length===3);
+  ok('payload: a shown cell keeps its value and carries the fixed F2 label',!!sh1&&R.cohorts[sh1.cohort].views[sh1.view].bySoc[sh1.soc].rows[sh1.label].eff!=null&&R.cohorts[sh1.cohort].views[sh1.view].bySoc[sh1.soc].rows[sh1.label].f2Label==='supported only after combining the two cadences; neither cadence alone meets the support floor');
+  if(sh1){await goTab(regenTab);if(await cohort(sh1.cohort)){click(btns().find(b=>b.textContent.trim()===VLAB[sh1.view]));await sleep(250);click(d.querySelector('button[data-regen-stratum="compiled"]'));await sleep(250);setSel(sh1.soc);await sleep(300);
+    const n=d.querySelector('[data-regen-compiled]');ok('a shown F2 cell renders the fixed F2 label, the compiled label and the mix share',!!n&&/supported only after combining the two cadences; neither cadence alone meets the support floor/.test(n.textContent)&&/Both \(compiled\)/.test(n.textContent)&&/Fast-polled share of the kinetic energy by bar/.test(n.textContent));}}
   ok('no console errors',errs.length===0,errs.slice(0,2).join(' | '));
   console.log(fails?`test_m856_compiled_display: ${fails} FAIL`:'test_m856_compiled_display: OK');process.exit(fails?1:0);
 })();

@@ -4952,7 +4952,38 @@
     "nDays": 20,
     "seconds": 7022.4,
     "essDays": 10.06,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -4972,6 +5003,29 @@
      "earlierLogDriveSharePct": 60.0
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 0.3023,
+     "ci95": [
+      0.0289,
+      0.6104
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [
@@ -4979,70 +5033,46 @@
      ],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 0.3023,
-      "ci95": [
-       0.0289,
-       0.6104
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "35|60-63": {
     "nDrives": 47,
     "nDays": 21,
     "seconds": 9719.8,
     "essDays": 10.08,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -5062,6 +5092,29 @@
      "earlierLogDriveSharePct": 59.57
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 0.4167,
+     "ci95": [
+      0.104,
+      0.7135
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [
@@ -5069,70 +5122,46 @@
      ],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 0.4167,
-      "ci95": [
-       0.104,
-       0.7135
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "35|63-66": {
     "nDrives": 52,
     "nDays": 25,
     "seconds": 12698.1,
     "essDays": 10.17,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -5152,6 +5181,29 @@
      "earlierLogDriveSharePct": 61.54
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 0.4584,
+     "ci95": [
+      0.1205,
+      0.735
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [
@@ -5159,63 +5211,8 @@
      ],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 0.4584,
-      "ci95": [
-       0.1205,
-       0.735
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "35|66-69": {
     "nDrives": 50,
@@ -5309,7 +5306,38 @@
     "nDays": 23,
     "seconds": 7269.6,
     "essDays": 10.65,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -5329,6 +5357,29 @@
      "earlierLogDriveSharePct": 65.91
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 0.4889,
+     "ci95": [
+      0.1212,
+      0.7563
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [
@@ -5336,63 +5387,8 @@
      ],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 0.4889,
-      "ci95": [
-       0.1212,
-       0.7563
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "35|72-100": {
     "nDrives": 29,
@@ -6520,7 +6516,38 @@
     "nDays": 25,
     "seconds": 29440.3,
     "essDays": 10.83,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -6540,6 +6567,29 @@
      "earlierLogDriveSharePct": 59.65
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 0.4074,
+     "ci95": [
+      0.1053,
+      0.6882
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [
@@ -6547,63 +6597,8 @@
      ],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 0.4074,
-      "ci95": [
-       0.1053,
-       0.6882
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "40": {
     "nDrives": 9,
@@ -6888,13 +6883,13 @@
     "flag": true,
     "spreadPp": 91.6,
     "thresholdPp": 40.0,
-    "n": 52
+    "n": 56
    },
    "F7ladder": {
     "flag": true,
-    "spreadPp": 57.89,
+    "spreadPp": 59.26,
     "thresholdPp": 40.0,
-    "n": 7
+    "n": 8
    },
    "mixSentenceWhenF7": "the shape across bins partly reflects the logging-period mix"
   }
@@ -11771,7 +11766,38 @@
     "nDays": 20,
     "seconds": 7025.1,
     "essDays": 10.04,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -11791,75 +11817,74 @@
      "earlierLogDriveSharePct": 58.7
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 1.0,
-      "ci95": [
-       1.0,
-       1.0
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "35|60-63": {
     "nDrives": 47,
     "nDays": 21,
     "seconds": 9729.0,
     "essDays": 10.07,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -11879,75 +11904,74 @@
      "earlierLogDriveSharePct": 59.57
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 1.0,
-      "ci95": [
-       1.0,
-       1.0
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "35|63-66": {
     "nDrives": 53,
     "nDays": 25,
     "seconds": 12555.5,
     "essDays": 10.18,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -11967,75 +11991,74 @@
      "earlierLogDriveSharePct": 60.38
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 1.0,
-      "ci95": [
-       1.0,
-       1.0
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "35|66-69": {
     "nDrives": 50,
     "nDays": 25,
     "seconds": 13267.5,
     "essDays": 10.01,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -12055,75 +12078,74 @@
      "earlierLogDriveSharePct": 62.0
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 1.0,
-      "ci95": [
-       1.0,
-       1.0
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "35|69-72": {
     "nDrives": 44,
     "nDays": 23,
     "seconds": 7203.5,
     "essDays": 10.64,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -12143,68 +12165,36 @@
      "earlierLogDriveSharePct": 65.91
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 1.0,
-      "ci95": [
-       1.0,
-       1.0
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "35|72-100": {
     "nDrives": 29,
@@ -13319,7 +13309,38 @@
     "nDays": 25,
     "seconds": 29309.7,
     "essDays": 10.83,
-    "status": "held",
+    "status": "supported",
+    "median": 63.75,
+    "p5": 63.75,
+    "p95": 63.75,
+    "maxShare": 1.0,
+    "belowMaxMedian": null,
+    "belowMaxP5": null,
+    "medianOfMedians": 63.75,
+    "ci95": {
+     "median": [
+      63.75,
+      63.75
+     ],
+     "p5": [
+      63.75,
+      63.75
+     ],
+     "p95": [
+      63.75,
+      63.75
+     ],
+     "maxShare": [
+      1.0,
+      1.0
+     ],
+     "belowMaxMedian": null,
+     "belowMaxP5": null,
+     "medianOfMedians": [
+      63.75,
+      63.75
+     ]
+    },
     "bootDropRate": 0.0,
     "medianAtLoggedMaximum": true,
     "p95AtLoggedMaximum": true,
@@ -13339,68 +13360,36 @@
      "earlierLogDriveSharePct": 58.62
     },
     "effectivelySingleEra": false,
+    "maxShareAtFlag": 1.0,
+    "maxShareAtOwnMaximum": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "maxShareAtFlagCi95": [
+     1.0,
+     1.0
+    ],
+    "sensitivities": {
+     "commonGrid": {
+      "median": 63.75,
+      "ci95": [
+       63.75,
+       63.8
+      ],
+      "maxShare": 1.0,
+      "gridKw": 0.1
+     }
+    },
     "flags": {
      "F5commonGrid": false,
      "F4": [],
      "F2": true
     },
-    "valuesPayloadOnly": {
-     "median": 63.75,
-     "p5": 63.75,
-     "p95": 63.75,
-     "maxShare": 1.0,
-     "belowMaxMedian": null,
-     "belowMaxP5": null,
-     "medianOfMedians": 63.75,
-     "ci95": {
-      "median": [
-       63.75,
-       63.75
-      ],
-      "p5": [
-       63.75,
-       63.75
-      ],
-      "p95": [
-       63.75,
-       63.75
-      ],
-      "maxShare": [
-       1.0,
-       1.0
-      ],
-      "belowMaxMedian": null,
-      "belowMaxP5": null,
-      "medianOfMedians": [
-       63.75,
-       63.75
-      ]
-     },
-     "maxShareAtFlag": 1.0,
-     "maxShareAtOwnMaximum": {
-      "value": 1.0,
-      "ci95": [
-       1.0,
-       1.0
-      ]
-     },
-     "maxShareAtFlagCi95": [
-      1.0,
-      1.0
-     ],
-     "sensitivities": {
-      "commonGrid": {
-       "median": 63.75,
-       "ci95": [
-        63.75,
-        63.8
-       ],
-       "maxShare": 1.0,
-       "gridKw": 0.1
-      }
-     }
-    },
-    "held": true
+    "f2Shown": true,
+    "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
    },
    "40": {
     "nDrives": 9,
@@ -13650,13 +13639,13 @@
     "flag": true,
     "spreadPp": 91.61,
     "thresholdPp": 40.0,
-    "n": 51
+    "n": 56
    },
    "F7ladder": {
     "flag": true,
-    "spreadPp": 57.9,
+    "spreadPp": 59.37,
     "thresholdPp": 40.0,
-    "n": 7
+    "n": 8
    },
    "mixSentenceWhenF7": "the shape across bins partly reflects the logging-period mix"
   }
@@ -13708,8 +13697,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -13730,7 +13718,16 @@
      "essDays": 10.06
     }
    },
-   "earlierLogSecondsSharePct": 69.77
+   "earlierLogSecondsSharePct": 69.77,
+   "signature": {
+    "F4": [
+     "maxShareIntervalsDisjoint"
+    ],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   },
   {
    "key": "bms/input/35|60-63",
@@ -13743,8 +13740,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -13765,7 +13761,16 @@
      "essDays": 10.08
     }
    },
-   "earlierLogSecondsSharePct": 58.33
+   "earlierLogSecondsSharePct": 58.33,
+   "signature": {
+    "F4": [
+     "maxShareIntervalsDisjoint"
+    ],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   },
   {
    "key": "bms/input/35|63-66",
@@ -13778,8 +13783,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -13800,7 +13804,16 @@
      "essDays": 10.17
     }
    },
-   "earlierLogSecondsSharePct": 54.16
+   "earlierLogSecondsSharePct": 54.16,
+   "signature": {
+    "F4": [
+     "maxShareIntervalsDisjoint"
+    ],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   },
   {
    "key": "bms/input/35|69-72",
@@ -13813,8 +13826,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -13835,7 +13847,16 @@
      "essDays": 10.65
     }
    },
-   "earlierLogSecondsSharePct": 51.11
+   "earlierLogSecondsSharePct": 51.11,
+   "signature": {
+    "F4": [
+     "maxShareIntervalsDisjoint"
+    ],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   },
   {
    "key": "bms/input/ladder|35",
@@ -13848,8 +13869,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -13870,7 +13890,16 @@
      "essDays": 10.83
     }
    },
-   "earlierLogSecondsSharePct": 59.26
+   "earlierLogSecondsSharePct": 59.26,
+   "signature": {
+    "F4": [
+     "maxShareIntervalsDisjoint"
+    ],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   },
   {
    "key": "bms/output/35|55-60",
@@ -13883,8 +13912,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -13905,7 +13933,14 @@
      "essDays": 10.04
     }
    },
-   "earlierLogSecondsSharePct": 69.74
+   "earlierLogSecondsSharePct": 69.74,
+   "signature": {
+    "F4": [],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   },
   {
    "key": "bms/output/35|60-63",
@@ -13918,8 +13953,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -13940,7 +13974,14 @@
      "essDays": 10.07
     }
    },
-   "earlierLogSecondsSharePct": 58.38
+   "earlierLogSecondsSharePct": 58.38,
+   "signature": {
+    "F4": [],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   },
   {
    "key": "bms/output/35|63-66",
@@ -13953,8 +13994,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -13975,7 +14015,14 @@
      "essDays": 10.18
     }
    },
-   "earlierLogSecondsSharePct": 54.34
+   "earlierLogSecondsSharePct": 54.34,
+   "signature": {
+    "F4": [],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   },
   {
    "key": "bms/output/35|66-69",
@@ -13988,8 +14035,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -14010,7 +14056,14 @@
      "essDays": 10.01
     }
    },
-   "earlierLogSecondsSharePct": 50.65
+   "earlierLogSecondsSharePct": 50.65,
+   "signature": {
+    "F4": [],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   },
   {
    "key": "bms/output/35|69-72",
@@ -14023,8 +14076,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -14045,7 +14097,14 @@
      "essDays": 10.64
     }
    },
-   "earlierLogSecondsSharePct": 51.07
+   "earlierLogSecondsSharePct": 51.07,
+   "signature": {
+    "F4": [],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   },
   {
    "key": "bms/output/ladder|35",
@@ -14058,8 +14117,7 @@
     "notColdBin": true,
     "eligible": true
    },
-   "shown": false,
-   "ruling": "pending",
+   "ruling": "recorded",
    "support": {
     "earlier": {
      "status": "exploratory",
@@ -14080,12 +14138,21 @@
      "essDays": 10.83
     }
    },
-   "earlierLogSecondsSharePct": 59.37
+   "earlierLogSecondsSharePct": 59.37,
+   "signature": {
+    "F4": [],
+    "F7": true
+   },
+   "shown": true,
+   "decision": "shown under the Director ruling",
+   "autoHold": false
   }
  ],
  "heldRuling": {
   "file": "analyses/M856_director_F2.json",
-  "present": false
+  "present": true,
+  "sha256": "e74d3eae45bf7ecca475c4e998ce069ea0c659aad16e5f7c977097a579a4b8a6",
+  "nShow": 32
  },
  "sensitivities": {
   "commonGrid": "per cell and ladder bin under sensitivities.commonGrid (later-log values rounded to 0.1 kW before the quantiles)"

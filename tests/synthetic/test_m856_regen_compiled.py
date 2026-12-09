@@ -120,4 +120,18 @@ assert RC.f2_flag("supported", "thin", "thin") is True and RC.f2_flag("supported
 assert RC.f2_criteria("thin", "thin", 50.0, False, False, "warm")["eligible"] is True
 assert RC.f2_criteria("thin", "empty", 50.0, False, False, "warm")["eligible"] is False and RC.f2_criteria("thin", "thin", 9.9, False, False, "warm")["eligible"] is False
 assert RC.f2_criteria("thin", "thin", 50.0, True, False, "warm")["eligible"] is False and RC.f2_criteria("thin", "thin", 50.0, False, False, "cold")["eligible"] is False
+# O7 / Director ruling as data (tools/m856_o7.py): shown only if ruled, still eligible, not re-qualified after an automatic hold, signature unchanged
+import m856_o7 as O7
+sh = {"a", "b", "c"}
+assert O7.decide("a", True, sh, None, {"F7": False})["shown"] is True
+assert O7.decide("z", True, sh, None, {"F7": False})["shown"] is False                      # not in the ruling: held
+d = O7.decide("a", False, sh, {"shown": True, "signature": {"F7": False}}, {"F7": False})   # a criterion or the floor fails at a refresh: automatic hold
+assert d["shown"] is False and d["autoHold"] is True
+d = O7.decide("a", True, sh, {"shown": False, "autoHold": True}, {"F7": False})            # qualifies again after the automatic hold: stays held until ruled
+assert d["shown"] is False and d["autoHold"] is False and "escalates" in d["reason"]
+assert O7.decide("a", True, sh, {"shown": True, "signature": {"F7": False}}, {"F7": True})["shown"] is False   # F7 / F4 changed on a shown cell
+assert O7.decide("a", True, sh, {"shown": True, "signature": {"F7": True}}, {"F7": True})["shown"] is True
+# near-limit cells: fast KE share 10.28 % passes (ii), 9.99 % fails it; 10 drives passes, 9 fails
+assert RC.f2_criteria("thin", "thin", 10.28, False, False, "warm")["eligible"] is True and RC.f2_criteria("thin", "thin", 9.99, False, False, "warm")["eligible"] is False
+assert O7.decide("a", RC.f2_criteria("thin", "thin", 9.99, False, False, "warm")["eligible"], sh, {"shown": True, "signature": {}}, {})["autoHold"] is True
 print("test_m856_regen_compiled: OK")
