@@ -1,0 +1,19 @@
+{
+ "spec": "analyses/M874_spec.md",
+ "payloadLeavesChanged": [
+  "/seasonalCharts/charts/EngineStateMachine/data/all/methodology",
+  "/seasonalCharts/charts/EngineStateMachine/data/cold/methodology",
+  "/seasonalCharts/charts/EngineStateMachine/data/shoulder/methodology",
+  "/seasonalCharts/charts/EngineStateMachine/data/warm/methodology"
+ ],
+ "artifactStampLeavesChanged": [
+  "/_artifactStamps/seasonalCharts/computationStatusNote",
+  "/_artifactStamps/seasonalCharts/computedAt",
+  "/_artifactStamps/seasonalCharts/generatedAt",
+  "/_artifactStamps/seasonalCharts/includedInReleaseAt"
+ ],
+ "otherChangedLeaves": [],
+ "passed": true,
+ "driveMasterMd5Before": "ce842f32d43aa213a46a3d45bb0b0248",
+ "driveMasterMd5After": "ce842f32d43aa213a46a3d45bb0b0248"
+}

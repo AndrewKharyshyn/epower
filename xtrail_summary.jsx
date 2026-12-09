@@ -487,7 +487,7 @@ function AmbientSequenceLines({ rows }) {
         {ticks.map(v => (<g key={v}><line x1={PL} x2={W - PR} y1={yS(v)} y2={yS(v)} stroke={v === 0 ? "#475569" : "#f1f5f9"} strokeWidth={1} strokeDasharray={v === 0 ? "3 3" : undefined} /><text x={PL - 4} y={yS(v) + 3} textAnchor="end" fontSize={8} fill="#94a3b8">{v}</text></g>))}
         {R.map((r, i) => (<g key={i}><circle cx={xS(r.d)} cy={yS(r.a[0])} r={1.2} fill="#2563eb" opacity={0.3} /><circle cx={xS(r.d)} cy={yS(r.a[r.a.length - 1])} r={1.2} fill="#ea580c" opacity={0.3} /></g>))}
         {SER.filter(([k]) => k !== "i" || nI > 0).map(([k, l, c]) => <path key={k} d={path(k)} fill="none" stroke={c} strokeWidth={1.2} strokeLinejoin="round" opacity={0.9}><title>{l}</title></path>)}
-        {months.map(k => <text key={k} x={xS(k + "-01") < PL ? PL : xS(k + "-01")} y={PT + ph + 12} fontSize={8} fill="#64748b">{k}</text>)}
+        {months.map(k => { const x0 = xS(k + "-01") < PL ? PL : xS(k + "-01"), end = x0 + k.length * 4.4 > W - PR; return <text key={k} x={end ? W - PR : x0} textAnchor={end ? "end" : undefined} y={PT + ph + 12} fontSize={8} fill="#64748b">{k}</text>; })}   {/* M874 B2: end-anchored when the label would pass the right margin */}
         <text x={PL + pw / 2} y={H - 4} textAnchor="middle" fontSize={8.5} fill="#64748b">calendar date of the drive</text>
         <text x={10} y={PT + ph / 2} textAnchor="middle" fontSize={8.5} fill="#64748b" transform={`rotate(-90 10 ${PT + ph / 2})`}>ambient, °C</text>
       </svg>
@@ -3620,6 +3620,26 @@ function RegenV2Panel({D,coh,cohName,view,stratum,sel,basis}){
   const tip=(l,r,s)=>`${REGEN_STRATUM_LABEL[s]}, ${l}: ${r&&r.eff!=null?regenFmt(r.eff,2)+" %":"no estimate"}${r&&r.ci95?`, day interval ${regenFmt(r.ci95[0],2)}–${regenFmt(r.ci95[1],2)}`:""}${r&&r.massRange?`, assumed-mass range ${regenFmt(r.massRange[0],2)}–${regenFmt(r.massRange[1],2)}`:""}${r&&r.bNat!=null?`, resolution bracket b_nat ${regenFmt(r.bNat,2)} pp`:""}${r&&r.statusReason?`, ${r.statusReason}`:""}`;
   const days0=live.map(p=>p.sb&&p.sb.design?p.sb.design.days:0);
   const xLab=view==="temp"?"Pack temperature (mean T1–T4) at the start of the braking interval":view==="efficiency"?"Speed during braking (interpolated between speed samples), km/h":"Speed zone during braking, km/h";
+  // M874 B1 (layout only): in the side-by-side speed view the value labels are placed deterministically so that no two boxes overlap: preferred offset, then the alternate side, then a further step; if none is free the label of the stratum with the smaller n is not drawn (fixed rule, ties hide the fast-polled label); every value stays in its <title> and in the table
+  const lblPos={};
+  if(isLine&&nser>1){
+    const placed=[];
+    cats.forEach((l,i)=>live.forEach((p,k)=>{
+      const r=p.pick.rows[l]; if(!r||r.eff==null||!bset(r)) return;
+      const x=xOf(i,k), txt=(r.status==="thin"?"~":"")+regenFmt(r.eff,1)+"%", w=txt.length*4.7+1, up=yP(r.ci95?r.ci95[1]:r.eff)-4, dn=yP(r.ci95?r.ci95[0]:r.eff)+9;
+      const cand=k>0?[dn,up,dn+8,up-8]:[up,dn,up-8,dn+8];
+      const hit=(y,o)=>Math.abs(o.x-x)<(o.w+w)/2&&Math.abs(o.y-y)<8;
+      const me={x,w,n:r.n==null?0:r.n,k,key:i+"|"+k};
+      let y=cand.find(c=>!placed.some(o=>hit(c,o)));
+      if(y==null){
+        const blk=placed.find(o=>hit(cand[0],o));
+        const meSmaller=me.n<blk.n||(me.n===blk.n&&k===1);
+        if(meSmaller){lblPos[me.key]=null;return;}
+        placed.splice(placed.indexOf(blk),1); lblPos[blk.key]=null; y=cand[0];
+      }
+      me.y=y; placed.push(me); lblPos[me.key]=y;
+    }));
+  }
   const poly=(k)=>cats.map((l,i)=>{const r=live[k].pick.rows[l]; return (r&&r.status==="supported"&&r.eff!=null)?`${xOf(i,k)},${yP(r.eff)}`:null;}).filter(Boolean).join(" ");
   const b6=D.b6Reference;
   return (
@@ -3646,7 +3666,7 @@ function RegenV2Panel({D,coh,cohName,view,stratum,sel,basis}){
                       :<rect x={x-bw/2} y={yP(r.eff)} width={bw} height={Math.max(PT+ph-yP(r.eff),0)} fill={thin?"none":col2} stroke={col2} strokeWidth={thin?1.5:0} strokeDasharray={thin?"4 3":undefined} opacity={thin?0.7:0.85} rx={2}/>}
                     {r.ci95&&(<g stroke="#0f172a" strokeWidth={1}><line x1={x} y1={yP(r.ci95[0])} x2={x} y2={yP(r.ci95[1])}/><line x1={x-2.5} y1={yP(r.ci95[0])} x2={x+2.5} y2={yP(r.ci95[0])}/><line x1={x-2.5} y1={yP(r.ci95[1])} x2={x+2.5} y2={yP(r.ci95[1])}/></g>)}
                     {r.bNat!=null&&(<line x1={x+(isLine?4:bw/2+2)} y1={yP(r.eff-r.bNat)} x2={x+(isLine?4:bw/2+2)} y2={yP(r.eff+r.bNat)} stroke="#b45309" strokeWidth={1.4} strokeDasharray="2 1.5"/>)}
-                    {(<text data-regen-dot-label={isLine?"speed":"bar"} x={x} y={(isLine&&k>0)?yP(r.ci95?r.ci95[0]:r.eff)+9:yP(r.eff)-(r.ci95?Math.max(yP(r.eff)-yP(r.ci95[1]),0)+3:4)} textAnchor="middle" fill={grey?"#94a3b8":"#0f172a"} fontSize={isLine?7.5:(nser>1?6:7)} fontWeight={700}>{thin?"~":""}{regenFmt(r.eff,1)}%</text>)}
+                    {(!(isLine&&nser>1&&lblPos[i+"|"+k]===null))&&(<text data-regen-dot-label={isLine?"speed":"bar"} x={x} y={(isLine&&nser>1&&lblPos[i+"|"+k]!=null)?lblPos[i+"|"+k]:(isLine&&k>0)?yP(r.ci95?r.ci95[0]:r.eff)+9:yP(r.eff)-(r.ci95?Math.max(yP(r.eff)-yP(r.ci95[1]),0)+3:4)} textAnchor="middle" fill={grey?"#94a3b8":"#0f172a"} fontSize={isLine?7.5:(nser>1?6:7)} fontWeight={700}>{thin?"~":""}{regenFmt(r.eff,1)}%</text>)}
                   </g>
                 );
               })}
