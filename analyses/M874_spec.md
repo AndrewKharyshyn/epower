@@ -27,7 +27,7 @@ The OLD clause `Pooled "off" matches rpmDistribution.pooledPct[0] and evTraction
 3. `seasonalCharts.charts.EngineStateMachine.data.shoulder.methodology`
 4. `seasonalCharts.charts.EngineStateMachine.data.cold.methodology`
 
-M858 (spec `analyses/M858_spec.md` Rev 3, deviation 1, gate A6) rewrote only the top-level `engineStateMachine.methodology` (`tools/m858_rpm_dist_refresh.py` line 268-269). The four cohort copies are not rendered in any tab dump (the semantic gate A2 does not see them), so the miss was silent: no language rule covered the former clause (the semantic gate A2 scans payload string values, but only for rules that exist). The clause is false on the current basis (the gap versus `rpmDistribution.pooledPct[0]` exceeds the pre-registered 0.1 pp; the occupancy chart is on the engine-off proxy rpm <= 400, 1 Hz pipeline grid, the state machine on its own state grid).
+M858 (spec `analyses/M858_spec.md` Rev 3, deviation 1, gate A6) rewrote only the top-level `engineStateMachine.methodology` (`tools/m858_rpm_dist_refresh.py` line 268-269). The four cohort copies are not rendered in any tab dump; the miss happened because no language rule covered the former clause (the semantic gate A2 scans payload string values, but only for rules that exist). The clause is false on the current basis (the gap versus `rpmDistribution.pooledPct[0]` exceeds the pre-registered 0.1 pp; the occupancy chart is on the engine-off proxy rpm <= 400, 1 Hz pipeline grid, the state machine on its own state grid).
 
 ### 2.2 Change (verbatim, no new wording)
 
