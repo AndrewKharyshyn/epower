@@ -64,7 +64,8 @@ assert old["nDrivesCovered"] == new["nDrivesCovered"] == 2 and old["nDays"] == n
 # the entry rate of EVERY state divides by the engine-on hours, which fall by n(exactly 400)/3600: the rate is not 'unchanged'
 assert new["stateEdgesRpm"]["offBoundary"].startswith("rpm <= 400") and "offBoundary" not in old["stateEdgesRpm"]
 assert "off rpm<=400" in new["methodology"] and "off rpm<400" in old["methodology"] and "low >400-1400" in new["methodology"]
-assert "matches rpmDistribution.pooledPct[0]" in old["methodology"] and "matches rpmDistribution.pooledPct[0]" not in new["methodology"] and "not of engine time" in new["methodology"]
+assert "matches rpmDistribution.pooledPct[0]" not in old["methodology"] and "matches rpmDistribution.pooledPct[0]" not in new["methodology"] and "not of engine time" in new["methodology"]
+assert "not the engine-off proxy of rpmDistribution.pooledPct[0]" in old["methodology"]      # M858 (gate A6): the claim 'matches' no longer holds within 0.1 pp; the two bases are stated
 # the dwell-survival block keeps the stored boundary (it calls the classifier with its default)
 import inspect
 assert "_esm_classify(g['rpm'].values)" in inspect.getsource(C._engine_dwell_survival) and "strict_off=strict_off" in inspect.getsource(C._engine_state_machine)

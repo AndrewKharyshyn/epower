@@ -258,6 +258,7 @@ jobs:
           python tests/synthetic/test_engine_on_evidence.py
           python tests/synthetic/test_engine_on_rule.py
           python tests/synthetic/test_m845_rpm_unify.py
+          python tests/synthetic/test_m858_rpm_hist_rule.py
           python tests/synthetic/test_m849_aux_bins.py
           python tests/synthetic/test_m847_soc_ceiling.py
           python tests/synthetic/test_m850_soc_episodes.py

@@ -16591,8 +16591,8 @@
  ],
  "rpmDistribution": {
   "bins": [
-   "0 (engine off)",
-   "300-1400 (transient)",
+   "0-400 (engine-off proxy)",
+   "400-1400 (transient)",
    "1400-1475",
    "1475-1525",
    "1525-1564 (valley)",
@@ -16606,8 +16606,8 @@
    "3200+"
   ],
   "pooledHours": [
-   153.428,
-   5.808,
+   155.153,
+   4.082,
    0.339,
    13.634,
    0.64,
@@ -16621,8 +16621,8 @@
    1.835
   ],
   "pooledPct": [
-   56.8,
-   2.2,
+   57.5,
+   1.5,
    0.1,
    5.1,
    0.2,
@@ -16638,8 +16638,8 @@
   "byClass": {
    "urban": {
     "hours": [
-     106.154,
-     2.456,
+     106.889,
+     1.721,
      0.169,
      12.346,
      0.481,
@@ -16653,8 +16653,8 @@
      0.176
     ],
     "pct": [
-     67.4,
-     1.6,
+     67.8,
+     1.1,
      0.1,
      7.8,
      0.3,
@@ -16670,8 +16670,8 @@
    },
    "mixed": {
     "hours": [
-     11.852,
-     0.444,
+     11.989,
+     0.307,
      0.019,
      0.389,
      0.03,
@@ -16685,8 +16685,8 @@
      0.085
     ],
     "pct": [
-     59.5,
-     2.2,
+     60.2,
+     1.5,
      0.1,
      2.0,
      0.2,
@@ -16702,8 +16702,8 @@
    },
    "mixed_highway": {
     "hours": [
-     23.91,
-     1.887,
+     24.468,
+     1.328,
      0.103,
      0.524,
      0.083,
@@ -16717,8 +16717,8 @@
      0.641
     ],
     "pct": [
-     43.7,
-     3.4,
+     44.7,
+     2.4,
      0.2,
      1.0,
      0.2,
@@ -16734,8 +16734,8 @@
    },
    "highway": {
     "hours": [
-     11.473,
-     1.019,
+     11.768,
+     0.724,
      0.048,
      0.334,
      0.046,
@@ -16749,8 +16749,8 @@
      0.933
     ],
     "pct": [
-     30.6,
-     2.7,
+     31.3,
+     1.9,
      0.1,
      0.9,
      0.1,
@@ -16826,17 +16826,23 @@
    "hoursFuelState": 239.5,
    "nDrivesFuelStateLoadProxy": 51,
    "hoursFuelStateLoadProxy": 27.7,
-   "nDrivesFuelStateCombined": 791
+   "nDrivesFuelStateCombined": 791,
+   "outOfRangeSeconds": 0,
+   "outOfRangeBelow0Seconds": 0,
+   "outOfRangeAbove6000Seconds": 0
   },
   "params": {
-   "engineOnThresholdRpm": 300,
+   "engineOnThresholdRpm": 400,
    "fuelStateRpmMin": 1400.0,
    "fuelStateBoostMotored": -0.7,
    "fuelStateBoostFuelled": -0.55,
    "fuelStateLoadMax": 8.0,
    "fuelStateLoadProxyMin": 20.0,
-   "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
-   "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report."
+   "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); bin 0 = engine-off proxy (rpm <= 400, tools/engine_on_rule.py), bin 1 = transient above the rule up to 1400 rpm, bins from 1400 rpm upward unchanged (M858); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
+   "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report.",
+   "engineOffRule": "engine-off proxy rpm <= 400, tools/engine_on_rule.py, strict > for engine-on",
+   "binBoundary": "bin 0 closed at 400 via engine_on(); bins from 1400 left-closed, unchanged",
+   "formerBasisKey": "rpmDistributionSensitivity300"
   }
  },
  "turboBySpeedCtx": [
@@ -51299,7 +51305,7 @@
     ]
    ]
   },
-  "methodology": "Per-second engine operating-point state on a 1 Hz grid: off rpm<400; low 400-1400; loadPoint 1400-2300 (the OEM-nominal ~2000-rpm generator load-point -- NOT a measured BSFC optimum, no efficiency claim); mid 2300-3200; high >=3200. Per drive: state occupancy, within-drive first-order transition counts (t->t+1), per-state dwell run-lengths, per-state entry counts and per-state battery kW (p=(-I)*V, M11). Occupancy is per-drive median/IQR with a day-clustered bootstrap (seed 42, 4000 draws); occupancy.<state>.pooled (M203) is the corpus-pooled, duration-weighted share of ALL classified engine time -- derived from the transition-matrix row sums, so it excludes only the single last classified sample of each drive (~0.05% relative undercount at this corpus size). Use pooled for \"how much of engine time\", not the per-drive median: mid/high are zero-inflated across drives (most individual drives never reach the state at all), so their per-drive median reads 0% even though pooled occupancy is real and non-trivial; \"off\" per-drive median reads above pooled because short/idle-heavy drives skew the median upward. Pooled \"off\" matches rpmDistribution.pooledPct[0] and evTraction.evPctTime (independent pooled computations over the same classified seconds). Dwell, entry rate (per engine-on hour), battery kW and the transition matrix are pooled. Extends rpmDistribution (occupancy only) and M118 (start-dwell only) with the full dwell/entry/transition state machine. Single vehicle / ~single driver -- descriptive."
+  "methodology": "Per-second engine operating-point state on a 1 Hz grid: off rpm<400; low 400-1400; loadPoint 1400-2300 (the OEM-nominal ~2000-rpm generator load-point -- NOT a measured BSFC optimum, no efficiency claim); mid 2300-3200; high >=3200. Per drive: state occupancy, within-drive first-order transition counts (t->t+1), per-state dwell run-lengths, per-state entry counts and per-state battery kW (p=(-I)*V, M11). Occupancy is per-drive median/IQR with a day-clustered bootstrap (seed 42, 4000 draws); occupancy.<state>.pooled (M203) is the corpus-pooled, duration-weighted share of ALL classified engine time -- derived from the transition-matrix row sums, so it excludes only the single last classified sample of each drive (~0.05% relative undercount at this corpus size). Use pooled for \"how much of engine time\", not the per-drive median: mid/high are zero-inflated across drives (most individual drives never reach the state at all), so their per-drive median reads 0% even though pooled occupancy is real and non-trivial; \"off\" per-drive median reads above pooled because short/idle-heavy drives skew the median upward. Pooled \"off\" is the share of classified state-grid time (1 s mean resample, hold 3 s), not the engine-off proxy of rpmDistribution.pooledPct[0] (rpm <= 400 on the pipeline 1 Hz grid): the two use different grids and are not compared as one quantity (M858). Dwell, entry rate (per engine-on hour), battery kW and the transition matrix are pooled. Extends rpmDistribution (occupancy only) and M118 (start-dwell only) with the full dwell/entry/transition state machine. Single vehicle / ~single driver -- descriptive."
  },
  "engineDwellSurvival": {
   "nDrivesCovered": 795,
@@ -66566,7 +66572,7 @@
    "driveDurationDist": "M74 (2026-07-29): new array, no archived predecessor. Per-class (CLASS_ORDER) box-plot summary (min/q1/median/q3/max, minutes) of duration_s on the ens_outlier_v2-clean subset -- same basis and grouping as driveTypes.avgMin, which reports only the per-class MEAN and so cannot show that a class with a modest average (e.g. Urban, 19 min) still spans single-digit-minute hops to hour-plus sessions. Companion chart to the Drive Type Distribution donuts, not a replacement.",
    "turboMeta": "M75 (2026-07-29): new array, no archived predecessor. Coverage counter for the Turbo Pattern section -- n drives / km / hours with BOTH boost_max and eng_rpm_max populated on drive_master, i.e. carrying the raw boost and engine-rpm PIDs that feed turboByRpm / turboBySpeedCtx. Master-only (no raw pass): 138 of 194 drives, 4393.1 km / 83.2 h -- corrects a hand-typed \"49 drives\" caption that predated most of the corpus.",
    "meta.engineOnHours+engineHoursPer10k+engineHoursByType": "M82 (2026-08-04): new arrays, no archived predecessor. engineOnHours/engineHoursPer10k (meta, Category A) sum duration_s x engine_on_pct/100 across the unfiltered master -- same convention as the adjacent movingHours/stationaryHours -- (M512: a duration-scaled, imputed estimate; the RPM-supported on-time is in engineRuntime) needing no raw pass since engine_on_pct is already a per-drive master column. engineHoursByType is the per-CLASS_ORDER breakdown (totals: km/engineOnHours/hoursPer10k; per-drive ens-clean mean: avgEngineOnPct), companion to driveTypes. On the 206-drive corpus: 55.9 h engine-on of 118.4 h total drive time (6,156.7 km), 90.75 h/10,000km pooled; NOT monotonic with avgEngineOnPct across class -- urban carries the highest hoursPer10k (113.4) despite the lowest avgEngineOnPct (30.7%) because its low km/h means more engine-hours are needed to cover the same distance, while highway is the inverse (73.3% avgEngineOnPct but the lowest hoursPer10k, 83.1) -- time-share and per-km burden rank the classes in opposite order.",
-   "rpmDistribution": "M82 (2026-08-04): new array, no archived predecessor. Duration-weighted engine-RPM occupancy histogram (category B, _RawAccum, rides the existing per-file 1 Hz grid -- no new raw-cache pass, no SLIM_COLS/schema change; eng_rpm and boost were already cached, calc-load was cached but not previously wired into this accumulator, wired in here via RAW_MAP). Bins: a dedicated <300 rpm bucket (bin 0 of the stored histogram; since M845 the engine-on blocks use the project rule rpm > 400), 300-800 idle/crank, then 400 rpm-wide bins to 4500+. Pooled + per-CLASS_ORDER-class + a fuelled-vs-motored split reusing the M46/M48 dissipation-census classifier thresholds verbatim (RPM_MIN=2000, BOOST_MOTORED=-0.70, BOOST_FUELLED=-0.55, LOAD_MAX=8). Corpus result (206 drives, 117.0 gridded hours): 51.4% engine-off pooled (in line with the independent M53 ev_valid census, ~50.7% of time); of engine-on time, occupancy peaks sharply in a narrow 1600-2400 rpm band (34.0% of ALL gridded time, off included) and falls off quickly either side -- consistent with the generator being run near a fixed efficient operating point rather than swept across its range. The fuelled/motored split (150 of 206 drives carry all three channels, 86.6 h) shows the two modes occupy DIFFERENT rpm: fuelled generation peaks at 2000-2400 rpm (12.17 of 18.98 h fuelled, 64.1%), motored SoC-ceiling defense (M46/M48) is far smaller in volume (0.37 h total) and sits higher, peaking at 2800-3200 rpm (0.141 h; 2400-2800 close second at 0.106 h) -- the VCM commands a distinct, higher rpm setpoint when dumping surplus energy unfuelled than when actually generating power."
+   "rpmDistribution": "M82 (2026-08-04): new array, no archived predecessor. Duration-weighted engine-RPM occupancy histogram (category B, _RawAccum, rides the existing per-file 1 Hz grid -- no new raw-cache pass, no SLIM_COLS/schema change; eng_rpm and boost were already cached, calc-load was cached but not previously wired into this accumulator, wired in here via RAW_MAP). Bins (M858, owner 2026-12-08: the one engine On/Off rule): bin 0 = engine-off proxy (rpm <= 400, closed, tools/engine_on_rule.py), bin 1 = transient above the rule up to 1400 rpm, then the M83/M205/M218 edges from 1400 rpm upward (13 bins); the former basis (bin 0 below the 300 rpm edge) is the labelled sensitivity rpmDistributionSensitivity300. Pooled + per-CLASS_ORDER-class + a fuelled-vs-motored split reusing the M46/M48 dissipation-census classifier thresholds verbatim (RPM_MIN=2000, BOOST_MOTORED=-0.70, BOOST_FUELLED=-0.55, LOAD_MAX=8). Corpus result (206 drives, 117.0 gridded hours): 51.4% engine-off pooled (in line with the independent M53 ev_valid census, ~50.7% of time); of engine-on time, occupancy peaks sharply in a narrow 1600-2400 rpm band (34.0% of ALL gridded time, off included) and falls off quickly either side -- consistent with the generator being run near a fixed efficient operating point rather than swept across its range. The fuelled/motored split (150 of 206 drives carry all three channels, 86.6 h) shows the two modes occupy DIFFERENT rpm: fuelled generation peaks at 2000-2400 rpm (12.17 of 18.98 h fuelled, 64.1%), motored SoC-ceiling defense (M46/M48) is far smaller in volume (0.37 h total) and sits higher, peaking at 2800-3200 rpm (0.141 h; 2400-2800 close second at 0.106 h) -- the VCM commands a distinct, higher rpm setpoint when dumping surplus energy unfuelled than when actually generating power."
   },
   "kept_in_config_not_computed": [
    "engineOnDuration (original per-segment duration derivation not reproducible)",
@@ -67922,7 +67928,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-03T18:00:40.813095+00:00",
+   "generatedAt": "2026-12-08T20:53:20.857383+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "0a25bc53acdd3a2920ab33502d2d5648221848432b8b41a7cdded9e7490df732",
@@ -67930,13 +67936,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-03T18:00:40.813095+00:00",
+   "includedInReleaseAt": "2026-12-08T20:53:20.857383+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-03T18:00:40.813095+00:00"
+   "computedAt": "2026-12-08T20:53:20.857383+00:00",
+   "computationStatusNote": "M858: rpmDistribution on the one engine On/Off rule (rule400) and the former rpm >= 300 basis as rpmDistributionSensitivity300, one pass of the released _RawAccum (tools/m858_rpm_dist_refresh.py); splice, no run_pipeline()"
   },
   "turboBySpeedCtx": {
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -75660,6 +75667,29 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-12-08T10:38:12.832515+00:00"
+  },
+  "rpmDistributionSensitivity300": {
+   "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2026-12-08T20:53:20.857383+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "rawManifestCorpusHash": "0a25bc53acdd3a2920ab33502d2d5648221848432b8b41a7cdded9e7490df732",
+    "rawManifestSnapshotId": "2026-12-03_0a25bc53acdd3a29",
+    "rawCacheSchemaVersion": 7
+   },
+   "computationStatus": "computed",
+   "includedInReleaseAt": "2026-12-08T20:53:20.857383+00:00",
+   "inputBasis": {
+    "nDrives": 796,
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   },
+   "computedAt": "2026-12-08T20:53:20.857383+00:00",
+   "computationStatusNote": "M858: rpmDistribution on the one engine On/Off rule (rule400) and the former rpm >= 300 basis as rpmDistributionSensitivity300, one pass of the released _RawAccum (tools/m858_rpm_dist_refresh.py); splice, no run_pipeline()"
   }
  },
  "ambientTable": {
@@ -452044,7 +452074,8 @@
    "sidecarSha256": "bbde0dba00244d87def2a950bea57ac00d5c300c9e05d9312e61238f4a6e59ae",
    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
    "reparsedDrives": 0
-  }
+  },
+  "formerBasisNote": "unsuffixed leaves (primary, perDrive, edgeSensitivity, cadenceStrata, estimand) are on the former rpm >= 300 basis (sensitivity); the displayed share is primaryRule (rpm > 400, M543)"
  },
  "seasonalCharts": {
   "_meta": {
@@ -453584,8 +453615,8 @@
     "data": {
      "all": {
       "bins": [
-       "0 (engine off)",
-       "300-1400 (transient)",
+       "0-400 (engine-off proxy)",
+       "400-1400 (transient)",
        "1400-1475",
        "1475-1525",
        "1525-1564 (valley)",
@@ -453599,8 +453630,8 @@
        "3200+"
       ],
       "pooledHours": [
-       153.428,
-       5.808,
+       155.153,
+       4.082,
        0.339,
        13.634,
        0.64,
@@ -453614,8 +453645,8 @@
        1.835
       ],
       "pooledPct": [
-       56.8,
-       2.2,
+       57.5,
+       1.5,
        0.1,
        5.1,
        0.2,
@@ -453631,8 +453662,8 @@
       "byClass": {
        "urban": {
         "hours": [
-         106.154,
-         2.456,
+         106.889,
+         1.721,
          0.169,
          12.346,
          0.481,
@@ -453646,8 +453677,8 @@
          0.176
         ],
         "pct": [
-         67.4,
-         1.6,
+         67.8,
+         1.1,
          0.1,
          7.8,
          0.3,
@@ -453663,8 +453694,8 @@
        },
        "mixed": {
         "hours": [
-         11.852,
-         0.444,
+         11.989,
+         0.307,
          0.019,
          0.389,
          0.03,
@@ -453678,8 +453709,8 @@
          0.085
         ],
         "pct": [
-         59.5,
-         2.2,
+         60.2,
+         1.5,
          0.1,
          2.0,
          0.2,
@@ -453695,8 +453726,8 @@
        },
        "mixed_highway": {
         "hours": [
-         23.91,
-         1.887,
+         24.468,
+         1.328,
          0.103,
          0.524,
          0.083,
@@ -453710,8 +453741,8 @@
          0.641
         ],
         "pct": [
-         43.7,
-         3.4,
+         44.7,
+         2.4,
          0.2,
          1.0,
          0.2,
@@ -453727,8 +453758,8 @@
        },
        "highway": {
         "hours": [
-         11.473,
-         1.019,
+         11.768,
+         0.724,
          0.048,
          0.334,
          0.046,
@@ -453742,8 +453773,8 @@
          0.933
         ],
         "pct": [
-         30.6,
-         2.7,
+         31.3,
+         1.9,
          0.1,
          0.9,
          0.1,
@@ -453819,23 +453850,29 @@
        "hoursFuelState": 239.5,
        "nDrivesFuelStateLoadProxy": 51,
        "hoursFuelStateLoadProxy": 27.7,
-       "nDrivesFuelStateCombined": 791
+       "nDrivesFuelStateCombined": 791,
+       "outOfRangeSeconds": 0,
+       "outOfRangeBelow0Seconds": 0,
+       "outOfRangeAbove6000Seconds": 0
       },
       "params": {
-       "engineOnThresholdRpm": 300,
+       "engineOnThresholdRpm": 400,
        "fuelStateRpmMin": 1400.0,
        "fuelStateBoostMotored": -0.7,
        "fuelStateBoostFuelled": -0.55,
        "fuelStateLoadMax": 8.0,
        "fuelStateLoadProxyMin": 20.0,
-       "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
-       "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report."
+       "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); bin 0 = engine-off proxy (rpm <= 400, tools/engine_on_rule.py), bin 1 = transient above the rule up to 1400 rpm, bins from 1400 rpm upward unchanged (M858); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
+       "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report.",
+       "engineOffRule": "engine-off proxy rpm <= 400, tools/engine_on_rule.py, strict > for engine-on",
+       "binBoundary": "bin 0 closed at 400 via engine_on(); bins from 1400 left-closed, unchanged",
+       "formerBasisKey": "rpmDistributionSensitivity300"
       }
      },
      "warm": {
       "bins": [
-       "0 (engine off)",
-       "300-1400 (transient)",
+       "0-400 (engine-off proxy)",
+       "400-1400 (transient)",
        "1400-1475",
        "1475-1525",
        "1525-1564 (valley)",
@@ -453849,8 +453886,8 @@
        "3200+"
       ],
       "pooledHours": [
-       96.305,
-       4.091,
+       97.566,
+       2.83,
        0.221,
        4.455,
        0.256,
@@ -453864,8 +453901,8 @@
        1.679
       ],
       "pooledPct": [
-       55.5,
-       2.4,
+       56.2,
+       1.6,
        0.1,
        2.6,
        0.1,
@@ -453881,8 +453918,8 @@
       "byClass": {
        "urban": {
         "hours": [
-         58.087,
-         1.376,
+         58.525,
+         0.939,
          0.085,
          3.464,
          0.134,
@@ -453896,8 +453933,8 @@
          0.132
         ],
         "pct": [
-         70.2,
-         1.7,
+         70.7,
+         1.1,
          0.1,
          4.2,
          0.2,
@@ -453913,8 +453950,8 @@
        },
        "mixed": {
         "hours": [
-         8.225,
-         0.3,
+         8.312,
+         0.213,
          0.013,
          0.29,
          0.021,
@@ -453928,8 +453965,8 @@
          0.05
         ],
         "pct": [
-         59.8,
-         2.2,
+         60.4,
+         1.5,
          0.1,
          2.1,
          0.2,
@@ -453945,8 +453982,8 @@
        },
        "mixed_highway": {
         "hours": [
-         20.015,
-         1.532,
+         20.489,
+         1.058,
          0.082,
          0.389,
          0.062,
@@ -453960,8 +453997,8 @@
          0.582
         ],
         "pct": [
-         44.4,
-         3.4,
+         45.4,
+         2.3,
          0.2,
          0.9,
          0.1,
@@ -453977,8 +454014,8 @@
        },
        "highway": {
         "hours": [
-         9.946,
-         0.882,
+         10.207,
+         0.621,
          0.041,
          0.312,
          0.039,
@@ -453992,8 +454029,8 @@
          0.915
         ],
         "pct": [
-         31.2,
-         2.8,
+         32.0,
+         1.9,
          0.1,
          1.0,
          0.1,
@@ -454069,23 +454106,29 @@
        "hoursFuelState": 147.2,
        "nDrivesFuelStateLoadProxy": 47,
        "hoursFuelStateLoadProxy": 25.9,
-       "nDrivesFuelStateCombined": 423
+       "nDrivesFuelStateCombined": 423,
+       "outOfRangeSeconds": 0,
+       "outOfRangeBelow0Seconds": 0,
+       "outOfRangeAbove6000Seconds": 0
       },
       "params": {
-       "engineOnThresholdRpm": 300,
+       "engineOnThresholdRpm": 400,
        "fuelStateRpmMin": 1400.0,
        "fuelStateBoostMotored": -0.7,
        "fuelStateBoostFuelled": -0.55,
        "fuelStateLoadMax": 8.0,
        "fuelStateLoadProxyMin": 20.0,
-       "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
-       "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report."
+       "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); bin 0 = engine-off proxy (rpm <= 400, tools/engine_on_rule.py), bin 1 = transient above the rule up to 1400 rpm, bins from 1400 rpm upward unchanged (M858); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
+       "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report.",
+       "engineOffRule": "engine-off proxy rpm <= 400, tools/engine_on_rule.py, strict > for engine-on",
+       "binBoundary": "bin 0 closed at 400 via engine_on(); bins from 1400 left-closed, unchanged",
+       "formerBasisKey": "rpmDistributionSensitivity300"
       }
      },
      "shoulder": {
       "bins": [
-       "0 (engine off)",
-       "300-1400 (transient)",
+       "0-400 (engine-off proxy)",
+       "400-1400 (transient)",
        "1400-1475",
        "1475-1525",
        "1525-1564 (valley)",
@@ -454099,8 +454142,8 @@
        "3200+"
       ],
       "pooledHours": [
-       39.612,
-       1.2,
+       39.962,
+       0.849,
        0.08,
        3.691,
        0.18,
@@ -454114,8 +454157,8 @@
        0.134
       ],
       "pooledPct": [
-       62.4,
-       1.9,
+       63.0,
+       1.3,
        0.1,
        5.8,
        0.3,
@@ -454131,8 +454174,8 @@
       "byClass": {
        "urban": {
         "hours": [
-         31.898,
-         0.696,
+         32.112,
+         0.482,
          0.051,
          3.444,
          0.153,
@@ -454146,8 +454189,8 @@
          0.032
         ],
         "pct": [
-         69.1,
-         1.5,
+         69.6,
+         1.0,
          0.1,
          7.5,
          0.3,
@@ -454163,8 +454206,8 @@
        },
        "mixed": {
         "hours": [
-         3.065,
-         0.119,
+         3.107,
+         0.077,
          0.005,
          0.075,
          0.006,
@@ -454178,8 +454221,8 @@
          0.031
         ],
         "pct": [
-         60.0,
-         2.3,
+         60.8,
+         1.5,
          0.1,
          1.5,
          0.1,
@@ -454195,8 +454238,8 @@
        },
        "mixed_highway": {
         "hours": [
-         3.515,
-         0.323,
+         3.59,
+         0.248,
          0.02,
          0.125,
          0.019,
@@ -454210,8 +454253,8 @@
          0.058
         ],
         "pct": [
-         40.6,
-         3.7,
+         41.4,
+         2.9,
          0.2,
          1.4,
          0.2,
@@ -454227,8 +454270,8 @@
        },
        "highway": {
         "hours": [
-         1.127,
-         0.06,
+         1.146,
+         0.041,
          0.004,
          0.007,
          0.002,
@@ -454242,8 +454285,8 @@
          0.014
         ],
         "pct": [
-         32.2,
-         1.7,
+         32.8,
+         1.2,
          0.1,
          0.2,
          0.1,
@@ -454319,23 +454362,29 @@
        "hoursFuelState": 59.4,
        "nDrivesFuelStateLoadProxy": 4,
        "hoursFuelStateLoadProxy": 1.8,
-       "nDrivesFuelStateCombined": 212
+       "nDrivesFuelStateCombined": 212,
+       "outOfRangeSeconds": 0,
+       "outOfRangeBelow0Seconds": 0,
+       "outOfRangeAbove6000Seconds": 0
       },
       "params": {
-       "engineOnThresholdRpm": 300,
+       "engineOnThresholdRpm": 400,
        "fuelStateRpmMin": 1400.0,
        "fuelStateBoostMotored": -0.7,
        "fuelStateBoostFuelled": -0.55,
        "fuelStateLoadMax": 8.0,
        "fuelStateLoadProxyMin": 20.0,
-       "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
-       "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report."
+       "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); bin 0 = engine-off proxy (rpm <= 400, tools/engine_on_rule.py), bin 1 = transient above the rule up to 1400 rpm, bins from 1400 rpm upward unchanged (M858); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
+       "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report.",
+       "engineOffRule": "engine-off proxy rpm <= 400, tools/engine_on_rule.py, strict > for engine-on",
+       "binBoundary": "bin 0 closed at 400 via engine_on(); bins from 1400 left-closed, unchanged",
+       "formerBasisKey": "rpmDistributionSensitivity300"
       }
      },
      "cold": {
       "bins": [
-       "0 (engine off)",
-       "300-1400 (transient)",
+       "0-400 (engine-off proxy)",
+       "400-1400 (transient)",
        "1400-1475",
        "1475-1525",
        "1525-1564 (valley)",
@@ -454349,8 +454398,8 @@
        "3200+"
       ],
       "pooledHours": [
-       17.511,
-       0.517,
+       17.625,
+       0.403,
        0.039,
        5.487,
        0.204,
@@ -454364,8 +454413,8 @@
        0.022
       ],
       "pooledPct": [
-       53.2,
-       1.6,
+       53.6,
+       1.2,
        0.1,
        16.7,
        0.6,
@@ -454381,8 +454430,8 @@
       "byClass": {
        "urban": {
         "hours": [
-         16.169,
-         0.384,
+         16.253,
+         0.3,
          0.033,
          5.438,
          0.194,
@@ -454396,8 +454445,8 @@
          0.012
         ],
         "pct": [
-         56.4,
-         1.3,
+         56.7,
+         1.0,
          0.1,
          19.0,
          0.7,
@@ -454413,8 +454462,8 @@
        },
        "mixed": {
         "hours": [
-         0.562,
-         0.025,
+         0.569,
+         0.018,
          0.001,
          0.025,
          0.003,
@@ -454428,8 +454477,8 @@
          0.004
         ],
         "pct": [
-         52.6,
-         2.4,
+         53.3,
+         1.7,
          0.1,
          2.3,
          0.3,
@@ -454445,8 +454494,8 @@
        },
        "mixed_highway": {
         "hours": [
-         0.38,
-         0.031,
+         0.389,
+         0.023,
          0.002,
          0.009,
          0.002,
@@ -454460,8 +454509,8 @@
          0.001
         ],
         "pct": [
-         38.2,
-         3.2,
+         39.1,
+         2.3,
          0.2,
          0.9,
          0.2,
@@ -454477,8 +454526,8 @@
        },
        "highway": {
         "hours": [
-         0.4,
-         0.077,
+         0.415,
+         0.062,
          0.003,
          0.016,
          0.005,
@@ -454492,8 +454541,8 @@
          0.004
         ],
         "pct": [
-         18.3,
-         3.5,
+         19.0,
+         2.9,
          0.1,
          0.7,
          0.2,
@@ -454569,17 +454618,23 @@
        "hoursFuelState": 32.9,
        "nDrivesFuelStateLoadProxy": 0,
        "hoursFuelStateLoadProxy": 0.0,
-       "nDrivesFuelStateCombined": 156
+       "nDrivesFuelStateCombined": 156,
+       "outOfRangeSeconds": 0,
+       "outOfRangeBelow0Seconds": 0,
+       "outOfRangeAbove6000Seconds": 0
       },
       "params": {
-       "engineOnThresholdRpm": 300,
+       "engineOnThresholdRpm": 400,
        "fuelStateRpmMin": 1400.0,
        "fuelStateBoostMotored": -0.7,
        "fuelStateBoostFuelled": -0.55,
        "fuelStateLoadMax": 8.0,
        "fuelStateLoadProxyMin": 20.0,
-       "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
-       "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report."
+       "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); bin 0 = engine-off proxy (rpm <= 400, tools/engine_on_rule.py), bin 1 = transient above the rule up to 1400 rpm, bins from 1400 rpm upward unchanged (M858); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
+       "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report.",
+       "engineOffRule": "engine-off proxy rpm <= 400, tools/engine_on_rule.py, strict > for engine-on",
+       "binBoundary": "bin 0 closed at 400 via engine_on(); bins from 1400 left-closed, unchanged",
+       "formerBasisKey": "rpmDistributionSensitivity300"
       }
      }
     },
@@ -518872,7 +518927,7 @@
     "city": "4.4% of engine-on time (n=2,024,464, >0.1 bar); peak 1.56 bar — Jul20 D6"
    }
   },
-  "rpmDistributionNote": "the stored occupancy histogram keeps its bin edges (bin 0 = below 300 rpm); only the engine-on blocks moved to rpm > 400",
+  "rpmDistributionNote": "M858 (owner 2026-12-08): the occupancy histogram is on the one engine On/Off rule too: bin 0 = engine-off proxy (rpm <= 400, closed, tools/engine_on_rule.py), bin 1 = transient above the rule; the former basis (bin 0 = rpm < 300) is kept as the labelled sensitivity rpmDistributionSensitivity300",
   "regenSensitivity300": {
    "label": "engine-off proxy at the FORMER threshold (rpm <= 300) against the unified rule (rpm <= 400): a labelled sensitivity, never a headline; paired day-clustered percentile bootstrap (seed 42, 4000 draws, common calendar days per cohort label), no multiplicity claim",
    "source": "analyses/M845_regen_sensitivity.json",
@@ -547584,5 +547639,206 @@
    "a1SeriesSha256": "9a86e9a5cec79b37cd51d2d6a8184c45d01ef2a63d07cb09167eca0e4c561077",
    "cloudSnapshotSha256": "7dd3227f8b6da5165cf03c8b78a822e3761480f703efa830d66925ee72a913e0"
   }
+ },
+ "rpmDistributionSensitivity300": {
+  "bins": [
+   "0 (engine off)",
+   "300-1400 (transient)",
+   "1400-1475",
+   "1475-1525",
+   "1525-1564 (valley)",
+   "1564-1614",
+   "1614-1975 (valley)",
+   "1975-2025",
+   "2025-2100",
+   "2100-2400",
+   "2400-2800",
+   "2800-3200",
+   "3200+"
+  ],
+  "pooledHours": [
+   153.428,
+   5.808,
+   0.339,
+   13.634,
+   0.64,
+   5.521,
+   5.301,
+   64.732,
+   2.046,
+   5.567,
+   6.396,
+   4.671,
+   1.835
+  ],
+  "pooledPct": [
+   56.8,
+   2.2,
+   0.1,
+   5.1,
+   0.2,
+   2.0,
+   2.0,
+   24.0,
+   0.8,
+   2.1,
+   2.4,
+   1.7,
+   0.7
+  ],
+  "byClass": {
+   "urban": {
+    "hours": [
+     106.154,
+     2.456,
+     0.169,
+     12.346,
+     0.481,
+     4.885,
+     3.178,
+     25.648,
+     0.416,
+     0.713,
+     0.631,
+     0.334,
+     0.176
+    ],
+    "pct": [
+     67.4,
+     1.6,
+     0.1,
+     7.8,
+     0.3,
+     3.1,
+     2.0,
+     16.3,
+     0.3,
+     0.5,
+     0.4,
+     0.2,
+     0.1
+    ]
+   },
+   "mixed": {
+    "hours": [
+     11.852,
+     0.444,
+     0.019,
+     0.389,
+     0.03,
+     0.149,
+     0.325,
+     5.847,
+     0.111,
+     0.246,
+     0.253,
+     0.178,
+     0.085
+    ],
+    "pct": [
+     59.5,
+     2.2,
+     0.1,
+     2.0,
+     0.2,
+     0.7,
+     1.6,
+     29.3,
+     0.6,
+     1.2,
+     1.3,
+     0.9,
+     0.4
+    ]
+   },
+   "mixed_highway": {
+    "hours": [
+     23.91,
+     1.887,
+     0.103,
+     0.524,
+     0.083,
+     0.346,
+     1.208,
+     19.502,
+     0.704,
+     1.956,
+     2.282,
+     1.631,
+     0.641
+    ],
+    "pct": [
+     43.7,
+     3.4,
+     0.2,
+     1.0,
+     0.2,
+     0.6,
+     2.2,
+     35.6,
+     1.3,
+     3.6,
+     4.2,
+     3.0,
+     1.2
+    ]
+   },
+   "highway": {
+    "hours": [
+     11.473,
+     1.019,
+     0.048,
+     0.334,
+     0.046,
+     0.141,
+     0.59,
+     13.735,
+     0.814,
+     2.653,
+     3.23,
+     2.529,
+     0.933
+    ],
+    "pct": [
+     30.6,
+     2.7,
+     0.1,
+     0.9,
+     0.1,
+     0.4,
+     1.6,
+     36.6,
+     2.2,
+     7.1,
+     8.6,
+     6.7,
+     2.5
+    ]
+   }
+  },
+  "coverage": {
+   "nDrives": 796,
+   "hours": 269.9,
+   "nDrivesFuelState": 740,
+   "hoursFuelState": 239.5,
+   "nDrivesFuelStateLoadProxy": 51,
+   "hoursFuelStateLoadProxy": 27.7,
+   "nDrivesFuelStateCombined": 791,
+   "outOfRangeSeconds": 0,
+   "outOfRangeBelow0Seconds": 0,
+   "outOfRangeAbove6000Seconds": 0
+  },
+  "params": {
+   "engineOnThresholdRpm": 300,
+   "fuelStateRpmMin": 1400.0,
+   "fuelStateBoostMotored": -0.7,
+   "fuelStateBoostFuelled": -0.55,
+   "fuelStateLoadMax": 8.0,
+   "fuelStateLoadProxyMin": 20.0,
+   "basis": "duration-weighted, 1 Hz grid (1 sample ~= 1 s); fuelled/motored split reuses the M46/M48 dissipation-census classifier thresholds",
+   "loadProxyBasis": "M89: calc-load-only fuelled proxy for files carrying eng_load_calc but not boost at all (logging-profile gap 2026-05-15..2026-06-18); calibrated at RPM>fuelStateRpmMin against the boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% contamination at load>=fuelStateLoadProxyMin). Motored is NOT proxied this way -- at RPM>1400 the boost-classified motored share is small (the live hours share is shown in the RPM Distribution section; an earlier hand-typed value in this text had no traceable basis), so load-based motored recall (up to 78.9%, historical M89 calibration, basis not traceable in the CHANGELOG, not recomputed on the current corpus) carries 30%+ contamination from fuelled leakage and is not reliable enough to report."
+  },
+  "label": "former rpm >= 300 occupancy basis (bin 0 = rpm < 300); sensitivity, superseded for display by the one engine On/Off rule, M858",
+  "splitsNote": "fuelled, motored and fuelledLoadProxy are not duplicated: they use rpm > 1400 only and are identical on both conventions (checked at every ingestion)"
  }
 }

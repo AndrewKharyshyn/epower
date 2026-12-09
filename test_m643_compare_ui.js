@@ -49,9 +49,9 @@ const fails=[]; const ok=(c,m)=>{ if(!c) fails.push(m); else console.log('  ok:'
   const TABS=['overview','charts','fuel','distribution','highway vs city','thermal','records','health','conclusions','methods'];
   const expand=async()=>{ for(const b of [...d.querySelectorAll('button')].filter(b=>!TABS.includes(b.textContent.trim().toLowerCase())&&!b.hasAttribute('data-cohort-btn')&&!b.hasAttribute('data-cmp-btn')&&/▸|▶|show|expand|more|details/i.test(b.textContent)).slice(0,150)){ click(b); await sleep(3); } await sleep(150); };
   click(d.querySelector('button[data-cohort-btn="all"]')); await sleep(200); await expand();
-  ok(d.querySelectorAll('[data-rpm-basis="ge300"]').length>0,'single-cohort rpm chart states its basis');
+  ok(d.querySelectorAll('[data-rpm-basis="rule400"]').length>0,'single-cohort rpm chart states its basis');
   await compare(); await expand();
-  ok(/rpm ≥ 300 basis/.test(d.getElementById('root').textContent),'Compare rpm chart states its basis in the title');
+  ok(/engine on = rpm > 400; bin 0 = engine-off proxy rpm ≤ 400/.test(d.getElementById('root').textContent),'Compare rpm chart states its basis in the title');
   ok(errors.length===0,'no console errors '+errors.slice(0,2).join(' | '));
   if(fails.length){ console.error('FAIL:\n  '+fails.join('\n  ')); process.exit(1); }
   console.log('PASS test_m643_compare_ui');

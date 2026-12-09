@@ -54,6 +54,19 @@ def _load_engine_on_blocks():
 
 
 _EOB = _load_engine_on_blocks()
+
+
+def _load_engine_on_rule():
+    """M858: path-based import of tools/engine_on_rule.py (the one engine On/Off rule, rpm > 400 strict); same reason as _load_engine_on_blocks."""
+    import importlib.util
+    p = _os_xf.path.join(_os_xf.path.dirname(_os_xf.path.abspath(__file__)), "tools", "engine_on_rule.py")
+    spec = importlib.util.spec_from_file_location("engine_on_rule", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+_ER = _load_engine_on_rule()
 ENGINE_ON_STORED_RPM = _EOB.ENGINE_ON_STORED_RPM
 # M845 (owner 2026-12-06): the RPM onset detector and the regen engine-off proxy use the one project threshold (tools/engine_on_rule.THRESHOLD_RPM = 400); equality is pinned by tests/synthetic/test_m845_rpm_unify.py.
 # _RawAccum takes both as constructor arguments so the labelled 300 sensitivities (onsetSensitivity300, regenSensitivity300) run the same code.
@@ -437,12 +450,45 @@ RPM_BANDS = [(0, 1500, "<1500"), (1500, 2000, "1500-2000"),
 # corpus coverage identical (edges only redistribute mass within the
 # unchanged 1400-1975 span -- verified new-bin sum == old "1400-1600" +
 # "1600-1975" == 35,172 s at this session's corpus snapshot).
+# M858 (spec analyses/M858_spec.md Rev 3, owner 2026-12-08): this list is the FORMER (rpm >= 300, bin 0 = rpm < 300) occupancy basis, kept byte-identical because tools/rpm_fuel_state.py,
+# tools/engine_on_rule_block.py and tools/rpm_opt_band.py key their sidecars on it. The displayed primary assigns bin 0 / bin 1 through tools/engine_on_rule.engine_on() (rpm_hist_bins,
+# convention 'rule400'); only the edges from 1400 upward are read from this list there (index 2 onward).
 RPM_HIST_EDGES = [0, 300, 1400, 1475, 1525, 1564, 1614, 1975, 2025, 2100,
                   2400, 2800, 3200, 6000]
 RPM_HIST_LABELS = ["0 (engine off)", "300-1400 (transient)", "1400-1475",
                    "1475-1525", "1525-1564 (valley)", "1564-1614",
                    "1614-1975 (valley)", "1975-2025", "2025-2100",
                    "2100-2400", "2400-2800", "2800-3200", "3200+"]
+# M858: the two labels that change on the one-rule basis (bin 0 = engine-off proxy, bin 1 = transient above the rule); bins 2 to 12 byte-identical to RPM_HIST_LABELS.
+RPM_HIST_LABELS_RULE = ["0-%d (engine-off proxy)" % int(_ER.THRESHOLD_RPM), "%d-1400 (transient)" % int(_ER.THRESHOLD_RPM)] + RPM_HIST_LABELS[2:]
+RPM_HIST_FORMER300 = 'former300'     # bin 0 = rpm < BAND_LO_RPM (left-closed edge), the stored basis until M857
+RPM_HIST_RULE400 = 'rule400'         # bin 0 = not engine_on(rpm) with 0 <= rpm, i.e. rpm <= THRESHOLD_RPM, closed at the threshold
+
+
+def rpm_hist_bins(values, convention):
+    """M858: 13-bin occupancy counts (seconds on the 1 Hz grid) of the non-NaN rpm values under one of the two declared conventions, plus the out-of-range counts.
+    Histogram domain 0 <= rpm <= 6000 on BOTH conventions: a value outside is in no bin (not clipped) and counted in (n_below0, n_above6000). Bins 2 to 12 share one code path
+    (np.histogram on the stored edges from 1400 upward). former300: bin 0 = rpm < BAND_LO_RPM, bin 1 = BAND_LO_RPM <= rpm < 1400 (the stored basis). rule400: bin 0 = in-domain and
+    not engine_on() (rpm <= THRESHOLD_RPM, closed), bin 1 = engine_on() and rpm < 1400. Returns (counts float array of len 13, n_below0, n_above6000)."""
+    v = np.asarray(values, dtype=float)
+    v = v[~np.isnan(v)]
+    n_below = int((v < RPM_HIST_EDGES[0]).sum())
+    n_above = int((v > RPM_HIST_EDGES[-1]).sum())
+    inr = v[(v >= RPM_HIST_EDGES[0]) & (v <= RPM_HIST_EDGES[-1])]
+    hi_edges = RPM_HIST_EDGES[2:]
+    out = np.zeros(len(RPM_HIST_EDGES) - 1)
+    out[2:] = np.histogram(inr[inr >= hi_edges[0]], bins=hi_edges)[0]
+    low = inr[inr < hi_edges[0]]
+    if convention == RPM_HIST_FORMER300:
+        out[0] = float((low < _ER.BAND_LO_RPM).sum())
+        out[1] = float((low >= _ER.BAND_LO_RPM).sum())
+    elif convention == RPM_HIST_RULE400:
+        on = _ER.engine_on(low)
+        out[0] = float((~on).sum())
+        out[1] = float(on.sum())
+    else:
+        raise ValueError(convention)
+    return out, n_below, n_above
 # Label kept bare-numeric (not annotated "(~2000, OEM thermal point)") to
 # match the compact-label convention every other non-annotated bin already
 # uses, and because this label also feeds the chart's narrow per-bin x-axis
@@ -3870,6 +3916,11 @@ class _RawAccum:
         n_rb = len(RPM_HIST_LABELS)
         self.rpm_hist_total = np.zeros(n_rb)
         self.rpm_hist_by_class = {k: np.zeros(n_rb) for k in CLASS_ORDER}
+        # M858: the same occupancy on the one-rule convention (rule400), accumulated in the SAME pass; rpm_hist_total / rpm_hist_by_class stay the former300 vectors (sensitivity)
+        self.rpm_hist_total_rule = np.zeros(n_rb)
+        self.rpm_hist_by_class_rule = {k: np.zeros(n_rb) for k in CLASS_ORDER}
+        self.rpm_oor_below = 0
+        self.rpm_oor_above = 0
         self.rpm_hist_fuelled = np.zeros(n_rb)
         self.rpm_hist_motored = np.zeros(n_rb)
         self.rpm_hist_files = 0
@@ -4096,13 +4147,18 @@ class _RawAccum:
         if 'eng_rpm' in hz.columns:
             rr_h = hz['eng_rpm'].dropna()
             if len(rr_h):
-                h, _ = np.histogram(rr_h.values, bins=RPM_HIST_EDGES)
+                h, _nb, _na = rpm_hist_bins(rr_h.values, RPM_HIST_FORMER300)
+                hr, _, _ = rpm_hist_bins(rr_h.values, RPM_HIST_RULE400)
                 self.rpm_hist_total += h
+                self.rpm_hist_total_rule += hr
+                self.rpm_oor_below += _nb
+                self.rpm_oor_above += _na
                 self.rpm_hist_files += 1
                 self.rpm_hist_seconds += float(len(rr_h))
                 cls = str(cond_class)
                 if cls in self.rpm_hist_by_class:
                     self.rpm_hist_by_class[cls] += h
+                    self.rpm_hist_by_class_rule[cls] += hr
             # Fuelled/motored split: only where boost + calc-load are both on
             # the grid, and only above RPM_HIST_FUELSTATE_RPM_MIN (1400, M84 --
             # empirically checked, not the un-verified 2000 M82/M83 originally
@@ -4721,67 +4777,94 @@ class _RawAccum:
             return [round(float(x) / tot * 100, 1) for x in arr] if tot > 0 \
                 else [0.0] * len(arr)
 
-        by_class = {}
-        for k in CLASS_ORDER:
-            arr = self.rpm_hist_by_class[k]
-            if arr.sum() <= 0:
-                continue
-            by_class[k] = {'hours': _hrs(arr), 'pct': _pctvec(arr)}
-        out['rpmDistribution'] = {
-            'bins': RPM_HIST_LABELS,
-            'pooledHours': _hrs(self.rpm_hist_total),
-            'pooledPct': _pctvec(self.rpm_hist_total),
-            'byClass': by_class,
-            'fuelled': {'hours': _hrs(self.rpm_hist_fuelled),
-                       'nSamplesS': int(self.rpm_hist_fuelled.sum())},
-            'motored': {'hours': _hrs(self.rpm_hist_motored),
-                       'nSamplesS': int(self.rpm_hist_motored.sum())},
-            # M89: load-only proxy extension of the fuelled bucket for
-            # boost-less files. Separate from 'fuelled' throughout -- see
-            # RPM_HIST_LOAD_PROXY_FUELLED_MIN provenance (module level).
-            'fuelledLoadProxy': {
-                'hours': _hrs(self.rpm_hist_fuelled_loadproxy),
-                'nSamplesS': int(self.rpm_hist_fuelled_loadproxy.sum()),
-            },
-            'coverage': {
-                'nDrives': int(self.rpm_hist_files),
-                'hours': round(self.rpm_hist_seconds / 3600, 1),
-                'nDrivesFuelState': int(self.rpm_hist_fuelstate_files),
-                'hoursFuelState': round(self.rpm_hist_fuelstate_seconds / 3600, 1),
-                'nDrivesFuelStateLoadProxy':
-                    int(self.rpm_hist_fuelstate_loadproxy_files),
-                'hoursFuelStateLoadProxy':
-                    round(self.rpm_hist_fuelstate_loadproxy_seconds / 3600, 1),
-                'nDrivesFuelStateCombined':
-                    int(self.rpm_hist_fuelstate_files
-                        + self.rpm_hist_fuelstate_loadproxy_files),
-            },
-            'params': {
-                'engineOnThresholdRpm': 300,
-                'fuelStateRpmMin': RPM_HIST_FUELSTATE_RPM_MIN,
-                'fuelStateBoostMotored': RPM_HIST_BOOST_MOTORED,
-                'fuelStateBoostFuelled': RPM_HIST_BOOST_FUELLED,
-                'fuelStateLoadMax': RPM_HIST_LOAD_MAX,
-                'fuelStateLoadProxyMin': RPM_HIST_LOAD_PROXY_FUELLED_MIN,
-                'basis': 'duration-weighted, 1 Hz grid (1 sample ~= 1 s); '
-                         'fuelled/motored split reuses the M46/M48 '
-                         'dissipation-census classifier thresholds',
-                'loadProxyBasis': 'M89: calc-load-only fuelled proxy for '
-                    'files carrying eng_load_calc but not boost at all '
-                    '(logging-profile gap 2026-05-15..2026-06-18); '
-                    'calibrated at RPM>fuelStateRpmMin against the '
-                    'boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% '
-                    'contamination at load>=fuelStateLoadProxyMin). '
-                    'Motored is NOT proxied this way -- at RPM>1400 the boost-classified '
-                    'motored share is small (the live hours share is shown in the '
-                    'RPM Distribution section; an earlier hand-typed value in this '
-                    'text had no traceable basis), so load-based motored recall '
-                    '(up to 78.9%, historical M89 calibration, basis not traceable '
-                    'in the CHANGELOG, not recomputed on the current corpus) carries '
-                    '30%+ contamination from fuelled leakage and is not '
-                    'reliable enough to report.',
-            },
-        }
+        def _rpm_block(conv):
+            by_class = {}
+            for k in CLASS_ORDER:
+                arr = (self.rpm_hist_by_class_rule if conv == RPM_HIST_RULE400 else self.rpm_hist_by_class)[k]
+                if arr.sum() <= 0:
+                    continue
+                by_class[k] = {'hours': _hrs(arr), 'pct': _pctvec(arr)}
+            tot = self.rpm_hist_total_rule if conv == RPM_HIST_RULE400 else self.rpm_hist_total
+            blk = {
+                'bins': RPM_HIST_LABELS_RULE if conv == RPM_HIST_RULE400 else RPM_HIST_LABELS,
+                'pooledHours': _hrs(tot),
+                'pooledPct': _pctvec(tot),
+                'byClass': by_class,
+                'fuelled': {'hours': _hrs(self.rpm_hist_fuelled),
+                           'nSamplesS': int(self.rpm_hist_fuelled.sum())},
+                'motored': {'hours': _hrs(self.rpm_hist_motored),
+                           'nSamplesS': int(self.rpm_hist_motored.sum())},
+                # M89: load-only proxy extension of the fuelled bucket for
+                # boost-less files. Separate from 'fuelled' throughout -- see
+                # RPM_HIST_LOAD_PROXY_FUELLED_MIN provenance (module level).
+                'fuelledLoadProxy': {
+                    'hours': _hrs(self.rpm_hist_fuelled_loadproxy),
+                    'nSamplesS': int(self.rpm_hist_fuelled_loadproxy.sum()),
+                },
+                'coverage': {
+                    'nDrives': int(self.rpm_hist_files),
+                    'hours': round(self.rpm_hist_seconds / 3600, 1),
+                    'nDrivesFuelState': int(self.rpm_hist_fuelstate_files),
+                    'hoursFuelState': round(self.rpm_hist_fuelstate_seconds / 3600, 1),
+                    'nDrivesFuelStateLoadProxy':
+                        int(self.rpm_hist_fuelstate_loadproxy_files),
+                    'hoursFuelStateLoadProxy':
+                        round(self.rpm_hist_fuelstate_loadproxy_seconds / 3600, 1),
+                    'nDrivesFuelStateCombined':
+                        int(self.rpm_hist_fuelstate_files
+                            + self.rpm_hist_fuelstate_loadproxy_files),
+                    # M858 (additive): non-NaN seconds outside the histogram domain 0 <= rpm <= 6000, in no bin on both conventions
+                    'outOfRangeSeconds': int(self.rpm_oor_below + self.rpm_oor_above),
+                    'outOfRangeBelow0Seconds': int(self.rpm_oor_below),
+                    'outOfRangeAbove6000Seconds': int(self.rpm_oor_above),
+                },
+                'params': {
+                    'engineOnThresholdRpm': int(_ER.THRESHOLD_RPM) if conv == RPM_HIST_RULE400 else int(_ER.BAND_LO_RPM),
+                    'fuelStateRpmMin': RPM_HIST_FUELSTATE_RPM_MIN,
+                    'fuelStateBoostMotored': RPM_HIST_BOOST_MOTORED,
+                    'fuelStateBoostFuelled': RPM_HIST_BOOST_FUELLED,
+                    'fuelStateLoadMax': RPM_HIST_LOAD_MAX,
+                    'fuelStateLoadProxyMin': RPM_HIST_LOAD_PROXY_FUELLED_MIN,
+                    'basis': ('duration-weighted, 1 Hz grid (1 sample ~= 1 s); '
+                              'fuelled/motored split reuses the M46/M48 '
+                              'dissipation-census classifier thresholds'
+                              if conv == RPM_HIST_FORMER300 else
+                              'duration-weighted, 1 Hz grid (1 sample ~= 1 s); bin 0 = engine-off proxy '
+                              '(rpm <= %d, tools/engine_on_rule.py), bin 1 = transient above the rule up to 1400 rpm, '
+                              'bins from 1400 rpm upward unchanged (M858); '
+                              'fuelled/motored split reuses the M46/M48 '
+                              'dissipation-census classifier thresholds' % int(_ER.THRESHOLD_RPM)),
+                    'loadProxyBasis': 'M89: calc-load-only fuelled proxy for '
+                        'files carrying eng_load_calc but not boost at all '
+                        '(logging-profile gap 2026-05-15..2026-06-18); '
+                        'calibrated at RPM>fuelStateRpmMin against the '
+                        'boost-covered corpus (historical M89 calibration, not recomputed on the current corpus: 98.3% recall, 0.33% '
+                        'contamination at load>=fuelStateLoadProxyMin). '
+                        'Motored is NOT proxied this way -- at RPM>1400 the boost-classified '
+                        'motored share is small (the live hours share is shown in the '
+                        'RPM Distribution section; an earlier hand-typed value in this '
+                        'text had no traceable basis), so load-based motored recall '
+                        '(up to 78.9%, historical M89 calibration, basis not traceable '
+                        'in the CHANGELOG, not recomputed on the current corpus) carries '
+                        '30%+ contamination from fuelled leakage and is not '
+                        'reliable enough to report.',
+                },
+            }
+            if conv == RPM_HIST_RULE400:
+                blk['params']['engineOffRule'] = 'engine-off proxy rpm <= %d, tools/engine_on_rule.py, strict > for engine-on' % int(_ER.THRESHOLD_RPM)
+                blk['params']['binBoundary'] = 'bin 0 closed at %d via engine_on(); bins from 1400 left-closed, unchanged' % int(_ER.THRESHOLD_RPM)
+                blk['params']['formerBasisKey'] = 'rpmDistributionSensitivity300'
+            return blk
+
+        # M858: primary on the one rule (rule400); the former rpm >= 300 basis is the labelled sensitivity, same pass, same frames
+        out['rpmDistribution'] = _rpm_block(RPM_HIST_RULE400)
+        _sens = _rpm_block(RPM_HIST_FORMER300)
+        for _k in ('fuelled', 'motored', 'fuelledLoadProxy'):
+            _sens.pop(_k)
+        _sens['label'] = (
+            'former rpm >= 300 occupancy basis (bin 0 = rpm < 300); sensitivity, superseded for display by the one engine On/Off rule, M858')
+        _sens['splitsNote'] = 'fuelled, motored and fuelledLoadProxy are not duplicated: they use rpm > 1400 only and are identical on both conventions (checked at every ingestion)'
+        out['rpmDistributionSensitivity300'] = _sens
         ts = []
         for lo, hi, lbl in Z_TURBO_SPD:
             d = self.turbo_spd[lbl]
@@ -11589,6 +11672,13 @@ def _esm_classify(rpm, strict_off=False):
     return st
 
 
+# M858 (analyses/M858_spec.md Rev 3, gate A6): the clause "Pooled off matches rpmDistribution.pooledPct[0]" no longer holds within the pre-registered 0.1 pp (the occupancy chart is on the one engine-off proxy,
+# rpm <= 400, 1 Hz pipeline grid; the state machine is on its own state grid); the clause states the two bases. The gap is script-written in analyses/M858_result.json, not typed here.
+_ESM_OFF_CLAUSE_FORMER = ('Pooled "off" matches rpmDistribution.pooledPct[0] and evTraction.evPctTime (independent pooled computations over the same classified seconds). ')
+_ESM_OFF_CLAUSE = ('Pooled "off" is the share of classified state-grid time (1 s mean resample, hold 3 s), not the engine-off proxy of rpmDistribution.pooledPct[0] '
+                   '(rpm <= 400 on the pipeline 1 Hz grid): the two use different grids and are not compared as one quantity (M858). ')
+
+
 def _engine_state_machine(dm, raw_loader, frame_loader=None, strict_off=False):
     import numpy as _np
     S = _ESM_STATES
@@ -11733,23 +11823,19 @@ def _engine_state_machine(dm, raw_loader, frame_loader=None, strict_off=False):
             'individual drives never reach the state at all), so their per-drive '
             'median reads 0%% even though pooled occupancy is real and non-trivial; '
             '"off" per-drive median reads above pooled because short/idle-heavy '
-            'drives skew the median upward. Pooled "off" matches '
-            'rpmDistribution.pooledPct[0] and evTraction.evPctTime (independent '
-            'pooled computations over the same classified seconds). Dwell, entry '
+            'drives skew the median upward. %s' 'Dwell, entry '
             'rate (per engine-on hour), battery kW and the transition matrix are '
             'pooled. Extends rpmDistribution (occupancy only) '
             'and M118 (start-dwell only) with the full dwell/entry/transition state '
             'machine. Single vehicle / ~single driver -- descriptive.'
             % (_ESM_EDGES[0], _ESM_EDGES[0], _ESM_EDGES[1], _ESM_EDGES[1],
-               _ESM_EDGES[2], _ESM_EDGES[2], _ESM_EDGES[3], _ESM_EDGES[3]))}
+               _ESM_EDGES[2], _ESM_EDGES[2], _ESM_EDGES[3], _ESM_EDGES[3], _ESM_OFF_CLAUSE))}
     if strict_off:
         # M546 (analyses/M546_spec.md Rev 2): the strict engine-on boundary; the wording follows the rule
         m = _res['methodology']
         for a, b in (('off rpm<%d; ' % _ESM_EDGES[0], 'off rpm<=%d (strict engine-on boundary); ' % _ESM_EDGES[0]),
                      ('low %d-%d; ' % (_ESM_EDGES[0], _ESM_EDGES[1]), 'low >%d-%d; ' % (_ESM_EDGES[0], _ESM_EDGES[1])),
-                     ('Pooled "off" matches '
-                      'rpmDistribution.pooledPct[0] and evTraction.evPctTime (independent '
-                      'pooled computations over the same classified seconds). ',
+                     (_ESM_OFF_CLAUSE,
                       'Pooled "off" is the share of classified state-grid time (1 s mean resample, hold 3 s), not of engine time, and '
                       'is not compared with the pipeline-grid shares of other blocks. ')):
             assert m.count(a) == 1, a
@@ -18885,9 +18971,10 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
                 'raw-cache pass, no SLIM_COLS/schema change; eng_rpm and boost '
                 'were already cached, calc-load was cached but not previously '
                 'wired into this accumulator, wired in here via RAW_MAP). '
-                'Bins: a dedicated <300 rpm bucket (bin 0 of the stored histogram; since '
-                'M845 the engine-on blocks use the project rule rpm > 400), 300-800 idle/crank, then '
-                '400 rpm-wide bins to 4500+. Pooled + per-CLASS_ORDER-class + a '
+                'Bins (M858, owner 2026-12-08: the one engine On/Off rule): bin 0 = engine-off proxy '
+                '(rpm <= 400, closed, tools/engine_on_rule.py), bin 1 = transient above the rule up to '
+                '1400 rpm, then the M83/M205/M218 edges from 1400 rpm upward (13 bins); the former basis '
+                '(bin 0 below the 300 rpm edge) is the labelled sensitivity rpmDistributionSensitivity300. Pooled + per-CLASS_ORDER-class + a '
                 'fuelled-vs-motored split reusing the M46/M48 dissipation-'
                 'census classifier thresholds verbatim (RPM_MIN=2000, '
                 'BOOST_MOTORED=-0.70, BOOST_FUELLED=-0.55, LOAD_MAX=8). '

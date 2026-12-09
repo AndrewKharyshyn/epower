@@ -19,6 +19,10 @@ SPEC = "analyses/M525_spec.md"
 EXTRA_EDGES = [1750, 1800, 1900, 2100, 2200, 2250]       # pre-registered (M525 Rev 2 Q3)
 NB, SEED = 4000, 42
 FAITH_TOL_H = 0.002
+# M858 (ruling D4): the unsuffixed leaves stay on the former basis, labelled; the displayed share is primaryRule. Also spliced by tools/m858_rpm_dist_refresh.py (same constant).
+FORMER_BASIS_NOTE = (
+    "unsuffixed leaves (primary, perDrive, edgeSensitivity, cadenceStrata, estimand) are on the former rpm >= 300 basis (sensitivity); "
+                     "the displayed share is primaryRule (rpm > 400, M543)")
 BANDS = {"primary": (1850.0, 2150.0), "narrow50": (1900.0, 2100.0), "wide50": (1800.0, 2200.0), "wide100": (1750.0, 2250.0)}
 
 
@@ -110,14 +114,15 @@ def compute(sc, dm, A, hist_edges, edges, opt_lo, opt_hi, nb=NB):
     on = between(C, edges, 300.0, 1e9)                    # engine-on seconds per drive (bins above the 0-300 bin; the last bin is the top bin)
     out = {}
     # faithfulness gate: fine bins collapsed to RPM_HIST_EDGES reproduce the stored rpmDistribution.pooledHours; drive count equals coverage
-    rd = A["rpmDistribution"]
+    from rpm_dist_anchor import anchor_block        # M858 (ruling D2): the sidecar counts the former edges, so the gate anchors on rpmDistributionSensitivity300
+    rd, bins_eq = anchor_block(A)
     coarse = [float(between(C.sum(0), edges, hist_edges[i], hist_edges[i + 1])) / 3600.0 for i in range(len(hist_edges) - 1)]
     ph = rd["pooledHours"]
     diffs = [abs(round(c, 3) - p) for c, p in zip(coarse, ph)]
     n_with = int((sc["n_rr"] > 0).sum())
     out["timeOrder"] = {"drivesWithBackwardsTime": int((sc["n_back"] > 0).sum()), "nDrives": int(len(sc)), "note": "read-only count; the time column has no date, so a midnight-crossing drive would go backwards; same convention as rpmDistribution"}
     out["faithfulness"] = {"maxAbsDiffHours": round(max(diffs), 6), "tolHours": FAITH_TOL_H, "nBins": len(ph), "driveCount": n_with, "storedDriveCount": rd["coverage"]["nDrives"],
-                           "passed": bool(max(diffs) <= FAITH_TOL_H and n_with == rd["coverage"]["nDrives"])}
+                           "passed": bool(max(diffs) <= FAITH_TOL_H and n_with == rd["coverage"]["nDrives"] and bins_eq)}
     # primary (closed band [lo, hi]: half-open fine bins plus the samples exactly at hi)
     def band(lo, hi, closed=False):
         b = between(C, edges, lo, hi)
@@ -196,6 +201,7 @@ def build_block(dm, A, now=None, nb=NB, rebuild=False):
            "limits": ["day bootstrap does not capture serial day correlation", "rpm is ECU-reported via the logging app and resampled to 1 s means (ffill limit 15 s)", "band edges are external OEM context", "primaryRule and the other Rule leaves use the engine-on rule denominator (rpm > 400, M543); the unsuffixed leaves keep the rpm >= 300 denominator", "the last-versus-mean aggregator sensitivity of the Rule share is not computed; ensOutlierV2Excluded is not migrated"],
            "provenance": {"spec": SPEC, "specSha256": sha(SPEC), "toolSha256": sha("tools/rpm_opt_band.py"), "specRule": "analyses/M543_spec.md", "specRuleSha256": sha("analyses/M543_spec.md"), "ruleSidecarSha256": sha("engine_on_rule_sidecar.csv"), "sidecar": "rpm_opt_band_sidecar.csv", "sidecarSha256": sha("rpm_opt_band_sidecar.csv"),
                           "masterMd5": hashlib.md5(open(os.path.join(ROOT, "drive_master.csv"), "rb").read()).hexdigest(), "reparsedDrives": reparsed}}
+    blk["formerBasisNote"] = FORMER_BASIS_NOTE
     return blk
 
 

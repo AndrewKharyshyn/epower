@@ -1,0 +1,25 @@
+{
+  "milestone": "M858",
+  "spec": "analyses/M858_spec.md Rev 3, sections 1, 2.3 and 3.1 (ruling D5)",
+  "supersedes": "the rpmDistribution / RPM_HIST_EDGES row of keptAsLabelledSensitivity in analyses/M845_site_classification.json (that file is history and is not edited)",
+  "ownerDecision": "Item 20: yes, I want a unified approach for RPM 400. (chat 2026-12-08)",
+  "decision": "bin 0 of the displayed RPM occupancy chart is an engine-off proxy of a displayed quantity, so it follows the one engine On/Off rule (tools/engine_on_rule.py, engine-on = rpm > 400 strict, engine-off proxy rpm <= 400, closed at 400)",
+  "inScope": [
+    {"file": "compute_summary_arrays.py", "site": "rpm_hist_bins(values, 'rule400') / _RawAccum.add histogram block / rpmDistribution emitter", "former": "bin 0 = rpm < 300 (np.histogram left-closed edge)", "now": "bin 0 = in-domain and not engine_on(rpm) (rpm <= 400), bin 1 = engine_on(rpm) and rpm < 1400; assignment through engine_on(), never through the edge list", "feeds": "rpmDistribution (primary, every view), seasonalCharts.charts.RpmDistribution.data.*"},
+    {"file": "tools/regen_seasonal_raw.py", "site": "RpmDistribution per thermal cohort (category_B per cohort)", "former": "former basis", "now": "follows the builder (rule400); parity allMatchesPrimary", "feeds": "seasonalCharts.charts.RpmDistribution.data.{all,warm,shoulder,cold}"},
+    {"file": "xtrail_summary.jsx", "site": "RpmDistributionChart, rpmBandOccupancyText, Compare RpmDistribution title, tab box 'Which rpm cut-off counts as engine on?'", "former": "rpm >= 300 basis disclosure, bin 0 below 300 rpm", "now": "one-rule wording guarded by S.rpmDistribution.params.engineOnThresholdRpm === 400 and S.engineOnRule.rule.boundary === 'gt'", "feeds": "dashboard text and bars"}
+  ],
+  "keptAsLabelledSensitivity": [
+    {"file": "compute_summary_arrays.py", "site": "RPM_HIST_EDGES (0, 300, 1400, ...) and rpm_hist_bins(values, 'former300')", "reason": "the FORMER (rpm >= 300, bin 0 = rpm < 300) occupancy basis, byte-identical edges because the sidecars of tools/rpm_fuel_state.py, engine_on_rule_block.py and rpm_opt_band.py key on them; feeds the labelled sensitivity rpmDistributionSensitivity300; never primary, never drawn", "class": "former basis, labelled sensitivity"},
+    {"file": "tools/rpm_opt_band.py, tools/rpm_opt_pass.py", "site": "unsuffixed leaves on the former rpm >= 300 basis", "reason": "stay in the payload, labelled by rpmOptBand.formerBasisNote; the displayed OPT-band shares are the Rule siblings (rpm > 400, M543); the faithfulness gate reads rpmDistributionSensitivity300", "class": "former basis, labelled sensitivity"},
+    {"file": "tools/engine_on_rule_block.py, tools/rpm_mode_centres.py, tools/rpm_fuel_state.py", "site": "faithfulness anchors against the stored histogram", "reason": "re-pointed from rpmDistribution to rpmDistributionSensitivity300 (ruling D2); each gate also asserts that bins 2 to 12 of the primary equal the sensitivity", "class": "former basis, labelled sensitivity"}
+  ],
+  "deferred": [
+    {"file": "crosscheck_events.py", "site": "dormant crossVehicle block (M805)", "reason": "not recomputed; the next inject uses the new bins"},
+    {"file": "tools/engine_on_evidence.py, tools/engine_on_optband_check.py, tools/m521_timebase_map.py", "site": "local copies of the former edges", "reason": "evidence of M536 / M539 and a documentation map; historic, not run at ingestion"}
+  ],
+  "outOfScope": [
+    {"file": "tools/engine_on_rule.py", "site": "BAND_LO_RPM = 300 / low_rpm_band()", "construct": "the closed 300-400 band report; lies inside the engine-off proxy by rule (rpm alone cannot say whether those seconds are fuelled)"}
+  ],
+  "tripwire": "python tools/engine_on_sites.py exits 0; tests/synthetic/test_m858_rpm_hist_rule.py pins the bin-0 assignment to engine_on()"
+}

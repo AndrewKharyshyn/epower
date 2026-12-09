@@ -1,0 +1,174 @@
+# M858 spec, Rev 3 (2026-12-08; Director freeze check of Rev 2: three consistency fixes applied; Rev 1 reviewed by the research-director: accept with changes, rulings D1-D8 and required changes 1-6 applied): the Engine RPM Distribution on the one engine On/Off rule (rpm > 400), completion of M845
+
+## Rev 2 -> Rev 3 changes (Director freeze check)
+
+- A4 carries the section 2.2 identity with N_above and N_below.
+- A2 names every EXISTING coverage leaf (the `outOfRange*` leaves are additive) and states the `pooledPct` denominator as the sum of bins, as in section 2.1.
+- Section 7: the re-based band share is labelled "descriptive, no interval" and carries n drives and n days.
+
+## Rev 1 -> Rev 2 changes
+
+- Required change 1 (out-of-range rpm): defined in section 2.1 (excluded from every bin on BOTH conventions, counted in an additive `coverage.outOfRangeSeconds` leaf), carried in the identity of section 2.2, and the synthetic test's expected vectors are fixed now (section 9).
+- Required change 2: section 1 cites the rows under `keptAsLabelledSensitivity` of `analyses/M845_site_classification.json` (lines 19-20), not "kept".
+- Required change 3: A6 pre-registers a 0.1 pp tolerance for the `engineStateMachine` methodology claim; the rewrite branch is listed in the isolation diff before the run.
+- Required change 4: display guard (section 7).
+- Required change 5: language-gate cross-check against M541 and M522; the old "not counted as engine-off time" sentence becomes a rule with the M858 id (section 8).
+- Required change 6: section 11 now carries the Director's scoped blind audit; D8 is closed.
+- Rulings D1-D8 recorded in section 13 (replacing the open questions); risk register added (section 14).
+
+Status: pre-registered BEFORE any result exists (Rev 3 supersedes Rev 1 and Rev 2; the sha256 is taken of Rev 3). No builder has been run at the new basis and no 400-basis bin value has been read. This text and its sha256 (`analyses/M858_spec.sha256`, written by the main session at commit) are committed before the first run; the result JSON quotes that hash. Branch: the milestone branch assigned by the main session (one milestone per branch; not stacked on unmerged ingestion work).
+
+## 1. Owner decision (verbatim, chat 2026-12-08)
+
+"Item 20: yes, I want a unified approach for RPM 400."
+
+Context: M845 (owner 2026-12-06, "Yes, all RPMs for engine On/Off definition across dashboard should be 400.") moved every engine On/Off test to `tools/engine_on_rule.py` (`THRESHOLD_RPM = 400`, strict `>`; engine-off proxy rpm <= 400; a missing second is neither on nor off). It kept the occupancy histogram on its stored edges: `analyses/M845_site_classification.json` lists, under `keptAsLabelledSensitivity` (lines 19-20), `tools/rpm_opt_band.py, rpm_opt_pass.py` "unsuffixed leaves on the stored rpm >= 300 occupancy-histogram basis (bin 0 = below 300 rpm)", reason "histogram bin edges, not an engine On/Off test; the displayed OPT-band shares are the Rule siblings at rpm > 400 (M543)", and `compute_summary_arrays.py RPM_HIST_EDGES (0, 300, 1400, ...) / rpmDistribution`, reason "occupancy histogram edges (pinned by tests since M539); the note in the payload states that only the engine-on blocks moved to rpm > 400". The owner decision of 2026-12-08 overrules that classification for the displayed chart: bin 0 is labelled "engine off" on the dashboard, so it is an engine On/Off definition of a displayed quantity. This milestone moves the `rpmDistribution` row to "in scope" (the former basis survives only as the labelled sensitivity of section 4) and keeps the `rpmOptBand` unsuffixed leaves as labelled sensitivity, now off the display (ruling D4); the reversal is recorded in the CHANGELOG entry; `analyses/M845_site_classification.json` is NOT edited (history); a new `analyses/M858_site_classification.json` records the new status of every site in section 3.
+
+This is a change of definition on the same data (method change, small), not a correction: the former basis was never wrong, it was a different basis.
+
+## 2. Estimand and scope
+
+Estimand (unchanged in kind): duration-weighted occupancy of logged engine rpm on the pipeline 1 Hz grid (`docs/conventions_of_record.md`: `resample('1s').mean()`, hold limit 15 native rows and 15 grid seconds), pooled, by drive class, by thermal cohort, and the fuelled / motored / fuelled-load-proxy splits above `RPM_HIST_FUELSTATE_RPM_MIN = 1400`. Only the boundary between the engine-off bin and the first engine-on bin changes.
+
+### 2.1 New bin definition (fixed now)
+
+- Bin 0, engine-off proxy: valid seconds with `not engine_on(rpm)` per `tools/engine_on_rule.py`, i.e. 0 <= rpm <= 400 (CLOSED at 400). The assignment is made by calling the rule (`engine_on()`), not by a literal edge: `np.histogram` bins are left-closed, so a plain edge at 400 would put rpm == 400 exactly into the engine-on bin and contradict the rule. `S.engineOnRule.pooled.exact400Seconds` shows that such seconds exist.
+- Bin 1, transient: 400 < rpm < 1400.
+- Bins 2 to 12: the stored edges from 1400 upward, unchanged and left-closed as now: 1400, 1475, 1525, 1564, 1614, 1975, 2025, 2100, 2400, 2800, 3200, 6000 (last bin closed at 6000, as `np.histogram` does now). The bin count stays 13, so every consumer that indexes bins, the 13-entry colour ramp, the Compare series and the seasonal `statisticalUnit` ("13 bins") keep their shape.
+- Out-of-range rpm (required change 1): `engine_on()` returns False for any non-NaN value <= 400, including negative values, while the former `np.histogram` drops values outside [0, 6000]. Treatment on BOTH conventions: the histogram domain is 0 <= rpm <= 6000; a non-NaN second with rpm < 0 or rpm > 6000 is in NO bin (not clipped, not in bin 0) and is counted in the additive leaf `coverage.outOfRangeSeconds` (and the split `outOfRangeBelow0Seconds`, `outOfRangeAbove6000Seconds`), present in `rpmDistribution` and in `rpmDistributionSensitivity300`. The rule400 bin-0 mask is therefore `(0 <= rpm) & ~engine_on(rpm)`. `coverage.hours` keeps its present meaning (all non-NaN seconds, unchanged leaf), so `pooledPct` (denominator = sum of bins) is unchanged in definition. These leaves are additive; the former300 reproduction gate compares every stored leaf and ignores only the new additive ones.
+- Labels (payload strings, same key `bins`): bin 0 "0-400 (engine-off proxy)", bin 1 "400-1400 (transient)", bins 2 to 12 unchanged byte for byte. The label regex `/^(\d+)-(\d+)/` used by `rpmBandOccupancyText` and `motoredShareText` still parses both.
+- The former 300-400 band (closed, `engine_on_rule.low_rpm_band()`) is part of bin 0. It is not shown as its own bar (M845 O3 ruling: payload only); its hours and share stay reported in the chart note from `S.engineOnRule` (section 7). Rpm alone cannot say whether those seconds are fuelled, cranking or spin-down; the text says so.
+
+Why bins at or above 1400 are expected unchanged: the fuelled / motored / load-proxy masks already require rpm > 1400, and np.histogram assignment above 1400 does not depend on the lower edges. This is a CHECK with exact equality (section 5), not an assumption.
+
+### 2.2 Known-answer identity (pre-registered target)
+
+Per drive, per class, per cohort and pooled, in integer seconds (before the rounding to hours):
+- new bin 0 = former bin 0 + band, new bin 1 = former bin 1 - band, where band = seconds with 300 <= rpm <= 400 (the former bin 1 holds [300, 1400), and the closed band lies inside it);
+- new bins 2 to 12 = former bins 2 to 12;
+- in-range total (sum of bins) unchanged; `outOfRangeSeconds` equal on both conventions;
+- with N_below = non-NaN seconds with rpm < 0 and N_above = seconds with rpm > 6000: new sum(bins 1 to 12) = rule engine-on seconds - N_above (`engine_on_rule_sidecar.csv` column gt400, `S.engineOnRule` `engineOnSeconds`, which counts rpm > 6000 as engine-on), and new bin 0 = validSeconds - engineOnSeconds - N_below (validSeconds counts every non-NaN second; a negative second is neither engine-on nor in the band). `S.engineOnRule.faithfulness.secondsRpmGt6000` records 0 now; N_below is not recorded anywhere yet and is counted by the run (and by the audit, section 11 (b)).
+
+The target vector is computed by the implementation from the stored former histogram and the `engine_on_rule_sidecar.csv` (both script-written, same corpus), dated and hashed into the result JSON BEFORE the new builder runs. No target number is typed into this spec or into code.
+
+### 2.3 In scope (sites found by grep on 2026-12-08; re-verify with `tools/engine_on_sites.py` before coding)
+
+Producers:
+- `compute_summary_arrays.py`: `RPM_HIST_EDGES` / `RPM_HIST_LABELS` (lines 440-445), the `_RawAccum.add` histogram block (4091-4153: pooled, byClass, fuelled, motored, load proxy), the `rpmDistribution` emitter (4715-4787, `params.engineOnThresholdRpm: 300` hard-coded at 4760), the provenance text for `rpmDistribution` (18881ff: "a dedicated <300 rpm bucket ... 300-800 idle/crank, then 400 rpm-wide bins", already stale against the M83/M205/M218 edges; rewritten from the code, not from memory).
+- `tools/regen_seasonal_raw.py` (stage `refresh_raw_seasonal`, M341): `seasonalCharts.charts.RpmDistribution.data.{all, warm, shoulder, cold}` (parity `allMatchesPrimary`). There is no RPM distribution in `cohort_arrays.json` (checked).
+- `tools/m845_accum_refresh.py`: the payload text `engineRpmUnification.rpmDistributionNote` ("the stored occupancy histogram keeps its bin edges (bin 0 = below 300 rpm); only the engine-on blocks moved to rpm > 400") becomes false and is rewritten.
+
+Faithfulness anchors that read the stored histogram (values must stay byte-identical; only their anchor moves, section 4):
+- `tools/rpm_opt_band.py` (gate "fine bins collapsed to RPM_HIST_EDGES reproduce the stored rpmDistribution.pooledHours"), `rpm_opt_pass.py` (local copy of the former edges, one-off 410-drive pass; historic, not run), `tools/engine_on_rule_block.py` (pooledHoursEqualStored, byClassHoursEqualStored, perDriveIdentityGe300), `tools/rpm_mode_centres.py` (perBin faithfulness against `pooledHours`), `tools/rpm_fuel_state.py` (bins >= 1400 only; stores `rpmHistEdges` in its sidecar meta), `tools/engine_on_optband_check.py` and `tools/engine_on_evidence.py` (local copies, evidence of M536/M539), `tools/m521_timebase_map.py` (documentation map, B1 basis), `crosscheck_events.py` (dormant `crossVehicle`, M805: not recomputed; carry recorded; the next inject uses the new bins).
+
+Display (`xtrail_summary.jsx`): `RpmDistributionChart` (7964-8046: the `data-rpm-basis="ge300"` disclosure at 8019, "Below 300 rpm (bin 0)" and "of rpm >= 300 time (rpm >= 300 basis)" at 8040), `rpmBinLabel` (7914, render-time override "0-300 (below the band)"), `rpmBandOccupancyText` (7915-7925: guard `lab[1]==='300'`, wording "% of rpm >= 300 time ... rpm >= 300, 1 Hz grid"), the Compare config `RpmDistribution` title (13286: "stored bins, rpm >= 300 basis above bin 0"), `rpmGe300Hours` (13945, the labelled secondary figure), the tab box "Which rpm cut-off counts as engine on?" (14483: "Two bases are used ... The stored-bin basis starts at 300 rpm ... It gives the occupancy chart, the 300-1400 rpm sentence and the per-season tables ... The cohort and compare views use the stored-bin basis"), the Overview OPT-band sentence (7310: "on the earlier rpm >= 300 basis the share is ...", bound to `S.rpmOptBand.primary`, ruling D4: removed from display).
+
+Checked and NOT changed (with reason):
+- `S.rpmOptBand` displayed shares already use the Rule siblings (`primaryRule`, `ruleBasis.thresholdRpm = 400`, M543); peak-bin share (12062ff, 14487ff) already divides the peak-bin hours by `S.engineOnRule.pooled.engineOnHours`; the peak bin lies above 1400, so its numerator is unchanged.
+- `S.engineRuntime` (`tools/engine_runtime.py`, `RPM_ON = 400`), `S.engineOnRule`, the five stored engine-on blocks and their Rule siblings (M845), Turbo Pattern (`turboByRpm`, `RPM_BANDS` start at 0 inside the engine-on gate, moved in M845), `S.engineStateMachineRule` (off = rpm <= 400, M546): already on the rule.
+- `S.rpmModeCentres` and `S.motoredShare` use only rpm >= 1400: unchanged by construction (checked by their faithfulness gates against the sensitivity block, section 4).
+- `published_arrays.json` (frozen published snapshot): not touched.
+- M119-v2 hysteresis (100 / 800), trigger 800, fuel-state floor 1400, motored 2000: different constructs (M845 O1).
+
+## 3. Method
+
+1. Builder. The `_RawAccum.add` histogram takes ONE parameterised assignment function with two declared conventions: `former300` (bin 0 = rpm < 300, left-closed edge at 300: the stored convention, byte-exact) and `rule400` (bin 0 = `not engine_on(rpm)`, the rule of `tools/engine_on_rule.py`). Bins 2 to 12 share one code path. No numeric literal 300 or 400 remains at the site; `rule400` imports `THRESHOLD_RPM` / `engine_on()`, `former300` imports `BAND_LO_RPM` and is named as the former basis. The existing `RPM_HIST_EDGES` list stays byte-identical (ruling D5) with a code comment that it is the former (rpm >= 300) basis, so that the sidecar keys of `rpm_fuel_state`, `engine_on_rule_block` and `rpm_opt_band` (which hash or store the edges) do not force a raw rebuild; a new `RPM_HIST_LABELS_RULE` carries the two changed labels. The primary bin-0 assignment goes through `engine_on()`, never through the edge list (pinned by a test, section 9). The site (the 300 literal in `RPM_HIST_EDGES` and the `former300` convention) is registered in a new `analyses/M858_site_classification.json` (class: former basis, labelled sensitivity) so that `tools/engine_on_sites.py` does not trip on it.
+2. Both conventions are accumulated in the SAME pass (one extra 13-bin vector per file, pooled and by class; the fuelled / motored / load-proxy vectors are computed once and checked equal across conventions). No `run_pipeline()`, no `compute_drive_summary_v6.py` CLI: control (former300) and treatment (rule400) are built with the released builder on the same frames, the pattern of `tools/m845_accum_refresh.py`, deep-diffed and spliced at leaf level. `drive_master.csv` MD5 identical before and after (`ce842f32d43aa213a46a3d45bb0b0248` at the 796-drive basis recorded in `S.engineRpmUnification`; if `python tools/state.py` reports another MD5 the corpus has grown and every target of section 2.2 is recomputed at the new basis before the builder runs).
+3. Reproduction gate (hard, BEFORE the rule400 output is read): the builder with `former300` must reproduce the stored `S.rpmDistribution` byte for byte (every leaf: bins, pooledHours, pooledPct, byClass hours and pct, fuelled, motored, fuelledLoadProxy, coverage, params) and `seasonalCharts.charts.RpmDistribution.data` for every cohort. A difference that is not byte-zero stops the milestone; it is reported as provenance sensitivity (M366 wording) and goes to the Director; the 400 output is not opened until the cause is named.
+4. Known-answer gate: rule400 integer seconds equal the target of section 2.2 exactly (per drive, per class, per cohort, pooled). Any non-zero difference is a defect, not a result.
+5. Seasonal: `tools/regen_seasonal_raw.py --splice` regenerates `RpmDistribution` per cohort; its `all` cohort must equal the new primary (parity `allMatchesPrimary`).
+6. Uncertainty. The chart is descriptive and carries no interval now ("descriptive, no interval"); none is added to the bars. The one quantity that gets an interval in the text is the engine-off proxy share of the pooled all-drives view, and it is NOT re-estimated: it is the complement of the existing `S.engineOnRule.pooled.engineOnPctOfValid` (day-clustered percentile bootstrap, seed 42, 4000 draws, calendar day), i.e. [100 - hi, 100 - lo]; for a season cohort the same from `S.engineOnRule.byCohort` where its support gate passes. Consistency check (hard, A4): |pooledPct[0] - (100 - engineOnPctOfValid.pct)| <= 0.05 pp (rounding of pooledPct to one decimal), likewise per class and cohort; any out-of-range seconds enter the comparison explicitly. The complement interval is quoted ONLY if A4 passes (ruling D6); otherwise the text shows no interval. No per-bin interval (ruling D6).
+
+## 4. Primary and sensitivity; payload keys (no renaming)
+
+- Primary (displayed, every mode: All, season cohorts, Compare): `S.rpmDistribution` on `rule400`. Existing keys keep their names; changed leaves: `bins[0]`, `bins[1]`, `pooledHours[0..1]`, `pooledPct[0..1]`, `byClass.*.hours[0..1]`, `byClass.*.pct[0..1]`, `params.engineOnThresholdRpm` 300 -> 400, `params.basis` text. Additive leaves: `params.engineOffRule` ("engine-off proxy rpm <= 400, tools/engine_on_rule.py, strict > for engine-on"), `params.binBoundary` ("bin 0 closed at 400 via engine_on(); bins from 1400 left-closed, unchanged"), `params.formerBasisKey` ("rpmDistributionSensitivity300").
+- Sensitivity, labelled, never primary, never drawn: additive top-level `S.rpmDistributionSensitivity300` = the byte-identical former block at the current corpus (bins with the former labels, pooledHours, pooledPct, byClass, coverage, params) plus `label` ("former rpm >= 300 occupancy basis (bin 0 = rpm < 300); sensitivity, superseded for display by the one engine On/Off rule, M858"), refreshed at every ingestion by the same pass. fuelled / motored / fuelledLoadProxy are not duplicated (equal by construction and checked); a leaf states that. Season cohorts: payload carries the former basis for all drives and by class only (ruling D3), since the cohort band seconds are already in `S.engineOnRule.byCohort`.
+- Faithfulness anchors (section 2.3) re-point from `rpmDistribution.pooledHours` to `rpmDistributionSensitivity300.pooledHours` (and byClass), so their own payload blocks (`rpmOptBand`, `engineOnRule`, `rpmModeCentres`, `rpmFuelState`/`motoredShare`) stay byte-identical; each gate additionally asserts that bins 2 to 12 of the primary equal the sensitivity (ruling D2).
+- Text leaves: `engineRpmUnification.rpmDistributionNote` rewritten to the single rule; `rpmOptBand` unsuffixed leaves (`primary`, `perDrive`, `edgeSensitivity`, `cadenceStrata`, estimand "share of engine-on time (rpm >= 300 ...)") keep their values and names; an additive leaf `rpmOptBand.formerBasisNote` labels them "former rpm >= 300 basis (sensitivity); the displayed share is primaryRule" (ruling D4).
+- Stamps, `stamp_dependencies`, leaf guard: the new top-level key is registered; nothing else is added.
+
+Isolation diff (hard, list fixed before the run): only `rpmDistribution` (the leaves listed above plus the additive `coverage.outOfRange*` leaves), `rpmDistributionSensitivity300` (new), `seasonalCharts.charts.RpmDistribution.data.*` (bins 0-1, labels and the additive out-of-range leaves only), `engineRpmUnification.rpmDistributionNote`, `rpmOptBand.formerBasisNote` (new), CONDITIONALLY `engineStateMachine.methodology` (only the clause "Pooled off matches rpmDistribution.pooledPct[0]", only if A6 exceeds its tolerance), the stamps of these keys and the build metadata change. Any other changed leaf fails the milestone.
+
+## 5. Accept / reject thresholds (all script-checked, exact)
+
+- A1 reproduction (section 3.3): byte-zero diff of the former300 build against the stored payload. Reject otherwise.
+- A2 bins at or above 1400: `pooledHours[2..12]`, `pooledPct[2..12]`, every `byClass.*.hours[2..12]` and `pct[2..12]`, every cohort's bins 2..12, `fuelled`, `motored`, `fuelledLoadProxy` (hours and nSamplesS) and every EXISTING `coverage` leaf (the additive `coverage.outOfRange*` leaves excluded) are byte-identical between the new primary and the stored block (JSON leaf equality, not a tolerance). `pooledPct[2..12]` is unchanged because its denominator, the sum of bins (in-range valid seconds, section 2.1), is unchanged. Reject otherwise.
+- A3 known answer (section 2.2): exact in integer seconds; hours are round(seconds / 3600, 3) of those seconds; bins 0 and 1 may differ from "stored hours +/- band hours" by at most 0.001 h each (two independent roundings), never in seconds.
+- A4 rule consistency (the section 2.2 identity, pooled, every class, every cohort): new sum(bins 1..12) seconds == `S.engineOnRule` engineOnSeconds - N_above, and new bin 0 seconds == validSeconds - engineOnSeconds - N_below; bin-0 share vs the complement of `engineOnPctOfValid` within 0.05 pp.
+- A5 displayed figures: the chart note's peak-bin label, the OEM cross-check peak-bin share (rule denominator), the OPT-band shares, the mode centres and the motored share are unchanged to the displayed digit. The figures that change are, and only are: the bin-0 and bin-1 bars and their percentages in every view and cohort, the transient-band sentence (now 400-1400 rpm, share of engine-on time under the rule), and the removed / rewritten basis texts. A change anywhere else is a defect.
+- A6 (pre-registered tolerance 0.1 pp): the `engineStateMachine` methodology claim "Pooled off matches rpmDistribution.pooledPct[0]" is checked as |100 x `engineStateMachine.occupancy.off.pooled` - new `pooledPct[0]`| (and the same for `engineStateMachineRule`, report only). Within 0.1 pp the string stays unchanged. Beyond 0.1 pp the clause is rewritten to state the two bases and the gap is reported (script-written); that rewrite is already listed in the isolation diff (section 4). The gap is reported in the result JSON either way (the unsuffixed state machine uses off rpm < 400 and drops the last sample of each drive; the claim does not hold on the stored 300 basis today).
+- Escalation: any failure of A1 to A4 stops the milestone and goes to the Director with the diff. No displayed figure has an interval that can be left (the only interval used is the unchanged `engineOnRule` one), so the "KPI outside previous CI" trigger cannot fire; if it does, the milestone stops.
+- No new article figure; the article rule is unchanged.
+
+## 6. What would falsify the claim
+
+Claim: "Moving the RPM distribution to the one rule moves exactly the closed 300-400 rpm band seconds (and nothing else) from the transient bin into the engine-off proxy bin; no bin, split or coverage at or above 1400 rpm changes, and the chart then agrees with every other engine-on figure on the dashboard."
+Falsified if (a) A1 fails (the stored chart is not reproducible from the current builder and frames: provenance sensitivity, a finding in itself), (b) any A2 leaf differs, (c) the moved seconds differ from the band seconds of `engine_on_rule_sidecar.csv` for any drive, (d) sum(bins 1..12) disagrees with `S.engineOnRule` engine-on seconds, (e) a season cohort's `all` parity fails, or (f) a displayed figure outside the A5 list changes.
+
+## 7. Display change (one rule, no second basis)
+
+- Guard (required change 4, the M541 pattern): every rule400 text renders only when `S.rpmDistribution.params.engineOnThresholdRpm === 400` AND `S.engineOnRule.rule.boundary === 'gt'`; otherwise the text shows "n/a" (no fallback to the former wording, no literal).
+- Remove the `data-rpm-basis="ge300"` disclosure line and the `rpmBinLabel` override; replace with one line (attribute `data-rpm-basis="rule400"`): "Engine on = logged rpm > 400 on the 1 Hz grid, the one project rule; bin 0 is the engine-off proxy (rpm <= 400). The low-rpm rotation band (logged rpm 300-400) lies inside the engine-off proxy by rule; rpm alone cannot say whether those seconds are fuelled."
+- Wording (ruling D1): bin 0 is always "engine-off proxy (rpm <= 400)", never "engine off", "off-time", "measured" or "corrected"; the band is "low-rpm rotation band (logged rpm 300-400), inside the engine-off proxy by rule; rpm alone cannot say whether fuelled".
+- Pooled note: "Engine-off proxy (rpm <= 400, bin 0) X % of all gridded time" with, in the All view and only if A4 passed, the complement interval of `S.engineOnRule` (section 3.6); the band hours and its share RE-BASED to all valid time (the same denominator as bin 0, ruling D1; computed by the display from `S.engineOnRule.pooled.lowRpmBandSeconds / validSeconds`, both script-written; if an interval is wanted for it, that is a new estimate and out of scope, so the re-based share is labelled "descriptive, no interval" and carries n drives and n days from `S.engineOnRule.pooled` (nDrives, nDays)); `lowRpmBandPctOfGe300` stays in the payload as evidence only and is no longer displayed; "of engine-on time (rpm > 400), occupancy peaks ...".
+- `rpmBandOccupancyText`: guard on `lab[1]==='400'`; text "low-occupancy 400-1400 rpm band (x % of engine-on time (rpm > 400, 1 Hz grid) ..., descriptive, no interval)"; denominator sum(bins 1..12), which equals the rule engine-on hours (A4).
+- Compare title: "RPM time distribution (%, engine on = rpm > 400; bin 0 = engine-off proxy rpm <= 400)".
+- `rpmGe300Hours` secondary figure: removed from display (the sum now equals the rule hours); a test asserts the equality within 13 x 0.0005 h.
+- Tab box "Which rpm cut-off counts as engine on?": the "Two bases are used ... stored-bin basis starts at 300 rpm ... cohort and compare views use the stored-bin basis" sentences are replaced by one sentence stating the single rule for every chart, cohort and Compare view; the clause "is not counted as engine-off time" is DELETED (false under M845) and is not replaced by "is off-time" (M541 forbids it); the band sentence uses the D1 wording above.
+- Overview OPT-band clause "on the earlier rpm >= 300 basis the share is ..." removed from display (ruling D4); the `rpmOptBand` leaves stay, labelled by `formerBasisNote`.
+- No intro box, no jump list (owner 2026-11-29). Dashboard change rule of CLAUDE.md applies (present the rebuilt file, one line naming `S.rpmDistribution`, `S.rpmDistributionSensitivity300`, `S.engineOnRule`; commit with sources).
+
+## 8. Wording and language gate
+
+New rule `M858-rpm-distribution-one-rule` in `language_gate.py` (OLD wording, normalised forms, scope dom / jsx / payload): "basis of these bars stored occupancy bins rpm 300", "bin 0 below 300 rpm", "below 300 rpm bin 0", "rpm 300 basis above bin 0", "0 300 below the band", "is a different basis" (in the RPM chart context), "two bases are used", "the stored bin basis starts at 300 rpm", "the cohort and compare views use the stored bin basis", "the stored occupancy histogram keeps its bin edges", "a dedicated 300 rpm bucket", "low occupancy 300 1400 rpm band", "is reported separately and is not counted as engine off time" / "not counted as engine off time" (required change 5), "on the earlier rpm 300 basis the share is". Cross-check before merge (required change 5): every new string of section 7 is run through `language_gate.py` against `M541-engine-on-label` (the new text never calls rpm >= 300 hours engine-on time and never calls the band off-time) and `M522-band-occupancy` (the 400-1400 sentence keeps "low-occupancy", "descriptive, no interval", no "near empty" / "rev through", no literal share); the result is recorded in the result JSON. Context exemption: strings inside `rpmDistributionSensitivity300`, `rpmOptBand.formerBasisNote`, `engineOnRule` band evidence and text carrying "former" / "sensitivity" (the M845 change-10 pattern). Required: "engine-off proxy (rpm <= 400)", never "engine off measured", "corrected", "more accurate threshold". The M522 rule's description names the 300-1400 band; its regex is unchanged and the new rule records the band rename. Payload keys are not renamed.
+
+## 9. Tests, pins, gates
+
+- Known-answer synthetic test `tests/synthetic/test_m858_rpm_hist_rule.py` (new estimator boundary), expected vectors fixed now. Input, one value per 1 Hz second: 299, 300, 350, 400, 400.5, 1399, 1400, 2000, 6000, 6000.5, -5, NaN.
+  - former300 bins (13): [1, 5, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] (bin 0: 299; bin 1: 300, 350, 400, 400.5, 1399; bin 2: 1400; bin 7: 2000; bin 12: 6000).
+  - rule400 bins (13): [4, 2, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] (bin 0: 299, 300, 350, 400; bin 1: 400.5, 1399).
+  - both: outOfRangeSeconds = 2 (below 0: 1, above 6000: 1); NaN in no bin and not out of range; sum of bins = 9 on both; band (300 <= rpm <= 400) = 3 = rule bin 0 - former bin 0 = former bin 1 - rule bin 1; bins 2-12 identical; rule engine-on count (`engine_on`) = 6 = sum(rule bins 1-12) (5) + N_above (1); rule bin 0 = 4 = non-NaN seconds (11) - engine-on (6) - N_below (1).
+  - a second test (ruling D5) asserts that the primary bin-0 assignment calls `engine_on()` (monkeypatched threshold changes the result) and does not read `RPM_HIST_EDGES[1]`.
+  - One line each in the CI python list (round-robin shard, M563).
+- Re-pin / update (candidates from grep, re-verify): `tests/synthetic/test_m522_band_binding.py`, `test_m541_display_rebind.py`, `test_m524_xlines.py`, `test_m525_display.py`, `test_m543_opt_band_rule.py`, `test_engine_on_rule.py`, `test_engine_on_rule_block.py`, `test_engine_on_rule_cohort.py`, `test_rpm_opt_band.py`, `test_rpm_fuel_state.py`, `test_rpm_mode_centres.py`, `test_m845_rpm_unify.py` (classification rows), `test_m523_literals.py`, `test_m526_payload_text.py`, `test_m705_rpm_windows.py`, `test_m810_methods_tab_view.js` / `test_m811_evidence_links_view.js` text pins if they quote the chart basis, `test_compare_lines.js` and `test_m643_compare_ui.js` (RpmDistribution bins), the M539 site registry and tripwire (`analyses/M539_site_registry.json`, `tools/engine_on_sites.py`: no literal at the histogram site).
+- Standard chain: py_compile, JSON round-trip, `node build_html.js`, `node validate_jsdom.js` (300 ms per tab), isolation diff, `python tests/synthetic/test_encoding_guard.py` (every `open()` / `read_text()` / `write_text()` with `encoding="utf-8"`), `python release_check.py`, `python tools/ci_local.py`, semantic gate A2.
+
+## 10. Ingestion wiring
+
+No new stage. The `ingest_core` arrays step (which runs `_RawAccum`) emits `rpmDistribution` (rule400) and `rpmDistributionSensitivity300` (former300) from the same pass; `refresh_raw_seasonal` regenerates the cohort blocks; `engine_on_rule`, `rpm_opt_band`, `rpm_mode_centres`, `rpm_fuel_state` run their faithfulness gates against the sensitivity block and assert bins 2..12 equality with the primary; `tools/m845_accum_refresh.py` is not part of ingestion and is not extended. `tools/ingest_stages.json` titles that say "rpm >= 300 stored basis" for these stages are updated in text only. The first ingestion after merge is the live check that the two vectors stay consistent (A2, A4 run inside the stages).
+
+## 11. Blind audit and Director
+
+- Blind reproduction REQUIRED (ruling D8; `analytical-auditor`, Sonnet, high; claim and raw path only, 1 Hz convention of `docs/conventions_of_record.md`; stop after these numbers; JSON brief < 2 KB). Reproduce: (a) pooled and urban seconds for bin 0 (rpm <= 400) and bin 1 (400 < rpm < 1400); (b) pooled `exact400Seconds` and the count of out-of-range seconds (rpm < 0 and rpm > 6000, separately); (c) three bins >= 1400 (1475-1525, 1975-2025, 3200+); (d) bin 0 for one season cohort; (e) pooled sum(bins 1-12) versus the rule engine-on seconds. Match = exact seconds or a named convention difference.
+- Director decision on result JSON (gates A1 to A6, isolation diff, target hash, language cross-check), audit JSON and `data_health.json`. needs_andrii_signoff: false (owner decision of section 1; no article figure).
+
+## 12. What cannot be known before running
+
+- Whether A1 holds: the stored histogram was last rebuilt through the M845 control / treatment pass (`controlVsStored.rpmDistribution: "identical"`), but the frame cache or a code drift since then could break byte equality; that is only known by running.
+- Whether the sidecar route (section 2.2) and the `_RawAccum` route agree to the second for every drive (the M540 faithfulness gate says pooled and byClass hours agree; per-drive integer seconds and the season cohorts have not been compared at the rule boundary).
+- Whether `regen_seasonal_raw.py` keeps parity for every cohort after the label change (a cohort that fails parity stays carried and is listed: that would block the milestone, section 6 (e)).
+- The size of the bin-0 / bin-1 shift is fixed by the identity, but it is deliberately not read or written here.
+- Whether other consumers exist that grep did not find (for example string-built keys); the isolation diff and the jsdom tab dumps are the backstop.
+
+## 13. Director rulings (Rev 1 review, 2026-12-08: accept with changes)
+
+- D1: the band share is re-based to all valid time (same denominator as bin 0); the sentence "is not counted as engine-off time" is deleted and not replaced by "is off-time"; wording as section 7; `lowRpmBandPctOfGe300` stays in the payload as evidence only.
+- D2: faithfulness anchors re-point to `rpmDistributionSensitivity300`; each gate also asserts bins 2-12 of the primary equal the sensitivity.
+- D3: sensitivity for all drives and by class only.
+- D4: the Overview clause with the former rpm >= 300 OPT-band share is removed from display; leaves kept; `formerBasisNote` added.
+- D5: `RPM_HIST_EDGES` byte-identical with a former-basis comment; a test pins the bin-0 assignment to `engine_on()`; the site is registered in `analyses/M858_site_classification.json`.
+- D6: no per-bin interval; the bin-0 share quotes the complement of the existing `engineOnRule` interval only if A4 passes.
+- D7: top-level key `rpmDistributionSensitivity300`.
+- D8: blind audit required, scope as section 11.
+- needs_andrii_signoff: false.
+
+## 14. Risk register
+
+| Risk | Guard | Action if it fires |
+|---|---|---|
+| Exact-400 seconds land in the wrong bin (left-closed `np.histogram` edge) | bin 0 assigned via `engine_on()`; synthetic test with rpm == 400 exactly (section 9); audit item (b) `exact400Seconds` | defect: fix, rerun A3/A4, no display until both pass |
+| Out-of-range seconds (rpm < 0 or > 6000) treated differently by the two conventions | explicit exclusion on both, `coverage.outOfRange*` leaves, identity of section 2.2, synthetic values -5 and 6000.5, audit item (b) | defect: fix before any figure is read |
+| A1 fails (former300 rebuild not byte-identical to the stored payload) | hard gate before the rule400 output is opened | stop; report as provenance sensitivity (M366 wording); escalate to the Director; never open the 400 output until the cause is named |
+| A6 claim beyond 0.1 pp | pre-registered rewrite branch, listed in the isolation diff | rewrite the clause, report the script-written gap |
+| Seasonal cohort parity fails | `allMatchesPrimary` check in `refresh_raw_seasonal` | stop; the milestone is not merged with a carried cohort block |
+| New wording trips M541 or M522 | language cross-check of section 8 | reword; never weaken a rule |
