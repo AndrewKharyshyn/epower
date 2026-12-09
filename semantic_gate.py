@@ -90,6 +90,11 @@ for r in LG.RULES:
         print(f"NOTE A2 [{r.rid}] enforced only in {r.scope} (documented exemption)")
     if r.rid in _jsx_comm:
         print(f"WARN A2 [{r.rid}] appears only in a jsx comment: {r.why}")
+# M856: SCOPED wording rule of the compiled blocks (payload) and the scope-leak check on the rendered tab dumps (captions identified by their payload source)
+_m856_p = LG.scan_compiled_payload(A)
+ok("A2 [M856-compiled-wording] SCOPED rule absent from the four compiled payload blocks", not _m856_p, "; ".join(x[0] for x in _m856_p.get("M856-compiled-wording", [])[:2]))
+_m856_l = LG.scan_compiled_leaks(A, T)
+ok("A2 [M856-compiled-wording] no compiled caption violating the SCOPED rule renders in any tab dump", not _m856_l, str(_m856_l[:2]))
 # REQUIRED (W0): replacement text present and bound to payload values
 _rf = A["rfDodHistogram"]
 _all_dom = " ".join(T.values())

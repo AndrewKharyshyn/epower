@@ -426,6 +426,10 @@ jobs:
           python tests/synthetic/test_csg_phase_np.py
           python tools/fuel_analytics2.py --no-write --limit 3
           python tools/parity_load_drive.py --fuel 20
+          python tests/synthetic/test_m856_regen_compiled.py
+          python tests/synthetic/test_m856_packets_window_compiled.py
+          python tests/synthetic/test_m856_bms_composite.py
+          python tests/synthetic/test_m856_language.py
           LIST
           awk -v i=${{ matrix.shard }} 'NR % 3 == i' ci_python_tests.txt > ci_shard.txt
           echo "shard ${{ matrix.shard }}: $(wc -l < ci_shard.txt) of $(wc -l < ci_python_tests.txt) lines"
@@ -506,6 +510,7 @@ jobs:
           node test_cell_spread_step_view.js
           node test_band_series.js
           node test_share_charts.js
+          node test_m856_compiled_display.js
   release-check:
     runs-on: ubuntu-latest
     timeout-minutes: 30

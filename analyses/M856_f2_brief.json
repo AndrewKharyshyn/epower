@@ -1,0 +1,1322 @@
+{
+ "milestone": "M856",
+ "purpose": "blind F2 batch ruling (display with the label 'supported only after combining the two cadences; neither cadence alone meets the support floor', or keep held); values, intervals and brackets are NOT included",
+ "specSha256": "c58e0048b791693e1a7e3e880effd33d4aad69b8308fae28037dc11679433de1",
+ "criteria": "(i) both strata thin (BMS: both periods present with data but below the floor) (ii) fast KE share (BMS: earlier-log seconds share) in [10, 90] % (iii) no F5 and no F6 (BMS: no common-grid flag) (iv) not cold (BMS: not a bin below 10 C)",
+ "counts": {
+  "heldCells": 35,
+  "regen": 24,
+  "bms": 11,
+  "eligibleByCriteria": 32
+ },
+ "flagCounts": {
+  "regen": {
+   "F1": 0,
+   "F1NotEvaluable": 15,
+   "F2": 24,
+   "F3": 0,
+   "F5": 3,
+   "F6": 0,
+   "F7": 25
+  },
+  "bms": {
+   "F2": 11,
+   "F4": 132,
+   "F5": 37,
+   "F7": 4,
+   "effectivelySingleEra": 96
+  }
+ },
+ "standardizedBasis": {
+  "all/temperature": {
+   "F1outside": 0,
+   "F1notEvaluable": 2,
+   "standardizedDisplayed": false
+  },
+  "all/speed": {
+   "F1outside": 0,
+   "F1notEvaluable": 3,
+   "standardizedDisplayed": false
+  },
+  "warm/temperature": {
+   "F1outside": 0,
+   "F1notEvaluable": 1,
+   "standardizedDisplayed": false
+  },
+  "warm/speed": {
+   "F1outside": 0,
+   "F1notEvaluable": 1,
+   "standardizedDisplayed": false
+  },
+  "shoulder/temperature": {
+   "F1outside": 0,
+   "F1notEvaluable": 1,
+   "standardizedDisplayed": false
+  },
+  "shoulder/speed": {
+   "F1outside": 0,
+   "F1notEvaluable": 1,
+   "standardizedDisplayed": false
+  },
+  "cold/temperature": {
+   "F1outside": 0,
+   "F1notEvaluable": 3,
+   "standardizedDisplayed": false
+  },
+  "cold/speed": {
+   "F1outside": 0,
+   "F1notEvaluable": 3,
+   "standardizedDisplayed": false
+  }
+ },
+ "cells": [
+  {
+   "key": "all/temperature/band 40-50/20\u201330\u00b0C",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 106,
+     "drives": 21,
+     "days": 15,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 111,
+     "drives": 38,
+     "days": 27,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 217,
+     "drives": 59,
+     "days": 42,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 51.03,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "all/speed/allSoc/110-120",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 72,
+     "drives": 16,
+     "days": 13,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 129,
+     "drives": 34,
+     "days": 23,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 201,
+     "drives": 50,
+     "days": 35,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 33.5,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "all/speed/band 60-63/60-70",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 62,
+     "drives": 21,
+     "days": 15,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 184,
+     "drives": 60,
+     "days": 33,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 246,
+     "drives": 81,
+     "days": 47,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 23.95,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "all/speed/band 60-63/80-90",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 52,
+     "drives": 15,
+     "days": 12,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 160,
+     "drives": 41,
+     "days": 29,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 212,
+     "drives": 56,
+     "days": 41,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 21.51,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "all/speed/band 60-63/100-110",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 49,
+     "drives": 15,
+     "days": 11,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 167,
+     "drives": 35,
+     "days": 21,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 216,
+     "drives": 50,
+     "days": 32,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 20.61,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "all/speed/band 63-66/100-110",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 55,
+     "drives": 16,
+     "days": 12,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 179,
+     "drives": 42,
+     "days": 27,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 234,
+     "drives": 58,
+     "days": 39,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 22.08,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "all/speed/band 69-72/90-100",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 62,
+     "drives": 13,
+     "days": 10,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 163,
+     "drives": 38,
+     "days": 26,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 225,
+     "drives": 51,
+     "days": 35,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 20.46,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "all/zones10/band 40-50/10-30",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 108,
+     "drives": 27,
+     "days": 21,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 122,
+     "drives": 45,
+     "days": 36,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 230,
+     "drives": 72,
+     "days": 56,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 43.31,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "all/zones10/band 69-72/90-120",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 85,
+     "drives": 13,
+     "days": 10,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 196,
+     "drives": 39,
+     "days": 27,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 281,
+     "drives": 52,
+     "days": 36,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 24.42,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "warm/temperature/band 63-66/10\u201320\u00b0C",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 176,
+     "drives": 15,
+     "days": 8,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 143,
+     "drives": 18,
+     "days": 12,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 319,
+     "drives": 33,
+     "days": 20,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 40.07,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "warm/speed/band 60-63/50-60",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 128,
+     "drives": 25,
+     "days": 16,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 196,
+     "drives": 53,
+     "days": 33,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 324,
+     "drives": 78,
+     "days": 49,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 32.09,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "warm/zones10/band 69-72/90-120",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 38,
+     "drives": 8,
+     "days": 6,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 184,
+     "drives": 35,
+     "days": 23,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 222,
+     "drives": 43,
+     "days": 29,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 10.28,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "shoulder/temperature/allSoc/0\u201310\u00b0C",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 388,
+     "drives": 9,
+     "days": 7,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 123,
+     "drives": 4,
+     "days": 4,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 511,
+     "drives": 13,
+     "days": 10,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 71.68,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "shoulder/temperature/band 50-55/30\u201340\u00b0C",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 231,
+     "drives": 6,
+     "days": 4,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 161,
+     "drives": 11,
+     "days": 8,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 392,
+     "drives": 17,
+     "days": 12,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 54.81,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "shoulder/speed/allSoc/90-100",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 193,
+     "drives": 7,
+     "days": 6,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 83,
+     "drives": 11,
+     "days": 7,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 276,
+     "drives": 18,
+     "days": 12,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 65.92,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "shoulder/speed/band 60-63/40-50",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 116,
+     "drives": 25,
+     "days": 16,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 191,
+     "drives": 35,
+     "days": 21,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 307,
+     "drives": 60,
+     "days": 34,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 32.25,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": true,
+   "cold": false
+  },
+  {
+   "key": "shoulder/speed/band 63-66/70-80",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 125,
+     "drives": 10,
+     "days": 9,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 124,
+     "drives": 18,
+     "days": 11,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 249,
+     "drives": 28,
+     "days": 19,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 47.01,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": true,
+   "cold": false
+  },
+  {
+   "key": "shoulder/speed/band 66-69/70-80",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 180,
+     "drives": 8,
+     "days": 7,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 161,
+     "drives": 23,
+     "days": 13,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 341,
+     "drives": 31,
+     "days": 19,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 47.3,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "shoulder/speed/band 72-100/40-50",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 165,
+     "drives": 22,
+     "days": 16,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 178,
+     "drives": 27,
+     "days": 17,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 343,
+     "drives": 49,
+     "days": 31,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 43.66,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "shoulder/zones10/allSoc/90-120",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 260,
+     "drives": 7,
+     "days": 6,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 104,
+     "drives": 12,
+     "days": 7,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 364,
+     "drives": 19,
+     "days": 12,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 66.09,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "shoulder/zones10/band 72-100/60-90",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 108,
+     "drives": 9,
+     "days": 7,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 168,
+     "drives": 18,
+     "days": 7,
+     "status": "thin"
+    },
+    "compiled": {
+     "n": 276,
+     "drives": 27,
+     "days": 13,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 38.96,
+   "criteria": {
+    "bothThin": true,
+    "keShareIn10to90": true,
+    "noF5F6": true,
+    "notCold": true,
+    "eligible": true
+   },
+   "F5": false,
+   "F6": false,
+   "F7ofView": false,
+   "cold": false
+  },
+  {
+   "key": "cold/temperature/band 50-55/0\u201310\u00b0C",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 196,
+     "drives": 15,
+     "days": 10,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 18,
+     "drives": 3,
+     "days": 3,
+     "status": "failed"
+    },
+    "compiled": {
+     "n": 214,
+     "drives": 18,
+     "days": 12,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 95.87,
+   "criteria": {
+    "bothThin": false,
+    "keShareIn10to90": false,
+    "noF5F6": true,
+    "notCold": false,
+    "eligible": false
+   },
+   "F5": null,
+   "F6": false,
+   "F7ofView": false,
+   "cold": true
+  },
+  {
+   "key": "cold/temperature/band 69-72/0\u201310\u00b0C",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 199,
+     "drives": 21,
+     "days": 11,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 23,
+     "drives": 2,
+     "days": 2,
+     "status": "failed"
+    },
+    "compiled": {
+     "n": 222,
+     "drives": 23,
+     "days": 12,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 94.49,
+   "criteria": {
+    "bothThin": false,
+    "keShareIn10to90": false,
+    "noF5F6": true,
+    "notCold": false,
+    "eligible": false
+   },
+   "F5": null,
+   "F6": false,
+   "F7ofView": false,
+   "cold": true
+  },
+  {
+   "key": "cold/speed/band 69-72/40-50",
+   "block": "regen",
+   "support": {
+    "fast": {
+     "n": 198,
+     "drives": 22,
+     "days": 15,
+     "status": "thin"
+    },
+    "slow": {
+     "n": 4,
+     "drives": 2,
+     "days": 2,
+     "status": "failed"
+    },
+    "compiled": {
+     "n": 202,
+     "drives": 24,
+     "days": 15,
+     "status": "supported"
+    }
+   },
+   "fastKeSharePct": 97.74,
+   "criteria": {
+    "bothThin": false,
+    "keShareIn10to90": false,
+    "noF5F6": true,
+    "notCold": false,
+    "eligible": false
+   },
+   "F5": null,
+   "F6": false,
+   "F7ofView": false,
+   "cold": true
+  },
+  {
+   "key": "bms/input/35|55-60",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 27,
+     "nDays": 14,
+     "essDays": 7.63
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 18,
+     "nDays": 6,
+     "essDays": 2.57
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 45,
+     "nDays": 20,
+     "essDays": 10.06
+    }
+   },
+   "earlierLogSecondsSharePct": 69.77,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [
+    "maxShareIntervalsDisjoint"
+   ],
+   "F5commonGrid": false
+  },
+  {
+   "key": "bms/input/35|60-63",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 28,
+     "nDays": 15,
+     "essDays": 6.73
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 19,
+     "nDays": 6,
+     "essDays": 3.57
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 47,
+     "nDays": 21,
+     "essDays": 10.08
+    }
+   },
+   "earlierLogSecondsSharePct": 58.33,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [
+    "maxShareIntervalsDisjoint"
+   ],
+   "F5commonGrid": false
+  },
+  {
+   "key": "bms/input/35|63-66",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 32,
+     "nDays": 17,
+     "essDays": 6.55
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 20,
+     "nDays": 8,
+     "essDays": 3.92
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 52,
+     "nDays": 25,
+     "essDays": 10.17
+    }
+   },
+   "earlierLogSecondsSharePct": 54.16,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [
+    "maxShareIntervalsDisjoint"
+   ],
+   "F5commonGrid": false
+  },
+  {
+   "key": "bms/input/35|69-72",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 29,
+     "nDays": 15,
+     "essDays": 7.67
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 15,
+     "nDays": 8,
+     "essDays": 3.99
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 44,
+     "nDays": 23,
+     "essDays": 10.65
+    }
+   },
+   "earlierLogSecondsSharePct": 51.11,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [
+    "maxShareIntervalsDisjoint"
+   ],
+   "F5commonGrid": false
+  },
+  {
+   "key": "bms/input/ladder|35",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 34,
+     "nDays": 17,
+     "essDays": 7.28
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 23,
+     "nDays": 8,
+     "essDays": 3.77
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 57,
+     "nDays": 25,
+     "essDays": 10.83
+    }
+   },
+   "earlierLogSecondsSharePct": 59.26,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [
+    "maxShareIntervalsDisjoint"
+   ],
+   "F5commonGrid": false
+  },
+  {
+   "key": "bms/output/35|55-60",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 27,
+     "nDays": 14,
+     "essDays": 7.63
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 19,
+     "nDays": 6,
+     "essDays": 2.55
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 46,
+     "nDays": 20,
+     "essDays": 10.04
+    }
+   },
+   "earlierLogSecondsSharePct": 69.74,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [],
+   "F5commonGrid": false
+  },
+  {
+   "key": "bms/output/35|60-63",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 28,
+     "nDays": 15,
+     "essDays": 6.72
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 19,
+     "nDays": 6,
+     "essDays": 3.57
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 47,
+     "nDays": 21,
+     "essDays": 10.07
+    }
+   },
+   "earlierLogSecondsSharePct": 58.38,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [],
+   "F5commonGrid": false
+  },
+  {
+   "key": "bms/output/35|63-66",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 32,
+     "nDays": 17,
+     "essDays": 6.52
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 21,
+     "nDays": 8,
+     "essDays": 3.93
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 53,
+     "nDays": 25,
+     "essDays": 10.18
+    }
+   },
+   "earlierLogSecondsSharePct": 54.34,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [],
+   "F5commonGrid": false
+  },
+  {
+   "key": "bms/output/35|66-69",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 31,
+     "nDays": 17,
+     "essDays": 6.52
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 19,
+     "nDays": 8,
+     "essDays": 4.02
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 50,
+     "nDays": 25,
+     "essDays": 10.01
+    }
+   },
+   "earlierLogSecondsSharePct": 50.65,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [],
+   "F5commonGrid": false
+  },
+  {
+   "key": "bms/output/35|69-72",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 29,
+     "nDays": 15,
+     "essDays": 7.64
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 15,
+     "nDays": 8,
+     "essDays": 4.0
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 44,
+     "nDays": 23,
+     "essDays": 10.64
+    }
+   },
+   "earlierLogSecondsSharePct": 51.07,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [],
+   "F5commonGrid": false
+  },
+  {
+   "key": "bms/output/ladder|35",
+   "block": "bms",
+   "support": {
+    "earlier": {
+     "status": "exploratory",
+     "nDrives": 34,
+     "nDays": 17,
+     "essDays": 7.26
+    },
+    "later": {
+     "status": "exploratory",
+     "nDrives": 24,
+     "nDays": 8,
+     "essDays": 3.77
+    },
+    "composite": {
+     "status": "supported",
+     "nDrives": 58,
+     "nDays": 25,
+     "essDays": 10.83
+    }
+   },
+   "earlierLogSecondsSharePct": 59.37,
+   "criteria": {
+    "bothPeriodsBelowFloorWithData": true,
+    "earlierShareIn10to90": true,
+    "noCommonGridFlag": true,
+    "notColdBin": true,
+    "eligible": true
+   },
+   "F4": [],
+   "F5commonGrid": false
+  }
+ ]
+}

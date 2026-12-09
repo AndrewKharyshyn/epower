@@ -1,0 +1,52 @@
+{
+ "milestone": "M856",
+ "task": "blind reproduction, second pass: the pre-registered DEFINITIONS are given (claim, data paths and conventions only; no results, no code, no author reasoning)",
+ "scope": "analyses/M856_spec.md section 14 items (i), (ii) median, (vi), (vii) only. Stop condition: reproduction and resampling unit / leakage only.",
+ "data": {
+  "master": "drive_master.csv",
+  "raw": "raw/ (sha256-verified originals)",
+  "cadenceRegime": "cadence_regime.csv",
+  "seasonal": "seasonal_drive_master.csv (thermal_regime: warm / shoulder / cold)"
+ },
+ "conventions": {
+  "regen": {
+   "population": "ALL master drives (no ens_outlier_v2 / ens_invalid mask); cohort 'all' for the quantities below",
+   "groups": "fast-polled: master column ev_rpm_dt_med_s < 1.0 s; slow-polled: ev_rpm_dt_med_s >= 1.0 s (finite); a drive with undefined ev_rpm_dt_med_s belongs to neither group and is excluded from the union; the compiled column is the union of the fast and slow groups",
+   "interval": "speed intervals are spans between consecutive native speed samples (0 < dt <= 5 s); engine off = RPM known and <= 400 at both interval ends (latest native sample, age <= 5 s) and no native RPM sample above 400 inside; episodes = maximal runs of consecutive engine-off intervals with v1 <= v0; leading and trailing plateau intervals are trimmed (not in the estimator); inner plateaus enter with kinetic energy 0 and their charge",
+   "strict": "a strict-drop interval is an estimator interval that is not a plateau (speed strictly decreasing across the interval); n counts strict-drop intervals",
+   "energy": "charge energy = integral of max(I x V / 1000, 0) over the interval (battery current is charge-positive; current and voltage interpolated piecewise-linearly through every native sample, each bracketing gap <= 5 s; V in 200..450); kinetic energy lost = 0.5 m (v0^2 - v1^2) / 3.6^2 (v in km/h, J), converted to kWh; m = assumed class mass: 1890 kg for drive_type urban or mixed, 2000 kg for highway or mixed_highway, 1950 kg otherwise",
+   "estimand": "eff = 100 x sum(charge kWh) / sum(KE kWh) over the same intervals of the cell (ratio of sums)",
+   "temperatureBins": "pack temperature = the four probes T1-T4 (each reading age <= 10 s at the interval START), range -40..90 C; display bins [<-10, -10..0, 0..10, 10..20, 20..30, 30..40, 40..50, >=50] C, lower edge inclusive; SOC = reported SOC at the interval start (age <= 10 s, 0..100); SOC display bands [40,50),[50,55),[55,60),[60,63),[63,66),[66,69),[69,72),[72,100] and below 40 %; 'All SOC' = intervals with a valid SOC",
+   "support": "supported = n >= 200 strict-drop intervals AND >= 10 drives AND >= 5 calendar days (distinct days with data of the cell); thin otherwise; the compiled cell counts distinct union days (a day with both groups counts once)",
+   "F2": "a compiled cell is 'supported only after combining' iff it is supported in the union while NEITHER the fast nor the slow group alone is supported"
+  },
+  "cadenceWeighted": "w = fast-polled share of the cohort's TOTAL kinetic energy over the union (All SOC, all temperature cells), a fixed number per cohort; cell value = w x (fast-polled cell ratio) + (1 - w) x (slow-polled cell ratio), defined only where both groups have an estimate",
+  "packets": {
+   "populationAndGroups": "cadence_regime.csv column regime (fast / slow); canonical clean drives only (ens_invalid == ens_outlier_v2 == False), without energy_null_reason and without sign_check ANOMALY; compiled = union of fast and slow",
+   "run": "power P = (-I) x V / 1000 kW (discharge positive) from the master's own current / voltage pairing (nearest voltage within 1.5 s; |I| < 900 A; V 200..450); piecewise-linear between pair samples; an interval with raw step > 5 s is a gap and ends the segment; a run = maximal same-sign chain of directional energy portions inside one segment; zero crossings split an interval at the linear root; an interval whose both endpoints are zero is idle and breaks a run; a run is censored only at a segment edge; 'complete' = uncensored runs; run energy in Wh",
+   "quantity": "median energy per run of discharge runs, complete runs only, with the 95 % day-clustered percentile interval (histogram quantiles on a 0.02-decade log10 grid; interval from 5 days)"
+  },
+  "window": {
+   "groups": "cadence_regime.csv regime, canonical clean, with reported SoC and gross throughput",
+   "excursion": "per drive, per supported segment (gaps > 5 s end a segment): the terminal energy trace E(t) = integral of (-I) x V / 1000 dt / 3600 (kWh) from the segment start; segment excursion = max(E) - min(E) over the segment, including the interior extremum at a zero crossing of the linear signal; drive excursion = SUM of the segment excursions (upper bracket)",
+   "R": "R = gross_throughput_kwh (master) / terminal-energy excursion of the drive; drives with zero excursion are excluded; median R with the day-clustered 95 % interval; NOT max|E - E_end|"
+  },
+  "bms": {
+   "channel": "BMS-reported possible input power in kW (earlier logs converted to kW by the pipeline; later logs native kW)",
+   "bins": "pack temperature = mean of the available probes T1-T4 (nearest valid reading within 5 s of the possible-power sample), 5 C bins with edges at multiples of 5 C anchored at 0 C; SoC 55 to 66 % (nearest valid reading within 5 s, 0..100); time weight = min(gap to the next channel sample, 15 s); canonical clean drives; quantities: time-weighted median and the time share at or above 63.70 kW; floors 10 drives, 5 days, 600 s; supported iff effective days >= 10 (note: scope of this pass excludes BMS)"
+  }
+ },
+ "resampling": "calendar day is the cluster; day-multinomial counts from numpy.random.default_rng(42).integers(0, D, (4000, D)) over the distinct days of the population (days sorted ascending), 95 % percentile interval of the finite draws; a day holding both groups is ONE cluster",
+ "quantitiesToReproduce": [
+  "(i) regen, cohort all, temperature view, All SOC: for three cells of your choice, n, drives, days, eff, 95 % interval, the fast-polled share of the kinetic energy of the cell, and the number of days with both groups",
+  "(i) the same cell-level n, drives, days for the fast-polled and slow-polled groups separately (needed for the F2 set)",
+  "(ii) packets: median energy of complete discharge runs with its interval",
+  "(vi) regen cadence-weighted value of one cell (definition above) with its interval, resampling the union days with the weight w held fixed",
+  "(vii) the set of regen compiled cells (cohort, view in {temperature, speed, zones of the 10 km/h bins 10-130}, SOC selection, bin) that are supported in the union while neither group alone is supported (F2), and the set of compiled SOC-standardized bars outside the envelope of the two group bars by more than 1.0 pp (SOC-standardized bar = KE-weighted combination over the common-support SOC bands of the joint cell ratios, one fixed all-cohort reference SOC mix)"
+ ],
+ "matchRule": {
+  "regen": "n, drives, days exact; eff within 0.1 pp; 95 % interval bound within 0.25 pp; the F2 cell set identical",
+  "packets": "median within one 0.02-decade bin; interval within one bin",
+  "any mismatch": "report the first convention that differs, do not tune"
+ }
+}

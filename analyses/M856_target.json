@@ -1,0 +1,44 @@
+{
+ "milestone": "M856",
+ "purpose": "pre-registered known-answer and reproduction targets, written BEFORE any real compiled estimate was computed (spec section 17 order)",
+ "specSha256": "c58e0048b791693e1a7e3e880effd33d4aad69b8308fae28037dc11679433de1",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "reproductionTargets": {
+  "regenDisplayV2.cohorts[*].strata": {
+   "all": "ad5d868fce8246b4fea70edb7ea420e9801f9fef578e7a17a4ac343c7bcc9d96",
+   "warm": "c6ef200165b91ee285fcda5919bd0f5f5c0d693d6d36ea30d6fd86fca72fd00b",
+   "shoulder": "0dc6b3ead74bba31843f20a7809f2ee1910f7eb35daa30bdc17e145ab255ef61",
+   "cold": "2ca76d2a89d58ff044e19740078a11258ab97a86a01a3557f76a343015aeedbc"
+  },
+  "regenDisplayV2.referenceMix.sha256": "3de0bfc46774f869fe2b9e73ba7239b4c7009b14297a0a3530b84abd9f3befda",
+  "energyPackets.strata": "7692cdf3b09dd4061ed7a7b04f505b67cf617414245048733875465b61ac8800",
+  "windowUse.strata": "38af36064a5ebcb304e6485bbf794438692d383bb206ab52e8af7e8e0de148f0",
+  "bmsPowerMap.eras": "95b60da65d4712414453fede9c84d3f7a9248e6dc89ba5d96c622e09609b2c17",
+  "rule": "each published group block must be reproduced EXACTLY (json equality of the cell fields n, drives, days, eff, ci95, status for regen; whole stratum block for packets and window; whole eras block for BMS) by the compiled tool's own code path before the compiled output is read"
+ },
+ "hardGates": [
+  "reproduction",
+  "reconciliation (regen KE, charge, strict-interval sums fast+slow = union within 1e-9; packets/window drives and runs; BMS seconds and drives, days = union)",
+  "mixtureIdentity (regen ratio within the envelope within 1e-9; histogram quantiles within one bin; sample percentiles within the bracketing order-statistic gap; BMS median within one 0.05 kW bin and maxShare within the envelope within 1e-3)",
+  "oneClusterRule (bootstrap units = distinct union days; the union-day strata share the union resample matrix)",
+  "referenceMixSha256"
+ ],
+ "onFailure": "STOP: the compiled output is not opened, not spliced and not displayed",
+ "classificationRulesFixedBeforeOutput": {
+  "F1": "compiled standardized bar outside the envelope of the two strata bars by more than max(1.0 pp, bNat_fast + bNat_slow); when fewer than two strata bars exist the bar is 'not evaluable' and the view then offers Observed only (conservative reading of spec 9.2 F1 / Q5, fixed here)",
+  "F2": "supportedOnlyCompiled = compiled status supported and neither stratum supported; held by default; criteria (i)-(iv) recorded only; display only with a Director ruling file analyses/M856_director_F2.json listing the cell keys",
+  "F5": "regen: cadence-weighted value (fixed w_c) differs from the primary by more than the primary's interval half-width; packets: drive-share-weighted discharge complete-only energy median/p90/p99; window: equal-group-weight median R and share >= 1.0 at 2.1 kWh; BMS: common-grid median",
+  "F6": "canonical-clean regen compiled cell differs from the primary by more than the primary's interval half-width",
+  "F7": "fast-polled KE share (regen, over displayed cells with status supported or thin, excluding payloadOnly speed bins), drive share (packets across overall/discharge/charge, window across all/>=600 s/>=1800 s), earlier-log seconds share (BMS, cells and ladder bins separately): max - min strictly above 40 pp",
+  "BMS": "one pseudo-period through the existing aggregation (n06_bms_power_map.aggregate); the composite drops the 'monotone' ordered-relation text (trend wording forbidden on a compiled series); F2 analogue per spec 9.2",
+  "unsupportedCells": "values of held cells are removed from the displayed rows and kept under valuesPayloadOnly"
+ },
+ "knownAnswerTests": [
+  "tests/synthetic/test_m856_regen_compiled.py",
+  "tests/synthetic/test_m856_packets_window_compiled.py",
+  "tests/synthetic/test_m856_bms_composite.py",
+  "tests/synthetic/test_m856_language.py"
+ ],
+ "intervalProtocol": "day-multinomial default_rng(42).integers(0, D, (4000, D)), days sorted ascending, percentile 2.5 / 97.5 of the finite draws (regen); existing helpers unchanged for packets, window and BMS",
+ "bodySha256": "3d88652fbca899f56cdedb95eefa032623a5b63119d7bd1b48d9d4e493cfdd8a"
+}
