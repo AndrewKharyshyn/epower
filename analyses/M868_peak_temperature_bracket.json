@@ -1,0 +1,589 @@
+{
+ "milestone": "M868",
+ "specSha256": "a21caad666b9da767dbe691dac23a4fa0a6449a9819134fcb448b8a099b03169",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "scriptSha256": {
+  "peak_temp_decimation.py": "3ab13b78bb7b6059",
+  "power_peak_temp.py": "d56a2957a02b318b",
+  "powerduration_decimation.py": "a8ec19447aca6fb2"
+ },
+ "population": {
+  "nPlotted": 751,
+  "nUnknownCadence": 0,
+  "nNativeNotOk": 0,
+  "nErrors": 0
+ },
+ "gates": {
+  "nPlotted": 751,
+  "nChecked": 751,
+  "misses": {
+   "peakChargeKw": 0,
+   "peakDischargeKw": 0,
+   "tier": 0,
+   "age": 0,
+   "x": 0
+  },
+  "examples": {
+   "peakChargeKw": [],
+   "peakDischargeKw": [],
+   "tier": [],
+   "age": [],
+   "x": []
+  },
+  "passed": true,
+  "identity": {
+   "nChecked": 751,
+   "nEqual": 751,
+   "passed": true
+  }
+ },
+ "strata": {
+  "fast": {
+   "nDrives": 337,
+   "nDays": 66,
+   "variants": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "lostPairing": {
+    "counts": {
+     "2,0": 0,
+     "2,1": 0,
+     "3,0": 0,
+     "3,1": 0,
+     "3,2": 0
+    },
+    "maxShare": 0.0,
+    "flag": false
+   },
+   "cells": {
+    "S1_medianPeakChargeKw": {
+     "native": -35.8,
+     "b": 1.9333333333333325,
+     "unit": "kW",
+     "perVariant": {
+      "2,0": -34.8,
+      "2,1": -35.0,
+      "3,0": -33.8,
+      "3,1": -33.9,
+      "3,2": -33.9
+     },
+     "note": "native and variant medians over the drives ok in both"
+    },
+    "S2_medianPeakDischargeKw": {
+     "native": 30.6,
+     "b": 3.7333333333333343,
+     "unit": "kW",
+     "perVariant": {
+      "2,0": 28.0,
+      "2,1": 28.2,
+      "3,0": 27.0,
+      "3,1": 26.8,
+      "3,2": 26.8
+     },
+     "note": "native and variant medians over the drives ok in both"
+    },
+    "S3_tierShare_cotimed": {
+     "native": 24.03560830860534,
+     "b": 11.869436201780415,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 13.946587537091988,
+      "2,1": 16.91394658753709,
+      "3,0": 12.759643916913946,
+      "3,1": 10.682492581602373,
+      "3,2": 13.056379821958457
+     }
+    },
+    "S3_tierShare_nearby": {
+     "native": 47.18100890207715,
+     "b": 31.552917903066273,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 23.44213649851632,
+      "2,1": 23.14540059347181,
+      "3,0": 14.243323442136498,
+      "3,1": 15.13353115727003,
+      "3,2": 17.50741839762611
+     }
+    },
+    "S3_tierShare_late": {
+     "native": 28.783382789317507,
+     "b": 31.4540059347181,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 61.72106824925816,
+      "2,1": 58.753709198813056,
+      "3,0": 55.19287833827893,
+      "3,1": 58.45697329376855,
+      "3,2": 49.25816023738872
+     }
+    },
+    "S3_tierShare_none": {
+     "native": 0.0,
+     "b": 17.90306627101879,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 0.8902077151335311,
+      "2,1": 1.1869436201780414,
+      "3,0": 17.80415430267062,
+      "3,1": 15.72700296735905,
+      "3,2": 20.178041543026705
+     }
+    },
+    "S9_acTierShare_cotimed": {
+     "native": 25.816023738872403,
+     "b": 13.649851632047477,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 14.540059347181009,
+      "2,1": 18.397626112759642,
+      "3,0": 12.166172106824925,
+      "3,1": 11.572700296735905,
+      "3,2": 12.759643916913946
+     }
+    },
+    "S9_acTierShare_nearby": {
+     "native": 45.6973293768546,
+     "b": 30.662710187932742,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 21.068249258160236,
+      "2,1": 22.255192878338278,
+      "3,0": 13.649851632047477,
+      "3,1": 13.946587537091988,
+      "3,2": 17.50741839762611
+     }
+    },
+    "S9_acTierShare_late": {
+     "native": 28.486646884272997,
+     "b": 31.75074183976261,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 62.31454005934718,
+      "2,1": 58.160237388724035,
+      "3,0": 55.19287833827893,
+      "3,1": 58.160237388724035,
+      "3,2": 50.14836795252226
+     }
+    },
+    "S9_acTierShare_none": {
+     "native": 0.0,
+     "b": 18.298714144411473,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 2.077151335311573,
+      "2,1": 1.1869436201780414,
+      "3,0": 18.991097922848663,
+      "3,1": 16.320474777448073,
+      "3,2": 19.584569732937684
+     }
+    },
+    "S4_shareT1Within3s": {
+     "native": 71.21661721068249,
+     "b": 43.42235410484668,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 37.388724035608305,
+      "2,1": 40.0593471810089,
+      "3,0": 27.002967359050444,
+      "3,1": 25.816023738872403,
+      "3,2": 30.56379821958457
+     }
+    },
+    "S5_medianAbsAgeS": {
+     "native": 2.03,
+     "b": 3.8303333333333334,
+     "unit": "s",
+     "perVariant": {
+      "2,0": 3.762,
+      "2,1": 4.0,
+      "3,0": 6.029,
+      "3,1": 5.816,
+      "3,2": 5.736
+     }
+    },
+    "S6_medianPairedAbsDT1": {
+     "native": 0.0,
+     "b": 0.0,
+     "unit": "degC",
+     "nLosingX": {
+      "2,0": 3,
+      "2,1": 4,
+      "3,0": 60,
+      "3,1": 53,
+      "3,2": 68
+     },
+     "note": "median of the paired per-drive |T1(native) - T1(thinned)| under the displayed x rule; native is the reference (0 by definition)"
+    },
+    "S7_pairedPeakChargeKwDiff": {
+     "median": -1.199999999999997,
+     "ci95": [
+      -1.380250000000001,
+      -1.0500000000000003
+     ],
+     "nDrives": 337,
+     "nDays": 66,
+     "unit": "kW",
+     "note": "median over drives of (native minus the mean over all thinned variants), day-clustered 95% interval; support, descriptive",
+     "medianAbs": 1.199999999999997
+    },
+    "S8_dT1SignedKwMinusI": {
+     "native": {
+      "median": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "nDrives": 235,
+      "nDays": 64
+     },
+     "b": 0.0,
+     "unit": "degC",
+     "perVariant": {
+      "2,0": {
+       "median": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "nDrives": 117,
+       "nDays": 53
+      },
+      "2,1": {
+       "median": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "nDrives": 131,
+       "nDays": 58
+      },
+      "3,0": {
+       "median": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "nDrives": 83,
+       "nDays": 49
+      },
+      "3,1": {
+       "median": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "nDrives": 81,
+       "nDays": 47
+      },
+      "3,2": {
+       "median": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "nDrives": 97,
+       "nDays": 48
+      }
+     },
+     "halfWidthOfNativeInterval": 0.0
+    },
+    "S9_acNColdTierRule": {
+     "native": 161,
+     "b": 42.333333333333336,
+     "unit": "drives",
+     "perVariant": {
+      "2,0": 154,
+      "2,1": 157,
+      "3,0": 117,
+      "3,1": 125,
+      "3,2": 114
+     }
+    }
+   },
+   "tierTransition": {
+    "rows": "native tier",
+    "cols": "thinned tier",
+    "counts": {
+     "cotimed": {
+      "cotimed": 131,
+      "nearby": 35,
+      "late": 214,
+      "none": 25
+     },
+     "nearby": {
+      "cotimed": 74,
+      "nearby": 220,
+      "late": 418,
+      "none": 83
+     },
+     "late": {
+      "cotimed": 22,
+      "nearby": 60,
+      "late": 323,
+      "none": 80
+     },
+     "none": {
+      "cotimed": 0,
+      "nearby": 0,
+      "late": 0,
+      "none": 0
+     }
+    },
+    "pooledOverVariants": true
+   }
+  },
+  "slow": {
+   "nDrives": 414,
+   "nDays": 89,
+   "variants": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "lostPairing": {
+    "counts": {
+     "2,0": 0,
+     "2,1": 0
+    },
+    "maxShare": 0.0,
+    "flag": false
+   },
+   "cells": {
+    "S1_medianPeakChargeKw": {
+     "native": -38.4,
+     "b": 1.4250000000000007,
+     "unit": "kW",
+     "perVariant": {
+      "2,0": -36.849999999999994,
+      "2,1": -37.1
+     },
+     "note": "native and variant medians over the drives ok in both"
+    },
+    "S2_medianPeakDischargeKw": {
+     "native": 33.6,
+     "b": 2.8750000000000018,
+     "unit": "kW",
+     "perVariant": {
+      "2,0": 30.4,
+      "2,1": 31.05
+     },
+     "note": "native and variant medians over the drives ok in both"
+    },
+    "S3_tierShare_cotimed": {
+     "native": 58.69565217391305,
+     "b": 7.3671497584541115,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 52.89855072463768,
+      "2,1": 49.75845410628019
+     }
+    },
+    "S3_tierShare_nearby": {
+     "native": 12.077294685990339,
+     "b": 1.8115942028985508,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 9.178743961352657,
+      "2,1": 12.801932367149758
+     }
+    },
+    "S3_tierShare_late": {
+     "native": 29.22705314009662,
+     "b": 6.521739130434783,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 23.67149758454106,
+      "2,1": 21.73913043478261
+     }
+    },
+    "S3_tierShare_none": {
+     "native": 0.0,
+     "b": 14.975845410628018,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 14.251207729468598,
+      "2,1": 15.70048309178744
+     }
+    },
+    "S9_acTierShare_cotimed": {
+     "native": 59.17874396135266,
+     "b": 7.367149758454108,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 54.106280193236714,
+      "2,1": 49.51690821256039
+     }
+    },
+    "S9_acTierShare_nearby": {
+     "native": 12.318840579710145,
+     "b": 1.9323671497584538,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 8.93719806763285,
+      "2,1": 12.801932367149758
+     }
+    },
+    "S9_acTierShare_late": {
+     "native": 28.502415458937197,
+     "b": 6.884057971014492,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 22.22222222222222,
+      "2,1": 21.014492753623188
+     }
+    },
+    "S9_acTierShare_none": {
+     "native": 0.0,
+     "b": 15.70048309178744,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 14.734299516908212,
+      "2,1": 16.666666666666668
+     }
+    },
+    "S4_shareT1Within3s": {
+     "native": 70.77294685990339,
+     "b": 8.45410628019324,
+     "unit": "pp",
+     "perVariant": {
+      "2,0": 62.07729468599034,
+      "2,1": 62.56038647342995
+     }
+    },
+    "S5_medianAbsAgeS": {
+     "native": 0.2835,
+     "b": 0.5455,
+     "unit": "s",
+     "perVariant": {
+      "2,0": 0.6335,
+      "2,1": 1.0245
+     }
+    },
+    "S6_medianPairedAbsDT1": {
+     "native": 0.0,
+     "b": 0.0,
+     "unit": "degC",
+     "nLosingX": {
+      "2,0": 59,
+      "2,1": 65
+     },
+     "note": "median of the paired per-drive |T1(native) - T1(thinned)| under the displayed x rule; native is the reference (0 by definition)"
+    },
+    "S7_pairedPeakChargeKwDiff": {
+     "median": -1.1999999999999993,
+     "ci95": [
+      -1.3000000000000043,
+      -1.0999999999999988
+     ],
+     "nDrives": 414,
+     "nDays": 89,
+     "unit": "kW",
+     "note": "median over drives of (native minus the mean over all thinned variants), day-clustered 95% interval; support, descriptive",
+     "medianAbs": 1.1999999999999993
+    },
+    "S8_dT1SignedKwMinusI": {
+     "native": {
+      "median": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "nDrives": 287,
+      "nDays": 83
+     },
+     "b": 0.0,
+     "unit": "degC",
+     "perVariant": {
+      "2,0": {
+       "median": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "nDrives": 255,
+       "nDays": 77
+      },
+      "2,1": {
+       "median": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "nDrives": 254,
+       "nDays": 74
+      }
+     },
+     "halfWidthOfNativeInterval": 0.0
+    },
+    "S9_acNColdTierRule": {
+     "native": 66,
+     "b": 19.5,
+     "unit": "drives",
+     "perVariant": {
+      "2,0": 52,
+      "2,1": 41
+     }
+    }
+   },
+   "tierTransition": {
+    "rows": "native tier",
+    "cols": "thinned tier",
+    "counts": {
+     "cotimed": {
+      "cotimed": 419,
+      "nearby": 40,
+      "late": 3,
+      "none": 24
+     },
+     "nearby": {
+      "cotimed": 3,
+      "nearby": 34,
+      "late": 20,
+      "none": 43
+     },
+     "late": {
+      "cotimed": 3,
+      "nearby": 17,
+      "late": 165,
+      "none": 57
+     },
+     "none": {
+      "cotimed": 0,
+      "nearby": 0,
+      "late": 0,
+      "none": 0
+     }
+    },
+    "pooledOverVariants": true
+   }
+  }
+ },
+ "timing": {
+  "seconds": 75
+ }
+}
