@@ -1718,6 +1718,23 @@
    ]
   },
   {
+   "id": "soc_bands_linked",
+   "title": "M857 (spec analyses/M857_spec.md Rev 3): recompute the additive payload block socBandsLinked (SoC continuity applied to the Battery Operating Map) via tools/soc_bands_linked.py --all (extract engine-on events from the cached 1 s frames, gates A / B against S.socBands and the freshly computed S.socEpisodes, estimates, splice); the M850 link rule is imported unchanged; splices ONLY /socBandsLinked and its stamp (deep-diff asserted, S.socBands unchanged); needs raw/ and the m850_refresh tallies; runs after m850_refresh and before stamp_basis and restamp_ingest",
+   "cmd": [
+    "python3",
+    "tools/soc_bands_linked.py",
+    "--all"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M857_result.json"
+   ],
+   "writes": [
+    "arrays:socBandsLinked"
+   ]
+  },
+  {
    "id": "stamp_basis",
    "title": "M422: artifact-stamp basis fields (includedInReleaseAt / computedAt / inputBasis, carried-block status) derived from the blocks' own fields; must run BEFORE leaf_guard (the arrays build recreates every stamp, so the M419 fields would otherwise be reported as 743 lost leaves); idempotent, writes only /_artifactStamps; restamp_ingest runs it again after re-issuing stamps",
    "cmd": [

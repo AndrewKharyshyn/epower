@@ -1,0 +1,21 @@
+{
+ "task": "blind reproduction (M857)",
+ "claim": "BMS SoC (column '[BMS] HV State of charge (%)') on the 1 Hz pipeline grid (resample('1s').mean(), hold limit 15 native rows and 15 grid seconds; docs/conventions_of_record.md). Engine-on segment = logged rpm > 400 (strict) for at least 2 consecutive grid seconds, NaN rpm = off; trigger SoC = first, stop SoC = last sample of a segment; class of an event = the drive's drive_type in drive_master.csv (urban, mixed, mixed_highway, highway). Adjacent drives i, i+1 (chronological master) are linked by the M850 Rev 3 rule (analyses/M850_spec.md section 9; primary configuration outOfDay, drop limit 2.0 pp); a link counts for the M857 primary population only if its gap (start of i+1 minus end of i) is <= 24 h. A receiving drive is 'continuing' if linked, otherwise 'new'.",
+ "reproduce": [
+  "(a) per-pair link outcomes at L = 2.0 (linked, brokenDrop, brokenRise, engineOnBoundary, engineStateUnknown, odometerDiscontinuity, excludedDrive) and the count of linked pairs with gap <= 24 h and with gap > 24 h",
+  "(b) per class, the number of receiving drives that are continuing and new (canonical-clean, first engine-on segment of the drive not touching the first logged second), and the median trigger SoC of the first engine-on segment of each group, for urban and mixed_highway; Delta1 = median(continuing) - median(new), with a day-clustered percentile bootstrap interval (calendar day of the drive = resampling unit, seed 42, 4000 draws, both medians recomputed in each replicate)",
+  "(c) the same Delta1 for urban and mixed_highway within tertiles of the receiving drive's first logged SoC (tertile edges pooled over classes; a value equal to an edge goes to the lower tertile; drives whose first trigger SoC >= start SoC - 0.5 pp are excluded), and the weighted combination (weights = drive count per tertile)",
+  "(d) per carrying-class -> receiving-class cell, the number of cross-boundary discharge half-cycles (last engine-on segment stop SoC before a linked boundary to the first engine-on segment trigger SoC after it; boundaries within an episode of linked drives, all gaps <= 24 h; drives without an engine-on segment in between are spanned), and for three cells of your choice with n >= 10 the median depth after subtracting, for every crossed boundary, the expected parked SoC fall (jump + slope x gap_h, leave-one-arrival-day-out fit of the M850 eligible pairs, analyses/M850_spec.md R3)",
+  "(e) for one cell of (d), the median depth when the carrying drive is replaced by a drive of another calendar day, same thermal class (thermal_regime_raw), within +-30 days, original gaps kept, at the same receiving trigger (4000 draws, seed 42)",
+  "(f) for urban, the median of trigger SoC over engine-on segments when each segment is attributed to the class of its drive versus to the dominant class (by summed distance_km) of the linked episode it belongs to, and their difference",
+  "(g) the resampling unit and the day-block handling you used for pairs spanning two calendar days"
+ ],
+ "dataPath": {
+  "rawDir": "raw/",
+  "master": "drive_master.csv",
+  "cohortLabels": "seasonal_drive_master.csv",
+  "manifest": "raw_manifest.json",
+  "linkRuleSpec": "analyses/M850_spec.md"
+ },
+ "stop": "after these numbers; return a JSON brief under 2 KB; report a match as exact counts / values with the interval or a named convention difference"
+}
