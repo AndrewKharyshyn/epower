@@ -75697,15 +75697,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-09T12:52:22.715712+00:00",
+   "generatedAt": "2026-12-09T13:23:34.505689+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M856: derived by tools/regen_compiled.py from the per-drive cache; additive compiled (both-cadence) column of the apparent KE recovery; descriptive mixture, not a correction",
-   "includedInReleaseAt": "2026-12-09T12:52:22.715712+00:00",
-   "computedAt": "2026-12-09T12:52:22.715712+00:00",
+   "includedInReleaseAt": "2026-12-09T13:23:34.505689+00:00",
+   "computedAt": "2026-12-09T13:23:34.505689+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -75718,15 +75718,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-09T12:28:05.081712+00:00",
+   "generatedAt": "2026-12-09T13:25:12.212127+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M856: derived by tools/cadence_compiled.py from the raw bytes through the packet cache; additive compiled (both-cadence) view; descriptive mixture, not a correction",
-   "includedInReleaseAt": "2026-12-09T12:28:05.081712+00:00",
-   "computedAt": "2026-12-09T12:28:05.081712+00:00",
+   "includedInReleaseAt": "2026-12-09T13:25:12.212127+00:00",
+   "computedAt": "2026-12-09T13:25:12.212127+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -75739,15 +75739,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-09T12:28:05.081712+00:00",
+   "generatedAt": "2026-12-09T13:25:12.212127+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M856: derived by tools/cadence_compiled.py from the raw bytes through the window cache; additive compiled (both-cadence) view; verdict payload-only; descriptive mixture, not a correction",
-   "includedInReleaseAt": "2026-12-09T12:28:05.081712+00:00",
-   "computedAt": "2026-12-09T12:28:05.081712+00:00",
+   "includedInReleaseAt": "2026-12-09T13:25:12.212127+00:00",
+   "computedAt": "2026-12-09T13:25:12.212127+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -548438,6 +548438,51 @@
    "F2cells": 24,
    "F2criteria": "analyses/M856_spec.md section 5: (i) both strata thin (ii) fast KE share in [10, 90] % (iii) no F5, no F6 (iv) not cold"
   },
+  "regimeCrossTab": {
+   "definitions": {
+    "master": "ev_rpm_dt_med_s < 1.0 s fast, >= 1.0 s slow, undefined = neither (regen, all drives, no ens mask)",
+    "cadenceRegime": "cadence_regime.csv regime (packets and window, canonical-clean drives)"
+   },
+   "cells": {
+    "master fast / cadence_regime fast": {
+     "drives": 335,
+     "days": 67
+    },
+    "master fast / cadence_regime slow": {
+     "drives": 0,
+     "days": 0
+    },
+    "master fast / cadence_regime unknown": {
+     "drives": 9,
+     "days": 5
+    },
+    "master slow / cadence_regime fast": {
+     "drives": 23,
+     "days": 12
+    },
+    "master slow / cadence_regime slow": {
+     "drives": 426,
+     "days": 89
+    },
+    "master slow / cadence_regime unknown": {
+     "drives": 2,
+     "days": 2
+    },
+    "master undefined / cadence_regime fast": {
+     "drives": 0,
+     "days": 0
+    },
+    "master undefined / cadence_regime slow": {
+     "drives": 0,
+     "days": 0
+    },
+    "master undefined / cadence_regime unknown": {
+     "drives": 1,
+     "days": 1
+    }
+   },
+   "note": "the two definitions are fixed by the spec per block (section 2) and are not reconciled by moving either; differences in group sizes between the regen and the packets / window compiled blocks follow from them"
+  },
   "heldCells": [
    {
     "key": "all/temperature/band 40-50/20–30°C",
@@ -549453,7 +549498,7 @@
    "present": true,
    "sha256": "e74d3eae45bf7ecca475c4e998ce069ea0c659aad16e5f7c977097a579a4b8a6",
    "nShow": 32,
-   "note": "every supportedOnlyCompiled cell is held (rendered 'not displayed pending review') until a Director ruling is recorded; the criteria only record eligibility"
+   "note": "a supportedOnlyCompiled cell is shown only if the Director ruling file lists its key, it still meets the criteria (i)-(iv) and the floor, and O7 does not escalate it (tools/m856_o7.py); every other cell is held (rendered 'not displayed pending review')"
   },
   "cohorts": {
    "all": {
@@ -627437,9 +627482,54 @@
    "the primary follows the regen strata (all drives, no ens_outlier_v2 mask); the canonical-clean table is a sensitivity (flag F6)"
   ],
   "refresh": "recomputed at every ingestion by the stage regen_compiled (needs regen_v2); per-drive cache only",
-  "buildSeconds": 167
+  "buildSeconds": 154
  },
  "energyPacketsCompiled": {
+  "regimeCrossTab": {
+   "definitions": {
+    "master": "ev_rpm_dt_med_s < 1.0 s fast, >= 1.0 s slow, undefined = neither (regen, all drives, no ens mask)",
+    "cadenceRegime": "cadence_regime.csv regime (packets and window, canonical-clean drives)"
+   },
+   "cells": {
+    "master fast / cadence_regime fast": {
+     "drives": 335,
+     "days": 67
+    },
+    "master fast / cadence_regime slow": {
+     "drives": 0,
+     "days": 0
+    },
+    "master fast / cadence_regime unknown": {
+     "drives": 9,
+     "days": 5
+    },
+    "master slow / cadence_regime fast": {
+     "drives": 23,
+     "days": 12
+    },
+    "master slow / cadence_regime slow": {
+     "drives": 426,
+     "days": 89
+    },
+    "master slow / cadence_regime unknown": {
+     "drives": 2,
+     "days": 2
+    },
+    "master undefined / cadence_regime fast": {
+     "drives": 0,
+     "days": 0
+    },
+    "master undefined / cadence_regime slow": {
+     "drives": 0,
+     "days": 0
+    },
+    "master undefined / cadence_regime unknown": {
+     "drives": 1,
+     "days": 1
+    }
+   },
+   "note": "the two definitions are fixed by the spec per block (section 2) and are not reconciled by moving either; differences in group sizes between the regen and the packets / window compiled blocks follow from them"
+  },
   "milestone": "M856",
   "spec": "analyses/M856_spec.md",
   "specSha256": "c58e0048b791693e1a7e3e880effd33d4aad69b8308fae28037dc11679433de1",
@@ -628336,6 +628426,51 @@
   }
  },
  "windowUseCompiled": {
+  "regimeCrossTab": {
+   "definitions": {
+    "master": "ev_rpm_dt_med_s < 1.0 s fast, >= 1.0 s slow, undefined = neither (regen, all drives, no ens mask)",
+    "cadenceRegime": "cadence_regime.csv regime (packets and window, canonical-clean drives)"
+   },
+   "cells": {
+    "master fast / cadence_regime fast": {
+     "drives": 335,
+     "days": 67
+    },
+    "master fast / cadence_regime slow": {
+     "drives": 0,
+     "days": 0
+    },
+    "master fast / cadence_regime unknown": {
+     "drives": 9,
+     "days": 5
+    },
+    "master slow / cadence_regime fast": {
+     "drives": 23,
+     "days": 12
+    },
+    "master slow / cadence_regime slow": {
+     "drives": 426,
+     "days": 89
+    },
+    "master slow / cadence_regime unknown": {
+     "drives": 2,
+     "days": 2
+    },
+    "master undefined / cadence_regime fast": {
+     "drives": 0,
+     "days": 0
+    },
+    "master undefined / cadence_regime slow": {
+     "drives": 0,
+     "days": 0
+    },
+    "master undefined / cadence_regime unknown": {
+     "drives": 1,
+     "days": 1
+    }
+   },
+   "note": "the two definitions are fixed by the spec per block (section 2) and are not reconciled by moving either; differences in group sizes between the regen and the packets / window compiled blocks follow from them"
+  },
   "milestone": "M856",
   "spec": "analyses/M856_spec.md",
   "specSha256": "c58e0048b791693e1a7e3e880effd33d4aad69b8308fae28037dc11679433de1",

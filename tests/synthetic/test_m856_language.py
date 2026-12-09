@@ -38,4 +38,12 @@ assert leak and leak[0][0] == "charts__all"                                    #
 assert LG.scan_compiled_leaks({"regenDisplayV2Compiled": {"label": LABELS[0]}}, {"charts__all": LABELS[0]}) == []
 # the existing pooled wording elsewhere in the dashboard is not hit by the global rule
 assert LG.scan_text("cadence-mixed pooled, reference only") == []
+# M872 deviation: the old ordered-relation wording is caught in the compiled BMS block / node only
+OLD = "below-maximum median is higher in each warmer supported bin (5, 10 C, lower bin edges); descriptive, not a temperature effect"
+assert LG.M856_SCOPED_BMS.hits(OLD) and LG.M856_SCOPED_BMS.hits("no ordered relation is established")
+assert "M856-compiled-wording" in LG.scan_compiled_payload({"bmsPowerMapComposite": {"x": OLD}})
+assert LG.scan_compiled_payload({"bmsPowerMap": {"eras": {"hp": {"input": {"monotone": {"maxShare": OLD}}}}}}) == {}     # the per-period payload is untouched
+assert LG.scan_compiled_dom({"data-bms-composite": OLD}) == {"data-bms-composite": True} and LG.scan_compiled_dom({"data-regen-compiled": "no ordered relation is established"}) == {}
+for s in LABELS:
+    assert not LG.M856_SCOPED_BMS.hits(s), s
 print("test_m856_language: OK")

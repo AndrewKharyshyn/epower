@@ -1,5 +1,50 @@
 {
  "energyPacketsCompiled": {
+  "regimeCrossTab": {
+   "definitions": {
+    "master": "ev_rpm_dt_med_s < 1.0 s fast, >= 1.0 s slow, undefined = neither (regen, all drives, no ens mask)",
+    "cadenceRegime": "cadence_regime.csv regime (packets and window, canonical-clean drives)"
+   },
+   "cells": {
+    "master fast / cadence_regime fast": {
+     "drives": 335,
+     "days": 67
+    },
+    "master fast / cadence_regime slow": {
+     "drives": 0,
+     "days": 0
+    },
+    "master fast / cadence_regime unknown": {
+     "drives": 9,
+     "days": 5
+    },
+    "master slow / cadence_regime fast": {
+     "drives": 23,
+     "days": 12
+    },
+    "master slow / cadence_regime slow": {
+     "drives": 426,
+     "days": 89
+    },
+    "master slow / cadence_regime unknown": {
+     "drives": 2,
+     "days": 2
+    },
+    "master undefined / cadence_regime fast": {
+     "drives": 0,
+     "days": 0
+    },
+    "master undefined / cadence_regime slow": {
+     "drives": 0,
+     "days": 0
+    },
+    "master undefined / cadence_regime unknown": {
+     "drives": 1,
+     "days": 1
+    }
+   },
+   "note": "the two definitions are fixed by the spec per block (section 2) and are not reconciled by moving either; differences in group sizes between the regen and the packets / window compiled blocks follow from them"
+  },
   "milestone": "M856",
   "spec": "analyses/M856_spec.md",
   "specSha256": "c58e0048b791693e1a7e3e880effd33d4aad69b8308fae28037dc11679433de1",
@@ -896,6 +941,51 @@
   }
  },
  "windowUseCompiled": {
+  "regimeCrossTab": {
+   "definitions": {
+    "master": "ev_rpm_dt_med_s < 1.0 s fast, >= 1.0 s slow, undefined = neither (regen, all drives, no ens mask)",
+    "cadenceRegime": "cadence_regime.csv regime (packets and window, canonical-clean drives)"
+   },
+   "cells": {
+    "master fast / cadence_regime fast": {
+     "drives": 335,
+     "days": 67
+    },
+    "master fast / cadence_regime slow": {
+     "drives": 0,
+     "days": 0
+    },
+    "master fast / cadence_regime unknown": {
+     "drives": 9,
+     "days": 5
+    },
+    "master slow / cadence_regime fast": {
+     "drives": 23,
+     "days": 12
+    },
+    "master slow / cadence_regime slow": {
+     "drives": 426,
+     "days": 89
+    },
+    "master slow / cadence_regime unknown": {
+     "drives": 2,
+     "days": 2
+    },
+    "master undefined / cadence_regime fast": {
+     "drives": 0,
+     "days": 0
+    },
+    "master undefined / cadence_regime slow": {
+     "drives": 0,
+     "days": 0
+    },
+    "master undefined / cadence_regime unknown": {
+     "drives": 1,
+     "days": 1
+    }
+   },
+   "note": "the two definitions are fixed by the spec per block (section 2) and are not reconciled by moving either; differences in group sizes between the regen and the packets / window compiled blocks follow from them"
+  },
   "milestone": "M856",
   "spec": "analyses/M856_spec.md",
   "specSha256": "c58e0048b791693e1a7e3e880effd33d4aad69b8308fae28037dc11679433de1",

@@ -111,6 +111,25 @@ def _slim(c):
     return {k: c[k] for k in ("n", "drives", "days", "eff", "ci95", "status", "ciSuppressed") if k in c}
 
 
+def regime_crosstab(dm):
+    """Disclosure (audit 1, Director reconcile-first ruling): the two pre-registered cadence-regime definitions side by side. Master: ev_rpm_dt_med_s < 1.0 s fast, >= 1.0 s slow, undefined otherwise (regen, all drives);
+    cadence_regime.csv: regime fast / slow / other (packets and window, canonical-clean drives only use it). Drives and distinct calendar days per cell, all drives of the master."""
+    import pandas as pd
+    cr = pd.read_csv("cadence_regime.csv")[["file", "regime"]]
+    m = dict(zip(cr.file, cr.regime))
+    ev = dm["ev_rpm_dt_med_s"].values
+    master = np.where(np.isfinite(ev), np.where(ev < 1.0, "fast", "slow"), "undefined")
+    csvr = np.array([m.get(f) if m.get(f) in ("fast", "slow") else "unknown" for f in dm["file"]])
+    day = dm["date"].astype(str).str[:10].values
+    cells = {}
+    for a in ("fast", "slow", "undefined"):
+        for b in ("fast", "slow", "unknown"):
+            k = (master == a) & (csvr == b)
+            cells["master %s / cadence_regime %s" % (a, b)] = {"drives": int(k.sum()), "days": int(len(set(day[k])))}
+    return {"definitions": {"master": "ev_rpm_dt_med_s < 1.0 s fast, >= 1.0 s slow, undefined = neither (regen, all drives, no ens mask)", "cadenceRegime": "cadence_regime.csv regime (packets and window, canonical-clean drives)"},
+            "cells": cells, "note": "the two definitions are fixed by the spec per block (section 2) and are not reconciled by moving either; differences in group sizes between the regen and the packets / window compiled blocks follow from them"}
+
+
 def build(arrays=None, workers=5):
     import regen_v2 as R
     import regen_v2_agg as G
@@ -362,6 +381,7 @@ def build(arrays=None, workers=5):
         "b6Reference": dict(b6, doesNotChangeB6Outcome=True),
         "label": "Both (compiled): fast-polled and slow-polled drives (logger RPM sampling interval below / at or above 1 s) combined; fast-polled share X % of the kinetic energy of this bar. A mixture of two logger cadences, not a correction and not comparable with a single-cadence bar.",
         "gates": gates, "flags": {"counts": flag_counts, "F2cells": f2_total, "F2criteria": "analyses/M856_spec.md section 5: (i) both strata thin (ii) fast KE share in [10, 90] % (iii) no F5, no F6 (iv) not cold"},
+        "regimeCrossTab": regime_crosstab(dm),
         "heldCells": held_cells, "heldRuling": {"file": RULING, "present": bool(ruling), "sha256": ruling_sha, "nShow": len(shown_ok), "note": "a supportedOnlyCompiled cell is shown only if the Director ruling file lists its key, it still meets the criteria (i)-(iv) and the floor, and O7 does not escalate it (tools/m856_o7.py); every other cell is held (rendered 'not displayed pending review')"},
         "cohorts": out_c,
         "disclosures": ["a mixture of two logger cadences; unadjusted for confounding (temperature, season, SOC, speed, route, date and the cadence move together); not a correction and not comparable with a single-cadence bar",

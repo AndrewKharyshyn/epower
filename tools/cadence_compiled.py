@@ -291,7 +291,9 @@ def build(A=None):
         g["reconciliation"]["pass"] = all(x for x in g["reconciliation"].values() if isinstance(x, bool))
         g["pass"] = bool(g["reproduction"]["pass"] and g["reconciliation"]["pass"] and g["mixtureIdentity"]["pass"] and g["oneClusterRule"]["pass"])
     gates["pass"] = bool(gates["packets"]["pass"] and gates["window"]["pass"])
-    common = {"milestone": "M856", "spec": SPEC, "specSha256": spec_sha(), "masterMd5": md5, "heldCells": [],
+    import regen_compiled as _RC
+    xt = _RC.regime_crosstab(dm)
+    common = {"regimeCrossTab": xt, "milestone": "M856", "spec": SPEC, "specSha256": spec_sha(), "masterMd5": md5, "heldCells": [],
               "disclosures": ["a mixture of two logger cadences; descriptive and unadjusted for confounding (temperature, season, SOC, speed, route, date and the cadence move together)",
                               "not a correction and not comparable with a single-cadence value; no fast-versus-slow difference is drawn or worded"]}
     labP = "Both cadences (compiled): fast and slow logger cadence regimes combined; fast share X % of runs, Y % of drives. A mixture of two logger cadences, not a correction and not comparable with a single-cadence value."

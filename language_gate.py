@@ -822,6 +822,11 @@ M856_SCOPED = Rule("M856-compiled-wording", "regex", "M856 (spec Rev 3 section 1
                    rx=r"\bpooled\b|\brepresentative\b|\btypical\b|\bcorrected\b|\b(?:trend|gradient|rises|falls|increases|decreases) (?:with|across|over)\b", scope=("payload",))
 
 
+# Ledger id M872 (M856 deviation): the ordered-relation ('monotone') text of the per-period BMS payload is NOT carried into the composite (trend wording on a compiled series, F7). Its OLD wording is a rule SCOPED to the compiled BMS block and the data-bms-composite node.
+M856_SCOPED_BMS = Rule("M856-compiled-wording", "regex", "M872 (M856 deviation 2; SCOPED to bmsPowerMapComposite and data-bms-composite): the ordered-relation text of the per-period map ('is higher / lower in each warmer supported bin', 'no ordered relation is established') is dropped from the composite",
+                       rx=r"\b(?:is )?(?:higher|lower) in each warmer supported bin\b|\bno ordered relation is established\b|\bordered relation\b", scope=("payload",))
+
+
 def compiled_payload_strings(A):
     """String values under the four compiled payload blocks (never keys)."""
     for k in M856_COMPILED_KEYS:
@@ -835,12 +840,15 @@ def scan_compiled_payload(A):
     for s in compiled_payload_strings(A):
         if M856_SCOPED.hits(s):
             out.setdefault(M856_SCOPED.rid, []).append(s[:80])
+    for s in payload_strings(A.get("bmsPowerMapComposite", {})):
+        if M856_SCOPED_BMS.hits(s):
+            out.setdefault(M856_SCOPED_BMS.rid, []).append(s[:80])
     return out
 
 
 def scan_compiled_dom(node_texts):
     """node_texts: {data-* node name: rendered text}; the SCOPED rule over the four compiled nodes."""
-    return {k: True for k, t in node_texts.items() if k in M856_NODES and M856_SCOPED.hits(t)}
+    return {k: True for k, t in node_texts.items() if k in M856_NODES and (M856_SCOPED.hits(t) or (k == "data-bms-composite" and M856_SCOPED_BMS.hits(t)))}
 
 
 def scan_compiled_leaks(A, dom_texts, min_len=30):
