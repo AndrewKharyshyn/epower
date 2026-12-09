@@ -1,0 +1,146 @@
+{
+ "claim": "M873 decimation resolution bracket, exposureVector primary variant",
+ "method": "own scoped _prep_bytes substitution + released load_drive/bins_table/screens; thinning per spec section 1/R2",
+ "gates": {
+  "G2a_all_796_drives_max_abs_diff": 0.0,
+  "codeTag": "d4810c0f",
+  "storedScriptShaMatch": true,
+  "restoreCheck": true,
+  "cacheListingUnchanged": true,
+  "note": "60-drive sample subsumed: G2a executed on every drive"
+ },
+ "fast": {
+  "nWithIv": 358,
+  "nClean": 357,
+  "nDays": 67,
+  "nDaysClean": 66,
+  "S1_share": [
+   0.06004321,
+   0.01769379
+  ],
+  "S3_share": [
+   0.74673682,
+   0.034321813333333284
+  ],
+  "bin5_10_share_b": 0.01306181,
+  "bin15_20_share_b": 0.020402133333333326,
+  "ahAll": [
+   1812.1361498648462,
+   74.59779921893846
+  ],
+  "diag": {
+   "2_0": {
+    "pairsLostShare": 0.49976786941261675,
+    "pairsPerIsampleNative": 1.0,
+    "pairsPerIsampleThin": 0.9999734838039074,
+    "partnerLossShare": 2.651619609261857e-05,
+    "clippedHoursNative": 0.5021233333333441,
+    "clippedHoursThin": 0.5130847222222599,
+    "nativeHours": 94.19721805555557,
+    "clippedShareNative": 0.005330553743500176,
+    "clippedShareThinOfNativeHours": 0.0054469201194418835,
+    "clippedAhNative": 0.5141780416665824,
+    "clippedAhThin": 1.5988233319958454
+   },
+   "2_1": {
+    "pairsLostShare": 0.5002560068763713,
+    "pairsPerIsampleNative": 1.0,
+    "pairsPerIsampleThin": 0.999978766210671,
+    "partnerLossShare": 2.123378932894493e-05,
+    "clippedHoursNative": 0.5021233333333441,
+    "clippedHoursThin": 0.5129997222222187,
+    "nativeHours": 94.19721805555557,
+    "clippedShareNative": 0.005330553743500176,
+    "clippedShareThinOfNativeHours": 0.005446017757336125,
+    "clippedAhNative": 0.5141780416665824,
+    "clippedAhThin": 0.612433153693928
+   },
+   "3_0": {
+    "pairsLostShare": 0.6663845727338086,
+    "pairsPerIsampleNative": 1.0,
+    "pairsPerIsampleThin": 0.9999284368216407,
+    "partnerLossShare": 7.156317835932402e-05,
+    "clippedHoursNative": 0.5021233333333441,
+    "clippedHoursThin": 0.08882527777771543,
+    "nativeHours": 94.19721805555557,
+    "clippedShareNative": 0.005330553743500176,
+    "clippedShareThinOfNativeHours": 0.000942971348955636,
+    "clippedAhNative": 0.5141780416665824,
+    "clippedAhThin": 0.9825524024697643
+   },
+   "3_1": {
+    "pairsLostShare": 0.6666949644906524,
+    "pairsPerIsampleNative": 1.0,
+    "pairsPerIsampleThin": 0.9999044958575078,
+    "partnerLossShare": 9.550414249215322e-05,
+    "clippedHoursNative": 0.5021233333333441,
+    "clippedHoursThin": 0.5839163888889374,
+    "nativeHours": 94.19721805555557,
+    "clippedShareNative": 0.005330553743500176,
+    "clippedShareThinOfNativeHours": 0.006198870847168285,
+    "clippedAhNative": 0.5141780416665824,
+    "clippedAhThin": 1.4634772272502232
+   },
+   "3_2": {
+    "pairsLostShare": 0.6670000504054989,
+    "pairsPerIsampleNative": 1.0,
+    "pairsPerIsampleThin": 0.9999283045622197,
+    "partnerLossShare": 7.169543778029475e-05,
+    "clippedHoursNative": 0.5021233333333441,
+    "clippedHoursThin": 0.5759858333334051,
+    "nativeHours": 94.19721805555557,
+    "clippedShareNative": 0.005330553743500176,
+    "clippedShareThinOfNativeHours": 0.006114679872962922,
+    "clippedAhNative": 0.5141780416665824,
+    "clippedAhThin": 2.306004551498745
+   }
+  }
+ },
+ "slow": {
+  "nWithIv": 424,
+  "nClean": 423,
+  "nDays": 89,
+  "S1_share": [
+   0.00091707,
+   0.000142345
+  ],
+  "S3_share": [
+   0.77175408,
+   0.031962325000000014
+  ],
+  "ahAll": [
+   3798.17142102413,
+   173.18035568548476
+  ],
+  "diag": {
+   "2_0": {
+    "pairsLostShare": 0.502366466933794,
+    "pairsPerIsampleNative": 0.9998736512268466,
+    "pairsPerIsampleThin": 0.9946591843201367,
+    "partnerLossShare": 0.005215125831460554,
+    "clippedHoursNative": 1.2437413888890774,
+    "clippedHoursThin": 3.19913638888886,
+    "nativeHours": 168.59754805555536,
+    "clippedShareNative": 0.0073769838484201815,
+    "clippedShareThinOfNativeHours": 0.018974987630512263,
+    "clippedAhNative": 15.78934162672067,
+    "clippedAhThin": 46.53759889966659
+   },
+   "2_1": {
+    "pairsLostShare": 0.5029523398154616,
+    "pairsPerIsampleNative": 0.9998736512268466,
+    "pairsPerIsampleThin": 0.9944517481360264,
+    "partnerLossShare": 0.005422588228190084,
+    "clippedHoursNative": 1.2437413888890774,
+    "clippedHoursThin": 3.213443055555416,
+    "nativeHours": 168.59754805555536,
+    "clippedShareNative": 0.0073769838484201815,
+    "clippedShareThinOfNativeHours": 0.019059844538762447,
+    "clippedAhNative": 15.78934162672067,
+    "clippedAhThin": 43.46215829616813
+   }
+  }
+ },
+ "agrees_with_author": true,
+ "max_abs_diff_shares": 0.0
+}
