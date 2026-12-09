@@ -7,7 +7,7 @@ Modes:
   --analyze EVENTS.csv OUT.json   matching, day bootstrap, sign test, sensitivities, ladder, coverage count for companion (b) (no battery-power number)
   --run OUT.json      both
 No manufacturer figure is compared; nothing here is a rate limit or an instantaneous slope."""
-import hashlib, json, os, sys, time
+import io, hashlib, json, os, sys, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import numpy as np, pandas as pd
@@ -31,6 +31,33 @@ def dedupe_native(tn_ms, rn):
     d = pd.DataFrame({"t": np.asarray(tn_ms, dtype="int64"), "r": np.asarray(rn, float)})
     d = d.drop_duplicates("t", keep="last").sort_values("t", kind="stable")
     return d["t"].values / 1000.0, d["r"].values
+
+
+wrap_flag = {}
+
+
+def native_from_text(raw_bytes, t0_tod_ms):
+    """spec Rev 4 section 11.3, written from the text only: raw `time` column parsed as HH:MM:SS.fff time of day; +86400 s accumulated whenever the time of day is lower than the previous row's;
+    minus the frame T0 time of day; rows with a finite rpm and a valid time; per equal whole millisecond the LAST row in file order; stable sort by time. Returns (seconds, rpm)."""
+    import compute_summary_arrays as C
+    hdr = next(k for k, v in C.RAW_MAP.items() if v == "eng_rpm")
+    try:
+        d = pd.read_csv(io.BytesIO(raw_bytes), usecols=["time", hdr], encoding="utf-8")
+    except Exception:
+        return None, None
+    tod = pd.to_datetime(d["time"], format="%H:%M:%S.%f", errors="coerce")
+    ok = tod.notna()
+    sec = (tod.dt.hour * 3600 + tod.dt.minute * 60 + tod.dt.second + tod.dt.microsecond / 1e6).values
+    ms = np.round(sec * 1000.0).astype("int64")
+    v = ms[ok.values]
+    wrap = np.concatenate([[0], np.cumsum(np.diff(v) < 0)]) * 86400000
+    full = np.full(len(ms), -1, dtype="int64")
+    full[ok.values] = v + wrap
+    wrap_flag["w"] = bool(len(v) and wrap.max() > 0)
+    rp = pd.to_numeric(d[hdr], errors="coerce").values
+    keep = ok.values & np.isfinite(rp)
+    tn_ms = full[keep] - t0_tod_ms
+    return dedupe_native(tn_ms, rp[keep].astype(float))
 
 
 def native_event(t, rpm, g, thr=ONSET_RPM):
@@ -92,7 +119,7 @@ def accel_features(speed, i_on):
     return out
 
 
-def extract(out_csv):
+def extract(out_csv, inputs_csv=None):
     import compute_summary_arrays as C
     import drive_raw_cache as drc
     from drive_raw_cache import fast_time as _ft
@@ -107,6 +134,10 @@ def extract(out_csv):
     sha_by, cache = SH.load_rev_mask()
     fl = drc.make_frame_loader()
     rows, drops, gate_starts, drive_info = [], {}, 0, []
+    inp = []
+    import ah_throughput as AH
+    raw_loader = AH.raw_loader()
+    clk = {"drives": 0, "equal": 0, "midnightWrap": 0}
     for i_row, r in dm.iterrows():
         fn, km = r["file"], r["distance_km"]
         if bool(bad.iloc[i_row]):
@@ -131,6 +162,11 @@ def extract(out_csv):
         m = rp.notna() & ts.notna()
         tn_ms = np.round((ts[m] - hz.index[0]).dt.total_seconds().values * 1000.0).astype("int64")    # file order, whole milliseconds
         tn, rn = dedupe_native(tn_ms, rp[m].values.astype(float))
+        if inputs_csv:
+            tt, rt = native_from_text(raw_loader(fn), int(round((hz.index[0] - hz.index[0].normalize()).total_seconds() * 1000)))
+            clk["drives"] += 1
+            clk["equal"] += int(tt is not None and len(tt) == len(tn) and bool(np.array_equal(np.round(tt * 1000), np.round(tn * 1000))) and bool(np.array_equal(rt, rn)))
+            clk["midnightWrap"] += int(bool(wrap_flag.get("w")))
         ivals = []
         for j0 in s_idx:                                                    # RC4: intervals with both samples in [g - 5, g + 5] s, pooled over the drive's starts
             w = tn[(tn >= j0 - 5.0) & (tn <= j0 + 5.0)]
@@ -163,11 +199,17 @@ def extract(out_csv):
                    "boostCov5s": boost_cov, **accel_features(sp1, int(j))}
             row.update({k: v for k, v in ev.items() if k != "drop"})
             rows.append(row)
+            sp = {("speedKmh_%+d" % k): (float(sp1[j + k]) if 0 <= j + k < len(sp1) else np.nan) for k in range(-6, 7)}      # spec Rev 4 (section 11): inputs of record for the blind audit; no native rpm, no estimate
+            inp.append({"thr": thr_row, "file": fn, "day": row["day"], "gridOnsetS": int(j), "frameT0TodMs": int(round((hz.index[0] - hz.index[0].normalize()).total_seconds() * 1000)),
+                        "gateEligible": bool(km and km > 0 and gate_cls), "cadence": row["cadence"], "thermal": row["thermal"], "motoredProxy": mot, "inReverseMask": in_rev,
+                        "soc": row["soc"], "coolant": row["coolant"], **sp})
         drive_info.append({"file": fn, "medRpmIntervalS": med_int})
     ev = pd.DataFrame(rows)
     gate = {"stored": stored, "reproduced": int(gate_starts), "passed": bool(gate_starts == stored)}
-    meta = {"gate": gate, "dropCounts": drops, "nEvents": int(len(ev)), "nDrives": int(len(drive_info))}
+    meta = {"clockCheck": clk, "gate": gate, "dropCounts": drops, "nEvents": int(len(ev)), "nDrives": int(len(drive_info))}
     ev.to_csv(out_csv, index=False, encoding="utf-8", lineterminator="\n")
+    if inputs_csv:
+        pd.DataFrame(inp).to_csv(inputs_csv, index=False, encoding="utf-8", lineterminator="\n")
     json.dump(meta, open(out_csv + ".meta.json", "w", encoding="utf-8", newline="\n"), indent=1)
     print(json.dumps(meta))
     if not gate["passed"]:
@@ -372,7 +414,7 @@ def analyze(events_csv, out_json):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if "--extract" in a:
-        extract(a[a.index("--extract") + 1])
+        extract(a[a.index("--extract") + 1], a[a.index("--inputs") + 1] if "--inputs" in a else None)
     elif "--analyze" in a:
         i = a.index("--analyze"); r = analyze(a[i + 1], a[i + 2]); print(r.get("status"), r.get("ladder", {}).get("verdict"))
     elif "--run" in a:
