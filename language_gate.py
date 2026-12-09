@@ -310,6 +310,8 @@ RULES = [
     Rule("M325-reserialize", "regex", "F01.r3/Cs-76: transfer re-serialization is not the established cause", rx=r"\bre ?serializ\w*"),
     Rule("M325-originals", "regex", "E-N1: originals were recovered (M323)", rx=r"\boriginals (?:are )?unavailable\b"),
     Rule("M379-cadence-claim", "ctx", "M379b Director: the emulation is a sampling sensitivity, never a cadence effect that is proven / measured / confirmed / corrected", term="cadence effect", near=("proven", "measured", "confirmed", "corrected", "established", "demonstrated"), window=6),
+    Rule("M867-pidset-claim", "ctx", "M867 Director: the A / B comparison is a difference in emulation dose and conditions, never a PID-set effect that is proven / measured / established", term="PID-set effect", near=("proven", "measured", "confirmed", "corrected", "established", "demonstrated"), window=6),
+    Rule("M867-net-insensitive", "phrase", "M867 Director: a net-energy key is never called insensitive (margin below the interval resolution)", phrase="net key is insensitive"),
     Rule("M379-cadence-corrected", "phrase", "M379b Director: no published figure is corrected for cadence", phrase="corrected for cadence"),
     Rule("M379-cadence-bias", "phrase", "M379b Director: cadence bias presents the emulated sampling sensitivity as a bias of the published figures", phrase="cadence bias"),
     # M382 (audit 2026-10-05): wording removed from the dashboard/payload, one rule per replaced statement (old wording + ledger id)
