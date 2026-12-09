@@ -67,3 +67,6 @@ reverse_tau0_cache_obd/
 torque_decoder_cache/
 baseline_arrays.json
 published_arrays.json
+
+# M857: per-file engine-on event cache of tools/soc_bands_linked.py (keyed by raw manifest sha256 and code hash)
+soc_events_cache/

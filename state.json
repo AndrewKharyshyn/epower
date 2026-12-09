@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-09T12:51:28+00:00",
- "changelog_head": "## M846 (2026-12-09): Inferred reverse-consistent low-speed episodes (rule R-LOW): result not evaluable (support floors unmet), unvalidated; record only (no mask, no payload key, no display)",
+ "generated_utc": "2026-12-09T13:49:27+00:00",
+ "changelog_head": "## M871 (2026-12-09): M857: SoC continuity applied to the Battery Operating Map: additive payload block socBandsLinked, stage soc_bands_linked; verdict falsified, display unchanged",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -8,13 +8,13 @@
   "bytes": 840025
  },
  "summary_arrays": {
-  "top_level_keys": 246,
+  "top_level_keys": 247,
   "meta_totalDrives": 796,
   "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "7a8e91caf7672360e08f2d156b2783bc"
+  "md5": "cd5a167a93ba237c4d9e5522aeb019c0"
  },
  "raw": {
-  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-m846-wt\\raw",
+  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-m857-wt\\raw",
   "csv_files_on_disk": 807,
   "manifest": {
    "snapshotId": "2026-12-03_0a25bc53acdd3a29",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "46a98f45",
+  "head": "218a925a",
   "dirty": true
  },
  "python": "3.12.10"
