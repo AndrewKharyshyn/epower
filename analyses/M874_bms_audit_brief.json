@@ -1,0 +1,39 @@
+{
+ "milestone": "M874",
+ "task": "blind reproduction of the BMS composite block bmsPowerMapComposite (VALUE-BLIND: claim, data paths and pre-registered definitions only; no results, no code, no author reasoning)",
+ "spec": "analyses/M856_spec.md (frozen Rev 3) section 8 and section 14 BMS items (iv) and (viii); the per-period definitions are those of analyses/M657_spec.md Rev 1.2",
+ "data": {
+  "master": "drive_master.csv",
+  "raw": "raw/ (sha256-verified originals, raw_manifest.json); channel columns: BMS possible input power (and output), T1-T4, soc"
+ },
+ "claim": "One composite over ALL logs of the earlier logging period (values converted to kW by the pipeline) and the later logging period (logged natively in kW), not split by period, shown in kW; per direction (input, output), per 5 C pack-temperature bin at SoC 55 to 66 %.",
+ "definitions": {
+  "periodsCombined": "earlier logs (hp era, converted) and later logs (kW era) together; the era of a file is given by which possible-power column pair it carries; the composite treats all as one population; a calendar day present in both periods is ONE resampling cluster",
+  "conversion": "earlier logs were recorded in horsepower and converted to kW by the pipeline with the metric factor 0.73549875 kW per logged unit; quantisation caveat: the earlier logs sit on a coarser declared value step (0.1 kW) than the later logs (0.05 kW); histogram value quantisation is 0.05 kW (values rounded to the nearest 0.05 kW); the median floor for the estimator-dependent flag is 0.1 kW",
+  "cleanLogs": "canonical clean drives: ens_outlier_v2 is not True AND ens_invalid is not True; a missing (NaN) value is NOT True, so the drive is clean; the flag columns are read as the string or boolean 'True'",
+  "temperatureBin": "pack temperature at a possible-power sample = the MEAN over the available probes T1, T2, T3, T4 of the nearest valid reading (-40..90 C) within 5 s of the sample (at least one probe; the mean of the available probes, not all four required); 5 C bins with lower edges at multiples of 5 C anchored at 0 C (bin 35 = [35, 40) C), lower edge inclusive",
+  "soc": "SoC = the nearest valid logged reading (0..100 %) within 5 s of the sample, without the pipeline's spike filter; ladder = SoC 55 to 66 % = the three display bands [55,60), [60,63), [63,66) pooled; also report the individual cells (bin x band) of the display bands [40,50), [50,55), [55,60), [60,63), [63,66), [66,69), [69,72), [72,100] and below 40",
+  "samples": "a sample needs a valid pack temperature and a valid SoC; samples without are dropped (reported as dropped seconds)",
+  "weighting": "time-weighted: each sample carries the gap to the next sample of the possible-power channel, capped at 15 s (the hold cap); the last sample of a drive carries the drive's median gap (capped at 15 s); statistics are time-weighted quantiles (lower interpolation on the cumulative weight)",
+  "floors": "a bin is shown only with >= 10 drives, >= 5 distinct calendar days and >= 600 s; status 'supported' iff the effective number of days (sum of day seconds squared over the sum of squared day seconds) >= 10, else 'exploratory'; 'not estimable' if more than 1 % of bootstrap draws are not finite (the regen floor n >= 200 does not apply to this channel)",
+  "saturation": "share of time at or above 63.70 kW (the logged-maximum flag) AND, separately, share of time at or above each period's OWN maximum value (the maximum of that period's logged values for the direction; earlier and later maxima differ); the own-maximum share is combined over the periods by seconds; both are time shares of the bin; report both, never as one figure",
+  "effectivelySingleEra": "true iff the earlier-log share of the bin's seconds is < 10 % or > 90 %",
+  "resampling": "calendar day is the cluster, the cell's OWN days; numpy.random.default_rng(42), 4000 draws, idx = rng.integers(0, D, D) per draw (one draw after another), day sums of the weighted histogram added, statistic recomputed; 95 % percentile interval (2.5 / 97.5); a day with seconds of both periods is one cluster"
+ },
+ "quantitiesToReproduce": [
+  "per direction (input first) and per pack-temperature bin of the SoC 55-66 % ladder: drives, days, hours, status, the time-weighted median limit in kW with its 95 % interval, the share of time at or above 63.70 kW with its interval, the share of time at or above each period's own maximum with its interval, the earlier-log share of seconds, effectivelySingleEra",
+  "the composite cell keys (pack-temperature bin | SoC band) that carry data and their status",
+  "the maximum value of each period for the input direction"
+ ],
+ "outputRequested": "the FULL per-bin table as JSON with explicit keys: soc, bin, drives, days, hours, median, ci (the interval of the median), share63p70, shareOwnMax, effectivelySingleEra (plus direction, status, earlierShare); for the ladder (soc '55-66') and for every cell; not a selection of bins",
+ "matchRule": {
+  "drives, days": "exact",
+  "medians": "exact or within 0.05 kW",
+  "shares": "within 0.5 pp",
+  "interval bounds": "within 0.25 units",
+  "effectivelySingleEra": "the set of bins flagged is identical",
+  "cell keys": "identical",
+  "anyMismatch": "report the first differing convention; do not tune"
+ },
+ "stop": "reproduction, resampling unit and leakage only; not a method review"
+}
