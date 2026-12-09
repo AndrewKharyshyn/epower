@@ -1,0 +1,1501 @@
+{
+ "energyPacketsCompiled": {
+  "milestone": "M856",
+  "spec": "analyses/M856_spec.md",
+  "specSha256": "c58e0048b791693e1a7e3e880effd33d4aad69b8308fae28037dc11679433de1",
+  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "heldCells": [],
+  "disclosures": [
+   "a mixture of two logger cadences; descriptive and unadjusted for confounding (temperature, season, SOC, speed, route, date and the cadence move together)",
+   "not a correction and not comparable with a single-cadence value; no fast-versus-slow difference is drawn or worded",
+   "the run count depends on the logger cadence (more samples, more and shorter runs): the run share and the drive share of the fast regime differ by construction and both are printed",
+   "censoring is length-biased; complete-only quantiles are biased low"
+  ],
+  "groupDefinition": "cadence_regime.csv regime (fast / slow); compiled = union of the two eligible populations (unknown regime excluded)",
+  "label": "Both cadences (compiled): fast and slow logger cadence regimes combined; fast share X % of runs, Y % of drives. A mixture of two logger cadences, not a correction and not comparable with a single-cadence value.",
+  "gates": {
+   "reproduction": {
+    "fast": true,
+    "slow": true,
+    "pass": true
+   },
+   "reconciliation": {
+    "nDrives": true,
+    "nRunsAll": true,
+    "nRunsComplete": true,
+    "nDaysIsUnion": true,
+    "pass": true
+   },
+   "mixtureIdentity": {
+    "checked": 54,
+    "breaches": [],
+    "pass": true
+   },
+   "oneClusterRule": {
+    "unionDays": 148,
+    "daysWithBothGroups": 7,
+    "pass": true
+   },
+   "pass": true
+  },
+  "refresh": "recomputed at every ingestion by the stage cadence_compiled (needs energy_packets, window_use)",
+  "block": {
+   "nDrives": 780,
+   "nDays": 148,
+   "nRunsAll": 115226,
+   "nRunsComplete": 113446,
+   "censoredRunSharePct": 1.545,
+   "censoredEnergySharePct": 3.499,
+   "hours": null,
+   "overall": {
+    "label": "all runs",
+    "nComplete": 113446,
+    "nAll": 115226,
+    "energyWh": {
+     "completeOnly": {
+      "median": {
+       "value": 4.6774,
+       "ci95": [
+        4.0738,
+        5.1286
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 48.9779,
+       "ci95": [
+        46.7735,
+        48.9779
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 169.8244,
+       "ci95": [
+        162.181,
+        177.8279
+       ],
+       "nDays": 148
+      }
+     },
+     "allRunsCensoredAsLowerBounds": {
+      "median": {
+       "value": 4.6774,
+       "ci95": [
+        4.2658,
+        5.3703
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 48.9779,
+       "ci95": [
+        46.7735,
+        51.2861
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 169.8244,
+       "ci95": [
+        162.181,
+        177.8279
+       ],
+       "nDays": 148
+      }
+     }
+    },
+    "durationS": {
+     "completeOnly": {
+      "median": {
+       "value": 3.5481,
+       "ci95": [
+        3.3884,
+        3.5481
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 16.9824,
+       "ci95": [
+        16.2181,
+        17.7828
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 58.8844,
+       "ci95": [
+        56.2341,
+        61.6595
+       ],
+       "nDays": 148
+      }
+     },
+     "allRunsCensoredAsLowerBounds": {
+      "median": {
+       "value": 3.5481,
+       "ci95": [
+        3.3884,
+        3.7154
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 18.6209,
+       "ci95": [
+        17.7828,
+        19.4984
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 70.7946,
+       "ci95": [
+        67.6083,
+        77.6247
+       ],
+       "nDays": 148
+      }
+     }
+    },
+    "below0.5Wh": {
+     "countSharePct": {
+      "pct": 20.607,
+      "ci95Pct": [
+       19.325,
+       22.056
+      ],
+      "nDays": 148
+     },
+     "energySharePct": {
+      "pct": 0.194,
+      "ci95Pct": [
+       0.177,
+       0.212
+      ],
+      "nDays": 148
+     }
+    },
+    "below1Wh": {
+     "countSharePct": {
+      "pct": 28.023,
+      "ci95Pct": [
+       26.489,
+       29.691
+      ],
+      "nDays": 148
+     },
+     "energySharePct": {
+      "pct": 0.507,
+      "ci95Pct": [
+       0.47,
+       0.549
+      ],
+      "nDays": 148
+     }
+    },
+    "below2Wh": {
+     "countSharePct": {
+      "pct": 37.072,
+      "ci95Pct": [
+       35.391,
+       38.875
+      ],
+      "nDays": 148
+     },
+     "energySharePct": {
+      "pct": 1.268,
+      "ci95Pct": [
+       1.187,
+       1.351
+      ],
+      "nDays": 148
+     }
+    },
+    "bin": "0.02 decade (log10 Wh and log10 s)"
+   },
+   "discharge": {
+    "label": "discharge runs",
+    "nComplete": 56417,
+    "nAll": 57999,
+    "energyWh": {
+     "completeOnly": {
+      "median": {
+       "value": 5.6234,
+       "ci95": [
+        5.1286,
+        6.166
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 46.7735,
+       "ci95": [
+        44.6684,
+        48.9779
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 128.825,
+       "ci95": [
+        123.0269,
+        128.825
+       ],
+       "nDays": 148
+      }
+     },
+     "allRunsCensoredAsLowerBounds": {
+      "median": {
+       "value": 6.166,
+       "ci95": [
+        5.3703,
+        6.7608
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 48.9779,
+       "ci95": [
+        46.7735,
+        48.9779
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 128.825,
+       "ci95": [
+        123.0269,
+        134.8963
+       ],
+       "nDays": 148
+      }
+     }
+    },
+    "durationS": {
+     "completeOnly": {
+      "median": {
+       "value": 4.0738,
+       "ci95": [
+        3.8905,
+        4.2658
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 19.4984,
+       "ci95": [
+        18.6209,
+        20.4174
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 61.6595,
+       "ci95": [
+        58.8844,
+        67.6083
+       ],
+       "nDays": 148
+      }
+     },
+     "allRunsCensoredAsLowerBounds": {
+      "median": {
+       "value": 4.2658,
+       "ci95": [
+        4.0738,
+        4.4668
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 22.3872,
+       "ci95": [
+        21.3796,
+        23.4423
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 89.1251,
+       "ci95": [
+        81.2831,
+        93.3254
+       ],
+       "nDays": 148
+      }
+     }
+    },
+    "below0.5Wh": {
+     "countSharePct": {
+      "pct": 17.867,
+      "ci95Pct": [
+       16.655,
+       19.228
+      ],
+      "nDays": 148
+     },
+     "energySharePct": {
+      "pct": 0.18,
+      "ci95Pct": [
+       0.163,
+       0.199
+      ],
+      "nDays": 148
+     }
+    },
+    "below1Wh": {
+     "countSharePct": {
+      "pct": 24.764,
+      "ci95Pct": [
+       23.291,
+       26.41
+      ],
+      "nDays": 148
+     },
+     "energySharePct": {
+      "pct": 0.49,
+      "ci95Pct": [
+       0.448,
+       0.536
+      ],
+      "nDays": 148
+     }
+    },
+    "below2Wh": {
+     "countSharePct": {
+      "pct": 33.44,
+      "ci95Pct": [
+       31.695,
+       35.24
+      ],
+      "nDays": 148
+     },
+     "energySharePct": {
+      "pct": 1.261,
+      "ci95Pct": [
+       1.168,
+       1.357
+      ],
+      "nDays": 148
+     }
+    },
+    "bin": "0.02 decade (log10 Wh and log10 s)"
+   },
+   "charge": {
+    "label": "charge runs",
+    "nComplete": 57029,
+    "nAll": 57227,
+    "energyWh": {
+     "completeOnly": {
+      "median": {
+       "value": 3.7154,
+       "ci95": [
+        3.2359,
+        4.0738
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 48.9779,
+       "ci95": [
+        46.7735,
+        53.7032
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 204.1738,
+       "ci95": [
+        194.9845,
+        213.7962
+       ],
+       "nDays": 148
+      }
+     },
+     "allRunsCensoredAsLowerBounds": {
+      "median": {
+       "value": 3.7154,
+       "ci95": [
+        3.2359,
+        4.0738
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 51.2861,
+       "ci95": [
+        48.9779,
+        53.7032
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 204.1738,
+       "ci95": [
+        194.9845,
+        213.7962
+       ],
+       "nDays": 148
+      }
+     }
+    },
+    "durationS": {
+     "completeOnly": {
+      "median": {
+       "value": 3.0903,
+       "ci95": [
+        2.9512,
+        3.0903
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 14.1254,
+       "ci95": [
+        13.4896,
+        14.7911
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 56.2341,
+       "ci95": [
+        53.7032,
+        61.6595
+       ],
+       "nDays": 148
+      }
+     },
+     "allRunsCensoredAsLowerBounds": {
+      "median": {
+       "value": 3.0903,
+       "ci95": [
+        2.9512,
+        3.0903
+       ],
+       "nDays": 148
+      },
+      "p90": {
+       "value": 14.7911,
+       "ci95": [
+        14.1254,
+        14.7911
+       ],
+       "nDays": 148
+      },
+      "p99": {
+       "value": 58.8844,
+       "ci95": [
+        56.2341,
+        61.6595
+       ],
+       "nDays": 148
+      }
+     }
+    },
+    "below0.5Wh": {
+     "countSharePct": {
+      "pct": 23.318,
+      "ci95Pct": [
+       21.88,
+       24.877
+      ],
+      "nDays": 148
+     },
+     "energySharePct": {
+      "pct": 0.206,
+      "ci95Pct": [
+       0.188,
+       0.225
+      ],
+      "nDays": 148
+     }
+    },
+    "below1Wh": {
+     "countSharePct": {
+      "pct": 31.247,
+      "ci95Pct": [
+       29.579,
+       33.032
+      ],
+      "nDays": 148
+     },
+     "energySharePct": {
+      "pct": 0.523,
+      "ci95Pct": [
+       0.486,
+       0.563
+      ],
+      "nDays": 148
+     }
+    },
+    "below2Wh": {
+     "countSharePct": {
+      "pct": 40.665,
+      "ci95Pct": [
+       38.809,
+       42.6
+      ],
+      "nDays": 148
+     },
+     "energySharePct": {
+      "pct": 1.275,
+      "ci95Pct": [
+       1.2,
+       1.353
+      ],
+      "nDays": 148
+     }
+    },
+    "bin": "0.02 decade (log10 Wh and log10 s)"
+   },
+   "deadbandSensitivity": {
+    "1A": {
+     "nComplete": 105913,
+     "below1WhCountSharePct": 24.084,
+     "below1WhEnergySharePct": 0.482,
+     "residualDischargeKwh": 0.9453,
+     "residualChargeKwh": 0.2886
+    },
+    "2A": {
+     "nComplete": 101751,
+     "below1WhCountSharePct": 20.881,
+     "below1WhEnergySharePct": 0.462,
+     "residualDischargeKwh": 5.0879,
+     "residualChargeKwh": 1.2165
+    },
+    "5A": {
+     "nComplete": 96433,
+     "below1WhCountSharePct": 14.317,
+     "below1WhEnergySharePct": 0.416,
+     "residualDischargeKwh": 46.2746,
+     "residualChargeKwh": 8.429
+    }
+   }
+  },
+  "groups": {
+   "fast": {
+    "nDrives": 357,
+    "nDays": 66,
+    "nRunsAll": 41463,
+    "headline": {
+     "dischargeEnergyWhCompleteOnly": {
+      "median": {
+       "value": 4.2658,
+       "ci95": [
+        3.5481,
+        5.1286
+       ],
+       "nDays": 66
+      },
+      "p90": {
+       "value": 42.658,
+       "ci95": [
+        40.738,
+        44.6684
+       ],
+       "nDays": 66
+      },
+      "p99": {
+       "value": 112.2018,
+       "ci95": [
+        107.1519,
+        123.0269
+       ],
+       "nDays": 66
+      }
+     },
+     "below1WhEnergyShare": {
+      "pct": 0.638,
+      "ci95Pct": [
+       0.566,
+       0.719
+      ],
+      "nDays": 66
+     }
+    }
+   },
+   "slow": {
+    "nDrives": 423,
+    "nDays": 89,
+    "nRunsAll": 73763,
+    "headline": {
+     "dischargeEnergyWhCompleteOnly": {
+      "median": {
+       "value": 6.4565,
+       "ci95": [
+        5.8884,
+        7.4131
+       ],
+       "nDays": 89
+      },
+      "p90": {
+       "value": 48.9779,
+       "ci95": [
+        48.9779,
+        51.2861
+       ],
+       "nDays": 89
+      },
+      "p99": {
+       "value": 134.8963,
+       "ci95": [
+        128.825,
+        141.2538
+       ],
+       "nDays": 89
+      }
+     },
+     "below1WhEnergyShare": {
+      "pct": 0.446,
+      "ci95Pct": [
+       0.406,
+       0.484
+      ],
+      "nDays": 89
+     }
+    }
+   }
+  },
+  "population": {
+   "groups": [
+    "fast",
+    "slow"
+   ],
+   "excludedNeitherGroup": {
+    "drives": 0,
+    "reason": "regime unknown (spec 4.1)"
+   },
+   "daysWithBothGroups": 7,
+   "unionDays": 148
+  },
+  "mix": {
+   "fastRunSharePct": 35.98,
+   "fastDriveSharePct": 45.77,
+   "fastRunEnergySharePct": 32.35,
+   "fastDaySharePct": 42.58,
+   "runsFast": 41463,
+   "runsSlow": 73763,
+   "drivesFast": 357,
+   "drivesSlow": 423
+  },
+  "flags": {
+   "F5": {
+    "median": false,
+    "p90": false,
+    "p99": true
+   },
+   "F7": {
+    "driveShare": {
+     "flag": false,
+     "status": "evaluated",
+     "spreadPp": 0.0,
+     "thresholdPp": 40.0,
+     "nSubsets": 3
+    },
+    "runShareReportOnly": {
+     "flag": false,
+     "status": "evaluated",
+     "spreadPp": 0.03,
+     "thresholdPp": 40.0,
+     "nSubsets": 3
+    },
+    "subsets": [
+     "overall",
+     "discharge",
+     "charge"
+    ],
+    "driveSharePctBySubset": [
+     45.77,
+     45.77,
+     45.77
+    ],
+    "runSharePctBySubset": [
+     35.98,
+     36.0,
+     35.97
+    ]
+   },
+   "F2": "notApplicable",
+   "F1": "notApplicable"
+  },
+  "sensitivities": {
+   "driveShareWeighted": {
+    "definition": "drive-share-weighted mixture: each group's per-day histograms rescaled so that its run mass equals its share of drives; complete-only runs",
+    "driveShare": {
+     "fast": 0.4577,
+     "slow": 0.5423
+    },
+    "rows": {
+     "overall": {
+      "energyWh": {
+       "median": {
+        "value": 4.4668,
+        "ci95": [
+         3.8905,
+         4.8978
+        ],
+        "nDays": 148
+       },
+       "p90": {
+        "value": 46.7735,
+        "ci95": [
+         44.6684,
+         48.9779
+        ],
+        "nDays": 148
+       },
+       "p99": {
+        "value": 169.8244,
+        "ci95": [
+         162.181,
+         177.8279
+        ],
+        "nDays": 148
+       }
+      },
+      "durationS": {
+       "median": {
+        "value": 3.3884,
+        "ci95": [
+         3.2359,
+         3.5481
+        ],
+        "nDays": 148
+       },
+       "p90": {
+        "value": 16.9824,
+        "ci95": [
+         16.2181,
+         17.7828
+        ],
+        "nDays": 148
+       },
+       "p99": {
+        "value": 58.8844,
+        "ci95": [
+         56.2341,
+         64.5654
+        ],
+        "nDays": 148
+       }
+      }
+     },
+     "discharge": {
+      "energyWh": {
+       "median": {
+        "value": 5.3703,
+        "ci95": [
+         4.8978,
+         6.166
+        ],
+        "nDays": 148
+       },
+       "p90": {
+        "value": 46.7735,
+        "ci95": [
+         44.6684,
+         48.9779
+        ],
+        "nDays": 148
+       },
+       "p99": {
+        "value": 123.0269,
+        "ci95": [
+         117.4898,
+         128.825
+        ],
+        "nDays": 148
+       }
+      },
+      "durationS": {
+       "median": {
+        "value": 4.0738,
+        "ci95": [
+         3.8905,
+         4.2658
+        ],
+        "nDays": 148
+       },
+       "p90": {
+        "value": 19.4984,
+        "ci95": [
+         18.6209,
+         20.4174
+        ],
+        "nDays": 148
+       },
+       "p99": {
+        "value": 61.6595,
+        "ci95": [
+         58.8844,
+         67.6083
+        ],
+        "nDays": 148
+       }
+      }
+     },
+     "charge": {
+      "energyWh": {
+       "median": {
+        "value": 3.3884,
+        "ci95": [
+         3.0903,
+         3.8905
+        ],
+        "nDays": 148
+       },
+       "p90": {
+        "value": 48.9779,
+        "ci95": [
+         46.7735,
+         51.2861
+        ],
+        "nDays": 148
+       },
+       "p99": {
+        "value": 204.1738,
+        "ci95": [
+         194.9845,
+         213.7962
+        ],
+        "nDays": 148
+       }
+      },
+      "durationS": {
+       "median": {
+        "value": 2.9512,
+        "ci95": [
+         2.8184,
+         3.0903
+        ],
+        "nDays": 148
+       },
+       "p90": {
+        "value": 14.1254,
+        "ci95": [
+         13.4896,
+         14.7911
+        ],
+        "nDays": 148
+       },
+       "p99": {
+        "value": 58.8844,
+        "ci95": [
+         56.2341,
+         61.6595
+        ],
+        "nDays": 148
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "windowUseCompiled": {
+  "milestone": "M856",
+  "spec": "analyses/M856_spec.md",
+  "specSha256": "c58e0048b791693e1a7e3e880effd33d4aad69b8308fae28037dc11679433de1",
+  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "heldCells": [],
+  "disclosures": [
+   "a mixture of two logger cadences; descriptive and unadjusted for confounding (temperature, season, SOC, speed, route, date and the cadence move together)",
+   "not a correction and not comparable with a single-cadence value; no fast-versus-slow difference is drawn or worded",
+   "CAP_KWH = 2.1 is verified:false and unchanged",
+   "the compiled window-use verdict is computed and kept payload-only; the display says the verdict is given per cadence stratum only"
+  ],
+  "groupDefinition": "cadence_regime.csv regime (fast / slow); compiled = union of the two eligible populations (unknown regime excluded)",
+  "label": "Both cadences (compiled): fast and slow logger cadence regimes combined; fast share X % of runs, Y % of drives. A mixture of two logger cadences, not a correction and not comparable with a single-cadence value. Window-use verdict given per cadence stratum only.",
+  "gates": {
+   "reproduction": {
+    "fast": true,
+    "slow": true,
+    "pass": true
+   },
+   "reconciliation": {
+    "nDrives": true,
+    "nDaysIsUnion": true,
+    "pass": true
+   },
+   "mixtureIdentity": {
+    "checked": 9,
+    "breaches": [],
+    "pass": true
+   },
+   "oneClusterRule": {
+    "unionDays": 148,
+    "daysWithBothGroups": 7,
+    "pass": true
+   },
+   "pass": true
+  },
+  "refresh": "recomputed at every ingestion by the stage cadence_compiled (needs energy_packets, window_use)",
+  "block": {
+   "nDrives": 780,
+   "nDays": 148,
+   "populationNote": "canonical-clean drives without energy_null_reason or sign ANOMALY with reported SoC and a pair stream",
+   "referenceFree": {
+    "netChargeExcursionAhUpper": {
+     "p50": {
+      "value": 0.942,
+      "ci95": [
+       0.9,
+       0.98
+      ],
+      "nDrives": 780,
+      "nDays": 148,
+      "degenerateReplicateShare": 0.0
+     },
+     "p90": {
+      "value": 1.612,
+      "ci95": [
+       1.559,
+       1.663
+      ],
+      "nDrives": 780,
+      "nDays": 148,
+      "degenerateReplicateShare": 0.0
+     },
+     "p95": {
+      "value": 1.776,
+      "ci95": [
+       1.69,
+       1.899
+      ],
+      "nDrives": 780,
+      "nDays": 148,
+      "degenerateReplicateShare": 0.0
+     },
+     "p99": {
+      "value": 2.479,
+      "ci95": [
+       2.217,
+       3.099
+      ],
+      "nDrives": 780,
+      "nDays": 148,
+      "degenerateReplicateShare": 0.0
+     }
+    },
+    "netChargeExcursionAhLower": {
+     "p50": 0.9182,
+     "p95": 1.638
+    },
+    "reportedSocExcursionPoints": {
+     "p50": {
+      "value": 19.0,
+      "ci95": [
+       18.0,
+       20.0
+      ],
+      "nDrives": 780,
+      "nDays": 148,
+      "degenerateReplicateShare": 0.0
+     },
+     "p90": {
+      "value": 30.5,
+      "ci95": [
+       30.0,
+       32.0
+      ],
+      "nDrives": 780,
+      "nDays": 148,
+      "degenerateReplicateShare": 0.0
+     },
+     "p95": {
+      "value": 33.025,
+      "ci95": [
+       32.5,
+       34.5
+      ],
+      "nDrives": 780,
+      "nDays": 148,
+      "degenerateReplicateShare": 0.0
+     },
+     "p99": {
+      "value": 37.605,
+      "ci95": [
+       36.0,
+       39.165
+      ],
+      "nDrives": 780,
+      "nDays": 148,
+      "degenerateReplicateShare": 0.0
+     }
+    },
+    "socExcursionShareOfObservedRange": {
+     "p50": 0.4578,
+     "p90": 0.7349,
+     "p95": 0.7958
+    },
+    "observedSocRange": {
+     "widthPoints": 41.5,
+     "lowP0_5": 43.0,
+     "highP99_5": 84.5,
+     "label": "observed range, not a BMS limit"
+    },
+    "ahTwinOverRatedLead": {
+     "leadAh": 5.0,
+     "label": "lead, not adopted",
+     "p50": 0.1883,
+     "p95": 0.3553
+    },
+    "upperOverLowerBracket": {
+     "p50": 1.0,
+     "p95": 1.511
+    },
+    "gapShare": {
+     "p50": 0.0,
+     "p95": 0.0371,
+     "drivesOver10Pct": 23
+    }
+   },
+   "assumedWindow": {
+    "1.5": {
+     "capKwh": 1.5,
+     "verified": false,
+     "shareUpper": {
+      "p50": {
+       "value": 0.23,
+       "ci95": [
+        0.223,
+        0.246
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      },
+      "p90": {
+       "value": 0.42,
+       "ci95": [
+        0.4,
+        0.446
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      },
+      "p95": {
+       "value": 0.482,
+       "ci95": [
+        0.446,
+        0.541
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      },
+      "p99": {
+       "value": 0.655,
+       "ci95": [
+        0.59,
+        0.783
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      }
+     },
+     "drivesWithShareAtLeast0.25": {
+      "share": 0.4449,
+      "n": 347,
+      "ci95": [
+       0.404,
+       0.4869
+      ]
+     },
+     "drivesWithShareAtLeast0.5": {
+      "share": 0.0449,
+      "n": 35,
+      "ci95": [
+       0.0292,
+       0.0628
+      ]
+     },
+     "drivesWithShareAtLeast1.0": {
+      "share": 0.0026,
+      "n": 2,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "shareLowerBracket": {
+      "p50": 0.2268,
+      "p95": 0.4345
+     }
+    },
+    "2.1": {
+     "capKwh": 2.1,
+     "verified": false,
+     "shareUpper": {
+      "p50": {
+       "value": 0.164,
+       "ci95": [
+        0.159,
+        0.176
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      },
+      "p90": {
+       "value": 0.3,
+       "ci95": [
+        0.286,
+        0.318
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      },
+      "p95": {
+       "value": 0.345,
+       "ci95": [
+        0.319,
+        0.387
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      },
+      "p99": {
+       "value": 0.468,
+       "ci95": [
+        0.421,
+        0.559
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      }
+     },
+     "drivesWithShareAtLeast0.25": {
+      "share": 0.2103,
+      "n": 164,
+      "ci95": [
+       0.1766,
+       0.2443
+      ]
+     },
+     "drivesWithShareAtLeast0.5": {
+      "share": 0.009,
+      "n": 7,
+      "ci95": [
+       0.0035,
+       0.0162
+      ]
+     },
+     "drivesWithShareAtLeast1.0": {
+      "share": 0.0013,
+      "n": 1,
+      "ci95": [
+       0.0,
+       0.0041
+      ]
+     },
+     "shareLowerBracket": {
+      "p50": 0.162,
+      "p95": 0.3103
+     }
+    },
+    "3.0": {
+     "capKwh": 3.0,
+     "verified": false,
+     "shareUpper": {
+      "p50": {
+       "value": 0.115,
+       "ci95": [
+        0.111,
+        0.123
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      },
+      "p90": {
+       "value": 0.21,
+       "ci95": [
+        0.2,
+        0.223
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      },
+      "p95": {
+       "value": 0.241,
+       "ci95": [
+        0.223,
+        0.271
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      },
+      "p99": {
+       "value": 0.328,
+       "ci95": [
+        0.295,
+        0.391
+       ],
+       "nDrives": 780,
+       "nDays": 148,
+       "degenerateReplicateShare": 0.0
+      }
+     },
+     "drivesWithShareAtLeast0.25": {
+      "share": 0.0449,
+      "n": 35,
+      "ci95": [
+       0.0292,
+       0.0628
+      ]
+     },
+     "drivesWithShareAtLeast0.5": {
+      "share": 0.0026,
+      "n": 2,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     },
+     "drivesWithShareAtLeast1.0": {
+      "share": 0.0,
+      "n": 0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "shareLowerBracket": {
+      "p50": 0.1134,
+      "p95": 0.2172
+     }
+    }
+   },
+   "throughputOverExcursion": {
+    "definition": "R = gross_throughput_kwh / terminal-energy excursion (upper bracket); CAP-free",
+    "median": 3.195,
+    "ci95": [
+     2.859,
+     3.487
+    ],
+    "p5": 1.378,
+    "nDrives": 780,
+    "nDays": 148,
+    "excludedZeroExcursion": 0,
+    "medianLowerBracket": 3.354,
+    "verdictAtCap1.5": "consistent with buffer use",
+    "verdictAtCap2.1": "consistent with buffer use",
+    "rule": "consistent with buffer use iff lower 95 % bound of median R > 2.0 AND share of drives with share >= 1.0 <= 0.05; otherwise not supported"
+   },
+   "socVersusCharge": {
+    "spearman": 0.962,
+    "partialOnDuration": 0.939,
+    "spearmanWithDuration": {
+     "ah": 0.63
+    },
+    "mixtureSensitive": true,
+    "payloadOnly": true
+   },
+   "durationSubsets": {
+    "atLeast600s": {
+     "nDrives": 380,
+     "medianR": 6.141,
+     "shareAtLeast1At2p1": 0.0026
+    },
+    "atLeast1800s": {
+     "nDrives": 143,
+     "medianR": 12.805,
+     "shareAtLeast1At2p1": 0.007
+    }
+   },
+   "offsetSensitivity": {
+    "removedOffset": {
+     "p95KwhExcursion": 0.6627,
+     "classificationFlips": 1,
+     "shareAtLeast1At2p1": 0.0,
+     "shareAtLeast1At1p5": 0.0026
+    },
+    "removedOffset2p": {
+     "p95KwhExcursion": 0.6627,
+     "classificationFlips": 1,
+     "shareAtLeast1At2p1": 0.0,
+     "shareAtLeast1At1p5": 0.0026
+    },
+    "primaryP95KwhExcursion": 0.7237,
+    "classificationFlipDrives": [
+     {
+      "file": "20260619_122407.csv",
+      "durationS": 14942.4,
+      "upperKwh": 2.1344,
+      "lowerKwh": 0.778,
+      "upperKwhOffsetRemoved": 2.0255,
+      "deltaKwh": 0.1089,
+      "expectedDeltaKwhFromOffset": 0.5682,
+      "gapShare": 0.0016
+     }
+    ]
+   }
+  },
+  "groups": {
+   "fast": {
+    "nDrives": 357,
+    "nDays": 66,
+    "medianR": 2.628,
+    "ci95": [
+     2.44,
+     3.194
+    ]
+   },
+   "slow": {
+    "nDrives": 423,
+    "nDays": 89,
+    "medianR": 3.51,
+    "ci95": [
+     3.192,
+     4.245
+    ]
+   }
+  },
+  "population": {
+   "groups": [
+    "fast",
+    "slow"
+   ],
+   "excludedNeitherGroup": {
+    "drives": 0,
+    "reason": "regime unknown (spec 4.1)"
+   },
+   "daysWithBothGroups": 7,
+   "unionDays": 148
+  },
+  "mix": {
+   "fastDriveSharePct": 45.77,
+   "fastDaySharePct": 42.58,
+   "drivesFast": 357,
+   "drivesSlow": 423
+  },
+  "flags": {
+   "F3": {
+    "verdictDiffersFromStratum": {
+     "1.5": {
+      "compiled": "consistent with buffer use",
+      "fast": "consistent with buffer use",
+      "slow": "consistent with buffer use",
+      "differsFromStratum": false
+     },
+     "2.1": {
+      "compiled": "consistent with buffer use",
+      "fast": "consistent with buffer use",
+      "slow": "consistent with buffer use",
+      "differsFromStratum": false
+     }
+    },
+    "payloadOnly": true
+   },
+   "F5": {
+    "medianR": false,
+    "shareAtLeast1At2p1": false
+   },
+   "F7": {
+    "flag": false,
+    "status": "evaluated",
+    "spreadPp": 10.8,
+    "thresholdPp": 40.0,
+    "nSubsets": 3,
+    "driveSharePctBySubset": {
+     "all": 45.77,
+     "atLeast600s": 43.16,
+     "atLeast1800s": 34.97
+    },
+    "subsets": [
+     "all",
+     "atLeast600s",
+     "atLeast1800s"
+    ]
+   },
+   "F2": "notApplicable",
+   "F1": "notApplicable"
+  },
+  "sensitivities": {
+   "equalGroupWeight": {
+    "definition": "equal-group-weight mixture: weighted percentiles with each cadence regime weighted 50 %; group weights re-normalised within each bootstrap draw",
+    "medianR": {
+     "value": 3.1754,
+     "ci95": [
+      2.8372,
+      3.4564
+     ]
+    },
+    "shareDrivesAtLeast1At2p1": {
+     "value": 0.0012,
+     "ci95": [
+      0.0,
+      0.0039
+     ]
+    }
+   }
+  },
+  "verdict": {
+   "payloadOnly": true,
+   "displayText": "Window-use verdict given per cadence stratum only."
+  }
+ },
+ "gates": {
+  "tolerance": "exact reproduction (json equality); reconciliation exact; histogram quantiles within one 0.02-decade bin; sample percentiles within the bracketing order-statistic gap",
+  "packets": {
+   "reproduction": {
+    "fast": true,
+    "slow": true,
+    "pass": true
+   },
+   "reconciliation": {
+    "nDrives": true,
+    "nRunsAll": true,
+    "nRunsComplete": true,
+    "nDaysIsUnion": true,
+    "pass": true
+   },
+   "mixtureIdentity": {
+    "checked": 54,
+    "breaches": [],
+    "pass": true
+   },
+   "oneClusterRule": {
+    "unionDays": 148,
+    "daysWithBothGroups": 7,
+    "pass": true
+   },
+   "pass": true
+  },
+  "window": {
+   "reproduction": {
+    "fast": true,
+    "slow": true,
+    "pass": true
+   },
+   "reconciliation": {
+    "nDrives": true,
+    "nDaysIsUnion": true,
+    "pass": true
+   },
+   "mixtureIdentity": {
+    "checked": 9,
+    "breaches": [],
+    "pass": true
+   },
+   "oneClusterRule": {
+    "unionDays": 148,
+    "daysWithBothGroups": 7,
+    "pass": true
+   },
+   "pass": true
+  },
+  "pass": true
+ }
+}
