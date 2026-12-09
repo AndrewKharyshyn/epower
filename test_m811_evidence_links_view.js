@@ -5,6 +5,7 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M855: overview, fuel, distribution, highway vs city, thermal, health re-pinned after display-only chart wording and legend edits (recomputed from the current build text).
+// M866: records re-pinned (decimation bracket block).
 // M854: charts re-pinned (the C3 sentence, All cohort only).
 // M853: thermal re-pinned again (registered-sensitivity table).
 // M852: thermal re-pinned (All-year model section, M28 prior rows removed, legacy blend and Arrhenius paragraphs rewritten) and the Conclusions pins re-pinned for one rewritten sentence of the winter-risk statement (the all-year description; analyses/M852_spec.md sections 24-25, Director wording rulings).
@@ -56,11 +57,11 @@ const PIN_OTHER = {
   "compare": "9279caa7dcaa9a18f606df6a296f7fe9d1d1972be958fb3358baea28bf01894f"
  },
  "records": {
-  "all": "816d4d45f915b27df514e263a81c1dbf9737b5ec900b78c4e7f9232b3201cf66",
-  "warm": "1fd138248ff891ed4a26617dd387c41eb2509cfb4841dc10631d412fdfbd21b6",
-  "shoulder": "1fd138248ff891ed4a26617dd387c41eb2509cfb4841dc10631d412fdfbd21b6",
-  "cold": "1fd138248ff891ed4a26617dd387c41eb2509cfb4841dc10631d412fdfbd21b6",
-  "compare": "640fd92810cbfbbe8fdbe51bff04ff725e9f5fac93b57d36e3d1330979baee45"
+  "all": "f80032bea042e963e3f48ed8139731e36aaf531cfdc47fbb500c9421dc25b07a",
+  "warm": "c30e4ad5bef01d53af7b8a632503bcb85273baf62a4cfa25dc9f1fd5c4bdc305",
+  "shoulder": "c30e4ad5bef01d53af7b8a632503bcb85273baf62a4cfa25dc9f1fd5c4bdc305",
+  "cold": "c30e4ad5bef01d53af7b8a632503bcb85273baf62a4cfa25dc9f1fd5c4bdc305",
+  "compare": "eb4b0cbd1c699d5c99323d7c6724ff799781e9c8cf4f7551f0ebe29c5e841fdc"
  },
  "health": {
   "all": "6602202be383f2dcf02f9fb48608fd5e8d3f6717795a04ed68ac94033043b4db",

@@ -1,0 +1,73 @@
+{
+ "milestone": "M864",
+ "kind": "blind audit record (auditor hand-back, transcribed)",
+ "auditor": "analytical-auditor (Sonnet, high), blind: spec text and data; tools/powerduration_decimation.py, the tests, the result file and tools/power_duration.py were read_forbidden",
+ "verdict": "pass",
+ "reproduced": {
+  "identity": "f = 1 through the thinning path gives max abs diff 0 (20 drives, spot check)",
+  "strata": {
+   "fast": {
+    "nDrives": 357,
+    "nDays": 66
+   },
+   "slow": {
+    "nDrives": 423,
+    "nDays": 89
+   },
+   "dropped": "12 without a pair stream; 780 eligible canonical-clean"
+  },
+  "nativeVsStored": "max |diff| 0.00049 kW over p50/p90/p95/p99, 20 cells per stratum (stored values rounded to 3 decimals)",
+  "fastP95bKw": {
+   "discharge": {
+    "W5": 2.636,
+    "W10": 0.416,
+    "W30": 0.411,
+    "W60": 0.27,
+    "W120": 0.174
+   },
+   "charge": {
+    "W5": 0.914,
+    "W10": 0.61,
+    "W30": 0.132,
+    "W60": 0.168,
+    "W120": 0.159
+   }
+  },
+  "slowP95bKwF2Only": {
+   "discharge": {
+    "W5": 2.81,
+    "W10": 0.489,
+    "W30": 0.52,
+    "W60": 0.16,
+    "W120": 0.157
+   },
+   "charge": {
+    "W5": 0.633,
+    "W10": 0.557,
+    "W30": 0.231,
+    "W60": 0.336,
+    "W120": 0.36
+   }
+  },
+  "label": "fast discharge W5 p95: b 2.636 >= stored 95 % half-width 1.521: resolution-limited by decimation: confirmed"
+ },
+ "agreement": "all 20 fast and 20 slow p95 b values within max(5 % of b, 0.01 kW) of the author's (largest gap 0.006 kW, rounding); nothing tuned",
+ "ambiguitiesResolvedLiterally": [
+  "each column ranked on its own non-missing samples (I and V independently)",
+  "strict > 5.0 s gap after the as-of join",
+  "candidate roots of P(s+W) = P(s) by sign change at merged breakpoints",
+  "a drive unsupported after thinning counts as 0 in the native-supported set (2 fast drives unsupported natively at W120)"
+ ],
+ "notRunByTheAuditor": [
+  "bootstrap supporting interval",
+  "b at p50, p90 and p99 (saved, not compared)",
+  "the known-answer test"
+ ],
+ "files": [
+  "analyses/M864_audit/audit.py",
+  "analyse.py",
+  "identity.py",
+  "result.json",
+  "rows.pkl"
+ ]
+}
