@@ -1,0 +1,35 @@
+{
+ "milestone": "M856",
+ "purpose": "Reconciliation of the third blind audit (analyses/M856_audit3.json, analyses/M856_audit3_cells.json, brief analyses/M856_audit_brief3.json) against the payload block regenDisplayV2Compiled; diff computed by the main session, not by the auditor",
+ "drawnRegenCellsCompared": 1000,
+ "nMatch": 1000,
+ "nMismatch": 0,
+ "matchRule": "n, drives, days exact; eff within 0.1 pp; CI bounds within 0.25 pp",
+ "regenF2": {
+  "author": 24,
+  "auditor": 24,
+  "identical": true,
+  "note": "author 21 shown + 3 held (analyses/M856_director_F2.json); the 11 BMS F2 cells were outside the audit scope"
+ },
+ "cadenceWeight": {
+  "author": 0.3094,
+  "auditorAllCohort": 0.309
+ },
+ "packets": {
+  "authorMedianWh": 5.62,
+  "auditorHistMedianWh": 5.62,
+  "completeRuns": {
+   "author": 56417,
+   "auditor": 56417
+  },
+  "note": "audit 2 had 56421 under a different censoring convention; brief3 fixes it"
+ },
+ "window": {
+  "auditorMedianR": 3.195
+ },
+ "disclosedDifferences": [
+  "audit 3 could not reproduce the reference-mix sha256 (3de0bfc4...); its standardized-bar check (1 of 18 bars outside the envelope by > 1 pp: warm|speed|40-50) therefore uses its own reconstruction of the mix and is not a reproduction; the standardized basis is not displayed (Observed only everywhere, F1 not evaluable)",
+  "BMS composite quantities: audit 1 (convention-bound) only; no BMS cell diff"
+ ],
+ "verdict": "MATCH under the s14 rule for the regen block (cells, F2 set, cadence weight, packets median); Director condition 'F2 set identical -> accept under director_F2' satisfied"
+}

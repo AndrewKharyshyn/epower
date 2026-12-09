@@ -1,0 +1,139 @@
+{
+ "auditor": "blind repro; definitions NOT given in brief, so own conventions (exact match not attainable; conventions listed)",
+ "groups_master_dt<1.0": {
+  "clean_drives": 782,
+  "fast": [
+   334,
+   66
+  ],
+  "slow": [
+   448,
+   99
+  ],
+  "days": 148,
+  "days_with_both": 17,
+  "note": "cadence_regime.csv gives fast 357/slow 425 clean, days_both 7"
+ },
+ "regen_temperature_cohortAll_AllSOC(mass 1900kg, T1 bins, strict=monotone decreasing speed, engine<=400rpm)": {
+  "T<20": {
+   "n": 1860,
+   "drives": 267,
+   "days": 91,
+   "eff": 0.559,
+   "ci": [
+    0.534,
+    0.584
+   ],
+   "fastKEshare": 0.694,
+   "days_both": 11,
+   "cadence_weighted": 0.531
+  },
+  "20-35": {
+   "n": 5953,
+   "drives": 438,
+   "days": 136,
+   "eff": 0.64,
+   "ci": [
+    0.621,
+    0.658
+   ],
+   "fastKEshare": 0.45,
+   "days_both": 5,
+   "cadence_weighted": 0.634
+  },
+  ">=35": {
+   "n": 5653,
+   "drives": 219,
+   "days": 66,
+   "eff": 0.696,
+   "ci": [
+    0.672,
+    0.718
+   ],
+   "fastKEshare": 0.18,
+   "days_both": 0,
+   "cadence_weighted": 0.694
+  }
+ },
+ "cohort_fast_KE_share": 0.338,
+ "cohort_n": [
+  13466,
+  774,
+  148
+ ],
+ "union_only_supported_cells(T x SOC band, floor n>=200,>=10 drives,>=5 days)": [
+  "T<20 [55.0, 60.0)",
+  "T<20 [60.0, 63.0)",
+  "T<20 [63.0, 66.0)",
+  "T<20 [66.0, 69.0)",
+  "T<20 [69.0, 72.0)"
+ ],
+ "soc_std_outside_envelope(1.0pp only; brackets not reproduced)": "none of 3 T cells",
+ "packets(cadence_regime, clean, complete runs)": {
+  "n_runs": 57104,
+  "drives": 782,
+  "days": 148,
+  "median_Wh": 6.492,
+  "ci": [
+   5.853,
+   7.084
+  ],
+  "energy_share_lt1Wh": 0.0047,
+  "run_share_lt1Wh": 0.197
+ },
+ "window(R=gross/ max|E(t)-E_end|, 2.1kWh)": {
+  "drives": 782,
+  "days": 148,
+  "median_R": 4.4,
+  "ci": [
+   3.864,
+   5.144
+  ],
+  "share_exc_ge_2.1": 0.008,
+  "alt_range_def_medianR": 3.199
+ },
+ "bms_input_possible_kW(SoC55-66, clean, mean T1-4 bins, dt-weighted capped 5s)": {
+  "T<10": {
+   "drives": 57,
+   "days": 28,
+   "hours": 1.346,
+   "median": 42.0,
+   "share>=63.70": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "share_at_own_log_max": 0.07,
+   "supported": true
+  },
+  "10-25": {
+   "drives": 180,
+   "days": 47,
+   "hours": 8.949,
+   "median": 63.75,
+   "share>=63.70": 0.544,
+   "ci": [
+    0.473,
+    0.611
+   ],
+   "share_at_own_log_max": 0.558,
+   "supported": true
+  },
+  ">=25": {
+   "drives": 79,
+   "days": 23,
+   "hours": 10.9,
+   "median": 63.75,
+   "share>=63.70": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "share_at_own_log_max": 1.0,
+   "supported": true
+  }
+ },
+ "resampling": "calendar day; 4000 draws seed 42 day-multinomial (ratio of sums; medians via day-with-replacement draws); a day holding both groups is ONE cluster (counted once, its fast and slow drives move together); no row-level resampling",
+ "leakage": "none: no cross-validation in these quantities",
+ "caveats": "energy integration vs master gross kWh within ~1-5%; 12 drives lack ens_outlier_v2 (excluded); bin edges, mass, interval rules, excursion definition are my choices"
+}
