@@ -1,0 +1,85 @@
+{
+ "claim": "M869 decimation resolution bracket, event-detector family (bufferImpulse, rampLatency, engineStateMachineRule)",
+ "reproduced": {
+  "n_drives": 796,
+  "n_days": 152,
+  "strataDrives": {
+   "fast": 358,
+   "slow": 426,
+   "unknown": 12
+  },
+  "strataDays": {
+   "fast": 67,
+   "slow": 89,
+   "unknown": 6
+  },
+  "estimate": null,
+  "ci95": null,
+  "cells": "152/152 bracket cells (fast+slow, all three blocks) agree with author b within 0.0101 (counts exact)",
+  "headline": {
+   "fast": {
+    "bi.nEvents b": 569.0,
+    "bi.eventsPer100km b": 18.32,
+    "rl.nEvents b": 361.0,
+    "rl.zeroLatencyPct b": 31.93,
+    "rl.nTransitions b": 721.67,
+    "esm occupancy off b pp": 0.045,
+    "engineOnHours b": 0.267
+   },
+   "slow": {
+    "bi.nEvents b": 1166.5,
+    "bi.eventsPer100km b": 14.46,
+    "rl.nEvents b": 1465.5,
+    "rl.zeroLatencyPct b": 15.4,
+    "rl.nTransitions b": 2584.5,
+    "esm occupancy off b pp": 0.245,
+    "engineOnHours b": 0.7
+   }
+  },
+  "triggers": {
+   "fast_f2_p0": [
+    2107,
+    2217,
+    36,
+    146,
+    12
+   ],
+   "fast_f3_p0": [
+    2107,
+    1763,
+    432,
+    88,
+    148
+   ],
+   "slow_f2_p0": [
+    5292,
+    3789,
+    1704,
+    201,
+    847
+   ]
+  }
+ },
+ "agrees": true,
+ "abs_diff": 0.0,
+ "G2a": "native full-corpus call equals stored on every function leaf (esm 0 diffs, bi/rl differ only by ladder/hist/capKwh keys added downstream, not in R3 list); G2b sums exact (bi 3553/796, rl 6728/16099/9371, esm 795)",
+ "method_concerns": [
+  "Output JSON gates.G1 is an empty dict (identity gate not recorded as a result); G3 asks n days per stratum but strata carry nDrives only (my days: 67/89/6)",
+  "Pooled occupancy in stored leaves is rounded to 4 decimals so shares resolve to 0.01 pp only; b for occupancy high (fast) is 0 at that resolution",
+  "Ambiguity: tolerance 'f x native median rpm period' read per drive (median of diffs of non-missing rpm times); lost/gained by one-to-one nearest matching; both gave identical counts to author",
+  "Ambiguity: ratio-of-nonzero and NaN handling not independently tested; common-drive-set secondary not reproduced (out of audit scope)"
+ ],
+ "language_concerns": [
+  "Native drive sets identical in all variants (358/426), so no drive was lost; no 'lost drive' wording issue. b is a thinning magnitude for every PID column, not a cadence effect; keep R8 wording"
+ ],
+ "verdict": "accept",
+ "audit_files": [
+  "analyses/M869_audit.json",
+  "audit/tmp/blind_worker.py",
+  "audit/tmp/blind_table.py",
+  "audit/tmp/blind_trig.py",
+  "audit/tmp/blind_g2a.py",
+  "audit/tmp/blind_table.json",
+  "audit/tmp/blind_trig.json"
+ ]
+}
