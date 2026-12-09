@@ -1,0 +1,38 @@
+{
+ "claim": "M867 cadence emulation sensitivity: strata A/B, keep-all identity, fast->slow sampling sensitivity classes",
+ "reproduced": {
+  "n_drives": 357,
+  "n_days": 66,
+  "estimate": 0.9777,
+  "ci95": [
+   0.9755,
+   0.9801
+  ]
+ },
+ "reproduced_note": "estimate = ALL gross_throughput_kwh emulated/original on a 80-drive subsample (40 A + 40 B, 43 days, 5 seeds); n_drives/n_days = full fast-clean population from item 1 (author: 357/66). Subsample ratios A 0.9765 [0.9734,0.9798], B 0.9800 [0.9772,0.9827]; ALL net_draw_per100km_corr mean diff +0.0075 [-0.083,0.105], B +0.068 [-0.057,0.191]",
+ "item1_strata": "agree: 357 total, 182 A, 175 B, first B 2026-11-03 15-07-48 (log time_start 15:08:06), only 2026-11-03 has both (A 07:40,07:53; B 15:07,15:23,19:55). No A after, no B before, within the population. Header test needs csv parsing (quoted header). Outside the population 8 drives carry the B column earlier or later (1 fast 2026-05-13 excluded, slow 05-15, 05-31, 08-13 x3, 11-07, 11-21): calendar/regime discordance exists in the corpus but not in the claimed set. regime vs I-PID period (1.10 s) fully consistent; fast period 0.73-1.09 s.",
+ "item2_keep_all": "agree: 5/5 drives identical on all keys",
+ "item3": "agree in direction and size: gross-type ratios differ from author by 0.001-0.005 (all within subsample noise; mine higher, A diff 0.0036, B 0.0022, ALL 0.0031); net100 sign/size unresolved at n=40 (diffs 0.01-0.07 kWh/100km, CIs contain 0 and are 10-50x wider than margin)",
+ "item4_classes": "identical class for all ratio keys (gross_*, fce, rf_efc sensitive; distance insensitive), all pct keys (insensitive), net100 and ev_kwh_per100km (not insensitive). 3 differences, all from subsample power: net_draw_kwh_corr ALL and B, energy_residual_kwh B (author insensitive, mine not: CI upper 0.0046/0.0056/0.0057 > 0.003). Author full-sample CIs are inside margin.",
+ "agrees": true,
+ "abs_diff": 0.0031,
+ "method_concerns": [
+  "Subsample 40/stratum x 5 seeds, not full 357 x 20: class differences on net_draw_kwh_corr cannot be settled by this audit; rerun full if that key is used",
+  "Author code not reviewed (scope: numbers first; no code review requested)",
+  "Pool = 40 drives file; pool-drive membership in the evaluated set not checked"
+ ],
+ "language_concerns": [
+  "net100 margin +-0.003 kWh/100km is far tighter than achievable CI half-width (0.02-0.1): 'cadence-sensitive (outside margin)' is really 'not shown insensitive' (CI straddles zero and margin); author class says outside",
+  "rf_efc in B: author CI [0.9843,0.9919] straddles the 0.99 edge, so 'outside the margin' overstates; mine also straddles (0.9879-0.9938)",
+  "Emulation is a sampling-thinning emulation, not a causal cadence effect"
+ ],
+ "verdict": "accept",
+ "audit_files": [
+  "audit/m867_s1.py",
+  "audit/m867_s2.py",
+  "audit/m867_s3.py",
+  "audit/m867_s4.py",
+  "analyses/M867_audit.json",
+  "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/304383661801/scratchpad/m867_audit/result.json"
+ ]
+}

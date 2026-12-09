@@ -1,0 +1,67 @@
+{
+ "claim": "M868 decimation bracket: G2 on 751 plotted drives; S1/S4/S5, lostPairing, b for fast f=2,3 and slow f=2",
+ "reproduced": {
+  "n_drives": 751,
+  "n_days": 155,
+  "estimate": null,
+  "ci95": null,
+  "note": "strata fast 337 drives/66 days, slow 414/89 days (master date). no single estimate; see cells"
+ },
+ "G2": {
+  "n": 751,
+  "misses": {
+   "peakChargeKw": 0,
+   "peakDischargeKw": 0,
+   "kwTier": 0,
+   "kwAge": 0,
+   "dischargeTier": 0,
+   "dischargeAge": 0
+  },
+  "agree": true
+ },
+ "cells": {
+  "fast": {
+   "S1_native": -35.807,
+   "S1_by_variant": {
+    "2,0": -34.778,
+    "2,1": -34.958,
+    "3,0": -33.767,
+    "3,1": -33.893,
+    "3,2": -33.916
+   },
+   "b_S1": 1.949,
+   "S4_native": 71.217,
+   "b_S4": 43.422,
+   "S5_native": 2.03,
+   "b_S5": 3.83,
+   "lost": 0
+  },
+  "slow": {
+   "S1_native": -38.378,
+   "S1_by_variant": {
+    "2,0": -36.855,
+    "2,1": -37.132
+   },
+   "b_S1": 1.384,
+   "S4_native": 70.773,
+   "b_S4": 8.454,
+   "S5_native": 0.2835,
+   "b_S5": 0.5455,
+   "lost": 0
+  }
+ },
+ "agrees": true,
+ "abs_diff": 0.041,
+ "abs_diff_note": "max |mine - stored| over S1/S4/S5 cells: S4 and S5 identical to full precision; S1 differs only by the author's 0.1 kW rounding (fast b 1.949 vs 1.933; slow b 1.384 vs 1.425)",
+ "method_concerns": [
+  "nDays bug: tools/peak_temp_decimation.py line 89 uses r['file'][:8] as the day key; raw keys come in two formats (20260515_... and 2026-09-11_...), so all 2026-09-11 style files collapse to '2026-09-' . Stored nDays fast 25 / slow 62; true calendar days by master date 66 / 89. S7 uses a reconstructed ISO date from file[:4],[4:6],[6:8], which is wrong for the dashed format too, so the day-clustered intervals for S7 (and probably S8) cluster on merged days: intervals likely too narrow. Needs fix and rerun of S7/S8, not S1-S5.",
+  "S1 b is computed from medians already rounded to 0.1 kW (slow b 1.425 vs unrounded 1.384); within tolerance but compute b before rounding."
+ ],
+ "language_concerns": [],
+ "verdict": "revise",
+ "audit_files": [
+  "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/304383661801/scratchpad/m868_audit/m868_blind.py",
+  "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/304383661801/scratchpad/m868_audit/m868_stats.py",
+  "C:/Users/ANDRII~1/AppData/Local/Temp/claude/s/304383661801/scratchpad/m868_audit/my_stats.json"
+ ]
+}

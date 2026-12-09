@@ -310,6 +310,8 @@ RULES = [
     Rule("M325-reserialize", "regex", "F01.r3/Cs-76: transfer re-serialization is not the established cause", rx=r"\bre ?serializ\w*"),
     Rule("M325-originals", "regex", "E-N1: originals were recovered (M323)", rx=r"\boriginals (?:are )?unavailable\b"),
     Rule("M379-cadence-claim", "ctx", "M379b Director: the emulation is a sampling sensitivity, never a cadence effect that is proven / measured / confirmed / corrected", term="cadence effect", near=("proven", "measured", "confirmed", "corrected", "established", "demonstrated"), window=6),
+    Rule("M867-pidset-claim", "ctx", "M867 Director: the A / B comparison is a difference in emulation dose and conditions, never a PID-set effect that is proven / measured / established", term="PID-set effect", near=("proven", "measured", "confirmed", "corrected", "established", "demonstrated"), window=6),
+    Rule("M867-net-insensitive", "phrase", "M867 Director: a net-energy key is never called insensitive (margin below the interval resolution)", phrase="net key is insensitive"),
     Rule("M379-cadence-corrected", "phrase", "M379b Director: no published figure is corrected for cadence", phrase="corrected for cadence"),
     Rule("M379-cadence-bias", "phrase", "M379b Director: cadence bias presents the emulated sampling sensitivity as a bias of the published figures", phrase="cadence bias"),
     # M382 (audit 2026-10-05): wording removed from the dashboard/payload, one rule per replaced statement (old wording + ledger id)
@@ -429,6 +431,7 @@ RULES = [
          rx=r"\bengine starts above\b|\bconfirms? the oem statement\b|\boem statement (?:is )?confirmed\b|\bspeed threshold for (?:the )?(?:engine|start)\b"),
     Rule("M862-c4-wording", "regex", "M862/Director: the engine rpm rise at starts is derived from app-logged, asynchronously polled rpm and resolution-bounded: never a limited rate, a limiter, hidden turbo lag, a true or instantaneous rate, or a confirmation of a manufacturer statement",
          rx=r"\blimited rate of (?:engine )?rpm\b|\brpm (?:rate )?limit(?:er)?\b|\bturbo lag (?:is )?hidden\b|\bconfirms? the oem\b|\b(?:true|instantaneous) rpm (?:rate|slope)\b|\bmeasured rpm rate\b"),
+    Rule("M868-t1-invariant", "phrase", "M868 Director: a zero bracket of the T1 value at the 1 degC resolution is not invariance; T1 at the peak is never called invariant to thinning", phrase="T1 is invariant"),
     Rule("M864-decimation-bracket-wording", "regex", "M864/Director: b is a decimation resolution bracket, a sensitivity on data already seen: never a correction, an adjustment, a true peak or value, an underestimate, more accurate, a measured quantity, an accuracy or a cadence effect; no fast-versus-slow contrast",
          rx=r"\b(?:decimation|thinning) (?:resolution )?bracket\b[^.]{0,80}\b(?:corrected|adjusted|true peak|true value|underestimate(?:s|d)?|more accurate|measured|accuracy|cadence effect|cadence corrected|cadence-corrected)\b|\bcadence[- ]corrected\b"),
     Rule("M530-ledger-corpus-now", "regex", "M530/Director: dated session-ledger notes name their date (corpus as of <date>: N drives); a present-tense corpus now N drives reads false once the corpus has grown; the batch phrase lifts the study to N drives is dated by construction and is not flagged",
