@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-09T18:50:55+00:00",
- "changelog_head": "## M873 (2026-12-09): Decimation resolution bracket for the exposureVector charge-current screens and exposure-by-temperature table (N-11 family 3; additive leaf exposureVector.decimationBracket, a se",
+ "generated_utc": "2026-12-09T21:05:22+00:00",
+ "changelog_head": "## M875 (2026-12-09): Decimation resolution bracket for the legacy socHysteresis block at the stored rpm > 500 gate (N-11 family 4, block A; additive leaf socHysteresis.decimationBracket, not displaye",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -11,7 +11,7 @@
   "top_level_keys": 251,
   "meta_totalDrives": 796,
   "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "f6675a107995d3b6e8276a16fb9f6cd0"
+  "md5": "f57fb0414a99356bd1ccc3c65fac79c1"
  },
  "raw": {
   "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-m846-wt\\raw",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "803419d6",
+  "head": "97ae76db",
   "dirty": true
  },
  "python": "3.12.10"
