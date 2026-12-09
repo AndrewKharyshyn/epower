@@ -1,0 +1,151 @@
+{
+ "task": "M874 blind BMS composite reproduction",
+ "n_ladder_input": {
+  "drives": 517,
+  "days": 94
+ },
+ "maxInputKW": {
+  "earlier_hp": 63.800000000000004,
+  "later_kW": 63.75
+ },
+ "ladderInput_shown_bins": [
+  {
+   "bin": 0,
+   "drives": 14,
+   "days": 10,
+   "hours": 0.5,
+   "status": "exploratory",
+   "median": 37.5,
+   "ci": [
+    36.0,
+    40.0
+   ],
+   "share63p70": 0.0,
+   "shareOwnMax": 0.0,
+   "earlierShare": 0.0
+  },
+  {
+   "bin": 5,
+   "drives": 47,
+   "days": 28,
+   "hours": 1.47,
+   "status": "supported",
+   "median": 43.75,
+   "ci": [
+    42.75,
+    45.5
+   ],
+   "share63p70": 0.0,
+   "shareOwnMax": 0.0,
+   "earlierShare": 0.0
+  },
+  {
+   "bin": 10,
+   "drives": 87,
+   "days": 49,
+   "hours": 3.32,
+   "status": "supported",
+   "median": 54.0,
+   "ci": [
+    53.5,
+    54.75
+   ],
+   "share63p70": 0.005,
+   "shareOwnMax": 0.003,
+   "earlierShare": 0.071
+  },
+  {
+   "bin": 15,
+   "drives": 150,
+   "days": 74,
+   "hours": 6.48,
+   "status": "supported",
+   "median": 63.0,
+   "ci": [
+    62.25,
+    63.75
+   ],
+   "share63p70": 0.45,
+   "shareOwnMax": 0.323,
+   "earlierShare": 0.321
+  },
+  {
+   "bin": 20,
+   "drives": 146,
+   "days": 73,
+   "hours": 9.51,
+   "status": "supported",
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.973,
+   "shareOwnMax": 0.622,
+   "earlierShare": 0.433
+  },
+  {
+   "bin": 25,
+   "drives": 131,
+   "days": 59,
+   "hours": 11.09,
+   "status": "supported",
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "shareOwnMax": 0.481,
+   "earlierShare": 0.529
+  },
+  {
+   "bin": 30,
+   "drives": 134,
+   "days": 46,
+   "hours": 17.03,
+   "status": "supported",
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "shareOwnMax": 0.428,
+   "earlierShare": 0.579
+  },
+  {
+   "bin": 35,
+   "drives": 57,
+   "days": 25,
+   "hours": 8.18,
+   "status": "supported",
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "shareOwnMax": 0.407,
+   "earlierShare": 0.593
+  }
+ ],
+ "effectivelySingleEra_shownBins": {
+  "input": [
+   0,
+   5,
+   10
+  ],
+  "output": [
+   0,
+   5,
+   10
+  ]
+ },
+ "inputCellsWithData": 82,
+ "inputCellsShown": 56,
+ "ambiguities": "gap before/after sample drop (median differs <=0.25 kW, variant B in cells file); own-max population; quantile tie rule; first differing convention not yet known (no comparison made)",
+ "files": [
+  "C:/Users/AndriiKharyshyn/Downloads/X-Trail Investigation/Repo/xtrail-repo/analyses/M874_bms_audit_cells.json"
+ ]
+}

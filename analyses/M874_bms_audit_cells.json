@@ -1,0 +1,7073 @@
+{
+ "variant": "A",
+ "maxima_kW": {
+  "hp|input": 63.800000000000004,
+  "hp|output": 63.75,
+  "kW|input": 63.75,
+  "kW|output": 63.75
+ },
+ "droppedSeconds": {
+  "hp|input": 34974.595500000134,
+  "hp|output": 35654.58650000003,
+  "kW|input": 24280.842000000142,
+  "kW|output": 24780.766000000134
+ },
+ "rows": [
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.026217500000000452,
+   "seconds": 94.38300000000163,
+   "neffDays": 1.0,
+   "median": 33.25,
+   "ci": [
+    33.25,
+    33.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": -5,
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 33.25,
+    "ci": [
+     33.25,
+     33.25
+    ],
+    "hours": 0.026217500000000452
+   }
+  },
+  {
+   "drives": 14,
+   "days": 10,
+   "hours": 0.49994527777778686,
+   "seconds": 1799.8030000000326,
+   "neffDays": 7.627484035232373,
+   "median": 37.5,
+   "ci": [
+    36.0,
+    40.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": 0,
+   "status": "exploratory",
+   "variantB_gapsAfterDrop": {
+    "median": 37.5,
+    "ci": [
+     36.0,
+     40.0
+    ],
+    "hours": 0.5107452777777831
+   }
+  },
+  {
+   "drives": 47,
+   "days": 28,
+   "hours": 1.4699230555555551,
+   "seconds": 5291.722999999998,
+   "neffDays": 18.249633379651755,
+   "median": 43.75,
+   "ci": [
+    42.75,
+    45.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": 5,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 43.75,
+    "ci": [
+     42.75,
+     45.25
+    ],
+    "hours": 1.4801677777777817
+   }
+  },
+  {
+   "drives": 87,
+   "days": 49,
+   "hours": 3.324968194444457,
+   "seconds": 11969.885500000046,
+   "neffDays": 28.51476328653873,
+   "median": 54.0,
+   "ci": [
+    53.5,
+    54.75
+   ],
+   "share63p70": 0.004857272861966454,
+   "share63p70ci": [
+    0.0006286129571181475,
+    0.010917805181281458
+   ],
+   "shareOwnMax": 0.002725589981625127,
+   "shareOwnMaxci": [
+    0.0,
+    0.006129528636380059
+   ],
+   "earlierShare": 0.07089742002962217,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": 10,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 54.0,
+    "ci": [
+     53.5,
+     54.75
+    ],
+    "hours": 3.3626573611111277
+   }
+  },
+  {
+   "drives": 150,
+   "days": 74,
+   "hours": 6.4802177777777725,
+   "seconds": 23328.78399999998,
+   "neffDays": 47.56685457471627,
+   "median": 63.0,
+   "ci": [
+    62.25,
+    63.75
+   ],
+   "share63p70": 0.45026399575734455,
+   "share63p70ci": [
+    0.3976057370162128,
+    0.5022624682657972
+   ],
+   "shareOwnMax": 0.32287816630305394,
+   "shareOwnMaxci": [
+    0.2652360670331046,
+    0.37843318814615806
+   ],
+   "earlierShare": 0.3214667339712153,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": 15,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.0,
+    "ci": [
+     62.25,
+     63.75
+    ],
+    "hours": 6.623916249999996
+   }
+  },
+  {
+   "drives": 146,
+   "days": 73,
+   "hours": 9.510594861111121,
+   "seconds": 34238.141500000034,
+   "neffDays": 50.712941109104285,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.973471019155639,
+   "share63p70ci": [
+    0.9566353453101981,
+    0.985038621474285
+   ],
+   "shareOwnMax": 0.6218348767557951,
+   "shareOwnMaxci": [
+    0.494557065853613,
+    0.7341419228407015
+   ],
+   "earlierShare": 0.4331941469428194,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": 20,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 9.813077777777822
+   }
+  },
+  {
+   "drives": 131,
+   "days": 59,
+   "hours": 11.08555055555554,
+   "seconds": 39907.981999999945,
+   "neffDays": 41.359242666030674,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    0.9999999999999998,
+    1.0000000000000002
+   ],
+   "shareOwnMax": 0.48095765654099043,
+   "shareOwnMaxci": [
+    0.3214035975018999,
+    0.6321107354842717
+   ],
+   "earlierShare": 0.5292929244079536,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": 25,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 11.306359027777784
+   }
+  },
+  {
+   "drives": 134,
+   "days": 46,
+   "hours": 17.025163333333335,
+   "seconds": 61290.588,
+   "neffDays": 20.572145465279764,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    0.9999999999999998,
+    1.0000000000000002
+   ],
+   "shareOwnMax": 0.42778856192405645,
+   "shareOwnMaxci": [
+    0.18907818529803205,
+    0.6361303869172377
+   ],
+   "earlierShare": 0.5788749244826982,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": 30,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 17.49249944444447
+   }
+  },
+  {
+   "drives": 57,
+   "days": 25,
+   "hours": 8.177868055555518,
+   "seconds": 29440.324999999866,
+   "neffDays": 10.834964979114144,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.40739964657319544,
+   "shareOwnMaxci": [
+    0.10531752292744156,
+    0.688191976913641
+   ],
+   "earlierShare": 0.5926003534268045,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": 35,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 8.363344027777758
+   }
+  },
+  {
+   "drives": 9,
+   "days": 3,
+   "hours": 0.5262269444444448,
+   "seconds": 1894.4170000000013,
+   "neffDays": 2.0045277057902573,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.027453828803270578,
+   "shareOwnMaxci": [
+    0.0,
+    1.0
+   ],
+   "earlierShare": 0.9725461711967294,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": 40,
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.5262269444444448
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.0017437500000000404,
+   "seconds": 6.2775000000001455,
+   "neffDays": 1.0,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-66",
+   "bin": 45,
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.0017437500000000404
+   }
+  },
+  {
+   "drives": 2,
+   "days": 1,
+   "hours": 0.23723722222222224,
+   "seconds": 854.0540000000001,
+   "neffDays": 1.0,
+   "median": 9.75,
+   "ci": [
+    9.75,
+    9.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": -10,
+   "key": "-10|72-100",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 9.75,
+    "ci": [
+     9.75,
+     9.75
+    ],
+    "hours": 0.24284166666666554
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.014217777777778084,
+   "seconds": 51.184000000001106,
+   "neffDays": 1.0,
+   "median": 34.25,
+   "ci": [
+    34.25,
+    34.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": -5,
+   "key": "-5|55-60",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 34.25,
+    "ci": [
+     34.25,
+     34.25
+    ],
+    "hours": 0.014217777777778084
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.006027777777776969,
+   "seconds": 21.69999999999709,
+   "neffDays": 1.0,
+   "median": 32.5,
+   "ci": [
+    32.5,
+    32.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "60-63",
+   "bin": -5,
+   "key": "-5|60-63",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 32.5,
+    "ci": [
+     32.5,
+     32.5
+    ],
+    "hours": 0.006027777777776969
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.005971944444445399,
+   "seconds": 21.499000000003434,
+   "neffDays": 1.0,
+   "median": 30.0,
+   "ci": [
+    30.0,
+    30.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "63-66",
+   "bin": -5,
+   "key": "-5|63-66",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 30.0,
+    "ci": [
+     30.0,
+     30.0
+    ],
+    "hours": 0.005971944444445399
+   }
+  },
+  {
+   "drives": 3,
+   "days": 2,
+   "hours": 0.02913944444444496,
+   "seconds": 104.90200000000186,
+   "neffDays": 1.954908011726232,
+   "median": 18.0,
+   "ci": [
+    17.0,
+    26.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": -5,
+   "key": "-5|66-69",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 17.75,
+    "ci": [
+     17.0,
+     26.25
+    ],
+    "hours": 0.030323333333333518
+   }
+  },
+  {
+   "drives": 3,
+   "days": 2,
+   "hours": 0.06112388888888745,
+   "seconds": 220.04599999999482,
+   "neffDays": 1.8760034126121066,
+   "median": 16.5,
+   "ci": [
+    15.75,
+    23.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": -5,
+   "key": "-5|69-72",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 16.5,
+    "ci": [
+     15.75,
+     23.75
+    ],
+    "hours": 0.0601211111111085
+   }
+  },
+  {
+   "drives": 3,
+   "days": 2,
+   "hours": 0.10945500000000064,
+   "seconds": 394.0380000000023,
+   "neffDays": 1.1173258563892527,
+   "median": 12.5,
+   "ci": [
+    12.5,
+    22.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": -5,
+   "key": "-5|72-100",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 12.5,
+    "ci": [
+     12.5,
+     22.5
+    ],
+    "hours": 0.11079694444444511
+   }
+  },
+  {
+   "drives": 7,
+   "days": 6,
+   "hours": 0.09415166666666765,
+   "seconds": 338.94600000000355,
+   "neffDays": 4.904500962045459,
+   "median": 43.5,
+   "ci": [
+    41.0,
+    46.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "40-50",
+   "bin": 0,
+   "key": "0|40-50",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 43.5,
+    "ci": [
+     41.0,
+     46.75
+    ],
+    "hours": 0.09415166666666765
+   }
+  },
+  {
+   "drives": 9,
+   "days": 6,
+   "hours": 0.20671791666666245,
+   "seconds": 744.1844999999848,
+   "neffDays": 5.246724935507622,
+   "median": 41.0,
+   "ci": [
+    39.5,
+    44.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "50-55",
+   "bin": 0,
+   "key": "0|50-55",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 41.0,
+    "ci": [
+     39.5,
+     44.0
+    ],
+    "hours": 0.20791347222221804
+   }
+  },
+  {
+   "drives": 11,
+   "days": 8,
+   "hours": 0.25118972222222813,
+   "seconds": 904.2830000000213,
+   "neffDays": 6.167385644949186,
+   "median": 39.25,
+   "ci": [
+    37.5,
+    41.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": 0,
+   "key": "0|55-60",
+   "status": "exploratory",
+   "variantB_gapsAfterDrop": {
+    "median": 39.5,
+    "ci": [
+     37.5,
+     41.75
+    ],
+    "hours": 0.2563341666666707
+   }
+  },
+  {
+   "drives": 11,
+   "days": 9,
+   "hours": 0.12142027777778215,
+   "seconds": 437.11300000001575,
+   "neffDays": 7.343107711264107,
+   "median": 37.75,
+   "ci": [
+    35.0,
+    39.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "60-63",
+   "bin": 0,
+   "key": "0|60-63",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 37.75,
+    "ci": [
+     34.75,
+     39.25
+    ],
+    "hours": 0.12527250000000298
+   }
+  },
+  {
+   "drives": 10,
+   "days": 8,
+   "hours": 0.12733527777777656,
+   "seconds": 458.4069999999956,
+   "neffDays": 6.200203197218377,
+   "median": 33.75,
+   "ci": [
+    32.75,
+    36.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "63-66",
+   "bin": 0,
+   "key": "0|63-66",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 34.0,
+    "ci": [
+     32.75,
+     36.25
+    ],
+    "hours": 0.12913861111110944
+   }
+  },
+  {
+   "drives": 9,
+   "days": 7,
+   "hours": 0.1070158333333307,
+   "seconds": 385.2569999999905,
+   "neffDays": 4.65341953085771,
+   "median": 31.25,
+   "ci": [
+    30.75,
+    34.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": 0,
+   "key": "0|66-69",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 31.25,
+    "ci": [
+     30.75,
+     34.0
+    ],
+    "hours": 0.10790916666666413
+   }
+  },
+  {
+   "drives": 8,
+   "days": 6,
+   "hours": 0.0632738888888879,
+   "seconds": 227.78599999999642,
+   "neffDays": 4.097902060173589,
+   "median": 30.0,
+   "ci": [
+    27.0,
+    31.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": 0,
+   "key": "0|69-72",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 30.0,
+    "ci": [
+     27.0,
+     31.5
+    ],
+    "hours": 0.06487708333333153
+   }
+  },
+  {
+   "drives": 7,
+   "days": 5,
+   "hours": 0.35907222222222523,
+   "seconds": 1292.6600000000108,
+   "neffDays": 2.1004682660334626,
+   "median": 21.0,
+   "ci": [
+    20.0,
+    26.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": 0,
+   "key": "0|72-100",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 21.0,
+    "ci": [
+     20.0,
+     26.5
+    ],
+    "hours": 0.35907222222222523
+   }
+  },
+  {
+   "drives": 19,
+   "days": 17,
+   "hours": 0.30902361111110827,
+   "seconds": 1112.4849999999897,
+   "neffDays": 11.380325960191236,
+   "median": 52.25,
+   "ci": [
+    50.0,
+    59.75
+   ],
+   "share63p70": 0.05620300498432889,
+   "share63p70ci": [
+    0.0,
+    0.12486694876009222
+   ],
+   "shareOwnMax": 0.05620300498432889,
+   "shareOwnMaxci": [
+    0.0,
+    0.12486694876009222
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "40-50",
+   "bin": 5,
+   "key": "5|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 52.25,
+    "ci": [
+     50.0,
+     59.75
+    ],
+    "hours": 0.3122813888888868
+   }
+  },
+  {
+   "drives": 24,
+   "days": 21,
+   "hours": 0.5562852777777839,
+   "seconds": 2002.6270000000222,
+   "neffDays": 16.716293555377327,
+   "median": 51.75,
+   "ci": [
+    49.25,
+    54.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "50-55",
+   "bin": 5,
+   "key": "5|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 51.75,
+    "ci": [
+     49.25,
+     54.0
+    ],
+    "hours": 0.5581933333333392
+   }
+  },
+  {
+   "drives": 30,
+   "days": 22,
+   "hours": 0.6089558333333308,
+   "seconds": 2192.240999999991,
+   "neffDays": 16.176221087118392,
+   "median": 47.75,
+   "ci": [
+    45.25,
+    48.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": 5,
+   "key": "5|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 47.75,
+    "ci": [
+     45.25,
+     48.75
+    ],
+    "hours": 0.6114647222222205
+   }
+  },
+  {
+   "drives": 37,
+   "days": 26,
+   "hours": 0.43717638888888155,
+   "seconds": 1573.8349999999737,
+   "neffDays": 14.22342177618898,
+   "median": 44.0,
+   "ci": [
+    42.75,
+    44.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "60-63",
+   "bin": 5,
+   "key": "5|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 44.0,
+    "ci": [
+     42.75,
+     44.75
+    ],
+    "hours": 0.4385252777777714
+   }
+  },
+  {
+   "drives": 41,
+   "days": 26,
+   "hours": 0.42379083333334266,
+   "seconds": 1525.6470000000336,
+   "neffDays": 15.004510052318954,
+   "median": 40.5,
+   "ci": [
+    39.25,
+    41.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "63-66",
+   "bin": 5,
+   "key": "5|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 40.5,
+    "ci": [
+     39.5,
+     41.25
+    ],
+    "hours": 0.43017777777778976
+   }
+  },
+  {
+   "drives": 43,
+   "days": 24,
+   "hours": 0.4969377777777663,
+   "seconds": 1788.9759999999587,
+   "neffDays": 13.797042345883918,
+   "median": 38.5,
+   "ci": [
+    37.5,
+    39.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": 5,
+   "key": "5|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 38.25,
+    "ci": [
+     37.5,
+     39.25
+    ],
+    "hours": 0.4985755555555473
+   }
+  },
+  {
+   "drives": 45,
+   "days": 24,
+   "hours": 0.4781641666666635,
+   "seconds": 1721.3909999999887,
+   "neffDays": 13.72980902843419,
+   "median": 35.25,
+   "ci": [
+    34.0,
+    36.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": 5,
+   "key": "5|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 35.25,
+    "ci": [
+     34.243750000000006,
+     36.0
+    ],
+    "hours": 0.4797641666666631
+   }
+  },
+  {
+   "drives": 46,
+   "days": 23,
+   "hours": 3.218665416666675,
+   "seconds": 11587.19550000003,
+   "neffDays": 12.09905954594365,
+   "median": 25.25,
+   "ci": [
+    24.25,
+    26.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": 5,
+   "key": "5|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 25.25,
+    "ci": [
+     24.25,
+     26.25
+    ],
+    "hours": 3.2358395833333433
+   }
+  },
+  {
+   "drives": 37,
+   "days": 29,
+   "hours": 0.47588638888888557,
+   "seconds": 1713.190999999988,
+   "neffDays": 20.73710466276897,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9610066828508924,
+   "share63p70ci": [
+    0.9362579446558429,
+    0.9857539910689076
+   ],
+   "shareOwnMax": 0.9273933846255363,
+   "shareOwnMaxci": [
+    0.8464550385032948,
+    0.977887973981367
+   ],
+   "earlierShare": 0.23656906906469094,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "40-50",
+   "bin": 10,
+   "key": "10|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.4913458333333286
+   }
+  },
+  {
+   "drives": 56,
+   "days": 37,
+   "hours": 1.0431348611111158,
+   "seconds": 3755.2855000000163,
+   "neffDays": 30.318361865776605,
+   "median": 63.75,
+   "ci": [
+    63.0,
+    63.75
+   ],
+   "share63p70": 0.5230719475256864,
+   "share63p70ci": [
+    0.42707120863916836,
+    0.6200510398557965
+   ],
+   "shareOwnMax": 0.5069959394565257,
+   "shareOwnMaxci": [
+    0.41212338531660575,
+    0.6053195240140548
+   ],
+   "earlierShare": 0.17880078625180554,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "50-55",
+   "bin": 10,
+   "key": "10|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.0,
+     63.75
+    ],
+    "hours": 1.0644537500000044
+   }
+  },
+  {
+   "drives": 72,
+   "days": 42,
+   "hours": 1.3489184722222212,
+   "seconds": 4856.106499999996,
+   "neffDays": 25.382614795254955,
+   "median": 58.0,
+   "ci": [
+    57.25,
+    58.5
+   ],
+   "share63p70": 0.011972760482084985,
+   "share63p70ci": [
+    0.0016078163847369246,
+    0.026634327298030707
+   ],
+   "shareOwnMax": 0.0067183452422223495,
+   "shareOwnMaxci": [
+    0.0,
+    0.014218808546618788
+   ],
+   "earlierShare": 0.08826742164736424,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": 10,
+   "key": "10|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 58.0,
+    "ci": [
+     57.25,
+     58.5
+    ],
+    "hours": 1.3676056944444437
+   }
+  },
+  {
+   "drives": 78,
+   "days": 46,
+   "hours": 1.0218068055555594,
+   "seconds": 3678.5045000000136,
+   "neffDays": 27.095780878701003,
+   "median": 53.75,
+   "ci": [
+    53.25,
+    54.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.07581423374634512,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "60-63",
+   "bin": 10,
+   "key": "10|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 53.75,
+    "ci": [
+     53.25,
+     54.25
+    ],
+    "hours": 1.032514583333341
+   }
+  },
+  {
+   "drives": 75,
+   "days": 44,
+   "hours": 0.9542429166666766,
+   "seconds": 3435.274500000036,
+   "neffDays": 25.692050984260018,
+   "median": 49.75,
+   "ci": [
+    49.25,
+    50.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.04107823115736355,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "63-66",
+   "bin": 10,
+   "key": "10|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 49.75,
+    "ci": [
+     49.25,
+     50.25
+    ],
+    "hours": 0.9625370833333429
+   }
+  },
+  {
+   "drives": 79,
+   "days": 43,
+   "hours": 1.2202519444444457,
+   "seconds": 4392.907000000005,
+   "neffDays": 27.25836521547692,
+   "median": 46.5,
+   "ci": [
+    45.75,
+    47.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.030631424703504474,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": 10,
+   "key": "10|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 46.5,
+    "ci": [
+     45.75,
+     47.0
+    ],
+    "hours": 1.2335370833333323
+   }
+  },
+  {
+   "drives": 74,
+   "days": 37,
+   "hours": 1.1533783333333374,
+   "seconds": 4152.162000000015,
+   "neffDays": 25.143773041924444,
+   "median": 43.25,
+   "ci": [
+    42.75,
+    43.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.016601230876830887,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": 10,
+   "key": "10|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 43.25,
+    "ci": [
+     42.75,
+     43.75
+    ],
+    "hours": 1.1603598611111121
+   }
+  },
+  {
+   "drives": 84,
+   "days": 35,
+   "hours": 6.109517222222208,
+   "seconds": 21994.261999999948,
+   "neffDays": 21.68977538017603,
+   "median": 31.0,
+   "ci": [
+    30.0,
+    31.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.009693801046836304,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": 10,
+   "key": "10|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 31.0,
+    "ci": [
+     30.0,
+     31.75
+    ],
+    "hours": 6.143559444444434
+   }
+  },
+  {
+   "drives": 59,
+   "days": 47,
+   "hours": 0.7794949999999962,
+   "seconds": 2806.181999999986,
+   "neffDays": 30.61116740080743,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.6182879442602025,
+   "shareOwnMaxci": [
+    0.45179112618758965,
+    0.7874174690447842
+   ],
+   "earlierShare": 0.5803926830120151,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "40-50",
+   "bin": 15,
+   "key": "15|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.8056263888888922
+   }
+  },
+  {
+   "drives": 99,
+   "days": 63,
+   "hours": 1.7218605555555824,
+   "seconds": 6198.698000000097,
+   "neffDays": 41.70409172197377,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9848185860966266,
+   "share63p70ci": [
+    0.9733865496710087,
+    0.9939386449917967
+   ],
+   "shareOwnMax": 0.6890909994324631,
+   "shareOwnMaxci": [
+    0.5574540723718934,
+    0.8040120153206652
+   ],
+   "earlierShare": 0.44442187698126084,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "50-55",
+   "bin": 15,
+   "key": "15|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.7708943055555726
+   }
+  },
+  {
+   "drives": 119,
+   "days": 69,
+   "hours": 2.4909230555555406,
+   "seconds": 8967.322999999946,
+   "neffDays": 41.177565671804174,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.802073483914887,
+   "share63p70ci": [
+    0.7467717292774839,
+    0.8529116478040387
+   ],
+   "shareOwnMax": 0.5831170573425377,
+   "shareOwnMaxci": [
+    0.46898832021298054,
+    0.6852563808486415
+   ],
+   "earlierShare": 0.3919207549454873,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": 15,
+   "key": "15|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.5519747222222082
+   }
+  },
+  {
+   "drives": 124,
+   "days": 68,
+   "hours": 1.9236977777777782,
+   "seconds": 6925.312000000002,
+   "neffDays": 40.14074788787651,
+   "median": 62.5,
+   "ci": [
+    61.75,
+    63.25
+   ],
+   "share63p70": 0.3939020364714219,
+   "share63p70ci": [
+    0.33052256790496054,
+    0.4623483085140057
+   ],
+   "shareOwnMax": 0.2715648045893113,
+   "shareOwnMaxci": [
+    0.2085558402287379,
+    0.3346556113447591
+   ],
+   "earlierShare": 0.32010160697452966,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "60-63",
+   "bin": 15,
+   "key": "15|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 62.5,
+    "ci": [
+     61.75,
+     63.25
+    ],
+    "hours": 1.9668569444444473
+   }
+  },
+  {
+   "drives": 116,
+   "days": 65,
+   "hours": 2.065596944444454,
+   "seconds": 7436.149000000034,
+   "neffDays": 39.2790815026605,
+   "median": 59.25,
+   "ci": [
+    58.5,
+    59.75
+   ],
+   "share63p70": 0.07850367172577737,
+   "share63p70ci": [
+    0.050542405811440705,
+    0.11004570300922004
+   ],
+   "shareOwnMax": 0.056841921806566484,
+   "shareOwnMaxci": [
+    0.0318722270954008,
+    0.0840101494255586
+   ],
+   "earlierShare": 0.2377769057612919,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "63-66",
+   "bin": 15,
+   "key": "15|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 59.25,
+    "ci": [
+     58.75,
+     59.75
+    ],
+    "hours": 2.10508458333334
+   }
+  },
+  {
+   "drives": 119,
+   "days": 61,
+   "hours": 2.1389688888888543,
+   "seconds": 7700.287999999875,
+   "neffDays": 36.70909074962133,
+   "median": 54.75,
+   "ci": [
+    54.0,
+    55.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.16297572246648667,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": 15,
+   "key": "15|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 54.75,
+    "ci": [
+     54.0,
+     55.5
+    ],
+    "hours": 2.1789747222221876
+   }
+  },
+  {
+   "drives": 102,
+   "days": 49,
+   "hours": 1.964315416666699,
+   "seconds": 7071.535500000116,
+   "neffDays": 28.14262751841199,
+   "median": 50.5,
+   "ci": [
+    49.5,
+    51.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.13643168446230405,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": 15,
+   "key": "15|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 50.5,
+    "ci": [
+     49.5,
+     51.75
+    ],
+    "hours": 2.010611250000037
+   }
+  },
+  {
+   "drives": 86,
+   "days": 44,
+   "hours": 4.799214027777768,
+   "seconds": 17277.170499999964,
+   "neffDays": 27.172638293873334,
+   "median": 40.0,
+   "ci": [
+    39.0,
+    41.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.19536448401664042,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": 15,
+   "key": "15|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 40.0,
+    "ci": [
+     39.0,
+     41.0
+    ],
+    "hours": 4.9083697222222265
+   }
+  },
+  {
+   "drives": 39,
+   "days": 33,
+   "hours": 0.45124999999999493,
+   "seconds": 1624.4999999999818,
+   "neffDays": 20.203160738582906,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.3538042474607573,
+   "shareOwnMaxci": [
+    0.1811171450528674,
+    0.5651779414076488
+   ],
+   "earlierShare": 0.6605047706986737,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "40-50",
+   "bin": 20,
+   "key": "20|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.4645811111111056
+   }
+  },
+  {
+   "drives": 90,
+   "days": 54,
+   "hours": 1.984236944444484,
+   "seconds": 7143.2530000001425,
+   "neffDays": 35.60224000126087,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.5342820700876777,
+   "shareOwnMaxci": [
+    0.3658677686973147,
+    0.6916749345626031
+   ],
+   "earlierShare": 0.5029830246807725,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "50-55",
+   "bin": 20,
+   "key": "20|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.0510941666666866
+   }
+  },
+  {
+   "drives": 112,
+   "days": 62,
+   "hours": 3.609421111111051,
+   "seconds": 12993.915999999783,
+   "neffDays": 40.3694170360871,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.565560028247065,
+   "shareOwnMaxci": [
+    0.41424434019906936,
+    0.7051662217078941
+   ],
+   "earlierShare": 0.49403355385705267,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": 20,
+   "key": "20|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.7468143055555205
+   }
+  },
+  {
+   "drives": 128,
+   "days": 68,
+   "hours": 2.77432486111115,
+   "seconds": 9987.56950000014,
+   "neffDays": 45.52598265174551,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9864271282417566,
+   "share63p70ci": [
+    0.9774045790332959,
+    0.9934631000411771
+   ],
+   "shareOwnMax": 0.6390692950872547,
+   "shareOwnMaxci": [
+    0.5002225839831004,
+    0.7562622922324929
+   ],
+   "earlierShare": 0.44306139747012907,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "60-63",
+   "bin": 20,
+   "key": "20|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.854362777777823
+   }
+  },
+  {
+   "drives": 114,
+   "days": 68,
+   "hours": 3.1268488888889205,
+   "seconds": 11256.656000000114,
+   "neffDays": 44.04375844406388,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9313523483350679,
+   "share63p70ci": [
+    0.8883984541818567,
+    0.9615917007452819
+   ],
+   "shareOwnMax": 0.6715033310070057,
+   "shareOwnMaxci": [
+    0.5467266441404073,
+    0.7683161218969562
+   ],
+   "earlierShare": 0.35421047778310055,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "63-66",
+   "bin": 20,
+   "key": "20|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.211900694444479
+   }
+  },
+  {
+   "drives": 97,
+   "days": 59,
+   "hours": 2.9844988888888806,
+   "seconds": 10744.19599999997,
+   "neffDays": 37.025076259108175,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.6548028349445632,
+   "share63p70ci": [
+    0.5728202186669934,
+    0.7226751431821561
+   ],
+   "shareOwnMax": 0.4394944954466634,
+   "shareOwnMaxci": [
+    0.31651699703843744,
+    0.5447026272650677
+   ],
+   "earlierShare": 0.3779787710499688,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": 20,
+   "key": "20|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.0502806944444285
+   }
+  },
+  {
+   "drives": 84,
+   "days": 53,
+   "hours": 2.5278852777777705,
+   "seconds": 9100.386999999973,
+   "neffDays": 30.52451731495034,
+   "median": 60.5,
+   "ci": [
+    59.5,
+    61.75
+   ],
+   "share63p70": 0.2842652735537406,
+   "share63p70ci": [
+    0.19603289226838716,
+    0.3796611227112789
+   ],
+   "shareOwnMax": 0.16522616016219252,
+   "shareOwnMaxci": [
+    0.0956511788310503,
+    0.23305622546287566
+   ],
+   "earlierShare": 0.3441330571985586,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": 20,
+   "key": "20|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 60.5,
+    "ci": [
+     59.5,
+     61.75
+    ],
+    "hours": 2.582870277777776
+   }
+  },
+  {
+   "drives": 61,
+   "days": 40,
+   "hours": 1.9159820833333272,
+   "seconds": 6897.535499999978,
+   "neffDays": 18.293122116817464,
+   "median": 49.0,
+   "ci": [
+    46.5,
+    52.25
+   ],
+   "share63p70": 0.01316383221224438,
+   "share63p70ci": [
+    0.0019259594915672364,
+    0.030539204720906855
+   ],
+   "shareOwnMax": 0.008564653273623338,
+   "shareOwnMaxci": [
+    0.0,
+    0.023832614225348717
+   ],
+   "earlierShare": 0.3384822013601761,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": 20,
+   "key": "20|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 49.0,
+    "ci": [
+     46.5,
+     52.25
+    ],
+    "hours": 1.9624141666666608
+   }
+  },
+  {
+   "drives": 52,
+   "days": 29,
+   "hours": 0.7257480555555563,
+   "seconds": 2612.693000000003,
+   "neffDays": 16.456843350841037,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.23196487302564656,
+   "shareOwnMaxci": [
+    0.06458545322783892,
+    0.45256677759780556
+   ],
+   "earlierShare": 0.7680351269743535,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "40-50",
+   "bin": 25,
+   "key": "25|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.7417941666666603
+   }
+  },
+  {
+   "drives": 91,
+   "days": 46,
+   "hours": 2.652670555555554,
+   "seconds": 9549.613999999994,
+   "neffDays": 29.755089960787252,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.3522977996806964,
+   "shareOwnMaxci": [
+    0.2016314608985275,
+    0.5296653609307772
+   ],
+   "earlierShare": 0.6477022003193036,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "50-55",
+   "bin": 25,
+   "key": "25|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.7055598611111145
+   }
+  },
+  {
+   "drives": 117,
+   "days": 56,
+   "hours": 4.343621388888873,
+   "seconds": 15637.036999999942,
+   "neffDays": 34.69776574691224,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.4094970166023142,
+   "shareOwnMaxci": [
+    0.2587461646321492,
+    0.5719862793586363
+   ],
+   "earlierShare": 0.5920131160398227,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": 25,
+   "key": "25|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 4.430642222222222
+   }
+  },
+  {
+   "drives": 118,
+   "days": 57,
+   "hours": 3.2505287500000195,
+   "seconds": 11701.90350000007,
+   "neffDays": 37.62095763290016,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.4997564712441985,
+   "shareOwnMaxci": [
+    0.3372408411680574,
+    0.6573426315277214
+   ],
+   "earlierShare": 0.5104087980216095,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "60-63",
+   "bin": 25,
+   "key": "25|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.3135952777777997
+   }
+  },
+  {
+   "drives": 99,
+   "days": 55,
+   "hours": 3.491400416666649,
+   "seconds": 12569.041499999936,
+   "neffDays": 36.040342882285174,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.5523593425958447,
+   "shareOwnMaxci": [
+    0.3844228398736974,
+    0.7004442942075185
+   ],
+   "earlierShare": 0.4688445813469635,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "63-66",
+   "bin": 25,
+   "key": "25|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.562121527777762
+   }
+  },
+  {
+   "drives": 76,
+   "days": 46,
+   "hours": 3.0159787499999897,
+   "seconds": 10857.523499999963,
+   "neffDays": 33.13411143211053,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9988174098817282,
+   "share63p70ci": [
+    0.996134500724395,
+    1.0
+   ],
+   "shareOwnMax": 0.5486397519655404,
+   "shareOwnMaxci": [
+    0.37920864188368053,
+    0.7083753929529394
+   ],
+   "earlierShare": 0.4972660201932782,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": 25,
+   "key": "25|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.082598749999982
+   }
+  },
+  {
+   "drives": 67,
+   "days": 44,
+   "hours": 1.8140227777777576,
+   "seconds": 6530.481999999927,
+   "neffDays": 26.678249307161565,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.975441016451772,
+   "share63p70ci": [
+    0.9389074951258849,
+    0.9961706191596005
+   ],
+   "shareOwnMax": 0.4796197279159558,
+   "shareOwnMaxci": [
+    0.2910342373576198,
+    0.6700665565644598
+   ],
+   "earlierShare": 0.5804767550082743,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": 25,
+   "key": "25|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.846449999999975
+   }
+  },
+  {
+   "drives": 43,
+   "days": 34,
+   "hours": 0.82342111111113,
+   "seconds": 2964.316000000068,
+   "neffDays": 21.564820972770104,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.7774822252418357,
+   "share63p70ci": [
+    0.6915836706725469,
+    0.8670021993677708
+   ],
+   "shareOwnMax": 0.31728162584555314,
+   "shareOwnMaxci": [
+    0.1729910609702108,
+    0.4961685069577695
+   ],
+   "earlierShare": 0.6709888554391659,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": 25,
+   "key": "25|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.8414930555555747
+   }
+  },
+  {
+   "drives": 35,
+   "days": 22,
+   "hours": 0.4924370833333352,
+   "seconds": 1772.7735000000066,
+   "neffDays": 14.001018506027119,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.16318412927539477,
+   "shareOwnMaxci": [
+    0.021697789274213085,
+    0.35230452174275567
+   ],
+   "earlierShare": 0.8368158707246053,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "40-50",
+   "bin": 30,
+   "key": "30|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.5016320833333511
+   }
+  },
+  {
+   "drives": 76,
+   "days": 38,
+   "hours": 2.860072777777784,
+   "seconds": 10296.262000000022,
+   "neffDays": 21.651059613333636,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.24444215774618297,
+   "shareOwnMaxci": [
+    0.09829323408221734,
+    0.42982349560900873
+   ],
+   "earlierShare": 0.7555578422538171,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "50-55",
+   "bin": 30,
+   "key": "30|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.9307083333333375
+   }
+  },
+  {
+   "drives": 107,
+   "days": 45,
+   "hours": 4.896716111111103,
+   "seconds": 17628.17799999997,
+   "neffDays": 25.57654399522809,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.31679357333469416,
+   "shareOwnMaxci": [
+    0.14256276993744682,
+    0.5039725007443636
+   ],
+   "earlierShare": 0.6965561897548322,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": 30,
+   "key": "30|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 5.047356111111097
+   }
+  },
+  {
+   "drives": 114,
+   "days": 45,
+   "hours": 5.993482361111116,
+   "seconds": 21576.53650000002,
+   "neffDays": 13.418236613704211,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.5132631458250893,
+   "shareOwnMaxci": [
+    0.20339807158012188,
+    0.7303741251761278
+   ],
+   "earlierShare": 0.49115948243130375,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "60-63",
+   "bin": 30,
+   "key": "30|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 6.156145000000017
+   }
+  },
+  {
+   "drives": 105,
+   "days": 38,
+   "hours": 6.134964861111116,
+   "seconds": 22085.873500000016,
+   "neffDays": 20.21617389457173,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.4328775133118425,
+   "shareOwnMaxci": [
+    0.18670142253472596,
+    0.6376526002107997
+   ],
+   "earlierShare": 0.5706383992464723,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "63-66",
+   "bin": 30,
+   "key": "30|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 6.288998333333356
+   }
+  },
+  {
+   "drives": 94,
+   "days": 38,
+   "hours": 5.303778888888919,
+   "seconds": 19093.60400000011,
+   "neffDays": 21.76546199515737,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.38967389289104754,
+   "shareOwnMaxci": [
+    0.1639989924853076,
+    0.5916335906179028
+   ],
+   "earlierShare": 0.6127686527907422,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": 30,
+   "key": "30|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 5.424243333333379
+   }
+  },
+  {
+   "drives": 75,
+   "days": 36,
+   "hours": 3.1114536111110747,
+   "seconds": 11201.23299999987,
+   "neffDays": 18.61448013789349,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.41269429892227505,
+   "shareOwnMaxci": [
+    0.16608250256467827,
+    0.6360244226283658
+   ],
+   "earlierShare": 0.5915977285714841,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": 30,
+   "key": "30|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.1817468055555147
+   }
+  },
+  {
+   "drives": 51,
+   "days": 27,
+   "hours": 1.3435597222222289,
+   "seconds": 4836.815000000024,
+   "neffDays": 13.315987142851833,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9162407493360782,
+   "share63p70ci": [
+    0.8515785021307981,
+    0.9588523916656354
+   ],
+   "shareOwnMax": 0.40850166897017426,
+   "shareOwnMaxci": [
+    0.09540061495824101,
+    0.6495567165396445
+   ],
+   "earlierShare": 0.582651807025909,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": 30,
+   "key": "30|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.3794294444444595
+   }
+  },
+  {
+   "drives": 8,
+   "days": 5,
+   "hours": 0.10929027777777972,
+   "seconds": 393.445000000007,
+   "neffDays": 2.4079361957488996,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "40-50",
+   "bin": 35,
+   "key": "35|40-50",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.10929027777777972
+   }
+  },
+  {
+   "drives": 22,
+   "days": 11,
+   "hours": 0.6453151388888839,
+   "seconds": 2323.134499999982,
+   "neffDays": 6.345513604734722,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.08395854824591681,
+   "shareOwnMaxci": [
+    0.0,
+    0.2868468242018682
+   ],
+   "earlierShare": 0.9160414517540832,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "50-55",
+   "bin": 35,
+   "key": "35|50-55",
+   "status": "exploratory",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.6461462499999945
+   }
+  },
+  {
+   "drives": 45,
+   "days": 20,
+   "hours": 1.9506718055555505,
+   "seconds": 7022.418499999982,
+   "neffDays": 10.056179340923357,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.3023369370538093,
+   "shareOwnMaxci": [
+    0.028917821926371278,
+    0.6104179839778958
+   ],
+   "earlierShare": 0.6976630629461906,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": 35,
+   "key": "35|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.9855972222222256
+   }
+  },
+  {
+   "drives": 47,
+   "days": 21,
+   "hours": 2.699933333333335,
+   "seconds": 9719.760000000006,
+   "neffDays": 10.075039250254301,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.4167183654740444,
+   "shareOwnMaxci": [
+    0.10396446749597063,
+    0.7134694014291989
+   ],
+   "earlierShare": 0.5832816345259556,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "60-63",
+   "bin": 35,
+   "key": "35|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.762742222222226
+   }
+  },
+  {
+   "drives": 52,
+   "days": 25,
+   "hours": 3.527262916666633,
+   "seconds": 12698.146499999879,
+   "neffDays": 10.172899837077399,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.4583691801004194,
+   "shareOwnMaxci": [
+    0.12051051037112566,
+    0.7349571439013232
+   ],
+   "earlierShare": 0.5416308198995806,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "63-66",
+   "bin": 35,
+   "key": "35|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.6150045833333073
+   }
+  },
+  {
+   "drives": 50,
+   "days": 25,
+   "hours": 3.719552500000008,
+   "seconds": 13390.389000000028,
+   "neffDays": 9.995312414651584,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.49405428027520243,
+   "shareOwnMaxci": [
+    0.14378048036982546,
+    0.759334394060989
+   ],
+   "earlierShare": 0.5059457197247976,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": 35,
+   "key": "35|66-69",
+   "status": "exploratory",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.821940972222229
+   }
+  },
+  {
+   "drives": 44,
+   "days": 23,
+   "hours": 2.019338333333334,
+   "seconds": 7269.618000000002,
+   "neffDays": 10.646852857845127,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.48890409372266874,
+   "shareOwnMaxci": [
+    0.12116817599840132,
+    0.756305813136636
+   ],
+   "earlierShare": 0.5110959062773313,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": 35,
+   "key": "35|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.066301527777791
+   }
+  },
+  {
+   "drives": 29,
+   "days": 18,
+   "hours": 0.6897966666666505,
+   "seconds": 2483.267999999942,
+   "neffDays": 9.42032243871463,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9653291549683811,
+   "share63p70ci": [
+    0.9249870438168634,
+    1.0
+   ],
+   "shareOwnMax": 0.42241191848805193,
+   "shareOwnMaxci": [
+    0.09372667458386956,
+    0.7044667039793304
+   ],
+   "earlierShare": 0.5619542473869156,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": 35,
+   "key": "35|72-100",
+   "status": "exploratory",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.7088127777777572
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.036615833333336116,
+   "seconds": 131.81700000001,
+   "neffDays": 1.0,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "40-50",
+   "bin": 40,
+   "key": "40|40-50",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.036615833333336116
+   }
+  },
+  {
+   "drives": 5,
+   "days": 4,
+   "hours": 0.08282750000000406,
+   "seconds": 298.17900000001464,
+   "neffDays": 1.2907837039813164,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "50-55",
+   "bin": 40,
+   "key": "40|50-55",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.08282750000000406
+   }
+  },
+  {
+   "drives": 6,
+   "days": 3,
+   "hours": 0.17695999999999912,
+   "seconds": 637.0559999999969,
+   "neffDays": 1.865587571724715,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.08163960468154405,
+   "shareOwnMaxci": [
+    0.0,
+    1.0
+   ],
+   "earlierShare": 0.9183603953184559,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": 40,
+   "key": "40|55-60",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.17695999999999912
+   }
+  },
+  {
+   "drives": 5,
+   "days": 2,
+   "hours": 0.22352583333333517,
+   "seconds": 804.6930000000066,
+   "neffDays": 1.9206350264451648,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "60-63",
+   "bin": 40,
+   "key": "40|60-63",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.22352583333333517
+   }
+  },
+  {
+   "drives": 7,
+   "days": 2,
+   "hours": 0.12574111111111053,
+   "seconds": 452.66799999999785,
+   "neffDays": 1.9888116820963284,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "63-66",
+   "bin": 40,
+   "key": "40|63-66",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.12574111111111053
+   }
+  },
+  {
+   "drives": 7,
+   "days": 3,
+   "hours": 0.16705069444444537,
+   "seconds": 601.3825000000033,
+   "neffDays": 2.311157041237589,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": 40,
+   "key": "40|66-69",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.16705069444444537
+   }
+  },
+  {
+   "drives": 7,
+   "days": 3,
+   "hours": 0.08666722222222234,
+   "seconds": 312.0020000000004,
+   "neffDays": 2.0404716928306015,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": 40,
+   "key": "40|69-72",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.08666722222222234
+   }
+  },
+  {
+   "drives": 4,
+   "days": 2,
+   "hours": 0.030488055555554942,
+   "seconds": 109.75699999999779,
+   "neffDays": 1.3328170574050622,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "72-100",
+   "bin": 40,
+   "key": "40|72-100",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.030488055555554942
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.0017437500000000404,
+   "seconds": 6.2775000000001455,
+   "neffDays": 1.0,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "55-60",
+   "bin": 45,
+   "key": "45|55-60",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.0017437500000000404
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.0023786111111096238,
+   "seconds": 8.562999999994645,
+   "neffDays": 1.0,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "66-69",
+   "bin": 45,
+   "key": "45|66-69",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.0023786111111096238
+   }
+  },
+  {
+   "drives": 2,
+   "days": 1,
+   "hours": 0.003875277777777026,
+   "seconds": 13.950999999997293,
+   "neffDays": 1.0,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "input",
+   "soc": "69-72",
+   "bin": 45,
+   "key": "45|69-72",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.003875277777777026
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.026220833333334467,
+   "seconds": 94.39500000000407,
+   "neffDays": 1.0,
+   "median": 41.0,
+   "ci": [
+    41.0,
+    41.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": -5,
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 41.0,
+    "ci": [
+     41.0,
+     41.0
+    ],
+    "hours": 0.026220833333334467
+   }
+  },
+  {
+   "drives": 14,
+   "days": 10,
+   "hours": 0.4999313888888941,
+   "seconds": 1799.7530000000188,
+   "neffDays": 7.627161994438842,
+   "median": 49.0,
+   "ci": [
+    47.5,
+    50.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": 0,
+   "status": "exploratory",
+   "variantB_gapsAfterDrop": {
+    "median": 49.0,
+    "ci": [
+     47.5,
+     50.0
+    ],
+    "hours": 0.5107104166666714
+   }
+  },
+  {
+   "drives": 47,
+   "days": 28,
+   "hours": 1.4697127777777799,
+   "seconds": 5290.966000000008,
+   "neffDays": 18.248132635735207,
+   "median": 57.0,
+   "ci": [
+    56.25,
+    58.25
+   ],
+   "share63p70": 0.02473102265257807,
+   "share63p70ci": [
+    0.011082240282487594,
+    0.03836531192937476
+   ],
+   "shareOwnMax": 0.02473102265257807,
+   "shareOwnMaxci": [
+    0.011082240282487594,
+    0.03836531192937476
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": 5,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 57.25,
+    "ci": [
+     56.25,
+     58.25
+    ],
+    "hours": 1.4799552777777818
+   }
+  },
+  {
+   "drives": 86,
+   "days": 49,
+   "hours": 3.318477638888898,
+   "seconds": 11946.519500000033,
+   "neffDays": 28.499695136071193,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.5713426408419651,
+   "share63p70ci": [
+    0.508218074695256,
+    0.6363965839674828
+   ],
+   "shareOwnMax": 0.5713426408419651,
+   "shareOwnMaxci": [
+    0.508218074695256,
+    0.6363965839674828
+   ],
+   "earlierShare": 0.07191952434346965,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": 10,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.3562311111111227
+   }
+  },
+  {
+   "drives": 151,
+   "days": 74,
+   "hours": 6.473533888888871,
+   "seconds": 23304.721999999936,
+   "neffDays": 47.46078562233965,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9913877110398482,
+   "share63p70ci": [
+    0.9788862293687441,
+    0.9988204696332449
+   ],
+   "shareOwnMax": 0.9913877110398482,
+   "shareOwnMaxci": [
+    0.9788862293687441,
+    0.9988204696332449
+   ],
+   "earlierShare": 0.3187091010997685,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": 15,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 6.614706249999962
+   }
+  },
+  {
+   "drives": 146,
+   "days": 73,
+   "hours": 9.483910694444399,
+   "seconds": 34142.078499999836,
+   "neffDays": 50.68327212838604,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.4332519767359798,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": 20,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 9.787806944444384
+   }
+  },
+  {
+   "drives": 132,
+   "days": 59,
+   "hours": 11.052837500000026,
+   "seconds": 39790.21500000009,
+   "neffDays": 41.255560045507096,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5282299429646203,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": 25,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 11.27340069444442
+   }
+  },
+  {
+   "drives": 134,
+   "days": 46,
+   "hours": 16.998741805555568,
+   "seconds": 61195.47050000004,
+   "neffDays": 20.523228343819596,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5789950254569941,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": 30,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 17.469463333333373
+   }
+  },
+  {
+   "drives": 58,
+   "days": 25,
+   "hours": 8.144820555555537,
+   "seconds": 29321.35399999993,
+   "neffDays": 10.832921558497578,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5938501509855245,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": 35,
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 8.33072097222219
+   }
+  },
+  {
+   "drives": 9,
+   "days": 3,
+   "hours": 0.5261858333333355,
+   "seconds": 1894.2690000000075,
+   "neffDays": 2.004513128798608,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.9725440262180265,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": 40,
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.5261858333333355
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.0017437500000000404,
+   "seconds": 6.2775000000001455,
+   "neffDays": 1.0,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-66",
+   "bin": 45,
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.0017437500000000404
+   }
+  },
+  {
+   "drives": 2,
+   "days": 1,
+   "hours": 0.23421416666666522,
+   "seconds": 843.1709999999948,
+   "neffDays": 1.0,
+   "median": 37.25,
+   "ci": [
+    37.25,
+    37.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": -10,
+   "key": "-10|72-100",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 37.25,
+    "ci": [
+     37.25,
+     37.25
+    ],
+    "hours": 0.24122513888888839
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.014220833333333252,
+   "seconds": 51.19499999999971,
+   "neffDays": 1.0,
+   "median": 40.5,
+   "ci": [
+    40.5,
+    40.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": -5,
+   "key": "-5|55-60",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 40.5,
+    "ci": [
+     40.5,
+     40.5
+    ],
+    "hours": 0.014220833333333252
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.006028333333334659,
+   "seconds": 21.702000000004773,
+   "neffDays": 1.0,
+   "median": 41.0,
+   "ci": [
+    41.0,
+    41.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "60-63",
+   "bin": -5,
+   "key": "-5|60-63",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 41.0,
+    "ci": [
+     41.0,
+     41.0
+    ],
+    "hours": 0.006028333333334659
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.005971666666666553,
+   "seconds": 21.497999999999593,
+   "neffDays": 1.0,
+   "median": 41.75,
+   "ci": [
+    41.75,
+    41.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "63-66",
+   "bin": -5,
+   "key": "-5|63-66",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 41.75,
+    "ci": [
+     41.75,
+     41.75
+    ],
+    "hours": 0.005971666666666553
+   }
+  },
+  {
+   "drives": 3,
+   "days": 2,
+   "hours": 0.029139999999998608,
+   "seconds": 104.903999999995,
+   "neffDays": 1.9547768157690861,
+   "median": 35.25,
+   "ci": [
+    34.25,
+    45.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": -5,
+   "key": "-5|66-69",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 35.0,
+    "ci": [
+     34.25,
+     45.0
+    ],
+    "hours": 0.030314166666664984
+   }
+  },
+  {
+   "drives": 3,
+   "days": 2,
+   "hours": 0.06113583333333332,
+   "seconds": 220.08899999999994,
+   "neffDays": 1.875855603963756,
+   "median": 35.25,
+   "ci": [
+    34.75,
+    46.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": -5,
+   "key": "-5|69-72",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 35.25,
+    "ci": [
+     34.5,
+     46.5
+    ],
+    "hours": 0.0601019444444445
+   }
+  },
+  {
+   "drives": 3,
+   "days": 2,
+   "hours": 0.10642611111111364,
+   "seconds": 383.1340000000091,
+   "neffDays": 1.1206153784497395,
+   "median": 45.75,
+   "ci": [
+    45.75,
+    48.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": -5,
+   "key": "-5|72-100",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 45.75,
+    "ci": [
+     45.75,
+     48.0
+    ],
+    "hours": 0.10775666666666944
+   }
+  },
+  {
+   "drives": 7,
+   "days": 6,
+   "hours": 0.09415083333333213,
+   "seconds": 338.94299999999566,
+   "neffDays": 4.904553358787249,
+   "median": 43.0,
+   "ci": [
+    39.75,
+    44.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "40-50",
+   "bin": 0,
+   "key": "0|40-50",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 43.0,
+    "ci": [
+     39.75,
+     44.75
+    ],
+    "hours": 0.09415083333333213
+   }
+  },
+  {
+   "drives": 9,
+   "days": 6,
+   "hours": 0.2067066666666647,
+   "seconds": 744.143999999993,
+   "neffDays": 5.246757118270493,
+   "median": 44.5,
+   "ci": [
+    43.5,
+    47.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "50-55",
+   "bin": 0,
+   "key": "0|50-55",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 44.5,
+    "ci": [
+     43.5,
+     47.5
+    ],
+    "hours": 0.20790083333333112
+   }
+  },
+  {
+   "drives": 11,
+   "days": 8,
+   "hours": 0.2511666666666719,
+   "seconds": 904.2000000000189,
+   "neffDays": 6.166251300689692,
+   "median": 47.0,
+   "ci": [
+    44.5,
+    49.0
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": 0,
+   "key": "0|55-60",
+   "status": "exploratory",
+   "variantB_gapsAfterDrop": {
+    "median": 47.0,
+    "ci": [
+     44.5,
+     49.0
+    ],
+    "hours": 0.2562958333333376
+   }
+  },
+  {
+   "drives": 11,
+   "days": 9,
+   "hours": 0.12140638888888539,
+   "seconds": 437.06299999998737,
+   "neffDays": 7.34335711629542,
+   "median": 50.0,
+   "ci": [
+    48.75,
+    50.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "60-63",
+   "bin": 0,
+   "key": "0|60-63",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 50.0,
+    "ci": [
+     48.75,
+     50.25
+    ],
+    "hours": 0.12527624999999615
+   }
+  },
+  {
+   "drives": 10,
+   "days": 8,
+   "hours": 0.12735833333333682,
+   "seconds": 458.4900000000125,
+   "neffDays": 6.201282752045607,
+   "median": 51.5,
+   "ci": [
+    49.0,
+    53.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "63-66",
+   "bin": 0,
+   "key": "0|63-66",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 51.5,
+    "ci": [
+     49.25,
+     53.25
+    ],
+    "hours": 0.12913833333333766
+   }
+  },
+  {
+   "drives": 9,
+   "days": 7,
+   "hours": 0.10698527777777903,
+   "seconds": 385.1470000000045,
+   "neffDays": 4.652008132125892,
+   "median": 52.75,
+   "ci": [
+    49.75,
+    53.5
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": 0,
+   "key": "0|66-69",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 52.75,
+    "ci": [
+     50.0,
+     53.5
+    ],
+    "hours": 0.10787527777777844
+   }
+  },
+  {
+   "drives": 8,
+   "days": 6,
+   "hours": 0.06327666666666573,
+   "seconds": 227.79599999999664,
+   "neffDays": 4.098637307036954,
+   "median": 55.5,
+   "ci": [
+    54.75,
+    58.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": 0,
+   "key": "0|69-72",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 55.5,
+    "ci": [
+     54.75,
+     58.25
+    ],
+    "hours": 0.06488805555555448
+   }
+  },
+  {
+   "drives": 7,
+   "days": 5,
+   "hours": 0.3590411111111118,
+   "seconds": 1292.5480000000025,
+   "neffDays": 2.1003733418663333,
+   "median": 63.25,
+   "ci": [
+    61.0,
+    63.75
+   ],
+   "share63p70": 0.44093991093560686,
+   "share63p70ci": [
+    0.032335715198315476,
+    0.5703376940557607
+   ],
+   "shareOwnMax": 0.44093991093560686,
+   "shareOwnMaxci": [
+    0.032335715198315476,
+    0.5703376940557607
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": 0,
+   "key": "0|72-100",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.25,
+    "ci": [
+     61.0,
+     63.75
+    ],
+    "hours": 0.3590411111111118
+   }
+  },
+  {
+   "drives": 19,
+   "days": 17,
+   "hours": 0.30903333333333244,
+   "seconds": 1112.5199999999968,
+   "neffDays": 11.38065849062021,
+   "median": 50.0,
+   "ci": [
+    48.5,
+    56.25
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "40-50",
+   "bin": 5,
+   "key": "5|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 50.0,
+    "ci": [
+     48.75,
+     56.25
+    ],
+    "hours": 0.3122937499999989
+   }
+  },
+  {
+   "drives": 24,
+   "days": 21,
+   "hours": 0.5590044444444437,
+   "seconds": 2012.4159999999974,
+   "neffDays": 16.717158626440707,
+   "median": 55.0,
+   "ci": [
+    53.0,
+    56.75
+   ],
+   "share63p70": 0.0,
+   "share63p70ci": [
+    0.0,
+    0.0
+   ],
+   "shareOwnMax": 0.0,
+   "shareOwnMaxci": [
+    0.0,
+    0.0
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "50-55",
+   "bin": 5,
+   "key": "5|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 55.0,
+    "ci": [
+     53.0,
+     56.75
+    ],
+    "hours": 0.5609119444444433
+   }
+  },
+  {
+   "drives": 30,
+   "days": 22,
+   "hours": 0.6088025000000087,
+   "seconds": 2191.6890000000312,
+   "neffDays": 16.17320631533996,
+   "median": 55.75,
+   "ci": [
+    54.0,
+    56.75
+   ],
+   "share63p70": 0.0037715205031385118,
+   "share63p70ci": [
+    0.0,
+    0.01098706517275547
+   ],
+   "shareOwnMax": 0.0037715205031385118,
+   "shareOwnMaxci": [
+    0.0,
+    0.01098706517275547
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": 5,
+   "key": "5|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 55.75,
+    "ci": [
+     54.0,
+     56.75
+    ],
+    "hours": 0.6113283333333422
+   }
+  },
+  {
+   "drives": 37,
+   "days": 26,
+   "hours": 0.4372244444444368,
+   "seconds": 1574.0079999999725,
+   "neffDays": 14.221297520403628,
+   "median": 57.0,
+   "ci": [
+    56.25,
+    58.0
+   ],
+   "share63p70": 0.009247094042719776,
+   "share63p70ci": [
+    0.0,
+    0.019837873242561078
+   ],
+   "shareOwnMax": 0.009247094042719776,
+   "shareOwnMaxci": [
+    0.0,
+    0.019837873242561078
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "60-63",
+   "bin": 5,
+   "key": "5|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 57.0,
+    "ci": [
+     56.25,
+     58.0
+    ],
+    "hours": 0.43857027777777047
+   }
+  },
+  {
+   "drives": 41,
+   "days": 26,
+   "hours": 0.4236858333333344,
+   "seconds": 1525.2690000000039,
+   "neffDays": 15.006536990173073,
+   "median": 59.75,
+   "ci": [
+    59.0,
+    60.5
+   ],
+   "share63p70": 0.0708268508702557,
+   "share63p70ci": [
+    0.034591340967476916,
+    0.11089213264166213
+   ],
+   "shareOwnMax": 0.0708268508702557,
+   "shareOwnMaxci": [
+    0.034591340967476916,
+    0.11089213264166213
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "63-66",
+   "bin": 5,
+   "key": "5|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 59.75,
+    "ci": [
+     59.0,
+     60.5
+    ],
+    "hours": 0.43005666666666914
+   }
+  },
+  {
+   "drives": 43,
+   "days": 24,
+   "hours": 0.49952611111109846,
+   "seconds": 1798.2939999999544,
+   "neffDays": 13.65253622790676,
+   "median": 62.25,
+   "ci": [
+    61.25,
+    63.0
+   ],
+   "share63p70": 0.23536918879781854,
+   "share63p70ci": [
+    0.1771012102537059,
+    0.315107903894208
+   ],
+   "shareOwnMax": 0.23536918879781854,
+   "shareOwnMaxci": [
+    0.1771012102537059,
+    0.315107903894208
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": 5,
+   "key": "5|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 62.25,
+    "ci": [
+     61.25,
+     63.0
+    ],
+    "hours": 0.49951611111109795
+   }
+  },
+  {
+   "drives": 45,
+   "days": 24,
+   "hours": 0.4782547222222315,
+   "seconds": 1721.7170000000333,
+   "neffDays": 13.729456160758419,
+   "median": 63.75,
+   "ci": [
+    63.5,
+    63.75
+   ],
+   "share63p70": 0.6025397902210348,
+   "share63p70ci": [
+    0.49562492330050784,
+    0.7197257111496181
+   ],
+   "shareOwnMax": 0.6025397902210348,
+   "shareOwnMaxci": [
+    0.49562492330050784,
+    0.7197257111496181
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": 5,
+   "key": "5|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.5,
+     63.75
+    ],
+    "hours": 0.4798408333333423
+   }
+  },
+  {
+   "drives": 47,
+   "days": 23,
+   "hours": 3.2180113888888817,
+   "seconds": 11584.840999999975,
+   "neffDays": 12.098893561994123,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9728895718119909,
+   "share63p70ci": [
+    0.9514792601996408,
+    0.9907309894723682
+   ],
+   "shareOwnMax": 0.9728895718119909,
+   "shareOwnMaxci": [
+    0.9514792601996408,
+    0.9907309894723682
+   ],
+   "earlierShare": 0.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": 5,
+   "key": "5|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.2351020833333224
+   }
+  },
+  {
+   "drives": 37,
+   "days": 29,
+   "hours": 0.47583833333333436,
+   "seconds": 1713.0180000000037,
+   "neffDays": 20.739480236705553,
+   "median": 63.0,
+   "ci": [
+    62.75,
+    63.25
+   ],
+   "share63p70": 0.10579515218169594,
+   "share63p70ci": [
+    0.061907207348073076,
+    0.1547666436623153
+   ],
+   "shareOwnMax": 0.10579515218169594,
+   "shareOwnMaxci": [
+    0.061907207348073076,
+    0.1547666436623153
+   ],
+   "earlierShare": 0.2365871228440105,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "40-50",
+   "bin": 10,
+   "key": "10|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.0,
+    "ci": [
+     62.75,
+     63.25
+    ],
+    "hours": 0.4913191666666737
+   }
+  },
+  {
+   "drives": 55,
+   "days": 37,
+   "hours": 1.0341193055555524,
+   "seconds": 3722.829499999989,
+   "neffDays": 30.114774392438452,
+   "median": 63.25,
+   "ci": [
+    63.0,
+    63.25
+   ],
+   "share63p70": 0.25083071894643044,
+   "share63p70ci": [
+    0.18182884503373778,
+    0.3297673748785465
+   ],
+   "shareOwnMax": 0.25083071894643044,
+   "shareOwnMaxci": [
+    0.18182884503373778,
+    0.3297673748785465
+   ],
+   "earlierShare": 0.17434695840891706,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "50-55",
+   "bin": 10,
+   "key": "10|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.25,
+    "ci": [
+     63.0,
+     63.25
+    ],
+    "hours": 1.0554598611111103
+   }
+  },
+  {
+   "drives": 72,
+   "days": 42,
+   "hours": 1.351762638888875,
+   "seconds": 4866.34549999995,
+   "neffDays": 25.465473955618336,
+   "median": 63.5,
+   "ci": [
+    63.25,
+    63.5
+   ],
+   "share63p70": 0.37219182238498577,
+   "share63p70ci": [
+    0.2886712929506999,
+    0.4579259771060523
+   ],
+   "shareOwnMax": 0.37219182238498577,
+   "shareOwnMaxci": [
+    0.2886712929506999,
+    0.4579259771060523
+   ],
+   "earlierShare": 0.09024246223372022,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": 10,
+   "key": "10|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.5,
+    "ci": [
+     63.25,
+     63.5
+    ],
+    "hours": 1.370499999999986
+   }
+  },
+  {
+   "drives": 76,
+   "days": 45,
+   "hours": 1.0154400000000128,
+   "seconds": 3655.584000000046,
+   "neffDays": 26.848284113108186,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.5985166802349595,
+   "share63p70ci": [
+    0.5085792828454534,
+    0.6824667584682463
+   ],
+   "shareOwnMax": 0.5985166802349595,
+   "shareOwnMaxci": [
+    0.5085792828454534,
+    0.6824667584682463
+   ],
+   "earlierShare": 0.07628603254636966,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "60-63",
+   "bin": 10,
+   "key": "10|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.0261158333333464
+   }
+  },
+  {
+   "drives": 74,
+   "days": 44,
+   "hours": 0.9512750000000102,
+   "seconds": 3424.5900000000365,
+   "neffDays": 25.765443294460983,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.825329163491105,
+   "share63p70ci": [
+    0.7630386561795347,
+    0.8836603709454767
+   ],
+   "shareOwnMax": 0.825329163491105,
+   "shareOwnMaxci": [
+    0.7630386561795347,
+    0.8836603709454767
+   ],
+   "earlierShare": 0.04122157688950044,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "63-66",
+   "bin": 10,
+   "key": "10|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.9596152777777903
+   }
+  },
+  {
+   "drives": 80,
+   "days": 43,
+   "hours": 1.2229154166666483,
+   "seconds": 4402.495499999934,
+   "neffDays": 27.22719068473806,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9781548896529244,
+   "share63p70ci": [
+    0.9656865256815029,
+    0.9895813885205723
+   ],
+   "shareOwnMax": 0.9781548896529244,
+   "shareOwnMaxci": [
+    0.9656865256815029,
+    0.9895813885205723
+   ],
+   "earlierShare": 0.03056607326458312,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": 10,
+   "key": "10|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.2361649999999818
+   }
+  },
+  {
+   "drives": 74,
+   "days": 37,
+   "hours": 1.1533180555555604,
+   "seconds": 4151.945000000018,
+   "neffDays": 25.143331851842753,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.01660233938551613,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": 10,
+   "key": "10|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.1602861111111178
+   }
+  },
+  {
+   "drives": 84,
+   "days": 35,
+   "hours": 6.100993055555549,
+   "seconds": 21963.57499999998,
+   "neffDays": 21.621235456770233,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.009702974128756746,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": 10,
+   "key": "10|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 6.135029305555554
+   }
+  },
+  {
+   "drives": 59,
+   "days": 47,
+   "hours": 0.7798855555555444,
+   "seconds": 2807.5879999999597,
+   "neffDays": 30.716261812296615,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.8796336926928,
+   "share63p70ci": [
+    0.7746929942955316,
+    0.961611130316207
+   ],
+   "shareOwnMax": 0.8796336926928,
+   "shareOwnMaxci": [
+    0.7746929942955316,
+    0.961611130316207
+   ],
+   "earlierShare": 0.5806747642460497,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "40-50",
+   "bin": 15,
+   "key": "15|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.8067741666666612
+   }
+  },
+  {
+   "drives": 98,
+   "days": 63,
+   "hours": 1.7178366666666818,
+   "seconds": 6184.212000000054,
+   "neffDays": 41.46120089878998,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9768614012585597,
+   "share63p70ci": [
+    0.9555250697955552,
+    0.9935365833970303
+   ],
+   "shareOwnMax": 0.9768614012585597,
+   "shareOwnMaxci": [
+    0.9555250697955552,
+    0.9935365833970303
+   ],
+   "earlierShare": 0.44518751944467205,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "50-55",
+   "bin": 15,
+   "key": "15|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.7661300000000149
+   }
+  },
+  {
+   "drives": 119,
+   "days": 69,
+   "hours": 2.4841362499999877,
+   "seconds": 8942.890499999956,
+   "neffDays": 41.04331655833825,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9836546136844673,
+   "share63p70ci": [
+    0.9643363882071028,
+    0.996695121281176
+   ],
+   "shareOwnMax": 0.9836546136844673,
+   "shareOwnMaxci": [
+    0.9643363882071028,
+    0.996695121281176
+   ],
+   "earlierShare": 0.3888666086205601,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": 15,
+   "key": "15|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.5451799999999865
+   }
+  },
+  {
+   "drives": 124,
+   "days": 68,
+   "hours": 1.9139600000000034,
+   "seconds": 6890.256000000012,
+   "neffDays": 39.915561814744414,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 0.9920856351346018,
+   "share63p70ci": [
+    0.9739694527284254,
+    1.0
+   ],
+   "shareOwnMax": 0.9920856351346018,
+   "shareOwnMaxci": [
+    0.9739694527284254,
+    1.0
+   ],
+   "earlierShare": 0.31669498201518287,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "60-63",
+   "bin": 15,
+   "key": "15|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.9572076388888793
+   }
+  },
+  {
+   "drives": 117,
+   "days": 65,
+   "hours": 2.0754376388888796,
+   "seconds": 7471.575499999966,
+   "neffDays": 39.215725214933514,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.2365934734916311,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "63-66",
+   "bin": 15,
+   "key": "15|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.1123186111110965
+   }
+  },
+  {
+   "drives": 118,
+   "days": 61,
+   "hours": 2.130951388888869,
+   "seconds": 7671.424999999928,
+   "neffDays": 36.637552425525705,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.1622289209631887,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": 15,
+   "key": "15|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.1696147222222
+   }
+  },
+  {
+   "drives": 103,
+   "days": 50,
+   "hours": 1.9616186111111098,
+   "seconds": 7061.826999999996,
+   "neffDays": 28.235835783240095,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.13803573777720415,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": 15,
+   "key": "15|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.0080237500000058
+   }
+  },
+  {
+   "drives": 86,
+   "days": 44,
+   "hours": 4.785423749999977,
+   "seconds": 17227.52549999992,
+   "neffDays": 27.2308300833454,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.19246173804821667,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": 15,
+   "key": "15|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 4.895749027777769
+   }
+  },
+  {
+   "drives": 39,
+   "days": 33,
+   "hours": 0.44793194444442935,
+   "seconds": 1612.5549999999457,
+   "neffDays": 19.97647598800514,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.6579924405679131,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "40-50",
+   "bin": 20,
+   "key": "20|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.4603802777777623
+   }
+  },
+  {
+   "drives": 90,
+   "days": 54,
+   "hours": 1.9843840277778033,
+   "seconds": 7143.782500000092,
+   "neffDays": 35.35577857219874,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5030977636847134,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "50-55",
+   "bin": 20,
+   "key": "20|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.0521418055555882
+   }
+  },
+  {
+   "drives": 111,
+   "days": 62,
+   "hours": 3.605981388888822,
+   "seconds": 12981.53299999976,
+   "neffDays": 40.34377586368752,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.4935781852574744,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": 20,
+   "key": "20|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.743531805555484
+   }
+  },
+  {
+   "drives": 128,
+   "days": 68,
+   "hours": 2.76802430555556,
+   "seconds": 9964.887500000015,
+   "neffDays": 45.41662198801903,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.44291593858937,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "60-63",
+   "bin": 20,
+   "key": "20|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.8478965277777792
+   }
+  },
+  {
+   "drives": 115,
+   "days": 68,
+   "hours": 3.1099050000000177,
+   "seconds": 11195.658000000063,
+   "neffDays": 44.129715970150656,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.3547012600777924,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "63-66",
+   "bin": 20,
+   "key": "20|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.19637861111112
+   }
+  },
+  {
+   "drives": 97,
+   "days": 59,
+   "hours": 2.9754915277777836,
+   "seconds": 10711.76950000002,
+   "neffDays": 37.00817288037248,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.3791309176322345,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": 20,
+   "key": "20|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.040076388888896
+   }
+  },
+  {
+   "drives": 84,
+   "days": 53,
+   "hours": 2.5304498611111206,
+   "seconds": 9109.619500000033,
+   "neffDays": 30.430445374245615,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.3424616143407518,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": 20,
+   "key": "20|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.588337916666672
+   }
+  },
+  {
+   "drives": 61,
+   "days": 40,
+   "hours": 1.9126681944444333,
+   "seconds": 6885.60549999996,
+   "neffDays": 18.315966505740185,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.3375117845482124,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": 20,
+   "key": "20|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.957620694444426
+   }
+  },
+  {
+   "drives": 51,
+   "days": 29,
+   "hours": 0.7202277777777787,
+   "seconds": 2592.8200000000033,
+   "neffDays": 16.401113034071994,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.766318911455484,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "40-50",
+   "bin": 25,
+   "key": "25|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.7362955555555618
+   }
+  },
+  {
+   "drives": 90,
+   "days": 46,
+   "hours": 2.6296137499999874,
+   "seconds": 9466.609499999955,
+   "neffDays": 29.646485131702143,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.6446000545390617,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "50-55",
+   "bin": 25,
+   "key": "25|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.6802024999999956
+   }
+  },
+  {
+   "drives": 118,
+   "days": 56,
+   "hours": 4.348895138888904,
+   "seconds": 15656.022500000054,
+   "neffDays": 34.80221023097117,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.590501450799523,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": 25,
+   "key": "25|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 4.43722874999998
+   }
+  },
+  {
+   "drives": 119,
+   "days": 57,
+   "hours": 3.227780277777766,
+   "seconds": 11620.008999999958,
+   "neffDays": 37.367291394860246,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5088724544017122,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "60-63",
+   "bin": 25,
+   "key": "25|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.290218333333322
+   }
+  },
+  {
+   "drives": 99,
+   "days": 55,
+   "hours": 3.4761620833333557,
+   "seconds": 12514.183500000081,
+   "neffDays": 35.89406039814213,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.46829875077347416,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "63-66",
+   "bin": 25,
+   "key": "25|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.5459536111111185
+   }
+  },
+  {
+   "drives": 77,
+   "days": 46,
+   "hours": 3.0214252777777366,
+   "seconds": 10877.130999999852,
+   "neffDays": 33.26104986208206,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.49833926795586375,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": 25,
+   "key": "25|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.0877477777777416
+   }
+  },
+  {
+   "drives": 65,
+   "days": 44,
+   "hours": 1.799155833333335,
+   "seconds": 6476.961000000007,
+   "neffDays": 26.446893736349068,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5802265908347942,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": 25,
+   "key": "25|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.8302266666666664
+   }
+  },
+  {
+   "drives": 43,
+   "days": 34,
+   "hours": 0.8206450000000051,
+   "seconds": 2954.3220000000183,
+   "neffDays": 21.433580459186317,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.6693975809001371,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": 25,
+   "key": "25|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.8394597222222284
+   }
+  },
+  {
+   "drives": 35,
+   "days": 22,
+   "hours": 0.4993015277777896,
+   "seconds": 1797.4855000000425,
+   "neffDays": 14.202890881129377,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.825199424418169,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "40-50",
+   "bin": 30,
+   "key": "30|40-50",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.5091311111111292
+   }
+  },
+  {
+   "drives": 76,
+   "days": 38,
+   "hours": 2.833366111111112,
+   "seconds": 10200.118000000004,
+   "neffDays": 21.589360150967362,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.7569333511631897,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "50-55",
+   "bin": 30,
+   "key": "30|50-55",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.9020979166666514
+   }
+  },
+  {
+   "drives": 106,
+   "days": 45,
+   "hours": 4.882092083333353,
+   "seconds": 17575.53150000007,
+   "neffDays": 25.5436780204576,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.697367416740715,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": 30,
+   "key": "30|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 5.034514722222245
+   }
+  },
+  {
+   "drives": 114,
+   "days": 45,
+   "hours": 5.955979583333381,
+   "seconds": 21441.52650000017,
+   "neffDays": 13.416963451081093,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.4930491539396673,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "60-63",
+   "bin": 30,
+   "key": "30|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 6.114583194444482
+   }
+  },
+  {
+   "drives": 105,
+   "days": 38,
+   "hours": 6.160670138888832,
+   "seconds": 22178.412499999795,
+   "neffDays": 20.06657509640565,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5682797855797936,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "63-66",
+   "bin": 30,
+   "key": "30|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 6.320365416666646
+   }
+  },
+  {
+   "drives": 94,
+   "days": 38,
+   "hours": 5.268237083333331,
+   "seconds": 18965.653499999993,
+   "neffDays": 21.906906850062608,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.6162534552263104,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": 30,
+   "key": "30|66-69",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 5.3857818055555375
+   }
+  },
+  {
+   "drives": 76,
+   "days": 36,
+   "hours": 3.113175416666638,
+   "seconds": 11207.431499999897,
+   "neffDays": 18.617461633157927,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5922538094477722,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": 30,
+   "key": "30|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.1854716666666434
+   }
+  },
+  {
+   "drives": 53,
+   "days": 27,
+   "hours": 1.3476675000000007,
+   "seconds": 4851.603000000003,
+   "neffDays": 13.401161302605683,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5832604192882307,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": 30,
+   "key": "30|72-100",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.3827890277777635
+   }
+  },
+  {
+   "drives": 8,
+   "days": 5,
+   "hours": 0.10924972222222196,
+   "seconds": 393.29899999999907,
+   "neffDays": 2.4086972781584985,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "40-50",
+   "bin": 35,
+   "key": "35|40-50",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.10924972222222196
+   }
+  },
+  {
+   "drives": 22,
+   "days": 11,
+   "hours": 0.645249583333325,
+   "seconds": 2322.89849999997,
+   "neffDays": 6.3451123552572675,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.9160703750077767,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "50-55",
+   "bin": 35,
+   "key": "35|50-55",
+   "status": "exploratory",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.6460795833333244
+   }
+  },
+  {
+   "drives": 46,
+   "days": 20,
+   "hours": 1.9514302777777761,
+   "seconds": 7025.148999999994,
+   "neffDays": 10.04363680429096,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.6973634295870433,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": 35,
+   "key": "35|55-60",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 1.9876093055555368
+   }
+  },
+  {
+   "drives": 47,
+   "days": 21,
+   "hours": 2.7025115277777756,
+   "seconds": 9729.041499999992,
+   "neffDays": 10.071321352573888,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5837792962441298,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "60-63",
+   "bin": 35,
+   "key": "35|60-63",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.7654758333333485
+   }
+  },
+  {
+   "drives": 53,
+   "days": 25,
+   "hours": 3.4908787499999847,
+   "seconds": 12567.163499999944,
+   "neffDays": 10.1914895590636,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5437818565820433,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "63-66",
+   "bin": 35,
+   "key": "35|63-66",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.5776358333333045
+   }
+  },
+  {
+   "drives": 50,
+   "days": 25,
+   "hours": 3.682185416666697,
+   "seconds": 13255.86750000011,
+   "neffDays": 9.993636750505482,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5060241436480875,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": 35,
+   "key": "35|66-69",
+   "status": "exploratory",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 3.7837197222222647
+   }
+  },
+  {
+   "drives": 44,
+   "days": 23,
+   "hours": 2.000974444444443,
+   "seconds": 7203.507999999994,
+   "neffDays": 10.638813619144445,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5107409473273301,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": 35,
+   "key": "35|69-72",
+   "status": "supported",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 2.047876388888892
+   }
+  },
+  {
+   "drives": 29,
+   "days": 18,
+   "hours": 0.6872638888888903,
+   "seconds": 2474.150000000005,
+   "neffDays": 9.42668646794537,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.5603597194996238,
+   "effectivelySingleEra": false,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": 35,
+   "key": "35|72-100",
+   "status": "exploratory",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.706270277777782
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.03659472222222474,
+   "seconds": 131.74100000000908,
+   "neffDays": 1.0,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "40-50",
+   "bin": 40,
+   "key": "40|40-50",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.03659472222222474
+   }
+  },
+  {
+   "drives": 5,
+   "days": 4,
+   "hours": 0.08282750000000406,
+   "seconds": 298.17900000001464,
+   "neffDays": 1.2907837039813164,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "50-55",
+   "bin": 40,
+   "key": "40|50-55",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.08282750000000406
+   }
+  },
+  {
+   "drives": 6,
+   "days": 3,
+   "hours": 0.17694138888888725,
+   "seconds": 636.9889999999941,
+   "neffDays": 1.8657011856674506,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 0.9183518082729749,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": 40,
+   "key": "40|55-60",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.17694138888888725
+   }
+  },
+  {
+   "drives": 5,
+   "days": 2,
+   "hours": 0.22350333333333766,
+   "seconds": 804.6120000000155,
+   "neffDays": 1.9205441700911303,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "60-63",
+   "bin": 40,
+   "key": "40|60-63",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.22350333333333766
+   }
+  },
+  {
+   "drives": 7,
+   "days": 2,
+   "hours": 0.12574111111111053,
+   "seconds": 452.66799999999785,
+   "neffDays": 1.9888116820963284,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "63-66",
+   "bin": 40,
+   "key": "40|63-66",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.12574111111111053
+   }
+  },
+  {
+   "drives": 7,
+   "days": 3,
+   "hours": 0.1669940277777793,
+   "seconds": 601.1785000000054,
+   "neffDays": 2.3109066166226344,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": 40,
+   "key": "40|66-69",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.1669940277777793
+   }
+  },
+  {
+   "drives": 7,
+   "days": 3,
+   "hours": 0.08666722222222234,
+   "seconds": 312.0020000000004,
+   "neffDays": 2.0404716928306015,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": 40,
+   "key": "40|69-72",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.08666722222222234
+   }
+  },
+  {
+   "drives": 4,
+   "days": 2,
+   "hours": 0.030488055555554942,
+   "seconds": 109.75699999999779,
+   "neffDays": 1.3328170574050622,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "72-100",
+   "bin": 40,
+   "key": "40|72-100",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.030488055555554942
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.0017437500000000404,
+   "seconds": 6.2775000000001455,
+   "neffDays": 1.0,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "55-60",
+   "bin": 45,
+   "key": "45|55-60",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.0017437500000000404
+   }
+  },
+  {
+   "drives": 1,
+   "days": 1,
+   "hours": 0.0023786111111096238,
+   "seconds": 8.562999999994645,
+   "neffDays": 1.0,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "66-69",
+   "bin": 45,
+   "key": "45|66-69",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.0023786111111096238
+   }
+  },
+  {
+   "drives": 2,
+   "days": 1,
+   "hours": 0.003875277777777026,
+   "seconds": 13.950999999997293,
+   "neffDays": 1.0,
+   "median": 63.75,
+   "ci": [
+    63.75,
+    63.75
+   ],
+   "share63p70": 1.0,
+   "share63p70ci": [
+    1.0,
+    1.0
+   ],
+   "shareOwnMax": 1.0,
+   "shareOwnMaxci": [
+    1.0,
+    1.0
+   ],
+   "earlierShare": 1.0,
+   "effectivelySingleEra": true,
+   "nonFiniteFrac": 0.0,
+   "direction": "output",
+   "soc": "69-72",
+   "bin": 45,
+   "key": "45|69-72",
+   "status": "below floor (not shown)",
+   "variantB_gapsAfterDrop": {
+    "median": 63.75,
+    "ci": [
+     63.75,
+     63.75
+    ],
+    "hours": 0.003875277777777026
+   }
+  }
+ ],
+ "conventions": {
+  "variantA(primary)": "hold gap computed on all channel samples then samples without temp/SoC dropped",
+  "variantB": "gaps computed after dropping",
+  "values": "rounded to 0.05 kW; thresholds on 0.05 grid; own max = max logged value per period/direction over clean drives before drops",
+  "quantile": "first value with cum weight >= q*total",
+  "rng": "fresh default_rng(42) per cell and direction",
+  "day": "master date column of the drive",
+  "probe/SoC tie": "earlier reading wins",
+  "files": "796 master drives map to raw; 2 comparison-only raw files and 9 e4ORCE excluded; drives without possible-power columns carry no samples"
+ }
+}
