@@ -1,0 +1,66 @@
+{
+ "claim": "M875 block A decimation resolution bracket (socHysteresis), Rev 2",
+ "reproduced": {
+  "G2a": "exact equality native vs stored displayed leaves (794 drives)",
+  "G2b": "sum of fast+slow+unknown = all-drive counts (exact)",
+  "fast": {
+   "n_drives": 358,
+   "n_days": 67,
+   "native": {
+    "nStarts": 2665,
+    "nStops": 2565,
+    "nAtRiskStart": 208639,
+    "nAtRiskStop": 134283
+   },
+   "variants_nStarts": {
+    "2_0": 2578,
+    "2_1": 2581,
+    "3_0": 2471,
+    "3_1": 2449,
+    "3_2": 2472
+   }
+  },
+  "slow": {
+   "n_drives": 426,
+   "n_days": 89,
+   "native": {
+    "nStarts": 6859,
+    "nStops": 6839
+   },
+   "variants_nStarts": {
+    "2_0": 6319,
+    "2_1": 6352
+   }
+  },
+  "tables": "b median/max/signed mean per table reproduced to 0.0 abs diff in all 8 table summaries; counts and contrast top-5 membership identical",
+  "diagnostics": {
+   "fast_3_0": {
+    "dropped": 0.000478,
+    "bridged_events": 0.000207,
+    "lost": 418,
+    "gained": 30
+   },
+   "slow_2_0": {
+    "dropped": 0.004241,
+    "bridged_events": 0.0065,
+    "lost": 1205,
+    "gained": 123
+   }
+  }
+ },
+ "agrees": true,
+ "abs_diff": 0.0,
+ "ambiguities": [
+  "lost/gained matching: type-agnostic (start may match stop) reproduces author exactly (1205/123 slow); type-aware gives 1207/125; fast identical 418/30 both ways",
+  "time unit: grid index is datetime64[us]; own first pass used asi8/1e9 (my bug, fixed)",
+  "bridged share denominator: retained start/stop events (not all at-risk rows)",
+  "signed mean = mean over cells of the all-variant pooled mean"
+ ],
+ "verdict": "accept",
+ "audit_files": [
+  "audit/tmp/m875_blind.py",
+  "audit/tmp/m875_diag.py",
+  "audit/tmp/m875_diag2.py",
+  "audit/tmp/m875_an.py"
+ ]
+}
