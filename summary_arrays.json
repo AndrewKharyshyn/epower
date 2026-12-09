@@ -75632,20 +75632,20 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-07T19:03:15.101289+00:00",
+   "generatedAt": "2026-12-09T08:00:38.569659+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M850: computed by tools/m850_soc_episodes.py from the master and per-drive boundary tallies; carried at ingestion until a stage is added",
-   "includedInReleaseAt": "2026-12-07T19:03:15.101289+00:00",
+   "computationStatusNote": "M850: computed by tools/m850_soc_episodes.py from the master and per-drive boundary tallies; recomputed at every ingestion by the stage m850_refresh (tools/m850_refresh.py, M857-pre)",
+   "includedInReleaseAt": "2026-12-09T08:00:38.569659+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-07T19:03:15.101289+00:00"
+   "computedAt": "2026-12-09T08:00:38.569659+00:00"
   },
   "allYearModel": {
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
