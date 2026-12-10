@@ -1,0 +1,45 @@
+{
+ "note": "per stratum: inter-sample interval of the fuel-flow series (non-missing cells) of the kept samples (all phases pooled) and the share of gaps over the 5 s cap; measured on the stratum drives before any thinned run",
+ "strata": {
+  "slow": {
+   "f1": {
+    "nGaps": 105470,
+    "medianS": 1.4160001277923584,
+    "p90S": 1.7249999046325684,
+    "shareOver5s": 0.00017066464397458994
+   },
+   "f2": {
+    "nGaps": 105298,
+    "medianS": 2.8669997453689575,
+    "p90S": 3.3010003566741943,
+    "shareOver5s": 0.005926038481262702
+   },
+   "f3": {
+    "nGaps": 105126,
+    "medianS": 4.31499981880188,
+    "p90S": 4.8540003299713135,
+    "shareOver5s": 0.06308620132032038
+   }
+  },
+  "fast": {
+   "f1": {
+    "nGaps": 225931,
+    "medianS": 0.9160003662109375,
+    "p90S": 1.1409997940063477,
+    "shareOver5s": 2.655678061000925e-05
+   },
+   "f2": {
+    "nGaps": 225674,
+    "medianS": 1.8559999465942383,
+    "p90S": 2.1749998807907103,
+    "shareOver5s": 0.0002570078963460567
+   },
+   "f3": {
+    "nGaps": 225417,
+    "medianS": 2.802999973297119,
+    "p90S": 3.2079999446868896,
+    "shareOver5s": 0.004542691988625525
+   }
+  }
+ }
+}
