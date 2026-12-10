@@ -289,6 +289,7 @@ jobs:
           python tests/synthetic/test_m879_gtr_recon_decimation.py
           python tests/synthetic/test_m880_soc_ceiling_decimation.py
           python tests/synthetic/test_m881_heatsoak_delta_decimation.py
+          python tests/synthetic/test_m882_heatsoak_carryover_decimation.py
           python tests/synthetic/test_engine_on_rule_block.py
           python tests/synthetic/test_engine_on_rule_cohort.py
           python tests/synthetic/test_engine_on_wave3_evidence.py
