@@ -1,0 +1,119 @@
+{
+ "brief": "M886 blind reproduction of warm-up thinning sensitivity (fast/slow cadence strata), own code audit/tmp/m886_audit/audit886.py",
+ "stage1": {
+  "nIds": 518,
+  "nAnalysis_load": 511,
+  "nCurves": 511,
+  "dropped": {
+   "leftCens": 7
+  },
+  "group_nTrips": {
+   "all|<40C": 267,
+   "all|40-60C": 169,
+   "all|>=60C": 75,
+   "cold|<40C": 97
+  },
+  "matches_native": true
+ },
+ "claims": [
+  {
+   "v": "A",
+   "what": "nCurves",
+   "native": 511,
+   "claimed": 509,
+   "mine": 509,
+   "reproduced": true
+  },
+  {
+   "v": "A",
+   "what": "all|<40C nTrips",
+   "native": 267,
+   "claimed": 262,
+   "mine": 262,
+   "reproduced": true
+  },
+  {
+   "v": "A",
+   "what": "all|<40C t300 est,n",
+   "native": [
+    0.273,
+    164
+   ],
+   "claimed": [
+    0.27163,
+    125
+   ],
+   "mine": [
+    0.27163,
+    125
+   ],
+   "reproduced": true
+  },
+  {
+   "v": "B",
+   "what": "all|>=60C nTrips",
+   "native": 75,
+   "claimed": 76,
+   "mine": 76,
+   "reproduced": true
+  },
+  {
+   "v": "B",
+   "what": "all|>=60C t600 est",
+   "native": 0.42434,
+   "claimed": 0.41821,
+   "mine": 0.41821,
+   "reproduced": true
+  },
+  {
+   "v": "C",
+   "what": "all|<40C nTrips",
+   "native": 267,
+   "claimed": 267,
+   "mine": 267,
+   "reproduced": true
+  },
+  {
+   "v": "C",
+   "what": "all|<40C t300 est,n",
+   "native": [
+    0.273,
+    164
+   ],
+   "claimed": [
+    0.28097,
+    143
+   ],
+   "mine": [
+    0.28097,
+    143
+   ],
+   "reproduced": true
+  },
+  {
+   "v": "C",
+   "what": "all|<40C d2km est",
+   "native": 0.27985,
+   "claimed": 0.28774,
+   "mine": 0.28774,
+   "reproduced": true
+  },
+  {
+   "v": "D",
+   "what": "oil-fallback nTrips",
+   "native": 0,
+   "claimed": 1,
+   "mine": 1,
+   "reproduced": true
+  }
+ ],
+ "all_reproduced": true,
+ "ambiguities_resolved": [
+  "Seasonal master mixes filename formats (YYYYMMDD_HHMMSS.csv and YYYY-MM-DD_HH-MM-SS.csv); joined by digits.",
+  "Seven trips are leftCensored (t0 at index 0); no other drops; all 518 ids have raw files.",
+  "Distance contribution end = min(dt>5 s break, first NaN speed after t0); np.interp on running-max distance (ties left to np.interp).",
+  "Band by coolant value (<40, 40-60, >=60); oil-fallback band regardless of oil value; coolant age <=120 s from sample i0 time.",
+  "Thinning applied to rpm, coolant, oil, flow, counter, VCM, OBD; time untouched; speed source rule on thinned VCM.",
+  "Ran via Bash+python (no PowerShell tool available); every open passes encoding utf-8."
+ ]
+}
