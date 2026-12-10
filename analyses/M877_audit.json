@@ -1,0 +1,83 @@
+{
+ "native": {
+  "eligible": 581,
+  "engineOnBoundary": 163,
+  "engineStateUnknown": 37,
+  "excludedDrive": 7,
+  "odometerDiscontinuity": 7,
+  "gap": 0
+ },
+ "fast": {
+  "2,0": {
+   "eligible": 582,
+   "engineOnBoundary": 162,
+   "engineStateUnknown": 37
+  },
+  "2,1": {
+   "eligible": 583,
+   "engineOnBoundary": 161,
+   "engineStateUnknown": 37
+  },
+  "3,0": {
+   "eligible": 582,
+   "engineOnBoundary": 161,
+   "engineStateUnknown": 38
+  },
+  "3,1": {
+   "eligible": 583,
+   "engineOnBoundary": 161,
+   "engineStateUnknown": 37
+  },
+  "3,2": {
+   "eligible": 584,
+   "engineOnBoundary": 160,
+   "engineStateUnknown": 37
+  },
+  "meanAbsDiffElig_f2": 1.5,
+  "meanAbsDiffElig_f3": 2.0,
+  "b": 2.0
+ },
+ "slow": {
+  "2,0": {
+   "eligible": 581,
+   "engineOnBoundary": 163,
+   "engineStateUnknown": 37
+  },
+  "2,1": {
+   "eligible": 575,
+   "engineOnBoundary": 162,
+   "engineStateUnknown": 44
+  },
+  "meanAbsDiffElig_f2": 3.0,
+  "b": 3.0
+ },
+ "definition": "clean = ens_outlier_v2 not True (NaN, 12 early/no-ens drives, treated as clean); excludedDrive also if soc_start/soc_end NaN. Order of checks: excluded, gap>0, odo<=0.2, engine unknown, engine on. Window = first/last 10 rows of resample(1s).mean() of rpm; on if max>400.",
+ "note": "NATIVE MISMATCH: mine 581/163/37 (elig/onBoundary/unknown), excl 7, odo 7 vs claimed 582/162/37. Off by one pair elig<->onBoundary. Alt defs tried (window mean/median/last-valid, window 9/11 rows, dropna grid) do not reproduce 582/162 (9 rows gives 582/161/38). Re-based on claimed native 582: fast b=1.0 (f2 0.5, f3 1.0), slow b=4.0.",
+ "b_mine": {
+  "fast": 2.0,
+  "slow": 3.0
+ },
+ "n_pairs": 795,
+ "directorDecision": {
+  "decision": "accept-with-conditions",
+  "date": "2026-12-10",
+  "contradiction": false,
+  "conditions": [
+   "C1 unblinded reconciliation of per-drive native head/tail tallies (done, below)",
+   "C2 auditor b recorded beside pipeline b in the CHANGELOG (done)"
+  ],
+  "limits": [
+   "not an exact independent reproduction: native differs by one pair of 795",
+   "audit covered the reachable pair counts only; shares, EContrast, episodes and the seed reference rest on G2a (released kernels reproduce the stored block exactly)",
+   "fast b: 1.0 (auditor rebased) to 1.33 (pipeline)",
+   "partial bracket, never a bound, not a cadence effect"
+  ]
+ },
+ "reconciliation": {
+  "method": "per-drive native eonHead / eonTail of the pipeline tally against the auditor window rule (1 s grid from the raw clock-time column, max rpm of the first / last 10 grid rows > 400)",
+  "nDrivesDiffering": 1,
+  "drive": "20260819_124907.csv",
+  "detail": "pipeline grid 2178 s, auditor grid 2177 s: the head window differs by one second (engine on in the first 10 s for the auditor, off for the pipeline); a time-parsing / grid-origin difference between the loader (compute_summary_arrays._ft) and the auditor's clock-only parse, not a pipeline defect (the released kernels reproduce the stored block exactly, G2a)",
+  "effect": "exactly the one pair (eligible 581 vs 582, engineOnBoundary 163 vs 162)"
+ }
+}
