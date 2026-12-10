@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M876: highway vs city re-pinned (speed-band legend now >= 60 km/h; the threshold of the start-ratio sentence is bound to the payload).
 // Run `node dump_tabs.js` first. Pins = digit-masked text of the M810 build (digits and number runs become #, so an ingestion that only changes numbers does not break it; any wording change does and must be repinned deliberately).
 const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
@@ -44,11 +45,11 @@ const PIN_OTHER = {
   "compare": "45d69c93c6ec633a510f79a514a860b3a2d347b5916fdeb76b0a98c316e7410f"
  },
  "highway vs city": {
-  "all": "c8e45090af93c590efaaf06ce2cdeb5a57e1af2a03762c9d65e162277103aabb",
-  "warm": "eb4fbaa987a5b884c6a2f41605786a5ddcbcdd4a2bbeed04dcb2722508dd646d",
-  "shoulder": "0e1762c4c22e5b7abd68c541d831a3bac366114ee481ba3b2c37188c2b4b1aa4",
-  "cold": "55ee3923eebc8ca3261772c3dccf2664d2ab323868c0444230bbda83593a731e",
-  "compare": "122cb5e39ce0ad68df6f40c880681c1bbc6c9a32b9295880454d3c7c3ba5edfa"
+  "all": "10cb266291c33e471f9e33aee07fd10914b07a8c8b32bff4425e1623e144cf85",
+  "warm": "8a4136ced4e004ef2ba6c9cb50f7a15fa105143c74f49f1168a012c5cf669861",
+  "shoulder": "36c99551eaae2c1e0699789f79626a4fe986f34ac5a13ecf632e4495af4d24c6",
+  "cold": "87be6f76621cdf348e4e612adbef78ba6b3d0e9b681201e32011777274b2eb2b",
+  "compare": "185b5217a9cb66a440e912dc2f76b63bad4e762f91437654d9549578a947ee9a"
  },
  "thermal": {
   "all": "c4d8d9d8b5a61a1c0e06fcd0dee7035ddc19faa0a601ad5f8b1efc04d546ab01",

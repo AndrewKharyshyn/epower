@@ -1,0 +1,57 @@
+{
+ "milestone": "M876",
+ "specSha256": "e5894513793878852c6647e768a0697e838a399aecbecd1571004bc42855bbdd",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "scriptSha256": "33cc2737d5c5f94098d0ead2fe398cead33bf42a56a7a20dedb146ef70195feb",
+ "generatedAt": "2026-12-09T22:28:04.011855+00:00",
+ "seed": 42,
+ "B": 4000,
+ "nDays": 152,
+ "nDrivesCovered": 794,
+ "consistencyWithStored": {
+  "ruleR": [
+   25.94,
+   25.94
+  ],
+  "formerR": [
+   27.1,
+   27.1
+  ],
+  "ruleDayInterval": [
+   [
+    20.76,
+    32.93
+   ],
+   [
+    20.76,
+    32.93
+   ]
+  ],
+  "formerDayInterval": [
+   [
+    21.77,
+    34.29
+   ],
+   [
+    21.77,
+    34.29
+   ]
+  ]
+ },
+ "consistent": true,
+ "pairedLogRatio": {
+  "point": -0.04385521635102716,
+  "ratioOfRatios": 0.9570925187893731,
+  "ci95Log": [
+   -0.05639886901315841,
+   -0.030809195456345317
+  ],
+  "ci95Ratio": [
+   0.9451620648343403,
+   0.9696605710689986
+  ],
+  "nDraws": 4000,
+  "scheme": "shared day-cluster draws, the M497 percentile scheme; log(R_rule / R_former500)"
+ },
+ "note": "descriptive; the move of the engine-on gate is a change of definition, never a correction"
+}

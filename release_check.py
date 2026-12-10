@@ -169,6 +169,20 @@ def payload_checks(arrays_path):
         and bool((aym.get("labels") or {}).get("mixLabel")) and bool((aym.get("labels") or {}).get("stressLabel"))
         and not any(w in json.dumps(aym).lower() for w in ("years to end of life", "battery life", "typical year", "average driver")))
 
+    # (5a2) M876: the legacy socHysteresis block reads the one engine On/Off rule (rpm > 400) and carries the labelled former rpm > 500 sensitivity (`former500`, frozen in analyses/M876_former500.json and restored by the ingestion
+    #       stage tools/m876_former500.py: the arrays rebuild drops spliced leaves, so a whole-file rewrite with the stage skipped would otherwise lose it silently); no 500-gate wording outside former500.
+    sh_ = sa.get("socHysteresis") or {}
+    f5_ = sh_.get("former500") or {}
+    try:
+        _f5_sha = hashlib.sha256((Path(SRC) / "analyses" / "M876_former500.json").read_bytes()).hexdigest()
+        _f5_rec = (Path(SRC) / "analyses" / "M876_former500.sha256").read_text(encoding="utf-8").strip()
+    except Exception:
+        _f5_sha = _f5_rec = None
+    checks["socHysteresis at the one engine On/Off rule with the labelled former500 sensitivity present and its archive intact (M876)"] = bool(
+        sh_ and "rpm>400)" in str(sh_.get("methodology", "")) and f5_ and "rpm>500)" in str(f5_.get("methodology", "")) and f5_.get("startRatioClustered") and f5_.get("decimationBracket")
+        and _f5_sha and _f5_sha == _f5_rec
+        and "rpm>500" not in json.dumps({k: v for k, v in sh_.items() if k != "former500"}).replace(" ", ""))
+
     # (5b) M749: the additive cloud cross-check block (tools/cloud_payload.py, ingestion stage cloud_payload) is present, carries its status, basis and the three note items, X1 stays held back, and no
     #      cloud kilometre, hour or odometer value is in it (a whole-file arrays rewrite with the stage skipped would otherwise drop the key silently).
     cc = sa.get("cloudCrossChecks") or {}
