@@ -511,6 +511,15 @@ if __name__ == "__main__":
             print("NOTE heatSoakCarryover.decimationBracket (M882): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok5 else "STALE (master changed since; re-run tools/heatsoak_carryover_decimation.py before using the leaf)"))
     except Exception as _ex:
         print("NOTE M882 bracket leaf check unreadable: %r" % (_ex,))
+    try:                                                                                # M883: the inter-drive carryover decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h6
+        _root6 = Path(__file__).resolve().parent
+        _lf6 = (json.loads((_root6 / "summary_arrays.json").read_text(encoding="utf-8")).get("interDriveCarryover") or {}).get("decimationBracket")
+        if _lf6:
+            _ok6 = (_lf6.get("basis") or {}).get("masterMd5") == _h6.md5((_root6 / "drive_master.csv").read_bytes()).hexdigest()
+            print("NOTE interDriveCarryover.decimationBracket (M883): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok6 else "STALE (master changed since; re-run tools/interdrive_carryover_decimation.py before using the leaf)"))
+    except Exception as _ex:
+        print("NOTE M883 bracket leaf check unreadable: %r" % (_ex,))
     print("NOT COVERED at every release: the full-corpus raw -> master replay (on demand: tools/replay_master.py --full); the ML16 columns are a frozen historic fit restored from the published master, and the clean-room refit differs (open item); ML16 determinism is a separate harness.")
     print("RELEASE CHECK " + ("FAILED: " + "; ".join(fails) if fails else "PASSED"))
     sys.exit(1 if fails else 0)

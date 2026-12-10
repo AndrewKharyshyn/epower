@@ -1,0 +1,2390 @@
+{
+ "milestone": "M883",
+ "block": "interDriveCarryover",
+ "specSha256": "a4ba4ff6a23adf0f0da61bf22ac44e5cfc44507c7bc17aa3a3b8293a88e10e01",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "m881TrajCsvSha256": "d0d9a762aa04c91b1c9e098d4a2c95203627b58ec5e24be215c7081c352e6675",
+ "nativeLeafSha256": "e15bf840ade2a8f706e871d79e77d810fee90e7ab7c95c13135a12534ece59f5",
+ "scriptSha256": {
+  "interdrive_carryover_decimation.py": "583aceb93e293be4",
+  "heatsoak_delta_decimation.py": "629efb9796be2adb",
+  "powerduration_decimation.py": "a8ec19447aca6fb2"
+ },
+ "population": {
+  "fast": 358,
+  "slow": 426,
+  "unknown": 12
+ },
+ "strata": {
+  "fast": {
+   "nDrives": 358,
+   "leaves": {
+    "nPairs": {
+     "native": 785,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 785,
+      "2,1": 785,
+      "3,0": 785,
+      "3,1": 785,
+      "3,2": 785
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "nDays": {
+     "native": 149,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 149,
+      "2,1": 149,
+      "3,0": 149,
+      "3,1": 149,
+      "3,2": 149
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|tau": {
+     "native": 3.51,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.51,
+      "2,1": 3.53,
+      "3,0": 3.51,
+      "3,1": 3.54,
+      "3,2": 3.56
+     },
+     "b": 0.02666666666666684,
+     "signedMeanChange": 0.020000000000000108,
+     "flag": false
+    },
+    "coolant|r2": {
+     "native": -9.008,
+     "kind": "r2",
+     "perVariant": {
+      "2,0": -8.997,
+      "2,1": -8.926,
+      "3,0": -8.98,
+      "3,1": -8.894,
+      "3,2": -8.807
+     },
+     "b": 0.11433333333333213,
+     "signedMeanChange": 0.08719999999999892,
+     "flag": true
+    },
+    "coolant|nfit": {
+     "native": 737,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 737,
+      "2,1": 737,
+      "3,0": 737,
+      "3,1": 737,
+      "3,2": 737
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|decayRateK": {
+     "native": 0.28494,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.28501,
+      "2,1": 0.28319,
+      "3,0": 0.28504,
+      "3,1": 0.28275,
+      "3,2": 0.28067
+     },
+     "b": 0.0021866666666666887,
+     "signedMeanChange": -0.0016080000000000317,
+     "flag": null
+    },
+    "coolant|fitIntercept": {
+     "native": -0.0734,
+     "kind": "interceptAbs",
+     "perVariant": {
+      "2,0": -0.0734,
+      "2,1": -0.0791,
+      "3,0": -0.0741,
+      "3,1": -0.0805,
+      "3,2": -0.0855
+     },
+     "b": 0.006633333333333329,
+     "signedMeanChange": -0.005119999999999997,
+     "flag": false
+    },
+    "coolant|nDays": {
+     "native": 145,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 145,
+      "2,1": 145,
+      "3,0": 145,
+      "3,1": 145,
+      "3,2": 145
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|loo|nClusters": {
+     "native": 145,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 145,
+      "2,1": 145,
+      "3,0": 145,
+      "3,1": 145,
+      "3,2": 145
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|loo|nLeaveOutNonDecaying": {
+     "native": 0,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 0,
+      "2,1": 0,
+      "3,0": 0,
+      "3,1": 0,
+      "3,2": 0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|loo|tauRange|lo": {
+     "native": 3.47,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.47,
+      "2,1": 3.49,
+      "3,0": 3.47,
+      "3,1": 3.5,
+      "3,2": 3.52
+     },
+     "b": 0.026666666666666543,
+     "signedMeanChange": 0.019999999999999928,
+     "flag": false
+    },
+    "coolant|loo|tauRange|hi": {
+     "native": 3.55,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.55,
+      "2,1": 3.57,
+      "3,0": 3.55,
+      "3,1": 3.58,
+      "3,2": 3.61
+     },
+     "b": 0.0300000000000001,
+     "signedMeanChange": 0.022000000000000065,
+     "flag": false
+    },
+    "coolant|loo|decayRateKRange|lo": {
+     "native": 0.28139,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.28151,
+      "2,1": 0.27978,
+      "3,0": 0.28153,
+      "3,1": 0.27941,
+      "3,2": 0.27732
+     },
+     "b": 0.0020633333333333246,
+     "signedMeanChange": -0.0014799999999999813,
+     "flag": null
+    },
+    "coolant|loo|decayRateKRange|hi": {
+     "native": 0.28824,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.2883,
+      "2,1": 0.28654,
+      "3,0": 0.28835,
+      "3,1": 0.28605,
+      "3,2": 0.2838
+     },
+     "b": 0.002246666666666656,
+     "signedMeanChange": -0.001631999999999989,
+     "flag": null
+    },
+    "coolant|gapSplit|gap < 1 h|nPairs": {
+     "native": 424,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 424,
+      "2,1": 424,
+      "3,0": 424,
+      "3,1": 424,
+      "3,2": 424
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|gapSplit|gap < 1 h|nDays": {
+     "native": 126,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 126,
+      "2,1": 126,
+      "3,0": 126,
+      "3,1": 126,
+      "3,2": 126
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|gapSplit|gap < 1 h|decayRateK": {
+     "native": 0.61798,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.62067,
+      "2,1": 0.61261,
+      "3,0": 0.62199,
+      "3,1": 0.61199,
+      "3,2": 0.6082
+     },
+     "b": 0.00659333333333334,
+     "signedMeanChange": -0.0028879999999999574,
+     "flag": null
+    },
+    "coolant|gapSplit|gap < 1 h|tau": {
+     "native": 1.62,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 1.61,
+      "2,1": 1.63,
+      "3,0": 1.61,
+      "3,1": 1.63,
+      "3,2": 1.64
+     },
+     "b": 0.013333333333333197,
+     "signedMeanChange": 0.00399999999999987,
+     "flag": false
+    },
+    "coolant|gapSplit|gap >= 1 h|nPairs": {
+     "native": 313,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 313,
+      "2,1": 313,
+      "3,0": 313,
+      "3,1": 313,
+      "3,2": 313
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|gapSplit|gap >= 1 h|nDays": {
+     "native": 136,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 136,
+      "2,1": 136,
+      "3,0": 136,
+      "3,1": 136,
+      "3,2": 136
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|gapSplit|gap >= 1 h|decayRateK": {
+     "native": 0.14276,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.14269,
+      "2,1": 0.14263,
+      "3,0": 0.14251,
+      "3,1": 0.14252,
+      "3,2": 0.14133
+     },
+     "b": 0.0006399999999999925,
+     "signedMeanChange": -0.00042399999999999106,
+     "flag": null
+    },
+    "coolant|gapSplit|gap >= 1 h|tau": {
+     "native": 7.0,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 7.01,
+      "2,1": 7.01,
+      "3,0": 7.02,
+      "3,1": 7.02,
+      "3,2": 7.08
+     },
+     "b": 0.03999999999999974,
+     "signedMeanChange": 0.027999999999999758,
+     "flag": false
+    },
+    "coolant|ambOffset-3|tau": {
+     "native": 4.45,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 4.45,
+      "2,1": 4.48,
+      "3,0": 4.45,
+      "3,1": 4.49,
+      "3,2": 4.51
+     },
+     "b": 0.033333333333333215,
+     "signedMeanChange": 0.025999999999999978,
+     "flag": false
+    },
+    "coolant|ambOffset-3|nfit": {
+     "native": 771,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 771,
+      "2,1": 771,
+      "3,0": 771,
+      "3,1": 771,
+      "3,2": 771
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|ambOffset+3|tau": {
+     "native": 2.74,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 2.73,
+      "2,1": 2.75,
+      "3,0": 2.74,
+      "3,1": 2.76,
+      "3,2": 2.78
+     },
+     "b": 0.019999999999999723,
+     "signedMeanChange": 0.011999999999999744,
+     "flag": false
+    },
+    "coolant|ambOffset+3|nfit": {
+     "native": 692,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 692,
+      "2,1": 692,
+      "3,0": 692,
+      "3,1": 692,
+      "3,2": 693
+     },
+     "b": 0.3333333333333333,
+     "signedMeanChange": 0.2,
+     "flag": null
+    },
+    "coolant|tauCiMethod|nClusters": {
+     "native": 145,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 145,
+      "2,1": 145,
+      "3,0": 145,
+      "3,1": 145,
+      "3,2": 145
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|tauCiMethod|essClusters": {
+     "native": 108.6,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 108.6,
+      "2,1": 108.6,
+      "3,0": 108.6,
+      "3,1": 108.6,
+      "3,2": 108.6
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|tauCiMethod|nPairs": {
+     "native": 737,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 737,
+      "2,1": 737,
+      "3,0": 737,
+      "3,1": 737,
+      "3,2": 737
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|tau": {
+     "native": 3.56,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.56,
+      "2,1": 3.56,
+      "3,0": 3.56,
+      "3,1": 3.56,
+      "3,2": 3.58
+     },
+     "b": 0.006666666666666672,
+     "signedMeanChange": 0.0040000000000000036,
+     "flag": false
+    },
+    "oil|r2": {
+     "native": -10.144,
+     "kind": "r2",
+     "perVariant": {
+      "2,0": -10.134,
+      "2,1": -10.128,
+      "3,0": -10.13,
+      "3,1": -10.121,
+      "3,2": -10.026
+     },
+     "b": 0.05166666666666645,
+     "signedMeanChange": 0.03619999999999983,
+     "flag": true
+    },
+    "oil|nfit": {
+     "native": 644,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 644,
+      "2,1": 644,
+      "3,0": 644,
+      "3,1": 644,
+      "3,2": 644
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|decayRateK": {
+     "native": 0.28112,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.28103,
+      "2,1": 0.28101,
+      "3,0": 0.28105,
+      "3,1": 0.28092,
+      "3,2": 0.27969
+     },
+     "b": 0.0005666666666666412,
+     "signedMeanChange": -0.00037999999999998034,
+     "flag": null
+    },
+    "oil|fitIntercept": {
+     "native": -0.0733,
+     "kind": "interceptAbs",
+     "perVariant": {
+      "2,0": -0.0733,
+      "2,1": -0.0737,
+      "3,0": -0.0733,
+      "3,1": -0.0737,
+      "3,2": -0.0743
+     },
+     "b": 0.0004666666666666662,
+     "signedMeanChange": -0.0003599999999999992,
+     "flag": false
+    },
+    "oil|nDays": {
+     "native": 134,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 134,
+      "2,1": 134,
+      "3,0": 134,
+      "3,1": 134,
+      "3,2": 134
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|loo|nClusters": {
+     "native": 134,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 134,
+      "2,1": 134,
+      "3,0": 134,
+      "3,1": 134,
+      "3,2": 134
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|loo|nLeaveOutNonDecaying": {
+     "native": 0,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 0,
+      "2,1": 0,
+      "3,0": 0,
+      "3,1": 0,
+      "3,2": 0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|loo|tauRange|lo": {
+     "native": 3.52,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.53,
+      "2,1": 3.53,
+      "3,0": 3.53,
+      "3,1": 3.53,
+      "3,2": 3.54
+     },
+     "b": 0.013333333333333197,
+     "signedMeanChange": 0.011999999999999834,
+     "flag": false
+    },
+    "oil|loo|tauRange|hi": {
+     "native": 3.6,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.6,
+      "2,1": 3.6,
+      "3,0": 3.6,
+      "3,1": 3.6,
+      "3,2": 3.62
+     },
+     "b": 0.006666666666666672,
+     "signedMeanChange": 0.0040000000000000036,
+     "flag": false
+    },
+    "oil|loo|decayRateKRange|lo": {
+     "native": 0.2778,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.27772,
+      "2,1": 0.27768,
+      "3,0": 0.27775,
+      "3,1": 0.27757,
+      "3,2": 0.27639
+     },
+     "b": 0.0005633333333333231,
+     "signedMeanChange": -0.00037799999999998946,
+     "flag": null
+    },
+    "oil|loo|decayRateKRange|hi": {
+     "native": 0.28371,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.28363,
+      "2,1": 0.28362,
+      "3,0": 0.28367,
+      "3,1": 0.28352,
+      "3,2": 0.28231
+     },
+     "b": 0.0005433333333333586,
+     "signedMeanChange": -0.00036000000000002697,
+     "flag": null
+    },
+    "oil|gapSplit|gap < 1 h|nPairs": {
+     "native": 372,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 372,
+      "2,1": 372,
+      "3,0": 372,
+      "3,1": 372,
+      "3,2": 372
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|gapSplit|gap < 1 h|nDays": {
+     "native": 116,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 116,
+      "2,1": 116,
+      "3,0": 116,
+      "3,1": 116,
+      "3,2": 116
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|gapSplit|gap < 1 h|decayRateK": {
+     "native": 0.52302,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.52275,
+      "2,1": 0.52346,
+      "3,0": 0.52449,
+      "3,1": 0.52189,
+      "3,2": 0.51956
+     },
+     "b": 0.0020200000000000218,
+     "signedMeanChange": -0.0005900000000000239,
+     "flag": null
+    },
+    "oil|gapSplit|gap < 1 h|tau": {
+     "native": 1.91,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 1.91,
+      "2,1": 1.91,
+      "3,0": 1.91,
+      "3,1": 1.92,
+      "3,2": 1.92
+     },
+     "b": 0.006666666666666672,
+     "signedMeanChange": 0.0040000000000000036,
+     "flag": false
+    },
+    "oil|gapSplit|gap >= 1 h|nPairs": {
+     "native": 272,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 272,
+      "2,1": 272,
+      "3,0": 272,
+      "3,1": 272,
+      "3,2": 272
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|gapSplit|gap >= 1 h|nDays": {
+     "native": 123,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 123,
+      "2,1": 123,
+      "3,0": 123,
+      "3,1": 123,
+      "3,2": 123
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|gapSplit|gap >= 1 h|decayRateK": {
+     "native": 0.15951,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.15951,
+      "2,1": 0.15951,
+      "3,0": 0.1595,
+      "3,1": 0.15951,
+      "3,2": 0.15951
+     },
+     "b": 3.333333333336667e-06,
+     "signedMeanChange": -2.000000000002e-06,
+     "flag": null
+    },
+    "oil|gapSplit|gap >= 1 h|tau": {
+     "native": 6.27,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 6.27,
+      "2,1": 6.27,
+      "3,0": 6.27,
+      "3,1": 6.27,
+      "3,2": 6.27
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "oil|ambOffset-3|tau": {
+     "native": 4.34,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 4.35,
+      "2,1": 4.35,
+      "3,0": 4.35,
+      "3,1": 4.35,
+      "3,2": 4.37
+     },
+     "b": 0.016666666666666607,
+     "signedMeanChange": 0.013999999999999879,
+     "flag": false
+    },
+    "oil|ambOffset-3|nfit": {
+     "native": 683,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 683,
+      "2,1": 683,
+      "3,0": 683,
+      "3,1": 683,
+      "3,2": 683
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|ambOffset+3|tau": {
+     "native": 2.91,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 2.91,
+      "2,1": 2.91,
+      "3,0": 2.92,
+      "3,1": 2.92,
+      "3,2": 2.93
+     },
+     "b": 0.013333333333333197,
+     "signedMeanChange": 0.007999999999999919,
+     "flag": false
+    },
+    "oil|ambOffset+3|nfit": {
+     "native": 602,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 602,
+      "2,1": 602,
+      "3,0": 602,
+      "3,1": 602,
+      "3,2": 602
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|tauCiMethod|nClusters": {
+     "native": 134,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 134,
+      "2,1": 134,
+      "3,0": 134,
+      "3,1": 134,
+      "3,2": 134
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|tauCiMethod|essClusters": {
+     "native": 100.6,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 100.6,
+      "2,1": 100.6,
+      "3,0": 100.6,
+      "3,1": 100.6,
+      "3,2": 100.6
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|tauCiMethod|nPairs": {
+     "native": 644,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 644,
+      "2,1": 644,
+      "3,0": 644,
+      "3,1": 644,
+      "3,2": 644
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "reg|nPairs": {
+     "native": 725,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 722,
+      "2,1": 722,
+      "3,0": 686,
+      "3,1": 686,
+      "3,2": 682
+     },
+     "b": 40.333333333333336,
+     "signedMeanChange": -25.4,
+     "flag": null
+    },
+    "reg|nDays": {
+     "native": 149,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 149,
+      "2,1": 149,
+      "3,0": 148,
+      "3,1": 149,
+      "3,2": 147
+     },
+     "b": 1.0,
+     "signedMeanChange": -0.6,
+     "flag": null
+    },
+    "reg|boot|intercept|estimate": {
+     "native": -69.1491,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": -66.3345,
+      "2,1": -67.1778,
+      "3,0": -22.7716,
+      "3,1": -17.8182,
+      "3,2": 33.0454
+     },
+     "b": 66.63430000000001,
+     "signedMeanChange": 40.937760000000004,
+     "flag": true,
+     "nativeScale": 35.880485
+    },
+    "reg|mixed|intercept|estimate": {
+     "native": -70.1958,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": -67.3229,
+      "2,1": -68.3708,
+      "3,0": 0.0,
+      "3,1": -15.0596,
+      "3,2": 0.0
+     },
+     "b": 65.17593333333333,
+     "signedMeanChange": 40.04514,
+     "flag": true,
+     "nativeScale": 29.5147
+    },
+    "reg|boot|arrivalPmC|estimate": {
+     "native": -2.1884,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": -2.2097,
+      "2,1": -2.1498,
+      "3,0": -4.4259,
+      "3,1": -4.274,
+      "3,2": -4.6364
+     },
+     "b": 2.2570333333333337,
+     "signedMeanChange": -1.35076,
+     "flag": true,
+     "nativeScale": 0.391378
+    },
+    "reg|mixed|arrivalPmC|estimate": {
+     "native": -2.2449,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": -2.273,
+      "2,1": -2.2312,
+      "3,0": -4.0179,
+      "3,1": -4.3203,
+      "3,2": -4.0374
+     },
+     "b": 1.8803,
+     "signedMeanChange": -1.1310600000000002,
+     "flag": true,
+     "nativeScale": 0.3814
+    },
+    "reg|boot|parkingGapH|estimate": {
+     "native": 0.4712,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": 0.4781,
+      "2,1": 0.4658,
+      "3,0": 0.2104,
+      "3,1": 0.2797,
+      "3,2": 0.1412
+     },
+     "b": 0.26076666666666665,
+     "signedMeanChange": -0.15616000000000002,
+     "flag": true,
+     "nativeScale": 0.290383
+    },
+    "reg|mixed|parkingGapH|estimate": {
+     "native": 0.468,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": 0.4744,
+      "2,1": 0.4604,
+      "3,0": 0.3732,
+      "3,1": 0.2805,
+      "3,2": 0.2666
+     },
+     "b": 0.16123333333333337,
+     "signedMeanChange": -0.09698000000000004,
+     "flag": true,
+     "nativeScale": 0.1768
+    },
+    "reg|boot|arrivalSocPct|estimate": {
+     "native": 4.4324,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": 4.4027,
+      "2,1": 4.3728,
+      "3,0": 4.8738,
+      "3,1": 4.6939,
+      "3,2": 4.0336
+     },
+     "b": 0.36723333333333336,
+     "signedMeanChange": 0.04295999999999971,
+     "flag": true,
+     "nativeScale": 0.476148
+    },
+    "reg|mixed|arrivalSocPct|estimate": {
+     "native": 4.4764,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": 4.4491,
+      "2,1": 4.4309,
+      "3,0": 4.5265,
+      "3,1": 4.6812,
+      "3,2": 3.9737
+     },
+     "b": 0.25253333333333333,
+     "signedMeanChange": -0.06411999999999995,
+     "flag": true,
+     "nativeScale": 0.4163
+    },
+    "reg|mixed|reVariance": {
+     "native": 145.851,
+     "kind": "reVar",
+     "perVariant": {
+      "2,0": 164.2354,
+      "2,1": 203.0258,
+      "3,0": 0.0,
+      "3,1": 640.4656,
+      "3,2": 0.0
+     },
+     "b": 262.1055333333333,
+     "signedMeanChange": 55.69436,
+     "flag": true
+    }
+   },
+   "statusFlips": {
+    "reg|mixed|fallbackUsed": {
+     "2,0": "False",
+     "2,1": "True",
+     "3,0": "False",
+     "3,1": "True",
+     "3,2": "False"
+    },
+    "reg|mixed|reVarianceIdentified": {
+     "2,0": "True",
+     "2,1": "True",
+     "3,0": "True",
+     "3,1": "False",
+     "3,2": "True"
+    },
+    "reg|mixed|startSensitivity|flag": {
+     "2,0": "False",
+     "2,1": "False",
+     "3,0": "True",
+     "3,1": "True",
+     "3,2": "True"
+    }
+   },
+   "diagnostics": {
+    "2,0": {
+     "pairComposition": {
+      "bothInStratum": 350,
+      "mixed": 11,
+      "neither": 424,
+      "pairsLost": 0
+     },
+     "firstStartShiftS": {
+      "nPairsCompared": 722,
+      "median": 0.0,
+      "p95": 1.0080000000000369,
+      "max": 130.887,
+      "earlier": 0,
+      "later": 168,
+      "over60s": 2,
+      "newlyUndefined": 3,
+      "newlyDefined": 0
+     },
+     "fitSet": {
+      "coolant": {
+       "native": 737,
+       "variant": 737,
+       "entered": 0,
+       "left": 0
+      },
+      "oil": {
+       "native": 644,
+       "variant": 644,
+       "entered": 0,
+       "left": 0
+      }
+     },
+     "thresholdCrossings": {},
+     "calls": {
+      "raw": 796,
+      "frame": 356
+     }
+    },
+    "2,1": {
+     "pairComposition": {
+      "bothInStratum": 350,
+      "mixed": 11,
+      "neither": 424,
+      "pairsLost": 0
+     },
+     "firstStartShiftS": {
+      "nPairsCompared": 722,
+      "median": 0.0,
+      "p95": 2.3021999999999996,
+      "max": 237.92899999999997,
+      "earlier": 314,
+      "later": 7,
+      "over60s": 3,
+      "newlyUndefined": 3,
+      "newlyDefined": 0
+     },
+     "fitSet": {
+      "coolant": {
+       "native": 737,
+       "variant": 737,
+       "entered": 0,
+       "left": 0
+      },
+      "oil": {
+       "native": 644,
+       "variant": 644,
+       "entered": 0,
+       "left": 0
+      }
+     },
+     "thresholdCrossings": {},
+     "calls": {
+      "raw": 796,
+      "frame": 356
+     }
+    },
+    "3,0": {
+     "pairComposition": {
+      "bothInStratum": 350,
+      "mixed": 11,
+      "neither": 424,
+      "pairsLost": 0
+     },
+     "firstStartShiftS": {
+      "nPairsCompared": 686,
+      "median": 0.0,
+      "p95": 128.47400000000002,
+      "max": 786.049,
+      "earlier": 0,
+      "later": 196,
+      "over60s": 41,
+      "newlyUndefined": 39,
+      "newlyDefined": 0
+     },
+     "fitSet": {
+      "coolant": {
+       "native": 737,
+       "variant": 737,
+       "entered": 0,
+       "left": 0
+      },
+      "oil": {
+       "native": 644,
+       "variant": 644,
+       "entered": 0,
+       "left": 0
+      }
+     },
+     "thresholdCrossings": {},
+     "calls": {
+      "raw": 796,
+      "frame": 356
+     }
+    },
+    "3,1": {
+     "pairComposition": {
+      "bothInStratum": 350,
+      "mixed": 11,
+      "neither": 424,
+      "pairsLost": 0
+     },
+     "firstStartShiftS": {
+      "nPairsCompared": 686,
+      "median": 0.0,
+      "p95": 76.04275,
+      "max": 1087.451,
+      "earlier": 232,
+      "later": 53,
+      "over60s": 35,
+      "newlyUndefined": 39,
+      "newlyDefined": 0
+     },
+     "fitSet": {
+      "coolant": {
+       "native": 737,
+       "variant": 737,
+       "entered": 0,
+       "left": 0
+      },
+      "oil": {
+       "native": 644,
+       "variant": 644,
+       "entered": 0,
+       "left": 0
+      }
+     },
+     "thresholdCrossings": {},
+     "calls": {
+      "raw": 796,
+      "frame": 356
+     }
+    },
+    "3,2": {
+     "pairComposition": {
+      "bothInStratum": 350,
+      "mixed": 11,
+      "neither": 424,
+      "pairsLost": 0
+     },
+     "firstStartShiftS": {
+      "nPairsCompared": 682,
+      "median": 0.0,
+      "p95": 126.57954999999929,
+      "max": 937.787,
+      "earlier": 240,
+      "later": 41,
+      "over60s": 41,
+      "newlyUndefined": 43,
+      "newlyDefined": 0
+     },
+     "fitSet": {
+      "coolant": {
+       "native": 737,
+       "variant": 737,
+       "entered": 0,
+       "left": 0
+      },
+      "oil": {
+       "native": 644,
+       "variant": 644,
+       "entered": 0,
+       "left": 0
+      }
+     },
+     "thresholdCrossings": {},
+     "calls": {
+      "raw": 796,
+      "frame": 356
+     }
+    }
+   },
+   "flagged": [
+    "coolant|r2",
+    "oil|r2",
+    "reg|boot|intercept|estimate",
+    "reg|mixed|intercept|estimate",
+    "reg|boot|arrivalPmC|estimate",
+    "reg|mixed|arrivalPmC|estimate",
+    "reg|boot|parkingGapH|estimate",
+    "reg|mixed|parkingGapH|estimate",
+    "reg|boot|arrivalSocPct|estimate",
+    "reg|mixed|arrivalSocPct|estimate",
+    "reg|mixed|reVariance"
+   ]
+  },
+  "slow": {
+   "nDrives": 426,
+   "leaves": {
+    "nPairs": {
+     "native": 785,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 785,
+      "2,1": 785
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "nDays": {
+     "native": 149,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 149,
+      "2,1": 149
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|tau": {
+     "native": 3.51,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.51,
+      "2,1": 3.55
+     },
+     "b": 0.020000000000000018,
+     "signedMeanChange": 0.020000000000000018,
+     "flag": false
+    },
+    "coolant|r2": {
+     "native": -9.008,
+     "kind": "r2",
+     "perVariant": {
+      "2,0": -9.01,
+      "2,1": -8.8
+     },
+     "b": 0.10499999999999954,
+     "signedMeanChange": 0.10299999999999887,
+     "flag": true
+    },
+    "coolant|nfit": {
+     "native": 737,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 737,
+      "2,1": 737
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|decayRateK": {
+     "native": 0.28494,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.28495,
+      "2,1": 0.28178
+     },
+     "b": 0.001585000000000003,
+     "signedMeanChange": -0.0015750000000000486,
+     "flag": null
+    },
+    "coolant|fitIntercept": {
+     "native": -0.0734,
+     "kind": "interceptAbs",
+     "perVariant": {
+      "2,0": -0.0746,
+      "2,1": -0.0828
+     },
+     "b": 0.005299999999999992,
+     "signedMeanChange": -0.005299999999999992,
+     "flag": false
+    },
+    "coolant|nDays": {
+     "native": 145,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 145,
+      "2,1": 145
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|loo|nClusters": {
+     "native": 145,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 145,
+      "2,1": 145
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|loo|nLeaveOutNonDecaying": {
+     "native": 0,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 0,
+      "2,1": 0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|loo|tauRange|lo": {
+     "native": 3.47,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.47,
+      "2,1": 3.51
+     },
+     "b": 0.019999999999999796,
+     "signedMeanChange": 0.019999999999999796,
+     "flag": false
+    },
+    "coolant|loo|tauRange|hi": {
+     "native": 3.55,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.55,
+      "2,1": 3.58
+     },
+     "b": 0.015000000000000124,
+     "signedMeanChange": 0.015000000000000124,
+     "flag": false
+    },
+    "coolant|loo|decayRateKRange|lo": {
+     "native": 0.28139,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.28143,
+      "2,1": 0.27908
+     },
+     "b": 0.0011750000000000094,
+     "signedMeanChange": -0.0011349999999999694,
+     "flag": null
+    },
+    "coolant|loo|decayRateKRange|hi": {
+     "native": 0.28824,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.28829,
+      "2,1": 0.28492
+     },
+     "b": 0.001684999999999992,
+     "signedMeanChange": -0.0016349999999999976,
+     "flag": null
+    },
+    "coolant|gapSplit|gap < 1 h|nPairs": {
+     "native": 424,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 424,
+      "2,1": 424
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|gapSplit|gap < 1 h|nDays": {
+     "native": 126,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 126,
+      "2,1": 126
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|gapSplit|gap < 1 h|decayRateK": {
+     "native": 0.61798,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.62077,
+      "2,1": 0.61182
+     },
+     "b": 0.004475000000000007,
+     "signedMeanChange": -0.0016849999999999365,
+     "flag": null
+    },
+    "coolant|gapSplit|gap < 1 h|tau": {
+     "native": 1.62,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 1.61,
+      "2,1": 1.63
+     },
+     "b": 0.009999999999999898,
+     "signedMeanChange": -1.1102230246251565e-16,
+     "flag": false
+    },
+    "coolant|gapSplit|gap >= 1 h|nPairs": {
+     "native": 313,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 313,
+      "2,1": 313
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|gapSplit|gap >= 1 h|nDays": {
+     "native": 136,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 136,
+      "2,1": 136
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|gapSplit|gap >= 1 h|decayRateK": {
+     "native": 0.14276,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.14271,
+      "2,1": 0.14272
+     },
+     "b": 4.499999999998949e-05,
+     "signedMeanChange": -4.499999999998949e-05,
+     "flag": null
+    },
+    "coolant|gapSplit|gap >= 1 h|tau": {
+     "native": 7.0,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 7.01,
+      "2,1": 7.01
+     },
+     "b": 0.009999999999999787,
+     "signedMeanChange": 0.009999999999999787,
+     "flag": false
+    },
+    "coolant|ambOffset-3|tau": {
+     "native": 4.45,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 4.45,
+      "2,1": 4.49
+     },
+     "b": 0.020000000000000018,
+     "signedMeanChange": 0.020000000000000018,
+     "flag": false
+    },
+    "coolant|ambOffset-3|nfit": {
+     "native": 771,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 771,
+      "2,1": 771
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|ambOffset+3|tau": {
+     "native": 2.74,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 2.73,
+      "2,1": 2.76
+     },
+     "b": 0.014999999999999902,
+     "signedMeanChange": 0.004999999999999671,
+     "flag": false
+    },
+    "coolant|ambOffset+3|nfit": {
+     "native": 692,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 692,
+      "2,1": 692
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|tauCiMethod|nClusters": {
+     "native": 145,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 145,
+      "2,1": 145
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|tauCiMethod|essClusters": {
+     "native": 108.6,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 108.6,
+      "2,1": 108.6
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "coolant|tauCiMethod|nPairs": {
+     "native": 737,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 737,
+      "2,1": 737
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|tau": {
+     "native": 3.56,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.56,
+      "2,1": 3.56
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "oil|r2": {
+     "native": -10.144,
+     "kind": "r2",
+     "perVariant": {
+      "2,0": -10.134,
+      "2,1": -10.161
+     },
+     "b": 0.013499999999999623,
+     "signedMeanChange": -0.0034999999999998366,
+     "flag": false
+    },
+    "oil|nfit": {
+     "native": 644,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 644,
+      "2,1": 644
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|decayRateK": {
+     "native": 0.28112,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.2811,
+      "2,1": 0.28126
+     },
+     "b": 7.999999999999674e-05,
+     "signedMeanChange": 6.000000000003225e-05,
+     "flag": null
+    },
+    "oil|fitIntercept": {
+     "native": -0.0733,
+     "kind": "interceptAbs",
+     "perVariant": {
+      "2,0": -0.0733,
+      "2,1": -0.0737
+     },
+     "b": 0.0001999999999999988,
+     "signedMeanChange": -0.0001999999999999988,
+     "flag": false
+    },
+    "oil|nDays": {
+     "native": 134,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 134,
+      "2,1": 134
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|loo|nClusters": {
+     "native": 134,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 134,
+      "2,1": 134
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|loo|nLeaveOutNonDecaying": {
+     "native": 0,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 0,
+      "2,1": 0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|loo|tauRange|lo": {
+     "native": 3.52,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.53,
+      "2,1": 3.53
+     },
+     "b": 0.009999999999999787,
+     "signedMeanChange": 0.009999999999999787,
+     "flag": false
+    },
+    "oil|loo|tauRange|hi": {
+     "native": 3.6,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 3.6,
+      "2,1": 3.6
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "oil|loo|decayRateKRange|lo": {
+     "native": 0.2778,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.27775,
+      "2,1": 0.27788
+     },
+     "b": 6.50000000000095e-05,
+     "signedMeanChange": 1.5000000000015001e-05,
+     "flag": null
+    },
+    "oil|loo|decayRateKRange|hi": {
+     "native": 0.28371,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.28366,
+      "2,1": 0.28367
+     },
+     "b": 4.500000000001725e-05,
+     "signedMeanChange": -4.500000000001725e-05,
+     "flag": null
+    },
+    "oil|gapSplit|gap < 1 h|nPairs": {
+     "native": 372,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 372,
+      "2,1": 372
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|gapSplit|gap < 1 h|nDays": {
+     "native": 116,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 116,
+      "2,1": 116
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|gapSplit|gap < 1 h|decayRateK": {
+     "native": 0.52302,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.52236,
+      "2,1": 0.52253
+     },
+     "b": 0.0005749999999999922,
+     "signedMeanChange": -0.0005749999999999922,
+     "flag": null
+    },
+    "oil|gapSplit|gap < 1 h|tau": {
+     "native": 1.91,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 1.91,
+      "2,1": 1.91
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "oil|gapSplit|gap >= 1 h|nPairs": {
+     "native": 272,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 272,
+      "2,1": 272
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|gapSplit|gap >= 1 h|nDays": {
+     "native": 123,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 123,
+      "2,1": 123
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|gapSplit|gap >= 1 h|decayRateK": {
+     "native": 0.15951,
+     "kind": "fitTransform",
+     "perVariant": {
+      "2,0": 0.15948,
+      "2,1": 0.15946
+     },
+     "b": 4.000000000001225e-05,
+     "signedMeanChange": -4.000000000001225e-05,
+     "flag": null
+    },
+    "oil|gapSplit|gap >= 1 h|tau": {
+     "native": 6.27,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 6.27,
+      "2,1": 6.27
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "oil|ambOffset-3|tau": {
+     "native": 4.34,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 4.35,
+      "2,1": 4.34
+     },
+     "b": 0.004999999999999893,
+     "signedMeanChange": 0.004999999999999893,
+     "flag": false
+    },
+    "oil|ambOffset-3|nfit": {
+     "native": 683,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 683,
+      "2,1": 683
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|ambOffset+3|tau": {
+     "native": 2.91,
+     "kind": "tau",
+     "perVariant": {
+      "2,0": 2.92,
+      "2,1": 2.91
+     },
+     "b": 0.004999999999999893,
+     "signedMeanChange": 0.004999999999999893,
+     "flag": false
+    },
+    "oil|ambOffset+3|nfit": {
+     "native": 602,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 602,
+      "2,1": 602
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|tauCiMethod|nClusters": {
+     "native": 134,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 134,
+      "2,1": 134
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|tauCiMethod|essClusters": {
+     "native": 100.6,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 100.6,
+      "2,1": 100.6
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "oil|tauCiMethod|nPairs": {
+     "native": 644,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 644,
+      "2,1": 644
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "reg|nPairs": {
+     "native": 725,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 632,
+      "2,1": 638
+     },
+     "b": 90.0,
+     "signedMeanChange": -90.0,
+     "flag": null
+    },
+    "reg|nDays": {
+     "native": 149,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 146,
+      "2,1": 146
+     },
+     "b": 3.0,
+     "signedMeanChange": -3.0,
+     "flag": null
+    },
+    "reg|boot|intercept|estimate": {
+     "native": -69.1491,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": -185.4366,
+      "2,1": -208.42
+     },
+     "b": 127.77919999999999,
+     "signedMeanChange": -127.77919999999999,
+     "flag": true,
+     "nativeScale": 35.880485
+    },
+    "reg|mixed|intercept|estimate": {
+     "native": -70.1958,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": -185.4366,
+      "2,1": -208.42
+     },
+     "b": 126.73249999999999,
+     "signedMeanChange": -126.73249999999999,
+     "flag": true,
+     "nativeScale": 29.5147
+    },
+    "reg|boot|arrivalPmC|estimate": {
+     "native": -2.1884,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": 1.6423,
+      "2,1": 1.8705
+     },
+     "b": 3.9448000000000003,
+     "signedMeanChange": 3.9448000000000003,
+     "flag": true,
+     "nativeScale": 0.391378
+    },
+    "reg|mixed|arrivalPmC|estimate": {
+     "native": -2.2449,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": 1.6423,
+      "2,1": 1.8705
+     },
+     "b": 4.0013000000000005,
+     "signedMeanChange": 4.0013000000000005,
+     "flag": true,
+     "nativeScale": 0.3814
+    },
+    "reg|boot|parkingGapH|estimate": {
+     "native": 0.4712,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": 1.2236,
+      "2,1": 1.0567
+     },
+     "b": 0.6689499999999999,
+     "signedMeanChange": 0.6689499999999999,
+     "flag": true,
+     "nativeScale": 0.290383
+    },
+    "reg|mixed|parkingGapH|estimate": {
+     "native": 0.468,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": 1.2236,
+      "2,1": 1.0567
+     },
+     "b": 0.67215,
+     "signedMeanChange": 0.67215,
+     "flag": true,
+     "nativeScale": 0.1768
+    },
+    "reg|boot|arrivalSocPct|estimate": {
+     "native": 4.4324,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": 5.6035,
+      "2,1": 5.8239
+     },
+     "b": 1.2812999999999999,
+     "signedMeanChange": 1.2812999999999999,
+     "flag": true,
+     "nativeScale": 0.476148
+    },
+    "reg|mixed|arrivalSocPct|estimate": {
+     "native": 4.4764,
+     "kind": "regCoef",
+     "perVariant": {
+      "2,0": 5.6035,
+      "2,1": 5.8239
+     },
+     "b": 1.2373000000000003,
+     "signedMeanChange": 1.2373000000000003,
+     "flag": true,
+     "nativeScale": 0.4163
+    },
+    "reg|mixed|reVariance": {
+     "native": 145.851,
+     "kind": "reVar",
+     "perVariant": {
+      "2,0": 0.004,
+      "2,1": 0.0018
+     },
+     "b": 145.8481,
+     "signedMeanChange": -145.8481,
+     "flag": true
+    }
+   },
+   "statusFlips": {
+    "reg|mixed|fallbackUsed": {
+     "2,0": "True",
+     "2,1": "False"
+    },
+    "reg|mixed|startSensitivity|flag": {
+     "2,0": "True",
+     "2,1": "True"
+    }
+   },
+   "diagnostics": {
+    "2,0": {
+     "pairComposition": {
+      "bothInStratum": 420,
+      "mixed": 12,
+      "neither": 353,
+      "pairsLost": 0
+     },
+     "firstStartShiftS": {
+      "nPairsCompared": 632,
+      "median": 0.0,
+      "p95": 270.96034999999955,
+      "max": 7462.62,
+      "earlier": 0,
+      "later": 209,
+      "over60s": 85,
+      "newlyUndefined": 93,
+      "newlyDefined": 0
+     },
+     "fitSet": {
+      "coolant": {
+       "native": 737,
+       "variant": 737,
+       "entered": 0,
+       "left": 0
+      },
+      "oil": {
+       "native": 644,
+       "variant": 644,
+       "entered": 0,
+       "left": 0
+      }
+     },
+     "thresholdCrossings": {},
+     "calls": {
+      "raw": 796,
+      "frame": 426
+     }
+    },
+    "2,1": {
+     "pairComposition": {
+      "bothInStratum": 420,
+      "mixed": 12,
+      "neither": 353,
+      "pairsLost": 0
+     },
+     "firstStartShiftS": {
+      "nPairsCompared": 638,
+      "median": 0.0,
+      "p95": 262.34065,
+      "max": 7460.736,
+      "earlier": 223,
+      "later": 89,
+      "over60s": 85,
+      "newlyUndefined": 87,
+      "newlyDefined": 0
+     },
+     "fitSet": {
+      "coolant": {
+       "native": 737,
+       "variant": 737,
+       "entered": 0,
+       "left": 0
+      },
+      "oil": {
+       "native": 644,
+       "variant": 644,
+       "entered": 0,
+       "left": 0
+      }
+     },
+     "thresholdCrossings": {},
+     "calls": {
+      "raw": 796,
+      "frame": 426
+     }
+    }
+   },
+   "flagged": [
+    "coolant|r2",
+    "reg|boot|intercept|estimate",
+    "reg|mixed|intercept|estimate",
+    "reg|boot|arrivalPmC|estimate",
+    "reg|mixed|arrivalPmC|estimate",
+    "reg|boot|parkingGapH|estimate",
+    "reg|mixed|parkingGapH|estimate",
+    "reg|boot|arrivalSocPct|estimate",
+    "reg|mixed|arrivalSocPct|estimate",
+    "reg|mixed|reVariance"
+   ]
+  }
+ },
+ "gates": {
+  "consistencyMeta": {
+   "csvSha256MatchesM881Result": true,
+   "sameMasterMd5": true,
+   "everyDriveCovered": true
+  },
+  "G2a": {
+   "passed": true,
+   "leafMisses": []
+  },
+  "G1": {
+   "passed": true,
+   "misses": []
+  },
+  "consistencyWithM881Csv": {
+   "passed": true,
+   "perVariant": {
+    "native": {
+     "passed": true,
+     "examples": []
+    },
+    "wrapped_1": {
+     "passed": true,
+     "examples": []
+    },
+    "seed43": {
+     "passed": true,
+     "examples": []
+    },
+    "fast_2_0": {
+     "passed": true,
+     "examples": []
+    },
+    "fast_2_1": {
+     "passed": true,
+     "examples": []
+    },
+    "fast_3_0": {
+     "passed": true,
+     "examples": []
+    },
+    "fast_3_1": {
+     "passed": true,
+     "examples": []
+    },
+    "fast_3_2": {
+     "passed": true,
+     "examples": []
+    },
+    "slow_2_0": {
+     "passed": true,
+     "examples": []
+    },
+    "slow_2_1": {
+     "passed": true,
+     "examples": []
+    }
+   }
+  },
+  "controls": {
+   "passed": true,
+   "before": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "rawDir": "93abc455611f1d3a5fd1173f50f40b7262848aa04c022cf6195e9aaa1ffaf10b",
+    "cacheDir": "e01844b4ec319525308e96d643a1ece5a1051034b99537baa72642ef5a16d4b1",
+    "configSha256": "f6ee85674711cef533becd84dc59501d4dfe4f18365da90a6915c1f98bbe32dd"
+   },
+   "after": {
+    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "rawDir": "93abc455611f1d3a5fd1173f50f40b7262848aa04c022cf6195e9aaa1ffaf10b",
+    "cacheDir": "e01844b4ec319525308e96d643a1ece5a1051034b99537baa72642ef5a16d4b1",
+    "configSha256": "f6ee85674711cef533becd84dc59501d4dfe4f18365da90a6915c1f98bbe32dd"
+   }
+  },
+  "pairsOnlyShrink": {
+   "passed": true
+  },
+  "fitSetReplica": {
+   "passed": true,
+   "perVariant": {
+    "native": true,
+    "wrapped_1": true,
+    "seed43": true,
+    "fast_2_0": true,
+    "fast_2_1": true,
+    "fast_3_0": true,
+    "fast_3_1": true,
+    "fast_3_2": true,
+    "slow_2_0": true,
+    "slow_2_1": true
+   }
+  },
+  "hitAccounting": {
+   "native": {
+    "hits": {
+     "raw": 796,
+     "frame": 0
+    },
+    "calls": {
+     "raw": 796,
+     "frame": 0
+    }
+   },
+   "wrapped_1": {
+    "hits": {
+     "raw": 796,
+     "frame": 785
+    },
+    "calls": {
+     "raw": 796,
+     "frame": 785
+    }
+   },
+   "seed43": {
+    "hits": {
+     "raw": 796,
+     "frame": 0
+    },
+    "calls": {
+     "raw": 796,
+     "frame": 0
+    }
+   },
+   "fast_2_0": {
+    "hits": {
+     "raw": 796,
+     "frame": 356
+    },
+    "calls": {
+     "raw": 796,
+     "frame": 356
+    }
+   },
+   "fast_2_1": {
+    "hits": {
+     "raw": 796,
+     "frame": 356
+    },
+    "calls": {
+     "raw": 796,
+     "frame": 356
+    }
+   },
+   "fast_3_0": {
+    "hits": {
+     "raw": 796,
+     "frame": 356
+    },
+    "calls": {
+     "raw": 796,
+     "frame": 356
+    }
+   },
+   "fast_3_1": {
+    "hits": {
+     "raw": 796,
+     "frame": 356
+    },
+    "calls": {
+     "raw": 796,
+     "frame": 356
+    }
+   },
+   "fast_3_2": {
+    "hits": {
+     "raw": 796,
+     "frame": 356
+    },
+    "calls": {
+     "raw": 796,
+     "frame": 356
+    }
+   },
+   "slow_2_0": {
+    "hits": {
+     "raw": 796,
+     "frame": 426
+    },
+    "calls": {
+     "raw": 796,
+     "frame": 426
+    }
+   },
+   "slow_2_1": {
+    "hits": {
+     "raw": 796,
+     "frame": 426
+    },
+    "calls": {
+     "raw": 796,
+     "frame": 426
+    }
+   }
+  },
+  "additive": {
+   "native": true,
+   "wrapped_1": true,
+   "seed43": true,
+   "fast_2_0": true,
+   "fast_2_1": true,
+   "fast_3_0": true,
+   "fast_3_1": true,
+   "fast_3_2": true,
+   "slow_2_0": true,
+   "slow_2_1": true
+  },
+  "drawFree": {
+   "passed": true,
+   "note": "native run with seed 43 in _dayboot_ols and soak_block: every IN leaf and status identical"
+  },
+  "frameVsRawRpm": {
+   "passed": true,
+   "nChecked": 429,
+   "bad": []
+  }
+ },
+ "escalate": [
+  {
+   "stratum": "fast",
+   "leaf": "reg|mixed|fallbackUsed",
+   "reason": "status change (presence / convergence)",
+   "variants": {
+    "2,0": "False",
+    "2,1": "True",
+    "3,0": "False",
+    "3,1": "True",
+    "3,2": "False"
+   }
+  },
+  {
+   "stratum": "fast",
+   "leaf": "reg|mixed|reVarianceIdentified",
+   "reason": "status change (presence / convergence)",
+   "variants": {
+    "2,0": "True",
+    "2,1": "True",
+    "3,0": "True",
+    "3,1": "False",
+    "3,2": "True"
+   }
+  },
+  {
+   "stratum": "fast",
+   "leaf": "reg|mixed|startSensitivity|flag",
+   "reason": "status change (presence / convergence)",
+   "variants": {
+    "2,0": "False",
+    "2,1": "False",
+    "3,0": "True",
+    "3,1": "True",
+    "3,2": "True"
+   }
+  },
+  {
+   "stratum": "fast",
+   "leaf": "followingTimeToFirstStartS",
+   "variant": "3,0",
+   "reason": "first-start shift > 60 s for more than 5 % of pairs"
+  },
+  {
+   "stratum": "fast",
+   "leaf": "followingTimeToFirstStartS",
+   "variant": "3,2",
+   "reason": "newly defined or undefined first-start pairs > 5 %"
+  },
+  {
+   "stratum": "fast",
+   "leaf": "followingTimeToFirstStartS",
+   "variant": "3,2",
+   "reason": "first-start shift > 60 s for more than 5 % of pairs"
+  },
+  {
+   "stratum": "slow",
+   "leaf": "reg|boot|arrivalPmC|estimate",
+   "variant": "2,0",
+   "reason": "regression coefficient sign change with |native| > 2 se"
+  },
+  {
+   "stratum": "slow",
+   "leaf": "reg|boot|arrivalPmC|estimate",
+   "variant": "2,1",
+   "reason": "regression coefficient sign change with |native| > 2 se"
+  },
+  {
+   "stratum": "slow",
+   "leaf": "reg|mixed|arrivalPmC|estimate",
+   "variant": "2,0",
+   "reason": "regression coefficient sign change with |native| > 2 se"
+  },
+  {
+   "stratum": "slow",
+   "leaf": "reg|mixed|arrivalPmC|estimate",
+   "variant": "2,1",
+   "reason": "regression coefficient sign change with |native| > 2 se"
+  },
+  {
+   "stratum": "slow",
+   "leaf": "reg|mixed|fallbackUsed",
+   "reason": "status change (presence / convergence)",
+   "variants": {
+    "2,0": "True",
+    "2,1": "False"
+   }
+  },
+  {
+   "stratum": "slow",
+   "leaf": "reg|mixed|startSensitivity|flag",
+   "reason": "status change (presence / convergence)",
+   "variants": {
+    "2,0": "True",
+    "2,1": "True"
+   }
+  },
+  {
+   "stratum": "slow",
+   "leaf": "followingTimeToFirstStartS",
+   "variant": "2,0",
+   "reason": "newly defined or undefined first-start pairs > 5 %"
+  },
+  {
+   "stratum": "slow",
+   "leaf": "followingTimeToFirstStartS",
+   "variant": "2,0",
+   "reason": "first-start shift > 60 s for more than 5 % of pairs"
+  },
+  {
+   "stratum": "slow",
+   "leaf": "followingTimeToFirstStartS",
+   "variant": "2,1",
+   "reason": "newly defined or undefined first-start pairs > 5 %"
+  },
+  {
+   "stratum": "slow",
+   "leaf": "followingTimeToFirstStartS",
+   "variant": "2,1",
+   "reason": "first-start shift > 60 s for more than 5 % of pairs"
+  }
+ ],
+ "timing": {
+  "seconds": 2887
+ }
+}

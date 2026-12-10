@@ -1,0 +1,287 @@
+{
+ "firstAudit": {
+  "auditor": "analytical-auditor (blind, independent code, literal definitions)",
+  "scope": "native endpoints vs the M881 CSV; first-start counts; OLS point estimates; native, slow (2,0), slow (2,1), fast (3,0), fast (3,1)",
+  "brief": {
+   "claim": "M883 first-start regression native and thinned variants (blind)",
+   "definitions": {
+    "coolant": "Температура охолодної рідини (℃) (not '[VCM] HV Coolant')",
+    "oil": "Температура олії у двигуні (℃); 79 files carry only 'Температура моторної оливи (℃)' alias",
+    "pairs": "all 796 master drives sorted by start; pair needs gap>=0 AND pm endpoints present for BOTH a and b (a without endpoints is skipped as a, sequence NOT rewritten); 785 pairs",
+    "ambiguities": [
+     "pair rule: requiring only b (or dropping endpoint-less drives from the sequence) gives n=728 and different OLS, i.e. does NOT match claims; both-a-and-b matches exactly",
+     "oil alias column: strict-name reading matches the variants file (alias files have NaN oil there); using the alias gives 79 start/end oil diffs; oil not in regression",
+     "round = Python half-even on float",
+     "trigger window [t-3,t) lower edge inclusive; no tie handling needed (>=0 rule); rpm exactly 100 counts as <=100",
+     "thinning of rpm for b only in thinned stratum"
+    ]
+   },
+   "stage1": {
+    "compared": 789,
+    "not_in_variants": 7,
+    "diffs_pm_coolant_oil": 0,
+    "note": "0 diffs with strict oil column name; 79 oil_start/oil_end diffs if the 'моторної оливи' alias is read"
+   },
+   "values": {
+    "native": {
+     "claimed": {
+      "n": 725,
+      "pm": -2.1884,
+      "gap": 0.4712,
+      "soc": 4.4324
+     },
+     "mine": {
+      "n": 725,
+      "pm": -2.1884,
+      "gap": 0.4712,
+      "soc": 4.4324
+     }
+    },
+    "slow_2_0": {
+     "claimed": {
+      "undef": 93,
+      "def": 0,
+      "later": 209,
+      "earlier": 0,
+      "cmp": 632,
+      "n": 632,
+      "ols": [
+       1.6423,
+       1.2236,
+       5.6035
+      ]
+     },
+     "mine": {
+      "undef": 93,
+      "def": 0,
+      "later": 209,
+      "earlier": 0,
+      "cmp": 632,
+      "n": 632,
+      "ols": [
+       1.6423,
+       1.2236,
+       5.6035
+      ]
+     }
+    },
+    "slow_2_1": {
+     "claimed": {
+      "undef": 87,
+      "def": 0,
+      "earlier": 223,
+      "later": 89,
+      "n": 638,
+      "ols": [
+       1.8705,
+       1.0567,
+       5.8239
+      ]
+     },
+     "mine": {
+      "undef": 87,
+      "def": 0,
+      "earlier": 223,
+      "later": 89,
+      "n": 638,
+      "ols": [
+       1.8705,
+       1.0567,
+       5.8239
+      ]
+     }
+    },
+    "fast_3_0": {
+     "claimed": {
+      "undef": 39,
+      "later": 196,
+      "earlier": 0,
+      "n": 686,
+      "ols": [
+       -4.4259,
+       0.2104,
+       4.8738
+      ]
+     },
+     "mine": {
+      "undef": 39,
+      "def": 0,
+      "later": 196,
+      "earlier": 0,
+      "n": 686,
+      "ols": [
+       -4.4259,
+       0.2104,
+       4.8738
+      ]
+     }
+    },
+    "fast_3_1": {
+     "claimed": {
+      "undef": 39,
+      "earlier": 232,
+      "later": 53,
+      "n": 686,
+      "ols": [
+       -4.274,
+       0.2797,
+       4.6939
+      ]
+     },
+     "mine": {
+      "undef": 39,
+      "def": 0,
+      "earlier": 232,
+      "later": 53,
+      "n": 686,
+      "ols": [
+       -4.274,
+       0.2797,
+       4.6939
+      ]
+     }
+    }
+   },
+   "scope": {
+    "n_drives": 796,
+    "n_days": 152
+   },
+   "agreement": "All claimed counts and coefficients reproduced exactly (abs diff 0 at 4 dp) under the both-endpoints pair rule. Interpretation-sensitive: only the pair rule (see ambiguities). Point estimates only; no intervals tested.",
+   "files": [
+    "audit/tmp/M883_blind.py",
+    "audit/tmp/M883_blind_raw_A.json",
+    "audit/tmp/M883_blind.log"
+   ]
+  },
+  "result": "reproduced EXACTLY (4 dp) under the pair rule 'both drives of a pair need pack endpoints; the sequence is not rewritten'; stage 1: 789 of 789 drives, 0 differences (7 master drives not in the M881 CSV)"
+ },
+ "secondAudit": {
+  "auditor": "analytical-auditor (blind, independent code) - Director condition C1",
+  "scope": "coolant and oil decay tau and fit-set sizes (native, fast (3,2), slow (2,1), fast (2,0)) and fast (3,2) first-start counts",
+  "brief": {
+   "definitions": "literal per brief; pack endpoints = previous audit pm_ends (1 s resample, ffill<=3, gate -40..80, thinning applied to pack columns too); pair-keep uses pack endpoints computed under the same thinning as the scenario (pair set identical across scenarios: 785 pairs); ambient = mean of readings present keyed by digit-stripped file name; strict oil column only (no alias); first-start rule from previous audit (rpm>800 after <=100, 3 s all <=100 window).",
+   "ambiguities": [
+    "whether pair-keep pack endpoints use native or thinned pack data (here thinned; pair set 785 either way)",
+    "7 master drives absent from M881 variants native rows (789 compared)"
+   ],
+   "stage1": {
+    "compared": 789,
+    "not_in_variants": 7,
+    "diffs": {
+     "coolant_start": 0,
+     "coolant_end": 0,
+     "oil_start": 0,
+     "oil_end": 0
+    }
+   },
+   "mine_vs_claimed": {
+    "native": {
+     "cool": [
+      3.51,
+      737,
+      "3.51/737"
+     ],
+     "oil": [
+      3.56,
+      644,
+      "3.56/644"
+     ]
+    },
+    "fast_3_2": {
+     "cool": [
+      3.56,
+      737,
+      "3.56/737"
+     ],
+     "oil": [
+      3.58,
+      644,
+      "3.58/644"
+     ]
+    },
+    "slow_2_1": {
+     "cool": [
+      3.55,
+      737,
+      "3.55/737"
+     ],
+     "oil": [
+      3.56,
+      644,
+      "3.56/644"
+     ]
+    },
+    "fast_2_0": {
+     "cool": [
+      3.51,
+      737,
+      "3.51/737"
+     ],
+     "oil": [
+      3.56,
+      644,
+      "3.56/644"
+     ]
+    },
+    "firststart_fast_3_2": {
+     "newly_undefined": 43,
+     "earlier": 240,
+     "later": 41,
+     "compared": 682,
+     "claimed": [
+      43,
+      240,
+      41,
+      682
+     ]
+    }
+   },
+   "agrees": true,
+   "note": "all quantities identical to claims; no tuning. Raw slopes: native cool -0.28494, oil -0.28112.",
+   "script": "audit/tmp/M883_blind2.py"
+  },
+  "result": "reproduced EXACTLY (tau to 2 decimals, nfit, first-start counts); stage 1: 789 of 789, 0 differences"
+ },
+ "erratum_C3": {
+  "date": "2026-12-10",
+  "text": "analyses/M883_spec.md (frozen, sha256 kept) states the pair rule as 'chronological consecutive pairs with a pack trajectory on both ends'; the exact rule the audits reproduced: a pair (a previous, b next) is kept only if BOTH drives a and b have pack endpoints (pm_end of a, pm_start of b), the timestamps are present and the gap is >= 0; the sequence of drives is NOT rewritten (the 7 drives without endpoints stay in the sequence and break their pairs). Two other readings give n = 728 and do not reproduce."
+ },
+ "frameCheck_C2": {
+  "file": "analyses/M883_frame_check_all.json",
+  "sha256": "a1aa3c38c386faa0e8bdc27da73cab366119bb1da2f4b19aa273fca96b7eb8fe",
+  "result": {
+   "nDrives": 796,
+   "pathsResolved": 796,
+   "checked": 796,
+   "frameNone": 0,
+   "colMissing": 0,
+   "mismatch": []
+  },
+  "note": "the in-run check covered 429 of 796 drives because PP.resolve_raw finds raw files for only 429; the extended script (tools/m883_frame_check_all.py, raw files through the raw-directory mapping) checks all 796: 0 mismatches"
+ },
+ "slowMixedEqualsOls_C4": "in the slow variants the mixed-effects estimates equal the bootstrap OLS point estimates to 4 decimals because the fitted random-intercept variance collapses to about 0 (reVariance 0.004 at (2,0), 0.0018 at (2,1), against 145.85 natively): a boundary fit that reduces to OLS; likewise reVariance 0.0 in fast (3,0) and (3,2); listed as returned by the released fitter, not reproduced",
+ "frameSeamHitNote": "two fast files (20260513_182950.csv, 20260816_165356.csv) are never read by the frame seam: they are never the next drive of a kept pair (their pairs are skipped), and the recorded frame hits are 358 - 2 = 356; no slow file is unread",
+ "directorDecision": {
+  "decision": "accept-with-conditions",
+  "date": "2026-12-10",
+  "contradiction": false,
+  "meaning": "coolant / oil tau stay weakly determined (held-out R2 -9.0 / -10.1): tau 3.51 -> at most 3.56 h, oil 3.56 -> 3.58 h, fit sets 737 / 644 unchanged; the first-start regression depends on the 800 rpm / 3 s-window trigger at the thinned rpm cadence (kept-sample gaps over 3 s: slow f = 2 26 %, fast f = 3 17 %, fast f = 2 0.8 %): the slow arrivalPmC coefficient changes sign (-2.19 -> +1.64 / +1.87 s per C) with the predictor fixed at p = 0, after 93 / 87 of 725 pairs lose their first start and 209 shift later (p0) / 223 earlier and 89 later (p1); outcome detection drives it, not the predictor; the data cannot say which sign holds",
+  "escalations": "all 16 genuine, none blocks the payload-only leaf; the 7 first-start escalations are consistent with a lost trigger and t0 moving later at p > 0 (no created triggers: newlyDefined 0); mixed-effects statuses are listed as returned by the released fitter and were not reproduced; no display use",
+  "conditions": [
+   "C1 extra blind audit of coolant / oil tau and fit sets: done (exact)",
+   "C2 frame-vs-raw rpm check for every drive: done (796 of 796, 0 mismatches)",
+   "C3 dated erratum for the pair rule outside the frozen text: done (above)",
+   "C4 script note on the slow mixed == OLS equality: done (above)"
+  ],
+  "followUps": [
+   "matched-sensor regression follow-up TRIGGERED (fast (3,1) / (3,2) flags; slow (2,1) sign change); the p = 0 sign change makes a predictor-only cause unlikely",
+   "outcome decomposition (native outcome on the thinned set versus the reverse): its own spec",
+   "check where the native coefficient is shown; surfacing is an owner decision"
+  ],
+  "language": [
+   "partial bracket on logged coolant, oil and pack temperature and logged first-start timing, descriptive; fitted, model-derived, single vehicle",
+   "the arrivalPmC coefficient changes sign at thinned slow cadence (f = 2, both phases) with the predictor fixed at p = 0; this follows first-start detection under the 3 s window",
+   "never robust / not robust, invariant, stable, cadence effect or corrected, measured, temperature effect"
+  ]
+ }
+}
