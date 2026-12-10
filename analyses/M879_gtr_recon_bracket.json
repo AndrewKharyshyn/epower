@@ -1,0 +1,1791 @@
+{
+ "milestone": "M879",
+ "rawSourceCheck": {
+  "rawOnlyFilesInManifest": 139,
+  "rawOnlySha256MatchesManifest": 139,
+  "nFuelRows": 568,
+  "rawOnlyDriveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "rootDriveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+ },
+ "basis": {
+  "nFuelRows": 568,
+  "nDrives": 566,
+  "fuelReconMasterSha256": "2b8b19dffcea7a2030b5755b25a443d72305479e0ad79bc84b4165e526eab097",
+  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+ },
+ "block": "generatorTractionRecon headline",
+ "specSha256": "1c4e294268f21408c57b3525e9b964f6c53ad9c8a1dc9eda334002af4ae689a2",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "rawSource": "staged raw_only/ (the directory fuel_recon.py itself reads)",
+ "scriptSha256": {
+  "gtr_recon_decimation.py": "5f97f12845027f8f",
+  "powerduration_decimation.py": "a8ec19447aca6fb2"
+ },
+ "population": {
+  "fast": 358,
+  "slow": 210,
+  "unknown": 0
+ },
+ "strata": {
+  "fast": {
+   "dilution": {
+    "driveShareOfFuelRows": 0.6302816901408451,
+    "kmShareOfFuelRows": 0.6663976440487331,
+    "dayShareOfFuelRows": 0.6767676767676768
+   },
+   "nFuelDrives": 358,
+   "leaves": {
+    "nProduction": {
+     "native": 566,
+     "perVariant": {
+      "2,0": 566,
+      "2,1": 566,
+      "3,0": 566,
+      "3,1": 566,
+      "3,2": 566
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "nDrives": {
+     "native": 566,
+     "perVariant": {
+      "2,0": 566,
+      "2,1": 566,
+      "3,0": 566,
+      "3,1": 566,
+      "3,2": 566
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "kmProduction": {
+     "native": 4637.2,
+     "perVariant": {
+      "2,0": 4637.2,
+      "2,1": 4637.2,
+      "3,0": 4637.2,
+      "3,1": 4637.2,
+      "3,2": 4637.2
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "corpus.generator": {
+     "native": 16.6,
+     "perVariant": {
+      "2,0": 16.59,
+      "2,1": 16.58,
+      "3,0": 16.54,
+      "3,1": 16.54,
+      "3,2": 16.55
+     },
+     "b": 0.05666666666666842,
+     "signedMeanChange": -0.04000000000000199,
+     "kind": "rate",
+     "flag": false
+    },
+    "corpus.tractionGross": {
+     "native": 18.83,
+     "perVariant": {
+      "2,0": 18.79,
+      "2,1": 18.79,
+      "3,0": 18.84,
+      "3,1": 18.82,
+      "3,2": 18.84
+     },
+     "b": 0.03999999999999915,
+     "signedMeanChange": -0.013999999999998635,
+     "kind": "rate",
+     "flag": false
+    },
+    "corpus.fGen": {
+     "native": 0.504,
+     "perVariant": {
+      "2,0": 0.503,
+      "2,1": 0.502,
+      "3,0": 0.503,
+      "3,1": 0.503,
+      "3,2": 0.503
+     },
+     "b": 0.0015000000000000013,
+     "signedMeanChange": -0.001200000000000001,
+     "kind": "ratio",
+     "flag": false
+    },
+    "corpus.fuelL": {
+     "native": 5.99,
+     "perVariant": {
+      "2,0": 5.98,
+      "2,1": 5.98,
+      "3,0": 5.97,
+      "3,1": 5.96,
+      "3,2": 5.97
+     },
+     "b": 0.023333333333333723,
+     "signedMeanChange": -0.018000000000000148,
+     "kind": "rate",
+     "flag": false
+    },
+    "corpus.fuelChem": {
+     "native": 51.39,
+     "perVariant": {
+      "2,0": 51.36,
+      "2,1": 51.34,
+      "3,0": 51.22,
+      "3,1": 51.21,
+      "3,2": 51.24
+     },
+     "b": 0.16666666666666666,
+     "signedMeanChange": -0.11599999999999966,
+     "kind": "rate",
+     "flag": false
+    },
+    "corpus.etaEng": {
+     "native": 0.349,
+     "perVariant": {
+      "2,0": 0.349,
+      "2,1": 0.349,
+      "3,0": 0.349,
+      "3,1": 0.349,
+      "3,2": 0.349
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "ratio",
+     "flag": false
+    },
+    "corpus.etaBus": {
+     "native": 0.323,
+     "perVariant": {
+      "2,0": 0.323,
+      "2,1": 0.323,
+      "3,0": 0.323,
+      "3,1": 0.323,
+      "3,2": 0.323
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "ratio",
+     "flag": false
+    },
+    "flows.fuelChem": {
+     "native": 51.39,
+     "perVariant": {
+      "2,0": 51.36,
+      "2,1": 51.34,
+      "3,0": 51.22,
+      "3,1": 51.21,
+      "3,2": 51.24
+     },
+     "b": 0.16666666666666666,
+     "signedMeanChange": -0.11599999999999966,
+     "kind": "duplicate",
+     "flag": null
+    },
+    "flows.engineBrake": {
+     "native": 17.92,
+     "perVariant": {
+      "2,0": 17.91,
+      "2,1": 17.9,
+      "3,0": 17.86,
+      "3,1": 17.86,
+      "3,2": 17.87
+     },
+     "b": 0.05666666666666842,
+     "signedMeanChange": -0.04000000000000199,
+     "kind": "rate",
+     "flag": false
+    },
+    "flows.engineLoss": {
+     "native": 33.47,
+     "perVariant": {
+      "2,0": 33.45,
+      "2,1": 33.43,
+      "3,0": 33.36,
+      "3,1": 33.35,
+      "3,2": 33.37
+     },
+     "b": 0.10999999999999943,
+     "signedMeanChange": -0.0779999999999987,
+     "kind": "rate",
+     "flag": false
+    },
+    "flows.generatorElec": {
+     "native": 16.6,
+     "perVariant": {
+      "2,0": 16.59,
+      "2,1": 16.58,
+      "3,0": 16.54,
+      "3,1": 16.54,
+      "3,2": 16.55
+     },
+     "b": 0.05666666666666842,
+     "signedMeanChange": -0.04000000000000199,
+     "kind": "duplicate",
+     "flag": null
+    },
+    "flows.genpeLoss": {
+     "native": 1.32,
+     "perVariant": {
+      "2,0": 1.32,
+      "2,1": 1.32,
+      "3,0": 1.32,
+      "3,1": 1.32,
+      "3,2": 1.32
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "rate",
+     "flag": false
+    },
+    "flows.genToTraction": {
+     "native": 9.48,
+     "perVariant": {
+      "2,0": 9.44,
+      "2,1": 9.43,
+      "3,0": 9.48,
+      "3,1": 9.46,
+      "3,2": 9.48
+     },
+     "b": 0.04500000000000082,
+     "signedMeanChange": -0.02200000000000024,
+     "kind": "rate",
+     "flag": false
+    },
+    "flows.battToTraction": {
+     "native": 9.35,
+     "perVariant": {
+      "2,0": 9.35,
+      "2,1": 9.35,
+      "3,0": 9.36,
+      "3,1": 9.36,
+      "3,2": 9.36
+     },
+     "b": 0.009999999999999787,
+     "signedMeanChange": 0.005999999999999872,
+     "kind": "rate",
+     "flag": false
+    },
+    "flows.tractionGross": {
+     "native": 18.83,
+     "perVariant": {
+      "2,0": 18.79,
+      "2,1": 18.79,
+      "3,0": 18.84,
+      "3,1": 18.82,
+      "3,2": 18.84
+     },
+     "b": 0.03999999999999915,
+     "signedMeanChange": -0.013999999999998635,
+     "kind": "duplicate",
+     "flag": null
+    },
+    "flows.genToBatt": {
+     "native": 8.04,
+     "perVariant": {
+      "2,0": 8.04,
+      "2,1": 8.04,
+      "3,0": 8.04,
+      "3,1": 8.04,
+      "3,2": 8.04
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "flows.regenToBatt": {
+     "native": 2.67,
+     "perVariant": {
+      "2,0": 2.67,
+      "2,1": 2.67,
+      "3,0": 2.67,
+      "3,1": 2.67,
+      "3,2": 2.67
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "flows.etaTankToTraction": {
+     "native": 0.278,
+     "perVariant": {
+      "2,0": 0.278,
+      "2,1": 0.278,
+      "3,0": 0.278,
+      "3,1": 0.278,
+      "3,2": 0.278
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "ratio",
+     "flag": false
+    },
+    "productionCheck.distWtGenerator": {
+     "native": 16.6,
+     "perVariant": {
+      "2,0": 16.59,
+      "2,1": 16.58,
+      "3,0": 16.54,
+      "3,1": 16.54,
+      "3,2": 16.55
+     },
+     "b": 0.05666666666666842,
+     "signedMeanChange": -0.04000000000000199,
+     "kind": "duplicate",
+     "flag": null
+    },
+    "split.urban.n": {
+     "native": 529,
+     "perVariant": {
+      "2,0": 529,
+      "2,1": 529,
+      "3,0": 529,
+      "3,1": 529,
+      "3,2": 529
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.urban.km": {
+     "native": 2535.1,
+     "perVariant": {
+      "2,0": 2535.1,
+      "2,1": 2535.1,
+      "3,0": 2535.1,
+      "3,1": 2535.1,
+      "3,2": 2535.1
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.urban.tractionGross": {
+     "native": 19.74,
+     "perVariant": {
+      "2,0": 19.74,
+      "2,1": 19.74,
+      "3,0": 19.83,
+      "3,1": 19.83,
+      "3,2": 19.84
+     },
+     "b": 0.09333333333333371,
+     "signedMeanChange": 0.05600000000000023,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.urban.genToTraction": {
+     "native": 7.63,
+     "perVariant": {
+      "2,0": 7.63,
+      "2,1": 7.62,
+      "3,0": 7.7,
+      "3,1": 7.7,
+      "3,2": 7.71
+     },
+     "b": 0.07333333333333354,
+     "signedMeanChange": 0.04200000000000017,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.urban.battToTraction": {
+     "native": 12.11,
+     "perVariant": {
+      "2,0": 12.11,
+      "2,1": 12.12,
+      "3,0": 12.13,
+      "3,1": 12.14,
+      "3,2": 12.14
+     },
+     "b": 0.026666666666667876,
+     "signedMeanChange": 0.018000000000000682,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.urban.fGen": {
+     "native": 0.3865,
+     "perVariant": {
+      "2,0": 0.3864,
+      "2,1": 0.3861,
+      "3,0": 0.3881,
+      "3,1": 0.3881,
+      "3,2": 0.3884
+     },
+     "b": 0.0016999999999999977,
+     "signedMeanChange": 0.0009199999999999986,
+     "kind": "ratio",
+     "flag": false
+    },
+    "split.mixed.n": {
+     "native": 20,
+     "perVariant": {
+      "2,0": 20,
+      "2,1": 20,
+      "3,0": 20,
+      "3,1": 20,
+      "3,2": 20
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.mixed.km": {
+     "native": 556.3,
+     "perVariant": {
+      "2,0": 556.3,
+      "2,1": 556.3,
+      "3,0": 556.3,
+      "3,1": 556.3,
+      "3,2": 556.3
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.mixed.tractionGross": {
+     "native": 16.26,
+     "perVariant": {
+      "2,0": 16.26,
+      "2,1": 16.23,
+      "3,0": 16.25,
+      "3,1": 16.24,
+      "3,2": 16.27
+     },
+     "b": 0.015000000000000568,
+     "signedMeanChange": -0.010000000000001563,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.mixed.genToTraction": {
+     "native": 8.31,
+     "perVariant": {
+      "2,0": 8.3,
+      "2,1": 8.28,
+      "3,0": 8.29,
+      "3,1": 8.28,
+      "3,2": 8.3
+     },
+     "b": 0.020000000000000757,
+     "signedMeanChange": -0.02000000000000064,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.mixed.battToTraction": {
+     "native": 7.95,
+     "perVariant": {
+      "2,0": 7.96,
+      "2,1": 7.96,
+      "3,0": 7.96,
+      "3,1": 7.96,
+      "3,2": 7.96
+     },
+     "b": 0.009999999999999787,
+     "signedMeanChange": 0.009999999999999787,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.mixed.fGen": {
+     "native": 0.5109,
+     "perVariant": {
+      "2,0": 0.5106,
+      "2,1": 0.5099,
+      "3,0": 0.5102,
+      "3,1": 0.5099,
+      "3,2": 0.5106
+     },
+     "b": 0.0006666666666666673,
+     "signedMeanChange": -0.0006599999999999939,
+     "kind": "ratio",
+     "flag": false
+    },
+    "split.mixed_highway.n": {
+     "native": 12,
+     "perVariant": {
+      "2,0": 12,
+      "2,1": 12,
+      "3,0": 12,
+      "3,1": 12,
+      "3,2": 12
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.mixed_highway.km": {
+     "native": 895.3,
+     "perVariant": {
+      "2,0": 895.3,
+      "2,1": 895.3,
+      "3,0": 895.3,
+      "3,1": 895.3,
+      "3,2": 895.3
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.mixed_highway.tractionGross": {
+     "native": 18.46,
+     "perVariant": {
+      "2,0": 18.34,
+      "2,1": 18.36,
+      "3,0": 18.37,
+      "3,1": 18.3,
+      "3,2": 18.35
+     },
+     "b": 0.11999999999999982,
+     "signedMeanChange": -0.11600000000000037,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.mixed_highway.genToTraction": {
+     "native": 12.03,
+     "perVariant": {
+      "2,0": 11.9,
+      "2,1": 11.92,
+      "3,0": 11.93,
+      "3,1": 11.87,
+      "3,2": 11.91
+     },
+     "b": 0.12666666666666634,
+     "signedMeanChange": -0.12399999999999949,
+     "kind": "rate",
+     "flag": true
+    },
+    "split.mixed_highway.battToTraction": {
+     "native": 6.43,
+     "perVariant": {
+      "2,0": 6.43,
+      "2,1": 6.43,
+      "3,0": 6.43,
+      "3,1": 6.44,
+      "3,2": 6.43
+     },
+     "b": 0.003333333333333558,
+     "signedMeanChange": 0.002000000000000135,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.mixed_highway.fGen": {
+     "native": 0.6515,
+     "perVariant": {
+      "2,0": 0.6491,
+      "2,1": 0.6496,
+      "3,0": 0.6497,
+      "3,1": 0.6484,
+      "3,2": 0.6493
+     },
+     "b": 0.002366666666666628,
+     "signedMeanChange": -0.002279999999999971,
+     "kind": "ratio",
+     "flag": false
+    },
+    "split.highway.n": {
+     "native": 5,
+     "perVariant": {
+      "2,0": 5,
+      "2,1": 5,
+      "3,0": 5,
+      "3,1": 5,
+      "3,2": 5
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.highway.km": {
+     "native": 650.5,
+     "perVariant": {
+      "2,0": 650.5,
+      "2,1": 650.5,
+      "3,0": 650.5,
+      "3,1": 650.5,
+      "3,2": 650.5
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.highway.tractionGross": {
+     "native": 17.97,
+     "perVariant": {
+      "2,0": 17.89,
+      "2,1": 17.84,
+      "3,0": 17.83,
+      "3,1": 17.8,
+      "3,2": 17.8
+     },
+     "b": 0.15999999999999895,
+     "signedMeanChange": -0.13799999999999885,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.highway.genToTraction": {
+     "native": 14.19,
+     "perVariant": {
+      "2,0": 14.11,
+      "2,1": 14.06,
+      "3,0": 14.05,
+      "3,1": 14.02,
+      "3,2": 14.02
+     },
+     "b": 0.15999999999999956,
+     "signedMeanChange": -0.13799999999999954,
+     "kind": "rate",
+     "flag": true
+    },
+    "split.highway.battToTraction": {
+     "native": 3.78,
+     "perVariant": {
+      "2,0": 3.78,
+      "2,1": 3.78,
+      "3,0": 3.78,
+      "3,1": 3.78,
+      "3,2": 3.78
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.highway.fGen": {
+     "native": 0.7897,
+     "perVariant": {
+      "2,0": 0.7888,
+      "2,1": 0.7882,
+      "3,0": 0.7881,
+      "3,1": 0.7877,
+      "3,2": 0.7877
+     },
+     "b": 0.001866666666666646,
+     "signedMeanChange": -0.0015999999999999793,
+     "kind": "ratio",
+     "flag": false
+    },
+    "support.headline.nDrives": {
+     "native": 566,
+     "perVariant": {
+      "2,0": 566,
+      "2,1": 566,
+      "3,0": 566,
+      "3,1": 566,
+      "3,2": 566
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.headline.km": {
+     "native": 4637.2,
+     "perVariant": {
+      "2,0": 4637.2,
+      "2,1": 4637.2,
+      "3,0": 4637.2,
+      "3,1": 4637.2,
+      "3,2": 4637.2
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.etaEngCompleteCase.nDrives": {
+     "native": 518,
+     "perVariant": {
+      "2,0": 518,
+      "2,1": 517,
+      "3,0": 518,
+      "3,1": 517,
+      "3,2": 517
+     },
+     "b": 0.6666666666666666,
+     "signedMeanChange": -0.6,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.etaEngCompleteCase.km": {
+     "native": 4596.9,
+     "perVariant": {
+      "2,0": 4596.9,
+      "2,1": 4595.2,
+      "3,0": 4596.9,
+      "3,1": 4595.2,
+      "3,2": 4595.2
+     },
+     "b": 1.133333333333212,
+     "signedMeanChange": -1.0199999999998908,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.batteryBranches.nDrives": {
+     "native": 564,
+     "perVariant": {
+      "2,0": 564,
+      "2,1": 564,
+      "3,0": 564,
+      "3,1": 564,
+      "3,2": 564
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.batteryBranches.km": {
+     "native": 4630.4,
+     "perVariant": {
+      "2,0": 4630.4,
+      "2,1": 4630.4,
+      "3,0": 4630.4,
+      "3,1": 4630.4,
+      "3,2": 4630.4
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.droppedForMissingBatteryInput.nDrives": {
+     "native": 2,
+     "perVariant": {
+      "2,0": 2,
+      "2,1": 2,
+      "3,0": 2,
+      "3,1": 2,
+      "3,2": 2
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.droppedForMissingBatteryInput.km": {
+     "native": 6.8,
+     "perVariant": {
+      "2,0": 6.8,
+      "2,1": 6.8,
+      "3,0": 6.8,
+      "3,1": 6.8,
+      "3,2": 6.8
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "nFuelRows": {
+     "native": 568,
+     "perVariant": {
+      "2,0": 568,
+      "2,1": 568,
+      "3,0": 568,
+      "3,1": 568,
+      "3,2": 568
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "nFgenNaN": {
+     "native": 1,
+     "perVariant": {
+      "2,0": 1,
+      "2,1": 1,
+      "3,0": 1,
+      "3,1": 1,
+      "3,2": 1
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "nLost": {
+     "native": 0,
+     "perVariant": {
+      "2,0": 0,
+      "2,1": 0,
+      "3,0": 0,
+      "3,1": 0,
+      "3,2": 0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    }
+   },
+   "diagnostics": {
+    "2,0": {
+     "drivesFgenMovedOver0p01": 45,
+     "generatorRelChangeMedian": 0.0012943144868516707,
+     "generatorRelChangeP95": 0.014762798449562617,
+     "joinNanShare": 0.0026031519422133015,
+     "joinNanShareNative": 0.0011397314849304419,
+     "chanNanShare": {
+      "rpm": 0.00018664108264925555,
+      "V": 0.0013228596033385833,
+      "I": 0.002262613826502379,
+      "coolant": 0.6625496481651871,
+      "boost": 0.0005140815785251425,
+      "oil": 0.0012639203140809236
+     },
+     "chanNanShareNative": {
+      "rpm": 2.42926781867945e-05,
+      "V": 0.0006417315821011547,
+      "I": 0.0010344632127876657,
+      "coolant": 0.39077404570262525,
+      "boost": 0.00026519507020583997,
+      "oil": 0.0008320242278977117
+     },
+     "dtCapShare": 0.00027505001653574504,
+     "dtCapShareNative": 8.097559395598166e-05,
+     "fuelVolShareOnRpmLostRows": 0.00024198830242539953,
+     "fuelVolShareOnRpmLostRowsNative": 3.297588391984392e-05,
+     "anchorKdRelChangeMedian": 0.004359023503267445,
+     "anchorKdRelChangeP95": 0.041025398316330335,
+     "anchorKcRelChangeMedian": 0.005213924285552118,
+     "anchorKcRelChangeP95": 0.051092311247716946,
+     "lost": [],
+     "nLost": 0,
+     "nLostLoadNone": 0
+    },
+    "2,1": {
+     "drivesFgenMovedOver0p01": 39,
+     "generatorRelChangeMedian": 0.0013672097527627526,
+     "generatorRelChangeP95": 0.015950430666568063,
+     "joinNanShare": 0.0017299564234461518,
+     "joinNanShareNative": 0.0011397314849304419,
+     "chanNanShare": {
+      "rpm": 0.00015071590052750564,
+      "V": 0.0010844991972740082,
+      "I": 0.0014055895940499983,
+      "coolant": 0.6687723206972248,
+      "boost": 0.0004849120277841486,
+      "oil": 0.0012647029913829821
+     },
+     "chanNanShareNative": {
+      "rpm": 2.42926781867945e-05,
+      "V": 0.0006417315821011547,
+      "I": 0.0010344632127876657,
+      "coolant": 0.39077404570262525,
+      "boost": 0.00026519507020583997,
+      "oil": 0.0008320242278977117
+     },
+     "dtCapShare": 0.00022935028341142166,
+     "dtCapShareNative": 8.097559395598166e-05,
+     "fuelVolShareOnRpmLostRows": 0.00014658359642865336,
+     "fuelVolShareOnRpmLostRowsNative": 3.297588391984392e-05,
+     "anchorKdRelChangeMedian": 0.005235502685948967,
+     "anchorKdRelChangeP95": 0.04434421793139344,
+     "anchorKcRelChangeMedian": 0.004638642049507313,
+     "anchorKcRelChangeP95": 0.06050202758711947,
+     "lost": [],
+     "nLost": 0,
+     "nLostLoadNone": 0
+    },
+    "3,0": {
+     "drivesFgenMovedOver0p01": 106,
+     "generatorRelChangeMedian": 0.00226875265869444,
+     "generatorRelChangeP95": 0.026759090045782388,
+     "joinNanShare": 0.008600643192875401,
+     "joinNanShareNative": 0.0011397314849304419,
+     "chanNanShare": {
+      "rpm": 0.0008905747505566093,
+      "V": 0.006163931722602457,
+      "I": 0.006840108848025068,
+      "coolant": 0.69182402902614,
+      "boost": 0.0012822627195514143,
+      "oil": 0.001558505813474066
+     },
+     "chanNanShareNative": {
+      "rpm": 2.42926781867945e-05,
+      "V": 0.0006417315821011547,
+      "I": 0.0010344632127876657,
+      "coolant": 0.39077404570262525,
+      "boost": 0.00026519507020583997,
+      "oil": 0.0008320242278977117
+     },
+     "dtCapShare": 0.0019337016574585636,
+     "dtCapShareNative": 8.097559395598166e-05,
+     "fuelVolShareOnRpmLostRows": 0.001435808831579172,
+     "fuelVolShareOnRpmLostRowsNative": 3.297588391984392e-05,
+     "anchorKdRelChangeMedian": 0.010444702063602707,
+     "anchorKdRelChangeP95": 0.13081868659908588,
+     "anchorKcRelChangeMedian": 0.008604995810848837,
+     "anchorKcRelChangeP95": 0.18609642271306684,
+     "lost": [],
+     "nLost": 0,
+     "nLostLoadNone": 0
+    },
+    "3,1": {
+     "drivesFgenMovedOver0p01": 120,
+     "generatorRelChangeMedian": 0.0024046920821114586,
+     "generatorRelChangeP95": 0.025309641382660113,
+     "joinNanShare": 0.007957526855106183,
+     "joinNanShareNative": 0.0011397314849304419,
+     "chanNanShare": {
+      "rpm": 0.0009157962477105094,
+      "V": 0.006002178109994555,
+      "I": 0.006134184776331205,
+      "coolant": 0.7016071811626488,
+      "boost": 0.001307691038397439,
+      "oil": 0.001559328746101678
+     },
+     "chanNanShareNative": {
+      "rpm": 2.42926781867945e-05,
+      "V": 0.0006417315821011547,
+      "I": 0.0010344632127876657,
+      "coolant": 0.39077404570262525,
+      "boost": 0.00026519507020583997,
+      "oil": 0.0008320242278977117
+     },
+     "dtCapShare": 0.001914096661881425,
+     "dtCapShareNative": 8.097559395598166e-05,
+     "fuelVolShareOnRpmLostRows": 0.0013828621800732435,
+     "fuelVolShareOnRpmLostRowsNative": 3.297588391984392e-05,
+     "anchorKdRelChangeMedian": 0.009298414084162654,
+     "anchorKdRelChangeP95": 0.12770048505607223,
+     "anchorKcRelChangeMedian": 0.008476526626481518,
+     "anchorKcRelChangeP95": 0.17628986146838735,
+     "lost": [],
+     "nLost": 0,
+     "nLostLoadNone": 0
+    },
+    "3,2": {
+     "drivesFgenMovedOver0p01": 117,
+     "generatorRelChangeMedian": 0.002615038766802707,
+     "generatorRelChangeP95": 0.030497146691736008,
+     "joinNanShare": 0.00763547814602336,
+     "joinNanShareNative": 0.0011397314849304419,
+     "chanNanShare": {
+      "rpm": 0.0008997482355854555,
+      "V": 0.005575962689339221,
+      "I": 0.005926781955507863,
+      "coolant": 0.6751578686697759,
+      "boost": 0.0012877130711131288,
+      "oil": 0.0015559866275950307
+     },
+     "chanNanShareNative": {
+      "rpm": 2.42926781867945e-05,
+      "V": 0.0006417315821011547,
+      "I": 0.0010344632127876657,
+      "coolant": 0.39077404570262525,
+      "boost": 0.00026519507020583997,
+      "oil": 0.0008320242278977117
+     },
+     "dtCapShare": 0.0017623509018118784,
+     "dtCapShareNative": 8.097559395598166e-05,
+     "fuelVolShareOnRpmLostRows": 0.0013486871097555212,
+     "fuelVolShareOnRpmLostRowsNative": 3.297588391984392e-05,
+     "anchorKdRelChangeMedian": 0.009695284885416044,
+     "anchorKdRelChangeP95": 0.11916283252063178,
+     "anchorKcRelChangeMedian": 0.008315478636404805,
+     "anchorKcRelChangeP95": 0.17477972004909384,
+     "lost": [],
+     "nLost": 0,
+     "nLostLoadNone": 0
+    }
+   },
+   "flagged": [
+    "split.mixed_highway.genToTraction",
+    "split.highway.genToTraction"
+   ]
+  },
+  "slow": {
+   "dilution": {
+    "driveShareOfFuelRows": 0.36971830985915494,
+    "kmShareOfFuelRows": 0.3336023559512668,
+    "dayShareOfFuelRows": 0.3939393939393939
+   },
+   "nFuelDrives": 210,
+   "leaves": {
+    "nProduction": {
+     "native": 566,
+     "perVariant": {
+      "2,0": 566,
+      "2,1": 566
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "nDrives": {
+     "native": 566,
+     "perVariant": {
+      "2,0": 565,
+      "2,1": 565
+     },
+     "b": 1.0,
+     "signedMeanChange": -1.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "kmProduction": {
+     "native": 4637.2,
+     "perVariant": {
+      "2,0": 4635.7,
+      "2,1": 4635.7
+     },
+     "b": 1.5,
+     "signedMeanChange": -1.5,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "corpus.generator": {
+     "native": 16.6,
+     "perVariant": {
+      "2,0": 16.59,
+      "2,1": 16.58
+     },
+     "b": 0.015000000000002345,
+     "signedMeanChange": -0.015000000000002345,
+     "kind": "rate",
+     "flag": false
+    },
+    "corpus.tractionGross": {
+     "native": 18.83,
+     "perVariant": {
+      "2,0": 18.77,
+      "2,1": 18.76
+     },
+     "b": 0.06499999999999773,
+     "signedMeanChange": -0.06499999999999773,
+     "kind": "rate",
+     "flag": false
+    },
+    "corpus.fGen": {
+     "native": 0.504,
+     "perVariant": {
+      "2,0": 0.503,
+      "2,1": 0.502
+     },
+     "b": 0.0015000000000000013,
+     "signedMeanChange": -0.0015000000000000013,
+     "kind": "ratio",
+     "flag": false
+    },
+    "corpus.fuelL": {
+     "native": 5.99,
+     "perVariant": {
+      "2,0": 5.98,
+      "2,1": 5.98
+     },
+     "b": 0.009999999999999787,
+     "signedMeanChange": -0.009999999999999787,
+     "kind": "rate",
+     "flag": false
+    },
+    "corpus.fuelChem": {
+     "native": 51.39,
+     "perVariant": {
+      "2,0": 51.35,
+      "2,1": 51.33
+     },
+     "b": 0.05000000000000071,
+     "signedMeanChange": -0.05000000000000071,
+     "kind": "rate",
+     "flag": false
+    },
+    "corpus.etaEng": {
+     "native": 0.349,
+     "perVariant": {
+      "2,0": 0.349,
+      "2,1": 0.349
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "ratio",
+     "flag": false
+    },
+    "corpus.etaBus": {
+     "native": 0.323,
+     "perVariant": {
+      "2,0": 0.323,
+      "2,1": 0.323
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "ratio",
+     "flag": false
+    },
+    "flows.fuelChem": {
+     "native": 51.39,
+     "perVariant": {
+      "2,0": 51.35,
+      "2,1": 51.33
+     },
+     "b": 0.05000000000000071,
+     "signedMeanChange": -0.05000000000000071,
+     "kind": "duplicate",
+     "flag": null
+    },
+    "flows.engineBrake": {
+     "native": 17.92,
+     "perVariant": {
+      "2,0": 17.91,
+      "2,1": 17.9
+     },
+     "b": 0.015000000000002345,
+     "signedMeanChange": -0.015000000000002345,
+     "kind": "rate",
+     "flag": false
+    },
+    "flows.engineLoss": {
+     "native": 33.47,
+     "perVariant": {
+      "2,0": 33.44,
+      "2,1": 33.43
+     },
+     "b": 0.03500000000000014,
+     "signedMeanChange": -0.03500000000000014,
+     "kind": "rate",
+     "flag": false
+    },
+    "flows.generatorElec": {
+     "native": 16.6,
+     "perVariant": {
+      "2,0": 16.59,
+      "2,1": 16.58
+     },
+     "b": 0.015000000000002345,
+     "signedMeanChange": -0.015000000000002345,
+     "kind": "duplicate",
+     "flag": null
+    },
+    "flows.genpeLoss": {
+     "native": 1.32,
+     "perVariant": {
+      "2,0": 1.32,
+      "2,1": 1.32
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "rate",
+     "flag": false
+    },
+    "flows.genToTraction": {
+     "native": 9.48,
+     "perVariant": {
+      "2,0": 9.44,
+      "2,1": 9.42
+     },
+     "b": 0.05000000000000071,
+     "signedMeanChange": -0.05000000000000071,
+     "kind": "rate",
+     "flag": false
+    },
+    "flows.battToTraction": {
+     "native": 9.35,
+     "perVariant": {
+      "2,0": 9.33,
+      "2,1": 9.33
+     },
+     "b": 0.019999999999999574,
+     "signedMeanChange": -0.019999999999999574,
+     "kind": "rate",
+     "flag": false
+    },
+    "flows.tractionGross": {
+     "native": 18.83,
+     "perVariant": {
+      "2,0": 18.77,
+      "2,1": 18.76
+     },
+     "b": 0.06499999999999773,
+     "signedMeanChange": -0.06499999999999773,
+     "kind": "duplicate",
+     "flag": null
+    },
+    "flows.genToBatt": {
+     "native": 8.04,
+     "perVariant": {
+      "2,0": 8.04,
+      "2,1": 8.04
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "flows.regenToBatt": {
+     "native": 2.67,
+     "perVariant": {
+      "2,0": 2.67,
+      "2,1": 2.67
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "flows.etaTankToTraction": {
+     "native": 0.278,
+     "perVariant": {
+      "2,0": 0.278,
+      "2,1": 0.278
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "ratio",
+     "flag": false
+    },
+    "productionCheck.distWtGenerator": {
+     "native": 16.6,
+     "perVariant": {
+      "2,0": 16.59,
+      "2,1": 16.58
+     },
+     "b": 0.015000000000002345,
+     "signedMeanChange": -0.015000000000002345,
+     "kind": "duplicate",
+     "flag": null
+    },
+    "split.urban.n": {
+     "native": 529,
+     "perVariant": {
+      "2,0": 528,
+      "2,1": 528
+     },
+     "b": 1.0,
+     "signedMeanChange": -1.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.urban.km": {
+     "native": 2535.1,
+     "perVariant": {
+      "2,0": 2533.6,
+      "2,1": 2533.6
+     },
+     "b": 1.5,
+     "signedMeanChange": -1.5,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.urban.tractionGross": {
+     "native": 19.74,
+     "perVariant": {
+      "2,0": 19.69,
+      "2,1": 19.7
+     },
+     "b": 0.04499999999999815,
+     "signedMeanChange": -0.04499999999999815,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.urban.genToTraction": {
+     "native": 7.63,
+     "perVariant": {
+      "2,0": 7.6,
+      "2,1": 7.61
+     },
+     "b": 0.02499999999999991,
+     "signedMeanChange": -0.02499999999999991,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.urban.battToTraction": {
+     "native": 12.11,
+     "perVariant": {
+      "2,0": 12.08,
+      "2,1": 12.08
+     },
+     "b": 0.02999999999999936,
+     "signedMeanChange": -0.02999999999999936,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.urban.fGen": {
+     "native": 0.3865,
+     "perVariant": {
+      "2,0": 0.3862,
+      "2,1": 0.3865
+     },
+     "b": 0.00015000000000001124,
+     "signedMeanChange": -0.00015000000000001124,
+     "kind": "ratio",
+     "flag": false
+    },
+    "split.mixed.n": {
+     "native": 20,
+     "perVariant": {
+      "2,0": 20,
+      "2,1": 20
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.mixed.km": {
+     "native": 556.3,
+     "perVariant": {
+      "2,0": 556.3,
+      "2,1": 556.3
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.mixed.tractionGross": {
+     "native": 16.26,
+     "perVariant": {
+      "2,0": 16.18,
+      "2,1": 16.15
+     },
+     "b": 0.09500000000000242,
+     "signedMeanChange": -0.09500000000000242,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.mixed.genToTraction": {
+     "native": 8.31,
+     "perVariant": {
+      "2,0": 8.22,
+      "2,1": 8.2
+     },
+     "b": 0.10000000000000053,
+     "signedMeanChange": -0.10000000000000053,
+     "kind": "rate",
+     "flag": true
+    },
+    "split.mixed.battToTraction": {
+     "native": 7.95,
+     "perVariant": {
+      "2,0": 7.96,
+      "2,1": 7.96
+     },
+     "b": 0.009999999999999787,
+     "signedMeanChange": 0.009999999999999787,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.mixed.fGen": {
+     "native": 0.5109,
+     "perVariant": {
+      "2,0": 0.5079,
+      "2,1": 0.5075
+     },
+     "b": 0.003200000000000036,
+     "signedMeanChange": -0.003200000000000036,
+     "kind": "ratio",
+     "flag": false
+    },
+    "split.mixed_highway.n": {
+     "native": 12,
+     "perVariant": {
+      "2,0": 12,
+      "2,1": 12
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.mixed_highway.km": {
+     "native": 895.3,
+     "perVariant": {
+      "2,0": 895.3,
+      "2,1": 895.3
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.mixed_highway.tractionGross": {
+     "native": 18.46,
+     "perVariant": {
+      "2,0": 18.38,
+      "2,1": 18.36
+     },
+     "b": 0.09000000000000163,
+     "signedMeanChange": -0.09000000000000163,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.mixed_highway.genToTraction": {
+     "native": 12.03,
+     "perVariant": {
+      "2,0": 11.95,
+      "2,1": 11.93
+     },
+     "b": 0.08999999999999986,
+     "signedMeanChange": -0.08999999999999986,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.mixed_highway.battToTraction": {
+     "native": 6.43,
+     "perVariant": {
+      "2,0": 6.43,
+      "2,1": 6.43
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.mixed_highway.fGen": {
+     "native": 0.6515,
+     "perVariant": {
+      "2,0": 0.65,
+      "2,1": 0.6496
+     },
+     "b": 0.0016999999999999793,
+     "signedMeanChange": -0.0016999999999999793,
+     "kind": "ratio",
+     "flag": false
+    },
+    "split.highway.n": {
+     "native": 5,
+     "perVariant": {
+      "2,0": 5,
+      "2,1": 5
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.highway.km": {
+     "native": 650.5,
+     "perVariant": {
+      "2,0": 650.5,
+      "2,1": 650.5
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "split.highway.tractionGross": {
+     "native": 17.97,
+     "perVariant": {
+      "2,0": 17.95,
+      "2,1": 17.86
+     },
+     "b": 0.0649999999999995,
+     "signedMeanChange": -0.0649999999999995,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.highway.genToTraction": {
+     "native": 14.19,
+     "perVariant": {
+      "2,0": 14.17,
+      "2,1": 14.08
+     },
+     "b": 0.0649999999999995,
+     "signedMeanChange": -0.0649999999999995,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.highway.battToTraction": {
+     "native": 3.78,
+     "perVariant": {
+      "2,0": 3.78,
+      "2,1": 3.78
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "rate",
+     "flag": false
+    },
+    "split.highway.fGen": {
+     "native": 0.7897,
+     "perVariant": {
+      "2,0": 0.7895,
+      "2,1": 0.7885
+     },
+     "b": 0.0006999999999999784,
+     "signedMeanChange": -0.0006999999999999784,
+     "kind": "ratio",
+     "flag": false
+    },
+    "support.headline.nDrives": {
+     "native": 566,
+     "perVariant": {
+      "2,0": 565,
+      "2,1": 565
+     },
+     "b": 1.0,
+     "signedMeanChange": -1.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.headline.km": {
+     "native": 4637.2,
+     "perVariant": {
+      "2,0": 4635.7,
+      "2,1": 4635.7
+     },
+     "b": 1.5,
+     "signedMeanChange": -1.5,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.etaEngCompleteCase.nDrives": {
+     "native": 518,
+     "perVariant": {
+      "2,0": 518,
+      "2,1": 518
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.etaEngCompleteCase.km": {
+     "native": 4596.9,
+     "perVariant": {
+      "2,0": 4596.9,
+      "2,1": 4596.9
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.batteryBranches.nDrives": {
+     "native": 564,
+     "perVariant": {
+      "2,0": 563,
+      "2,1": 563
+     },
+     "b": 1.0,
+     "signedMeanChange": -1.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.batteryBranches.km": {
+     "native": 4630.4,
+     "perVariant": {
+      "2,0": 4628.9,
+      "2,1": 4628.9
+     },
+     "b": 1.5,
+     "signedMeanChange": -1.5,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.droppedForMissingBatteryInput.nDrives": {
+     "native": 2,
+     "perVariant": {
+      "2,0": 2,
+      "2,1": 2
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "support.droppedForMissingBatteryInput.km": {
+     "native": 6.8,
+     "perVariant": {
+      "2,0": 6.8,
+      "2,1": 6.8
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "nFuelRows": {
+     "native": 568,
+     "perVariant": {
+      "2,0": 568,
+      "2,1": 568
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "nFgenNaN": {
+     "native": 1,
+     "perVariant": {
+      "2,0": 2,
+      "2,1": 2
+     },
+     "b": 1.0,
+     "signedMeanChange": 1.0,
+     "kind": "supportOnly",
+     "flag": null
+    },
+    "nLost": {
+     "native": 0,
+     "perVariant": {
+      "2,0": 0,
+      "2,1": 0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "kind": "supportOnly",
+     "flag": null
+    }
+   },
+   "diagnostics": {
+    "2,0": {
+     "drivesFgenMovedOver0p01": 85,
+     "generatorRelChangeMedian": 0.0,
+     "generatorRelChangeP95": 0.01969575392546399,
+     "joinNanShare": 0.002632460742597208,
+     "joinNanShareNative": 0.0011397314849304419,
+     "chanNanShare": {
+      "rpm": 6.655742069339061e-05,
+      "V": 0.0011452466526207558,
+      "I": 0.0025177065689879143,
+      "coolant": 0.3899140261731319,
+      "boost": 0.000275410016662306,
+      "oil": 0.0007206562102663674
+     },
+     "chanNanShareNative": {
+      "rpm": 2.42926781867945e-05,
+      "V": 0.0006417315821011547,
+      "I": 0.0010344632127876657,
+      "coolant": 0.39077404570262525,
+      "boost": 0.00026519507020583997,
+      "oil": 0.0008320242278977117
+     },
+     "dtCapShare": 0.001239345074980377,
+     "dtCapShareNative": 8.097559395598166e-05,
+     "fuelVolShareOnRpmLostRows": 0.00013550688752005924,
+     "fuelVolShareOnRpmLostRowsNative": 3.297588391984392e-05,
+     "anchorKdRelChangeMedian": 0.0,
+     "anchorKdRelChangeP95": 0.0700039565310749,
+     "anchorKcRelChangeMedian": 0.0,
+     "anchorKcRelChangeP95": 0.07795890078860145,
+     "lost": [],
+     "nLost": 0,
+     "nLostLoadNone": 0
+    },
+    "2,1": {
+     "drivesFgenMovedOver0p01": 74,
+     "generatorRelChangeMedian": 0.0,
+     "generatorRelChangeP95": 0.019206984779936626,
+     "joinNanShare": 0.001522021097094845,
+     "joinNanShareNative": 0.0011397314849304419,
+     "chanNanShare": {
+      "rpm": 0.0001951309098839545,
+      "V": 0.0005348882588583694,
+      "I": 0.0012786813741807372,
+      "coolant": 0.3896442878295704,
+      "boost": 0.0003420530067377555,
+      "oil": 0.0005716187830718196
+     },
+     "chanNanShareNative": {
+      "rpm": 2.42926781867945e-05,
+      "V": 0.0006417315821011547,
+      "I": 0.0010344632127876657,
+      "coolant": 0.39077404570262525,
+      "boost": 0.00026519507020583997,
+      "oil": 0.0008320242278977117
+     },
+     "dtCapShare": 0.0011822637481204302,
+     "dtCapShareNative": 8.097559395598166e-05,
+     "fuelVolShareOnRpmLostRows": 0.000873504508076512,
+     "fuelVolShareOnRpmLostRowsNative": 3.297588391984392e-05,
+     "anchorKdRelChangeMedian": 0.0,
+     "anchorKdRelChangeP95": 0.06728298070702639,
+     "anchorKcRelChangeMedian": 0.0,
+     "anchorKcRelChangeP95": 0.07227703797217395,
+     "lost": [],
+     "nLost": 0,
+     "nLostLoadNone": 0
+    }
+   },
+   "flagged": [
+    "split.mixed.genToTraction"
+   ]
+  }
+ },
+ "gates": {
+  "G2a": {
+   "passed": true,
+   "leafMisses": [],
+   "rowColumnMisses": [],
+   "nStoredRows": 568,
+   "nNativeRows": 568
+  },
+  "G1": {
+   "passed": true,
+   "misses": [],
+   "note": "a full f = 1 run through the shim equals native on every leaf and per-drive row"
+  },
+  "additive": {
+   "native": {
+    "nDrives+nFgenNaN": 567,
+    "nProduction": 566,
+    "holds": false
+   },
+   "wrapped_1": {
+    "nDrives+nFgenNaN": 567,
+    "nProduction": 566,
+    "holds": false
+   },
+   "fast_2_0": {
+    "nDrives+nFgenNaN": 567,
+    "nProduction": 566,
+    "holds": false
+   },
+   "fast_2_1": {
+    "nDrives+nFgenNaN": 567,
+    "nProduction": 566,
+    "holds": false
+   },
+   "fast_3_0": {
+    "nDrives+nFgenNaN": 567,
+    "nProduction": 566,
+    "holds": false
+   },
+   "fast_3_1": {
+    "nDrives+nFgenNaN": 567,
+    "nProduction": 566,
+    "holds": false
+   },
+   "fast_3_2": {
+    "nDrives+nFgenNaN": 567,
+    "nProduction": 566,
+    "holds": false
+   },
+   "slow_2_0": {
+    "nDrives+nFgenNaN": 567,
+    "nProduction": 566,
+    "holds": false
+   },
+   "slow_2_1": {
+    "nDrives+nFgenNaN": 567,
+    "nProduction": 566,
+    "holds": false
+   }
+  },
+  "cadenceRegimeSha256": "3d56d421c5ec5b43b4cf6ec94827f9404f4d03a777871f1672af46dd60ceb00d"
+ },
+ "escalate": [],
+ "timing": {
+  "seconds": 234
+ }
+}

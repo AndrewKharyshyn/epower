@@ -1,0 +1,78 @@
+{
+ "definition": "per spec; join nearest-in-time within 1.5s (searchsorted, tie->earlier), rpm NaN->0, ON=rpm>400; dt cap 5s first 0; thinning per column on non-missing samples; thinned rpm and flow both. Drives: 568 files in fuel_recon_master, minus ens_outlier_v2/ens_invalid True (2) = 566 drives, 34 distinct file-date days; denominator distance_km summed over same 566.",
+ "columns": {
+  "rpm": "Оберти двигуна (rpm)",
+  "flow": "no column with English 'Fuel Flow' exists; used 'Витрати палива (L/h)' (489 files) else 'Швидкість витрати палива двигуном (L/h)' (79 files); alt 'Миттєва витрата палива (л/год) (L/h)' (all 568) gives identical results to 1e-12"
+ },
+ "n_drives": 566,
+ "n_days": 34,
+ "native": 5.9869,
+ "variants": {
+  "fast_2_0": 5.983,
+  "fast_2_1": 5.9802,
+  "fast_3_0": 5.9662,
+  "fast_3_1": 5.965,
+  "fast_3_2": 5.9692,
+  "slow_2_0": 5.9801,
+  "slow_2_1": 5.9778
+ },
+ "claimed": {
+  "native": 5.99,
+  "fast": [
+   5.98,
+   5.98,
+   5.97,
+   5.96,
+   5.97
+  ],
+  "slow": [
+   5.98,
+   5.98
+  ]
+ },
+ "rpmNaN_share": {
+  "native_fast": 5.3e-06,
+  "native_slow": 8.6e-05,
+  "native_all": 2.4e-05,
+  "fast_2_0": 0.00024,
+  "fast_2_1": 0.00019,
+  "fast_3_0": 0.00163,
+  "fast_3_1": 0.00168,
+  "fast_3_2": 0.00165,
+  "slow_2_0": 0.00046,
+  "slow_2_1": 0.00143
+ },
+ "agreement": "Native 5.987 vs 5.99: agrees (diff 0.003). Variants all within 0.01 payload rounding after rounding to 2 dp except fast(3,1) 5.965->5.97 vs claimed 5.96 (diff 0.005, rounding boundary) and fast(3,0) 5.966->5.97 ok, fast(2,1) 5.980->5.98 ok. Direction: thinning lowers fuelL by 0.004-0.022 L/100km (0.07-0.37%); fast 3-way larger than 2-way; slow 2-way ~0.007-0.009. Rise in rpm-NaN share from ~1e-5/1e-4 to 2e-4..1.7e-3 (<0.3%) confirmed; claimed native 0.0002 for fast does NOT match my native 5e-6 (it matches my thinned (2,x) values), join details may differ.",
+ "ambiguities": [
+  "flow column name differs from spec (Ukrainian names)",
+  "tie rule in nearest join",
+  "days counted from file-name date",
+  "canonical-clean applied to NaN flags as clean (12 NaN rows not in the 568 or treated clean)",
+  "used Bash tool via python because no PowerShell tool was available"
+ ],
+ "directorDecision": {
+  "decision": "accept-with-conditions",
+  "date": "2026-12-10",
+  "contradiction": false,
+  "conditions": [
+   "C1 ratio leaves relabelled kind 'ratio' (flag b > 0.005); done",
+   "C2 additive assertion recorded for every variant; done",
+   "C3 staleBlocks registration deviation (spec 8.8) ACCEPTED: the leaf keeps its own basis stamp; release_check prints a NOTE when basis != current master MD5 / fuel_recon_master sha256; disclosed in the CHANGELOG; done",
+   "C4 CHANGELOG audit wording as ruled; done"
+  ],
+  "limits": [
+   "audit covers corpus.fuelL only; Path B chain, kd/kc, BSFC regimes, fGen and the aggregate rest on G1 and G2a",
+   "anchors and offsets fixed from the master: partial bracket",
+   "slow stratum: one drive becomes f_gen NaN (566 -> 565, -1.5 km), so slow rate changes include a support change",
+   "coolant join NaN 0.39 -> 0.66-0.70 in the fast stratum (cold-gate fallback only): reported, not folded into 'join loss small'",
+   "row-alignment explanation of the small join loss is post hoc; no partner-lag diagnostic",
+   "pre-registered mechanism (1.5 s join tolerance dominating) NOT supported: the pre-run check measured single-channel gaps, not flow-to-partner lag"
+  ],
+  "followUps": [
+   "two-arm decomposition spec: non-flow-only thinning (direct test of the tolerance) and flow-only thinning (integration step) with a partner-lag diagnostic",
+   "supplementary blind audit of corpus.generator and fGen before any display or article use",
+   "cohort splits"
+  ]
+ },
+ "briefErratum": "the dispatch brief quoted the fast f = 2 value of the rpm-NaN share (0.0002) as the native share; the auditor's native 2.4e-5 equals the result's chanNanShareNative"
+}
