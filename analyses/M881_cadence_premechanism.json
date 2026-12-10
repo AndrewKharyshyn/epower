@@ -1,0 +1,103 @@
+{
+ "note": "inter-sample interval of kept samples of each pack sensor (all sensors and phases pooled); carry-forward limit 3 s; edgeSensorSpread = |sensor - row mean| at the native first / last valid grid second (C)",
+ "strata": {
+  "unknown": {
+   "f1": {
+    "nGaps": 3933,
+    "medianS": 1.0230000019073486,
+    "p90S": 1.7857998847961427,
+    "shareGapOver3s": 0.00966183574879227
+   },
+   "f2": {
+    "nGaps": 3913,
+    "medianS": 1.9800000190734863,
+    "p90S": 3.5233999729156498,
+    "shareGapOver3s": 0.3360592895476616
+   },
+   "f3": {
+    "nGaps": 3895,
+    "medianS": 3.0359997749328613,
+    "p90S": 5.2170000076293945,
+    "shareGapOver3s": 0.5068035943517329
+   }
+  },
+  "fast": {
+   "f1": {
+    "nGaps": 157543,
+    "medianS": 8.608999967575073,
+    "p90S": 10.124000072479248,
+    "shareGapOver3s": 0.9901804586684271
+   },
+   "f2": {
+    "nGaps": 156114,
+    "medianS": 17.180000066757202,
+    "p90S": 20.21399998664856,
+    "shareGapOver3s": 0.9990071358110099
+   },
+   "f3": {
+    "nGaps": 154685,
+    "medianS": 25.759000062942505,
+    "p90S": 30.291999721527098,
+    "shareGapOver3s": 0.9998513107282542
+   }
+  },
+  "slow": {
+   "f1": {
+    "nGaps": 1328035,
+    "medianS": 1.2370002269744873,
+    "p90S": 1.9609999656677246,
+    "shareGapOver3s": 0.04204181365701958
+   },
+   "f2": {
+    "nGaps": 1326331,
+    "medianS": 2.4560000896453857,
+    "p90S": 3.8929998874664307,
+    "shareGapOver3s": 0.2579635098629226
+   },
+   "f3": {
+    "nGaps": 1324627,
+    "medianS": 3.684000253677368,
+    "p90S": 5.829000234603882,
+    "shareGapOver3s": 0.9999977352114973
+   }
+  }
+ },
+ "edgeSensorSpread": {
+  "unknown|first": {
+   "n": 15,
+   "median": 0.5,
+   "p95": 1.433333333333334,
+   "max": 1.6666666666666643
+  },
+  "unknown|last": {
+   "n": 18,
+   "median": 0.75,
+   "p95": 1.5,
+   "max": 1.5
+  },
+  "fast|first": {
+   "n": 1235,
+   "median": 0.75,
+   "p95": 2.25,
+   "max": 4.666666666666664
+  },
+  "fast|last": {
+   "n": 1082,
+   "median": 1.0,
+   "p95": 3.0,
+   "max": 5.75
+  },
+  "slow|first": {
+   "n": 1478,
+   "median": 0.75,
+   "p95": 3.0,
+   "max": 5.25
+  },
+  "slow|last": {
+   "n": 1605,
+   "median": 1.0,
+   "p95": 4.0,
+   "max": 6.75
+  }
+ }
+}

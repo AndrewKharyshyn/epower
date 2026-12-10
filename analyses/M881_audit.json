@@ -1,0 +1,236 @@
+{
+ "definition": "cols containing 'HV Battery Temperature Sensor'; time unwrapped at negative jump; gate -40..80; per-sensor 1s resample mean, ffill<=3s, row mean skipna, keep seconds with value; pm=int(round()) half-even; thinning per column on non-missing k%2==p applied before the 1s grid. Strata from cadence_regime.csv (fast 358, slow 426).",
+ "ambiguities": [
+  "round half-even vs half-up not tested (no tuning)",
+  "thinning applied before resample (code order unspecified)",
+  "ffill limit 3 s applied per sensor before row mean"
+ ],
+ "code_implied": {
+  "p0_pm_start_unchanged": true,
+  "drives_no_valid_second": 0,
+  "all_784_raw_files_resolved": true
+ },
+ "mine": {
+  "fast_p0": {
+   "n": 358,
+   "thinned_no_valid_second": 0,
+   "pm_start": {
+    "0": 358
+   },
+   "pm_end": {
+    "-3": 2,
+    "-2": 5,
+    "-1": 27,
+    "0": 296,
+    "1": 19,
+    "2": 6,
+    "3": 3
+   }
+  },
+  "fast_p1": {
+   "n": 358,
+   "thinned_no_valid_second": 0,
+   "pm_start": {
+    "-3": 1,
+    "-2": 11,
+    "-1": 47,
+    "0": 276,
+    "1": 18,
+    "2": 5
+   },
+   "pm_end": {
+    "-3": 5,
+    "-2": 10,
+    "-1": 16,
+    "0": 289,
+    "1": 20,
+    "2": 9,
+    "3": 9
+   }
+  },
+  "slow_p0": {
+   "n": 426,
+   "thinned_no_valid_second": 0,
+   "pm_start": {
+    "0": 426
+   },
+   "pm_end": {
+    "-3": 6,
+    "-2": 2,
+    "-1": 18,
+    "0": 379,
+    "1": 10,
+    "2": 3,
+    "3": 8
+   }
+  },
+  "slow_p1": {
+   "n": 426,
+   "thinned_no_valid_second": 0,
+   "pm_start": {
+    "-3": 13,
+    "-2": 7,
+    "-1": 33,
+    "0": 312,
+    "1": 43,
+    "2": 9,
+    "3": 9
+   },
+   "pm_end": {
+    "-3": 9,
+    "-2": 5,
+    "-1": 14,
+    "0": 376,
+    "1": 13,
+    "2": 5,
+    "3": 4
+   }
+  }
+ },
+ "claimed_differs_from_mine": {
+  "slow_p0": {
+   "pm_end": {
+    "-3": 5,
+    "-2": 2,
+    "-1": 20,
+    "0": 378,
+    "1": 10,
+    "2": 4,
+    "3": 7
+   }
+  },
+  "slow_p1": {
+   "pm_end": {
+    "-3": 9,
+    "-2": 5,
+    "-1": 14,
+    "0": 376,
+    "1": 12,
+    "2": 6,
+    "3": 4
+   }
+  }
+ },
+ "agreement": "fast p0, fast p1, slow p1 pm_start, slow p0 pm_start: exact match. slow p0 pm_end: differs (mine -3:6,-1:18,0:379,2:3,3:8 vs claimed -3:5,-1:20,0:378,2:4,3:7); slow p1 pm_end: differs (mine 1:13,2:5 vs claimed 1:12,2:6). Max bin diff 2 drives (-1), total about 3 drives moved in slow p0 and 1 in slow p1 of 426; counts sum to 426 both. Mostly exact; slow pm_end not reproduced exactly, cause not identified (likely rounding/edge convention).",
+ "reconciliation": {
+  "slowPmEnd": {
+   "method": "per-drive diff of the auditor's endpoint function (independent of the pipeline) against analyses/M881_traj_variants.csv, f = 2, both phases",
+   "diffs": {
+    "2,0": [
+     {
+      "file": "20260609_132041.csv",
+      "auditor": 42,
+      "tool": 40,
+      "native": 41
+     },
+     {
+      "file": "20260717_103448.csv",
+      "auditor": 28,
+      "tool": 29,
+      "native": 28
+     },
+     {
+      "file": "20260724_174828.csv",
+      "auditor": 42,
+      "tool": 41,
+      "native": 39
+     },
+     {
+      "file": "20260802_163037.csv",
+      "auditor": 38,
+      "tool": 40,
+      "native": 41
+     }
+    ],
+    "2,1": [
+     {
+      "file": "20260515_191551.csv",
+      "auditor": 31,
+      "tool": 30,
+      "native": 30
+     },
+     {
+      "file": "20260609_132041.csv",
+      "auditor": 41,
+      "tool": 43,
+      "native": 41
+     },
+     {
+      "file": "20260724_174828.csv",
+      "auditor": 35,
+      "tool": 33,
+      "native": 39
+     }
+    ]
+   },
+   "cause": "order of operations: the tool numbers the logged samples k for thinning BEFORE the analyser's -40..80 C gate (a slower logger would also have recorded the out-of-range samples); the auditor gated first and then thinned. All five distinct differing drives carry 1-5 sensor samples outside the gate (20260515_191551: 1, 20260609_132041: 5, 20260717_103448: 3, 20260724_174828: 3, 20260802_163037: 2). A definitional difference, not a tool defect; the tool order is the intended one (thin what was logged)."
+  },
+  "fastF3": {
+   "result": "all six histograms (pm_start and pm_end, phases 0, 1, 2) reproduced EXACTLY by the auditor's function: {\"p0\": {\"pm_start\": {\"0\": 358}, \"pm_end\": {\"-3\": 6, \"-2\": 12, \"-1\": 27, \"0\": 270, \"1\": 26, \"2\": 10, \"3\": 7}}, \"p1\": {\"pm_start\": {\"-3\": 1, \"-2\": 11, \"-1\": 47, \"0\": 276, \"1\": 18, \"2\": 5}, \"pm_end\": {\"-3\": 6, \"-2\": 16, \"-1\": 32, \"0\": 265, \"1\": 22, \"2\": 11, \"3\": 6}}, \"p2\": {\"pm_start\": {\"-3\": 1, \"-2\": 13, \"-1\": 45, \"0\": 277, \"1\": 19, \"2\": 3}, \"pm_end\": {\"-3\": 3, \"-2\": 14, \"-1\": 33, \"0\": 273, \"1\": 15, \"2\": 8, \"3\": 12}}}",
+   "status": "reproduced"
+  },
+  "lastSecondShiftOver60s": {
+   "fast_2_0": [
+    {
+     "file": "20260906_122920.csv",
+     "firstShiftS": 0.0,
+     "lastShiftS": 1792.0,
+     "nativeValidSeconds": 405,
+     "thinnedValidSeconds": 242,
+     "pmEndNative": 20,
+     "pmEndThinned": 21
+    }
+   ],
+   "fast_3_0": [
+    {
+     "file": "20260906_122920.csv",
+     "firstShiftS": 0.0,
+     "lastShiftS": 1804.0,
+     "nativeValidSeconds": 405,
+     "thinnedValidSeconds": 173,
+     "pmEndNative": 20,
+     "pmEndThinned": 21
+    }
+   ],
+   "fast_3_1": [
+    {
+     "file": "20260906_122920.csv",
+     "firstShiftS": 2.0,
+     "lastShiftS": 1796.0,
+     "nativeValidSeconds": 405,
+     "thinnedValidSeconds": 175,
+     "pmEndNative": 20,
+     "pmEndThinned": 21
+    }
+   ],
+   "slow_2_1": [
+    {
+     "file": "2026-09-27_17-34-35.csv",
+     "firstShiftS": 17.0,
+     "lastShiftS": 160.0,
+     "nativeValidSeconds": 194,
+     "thinnedValidSeconds": 95,
+     "pmEndNative": 32,
+     "pmEndThinned": 32
+    }
+   ]
+  }
+ },
+ "directorDecision": {
+  "decision": "accept-with-conditions",
+  "date": "2026-12-10",
+  "contradiction": false,
+  "ruling": "23 escalation entries (fast 18, slow 5; 14 medians, 9 quartiles): single or few variants where a supported cell moves by 1 C, comparable to the inter-sensor edge spread (median 0.75-1.0 C); not resolvable at the logged 1 C resolution; no status flip, no sign change, no pair lost, no thinned point outside the native ci95. The quartile escalation goes beyond the spec (medians only): a stated, conservative deviation. Fast bin 3 A is reached by only 16 pairs.",
+  "limits": [
+   "partial bracket: pairing, classes and cloud gaps fixed",
+   "audit reproduced the endpoint histograms only; pair deltas, bin statistics and b come from the released make_block unchanged (G1 f = 1 identity, G2a 785 of 785)",
+   "slow pm_end: 3 (p0) and 1 (p1) of 426 drives reallocated in the first audit, cause named above (gating order)",
+   "last-second shift up to 1804 s in one fast drive (20260906_122920: native valid seconds 405, thinned 242 / 173 / 175) and 160 s in one slow drive (2026-09-27_17-34-35): listed under reconciliation"
+  ],
+  "conditions": [
+   "no display or article use of the leaf; any later note on the displayed heatSoakDelta is a wording-only milestone",
+   "the follow-up milestones reproduce analyses/M881_traj_variants.csv as a consistency gate; a matched-sensor endpoint sensitivity is pre-registered there (no tuning)",
+   "before merge: the slow pm_end reconciliation and the fast f = 3 reproduction (both done above)"
+  ]
+ }
+}
