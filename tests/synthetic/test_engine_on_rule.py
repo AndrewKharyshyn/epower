@@ -38,7 +38,7 @@ assert "RPM <= 400" in open("tools/regen_v2_stage.py", encoding="utf-8").read() 
 
 # registry hygiene and the grep tripwire
 reg = json.load(open("analyses/M539_site_registry.json", encoding="utf-8"))
-fams = {"rule-400", "rule-400-constant", "regen-proxy-300", "regen-proxy-400", "doc-400", "doc-300", "legacy-300-grid", "event-onset-300", "event-onset-400"}
+fams = {"rule-400", "rule-400-constant", "regen-proxy-300", "regen-proxy-400", "doc-400", "doc-300", "legacy-300-grid", "event-onset-300", "event-onset-400", "socHysteresis-former500"}
 assert all(s["family"] in fams and s["file"] and s["anchor"] and s["rule"] and s["migration"] for s in reg["sites"])
 for s in reg["sites"]:
     assert any(s["anchor"] in l for l in open(s["file"], encoding="utf-8", errors="replace")), ("anchor not found", s["file"], s["anchor"])
