@@ -1,0 +1,47 @@
+{
+ "definition": "Per drive: non-missing rpm col 'Оберти двигуна (rpm)' (time-of-day unwrapped over midnight); optional thinning k mod f==p on non-missing samples; resample('1s').mean(), ffill limit 3 s; OFF=rpm<=100 runs>=3 s, ON=rpm>800 runs>=2 s; start = confirmed ON run whose most recent confirmed run is OFF (intermediate 100-800 rpm or gap seconds allowed between). 606 first master rows, all raw files resolved; strata: 179 fast, 415 slow, 12 unclassified (always native).",
+ "native": 6422,
+ "counts": {
+  "fast_2_0": 6419,
+  "fast_2_1": 6420,
+  "fast_3_0": 6448,
+  "fast_3_1": 6469,
+  "fast_3_2": 6454,
+  "slow_2_0": 6521,
+  "slow_2_1": 6539
+ },
+ "delta_vs_native": {
+  "fast_2_0": -3,
+  "fast_2_1": -2,
+  "fast_3_0": 26,
+  "fast_3_1": 47,
+  "fast_3_2": 32,
+  "slow_2_0": 99,
+  "slow_2_1": 117
+ },
+ "gap_share_gt3s_pct": {
+  "fast_f1": 0.013,
+  "fast_f2": 0.412,
+  "fast_f3": 7.958,
+  "slow_f1": 0.675,
+  "slow_f2": 25.696
+ },
+ "agreement": "Native 6422 vs claimed 6436 (-0.2%). Deltas vs native: fast f2 ~0 (-3,-2; claimed -3,-2), fast f3 +0.4..+0.7% (+26,+47,+32; claimed +26,+47,+32), slow f2 +1.5..+1.8% (+99,+117; claimed +99,+118). Gap shares match claimed to rounding. Direction and size agree; thinning raises counts where gaps >3 s (rpm ffill limit breaks, splitting/creating runs), more so for slow.",
+ "ambiguity": "Native level differs by 14 (definition of 'observed OFF run' with ffilled seconds, run adjacency); effects of thinning are insensitive to it. Not tested: ffill-excluded OFF runs.",
+ "script": "audit/tmp/M878_blind.py",
+ "directorDecision": {
+  "decision": "accept",
+  "date": "2026-12-10",
+  "contradiction": false,
+  "limits": [
+   "pre-registered direction (spec s5: fewer transitions) CONTRADICTED for confirmed raw starts in both strata and for fast f = 3 training events; held for slow nStartEvents, at-risk and complete-case rows; recorded, not reinterpreted",
+   "mechanism (run fragmentation at gaps beyond the fixed 3 s carry-forward limit) is post hoc, no per-drive attribution",
+   "audit reproduced raw-start counts and gap shares only, not at-risk, complete-case, residual or the boundary split",
+   "native audit offset of 14 equals nNoPriorConfirmedOff (14), probably the prior-OFF rule; not checked per drive"
+  ]
+ },
+ "erratum": {
+  "what": "spec section 8.6 and the open item gave the native residual nStartsRaw - nStartEvents - nExcludedFromTraining as 9; the script-written value from the result leaves is 19 (6436 - 6403 - 14). The frozen spec text is not edited (its sha256 is the result's provenance); this erratum and the CHANGELOG carry the corrected number.",
+  "nativeResidual": 19
+ }
+}

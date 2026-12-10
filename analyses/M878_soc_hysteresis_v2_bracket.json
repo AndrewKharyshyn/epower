@@ -1,0 +1,835 @@
+{
+ "milestone": "M878",
+ "block": "C (socHysteresisV2 corpus tables)",
+ "specSha256": "fc08573cd0f17001c7860618d924319acad47845dc10b72a73671da65561ac46",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "scriptSha256": {
+  "soc_hysteresis_v2_decimation.py": "95cc2ff7575215c6",
+  "powerduration_decimation.py": "a8ec19447aca6fb2"
+ },
+ "basisFiles": 606,
+ "population": {
+  "fast": 179,
+  "slow": 415,
+  "unknown": 12
+ },
+ "strata": {
+  "fast": {
+   "nDrives": 179,
+   "leaves": {
+    "nDrivesCovered": {
+     "native": 606,
+     "perVariant": {
+      "2,0": 606,
+      "2,1": 606,
+      "3,0": 606,
+      "3,1": 606,
+      "3,2": 606
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "nStartAtRisk": {
+     "native": 463303,
+     "perVariant": {
+      "2,0": 463315,
+      "2,1": 462928,
+      "3,0": 462867,
+      "3,1": 462752,
+      "3,2": 462465
+     },
+     "b": 608.3333333333334,
+     "signedMeanChange": -437.6,
+     "flag": false
+    },
+    "nStartEvents": {
+     "native": 6403,
+     "perVariant": {
+      "2,0": 6400,
+      "2,1": 6401,
+      "3,0": 6423,
+      "3,1": 6441,
+      "3,2": 6427
+     },
+     "b": 27.333333333333332,
+     "signedMeanChange": 15.4,
+     "flag": false
+    },
+    "nStopAtRisk": {
+     "native": 363304,
+     "perVariant": {
+      "2,0": 363177,
+      "2,1": 363190,
+      "3,0": 362960,
+      "3,1": 362763,
+      "3,2": 362853
+     },
+     "b": 445.3333333333333,
+     "signedMeanChange": -315.4,
+     "flag": false
+    },
+    "nStopEvents": {
+     "native": 6373,
+     "perVariant": {
+      "2,0": 6370,
+      "2,1": 6371,
+      "3,0": 6393,
+      "3,1": 6414,
+      "3,2": 6401
+     },
+     "b": 29.666666666666668,
+     "signedMeanChange": 16.8,
+     "flag": false
+    },
+    "startRatePct": {
+     "native": 1.382,
+     "perVariant": {
+      "2,0": 1.381,
+      "2,1": 1.383,
+      "3,0": 1.388,
+      "3,1": 1.392,
+      "3,2": 1.39
+     },
+     "b": 0.008000000000000007,
+     "signedMeanChange": 0.004800000000000049,
+     "flag": false
+    },
+    "stopRatePct": {
+     "native": 1.754,
+     "perVariant": {
+      "2,0": 1.754,
+      "2,1": 1.754,
+      "3,0": 1.761,
+      "3,1": 1.768,
+      "3,2": 1.764
+     },
+     "b": 0.010333333333333306,
+     "signedMeanChange": 0.006199999999999983,
+     "flag": true
+    },
+    "audit|nStartsRaw": {
+     "native": 6436,
+     "perVariant": {
+      "2,0": 6433,
+      "2,1": 6434,
+      "3,0": 6462,
+      "3,1": 6483,
+      "3,2": 6468
+     },
+     "b": 35.0,
+     "signedMeanChange": 20.0,
+     "flag": false
+    },
+    "audit|nAtGridOrigin": {
+     "native": 9,
+     "perVariant": {
+      "2,0": 9,
+      "2,1": 5,
+      "3,0": 9,
+      "3,1": 5,
+      "3,2": 5
+     },
+     "b": 2.6666666666666665,
+     "signedMeanChange": -2.4,
+     "flag": true
+    },
+    "audit|nNoPriorConfirmedOff": {
+     "native": 14,
+     "perVariant": {
+      "2,0": 14,
+      "2,1": 14,
+      "3,0": 14,
+      "3,1": 14,
+      "3,2": 14
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "audit|nAfterUnknownGap": {
+     "native": 24,
+     "perVariant": {
+      "2,0": 24,
+      "2,1": 28,
+      "3,0": 30,
+      "3,1": 37,
+      "3,2": 36
+     },
+     "b": 10.333333333333334,
+     "signedMeanChange": 7.0,
+     "flag": true
+    },
+    "nExcludedFromTraining": {
+     "native": 14,
+     "perVariant": {
+      "2,0": 14,
+      "2,1": 14,
+      "3,0": 14,
+      "3,1": 14,
+      "3,2": 14
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "src|obd_fallback": {
+     "native": 376,
+     "perVariant": {
+      "2,0": 376,
+      "2,1": 376,
+      "3,0": 376,
+      "3,1": 376,
+      "3,2": 376
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "src|vcm": {
+     "native": 230,
+     "perVariant": {
+      "2,0": 230,
+      "2,1": 230,
+      "3,0": 230,
+      "3,1": 230,
+      "3,2": 230
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "nDays": {
+     "native": 121,
+     "perVariant": {
+      "2,0": 121,
+      "2,1": 121,
+      "3,0": 121,
+      "3,1": 121,
+      "3,2": 121
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "completeCase|start": {
+     "native": 445178,
+     "perVariant": {
+      "2,0": 437184,
+      "2,1": 437229,
+      "3,0": 399992,
+      "3,1": 400120,
+      "3,2": 398941
+     },
+     "b": 45493.666666666664,
+     "signedMeanChange": -30484.8,
+     "flag": true
+    },
+    "completeCase|stop": {
+     "native": 354715,
+     "perVariant": {
+      "2,0": 347681,
+      "2,1": 347737,
+      "3,0": 323550,
+      "3,1": 323168,
+      "3,2": 323480
+     },
+     "b": 31315.666666666668,
+     "signedMeanChange": -21591.8,
+     "flag": true
+    },
+    "support|startDrivesWithEvent": {
+     "native": 570,
+     "perVariant": {
+      "2,0": 570,
+      "2,1": 570,
+      "3,0": 569,
+      "3,1": 570,
+      "3,2": 569
+     },
+     "b": 0.6666666666666666,
+     "signedMeanChange": -0.4,
+     "flag": false
+    },
+    "support|stopDrivesWithEvent": {
+     "native": 546,
+     "perVariant": {
+      "2,0": 546,
+      "2,1": 546,
+      "3,0": 546,
+      "3,1": 545,
+      "3,2": 545
+     },
+     "b": 0.6666666666666666,
+     "signedMeanChange": -0.4,
+     "flag": false
+    },
+    "support|startDaysWithEvent": {
+     "native": 120,
+     "perVariant": {
+      "2,0": 120,
+      "2,1": 120,
+      "3,0": 120,
+      "3,1": 120,
+      "3,2": 120
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "support|stopDaysWithEvent": {
+     "native": 120,
+     "perVariant": {
+      "2,0": 120,
+      "2,1": 120,
+      "3,0": 120,
+      "3,1": 120,
+      "3,2": 120
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "median|start|soc": {
+     "native": 64.5,
+     "perVariant": {
+      "2,0": 64.5,
+      "2,1": 64.5,
+      "3,0": 64.5,
+      "3,1": 64.5,
+      "3,2": 64.5
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "median|start|speed": {
+     "native": 22.0,
+     "perVariant": {
+      "2,0": 22.0,
+      "2,1": 22.0,
+      "3,0": 22.0,
+      "3,1": 22.0,
+      "3,2": 22.0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "median|start|tpack": {
+     "native": 32.25,
+     "perVariant": {
+      "2,0": 32.25,
+      "2,1": 32.25,
+      "3,0": 32.5,
+      "3,1": 32.5,
+      "3,2": 32.5
+     },
+     "b": 0.25,
+     "signedMeanChange": 0.15,
+     "flag": null
+    },
+    "median|start|demand": {
+     "native": 1.6143842499999512,
+     "perVariant": {
+      "2,0": 1.61271,
+      "2,1": 1.6079774999999663,
+      "3,0": 1.6069444999999674,
+      "3,1": 1.6127244999999342,
+      "3,2": 1.6085739999999682
+     },
+     "b": 0.004969916666661319,
+     "signedMeanChange": -0.004598149999984003,
+     "flag": null
+    },
+    "median|start|durationS": {
+     "native": 55.0,
+     "perVariant": {
+      "2,0": 55.0,
+      "2,1": 55.0,
+      "3,0": 55.0,
+      "3,1": 55.0,
+      "3,2": 55.0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "median|stop|soc": {
+     "native": 63.0,
+     "perVariant": {
+      "2,0": 63.0,
+      "2,1": 63.0,
+      "3,0": 63.0,
+      "3,1": 63.0,
+      "3,2": 63.0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "median|stop|speed": {
+     "native": 70.0,
+     "perVariant": {
+      "2,0": 70.0,
+      "2,1": 70.0,
+      "3,0": 70.0,
+      "3,1": 70.0,
+      "3,2": 70.0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "median|stop|tpack": {
+     "native": 34.75,
+     "perVariant": {
+      "2,0": 34.75,
+      "2,1": 34.75,
+      "3,0": 35.0,
+      "3,1": 35.0,
+      "3,2": 35.0
+     },
+     "b": 0.25,
+     "signedMeanChange": 0.15,
+     "flag": null
+    },
+    "median|stop|demand": {
+     "native": 1866.8125,
+     "perVariant": {
+      "2,0": 1866.8125,
+      "2,1": 1870.40625,
+      "3,0": 1866.9765625,
+      "3,1": 1865.53125,
+      "3,2": 1866.375
+     },
+     "b": 1.796875,
+     "signedMeanChange": 0.4078125,
+     "flag": null
+    },
+    "median|stop|durationS": {
+     "native": 39.0,
+     "perVariant": {
+      "2,0": 39.0,
+      "2,1": 39.0,
+      "3,0": 39.0,
+      "3,1": 39.0,
+      "3,2": 39.0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    }
+   },
+   "diagnostics": {
+    "2,0": {
+     "eventsLostNetPerDrive": 24,
+     "eventsGainedNetPerDrive": 18,
+     "drivesNotCovered": 0,
+     "residualRawStarts": 19
+    },
+    "2,1": {
+     "eventsLostNetPerDrive": 26,
+     "eventsGainedNetPerDrive": 22,
+     "drivesNotCovered": 0,
+     "residualRawStarts": 19
+    },
+    "3,0": {
+     "eventsLostNetPerDrive": 35,
+     "eventsGainedNetPerDrive": 75,
+     "drivesNotCovered": 0,
+     "residualRawStarts": 25
+    },
+    "3,1": {
+     "eventsLostNetPerDrive": 21,
+     "eventsGainedNetPerDrive": 100,
+     "drivesNotCovered": 0,
+     "residualRawStarts": 28
+    },
+    "3,2": {
+     "eventsLostNetPerDrive": 29,
+     "eventsGainedNetPerDrive": 81,
+     "drivesNotCovered": 0,
+     "residualRawStarts": 27
+    }
+   },
+   "flagged": [
+    "stopRatePct",
+    "audit|nAtGridOrigin",
+    "audit|nAfterUnknownGap",
+    "completeCase|start",
+    "completeCase|stop"
+   ]
+  },
+  "slow": {
+   "nDrives": 415,
+   "leaves": {
+    "nDrivesCovered": {
+     "native": 606,
+     "perVariant": {
+      "2,0": 606,
+      "2,1": 606
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "nStartAtRisk": {
+     "native": 463303,
+     "perVariant": {
+      "2,0": 454282,
+      "2,1": 453662
+     },
+     "b": 9331.0,
+     "signedMeanChange": -9331.0,
+     "flag": true
+    },
+    "nStartEvents": {
+     "native": 6403,
+     "perVariant": {
+      "2,0": 6327,
+      "2,1": 6356
+     },
+     "b": 61.5,
+     "signedMeanChange": -61.5,
+     "flag": false
+    },
+    "nStopAtRisk": {
+     "native": 363304,
+     "perVariant": {
+      "2,0": 358472,
+      "2,1": 358522
+     },
+     "b": 4807.0,
+     "signedMeanChange": -4807.0,
+     "flag": true
+    },
+    "nStopEvents": {
+     "native": 6373,
+     "perVariant": {
+      "2,0": 6311,
+      "2,1": 6342
+     },
+     "b": 46.5,
+     "signedMeanChange": -46.5,
+     "flag": false
+    },
+    "startRatePct": {
+     "native": 1.382,
+     "perVariant": {
+      "2,0": 1.393,
+      "2,1": 1.401
+     },
+     "b": 0.015000000000000124,
+     "signedMeanChange": 0.015000000000000124,
+     "flag": true
+    },
+    "stopRatePct": {
+     "native": 1.754,
+     "perVariant": {
+      "2,0": 1.761,
+      "2,1": 1.769
+     },
+     "b": 0.010999999999999899,
+     "signedMeanChange": 0.010999999999999899,
+     "flag": true
+    },
+    "audit|nStartsRaw": {
+     "native": 6436,
+     "perVariant": {
+      "2,0": 6535,
+      "2,1": 6554
+     },
+     "b": 108.5,
+     "signedMeanChange": 108.5,
+     "flag": true
+    },
+    "audit|nAtGridOrigin": {
+     "native": 9,
+     "perVariant": {
+      "2,0": 9,
+      "2,1": 4
+     },
+     "b": 2.5,
+     "signedMeanChange": -2.5,
+     "flag": true
+    },
+    "audit|nNoPriorConfirmedOff": {
+     "native": 14,
+     "perVariant": {
+      "2,0": 14,
+      "2,1": 15
+     },
+     "b": 0.5,
+     "signedMeanChange": 0.5,
+     "flag": true
+    },
+    "audit|nAfterUnknownGap": {
+     "native": 24,
+     "perVariant": {
+      "2,0": 199,
+      "2,1": 194
+     },
+     "b": 172.5,
+     "signedMeanChange": 172.5,
+     "flag": true
+    },
+    "nExcludedFromTraining": {
+     "native": 14,
+     "perVariant": {
+      "2,0": 14,
+      "2,1": 15
+     },
+     "b": 0.5,
+     "signedMeanChange": 0.5,
+     "flag": true
+    },
+    "src|obd_fallback": {
+     "native": 376,
+     "perVariant": {
+      "2,0": 376,
+      "2,1": 376
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "src|vcm": {
+     "native": 230,
+     "perVariant": {
+      "2,0": 230,
+      "2,1": 230
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "nDays": {
+     "native": 121,
+     "perVariant": {
+      "2,0": 121,
+      "2,1": 121
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "completeCase|start": {
+     "native": 445178,
+     "perVariant": {
+      "2,0": 374448,
+      "2,1": 373510
+     },
+     "b": 71199.0,
+     "signedMeanChange": -71199.0,
+     "flag": true
+    },
+    "completeCase|stop": {
+     "native": 354715,
+     "perVariant": {
+      "2,0": 312106,
+      "2,1": 312057
+     },
+     "b": 42633.5,
+     "signedMeanChange": -42633.5,
+     "flag": true
+    },
+    "support|startDrivesWithEvent": {
+     "native": 570,
+     "perVariant": {
+      "2,0": 557,
+      "2,1": 557
+     },
+     "b": 13.0,
+     "signedMeanChange": -13.0,
+     "flag": true
+    },
+    "support|stopDrivesWithEvent": {
+     "native": 546,
+     "perVariant": {
+      "2,0": 536,
+      "2,1": 537
+     },
+     "b": 9.5,
+     "signedMeanChange": -9.5,
+     "flag": true
+    },
+    "support|startDaysWithEvent": {
+     "native": 120,
+     "perVariant": {
+      "2,0": 120,
+      "2,1": 120
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "support|stopDaysWithEvent": {
+     "native": 120,
+     "perVariant": {
+      "2,0": 120,
+      "2,1": 120
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false
+    },
+    "median|start|soc": {
+     "native": 64.5,
+     "perVariant": {
+      "2,0": 64.5,
+      "2,1": 64.5
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "median|start|speed": {
+     "native": 22.0,
+     "perVariant": {
+      "2,0": 23.0,
+      "2,1": 23.0
+     },
+     "b": 1.0,
+     "signedMeanChange": 1.0,
+     "flag": null
+    },
+    "median|start|tpack": {
+     "native": 32.25,
+     "perVariant": {
+      "2,0": 32.75,
+      "2,1": 32.75
+     },
+     "b": 0.5,
+     "signedMeanChange": 0.5,
+     "flag": null
+    },
+    "median|start|demand": {
+     "native": 1.6143842499999512,
+     "perVariant": {
+      "2,0": 1.6041676249999544,
+      "2,1": 1.6030959999999501
+     },
+     "b": 0.01075243749999899,
+     "signedMeanChange": -0.01075243749999899,
+     "flag": null
+    },
+    "median|start|durationS": {
+     "native": 55.0,
+     "perVariant": {
+      "2,0": 55.0,
+      "2,1": 55.0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "median|stop|soc": {
+     "native": 63.0,
+     "perVariant": {
+      "2,0": 63.0,
+      "2,1": 63.0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "median|stop|speed": {
+     "native": 70.0,
+     "perVariant": {
+      "2,0": 70.0,
+      "2,1": 70.0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null
+    },
+    "median|stop|tpack": {
+     "native": 34.75,
+     "perVariant": {
+      "2,0": 35.0,
+      "2,1": 35.0
+     },
+     "b": 0.25,
+     "signedMeanChange": 0.25,
+     "flag": null
+    },
+    "median|stop|demand": {
+     "native": 1866.8125,
+     "perVariant": {
+      "2,0": 1865.15625,
+      "2,1": 1869.0
+     },
+     "b": 1.921875,
+     "signedMeanChange": 0.265625,
+     "flag": null
+    },
+    "median|stop|durationS": {
+     "native": 39.0,
+     "perVariant": {
+      "2,0": 38.0,
+      "2,1": 38.0
+     },
+     "b": 1.0,
+     "signedMeanChange": -1.0,
+     "flag": null
+    }
+   },
+   "diagnostics": {
+    "2,0": {
+     "eventsLostNetPerDrive": 354,
+     "eventsGainedNetPerDrive": 216,
+     "drivesNotCovered": 0,
+     "residualRawStarts": 194
+    },
+    "2,1": {
+     "eventsLostNetPerDrive": 294,
+     "eventsGainedNetPerDrive": 216,
+     "drivesNotCovered": 0,
+     "residualRawStarts": 183
+    }
+   },
+   "flagged": [
+    "nStartAtRisk",
+    "nStopAtRisk",
+    "startRatePct",
+    "stopRatePct",
+    "audit|nStartsRaw",
+    "audit|nAtGridOrigin",
+    "audit|nNoPriorConfirmedOff",
+    "audit|nAfterUnknownGap",
+    "nExcludedFromTraining",
+    "completeCase|start",
+    "completeCase|stop",
+    "support|startDrivesWithEvent",
+    "support|stopDrivesWithEvent"
+   ]
+  }
+ },
+ "gates": {
+  "G2a": {
+   "passed": true,
+   "nMisses": 0,
+   "examples": []
+  },
+  "roundTrip": {
+   "nChecked": 20,
+   "bad": [],
+   "passed": true
+  },
+  "G1": {
+   "passed": true,
+   "misses": [],
+   "note": "a full f = 1 run through the WRAPPED loader (every file via thin_bytes) equals native on every leaf and on the per-drive start/stop event counts"
+  },
+  "cadenceRegimeSha256": "3d56d421c5ec5b43b4cf6ec94827f9404f4d03a777871f1672af46dd60ceb00d",
+  "coveredUnchanged": {
+   "fast": true,
+   "slow": true
+  }
+ },
+ "escalate": [],
+ "timing": {
+  "seconds": 2556
+ }
+}
