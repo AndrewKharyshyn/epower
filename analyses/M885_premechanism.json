@@ -1,0 +1,151 @@
+{
+ "note": "per stratum: inter-sample interval of kept samples (all phases pooled) and the median over drives of the smallest value step of the coolant (T_coolant) and speed (after _apply_speed_priority) channels of the cached frame; phase0Exempt = drives whose first non-missing coolant cell is outside -40..150 (the anchor rule of spec 3(a) is not asserted for them); noCoolant = drives without the channel; frameVsRawMismatch = cached frame non-missing count differs from the raw file",
+ "strata": {
+  "unknown": {
+   "coolant": {
+    "f1": {
+     "nGaps": 65,
+     "medianS": 1.4230003356933594,
+     "p90S": 18.58539991378786
+    },
+    "f2": {
+     "nGaps": 61,
+     "medianS": 2.9130005836486816,
+     "p90S": 131.76900005340576
+    },
+    "f3": {
+     "nGaps": 57,
+     "medianS": 4.433000564575195,
+     "p90S": 309.46819992065366
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   },
+   "speed": {
+    "f1": {
+     "nGaps": 37488,
+     "medianS": 0.39499998092651367,
+     "p90S": 0.490999698638916
+    },
+    "f2": {
+     "nGaps": 37476,
+     "medianS": 0.7909998893737793,
+     "p90S": 0.9229998588562012
+    },
+    "f3": {
+     "nGaps": 37464,
+     "medianS": 1.191999912261963,
+     "p90S": 1.3480003833770753
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   }
+  },
+  "fast": {
+   "coolant": {
+    "f1": {
+     "nGaps": 75301,
+     "medianS": 4.476999759674072,
+     "p90S": 5.1479997634887695
+    },
+    "f2": {
+     "nGaps": 74943,
+     "medianS": 9.032000064849854,
+     "p90S": 10.185999870300293
+    },
+    "f3": {
+     "nGaps": 74586,
+     "medianS": 13.570499897003174,
+     "p90S": 15.25600004196167
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   },
+   "speed": {
+    "f1": {
+     "nGaps": 381937,
+     "medianS": 0.8729996681213379,
+     "p90S": 1.0920000076293945
+    },
+    "f2": {
+     "nGaps": 381579,
+     "medianS": 1.7649998664855957,
+     "p90S": 2.1040000915527344
+    },
+    "f3": {
+     "nGaps": 381221,
+     "medianS": 2.663999557495117,
+     "p90S": 3.12399959564209
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   }
+  },
+  "slow": {
+   "coolant": {
+    "f1": {
+     "nGaps": 183136,
+     "medianS": 2.495999813079834,
+     "p90S": 6.840000152587891
+    },
+    "f2": {
+     "nGaps": 182710,
+     "medianS": 4.9679999351501465,
+     "p90S": 13.723999977111816
+    },
+    "f3": {
+     "nGaps": 182284,
+     "medianS": 7.424999713897705,
+     "p90S": 20.58400011062622
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   },
+   "speed": {
+    "f1": {
+     "nGaps": 435325,
+     "medianS": 1.2809996604919434,
+     "p90S": 1.8289999961853027
+    },
+    "f2": {
+     "nGaps": 434899,
+     "medianS": 2.559999942779541,
+     "p90S": 3.5869994163513184
+    },
+    "f3": {
+     "nGaps": 434473,
+     "medianS": 3.832000255584717,
+     "p90S": 5.363999843597412
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   }
+  }
+ },
+ "phase0Exempt": [
+  "2026-11-04_08-25-16.csv",
+  "2026-11-04_19-23-52.csv",
+  "2026-11-05_21-52-15.csv",
+  "2026-11-09_16-07-41.csv",
+  "2026-11-21_12-05-35.csv",
+  "2026-11-28_10-20-05.csv",
+  "20260823_161315.csv"
+ ],
+ "anchorSecondHasMultipleCells": [
+  "2026-11-04_08-25-16.csv",
+  "2026-11-04_19-23-52.csv",
+  "2026-11-05_21-52-15.csv",
+  "2026-11-09_16-07-41.csv",
+  "2026-11-21_12-05-35.csv",
+  "2026-11-28_10-20-05.csv",
+  "20260823_161315.csv"
+ ],
+ "speedPriorityNearThreshold20to59": [
+  "20260629_175248.csv"
+ ],
+ "noCoolant": [
+  "20260513_180335.csv",
+  "20260513_224232.csv",
+  "20260514_093059.csv",
+  "20260514_094436.csv",
+  "20260515_074031.csv",
+  "20260816_124817.csv",
+  "20260816_144003.csv"
+ ],
+ "frameVsRawMismatch": [],
+ "nFrameVsRawMismatch": 0
+}

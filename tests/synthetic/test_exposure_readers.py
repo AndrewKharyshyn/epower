@@ -26,6 +26,7 @@ LEGACY_BY_DESIGN = {
     "sustained_current_peaks.py": "deprecated standalone probe (M548), not in the summary payload",
     "classify_all_columns.py": "column documentation / classification only",
     "tools/m845_accum_refresh.py": "M845 milestone splice: calls the released arrays builders (category_B, high-SoC regen) on the master frame at the former and the unified threshold; the exposure columns are read inside those builders, not routed here",
+    "tools/warmup_curve_decimation.py": "M885: runs the released category_B accumulator on thinned cached frames for a payload-only sensitivity leaf (warmupCurve, hvcEngine80C); the exposure columns are read inside the builder, not routed here",
     "tools/m358_splice.py": "retired one-off splice (asserts C == A / cap_ah_est on the legacy basis)",
     "tools/cadence_sensitivity.py": "cadence monitors compare same-basis emulated frames; key names only",
     "tools/cadence_regime.py": "cadence monitors compare same-basis emulated frames; key names only",

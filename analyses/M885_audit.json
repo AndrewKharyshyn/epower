@@ -1,0 +1,1067 @@
+{
+ "stage1": {
+  "n_drives": 796,
+  "native_literal": {
+   "urban": 392,
+   "mixed": 16,
+   "mixed_highway": 17,
+   "highway": 5
+  },
+  "crossKm_literal": {
+   "urban": 6,
+   "mixed": 6,
+   "mixed_highway": 4,
+   "highway": 3
+  },
+  "native_grid15": {
+   "urban": 392,
+   "mixed": 16,
+   "mixed_highway": 17,
+   "highway": 5
+  },
+  "crossKm_grid15": {
+   "urban": 5,
+   "mixed": 6,
+   "mixed_highway": 4,
+   "highway": 3
+  },
+  "discrepancy": "Literal spec (row ffill 15 only) gives native urban crossKm 6 (km5 med 79.4, km1.5 med 62.0); claimed native values (crossKm 5, km5 80.0, km1.5 61.6) reproduce only if the 1 Hz grid is additionally forward-filled (limit 15 s) for coolant and speed. nDrives and hvc counts agree either way."
+ },
+ "claims": {
+  "A": "reproduced under grid15 (urban crossKm native 5 -> f3p0 6; nDrives 392; f3p2 398); NOT under literal (native 6 -> 5)",
+  "B": "reproduced (396, both variants)",
+  "C": "reproduced (slow f2p1 mixed crossKm 4 vs native 6; urban 396; both variants)",
+  "D": "reproduced under grid15 (f3p0 km5 79.0 vs native 80.0; f2p0 km1.5 61.1 vs 61.6); NOT under literal",
+  "E": "reproduced (f3p2 hvc urban n 691 vs 692, p75 min 8 vs 7; both variants)"
+ },
+ "full": {
+  "literal": {
+   "native": {
+    "nDrives": {
+     "urban": 392,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 6,
+     "mixed": 6,
+     "mixed_highway": 4,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 62.0,
+     "4": 73.0,
+     "5": 79.4,
+     "6": 80.0
+    },
+    "hvc_urban": {
+     "n": 692,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      7
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 692,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       7
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   },
+   "fast_3_0": {
+    "nDrives": {
+     "urban": 392,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 5,
+     "mixed": 5,
+     "mixed_highway": 3,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 63.0,
+     "4": 77.1,
+     "5": 81.0,
+     "6": 81.9
+    },
+    "hvc_urban": {
+     "n": 692,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      7
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 692,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       7
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   },
+   "fast_3_2": {
+    "nDrives": {
+     "urban": 398,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 5,
+     "mixed": 5,
+     "mixed_highway": 3,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 62.9,
+     "4": 77.2,
+     "5": 81.0,
+     "6": 81.6
+    },
+    "hvc_urban": {
+     "n": 691,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      8
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 691,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       8
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   },
+   "fast_2_1": {
+    "nDrives": {
+     "urban": 396,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 8,
+     "mixed": 6,
+     "mixed_highway": 4,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 62.0,
+     "4": 73.2,
+     "5": 79.6,
+     "6": 79.4
+    },
+    "hvc_urban": {
+     "n": 692,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      7
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 692,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       7
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   },
+   "fast_2_0": {
+    "nDrives": {
+     "urban": 392,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 8,
+     "mixed": 6,
+     "mixed_highway": 4,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 62.0,
+     "4": 74.0,
+     "5": 79.4,
+     "6": 79.7
+    },
+    "hvc_urban": {
+     "n": 692,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      7
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 692,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       7
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   },
+   "slow_2_1": {
+    "nDrives": {
+     "urban": 396,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 5,
+     "mixed": 4,
+     "mixed_highway": 3,
+     "highway": 1.5
+    },
+    "urban_med": {
+     "1.5": 63.0,
+     "4": 75.2,
+     "5": 80.0,
+     "6": 81.0
+    },
+    "hvc_urban": {
+     "n": 692,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      7
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 692,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       7
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       2,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   }
+  },
+  "grid15": {
+   "native": {
+    "nDrives": {
+     "urban": 392,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 5,
+     "mixed": 6,
+     "mixed_highway": 4,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 61.6,
+     "4": 73.0,
+     "5": 80.0,
+     "6": 80.1
+    },
+    "hvc_urban": {
+     "n": 692,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      7
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 692,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       7
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   },
+   "fast_3_0": {
+    "nDrives": {
+     "urban": 392,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 6,
+     "mixed": 6,
+     "mixed_highway": 4,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 61.1,
+     "4": 73.0,
+     "5": 79.0,
+     "6": 80.6
+    },
+    "hvc_urban": {
+     "n": 692,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      7
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 692,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       7
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   },
+   "fast_3_2": {
+    "nDrives": {
+     "urban": 398,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 5,
+     "mixed": 6,
+     "mixed_highway": 4,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 61.0,
+     "4": 73.0,
+     "5": 80.0,
+     "6": 80.6
+    },
+    "hvc_urban": {
+     "n": 691,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      8
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 691,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       8
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   },
+   "fast_2_1": {
+    "nDrives": {
+     "urban": 396,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 5,
+     "mixed": 6,
+     "mixed_highway": 4,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 61.1,
+     "4": 73.0,
+     "5": 80.0,
+     "6": 80.6
+    },
+    "hvc_urban": {
+     "n": 692,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      7
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 692,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       7
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   },
+   "fast_2_0": {
+    "nDrives": {
+     "urban": 392,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 5,
+     "mixed": 6,
+     "mixed_highway": 4,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 61.1,
+     "4": 73.0,
+     "5": 80.0,
+     "6": 80.1
+    },
+    "hvc_urban": {
+     "n": 692,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      7
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 692,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       7
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   },
+   "slow_2_1": {
+    "nDrives": {
+     "urban": 396,
+     "mixed": 16,
+     "mixed_highway": 17,
+     "highway": 5
+    },
+    "crossKm": {
+     "urban": 5,
+     "mixed": 4,
+     "mixed_highway": 4,
+     "highway": 3
+    },
+    "urban_med": {
+     "1.5": 62.0,
+     "4": 73.0,
+     "5": 80.0,
+     "6": 80.0
+    },
+    "hvc_urban": {
+     "n": 692,
+     "reached": 276,
+     "pct": 39.9,
+     "p25_75": [
+      2,
+      7
+     ]
+    },
+    "hvc_blend": {
+     "n": 60,
+     "reached": 60,
+     "pct": 100.0,
+     "p25_75": [
+      1,
+      7
+     ]
+    },
+    "hvc_all": {
+     "urban": {
+      "n": 692,
+      "reached": 276,
+      "pct": 39.9,
+      "p25_75": [
+       2,
+       7
+      ]
+     },
+     "mixed": {
+      "n": 35,
+      "reached": 35,
+      "pct": 100.0,
+      "p25_75": [
+       3,
+       8
+      ]
+     },
+     "mixed_highway": {
+      "n": 38,
+      "reached": 38,
+      "pct": 100.0,
+      "p25_75": [
+       2,
+       8
+      ]
+     },
+     "highway": {
+      "n": 22,
+      "reached": 22,
+      "pct": 100.0,
+      "p25_75": [
+       0,
+       4
+      ]
+     },
+     "highway_blend": {
+      "n": 60,
+      "reached": 60,
+      "pct": 100.0,
+      "p25_75": [
+       1,
+       7
+      ]
+     }
+    }
+   }
+  }
+ },
+ "directorAddendum": {
+  "date": "2026-12-10",
+  "note": "The first reading followed the briefing (no grid-level fill) and its stop condition worked as designed. The grid15 reading (resample('1s').mean().ffill(limit=15), released code line 4080) was chosen by matching the native value and is confirmed by the code. The thinned-variant claims A and D were reproduced under grid15 without further tuning; B, C and E hold under both readings. Director M885: counts as reproduction; no second audit; payload-only, no display, no article use. See analyses/M885_erratum.md."
+ }
+}

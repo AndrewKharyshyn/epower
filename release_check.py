@@ -530,6 +530,16 @@ if __name__ == "__main__":
             print("NOTE shortTripWarmup.decimationBracket (M884): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok7 else "STALE (master or the analyzer changed since; re-run tools/warmup_points_decimation.py before using the leaf)"))
     except Exception as _ex:
         print("NOTE M884 bracket leaf check unreadable: %r" % (_ex,))
+    try:                                                                                # M885: the warm-up curve decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h8
+        _root8 = Path(__file__).resolve().parent
+        _lf8 = (json.loads((_root8 / "summary_arrays.json").read_text(encoding="utf-8")).get("warmupCurve") or {}).get("decimationBracket")
+        if _lf8:
+            _b8 = _lf8.get("basis") or {}
+            _ok8 = _b8.get("masterMd5") == _h8.md5((_root8 / "drive_master.csv").read_bytes()).hexdigest() and _b8.get("analyzerSha256") == _h8.sha256((_root8 / "compute_summary_arrays.py").read_bytes()).hexdigest()
+            print("NOTE warmupCurve.decimationBracket (M885): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok8 else "STALE (master or the accumulator changed since; re-run tools/warmup_curve_decimation.py before using the leaf)"))
+    except Exception as _ex:
+        print("NOTE M885 bracket leaf check unreadable: %r" % (_ex,))
     print("NOT COVERED at every release: the full-corpus raw -> master replay (on demand: tools/replay_master.py --full); the ML16 columns are a frozen historic fit restored from the published master, and the clean-room refit differs (open item); ML16 determinism is a separate harness.")
     print("RELEASE CHECK " + ("FAILED: " + "; ".join(fails) if fails else "PASSED"))
     sys.exit(1 if fails else 0)
