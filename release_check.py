@@ -473,6 +473,16 @@ if __name__ == "__main__":
             print("NOTE full-corpus replay (tools/replay_master.py --full): last report %s master %s, %d of %d shared columns identical, registered exceptions only: %s" % ("for the CURRENT" if _j.get("publishedMasterMd5") == _cur else "STALE (master changed since; re-run before a release that touches the builder) for", (_j.get("publishedMasterMd5") or "")[:8], _j.get("nColumnsIdentical", 0), _j.get("nColumnsCompared", 0), _j.get("ok")))
     except Exception as _ex:
         print("NOTE full-corpus replay report unreadable: %r" % (_ex,))
+    try:                                                                                # M879: the generator-traction decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h2
+        _root = Path(__file__).resolve().parent
+        _lf = (json.loads((_root / "summary_arrays.json").read_text(encoding="utf-8")).get("generatorTractionRecon") or {}).get("decimationBracket")
+        if _lf:
+            _b = _lf.get("basis") or {}
+            _ok = _b.get("masterMd5") == _h2.md5((_root / "drive_master.csv").read_bytes()).hexdigest() and _b.get("fuelReconMasterSha256") == _h2.sha256((_root / "fuel_recon_master.csv").read_bytes()).hexdigest()
+            print("NOTE generatorTractionRecon.decimationBracket (M879): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok else "STALE (master or fuel_recon_master changed since; re-run tools/gtr_recon_decimation.py before using the leaf)"))
+    except Exception as _ex:
+        print("NOTE M879 bracket leaf check unreadable: %r" % (_ex,))
     print("NOT COVERED at every release: the full-corpus raw -> master replay (on demand: tools/replay_master.py --full); the ML16 columns are a frozen historic fit restored from the published master, and the clean-room refit differs (open item); ML16 determinism is a separate harness.")
     print("RELEASE CHECK " + ("FAILED: " + "; ".join(fails) if fails else "PASSED"))
     sys.exit(1 if fails else 0)
