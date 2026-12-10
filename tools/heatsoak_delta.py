@@ -226,7 +226,10 @@ def splice(block):
     skip = ("heatSoakDelta", "_artifactStamps")
     before = {k: json.dumps(v, sort_keys=True) for k, v in A2.items() if k not in skip}
     stamps_before = {k: json.dumps(v, sort_keys=True) for k, v in A2["_artifactStamps"].items() if k != "heatSoakDelta"}
+    keep = (A2.get("heatSoakDelta") or {}).get("decimationBracket")                 # M881: the one-shot bracket leaf survives a re-splice of the block (carried, keyed to its basis stamp)
     A2["heatSoakDelta"] = block
+    if keep:
+        A2["heatSoakDelta"]["decimationBracket"] = keep
     st = copy.deepcopy(A2["_artifactStamps"]["fuelContract"])
     st.update(corpusHash=block["provenance"]["driveMasterMd5"], generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(), computationStatus="computed",
               computationStatusNote="M797: computed by tools/heatsoak_delta.py from the raw bytes through the M751 pairing functions; additive, no published value recomputed; not M299-reproducible.", upstreamHashes={"driveMasterMd5": block["provenance"]["driveMasterMd5"]})
@@ -245,7 +248,7 @@ def main():
         side = load_sidecar()
         block, miss = make_block(side, A, full=False)
         pub = A.get("heatSoakDelta")
-        same = pub is not None and json.dumps({k: v for k, v in pub.items() if k != "provenance"}, sort_keys=True) == json.dumps({k: v for k, v in block.items() if k != "provenance"}, sort_keys=True)
+        same = pub is not None and json.dumps({k: v for k, v in pub.items() if k not in ("provenance", "decimationBracket")}, sort_keys=True) == json.dumps({k: v for k, v in block.items() if k not in ("provenance", "decimationBracket")}, sort_keys=True)
         print(json.dumps({"check": "heatSoakDelta", "identityOk": not miss, "misses": miss[:3], "matchesPayload": same, "rows": int(len(side))}, default=float))
         sys.exit(0 if (not miss and same) else 2)
     if "--rebuild" in sys.argv or not os.path.exists(SIDECAR):

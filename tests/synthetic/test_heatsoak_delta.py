@@ -33,5 +33,5 @@ SA = B["sensitivityAllSensors"]; assert SA["pairsUsed"] + SA["pairsExcludedNoAll
 for i, sb in enumerate(SA["bins"]):
     assert sb["sets"]["A"]["n"] + 0 <= B["bins"][i]["sets"]["A"]["n"] and 0 <= sb["pairsChangedVsPrimary"] <= sb["pairsInBinWithBoth"], i
 assert SA["pairsChangedTotal"] == sum(sb["pairsChangedVsPrimary"] for sb in SA["bins"]) and not any(w in json.dumps(SA).lower() for w in ("corrected", "more accurate", "true value"))
-txt = json.dumps(B); assert len(txt) < 20000 and ".csv" not in txt.replace("heatsoak_pair_delta.csv", "") and "2026" not in txt
+txt = json.dumps({k: v for k, v in B.items() if k != "decimationBracket"}); assert len(txt) < 20000 and ".csv" not in txt.replace("heatsoak_pair_delta.csv", "") and "2026" not in txt      # M881: the carried decimation bracket leaf is a separate sensitivity leaf (its own size and wording rules: tests/synthetic/test_m881_heatsoak_delta_decimation.py)
 print("ok test_heatsoak_delta")
