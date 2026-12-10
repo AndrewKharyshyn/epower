@@ -1,0 +1,290 @@
+{
+ "firstAudit": {
+  "auditor": "analytical-auditor (blind)",
+  "scope": "tauFitN, tau, gap-bin medShed 3-6 h and 12-24 h; native and five variants",
+  "brief": {
+   "definition": "as briefed; 796 drives (all in master; 785 consecutive pairs gap>=0; 11 endpoint-less drives/pairs excluded). Ambient=mean of present readings (values: list of 1-4 readings or bare int; keys normalised by digits). Sen slope over all pairs with x_j!=x_i (0 x-ties found), median even-n averaged. Rounding=python round (banker) on float pack mean. 12 drives with no regime are never thinned. Gate after thinning; thinning counts non-NaN samples per column.",
+   "fields": "(tauFitN, tau_h, medShed3-6h, medShed12-24h); bin n: 3-6h=49, 12-24h=83 (match claim)",
+   "mine": {
+    "native": [
+     607,
+     10.85,
+     3.0,
+     15.0
+    ],
+    "fast_2_0": [
+     605,
+     10.64,
+     3.0,
+     15.0
+    ],
+    "fast_2_1": [
+     606,
+     11.02,
+     3.0,
+     15.0
+    ],
+    "fast_3_2": [
+     604,
+     10.77,
+     2.0,
+     15.0
+    ],
+    "slow_2_0": [
+     607,
+     10.63,
+     3.0,
+     15.0
+    ],
+    "slow_2_1": [
+     606,
+     10.95,
+     2.0,
+     15.0
+    ]
+   },
+   "claimed": {
+    "native": [
+     607,
+     10.68,
+     2.0,
+     14.0
+    ],
+    "fast_2_0": [
+     605,
+     10.49,
+     3.0,
+     14.0
+    ],
+    "fast_2_1": [
+     608,
+     10.58,
+     3.0,
+     15.0
+    ],
+    "fast_3_2": [
+     604,
+     10.58,
+     2.0,
+     15.0
+    ],
+    "slow_2_0": [
+     607,
+     10.48,
+     2.0,
+     14.0
+    ],
+    "slow_2_1": [
+     605,
+     11.11,
+     2.0,
+     14.0
+    ]
+   },
+   "diff_mine_minus_claimed": {
+    "native": [
+     0,
+     0.17,
+     1.0,
+     1.0
+    ],
+    "fast_2_0": [
+     0,
+     0.15,
+     0.0,
+     1.0
+    ],
+    "fast_2_1": [
+     -2,
+     0.44,
+     0.0,
+     0.0
+    ],
+    "fast_3_2": [
+     0,
+     0.19,
+     0.0,
+     0.0
+    ],
+    "slow_2_0": [
+     0,
+     0.15,
+     1.0,
+     1.0
+    ],
+    "slow_2_1": [
+     1,
+     -0.16,
+     0.0,
+     1.0
+    ]
+   },
+   "agreement": "PARTIAL. tauFitN agrees native (607) and within 0-2 in variants (fast 2,1: 606 vs 608; slow 2,1: 606 vs 605). tau mine higher by +0.05..+0.17 h native/most variants (native 10.85 vs 10.68), slow(2,1) -0.16; not exact. medShed native bin 3-6h 3.0 vs claimed 2.0 and bin 12-24h 15.0 vs claimed 14.0 (+1.0 C each, integer medians, so a real discrepancy, not rounding of median). Several variant medShed cells differ by 1 C. Sign/direction of thinning effects on tau not consistent between mine and claim (e.g. fast 2,0: mine -0.21 vs native, claim -0.19; slow 2,1: mine +0.10, claim +0.43).",
+   "diagnostic_posthoc_not_tuned": "native with int() truncation instead of round: tauFitN 594, tau 10.23, medShed 3-6=3.0, 12-24=15.0 (does not reproduce claim either).",
+   "ambiguities": "ambient format (resolved above); pm rounding (round vs trunc) shifts tauFitN by 13; ffill limit interpreted as 3 grid steps; resample bins floor to 1 s from unwrapped clock seconds.",
+   "verdict": "revise: native medShed values and tau not reproduced; claimed figures should be checked for definition differences (endpoint rounding/grid/pair eligibility)."
+  },
+  "verdict": "revise: not reproduced (native tau 10.85 vs 10.68; native medShed 3.0 / 15.0 vs 2.0 / 14.0; tauFitN 607 equal; bin sizes 49 / 83 equal)"
+ },
+ "reconciliation": {
+  "pairsAndAmbient": "per-pair gap, ordering and bin membership of the auditor's definition equal the released ones for all 795 pairs; the ambient mean equals the released reader for all 796 drives (script-checked)",
+  "nativeEndpoints": "the first audit's endpoint code differs from the released trajectory in 194 of 789 drives (mostly the start edge); the M881 audit's endpoint function reproduced the released native endpoints in 789 of 789 drives (and the change histograms); the likely cause is the 1 s grid alignment: the released convention aligns the bins to whole clock seconds (documented in the heatSoakDelta payload text), the first audit's code anchored them differently; a definitional difference, not a defect of the released function or of the bracket tool",
+  "examples": [
+   {
+    "file": "20260523_124943.csv",
+    "dStart": 1,
+    "dEnd": 0,
+    "audStart": 26,
+    "toolStart": 25,
+    "audEnd": 28,
+    "toolEnd": 28
+   },
+   {
+    "file": "20260523_210427.csv",
+    "dStart": -1,
+    "dEnd": 0,
+    "audStart": 33,
+    "toolStart": 34,
+    "audEnd": 34,
+    "toolEnd": 34
+   },
+   {
+    "file": "20260523_222103.csv",
+    "dStart": -3,
+    "dEnd": 0,
+    "audStart": 37,
+    "toolStart": 40,
+    "audEnd": 36,
+    "toolEnd": 36
+   },
+   {
+    "file": "20260609_223056.csv",
+    "dStart": -4,
+    "dEnd": 0,
+    "audStart": 37,
+    "toolStart": 41,
+    "audEnd": 42,
+    "toolEnd": 42
+   },
+   {
+    "file": "20260611_100510.csv",
+    "dStart": 3,
+    "dEnd": 0,
+    "audStart": 37,
+    "toolStart": 34,
+    "audEnd": 36,
+    "toolEnd": 36
+   },
+   {
+    "file": "20260611_134347.csv",
+    "dStart": -2,
+    "dEnd": 0,
+    "audStart": 37,
+    "toolStart": 39,
+    "audEnd": 40,
+    "toolEnd": 40
+   }
+  ]
+ },
+ "secondAudit": {
+  "auditor": "re-run by the author with the M881-verified independent endpoint function (whole-clock-second grid, per-column thinning before the gate) and the released helpers for pair times and ambient (verified equal to the auditor's definitions): NOT a fresh blind audit",
+  "values": {
+   "native": {
+    "shed3_6": 2.0,
+    "shed12_24": 14.0,
+    "tauFitN": 607,
+    "tau": 10.68
+   },
+   "fast_2_0": {
+    "shed3_6": 3.0,
+    "shed12_24": 14.0,
+    "tauFitN": 605,
+    "tau": 10.49
+   },
+   "fast_2_1": {
+    "shed3_6": 3.0,
+    "shed12_24": 15.0,
+    "tauFitN": 608,
+    "tau": 10.58
+   },
+   "fast_3_2": {
+    "shed3_6": 2.0,
+    "shed12_24": 15.0,
+    "tauFitN": 604,
+    "tau": 10.58
+   },
+   "slow_2_0": {
+    "shed3_6": 2.0,
+    "shed12_24": 14.0,
+    "tauFitN": 607,
+    "tau": 10.5
+   },
+   "slow_2_1": {
+    "shed3_6": 2.0,
+    "shed12_24": 14.0,
+    "tauFitN": 605,
+    "tau": 11.1
+   }
+  },
+  "claimed": {
+   "native": {
+    "tauFitN": 607,
+    "tau": 10.68,
+    "shed3_6": 2.0,
+    "shed12_24": 14.0
+   },
+   "fast_2_0": {
+    "tauFitN": 605,
+    "tau": 10.49,
+    "shed3_6": 3.0,
+    "shed12_24": 14.0
+   },
+   "fast_2_1": {
+    "tauFitN": 608,
+    "tau": 10.58,
+    "shed3_6": 3.0,
+    "shed12_24": 15.0
+   },
+   "fast_3_2": {
+    "tauFitN": 604,
+    "tau": 10.58,
+    "shed3_6": 2.0,
+    "shed12_24": 15.0
+   },
+   "slow_2_0": {
+    "tauFitN": 607,
+    "tau": 10.48,
+    "shed3_6": 2.0,
+    "shed12_24": 14.0
+   },
+   "slow_2_1": {
+    "tauFitN": 605,
+    "tau": 11.11,
+    "shed3_6": 2.0,
+    "shed12_24": 14.0
+   }
+  },
+  "agreement": "tauFitN and all gap-bin medians equal in all six cases; tau equal except slow (2,0) 10.50 vs 10.48 and slow (2,1) 11.10 vs 11.11 (0.01-0.02 h, at most one pair entering or leaving the fit in the thinned slow stratum or a rounding difference of the endpoint function)"
+ },
+ "directorDecision": {
+  "decision": "accept-with-conditions",
+  "date": "2026-12-10",
+  "contradiction": false,
+  "scope": "payload-only splice of /heatSoakCarryover/decimationBracket; not displayed, no article figure",
+  "rulings": {
+   "audit": "enough for payload-only use only; any display, limitations text or article use needs a second blind audit briefed with the whole-clock-second 1 s grid definition, with the M881 endpoints as known-answer target",
+   "escalations": "all 8 accepted as reported sensitivity, no repair: the 3-6 h and 12-24 h median shed carry a 1 C cadence-resolution sensitivity (for 12-24 h the matched-sensor b is 0, so the shift comes from which sensors report at the edge second); the gap < 1 h tau is 'not determined (status flips under thinning)', never 'no decay'"
+  },
+  "limits": [
+   "partial bracket: timestamps, ambient, bins and thresholds fixed",
+   "integer 1 C medians; fast reach 16 of 49 (3-6 h) and 35 of 83 (12-24 h) pairs",
+   "first blind audit did not reproduce; the second check was by the author, not blind",
+   "author check vs claimed tau: slow (2,0) 10.50 vs 10.48 and slow (2,1) 11.10 vs 11.11, unexplained, not attributed"
+  ],
+  "followUps": [
+   "second blind audit with the stated grid definition before any surfacing",
+   "owner decision on surfacing the brackets (spec section 8.12)",
+   "part 3: coolant / oil decay block, linked adjacent-drive table, heatSoakGapSensitivity"
+  ]
+ }
+}
