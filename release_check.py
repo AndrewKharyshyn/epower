@@ -483,6 +483,15 @@ if __name__ == "__main__":
             print("NOTE generatorTractionRecon.decimationBracket (M879): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok else "STALE (master or fuel_recon_master changed since; re-run tools/gtr_recon_decimation.py before using the leaf)"))
     except Exception as _ex:
         print("NOTE M879 bracket leaf check unreadable: %r" % (_ex,))
+    try:                                                                                # M880: the SoC-ceiling decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h3
+        _root3 = Path(__file__).resolve().parent
+        _lf3 = (json.loads((_root3 / "summary_arrays.json").read_text(encoding="utf-8")).get("socCeilingView") or {}).get("decimationBracket")
+        if _lf3:
+            _ok3 = (_lf3.get("basis") or {}).get("masterMd5") == _h3.md5((_root3 / "drive_master.csv").read_bytes()).hexdigest()
+            print("NOTE socCeilingView.decimationBracket (M880): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok3 else "STALE (master changed since; re-run tools/soc_ceiling_decimation.py before using the leaf)"))
+    except Exception as _ex:
+        print("NOTE M880 bracket leaf check unreadable: %r" % (_ex,))
     print("NOT COVERED at every release: the full-corpus raw -> master replay (on demand: tools/replay_master.py --full); the ML16 columns are a frozen historic fit restored from the published master, and the clean-room refit differs (open item); ML16 determinism is a separate harness.")
     print("RELEASE CHECK " + ("FAILED: " + "; ".join(fails) if fails else "PASSED"))
     sys.exit(1 if fails else 0)

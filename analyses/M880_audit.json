@@ -1,0 +1,71 @@
+{
+ "definition": "1s grid via resample('1s').mean() on unwrapped clock time (any negative jump = +86400), ffill limit 3, dropna, >=120 s; thinning on non-NaN SoC samples k mod 2==0. Ambiguities: ffill limit semantics (limit 2/3/4 gives 956835/958416/958929), bin edges; none reproduce 958446 exactly.",
+ "native": {
+  "mine": [
+   958416,
+   791
+  ],
+  "claimed": [
+   958446,
+   791
+  ],
+  "diff": -30
+ },
+ "fast_thinned_total": {
+  "mine": 958297,
+  "claimed": 958321,
+  "diff": -24,
+  "drives": 791
+ },
+ "fast_own": {
+  "mine": [
+   343152,
+   343033
+  ],
+  "claimed": [
+   343149,
+   343024
+  ]
+ },
+ "slow_thinned_total": {
+  "mine": 949884,
+  "claimed": 949890,
+  "diff": -6,
+  "drives": 790
+ },
+ "slow_own": {
+  "mine": [
+   608834,
+   600302
+  ],
+  "claimed": [
+   608866,
+   600310
+  ]
+ },
+ "slow_drive_dropped": [
+  "20260629_175248.csv"
+ ],
+ "monotonicity": {
+  "thinned<=native": "yes",
+  "violations": 0
+ },
+ "agreement": "Drive counts (791/791/790) and dropped drive match exactly; seconds agree within 0.003% (|diff|<=32 of ~1e6) but not exactly. Native deltas: -30 total, fast own +3 native/+9 thinned, slow own -32/-8. Not tuned; exact equality NOT reproduced. Likely small implementation difference in grid edge/ffill handling.",
+ "directorDecision": {
+  "decision": "accept-with-conditions",
+  "date": "2026-12-10",
+  "contradiction": false,
+  "ruling": "the escalated cell (slow stratum, kW era, warm, SoC 66-69, ppAtMaxShare 0.595 -> 0.545 / 0.536, b 0.054; 19 drives, 6 days; both slow points inside the native ci95; fast moves the other way, +0.037 at f = 3) is read as the 15 s power hold failing against the thinned power cadence, not as vehicle behaviour; slow f = 2 power gaps beyond the hold are 99.98 % (the dispatch text said 'the same order' as the fast 55 %: corrected), so slow f = 2 and fast f = 3 power b measure the hold constant almost by construction",
+  "limits": [
+   "audit covers SoC-bearing seconds, drive coverage and monotonicity only; the power channel, ppAtMaxShare, bands, classes and contrasts are not independently reproduced",
+   "seconds reproduced within 0.003 %, not exactly (grid-edge / fill detail unresolved)",
+   "partial bracket: class, era, flags, days come from the master and are not reached"
+  ],
+  "conditions": [
+   "payload-only use; no display, no article figure",
+   "before any display of a ppAtMaxShare bracket: independent reproduction of power-channel seconds (368088 -> 319102) and power-at-max seconds, a power-only loss diagnostic, and the note 'power-channel cadence limited (15 s hold exceeded by most thinned gaps)'",
+   "the deviation (no per-second diagnostic replica) is accepted for payload-only use and is required before display",
+   "rule M880-ceiling-bracket-wording ships with the splice"
+  ]
+ }
+}
