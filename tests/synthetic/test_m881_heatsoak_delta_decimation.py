@@ -31,4 +31,9 @@ assert e0[2] <= e[2] and e1[2] <= e[2]                                          
 
 src = open("tools/heatsoak_delta.py", encoding="utf-8").read()
 assert 'keep = (A2.get("heatSoakDelta") or {}).get("decimationBracket")' in src and 'k not in ("provenance", "decimationBracket")' in src
+leaf = json.load(open("summary_arrays.json", encoding="utf-8"))["heatSoakDelta"].get("decimationBracket")
+if leaf:                                                                                                          # the carried leaf names no raw file and states its basis
+    ltxt = json.dumps(leaf)
+    assert ".csv" not in ltxt and all(not d["lostDrives"] for s in leaf["strata"].values() for d in s["diagnostics"].values()), "no drive file name may enter the payload"
+    assert leaf["basis"]["registeredPairs"] == 785 and leaf["gates"]["G1"]["passed"] and leaf["gates"]["G2a"]["passed"]
 print("test_m881_heatsoak_delta_decimation OK")
