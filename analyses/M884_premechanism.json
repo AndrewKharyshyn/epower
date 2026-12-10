@@ -1,0 +1,179 @@
+{
+ "note": "per stratum: inter-sample interval of kept samples (all phases pooled) and the median over drives of the smallest value step of the coolant (T_eng_coolant), HV-battery intake-air (T_intake) and logged distance-counter (odo) channels; phase-0 exemptions and coercion check",
+ "strata": {
+  "unknown": {
+   "T_eng_coolant": {
+    "f1": {
+     "nGaps": 65,
+     "medianS": 1.4230000972747803,
+     "p90S": 18.58540000915529
+    },
+    "f2": {
+     "nGaps": 61,
+     "medianS": 2.9130001068115234,
+     "p90S": 131.76899981498718
+    },
+    "f3": {
+     "nGaps": 57,
+     "medianS": 4.433000087738037,
+     "p90S": 309.46820015907224
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   },
+   "T_intake": {
+    "f1": {
+     "nGaps": 965,
+     "medianS": 1.0360000133514404,
+     "p90S": 1.794600009918213
+    },
+    "f2": {
+     "nGaps": 960,
+     "medianS": 2.0140000581741333,
+     "p90S": 3.4952999591827396
+    },
+    "f3": {
+     "nGaps": 956,
+     "medianS": 3.0719999074935913,
+     "p90S": 5.225499987602234
+    },
+    "valueResolutionMedianOfMinStep": null
+   },
+   "odo": {
+    "f1": {
+     "nGaps": 37471,
+     "medianS": 0.39499998092651367,
+     "p90S": 0.490999698638916
+    },
+    "f2": {
+     "nGaps": 37459,
+     "medianS": 0.7909996509552002,
+     "p90S": 0.9229998588562012
+    },
+    "f3": {
+     "nGaps": 37447,
+     "medianS": 1.192000150680542,
+     "p90S": 1.3480000495910645
+    },
+    "valueResolutionMedianOfMinStep": 0.00019999999999997797
+   }
+  },
+  "fast": {
+   "T_eng_coolant": {
+    "f1": {
+     "nGaps": 75301,
+     "medianS": 4.476999998092651,
+     "p90S": 5.148000001907349
+    },
+    "f2": {
+     "nGaps": 74943,
+     "medianS": 9.032000064849854,
+     "p90S": 10.185999870300293
+    },
+    "f3": {
+     "nGaps": 74586,
+     "medianS": 13.570500016212463,
+     "p90S": 15.25600004196167
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   },
+   "odo": {
+    "f1": {
+     "nGaps": 381699,
+     "medianS": 0.8720002174377441,
+     "p90S": 1.0920000076293945
+    },
+    "f2": {
+     "nGaps": 381341,
+     "medianS": 1.7649998664855957,
+     "p90S": 2.1030001640319824
+    },
+    "f3": {
+     "nGaps": 380983,
+     "medianS": 2.6630001068115234,
+     "p90S": 3.121000051498413
+    },
+    "valueResolutionMedianOfMinStep": 0.00044299999990471406
+   },
+   "T_intake": {
+    "f1": {
+     "nGaps": 24181,
+     "medianS": 8.21500015258789,
+     "p90S": 9.822999954223633
+    },
+    "f2": {
+     "nGaps": 23999,
+     "medianS": 16.41600012779236,
+     "p90S": 19.580000162124634
+    },
+    "f3": {
+     "nGaps": 23817,
+     "medianS": 24.61900019645691,
+     "p90S": 29.329800033569338
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   }
+  },
+  "slow": {
+   "T_eng_coolant": {
+    "f1": {
+     "nGaps": 183136,
+     "medianS": 2.495999813079834,
+     "p90S": 6.840000152587891
+    },
+    "f2": {
+     "nGaps": 182710,
+     "medianS": 4.9679999351501465,
+     "p90S": 13.723999977111816
+    },
+    "f3": {
+     "nGaps": 182284,
+     "medianS": 7.424999713897705,
+     "p90S": 20.58399987220764
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   },
+   "T_intake": {
+    "f1": {
+     "nGaps": 331909,
+     "medianS": 1.2370002269744873,
+     "p90S": 1.9599997997283936
+    },
+    "f2": {
+     "nGaps": 331485,
+     "medianS": 2.4560000896453857,
+     "p90S": 3.8919999599456787
+    },
+    "f3": {
+     "nGaps": 331061,
+     "medianS": 3.684000015258789,
+     "p90S": 5.828000068664551
+    },
+    "valueResolutionMedianOfMinStep": 1.0
+   },
+   "odo": {
+    "f1": {
+     "nGaps": 440010,
+     "medianS": 1.2760000228881836,
+     "p90S": 1.8239998817443848
+    },
+    "f2": {
+     "nGaps": 439584,
+     "medianS": 2.5530002117156982,
+     "p90S": 3.5779998302459717
+    },
+    "f3": {
+     "nGaps": 439158,
+     "medianS": 3.824000120162964,
+     "p90S": 5.3480002880096436
+    },
+    "valueResolutionMedianOfMinStep": 0.0008184999999230058
+   }
+  }
+ },
+ "coercionMismatches": [],
+ "nCoercionMismatches": 0,
+ "odoStartExempt": [],
+ "odoNonMonotone": [
+  "20260906_122920.csv"
+ ]
+}
