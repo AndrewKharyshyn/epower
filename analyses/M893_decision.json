@@ -1,0 +1,14 @@
+{
+ "milestone": "M893",
+ "date": "2026-12-11",
+ "decision": "accept",
+ "by": "research-director (Opus)",
+ "ruling": "payload-only method record; no display, no article use, no thesis use of the first-start statistic; the blind audit reproduced native counts, the P / S1 / S2 / S2b estimates, two thinned variants (fast f=4 p=2, slow f=3 p=1) and the P / S1 bootstrap scales; S3 (Weibull AFT) and the other nine variants were not reproduced blind (that includes 4 of the 6 passing variants).",
+ "outcome": "L1 (time from logging start to the first rpm sample above 400, left-censored when the engine is already on at the first logged sample) did not meet all frozen thinning criteria at the unseen thinnings: all four met in 6 of 11 variants (fast f=4 p=0-3, slow f=3 p=0, slow f=4 p=2); 5 slow variants failed, all on the tail criterion (iv); slow f=4 p=0 also on (i) (0.989, consistent with the coarser polling) and slow f=4 p=3 also on (iii) (P change -0.093 against a limit of 0.085; borderline, not attributable). Nothing was retuned.",
+ "deviations": ["criterion (iii) gated on P instead of the S1 form of M892 D1 (R3, stated)", "the spec is post hoc after M890-M892 and the L1 native values equal M892 D1 (already seen)", "the result file was rerun once to add the ids of the drives behind the tail misses (bigShifts); everything else in the result was byte-identical apart from timing and the script hash"],
+ "scientificMeaning": "native P arrivalPmC -2.034 (n=721), S1 -1.956, S3 negative, released D0 -2.188: signs agree; L1 versus D0 per-pair median difference 0, 95.6 percent within 5 s. Never-on is associated with arrivalPmC (S2b interval excludes 0), so P, which excludes never-on drives, may be biased; direction not established. The tail misses (210-290 s, far above the gap p99 of about 10 s) are a property of the one-sample rule without persistence, not resolution.",
+ "escalations": "none block; signs agree between P, S1, S3 and D0; censored share 1.5 percent (fast) versus 2.4 percent (slow), reported, not a gate",
+ "language": ["'did not meet all pre-registered thinning criteria at the tested unseen thinnings'", "required: 'P is conditional on the engine starting after logging began', with the censored and never-on counts beside P", "never robust, 'resolution artefact' for (iv), since key-on, measured; no fast-versus-slow tL contrast"],
+ "followUps": ["M894 display adoption deferred until after the winter ingestion; then re-check L1 against the frozen criteria on unseen drives; if it passes, P is the primary displayed estimate with the counts and the S2b caveat, S1 stays payload-only, S3 is never displayed; display needs Andrii's approval", "no persistence or lone-burst rule post hoc: only a new pre-registered spec with a Director ruling, tested on fresh drives"],
+ "needsAndriiSignoff": false
+}

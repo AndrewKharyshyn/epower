@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-11T12:55:14+00:00",
- "changelog_head": "## M892 (2026-12-11): Pre-registered first-start candidates under thinning (method record; no candidate met all criteria; payload-only)",
+ "generated_utc": "2026-12-11T15:31:32+00:00",
+ "changelog_head": "## M893 (2026-12-11): Level-rule first start L1 (first rpm above 400 from logging start) with explicit censoring and a thinning check at unseen variants (method record; payload-only)",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -11,7 +11,7 @@
   "top_level_keys": 251,
   "meta_totalDrives": 796,
   "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "f8371738274cf9200d6cec8dc4e2fe53"
+  "md5": "d59f367e5a532cd31bbd5f478f78d897"
  },
  "raw": {
   "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-m846-wt\\raw",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "93380901",
+  "head": "386400da",
   "dirty": true
  },
  "python": "3.12.10"
