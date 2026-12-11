@@ -1,0 +1,246 @@
+{
+ "pairs": 785,
+ "reconcile_diffs": {},
+ "stage1": {
+  "D0": {
+   "n_defined_drives": 734,
+   "of": 796,
+   "n_pairs": 725,
+   "est": -2.1884,
+   "days": 149
+  },
+  "D1": {
+   "n_defined_drives": 745,
+   "of": 796,
+   "n_pairs": 736,
+   "est": -1.9565,
+   "days": 149
+  },
+  "D2": {
+   "n_defined_drives": 745,
+   "of": 796,
+   "n_pairs": 736,
+   "est": -1.9565,
+   "days": 149
+  },
+  "D3": {
+   "n_defined_drives": 745,
+   "of": 796,
+   "n_pairs": 736,
+   "est": -1.9791,
+   "days": 149
+  },
+  "D4": {
+   "n_defined_drives": 742,
+   "of": 796,
+   "n_pairs": 733,
+   "est": -2.1923,
+   "days": 149
+  }
+ },
+ "stage2": {
+  "D1_slow": {
+   "channels": {
+    "undefined": 51,
+    "unchanged": 547,
+    "later": 198
+   },
+   "n_both": 745,
+   "share_le10": 0.9973,
+   "share_gt60": 0.0013,
+   "share_gt60_n": 1,
+   "max_shift": 210.6,
+   "thin_est_bothdef": -1.988,
+   "nat_est_bothdef": -1.9565,
+   "n_bothdef_pairs": 736,
+   "nat_est_own": -1.9565,
+   "n_nat": 736,
+   "thin_est_own": -1.988,
+   "n_thin": 736,
+   "days": 149,
+   "big": [
+    {
+     "file": "20260610_094100.csv",
+     "native_onset": 35125.3,
+     "thinned_onset": 35335.9,
+     "shift": 210.6,
+     "t0": 34884.9,
+     "native_rpm_around_native": [
+      [
+       35125.3,
+       1983.0
+      ]
+     ]
+    }
+   ]
+  },
+  "D4_slow": {
+   "channels": {
+    "undefined": 54,
+    "unchanged": 549,
+    "later": 193
+   },
+   "n_both": 742,
+   "share_le10": 0.9946,
+   "share_gt60": 0.0027,
+   "share_gt60_n": 2,
+   "max_shift": 506.92,
+   "thin_est_bothdef": -2.3034,
+   "nat_est_bothdef": -2.1923,
+   "n_bothdef_pairs": 733,
+   "nat_est_own": -2.1923,
+   "n_nat": 733,
+   "thin_est_own": -2.3034,
+   "n_thin": 733,
+   "days": 149,
+   "big": [
+    {
+     "file": "20260517_112115.csv",
+     "native_onset": 40902.26,
+     "thinned_onset": 41409.18,
+     "shift": 506.92,
+     "t0": 40897.95,
+     "native_rpm_around_native": [
+      [
+       40898.0,
+       0.0
+      ],
+      [
+       40902.3,
+       1487.0
+      ],
+      [
+       40906.2,
+       1491.0
+      ],
+      [
+       40909.4,
+       1500.0
+      ]
+     ]
+    },
+    {
+     "file": "20260610_094100.csv",
+     "native_onset": 35125.3,
+     "thinned_onset": 35335.9,
+     "shift": 210.6,
+     "t0": 34884.9,
+     "native_rpm_around_native": [
+      [
+       35125.3,
+       1983.0
+      ]
+     ]
+    }
+   ]
+  },
+  "D0_slow": {
+   "channels": {
+    "undefined": 62,
+    "unchanged": 454,
+    "later": 192,
+    "lost": 87,
+    "earlier": 1
+   },
+   "n_both": 647,
+   "share_le10": 0.8624,
+   "share_gt60": 0.1329,
+   "share_gt60_n": 86,
+   "max_shift": 7463.7,
+   "thin_est_bothdef": 1.7044,
+   "nat_est_bothdef": -2.0704,
+   "n_bothdef_pairs": 638,
+   "nat_est_own": -2.1884,
+   "n_nat": 725,
+   "thin_est_own": 1.7044,
+   "n_thin": 638,
+   "days": 146
+  },
+  "D3_fast": {
+   "channels": {
+    "undefined": 51,
+    "unchanged": 419,
+    "earlier": 216,
+    "later": 110
+   },
+   "n_both": 745,
+   "share_le10": 1.0,
+   "share_gt60": 0.0,
+   "share_gt60_n": 0,
+   "max_shift": 2.56,
+   "thin_est_bothdef": -1.93,
+   "nat_est_bothdef": -1.9791,
+   "n_bothdef_pairs": 736,
+   "nat_est_own": -1.9791,
+   "n_nat": 736,
+   "thin_est_own": -1.93,
+   "n_thin": 736,
+   "days": 149
+  },
+  "D2_fast": {
+   "channels": {
+    "undefined": 51,
+    "unchanged": 521,
+    "later": 224
+   },
+   "n_both": 745,
+   "share_le10": 1.0,
+   "share_gt60": 0.0,
+   "share_gt60_n": 0,
+   "max_shift": 4.4,
+   "thin_est_bothdef": -1.9369,
+   "nat_est_bothdef": -1.9565,
+   "n_bothdef_pairs": 736,
+   "nat_est_own": -1.9565,
+   "n_nat": 736,
+   "thin_est_own": -1.9369,
+   "n_thin": 736,
+   "days": 149
+  },
+  "D4_fast": {
+   "channels": {
+    "undefined": 54,
+    "unchanged": 521,
+    "later": 221
+   },
+   "n_both": 742,
+   "share_le10": 1.0,
+   "share_gt60": 0.0,
+   "share_gt60_n": 0,
+   "max_shift": 4.4,
+   "thin_est_bothdef": -2.172,
+   "nat_est_bothdef": -2.1923,
+   "n_bothdef_pairs": 733,
+   "nat_est_own": -2.1923,
+   "n_nat": 733,
+   "thin_est_own": -2.172,
+   "n_thin": 733,
+   "days": 149
+  }
+ },
+ "slow_2_1_shift_gt60": [
+  {
+   "file": "20260610_094100.csv",
+   "onsets": [
+    "D1",
+    "D4"
+   ],
+   "native_onset_s": 35125.3,
+   "thinned_onset_s": 35335.9,
+   "shift_s": 210.6,
+   "native_rpm": "k=42 (even) 1983 at 35125.3 s, then 0 at 35135.3 (single-sample burst)",
+   "thinned": "k=42 dropped (keeps odd k); next >400 sample k=49 2000 at 35335.9 after 0s"
+  },
+  {
+   "file": "20260517_112115.csv",
+   "onsets": [
+    "D4 only"
+   ],
+   "native_onset_s": 40902.26,
+   "thinned_onset_s": 41409.18,
+   "shift_s": 506.92,
+   "native_rpm": "k=0 0 at 40898.0 (run start), k=1 1487 at 40902.3 (run 4.3 s >=3 s)",
+   "thinned": "k=0 dropped so first retained sample k=1 is 1487>800 with no off run (resets); next valid is k=179 1376 at 41409.2 after zeros; D1 unaffected (k=1 odd kept)"
+  }
+ ]
+}
