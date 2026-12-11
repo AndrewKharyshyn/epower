@@ -550,6 +550,16 @@ if __name__ == "__main__":
             print("NOTE fuelWarmup.decimationBracket (M886): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok9 else "STALE (master or the producer changed since; re-run tools/fuel_warmup_decimation.py before using the leaf)"))
     except Exception as _ex:
         print("NOTE M886 bracket leaf check unreadable: %r" % (_ex,))
+    try:                                                                                # M887: the heat-soak gap sensitivity decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h10
+        _root10 = Path(__file__).resolve().parent
+        _lf10 = (json.loads((_root10 / "summary_arrays.json").read_text(encoding="utf-8")).get("heatSoakGapSensitivity") or {}).get("decimationBracket")
+        if _lf10:
+            _b10 = _lf10.get("basis") or {}
+            _ok10 = _b10.get("masterMd5") == _h10.md5((_root10 / "drive_master.csv").read_bytes()).hexdigest() and _b10.get("registeredSha256") == _h10.sha256((_root10 / "analyses" / "M837_rerun" / "M751_heatsoak_gap_sensitivity.json").read_bytes()).hexdigest()
+            print("NOTE heatSoakGapSensitivity.decimationBracket (M887): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok10 else "STALE (master or the registered result changed since; re-run tools/heatsoak_gap_decimation.py before using the leaf)"))
+    except Exception as _ex:
+        print("NOTE M887 bracket leaf check unreadable: %r" % (_ex,))
     print("NOT COVERED at every release: the full-corpus raw -> master replay (on demand: tools/replay_master.py --full); the ML16 columns are a frozen historic fit restored from the published master, and the clean-room refit differs (open item); ML16 determinism is a separate harness.")
     print("RELEASE CHECK " + ("FAILED: " + "; ".join(fails) if fails else "PASSED"))
     sys.exit(1 if fails else 0)

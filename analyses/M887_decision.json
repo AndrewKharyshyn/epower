@@ -1,0 +1,21 @@
+{
+ "milestone": "M887",
+ "date": "2026-12-11",
+ "decision": "accept",
+ "by": "research-director (Opus)",
+ "ruling": "payload-only partial bracket; no display, no article use; the 10 escalations are boundary cells (point-threshold crossings at 5 pp where the native 'material' is already below its mde, one interval-exclusion flip from a re-drawn bootstrap at an unchanged point shift, and qualifier-only word changes at a 0.0 lower bound) and are ruled non-blocking; flags stand; the blind audit counts as an exact reproduction of the native and per-variant POINT values (Stage 1 and claims A-D, after the endpoint-grid correction in analyses/M887_erratum.md); verdicts, words and the overall reading are bootstrap-derived and recorded as not audited; any display or article use needs a new spec and a blind audit that includes the bootstrap.",
+ "scientificMeaning": "pack-temperature decimation leaves the pairs (785), set support and supported status unchanged and moves the 6-12 h point shifts by b 1.21 pp (B) and 1.26 pp (C) in the fast stratum; tau B moves by b 0.08-0.21 h; the native overall reading depends on one boundary cell (6-12 h set B) and changes under 1 of 7 variants (fast f=3, p=2).",
+ "deviations": [
+  "flipType 'other' (not a label of spec R4) is mapped to 'interval-boundary qualifier (word only; verdict unchanged)' in the leaf; the result file keeps 'other'",
+  "native trajectory coverage is taken from the native rows of analyses/M881_traj_variants.csv because the unpatched native job captures no trajectory"
+ ],
+ "orderRecord": {
+  "premechanismFileWrittenAt": "2026-12-11T00:47:51",
+  "resultFileWrittenAt": "2026-12-11T01:29:43",
+  "specFrozenFile": "analyses/M887_spec.md.sha256"
+ },
+ "followUps": [
+  "briefing template: whole-clock-second bins on a midnight-anchored datetime index and reconcile endpoints with the M881 CSV before Stage 1",
+  "a bootstrap-inclusive audit before any display"
+ ]
+}

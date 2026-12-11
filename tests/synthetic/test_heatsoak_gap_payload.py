@@ -172,3 +172,9 @@ print("test_heatsoak_gap_payload: OK")
 assert hp.verdict_word({"verdict": "material", "shiftPp": 9.09, "mdePp": 11.27, "ci95Pp": [1.31, 16.91]}) == hp.MATERIAL_BOUNDARY
 assert hp.verdict_word({"verdict": "material", "shiftPp": 8.1, "mdePp": 5.0, "ci95Pp": [2.85, 17.97]}) == "material"
 print("test_heatsoak_gap_payload M837 additions OK")
+
+# M887: the producer keeps a decimationBracket leaf on splice and --check ignores it
+assert hp.with_leaf({"x": 1, "decimationBracket": {"m": 1}}, {"x": 2}) == {"x": 2, "decimationBracket": {"m": 1}}
+assert hp.with_leaf({"x": 1}, {"x": 2}) == {"x": 2} and hp.with_leaf(None, {"x": 2}) == {"x": 2}
+assert hp.without_leaf({"x": 2, "decimationBracket": {"m": 1}}) == {"x": 2}
+print("test_heatsoak_gap_payload M887 additions OK")
