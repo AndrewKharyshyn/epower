@@ -1,0 +1,3391 @@
+{
+ "runs": {
+  "A_fast_3_2_s42_4000": {
+   "variant": "A_fast_3_2",
+   "seed": 42,
+   "draws": 4000,
+   "stage1": {
+    "nPairs": 785,
+    "bins": {
+     "[0,1)": {
+      "nPairsBin": 427,
+      "nAmbA": 401,
+      "medA": 1.0,
+      "B": {
+       "n": 327,
+       "days": 115,
+       "median": 1.0
+      },
+      "C": {
+       "n": 380,
+       "days": 122,
+       "median": 1.0
+      },
+      "C1": {
+       "n": 396,
+       "days": 123,
+       "median": 1.0
+      }
+     },
+     "[1,3)": {
+      "nPairsBin": 120,
+      "nAmbA": 107,
+      "medA": 0.875,
+      "B": {
+       "n": 74,
+       "days": 52,
+       "median": 0.872983870967742
+      },
+      "C": {
+       "n": 94,
+       "days": 66,
+       "median": 0.8709677419354839
+      },
+      "C1": {
+       "n": 101,
+       "days": 69,
+       "median": 0.8571428571428571
+      }
+     },
+     "[3,6)": {
+      "nPairsBin": 49,
+      "nAmbA": 43,
+      "medA": 0.71875,
+      "B": {
+       "n": 31,
+       "days": 27,
+       "median": 0.7000000000000001
+      },
+      "C": {
+       "n": 36,
+       "days": 32,
+       "median": 0.7
+      },
+      "C1": {
+       "n": 37,
+       "days": 33,
+       "median": 0.7
+      }
+     },
+     "[6,12)": {
+      "nPairsBin": 80,
+      "nAmbA": 73,
+      "medA": 0.3125,
+      "B": {
+       "n": 38,
+       "days": 34,
+       "median": 0.2857142857142857
+      },
+      "C": {
+       "n": 53,
+       "days": 48,
+       "median": 0.2857142857142857
+      },
+      "C1": {
+       "n": 54,
+       "days": 49,
+       "median": 0.29249217935349325
+      }
+     },
+     "[12,24)": {
+      "nPairsBin": 83,
+      "nAmbA": 80,
+      "medA": 0.09090909090909091,
+      "B": {
+       "n": 44,
+       "days": 44,
+       "median": 0.0
+      },
+      "C": {
+       "n": 56,
+       "days": 56,
+       "median": 0.0
+      },
+      "C1": {
+       "n": 57,
+       "days": 57,
+       "median": 0.0
+      }
+     },
+     "[24,inf)": {
+      "nPairsBin": 26,
+      "nAmbA": 25,
+      "medA": 0.0,
+      "B": {
+       "n": 10,
+       "days": 10,
+       "median": -0.14090909090909093
+      },
+      "C": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      },
+      "C1": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      }
+     }
+    },
+    "soakFit": {
+     "A": {
+      "bothDefined": 785,
+      "nFit": 604
+     },
+     "B": {
+      "bothDefined": 573,
+      "nFit": 438
+     },
+     "C": {
+      "bothDefined": 684,
+      "nFit": 525
+     }
+    }
+   },
+   "bins": {
+    "[0,1)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 327,
+      "days": 115,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 380,
+      "days": 122,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[1,3)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 74,
+      "days": 52,
+      "supported": true,
+      "shiftPpRaw": 0.20161290322580072,
+      "ci95PpRaw": [
+       -1.7857142857142905,
+       2.5210084033613467
+      ],
+      "mdePpRaw": 2.723779032311518,
+      "shiftPp": 0.2,
+      "ci95Pp": [
+       -1.79,
+       2.52
+      ],
+      "mdePp": 2.72,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 94,
+      "days": 66,
+      "supported": true,
+      "shiftPpRaw": 0.40322580645161255,
+      "ci95PpRaw": [
+       -0.7352941176470562,
+       1.7857142857142905
+      ],
+      "mdePpRaw": 1.705590343073144,
+      "shiftPp": 0.4,
+      "ci95Pp": [
+       -0.74,
+       1.79
+      ],
+      "mdePp": 1.71,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[3,6)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 31,
+      "days": 27,
+      "supported": true,
+      "shiftPpRaw": 1.8749999999999933,
+      "ci95PpRaw": [
+       -0.9375000000000022,
+       6.666666666666665
+      ],
+      "mdePpRaw": 5.505693744457694,
+      "shiftPp": 1.87,
+      "ci95Pp": [
+       -0.94,
+       6.67
+      ],
+      "mdePp": 5.51,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 36,
+      "days": 32,
+      "supported": true,
+      "shiftPpRaw": 1.8750000000000044,
+      "ci95PpRaw": [
+       0.0,
+       5.83474310776943
+      ],
+      "mdePpRaw": 4.548145850573088,
+      "shiftPp": 1.88,
+      "ci95Pp": [
+       0.0,
+       5.83
+      ],
+      "mdePp": 4.55,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     }
+    },
+    "[6,12)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 38,
+      "days": 34,
+      "supported": true,
+      "shiftPpRaw": 2.67857142857143,
+      "ci95PpRaw": [
+       0.5738871551127511,
+       12.461180124223603
+      ],
+      "mdePpRaw": 8.623959279068774,
+      "shiftPp": 2.68,
+      "ci95Pp": [
+       0.57,
+       12.46
+      ],
+      "mdePp": 8.62,
+      "verdict": "small",
+      "word": "small"
+     },
+     "C": {
+      "n": 53,
+      "days": 48,
+      "supported": true,
+      "shiftPpRaw": 2.67857142857143,
+      "ci95PpRaw": [
+       0.769230769230772,
+       8.949275362318843
+      ],
+      "mdePpRaw": 6.432700935942679,
+      "shiftPp": 2.68,
+      "ci95Pp": [
+       0.77,
+       8.95
+      ],
+      "mdePp": 6.43,
+      "verdict": "small",
+      "word": "small"
+     }
+    },
+    "[12,24)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 44,
+      "days": 44,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.0,
+       15.604697651174416
+      ],
+      "mdePpRaw": 11.959718620675742,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.0,
+       15.6
+      ],
+      "mdePp": 11.96,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 56,
+      "days": 56,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.4545454545454547,
+       16.995506784504926
+      ],
+      "mdePpRaw": 11.741250276802988,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.45,
+       17.0
+      ],
+      "mdePp": 11.74,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[24,inf)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 10,
+      "days": 10,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     },
+     "C": {
+      "n": 14,
+      "days": 14,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     }
+    }
+   },
+   "tau": {
+    "A": {
+     "nFit": 604,
+     "k": 0.09447644906442665,
+     "decayRateK": 0.09448
+    },
+    "B": {
+     "nFit": 438,
+     "k": 0.10882245585354874,
+     "decayRateK": 0.10882,
+     "drawsKept": 4000,
+     "kShift": 0.014346006789122095,
+     "kShiftCI95": [
+      0.00697,
+      0.02242
+     ],
+     "kShiftCI95Raw": [
+      0.006972135023055958,
+      0.02242036960213634
+     ],
+     "ratio": 0.868222753170373,
+     "verdictK": "small"
+    },
+    "C": {
+     "nFit": 525,
+     "k": 0.1108131412101595,
+     "decayRateK": 0.11081,
+     "drawsKept": 4000,
+     "kShift": 0.016336692145732856,
+     "kShiftCI95": [
+      0.01011,
+      0.02303
+     ],
+     "kShiftCI95Raw": [
+      0.01010840198003907,
+      0.02302522888582227
+     ],
+     "ratio": 0.8526306290046024,
+     "verdictK": "small"
+    }
+   },
+   "overall": "mixed: material under one set only",
+   "supportedBBins": [
+    "[0,1)",
+    "[1,3)",
+    "[3,6)",
+    "[6,12)",
+    "[12,24)"
+   ]
+  },
+  "B_fast_2_1_s42_4000": {
+   "variant": "B_fast_2_1",
+   "seed": 42,
+   "draws": 4000,
+   "stage1": {
+    "nPairs": 785,
+    "bins": {
+     "[0,1)": {
+      "nPairsBin": 427,
+      "nAmbA": 401,
+      "medA": 1.0,
+      "B": {
+       "n": 327,
+       "days": 115,
+       "median": 1.0
+      },
+      "C": {
+       "n": 380,
+       "days": 122,
+       "median": 1.0
+      },
+      "C1": {
+       "n": 396,
+       "days": 123,
+       "median": 1.0
+      }
+     },
+     "[1,3)": {
+      "nPairsBin": 120,
+      "nAmbA": 107,
+      "medA": 0.875,
+      "B": {
+       "n": 74,
+       "days": 52,
+       "median": 0.875
+      },
+      "C": {
+       "n": 94,
+       "days": 66,
+       "median": 0.872983870967742
+      },
+      "C1": {
+       "n": 101,
+       "days": 69,
+       "median": 0.8571428571428571
+      }
+     },
+     "[3,6)": {
+      "nPairsBin": 49,
+      "nAmbA": 43,
+      "medA": 0.7142857142857143,
+      "B": {
+       "n": 31,
+       "days": 27,
+       "median": 0.7
+      },
+      "C": {
+       "n": 36,
+       "days": 32,
+       "median": 0.6921052631578948
+      },
+      "C1": {
+       "n": 37,
+       "days": 33,
+       "median": 0.6842105263157895
+      }
+     },
+     "[6,12)": {
+      "nPairsBin": 80,
+      "nAmbA": 73,
+      "medA": 0.34615384615384615,
+      "B": {
+       "n": 38,
+       "days": 34,
+       "median": 0.27525252525252525
+      },
+      "C": {
+       "n": 53,
+       "days": 48,
+       "median": 0.2857142857142857
+      },
+      "C1": {
+       "n": 54,
+       "days": 49,
+       "median": 0.2928571428571428
+      }
+     },
+     "[12,24)": {
+      "nPairsBin": 83,
+      "nAmbA": 80,
+      "medA": 0.09090909090909091,
+      "B": {
+       "n": 44,
+       "days": 44,
+       "median": 0.0
+      },
+      "C": {
+       "n": 56,
+       "days": 56,
+       "median": 0.0
+      },
+      "C1": {
+       "n": 57,
+       "days": 57,
+       "median": 0.0
+      }
+     },
+     "[24,inf)": {
+      "nPairsBin": 26,
+      "nAmbA": 25,
+      "medA": 0.0,
+      "B": {
+       "n": 10,
+       "days": 10,
+       "median": -0.14090909090909093
+      },
+      "C": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      },
+      "C1": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      }
+     }
+    },
+    "soakFit": {
+     "A": {
+      "bothDefined": 785,
+      "nFit": 608
+     },
+     "B": {
+      "bothDefined": 573,
+      "nFit": 441
+     },
+     "C": {
+      "bothDefined": 684,
+      "nFit": 529
+     }
+    }
+   },
+   "bins": {
+    "[0,1)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 327,
+      "days": 115,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 380,
+      "days": 122,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[1,3)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 74,
+      "days": 52,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       -2.8478057889822606,
+       1.7857142857142905
+      ],
+      "mdePpRaw": 2.9570107286027767,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       -2.85,
+       1.79
+      ],
+      "mdePp": 2.96,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 94,
+      "days": 66,
+      "supported": true,
+      "shiftPpRaw": 0.20161290322580072,
+      "ci95PpRaw": [
+       -0.8928571428571508,
+       1.9319390287132254
+      ],
+      "mdePpRaw": 2.015807529348943,
+      "shiftPp": 0.2,
+      "ci95Pp": [
+       -0.89,
+       1.93
+      ],
+      "mdePp": 2.02,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[3,6)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 31,
+      "days": 27,
+      "supported": true,
+      "shiftPpRaw": 1.4285714285714346,
+      "ci95PpRaw": [
+       -0.7142857142857117,
+       8.961038961038959
+      ],
+      "mdePpRaw": 7.129539461226288,
+      "shiftPp": 1.43,
+      "ci95Pp": [
+       -0.71,
+       8.96
+      ],
+      "mdePp": 7.13,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 36,
+      "days": 32,
+      "supported": true,
+      "shiftPpRaw": 2.2180451127819523,
+      "ci95PpRaw": [
+       0.0,
+       6.666666666666665
+      ],
+      "mdePpRaw": 5.228452545690285,
+      "shiftPp": 2.22,
+      "ci95Pp": [
+       0.0,
+       6.67
+      ],
+      "mdePp": 5.23,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     }
+    },
+    "[6,12)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 38,
+      "days": 34,
+      "supported": true,
+      "shiftPpRaw": 7.09013209013209,
+      "ci95PpRaw": [
+       1.6954847478103334,
+       13.997090690208672
+      ],
+      "mdePpRaw": 8.729751522648332,
+      "shiftPp": 7.09,
+      "ci95Pp": [
+       1.7,
+       14.0
+      ],
+      "mdePp": 8.73,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     },
+     "C": {
+      "n": 53,
+      "days": 48,
+      "supported": true,
+      "shiftPpRaw": 6.043956043956045,
+      "ci95PpRaw": [
+       1.250000000000001,
+       10.417773795978357
+      ],
+      "mdePpRaw": 6.333537865442286,
+      "shiftPp": 6.04,
+      "ci95Pp": [
+       1.25,
+       10.42
+      ],
+      "mdePp": 6.33,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[12,24)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 44,
+      "days": 44,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.0,
+       15.356379809329242
+      ],
+      "mdePpRaw": 11.631507168793002,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.0,
+       15.36
+      ],
+      "mdePp": 11.63,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 56,
+      "days": 56,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.7575757575757582,
+       16.666666666666664
+      ],
+      "mdePpRaw": 11.556618958617953,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.76,
+       16.67
+      ],
+      "mdePp": 11.56,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[24,inf)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 10,
+      "days": 10,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     },
+     "C": {
+      "n": 14,
+      "days": 14,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     }
+    }
+   },
+   "tau": {
+    "A": {
+     "nFit": 608,
+     "k": 0.09449545679045285,
+     "decayRateK": 0.0945
+    },
+    "B": {
+     "nFit": 441,
+     "k": 0.10861788121784913,
+     "decayRateK": 0.10862,
+     "drawsKept": 4000,
+     "kShift": 0.01412242442739628,
+     "kShiftCI95": [
+      0.00738,
+      0.02267
+     ],
+     "kShiftCI95Raw": [
+      0.007384034251187281,
+      0.022673216028588464
+     ],
+     "ratio": 0.8700055238445958,
+     "verdictK": "small"
+    },
+    "C": {
+     "nFit": 529,
+     "k": 0.11057830845932431,
+     "decayRateK": 0.11058,
+     "drawsKept": 4000,
+     "kShift": 0.016082851668871467,
+     "kShiftCI95": [
+      0.01046,
+      0.02265
+     ],
+     "kShiftCI95Raw": [
+      0.01045946515681766,
+      0.022653659790230117
+     ],
+     "ratio": 0.8545849158979925,
+     "verdictK": "small"
+    }
+   },
+   "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+   "supportedBBins": [
+    "[0,1)",
+    "[1,3)",
+    "[3,6)",
+    "[6,12)",
+    "[12,24)"
+   ]
+  },
+  "C_slow_2_1_s42_4000": {
+   "variant": "C_slow_2_1",
+   "seed": 42,
+   "draws": 4000,
+   "stage1": {
+    "nPairs": 785,
+    "bins": {
+     "[0,1)": {
+      "nPairsBin": 427,
+      "nAmbA": 401,
+      "medA": 1.0,
+      "B": {
+       "n": 327,
+       "days": 115,
+       "median": 1.0
+      },
+      "C": {
+       "n": 380,
+       "days": 122,
+       "median": 1.0
+      },
+      "C1": {
+       "n": 396,
+       "days": 123,
+       "median": 1.0
+      }
+     },
+     "[1,3)": {
+      "nPairsBin": 120,
+      "nAmbA": 107,
+      "medA": 0.875,
+      "B": {
+       "n": 74,
+       "days": 52,
+       "median": 0.875
+      },
+      "C": {
+       "n": 94,
+       "days": 66,
+       "median": 0.872983870967742
+      },
+      "C1": {
+       "n": 101,
+       "days": 69,
+       "median": 0.8666666666666667
+      }
+     },
+     "[3,6)": {
+      "nPairsBin": 49,
+      "nAmbA": 43,
+      "medA": 0.7407407407407407,
+      "B": {
+       "n": 31,
+       "days": 27,
+       "median": 0.7272727272727273
+      },
+      "C": {
+       "n": 36,
+       "days": 32,
+       "median": 0.7303030303030302
+      },
+      "C1": {
+       "n": 37,
+       "days": 33,
+       "median": 0.7272727272727273
+      }
+     },
+     "[6,12)": {
+      "nPairsBin": 80,
+      "nAmbA": 73,
+      "medA": 0.34615384615384615,
+      "B": {
+       "n": 38,
+       "days": 34,
+       "median": 0.2727272727272727
+      },
+      "C": {
+       "n": 53,
+       "days": 48,
+       "median": 0.2777777777777778
+      },
+      "C1": {
+       "n": 54,
+       "days": 49,
+       "median": 0.28174603174603174
+      }
+     },
+     "[12,24)": {
+      "nPairsBin": 83,
+      "nAmbA": 80,
+      "medA": 0.09090909090909091,
+      "B": {
+       "n": 44,
+       "days": 44,
+       "median": 0.0
+      },
+      "C": {
+       "n": 56,
+       "days": 56,
+       "median": 0.0
+      },
+      "C1": {
+       "n": 57,
+       "days": 57,
+       "median": 0.0
+      }
+     },
+     "[24,inf)": {
+      "nPairsBin": 26,
+      "nAmbA": 25,
+      "medA": 0.0,
+      "B": {
+       "n": 10,
+       "days": 10,
+       "median": -0.09090909090909091
+      },
+      "C": {
+       "n": 14,
+       "days": 14,
+       "median": -0.02
+      },
+      "C1": {
+       "n": 14,
+       "days": 14,
+       "median": -0.02
+      }
+     }
+    },
+    "soakFit": {
+     "A": {
+      "bothDefined": 785,
+      "nFit": 605
+     },
+     "B": {
+      "bothDefined": 573,
+      "nFit": 441
+     },
+     "C": {
+      "bothDefined": 684,
+      "nFit": 527
+     }
+    }
+   },
+   "bins": {
+    "[0,1)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 327,
+      "days": 115,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 380,
+      "days": 122,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[1,3)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 74,
+      "days": 52,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       -1.5841013824884898,
+       1.5841013824884898
+      ],
+      "mdePpRaw": 1.972828996545095,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       -1.58,
+       1.58
+      ],
+      "mdePp": 1.97,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 94,
+      "days": 66,
+      "supported": true,
+      "shiftPpRaw": 0.20161290322580072,
+      "ci95PpRaw": [
+       -0.7352941176470562,
+       1.6891891891891886
+      ],
+      "mdePpRaw": 1.5630780473518666,
+      "shiftPp": 0.2,
+      "ci95Pp": [
+       -0.74,
+       1.69
+      ],
+      "mdePp": 1.56,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[3,6)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 31,
+      "days": 27,
+      "supported": true,
+      "shiftPpRaw": 1.3468013468013407,
+      "ci95PpRaw": [
+       -0.11609907120743168,
+       9.316852737905368
+      ],
+      "mdePpRaw": 6.825771273051231,
+      "shiftPp": 1.35,
+      "ci95Pp": [
+       -0.12,
+       9.32
+      ],
+      "mdePp": 6.83,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 36,
+      "days": 32,
+      "supported": true,
+      "shiftPpRaw": 1.0437710437710468,
+      "ci95PpRaw": [
+       -0.019493177387908123,
+       5.625811688311691
+      ],
+      "mdePpRaw": 4.501862303237329,
+      "shiftPp": 1.04,
+      "ci95Pp": [
+       -0.02,
+       5.63
+      ],
+      "mdePp": 4.5,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[6,12)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 38,
+      "days": 34,
+      "supported": true,
+      "shiftPpRaw": 7.342657342657343,
+      "ci95PpRaw": [
+       1.8896553568086414,
+       14.451887064246618
+      ],
+      "mdePpRaw": 9.228213445459017,
+      "shiftPp": 7.34,
+      "ci95Pp": [
+       1.89,
+       14.45
+      ],
+      "mdePp": 9.23,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     },
+     "C": {
+      "n": 53,
+      "days": 48,
+      "supported": true,
+      "shiftPpRaw": 6.8376068376068355,
+      "ci95PpRaw": [
+       1.641133045786333,
+       11.458806818181817
+      ],
+      "mdePpRaw": 7.345797228879125,
+      "shiftPp": 6.84,
+      "ci95Pp": [
+       1.64,
+       11.46
+      ],
+      "mdePp": 7.35,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[12,24)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 44,
+      "days": 44,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.0,
+       16.666666666666664
+      ],
+      "mdePpRaw": 12.23303546687574,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.0,
+       16.67
+      ],
+      "mdePp": 12.23,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 56,
+      "days": 56,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.0,
+       18.656015037593985
+      ],
+      "mdePpRaw": 12.304208111712235,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.0,
+       18.66
+      ],
+      "mdePp": 12.3,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     }
+    },
+    "[24,inf)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 10,
+      "days": 10,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     },
+     "C": {
+      "n": 14,
+      "days": 14,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     }
+    }
+   },
+   "tau": {
+    "A": {
+     "nFit": 605,
+     "k": 0.09001884100580154,
+     "decayRateK": 0.09002
+    },
+    "B": {
+     "nFit": 441,
+     "k": 0.1049959894739228,
+     "decayRateK": 0.105,
+     "drawsKept": 4000,
+     "kShift": 0.01497714846812126,
+     "kShiftCI95": [
+      0.00773,
+      0.02391
+     ],
+     "kShiftCI95Raw": [
+      0.007727678634513898,
+      0.02390724572348074
+     ],
+     "ratio": 0.8573333333333334,
+     "verdictK": "small"
+    },
+    "C": {
+     "nFit": 527,
+     "k": 0.10761447653609835,
+     "decayRateK": 0.10761,
+     "drawsKept": 4000,
+     "kShift": 0.017595635530296805,
+     "kShiftCI95": [
+      0.01136,
+      0.02512
+     ],
+     "kShiftCI95Raw": [
+      0.011362827369646214,
+      0.025115441095029986
+     ],
+     "ratio": 0.8365393550785244,
+     "verdictK": "small"
+    }
+   },
+   "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+   "supportedBBins": [
+    "[0,1)",
+    "[1,3)",
+    "[3,6)",
+    "[6,12)",
+    "[12,24)"
+   ]
+  },
+  "D_fast_2_0_s42_4000": {
+   "variant": "D_fast_2_0",
+   "seed": 42,
+   "draws": 4000,
+   "stage1": {
+    "nPairs": 785,
+    "bins": {
+     "[0,1)": {
+      "nPairsBin": 427,
+      "nAmbA": 401,
+      "medA": 1.0,
+      "B": {
+       "n": 327,
+       "days": 115,
+       "median": 1.0
+      },
+      "C": {
+       "n": 380,
+       "days": 122,
+       "median": 1.0
+      },
+      "C1": {
+       "n": 396,
+       "days": 123,
+       "median": 1.0
+      }
+     },
+     "[1,3)": {
+      "nPairsBin": 120,
+      "nAmbA": 107,
+      "medA": 0.8709677419354839,
+      "B": {
+       "n": 74,
+       "days": 52,
+       "median": 0.8640552995391705
+      },
+      "C": {
+       "n": 94,
+       "days": 66,
+       "median": 0.8640552995391705
+      },
+      "C1": {
+       "n": 101,
+       "days": 69,
+       "median": 0.8571428571428571
+      }
+     },
+     "[3,6)": {
+      "nPairsBin": 49,
+      "nAmbA": 43,
+      "medA": 0.7123287671232877,
+      "B": {
+       "n": 31,
+       "days": 27,
+       "median": 0.7
+      },
+      "C": {
+       "n": 36,
+       "days": 32,
+       "median": 0.6833333333333333
+      },
+      "C1": {
+       "n": 37,
+       "days": 33,
+       "median": 0.6666666666666666
+      }
+     },
+     "[6,12)": {
+      "nPairsBin": 80,
+      "nAmbA": 73,
+      "medA": 0.3248945147679326,
+      "B": {
+       "n": 38,
+       "days": 34,
+       "median": 0.2727272727272727
+      },
+      "C": {
+       "n": 53,
+       "days": 48,
+       "median": 0.2777777777777778
+      },
+      "C1": {
+       "n": 54,
+       "days": 49,
+       "median": 0.28174603174603174
+      }
+     },
+     "[12,24)": {
+      "nPairsBin": 83,
+      "nAmbA": 80,
+      "medA": 0.09090909090909091,
+      "B": {
+       "n": 44,
+       "days": 44,
+       "median": 0.0
+      },
+      "C": {
+       "n": 56,
+       "days": 56,
+       "median": 0.0
+      },
+      "C1": {
+       "n": 57,
+       "days": 57,
+       "median": 0.0
+      }
+     },
+     "[24,inf)": {
+      "nPairsBin": 26,
+      "nAmbA": 25,
+      "medA": 0.0,
+      "B": {
+       "n": 10,
+       "days": 10,
+       "median": -0.14090909090909093
+      },
+      "C": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      },
+      "C1": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      }
+     }
+    },
+    "soakFit": {
+     "A": {
+      "bothDefined": 785,
+      "nFit": 605
+     },
+     "B": {
+      "bothDefined": 573,
+      "nFit": 440
+     },
+     "C": {
+      "bothDefined": 684,
+      "nFit": 527
+     }
+    }
+   },
+   "bins": {
+    "[0,1)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 327,
+      "days": 115,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 380,
+      "days": 122,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[1,3)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 74,
+      "days": 52,
+      "supported": true,
+      "shiftPpRaw": 0.691244239631339,
+      "ci95PpRaw": [
+       -1.8298059771332011,
+       2.5210084033613467
+      ],
+      "mdePpRaw": 2.910095728994782,
+      "shiftPp": 0.69,
+      "ci95Pp": [
+       -1.83,
+       2.52
+      ],
+      "mdePp": 2.91,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 94,
+      "days": 66,
+      "supported": true,
+      "shiftPpRaw": 0.691244239631339,
+      "ci95PpRaw": [
+       -1.382488479262678,
+       1.7857142857142905
+      ],
+      "mdePpRaw": 1.898569232037393,
+      "shiftPp": 0.69,
+      "ci95Pp": [
+       -1.38,
+       1.79
+      ],
+      "mdePp": 1.9,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[3,6)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 31,
+      "days": 27,
+      "supported": true,
+      "shiftPpRaw": 1.2328767123287787,
+      "ci95PpRaw": [
+       -1.3898809523809579,
+       6.980074719800755
+      ],
+      "mdePpRaw": 6.183862424583669,
+      "shiftPp": 1.23,
+      "ci95Pp": [
+       -1.39,
+       6.98
+      ],
+      "mdePp": 6.18,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 36,
+      "days": 32,
+      "supported": true,
+      "shiftPpRaw": 2.8995433789954395,
+      "ci95PpRaw": [
+       0.0,
+       6.28654970760234
+      ],
+      "mdePpRaw": 5.1619993013767544,
+      "shiftPp": 2.9,
+      "ci95Pp": [
+       0.0,
+       6.29
+      ],
+      "mdePp": 5.16,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     }
+    },
+    "[6,12)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 38,
+      "days": 34,
+      "supported": true,
+      "shiftPpRaw": 5.2167242040659865,
+      "ci95PpRaw": [
+       1.661129568106312,
+       13.246753246753245
+      ],
+      "mdePpRaw": 8.454250079848583,
+      "shiftPp": 5.22,
+      "ci95Pp": [
+       1.66,
+       13.25
+      ],
+      "mdePp": 8.45,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     },
+     "C": {
+      "n": 53,
+      "days": 48,
+      "supported": true,
+      "shiftPpRaw": 4.711673699015479,
+      "ci95PpRaw": [
+       1.428571428571429,
+       10.22727272727273
+      ],
+      "mdePpRaw": 6.331324785949972,
+      "shiftPp": 4.71,
+      "ci95Pp": [
+       1.43,
+       10.23
+      ],
+      "mdePp": 6.33,
+      "verdict": "small",
+      "word": "small"
+     }
+    },
+    "[12,24)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 44,
+      "days": 44,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.0,
+       15.625
+      ],
+      "mdePpRaw": 11.52231512816632,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.0,
+       15.62
+      ],
+      "mdePp": 11.52,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 56,
+      "days": 56,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       1.310861423220979,
+       16.805555555555557
+      ],
+      "mdePpRaw": 11.360484917073459,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       1.31,
+       16.81
+      ],
+      "mdePp": 11.36,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[24,inf)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 10,
+      "days": 10,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     },
+     "C": {
+      "n": 14,
+      "days": 14,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     }
+    }
+   },
+   "tau": {
+    "A": {
+     "nFit": 605,
+     "k": 0.09536896383686655,
+     "decayRateK": 0.09537
+    },
+    "B": {
+     "nFit": 440,
+     "k": 0.10935507175576256,
+     "decayRateK": 0.10936,
+     "drawsKept": 4000,
+     "kShift": 0.013986107918896012,
+     "kShiftCI95": [
+      0.00663,
+      0.0224
+     ],
+     "kShiftCI95Raw": [
+      0.006629126762011758,
+      0.022404526045936148
+     ],
+     "ratio": 0.8720738844184345,
+     "verdictK": "small"
+    },
+    "C": {
+     "nFit": 527,
+     "k": 0.111857415784934,
+     "decayRateK": 0.11186,
+     "drawsKept": 4000,
+     "kShift": 0.016488451948067445,
+     "kShiftCI95": [
+      0.01013,
+      0.02346
+     ],
+     "kShiftCI95Raw": [
+      0.010132911424778245,
+      0.023464382551860886
+     ],
+     "ratio": 0.8525835866261398,
+     "verdictK": "small"
+    }
+   },
+   "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+   "supportedBBins": [
+    "[0,1)",
+    "[1,3)",
+    "[3,6)",
+    "[6,12)",
+    "[12,24)"
+   ]
+  },
+  "native_s42_4000": {
+   "variant": "native",
+   "seed": 42,
+   "draws": 4000,
+   "stage1": {
+    "nPairs": 785,
+    "bins": {
+     "[0,1)": {
+      "nPairsBin": 427,
+      "nAmbA": 401,
+      "medA": 1.0,
+      "B": {
+       "n": 327,
+       "days": 115,
+       "median": 1.0
+      },
+      "C": {
+       "n": 380,
+       "days": 122,
+       "median": 1.0
+      },
+      "C1": {
+       "n": 396,
+       "days": 123,
+       "median": 1.0
+      }
+     },
+     "[1,3)": {
+      "nPairsBin": 120,
+      "nAmbA": 107,
+      "medA": 0.8823529411764706,
+      "B": {
+       "n": 74,
+       "days": 52,
+       "median": 0.875
+      },
+      "C": {
+       "n": 94,
+       "days": 66,
+       "median": 0.875
+      },
+      "C1": {
+       "n": 101,
+       "days": 69,
+       "median": 0.875
+      }
+     },
+     "[3,6)": {
+      "nPairsBin": 49,
+      "nAmbA": 43,
+      "medA": 0.7142857142857143,
+      "B": {
+       "n": 31,
+       "days": 27,
+       "median": 0.6666666666666666
+      },
+      "C": {
+       "n": 36,
+       "days": 32,
+       "median": 0.6833333333333333
+      },
+      "C1": {
+       "n": 37,
+       "days": 33,
+       "median": 0.6666666666666666
+      }
+     },
+     "[6,12)": {
+      "nPairsBin": 80,
+      "nAmbA": 73,
+      "medA": 0.3333333333333333,
+      "B": {
+       "n": 38,
+       "days": 34,
+       "median": 0.2727272727272727
+      },
+      "C": {
+       "n": 53,
+       "days": 48,
+       "median": 0.2777777777777778
+      },
+      "C1": {
+       "n": 54,
+       "days": 49,
+       "median": 0.28174603174603174
+      }
+     },
+     "[12,24)": {
+      "nPairsBin": 83,
+      "nAmbA": 80,
+      "medA": 0.09090909090909091,
+      "B": {
+       "n": 44,
+       "days": 44,
+       "median": 0.0
+      },
+      "C": {
+       "n": 56,
+       "days": 56,
+       "median": 0.0
+      },
+      "C1": {
+       "n": 57,
+       "days": 57,
+       "median": 0.0
+      }
+     },
+     "[24,inf)": {
+      "nPairsBin": 26,
+      "nAmbA": 25,
+      "medA": 0.0,
+      "B": {
+       "n": 10,
+       "days": 10,
+       "median": -0.14090909090909093
+      },
+      "C": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      },
+      "C1": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      }
+     }
+    },
+    "soakFit": {
+     "A": {
+      "bothDefined": 785,
+      "nFit": 607
+     },
+     "B": {
+      "bothDefined": 573,
+      "nFit": 441
+     },
+     "C": {
+      "bothDefined": 684,
+      "nFit": 528
+     }
+    }
+   },
+   "bins": {
+    "[0,1)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 327,
+      "days": 115,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 380,
+      "days": 122,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[1,3)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 74,
+      "days": 52,
+      "supported": true,
+      "shiftPpRaw": 0.7352941176470562,
+      "ci95PpRaw": [
+       -1.7857142857142905,
+       2.481389578163773
+      ],
+      "mdePpRaw": 2.517925153040938,
+      "shiftPp": 0.74,
+      "ci95Pp": [
+       -1.79,
+       2.48
+      ],
+      "mdePp": 2.52,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 94,
+      "days": 66,
+      "supported": true,
+      "shiftPpRaw": 0.7352941176470562,
+      "ci95PpRaw": [
+       -0.7352941176470562,
+       1.7857142857142905
+      ],
+      "mdePpRaw": 1.7862471288463386,
+      "shiftPp": 0.74,
+      "ci95Pp": [
+       -0.74,
+       1.79
+      ],
+      "mdePp": 1.79,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[3,6)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 31,
+      "days": 27,
+      "supported": true,
+      "shiftPpRaw": 4.761904761904767,
+      "ci95PpRaw": [
+       0.0,
+       9.395202020202019
+      ],
+      "mdePpRaw": 7.291325388392808,
+      "shiftPp": 4.76,
+      "ci95Pp": [
+       0.0,
+       9.4
+      ],
+      "mdePp": 7.29,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 36,
+      "days": 32,
+      "supported": true,
+      "shiftPpRaw": 3.0952380952380953,
+      "ci95PpRaw": [
+       0.0,
+       7.072982868195632
+      ],
+      "mdePpRaw": 5.785364564633282,
+      "shiftPp": 3.1,
+      "ci95Pp": [
+       0.0,
+       7.07
+      ],
+      "mdePp": 5.79,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     }
+    },
+    "[6,12)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 38,
+      "days": 34,
+      "supported": true,
+      "shiftPpRaw": 6.0606060606060606,
+      "ci95PpRaw": [
+       1.7755632445413476,
+       13.93964097496706
+      ],
+      "mdePpRaw": 8.880690559577934,
+      "shiftPp": 6.06,
+      "ci95Pp": [
+       1.78,
+       13.94
+      ],
+      "mdePp": 8.88,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     },
+     "C": {
+      "n": 53,
+      "days": 48,
+      "supported": true,
+      "shiftPpRaw": 5.555555555555553,
+      "ci95PpRaw": [
+       1.6017316017316041,
+       10.919405172122563
+      ],
+      "mdePpRaw": 6.838025571886644,
+      "shiftPp": 5.56,
+      "ci95Pp": [
+       1.6,
+       10.92
+      ],
+      "mdePp": 6.84,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[12,24)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 44,
+      "days": 44,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.0,
+       15.604697651174416
+      ],
+      "mdePpRaw": 11.402964682517117,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.0,
+       15.6
+      ],
+      "mdePp": 11.4,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 56,
+      "days": 56,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       1.310861423220979,
+       16.908537943428552
+      ],
+      "mdePpRaw": 11.272968729734878,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       1.31,
+       16.91
+      ],
+      "mdePp": 11.27,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[24,inf)": {
+     "skippedDraws": 0,
+     "nDraws": 4000,
+     "B": {
+      "n": 10,
+      "days": 10,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     },
+     "C": {
+      "n": 14,
+      "days": 14,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     }
+    }
+   },
+   "tau": {
+    "A": {
+     "nFit": 607,
+     "k": 0.09359017427699577,
+     "decayRateK": 0.09359
+    },
+    "B": {
+     "nFit": 441,
+     "k": 0.10799404695792189,
+     "decayRateK": 0.10799,
+     "drawsKept": 4000,
+     "kShift": 0.01440387268092612,
+     "kShiftCI95": [
+      0.00741,
+      0.02315
+     ],
+     "kShiftCI95Raw": [
+      0.007406357688012419,
+      0.02314860494581945
+     ],
+     "ratio": 0.8666543198444301,
+     "verdictK": "small"
+    },
+    "C": {
+     "nFit": 528,
+     "k": 0.10984464035551353,
+     "decayRateK": 0.10984,
+     "drawsKept": 4000,
+     "kShift": 0.016254466078517757,
+     "kShiftCI95": [
+      0.01033,
+      0.02328
+     ],
+     "kShiftCI95Raw": [
+      0.010332462089140881,
+      0.02327853114931015
+     ],
+     "ratio": 0.8520575382374364,
+     "verdictK": "small"
+    }
+   },
+   "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+   "supportedBBins": [
+    "[0,1)",
+    "[1,3)",
+    "[3,6)",
+    "[6,12)",
+    "[12,24)"
+   ]
+  }
+ },
+ "tierB": {
+  "native_s1_20000": {
+   "variant": "native",
+   "seed": 1,
+   "draws": 20000,
+   "stage1": {
+    "nPairs": 785,
+    "bins": {
+     "[0,1)": {
+      "nPairsBin": 427,
+      "nAmbA": 401,
+      "medA": 1.0,
+      "B": {
+       "n": 327,
+       "days": 115,
+       "median": 1.0
+      },
+      "C": {
+       "n": 380,
+       "days": 122,
+       "median": 1.0
+      },
+      "C1": {
+       "n": 396,
+       "days": 123,
+       "median": 1.0
+      }
+     },
+     "[1,3)": {
+      "nPairsBin": 120,
+      "nAmbA": 107,
+      "medA": 0.8823529411764706,
+      "B": {
+       "n": 74,
+       "days": 52,
+       "median": 0.875
+      },
+      "C": {
+       "n": 94,
+       "days": 66,
+       "median": 0.875
+      },
+      "C1": {
+       "n": 101,
+       "days": 69,
+       "median": 0.875
+      }
+     },
+     "[3,6)": {
+      "nPairsBin": 49,
+      "nAmbA": 43,
+      "medA": 0.7142857142857143,
+      "B": {
+       "n": 31,
+       "days": 27,
+       "median": 0.6666666666666666
+      },
+      "C": {
+       "n": 36,
+       "days": 32,
+       "median": 0.6833333333333333
+      },
+      "C1": {
+       "n": 37,
+       "days": 33,
+       "median": 0.6666666666666666
+      }
+     },
+     "[6,12)": {
+      "nPairsBin": 80,
+      "nAmbA": 73,
+      "medA": 0.3333333333333333,
+      "B": {
+       "n": 38,
+       "days": 34,
+       "median": 0.2727272727272727
+      },
+      "C": {
+       "n": 53,
+       "days": 48,
+       "median": 0.2777777777777778
+      },
+      "C1": {
+       "n": 54,
+       "days": 49,
+       "median": 0.28174603174603174
+      }
+     },
+     "[12,24)": {
+      "nPairsBin": 83,
+      "nAmbA": 80,
+      "medA": 0.09090909090909091,
+      "B": {
+       "n": 44,
+       "days": 44,
+       "median": 0.0
+      },
+      "C": {
+       "n": 56,
+       "days": 56,
+       "median": 0.0
+      },
+      "C1": {
+       "n": 57,
+       "days": 57,
+       "median": 0.0
+      }
+     },
+     "[24,inf)": {
+      "nPairsBin": 26,
+      "nAmbA": 25,
+      "medA": 0.0,
+      "B": {
+       "n": 10,
+       "days": 10,
+       "median": -0.14090909090909093
+      },
+      "C": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      },
+      "C1": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      }
+     }
+    },
+    "soakFit": {
+     "A": {
+      "bothDefined": 785,
+      "nFit": 607
+     },
+     "B": {
+      "bothDefined": 573,
+      "nFit": 441
+     },
+     "C": {
+      "bothDefined": 684,
+      "nFit": 528
+     }
+    }
+   },
+   "bins": {
+    "[0,1)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 327,
+      "days": 115,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 380,
+      "days": 122,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[1,3)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 74,
+      "days": 52,
+      "supported": true,
+      "shiftPpRaw": 0.7352941176470562,
+      "ci95PpRaw": [
+       -1.7857142857142905,
+       2.335164835164838
+      ],
+      "mdePpRaw": 2.496559432777748,
+      "shiftPp": 0.74,
+      "ci95Pp": [
+       -1.79,
+       2.34
+      ],
+      "mdePp": 2.5,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 94,
+      "days": 66,
+      "supported": true,
+      "shiftPpRaw": 0.7352941176470562,
+      "ci95PpRaw": [
+       -0.7352941176470562,
+       1.7857142857142905
+      ],
+      "mdePpRaw": 1.764621384123083,
+      "shiftPp": 0.74,
+      "ci95Pp": [
+       -0.74,
+       1.79
+      ],
+      "mdePp": 1.76,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[3,6)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 31,
+      "days": 27,
+      "supported": true,
+      "shiftPpRaw": 4.761904761904767,
+      "ci95PpRaw": [
+       0.0,
+       9.480519480519478
+      ],
+      "mdePpRaw": 7.2962184982798775,
+      "shiftPp": 4.76,
+      "ci95Pp": [
+       0.0,
+       9.48
+      ],
+      "mdePp": 7.3,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 36,
+      "days": 32,
+      "supported": true,
+      "shiftPpRaw": 3.0952380952380953,
+      "ci95PpRaw": [
+       0.0,
+       7.017543859649122
+      ],
+      "mdePpRaw": 5.754333892521832,
+      "shiftPp": 3.1,
+      "ci95Pp": [
+       0.0,
+       7.02
+      ],
+      "mdePp": 5.75,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     }
+    },
+    "[6,12)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 38,
+      "days": 34,
+      "supported": true,
+      "shiftPpRaw": 6.0606060606060606,
+      "ci95PpRaw": [
+       1.9047619047619035,
+       14.24242424242424
+      ],
+      "mdePpRaw": 8.96562879071253,
+      "shiftPp": 6.06,
+      "ci95Pp": [
+       1.9,
+       14.24
+      ],
+      "mdePp": 8.97,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     },
+     "C": {
+      "n": 53,
+      "days": 48,
+      "supported": true,
+      "shiftPpRaw": 5.555555555555553,
+      "ci95PpRaw": [
+       1.5448504983388678,
+       10.927892198241015
+      ],
+      "mdePpRaw": 6.879001458589032,
+      "shiftPp": 5.56,
+      "ci95Pp": [
+       1.54,
+       10.93
+      ],
+      "mdePp": 6.88,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[12,24)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 44,
+      "days": 44,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.0,
+       15.604697651174416
+      ],
+      "mdePpRaw": 11.322126535392119,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.0,
+       15.6
+      ],
+      "mdePp": 11.32,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 56,
+      "days": 56,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       1.310861423220979,
+       16.723459928229577
+      ],
+      "mdePpRaw": 11.179638576574742,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       1.31,
+       16.72
+      ],
+      "mdePp": 11.18,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[24,inf)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 10,
+      "days": 10,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     },
+     "C": {
+      "n": 14,
+      "days": 14,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     }
+    }
+   },
+   "tau": {
+    "A": {
+     "nFit": 607,
+     "k": 0.09359017427699577,
+     "decayRateK": 0.09359
+    },
+    "B": {
+     "nFit": 441,
+     "k": 0.10799404695792189,
+     "decayRateK": 0.10799,
+     "drawsKept": 20000,
+     "kShift": 0.01440387268092612,
+     "kShiftCI95": [
+      0.0071,
+      0.02306
+     ],
+     "kShiftCI95Raw": [
+      0.007101335599273726,
+      0.023055288023719544
+     ],
+     "ratio": 0.8666543198444301,
+     "verdictK": "small"
+    },
+    "C": {
+     "nFit": 528,
+     "k": 0.10984464035551353,
+     "decayRateK": 0.10984,
+     "drawsKept": 20000,
+     "kShift": 0.016254466078517757,
+     "kShiftCI95": [
+      0.01034,
+      0.02334
+     ],
+     "kShiftCI95Raw": [
+      0.010342618289042637,
+      0.023341164857075984
+     ],
+     "ratio": 0.8520575382374364,
+     "verdictK": "small"
+    }
+   },
+   "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+   "supportedBBins": [
+    "[0,1)",
+    "[1,3)",
+    "[3,6)",
+    "[6,12)",
+    "[12,24)"
+   ]
+  },
+  "native_s2_20000": {
+   "variant": "native",
+   "seed": 2,
+   "draws": 20000,
+   "stage1": {
+    "nPairs": 785,
+    "bins": {
+     "[0,1)": {
+      "nPairsBin": 427,
+      "nAmbA": 401,
+      "medA": 1.0,
+      "B": {
+       "n": 327,
+       "days": 115,
+       "median": 1.0
+      },
+      "C": {
+       "n": 380,
+       "days": 122,
+       "median": 1.0
+      },
+      "C1": {
+       "n": 396,
+       "days": 123,
+       "median": 1.0
+      }
+     },
+     "[1,3)": {
+      "nPairsBin": 120,
+      "nAmbA": 107,
+      "medA": 0.8823529411764706,
+      "B": {
+       "n": 74,
+       "days": 52,
+       "median": 0.875
+      },
+      "C": {
+       "n": 94,
+       "days": 66,
+       "median": 0.875
+      },
+      "C1": {
+       "n": 101,
+       "days": 69,
+       "median": 0.875
+      }
+     },
+     "[3,6)": {
+      "nPairsBin": 49,
+      "nAmbA": 43,
+      "medA": 0.7142857142857143,
+      "B": {
+       "n": 31,
+       "days": 27,
+       "median": 0.6666666666666666
+      },
+      "C": {
+       "n": 36,
+       "days": 32,
+       "median": 0.6833333333333333
+      },
+      "C1": {
+       "n": 37,
+       "days": 33,
+       "median": 0.6666666666666666
+      }
+     },
+     "[6,12)": {
+      "nPairsBin": 80,
+      "nAmbA": 73,
+      "medA": 0.3333333333333333,
+      "B": {
+       "n": 38,
+       "days": 34,
+       "median": 0.2727272727272727
+      },
+      "C": {
+       "n": 53,
+       "days": 48,
+       "median": 0.2777777777777778
+      },
+      "C1": {
+       "n": 54,
+       "days": 49,
+       "median": 0.28174603174603174
+      }
+     },
+     "[12,24)": {
+      "nPairsBin": 83,
+      "nAmbA": 80,
+      "medA": 0.09090909090909091,
+      "B": {
+       "n": 44,
+       "days": 44,
+       "median": 0.0
+      },
+      "C": {
+       "n": 56,
+       "days": 56,
+       "median": 0.0
+      },
+      "C1": {
+       "n": 57,
+       "days": 57,
+       "median": 0.0
+      }
+     },
+     "[24,inf)": {
+      "nPairsBin": 26,
+      "nAmbA": 25,
+      "medA": 0.0,
+      "B": {
+       "n": 10,
+       "days": 10,
+       "median": -0.14090909090909093
+      },
+      "C": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      },
+      "C1": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      }
+     }
+    },
+    "soakFit": {
+     "A": {
+      "bothDefined": 785,
+      "nFit": 607
+     },
+     "B": {
+      "bothDefined": 573,
+      "nFit": 441
+     },
+     "C": {
+      "bothDefined": 684,
+      "nFit": 528
+     }
+    }
+   },
+   "bins": {
+    "[0,1)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 327,
+      "days": 115,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 380,
+      "days": 122,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[1,3)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 74,
+      "days": 52,
+      "supported": true,
+      "shiftPpRaw": 0.7352941176470562,
+      "ci95PpRaw": [
+       -1.7857142857142905,
+       2.481389578163773
+      ],
+      "mdePpRaw": 2.489252345612895,
+      "shiftPp": 0.74,
+      "ci95Pp": [
+       -1.79,
+       2.48
+      ],
+      "mdePp": 2.49,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 94,
+      "days": 66,
+      "supported": true,
+      "shiftPpRaw": 0.7352941176470562,
+      "ci95PpRaw": [
+       -0.7352941176470562,
+       1.7857142857142905
+      ],
+      "mdePpRaw": 1.7493180154315444,
+      "shiftPp": 0.74,
+      "ci95Pp": [
+       -0.74,
+       1.79
+      ],
+      "mdePp": 1.75,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[3,6)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 31,
+      "days": 27,
+      "supported": true,
+      "shiftPpRaw": 4.761904761904767,
+      "ci95PpRaw": [
+       0.0,
+       9.48051948051949
+      ],
+      "mdePpRaw": 7.341749397325857,
+      "shiftPp": 4.76,
+      "ci95Pp": [
+       0.0,
+       9.48
+      ],
+      "mdePp": 7.34,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 36,
+      "days": 32,
+      "supported": true,
+      "shiftPpRaw": 3.0952380952380953,
+      "ci95PpRaw": [
+       0.0,
+       7.017543859649122
+      ],
+      "mdePpRaw": 5.754372003699949,
+      "shiftPp": 3.1,
+      "ci95Pp": [
+       0.0,
+       7.02
+      ],
+      "mdePp": 5.75,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     }
+    },
+    "[6,12)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 38,
+      "days": 34,
+      "supported": true,
+      "shiftPpRaw": 6.0606060606060606,
+      "ci95PpRaw": [
+       1.9047619047619035,
+       13.975230304725287
+      ],
+      "mdePpRaw": 8.91798613262464,
+      "shiftPp": 6.06,
+      "ci95Pp": [
+       1.9,
+       13.98
+      ],
+      "mdePp": 8.92,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     },
+     "C": {
+      "n": 53,
+      "days": 48,
+      "supported": true,
+      "shiftPpRaw": 5.555555555555553,
+      "ci95PpRaw": [
+       1.4835164835164893,
+       10.93628593628594
+      ],
+      "mdePpRaw": 6.873248440798407,
+      "shiftPp": 5.56,
+      "ci95Pp": [
+       1.48,
+       10.94
+      ],
+      "mdePp": 6.87,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[12,24)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 44,
+      "days": 44,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.0,
+       15.625
+      ],
+      "mdePpRaw": 11.280882299742316,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.0,
+       15.62
+      ],
+      "mdePp": 11.28,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 56,
+      "days": 56,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       1.310861423220979,
+       16.90523488255868
+      ],
+      "mdePpRaw": 11.242465062786968,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       1.31,
+       16.91
+      ],
+      "mdePp": 11.24,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[24,inf)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 10,
+      "days": 10,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     },
+     "C": {
+      "n": 14,
+      "days": 14,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     }
+    }
+   },
+   "tau": {
+    "A": {
+     "nFit": 607,
+     "k": 0.09359017427699577,
+     "decayRateK": 0.09359
+    },
+    "B": {
+     "nFit": 441,
+     "k": 0.10799404695792189,
+     "decayRateK": 0.10799,
+     "drawsKept": 20000,
+     "kShift": 0.01440387268092612,
+     "kShiftCI95": [
+      0.00722,
+      0.02297
+     ],
+     "kShiftCI95Raw": [
+      0.007215616633108519,
+      0.022969723946450887
+     ],
+     "ratio": 0.8666543198444301,
+     "verdictK": "small"
+    },
+    "C": {
+     "nFit": 528,
+     "k": 0.10984464035551353,
+     "decayRateK": 0.10984,
+     "drawsKept": 20000,
+     "kShift": 0.016254466078517757,
+     "kShiftCI95": [
+      0.01041,
+      0.02321
+     ],
+     "kShiftCI95Raw": [
+      0.010410017746395328,
+      0.023214278171205506
+     ],
+     "ratio": 0.8520575382374364,
+     "verdictK": "small"
+    }
+   },
+   "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+   "supportedBBins": [
+    "[0,1)",
+    "[1,3)",
+    "[3,6)",
+    "[6,12)",
+    "[12,24)"
+   ]
+  },
+  "native_s3_20000": {
+   "variant": "native",
+   "seed": 3,
+   "draws": 20000,
+   "stage1": {
+    "nPairs": 785,
+    "bins": {
+     "[0,1)": {
+      "nPairsBin": 427,
+      "nAmbA": 401,
+      "medA": 1.0,
+      "B": {
+       "n": 327,
+       "days": 115,
+       "median": 1.0
+      },
+      "C": {
+       "n": 380,
+       "days": 122,
+       "median": 1.0
+      },
+      "C1": {
+       "n": 396,
+       "days": 123,
+       "median": 1.0
+      }
+     },
+     "[1,3)": {
+      "nPairsBin": 120,
+      "nAmbA": 107,
+      "medA": 0.8823529411764706,
+      "B": {
+       "n": 74,
+       "days": 52,
+       "median": 0.875
+      },
+      "C": {
+       "n": 94,
+       "days": 66,
+       "median": 0.875
+      },
+      "C1": {
+       "n": 101,
+       "days": 69,
+       "median": 0.875
+      }
+     },
+     "[3,6)": {
+      "nPairsBin": 49,
+      "nAmbA": 43,
+      "medA": 0.7142857142857143,
+      "B": {
+       "n": 31,
+       "days": 27,
+       "median": 0.6666666666666666
+      },
+      "C": {
+       "n": 36,
+       "days": 32,
+       "median": 0.6833333333333333
+      },
+      "C1": {
+       "n": 37,
+       "days": 33,
+       "median": 0.6666666666666666
+      }
+     },
+     "[6,12)": {
+      "nPairsBin": 80,
+      "nAmbA": 73,
+      "medA": 0.3333333333333333,
+      "B": {
+       "n": 38,
+       "days": 34,
+       "median": 0.2727272727272727
+      },
+      "C": {
+       "n": 53,
+       "days": 48,
+       "median": 0.2777777777777778
+      },
+      "C1": {
+       "n": 54,
+       "days": 49,
+       "median": 0.28174603174603174
+      }
+     },
+     "[12,24)": {
+      "nPairsBin": 83,
+      "nAmbA": 80,
+      "medA": 0.09090909090909091,
+      "B": {
+       "n": 44,
+       "days": 44,
+       "median": 0.0
+      },
+      "C": {
+       "n": 56,
+       "days": 56,
+       "median": 0.0
+      },
+      "C1": {
+       "n": 57,
+       "days": 57,
+       "median": 0.0
+      }
+     },
+     "[24,inf)": {
+      "nPairsBin": 26,
+      "nAmbA": 25,
+      "medA": 0.0,
+      "B": {
+       "n": 10,
+       "days": 10,
+       "median": -0.14090909090909093
+      },
+      "C": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      },
+      "C1": {
+       "n": 14,
+       "days": 14,
+       "median": -0.09761904761904762
+      }
+     }
+    },
+    "soakFit": {
+     "A": {
+      "bothDefined": 785,
+      "nFit": 607
+     },
+     "B": {
+      "bothDefined": 573,
+      "nFit": 441
+     },
+     "C": {
+      "bothDefined": 684,
+      "nFit": 528
+     }
+    }
+   },
+   "bins": {
+    "[0,1)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 327,
+      "days": 115,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 380,
+      "days": 122,
+      "supported": true,
+      "shiftPpRaw": 0.0,
+      "ci95PpRaw": [
+       0.0,
+       0.0
+      ],
+      "mdePpRaw": 0.0,
+      "shiftPp": 0.0,
+      "ci95Pp": [
+       0.0,
+       0.0
+      ],
+      "mdePp": 0.0,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[1,3)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 74,
+      "days": 52,
+      "supported": true,
+      "shiftPpRaw": 0.7352941176470562,
+      "ci95PpRaw": [
+       -1.7857142857142905,
+       2.2817460317460236
+      ],
+      "mdePpRaw": 2.493473108348555,
+      "shiftPp": 0.74,
+      "ci95Pp": [
+       -1.79,
+       2.28
+      ],
+      "mdePp": 2.49,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     },
+     "C": {
+      "n": 94,
+      "days": 66,
+      "supported": true,
+      "shiftPpRaw": 0.7352941176470562,
+      "ci95PpRaw": [
+       -0.7352941176470562,
+       1.7857142857142905
+      ],
+      "mdePpRaw": 1.7646040412585606,
+      "shiftPp": 0.74,
+      "ci95Pp": [
+       -0.74,
+       1.79
+      ],
+      "mdePp": 1.76,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable"
+     }
+    },
+    "[3,6)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 31,
+      "days": 27,
+      "supported": true,
+      "shiftPpRaw": 4.761904761904767,
+      "ci95PpRaw": [
+       0.0,
+       9.523809523809524
+      ],
+      "mdePpRaw": 7.346576924000989,
+      "shiftPp": 4.76,
+      "ci95Pp": [
+       0.0,
+       9.52
+      ],
+      "mdePp": 7.35,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 36,
+      "days": 32,
+      "supported": true,
+      "shiftPpRaw": 3.0952380952380953,
+      "ci95PpRaw": [
+       0.0,
+       7.021276595744686
+      ],
+      "mdePpRaw": 5.7800898125596465,
+      "shiftPp": 3.1,
+      "ci95Pp": [
+       0.0,
+       7.02
+      ],
+      "mdePp": 5.78,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     }
+    },
+    "[6,12)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 38,
+      "days": 34,
+      "supported": true,
+      "shiftPpRaw": 6.0606060606060606,
+      "ci95PpRaw": [
+       1.9047619047619035,
+       14.05806126050296
+      ],
+      "mdePpRaw": 8.984740218760429,
+      "shiftPp": 6.06,
+      "ci95Pp": [
+       1.9,
+       14.06
+      ],
+      "mdePp": 8.98,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     },
+     "C": {
+      "n": 53,
+      "days": 48,
+      "supported": true,
+      "shiftPpRaw": 5.555555555555553,
+      "ci95PpRaw": [
+       1.5200128338814456,
+       10.805860805860807
+      ],
+      "mdePpRaw": 6.876685365002467,
+      "shiftPp": 5.56,
+      "ci95Pp": [
+       1.52,
+       10.81
+      ],
+      "mdePp": 6.88,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[12,24)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 44,
+      "days": 44,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       0.0,
+       15.625
+      ],
+      "mdePpRaw": 11.489830828901555,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       0.0,
+       15.62
+      ],
+      "mdePp": 11.49,
+      "verdict": "not distinguishable",
+      "word": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     },
+     "C": {
+      "n": 56,
+      "days": 56,
+      "supported": true,
+      "shiftPpRaw": 9.090909090909092,
+      "ci95PpRaw": [
+       1.310861423220979,
+       17.033420025925867
+      ],
+      "mdePpRaw": 11.285644510972752,
+      "shiftPp": 9.09,
+      "ci95Pp": [
+       1.31,
+       17.03
+      ],
+      "mdePp": 11.29,
+      "verdict": "material",
+      "word": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
+     }
+    },
+    "[24,inf)": {
+     "skippedDraws": 0,
+     "nDraws": 20000,
+     "B": {
+      "n": 10,
+      "days": 10,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     },
+     "C": {
+      "n": 14,
+      "days": 14,
+      "supported": false,
+      "verdict": "not estimable at this support",
+      "word": "not estimable at this support"
+     }
+    }
+   },
+   "tau": {
+    "A": {
+     "nFit": 607,
+     "k": 0.09359017427699577,
+     "decayRateK": 0.09359
+    },
+    "B": {
+     "nFit": 441,
+     "k": 0.10799404695792189,
+     "decayRateK": 0.10799,
+     "drawsKept": 20000,
+     "kShift": 0.01440387268092612,
+     "kShiftCI95": [
+      0.00712,
+      0.02287
+     ],
+     "kShiftCI95Raw": [
+      0.007119005985000695,
+      0.022874163410184264
+     ],
+     "ratio": 0.8666543198444301,
+     "verdictK": "small"
+    },
+    "C": {
+     "nFit": 528,
+     "k": 0.10984464035551353,
+     "decayRateK": 0.10984,
+     "drawsKept": 20000,
+     "kShift": 0.016254466078517757,
+     "kShiftCI95": [
+      0.01049,
+      0.02323
+     ],
+     "kShiftCI95Raw": [
+      0.010490988235186398,
+      0.023227971237576497
+     ],
+     "ratio": 0.8520575382374364,
+     "verdictK": "small"
+    }
+   },
+   "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+   "supportedBBins": [
+    "[0,1)",
+    "[1,3)",
+    "[3,6)",
+    "[6,12)",
+    "[12,24)"
+   ]
+  }
+ },
+ "notAudited": []
+}

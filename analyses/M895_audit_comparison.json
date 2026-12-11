@@ -1,0 +1,169 @@
+{
+ "milestone": "M895",
+ "spec": "analyses/M895_spec.md",
+ "native": {
+  "cells": {
+   "matched": 100,
+   "mismatched": 0
+  },
+  "tau": {
+   "matched": 14,
+   "mismatched": 0,
+   "rows": {
+    "A": {
+     "nFit": [
+      607,
+      607
+     ],
+     "decayRateK": [
+      0.09359,
+      0.09359
+     ]
+    },
+    "B": {
+     "nFit": [
+      441,
+      441
+     ],
+     "decayRateK": [
+      0.10799,
+      0.10799
+     ],
+     "kShiftCI95": [
+      [
+       0.00741,
+       0.02315
+      ],
+      [
+       0.00741,
+       0.02315
+      ]
+     ],
+     "kShiftVsA": [
+      0.0144,
+      0.0144
+     ],
+     "ratio": [
+      0.867,
+      0.867
+     ],
+     "verdictK": [
+      "small",
+      "small"
+     ]
+    },
+    "C": {
+     "nFit": [
+      528,
+      528
+     ],
+     "decayRateK": [
+      0.10984,
+      0.10984
+     ],
+     "kShiftCI95": [
+      [
+       0.01033,
+       0.02328
+      ],
+      [
+       0.01033,
+       0.02328
+      ]
+     ],
+     "kShiftVsA": [
+      0.01625,
+      0.01625
+     ],
+     "ratio": [
+      0.852,
+      0.852
+     ],
+     "verdictK": [
+      "small",
+      "small"
+     ]
+    }
+   }
+  },
+  "overall": {
+   "registered": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+   "audit": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+   "equal": true
+  },
+  "stage1Medians": {
+   "matched": 66,
+   "mismatched": 0,
+   "fields": "nAmbA, medA (4 dp), n, days, median (4 dp) for B, C, C1 per bin"
+  }
+ },
+ "variants": {
+  "A_fast_3_2_s42_4000": {
+   "statusCellsMatched": 24,
+   "statusCellsMismatched": 0,
+   "overall": {
+    "bracketExpected": "mixed: material under one set only",
+    "audit": "mixed: material under one set only",
+    "equal": true
+   }
+  },
+  "B_fast_2_1_s42_4000": {
+   "statusCellsMatched": 24,
+   "statusCellsMismatched": 0,
+   "overall": {
+    "bracketExpected": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+    "audit": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+    "equal": true
+   }
+  },
+  "C_slow_2_1_s42_4000": {
+   "statusCellsMatched": 24,
+   "statusCellsMismatched": 0,
+   "overall": {
+    "bracketExpected": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+    "audit": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+    "equal": true
+   }
+  },
+  "D_fast_2_0_s42_4000": {
+   "statusCellsMatched": 24,
+   "statusCellsMismatched": 0,
+   "overall": {
+    "bracketExpected": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+    "audit": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+    "equal": true
+   }
+  }
+ },
+ "tierB": {
+  "native_s1_20000": {
+   "verdictOrWordChanges": [],
+   "verdictKChanges": [],
+   "overallEqualToSeed42": true,
+   "B_6_12_ci": [
+    1.9,
+    14.24
+   ]
+  },
+  "native_s2_20000": {
+   "verdictOrWordChanges": [],
+   "verdictKChanges": [],
+   "overallEqualToSeed42": true,
+   "B_6_12_ci": [
+    1.9,
+    13.98
+   ]
+  },
+  "native_s3_20000": {
+   "verdictOrWordChanges": [],
+   "verdictKChanges": [],
+   "overallEqualToSeed42": true,
+   "B_6_12_ci": [
+    1.9,
+    14.06
+   ]
+  }
+ },
+ "mismatches": [],
+ "seedSensitiveCells": []
+}
