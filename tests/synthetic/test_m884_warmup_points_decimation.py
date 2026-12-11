@@ -12,7 +12,7 @@ import compute_drive_summary_v6 as D
 assert W._bracket({(2, 0): 12, (2, 1): 8, (3, 0): 15, (3, 1): 10, (3, 2): 10}, 10) == 2.0 and W._bracket({(2, 0): None}, 10) is None
 assert W.kind_of("stp|peakC") == "temperature" and W.kind_of("stp|pctCrossed80") == "percent" and W.kind_of("stp|crossedMedianDurMin") == "minutes" and W.kind_of("wp|nPoints") == "supportOnly"
 
-# warmupPoints replica on a hand-built master (skips distance <= 0 and missing maxima; cold flag from T_intake < COLD_START_C)
+# warmupPoints replica on a hand-built master (skips distance <= 0 and missing maxima; third value (HV-battery intake air below 30 C, not an engine cold start) from T_intake < BATTERY_INTAKE_AIR_COLD_C)
 dm = pd.DataFrame({"file": list("abcd"), "distance_km": [3.456, 0.0, 12.0, 2.0], "T_eng_coolant_max": [81.0, 90.0, np.nan, 60.4], "T_intake": [10.0, 5.0, 5.0, np.nan], "duration_s": [600.0, 300.0, 900.0, 420.0], "date": ["2026-01-01"] * 4})
 wp = W.warmup_points(dm)
 assert wp == [[3.46, 81.0, True], [2.0, 60.0, False]], wp

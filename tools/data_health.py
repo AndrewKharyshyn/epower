@@ -106,7 +106,7 @@ def main():
                 "context": "owner report: onset right after the battery-controller software update following the first drive of "
                            "2026-08-24; cause not established from the CSVs; reactivation attempt pending. Raw channel is a constant "
                            "-100 degC from 2026-08-24 10:46:12; the master NaNs it via the lo=-40 bound. Pack sensors 1-4 checked: no "
-                           "evidence of change. Cold-start flag (warmupPoints) maps NaN to False = no data, not warm.",
+                           "evidence of change. The warmupPoints third value (HV-battery intake air below 30 C; not an engine cold start) maps NaN to False, so False means no data or intake air at or above 30 C.",
                 "ref": "CHANGELOG M319"}}
     out["soc_spike"] = soc_spike_block(dm)
     out["last_n"] = a.last

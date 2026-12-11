@@ -301,7 +301,7 @@ CONSTANT_PROVENANCE['CELL_VOLTAGE_WINDOW_V'] = {
              'discloses the pack only as lithium-ion.')}
 MIN_ENGINE_START_S = 2       # min engine-on segment (s) to count as a start (F-08)
 REG_DATE       = "2024-08-07"  # registration; drives calendar age
-COLD_START_C   = 30.0        # engine-coolant "cold start" threshold for warmup
+BATTERY_INTAKE_AIR_COLD_C = 30.0   # HV-battery intake-air (T_intake, the battery cooling air) threshold for the third value of warmupPoints; NOT an engine-coolant or engine cold-start threshold
 WARM_ENGINE_C  = 80.0        # engine-coolant "reached operating temp" threshold (M30 hvc)
 
 # M31 (2026-07-12): distance-domain warm-up curve (Chart 2 rebuild). The old
@@ -1202,16 +1202,16 @@ def category_A(dm, odometer_km=None):
     # ---- cumulative cycle ledgers by calendar day ----
     out.update(_cycle_cumulative_ledgers(dm, dt))
 
-    # ---- warmupPoints [distance_km, T_eng_coolant_max, coldStart<30C] ----
+    # ---- warmupPoints [distance_km, T_eng_coolant_max, intakeAirBelow30C] (third value: the per-drive mean HV-battery intake-air temperature is below 30 C; not an engine cold start; missing intake air maps to False = no data) ----
     wp = []
     for _, r in dm.iterrows():
         if pd.isna(r.get('distance_km')) or pd.isna(r.get('T_eng_coolant_max')) \
            or r['distance_km'] <= 0:            # skip zero-distance diagnostic logs
             continue
-        cold = bool(r.get('T_intake', 99) < COLD_START_C) \
+        intake_below_30c = bool(r.get('T_intake', 99) < BATTERY_INTAKE_AIR_COLD_C) \
             if not pd.isna(r.get('T_intake')) else False
         wp.append([round(float(r['distance_km']), 2),
-                   round(float(r['T_eng_coolant_max']), 0), cold])
+                   round(float(r['T_eng_coolant_max']), 0), intake_below_30c])
     out['warmupPoints'] = wp
 
     # ---- cRatePoints [T1_at_peak_Crate, C-rate at charge peak, class] ----
