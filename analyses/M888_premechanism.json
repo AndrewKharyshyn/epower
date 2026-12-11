@@ -1,0 +1,35 @@
+{
+ "note": "per stratum: share of kept flow samples with a kept speed sample within 1.5 s (thin_frame per column, all phases pooled), measured before the thinned run; the flow-gap premechanism is analyses/M886_premechanism.json",
+ "m886PremechanismSha256": "065e84440f41f7f42f961dd7ac949d377dff6d43f3ce6d150e84ee97087fda93",
+ "m886ResultMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "strata": {
+  "slow": {
+   "f1": {
+    "nFlowSamples": 105642,
+    "shareSpeedAttachedWithin1p5s": 0.99997
+   },
+   "f2": {
+    "nFlowSamples": 105642,
+    "shareSpeedAttachedWithin1p5s": 0.99896
+   },
+   "f3": {
+    "nFlowSamples": 105642,
+    "shareSpeedAttachedWithin1p5s": 0.97866
+   }
+  },
+  "fast": {
+   "f1": {
+    "nFlowSamples": 226188,
+    "shareSpeedAttachedWithin1p5s": 0.9986
+   },
+   "f2": {
+    "nFlowSamples": 226188,
+    "shareSpeedAttachedWithin1p5s": 0.99842
+   },
+   "f3": {
+    "nFlowSamples": 226188,
+    "shareSpeedAttachedWithin1p5s": 0.99702
+   }
+  }
+ }
+}

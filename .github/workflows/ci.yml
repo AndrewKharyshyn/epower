@@ -295,6 +295,7 @@ jobs:
           python tests/synthetic/test_m885_warmup_curve_decimation.py
           python tests/synthetic/test_m886_fuel_warmup_decimation.py
           python tests/synthetic/test_m887_heatsoak_gap_decimation.py
+          python tests/synthetic/test_m888_fuel_states_decimation.py
           python tests/synthetic/test_engine_on_rule_block.py
           python tests/synthetic/test_engine_on_rule_cohort.py
           python tests/synthetic/test_engine_on_wave3_evidence.py
