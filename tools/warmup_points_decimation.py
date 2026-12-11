@@ -27,8 +27,8 @@ def warmup_points(dm):
     for _, r in dm.iterrows():
         if pd.isna(r.get("distance_km")) or pd.isna(r.get("T_eng_coolant_max")) or r["distance_km"] <= 0:
             continue
-        cold = bool(r.get("T_intake", 99) < C.COLD_START_C) if not pd.isna(r.get("T_intake")) else False
-        wp.append([round(float(r["distance_km"]), 2), round(float(r["T_eng_coolant_max"]), 0), cold])
+        intake_below_30c = bool(r.get("T_intake", 99) < C.BATTERY_INTAKE_AIR_COLD_C) if not pd.isna(r.get("T_intake")) else False
+        wp.append([round(float(r["distance_km"]), 2), round(float(r["T_eng_coolant_max"]), 0), intake_below_30c])
     return wp
 
 
