@@ -131,6 +131,21 @@ def r1_check(arrays, block):
     return live == shown, "live %s vs shown %s" % (live, shown)
 
 
+LEAF = "decimationBracket"      # M887: a carried sensitivity leaf written by tools/heatsoak_gap_decimation.py, not part of the registered copy
+
+
+def with_leaf(old_block, block):
+    """M887: the block to write keeps an existing decimationBracket leaf of the stored block (the producer never rewrites it)"""
+    out = copy.deepcopy(block)
+    if isinstance(old_block, dict) and LEAF in old_block:
+        out[LEAF] = copy.deepcopy(old_block[LEAF])
+    return out
+
+
+def without_leaf(stored):
+    return {k: v for k, v in stored.items() if k != LEAF} if isinstance(stored, dict) else stored
+
+
 def splice(block, dry=False, path=None):
     P = path or os.path.join(ROOT, "summary_arrays.json")
     with open(P, encoding="utf-8", newline="") as f:
@@ -140,7 +155,7 @@ def splice(block, dry=False, path=None):
     if not ok:
         raise Stop("R1: displayed set-A 6-12 h median differs from the live heatSoakCarryover (%s)" % msg)
     B = copy.deepcopy(A)
-    B[KEY] = block
+    B[KEY] = with_leaf(A.get(KEY), block)
     if KEY not in (B.get("_artifactStamps") or {}) or (B["_artifactStamps"][KEY] or {}).get("carriedForward") or (B["_artifactStamps"][KEY] or {}).get("corpusHash") != REGISTERED_MASTER:   # M837: a carried stamp is rebuilt as computed on the live master
         import datetime
         old = B["_artifactStamps"].get(KEY)
@@ -179,7 +194,7 @@ def main(argv=None):
         if "--check" in argv:
             with open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8") as f:
                 A = json.load(f)
-            ok = A.get(KEY) == block
+            ok = without_leaf(A.get(KEY)) == block
             print("heatsoak_gap_payload: block %s" % ("present and equal to the registered result" if ok else "MISSING or different"))
             return 0 if ok else 1
         if "--splice" in argv:

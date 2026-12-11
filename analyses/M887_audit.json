@@ -1,0 +1,104 @@
+{
+ "brief": "M887 blind repro: Stage 1 native + Stage 2 claims A-D (values variant)",
+ "endpoint_fix": "first run used a TimedeltaIndex for resample('1s'), which anchors bins at the first timestamp; the definition requires whole clock-second bins (datetime index, midnight-anchored). 194 of 789 native drives differed from M881 native rows before the fix, 0 after.",
+ "stage1_native_match": true,
+ "npairs": 785,
+ "results": {
+  "native": {
+   "bin_6_12": {
+    "n": 80,
+    "S": 43,
+    "D": 22,
+    "nAmbA": 73,
+    "medA": 0.3333,
+    "nAmbB": 38,
+    "medB": 0.2727,
+    "shiftB": 6.06,
+    "nAmbC": 53,
+    "medC": 0.2778,
+    "shiftC": 5.56
+   },
+   "nFitA": 607,
+   "nFitB": 441,
+   "nFitC": 528
+  },
+  "A_fast_3_2": {
+   "bin_6_12": {
+    "n": 80,
+    "S": 43,
+    "D": 22,
+    "nAmbA": 73,
+    "medA": 0.3125,
+    "nAmbB": 38,
+    "medB": 0.2857,
+    "shiftB": 2.68,
+    "nAmbC": 53,
+    "medC": 0.2857,
+    "shiftC": 2.68
+   },
+   "nFitA": 604,
+   "nFitB": 438,
+   "nFitC": 525
+  },
+  "B_fast_2_1": {
+   "bin_6_12": {
+    "n": 80,
+    "S": 43,
+    "D": 22,
+    "nAmbA": 73,
+    "medA": 0.3462,
+    "nAmbB": 38,
+    "medB": 0.2753,
+    "shiftB": 7.09,
+    "nAmbC": 53,
+    "medC": 0.2857,
+    "shiftC": 6.04
+   },
+   "nFitA": 608,
+   "nFitB": 441,
+   "nFitC": 529
+  },
+  "C_slow_2_1": {
+   "bin_6_12": {
+    "n": 80,
+    "S": 43,
+    "D": 22,
+    "nAmbA": 73,
+    "medA": 0.3462,
+    "nAmbB": 38,
+    "medB": 0.2727,
+    "shiftB": 7.34,
+    "nAmbC": 53,
+    "medC": 0.2778,
+    "shiftC": 6.84
+   },
+   "nFitA": 605,
+   "nFitB": 441,
+   "nFitC": 527
+  },
+  "D_fast_2_0": {
+   "bin_6_12": {
+    "n": 80,
+    "S": 43,
+    "D": 22,
+    "nAmbA": 73,
+    "medA": 0.3249,
+    "nAmbB": 38,
+    "medB": 0.2727,
+    "shiftB": 5.22,
+    "nAmbC": 53,
+    "medC": 0.2778,
+    "shiftC": 4.71
+   },
+   "nFitA": 605,
+   "nFitB": 440,
+   "nFitC": 527
+  }
+ },
+ "claims": {
+  "A": "reproduced",
+  "B": "reproduced",
+  "C": "reproduced",
+  "D": "reproduced"
+ }
+}
