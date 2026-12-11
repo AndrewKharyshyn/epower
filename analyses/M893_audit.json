@@ -1,0 +1,13 @@
+{
+ "milestone": "M893",
+ "date": "2026-12-11",
+ "auditor": "analytical-auditor (blind, literal definitions; own code in audit/tmp/m893_audit)",
+ "verdict": "reproduced",
+ "native": {"drives": 796, "never": 51, "censored": 15, "uncensored": 730, "p10": 43.71, "p50": 135.02, "p90": 271.19, "mean": 147.53, "perStratum": "fast 358 (32/5/321), slow 426 (16/10/400), no regime 12 (3/0/9): all equal to the claim"},
+ "models": {"P": {"n": 721, "b": -2.03416}, "S1": {"n": 736, "b": -1.95646}, "S2": {"n": 736, "b": -0.000414}, "S2b": {"n": 785, "b": -0.002394}, "match": "point estimates equal the claim to the printed precision (closed-form OLS)"},
+ "variants": {"fast_4_2": {"channels": "unchanged 489 + 51 no onset in both, later 255, lost 1, created 0", "maxAbsShiftS": 4.307, "share60": 0.0, "P": {"n": 720, "native": -2.03434, "thinned": -1.99064, "change": 0.0437}, "match": true},
+              "slow_3_1": {"channels": "unchanged 487 + 51 no onset in both, later 258, lost 0, created 0", "maxAbsShiftS": 210.603, "share60": 0.00134, "uncToCens": 1, "P": {"n": 721, "native": -2.03416, "thinned": -2.0553, "change": -0.02114}, "match": true}},
+ "bootstrap": {"P": {"est": -2.0342, "ci95": [-2.6622, -1.3367], "scale": 0.3381}, "S1": {"est": -1.9565, "ci95": [-2.5929, -1.2509], "scale": 0.3423}, "match": "interval, scale and estimate equal the claim at the printed precision (same draw order, seed 42)"},
+ "ambiguitiesReported": ["two columns start with the rpm prefix ('(rpm)' and 'x1000 (rpm)'); the plain (rpm) column was used", "drives with no onset in both runs are counted as unchanged by the auditor and as undefined in the claim (51 in both)", "one natively uncensored pair becomes censored under slow f=3 p=1 and is kept with outcome 0 (the audit also gives the estimate without it: -2.04566 native, -2.06736 thinned)"],
+ "notChecked": ["S3 (Weibull AFT) was not reproduced blind", "the 9 other unseen variants were not reproduced blind (two variants only, per the brief)", "the pair table was built with the released helper (predictors are not under audit); followingTimeToFirstStartS comparison was therefore not made by the auditor"]
+}
