@@ -592,6 +592,16 @@ if __name__ == "__main__":
             print("NOTE interDriveCarryover.firstStartDecomposition (M890): basis %s (a carried sensitivity record, recomputed only by an explicit run)" % ("current" if _ok13 else "STALE (master or the accumulator changed since; re-run tools/firststart_decomposition.py before using the record)"))
     except Exception as _ex:
         print("NOTE M890 first-start decomposition record check unreadable: %r" % (_ex,))
+    try:                                                                                # M891: the influence record is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h14
+        _root14 = Path(__file__).resolve().parent
+        _lf14 = (json.loads((_root14 / "summary_arrays.json").read_text(encoding="utf-8")).get("interDriveCarryover") or {}).get("influenceRecord")
+        if _lf14:
+            _b14 = _lf14.get("basis") or {}
+            _ok14 = _b14.get("masterMd5") == _h14.md5((_root14 / "drive_master.csv").read_bytes()).hexdigest() and _b14.get("analyzerSha256") == _h14.sha256((_root14 / "compute_summary_arrays.py").read_bytes()).hexdigest()
+            print("NOTE interDriveCarryover.influenceRecord (M891): basis %s (a carried sensitivity record, recomputed only by an explicit run)" % ("current" if _ok14 else "STALE (master or the accumulator changed since; re-run tools/influence_record.py before using the record)"))
+    except Exception as _ex:
+        print("NOTE M891 influence record check unreadable: %r" % (_ex,))
     print("NOT COVERED at every release: the full-corpus raw -> master replay (on demand: tools/replay_master.py --full); the ML16 columns are a frozen historic fit restored from the published master, and the clean-room refit differs (open item); ML16 determinism is a separate harness.")
     print("RELEASE CHECK " + ("FAILED: " + "; ".join(fails) if fails else "PASSED"))
     sys.exit(1 if fails else 0)

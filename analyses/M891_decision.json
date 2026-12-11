@@ -1,0 +1,18 @@
+{
+ "milestone": "M891",
+ "date": "2026-12-11",
+ "decision": "accept after wording changes",
+ "by": "research-director (Opus)",
+ "ruling": "payload-only sensitivity record; no display, no article use; the 8 escalations (slow OLS sign change in O(C); sign differences of the median, Huber and log1p estimates against OLS) are ruled non-blocking; the blind audit counts as an exact reproduction of the OLS quantities (Stage 1, decomposition, O_rS60, counts, native leverage under the one-shot ranking); median, Huber, log1p and the bootstrap are recorded as not audited; once the wording changes are made a wording review is enough (no new blind audit).",
+ "scientificMeaning": "the changes of the arrivalPmC OLS estimate in slow f=2 and fast f=3 (p=0, p=1) are S60-associated: almost all of dB sits on the 85 / 35 minute-shift pairs and reverting only their outcomes returns O to N(C); fast f=3 p=2 is 'not associated with S60' by a margin of 0.002 (borderline); the slow sign change is specific to OLS (median, Huber and log1p keep the negative sign; other estimands, sign only) and depends heavily on one pair (about 57 percent of dB); the native estimate keeps its sign under leave-one-day-out and under one-shot dfbeta removal up to k = 56; one native pair has a Cook distance of 0.98.",
+ "limits": [
+  "S60 is post hoc and data-chosen (S10 gives nearly the same sets)",
+  "the leverage order is a one-shot ranking; the greedy re-ranked removal is more extreme (audit diagnostic cited by path and sha256)",
+  "thinning cannot show which detection is correct",
+  "one vehicle"
+ ],
+ "followUps": [
+  "the display caveat wording review (M890 follow-up) should also say that the native sign does not depend on single pairs but one pair has a Cook distance near 1",
+  "no thesis use of the first-start statistic until a density-stable definition is pre-registered (stands)"
+ ]
+}
