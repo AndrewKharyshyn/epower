@@ -1,0 +1,18 @@
+{
+ "milestone": "M888",
+ "date": "2026-12-11",
+ "decision": "accept",
+ "by": "research-director (Opus)",
+ "ruling": "payload-only partial bracket; no display, no article use; the 4 escalations (status flips: capLitres2vs10Over2pct false -> true in fast f=3 and slow f=2, pre-stated mechanical; constantPopLast<10or<7days oil-fallback 'not_applicable (n=0)' -> true in variants where the oil-fallback band gains 1-2 trips, support-driven, a FUEL-02 key of the M886 domain) are ruled non-blocking; the blind audit counts as an exact reproduction of the native and per-variant point values (Stage 1 and claims A-C); bootstrap intervals are not bracketed and not audited.",
+ "scientificMeaning": "within the pre-registered partial bracket (fast f=2,3; slow f=2) the all-group speed-state shares move by b <= 0.0014 (stationary 0.03947 native), litres by b 0.14-0.19 L of 277.9, nAnalysis 518, group nTrips and the speed source unchanged; the charging moving litres (db0.1 / 0.5 / 1, hashPass and all) have b 0.54-1.50 L (under 1 percent of 131-182 L) and the fast km check share b 0.0057: reported flags, not escalations (listed in the leaf as flaggedLeaves)",
+ "orderRecord": {
+  "premechanismFileWrittenAt": "2026-12-11T03:01:47",
+  "specFrozenFileWrittenAt": "2026-12-11T03:02:05",
+  "resultFileWrittenAt": "2026-12-11T03:25:28",
+  "note": "file times from the file system; the premechanism file was not edited after the run"
+ },
+ "followUps": [
+  "next ingestion: verify that BOTH fuel leaves (fuelStates, fuelWarmup) survive the carry (docs/open_items.md)",
+  "a bootstrap-inclusive audit before any display"
+ ]
+}

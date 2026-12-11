@@ -560,6 +560,18 @@ if __name__ == "__main__":
             print("NOTE heatSoakGapSensitivity.decimationBracket (M887): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok10 else "STALE (master or the registered result changed since; re-run tools/heatsoak_gap_decimation.py before using the leaf)"))
     except Exception as _ex:
         print("NOTE M887 bracket leaf check unreadable: %r" % (_ex,))
+    try:                                                                                # M888: the fuel speed-state decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h11
+        _root11 = Path(__file__).resolve().parent
+        _lf11 = (json.loads((_root11 / "summary_arrays.json").read_text(encoding="utf-8")).get("fuelStates") or {}).get("decimationBracket")
+        if _lf11:
+            _b11 = _lf11.get("basis") or {}
+            _ok11 = _b11.get("masterMd5") == _h11.md5((_root11 / "drive_master.csv").read_bytes()).hexdigest() and _b11.get("analyzerSha256") == _h11.sha256((_root11 / "tools" / "fuel_analytics2.py").read_bytes()).hexdigest() and _b11.get("reconEngineSha256") == _h11.sha256((_root11 / "recon_engine.py").read_bytes()).hexdigest()
+            print("NOTE fuelStates.decimationBracket (M888): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok11 else "STALE (master or the producer changed since; re-run tools/fuel_states_decimation.py before using the leaf)"))
+        else:
+            print("NOTE fuelStates.decimationBracket (M888): leaf ABSENT (a standalone fuel_analytics2 run drops it; the ingestion carry re-attaches it)")
+    except Exception as _ex:
+        print("NOTE M888 bracket leaf check unreadable: %r" % (_ex,))
     print("NOT COVERED at every release: the full-corpus raw -> master replay (on demand: tools/replay_master.py --full); the ML16 columns are a frozen historic fit restored from the published master, and the clean-room refit differs (open item); ML16 determinism is a separate harness.")
     print("RELEASE CHECK " + ("FAILED: " + "; ".join(fails) if fails else "PASSED"))
     sys.exit(1 if fails else 0)
