@@ -572,6 +572,16 @@ if __name__ == "__main__":
             print("NOTE fuelStates.decimationBracket (M888): leaf ABSENT (a standalone fuel_analytics2 run drops it; the ingestion carry re-attaches it)")
     except Exception as _ex:
         print("NOTE M888 bracket leaf check unreadable: %r" % (_ex,))
+    try:                                                                                # M889: the matched-sensor regression record is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h12
+        _root12 = Path(__file__).resolve().parent
+        _lf12 = (json.loads((_root12 / "summary_arrays.json").read_text(encoding="utf-8")).get("interDriveCarryover") or {}).get("matchedRegression")
+        if _lf12:
+            _b12 = _lf12.get("basis") or {}
+            _ok12 = _b12.get("masterMd5") == _h12.md5((_root12 / "drive_master.csv").read_bytes()).hexdigest() and _b12.get("analyzerSha256") == _h12.sha256((_root12 / "compute_summary_arrays.py").read_bytes()).hexdigest()
+            print("NOTE interDriveCarryover.matchedRegression (M889): basis %s (a carried sensitivity record, recomputed only by an explicit run)" % ("current" if _ok12 else "STALE (master or the accumulator changed since; re-run tools/interdrive_matched_regression.py before using the record)"))
+    except Exception as _ex:
+        print("NOTE M889 matched-regression record check unreadable: %r" % (_ex,))
     print("NOT COVERED at every release: the full-corpus raw -> master replay (on demand: tools/replay_master.py --full); the ML16 columns are a frozen historic fit restored from the published master, and the clean-room refit differs (open item); ML16 determinism is a separate harness.")
     print("RELEASE CHECK " + ("FAILED: " + "; ".join(fails) if fails else "PASSED"))
     sys.exit(1 if fails else 0)
