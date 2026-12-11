@@ -1,0 +1,17 @@
+{
+ "milestone": "M890",
+ "date": "2026-12-11",
+ "decision": "accept",
+ "by": "research-director (Opus)",
+ "ruling": "payload-only sensitivity record; no display, no article use; the 2 escalations (slow f=2 p=0 and p=1: sign changes of the arrivalPmC estimate in cells aL, rE, rX, rC, rT, O) are ruled non-blocking; the blind audit counts as an exact reproduction of the channel counts and of the OLS point estimates of the claimed cells (aL differs by 0.0005 from the rounded claim); bootstrap intervals and mixed-effects fits are recorded as not audited.",
+ "scientificMeaning": "the arrivalPmC change in slow f=2 and fast f=3 is trigger-later-dominated under the pre-registered rule; thinning only the later-trigger pairs gives +0.875 / +1.040 (slow) against native -2.188; the t0 component (|aT - N| <= 0.07), earlier triggers (1 pair) and created starts (0) are not material, selection (lost) is secondary; the later-trigger shifts are bimodal (audit diagnostic): most about 1.5 s, a minority by minutes, which takes the thinned outcome far above the native maximum.",
+ "deviations": [
+  "the tail diagnostic of the later-trigger shifts is audit-computed (post hoc), not tool-written; the leaf cites analyses/M890_audit.json by path and sha256 and retypes no numbers",
+  "the M883 counts of 223 earlier / 89 later went by the outcome direction (they absorb t0-only shifts) and are not trigger channels (recorded in the CHANGELOG)"
+ ],
+ "followUps": [
+  "new analysis (pre-registered): leverage / influence of the minute-scale pairs on arrivalPmC (dfbeta / Cook's distance; refits dropping the pairs with a shift above 60 s, log outcome, or Huber / median regression)",
+  "new analysis: a first-start definition that holds up under sparser sampling, pre-registered, before any thesis use of the first-start timing statistic",
+  "display caveat milestone (wording review only): the displayed regressionModel mixes the two logger cadences, its outcome depends on sample density and its sign is not stable under slow thinning; the displayed value is unchanged"
+ ]
+}
