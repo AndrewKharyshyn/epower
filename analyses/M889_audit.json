@@ -1,0 +1,146 @@
+{
+ "stage1": {
+  "n_pairs": 785,
+  "n": 725,
+  "coef": [
+   -69.1491,
+   -2.1884,
+   0.4712,
+   4.4324
+  ],
+  "n_days": 149,
+  "n_drives": 796
+ },
+ "slow_2_1": {
+  "common_n": 638,
+  "cells": {
+   "N": {
+    "n": 638,
+    "arrivalPmC": -2.0704,
+    "all": [
+     -77.169,
+     -2.0704,
+     0.4608,
+     4.5021
+    ]
+   },
+   "Ppm": {
+    "n": 638,
+    "arrivalPmC": -2.0609,
+    "all": [
+     -77.2635,
+     -2.0609,
+     0.4663,
+     4.4996
+    ]
+   },
+   "O": {
+    "n": 638,
+    "arrivalPmC": 1.7044,
+    "all": [
+     -200.5156,
+     1.7044,
+     1.0424,
+     5.7586
+    ]
+   },
+   "T": {
+    "n": 638,
+    "arrivalPmC": 1.8705,
+    "all": [
+     -208.42,
+     1.8705,
+     1.0567,
+     5.8239
+    ]
+   },
+   "Nm": {
+    "n": 638,
+    "arrivalPmC": -2.0563,
+    "all": [
+     -77.4195,
+     -2.0563,
+     0.4597,
+     4.5045
+    ]
+   },
+   "Pm": {
+    "n": 638,
+    "arrivalPmC": -2.0591,
+    "all": [
+     -77.2661,
+     -2.0591,
+     0.4626,
+     4.503
+    ]
+   }
+  }
+ },
+ "fast_3_1": {
+  "common_n": 686,
+  "cells": {
+   "N": {
+    "n": 686,
+    "arrivalPmC": -2.4438,
+    "all": [
+     -47.8686,
+     -2.4438,
+     0.4374,
+     4.1992
+    ]
+   },
+   "Ppm": {
+    "n": 686,
+    "arrivalPmC": -2.4708,
+    "all": [
+     -46.8442,
+     -2.4708,
+     0.4353,
+     4.1913
+    ]
+   },
+   "O": {
+    "n": 686,
+    "arrivalPmC": -4.2263,
+    "all": [
+     -19.6323,
+     -4.2263,
+     0.2835,
+     4.7079
+    ]
+   },
+   "T": {
+    "n": 686,
+    "arrivalPmC": -4.274,
+    "all": [
+     -17.8182,
+     -4.274,
+     0.2797,
+     4.6939
+    ]
+   },
+   "Nm": {
+    "n": 686,
+    "arrivalPmC": -2.4597,
+    "all": [
+     -47.4315,
+     -2.4597,
+     0.435,
+     4.1992
+    ]
+   },
+   "Pm": {
+    "n": 686,
+    "arrivalPmC": -2.4589,
+    "all": [
+     -47.4813,
+     -2.4589,
+     0.4352,
+     4.1998
+    ]
+   }
+  }
+ },
+ "verdict": "reproduced",
+ "notes": "Native endpoints reconcile with M881 native rows 789/789 (0 diffs pm_start, pm_end). Stage1 and all 12 Stage2 cells match claims to 4 dp. Ambiguities resolved: sensor range clip [-40,80] applied before binning (not in brief; native reconciles); pair order by start time, gap = start_b - end_a from master date/time; day = b date; day wrap on raw time; fast/slow thinning on pack sensors and rpm only affects thinned-stratum files; Nm/Pm common set drops stratum files without matched sensor (none changed n)."
+}

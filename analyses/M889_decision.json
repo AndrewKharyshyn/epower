@@ -1,0 +1,13 @@
+{
+ "milestone": "M889",
+ "date": "2026-12-11",
+ "decision": "accept",
+ "by": "research-director (Opus)",
+ "ruling": "payload-only sensitivity record; no display, no article use; the 2 escalations (slow variants: sign and interval-exclusion changes of the arrivalPmC estimate in cells O, T, PmO, i.e. the M883 sign change) are ruled non-blocking; the blind audit counts as an exact reproduction of the OLS point estimates (Stage 1 and 12 cells, slow f=2 p=1 and fast f=3 p=1, to 4 dp); bootstrap intervals and mixed-effects fits are recorded as not audited.",
+ "scientificMeaning": "under the pre-registered rule the slow f=2 sign change (N -2.02 / -2.07 on the common set -> T +1.64 / +1.87) is outcome-led (dO +3.67 / +3.77); predictor-only change 0 at p=0 by construction and 0.0095 at p=1; matched-sensor composition under 0.02; selection +0.16 / +0.12; fast f=3 also moves materially (dO -1.78 to -2.22) without sign or interval change; fast f=2 shows no material change.",
+ "followUps": [
+  "separate new-analysis milestone: decompose the outcome change into first-start detected earlier / lost / later per stratum (payload-only)",
+  "separate wording review: the displayed regressionModel mixes logger cadences and its outcome is cadence-sensitive (display caveat; a dashboard content change; the displayed value is unchanged by M889)",
+  "future cadence-sensitivity specs: add a magnitude flag (|dT| >= k x bootScale) alongside sign and interval"
+ ]
+}
