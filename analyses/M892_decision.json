@@ -1,0 +1,13 @@
+{
+ "milestone": "M892",
+ "date": "2026-12-11",
+ "decision": "accept",
+ "by": "research-director (Opus)",
+ "ruling": "payload-only method record; no display, no article use; no thesis use of the first-start statistic; the blind audit counts as an exact reproduction of the native and per-variant channel counts, shift shares and OLS estimates (no bootstrap: the own scales of D1, D3, D4 were not reproduced blind, only the D0 scale is anchored to 0.3914); the outcome is recorded as: no candidate met all pre-registered thinning criteria (fast f=2,3; slow f=2); D1-D3 missed only criterion (iv) in slow f=2 p=1 by one drive of 745; D4 missed (iv) with 2 drives and (iii); nothing was retuned.",
+ "scientificMeaning": "D1-D3 (first engine-on sample after logging start, level rules) meet all four criteria in 6 of 7 variants (max shift 1.7-8.7 s) and miss the tail criterion in slow f=2 p=1 because of one lone one-sample burst; D4 (start event after an observed off run, D0 meaning) misses the tail (2 drives, max 507 s: thinning drops the first sample of the off run) and the coefficient criterion (-0.111 against 0.0859); D0 (positive control) fails in 5 of 7 variants as expected.",
+ "followUps": [
+  "OWNER DECISION first: which meaning of first start the thesis needs (time from logging start to engine on, or a start event after an observed off period); no new candidate milestone before that answer",
+  "if start-event meaning: at most one new pre-registered milestone (persistence or a D4 run start that survives a dropped first sample), labelled post hoc and checked on thinnings not seen yet (f=4, other phases) or on drives after the next ingestion",
+  "if level meaning: treat outcome 0 as censored, not as 0 s"
+ ]
+}
