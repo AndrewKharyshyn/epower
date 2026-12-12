@@ -1,0 +1,259 @@
+{
+ "milestone": "M900",
+ "source": "assembled from the blind auditor's files (audit/tmp/m900_sandbox/work, git-ignored); the per-file bin sums (bins_<run>.csv) and the auditor's script are not included",
+ "claims": {
+  "native": {
+   "0-20": {
+    "distKm": 356.5,
+    "distKm_unr": "356.5215469444445",
+    "nDrives": 566
+   },
+   "20-60": {
+    "distKm": 1984.4,
+    "distKm_unr": "1984.4164730555538",
+    "nDrives": 562
+   },
+   "60-90": {
+    "distKm": 1341.9,
+    "distKm_unr": "1341.9124038888885",
+    "nDrives": 145
+   },
+   "90-120": {
+    "distKm": 925.6,
+    "distKm_unr": "925.6219913888887",
+    "nDrives": 79
+   },
+   "120+": {
+    "distKm": 25.5,
+    "distKm_unr": "25.470662222222217",
+    "nDrives": 24
+   }
+  },
+  "fast_2_0": {
+   "0-20": {
+    "distKm": 356.5,
+    "distKm_unr": "356.5259050000001",
+    "nDrives": 566
+   },
+   "20-60": {
+    "distKm": 1983.5,
+    "distKm_unr": "1983.4680377777772",
+    "nDrives": 562
+   },
+   "60-90": {
+    "distKm": 1342.5,
+    "distKm_unr": "1342.5042747222221",
+    "nDrives": 145
+   },
+   "90-120": {
+    "distKm": 925.3,
+    "distKm_unr": "925.2629727777777",
+    "nDrives": 78
+   },
+   "120+": {
+    "distKm": 25.4,
+    "distKm_unr": "25.41326361111111",
+    "nDrives": 24
+   }
+  },
+  "fast_2_1": {
+   "0-20": {
+    "distKm": 356.3,
+    "distKm_unr": "356.26085805555556",
+    "nDrives": 566
+   },
+   "20-60": {
+    "distKm": 1984.7,
+    "distKm_unr": "1984.7223538888863",
+    "nDrives": 562
+   },
+   "60-90": {
+    "distKm": 1341.4,
+    "distKm_unr": "1341.3916958333332",
+    "nDrives": 145
+   },
+   "90-120": {
+    "distKm": 925.5,
+    "distKm_unr": "925.4793230555554",
+    "nDrives": 79
+   },
+   "120+": {
+    "distKm": 25.5,
+    "distKm_unr": "25.5109825",
+    "nDrives": 24
+   }
+  },
+  "fast_3_0": {
+   "0-20": {
+    "distKm": 356.5,
+    "distKm_unr": "356.5332472222222",
+    "nDrives": 566
+   },
+   "20-60": {
+    "distKm": 1981.8,
+    "distKm_unr": "1981.782726111112",
+    "nDrives": 562
+   },
+   "60-90": {
+    "distKm": 1340.1,
+    "distKm_unr": "1340.149000833334",
+    "nDrives": 145
+   },
+   "90-120": {
+    "distKm": 924.1,
+    "distKm_unr": "924.1304005555554",
+    "nDrives": 79
+   },
+   "120+": {
+    "distKm": 25.6,
+    "distKm_unr": "25.562254444444438",
+    "nDrives": 24
+   }
+  },
+  "fast_3_1": {
+   "0-20": {
+    "distKm": 355.8,
+    "distKm_unr": "355.83454222222207",
+    "nDrives": 566
+   },
+   "20-60": {
+    "distKm": 1981.8,
+    "distKm_unr": "1981.7763866666678",
+    "nDrives": 562
+   },
+   "60-90": {
+    "distKm": 1341.7,
+    "distKm_unr": "1341.703280277778",
+    "nDrives": 144
+   },
+   "90-120": {
+    "distKm": 923.5,
+    "distKm_unr": "923.5243072222221",
+    "nDrives": 78
+   },
+   "120+": {
+    "distKm": 25.2,
+    "distKm_unr": "25.196840833333333",
+    "nDrives": 24
+   }
+  },
+  "fast_3_2": {
+   "0-20": {
+    "distKm": 355.5,
+    "distKm_unr": "355.5334888888887",
+    "nDrives": 566
+   },
+   "20-60": {
+    "distKm": 1982.3,
+    "distKm_unr": "1982.2686172222218",
+    "nDrives": 562
+   },
+   "60-90": {
+    "distKm": 1340.6,
+    "distKm_unr": "1340.5506041666667",
+    "nDrives": 145
+   },
+   "90-120": {
+    "distKm": 924.2,
+    "distKm_unr": "924.1708524999996",
+    "nDrives": 78
+   },
+   "120+": {
+    "distKm": 25.6,
+    "distKm_unr": "25.55676638888889",
+    "nDrives": 24
+   }
+  },
+  "slow_2_0": {
+   "0-20": {
+    "distKm": 355.5,
+    "distKm_unr": "355.52834166666696",
+    "nDrives": 566
+   },
+   "20-60": {
+    "distKm": 1983.2,
+    "distKm_unr": "1983.1746424999988",
+    "nDrives": 562
+   },
+   "60-90": {
+    "distKm": 1341.3,
+    "distKm_unr": "1341.348301111111",
+    "nDrives": 145
+   },
+   "90-120": {
+    "distKm": 924.8,
+    "distKm_unr": "924.8051763888889",
+    "nDrives": 79
+   },
+   "120+": {
+    "distKm": 25.4,
+    "distKm_unr": "25.44846472222222",
+    "nDrives": 24
+   }
+  },
+  "slow_2_1": {
+   "0-20": {
+    "distKm": 356.5,
+    "distKm_unr": "356.5057727777778",
+    "nDrives": 566
+   },
+   "20-60": {
+    "distKm": 1981.6,
+    "distKm_unr": "1981.6181913888872",
+    "nDrives": 562
+   },
+   "60-90": {
+    "distKm": 1339.7,
+    "distKm_unr": "1339.7287391666662",
+    "nDrives": 145
+   },
+   "90-120": {
+    "distKm": 921.6,
+    "distKm_unr": "921.5640155555556",
+    "nDrives": 79
+   },
+   "120+": {
+    "distKm": 25.4,
+    "distKm_unr": "25.385245277777774",
+    "nDrives": 24
+   }
+  }
+ },
+ "notes": {
+  "skipped": [],
+  "stop": [],
+  "readings": [
+   "Thinning counter k numbers non-missing numeric cells in file row order (not time order).",
+   "Missing speed column in a file (if any, listed) => all speed missing.",
+   "Per-file bin km for non-contributing bins written as 0.0 with contributes=0; included in float accumulation (adds 0.0, no effect).",
+   "Rollover: step < -12h strictly backward adds one day cumulatively; applied only if one calendar date among parsed times.",
+   "Tie/nearest: backward chosen when t-t_back <= t_fwd-t; exact-time match gives backward (same row).",
+   "Regime strata taken by exact file name from cadence_regime.csv regime column; files absent => never thinned."
+  ],
+  "fallback_parse": [],
+  "no_speed_col": [],
+  "missing_regime": [],
+  "versions": {
+   "pandas": "3.0.2",
+   "numpy": "2.4.4",
+   "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  }
+ },
+ "manifest": {
+  "utc": "2026-12-12T19:32:26.754294+00:00",
+  "sha256": {
+   "bins_fast_2_0.csv": "9baa88bba11936d236d0cfc4776306e1f4bccc22b77a62924b9f0ece3991cef4",
+   "bins_fast_2_1.csv": "f062b6eeb19c30219e0f30e458956d57f7da835739f63a320f3de6dfc6d0e5ae",
+   "bins_fast_3_0.csv": "e0a0dfc68666dceb884cf7e9e2face73d13e3ad7d7ec41f61d619f52bf7d1420",
+   "bins_fast_3_1.csv": "a387cba0cebd113cd41049df277ba3a18269c63bb37c05c453a65c109c62ab92",
+   "bins_fast_3_2.csv": "17c50b4ed185e0cf0c969b09d8b3092670d725ad0c7384d5639626d5fec420f9",
+   "bins_native.csv": "aeac9ef730da2ab219a46d39f8fb69867b7d61f0f357fe539e84d3a1ce3e7657",
+   "bins_slow_2_0.csv": "66baf7b0852c079fed984e783376fc6ebc5d49d9ce57967f69b38452b119a811",
+   "bins_slow_2_1.csv": "be91a6f0762d17a83c41d8b71cbfa8a3f2d6ad9aa472da2291ff7ced90d0641e",
+   "claims.json": "e640aedd288b1800cafd628917cba055f600db7d98e967460ca5da07aef82ee0",
+   "m900_audit.py": "c816b35fe8c2745f8aa217449c822510d21c3d2d901b44ec5f8bb5eb96acbea1",
+   "notes.json": "779e7b2cc7313c9023da9ad7041ae1f5fa4e431df4128edf096abc16617e7ffb",
+   "run.log": "91c75d2782e05ebfdca0ee3799a0c2b282352c10dc5ab8eded962f66cd989856"
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "milestone": "M900",
+ "tierA": {
+  "matched": 80,
+  "mismatch": [],
+  "boundary": [],
+  "notAudited": [],
+  "missing": [],
+  "extra": [],
+  "definitionGap": []
+ },
+ "nMismatch": 0,
+ "nBoundary": 0,
+ "nDefinitionGap": 0,
+ "unroundedDifference": {
+  "max": 0.0,
+  "nValues": 40,
+  "byValue": {
+   "fast_2_0/0-20/distKm_unr": 0.0,
+   "fast_2_0/120+/distKm_unr": 0.0,
+   "fast_2_0/20-60/distKm_unr": 0.0,
+   "fast_2_0/60-90/distKm_unr": 0.0,
+   "fast_2_0/90-120/distKm_unr": 0.0,
+   "fast_2_1/0-20/distKm_unr": 0.0,
+   "fast_2_1/120+/distKm_unr": 0.0,
+   "fast_2_1/20-60/distKm_unr": 0.0,
+   "fast_2_1/60-90/distKm_unr": 0.0,
+   "fast_2_1/90-120/distKm_unr": 0.0,
+   "fast_3_0/0-20/distKm_unr": 0.0,
+   "fast_3_0/120+/distKm_unr": 0.0,
+   "fast_3_0/20-60/distKm_unr": 0.0,
+   "fast_3_0/60-90/distKm_unr": 0.0,
+   "fast_3_0/90-120/distKm_unr": 0.0,
+   "fast_3_1/0-20/distKm_unr": 0.0,
+   "fast_3_1/120+/distKm_unr": 0.0,
+   "fast_3_1/20-60/distKm_unr": 0.0,
+   "fast_3_1/60-90/distKm_unr": 0.0,
+   "fast_3_1/90-120/distKm_unr": 0.0,
+   "fast_3_2/0-20/distKm_unr": 0.0,
+   "fast_3_2/120+/distKm_unr": 0.0,
+   "fast_3_2/20-60/distKm_unr": 0.0,
+   "fast_3_2/60-90/distKm_unr": 0.0,
+   "fast_3_2/90-120/distKm_unr": 0.0,
+   "native/0-20/distKm_unr": 0.0,
+   "native/120+/distKm_unr": 0.0,
+   "native/20-60/distKm_unr": 0.0,
+   "native/60-90/distKm_unr": 0.0,
+   "native/90-120/distKm_unr": 0.0,
+   "slow_2_0/0-20/distKm_unr": 0.0,
+   "slow_2_0/120+/distKm_unr": 0.0,
+   "slow_2_0/20-60/distKm_unr": 0.0,
+   "slow_2_0/60-90/distKm_unr": 0.0,
+   "slow_2_0/90-120/distKm_unr": 0.0,
+   "slow_2_1/0-20/distKm_unr": 0.0,
+   "slow_2_1/120+/distKm_unr": 0.0,
+   "slow_2_1/20-60/distKm_unr": 0.0,
+   "slow_2_1/60-90/distKm_unr": 0.0,
+   "slow_2_1/90-120/distKm_unr": 0.0
+  }
+ },
+ "perFileBin": {
+  "native": {
+   "nFilesAuditor": 566,
+   "nFilesTool": 566,
+   "filesOnlyAuditor": [],
+   "filesOnlyTool": [],
+   "maxAbsDiffPerFileBin": 0.0,
+   "nOver1e9": 0,
+   "contributeFlips": 0
+  },
+  "fast_2_0": {
+   "nFilesAuditor": 566,
+   "nFilesTool": 566,
+   "filesOnlyAuditor": [],
+   "filesOnlyTool": [],
+   "maxAbsDiffPerFileBin": 0.0,
+   "nOver1e9": 0,
+   "contributeFlips": 0
+  },
+  "fast_2_1": {
+   "nFilesAuditor": 566,
+   "nFilesTool": 566,
+   "filesOnlyAuditor": [],
+   "filesOnlyTool": [],
+   "maxAbsDiffPerFileBin": 0.0,
+   "nOver1e9": 0,
+   "contributeFlips": 0
+  },
+  "fast_3_0": {
+   "nFilesAuditor": 566,
+   "nFilesTool": 566,
+   "filesOnlyAuditor": [],
+   "filesOnlyTool": [],
+   "maxAbsDiffPerFileBin": 0.0,
+   "nOver1e9": 0,
+   "contributeFlips": 0
+  },
+  "fast_3_1": {
+   "nFilesAuditor": 566,
+   "nFilesTool": 566,
+   "filesOnlyAuditor": [],
+   "filesOnlyTool": [],
+   "maxAbsDiffPerFileBin": 0.0,
+   "nOver1e9": 0,
+   "contributeFlips": 0
+  },
+  "fast_3_2": {
+   "nFilesAuditor": 566,
+   "nFilesTool": 566,
+   "filesOnlyAuditor": [],
+   "filesOnlyTool": [],
+   "maxAbsDiffPerFileBin": 0.0,
+   "nOver1e9": 0,
+   "contributeFlips": 0
+  },
+  "slow_2_0": {
+   "nFilesAuditor": 566,
+   "nFilesTool": 566,
+   "filesOnlyAuditor": [],
+   "filesOnlyTool": [],
+   "maxAbsDiffPerFileBin": 0.0,
+   "nOver1e9": 0,
+   "contributeFlips": 0
+  },
+  "slow_2_1": {
+   "nFilesAuditor": 566,
+   "nFilesTool": 566,
+   "filesOnlyAuditor": [],
+   "filesOnlyTool": [],
+   "maxAbsDiffPerFileBin": 0.0,
+   "nOver1e9": 0,
+   "contributeFlips": 0
+  }
+ },
+ "files": {
+  "claims": "e640aedd288b1800cafd628917cba055f600db7d98e967460ca5da07aef82ee0",
+  "result": "2d85f826f76331ef08def577dc28fbfab8dad36945f91ee5bd9e6be9c80379b3"
+ }
+}

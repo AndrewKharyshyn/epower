@@ -1,0 +1,102 @@
+{
+ "milestone": "M900",
+ "family": "N-11 family 5 follow-up of M879 / M899",
+ "block": "generatorTractionRecon sensitivity / simultaneity / speedSplit, leaf decimationBracketFamily",
+ "decision": "accept with conditions C1-C7 (all applied)",
+ "specSha256Rev2": "d013baa05fd42da92450e36da6e6864944ce69edbdce83e3a1664c511a88885f",
+ "resultSha256": "2d85f826f76331ef08def577dc28fbfab8dad36945f91ee5bd9e6be9c80379b3",
+ "auditSha256": "89c01378ced86d2b43cef426287e0e570123a55218d9aa9a700d645b705505b6",
+ "comparisonSha256": "a4c1c50e40df4edfff72cf4c9b51be467feef2603a0809da42e76661d3806c1d",
+ "negativeControlSha256": "08cd99219706779b226cb27d378d857433f3fad1ff5955390ffbad9d6f66560a",
+ "tieCheckSha256": "86e3e7070118ccf7c0bcd8d9248911bb0d1e63bde335bdb2ed7998dcfb626f13",
+ "gates": {
+  "G1": "true (wrapped f = 1 forced through the conversion path equals native on every leaf and per-drive diagnostic; interception counters equal the load_drive reads in all four producer passes; validation 566 of 566)",
+  "G2": "true (native equals the stored sensitivity, simultaneity and speedSplit blocks exactly; counts 566 drives / 98 days; validation 566 of 566)",
+  "G3": "0 differences against the M879 corpus leaves (reported, not a stop)",
+  "partition": "true (accounting identity, shares sum within 0.2, MC values restored in all nine runs)",
+  "escalations": 2
+ },
+ "audit": {
+  "independentlyReproduced": "speedSplit distKm and nDrives per bin for native and 7 variants: 80 values matched, 0 mismatch, 0 rounding-boundary, 0 missing, 0 extra, 0 not audited; unrounded bin totals and per-file-bin sums differ by exactly 0.0; 0 contribute flips; pandas 3.0.2 / numpy 2.4.4 equal to the tool's",
+  "gateCheckedOnly": "every sensitivity and simultaneity leaf and the speedSplit generator, battery and fGen leaves (G1, G2, G3, partition)",
+  "negativeControl": "10 of 10 mutations flagged, unmutated case clean (written before the auditor was dispatched)",
+  "comparatorNote": "the auditor wrote distKm_unr as a decimal string (the brief asked for repr precision); the comparator reads it as that float; no auditor change and no rerun"
+ },
+ "flaggedLeaves": {
+  "fast": 13,
+  "slow": 8
+ },
+ "lowSupportUnits": {
+  "fast": {
+   "blocks": [],
+   "simultaneityTypes": [
+    "mixed_highway",
+    "highway"
+   ],
+   "speedSplitBins": []
+  },
+  "slow": {
+   "blocks": [],
+   "simultaneityTypes": [
+    "mixed_highway",
+    "mixed",
+    "highway"
+   ],
+   "speedSplitBins": [
+    "120+"
+   ]
+  }
+ },
+ "escalationsAsFound": [
+  {
+   "stratum": "fast",
+   "leaf": "speedSplit.120+.battery",
+   "native": 4.17,
+   "perVariant": {
+    "2,0": 4.22,
+    "2,1": 4.24,
+    "3,0": 3.86,
+    "3,1": 3.79,
+    "3,2": 4.05
+   },
+   "maxChange": 0.3799999999999999
+  },
+  {
+   "stratum": "slow",
+   "leaf": "speedSplit.0-20.battery",
+   "native": 27.1,
+   "perVariant": {
+    "2,0": 29.1,
+    "2,1": 28.78
+   },
+   "maxChange": 2.0
+  }
+ ],
+ "escalationRulings": {
+  "fast speedSplit.120+.battery": "reported as found: mixed sign across f, 24 native drives / 25.5 km bin; consistent with the pre-stated mechanism, not tested per leaf",
+  "slow speedSplit.0-20.battery": "reported as found: both phases move up; the bin distance moves by at most 1.0 km, so the change sits in the battery energy assigned to the bin; fGen moves by 0.0056 or less (below 0.02)",
+  "both": "spliced as labelled leaves; no refit, no display, no article figure"
+ },
+ "conditions": [
+  "C1 pre-run basis record (both drive_master MD5s, fuel_recon_master sha256, cadence_regime sha256 against the M879 basis) written into the result and the leaf (preRunBasisRecord)",
+  "C2 escalation per-variant values and wording stored in the leaf (escalate[].perVariant, wording) and the CHANGELOG",
+  "C3 bin km labelled whole-drive distance (thinnedStratumWholeDriveKm, dilutionNote)",
+  "C4 only decimationBracketFamily was spliced; the M879 leaf, the M899 leaf and the three stored blocks are byte-identical; master MD5 unchanged",
+  "C5 test_m900 on the CI list, ci_local, encoding guard and the survival test pass",
+  "C6 language gate A2 on the leaf strings and release_check green",
+  "C7 CHANGELOG discloses the comparator-side decimal-string reading and the truncated (16 hex) script hashes"
+ ],
+ "limits": [
+  "battery anchors, offsets, distances, drive types and canonical flags are fixed inputs: a partial bracket",
+  "raw_only basis (139 of 568 staged files match raw_manifest.json)",
+  "sensitivity and simultaneity are gate-checked only, not independently reproduced",
+  "the ten sensitivity axes are not independent evidence and b is not a robustness statement about an axis",
+  "b mostly reflects the fixed 1.5 s tolerance and DT_CAP against the thinned cadence, not vehicle behaviour",
+  "no contrast between strata, blocks or axes"
+ ],
+ "display": "not displayed; no article figure",
+ "followUps": [
+  "gtrClosure bracket (own producer, bootstrap intervals)"
+ ],
+ "needsAndriiSignoff": false
+}

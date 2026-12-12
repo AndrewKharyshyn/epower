@@ -494,6 +494,18 @@ if __name__ == "__main__":
             print("NOTE generatorTractionRecon.decimationBracketCohorts (M899): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok3 else "STALE (master, fuel_recon_master or seasonal_drive_master changed since; re-run tools/gtr_recon_cohort_decimation.py before using the leaf)"))
     except Exception as _ex:
         print("NOTE M899 bracket leaf check unreadable: %r" % (_ex,))
+    try:                                                                                # M900: the sensitivity / simultaneity / speedSplit bracket leaf (sibling of the M879 leaf) is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h4
+        _root4 = Path(__file__).resolve().parent
+        _lf4 = (json.loads((_root4 / "summary_arrays.json").read_text(encoding="utf-8")).get("generatorTractionRecon") or {}).get("decimationBracketFamily")
+        if _lf4:
+            _b4 = _lf4.get("basis") or {}
+            _ok4 = _b4.get("masterMd5") == _h4.md5((_root4 / "drive_master.csv").read_bytes()).hexdigest() and _b4.get("fuelReconMasterSha256") == _h4.sha256((_root4 / "fuel_recon_master.csv").read_bytes()).hexdigest()
+            _g4 = json.loads((_root4 / "summary_arrays.json").read_text(encoding="utf-8")).get("generatorTractionRecon") or {}
+            _ok4 = _ok4 and all(_b4.get("storedBlocksSha256", {}).get(_k) == _h4.sha256(json.dumps(_g4.get(_k), sort_keys=True).encode("utf-8")).hexdigest() for _k in ("sensitivity", "simultaneity", "speedSplit"))
+            print("NOTE generatorTractionRecon.decimationBracketFamily (M900): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok4 else "STALE (master, fuel_recon_master or a stored block changed since; re-run tools/gtr_family_decimation.py before using the leaf)"))
+    except Exception as _ex:
+        print("NOTE M900 bracket leaf check unreadable: %r" % (_ex,))
     try:                                                                                # M880: the SoC-ceiling decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h3
         _root3 = Path(__file__).resolve().parent
