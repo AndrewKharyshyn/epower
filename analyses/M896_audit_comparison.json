@@ -1,0 +1,41 @@
+{
+ "milestone": "M896",
+ "spec": "analyses/M896_spec.md",
+ "tolerance": 1e-05,
+ "matched": {
+  "native": 4042,
+  "A_fast_3_2": 11513,
+  "C_slow_2_1": 11216
+ },
+ "mismatched": {
+  "native": 0,
+  "A_fast_3_2": 0,
+  "C_slow_2_1": 0
+ },
+ "variantLeavesNotInBracketTable": {
+  "A_fast_3_2": 960,
+  "C_slow_2_1": 960
+ },
+ "tierB": {
+  "tierB_seed1": {
+   "cellsWithInterval": 2616,
+   "maxRelativeEndDifferenceVsSeed42": 0.21212,
+   "maxAbsoluteEndDifferenceVsSeed42": 0.12613,
+   "presenceDiffers": 0
+  },
+  "tierB_seed2": {
+   "cellsWithInterval": 2616,
+   "maxRelativeEndDifferenceVsSeed42": 0.15152,
+   "maxAbsoluteEndDifferenceVsSeed42": 0.16573,
+   "presenceDiffers": 0
+  },
+  "tierB_seed3": {
+   "cellsWithInterval": 2616,
+   "maxRelativeEndDifferenceVsSeed42": 0.21212,
+   "maxAbsoluteEndDifferenceVsSeed42": 0.16162,
+   "presenceDiffers": 0
+  }
+ },
+ "mismatches": [],
+ "nMismatches": 0
+}
