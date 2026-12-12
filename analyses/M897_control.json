@@ -1,0 +1,90 @@
+{
+ "milestone": "M897",
+ "control": "R0 native reference vs stored blocks",
+ "excluded": [
+  "fitQuality",
+  "parkingAmbientSensitivity",
+  "publishedRule",
+  "soakFitQuality"
+ ],
+ "fits": {
+  "pack": {
+   "keysCompared": [
+    "fitMethod",
+    "gapBins",
+    "method",
+    "minExcessC",
+    "nPairs",
+    "nPairsAmbient",
+    "soakDecayRateK",
+    "soakDecayRateKCI",
+    "soakHalfLifeCI",
+    "soakHalfLifeH",
+    "soakTauCI",
+    "soakTauCiMethod",
+    "soakTauGapSplit",
+    "soakTauH",
+    "soakTauLeaveOneDay",
+    "soakTauMethodTable",
+    "tauFitIntercept",
+    "tauFitN",
+    "tauFitR2"
+   ],
+   "keysNotInStored": [],
+   "nDifferences": 0,
+   "differences": []
+  },
+  "coolant": {
+   "keysCompared": [
+    "decayRateK",
+    "decayRateKCI",
+    "fitIntercept",
+    "fitMethod",
+    "gapSplit",
+    "halfLifeCI",
+    "leaveOneDay",
+    "methodTable",
+    "nDays",
+    "nfit",
+    "parkingAmbientNote",
+    "r2",
+    "tau",
+    "tauCI",
+    "tauCiMethod"
+   ],
+   "keysNotInStored": [],
+   "nDifferences": 0,
+   "differences": []
+  },
+  "oil": {
+   "keysCompared": [
+    "decayRateK",
+    "decayRateKCI",
+    "fitIntercept",
+    "fitMethod",
+    "gapSplit",
+    "halfLifeCI",
+    "leaveOneDay",
+    "methodTable",
+    "nDays",
+    "nfit",
+    "parkingAmbientNote",
+    "r2",
+    "tau",
+    "tauCI",
+    "tauCiMethod"
+   ],
+   "keysNotInStored": [],
+   "nDifferences": 0,
+   "differences": []
+  }
+ },
+ "equal": true,
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "summaryConfigSha256": "f6ee85674711cef533becd84dc59501d4dfe4f18365da90a6915c1f98bbe32dd",
+ "trajCsvSha256": "d0d9a762aa04c91b1c9e098d4a2c95203627b58ec5e24be215c7081c352e6675",
+ "specSha256": "c4ce607a95d551267037da864d5f877c4f200f685b66c3841031b27be29bcd84",
+ "numpy": "2.4.4",
+ "pandas": "3.0.2",
+ "python": "3.12.10"
+}
