@@ -1,0 +1,85 @@
+{
+ "milestone": "M898",
+ "control": "negative control of the Tier A comparator",
+ "fit": "coolant",
+ "cases": [
+  {
+   "case": "unmutated",
+   "nMismatch": 0,
+   "nBoundary": 0,
+   "nMissing": 0,
+   "nExtra": 0
+  },
+  {
+   "case": "statement text",
+   "nMismatch": 1,
+   "nBoundary": 0,
+   "nMissing": 0,
+   "nExtra": 0
+  },
+  {
+   "case": "null -> value",
+   "nMismatch": 1,
+   "nBoundary": 0,
+   "nMissing": 0,
+   "nExtra": 0
+  },
+  {
+   "case": "value -> null",
+   "nMismatch": 1,
+   "nBoundary": 0,
+   "nMissing": 0,
+   "nExtra": 0
+  },
+  {
+   "case": "count +1",
+   "nMismatch": 1,
+   "nBoundary": 0,
+   "nMissing": 0,
+   "nExtra": 0
+  },
+  {
+   "case": "one unit in the 4th decimal of an interval end (far from the midpoint -> mismatch)",
+   "nMismatch": 1,
+   "nBoundary": 0,
+   "nMissing": 0,
+   "nExtra": 0
+  },
+  {
+   "case": "one unit with the unrounded value on the midpoint (-> boundary)",
+   "nMismatch": 0,
+   "nBoundary": 1,
+   "nMissing": 0,
+   "nExtra": 0
+  },
+  {
+   "case": "deleted key",
+   "nMismatch": 0,
+   "nBoundary": 0,
+   "nMissing": 1,
+   "nExtra": 0
+  },
+  {
+   "case": "added key",
+   "nMismatch": 0,
+   "nBoundary": 0,
+   "nMissing": 0,
+   "nExtra": 1
+  },
+  {
+   "case": "differsFromK10 list",
+   "nMismatch": 1,
+   "nBoundary": 0,
+   "nMissing": 0,
+   "nExtra": 0
+  },
+  {
+   "case": "parkingAmbientSensitivity tau",
+   "nMismatch": 1,
+   "nBoundary": 0,
+   "nMissing": 0,
+   "nExtra": 0
+  }
+ ],
+ "allFlagged": true
+}

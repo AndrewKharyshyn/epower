@@ -1,0 +1,294 @@
+{
+ "milestone": "M898",
+ "tierA": {
+  "pack": {
+   "matched": 227,
+   "mismatch": [],
+   "boundary": [],
+   "notAudited": [],
+   "missing": [],
+   "extra": [],
+   "nMismatchTotal": 0
+  },
+  "coolant": {
+   "matched": 229,
+   "mismatch": [],
+   "boundary": [],
+   "notAudited": [],
+   "missing": [],
+   "extra": [],
+   "nMismatchTotal": 0
+  },
+  "oil": {
+   "matched": 228,
+   "mismatch": [],
+   "boundary": [],
+   "notAudited": [],
+   "missing": [],
+   "extra": [],
+   "nMismatchTotal": 0
+  }
+ },
+ "tierB": {
+  "pack": [
+   {
+    "seed": 1,
+    "B": 4000,
+    "nEnds": 18,
+    "maxAbs": 0.0021999999999999997,
+    "maxRel": 0.21999999999999997,
+    "nRelOver5pct": 1,
+    "flips": [
+     {
+      "path": "/cells/pooled/statements/S3/statement",
+      "tierB": "worse than the empirical gap bins",
+      "registered": "not shown to be worse than the empirical gap bins"
+     },
+     {
+      "path": "/cells/pooled/statements/S3/metricDisagreement[0]",
+      "tierB": "skillMedAElog_B2 gives: not shown to be worse than the empirical gap bins",
+      "registered": "skillMSElog_B2 gives: worse than the empirical gap bins"
+     }
+    ],
+    "countChanges": []
+   },
+   {
+    "seed": 1,
+    "B": 20000,
+    "nEnds": 18,
+    "maxAbs": 0.0017000000000000001,
+    "maxRel": 0.13,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 2,
+    "B": 4000,
+    "nEnds": 18,
+    "maxAbs": 0.0033000000000000806,
+    "maxRel": 0.10999999999999999,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 2,
+    "B": 20000,
+    "nEnds": 18,
+    "maxAbs": 0.0020000000000000018,
+    "maxRel": 0.09999999999999998,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 3,
+    "B": 4000,
+    "nEnds": 18,
+    "maxAbs": 0.004599999999999993,
+    "maxRel": 0.09,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 3,
+    "B": 20000,
+    "nEnds": 18,
+    "maxAbs": 0.0030000000000000027,
+    "maxRel": 0.11999999999999998,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   }
+  ],
+  "coolant": [
+   {
+    "seed": 1,
+    "B": 4000,
+    "nEnds": 18,
+    "maxAbs": 0.004299999999999998,
+    "maxRel": 0.07,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 1,
+    "B": 20000,
+    "nEnds": 18,
+    "maxAbs": 0.002899999999999986,
+    "maxRel": 0.029646522234891733,
+    "nRelOver5pct": 0,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 2,
+    "B": 4000,
+    "nEnds": 18,
+    "maxAbs": 0.0044999999999999485,
+    "maxRel": 0.029999999999999992,
+    "nRelOver5pct": 0,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 2,
+    "B": 20000,
+    "nEnds": 18,
+    "maxAbs": 0.003599999999999992,
+    "maxRel": 0.08999999999999997,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 3,
+    "B": 4000,
+    "nEnds": 18,
+    "maxAbs": 0.003899999999999959,
+    "maxRel": 0.18000000000000002,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 3,
+    "B": 20000,
+    "nEnds": 18,
+    "maxAbs": 0.0032000000000000084,
+    "maxRel": 0.059999999999999984,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   }
+  ],
+  "oil": [
+   {
+    "seed": 1,
+    "B": 4000,
+    "nEnds": 18,
+    "maxAbs": 0.003500000000000003,
+    "maxRel": 0.31999999999999995,
+    "nRelOver5pct": 3,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 1,
+    "B": 20000,
+    "nEnds": 18,
+    "maxAbs": 0.0034000000000000002,
+    "maxRel": 0.14999999999999997,
+    "nRelOver5pct": 2,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 2,
+    "B": 4000,
+    "nEnds": 18,
+    "maxAbs": 0.002700000000000008,
+    "maxRel": 0.16999999999999998,
+    "nRelOver5pct": 2,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 2,
+    "B": 20000,
+    "nEnds": 18,
+    "maxAbs": 0.002699999999999994,
+    "maxRel": 0.23999999999999996,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 3,
+    "B": 4000,
+    "nEnds": 18,
+    "maxAbs": 0.003500000000000003,
+    "maxRel": 0.06999999999999999,
+    "nRelOver5pct": 3,
+    "flips": [],
+    "countChanges": []
+   },
+   {
+    "seed": 3,
+    "B": 20000,
+    "nEnds": 18,
+    "maxAbs": 0.002600000000000005,
+    "maxRel": 0.14999999999999997,
+    "nRelOver5pct": 1,
+    "flips": [],
+    "countChanges": []
+   }
+  ]
+ },
+ "batteryCopy": {
+  "equalToPackBlock": true,
+  "batteryHasFitQuality": true
+ },
+ "tierATotals": {
+  "matched": 684,
+  "mismatch": 0,
+  "boundary": 0,
+  "notAudited": 0,
+  "missing": 0,
+  "extra": 0
+ },
+ "tierBSummary": {
+  "nRuns": 18,
+  "nRunsWithFlips": 1,
+  "nCountChanges": 0,
+  "ge5pctCells": 22,
+  "cells": 324
+ },
+ "auditSha256": {
+  "claims_coolant.json": "1fd40fc41d73e225896d72d57e76503fbe055accaa7ccf3a90189b08a834ca41",
+  "claims_coolant_unr.json": "e879d7fa4aaa21aaae0fff9a4d47ff105379ce958746c10162bbd0512c4ac868",
+  "claims_oil.json": "e5b715d143621fb297a124d564b854499e842940eba7aa93d34ca886aa182b00",
+  "claims_oil_unr.json": "640d7efe285e910d452a260ec324b95f7b773d95ada98e4643bbcbac54959011",
+  "claims_pack.json": "b2851bf60e877b84bbd5325a0d24c2ef665c948627b3f44572b97f0ba49bb381",
+  "claims_pack_unr.json": "d1efbbda8288a47f33b5411e8a565f64cf12514fd37f455c0ba666fb5c7b19ff",
+  "tierB_coolant_s1_B20000.json": "c3d356cf3ffd45c5c5973a7e1cd4cefc1c61336b3a98e38121744c998f89206d",
+  "tierB_coolant_s1_B20000_unr.json": "c54f39c9ed8fc97c09b4fa57d1738ec1f6e9922cbf82dd06e7c556d844cfedcc",
+  "tierB_coolant_s1_B4000.json": "3c4f6b08216e2ef27c112b8c9855412a6776165efafc09479951bc3ad944c14e",
+  "tierB_coolant_s1_B4000_unr.json": "655d03daa5806e306d7d05168b666d6a1fda3ca0b709025acf1bd6a5bbd14456",
+  "tierB_coolant_s2_B20000.json": "81cf257954e15d6b807986ae65801858d28dc9d7d18b6592291100c9bff2ef9d",
+  "tierB_coolant_s2_B20000_unr.json": "1c2d73f7719a35113795c9721577726588866cf0edd88f8b4e01be7305dc7b5e",
+  "tierB_coolant_s2_B4000.json": "e386dd602d5a3572349bcd73b8837ea3b9444aa37c1dd04946c1f8f54216acd1",
+  "tierB_coolant_s2_B4000_unr.json": "fce7d9169a7ff5cec37de9d52976c11b5eb5ddbb0ebc8b8bc465d65ff5014684",
+  "tierB_coolant_s3_B20000.json": "8788d3b931b60ff955a935632db6397f6ff232a939e43eb72d4874e98868beb7",
+  "tierB_coolant_s3_B20000_unr.json": "c9426cc276f268b20f231a687bd39c263b7b5d236940b82f51787500850f0c15",
+  "tierB_coolant_s3_B4000.json": "bbb3de60cd345cbbbc17d987de3aa354bf2675d9bfecd227332b7ae710ad9359",
+  "tierB_coolant_s3_B4000_unr.json": "31b2e02d5dba2fcd39a00c6b9c8c030055864695f3963492cb740d2e0052fce9",
+  "tierB_oil_s1_B20000.json": "01c4b127b4c78d4819404b22390d0e60683352bab9f14345ce1222798bd08312",
+  "tierB_oil_s1_B20000_unr.json": "e8b17ed275a4ce70663d5c95f17977d6c8ffc38506e9c6adb24608b99ef97828",
+  "tierB_oil_s1_B4000.json": "cceb958bdbd9bae8fa3c33fa7899c83934c4d8fc9dd1c64688137accd278d41d",
+  "tierB_oil_s1_B4000_unr.json": "3e208e3bf766ca3e0c382bfe89c9ccc92596cb54637147c8cfad89ade3a7af92",
+  "tierB_oil_s2_B20000.json": "f97cbb697b0e2d9bd86276be52f6a301c62ec852d74c1a48c89128272a8245c5",
+  "tierB_oil_s2_B20000_unr.json": "6e3cc2041229904876a73757bc4ebffd6b8785439af9cd7b9e5ac237fa1c85e3",
+  "tierB_oil_s2_B4000.json": "7cd44c2cb2436535361b869081ab5fbb64f3b840ca54781d30c9789e5cb8d3a0",
+  "tierB_oil_s2_B4000_unr.json": "255aaddcc04de9809dfd79b0ff43027748186d5228f98be54a5a5e37ed740d04",
+  "tierB_oil_s3_B20000.json": "a1edd1786de480cc3926fb350e6fb80033cb12dab4765d442f0ddbae57c5dd90",
+  "tierB_oil_s3_B20000_unr.json": "88bbc6e5dac2499cfdb37dfc50552a2b4418a507a7b0519375609f5cd78731b4",
+  "tierB_oil_s3_B4000.json": "b22faaf296a6ec5fe5aff74868ce7d8b271f90da820f16d8bcdb45273e67240c",
+  "tierB_oil_s3_B4000_unr.json": "13be7392fceb6ba1def84bb736990cce32833e1c5c0b2e1766cc8ac8fc97fed3",
+  "tierB_pack_s1_B20000.json": "9827b85d5bac6d7908e9172995dab8d8c93187ee6a55d4ca353ce4c5a7bd9fb0",
+  "tierB_pack_s1_B20000_unr.json": "d760fea102e528619c2f03bea03d13d531160d3913fc563765a5caed982cd68b",
+  "tierB_pack_s1_B4000.json": "717f5d3e80661c167ae9d079f68453a8e7430a20e58694b40e2b7affc4d2cd61",
+  "tierB_pack_s1_B4000_unr.json": "9a1fa6f7f0066ab136cbce57956c06b9cf184120a8306777a68f629efcf55175",
+  "tierB_pack_s2_B20000.json": "11acd91ba8413663955a0c81745b7faa4c93e46d088786a6fdcfd7949b934277",
+  "tierB_pack_s2_B20000_unr.json": "ca30397cd8935db50e822f8eea02505cb8ed3d164f8a1ccf68517330756e65d7",
+  "tierB_pack_s2_B4000.json": "36213364ffe633b773928ea87c2c9f426e7538956c0f10b4713a7f3421d24c1c",
+  "tierB_pack_s2_B4000_unr.json": "6d34ab576cf987ff1930ae232f6b4697633b23288ca2ac68351a5f9b825b16e3",
+  "tierB_pack_s3_B20000.json": "3149c571d4ba35f8bab216938016561caee836212f77cbd38c0932fd60cbed48",
+  "tierB_pack_s3_B20000_unr.json": "861c6f296df59e6387b75edf058f5a39cf2ef26b46913ad8ddad56cb0dbb366f",
+  "tierB_pack_s3_B4000.json": "4d3d2cb6709a4e6ee5b0a75a96cb54efce48dd9781910e5d404c9bf072872800",
+  "tierB_pack_s3_B4000_unr.json": "340fb531ceecd6dfbce762eab49c6ff871d29b235cf7785eb7544c98ab5819a8"
+ }
+}
