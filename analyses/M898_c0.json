@@ -1,0 +1,28 @@
+{
+ "milestone": "M898",
+ "check": "C0 pinned filtered rows vs the M897 auditor native pair tables",
+ "fits": {
+  "pack": {
+   "nPinnedFiltered": 607,
+   "nM897": 607,
+   "rowOrderAndCountEqual": true,
+   "nRowsDifferent": 0,
+   "equal": true
+  },
+  "coolant": {
+   "nPinnedFiltered": 737,
+   "nM897": 737,
+   "rowOrderAndCountEqual": true,
+   "nRowsDifferent": 0,
+   "equal": true
+  },
+  "oil": {
+   "nPinnedFiltered": 644,
+   "nM897": 644,
+   "rowOrderAndCountEqual": true,
+   "nRowsDifferent": 0,
+   "equal": true
+  }
+ },
+ "allEqual": true
+}
