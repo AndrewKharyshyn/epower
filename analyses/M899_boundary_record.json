@@ -1,0 +1,34 @@
+{
+ "milestone": "M899",
+ "file": "2026-09-25_14-30-29.csv",
+ "run": "slow_2_1",
+ "distanceKm": 5.7,
+ "midpoint": 5.4755,
+ "tool": {
+  "V": "0.3121035",
+  "rateUnrounded": "5.475499999999999",
+  "round3": 5.475,
+  "sideOfMidpoint": "below",
+  "rateMinusMidpoint": -8.881784197001252e-16
+ },
+ "auditor": {
+  "V": "0.31210350045892926",
+  "rateUnrounded": "5.475500008051391",
+  "round3": 5.476,
+  "sideOfMidpoint": "above",
+  "rateMinusMidpoint": 8.051390665286817e-09
+ },
+ "relDiffV": 1.4704394005977856e-09,
+ "absDiffRate": 8.051391553465237e-09,
+ "straddlesMidpoint": true,
+ "diagnosticExactIntegerNsDt": {
+  "V": "0.3121035",
+  "relDiffToTool": 0.0,
+  "rateUnrounded": "5.475499999999999",
+  "round3": 5.475,
+  "sideOfMidpoint": "below",
+  "reading": "the auditor's own source with the time step taken from exact integer nanoseconds: the fuel volume then equals the tool's to float precision; the rate is the decimal midpoint 5.4755 to float precision, so the 3-decimal rounding is decided by the last float digit of V"
+ },
+ "sameOperationOrder": "both codes compute round(V / dist * 100, 3); the difference is in how V accumulates (the sum of flow / 3600 x dt)",
+ "ruleHolds": false
+}
