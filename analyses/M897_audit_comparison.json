@@ -1,0 +1,870 @@
+{
+ "milestone": "M897",
+ "tierA": {
+  "fieldsCompared": 1290,
+  "mismatches": 0,
+  "roundingBoundaryCases": 0,
+  "perRun": {
+   "native": {
+    "fieldsCompared": 258,
+    "mismatches": 0,
+    "roundingBoundary": 0
+   },
+   "A_fast_3_2": {
+    "fieldsCompared": 258,
+    "mismatches": 0,
+    "roundingBoundary": 0
+   },
+   "B_fast_2_1": {
+    "fieldsCompared": 258,
+    "mismatches": 0,
+    "roundingBoundary": 0
+   },
+   "C_slow_2_1": {
+    "fieldsCompared": 258,
+    "mismatches": 0,
+    "roundingBoundary": 0
+   },
+   "D_fast_2_0": {
+    "fieldsCompared": 258,
+    "mismatches": 0,
+    "roundingBoundary": 0
+   }
+  },
+  "mismatchList": [],
+  "boundaryList": []
+ },
+ "C4_bracketLeaves": {
+  "fieldsCompared": 272,
+  "mismatches": 0,
+  "examples": [],
+  "leavesNotMapped(not an audited leaf)": 564
+ },
+ "controlR0Equal": true,
+ "tierB": {
+  "summary": {
+   "4000": {
+    "cells": 36,
+    "withValue": 36,
+    "statusFlips": 0,
+    "medianRel": 0.0014778623197166168,
+    "shareAbove5pct": 0.0,
+    "maxRel": 0.007731958762886662,
+    "maxAbs": 0.030000000000001137,
+    "worst": [
+     {
+      "fit": "coolant",
+      "run": "seed2_B4000",
+      "quantity": "tau",
+      "end": "hi",
+      "aud": 3.91,
+      "reg": 3.88,
+      "abs": 0.03000000000000025,
+      "rel": 0.007731958762886662
+     },
+     {
+      "fit": "coolant",
+      "run": "seed2_B4000",
+      "quantity": "k",
+      "end": "lo",
+      "aud": 0.2558,
+      "reg": 0.2574,
+      "abs": 0.0015999999999999903,
+      "rel": 0.006216006216006178
+     },
+     {
+      "fit": "oil",
+      "run": "seed1_B4000",
+      "quantity": "k",
+      "end": "hi",
+      "aud": 0.30048,
+      "reg": 0.30151,
+      "abs": 0.0010299999999999754,
+      "rel": 0.003416138768199978
+     }
+    ]
+   },
+   "20000": {
+    "cells": 36,
+    "withValue": 36,
+    "statusFlips": 0,
+    "medianRel": 0.0006633279161552784,
+    "shareAbove5pct": 0.0,
+    "maxRel": 0.005154639175257737,
+    "maxAbs": 0.040000000000000924,
+    "worst": [
+     {
+      "fit": "coolant",
+      "run": "seed1_B20000",
+      "quantity": "tau",
+      "end": "hi",
+      "aud": 3.9,
+      "reg": 3.88,
+      "abs": 0.020000000000000018,
+      "rel": 0.005154639175257737
+     },
+     {
+      "fit": "coolant",
+      "run": "seed2_B20000",
+      "quantity": "tau",
+      "end": "hi",
+      "aud": 3.9,
+      "reg": 3.88,
+      "abs": 0.020000000000000018,
+      "rel": 0.005154639175257737
+     },
+     {
+      "fit": "coolant",
+      "run": "seed1_B20000",
+      "quantity": "k",
+      "end": "lo",
+      "aud": 0.25642,
+      "reg": 0.2574,
+      "abs": 0.0009800000000000364,
+      "rel": 0.0038073038073039482
+     }
+    ]
+   }
+  },
+  "cells": {
+   "4000": [
+    {
+     "fit": "pack",
+     "run": "seed1_B4000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 9.62,
+     "reg": 9.6,
+     "abs": 0.019999999999999574,
+     "rel": 0.002083333333333289
+    },
+    {
+     "fit": "pack",
+     "run": "seed1_B4000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 12.22,
+     "reg": 12.2,
+     "abs": 0.02000000000000135,
+     "rel": 0.0016393442622951928
+    },
+    {
+     "fit": "pack",
+     "run": "seed1_B4000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.08183,
+     "reg": 0.082,
+     "abs": 0.00017000000000000348,
+     "rel": 0.0020731707317073592
+    },
+    {
+     "fit": "pack",
+     "run": "seed1_B4000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.10392,
+     "reg": 0.10417,
+     "abs": 0.0002500000000000002,
+     "rel": 0.0023999232024575234
+    },
+    {
+     "fit": "pack",
+     "run": "seed2_B4000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 9.63,
+     "reg": 9.6,
+     "abs": 0.030000000000001137,
+     "rel": 0.0031250000000001186
+    },
+    {
+     "fit": "pack",
+     "run": "seed2_B4000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 12.19,
+     "reg": 12.2,
+     "abs": 0.009999999999999787,
+     "rel": 0.0008196721311475235
+    },
+    {
+     "fit": "pack",
+     "run": "seed2_B4000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.08202,
+     "reg": 0.082,
+     "abs": 1.9999999999992246e-05,
+     "rel": 0.00024390243902429567
+    },
+    {
+     "fit": "pack",
+     "run": "seed2_B4000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.10389,
+     "reg": 0.10417,
+     "abs": 0.00028000000000000247,
+     "rel": 0.0026879139867524477
+    },
+    {
+     "fit": "pack",
+     "run": "seed3_B4000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 9.62,
+     "reg": 9.6,
+     "abs": 0.019999999999999574,
+     "rel": 0.002083333333333289
+    },
+    {
+     "fit": "pack",
+     "run": "seed3_B4000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 12.2,
+     "reg": 12.2,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "pack",
+     "run": "seed3_B4000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.08195,
+     "reg": 0.082,
+     "abs": 5.000000000000837e-05,
+     "rel": 0.0006097560975610776
+    },
+    {
+     "fit": "pack",
+     "run": "seed3_B4000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.10392,
+     "reg": 0.10417,
+     "abs": 0.0002500000000000002,
+     "rel": 0.0023999232024575234
+    },
+    {
+     "fit": "coolant",
+     "run": "seed1_B4000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.19,
+     "reg": 3.19,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "coolant",
+     "run": "seed1_B4000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.89,
+     "reg": 3.88,
+     "abs": 0.010000000000000231,
+     "rel": 0.0025773195876289258
+    },
+    {
+     "fit": "coolant",
+     "run": "seed1_B4000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.25688,
+     "reg": 0.2574,
+     "abs": 0.0005200000000000204,
+     "rel": 0.0020202020202020996
+    },
+    {
+     "fit": "coolant",
+     "run": "seed1_B4000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.31366,
+     "reg": 0.31367,
+     "abs": 1.0000000000010001e-05,
+     "rel": 3.18806388880352e-05
+    },
+    {
+     "fit": "coolant",
+     "run": "seed2_B4000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.19,
+     "reg": 3.19,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "coolant",
+     "run": "seed2_B4000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.91,
+     "reg": 3.88,
+     "abs": 0.03000000000000025,
+     "rel": 0.007731958762886662
+    },
+    {
+     "fit": "coolant",
+     "run": "seed2_B4000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.2558,
+     "reg": 0.2574,
+     "abs": 0.0015999999999999903,
+     "rel": 0.006216006216006178
+    },
+    {
+     "fit": "coolant",
+     "run": "seed2_B4000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.31323,
+     "reg": 0.31367,
+     "abs": 0.00043999999999999595,
+     "rel": 0.001402748111072133
+    },
+    {
+     "fit": "coolant",
+     "run": "seed3_B4000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.19,
+     "reg": 3.19,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "coolant",
+     "run": "seed3_B4000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.88,
+     "reg": 3.88,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "coolant",
+     "run": "seed3_B4000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.25754,
+     "reg": 0.2574,
+     "abs": 0.00013999999999997348,
+     "rel": 0.0005439005439004408
+    },
+    {
+     "fit": "coolant",
+     "run": "seed3_B4000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.3132,
+     "reg": 0.31367,
+     "abs": 0.00047000000000002595,
+     "rel": 0.0014983900277362385
+    },
+    {
+     "fit": "oil",
+     "run": "seed1_B4000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.33,
+     "reg": 3.32,
+     "abs": 0.010000000000000231,
+     "rel": 0.003012048192771154
+    },
+    {
+     "fit": "oil",
+     "run": "seed1_B4000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.84,
+     "reg": 3.84,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "oil",
+     "run": "seed1_B4000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.26045,
+     "reg": 0.26075,
+     "abs": 0.00029999999999996696,
+     "rel": 0.0011505273250238426
+    },
+    {
+     "fit": "oil",
+     "run": "seed1_B4000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.30048,
+     "reg": 0.30151,
+     "abs": 0.0010299999999999754,
+     "rel": 0.003416138768199978
+    },
+    {
+     "fit": "oil",
+     "run": "seed2_B4000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.32,
+     "reg": 3.32,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "oil",
+     "run": "seed2_B4000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.83,
+     "reg": 3.84,
+     "abs": 0.009999999999999787,
+     "rel": 0.0026041666666666114
+    },
+    {
+     "fit": "oil",
+     "run": "seed2_B4000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.26113,
+     "reg": 0.26075,
+     "abs": 0.00037999999999999146,
+     "rel": 0.0014573346116969952
+    },
+    {
+     "fit": "oil",
+     "run": "seed2_B4000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.30139,
+     "reg": 0.30151,
+     "abs": 0.00012000000000000899,
+     "rel": 0.00039799674969324066
+    },
+    {
+     "fit": "oil",
+     "run": "seed3_B4000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.31,
+     "reg": 3.32,
+     "abs": 0.009999999999999787,
+     "rel": 0.0030120481927710203
+    },
+    {
+     "fit": "oil",
+     "run": "seed3_B4000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.83,
+     "reg": 3.84,
+     "abs": 0.009999999999999787,
+     "rel": 0.0026041666666666114
+    },
+    {
+     "fit": "oil",
+     "run": "seed3_B4000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.26078,
+     "reg": 0.26075,
+     "abs": 3.0000000000030003e-05,
+     "rel": 0.000115052732502512
+    },
+    {
+     "fit": "oil",
+     "run": "seed3_B4000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.30178,
+     "reg": 0.30151,
+     "abs": 0.00026999999999999247,
+     "rel": 0.0008954926868096994
+    }
+   ],
+   "20000": [
+    {
+     "fit": "pack",
+     "run": "seed1_B20000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 9.6,
+     "reg": 9.6,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "pack",
+     "run": "seed1_B20000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 12.2,
+     "reg": 12.2,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "pack",
+     "run": "seed1_B20000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.08195,
+     "reg": 0.082,
+     "abs": 5.000000000000837e-05,
+     "rel": 0.0006097560975610776
+    },
+    {
+     "fit": "pack",
+     "run": "seed1_B20000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.1042,
+     "reg": 0.10417,
+     "abs": 3.0000000000002247e-05,
+     "rel": 0.00028799078429492416
+    },
+    {
+     "fit": "pack",
+     "run": "seed2_B20000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 9.61,
+     "reg": 9.6,
+     "abs": 0.009999999999999787,
+     "rel": 0.0010416666666666445
+    },
+    {
+     "fit": "pack",
+     "run": "seed2_B20000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 12.24,
+     "reg": 12.2,
+     "abs": 0.040000000000000924,
+     "rel": 0.00327868852459024
+    },
+    {
+     "fit": "pack",
+     "run": "seed2_B20000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.08171,
+     "reg": 0.082,
+     "abs": 0.0002899999999999986,
+     "rel": 0.0035365853658536413
+    },
+    {
+     "fit": "pack",
+     "run": "seed2_B20000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.10409,
+     "reg": 0.10417,
+     "abs": 7.999999999999674e-05,
+     "rel": 0.0007679754247863755
+    },
+    {
+     "fit": "pack",
+     "run": "seed3_B20000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 9.6,
+     "reg": 9.6,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "pack",
+     "run": "seed3_B20000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 12.19,
+     "reg": 12.2,
+     "abs": 0.009999999999999787,
+     "rel": 0.0008196721311475235
+    },
+    {
+     "fit": "pack",
+     "run": "seed3_B20000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.082,
+     "reg": 0.082,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "pack",
+     "run": "seed3_B20000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.10417,
+     "reg": 0.10417,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "coolant",
+     "run": "seed1_B20000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.19,
+     "reg": 3.19,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "coolant",
+     "run": "seed1_B20000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.9,
+     "reg": 3.88,
+     "abs": 0.020000000000000018,
+     "rel": 0.005154639175257737
+    },
+    {
+     "fit": "coolant",
+     "run": "seed1_B20000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.25642,
+     "reg": 0.2574,
+     "abs": 0.0009800000000000364,
+     "rel": 0.0038073038073039482
+    },
+    {
+     "fit": "coolant",
+     "run": "seed1_B20000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.31323,
+     "reg": 0.31367,
+     "abs": 0.00043999999999999595,
+     "rel": 0.001402748111072133
+    },
+    {
+     "fit": "coolant",
+     "run": "seed2_B20000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.19,
+     "reg": 3.19,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "coolant",
+     "run": "seed2_B20000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.9,
+     "reg": 3.88,
+     "abs": 0.020000000000000018,
+     "rel": 0.005154639175257737
+    },
+    {
+     "fit": "coolant",
+     "run": "seed2_B20000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.25642,
+     "reg": 0.2574,
+     "abs": 0.0009800000000000364,
+     "rel": 0.0038073038073039482
+    },
+    {
+     "fit": "coolant",
+     "run": "seed2_B20000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.31325,
+     "reg": 0.31367,
+     "abs": 0.00042000000000003146,
+     "rel": 0.0013389868332962394
+    },
+    {
+     "fit": "coolant",
+     "run": "seed3_B20000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.19,
+     "reg": 3.19,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "coolant",
+     "run": "seed3_B20000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.89,
+     "reg": 3.88,
+     "abs": 0.010000000000000231,
+     "rel": 0.0025773195876289258
+    },
+    {
+     "fit": "coolant",
+     "run": "seed3_B20000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.25689,
+     "reg": 0.2574,
+     "abs": 0.0005100000000000104,
+     "rel": 0.001981351981352022
+    },
+    {
+     "fit": "coolant",
+     "run": "seed3_B20000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.31329,
+     "reg": 0.31367,
+     "abs": 0.00037999999999999146,
+     "rel": 0.0012114642777440988
+    },
+    {
+     "fit": "oil",
+     "run": "seed1_B20000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.32,
+     "reg": 3.32,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "oil",
+     "run": "seed1_B20000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.84,
+     "reg": 3.84,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "oil",
+     "run": "seed1_B20000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.26065,
+     "reg": 0.26075,
+     "abs": 9.999999999998899e-05,
+     "rel": 0.0003835091083412809
+    },
+    {
+     "fit": "oil",
+     "run": "seed1_B20000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.30142,
+     "reg": 0.30151,
+     "abs": 8.999999999997899e-05,
+     "rel": 0.00029849756226983843
+    },
+    {
+     "fit": "oil",
+     "run": "seed2_B20000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.32,
+     "reg": 3.32,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "oil",
+     "run": "seed2_B20000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.83,
+     "reg": 3.84,
+     "abs": 0.009999999999999787,
+     "rel": 0.0026041666666666114
+    },
+    {
+     "fit": "oil",
+     "run": "seed2_B20000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.26104,
+     "reg": 0.26075,
+     "abs": 0.00029000000000001247,
+     "rel": 0.001112176414189885
+    },
+    {
+     "fit": "oil",
+     "run": "seed2_B20000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.30131,
+     "reg": 0.30151,
+     "abs": 0.00019999999999997797,
+     "rel": 0.0006633279161552784
+    },
+    {
+     "fit": "oil",
+     "run": "seed3_B20000",
+     "quantity": "tau",
+     "end": "lo",
+     "aud": 3.31,
+     "reg": 3.32,
+     "abs": 0.009999999999999787,
+     "rel": 0.0030120481927710203
+    },
+    {
+     "fit": "oil",
+     "run": "seed3_B20000",
+     "quantity": "tau",
+     "end": "hi",
+     "aud": 3.84,
+     "reg": 3.84,
+     "abs": 0.0,
+     "rel": 0.0
+    },
+    {
+     "fit": "oil",
+     "run": "seed3_B20000",
+     "quantity": "k",
+     "end": "lo",
+     "aud": 0.26063,
+     "reg": 0.26075,
+     "abs": 0.00012000000000000899,
+     "rel": 0.0004602109300096222
+    },
+    {
+     "fit": "oil",
+     "run": "seed3_B20000",
+     "quantity": "k",
+     "end": "hi",
+     "aud": 0.30171,
+     "reg": 0.30151,
+     "abs": 0.00019999999999997797,
+     "rel": 0.0006633279161552784
+    }
+   ]
+  }
+ },
+ "versions": {
+  "auditor": {
+   "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+   "numpy": "2.4.4",
+   "pandas": "3.0.2"
+  },
+  "reference": {
+   "numpy": "2.4.4",
+   "pandas": "3.0.2",
+   "python": "3.12.10"
+  }
+ },
+ "auditSha256": "00a50b3e636075b68fd17ef809c0a699f16e0f0cb619bec7f7b45f2a6b8d3e85",
+ "stage1Comparison": true
+}

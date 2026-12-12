@@ -1,0 +1,38 @@
+{
+ "milestone": "M897",
+ "negativeControl": "comparator on mutated auditor claims (mismatches, boundaryCases)",
+ "cases": {
+  "unmutated": [
+   0,
+   0
+  ],
+  "isoWeek tauCI lo +0.01": [
+   0,
+   1
+  ],
+  "isoWeek tauCI lo +0.05 (more than one unit)": [
+   1,
+   0
+  ],
+  "gapSplit share": [
+   1,
+   0
+  ],
+  "n +1": [
+   1,
+   0
+  ],
+  "iid slopeCI lo +1e-6 (unrounded)": [
+   1,
+   0
+  ],
+  "loo nClusters": [
+   1,
+   0
+  ],
+  "primary k hi": [
+   1,
+   0
+  ]
+ }
+}
