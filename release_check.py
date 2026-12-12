@@ -483,6 +483,17 @@ if __name__ == "__main__":
             print("NOTE generatorTractionRecon.decimationBracket (M879): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok else "STALE (master or fuel_recon_master changed since; re-run tools/gtr_recon_decimation.py before using the leaf)"))
     except Exception as _ex:
         print("NOTE M879 bracket leaf check unreadable: %r" % (_ex,))
+    try:                                                                                # M899: the cohort-split bracket leaf (sibling of the M879 leaf) is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h3
+        _root3 = Path(__file__).resolve().parent
+        _lf3 = (json.loads((_root3 / "summary_arrays.json").read_text(encoding="utf-8")).get("generatorTractionRecon") or {}).get("decimationBracketCohorts")
+        if _lf3:
+            _b3 = _lf3.get("basis") or {}
+            _ok3 = (_b3.get("masterMd5") == _h3.md5((_root3 / "drive_master.csv").read_bytes()).hexdigest() and _b3.get("fuelReconMasterSha256") == _h3.sha256((_root3 / "fuel_recon_master.csv").read_bytes()).hexdigest()
+                    and _b3.get("seasonalDriveMasterSha256") == _h3.sha256((_root3 / "seasonal_drive_master.csv").read_bytes()).hexdigest())
+            print("NOTE generatorTractionRecon.decimationBracketCohorts (M899): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok3 else "STALE (master, fuel_recon_master or seasonal_drive_master changed since; re-run tools/gtr_recon_cohort_decimation.py before using the leaf)"))
+    except Exception as _ex:
+        print("NOTE M899 bracket leaf check unreadable: %r" % (_ex,))
     try:                                                                                # M880: the SoC-ceiling decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h3
         _root3 = Path(__file__).resolve().parent
