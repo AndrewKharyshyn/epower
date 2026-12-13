@@ -1,4 +1,4 @@
-# M901 spec, Rev 2 (Rev 1 + Director revisions R1-R9; Rev 2 sections below SUPERSEDE Rev 1 where they conflict): weights of the factors behind HV-pack warm-up intensity
+# M902 spec, Rev 2 (Rev 1 + Director revisions R1-R9; Rev 2 sections below SUPERSEDE Rev 1 where they conflict): weights of the factors behind HV-pack warm-up intensity
 
 Status: PRE-REGISTERED, written before any result exists. Owner request (chat, 2026-12-12): find the weight of each factor
 (charge current, discharge current, charge during engine-on, ambient temperature, cabin / heater state, other factors)
@@ -60,12 +60,12 @@ S7 leave-one-group-out vs Shapley ordering check.
 estimated / model-derived / variance share; never "measured heat", "effect of", "causes", "proves". Proxy status of G5 stated beside every G5 number.
 
 ## 8. Provenance and tests
-Script `tools/m901_warmup_factors.py` (utf-8 on every open), output `analyses/M901_warmup_factors.json` with master MD5, script sha256, spec sha256, counts, flags.
-Known-answer test `tests/synthetic/test_m901_shapley.py`: synthetic dT = 3*A + 1*B + noise with known shares (Shapley sums to full R^2; symmetric duplicates share equally).
+Script `tools/m902_warmup_factors.py` (utf-8 on every open), output `analyses/M902_warmup_factors.json` with master MD5, script sha256, spec sha256, counts, flags.
+Known-answer test `tests/synthetic/test_m902_shapley.py`: synthetic dT = 3*A + 1*B + noise with known shares (Shapley sums to full R^2; symmetric duplicates share equally).
 Raw and `drive_master.csv` are read-only; nothing is written to dashboard payload in this milestone.
 
 
-## 9. Rev 2 amendments (Director review, brief M901 R1-R9; no result existed when written)
+## 9. Rev 2 amendments (Director review, brief M902 R1-R9; no result existed when written)
 - R1 Cabin/HVAC/fan: 0 of 807 raw headers match cabin / HVAC / climate / blower / A/C / heater / fan; not estimable, no number. New group G7 "cooling air": `[BMS] HV Battery Intake Air Temperature (degC)` (values <= -50 are logger sentinels and treated as missing), start value = median of the first 60 s of valid readings. Present in ~614 of 792 files: coverage reported; primary uses complete-case G7 for the G7 models, and every other model is also reported on the same complete-case set (S8). It is NOT called cabin temperature.
 - R2 Groups are now: G1 discharge, G2 charge engine-off, G3 charge engine-on, G4 ambient (`T_amb` only), G5 engine proxy, G6 other (duration, speed, SoC), G7 cooling air (intake start), G8 initial thermal state (`T_start`, `gap0 = T_start - T_amb_start`, park gap h with missing indicator, median-imputed for OLS). 8 groups, 256 subsets.
 - R3 Coupling: primary response is `T_end` with `T_start` as a G8 feature (equivalent to dT with a free slope on T_start). Quantisation of T_start is shared between response and feature in the dT form; the T_end form removes that identity. dT-form result reported as sensitivity S9. S4 (dither) is retired as a fix and kept only as a noise-floor illustration.
@@ -106,7 +106,7 @@ Audit finding (analytical-auditor, Opus; confirmed by an independent raw scan): 
 
 
 ## 13. Rev 3.2 (post blind audit, frozen BEFORE the Rev 3.2 add-on is run)
-Trigger: the blind Opus audit of the Rev 3.1 run (verdict "revise"; reproduced all dT/T_end shares within 0.04). Rev 3.1 outputs stay unchanged; Rev 3.2 is an additive run (`tools/m901_rev32.py`, `analyses/M901_rev32.json`) and a wording correction. All items are post-hoc additions, recorded as deviations for the Director.
+Trigger: the blind Opus audit of the Rev 3.1 run (verdict "revise"; reproduced all dT/T_end shares within 0.04). Rev 3.1 outputs stay unchanged; Rev 3.2 is an additive run (`tools/m902_rev32.py`, `analyses/M902_rev32.json`) and a wording correction. All items are post-hoc additions, recorded as deviations for the Director.
 - R3.2-1 Corrections to Rev 3.1 reading: (a) dT and T_end full models are the SAME OLS (T_start is a regressor), so their out-of-sample squared error is identical; the Rev 3.1 contrast "ambient ~0 on dT, material on T_end" is a response-choice artefact of the Shapley split, not a finding, and is withdrawn. (b) The unique contribution of ambient is 0 by construction (T_amb = T_start minus gap0, both inside G8).
 - R3.2-2 Unique (drop-one) out-of-sample R^2 of every group is reported beside the Shapley share, with the day-clustered refit bootstrap CI (1500 draws, seed 42).
 - R3.2-3 Partition dependence is reported, not hidden: (P1) the 3 current groups merged into one "current"; (P2) P1 plus ambient and initial state merged into one "thermal state" group. Current-minus-ambient is only quoted for the 7-group partition and labelled partition-dependent.

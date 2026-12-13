@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M901 (analyses/M901_spec.md): variance-share weights of the factors behind HV-pack warm-up.
+"""M902 (analyses/M902_spec.md): variance-share weights of the factors behind HV-pack warm-up.
 Per-drive features from raw, Shapley share of out-of-sample (day-blocked CV) R^2, day-clustered bootstrap.
 Raw files and drive_master.csv are read-only. Every open() passes encoding='utf-8'."""
 import os, sys, json, hashlib, itertools, math, argparse
@@ -465,11 +465,11 @@ def finish(F):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join(ROOT, "analyses", "M901_warmup_factors.json"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "analyses", "M902_warmup_factors.json"))
     ap.add_argument("--cache", default=None, help="feature cache csv (scratch); a *_200A.csv sibling holds the 200 A variant")
     ap.add_argument("--boot", type=int, default=4000)
     ap.add_argument("--seedsB", type=int, default=20)
-    ap.add_argument("--spec", default=os.path.join(ROOT, "analyses", "M901_spec.md"))
+    ap.add_argument("--spec", default=os.path.join(ROOT, "analyses", "M902_spec.md"))
     a = ap.parse_args()
     master = os.path.join(ROOT, "drive_master.csv")
     md5 = hashlib.md5(open(master, "rb").read()).hexdigest()
@@ -525,7 +525,7 @@ def main():
                 k_, v_ = kv.rsplit("=", 1)
                 chans[k_] = chans.get(k_, 0) + int(v_)
     counts["out_of_range_by_channel"] = chans
-    res = {"milestone": "M901", "masterMd5": md5, "scriptSha256": sha256(__file__), "specSha256": sha256(a.spec),
+    res = {"milestone": "M902", "masterMd5": md5, "scriptSha256": sha256(__file__), "specSha256": sha256(a.spec),
            "counts": counts, "signGate": gate, "hvacColumnsFound": hv, "groups": FEATS}
     if not gate["pass"]:
         res["STOP"] = "current sign/energy gate failed"

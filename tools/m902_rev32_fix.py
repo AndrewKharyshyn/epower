@@ -1,5 +1,5 @@
-"""M901 Rev 3.2 corrections after the scoped blind check: fold-seed range of the merged-current estimates (Path A, 30 fold seeds)
-and a T_start definition sensitivity that uses the SAME sensor definition at both ends (mean-sensor, max-sensor). Appends to analyses/M901_rev32.json."""
+"""M902 Rev 3.2 corrections after the scoped blind check: fold-seed range of the merged-current estimates (Path A, 30 fold seeds)
+and a T_start definition sensitivity that uses the SAME sensor definition at both ends (mean-sensor, max-sensor). Appends to analyses/M902_rev32.json."""
 import json
 import os
 import sys
@@ -9,12 +9,12 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import m901_rev32 as R  # noqa: E402
-import m901_warmup_factors as W  # noqa: E402
+import m902_rev32 as R  # noqa: E402
+import m902_warmup_factors as W  # noqa: E402
 
 
 def main():
-    F = W.finish(pd.read_csv(os.path.join(ROOT, "audit", "tmp", "m901_feats.csv"), encoding="utf-8"))
+    F = W.finish(pd.read_csv(os.path.join(ROOT, "audit", "tmp", "m902_feats.csv"), encoding="utf-8"))
     days = F["date"].to_numpy()
     y = (F["T1"] - F["T0"]).to_numpy(float)
     yT = F["T1"].to_numpy(float)
@@ -37,7 +37,7 @@ def main():
         pt = R.one(D_, yy, W.make_folds(days, 42), R.BASE)
         sens[tag] = {"R2_full": pt["R2_full"], "current_share": pt["phi"]["G1_discharge"] + pt["phi"]["G2_charge_engoff"] + pt["phi"]["G3_charge_engon"],
                      "initial_state_share": pt["phi"]["G8_initial_state"], "note": "sum of 7-group current Shapley values, point estimate, no CI"}
-    p32 = os.path.join(ROOT, "analyses", "M901_rev32.json")
+    p32 = os.path.join(ROOT, "analyses", "M902_rev32.json")
     d = json.load(open(p32, encoding="utf-8"))
     d["foldSeedRange_merged_current_PathA_30seeds"] = rng
     d["T_start_definition_sensitivity_dT"] = {"superseded_note": "the earlier entry mixed a max-sensor start with a mean-sensor end (blind check); use this block",

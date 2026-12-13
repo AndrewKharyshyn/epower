@@ -1,5 +1,5 @@
 {
- "milestone": "M901-Rev3.2",
+ "milestone": "M902-Rev3.2",
  "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
  "specSha256": "EE9DC40356F6FD4251F872BDBD8B7A5011401C43E858BEE9ADFF2D56CE4B1CEA",
  "scriptSha256": "10308a009b250f820300aadf4d08afa87b4b4e153e5a31e284bf8a8bae32de3b",
@@ -617,7 +617,7 @@
    }
   }
  },
- "rawMasterEnergyRatioNote": "raw/master gross-energy ratio ~1.03 in the Rev 3.1 gate comes from the integration rule: the gate uses a per-sample rectangle rule, the master uses trapezoid with sign-crossing split (same 5 s cap). Re-integrated with the master rule on a random 60 drives the median ratio is 1.0001 (audit/tmp/m901_ratio_check.py, not a registered output).",
+ "rawMasterEnergyRatioNote": "raw/master gross-energy ratio ~1.03 in the Rev 3.1 gate comes from the integration rule: the gate uses a per-sample rectangle rule, the master uses trapezoid with sign-crossing split (same 5 s cap). Re-integrated with the master rule on a random 60 drives the median ratio is 1.0001 (audit/tmp/m902_ratio_check.py, not a registered output).",
  "foldSeedRange_merged_current_PathA_30seeds": {
   "dT": {
    "current_unique_range": [

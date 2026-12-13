@@ -1,6 +1,6 @@
-# M901 addendum A (owner assumption, 2026-12-12): assumed cabin-HVAC proxy group G9
+# M902 addendum A (owner assumption, 2026-12-12): assumed cabin-HVAC proxy group G9
 
-Written before any G9 number exists. Does not change `M901_spec.md` Rev 2.1 (its sha256 is recorded by the primary run); G9 is a SEPARATE run.
+Written before any G9 number exists. Does not change `M902_spec.md` Rev 2.1 (its sha256 is recorded by the primary run); G9 is a SEPARATE run.
 
 Owner assumption (Andrii, chat): no HVAC PID exists, but (a) cabin HEATING (cold weather) starts after the first engine start of the drive, or at key-on if the drive is not the first drive of that calendar day; (b) AIR CONDITIONING (warm/hot weather) starts at key-on.
 

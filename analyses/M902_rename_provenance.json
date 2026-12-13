@@ -1,0 +1,73 @@
+{
+ "note": "Working id M875 was taken on main, then M901 was also taken on main (other sessions); this work is M902. Both renames are text substitution only (M875->M901->M902, m875->m901->m902). Result JSONs were computed BEFORE the renames: their embedded specSha256 / scriptSha256 refer to the 'sha256_before_rename' values (the M875-era bytes). Two scripts also lost a UTF-8 BOM after the first rename. 'sha256_after_rename' = bytes in this PR.",
+ "files": [
+  {
+   "oldPath": "analyses/M875_spec.md",
+   "newPath": "analyses/M902_spec.md",
+   "sha256_before_rename": "d52ad1a04719007833e1d4b27def4f382182a13a04b6e304f49e00750c7624d2",
+   "sha256_after_rename": "81f7023bcec80a22a8a6f8575be4a96cf6addf78463fdbee84adb17e4e241747"
+  },
+  {
+   "oldPath": "analyses/M875_spec_addendum_A.md",
+   "newPath": "analyses/M902_spec_addendum_A.md",
+   "sha256_before_rename": "56fb2a91373f3277637c14b9d4f6d4ed9644d367edfafb21c057e440e16d743e",
+   "sha256_after_rename": "014bcfb6eb70a0563ff947347a4ecd119f70f61c5beb45a360f4d93af237e8df"
+  },
+  {
+   "oldPath": "analyses/M875_warmup_factors.json",
+   "newPath": "analyses/M902_warmup_factors.json",
+   "sha256_before_rename": "e1af93eab83a811df58e41b21327d2c7b4cb15c02b39ae81d083959c36cdef70",
+   "sha256_after_rename": "96d871f4ef201b6659bed519d3944f1d337a6badb624324f20f32b6f88463b57"
+  },
+  {
+   "oldPath": "analyses/M875_hvac_proxy.json",
+   "newPath": "analyses/M902_hvac_proxy.json",
+   "sha256_before_rename": "61dbe7b2c780fb7edd729b5c22d70436f6bc52931c732611fb50ce4a6e6758d4",
+   "sha256_after_rename": "1dbeea6aef09a9257a859868fcf3e161d5ff6b82187908dd7c4e92a2df415667"
+  },
+  {
+   "oldPath": "analyses/M875_rev32.json",
+   "newPath": "analyses/M902_rev32.json",
+   "sha256_before_rename": "1f4dd52301e419b0c3b16b3d505005f152a7f19126d12e70e48910c925048532",
+   "sha256_after_rename": "73dcb09b8eb5b22509466dc4978482ef2bf816ad2127fc3c0f485ee4f7ac862a"
+  },
+  {
+   "oldPath": "tests/synthetic/test_m875_shapley.py",
+   "newPath": "tests/synthetic/test_m902_shapley.py",
+   "sha256_before_rename": "b6ebd640070b368df3877001739eea37e9eb161eefd52e91436c3e0f1b50e8bb",
+   "sha256_after_rename": "c1eea80540bc9d4b19c6d3b0451a1ed2fe3ffb5c40804f094fae80b09b54508f"
+  },
+  {
+   "oldPath": "tools/m875_hvac_proxy.py",
+   "newPath": "tools/m902_hvac_proxy.py",
+   "sha256_before_rename": "4c731451fc0c85a8baf83a1357717597c4de5e230a9edcb8c4df245bb00cbf05",
+   "sha256_after_rename": "9c55838d1993b9f4039526d58b9fb76ca2fabe39c103e0e199d5db2d6b5e1541",
+   "note": "UTF-8 BOM (U+FEFF, present in the pre-rename file) removed after CI SyntaxError; code otherwise identical"
+  },
+  {
+   "oldPath": "tools/m875_rev32.py",
+   "newPath": "tools/m902_rev32.py",
+   "sha256_before_rename": "10308a009b250f820300aadf4d08afa87b4b4e153e5a31e284bf8a8bae32de3b",
+   "sha256_after_rename": "420f56b23de76f3b1a9b52dc6a67df4d374b83127781ad8766eba3b43c39af62"
+  },
+  {
+   "oldPath": "tools/m875_rev32_fix.py",
+   "newPath": "tools/m902_rev32_fix.py",
+   "sha256_before_rename": "9f7612aaa1b0b229a93b32731de45e3a96dc21f9d784037fc12c54cbfa36d112",
+   "sha256_after_rename": "12732f4f00612f93da1d91b01572f3e5dc4677592ac3a4e5002d1b43104c778e"
+  },
+  {
+   "oldPath": "tools/m875_rev32_pathb.py",
+   "newPath": "tools/m902_rev32_pathb.py",
+   "sha256_before_rename": "6c61ca79417a5231dde2fe18fd9c84f375571ecc61c2bec353dffcd248189e3e",
+   "sha256_after_rename": "a0842c6370bf323773615991a7a829870ed5a878d06bf42ff269d90424e73a34"
+  },
+  {
+   "oldPath": "tools/m875_warmup_factors.py",
+   "newPath": "tools/m902_warmup_factors.py",
+   "sha256_before_rename": "ada6b32c93faf1138d5b95d6a94e614d265914131d11bcab1dad62410a10740e",
+   "sha256_after_rename": "965a9a1be776ebd161529b46cc3853fbdb4aa9a443e2466af602cdc4e0e68d47",
+   "note": "UTF-8 BOM (U+FEFF, present in the pre-rename file) removed after CI SyntaxError; code otherwise identical"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
-"""M901 Rev 3.2 add-on (spec sec.13): unique (drop-one) R2, partition variants, T_start definition sensitivity.
+"""M902 Rev 3.2 add-on (spec sec.13): unique (drop-one) R2, partition variants, T_start definition sensitivity.
 
 Reuses the Rev 3.1 estimator pieces (day-blocked 5-fold OLS, Shapley, day-clustered refit bootstrap).
-Output: analyses/M901_rev32.json. All estimates are model-derived shared attributions, not causal.
+Output: analyses/M902_rev32.json. All estimates are model-derived shared attributions, not causal.
 """
 import argparse
 import hashlib
@@ -15,7 +15,7 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import m901_warmup_factors as W  # noqa: E402
+import m902_warmup_factors as W  # noqa: E402
 
 BASE = {
     "G1_discharge": ["Qdis_rate"],
@@ -96,15 +96,15 @@ def block(D, y, days, groups, n_boot):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cache", default=os.path.join(ROOT, "audit", "tmp", "m901_feats.csv"))
+    ap.add_argument("--cache", default=os.path.join(ROOT, "audit", "tmp", "m902_feats.csv"))
     ap.add_argument("--boot", type=int, default=1500)
-    ap.add_argument("--out", default=os.path.join(ROOT, "analyses", "M901_rev32.json"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "analyses", "M902_rev32.json"))
     a = ap.parse_args()
     F = W.finish(pd.read_csv(a.cache, encoding="utf-8"))
     days = F["date"].to_numpy()
-    out = {"milestone": "M901-Rev3.2",
+    out = {"milestone": "M902-Rev3.2",
            "masterMd5": hashlib.md5(open(os.path.join(ROOT, "drive_master.csv"), "rb").read()).hexdigest(),
-           "specSha256": hashlib.sha256(open(os.path.join(ROOT, "analyses", "M901_spec.md"), "rb").read()).hexdigest().upper(),
+           "specSha256": hashlib.sha256(open(os.path.join(ROOT, "analyses", "M902_spec.md"), "rb").read()).hexdigest().upper(),
            "scriptSha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
            "n": int(len(F)), "nDays": int(F["date"].nunique()), "nBoot": a.boot,
            "label": "shared attribution of an estimated relation (model-derived), not causal"}

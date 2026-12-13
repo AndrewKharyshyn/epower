@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""M901 addendum A (analyses/M901_spec_addendum_A.md): assumed cabin-HVAC proxy group G9 on the PRIMARY-7 sample.
-Reads the per-drive feature cache written by tools/m901_warmup_factors.py (scratch); utf-8 everywhere."""
+"""M902 addendum A (analyses/M902_spec_addendum_A.md): assumed cabin-HVAC proxy group G9 on the PRIMARY-7 sample.
+Reads the per-drive feature cache written by tools/m902_warmup_factors.py (scratch); utf-8 everywhere."""
 import os, sys, json, argparse, hashlib
 import numpy as np
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import m901_warmup_factors as m  # noqa: E402
+import m902_warmup_factors as m  # noqa: E402
 
 G9 = "G9_hvac_assumed"
 
@@ -74,17 +74,17 @@ def run(F, boot, seedsB, extra_sens=False, resp="dT"):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cache", default=os.path.join(ROOT, "audit", "tmp", "m901_feats.csv"))
-    ap.add_argument("--out", default=os.path.join(ROOT, "analyses", "M901_hvac_proxy.json"))
+    ap.add_argument("--cache", default=os.path.join(ROOT, "audit", "tmp", "m902_feats.csv"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "analyses", "M902_hvac_proxy.json"))
     ap.add_argument("--boot", type=int, default=4000)
     ap.add_argument("--seedsB", type=int, default=20)
     a = ap.parse_args()
     m.FEATS[G9] = ["hvac_heat_min", "hvac_ac_min"]
     dm = pd.read_csv(os.path.join(ROOT, "drive_master.csv"), encoding="utf-8-sig")
     md5 = hashlib.md5(open(os.path.join(ROOT, "drive_master.csv"), "rb").read()).hexdigest()
-    spec = os.path.join(ROOT, "analyses", "M901_spec_addendum_A.md")
+    spec = os.path.join(ROOT, "analyses", "M902_spec_addendum_A.md")
     F = prep(a.cache, dm, 10.0, 20.0)
-    res = {"milestone": "M901-addendum-A", "masterMd5": md5, "scriptSha256": m.sha256(__file__), "addendumSha256": m.sha256(spec),
+    res = {"milestone": "M902-addendum-A", "masterMd5": md5, "scriptSha256": m.sha256(__file__), "addendumSha256": m.sha256(spec),
            "n": int(len(F)), "nDays": int(F["date"].nunique()), "nFirstDrive": int(F["_isfirst"].sum()),
            "nColdAssumed": int((F["T_amb_start"] < 10).sum()), "nWarmAssumed": int((F["T_amb_start"] >= 20).sum()),
            "label": "G9 = assumed HVAC proxy (owner assumption), not measured; collinear with ambient, engine timing and duration"}
