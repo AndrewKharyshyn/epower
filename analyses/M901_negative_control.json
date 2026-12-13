@@ -1,0 +1,128 @@
+{
+ "milestone": "M901",
+ "control": "negative control of the Tier A comparator (10 mutations and the unmutated case)",
+ "cases": [
+  {
+   "case": "unmutated",
+   "mismatch": 0,
+   "boundary": 0,
+   "missing": 0,
+   "extra": 0,
+   "notAudited": 0,
+   "definitionGap": 0,
+   "expectedFlag": null,
+   "flagged": true
+  },
+  {
+   "case": "rounded +0.0001, unrounded 0.0001 away (-> mismatch)",
+   "mismatch": 1,
+   "boundary": 0,
+   "missing": 0,
+   "extra": 0,
+   "notAudited": 0,
+   "definitionGap": 1,
+   "expectedFlag": "mismatch",
+   "flagged": true
+  },
+  {
+   "case": "rounded +0.0001, unrounded within 1e-9 (-> boundary)",
+   "mismatch": 0,
+   "boundary": 1,
+   "missing": 0,
+   "extra": 0,
+   "notAudited": 0,
+   "definitionGap": 1,
+   "expectedFlag": "boundary",
+   "flagged": true
+  },
+  {
+   "case": "boolean flipped",
+   "mismatch": 1,
+   "boundary": 0,
+   "missing": 0,
+   "extra": 0,
+   "notAudited": 0,
+   "definitionGap": 0,
+   "expectedFlag": "mismatch",
+   "flagged": true
+  },
+  {
+   "case": "total + 0.001, unrounded also 0.001 away (-> mismatch)",
+   "mismatch": 1,
+   "boundary": 0,
+   "missing": 0,
+   "extra": 0,
+   "notAudited": 0,
+   "definitionGap": 1,
+   "expectedFlag": "mismatch",
+   "flagged": true
+  },
+  {
+   "case": "value null",
+   "mismatch": 1,
+   "boundary": 0,
+   "missing": 0,
+   "extra": 0,
+   "notAudited": 0,
+   "definitionGap": 0,
+   "expectedFlag": "mismatch",
+   "flagged": true
+  },
+  {
+   "case": "unrounded difference above 1e-12",
+   "mismatch": 0,
+   "boundary": 0,
+   "missing": 0,
+   "extra": 0,
+   "notAudited": 0,
+   "definitionGap": 1,
+   "expectedFlag": "definitionGap",
+   "flagged": true
+  },
+  {
+   "case": "deleted key",
+   "mismatch": 0,
+   "boundary": 0,
+   "missing": 1,
+   "extra": 0,
+   "notAudited": 0,
+   "definitionGap": 0,
+   "expectedFlag": "missing",
+   "flagged": true
+  },
+  {
+   "case": "added key",
+   "mismatch": 0,
+   "boundary": 0,
+   "missing": 0,
+   "extra": 1,
+   "notAudited": 0,
+   "definitionGap": 0,
+   "expectedFlag": "extra",
+   "flagged": true
+  },
+  {
+   "case": "deleted run",
+   "mismatch": 0,
+   "boundary": 0,
+   "missing": 1,
+   "extra": 0,
+   "notAudited": 0,
+   "definitionGap": 0,
+   "expectedFlag": "missing",
+   "flagged": true
+  },
+  {
+   "case": "not audited run",
+   "mismatch": 0,
+   "boundary": 0,
+   "missing": 0,
+   "extra": 0,
+   "notAudited": 1,
+   "definitionGap": 0,
+   "expectedFlag": "notAudited",
+   "flagged": true
+  }
+ ],
+ "allFlagged": true
+}
