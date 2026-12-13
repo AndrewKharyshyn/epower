@@ -1,0 +1,653 @@
+{
+ "milestone": "M902-Rev3.2",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "specSha256": "EE9DC40356F6FD4251F872BDBD8B7A5011401C43E858BEE9ADFF2D56CE4B1CEA",
+ "scriptSha256": "10308a009b250f820300aadf4d08afa87b4b4e153e5a31e284bf8a8bae32de3b",
+ "n": 381,
+ "nDays": 139,
+ "nBoot": 1500,
+ "label": "shared attribution of an estimated relation (model-derived), not causal",
+ "dT": {
+  "P0": {
+   "R2_full": 0.8064546511570322,
+   "R2_full_ci95": [
+    0.7201756547464613,
+    0.8298373811011706
+   ],
+   "groups": {
+    "G1_discharge": {
+     "shapley": 0.08543781809755502,
+     "unique": 0.00872489590681258,
+     "shapley_ci95": [
+      0.05784038257124879,
+      0.1144136112613916
+     ],
+     "unique_ci95": [
+      -0.003496534892975453,
+      0.027404008218802952
+     ],
+     "unique_separately_identified": false
+    },
+    "G2_charge_engoff": {
+     "shapley": 0.050076587660783656,
+     "unique": 0.0015126698245168102,
+     "shapley_ci95": [
+      0.0220049238547398,
+      0.07364250956453593
+     ],
+     "unique_ci95": [
+      -0.010524409805650118,
+      0.010292077481417024
+     ],
+     "unique_separately_identified": false
+    },
+    "G3_charge_engon": {
+     "shapley": 0.040677216690611376,
+     "unique": 0.007988944024223232,
+     "shapley_ci95": [
+      0.023468201207432548,
+      0.057167442596418795
+     ],
+     "unique_ci95": [
+      -0.006163317741710253,
+      0.02165201669452612
+     ],
+     "unique_separately_identified": false
+    },
+    "G4_ambient": {
+     "shapley": 0.006320397311498856,
+     "unique": 0.0002673444177313522,
+     "shapley_ci95": [
+      -0.010251664009213174,
+      0.016319750246597535
+     ],
+     "unique_ci95": [
+      -0.013436262268969136,
+      0.004683189237438959
+     ],
+     "unique_separately_identified": false
+    },
+    "G5_engine_proxy": {
+     "shapley": 0.13616395965070602,
+     "unique": 0.09965204378595882,
+     "shapley_ci95": [
+      0.09852052804033777,
+      0.17332813110997053
+     ],
+     "unique_ci95": [
+      0.06725706295863612,
+      0.16588704746526173
+     ],
+     "unique_separately_identified": true
+    },
+    "G6_other": {
+     "shapley": 0.14589712823288695,
+     "unique": 0.07196770097478467,
+     "shapley_ci95": [
+      0.027883384961932215,
+      0.21585118740396572
+     ],
+     "unique_ci95": [
+      0.0015000617428062696,
+      0.1248199511295807
+     ],
+     "unique_separately_identified": true
+    },
+    "G8_initial_state": {
+     "shapley": 0.3418815435129904,
+     "unique": 0.3816152748080046,
+     "shapley_ci95": [
+      0.28298730931688715,
+      0.4206688260198042
+     ],
+     "unique_ci95": [
+      0.308017799534397,
+      0.5234592072054833
+     ],
+     "unique_separately_identified": true
+    }
+   }
+  },
+  "P1": {
+   "R2_full": 0.8064546511570322,
+   "R2_full_ci95": [
+    0.7201756547464613,
+    0.8298373811011706
+   ],
+   "groups": {
+    "current": {
+     "shapley": 0.1502252333053634,
+     "unique": 0.0818586749538871,
+     "shapley_ci95": [
+      0.10885587845704044,
+      0.1953546788711961
+     ],
+     "unique_ci95": [
+      0.0514761810789243,
+      0.1433494553368475
+     ],
+     "unique_separately_identified": true
+    },
+    "G4_ambient": {
+     "shapley": 0.004098905304839362,
+     "unique": 0.0002673444177313522,
+     "shapley_ci95": [
+      -0.013438388377209511,
+      0.012301747406155767
+     ],
+     "unique_ci95": [
+      -0.013436262268969136,
+      0.004683189237438959
+     ],
+     "unique_separately_identified": false
+    },
+    "G5_engine_proxy": {
+     "shapley": 0.15999671160907042,
+     "unique": 0.09965204378595882,
+     "shapley_ci95": [
+      0.11862442128232593,
+      0.2006665908866165
+     ],
+     "unique_ci95": [
+      0.06725706295863612,
+      0.16588704746526173
+     ],
+     "unique_separately_identified": true
+    },
+    "G6_other": {
+     "shapley": 0.16415099692059756,
+     "unique": 0.07196770097478467,
+     "shapley_ci95": [
+      0.04057443314862686,
+      0.2376556499130026
+     ],
+     "unique_ci95": [
+      0.0015000617428062696,
+      0.1248199511295807
+     ],
+     "unique_separately_identified": true
+    },
+    "G8_initial_state": {
+     "shapley": 0.32798280401716146,
+     "unique": 0.3816152748080046,
+     "shapley_ci95": [
+      0.26648733813367304,
+      0.404600474022932
+     ],
+     "unique_ci95": [
+      0.308017799534397,
+      0.5234592072054833
+     ],
+     "unique_separately_identified": true
+    }
+   },
+   "current_minus_ambient": {
+    "point": 0.14612632800052403,
+    "ci95": [
+     0.10383838180327204,
+     0.19738629249852552
+    ]
+   }
+  },
+  "P2": {
+   "R2_full": 0.8064546511570321,
+   "R2_full_ci95": [
+    0.7201756547464613,
+    0.8298373811011707
+   ],
+   "groups": {
+    "thermal_state": {
+     "shapley": 0.33065489384538527,
+     "unique": 0.3896194726666762,
+     "shapley_ci95": [
+      0.2679241810618201,
+      0.4097005103595083
+     ],
+     "unique_ci95": [
+      0.31397372895566494,
+      0.5279483193762227
+     ],
+     "unique_separately_identified": true
+    },
+    "current": {
+     "shapley": 0.1475445555520287,
+     "unique": 0.08185867495388699,
+     "shapley_ci95": [
+      0.10426336604777862,
+      0.1929439869824055
+     ],
+     "unique_ci95": [
+      0.05147618107892414,
+      0.14334945533684695
+     ],
+     "unique_separately_identified": true
+    },
+    "G5_engine_proxy": {
+     "shapley": 0.16188608311097125,
+     "unique": 0.0996520437859586,
+     "shapley_ci95": [
+      0.11907389437869764,
+      0.20227727499775608
+     ],
+     "unique_ci95": [
+      0.06725706295863623,
+      0.16588704746526164
+     ],
+     "unique_separately_identified": true
+    },
+    "G6_other": {
+     "shapley": 0.16636911864864687,
+     "unique": 0.07196770097478455,
+     "shapley_ci95": [
+      0.03834434917728395,
+      0.23821342974815696
+     ],
+     "unique_ci95": [
+      0.0015000617428061057,
+      0.12481995112958054
+     ],
+     "unique_separately_identified": true
+    }
+   }
+  }
+ },
+ "T_end": {
+  "P0": {
+   "R2_full": 0.9557887305823465,
+   "R2_full_ci95": [
+    0.9324035534132309,
+    0.9644604698093541
+   ],
+   "groups": {
+    "G1_discharge": {
+     "shapley": 0.09701365800743587,
+     "unique": 0.0019930146907847224,
+     "shapley_ci95": [
+      0.07663167837939654,
+      0.11353901339036293
+     ],
+     "unique_ci95": [
+      -0.000755493660089096,
+      0.006149397043410674
+     ],
+     "unique_separately_identified": false
+    },
+    "G2_charge_engoff": {
+     "shapley": 0.059816789323627585,
+     "unique": 0.00034553686539851025,
+     "shapley_ci95": [
+      0.036560908921526934,
+      0.07350363879838993
+     ],
+     "unique_ci95": [
+      -0.0024188075833052073,
+      0.0023187921902903287
+     ],
+     "unique_separately_identified": false
+    },
+    "G3_charge_engon": {
+     "shapley": 0.05925025988215808,
+     "unique": 0.0018249023225251904,
+     "shapley_ci95": [
+      0.04036045299429029,
+      0.0726605177809085
+     ],
+     "unique_ci95": [
+      -0.001511848116142342,
+      0.004935986425971535
+     ],
+     "unique_separately_identified": false
+    },
+    "G4_ambient": {
+     "shapley": 0.10760369759406804,
+     "unique": 6.106907838543396e-05,
+     "shapley_ci95": [
+      0.07599375761932554,
+      0.1314693820039678
+     ],
+     "unique_ci95": [
+      -0.003271614275355958,
+      0.0010555203807842964
+     ],
+     "unique_separately_identified": false
+    },
+    "G5_engine_proxy": {
+     "shapley": 0.23211827302000415,
+     "unique": 0.022763364669720842,
+     "shapley_ci95": [
+      0.21465922377464464,
+      0.2621482604916326
+     ],
+     "unique_ci95": [
+      0.01467207493682476,
+      0.04114447301493758
+     ],
+     "unique_separately_identified": true
+    },
+    "G6_other": {
+     "shapley": 0.1316081641140381,
+     "unique": 0.016439472383016906,
+     "shapley_ci95": [
+      0.09913343252527652,
+      0.152129111123577
+     ],
+     "unique_ci95": [
+      0.0003303324638174206,
+      0.028822716192759935
+     ],
+     "unique_separately_identified": true
+    },
+    "G8_initial_state": {
+     "shapley": 0.26837788864101464,
+     "unique": 0.07931342464824542,
+     "shapley_ci95": [
+      0.24631200512839868,
+      0.2979385451075829
+     ],
+     "unique_ci95": [
+      0.057037875750827215,
+      0.11251409425647459
+     ],
+     "unique_separately_identified": true
+    }
+   }
+  },
+  "P1": {
+   "R2_full": 0.9557887305823465,
+   "R2_full_ci95": [
+    0.9324035534132309,
+    0.9644604698093541
+   ],
+   "groups": {
+    "current": {
+     "shapley": 0.1359018186830617,
+     "unique": 0.018698852512827435,
+     "shapley_ci95": [
+      0.1068615647218598,
+      0.15522599767514483
+     ],
+     "unique_ci95": [
+      0.012007353695283798,
+      0.033807546605423976
+     ],
+     "unique_separately_identified": true
+    },
+    "G4_ambient": {
+     "shapley": 0.12015291991967257,
+     "unique": 6.106907838543396e-05,
+     "shapley_ci95": [
+      0.08502917516759563,
+      0.14504094240013168
+     ],
+     "unique_ci95": [
+      -0.003271614275355958,
+      0.0010555203807842964
+     ],
+     "unique_separately_identified": false
+    },
+    "G5_engine_proxy": {
+     "shapley": 0.25835290550871615,
+     "unique": 0.022763364669720842,
+     "shapley_ci95": [
+      0.2395714332848053,
+      0.28849303494602563
+     ],
+     "unique_ci95": [
+      0.01467207493682476,
+      0.04114447301493758
+     ],
+     "unique_separately_identified": true
+    },
+    "G6_other": {
+     "shapley": 0.15394021434768057,
+     "unique": 0.016439472383016906,
+     "shapley_ci95": [
+      0.1181246932515989,
+      0.1758445208385463
+     ],
+     "unique_ci95": [
+      0.0003303324638174206,
+      0.028822716192759935
+     ],
+     "unique_separately_identified": true
+    },
+    "G8_initial_state": {
+     "shapley": 0.28744087212321556,
+     "unique": 0.07931342464824542,
+     "shapley_ci95": [
+      0.2652767161356596,
+      0.3154185384459446
+     ],
+     "unique_ci95": [
+      0.057037875750827215,
+      0.11251409425647459
+     ],
+     "unique_separately_identified": true
+    }
+   },
+   "current_minus_ambient": {
+    "point": 0.015748898763389127,
+    "ci95": [
+     -0.02737569950646466,
+     0.059179437481709944
+    ]
+   }
+  },
+  "P2": {
+   "R2_full": 0.9557887305823465,
+   "R2_full_ci95": [
+    0.9324035534132309,
+    0.9644604698093538
+   ],
+   "groups": {
+    "thermal_state": {
+     "shapley": 0.3295932441261686,
+     "unique": 0.0869469562334082,
+     "shapley_ci95": [
+      0.30184387158134857,
+      0.3592768844313606
+     ],
+     "unique_ci95": [
+      0.060807919755751054,
+      0.11840054358538082
+     ],
+     "unique_separately_identified": true
+    },
+    "current": {
+     "shapley": 0.1502012505761974,
+     "unique": 0.018698852512827546,
+     "shapley_ci95": [
+      0.11726899755881302,
+      0.16945178757822077
+     ],
+     "unique_ci95": [
+      0.012007353695283792,
+      0.03380754660542386
+     ],
+     "unique_separately_identified": true
+    },
+    "G5_engine_proxy": {
+     "shapley": 0.2960339405987594,
+     "unique": 0.022763364669720954,
+     "shapley_ci95": [
+      0.2781490336945802,
+      0.32323507875125296
+     ],
+     "unique_ci95": [
+      0.014672074936824714,
+      0.041144473014937746
+     ],
+     "unique_separately_identified": true
+    },
+    "G6_other": {
+     "shapley": 0.17996029528122098,
+     "unique": 0.016439472383016906,
+     "shapley_ci95": [
+      0.13981387340524998,
+      0.20345587669282378
+     ],
+     "unique_ci95": [
+      0.0003303324638175316,
+      0.028822716192759994
+     ],
+     "unique_separately_identified": true
+    }
+   }
+  }
+ },
+ "sameModelCheck": {
+  "sse_full_dT": 1403.8664617061654,
+  "sse_full_T_end": 1403.8664617061654,
+  "identical": true
+ },
+ "T_start_definition_sensitivity_dT": {
+  "superseded_note": "the earlier entry mixed a max-sensor start with a mean-sensor end (blind check); use this block",
+  "mean_sensor_both_ends_primary": {
+   "R2_full": 0.8064546511570322,
+   "current_share": 0.17619162244895004,
+   "initial_state_share": 0.3418815435129904,
+   "note": "sum of 7-group current Shapley values, point estimate, no CI"
+  },
+  "max_sensor_both_ends": {
+   "R2_full": 0.8143548253816042,
+   "current_share": 0.19128785068423976,
+   "initial_state_share": 0.3241697981163446,
+   "note": "sum of 7-group current Shapley values, point estimate, no CI"
+  },
+  "earlier_mixed_definition": {
+   "T0_median3_primary": {
+    "R2_full": 0.8064546511570322,
+    "current_share": 0.17619162244895004,
+    "ambient_share": 0.006320397311498856,
+    "initial_state_share": 0.3418815435129904
+   },
+   "T0_max_sensor": {
+    "R2_full": 0.8347488355513204,
+    "current_share": 0.11980259311397494,
+    "ambient_share": 0.0018207305112177576,
+    "initial_state_share": 0.48327403417648224
+   },
+   "no_start_temperature_term": {
+    "R2_full": 0.49124492836885625,
+    "current_share": 0.1518982847091049,
+    "ambient_share": 0.019993272754326323,
+    "initial_state_share": 0.08705259770561065
+   }
+  }
+ },
+ "pathB_merged_current_dropone": {
+  "dT": {
+   "nFoldSeedRepeats": 20,
+   "R2_full_median": 0.9081499254662893,
+   "shapley_median": {
+    "current": 0.1229634692233483,
+    "G4_ambient": 0.006407332072709725,
+    "G5_engine_proxy": 0.2033748571693696,
+    "G6_other": 0.22113509727892156,
+    "G8_initial_state": 0.352511354715631
+   },
+   "unique_median": {
+    "current": 0.050954022073735616,
+    "G4_ambient": 5.709280265042693e-05,
+    "G5_engine_proxy": -0.001099707940163397,
+    "G6_other": 0.09215356994255491,
+    "G8_initial_state": 0.2739599463825638
+   },
+   "unique_range": {
+    "current": [
+     0.03954413508484789,
+     0.06280999379531793
+    ],
+    "G4_ambient": [
+     -0.002377465224284725,
+     0.0013031722920303634
+    ],
+    "G5_engine_proxy": [
+     -0.004124981038795439,
+     0.0030072245360964756
+    ],
+    "G6_other": [
+     0.07916105660045336,
+     0.1054623067646221
+    ],
+    "G8_initial_state": [
+     0.24341891649594405,
+     0.32922972493990343
+    ]
+   }
+  },
+  "T_end": {
+   "nFoldSeedRepeats": 20,
+   "R2_full_median": 0.9630620227049752,
+   "shapley_median": {
+    "current": 0.13536549306782203,
+    "G4_ambient": 0.10787434546858637,
+    "G5_engine_proxy": 0.24991472203344622,
+    "G6_other": 0.1815831801728566,
+    "G8_initial_state": 0.2890839216217931
+   },
+   "unique_median": {
+    "current": 0.010712430479293267,
+    "G4_ambient": 0.0001076821244007653,
+    "G5_engine_proxy": -0.005058690219501061,
+    "G6_other": 0.007297985042119426,
+    "G8_initial_state": 0.08932016936668397
+   },
+   "unique_range": {
+    "current": [
+     0.008568607122220406,
+     0.012334628235358913
+    ],
+    "G4_ambient": [
+     -0.0006957676445703553,
+     0.0008902006319555511
+    ],
+    "G5_engine_proxy": [
+     -0.008160709014965573,
+     -0.0006752147461288605
+    ],
+    "G6_other": [
+     0.0054614044763322545,
+     0.009080295093077728
+    ],
+    "G8_initial_state": [
+     0.08085202032762417,
+     0.09697139142748634
+    ]
+   }
+  }
+ },
+ "rawMasterEnergyRatioNote": "raw/master gross-energy ratio ~1.03 in the Rev 3.1 gate comes from the integration rule: the gate uses a per-sample rectangle rule, the master uses trapezoid with sign-crossing split (same 5 s cap). Re-integrated with the master rule on a random 60 drives the median ratio is 1.0001 (audit/tmp/m902_ratio_check.py, not a registered output).",
+ "foldSeedRange_merged_current_PathA_30seeds": {
+  "dT": {
+   "current_unique_range": [
+    0.07657542036374487,
+    0.10453004455174575
+   ],
+   "current_unique_median": 0.08936514805123108,
+   "current_shapley_range": [
+    0.13880460408035739,
+    0.15916749274096373
+   ],
+   "sse_full_range": [
+    1369.3946256409604,
+    1523.738389758437
+   ]
+  },
+  "T_end": {
+   "current_unique_range": [
+    0.01749200670907569,
+    0.02387763895926076
+   ],
+   "current_unique_median": 0.020413544735952527,
+   "current_shapley_range": [
+    0.12780514094256668,
+    0.13754820796885786
+   ],
+   "sse_full_range": [
+    1369.3946256409595,
+    1523.738389758441
+   ]
+  }
+ }
+}
