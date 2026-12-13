@@ -506,6 +506,18 @@ if __name__ == "__main__":
             print("NOTE generatorTractionRecon.decimationBracketFamily (M900): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok4 else "STALE (master, fuel_recon_master or a stored block changed since; re-run tools/gtr_family_decimation.py before using the leaf)"))
     except Exception as _ex:
         print("NOTE M900 bracket leaf check unreadable: %r" % (_ex,))
+    try:                                                                                # M901: the gtrClosure bracket leaf (sibling of the M879 leaf) is a carried sensitivity keyed to its basis (WARN only)
+        import hashlib as _h5
+        _root5 = Path(__file__).resolve().parent
+        _g5 = json.loads((_root5 / "summary_arrays.json").read_text(encoding="utf-8")).get("generatorTractionRecon") or {}
+        _lf5 = _g5.get("decimationBracketClosure")
+        if _lf5:
+            _b5 = _lf5.get("basis") or {}
+            _ok5 = (_b5.get("masterMd5") == _h5.md5((_root5 / "drive_master.csv").read_bytes()).hexdigest()
+                    and _b5.get("gtrClosureBlockSha256") == _h5.sha256(json.dumps(_g5.get("gtrClosure"), sort_keys=True).encode("utf-8")).hexdigest())
+            print("NOTE generatorTractionRecon.decimationBracketClosure (M901): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok5 else "STALE (master or the gtrClosure block changed since; re-run tools/gtr_closure_decimation.py before using the leaf)"))
+    except Exception as _ex:
+        print("NOTE M901 bracket leaf check unreadable: %r" % (_ex,))
     try:                                                                                # M880: the SoC-ceiling decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h3
         _root3 = Path(__file__).resolve().parent

@@ -1,0 +1,181 @@
+{
+ "milestone": "M901",
+ "family": "N-11 family 5, last GTR block (follow-up of M879 / M899 / M900)",
+ "block": "generatorTractionRecon.gtrClosure, leaf decimationBracketClosure",
+ "decision": "accept with conditions C1-C6 (all applied)",
+ "specSha256Rev2": "9ce70d754a78d4416d98318903215b257621bd7d8c232ddff9d51dcbf7c67d72",
+ "resultSha256": "9cf45d803dfb9fddf6c6543407af6c9e312264cd26756cd3c3751ae87cb257a7",
+ "auditSha256": "c5a1c36bb83f62277af7f4a7fbce8e8e112559c9233864bb2028270ec0d53b4e",
+ "comparisonSha256": "a067d08141431ea65797dbf6b3d941c4ece1a177a02d89d8c252cf1bdf07441c",
+ "selfcheckSha256": "cb9ef43fec1460785b57f1e4c5d821998635483ef31ae096d472439a114177e2",
+ "negativeControlSha256": "3957e403696b0861c1a265a4c43dee2b60f2b1bcb6e0916606c6f42a83c1b478",
+ "gates": {
+  "G1": "true (conversion path forced on both shims; counters equal the raw reads in all nine runs; wrapped f = 1 equals native on every leaf, table, variant record and diagnostic)",
+  "G2": "true (native equals the stored block leaves, the 23 stored step-2 variants, the stored diag records and the per-drive csv byte for byte; 564 drives, 98 days)",
+  "G3": "reported: step-2 baseline f_gen equals the diag-table ratio in all runs",
+  "runChecks": "true (model constants restored, eligible lists equal native)",
+  "escalations": 8,
+  "verdictFlips": 0
+ },
+ "audit": {
+  "independentlyReproduced": "interval layer from the pinned per-drive tables: per-100 km totals, node-excess and without-dual estimates and intervals, f_gen, alpha* and the interval-closure bounds with intervals, closedUnderRule and ciContains0p5, native and 7 thinned runs: 184 values matched, 0 mismatch, 0 boundary, 0 missing, 0 extra, 0 not audited; unrounded difference max 0.0",
+  "gateCheckedOnly": "the per-drive energies (Path B chain), the 22 other variant records of each run, the variantMin / variantMax ranges and the three variant-wide booleans (G1, G2, G3)",
+  "referenceNote": "the unrounded reference values come from the main-session second implementation of the spec definitions (it reproduced all 184 tool values before the auditor was dispatched); so the 0.0 is auditor against that implementation",
+  "negativeControl": "11 of 11 cases flagged (10 mutations and the unmutated case clean); one case was mis-specified in its first run (rounded changed, unrounded not) and corrected before the auditor was dispatched",
+  "libraryPathNote": "an einsum product differs from the @ product by 5.5e-12 (library-path sensitivity, not a definition gap: the definition is @, which matches exactly); the auditor's numpy build, BLAS thread and CPU record is in analyses/M901_audit.json notes"
+ },
+ "escalationsAsFound": [
+  {
+   "stratum": "fast",
+   "rule": "change beyond the pre-registered band",
+   "leaf": "alphaStar.est",
+   "kind": "fraction",
+   "maxChange": 0.02400000000000002,
+   "native": 0.633,
+   "perVariant": {
+    "2,0": 0.642,
+    "2,1": 0.642,
+    "3,0": 0.609,
+    "3,1": 0.615,
+    "3,2": 0.613
+   }
+  },
+  {
+   "stratum": "fast",
+   "rule": "change beyond the pre-registered band",
+   "leaf": "alphaStar.ci95.lo",
+   "kind": "fraction",
+   "maxChange": 0.028000000000000025,
+   "native": 0.615,
+   "perVariant": {
+    "2,0": 0.62,
+    "2,1": 0.621,
+    "3,0": 0.587,
+    "3,1": 0.593,
+    "3,2": 0.589
+   }
+  },
+  {
+   "stratum": "fast",
+   "rule": "change beyond the pre-registered band",
+   "leaf": "alphaStar.ci95.hi",
+   "kind": "fraction",
+   "maxChange": 0.02100000000000002,
+   "native": 0.65,
+   "perVariant": {
+    "2,0": 0.664,
+    "2,1": 0.665,
+    "3,0": 0.629,
+    "3,1": 0.638,
+    "3,2": 0.636
+   }
+  },
+  {
+   "stratum": "fast",
+   "rule": "change beyond the pre-registered band",
+   "leaf": "alphaStar.variantMin",
+   "kind": "fraction",
+   "maxChange": 0.02400000000000002,
+   "native": 0.242,
+   "perVariant": {
+    "2,0": 0.266,
+    "2,1": 0.264,
+    "3,0": 0.246,
+    "3,1": 0.249,
+    "3,2": 0.247
+   }
+  },
+  {
+   "stratum": "fast",
+   "rule": "change beyond the pre-registered band",
+   "leaf": "alphaStar.variantMax",
+   "kind": "fraction",
+   "maxChange": 0.025000000000000022,
+   "native": 0.806,
+   "perVariant": {
+    "2,0": 0.814,
+    "2,1": 0.815,
+    "3,0": 0.781,
+    "3,1": 0.787,
+    "3,2": 0.785
+   }
+  },
+  {
+   "stratum": "fast",
+   "rule": "thinned estimate outside the native 95 % interval",
+   "leaf": "alphaStar",
+   "variants": [
+    "3,0",
+    "3,2"
+   ]
+  },
+  {
+   "stratum": "slow",
+   "rule": "change beyond the pre-registered band",
+   "leaf": "alphaStar.ci95.hi",
+   "kind": "fraction",
+   "maxChange": 0.02200000000000002,
+   "native": 0.65,
+   "perVariant": {
+    "2,0": 0.67,
+    "2,1": 0.672
+   }
+  },
+  {
+   "stratum": "slow",
+   "rule": "change beyond the pre-registered band",
+   "leaf": "alphaStar.variantMin",
+   "kind": "fraction",
+   "maxChange": 0.028000000000000025,
+   "native": 0.242,
+   "perVariant": {
+    "2,0": 0.268,
+    "2,1": 0.27
+   }
+  }
+ ],
+ "fGenMarginsMinus0p5": {
+  "fast": {
+   "native": 0.0036,
+   "2,0": 0.0026,
+   "2,1": 0.0023,
+   "3,0": 0.0032,
+   "3,1": 0.0027,
+   "3,2": 0.0032
+  },
+  "slow": {
+   "native": 0.0036,
+   "2,0": 0.0023,
+   "2,1": 0.002
+  }
+ },
+ "flaggedLeaves": {
+  "fast": 6,
+  "slow": 6
+ },
+ "escalationRulings": "reported as found; alpha* is an implied closure parameter solved from the same data, not an estimate of a generator share; the stored block and its verdicts are neither confirmed nor revised; the section-5 mechanism was pre-stated, not tested per leaf: 'consistent with', never 'caused by'",
+ "deviationRulings": [
+  "first run STOPped by the pre-registered midnight rule (date changed during a job): worked as designed, rerun",
+  "G1 counter expected value: 2 * loads - (drives whose load_drive returned None, no torque read): the literal raw-file read count of the spec sentence (1129 = 2 * 565 - 1; slow 415); the None drive is 20260723_173055.csv (a test asserts it is the same drive natively and in every thinned run)",
+  "G2 compares the 564 rows produced (one of the 565 eligible drives returns no reconstruction in either producer; nEligibleDrives 565 stated)",
+  "the tool was run five times (midnight stop; gate bookkeeping; drive-count labels; stratum count labels; final); the final run's leaves, flags, margins, diagnostics and escalations are identical to the previous run and its tables are byte-identical to the ones the auditor read",
+  "no spec Rev 3; the frozen spec is not edited"
+ ],
+ "conditions": [
+  "C1 deviations recorded (decision file, CHANGELOG), no Rev 3",
+  "C2 stratum counts split into eligible and closure drives (slow 208 eligible, 207 closure)",
+  "C3 einsum difference recorded; the auditor's numpy / BLAS / CPU record committed in M901_audit.json",
+  "C4 one sibling sub-key spliced; gtrClosure and the M879 / M899 / M900 leaves byte-identical; master MD5 unchanged",
+  "C5 test_m901 (variant literal, allow-list check, key sets, lost-drive assertion), encoding guard, ci_local, language gate A2 and release_check green before the PR",
+  "C6 CHANGELOG lists the escalations and the deviations; not displayed, no article figure"
+ ],
+ "limits": [
+  "partial bracket: master anchors fixed (offset variants rescale master columns with frame-derived ratios), total cadence sensitivity may be larger or smaller",
+  "interval layer reproduced from tool-derived tables; per-drive energies and the 23-variant loop gate-checked only",
+  "the 23 variants are not independent evidence; b of an interval endpoint is not an interval-width statement",
+  "raw/ = sha256-verified originals (M366), verified before the runs",
+  "no contrast between strata or variants; closure verdicts neither confirmed nor revised"
+ ],
+ "display": "not displayed; no article figure",
+ "needsAndriiSignoff": false
+}
