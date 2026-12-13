@@ -1,0 +1,329 @@
+{
+ "milestone": "M903",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "specSha256": "387D2E2BA68EB42E308364CADEE876DEA4FDC7559CF0FAFB945D1CF2265558CE",
+ "scriptSha256": "6dc42b29b639e4a95751c38a21be07f8a5b52b4c8d428d74b03aa5d721273f24",
+ "label": "estimated, model-derived predictive increment in out-of-sample R2; not causal; T_amb is driver-recorded",
+ "margin": 0.01,
+ "nBootRequested": 4000,
+ "primary": {
+  "deltaR2": -0.0013020573200011598,
+  "foldSeedRange": [
+   -0.0041029053871392,
+   1.948950576224906e-05
+  ],
+  "ci95": [
+   -0.00929267604053891,
+   0.0032281005319418138
+  ],
+  "bootSD": 0.0031062531129213175,
+  "mde_2p8sd": 0.008697508716179688,
+  "nBoot": 4000,
+  "pathB": {
+   "median": 0.000570871398337558,
+   "range": [
+    -0.0027420479573222467,
+    0.001678626803960248
+   ],
+   "reps": 20
+  },
+  "decision": "negligible at the registered margin",
+  "rmse_base_degC": 1.9136597285655388,
+  "rmse_with_ambient_degC": 1.9207148663798226,
+  "n": 381,
+  "nDays": 139
+ },
+ "inSampleCoefficient": {
+  "coef_dT_per_degC": 0.006532373553799271,
+  "se_cluster": 0.018771427278009345,
+  "ci95": [
+   -0.030259623911099043,
+   0.043324371018697586
+  ]
+ },
+ "identifiability": {
+  "VIF_T_amb": 2.8406918987794656,
+  "residualSD_T_amb_given_base_degC": 5.7279819399213245,
+  "corr_T_amb_T0": 0.6913564141188685,
+  "loggerQuantisation_degC": 1.0,
+  "weaklyIdentified": false
+ },
+ "sensitivities": {
+  "S1_T_amb_start_only": {
+   "deltaR2": -0.0011518863947702074,
+   "foldSeedRange": [
+    -0.0038850066536237904,
+    -5.476730920284112e-05
+   ],
+   "ci95": [
+    -0.00926832671861873,
+    0.002772314558931691
+   ],
+   "bootSD": 0.0030394411632433784,
+   "mde_2p8sd": 0.008510435257081459,
+   "nBoot": 4000,
+   "pathB": {
+    "median": -8.845591600176173e-05,
+    "range": [
+     -0.0016893938101975037,
+     0.0012891373978568543
+    ],
+    "reps": 10
+   },
+   "decision": "negligible at the registered margin",
+   "n": 381,
+   "nDays": 139
+  },
+  "S2_max_sensor_both_ends": {
+   "deltaR2": -0.0011033474235778162,
+   "foldSeedRange": [
+    -0.004124020392060168,
+    0.0004015609106168272
+   ],
+   "ci95": [
+    -0.009785882340294438,
+    0.0046677476792848
+   ],
+   "bootSD": 0.003420155127334855,
+   "mde_2p8sd": 0.009576434356537595,
+   "nBoot": 4000,
+   "pathB": {
+    "median": -0.00016000180242903284,
+    "range": [
+     -0.0011211052489004114,
+     0.0003730725013850744
+    ],
+    "reps": 10
+   },
+   "decision": "negligible at the registered margin",
+   "n": 381,
+   "nDays": 139
+  },
+  "S3_drop_I_period": {
+   "deltaR2": -0.001321029280906938,
+   "foldSeedRange": [
+    -0.004258156637729327,
+    -2.7540282011684347e-05
+   ],
+   "ci95": [
+    -0.009700752827691703,
+    0.0031677181191545755
+   ],
+   "bootSD": 0.003166791440228573,
+   "mde_2p8sd": 0.008867016032640004,
+   "nBoot": 4000,
+   "decision": "negligible at the registered margin",
+   "n": 381,
+   "nDays": 139
+  },
+  "S4_duration_ge_1200s": {
+   "deltaR2": -0.0013454715058511257,
+   "foldSeedRange": [
+    -0.005989751912636843,
+    -0.00012895236985766
+   ],
+   "ci95": [
+    -0.01419315862337991,
+    0.005980576790341713
+   ],
+   "bootSD": 0.00479093424704086,
+   "mde_2p8sd": 0.013414615891714408,
+   "nBoot": 4000,
+   "decision": "not established at this support",
+   "n": 211,
+   "nDays": 101
+  },
+  "S5_with_interaction": {
+   "deltaR2": -0.0025528761898063745,
+   "foldSeedRange": [
+    -0.005750422172426273,
+    0.0004578338607292842
+   ],
+   "ci95": [
+    -0.020822813156971556,
+    0.008792497162354434
+   ],
+   "bootSD": 0.007264853903507388,
+   "mde_2p8sd": 0.020341590929820685,
+   "nBoot": 4000,
+   "decision": "not established at this support",
+   "n": 381,
+   "nDays": 139
+  },
+  "S6_cooling_air_subset": {
+   "deltaR2": 0.0006271265263289583,
+   "foldSeedRange": [
+    -0.009986538648406262,
+    0.005860433390184605
+   ],
+   "ci95": [
+    -0.030811789122916062,
+    0.02863594811070219
+   ],
+   "bootSD": 0.014053287620168768,
+   "mde_2p8sd": 0.03934920533647255,
+   "nBoot": 4000,
+   "decision": "not established at this support",
+   "n": 179,
+   "nDays": 61
+  },
+  "S7_week_blocked_cv": {
+   "deltaR2": -0.0014495684160546474,
+   "foldSeedRange": [
+    -0.003929138806145427,
+    -0.0002552433321514336
+   ],
+   "ci95": [
+    -0.011652257493031514,
+    0.003793073666171246
+   ],
+   "bootSD": 0.0037630217721393894,
+   "mde_2p8sd": 0.01053646096199029,
+   "nBoot": 4000,
+   "decision": "not established at this support",
+   "n": 381,
+   "nDays": 139
+  },
+  "S8_clip_1_99_in_fold": {
+   "deltaR2": -0.0015227077156492186,
+   "foldSeedRange": [
+    -0.003994432756422861,
+    2.316671876578802e-05
+   ],
+   "ci95": [
+    -0.008967150522310808,
+    0.00310725467415664
+   ],
+   "bootSD": 0.002994970872158561,
+   "mde_2p8sd": 0.00838591844204397,
+   "nBoot": 4000,
+   "decision": "negligible at the registered margin",
+   "n": 381,
+   "nDays": 139
+  },
+  "S9_sentinel_200A": {
+   "deltaR2": -0.0013073999633158029,
+   "foldSeedRange": [
+    -0.004047067788280123,
+    1.0610226203189299e-05
+   ],
+   "ci95": [
+    -0.009223628816303495,
+    0.0031287245487893554
+   ],
+   "bootSD": 0.003086032321824544,
+   "mde_2p8sd": 0.008640890501108722,
+   "nBoot": 4000,
+   "decision": "negligible at the registered margin",
+   "n": 381,
+   "nDays": 139
+  },
+  "S10_trim_ambient_tails": {
+   "deltaR2": -0.0001793485364766645,
+   "foldSeedRange": [
+    -0.0038526831473979506,
+    0.0022306091098535097
+   ],
+   "ci95": [
+    -0.009902914162831322,
+    0.006718385527154118
+   ],
+   "bootSD": 0.004105162126737967,
+   "mde_2p8sd": 0.011494453954866308,
+   "nBoot": 4000,
+   "decision": "not established at this support (MDE exceeds the margin: 'negligible' unattainable)",
+   "n": 312,
+   "nDays": 124
+  },
+  "S11_spline_T0_and_park_gap": {
+   "deltaR2": -0.0012897551990428968,
+   "foldSeedRange": [
+    -0.0034831604101980274,
+    0.0001575865923867381
+   ],
+   "ci95": [
+    -0.008909294627085906,
+    0.003892612862385236
+   ],
+   "bootSD": 0.003018438353534054,
+   "mde_2p8sd": 0.00845162738989535,
+   "nBoot": 4000,
+   "decision": "negligible at the registered margin",
+   "n": 381,
+   "nDays": 139
+  },
+  "S12_drop_coolant": {
+   "deltaR2": 0.006797450499809177,
+   "foldSeedRange": [
+    0.0029162055182290203,
+    0.01029525381410501
+   ],
+   "ci95": [
+    -0.00673214609372896,
+    0.024045318331361618
+   ],
+   "bootSD": 0.007845850118946687,
+   "mde_2p8sd": 0.02196838033305072,
+   "nBoot": 4000,
+   "decision": "not established at this support",
+   "n": 381,
+   "nDays": 139
+  },
+  "S13_physics_dur_x": {
+   "deltaR2": -0.002583591255797435,
+   "foldSeedRange": [
+    -0.030426718259232932,
+    0.007467180160138143
+   ],
+   "ci95": [
+    -0.0586442066892535,
+    0.023815227537009605
+   ],
+   "bootSD": 0.021448791097557717,
+   "mde_2p8sd": 0.0600566150731616,
+   "nBoot": 4000,
+   "decision": "not established at this support",
+   "n": 381,
+   "nDays": 139
+  }
+ },
+ "postHocExtras": {
+  "X1_no_T_start_term": {
+   "deltaR2": 0.02077216571447521,
+   "foldSeedRange": [
+    0.01626262678892576,
+    0.029645781948801186
+   ],
+   "ci95": [
+    -0.0056415574341549535,
+    0.06220172775307627
+   ],
+   "bootSD": 0.01737259835396953,
+   "mde_2p8sd": 0.04864327539111468,
+   "nBoot": 4000,
+   "status": "post-hoc, not registered, no decision"
+  },
+  "X2_no_coolant_no_engine_proxy": {
+   "deltaR2": 0.006170507534113301,
+   "foldSeedRange": [
+    0.001744530579465109,
+    0.010547053691236763
+   ],
+   "ci95": [
+    -0.008818832271751391,
+    0.024330395065693393
+   ],
+   "bootSD": 0.008426931743141146,
+   "mde_2p8sd": 0.02359540888079521,
+   "nBoot": 4000,
+   "status": "post-hoc, not registered, no decision"
+  }
+ },
+ "S14_placebo": {
+  "permutations": 500,
+  "meanDeltaR2": -0.000572768119271906,
+  "p95": 0.0022784085983492556,
+  "seed": 42
+ },
+ "decisionFinal": "specification-dependent (primary: negligible at the registered margin; differs under S7_week_blocked_cv, S12_drop_coolant, S13_physics_dur_x)"
+}

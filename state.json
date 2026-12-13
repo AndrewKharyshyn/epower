@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-13T08:05:24+00:00",
- "changelog_head": "## M902 (2026-12-13): Battery warm-up factor attribution (current, ambient, engine, initial state, assumed HVAC): auxiliary record, no dashboard change",
+ "generated_utc": "2026-12-13T10:13:20+00:00",
+ "changelog_head": "## M903 (2026-12-13): Ambient given the starting temperature: conditional predictive increment on pack warm-up (auxiliary record, no dashboard change)",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "b0c5cb48",
+  "head": "4e605efc",
   "dirty": true
  },
  "python": "3.12.10"
