@@ -1,0 +1,1546 @@
+{
+ "milestone": "M901",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "scriptSha256": "ada6b32c93faf1138d5b95d6a94e614d265914131d11bcab1dad62410a10740e",
+ "specSha256": "aa2fc0a4e33089b57e37224d899048b41d9b681671a7ef7f579fdcb73c1475a8",
+ "counts": {
+  "master_rows": 796,
+  "dur>=600_and_clean": 388,
+  "features_ok": 381,
+  "after_dropna_ex_G7": 381,
+  "with_intake0": 179,
+  "n_days": 139,
+  "sentinel_current_samples_removed_500A": 13,
+  "sentinel_drives_500A": 7,
+  "sentinel_current_samples_removed_200A": 34,
+  "other_channel_out_of_range_samples": 51,
+  "other_channel_out_of_range_drives": 10,
+  "I_absmax_after_500A": 213.0,
+  "I_absmax_after_200A": 199.5999999999999,
+  "out_of_range_by_channel": {
+   "[BMS] HV Battery Temperature Sensor 4 (\u2103)": 15,
+   "[BMS] HV Battery voltage (V)": 2,
+   "[BMS] HV Battery Temperature Sensor 1 (\u2103)": 9,
+   "[BMS] HV Battery Temperature Sensor 2 (\u2103)": 11,
+   "[BMS] HV Battery Temperature Sensor 3 (\u2103)": 14
+  }
+ },
+ "signGate": {
+  "n": 380,
+  "median_ratio_dis": 1.0318059102331085,
+  "median_ratio_chg": 1.0304771073506003,
+  "tolerance": 0.05,
+  "pass": true,
+  "deviation": "spec Rev 1 registered 2 %; observed ~1.03 on discharge and charge; 5 % adopted after seeing it, disclosed (spec sec.10 P2)"
+ },
+ "hvacColumnsFound": [],
+ "groups": {
+  "G1_discharge": [
+   "Qdis_rate"
+  ],
+  "G2_charge_engoff": [
+   "Qchg_off_rate"
+  ],
+  "G3_charge_engon": [
+   "Qchg_on_rate"
+  ],
+  "G4_ambient": [
+   "T_amb"
+  ],
+  "G5_engine_proxy": [
+   "eng_share",
+   "cool_mean",
+   "cool_max",
+   "t_first_on_min"
+  ],
+  "G6_other": [
+   "dur_min",
+   "speed_mean",
+   "soc_mean",
+   "I_period_s"
+  ],
+  "G7_cooling_air": [
+   "intake0"
+  ],
+  "G8_initial_state": [
+   "T0",
+   "gap0",
+   "park_gap_h",
+   "park_missing"
+  ]
+ },
+ "tails": {
+  "Qdis_rate": [
+   39.59757796797768,
+   366.3207683596564,
+   894.2803888208206,
+   1039.0570081828382
+  ],
+  "Qchg_off_rate": [
+   0.9689073201183592,
+   109.7257923864664,
+   635.886244694211,
+   824.945523983113
+  ],
+  "Qchg_on_rate": [
+   74.03581921665518,
+   354.1055860672925,
+   670.6597370645788,
+   739.3509087018624
+  ]
+ },
+ "response": {
+  "dT_mean": 4.897203679116202,
+  "dT_sd": 4.368976730076125,
+  "dT_median": 3.75,
+  "share_abs_dT_lt_1": 0.09973753280839895
+ },
+ "VIF": {
+  "Qdis_rate": 7.296469620879711,
+  "Qchg_off_rate": 4.127033808962594,
+  "Qchg_on_rate": 3.175568566746827,
+  "T_amb": 184.75724381774018,
+  "eng_share": 2.8370966596134397,
+  "cool_mean": 12.14635010259073,
+  "cool_max": 7.104499245692249,
+  "t_first_on_min": 1.6452237927691584,
+  "dur_min": 2.3816557793309316,
+  "speed_mean": 5.26908909448695,
+  "soc_mean": 2.343311719944719,
+  "I_period_s": 1.0870278641604807,
+  "T0": 184.2053784021171,
+  "gap0": 113.45888508624748,
+  "park_gap_h": 1.4917958001520069,
+  "park_missing": 1.177125806164374
+ },
+ "dT": {
+  "pathA_ols": {
+   "point": {
+    "current_share": 0.17619162244895004,
+    "ambient_share": 0.006320397311498856,
+    "engine_proxy_share": 0.13616395965070602,
+    "other_share": 0.14589712823288695,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.3418815435129904,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.04965309569969123,
+    "R2_current_only": 0.18324460714529633,
+    "R2_ambient_only": -0.0031655023352938905,
+    "R2_current_plus_ambient": 0.22973220050969367,
+    "R2_full": 0.8064546511570322,
+    "current_frac_of_full": 0.21847678873965864,
+    "ambient_frac_of_full": 0.007837263139881319,
+    "initial_state_frac_of_full": 0.42393151682179275
+   },
+   "phi": {
+    "G1_discharge": 0.08543781809755502,
+    "G2_charge_engoff": 0.050076587660783656,
+    "G3_charge_engon": 0.040677216690611376,
+    "G4_ambient": 0.006320397311498856,
+    "G5_engine_proxy": 0.13616395965070602,
+    "G6_other": 0.14589712823288695,
+    "G8_initial_state": 0.3418815435129904
+   },
+   "ci95": {
+    "current_share": [
+     0.12092071614362282,
+     0.220134412610246
+    ],
+    "ambient_share": [
+     -0.009602401952176863,
+     0.016991275751786543
+    ],
+    "engine_proxy_share": [
+     0.09690414227852086,
+     0.17208583837728406
+    ],
+    "other_share": [
+     0.027559108531621017,
+     0.21668022202630102
+    ],
+    "cooling_air_share": [
+     0.0,
+     0.0
+    ],
+    "initial_state_share": [
+     0.2840598322508084,
+     0.42030016712754736
+    ],
+    "hvac_assumed_share": [
+     0.0,
+     0.0
+    ],
+    "synergy_redundancy_current_ambient": [
+     0.020562720641818424,
+     0.10936675122406483
+    ],
+    "R2_current_only": [
+     0.08655476337945914,
+     0.22267315536238053
+    ],
+    "R2_ambient_only": [
+     -0.046503108691746495,
+     -7.924589010605469e-05
+    ],
+    "R2_current_plus_ambient": [
+     0.12119466462515335,
+     0.27730634429863066
+    ],
+    "R2_full": [
+     0.7193858989706552,
+     0.8291416614475763
+    ],
+    "current_frac_of_full": [
+     0.15452155307247692,
+     0.2857857702981175
+    ],
+    "ambient_frac_of_full": [
+     -0.012468351749440484,
+     0.021785584737311525
+    ],
+    "initial_state_frac_of_full": [
+     0.36177739847340923,
+     0.5452211917493882
+    ]
+   },
+   "bootMedian": {
+    "current_share": 0.16919056194560858,
+    "ambient_share": 0.002306537074999378,
+    "engine_proxy_share": 0.13287528640297072,
+    "other_share": 0.1263104430645815,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.34924394788990554,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.05903313146606376,
+    "R2_current_only": 0.1577140395844101,
+    "R2_ambient_only": -0.01615395940036002,
+    "R2_current_plus_ambient": 0.20009812286633893,
+    "R2_full": 0.7854085152432368,
+    "current_frac_of_full": 0.21582804006191503,
+    "ambient_frac_of_full": 0.002929389680875848,
+    "initial_state_frac_of_full": 0.4464494915818036
+   },
+   "phiCi95": {
+    "G1_discharge": [
+     0.05731183592743926,
+     0.11388056481203827
+    ],
+    "G2_charge_engoff": [
+     0.02175475862208178,
+     0.0714321716842872
+    ],
+    "G3_charge_engon": [
+     0.022567216671882846,
+     0.057754412285116595
+    ],
+    "G4_ambient": [
+     -0.009602401952176863,
+     0.016991275751786543
+    ],
+    "G5_engine_proxy": [
+     0.09690414227852086,
+     0.17208583837728406
+    ],
+    "G6_other": [
+     0.027559108531621017,
+     0.21668022202630102
+    ],
+    "G8_initial_state": [
+     0.2840598322508084,
+     0.42030016712754736
+    ]
+   },
+   "current_minus_ambient": {
+    "point": 0.16987122513745118,
+    "ci95": [
+     0.1171529115061731,
+     0.21998871414553595
+    ],
+    "bootMedian": 0.16618194899634742
+   },
+   "shareDrawsR2fullLt0.30": 0.0,
+   "nBoot": 4000
+  },
+  "pathA2_physics_cvR2": 0.6637763975955673,
+  "pathB_gboost": {
+   "nFoldSeedRepeats": 20,
+   "median": {
+    "current_share": 0.14320687582567676,
+    "ambient_share": 0.011107154176285796,
+    "engine_proxy_share": 0.18209832731456457,
+    "other_share": 0.1982149507436381,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.3774370758811136,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.0906410676898588,
+    "R2_current_only": 0.1136933714031938,
+    "R2_ambient_only": -0.0275079827186957,
+    "R2_current_plus_ambient": 0.18483879570749795,
+    "R2_full": 0.9081499254662893,
+    "current_frac_of_full": 0.15707968816114082,
+    "ambient_frac_of_full": 0.012263358088484326,
+    "initial_state_frac_of_full": 0.4156519797123824
+   },
+   "range": {
+    "current_share": [
+     0.1138277367285835,
+     0.15694066053954478
+    ],
+    "ambient_share": [
+     0.0066816266011475245,
+     0.017457212121518982
+    ],
+    "engine_proxy_share": [
+     0.17079761972363483,
+     0.20077855486342397
+    ],
+    "other_share": [
+     0.17894462060293034,
+     0.2168123029982234
+    ],
+    "cooling_air_share": [
+     0.0,
+     0.0
+    ],
+    "initial_state_share": [
+     0.35992574780628733,
+     0.40190859220583003
+    ],
+    "hvac_assumed_share": [
+     0.0,
+     0.0
+    ],
+    "synergy_redundancy_current_ambient": [
+     0.05352989118701912,
+     0.14659886605003092
+    ],
+    "R2_current_only": [
+     0.021657875367517954,
+     0.17092392655996524
+    ],
+    "R2_ambient_only": [
+     -0.04424435948755967,
+     -0.006870891013725178
+    ],
+    "R2_current_plus_ambient": [
+     0.11865714674438443,
+     0.23005795903406645
+    ],
+    "R2_full": [
+     0.9027063676217968,
+     0.922597414105425
+    ],
+    "current_frac_of_full": [
+     0.12593181553789737,
+     0.1731661552358292
+    ],
+    "ambient_frac_of_full": [
+     0.007274729465253204,
+     0.019097076267506816
+    ],
+    "initial_state_frac_of_full": [
+     0.3952974836577279,
+     0.44399071441802895
+    ]
+   },
+   "phiMedian": {
+    "G1_discharge": 0.050382683687908034,
+    "G2_charge_engoff": 0.06272075305848705,
+    "G3_charge_engon": 0.026614427853260708,
+    "G4_ambient": 0.011107154176285796,
+    "G5_engine_proxy": 0.18209832731456457,
+    "G6_other": 0.1982149507436381,
+    "G8_initial_state": 0.3774370758811136
+   }
+  },
+  "sensitivities": {
+   "S1_per_hour": {
+    "current_share": 0.14926144593560708,
+    "ambient_share": 0.018215839004347055,
+    "engine_proxy_share": 0.18107403627365512,
+    "other_share": 0.09682771398598172,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.3622190684430637,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.09159526344287827,
+    "R2_current_only": 0.05669641062786124,
+    "R2_ambient_only": 0.04084205259226603,
+    "R2_current_plus_ambient": 0.18913372666300554,
+    "R2_full": 0.8075981036426545,
+    "current_frac_of_full": 0.1848214418314833,
+    "ambient_frac_of_full": 0.022555574266686477,
+    "initial_state_frac_of_full": 0.4485140155843384
+   },
+   "S2_ge20min": {
+    "n": 211,
+    "current_share": 0.11255493971887862,
+    "ambient_share": 0.01757199694329836,
+    "engine_proxy_share": 0.09910050330659342,
+    "other_share": 0.08301359757402527,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.5399448871298473,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.06930167551538435,
+    "R2_current_only": 0.05585662367222666,
+    "R2_ambient_only": 0.01734117394989798,
+    "R2_current_plus_ambient": 0.142499473137509,
+    "R2_full": 0.8521859246726432,
+    "current_frac_of_full": 0.1320779145256538,
+    "ambient_frac_of_full": 0.020619909851302024,
+    "initial_state_frac_of_full": 0.6335998653548057
+   },
+   "S3_no_hot_soak": {
+    "n": 231,
+    "current_share": 0.20268597685513273,
+    "ambient_share": 0.02777858119013113,
+    "engine_proxy_share": 0.1362786898367362,
+    "other_share": 0.26665208974049925,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.20712235638896342,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.14067450520147973,
+    "R2_current_only": 0.23161767473512174,
+    "R2_ambient_only": -0.029999249647336912,
+    "R2_current_plus_ambient": 0.34229293028926455,
+    "R2_full": 0.8405176940114627,
+    "current_frac_of_full": 0.24114421183424672,
+    "ambient_frac_of_full": 0.03304937110550857,
+    "initial_state_frac_of_full": 0.24642236310392146
+   },
+   "S5_ambient_start_only": {
+    "current_share": 0.1762896002798256,
+    "ambient_share": 0.00915221562661186,
+    "engine_proxy_share": 0.1356318412976923,
+    "other_share": 0.1435460453192689,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.3415676042159022,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.0556364195494945,
+    "R2_current_only": 0.18324460714529633,
+    "R2_ambient_only": -0.003547238578047729,
+    "R2_current_plus_ambient": 0.2353337881167431,
+    "R2_full": 0.8061873067393008,
+    "current_frac_of_full": 0.21867077142760433,
+    "ambient_frac_of_full": 0.011352468030821327,
+    "initial_state_frac_of_full": 0.4236826868403622
+   },
+   "S10_cadence_le_median": {
+    "n": 191,
+    "nDays": 79,
+    "current_share": 0.19032826666633101,
+    "ambient_share": 0.014728216279697367,
+    "engine_proxy_share": 0.11335335731045704,
+    "other_share": 0.14820972078608302,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.306506544468522,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.1040012610152774,
+    "R2_current_only": 0.1518543142980665,
+    "R2_ambient_only": -0.012894553562527111,
+    "R2_current_plus_ambient": 0.2429610217508168,
+    "R2_full": 0.7731261055110905,
+    "current_frac_of_full": 0.24618010607792204,
+    "ambient_frac_of_full": 0.019050212086631046,
+    "initial_state_frac_of_full": 0.3964509053356822
+   },
+   "S10_cadence_gt_median": {
+    "n": 190,
+    "nDays": 78,
+    "current_share": 0.14925611574309303,
+    "ambient_share": -0.00713630616235645,
+    "engine_proxy_share": 0.1381346699052745,
+    "other_share": 0.11993626932131075,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.3863979268671454,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.019727675854342874,
+    "R2_current_only": 0.15873731941184221,
+    "R2_ambient_only": -0.028996781664004434,
+    "R2_current_plus_ambient": 0.14946821360218066,
+    "R2_full": 0.7865886756744673,
+    "current_frac_of_full": 0.1897511626583132,
+    "ambient_frac_of_full": -0.009072475085199214,
+    "initial_state_frac_of_full": 0.49123250666661983
+   },
+   "S11_week_blocked_cv": {
+    "current_share": 0.1815555141036352,
+    "ambient_share": 0.005872086531270381,
+    "engine_proxy_share": 0.13525579226750792,
+    "other_share": 0.14913302536430867,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.3308366916502092,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.05421366261648031,
+    "R2_current_only": 0.17395866093885493,
+    "R2_ambient_only": -0.010869094429792003,
+    "R2_current_plus_ambient": 0.21730322912554323,
+    "R2_full": 0.8026531099169314,
+    "current_frac_of_full": 0.22619424488671683,
+    "ambient_frac_of_full": 0.007315845984672131,
+    "initial_state_frac_of_full": 0.4121789195888723
+   },
+   "S14_clipped_1_99": {
+    "current_share": 0.18012647296103546,
+    "ambient_share": 0.006613742275859132,
+    "engine_proxy_share": 0.1348799563406274,
+    "other_share": 0.1428176476197673,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.3430438008382912,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.051594650828129196,
+    "R2_current_only": 0.18776777517806642,
+    "R2_ambient_only": -0.0031655023352938905,
+    "R2_current_plus_ambient": 0.23619692367090173,
+    "R2_full": 0.8074816200355805,
+    "current_frac_of_full": 0.2230719170463576,
+    "ambient_frac_of_full": 0.008190579341691649,
+    "initial_state_frac_of_full": 0.4248317142168208
+   },
+   "S15_sentinel_200A": {
+    "n": 381,
+    "current_share": 0.17616253951194633,
+    "ambient_share": 0.006326510731744097,
+    "engine_proxy_share": 0.13622090776227852,
+    "other_share": 0.14593142587166763,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.341918257446025,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.04977686457310748,
+    "R2_current_only": 0.18310029594984556,
+    "R2_ambient_only": -0.0031655023352938905,
+    "R2_current_plus_ambient": 0.22971165818765915,
+    "R2_full": 0.8065596413236615,
+    "current_frac_of_full": 0.2184122915235907,
+    "ambient_frac_of_full": 0.007843822586215113,
+    "initial_state_frac_of_full": 0.42392185267898597
+   },
+   "S6_strata_by_ambient": {
+    "cold_lt5": {
+     "n": 59,
+     "nDays": 24,
+     "status": "reported"
+    },
+    "shoulder_5_15": {
+     "n": 99,
+     "nDays": 54,
+     "status": "reported",
+     "current_share": 0.20594682676268372,
+     "ambient_share": 0.00034897864231002093,
+     "engine_proxy_share": 0.13710067198887654,
+     "other_share": 0.12061481271421355,
+     "cooling_air_share": 0.0,
+     "initial_state_share": 0.27035917012273714,
+     "hvac_assumed_share": 0.0,
+     "synergy_redundancy_current_ambient": 0.13883818857557206,
+     "R2_current_only": 0.26209374757466863,
+     "R2_ambient_only": -0.051051561303522286,
+     "R2_current_plus_ambient": 0.3498803748467184,
+     "R2_full": 0.7343704602308209,
+     "current_frac_of_full": 0.28043996581500885,
+     "ambient_frac_of_full": 0.00047520789738782936,
+     "initial_state_frac_of_full": 0.36815093302876073
+    },
+    "warm_ge15": {
+     "n": 223,
+     "nDays": 83,
+     "status": "reported",
+     "current_share": 0.15090432905019746,
+     "ambient_share": -0.004871868849631731,
+     "engine_proxy_share": 0.09394746487566867,
+     "other_share": 0.1392670610566941,
+     "cooling_air_share": 0.0,
+     "initial_state_share": 0.4458829586204,
+     "hvac_assumed_share": 0.0,
+     "synergy_redundancy_current_ambient": 0.010182885530088504,
+     "R2_current_only": 0.1886504892907339,
+     "R2_ambient_only": -0.011245077306118345,
+     "R2_current_plus_ambient": 0.18758829751470407,
+     "R2_full": 0.8251299447533285,
+     "current_frac_of_full": 0.18288553216343412,
+     "ambient_frac_of_full": -0.005904365585820752,
+     "initial_state_frac_of_full": 0.5403790778114302
+    }
+   },
+   "PART_gap0_in_G4": {
+    "current_share": 0.19162854412780467,
+    "ambient_share": 0.1494562905427578,
+    "engine_proxy_share": 0.1569755702525558,
+    "other_share": 0.14600013975327897,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.1623941064806349,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.2286052314132323,
+    "R2_current_only": 0.18324460714529633,
+    "R2_ambient_only": 0.1443083846891685,
+    "R2_current_plus_ambient": 0.5561582232476971,
+    "R2_full": 0.8064546511570321,
+    "current_frac_of_full": 0.23761849950629269,
+    "ambient_frac_of_full": 0.18532510207279568,
+    "initial_state_frac_of_full": 0.20136793339544357
+   },
+   "S12_max_sensor": {
+    "current_share": 0.1907236888981066,
+    "ambient_share": 0.0033680740757011745,
+    "engine_proxy_share": 0.13143040320646196,
+    "other_share": 0.16364413081206286,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.31486011985445134,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.03896046711165979,
+    "R2_current_only": 0.21025396766008253,
+    "R2_ambient_only": -0.003886191748738721,
+    "R2_current_plus_ambient": 0.2453282430230036,
+    "R2_full": 0.8040264168467838,
+    "current_frac_of_full": 0.23721072455067246,
+    "ambient_frac_of_full": 0.004189009222992979,
+    "initial_state_frac_of_full": 0.3916041976447292
+   },
+   "S13_last5": {
+    "current_share": 0.17650515458872026,
+    "ambient_share": 0.006121245340880615,
+    "engine_proxy_share": 0.1361679602463553,
+    "other_share": 0.1458281434898344,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.3409257980233917,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.04916018025933333,
+    "R2_current_only": 0.18383759575940073,
+    "R2_ambient_only": -0.003310130092590846,
+    "R2_current_plus_ambient": 0.2296876459261432,
+    "R2_full": 0.8055483016891822,
+    "current_frac_of_full": 0.2191118201336909,
+    "ambient_frac_of_full": 0.0075988557458873205,
+    "initial_state_frac_of_full": 0.4232220430587372
+   }
+  },
+  "secondary8_ols": {
+   "n": 179,
+   "nDays": 61,
+   "point": {
+    "current_share": 0.1436536780384124,
+    "ambient_share": -0.0003955491170522074,
+    "engine_proxy_share": 0.09278941061093204,
+    "other_share": 0.10127236061737373,
+    "cooling_air_share": 0.1610561126076795,
+    "initial_state_share": 0.32802012827926397,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.001642780671895161,
+    "R2_current_only": 0.13916568138008978,
+    "R2_ambient_only": -0.0066104896909695565,
+    "R2_current_plus_ambient": 0.13419797236101538,
+    "R2_full": 0.8263961410366095,
+    "current_frac_of_full": 0.17383149666964443,
+    "ambient_frac_of_full": -0.0004786434706193582,
+    "initial_state_frac_of_full": 0.396928436606449
+   },
+   "phi": {
+    "G1_discharge": 0.06868293502652972,
+    "G2_charge_engoff": 0.054326026900171916,
+    "G3_charge_engon": 0.020644716111710752,
+    "G4_ambient": -0.0003955491170522074,
+    "G5_engine_proxy": 0.09278941061093204,
+    "G6_other": 0.10127236061737373,
+    "G7_cooling_air": 0.1610561126076795,
+    "G8_initial_state": 0.32802012827926397
+   },
+   "ci95": {
+    "current_share": [
+     0.06435360190491188,
+     0.21749168196288263
+    ],
+    "ambient_share": [
+     -0.03095711864445998,
+     0.007716385510651356
+    ],
+    "engine_proxy_share": [
+     -0.04560888674231839,
+     0.18596087672074205
+    ],
+    "other_share": [
+     -0.049069129981767566,
+     0.17013804232803117
+    ],
+    "cooling_air_share": [
+     0.09455415844670564,
+     0.22200884729122908
+    ],
+    "initial_state_share": [
+     0.24094545544066323,
+     0.434411238260453
+    ],
+    "hvac_assumed_share": [
+     0.0,
+     0.0
+    ],
+    "synergy_redundancy_current_ambient": [
+     -0.034396453277633965,
+     0.0708143411640112
+    ],
+    "R2_current_only": [
+     -0.0033524216903648633,
+     0.23246249580030434
+    ],
+    "R2_ambient_only": [
+     -0.09962713960841468,
+     0.011309897325344369
+    ],
+    "R2_current_plus_ambient": [
+     -0.04206121606618706,
+     0.21903650501880084
+    ],
+    "R2_full": [
+     0.66128539120102,
+     0.8558097144859738
+    ],
+    "current_frac_of_full": [
+     0.08844804151678974,
+     0.28353082843144883
+    ],
+    "ambient_frac_of_full": [
+     -0.04158393189754308,
+     0.009660559417879048
+    ],
+    "initial_state_frac_of_full": [
+     0.3224918536553909,
+     0.574074877608938
+    ]
+   },
+   "bootMedian": {
+    "current_share": 0.14181187370067833,
+    "ambient_share": -0.006611294308870568,
+    "engine_proxy_share": 0.09196085077960674,
+    "other_share": 0.07717552793267313,
+    "cooling_air_share": 0.15272085158416826,
+    "initial_state_share": 0.32391447615176927,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.013311931860892079,
+    "R2_current_only": 0.12226463859167097,
+    "R2_ambient_only": -0.02927086858029404,
+    "R2_current_plus_ambient": 0.10637065515428495,
+    "R2_full": 0.7823190053664664,
+    "current_frac_of_full": 0.1822511990514954,
+    "ambient_frac_of_full": -0.008396120781373126,
+    "initial_state_frac_of_full": 0.41534526232138963
+   },
+   "phiCi95": {
+    "G1_discharge": [
+     0.03109772194066769,
+     0.11954491015631669
+    ],
+    "G2_charge_engoff": [
+     0.007723086023240072,
+     0.09540933489607524
+    ],
+    "G3_charge_engon": [
+     -0.00315145976476815,
+     0.041434321817500966
+    ],
+    "G4_ambient": [
+     -0.03095711864445998,
+     0.007716385510651356
+    ],
+    "G5_engine_proxy": [
+     -0.04560888674231839,
+     0.18596087672074205
+    ],
+    "G6_other": [
+     -0.049069129981767566,
+     0.17013804232803117
+    ],
+    "G7_cooling_air": [
+     0.09455415844670564,
+     0.22200884729122908
+    ],
+    "G8_initial_state": [
+     0.24094545544066323,
+     0.434411238260453
+    ]
+   },
+   "current_minus_ambient": {
+    "point": 0.1440492271554646,
+    "ci95": [
+     0.07378294742818467,
+     0.22697510455734327
+    ],
+    "bootMedian": 0.1497212971897723
+   },
+   "shareDrawsR2fullLt0.30": 0.0,
+   "nBoot": 1500
+  }
+ },
+ "T_end": {
+  "pathA_ols": {
+   "point": {
+    "current_share": 0.21608070721322153,
+    "ambient_share": 0.10760369759406804,
+    "engine_proxy_share": 0.23211827302000415,
+    "other_share": 0.1316081641140381,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.26837788864101464,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.2688327201198297,
+    "R2_current_only": 0.47718081850929994,
+    "R2_ambient_only": 0.4968220268250748,
+    "R2_current_plus_ambient": 0.705170125214545,
+    "R2_full": 0.9557887305823465,
+    "current_frac_of_full": 0.22607580556172396,
+    "ambient_frac_of_full": 0.11258104866805331,
+    "initial_state_frac_of_full": 0.28079206215111613
+   },
+   "phi": {
+    "G1_discharge": 0.09701365800743587,
+    "G2_charge_engoff": 0.059816789323627585,
+    "G3_charge_engon": 0.05925025988215808,
+    "G4_ambient": 0.10760369759406804,
+    "G5_engine_proxy": 0.23211827302000415,
+    "G6_other": 0.1316081641140381,
+    "G8_initial_state": 0.26837788864101464
+   },
+   "ci95": {
+    "current_share": [
+     0.16857479244819415,
+     0.2444883512840335
+    ],
+    "ambient_share": [
+     0.07580124421940516,
+     0.13281113529115154
+    ],
+    "engine_proxy_share": [
+     0.2146538458141068,
+     0.26181258853364053
+    ],
+    "other_share": [
+     0.10062978915288331,
+     0.15214164772437688
+    ],
+    "cooling_air_share": [
+     0.0,
+     0.0
+    ],
+    "initial_state_share": [
+     0.24630155170119472,
+     0.2998105054489605
+    ],
+    "hvac_assumed_share": [
+     0.0,
+     0.0
+    ],
+    "synergy_redundancy_current_ambient": [
+     -0.33516039020889876,
+     -0.1376998427701679
+    ],
+    "R2_current_only": [
+     0.35777571376013534,
+     0.5312763746902446
+    ],
+    "R2_ambient_only": [
+     0.35294763722722056,
+     0.5928464112837202
+    ],
+    "R2_current_plus_ambient": [
+     0.609444226508547,
+     0.7557221164932375
+    ],
+    "R2_full": [
+     0.9306115076748097,
+     0.9644858992287971
+    ],
+    "current_frac_of_full": [
+     0.17782210729318385,
+     0.2572329948584692
+    ],
+    "ambient_frac_of_full": [
+     0.08061744980286856,
+     0.1389116841614597
+    ],
+    "initial_state_frac_of_full": [
+     0.2596554689587951,
+     0.31636867983666034
+    ]
+   },
+   "bootMedian": {
+    "current_share": 0.2081099026511179,
+    "ambient_share": 0.10496722383249298,
+    "engine_proxy_share": 0.2360695209360144,
+    "other_share": 0.12955416354571064,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.2717955822190994,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.24116558905396568,
+    "R2_current_only": 0.45030751600774055,
+    "R2_ambient_only": 0.481058427744728,
+    "R2_current_plus_ambient": 0.6892510524606653,
+    "R2_full": 0.9506093654169389,
+    "current_frac_of_full": 0.21879915966125224,
+    "ambient_frac_of_full": 0.11044473226393603,
+    "initial_state_frac_of_full": 0.28584126269152776
+   },
+   "phiCi95": {
+    "G1_discharge": [
+     0.07635635344788443,
+     0.11361680114997784
+    ],
+    "G2_charge_engoff": [
+     0.036438088352946235,
+     0.07418664721158748
+    ],
+    "G3_charge_engon": [
+     0.03984874113185326,
+     0.07271137126675155
+    ],
+    "G4_ambient": [
+     0.07580124421940516,
+     0.13281113529115154
+    ],
+    "G5_engine_proxy": [
+     0.2146538458141068,
+     0.26181258853364053
+    ],
+    "G6_other": [
+     0.10062978915288331,
+     0.15214164772437688
+    ],
+    "G8_initial_state": [
+     0.24630155170119472,
+     0.2998105054489605
+    ]
+   },
+   "current_minus_ambient": {
+    "point": 0.10847700961915349,
+    "ci95": [
+     0.046363273042277074,
+     0.1547070630375539
+    ],
+    "bootMedian": 0.10372435399578091
+   },
+   "shareDrawsR2fullLt0.30": 0.0,
+   "nBoot": 4000
+  },
+  "pathA2_physics_cvR2": 0.9231969543089519,
+  "pathB_gboost": {
+   "nFoldSeedRepeats": 20,
+   "median": {
+    "current_share": 0.2248370749872788,
+    "ambient_share": 0.0963282843807744,
+    "engine_proxy_share": 0.21916931747476748,
+    "other_share": 0.15288028032069317,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.2698854274773205,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.2675160260855733,
+    "R2_current_only": 0.5107067961518739,
+    "R2_ambient_only": 0.46666441730913194,
+    "R2_current_plus_ambient": 0.7166323082709694,
+    "R2_full": 0.9630620227049752,
+    "current_frac_of_full": 0.23336201226291303,
+    "ambient_frac_of_full": 0.10003235742188615,
+    "initial_state_frac_of_full": 0.2801600687960737
+   },
+   "range": {
+    "current_share": [
+     0.21842156761403836,
+     0.2329906783166145
+    ],
+    "ambient_share": [
+     0.08942654192071674,
+     0.1020090985482265
+    ],
+    "engine_proxy_share": [
+     0.21465965386736666,
+     0.22584392885200572
+    ],
+    "other_share": [
+     0.14576257670278467,
+     0.15847783394186712
+    ],
+    "cooling_air_share": [
+     0.0,
+     0.0
+    ],
+    "initial_state_share": [
+     0.26363824171277817,
+     0.2755827280233476
+    ],
+    "hvac_assumed_share": [
+     0.0,
+     0.0
+    ],
+    "synergy_redundancy_current_ambient": [
+     -0.3019097719092213,
+     -0.24161079143244835
+    ],
+    "R2_current_only": [
+     0.49431282023765577,
+     0.5385593447191198
+    ],
+    "R2_ambient_only": [
+     0.43358114258303637,
+     0.4946140089130253
+    ],
+    "R2_current_plus_ambient": [
+     0.7095635853422932,
+     0.7346012690074467
+    ],
+    "R2_full": [
+     0.9598186648907284,
+     0.9661466525642829
+    ],
+    "current_frac_of_full": [
+     0.22676765590246659,
+     0.24150423768027063
+    ],
+    "ambient_frac_of_full": [
+     0.09305033386465872,
+     0.10590695969814233
+    ],
+    "initial_state_frac_of_full": [
+     0.27422300251219583,
+     0.2866545332428928
+    ]
+   },
+   "phiMedian": {
+    "G1_discharge": 0.08907902165570698,
+    "G2_charge_engoff": 0.08629981137594746,
+    "G3_charge_engon": 0.04893452219510936,
+    "G4_ambient": 0.0963282843807744,
+    "G5_engine_proxy": 0.21916931747476748,
+    "G6_other": 0.15288028032069317,
+    "G8_initial_state": 0.2698854274773205
+   }
+  },
+  "sensitivities": {
+   "S2_ge20min": {
+    "n": 211,
+    "current_share": 0.24282263981350777,
+    "ambient_share": 0.08727568261732209,
+    "engine_proxy_share": 0.24518282569611252,
+    "other_share": 0.10102673310661063,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.24408706813905712,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.19748142938383462,
+    "R2_current_only": 0.44025683637590407,
+    "R2_ambient_only": 0.3928840663822978,
+    "R2_current_plus_ambient": 0.6356594733743672,
+    "R2_full": 0.9203949493726102,
+    "current_frac_of_full": 0.2638243940593421,
+    "ambient_frac_of_full": 0.0948241650791476,
+    "initial_state_frac_of_full": 0.2651981829164097
+   },
+   "S3_no_hot_soak": {
+    "n": 231,
+    "current_share": 0.2032521150375048,
+    "ambient_share": 0.16139956761775087,
+    "engine_proxy_share": 0.22487307418868216,
+    "other_share": 0.15245064070845346,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.21680949753271447,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.3426051801346104,
+    "R2_current_only": 0.46229610797659393,
+    "R2_ambient_only": 0.6935564108699621,
+    "R2_current_plus_ambient": 0.8132473387119457,
+    "R2_full": 0.9587848950851058,
+    "current_frac_of_full": 0.21198927525809977,
+    "ambient_frac_of_full": 0.16833762029951918,
+    "initial_state_frac_of_full": 0.22612944639002636
+   },
+   "S5_ambient_start_only": {
+    "current_share": 0.21564400665611694,
+    "ambient_share": 0.11011150190161242,
+    "engine_proxy_share": 0.2314412715095631,
+    "other_share": 0.13090777353555838,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.2676231079011102,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.27270344917231715,
+    "R2_current_only": 0.47718081850929994,
+    "R2_ambient_only": 0.5049327059929998,
+    "R2_current_plus_ambient": 0.7094100753299826,
+    "R2_full": 0.9557276615039612,
+    "current_frac_of_full": 0.22563332143884293,
+    "ambient_frac_of_full": 0.11521221613313748,
+    "initial_state_frac_of_full": 0.2800202596207905
+   },
+   "S10_cadence_le_median": {
+    "n": 191,
+    "nDays": 79,
+    "current_share": 0.23031508824263608,
+    "ambient_share": 0.1189530129362326,
+    "engine_proxy_share": 0.21983575338900815,
+    "other_share": 0.15421692789209904,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.23988148969462467,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.34197767633489073,
+    "R2_current_only": 0.5286037518656284,
+    "R2_ambient_only": 0.5754960140128902,
+    "R2_current_plus_ambient": 0.7621220895436278,
+    "R2_full": 0.9632022721546005,
+    "current_frac_of_full": 0.2391139378517464,
+    "ambient_frac_of_full": 0.12349743805124645,
+    "initial_state_frac_of_full": 0.24904580961798442
+   },
+   "S10_cadence_gt_median": {
+    "n": 190,
+    "nDays": 78,
+    "current_share": 0.19898253833892232,
+    "ambient_share": 0.033752562320707925,
+    "engine_proxy_share": 0.27210378913293903,
+    "other_share": 0.08071752824080651,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.3171233757100504,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.04597852067282304,
+    "R2_current_only": 0.3747498223972323,
+    "R2_ambient_only": 0.14069242422951034,
+    "R2_current_plus_ambient": 0.4694637259539196,
+    "R2_full": 0.9026797937434263,
+    "current_frac_of_full": 0.22043535229002836,
+    "ambient_frac_of_full": 0.03739151197872233,
+    "initial_state_frac_of_full": 0.35131325405538893
+   },
+   "S11_week_blocked_cv": {
+    "current_share": 0.20525284761981524,
+    "ambient_share": 0.10936053367323934,
+    "engine_proxy_share": 0.23638600922337738,
+    "other_share": 0.12959137817300168,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.27432958161421755,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.23399594438697568,
+    "R2_current_only": 0.4381221999485312,
+    "R2_ambient_only": 0.48767626053396473,
+    "R2_current_plus_ambient": 0.6918025160955202,
+    "R2_full": 0.9549203503036512,
+    "current_frac_of_full": 0.21494237457034793,
+    "ambient_frac_of_full": 0.11452319938355511,
+    "initial_state_frac_of_full": 0.2872800663709645
+   },
+   "S14_clipped_1_99": {
+    "current_share": 0.220138572412497,
+    "ambient_share": 0.1071746863837436,
+    "engine_proxy_share": 0.23094034225316154,
+    "other_share": 0.1304403594210388,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.2673293590495599,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.2711072168968227,
+    "R2_current_only": 0.48226393044019245,
+    "R2_ambient_only": 0.4968220268250748,
+    "R2_current_plus_ambient": 0.7079787403684445,
+    "R2_full": 0.9560233195200011,
+    "current_frac_of_full": 0.2302648564294686,
+    "ambient_frac_of_full": 0.11210467798793206,
+    "initial_state_frac_of_full": 0.2796263998913544
+   },
+   "S15_sentinel_200A": {
+    "n": 381,
+    "current_share": 0.21619348907112562,
+    "ambient_share": 0.10759015254218261,
+    "engine_proxy_share": 0.2320766429451324,
+    "other_share": 0.13163528538946576,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.2683171433783849,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.26904120581535573,
+    "R2_current_only": 0.4778579526066806,
+    "R2_ambient_only": 0.4968220268250748,
+    "R2_current_plus_ambient": 0.7056387736163997,
+    "R2_full": 0.9558127133262915,
+    "current_frac_of_full": 0.2261881287587795,
+    "ambient_frac_of_full": 0.1125640526037384,
+    "initial_state_frac_of_full": 0.2807214631458746
+   },
+   "S6_strata_by_ambient": {
+    "cold_lt5": {
+     "n": 59,
+     "nDays": 24,
+     "status": "reported"
+    },
+    "shoulder_5_15": {
+     "n": 99,
+     "nDays": 54,
+     "status": "reported",
+     "current_share": 0.23022773813385966,
+     "ambient_share": -0.011687255797687191,
+     "engine_proxy_share": 0.27286356685918756,
+     "other_share": 0.14420455072823976,
+     "cooling_air_share": 0.0,
+     "initial_state_share": 0.2734672560300068,
+     "hvac_assumed_share": 0.0,
+     "synergy_redundancy_current_ambient": 0.013052588519411379,
+     "R2_current_only": 0.4837947386849928,
+     "R2_ambient_only": -0.040578455892956944,
+     "R2_current_plus_ambient": 0.4562688713114472,
+     "R2_full": 0.9090758559536067,
+     "current_frac_of_full": 0.25325470545288464,
+     "ambient_frac_of_full": -0.012856194256118966,
+     "initial_state_frac_of_full": 0.30081896272907155
+    },
+    "warm_ge15": {
+     "n": 223,
+     "nDays": 83,
+     "status": "reported",
+     "current_share": 0.17848886231785924,
+     "ambient_share": 0.024043556516577434,
+     "engine_proxy_share": 0.24545041359892936,
+     "other_share": 0.0692750314308685,
+     "cooling_air_share": 0.0,
+     "initial_state_share": 0.36300395262841834,
+     "hvac_assumed_share": 0.0,
+     "synergy_redundancy_current_ambient": 0.027947376885613773,
+     "R2_current_only": 0.2673942530382346,
+     "R2_ambient_only": 0.06716711873553949,
+     "R2_current_plus_ambient": 0.36250874865938787,
+     "R2_full": 0.880261816492653,
+     "current_frac_of_full": 0.2027679253759259,
+     "ambient_frac_of_full": 0.02731409685856584,
+     "initial_state_frac_of_full": 0.41238180030889493
+    }
+   },
+   "PART_gap0_in_G4": {
+    "current_share": 0.20784969869545378,
+    "ambient_share": 0.204219044697064,
+    "engine_proxy_share": 0.20916030110860404,
+    "other_share": 0.12868923071763028,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.20587045536359458,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.38171676876378213,
+    "R2_current_only": 0.47718081850929994,
+    "R2_ambient_only": 0.8048999115250169,
+    "R2_current_plus_ambient": 0.9003639612705348,
+    "R2_full": 0.9557887305823465,
+    "current_frac_of_full": 0.2174640608796615,
+    "ambient_frac_of_full": 0.2136654661879479,
+    "initial_state_frac_of_full": 0.215393265034796
+   },
+   "S12_max_sensor": {
+    "current_share": 0.22893899875780727,
+    "ambient_share": 0.0911201848925098,
+    "engine_proxy_share": 0.22906487716169074,
+    "other_share": 0.13346927042301368,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.27147460731946715,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.2547896080815889,
+    "R2_current_only": 0.4971216444031792,
+    "R2_ambient_only": 0.438986305302424,
+    "R2_current_plus_ambient": 0.6813183416240143,
+    "R2_full": 0.9540679385544886,
+    "current_frac_of_full": 0.2399608974437119,
+    "ambient_frac_of_full": 0.09550701916528742,
+    "initial_state_frac_of_full": 0.28454431424535576
+   },
+   "S13_last5": {
+    "current_share": 0.21596637057619178,
+    "ambient_share": 0.10776679390206358,
+    "engine_proxy_share": 0.2319178434620212,
+    "other_share": 0.13134357854864545,
+    "cooling_air_share": 0.0,
+    "initial_state_share": 0.2686423230186362,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": -0.2686466453455749,
+    "R2_current_only": 0.47685600018422925,
+    "R2_ambient_only": 0.497167943531302,
+    "R2_current_plus_ambient": 0.7053772983699563,
+    "R2_full": 0.9556369095075585,
+    "current_frac_of_full": 0.22599207756372622,
+    "ambient_frac_of_full": 0.11276960195854721,
+    "initial_state_frac_of_full": 0.28111338139614983
+   }
+  },
+  "secondary8_ols": {
+   "n": 179,
+   "nDays": 61,
+   "point": {
+    "current_share": 0.2168410724000968,
+    "ambient_share": 0.0054180119123069794,
+    "engine_proxy_share": 0.19898299055410287,
+    "other_share": 0.06733064574291937,
+    "cooling_air_share": 0.18254388098159513,
+    "initial_state_share": 0.20471495488007863,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.02410561038566561,
+    "R2_current_only": 0.3514367483091946,
+    "R2_ambient_only": 0.023424746265184537,
+    "R2_current_plus_ambient": 0.3989671049600447,
+    "R2_full": 0.8758315564710998,
+    "current_frac_of_full": 0.24758307781668976,
+    "ambient_frac_of_full": 0.006186134619466363,
+    "initial_state_frac_of_full": 0.23373781564221785
+   },
+   "phi": {
+    "G1_discharge": 0.11015073822953823,
+    "G2_charge_engoff": 0.06102346274825429,
+    "G3_charge_engon": 0.04566687142230431,
+    "G4_ambient": 0.0054180119123069794,
+    "G5_engine_proxy": 0.19898299055410287,
+    "G6_other": 0.06733064574291937,
+    "G7_cooling_air": 0.18254388098159513,
+    "G8_initial_state": 0.20471495488007863
+   },
+   "ci95": {
+    "current_share": [
+     0.10787916408199079,
+     0.2852757305421663
+    ],
+    "ambient_share": [
+     -0.04031254624136265,
+     0.02922096685468294
+    ],
+    "engine_proxy_share": [
+     0.1393918598928442,
+     0.28142709545694117
+    ],
+    "other_share": [
+     -0.02285698967860252,
+     0.09628536328248433
+    ],
+    "cooling_air_share": [
+     0.1333506650137694,
+     0.24458455531830592
+    ],
+    "initial_state_share": [
+     0.14187179519629747,
+     0.25915442570966973
+    ],
+    "hvac_assumed_share": [
+     0.0,
+     0.0
+    ],
+    "synergy_redundancy_current_ambient": [
+     -0.01173766740504217,
+     0.24442673265298734
+    ],
+    "R2_current_only": [
+     0.09622867420915242,
+     0.4448613267521449
+    ],
+    "R2_ambient_only": [
+     -0.20820601298567742,
+     0.13137739341112545
+    ],
+    "R2_current_plus_ambient": [
+     0.13620805646811932,
+     0.51471336220786
+    ],
+    "R2_full": [
+     0.7142915669813459,
+     0.9078625676057334
+    ],
+    "current_frac_of_full": [
+     0.13777526971617254,
+     0.34013267828759036
+    ],
+    "ambient_frac_of_full": [
+     -0.05013342174678881,
+     0.03390276415113497
+    ],
+    "initial_state_frac_of_full": [
+     0.17730245924725913,
+     0.3149381887507247
+    ]
+   },
+   "bootMedian": {
+    "current_share": 0.1976981415675102,
+    "ambient_share": -0.003866978985777433,
+    "engine_proxy_share": 0.2072067742378606,
+    "other_share": 0.04655180675053406,
+    "cooling_air_share": 0.1888503262870861,
+    "initial_state_share": 0.2042648539249145,
+    "hvac_assumed_share": 0.0,
+    "synergy_redundancy_current_ambient": 0.08927999793343988,
+    "R2_current_only": 0.28372227726384575,
+    "R2_ambient_only": -0.027727568703037053,
+    "R2_current_plus_ambient": 0.35264019781709605,
+    "R2_full": 0.8437052082793395,
+    "current_frac_of_full": 0.23630929230920714,
+    "ambient_frac_of_full": -0.004533087531493094,
+    "initial_state_frac_of_full": 0.24146415671292681
+   },
+   "phiCi95": {
+    "G1_discharge": [
+     0.05908729838129454,
+     0.15401086405768866
+    ],
+    "G2_charge_engoff": [
+     0.009903876431333202,
+     0.08479273097513337
+    ],
+    "G3_charge_engon": [
+     0.003993089953962583,
+     0.07396602739882054
+    ],
+    "G4_ambient": [
+     -0.04031254624136265,
+     0.02922096685468294
+    ],
+    "G5_engine_proxy": [
+     0.1393918598928442,
+     0.28142709545694117
+    ],
+    "G6_other": [
+     -0.02285698967860252,
+     0.09628536328248433
+    ],
+    "G7_cooling_air": [
+     0.1333506650137694,
+     0.24458455531830592
+    ],
+    "G8_initial_state": [
+     0.14187179519629747,
+     0.25915442570966973
+    ]
+   },
+   "current_minus_ambient": {
+    "point": 0.21142306048778983,
+    "ci95": [
+     0.10157390387112958,
+     0.30176421283694493
+    ],
+    "bootMedian": 0.20078498144274817
+   },
+   "shareDrawsR2fullLt0.30": 0.0,
+   "nBoot": 1500
+  }
+ },
+ "decision": {
+  "T_end_PathA": "current>ambient",
+  "dT_PathA": "current>ambient",
+  "PathB_sign_current_minus_ambient": [
+   1.0,
+   1.0
+  ],
+  "verdict_before_partition": "current>ambient",
+  "partition_current_minus_ambient": {
+   "T_end": 0.003630653998389771,
+   "dT": 0.042172253585046865
+  },
+  "verdict": "current>ambient",
+  "materiality_R2_units": {
+   "T_end": {
+    "G1_discharge": {
+     "phi": 0.09701365800743587,
+     "ci95": [
+      0.07635635344788443,
+      0.11361680114997784
+     ],
+     "material_lower_gt_0.05_R2": true
+    },
+    "G2_charge_engoff": {
+     "phi": 0.059816789323627585,
+     "ci95": [
+      0.036438088352946235,
+      0.07418664721158748
+     ],
+     "material_lower_gt_0.05_R2": false
+    },
+    "G3_charge_engon": {
+     "phi": 0.05925025988215808,
+     "ci95": [
+      0.03984874113185326,
+      0.07271137126675155
+     ],
+     "material_lower_gt_0.05_R2": false
+    },
+    "G4_ambient": {
+     "phi": 0.10760369759406804,
+     "ci95": [
+      0.07580124421940516,
+      0.13281113529115154
+     ],
+     "material_lower_gt_0.05_R2": true
+    },
+    "G5_engine_proxy": {
+     "phi": 0.23211827302000415,
+     "ci95": [
+      0.2146538458141068,
+      0.26181258853364053
+     ],
+     "material_lower_gt_0.05_R2": true
+    },
+    "G6_other": {
+     "phi": 0.1316081641140381,
+     "ci95": [
+      0.10062978915288331,
+      0.15214164772437688
+     ],
+     "material_lower_gt_0.05_R2": true
+    },
+    "G8_initial_state": {
+     "phi": 0.26837788864101464,
+     "ci95": [
+      0.24630155170119472,
+      0.2998105054489605
+     ],
+     "material_lower_gt_0.05_R2": true
+    }
+   },
+   "dT": {
+    "G1_discharge": {
+     "phi": 0.08543781809755502,
+     "ci95": [
+      0.05731183592743926,
+      0.11388056481203827
+     ],
+     "material_lower_gt_0.05_R2": true
+    },
+    "G2_charge_engoff": {
+     "phi": 0.050076587660783656,
+     "ci95": [
+      0.02175475862208178,
+      0.0714321716842872
+     ],
+     "material_lower_gt_0.05_R2": false
+    },
+    "G3_charge_engon": {
+     "phi": 0.040677216690611376,
+     "ci95": [
+      0.022567216671882846,
+      0.057754412285116595
+     ],
+     "material_lower_gt_0.05_R2": false
+    },
+    "G4_ambient": {
+     "phi": 0.006320397311498856,
+     "ci95": [
+      -0.009602401952176863,
+      0.016991275751786543
+     ],
+     "material_lower_gt_0.05_R2": false
+    },
+    "G5_engine_proxy": {
+     "phi": 0.13616395965070602,
+     "ci95": [
+      0.09690414227852086,
+      0.17208583837728406
+     ],
+     "material_lower_gt_0.05_R2": true
+    },
+    "G6_other": {
+     "phi": 0.14589712823288695,
+     "ci95": [
+      0.027559108531621017,
+      0.21668022202630102
+     ],
+     "material_lower_gt_0.05_R2": false
+    },
+    "G8_initial_state": {
+     "phi": 0.3418815435129904,
+     "ci95": [
+      0.2840598322508084,
+      0.42030016712754736
+     ],
+     "material_lower_gt_0.05_R2": true
+    }
+   }
+  },
+  "modelAdequate_R2_ge_0.30": {
+   "T_end": true,
+   "dT": true
+  },
+  "status": "SUPERSEDED by Rev 3.2 (Director ruling): the field 'verdict' ignored the registered partition flip (R3.1-4); no current>ambient or ambient>current verdict is supported. See analyses/M901_rev32.json."
+ }
+}

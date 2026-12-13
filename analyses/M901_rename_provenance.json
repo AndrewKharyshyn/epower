@@ -1,0 +1,71 @@
+{
+ "note": "Working id M875 was taken on main by another session (SOC hysteresis decimation bracket); this work is M901. Rename is a text substitution M875->M901 and m875->m901 only. Result JSONs were computed BEFORE the rename: their embedded specSha256 / scriptSha256 refer to the 'sha256_before_rename' values below. Reverse substitution reproduces the pre-rename bytes.",
+ "files": [
+  {
+   "oldPath": "analyses/M875_spec.md",
+   "newPath": "analyses/M901_spec.md",
+   "sha256_before_rename": "d52ad1a04719007833e1d4b27def4f382182a13a04b6e304f49e00750c7624d2",
+   "sha256_after_rename": "19b33cfdc6e224a54a613bdbe5148d67ee705398b6c5f05e71e2e15bf8312594"
+  },
+  {
+   "oldPath": "analyses/M875_spec_addendum_A.md",
+   "newPath": "analyses/M901_spec_addendum_A.md",
+   "sha256_before_rename": "56fb2a91373f3277637c14b9d4f6d4ed9644d367edfafb21c057e440e16d743e",
+   "sha256_after_rename": "ac53627587aa8affd5af1019614b22eb48a2895d376646de02e01f45271c5c4b"
+  },
+  {
+   "oldPath": "analyses/M875_warmup_factors.json",
+   "newPath": "analyses/M901_warmup_factors.json",
+   "sha256_before_rename": "e1af93eab83a811df58e41b21327d2c7b4cb15c02b39ae81d083959c36cdef70",
+   "sha256_after_rename": "9b164b59e8a44e4295421ed7f87d3836f2bed7257cb9d99113bd326bb9af2b29"
+  },
+  {
+   "oldPath": "analyses/M875_hvac_proxy.json",
+   "newPath": "analyses/M901_hvac_proxy.json",
+   "sha256_before_rename": "61dbe7b2c780fb7edd729b5c22d70436f6bc52931c732611fb50ce4a6e6758d4",
+   "sha256_after_rename": "f3e0edfafa8b348985edd4d38b711cd29a0725c711fde104e455e351a3d96c92"
+  },
+  {
+   "oldPath": "analyses/M875_rev32.json",
+   "newPath": "analyses/M901_rev32.json",
+   "sha256_before_rename": "1f4dd52301e419b0c3b16b3d505005f152a7f19126d12e70e48910c925048532",
+   "sha256_after_rename": "f983cf9444502e0944ebf665d5b36e94b6d6355f042aabf9614c7f4e71b7d491"
+  },
+  {
+   "oldPath": "tests/synthetic/test_m875_shapley.py",
+   "newPath": "tests/synthetic/test_m901_shapley.py",
+   "sha256_before_rename": "b6ebd640070b368df3877001739eea37e9eb161eefd52e91436c3e0f1b50e8bb",
+   "sha256_after_rename": "f9dfd90a9ce4f8e8ffc39f7f6fbaed302ac0392682bb2ee2f2f235eed9f51383"
+  },
+  {
+   "oldPath": "tools/m875_hvac_proxy.py",
+   "newPath": "tools/m901_hvac_proxy.py",
+   "sha256_before_rename": "4c731451fc0c85a8baf83a1357717597c4de5e230a9edcb8c4df245bb00cbf05",
+   "sha256_after_rename": "bb49aacbee0cc725268267e60be52c63c2071d49aec67c4321140d8860554677"
+  },
+  {
+   "oldPath": "tools/m875_rev32.py",
+   "newPath": "tools/m901_rev32.py",
+   "sha256_before_rename": "10308a009b250f820300aadf4d08afa87b4b4e153e5a31e284bf8a8bae32de3b",
+   "sha256_after_rename": "5bd2345f58699449771ea138563884aab94e9a9ce4097a4f39a7b1a864ebcf99"
+  },
+  {
+   "oldPath": "tools/m875_rev32_fix.py",
+   "newPath": "tools/m901_rev32_fix.py",
+   "sha256_before_rename": "9f7612aaa1b0b229a93b32731de45e3a96dc21f9d784037fc12c54cbfa36d112",
+   "sha256_after_rename": "598fe181e097ae829e3b4199a256726b53ecd9c03362796e99f3731c1a9f5535"
+  },
+  {
+   "oldPath": "tools/m875_rev32_pathb.py",
+   "newPath": "tools/m901_rev32_pathb.py",
+   "sha256_before_rename": "6c61ca79417a5231dde2fe18fd9c84f375571ecc61c2bec353dffcd248189e3e",
+   "sha256_after_rename": "a0d264d4d90eaa162e36581bfaf8e5fa1bf64f244e9d738f29b504fd916549a9"
+  },
+  {
+   "oldPath": "tools/m875_warmup_factors.py",
+   "newPath": "tools/m901_warmup_factors.py",
+   "sha256_before_rename": "ada6b32c93faf1138d5b95d6a94e614d265914131d11bcab1dad62410a10740e",
+   "sha256_after_rename": "cc0dcf0982a46075f2ac800eb6d93287493772788f51a6f6b8884f74934a00be"
+  }
+ ]
+}
