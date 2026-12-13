@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """M901 (analyses/M901_spec.md): variance-share weights of the factors behind HV-pack warm-up.
 Per-drive features from raw, Shapley share of out-of-sample (day-blocked CV) R^2, day-clustered bootstrap.
 Raw files and drive_master.csv are read-only. Every open() passes encoding='utf-8'."""

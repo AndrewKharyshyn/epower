@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """M901 addendum A (analyses/M901_spec_addendum_A.md): assumed cabin-HVAC proxy group G9 on the PRIMARY-7 sample.
 Reads the per-drive feature cache written by tools/m901_warmup_factors.py (scratch); utf-8 everywhere."""
 import os, sys, json, argparse, hashlib

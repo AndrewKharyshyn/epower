@@ -41,7 +41,8 @@
    "oldPath": "tools/m875_hvac_proxy.py",
    "newPath": "tools/m901_hvac_proxy.py",
    "sha256_before_rename": "4c731451fc0c85a8baf83a1357717597c4de5e230a9edcb8c4df245bb00cbf05",
-   "sha256_after_rename": "bb49aacbee0cc725268267e60be52c63c2071d49aec67c4321140d8860554677"
+   "sha256_after_rename": "e6101b78e04084a777564d550e69a87da88d9b35292a4b02faaeb422be71ffac",
+   "note": "UTF-8 BOM (U+FEFF, present in the pre-rename file) removed after CI SyntaxError; code otherwise identical"
   },
   {
    "oldPath": "tools/m875_rev32.py",
@@ -65,7 +66,8 @@
    "oldPath": "tools/m875_warmup_factors.py",
    "newPath": "tools/m901_warmup_factors.py",
    "sha256_before_rename": "ada6b32c93faf1138d5b95d6a94e614d265914131d11bcab1dad62410a10740e",
-   "sha256_after_rename": "cc0dcf0982a46075f2ac800eb6d93287493772788f51a6f6b8884f74934a00be"
+   "sha256_after_rename": "4ecdc788562a67e87ba354f4ccceeff68fa922eee2772b99569662e6d5cc70e7",
+   "note": "UTF-8 BOM (U+FEFF, present in the pre-rename file) removed after CI SyntaxError; code otherwise identical"
   }
  ]
 }
