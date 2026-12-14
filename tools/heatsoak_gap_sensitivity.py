@@ -91,6 +91,40 @@ def join_classes(pf, gaps):
     return m, rec
 
 
+KYIV_TZ = "Europe/Kyiv"
+
+
+def utc_gap_hours(pf, d):
+    """M904 (spec analyses/M904_spec.md Rev 2, section 1): the pair gap in UTC. d: DataFrame with file, ts_full, te_full (tz-naive Europe/Kyiv local stamps, as built by compute_summary_arrays._full_datetimes).
+    gap_utc_h = (ts_next localised to Europe/Kyiv, in UTC - te_prev localised, in UTC) / 3600 s. An endpoint in an ambiguous or non-existent local hour (localised to NaT) raises Stop; there is no fallback."""
+    if d["file"].duplicated().any():
+        raise Stop("a drive file name appears twice in the drive table (UTC gap)")
+    te = d.set_index("file")["te_full"].reindex(pf["prev"].values)
+    ts = d.set_index("file")["ts_full"].reindex(pf["next"].values)
+    loc = lambda s: s.dt.tz_localize(KYIV_TZ, ambiguous="NaT", nonexistent="NaT")
+    te_u, ts_u = loc(te.reset_index(drop=True)), loc(ts.reset_index(drop=True))
+    bad = te_u.isna() | ts_u.isna()
+    if bad.any():
+        raise Stop("%d pair endpoint(s) fall in an ambiguous or non-existent local hour (%s)" % (int(bad.sum()), "; ".join("%s -> %s" % (pf["prev"].iloc[i], pf["next"].iloc[i]) for i in np.where(bad.values)[0][:5])))
+    return ((ts_u.dt.tz_convert("UTC") - te_u.dt.tz_convert("UTC")).dt.total_seconds() / 3600.0).to_numpy(float)
+
+
+def join_classes_utc(pf, d, gaps):
+    """M904: the ONE shared DST-aware join (heatsoak_gap_sensitivity.main and heatsoak_delta.build_rows). join_classes and build_pairs are NOT edited (their source is hashed into other stamps): the gap test is run on a copy of
+    the pair table whose gapH is the UTC gap, then the naive gapH (the published pairing and the binning variable) is restored on the joined table. Returns (m, rec); rec adds joinGap, ambiguousEndpoints and the table of pairs with |gap_utc - gapH| > JOIN_TOL_H."""
+    gu = utc_gap_hours(pf, d)
+    pj = pf.copy()
+    pj["gapH"] = gu
+    m, rec = join_classes(pj, gaps)
+    if not ((m["prev"].values == pf["prev"].values).all() and (m["next"].values == pf["next"].values).all() and len(m) == len(pf)):
+        raise Stop("the joined table lost the pair order (UTC join)")
+    m["gapH"] = pf["gapH"].values
+    diff = np.abs(gu - pf["gapH"].to_numpy(float))
+    rec = dict(rec, joinGap="utc", ambiguousEndpoints=0,
+               utcGapDiffPairs=[{"prev": str(pf["prev"].iloc[i]), "next": str(pf["next"].iloc[i]), "gapNaiveH": round(float(pf["gapH"].iloc[i]), 3), "gapUtcH": round(float(gu[i]), 3)} for i in np.where(diff > JOIN_TOL_H)[0]])
+    return m, rec
+
+
 def masks(m):
     """Boolean membership of the sets (index aligned with m)."""
     D = m["set"] == "D"
@@ -282,6 +316,7 @@ def main(argv=None):
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "analyses"))
     ap.add_argument("--nb", type=int, default=NB_DEFAULT)
     ap.add_argument("--limit-drives", type=int, default=0)
+    ap.add_argument("--join-gap", choices=("utc", "naive"), default="utc", help="M904: pair-to-cloud-gap join test in UTC (default) or on the naive local gap (control V1: reproduces the M837 record)")
     a = ap.parse_args(argv)
     if not os.path.exists(a.gaps) or not os.path.isdir(a.raw_dir):
         print("heatsoak_gap_sensitivity: no cloud gap table or raw directory, skipped (optional)")
@@ -322,7 +357,7 @@ def main(argv=None):
             if v0["differences"]:
                 raise Stop("control V0 failed: %s" % v0["differences"][:4])
         gaps = pd.read_csv(a.gaps)
-        m, recon = join_classes(pf, gaps)
+        m, recon = join_classes_utc(pf, d, gaps) if a.join_gap == "utc" else join_classes(pf, gaps)
         mk = masks(m)
         comp = {}
         for lo, hi in BINS:
@@ -386,7 +421,7 @@ def main(argv=None):
             mm = m[mk[name]]["dayArrival"].str[:7].value_counts().sort_index()
             month_mix[name] = {k: int(v) for k, v in mm.items()}
         res = {"milestone": "M751", "spec": "analyses/M751_spec.md Rev 2", "role": "report-only sensitivity of the published heat-soak carryover to unlogged driving (lower bounds; exclusion only)",
-               "masterMd5": m0, "registeredMasterMd5": REGISTERED_MASTER, "m729GapsSha256": GAPS_PIN, "seed": SEED, "nBoot": a.nb, "toolSha256": sha256(os.path.abspath(__file__)),
+               "masterMd5": m0, "registeredMasterMd5": REGISTERED_MASTER, "m729GapsSha256": GAPS_PIN, "seed": SEED, "nBoot": a.nb, "toolSha256": sha256(os.path.abspath(__file__)), "joinGap": a.join_gap,
                "control_V0": v0, "reconciliation": recon, "unlogged_shares": {k: int((m["set"] == k).sum()) for k in ("S", "D", "U", "X")}, "d1PairsMovedKmAtLeast1": int(mk["D1"].sum()),
                "E1_composition_by_gap_bin": comp, "E2_retained_fraction_shift": e2, "E3_tau": taus, "E4_S_versus_D": contrast, "monthMixArrival": month_mix,
                "overall": overall(e2["primaryArrivalDay"], taus), "language": "estimated cloud-derived classes; lower bounds, not corrections; unlogged means no OBD record, not no driving",

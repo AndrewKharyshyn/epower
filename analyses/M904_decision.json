@@ -1,0 +1,87 @@
+{
+ "milestone": "M904",
+ "follow-up of": "M751 / M756 / M761 / M837 D2",
+ "block": "heatSoakGapSensitivity and heatSoakDelta (payload), DST-aware pair-to-cloud-gap join",
+ "decision": "accept with conditions (all applied)",
+ "specSha256Rev2": "ed2078da3a6b073fa4df2cd0440ad904bfb9b2f5a99d6fb28b40bcd24e5b6532",
+ "resultSha256": "7c7135d294edbd3bb8f7431fc9b6c47ada309504d49bc68d6bee8091e81cc8f1",
+ "rerunResultSha256": "078a44b768c2cce10fca311c05ffadb29b2003b1cb8bd0fab753c55dbd922e13",
+ "auditSha256": "9435ff4662f38da268230e7ad528730952baa700dab214dad1152fc96e52b6db",
+ "comparisonSha256": "1d6bee541df28b83816d29380268c606bcf182993ab34ee8823c05f419a01ffb",
+ "controls": {
+  "V0": "reproduced",
+  "V1": "--join-gap naive reproduces analyses/M837_rerun with 0 leaf differences and a byte-identical pair-class CSV",
+  "selfcheck": "the main-session second implementation of D1-D5 matched the tool results of both records before the auditor was dispatched",
+  "negativeControl": "8 of 8 mutations flagged"
+ },
+ "expectations": {
+  "E1": [
+   {
+    "old": {
+     "prev": "2026-10-17_23-13-01.csv",
+     "next": "2026-11-01_14-36-31.csv",
+     "gapH": "351.245",
+     "cls": "no_cloud_row",
+     "set": "X",
+     "reason": "gap_mismatch"
+    },
+    "new": {
+     "prev": "2026-10-17_23-13-01.csv",
+     "next": "2026-11-01_14-36-31.csv",
+     "gapH": "351.245",
+     "cls": "driving_observed",
+     "set": "D",
+     "reason": ""
+    }
+   }
+  ],
+  "E2": {
+   "onlyBin24PlusAndCountsChanged": true,
+   "changedByCategory": {
+    "bin 24+": 24,
+    "E3_tau": 2,
+    "counts": 3,
+    "reconciliation": 8
+   },
+   "supportedVerdictStatusOverallLeafChanges": [],
+   "overallUnchanged": true
+  },
+  "E3": {
+   "tauLeavesChanged": [
+    {
+     "path": "/E3_tau/C/nAmbBeforeFilter",
+     "old": 684,
+     "new": 683
+    },
+    {
+     "path": "/E3_tau/C1/nAmbBeforeFilter",
+     "old": 712,
+     "new": 711
+    }
+   ],
+   "onlyFilterCountsChanged": true,
+   "decayRateK_A_and_sets_unchanged": true
+  },
+  "allMet": true
+ },
+ "audit": "blind reproduction (analytical-auditor, Sonnet, Tier A) of the UTC gaps, the join counts under both tests, the set counts per bin, the 24 h+ cells and the D / D1km totals from pinned pair, drive and gap tables: 87 of 87 claims matched, 0 mismatches; the auditor's unrounded medians were returned as decimal strings and the comparator reader was adapted (no auditor value altered)",
+ "deviationRulings": [
+  "heatsoak_gap_decimation.py has no --check mode (the review's R2 assumed one): test_m887_heatsoak_gap_decimation stands in, and tests/synthetic/test_m904_dst_join.py asserts both carried decimationBracket leaves are byte-unchanged and the M887 leaf carries the basis label",
+  "comparator reader adapted to the auditor's flat decimal-string structure for the unrounded medians; the negative control (8/8) shows the comparator still detects differences",
+  "negative 24 h+ retainedFrac medians follow the existing definition (residual excess below ambient); not a defect, no change; the label must not read as heat retained; follow-up: check the definition text in the next heat-soak wording pass",
+  "R4: tools/pm_convention_sensitivity.py (M799) is pinned to the 717-drive master d514d600 and stops on the current master, so it cannot be rerun; its stored result analyses/M799_pm_convention_sensitivity.json is a 717-basis record that M904 does not touch; its test passes; its join stays the naive join_classes on the 717-basis gap table (not the same construct as the 796-basis join, so no switch to the helper)"
+ ],
+ "conditions": [
+  "R4 reported as found (above)",
+  "heatsoak_delta --check, heatsoak_gap_payload --check, G1/G2 green; ci_local and release_check green; master MD5 ce842f32 unchanged",
+  "CHANGELOG lists E1-E4 old and new values, the heatSoakDelta stamp change, the 28 Mar 2027 DST risk and the deviations",
+  "wording: DST-aware join (gap compared in UTC); one pair re-labelled from no cloud row to driving observed; never corrected / fixed / robust / validated / more accurate; the 24 h+ cell keeps 'not estimable at this support'"
+ ],
+ "display": "the changed 24 h+ counts and medians may be shown (script-written, bound to S.heatSoakGapSensitivity and S.heatSoakDelta); cell status and verdict words unchanged; rendered with a one-line change statement",
+ "needsAndriiSignoff": false,
+ "article": "none; report-only payload sensitivity, no new estimand",
+ "risks": [
+  "the 28 Mar 2027 spring-forward will add DST-crossing pairs at the next refresh; the helper handles them by the same rule (STOP only on ambiguous or non-existent endpoints)",
+  "M729 localises with zoneinfo fold=0; 0 endpoints fall in an ambiguous or non-existent hour at this corpus"
+ ]
+}

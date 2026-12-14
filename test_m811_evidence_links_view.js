@@ -5,6 +5,7 @@ const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
+// M904: thermal re-pinned (basis sentence of the heat-soak gap sensitivity block after the DST-aware pair join; analyses/M904_spec.md Rev 2).
 // M872 (M856): charts, thermal, records re-pinned (compiled-view labels; default views unchanged).
 // M855: overview, fuel, distribution, highway vs city, thermal, health re-pinned after display-only chart wording and legend edits (recomputed from the current build text).
 // M867: conclusions re-pinned (logger-cadence refresh paragraph). M866: records re-pinned (decimation bracket block).
@@ -52,11 +53,11 @@ const PIN_OTHER = {
   "compare": "185b5217a9cb66a440e912dc2f76b63bad4e762f91437654d9549578a947ee9a"
  },
  "thermal": {
-  "all": "c4d8d9d8b5a61a1c0e06fcd0dee7035ddc19faa0a601ad5f8b1efc04d546ab01",
-  "warm": "a3a1355596ac474087c20c03f07df86d376aa04e063eca725dab6700fa993245",
-  "shoulder": "a3a1355596ac474087c20c03f07df86d376aa04e063eca725dab6700fa993245",
-  "cold": "fd1b75c393627fb7cdb5cf608e9a59f880309f890c7c4c1556d6521dd75c8804",
-  "compare": "4b86c738854754817680f85060b0fa8ff77d3091e6067da2c30396bf5959b602"
+  "all": "87a2ef6f0f58c61ecf710a533c419ee5b5533828e8836c38b822443226ff37c4",
+  "warm": "e408d7c196ac52753a3ad97b83014a224a3e91ace3c7858a9956853403c5714f",
+  "shoulder": "e408d7c196ac52753a3ad97b83014a224a3e91ace3c7858a9956853403c5714f",
+  "cold": "59cc1c6b79474682c798fe3b52ccf5c70fdfcf50cd91af177eb670aaa60f5603",
+  "compare": "ac9419265ace7a8a806fa3dbbd57eecc1ca37dd035b55ca825811a5c8c60e466"
  },
  "records": {
   "all": "5370d7f9ae00fc81ab5cbf2347d115967eafbe8cd2fe94ed0a4dc3675d55352f",

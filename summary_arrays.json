@@ -99957,29 +99957,29 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-07T08:19:16.840865+00:00",
+   "generatedAt": "2026-12-14T08:04:30.448186+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "heatsoak_pair_delta.csv": "8578f5d3f100cc7e3b867e58373ef1b6"
+     "heatsoak_pair_delta.csv": "f57b2639effde936f3775ecb46e8e27c"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M797: computed by tools/heatsoak_delta.py from the raw bytes through the M751 pairing functions; additive, no published value recomputed; not M299-reproducible.",
-   "includedInReleaseAt": "2026-12-07T08:19:16.840865+00:00",
+   "includedInReleaseAt": "2026-12-14T08:04:30.448186+00:00",
    "inputBasis": {
     "nDrives": 796,
     "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-07T05:45:19.900875+00:00",
+   "computedAt": null,
    "declaredIdentity": {
     "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "heatsoak_pair_delta.csv": "8578f5d3f100cc7e3b867e58373ef1b6"
+     "heatsoak_pair_delta.csv": "f57b2639effde936f3775ecb46e8e27c"
     }
    },
    "stampLineage": [
@@ -99990,18 +99990,19 @@
        "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
       },
       "fullConfigHash": "8f69d9fe749c425dc1c5ee14e5ddb5e6",
-      "generatedAt": "2026-12-07T08:19:16.840865+00:00"
+      "generatedAt": "2026-12-14T08:04:30.448186+00:00"
      },
-     "supersededAtMilestone": "M513",
-     "supersededAt": "2026-12-07T08:20:29.306835+00:00",
+     "supersededAtMilestone": "M904",
+     "supersededAt": "2026-12-14T08:04:52.176139+00:00",
      "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
-   }
+    "milestone": "M904"
+   },
+   "computedAtNote": "calculation time not recorded"
   },
   "heatSoakGapSensitivity": {
    "corpusHash": "ce842f32d43aa213a46a3d45bb0b0248",
@@ -100009,12 +100010,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-07T08:19:02.612580+00:00",
+   "generatedAt": "2026-12-13T08:40:21.965511+00:00",
    "pipelineVersion": 6,
    "computationStatus": "computed",
-   "computationStatusNote": "M758/M837: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2)",
-   "includedInReleaseAt": "2026-12-07T08:19:02.612580+00:00",
-   "computedAt": "2026-12-07T05:45:19.900875+00:00",
+   "computationStatusNote": "M758/M837/M904: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2; rerun with the DST-aware pair join under analyses/M904_spec.md Rev 2)",
+   "includedInReleaseAt": "2026-12-13T08:40:21.965511+00:00",
+   "computedAt": "2026-12-13T08:40:21.965511+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -284049,8 +284050,8 @@
     "share": 1.0
    },
    "C": {
-    "pairs": 684,
-    "share": 0.8713
+    "pairs": 683,
+    "share": 0.8701
    },
    "B": {
     "pairs": 573,
@@ -284339,11 +284340,11 @@
       "values": null
      },
      "C": {
-      "n": 14,
-      "days": 14,
-      "median": -12.5,
-      "p25": -15.5,
-      "p75": -11.25,
+      "n": 13,
+      "days": 13,
+      "median": -12.0,
+      "p25": -14.0,
+      "p75": -11.0,
       "ci95": null,
       "supported": false,
       "countListOnly": false,
@@ -284656,11 +284657,11 @@
        "values": null
       },
       "C": {
-       "n": 14,
-       "days": 14,
-       "median": -12.5,
+       "n": 13,
+       "days": 13,
+       "median": -12.0,
        "p25": -15.0,
-       "p75": -11.25,
+       "p75": -11.0,
        "ci95": null,
        "supported": false,
        "countListOnly": false,
@@ -284710,10 +284711,10 @@
   },
   "provenance": {
    "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
-   "methodHash": "139e76a93d6b506d",
+   "methodHash": "d61978fd3f405739",
    "sidecar": {
     "file": "heatsoak_pair_delta.csv",
-    "sha256": "768394852c2ebff32e58c1c11fad1cadaa27cbf8c46429c9060a9641cd445336",
+    "sha256": "79f67f2b8d4ec7b9632c7e1b5217049a57c5d2300f06b98ae294a8fb7204cba0",
     "rows": 785
    }
   },
@@ -291338,20 +291339,20 @@
   }
  },
  "heatSoakGapSensitivity": {
-  "basis": "recomputed on the corpus of 796 drives (master MD5 ce842f32...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 b18349bc...), ambient read through the shared reader (M755 basis); recomputed once at M837, not at every ingestion",
+  "basis": "recomputed on the corpus of 796 drives (master MD5 ce842f32...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 b18349bc...), ambient read through the shared reader (M755 basis); recomputed at M837 and rerun at M904 with the pair-to-cloud join compared in UTC (DST-aware), not at every ingestion",
   "registeredMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
   "corpusDrives": 796,
   "pairsRegistered": 785,
-  "sourceFile": "analyses/M837_rerun/M751_heatsoak_gap_sensitivity.json",
-  "sourceSha256": "2d94286d44a180269602b9a59d3c032d7431a0110a23eda7519140cb54097f2e",
-  "resultToolSha256": "4c437111c632b9f2a61968a7ffdd37261103c0f9c4c0ca192262b489b73225d1",
+  "sourceFile": "analyses/M904_rerun/M751_heatsoak_gap_sensitivity.json",
+  "sourceSha256": "078a44b768c2cce10fca311c05ffadb29b2003b1cb8bd0fab753c55dbd922e13",
+  "resultToolSha256": "c76567043e4838eda0c7543d0c7681c58364920299317070077301b0b5576661",
   "seed": 42,
   "nBoot": 4000,
   "status": "estimated sensitivity block, auxiliary; not an article figure; recomputed once on the current corpus, not re-run at every ingestion",
   "staleness": {
    "carried": false,
    "corpusDrives": 796,
-   "refreshedAt": "M837"
+   "refreshedAt": "M904"
   },
   "setLabels": {
    "A": "all pairs, registered corpus",
@@ -291561,9 +291562,9 @@
     "pairsStationaryConsistent": 10,
     "pairsWithMovementOrUnknown": 16,
     "C": {
-     "nAmb": 14,
-     "days": 14,
-     "med": -0.0976,
+     "nAmb": 13,
+     "days": 13,
+     "med": -0.1,
      "supported": false,
      "verdict": "not estimable at this support"
     },
@@ -291592,7 +291593,7 @@
     ]
    },
    "C": {
-    "nPairsWithAmbient": 684,
+    "nPairsWithAmbient": 683,
     "nFit": 528,
     "tauH": 9.1,
     "tauCI": [
@@ -291635,9 +291636,9 @@
   "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
   "unloggedPairCounts": {
    "S": 573,
-   "D": 101,
+   "D": 102,
    "U": 109,
-   "X": 2
+   "X": 1
   },
   "pairsTotal": 785,
   "notes": {
@@ -291648,7 +291649,9 @@
    "sensitivity": "A sensitivity of the registered-corpus median, not a replacement of any displayed figure.",
    "audit": "A blind reproduction (analyses/M837_D2_blind_audit.json) reproduced the pair counts, day counts and point shifts of the 6-12 h and 12-24 h cells; interval endpoints differ by up to 0.6 pp. At the earlier 717-drive basis the 12-24 h cell without definite unlogged movement read not distinguishable; this refresh changed it, and it stays a boundary result: the interval lower bound is close to zero, the ratio is fragile near zero denominators and no correction for multiple comparisons is applied. The tau fit conditions on the outcome (residual excess above 0.5 C).",
    "days": "Day counts are the calendar days of the arrival clusters in the registered result.",
-   "unsupported": "not estimable at this support"
+   "unsupported": "not estimable at this support",
+   "join": "The pair-to-cloud-gap join compares the gap in UTC (DST-aware, M904); the bins and the published pairing use the local-time gap. One pair across the 25 Oct 2026 clock change is re-labelled from no cloud row to driving observed; only the 24 h and longer bin changes.",
+   "decimationBracket": "The carried decimationBracket leaf (M887) describes the M837 result (naive pair join, source sha256 2d94286d...), not this block; it was not recomputed at M904."
   },
   "decimationBracket": {
    "_provenance": "GENERATED by tools/heatsoak_gap_decimation.py (M887, spec analyses/M887_spec.md). Do not hand-edit. A decimation resolution bracket on data already seen: the released heatsoak_gap_sensitivity main() run on pack trajectories from thinned raw bytes for one cadence stratum; never applied to a displayed value, never a correction, never a cadence effect.",

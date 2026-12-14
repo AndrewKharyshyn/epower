@@ -77,8 +77,8 @@ for s in ("A", "B", "C"):
 assert "kShiftVsA" not in blk["tau"]["A"] and blk["tau"]["B"]["kShiftVsA"] == 0.015 and blk["tau"]["C"]["verdictK"] == "small"
 assert blk["overall"] == res["overall"]
 # labels and staleness
-assert blk["staleness"] == {"carried": False, "corpusDrives": 796, "refreshedAt": "M837"}
-assert "corpus of 796 drives" in blk["basis"] and "recomputed once at M837" in blk["basis"] and M[:8] in blk["basis"] and hp.GAP_TABLE_SHA[:8] in blk["basis"]
+assert blk["staleness"] == {"carried": False, "corpusDrives": 796, "refreshedAt": "M904"}      # M904: rerun with the DST-aware pair join
+assert "corpus of 796 drives" in blk["basis"] and "recomputed at M837 and rerun at M904" in blk["basis"] and M[:8] in blk["basis"] and hp.GAP_TABLE_SHA[:8] in blk["basis"]
 assert blk["setLabels"]["A"] == "all pairs, registered corpus" and "published" not in blk["setLabels"]["A"]
 assert "not an article figure" in blk["status"] and "not re-run at every ingestion" in blk["status"]
 for k in ("estimated", "lower bound", "sensitivity", "no OBD record"):

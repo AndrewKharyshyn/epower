@@ -11,8 +11,10 @@ Usage: python tools/heatsoak_gap_payload.py [--splice] [--dry-run] [--check]   (
 import copy, hashlib, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SRC_REL = "analyses/M837_rerun/M751_heatsoak_gap_sensitivity.json"
-SRC_SHA = "2d94286d44a180269602b9a59d3c032d7431a0110a23eda7519140cb54097f2e"
+SRC_REL = "analyses/M904_rerun/M751_heatsoak_gap_sensitivity.json"      # M904: the M837 rerun repeated with the DST-aware (UTC gap) pair join
+SRC_SHA = "078a44b768c2cce10fca311c05ffadb29b2003b1cb8bd0fab753c55dbd922e13"
+SRC_M837_SHA = "2d94286d44a180269602b9a59d3c032d7431a0110a23eda7519140cb54097f2e"   # the M837 record (naive pair join); the carried decimationBracket leaf describes it
+STAMP_NOTE = "M758/M837/M904: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2; rerun with the DST-aware pair join under analyses/M904_spec.md Rev 2)"
 REGISTERED_MASTER = "ce842f32d43aa213a46a3d45bb0b0248"
 N_DRIVES = 796
 GAP_TABLE_SHA = "b18349bc573036eb0da626326cb17d5e6315b241207937151101390e0b874d72"
@@ -89,12 +91,12 @@ def build(res, pin=SRC_SHA):
         tau[s] = d
     n_pairs = sum(r["pairsInBin"] for r in rows)
     basis = ("recomputed on the corpus of %d drives (master MD5 %s...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 %s...), ambient read through the shared reader (M755 basis); "
-             "recomputed once at M837, not at every ingestion" % (N_DRIVES, REGISTERED_MASTER[:8], GAP_TABLE_SHA[:8]))
+             "recomputed at M837 and rerun at M904 with the pair-to-cloud join compared in UTC (DST-aware), not at every ingestion" % (N_DRIVES, REGISTERED_MASTER[:8], GAP_TABLE_SHA[:8]))
     block = {
         "basis": basis, "registeredMasterMd5": REGISTERED_MASTER, "corpusDrives": N_DRIVES, "pairsRegistered": res["reconciliation"]["pairs"],
         "sourceFile": SRC_REL, "sourceSha256": pin, "resultToolSha256": res["toolSha256"], "seed": res["seed"], "nBoot": res["nBoot"],
         "status": "estimated sensitivity block, auxiliary; not an article figure; recomputed once on the current corpus, not re-run at every ingestion",
-        "staleness": {"carried": False, "corpusDrives": N_DRIVES, "refreshedAt": "M837"},
+        "staleness": {"carried": False, "corpusDrives": N_DRIVES, "refreshedAt": "M904"},
         "setLabels": {"A": "all pairs, registered corpus", "C": "pairs without definite estimated unlogged movement (set C)",
                       "B": "stationary-consistent pairs only (set B)"},
         "bins": rows, "tau": tau, "overall": res["overall"], "unloggedPairCounts": {k: int(v) for k, v in res["unlogged_shares"].items()},
@@ -108,6 +110,8 @@ def build(res, pin=SRC_SHA):
             "audit": "A blind reproduction (analyses/M837_D2_blind_audit.json) reproduced the pair counts, day counts and point shifts of the 6-12 h and 12-24 h cells; interval endpoints differ by up to 0.6 pp. At the earlier 717-drive basis the 12-24 h cell without definite unlogged movement read not distinguishable; this refresh changed it, and it stays a boundary result: the interval lower bound is close to zero, the ratio is fragile near zero denominators and no correction for multiple comparisons is applied. The tau fit conditions on the outcome (residual excess above 0.5 C).",
             "days": "Day counts are the calendar days of the arrival clusters in the registered result.",
             "unsupported": "not estimable at this support",
+            "join": "The pair-to-cloud-gap join compares the gap in UTC (DST-aware, M904); the bins and the published pairing use the local-time gap. One pair across the 25 Oct 2026 clock change is re-labelled from no cloud row to driving observed; only the 24 h and longer bin changes.",
+            "decimationBracket": "The carried decimationBracket leaf (M887) describes the M837 result (naive pair join, source sha256 %s...), not this block; it was not recomputed at M904." % SRC_M837_SHA[:8],
         },
     }
     return block
@@ -156,7 +160,7 @@ def splice(block, dry=False, path=None):
         raise Stop("R1: displayed set-A 6-12 h median differs from the live heatSoakCarryover (%s)" % msg)
     B = copy.deepcopy(A)
     B[KEY] = with_leaf(A.get(KEY), block)
-    if KEY not in (B.get("_artifactStamps") or {}) or (B["_artifactStamps"][KEY] or {}).get("carriedForward") or (B["_artifactStamps"][KEY] or {}).get("corpusHash") != REGISTERED_MASTER:   # M837: a carried stamp is rebuilt as computed on the live master
+    if KEY not in (B.get("_artifactStamps") or {}) or (B["_artifactStamps"][KEY] or {}).get("carriedForward") or (B["_artifactStamps"][KEY] or {}).get("corpusHash") != REGISTERED_MASTER or (B["_artifactStamps"][KEY] or {}).get("computationStatusNote") != STAMP_NOTE:   # M837: a carried stamp is rebuilt as computed on the live master
         import datetime
         old = B["_artifactStamps"].get(KEY)
         if old:    # M837: keep the existing stamp (lineage, declared identity) and move it from carried to computed
@@ -169,7 +173,7 @@ def splice(block, dry=False, path=None):
                 st.pop(k, None)
         now = datetime.datetime.now(datetime.timezone.utc).isoformat()
         st.update(corpusHash=REGISTERED_MASTER, generatedAt=now, includedInReleaseAt=now, computedAt=now, computationStatus="computed",
-                  computationStatusNote="M758/M837: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2)")
+                  computationStatusNote=STAMP_NOTE)
         B["_artifactStamps"][KEY] = st
     bad = [d for d in walk(A, B) if not d.startswith("/" + KEY) and not d.startswith("/_artifactStamps/" + KEY)]
     if bad:

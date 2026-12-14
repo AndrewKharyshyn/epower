@@ -6,6 +6,7 @@ let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else c
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M845: Overview/Distribution/Charts/Highway-vs-City pins re-pinned after the engine On/Off definitions were unified on rpm > 400 (wording of the engine-start, ON-duration, By-speed, turbo and regeneration notes; analyses/M845_spec.md Rev 2).
 // M843: the Overview/Distribution and thermal pins were re-pinned after the display batch (wording of the road-trip note, coolant-circuit note, parked-temperature note, new charts; analyses/M843_spec.md). M842: the thermal pin was re-pinned after the X3 note carries the stratum sentence and a live-master basis label (analyses/M842_spec.md; text of the cloud note only). M840: the Overview/Distribution and thermal pins were re-pinned after the cloud cross-check notes were refreshed on the 796-drive master and carry a per-note basis label (analyses/M840_spec.md; text of the cloud notes only). M838 (D2): the thermal pin was re-pinned after the heat-soak gap sensitivity block was recomputed on the 796-drive master (analyses/M837_spec.md D2); M837 (D1): the thermal pin was re-pinned after the peak-convention disclosure was recomputed on the 796-drive master and lost its "(M799)" label (deliberate, analyses/M837_spec.md D1); M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
+// M904: the thermal pin was re-pinned after the basis sentence of the heat-soak gap sensitivity block (rerun with the DST-aware pair join; analyses/M904_spec.md Rev 2). No other tab changed.
 // M872 (M856): charts, thermal, records re-pinned (compiled-view labels; default views unchanged).
 // M855: Overview/Distribution/Fuel/Highway-vs-City/Thermal/Health pins re-pinned after display-only chart wording and legend edits (xtrail_summary.jsx; recomputed from the current build text).
 // M866: the records pin was re-pinned after the decimation bracket block of the Observed Power Demand section (analyses/M866_spec.md).
@@ -24,7 +25,7 @@ const PIN_OTHER = {
  "charts": "7f2e25a437d6ac828c56fe6a5f17e5d09264850d06a9eb4f7c96560efcb32d24",
  "fuel": "d2f7153706b57e0d322a5432e499d9a5f79a394f8bd6e822cf926fc1defd0aed",
  "highway vs city": "7f32d70cea12abf22f19dc9daea2d4cfab89db87abff59afcfaf19ddbb56f12e",
- "thermal": "345662157dedfda720e71af47cdcbd8f7d86a37129ad51e1534fb025473190cc",
+ "thermal": "d6560605518d751061046f3896dc6398234d01eb093e6fbe0e48d17636975c53",
  "records": "be90e0f1fe0f3edbaad873e1c8644a3dd81fd578cca2ac6069cc1ad916eeb3bf",
  "health": "e29b35555ea6d38d28ad05b689fa383a6f52de58cdbcb1792b8de9036b1e0cb7",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"

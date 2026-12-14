@@ -30,6 +30,7 @@ jobs:
         run: python tools/verify_import.py --quick --expect-master-md5 ce842f32d43aa213a46a3d45bb0b0248
         env: {XT_RAW_DIR: raw}
       - name: Unit tests (python, shard ${{ matrix.shard }} of 3)
+        env: {SHARD: "${{ matrix.shard }}"}   # M904: the shard number is passed through env so the run script holds no expression (GitHub caps one expression at 21000 characters and the whole script counted as one)
         run: |
           # M563: the list is split round-robin by line over 3 parallel shards; add a new test as one line in the list, nothing else to change.
           cat > ci_python_tests.txt <<'LIST'
@@ -292,6 +293,7 @@ jobs:
           python tests/synthetic/test_m899_gtr_recon_cohort_decimation.py
           python tests/synthetic/test_m900_gtr_family_decimation.py
           python tests/synthetic/test_m901_gtr_closure_decimation.py
+          python tests/synthetic/test_m904_dst_join.py
           python tests/synthetic/test_m880_soc_ceiling_decimation.py
           python tests/synthetic/test_m881_heatsoak_delta_decimation.py
           python tests/synthetic/test_m882_heatsoak_carryover_decimation.py
@@ -459,8 +461,8 @@ jobs:
           python tests/synthetic/test_m856_language.py
           python tests/synthetic/test_m874_esm_clause.py
           LIST
-          awk -v i=${{ matrix.shard }} 'NR % 3 == i' ci_python_tests.txt > ci_shard.txt
-          echo "shard ${{ matrix.shard }}: $(wc -l < ci_shard.txt) of $(wc -l < ci_python_tests.txt) lines"
+          awk -v i="$SHARD" 'NR % 3 == i' ci_python_tests.txt > ci_shard.txt
+          echo "shard $SHARD: $(wc -l < ci_shard.txt) of $(wc -l < ci_python_tests.txt) lines"
           while IFS= read -r cmd; do echo "+ $cmd"; eval "$cmd" || exit 1; done < ci_shard.txt
   js-tests:
     runs-on: ubuntu-latest

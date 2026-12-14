@@ -1,0 +1,282 @@
+{
+ "milestone": "M904",
+ "spec": "analyses/M904_spec.md Rev 2",
+ "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "m729GapsSha256": "b18349bc573036eb0da626326cb17d5e6315b241207937151101390e0b874d72",
+ "seed": 42,
+ "nBoot": 4000,
+ "toolSha256": "c76567043e4838eda0c7543d0c7681c58364920299317070077301b0b5576661",
+ "controlV0": "reproduced",
+ "controlV1Passed": true,
+ "E1": {
+  "gap_mismatchOldNew": [
+   1,
+   0
+  ],
+  "matchedOldNew": [
+   784,
+   785
+  ],
+  "pairRelabelled": [
+   {
+    "old": {
+     "prev": "2026-10-17_23-13-01.csv",
+     "next": "2026-11-01_14-36-31.csv",
+     "gapH": "351.245",
+     "cls": "no_cloud_row",
+     "set": "X",
+     "reason": "gap_mismatch"
+    },
+    "new": {
+     "prev": "2026-10-17_23-13-01.csv",
+     "next": "2026-11-01_14-36-31.csv",
+     "gapH": "351.245",
+     "cls": "driving_observed",
+     "set": "D",
+     "reason": ""
+    }
+   }
+  ],
+  "otherReconciliationDifferences": [],
+  "utcGapDiffPairsTable": [
+   {
+    "prev": "2026-10-17_23-13-01.csv",
+    "next": "2026-11-01_14-36-31.csv",
+    "gapNaiveH": 351.245,
+    "gapUtcH": 352.245
+   }
+  ],
+  "utcGapDiffPairsIsExactlyNamedPair": true,
+  "ambiguousEndpoints": 0
+ },
+ "E2": {
+  "onlyBin24PlusAndCountsChanged": true,
+  "changedByCategory": {
+   "bin 24+": 24,
+   "E3_tau": 2,
+   "counts": 3,
+   "reconciliation": 8
+  },
+  "supportedVerdictStatusOverallLeafChanges": [],
+  "overallUnchanged": true
+ },
+ "E3": {
+  "tauLeavesChanged": [
+   {
+    "path": "/E3_tau/C/nAmbBeforeFilter",
+    "old": 684,
+    "new": 683
+   },
+   {
+    "path": "/E3_tau/C1/nAmbBeforeFilter",
+    "old": 712,
+    "new": 711
+   }
+  ],
+  "onlyFilterCountsChanged": true,
+  "decayRateK_A_and_sets_unchanged": true
+ },
+ "E4_publishedCarryoverUntouched": "V0 reproduced the published heatSoakCarryover bins and tau on this machine; the block is not edited by M904",
+ "allExpectationsMet": true,
+ "leafDifferenceCount": 37,
+ "leafDifferences": [
+  {
+   "path": "/E1_composition_by_gap_bin/24-/D",
+   "old": 12,
+   "new": 13
+  },
+  {
+   "path": "/E1_composition_by_gap_bin/24-/X",
+   "old": 2,
+   "new": 1
+  },
+  {
+   "path": "/E1_composition_by_gap_bin/24-/dGapHoursShare",
+   "old": 0.435,
+   "new": 0.629
+  },
+  {
+   "path": "/E1_composition_by_gap_bin/24-/dMedianHoursSinceLastMove",
+   "old": 16.24,
+   "new": 16.83
+  },
+  {
+   "path": "/E1_composition_by_gap_bin/24-/dMedianNominalGapH",
+   "old": 39.33,
+   "new": 41.39
+  },
+  {
+   "path": "/E2_retained_fraction_shift/primaryArrivalDay/5/C/days",
+   "old": 14,
+   "new": 13
+  },
+  {
+   "path": "/E2_retained_fraction_shift/primaryArrivalDay/5/C/med",
+   "old": -0.0976,
+   "new": -0.1
+  },
+  {
+   "path": "/E2_retained_fraction_shift/primaryArrivalDay/5/C/nAmb",
+   "old": 14,
+   "new": 13
+  },
+  {
+   "path": "/E2_retained_fraction_shift/primaryArrivalDay/5/C1/days",
+   "old": 14,
+   "new": 13
+  },
+  {
+   "path": "/E2_retained_fraction_shift/primaryArrivalDay/5/C1/med",
+   "old": -0.0976,
+   "new": -0.1
+  },
+  {
+   "path": "/E2_retained_fraction_shift/primaryArrivalDay/5/C1/nAmb",
+   "old": 14,
+   "new": 13
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityDepartureDay/5/C/days",
+   "old": 14,
+   "new": 13
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityDepartureDay/5/C/med",
+   "old": -0.0976,
+   "new": -0.1
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityDepartureDay/5/C/nAmb",
+   "old": 14,
+   "new": 13
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityDepartureDay/5/C1/days",
+   "old": 14,
+   "new": 13
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityDepartureDay/5/C1/med",
+   "old": -0.0976,
+   "new": -0.1
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityDepartureDay/5/C1/nAmb",
+   "old": 14,
+   "new": 13
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityInitExcessAbove3C/5/C/days",
+   "old": 13,
+   "new": 12
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityInitExcessAbove3C/5/C/med",
+   "old": -0.0952,
+   "new": -0.05
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityInitExcessAbove3C/5/C/nAmb",
+   "old": 13,
+   "new": 12
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityInitExcessAbove3C/5/C1/days",
+   "old": 13,
+   "new": 12
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityInitExcessAbove3C/5/C1/med",
+   "old": -0.0952,
+   "new": -0.05
+  },
+  {
+   "path": "/E2_retained_fraction_shift/sensitivityInitExcessAbove3C/5/C1/nAmb",
+   "old": 13,
+   "new": 12
+  },
+  {
+   "path": "/E3_tau/C/nAmbBeforeFilter",
+   "old": 684,
+   "new": 683
+  },
+  {
+   "path": "/E3_tau/C1/nAmbBeforeFilter",
+   "old": 712,
+   "new": 711
+  },
+  {
+   "path": "/E4_S_versus_D/5/nD",
+   "old": 11,
+   "new": 12
+  },
+  {
+   "path": "/d1PairsMovedKmAtLeast1",
+   "old": 73,
+   "new": 74
+  },
+  {
+   "path": "/reconciliation/ambiguousEndpoints",
+   "old": "<absent>",
+   "new": 0
+  },
+  {
+   "path": "/reconciliation/gap_mismatch",
+   "old": 1,
+   "new": 0
+  },
+  {
+   "path": "/reconciliation/joinGap",
+   "old": "<absent>",
+   "new": "utc"
+  },
+  {
+   "path": "/reconciliation/matched",
+   "old": 784,
+   "new": 785
+  },
+  {
+   "path": "/reconciliation/utcGapDiffPairs/0/gapNaiveH",
+   "old": "<absent>",
+   "new": 351.245
+  },
+  {
+   "path": "/reconciliation/utcGapDiffPairs/0/gapUtcH",
+   "old": "<absent>",
+   "new": 352.245
+  },
+  {
+   "path": "/reconciliation/utcGapDiffPairs/0/next",
+   "old": "<absent>",
+   "new": "2026-11-01_14-36-31.csv"
+  },
+  {
+   "path": "/reconciliation/utcGapDiffPairs/0/prev",
+   "old": "<absent>",
+   "new": "2026-10-17_23-13-01.csv"
+  },
+  {
+   "path": "/unlogged_shares/D",
+   "old": 101,
+   "new": 102
+  },
+  {
+   "path": "/unlogged_shares/X",
+   "old": 2,
+   "new": 1
+  }
+ ],
+ "unloggedSharesOld": {
+  "S": 573,
+  "D": 101,
+  "U": 109,
+  "X": 2
+ },
+ "unloggedSharesNew": {
+  "S": 573,
+  "D": 102,
+  "U": 109,
+  "X": 1
+ },
+ "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C"
+}

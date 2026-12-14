@@ -70,7 +70,7 @@ def cell(values, days, nb=NB, name=None):
 def method_hash():
     import compute_summary_arrays as C
     import heatsoak_gap_sensitivity as H
-    parts = [inspect.getsource(f) for f in (C._battery_temp_traj, H.build_pairs, H.join_classes)] + [repr(BINS), H.GAPS_PIN]
+    parts = [inspect.getsource(f) for f in (C._battery_temp_traj, H.build_pairs, H.join_classes, H.utc_gap_hours, H.join_classes_utc)] + [repr(BINS), H.GAPS_PIN]
     return hashlib.sha256("".join(parts).encode()).hexdigest()[:16]
 
 
@@ -128,7 +128,7 @@ def build_rows():
     d = C._full_datetimes(dm).dropna(subset=["ts_full"]).sort_values("ts_full").reset_index(drop=True)
     pf = H.build_pairs(d, traj, amb)
     gaps = pd.read_csv(os.path.join(ROOT, "analyses", "M837_cloud_gaps_796.csv"))   # M837 D2: the gap table regenerated on the 796-drive corpus (the M751 tool pin)
-    m, _ = H.join_classes(pf, gaps)
+    m, _ = H.join_classes_utc(pf, d, gaps)       # M904 (Rev 2 R1): the shared DST-aware join, so the set sizes stay coupled to heatSoakGapSensitivity.unloggedPairCounts (G2)
     sha = {}
 
     def h(fn):
