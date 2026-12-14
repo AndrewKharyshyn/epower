@@ -64,8 +64,8 @@ Source: owner review of 2026-12-06 (25 items and 4 extra questions); answers in 
 | Order | Milestone | Type | Content | Gate |
 |---|---|---|---|---|
 | 0 | M845 (done, PR 522, tag M845) | method | One engine On/Off rule, rpm > 400 everywhere | done |
-| 1 | M849 (spec Rev 2 written, not frozen) | payload + display | D1 sub-zero bins in the aux/climate view, D2 grey the thin regen cells, D4 starts wording; D3 moved to M847 | Director freeze, blind audit D1, owner answers (D2 grey vs hide) |
-| 2 | M847 (spec Rev 2 written, not frozen) | new analysis | Charge acceptance near the upper SoC limit plus the cold-versus-warm motoring split (from M849 D3) | Director freeze, blind audit on the headline cells, owner answer received 2026-12-07 (yes) |
+| 1 | M849 (done, see the CHANGELOG entry M849) | payload + display | D1 sub-zero bins in the aux/climate view, D2 grey the thin regen cells, D4 starts wording; D3 moved to M847 | Director freeze, blind audit D1, owner answers (D2 grey vs hide) |
+| 2 | M847 (done, see the CHANGELOG entry M847) | new analysis | Charge acceptance near the upper SoC limit plus the cold-versus-warm motoring split (from M849 D3) | Director freeze, blind audit on the headline cells, owner answer received 2026-12-07 (yes) |
 | 3 | M850 (done, PR 525, tag M850) | new analysis | Linked SoC episodes (primary drop limit 2 pp, day-blocked drift fit, null of random pairs); spec Rev 3 frozen, blind audit reproduced, Director accept with changes | done |
 | 4 | M848 (spec needs Rev 2) | new analysis | Cold pack heating at standstill (engine-off control, resolution check) | after the winter data; blind audit if displayed |
 | 5 | M846 (spec needs Rev 2) | new analysis | Inferred reverse movement; frozen now, validated only after the owner's annotated drives arrive; the shift-position PID is absent and will not be provided (owner 2026-12-07) | blind audit, Director, owner sign-off if the regen display primary changes |
