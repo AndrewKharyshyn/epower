@@ -292,6 +292,7 @@ jobs:
           python tests/synthetic/test_m899_gtr_recon_cohort_decimation.py
           python tests/synthetic/test_m900_gtr_family_decimation.py
           python tests/synthetic/test_m901_gtr_closure_decimation.py
+          python tests/synthetic/test_m904_dst_join.py
           python tests/synthetic/test_m880_soc_ceiling_decimation.py
           python tests/synthetic/test_m881_heatsoak_delta_decimation.py
           python tests/synthetic/test_m882_heatsoak_carryover_decimation.py

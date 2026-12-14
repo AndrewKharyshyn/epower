@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-13T10:13:20+00:00",
- "changelog_head": "## M903 (2026-12-13): Ambient given the starting temperature: conditional predictive increment on pack warm-up (auxiliary record, no dashboard change)",
+ "generated_utc": "2026-12-14T08:05:45+00:00",
+ "changelog_head": "## M904 (2026-12-14): DST-aware pair-to-cloud-gap join for the heat-soak gap sensitivity and heatSoakDelta (M751 follow-up), with a blind audit",
  "drive_master": {
   "rows": 796,
   "cols": 190,
@@ -11,10 +11,10 @@
   "top_level_keys": 251,
   "meta_totalDrives": 796,
   "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "4b11dc4ef8492f113324c60fd743a404"
+  "md5": "001e4ad9c0e3ef63799356225b08ea60"
  },
  "raw": {
-  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
+  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-m846-wt\\raw",
   "csv_files_on_disk": 807,
   "manifest": {
    "snapshotId": "2026-12-03_0a25bc53acdd3a29",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "4e605efc",
+  "head": "537d856f",
   "dirty": true
  },
  "python": "3.12.10"

@@ -203,7 +203,7 @@ def payload_checks(arrays_path):
         _hg_eq = False
     checks["heat-soak gap sensitivity block present, carried- or recomputed-labelled and equal to the registered result (M758, M837)"] = bool(
         hg and (((hg.get("staleness") or {}).get("carried") is True and "later drives are not included" in str(hg.get("basis")))
-                or ((hg.get("staleness") or {}).get("carried") is False and "recomputed once at M837" in str(hg.get("basis"))))
+                or ((hg.get("staleness") or {}).get("carried") is False and ("recomputed once at M837" in str(hg.get("basis")) or "recomputed at M837 and rerun at M904" in str(hg.get("basis")))))
         and hg.get("bins") and hg.get("tau") and (hg.get("setLabels") or {}).get("A") == "all pairs, registered corpus" and _hg_eq)
 
     # (5b3) M767: the carried grade-class share block is present with its basis, labels and staleness fields, and its numbers equal the registered result (tools/grade_shares_payload.py --check).

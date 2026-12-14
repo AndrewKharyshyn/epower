@@ -1,0 +1,12 @@
+{
+ "milestone": "M904",
+ "renamedFrom": "M902",
+ "why": "milestone-id collision: another session merged an unrelated M902 (battery warm-up factor attribution) while this work was in review; M903 was also taken; M904 was the next free number (checked on origin/main and the open PR list on 2026-12-14)",
+ "change": "text substitution only (M902 -> M904, m902 -> m904) in the spec, the tools, the tests, the pinned test texts and the payload strings; no estimator, definition, threshold or result changed",
+ "specSha256Rev2BeforeRename": "ea4fd18049cec897ccb139ffdce242bf80bf75ec64dc819b29c80d701333d8c4",
+ "specSha256Rev2AfterRename": "ed2078da3a6b073fa4df2cd0440ad904bfb9b2f5a99d6fb28b40bcd24e5b6532",
+ "whatWasReviewed": "the Director review (Rev 1 revise, Rev 2 and the result decision) and the blind audit were done on the M902-numbered text; the definitions are unchanged by the substitution",
+ "rerunAfterRename": "the V1 and UTC runs were repeated with the renamed tool (the tool source hash changed with the text); the result leaves are equal to the pre-rename record except toolSha256 (see analyses/M904_result.json leafDifferences vs M837 and the equality check in the CHANGELOG)",
+ "toolSha256BeforeRename": "876612397573b0d8a6c6c42b6aa7a9beff0ea7b02bbd952de3c4920ae90589a7",
+ "toolSha256AfterRename": "c76567043e4838eda0c7543d0c7681c58364920299317070077301b0b5576661"
+}
