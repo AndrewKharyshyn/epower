@@ -1,4 +1,4 @@
-"""M911 known-answer test (analyses/M911_director_ruling.json, second ruling analyses/M911_director_ruling_2.json): the resolution-sensitive flag of the 6-12 h set C cell in tools/heatsoak_gap_decimation.py.
+"""M912 known-answer test (analyses/M912_director_ruling.json, second ruling analyses/M912_director_ruling_2.json): the resolution-sensitive flag of the 6-12 h set C cell in tools/heatsoak_gap_decimation.py.
 Slow stratum: crosses 5 pp now, did not at the prior basis -> flag set; fast stratum: crossed at both -> no flag; a stratum that crosses 0 only now -> flag set; no crossing -> no flag. Every open() passes encoding="utf-8"."""
 import os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -17,4 +17,4 @@ assert out["fast"]["flag"] is None and out["fast"]["crosses5pp"] and out["fast"]
 assert out["zero"]["flag"] == G.FLAG_WORD and out["zero"]["crosses0"] and not out["zero"]["crossed0AtPriorBasis"], out["zero"]
 assert out["none"]["flag"] is None and not out["none"]["crosses5pp"] and not out["none"]["crosses0"], out["none"]
 assert G.FLAG_WORD == "verdict word resolution-sensitive"
-print("OK test_m911_resolution_flag")
+print("OK test_m912_resolution_flag")

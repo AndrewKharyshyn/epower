@@ -1,5 +1,5 @@
 {
- "claim": "M911 heat-soak decimation brackets (blind, partial scope)",
+ "claim": "M912 heat-soak decimation brackets (blind, partial scope)",
  "native_calibration": "own pipeline reproduces published heatSoakDelta medians (all 6 bins, A/C), carryover medRetainedFrac (all bins), tauFitN 681, tau 10.49, C shift 4.34 exactly; n=867 pairs; 6-12h: A 91 pairs (84 w/ ambient), C 68 (63), 57 days not recomputed",
  "claim1_shift_C_vs_A_pp": {
   "native": [
@@ -58,9 +58,9 @@
  "not_reproduced": "bootstrap CIs, days counts, results of author's code (not read)",
  "verdict_scope": "all numeric claims 1-3 and add-ons agree within 0.01; no method review done (code not read)",
  "audit_files": [
-  "audit/tmp/M911_repro.py",
-  "audit/tmp/M911_run.py",
-  "audit/tmp/M911_variants.json",
-  "audit/tmp/M911_audit.json"
+  "audit/tmp/M912_repro.py",
+  "audit/tmp/M912_run.py",
+  "audit/tmp/M912_variants.json",
+  "audit/tmp/M912_audit.json"
  ]
 }

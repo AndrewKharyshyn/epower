@@ -1,0 +1,51 @@
+{
+ "renamedFrom": "M911",
+ "to": "M912",
+ "reason": "milestone-id collision: another session merged an unrelated M911 (S.socCeilingView refresh, PR 580) while this work was in review; text substitution only",
+ "files": [
+  "CHANGELOG.md",
+  "analyses/M911_audit.json",
+  "analyses/M911_director_ruling.json",
+  "analyses/M911_director_ruling_2.json",
+  "analyses/M911_lost_leaf_ack.json",
+  "analyses/M911_spec.md",
+  "analyses/leaf_guard_rules.json",
+  "docs/open_items.md",
+  "summary_arrays.json",
+  "tests/synthetic/test_m904_dst_join.py",
+  "tests/synthetic/test_m911_resolution_flag.py",
+  "tools/heatsoak_gap_decimation.py",
+  "tools/heatsoak_gap_payload.py",
+  ".github/workflows/ci.yml (lower)",
+  "CHANGELOG.md (lower)",
+  "analyses/leaf_guard_report.json (lower)",
+  "analyses/leaf_guard_rules.json (lower)",
+  "tests/synthetic/test_m912_resolution_flag.py (lower)"
+ ],
+ "renames": [
+  [
+   "analyses/M911_audit.json",
+   "analyses/M912_audit.json"
+  ],
+  [
+   "analyses/M911_director_ruling.json",
+   "analyses/M912_director_ruling.json"
+  ],
+  [
+   "analyses/M911_director_ruling_2.json",
+   "analyses/M912_director_ruling_2.json"
+  ],
+  [
+   "analyses/M911_lost_leaf_ack.json",
+   "analyses/M912_lost_leaf_ack.json"
+  ],
+  [
+   "analyses/M911_spec.md",
+   "analyses/M912_spec.md"
+  ],
+  [
+   "tests/synthetic/test_m911_resolution_flag.py",
+   "tests/synthetic/test_m912_resolution_flag.py"
+  ]
+ ]
+}

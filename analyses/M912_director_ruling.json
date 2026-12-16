@@ -1,5 +1,5 @@
 {
- "milestone": "M911",
+ "milestone": "M912",
  "role": "research-director brief recorded as returned (model output; Andrii asked in chat on 2026-12-16 for these rulings, no sign-off needed: nothing displayed, no article figure)",
  "q1_heatSoakDecimationBrackets": {
   "decision": "revise",
@@ -8,7 +8,7 @@
   "language": ["decimation resolution bracket (partial), 878-drive basis, master 68d11898, sensitivity on data already seen", "never corrected, validated, confirmed or measured"],
   "conditions": [
    "spec addendum is enough: pin table old->new with sha256, method unchanged, tool shas unchanged",
-   "forced order gap -> delta -> carryover; gap and delta tools read analyses/M909_rerun and M909_cloud_gaps_878.csv, never M837 files (order of runs adjusted in analyses/M911_spec.md section 2: the tools make delta first)",
+   "forced order gap -> delta -> carryover; gap and delta tools read analyses/M909_rerun and M909_cloud_gaps_878.csv, never M837 files (order of runs adjusted in analyses/M912_spec.md section 2: the tools make delta first)",
    "gap tool native run must reproduce the registered M909_rerun result byte-exact, else stop",
    "splice all three leaves together; MD5 68d11898 before and after; old and new hashes in the CHANGELOG",
    "scoped blind audit: 6-12 h set C/C1 bracket, one cell per tool, pin provenance",

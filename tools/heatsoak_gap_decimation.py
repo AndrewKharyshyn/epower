@@ -15,8 +15,8 @@ import heatsoak_gap_payload as HP
 
 SPEC = os.path.join(ROOT, "analyses", "M887_spec.md")
 ERRATUM = os.path.join(ROOT, "analyses", "M887_erratum.md")
-REGISTERED = os.path.join(ROOT, "analyses", "M909_rerun", "M751_heatsoak_gap_sensitivity.json")   # M911: the 878-drive result (M909); the M837 796-drive result stays on disk
-GAPS = os.path.join(ROOT, "analyses", "M909_cloud_gaps_878.csv")   # M911: the 878-drive gap table (M909)
+REGISTERED = os.path.join(ROOT, "analyses", "M909_rerun", "M751_heatsoak_gap_sensitivity.json")   # M912: the 878-drive result (M909); the M837 796-drive result stays on disk
+GAPS = os.path.join(ROOT, "analyses", "M909_cloud_gaps_878.csv")   # M912: the 878-drive gap table (M909)
 TRAJ_CSV = os.path.join(ROOT, "analyses", "M881_traj_variants.csv")
 KEY, LEAF = "heatSoakGapSensitivity", "decimationBracket"
 VARIANTS = {"fast": PDD.VARIANTS_FAST, "slow": PDD.VARIANTS_SLOW}
@@ -305,7 +305,7 @@ def run(out_path, workers=5):
     return 0 if ok else 3
 
 
-PRIOR_COMMIT = "3788679f38ee0e5d62a581bac1b1129a236aabd0"      # M911: the merge of M909, whose analyses/M887_heatsoak_gap_bracket.json is the 796-drive bracket (read with git show, never typed)
+PRIOR_COMMIT = "3788679f38ee0e5d62a581bac1b1129a236aabd0"      # M912: the merge of M909, whose analyses/M887_heatsoak_gap_bracket.json is the 796-drive bracket (read with git show, never typed)
 RULE_PP = 5.0
 FLAG_WORD = "verdict word resolution-sensitive"
 
@@ -318,7 +318,7 @@ def _crosses(cell, rule=RULE_PP):
 
 
 def resolution_sensitive_words(res, prior, key="e2|6|C|shiftPp"):
-    """M911 (Director ruling analyses/M911_director_ruling.json): per stratum, does the 6-12 h set C point shift cross the 5 pp rule or 0 under a thinned variant, and did it cross at the prior (796-drive) bracket; the flag is set only where it crosses now and did not before. Set C1 is not a leaf of this bracket."""
+    """M912 (Director ruling analyses/M912_director_ruling.json): per stratum, does the 6-12 h set C point shift cross the 5 pp rule or 0 under a thinned variant, and did it cross at the prior (796-drive) bracket; the flag is set only where it crosses now and did not before. Set C1 is not a leaf of this bracket."""
     out = {}
     for s in res["strata"]:
         x5, x0 = _crosses(res["strata"][s]["leaves"][key])
@@ -360,7 +360,7 @@ def leaf_from(res, result_path):
             "wording": "decimation resolution bracket (thinned), partial bracket on logged pack temperature, descriptive: the set membership (cloud classes, estimated), the pairing, the gap hours, the ambient readings, the minimum excess and the bins are fixed; the bootstrap is re-drawn on the thinned inputs with the fixed seed and no interval is a leaf; a status flip is reported, never averaged; lower-bound sensitivity as released, not a bound of the thinning effect",
             "definition": "b = max over f of the mean over phases of |S(native) - S(f, phase)|; fast f = 2, 3 (all phases), slow f = 2; the raw bytes of one stratum are thinned at text level (every column), all others stay native",
             "gates": res["gates"], "population": res["population"], "strata": strata,
-            "escalate": {"status": "escalated; ruled by the Director (796 basis 2026-12-11, record analyses/M887_decision.json; 878 basis M911, record analyses/M911_director_ruling.json and analyses/M911_director_ruling_2.json): payload-only, not displayed, no article use", "nItems": len(res["escalate"]), "byReason": reasons, "items": items[:40]},
+            "escalate": {"status": "escalated; ruled by the Director (796 basis 2026-12-11, record analyses/M887_decision.json; 878 basis M912, record analyses/M912_director_ruling.json and analyses/M912_director_ruling_2.json): payload-only, not displayed, no article use", "nItems": len(res["escalate"]), "byReason": reasons, "items": items[:40]},
             "trajectoryCoverage": coverage,
             "readingNotes": ["The overall reading rests on the 6-12 h set B cell, a boundary result (the point shift is below the smallest shift this support resolves); the per-variant point shifts and words are in the full table and in strata.*.leaves (script-written).",
                              "Interval-exclusion changes under thinning come from a re-drawn bootstrap on a changed fit set; the point shift of the cell is in the leaves.",
