@@ -985,7 +985,7 @@ function IntervalForest({ rows, xLabel, zero=true, refLine, refText="zero", colo
                 <line x1={xS(r.lo)} y1={cy - 4} x2={xS(r.lo)} y2={cy + 4} stroke={c} strokeWidth={1.2} />
                 <line x1={xS(r.hi)} y1={cy - 4} x2={xS(r.hi)} y2={cy + 4} stroke={c} strokeWidth={1.2} />
               </g>}
-              {(r.kind === "interval" || r.kind === "point") && (r.marker === "square" ? <rect data-marker="square" x={xS(r.est) - 3.4} y={cy - 3.4} width={6.8} height={6.8} fill={r.kind === "interval" ? c : "#fff"} stroke={c} strokeWidth={1.6} /> : <circle data-marker="circle" cx={xS(r.est)} cy={cy} r={dotR || (r.kind === "interval" ? 3.2 : 3.6)} fill={r.kind === "interval" ? c : "#fff"} stroke={c} strokeWidth={1.6} />)}
+              {(r.kind === "interval" || r.kind === "point") && (r.marker === "diamond" ? <polygon data-marker="diamond" points={`${xS(r.est)},${cy - 4.6} ${xS(r.est) + 4.6},${cy} ${xS(r.est)},${cy + 4.6} ${xS(r.est) - 4.6},${cy}`} fill={r.kind === "interval" ? c : "#fff"} stroke={c} strokeWidth={1.6} /> : r.marker === "square" ? <rect data-marker="square" x={xS(r.est) - 3.4} y={cy - 3.4} width={6.8} height={6.8} fill={r.kind === "interval" ? c : "#fff"} stroke={c} strokeWidth={1.6} /> : <circle data-marker="circle" cx={xS(r.est)} cy={cy} r={dotR || (r.kind === "interval" ? 3.2 : 3.6)} fill={r.kind === "interval" ? c : "#fff"} stroke={c} strokeWidth={1.6} />)}
               {dotLabels && (r.kind === "interval" || r.kind === "point") && <text x={xS(r.est) > PL + pw - 28 ? xS(r.est) + 4 : xS(r.est)} y={cy - 7} textAnchor={xS(r.est) > PL + pw - 28 ? "end" : "middle"} fontSize={9.5} fontWeight={700} fill="#0f172a" data-dot-label="1">{fv(r.est) + dotUnit}</text>}
               {r.kind === "none" && <text x={PL + 6} y={cy + 3} fontSize={8.5} fill="#94a3b8" fontStyle="italic">{r.note || "not available"}</text>}
               <text x={W - PR + 8} y={cy + (r.sub ? -1 : 3)} fontSize={8.5} fill="#0f172a" fontWeight={700}>{txt}</text>
@@ -6299,7 +6299,37 @@ function EarlyLateContrastView(){
   );
 }
 // M856 (spec analyses/M856_spec.md Rev 3 section 8; display of S.bmsPowerMapComposite, no typed number, no horsepower wording): the composite over all logs in kW beside the unchanged per-period view. Never the default; a held cell reads 'not displayed pending review'.
-function BmsCompositeView({C}){
+// M910 (spec analyses/M910_spec.md; display of S.bmsPowerMapComposite.input / .output ladder cells, no typed number, no horsepower wording): the same four chart forms as the per-period view, one dot per pack-temperature bin from the composite cells. A held bin is not drawn; no period split, no difference drawn.
+function BmsCompositeCharts({C,d,ttl}){
+  const X=C[d]; if(!X||!X.ladderSoc55to66) return null;
+  const L=X.ladderSoc55to66, Q=X.quantisation||{}, flagKw=Q.loggedMaximumFlagKw!=null?Number(Q.loggedMaximumFlagKw):null;
+  const flag=flagKw!=null?flagKw.toFixed(2):"n/a";
+  const bins=Object.keys(L).sort((a,b)=>Number(a)-Number(b));
+  const binLab=(b)=>b+" to "+(Number(b)+5)+" °C";
+  const COL="#7c3aed";
+  const isHeld=(b)=>{ const c=L[b]; return !!(c&&c.held)||(C.heldCells||[]).some(h=>h.key==="bms/"+d+"/ladder|"+b&&h.shown===false); };
+  const ci=(c,k)=>c.ci95&&c.ci95[k]?c.ci95[k]:[null,null];
+  const rowsFor=(pick,scale)=>bins.map(b=>{ const c=L[b];
+    if(!c||c.status==="not shown") return {label:binLab(b),kind:"none",note:"not observed at this support"};
+    if(isHeld(b)) return {label:binLab(b),kind:"none",note:"not displayed pending review"};
+    const dj=((c.flags||{}).F4||[]).indexOf("maxShareIntervalsDisjoint")>=0, q=pick(c), sub=plu(c.nDrives,"drive")+" · "+plu(c.nDays,"day")+" · "+c.status+(c.f2Shown?" · "+c.f2Label:"")+(dj?" · depends on the maximum definition":"");
+    if(!q||q.est==null) return {label:binLab(b),kind:"none",note:"not estimable"};
+    const degenerate=q.lo!=null&&q.hi!=null&&q.lo===q.hi;
+    return {label:binLab(b),est:q.est*scale,lo:q.lo!=null?q.lo*scale:undefined,hi:q.hi!=null?q.hi*scale:undefined,color:COL,marker:"circle",valueText:degenerate?(q.est*scale).toFixed(scale===100?1:2)+" (degenerate interval)":undefined,muted:c.status==="exploratory",sub:sub}; });
+  const mk=(key,k)=>c=>({est:c[key],lo:ci(c,k)[0],hi:ci(c,k)[1]});
+  const dirWord=d==="input"?"input":"output";
+  return (<div data-bms-composite-charts={d}>
+    <div style={{fontSize:12,fontWeight:600,color:"#334155",margin:"6px 0 0"}}>Typical limit: median of the BMS-reported possible {dirWord} power per pack-temperature bin, all logs, kW</div>
+    <div data-bms-composite-chart="median"><IntervalForest dotR={2.4} zero={false} xLabel="median of the BMS-reported limit (all samples in the bin), kW (95% day-clustered interval)" ariaLabel={ttl+", all logs: median of the reported limit per pack-temperature bin"} fmt={v=>Number(v).toFixed(1)} lblW={118} dotLabels={true} dotUnit=" kW" rows={rowsFor(mk("median","median"),1)}/></div>
+    <div style={{fontSize:12,fontWeight:600,color:"#334155",margin:"6px 0 0"}}>Share of time at the logged maximum ({flag} kW or above), all logs, %</div>
+    <div data-bms-composite-chart="share"><IntervalForest zero={false} refLine={null} xLabel={"share of time at the logged maximum ("+flag+" kW or above), %"} ariaLabel={ttl+", all logs: share of time at the logged maximum"} fmt={v=>Number(v).toFixed(1)} lblW={118} dotLabels={true} dotUnit="%" rows={rowsFor(mk("maxShare","maxShare"),100)}/></div>
+    <div style={{fontSize:12,fontWeight:600,color:"#334155",margin:"6px 0 0"}}>Below the logged maximum (selected on the outcome), all logs: median, kW</div>
+    <div data-bms-composite-chart="belowmax"><IntervalForest zero={false} xLabel="median of the values below the logged maximum, kW" ariaLabel={ttl+", all logs: below-maximum median"} refLine={flagKw} refText={"logged maximum flag ("+flag+" kW)"} fmt={v=>Number(v).toFixed(2)} lblW={118} dotLabels={true} dotUnit=" kW" rows={rowsFor(mk("belowMaxMedian","belowMaxMedian"),1)}/></div>
+    <div style={{fontSize:12,fontWeight:600,color:"#334155",margin:"6px 0 0"}}>Below the logged maximum (selected on the outcome), all logs: 5th percentile, kW</div>
+    <div data-bms-composite-chart="belowmax-p5"><IntervalForest zero={false} xLabel="5th percentile of the values below the logged maximum, kW" ariaLabel={ttl+", all logs: below-maximum 5th percentile"} refLine={flagKw} refText={"logged maximum flag ("+flag+" kW)"} fmt={v=>Number(v).toFixed(2)} lblW={118} dotLabels={true} dotUnit=" kW" rows={rowsFor(mk("belowMaxP5","belowMaxP5"),1)}/></div>
+    <div data-bms-composite-chartnote="1" style={{fontSize:10.5,color:"#475569",marginBottom:4}}>One dot per pack-temperature bin over all logs: a mixture of two logging periods, not a correction; no period split is drawn and no difference between periods is estimated. A bin held for review is not drawn. Hover a dot for its support and flags (a share at the logged maximum that depends on the maximum definition, and cells supported only after combining the two periods, are marked there and in the table).{X.mix&&X.mix.F7ladder&&X.mix.F7ladder.flag?" The shape across bins partly reflects the logging-period mix (the earlier-log share varies across the bins).":""}</div>
+  </div>);
+}function BmsCompositeView({C}){
   const f1=(x)=>x==null?"n/a":Number(x).toFixed(1), f2=(x)=>x==null?"n/a":Number(x).toFixed(2), pc=(x,n=1)=>x==null?"n/a":(100*Number(x)).toFixed(n)+"%";
   const binLab=(b)=>b+" to "+(Number(b)+5)+" °C";
   const dirs=[["input","Possible input power"],["output","Possible output power"]];
@@ -6308,11 +6338,12 @@ function BmsCompositeView({C}){
     {dirs.map(([d,ttl])=>{ const X=C[d]; if(!X) return null; const L=X.ladderSoc55to66||{}, Q=X.quantisation||{}, bins=Object.keys(L).sort((a,b)=>Number(a)-Number(b));
       return (<div key={d} data-bms-composite-dir={d} style={{margin:"10px 0"}}>
         <div style={{fontWeight:700,fontSize:13}}>{ttl}, SoC 55 to 66 %, all logs, kW</div>
+        <BmsCompositeCharts C={C} d={d} ttl={ttl}/>
         <div data-bms-composite-quant="1" style={{fontSize:11,color:"#475569",lineHeight:1.55}}>Quantisation: the earlier logs carry a declared value step of {Q.declaredStepKw&&Q.declaredStepKw.earlierLogs} kW, the later logs {Q.declaredStepKw&&Q.declaredStepKw.laterLogs} kW; the composite mixes two value grids. Logged maxima: earlier logs {f2(Q.periodMaximaKw&&Q.periodMaximaKw.earlierLogs)} kW, later logs {f2(Q.periodMaximaKw&&Q.periodMaximaKw.laterLogs)} kW. Share at the logged maximum is given at {Q.loggedMaximumFlagKw} kW and at each period's own maximum.</div>
         <table style={{width:"100%",fontSize:11,borderCollapse:"collapse"}}>
           <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>pack temperature</th><th>status</th><th>drives / days / seconds</th><th>share at {Q.loggedMaximumFlagKw} kW or above</th><th>share at each period's own maximum</th><th>median</th><th>95th percentile</th><th>earlier-log share of seconds</th><th>notes</th></tr></thead>
           <tbody>{bins.map(b=>{ const c=L[b]; if(!c||c.status==="not shown") return <tr key={b} data-bms-composite-row={d+"|"+b} style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td colSpan={8}>not observed at this support{c?" ("+c.nDrives+" drives, "+c.nDays+" days)":""}</td></tr>;
-            if(c.held) return <tr key={b} data-bms-composite-row={d+"|"+b} data-bms-composite-held="1" style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td colSpan={8}>not displayed pending review (supported only after combining the two logging periods; neither period alone meets the support floor)</td></tr>;
+            if(c.held||(C.heldCells||[]).some(h=>h.key==="bms/"+d+"/ladder|"+b&&h.shown===false)) return <tr key={b} data-bms-composite-row={d+"|"+b} data-bms-composite-held="1" style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td colSpan={8}>not displayed pending review (supported only after combining the two logging periods; neither period alone meets the support floor)</td></tr>;
             const mx=c.ci95&&c.ci95.maxShare, ow=c.maxShareAtOwnMaximum||{}, dj=((c.flags||{}).F4||[]).indexOf("maxShareIntervalsDisjoint")>=0;
             return <tr key={b} data-bms-composite-row={d+"|"+b} style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td>{c.status}</td><td>{c.nDrives} / {c.nDays} / {f1(c.seconds)}</td><td>{pc(c.maxShare)}{mx?" ["+pc(mx[0])+", "+pc(mx[1])+"]":""}{dj?" (depends on the maximum definition)":""}</td><td>{pc(ow.value)}{ow.ci95?" ["+pc(ow.ci95[0])+", "+pc(ow.ci95[1])+"]":""}{dj?" (depends on the maximum definition)":""}</td><td>{c.medianAtLoggedMaximum?"at the logged maximum":f2(c.median)+" kW"}</td><td>{c.p95AtLoggedMaximum?"at the logged maximum":f2(c.p95)+" kW"}</td><td>{f1(c.mix&&c.mix.earlierLogSecondsSharePct)} %</td><td>{[c.f2Shown?c.f2Label:null,c.effectivelySingleEra?"effectively one period":null,c.estimatorDependent?"estimator-dependent":null,dj?"share at the logged maximum depends on the maximum definition":null].filter(Boolean).join("; ")}</td></tr>; })}</tbody>
         </table>
@@ -9724,12 +9755,32 @@ function SocEpisodesView() {
       <table style={{ borderCollapse: "collapse", width: "100%" }}><thead><tr><th style={th}>episode length</th><th style={th}>episodes</th><th style={th}>drives</th><th style={th}>days</th><th style={th}>episode swing (pp)</th><th style={th}>mean per-drive swing of its drives (pp)</th><th style={th}>largest single-drive swing (pp)</th><th style={th}>episode swing minus largest single-drive swing, E (pp)</th><th style={th}>multi-day</th></tr></thead>
         <tbody>{kinds.map(k => epRow(blk, k))}</tbody></table>
     </div>);
+  // M910 (spec analyses/M910_spec.md): charts of payload values only; no difference between thermal classes or between periods is drawn
+  const passRows = stratRows.filter(x => x.r).flatMap(({ g, r }) => { const sub = plu(r.nPairs, "pair") + " · " + plu(r.nDays, "day") + " · " + r.status;
+    return [{ label: g, est: r.observedShare * 100, lo: r.observedCi95 ? r.observedCi95[0] * 100 : undefined, hi: r.observedCi95 ? r.observedCi95[1] * 100 : undefined, color: "#0f172a", marker: "circle", sub: "adjacent pairs · " + sub },
+      { label: "", est: r.nullShare * 100, lo: r.nullCi95 ? r.nullCi95[0] * 100 : undefined, hi: r.nullCi95 ? r.nullCi95[1] * 100 : undefined, color: "#94a3b8", marker: "square", sub: "random successors · " + sub }]; });
+  const epCharts = (key, title, blk) => { const mkRows = (fields) => kinds.filter(k => ep(blk, k)).flatMap(k => { const e = ep(blk, k); return fields.map(([f, nm, col, mkr], i) => { const o = e[f]; const sub = nm + " · " + plu(e.nEpisodes, "episode") + " · " + plu(e.nDays, "day") + (e.status === "supported" ? "" : " · exploratory");
+      if (!o || o.mean == null) return { label: i ? "" : (k === "all linked (2+)" ? "all linked (2+)" : k + " drives"), kind: "none", note: "not estimable" };
+      return { label: i ? "" : (k === "all linked (2+)" ? "all linked (2+)" : k + " drives"), est: o.mean, lo: o.ci95 ? o.ci95[0] : undefined, hi: o.ci95 ? o.ci95[1] : undefined, color: col, marker: mkr, muted: e.status !== "supported", sub }; }); });
+    return (<div key={key} data-soc-episodes-chart={key} style={{ marginBottom: 8 }}>
+      <div style={{ fontSize: 12, fontWeight: 600, color: "#334155", margin: "6px 0 0" }}>{title}{E && E.falsified ? " (descriptive; pre-registered falsifier fired)" : " (descriptive)"}: swing in percentage points</div>
+      <IntervalForest zero={false} refLine={null} xLabel="SoC swing, pp (95% day-clustered interval)" ariaLabel={title + ": episode swing, mean per-drive swing and largest single-drive swing"} fmt={v => Number(v).toFixed(1)} lblW={96} dotR={2.4} rows={mkRows([["swing", "episode swing", "#0f172a", "circle"], ["perDriveSiblingMeanSwing", "mean per-drive swing", "#0d9488", "square"], ["maxConstituentSwing", "largest single-drive swing", "#d97706", "circle"]])} />
+      <div style={{ fontSize: 12, fontWeight: 600, color: "#334155", margin: "6px 0 0" }}>{title}: E, episode swing minus largest single-drive swing, pp</div>
+      <IntervalForest zero={false} refLine={null} caption="E is at least zero by construction; the falsifier compares E of real linked pairs with E of random successors (see the pair-level check below), not with zero." xLabel="E, pp (95% day-clustered interval)" ariaLabel={title + ": E"} fmt={v => Number(v).toFixed(2)} lblW={96} dotR={2.4} rows={mkRows([["E", "E", "#7c3aed", "circle"]])} />
+    </div>); };
   const E = V.EContrast, big = V.largeDropStratum, fp = V.fitPopulation, cfgNames = Object.keys(V.configs);
   const lab = n => { const c = V.configs[n]; return n.startsWith("inSample") ? "in-sample drift expectation" : (n.startsWith("outOfDeparture") ? "leave out departure day" : `drop limit ${c.L.toFixed(1)} pp`) + (n.startsWith("outOfDay") ? " (leave out arrival day)" : ""); };
   return (
     <div data-soc-episodes="1">
       <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 8 }}>
         Adjacent logged drives are linked when no unlogged movement lies between them, the engine is off at both boundaries and the SoC step is consistent with continuation of the SoC trajectory after the expected parked drift (observed step not above +0.5 pp; residual after the day-blocked drift expectation not below −{P.L.toFixed(1)} pp). Intervals are day-clustered 95 % percentile bootstrap (seed 42, 4000 draws). † exploratory (fewer than 10 episodes or 5 days). Descriptive; the SoC channel is the BMS state of charge (0.5 pp resolution).
+      </div>
+      <div data-soc-episodes-charts="1">
+        <div style={{ fontSize: 12, fontWeight: 600, color: "#334155", margin: "6px 0 0" }}>Share of pairs passing the continuity rule, by gap length, %</div>
+        <div data-soc-episodes-chart="pass"><IntervalForest zero={false} refLine={null} xLabel="share of pairs passing the rule, % (95% day-clustered interval)" ariaLabel="Share of pairs passing the continuity rule: adjacent pairs and random successors, by gap length" fmt={v => Number(v).toFixed(1)} lblW={70} dotR={2.4} caption="Dark circle = adjacent pairs, grey square = random successors of the same thermal class (null); both are payload values. Diagnostic of how informative the continuity rule is at each gap length (the status of each stratum is in the table below); not the E falsifier and not an effect." rows={passRows} /></div>
+        {epCharts("informative", "Linked episodes, gap strata where the rule is informative", P.episodesInformativeStrataOnly)}
+        {epCharts("all", "Linked episodes, all gap strata (sensitivity)", P.episodesAllStrata)}
+        <div data-soc-episodes-chartnote="1" style={{ fontSize: 10.5, color: "#475569", marginBottom: 6 }}>Descriptive: the charts plot the table values below and no headline is drawn.{E && E.falsified ? " The pre-registered pair-level falsifier fired: the extra swing of linked episodes is not distinguishable from random successors." : ""} Faded = exploratory (fewer than 10 episodes or 5 days).</div>
       </div>
       <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>CONSECUTIVE-DRIVE PAIRS BY OUTCOME ({V.nPairsTotal} pairs, {V.nIncluded} included drives)</div>
       <table style={{ borderCollapse: "collapse", width: "100%", marginBottom: 8 }}><tbody>
@@ -9785,6 +9836,19 @@ function SocCeilingView() {
   const rawTxt = c => { const x = raw && raw[c]; return x ? `${(x.diff*100).toFixed(2)} pp (${(x.ci95[0]*100).toFixed(2)} to ${(x.ci95[1]*100).toFixed(2)})` : "—"; };
   const bc = V.bandContribution && V.bandContribution.byClass;
   const sens = V.sensitivity;
+  // M910 (spec analyses/M910_spec.md): charts of the same payload cells, one dot per SoC band and thermal class; classes are drawn side by side, no difference is drawn
+  const CLS_COL = { warm: "#d97706", shoulder: "#0d9488", cold: "#2563eb" }, CLS_MK = { warm: "circle", shoulder: "square", cold: "diamond" };
+  const chartRows = (getCell, mk, scale) => V.bands.flatMap(b => {
+    const rs = classes.map(cl => ({ cl, c: getCell(cl, b) })).filter(x => x.c && x.c.status !== "not shown" && x.c[mk] && x.c[mk].est != null);
+    if (!rs.length) return [{ label: b, kind: "none", note: "not shown at this support" }];
+    return rs.map((x, i) => { const o = x.c[mk], sub = x.cl + " · " + plu(x.c.nDrives, "drive") + " · " + plu(x.c.nDays, "day") + " · " + x.c.status;
+      const deg = o.ci95 && o.ci95[0] === o.ci95[1];
+      return { label: i ? "" : b, est: o.est * scale, lo: o.ci95 ? o.ci95[0] * scale : undefined, hi: o.ci95 ? o.ci95[1] * scale : undefined, color: CLS_COL[x.cl], marker: CLS_MK[x.cl], muted: x.c.status === "exploratory", sub, valueText: deg ? (o.est * scale).toFixed(2) + " (degenerate interval)" : undefined }; }); });
+  const chartBlock = (key, title, xLabel, getCell, mk, scale, unit) => (
+    <div key={key} data-soc-ceiling-chart={key} style={{ marginBottom: 8 }}>
+      <div style={{ fontSize: 12, fontWeight: 600, color: "#334155", margin: "6px 0 0" }}>{title}</div>
+      <IntervalForest zero={false} refLine={null} xLabel={xLabel} ariaLabel={title} fmt={v => Number(v).toFixed(1)} lblW={70} dotR={2.4} dotLabels={true} dotUnit={unit} rows={chartRows(getCell, mk, scale)} />
+    </div>);
   const sensTxt = o => { const x = o && o.primaryPerEngineS && o.primaryPerEngineS.cold; return x ? `${(x.diff*100).toFixed(2)} pp${x.ci95 ? ` (${(x.ci95[0]*100).toFixed(2)} to ${(x.ci95[1]*100).toFixed(2)})` : ""}` : "—"; };
   return (
     <div data-soc-ceiling="1">
@@ -9792,6 +9856,10 @@ function SocCeilingView() {
         BMS-reported possible input power (logged / app-calculated) at or above the logged maximum, and unfuelled motoring at the SoC ceiling, by SoC band and thermal class.
         {" "}{V.label}. Intervals are day-clustered 95 % percentile bootstrap (seed 42, 4000 draws), stratified by class, not paired. † exploratory (fewer than 10 drives or 5 days); — not shown.
       </div>
+      <div data-soc-ceiling-legend="1" style={{ fontSize: 11, color: "#475569", lineHeight: 1.6, marginBottom: 4 }}>Charts: one dot per SoC band and thermal class (warm = amber circle, shoulder = teal square, cold = blue diamond; faded = exploratory). Descriptive and confounded: the classes are drawn side by side, no difference between classes is drawn or estimated, and a gap between dots is not a temperature effect. Bands without support are not drawn.</div>
+      {["hp", "kW"].map(e => era(e) && chartBlock("share-" + e, `Share of BMS-reported possible input-power time (logged / app-calculated) at the logged maximum, logger era ${e} (not pooled across eras), %${e === "hp" ? "; hp-era values not audited at the released conversion" : ""}`, "share of time at the logged maximum, % (95% day-clustered interval)", (c, b) => era(e)[c][b], "ppAtMaxShare", 100, "%"))}
+      {chartBlock("motored-primary", "Unfuelled motored seconds per 100 engine-seconds, primary definition, %", "motored seconds per 100 engine-seconds, % (95% day-clustered interval)", (c, b) => V.cells[c][b], "motPrimaryPerEngineS", 100, "%")}
+      {chartBlock("motored-sidecar", "Unfuelled motored seconds per 100 engine-seconds, boost-verified variant (beside the primary, neither chosen), %", "motored seconds per 100 engine-seconds, % (95% day-clustered interval)", (c, b) => V.cells[c][b], "motSidecarPerEngineS", 100, "%")}
       {["hp", "kW"].map(e => era(e) && tbl(`SHARE OF BMS INPUT-POWER TIME AT THE LOGGED MAXIMUM — logger era ${e} (not pooled across eras)`, (c, b) => cellTxt(era(e)[c][b], "ppAtMaxShare")))}
       {tbl("MOTORED SECONDS PER ENGINE-SECOND (primary: rpm > 2000, boost < -0.70, load < 8 %; engine-on rpm > 400)", (c, b) => cellTxt(V.cells[c][b], "motPrimaryPerEngineS"))}
       {tbl("MOTORED SECONDS PER ENGINE-SECOND (boost-verified rpm > 1400 variant, reported beside the primary, neither chosen)", (c, b) => cellTxt(V.cells[c][b], "motSidecarPerEngineS"))}
