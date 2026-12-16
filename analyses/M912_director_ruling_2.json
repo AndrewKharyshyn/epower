@@ -1,0 +1,15 @@
+{
+ "milestone": "M912",
+ "role": "second research-director brief, recorded as returned (model output, not an owner sign-off)",
+ "decision": "revise",
+ "scientific_meaning": "The three brackets are accepted as the carried-basis refresh on 878 (68d11898), payload only, nothing displayed, once the audit passes. The pre-registered conditional fired: the slow e2|6|C point (native 4.34 pp small, variant (2,1) 5.40 pp) crosses 5 pp, and at 796 every slow variant was material. Resolution sensitivity on data already seen, not a cadence effect. The fast crossing already existed at 796, so it is not new.",
+ "limits": ["partial brackets with the M751 lower-bound caveat", "native CI [1.32, 10.04] already spans 5 pp, so the word was fragile before decimation", "never a gate, never a correction"],
+ "language": ["decimation resolution bracket (partial), 878-drive basis, master 68d11898", "flag text exactly 'verdict word resolution-sensitive'; the shown word stays 'small'", "never corrected, validated, confirmed or measured"],
+ "followUps": [
+  "implement the flag (code change ruled in): per 6-12 h C cell and stratum crosses5pp, crosses0, crossed at the prior basis (read from the 796 file with git show, never typed); flag only where it crosses now and did not at 796; known-answer test slow true, fast false; state the deviation from 'paths only' in the CHANGELOG",
+  "audit scope: the proposed cells plus slow e2|6|C variant (2,1) = 5.40 recomputed blind, the C1 cell checked, the 796 crossing values read independently from git, the flag logic",
+  "fast e2|12|C qualifier change: text in the CHANGELOG and audit record only, no flag",
+  "confirm the delta 13 and carryover 3 flag lists have no item that is new versus 796; if one does, stop"
+ ],
+ "needsAndriiSignoff": false
+}

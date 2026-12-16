@@ -2,27 +2,27 @@
  "milestone": "M881",
  "block": "heatSoakDelta",
  "specSha256": "093a6a4a588147ab08868cc1c089e4729ce03594e6b1947da05c239a372aa514",
- "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
- "sidecarSha256": "768394852c2ebff32e58c1c11fad1cadaa27cbf8c46429c9060a9641cd445336",
- "nativeLeafSha256": "29e9bf4bd73d40211797cfaefb1051b47a95ee53fe6148d4ed9bca2f676c30a6",
+ "masterMd5": "68d1189870cf86c8155ce248af29a465",
+ "sidecarSha256": "ca9032e16ee1b40d8db1bb7ac1bcf67c3d21550969d586e7f2bc91263f65b6cf",
+ "nativeLeafSha256": "837ac51307593750fd7561b571659fff7aa29eb1182c2bf8dd4a25fc9c17c752",
  "trajVariants": {
   "file": "analyses/M881_traj_variants.csv",
-  "sha256": "d0d9a762aa04c91b1c9e098d4a2c95203627b58ec5e24be215c7081c352e6675",
-  "rows": 7101
+  "sha256": "d8508762cb7ce6987165b2ab1ec5743aec02dd1a75f71bf286da27a2aec6cbe8",
+  "rows": 7839
  },
  "scriptSha256": {
   "heatsoak_delta_decimation.py": "629efb9796be2adb",
   "powerduration_decimation.py": "a8ec19447aca6fb2",
-  "heatsoak_delta.py": "9837072f3b341f11"
+  "heatsoak_delta.py": "c0b493ac4801a746"
  },
  "population": {
-  "fast": 358,
-  "slow": 426,
+  "fast": 433,
+  "slow": 433,
   "unknown": 12
  },
  "strata": {
   "fast": {
-   "nDrives": 358,
+   "nDrives": 433,
    "leaves": {
     "schemaVersion": {
      "native": 1,
@@ -39,28 +39,28 @@
      "flag": null
     },
     "corpusDrives": {
-     "native": 796,
+     "native": 878,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 796,
-      "2,1": 796,
-      "3,0": 796,
-      "3,1": 796,
-      "3,2": 796
+      "2,0": 878,
+      "2,1": 878,
+      "3,0": 878,
+      "3,1": 878,
+      "3,2": 878
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null
     },
     "coverage|A|pairs": {
-     "native": 785,
+     "native": 867,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 785,
-      "2,1": 785,
-      "3,0": 785,
-      "3,1": 785,
-      "3,2": 785
+      "2,0": 867,
+      "2,1": 867,
+      "3,0": 867,
+      "3,1": 867,
+      "3,2": 867
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -81,56 +81,56 @@
      "flag": null
     },
     "coverage|C|pairs": {
-     "native": 684,
+     "native": 760,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 684,
-      "2,1": 684,
-      "3,0": 684,
-      "3,1": 684,
-      "3,2": 684
+      "2,0": 760,
+      "2,1": 760,
+      "3,0": 760,
+      "3,1": 760,
+      "3,2": 760
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null
     },
     "coverage|C|share": {
-     "native": 0.8713,
+     "native": 0.8766,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 0.8713,
-      "2,1": 0.8713,
-      "3,0": 0.8713,
-      "3,1": 0.8713,
-      "3,2": 0.8713
+      "2,0": 0.8766,
+      "2,1": 0.8766,
+      "3,0": 0.8766,
+      "3,1": 0.8766,
+      "3,2": 0.8766
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null
     },
     "coverage|B|pairs": {
-     "native": 573,
+     "native": 636,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 573,
-      "2,1": 573,
-      "3,0": 573,
-      "3,1": 573,
-      "3,2": 573
+      "2,0": 636,
+      "2,1": 636,
+      "3,0": 636,
+      "3,1": 636,
+      "3,2": 636
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null
     },
     "coverage|B|share": {
-     "native": 0.7299,
+     "native": 0.7336,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 0.7299,
-      "2,1": 0.7299,
-      "3,0": 0.7299,
-      "3,1": 0.7299,
-      "3,2": 0.7299
+      "2,0": 0.7336,
+      "2,1": 0.7336,
+      "3,0": 0.7336,
+      "3,1": 0.7336,
+      "3,2": 0.7336
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -165,34 +165,34 @@
      "flag": null
     },
     "bins|bin0|sets|A|n": {
-     "native": 427,
+     "native": 477,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 427,
-      "2,1": 427,
-      "3,0": 427,
-      "3,1": 427,
-      "3,2": 427
+      "2,0": 477,
+      "2,1": 477,
+      "3,0": 477,
+      "3,1": 477,
+      "3,2": 477
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 205
+     "pairsReached": 253
     },
     "bins|bin0|sets|A|days": {
-     "native": 127,
+     "native": 140,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 127,
-      "2,1": 127,
-      "3,0": 127,
-      "3,1": 127,
-      "3,2": 127
+      "2,0": 140,
+      "2,1": 140,
+      "3,0": 140,
+      "3,1": 140,
+      "3,2": 140
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 205
+     "pairsReached": 253
     },
     "bins|bin0|sets|A|median": {
      "native": 0.0,
@@ -207,7 +207,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 205,
+     "pairsReached": 253,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin0|sets|A|p25": {
@@ -223,7 +223,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 205
+     "pairsReached": 253
     },
     "bins|bin0|sets|A|p75": {
      "native": 1.0,
@@ -238,37 +238,37 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 205
+     "pairsReached": 253
     },
     "bins|bin0|sets|C|n": {
-     "native": 405,
+     "native": 455,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 405,
-      "2,1": 405,
-      "3,0": 405,
-      "3,1": 405,
-      "3,2": 405
+      "2,0": 455,
+      "2,1": 455,
+      "3,0": 455,
+      "3,1": 455,
+      "3,2": 455
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 194
+     "pairsReached": 242
     },
     "bins|bin0|sets|C|days": {
-     "native": 126,
+     "native": 139,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 126,
-      "2,1": 126,
-      "3,0": 126,
-      "3,1": 126,
-      "3,2": 126
+      "2,0": 139,
+      "2,1": 139,
+      "3,0": 139,
+      "3,1": 139,
+      "3,2": 139
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 194
+     "pairsReached": 242
     },
     "bins|bin0|sets|C|median": {
      "native": 0.0,
@@ -283,7 +283,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 194,
+     "pairsReached": 242,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin0|sets|C|p25": {
@@ -299,7 +299,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 194
+     "pairsReached": 242
     },
     "bins|bin0|sets|C|p75": {
      "native": 1.0,
@@ -314,37 +314,37 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 194
+     "pairsReached": 242
     },
     "bins|bin0|sets|B|n": {
-     "native": 350,
+     "native": 391,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 350,
-      "2,1": 350,
-      "3,0": 350,
-      "3,1": 350,
-      "3,2": 350
+      "2,0": 391,
+      "2,1": 391,
+      "3,0": 391,
+      "3,1": 391,
+      "3,2": 391
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 169
+     "pairsReached": 208
     },
     "bins|bin0|sets|B|days": {
-     "native": 119,
+     "native": 132,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 119,
-      "2,1": 119,
-      "3,0": 119,
-      "3,1": 119,
-      "3,2": 119
+      "2,0": 132,
+      "2,1": 132,
+      "3,0": 132,
+      "3,1": 132,
+      "3,2": 132
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 169
+     "pairsReached": 208
     },
     "bins|bin0|sets|B|median": {
      "native": 0.0,
@@ -359,7 +359,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 169,
+     "pairsReached": 208,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin0|sets|B|p25": {
@@ -375,7 +375,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 169
+     "pairsReached": 208
     },
     "bins|bin0|sets|B|p75": {
      "native": 1.0,
@@ -390,7 +390,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 169
+     "pairsReached": 208
     },
     "bins|bin1|gapLoH": {
      "native": 1,
@@ -421,65 +421,65 @@
      "flag": null
     },
     "bins|bin1|sets|A|n": {
-     "native": 120,
+     "native": 132,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 120,
-      "2,1": 120,
-      "3,0": 120,
-      "3,1": 120,
-      "3,2": 120
+      "2,0": 132,
+      "2,1": 132,
+      "3,0": 132,
+      "3,1": 132,
+      "3,2": 132
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 49
+     "pairsReached": 61
     },
     "bins|bin1|sets|A|days": {
-     "native": 77,
+     "native": 82,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 77,
-      "2,1": 77,
-      "3,0": 77,
-      "3,1": 77,
-      "3,2": 77
+      "2,0": 82,
+      "2,1": 82,
+      "3,0": 82,
+      "3,1": 82,
+      "3,2": 82
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 49
+     "pairsReached": 61
     },
     "bins|bin1|sets|A|median": {
      "native": -1.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
+      "2,0": -1.5,
       "2,1": -1.0,
       "3,0": -1.0,
-      "3,1": -1.5,
+      "3,1": -2.0,
       "3,2": -1.0
      },
-     "b": 0.16666666666666666,
-     "signedMeanChange": -0.1,
+     "b": 0.3333333333333333,
+     "signedMeanChange": -0.3,
      "flag": false,
-     "pairsReached": 49,
+     "pairsReached": 61,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin1|sets|A|p25": {
-     "native": -2.25,
+     "native": -3.0,
      "kind": "temperature",
      "perVariant": {
       "2,0": -3.0,
       "2,1": -3.0,
       "3,0": -3.0,
       "3,1": -3.0,
-      "3,2": -2.0
+      "3,2": -3.0
      },
-     "b": 0.75,
-     "signedMeanChange": -0.55,
-     "flag": true,
-     "pairsReached": 49
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false,
+     "pairsReached": 61
     },
     "bins|bin1|sets|A|p75": {
      "native": 0.0,
@@ -494,128 +494,128 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 49
+     "pairsReached": 61
     },
     "bins|bin1|sets|C|n": {
-     "native": 106,
+     "native": 118,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 106,
-      "2,1": 106,
-      "3,0": 106,
-      "3,1": 106,
-      "3,2": 106
+      "2,0": 118,
+      "2,1": 118,
+      "3,0": 118,
+      "3,1": 118,
+      "3,2": 118
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 41
+     "pairsReached": 53
     },
     "bins|bin1|sets|C|days": {
-     "native": 73,
+     "native": 78,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 73,
-      "2,1": 73,
-      "3,0": 73,
-      "3,1": 73,
-      "3,2": 73
+      "2,0": 78,
+      "2,1": 78,
+      "3,0": 78,
+      "3,1": 78,
+      "3,2": 78
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 41
+     "pairsReached": 53
     },
     "bins|bin1|sets|C|median": {
-     "native": -1.0,
+     "native": -1.5,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
+      "2,0": -2.0,
       "2,1": -1.0,
-      "3,0": -1.0,
+      "3,0": -1.5,
       "3,1": -2.0,
-      "3,2": -1.0
+      "3,2": -1.5
      },
-     "b": 0.3333333333333333,
-     "signedMeanChange": -0.2,
-     "flag": false,
-     "pairsReached": 41,
+     "b": 0.5,
+     "signedMeanChange": -0.1,
+     "flag": true,
+     "pairsReached": 53,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin1|sets|C|p25": {
-     "native": -2.75,
+     "native": -3.0,
      "kind": "temperature",
      "perVariant": {
       "2,0": -3.0,
       "2,1": -3.0,
       "3,0": -3.0,
       "3,1": -3.0,
-      "3,2": -2.0
+      "3,2": -3.0
      },
-     "b": 0.4166666666666667,
-     "signedMeanChange": -0.05,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 41
+     "pairsReached": 53
     },
     "bins|bin1|sets|C|p75": {
-     "native": 0.0,
+     "native": -0.25,
      "kind": "temperature",
      "perVariant": {
-      "2,0": 0.0,
-      "2,1": 0.0,
+      "2,0": -0.25,
+      "2,1": -0.25,
       "3,0": 0.0,
-      "3,1": -0.25,
-      "3,2": 0.0
+      "3,1": -1.0,
+      "3,2": -0.25
      },
-     "b": 0.08333333333333333,
-     "signedMeanChange": -0.05,
+     "b": 0.3333333333333333,
+     "signedMeanChange": -0.1,
      "flag": false,
-     "pairsReached": 41
+     "pairsReached": 53
     },
     "bins|bin1|sets|B|n": {
-     "native": 86,
+     "native": 96,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 86,
-      "2,1": 86,
-      "3,0": 86,
-      "3,1": 86,
-      "3,2": 86
+      "2,0": 96,
+      "2,1": 96,
+      "3,0": 96,
+      "3,1": 96,
+      "3,2": 96
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 34
+     "pairsReached": 44
     },
     "bins|bin1|sets|B|days": {
-     "native": 59,
+     "native": 64,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 59,
-      "2,1": 59,
-      "3,0": 59,
-      "3,1": 59,
-      "3,2": 59
+      "2,0": 64,
+      "2,1": 64,
+      "3,0": 64,
+      "3,1": 64,
+      "3,2": 64
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 34
+     "pairsReached": 44
     },
     "bins|bin1|sets|B|median": {
      "native": -1.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
+      "2,0": -1.5,
       "2,1": -1.0,
       "3,0": -1.0,
-      "3,1": -1.0,
+      "3,1": -2.0,
       "3,2": -1.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.3333333333333333,
+     "signedMeanChange": -0.3,
      "flag": false,
-     "pairsReached": 34,
+     "pairsReached": 44,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin1|sets|B|p25": {
@@ -625,28 +625,28 @@
       "2,0": -2.0,
       "2,1": -2.0,
       "3,0": -2.0,
-      "3,1": -2.0,
+      "3,1": -3.0,
       "3,2": -2.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.3333333333333333,
+     "signedMeanChange": -0.2,
      "flag": false,
-     "pairsReached": 34
+     "pairsReached": 44
     },
     "bins|bin1|sets|B|p75": {
-     "native": -0.25,
+     "native": -1.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -0.25,
+      "2,0": -1.0,
       "2,1": 0.0,
       "3,0": 0.0,
-      "3,1": -0.25,
-      "3,2": 0.0
+      "3,1": -1.0,
+      "3,2": -0.75
      },
-     "b": 0.16666666666666666,
-     "signedMeanChange": 0.15,
-     "flag": false,
-     "pairsReached": 34
+     "b": 0.5,
+     "signedMeanChange": 0.45,
+     "flag": true,
+     "pairsReached": 44
     },
     "bins|bin3|gapLoH": {
      "native": 3,
@@ -677,49 +677,49 @@
      "flag": null
     },
     "bins|bin3|sets|A|n": {
-     "native": 49,
+     "native": 50,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 49,
-      "2,1": 49,
-      "3,0": 49,
-      "3,1": 49,
-      "3,2": 49
+      "2,0": 50,
+      "2,1": 50,
+      "3,0": 50,
+      "3,1": 50,
+      "3,2": 50
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 16
+     "pairsReached": 17
     },
     "bins|bin3|sets|A|days": {
-     "native": 43,
+     "native": 44,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 43,
-      "2,1": 43,
-      "3,0": 43,
-      "3,1": 43,
-      "3,2": 43
+      "2,0": 44,
+      "2,1": 44,
+      "3,0": 44,
+      "3,1": 44,
+      "3,2": 44
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 16
+     "pairsReached": 17
     },
     "bins|bin3|sets|A|median": {
      "native": -2.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -3.0,
-      "2,1": -3.0,
+      "2,0": -2.5,
+      "2,1": -2.5,
       "3,0": -2.0,
-      "3,1": -3.0,
+      "3,1": -2.5,
       "3,2": -2.0
      },
-     "b": 1.0,
-     "signedMeanChange": -0.6,
+     "b": 0.5,
+     "signedMeanChange": -0.3,
      "flag": true,
-     "pairsReached": 16,
+     "pairsReached": 17,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin3|sets|A|p25": {
@@ -735,7 +735,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 16
+     "pairsReached": 17
     },
     "bins|bin3|sets|A|p75": {
      "native": 0.0,
@@ -750,7 +750,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 16
+     "pairsReached": 17
     },
     "bins|bin3|sets|C|n": {
      "native": 42,
@@ -933,49 +933,49 @@
      "flag": null
     },
     "bins|bin6|sets|A|n": {
-     "native": 80,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 80,
-      "2,1": 80,
-      "3,0": 80,
-      "3,1": 80,
-      "3,2": 80
+      "2,0": 91,
+      "2,1": 91,
+      "3,0": 91,
+      "3,1": 91,
+      "3,2": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 51
+     "pairsReached": 62
     },
     "bins|bin6|sets|A|days": {
-     "native": 61,
+     "native": 71,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 61,
-      "2,1": 61,
-      "3,0": 61,
-      "3,1": 61,
-      "3,2": 61
+      "2,0": 71,
+      "2,1": 71,
+      "3,0": 71,
+      "3,1": 71,
+      "3,2": 71
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 51
+     "pairsReached": 62
     },
     "bins|bin6|sets|A|median": {
      "native": -10.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -10.5,
+      "2,0": -11.0,
       "2,1": -10.0,
-      "3,0": -10.5,
-      "3,1": -9.5,
+      "3,0": -11.0,
+      "3,1": -10.0,
       "3,2": -10.0
      },
-     "b": 0.3333333333333333,
-     "signedMeanChange": -0.1,
-     "flag": false,
-     "pairsReached": 51,
+     "b": 0.5,
+     "signedMeanChange": -0.4,
+     "flag": true,
+     "pairsReached": 62,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin6|sets|A|p25": {
@@ -985,58 +985,58 @@
       "2,0": -16.0,
       "2,1": -16.0,
       "3,0": -16.0,
-      "3,1": -15.25,
+      "3,1": -16.0,
       "3,2": -16.0
      },
-     "b": 0.25,
-     "signedMeanChange": 0.15,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 51
+     "pairsReached": 62
     },
     "bins|bin6|sets|A|p75": {
-     "native": -0.75,
+     "native": -1.5,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -0.75,
-      "2,1": -1.75,
-      "3,0": -0.75,
-      "3,1": -1.0,
-      "3,2": -1.75
+      "2,0": -1.5,
+      "2,1": -2.0,
+      "3,0": -1.5,
+      "3,1": -1.5,
+      "3,2": -2.0
      },
-     "b": 0.5,
-     "signedMeanChange": -0.45,
-     "flag": true,
-     "pairsReached": 51
+     "b": 0.25,
+     "signedMeanChange": -0.2,
+     "flag": false,
+     "pairsReached": 62
     },
     "bins|bin6|sets|C|n": {
-     "native": 58,
+     "native": 68,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 58,
-      "2,1": 58,
-      "3,0": 58,
-      "3,1": 58,
-      "3,2": 58
+      "2,0": 68,
+      "2,1": 68,
+      "3,0": 68,
+      "3,1": 68,
+      "3,2": 68
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 39
+     "pairsReached": 49
     },
     "bins|bin6|sets|C|days": {
-     "native": 51,
+     "native": 60,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 51,
-      "2,1": 51,
-      "3,0": 51,
-      "3,1": 51,
-      "3,2": 51
+      "2,0": 60,
+      "2,1": 60,
+      "3,0": 60,
+      "3,1": 60,
+      "3,2": 60
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 39
+     "pairsReached": 49
     },
     "bins|bin6|sets|C|median": {
      "native": -12.5,
@@ -1051,68 +1051,68 @@
      "b": 0.5,
      "signedMeanChange": 0.0,
      "flag": true,
-     "pairsReached": 39,
+     "pairsReached": 49,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin6|sets|C|p25": {
-     "native": -16.75,
+     "native": -17.0,
      "kind": "temperature",
      "perVariant": {
       "2,0": -17.0,
       "2,1": -17.0,
       "3,0": -17.0,
-      "3,1": -16.75,
+      "3,1": -17.0,
       "3,2": -17.0
      },
-     "b": 0.25,
-     "signedMeanChange": -0.2,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 39
+     "pairsReached": 49
     },
     "bins|bin6|sets|C|p75": {
-     "native": -6.5,
+     "native": -6.75,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -6.5,
-      "2,1": -5.75,
-      "3,0": -5.75,
-      "3,1": -6.5,
-      "3,2": -6.5
+      "2,0": -6.75,
+      "2,1": -6.5,
+      "3,0": -6.5,
+      "3,1": -6.75,
+      "3,2": -6.75
      },
-     "b": 0.375,
-     "signedMeanChange": 0.3,
+     "b": 0.125,
+     "signedMeanChange": 0.1,
      "flag": false,
-     "pairsReached": 39
+     "pairsReached": 49
     },
     "bins|bin6|sets|B|n": {
-     "native": 43,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 43,
-      "2,1": 43,
-      "3,0": 43,
-      "3,1": 43,
-      "3,2": 43
+      "2,0": 51,
+      "2,1": 51,
+      "3,0": 51,
+      "3,1": 51,
+      "3,2": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 28
+     "pairsReached": 36
     },
     "bins|bin6|sets|B|days": {
-     "native": 38,
+     "native": 45,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 38,
-      "2,1": 38,
-      "3,0": 38,
-      "3,1": 38,
-      "3,2": 38
+      "2,0": 45,
+      "2,1": 45,
+      "3,0": 45,
+      "3,1": 45,
+      "3,2": 45
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 28
+     "pairsReached": 36
     },
     "bins|bin6|sets|B|median": {
      "native": -12.0,
@@ -1120,14 +1120,14 @@
      "perVariant": {
       "2,0": -12.0,
       "2,1": -12.0,
-      "3,0": -11.0,
+      "3,0": -12.0,
       "3,1": -12.0,
-      "3,2": -11.0
+      "3,2": -12.0
      },
-     "b": 0.6666666666666666,
-     "signedMeanChange": 0.4,
-     "flag": true,
-     "pairsReached": 28,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false,
+     "pairsReached": 36,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin6|sets|B|p25": {
@@ -1138,27 +1138,27 @@
       "2,1": -16.0,
       "3,0": -16.0,
       "3,1": -16.0,
-      "3,2": -16.0
+      "3,2": -16.5
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.16666666666666666,
+     "signedMeanChange": -0.1,
      "flag": false,
-     "pairsReached": 28
+     "pairsReached": 36
     },
     "bins|bin6|sets|B|p75": {
-     "native": -5.5,
+     "native": -6.5,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -5.5,
-      "2,1": -5.0,
-      "3,0": -5.0,
-      "3,1": -5.5,
-      "3,2": -4.5
+      "2,0": -6.5,
+      "2,1": -6.0,
+      "3,0": -6.0,
+      "3,1": -6.5,
+      "3,2": -6.0
      },
-     "b": 0.5,
-     "signedMeanChange": 0.4,
-     "flag": true,
-     "pairsReached": 28
+     "b": 0.3333333333333333,
+     "signedMeanChange": 0.3,
+     "flag": false,
+     "pairsReached": 36
     },
     "bins|bin12|gapLoH": {
      "native": 12,
@@ -1189,49 +1189,49 @@
      "flag": null
     },
     "bins|bin12|sets|A|n": {
-     "native": 83,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 83,
-      "2,1": 83,
-      "3,0": 83,
-      "3,1": 83,
-      "3,2": 83
+      "2,0": 91,
+      "2,1": 91,
+      "3,0": 91,
+      "3,1": 91,
+      "3,2": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 35
+     "pairsReached": 43
     },
     "bins|bin12|sets|A|days": {
-     "native": 83,
+     "native": 89,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 83,
-      "2,1": 83,
-      "3,0": 83,
-      "3,1": 83,
-      "3,2": 83
+      "2,0": 89,
+      "2,1": 89,
+      "3,0": 89,
+      "3,1": 89,
+      "3,2": 89
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 35
+     "pairsReached": 43
     },
     "bins|bin12|sets|A|median": {
      "native": -14.0,
      "kind": "temperature",
      "perVariant": {
       "2,0": -14.0,
-      "2,1": -15.0,
+      "2,1": -14.0,
       "3,0": -14.0,
-      "3,1": -15.0,
-      "3,2": -15.0
+      "3,1": -14.0,
+      "3,2": -14.0
      },
-     "b": 0.6666666666666666,
-     "signedMeanChange": -0.6,
-     "flag": true,
-     "pairsReached": 35,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false,
+     "pairsReached": 43,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin12|sets|A|p25": {
@@ -1239,75 +1239,75 @@
      "kind": "temperature",
      "perVariant": {
       "2,0": -18.0,
-      "2,1": -17.5,
-      "3,0": -18.0,
-      "3,1": -17.5,
+      "2,1": -17.0,
+      "3,0": -17.5,
+      "3,1": -17.0,
       "3,2": -18.0
      },
-     "b": 0.25,
-     "signedMeanChange": 0.2,
-     "flag": false,
-     "pairsReached": 35
+     "b": 0.5,
+     "signedMeanChange": 0.5,
+     "flag": true,
+     "pairsReached": 43
     },
     "bins|bin12|sets|A|p75": {
      "native": -10.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -10.5,
-      "2,1": -10.5,
-      "3,0": -11.0,
+      "2,0": -10.0,
+      "2,1": -10.0,
+      "3,0": -10.0,
       "3,1": -10.0,
-      "3,2": -10.5
-     },
-     "b": 0.5,
-     "signedMeanChange": -0.5,
-     "flag": true,
-     "pairsReached": 35
-    },
-    "bins|bin12|sets|C|n": {
-     "native": 59,
-     "kind": "supportOnly",
-     "perVariant": {
-      "2,0": 59,
-      "2,1": 59,
-      "3,0": 59,
-      "3,1": 59,
-      "3,2": 59
-     },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
-     "flag": null,
-     "pairsReached": 21
-    },
-    "bins|bin12|sets|C|days": {
-     "native": 59,
-     "kind": "supportOnly",
-     "perVariant": {
-      "2,0": 59,
-      "2,1": 59,
-      "3,0": 59,
-      "3,1": 59,
-      "3,2": 59
-     },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
-     "flag": null,
-     "pairsReached": 21
-    },
-    "bins|bin12|sets|C|median": {
-     "native": -16.0,
-     "kind": "temperature",
-     "perVariant": {
-      "2,0": -16.0,
-      "2,1": -16.0,
-      "3,0": -16.0,
-      "3,1": -16.0,
-      "3,2": -16.0
+      "3,2": -10.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 21,
+     "pairsReached": 43
+    },
+    "bins|bin12|sets|C|n": {
+     "native": 64,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 64,
+      "2,1": 64,
+      "3,0": 64,
+      "3,1": 64,
+      "3,2": 64
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null,
+     "pairsReached": 26
+    },
+    "bins|bin12|sets|C|days": {
+     "native": 64,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 64,
+      "2,1": 64,
+      "3,0": 64,
+      "3,1": 64,
+      "3,2": 64
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": null,
+     "pairsReached": 26
+    },
+    "bins|bin12|sets|C|median": {
+     "native": -15.5,
+     "kind": "temperature",
+     "perVariant": {
+      "2,0": -15.5,
+      "2,1": -16.0,
+      "3,0": -16.0,
+      "3,1": -16.0,
+      "3,2": -15.5
+     },
+     "b": 0.3333333333333333,
+     "signedMeanChange": -0.3,
+     "flag": false,
+     "pairsReached": 26,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin12|sets|C|p25": {
@@ -1323,7 +1323,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 21
+     "pairsReached": 26
     },
     "bins|bin12|sets|C|p75": {
      "native": -12.0,
@@ -1338,37 +1338,37 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 21
+     "pairsReached": 26
     },
     "bins|bin12|sets|B|n": {
-     "native": 47,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47,
-      "3,0": 47,
-      "3,1": 47,
-      "3,2": 47
+      "2,0": 51,
+      "2,1": 51,
+      "3,0": 51,
+      "3,1": 51,
+      "3,2": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 15
+     "pairsReached": 19
     },
     "bins|bin12|sets|B|days": {
-     "native": 47,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47,
-      "3,0": 47,
-      "3,1": 47,
-      "3,2": 47
+      "2,0": 51,
+      "2,1": 51,
+      "3,0": 51,
+      "3,1": 51,
+      "3,2": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 15
+     "pairsReached": 19
     },
     "bins|bin12|sets|B|median": {
      "native": -16.0,
@@ -1383,7 +1383,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 15,
+     "pairsReached": 19,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin12|sets|B|p25": {
@@ -1399,7 +1399,7 @@
      "b": 0.25,
      "signedMeanChange": -0.2,
      "flag": false,
-     "pairsReached": 15
+     "pairsReached": 19
     },
     "bins|bin12|sets|B|p75": {
      "native": -12.0,
@@ -1407,14 +1407,14 @@
      "perVariant": {
       "2,0": -12.0,
       "2,1": -12.0,
-      "3,0": -12.5,
+      "3,0": -12.0,
       "3,1": -12.0,
       "3,2": -12.0
      },
-     "b": 0.16666666666666666,
-     "signedMeanChange": -0.1,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 15
+     "pairsReached": 19
     },
     "bins|bin24|gapLoH": {
      "native": 24,
@@ -1507,14 +1507,14 @@
      "pairsReached": 5
     },
     "bins|bin24|sets|C|n": {
-     "native": 14,
+     "native": 13,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 14,
-      "2,1": 14,
-      "3,0": 14,
-      "3,1": 14,
-      "3,2": 14
+      "2,0": 13,
+      "2,1": 13,
+      "3,0": 13,
+      "3,1": 13,
+      "3,2": 13
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -1522,14 +1522,14 @@
      "pairsReached": 3
     },
     "bins|bin24|sets|C|days": {
-     "native": 14,
+     "native": 13,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 14,
-      "2,1": 14,
-      "3,0": 14,
-      "3,1": 14,
-      "3,2": 14
+      "2,0": 13,
+      "2,1": 13,
+      "3,0": 13,
+      "3,1": 13,
+      "3,2": 13
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -1537,44 +1537,44 @@
      "pairsReached": 3
     },
     "bins|bin24|sets|C|median": {
-     "native": -12.5,
+     "native": -12.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -12.5,
-      "2,1": -12.5,
+      "2,0": -12.0,
+      "2,1": -12.0,
       "3,0": -12.0,
-      "3,1": -12.5,
-      "3,2": -12.5
+      "3,1": -12.0,
+      "3,2": -12.0
      },
-     "b": 0.16666666666666666,
-     "signedMeanChange": 0.1,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
      "pairsReached": 3
     },
     "bins|bin24|sets|C|p25": {
-     "native": -15.5,
+     "native": -14.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -15.5,
-      "2,1": -15.5,
+      "2,0": -14.0,
+      "2,1": -14.0,
       "3,0": -14.0,
-      "3,1": -15.75,
-      "3,2": -15.5
+      "3,1": -15.0,
+      "3,2": -14.0
      },
-     "b": 0.5833333333333334,
-     "signedMeanChange": 0.25,
-     "flag": true,
+     "b": 0.3333333333333333,
+     "signedMeanChange": -0.2,
+     "flag": false,
      "pairsReached": 3
     },
     "bins|bin24|sets|C|p75": {
-     "native": -11.25,
+     "native": -11.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -11.25,
-      "2,1": -11.25,
-      "3,0": -11.25,
-      "3,1": -11.25,
-      "3,2": -11.25
+      "2,0": -11.0,
+      "2,1": -11.0,
+      "3,0": -11.0,
+      "3,1": -11.0,
+      "3,2": -11.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -1657,14 +1657,14 @@
      "pairsReached": 2
     },
     "sens|pairsUsed": {
-     "native": 785,
+     "native": 867,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 785,
-      "2,1": 785,
-      "3,0": 785,
-      "3,1": 785,
-      "3,2": 785
+      "2,0": 867,
+      "2,1": 867,
+      "3,0": 867,
+      "3,1": 867,
+      "3,2": 867
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -1685,17 +1685,17 @@
      "flag": null
     },
     "sens|pairsChangedTotal": {
-     "native": 240,
+     "native": 254,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 258,
-      "2,1": 258,
-      "3,0": 266,
-      "3,1": 267,
-      "3,2": 245
+      "2,0": 273,
+      "2,1": 277,
+      "3,0": 281,
+      "3,1": 290,
+      "3,2": 260
      },
-     "b": 19.333333333333332,
-     "signedMeanChange": 18.8,
+     "b": 23.0,
+     "signedMeanChange": 22.2,
      "flag": null
     },
     "sens|bins|bin0|gapLoH": {
@@ -1727,34 +1727,34 @@
      "flag": null
     },
     "sens|bins|bin0|sets|A|n": {
-     "native": 427,
+     "native": 477,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 427,
-      "2,1": 427,
-      "3,0": 427,
-      "3,1": 427,
-      "3,2": 427
+      "2,0": 477,
+      "2,1": 477,
+      "3,0": 477,
+      "3,1": 477,
+      "3,2": 477
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 205
+     "pairsReached": 253
     },
     "sens|bins|bin0|sets|A|days": {
-     "native": 127,
+     "native": 140,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 127,
-      "2,1": 127,
-      "3,0": 127,
-      "3,1": 127,
-      "3,2": 127
+      "2,0": 140,
+      "2,1": 140,
+      "3,0": 140,
+      "3,1": 140,
+      "3,2": 140
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 205
+     "pairsReached": 253
     },
     "sens|bins|bin0|sets|A|median": {
      "native": 0.0,
@@ -1769,22 +1769,22 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 205
+     "pairsReached": 253
     },
     "sens|bins|bin0|sets|A|p25": {
-     "native": -1.0,
+     "native": 0.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
-      "2,1": -1.0,
-      "3,0": -1.0,
-      "3,1": -1.0,
-      "3,2": -1.0
+      "2,0": 0.0,
+      "2,1": 0.0,
+      "3,0": 0.0,
+      "3,1": 0.0,
+      "3,2": 0.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 205
+     "pairsReached": 253
     },
     "sens|bins|bin0|sets|A|p75": {
      "native": 0.0,
@@ -1799,37 +1799,37 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 205
+     "pairsReached": 253
     },
     "sens|bins|bin0|sets|C|n": {
-     "native": 405,
+     "native": 455,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 405,
-      "2,1": 405,
-      "3,0": 405,
-      "3,1": 405,
-      "3,2": 405
+      "2,0": 455,
+      "2,1": 455,
+      "3,0": 455,
+      "3,1": 455,
+      "3,2": 455
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 194
+     "pairsReached": 242
     },
     "sens|bins|bin0|sets|C|days": {
-     "native": 126,
+     "native": 139,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 126,
-      "2,1": 126,
-      "3,0": 126,
-      "3,1": 126,
-      "3,2": 126
+      "2,0": 139,
+      "2,1": 139,
+      "3,0": 139,
+      "3,1": 139,
+      "3,2": 139
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 194
+     "pairsReached": 242
     },
     "sens|bins|bin0|sets|C|median": {
      "native": 0.0,
@@ -1844,22 +1844,22 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 194
+     "pairsReached": 242
     },
     "sens|bins|bin0|sets|C|p25": {
-     "native": -1.0,
+     "native": 0.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
-      "2,1": -1.0,
-      "3,0": -1.0,
-      "3,1": -1.0,
-      "3,2": -1.0
+      "2,0": 0.0,
+      "2,1": 0.0,
+      "3,0": 0.0,
+      "3,1": 0.0,
+      "3,2": 0.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 194
+     "pairsReached": 242
     },
     "sens|bins|bin0|sets|C|p75": {
      "native": 0.0,
@@ -1874,37 +1874,37 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 194
+     "pairsReached": 242
     },
     "sens|bins|bin0|sets|B|n": {
-     "native": 350,
+     "native": 391,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 350,
-      "2,1": 350,
-      "3,0": 350,
-      "3,1": 350,
-      "3,2": 350
+      "2,0": 391,
+      "2,1": 391,
+      "3,0": 391,
+      "3,1": 391,
+      "3,2": 391
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 169
+     "pairsReached": 208
     },
     "sens|bins|bin0|sets|B|days": {
-     "native": 119,
+     "native": 132,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 119,
-      "2,1": 119,
-      "3,0": 119,
-      "3,1": 119,
-      "3,2": 119
+      "2,0": 132,
+      "2,1": 132,
+      "3,0": 132,
+      "3,1": 132,
+      "3,2": 132
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 169
+     "pairsReached": 208
     },
     "sens|bins|bin0|sets|B|median": {
      "native": 0.0,
@@ -1919,7 +1919,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 169
+     "pairsReached": 208
     },
     "sens|bins|bin0|sets|B|p25": {
      "native": 0.0,
@@ -1934,7 +1934,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 169
+     "pairsReached": 208
     },
     "sens|bins|bin0|sets|B|p75": {
      "native": 0.0,
@@ -1949,31 +1949,31 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 169
+     "pairsReached": 208
     },
     "sens|bins|bin0|pairsChangedVsPrimary": {
-     "native": 137,
+     "native": 147,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 153,
-      "2,1": 150,
-      "3,0": 154,
-      "3,1": 154,
-      "3,2": 142
+      "2,0": 163,
+      "2,1": 161,
+      "3,0": 164,
+      "3,1": 168,
+      "3,2": 153
      },
-     "b": 14.5,
-     "signedMeanChange": 13.6,
+     "b": 15.0,
+     "signedMeanChange": 14.8,
      "flag": null
     },
     "sens|bins|bin0|pairsInBinWithBoth": {
-     "native": 427,
+     "native": 477,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 427,
-      "2,1": 427,
-      "3,0": 427,
-      "3,1": 427,
-      "3,2": 427
+      "2,0": 477,
+      "2,1": 477,
+      "3,0": 477,
+      "3,1": 477,
+      "3,2": 477
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -2008,34 +2008,34 @@
      "flag": null
     },
     "sens|bins|bin1|sets|A|n": {
-     "native": 120,
+     "native": 132,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 120,
-      "2,1": 120,
-      "3,0": 120,
-      "3,1": 120,
-      "3,2": 120
+      "2,0": 132,
+      "2,1": 132,
+      "3,0": 132,
+      "3,1": 132,
+      "3,2": 132
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 49
+     "pairsReached": 61
     },
     "sens|bins|bin1|sets|A|days": {
-     "native": 77,
+     "native": 82,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 77,
-      "2,1": 77,
-      "3,0": 77,
-      "3,1": 77,
-      "3,2": 77
+      "2,0": 82,
+      "2,1": 82,
+      "3,0": 82,
+      "3,1": 82,
+      "3,2": 82
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 49
+     "pairsReached": 61
     },
     "sens|bins|bin1|sets|A|median": {
      "native": -2.0,
@@ -2050,22 +2050,22 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 49
+     "pairsReached": 61
     },
     "sens|bins|bin1|sets|A|p25": {
-     "native": -2.25,
+     "native": -3.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -2.25,
-      "2,1": -2.0,
-      "3,0": -2.0,
-      "3,1": -2.0,
-      "3,2": -2.0
+      "2,0": -3.0,
+      "2,1": -3.0,
+      "3,0": -3.0,
+      "3,1": -3.0,
+      "3,2": -3.0
      },
-     "b": 0.25,
-     "signedMeanChange": 0.2,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 49
+     "pairsReached": 61
     },
     "sens|bins|bin1|sets|A|p75": {
      "native": -1.0,
@@ -2080,37 +2080,37 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 49
+     "pairsReached": 61
     },
     "sens|bins|bin1|sets|C|n": {
-     "native": 106,
+     "native": 118,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 106,
-      "2,1": 106,
-      "3,0": 106,
-      "3,1": 106,
-      "3,2": 106
+      "2,0": 118,
+      "2,1": 118,
+      "3,0": 118,
+      "3,1": 118,
+      "3,2": 118
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 41
+     "pairsReached": 53
     },
     "sens|bins|bin1|sets|C|days": {
-     "native": 73,
+     "native": 78,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 73,
-      "2,1": 73,
-      "3,0": 73,
-      "3,1": 73,
-      "3,2": 73
+      "2,0": 78,
+      "2,1": 78,
+      "3,0": 78,
+      "3,1": 78,
+      "3,2": 78
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 41
+     "pairsReached": 53
     },
     "sens|bins|bin1|sets|C|median": {
      "native": -2.0,
@@ -2125,22 +2125,22 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 41
+     "pairsReached": 53
     },
     "sens|bins|bin1|sets|C|p25": {
      "native": -3.0,
      "kind": "temperature",
      "perVariant": {
       "2,0": -3.0,
-      "2,1": -2.75,
-      "3,0": -2.75,
-      "3,1": -2.0,
-      "3,2": -2.75
+      "2,1": -3.0,
+      "3,0": -3.0,
+      "3,1": -3.0,
+      "3,2": -3.0
      },
-     "b": 0.5,
-     "signedMeanChange": 0.35,
-     "flag": true,
-     "pairsReached": 41
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false,
+     "pairsReached": 53
     },
     "sens|bins|bin1|sets|C|p75": {
      "native": -1.0,
@@ -2155,37 +2155,37 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 41
+     "pairsReached": 53
     },
     "sens|bins|bin1|sets|B|n": {
-     "native": 86,
+     "native": 96,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 86,
-      "2,1": 86,
-      "3,0": 86,
-      "3,1": 86,
-      "3,2": 86
+      "2,0": 96,
+      "2,1": 96,
+      "3,0": 96,
+      "3,1": 96,
+      "3,2": 96
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 34
+     "pairsReached": 44
     },
     "sens|bins|bin1|sets|B|days": {
-     "native": 59,
+     "native": 64,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 59,
-      "2,1": 59,
-      "3,0": 59,
-      "3,1": 59,
-      "3,2": 59
+      "2,0": 64,
+      "2,1": 64,
+      "3,0": 64,
+      "3,1": 64,
+      "3,2": 64
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 34
+     "pairsReached": 44
     },
     "sens|bins|bin1|sets|B|median": {
      "native": -2.0,
@@ -2200,22 +2200,22 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 34
+     "pairsReached": 44
     },
     "sens|bins|bin1|sets|B|p25": {
-     "native": -2.75,
+     "native": -3.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -2.75,
-      "2,1": -2.0,
-      "3,0": -2.75,
-      "3,1": -2.0,
-      "3,2": -2.75
+      "2,0": -3.0,
+      "2,1": -3.0,
+      "3,0": -3.0,
+      "3,1": -3.0,
+      "3,2": -3.0
      },
-     "b": 0.375,
-     "signedMeanChange": 0.3,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 34
+     "pairsReached": 44
     },
     "sens|bins|bin1|sets|B|p75": {
      "native": -1.0,
@@ -2230,31 +2230,31 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 34
+     "pairsReached": 44
     },
     "sens|bins|bin1|pairsChangedVsPrimary": {
-     "native": 45,
+     "native": 46,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 43,
-      "2,1": 41,
-      "3,0": 42,
-      "3,1": 41,
-      "3,2": 35
+      "2,0": 44,
+      "2,1": 44,
+      "3,0": 43,
+      "3,1": 44,
+      "3,2": 37
      },
-     "b": 5.666666666666667,
-     "signedMeanChange": -4.6,
+     "b": 4.666666666666667,
+     "signedMeanChange": -3.6,
      "flag": null
     },
     "sens|bins|bin1|pairsInBinWithBoth": {
-     "native": 120,
+     "native": 132,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 120,
-      "2,1": 120,
-      "3,0": 120,
-      "3,1": 120,
-      "3,2": 120
+      "2,0": 132,
+      "2,1": 132,
+      "3,0": 132,
+      "3,1": 132,
+      "3,2": 132
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -2289,34 +2289,34 @@
      "flag": null
     },
     "sens|bins|bin3|sets|A|n": {
-     "native": 49,
+     "native": 50,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 49,
-      "2,1": 49,
-      "3,0": 49,
-      "3,1": 49,
-      "3,2": 49
+      "2,0": 50,
+      "2,1": 50,
+      "3,0": 50,
+      "3,1": 50,
+      "3,2": 50
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 16
+     "pairsReached": 17
     },
     "sens|bins|bin3|sets|A|days": {
-     "native": 43,
+     "native": 44,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 43,
-      "2,1": 43,
-      "3,0": 43,
-      "3,1": 43,
-      "3,2": 43
+      "2,0": 44,
+      "2,1": 44,
+      "3,0": 44,
+      "3,1": 44,
+      "3,2": 44
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 16
+     "pairsReached": 17
     },
     "sens|bins|bin3|sets|A|median": {
      "native": -2.0,
@@ -2331,7 +2331,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 16
+     "pairsReached": 17
     },
     "sens|bins|bin3|sets|A|p25": {
      "native": -4.0,
@@ -2346,22 +2346,22 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 16
+     "pairsReached": 17
     },
     "sens|bins|bin3|sets|A|p75": {
-     "native": -1.0,
+     "native": -0.25,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
-      "2,1": -1.0,
-      "3,0": -1.0,
-      "3,1": -1.0,
-      "3,2": -1.0
+      "2,0": -0.25,
+      "2,1": -0.25,
+      "3,0": -0.25,
+      "3,1": -0.25,
+      "3,2": -0.25
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 16
+     "pairsReached": 17
     },
     "sens|bins|bin3|sets|C|n": {
      "native": 42,
@@ -2514,28 +2514,28 @@
      "pairsReached": 10
     },
     "sens|bins|bin3|pairsChangedVsPrimary": {
-     "native": 13,
+     "native": 14,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 13,
-      "2,1": 15,
+      "2,0": 14,
+      "2,1": 16,
       "3,0": 16,
-      "3,1": 17,
+      "3,1": 18,
       "3,2": 13
      },
      "b": 2.3333333333333335,
-     "signedMeanChange": 1.8,
+     "signedMeanChange": 1.4,
      "flag": null
     },
     "sens|bins|bin3|pairsInBinWithBoth": {
-     "native": 49,
+     "native": 50,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 49,
-      "2,1": 49,
-      "3,0": 49,
-      "3,1": 49,
-      "3,2": 49
+      "2,0": 50,
+      "2,1": 50,
+      "3,0": 50,
+      "3,1": 50,
+      "3,2": 50
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -2570,34 +2570,34 @@
      "flag": null
     },
     "sens|bins|bin6|sets|A|n": {
-     "native": 80,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 80,
-      "2,1": 80,
-      "3,0": 80,
-      "3,1": 80,
-      "3,2": 80
+      "2,0": 91,
+      "2,1": 91,
+      "3,0": 91,
+      "3,1": 91,
+      "3,2": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 51
+     "pairsReached": 62
     },
     "sens|bins|bin6|sets|A|days": {
-     "native": 61,
+     "native": 71,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 61,
-      "2,1": 61,
-      "3,0": 61,
-      "3,1": 61,
-      "3,2": 61
+      "2,0": 71,
+      "2,1": 71,
+      "3,0": 71,
+      "3,1": 71,
+      "3,2": 71
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 51
+     "pairsReached": 62
     },
     "sens|bins|bin6|sets|A|median": {
      "native": -10.0,
@@ -2612,7 +2612,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 51
+     "pairsReached": 62
     },
     "sens|bins|bin6|sets|A|p25": {
      "native": -16.0,
@@ -2627,52 +2627,52 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 51
+     "pairsReached": 62
     },
     "sens|bins|bin6|sets|A|p75": {
-     "native": -1.0,
+     "native": -1.5,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
-      "2,1": -1.0,
-      "3,0": -1.0,
-      "3,1": -1.0,
-      "3,2": -1.0
+      "2,0": -1.5,
+      "2,1": -1.5,
+      "3,0": -1.5,
+      "3,1": -1.5,
+      "3,2": -1.5
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 51
+     "pairsReached": 62
     },
     "sens|bins|bin6|sets|C|n": {
-     "native": 58,
+     "native": 68,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 58,
-      "2,1": 58,
-      "3,0": 58,
-      "3,1": 58,
-      "3,2": 58
+      "2,0": 68,
+      "2,1": 68,
+      "3,0": 68,
+      "3,1": 68,
+      "3,2": 68
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 39
+     "pairsReached": 49
     },
     "sens|bins|bin6|sets|C|days": {
-     "native": 51,
+     "native": 60,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 51,
-      "2,1": 51,
-      "3,0": 51,
-      "3,1": 51,
-      "3,2": 51
+      "2,0": 60,
+      "2,1": 60,
+      "3,0": 60,
+      "3,1": 60,
+      "3,2": 60
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 39
+     "pairsReached": 49
     },
     "sens|bins|bin6|sets|C|median": {
      "native": -12.0,
@@ -2687,7 +2687,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 39
+     "pairsReached": 49
     },
     "sens|bins|bin6|sets|C|p25": {
      "native": -17.0,
@@ -2702,52 +2702,52 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 39
+     "pairsReached": 49
     },
     "sens|bins|bin6|sets|C|p75": {
-     "native": -5.75,
+     "native": -6.5,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -5.75,
-      "2,1": -5.75,
-      "3,0": -5.75,
-      "3,1": -5.75,
-      "3,2": -5.75
+      "2,0": -6.5,
+      "2,1": -6.5,
+      "3,0": -6.5,
+      "3,1": -6.5,
+      "3,2": -6.5
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 39
+     "pairsReached": 49
     },
     "sens|bins|bin6|sets|B|n": {
-     "native": 43,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 43,
-      "2,1": 43,
-      "3,0": 43,
-      "3,1": 43,
-      "3,2": 43
+      "2,0": 51,
+      "2,1": 51,
+      "3,0": 51,
+      "3,1": 51,
+      "3,2": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 28
+     "pairsReached": 36
     },
     "sens|bins|bin6|sets|B|days": {
-     "native": 38,
+     "native": 45,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 38,
-      "2,1": 38,
-      "3,0": 38,
-      "3,1": 38,
-      "3,2": 38
+      "2,0": 45,
+      "2,1": 45,
+      "3,0": 45,
+      "3,1": 45,
+      "3,2": 45
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 28
+     "pairsReached": 36
     },
     "sens|bins|bin6|sets|B|median": {
      "native": -12.0,
@@ -2757,15 +2757,15 @@
       "2,1": -12.0,
       "3,0": -12.0,
       "3,1": -12.0,
-      "3,2": -11.0
+      "3,2": -12.0
      },
-     "b": 0.3333333333333333,
-     "signedMeanChange": 0.2,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 28
+     "pairsReached": 36
     },
     "sens|bins|bin6|sets|B|p25": {
-     "native": -16.5,
+     "native": -17.0,
      "kind": "temperature",
      "perVariant": {
       "2,0": -17.0,
@@ -2774,49 +2774,49 @@
       "3,1": -17.0,
       "3,2": -17.0
      },
-     "b": 0.5,
-     "signedMeanChange": -0.5,
-     "flag": true,
-     "pairsReached": 28
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false,
+     "pairsReached": 36
     },
     "sens|bins|bin6|sets|B|p75": {
-     "native": -5.0,
+     "native": -6.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -5.0,
-      "2,1": -5.0,
-      "3,0": -5.0,
-      "3,1": -5.0,
-      "3,2": -5.0
+      "2,0": -6.0,
+      "2,1": -6.0,
+      "3,0": -6.0,
+      "3,1": -6.0,
+      "3,2": -6.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 28
+     "pairsReached": 36
     },
     "sens|bins|bin6|pairsChangedVsPrimary": {
-     "native": 23,
+     "native": 25,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 25,
-      "2,1": 23,
-      "3,0": 25,
-      "3,1": 27,
-      "3,2": 27
+      "2,0": 27,
+      "2,1": 27,
+      "3,0": 29,
+      "3,1": 31,
+      "3,2": 28
      },
-     "b": 3.3333333333333335,
-     "signedMeanChange": 2.4,
+     "b": 4.333333333333333,
+     "signedMeanChange": 3.4,
      "flag": null
     },
     "sens|bins|bin6|pairsInBinWithBoth": {
-     "native": 80,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 80,
-      "2,1": 80,
-      "3,0": 80,
-      "3,1": 80,
-      "3,2": 80
+      "2,0": 91,
+      "2,1": 91,
+      "3,0": 91,
+      "3,1": 91,
+      "3,2": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -2851,49 +2851,49 @@
      "flag": null
     },
     "sens|bins|bin12|sets|A|n": {
-     "native": 83,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 83,
-      "2,1": 83,
-      "3,0": 83,
-      "3,1": 83,
-      "3,2": 83
+      "2,0": 91,
+      "2,1": 91,
+      "3,0": 91,
+      "3,1": 91,
+      "3,2": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 35
+     "pairsReached": 43
     },
     "sens|bins|bin12|sets|A|days": {
-     "native": 83,
+     "native": 89,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 83,
-      "2,1": 83,
-      "3,0": 83,
-      "3,1": 83,
-      "3,2": 83
+      "2,0": 89,
+      "2,1": 89,
+      "3,0": 89,
+      "3,1": 89,
+      "3,2": 89
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 35
+     "pairsReached": 43
     },
     "sens|bins|bin12|sets|A|median": {
-     "native": -15.0,
+     "native": -14.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -15.0,
-      "2,1": -15.0,
-      "3,0": -15.0,
-      "3,1": -15.0,
-      "3,2": -15.0
+      "2,0": -14.0,
+      "2,1": -14.0,
+      "3,0": -14.0,
+      "3,1": -14.0,
+      "3,2": -14.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 35
+     "pairsReached": 43
     },
     "sens|bins|bin12|sets|A|p25": {
      "native": -18.0,
@@ -2908,52 +2908,52 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 35
+     "pairsReached": 43
     },
     "sens|bins|bin12|sets|A|p75": {
-     "native": -10.5,
+     "native": -10.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -10.5,
-      "2,1": -10.5,
-      "3,0": -10.5,
-      "3,1": -10.5,
-      "3,2": -10.5
+      "2,0": -10.0,
+      "2,1": -10.0,
+      "3,0": -10.0,
+      "3,1": -10.0,
+      "3,2": -10.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 35
+     "pairsReached": 43
     },
     "sens|bins|bin12|sets|C|n": {
-     "native": 59,
+     "native": 64,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 59,
-      "2,1": 59,
-      "3,0": 59,
-      "3,1": 59,
-      "3,2": 59
+      "2,0": 64,
+      "2,1": 64,
+      "3,0": 64,
+      "3,1": 64,
+      "3,2": 64
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 21
+     "pairsReached": 26
     },
     "sens|bins|bin12|sets|C|days": {
-     "native": 59,
+     "native": 64,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 59,
-      "2,1": 59,
-      "3,0": 59,
-      "3,1": 59,
-      "3,2": 59
+      "2,0": 64,
+      "2,1": 64,
+      "3,0": 64,
+      "3,1": 64,
+      "3,2": 64
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 21
+     "pairsReached": 26
     },
     "sens|bins|bin12|sets|C|median": {
      "native": -16.0,
@@ -2968,7 +2968,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 21
+     "pairsReached": 26
     },
     "sens|bins|bin12|sets|C|p25": {
      "native": -18.0,
@@ -2983,7 +2983,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 21
+     "pairsReached": 26
     },
     "sens|bins|bin12|sets|C|p75": {
      "native": -12.0,
@@ -2998,37 +2998,37 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 21
+     "pairsReached": 26
     },
     "sens|bins|bin12|sets|B|n": {
-     "native": 47,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47,
-      "3,0": 47,
-      "3,1": 47,
-      "3,2": 47
+      "2,0": 51,
+      "2,1": 51,
+      "3,0": 51,
+      "3,1": 51,
+      "3,2": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 15
+     "pairsReached": 19
     },
     "sens|bins|bin12|sets|B|days": {
-     "native": 47,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47,
-      "3,0": 47,
-      "3,1": 47,
-      "3,2": 47
+      "2,0": 51,
+      "2,1": 51,
+      "3,0": 51,
+      "3,1": 51,
+      "3,2": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 15
+     "pairsReached": 19
     },
     "sens|bins|bin12|sets|B|median": {
      "native": -16.0,
@@ -3043,7 +3043,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 15
+     "pairsReached": 19
     },
     "sens|bins|bin12|sets|B|p25": {
      "native": -18.0,
@@ -3058,46 +3058,46 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 15
+     "pairsReached": 19
     },
     "sens|bins|bin12|sets|B|p75": {
-     "native": -12.5,
+     "native": -12.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -12.5,
-      "2,1": -12.5,
-      "3,0": -12.5,
-      "3,1": -12.5,
-      "3,2": -12.5
+      "2,0": -12.0,
+      "2,1": -12.0,
+      "3,0": -12.0,
+      "3,1": -12.0,
+      "3,2": -12.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 15
+     "pairsReached": 19
     },
     "sens|bins|bin12|pairsChangedVsPrimary": {
      "native": 16,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 17,
+      "2,0": 18,
       "2,1": 23,
       "3,0": 23,
-      "3,1": 22,
-      "3,2": 22
+      "3,1": 23,
+      "3,2": 23
      },
-     "b": 6.333333333333333,
-     "signedMeanChange": 5.4,
+     "b": 7.0,
+     "signedMeanChange": 6.0,
      "flag": null
     },
     "sens|bins|bin12|pairsInBinWithBoth": {
-     "native": 83,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 83,
-      "2,1": 83,
-      "3,0": 83,
-      "3,1": 83,
-      "3,2": 83
+      "2,0": 91,
+      "2,1": 91,
+      "3,0": 91,
+      "3,1": 91,
+      "3,2": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3193,14 +3193,14 @@
      "pairsReached": 5
     },
     "sens|bins|bin24|sets|C|n": {
-     "native": 14,
+     "native": 13,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 14,
-      "2,1": 14,
-      "3,0": 14,
-      "3,1": 14,
-      "3,2": 14
+      "2,0": 13,
+      "2,1": 13,
+      "3,0": 13,
+      "3,1": 13,
+      "3,2": 13
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3208,14 +3208,14 @@
      "pairsReached": 3
     },
     "sens|bins|bin24|sets|C|days": {
-     "native": 14,
+     "native": 13,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 14,
-      "2,1": 14,
-      "3,0": 14,
-      "3,1": 14,
-      "3,2": 14
+      "2,0": 13,
+      "2,1": 13,
+      "3,0": 13,
+      "3,1": 13,
+      "3,2": 13
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3223,14 +3223,14 @@
      "pairsReached": 3
     },
     "sens|bins|bin24|sets|C|median": {
-     "native": -12.5,
+     "native": -12.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -12.5,
-      "2,1": -12.5,
-      "3,0": -12.5,
-      "3,1": -12.5,
-      "3,2": -12.5
+      "2,0": -12.0,
+      "2,1": -12.0,
+      "3,0": -12.0,
+      "3,1": -12.0,
+      "3,2": -12.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3253,14 +3253,14 @@
      "pairsReached": 3
     },
     "sens|bins|bin24|sets|C|p75": {
-     "native": -11.25,
+     "native": -11.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -11.25,
-      "2,1": -11.25,
-      "3,0": -11.25,
-      "3,1": -11.25,
-      "3,2": -11.25
+      "2,0": -11.0,
+      "2,1": -11.0,
+      "3,0": -11.0,
+      "3,1": -11.0,
+      "3,2": -11.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3375,38 +3375,44 @@
    "diagnostics": {
     "2,0": {
      "pairComposition": {
-      "bothInStratum": 350,
-      "mixed": 11,
-      "neither": 424,
+      "bothInStratum": 420,
+      "mixed": 21,
+      "neither": 426,
       "pairsLost": 0
      },
-     "nShadowHits": 358,
-     "nPairs": 785,
-     "nPairsNative": 785,
+     "nShadowHits": 433,
+     "nPairs": 867,
+     "nPairsNative": 867,
      "identityMisses": [
       [
        "binLive",
+       "1",
+       "132",
+       "(132, 1.0)"
+      ],
+      [
+       "binLive",
        "2",
-       "49",
-       "(49, 2.0)"
+       "50",
+       "(50, 2.0)"
       ],
       [
        "binLive",
        "3",
-       "80",
-       "(80, 10.0)"
+       "91",
+       "(91, 10.0)"
       ]
      ],
      "lostDrives": [],
      "nLostDrives": 0,
      "endpointChangeHistogram": {
       "pm_start": {
-       "0": 358
+       "0": 433
       },
       "pm_end": {
-       "0": 296,
-       "-1": 27,
-       "2": 6,
+       "0": 368,
+       "-1": 29,
+       "2": 7,
        "1": 19,
        "3": 3,
        "-3": 2,
@@ -3419,59 +3425,54 @@
       "max": 0.0
      },
      "lastSecondShiftS": {
-      "median": 0.0,
-      "p95": 10.0,
+      "median": 1.0,
+      "p95": 11.0,
       "max": 1792.0
      },
-     "pairsDeltaChanged": 62
+     "pairsDeltaChanged": 65
     },
     "2,1": {
      "pairComposition": {
-      "bothInStratum": 350,
-      "mixed": 11,
-      "neither": 424,
+      "bothInStratum": 420,
+      "mixed": 21,
+      "neither": 426,
       "pairsLost": 0
      },
-     "nShadowHits": 358,
-     "nPairs": 785,
-     "nPairsNative": 785,
+     "nShadowHits": 433,
+     "nPairs": 867,
+     "nPairsNative": 867,
      "identityMisses": [
       [
        "binLive",
        "2",
-       "49",
-       "(49, 2.0)"
-      ],
-      [
-       "binLive",
-       "4",
-       "83",
-       "(83, 14.0)"
+       "50",
+       "(50, 2.0)"
       ]
      ],
      "lostDrives": [],
      "nLostDrives": 0,
      "endpointChangeHistogram": {
       "pm_start": {
-       "0": 276,
-       "-1": 47,
-       "-2": 11,
-       "1": 18,
+       "0": 332,
+       "-1": 52,
+       "-2": 12,
+       "1": 29,
        "-3": 1,
-       "2": 5
+       "2": 6,
+       "3": 1
       },
       "pm_end": {
-       "0": 289,
-       "-1": 16,
+       "0": 360,
+       "-1": 17,
        "3": 9,
        "-3": 5,
-       "1": 20,
-       "-2": 10,
+       "1": 22,
+       "-2": 11,
        "2": 9
       }
      },
      "firstSecondShiftS": {
-      "median": 3.0,
+      "median": 10.0,
       "p95": 14.0,
       "max": 20.0
      },
@@ -3480,40 +3481,40 @@
       "p95": 11.0,
       "max": 15.0
      },
-     "pairsDeltaChanged": 130
+     "pairsDeltaChanged": 150
     },
     "3,0": {
      "pairComposition": {
-      "bothInStratum": 350,
-      "mixed": 11,
-      "neither": 424,
+      "bothInStratum": 420,
+      "mixed": 21,
+      "neither": 426,
       "pairsLost": 0
      },
-     "nShadowHits": 358,
-     "nPairs": 785,
-     "nPairsNative": 785,
+     "nShadowHits": 433,
+     "nPairs": 867,
+     "nPairsNative": 867,
      "identityMisses": [
       [
        "binLive",
        "3",
-       "80",
-       "(80, 10.0)"
+       "91",
+       "(91, 10.0)"
       ]
      ],
      "lostDrives": [],
      "nLostDrives": 0,
      "endpointChangeHistogram": {
       "pm_start": {
-       "0": 358
+       "0": 433
       },
       "pm_end": {
-       "0": 270,
+       "0": 338,
        "3": 7,
        "-3": 6,
-       "-1": 27,
-       "1": 26,
-       "2": 10,
-       "-2": 12
+       "-1": 31,
+       "1": 27,
+       "2": 11,
+       "-2": 13
       }
      },
      "firstSecondShiftS": {
@@ -3522,71 +3523,60 @@
       "max": 0.0
      },
      "lastSecondShiftS": {
-      "median": 7.0,
-      "p95": 20.149999999999977,
+      "median": 8.0,
+      "p95": 21.0,
       "max": 1804.0
      },
-     "pairsDeltaChanged": 88
+     "pairsDeltaChanged": 95
     },
     "3,1": {
      "pairComposition": {
-      "bothInStratum": 350,
-      "mixed": 11,
-      "neither": 424,
+      "bothInStratum": 420,
+      "mixed": 21,
+      "neither": 426,
       "pairsLost": 0
      },
-     "nShadowHits": 358,
-     "nPairs": 785,
-     "nPairsNative": 785,
+     "nShadowHits": 433,
+     "nPairs": 867,
+     "nPairsNative": 867,
      "identityMisses": [
       [
        "binLive",
        "1",
-       "120",
-       "(120, 1.0)"
+       "132",
+       "(132, 1.0)"
       ],
       [
        "binLive",
        "2",
-       "49",
-       "(49, 2.0)"
-      ],
-      [
-       "binLive",
-       "3",
-       "80",
-       "(80, 10.0)"
-      ],
-      [
-       "binLive",
-       "4",
-       "83",
-       "(83, 14.0)"
+       "50",
+       "(50, 2.0)"
       ]
      ],
      "lostDrives": [],
      "nLostDrives": 0,
      "endpointChangeHistogram": {
       "pm_start": {
-       "0": 276,
-       "-1": 47,
-       "-2": 11,
-       "1": 18,
+       "0": 332,
+       "-1": 52,
+       "-2": 12,
+       "1": 29,
        "-3": 1,
-       "2": 5
+       "2": 6,
+       "3": 1
       },
       "pm_end": {
-       "0": 265,
-       "-1": 32,
+       "0": 333,
+       "-1": 36,
        "2": 11,
        "3": 6,
-       "-3": 6,
-       "1": 22,
-       "-2": 16
+       "-3": 7,
+       "1": 23,
+       "-2": 17
       }
      },
      "firstSecondShiftS": {
-      "median": 3.0,
+      "median": 10.0,
       "p95": 14.0,
       "max": 20.0
      },
@@ -3595,77 +3585,65 @@
       "p95": 21.0,
       "max": 1796.0
      },
-     "pairsDeltaChanged": 147
+     "pairsDeltaChanged": 172
     },
     "3,2": {
      "pairComposition": {
-      "bothInStratum": 350,
-      "mixed": 11,
-      "neither": 424,
+      "bothInStratum": 420,
+      "mixed": 21,
+      "neither": 426,
       "pairsLost": 0
      },
-     "nShadowHits": 358,
-     "nPairs": 785,
-     "nPairsNative": 785,
-     "identityMisses": [
-      [
-       "binLive",
-       "4",
-       "83",
-       "(83, 14.0)"
-      ]
-     ],
+     "nShadowHits": 433,
+     "nPairs": 867,
+     "nPairsNative": 867,
+     "identityMisses": [],
      "lostDrives": [],
      "nLostDrives": 0,
      "endpointChangeHistogram": {
       "pm_start": {
-       "0": 277,
-       "-1": 45,
-       "-2": 13,
-       "1": 19,
+       "0": 338,
+       "-1": 52,
+       "-2": 14,
+       "1": 23,
        "-3": 1,
-       "2": 3
+       "2": 5
       },
       "pm_end": {
-       "0": 273,
-       "-1": 33,
+       "0": 341,
+       "-1": 37,
        "3": 12,
        "-3": 3,
-       "1": 15,
-       "-2": 14,
-       "2": 8
+       "1": 16,
+       "-2": 15,
+       "2": 9
       }
      },
      "firstSecondShiftS": {
-      "median": 7.0,
-      "p95": 25.0,
-      "max": 40.0
+      "median": 20.0,
+      "p95": 26.0,
+      "max": 84.0
      },
      "lastSecondShiftS": {
-      "median": 6.0,
+      "median": 7.0,
       "p95": 21.0,
       "max": 29.0
      },
-     "pairsDeltaChanged": 141
+     "pairsDeltaChanged": 159
     }
    },
    "flagged": [
-    "bins|bin1|sets|A|p25",
+    "bins|bin1|sets|C|median",
+    "bins|bin1|sets|B|p75",
     "bins|bin3|sets|A|median",
-    "bins|bin6|sets|A|p75",
+    "bins|bin6|sets|A|median",
     "bins|bin6|sets|C|median",
-    "bins|bin6|sets|B|median",
-    "bins|bin6|sets|B|p75",
-    "bins|bin12|sets|A|median",
-    "bins|bin12|sets|A|p75",
-    "bins|bin24|sets|A|p25",
-    "bins|bin24|sets|C|p25",
-    "sens|bins|bin1|sets|C|p25",
-    "sens|bins|bin6|sets|B|p25"
+    "bins|bin12|sets|A|p25",
+    "bins|bin24|sets|A|p25"
    ]
   },
   "slow": {
-   "nDrives": 426,
+   "nDrives": 433,
    "leaves": {
     "schemaVersion": {
      "native": 1,
@@ -3679,22 +3657,22 @@
      "flag": null
     },
     "corpusDrives": {
-     "native": 796,
+     "native": 878,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 796,
-      "2,1": 796
+      "2,0": 878,
+      "2,1": 878
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null
     },
     "coverage|A|pairs": {
-     "native": 785,
+     "native": 867,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 785,
-      "2,1": 785
+      "2,0": 867,
+      "2,1": 867
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3712,44 +3690,44 @@
      "flag": null
     },
     "coverage|C|pairs": {
-     "native": 684,
+     "native": 760,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 684,
-      "2,1": 684
+      "2,0": 760,
+      "2,1": 760
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null
     },
     "coverage|C|share": {
-     "native": 0.8713,
+     "native": 0.8766,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 0.8713,
-      "2,1": 0.8713
+      "2,0": 0.8766,
+      "2,1": 0.8766
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null
     },
     "coverage|B|pairs": {
-     "native": 573,
+     "native": 636,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 573,
-      "2,1": 573
+      "2,0": 636,
+      "2,1": 636
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null
     },
     "coverage|B|share": {
-     "native": 0.7299,
+     "native": 0.7336,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 0.7299,
-      "2,1": 0.7299
+      "2,0": 0.7336,
+      "2,1": 0.7336
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3778,28 +3756,28 @@
      "flag": null
     },
     "bins|bin0|sets|A|n": {
-     "native": 427,
+     "native": 477,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 427,
-      "2,1": 427
+      "2,0": 477,
+      "2,1": 477
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 227
+     "pairsReached": 233
     },
     "bins|bin0|sets|A|days": {
-     "native": 127,
+     "native": 140,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 127,
-      "2,1": 127
+      "2,0": 140,
+      "2,1": 140
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 227
+     "pairsReached": 233
     },
     "bins|bin0|sets|A|median": {
      "native": 0.0,
@@ -3811,7 +3789,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 227,
+     "pairsReached": 233,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin0|sets|A|p25": {
@@ -3824,7 +3802,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 227
+     "pairsReached": 233
     },
     "bins|bin0|sets|A|p75": {
      "native": 1.0,
@@ -3836,31 +3814,31 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 227
+     "pairsReached": 233
     },
     "bins|bin0|sets|C|n": {
-     "native": 405,
+     "native": 455,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 405,
-      "2,1": 405
+      "2,0": 455,
+      "2,1": 455
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 216
+     "pairsReached": 222
     },
     "bins|bin0|sets|C|days": {
-     "native": 126,
+     "native": 139,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 126,
-      "2,1": 126
+      "2,0": 139,
+      "2,1": 139
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 216
+     "pairsReached": 222
     },
     "bins|bin0|sets|C|median": {
      "native": 0.0,
@@ -3872,7 +3850,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 216,
+     "pairsReached": 222,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin0|sets|C|p25": {
@@ -3885,7 +3863,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 216
+     "pairsReached": 222
     },
     "bins|bin0|sets|C|p75": {
      "native": 1.0,
@@ -3897,31 +3875,31 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 216
+     "pairsReached": 222
     },
     "bins|bin0|sets|B|n": {
-     "native": 350,
+     "native": 391,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 350,
-      "2,1": 350
+      "2,0": 391,
+      "2,1": 391
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 185
+     "pairsReached": 191
     },
     "bins|bin0|sets|B|days": {
-     "native": 119,
+     "native": 132,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 119,
-      "2,1": 119
+      "2,0": 132,
+      "2,1": 132
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 185
+     "pairsReached": 191
     },
     "bins|bin0|sets|B|median": {
      "native": 0.0,
@@ -3933,7 +3911,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 185,
+     "pairsReached": 191,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin0|sets|B|p25": {
@@ -3946,7 +3924,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 185
+     "pairsReached": 191
     },
     "bins|bin0|sets|B|p75": {
      "native": 1.0,
@@ -3958,7 +3936,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 185
+     "pairsReached": 191
     },
     "bins|bin1|gapLoH": {
      "native": 1,
@@ -3983,28 +3961,28 @@
      "flag": null
     },
     "bins|bin1|sets|A|n": {
-     "native": 120,
+     "native": 132,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 120,
-      "2,1": 120
+      "2,0": 132,
+      "2,1": 132
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 71
+     "pairsReached": 73
     },
     "bins|bin1|sets|A|days": {
-     "native": 77,
+     "native": 82,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 77,
-      "2,1": 77
+      "2,0": 82,
+      "2,1": 82
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 71
+     "pairsReached": 73
     },
     "bins|bin1|sets|A|median": {
      "native": -1.0,
@@ -4016,20 +3994,20 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 71,
+     "pairsReached": 73,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin1|sets|A|p25": {
-     "native": -2.25,
+     "native": -3.0,
      "kind": "temperature",
      "perVariant": {
       "2,0": -3.0,
-      "2,1": -2.0
+      "2,1": -2.25
      },
-     "b": 0.5,
-     "signedMeanChange": -0.25,
-     "flag": true,
-     "pairsReached": 71
+     "b": 0.375,
+     "signedMeanChange": 0.375,
+     "flag": false,
+     "pairsReached": 73
     },
     "bins|bin1|sets|A|p75": {
      "native": 0.0,
@@ -4041,92 +4019,92 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 71
+     "pairsReached": 73
     },
     "bins|bin1|sets|C|n": {
-     "native": 106,
+     "native": 118,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 106,
-      "2,1": 106
+      "2,0": 118,
+      "2,1": 118
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 65
+     "pairsReached": 67
     },
     "bins|bin1|sets|C|days": {
-     "native": 73,
+     "native": 78,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 73,
-      "2,1": 73
+      "2,0": 78,
+      "2,1": 78
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 65
+     "pairsReached": 67
     },
     "bins|bin1|sets|C|median": {
-     "native": -1.0,
+     "native": -1.5,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
-      "2,1": -1.0
+      "2,0": -1.5,
+      "2,1": -1.5
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 65,
+     "pairsReached": 67,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin1|sets|C|p25": {
-     "native": -2.75,
+     "native": -3.0,
      "kind": "temperature",
      "perVariant": {
       "2,0": -3.0,
-      "2,1": -2.0
-     },
-     "b": 0.5,
-     "signedMeanChange": 0.25,
-     "flag": true,
-     "pairsReached": 65
-    },
-    "bins|bin1|sets|C|p75": {
-     "native": 0.0,
-     "kind": "temperature",
-     "perVariant": {
-      "2,0": 0.0,
-      "2,1": 0.0
+      "2,1": -3.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 65
+     "pairsReached": 67
+    },
+    "bins|bin1|sets|C|p75": {
+     "native": -0.25,
+     "kind": "temperature",
+     "perVariant": {
+      "2,0": -0.25,
+      "2,1": 0.0
+     },
+     "b": 0.125,
+     "signedMeanChange": 0.125,
+     "flag": false,
+     "pairsReached": 67
     },
     "bins|bin1|sets|B|n": {
-     "native": 86,
+     "native": 96,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 86,
-      "2,1": 86
+      "2,0": 96,
+      "2,1": 96
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 52
+     "pairsReached": 54
     },
     "bins|bin1|sets|B|days": {
-     "native": 59,
+     "native": 64,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 59,
-      "2,1": 59
+      "2,0": 64,
+      "2,1": 64
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 52
+     "pairsReached": 54
     },
     "bins|bin1|sets|B|median": {
      "native": -1.0,
@@ -4138,7 +4116,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 52,
+     "pairsReached": 54,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin1|sets|B|p25": {
@@ -4151,19 +4129,19 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 52
+     "pairsReached": 54
     },
     "bins|bin1|sets|B|p75": {
-     "native": -0.25,
+     "native": -1.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -0.25,
+      "2,0": -1.0,
       "2,1": 0.0
      },
-     "b": 0.125,
-     "signedMeanChange": 0.125,
-     "flag": false,
-     "pairsReached": 52
+     "b": 0.5,
+     "signedMeanChange": 0.5,
+     "flag": true,
+     "pairsReached": 54
     },
     "bins|bin3|gapLoH": {
      "native": 3,
@@ -4188,11 +4166,11 @@
      "flag": null
     },
     "bins|bin3|sets|A|n": {
-     "native": 49,
+     "native": 50,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 49,
-      "2,1": 49
+      "2,0": 50,
+      "2,1": 50
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -4200,11 +4178,11 @@
      "pairsReached": 33
     },
     "bins|bin3|sets|A|days": {
-     "native": 43,
+     "native": 44,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 43,
-      "2,1": 43
+      "2,0": 44,
+      "2,1": 44
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -4241,11 +4219,11 @@
      "kind": "temperature",
      "perVariant": {
       "2,0": 0.0,
-      "2,1": -1.0
+      "2,1": -0.25
      },
-     "b": 0.5,
-     "signedMeanChange": -0.5,
-     "flag": true,
+     "b": 0.125,
+     "signedMeanChange": -0.125,
+     "flag": false,
      "pairsReached": 33
     },
     "bins|bin3|sets|C|n": {
@@ -4393,28 +4371,28 @@
      "flag": null
     },
     "bins|bin6|sets|A|n": {
-     "native": 80,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 80,
-      "2,1": 80
+      "2,0": 91,
+      "2,1": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 32
+     "pairsReached": 35
     },
     "bins|bin6|sets|A|days": {
-     "native": 61,
+     "native": 71,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 61,
-      "2,1": 61
+      "2,0": 71,
+      "2,1": 71
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 32
+     "pairsReached": 35
     },
     "bins|bin6|sets|A|median": {
      "native": -10.0,
@@ -4426,7 +4404,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 32,
+     "pairsReached": 35,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin6|sets|A|p25": {
@@ -4439,43 +4417,43 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 32
+     "pairsReached": 35
     },
     "bins|bin6|sets|A|p75": {
-     "native": -0.75,
+     "native": -1.5,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -0.75,
-      "2,1": -0.75
+      "2,0": -1.0,
+      "2,1": -1.5
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.25,
+     "signedMeanChange": 0.25,
      "flag": false,
-     "pairsReached": 32
+     "pairsReached": 35
     },
     "bins|bin6|sets|C|n": {
-     "native": 58,
+     "native": 68,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 58,
-      "2,1": 58
+      "2,0": 68,
+      "2,1": 68
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 22
+     "pairsReached": 24
     },
     "bins|bin6|sets|C|days": {
-     "native": 51,
+     "native": 60,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 51,
-      "2,1": 51
+      "2,0": 60,
+      "2,1": 60
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 22
+     "pairsReached": 24
     },
     "bins|bin6|sets|C|median": {
      "native": -12.5,
@@ -4487,56 +4465,56 @@
      "b": 0.25,
      "signedMeanChange": -0.25,
      "flag": false,
-     "pairsReached": 22,
+     "pairsReached": 24,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin6|sets|C|p25": {
-     "native": -16.75,
+     "native": -17.0,
      "kind": "temperature",
      "perVariant": {
       "2,0": -17.0,
-      "2,1": -16.75
+      "2,1": -17.0
      },
-     "b": 0.125,
-     "signedMeanChange": -0.125,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 22
+     "pairsReached": 24
     },
     "bins|bin6|sets|C|p75": {
-     "native": -6.5,
+     "native": -6.75,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -6.5,
-      "2,1": -6.25
+      "2,0": -6.75,
+      "2,1": -6.75
      },
-     "b": 0.125,
-     "signedMeanChange": 0.125,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 22
+     "pairsReached": 24
     },
     "bins|bin6|sets|B|n": {
-     "native": 43,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 43,
-      "2,1": 43
+      "2,0": 51,
+      "2,1": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 17
+     "pairsReached": 19
     },
     "bins|bin6|sets|B|days": {
-     "native": 38,
+     "native": 45,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 38,
-      "2,1": 38
+      "2,0": 45,
+      "2,1": 45
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 17
+     "pairsReached": 19
     },
     "bins|bin6|sets|B|median": {
      "native": -12.0,
@@ -4548,7 +4526,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 17,
+     "pairsReached": 19,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin6|sets|B|p25": {
@@ -4561,19 +4539,19 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 17
+     "pairsReached": 19
     },
     "bins|bin6|sets|B|p75": {
-     "native": -5.5,
+     "native": -6.5,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -5.5,
-      "2,1": -5.5
+      "2,0": -6.5,
+      "2,1": -6.5
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 17
+     "pairsReached": 19
     },
     "bins|bin12|gapLoH": {
      "native": 12,
@@ -4598,28 +4576,28 @@
      "flag": null
     },
     "bins|bin12|sets|A|n": {
-     "native": 83,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 83,
-      "2,1": 83
+      "2,0": 91,
+      "2,1": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 48
+     "pairsReached": 49
     },
     "bins|bin12|sets|A|days": {
-     "native": 83,
+     "native": 89,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 83,
-      "2,1": 83
+      "2,0": 89,
+      "2,1": 89
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 48
+     "pairsReached": 49
     },
     "bins|bin12|sets|A|median": {
      "native": -14.0,
@@ -4631,7 +4609,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 48,
+     "pairsReached": 49,
      "thinnedOutsideNativeCi95": []
     },
     "bins|bin12|sets|A|p25": {
@@ -4644,7 +4622,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 48
+     "pairsReached": 49
     },
     "bins|bin12|sets|A|p75": {
      "native": -10.0,
@@ -4656,14 +4634,14 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 48
+     "pairsReached": 49
     },
     "bins|bin12|sets|C|n": {
-     "native": 59,
+     "native": 64,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 59,
-      "2,1": 59
+      "2,0": 64,
+      "2,1": 64
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -4671,11 +4649,11 @@
      "pairsReached": 38
     },
     "bins|bin12|sets|C|days": {
-     "native": 59,
+     "native": 64,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 59,
-      "2,1": 59
+      "2,0": 64,
+      "2,1": 64
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -4683,14 +4661,14 @@
      "pairsReached": 38
     },
     "bins|bin12|sets|C|median": {
-     "native": -16.0,
+     "native": -15.5,
      "kind": "temperature",
      "perVariant": {
       "2,0": -15.0,
       "2,1": -16.0
      },
      "b": 0.5,
-     "signedMeanChange": 0.5,
+     "signedMeanChange": 0.0,
      "flag": true,
      "pairsReached": 38,
      "thinnedOutsideNativeCi95": []
@@ -4720,11 +4698,11 @@
      "pairsReached": 38
     },
     "bins|bin12|sets|B|n": {
-     "native": 47,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47
+      "2,0": 51,
+      "2,1": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -4732,11 +4710,11 @@
      "pairsReached": 32
     },
     "bins|bin12|sets|B|days": {
-     "native": 47,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47
+      "2,0": 51,
+      "2,1": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -4773,10 +4751,10 @@
      "kind": "temperature",
      "perVariant": {
       "2,0": -12.0,
-      "2,1": -12.5
+      "2,1": -12.0
      },
-     "b": 0.25,
-     "signedMeanChange": -0.25,
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "flag": false,
      "pairsReached": 32
     },
@@ -4853,64 +4831,64 @@
      "pairsReached": 21
     },
     "bins|bin24|sets|C|n": {
-     "native": 14,
+     "native": 13,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 14,
-      "2,1": 14
+      "2,0": 13,
+      "2,1": 13
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 11
+     "pairsReached": 10
     },
     "bins|bin24|sets|C|days": {
-     "native": 14,
+     "native": 13,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 14,
-      "2,1": 14
+      "2,0": 13,
+      "2,1": 13
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 11
+     "pairsReached": 10
     },
     "bins|bin24|sets|C|median": {
-     "native": -12.5,
+     "native": -12.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -12.5,
-      "2,1": -12.5
+      "2,0": -12.0,
+      "2,1": -12.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 11
+     "pairsReached": 10
     },
     "bins|bin24|sets|C|p25": {
-     "native": -15.5,
+     "native": -14.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -15.5,
-      "2,1": -15.75
+      "2,0": -14.0,
+      "2,1": -15.0
      },
-     "b": 0.125,
-     "signedMeanChange": -0.125,
-     "flag": false,
-     "pairsReached": 11
+     "b": 0.5,
+     "signedMeanChange": -0.5,
+     "flag": true,
+     "pairsReached": 10
     },
     "bins|bin24|sets|C|p75": {
-     "native": -11.25,
+     "native": -11.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -11.25,
-      "2,1": -11.25
+      "2,0": -11.0,
+      "2,1": -11.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 11
+     "pairsReached": 10
     },
     "bins|bin24|sets|B|n": {
      "native": 10,
@@ -4973,11 +4951,11 @@
      "pairsReached": 8
     },
     "sens|pairsUsed": {
-     "native": 785,
+     "native": 867,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 785,
-      "2,1": 785
+      "2,0": 867,
+      "2,1": 867
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -4995,11 +4973,11 @@
      "flag": null
     },
     "sens|pairsChangedTotal": {
-     "native": 240,
+     "native": 254,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 252,
-      "2,1": 239
+      "2,0": 266,
+      "2,1": 253
      },
      "b": 6.5,
      "signedMeanChange": 5.5,
@@ -5028,28 +5006,28 @@
      "flag": null
     },
     "sens|bins|bin0|sets|A|n": {
-     "native": 427,
+     "native": 477,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 427,
-      "2,1": 427
+      "2,0": 477,
+      "2,1": 477
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 227
+     "pairsReached": 233
     },
     "sens|bins|bin0|sets|A|days": {
-     "native": 127,
+     "native": 140,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 127,
-      "2,1": 127
+      "2,0": 140,
+      "2,1": 140
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 227
+     "pairsReached": 233
     },
     "sens|bins|bin0|sets|A|median": {
      "native": 0.0,
@@ -5061,19 +5039,19 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 227
+     "pairsReached": 233
     },
     "sens|bins|bin0|sets|A|p25": {
-     "native": -1.0,
+     "native": 0.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -0.5,
+      "2,0": 0.0,
       "2,1": 0.0
      },
-     "b": 0.75,
-     "signedMeanChange": 0.75,
-     "flag": true,
-     "pairsReached": 227
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false,
+     "pairsReached": 233
     },
     "sens|bins|bin0|sets|A|p75": {
      "native": 0.0,
@@ -5085,31 +5063,31 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 227
+     "pairsReached": 233
     },
     "sens|bins|bin0|sets|C|n": {
-     "native": 405,
+     "native": 455,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 405,
-      "2,1": 405
+      "2,0": 455,
+      "2,1": 455
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 216
+     "pairsReached": 222
     },
     "sens|bins|bin0|sets|C|days": {
-     "native": 126,
+     "native": 139,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 126,
-      "2,1": 126
+      "2,0": 139,
+      "2,1": 139
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 216
+     "pairsReached": 222
     },
     "sens|bins|bin0|sets|C|median": {
      "native": 0.0,
@@ -5121,19 +5099,19 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 216
+     "pairsReached": 222
     },
     "sens|bins|bin0|sets|C|p25": {
-     "native": -1.0,
+     "native": 0.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
+      "2,0": 0.0,
       "2,1": 0.0
      },
-     "b": 0.5,
-     "signedMeanChange": 0.5,
-     "flag": true,
-     "pairsReached": 216
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false,
+     "pairsReached": 222
     },
     "sens|bins|bin0|sets|C|p75": {
      "native": 0.0,
@@ -5145,31 +5123,31 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 216
+     "pairsReached": 222
     },
     "sens|bins|bin0|sets|B|n": {
-     "native": 350,
+     "native": 391,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 350,
-      "2,1": 350
+      "2,0": 391,
+      "2,1": 391
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 185
+     "pairsReached": 191
     },
     "sens|bins|bin0|sets|B|days": {
-     "native": 119,
+     "native": 132,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 119,
-      "2,1": 119
+      "2,0": 132,
+      "2,1": 132
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 185
+     "pairsReached": 191
     },
     "sens|bins|bin0|sets|B|median": {
      "native": 0.0,
@@ -5181,7 +5159,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 185
+     "pairsReached": 191
     },
     "sens|bins|bin0|sets|B|p25": {
      "native": 0.0,
@@ -5193,7 +5171,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 185
+     "pairsReached": 191
     },
     "sens|bins|bin0|sets|B|p75": {
      "native": 0.0,
@@ -5205,25 +5183,25 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 185
+     "pairsReached": 191
     },
     "sens|bins|bin0|pairsChangedVsPrimary": {
-     "native": 137,
+     "native": 147,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 141,
-      "2,1": 135
+      "2,0": 151,
+      "2,1": 144
      },
-     "b": 3.0,
-     "signedMeanChange": 1.0,
+     "b": 3.5,
+     "signedMeanChange": 0.5,
      "flag": null
     },
     "sens|bins|bin0|pairsInBinWithBoth": {
-     "native": 427,
+     "native": 477,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 427,
-      "2,1": 427
+      "2,0": 477,
+      "2,1": 477
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -5252,28 +5230,28 @@
      "flag": null
     },
     "sens|bins|bin1|sets|A|n": {
-     "native": 120,
+     "native": 132,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 120,
-      "2,1": 120
+      "2,0": 132,
+      "2,1": 132
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 71
+     "pairsReached": 73
     },
     "sens|bins|bin1|sets|A|days": {
-     "native": 77,
+     "native": 82,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 77,
-      "2,1": 77
+      "2,0": 82,
+      "2,1": 82
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 71
+     "pairsReached": 73
     },
     "sens|bins|bin1|sets|A|median": {
      "native": -2.0,
@@ -5285,19 +5263,19 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 71
+     "pairsReached": 73
     },
     "sens|bins|bin1|sets|A|p25": {
-     "native": -2.25,
+     "native": -3.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -2.25,
-      "2,1": -2.25
+      "2,0": -3.0,
+      "2,1": -3.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 71
+     "pairsReached": 73
     },
     "sens|bins|bin1|sets|A|p75": {
      "native": -1.0,
@@ -5309,31 +5287,31 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 71
+     "pairsReached": 73
     },
     "sens|bins|bin1|sets|C|n": {
-     "native": 106,
+     "native": 118,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 106,
-      "2,1": 106
+      "2,0": 118,
+      "2,1": 118
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 65
+     "pairsReached": 67
     },
     "sens|bins|bin1|sets|C|days": {
-     "native": 73,
+     "native": 78,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 73,
-      "2,1": 73
+      "2,0": 78,
+      "2,1": 78
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 65
+     "pairsReached": 67
     },
     "sens|bins|bin1|sets|C|median": {
      "native": -2.0,
@@ -5345,7 +5323,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 65
+     "pairsReached": 67
     },
     "sens|bins|bin1|sets|C|p25": {
      "native": -3.0,
@@ -5357,7 +5335,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 65
+     "pairsReached": 67
     },
     "sens|bins|bin1|sets|C|p75": {
      "native": -1.0,
@@ -5369,31 +5347,31 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 65
+     "pairsReached": 67
     },
     "sens|bins|bin1|sets|B|n": {
-     "native": 86,
+     "native": 96,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 86,
-      "2,1": 86
+      "2,0": 96,
+      "2,1": 96
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 52
+     "pairsReached": 54
     },
     "sens|bins|bin1|sets|B|days": {
-     "native": 59,
+     "native": 64,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 59,
-      "2,1": 59
+      "2,0": 64,
+      "2,1": 64
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 52
+     "pairsReached": 54
     },
     "sens|bins|bin1|sets|B|median": {
      "native": -2.0,
@@ -5405,19 +5383,19 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 52
+     "pairsReached": 54
     },
     "sens|bins|bin1|sets|B|p25": {
-     "native": -2.75,
+     "native": -3.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -2.75,
-      "2,1": -2.75
+      "2,0": -3.0,
+      "2,1": -3.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 52
+     "pairsReached": 54
     },
     "sens|bins|bin1|sets|B|p75": {
      "native": -1.0,
@@ -5429,25 +5407,25 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 52
+     "pairsReached": 54
     },
     "sens|bins|bin1|pairsChangedVsPrimary": {
-     "native": 45,
+     "native": 46,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 50,
-      "2,1": 44
+      "2,0": 51,
+      "2,1": 46
      },
-     "b": 3.0,
-     "signedMeanChange": 2.0,
+     "b": 2.5,
+     "signedMeanChange": 2.5,
      "flag": null
     },
     "sens|bins|bin1|pairsInBinWithBoth": {
-     "native": 120,
+     "native": 132,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 120,
-      "2,1": 120
+      "2,0": 132,
+      "2,1": 132
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -5476,11 +5454,11 @@
      "flag": null
     },
     "sens|bins|bin3|sets|A|n": {
-     "native": 49,
+     "native": 50,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 49,
-      "2,1": 49
+      "2,0": 50,
+      "2,1": 50
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -5488,11 +5466,11 @@
      "pairsReached": 33
     },
     "sens|bins|bin3|sets|A|days": {
-     "native": 43,
+     "native": 44,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 43,
-      "2,1": 43
+      "2,0": 44,
+      "2,1": 44
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -5524,11 +5502,11 @@
      "pairsReached": 33
     },
     "sens|bins|bin3|sets|A|p75": {
-     "native": -1.0,
+     "native": -0.25,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
-      "2,1": -1.0
+      "2,0": -0.25,
+      "2,1": -0.25
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -5656,22 +5634,22 @@
      "pairsReached": 27
     },
     "sens|bins|bin3|pairsChangedVsPrimary": {
-     "native": 13,
+     "native": 14,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 12,
-      "2,1": 18
+      "2,0": 13,
+      "2,1": 19
      },
      "b": 3.0,
      "signedMeanChange": 2.0,
      "flag": null
     },
     "sens|bins|bin3|pairsInBinWithBoth": {
-     "native": 49,
+     "native": 50,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 49,
-      "2,1": 49
+      "2,0": 50,
+      "2,1": 50
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -5700,28 +5678,28 @@
      "flag": null
     },
     "sens|bins|bin6|sets|A|n": {
-     "native": 80,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 80,
-      "2,1": 80
+      "2,0": 91,
+      "2,1": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 32
+     "pairsReached": 35
     },
     "sens|bins|bin6|sets|A|days": {
-     "native": 61,
+     "native": 71,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 61,
-      "2,1": 61
+      "2,0": 71,
+      "2,1": 71
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 32
+     "pairsReached": 35
     },
     "sens|bins|bin6|sets|A|median": {
      "native": -10.0,
@@ -5733,7 +5711,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 32
+     "pairsReached": 35
     },
     "sens|bins|bin6|sets|A|p25": {
      "native": -16.0,
@@ -5745,43 +5723,43 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 32
+     "pairsReached": 35
     },
     "sens|bins|bin6|sets|A|p75": {
-     "native": -1.0,
+     "native": -1.5,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -1.0,
-      "2,1": -1.0
+      "2,0": -1.5,
+      "2,1": -1.5
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 32
+     "pairsReached": 35
     },
     "sens|bins|bin6|sets|C|n": {
-     "native": 58,
+     "native": 68,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 58,
-      "2,1": 58
+      "2,0": 68,
+      "2,1": 68
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 22
+     "pairsReached": 24
     },
     "sens|bins|bin6|sets|C|days": {
-     "native": 51,
+     "native": 60,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 51,
-      "2,1": 51
+      "2,0": 60,
+      "2,1": 60
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 22
+     "pairsReached": 24
     },
     "sens|bins|bin6|sets|C|median": {
      "native": -12.0,
@@ -5793,7 +5771,7 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 22
+     "pairsReached": 24
     },
     "sens|bins|bin6|sets|C|p25": {
      "native": -17.0,
@@ -5805,43 +5783,43 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 22
+     "pairsReached": 24
     },
     "sens|bins|bin6|sets|C|p75": {
-     "native": -5.75,
+     "native": -6.5,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -5.75,
-      "2,1": -5.75
+      "2,0": -6.5,
+      "2,1": -6.5
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 22
+     "pairsReached": 24
     },
     "sens|bins|bin6|sets|B|n": {
-     "native": 43,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 43,
-      "2,1": 43
+      "2,0": 51,
+      "2,1": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 17
+     "pairsReached": 19
     },
     "sens|bins|bin6|sets|B|days": {
-     "native": 38,
+     "native": 45,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 38,
-      "2,1": 38
+      "2,0": 45,
+      "2,1": 45
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 17
+     "pairsReached": 19
     },
     "sens|bins|bin6|sets|B|median": {
      "native": -12.0,
@@ -5853,49 +5831,49 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 17
+     "pairsReached": 19
     },
     "sens|bins|bin6|sets|B|p25": {
-     "native": -16.5,
+     "native": -17.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -16.5,
-      "2,1": -16.5
+      "2,0": -17.0,
+      "2,1": -17.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 17
+     "pairsReached": 19
     },
     "sens|bins|bin6|sets|B|p75": {
-     "native": -5.0,
+     "native": -6.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -5.0,
-      "2,1": -5.0
+      "2,0": -6.0,
+      "2,1": -6.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 17
+     "pairsReached": 19
     },
     "sens|bins|bin6|pairsChangedVsPrimary": {
-     "native": 23,
+     "native": 25,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 24,
-      "2,1": 24
+      "2,0": 26,
+      "2,1": 26
      },
      "b": 1.0,
      "signedMeanChange": 1.0,
      "flag": null
     },
     "sens|bins|bin6|pairsInBinWithBoth": {
-     "native": 80,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 80,
-      "2,1": 80
+      "2,0": 91,
+      "2,1": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -5924,40 +5902,40 @@
      "flag": null
     },
     "sens|bins|bin12|sets|A|n": {
-     "native": 83,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 83,
-      "2,1": 83
+      "2,0": 91,
+      "2,1": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 48
+     "pairsReached": 49
     },
     "sens|bins|bin12|sets|A|days": {
-     "native": 83,
+     "native": 89,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 83,
-      "2,1": 83
+      "2,0": 89,
+      "2,1": 89
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 48
+     "pairsReached": 49
     },
     "sens|bins|bin12|sets|A|median": {
-     "native": -15.0,
+     "native": -14.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -15.0,
+      "2,0": -14.0,
       "2,1": -14.0
      },
-     "b": 0.5,
-     "signedMeanChange": 0.5,
-     "flag": true,
-     "pairsReached": 48
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "flag": false,
+     "pairsReached": 49
     },
     "sens|bins|bin12|sets|A|p25": {
      "native": -18.0,
@@ -5969,26 +5947,26 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 48
+     "pairsReached": 49
     },
     "sens|bins|bin12|sets|A|p75": {
-     "native": -10.5,
+     "native": -10.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -10.5,
-      "2,1": -10.5
+      "2,0": -10.0,
+      "2,1": -10.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 48
+     "pairsReached": 49
     },
     "sens|bins|bin12|sets|C|n": {
-     "native": 59,
+     "native": 64,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 59,
-      "2,1": 59
+      "2,0": 64,
+      "2,1": 64
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -5996,11 +5974,11 @@
      "pairsReached": 38
     },
     "sens|bins|bin12|sets|C|days": {
-     "native": 59,
+     "native": 64,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 59,
-      "2,1": 59
+      "2,0": 64,
+      "2,1": 64
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -6044,11 +6022,11 @@
      "pairsReached": 38
     },
     "sens|bins|bin12|sets|B|n": {
-     "native": 47,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47
+      "2,0": 51,
+      "2,1": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -6056,11 +6034,11 @@
      "pairsReached": 32
     },
     "sens|bins|bin12|sets|B|days": {
-     "native": 47,
+     "native": 51,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47
+      "2,0": 51,
+      "2,1": 51
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -6092,11 +6070,11 @@
      "pairsReached": 32
     },
     "sens|bins|bin12|sets|B|p75": {
-     "native": -12.5,
+     "native": -12.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -12.5,
-      "2,1": -12.5
+      "2,0": -12.0,
+      "2,1": -12.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -6115,11 +6093,11 @@
      "flag": null
     },
     "sens|bins|bin12|pairsInBinWithBoth": {
-     "native": 83,
+     "native": 91,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 83,
-      "2,1": 83
+      "2,0": 91,
+      "2,1": 91
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -6197,40 +6175,40 @@
      "pairsReached": 21
     },
     "sens|bins|bin24|sets|C|n": {
-     "native": 14,
+     "native": 13,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 14,
-      "2,1": 14
+      "2,0": 13,
+      "2,1": 13
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 11
+     "pairsReached": 10
     },
     "sens|bins|bin24|sets|C|days": {
-     "native": 14,
+     "native": 13,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 14,
-      "2,1": 14
+      "2,0": 13,
+      "2,1": 13
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": null,
-     "pairsReached": 11
+     "pairsReached": 10
     },
     "sens|bins|bin24|sets|C|median": {
-     "native": -12.5,
+     "native": -12.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -12.5,
-      "2,1": -12.5
+      "2,0": -12.0,
+      "2,1": -12.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 11
+     "pairsReached": 10
     },
     "sens|bins|bin24|sets|C|p25": {
      "native": -15.0,
@@ -6242,19 +6220,19 @@
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 11
+     "pairsReached": 10
     },
     "sens|bins|bin24|sets|C|p75": {
-     "native": -11.25,
+     "native": -11.0,
      "kind": "temperature",
      "perVariant": {
-      "2,0": -11.25,
-      "2,1": -11.25
+      "2,0": -11.0,
+      "2,1": -11.0
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
      "flag": false,
-     "pairsReached": 11
+     "pairsReached": 10
     },
     "sens|bins|bin24|sets|B|n": {
      "native": 10,
@@ -6343,28 +6321,28 @@
    "diagnostics": {
     "2,0": {
      "pairComposition": {
-      "bothInStratum": 420,
-      "mixed": 12,
-      "neither": 353,
+      "bothInStratum": 422,
+      "mixed": 22,
+      "neither": 423,
       "pairsLost": 0
      },
-     "nShadowHits": 426,
-     "nPairs": 785,
-     "nPairsNative": 785,
+     "nShadowHits": 433,
+     "nPairs": 867,
+     "nPairsNative": 867,
      "identityMisses": [],
      "lostDrives": [],
      "nLostDrives": 0,
      "endpointChangeHistogram": {
       "pm_start": {
-       "0": 426
+       "0": 433
       },
       "pm_end": {
-       "0": 378,
+       "0": 384,
        "-1": 20,
        "3": 7,
        "-2": 2,
        "-3": 5,
-       "1": 10,
+       "1": 11,
        "2": 4
       }
      },
@@ -6376,35 +6354,35 @@
      "lastSecondShiftS": {
       "median": 0.0,
       "p95": 16.0,
-      "max": 19.0
+      "max": 24.0
      },
-     "pairsDeltaChanged": 48
+     "pairsDeltaChanged": 49
     },
     "2,1": {
      "pairComposition": {
-      "bothInStratum": 420,
-      "mixed": 12,
-      "neither": 353,
+      "bothInStratum": 422,
+      "mixed": 22,
+      "neither": 423,
       "pairsLost": 0
      },
-     "nShadowHits": 426,
-     "nPairs": 785,
-     "nPairsNative": 785,
+     "nShadowHits": 433,
+     "nPairs": 867,
+     "nPairsNative": 867,
      "identityMisses": [],
      "lostDrives": [],
      "nLostDrives": 0,
      "endpointChangeHistogram": {
       "pm_start": {
-       "0": 312,
+       "0": 316,
        "2": 9,
        "-3": 13,
-       "-1": 33,
+       "-1": 35,
        "3": 9,
-       "1": 43,
+       "1": 44,
        "-2": 7
       },
       "pm_end": {
-       "0": 376,
+       "0": 383,
        "-2": 5,
        "2": 6,
        "-1": 14,
@@ -6414,8 +6392,8 @@
       }
      },
      "firstSecondShiftS": {
-      "median": 5.0,
-      "p95": 19.0,
+      "median": 6.0,
+      "p95": 19.399999999999977,
       "max": 42.0
      },
      "lastSecondShiftS": {
@@ -6423,17 +6401,13 @@
       "p95": 16.0,
       "max": 160.0
      },
-     "pairsDeltaChanged": 147
+     "pairsDeltaChanged": 150
     }
    },
    "flagged": [
-    "bins|bin1|sets|A|p25",
-    "bins|bin1|sets|C|p25",
-    "bins|bin3|sets|A|p75",
+    "bins|bin1|sets|B|p75",
     "bins|bin12|sets|C|median",
-    "sens|bins|bin0|sets|A|p25",
-    "sens|bins|bin0|sets|C|p25",
-    "sens|bins|bin12|sets|A|median"
+    "bins|bin24|sets|C|p25"
    ]
   }
  },
@@ -6442,7 +6416,7 @@
    "passed": true,
    "leafMisses": [],
    "sidecarColumnMisses": [],
-   "nPairs": 785
+   "nPairs": 867
   },
   "G1": {
    "passed": true,
@@ -6451,41 +6425,47 @@
   "controls": {
    "passed": true,
    "before": {
-    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
-    "rawDir": "93abc455611f1d3a5fd1173f50f40b7262848aa04c022cf6195e9aaa1ffaf10b",
-    "sidecarSha256": "768394852c2ebff32e58c1c11fad1cadaa27cbf8c46429c9060a9641cd445336"
+    "masterMd5": "68d1189870cf86c8155ce248af29a465",
+    "rawDir": "59239ad4e593d9d8dd35979e4c93e51c71da07127622c4a7717c6c2b1bb8a72a",
+    "sidecarSha256": "ca9032e16ee1b40d8db1bb7ac1bcf67c3d21550969d586e7f2bc91263f65b6cf"
    },
    "after": {
-    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
-    "rawDir": "93abc455611f1d3a5fd1173f50f40b7262848aa04c022cf6195e9aaa1ffaf10b",
-    "sidecarSha256": "768394852c2ebff32e58c1c11fad1cadaa27cbf8c46429c9060a9641cd445336"
+    "masterMd5": "68d1189870cf86c8155ce248af29a465",
+    "rawDir": "59239ad4e593d9d8dd35979e4c93e51c71da07127622c4a7717c6c2b1bb8a72a",
+    "sidecarSha256": "ca9032e16ee1b40d8db1bb7ac1bcf67c3d21550969d586e7f2bc91263f65b6cf"
    }
   },
-  "cadenceRegimeSha256": "3d56d421c5ec5b43b4cf6ec94827f9404f4d03a777871f1672af46dd60ceb00d"
+  "cadenceRegimeSha256": "1c8f753e1daa29af1404c0d6ac7ae77829e250bd4938332b723cda4b05f80931"
  },
  "escalate": [
   {
    "stratum": "fast",
-   "leaf": "bins|bin1|sets|C|median",
+   "leaf": "bins|bin1|sets|A|median",
    "variant": "3,1",
    "reason": "supported cell median/quartile moves >= 1 C"
   },
   {
    "stratum": "fast",
-   "leaf": "bins|bin3|sets|A|median",
-   "variant": "2,0",
+   "leaf": "bins|bin1|sets|B|median",
+   "variant": "3,1",
    "reason": "supported cell median/quartile moves >= 1 C"
   },
   {
    "stratum": "fast",
-   "leaf": "bins|bin3|sets|A|median",
+   "leaf": "bins|bin1|sets|B|p25",
+   "variant": "3,1",
+   "reason": "supported cell median/quartile moves >= 1 C"
+  },
+  {
+   "stratum": "fast",
+   "leaf": "bins|bin1|sets|B|p75",
    "variant": "2,1",
    "reason": "supported cell median/quartile moves >= 1 C"
   },
   {
    "stratum": "fast",
-   "leaf": "bins|bin3|sets|A|median",
-   "variant": "3,1",
+   "leaf": "bins|bin1|sets|B|p75",
+   "variant": "3,0",
    "reason": "supported cell median/quartile moves >= 1 C"
   },
   {
@@ -6502,56 +6482,26 @@
   },
   {
    "stratum": "fast",
-   "leaf": "bins|bin6|sets|A|p75",
-   "variant": "2,1",
+   "leaf": "bins|bin6|sets|A|median",
+   "variant": "2,0",
    "reason": "supported cell median/quartile moves >= 1 C"
   },
   {
    "stratum": "fast",
-   "leaf": "bins|bin6|sets|A|p75",
-   "variant": "3,2",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
-   "stratum": "fast",
-   "leaf": "bins|bin6|sets|B|median",
+   "leaf": "bins|bin6|sets|A|median",
    "variant": "3,0",
    "reason": "supported cell median/quartile moves >= 1 C"
   },
   {
    "stratum": "fast",
-   "leaf": "bins|bin6|sets|B|median",
-   "variant": "3,2",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
-   "stratum": "fast",
-   "leaf": "bins|bin6|sets|B|p75",
-   "variant": "3,2",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
-   "stratum": "fast",
-   "leaf": "bins|bin12|sets|A|median",
+   "leaf": "bins|bin12|sets|A|p25",
    "variant": "2,1",
    "reason": "supported cell median/quartile moves >= 1 C"
   },
   {
    "stratum": "fast",
-   "leaf": "bins|bin12|sets|A|median",
+   "leaf": "bins|bin12|sets|A|p25",
    "variant": "3,1",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
-   "stratum": "fast",
-   "leaf": "bins|bin12|sets|A|median",
-   "variant": "3,2",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
-   "stratum": "fast",
-   "leaf": "bins|bin12|sets|A|p75",
-   "variant": "3,0",
    "reason": "supported cell median/quartile moves >= 1 C"
   },
   {
@@ -6561,49 +6511,13 @@
    "reason": "supported cell median/quartile moves >= 1 C"
   },
   {
-   "stratum": "fast",
-   "leaf": "sens|bins|bin1|sets|C|p25",
-   "variant": "3,1",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
-   "stratum": "fast",
-   "leaf": "sens|bins|bin6|sets|B|median",
-   "variant": "3,2",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
    "stratum": "slow",
-   "leaf": "bins|bin3|sets|A|p75",
-   "variant": "2,1",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
-   "stratum": "slow",
-   "leaf": "bins|bin12|sets|C|median",
-   "variant": "2,0",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
-   "stratum": "slow",
-   "leaf": "sens|bins|bin0|sets|A|p25",
-   "variant": "2,1",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
-   "stratum": "slow",
-   "leaf": "sens|bins|bin0|sets|C|p25",
-   "variant": "2,1",
-   "reason": "supported cell median/quartile moves >= 1 C"
-  },
-  {
-   "stratum": "slow",
-   "leaf": "sens|bins|bin12|sets|A|median",
+   "leaf": "bins|bin1|sets|B|p75",
    "variant": "2,1",
    "reason": "supported cell median/quartile moves >= 1 C"
   }
  ],
  "timing": {
-  "seconds": 2671
+  "seconds": 2492
  }
 }

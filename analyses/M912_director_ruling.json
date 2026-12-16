@@ -1,0 +1,34 @@
+{
+ "milestone": "M912",
+ "role": "research-director brief recorded as returned (model output; Andrii asked in chat on 2026-12-16 for these rulings, no sign-off needed: nothing displayed, no article figure)",
+ "q1_heatSoakDecimationBrackets": {
+  "decision": "revise",
+  "meaning": "Recompute of all three brackets on 878 (68d11898) is ruled IN as one new-analysis milestone. Only the pins move; method, variants (fast {2,3}, slow {2}) and thresholds unchanged. Resolution sensitivities on data already seen, never a gate.",
+  "limits": ["partial and payload-only, not displayed", "lower-bound caveat of M751 inherited", "a bracket cannot change a displayed verdict word"],
+  "language": ["decimation resolution bracket (partial), 878-drive basis, master 68d11898, sensitivity on data already seen", "never corrected, validated, confirmed or measured"],
+  "conditions": [
+   "spec addendum is enough: pin table old->new with sha256, method unchanged, tool shas unchanged",
+   "forced order gap -> delta -> carryover; gap and delta tools read analyses/M909_rerun and M909_cloud_gaps_878.csv, never M837 files (order of runs adjusted in analyses/M912_spec.md section 2: the tools make delta first)",
+   "gap tool native run must reproduce the registered M909_rerun result byte-exact, else stop",
+   "splice all three leaves together; MD5 68d11898 before and after; old and new hashes in the CHANGELOG",
+   "scoped blind audit: 6-12 h set C/C1 bracket, one cell per tool, pin provenance",
+   "6-12 h C cell: report whether the bracket crosses 5 pp or 0; if it does, payload flag 'verdict word resolution-sensitive', shown word 'small' unchanged"
+  ],
+  "escalation": ["a bracket crosses a verdict threshold or 0 where the 796 bracket did not", "a registered point is not reproduced", "a tool needs a code change beyond the paths"],
+  "stop_rule": "after the splice and the audit pass, or at the first escalation trigger",
+  "needs_andrii_signoff": false
+ },
+ "q2_allYearModelUsageMix": {
+  "decision": "downgrade_to_sensitivity",
+  "meaning": "Wait. M852 Rev 8 is frozen: build and first result wait for the winter ingestion and a fixed month support table. Re-pinning allyear_mix.py now would produce a new model result outside the freeze.",
+  "allowed_now": ["the basis disclosure already ruled in M909", "record in docs/open_items.md section 0 as WAITS: M852 winter build"],
+  "not_allowed": ["re-pin", "preview month support table", "reading any mix output on 878"]
+ },
+ "q3_cloudCrossChecksX2": {
+  "decision": "revise",
+  "meaning": "X2 cannot be refreshed alone: under the M830 one-basis rule X1, X2 and X4 move together; X3 stays under its M842 stage.",
+  "requirements": ["an M766 registered re-run on 68d11898 (none exists)", "M730: the retest may be promoted only if it came from the registered tool and spec sha unchanged, run as a registered re-run; otherwise re-run it", "M739: analyses/M909_cloud_monthly/M739_unlogged_exposure.json", "a delta record per note; any value outside its previous interval escalates", "scoped blind audit of the three pins and one value per note", "the 796 files stay frozen on disk"],
+  "worth_now": "low (auxiliary notes, not displayed as a figure); before the winter ingestion only if capacity allows, otherwise at that ingestion with a no-new-drive control step"
+ },
+ "recommendedOrder": ["Q1 brackets now (clears the carried basis so the winter deltas are attributable to new data)", "Q3 X1/X2/X4 together as a separate milestone before or at the winter ingestion", "Q2 only in the M852 winter build"]
+}

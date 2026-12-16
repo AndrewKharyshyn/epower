@@ -59,8 +59,9 @@ assert '"--join-gap"' in src and 'default="utc"' in src and 'choices=("utc", "na
 # committed payload (Director condition, M904): the carried decimation-bracket leaves are byte-unchanged and the M887 leaf carries its basis label; the re-spliced blocks changed only in the 24 h+ cells
 A = json.load(open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8"))
 hh = lambda o: hashlib.sha256(json.dumps(o, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
-assert hh(A["heatSoakGapSensitivity"]["decimationBracket"]) == "d73e690b02e36aab166fee900d23b074e04c1f195b424b0cba6b539b56aae90f", "the M887 decimationBracket leaf must stay byte-unchanged (not recomputed at M904)"
-assert hh(A["heatSoakDelta"]["decimationBracket"]) == "9327debce48a1976f2c28631c8bb2d96a02727784b83f200283c8d822040fc9d", "the M881 decimationBracket leaf of heatSoakDelta must stay byte-unchanged (not recomputed at M904)"
-assert "M837 result (naive pair join" in A["heatSoakGapSensitivity"]["notes"]["decimationBracket"] and "not recomputed at M904" in A["heatSoakGapSensitivity"]["notes"]["decimationBracket"]
+# M912: the three heat-soak decimation leaves were recomputed on the 878-drive master (M904 had pinned their byte hashes as unchanged); they now carry the live master MD5 in their own basis
+_live = hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest()
+assert A["heatSoakGapSensitivity"]["decimationBracket"]["basis"]["masterMd5"] == _live and A["heatSoakDelta"]["decimationBracket"]["basis"]["masterMd5"] == _live and A["heatSoakCarryover"]["decimationBracket"]["basis"]["masterMd5"] == _live, "M912: the three bracket leaves must carry the live master MD5"
+assert "recomputed at M912" in A["heatSoakGapSensitivity"]["notes"]["decimationBracket"]
 assert A["heatSoakGapSensitivity"]["staleness"]["refreshedAt"] == "M909" and "UTC (DST-aware" in A["heatSoakGapSensitivity"]["notes"]["join"]
 print("OK test_m904_dst_join: UTC gap known answers, DST pair joins only under utc, ambiguous hour STOPs, naive gapH restored, join_classes / build_pairs source unchanged")
