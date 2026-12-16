@@ -1,0 +1,96 @@
+﻿{"milestone":"M909","role":"blind reproduction by analytical-auditor (briefs recorded as written; scripts in audit/tmp)","pairsAndMedians":{
+ "claim": "M909 heat-soak carryover, 6-12 h bin, pairs with ambient",
+ "method": "blind; own script audit/tmp/m909_blind.py",
+ "reproduced": {
+  "A": {
+   "n": 84,
+   "days": 67,
+   "median": 0.3283
+  },
+  "B": {
+   "n": 46,
+   "days": 41,
+   "median": 0.2718,
+   "shift_pp": 5.65
+  },
+  "C_driving_observed_only": {
+   "n": 64,
+   "days": 58,
+   "median": 0.2849,
+   "shift_pp": 4.34
+  },
+  "C_alt_excl_driving_and_odometer_only": {
+   "n": 63,
+   "days": 57,
+   "median": 0.2841,
+   "shift_pp": 4.42
+  }
+ },
+ "claimed": {
+  "A": [
+   84,
+   null,
+   0.3291
+  ],
+  "B": [
+   46,
+   41,
+   0.2753,
+   5.39
+  ],
+  "C": [
+   63,
+   57,
+   0.2857,
+   4.34
+  ]
+ },
+ "exact": [
+  "A n=84",
+  "B n=46",
+  "B days=41",
+  "C-alt n=63 and days=57 (only if odometer_increase_only also excluded)"
+ ],
+ "diffs": {
+  "A_median": -0.0008,
+  "B_median": -0.0035,
+  "B_shift_pp": "+0.26",
+  "C_median_(spec def)": -0.0008,
+  "C_n": "+1 (64 vs 63) under stated definition",
+  "C_days": "+1"
+ },
+ "agrees": "within ~0.4 pp on medians; counts match except C by 1 pair",
+ "assumptions": [
+  "pack temp = mean of 4 HV Battery Temperature Sensors (intake air excluded); sensors polled sparsely so last/first valid reading per sensor used (clock-second grid, per-sensor last/first valid then mean). Variants: ffill+bfill grid gives A 0.3243, B 0.2777; first element of ambient list used (second element: A 0.3249, B 0.2805)",
+  "ambient = ambientByDrive of next drive, [0] of list or int",
+  "bin 6<=gap_h<12 from gap table, export_break dropped, pairs with T_end-ambient<=0 dropped (needed to reach n=84; without it n=90, A 0.3283 same median but B n=51)",
+  "filenames normalized across 2 raw naming styles"
+ ],
+ "concerns": [
+  "Claimed C n=63 conflicts with stated definition (driving_observed only gives 64); matches only if odometer_increase_only pair (1 pair, 2026-09-30_08-08-32) also excluded",
+  "Denominator-positive filter is not in the stated definition; 6 pairs with T_end<=ambient give negative/unstable ratios and must be disclosed",
+  "Medians sensitive to temp-sampling choice by ~0.4-0.9 pp"
+ ],
+ "verdict": "accept with disclosure"
+},"intervalA_minus_C_6to12h":{
+ "n_A": 84,
+ "n_C": 63,
+ "days_C": 57,
+ "point_pp": 4.42,
+ "default_rng": {
+  "ci95": [
+   1.36,
+   8.89
+  ],
+  "draws": 4000,
+  "lower_gt0": true
+ },
+ "RandomState": {
+  "ci95": [
+   1.38,
+   8.89
+  ],
+  "draws": 4000,
+  "lower_gt0": true
+ }
+},"note":"interval upper endpoint reproduced 8.89 vs 10.04 claimed; lower endpoint 1.36-1.38 vs 1.32, above 0 (Director condition met); the point 4.42 vs 4.34 reflects the C definition (class D includes odometer_increase_only)"}

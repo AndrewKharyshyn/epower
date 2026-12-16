@@ -62,5 +62,5 @@ hh = lambda o: hashlib.sha256(json.dumps(o, sort_keys=True, ensure_ascii=False).
 assert hh(A["heatSoakGapSensitivity"]["decimationBracket"]) == "d73e690b02e36aab166fee900d23b074e04c1f195b424b0cba6b539b56aae90f", "the M887 decimationBracket leaf must stay byte-unchanged (not recomputed at M904)"
 assert hh(A["heatSoakDelta"]["decimationBracket"]) == "9327debce48a1976f2c28631c8bb2d96a02727784b83f200283c8d822040fc9d", "the M881 decimationBracket leaf of heatSoakDelta must stay byte-unchanged (not recomputed at M904)"
 assert "M837 result (naive pair join" in A["heatSoakGapSensitivity"]["notes"]["decimationBracket"] and "not recomputed at M904" in A["heatSoakGapSensitivity"]["notes"]["decimationBracket"]
-assert A["heatSoakGapSensitivity"]["staleness"]["refreshedAt"] == "M904" and "UTC (DST-aware" in A["heatSoakGapSensitivity"]["notes"]["join"]
+assert A["heatSoakGapSensitivity"]["staleness"]["refreshedAt"] == "M909" and "UTC (DST-aware" in A["heatSoakGapSensitivity"]["notes"]["join"]
 print("OK test_m904_dst_join: UTC gap known answers, DST pair joins only under utc, ambiguous hour STOPs, naive gapH restored, join_classes / build_pairs source unchanged")

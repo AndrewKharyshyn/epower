@@ -1,31 +1,13 @@
 {
- "nPreviousLeaves": 490291,
- "nLost": 586,
+ "nPreviousLeaves": 505940,
+ "nLost": 10,
  "expectedByRule": {
-  "m608-coldCandidates-nAtSharedEndpoint": 2,
-  "m608-heatSoak-lodo-k10": 1,
-  "m908-carryover-lodo-ack": 1,
-  "m578-carryover-lodo-k10": 1,
-  "m463-me-attempts": 3,
-  "m463-me-refit-attempts": 3,
-  "m908-auxLoad-omitted-ack": 3,
-  "m908-stamp-computedAtNote": 1,
-  "m908-betweenDrive-labels-ack": 1,
-  "m721-bms-cell-reason": 16,
-  "m827-bms-degenerate-shrunk": 3,
-  "m908-earlyLate-ahalves-ack": 1,
-  "m908-powerfade-specs-ack": 1,
-  "m466-regen-narrative-thin": 5,
-  "m466-regen-row-ciSuppressed": 10,
-  "m827-regen-display-temperature-dropped-groups": 1,
-  "m608-ladder-differing-shrunk": 132,
-  "m463-handoff-modal": 1,
-  "m908-seasonal-staleness-ack": 1,
-  "m608-trendslope-excluding-moved": 2,
-  "m908-ttt-reason-ack": 1,
-  "m908-socbandslinked-ack": 1,
-  "m908-regenCompiled-ack": 183,
-  "m908-bmsComposite-ack": 212
+  "m909-stamp-declared": 2,
+  "m909-stamp-upstream": 2,
+  "m834-stamp-carried-to-computed-carriedForward": 2,
+  "m834-stamp-carried-to-computed-basisNDrives": 2,
+  "m909-stamp-4": 1,
+  "m909-stamp-5": 1
  },
  "nUnexpected": 0,
  "unexpected": [],
@@ -181,6 +163,10 @@
   "m908-seasonal-staleness-ack",
   "m908-ttt-reason-ack",
   "m908-socbandslinked-ack",
-  "m908-stamp-computedAtNote"
+  "m908-stamp-computedAtNote",
+  "m909-stamp-declared",
+  "m909-stamp-upstream",
+  "m909-stamp-4",
+  "m909-stamp-5"
  ]
 }

@@ -5,6 +5,7 @@ const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
+// M909: overview, distribution and thermal digit-masked pins re-pinned (HEAD pins reproduced exactly from the HEAD build first; non-digit text difference: master hash strings, the M909 basis wording and one verdict word of the heat-soak gap sensitivity; analyses/M909_spec.md).
 // M908: every digit-masked pin re-pinned after the 82-drive December batch (the 50 HEAD pins were reproduced exactly from the HEAD build text before re-pinning; the non-digit text difference is data-bound: rolling month axes, chart legend rows and series that appear with the supported cold cohort, the thin-month label that vanished, generated status words; no new section or sentence wording). M904: thermal re-pinned (basis sentence of the heat-soak gap sensitivity block after the DST-aware pair join; analyses/M904_spec.md Rev 2).
 // M872 (M856): charts, thermal, records re-pinned (compiled-view labels; default views unchanged).
 // M855: overview, fuel, distribution, highway vs city, thermal, health re-pinned after display-only chart wording and legend edits (recomputed from the current build text).
@@ -18,11 +19,11 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M838 (D2): thermal pins re-pinned (heat-soak gap sensitivity recomputed on the 796-drive corpus, analyses/M837_spec.md D2); M837 (D1): thermal pins re-pinned (peak-convention disclosure on the 796-drive master, analyses/M837_spec.md D1); M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
-  "all": "0aa4802b31fe4da0c436cbddd663a2ca3d76a4789282a5b8f82f0b45be77c571",
-  "warm": "3754694c4f80f6a14a4f4781d7e9c09cfbff6b62cefdb669d54eb134f97f857c",
-  "shoulder": "5942ad27599780795b8a13c5cc0cd6efe83b3e4746c3b07a839893055ad26f36",
-  "cold": "9286ab56d36094d7b9894e195b15a7746f88c1bea64dd1dc5f6da77b006ada71",
-  "compare": "6cff5b8d787b14915e25af371db69575828467100935f7e79ce0e52f55e7f77f"
+  "all": "4a679e2352d79dc91ee5cd6decb0fb0bf56f9fa457af57707fc19f073445cac1",
+  "warm": "9600231896ac30f6e5f6813f01ee48ac240258c4da596617ad5fc50a9408db79",
+  "shoulder": "e264d2382e955c1f69c78fd9e2b90483134eb0e308be91bf9856561b43352310",
+  "cold": "ea140f06f0bb1500986e20450acae9e7b915157077ed097519af4b3f29666d68",
+  "compare": "821bc4ab2510f49f28f33aaa8cfc3683cedeca212c471e5377e82a7fa6f6d241"
  },
  "charts": {
   "all": "c6c01d4b2d5823eeb99836edf92291cc3319299e37e117cbb204d64a874611e8",
@@ -39,11 +40,11 @@ const PIN_OTHER = {
   "compare": "3ba2eb020fc73962ff3343fecaa0dc2f4a84a88271208a2d831b6778cad504bc"
  },
  "distribution": {
-  "all": "eccc6ed19f731d0a143607ec583c75908d3612dbb06f08ae92a099456b9d2bd8",
-  "warm": "6a353f5d06bb4919587087555a1f2a5b0963aa4c9e254578f583bd5b899c4f29",
-  "shoulder": "a68b86c41f15fea8138620633ddfa21f4b5311d2d152e1bca54bb999132d7d37",
-  "cold": "503c7d79c276a264c7947cb2a2fdd7eacbda64f0cfcdfa202572bdf42e9811e3",
-  "compare": "114a786112bb486f8b4ab8197c620c294c37a823ea28f91e1df18e021af61985"
+  "all": "ebfe5553ed13f4322be2765cef5bef0358d93746d2060fbed61b91e6f91535f7",
+  "warm": "dfa10c31adad550411274be1df19e29456588a230a1748b990d3e6b0e40f6a0b",
+  "shoulder": "e83152ccfe388480953cfea5ba0772130f2cfeae08a42ee6d60e22ba5be534c2",
+  "cold": "9090a392f724a47895f6447eb0d78f9515567f87c9f216a36dbd09eb42d6a4b2",
+  "compare": "0c385282eb9ee15498d6868f721a0862ddb13c5562cb6d3b4994314c83b136d9"
  },
  "highway vs city": {
   "all": "ca304cb3b4ace2f559c003ffa6a7119064efa38f655f8f6521d1e820a87447cf",
@@ -53,11 +54,11 @@ const PIN_OTHER = {
   "compare": "e3298dd399bdf7f6ce370f15bc48a1b7170aa076d743e6c58d03ec5370a4f341"
  },
  "thermal": {
-  "all": "786585c5177c8498ffa8de5f0b8e40931f6d4460717895e7c7d6800d35bfbcd7",
-  "warm": "62cbcf86fb266cbb2c44d696b230fd13e706d4865e827687608e4efd6249c110",
-  "shoulder": "62cbcf86fb266cbb2c44d696b230fd13e706d4865e827687608e4efd6249c110",
-  "cold": "8db073c93c4f0aa12496bd437ac6ce1ec222d435be3756d656222e347bd7220e",
-  "compare": "9a054f47b99488a5dd9a33752eb018cf4478382af7fb8e8320c4637c246b7f4c"
+  "all": "72ccc2606151a89361a1233589de876d290490e15e8df18d8201d2ad1fae7069",
+  "warm": "cd8ea54a5f26fc67138d3a913907133ec1bbb52785d0ad5ffbed94fdb003c660",
+  "shoulder": "cd8ea54a5f26fc67138d3a913907133ec1bbb52785d0ad5ffbed94fdb003c660",
+  "cold": "b9d779a8321ee3fd7e3883b41882e271a6fe7f72c8630b93170e4e30185b9982",
+  "compare": "fdfdb67e1d6aa0bca65945c231f3028f4ec61c80b26f49d9e604a6bb233f3042"
  },
  "records": {
   "all": "7f4957a3fa385b5f0e41d368817ccee70eb051fc984e09baca50169ef37a9766",

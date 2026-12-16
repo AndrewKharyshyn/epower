@@ -1,0 +1,29 @@
+{
+ "milestone": "M909",
+ "role": "research-director brief (recorded verbatim as returned; model output, not an owner sign-off)",
+ "decision": "accept",
+ "scientific_meaning": "For the 6-12 h bin, set C (and C1), the arrival-day A-C shift in median retained fraction is now 4.34 pp [1.32,10.04] (n 63 pairs / 57 days), against 5.56 pp [1.60,10.92] (53/48) before. Under the unchanged M751 rule (interval excludes 0 and |shift| >= 5 pp) this is 'small'. The point estimate moved 1.2 pp, stays inside the old interval and is well below the MDE (about 6.6 pp), so the two results agree within their uncertainty. Set B stays material and the overall M756 wording does not change.",
+ "limits": [
+  "The word flip sits at the 5 pp threshold. It is resolution noise, not evidence that the contamination got smaller.",
+  "A-B and A-C are lower bounds (cloud recall 0.84-0.90). B and C do not bracket the truth (M751 Rev 2 9.1).",
+  "'small' rather than 'not distinguishable' depends on the A-C lower endpoint (1.32) being above 0; the blind auditor was asked to reproduce it (analyses/M909_audit_heatsoak.json).",
+  "Pairs with T_end-ambient<=0 are excluded (6 pairs in this bin); medians move 0.4-0.9 pp with the temperature-sampling choice.",
+  "The heat-soak decimation bracket was not recomputed; it keeps its own basis label."
+ ],
+ "language": [
+  "Show exactly the registered word ('small') for 6-12 h C, C1 and the two sensitivity rows; no interpretation, never 'no effect'.",
+  "Disclose: changed from material (M904, 796 drives) to small; the point shift moved 1.2 pp, within the previous interval and below the MDE of about 6.6 pp; threshold 5 pp, unchanged.",
+  "Keep 'estimated, lower bound, a sensitivity of the published carryover, never a correction'. 'Unlogged' means no OBD record.",
+  "Do not use 'confirmed', 'robust', 'resolved' or 'measured'."
+ ],
+ "conditions_before_splice": [
+  "Auditor reproduces the 6-12 h A-C day-bootstrap interval (arrival day, seed 42, 4000 draws) and confirms the lower endpoint > 0; if not, report back, do not tune.",
+  "CHANGELOG records the C n=63 vs 64 difference (M751 spec puts odometer_increase_only in D), the positive-excess filter as the inherited published-block convention (V0 reproduced) with per-bin excluded counts.",
+  "Splice heatSoakGapSensitivity and heatSoakDelta together on 867 pairs; verify MD5 68d11898 before and after; old and new result hashes in the CHANGELOG."
+ ],
+ "follow_ups": [
+  "Watch the 6-12 h B/C words at the winter ingestion.",
+  "Decide later, as a new analysis, whether to recompute the decimation bracket."
+ ],
+ "needs_andrii_signoff": false
+}

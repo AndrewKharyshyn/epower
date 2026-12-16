@@ -2,14 +2,16 @@
  "stage": "cloud_auxiliary",
  "spec": "analyses/M746_spec.md Rev 5",
  "verified": false,
- "startedAt": "2026-12-16T03:27:23+0200",
+ "startedAt": "2026-12-16T17:46:56+0200",
  "tools": {
   "import": {
    "status": "skipped_no_new_input"
   },
   "coverage": {
-   "status": "skipped_up_to_date",
-   "fingerprint": "34153a7fd3982b5c9cf95d48c47bf41f513928476c073ba73e1f5e654b1f671f",
+   "status": "ok",
+   "seconds": 11.0,
+   "exit_code": 0,
+   "fingerprint": "be178dfa7f4b17447fb33327eeddfa1d8a35453450d522ba34b0e147cd94beb8",
    "outputs": {
     "M729_cloud_coverage.csv": "64d23c7c470fc9c1ff470ab91dc5a7df6d9e3bbf88b2dfa4191832a1c37a3f52",
     "M729_cloud_gaps.csv": "83c73ce1a58f1ce297553f9a41a3887bb081579c1cf3e3e625c306b6a1bd8367",
@@ -18,8 +20,10 @@
    "promotedTo": "analyses/cloud_retests/coverage_68d11898"
   },
   "clock_offset": {
-   "status": "skipped_up_to_date",
-   "fingerprint": "5197dd98da1459a3f25cf775904c51ce8125817a6be64d1dba2ba06dddc8a797",
+   "status": "ok",
+   "seconds": 67.4,
+   "exit_code": 0,
+   "fingerprint": "26bc8a04296d5c8b1a4363167761f703dd26827a478693dc09047f639408666c",
    "outputs": {
     "M730_clock_offset.json": "d675f49cccb3c68ef3c9cc50c66f593d2242add55710488f1b787de9bfc0cffe",
     "M730_clock_offset_drives.csv": "a9d40808cd0d3972f9f2eb23135ec3bf174eaf8823e57f9a4f0fe5679c4f9e54"
@@ -27,8 +31,10 @@
    "promotedTo": "analyses/cloud_retests/clock_offset_68d11898"
   },
   "tyre": {
-   "status": "skipped_up_to_date",
-   "fingerprint": "f6ffeabaf6b4f353fa27efa346dc84db8d9dc7ee7b9849cbb517d7b3934b506d",
+   "status": "ok",
+   "seconds": 4.5,
+   "exit_code": 0,
+   "fingerprint": "1f0959eafc58aa8cb5ac274af76f44b764615bf41898e329b7dfd337156563ea",
    "outputs": {
     "M733_tyre_pressure.json": "ef490a8a697abcd4fc753948b9194bcf8a659a07160d495945338685f178dbf7",
     "M733_tyre_snapshots.csv": "7e464f6d713a264e66be38fcdf10546caf8ca3f09ba547558074b34ca3aa8886"
@@ -42,7 +48,12 @@
    "status": "skipped_pinned_master"
   },
   "grade_shares": {
-   "status": "skipped_no_dem"
+   "status": "skipped_up_to_date",
+   "fingerprint": "f6d4d0185c14b9d4cf12e9ee9995e584c4248420b3d82fe1ed941b5463224ff3",
+   "outputs": {
+    "grade_shares_retest.json": "9d887ff543863ae3dde023d4da4c0cdf432442da8d60858e761bcd31363f09b8"
+   },
+   "promotedTo": "analyses/cloud_retests/grade_shares_68d11898"
   },
   "unlogged": {
    "status": "skipped_pinned_master"
@@ -52,5 +63,5 @@
  "integrity": {
   "protectedUnchanged": true
  },
- "finishedAt": "2026-12-16T03:27:34+0200"
+ "finishedAt": "2026-12-16T17:48:36+0200"
 }

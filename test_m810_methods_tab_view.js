@@ -8,6 +8,7 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M843: the Overview/Distribution and thermal pins were re-pinned after the display batch (wording of the road-trip note, coolant-circuit note, parked-temperature note, new charts; analyses/M843_spec.md). M842: the thermal pin was re-pinned after the X3 note carries the stratum sentence and a live-master basis label (analyses/M842_spec.md; text of the cloud note only). M840: the Overview/Distribution and thermal pins were re-pinned after the cloud cross-check notes were refreshed on the 796-drive master and carry a per-note basis label (analyses/M840_spec.md; text of the cloud notes only). M838 (D2): the thermal pin was re-pinned after the heat-soak gap sensitivity block was recomputed on the 796-drive master (analyses/M837_spec.md D2); M837 (D1): the thermal pin was re-pinned after the peak-convention disclosure was recomputed on the 796-drive master and lost its "(M799)" label (deliberate, analyses/M837_spec.md D1); M822: the thermal pin was re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M817: the thermal and records pins were re-pinned after the pack-mean wording; M814: re-pinned after the Summary gained the buffer illustration; M813: re-pinned again after the regime-persistence wording (spec section 7); M812: re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9); numbers inside it change at every ingestion.
 // M904: the thermal pin was re-pinned after the basis sentence of the heat-soak gap sensitivity block (rerun with the DST-aware pair join; analyses/M904_spec.md Rev 2). No other tab changed.
 // M872 (M856): charts, thermal, records re-pinned (compiled-view labels; default views unchanged).
+// M909: Overview/Distribution (combined) and thermal pins re-pinned after the cloud-monthly, grade-share and heat-soak refresh on the 878-drive master (the HEAD pins were reproduced exactly from the HEAD build first; the text difference is the master hash in the basis sentences, the M909 basis wording of the heat-soak gap sensitivity and its set-C 6-12 h verdict word, small instead of material; analyses/M909_spec.md, analyses/M909_director_ruling.json).
 // M908: all pins re-pinned after the 82-drive December batch (the HEAD pins were reproduced exactly from the HEAD build before re-pinning; the text difference is data-bound: session rows, drive and day counts, cohort statuses, generated status words, no new section or wording). M855: Overview/Distribution/Fuel/Highway-vs-City/Thermal/Health pins re-pinned after display-only chart wording and legend edits (xtrail_summary.jsx; recomputed from the current build text).
 // M866: the records pin was re-pinned after the decimation bracket block of the Observed Power Demand section (analyses/M866_spec.md).
 // M854: the charts pin was re-pinned after the one C3 sentence of the Engine cycling view (S.engineStartHazard.speedBandContrast, All cohort only; analyses/M854_spec.md).
@@ -15,17 +16,17 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "bfb27a9538a3d3fb66852718a83c804b0af16f2fde871579387b7dd608027520",
- "warm": "efefdeed2a1f81fe137635c7acf04f2788659a9a771d09d182afa5f37043bf62",
- "shoulder": "38c52b072dbb83157f4bdf39ff37891c6407756ca80ae3d06b4f872e6ec0c3e3",
- "cold": "e8ba2c37aa5749c7f6e92019b7433359021e5353ceed36784cfa740a6ab24fb4",
- "compare": "f9000b5ebe5fe97284b741486be0277689bf4774aa954985d33030dcab42b3d8"
+ "all": "2e6c695cf0e960b93b0cbe18f572b197ec72dfeebfe3de30e7db39f522b834d6",
+ "warm": "097c7a71ea802404a26d3ca6eb399d41a422dd3fa21e1d92c00b8ea84fac8bf1",
+ "shoulder": "5c1ee1c9e9f6bfbf846535f7f4494f206dbc211490e8711007c750704e3dc432",
+ "cold": "0e09430fa6d3e0ca8e54316f5576f90644116ae27541137e62bfc4a678675d94",
+ "compare": "dd7e12efaae1b2ba627b1497284afc4ea913c934514d1b4820a88b67dcc999ba"
 };
 const PIN_OTHER = {
  "charts": "a1596db838bea5b6800c12e670041cac323bb45409a4b3459d8edeb4e534d9a5",
  "fuel": "fbd864875f3104be233cd4fbf35b408e90a27e285a65fc4154206be348c7c056",
  "highway vs city": "2404fb34c310fa2f35f33e34f71a04262928748ac0ec2cf22c20019a2c60fd9c",
- "thermal": "159fe5f143f06cec122131640a4244a322aea2dbda4d47e2688aed5b44350797",
+ "thermal": "16d275ab7c51daaf73b0ee721f9296b33894de60402c28cb0c39c4bb8790e483",
  "records": "164ea001ebc863d41dc28bc7770a2d032489e507fc19ec6145849410a01e1fe9",
  "health": "8033827cb386e884c15d1f1fb643bbcaaa71840a2d15173ea1383a307838cca2",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"

@@ -501,8 +501,8 @@
    "rawNote": "no raw read; copies the registered monthly OBD-versus-cloud movement result (MyNISSAN, auxiliary) pinned by file sha256 in tools/cloud_monthly_payload.py",
    "configSections": [],
    "inputFiles": [
-    "analyses/M776_cloud_monthly.json",
-    "analyses/M739_unlogged_exposure.json"
+    "analyses/M909_cloud_monthly/M776_cloud_monthly.json",
+    "analyses/M909_cloud_monthly/M739_unlogged_exposure.json"
    ]
   },
   "heatSoakGapSensitivity": {

@@ -31,52 +31,34 @@
   {
    "block": "exposureVector",
    "leaf": "decimationBracket",
-   "action": "carried",
-   "leafSha256": "a7f01d3f036d38f9f44e57cfe97709b239598bc7c0354722b38e2cc28b79ab7e",
-   "basisNDrives": "basis unknown",
-   "basisMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   "action": "builder value present: not carried (builder wins)"
   },
   {
    "block": "fuelWarmup",
    "leaf": "decimationBracket",
-   "action": "carried",
-   "leafSha256": "1e733f7f89bf7a28620c69e77a98bb8ceddf075f49a2b2944f9db1f813ab4e78",
-   "basisNDrives": "basis unknown",
-   "basisMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   "action": "builder value present: not carried (builder wins)"
   },
   {
    "block": "fuelStates",
    "leaf": "decimationBracket",
-   "action": "carried",
-   "leafSha256": "277d91b23508a321874e2f03d2832cba4f975805ab5bd63a9cbbda8b911b0499",
-   "basisNDrives": "basis unknown",
-   "basisMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   "action": "builder value present: not carried (builder wins)"
   },
   {
    "block": "powerDuration",
    "leaf": "decimationBracket",
-   "action": "carried",
-   "leafSha256": "77a0dae670905dc70546b3f2929b44208c2f9c99e9b104f2a7878bcd70868792",
-   "basisNDrives": "basis unknown",
-   "basisMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   "action": "builder value present: not carried (builder wins)"
   },
   {
    "block": "engineStateMachineRule",
    "leaf": "decimationBracket",
-   "action": "carried",
-   "leafSha256": "a2ca93402fedd696ce3f4d168ef66f02412840430904adbd8037f4640e909e94",
-   "basisNDrives": "basis unknown",
-   "basisMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   "action": "builder value present: not carried (builder wins)"
   },
   {
    "block": "powerPeakTemperature",
    "leaf": "decimationBracket",
-   "action": "carried",
-   "leafSha256": "f1d79b1e757c08997fc37f525e79bf2c3e85690b3cb3202aee5962149acb98d2",
-   "basisNDrives": "basis unknown",
-   "basisMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
+   "action": "builder value present: not carried (builder wins)"
   }
  ],
- "nCarried": 6,
+ "nCarried": 0,
  "note": "carried byte-identical from git:HEAD summary_arrays.json; sensitivity on data already seen; recompute is a separate new-analysis path (decimation tools); estimates unchanged"
 }

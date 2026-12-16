@@ -1,0 +1,28 @@
+{
+ "milestone": "M909",
+ "heatSoakRuling": "analyses/M909_director_ruling.json",
+ "leafGuardRuling": {
+  "decision": "accept",
+  "meaning": "6 lost leaves are stamp metadata: 4 are a path rename of the declared M776/M739 inputs (the 878-basis files live in analyses/M909_cloud_monthly/, the 796-basis files stay frozen in analyses/ because the all-year model and cloudCrossChecks X2 pin them by sha256), 2 are the carried-to-computed stamp transition of gradeClassShares (gate M419). No data leaf lost, no method change.",
+  "conditions": [
+   "analyses/M909_lost_leaf_ack.json pinned to master 68d11898, 6 exact paths with previous values extracted by script; valid once, never reused or widened; 6 exact-key rules m909-stamp-*, condition lost_leaf_ack; no leaf_guard.py change",
+   "script check cited in the CHANGELOG: the old-path M776/M739 files are byte-identical to their pinned sha256; new-path md5 values equal the declared inputs; closed months May to Oct identical",
+   "audit basis per block in the CHANGELOG: gradeClassShares retest R1 plus in-interval delta record (coveredShare 57.0 -> 56.7); cloudMonthlyCoverage refresh under unchanged rules"
+  ],
+  "language": [
+   "say stamp keys renamed (input path moved) and carried-to-computed stamp transition; never values lost, corrected or fixed",
+   "grade shares are estimated from DEM/cloud data, never measured; auxiliary, not an article figure"
+  ],
+  "deviationFromSpec": "M909_spec item 1 said replaced in place; the 878 results are written to a separate folder, the more conservative choice (keeps the pins of the all-year model and X2 valid); stated in the CHANGELOG"
+ },
+ "basisDisclosure": {
+  "allYearModel": "keep as is and disclose: usage mix on the 796-drive basis (M776 file pinned by sha256) while the monthly cloud section shows 878 drives; refresh only in the M852 winter build as its own analysis",
+  "cloudCrossChecksX2": "stays carried with an explicit basis label (M739, 796 drives, pinned by sha256); refresh only as a separate milestone with a delta record"
+ },
+ "followUps": [
+  "tooling milestone: general carried-to-computed stamp condition and path-rename handling in leaf_guard",
+  "record the two 796-basis pinned consumers in docs/open_items.md section 0"
+ ],
+ "needsAndriiSignoff": false,
+ "source": "research-director brief recorded as returned (model output, not an owner sign-off)"
+}

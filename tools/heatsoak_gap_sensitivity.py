@@ -18,8 +18,8 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import soak_tau as ST
 import ambient_protocol as AP                      # M755: the shared ambientByDrive reader
 
-GAPS_PIN = "b18349bc573036eb0da626326cb17d5e6315b241207937151101390e0b874d72"   # M837 D2 (Rev 2): gap table regenerated on the 796-drive basis; the M751/M756 record pinned d1d3f8e9 (716 gaps)
-REGISTERED_MASTER = "ce842f32d43aa213a46a3d45bb0b0248"   # M837 D2: 796 drives (M751/M756 record: d514d6009d6d9a0a168ad4fb09b9bb98, 717 drives)
+GAPS_PIN = "83c73ce1a58f1ce297553f9a41a3887bb081579c1cf3e3e625c306b6a1bd8367"   # M909 (spec analyses/M909_spec.md): gap table on the 878-drive basis, first 795 rows byte-identical to the M837 table (b18349bc, 796 basis); former pin: M837 D2 (Rev 2): gap table regenerated on the 796-drive basis; the M751/M756 record pinned d1d3f8e9 (716 gaps)
+REGISTERED_MASTER = "68d1189870cf86c8155ce248af29a465"   # M909: 878 drives (former: ce842f32, M837 D2: 796 drives (M751/M756 record: d514d6009d6d9a0a168ad4fb09b9bb98, 717 drives)
 BINS = ((0, 1), (1, 3), (3, 6), (6, 12), (12, 24), (24, 1e9))
 N_MIN, DAYS_MIN, SHIFT_PP, K_BAND, D1_KM, JOIN_TOL_H = 20, 10, 5.0, (0.80, 1.25), 1.0, 0.01
 MIN_EXCESS, RESID_MIN, FIT_MIN, SEED, NB_DEFAULT = 3.0, 0.5, 8, 42, 4000
@@ -311,7 +311,7 @@ def v0_compare(pf, published, slope_fn, nb):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--master", default=os.path.join(ROOT, "drive_master.csv"))
-    ap.add_argument("--gaps", default=os.path.join(ROOT, "analyses", "M837_cloud_gaps_796.csv"))
+    ap.add_argument("--gaps", default=os.path.join(ROOT, "analyses", "M909_cloud_gaps_878.csv"))
     ap.add_argument("--raw-dir", default=os.environ.get("XT_RAW_DIR") or os.path.join(ROOT, "raw"))
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "analyses"))
     ap.add_argument("--nb", type=int, default=NB_DEFAULT)
