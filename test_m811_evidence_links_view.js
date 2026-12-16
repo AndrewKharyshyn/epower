@@ -5,6 +5,7 @@ const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
+// M911: the thermal pin was re-pinned after the refresh of S.socCeilingView on the 878-drive master (analyses/M911_spec.md); the HEAD pins were reproduced exactly from the HEAD build first; the digit-masked text difference is one sign (the lower bound of the cold raw pooled motored-seconds interval is now positive, a script-written interval).
 // M910: the thermal pins were re-pinned after the SoC-ceiling and linked-SoC-episode charts (analyses/M910_spec.md; old pins reproduced from the origin/main build, difference is pure insertion).
 // M909: overview, distribution and thermal digit-masked pins re-pinned (HEAD pins reproduced exactly from the HEAD build first; non-digit text difference: master hash strings, the M909 basis wording and one verdict word of the heat-soak gap sensitivity; analyses/M909_spec.md).
 // M908: every digit-masked pin re-pinned after the 82-drive December batch (the 50 HEAD pins were reproduced exactly from the HEAD build text before re-pinning; the non-digit text difference is data-bound: rolling month axes, chart legend rows and series that appear with the supported cold cohort, the thin-month label that vanished, generated status words; no new section or sentence wording). M904: thermal re-pinned (basis sentence of the heat-soak gap sensitivity block after the DST-aware pair join; analyses/M904_spec.md Rev 2).
@@ -55,11 +56,11 @@ const PIN_OTHER = {
   "compare": "e3298dd399bdf7f6ce370f15bc48a1b7170aa076d743e6c58d03ec5370a4f341"
  },
  "thermal": {
-  "all": "162f1d95301cd0e816af4d09dac9d81102546b252b44eff13a6e1006524c8039",
-  "warm": "5cb42939f3c8ed5fce0ea0a0409b4f3fb59ab9ef3581182b2c86e0282d6304fa",
-  "shoulder": "5cb42939f3c8ed5fce0ea0a0409b4f3fb59ab9ef3581182b2c86e0282d6304fa",
-  "cold": "ef4940e6b05f480579d4adf600678584d5e82be7d3ad9fbfc48cb9d0d943ea55",
-  "compare": "f4862f28da8870f951b52f2ac56f9fb6f52ea5b12ab3ce6468f59ba37681bebb"
+  "all": "4254ed959e9033b87aec9c108bc01253ec04943c0c30fe358d1e4b032bb4072c",
+  "warm": "d9fc54b665ea12e86aa64073572106f6e6639d8ecb5c14ffe6180e25c0ce7816",
+  "shoulder": "d9fc54b665ea12e86aa64073572106f6e6639d8ecb5c14ffe6180e25c0ce7816",
+  "cold": "79712ece4009a19f2cd22ccacef440c54734be1b68a280c5644ae088a129b677",
+  "compare": "136a48889f0c59034f66be1a3a892993298259bb8b8d6ecfdfbb3ba6c22589a3"
  },
  "records": {
   "all": "7f4957a3fa385b5f0e41d368817ccee70eb051fc984e09baca50169ef37a9766",
