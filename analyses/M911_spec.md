@@ -17,3 +17,14 @@ Each displayed cell (band x class x era x metric) of the refreshed block is comp
 
 ## 5. Audit
 Blind audit (analytical-auditor, claim plus data path only) of H1, H2, H3 and the contrast at the refreshed basis; Director decision after the audit with the comparison table. Not an article figure.
+
+## 6. Rev 2 (Director review of this spec: revise; applied before any run)
+6.1 STOP rule (pure-refresh proof): per-drive tallies (rec, era, class, canonical flag) of the 791 carried-tallied drives must be identical on the 878 master, and every hp-era leaf of `cellsByEra` / `contrastByEra` must be unchanged (no new drives in the hp era). Any difference is a STOP (inputs or method drifted), not an escalation.
+6.2 Trigger (c) replaced: the zero-exclusion status of an interval flips in either direction (excludes to includes, or includes to excludes), for the raw and the standardised contrast, both motored definitions, pooled and by era; plus the primary and sidecar contrasts newly disagree in sign (M847 7.4 / 8.7).
+6.3 Trigger (d) replaced: the M847 control criterion on its stored bases (`control` reports both classified-second bases). `lowSpeedDissipation` is on the 878 basis (stamp corpusHash 68d11898...), so the refreshed control compares on the new basis (carried control: 2304 = 2304 at the 796 basis); `reproducesReleased` must be true.
+6.4 H2 comes from `regenAssembled`, copied unchanged from `highSocRegen` (stamp: computed, corpusHash 68d11898..., 878 basis). It is refreshed through that block, not recomputed by this tool; reported as such.
+6.5 Trigger (b): leaf set = `cells`, `cellsByEra`, `contrast`, `contrastByEra`, `rawContrast`; unrounded values where available, at payload rounding a tie at an interval bound counts as inside. A newly supported cell has no prior interval and falls under (a).
+6.6 Coverage triggers: any previously tallied drive skipped, or a hard-skip reason changing. The new motoring-channel coverage and `referenceMassCovered` are reported (727 of 796 at M847).
+6.7 Edge-shift +-1 results are reported, not triggers. Many cells imply some (b) triggers by chance: they are read by the Director with the comparison table, an escalation is not a failure.
+6.8 The M880 bracket stays carried at its 796 basis (payload-only, display barred by the M880 ruling, no JSX binding); release_check prints it STALE. The CHANGELOG states that it was computed against the 796 native points and must not be read against the refreshed cells; the 66-69 escalation cell comparison is cross-basis and is not worded as a sensitivity.
+6.9 The sha256 of this spec is frozen in `analyses/M911_spec.sha256` before the run.
