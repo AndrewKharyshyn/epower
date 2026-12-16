@@ -127,7 +127,7 @@ def build_rows():
             amb[fn] = m
     d = C._full_datetimes(dm).dropna(subset=["ts_full"]).sort_values("ts_full").reset_index(drop=True)
     pf = H.build_pairs(d, traj, amb)
-    gaps = pd.read_csv(os.path.join(ROOT, "analyses", "M837_cloud_gaps_796.csv"))   # M837 D2: the gap table regenerated on the 796-drive corpus (the M751 tool pin)
+    gaps = pd.read_csv(os.path.join(ROOT, "analyses", "M909_cloud_gaps_878.csv"))   # M909: the gap table on the 878-drive corpus (the M751 tool pin; the M837 796-drive table analyses/M837_cloud_gaps_796.csv stays on disk)
     m, _ = H.join_classes_utc(pf, d, gaps)       # M904 (Rev 2 R1): the shared DST-aware join, so the set sizes stay coupled to heatSoakGapSensitivity.unloggedPairCounts (G2)
     sha = {}
 
