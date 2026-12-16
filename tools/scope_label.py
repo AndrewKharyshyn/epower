@@ -2,7 +2,7 @@
 """M625 (spec analyses/M625_spec.md Rev 1, W1-04): analysis-scope statements derived from the analysed population, never typed.
   month_span(dates)        'May-November 2026' (one calendar year) / 'May 2026-May 2027' (across years) / 'May 2026' (one month); None when no date
   ambient_span(values)     'ambient -1 to 38 C'; None when no finite value; ROUND_HALF_UP through Decimal(str(x)); -0.0 -> '0'; one decimal for both endpoints if any is fractional
-  winter_clause(dates, ...) December-to-February status from the dates of the analysed drives (R2); raises WinterAtSupport at or above the support floor: the Director decides the wording
+  winter_clause(dates, ...) December-to-February status from the dates of the analysed drives (R2); at or above the support floor inside one calendar month (under 30 days, one season) a generated calendar-dated clause (M908); raises WinterAtSupport beyond that: the Director decides the wording
 Pure functions, no I/O."""
 import datetime as _dt
 import math
@@ -73,5 +73,14 @@ def winter_clause(dates, min_drives=MIN_DRIVES, min_days=MIN_DAYS):
     if n == 0:
         return "winter (December to February) stays unobserved"
     if n >= min_drives and days >= min_days:
-        raise WinterAtSupport("%d drives on %d days dated December to February meet the support floor (%d drives, %d days): the Director decides the wording" % (n, days, min_drives, min_days))
+        # M908 (Director ruling analyses/M908_scope_label_director_ruling.json): a single calendar month inside one December-to-February season and under 30 days gets a generated, calendar-dated clause;
+        # anything wider (2+ calendar months, 30+ days, or more than one season) is a real winter look and raises again for the Director
+        span_days = (max(ds) - min(ds)).days + 1
+        months = {(d.year, d.month) for d in ds}
+        seasons = {d.year if d.month == 12 else d.year - 1 for d in ds}
+        if len(months) >= 2 or span_days >= 30 or len(seasons) > 1:
+            raise WinterAtSupport("%d drives on %d days dated December to February (%d calendar months, %d days, %d seasons) meet the support floor (%d drives, %d days) beyond the single-month clause: the Director decides the wording" % (
+                n, days, len(months), span_days, len(seasons), min_drives, min_days))
+        return ("December to February dates on %d drives on %d days (%d days within one calendar month, %s), at or above the support floor of %d drives and %d days; "
+                "dated by calendar, not by temperature (the temperature-based Cold class is reported separately)" % (n, days, span_days, month_span(ds), min_drives, min_days))
     return "December to February observed on %d drives on %d days, below the support floor" % (n, days)

@@ -1,0 +1,32 @@
+{
+ "ruling": "analyses/M908_gtr_director_ruling.json",
+ "ownerDecision": "Ingestion decisions are routed through the Director (see analyses/M575_gtr_flip_ack.json). Conditional on the I3 closure check.",
+ "driveMasterMd5": "68d1189870cf86c8155ce248af29a465",
+ "sensitivityAxesSha256": "15c96a1239f3c8dfa798ab85adfab9119f5f67b87c0a5e5508daf29cb78f7d0b",
+ "acknowledged": [
+  {
+   "axis": "BASE (central)",
+   "fgen": 0.507
+  },
+  {
+   "axis": "BSFC optimistic (-6%)",
+   "fgen": 0.527
+  },
+  {
+   "axis": "η_gen high (0.97)",
+   "fgen": 0.515
+  },
+  {
+   "axis": "P_aux high (1.2kW)",
+   "fgen": 0.528
+  },
+  {
+   "axis": "cold penalty OFF",
+   "fgen": 0.531
+  },
+  {
+   "axis": "OPT band wide (1750-2250)",
+   "fgen": 0.508
+  }
+ ]
+}

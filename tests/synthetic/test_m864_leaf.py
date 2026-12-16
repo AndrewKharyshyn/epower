@@ -3,7 +3,7 @@ import hashlib, json, os
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 A = json.load(open(os.path.join(REPO, "summary_arrays.json"), encoding="utf-8"))
 L = A["powerDuration"]["decimationBracket"]
-assert L["provenance"]["masterMd5"] == hashlib.md5(open(os.path.join(REPO, "drive_master.csv"), "rb").read()).hexdigest()
+assert L["provenance"]["masterMd5"] == A["powerDuration"]["decimationBracketStaleness"]["basisMasterMd5"] == "ce842f32d43aa213a46a3d45bb0b0248"      # M908: carried unchanged at the pre-M908 master (tools/carry_decimation_leaves.py), not recomputed
 assert L["provenance"]["specSha256"] == hashlib.sha256(open(os.path.join(REPO, "analyses", "M864_spec.md"), "rb").read()).hexdigest()
 assert L["gates"]["identity"]["passed"] is True and L["gates"]["nativeEqualsStored"]["passed"] is True and L["gates"]["nativeEqualsStored"]["cellsCompared"] == 80
 assert L["strata"]["fast"]["factors"] == [2, 3] and L["strata"]["slow"]["factors"] == [2] and "never borrowed" in L["strata"]["slow"]["note"]

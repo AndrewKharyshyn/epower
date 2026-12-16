@@ -2,8 +2,8 @@
  "milestone": "M734",
  "spec": "analyses/M734_spec.md Rev 2 + analyses/M842_spec.md Rev 3",
  "role": "auxiliary",
- "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
- "masterRows": 796,
+ "masterMd5": "68d1189870cf86c8155ce248af29a465",
+ "masterRows": 878,
  "registeredMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
  "mode": "primary_live_master",
  "gates": {
@@ -11,10 +11,10 @@
   "R8a_717_rows_identical_on_read_columns": true,
   "R1_T1": "not testable (565-log subset not identifiable); live values reported",
   "R2_reproduce_published": {
-   "Q1_replicated_primary_drives": -0.0034,
-   "Q2_replicated_primary_drives": 0.65162,
-   "Q1_published": -0.0034,
-   "Q2_published": 0.65162
+   "Q1_replicated_primary_drives": -0.00391,
+   "Q2_replicated_primary_drives": 0.68178,
+   "Q1_published": -0.00391,
+   "Q2_published": 0.68178
   },
   "R2_all_717_match_1e-5": true,
   "R1_T3": "not testable (223-gap subset not identifiable); live reference reported",
@@ -22,14 +22,14 @@
   "R3_master_unchanged": true
  },
  "stage": {
-  "inputFingerprint": "09599a8ca4e9eec7b86e5854373843b2a54e3e2de8dc8818178460204c87ed41",
+  "inputFingerprint": "bb334e7538e227f58d64b2eefad4e56ab7ae43f9fdc4c97fd80da76d057c0320",
   "toolSha256": "d5c814f2f35c1b6db61bf0a79286f635911f05214a1365d307eb5097aad602f9",
   "specSha256": "450296eac13b8f1ee484b08a7413c591778aedbb627729380601fb9acc4b98a9",
-  "storeManifestSha256": "4eb404faa0be7c617471692fdbfd444493d8089693b4c8dfbdd4127bfcbe6f34",
+  "storeManifestSha256": "e9506765b689490d700c3658a956677a4029eefdf1b6598bf631bf140ec78db1",
   "permanentControlPassed": true
  },
  "E1_info": {
-  "hours_below_0C_in_exposure_log": 0.4925,
+  "hours_below_0C_in_exposure_log": 1.0411,
   "stop": false,
   "role": "information only (read-only look at the winter exposure log); stop rule E1 is replaced by the per-stratum support rule of analyses/M842_spec.md 3a; nothing is scored or written in the winter files"
  },
@@ -38,53 +38,53 @@
   "columns": {
    "I_offset_2p_A_applied": 703,
    "I_offset_A_applied": 703,
-   "cell_spread_loaded_p95_adj_hub_mv": 657,
-   "cell_spread_loaded_p95_adj_mv": 659,
-   "energy_residual_kwh_corr": 493,
-   "energy_residual_kwh_corr2p": 520,
-   "net_draw_kwh_corr": 493,
-   "net_draw_kwh_corr2p": 519,
-   "net_draw_per100km_corr": 146,
-   "net_draw_per100km_corr2p": 153,
-   "offset_2p_kwh_removed": 519,
-   "offset_kwh_removed": 493
+   "cell_spread_loaded_p95_adj_hub_mv": 667,
+   "cell_spread_loaded_p95_adj_mv": 667,
+   "energy_residual_kwh_corr": 656,
+   "energy_residual_kwh_corr2p": 663,
+   "net_draw_kwh_corr": 656,
+   "net_draw_kwh_corr2p": 663,
+   "net_draw_per100km_corr": 328,
+   "net_draw_per100km_corr2p": 331,
+   "offset_2p_kwh_removed": 663,
+   "offset_kwh_removed": 656
   }
  },
  "resolution": {
   "ambient_quantum_C": 1.0,
-  "ambient_samples": 40540,
+  "ambient_samples": 42820,
   "ambient_min_max": [
    -11.0,
    38.0
   ],
   "median_ambient_interval_s": 30.0,
   "median_speed_interval_s": 30.0,
-  "speed_samples": 40558
+  "speed_samples": 42842
  },
  "T1_ambient": {
   "definition": "screened (180 s after sustained movement) minus manual ambient",
-  "n_primary_drives": 796,
+  "n_primary_drives": 878,
   "n_post_F_drives": 0,
   "coverage": {
-   "with_m0": 735,
-   "screened120": 626,
-   "screened180": 572,
-   "screened300": 442,
-   "screened180_speed5": 557,
+   "with_m0": 806,
+   "screened120": 683,
+   "screened180": 623,
+   "screened300": 476,
+   "screened180_speed5": 606,
    "drift_flagged": 1,
-   "with_manual": 796
+   "with_manual": 878
   },
   "screened_minus_manual": {
-   "n_drives": 572,
-   "n_days": 147,
+   "n_drives": 623,
+   "n_days": 160,
    "median": 0.0,
    "ci95_day_bootstrap": [
     0.0,
     0.0
    ],
-   "median_abs": 0.13299999999999912,
-   "p90_abs": 1.5851999999999984,
-   "share_abs_gt_3C": 0.033216783216783216
+   "median_abs": 0.10000000000000142,
+   "p90_abs": 1.4954000000000027,
+   "share_abs_gt_3C": 0.030497592295345103
   },
   "cohort_switches": {
    "n": 12,
@@ -119,37 +119,18 @@
     "essDays": 48.34
    },
    "below 5 C": {
-    "n_drives": 101,
-    "n_days": 27,
+    "n_drives": 152,
+    "n_days": 40,
     "median_diff": 0.0,
     "status": "supported",
-    "essDays": 18.45
+    "essDays": 29.25
    }
   },
   "strata": {
    "below 0 C": {
-    "n": 35,
-    "nDays": 8,
-    "essDays": 4.96,
-    "status": "exploratory",
-    "missingToSupported": {
-     "units": 0,
-     "days": 0,
-     "essDays": 5.04
-    },
-    "median_diff": 0.0,
-    "ci95_day_bootstrap": [
-     0.0,
-     0.0
-    ],
-    "median_abs": 0.0,
-    "p90_abs": 0.06420000000000015,
-    "reading": "exploratory: no verdict wording"
-   },
-   "0 to 5 C": {
-    "n": 66,
-    "nDays": 22,
-    "essDays": 16.25,
+    "n": 70,
+    "nDays": 19,
+    "essDays": 12.37,
     "status": "supported",
     "missingToSupported": {
      "units": 0,
@@ -162,7 +143,26 @@
      0.0
     ],
     "median_abs": 0.0,
-    "p90_abs": 0.41000000000000014,
+    "p90_abs": 0.3450000000000001,
+    "reading": "supported"
+   },
+   "0 to 5 C": {
+    "n": 82,
+    "nDays": 26,
+    "essDays": 19.89,
+    "status": "supported",
+    "missingToSupported": {
+     "units": 0,
+     "days": 0,
+     "essDays": 0.0
+    },
+    "median_diff": 0.0,
+    "ci95_day_bootstrap": [
+     0.0,
+     0.0
+    ],
+    "median_abs": 0.0,
+    "p90_abs": 0.391,
     "reading": "supported"
    },
    "5 to 15 C": {
@@ -235,27 +235,27 @@
     "median_diff": 0.0
    },
    "2026-12": {
-    "n_drives": 2,
+    "n_drives": 53,
     "median_diff": 0.0
    }
   },
   "baseline_vs_manual": {
-   "n_drives": 725,
-   "median_abs": 0.21799999999999997,
-   "p90_abs": 1.8948000000000005,
+   "n_drives": 794,
+   "median_abs": 0.14699999999999935,
+   "p90_abs": 1.7740000000000022,
    "n_abs_gt_3C": 37,
    "R1_note": "handoff targets (565 logs, median 0.28 C, P90 2.23 C) are unverified known-answer targets; the 565-log subset cannot be identified here, so R1 for T1 is not testable; live-set values are shown for comparison only"
   },
   "clock_offset_sensitivity": {
    "note": "cloud timestamps shifted by +-16 s (M730 estimate, not applied in the primary); screened mean minus the unshifted screened mean on the same drives",
    "+16 s": {
-    "n_drives": 571,
+    "n_drives": 622,
     "median_diff_C": 0.0,
     "p90_abs_diff_C": 0.0004285714285714448,
     "max_abs_diff_C": 0.08977777777777796
    },
    "-16 s": {
-    "n_drives": 568,
+    "n_drives": 618,
     "median_diff_C": 0.0,
     "p90_abs_diff_C": 0.0004285714285714448,
     "max_abs_diff_C": 0.11699999999999999
@@ -266,22 +266,22 @@
   "primary_180s": {
    "label": "primary_180s",
    "published": {
-    "nDrives": 766,
-    "nDays": 148
+    "nDrives": 845,
+    "nDays": 161
    },
    "subset": {
-    "nDrives": 563,
-    "nDays": 144,
-    "essDays": 37.99,
-    "largestDayShare": 0.074,
+    "nDrives": 614,
+    "nDays": 157,
+    "essDays": 40.22,
+    "largestDayShare": 0.071,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 101,
-     "nDays": 27,
-     "essDays": 10.06,
-     "largestDayShare": 0.239,
+     "nDrives": 152,
+     "nDays": 40,
+     "essDays": 13.12,
+     "largestDayShare": 0.165,
      "status": "supported"
     },
     "5 to 15 C": {
@@ -300,85 +300,85 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.0034,
+    "published_all_drives_estimate": -0.00391,
     "matched_control": {
-     "estimate": -0.00335,
+     "estimate": -0.00415,
      "ci95": [
-      -0.007690794533534145,
-      0.0001247399407886192
+      -0.008074545186992852,
+      -0.0005865886923485525
      ]
     },
     "screened": {
-     "estimate": -0.00344,
+     "estimate": -0.00419,
      "ci95": [
-      -0.007870674044423716,
-      0.00014054567843588376
+      -0.008180945127042559,
+      -0.0005998606672029066
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -9e-05,
+     "estimate": -4e-05,
      "ci95_paired": [
-      -0.00036238349902965075,
-      0.0001687969221412199
+      -0.00024081143887683468,
+      0.00015777770682262333
      ]
     },
-    "subset_effect_control_minus_published": 5e-05,
+    "subset_effect_control_minus_published": -0.00024,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.65162,
+    "published_all_drives_estimate": 0.68178,
     "matched_control": {
-     "estimate": 0.63724,
+     "estimate": 0.66553,
      "ci95": [
-      0.5678183825563973,
-      0.708421168313895
+      0.6015704921533409,
+      0.7304787172651606
      ]
     },
     "screened": {
-     "estimate": 0.65255,
+     "estimate": 0.67902,
      "ci95": [
-      0.5852424529845824,
-      0.7224947425526415
+      0.61566896076126,
+      0.743195352026978
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01531,
+     "estimate": 0.01349,
      "ci95_paired": [
-      0.00365460253788274,
-      0.029622960973842555
+      0.0038522352355682354,
+      0.0254131615760492
      ]
     },
-    "subset_effect_control_minus_published": -0.01438,
+    "subset_effect_control_minus_published": -0.01625,
     "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
    "status": "evaluated",
    "screened_subset_vs_published_set": {
     "median_distance_km": [
-     3.6,
-     2.6
+     3.5,
+     2.5
     ],
     "median_duration_min": [
-     12.688333333333333,
-     9.791666666666666
+     12.2175,
+     9.565
     ],
     "class_share": {
      "highway": [
-      0.03197158081705151,
-      0.028720626631853787
+      0.029315960912052116,
+      0.02603550295857988
      ],
      "mixed": [
-      0.0497335701598579,
-      0.04569190600522193
+      0.04723127035830619,
+      0.04260355029585799
      ],
      "mixed_highway": [
-      0.06216696269982238,
-      0.04960835509138381
+      0.06026058631921824,
+      0.047337278106508875
      ],
      "urban": [
-      0.8561278863232682,
-      0.8759791122715405
+      0.8631921824104235,
+      0.8840236686390532
      ]
     },
     "note": "pairs are [screened subset, published set]"
@@ -389,20 +389,20 @@
    "definition": "drives of the Q1/Q2 analysis frame by manual drive-mean ambient (all drives = published set; screened subset = matched-control drives)",
    "all_drives": {
     "below 0 C": {
-     "n": 43,
-     "nDays": 8,
-     "essDays": 5.33,
-     "status": "exploratory",
+     "n": 97,
+     "nDays": 19,
+     "essDays": 13.42,
+     "status": "supported",
      "missingToSupported": {
       "units": 0,
       "days": 0,
-      "essDays": 4.67
+      "essDays": 0.0
      }
     },
     "0 to 5 C": {
-     "n": 97,
-     "nDays": 22,
-     "essDays": 15.5,
+     "n": 122,
+     "nDays": 27,
+     "essDays": 19.64,
      "status": "supported",
      "missingToSupported": {
       "units": 0,
@@ -435,20 +435,20 @@
    },
    "screened_subset": {
     "below 0 C": {
-     "n": 35,
-     "nDays": 8,
-     "essDays": 4.96,
-     "status": "exploratory",
+     "n": 70,
+     "nDays": 19,
+     "essDays": 12.37,
+     "status": "supported",
      "missingToSupported": {
       "units": 0,
       "days": 0,
-      "essDays": 5.04
+      "essDays": 0.0
      }
     },
     "0 to 5 C": {
-     "n": 66,
-     "nDays": 22,
-     "essDays": 16.25,
+     "n": 82,
+     "nDays": 26,
+     "essDays": 19.89,
      "status": "supported",
      "missingToSupported": {
       "units": 0,
@@ -483,22 +483,22 @@
   "cutoff_120s": {
    "label": "cutoff_120s",
    "published": {
-    "nDrives": 766,
-    "nDays": 148
+    "nDrives": 845,
+    "nDays": 161
    },
    "subset": {
-    "nDrives": 617,
-    "nDays": 144,
-    "essDays": 38.62,
-    "largestDayShare": 0.073,
+    "nDrives": 674,
+    "nDays": 157,
+    "essDays": 40.91,
+    "largestDayShare": 0.07,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 117,
-     "nDays": 27,
-     "essDays": 10.49,
-     "largestDayShare": 0.232,
+     "nDrives": 174,
+     "nDays": 40,
+     "essDays": 13.66,
+     "largestDayShare": 0.16,
      "status": "supported"
     },
     "5 to 15 C": {
@@ -517,56 +517,56 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.0034,
+    "published_all_drives_estimate": -0.00391,
     "matched_control": {
-     "estimate": -0.00351,
+     "estimate": -0.00429,
      "ci95": [
-      -0.007392119522425784,
-      -0.00023600892639762366
+      -0.007788421283233354,
+      -0.0010685594504015556
      ]
     },
     "screened": {
-     "estimate": -0.00363,
+     "estimate": -0.00435,
      "ci95": [
-      -0.0075732345660171506,
-      -0.00028891183855030557
+      -0.007910234772448992,
+      -0.0011010687905662262
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -0.00013,
+     "estimate": -6e-05,
      "ci95_paired": [
-      -0.00041331441195621504,
-      0.00012695121581146886
+      -0.0002769761343102195,
+      0.0001292365565390391
      ]
     },
-    "subset_effect_control_minus_published": -0.00011,
+    "subset_effect_control_minus_published": -0.00038,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.65162,
+    "published_all_drives_estimate": 0.68178,
     "matched_control": {
-     "estimate": 0.65496,
+     "estimate": 0.68139,
      "ci95": [
-      0.587702626347984,
-      0.7253958673841252
+      0.6192893674383149,
+      0.7441772096550587
      ]
     },
     "screened": {
-     "estimate": 0.66847,
+     "estimate": 0.69335,
      "ci95": [
-      0.6018450232849865,
-      0.7392615597566558
+      0.6323913972860551,
+      0.7559168223602807
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01351,
+     "estimate": 0.01197,
      "ci95_paired": [
-      0.0006735895866721964,
-      0.028283545266537632
+      0.0016096280417702284,
+      0.02388816914348097
      ]
     },
-    "subset_effect_control_minus_published": 0.00335,
+    "subset_effect_control_minus_published": -0.00039,
     "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
@@ -575,23 +575,23 @@
   "cutoff_300s": {
    "label": "cutoff_300s",
    "published": {
-    "nDrives": 766,
-    "nDays": 148
+    "nDrives": 845,
+    "nDays": 161
    },
    "subset": {
-    "nDrives": 436,
-    "nDays": 140,
-    "essDays": 36.14,
-    "largestDayShare": 0.076,
+    "nDrives": 470,
+    "nDays": 150,
+    "essDays": 38.14,
+    "largestDayShare": 0.074,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 76,
-     "nDays": 24,
-     "essDays": 9.2,
-     "largestDayShare": 0.255,
-     "status": "exploratory"
+     "nDrives": 110,
+     "nDays": 34,
+     "essDays": 11.79,
+     "largestDayShare": 0.177,
+     "status": "supported"
     },
     "5 to 15 C": {
      "nDrives": 113,
@@ -609,56 +609,56 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.0034,
+    "published_all_drives_estimate": -0.00391,
     "matched_control": {
-     "estimate": -0.00583,
+     "estimate": -0.00633,
      "ci95": [
-      -0.009550041455941063,
-      -0.002597398899752952
+      -0.009520619913984587,
+      -0.0031832695176547588
      ]
     },
     "screened": {
-     "estimate": -0.00592,
+     "estimate": -0.00639,
      "ci95": [
-      -0.009677692308802907,
-      -0.002622475961273687
+      -0.009631807778770646,
+      -0.0032585284105556343
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -9e-05,
+     "estimate": -6e-05,
      "ci95_paired": [
-      -0.0003609138023104107,
-      0.00017512511387451845
+      -0.00025924241249510456,
+      0.0001254006487464578
      ]
     },
-    "subset_effect_control_minus_published": -0.00243,
+    "subset_effect_control_minus_published": -0.00242,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.65162,
+    "published_all_drives_estimate": 0.68178,
     "matched_control": {
-     "estimate": 0.64686,
+     "estimate": 0.65827,
      "ci95": [
-      0.5743132225626327,
-      0.7209521378466688
+      0.5922020805690419,
+      0.7304756596726835
      ]
     },
     "screened": {
-     "estimate": 0.65858,
+     "estimate": 0.66903,
      "ci95": [
-      0.5870831929148764,
-      0.731092042577401
+      0.6027700363873865,
+      0.7427593546233214
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01172,
+     "estimate": 0.01076,
      "ci95_paired": [
-      0.0014676454667998718,
-      0.022905004596650097
+      0.002052356818264906,
+      0.020545925212760267
      ]
     },
-    "subset_effect_control_minus_published": -0.00475,
+    "subset_effect_control_minus_published": -0.02351,
     "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
@@ -667,23 +667,23 @@
   "speed_gt_5_start": {
    "label": "speed_gt_5_start",
    "published": {
-    "nDrives": 766,
-    "nDays": 148
+    "nDrives": 845,
+    "nDays": 161
    },
    "subset": {
-    "nDrives": 549,
-    "nDays": 144,
-    "essDays": 37.82,
-    "largestDayShare": 0.074,
+    "nDrives": 598,
+    "nDays": 157,
+    "essDays": 40.03,
+    "largestDayShare": 0.071,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 97,
-     "nDays": 27,
-     "essDays": 9.95,
-     "largestDayShare": 0.242,
-     "status": "exploratory"
+     "nDrives": 146,
+     "nDays": 40,
+     "essDays": 12.96,
+     "largestDayShare": 0.166,
+     "status": "supported"
     },
     "5 to 15 C": {
      "nDrives": 148,
@@ -701,56 +701,56 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.0034,
+    "published_all_drives_estimate": -0.00391,
     "matched_control": {
-     "estimate": -0.00341,
+     "estimate": -0.00436,
      "ci95": [
-      -0.007934049120768026,
-      0.0002193962799382705
+      -0.0084209093002881,
+      -0.0007031894782052484
      ]
     },
     "screened": {
-     "estimate": -0.00347,
+     "estimate": -0.00438,
      "ci95": [
-      -0.00806926795503773,
-      0.00022252190680821336
+      -0.008509444496693604,
+      -0.0006981477757575858
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -6e-05,
+     "estimate": -3e-05,
      "ci95_paired": [
-      -0.0003254439075642497,
-      0.0002181044192662241
+      -0.00022927490961092354,
+      0.00017466852545179744
      ]
     },
-    "subset_effect_control_minus_published": -1e-05,
+    "subset_effect_control_minus_published": -0.00045,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.65162,
+    "published_all_drives_estimate": 0.68178,
     "matched_control": {
-     "estimate": 0.64926,
+     "estimate": 0.67167,
      "ci95": [
-      0.5773270038197541,
-      0.7194502678966785
+      0.6076685347724888,
+      0.7358388514267887
      ]
     },
     "screened": {
-     "estimate": 0.66499,
+     "estimate": 0.68548,
      "ci95": [
-      0.596045933776543,
-      0.7347269258962863
+      0.6225435113263095,
+      0.7488944435754025
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01573,
+     "estimate": 0.01381,
      "ci95_paired": [
-      0.0036002813425365155,
-      0.0304976748588292
+      0.004015280742380603,
+      0.02583820289035568
      ]
     },
-    "subset_effect_control_minus_published": -0.00236,
+    "subset_effect_control_minus_published": -0.01011,
     "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
@@ -759,22 +759,22 @@
   "drift_free_only": {
    "label": "drift_free_only",
    "published": {
-    "nDrives": 766,
-    "nDays": 148
+    "nDrives": 845,
+    "nDays": 161
    },
    "subset": {
-    "nDrives": 562,
-    "nDays": 144,
-    "essDays": 37.98,
-    "largestDayShare": 0.074,
+    "nDrives": 613,
+    "nDays": 157,
+    "essDays": 40.21,
+    "largestDayShare": 0.071,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 101,
-     "nDays": 27,
-     "essDays": 10.06,
-     "largestDayShare": 0.239,
+     "nDrives": 152,
+     "nDays": 40,
+     "essDays": 13.12,
+     "largestDayShare": 0.165,
      "status": "supported"
     },
     "5 to 15 C": {
@@ -793,56 +793,56 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.0034,
+    "published_all_drives_estimate": -0.00391,
     "matched_control": {
-     "estimate": -0.00336,
+     "estimate": -0.00416,
      "ci95": [
-      -0.007710206178527999,
-      0.00012465435277771674
+      -0.008086644477592872,
+      -0.0005865886923485525
      ]
     },
     "screened": {
-     "estimate": -0.00345,
+     "estimate": -0.0042,
      "ci95": [
-      -0.007874147897590649,
-      0.00013589230908833702
+      -0.008186473283513069,
+      -0.0006115015511952085
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -9e-05,
+     "estimate": -4e-05,
      "ci95_paired": [
-      -0.0003628532084245007,
-      0.00016898965777698355
+      -0.0002419063027950287,
+      0.00015782582142745457
      ]
     },
-    "subset_effect_control_minus_published": 4e-05,
+    "subset_effect_control_minus_published": -0.00025,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.65162,
+    "published_all_drives_estimate": 0.68178,
     "matched_control": {
-     "estimate": 0.63455,
+     "estimate": 0.66323,
      "ci95": [
-      0.5646693477190493,
-      0.7057659811342579
+      0.6003842465801481,
+      0.7283190030311604
      ]
     },
     "screened": {
-     "estimate": 0.64986,
+     "estimate": 0.67673,
      "ci95": [
-      0.5831252436011807,
-      0.7193847514382818
+      0.6144144305252203,
+      0.7411079542729329
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01531,
+     "estimate": 0.0135,
      "ci95_paired": [
-      0.003629987729438586,
-      0.029652735104490735
+      0.0038522352355682354,
+      0.025435820408763576
      ]
     },
-    "subset_effect_control_minus_published": -0.01706,
+    "subset_effect_control_minus_published": -0.01855,
     "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
@@ -851,22 +851,22 @@
   "below0_manual_excluded": {
    "label": "below0_manual_excluded",
    "published": {
-    "nDrives": 723,
-    "nDays": 143
+    "nDrives": 748,
+    "nDays": 148
    },
    "subset": {
-    "nDrives": 528,
-    "nDays": 139,
-    "essDays": 36.56,
+    "nDrives": 544,
+    "nDays": 143,
+    "essDays": 37.02,
     "largestDayShare": 0.075,
     "status": "supported"
    },
    "subset_band_support": {
     "below 5 C": {
-     "nDrives": 66,
-     "nDays": 22,
-     "essDays": 6.5,
-     "largestDayShare": 0.321,
+     "nDrives": 82,
+     "nDays": 26,
+     "essDays": 7.74,
+     "largestDayShare": 0.29,
      "status": "exploratory"
     },
     "5 to 15 C": {
@@ -885,56 +885,56 @@
     }
    },
    "Q1": {
-    "published_all_drives_estimate": -0.00304,
+    "published_all_drives_estimate": -0.00303,
     "matched_control": {
-     "estimate": -0.00213,
+     "estimate": -0.00233,
      "ci95": [
-      -0.006218750715820753,
-      0.0017024072195466282
+      -0.006082756395368432,
+      0.0015818922857978141
      ]
     },
     "screened": {
-     "estimate": -0.00227,
+     "estimate": -0.0024,
      "ci95": [
-      -0.00645411637333423,
-      0.0016643200734729469
+      -0.006222262045390285,
+      0.0015566192452781669
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": -0.00014,
+     "estimate": -7e-05,
      "ci95_paired": [
-      -0.0005625834323592503,
-      0.00029417841733290074
+      -0.00044857565190287234,
+      0.00031755884502006625
      ]
     },
-    "subset_effect_control_minus_published": 0.00091,
+    "subset_effect_control_minus_published": 0.00071,
     "ambient_effect_interval_excludes_zero": false,
     "screened_outside_control_interval": false
    },
    "Q2": {
-    "published_all_drives_estimate": 0.63026,
+    "published_all_drives_estimate": 0.66397,
     "matched_control": {
-     "estimate": 0.61004,
+     "estimate": 0.64044,
      "ci95": [
-      0.5278492871379916,
-      0.6945257396626671
+      0.5594470282029576,
+      0.7200555784369789
      ]
     },
     "screened": {
-     "estimate": 0.62839,
+     "estimate": 0.65815,
      "ci95": [
-      0.5506619408594657,
-      0.7103668042921585
+      0.5786684581595207,
+      0.7354505285021254
      ]
     },
     "ambient_effect_screened_minus_control": {
-     "estimate": 0.01835,
+     "estimate": 0.01771,
      "ci95_paired": [
-      0.0031259309439540034,
-      0.0363726206971793
+      0.003559316321517295,
+      0.03362298659894973
      ]
     },
-    "subset_effect_control_minus_published": -0.02022,
+    "subset_effect_control_minus_published": -0.02354,
     "ambient_effect_interval_excludes_zero": true,
     "screened_outside_control_interval": false
    },
@@ -945,8 +945,8 @@
   "reading": "associations by thermal class; a Q2 slope change is an errors-in-variables sensitivity, never a correction; verdict only on primary_180s"
  },
  "T3_parked_forcing": {
-  "n_pairs_eligible": 769,
-  "n_primary_with_probe_endpoints_and_manual_ambient": 759,
+  "n_pairs_eligible": 850,
+  "n_primary_with_probe_endpoints_and_manual_ambient": 840,
   "n_cloud_stationary_subset": 362,
   "n_days": 127,
   "note": "next-start ambient is observed together with the pack outcome: a consistency comparison, not a forecast; screened endpoints use samples after M0+180 s only",
@@ -1681,22 +1681,22 @@
     ]
    },
    "F4_cloud_diurnal": {
-    "mae": 0.5664553620791946,
-    "median_abs_error": 0.3486727863574366,
-    "p90_abs_error": 1.3703316252880562,
+    "mae": 0.5626532854418697,
+    "median_abs_error": 0.3368935524147343,
+    "p90_abs_error": 1.3798976196054085,
     "n_gaps": 362,
     "n_days": 127,
     "tau_per_fold_h": [
-     8.197,
-     8.289,
-     8.097,
-     7.675,
-     8.036,
-     7.99,
-     7.734,
      8.131,
-     8.151,
-     7.993
+     8.223,
+     8.026,
+     7.614,
+     7.975,
+     7.934,
+     7.662,
+     8.065,
+     8.086,
+     7.93
     ]
    },
    "persistence": {
@@ -1738,10 +1738,10 @@
     "verdict": "descriptive"
    },
    "F4_cloud_diurnal_minus_F0": {
-    "mean_abs_error_difference": -0.18693377886279317,
+    "mean_abs_error_difference": -0.19073585550011815,
     "ci95_day_bootstrap": [
-     -0.2804272349224039,
-     -0.09673398444751967
+     -0.2828174210693114,
+     -0.1018820518974423
     ],
     "interval_excludes_zero": true,
     "verdict": "descriptive"
@@ -1991,14 +1991,14 @@
    "tau_F2_h": 7.429648964882159,
    "note": "transfer check that mixes season with the hold-out; not a clean hold-out"
   },
-  "published_tau_in_sample_h": 7.894,
+  "published_tau_in_sample_h": 7.929,
   "diurnal_params_cloud": {
    "autumn": {
-    "amp": 4.900380983255271,
-    "hpk": 15.222405383951543
+    "amp": 4.633795027862786,
+    "hpk": 15.286095741986701
    },
    "summer": {
-    "amp": 7.000804219828682,
+    "amp": 7.000804219828679,
     "hpk": 16.249790818312025
    }
   },
@@ -2010,9 +2010,9 @@
    "reading": "identical to F0 by construction; the check compares two independent tau optimisers"
   },
   "F0_manual_full_primary_base": {
-   "n_gaps": 759,
-   "median_abs_error_C": 0.39095572174395876,
-   "mae_C": 1.0882257851033112,
+   "n_gaps": 840,
+   "median_abs_error_C": 0.3939646149621865,
+   "mae_C": 1.0825835836845492,
    "R1_note": "handoff 223-gap rule (stationary-consistent, 0.5-36 h, four probes, both ambients) is not identifiable from the live data, so R1 for T3 is not testable; this is the live primary-base reference"
   },
   "warm_rise_audit": {
@@ -2225,8 +2225,8 @@
   }
  },
  "T4_coolant": {
-  "drives_with_end_snapshot": 668,
-  "paired_within_15s": 599,
+  "drives_with_end_snapshot": 736,
+  "paired_within_15s": 666,
   "note": "residual = cloud minus OBD engine coolant; no coolant model fitted",
   "after_log_end": {
    "n": 92,
@@ -2236,18 +2236,18 @@
    "median_age_s": 3.9000000953674316
   },
   "inside_log": {
-   "n": 507,
-   "n_days": 137,
+   "n": 574,
+   "n_days": 150,
    "median": -2.0,
    "p90_abs": 3.0,
-   "median_age_s": -9.900000095367432
+   "median_age_s": -10.350000023841858
   }
  },
  "fullRangeClaim": {
   "T1": {
-   "allSupported": false,
+   "allSupported": true,
    "statuses": {
-    "below 0 C": "exploratory",
+    "below 0 C": "supported",
     "0 to 5 C": "supported",
     "5 to 15 C": "supported",
     "15 C or warmer": "supported"
@@ -2256,8 +2256,8 @@
     -11.0,
     37.0
    ],
-   "fullRangeClaim": false,
-   "wording": "evaluated above 0 C; below 0 C: exploratory (35 drives, 8 days)"
+   "fullRangeClaim": true,
+   "wording": "evaluated over the full observed temperature range"
   },
   "T3": {
    "allSupported": false,
@@ -2291,13 +2291,16 @@
   }
  },
  "escalation": {
-  "triggers": [],
-  "escalate_to_Director": false,
+  "triggers": [
+   "full-range claim armed for T1: blind audit and Director before merge",
+   "T1 stratum 'below 0 C' changed status exploratory -> supported against the accepted state: blind audit and Director before merge"
+  ],
+  "escalate_to_Director": true,
   "keyedTo": "accepted state"
  },
  "basis": {
   "drives_registered717": 717,
-  "drives_post717": 79,
+  "drives_post717": 161,
   "rev2_group_rule_used": false,
   "note": "796 primary: one basis, every drive labelled; excluded_near_F drives enter the primary set; folds are rebuilt on the enlarged gap set"
  }

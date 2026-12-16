@@ -20,11 +20,26 @@ assert S.ambient_span([float('nan'), None, 'a']) is None and S.ambient_span([]) 
 # winter clause (R2)
 assert S.winter_clause(['2026-05-11', '2026-11-09']) == 'winter (December to February) stays unobserved'
 assert S.winter_clause(['2026-12-05', '2026-12-06', '2026-11-01']) == 'December to February observed on 2 drives on 2 days, below the support floor'
+w10 = S.winter_clause(['2026-12-%02d' % d for d in range(1, 11)])        # M908: 10 drives on 10 days: at the floor, one calendar month, 10 days -> generated calendar-dated clause
+assert w10 == ('December to February dates on 10 drives on 10 days (10 days within one calendar month, December 2026), at or above the support floor of 10 drives and 5 days; '
+               'dated by calendar, not by temperature (the temperature-based Cold class is reported separately)'), w10
+assert 'winter' not in w10.lower() and 'fortnight' not in w10
+for bad in (['2026-12-%02d' % d for d in range(1, 11)] + ['2027-01-05'],                       # tripwire 1: 2 calendar months
+            ['2026-12-%02d' % d for d in range(1, 11)] + ['2026-12-31'],                          # tripwire 2: span 31 days within one month
+            ['2026-12-%02d' % d for d in range(1, 11)] + ['2027-12-01']):                        # tripwire 3: more than one season
+    try:
+        S.winter_clause(bad)
+        raise AssertionError('no stop beyond the single-month clause: %s' % bad[-1])
+    except S.WinterAtSupport:
+        pass
+assert '29 days within one calendar month' in S.winter_clause(['2026-12-%02d' % d for d in range(1, 11)] + ['2026-12-29'])           # span 29 days: still the clause
 try:
-    S.winter_clause(['2026-12-%02d' % d for d in range(1, 11)])        # 10 drives on 10 days: at the floor
-    raise AssertionError('no stop at the floor')
+    S.winter_clause(['2026-12-%02d' % d for d in range(1, 11)] + ['2026-12-30'])                    # span exactly 30 days: tripwire
+    raise AssertionError('no stop at a 30-day span')
 except S.WinterAtSupport:
     pass
+assert 'January 2026' in S.winter_clause(['2026-01-%02d' % d for d in range(1, 11)])
+
 assert 'below the support floor' in S.winter_clause(['2026-12-01'] * 12)      # 12 drives on 1 day: days below the floor
 
 # static: producers hold no typed month list or ambient range (historic analyses/*.json excluded)

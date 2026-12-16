@@ -1,0 +1,97 @@
+{
+ "note": "M907 owner-signed acknowledgement of two R1 flags of the M308 plausibility gate (flag-only; nothing repaired, raw bytes untouched). Consumed through XT_ACK_PLAUSIBILITY by tools/ingest_core.py; matched on sha256 + rule + nOutOfRange + exact values; R2 is never ackable.",
+ "ruling": "analyses/M907_director_ruling.json",
+ "signoff": "Andrii, in chat 2026-12-14, answer 'Yes, sign off' to: 'Do you sign off on the ack-mechanism milestone and then ingesting all 82, or should I ingest only the 80 clean files?'",
+ "acks": [
+  {
+   "file": "2026-12-01 19-55-00.csv",
+   "sha256": "1ef1c6405dee8c1882d564b09d48aa3720cc7d87ac058cc279d8fc6c3e5ee233",
+   "rule": "R1_cell_voltage_range",
+   "nOutOfRange": 2,
+   "outOfRangeValues": [
+    52.997,
+    52.998
+   ],
+   "samples": [
+    {
+     "row": 372,
+     "time": "19:56:22.637",
+     "column": "[BMS] Max Cell Voltage (V)",
+     "value": 52.997
+    },
+    {
+     "row": 373,
+     "time": "19:56:23.884",
+     "column": "[BMS] Min Cell Voltage (V)",
+     "value": 52.998
+    }
+   ]
+  },
+  {
+   "file": "2026-12-11 20-57-47.csv",
+   "sha256": "c132f36350b92b485bb7682a4c08620105600d14970ca316844b0e038fb0a5eb",
+   "rule": "R1_cell_voltage_range",
+   "nOutOfRange": 8,
+   "outOfRangeValues": [
+    52.996,
+    52.996,
+    52.997,
+    52.997,
+    52.997,
+    52.997,
+    52.998,
+    52.998
+   ],
+   "samples": [
+    {
+     "row": 11101,
+     "time": "21:10:48.891",
+     "column": "[BMS] Max Cell Voltage (V)",
+     "value": 52.997
+    },
+    {
+     "row": 11141,
+     "time": "21:11:24.896",
+     "column": "[BMS] Max Cell Voltage (V)",
+     "value": 52.997
+    },
+    {
+     "row": 11382,
+     "time": "21:13:59.887",
+     "column": "[BMS] Max Cell Voltage (V)",
+     "value": 52.997
+    },
+    {
+     "row": 12578,
+     "time": "21:21:10.430",
+     "column": "[BMS] Max Cell Voltage (V)",
+     "value": 52.996
+    },
+    {
+     "row": 12609,
+     "time": "21:21:44.295",
+     "column": "[BMS] Max Cell Voltage (V)",
+     "value": 52.996
+    },
+    {
+     "row": 11102,
+     "time": "21:10:49.041",
+     "column": "[BMS] Min Cell Voltage (V)",
+     "value": 52.998
+    },
+    {
+     "row": 11142,
+     "time": "21:11:25.596",
+     "column": "[BMS] Min Cell Voltage (V)",
+     "value": 52.998
+    },
+    {
+     "row": 12610,
+     "time": "21:21:45.884",
+     "column": "[BMS] Min Cell Voltage (V)",
+     "value": 52.997
+    }
+   ]
+  }
+ ]
+}

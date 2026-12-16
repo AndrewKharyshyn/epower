@@ -1,0 +1,22 @@
+{
+ "milestone": "M908",
+ "date": "2026-12-14",
+ "reviewer": "research-director (subagent)",
+ "decision": "accept",
+ "go": "GO: rerun with --ack-recalibration under the M392/M575 precedent. The HARD flag was reproduced exactly; pooled shifts are inside the old CIs; no method change.",
+ "scientific_meaning": "spread_Huber.joint_block_null sits at its rank floor (p=1/138, n_eff about 12). The new-only fit flips bT sign (+0.137 vs -0.226). That fits a linear-T spread model, fitted mostly on warm data, being pushed into a cold regime against warm, non-temperature-matched null blocks, not a battery-state change. The flag is fragile: dropping one new day takes p above 0.01 (LODO up to 0.0217).",
+ "limits": [
+  "spread_OLS joint p: the script-written value is 0.5942 (soft_flag false); 0.0435 in the brief was the auditor's own covariance result",
+  "A p at its floor cannot grade the size of the excess; mdd95 per coef (Huber) 4.68 / 0.444 / 0.0367",
+  "Pre-existing restated columns: cell_spread_loaded_p95_adj_mv max 2.1 mV (median 0.5, 719 rows), hub 1.0 mV; about 5x the 0.4 mV of M575: disclose",
+  "data_health.json and delta_report.json not supplied to the Director: route their flags after the rerun"
+ ],
+ "reason_text": "M392 HARD spread_Huber.joint_block_null (p=0.00725=min 1/138, 137 blocks, k=12 d, 82 drives/14 d) acknowledged after blind reproduction and Director ruling. Cold batch (pack T -0.8..32.4 C, median 10.3 vs ref 24.5); null blocks warm-season, not T-matched; linear-T model extrapolated. Pooled shifts inside old 95% CI. Spread drift test not established for this batch; possible cold-season spread elevation; not interpreted as degradation.",
+ "language": "Never: drift, degradation, stable, no drift. Corrected energies are estimated/offset-corrected, never measured.",
+ "follow_ups": [
+  "Disclose 2026-12-02 07-40-12: raw p95 159 mV from 3 loaded samples at -0.8 C; flips OLS bT; not flagged by ens_outlier_v2. Follow-up milestone: pre-registered minimum loaded-sample floor or flag for spread p95. No threshold or exclusion change now.",
+  "Spread-model form spec (T nonlinearity / season-matched null) before the next cold batch."
+ ],
+ "display_restrictions": "Do not display new-only or refit spread coefficients as findings. Any spread or powerFade KPI that leaves its previous CI or is flagged in delta_report escalates. No article figure.",
+ "needs_andrii_signoff": false
+}

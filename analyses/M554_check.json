@@ -2,16 +2,16 @@
  "milestone": "M554",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 796,
+  "cacheHits": 878,
   "extracted": 0,
   "noRaw": 0,
   "notOk": 12
  },
  "knownAnswer": {
   "n": {
-   "ka4": 782,
-   "stepsVsNoBridge": 782,
-   "uNetLeGross": 784
+   "ka4": 864,
+   "stepsVsNoBridge": 864,
+   "uNetLeGross": 866
   },
   "misses": {
    "ka4": 0,
@@ -26,32 +26,32 @@
  },
  "extractorSourceHash": "0064111bbcbcd685",
  "populations": {
-  "withIv": 784,
-  "eligibleCanonicalClean": 782,
+  "withIv": 866,
+  "eligibleCanonicalClean": 864,
   "notOk": 12,
   "pNullUFinite": 2
  },
  "strata": {
   "fast": {
-   "nDrivesTotal": 357,
-   "nIntersectionDrives": 357,
-   "nIntersectionDays": 66,
+   "nDrivesTotal": 432,
+   "nIntersectionDrives": 432,
+   "nIntersectionDays": 79,
    "primaryCommonSupport": {
     "definition": "per drive, both methods evaluated on the time intersection of their supported intervals; ratio of sums U / P of the gross throughput",
     "grossThroughput": {
-     "ratio": 0.99998,
+     "ratio": 0.999981,
      "ci95": [
-      0.999963,
-      0.999999
+      0.999965,
+      0.999998
      ],
-     "nDrives": 357,
-     "nDays": 66
+     "nDrives": 432,
+     "nDays": 79
     },
-    "netDrawShiftKwh": 0.36268,
-    "commonSeconds": 339022.5,
+    "netDrawShiftKwh": 0.40152,
+    "commonSeconds": 395089.3,
     "perDriveRatio": {
-     "nDrives": 356,
-     "p5": 0.99988,
+     "nDrives": 431,
+     "p5": 0.99989,
      "p50": 1.0,
      "p95": 1.00019,
      "shareOutside1Pct": 0.0,
@@ -59,13 +59,13 @@
     }
    },
    "withinDriveSupport": {
-    "uOnlySeconds": 0.0,
-    "uOnlyKwh": 0.0,
-    "pOnlySeconds": 38.5,
-    "pOnlyKwh": 0.01337,
-    "uSecondsBelowPSecondsDriveShare": 0.8487
+    "uOnlySeconds": 6.1,
+    "uOnlyKwh": 0.00735,
+    "pOnlySeconds": 51.0,
+    "pOnlyKwh": 0.01858,
+    "uSecondsBelowPSecondsDriveShare": 0.8565
    },
-   "pThroughputKwhIntersection": 657.85024,
+   "pThroughputKwhIntersection": 747.71565,
    "addedDrivesNullP": {
     "nDrives": 0,
     "uKwh": 0.0
@@ -73,140 +73,140 @@
    "gapInfluence": {
     "removedTopPGapDrives": {
      "1": {
-      "ratio": 0.99998,
+      "ratio": 0.999981,
       "ci95": [
-       0.999962,
-       0.999999
+       0.999965,
+       0.999998
       ],
-      "nDrives": 356,
-      "nDays": 66
+      "nDrives": 431,
+      "nDays": 79
      },
      "5": {
-      "ratio": 0.999979,
+      "ratio": 0.99998,
       "ci95": [
-       0.999962,
-       0.999999
+       0.999965,
+       0.999997
       ],
-      "nDrives": 352,
-      "nDays": 66
+      "nDrives": 427,
+      "nDays": 79
      },
      "10": {
       "ratio": 0.99998,
       "ci95": [
-       0.999963,
-       1.0
+       0.999964,
+       0.999997
       ],
-      "nDrives": 347,
-      "nDays": 66
+      "nDrives": 422,
+      "nDays": 79
      },
      "decile": {
-      "ratio": 0.999978,
+      "ratio": 0.999979,
       "ci95": [
-       0.99996,
+       0.999962,
        0.999998
       ],
-      "nDrives": 321,
-      "nDays": 63
+      "nDrives": 388,
+      "nDays": 74
      }
     },
-    "spearmanDiffVsGapSeconds": 0.039,
+    "spearmanDiffVsGapSeconds": 0.079,
     "driveSpearmanNote": "per-drive U - P on the common support versus P gap seconds"
    },
    "ladderDriveLevel": {
     "definition": "throughput of each row over the published P throughput (bridged 5 s cap) on the intersection drives; mixes within-drive support and is shown to separate tolerance from alignment, not as the estimate",
     "Ptol3000": {
-     "ratio": 1.0,
+     "ratio": 1.000003,
      "ci95": [
       1.0,
-      1.0
+      1.000009
      ],
-     "nDrives": 357,
-     "nDays": 66
+     "nDrives": 432,
+     "nDays": 79
     },
     "Ptol5000": {
-     "ratio": 1.0,
+     "ratio": 1.000003,
      "ci95": [
       1.0,
-      1.0
+      1.000009
      ],
-     "nDrives": 357,
-     "nDays": 66
+     "nDrives": 432,
+     "nDays": 79
     },
     "U5s": {
-     "ratio": 0.99995,
+     "ratio": 0.999943,
      "ci95": [
-      0.999932,
-      0.999967
+      0.999925,
+      0.999961
      ],
-     "nDrives": 357,
-     "nDays": 66
+     "nDrives": 432,
+     "nDays": 79
     },
     "Ugap1.5": {
-     "ratio": 0.983642,
+     "ratio": 0.982306,
      "ci95": [
-      0.979573,
-      0.987098
+      0.978451,
+      0.985572
      ],
-     "nDrives": 357,
-     "nDays": 66,
-     "supportSecondsShareOfU5s": 0.9776
+     "nDrives": 432,
+     "nDays": 79,
+     "supportSecondsShareOfU5s": 0.976
     },
     "Ugap3.0": {
-     "ratio": 0.9997,
+     "ratio": 0.99965,
      "ci95": [
-      0.999497,
-      0.999844
+      0.999441,
+      0.999813
      ],
-     "nDrives": 357,
-     "nDays": 66,
-     "supportSecondsShareOfU5s": 0.9994
+     "nDrives": 432,
+     "nDays": 79,
+     "supportSecondsShareOfU5s": 0.9993
     },
     "Ugap10.0": {
-     "ratio": 0.999951,
+     "ratio": 0.999945,
      "ci95": [
-      0.999935,
-      0.999968
+      0.999926,
+      0.999962
      ],
-     "nDrives": 357,
-     "nDays": 66,
+     "nDrives": 432,
+     "nDays": 79,
      "supportSecondsShareOfU5s": 1.0
     }
    },
-   "signConsistent": true,
+   "signConsistent": false,
    "signConsistentRev3": true,
    "signRev3Rows": [],
    "supportDeficit": {
-    "p50": 0.108,
+    "p50": 0.116,
     "p95": 0.241,
-    "max": 0.564,
+    "max": 1.425,
     "driveShareOver2sOr1Pct": 0.0,
     "drivesBeyondBoundaryBound": 0,
     "boundaryKnownAnswer": {
      "rule": "Rev 3 (the Rev 2 bound of 1.5 s per boundary was too tight): with the per-channel maximum gap raised to 10 s the deficit is <= 3 s per contiguous P run + 1e-6; drives beyond the bound at 5 s are P steps lying in a 5-10 s gap of one channel, which the nearest-match rule bridges and U does not",
      "nViolations": 0,
-     "nDrives": 357
+     "nDrives": 432
     }
    }
   },
   "slow": {
-   "nDrivesTotal": 425,
-   "nIntersectionDrives": 423,
-   "nIntersectionDays": 89,
+   "nDrivesTotal": 432,
+   "nIntersectionDrives": 430,
+   "nIntersectionDays": 94,
    "primaryCommonSupport": {
     "definition": "per drive, both methods evaluated on the time intersection of their supported intervals; ratio of sums U / P of the gross throughput",
     "grossThroughput": {
-     "ratio": 0.999913,
+     "ratio": 0.999914,
      "ci95": [
-      0.999889,
-      0.99994
+      0.99989,
+      0.999941
      ],
-     "nDrives": 423,
-     "nDays": 89
+     "nDrives": 430,
+     "nDays": 94
     },
-    "netDrawShiftKwh": 1.51999,
-    "commonSeconds": 605161.5,
+    "netDrawShiftKwh": 1.52311,
+    "commonSeconds": 610614.0,
     "perDriveRatio": {
-     "nDrives": 423,
+     "nDrives": 430,
      "p5": 0.9997,
      "p50": 0.99998,
      "p95": 1.00026,
@@ -217,11 +217,11 @@
    "withinDriveSupport": {
     "uOnlySeconds": 35.4,
     "uOnlyKwh": 0.04186,
-    "pOnlySeconds": 254.8,
-    "pOnlyKwh": 0.2724,
-    "uSecondsBelowPSecondsDriveShare": 0.9054
+    "pOnlySeconds": 266.6,
+    "pOnlyKwh": 0.2761,
+    "uSecondsBelowPSecondsDriveShare": 0.9047
    },
-   "pThroughputKwhIntersection": 1375.97682,
+   "pThroughputKwhIntersection": 1383.82142,
    "addedDrivesNullP": {
     "nDrives": 2,
     "uKwh": 1.79759
@@ -229,102 +229,102 @@
    "gapInfluence": {
     "removedTopPGapDrives": {
      "1": {
-      "ratio": 0.999913,
+      "ratio": 0.999914,
       "ci95": [
-       0.999889,
-       0.99994
+       0.99989,
+       0.999941
       ],
-      "nDrives": 422,
-      "nDays": 89
+      "nDrives": 429,
+      "nDays": 94
      },
      "5": {
       "ratio": 0.999912,
       "ci95": [
-       0.999887,
-       0.999939
+       0.999888,
+       0.99994
       ],
-      "nDrives": 418,
-      "nDays": 89
+      "nDrives": 425,
+      "nDays": 94
      },
      "10": {
       "ratio": 0.999912,
       "ci95": [
        0.999887,
-       0.999939
+       0.99994
       ],
-      "nDrives": 413,
-      "nDays": 89
+      "nDrives": 420,
+      "nDays": 94
      },
      "decile": {
-      "ratio": 0.999911,
+      "ratio": 0.999912,
       "ci95": [
-       0.999885,
-       0.999943
+       0.999886,
+       0.999942
       ],
-      "nDrives": 380,
-      "nDays": 84
+      "nDrives": 387,
+      "nDays": 91
      }
     },
-    "spearmanDiffVsGapSeconds": -0.098,
+    "spearmanDiffVsGapSeconds": -0.093,
     "driveSpearmanNote": "per-drive U - P on the common support versus P gap seconds"
    },
    "ladderDriveLevel": {
     "definition": "throughput of each row over the published P throughput (bridged 5 s cap) on the intersection drives; mixes within-drive support and is shown to separate tolerance from alignment, not as the estimate",
     "Ptol3000": {
-     "ratio": 1.000076,
+     "ratio": 1.000083,
      "ci95": [
-      1.000013,
-      1.00017
+      1.000018,
+      1.000175
      ],
-     "nDrives": 423,
-     "nDays": 89
+     "nDrives": 430,
+     "nDays": 94
     },
     "Ptol5000": {
-     "ratio": 1.000078,
+     "ratio": 1.000084,
      "ci95": [
-      1.000014,
-      1.000173
+      1.000019,
+      1.000176
      ],
-     "nDrives": 423,
-     "nDays": 89
+     "nDrives": 430,
+     "nDays": 94
     },
     "U5s": {
-     "ratio": 0.998608,
+     "ratio": 0.998587,
      "ci95": [
-      0.997897,
-      0.999094
+      0.997869,
+      0.999072
      ],
-     "nDrives": 423,
-     "nDays": 89
+     "nDrives": 430,
+     "nDays": 94
     },
     "Ugap1.5": {
-     "ratio": 0.67219,
+     "ratio": 0.673125,
      "ci95": [
-      0.58384,
-      0.754128
+      0.587436,
+      0.755058
      ],
-     "nDrives": 423,
-     "nDays": 89,
-     "supportSecondsShareOfU5s": 0.6423
+     "nDrives": 430,
+     "nDays": 94,
+     "supportSecondsShareOfU5s": 0.6436
     },
     "Ugap3.0": {
-     "ratio": 0.988769,
+     "ratio": 0.988797,
      "ci95": [
-      0.981365,
-      0.993841
+      0.981599,
+      0.993716
      ],
-     "nDrives": 423,
-     "nDays": 89,
+     "nDrives": 430,
+     "nDays": 94,
      "supportSecondsShareOfU5s": 0.9867
     },
     "Ugap10.0": {
-     "ratio": 0.999017,
+     "ratio": 0.998998,
      "ci95": [
-      0.99859,
-      0.999329
+      0.998571,
+      0.999305
      ],
-     "nDrives": 423,
-     "nDays": 89,
+     "nDrives": 430,
+     "nDays": 94,
      "supportSecondsShareOfU5s": 1.0009
     }
    },
@@ -332,18 +332,19 @@
    "signConsistentRev3": true,
    "signRev3Rows": [
     "U5s",
-    "Ugap3.0"
+    "Ugap3.0",
+    "Ugap10.0"
    ],
    "supportDeficit": {
-    "p50": 0.16,
-    "p95": 1.977,
+    "p50": 0.162,
+    "p95": 2.089,
     "max": 12.646,
-    "driveShareOver2sOr1Pct": 0.0165,
-    "drivesBeyondBoundaryBound": 7,
+    "driveShareOver2sOr1Pct": 0.0186,
+    "drivesBeyondBoundaryBound": 8,
     "boundaryKnownAnswer": {
      "rule": "Rev 3 (the Rev 2 bound of 1.5 s per boundary was too tight): with the per-channel maximum gap raised to 10 s the deficit is <= 3 s per contiguous P run + 1e-6; drives beyond the bound at 5 s are P steps lying in a 5-10 s gap of one channel, which the nearest-match rule bridges and U does not",
      "nViolations": 0,
-     "nDrives": 423
+     "nDrives": 430
     }
    }
   }
@@ -375,5 +376,5 @@
    "enters": "no rate, total, ens eligibility, headline or other payload key"
   }
  ],
- "rawListSha256": "a7a1bbfa726e7e9f513fa29d23af9b4d62c3384c3855f6beb5724302f46ac550"
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db"
 }

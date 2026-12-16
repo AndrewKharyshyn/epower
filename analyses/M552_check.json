@@ -2,16 +2,16 @@
  "milestone": "M552",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 796,
+  "cacheHits": 878,
   "extracted": 0,
   "noRaw": 0,
   "notOk": 14
  },
  "knownAnswer": {
   "n": {
-   "ka4": 782,
-   "ka5": 782,
-   "ka6Drives": 782
+   "ka4": 864,
+   "ka5": 864,
+   "ka6Drives": 864
   },
   "misses": {
    "ka4": 0,
@@ -26,1434 +26,684 @@
  },
  "extractorSourceHash": "7726a6f87044ff3b",
  "populations": {
-  "withPairs": 782,
+  "withPairs": 864,
   "excludedNullOrAnomaly": 0,
-  "eligibleCanonicalClean": 780,
+  "eligibleCanonicalClean": 862,
   "notOk": 14
  },
  "strata": {
   "fast": {
-   "nDrives": 357,
-   "nDays": 66,
+   "nDrives": 432,
+   "nDays": 79,
    "samplePeriodS": {
-    "median": 0.899,
-    "p95": 0.989
+    "median": 0.923,
+    "p95": 1.002
    },
    "byW": {
     "5": {
-     "nDrivesSupported": 357,
-     "nDaysSupported": 66,
+     "nDrivesSupported": 432,
+     "nDaysSupported": 79,
      "supportShareOfStratum": 1.0,
      "resolutionLimited": false,
      "discharge": {
       "exact": {
        "p50": {
-        "value": 22.59,
+        "value": 21.935,
         "ci95": [
-         21.37,
-         23.843
+         20.706,
+         23.214
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 31.958,
+        "value": 31.562,
         "ci95": [
-         30.857,
-         32.284
+         30.298,
+         32.191
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 33.781,
+        "value": 32.729,
         "ci95": [
-         32.266,
-         35.308
+         32.111,
+         34.314
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 40.042,
+        "value": 38.457,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        }
       },
       "max": 55.983,
       "zeroDrives": 0,
       "gridLowerBracket": {
-       "p50": 22.534,
-       "p95": 33.659
+       "p50": 21.874,
+       "p95": 32.323
       },
       "shifted0p5": {
-       "p50": 22.575,
-       "p95": 33.403
+       "p50": 21.646,
+       "p95": 32.65
       },
       "exactMinusGrid": {
-       "p50": 0.0722,
-       "p95": 0.4434
+       "p50": 0.0671,
+       "p95": 0.3891
       },
       "exposure600s": {
-       "p50": 21.402,
-       "p95": 31.809
+       "p50": 20.58,
+       "p95": 31.011
       },
-      "spearmanWithEligibleDuration": 0.56,
+      "spearmanWithEligibleDuration": 0.536,
       "eligibleAtLeast600s": {
-       "nDrives": 162,
-       "p50": 27.176,
-       "p95": 36.181
+       "nDrives": 190,
+       "p50": 26.354,
+       "p95": 35.59
       },
       "eligibleAtLeast1800s": {
-       "nDrives": 48,
-       "p50": 31.346,
-       "p95": 48.374
+       "nDrives": 53,
+       "p50": 31.012,
+       "p95": 45.7
       }
      },
      "charge": {
       "exact": {
        "p50": {
-        "value": 30.168,
+        "value": 28.923,
         "ci95": [
-         28.989,
-         31.042
+         27.567,
+         30.291
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 38.795,
+        "value": 37.675,
         "ci95": [
-         36.884,
-         42.401
+         35.852,
+         41.412
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 43.066,
+        "value": 42.244,
         "ci95": [
-         39.682,
-         48.311
+         38.98,
+         46.662
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 57.357,
+        "value": 53.753,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        }
       },
       "max": 74.553,
       "zeroDrives": 0,
       "gridLowerBracket": {
-       "p50": 30.085,
-       "p95": 42.934
+       "p50": 28.814,
+       "p95": 42.169
       },
       "shifted0p5": {
-       "p50": 30.098,
-       "p95": 42.904
+       "p50": 28.786,
+       "p95": 41.826
       },
       "exactMinusGrid": {
-       "p50": 0.0772,
-       "p95": 0.5119
+       "p50": 0.0721,
+       "p95": 0.5128
       },
       "exposure600s": {
-       "p50": 28.119,
-       "p95": 38.897
+       "p50": 27.418,
+       "p95": 38.546
       },
-      "spearmanWithEligibleDuration": 0.524,
+      "spearmanWithEligibleDuration": 0.529,
       "eligibleAtLeast600s": {
-       "nDrives": 162,
-       "p50": 32.56,
-       "p95": 49.845
+       "nDrives": 190,
+       "p50": 31.659,
+       "p95": 48.84
       },
       "eligibleAtLeast1800s": {
-       "nDrives": 48,
-       "p50": 35.307,
-       "p95": 53.724
+       "nDrives": 53,
+       "p50": 35.266,
+       "p95": 53.545
       }
      },
      "eligibleSeconds": {
-      "p50": 520.6,
-      "p90": 2028.9
+      "p50": 509.2,
+      "p90": 1968.8
      }
     },
     "10": {
-     "nDrivesSupported": 357,
-     "nDaysSupported": 66,
+     "nDrivesSupported": 432,
+     "nDaysSupported": 79,
      "supportShareOfStratum": 1.0,
      "resolutionLimited": false,
      "discharge": {
       "exact": {
        "p50": {
-        "value": 17.314,
+        "value": 16.68,
         "ci95": [
-         16.412,
-         18.552
+         15.961,
+         18.045
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 25.991,
+        "value": 25.532,
         "ci95": [
-         24.739,
-         27.195
+         24.052,
+         26.733
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 27.739,
+        "value": 27.598,
         "ci95": [
-         26.688,
-         28.887
+         26.516,
+         28.648
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 36.806,
+        "value": 35.243,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        }
       },
       "max": 50.495,
       "zeroDrives": 0,
       "gridLowerBracket": {
-       "p50": 17.224,
-       "p95": 27.683
+       "p50": 16.63,
+       "p95": 27.56
       },
       "shifted0p5": {
-       "p50": 17.306,
-       "p95": 27.691
+       "p50": 16.597,
+       "p95": 27.527
       },
       "exactMinusGrid": {
-       "p50": 0.0289,
-       "p95": 0.185
+       "p50": 0.0269,
+       "p95": 0.1733
       },
       "exposure600s": {
-       "p50": 16.485,
-       "p95": 25.319
+       "p50": 15.94,
+       "p95": 25.046
       },
-      "spearmanWithEligibleDuration": 0.593,
+      "spearmanWithEligibleDuration": 0.571,
       "eligibleAtLeast600s": {
-       "nDrives": 162,
-       "p50": 21.576,
-       "p95": 29.229
+       "nDrives": 190,
+       "p50": 21.06,
+       "p95": 29.162
       },
       "eligibleAtLeast1800s": {
-       "nDrives": 48,
-       "p50": 25.421,
-       "p95": 43.379
+       "nDrives": 53,
+       "p50": 25.074,
+       "p95": 40.007
       }
      },
      "charge": {
       "exact": {
        "p50": {
-        "value": 25.505,
+        "value": 24.753,
         "ci95": [
-         24.708,
-         26.182
+         23.795,
+         25.655
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 33.267,
+        "value": 31.972,
         "ci95": [
-         31.37,
-         35.407
+         31.104,
+         34.699
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 36.767,
+        "value": 35.874,
         "ci95": [
-         33.751,
-         39.26
+         33.251,
+         38.345
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 43.072,
+        "value": 42.806,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        }
       },
       "max": 66.334,
-      "zeroDrives": 0,
+      "zeroDrives": 1,
       "gridLowerBracket": {
-       "p50": 25.377,
-       "p95": 36.52
+       "p50": 24.731,
+       "p95": 35.773
       },
       "shifted0p5": {
-       "p50": 25.359,
-       "p95": 36.759
+       "p50": 24.721,
+       "p95": 35.829
       },
       "exactMinusGrid": {
-       "p50": 0.034,
-       "p95": 0.2229
+       "p50": 0.0319,
+       "p95": 0.2177
       },
       "exposure600s": {
-       "p50": 24.195,
-       "p95": 33.806
+       "p50": 23.512,
+       "p95": 32.436
       },
-      "spearmanWithEligibleDuration": 0.499,
+      "spearmanWithEligibleDuration": 0.509,
       "eligibleAtLeast600s": {
-       "nDrives": 162,
-       "p50": 27.162,
-       "p95": 40.101
+       "nDrives": 190,
+       "p50": 26.635,
+       "p95": 39.268
       },
       "eligibleAtLeast1800s": {
-       "nDrives": 48,
-       "p50": 30.044,
-       "p95": 41.754
+       "nDrives": 53,
+       "p50": 29.982,
+       "p95": 41.271
       }
      },
      "eligibleSeconds": {
-      "p50": 520.6,
-      "p90": 2028.9
+      "p50": 509.2,
+      "p90": 1968.8
      }
     },
     "30": {
-     "nDrivesSupported": 357,
-     "nDaysSupported": 66,
+     "nDrivesSupported": 432,
+     "nDaysSupported": 79,
      "supportShareOfStratum": 1.0,
      "resolutionLimited": false,
      "discharge": {
       "exact": {
        "p50": {
-        "value": 9.555,
+        "value": 9.398,
         "ci95": [
-         8.917,
-         9.968
+         8.734,
+         9.819
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 16.492,
+        "value": 16.381,
         "ci95": [
-         14.669,
-         17.255
+         14.67,
+         17.017
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 18.07,
+        "value": 17.883,
         "ci95": [
-         16.927,
-         19.214
+         16.929,
+         19.113
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 21.495,
+        "value": 21.179,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        }
       },
       "max": 27.941,
       "zeroDrives": 1,
       "gridLowerBracket": {
-       "p50": 9.546,
-       "p95": 18.04
+       "p50": 9.385,
+       "p95": 17.864
       },
       "shifted0p5": {
-       "p50": 9.538,
-       "p95": 18.024
+       "p50": 9.387,
+       "p95": 17.858
       },
       "exactMinusGrid": {
-       "p50": 0.0078,
-       "p95": 0.0606
+       "p50": 0.0074,
+       "p95": 0.0552
       },
       "exposure600s": {
-       "p50": 8.948,
-       "p95": 16.941
+       "p50": 8.715,
+       "p95": 16.506
       },
-      "spearmanWithEligibleDuration": 0.629,
+      "spearmanWithEligibleDuration": 0.592,
       "eligibleAtLeast600s": {
-       "nDrives": 162,
-       "p50": 12.468,
-       "p95": 19.971
+       "nDrives": 190,
+       "p50": 12.367,
+       "p95": 19.838
       },
       "eligibleAtLeast1800s": {
-       "nDrives": 48,
-       "p50": 16.157,
-       "p95": 21.574
+       "nDrives": 53,
+       "p50": 16.021,
+       "p95": 21.48
       }
      },
      "charge": {
       "exact": {
        "p50": {
-        "value": 17.557,
+        "value": 17.413,
         "ci95": [
-         17.194,
-         18.012
+         17.085,
+         17.743
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 21.448,
+        "value": 21.256,
         "ci95": [
-         20.818,
-         22.295
+         20.685,
+         22.158
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 22.94,
+        "value": 22.806,
         "ci95": [
-         22.035,
-         23.899
+         21.645,
+         23.854
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 30.68,
+        "value": 27.114,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        }
       },
       "max": 38.979,
-      "zeroDrives": 14,
+      "zeroDrives": 18,
       "gridLowerBracket": {
-       "p50": 17.542,
-       "p95": 22.928
+       "p50": 17.408,
+       "p95": 22.789
       },
       "shifted0p5": {
-       "p50": 17.543,
-       "p95": 22.93
+       "p50": 17.376,
+       "p95": 22.794
       },
       "exactMinusGrid": {
-       "p50": 0.0082,
-       "p95": 0.0638
+       "p50": 0.008,
+       "p95": 0.0667
       },
       "exposure600s": {
-       "p50": 17.207,
-       "p95": 22.301
+       "p50": 17.069,
+       "p95": 22.222
       },
-      "spearmanWithEligibleDuration": 0.411,
+      "spearmanWithEligibleDuration": 0.445,
       "eligibleAtLeast600s": {
-       "nDrives": 162,
-       "p50": 18.051,
-       "p95": 23.984
+       "nDrives": 190,
+       "p50": 17.908,
+       "p95": 24.882
       },
       "eligibleAtLeast1800s": {
-       "nDrives": 48,
-       "p50": 19.464,
-       "p95": 26.33
+       "nDrives": 53,
+       "p50": 19.477,
+       "p95": 26.666
       }
      },
      "eligibleSeconds": {
-      "p50": 520.6,
-      "p90": 2028.9
+      "p50": 509.2,
+      "p90": 1968.8
      }
     },
     "60": {
-     "nDrivesSupported": 357,
-     "nDaysSupported": 66,
+     "nDrivesSupported": 432,
+     "nDaysSupported": 79,
      "supportShareOfStratum": 1.0,
      "resolutionLimited": false,
      "discharge": {
       "exact": {
        "p50": {
-        "value": 6.637,
+        "value": 6.63,
         "ci95": [
-         6.2,
-         7.111
+         6.238,
+         7.008
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 10.468,
+        "value": 10.189,
         "ci95": [
-         9.507,
-         11.385
+         9.48,
+         11.213
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 12.189,
+        "value": 11.677,
         "ci95": [
-         11.003,
-         13.024
+         11.022,
+         12.793
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 14.237,
+        "value": 14.095,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        }
       },
       "max": 16.685,
       "zeroDrives": 1,
       "gridLowerBracket": {
-       "p50": 6.631,
-       "p95": 12.188
+       "p50": 6.626,
+       "p95": 11.662
       },
       "shifted0p5": {
-       "p50": 6.636,
-       "p95": 12.18
+       "p50": 6.625,
+       "p95": 11.676
       },
       "exactMinusGrid": {
-       "p50": 0.0032,
-       "p95": 0.0283
+       "p50": 0.0029,
+       "p95": 0.0271
       },
       "exposure600s": {
-       "p50": 6.192,
-       "p95": 10.444
+       "p50": 6.188,
+       "p95": 9.965
       },
-      "spearmanWithEligibleDuration": 0.621,
+      "spearmanWithEligibleDuration": 0.576,
       "eligibleAtLeast600s": {
-       "nDrives": 162,
-       "p50": 8.187,
-       "p95": 13.237
+       "nDrives": 190,
+       "p50": 8.066,
+       "p95": 13.129
       },
       "eligibleAtLeast1800s": {
-       "nDrives": 48,
-       "p50": 10.077,
-       "p95": 13.511
+       "nDrives": 53,
+       "p50": 10.084,
+       "p95": 13.485
       }
      },
      "charge": {
       "exact": {
        "p50": {
-        "value": 13.404,
+        "value": 13.269,
         "ci95": [
-         12.774,
-         13.777
+         12.64,
+         13.54
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 17.416,
+        "value": 17.321,
         "ci95": [
-         16.852,
-         17.952
+         16.845,
+         17.766
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 18.088,
+        "value": 18.107,
         "ci95": [
-         17.833,
-         18.497
+         17.787,
+         18.499
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 19.887,
+        "value": 19.97,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        }
       },
       "max": 26.614,
-      "zeroDrives": 36,
+      "zeroDrives": 45,
       "gridLowerBracket": {
-       "p50": 13.403,
-       "p95": 18.088
+       "p50": 13.266,
+       "p95": 18.106
       },
       "shifted0p5": {
-       "p50": 13.4,
-       "p95": 18.06
+       "p50": 13.268,
+       "p95": 18.075
       },
       "exactMinusGrid": {
-       "p50": 0.0034,
-       "p95": 0.0418
+       "p50": 0.0033,
+       "p95": 0.0404
       },
       "exposure600s": {
-       "p50": 12.626,
+       "p50": 12.603,
        "p95": 18.056
       },
-      "spearmanWithEligibleDuration": 0.386,
+      "spearmanWithEligibleDuration": 0.414,
       "eligibleAtLeast600s": {
-       "nDrives": 162,
-       "p50": 14.115,
-       "p95": 18.27
+       "nDrives": 190,
+       "p50": 14.099,
+       "p95": 18.286
       },
       "eligibleAtLeast1800s": {
-       "nDrives": 48,
-       "p50": 14.98,
-       "p95": 18.287
+       "nDrives": 53,
+       "p50": 14.955,
+       "p95": 18.574
       }
      },
      "eligibleSeconds": {
-      "p50": 520.6,
-      "p90": 2028.9
+      "p50": 509.2,
+      "p90": 1940.6
      }
     },
     "120": {
-     "nDrivesSupported": 355,
-     "nDaysSupported": 66,
-     "supportShareOfStratum": 0.9944,
+     "nDrivesSupported": 430,
+     "nDaysSupported": 79,
+     "supportShareOfStratum": 0.9954,
      "resolutionLimited": false,
      "discharge": {
       "exact": {
        "p50": {
-        "value": 4.704,
+        "value": 4.754,
         "ci95": [
-         4.504,
-         4.934
+         4.525,
+         4.938
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 6.759,
+        "value": 6.793,
         "ci95": [
-         6.427,
-         7.082
+         6.474,
+         7.064
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 7.323,
+        "value": 7.311,
         "ci95": [
-         6.943,
-         7.454
+         7.011,
+         7.422
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 8.196,
+        "value": 8.174,
         "ci95": null,
-        "nDrives": 355,
-        "nDays": 66
+        "nDrives": 430,
+        "nDays": 79
        }
       },
       "max": 9.801,
-      "zeroDrives": 9,
+      "zeroDrives": 10,
       "gridLowerBracket": {
-       "p50": 4.703,
-       "p95": 7.321
+       "p50": 4.75,
+       "p95": 7.308
       },
       "shifted0p5": {
-       "p50": 4.7,
-       "p95": 7.322
+       "p50": 4.75,
+       "p95": 7.31
       },
       "exactMinusGrid": {
        "p50": 0.0014,
-       "p95": 0.0115
+       "p95": 0.0114
       },
       "exposure600s": {
-       "p50": 4.368,
-       "p95": 6.796
+       "p50": 4.384,
+       "p95": 6.919
       },
-      "spearmanWithEligibleDuration": 0.537,
+      "spearmanWithEligibleDuration": 0.483,
       "eligibleAtLeast600s": {
-       "nDrives": 162,
-       "p50": 5.421,
-       "p95": 7.491
+       "nDrives": 190,
+       "p50": 5.385,
+       "p95": 7.488
       },
       "eligibleAtLeast1800s": {
-       "nDrives": 48,
-       "p50": 6.456,
-       "p95": 8.196
-      }
-     },
-     "charge": {
-      "exact": {
-       "p50": {
-        "value": 7.77,
-        "ci95": [
-         7.317,
-         8.568
-        ],
-        "nDrives": 355,
-        "nDays": 66,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 13.704,
-        "ci95": [
-         12.589,
-         14.35
-        ],
-        "nDrives": 355,
-        "nDays": 66,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 14.89,
-        "ci95": [
-         14.224,
-         15.245
-        ],
-        "nDrives": 355,
-        "nDays": 66,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 15.974,
-        "ci95": null,
-        "nDrives": 355,
-        "nDays": 66
-       }
-      },
-      "max": 17.143,
-      "zeroDrives": 39,
-      "gridLowerBracket": {
-       "p50": 7.755,
-       "p95": 14.885
-      },
-      "shifted0p5": {
-       "p50": 7.769,
-       "p95": 14.884
-      },
-      "exactMinusGrid": {
-       "p50": 0.0016,
-       "p95": 0.0248
-      },
-      "exposure600s": {
-       "p50": 7.375,
-       "p95": 14.89
-      },
-      "spearmanWithEligibleDuration": 0.381,
-      "eligibleAtLeast600s": {
-       "nDrives": 162,
-       "p50": 8.877,
-       "p95": 14.16
-      },
-      "eligibleAtLeast1800s": {
-       "nDrives": 48,
-       "p50": 9.211,
-       "p95": 14.596
-      }
-     },
-     "eligibleSeconds": {
-      "p50": 520.6,
-      "p90": 2041.5
-     }
-    }
-   }
-  },
-  "slow": {
-   "nDrives": 423,
-   "nDays": 89,
-   "samplePeriodS": {
-    "median": 1.407,
-    "p95": 1.968
-   },
-   "byW": {
-    "5": {
-     "nDrivesSupported": 423,
-     "nDaysSupported": 89,
-     "supportShareOfStratum": 1.0,
-     "resolutionLimited": false,
-     "discharge": {
-      "exact": {
-       "p50": {
-        "value": 24.969,
-        "ci95": [
-         23.569,
-         26.553
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 34.895,
-        "ci95": [
-         33.413,
-         36.394
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 37.495,
-        "ci95": [
-         36.075,
-         39.685
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 49.426,
-        "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
-       }
-      },
-      "max": 58.877,
-      "zeroDrives": 0,
-      "gridLowerBracket": {
-       "p50": 24.968,
-       "p95": 36.99
-      },
-      "shifted0p5": {
-       "p50": 24.76,
-       "p95": 37.437
-      },
-      "exactMinusGrid": {
-       "p50": 0.0778,
-       "p95": 0.5909
-      },
-      "exposure600s": {
-       "p50": 23.222,
-       "p95": 33.043
-      },
-      "spearmanWithEligibleDuration": 0.623,
-      "eligibleAtLeast600s": {
-       "nDrives": 210,
-       "p50": 29.202,
-       "p95": 40.107
-      },
-      "eligibleAtLeast1800s": {
-       "nDrives": 93,
-       "p50": 31.992,
-       "p95": 40.397
-      }
-     },
-     "charge": {
-      "exact": {
-       "p50": {
-        "value": 32.223,
-        "ci95": [
-         30.314,
-         33.542
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 50.159,
-        "ci95": [
-         42.489,
-         53.812
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 56.778,
-        "ci95": [
-         51.761,
-         60.451
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 66.602,
-        "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
-       }
-      },
-      "max": 71.366,
-      "zeroDrives": 0,
-      "gridLowerBracket": {
-       "p50": 32.076,
-       "p95": 56.441
-      },
-      "shifted0p5": {
-       "p50": 32.019,
-       "p95": 56.429
-      },
-      "exactMinusGrid": {
-       "p50": 0.0947,
-       "p95": 0.5486
-      },
-      "exposure600s": {
-       "p50": 29.586,
-       "p95": 44.538
-      },
-      "spearmanWithEligibleDuration": 0.609,
-      "eligibleAtLeast600s": {
-       "nDrives": 210,
-       "p50": 36.457,
-       "p95": 61.461
-      },
-      "eligibleAtLeast1800s": {
-       "nDrives": 93,
-       "p50": 43.946,
-       "p95": 64.974
-      }
-     },
-     "eligibleSeconds": {
-      "p50": 598.0,
-      "p90": 3499.4
-     }
-    },
-    "10": {
-     "nDrivesSupported": 423,
-     "nDaysSupported": 89,
-     "supportShareOfStratum": 1.0,
-     "resolutionLimited": false,
-     "discharge": {
-      "exact": {
-       "p50": {
-        "value": 19.637,
-        "ci95": [
-         18.162,
-         20.798
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 28.435,
-        "ci95": [
-         26.85,
-         29.568
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 30.476,
-        "ci95": [
-         29.288,
-         31.106
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 35.91,
-        "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
-       }
-      },
-      "max": 46.644,
-      "zeroDrives": 0,
-      "gridLowerBracket": {
-       "p50": 19.513,
-       "p95": 30.458
-      },
-      "shifted0p5": {
-       "p50": 19.618,
-       "p95": 30.348
-      },
-      "exactMinusGrid": {
-       "p50": 0.0275,
-       "p95": 0.1974
-      },
-      "exposure600s": {
-       "p50": 17.839,
-       "p95": 26.847
-      },
-      "spearmanWithEligibleDuration": 0.645,
-      "eligibleAtLeast600s": {
-       "nDrives": 210,
-       "p50": 23.647,
-       "p95": 31.14
-      },
-      "eligibleAtLeast1800s": {
-       "nDrives": 93,
-       "p50": 25.896,
-       "p95": 31.338
-      }
-     },
-     "charge": {
-      "exact": {
-       "p50": {
-        "value": 26.72,
-        "ci95": [
-         25.726,
-         27.971
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 39.294,
-        "ci95": [
-         36.706,
-         43.531
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 45.123,
-        "ci95": [
-         40.32,
-         49.37
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 53.759,
-        "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
-       }
-      },
-      "max": 65.522,
-      "zeroDrives": 0,
-      "gridLowerBracket": {
-       "p50": 26.715,
-       "p95": 44.726
-      },
-      "shifted0p5": {
-       "p50": 26.673,
-       "p95": 45.103
-      },
-      "exactMinusGrid": {
-       "p50": 0.0358,
-       "p95": 0.2603
-      },
-      "exposure600s": {
-       "p50": 25.033,
-       "p95": 38.055
-      },
-      "spearmanWithEligibleDuration": 0.57,
-      "eligibleAtLeast600s": {
-       "nDrives": 210,
-       "p50": 30.11,
-       "p95": 49.707
-      },
-      "eligibleAtLeast1800s": {
-       "nDrives": 93,
-       "p50": 35.47,
-       "p95": 51.966
-      }
-     },
-     "eligibleSeconds": {
-      "p50": 598.0,
-      "p90": 3499.4
-     }
-    },
-    "30": {
-     "nDrivesSupported": 423,
-     "nDaysSupported": 89,
-     "supportShareOfStratum": 1.0,
-     "resolutionLimited": false,
-     "discharge": {
-      "exact": {
-       "p50": {
-        "value": 10.702,
-        "ci95": [
-         9.909,
-         11.727
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 18.756,
-        "ci95": [
-         17.292,
-         19.917
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 20.571,
-        "ci95": [
-         18.972,
-         21.808
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 24.141,
-        "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
-       }
-      },
-      "max": 28.1,
-      "zeroDrives": 0,
-      "gridLowerBracket": {
-       "p50": 10.692,
-       "p95": 20.559
-      },
-      "shifted0p5": {
-       "p50": 10.685,
-       "p95": 20.529
-      },
-      "exactMinusGrid": {
-       "p50": 0.0081,
-       "p95": 0.0607
-      },
-      "exposure600s": {
-       "p50": 9.737,
-       "p95": 18.22
-      },
-      "spearmanWithEligibleDuration": 0.663,
-      "eligibleAtLeast600s": {
-       "nDrives": 210,
-       "p50": 14.16,
-       "p95": 22.115
-      },
-      "eligibleAtLeast1800s": {
-       "nDrives": 93,
-       "p50": 17.005,
-       "p95": 23.55
-      }
-     },
-     "charge": {
-      "exact": {
-       "p50": {
-        "value": 18.237,
-        "ci95": [
-         17.898,
-         18.735
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 24.061,
-        "ci95": [
-         22.704,
-         26.479
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 27.084,
-        "ci95": [
-         25.222,
-         29.445
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 32.238,
-        "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
-       }
-      },
-      "max": 40.752,
-      "zeroDrives": 3,
-      "gridLowerBracket": {
-       "p50": 18.235,
-       "p95": 27.053
-      },
-      "shifted0p5": {
-       "p50": 18.197,
-       "p95": 27.078
-      },
-      "exactMinusGrid": {
-       "p50": 0.0104,
-       "p95": 0.0722
-      },
-      "exposure600s": {
-       "p50": 17.354,
-       "p95": 23.747
-      },
-      "spearmanWithEligibleDuration": 0.473,
-      "eligibleAtLeast600s": {
-       "nDrives": 210,
-       "p50": 19.332,
-       "p95": 30.035
-      },
-      "eligibleAtLeast1800s": {
-       "nDrives": 93,
-       "p50": 20.597,
-       "p95": 30.496
-      }
-     },
-     "eligibleSeconds": {
-      "p50": 598.0,
-      "p90": 3499.4
-     }
-    },
-    "60": {
-     "nDrivesSupported": 423,
-     "nDaysSupported": 89,
-     "supportShareOfStratum": 1.0,
-     "resolutionLimited": false,
-     "discharge": {
-      "exact": {
-       "p50": {
-        "value": 7.111,
-        "ci95": [
-         6.717,
-         7.68
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 12.879,
-        "ci95": [
-         11.832,
-         14.162
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 15.253,
-        "ci95": [
-         13.454,
-         16.662
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 18.299,
-        "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
-       }
-      },
-      "max": 20.667,
-      "zeroDrives": 1,
-      "gridLowerBracket": {
-       "p50": 7.106,
-       "p95": 15.246
-      },
-      "shifted0p5": {
-       "p50": 7.07,
-       "p95": 15.248
-      },
-      "exactMinusGrid": {
-       "p50": 0.0039,
-       "p95": 0.0247
-      },
-      "exposure600s": {
-       "p50": 6.492,
-       "p95": 11.678
-      },
-      "spearmanWithEligibleDuration": 0.647,
-      "eligibleAtLeast600s": {
-       "nDrives": 210,
-       "p50": 9.388,
-       "p95": 17.199
-      },
-      "eligibleAtLeast1800s": {
-       "nDrives": 93,
-       "p50": 11.479,
-       "p95": 17.979
-      }
-     },
-     "charge": {
-      "exact": {
-       "p50": {
-        "value": 13.486,
-        "ci95": [
-         13.166,
-         13.807
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 17.526,
-        "ci95": [
-         16.926,
-         17.962
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 18.688,
-        "ci95": [
-         17.961,
-         19.38
-        ],
-        "nDrives": 423,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 20.694,
-        "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
-       }
-      },
-      "max": 25.578,
-      "zeroDrives": 14,
-      "gridLowerBracket": {
-       "p50": 13.484,
-       "p95": 18.686
-      },
-      "shifted0p5": {
-       "p50": 13.484,
-       "p95": 18.688
-      },
-      "exactMinusGrid": {
-       "p50": 0.0044,
-       "p95": 0.034
-      },
-      "exposure600s": {
-       "p50": 12.363,
-       "p95": 17.961
-      },
-      "spearmanWithEligibleDuration": 0.389,
-      "eligibleAtLeast600s": {
-       "nDrives": 210,
-       "p50": 14.663,
-       "p95": 19.874
-      },
-      "eligibleAtLeast1800s": {
-       "nDrives": 93,
-       "p50": 14.88,
-       "p95": 20.496
-      }
-     },
-     "eligibleSeconds": {
-      "p50": 598.0,
-      "p90": 3499.4
-     }
-    },
-    "120": {
-     "nDrivesSupported": 420,
-     "nDaysSupported": 89,
-     "supportShareOfStratum": 0.9929,
-     "resolutionLimited": false,
-     "discharge": {
-      "exact": {
-       "p50": {
-        "value": 4.772,
-        "ci95": [
-         4.473,
-         5.123
-        ],
-        "nDrives": 420,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 7.398,
-        "ci95": [
-         7.03,
-         7.895
-        ],
-        "nDrives": 420,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 9.06,
-        "ci95": [
-         7.805,
-         10.114
-        ],
-        "nDrives": 420,
-        "nDays": 89,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 11.115,
-        "ci95": null,
-        "nDrives": 420,
-        "nDays": 89
-       }
-      },
-      "max": 12.571,
-      "zeroDrives": 7,
-      "gridLowerBracket": {
-       "p50": 4.769,
-       "p95": 9.06
-      },
-      "shifted0p5": {
-       "p50": 4.768,
-       "p95": 9.053
-      },
-      "exactMinusGrid": {
-       "p50": 0.0015,
-       "p95": 0.0135
-      },
-      "exposure600s": {
-       "p50": 4.146,
-       "p95": 6.828
-      },
-      "spearmanWithEligibleDuration": 0.633,
-      "eligibleAtLeast600s": {
-       "nDrives": 210,
-       "p50": 5.649,
-       "p95": 10.171
-      },
-      "eligibleAtLeast1800s": {
-       "nDrives": 93,
-       "p50": 6.617,
-       "p95": 11.112
+       "nDrives": 53,
+       "p50": 6.474,
+       "p95": 8.243
       }
      },
      "charge": {
@@ -1461,78 +711,828 @@
        "p50": {
         "value": 7.737,
         "ci95": [
-         7.293,
-         7.974
+         7.319,
+         8.462
         ],
-        "nDrives": 420,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 12.099,
+        "value": 13.53,
         "ci95": [
-         11.401,
-         12.723
+         12.597,
+         14.211
         ],
-        "nDrives": 420,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 13.652,
+        "value": 14.842,
         "ci95": [
-         12.897,
-         14.049
+         14.284,
+         15.203
         ],
-        "nDrives": 420,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 15.696,
+        "value": 15.744,
         "ci95": null,
-        "nDrives": 420,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 79
        }
       },
-      "max": 16.568,
-      "zeroDrives": 21,
+      "max": 17.143,
+      "zeroDrives": 52,
       "gridLowerBracket": {
-       "p50": 7.734,
-       "p95": 13.646
+       "p50": 7.737,
+       "p95": 14.842
       },
       "shifted0p5": {
-       "p50": 7.736,
-       "p95": 13.652
+       "p50": 7.734,
+       "p95": 14.84
       },
       "exactMinusGrid": {
-       "p50": 0.002,
-       "p95": 0.0208
+       "p50": 0.0015,
+       "p95": 0.0237
       },
       "exposure600s": {
-       "p50": 6.905,
-       "p95": 13.528
+       "p50": 7.382,
+       "p95": 14.842
       },
-      "spearmanWithEligibleDuration": 0.457,
+      "spearmanWithEligibleDuration": 0.402,
       "eligibleAtLeast600s": {
-       "nDrives": 210,
-       "p50": 8.448,
-       "p95": 13.409
+       "nDrives": 190,
+       "p50": 9.006,
+       "p95": 14.067
       },
       "eligibleAtLeast1800s": {
-       "nDrives": 93,
-       "p50": 9.032,
-       "p95": 13.265
+       "nDrives": 53,
+       "p50": 9.219,
+       "p95": 14.51
       }
      },
      "eligibleSeconds": {
-      "p50": 599.7,
-      "p90": 3511.7
+      "p50": 509.2,
+      "p90": 1943.9
+     }
+    }
+   }
+  },
+  "slow": {
+   "nDrives": 430,
+   "nDays": 94,
+   "samplePeriodS": {
+    "median": 1.403,
+    "p95": 1.965
+   },
+   "byW": {
+    "5": {
+     "nDrivesSupported": 430,
+     "nDaysSupported": 94,
+     "supportShareOfStratum": 1.0,
+     "resolutionLimited": false,
+     "discharge": {
+      "exact": {
+       "p50": {
+        "value": 24.74,
+        "ci95": [
+         23.528,
+         26.454
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 34.887,
+        "ci95": [
+         33.383,
+         36.384
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 37.471,
+        "ci95": [
+         36.065,
+         39.486
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 49.414,
+        "ci95": null,
+        "nDrives": 430,
+        "nDays": 94
+       }
+      },
+      "max": 58.877,
+      "zeroDrives": 0,
+      "gridLowerBracket": {
+       "p50": 24.657,
+       "p95": 36.986
+      },
+      "shifted0p5": {
+       "p50": 24.629,
+       "p95": 37.379
+      },
+      "exactMinusGrid": {
+       "p50": 0.0772,
+       "p95": 0.5887
+      },
+      "exposure600s": {
+       "p50": 22.847,
+       "p95": 32.917
+      },
+      "spearmanWithEligibleDuration": 0.622,
+      "eligibleAtLeast600s": {
+       "nDrives": 212,
+       "p50": 29.175,
+       "p95": 40.094
+      },
+      "eligibleAtLeast1800s": {
+       "nDrives": 94,
+       "p50": 31.94,
+       "p95": 40.394
+      }
+     },
+     "charge": {
+      "exact": {
+       "p50": {
+        "value": 31.924,
+        "ci95": [
+         30.278,
+         33.5
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 50.082,
+        "ci95": [
+         42.438,
+         53.365
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 56.714,
+        "ci95": [
+         51.761,
+         60.282
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 66.575,
+        "ci95": null,
+        "nDrives": 430,
+        "nDays": 94
+       }
+      },
+      "max": 71.366,
+      "zeroDrives": 0,
+      "gridLowerBracket": {
+       "p50": 31.763,
+       "p95": 56.376
+      },
+      "shifted0p5": {
+       "p50": 31.846,
+       "p95": 56.334
+      },
+      "exactMinusGrid": {
+       "p50": 0.0951,
+       "p95": 0.5441
+      },
+      "exposure600s": {
+       "p50": 29.519,
+       "p95": 44.308
+      },
+      "spearmanWithEligibleDuration": 0.609,
+      "eligibleAtLeast600s": {
+       "nDrives": 212,
+       "p50": 36.309,
+       "p95": 61.453
+      },
+      "eligibleAtLeast1800s": {
+       "nDrives": 94,
+       "p50": 43.06,
+       "p95": 64.88
+      }
+     },
+     "eligibleSeconds": {
+      "p50": 587.8,
+      "p90": 3458.4
+     }
+    },
+    "10": {
+     "nDrivesSupported": 430,
+     "nDaysSupported": 94,
+     "supportShareOfStratum": 1.0,
+     "resolutionLimited": false,
+     "discharge": {
+      "exact": {
+       "p50": {
+        "value": 19.511,
+        "ci95": [
+         18.261,
+         20.681
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 28.408,
+        "ci95": [
+         26.797,
+         29.452
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 30.469,
+        "ci95": [
+         29.303,
+         31.046
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 35.714,
+        "ci95": null,
+        "nDrives": 430,
+        "nDays": 94
+       }
+      },
+      "max": 46.644,
+      "zeroDrives": 0,
+      "gridLowerBracket": {
+       "p50": 19.434,
+       "p95": 30.457
+      },
+      "shifted0p5": {
+       "p50": 19.48,
+       "p95": 30.317
+      },
+      "exactMinusGrid": {
+       "p50": 0.0278,
+       "p95": 0.1982
+      },
+      "exposure600s": {
+       "p50": 17.837,
+       "p95": 26.768
+      },
+      "spearmanWithEligibleDuration": 0.643,
+      "eligibleAtLeast600s": {
+       "nDrives": 212,
+       "p50": 23.609,
+       "p95": 31.123
+      },
+      "eligibleAtLeast1800s": {
+       "nDrives": 94,
+       "p50": 25.893,
+       "p95": 31.322
+      }
+     },
+     "charge": {
+      "exact": {
+       "p50": {
+        "value": 26.712,
+        "ci95": [
+         25.717,
+         27.77
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 39.186,
+        "ci95": [
+         36.694,
+         43.454
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 44.984,
+        "ci95": [
+         40.284,
+         48.71
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 53.685,
+        "ci95": null,
+        "nDrives": 430,
+        "nDays": 94
+       }
+      },
+      "max": 65.522,
+      "zeroDrives": 0,
+      "gridLowerBracket": {
+       "p50": 26.68,
+       "p95": 44.605
+      },
+      "shifted0p5": {
+       "p50": 26.646,
+       "p95": 44.915
+      },
+      "exactMinusGrid": {
+       "p50": 0.0358,
+       "p95": 0.2605
+      },
+      "exposure600s": {
+       "p50": 24.998,
+       "p95": 37.993
+      },
+      "spearmanWithEligibleDuration": 0.573,
+      "eligibleAtLeast600s": {
+       "nDrives": 212,
+       "p50": 30.11,
+       "p95": 49.697
+      },
+      "eligibleAtLeast1800s": {
+       "nDrives": 94,
+       "p50": 35.298,
+       "p95": 51.938
+      }
+     },
+     "eligibleSeconds": {
+      "p50": 587.8,
+      "p90": 3458.4
+     }
+    },
+    "30": {
+     "nDrivesSupported": 430,
+     "nDaysSupported": 94,
+     "supportShareOfStratum": 1.0,
+     "resolutionLimited": false,
+     "discharge": {
+      "exact": {
+       "p50": {
+        "value": 10.692,
+        "ci95": [
+         9.874,
+         11.693
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 18.733,
+        "ci95": [
+         17.289,
+         19.911
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 20.553,
+        "ci95": [
+         18.958,
+         21.803
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 24.108,
+        "ci95": null,
+        "nDrives": 430,
+        "nDays": 94
+       }
+      },
+      "max": 28.1,
+      "zeroDrives": 0,
+      "gridLowerBracket": {
+       "p50": 10.675,
+       "p95": 20.511
+      },
+      "shifted0p5": {
+       "p50": 10.681,
+       "p95": 20.527
+      },
+      "exactMinusGrid": {
+       "p50": 0.008,
+       "p95": 0.0582
+      },
+      "exposure600s": {
+       "p50": 9.719,
+       "p95": 18.171
+      },
+      "spearmanWithEligibleDuration": 0.662,
+      "eligibleAtLeast600s": {
+       "nDrives": 212,
+       "p50": 14.103,
+       "p95": 22.092
+      },
+      "eligibleAtLeast1800s": {
+       "nDrives": 94,
+       "p50": 16.933,
+       "p95": 23.532
+      }
+     },
+     "charge": {
+      "exact": {
+       "p50": {
+        "value": 18.197,
+        "ci95": [
+         17.832,
+         18.682
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 24.056,
+        "ci95": [
+         22.697,
+         26.423
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 27.083,
+        "ci95": [
+         25.082,
+         29.252
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 32.215,
+        "ci95": null,
+        "nDrives": 430,
+        "nDays": 94
+       }
+      },
+      "max": 40.752,
+      "zeroDrives": 3,
+      "gridLowerBracket": {
+       "p50": 18.179,
+       "p95": 27.047
+      },
+      "shifted0p5": {
+       "p50": 18.165,
+       "p95": 27.078
+      },
+      "exactMinusGrid": {
+       "p50": 0.0105,
+       "p95": 0.0721
+      },
+      "exposure600s": {
+       "p50": 17.342,
+       "p95": 23.695
+      },
+      "spearmanWithEligibleDuration": 0.484,
+      "eligibleAtLeast600s": {
+       "nDrives": 212,
+       "p50": 19.332,
+       "p95": 29.999
+      },
+      "eligibleAtLeast1800s": {
+       "nDrives": 94,
+       "p50": 20.584,
+       "p95": 30.474
+      }
+     },
+     "eligibleSeconds": {
+      "p50": 587.8,
+      "p90": 3458.4
+     }
+    },
+    "60": {
+     "nDrivesSupported": 430,
+     "nDaysSupported": 94,
+     "supportShareOfStratum": 1.0,
+     "resolutionLimited": false,
+     "discharge": {
+      "exact": {
+       "p50": {
+        "value": 7.095,
+        "ci95": [
+         6.735,
+         7.642
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 12.821,
+        "ci95": [
+         11.772,
+         13.94
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 15.226,
+        "ci95": [
+         13.376,
+         16.662
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 18.297,
+        "ci95": null,
+        "nDrives": 430,
+        "nDays": 94
+       }
+      },
+      "max": 20.667,
+      "zeroDrives": 1,
+      "gridLowerBracket": {
+       "p50": 7.065,
+       "p95": 15.222
+      },
+      "shifted0p5": {
+       "p50": 7.068,
+       "p95": 15.217
+      },
+      "exactMinusGrid": {
+       "p50": 0.0039,
+       "p95": 0.0258
+      },
+      "exposure600s": {
+       "p50": 6.495,
+       "p95": 11.668
+      },
+      "spearmanWithEligibleDuration": 0.643,
+      "eligibleAtLeast600s": {
+       "nDrives": 212,
+       "p50": 9.388,
+       "p95": 17.192
+      },
+      "eligibleAtLeast1800s": {
+       "nDrives": 94,
+       "p50": 11.477,
+       "p95": 17.951
+      }
+     },
+     "charge": {
+      "exact": {
+       "p50": {
+        "value": 13.477,
+        "ci95": [
+         13.134,
+         13.776
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 17.491,
+        "ci95": [
+         16.899,
+         17.96
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 18.688,
+        "ci95": [
+         17.956,
+         19.368
+        ],
+        "nDrives": 430,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 20.68,
+        "ci95": null,
+        "nDrives": 430,
+        "nDays": 94
+       }
+      },
+      "max": 25.578,
+      "zeroDrives": 16,
+      "gridLowerBracket": {
+       "p50": 13.46,
+       "p95": 18.684
+      },
+      "shifted0p5": {
+       "p50": 13.475,
+       "p95": 18.688
+      },
+      "exactMinusGrid": {
+       "p50": 0.0044,
+       "p95": 0.0341
+      },
+      "exposure600s": {
+       "p50": 12.329,
+       "p95": 17.952
+      },
+      "spearmanWithEligibleDuration": 0.407,
+      "eligibleAtLeast600s": {
+       "nDrives": 212,
+       "p50": 14.678,
+       "p95": 19.873
+      },
+      "eligibleAtLeast1800s": {
+       "nDrives": 94,
+       "p50": 14.893,
+       "p95": 20.492
+      }
+     },
+     "eligibleSeconds": {
+      "p50": 587.8,
+      "p90": 3458.4
+     }
+    },
+    "120": {
+     "nDrivesSupported": 427,
+     "nDaysSupported": 94,
+     "supportShareOfStratum": 0.993,
+     "resolutionLimited": false,
+     "discharge": {
+      "exact": {
+       "p50": {
+        "value": 4.793,
+        "ci95": [
+         4.475,
+         5.123
+        ],
+        "nDrives": 427,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 7.376,
+        "ci95": [
+         7.026,
+         7.884
+        ],
+        "nDrives": 427,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 9.012,
+        "ci95": [
+         7.745,
+         10.113
+        ],
+        "nDrives": 427,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 11.114,
+        "ci95": null,
+        "nDrives": 427,
+        "nDays": 94
+       }
+      },
+      "max": 12.571,
+      "zeroDrives": 8,
+      "gridLowerBracket": {
+       "p50": 4.793,
+       "p95": 9.011
+      },
+      "shifted0p5": {
+       "p50": 4.774,
+       "p95": 9.004
+      },
+      "exactMinusGrid": {
+       "p50": 0.0015,
+       "p95": 0.0133
+      },
+      "exposure600s": {
+       "p50": 4.152,
+       "p95": 6.832
+      },
+      "spearmanWithEligibleDuration": 0.623,
+      "eligibleAtLeast600s": {
+       "nDrives": 212,
+       "p50": 5.649,
+       "p95": 10.161
+      },
+      "eligibleAtLeast1800s": {
+       "nDrives": 94,
+       "p50": 6.606,
+       "p95": 11.112
+      }
+     },
+     "charge": {
+      "exact": {
+       "p50": {
+        "value": 7.705,
+        "ci95": [
+         7.251,
+         7.924
+        ],
+        "nDrives": 427,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 11.968,
+        "ci95": [
+         11.386,
+         12.523
+        ],
+        "nDrives": 427,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 13.648,
+        "ci95": [
+         12.841,
+         14.041
+        ],
+        "nDrives": 427,
+        "nDays": 94,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 15.68,
+        "ci95": null,
+        "nDrives": 427,
+        "nDays": 94
+       }
+      },
+      "max": 16.568,
+      "zeroDrives": 24,
+      "gridLowerBracket": {
+       "p50": 7.695,
+       "p95": 13.644
+      },
+      "shifted0p5": {
+       "p50": 7.704,
+       "p95": 13.647
+      },
+      "exactMinusGrid": {
+       "p50": 0.002,
+       "p95": 0.0207
+      },
+      "exposure600s": {
+       "p50": 6.891,
+       "p95": 13.488
+      },
+      "spearmanWithEligibleDuration": 0.472,
+      "eligibleAtLeast600s": {
+       "nDrives": 212,
+       "p50": 8.469,
+       "p95": 13.408
+      },
+      "eligibleAtLeast1800s": {
+       "nDrives": 94,
+       "p50": 9.135,
+       "p95": 13.253
+      }
+     },
+     "eligibleSeconds": {
+      "p50": 598.0,
+      "p90": 3476.0
      }
     }
    }
   }
  },
  "unknownCadenceDriveSharePct": 0.0,
- "rawListSha256": "a7a1bbfa726e7e9f513fa29d23af9b4d62c3384c3855f6beb5724302f46ac550"
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db"
 }

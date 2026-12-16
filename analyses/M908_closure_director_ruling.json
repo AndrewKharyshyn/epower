@@ -1,0 +1,28 @@
+{
+ "milestone": "M908",
+ "date": "2026-12-14",
+ "role": "research-director (subagent), brief of the main session (gtr_closure_refresh escalation)",
+ "decision": "accept (conditional scoped ack, M827 template); effective only after A and B pass",
+ "go": "CONDITIONAL GO. The ack may be written now. It takes effect only after A and B pass. Until then the PR stays NO-GO.",
+ "scientific_meaning": "Pooled alpha* 0.646 [0.628,0.664] and f_gen 0.5076 [0.4438,0.5576] are inside their previous CIs, and the f_gen CI contains 0.5, so condition (c) passes. The infeasible count rose 41->68 only through the new drives: the 41 old drives reproduce exactly, and 27/82 new drives are infeasible (33% vs 7.3%; at M827 it was 11/79 new cold). This is a mix-and-scope signal: the alpha* closure has no feasible solution for much of this sub-zero-ambient batch. It is not a data error and not a change in alpha*.",
+ "conditions": [
+  "A (I3): alpha* with its CI and nInfeasible on the 564 old drives (98 days), under the current code, must equal 0.633 [0.615,0.650] and 41 at the printed precision. Then run the 82 new drives alone, split by thermal class and by sub-zero pack T, with n drives and days.",
+  "B: scoped blind audit. Recompute the 27 new infeasible flags and attribute each one (thermal class, sub-zero pack, cadence boundary-band drive, PID set / channel mapping, drive length). Stop condition: reproduced or not, plus the attribution table. No full method review.",
+  "Ack binding: list only the one escalation (/alphaStar/nInfeasibleDrivesBaseline). perDriveSha256 in lowercase hex as the script computes it. Bind master 68d1189870cf86c8155ce248af29a465."
+ ],
+ "limits": ["Cause is confounded: season, route, PID epoch and cadence change together."],
+ "language": [
+  "infeasible = no alpha in bounds closes the drive under the model. Never an error, invalid or failed drive.",
+  "Closure feasibility is not established for sub-zero drives (model scope).",
+  "'moved with the corpus (n=646, 111 days)'. Never 'corrected', 'validated' or 'improved'.",
+  "alpha* is an implied closure parameter, not a generator share. f_gen is estimated. The side of 0.5 is not established.",
+  "No new article figure."
+ ],
+ "follow_ups": [
+  "CHANGELOG: 41->68 (share 0.073->0.105); the 41/41 reproduction; 27/82 new with their ambient and pack-T range; the A and B results; ack and ruling paths; the M119-v2 carry.",
+  "Display: 'straddles' and 'includes 0.5' stay true; later bind them to a script-written ciContains0p5 key.",
+  "Payload-only key: infeasible share by thermal class.",
+  "Re-check at the next sub-zero ingestion."
+ ],
+ "needs_andrii_signoff": false
+}

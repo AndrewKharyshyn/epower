@@ -1,25 +1,25 @@
 {
- "generated_utc": "2026-12-14T10:32:29+00:00",
- "changelog_head": "## M906 (2026-12-14): CLAUDE.md points to the hand-over index (docs/open_items.md section 0) as the start of the open-items reading (docs only, owner decision 2026-12-14)",
+ "generated_utc": "2026-12-16T05:53:26+00:00",
+ "changelog_head": "## M908 (2026-12-16): Ingestion of 82 drives (2026-12-01 to 2026-12-14), ODO 48937 km; gate rulings, carried bracket leaves, regen support changes, power-fade reading change",
  "drive_master": {
-  "rows": 796,
+  "rows": 878,
   "cols": 190,
-  "md5": "ce842f32d43aa213a46a3d45bb0b0248",
-  "bytes": 840025
+  "md5": "68d1189870cf86c8155ce248af29a465",
+  "bytes": 925118
  },
  "summary_arrays": {
   "top_level_keys": 251,
-  "meta_totalDrives": 796,
-  "meta_dateRange": "May 11 \u2013 Dec 01, 2026",
-  "md5": "001e4ad9c0e3ef63799356225b08ea60"
+  "meta_totalDrives": 878,
+  "meta_dateRange": "May 11 \u2013 Dec 14, 2026",
+  "md5": "13ccfbc017a6c620048dddd3b9641c2a"
  },
  "raw": {
-  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-m846-wt\\raw",
-  "csv_files_on_disk": 807,
+  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
+  "csv_files_on_disk": 889,
   "manifest": {
-   "snapshotId": "2026-12-03_0a25bc53acdd3a29",
+   "snapshotId": "2026-12-15_b42d972cab467f82",
    "roles": {
-    "canonical": 796,
+    "canonical": 878,
     "comparison_only": 2,
     "auxiliary": 9,
     "derived": 2
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "8f79299c",
+  "head": "fde5ab62",
   "dirty": true
  },
  "python": "3.12.10"

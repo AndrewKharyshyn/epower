@@ -4,7 +4,7 @@
   "rawDir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw_only",
   "specSha256": "d0fffe3d94e23ff0a38bca88002a1301be14a1e6bed3f86a755dbd585235673e",
   "tag": "M377",
-  "gitHead": "8fb1eb79",
+  "gitHead": "fde5ab62",
   "scriptSha256": {
    "tools/m373_point.py": "4891e75bafdbbe35",
    "sensitivity_gtr.py": "f2d6066af11ca53e",
@@ -14,247 +14,247 @@
    "fuel_recon.py": "85468c4b3354c5a7",
    "model_constants.py": "70486c933c844505"
   },
-  "driveMasterMd5Before": "ce842f32d43aa213a46a3d45bb0b0248",
+  "driveMasterMd5Before": "68d1189870cf86c8155ce248af29a465",
   "stage": null,
   "sensitivityTarget": {
    "value": {
-    "gen100": 16.6,
-    "trac100": 18.83,
-    "fgen": 0.504,
-    "etaBus": 0.323
+    "gen100": 17.05,
+    "trac100": 19.17,
+    "fgen": 0.507,
+    "etaBus": 0.322
    },
    "source": "live payload corpus (summary_arrays.json generatorTractionRecon.corpus)"
   },
-  "fuelReconMasterForValidation": "repo fuel_recon_master.csv sha256 2b8b19dffcea7a20",
+  "fuelReconMasterForValidation": "repo fuel_recon_master.csv sha256 c3db303bb6328f79",
   "eligibility": {
    "rule": "canonical-clean (ens_outlier_v2 / ens_invalid explicit True excluded; eligibility.py)",
-   "nCacheDrives": 566
+   "nCacheDrives": 648
   },
   "driveIds": {
-   "nAll": 566,
-   "nClean": 566,
-   "nDaysClean": 98,
-   "idsSha256": "28e50d37f18f60e5"
+   "nAll": 648,
+   "nClean": 648,
+   "nDaysClean": 111,
+   "idsSha256": "f6c948bfa8b960da"
   },
   "sensitivityBaseGate": {
    "target": {
-    "gen100": 16.6,
-    "trac100": 18.83,
-    "fgen": 0.504,
-    "etaBus": 0.323
+    "gen100": 17.05,
+    "trac100": 19.17,
+    "fgen": 0.507,
+    "etaBus": 0.322
    },
    "base": {
-    "gen100": 16.6,
-    "trac100": 18.83,
-    "fgen": 0.504,
-    "etaBus": 0.323
+    "gen100": 17.05,
+    "trac100": 19.17,
+    "fgen": 0.507,
+    "etaBus": 0.322
    },
    "passed": true,
-   "nClean": 566,
+   "nClean": 648,
    "equalsSimultaneityCleanN": true
   },
-  "nFuelInstrumentedRows": 571,
+  "nFuelInstrumentedRows": 653,
   "speedSplitValidation": {
-   "nChecked": 566,
-   "nMatched": 566,
+   "nChecked": 648,
+   "nMatched": 648,
    "maxAbsDiffKwh100km": 0.0,
    "passed": true
   },
-  "driveMasterMd5After": "ce842f32d43aa213a46a3d45bb0b0248",
-  "runtimeS": 226
+  "driveMasterMd5After": "68d1189870cf86c8155ce248af29a465",
+  "runtimeS": 228
  },
  "sensitivity": {
   "axesUnrounded": [
    {
     "axis": "BASE (central)",
-    "gen100": 16.602695346553123,
-    "trac100": 18.826805763570732,
-    "fgen": 0.5035101693047548,
-    "etaBus": 0.3230481670108963
+    "gen100": 17.05467403388092,
+    "trac100": 19.16766708955498,
+    "fgen": 0.507464309593484,
+    "etaBus": 0.3220893905033828
    },
    {
     "axis": "BSFC optimistic (-6%)",
-    "gen100": 17.506582379377917,
-    "trac100": 19.593678260966417,
-    "fgen": 0.5229421713681612,
-    "etaBus": 0.3406356154970596
+    "gen100": 17.984978502919972,
+    "trac100": 19.95923764204638,
+    "fgen": 0.5269979589025889,
+    "etaBus": 0.33965883796512214
    },
    {
     "axis": "BSFC conservative (+9%)",
-    "gen100": 15.231830593168002,
-    "trac100": 17.70659251222059,
-    "fgen": 0.47209958100994037,
-    "etaBus": 0.29637446514761123
+    "gen100": 15.646489939340295,
+    "trac100": 18.01383678478186,
+    "fgen": 0.47591619396641816,
+    "etaBus": 0.29549485367282824
    },
    {
     "axis": "η_gen low (0.90)",
-    "gen100": 15.72886927568191,
-    "trac100": 18.106796894360546,
-    "fgen": 0.48376746806063925,
-    "etaBus": 0.3060456319050597
+    "gen100": 16.15705961104509,
+    "trac100": 18.425999804353797,
+    "fgen": 0.48763919224586677,
+    "etaBus": 0.30513731731899435
    },
    {
     "axis": "η_gen high (0.97)",
-    "gen100": 16.95222577490161,
-    "trac100": 19.12047380634105,
-    "fgen": 0.5111356705508217,
-    "etaBus": 0.3298491810532309
+    "gen100": 17.413719803015262,
+    "trac100": 19.470207066581317,
+    "fgen": 0.5151176301745479,
+    "etaBus": 0.3288702197771383
    },
    {
     "axis": "P_aux low (0.2kW)",
-    "gen100": 16.602695346553123,
-    "trac100": 19.563787727605007,
-    "fgen": 0.4939497411539429,
-    "etaBus": 0.3230481670108963
+    "gen100": 17.05467403388092,
+    "trac100": 19.93228129022941,
+    "fgen": 0.4980527344616159,
+    "etaBus": 0.3220893905033828
    },
    {
     "axis": "P_aux high (1.2kW)",
-    "gen100": 16.602695346553123,
-    "trac100": 17.2542084721378,
-    "fgen": 0.5242130596209874,
-    "etaBus": 0.3230481670108963
+    "gen100": 17.05467403388092,
+    "trac100": 17.529269451959117,
+    "fgen": 0.5277796150509698,
+    "etaBus": 0.3220893905033828
    },
    {
     "axis": "cold penalty OFF",
-    "gen100": 17.73905868964583,
-    "trac100": 19.697946308918283,
-    "fgen": 0.5254674035812817,
-    "etaBus": 0.34515904041921225
+    "gen100": 18.275056230057398,
+    "trac100": 20.1167128143621,
+    "fgen": 0.5307006551937208,
+    "etaBus": 0.34513715775866904
    },
    {
     "axis": "cold penalty heavy (×1.45)",
-    "gen100": 15.975736260708873,
-    "trac100": 18.43348326087022,
-    "fgen": 0.49291636996630067,
-    "etaBus": 0.3108490644407909
+    "gen100": 16.381359718749078,
+    "trac100": 18.73643362168511,
+    "fgen": 0.49612822087391795,
+    "etaBus": 0.309373380983225
    },
    {
     "axis": "OPT band wide (1750-2250)",
-    "gen100": 16.623659319748885,
-    "trac100": 18.844085815694253,
-    "fgen": 0.5039654511495267,
-    "etaBus": 0.3234560750627393
+    "gen100": 17.07550466460661,
+    "trac100": 19.184883985068367,
+    "fgen": 0.5079063208938882,
+    "etaBus": 0.32248279146436915
    }
   ],
   "axes": [
    {
     "axis": "BASE (central)",
-    "gen100": 16.6,
-    "trac100": 18.83,
-    "fgen": 0.504,
-    "etaBus": 0.323,
-    "nClean": 566
+    "gen100": 17.05,
+    "trac100": 19.17,
+    "fgen": 0.507,
+    "etaBus": 0.322,
+    "nClean": 648
    },
    {
     "axis": "BSFC optimistic (-6%)",
-    "gen100": 17.51,
-    "trac100": 19.59,
-    "fgen": 0.523,
-    "etaBus": 0.341,
-    "nClean": 566
+    "gen100": 17.98,
+    "trac100": 19.96,
+    "fgen": 0.527,
+    "etaBus": 0.34,
+    "nClean": 648
    },
    {
     "axis": "BSFC conservative (+9%)",
-    "gen100": 15.23,
-    "trac100": 17.71,
-    "fgen": 0.472,
-    "etaBus": 0.296,
-    "nClean": 566
+    "gen100": 15.65,
+    "trac100": 18.01,
+    "fgen": 0.476,
+    "etaBus": 0.295,
+    "nClean": 648
    },
    {
     "axis": "η_gen low (0.90)",
-    "gen100": 15.73,
-    "trac100": 18.11,
-    "fgen": 0.484,
-    "etaBus": 0.306,
-    "nClean": 566
+    "gen100": 16.16,
+    "trac100": 18.43,
+    "fgen": 0.488,
+    "etaBus": 0.305,
+    "nClean": 648
    },
    {
     "axis": "η_gen high (0.97)",
-    "gen100": 16.95,
-    "trac100": 19.12,
-    "fgen": 0.511,
-    "etaBus": 0.33,
-    "nClean": 566
+    "gen100": 17.41,
+    "trac100": 19.47,
+    "fgen": 0.515,
+    "etaBus": 0.329,
+    "nClean": 648
    },
    {
     "axis": "P_aux low (0.2kW)",
-    "gen100": 16.6,
-    "trac100": 19.56,
-    "fgen": 0.494,
-    "etaBus": 0.323,
-    "nClean": 566
+    "gen100": 17.05,
+    "trac100": 19.93,
+    "fgen": 0.498,
+    "etaBus": 0.322,
+    "nClean": 648
    },
    {
     "axis": "P_aux high (1.2kW)",
-    "gen100": 16.6,
-    "trac100": 17.25,
-    "fgen": 0.524,
-    "etaBus": 0.323,
-    "nClean": 566
+    "gen100": 17.05,
+    "trac100": 17.53,
+    "fgen": 0.528,
+    "etaBus": 0.322,
+    "nClean": 648
    },
    {
     "axis": "cold penalty OFF",
-    "gen100": 17.74,
-    "trac100": 19.7,
-    "fgen": 0.525,
+    "gen100": 18.28,
+    "trac100": 20.12,
+    "fgen": 0.531,
     "etaBus": 0.345,
-    "nClean": 566
+    "nClean": 648
    },
    {
     "axis": "cold penalty heavy (×1.45)",
-    "gen100": 15.98,
-    "trac100": 18.43,
-    "fgen": 0.493,
-    "etaBus": 0.311,
-    "nClean": 566
+    "gen100": 16.38,
+    "trac100": 18.74,
+    "fgen": 0.496,
+    "etaBus": 0.309,
+    "nClean": 648
    },
    {
     "axis": "OPT band wide (1750-2250)",
-    "gen100": 16.62,
-    "trac100": 18.84,
-    "fgen": 0.504,
-    "etaBus": 0.323,
-    "nClean": 566
+    "gen100": 17.08,
+    "trac100": 19.18,
+    "fgen": 0.508,
+    "etaBus": 0.322,
+    "nClean": 648
    }
   ],
-  "nDrives": 566,
-  "nDays": 98
+  "nDrives": 648,
+  "nDays": 111
  },
  "simultaneity": {
   "rows": [
    {
     "type": "urban",
-    "nDrives": 481,
-    "engineOnHours": 33.5,
-    "genPlusBattDischarge": 18.8,
-    "chargesAndDrives": 49.2,
-    "genAloneNeutral": 7.0,
-    "fullyBanked": 25.0
+    "nDrives": 550,
+    "engineOnHours": 40.3,
+    "genPlusBattDischarge": 18.7,
+    "chargesAndDrives": 48.8,
+    "genAloneNeutral": 9.0,
+    "fullyBanked": 23.5
    },
    {
     "type": "mixed",
-    "nDrives": 20,
-    "engineOnHours": 4.3,
-    "genPlusBattDischarge": 26.2,
+    "nDrives": 21,
+    "engineOnHours": 4.5,
+    "genPlusBattDischarge": 26.4,
     "chargesAndDrives": 57.4,
-    "genAloneNeutral": 3.7,
-    "fullyBanked": 12.7
+    "genAloneNeutral": 3.8,
+    "fullyBanked": 12.5
    },
    {
     "type": "mixed_highway",
-    "nDrives": 12,
-    "engineOnHours": 7.6,
-    "genPlusBattDischarge": 45.4,
-    "chargesAndDrives": 40.0,
+    "nDrives": 14,
+    "engineOnHours": 8.7,
+    "genPlusBattDischarge": 45.0,
+    "chargesAndDrives": 40.6,
     "genAloneNeutral": 4.7,
-    "fullyBanked": 9.9
+    "fullyBanked": 9.7
    },
    {
     "type": "highway",
     "nDrives": 5,
     "engineOnHours": 5.8,
-    "genPlusBattDischarge": 47.8,
+    "genPlusBattDischarge": 47.9,
     "chargesAndDrives": 36.0,
     "genAloneNeutral": 10.9,
     "fullyBanked": 5.2
@@ -264,42 +264,42 @@
    "epsTracKw": 0.5,
    "epsBattKw": 0.5
   },
-  "nDrives": 566,
-  "nDays": 98
+  "nDrives": 648,
+  "nDays": 111
  },
  "speedSplit": {
   "bins": [
    {
     "bin": "0-20",
-    "nDrives": 566,
-    "distKm": 356.5,
-    "generator": 9.15,
-    "battery": 27.1,
-    "fGen": 0.2523
+    "nDrives": 648,
+    "distKm": 405.1,
+    "generator": 11.02,
+    "battery": 26.61,
+    "fGen": 0.2929
    },
    {
     "bin": "20-60",
-    "nDrives": 562,
-    "distKm": 1984.4,
-    "generator": 6.02,
-    "battery": 11.89,
-    "fGen": 0.3361
+    "nDrives": 644,
+    "distKm": 2198.1,
+    "generator": 6.22,
+    "battery": 11.82,
+    "fGen": 0.3447
    },
    {
     "bin": "60-90",
-    "nDrives": 145,
-    "distKm": 1341.9,
-    "generator": 9.7,
+    "nDrives": 155,
+    "distKm": 1464.3,
+    "generator": 10.06,
     "battery": 5.63,
-    "fGen": 0.6325
+    "fGen": 0.6412
    },
    {
     "bin": "90-120",
-    "nDrives": 79,
-    "distKm": 925.6,
-    "generator": 16.38,
-    "battery": 2.62,
-    "fGen": 0.862
+    "nDrives": 83,
+    "distKm": 945.2,
+    "generator": 16.49,
+    "battery": 2.63,
+    "fGen": 0.8626
    },
    {
     "bin": "120+",
@@ -310,38 +310,38 @@
     "fGen": 0.8465
    }
   ],
-  "nDrives": 566,
-  "nDays": 98
+  "nDrives": 648,
+  "nDays": 111
  },
  "deadband": {
   "0.25_0.25": {
    "rows": [
     {
      "type": "urban",
-     "nDrives": 481,
-     "engineOnHours": 33.5,
-     "genPlusBattDischarge": 20.4,
+     "nDrives": 550,
+     "engineOnHours": 40.3,
+     "genPlusBattDischarge": 20.8,
      "chargesAndDrives": 52.1,
-     "genAloneNeutral": 4.1,
-     "fullyBanked": 23.5
+     "genAloneNeutral": 5.2,
+     "fullyBanked": 21.9
     },
     {
      "type": "mixed",
-     "nDrives": 20,
-     "engineOnHours": 4.3,
-     "genPlusBattDischarge": 27.2,
+     "nDrives": 21,
+     "engineOnHours": 4.5,
+     "genPlusBattDischarge": 27.4,
      "chargesAndDrives": 58.6,
      "genAloneNeutral": 2.1,
-     "fullyBanked": 12.2
+     "fullyBanked": 12.0
     },
     {
      "type": "mixed_highway",
-     "nDrives": 12,
-     "engineOnHours": 7.6,
-     "genPlusBattDischarge": 46.8,
-     "chargesAndDrives": 41.1,
+     "nDrives": 14,
+     "engineOnHours": 8.7,
+     "genPlusBattDischarge": 46.3,
+     "chargesAndDrives": 41.7,
      "genAloneNeutral": 2.6,
-     "fullyBanked": 9.6
+     "fullyBanked": 9.4
     },
     {
      "type": "highway",
@@ -355,20 +355,20 @@
    ],
    "bandShareEngineOn": {
     "urban": {
-     "absPtracLEeps": 0.0287,
-     "absPbattLEeps": 0.0406
+     "absPtracLEeps": 0.0285,
+     "absPbattLEeps": 0.0518
     },
     "mixed_highway": {
-     "absPtracLEeps": 0.0053,
-     "absPbattLEeps": 0.0257
+     "absPtracLEeps": 0.0052,
+     "absPbattLEeps": 0.0259
     },
     "mixed": {
-     "absPtracLEeps": 0.0089,
-     "absPbattLEeps": 0.0205
+     "absPtracLEeps": 0.0086,
+     "absPbattLEeps": 0.0211
     },
     "highway": {
      "absPtracLEeps": 0.0031,
-     "absPbattLEeps": 0.0627
+     "absPbattLEeps": 0.0628
     }
    }
   },
@@ -376,36 +376,36 @@
    "rows": [
     {
      "type": "urban",
-     "nDrives": 481,
-     "engineOnHours": 33.5,
-     "genPlusBattDischarge": 18.8,
-     "chargesAndDrives": 50.7,
-     "genAloneNeutral": 7.0,
-     "fullyBanked": 23.5
+     "nDrives": 550,
+     "engineOnHours": 40.3,
+     "genPlusBattDischarge": 18.7,
+     "chargesAndDrives": 50.4,
+     "genAloneNeutral": 9.0,
+     "fullyBanked": 21.9
     },
     {
      "type": "mixed",
-     "nDrives": 20,
-     "engineOnHours": 4.3,
-     "genPlusBattDischarge": 26.2,
+     "nDrives": 21,
+     "engineOnHours": 4.5,
+     "genPlusBattDischarge": 26.4,
      "chargesAndDrives": 57.9,
-     "genAloneNeutral": 3.7,
-     "fullyBanked": 12.2
+     "genAloneNeutral": 3.8,
+     "fullyBanked": 12.0
     },
     {
      "type": "mixed_highway",
-     "nDrives": 12,
-     "engineOnHours": 7.6,
-     "genPlusBattDischarge": 45.4,
-     "chargesAndDrives": 40.3,
+     "nDrives": 14,
+     "engineOnHours": 8.7,
+     "genPlusBattDischarge": 45.0,
+     "chargesAndDrives": 40.9,
      "genAloneNeutral": 4.7,
-     "fullyBanked": 9.6
+     "fullyBanked": 9.4
     },
     {
      "type": "highway",
      "nDrives": 5,
      "engineOnHours": 5.8,
-     "genPlusBattDischarge": 47.8,
+     "genPlusBattDischarge": 47.9,
      "chargesAndDrives": 36.2,
      "genAloneNeutral": 10.9,
      "fullyBanked": 5.0
@@ -413,20 +413,20 @@
    ],
    "bandShareEngineOn": {
     "urban": {
-     "absPtracLEeps": 0.0287,
-     "absPbattLEeps": 0.0701
+     "absPtracLEeps": 0.0285,
+     "absPbattLEeps": 0.0901
     },
     "mixed_highway": {
-     "absPtracLEeps": 0.0053,
-     "absPbattLEeps": 0.0472
+     "absPtracLEeps": 0.0052,
+     "absPbattLEeps": 0.0475
     },
     "mixed": {
-     "absPtracLEeps": 0.0089,
-     "absPbattLEeps": 0.0371
+     "absPtracLEeps": 0.0086,
+     "absPbattLEeps": 0.0378
     },
     "highway": {
      "absPtracLEeps": 0.0031,
-     "absPbattLEeps": 0.1093
+     "absPbattLEeps": 0.1091
     }
    }
   },
@@ -434,36 +434,36 @@
    "rows": [
     {
      "type": "urban",
-     "nDrives": 481,
-     "engineOnHours": 33.5,
-     "genPlusBattDischarge": 16.7,
-     "chargesAndDrives": 48.2,
-     "genAloneNeutral": 11.6,
-     "fullyBanked": 23.5
+     "nDrives": 550,
+     "engineOnHours": 40.3,
+     "genPlusBattDischarge": 16.2,
+     "chargesAndDrives": 47.6,
+     "genAloneNeutral": 14.3,
+     "fullyBanked": 21.9
     },
     {
      "type": "mixed",
-     "nDrives": 20,
-     "engineOnHours": 4.3,
-     "genPlusBattDischarge": 24.3,
-     "chargesAndDrives": 55.8,
-     "genAloneNeutral": 7.7,
-     "fullyBanked": 12.2
+     "nDrives": 21,
+     "engineOnHours": 4.5,
+     "genPlusBattDischarge": 24.4,
+     "chargesAndDrives": 55.7,
+     "genAloneNeutral": 7.9,
+     "fullyBanked": 12.0
     },
     {
      "type": "mixed_highway",
-     "nDrives": 12,
-     "engineOnHours": 7.6,
-     "genPlusBattDischarge": 42.9,
-     "chargesAndDrives": 38.1,
+     "nDrives": 14,
+     "engineOnHours": 8.7,
+     "genPlusBattDischarge": 42.5,
+     "chargesAndDrives": 38.6,
      "genAloneNeutral": 9.5,
-     "fullyBanked": 9.6
+     "fullyBanked": 9.4
     },
     {
      "type": "highway",
      "nDrives": 5,
      "engineOnHours": 5.8,
-     "genPlusBattDischarge": 42.4,
+     "genPlusBattDischarge": 42.5,
      "chargesAndDrives": 31.7,
      "genAloneNeutral": 20.8,
      "fullyBanked": 5.0
@@ -471,20 +471,20 @@
    ],
    "bandShareEngineOn": {
     "urban": {
-     "absPtracLEeps": 0.0287,
-     "absPbattLEeps": 0.1163
+     "absPtracLEeps": 0.0285,
+     "absPbattLEeps": 0.1434
     },
     "mixed_highway": {
-     "absPtracLEeps": 0.0053,
-     "absPbattLEeps": 0.0947
+     "absPtracLEeps": 0.0052,
+     "absPbattLEeps": 0.0952
     },
     "mixed": {
-     "absPtracLEeps": 0.0089,
-     "absPbattLEeps": 0.0777
+     "absPtracLEeps": 0.0086,
+     "absPbattLEeps": 0.079
     },
     "highway": {
      "absPtracLEeps": 0.0031,
-     "absPbattLEeps": 0.2078
+     "absPbattLEeps": 0.2079
     }
    }
   },
@@ -492,30 +492,30 @@
    "rows": [
     {
      "type": "urban",
-     "nDrives": 481,
-     "engineOnHours": 33.5,
-     "genPlusBattDischarge": 20.4,
+     "nDrives": 550,
+     "engineOnHours": 40.3,
+     "genPlusBattDischarge": 20.8,
      "chargesAndDrives": 50.6,
-     "genAloneNeutral": 4.0,
-     "fullyBanked": 25.0
+     "genAloneNeutral": 5.2,
+     "fullyBanked": 23.5
     },
     {
      "type": "mixed",
-     "nDrives": 20,
-     "engineOnHours": 4.3,
-     "genPlusBattDischarge": 27.2,
+     "nDrives": 21,
+     "engineOnHours": 4.5,
+     "genPlusBattDischarge": 27.4,
      "chargesAndDrives": 58.1,
      "genAloneNeutral": 2.1,
-     "fullyBanked": 12.7
+     "fullyBanked": 12.5
     },
     {
      "type": "mixed_highway",
-     "nDrives": 12,
-     "engineOnHours": 7.6,
-     "genPlusBattDischarge": 46.8,
-     "chargesAndDrives": 40.8,
+     "nDrives": 14,
+     "engineOnHours": 8.7,
+     "genPlusBattDischarge": 46.3,
+     "chargesAndDrives": 41.4,
      "genAloneNeutral": 2.6,
-     "fullyBanked": 9.9
+     "fullyBanked": 9.7
     },
     {
      "type": "highway",
@@ -529,20 +529,20 @@
    ],
    "bandShareEngineOn": {
     "urban": {
-     "absPtracLEeps": 0.055,
-     "absPbattLEeps": 0.0406
+     "absPtracLEeps": 0.0549,
+     "absPbattLEeps": 0.0518
     },
     "mixed_highway": {
-     "absPtracLEeps": 0.0105,
-     "absPbattLEeps": 0.0257
+     "absPtracLEeps": 0.0102,
+     "absPbattLEeps": 0.0259
     },
     "mixed": {
-     "absPtracLEeps": 0.0188,
-     "absPbattLEeps": 0.0205
+     "absPtracLEeps": 0.0183,
+     "absPbattLEeps": 0.0211
     },
     "highway": {
-     "absPtracLEeps": 0.0064,
-     "absPbattLEeps": 0.0627
+     "absPtracLEeps": 0.0065,
+     "absPbattLEeps": 0.0628
     }
    }
   },
@@ -550,36 +550,36 @@
    "rows": [
     {
      "type": "urban",
-     "nDrives": 481,
-     "engineOnHours": 33.5,
-     "genPlusBattDischarge": 18.8,
-     "chargesAndDrives": 49.2,
-     "genAloneNeutral": 7.0,
-     "fullyBanked": 25.0
+     "nDrives": 550,
+     "engineOnHours": 40.3,
+     "genPlusBattDischarge": 18.7,
+     "chargesAndDrives": 48.8,
+     "genAloneNeutral": 9.0,
+     "fullyBanked": 23.5
     },
     {
      "type": "mixed",
-     "nDrives": 20,
-     "engineOnHours": 4.3,
-     "genPlusBattDischarge": 26.2,
+     "nDrives": 21,
+     "engineOnHours": 4.5,
+     "genPlusBattDischarge": 26.4,
      "chargesAndDrives": 57.4,
-     "genAloneNeutral": 3.7,
-     "fullyBanked": 12.7
+     "genAloneNeutral": 3.8,
+     "fullyBanked": 12.5
     },
     {
      "type": "mixed_highway",
-     "nDrives": 12,
-     "engineOnHours": 7.6,
-     "genPlusBattDischarge": 45.4,
-     "chargesAndDrives": 40.0,
+     "nDrives": 14,
+     "engineOnHours": 8.7,
+     "genPlusBattDischarge": 45.0,
+     "chargesAndDrives": 40.6,
      "genAloneNeutral": 4.7,
-     "fullyBanked": 9.9
+     "fullyBanked": 9.7
     },
     {
      "type": "highway",
      "nDrives": 5,
      "engineOnHours": 5.8,
-     "genPlusBattDischarge": 47.8,
+     "genPlusBattDischarge": 47.9,
      "chargesAndDrives": 36.0,
      "genAloneNeutral": 10.9,
      "fullyBanked": 5.2
@@ -587,20 +587,20 @@
    ],
    "bandShareEngineOn": {
     "urban": {
-     "absPtracLEeps": 0.055,
-     "absPbattLEeps": 0.0701
+     "absPtracLEeps": 0.0549,
+     "absPbattLEeps": 0.0901
     },
     "mixed_highway": {
-     "absPtracLEeps": 0.0105,
-     "absPbattLEeps": 0.0472
+     "absPtracLEeps": 0.0102,
+     "absPbattLEeps": 0.0475
     },
     "mixed": {
-     "absPtracLEeps": 0.0188,
-     "absPbattLEeps": 0.0371
+     "absPtracLEeps": 0.0183,
+     "absPbattLEeps": 0.0378
     },
     "highway": {
-     "absPtracLEeps": 0.0064,
-     "absPbattLEeps": 0.1093
+     "absPtracLEeps": 0.0065,
+     "absPbattLEeps": 0.1091
     }
    }
   },
@@ -608,57 +608,57 @@
    "rows": [
     {
      "type": "urban",
-     "nDrives": 481,
-     "engineOnHours": 33.5,
-     "genPlusBattDischarge": 16.7,
-     "chargesAndDrives": 46.7,
-     "genAloneNeutral": 11.6,
-     "fullyBanked": 25.0
+     "nDrives": 550,
+     "engineOnHours": 40.3,
+     "genPlusBattDischarge": 16.2,
+     "chargesAndDrives": 46.0,
+     "genAloneNeutral": 14.3,
+     "fullyBanked": 23.5
     },
     {
      "type": "mixed",
-     "nDrives": 20,
-     "engineOnHours": 4.3,
-     "genPlusBattDischarge": 24.3,
+     "nDrives": 21,
+     "engineOnHours": 4.5,
+     "genPlusBattDischarge": 24.4,
      "chargesAndDrives": 55.2,
-     "genAloneNeutral": 7.7,
-     "fullyBanked": 12.7
+     "genAloneNeutral": 7.9,
+     "fullyBanked": 12.5
     },
     {
      "type": "mixed_highway",
-     "nDrives": 12,
-     "engineOnHours": 7.6,
-     "genPlusBattDischarge": 42.9,
-     "chargesAndDrives": 37.8,
+     "nDrives": 14,
+     "engineOnHours": 8.7,
+     "genPlusBattDischarge": 42.5,
+     "chargesAndDrives": 38.4,
      "genAloneNeutral": 9.5,
-     "fullyBanked": 9.9
+     "fullyBanked": 9.7
     },
     {
      "type": "highway",
      "nDrives": 5,
      "engineOnHours": 5.8,
-     "genPlusBattDischarge": 42.4,
-     "chargesAndDrives": 31.6,
+     "genPlusBattDischarge": 42.5,
+     "chargesAndDrives": 31.5,
      "genAloneNeutral": 20.8,
      "fullyBanked": 5.2
     }
    ],
    "bandShareEngineOn": {
     "urban": {
-     "absPtracLEeps": 0.055,
-     "absPbattLEeps": 0.1163
+     "absPtracLEeps": 0.0549,
+     "absPbattLEeps": 0.1434
     },
     "mixed_highway": {
-     "absPtracLEeps": 0.0105,
-     "absPbattLEeps": 0.0947
+     "absPtracLEeps": 0.0102,
+     "absPbattLEeps": 0.0952
     },
     "mixed": {
-     "absPtracLEeps": 0.0188,
-     "absPbattLEeps": 0.0777
+     "absPtracLEeps": 0.0183,
+     "absPbattLEeps": 0.079
     },
     "highway": {
-     "absPtracLEeps": 0.0064,
-     "absPbattLEeps": 0.2078
+     "absPtracLEeps": 0.0065,
+     "absPbattLEeps": 0.2079
     }
    }
   },
@@ -666,57 +666,57 @@
    "rows": [
     {
      "type": "urban",
-     "nDrives": 481,
-     "engineOnHours": 33.5,
-     "genPlusBattDischarge": 20.3,
+     "nDrives": 550,
+     "engineOnHours": 40.3,
+     "genPlusBattDischarge": 20.8,
      "chargesAndDrives": 47.2,
-     "genAloneNeutral": 4.0,
-     "fullyBanked": 28.4
+     "genAloneNeutral": 5.2,
+     "fullyBanked": 26.9
     },
     {
      "type": "mixed",
-     "nDrives": 20,
-     "engineOnHours": 4.3,
-     "genPlusBattDischarge": 27.2,
+     "nDrives": 21,
+     "engineOnHours": 4.5,
+     "genPlusBattDischarge": 27.3,
      "chargesAndDrives": 57.0,
      "genAloneNeutral": 2.1,
-     "fullyBanked": 13.8
+     "fullyBanked": 13.5
     },
     {
      "type": "mixed_highway",
-     "nDrives": 12,
-     "engineOnHours": 7.6,
-     "genPlusBattDischarge": 46.8,
-     "chargesAndDrives": 40.0,
+     "nDrives": 14,
+     "engineOnHours": 8.7,
+     "genPlusBattDischarge": 46.3,
+     "chargesAndDrives": 40.7,
      "genAloneNeutral": 2.6,
-     "fullyBanked": 10.7
+     "fullyBanked": 10.4
     },
     {
      "type": "highway",
      "nDrives": 5,
      "engineOnHours": 5.8,
      "genPlusBattDischarge": 50.9,
-     "chargesAndDrives": 37.4,
+     "chargesAndDrives": 37.3,
      "genAloneNeutral": 6.3,
      "fullyBanked": 5.5
     }
    ],
    "bandShareEngineOn": {
     "urban": {
-     "absPtracLEeps": 0.1059,
-     "absPbattLEeps": 0.0406
+     "absPtracLEeps": 0.1048,
+     "absPbattLEeps": 0.0518
     },
     "mixed_highway": {
-     "absPtracLEeps": 0.0229,
-     "absPbattLEeps": 0.0257
+     "absPtracLEeps": 0.0223,
+     "absPbattLEeps": 0.0259
     },
     "mixed": {
-     "absPtracLEeps": 0.0361,
-     "absPbattLEeps": 0.0205
+     "absPtracLEeps": 0.0353,
+     "absPbattLEeps": 0.0211
     },
     "highway": {
      "absPtracLEeps": 0.0116,
-     "absPbattLEeps": 0.0627
+     "absPbattLEeps": 0.0628
     }
    }
   },
@@ -724,36 +724,36 @@
    "rows": [
     {
      "type": "urban",
-     "nDrives": 481,
-     "engineOnHours": 33.5,
-     "genPlusBattDischarge": 18.8,
-     "chargesAndDrives": 45.8,
-     "genAloneNeutral": 7.0,
-     "fullyBanked": 28.4
+     "nDrives": 550,
+     "engineOnHours": 40.3,
+     "genPlusBattDischarge": 18.7,
+     "chargesAndDrives": 45.4,
+     "genAloneNeutral": 9.0,
+     "fullyBanked": 26.9
     },
     {
      "type": "mixed",
-     "nDrives": 20,
-     "engineOnHours": 4.3,
-     "genPlusBattDischarge": 26.2,
-     "chargesAndDrives": 56.3,
-     "genAloneNeutral": 3.7,
-     "fullyBanked": 13.8
+     "nDrives": 21,
+     "engineOnHours": 4.5,
+     "genPlusBattDischarge": 26.4,
+     "chargesAndDrives": 56.4,
+     "genAloneNeutral": 3.8,
+     "fullyBanked": 13.5
     },
     {
      "type": "mixed_highway",
-     "nDrives": 12,
-     "engineOnHours": 7.6,
-     "genPlusBattDischarge": 45.4,
-     "chargesAndDrives": 39.2,
+     "nDrives": 14,
+     "engineOnHours": 8.7,
+     "genPlusBattDischarge": 45.0,
+     "chargesAndDrives": 39.9,
      "genAloneNeutral": 4.7,
-     "fullyBanked": 10.7
+     "fullyBanked": 10.4
     },
     {
      "type": "highway",
      "nDrives": 5,
      "engineOnHours": 5.8,
-     "genPlusBattDischarge": 47.8,
+     "genPlusBattDischarge": 47.9,
      "chargesAndDrives": 35.8,
      "genAloneNeutral": 10.9,
      "fullyBanked": 5.5
@@ -761,20 +761,20 @@
    ],
    "bandShareEngineOn": {
     "urban": {
-     "absPtracLEeps": 0.1059,
-     "absPbattLEeps": 0.0701
+     "absPtracLEeps": 0.1048,
+     "absPbattLEeps": 0.0901
     },
     "mixed_highway": {
-     "absPtracLEeps": 0.0229,
-     "absPbattLEeps": 0.0472
+     "absPtracLEeps": 0.0223,
+     "absPbattLEeps": 0.0475
     },
     "mixed": {
-     "absPtracLEeps": 0.0361,
-     "absPbattLEeps": 0.0371
+     "absPtracLEeps": 0.0353,
+     "absPbattLEeps": 0.0378
     },
     "highway": {
      "absPtracLEeps": 0.0116,
-     "absPbattLEeps": 0.1093
+     "absPbattLEeps": 0.1091
     }
    }
   },
@@ -782,36 +782,36 @@
    "rows": [
     {
      "type": "urban",
-     "nDrives": 481,
-     "engineOnHours": 33.5,
-     "genPlusBattDischarge": 16.7,
-     "chargesAndDrives": 43.3,
-     "genAloneNeutral": 11.6,
-     "fullyBanked": 28.4
+     "nDrives": 550,
+     "engineOnHours": 40.3,
+     "genPlusBattDischarge": 16.2,
+     "chargesAndDrives": 42.7,
+     "genAloneNeutral": 14.3,
+     "fullyBanked": 26.9
     },
     {
      "type": "mixed",
-     "nDrives": 20,
-     "engineOnHours": 4.3,
-     "genPlusBattDischarge": 24.3,
+     "nDrives": 21,
+     "engineOnHours": 4.5,
+     "genPlusBattDischarge": 24.4,
      "chargesAndDrives": 54.2,
-     "genAloneNeutral": 7.7,
-     "fullyBanked": 13.8
+     "genAloneNeutral": 7.9,
+     "fullyBanked": 13.5
     },
     {
      "type": "mixed_highway",
-     "nDrives": 12,
-     "engineOnHours": 7.6,
-     "genPlusBattDischarge": 42.9,
-     "chargesAndDrives": 37.0,
-     "genAloneNeutral": 9.4,
-     "fullyBanked": 10.7
+     "nDrives": 14,
+     "engineOnHours": 8.7,
+     "genPlusBattDischarge": 42.5,
+     "chargesAndDrives": 37.6,
+     "genAloneNeutral": 9.5,
+     "fullyBanked": 10.4
     },
     {
      "type": "highway",
      "nDrives": 5,
      "engineOnHours": 5.8,
-     "genPlusBattDischarge": 42.4,
+     "genPlusBattDischarge": 42.5,
      "chargesAndDrives": 31.3,
      "genAloneNeutral": 20.8,
      "fullyBanked": 5.5
@@ -819,20 +819,20 @@
    ],
    "bandShareEngineOn": {
     "urban": {
-     "absPtracLEeps": 0.1059,
-     "absPbattLEeps": 0.1163
+     "absPtracLEeps": 0.1048,
+     "absPbattLEeps": 0.1434
     },
     "mixed_highway": {
-     "absPtracLEeps": 0.0229,
-     "absPbattLEeps": 0.0947
+     "absPtracLEeps": 0.0223,
+     "absPbattLEeps": 0.0952
     },
     "mixed": {
-     "absPtracLEeps": 0.0361,
-     "absPbattLEeps": 0.0777
+     "absPtracLEeps": 0.0353,
+     "absPbattLEeps": 0.079
     },
     "highway": {
      "absPtracLEeps": 0.0116,
-     "absPbattLEeps": 0.2078
+     "absPbattLEeps": 0.2079
     }
    }
   }

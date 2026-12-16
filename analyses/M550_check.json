@@ -2,18 +2,18 @@
  "milestone": "M550",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 796,
+  "cacheHits": 878,
   "extracted": 0,
   "noRaw": 0,
   "notOk": 14
  },
  "knownAnswer": {
   "n": {
-   "peakKw": 782,
-   "peakI": 782,
-   "t1PeakI": 537,
-   "t1PeakIFallbackSkipped": 214,
-   "peakDis": 782
+   "peakKw": 864,
+   "peakI": 864,
+   "t1PeakI": 585,
+   "t1PeakIFallbackSkipped": 241,
+   "peakDis": 864
   },
   "misses": {
    "peakKw": 0,
@@ -31,77 +31,77 @@
  "extractorSourceHash": "c20db1cb44d3b344",
  "summary": {
   "population": {
-   "akPlotted": 751,
-   "withExtraction": 751,
+   "akPlotted": 826,
+   "withExtraction": 826,
    "canonicalClean": null
   },
   "classKw": {
-   "cotimed": 324,
-   "nearby": 209,
-   "late": 218,
+   "cotimed": 334,
+   "nearby": 248,
+   "late": 244,
    "none": 0
   },
   "classI": {
-   "cotimed": 332,
-   "nearby": 205,
+   "cotimed": 342,
+   "nearby": 243,
    "late": 0,
-   "none": 214
+   "none": 241
   },
-  "nViewA": 751,
-  "nViewKw": 751,
-  "nViewKwWithin3s": 533,
+  "nViewA": 826,
+  "nViewKw": 826,
+  "nViewKwWithin3s": 582,
   "ageAbsKwS": {
-   "p50": 1.467,
-   "p90": 5.095,
-   "p99": 7.134
+   "p50": 1.637,
+   "p90": 4.983,
+   "p99": 7.127
   },
   "ageAbsIS": {
-   "p50": 1.377,
-   "p90": 4.985,
-   "p99": 7.134
+   "p50": 1.607,
+   "p90": 4.843,
+   "p99": 7.127
   },
   "vAgeKwS": {
-   "p50": -0.122,
-   "p90": -0.06,
+   "p50": -0.123,
+   "p90": -0.061,
    "p99": -0.048
   },
   "gapS": {
    "p50": 0.0,
-   "p90": 0.936,
-   "p99": 512.67
+   "p90": 0.951,
+   "p99": 413.79
   },
-  "nGapOver3s": 58,
+  "nGapOver3s": 66,
   "noneShareByCadence": {
    "fast": {
-    "n": 337,
+    "n": 406,
     "noneShareKw": 0.0,
     "tiersKw": {
-     "cotimed": 81,
-     "nearby": 159,
-     "late": 97,
+     "cotimed": 90,
+     "nearby": 196,
+     "late": 120,
      "none": 0
     },
     "tiersI": {
-     "cotimed": 87,
-     "nearby": 154,
+     "cotimed": 96,
+     "nearby": 190,
      "late": 0,
-     "none": 96
+     "none": 120
     }
    },
    "slow": {
-    "n": 414,
+    "n": 420,
     "noneShareKw": 0.0,
     "tiersKw": {
-     "cotimed": 243,
-     "nearby": 50,
-     "late": 121,
+     "cotimed": 244,
+     "nearby": 52,
+     "late": 124,
      "none": 0
     },
     "tiersI": {
-     "cotimed": 245,
-     "nearby": 51,
+     "cotimed": 246,
+     "nearby": 53,
      "late": 0,
-     "none": 118
+     "none": 121
     }
    }
   },
@@ -112,8 +112,8 @@
     0.0,
     0.0
    ],
-   "nDrives": 522,
-   "nDays": 143
+   "nDrives": 568,
+   "nDays": 156
   },
   "absDt1": {
    "p50": 0.0,
@@ -122,73 +122,73 @@
   },
   "sensitivityTolerance": {
    "lateTier": {
-    "n": 218,
+    "n": 244,
     "bounds": "3 s < |age| <= 10 s",
     "absDt1VsPeakI": {
      "p50": 0.0,
-     "p90": 1.6,
+     "p90": 1.4,
      "p99": 2.0
     },
-    "nWithBothValues": 15,
+    "nWithBothValues": 17,
     "absAgeS": {
-     "p50": 4.383,
-     "p90": 6.615
+     "p50": 4.306,
+     "p90": 6.518
     }
    },
    "beyond10s": 0
   },
   "nTies": 0,
   "nChannel": {
-   "reg": 142,
-   "egc": 590,
-   "dual": 19
+   "reg": 156,
+   "egc": 639,
+   "dual": 31
   },
-  "globalMinIdDiagnosticDiffers": 3,
+  "globalMinIdDiagnosticDiffers": 5,
   "dischargePeak": {
    "tiersDis": {
-    "cotimed": 333,
-    "nearby": 238,
-    "late": 180,
+    "cotimed": 351,
+    "nearby": 269,
+    "late": 206,
     "none": 0
    },
    "tiersDisByCadence": {
     "fast": {
-     "cotimed": 90,
-     "nearby": 177,
-     "late": 70,
+     "cotimed": 105,
+     "nearby": 208,
+     "late": 93,
      "none": 0
     },
     "slow": {
-     "cotimed": 243,
+     "cotimed": 246,
      "nearby": 61,
-     "late": 110,
+     "late": 113,
      "none": 0
     }
    }
   },
   "tiersAC": {
-   "cotimed": 332,
-   "nearby": 205,
-   "late": 214,
+   "cotimed": 342,
+   "nearby": 243,
+   "late": 241,
    "none": 0
   },
   "tiersACByCadence": {
    "fast": {
-    "n": 337,
+    "n": 406,
     "tiersAC": {
-     "cotimed": 87,
-     "nearby": 154,
-     "late": 96,
+     "cotimed": 96,
+     "nearby": 190,
+     "late": 120,
      "none": 0
     },
     "noneShareAC": 0.0
    },
    "slow": {
-    "n": 414,
+    "n": 420,
     "tiersAC": {
-     "cotimed": 245,
-     "nearby": 51,
-     "late": 118,
+     "cotimed": 246,
+     "nearby": 53,
+     "late": 121,
      "none": 0
     },
     "noneShareAC": 0.0
@@ -198,17 +198,17 @@
   "noneShareAC": 0.0,
   "acVsLegacy": {
    "movedFallbackDrives": {
-    "n": 214,
-    "nDays": 75,
+    "n": 241,
+    "nDays": 86,
     "signedMedian": -1.0,
     "absMedian": 1.0,
     "absP90": 4.0,
-    "nMoved": 179,
+    "nMoved": 198,
     "maxSigned": 0.0
    },
    "movedNonFallbackDrives": {
-    "n": 537,
-    "nDays": 145,
+    "n": 585,
+    "nDays": 158,
     "signedMedian": 0.0,
     "absMedian": 0.0,
     "absP90": 0.0,
@@ -218,18 +218,18 @@
    "coldZoneAndPeak": {
     "coldBelowC": 20,
     "legacy": {
-     "nPoints": 751,
-     "nCold": 212,
+     "nPoints": 826,
+     "nCold": 273,
      "minT": -6.0
     },
     "within3s": {
-     "nPoints": 537,
-     "nCold": 132,
+     "nPoints": 585,
+     "nCold": 173,
      "minT": -6.0
     },
     "late": {
-     "nPoints": 214,
-     "nCold": 95
+     "nPoints": 241,
+     "nCold": 116
     },
     "highestCratePeak": {
      "cRate": 42.6,
@@ -239,21 +239,21 @@
      "ageS": 0.169
     },
     "likeForLike": {
-     "n": 751,
-     "legacyNCold": 212,
-     "tierRuleNCold": 227,
+     "n": 826,
+     "legacyNCold": 273,
+     "tierRuleNCold": 289,
      "byCadence": {
       "fast": {
-       "n": 337,
-       "legacyNCold": 151,
-       "within3sNCold": 100,
-       "lateNCold": 61
+       "n": 406,
+       "legacyNCold": 209,
+       "within3sNCold": 140,
+       "lateNCold": 80
       },
       "slow": {
-       "n": 414,
-       "legacyNCold": 61,
-       "within3sNCold": 32,
-       "lateNCold": 34
+       "n": 420,
+       "legacyNCold": 64,
+       "within3sNCold": 33,
+       "lateNCold": 36
       }
      }
     },
@@ -263,8 +263,8 @@
    "note": "signed move = new x minus legacy x (T1_at_peak_Crate, the drive-maximum T1 for fallback drives)"
   }
  },
- "nKwViewX": 751,
- "nAcViewX": 751,
+ "nKwViewX": 826,
+ "nAcViewX": 826,
  "acConsistencyMisses": [],
- "rawListSha256": "a7a1bbfa726e7e9f513fa29d23af9b4d62c3384c3855f6beb5724302f46ac550"
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db"
 }

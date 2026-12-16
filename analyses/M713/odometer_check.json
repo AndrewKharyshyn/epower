@@ -100,9 +100,17 @@
    "from": "2026-11-20",
    "to": "2026-12-01",
    "odoKm": 364,
-   "loggedKm": 312.1,
-   "share": 0.857,
-   "unloggedKm": 51.9
+   "loggedKm": 316.2,
+   "share": 0.869,
+   "unloggedKm": 47.8
+  },
+  {
+   "from": "2026-12-01",
+   "to": "2026-12-14",
+   "odoKm": 463,
+   "loggedKm": 400.2,
+   "share": 0.864,
+   "unloggedKm": 62.8
   }
  ],
  "unloggedIntervals": [
@@ -172,14 +180,14 @@
  ],
  "factors": {
   "f_s_summerWindow": 1.0791,
-  "f_a_laterIntervalsWithoutUnlogged": 1.2092,
+  "f_a_laterIntervalsWithoutUnlogged": 1.202,
   "summerIntervals": 3,
-  "laterIntervals": 9
+  "laterIntervals": 10
  },
  "total": {
-  "odoKm": 7794,
-  "loggedKm": 6479.8,
-  "share": 0.831
+  "odoKm": 8257,
+  "loggedKm": 6884.1,
+  "share": 0.834
  },
  "rule": "interval share < 0.50 -> days without a logged drive inside it are UNLOGGED; other empty days are true zero-drive days",
  "label": "dashboard odometer readings (owner, as of end of day) against speed-integral km of the exposure frame; the logger-app counter is NOT used"

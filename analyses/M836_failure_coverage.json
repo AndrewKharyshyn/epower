@@ -8,7 +8,7 @@
   "collect_pass",
   "sandbox"
  ],
- "nClasses": 28,
+ "nClasses": 30,
  "uncovered": [],
  "rows": [
   {
@@ -358,6 +358,30 @@
    "checks": [
     "sandbox_preflight",
     "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "bash_not_on_path_windows",
+   "status": "discovery_only",
+   "layers": [
+    "collect_pass"
+   ],
+   "checks": [
+    "collect_pass"
+   ],
+   "acceptedException": null
+  },
+  {
+   "id": "dependency_control_coverage_ka4",
+   "status": "partial",
+   "layers": [
+    "dry_tail",
+    "collect_pass"
+   ],
+   "checks": [
+    "collect_pass",
+    "chain_keys"
    ],
    "acceptedException": null
   }

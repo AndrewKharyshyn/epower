@@ -27,7 +27,7 @@ assert "Earlier assumption (M28)" not in jsx and "input assumption (not fitted h
 
 # F32: ratio from bound counts only (hp 25,340 / 27,829; kW 18,764 / 34,654), no interval, caption names no contrast
 byE = A["headroomUtilization"]["ceiling"]["byEra"]
-assert round(byE["hp"]["inputSamplesAtCeiling"] / byE["hp"]["inputSamples"] * 100, 1) == 91.1 and round(byE["kW"]["inputSamplesAtCeiling"] / byE["kW"]["inputSamples"] * 100, 1) == 54.1
+assert round(byE["hp"]["inputSamplesAtCeiling"] / byE["hp"]["inputSamples"] * 100, 1) == 91.1 and round(byE["kW"]["inputSamplesAtCeiling"] / byE["kW"]["inputSamples"] * 100, 1) == 48.0
 assert "data-headroom-ceiling-share" in jsx and "no contrast is drawn" in jsx
 
 # F31: the sentence binds the flag and the ceiling, never a typed number

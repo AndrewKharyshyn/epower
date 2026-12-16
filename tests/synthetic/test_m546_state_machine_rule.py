@@ -61,7 +61,7 @@ O = A["engineStartRate"]["onsetSensitivity300"]          # M845: the sensitivity
 assert O["displayed"] is False and O["countsOnly"] is True and O["containment"]["everyAbove400RunInsideAbove300Run"] is True and O["containment"]["driveSetNested"] is True
 assert "per100km" not in json.dumps(O) and "ci95" not in json.dumps(O)
 assert O["pooledPrimaryDrives"]["events400"] != O["pooledPrimaryDrives"]["events300"]       # counts are NOT nested: runs split
-assert O["pooledPrimaryDrives"]["events400"] == 9042 and O["byClass"]["urban"]["events400"] == 3873 and O["byClass"]["highway"]["events400"] == 1537       # known answers pre-registered by M546 (791 canonical drives) and reproduced by M845
+assert O["pooledPrimaryDrives"]["events400"] == 9432 and O["byClass"]["urban"]["events400"] == 4169 and O["byClass"]["highway"]["events400"] == 1537       # known answers pre-registered by M546 (791 canonical drives) and reproduced by M845
 import engine_start_rate as ES
 x = pd.DataFrame({"eng_rpm": [0, 500, 500, 350, 500, 500, 0, 350, 350, 350, 0.0]})
 s3, l3, _ = ES.onsets(x, 300); s4, l4, _ = ES.onsets(x, 400)       # M845: onsets(x) now equals onsets(x, 400)

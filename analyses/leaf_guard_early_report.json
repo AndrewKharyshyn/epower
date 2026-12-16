@@ -1,11 +1,15 @@
 {
- "nPreviousLeaves": 340055,
- "nLost": 976,
+ "nPreviousLeaves": 490291,
+ "nLost": 992,
  "expectedByRule": {
   "m608-heatSoak-lodo-k10": 1,
-  "m578-carryover-lodo-k10": 1
+  "m908-carryover-lodo-ack": 1,
+  "m578-carryover-lodo-k10": 1,
+  "m463-me-attempts": 3,
+  "m463-me-refit-attempts": 3,
+  "m908-auxLoad-omitted-ack": 3
  },
- "nUnexpected": 974,
+ "nUnexpected": 980,
  "unexpected": [
   "records/0/disclosure/eligibilityRule",
   "records/0/disclosure/excludedByCap",
@@ -276,6 +280,7 @@
   "records/41/disclosure/excludedByCap",
   "records/41/disclosure/winnerValidity",
   "records/41/disclosure/winnerFiles/0",
+  "powerFade/cadenceCovariates/specificationSensitivity/differingSpecs/0",
   "engineStartsByType/0/n",
   "engineStartsByType/0/nDays",
   "engineStartsByType/0/p10",
@@ -980,7 +985,12 @@
   "_artifactStamps/evidenceLedger/inputBasis/nDrives",
   "_artifactStamps/evidenceLedger/inputBasis/masterMd5",
   "_artifactStamps/evidenceLedger/inputBasis/source",
-  "_artifactStamps/evidenceLedger/computedAt"
+  "_artifactStamps/evidenceLedger/computedAt",
+  "_artifactStamps/rpmDistributionSensitivity300/includedInReleaseAt",
+  "_artifactStamps/rpmDistributionSensitivity300/inputBasis/nDrives",
+  "_artifactStamps/rpmDistributionSensitivity300/inputBasis/masterMd5",
+  "_artifactStamps/rpmDistributionSensitivity300/inputBasis/source",
+  "_artifactStamps/rpmDistributionSensitivity300/computedAt"
  ],
  "previous": "git:HEAD",
  "rules": [
@@ -1105,6 +1115,35 @@
   "m827-regen-temperature-dropped-groups",
   "m827-regen-display-temperature-dropped-groups",
   "m827-regen-speed-dropped-groups",
-  "m827-seasonal-fit-months-below-observed"
+  "m827-seasonal-fit-months-below-observed",
+  "m830-gradeClassShares-key-rename",
+  "m830-stamp-carriedforward-cloudMonthlyCoverage",
+  "m830-stamp-basisndrives-cloudMonthlyCoverage",
+  "m830-stamp-carriedforward-gradeClassShares",
+  "m830-stamp-basisndrives-gradeClassShares",
+  "m830-stamp-crosschecks-declared",
+  "m830-stamp-crosschecks-upstream",
+  "m834-stamp-carried-to-computed-carriedForward",
+  "m834-stamp-carried-to-computed-basisNDrives",
+  "m834-gradeClassShares-step-count-keys",
+  "m842-crosschecks-carriednotes",
+  "m842-crosschecks-x3-sourcesha",
+  "m845-onset-sensitivity-renamed",
+  "m845-engine-on-rule-separate-names",
+  "m845-regen-study-recomputed-stamp",
+  "m845-regen-study-recomputed-stamp-basis",
+  "m845-stored-basis-removed",
+  "m845-regenV2H-row-flagAbove100",
+  "m908-regenCompiled-ack",
+  "m908-bmsComposite-ack",
+  "m908-carryover-lodo-ack",
+  "m908-auxLoad-omitted-ack",
+  "m908-betweenDrive-labels-ack",
+  "m908-earlyLate-ahalves-ack",
+  "m908-powerfade-specs-ack",
+  "m908-seasonal-staleness-ack",
+  "m908-ttt-reason-ack",
+  "m908-socbandslinked-ack",
+  "m908-stamp-computedAtNote"
  ]
 }

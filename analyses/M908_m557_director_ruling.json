@@ -1,0 +1,24 @@
+{
+ "milestone": "M908",
+ "subject": "dependency_audit KA4 coverage: declarations for six payload controls (M557 Rev 3 addendum) and the carried M867 leaf",
+ "ruler": "research-director (Opus), two briefs in this session",
+ "decision": "accept",
+ "go": true,
+ "scientificMeaning": "Declarations only: closes a coverage gap that predates M908 and changes no estimator, payload value or figure. All six controls check that the code is consistent with itself on the same raw channels and drives; none is independent evidence.",
+ "conditions": [
+  "Parents of every new node come from the columns its producer reads; the graph has no timestamp node and says so.",
+  "Computed classes equal the declared ones; no control_requirements_failed and no 'moved against expectedOutcome'; any trigger returns to the Director.",
+  "Record KA4 on committed HEAD before the run (6 gaps) with the payload, graph and claims sha256 (done in the addendum).",
+  "M557_audit_result.json and the payload are untouched by the declarations.",
+  "C13: validator node is a model_output-like re-run of the same emulator on the same drives, relation must be coding_check_only; quote the pre-registered tolerance (M867 spec item 4).",
+  "Carried leaf: deep-diff the whole loggerCadence block against HEAD and list every dropped key (only sensitivityRefresh); carried leaf byte-identical to HEAD, labelled with its own M867 basis as a stale carry; regression test that fails when a carried leaf is dropped."
+ ],
+ "blindAuditNeeded": false,
+ "needsAndriiSignoff": false,
+ "changelogDisclosure": [
+  "The KA4 gap (6 uncovered controls at HEAD) predates M908 and is closed by declarations C8-C13 only.",
+  "C8 is a coding check, not a positive control. C9 is circular and its highway interval touches 0. C12 is redundant with C10 and C11. The graph does not model sample timing.",
+  "tools/cadence_regime.py rebuilt loggerCadence from scratch and dropped the M867 leaf sensitivityRefresh at the first ingestion after M867; restored as a labelled carry (M867 basis, not recomputed) with a regression test; no estimate changed."
+ ],
+ "limits": ["The Director did not verify producer inputs of the new nodes; the main session did (grep of the three producers and tools/m850_soc_episodes.py)."]
+}

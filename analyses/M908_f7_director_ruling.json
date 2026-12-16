@@ -1,0 +1,28 @@
+{
+ "milestone": "M908",
+ "cell": "all/temperature/band 40-50/20-30C (compiled)",
+ "decision": "accepted: show with an F7 label",
+ "facts": {
+  "fast": "106/21/15 thin",
+  "slow": "111/38/27 thin",
+  "compiled": "217/59/42",
+  "point": 48.21,
+  "fastKeSharePct": 51.03,
+  "headSignature": {
+   "F7": false
+  },
+  "nowSignature": {
+   "F7": true
+  }
+ },
+ "retraction": "the wording 'HEAD displayed a cell contrary to M856 F2' is withdrawn: HEAD showed the cell under the F2 ruling",
+ "label": "Fast-cadence share of KE varies by more than 40 pp across the cells of this view (F7); compiled cells in this view are a mixture of two cadences with different weights and are not comparable as a profile.",
+ "conditions": [
+  "the same F7 label on every shown cell of the view",
+  "record the decision so the built-in O7 rule reads shown=true; the rule itself is not edited",
+  "explain the CI shift with identical counts from the code (day-cluster bootstrap over the stratum's day universe)",
+  "compiled column stays non-default with its B6 FAILED note"
+ ],
+ "implementation": "m856_o7.decide holds a shown cell whose F4/F7 signature changed and has no acknowledgement path; the rule is not edited (Director). The cell therefore stays held at M908 and is shown by the unchanged rule at the next ingestion if its signature then equals the recorded one (a previously held, not auto-held cell with an equal signature is shown); see CHANGELOG M908.",
+ "note": "Director = research-director subagent (compact JSON briefs); recorded by the main session from its hand-back messages. No Andrii sign-off is implied or required (needs_andrii_signoff false); no article use."
+}

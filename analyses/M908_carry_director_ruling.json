@@ -1,0 +1,21 @@
+{
+ "milestone": "M908",
+ "topic": "final lost-leaf guard, Class A: decimationBracket leaves dropped by six producer stages",
+ "decision": "approved with conditions",
+ "table": [
+  "exposureVector",
+  "fuelWarmup",
+  "fuelStates",
+  "powerDuration",
+  "engineStateMachineRule",
+  "powerPeakTemperature"
+ ],
+ "conditions": [
+  "closed table of the six (block, leaf) pairs; any other lost leaf goes through Class B or returns to the Director",
+  "each leaf copied byte-identical; the basis marker lives in analyses/M908_carried_leaves.json and in the sibling key decimationBracketStaleness, never inside the leaf; basis nDrives from the leaf's own provenance, otherwise 'basis unknown' (no number typed)",
+  "a rendered bracket must carry 'decimation bracket on the pre-M908 basis (N drives), not recomputed' or be hidden; it stays a sensitivity, never a gate or verdict",
+  "a test that a builder value always beats a carry (tests/synthetic/test_carry_decimation_leaves.py)",
+  "open item: producers that replace whole blocks should preserve the decimation leaves themselves (tooling milestone); the decimation tools need a recompute on the current corpus (new-analysis path); neither is part of M908"
+ ],
+ "note": "Director = research-director subagent (compact JSON briefs); recorded by the main session from its hand-back messages. No Andrii sign-off is implied or required (needs_andrii_signoff false); no article use."
+}

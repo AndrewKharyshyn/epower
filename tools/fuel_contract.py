@@ -36,6 +36,7 @@ KNOWN_OTHER = {   # fuel-like headers seen in the corpus (one-time scan 2026-10-
     # M827: three PIDs new from 2026-11-21 (79 drives), not read by the pipeline (its counter/rate columns are unchanged and present)
     "Швидкість витрати палива двигуном (L/h)", "Заданий тиск у паливній рампі (kPa)", "Задане еквівалентне співвідношення паливо/повітря ()",
     "Моментальний момент, що крутить (від витрати палива) (N⋅m)",   # app-calculated torque from fuel rate; new PID from 2026-10-01 (18 drives); not read by the pipeline
+    "Температура паливної рейки (℃)",   # M908: one new PID in one drive (2026-12-11 20-57-47: 3 samples, all -40.0 C); not read by the pipeline (counter / rate columns unchanged)
 } | set(NATIVE_PID)
 FUEL_LIKE = re.compile(r"(?i)паливо|палив|fuel|л/год|л/100|l/h|l/100")
 digits = lambda s: re.sub(r"\D", "", str(s).rsplit(".", 1)[0])[:14]

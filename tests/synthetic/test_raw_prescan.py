@@ -50,7 +50,7 @@ def has(rep, cid, text=""):
 def part_registry():
     assert REG["aliasOf"][OIL_NEW] == "T_oil" and CH[OIL_OLD] == "T_oil" and CH[OIL_NEW] == "T_oil", "oil old and new names bind to one channel"
     assert "recon:flow" in CH.values() and any(v == "recon:flow" for v in REG["aliasOf"].values()), "fuel-rate alias present"
-    assert REG["regime"]["threshold"] == 1.10 and REG["regime"]["guardZone"] == [1.095, 1.135], REG["regime"]
+    assert REG["regime"]["threshold"] == 1.10 and REG["regime"]["guardZone"] == [1.06, 1.135], REG["regime"]
     assert len(CH) > 30
     tmp = tempfile.mkdtemp()                                  # negative control: a moved table must stop the scan, not silently shrink the registry
     try:
@@ -98,9 +98,10 @@ def part_cadence():
         for per, want in ((0.9, "fast"), (1.087, "fast"), (1.092, "fast"), (1.135, "slow"), (1.2, "slow"), (1.137, "slow")):
             r = scan(tmp, period=per)
             assert not r.errors and r.info["regime"] == want, (per, r.errors, r.info.get("regime"))
-        for per in (1.095, 1.10, 1.11, 1.13):          # the threshold 1.10 itself lies inside the guard zone: such a drive stops
+        for per, want in ((1.095, "fast"), (1.10, "slow"), (1.11, "slow"), (1.13, "slow")):          # M908: the boundary band flags (warning), the strict rule assigns, nothing stops
             r = scan(tmp, period=per)
-            assert has(r, "P5", "guard zone"), (per, r.errors)          # control: the guard zone stops, the threshold is not moved
+            assert not r.errors and r.info["regime"] == want and r.info.get("boundaryBand") is True, (per, r.errors, r.info)
+            assert any(w["check"] == "P5" and "boundary band" in w["msg"] for w in r.warnings), (per, r.warnings)
         r = scan(tmp, n=2)
         assert has(r, "P5"), "too few current samples: no regime ('unclassified' not allowed)"
     finally:

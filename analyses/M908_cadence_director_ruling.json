@@ -1,0 +1,20 @@
+{
+ "milestone": "M908",
+ "date": "2026-12-14",
+ "reviewer": "research-director (subagent)",
+ "decision": "revise",
+ "go": "NO-GO on narrowing the zone again. GO on (c) once an M379 Rev 5 addendum is written and the both-ways sensitivity has had a blind audit. THRESHOLD_S=1.10 stays. The STOP is replaced by BOUNDARY_BAND=[1.06,1.135): flag only, frozen at the M578 limits, never narrowed again. Primary: both drives are 'slow' by the strict rule.",
+ "scientific_meaning": "Five periods now sit in [1.06,1.135): 1.072, 1.087, 1.092, 1.105, 1.112. The gaps are 0.013, 0.007 and 0.025 s, so the bimodal separation is eroding toward a continuum. That is expected: since 2026-11-03 the PID set varies by drive (M578 record), so the period is a proxy for polling epoch, not a physical regime. A third post hoc narrowing would leave a band about 0.01 s wide that guards nothing. A stated sensitivity is the honest control.",
+ "limits": [
+  "The threshold and the band were chosen post hoc. The assignment is arbitrary for drives near 1.10.",
+  "Not checked: whether the two drives switch cadence within the drive.",
+  "The CHANGELOG M827 cadence line calls 1.199 s 'inside the guard zone [1.095,1.135)'. That is wrong; correct it in M908."
+ ],
+ "rule": "STOP (Director) when the band holds more than 10 drives (now 5), or when the both-ways sensitivity changes a displayed regen cell's support status, S*, a point leaving its previous day interval (M446 O7), a cold per-stratum day-floor status (M608), or the B6 status. Past the cap: the M578 follow-up epoch covariate from the raw PID header.",
+ "sensitivity": "Payload-only new keys (no renames). Primary vs boundary drives swapped vs excluded for: regenDisplayV2 fast/slow strata incl. cold cells; B6, which stays FAILED; a pass under either assignment is never shown; consumers of slow_flag (timing_support, spread m573/m480 covariate, capacity_basis, n06, changepoints). cadence_monitor: list the boundary drives, report only.",
+ "language": ["'boundary-band drive, assigned slow by the strict 1.10 s rule; sensitivity both ways'", "never: regime confirmed, misclassified, corrected, true cadence, fast vs slow effect", "say 'post hoc' explicitly"],
+ "follow_ups": ["Within-drive window-median check for 2026-12-12_11-38-06 and 2026-12-13_16-35-01", "Update test_regime_reader for BOUNDARY_BAND", "Check ML16 0/16 holds (v6 imports the reader)"],
+ "changelog": "M908: two periods (1.105, 1.112 s) fell inside the M827 guard zone. Threshold 1.10 s unchanged; both drives are slow by the strict rule; no historical assignment changes. The guard STOP is replaced by a frozen flag band [1.06,1.135) with a both-ways sensitivity (payload-only) and a stated STOP cap (M379 Rev 5). Post hoc, disclosed.",
+ "needs_andrii_signoff": true,
+ "andrii_signoff": "Yes, approve (chat, 2026-12-14), answer to: 'Do you approve replacing the guard STOP with the frozen flag band plus the both-ways sensitivity, or keep the STOP?'"
+}

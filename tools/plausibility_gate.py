@@ -53,7 +53,7 @@ def check_bytes(csv_bytes, name="<bytes>"):
     out = v[(v < V_MIN) | (v > V_MAX)]
     if len(out):                                      # R1 stays pooled (a range violation anywhere is a violation)
         flags.append({"rule": "R1_cell_voltage_range", "nOutOfRange": int(len(out)), "min": float(v.min()), "max": float(v.max()),
-                      "range": [V_MIN, V_MAX]})
+                      "range": [V_MIN, V_MAX], "outOfRangeValues": sorted(round(float(x), 6) for x in out)})
     # R2 (GateA2, amendment 2): each matched column on its own; ONE flag listing the channels that trip.
     chan = {}
     for c in cols:
@@ -76,6 +76,40 @@ def check_bytes(csv_bytes, name="<bytes>"):
 def check_path(path):
     with open(path, "rb") as f:
         return check_bytes(f.read(), os.path.basename(path))
+
+
+def load_ack(path):
+    """M907: owner-signed acknowledgement of specific R1 flags. File layout: {"ruling": "<repo path>", "signoff": "<verbatim>",
+    "acks": [{"file", "sha256", "rule": "R1_cell_voltage_range", "nOutOfRange", "outOfRangeValues": [...], ...}]}. None -> no acks."""
+    if not path:
+        return []
+    with open(path, encoding="utf-8") as f:
+        a = json.load(f)
+    if not a.get("ruling") or not a.get("signoff"):
+        raise ValueError("plausibility ack %s must cite a ruling and carry the verbatim sign-off" % path)
+    return a.get("acks", [])
+
+
+def apply_ack(results, acks):
+    """-> (quarantined, acked). A flag is acknowledged only when ONE ack matches the file's sha256, the rule (R1 only: R2 is never
+    ackable), nOutOfRange and the exact out-of-range values. Any other flag, or any mismatch, stays quarantined (fail closed).
+    The flags themselves are never removed from the report: `acked` lists them with the ack that covered them."""
+    quarantined, acked = [], []
+    for r in results:
+        if not r["flags"]:
+            continue
+        left = []
+        for fl in r["flags"]:
+            hit = [k for k in acks if fl.get("rule") == "R1_cell_voltage_range" and k.get("rule") == fl["rule"]
+                   and k.get("sha256") == r["sha256"] and k.get("nOutOfRange") == fl.get("nOutOfRange")
+                   and k.get("outOfRangeValues") == fl.get("outOfRangeValues")]
+            if len(hit) == 1:
+                acked.append({"file": r["file"], "sha256": r["sha256"], "flag": fl})
+            else:
+                left.append(fl)
+        if left:
+            quarantined.append({"file": r["file"], "flags": left})
+    return quarantined, acked
 
 
 def main():

@@ -1,0 +1,28 @@
+{
+ "milestone": "M908",
+ "claim": "powerFade primary specification E0: resistance-proxy months coefficient 1.3973 mOhm/month, day-clustered 95% interval [0.065, 3.0378], 350 clean drives on 132 days (drive_master.csv 878 rows, MD5 68d1189870cf86c8155ce248af29a465); previous master 796 rows (MD5 ce842f32d43aa213a46a3d45bb0b0248) published 1.7132 [0.3347, 3.2541], 332 drives on 124 days",
+ "role": "analytical-auditor (blind: claim and data path only; the estimator code was not read)",
+ "reproduced": {"slope": 1.3973, "ci95": [0.0651, 3.0378], "nDrives": 350, "nDays": 132},
+ "previousBasis": {"master": "796 rows, MD5 ce842f32 confirmed", "slope": 1.7131, "ci95": [0.3347, 3.2539], "nDrives": 332, "nDays": 124},
+ "differences": {
+  "current": "slope 0.0000; lower +0.0001 (0.0651 vs 0.065); upper 0.0000; n and days identical",
+  "previous": "slope -0.0001 (1.7131 vs 1.7132); lower 0.0000; upper -0.0002 (3.2539 vs 3.2541); 332 and 124 identical"},
+ "endpointSeedRange": {
+  "seeds": "42-50 (9 seeds, 4000 draws each, the auditor's own RNG stream, numpy default_rng)",
+  "currentLower": "0.019 to 0.0846 (range 0.0656; payload 0.0189 to 0.0843, range 0.0654); all above 0",
+  "currentUpper": "3.004 to 3.113",
+  "previousLower": "0.3141 to 0.3889 (range 0.075)",
+  "withinNoise": "yes: the seed range (about 0.066) is as large as the lower endpoint itself, so 0.065 is resampling-noise scale from zero; the interval excludes zero in 9 of 9 seeds, but only just; the margin is not robust to the bootstrap seed"},
+ "definitionUsed": "OLS of vreg_R_pack_mohm on months (days since the earliest date / 30.4375), T_pack_mean_avg, vreg_I_p95_A, eff_dt_s = I_sample_period_s, coverage_frac = n_I_samples / n_raw_rows; rows with ens_outlier_v2 false and complete cases; resample calendar days with replacement, percentile 2.5 / 97.5",
+ "leakageOrUnitConcerns": [
+  "none for the resampling unit: cluster = calendar day, whole-day draws, no row-level resampling",
+  "no cross-validation here, so no leakage test applies",
+  "disclosure: 3 of 7 cadence specifications span zero (S3, S4, S6 in the payload), so the reading 'excludes zero' depends on the specification; the payload note already says the trend is not established",
+  "disclosure: the lower endpoint is within seed noise of zero; seed 42 is not special",
+  "disclosure: the months scaling (30.4375 d) is the auditor's choice; the exact match suggests it is the same",
+  "multiplicity: 7 specifications scanned, only E0 / S1 is published"],
+ "verdict": "reproduced",
+ "directorRuling": "accept the reading change excludesZero -> withinSeedNoiseOfZero as data-driven (the new point lies inside the HEAD interval); wording 'trend not established; E0 lower endpoint inside the seed-noise band; 5 of 6 alternatives differ'; never 'no degradation', 'improved', 'fade stopped' or 'degradation confirmed'; the resistance is a proxy, never 'measured'; delta flag text is stale because delta_baseline.json predates HEAD (re-baseline is a separate tooling step)",
+ "auditFiles": ["audit/tmp/pf_repro.py", "audit/tmp/pf_run2.py", "audit/tmp/master_796.csv"],
+ "note": "recorded by the main session from the auditor's hand-back; the audit scripts live in the git-ignored audit/tmp directory"
+}

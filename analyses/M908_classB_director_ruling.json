@@ -1,0 +1,21 @@
+{
+ "milestone": "M908",
+ "topic": "final lost-leaf guard, Class B: data-conditioned shape changes; O7 review of regenDisplayV2Compiled and bmsPowerMapComposite",
+ "decision": "accepted with conditions",
+ "evidence": "analyses/M908_classB_evidence.json (tools/m908_state_diff.py)",
+ "regen": {
+  "transitions": "failed->thin, thin->thin, supported->supported, thin->supported, empty/failed accepted as data-conditioned; cold cells stay exploratory, no contrast wording",
+  "heldToSupported": "3 cold cells (speed 69-72/40-50; temperature 50-55/0-10C; temperature 69-72/0-10C) accepted: the FAST stratum alone meets n>=200, >=10 drives, >=5 days; the compiled column stays a mixture of two cadences, non-default, outside Compare mode; B6 FAILED note unchanged; none had a displayed point before",
+  "points outside the previous interval": "all/temperature/band 60-63/0-10C and cold/temperature/band 60-63/0-10C: not a hold provided a no-new-drive control build on the M908 code reproduces the HEAD point; then a change of composition within the band, never a decline, degradation or temperature effect; code drift comes back to the Director",
+  "F7 cell": "see analyses/M908_f7_director_ruling.json"
+ },
+ "bms": "8 input cells whose reason lists shrank accepted as data-conditioned; rule scoped to the named cells, maxCount = observed; a cell supported only after combining stays held (F2)",
+ "singles": {
+  "powerFadeTemperatureSpecs": "print decision.outcome and the C7 falsification outcome before and after; neither flips (outcome 'dependent' both; falsification clause unchanged); disclose 'T1 interval now includes zero', never 'no effect'",
+  "interDriveCarryover LODO differsFromK10": "accept and disclose as 'S3 no longer distinguishable from K10', not 'agrees'",
+  "earlyLateContrast a_halves": "accept and disclose if payload-only; if rendered it needs a pre-registered display rule, a script-written status label and a passing language gate, never a headline",
+  "heatSoakDelta computedAtNote": "removed only because the stamp now carries computedAt (stamp_computed_at_set precedent M575 / M608)"
+ },
+ "rules": "one lost_leaf_ack rule per block prefix with maxCount = observed, pinned in analyses/M908_lost_leaf_ack.json (exact paths and previous values); the stamp rule m908-stamp-computedAtNote for heatSoakDelta",
+ "note": "Director = research-director subagent (compact JSON briefs); recorded by the main session from its hand-back messages. No Andrii sign-off is implied or required (needs_andrii_signoff false); no article use."
+}
