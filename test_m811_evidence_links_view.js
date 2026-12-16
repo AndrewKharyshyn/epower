@@ -5,6 +5,7 @@ const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
+// M910: the thermal pins were re-pinned after the SoC-ceiling and linked-SoC-episode charts (analyses/M910_spec.md; old pins reproduced from the origin/main build, difference is pure insertion).
 // M908: every digit-masked pin re-pinned after the 82-drive December batch (the 50 HEAD pins were reproduced exactly from the HEAD build text before re-pinning; the non-digit text difference is data-bound: rolling month axes, chart legend rows and series that appear with the supported cold cohort, the thin-month label that vanished, generated status words; no new section or sentence wording). M904: thermal re-pinned (basis sentence of the heat-soak gap sensitivity block after the DST-aware pair join; analyses/M904_spec.md Rev 2).
 // M872 (M856): charts, thermal, records re-pinned (compiled-view labels; default views unchanged).
 // M855: overview, fuel, distribution, highway vs city, thermal, health re-pinned after display-only chart wording and legend edits (recomputed from the current build text).
@@ -53,11 +54,11 @@ const PIN_OTHER = {
   "compare": "e3298dd399bdf7f6ce370f15bc48a1b7170aa076d743e6c58d03ec5370a4f341"
  },
  "thermal": {
-  "all": "786585c5177c8498ffa8de5f0b8e40931f6d4460717895e7c7d6800d35bfbcd7",
-  "warm": "62cbcf86fb266cbb2c44d696b230fd13e706d4865e827687608e4efd6249c110",
-  "shoulder": "62cbcf86fb266cbb2c44d696b230fd13e706d4865e827687608e4efd6249c110",
-  "cold": "8db073c93c4f0aa12496bd437ac6ce1ec222d435be3756d656222e347bd7220e",
-  "compare": "9a054f47b99488a5dd9a33752eb018cf4478382af7fb8e8320c4637c246b7f4c"
+  "all": "76ce3ed267e3a5e4a941fb540aa6f9955edd6ac9559a15810e4147ec2d1aa16b",
+  "warm": "4b00907c515f3d2908bec02d38e5ffe34d766e330f32039cdc0335b8a211d27e",
+  "shoulder": "4b00907c515f3d2908bec02d38e5ffe34d766e330f32039cdc0335b8a211d27e",
+  "cold": "c6bee41542c10dad89d60749270cb022ef57a29bb2fea02c2bab048bfd764d04",
+  "compare": "dcbbcb3bf0d98d016de746e2514c2368555d5cbad443af9ed4904ba2d2ac9de3"
  },
  "records": {
   "all": "7f4957a3fa385b5f0e41d368817ccee70eb051fc984e09baca50169ef37a9766",
