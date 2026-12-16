@@ -1,0 +1,81 @@
+{
+ "claim": "M911 socCeilingView refresh: H3 std cold-warm motored/engine-s, C2 pooled, H1 support, total motored",
+ "reproduced": {
+  "n_drives": 813,
+  "n_days": 128,
+  "estimate": -0.023445,
+  "ci95": [
+   -0.036982,
+   -0.008516
+  ]
+ },
+ "C1": {
+  "reproduced": true,
+  "cold": 0.00388,
+  "warm": 0.027325,
+  "diff": -0.023445,
+  "ci95": [
+   -0.036982,
+   -0.008516
+  ],
+  "abs_diff_vs_claim": 0.000326,
+  "bands_supported_both": "1-8 (40-50..72-100)"
+ },
+ "C2": {
+  "reproduced": "point yes; interval borderline",
+  "cold": 0.011863,
+  "warm": 0.005623,
+  "diff": 0.00624,
+  "ci95": [
+   -6.1e-05,
+   0.011547
+  ],
+  "abs_diff_vs_claim": 8.9e-05,
+  "note": "my lower bound is just below zero (claim 0.000464); bootstrap share diff<=0 is 2.6%; not a robust 'excludes zero' statement"
+ },
+ "C3": {
+  "reproduced": true,
+  "drives": 3,
+  "days": 3,
+  "logged_s": 179,
+  "claim_s": 178,
+  "below_floor": true
+ },
+ "C4": {
+  "reproduced": "approx",
+  "motored_total": 2747,
+  "claim": 2761,
+  "diff": -14,
+  "note": "1 s mean grid, forward-fill limit 2 s, all four channels valid; no-fill gives 1920, interpolate 2696: result depends on gap-fill rule not stated in spec"
+ },
+ "agrees": true,
+ "abs_diff": 0.000326,
+ "counts": {
+  "cold_drives": 238,
+  "cold_days": 42,
+  "warm_drives_with_all_channels": 371,
+  "warm_days": 86,
+  "warm_drives_with_SoC_only": 418,
+  "warm_days_SoC": 100,
+  "note": "claim 417/100 counts drives with SoC; about 47 warm drives lack rpm/load/boost channels and add 0 engine seconds to the ratio"
+ },
+ "method_concerns": [
+  "Gap handling: channels are polled asynchronously (~78% of 1 s bins filled); spec does not state fill rule. Motored count moves 1920/2696/2747 with no-fill/interp/ffill; must be documented in spec.",
+  "Warm n 417 drives includes ~46 drives without rpm/load/boost; they carry no ratio information, so reported n for the warm cell should be the channel-valid count.",
+  "Standardisation weights taken as fixed from pooled observed reference (not re-derived per bootstrap draw); that is my assumption, report whichever the author used.",
+  "Resampling unit: calendar day, stratified by class, seed 42, 4000 draws, reproduced; no cross-validation so no leakage. Cold = 42 days only (exploratory per CLAUDE.md); 'cold minus warm' is a thermal-class difference, not a temperature effect.",
+  "Primary motored definition (rpm>2000, boost<-0.70, load<8) depends on rpm values clustering at 2000-2007; threshold-sensitive."
+ ],
+ "language_concerns": [
+  "C2 interval touching zero: avoid 'excludes zero' for the pooled difference; the two estimates have opposite signs (pooled +, standardised -), a Simpson-type reversal that needs plain disclosure.",
+  "Motored seconds are model-derived (OBD-estimated load/boost), say 'estimated/derived', not measured."
+ ],
+ "verdict": "accept",
+ "audit_files": [
+  "audit/tmp/m911_audit/cache.py",
+  "audit/tmp/m911_audit/est.py",
+  "audit/tmp/m911_audit/repro.py",
+  "audit/tmp/m911_audit/percell_final.csv",
+  "analyses/M911_audit.json"
+ ]
+}

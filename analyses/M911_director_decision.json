@@ -1,0 +1,14 @@
+{
+ "milestone": "M911",
+ "decision": "accept",
+ "decidedBy": "research-director (Opus), reading analyses/M911_spec.md Rev 2, analyses/M911_comparison.json, analyses/M911_audit.json",
+ "rulings": {
+  "R1": "Spec 6.1 literal rule (hp-era leaves unchanged) is ruled a non-STOP. Its purpose is drift detection: the restricted-796 rebuild reproduced every carried leaf exactly, hp-era point values and per-drive tallies are identical. The hp-era interval shifts (about 0.001-0.012) are bootstrap RNG-sequence artefacts (era strata share one stream; new kW-era days change the draw order). Stated deviation. No tool change (per-era streams would be a method change).",
+  "R2": "Trigger (c) flip, rawContrast/primaryPerEngineS/cold: script-written interval [0.000464, 0.011588] accepted as is, borderline and not robust (auditor lower bound -0.00006, 2.6 percent of draws <= 0). No 'excludes zero', 'significant' or 'established' wording.",
+  "R3": "Raw pooled (+0.0063) and SoC-standardised (-0.0231 [-0.0364, -0.0087]) cold-minus-warm differences have opposite signs (band-mix, Simpson-type). The standardised contrast is the registered estimand; the raw one is descriptive. Primary and sidecar agree in sign.",
+  "R4": "Gap-fill dependence recorded as a disclosed limitation, tool unchanged. Registered control passes (2761 = 2761).",
+  "R5": "M880 decimation bracket stays carried at the 796 basis; not recomputed, not compared as a sensitivity.",
+  "R6": "Not an article figure; no Andrii sign-off needed; no chart, wording or payload-shape change."
+ },
+ "followUps": ["per-era bootstrap RNG streams (method change, own milestone)", "spec addendum stating the gap-fill rule", "report the channel-valid n"]
+}

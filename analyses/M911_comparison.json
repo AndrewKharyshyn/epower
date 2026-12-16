@@ -1,0 +1,210 @@
+{
+ "milestone": "M911",
+ "spec": "analyses/M911_spec.md",
+ "specSha256": "fa227aa8ad72f2d6d1dd464309a8910f86d2cc9aff96b28ec5d4fec92877d7cf",
+ "carriedMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+ "refreshedMasterMd5": "68d1189870cf86c8155ce248af29a465",
+ "nMetricComparisons": 148,
+ "counts": {
+  "a_supportChanged": 0,
+  "b_pointOutsidePriorInterval": 0,
+  "c_zeroExclusionFlip": 1,
+  "c_signFlip": 0,
+  "newCells": 0,
+  "droppedCells": 0,
+  "supportBecameSupported": 0,
+  "hpEraLeafChanges": 2,
+  "contrastSidecarDisagree": {
+   "old": [],
+   "new": []
+  },
+  "hpEraPointValuesIdentical": true
+ },
+ "triggers": {
+  "a_supportChanged": [],
+  "b_pointOutsidePriorInterval": [],
+  "c_zeroExclusionFlip": [
+   {
+    "path": "rawContrast/primaryPerEngineS/cold",
+    "oldCi": [
+     -0.001259,
+     0.010045
+    ],
+    "newCi": [
+     0.000464,
+     0.011588
+    ],
+    "oldDiff": 0.004814,
+    "newDiff": 0.006329
+   }
+  ],
+  "c_signFlip": [],
+  "newCells": [],
+  "droppedCells": [],
+  "supportBecameSupported": [],
+  "hpEraLeafChanges": [
+   "cellsByEra",
+   "contrastByEra"
+  ],
+  "contrastSidecarDisagree": {
+   "old": [],
+   "new": []
+  },
+  "hpEraPointValuesIdentical": true
+ },
+ "coverage": {
+  "control": {
+   "motoredSecondsAllDrives": 2761.0,
+   "motoredSecondsCanonicalClean": 2761.0,
+   "lowSpeedDissipationTotalMotoredS": 2761,
+   "reproducesReleased": true,
+   "nDrivesWithTally": 873,
+   "nDrivesError": 0
+  },
+  "nDrivesMaster": [
+   796,
+   878
+  ],
+  "nTallied": [
+   791,
+   873
+  ],
+  "skippedOldStillSkippedSameReason": true,
+  "previouslyTalliedNowSkipped": [],
+  "newSkipped": {},
+  "supportOld": {
+   "warm": {
+    "nDrives": 417,
+    "nDays": 100
+   },
+   "shoulder": {
+    "nDrives": 213,
+    "nDays": 62
+   },
+   "cold": {
+    "nDrives": 156,
+    "nDays": 29
+   },
+   "era_hp": {
+    "warm": {
+     "nDrives": 65,
+     "nDays": 13
+    },
+    "shoulder": {
+     "nDrives": 55,
+     "nDays": 17
+    },
+    "cold": {
+     "nDrives": 2,
+     "nDays": 1
+    }
+   },
+   "era_kW": {
+    "warm": {
+     "nDrives": 36,
+     "nDays": 8
+    },
+    "shoulder": {
+     "nDrives": 116,
+     "nDays": 29
+    },
+    "cold": {
+     "nDrives": 154,
+     "nDays": 28
+    }
+   }
+  },
+  "supportNew": {
+   "warm": {
+    "nDrives": 417,
+    "nDays": 100
+   },
+   "shoulder": {
+    "nDrives": 213,
+    "nDays": 62
+   },
+   "cold": {
+    "nDrives": 238,
+    "nDays": 42
+   },
+   "era_hp": {
+    "warm": {
+     "nDrives": 65,
+     "nDays": 13
+    },
+    "shoulder": {
+     "nDrives": 55,
+     "nDays": 17
+    },
+    "cold": {
+     "nDrives": 2,
+     "nDays": 1
+    }
+   },
+   "era_kW": {
+    "warm": {
+     "nDrives": 36,
+     "nDays": 8
+    },
+    "shoulder": {
+     "nDrives": 116,
+     "nDays": 29
+    },
+    "cold": {
+     "nDrives": 236,
+     "nDays": 41
+    }
+   }
+  }
+ },
+ "regenTaper": {
+  "declineByStratumChanged": true,
+  "envelopeChanged": true,
+  "declineByStratumOld": [
+   {
+    "decelBand": "low",
+    "peakSocBin": "63-66",
+    "peakP95Kw": 26.38,
+    "highSocP95Kw": 21.72,
+    "declines": true
+   },
+   {
+    "decelBand": "mid",
+    "peakSocBin": "60-63",
+    "peakP95Kw": 31.09,
+    "highSocP95Kw": 25.74,
+    "declines": true
+   },
+   {
+    "decelBand": "high",
+    "peakSocBin": "60-63",
+    "peakP95Kw": 39.33,
+    "highSocP95Kw": 33.52,
+    "declines": true
+   }
+  ],
+  "declineByStratumNew": [
+   {
+    "decelBand": "low",
+    "peakSocBin": "63-66",
+    "peakP95Kw": 26.11,
+    "highSocP95Kw": 21.07,
+    "declines": true
+   },
+   {
+    "decelBand": "mid",
+    "peakSocBin": "60-63",
+    "peakP95Kw": 31.07,
+    "highSocP95Kw": 25.21,
+    "declines": true
+   },
+   {
+    "decelBand": "high",
+    "peakSocBin": "60-63",
+    "peakP95Kw": 39.18,
+    "highSocP95Kw": 33.13,
+    "declines": true
+   }
+  ]
+ }
+}
