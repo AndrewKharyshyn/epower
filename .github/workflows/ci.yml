@@ -544,6 +544,7 @@ jobs:
           node test_share_charts.js
           node test_m856_compiled_display.js
           node test_m874_layout.js
+          node test_m910_bms_soc_charts.js
   release-check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
