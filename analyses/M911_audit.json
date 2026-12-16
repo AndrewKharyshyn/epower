@@ -1,0 +1,66 @@
+{
+ "claim": "M911 heat-soak decimation brackets (blind, partial scope)",
+ "native_calibration": "own pipeline reproduces published heatSoakDelta medians (all 6 bins, A/C), carryover medRetainedFrac (all bins), tauFitN 681, tau 10.49, C shift 4.34 exactly; n=867 pairs; 6-12h: A 91 pairs (84 w/ ambient), C 68 (63), 57 days not recomputed",
+ "claim1_shift_C_vs_A_pp": {
+  "native": [
+   4.34,
+   4.34,
+   0.0
+  ],
+  "slow_f2p1": [
+   5.4,
+   5.4,
+   0.0
+  ],
+  "fast_f2p0": [
+   3.39,
+   3.39,
+   0.0
+  ],
+  "fast_f3p0": [
+   5.13,
+   5.13,
+   0.0
+  ],
+  "fmt": "[claimed, mine, diff]",
+  "note": "slow_f2p1 shift stems from A median 0.3291->0.3397; fast_f2p0 from A 0.3196; fast_f3p0 from C 0.2778. Other phases (not claimed): fast 2/1 5.09, fast 3/1 4.44, fast 3/2 2.36; slow 2/0 4.34 (unchanged)"
+ },
+ "claim2_delta_6_12_setC_median": {
+  "native": -12.5,
+  "slow_f2p0": -12.5,
+  "diff": 0.0,
+  "note": "no move in set C; slow p0 leaves 6-12 bin unchanged in all of A/B/C. Reported by coordinator add-on (a): set A fast_f2p0 -10.0 -> -11.0 (move 1.0 C, reproduced); fast_f3p0 A -11.0"
+ },
+ "claim3_tau_h": {
+  "native": 10.49,
+  "fast_f2p0": 10.24,
+  "fast_f3p0": 10.34,
+  "fitN": "681 -> 679",
+  "diff_fast": -0.25,
+  "note": "Sen pairwise slope of ln(resid/init excess) vs gap, ambient pairs, init excess >3 C, resid >0.5 C; native equals published 10.49"
+ },
+ "addon_b_shed_6_12_all_pairs_with_ambient": {
+  "native": 10.0,
+  "fast_f2p0": 11.0,
+  "fast_f3p0": 11.0,
+  "move_C": 1.0,
+  "reproduced": true,
+  "note": "n=91 pairs in bin; all pairs, same median with or without ambient filter"
+ },
+ "claim4_796_basis": "not run (optional). Expectation only: slow f2p1 shift above 5 pp at 796 not assessed; no evidence either way",
+ "assumptions": [
+  "ambient = mean of the ambientByDrive list (scalar as is) of the NEXT drive; this reproduces published bins exactly",
+  "pairs/gaps/classes from M751 pair-classes csv (867); D=driving_observed+odometer_increase_only, C=not D",
+  "pack mean = per-sensor 1 s whole-clock-second mean, gate -40..80 after thinning, per-sensor ffill(3), skipna row mean, int(round)",
+  "thinning = per-sensor-column, non-missing numeric cells numbered k incl. out-of-range, keep k%f==p; time untouched; 12 unknown-regime drives never thinned; strata from cadence_regime.csv (433/433)",
+  "a first-pass bug (second bins aligned to first sample offset instead of whole clock second) was found and fixed; the ffill-after-row-mean variant does not reproduce native and was rejected"
+ ],
+ "not_reproduced": "bootstrap CIs, days counts, results of author's code (not read)",
+ "verdict_scope": "all numeric claims 1-3 and add-ons agree within 0.01; no method review done (code not read)",
+ "audit_files": [
+  "audit/tmp/M911_repro.py",
+  "audit/tmp/M911_run.py",
+  "audit/tmp/M911_variants.json",
+  "audit/tmp/M911_audit.json"
+ ]
+}

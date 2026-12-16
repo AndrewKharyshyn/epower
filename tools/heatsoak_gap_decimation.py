@@ -4,7 +4,7 @@ The released tools/heatsoak_gap_sensitivity.py main() runs with --out-dir set to
 (heatsoak_delta_decimation.thin_bytes); in thinned / wrapped jobs the control V0 (compares the UNTHINNED pairing with the published heatSoakCarryover) is bypassed by design (the native job runs UNPATCHED and must equal the registered result).
 A PARTIAL bracket. b = max over f of the mean over phases of |S(native) - S(f, phase)|; fast F={2,3}, slow F={2}. Intervals are not bracketed. Never a correction, never a cadence effect.
 Modes: --run OUT.json [--workers 5] | --splice OUT.json.  Every open() passes encoding="utf-8"."""
-import concurrent.futures as cf, copy, hashlib, json, os, sys, tempfile, time
+import concurrent.futures as cf, copy, hashlib, json, os, subprocess, sys, tempfile, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 os.environ.setdefault("XT_RAW_DIR", os.path.join(ROOT, "raw"))
@@ -15,8 +15,8 @@ import heatsoak_gap_payload as HP
 
 SPEC = os.path.join(ROOT, "analyses", "M887_spec.md")
 ERRATUM = os.path.join(ROOT, "analyses", "M887_erratum.md")
-REGISTERED = os.path.join(ROOT, "analyses", "M837_rerun", "M751_heatsoak_gap_sensitivity.json")
-GAPS = os.path.join(ROOT, "analyses", "M837_cloud_gaps_796.csv")
+REGISTERED = os.path.join(ROOT, "analyses", "M909_rerun", "M751_heatsoak_gap_sensitivity.json")   # M911: the 878-drive result (M909); the M837 796-drive result stays on disk
+GAPS = os.path.join(ROOT, "analyses", "M909_cloud_gaps_878.csv")   # M911: the 878-drive gap table (M909)
 TRAJ_CSV = os.path.join(ROOT, "analyses", "M881_traj_variants.csv")
 KEY, LEAF = "heatSoakGapSensitivity", "decimationBracket"
 VARIANTS = {"fast": PDD.VARIANTS_FAST, "slow": PDD.VARIANTS_SLOW}
@@ -305,6 +305,36 @@ def run(out_path, workers=5):
     return 0 if ok else 3
 
 
+PRIOR_COMMIT = "3788679f38ee0e5d62a581bac1b1129a236aabd0"      # M911: the merge of M909, whose analyses/M887_heatsoak_gap_bracket.json is the 796-drive bracket (read with git show, never typed)
+RULE_PP = 5.0
+FLAG_WORD = "verdict word resolution-sensitive"
+
+
+def _crosses(cell, rule=RULE_PP):
+    """cell = {'native': x, 'perVariant': {...}} of a shiftPp leaf: (crosses the rule, crosses 0) across the thinned variants relative to the native point"""
+    nat = cell["native"]
+    vs = [v for v in cell["perVariant"].values() if v is not None]
+    return any((v >= rule) != (nat >= rule) for v in vs), any((v > 0) != (nat > 0) for v in vs)
+
+
+def resolution_sensitive_words(res, prior, key="e2|6|C|shiftPp"):
+    """M911 (Director ruling analyses/M911_director_ruling.json): per stratum, does the 6-12 h set C point shift cross the 5 pp rule or 0 under a thinned variant, and did it cross at the prior (796-drive) bracket; the flag is set only where it crosses now and did not before. Set C1 is not a leaf of this bracket."""
+    out = {}
+    for s in res["strata"]:
+        x5, x0 = _crosses(res["strata"][s]["leaves"][key])
+        w5, w0 = _crosses(prior["strata"][s]["leaves"][key])
+        out[s] = {"crosses5pp": x5, "crosses0": x0, "crossed5ppAtPriorBasis": w5, "crossed0AtPriorBasis": w0,
+                  "flag": FLAG_WORD if ((x5 and not w5) or (x0 and not w0)) else None}
+    return out
+
+
+def _prior_result():
+    r = subprocess.run(["git", "show", PRIOR_COMMIT + ":analyses/M887_heatsoak_gap_bracket.json"], capture_output=True, cwd=ROOT)
+    if r.returncode != 0:
+        raise SystemExit("STOP: the prior (796-drive) bracket result cannot be read with git show " + PRIOR_COMMIT[:8])
+    return json.loads(r.stdout.decode("utf-8"))
+
+
 def leaf_from(res, result_path):
     sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
     reasons = {}
@@ -330,11 +360,12 @@ def leaf_from(res, result_path):
             "wording": "decimation resolution bracket (thinned), partial bracket on logged pack temperature, descriptive: the set membership (cloud classes, estimated), the pairing, the gap hours, the ambient readings, the minimum excess and the bins are fixed; the bootstrap is re-drawn on the thinned inputs with the fixed seed and no interval is a leaf; a status flip is reported, never averaged; lower-bound sensitivity as released, not a bound of the thinning effect",
             "definition": "b = max over f of the mean over phases of |S(native) - S(f, phase)|; fast f = 2, 3 (all phases), slow f = 2; the raw bytes of one stratum are thinned at text level (every column), all others stay native",
             "gates": res["gates"], "population": res["population"], "strata": strata,
-            "escalate": {"status": "escalated; ruled by the Director on 2026-12-11, record analyses/M887_decision.json: payload-only, not displayed, no article use", "nItems": len(res["escalate"]), "byReason": reasons, "items": items[:40]},
+            "escalate": {"status": "escalated; ruled by the Director (796 basis 2026-12-11, record analyses/M887_decision.json; 878 basis M911, record analyses/M911_director_ruling.json and analyses/M911_director_ruling_2.json): payload-only, not displayed, no article use", "nItems": len(res["escalate"]), "byReason": reasons, "items": items[:40]},
             "trajectoryCoverage": coverage,
-            "readingNotes": ["The overall reading rests on the 6-12 h set B cell, a boundary result (the point shift is below the smallest shift this support resolves). Under one of five fast-stratum thinning variants (f=3, p=2) its point shift (2.68 pp) falls below 5 pp and the overall reading becomes 'mixed: material under one set only'. The 6-12 h set C verdict changes in three of five fast variants (f=2 p=0, f=3 p=1, f=3 p=2).",
-                             "Slow 12-24 h set C: interval-exclusion change from a re-drawn bootstrap on a changed fit set; the point shift is unchanged.",
+            "readingNotes": ["The overall reading rests on the 6-12 h set B cell, a boundary result (the point shift is below the smallest shift this support resolves); the per-variant point shifts and words are in the full table and in strata.*.leaves (script-written).",
+                             "Interval-exclusion changes under thinning come from a re-drawn bootstrap on a changed fit set; the point shift of the cell is in the leaves.",
                              "Verdicts, displayed words and the overall reading are bootstrap-derived and NOT audited (the blind audit reproduced the point values only); tau is fitted, model-derived."],
+            "resolutionSensitiveWords": {"cell": "e2|6|C (6-12 h, set C, point shift against the 5 pp rule and against 0)", "priorBasisSource": "git show " + PRIOR_COMMIT[:8] + ":analyses/M887_heatsoak_gap_bracket.json", "setC1": "not a leaf of this bracket", "strata": resolution_sensitive_words(res, _prior_result())},
             "fullTable": {"file": os.path.relpath(result_path, ROOT).replace(os.sep, "/"), "sha256": sha(result_path)},
             "basis": {"masterMd5": res["masterMd5"], "registeredSha256": res["registeredSha256"], "gapsSha256": res["gapsSha256"], "m881TrajCsvSha256": res["m881TrajCsvSha256"], "specSha256": res["specSha256"],
                       "erratumSha256": sha(ERRATUM) if os.path.exists(ERRATUM) else None, "nativeLeafSha256": res["nativeLeafSha256"]},

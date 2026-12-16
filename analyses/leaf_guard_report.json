@@ -1,13 +1,10 @@
 {
- "nPreviousLeaves": 505940,
- "nLost": 10,
+ "nPreviousLeaves": 505947,
+ "nLost": 124,
  "expectedByRule": {
-  "m909-stamp-declared": 2,
-  "m909-stamp-upstream": 2,
-  "m834-stamp-carried-to-computed-carriedForward": 2,
-  "m834-stamp-carried-to-computed-basisNDrives": 2,
-  "m909-stamp-4": 1,
-  "m909-stamp-5": 1
+  "m911-heatSoakCarryover-bracket-ack": 34,
+  "m911-heatSoakDelta-bracket-ack": 65,
+  "m911-heatSoakGapSensitivity-bracket-ack": 25
  },
  "nUnexpected": 0,
  "unexpected": [],
@@ -167,6 +164,9 @@
   "m909-stamp-declared",
   "m909-stamp-upstream",
   "m909-stamp-4",
-  "m909-stamp-5"
+  "m909-stamp-5",
+  "m911-heatSoakCarryover-bracket-ack",
+  "m911-heatSoakDelta-bracket-ack",
+  "m911-heatSoakGapSensitivity-bracket-ack"
  ]
 }
