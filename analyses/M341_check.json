@@ -2,22 +2,22 @@
  "milestone": "M341",
  "mode": "--splice",
  "cacheIndex": {
-  "frameEntries": 796,
+  "frameEntries": 878,
   "nonFrameEntries": [
    "manifest.json"
   ],
   "framesEqualMasterFiles": true,
   "explanation": "entries = one frame per master drive plus manifest.json"
  },
- "nLive": 796,
+ "nLive": 878,
  "cohortSizes": {
-  "all": 796,
+  "all": 878,
   "warm": 423,
   "shoulder": 217,
-  "cold": 156
+  "cold": 238
  },
  "cacheSchemaVersion": 7,
- "cacheEntries": 797,
+ "cacheEntries": 879,
  "charts": {
   "SpeedDist": {
    "class": "core(category_B)",
@@ -28,7 +28,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -55,7 +55,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 2,
@@ -82,7 +82,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -109,7 +109,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -136,7 +136,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -163,7 +163,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -185,24 +185,12 @@
    "class": "core(category_B)",
    "topLevelStatus": "computed",
    "parityEvaluated": true,
-   "parityMode": "superset",
+   "parityMode": "exact",
    "additiveStoredLeaves": {
-    "count": 44,
-    "keys": [
-     "[i]/maxDrive",
-     "[i]/maxKm",
-     "[i]/median",
-     "[i]/n",
-     "[i]/nDays",
-     "[i]/nShort",
-     "[i]/p10",
-     "[i]/p25",
-     "[i]/p75",
-     "[i]/p90",
-     "[i]/shortKm"
-    ]
+    "count": 0,
+    "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -229,7 +217,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -256,7 +244,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -283,7 +271,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 8,
@@ -310,7 +298,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -337,7 +325,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -364,7 +352,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -391,7 +379,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -418,7 +406,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 8,
@@ -440,12 +428,14 @@
    "class": "core(category_B)",
    "topLevelStatus": "computed",
    "parityEvaluated": true,
-   "parityMode": "exact",
+   "parityMode": "superset",
    "additiveStoredLeaves": {
-    "count": 0,
-    "keys": []
+    "count": 4299,
+    "keys": [
+     "/decimationBracket"
+    ]
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 5,
@@ -472,7 +462,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -499,7 +489,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -526,7 +516,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -553,7 +543,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -580,7 +570,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 1,
@@ -607,7 +597,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -634,7 +624,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 796,
+   "framesLoadedAllRows": 878,
    "parity": true,
    "conservation": {
     "nCountLeaves": 0,
@@ -661,7 +651,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 9,
@@ -694,7 +684,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 1,
@@ -729,7 +719,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 1,
@@ -756,7 +746,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 11,
@@ -788,7 +778,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 6,
@@ -820,7 +810,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 8,
@@ -851,7 +841,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 5,
@@ -883,7 +873,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 18,
@@ -915,9 +905,9 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": false,
-   "parityNote": "all-rows result differs from the fresh top-level block: /leadLagExploratory/lagCounts/-2: 106 (fresh) vs 80 (stored); /leadLagExploratory/lagCounts/-1: 44 (fresh) vs 35 (stored); /leadLagExploratory/lagCounts/0: 146 (fresh) vs 128 (stored)",
+   "parityNote": "all-rows result differs from the fresh top-level block: /leadLagExploratory/lagCounts/-2: 119 (fresh) vs 80 (stored); /leadLagExploratory/lagCounts/-1: 48 (fresh) vs 35 (stored); /leadLagExploratory/lagCounts/0: 162 (fresh) vs 128 (stored)",
    "conservation": {
     "nCountLeaves": 0,
     "violations": [],
@@ -948,7 +938,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 2,
@@ -980,7 +970,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 5,
@@ -1012,7 +1002,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 20,
@@ -1044,7 +1034,7 @@
     "count": 0,
     "keys": []
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 2,
@@ -1076,7 +1066,7 @@
      "/phaseEnergy/blindAudit"
     ]
    },
-   "framesLoadedAllRows": 15124,
+   "framesLoadedAllRows": 16682,
    "parity": true,
    "conservation": {
     "nCountLeaves": 67,
@@ -1108,29 +1098,29 @@
   }
  },
  "timings": {
-  "category_B_all_s": 71.1,
+  "category_B_all_s": 86.0,
   "category_B_warm_s": 0.0,
   "category_B_shoulder_s": 0.0,
-  "category_B_cold_s": 0.1,
-  "ThermalWarmupLag_all_s": 22.3,
-  "ThermalFuelPenalty_all_s": 259.9,
-  "HighSocRegen_all_s": 84.5,
-  "BufferDebtRecovery_all_s": 107.0,
-  "HandoffSequence_all_s": 34.3,
-  "EngineStartContext_all_s": 43.9,
-  "CellSpreadRelaxation_all_s": 23.0,
-  "DepartureArrival_all_s": 37.3,
-  "RpmSpeedSync_all_s": 25.6,
-  "EnergyShifting_all_s": 25.3,
-  "VgtAirPath_all_s": 78.4,
-  "EngineStateMachine_all_s": 31.6,
-  "AccelDecelEnvelopes_all_s": 30.6,
-  "CrawlStopGo_all_s": 220.6,
+  "category_B_cold_s": 0.0,
+  "ThermalWarmupLag_all_s": 24.7,
+  "ThermalFuelPenalty_all_s": 285.3,
+  "HighSocRegen_all_s": 97.9,
+  "BufferDebtRecovery_all_s": 122.7,
+  "HandoffSequence_all_s": 36.2,
+  "EngineStartContext_all_s": 46.6,
+  "CellSpreadRelaxation_all_s": 28.4,
+  "DepartureArrival_all_s": 40.0,
+  "RpmSpeedSync_all_s": 27.3,
+  "EnergyShifting_all_s": 27.2,
+  "VgtAirPath_all_s": 90.8,
+  "EngineStateMachine_all_s": 33.5,
+  "AccelDecelEnvelopes_all_s": 32.6,
+  "CrawlStopGo_all_s": 241.8,
   "ThermalWarmupLag_warm_s": 0.0,
   "ThermalFuelPenalty_warm_s": 0.0,
   "HighSocRegen_warm_s": 0.0,
   "BufferDebtRecovery_warm_s": 0.0,
-  "HandoffSequence_warm_s": 0.0,
+  "HandoffSequence_warm_s": 0.1,
   "EngineStartContext_warm_s": 0.0,
   "CellSpreadRelaxation_warm_s": 0.0,
   "DepartureArrival_warm_s": 0.0,
@@ -1145,7 +1135,7 @@
   "HighSocRegen_shoulder_s": 0.0,
   "BufferDebtRecovery_shoulder_s": 0.0,
   "HandoffSequence_shoulder_s": 0.0,
-  "EngineStartContext_shoulder_s": 0.1,
+  "EngineStartContext_shoulder_s": 0.0,
   "CellSpreadRelaxation_shoulder_s": 0.0,
   "DepartureArrival_shoulder_s": 0.0,
   "RpmSpeedSync_shoulder_s": 0.0,
@@ -1173,8 +1163,8 @@
  "workers": 6,
  "filesLoaded": {
   "all": {
-   "subset": 796,
-   "framesLoaded": 796,
+   "subset": 878,
+   "framesLoaded": 878,
    "none": 0
   },
   "warm": {
@@ -1188,17 +1178,17 @@
    "none": "cached"
   },
   "cold": {
-   "subset": 156,
+   "subset": 238,
    "framesLoaded": "cached",
    "none": "cached"
   }
  },
  "builderLoads": {
   "all": {
-   "framesLoaded": 15124,
+   "framesLoaded": 16682,
    "none": 0,
    "errors": 0,
-   "rawFilesLoaded": 2388,
+   "rawFilesLoaded": 2634,
    "note": "cumulative over all builder calls of this cohort (each builder loads the files it needs); cached results contribute nothing"
   },
   "warm": {
@@ -1264,5 +1254,5 @@
  "parityFailed": [
   "RpmSpeedSync"
  ],
- "totalSeconds": 290.8
+ "totalSeconds": 302.2
 }

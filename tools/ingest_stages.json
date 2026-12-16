@@ -1747,6 +1747,19 @@
    ]
   },
   {
+   "id": "carry_decimation_leaves",
+   "title": "M908 (Director ruling analyses/M908_carry_director_ruling.json): the six payload-only decimationBracket leaves (exposureVector, fuelWarmup, fuelStates, powerDuration, engineStateMachineRule, powerPeakTemperature) that producer stages drop with their whole-block rebuild are carried byte-identical from the committed payload when absent (closed table; a builder value always wins), with a sibling decimationBracketStaleness marker and analyses/M908_carried_leaves.json; carried at its own pre-ingestion basis, not recomputed; estimates unchanged",
+   "cmd": [
+    "python3",
+    "tools/carry_decimation_leaves.py"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M908_carried_leaves.json"
+   ]
+  },
+  {
    "id": "stamp_basis",
    "title": "M422: artifact-stamp basis fields (includedInReleaseAt / computedAt / inputBasis, carried-block status) derived from the blocks' own fields; must run BEFORE leaf_guard (the arrays build recreates every stamp, so the M419 fields would otherwise be reported as 743 lost leaves); idempotent, writes only /_artifactStamps; restamp_ingest runs it again after re-issuing stamps",
    "cmd": [

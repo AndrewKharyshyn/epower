@@ -31,6 +31,7 @@ assert PC.compare({"x": None}, {"x": 0}, [])["verdict"] == "differs"
 
 reg = PC.registry()
 assert reg["CrawlStopGo"] == ["/phaseEnergy/blindAudit"] and "[i]/maxDrive" in reg["EngineStartsByType"] and len(reg["EngineStartsByType"]) == 11, reg
+assert reg["WarmupCurve"] == ["/decimationBracket"], reg                                              # M908: M885 leaf on warmupCurve is a registered additive leaf
 diag = json.load(open(os.path.join(ROOT, "analyses", "M384_parity_diag.json"), encoding="utf-8"))
 for name, e in diag["charts"].items():
     d = e["diffStoredVsFresh"]

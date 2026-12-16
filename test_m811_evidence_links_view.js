@@ -5,7 +5,7 @@ const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
-// M904: thermal re-pinned (basis sentence of the heat-soak gap sensitivity block after the DST-aware pair join; analyses/M904_spec.md Rev 2).
+// M908: every digit-masked pin re-pinned after the 82-drive December batch (the 50 HEAD pins were reproduced exactly from the HEAD build text before re-pinning; the non-digit text difference is data-bound: rolling month axes, chart legend rows and series that appear with the supported cold cohort, the thin-month label that vanished, generated status words; no new section or sentence wording). M904: thermal re-pinned (basis sentence of the heat-soak gap sensitivity block after the DST-aware pair join; analyses/M904_spec.md Rev 2).
 // M872 (M856): charts, thermal, records re-pinned (compiled-view labels; default views unchanged).
 // M855: overview, fuel, distribution, highway vs city, thermal, health re-pinned after display-only chart wording and legend edits (recomputed from the current build text).
 // M867: conclusions re-pinned (logger-cadence refresh paragraph). M866: records re-pinned (decimation bracket block).
@@ -18,75 +18,75 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M838 (D2): thermal pins re-pinned (heat-soak gap sensitivity recomputed on the 796-drive corpus, analyses/M837_spec.md D2); M837 (D1): thermal pins re-pinned (peak-convention disclosure on the 796-drive master, analyses/M837_spec.md D1); M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
-  "all": "407743d9929fb19b7db4fa85e701755372707d42e62f2e1573e5e0437826cc6c",
-  "warm": "46226d0595e2e8de59a232f66482f0009a123554320cd31d381cafded1c38473",
-  "shoulder": "f0ecd72b02165c52e9ce0df59aa83c5f08ef113b9109a900a9aeb1ea61850b7a",
-  "cold": "1a0a78f57cbb4e41db648eeccd6dfe7380d0a7135e7b23da3116690b32c8ec52",
-  "compare": "f3783882bb3ed8b655798994af38689fe920c07485c6021c6b58253c1018553d"
+  "all": "0aa4802b31fe4da0c436cbddd663a2ca3d76a4789282a5b8f82f0b45be77c571",
+  "warm": "3754694c4f80f6a14a4f4781d7e9c09cfbff6b62cefdb669d54eb134f97f857c",
+  "shoulder": "5942ad27599780795b8a13c5cc0cd6efe83b3e4746c3b07a839893055ad26f36",
+  "cold": "9286ab56d36094d7b9894e195b15a7746f88c1bea64dd1dc5f6da77b006ada71",
+  "compare": "6cff5b8d787b14915e25af371db69575828467100935f7e79ce0e52f55e7f77f"
  },
  "charts": {
-  "all": "706b11d144c78807e07aa94dc1ca8d175cbbdb6deea8f343a18aa971a2be8ba4",
-  "warm": "9480e449aa050a2ff0dabc04e2cfc990a954f31b978f5833c16aaac04806be46",
-  "shoulder": "f9a241137394bb537fea45b6ecf71395a37940f59e71fb9697c7c9cc0fc40d7e",
-  "cold": "2e51f1335bd186bafea9281f54719e59a18b2b4a843adcd38d02de9d6563af30",
-  "compare": "fc520bad1c0b45b0c621bdf0c258dc52f04f4710b4c4ae80d757358f549daba8"
+  "all": "c6c01d4b2d5823eeb99836edf92291cc3319299e37e117cbb204d64a874611e8",
+  "warm": "477ee36e327f14fa6e7d46df9c8a0720099e0cacbb49c5964651cc336c2f613c",
+  "shoulder": "fa67d4a4f588d0625c3f37ddf5f0b18ae90d13617676aacdbe7feedc333c2022",
+  "cold": "ac471fad4136d09648467391d6a854e3a875ec42b4f8b7f8767606a79d5f8f1e",
+  "compare": "286fd6030b738bc26d2da53ef37be6b58d314d7e18e7d82905241d998f0550bb"
  },
  "fuel": {
-  "all": "ecf3c1f33c1565eefddb0c94277d5f618d4f39f6d0275a8640af36ff0d8cd858",
-  "warm": "961db3923f6b089e5b48fd538c959c46b781c2777da1c561541ab5f045bd6328",
-  "shoulder": "81c9c6fbf4e55d086d75376fec0584ac7ec8b734b7bb459e208f3782803c7801",
-  "cold": "15130e094dc691aa185e58852694003d76f319b41096a48b69bd7ba6e7539da8",
-  "compare": "9c934a12f820837fd12984f0247fbf5803b2e70f407074b5c84e4c001ef93816"
+  "all": "3d3178d8c8e849205935d14ba05a16d3e2585f083ebf7ee826a0fcecb8285866",
+  "warm": "1de46a099aa96b74ec73cd240522d351e2c2d23857a6483bb22970929037f164",
+  "shoulder": "9f446a0ce9bc2faa35dae9d5aa56315fb838432b7bd8acead4a0f2cc41d37ac7",
+  "cold": "96f541933352ef470c1ecd547d1ae961c8830fe6dfb6a31d254d5ff8e13ed353",
+  "compare": "3ba2eb020fc73962ff3343fecaa0dc2f4a84a88271208a2d831b6778cad504bc"
  },
  "distribution": {
-  "all": "ffeaf6480406647288ef3959e7ac306f4a0f3d64635beca4191acaf72a611fa3",
-  "warm": "6a8094d3e8590f6595e9c1bc9e5a278d6a1b909277052b7795ca194940496c32",
-  "shoulder": "9ff99ce5385906373af4873fe0dd86417f14c753e29776f4c54eb79821d574f8",
-  "cold": "73fec029d6ccfbd83caa5442e5d688de77d63bf95ae5ce75a3d589ff93210b4c",
-  "compare": "45d69c93c6ec633a510f79a514a860b3a2d347b5916fdeb76b0a98c316e7410f"
+  "all": "eccc6ed19f731d0a143607ec583c75908d3612dbb06f08ae92a099456b9d2bd8",
+  "warm": "6a353f5d06bb4919587087555a1f2a5b0963aa4c9e254578f583bd5b899c4f29",
+  "shoulder": "a68b86c41f15fea8138620633ddfa21f4b5311d2d152e1bca54bb999132d7d37",
+  "cold": "503c7d79c276a264c7947cb2a2fdd7eacbda64f0cfcdfa202572bdf42e9811e3",
+  "compare": "114a786112bb486f8b4ab8197c620c294c37a823ea28f91e1df18e021af61985"
  },
  "highway vs city": {
-  "all": "10cb266291c33e471f9e33aee07fd10914b07a8c8b32bff4425e1623e144cf85",
-  "warm": "8a4136ced4e004ef2ba6c9cb50f7a15fa105143c74f49f1168a012c5cf669861",
-  "shoulder": "36c99551eaae2c1e0699789f79626a4fe986f34ac5a13ecf632e4495af4d24c6",
-  "cold": "87be6f76621cdf348e4e612adbef78ba6b3d0e9b681201e32011777274b2eb2b",
-  "compare": "185b5217a9cb66a440e912dc2f76b63bad4e762f91437654d9549578a947ee9a"
+  "all": "ca304cb3b4ace2f559c003ffa6a7119064efa38f655f8f6521d1e820a87447cf",
+  "warm": "f3daf3f7b25f021526ac2baa734e02073472cce1cb2235c817a5def831d7234e",
+  "shoulder": "67d1a56a7452cb5d0cf1fc523af682b0073036dec6d17984d08ee3d8628d5189",
+  "cold": "191c17d6e9a279eb8f5e86f49e4126a1f5d7c5956b952b5d73e843608e8ef371",
+  "compare": "e3298dd399bdf7f6ce370f15bc48a1b7170aa076d743e6c58d03ec5370a4f341"
  },
  "thermal": {
-  "all": "87a2ef6f0f58c61ecf710a533c419ee5b5533828e8836c38b822443226ff37c4",
-  "warm": "e408d7c196ac52753a3ad97b83014a224a3e91ace3c7858a9956853403c5714f",
-  "shoulder": "e408d7c196ac52753a3ad97b83014a224a3e91ace3c7858a9956853403c5714f",
-  "cold": "59cc1c6b79474682c798fe3b52ccf5c70fdfcf50cd91af177eb670aaa60f5603",
-  "compare": "ac9419265ace7a8a806fa3dbbd57eecc1ca37dd035b55ca825811a5c8c60e466"
+  "all": "786585c5177c8498ffa8de5f0b8e40931f6d4460717895e7c7d6800d35bfbcd7",
+  "warm": "62cbcf86fb266cbb2c44d696b230fd13e706d4865e827687608e4efd6249c110",
+  "shoulder": "62cbcf86fb266cbb2c44d696b230fd13e706d4865e827687608e4efd6249c110",
+  "cold": "8db073c93c4f0aa12496bd437ac6ce1ec222d435be3756d656222e347bd7220e",
+  "compare": "9a054f47b99488a5dd9a33752eb018cf4478382af7fb8e8320c4637c246b7f4c"
  },
  "records": {
-  "all": "5370d7f9ae00fc81ab5cbf2347d115967eafbe8cd2fe94ed0a4dc3675d55352f",
-  "warm": "ee2a437775587d292d5a4b1a4814975ef3c2909258fe6783c686194050f666f2",
-  "shoulder": "ee2a437775587d292d5a4b1a4814975ef3c2909258fe6783c686194050f666f2",
-  "cold": "ee2a437775587d292d5a4b1a4814975ef3c2909258fe6783c686194050f666f2",
-  "compare": "756ce81d13b9336dfab763e9b823685a1dcb6ece31e4288b2f478c852c77eac5"
+  "all": "7f4957a3fa385b5f0e41d368817ccee70eb051fc984e09baca50169ef37a9766",
+  "warm": "36e85bde30724c88e318697d63d01caab287c852c857f996404bd4d73f2bb1dc",
+  "shoulder": "36e85bde30724c88e318697d63d01caab287c852c857f996404bd4d73f2bb1dc",
+  "cold": "36e85bde30724c88e318697d63d01caab287c852c857f996404bd4d73f2bb1dc",
+  "compare": "40f1751ba73c464e25909eee7eebe5cc4aa35d60b1a9d119afaa694adbacd3ed"
  },
  "health": {
-  "all": "6602202be383f2dcf02f9fb48608fd5e8d3f6717795a04ed68ac94033043b4db",
-  "warm": "0519c28d71a6f47a654b3ffa640c6bab799bd0c847143fbef789c6aa6af50a2e",
-  "shoulder": "0519c28d71a6f47a654b3ffa640c6bab799bd0c847143fbef789c6aa6af50a2e",
-  "cold": "0519c28d71a6f47a654b3ffa640c6bab799bd0c847143fbef789c6aa6af50a2e",
-  "compare": "56cb8ca81b0c5e97d0d323510406bd5d2baba8aa991a2a81284265fc0b6fb790"
+  "all": "9f0c05e0196303ea49f71584a2aa8af242c81e1737aa7b75859d94b4d3de130f",
+  "warm": "8488cb66e834ce5c3b2ef3429a68f3fd8ecee1d551ef1c8cb28ab2e1565daa51",
+  "shoulder": "8488cb66e834ce5c3b2ef3429a68f3fd8ecee1d551ef1c8cb28ab2e1565daa51",
+  "cold": "8488cb66e834ce5c3b2ef3429a68f3fd8ecee1d551ef1c8cb28ab2e1565daa51",
+  "compare": "168e0f5321ded4c09b496b69c5b1c844ba8aba2fff83926d117b5a248a9da041"
  },
  "methods": {
-  "all": "639d3acdbf929f761e2cddb01508313f4a7e802729aebfc31356739eedbba6fb",
-  "warm": "c14910fd974e9f020957ff027763832b9240900e79cae70d1b12306bd4a77fb5",
-  "shoulder": "c14910fd974e9f020957ff027763832b9240900e79cae70d1b12306bd4a77fb5",
-  "cold": "c14910fd974e9f020957ff027763832b9240900e79cae70d1b12306bd4a77fb5",
-  "compare": "d532a8003f985477c7874c4ec88cde2465eb0f193e5628bc84e549f5c8fbefb1"
+  "all": "833c9458829479809c0dc0a75bd3d672d8cc3b2204b039f0e1ba3acaabb82efc",
+  "warm": "7f6287a4649c2f9c1d51c2b7cf9fa58463f9a487f49a25bf04e1d888625187ab",
+  "shoulder": "7f6287a4649c2f9c1d51c2b7cf9fa58463f9a487f49a25bf04e1d888625187ab",
+  "cold": "7f6287a4649c2f9c1d51c2b7cf9fa58463f9a487f49a25bf04e1d888625187ab",
+  "compare": "1160dc87063ff41ca6e5e5586c5f1c8f2a880d322fbdc21120f84dcb132a9b36"
  }
 };
 const PIN_CONCL = {
- "all": "ba3254725d3852d61db957320527188db2ca597300ce2ac610978761a6d52a45",
- "warm": "822ce14dc323ed5e1bbd3bec52e599d769837b259cb84d860b40ccc4c4f4be4a",
- "shoulder": "822ce14dc323ed5e1bbd3bec52e599d769837b259cb84d860b40ccc4c4f4be4a",
- "cold": "822ce14dc323ed5e1bbd3bec52e599d769837b259cb84d860b40ccc4c4f4be4a",
- "compare": "e0a42f67d360f00d017525303db11f0f941b660ff45e6bfaf8d350b3b4619ccb"
+ "all": "fb75e57bd7288bb43557fc823ec7136524dfd4a7243e422b6318784853386f77",
+ "warm": "3fcd339e9aa989a2da4e24bc4d2aa3b4b4a13374a6a2994a80107f1781704c0f",
+ "shoulder": "3fcd339e9aa989a2da4e24bc4d2aa3b4b4a13374a6a2994a80107f1781704c0f",
+ "cold": "3fcd339e9aa989a2da4e24bc4d2aa3b4b4a13374a6a2994a80107f1781704c0f",
+ "compare": "e71d365b34dcfdf3c55a6f2a86341c83533ec2f6cf63bbf31f5a563dd2b6df25"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

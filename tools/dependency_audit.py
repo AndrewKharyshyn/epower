@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """M557 (spec analyses/M557_spec.md Rev 2): channel-dependency graph and independence audit of the evidence-ledger checks and the named negative controls (audit 2026-10-29 N08).
-Declarations (hand-curated, never edited by this tool): channel_dependency_graph.json (nodes, parents, kinds) and independence_claims.json (13 claim rows: 6 ledger checks, 7 controls found by a deterministic key scan).
+Declarations (hand-curated, never edited by this tool): channel_dependency_graph.json (nodes, parents, kinds) and independence_claims.json (19 claim rows: 6 ledger checks, 13 controls found by a deterministic key scan; C8-C13 added by the M908 Rev 3 addendum).
 For every claim the tool computes, from the graph only, the ancestor sets and a CLASS (coding_check_only / circular / model_adequacy / shared_raw_input / independent_conditional_on_unverified_constant / independent; controls: negative_control when
 their requirements pass), compares it with the declared class and with the pre-registered expectations, checks coverage against the evidence ledger and the payload key scan, reads the OBSERVED outcome of each control from the payload,
 and reports wording conflicts without changing any validationStatus. Pure metadata and logic: no raw pass for the classes (the header check reads raw headers only). Modes: --check (writes analyses/M557_check.json) | --splice (check + additive

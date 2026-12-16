@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "note": "Hand-curated declarations (spec analyses/M557_spec.md Rev 2). Coverage is checked against the evidenceLedger checks and a deterministic scan of the payload keys; the ingestion stage never edits this file.",
+ "note": "Hand-curated declarations (spec analyses/M557_spec.md Rev 2; Rev 3 addendum analyses/M908_m557_addendum.md adds C8-C13). Coverage is checked against the evidenceLedger checks and a deterministic scan of the payload keys; the ingestion stage never edits this file.",
  "classes": [
   "independent",
   "independent_conditional_on_unverified_constant",
@@ -258,6 +258,116 @@
    "algorithmAxis": "decision rule on the specification set",
    "auditNotes": [
     "pre-registered decision rule; circular with its target by construction"
+   ]
+  },
+  {
+   "id": "C8",
+   "origin": "control",
+   "payloadPath": "/interDriveCarryover/firstStartCandidates/gates/d0PositiveControl",
+   "target": "firststart_d0",
+   "validators": [
+    "firststart_d0_m890_recount"
+   ],
+   "declaredClass": "negative_control",
+   "expectedOutcome": "null",
+   "nullMechanism": "two implementations of the released D0 rule must give identical channel counts per variant (M890 unchanged plus t0only equals unchanged); any difference is a coding error",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "same drives",
+   "algorithmAxis": "re-implementation of the same rule",
+   "auditNotes": [
+    "positive control in name; in fact a coding check (relation coding_check_only), not independent evidence"
+   ]
+  },
+  {
+   "id": "C9",
+   "origin": "control",
+   "payloadPath": "/socBandsLinked/eventsByPosition/negativeControl",
+   "target": "soc_bands_event_shift",
+   "validators": [
+    "soc_bands_later_event_control"
+   ],
+   "declaredClass": "negative_control",
+   "expectedOutcome": "null",
+   "nullMechanism": "the carried-over status of a drive (continuing versus new) should not shift the trigger SoC of later-position events",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "disjoint event subset of the same drives",
+   "algorithmAxis": "same estimator",
+   "auditNotes": [
+    "circular by construction: a cell of the target analysis",
+    "the highway interval bound touches 0.0: no shift is not established, never 'no shift'"
+   ]
+  },
+  {
+   "id": "C10",
+   "origin": "control",
+   "payloadPath": "/socEpisodes/decimationBracket/strata/fast/unreachableControl",
+   "target": "soc_episodes_decimation_bracket",
+   "validators": [
+    "soc_episodes_unreachable_control"
+   ],
+   "declaredClass": "negative_control",
+   "expectedOutcome": "null",
+   "nullMechanism": "decimation cannot reach these leaves, so b equals 0 and the excluded drive and the logged seconds stay unchanged; any change is a harness error",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "same drives",
+   "algorithmAxis": "same run of the released builder",
+   "auditNotes": [
+    "harness check on the same run, not independent evidence"
+   ]
+  },
+  {
+   "id": "C11",
+   "origin": "control",
+   "payloadPath": "/socEpisodes/decimationBracket/strata/slow/unreachableControl",
+   "target": "soc_episodes_decimation_bracket",
+   "validators": [
+    "soc_episodes_unreachable_control"
+   ],
+   "declaredClass": "negative_control",
+   "expectedOutcome": "null",
+   "nullMechanism": "as C10 for the slow-polled stratum",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "same drives",
+   "algorithmAxis": "same run of the released builder",
+   "auditNotes": [
+    "harness check on the same run, not independent evidence"
+   ]
+  },
+  {
+   "id": "C12",
+   "origin": "control",
+   "payloadPath": "/socEpisodes/decimationBracket/gates/unreachableControl",
+   "target": "soc_episodes_decimation_bracket",
+   "validators": [
+    "soc_episodes_unreachable_control"
+   ],
+   "declaredClass": "negative_control",
+   "expectedOutcome": "null",
+   "nullMechanism": "the gate-level summary of the two stratum controls C10 and C11",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "same drives",
+   "algorithmAxis": "same run of the released builder",
+   "auditNotes": [
+    "redundant with C10 and C11: it summarises them and adds no information"
+   ]
+  },
+  {
+   "id": "C13",
+   "origin": "control",
+   "payloadPath": "/loggerCadence/sensitivityRefresh/noNewDataControl",
+   "target": "cadence_thinning_estimate",
+   "validators": [
+    "cadence_refresh_nonewdata_control"
+   ],
+   "declaredClass": "negative_control",
+   "expectedOutcome": "null",
+   "nullMechanism": "the same emulator re-run on the same 130 drives at the current code must reproduce the M379 estimates within the seed SD (pre-registered in analyses/M867_spec.md item 4); a larger difference is code or setup drift",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "same drives (the M379b study set)",
+   "algorithmAxis": "same emulator",
+   "auditNotes": [
+    "replication / coding check, not independent evidence",
+    "recorded values: maxAbsEstimateDiffVsM379 against maxSeedSdM379 in the payload block (script-written)"
    ]
   }
  ]

@@ -1,0 +1,168 @@
+{
+ "milestone": "M733",
+ "spec": "analyses/M733_spec.md Rev 1",
+ "role": "auxiliary",
+ "scale_assumption": "raw/10 = kPa, UNVALIDATED",
+ "snapshots_total": 901,
+ "snapshots_excluded_puncture": 3,
+ "puncture_window_kyiv": [
+  "2026-07-14T11:44:00+03:00",
+  "2026-07-14T15:05:58+03:00"
+ ],
+ "drives_with_snapshot": 526,
+ "E1_level": {
+  "FrontLeft": {
+   "median_ratio": 1.032,
+   "p25": 1.008,
+   "p75": 1.056,
+   "median_kpa": 258.0
+  },
+  "FrontRight": {
+   "median_ratio": 1.02,
+   "p25": 0.996,
+   "p75": 1.044,
+   "median_kpa": 255.0
+  },
+  "RearLeft": {
+   "median_ratio": 1.0304347826086957,
+   "p25": 0.991304347826087,
+   "p75": 1.0434782608695652,
+   "median_kpa": 237.0
+  },
+  "RearRight": {
+   "median_ratio": 1.017391304347826,
+   "p25": 0.991304347826087,
+   "p75": 1.0434782608695652,
+   "median_kpa": 234.0
+  },
+  "front_axle": {
+   "median_ratio": 1.026,
+   "p25": 1.002,
+   "p75": 1.05
+  },
+  "rear_axle": {
+   "median_ratio": 1.0239130434782608,
+   "p25": 0.991304347826087,
+   "p75": 1.0434782608695652
+  },
+  "reading": "plausible, not validated"
+ },
+ "E2_temperature_response": {
+  "front": {
+   "n_drives": 428,
+   "n_days": 146,
+   "slope_kpa_per_c": 0.3738275288753942,
+   "ci95_day_bootstrap": [
+    0.2286833075969947,
+    0.535814853616712
+   ],
+   "minutes_into_drive_coef_kpa_per_min": 0.06160150375341783,
+   "ideal_gas_reference_kpa_per_c": 1.1983626129967595,
+   "ratio_to_reference": 0.3119485912035918,
+   "supported_interval_excludes_zero": true
+  },
+  "rear": {
+   "n_drives": 428,
+   "n_days": 146,
+   "slope_kpa_per_c": 0.25909331623916865,
+   "ci95_day_bootstrap": [
+    0.13025191567307864,
+    0.3945339143343453
+   ],
+   "minutes_into_drive_coef_kpa_per_min": 0.06898327832487178,
+   "ideal_gas_reference_kpa_per_c": 1.1301381545283986,
+   "ratio_to_reference": 0.22925809132361086,
+   "supported_interval_excludes_zero": true
+  }
+ },
+ "E3_steps": {
+  "n": 8,
+  "list": [
+   {
+    "corner": "FrontLeft",
+    "date": "2026-07-26",
+    "from_kpa": 243.6,
+    "to_kpa": 284.3
+   },
+   {
+    "corner": "FrontRight",
+    "date": "2026-07-26",
+    "from_kpa": 243.6,
+    "to_kpa": 276.4
+   },
+   {
+    "corner": "FrontRight",
+    "date": "2026-10-10",
+    "from_kpa": 255.4,
+    "to_kpa": 280.1
+   },
+   {
+    "corner": "RearLeft",
+    "date": "2026-07-26",
+    "from_kpa": 225.9,
+    "to_kpa": 252.4
+   },
+   {
+    "corner": "RearLeft",
+    "date": "2026-10-10",
+    "from_kpa": 232.3,
+    "to_kpa": 252.8
+   },
+   {
+    "corner": "RearLeft",
+    "date": "2026-10-16",
+    "from_kpa": 265.8,
+    "to_kpa": 232.0
+   },
+   {
+    "corner": "RearRight",
+    "date": "2026-07-26",
+    "from_kpa": 225.9,
+    "to_kpa": 249.4
+   },
+   {
+    "corner": "RearRight",
+    "date": "2026-10-10",
+    "from_kpa": 229.3,
+    "to_kpa": 249.8
+   }
+  ],
+  "note": "inflation, tyre swap or leak candidates; never confirmed events"
+ },
+ "E4_asymmetry": {
+  "front": {
+   "median_left_minus_right_kpa": 3.0,
+   "ci95_day_bootstrap": [
+    3.0,
+    3.0
+   ],
+   "n_drives": 526,
+   "n_days": 146
+  },
+  "rear": {
+   "median_left_minus_right_kpa": 3.0,
+   "ci95_day_bootstrap": [
+    3.0,
+    3.0
+   ],
+   "n_drives": 526,
+   "n_days": 146
+  }
+ },
+ "E5_feasibility": {
+  "candidate_drives": 200,
+  "qualifying_pairs": 16,
+  "days_in_pairs": 19,
+  "meets_30_pairs_15_days": false,
+  "drives_with_snapshot_by_month": {
+   "2026-05": 28,
+   "2026-06": 20,
+   "2026-07": 31,
+   "2026-08": 49,
+   "2026-09": 136,
+   "2026-10": 57,
+   "2026-11": 145,
+   "2026-12": 60
+  }
+ }
+}

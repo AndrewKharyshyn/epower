@@ -848,6 +848,12 @@ M856_SCOPED = Rule("M856-compiled-wording", "regex", "M856 (spec Rev 3 section 1
                    rx=r"\bpooled\b|\brepresentative\b|\btypical\b|\bcorrected\b|\b(?:trend|gradient|rises|falls|increases|decreases) (?:with|across|over)\b", scope=("payload",))
 
 
+# Ledger id M908 (Director ruling analyses/M908_scope_label_director_ruling.json): the first December dates reached the winter support floor; the generated clause says 'December to February dates' (calendar-dated, one month),
+# never 'winter observed' or 'winter inference supported'. The old wording is the rule.
+RULES.append(Rule("M908-winter-wording", "regex", "M908/Director: December to February dates (one calendar month, calendar-dated, not temperature-based) are a cohort view, never described as winter observed or as a supported winter inference",
+                  rx=r"\bwinter (?:is |was |has been )?observed\b|\bwinter inference (?:is |was )?supported\b"))
+
+
 # Ledger id M872 (M856 deviation): the ordered-relation ('monotone') text of the per-period BMS payload is NOT carried into the composite (trend wording on a compiled series, F7). Its OLD wording is a rule SCOPED to the compiled BMS block and the data-bms-composite node.
 M856_SCOPED_BMS = Rule("M856-compiled-wording", "regex", "M872 (M856 deviation 2; SCOPED to bmsPowerMapComposite and data-bms-composite): the ordered-relation text of the per-period map ('is higher / lower in each warmer supported bin', 'no ordered relation is established') is dropped from the composite",
                        rx=r"\b(?:is )?(?:higher|lower) in each warmer supported bin\b|\bno ordered relation is established\b|\bordered relation\b", scope=("payload",))

@@ -1,0 +1,20 @@
+{
+ "milestone": "M908",
+ "date": "2026-12-14",
+ "role": "research-director (subagent), brief of the main session (GTR flip stop of gtr_family_refresh)",
+ "decision": "accept (conditional scoped ack, M827 template); effective only after I3 and (c) pass",
+ "text": "M908 GTR family refresh. The same 6 of 10 sensitivity axes are at or above 0.5 as in M827 (BASE 0.507, BSFC optimistic 0.527, eta_gen high 0.515, P_aux high 0.528, cold penalty OFF 0.531, OPT band wide 0.508), each 0.003-0.006 higher; no axis crossed 0.5 in a new direction. The sensitivity BASE was already 0.504 at M827, so moving to 0.507 does not change which side of 0.5 any displayed value is on. speedSplit (0.0406 vs band 0.05), simultaneity (2.0 pp vs 5 pp) and nDays (+13.3% vs 20%) stayed inside their bands. The ack is bound to the master MD5 and the O axes sha256, script-written from the stop record.",
+ "conditions": [
+  "I3: alphaStar / nInfeasible on the pre-existing drives under the current code must equal the published gtrClosure values (0.633 [0.615, 0.65], nInfeasible 41 on 564 drives, 98 days, M827; the 0.624/30 of the brief is stale, pre-M827), then the new drives alone with thermal class; blind audit for any estimate outside its previous CI.",
+  "(c) gtr_closure_delta.json: the gtrClosure BASE day-clustered fGen CI contains 0.5 and the new estimate is inside the previous CI; otherwise STOP and re-brief. gtr_closure_refresh.py checks only the second half automatically.",
+  "xtrail_summary.jsx L7278 'straddles 0.5' and L7301 'includes 0.5' are unconditional and would become false if (c) fails; later tooling: make them conditional on a script-written ciContains0p5 key.",
+  "Do not open or merge the PR until these conditions hold."
+ ],
+ "limits": ["The sensitivity axes are bounding cases, not calibrated intervals."],
+ "wording": [
+  "f_gen is estimated/reconstructed/model-derived, never measured.",
+  "Side of 0.5 not established; never 'generator majority' or 'crossed 0.5'; alpha* is an implied closure parameter, not a generator share.",
+  "CHANGELOG: list the 6 axes old->new, the ack and ruling paths, both bindings, the M119-v2 carry, and 'no new article figure'."
+ ],
+ "needs_andrii_signoff": false
+}

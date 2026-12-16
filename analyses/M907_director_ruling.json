@@ -1,0 +1,26 @@
+{
+ "milestone": "M907",
+ "date": "2026-12-14",
+ "reviewer": "research-director (subagent), brief on the M308 R1 flags of the Dec 1-14 2026 batch",
+ "decision": "revise",
+ "scientific_meaning": "Not the F03 mechanism. R2 passes: the steps are 0.001 V and the values sit between normal ~3.8 V samples. The same ~52.998 V value is already in a sha256-verified original in the master: raw/2026-05-15 22-22-40.csv line 4932, Min Cell column. The 53.0 V in the M308 known-answer files is this value rounded by 0.1 V re-exports, so it is not a corruption signature. It is an isolated PID/logger sample artefact of unknown cause. It is NOT pack scale (HV pack voltage is its own column, hundreds of V).",
+ "limits": [
+  "Cause not established (decode of the wrong frame is only a hypothesis)",
+  "Of the raw readers only compute_drive_summary_v6._series (2.0-5.0 V), m588, steady_load_spread and scenario_frame (2-5 V mask) were checked. tools/cell_observability.py does NOT range-filter: sample counts and the max/min midpoint (line 187) take the 53 V values. drive_raw_cache, regen_v2 and signal_resolution were not checked",
+  "Frequency in the raw/ originals was not quantified (the M308 scan read the re-exports)"
+ ],
+ "language": [
+  "say 'isolated out-of-range cell-voltage samples (logger/PID artefact, cause not established)'",
+  "never corrupted, repaired, corrected, cleaned or F03-affected",
+  "raw bytes untouched; F03 stays OPEN"
+ ],
+ "follow_ups": [
+  "Option A via a tooling milestone first (ingest_core fails closed and has no ack). Owner-signed ack JSON keyed by file sha256 + rule + nOut + exact values. The gate still runs and reports the flags; any mismatch or unacked flag still fails closed. Known-answer tests: matched ack passes; hash, nOut or value change fails; unacked flag fails.",
+  "Not option B: drives in the master already carry the same artefact, so leaving these two out is inconsistent selection and leaves Dec 1 / Dec 11 ledger gaps",
+  "Before ingesting: an auditor greps every raw reader of Max/Min Cell Voltage and lists the unfiltered ones; check cell_observability output for the 2 drives; after ingesting, the 2 drives' master cell columns are <4.3 V and their cell_spread is in the corpus range",
+  "Informational R1/R2 rescan of raw/ originals; amend M308 spec known-answer note (53.0 = rounded artefact)",
+  "CHANGELOG: the flags verbatim with sha256, values and timestamps; this ruling; the 2026-05-15 precedent; the 2-5 V filter; the unfiltered consumers; Andrii's verbatim ack; 'nothing repaired, raw read-only'"
+ ],
+ "needs_andrii_signoff": true,
+ "andrii_signoff": "Yes, sign off (chat, 2026-12-14)"
+}

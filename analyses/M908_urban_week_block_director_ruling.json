@@ -1,0 +1,23 @@
+{
+ "milestone": "M908",
+ "stage": "urban_week_block (M494)",
+ "date": "2026-12-14",
+ "role": "research-director (subagent), brief of the main session",
+ "decision": "accept (conditional re-binding of the M827 acknowledgement; no new blind audit)",
+ "scientific_meaning": "The M494 block is reproduced unchanged at the 878-drive basis. The urban_week_block log of run 20261214T144631Z matches every band digest in analyses/M827_urban_week_block_ack.json exactly, including the seeded W/WS/M7 intervals. The comparison_cube log shows warm 340 and shoulder 193 drives, the same as the previous payload comparisonCube descriptive; only cold changes (152 to 231). So the new drives were classified cold and did not enter the Warm/Shoulder population, and the published 'depends on the resampling unit' state (3-10 km) carries over with no method change and no shift in any interval.",
+ "limits": [
+  "Cohorts come from ambient thresholds (thermal_regime regime_v1_5_15), not from the calendar month. The new drives are excluded because they were classified cold, not because they are December drives.",
+  "The on-disk seasonal_drive_master.csv and summary_arrays.json were rolled back at the time of the ruling, so the per-band nDrives/nDays at the 878 basis could not be re-read from disk.",
+  "The M827 blind-audit condition was for new drives entering 3-10 km. Here none enter, so the condition is satisfied by identity, not waived."
+ ],
+ "conditions": [
+  "Before the splice, run urban_week_block --dry-run on the resumed state; all nChanged paths must be under /_artifactStamps/urbanContrastBlocks (urbanContrastBlocks content deep-equals the M827 payload). If any path is under /urbanContrastBlocks/bands, return to the Director.",
+  "Record the re-binding in the M908 CHANGELOG."
+ ],
+ "language": [
+  "Day-clustered (joint calendar-day) reading is primary; W/WS are a resampling sensitivity",
+  "Difference between thermal classes, never a temperature effect",
+  "Never: significant, robust, confirmed, tighter, more precise"
+ ],
+ "needs_andrii_signoff": false
+}

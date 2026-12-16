@@ -69,7 +69,7 @@ got = {c["id"]: c["computedClass"] for c in B["claims"]}
 for k, v in DA.PRE_REGISTERED.items():
     assert got[k] == v or k == "E6", (k, got[k], v)      # M565: E6 now computes model_adequacy (R2b); its pre-registered shared_raw_input stays recorded as not met
 assert got["E6"] == "model_adequacy"
-assert all(got[k] == "negative_control" for k in ("C1", "C2", "C3", "C4", "C5", "C6")) and got["C7"] == "decision_rule" and len(B["claims"]) == 13
+assert all(got[k] == "negative_control" for k in ("C1", "C2", "C3", "C4", "C5", "C6")) and got["C7"] == "decision_rule" and len(B["claims"]) == 19      # M908: 13 + C8-C13 (analyses/M908_m557_addendum.md Rev 3)
 rel = {c["id"]: c["relation"] for c in B["claims"]}
 assert rel["C7"] == "circular"                                   # Director: a decision rule, circular with its target by construction
 settled = {c["id"]: c["settledClass"] for c in B["claims"]}

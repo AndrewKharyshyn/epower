@@ -1,0 +1,19 @@
+{
+ "milestone": "M908",
+ "date": "2026-12-14",
+ "auditor": "analytical-auditor (blind reproduction; scripts audit/tmp/m908_blind/a.py..e.py)",
+ "claim": "spread_Huber.joint_block_null HARD flag, p=0.00725 (137 blocks), 82 new drives / 14 days added to 796",
+ "reproduced": {"huberRankP": 0.007246, "blocks": 137, "huberHard": true,
+                "olsRankP_auditorCovariance": 0.0435, "olsNote": "auditor's own covariance choice (the spec does not define it); the script-written value is recalibration.json spread_OLS.joint_block_null p=0.5942 (soft_flag false). Only the rank of the Huber block is comparable.",
+                "calendarDayWindows": {"windows": 173, "huberP": 0.0057, "olsP": 0.057}},
+ "agrees": true,
+ "details": {
+  "pooledShifts": "inside the old day-clustered CIs (OLS b0 23.77 -> 24.17, bT -0.256 -> -0.322; Huber b0 23.31 -> 23.60)",
+  "twoFiles53V": {"2026-12-01 19-55-00": "loaded p95 41.6 mV (adj 38.3)", "2026-12-11 20-57-47": "loaded p95 27.0 mV (adj 25.2)", "note": "inside the old range 8-56 mV: the isolated 53 V samples did not reach the spread column"},
+  "outlierDrive": "2026-12-02 07-40-12: raw p95 159.2 mV (adj 152.3) from 3 loaded samples at T=-0.8 C (coldest drive); not flagged by ens_outlier_v2; new-only OLS bT -0.319 with it, +0.192 without; Huber bT 0.137 -> 0.169",
+  "leaveOneNewDayOut": "Huber p 0.00725 to 0.0217 (the hard flag is fragile to one day)",
+  "newOnlyHuber": "bT +0.14..+0.17 (old -0.23), b0 about +9 mV; linear-T model fitted on warm-season data, new batch median 10 C, max 32 C",
+  "methodConcerns": ["overlapping 12-day blocks n_eff about 12", "p at the minimum attainable 1/138", "null blocks warm-season, not temperature matched", "Mahalanobis covariance undefined in spec", "3-sample drive passes ens_outlier_v2"]
+ },
+ "verdict": "revise (reading: regime / model-form shift in a cold batch, not drift of the battery)"
+}

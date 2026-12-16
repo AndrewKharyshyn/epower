@@ -1,0 +1,23 @@
+{
+ "milestone": "M908",
+ "date": "2026-12-14",
+ "reviewer": "research-director (subagent)",
+ "decision": "revise",
+ "go_no_go": "NO-GO on citing M747. GO on the ingestion once a new short spec is written, gets a Director wording/scope review, and is cited as the ref.",
+ "scientific_meaning": "For the first time, out-of-basis support passes the M616 level gate. Below 9 C there are 146 start events on 38 days and 74 stop events on 37 days, against a gate of 100 events on at least 10 days. So the carried 606-drive M119-v2 ladder is now visibly blind over a supported cold range. analyses/M747_spec.md cannot discharge this. It is bound to warning set 6cf62ddadc1c (M721, 717 drives) and states 'no stop-rule trigger today'. It is a knot-sensitivity analysis, not the response to this crossing. Citing it would pass ref_is_spec_file but would bypass the purpose of the stop rule.",
+ "limits": ["warningCodes and warningSetHash are copied by script (done: hash prefix d4578d0c85a1 matches the tool's STOP message)", "The tool cannot verify review. The spec and the ack note must cite the Director ruling"],
+ "spec_content": [
+  "File: analyses/M908_m321_spec.md",
+  "Trigger: the warningSetHash and codes copied by script; stop-rule sides start and stop",
+  "Scope: acknowledge and register the crossing only. No refit, no new level, no change to the payload, dashboard or gate",
+  "State that the carried ladder is not evaluated below 9 C. Check by grep or test that no displayed view extrapolates below 9 C",
+  "Obligation: an M119-v2 refit or new cold level (M747 Stage 1 updated to the current corpus is the candidate design). Start trigger: Andrii's request (on-demand rule, 2026-11-20)",
+  "Validity: this spec covers acks until the refit milestone opens. Each new hash still needs its own ack",
+  "Language: model-derived; associational only; confounded with season, date and pack age; not article-eligible",
+  "Deviation stated: an obligation deferred while support exists, by owner rule"
+ ],
+ "audit": "No blind audit is needed (no new figure, no refit, no method change). Wording/scope review only.",
+ "ack": {"ref": "analyses/M908_m321_spec.md", "note": "Spec-based acknowledgement under the M616 stop rule: out-of-basis support passes the level gate on start and stop (counts read by the tool, see CHANGELOG M908). No refit; the M119-v2 ladder stays carried on its 606-drive basis, not evaluated below 9 C. Refit obligation registered, start on Andrii's request. Associational only; confounded with season, date and pack age. Director ruling M908."},
+ "needs_andrii_signoff": false,
+ "follow_ups": ["Ask Andrii whether to run the M119-v2 refit or the M747/M617 compute now. This is not blocking"]
+}

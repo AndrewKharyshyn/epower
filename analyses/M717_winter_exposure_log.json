@@ -161,6 +161,89 @@
     "E3_liveRefitAfterF": true
    },
    "reading": "exposure and support counts only; no prediction metric; model-derived frame; not evaluable is not no effect"
+  },
+  {
+   "masterMd5": "68d1189870cf86c8155ce248af29a465",
+   "nDrivesMaster": 878,
+   "nDrivesFrame": 878,
+   "spec": "analyses/M726_spec.md",
+   "freezeTimestampLocal": "2026-11-17 19:01:29",
+   "guardHours": 1,
+   "clockAssumption": "logger clock = Europe/Kyiv local time",
+   "frozenBasis": {
+    "throughDay": "2026-11-09",
+    "nDrives": 665,
+    "hours": {
+     "below0": 0.0,
+     "below5": 0.1153,
+     "below10": 1.75
+    },
+    "coldest": {
+     "probeMinC": 1.0,
+     "day": "2026-11-08"
+    },
+    "tStartMinC": 1.5,
+    "ambientRangeC": [
+     -1.0,
+     37.0
+    ]
+   },
+   "postBasisPreFreeze": {
+    "nDrives": 37,
+    "hours": {
+     "below0": 0.0,
+     "below5": 0.0872,
+     "below10": 1.7056
+    },
+    "coldest": {
+     "probeMinC": 2.0,
+     "day": "2026-11-15"
+    },
+    "nProbeMinBelow5": 1
+   },
+   "scoringSet": {
+    "nDrives": 173,
+    "nDaysFirst": "2026-11-17",
+    "hours": {
+     "below0": 1.0411,
+     "below5": 6.1236,
+     "below10": 14.305
+    },
+    "coldest": {
+     "probeMinC": -7.0,
+     "day": "2026-12-01"
+    },
+    "nProbeMinBelow5": 48,
+    "nProbeMinBelow0": 6
+   },
+   "support": {
+    "P3_P4_P6_probeWindow": {
+     "nDrives": 34,
+     "nDays": 16,
+     "meetsSupportRule": true
+    },
+    "P5_P7_ambientBelow20": {
+     "nDrives": 173,
+     "nDays": 28,
+     "meetsSupportRule": true
+    },
+    "P1_P2_restartPairs": null,
+    "P1_P2_note": "restart pairs and the realised ambient are not counted by this monitor"
+   },
+   "events": {
+    "E1_firstSubZero": true,
+    "E1_driveDays": [
+     "2026-11-28",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-11"
+    ],
+    "E1_singleSampleFlagOnly": false,
+    "probeResolutionC": 1.0,
+    "E2_postFreezeColdDrives": 48,
+    "E3_liveRefitAfterF": true
+   },
+   "reading": "exposure and support counts only; no prediction metric; model-derived frame; not evaluable is not no effect"
   }
  ]
 }

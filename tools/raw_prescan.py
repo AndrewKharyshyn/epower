@@ -269,11 +269,10 @@ def scan_file(path, reg, hist):
         if len(s) > 2:
             per = round(float(s.diff().dt.total_seconds().median()), 3)
             r.info["periodS"] = per
-            try:
-                r.info["regime"] = RR.regime_of(per)
-            except SystemExit:
-                r.err("P5", "period %.3f s lies inside the guard zone [%.3f, %.3f): STOP for the Director" % (per, RR.GUARD_ZONE[0], RR.GUARD_ZONE[1]))
-                r.info["regime"] = "guard"
+            r.info["regime"] = RR.regime_of(per)
+            if RR.in_boundary_band(per):          # M908: flag only (the cap STOP lives in tools/cadence_regime.py)
+                r.info["boundaryBand"] = True
+                r.warn("P5", "period %.3f s lies inside the boundary band [%.3f, %.3f): assigned %s by the strict %.2f s rule, reported as a boundary-band drive" % (per, RR.BOUNDARY_BAND[0], RR.BOUNDARY_BAND[1], r.info["regime"], RR.THRESHOLD_S))
             if r.info.get("regime") is None:
                 r.err("P5", "no regime (period missing): 'unclassified' is not allowed")
         else:

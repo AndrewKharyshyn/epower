@@ -1,0 +1,13 @@
+{
+ "ruling": "analyses/M908_closure_director_ruling.json",
+ "driveMasterMd5": "68d1189870cf86c8155ce248af29a465",
+ "perDriveSha256": "ae74404e2a0c4cb07e1c7287ca7e6bc43878e1fed2e9e318407cb41f341b3d9c",
+ "stopsSha256": "8f1599720000c36865783e55f94274f007a73ac6bb3976e8a76c8e7a2239c40c",
+ "stops": [],
+ "escalations": [
+  {
+   "rule": "count leaf (share of set size) beyond the escalation band",
+   "path": "/alphaStar/nInfeasibleDrivesBaseline"
+  }
+ ]
+}

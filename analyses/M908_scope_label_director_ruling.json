@@ -1,0 +1,23 @@
+{
+ "milestone": "M908",
+ "subject": "scope_label.WinterAtSupport tripwire (spec analyses/M625_spec.md R2) fired at the first December dates: wording of the winter clause",
+ "ruler": "research-director (Opus), brief in this session",
+ "decision": "accept with changes (revise, then implemented as below)",
+ "trigger": "thermal_support_ledger: 85 drives on 14 days dated December to February meet the support floor (10 drives, 5 days)",
+ "ruling": [
+  "No typed period wording ('a fortnight'): the clause is '<n> drives on <d> days (<span_days> days within one calendar month, <month_span>), at or above the support floor ...' with every number and the month span computed by tools/scope_label.py.",
+  "The clause states that the dates are by calendar, not by temperature, and that the temperature-based Cold class is reported separately.",
+  "Never 'winter observed', 'winter data' or 'winter behaviour': the status string says 'December to February dates'. Language rule M908-winter-wording (language_gate.py) forbids 'winter observed' and 'winter inference supported'.",
+  "Second tripwire (raises WinterAtSupport again for the Director): the winter dates span 2 or more calendar months, OR the span is 30 or more days, OR the dates fall in more than one December-to-February season.",
+  "Tests: the at-floor case, each of the three tripwire branches, the 29-day / 30-day boundary, the below-floor case (tests/synthetic/test_m625_scope_label.py)."
+ ],
+ "staleSites": {
+  "toHandleAfterTheRun": ["tools/allyear_payload.py:22 profileNote 'Jun-Nov 2026 profile; winter months are not observed'", "xtrail_summary.jsx lines 3450, 9669, 10963, 15701, 15705, 16025 (sentences that say winter is not observed or suppressed)"],
+  "rule": "if the block is carried on the Jun-Nov basis keep the sentence but bind it to its basis ('on the Jun-Nov basis'); if it is recomputed with December, reword it; wording review only, no estimate changes; a site that leads to a recompute goes through its own audit path",
+  "listedOnly": ["tools/dissipation_events.py:5 (docstring)", "tools/winter_p2_v4_check.py (docstring)"],
+  "stillHolds": ["tools/mynissan_unlogged.py:515 (scope statement)"]
+ },
+ "blindAuditNeeded": false,
+ "needsAndriiSignoff": false,
+ "changelogDisclosure": "WinterAtSupport tripwire fired: the first December to February dates reached the floor (counts script-written). Clause worded by Director ruling: calendar-dated, single month, a cohort view and not a winter inference. A second tripwire is kept for a span of 2+ months, 30+ days or more than one season. Stale 'winter not observed' sites listed and handled as reworded or bound to basis."
+}

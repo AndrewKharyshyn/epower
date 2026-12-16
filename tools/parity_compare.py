@@ -81,4 +81,6 @@ def registry():
             sys.path.insert(0, p)
     import post_splices, m362_splice
     return {"CrawlStopGo": list(post_splices.ADDITIVE_LEAVES["CrawlStopGo"]),
-            "EngineStartsByType": ["[i]/" + k for k in m362_splice.ADDITIVE_KEYS]}
+            "EngineStartsByType": ["[i]/" + k for k in m362_splice.ADDITIVE_KEYS],
+            # M908: the M885 decimation-bracket leaf is written onto the top-level warmupCurve by tools/warmup_curve_decimation.py after the builders; the per-cohort rebuild never carries it
+            "WarmupCurve": ["/decimationBracket"]}

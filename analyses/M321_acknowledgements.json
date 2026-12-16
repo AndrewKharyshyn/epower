@@ -102,5 +102,23 @@
    "W3i:stop"
   ],
   "note": "Report-only acknowledgement of M321 warn-newspec (W1 shift, W2 10 C cold candidate, W3 range -6.25..45.75 C vs fit basis 9..45.75 C) after the M827 cold-season ingestion. W1 is seasonal and confounded (season, route, load and period move together). Out-of-basis support below the 100-event gate on both sides (M608/M616 stop rule; counts read by the tool, see CHANGELOG M827). No refit; the M119-v2 ladder stays carried on its fit basis and is not extrapolated below 9 C. Director ruling M827. The next gate crossing needs a reviewed analyses/M###_spec.md."
+ },
+ {
+  "warningSetHash": "d4578d0c85a112bae92038c86e3cd9d116dbfa1b4f640061710db06636de1134",
+  "ref": "analyses/M908_m321_spec.md",
+  "date": "2026-12-14",
+  "selectionCodeSha256": "43adc2c074b574d18f169a734408d0ac8ca26fae1c7cf06d630131c794d9d322",
+  "basisNDrives": 606,
+  "warningCodes": [
+   "W1:start:P5",
+   "W1:stop:P5",
+   "W2:start:7.5",
+   "W2:stop:10",
+   "W3:start",
+   "W3:stop",
+   "W3i:start",
+   "W3i:stop"
+  ],
+  "note": "Spec-based acknowledgement under the M616 stop rule: out-of-basis support passes the level gate on start and stop (counts read by the tool, see CHANGELOG M908). No refit; the M119-v2 ladder stays carried on its 606-drive basis, not evaluated below 9 C. Refit obligation registered, start on Andrii's request. Associational only; confounded with season, date and pack age. Director ruling M908 (analyses/M908_m321_director_ruling.json)."
  }
 ]

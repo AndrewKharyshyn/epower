@@ -4,107 +4,107 @@
   {
    "path": "/alphaStar",
    "prev": [
-    0.624,
-    [
-     0.606,
-     0.64
-    ]
-   ],
-   "new": [
     0.633,
     [
      0.615,
      0.65
     ]
    ],
+   "new": [
+    0.646,
+    [
+     0.628,
+     0.664
+    ]
+   ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 1.0294
+   "ciWidthRatio": 1.0286
   },
   {
    "path": "/excessWithoutDual",
    "prev": [
-    -0.0931,
-    [
-     -0.117,
-     -0.0766
-    ]
-   ],
-   "new": [
     -0.0957,
     [
      -0.1178,
      -0.0795
     ]
    ],
+   "new": [
+    -0.0963,
+    [
+     -0.1161,
+     -0.081
+    ]
+   ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 0.948
+   "ciWidthRatio": 0.9164
   },
   {
    "path": "/fGen",
    "prev": [
-    0.507,
-    [
-     0.4271,
-     0.5647
-    ]
-   ],
-   "new": [
     0.5036,
     [
      0.4318,
      0.5593
     ]
    ],
+   "new": [
+    0.5076,
+    [
+     0.4438,
+     0.5576
+    ]
+   ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 0.9266
+   "ciWidthRatio": 0.8925
   },
   {
    "path": "/nodeExcess",
    "prev": [
-    0.0561,
-    [
-     0.045,
-     0.0722
-    ]
-   ],
-   "new": [
     0.0556,
     [
      0.0447,
      0.07
     ]
    ],
+   "new": [
+    0.0528,
+    [
+     0.0437,
+     0.065
+    ]
+   ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 0.9301
+   "ciWidthRatio": 0.8419
   }
  ],
  "pointOnly": [
   {
    "path": "/alphaStar/nInfeasibleDrivesBaseline",
-   "prev": 30,
-   "new": 41,
+   "prev": 41,
+   "new": 68,
    "comparedAs": "share of set size",
-   "prevShare": 0.0619,
-   "newShare": 0.0727,
-   "absDiff": 0.010839,
-   "relDiff": 0.17524,
+   "prevShare": 0.0727,
+   "newShare": 0.1053,
+   "absDiff": 0.032568,
+   "relDiff": 0.44801,
    "withinBand": false
   },
   {
    "path": "/alphaStar/variantMax",
-   "prev": 0.787,
-   "new": 0.806,
-   "absDiff": 0.019,
-   "relDiff": 0.02414,
+   "prev": 0.806,
+   "new": 0.833,
+   "absDiff": 0.027,
+   "relDiff": 0.0335,
    "withinBand": true
   },
   {
    "path": "/alphaStar/variantMin",
-   "prev": 0.218,
-   "new": 0.242,
-   "absDiff": 0.024,
-   "relDiff": 0.11009,
-   "withinBand": false
+   "prev": 0.242,
+   "new": 0.259,
+   "absDiff": 0.017,
+   "relDiff": 0.07025,
+   "withinBand": true
   },
   {
    "path": "/fGen/nVariants",
@@ -116,34 +116,34 @@
   },
   {
    "path": "/fGen/variantMax",
-   "prev": 0.5291,
-   "new": 0.5264,
-   "absDiff": 0.0027,
-   "relDiff": 0.0051,
+   "prev": 0.5264,
+   "new": 0.5306,
+   "absDiff": 0.0042,
+   "relDiff": 0.00798,
    "withinBand": true
   },
   {
    "path": "/fGen/variantMin",
-   "prev": 0.4652,
-   "new": 0.4629,
-   "absDiff": 0.0023,
-   "relDiff": 0.00494,
+   "prev": 0.4629,
+   "new": 0.468,
+   "absDiff": 0.0051,
+   "relDiff": 0.01102,
    "withinBand": true
   },
   {
    "path": "/interval/hi",
-   "prev": 0.0561,
-   "new": 0.0556,
-   "absDiff": 0.0005,
-   "relDiff": 0.00891,
+   "prev": 0.0556,
+   "new": 0.0528,
+   "absDiff": 0.0028,
+   "relDiff": 0.05036,
    "withinBand": true
   },
   {
    "path": "/interval/lo",
-   "prev": -0.0931,
-   "new": -0.0957,
-   "absDiff": 0.0026,
-   "relDiff": 0.02793,
+   "prev": -0.0957,
+   "new": -0.0963,
+   "absDiff": 0.0006,
+   "relDiff": 0.00627,
    "withinBand": true
   },
   {
@@ -164,58 +164,58 @@
   },
   {
    "path": "/per100km/battToTractionResidual",
-   "prev": 9.128,
-   "new": 9.343,
-   "absDiff": 0.215,
-   "relDiff": 0.02355,
+   "prev": 9.343,
+   "new": 9.437,
+   "absDiff": 0.094,
+   "relDiff": 0.01006,
    "withinBand": true
   },
   {
    "path": "/per100km/genToBattDual",
-   "prev": 2.42,
-   "new": 2.51,
-   "absDiff": 0.09,
-   "relDiff": 0.03719,
+   "prev": 2.51,
+   "new": 2.544,
+   "absDiff": 0.034,
+   "relDiff": 0.01355,
    "withinBand": true
   },
   {
    "path": "/per100km/genToBattEngineOn",
-   "prev": 5.317,
-   "new": 5.533,
-   "absDiff": 0.216,
-   "relDiff": 0.04062,
+   "prev": 5.533,
+   "new": 5.683,
+   "absDiff": 0.15,
+   "relDiff": 0.02711,
    "withinBand": true
   },
   {
    "path": "/per100km/genToBattUpper",
-   "prev": 7.737,
-   "new": 8.043,
-   "absDiff": 0.306,
-   "relDiff": 0.03955,
+   "prev": 8.043,
+   "new": 8.227,
+   "absDiff": 0.184,
+   "relDiff": 0.02288,
    "withinBand": true
   },
   {
    "path": "/per100km/genToTraction",
-   "prev": 9.386,
-   "new": 9.479,
-   "absDiff": 0.093,
-   "relDiff": 0.00991,
+   "prev": 9.479,
+   "new": 9.727,
+   "absDiff": 0.248,
+   "relDiff": 0.02616,
    "withinBand": true
   },
   {
    "path": "/per100km/generator",
-   "prev": 16.213,
-   "new": 16.6,
-   "absDiff": 0.387,
-   "relDiff": 0.02387,
+   "prev": 16.6,
+   "new": 17.053,
+   "absDiff": 0.453,
+   "relDiff": 0.02729,
    "withinBand": true
   },
   {
    "path": "/per100km/regenToBatt",
-   "prev": 2.685,
-   "new": 2.666,
-   "absDiff": 0.019,
-   "relDiff": 0.00708,
+   "prev": 2.666,
+   "new": 2.608,
+   "absDiff": 0.058,
+   "relDiff": 0.02176,
    "withinBand": true
   }
  ],
@@ -225,23 +225,23 @@
  "scopeChanges": [
   {
    "path": "/scope/km",
-   "prev": 4318.2,
-   "new": 4630.4
+   "prev": 4630.4,
+   "new": 5034.7
   },
   {
    "path": "/scope/nCanonical",
-   "prev": 717,
-   "new": 796
+   "prev": 796,
+   "new": 878
   },
   {
    "path": "/scope/nDays",
-   "prev": 87,
-   "new": 98
+   "prev": 98,
+   "new": 111
   },
   {
    "path": "/scope/nDrives",
-   "prev": 485,
-   "new": 564
+   "prev": 564,
+   "new": 646
   }
  ],
  "stringChanges": [
@@ -266,10 +266,6 @@
   {
    "rule": "count leaf (share of set size) beyond the escalation band",
    "path": "/alphaStar/nInfeasibleDrivesBaseline"
-  },
-  {
-   "rule": "point-only leaf beyond the escalation band (10% relative, 0.01 absolute when |previous| < 0.1)",
-   "path": "/alphaStar/variantMin"
   }
  ],
  "units": {
@@ -281,17 +277,17 @@
   "nCiChecked": 4,
   "nInsidePreviousCI": 4,
   "nPointOnly": 17,
-  "nPointOnlyWithinBand": 15,
+  "nPointOnlyWithinBand": 16,
   "nStops": 0,
-  "nEscalations": 2,
+  "nEscalations": 1,
   "nStringChanges": 5
  },
  "set": {
-  "nDrives": 565,
-  "nDays": 99,
-  "km": 4664.5,
-  "nPrevious": 485,
-  "nNew": 80,
+  "nDrives": 647,
+  "nDays": 112,
+  "km": 5068.8,
+  "nPrevious": 564,
+  "nNew": 83,
   "newIds": [
    {
     "file": "20260723_173055.csv",
@@ -300,508 +296,526 @@
     "type": "urban"
    },
    {
-    "file": "2026-11-21_09-46-52.csv",
-    "date": "2026-11-21",
-    "km": 4.0,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-21_12-05-35.csv",
-    "date": "2026-11-21",
-    "km": 1.0,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-21_12-12-20.csv",
-    "date": "2026-11-21",
-    "km": 1.1,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-21_14-40-18.csv",
-    "date": "2026-11-21",
+    "file": "2026-12-01_19-55-00.csv",
+    "date": "2026-12-01",
     "km": 1.9,
     "type": "urban"
    },
    {
-    "file": "2026-11-21_15-09-11.csv",
-    "date": "2026-11-21",
-    "km": 0.4,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-21_15-22-49.csv",
-    "date": "2026-11-21",
-    "km": 1.8,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-21_15-40-22.csv",
-    "date": "2026-11-21",
-    "km": 1.9,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-21_15-51-24.csv",
-    "date": "2026-11-21",
-    "km": 6.0,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-21_17-02-58.csv",
-    "date": "2026-11-21",
-    "km": 1.9,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-21_17-56-52.csv",
-    "date": "2026-11-21",
-    "km": 4.0,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-21_21-57-53.csv",
-    "date": "2026-11-21",
+    "file": "2026-12-01_20-12-57.csv",
+    "date": "2026-12-01",
     "km": 2.2,
     "type": "urban"
    },
    {
-    "file": "2026-11-22_05-46-08.csv",
-    "date": "2026-11-22",
-    "km": 4.0,
+    "file": "2026-12-02_07-40-12.csv",
+    "date": "2026-12-02",
+    "km": 6.3,
     "type": "urban"
    },
    {
-    "file": "2026-11-22_13-25-29.csv",
-    "date": "2026-11-22",
-    "km": 1.5,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-22_13-43-41.csv",
-    "date": "2026-11-22",
-    "km": 0.7,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-22_13-59-57.csv",
-    "date": "2026-11-22",
-    "km": 1.9,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-22_14-13-57.csv",
-    "date": "2026-11-22",
-    "km": 3.6,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-22_15-00-53.csv",
-    "date": "2026-11-22",
-    "km": 7.1,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-22_16-00-47.csv",
-    "date": "2026-11-22",
-    "km": 13.3,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-22_18-11-03.csv",
-    "date": "2026-11-22",
-    "km": 2.6,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-22_19-33-55.csv",
-    "date": "2026-11-22",
-    "km": 2.2,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-22_20-02-53.csv",
-    "date": "2026-11-22",
-    "km": 2.2,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-23_07-46-29.csv",
-    "date": "2026-11-23",
-    "km": 2.4,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-23_08-02-40.csv",
-    "date": "2026-11-23",
-    "km": 0.6,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-23_08-09-34.csv",
-    "date": "2026-11-23",
-    "km": 2.4,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-23_20-58-34.csv",
-    "date": "2026-11-23",
-    "km": 13.2,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-23_21-41-38.csv",
-    "date": "2026-11-23",
-    "km": 2.5,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-24_07-52-32.csv",
-    "date": "2026-11-24",
-    "km": 2.4,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-24_08-11-37.csv",
-    "date": "2026-11-24",
-    "km": 0.7,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-24_08-26-14.csv",
-    "date": "2026-11-24",
-    "km": 4.2,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-24_20-50-21.csv",
-    "date": "2026-11-24",
-    "km": 18.4,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-25_07-44-56.csv",
-    "date": "2026-11-25",
-    "km": 5.2,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_07-50-13.csv",
-    "date": "2026-11-26",
-    "km": 2.3,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_08-06-49.csv",
-    "date": "2026-11-26",
-    "km": 0.7,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_08-22-24.csv",
-    "date": "2026-11-26",
-    "km": 1.1,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_08-36-26.csv",
-    "date": "2026-11-26",
-    "km": 2.7,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_14-14-28.csv",
-    "date": "2026-11-26",
-    "km": 3.8,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_17-01-01.csv",
-    "date": "2026-11-26",
-    "km": 2.3,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_17-17-13.csv",
-    "date": "2026-11-26",
-    "km": 1.3,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_17-24-12.csv",
-    "date": "2026-11-26",
+    "file": "2026-12-02_14-27-55.csv",
+    "date": "2026-12-02",
     "km": 2.1,
     "type": "urban"
    },
    {
-    "file": "2026-11-26_17-32-11.csv",
-    "date": "2026-11-26",
-    "km": 0.7,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_18-41-31.csv",
-    "date": "2026-11-26",
-    "km": 2.2,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_18-52-46.csv",
-    "date": "2026-11-26",
-    "km": 2.2,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_19-53-31.csv",
-    "date": "2026-11-26",
-    "km": 2.1,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-26_20-08-10.csv",
-    "date": "2026-11-26",
-    "km": 27.0,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_07-55-20.csv",
-    "date": "2026-11-27",
-    "km": 2.4,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_08-10-48.csv",
-    "date": "2026-11-27",
-    "km": 2.5,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_10-49-35.csv",
-    "date": "2026-11-27",
-    "km": 5.2,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_11-11-23.csv",
-    "date": "2026-11-27",
-    "km": 5.6,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_14-11-44.csv",
-    "date": "2026-11-27",
-    "km": 2.0,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_14-29-15.csv",
-    "date": "2026-11-27",
-    "km": 4.9,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_14-53-08.csv",
-    "date": "2026-11-27",
-    "km": 5.9,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_15-28-35.csv",
-    "date": "2026-11-27",
-    "km": 1.5,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_15-44-00.csv",
-    "date": "2026-11-27",
-    "km": 0.7,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_15-55-32.csv",
-    "date": "2026-11-27",
-    "km": 1.8,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_16-22-41.csv",
-    "date": "2026-11-27",
-    "km": 3.0,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-27_19-35-29.csv",
-    "date": "2026-11-27",
-    "km": 1.6,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-28_09-55-15.csv",
-    "date": "2026-11-28",
-    "km": 2.0,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-28_10-14-44.csv",
-    "date": "2026-11-28",
-    "km": 0.2,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-28_10-20-05.csv",
-    "date": "2026-11-28",
-    "km": 2.0,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-28_11-54-09.csv",
-    "date": "2026-11-28",
+    "file": "2026-12-02_14-41-47.csv",
+    "date": "2026-12-02",
     "km": 1.9,
     "type": "urban"
    },
    {
-    "file": "2026-11-28_12-05-16.csv",
-    "date": "2026-11-28",
-    "km": 0.9,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-28_12-20-19.csv",
-    "date": "2026-11-28",
-    "km": 1.9,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-28_14-41-35.csv",
-    "date": "2026-11-28",
-    "km": 2.4,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-28_15-25-13.csv",
-    "date": "2026-11-28",
-    "km": 8.5,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-28_16-00-12.csv",
-    "date": "2026-11-28",
-    "km": 5.0,
-    "type": "urban"
-   },
-   {
-    "file": "2026-11-28_16-22-12.csv",
-    "date": "2026-11-28",
+    "file": "2026-12-02_19-30-14.csv",
+    "date": "2026-12-02",
     "km": 1.7,
     "type": "urban"
    },
    {
-    "file": "2026-11-28_16-38-58.csv",
-    "date": "2026-11-28",
-    "km": 2.0,
+    "file": "2026-12-02_20-45-14.csv",
+    "date": "2026-12-02",
+    "km": 2.5,
     "type": "urban"
    },
    {
-    "file": "2026-11-28_17-07-05.csv",
-    "date": "2026-11-28",
-    "km": 1.8,
+    "file": "2026-12-02_21-12-49.csv",
+    "date": "2026-12-02",
+    "km": 17.0,
     "type": "urban"
    },
    {
-    "file": "2026-11-29_15-19-50.csv",
-    "date": "2026-11-29",
-    "km": 22.6,
-    "type": "mixed"
+    "file": "2026-12-03_07-54-14.csv",
+    "date": "2026-12-03",
+    "km": 1.0,
+    "type": "urban"
    },
    {
-    "file": "2026-11-29_16-34-18.csv",
-    "date": "2026-11-29",
+    "file": "2026-12-03_08-15-05.csv",
+    "date": "2026-12-03",
+    "km": 1.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-03_08-26-16.csv",
+    "date": "2026-12-03",
+    "km": 2.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-03_08-40-17.csv",
+    "date": "2026-12-03",
+    "km": 2.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-03_09-19-35.csv",
+    "date": "2026-12-03",
+    "km": 4.7,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-04_07-45-34.csv",
+    "date": "2026-12-04",
     "km": 1.2,
     "type": "urban"
    },
    {
-    "file": "2026-11-29_17-01-48.csv",
-    "date": "2026-11-29",
-    "km": 2.5,
+    "file": "2026-12-04_07-58-59.csv",
+    "date": "2026-12-04",
+    "km": 1.4,
     "type": "urban"
    },
    {
-    "file": "2026-11-29_17-41-18.csv",
-    "date": "2026-11-29",
-    "km": 30.9,
+    "file": "2026-12-04_08-07-16.csv",
+    "date": "2026-12-04",
+    "km": 0.4,
     "type": "urban"
    },
    {
-    "file": "2026-11-30_07-50-26.csv",
-    "date": "2026-11-30",
+    "file": "2026-12-04_20-50-08.csv",
+    "date": "2026-12-04",
     "km": 2.4,
     "type": "urban"
    },
    {
-    "file": "2026-11-30_08-08-18.csv",
-    "date": "2026-11-30",
-    "km": 4.8,
+    "file": "2026-12-04_21-02-12.csv",
+    "date": "2026-12-04",
+    "km": 3.6,
     "type": "urban"
    },
    {
-    "file": "2026-11-30_08-30-59.csv",
-    "date": "2026-11-30",
-    "km": 2.5,
+    "file": "2026-12-04_21-31-51.csv",
+    "date": "2026-12-04",
+    "km": 1.9,
     "type": "urban"
    },
    {
-    "file": "2026-11-30_17-03-36.csv",
-    "date": "2026-11-30",
-    "km": 5.1,
+    "file": "2026-12-04_21-49-48.csv",
+    "date": "2026-12-04",
+    "km": 10.9,
     "type": "urban"
    },
    {
-    "file": "2026-12-01_07-46-38.csv",
-    "date": "2026-12-01",
+    "file": "2026-12-05_09-45-20.csv",
+    "date": "2026-12-05",
+    "km": 1.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_09-55-13.csv",
+    "date": "2026-12-05",
+    "km": 1.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_10-13-44.csv",
+    "date": "2026-12-05",
+    "km": 2.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_11-51-55.csv",
+    "date": "2026-12-05",
+    "km": 1.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_12-05-08.csv",
+    "date": "2026-12-05",
+    "km": 1.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_14-12-29.csv",
+    "date": "2026-12-05",
     "km": 2.4,
     "type": "urban"
    },
    {
-    "file": "2026-12-01_08-06-00.csv",
-    "date": "2026-12-01",
+    "file": "2026-12-05_14-24-19.csv",
+    "date": "2026-12-05",
+    "km": 2.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_14-58-55.csv",
+    "date": "2026-12-05",
+    "km": 2.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_15-19-01.csv",
+    "date": "2026-12-05",
+    "km": 0.5,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_15-40-08.csv",
+    "date": "2026-12-05",
+    "km": 15.2,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_16-22-08.csv",
+    "date": "2026-12-05",
+    "km": 2.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_16-59-26.csv",
+    "date": "2026-12-05",
+    "km": 0.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-05_17-08-59.csv",
+    "date": "2026-12-05",
+    "km": 4.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-06_16-42-41.csv",
+    "date": "2026-12-06",
+    "km": 1.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-06_16-50-31.csv",
+    "date": "2026-12-06",
+    "km": 0.9,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-06_17-36-16.csv",
+    "date": "2026-12-06",
+    "km": 1.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-06_17-56-29.csv",
+    "date": "2026-12-06",
+    "km": 2.5,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-06_20-50-37.csv",
+    "date": "2026-12-06",
+    "km": 12.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-07_07-42-36.csv",
+    "date": "2026-12-07",
+    "km": 1.2,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-07_07-55-55.csv",
+    "date": "2026-12-07",
+    "km": 1.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-08_07-46-43.csv",
+    "date": "2026-12-08",
+    "km": 1.2,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-08_08-02-55.csv",
+    "date": "2026-12-08",
+    "km": 0.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-08_08-17-30.csv",
+    "date": "2026-12-08",
+    "km": 1.5,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-08_15-08-36.csv",
+    "date": "2026-12-08",
+    "km": 2.2,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-09_12-53-36.csv",
+    "date": "2026-12-09",
+    "km": 4.9,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-09_13-35-45.csv",
+    "date": "2026-12-09",
+    "km": 0.9,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-09_13-43-56.csv",
+    "date": "2026-12-09",
+    "km": 3.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-09_14-05-08.csv",
+    "date": "2026-12-09",
+    "km": 1.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-09_14-37-16.csv",
+    "date": "2026-12-09",
+    "km": 0.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-09_21-08-45.csv",
+    "date": "2026-12-09",
+    "km": 1.7,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-09_21-22-01.csv",
+    "date": "2026-12-09",
+    "km": 0.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-09_21-52-27.csv",
+    "date": "2026-12-09",
+    "km": 12.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-10_07-44-37.csv",
+    "date": "2026-12-10",
+    "km": 1.2,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-10_08-02-00.csv",
+    "date": "2026-12-10",
+    "km": 0.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-10_08-19-26.csv",
+    "date": "2026-12-10",
+    "km": 2.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-11_07-54-36.csv",
+    "date": "2026-12-11",
+    "km": 1.2,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-11_08-09-27.csv",
+    "date": "2026-12-11",
+    "km": 2.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-11_08-26-22.csv",
+    "date": "2026-12-11",
+    "km": 2.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-11_20-57-47.csv",
+    "date": "2026-12-11",
+    "km": 20.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-11_22-16-11.csv",
+    "date": "2026-12-11",
+    "km": 1.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_09-42-32.csv",
+    "date": "2026-12-12",
+    "km": 2.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_10-09-21.csv",
+    "date": "2026-12-12",
     "km": 0.7,
     "type": "urban"
    },
    {
-    "file": "2026-12-01_08-21-19.csv",
-    "date": "2026-12-01",
+    "file": "2026-12-12_11-38-06.csv",
+    "date": "2026-12-12",
+    "km": 1.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_12-07-28.csv",
+    "date": "2026-12-12",
+    "km": 6.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_13-51-21.csv",
+    "date": "2026-12-12",
+    "km": 1.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_14-40-06.csv",
+    "date": "2026-12-12",
+    "km": 3.9,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_15-04-00.csv",
+    "date": "2026-12-12",
+    "km": 2.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_15-12-46.csv",
+    "date": "2026-12-12",
+    "km": 2.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_16-34-07.csv",
+    "date": "2026-12-12",
+    "km": 1.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_16-45-13.csv",
+    "date": "2026-12-12",
+    "km": 3.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_19-23-56.csv",
+    "date": "2026-12-12",
+    "km": 2.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-12_19-46-55.csv",
+    "date": "2026-12-12",
     "km": 1.9,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-13_11-48-07.csv",
+    "date": "2026-12-13",
+    "km": 33.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-13_12-48-00.csv",
+    "date": "2026-12-13",
+    "km": 48.4,
+    "type": "mixed_highway"
+   },
+   {
+    "file": "2026-12-13_15-28-43.csv",
+    "date": "2026-12-13",
+    "km": 7.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-13_16-35-01.csv",
+    "date": "2026-12-13",
+    "km": 1.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-13_18-04-30.csv",
+    "date": "2026-12-13",
+    "km": 2.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-13_19-29-29.csv",
+    "date": "2026-12-13",
+    "km": 66.1,
+    "type": "mixed_highway"
+   },
+   {
+    "file": "2026-12-13_20-43-46.csv",
+    "date": "2026-12-13",
+    "km": 23.1,
+    "type": "mixed"
+   },
+   {
+    "file": "2026-12-13_22-27-21.csv",
+    "date": "2026-12-13",
+    "km": 2.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-14_07-54-52.csv",
+    "date": "2026-12-14",
+    "km": 1.2,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-14_08-12-05.csv",
+    "date": "2026-12-14",
+    "km": 1.3,
     "type": "urban"
    }
   ],
   "previousPerDrive": {
-   "path": "analyses/closure_baselines/perdrive_485drives.csv",
-   "sha256": "a4ee4a65d61be26f430cf876492e1b98ba4b92212d81307002f44abdf8c23d4e",
-   "nDrives": 485,
-   "master": "d514d6009d6d9a0a168ad4fb09b9bb98"
+   "path": "analyses/closure_baselines/perdrive_564drives.csv",
+   "sha256": "78c64695ac006ca11827ffd42854b162205ad8ddcf7b8304e53294076a490c2c",
+   "nDrives": 564,
+   "master": "ce842f32d43aa213a46a3d45bb0b0248"
   }
  },
  "checks": {
   "rawOriginals": {
-   "nChecked": 565,
+   "nChecked": 647,
    "nMismatch": 0
   },
   "flags": {
-   "nCompared": 784,
+   "nCompared": 866,
    "nDiverging": 0
   },
   "repin": {
    "previousPerDrive": {
-    "path": "analyses/closure_baselines/perdrive_485drives_recal_ce842f32.csv",
-    "sha256": "491e28829cd2fbd72427e89b40dbf7315cde75232431d8b7d06ca225dd3a1746",
-    "nDrives": 485,
-    "master": "ce842f32d43aa213a46a3d45bb0b0248"
+    "path": "analyses/closure_baselines/perdrive_564drives_recal_68d11898.csv",
+    "sha256": "0c37bd4cbf994b015b40361be90996aa288b0edbc646fcd18e78c4ba19df1c63",
+    "nDrives": 564,
+    "master": "68d1189870cf86c8155ce248af29a465"
    },
    "repinnedFrom": {
-    "path": "analyses/closure_baselines/perdrive_485drives.csv",
-    "sha256": "a4ee4a65d61be26f430cf876492e1b98ba4b92212d81307002f44abdf8c23d4e",
-    "nDrives": 485,
-    "master": "d514d6009d6d9a0a168ad4fb09b9bb98"
+    "path": "analyses/closure_baselines/perdrive_564drives.csv",
+    "sha256": "78c64695ac006ca11827ffd42854b162205ad8ddcf7b8304e53294076a490c2c",
+    "nDrives": 564,
+    "master": "ce842f32d43aa213a46a3d45bb0b0248"
    },
    "repinReason": "auto (M398): closure drift attributed to the recalibrated offset columns (hybrid run reproduces the pin exactly; changed columns ['I_offset_2p_A_applied', 'I_offset_A_applied', 'cell_spread_loaded_p95_adj_hub_mv', 'cell_spread_loaded_p95_adj_mv', 'energy_residual_kwh_corr', 'energy_residual_kwh_corr2p', 'net_draw_kwh_corr', 'net_draw_kwh_corr2p', 'net_draw_per100km_corr', 'net_draw_per100km_corr2p', 'offset_2p_kwh_removed', 'offset_kwh_removed'])",
    "note": "re-pinned automatically (M398): closure drift attributed to the recalibrated offset columns, hybrid run reproduces the previous pin exactly; identity stays exact (1e-5) for later runs",
@@ -824,81 +838,81 @@
     ],
     "allWithinRecalibrationColumns": true,
     "hybridRunIdentityExact": true,
-    "nPrevious": 485,
+    "nPrevious": 564,
     "tolerance": {
      "maxAbs": 0.001,
      "colSumRelChange": 0.001
     },
     "driftColumns": {
      "g2t": {
-      "nDrivesChanged": 115,
-      "maxAbs": 0.00016,
-      "colSumRelChange": 6.93e-06
+      "nDrivesChanged": 277,
+      "maxAbs": 0.00051,
+      "colSumRelChange": 2.545e-05
      },
      "trac": {
-      "nDrivesChanged": 115,
-      "maxAbs": 0.00012,
-      "colSumRelChange": 8.4e-07
+      "nDrivesChanged": 271,
+      "maxAbs": 0.00038,
+      "colSumRelChange": 3.98e-06
      },
      "b2t": {
-      "nDrivesChanged": 116,
-      "maxAbs": 5e-05,
-      "colSumRelChange": 5.25e-06
+      "nDrivesChanged": 257,
+      "maxAbs": 0.00017,
+      "colSumRelChange": 1.785e-05
      },
      "g2b_model": {
-      "nDrivesChanged": 120,
-      "maxAbs": 0.00015,
-      "colSumRelChange": 9.6e-06
+      "nDrivesChanged": 300,
+      "maxAbs": 0.00051,
+      "colSumRelChange": 3.442e-05
      },
      "excess": {
-      "nDrivesChanged": 96,
-      "maxAbs": 0.00015,
-      "colSumRelChange": 7.202e-05
+      "nDrivesChanged": 259,
+      "maxAbs": 0.00051,
+      "colSumRelChange": 0.0002658
      },
      "excess_engonly": {
-      "nDrivesChanged": 111,
-      "maxAbs": 0.00015,
-      "colSumRelChange": 4.34e-05
+      "nDrivesChanged": 268,
+      "maxAbs": 0.00051,
+      "colSumRelChange": 0.00015435
      },
      "excess_ps": {
-      "nDrivesChanged": 96,
-      "maxAbs": 0.00015,
-      "colSumRelChange": 7.202e-05
+      "nDrivesChanged": 259,
+      "maxAbs": 0.00051,
+      "colSumRelChange": 0.0002658
      },
      "batt_resid": {
-      "nDrivesChanged": 104,
-      "maxAbs": 5e-05,
-      "colSumRelChange": 3.704e-05
+      "nDrivesChanged": 237,
+      "maxAbs": 0.00017,
+      "colSumRelChange": 0.00012198
      },
      "batt_resid_modelg2b": {
-      "nDrivesChanged": 115,
-      "maxAbs": 0.00012,
-      "colSumRelChange": 4.22e-05
+      "nDrivesChanged": 259,
+      "maxAbs": 0.00039,
+      "colSumRelChange": 0.00016563
      }
     },
     "nDrivesChangedConvention": "at >1e-5 on 5-dp rounded values (descriptive only; the decision uses maxAbs and colSumRelChange)",
     "cumulativeVsOriginalPin": null
    },
    "originalPin": {
-    "path": "analyses/closure_baselines/perdrive_485drives.csv",
-    "sha256": "a4ee4a65d61be26f430cf876492e1b98ba4b92212d81307002f44abdf8c23d4e",
-    "nDrives": 485,
-    "master": "d514d6009d6d9a0a168ad4fb09b9bb98"
+    "path": "analyses/closure_baselines/perdrive_564drives.csv",
+    "sha256": "78c64695ac006ca11827ffd42854b162205ad8ddcf7b8304e53294076a490c2c",
+    "nDrives": 564,
+    "master": "ce842f32d43aa213a46a3d45bb0b0248"
    }
   },
   "previousIdentity": {
    "attributedRecalibrationDrift": true,
    "newPin": {
-    "path": "analyses/closure_baselines/perdrive_485drives_recal_ce842f32.csv",
-    "sha256": "491e28829cd2fbd72427e89b40dbf7315cde75232431d8b7d06ca225dd3a1746",
-    "nDrives": 485,
-    "master": "ce842f32d43aa213a46a3d45bb0b0248"
+    "path": "analyses/closure_baselines/perdrive_564drives_recal_68d11898.csv",
+    "sha256": "0c37bd4cbf994b015b40361be90996aa288b0edbc646fcd18e78c4ba19df1c63",
+    "nDrives": 564,
+    "master": "68d1189870cf86c8155ce248af29a465"
    }
   }
  },
  "specSha256Frozen": "96b1297f047eaaf46314c797b2d32f63626b45cadbb90f20335cc1bb45c3e745",
  "infeasibleAlphaDrives": {
-  "n": 41,
+  "n": 68,
   "inPreviousSet": [
    "2026-09-14_07-50-59.csv",
    "2026-09-16_14-01-15.csv",
@@ -921,6 +935,17 @@
    "2026-11-18_08-13-18.csv",
    "2026-11-19_08-19-42.csv",
    "2026-11-20_09-02-32.csv",
+   "2026-11-22_05-46-08.csv",
+   "2026-11-22_13-25-29.csv",
+   "2026-11-22_13-43-41.csv",
+   "2026-11-23_08-09-34.csv",
+   "2026-11-24_07-52-32.csv",
+   "2026-11-25_07-44-56.csv",
+   "2026-11-26_07-50-13.csv",
+   "2026-11-27_16-22-41.csv",
+   "2026-12-01_07-46-38.csv",
+   "2026-12-01_08-06-00.csv",
+   "2026-12-01_08-21-19.csv",
    "20260515_075207.csv",
    "20260603_122008.csv",
    "20260814_101007.csv",
@@ -932,33 +957,45 @@
    "20260909_140527.csv"
   ],
   "inNewDrives": [
-   "2026-11-22_05-46-08.csv",
-   "2026-11-22_13-25-29.csv",
-   "2026-11-22_13-43-41.csv",
-   "2026-11-23_08-09-34.csv",
-   "2026-11-24_07-52-32.csv",
-   "2026-11-25_07-44-56.csv",
-   "2026-11-26_07-50-13.csv",
-   "2026-11-27_16-22-41.csv",
-   "2026-12-01_07-46-38.csv",
-   "2026-12-01_08-06-00.csv",
-   "2026-12-01_08-21-19.csv"
+   "2026-12-02_07-40-12.csv",
+   "2026-12-02_19-30-14.csv",
+   "2026-12-03_07-54-14.csv",
+   "2026-12-04_07-45-34.csv",
+   "2026-12-04_07-58-59.csv",
+   "2026-12-05_12-05-08.csv",
+   "2026-12-06_16-50-31.csv",
+   "2026-12-07_07-42-36.csv",
+   "2026-12-07_07-55-55.csv",
+   "2026-12-08_07-46-43.csv",
+   "2026-12-09_12-53-36.csv",
+   "2026-12-09_21-08-45.csv",
+   "2026-12-09_21-52-27.csv",
+   "2026-12-10_07-44-37.csv",
+   "2026-12-10_08-02-00.csv",
+   "2026-12-10_08-19-26.csv",
+   "2026-12-11_07-54-36.csv",
+   "2026-12-11_20-57-47.csv",
+   "2026-12-12_09-42-32.csv",
+   "2026-12-12_13-51-21.csv",
+   "2026-12-12_15-04-00.csv",
+   "2026-12-12_16-45-13.csv",
+   "2026-12-12_19-23-56.csv",
+   "2026-12-12_19-46-55.csv",
+   "2026-12-13_16-35-01.csv",
+   "2026-12-14_07-54-52.csv",
+   "2026-12-14_08-12-05.csv"
   ]
  },
  "acknowledgement": {
-  "ruling": "analyses/M827_closure_director_ruling.json",
-  "driveMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
-  "perDriveSha256": "78c64695ac006ca11827ffd42854b162205ad8ddcf7b8304e53294076a490c2c",
-  "stopsSha256": "68d3ac9b91458ca9bd9f43d025319f77cb688babdafa5b0366657311fffc5827",
+  "ruling": "analyses/M908_closure_director_ruling.json",
+  "driveMasterMd5": "68d1189870cf86c8155ce248af29a465",
+  "perDriveSha256": "ae74404e2a0c4cb07e1c7287ca7e6bc43878e1fed2e9e318407cb41f341b3d9c",
+  "stopsSha256": "8f1599720000c36865783e55f94274f007a73ac6bb3976e8a76c8e7a2239c40c",
   "stops": [],
   "escalations": [
    {
     "rule": "count leaf (share of set size) beyond the escalation band",
     "path": "/alphaStar/nInfeasibleDrivesBaseline"
-   },
-   {
-    "rule": "point-only leaf beyond the escalation band (10% relative, 0.01 absolute when |previous| < 0.1)",
-    "path": "/alphaStar/variantMin"
    }
   ],
   "scope": "exactly the listed stops and escalations; every other stop stays unacknowledgeable"

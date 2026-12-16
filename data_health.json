@@ -1,52 +1,58 @@
 {
- "n_drives": 796,
- "n_days": 152,
+ "n_drives": 878,
+ "n_days": 165,
  "date_range": [
   "2026-05-11",
-  "2026-12-01"
+  "2026-12-14"
  ],
  "duplicate_file_keys": 0,
  "missingness_gt5pct": {
   "distance_endpoint_raw_km": 0.999,
-  "energy_null_reason": 0.997,
-  "blend_share_80_120": 0.775,
-  "deficit_80_120_pct": 0.769,
-  "engon_dis_share_80_120": 0.769,
-  "T_intake": 0.661,
-  "n_vreg_samples": 0.583,
-  "vreg_I_p95_A": 0.583,
-  "vreg_R_pack_mohm": 0.583,
-  "vsag_R_pack_mohm": 0.534,
-  "vsag_I_mean_A": 0.534,
-  "vsag_soc_mean": 0.534,
-  "vsag_R_iqr_mohm": 0.534,
-  "distance_source": 0.485,
-  "distance_reset_repaired": 0.485,
-  "ev_nr_kwh": 0.298,
-  "ev_nr_run_max_km": 0.298,
-  "ev_nr_km": 0.298,
-  "regen_peak_Crate": 0.163,
-  "regen_peak_A": 0.163,
-  "map_kpa_max_eng_on": 0.139,
-  "eng_charge_peak_Crate": 0.132,
-  "eng_charge_peak_A": 0.132,
-  "ev_kwh_per100km": 0.104,
-  "dual_peak_A": 0.101,
-  "dual_peak_Crate": 0.101,
-  "map_kpa_mean": 0.07,
-  "boost_max": 0.07,
-  "map_kpa_max": 0.07,
-  "T1_at_peak_Crate": 0.057,
-  "T1_at_peak_Crate_isFallback": 0.057
+  "energy_null_reason": 0.998,
+  "blend_share_80_120": 0.788,
+  "deficit_80_120_pct": 0.781,
+  "engon_dis_share_80_120": 0.781,
+  "T_intake": 0.692,
+  "n_vreg_samples": 0.601,
+  "vreg_I_p95_A": 0.601,
+  "vreg_R_pack_mohm": 0.601,
+  "vsag_R_pack_mohm": 0.559,
+  "vsag_I_mean_A": 0.559,
+  "vsag_soc_mean": 0.559,
+  "vsag_R_iqr_mohm": 0.559,
+  "distance_source": 0.533,
+  "distance_reset_repaired": 0.533,
+  "ev_nr_kwh": 0.286,
+  "ev_nr_run_max_km": 0.286,
+  "ev_nr_km": 0.286,
+  "regen_peak_Crate": 0.185,
+  "regen_peak_A": 0.185,
+  "eng_charge_peak_Crate": 0.153,
+  "eng_charge_peak_A": 0.153,
+  "map_kpa_max_eng_on": 0.138,
+  "ev_kwh_per100km": 0.112,
+  "dual_peak_A": 0.106,
+  "dual_peak_Crate": 0.106,
+  "map_kpa_mean": 0.064,
+  "boost_max": 0.064,
+  "map_kpa_max": 0.064,
+  "T1_at_peak_Crate": 0.059,
+  "cell_spread_loaded_p95_adj_hub_mv": 0.059,
+  "T1_at_peak_Crate_isFallback": 0.059,
+  "n_loaded_spread_samples": 0.058,
+  "cell_spread_loaded_p95_mv": 0.058,
+  "cell_spread_loaded_max_mv": 0.058,
+  "cell_spread_loaded_p95_adj_mv": 0.058,
+  "cell_spread_loaded_mean_mv": 0.058
  },
  "n_ens_invalid": 2,
  "n_ens_outlier_v2": 2,
- "n_ens_extreme": 55,
+ "n_ens_extreme": 64,
  "I_offset_2p_A_applied": [
-  -0.383
+  -0.3867
  ],
  "I_offset_A_applied": [
-  -0.3822
+  -0.3861
  ],
  "channel_status": {
   "T_intake": {
@@ -54,9 +60,9 @@
    "sentinel_c": -100.0,
    "last_valid_drive": "20260824_081823.csv",
    "last_valid_date": "2026-08-24",
-   "n_drives_after_last_valid": 518,
-   "n_nan_after_last_valid": 518,
-   "n_days_after_last_valid": 85,
+   "n_drives_after_last_valid": 600,
+   "n_nan_after_last_valid": 600,
+   "n_days_after_last_valid": 98,
    "context": "owner report: onset right after the battery-controller software update following the first drive of 2026-08-24; cause not established from the CSVs; reactivation attempt pending. Raw channel is a constant -100 degC from 2026-08-24 10:46:12; the master NaNs it via the lo=-40 bound. Pack sensors 1-4 checked: no evidence of change. The warmupPoints third value (HV-battery intake air below 30 C; not an engine cold start) maps NaN to False, so False means no data or intake air at or above 30 C.",
    "ref": "CHANGELOG M319"
   }
@@ -69,8 +75,8 @@
    "verified": false,
    "basis": "fixed, not tuned; a >=20 pp move within 5 s would imply roughly 300 kW if CAP_KWH=2.1 (verified:false), above the 150 kW motor rating (unverified); order-of-magnitude plausibility bound"
   },
-  "files_with_soc": 794,
-  "intervals": 841846,
+  "files_with_soc": 876,
+  "intervals": 903138,
   "n_flagged": 1,
   "flagged": [
    {
@@ -84,8 +90,17 @@
     "interval_after_s": 1.569
    }
   ],
-  "n_failing_only_time_guard": 0,
-  "failing_only_time_guard": [],
+  "n_failing_only_time_guard": 1,
+  "failing_only_time_guard": [
+   {
+    "file": "2026-12-11_20-57-47.csv",
+    "values": [
+     80.0,
+     103.5,
+     79.5
+    ]
+   }
+  ],
   "treatment": "logger glitch flagged as missing in the frame loader, per-drive code and the two rainflow functions; study figures are not corrected",
   "uncovered_readers": [
    "compute_summary_arrays._hf_perdrive (soc-balanced fuel dSoC, last minus first: interior spike has no effect)",
@@ -102,106 +117,106 @@
  "last_n": 30,
  "shift_last_n_vs_rest": {
   "gross_throughput_kwh": {
-   "smd": -0.36,
+   "smd": -0.192,
    "n_new": 30,
-   "n_old": 752,
-   "ks": 0.255
+   "n_old": 834,
+   "ks": 0.201
   },
   "distance_km": {
-   "smd": -0.314,
+   "smd": -0.168,
    "n_new": 30,
-   "n_old": 766,
-   "ks": 0.253
+   "n_old": 848,
+   "ks": 0.207
   },
   "engine_on_pct": {
-   "smd": 0.42,
+   "smd": 0.43,
    "n_new": 30,
-   "n_old": 766,
-   "ks": 0.285
+   "n_old": 848,
+   "ks": 0.347
   },
   "ev_dist_pct": {
-   "smd": -0.073,
+   "smd": 0.059,
    "n_new": 30,
-   "n_old": 763,
-   "ks": 0.112
+   "n_old": 845,
+   "ks": 0.172
   },
   "soc_band": {
-   "smd": -0.111,
+   "smd": 0.307,
    "n_new": 30,
-   "n_old": 764,
-   "ks": 0.095
+   "n_old": 846,
+   "ks": 0.176
   },
   "regen_share_of_charge": {
-   "smd": -0.227,
+   "smd": -0.198,
    "n_new": 30,
-   "n_old": 751,
-   "ks": 0.296
+   "n_old": 833,
+   "ks": 0.2
   },
   "standstill_draw_kw": {
-   "smd": 0.238,
-   "n_new": 30,
-   "n_old": 739,
-   "ks": 0.367
+   "smd": -0.043,
+   "n_new": 29,
+   "n_old": 816,
+   "ks": 0.214
   },
   "vsag_R_pack_mohm": {
-   "smd": 2.316,
-   "n_new": 7,
-   "n_old": 364,
-   "ks": 0.81
+   "smd": 1.148,
+   "n_new": 9,
+   "n_old": 378,
+   "ks": 0.511
   },
   "vreg_R_pack_mohm": {
-   "smd": 1.778,
-   "n_new": 7,
-   "n_old": 325,
-   "ks": 0.729
+   "smd": 0.773,
+   "n_new": 9,
+   "n_old": 341,
+   "ks": 0.578
   },
   "cell_spread_loaded_p95_adj_mv": {
-   "smd": 2.261,
-   "n_new": 28,
-   "n_old": 733,
-   "ks": 0.782
+   "smd": 0.647,
+   "n_new": 26,
+   "n_old": 801,
+   "ks": 0.464
   },
   "T_pack_mean_avg": {
-   "smd": -1.58,
+   "smd": -0.96,
    "n_new": 30,
-   "n_old": 759,
-   "ks": 0.661
+   "n_old": 841,
+   "ks": 0.436
   },
   "speed_mean_moving": {
-   "smd": -0.478,
+   "smd": -0.309,
    "n_new": 30,
-   "n_old": 763,
-   "ks": 0.294
+   "n_old": 845,
+   "ks": 0.277
   },
   "rf_n_cycles": {
-   "smd": -0.371,
+   "smd": -0.218,
    "n_new": 30,
-   "n_old": 764,
-   "ks": 0.259
+   "n_old": 846,
+   "ks": 0.257
   },
   "peak_discharge_kw": {
-   "smd": -0.544,
+   "smd": -0.628,
    "n_new": 30,
-   "n_old": 752,
-   "ks": 0.332
+   "n_old": 834,
+   "ks": 0.308
   },
   "peak_I_charge": {
-   "smd": 0.624,
+   "smd": 0.634,
    "n_new": 30,
-   "n_old": 752,
-   "ks": 0.348
+   "n_old": 834,
+   "ks": 0.312
   },
   "n_I_samples": {
-   "smd": -0.234,
+   "smd": 0.006,
    "n_new": 30,
-   "n_old": 766,
-   "ks": 0.196
+   "n_old": 848,
+   "ks": 0.143
   },
   "I_sample_period_s": {
-   "smd": -0.627,
+   "smd": -0.53,
    "n_new": 30,
-   "n_old": 754,
-   "ks": 0.568
+   "n_old": 836,
+   "ks": 0.446
   }
  },
  "shift_flags": [
@@ -215,8 +230,8 @@
  ],
  "cohorts": {
   "cold": {
-   "n_drives": 156,
-   "n_days": 29
+   "n_drives": 238,
+   "n_days": 42
   },
   "shoulder": {
    "n_drives": 217,

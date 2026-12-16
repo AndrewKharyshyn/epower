@@ -9,15 +9,21 @@ sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import regime_reader as RR
 
 # ---- boundaries (strict '<' for fast, guard zone STOP, missing -> None)
-assert RR.THRESHOLD_S == 1.10 and RR.GUARD_ZONE == (1.095, 1.135)
+assert RR.THRESHOLD_S == 1.10
 assert RR.regime_of(0.8) == "fast" and RR.regime_of(1.059) == "fast" and RR.regime_of(1.072) == "fast" and RR.regime_of(1.087) == "fast" and RR.regime_of(1.092) == "fast" and RR.regime_of(1.135) == "slow" and RR.regime_of(1.2) == "slow"
-for bad in (1.095, 1.0999, 1.10, 1.134):
-    try:
-        RR.regime_of(bad)
-    except SystemExit as e:
-        assert "guard zone" in str(e)
-    else:
-        raise AssertionError("inside the guard zone must STOP: %r" % bad)
+# M908: the guard STOP is a flag band now; inside it the strict 1.10 s rule applies (no exception), the band is frozen at the M578 limits
+assert RR.BOUNDARY_BAND == (1.06, 1.135) and RR.GUARD_ZONE == RR.BOUNDARY_BAND and RR.BAND_CAP == 10
+for per, want in ((1.095, "fast"), (1.0999, "fast"), (1.10, "slow"), (1.105, "slow"), (1.112, "slow"), (1.134, "slow")):
+    assert RR.regime_of(per) == want and RR.in_boundary_band(per), per
+assert not RR.in_boundary_band(1.059) and not RR.in_boundary_band(1.135) and not RR.in_boundary_band(None) and not RR.in_boundary_band(float("nan"))
+assert RR.check_band_cap([0.9, 1.072, 1.105, 1.112, 1.2, None]) == 3
+assert RR.check_band_cap([1.07] * 10) == 10
+try:
+    RR.check_band_cap([1.07] * 11)
+except SystemExit as e:
+    assert "boundary band" in str(e)
+else:
+    raise AssertionError("more than BAND_CAP drives in the band must STOP")
 assert RR.regime_of(None) is None and RR.regime_of(float("nan")) is None
 assert RR.slow_flag(1.2) == 1.0 and RR.slow_flag(0.9) == 0.0 and RR.slow_flag(float("nan")) != RR.slow_flag(float("nan")) and RR.slow_flag(None, missing=0.0) == 0.0
 

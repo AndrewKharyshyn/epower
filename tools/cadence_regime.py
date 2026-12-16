@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Logger PID-cadence regime per drive (M379a, analyses/M379_spec.md Rev 2 P1). Descriptive covariate, derived deterministically from the master column
 `I_sample_period_s` (median update interval of the HV-current PID): regime "fast" if the period is below THRESHOLD_S (1.10 s since M578; 1.05 s before, the midpoint of the then-empty gap in the
-bimodal distribution), "slow" if at or above it, null when the period is missing. STOP (exit 1) when any drive lies inside the declared guard zone [1.095, 1.135) s (M827, post hoc, threshold 1.10 s unchanged; [1.06, 1.135) s at M578; [1.0, 1.1) s before).
+bimodal distribution), "slow" if at or above it, null when the period is missing. Since M908 the former guard zone is a frozen flag band [1.06, 1.135) s (post hoc, threshold 1.10 s unchanged): drives in it are reported as boundary-band drives, STOP (exit 1) only when the band holds more than 10 drives.
 Writes the sidecar cadence_regime.csv (file, date, time_start, I_sample_period_s, regime) and the additive payload block summary_arrays.json['loggerCadence']
 (rule, counts, runs in time order, days with both regimes, the statement that the effect on the pipeline keys is not yet quantified). The master is not touched.
 Usage: python tools/cadence_regime.py [--dry-run]"""
@@ -68,8 +68,12 @@ def build(dm):
     by_day = d.dropna(subset=["regime"]).groupby(d["date"].astype(str).str[:10])["regime"].nunique()
     counts = d["regime"].value_counts(dropna=False)
     n_null = int(d["regime"].isna().sum())
-    blk = {"rule": "regime = fast if I_sample_period_s < %.2f s, slow if >= %.2f s, null if missing; I_sample_period_s = median update interval of the HV-current PID per drive (master column); the distribution is bimodal with an empty gap [%g, %g) s that is asserted at every run" % (THRESHOLD_S, THRESHOLD_S, GAP[0], GAP[1]),
+    n_band = RR.check_band_cap(d["I_sample_period_s"])          # M908: STOP (exit 1) only past the cap
+    band = d[d["I_sample_period_s"].map(RR.in_boundary_band)]
+    blk = {"rule": "regime = fast if I_sample_period_s < %.2f s, slow if >= %.2f s, null if missing; I_sample_period_s = median update interval of the HV-current PID per drive (master column); drives with a period in the frozen boundary band [%g, %g) s are assigned by the same strict rule and reported as boundary-band drives (flag only since M908; STOP when the band holds more than %d drives)" % (THRESHOLD_S, THRESHOLD_S, GAP[0], GAP[1], RR.BAND_CAP),
            "thresholdS": THRESHOLD_S, "gapS": list(GAP), "nDrives": int(len(d)),
+           "boundaryBand": {"bandS": list(RR.BOUNDARY_BAND), "cap": RR.BAND_CAP, "nDrives": int(n_band), "assignment": "strict threshold rule (post hoc, M908, frozen band, never narrowed)",
+                            "drives": [{"file": r.file, "periodS": round(float(r.I_sample_period_s), 3), "regime": r.regime} for r in band.itertuples()]},
            "amendment": "M578: threshold 1.10 s (was 1.05 s) by owner decision after the 2026-11-03 PID-set change; chosen post hoc after seeing the new periods; the 621 older assignments are unchanged; fast (period < 1.1 s) pools two PID sets from 2026-11-03; the period is a proxy for the polling epoch, not a physical regime; no cadence effect is claimed",
            "counts": {"fast": int(counts.get("fast", 0)), "slow": int(counts.get("slow", 0)), "null": n_null},
            "nDaysByRegime": {g: int(d[d["regime"] == g]["date"].astype(str).str[:10].nunique()) for g in ("fast", "slow")},
@@ -150,6 +154,18 @@ def summarize_stratified(st, aud):
             "source": "analyses/M380_regime_stratified.json"}
 
 
+CARRIED_LEAVES = ("sensitivityRefresh",)       # M867 leaf written by tools/cadence_refresh.py; carried unchanged, never recomputed here (carries its own basis and provenance)
+
+
+def carry_leaves(old_block, blk):
+    """M908: main() rebuilds loggerCadence from scratch; a leaf of the previous block that this builder does not write is carried unchanged (the first ingestion after M867 would otherwise drop sensitivityRefresh)."""
+    if isinstance(old_block, dict):
+        for k in CARRIED_LEAVES:
+            if k in old_block and k not in blk:
+                blk[k] = copy.deepcopy(old_block[k])
+    return blk
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true"); a = ap.parse_args()
     os.chdir(ROOT)
@@ -173,6 +189,7 @@ def main():
         blk["stratified"]["basisMasterMd5"] = st["meta"]["masterMd5"]
         blk["stratified"]["basisNDrives"] = int(len(dm))
         blk["stratified"]["specSha256Frozen"] = st["meta"]["specSha256Frozen"]
+    blk = carry_leaves(A.get("loggerCadence"), blk)             # M908: leaves written by other tools (M867) survive the rebuild of the block
     new = copy.deepcopy(A)
     new["loggerCadence"] = blk
     old_st = (A.get("_artifactStamps") or {}).get("loggerCadence")

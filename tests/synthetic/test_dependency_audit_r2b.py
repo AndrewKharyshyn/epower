@@ -53,13 +53,15 @@ graph = json.load(open("channel_dependency_graph.json", encoding="utf-8")); clai
 assert DA.validate_graph(graph) == []
 rn = DA.index(graph)
 expect = {"E1": "coding_check_only", "E2": "shared_raw_input", "E3": "circular", "E4": "model_adequacy", "E5": "model_adequacy", "E6": "model_adequacy",
-          "C1": "shared_raw_input", "C2": "shared_raw_input", "C3": "shared_raw_input", "C4": "model_adequacy", "C5": "model_adequacy", "C6": "model_adequacy", "C7": "circular"}
+          "C1": "shared_raw_input", "C2": "shared_raw_input", "C3": "shared_raw_input", "C4": "model_adequacy", "C5": "model_adequacy", "C6": "model_adequacy", "C7": "circular",
+          "C8": "coding_check_only", "C9": "circular", "C10": "circular", "C11": "circular", "C12": "circular", "C13": "coding_check_only"}      # M908 (Rev 3 addendum): C8-C13 declared
 got = {c["id"]: DA.classify(rn, c["target"], c["validators"])[0] for c in claims["claims"]}
 assert got == expect, {k: (got[k], expect[k]) for k in expect if got[k] != expect[k]}
 A = json.load(open("summary_arrays.json", encoding="utf-8"))["channelDependency"]
 assert {r["id"]: r["relation"] for r in A["claims"]} == expect
 assert {r["id"]: r["computedClass"] for r in A["claims"] if r["id"].startswith("E")} == {k: v for k, v in expect.items() if k.startswith("E")}
-assert {r["id"]: r["computedClass"] for r in A["claims"] if r["id"].startswith("C")} == {"C1": "negative_control", "C2": "negative_control", "C3": "negative_control", "C4": "negative_control", "C5": "negative_control", "C6": "negative_control", "C7": "decision_rule"}
+assert {r["id"]: r["computedClass"] for r in A["claims"] if r["id"].startswith("C")} == {"C1": "negative_control", "C2": "negative_control", "C3": "negative_control", "C4": "negative_control", "C5": "negative_control", "C6": "negative_control", "C7": "decision_rule",
+                                                                                                                        **{"C%d" % i: "negative_control" for i in range(8, 14)}}
 assert sorted(map(tuple, A["triggers"])) == sorted([("E2", "the ledger text says 'independent' but the computed class is shared_raw_input"), ("E3", "the ledger text says 'independent' but the computed class is circular"),
                                                     ("E6", "computed model_adequacy differs from the pre-registered shared_raw_input"), ("E6", "declared shared_raw_input differs from computed model_adequacy")])
 assert A["preRegisteredNotMet"] == ["E6"] and "E6" not in A["settledOverrides"] and "C6" in A["settledOverrides"]

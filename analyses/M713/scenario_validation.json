@@ -1,49 +1,49 @@
 {
  "G-S2": {
-  "nDays": 154,
+  "nDays": 167,
   "ahShare_ge35": {
-   "sim": 0.3629,
-   "obs": 0.422,
-   "diffPoints": -5.91,
-   "relError": -0.1401
+   "sim": 0.347,
+   "obs": 0.4031,
+   "diffPoints": -5.6,
+   "relError": -0.139
   },
   "ahShare_lt15": {
-   "sim": 0.0641,
-   "obs": 0.0615
+   "sim": 0.0882,
+   "obs": 0.0819
   },
   "arrCycleAF_Ea50": {
-   "sim": 1.7014,
-   "obs": 1.6802,
-   "relError": 0.0126
+   "sim": 1.6609,
+   "obs": 1.6308,
+   "relError": 0.0185
   },
   "startsBelow15C": {
-   "sim": 189.0,
-   "obs": 156,
-   "relError": 0.2115
+   "sim": 258.0,
+   "obs": 219,
+   "relError": 0.1781
   },
   "ahByTbin": {
    "sim": [
-    4.86,
-    18.92,
-    96.44,
-    250.75,
-    480.12,
-    671.49,
-    886.1,
-    1277.31,
-    1012.43,
-    924.51,
-    162.74
+    12.48,
+    47.89,
+    157.49,
+    316.5,
+    547.74,
+    700.23,
+    939.19,
+    1234.22,
+    962.89,
+    906.54,
+    232.92
    ],
    "obs": [
-    4.22,
-    22.14,
-    102.85,
-    226.56,
-    416.42,
-    580.44,
-    756.13,
-    1235.14,
+    7.38,
+    62.17,
+    146.73,
+    279.86,
+    472.16,
+    619.82,
+    778.8,
+    1249.4,
     1739.22,
     695.64,
     6.91
@@ -63,29 +63,29 @@
    "relError": -0.198
   },
   "ahShare_lt15": {
-   "sim": 0.1243,
+   "sim": 0.1232,
    "obs": 0.165
   },
   "arrCycleAF_Ea50": {
-   "sim": 1.1164,
+   "sim": 1.1173,
    "obs": 1.105,
-   "relError": 0.0104
+   "relError": 0.0112
   },
   "startsBelow15C": {
-   "sim": 153.0,
+   "sim": 151.0,
    "obs": 151,
-   "relError": 0.0132
+   "relError": 0.0
   },
   "ahByTbin": {
    "sim": [
-    2.07,
-    13.03,
-    62.24,
-    186.28,
-    351.25,
-    426.96,
-    433.92,
-    438.87,
+    1.97,
+    12.48,
+    60.66,
+    186.01,
+    350.16,
+    424.69,
+    439.19,
+    439.47,
     197.35,
     8.22,
     0.0
@@ -125,10 +125,10 @@
   },
   "fit": {
    "driveParams_MayAug": {
-    "alpha": 0.011755,
-    "tau_d": 0.8376,
-    "c0": 27.646,
-    "c1": 0.1359,
+    "alpha": 0.011824,
+    "tau_d": 0.8424,
+    "c0": 27.605,
+    "c1": 0.1368,
     "nDrives": 285
    },
    "park_MayAug": {
@@ -143,19 +143,19 @@
   },
   "parameterCheck": {
    "fullSample": {
-    "startsBelow15C_sim": 185.0,
+    "startsBelow15C_sim": 191.0,
     "ahShare_ge35_sim": 0.0565
    },
    "driveParamsMayAugOnly": {
-    "startsBelow15C_sim": 143.0,
+    "startsBelow15C_sim": 139.0,
     "ahShare_ge35_sim": 0.0981
    },
    "parkMayAugOnly": {
-    "startsBelow15C_sim": 196.0,
-    "ahShare_ge35_sim": 0.0556
+    "startsBelow15C_sim": 203.0,
+    "ahShare_ge35_sim": 0.0557
    },
    "allMayAug": {
-    "startsBelow15C_sim": 153.0,
+    "startsBelow15C_sim": 151.0,
     "ahShare_ge35_sim": 0.097
    }
   },

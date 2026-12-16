@@ -2,13 +2,13 @@
  "milestone": "M561",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 796,
+  "cacheHits": 878,
   "extracted": 0,
   "noRaw": 0,
   "notOk": 14
  },
  "knownAnswer": {
-  "nDrives": 782,
+  "nDrives": 864,
   "misses": {
    "kb5LeqNet": 0,
    "kb5Monotone": 0,
@@ -22,144 +22,144 @@
  },
  "extractorSourceHash": "2115b231efcdfb32",
  "populations": {
-  "withPairs": 782,
+  "withPairs": 864,
   "excludedNullOrAnomaly": 0,
-  "eligibleCanonicalClean": 780,
+  "eligibleCanonicalClean": 862,
   "notOk": 14
  },
  "strata": {
   "fast": {
-   "nDrives": 357,
-   "nDays": 66,
+   "nDrives": 432,
+   "nDays": 79,
    "byW": {
     "5": {
-     "nDrivesWithSegment": 357,
-     "nDaysWithSegment": 66,
+     "nDrivesWithSegment": 432,
+     "nDaysWithSegment": 79,
      "discharge": {
       "eligibleRunShare": 1.0,
-      "nDrivesWithRun": 357,
-      "nDaysWithRun": 66,
+      "nDrivesWithRun": 432,
+      "nDaysWithRun": 79,
       "uninterrupted": {
        "p50": {
-        "value": 22.59,
+        "value": 21.935,
         "ci95": [
-         21.37,
-         23.843
+         20.706,
+         23.214
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 31.958,
+        "value": 31.562,
         "ci95": [
-         30.857,
-         32.284
+         30.298,
+         32.191
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 33.781,
+        "value": 32.729,
         "ci95": [
-         32.266,
-         35.308
+         32.111,
+         34.314
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 40.042,
+        "value": 38.457,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        },
        "max": 55.983
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 22.59,
+        "value": 21.935,
         "ci95": [
-         21.37,
-         23.843
+         20.706,
+         23.214
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 31.958,
+        "value": 31.562,
         "ci95": [
-         30.857,
-         32.284
+         30.298,
+         32.191
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 33.781,
+        "value": 32.729,
         "ci95": [
-         32.266,
-         35.308
+         32.111,
+         34.314
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 40.042,
+        "value": 38.457,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        },
        "max": 55.983
       },
       "net552OnSameDrives": {
-       "p50": 22.59,
-       "p90": 31.958,
-       "p95": 33.781
+       "p50": 21.935,
+       "p90": 31.562,
+       "p95": 32.729
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
        "p95": 0.0
       },
-      "shareUninterruptedEqualsNet": 0.9972,
+      "shareUninterruptedEqualsNet": 0.9977,
       "gridLowerBracket": {
-       "p50": 22.494,
-       "p95": 33.722
+       "p50": 21.83,
+       "p95": 32.319
       },
       "shifted0p5": {
-       "p50": 22.536,
-       "p95": 33.398
+       "p50": 21.784,
+       "p95": 32.353
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 22.235,
-       "p95": 32.279
+       "p50": 21.593,
+       "p95": 32.209
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.0805,
-        "n": 357
+        "p95": 0.0338,
+        "n": 432
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 357
+        "n": 432
        },
        "offPlus": {
-        "p50": 0.1343,
-        "p95": 0.1402,
-        "n": 357
+        "p50": 0.1344,
+        "p95": 0.1407,
+        "n": 432
        },
        "offMinus": {
-        "p50": 0.1343,
-        "p95": 0.1402,
-        "n": 357
+        "p50": 0.1344,
+        "p95": 0.1407,
+        "n": 432
        }
       },
       "eligibleShareByBracket": {
@@ -174,147 +174,147 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 357,
-       "nDaysEligible": 66
+       "nEligible": 432,
+       "nDaysEligible": 79
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 33.781,
-       "noInterpP95ShiftKw": 0.0805
+       "noInterpP95": 32.729,
+       "noInterpP95ShiftKw": 0.0338
       }
      },
      "charge": {
-      "eligibleRunShare": 0.9944,
-      "nDrivesWithRun": 355,
-      "nDaysWithRun": 66,
+      "eligibleRunShare": 0.9931,
+      "nDrivesWithRun": 429,
+      "nDaysWithRun": 79,
       "uninterrupted": {
        "p50": {
-        "value": 30.218,
+        "value": 28.997,
         "ci95": [
-         29.129,
-         31.052
+         27.637,
+         30.36
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 429,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 38.856,
+        "value": 37.71,
         "ci95": [
-         36.913,
-         42.435
+         35.924,
+         41.439
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 429,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 43.127,
+        "value": 42.296,
         "ci95": [
-         39.682,
-         48.417
+         38.98,
+         46.898
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 429,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 57.511,
+        "value": 53.774,
         "ci95": null,
-        "nDrives": 355,
-        "nDays": 66
+        "nDrives": 429,
+        "nDays": 79
        },
        "max": 74.553
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 30.168,
+        "value": 28.923,
         "ci95": [
-         28.989,
-         31.042
+         27.567,
+         30.291
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 38.795,
+        "value": 37.675,
         "ci95": [
-         36.884,
-         42.401
+         35.852,
+         41.412
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 43.066,
+        "value": 42.244,
         "ci95": [
-         39.682,
-         48.311
+         38.98,
+         46.662
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 57.357,
+        "value": 53.753,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        },
        "max": 74.553
       },
       "net552OnSameDrives": {
-       "p50": 30.218,
-       "p90": 38.856,
-       "p95": 43.127
+       "p50": 28.997,
+       "p90": 37.71,
+       "p95": 42.296
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
        "p95": 0.0
       },
-      "shareUninterruptedEqualsNet": 0.9915,
+      "shareUninterruptedEqualsNet": 0.9883,
       "gridLowerBracket": {
-       "p50": 29.99,
-       "p95": 43.127
+       "p50": 28.786,
+       "p95": 42.142
       },
       "shifted0p5": {
-       "p50": 30.204,
-       "p95": 42.637
+       "p50": 29.007,
+       "p95": 42.158
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 30.108,
-       "p95": 42.192
+       "p50": 28.702,
+       "p95": 41.451
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.3138,
-        "n": 351
+        "p95": 0.2781,
+        "n": 425
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 355
+        "n": 429
        },
        "offPlus": {
-        "p50": 0.1444,
-        "p95": 0.1498,
-        "n": 354
+        "p50": 0.1446,
+        "p95": 0.1501,
+        "n": 428
        },
        "offMinus": {
-        "p50": 0.1443,
-        "p95": 0.1497,
-        "n": 355
+        "p50": 0.1446,
+        "p95": 0.15,
+        "n": 429
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.9944,
-       "noInterp": 0.9832,
-       "deadband": 0.9944
+       "primary": 0.9931,
+       "noInterp": 0.9838,
+       "deadband": 0.9931
       },
       "displayRule": {
        "showCell": true,
@@ -323,150 +323,150 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 355,
-       "nDaysEligible": 66
+       "nEligible": 429,
+       "nDaysEligible": 79
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 43.25,
-       "noInterpP95ShiftKw": 0.3138
+       "noInterpP95": 42.287,
+       "noInterpP95ShiftKw": 0.2781
       }
      }
     },
     "10": {
-     "nDrivesWithSegment": 357,
-     "nDaysWithSegment": 66,
+     "nDrivesWithSegment": 432,
+     "nDaysWithSegment": 79,
      "discharge": {
       "eligibleRunShare": 1.0,
-      "nDrivesWithRun": 357,
-      "nDaysWithRun": 66,
+      "nDrivesWithRun": 432,
+      "nDaysWithRun": 79,
       "uninterrupted": {
        "p50": {
-        "value": 17.314,
+        "value": 16.68,
         "ci95": [
-         16.412,
-         18.552
+         15.961,
+         18.045
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 25.991,
+        "value": 25.532,
         "ci95": [
-         24.739,
-         27.195
+         24.052,
+         26.733
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 27.739,
+        "value": 27.598,
         "ci95": [
-         26.688,
-         28.887
+         26.516,
+         28.648
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 36.806,
+        "value": 35.243,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        },
        "max": 50.495
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 17.314,
+        "value": 16.68,
         "ci95": [
-         16.412,
-         18.552
+         15.961,
+         18.045
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 25.991,
+        "value": 25.532,
         "ci95": [
-         24.739,
-         27.195
+         24.052,
+         26.733
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 27.739,
+        "value": 27.598,
         "ci95": [
-         26.688,
-         28.887
+         26.516,
+         28.648
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 36.806,
+        "value": 35.243,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        },
        "max": 50.495
       },
       "net552OnSameDrives": {
-       "p50": 17.314,
-       "p90": 25.991,
-       "p95": 27.739
+       "p50": 16.68,
+       "p90": 25.532,
+       "p95": 27.598
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
        "p95": 0.0
       },
-      "shareUninterruptedEqualsNet": 0.9608,
+      "shareUninterruptedEqualsNet": 0.9583,
       "gridLowerBracket": {
-       "p50": 17.251,
-       "p95": 27.697
+       "p50": 16.594,
+       "p95": 27.479
       },
       "shifted0p5": {
-       "p50": 17.081,
-       "p95": 27.689
+       "p50": 16.54,
+       "p95": 27.572
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 17.115,
-       "p95": 27.455
+       "p50": 16.532,
+       "p95": 27.156
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.4805,
-        "n": 356
+        "p95": 0.4474,
+        "n": 431
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 357
+        "n": 432
        },
        "offPlus": {
-        "p50": 0.1347,
-        "p95": 0.1409,
-        "n": 357
+        "p50": 0.1348,
+        "p95": 0.1414,
+        "n": 432
        },
        "offMinus": {
-        "p50": 0.1347,
-        "p95": 0.1412,
-        "n": 357
+        "p50": 0.1348,
+        "p95": 0.1416,
+        "n": 432
        }
       },
       "eligibleShareByBracket": {
        "primary": 1.0,
-       "noInterp": 0.9972,
+       "noInterp": 0.9977,
        "deadband": 1.0
       },
       "displayRule": {
@@ -476,147 +476,147 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 357,
-       "nDaysEligible": 66
+       "nEligible": 432,
+       "nDaysEligible": 79
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 27.742,
-       "noInterpP95ShiftKw": 0.4805
+       "noInterpP95": 27.605,
+       "noInterpP95ShiftKw": 0.4474
       }
      },
      "charge": {
-      "eligibleRunShare": 0.93,
-      "nDrivesWithRun": 332,
-      "nDaysWithRun": 66,
+      "eligibleRunShare": 0.9282,
+      "nDrivesWithRun": 401,
+      "nDaysWithRun": 79,
       "uninterrupted": {
        "p50": {
-        "value": 25.843,
+        "value": 25.338,
         "ci95": [
-         25.338,
-         26.479
+         24.343,
+         25.94
         ],
-        "nDrives": 332,
-        "nDays": 66,
+        "nDrives": 401,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 33.583,
+        "value": 32.633,
         "ci95": [
-         31.533,
-         35.764
+         31.301,
+         35.101
         ],
-        "nDrives": 332,
-        "nDays": 66,
+        "nDrives": 401,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 36.991,
+        "value": 36.269,
         "ci95": [
-         34.267,
-         39.504
+         33.468,
+         38.862
         ],
-        "nDrives": 332,
-        "nDays": 66,
+        "nDrives": 401,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 43.128,
+        "value": 42.975,
         "ci95": null,
-        "nDrives": 332,
-        "nDays": 66
+        "nDrives": 401,
+        "nDays": 79
        },
        "max": 66.334
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 25.505,
+        "value": 24.753,
         "ci95": [
-         24.708,
-         26.182
+         23.795,
+         25.655
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 33.267,
+        "value": 31.972,
         "ci95": [
-         31.37,
-         35.407
+         31.104,
+         34.699
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 36.767,
+        "value": 35.874,
         "ci95": [
-         33.751,
-         39.26
+         33.251,
+         38.345
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 43.072,
+        "value": 42.806,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        },
        "max": 66.334
       },
       "net552OnSameDrives": {
-       "p50": 25.843,
-       "p90": 33.583,
-       "p95": 36.991
+       "p50": 25.338,
+       "p90": 32.633,
+       "p95": 36.269
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
        "p95": 0.0
       },
-      "shareUninterruptedEqualsNet": 0.9699,
+      "shareUninterruptedEqualsNet": 0.9676,
       "gridLowerBracket": {
-       "p50": 25.803,
-       "p95": 36.926
+       "p50": 25.299,
+       "p95": 35.981
       },
       "shifted0p5": {
-       "p50": 25.791,
-       "p95": 36.999
+       "p50": 25.289,
+       "p95": 36.274
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 25.722,
-       "p95": 36.48
+       "p50": 25.309,
+       "p95": 35.768
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.2132,
-        "n": 329
+        "p95": 0.1415,
+        "n": 396
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 332
+        "n": 401
        },
        "offPlus": {
-        "p50": 0.144,
-        "p95": 0.1495,
-        "n": 331
+        "p50": 0.1443,
+        "p95": 0.1499,
+        "n": 400
        },
        "offMinus": {
-        "p50": 0.1439,
-        "p95": 0.1493,
-        "n": 332
+        "p50": 0.1443,
+        "p95": 0.1498,
+        "n": 401
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.93,
-       "noInterp": 0.9216,
-       "deadband": 0.93
+       "primary": 0.9282,
+       "noInterp": 0.9167,
+       "deadband": 0.9282
       },
       "displayRule": {
        "showCell": true,
@@ -625,151 +625,300 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 332,
-       "nDaysEligible": 66
+       "nEligible": 401,
+       "nDaysEligible": 79
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 36.833,
-       "noInterpP95ShiftKw": 0.2132
+       "noInterpP95": 36.386,
+       "noInterpP95ShiftKw": 0.1415
       }
      }
     },
     "30": {
-     "nDrivesWithSegment": 357,
-     "nDaysWithSegment": 66,
+     "nDrivesWithSegment": 432,
+     "nDaysWithSegment": 79,
      "discharge": {
-      "eligibleRunShare": 0.9832,
-      "nDrivesWithRun": 351,
-      "nDaysWithRun": 66,
+      "eligibleRunShare": 0.9815,
+      "nDrivesWithRun": 424,
+      "nDaysWithRun": 79,
       "uninterrupted": {
        "p50": {
-        "value": 7.044,
+        "value": 7.084,
         "ci95": [
-         6.254,
-         7.605
+         6.43,
+         7.553
         ],
-        "nDrives": 351,
-        "nDays": 66,
+        "nDrives": 424,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 15.265,
+        "value": 15.234,
         "ci95": [
-         13.072,
-         16.764
+         13.302,
+         16.653
         ],
-        "nDrives": 351,
-        "nDays": 66,
+        "nDrives": 424,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 17.1,
+        "value": 17.165,
         "ci95": [
-         16.333,
-         19.118
+         16.503,
+         18.954
         ],
-        "nDrives": 351,
-        "nDays": 66,
+        "nDrives": 424,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 21.086,
+        "value": 20.651,
         "ci95": null,
-        "nDrives": 351,
-        "nDays": 66
+        "nDrives": 424,
+        "nDays": 79
        },
        "max": 27.941
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 6.979,
+        "value": 6.983,
         "ci95": [
-         6.188,
-         7.555
+         6.3,
+         7.439
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 15.203,
+        "value": 15.159,
         "ci95": [
-         13.038,
-         16.737
+         13.072,
+         16.609
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 17.096,
+        "value": 17.137,
         "ci95": [
-         16.294,
-         19.118
+         16.481,
+         18.951
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 21.057,
+        "value": 20.585,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        },
        "max": 27.941
       },
       "net552OnSameDrives": {
-       "p50": 9.573,
-       "p90": 16.508,
-       "p95": 18.086
+       "p50": 9.411,
+       "p90": 16.454,
+       "p95": 18.011
       },
       "net552MinusUninterrupted": {
-       "p50": 1.2305,
-       "p95": 7.3123
+       "p50": 0.9784,
+       "p95": 7.0547
       },
-      "shareUninterruptedEqualsNet": 0.3675,
+      "shareUninterruptedEqualsNet": 0.3821,
       "gridLowerBracket": {
-       "p50": 7.027,
-       "p95": 17.076
+       "p50": 7.07,
+       "p95": 17.162
       },
       "shifted0p5": {
-       "p50": 6.981,
-       "p95": 17.081
+       "p50": 7.009,
+       "p95": 17.09
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 7.009,
-       "p95": 17.088
+       "p50": 7.064,
+       "p95": 17.105
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.1837,
+        "p95": 0.1947,
+        "n": 422
+       },
+       "deadband": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "n": 424
+       },
+       "offPlus": {
+        "p50": 0.1371,
+        "p95": 0.1439,
+        "n": 424
+       },
+       "offMinus": {
+        "p50": 0.1371,
+        "p95": 0.2968,
+        "n": 423
+       }
+      },
+      "eligibleShareByBracket": {
+       "primary": 0.9815,
+       "noInterp": 0.9769,
+       "deadband": 0.9815
+      },
+      "displayRule": {
+       "showCell": true,
+       "showP50": true,
+       "showP90": true,
+       "showP95": true,
+       "showP99AndMax": true,
+       "lowSupport": false,
+       "nEligible": 424,
+       "nDaysEligible": 79
+      },
+      "bracketTriggered": {
+       "triggered": false,
+       "brackets": [],
+       "noInterpP95": 17.106,
+       "noInterpP95ShiftKw": 0.1947
+      }
+     },
+     "charge": {
+      "eligibleRunShare": 0.8264,
+      "nDrivesWithRun": 357,
+      "nDaysWithRun": 79,
+      "uninterrupted": {
+       "p50": {
+        "value": 17.45,
+        "ci95": [
+         17.12,
+         17.677
+        ],
+        "nDrives": 357,
+        "nDays": 79,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 21.192,
+        "ci95": [
+         20.552,
+         21.625
+        ],
+        "nDrives": 357,
+        "nDays": 79,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 22.487,
+        "ci95": [
+         21.499,
+         23.283
+        ],
+        "nDrives": 357,
+        "nDays": 79,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 25.748,
+        "ci95": null,
+        "nDrives": 357,
+        "nDays": 79
+       },
+       "max": 37.232
+      },
+      "uninterruptedZeroIncluded": {
+       "p50": {
+        "value": 16.599,
+        "ci95": [
+         15.975,
+         17.085
+        ],
+        "nDrives": 432,
+        "nDays": 79,
+        "degenerateReplicateShare": 0.0
+       },
+       "p90": {
+        "value": 20.73,
+        "ci95": [
+         20.135,
+         21.328
+        ],
+        "nDrives": 432,
+        "nDays": 79,
+        "degenerateReplicateShare": 0.0
+       },
+       "p95": {
+        "value": 21.811,
+        "ci95": [
+         21.272,
+         22.804
+        ],
+        "nDrives": 432,
+        "nDays": 79,
+        "degenerateReplicateShare": 0.0
+       },
+       "p99": {
+        "value": 25.079,
+        "ci95": null,
+        "nDrives": 432,
+        "nDays": 79
+       },
+       "max": 37.232
+      },
+      "net552OnSameDrives": {
+       "p50": 17.817,
+       "p90": 21.492,
+       "p95": 23.185
+      },
+      "net552MinusUninterrupted": {
+       "p50": 0.0,
+       "p95": 5.623
+      },
+      "shareUninterruptedEqualsNet": 0.8039,
+      "gridLowerBracket": {
+       "p50": 17.434,
+       "p95": 22.468
+      },
+      "shifted0p5": {
+       "p50": 17.44,
+       "p95": 22.457
+      },
+      "runsWithExactButNoGridStart": 0,
+      "exposure600s": {
+       "p50": 17.45,
+       "p95": 22.487
+      },
+      "nearZeroSensitivity": {
+       "noInterp": {
+        "p50": 0.0,
+        "p95": 0.0544,
         "n": 350
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 351
+        "n": 357
        },
        "offPlus": {
-        "p50": 0.137,
-        "p95": 0.1426,
-        "n": 351
+        "p50": 0.1429,
+        "p95": 0.1484,
+        "n": 356
        },
        "offMinus": {
-        "p50": 0.1371,
-        "p95": 0.6054,
-        "n": 351
+        "p50": 0.1429,
+        "p95": 0.1484,
+        "n": 357
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.9832,
-       "noInterp": 0.9804,
-       "deadband": 0.9832
+       "primary": 0.8264,
+       "noInterp": 0.8102,
+       "deadband": 0.8264
       },
       "displayRule": {
        "showCell": true,
@@ -778,300 +927,151 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 351,
-       "nDaysEligible": 66
+       "nEligible": 357,
+       "nDaysEligible": 79
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 17.101,
-       "noInterpP95ShiftKw": 0.1837
-      }
-     },
-     "charge": {
-      "eligibleRunShare": 0.8207,
-      "nDrivesWithRun": 293,
-      "nDaysWithRun": 66,
-      "uninterrupted": {
-       "p50": {
-        "value": 17.484,
-        "ci95": [
-         17.141,
-         17.841
-        ],
-        "nDrives": 293,
-        "nDays": 66,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 21.217,
-        "ci95": [
-         20.588,
-         21.908
-        ],
-        "nDrives": 293,
-        "nDays": 66,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 22.542,
-        "ci95": [
-         21.499,
-         23.295
-        ],
-        "nDrives": 293,
-        "nDays": 66,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 24.117,
-        "ci95": null,
-        "nDrives": 293,
-        "nDays": 66
-       },
-       "max": 37.232
-      },
-      "uninterruptedZeroIncluded": {
-       "p50": {
-        "value": 16.832,
-        "ci95": [
-         16.088,
-         17.142
-        ],
-        "nDrives": 357,
-        "nDays": 66,
-        "degenerateReplicateShare": 0.0
-       },
-       "p90": {
-        "value": 20.845,
-        "ci95": [
-         20.232,
-         21.479
-        ],
-        "nDrives": 357,
-        "nDays": 66,
-        "degenerateReplicateShare": 0.0
-       },
-       "p95": {
-        "value": 22.168,
-        "ci95": [
-         21.261,
-         22.808
-        ],
-        "nDrives": 357,
-        "nDays": 66,
-        "degenerateReplicateShare": 0.0
-       },
-       "p99": {
-        "value": 23.92,
-        "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
-       },
-       "max": 37.232
-      },
-      "net552OnSameDrives": {
-       "p50": 18.008,
-       "p90": 21.615,
-       "p95": 23.299
-      },
-      "net552MinusUninterrupted": {
-       "p50": 0.0,
-       "p95": 5.6409
-      },
-      "shareUninterruptedEqualsNet": 0.7884,
-      "gridLowerBracket": {
-       "p50": 17.457,
-       "p95": 22.534
-      },
-      "shifted0p5": {
-       "p50": 17.473,
-       "p95": 22.538
-      },
-      "runsWithExactButNoGridStart": 0,
-      "exposure600s": {
-       "p50": 17.484,
-       "p95": 22.542
-      },
-      "nearZeroSensitivity": {
-       "noInterp": {
-        "p50": 0.0,
-        "p95": 0.0583,
-        "n": 287
-       },
-       "deadband": {
-        "p50": 0.0,
-        "p95": 0.0,
-        "n": 293
-       },
-       "offPlus": {
-        "p50": 0.1426,
-        "p95": 0.1478,
-        "n": 292
-       },
-       "offMinus": {
-        "p50": 0.1425,
-        "p95": 0.1477,
-        "n": 293
-       }
-      },
-      "eligibleShareByBracket": {
-       "primary": 0.8207,
-       "noInterp": 0.8039,
-       "deadband": 0.8207
-      },
-      "displayRule": {
-       "showCell": true,
-       "showP50": true,
-       "showP90": true,
-       "showP95": true,
-       "showP99AndMax": true,
-       "lowSupport": false,
-       "nEligible": 293,
-       "nDaysEligible": 66
-      },
-      "bracketTriggered": {
-       "triggered": false,
-       "brackets": [],
-       "noInterpP95": 22.561,
-       "noInterpP95ShiftKw": 0.0583
+       "noInterpP95": 22.5,
+       "noInterpP95ShiftKw": 0.0544
       }
      }
     },
     "60": {
-     "nDrivesWithSegment": 357,
-     "nDaysWithSegment": 66,
+     "nDrivesWithSegment": 432,
+     "nDaysWithSegment": 79,
      "discharge": {
-      "eligibleRunShare": 0.7171,
-      "nDrivesWithRun": 256,
-      "nDaysWithRun": 66,
+      "eligibleRunShare": 0.713,
+      "nDrivesWithRun": 308,
+      "nDaysWithRun": 79,
       "uninterrupted": {
        "p50": {
-        "value": 3.418,
+        "value": 3.461,
         "ci95": [
-         3.032,
-         3.811
+         3.135,
+         3.778
         ],
-        "nDrives": 256,
-        "nDays": 66,
+        "nDrives": 308,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 7.645,
+        "value": 7.541,
         "ci95": [
-         5.973,
-         8.561
+         6.12,
+         8.311
         ],
-        "nDrives": 256,
-        "nDays": 66,
+        "nDrives": 308,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 9.162,
+        "value": 9.018,
         "ci95": [
-         7.991,
-         10.408
+         8.047,
+         10.191
         ],
-        "nDrives": 256,
-        "nDays": 66,
+        "nDrives": 308,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 12.467,
+        "value": 12.323,
         "ci95": null,
-        "nDrives": 256,
-        "nDays": 66
+        "nDrives": 308,
+        "nDays": 79
        },
        "max": 15.801
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 2.36,
+        "value": 2.332,
         "ci95": [
-         2.038,
-         2.74
+         2.037,
+         2.596
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 6.201,
+        "value": 6.185,
         "ci95": [
-         4.815,
-         7.833
+         5.099,
+         7.536
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 8.309,
+        "value": 8.21,
         "ci95": [
-         7.185,
-         9.602
+         7.21,
+         9.208
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 11.904,
+        "value": 11.287,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        },
        "max": 15.801
       },
       "net552OnSameDrives": {
-       "p50": 7.167,
-       "p90": 11.208,
-       "p95": 12.738
+       "p50": 7.112,
+       "p90": 11.176,
+       "p95": 12.459
       },
       "net552MinusUninterrupted": {
-       "p50": 3.1554,
-       "p95": 7.8711
+       "p50": 3.0694,
+       "p95": 7.9376
       },
-      "shareUninterruptedEqualsNet": 0.0742,
+      "shareUninterruptedEqualsNet": 0.0909,
       "gridLowerBracket": {
-       "p50": 3.41,
-       "p95": 9.153
+       "p50": 3.459,
+       "p95": 9.01
       },
       "shifted0p5": {
-       "p50": 3.399,
-       "p95": 9.113
+       "p50": 3.406,
+       "p95": 9.012
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 3.418,
-       "p95": 9.162
+       "p50": 3.461,
+       "p95": 9.018
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.0569,
-        "n": 256
+        "p95": 0.0521,
+        "n": 307
        },
        "deadband": {
         "p50": 0.0,
-        "p95": 0.0015,
-        "n": 256
+        "p95": 0.0,
+        "n": 308
        },
        "offPlus": {
-        "p50": 0.1382,
-        "p95": 0.1441,
-        "n": 256
+        "p50": 0.1383,
+        "p95": 0.1445,
+        "n": 308
        },
        "offMinus": {
-        "p50": 0.1382,
-        "p95": 0.1442,
-        "n": 251
+        "p50": 0.1383,
+        "p95": 0.1444,
+        "n": 302
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.7171,
-       "noInterp": 0.7171,
-       "deadband": 0.7199
+       "primary": 0.713,
+       "noInterp": 0.7106,
+       "deadband": 0.7153
       },
       "displayRule": {
        "showCell": true,
@@ -1080,205 +1080,209 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 256,
-       "nDaysEligible": 66
+       "nEligible": 308,
+       "nDaysEligible": 79
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 9.146,
-       "noInterpP95ShiftKw": 0.0569
+       "noInterpP95": 9.036,
+       "noInterpP95ShiftKw": 0.0521
       }
      },
      "charge": {
-      "eligibleRunShare": 0.493,
-      "nDrivesWithRun": 176,
-      "nDaysWithRun": 63,
+      "eligibleRunShare": 0.5255,
+      "nDrivesWithRun": 227,
+      "nDaysWithRun": 76,
       "uninterrupted": {
        "p50": {
-        "value": 13.814,
+        "value": 13.641,
         "ci95": [
-         13.27,
-         14.642
+         13.243,
+         14.178
         ],
-        "nDrives": 176,
-        "nDays": 63,
+        "nDrives": 227,
+        "nDays": 76,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 18.026,
+        "value": 17.935,
         "ci95": [
-         17.328,
-         18.378
+         17.176,
+         18.276
         ],
-        "nDrives": 176,
-        "nDays": 63,
+        "nDrives": 227,
+        "nDays": 76,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 18.491,
+        "value": 18.494,
         "ci95": [
-         18.044,
-         19.527
+         18.047,
+         18.945
         ],
-        "nDrives": 176,
-        "nDays": 63,
+        "nDrives": 227,
+        "nDays": 76,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 20.107,
+        "value": 19.986,
         "ci95": null,
-        "nDrives": 176,
-        "nDays": 63
+        "nDrives": 227,
+        "nDays": 76
        },
        "max": 20.437
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 0.0,
+        "value": 5.592,
         "ci95": [
          0.0,
-         6.946
+         7.864
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 16.728,
+        "value": 16.71,
         "ci95": [
-         16.255,
-         17.423
+         16.189,
+         17.185
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 18.022,
+        "value": 18.003,
         "ci95": [
-         17.225,
-         18.394
+         17.227,
+         18.373
         ],
-        "nDrives": 357,
-        "nDays": 66,
+        "nDrives": 432,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 19.608,
+        "value": 19.345,
         "ci95": null,
-        "nDrives": 357,
-        "nDays": 66
+        "nDrives": 432,
+        "nDays": 79
        },
        "max": 20.437
       },
       "net552OnSameDrives": {
-       "p50": 14.992,
-       "p90": 18.056,
-       "p95": 18.56
+       "p50": 14.846,
+       "p90": 18.042,
+       "p95": 18.655
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
-       "p95": 7.5438
+       "p95": 7.7784
       },
-      "shareUninterruptedEqualsNet": 0.6307,
+      "shareUninterruptedEqualsNet": 0.652,
       "gridLowerBracket": {
-       "p50": 13.813,
-       "p95": 18.49
+       "p50": 13.595,
+       "p95": 18.481
       },
       "shifted0p5": {
-       "p50": 13.785,
-       "p95": 18.489
+       "p50": 13.641,
+       "p95": 18.488
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 13.814,
-       "p95": 18.491
+       "p50": 13.641,
+       "p95": 18.494
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.0406,
-        "n": 171
+        "p95": 0.0384,
+        "n": 222
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 176
+        "n": 227
        },
        "offPlus": {
-        "p50": 0.1428,
-        "p95": 0.1475,
-        "n": 172
+        "p50": 0.1434,
+        "p95": 0.1481,
+        "n": 223
        },
        "offMinus": {
-        "p50": 0.1426,
-        "p95": 0.1473,
-        "n": 176
+        "p50": 0.1432,
+        "p95": 0.1478,
+        "n": 227
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.493,
-       "noInterp": 0.479,
-       "deadband": 0.493
+       "primary": 0.5255,
+       "noInterp": 0.5139,
+       "deadband": 0.5255
       },
       "displayRule": {
        "showCell": true,
        "showP50": true,
        "showP90": true,
        "showP95": true,
-       "showP99AndMax": false,
-       "lowSupport": true,
-       "nEligible": 176,
-       "nDaysEligible": 63
+       "showP99AndMax": true,
+       "lowSupport": false,
+       "nEligible": 227,
+       "nDaysEligible": 76
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 18.496,
-       "noInterpP95ShiftKw": 0.0406
+       "noInterpP95": 18.497,
+       "noInterpP95ShiftKw": 0.0384
       }
      }
     },
     "120": {
-     "nDrivesWithSegment": 355,
-     "nDaysWithSegment": 66,
+     "nDrivesWithSegment": 430,
+     "nDaysWithSegment": 79,
      "discharge": {
-      "eligibleRunShare": 0.2676,
-      "nDrivesWithRun": 95,
-      "nDaysWithRun": 49,
+      "eligibleRunShare": 0.2512,
+      "nDrivesWithRun": 108,
+      "nDaysWithRun": 57,
       "uninterrupted": {
        "p50": {
-        "value": 2.005,
+        "value": 2.04,
         "ci95": [
-         1.64,
+         1.68,
          2.428
         ],
-        "nDrives": 95,
-        "nDays": 49,
+        "nDrives": 108,
+        "nDays": 57,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 3.203,
+        "value": 3.205,
         "ci95": [
-         3.134,
-         3.563
+         3.137,
+         3.468
         ],
-        "nDrives": 95,
-        "nDays": 49,
+        "nDrives": 108,
+        "nDays": 57,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 3.577,
-        "ci95": null,
-        "nDrives": 95,
-        "nDays": 49
+        "value": 3.512,
+        "ci95": [
+         3.204,
+         4.751
+        ],
+        "nDrives": 108,
+        "nDays": 57,
+        "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 4.816,
+        "value": 4.791,
         "ci95": null,
-        "nDrives": 95,
-        "nDays": 49
+        "nDrives": 108,
+        "nDays": 57
        },
        "max": 5.156
       },
@@ -1289,87 +1293,87 @@
          0.0,
          0.0
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 2.502,
+        "value": 2.413,
         "ci95": [
-         1.937,
-         2.944
+         1.909,
+         2.897
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 3.114,
+        "value": 3.021,
         "ci95": [
-         2.865,
+         2.883,
          3.187
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 3.873,
+        "value": 3.633,
         "ci95": null,
-        "nDrives": 355,
-        "nDays": 66
+        "nDrives": 430,
+        "nDays": 79
        },
        "max": 5.156
       },
       "net552OnSameDrives": {
-       "p50": 5.326,
-       "p90": 7.078,
-       "p95": 7.62
+       "p50": 5.297,
+       "p90": 7.087,
+       "p95": 7.542
       },
       "net552MinusUninterrupted": {
-       "p50": 2.8421,
-       "p95": 5.7024
+       "p50": 2.836,
+       "p95": 5.6519
       },
-      "shareUninterruptedEqualsNet": 0.0421,
+      "shareUninterruptedEqualsNet": 0.0556,
       "gridLowerBracket": {
-       "p50": 2.005,
-       "p95": 3.571
+       "p50": 2.04,
+       "p95": 3.51
       },
       "shifted0p5": {
-       "p50": 2.022,
-       "p95": 3.557
+       "p50": 2.04,
+       "p95": 3.514
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 1.988,
-       "p95": 3.577
+       "p50": 1.997,
+       "p95": 3.512
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.032,
-        "n": 93
+        "p95": 0.0309,
+        "n": 106
        },
        "deadband": {
         "p50": 0.0,
-        "p95": 0.0034,
-        "n": 95
+        "p95": 0.0026,
+        "n": 108
        },
        "offPlus": {
-        "p50": 0.1384,
-        "p95": 0.1729,
-        "n": 95
+        "p50": 0.1387,
+        "p95": 0.156,
+        "n": 108
        },
        "offMinus": {
-        "p50": 0.1381,
-        "p95": 0.1454,
-        "n": 91
+        "p50": 0.1383,
+        "p95": 0.1455,
+        "n": 104
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.2676,
-       "noInterp": 0.262,
-       "deadband": 0.2676
+       "primary": 0.2512,
+       "noInterp": 0.2465,
+       "deadband": 0.2512
       },
       "displayRule": {
        "showCell": true,
@@ -1378,48 +1382,52 @@
        "showP95": true,
        "showP99AndMax": false,
        "lowSupport": true,
-       "nEligible": 95,
-       "nDaysEligible": 49
+       "nEligible": 108,
+       "nDaysEligible": 57
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 3.577,
-       "noInterpP95ShiftKw": 0.032
+       "noInterpP95": 3.519,
+       "noInterpP95ShiftKw": 0.0309
       }
      },
      "charge": {
-      "eligibleRunShare": 0.1352,
-      "nDrivesWithRun": 48,
-      "nDaysWithRun": 29,
+      "eligibleRunShare": 0.1558,
+      "nDrivesWithRun": 67,
+      "nDaysWithRun": 39,
       "uninterrupted": {
        "p50": {
-        "value": 8.148,
+        "value": 7.662,
         "ci95": [
-         6.093,
-         12.261
+         6.919,
+         10.992
         ],
-        "nDrives": 48,
-        "nDays": 29,
+        "nDrives": 67,
+        "nDays": 39,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 15.042,
-        "ci95": null,
-        "nDrives": 48,
-        "nDays": 29
+        "value": 14.8,
+        "ci95": [
+         13.735,
+         15.654
+        ],
+        "nDrives": 67,
+        "nDays": 39,
+        "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 15.736,
+        "value": 15.631,
         "ci95": null,
-        "nDrives": 48,
-        "nDays": 29
+        "nDrives": 67,
+        "nDays": 39
        },
        "p99": {
-        "value": 17.035,
+        "value": 16.992,
         "ci95": null,
-        "nDrives": 48,
-        "nDays": 29
+        "nDrives": 67,
+        "nDays": 39
        },
        "max": 17.143
       },
@@ -1430,87 +1438,87 @@
          0.0,
          0.0
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 5.413,
+        "value": 6.62,
         "ci95": [
-         0.0,
-         7.224
+         4.815,
+         7.8
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 12.276,
+        "value": 12.288,
         "ci95": [
-         7.027,
-         13.5
+         9.013,
+         13.123
         ],
-        "nDrives": 355,
-        "nDays": 66,
+        "nDrives": 430,
+        "nDays": 79,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 15.436,
+        "value": 15.482,
         "ci95": null,
-        "nDrives": 355,
-        "nDays": 66
+        "nDrives": 430,
+        "nDays": 79
        },
        "max": 17.143
       },
       "net552OnSameDrives": {
-       "p50": 12.281,
-       "p90": 15.222,
-       "p95": 15.736
+       "p50": 10.573,
+       "p90": 15.056,
+       "p95": 15.631
       },
       "net552MinusUninterrupted": {
-       "p50": 0.0082,
-       "p95": 6.1959
+       "p50": 0.0,
+       "p95": 5.1464
       },
-      "shareUninterruptedEqualsNet": 0.5,
+      "shareUninterruptedEqualsNet": 0.5075,
       "gridLowerBracket": {
-       "p50": 8.147,
-       "p95": 15.733
+       "p50": 7.662,
+       "p95": 15.63
       },
       "shifted0p5": {
        "p50": 8.914,
-       "p95": 15.734
+       "p95": 15.63
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 8.148,
-       "p95": 15.736
+       "p50": 7.662,
+       "p95": 15.631
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.0166,
-        "n": 46
+        "p95": 0.0287,
+        "n": 64
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 48
+        "n": 67
        },
        "offPlus": {
-        "p50": 0.1434,
-        "p95": 0.1456,
-        "n": 43
+        "p50": 0.144,
+        "p95": 0.1472,
+        "n": 62
        },
        "offMinus": {
-        "p50": 0.1435,
-        "p95": 0.1456,
-        "n": 48
+        "p50": 0.144,
+        "p95": 0.1468,
+        "n": 67
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.1352,
-       "noInterp": 0.1296,
-       "deadband": 0.138
+       "primary": 0.1558,
+       "noInterp": 0.1488,
+       "deadband": 0.1581
       },
       "displayRule": {
        "showCell": true,
@@ -1519,35 +1527,35 @@
        "showP95": true,
        "showP99AndMax": false,
        "lowSupport": true,
-       "nEligible": 48,
-       "nDaysEligible": 29
+       "nEligible": 67,
+       "nDaysEligible": 39
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 15.749,
-       "noInterpP95ShiftKw": 0.0166
+       "noInterpP95": 15.642,
+       "noInterpP95ShiftKw": 0.0287
       }
      }
     }
    },
    "runSeconds": {
     "dis": {
-     "median": 3.85,
-     "p95": 39.09,
-     "n": 20860
+     "median": 3.78,
+     "p95": 38.87,
+     "n": 24189
     },
     "chg": {
-     "median": 2.59,
-     "p95": 25.51,
-     "n": 20614
+     "median": 2.61,
+     "p95": 25.79,
+     "n": 23897
     }
    },
    "runEndBracket": {
     "5": {
      "discharge": {
-      "nDrivesWithSegment": 357,
-      "nPaired": 357,
+      "nDrivesWithSegment": 432,
+      "nPaired": 432,
       "upperOnlyDrives": 0,
       "eligibleShare": {
        "noInterp": 1.0,
@@ -1555,179 +1563,179 @@
        "upper": 1.0
       },
       "upperPaired": {
-       "p50": 22.59,
-       "p95": 33.781
+       "p50": 21.935,
+       "p95": 32.729
       },
       "primaryPaired": {
-       "p50": 22.59,
-       "p95": 33.781
+       "p50": 21.935,
+       "p95": 32.729
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.011
+       "p95": 0.009
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.08
+       "p95": 0.034
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 0.527
+       "p95": 0.507
       },
       "triggers": []
      },
      "charge": {
-      "nDrivesWithSegment": 357,
-      "nPaired": 355,
+      "nDrivesWithSegment": 432,
+      "nPaired": 429,
       "upperOnlyDrives": 2,
       "eligibleShare": {
-       "noInterp": 0.9832,
-       "primary": 0.9944,
-       "upper": 1.0
+       "noInterp": 0.9838,
+       "primary": 0.9931,
+       "upper": 0.9977
       },
       "upperPaired": {
-       "p50": 30.218,
-       "p95": 43.127
+       "p50": 28.997,
+       "p95": 42.297
       },
       "primaryPaired": {
-       "p50": 30.218,
-       "p95": 43.127
+       "p50": 28.997,
+       "p95": 42.296
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.04
+       "p95": 0.038
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.314
+       "p95": 0.278
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 0.773
+       "p95": 0.74
       },
       "triggers": []
      }
     },
     "10": {
      "discharge": {
-      "nDrivesWithSegment": 357,
-      "nPaired": 357,
+      "nDrivesWithSegment": 432,
+      "nPaired": 432,
       "upperOnlyDrives": 0,
       "eligibleShare": {
-       "noInterp": 0.9972,
+       "noInterp": 0.9977,
        "primary": 1.0,
        "upper": 1.0
       },
       "upperPaired": {
-       "p50": 17.314,
-       "p95": 27.739
+       "p50": 16.68,
+       "p95": 27.598
       },
       "primaryPaired": {
-       "p50": 17.314,
-       "p95": 27.739
+       "p50": 16.68,
+       "p95": 27.598
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.076
+       "p95": 0.073
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.481
+       "p95": 0.447
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 0.549
+       "p95": 0.523
       },
       "triggers": []
      },
      "charge": {
-      "nDrivesWithSegment": 357,
-      "nPaired": 332,
-      "upperOnlyDrives": 4,
+      "nDrivesWithSegment": 432,
+      "nPaired": 401,
+      "upperOnlyDrives": 5,
       "eligibleShare": {
-       "noInterp": 0.9216,
-       "primary": 0.93,
-       "upper": 0.9412
+       "noInterp": 0.9167,
+       "primary": 0.9282,
+       "upper": 0.9398
       },
       "upperPaired": {
-       "p50": 25.843,
-       "p95": 36.991
+       "p50": 25.338,
+       "p95": 36.269
       },
       "primaryPaired": {
-       "p50": 25.843,
-       "p95": 36.991
+       "p50": 25.338,
+       "p95": 36.269
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.027
+       "p95": 0.026
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.213
+       "p95": 0.141
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 0.685
+       "p95": 0.63
       },
       "triggers": []
      }
     },
     "30": {
      "discharge": {
-      "nDrivesWithSegment": 357,
-      "nPaired": 351,
+      "nDrivesWithSegment": 432,
+      "nPaired": 424,
       "upperOnlyDrives": 0,
       "eligibleShare": {
-       "noInterp": 0.9804,
-       "primary": 0.9832,
-       "upper": 0.9832
+       "noInterp": 0.9769,
+       "primary": 0.9815,
+       "upper": 0.9815
       },
       "upperPaired": {
-       "p50": 7.118,
-       "p95": 17.1
+       "p50": 7.131,
+       "p95": 17.165
       },
       "primaryPaired": {
-       "p50": 7.044,
-       "p95": 17.1
+       "p50": 7.084,
+       "p95": 17.165
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.066
+       "p95": 0.062
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.184
+       "p95": 0.195
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 0.176
+       "p95": 0.182
       },
       "triggers": []
      },
      "charge": {
-      "nDrivesWithSegment": 357,
-      "nPaired": 293,
+      "nDrivesWithSegment": 432,
+      "nPaired": 357,
       "upperOnlyDrives": 4,
       "eligibleShare": {
-       "noInterp": 0.8039,
-       "primary": 0.8207,
-       "upper": 0.8319
+       "noInterp": 0.8102,
+       "primary": 0.8264,
+       "upper": 0.8356
       },
       "upperPaired": {
-       "p50": 17.509,
-       "p95": 22.542
+       "p50": 17.465,
+       "p95": 22.487
       },
       "primaryPaired": {
-       "p50": 17.484,
-       "p95": 22.542
+       "p50": 17.45,
+       "p95": 22.487
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.015
+       "p95": 0.014
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.058
+       "p95": 0.054
       },
       "holdMinusUpper": {
        "p50": 0.0,
@@ -1738,128 +1746,128 @@
     },
     "60": {
      "discharge": {
-      "nDrivesWithSegment": 357,
-      "nPaired": 256,
+      "nDrivesWithSegment": 432,
+      "nPaired": 308,
       "upperOnlyDrives": 1,
       "eligibleShare": {
-       "noInterp": 0.7171,
-       "primary": 0.7171,
-       "upper": 0.7199
+       "noInterp": 0.7106,
+       "primary": 0.713,
+       "upper": 0.7153
       },
       "upperPaired": {
-       "p50": 3.461,
-       "p95": 9.29
+       "p50": 3.503,
+       "p95": 9.178
       },
       "primaryPaired": {
-       "p50": 3.418,
-       "p95": 9.162
+       "p50": 3.461,
+       "p95": 9.018
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.022
+       "p95": 0.021
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.057
+       "p95": 0.052
       },
       "holdMinusUpper": {
-       "p50": 0.006,
-       "p95": 0.095
+       "p50": 0.004,
+       "p95": 0.089
       },
       "triggers": []
      },
      "charge": {
-      "nDrivesWithSegment": 357,
-      "nPaired": 176,
-      "upperOnlyDrives": 6,
+      "nDrivesWithSegment": 432,
+      "nPaired": 227,
+      "upperOnlyDrives": 7,
       "eligibleShare": {
-       "noInterp": 0.479,
-       "primary": 0.493,
-       "upper": 0.5098
+       "noInterp": 0.5139,
+       "primary": 0.5255,
+       "upper": 0.5417
       },
       "upperPaired": {
-       "p50": 13.814,
-       "p95": 18.491
+       "p50": 13.649,
+       "p95": 18.494
       },
       "primaryPaired": {
-       "p50": 13.814,
-       "p95": 18.491
+       "p50": 13.641,
+       "p95": 18.494
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.011
+       "p95": 0.009
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.041
+       "p95": 0.038
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 0.087
+       "p95": 0.084
       },
       "triggers": []
      }
     },
     "120": {
      "discharge": {
-      "nDrivesWithSegment": 355,
-      "nPaired": 95,
+      "nDrivesWithSegment": 430,
+      "nPaired": 108,
       "upperOnlyDrives": 2,
       "eligibleShare": {
-       "noInterp": 0.262,
-       "primary": 0.2676,
-       "upper": 0.2732
+       "noInterp": 0.2465,
+       "primary": 0.2512,
+       "upper": 0.2558
       },
       "upperPaired": {
-       "p50": 2.005,
-       "p95": 3.58
+       "p50": 2.04,
+       "p95": 3.513
       },
       "primaryPaired": {
-       "p50": 2.005,
-       "p95": 3.577
+       "p50": 2.04,
+       "p95": 3.512
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.014
+       "p95": 0.013
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.032
+       "p95": 0.031
       },
       "holdMinusUpper": {
        "p50": 0.001,
-       "p95": 0.048
+       "p95": 0.046
       },
       "triggers": []
      },
      "charge": {
-      "nDrivesWithSegment": 355,
-      "nPaired": 48,
+      "nDrivesWithSegment": 430,
+      "nPaired": 67,
       "upperOnlyDrives": 3,
       "eligibleShare": {
-       "noInterp": 0.1296,
-       "primary": 0.1352,
-       "upper": 0.1437
+       "noInterp": 0.1488,
+       "primary": 0.1558,
+       "upper": 0.1628
       },
       "upperPaired": {
-       "p50": 8.148,
-       "p95": 15.736
+       "p50": 7.673,
+       "p95": 15.631
       },
       "primaryPaired": {
-       "p50": 8.148,
-       "p95": 15.736
+       "p50": 7.662,
+       "p95": 15.631
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.004
+       "p95": 0.007
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.017
+       "p95": 0.029
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 0.035
+       "p95": 0.05
       },
       "triggers": []
      }
@@ -1871,9 +1879,9 @@
       "shareByW": {
        "5": 1.0,
        "10": 1.0,
-       "30": 0.9832,
-       "60": 0.7171,
-       "120": 0.2676
+       "30": 0.9815,
+       "60": 0.713,
+       "120": 0.2512
       },
       "firstWBelow50": 120,
       "monotoneInW": true
@@ -1881,10 +1889,10 @@
      "noInterp": {
       "shareByW": {
        "5": 1.0,
-       "10": 0.9972,
-       "30": 0.9804,
-       "60": 0.7171,
-       "120": 0.262
+       "10": 0.9977,
+       "30": 0.9769,
+       "60": 0.7106,
+       "120": 0.2465
       },
       "firstWBelow50": 120,
       "monotoneInW": true
@@ -1893,9 +1901,9 @@
       "shareByW": {
        "5": 1.0,
        "10": 1.0,
-       "30": 0.9832,
-       "60": 0.7199,
-       "120": 0.2676
+       "30": 0.9815,
+       "60": 0.7153,
+       "120": 0.2512
       },
       "firstWBelow50": 120,
       "monotoneInW": true
@@ -1904,9 +1912,9 @@
       "shareByW": {
        "5": 1.0,
        "10": 1.0,
-       "30": 0.9832,
-       "60": 0.7199,
-       "120": 0.2732
+       "30": 0.9815,
+       "60": 0.7153,
+       "120": 0.2558
       },
       "firstWBelow50": 120
      },
@@ -1916,145 +1924,145 @@
     "charge": {
      "primary": {
       "shareByW": {
-       "5": 0.9944,
-       "10": 0.93,
-       "30": 0.8207,
-       "60": 0.493,
-       "120": 0.1352
+       "5": 0.9931,
+       "10": 0.9282,
+       "30": 0.8264,
+       "60": 0.5255,
+       "120": 0.1558
       },
-      "firstWBelow50": 60,
+      "firstWBelow50": 120,
       "monotoneInW": true
      },
      "noInterp": {
       "shareByW": {
-       "5": 0.9832,
-       "10": 0.9216,
-       "30": 0.8039,
-       "60": 0.479,
-       "120": 0.1296
+       "5": 0.9838,
+       "10": 0.9167,
+       "30": 0.8102,
+       "60": 0.5139,
+       "120": 0.1488
       },
-      "firstWBelow50": 60,
+      "firstWBelow50": 120,
       "monotoneInW": true
      },
      "deadband": {
       "shareByW": {
-       "5": 0.9944,
-       "10": 0.93,
-       "30": 0.8207,
-       "60": 0.493,
-       "120": 0.138
+       "5": 0.9931,
+       "10": 0.9282,
+       "30": 0.8264,
+       "60": 0.5255,
+       "120": 0.1581
       },
-      "firstWBelow50": 60,
+      "firstWBelow50": 120,
       "monotoneInW": true
      },
      "upper": {
       "shareByW": {
-       "5": 1.0,
-       "10": 0.9412,
-       "30": 0.8319,
-       "60": 0.5098,
-       "120": 0.1437
+       "5": 0.9977,
+       "10": 0.9398,
+       "30": 0.8356,
+       "60": 0.5417,
+       "120": 0.1628
       },
       "firstWBelow50": 120
      },
-     "bracketsDiffer": true,
+     "bracketsDiffer": false,
      "denominator": "drives with a supported segment of at least W seconds (shrinks with W)"
     }
    }
   },
   "slow": {
-   "nDrives": 423,
-   "nDays": 89,
+   "nDrives": 430,
+   "nDays": 94,
    "byW": {
     "5": {
-     "nDrivesWithSegment": 423,
-     "nDaysWithSegment": 89,
+     "nDrivesWithSegment": 430,
+     "nDaysWithSegment": 94,
      "discharge": {
       "eligibleRunShare": 1.0,
-      "nDrivesWithRun": 423,
-      "nDaysWithRun": 89,
+      "nDrivesWithRun": 430,
+      "nDaysWithRun": 94,
       "uninterrupted": {
        "p50": {
-        "value": 24.969,
+        "value": 24.74,
         "ci95": [
-         23.569,
-         26.553
+         23.528,
+         26.454
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 34.876,
+        "value": 34.842,
         "ci95": [
-         33.375,
-         36.391
+         33.309,
+         36.342
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 37.422,
+        "value": 37.386,
         "ci95": [
-         35.828,
-         39.685
+         35.808,
+         39.469
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 49.426,
+        "value": 49.414,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 58.877
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 24.969,
+        "value": 24.74,
         "ci95": [
-         23.569,
-         26.553
+         23.528,
+         26.454
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 34.876,
+        "value": 34.842,
         "ci95": [
-         33.375,
-         36.391
+         33.309,
+         36.342
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 37.422,
+        "value": 37.386,
         "ci95": [
-         35.828,
-         39.685
+         35.808,
+         39.469
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 49.426,
+        "value": 49.414,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 58.877
       },
       "net552OnSameDrives": {
-       "p50": 24.969,
-       "p90": 34.895,
-       "p95": 37.495
+       "p50": 24.74,
+       "p90": 34.887,
+       "p95": 37.471
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
@@ -2062,38 +2070,38 @@
       },
       "shareUninterruptedEqualsNet": 0.9953,
       "gridLowerBracket": {
-       "p50": 24.702,
-       "p95": 37.297
+       "p50": 24.639,
+       "p95": 37.284
       },
       "shifted0p5": {
-       "p50": 24.868,
-       "p95": 37.102
+       "p50": 24.672,
+       "p95": 37.077
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 24.654,
-       "p95": 36.038
+       "p50": 24.592,
+       "p95": 35.928
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 1.2488,
-        "n": 423
+        "p95": 1.2324,
+        "n": 430
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 423
+        "n": 430
        },
        "offPlus": {
         "p50": 0.1353,
         "p95": 0.1402,
-        "n": 423
+        "n": 430
        },
        "offMinus": {
         "p50": 0.1353,
         "p95": 0.1402,
-        "n": 423
+        "n": 430
        }
       },
       "eligibleShareByBracket": {
@@ -2108,146 +2116,146 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 423,
-       "nDaysEligible": 89
+       "nEligible": 430,
+       "nDaysEligible": 94
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 36.625,
-       "noInterpP95ShiftKw": 1.2488
+       "noInterpP95": 36.589,
+       "noInterpP95ShiftKw": 1.2324
       }
      },
      "charge": {
       "eligibleRunShare": 1.0,
-      "nDrivesWithRun": 423,
-      "nDaysWithRun": 89,
+      "nDrivesWithRun": 430,
+      "nDaysWithRun": 94,
       "uninterrupted": {
        "p50": {
-        "value": 32.223,
+        "value": 31.924,
         "ci95": [
-         30.314,
-         33.542
+         30.278,
+         33.5
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 50.159,
+        "value": 50.082,
         "ci95": [
-         42.489,
-         53.812
+         42.438,
+         53.365
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 56.778,
+        "value": 56.714,
         "ci95": [
          51.761,
-         60.451
+         60.282
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 66.602,
+        "value": 66.575,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 71.366
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 32.223,
+        "value": 31.924,
         "ci95": [
-         30.314,
-         33.542
+         30.278,
+         33.5
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 50.159,
+        "value": 50.082,
         "ci95": [
-         42.489,
-         53.812
+         42.438,
+         53.365
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 56.778,
+        "value": 56.714,
         "ci95": [
          51.761,
-         60.451
+         60.282
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 66.602,
+        "value": 66.575,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 71.366
       },
       "net552OnSameDrives": {
-       "p50": 32.223,
-       "p90": 50.159,
-       "p95": 56.778
+       "p50": 31.924,
+       "p90": 50.082,
+       "p95": 56.714
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
        "p95": 0.0
       },
-      "shareUninterruptedEqualsNet": 0.9953,
+      "shareUninterruptedEqualsNet": 0.993,
       "gridLowerBracket": {
-       "p50": 31.936,
-       "p95": 56.566
+       "p50": 31.84,
+       "p95": 56.494
       },
       "shifted0p5": {
-       "p50": 31.789,
-       "p95": 56.459
+       "p50": 31.692,
+       "p95": 56.276
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 31.608,
-       "p95": 51.293
+       "p50": 31.572,
+       "p95": 51.113
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.2487,
-        "n": 422
+        "p95": 0.2727,
+        "n": 429
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 423
+        "n": 430
        },
        "offPlus": {
         "p50": 0.1439,
-        "p95": 0.1484,
-        "n": 423
+        "p95": 0.1487,
+        "n": 430
        },
        "offMinus": {
         "p50": 0.1439,
-        "p95": 0.1484,
-        "n": 423
+        "p95": 0.1488,
+        "n": 430
        }
       },
       "eligibleShareByBracket": {
        "primary": 1.0,
-       "noInterp": 0.9976,
+       "noInterp": 0.9977,
        "deadband": 1.0
       },
       "displayRule": {
@@ -2257,145 +2265,145 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 423,
-       "nDaysEligible": 89
+       "nEligible": 430,
+       "nDaysEligible": 94
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 56.598,
-       "noInterpP95ShiftKw": 0.2487
+       "noInterpP95": 56.5,
+       "noInterpP95ShiftKw": 0.2727
       }
      }
     },
     "10": {
-     "nDrivesWithSegment": 423,
-     "nDaysWithSegment": 89,
+     "nDrivesWithSegment": 430,
+     "nDaysWithSegment": 94,
      "discharge": {
       "eligibleRunShare": 1.0,
-      "nDrivesWithRun": 423,
-      "nDaysWithRun": 89,
+      "nDrivesWithRun": 430,
+      "nDaysWithRun": 94,
       "uninterrupted": {
        "p50": {
-        "value": 19.631,
+        "value": 19.469,
         "ci95": [
-         18.105,
-         20.696
+         18.162,
+         20.521
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 28.396,
+        "value": 28.368,
         "ci95": [
-         26.85,
-         29.568
+         26.797,
+         29.452
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 30.476,
+        "value": 30.469,
         "ci95": [
-         29.22,
-         31.106
+         29.24,
+         31.046
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 35.91,
+        "value": 35.714,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 46.644
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 19.631,
+        "value": 19.469,
         "ci95": [
-         18.105,
-         20.696
+         18.162,
+         20.521
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 28.396,
+        "value": 28.368,
         "ci95": [
-         26.85,
-         29.568
+         26.797,
+         29.452
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 30.476,
+        "value": 30.469,
         "ci95": [
-         29.22,
-         31.106
+         29.24,
+         31.046
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 35.91,
+        "value": 35.714,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 46.644
       },
       "net552OnSameDrives": {
-       "p50": 19.637,
-       "p90": 28.435,
-       "p95": 30.476
+       "p50": 19.511,
+       "p90": 28.408,
+       "p95": 30.469
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
-       "p95": 0.5809
+       "p95": 0.5672
       },
-      "shareUninterruptedEqualsNet": 0.9385,
+      "shareUninterruptedEqualsNet": 0.9395,
       "gridLowerBracket": {
-       "p50": 19.449,
-       "p95": 30.419
+       "p50": 19.41,
+       "p95": 30.403
       },
       "shifted0p5": {
-       "p50": 19.365,
-       "p95": 30.388
+       "p50": 19.32,
+       "p95": 30.353
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 19.351,
-       "p95": 29.558
+       "p50": 19.27,
+       "p95": 29.481
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 2.4943,
-        "n": 423
+        "p95": 2.452,
+        "n": 430
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 423
+        "n": 430
        },
        "offPlus": {
         "p50": 0.1357,
         "p95": 0.1404,
-        "n": 423
+        "n": 430
        },
        "offMinus": {
         "p50": 0.1357,
         "p95": 0.1404,
-        "n": 423
+        "n": 430
        }
       },
       "eligibleShareByBracket": {
@@ -2410,149 +2418,149 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 423,
-       "nDaysEligible": 89
+       "nEligible": 430,
+       "nDaysEligible": 94
       },
       "bracketTriggered": {
        "triggered": true,
        "brackets": [
         "noInterp"
        ],
-       "noInterpP95": 30.355,
-       "noInterpP95ShiftKw": 2.4943
+       "noInterpP95": 30.326,
+       "noInterpP95ShiftKw": 2.452
       }
      },
      "charge": {
-      "eligibleRunShare": 0.9787,
-      "nDrivesWithRun": 414,
-      "nDaysWithRun": 89,
+      "eligibleRunShare": 0.9767,
+      "nDrivesWithRun": 420,
+      "nDaysWithRun": 93,
       "uninterrupted": {
        "p50": {
-        "value": 26.884,
+        "value": 26.863,
         "ci95": [
-         25.927,
-         28.128
+         25.917,
+         28.046
         ],
-        "nDrives": 414,
-        "nDays": 89,
+        "nDrives": 420,
+        "nDays": 93,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 39.278,
+        "value": 39.186,
         "ci95": [
-         36.819,
-         42.994
+         36.789,
+         42.862
         ],
-        "nDrives": 414,
-        "nDays": 89,
+        "nDrives": 420,
+        "nDays": 93,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 44.317,
+        "value": 44.229,
         "ci95": [
-         40.219,
-         48.71
+         40.211,
+         48.57
         ],
-        "nDrives": 414,
-        "nDays": 89,
+        "nDrives": 420,
+        "nDays": 93,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 53.856,
+        "value": 53.791,
         "ci95": null,
-        "nDrives": 414,
-        "nDays": 89
+        "nDrives": 420,
+        "nDays": 93
        },
        "max": 65.522
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 26.72,
+        "value": 26.712,
         "ci95": [
-         25.717,
-         27.971
+         25.684,
+         27.77
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 39.169,
+        "value": 39.161,
         "ci95": [
-         36.706,
-         42.784
+         36.694,
+         42.574
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 44.194,
+        "value": 44.124,
         "ci95": [
-         40.211,
-         48.598
+         40.121,
+         48.292
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 53.759,
+        "value": 53.685,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 65.522
       },
       "net552OnSameDrives": {
-       "p50": 26.884,
-       "p90": 39.419,
-       "p95": 45.256
+       "p50": 26.863,
+       "p90": 39.338,
+       "p95": 45.176
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
        "p95": 0.0
       },
-      "shareUninterruptedEqualsNet": 0.9686,
+      "shareUninterruptedEqualsNet": 0.969,
       "gridLowerBracket": {
-       "p50": 26.856,
-       "p95": 44.272
+       "p50": 26.844,
+       "p95": 44.216
       },
       "shifted0p5": {
-       "p50": 26.846,
-       "p95": 44.18
+       "p50": 26.81,
+       "p95": 44.03
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 26.718,
-       "p95": 43.334
+       "p50": 26.712,
+       "p95": 43.282
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.8038,
-        "n": 413
+        "p95": 0.795,
+        "n": 418
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 414
+        "n": 420
        },
        "offPlus": {
         "p50": 0.1434,
         "p95": 0.148,
-        "n": 414
+        "n": 420
        },
        "offMinus": {
         "p50": 0.1434,
         "p95": 0.148,
-        "n": 414
+        "n": 420
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.9787,
-       "noInterp": 0.9764,
-       "deadband": 0.9811
+       "primary": 0.9767,
+       "noInterp": 0.9721,
+       "deadband": 0.9791
       },
       "displayRule": {
        "showCell": true,
@@ -2561,151 +2569,151 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 414,
-       "nDaysEligible": 89
+       "nEligible": 420,
+       "nDaysEligible": 93
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 44.212,
-       "noInterpP95ShiftKw": 0.8038
+       "noInterpP95": 44.088,
+       "noInterpP95ShiftKw": 0.795
       }
      }
     },
     "30": {
-     "nDrivesWithSegment": 423,
-     "nDaysWithSegment": 89,
+     "nDrivesWithSegment": 430,
+     "nDaysWithSegment": 94,
      "discharge": {
-      "eligibleRunShare": 0.9787,
-      "nDrivesWithRun": 414,
-      "nDaysWithRun": 89,
+      "eligibleRunShare": 0.9767,
+      "nDrivesWithRun": 420,
+      "nDaysWithRun": 94,
       "uninterrupted": {
        "p50": {
-        "value": 8.708,
+        "value": 8.7,
         "ci95": [
-         7.732,
-         9.616
+         7.719,
+         9.537
         ],
-        "nDrives": 414,
-        "nDays": 89,
+        "nDrives": 420,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 17.93,
+        "value": 17.827,
         "ci95": [
-         16.271,
-         19.138
+         16.27,
+         19.09
         ],
-        "nDrives": 414,
-        "nDays": 89,
+        "nDrives": 420,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 20.149,
+        "value": 20.115,
         "ci95": [
          18.48,
          21.546
         ],
-        "nDrives": 414,
-        "nDays": 89,
+        "nDrives": 420,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 23.722,
+        "value": 23.7,
         "ci95": null,
-        "nDrives": 414,
-        "nDays": 89
+        "nDrives": 420,
+        "nDays": 94
        },
        "max": 28.1
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 8.635,
+        "value": 8.559,
         "ci95": [
-         7.535,
-         9.513
+         7.495,
+         9.429
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 17.793,
+        "value": 17.732,
         "ci95": [
-         16.258,
-         18.996
+         16.14,
+         18.979
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 20.093,
+        "value": 20.035,
         "ci95": [
-         18.48,
+         18.479,
          21.546
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 23.689,
+        "value": 23.664,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 28.1
       },
       "net552OnSameDrives": {
        "p50": 10.895,
-       "p90": 18.8,
+       "p90": 18.768,
        "p95": 20.576
       },
       "net552MinusUninterrupted": {
-       "p50": 0.6894,
-       "p95": 7.789
+       "p50": 0.6978,
+       "p95": 7.81
       },
-      "shareUninterruptedEqualsNet": 0.4227,
+      "shareUninterruptedEqualsNet": 0.4214,
       "gridLowerBracket": {
-       "p50": 8.684,
-       "p95": 20.145
+       "p50": 8.669,
+       "p95": 20.112
       },
       "shifted0p5": {
-       "p50": 8.681,
-       "p95": 20.134
+       "p50": 8.657,
+       "p95": 20.098
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 8.559,
-       "p95": 19.628
+       "p50": 8.525,
+       "p95": 19.544
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 1.767,
-        "n": 413
+        "p95": 1.8452,
+        "n": 419
        },
        "deadband": {
         "p50": 0.0,
-        "p95": 0.0182,
-        "n": 414
+        "p95": 0.0181,
+        "n": 420
        },
        "offPlus": {
         "p50": 0.137,
-        "p95": 0.1418,
-        "n": 414
+        "p95": 0.1419,
+        "n": 420
        },
        "offMinus": {
         "p50": 0.137,
-        "p95": 0.1445,
-        "n": 412
+        "p95": 0.1447,
+        "n": 418
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.9787,
-       "noInterp": 0.9764,
-       "deadband": 0.9787
+       "primary": 0.9767,
+       "noInterp": 0.9744,
+       "deadband": 0.9767
       },
       "displayRule": {
        "showCell": true,
@@ -2714,149 +2722,149 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 414,
-       "nDaysEligible": 89
+       "nEligible": 420,
+       "nDaysEligible": 94
       },
       "bracketTriggered": {
        "triggered": true,
        "brackets": [
         "noInterp"
        ],
-       "noInterpP95": 19.994,
-       "noInterpP95ShiftKw": 1.767
+       "noInterpP95": 19.936,
+       "noInterpP95ShiftKw": 1.8452
       }
      },
      "charge": {
-      "eligibleRunShare": 0.8842,
-      "nDrivesWithRun": 374,
-      "nDaysWithRun": 89,
+      "eligibleRunShare": 0.8814,
+      "nDrivesWithRun": 379,
+      "nDaysWithRun": 92,
       "uninterrupted": {
        "p50": {
-        "value": 18.06,
+        "value": 18.051,
         "ci95": [
          17.687,
-         18.46
+         18.434
         ],
-        "nDrives": 374,
-        "nDays": 89,
+        "nDrives": 379,
+        "nDays": 92,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 22.74,
+        "value": 22.767,
         "ci95": [
-         21.468,
-         24.824
+         21.531,
+         24.792
         ],
-        "nDrives": 374,
-        "nDays": 89,
+        "nDrives": 379,
+        "nDays": 92,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 25.934,
+        "value": 25.933,
         "ci95": [
-         23.596,
-         27.708
+         23.565,
+         27.674
         ],
-        "nDrives": 374,
-        "nDays": 89,
+        "nDrives": 379,
+        "nDays": 92,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 31.886,
+        "value": 31.88,
         "ci95": null,
-        "nDrives": 374,
-        "nDays": 89
+        "nDrives": 379,
+        "nDays": 92
        },
        "max": 40.752
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 17.602,
+        "value": 17.577,
         "ci95": [
-         17.174,
-         17.996
+         17.171,
+         17.94
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 22.514,
+        "value": 22.543,
         "ci95": [
-         21.031,
-         23.653
+         21.064,
+         23.613
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 25.54,
+        "value": 25.473,
         "ci95": [
-         23.261,
+         23.308,
          27.416
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 31.488,
+        "value": 31.372,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 40.752
       },
       "net552OnSameDrives": {
-       "p50": 18.621,
-       "p90": 24.839,
-       "p95": 27.503
+       "p50": 18.553,
+       "p90": 24.805,
+       "p95": 27.441
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
-       "p95": 6.3697
+       "p95": 6.6484
       },
-      "shareUninterruptedEqualsNet": 0.7353,
+      "shareUninterruptedEqualsNet": 0.7361,
       "gridLowerBracket": {
-       "p50": 18.043,
-       "p95": 25.918
+       "p50": 18.04,
+       "p95": 25.914
       },
       "shifted0p5": {
-       "p50": 18.014,
-       "p95": 25.904
+       "p50": 18.011,
+       "p95": 25.902
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 18.03,
-       "p95": 25.789
+       "p50": 18.024,
+       "p95": 25.734
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.5675,
-        "n": 368
+        "p95": 0.6401,
+        "n": 373
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 374
+        "n": 379
        },
        "offPlus": {
         "p50": 0.1422,
-        "p95": 0.1467,
-        "n": 370
+        "p95": 0.1469,
+        "n": 375
        },
        "offMinus": {
         "p50": 0.1422,
-        "p95": 0.1462,
-        "n": 374
+        "p95": 0.1463,
+        "n": 379
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.8842,
-       "noInterp": 0.87,
-       "deadband": 0.8936
+       "primary": 0.8814,
+       "noInterp": 0.8674,
+       "deadband": 0.8907
       },
       "displayRule": {
        "showCell": true,
@@ -2865,151 +2873,151 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 374,
-       "nDaysEligible": 89
+       "nEligible": 379,
+       "nDaysEligible": 92
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 25.648,
-       "noInterpP95ShiftKw": 0.5675
+       "noInterpP95": 25.613,
+       "noInterpP95ShiftKw": 0.6401
       }
      }
     },
     "60": {
-     "nDrivesWithSegment": 423,
-     "nDaysWithSegment": 89,
+     "nDrivesWithSegment": 430,
+     "nDaysWithSegment": 94,
      "discharge": {
-      "eligibleRunShare": 0.773,
-      "nDrivesWithRun": 327,
-      "nDaysWithRun": 87,
+      "eligibleRunShare": 0.7651,
+      "nDrivesWithRun": 329,
+      "nDaysWithRun": 89,
       "uninterrupted": {
        "p50": {
-        "value": 3.224,
+        "value": 3.228,
         "ci95": [
-         2.862,
-         3.565
+         2.864,
+         3.577
         ],
-        "nDrives": 327,
-        "nDays": 87,
+        "nDrives": 329,
+        "nDays": 89,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
         "value": 10.578,
         "ci95": [
-         9.06,
-         12.022
+         9.071,
+         12.023
         ],
-        "nDrives": 327,
-        "nDays": 87,
+        "nDrives": 329,
+        "nDays": 89,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 12.374,
+        "value": 12.372,
         "ci95": [
          10.783,
          14.025
         ],
-        "nDrives": 327,
-        "nDays": 87,
+        "nDrives": 329,
+        "nDays": 89,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 16.085,
+        "value": 16.074,
         "ci95": null,
-        "nDrives": 327,
-        "nDays": 87
+        "nDrives": 329,
+        "nDays": 89
        },
        "max": 17.659
       },
       "uninterruptedZeroIncluded": {
        "p50": {
-        "value": 2.592,
+        "value": 2.578,
         "ci95": [
-         2.346,
-         2.864
+         2.329,
+         2.843
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 9.53,
+        "value": 9.544,
         "ci95": [
-         7.893,
-         10.758
+         7.954,
+         10.681
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 12.025,
+        "value": 12.023,
         "ci95": [
-         10.4,
-         12.974
+         10.417,
+         12.897
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 15.648,
+        "value": 15.646,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 17.659
       },
       "net552OnSameDrives": {
        "p50": 7.5,
-       "p90": 13.289,
-       "p95": 15.637
+       "p90": 13.251,
+       "p95": 15.632
       },
       "net552MinusUninterrupted": {
-       "p50": 3.1343,
-       "p95": 8.9532
+       "p50": 3.1213,
+       "p95": 8.9171
       },
-      "shareUninterruptedEqualsNet": 0.1131,
+      "shareUninterruptedEqualsNet": 0.1125,
       "gridLowerBracket": {
        "p50": 3.224,
-       "p95": 12.362
+       "p95": 12.361
       },
       "shifted0p5": {
-       "p50": 3.217,
-       "p95": 12.037
+       "p50": 3.219,
+       "p95": 12.035
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 3.166,
-       "p95": 12.319
+       "p50": 3.218,
+       "p95": 12.305
       },
       "nearZeroSensitivity": {
        "noInterp": {
-        "p50": 0.0006,
-        "p95": 0.1933,
-        "n": 324
+        "p50": 0.0007,
+        "p95": 0.1924,
+        "n": 326
        },
        "deadband": {
         "p50": 0.0,
-        "p95": 0.0196,
-        "n": 327
+        "p95": 0.0195,
+        "n": 329
        },
        "offPlus": {
         "p50": 0.1377,
         "p95": 0.1424,
-        "n": 327
+        "n": 329
        },
        "offMinus": {
-        "p50": 0.1376,
-        "p95": 0.1477,
-        "n": 317
+        "p50": 0.1377,
+        "p95": 0.1469,
+        "n": 319
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.773,
-       "noInterp": 0.766,
-       "deadband": 0.792
+       "primary": 0.7651,
+       "noInterp": 0.7581,
+       "deadband": 0.7837
       },
       "displayRule": {
        "showCell": true,
@@ -3018,56 +3026,56 @@
        "showP95": true,
        "showP99AndMax": true,
        "lowSupport": false,
-       "nEligible": 327,
-       "nDaysEligible": 87
+       "nEligible": 329,
+       "nDaysEligible": 89
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 12.036,
-       "noInterpP95ShiftKw": 0.1933
+       "noInterpP95": 12.035,
+       "noInterpP95ShiftKw": 0.1924
       }
      },
      "charge": {
-      "eligibleRunShare": 0.4515,
-      "nDrivesWithRun": 191,
-      "nDaysWithRun": 79,
+      "eligibleRunShare": 0.4488,
+      "nDrivesWithRun": 193,
+      "nDaysWithRun": 81,
       "uninterrupted": {
        "p50": {
-        "value": 13.583,
+        "value": 13.608,
         "ci95": [
-         12.636,
-         14.682
+         12.76,
+         14.745
         ],
-        "nDrives": 191,
-        "nDays": 79,
+        "nDrives": 193,
+        "nDays": 81,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 17.486,
+        "value": 17.46,
         "ci95": [
-         16.912,
-         17.822
+         16.907,
+         17.845
         ],
-        "nDrives": 191,
-        "nDays": 79,
+        "nDrives": 193,
+        "nDays": 81,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 18.144,
+        "value": 18.14,
         "ci95": [
          17.569,
-         18.76
+         18.731
         ],
-        "nDrives": 191,
-        "nDays": 79,
+        "nDrives": 193,
+        "nDays": 81,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 20.049,
+        "value": 20.041,
         "ci95": null,
-        "nDrives": 191,
-        "nDays": 79
+        "nDrives": 193,
+        "nDays": 81
        },
        "max": 25.045
       },
@@ -3076,89 +3084,89 @@
         "value": 0.0,
         "ci95": [
          0.0,
-         4.474
+         4.453
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 16.032,
+        "value": 16.147,
         "ci95": [
-         15.385,
-         16.712
+         15.443,
+         16.686
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 17.301,
+        "value": 17.246,
         "ci95": [
-         16.727,
-         17.66
+         16.69,
+         17.692
         ],
-        "nDrives": 423,
-        "nDays": 89,
+        "nDrives": 430,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 19.187,
+        "value": 19.146,
         "ci95": null,
-        "nDrives": 423,
-        "nDays": 89
+        "nDrives": 430,
+        "nDays": 94
        },
        "max": 25.045
       },
       "net552OnSameDrives": {
-       "p50": 14.951,
-       "p90": 17.956,
-       "p95": 19.035
+       "p50": 14.962,
+       "p90": 17.952,
+       "p95": 18.979
       },
       "net552MinusUninterrupted": {
        "p50": 0.0,
-       "p95": 7.4578
+       "p95": 7.3793
       },
-      "shareUninterruptedEqualsNet": 0.623,
+      "shareUninterruptedEqualsNet": 0.6269,
       "gridLowerBracket": {
-       "p50": 13.58,
-       "p95": 18.141
+       "p50": 13.599,
+       "p95": 18.137
       },
       "shifted0p5": {
-       "p50": 13.314,
-       "p95": 18.132
+       "p50": 13.568,
+       "p95": 18.131
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 13.583,
-       "p95": 18.144
+       "p50": 13.608,
+       "p95": 18.14
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
-        "p95": 0.0918,
-        "n": 179
+        "p95": 0.0875,
+        "n": 181
        },
        "deadband": {
         "p50": 0.0,
         "p95": 0.0,
-        "n": 191
+        "n": 193
        },
        "offPlus": {
         "p50": 0.1415,
-        "p95": 0.1457,
-        "n": 185
+        "p95": 0.146,
+        "n": 187
        },
        "offMinus": {
         "p50": 0.1415,
-        "p95": 0.1455,
-        "n": 191
+        "p95": 0.1459,
+        "n": 193
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.4515,
-       "noInterp": 0.4232,
-       "deadband": 0.461
+       "primary": 0.4488,
+       "noInterp": 0.4209,
+       "deadband": 0.4581
       },
       "displayRule": {
        "showCell": true,
@@ -3167,60 +3175,60 @@
        "showP95": true,
        "showP99AndMax": false,
        "lowSupport": true,
-       "nEligible": 191,
-       "nDaysEligible": 79
+       "nEligible": 193,
+       "nDaysEligible": 81
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 18.179,
-       "noInterpP95ShiftKw": 0.0918
+       "noInterpP95": 18.126,
+       "noInterpP95ShiftKw": 0.0875
       }
      }
     },
     "120": {
-     "nDrivesWithSegment": 420,
-     "nDaysWithSegment": 89,
+     "nDrivesWithSegment": 427,
+     "nDaysWithSegment": 94,
      "discharge": {
-      "eligibleRunShare": 0.3048,
-      "nDrivesWithRun": 128,
-      "nDaysWithRun": 71,
+      "eligibleRunShare": 0.3044,
+      "nDrivesWithRun": 130,
+      "nDaysWithRun": 73,
       "uninterrupted": {
        "p50": {
-        "value": 1.929,
+        "value": 1.95,
         "ci95": [
-         1.777,
-         2.164
+         1.815,
+         2.188
         ],
-        "nDrives": 128,
-        "nDays": 71,
+        "nDrives": 130,
+        "nDays": 73,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 4.385,
+        "value": 4.382,
         "ci95": [
-         3.095,
+         3.075,
          5.074
         ],
-        "nDrives": 128,
-        "nDays": 71,
+        "nDrives": 130,
+        "nDays": 73,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 5.322,
+        "value": 5.284,
         "ci95": [
          4.077,
          6.989
         ],
-        "nDrives": 128,
-        "nDays": 71,
+        "nDrives": 130,
+        "nDays": 73,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 7.782,
+        "value": 7.772,
         "ci95": null,
-        "nDrives": 128,
-        "nDays": 71
+        "nDrives": 130,
+        "nDays": 73
        },
        "max": 9.487
       },
@@ -3231,87 +3239,87 @@
          0.0,
          0.0
         ],
-        "nDrives": 420,
-        "nDays": 89,
+        "nDrives": 427,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 2.344,
+        "value": 2.363,
         "ci95": [
-         2.09,
-         2.704
+         2.109,
+         2.774
         ],
-        "nDrives": 420,
-        "nDays": 89,
+        "nDrives": 427,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 3.174,
+        "value": 3.149,
         "ci95": [
-         2.583,
+         2.601,
          4.398
         ],
-        "nDrives": 420,
-        "nDays": 89,
+        "nDrives": 427,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 6.807,
+        "value": 6.777,
         "ci95": null,
-        "nDrives": 420,
-        "nDays": 89
+        "nDrives": 427,
+        "nDays": 94
        },
        "max": 9.487
       },
       "net552OnSameDrives": {
        "p50": 5.4,
-       "p90": 8.143,
-       "p95": 9.98
+       "p90": 7.987,
+       "p95": 9.96
       },
       "net552MinusUninterrupted": {
        "p50": 2.9745,
-       "p95": 8.1697
+       "p95": 8.0561
       },
-      "shareUninterruptedEqualsNet": 0.0703,
+      "shareUninterruptedEqualsNet": 0.0692,
       "gridLowerBracket": {
-       "p50": 1.916,
-       "p95": 5.321
+       "p50": 1.942,
+       "p95": 5.283
       },
       "shifted0p5": {
-       "p50": 1.903,
-       "p95": 5.337
+       "p50": 1.916,
+       "p95": 5.299
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 1.929,
-       "p95": 5.322
+       "p50": 1.95,
+       "p95": 5.284
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0012,
-        "p95": 0.0738,
-        "n": 127
+        "p95": 0.0736,
+        "n": 129
        },
        "deadband": {
         "p50": 0.0,
-        "p95": 0.0092,
-        "n": 128
+        "p95": 0.0091,
+        "n": 130
        },
        "offPlus": {
         "p50": 0.1378,
-        "p95": 0.1421,
-        "n": 128
+        "p95": 0.1426,
+        "n": 130
        },
        "offMinus": {
         "p50": 0.1378,
-        "p95": 0.2026,
-        "n": 125
+        "p95": 0.1999,
+        "n": 126
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.3048,
-       "noInterp": 0.3024,
-       "deadband": 0.3071
+       "primary": 0.3044,
+       "noInterp": 0.3021,
+       "deadband": 0.3068
       },
       "displayRule": {
        "showCell": true,
@@ -3320,48 +3328,48 @@
        "showP95": true,
        "showP99AndMax": false,
        "lowSupport": true,
-       "nEligible": 128,
-       "nDaysEligible": 71
+       "nEligible": 130,
+       "nDaysEligible": 73
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 5.337,
-       "noInterpP95ShiftKw": 0.0738
+       "noInterpP95": 5.299,
+       "noInterpP95ShiftKw": 0.0736
       }
      },
      "charge": {
-      "eligibleRunShare": 0.0595,
-      "nDrivesWithRun": 25,
-      "nDaysWithRun": 22,
+      "eligibleRunShare": 0.0609,
+      "nDrivesWithRun": 26,
+      "nDaysWithRun": 23,
       "uninterrupted": {
        "p50": {
-        "value": 7.62,
+        "value": 7.775,
         "ci95": [
-         4.928,
-         12.17
+         5.232,
+         12.152
         ],
-        "nDrives": 25,
-        "nDays": 22,
+        "nDrives": 26,
+        "nDays": 23,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
-        "value": 15.335,
+        "value": 15.331,
         "ci95": null,
-        "nDrives": 25,
-        "nDays": 22
+        "nDrives": 26,
+        "nDays": 23
        },
        "p95": {
-        "value": 15.743,
+        "value": 15.718,
         "ci95": null,
-        "nDrives": 25,
-        "nDays": 22
+        "nDrives": 26,
+        "nDays": 23
        },
        "p99": {
-        "value": 16.393,
+        "value": 16.386,
         "ci95": null,
-        "nDrives": 25,
-        "nDays": 22
+        "nDrives": 26,
+        "nDays": 23
        },
        "max": 16.568
       },
@@ -3372,8 +3380,8 @@
          0.0,
          0.0
         ],
-        "nDrives": 420,
-        "nDays": 89,
+        "nDrives": 427,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p90": {
@@ -3382,77 +3390,77 @@
          0.0,
          0.0
         ],
-        "nDrives": 420,
-        "nDays": 89,
+        "nDrives": 427,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p95": {
-        "value": 4.472,
+        "value": 4.661,
         "ci95": [
          0.0,
-         6.685
+         7.62
         ],
-        "nDrives": 420,
-        "nDays": 89,
+        "nDrives": 427,
+        "nDays": 94,
         "degenerateReplicateShare": 0.0
        },
        "p99": {
-        "value": 14.98,
+        "value": 14.955,
         "ci95": null,
-        "nDrives": 420,
-        "nDays": 89
+        "nDrives": 427,
+        "nDays": 94
        },
        "max": 16.568
       },
       "net552OnSameDrives": {
-       "p50": 11.067,
-       "p90": 15.424,
-       "p95": 15.768
+       "p50": 11.045,
+       "p90": 15.411,
+       "p95": 15.749
       },
       "net552MinusUninterrupted": {
-       "p50": 0.1598,
-       "p95": 6.5925
+       "p50": 0.0852,
+       "p95": 6.526
       },
-      "shareUninterruptedEqualsNet": 0.44,
+      "shareUninterruptedEqualsNet": 0.4615,
       "gridLowerBracket": {
-       "p50": 7.618,
-       "p95": 15.742
+       "p50": 7.77,
+       "p95": 15.717
       },
       "shifted0p5": {
-       "p50": 6.899,
-       "p95": 15.763
+       "p50": 7.62,
+       "p95": 15.738
       },
       "runsWithExactButNoGridStart": 0,
       "exposure600s": {
-       "p50": 7.62,
-       "p95": 15.743
+       "p50": 7.775,
+       "p95": 15.718
       },
       "nearZeroSensitivity": {
        "noInterp": {
         "p50": 0.0,
         "p95": 0.0129,
-        "n": 21
+        "n": 22
        },
        "deadband": {
         "p50": 0.0,
-        "p95": 0.0015,
-        "n": 24
+        "p95": 0.0014,
+        "n": 25
        },
        "offPlus": {
-        "p50": 0.1394,
-        "p95": 0.1447,
-        "n": 20
+        "p50": 0.1397,
+        "p95": 0.1451,
+        "n": 21
        },
        "offMinus": {
-        "p50": 0.1407,
+        "p50": 0.1417,
         "p95": 0.146,
-        "n": 25
+        "n": 26
        }
       },
       "eligibleShareByBracket": {
-       "primary": 0.0595,
-       "noInterp": 0.05,
-       "deadband": 0.0643
+       "primary": 0.0609,
+       "noInterp": 0.0515,
+       "deadband": 0.0656
       },
       "displayRule": {
        "showCell": true,
@@ -3461,13 +3469,13 @@
        "showP95": false,
        "showP99AndMax": false,
        "lowSupport": true,
-       "nEligible": 25,
-       "nDaysEligible": 22
+       "nEligible": 26,
+       "nDaysEligible": 23
       },
       "bracketTriggered": {
        "triggered": false,
        "brackets": [],
-       "noInterpP95": 15.841,
+       "noInterpP95": 15.815,
        "noInterpP95ShiftKw": 0.0129
       }
      }
@@ -3476,20 +3484,20 @@
    "runSeconds": {
     "dis": {
      "median": 4.46,
-     "p95": 35.12,
-     "n": 37118
+     "p95": 35.15,
+     "n": 37451
     },
     "chg": {
-     "median": 3.28,
-     "p95": 23.77,
-     "n": 36674
+     "median": 3.27,
+     "p95": 23.76,
+     "n": 37004
     }
    },
    "runEndBracket": {
     "5": {
      "discharge": {
-      "nDrivesWithSegment": 423,
-      "nPaired": 423,
+      "nDrivesWithSegment": 430,
+      "nPaired": 430,
       "upperOnlyDrives": 0,
       "eligibleShare": {
        "noInterp": 1.0,
@@ -3497,63 +3505,63 @@
        "upper": 1.0
       },
       "upperPaired": {
-       "p50": 25.017,
-       "p95": 37.714
+       "p50": 24.74,
+       "p95": 37.649
       },
       "primaryPaired": {
-       "p50": 24.969,
-       "p95": 37.422
+       "p50": 24.74,
+       "p95": 37.386
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.234
+       "p95": 0.232
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 1.249
+       "p95": 1.232
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 5.173
+       "p95": 5.151
       },
       "triggers": []
      },
      "charge": {
-      "nDrivesWithSegment": 423,
-      "nPaired": 423,
+      "nDrivesWithSegment": 430,
+      "nPaired": 430,
       "upperOnlyDrives": 0,
       "eligibleShare": {
-       "noInterp": 0.9976,
+       "noInterp": 0.9977,
        "primary": 1.0,
        "upper": 1.0
       },
       "upperPaired": {
-       "p50": 32.223,
-       "p95": 56.778
+       "p50": 31.938,
+       "p95": 56.714
       },
       "primaryPaired": {
-       "p50": 32.223,
-       "p95": 56.778
+       "p50": 31.924,
+       "p95": 56.714
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.089
+       "p95": 0.083
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.249
+       "p95": 0.273
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 2.454
+       "p95": 2.521
       },
       "triggers": []
      }
     },
     "10": {
      "discharge": {
-      "nDrivesWithSegment": 423,
-      "nPaired": 423,
+      "nDrivesWithSegment": 430,
+      "nPaired": 430,
       "upperOnlyDrives": 0,
       "eligibleShare": {
        "noInterp": 1.0,
@@ -3561,140 +3569,140 @@
        "upper": 1.0
       },
       "upperPaired": {
-       "p50": 19.637,
-       "p95": 30.601
+       "p50": 19.557,
+       "p95": 30.587
       },
       "primaryPaired": {
-       "p50": 19.631,
-       "p95": 30.476
+       "p50": 19.469,
+       "p95": 30.469
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.434
+       "p95": 0.4
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 2.494
+       "p95": 2.452
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 2.3
+       "p95": 2.297
       },
       "triggers": []
      },
      "charge": {
-      "nDrivesWithSegment": 423,
-      "nPaired": 414,
+      "nDrivesWithSegment": 430,
+      "nPaired": 420,
       "upperOnlyDrives": 6,
       "eligibleShare": {
-       "noInterp": 0.9764,
-       "primary": 0.9787,
-       "upper": 0.9929
+       "noInterp": 0.9721,
+       "primary": 0.9767,
+       "upper": 0.9907
       },
       "upperPaired": {
-       "p50": 26.884,
-       "p95": 45.557
+       "p50": 26.863,
+       "p95": 45.448
       },
       "primaryPaired": {
-       "p50": 26.884,
-       "p95": 44.317
+       "p50": 26.863,
+       "p95": 44.229
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.177
+       "p95": 0.176
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.804
+       "p95": 0.795
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 1.761
+       "p95": 1.742
       },
       "triggers": []
      }
     },
     "30": {
      "discharge": {
-      "nDrivesWithSegment": 423,
-      "nPaired": 414,
+      "nDrivesWithSegment": 430,
+      "nPaired": 420,
       "upperOnlyDrives": 2,
       "eligibleShare": {
-       "noInterp": 0.9764,
-       "primary": 0.9787,
-       "upper": 0.9835
+       "noInterp": 0.9744,
+       "primary": 0.9767,
+       "upper": 0.9814
       },
       "upperPaired": {
-       "p50": 8.999,
-       "p95": 20.149
+       "p50": 8.956,
+       "p95": 20.115
       },
       "primaryPaired": {
-       "p50": 8.708,
-       "p95": 20.149
+       "p50": 8.7,
+       "p95": 20.115
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.673
+       "p95": 0.724
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 1.767
+       "p95": 1.845
       },
       "holdMinusUpper": {
-       "p50": 0.023,
-       "p95": 0.546
+       "p50": 0.022,
+       "p95": 0.543
       },
       "triggers": []
      },
      "charge": {
-      "nDrivesWithSegment": 423,
-      "nPaired": 374,
+      "nDrivesWithSegment": 430,
+      "nPaired": 379,
       "upperOnlyDrives": 5,
       "eligibleShare": {
-       "noInterp": 0.87,
-       "primary": 0.8842,
-       "upper": 0.896
+       "noInterp": 0.8674,
+       "primary": 0.8814,
+       "upper": 0.893
       },
       "upperPaired": {
-       "p50": 18.061,
-       "p95": 26.097
+       "p50": 18.054,
+       "p95": 26.021
       },
       "primaryPaired": {
-       "p50": 18.06,
-       "p95": 25.934
+       "p50": 18.051,
+       "p95": 25.933
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.071
+       "p95": 0.076
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.567
+       "p95": 0.64
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 0.477
+       "p95": 0.47
       },
       "triggers": []
      }
     },
     "60": {
      "discharge": {
-      "nDrivesWithSegment": 423,
-      "nPaired": 327,
+      "nDrivesWithSegment": 430,
+      "nPaired": 329,
       "upperOnlyDrives": 2,
       "eligibleShare": {
-       "noInterp": 0.766,
-       "primary": 0.773,
-       "upper": 0.7778
+       "noInterp": 0.7581,
+       "primary": 0.7651,
+       "upper": 0.7698
       },
       "upperPaired": {
-       "p50": 3.353,
-       "p95": 12.635
+       "p50": 3.364,
+       "p95": 12.601
       },
       "primaryPaired": {
-       "p50": 3.224,
-       "p95": 12.374
+       "p50": 3.228,
+       "p95": 12.372
       },
       "upperMinusPrimary": {
        "p50": 0.001,
@@ -3702,7 +3710,7 @@
       },
       "primaryMinusNoInterp": {
        "p50": 0.001,
-       "p95": 0.193
+       "p95": 0.192
       },
       "holdMinusUpper": {
        "p50": 0.017,
@@ -3711,58 +3719,58 @@
       "triggers": []
      },
      "charge": {
-      "nDrivesWithSegment": 423,
-      "nPaired": 191,
+      "nDrivesWithSegment": 430,
+      "nPaired": 193,
       "upperOnlyDrives": 3,
       "eligibleShare": {
-       "noInterp": 0.4232,
-       "primary": 0.4515,
-       "upper": 0.4586
+       "noInterp": 0.4209,
+       "primary": 0.4488,
+       "upper": 0.4558
       },
       "upperPaired": {
-       "p50": 13.612,
-       "p95": 18.441
+       "p50": 13.69,
+       "p95": 18.391
       },
       "primaryPaired": {
-       "p50": 13.583,
-       "p95": 18.144
+       "p50": 13.608,
+       "p95": 18.14
       },
       "upperMinusPrimary": {
        "p50": 0.0,
-       "p95": 0.066
+       "p95": 0.064
       },
       "primaryMinusNoInterp": {
        "p50": 0.0,
-       "p95": 0.092
+       "p95": 0.088
       },
       "holdMinusUpper": {
        "p50": 0.0,
-       "p95": 0.242
+       "p95": 0.238
       },
       "triggers": []
      }
     },
     "120": {
      "discharge": {
-      "nDrivesWithSegment": 420,
-      "nPaired": 128,
+      "nDrivesWithSegment": 427,
+      "nPaired": 130,
       "upperOnlyDrives": 0,
       "eligibleShare": {
-       "noInterp": 0.3024,
-       "primary": 0.3048,
-       "upper": 0.3048
+       "noInterp": 0.3021,
+       "primary": 0.3044,
+       "upper": 0.3044
       },
       "upperPaired": {
-       "p50": 1.933,
-       "p95": 5.328
+       "p50": 1.952,
+       "p95": 5.289
       },
       "primaryPaired": {
-       "p50": 1.929,
-       "p95": 5.322
+       "p50": 1.95,
+       "p95": 5.284
       },
       "upperMinusPrimary": {
        "p50": 0.001,
-       "p95": 0.024
+       "p95": 0.023
       },
       "primaryMinusNoInterp": {
        "p50": 0.001,
@@ -3775,21 +3783,21 @@
       "triggers": []
      },
      "charge": {
-      "nDrivesWithSegment": 420,
-      "nPaired": 25,
+      "nDrivesWithSegment": 427,
+      "nPaired": 26,
       "upperOnlyDrives": 0,
       "eligibleShare": {
-       "noInterp": 0.05,
-       "primary": 0.0595,
-       "upper": 0.0595
+       "noInterp": 0.0515,
+       "primary": 0.0609,
+       "upper": 0.0609
       },
       "upperPaired": {
-       "p50": 7.62,
-       "p95": 15.744
+       "p50": 7.784,
+       "p95": 15.719
       },
       "primaryPaired": {
-       "p50": 7.62,
-       "p95": 15.743
+       "p50": 7.775,
+       "p95": 15.718
       },
       "upperMinusPrimary": {
        "p50": 0.0,
@@ -3813,9 +3821,9 @@
       "shareByW": {
        "5": 1.0,
        "10": 1.0,
-       "30": 0.9787,
-       "60": 0.773,
-       "120": 0.3048
+       "30": 0.9767,
+       "60": 0.7651,
+       "120": 0.3044
       },
       "firstWBelow50": 120,
       "monotoneInW": true
@@ -3824,9 +3832,9 @@
       "shareByW": {
        "5": 1.0,
        "10": 1.0,
-       "30": 0.9764,
-       "60": 0.766,
-       "120": 0.3024
+       "30": 0.9744,
+       "60": 0.7581,
+       "120": 0.3021
       },
       "firstWBelow50": 120,
       "monotoneInW": true
@@ -3835,9 +3843,9 @@
       "shareByW": {
        "5": 1.0,
        "10": 1.0,
-       "30": 0.9787,
-       "60": 0.792,
-       "120": 0.3071
+       "30": 0.9767,
+       "60": 0.7837,
+       "120": 0.3068
       },
       "firstWBelow50": 120,
       "monotoneInW": true
@@ -3846,9 +3854,9 @@
       "shareByW": {
        "5": 1.0,
        "10": 1.0,
-       "30": 0.9835,
-       "60": 0.7778,
-       "120": 0.3048
+       "30": 0.9814,
+       "60": 0.7698,
+       "120": 0.3044
       },
       "firstWBelow50": 120
      },
@@ -3859,21 +3867,21 @@
      "primary": {
       "shareByW": {
        "5": 1.0,
-       "10": 0.9787,
-       "30": 0.8842,
-       "60": 0.4515,
-       "120": 0.0595
+       "10": 0.9767,
+       "30": 0.8814,
+       "60": 0.4488,
+       "120": 0.0609
       },
       "firstWBelow50": 60,
       "monotoneInW": true
      },
      "noInterp": {
       "shareByW": {
-       "5": 0.9976,
-       "10": 0.9764,
-       "30": 0.87,
-       "60": 0.4232,
-       "120": 0.05
+       "5": 0.9977,
+       "10": 0.9721,
+       "30": 0.8674,
+       "60": 0.4209,
+       "120": 0.0515
       },
       "firstWBelow50": 60,
       "monotoneInW": true
@@ -3881,10 +3889,10 @@
      "deadband": {
       "shareByW": {
        "5": 1.0,
-       "10": 0.9811,
-       "30": 0.8936,
-       "60": 0.461,
-       "120": 0.0643
+       "10": 0.9791,
+       "30": 0.8907,
+       "60": 0.4581,
+       "120": 0.0656
       },
       "firstWBelow50": 60,
       "monotoneInW": true
@@ -3892,10 +3900,10 @@
      "upper": {
       "shareByW": {
        "5": 1.0,
-       "10": 0.9929,
-       "30": 0.896,
-       "60": 0.4586,
-       "120": 0.0595
+       "10": 0.9907,
+       "30": 0.893,
+       "60": 0.4558,
+       "120": 0.0609
       },
       "firstWBelow50": 60
      },
@@ -3905,5 +3913,5 @@
    }
   }
  },
- "rawListSha256": "a7a1bbfa726e7e9f513fa29d23af9b4d62c3384c3855f6beb5724302f46ac550"
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db"
 }

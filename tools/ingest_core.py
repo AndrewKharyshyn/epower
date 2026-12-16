@@ -442,8 +442,11 @@ def main():
     import plausibility_gate as pg
     gate = [pg.check_path(p) for p in new_paths]
     report["plausibility_checked"] = sum(1 for r in gate if r["checked"])
-    quarantined = [{"file": r["file"], "flags": r["flags"]} for r in gate if r["flags"]]
+    # M907: an owner-signed ack (XT_ACK_PLAUSIBILITY, sha256 + rule + count + exact values; R1 only) lifts the quarantine of exactly those flags;
+    # the flags stay in the report (plausibility_acked), raw bytes are untouched, any unmatched flag still quarantines.
+    quarantined, acked = pg.apply_ack(gate, pg.load_ack(os.environ.get("XT_ACK_PLAUSIBILITY")))
     report["quarantined"] = quarantined
+    report["plausibility_acked"] = acked
     report["plausibility_unchecked"] = [r["file"] for r in gate if not r["checked"]]   # no usable Max/Min cell-voltage data: NOT gated (schema-drift visibility)
     report["plausibility_partial"] = [{"file": r["file"], "untestedChannels": r["untestedChannels"]} for r in gate if r.get("partial")]   # GateA2: a channel without a usable R2 test (visibility, not a quarantine)
     for p, r in zip(new_paths, gate):

@@ -1,8 +1,8 @@
 {
  "milestone": "M557",
  "mode": "--splice",
- "graphSha256": "059190e90a217b03fd41d3b1610c2ecf2bba61fb0a49298f4a8f4c45fd9986fd",
- "claimsSha256": "d7d4545f17c634b6c4e03f6796f99d02afc916bc07cd7ff0d561ad57f5e05c29",
+ "graphSha256": "9bdc7a65254e8a4bd31fae7c8b92c7a305e60071e53d29419c9869a91818890a",
+ "claimsSha256": "378cd0c5189f8916d1bf478abe141210b97707f84de5fda8e0f9b42fdd00fbd4",
  "graphProblems": [],
  "headerCheck": {
   "nodes": 19,
@@ -14,13 +14,19 @@
   "claimsWithoutLedgerCheck": [],
   "duplicateLedgerClaims": 0,
   "scanHits": [
+   "/interDriveCarryover/firstStartCandidates/gates/d0PositiveControl",
    "/loggerCadence/sensitivity/grossThroughputRatio/slowToSlowerControl",
    "/loggerCadence/sensitivity/negativeControls",
+   "/loggerCadence/sensitivityRefresh/noNewDataControl",
    "/lowSpeedDissipation/energy/negativeControl",
    "/powerFadeEquivalence/s0Control",
    "/powerFadeTemperatureSpecs/decision/falsificationClause",
    "/serialDependence/trendSlopes/cellSpread/misspecControl",
-   "/serialDependence/trendSlopes/resistanceVreg/misspecControl"
+   "/serialDependence/trendSlopes/resistanceVreg/misspecControl",
+   "/socBandsLinked/eventsByPosition/negativeControl",
+   "/socEpisodes/decimationBracket/gates/unreachableControl",
+   "/socEpisodes/decimationBracket/strata/fast/unreachableControl",
+   "/socEpisodes/decimationBracket/strata/slow/unreachableControl"
   ],
   "scanHitsWithoutClaim": [],
   "controlClaimsWithoutHit": [],
@@ -416,10 +422,10 @@
    "expectedOutcome": "bias_reference",
    "nullMechanism": "where the pack charges normally below the knee no dissipation can occur, so the diverted power the reference method reports there is the method's upward bias; it is a bias reference, not a null test of the headline",
    "observedOutcome": {
-    "ceilingKw": 11.8,
-    "coastKw": 10.2,
-    "methodBiasKw": 10.2,
-    "excessKw": 1.6
+    "ceilingKw": 11.6,
+    "coastKw": 10.4,
+    "methodBiasKw": 10.4,
+    "excessKw": 1.2
    },
    "wordingFlags": [
     "the payload block text uses the word 'measured' (reported, not changed)"
@@ -608,8 +614,8 @@
    "expectedOutcome": "bias_reference",
    "nullMechanism": "a drop of the residual autocorrelation after removing a slow mean also occurs under pure AR(1) in the harness, so the control is a reference for the drop and cannot by itself identify seasonal structure",
    "observedOutcome": {
-    "rhoPre": 0.44779,
-    "rhoPost": 0.0663
+    "rhoPre": 0.43183,
+    "rhoPost": 0.24183
    },
    "settledClass": "negative_control",
    "auditNotes": [
@@ -659,8 +665,8 @@
    "expectedOutcome": "bias_reference",
    "nullMechanism": "as for the cell-spread control: the drop under pure AR(1) is the reference",
    "observedOutcome": {
-    "rhoPre": 0.26184,
-    "rhoPost": -0.01111
+    "rhoPre": 0.26167,
+    "rhoPost": -0.03234
    },
    "settledClass": "negative_control",
    "auditNotes": [
@@ -716,15 +722,15 @@
    "expectedOutcome": "bias_reference",
    "nullMechanism": "specification S0 is the cluster-robust OLS used as the reference slope; it is a specification reference, not a null control",
    "observedOutcome": {
-    "slope": 1.8255,
-    "se": 0.6929,
-    "df": 123,
-    "pTOST": 0.9666,
+    "slope": 1.5005,
+    "se": 0.6939,
+    "df": 131,
+    "pTOST": 0.9148,
     "equivalent": false,
-    "nDrives": 332,
-    "nDays": 124,
+    "nDrives": 350,
+    "nDays": 132,
     "formula": "y ~ months + T + I",
-    "seMaxForEquivalence": 0.3282,
+    "seMaxForEquivalence": 0.3283,
     "equivalenceAttainable": false
    },
    "settledClass": "negative_control",
@@ -777,7 +783,7 @@
    "observedOutcome": {
     "allSlopesWithinQuarterHalfWidth": false,
     "tippingShiftBelowQuarterHalfWidth": false,
-    "T0DayHalfWidth": 1.4597,
+    "T0DayHalfWidth": 1.4864,
     "reading": "sensitivity to temperature specification or to its coefficient is present"
    },
    "settledClass": "decision_rule",
@@ -792,15 +798,275 @@
     ]
    },
    "ancestorDisagreement": true
+  },
+  {
+   "id": "C8",
+   "origin": "control",
+   "target": "firststart_d0",
+   "targetLabel": "First-start onset D0 (released rule)",
+   "validators": [
+    "firststart_d0_m890_recount"
+   ],
+   "validatorLabels": [
+    "M890 recount of the D0 channel counts"
+   ],
+   "declaredClass": "negative_control",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "same drives",
+   "algorithmAxis": "re-implementation of the same rule",
+   "relation": "coding_check_only",
+   "sharedDataAncestors": [
+    "engine_rpm"
+   ],
+   "sharedUnverifiedConstants": [],
+   "targetDataAncestors": [
+    "engine_rpm"
+   ],
+   "validatorDataAncestors": [
+    "engine_rpm"
+   ],
+   "computedClass": "negative_control",
+   "controlProblems": [],
+   "expectedOutcome": "null",
+   "nullMechanism": "two implementations of the released D0 rule must give identical channel counts per variant (M890 unchanged plus t0only equals unchanged); any difference is a coding error",
+   "observedOutcome": {
+    "passed": true,
+    "perVariant.fast_2_0.mine.unchanged": 554,
+    "perVariant.fast_2_0.mine.earlier": 0,
+    "perVariant.fast_2_0.mine.later": 168,
+    "perVariant.fast_2_0.mine.lost": 3,
+    "perVariant.fast_2_0.mine.created": 0,
+    "perVariant.fast_2_0.mine.undefined": 60,
+    "perVariant.fast_2_0.m890.unchanged": 554,
+    "perVariant.fast_2_0.m890.earlier": 0,
+    "perVariant.fast_2_0.m890.later": 168
+   },
+   "settledClass": "negative_control",
+   "auditNotes": [
+    "positive control in name; in fact a coding check (relation coding_check_only), not independent evidence"
+   ]
+  },
+  {
+   "id": "C9",
+   "origin": "control",
+   "target": "soc_bands_event_shift",
+   "targetLabel": "Trigger-SoC shift of linked events (carried-over versus new)",
+   "validators": [
+    "soc_bands_later_event_control"
+   ],
+   "validatorLabels": [
+    "Later-position event control of the trigger-SoC shift"
+   ],
+   "declaredClass": "negative_control",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "disjoint event subset of the same drives",
+   "algorithmAxis": "same estimator",
+   "relation": "circular",
+   "sharedDataAncestors": [],
+   "sharedUnverifiedConstants": [],
+   "targetDataAncestors": [
+    "engine_rpm",
+    "soc_reported"
+   ],
+   "validatorDataAncestors": [
+    "engine_rpm",
+    "soc_reported"
+   ],
+   "computedClass": "negative_control",
+   "controlProblems": [],
+   "expectedOutcome": "null",
+   "nullMechanism": "the carried-over status of a drive (continuing versus new) should not shift the trigger SoC of later-position events",
+   "observedOutcome": {
+    "urban.shift": -0.8125,
+    "urban.nEventsContinuing": 1587,
+    "urban.nEventsNew": 1492,
+    "urban.status": "shown",
+    "urban.material": false,
+    "mixed.shift": -0.5,
+    "mixed.nEventsContinuing": 401,
+    "mixed.nEventsNew": 240,
+    "mixed.status": "shown",
+    "mixed.material": false
+   },
+   "settledClass": "negative_control",
+   "auditNotes": [
+    "circular by construction: a cell of the target analysis",
+    "the highway interval bound touches 0.0: no shift is not established, never 'no shift'"
+   ]
+  },
+  {
+   "id": "C10",
+   "origin": "control",
+   "target": "soc_episodes_decimation_bracket",
+   "targetLabel": "Continuous-SoC-episode leaves under decimation",
+   "validators": [
+    "soc_episodes_unreachable_control"
+   ],
+   "validatorLabels": [
+    "Decimation-unreachable-leaf control"
+   ],
+   "declaredClass": "negative_control",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "same drives",
+   "algorithmAxis": "same run of the released builder",
+   "relation": "circular",
+   "sharedDataAncestors": [],
+   "sharedUnverifiedConstants": [],
+   "targetDataAncestors": [
+    "engine_rpm",
+    "soc_reported",
+    "vehicle_speed"
+   ],
+   "validatorDataAncestors": [
+    "engine_rpm",
+    "soc_reported",
+    "vehicle_speed"
+   ],
+   "computedClass": "negative_control",
+   "controlProblems": [],
+   "expectedOutcome": "null",
+   "nullMechanism": "decimation cannot reach these leaves, so b equals 0 and the excluded drive and the logged seconds stay unchanged; any change is a harness error",
+   "observedOutcome": {
+    "passed": true
+   },
+   "settledClass": "negative_control",
+   "auditNotes": [
+    "harness check on the same run, not independent evidence"
+   ]
+  },
+  {
+   "id": "C11",
+   "origin": "control",
+   "target": "soc_episodes_decimation_bracket",
+   "targetLabel": "Continuous-SoC-episode leaves under decimation",
+   "validators": [
+    "soc_episodes_unreachable_control"
+   ],
+   "validatorLabels": [
+    "Decimation-unreachable-leaf control"
+   ],
+   "declaredClass": "negative_control",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "same drives",
+   "algorithmAxis": "same run of the released builder",
+   "relation": "circular",
+   "sharedDataAncestors": [],
+   "sharedUnverifiedConstants": [],
+   "targetDataAncestors": [
+    "engine_rpm",
+    "soc_reported",
+    "vehicle_speed"
+   ],
+   "validatorDataAncestors": [
+    "engine_rpm",
+    "soc_reported",
+    "vehicle_speed"
+   ],
+   "computedClass": "negative_control",
+   "controlProblems": [],
+   "expectedOutcome": "null",
+   "nullMechanism": "as C10 for the slow-polled stratum",
+   "observedOutcome": {
+    "passed": true
+   },
+   "settledClass": "negative_control",
+   "auditNotes": [
+    "harness check on the same run, not independent evidence"
+   ]
+  },
+  {
+   "id": "C12",
+   "origin": "control",
+   "target": "soc_episodes_decimation_bracket",
+   "targetLabel": "Continuous-SoC-episode leaves under decimation",
+   "validators": [
+    "soc_episodes_unreachable_control"
+   ],
+   "validatorLabels": [
+    "Decimation-unreachable-leaf control"
+   ],
+   "declaredClass": "negative_control",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "same drives",
+   "algorithmAxis": "same run of the released builder",
+   "relation": "circular",
+   "sharedDataAncestors": [],
+   "sharedUnverifiedConstants": [],
+   "targetDataAncestors": [
+    "engine_rpm",
+    "soc_reported",
+    "vehicle_speed"
+   ],
+   "validatorDataAncestors": [
+    "engine_rpm",
+    "soc_reported",
+    "vehicle_speed"
+   ],
+   "computedClass": "negative_control",
+   "controlProblems": [],
+   "expectedOutcome": "null",
+   "nullMechanism": "the gate-level summary of the two stratum controls C10 and C11",
+   "observedOutcome": {
+    "fast": true,
+    "slow": true
+   },
+   "settledClass": "negative_control",
+   "auditNotes": [
+    "redundant with C10 and C11: it summarises them and adds no information"
+   ]
+  },
+  {
+   "id": "C13",
+   "origin": "control",
+   "target": "cadence_thinning_estimate",
+   "targetLabel": "Cadence-emulated throughput ratio (fast to slow)",
+   "validators": [
+    "cadence_refresh_nonewdata_control"
+   ],
+   "validatorLabels": [
+    "No-new-data control of the M867 cadence refresh"
+   ],
+   "declaredClass": "negative_control",
+   "channelAxis": "same raw channels",
+   "sampleAxis": "same drives (the M379b study set)",
+   "algorithmAxis": "same emulator",
+   "relation": "coding_check_only",
+   "sharedDataAncestors": [
+    "hv_current",
+    "hv_voltage"
+   ],
+   "sharedUnverifiedConstants": [],
+   "targetDataAncestors": [
+    "hv_current",
+    "hv_voltage"
+   ],
+   "validatorDataAncestors": [
+    "hv_current",
+    "hv_voltage"
+   ],
+   "computedClass": "negative_control",
+   "controlProblems": [],
+   "expectedOutcome": "null",
+   "nullMechanism": "the same emulator re-run on the same 130 drives at the current code must reproduce the M379 estimates within the seed SD (pre-registered in analyses/M867_spec.md item 4); a larger difference is code or setup drift",
+   "observedOutcome": {
+    "nDrives": 130,
+    "maxAbsEstimateDiffVsM379": 2.3666659896295905e-05,
+    "maxSeedSdM379": 0.9531057344253303
+   },
+   "settledClass": "negative_control",
+   "auditNotes": [
+    "replication / coding check, not independent evidence",
+    "recorded values: maxAbsEstimateDiffVsM379 against maxSeedSdM379 in the payload block (script-written)"
+   ]
   }
  ],
  "nodeCounts": {
   "raw_logged": 15,
   "app_calculated": 4,
   "latent_unlogged": 4,
-  "derived": 9,
+  "derived": 14,
   "constant": 3,
-  "model_output": 18,
+  "model_output": 20,
   "external_reference": 0
  },
  "conflictClaims": [
@@ -841,7 +1107,7 @@
   "shared_raw_input": 1,
   "circular": 1,
   "model_adequacy": 3,
-  "negative_control": 6,
+  "negative_control": 12,
   "decision_rule": 1
  }
 }

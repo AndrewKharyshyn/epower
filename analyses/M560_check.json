@@ -2,16 +2,16 @@
  "milestone": "M560",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 796,
+  "cacheHits": 878,
   "extracted": 0,
   "noRaw": 0,
   "notCovered": 13
  },
  "knownAnswer": {
-  "nDrivesCovered": 783,
-  "nWindows": 940,
-  "storedNDrivesCovered": 783,
-  "storedNRestWindows": 940,
+  "nDrivesCovered": 865,
+  "nWindows": 985,
+  "storedNDrivesCovered": 865,
+  "storedNRestWindows": 985,
   "medianMagnitude": 1.0,
   "storedMedian": 1.0,
   "reproducesStored": true,
@@ -20,12 +20,12 @@
  "extractorSourceHash": "e64fb75769ae096b",
  "strata": {
   "fast": {
-   "nDrives": 160,
-   "nDays": 60,
-   "nWindows": 303,
+   "nDrives": 183,
+   "nDays": 70,
+   "nWindows": 342,
    "V0": {
-    "n": 303,
-    "nDays": 60,
+    "n": 342,
+    "nDays": 70,
     "median": 1.0,
     "p25": -0.5,
     "p75": 3.0,
@@ -33,68 +33,68 @@
      0.5,
      1.5
     ],
-    "shareAbove1mV": 0.4983,
-    "shareOnHalfMvLattice": 0.769
+    "shareAbove1mV": 0.5,
+    "shareOnHalfMvLattice": 0.7895
    },
    "V0_halfCategoriesStrict": null,
    "familyA_fixedWindows": {
     "V3": {
-     "n": 303,
-     "nDays": 60,
+     "n": 342,
+     "nDays": 70,
      "median": 1.5,
      "p25": 0.0,
      "p75": 3.0,
      "ci95": [
       1.0,
-      1.5
+      1.75
      ],
-     "shareAbove1mV": 0.5281,
-     "shareOnHalfMvLattice": 0.8185,
+     "shareAbove1mV": 0.5322,
+     "shareOnHalfMvLattice": 0.8363,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 0.5,
      "insideV0Interval": true
     },
     "V4": {
-     "n": 303,
-     "nDays": 60,
+     "n": 342,
+     "nDays": 70,
      "median": 1.5,
      "p25": 0.0,
      "p75": 3.0,
      "ci95": [
       1.0,
-      1.5
+      1.75
      ],
-     "shareAbove1mV": 0.5281,
-     "shareOnHalfMvLattice": 0.8185,
+     "shareAbove1mV": 0.5322,
+     "shareOnHalfMvLattice": 0.8363,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 0.5,
      "insideV0Interval": true
     },
     "V8": {
-     "n": 303,
-     "nDays": 60,
+     "n": 342,
+     "nDays": 70,
      "median": 2.0,
      "p25": 0.0,
      "p75": 4.0,
      "ci95": [
-      1.0,
+      1.5,
       2.0
      ],
-     "shareAbove1mV": 0.5347,
+     "shareAbove1mV": 0.5497,
      "shareOnHalfMvLattice": 1.0,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 1.0,
      "insideV0Interval": false,
-     "straddlingPairsExcluded": 30,
+     "straddlingPairsExcluded": 33,
      "differenceVsV0MaxAbsMedianMv": 1.0
     }
    },
    "trailingFill": {
-    "windowsWithTrailingFill": 3,
-    "shareOfV0": 0.0099,
+    "windowsWithTrailingFill": 4,
+    "shareOfV0": 0.0117,
     "V0WithoutThem": {
-     "n": 300,
-     "nDays": 60,
+     "n": 338,
+     "nDays": 69,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -103,14 +103,14 @@
       1.5
      ],
      "shareAbove1mV": 0.5,
-     "shareOnHalfMvLattice": 0.77
+     "shareOnHalfMvLattice": 0.7899
     },
     "note": "an onset or asymptote second lies after a channel's last real sample and is forward-filled (up to 3 s) past the end of that channel's data; a published-construction artefact of the 1 s grid"
    },
    "familyB_windowSet": {
     "V1_fillMM0": {
-     "n": 294,
-     "nDays": 60,
+     "n": 322,
+     "nDays": 68,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -118,17 +118,17 @@
       0.5,
       1.5
      ],
-     "shareAbove1mV": 0.4694,
-     "shareOnHalfMvLattice": 0.7585,
-     "added": 10,
-     "dropped": 19,
-     "keptShareOfV0": 0.9373,
+     "shareAbove1mV": 0.4752,
+     "shareOnHalfMvLattice": 0.7733,
+     "added": 11,
+     "dropped": 31,
+     "keptShareOfV0": 0.9094,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V2_fillMM1": {
-     "n": 302,
-     "nDays": 60,
+     "n": 341,
+     "nDays": 70,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -136,35 +136,35 @@
       0.5,
       1.5
      ],
-     "shareAbove1mV": 0.4735,
-     "shareOnHalfMvLattice": 0.7682,
+     "shareAbove1mV": 0.478,
+     "shareOnHalfMvLattice": 0.7889,
      "added": 0,
      "dropped": 1,
-     "keptShareOfV0": 0.9967,
+     "keptShareOfV0": 0.9971,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V9a_fillI0": {
-     "n": 295,
-     "nDays": 60,
+     "n": 324,
+     "nDays": 68,
      "median": 1.0,
      "p25": -0.5,
-     "p75": 3.0,
+     "p75": 3.06,
      "ci95": [
       0.5,
       1.5
      ],
-     "shareAbove1mV": 0.4881,
-     "shareOnHalfMvLattice": 0.7627,
+     "shareAbove1mV": 0.4907,
+     "shareOnHalfMvLattice": 0.7778,
      "added": 3,
-     "dropped": 11,
-     "keptShareOfV0": 0.9637,
+     "dropped": 21,
+     "keptShareOfV0": 0.9386,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V9b_fillI1": {
-     "n": 302,
-     "nDays": 60,
+     "n": 341,
+     "nDays": 70,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -172,35 +172,35 @@
       0.5,
       1.5
      ],
-     "shareAbove1mV": 0.4735,
-     "shareOnHalfMvLattice": 0.7682,
+     "shareAbove1mV": 0.478,
+     "shareOnHalfMvLattice": 0.7889,
      "added": 0,
      "dropped": 1,
-     "keptShareOfV0": 0.9967,
+     "keptShareOfV0": 0.9971,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V6_freshOnly": {
-     "n": 223,
-     "nDays": 53,
-     "median": 1.0,
+     "n": 242,
+     "nDays": 61,
+     "median": 0.88,
      "p25": -0.5,
-     "p75": 2.87,
+     "p75": 3.0,
      "ci95": [
       0.5,
       1.25
      ],
-     "shareAbove1mV": 0.4798,
-     "shareOnHalfMvLattice": 0.7713,
+     "shareAbove1mV": 0.4793,
+     "shareOnHalfMvLattice": 0.781,
      "added": 0,
-     "dropped": 80,
-     "keptShareOfV0": 0.736,
-     "differenceOfMediansMv": 0.0,
+     "dropped": 100,
+     "keptShareOfV0": 0.7076,
+     "differenceOfMediansMv": -0.12,
      "insideV0Interval": true
     },
     "V7_strictContiguity": {
-     "n": 301,
-     "nDays": 60,
+     "n": 340,
+     "nDays": 70,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -208,34 +208,34 @@
       0.5,
       1.5
      ],
-     "shareAbove1mV": 0.4983,
-     "shareOnHalfMvLattice": 0.7708,
+     "shareAbove1mV": 0.5,
+     "shareOnHalfMvLattice": 0.7912,
      "added": 0,
      "dropped": 2,
-     "keptShareOfV0": 0.9934,
+     "keptShareOfV0": 0.9942,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true,
      "halfTimeCategoryCountsSeconds": {
-      "1": 66,
-      "0": 54,
-      "2": 21,
-      "none": 151,
-      "3plus": 9
+      "1": 72,
+      "0": 65,
+      "2": 23,
+      "none": 170,
+      "3plus": 10
      }
     }
    },
    "placebo": {
-    "n": 152,
-    "nDays": 52,
+    "n": 170,
+    "nDays": 59,
     "median": 0.0,
-    "p25": -0.75,
+    "p25": -1.0,
     "p75": 1.0,
     "ci95": [
      0.0,
      0.5
     ],
-    "shareAbove1mV": 0.2434,
-    "shareOnHalfMvLattice": 0.8816,
+    "shareAbove1mV": 0.2412,
+    "shareOnHalfMvLattice": 0.8824,
     "v0InsidePlaceboIQR": true,
     "placeboMedianAtLeastV0": false
    },
@@ -246,12 +246,12 @@
    }
   },
   "slow": {
-   "nDrives": 254,
-   "nDays": 80,
-   "nWindows": 637,
+   "nDrives": 258,
+   "nDays": 83,
+   "nWindows": 643,
    "V0": {
-    "n": 637,
-    "nDays": 80,
+    "n": 643,
+    "nDays": 83,
     "median": 1.0,
     "p25": -0.5,
     "p75": 3.0,
@@ -259,14 +259,14 @@
      1.0,
      1.5
     ],
-    "shareAbove1mV": 0.5385,
+    "shareAbove1mV": 0.5365,
     "shareOnHalfMvLattice": 0.9984
    },
    "V0_halfCategoriesStrict": null,
    "familyA_fixedWindows": {
     "V3": {
-     "n": 637,
-     "nDays": 80,
+     "n": 643,
+     "nDays": 83,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -274,15 +274,15 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.4851,
+     "shareAbove1mV": 0.4837,
      "shareOnHalfMvLattice": 0.9984,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V4": {
-     "n": 637,
-     "nDays": 80,
+     "n": 643,
+     "nDays": 83,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -290,15 +290,15 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.4851,
+     "shareAbove1mV": 0.4837,
      "shareOnHalfMvLattice": 0.9984,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V8": {
-     "n": 637,
-     "nDays": 80,
+     "n": 643,
+     "nDays": 83,
      "median": 2.0,
      "p25": -0.5,
      "p75": 4.0,
@@ -306,21 +306,21 @@
       1.5,
       2.0
      ],
-     "shareAbove1mV": 0.5636,
+     "shareAbove1mV": 0.5661,
      "shareOnHalfMvLattice": 1.0,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 1.0,
      "insideV0Interval": false,
-     "straddlingPairsExcluded": 21,
+     "straddlingPairsExcluded": 22,
      "differenceVsV0MaxAbsMedianMv": 1.0
     }
    },
    "trailingFill": {
     "windowsWithTrailingFill": 7,
-    "shareOfV0": 0.011,
+    "shareOfV0": 0.0109,
     "V0WithoutThem": {
-     "n": 630,
-     "nDays": 79,
+     "n": 636,
+     "nDays": 82,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -328,33 +328,33 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.5397,
+     "shareAbove1mV": 0.5377,
      "shareOnHalfMvLattice": 0.9984
     },
     "note": "an onset or asymptote second lies after a channel's last real sample and is forward-filled (up to 3 s) past the end of that channel's data; a published-construction artefact of the 1 s grid"
    },
    "familyB_windowSet": {
     "V1_fillMM0": {
-     "n": 370,
-     "nDays": 67,
-     "median": 1.5,
+     "n": 372,
+     "nDays": 69,
+     "median": 1.25,
      "p25": 0.0,
-     "p75": 2.88,
+     "p75": 2.62,
      "ci95": [
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.5027,
+     "shareAbove1mV": 0.5,
      "shareOnHalfMvLattice": 0.9973,
-     "added": 114,
-     "dropped": 381,
-     "keptShareOfV0": 0.4019,
-     "differenceOfMediansMv": 0.5,
+     "added": 115,
+     "dropped": 386,
+     "keptShareOfV0": 0.3997,
+     "differenceOfMediansMv": 0.25,
      "insideV0Interval": true
     },
     "V2_fillMM1": {
-     "n": 600,
-     "nDays": 80,
+     "n": 604,
+     "nDays": 83,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -365,14 +365,14 @@
      "shareAbove1mV": 0.495,
      "shareOnHalfMvLattice": 0.9983,
      "added": 6,
-     "dropped": 43,
-     "keptShareOfV0": 0.9325,
+     "dropped": 45,
+     "keptShareOfV0": 0.93,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V9a_fillI0": {
-     "n": 366,
-     "nDays": 66,
+     "n": 370,
+     "nDays": 69,
      "median": 1.5,
      "p25": 0.0,
      "p75": 3.0,
@@ -380,17 +380,17 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.5301,
+     "shareAbove1mV": 0.527,
      "shareOnHalfMvLattice": 0.9973,
      "added": 74,
-     "dropped": 345,
-     "keptShareOfV0": 0.4584,
+     "dropped": 347,
+     "keptShareOfV0": 0.4603,
      "differenceOfMediansMv": 0.5,
      "insideV0Interval": true
     },
     "V9b_fillI1": {
-     "n": 597,
-     "nDays": 80,
+     "n": 602,
+     "nDays": 83,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -398,11 +398,11 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.4975,
+     "shareAbove1mV": 0.4967,
      "shareOnHalfMvLattice": 0.9983,
      "added": 4,
-     "dropped": 44,
-     "keptShareOfV0": 0.9309,
+     "dropped": 45,
+     "keptShareOfV0": 0.93,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
@@ -419,14 +419,14 @@
      "shareAbove1mV": 0.7143,
      "shareOnHalfMvLattice": 1.0,
      "added": 0,
-     "dropped": 623,
-     "keptShareOfV0": 0.022,
+     "dropped": 629,
+     "keptShareOfV0": 0.0218,
      "differenceOfMediansMv": 0.75,
      "insideV0Interval": false
     },
     "V7_strictContiguity": {
-     "n": 626,
-     "nDays": 79,
+     "n": 630,
+     "nDays": 82,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -434,25 +434,25 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.5399,
+     "shareAbove1mV": 0.5397,
      "shareOnHalfMvLattice": 0.9984,
      "added": 0,
-     "dropped": 11,
-     "keptShareOfV0": 0.9827,
+     "dropped": 13,
+     "keptShareOfV0": 0.9798,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true,
      "halfTimeCategoryCountsSeconds": {
       "3plus": 34,
-      "none": 288,
+      "none": 290,
       "2": 70,
-      "1": 75,
+      "1": 77,
       "0": 159
      }
     }
    },
    "placebo": {
-    "n": 283,
-    "nDays": 65,
+    "n": 285,
+    "nDays": 66,
     "median": 0.0,
     "p25": -1.0,
     "p75": 1.0,
@@ -460,7 +460,7 @@
      0.0,
      0.5
     ],
-    "shareAbove1mV": 0.2403,
+    "shareAbove1mV": 0.2386,
     "shareOnHalfMvLattice": 1.0,
     "v0InsidePlaceboIQR": true,
     "placeboMedianAtLeastV0": false
@@ -473,8 +473,8 @@
   }
  },
  "pooledV0": {
-  "n": 940,
-  "nDays": 133,
+  "n": 985,
+  "nDays": 144,
   "median": 1.0,
   "p25": -0.5,
   "p75": 3.0,
@@ -482,12 +482,12 @@
    1.0,
    1.5
   ],
-  "shareAbove1mV": 0.5255,
-  "shareOnHalfMvLattice": 0.9245,
+  "shareAbove1mV": 0.5239,
+  "shareOnHalfMvLattice": 0.9259,
   "storedInterval": [
    1.0,
    1.5
   ]
  },
- "rawListSha256": "047184c1306a6446e3c08d20605216be451f17b4252da3f9f85ec6e1f13695bf"
+ "rawListSha256": "97f06dd00851af564ab4476323dcae33212c4475dea1d55fef6be4e6d683182c"
 }

@@ -3,23 +3,23 @@
  "specRev": 1,
  "stats": {
   "cacheHits": 796,
-  "extracted": 0,
+  "extracted": 82,
   "noRaw": 0,
   "notOk": 11
  },
  "reconciliation": {
-  "compared": 785,
+  "compared": 867,
   "mismatches": 0,
   "skippedNoM559Cache": 0,
   "files": []
  },
  "extractorSourceHash": "862dc6ccad5126c7",
  "population": {
-  "masterRows": 796,
-  "withRaw": 796,
-  "ok": 785,
-  "canonClean": 783,
-  "fuelAllZeroOrMissing": 334,
+  "masterRows": 878,
+  "withRaw": 878,
+  "ok": 867,
+  "canonClean": 865,
+  "fuelAllZeroOrMissing": 416,
   "noCoolant": 0
  },
  "support": {
@@ -40,10 +40,10 @@
  "minInterval": 10,
  "strata": {
   "fast": {
-   "nDrives": 357,
-   "nDays": 66,
-   "gridSeconds": 342227,
-   "drivesWithoutFuelRate": 101,
+   "nDrives": 432,
+   "nDays": 79,
+   "gridSeconds": 399022,
+   "drivesWithoutFuelRate": 176,
    "base": {
     "seconds": 25,
     "intervals": 1,
@@ -265,10 +265,10 @@
    }
   },
   "slow": {
-   "nDrives": 425,
-   "nDays": 89,
-   "gridSeconds": 615563,
-   "drivesWithoutFuelRate": 233,
+   "nDrives": 432,
+   "nDays": 94,
+   "gridSeconds": 622017,
+   "drivesWithoutFuelRate": 240,
    "base": {
     "seconds": 0,
     "intervals": 0,
@@ -902,5 +902,5 @@
   }
  },
  "sidecarRows": 1,
- "rawListSha256": "a7a1bbfa726e7e9f513fa29d23af9b4d62c3384c3855f6beb5724302f46ac550"
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db"
 }

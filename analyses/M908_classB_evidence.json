@@ -1,0 +1,5720 @@
+{
+ "milestone": "M908",
+ "floors": {
+  "n": 200,
+  "drives": 10,
+  "days": 5
+ },
+ "regenRows": [
+  {
+   "cell": "all/temperature/allSoc/-10–0°C",
+   "head": {
+    "fast": {
+     "n": 33,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 54,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 87,
+     "drives": 3,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 42,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 95,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 137,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "fastFloorMargins": {
+    "n": -158,
+    "drives": -7,
+    "days": -2
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 47.78,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 39.82,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "all/temperature/allSoc/0–10°C",
+   "head": {
+    "fast": {
+     "n": 2522,
+     "drives": 51,
+     "days": 23,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 274,
+     "drives": 9,
+     "days": 9,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 2796,
+     "drives": 60,
+     "days": 28,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 4446,
+     "drives": 93,
+     "days": 36,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 524,
+     "drives": 15,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 4970,
+     "drives": 108,
+     "days": 42,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 4246,
+    "drives": 83,
+    "days": 31
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 48.9,
+    "ci95": [
+     46.18,
+     51.0
+    ]
+   },
+   "nowPoint": {
+    "eff": 47.39,
+    "ci95": [
+     44.13,
+     50.3
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "all/temperature/band 40-50/0–10°C",
+   "head": {
+    "fast": {
+     "n": 28,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 8,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 36,
+     "drives": 5,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 54,
+     "drives": 6,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 8,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 62,
+     "drives": 8,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -146,
+    "drives": -4,
+    "days": 1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 32.7,
+    "ci95": [
+     0.0,
+     41.08
+    ]
+   },
+   "nowPoint": {
+    "eff": 34.15,
+    "ci95": [
+     12.96,
+     39.87
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "all/temperature/band 40-50/20–30°C",
+   "head": {
+    "fast": {
+     "n": 106,
+     "drives": 21,
+     "days": 15,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 111,
+     "drives": 38,
+     "days": 27,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 217,
+     "drives": 59,
+     "days": 42,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 106,
+     "drives": 21,
+     "days": 15,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 111,
+     "drives": 38,
+     "days": 27,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 217,
+     "drives": 59,
+     "days": 42,
+     "status": "held",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -94,
+    "drives": 11,
+    "days": 10
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 48.96,
+    "ci95": [
+     26.45,
+     68.96
+    ]
+   },
+   "nowPoint": {
+    "eff": null,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "all/temperature/band 55-60/0–10°C",
+   "head": {
+    "fast": {
+     "n": 372,
+     "drives": 25,
+     "days": 18,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 37,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 409,
+     "drives": 29,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 635,
+     "drives": 40,
+     "days": 26,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 68,
+     "drives": 8,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 703,
+     "drives": 48,
+     "days": 31,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 435,
+    "drives": 30,
+    "days": 21
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 49.8,
+    "ci95": [
+     40.99,
+     55.91
+    ]
+   },
+   "nowPoint": {
+    "eff": 47.41,
+    "ci95": [
+     41.48,
+     52.56
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "all/temperature/band 60-63/0–10°C",
+   "head": {
+    "fast": {
+     "n": 223,
+     "drives": 23,
+     "days": 18,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 31,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 254,
+     "drives": 25,
+     "days": 19,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 382,
+     "drives": 39,
+     "days": 28,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 44,
+     "drives": 5,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 426,
+     "drives": 44,
+     "days": 30,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 182,
+    "drives": 29,
+    "days": 23
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 57.72,
+    "ci95": [
+     50.48,
+     63.85
+    ]
+   },
+   "nowPoint": {
+    "eff": 49.85,
+    "ci95": [
+     42.23,
+     56.64
+    ]
+   },
+   "newPointInsideHeadInterval": false
+  },
+  {
+   "cell": "all/temperature/band 63-66/-10–0°C",
+   "head": {
+    "fast": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 1,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -200,
+    "drives": -10,
+    "days": -5
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": null,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 0.0,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "all/temperature/band 63-66/0–10°C",
+   "head": {
+    "fast": {
+     "n": 297,
+     "drives": 24,
+     "days": 16,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 11,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 308,
+     "drives": 25,
+     "days": 16,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 485,
+     "drives": 44,
+     "days": 27,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 49,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 534,
+     "drives": 48,
+     "days": 28,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 285,
+    "drives": 34,
+    "days": 22
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 54.22,
+    "ci95": [
+     47.78,
+     60.03
+    ]
+   },
+   "nowPoint": {
+    "eff": 52.65,
+    "ci95": [
+     45.43,
+     58.78
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "all/temperature/band 66-69/0–10°C",
+   "head": {
+    "fast": {
+     "n": 320,
+     "drives": 29,
+     "days": 16,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 24,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 344,
+     "drives": 31,
+     "days": 16,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 595,
+     "drives": 51,
+     "days": 28,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 50,
+     "drives": 5,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 645,
+     "drives": 56,
+     "days": 30,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 395,
+    "drives": 41,
+    "days": 23
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 51.06,
+    "ci95": [
+     45.01,
+     55.61
+    ]
+   },
+   "nowPoint": {
+    "eff": 50.0,
+    "ci95": [
+     44.09,
+     54.43
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "all/temperature/band 69-72/0–10°C",
+   "head": {
+    "fast": {
+     "n": 260,
+     "drives": 24,
+     "days": 13,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 24,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 284,
+     "drives": 27,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 537,
+     "drives": 45,
+     "days": 24,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 36,
+     "drives": 6,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 573,
+     "drives": 51,
+     "days": 27,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 337,
+    "drives": 35,
+    "days": 19
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 43.14,
+    "ci95": [
+     26.75,
+     49.35
+    ]
+   },
+   "nowPoint": {
+    "eff": 48.1,
+    "ci95": [
+     36.56,
+     55.67
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "all/temperature/band 72-100/-10–0°C",
+   "head": {
+    "fast": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 32,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 32,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 9,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 57,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 66,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -191,
+    "drives": -9,
+    "days": -4
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 22.54,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 16.04,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/speed/allSoc/40-50",
+   "head": {
+    "fast": {
+     "n": 1046,
+     "drives": 66,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 80,
+     "drives": 8,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1126,
+     "drives": 74,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 1446,
+     "drives": 85,
+     "days": 30,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 172,
+     "drives": 15,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1618,
+     "drives": 100,
+     "days": 32,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 1246,
+    "drives": 75,
+    "days": 25
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 62.34,
+    "ci95": [
+     57.75,
+     65.77
+    ]
+   },
+   "nowPoint": {
+    "eff": 62.81,
+    "ci95": [
+     59.01,
+     65.6
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/allSoc/50-60",
+   "head": {
+    "fast": {
+     "n": 664,
+     "drives": 20,
+     "days": 16,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 37,
+     "drives": 5,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 701,
+     "drives": 25,
+     "days": 16,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 978,
+     "drives": 30,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 85,
+     "drives": 8,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1063,
+     "drives": 38,
+     "days": 25,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 778,
+    "drives": 20,
+    "days": 17
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 65.08,
+    "ci95": [
+     62.11,
+     68.62
+    ]
+   },
+   "nowPoint": {
+    "eff": 65.54,
+    "ci95": [
+     62.72,
+     68.03
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/allSoc/60-70",
+   "head": {
+    "fast": {
+     "n": 569,
+     "drives": 16,
+     "days": 13,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 23,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 592,
+     "drives": 20,
+     "days": 13,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 843,
+     "drives": 24,
+     "days": 18,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 53,
+     "drives": 6,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 896,
+     "drives": 30,
+     "days": 20,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 643,
+    "drives": 14,
+    "days": 13
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 62.05,
+    "ci95": [
+     53.27,
+     69.04
+    ]
+   },
+   "nowPoint": {
+    "eff": 58.12,
+    "ci95": [
+     51.35,
+     64.89
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/allSoc/70-80",
+   "head": {
+    "fast": {
+     "n": 368,
+     "drives": 16,
+     "days": 13,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 24,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 392,
+     "drives": 19,
+     "days": 13,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 500,
+     "drives": 24,
+     "days": 18,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 35,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 535,
+     "drives": 28,
+     "days": 19,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 300,
+    "drives": 14,
+    "days": 13
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 57.41,
+    "ci95": [
+     52.4,
+     60.85
+    ]
+   },
+   "nowPoint": {
+    "eff": 56.42,
+    "ci95": [
+     49.84,
+     59.23
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/allSoc/90-100",
+   "head": {
+    "fast": {
+     "n": 66,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 66,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 72,
+     "drives": 7,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 72,
+     "drives": 7,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -128,
+    "drives": -3,
+    "days": 0
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 67.39,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 66.25,
+    "ci95": [
+     58.14,
+     69.72
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/speed/band 40-50/10-20",
+   "head": {
+    "fast": {
+     "n": 7,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 3,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 10,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 19,
+     "drives": 5,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 3,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 22,
+     "drives": 6,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -181,
+    "drives": -5,
+    "days": 0
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 43.6,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 44.29,
+    "ci95": [
+     27.6,
+     53.65
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/speed/band 40-50/20-30",
+   "head": {
+    "fast": {
+     "n": 5,
+     "drives": 2,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 2,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 7,
+     "drives": 3,
+     "days": 4,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 14,
+     "drives": 4,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 2,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 16,
+     "drives": 5,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -186,
+    "drives": -6,
+    "days": 0
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 51.63,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 43.99,
+    "ci95": [
+     3.93,
+     61.54
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/speed/band 50-55/30-40",
+   "head": {
+    "fast": {
+     "n": 217,
+     "drives": 33,
+     "days": 19,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 29,
+     "drives": 4,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 246,
+     "drives": 37,
+     "days": 20,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 273,
+     "drives": 43,
+     "days": 26,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 86,
+     "drives": 12,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 359,
+     "drives": 55,
+     "days": 29,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 73,
+    "drives": 33,
+    "days": 21
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 56.3,
+    "ci95": [
+     49.26,
+     63.72
+    ]
+   },
+   "nowPoint": {
+    "eff": 55.07,
+    "ci95": [
+     49.99,
+     60.91
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 55-60/30-40",
+   "head": {
+    "fast": {
+     "n": 588,
+     "drives": 57,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 42,
+     "drives": 6,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 630,
+     "drives": 63,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 637,
+     "drives": 66,
+     "days": 27,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 154,
+     "drives": 18,
+     "days": 9,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 791,
+     "drives": 84,
+     "days": 32,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 437,
+    "drives": 56,
+    "days": 22
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 61.93,
+    "ci95": [
+     57.57,
+     65.6
+    ]
+   },
+   "nowPoint": {
+    "eff": 60.24,
+    "ci95": [
+     55.97,
+     64.06
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 55-60/40-50",
+   "head": {
+    "fast": {
+     "n": 130,
+     "drives": 30,
+     "days": 18,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 11,
+     "drives": 4,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 141,
+     "drives": 34,
+     "days": 18,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 146,
+     "drives": 33,
+     "days": 21,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 33,
+     "drives": 8,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 179,
+     "drives": 41,
+     "days": 25,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -54,
+    "drives": 23,
+    "days": 16
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 36.44,
+    "ci95": [
+     30.7,
+     43.55
+    ]
+   },
+   "nowPoint": {
+    "eff": 37.32,
+    "ci95": [
+     31.95,
+     44.04
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 60-63/40-50",
+   "head": {
+    "fast": {
+     "n": 108,
+     "drives": 23,
+     "days": 13,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 14,
+     "drives": 3,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 122,
+     "drives": 26,
+     "days": 13,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 130,
+     "drives": 30,
+     "days": 18,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 23,
+     "drives": 6,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 153,
+     "drives": 36,
+     "days": 20,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -70,
+    "drives": 20,
+    "days": 13
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 55.72,
+    "ci95": [
+     46.33,
+     65.33
+    ]
+   },
+   "nowPoint": {
+    "eff": 56.49,
+    "ci95": [
+     47.81,
+     65.0
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 60-63/50-60",
+   "head": {
+    "fast": {
+     "n": 13,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 2,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 15,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 17,
+     "drives": 6,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 12,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 29,
+     "drives": 9,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -183,
+    "drives": -4,
+    "days": 1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 43.59,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 33.05,
+    "ci95": [
+     10.08,
+     61.41
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/speed/band 60-63/60-70",
+   "head": {
+    "fast": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 2,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 1,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 3,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -198,
+    "drives": -9,
+    "days": -4
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": null,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 0.54,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/speed/band 63-66/30-40",
+   "head": {
+    "fast": {
+     "n": 380,
+     "drives": 51,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 29,
+     "drives": 5,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 409,
+     "drives": 56,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 536,
+     "drives": 74,
+     "days": 31,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 66,
+     "drives": 11,
+     "days": 9,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 602,
+     "drives": 85,
+     "days": 32,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 336,
+    "drives": 64,
+    "days": 26
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 61.62,
+    "ci95": [
+     56.21,
+     66.16
+    ]
+   },
+   "nowPoint": {
+    "eff": 61.76,
+    "ci95": [
+     56.54,
+     66.04
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 63-66/40-50",
+   "head": {
+    "fast": {
+     "n": 187,
+     "drives": 30,
+     "days": 17,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 12,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 199,
+     "drives": 34,
+     "days": 18,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 256,
+     "drives": 42,
+     "days": 23,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 23,
+     "drives": 7,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 279,
+     "drives": 49,
+     "days": 26,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 56,
+    "drives": 32,
+    "days": 18
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 60.24,
+    "ci95": [
+     54.65,
+     65.41
+    ]
+   },
+   "nowPoint": {
+    "eff": 59.08,
+    "ci95": [
+     54.44,
+     63.55
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 63-66/50-60",
+   "head": {
+    "fast": {
+     "n": 120,
+     "drives": 15,
+     "days": 12,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 4,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 124,
+     "drives": 17,
+     "days": 13,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 170,
+     "drives": 21,
+     "days": 15,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 16,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 186,
+     "drives": 25,
+     "days": 18,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -30,
+    "drives": 11,
+    "days": 10
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 55.92,
+    "ci95": [
+     48.25,
+     68.53
+    ]
+   },
+   "nowPoint": {
+    "eff": 54.41,
+    "ci95": [
+     49.01,
+     61.61
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 63-66/80-90",
+   "head": {
+    "fast": {
+     "n": 45,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 45,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 53,
+     "drives": 8,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 53,
+     "drives": 8,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -147,
+    "drives": -2,
+    "days": 1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 67.35,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 66.22,
+    "ci95": [
+     58.86,
+     76.14
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/speed/band 63-66/90-100",
+   "head": {
+    "fast": {
+     "n": 23,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 23,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 24,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 24,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "fastFloorMargins": {
+    "n": -176,
+    "drives": -5,
+    "days": -1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 70.08,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 69.6,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/speed/band 66-69/40-50",
+   "head": {
+    "fast": {
+     "n": 231,
+     "drives": 28,
+     "days": 18,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 15,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 246,
+     "drives": 32,
+     "days": 19,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 288,
+     "drives": 38,
+     "days": 24,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 36,
+     "drives": 8,
+     "days": 7,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 324,
+     "drives": 46,
+     "days": 28,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 88,
+    "drives": 28,
+    "days": 19
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 64.53,
+    "ci95": [
+     57.99,
+     69.86
+    ]
+   },
+   "nowPoint": {
+    "eff": 63.38,
+    "ci95": [
+     56.68,
+     67.98
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 66-69/60-70",
+   "head": {
+    "fast": {
+     "n": 223,
+     "drives": 13,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 223,
+     "drives": 13,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 318,
+     "drives": 18,
+     "days": 12,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 8,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 326,
+     "drives": 20,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 118,
+    "drives": 8,
+    "days": 7
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 63.61,
+    "ci95": [
+     50.9,
+     70.19
+    ]
+   },
+   "nowPoint": {
+    "eff": 58.79,
+    "ci95": [
+     48.19,
+     67.26
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 66-69/70-80",
+   "head": {
+    "fast": {
+     "n": 152,
+     "drives": 11,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 152,
+     "drives": 11,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 217,
+     "drives": 16,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 9,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 226,
+     "drives": 17,
+     "days": 11,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 17,
+    "drives": 6,
+    "days": 5
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 59.69,
+    "ci95": [
+     52.8,
+     70.47
+    ]
+   },
+   "nowPoint": {
+    "eff": 57.58,
+    "ci95": [
+     51.83,
+     64.96
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 69-72/30-40",
+   "head": {
+    "fast": {
+     "n": 286,
+     "drives": 38,
+     "days": 19,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 11,
+     "drives": 3,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 297,
+     "drives": 41,
+     "days": 19,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 444,
+     "drives": 57,
+     "days": 28,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 41,
+     "drives": 8,
+     "days": 7,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 485,
+     "drives": 65,
+     "days": 29,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 244,
+    "drives": 47,
+    "days": 23
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 68.23,
+    "ci95": [
+     62.08,
+     73.64
+    ]
+   },
+   "nowPoint": {
+    "eff": 69.64,
+    "ci95": [
+     63.99,
+     74.25
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 69-72/40-50",
+   "head": {
+    "fast": {
+     "n": 198,
+     "drives": 22,
+     "days": 15,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 4,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 202,
+     "drives": 24,
+     "days": 15,
+     "status": "held",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 301,
+     "drives": 31,
+     "days": 20,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 17,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 318,
+     "drives": 35,
+     "days": 21,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 101,
+    "drives": 21,
+    "days": 15
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": null,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 70.38,
+    "ci95": [
+     64.79,
+     75.17
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/speed/band 69-72/60-70",
+   "head": {
+    "fast": {
+     "n": 202,
+     "drives": 13,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 10,
+     "drives": 3,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 212,
+     "drives": 16,
+     "days": 11,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 304,
+     "drives": 20,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 22,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 326,
+     "drives": 25,
+     "days": 17,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 104,
+    "drives": 10,
+    "days": 9
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 63.57,
+    "ci95": [
+     57.17,
+     71.87
+    ]
+   },
+   "nowPoint": {
+    "eff": 60.21,
+    "ci95": [
+     55.09,
+     66.69
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 69-72/80-90",
+   "head": {
+    "fast": {
+     "n": 23,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 23,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 29,
+     "drives": 7,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 29,
+     "drives": 7,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -171,
+    "drives": -3,
+    "days": 1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 52.45,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 51.71,
+    "ci95": [
+     2.58,
+     64.51
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/speed/band 72-100/0-10",
+   "head": {
+    "fast": {
+     "n": 1093,
+     "drives": 85,
+     "days": 25,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 165,
+     "drives": 14,
+     "days": 9,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1258,
+     "drives": 99,
+     "days": 26,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 1705,
+     "drives": 135,
+     "days": 38,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 317,
+     "drives": 24,
+     "days": 15,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 2022,
+     "drives": 159,
+     "days": 39,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 1505,
+    "drives": 125,
+    "days": 33
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 9.61,
+    "ci95": [
+     7.43,
+     12.13
+    ]
+   },
+   "nowPoint": {
+    "eff": 8.85,
+    "ci95": [
+     6.99,
+     10.64
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 72-100/10-20",
+   "head": {
+    "fast": {
+     "n": 933,
+     "drives": 73,
+     "days": 25,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 175,
+     "drives": 13,
+     "days": 9,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1108,
+     "drives": 86,
+     "days": 26,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 1443,
+     "drives": 116,
+     "days": 38,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 269,
+     "drives": 21,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1712,
+     "drives": 137,
+     "days": 39,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 1243,
+    "drives": 106,
+    "days": 33
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 50.54,
+    "ci95": [
+     48.33,
+     52.6
+    ]
+   },
+   "nowPoint": {
+    "eff": 50.04,
+    "ci95": [
+     47.19,
+     52.88
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 72-100/30-40",
+   "head": {
+    "fast": {
+     "n": 410,
+     "drives": 46,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 50,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 460,
+     "drives": 51,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 644,
+     "drives": 68,
+     "days": 33,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 93,
+     "drives": 10,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 737,
+     "drives": 78,
+     "days": 34,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 444,
+    "drives": 58,
+    "days": 28
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 67.74,
+    "ci95": [
+     59.27,
+     74.2
+    ]
+   },
+   "nowPoint": {
+    "eff": 68.3,
+    "ci95": [
+     61.88,
+     73.57
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 72-100/40-50",
+   "head": {
+    "fast": {
+     "n": 176,
+     "drives": 21,
+     "days": 15,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 23,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 199,
+     "drives": 25,
+     "days": 17,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 307,
+     "drives": 32,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 38,
+     "drives": 8,
+     "days": 7,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 345,
+     "drives": 40,
+     "days": 27,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 107,
+    "drives": 22,
+    "days": 17
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 69.91,
+    "ci95": [
+     61.4,
+     76.83
+    ]
+   },
+   "nowPoint": {
+    "eff": 69.28,
+    "ci95": [
+     63.6,
+     74.49
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 72-100/50-60",
+   "head": {
+    "fast": {
+     "n": 101,
+     "drives": 11,
+     "days": 10,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 22,
+     "drives": 3,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 123,
+     "drives": 14,
+     "days": 12,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 136,
+     "drives": 16,
+     "days": 12,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 29,
+     "drives": 6,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 165,
+     "drives": 22,
+     "days": 17,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -64,
+    "drives": 6,
+    "days": 7
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 69.43,
+    "ci95": [
+     57.79,
+     78.62
+    ]
+   },
+   "nowPoint": {
+    "eff": 71.35,
+    "ci95": [
+     55.8,
+     84.16
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/speed/band 72-100/80-90",
+   "head": {
+    "fast": {
+     "n": 3,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 5,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 8,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 4,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 5,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 9,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "fastFloorMargins": {
+    "n": -196,
+    "drives": -6,
+    "days": -1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 14.89,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 13.54,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/allSoc/-10–0°C",
+   "head": {
+    "fast": {
+     "n": 33,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 54,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 87,
+     "drives": 3,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 42,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 95,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 137,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "fastFloorMargins": {
+    "n": -158,
+    "drives": -7,
+    "days": -2
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 47.78,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 39.82,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/allSoc/0–10°C",
+   "head": {
+    "fast": {
+     "n": 2134,
+     "drives": 42,
+     "days": 17,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 151,
+     "drives": 5,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 2285,
+     "drives": 47,
+     "days": 19,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 4058,
+     "drives": 84,
+     "days": 30,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 401,
+     "drives": 11,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 4459,
+     "drives": 95,
+     "days": 33,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 3858,
+    "drives": 74,
+    "days": 25
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 49.41,
+    "ci95": [
+     46.65,
+     51.95
+    ]
+   },
+   "nowPoint": {
+    "eff": 47.5,
+    "ci95": [
+     43.97,
+     50.78
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/temperature/allSoc/20–30°C",
+   "head": {
+    "fast": {
+     "n": 4005,
+     "drives": 32,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 444,
+     "drives": 5,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 4449,
+     "drives": 37,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 4959,
+     "drives": 41,
+     "days": 18,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 866,
+     "drives": 11,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 5825,
+     "drives": 52,
+     "days": 19,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 4759,
+    "drives": 31,
+    "days": 13
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 62.02,
+    "ci95": [
+     60.12,
+     63.78
+    ]
+   },
+   "nowPoint": {
+    "eff": 61.83,
+    "ci95": [
+     60.39,
+     63.32
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/temperature/band 40-50/0–10°C",
+   "head": {
+    "fast": {
+     "n": 18,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 8,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 26,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 44,
+     "drives": 5,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 8,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 52,
+     "drives": 7,
+     "days": 7,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -156,
+    "drives": -5,
+    "days": 0
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 23.03,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 31.75,
+    "ci95": [
+     2.72,
+     38.96
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/band 50-55/0–10°C",
+   "head": {
+    "fast": {
+     "n": 196,
+     "drives": 15,
+     "days": 10,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 18,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 214,
+     "drives": 18,
+     "days": 12,
+     "status": "held",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 378,
+     "drives": 25,
+     "days": 17,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 64,
+     "drives": 5,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 442,
+     "drives": 30,
+     "days": 19,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 178,
+    "drives": 15,
+    "days": 12
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": null,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 49.23,
+    "ci95": [
+     43.8,
+     53.58
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/band 50-55/10–20°C",
+   "head": {
+    "fast": {
+     "n": 368,
+     "drives": 26,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 107,
+     "drives": 8,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 475,
+     "drives": 34,
+     "days": 18,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 410,
+     "drives": 28,
+     "days": 16,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 234,
+     "drives": 15,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 644,
+     "drives": 43,
+     "days": 23,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 210,
+    "drives": 18,
+    "days": 11
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 55.88,
+    "ci95": [
+     52.72,
+     59.17
+    ]
+   },
+   "nowPoint": {
+    "eff": 53.8,
+    "ci95": [
+     50.54,
+     57.03
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/temperature/band 50-55/30–40°C",
+   "head": {
+    "fast": {
+     "n": 91,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 91,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 119,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 119,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "fastFloorMargins": {
+    "n": -81,
+    "drives": -6,
+    "days": -1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 48.99,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 56.36,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/band 55-60/0–10°C",
+   "head": {
+    "fast": {
+     "n": 290,
+     "drives": 20,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 7,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 297,
+     "drives": 21,
+     "days": 15,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 553,
+     "drives": 35,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 38,
+     "drives": 5,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 591,
+     "drives": 40,
+     "days": 24,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 353,
+    "drives": 25,
+    "days": 17
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 50.0,
+    "ci95": [
+     40.99,
+     55.95
+    ]
+   },
+   "nowPoint": {
+    "eff": 47.21,
+    "ci95": [
+     41.51,
+     52.21
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/temperature/band 55-60/10–20°C",
+   "head": {
+    "fast": {
+     "n": 871,
+     "drives": 40,
+     "days": 18,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 122,
+     "drives": 10,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 993,
+     "drives": 50,
+     "days": 21,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 938,
+     "drives": 45,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 287,
+     "drives": 18,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1225,
+     "drives": 63,
+     "days": 27,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 738,
+    "drives": 35,
+    "days": 17
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 57.06,
+    "ci95": [
+     51.23,
+     61.7
+    ]
+   },
+   "nowPoint": {
+    "eff": 54.78,
+    "ci95": [
+     49.1,
+     59.66
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/temperature/band 60-63/0–10°C",
+   "head": {
+    "fast": {
+     "n": 196,
+     "drives": 19,
+     "days": 14,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 196,
+     "drives": 19,
+     "days": 14,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 355,
+     "drives": 35,
+     "days": 24,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 13,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 368,
+     "drives": 38,
+     "days": 25,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 155,
+    "drives": 25,
+    "days": 19
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 60.17,
+    "ci95": [
+     53.09,
+     65.75
+    ]
+   },
+   "nowPoint": {
+    "eff": 50.49,
+    "ci95": [
+     42.35,
+     57.76
+    ]
+   },
+   "newPointInsideHeadInterval": false
+  },
+  {
+   "cell": "cold/temperature/band 60-63/30–40°C",
+   "head": {
+    "fast": {
+     "n": 93,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 93,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 155,
+     "drives": 8,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 155,
+     "drives": 8,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -45,
+    "drives": -2,
+    "days": 0
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 65.76,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 64.69,
+    "ci95": [
+     58.58,
+     69.55
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/band 63-66/-10–0°C",
+   "head": {
+    "fast": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 1,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -200,
+    "drives": -10,
+    "days": -5
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": null,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 0.0,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/band 63-66/0–10°C",
+   "head": {
+    "fast": {
+     "n": 280,
+     "drives": 22,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 280,
+     "drives": 22,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 468,
+     "drives": 42,
+     "days": 25,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 38,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 506,
+     "drives": 45,
+     "days": 26,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 268,
+    "drives": 32,
+    "days": 20
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 53.44,
+    "ci95": [
+     46.05,
+     59.78
+    ]
+   },
+   "nowPoint": {
+    "eff": 52.1,
+    "ci95": [
+     43.64,
+     58.45
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/temperature/band 63-66/20–30°C",
+   "head": {
+    "fast": {
+     "n": 589,
+     "drives": 19,
+     "days": 12,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 76,
+     "drives": 4,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 665,
+     "drives": 23,
+     "days": 12,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 664,
+     "drives": 22,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 105,
+     "drives": 8,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 769,
+     "drives": 30,
+     "days": 15,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 464,
+    "drives": 12,
+    "days": 9
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 60.47,
+    "ci95": [
+     53.58,
+     64.33
+    ]
+   },
+   "nowPoint": {
+    "eff": 59.3,
+    "ci95": [
+     53.91,
+     63.44
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/temperature/band 63-66/30–40°C",
+   "head": {
+    "fast": {
+     "n": 221,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 221,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 294,
+     "drives": 7,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 294,
+     "drives": 7,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "fastFloorMargins": {
+    "n": 94,
+    "drives": -3,
+    "days": -1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 61.53,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 61.33,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/band 66-69/0–10°C",
+   "head": {
+    "fast": {
+     "n": 284,
+     "drives": 27,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 8,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 292,
+     "drives": 28,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 559,
+     "drives": 49,
+     "days": 26,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 34,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 593,
+     "drives": 53,
+     "days": 28,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 359,
+    "drives": 39,
+    "days": 21
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 48.99,
+    "ci95": [
+     41.39,
+     54.15
+    ]
+   },
+   "nowPoint": {
+    "eff": 48.9,
+    "ci95": [
+     42.2,
+     53.6
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/temperature/band 66-69/10–20°C",
+   "head": {
+    "fast": {
+     "n": 938,
+     "drives": 50,
+     "days": 21,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 127,
+     "drives": 9,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1065,
+     "drives": 59,
+     "days": 24,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 1298,
+     "drives": 66,
+     "days": 28,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 256,
+     "drives": 15,
+     "days": 12,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1554,
+     "drives": 81,
+     "days": 33,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 1098,
+    "drives": 56,
+    "days": 23
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 58.41,
+    "ci95": [
+     53.35,
+     61.91
+    ]
+   },
+   "nowPoint": {
+    "eff": 58.53,
+    "ci95": [
+     55.04,
+     61.19
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/temperature/band 66-69/30–40°C",
+   "head": {
+    "fast": {
+     "n": 461,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 461,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 503,
+     "drives": 6,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 503,
+     "drives": 6,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "fastFloorMargins": {
+    "n": 303,
+    "drives": -4,
+    "days": -1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 64.33,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 64.42,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/band 69-72/0–10°C",
+   "head": {
+    "fast": {
+     "n": 199,
+     "drives": 21,
+     "days": 11,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 23,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 222,
+     "drives": 23,
+     "days": 12,
+     "status": "held",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 476,
+     "drives": 42,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 35,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 511,
+     "drives": 47,
+     "days": 25,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 276,
+    "drives": 32,
+    "days": 17
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": null,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 48.79,
+    "ci95": [
+     36.59,
+     56.49
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/band 69-72/30–40°C",
+   "head": {
+    "fast": {
+     "n": 363,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 363,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 478,
+     "drives": 6,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 478,
+     "drives": 6,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "fastFloorMargins": {
+    "n": 278,
+    "drives": -4,
+    "days": -1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 61.58,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 62.44,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/band 72-100/-10–0°C",
+   "head": {
+    "fast": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 32,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 32,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 9,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 57,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 66,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -191,
+    "drives": -9,
+    "days": -4
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 22.54,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 16.04,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/temperature/band 72-100/0–10°C",
+   "head": {
+    "fast": {
+     "n": 671,
+     "drives": 31,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 87,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 758,
+     "drives": 34,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 1225,
+     "drives": 61,
+     "days": 27,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 171,
+     "drives": 7,
+     "days": 7,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1396,
+     "drives": 68,
+     "days": 28,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 1025,
+    "drives": 51,
+    "days": 22
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 44.62,
+    "ci95": [
+     35.86,
+     50.68
+    ]
+   },
+   "nowPoint": {
+    "eff": 41.09,
+    "ci95": [
+     34.65,
+     46.38
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/temperature/band 72-100/10–20°C",
+   "head": {
+    "fast": {
+     "n": 1916,
+     "drives": 56,
+     "days": 21,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 330,
+     "drives": 8,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 2246,
+     "drives": 64,
+     "days": 23,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 2750,
+     "drives": 76,
+     "days": 29,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 532,
+     "drives": 13,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 3282,
+     "drives": 89,
+     "days": 33,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 2550,
+    "drives": 66,
+    "days": 24
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 57.48,
+    "ci95": [
+     52.66,
+     61.24
+    ]
+   },
+   "nowPoint": {
+    "eff": 57.5,
+    "ci95": [
+     53.69,
+     60.63
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/allSoc/60-90",
+   "head": {
+    "fast": {
+     "n": 1036,
+     "drives": 16,
+     "days": 13,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 48,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1084,
+     "drives": 20,
+     "days": 13,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 1467,
+     "drives": 24,
+     "days": 18,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 87,
+     "drives": 6,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1554,
+     "drives": 30,
+     "days": 20,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 1267,
+    "drives": 14,
+    "days": 13
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 59.9,
+    "ci95": [
+     54.36,
+     63.08
+    ]
+   },
+   "nowPoint": {
+    "eff": 57.41,
+    "ci95": [
+     52.34,
+     60.54
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/allSoc/90-120",
+   "head": {
+    "fast": {
+     "n": 86,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 86,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 92,
+     "drives": 7,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 92,
+     "drives": 7,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -108,
+    "drives": -3,
+    "days": 0
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 68.03,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 67.28,
+    "ci95": [
+     61.01,
+     68.83
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/zones10/band 40-50/10-30",
+   "head": {
+    "fast": {
+     "n": 12,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 5,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 17,
+     "drives": 5,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 32,
+     "drives": 6,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 5,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 37,
+     "drives": 8,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -168,
+    "drives": -4,
+    "days": 1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 47.77,
+    "ci95": [
+     17.78,
+     58.12
+    ]
+   },
+   "nowPoint": {
+    "eff": 44.13,
+    "ci95": [
+     25.8,
+     52.81
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 50-55/10-30",
+   "head": {
+    "fast": {
+     "n": 573,
+     "drives": 49,
+     "days": 21,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 120,
+     "drives": 12,
+     "days": 7,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 693,
+     "drives": 61,
+     "days": 23,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 752,
+     "drives": 64,
+     "days": 29,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 267,
+     "drives": 24,
+     "days": 12,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1019,
+     "drives": 88,
+     "days": 32,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 552,
+    "drives": 54,
+    "days": 24
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 60.73,
+    "ci95": [
+     56.87,
+     64.35
+    ]
+   },
+   "nowPoint": {
+    "eff": 59.19,
+    "ci95": [
+     55.98,
+     62.53
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 50-55/30-60",
+   "head": {
+    "fast": {
+     "n": 231,
+     "drives": 33,
+     "days": 19,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 30,
+     "drives": 4,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 261,
+     "drives": 37,
+     "days": 20,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 289,
+     "drives": 43,
+     "days": 26,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 88,
+     "drives": 12,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 377,
+     "drives": 55,
+     "days": 29,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 89,
+    "drives": 33,
+    "days": 21
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 54.89,
+    "ci95": [
+     48.31,
+     61.75
+    ]
+   },
+   "nowPoint": {
+    "eff": 54.38,
+    "ci95": [
+     49.43,
+     60.01
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 55-60/10-30",
+   "head": {
+    "fast": {
+     "n": 1002,
+     "drives": 65,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 143,
+     "drives": 12,
+     "days": 6,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1145,
+     "drives": 77,
+     "days": 24,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 1267,
+     "drives": 86,
+     "days": 31,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 370,
+     "drives": 25,
+     "days": 11,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1637,
+     "drives": 111,
+     "days": 34,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 1067,
+    "drives": 76,
+    "days": 26
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 60.31,
+    "ci95": [
+     57.41,
+     62.97
+    ]
+   },
+   "nowPoint": {
+    "eff": 58.68,
+    "ci95": [
+     55.5,
+     61.37
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 55-60/30-60",
+   "head": {
+    "fast": {
+     "n": 707,
+     "drives": 59,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 51,
+     "drives": 6,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 758,
+     "drives": 65,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 772,
+     "drives": 68,
+     "days": 27,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 184,
+     "drives": 18,
+     "days": 9,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 956,
+     "drives": 86,
+     "days": 32,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 572,
+    "drives": 58,
+    "days": 22
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 57.45,
+    "ci95": [
+     53.6,
+     61.12
+    ]
+   },
+   "nowPoint": {
+    "eff": 56.18,
+    "ci95": [
+     52.37,
+     59.71
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 60-63/10-30",
+   "head": {
+    "fast": {
+     "n": 703,
+     "drives": 68,
+     "days": 23,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 117,
+     "drives": 10,
+     "days": 7,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 820,
+     "drives": 78,
+     "days": 25,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 921,
+     "drives": 93,
+     "days": 33,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 263,
+     "drives": 22,
+     "days": 13,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1184,
+     "drives": 115,
+     "days": 37,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 721,
+    "drives": 83,
+    "days": 28
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 57.26,
+    "ci95": [
+     53.63,
+     60.85
+    ]
+   },
+   "nowPoint": {
+    "eff": 56.77,
+    "ci95": [
+     53.39,
+     60.0
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 60-63/60-90",
+   "head": {
+    "fast": {
+     "n": 11,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 11,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 22,
+     "drives": 4,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 1,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 23,
+     "drives": 5,
+     "days": 5,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": -178,
+    "drives": -6,
+    "days": -1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 53.97,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 41.21,
+    "ci95": [
+     0.54,
+     53.62
+    ]
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/zones10/band 60-63/90-120",
+   "head": {
+    "fast": {
+     "n": 29,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 29,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 34,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 34,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "fastFloorMargins": {
+    "n": -166,
+    "drives": -5,
+    "days": -1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 74.5,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 72.04,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/zones10/band 63-66/30-60",
+   "head": {
+    "fast": {
+     "n": 663,
+     "drives": 53,
+     "days": 23,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 43,
+     "drives": 6,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 706,
+     "drives": 59,
+     "days": 23,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 927,
+     "drives": 77,
+     "days": 32,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 100,
+     "drives": 12,
+     "days": 10,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1027,
+     "drives": 89,
+     "days": 33,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 727,
+    "drives": 67,
+    "days": 27
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 60.02,
+    "ci95": [
+     56.32,
+     63.46
+    ]
+   },
+   "nowPoint": {
+    "eff": 59.43,
+    "ci95": [
+     55.83,
+     62.82
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 63-66/60-90",
+   "head": {
+    "fast": {
+     "n": 180,
+     "drives": 11,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 13,
+     "drives": 1,
+     "days": 1,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 193,
+     "drives": 12,
+     "days": 9,
+     "status": "thin",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 241,
+     "drives": 17,
+     "days": 11,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 23,
+     "drives": 3,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 264,
+     "drives": 20,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 41,
+    "drives": 7,
+    "days": 6
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 60.86,
+    "ci95": [
+     48.52,
+     66.5
+    ]
+   },
+   "nowPoint": {
+    "eff": 59.31,
+    "ci95": [
+     50.44,
+     64.84
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 63-66/90-120",
+   "head": {
+    "fast": {
+     "n": 32,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 32,
+     "drives": 4,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 33,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 33,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    }
+   },
+   "fastFloorMargins": {
+    "n": -167,
+    "drives": -5,
+    "days": -1
+   },
+   "fastMeetsFloors": false,
+   "headPoint": {
+    "eff": 68.06,
+    "ci95": null
+   },
+   "nowPoint": {
+    "eff": 67.82,
+    "ci95": null
+   },
+   "newPointInsideHeadInterval": null
+  },
+  {
+   "cell": "cold/zones10/band 66-69/60-90",
+   "head": {
+    "fast": {
+     "n": 421,
+     "drives": 13,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 0,
+     "drives": 0,
+     "days": 0,
+     "status": "empty",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 421,
+     "drives": 13,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 590,
+     "drives": 19,
+     "days": 13,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 15,
+     "drives": 2,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 605,
+     "drives": 21,
+     "days": 15,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 390,
+    "drives": 9,
+    "days": 8
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 61.02,
+    "ci95": [
+     54.76,
+     66.89
+    ]
+   },
+   "nowPoint": {
+    "eff": 58.02,
+    "ci95": [
+     52.05,
+     63.55
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 69-72/30-60",
+   "head": {
+    "fast": {
+     "n": 649,
+     "drives": 41,
+     "days": 20,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 16,
+     "drives": 5,
+     "days": 3,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 665,
+     "drives": 46,
+     "days": 20,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 1005,
+     "drives": 61,
+     "days": 29,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 66,
+     "drives": 10,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1071,
+     "drives": 71,
+     "days": 30,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 805,
+    "drives": 51,
+    "days": 24
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 69.32,
+    "ci95": [
+     65.04,
+     73.47
+    ]
+   },
+   "nowPoint": {
+    "eff": 70.63,
+    "ci95": [
+     66.89,
+     73.45
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 69-72/60-90",
+   "head": {
+    "fast": {
+     "n": 311,
+     "drives": 13,
+     "days": 10,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 12,
+     "drives": 3,
+     "days": 2,
+     "status": "failed",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 323,
+     "drives": 16,
+     "days": 11,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 443,
+     "drives": 20,
+     "days": 14,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 25,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 468,
+     "drives": 25,
+     "days": 17,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 243,
+    "drives": 10,
+    "days": 9
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 60.39,
+    "ci95": [
+     56.28,
+     69.2
+    ]
+   },
+   "nowPoint": {
+    "eff": 58.83,
+    "ci95": [
+     54.65,
+     63.37
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  },
+  {
+   "cell": "cold/zones10/band 72-100/30-60",
+   "head": {
+    "fast": {
+     "n": 654,
+     "drives": 46,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 87,
+     "drives": 5,
+     "days": 4,
+     "status": "thin",
+     "ciSuppressed": "days<5"
+    },
+    "compiled": {
+     "n": 741,
+     "drives": 51,
+     "days": 22,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "now": {
+    "fast": {
+     "n": 1040,
+     "drives": 68,
+     "days": 33,
+     "status": "supported",
+     "ciSuppressed": null
+    },
+    "slow": {
+     "n": 146,
+     "drives": 10,
+     "days": 8,
+     "status": "thin",
+     "ciSuppressed": null
+    },
+    "compiled": {
+     "n": 1186,
+     "drives": 78,
+     "days": 34,
+     "status": "supported",
+     "ciSuppressed": null
+    }
+   },
+   "fastFloorMargins": {
+    "n": 840,
+    "drives": 58,
+    "days": 28
+   },
+   "fastMeetsFloors": true,
+   "headPoint": {
+    "eff": 68.7,
+    "ci95": [
+     61.49,
+     74.45
+    ]
+   },
+   "nowPoint": {
+    "eff": 69.13,
+    "ci95": [
+     63.06,
+     73.82
+    ]
+   },
+   "newPointInsideHeadInterval": true
+  }
+ ],
+ "nRegenRowsChanged": 82,
+ "heldCells": {
+  "head": [
+   "all/speed/allSoc/110-120",
+   "all/speed/band 60-63/100-110",
+   "all/speed/band 60-63/60-70",
+   "all/speed/band 60-63/80-90",
+   "all/speed/band 63-66/100-110",
+   "all/speed/band 69-72/90-100",
+   "all/temperature/band 40-50/20–30°C",
+   "all/zones10/band 40-50/10-30",
+   "all/zones10/band 69-72/90-120",
+   "cold/speed/band 69-72/40-50",
+   "cold/temperature/band 50-55/0–10°C",
+   "cold/temperature/band 69-72/0–10°C",
+   "shoulder/speed/allSoc/90-100",
+   "shoulder/speed/band 60-63/40-50",
+   "shoulder/speed/band 63-66/70-80",
+   "shoulder/speed/band 66-69/70-80",
+   "shoulder/speed/band 72-100/40-50",
+   "shoulder/temperature/allSoc/0–10°C",
+   "shoulder/temperature/band 50-55/30–40°C",
+   "shoulder/zones10/allSoc/90-120",
+   "shoulder/zones10/band 72-100/60-90",
+   "warm/speed/band 60-63/50-60",
+   "warm/temperature/band 63-66/10–20°C",
+   "warm/zones10/band 69-72/90-120"
+  ],
+  "now": [
+   "all/speed/allSoc/110-120",
+   "all/speed/band 60-63/100-110",
+   "all/speed/band 60-63/60-70",
+   "all/speed/band 60-63/80-90",
+   "all/speed/band 63-66/100-110",
+   "all/speed/band 69-72/90-100",
+   "all/temperature/band 40-50/20–30°C",
+   "all/zones10/band 40-50/10-30",
+   "all/zones10/band 69-72/90-120",
+   "shoulder/speed/allSoc/90-100",
+   "shoulder/speed/band 60-63/40-50",
+   "shoulder/speed/band 63-66/70-80",
+   "shoulder/speed/band 66-69/70-80",
+   "shoulder/speed/band 72-100/40-50",
+   "shoulder/temperature/allSoc/0–10°C",
+   "shoulder/temperature/band 50-55/30–40°C",
+   "shoulder/zones10/allSoc/90-120",
+   "shoulder/zones10/band 72-100/60-90",
+   "warm/speed/band 60-63/50-60",
+   "warm/temperature/band 63-66/10–20°C",
+   "warm/zones10/band 69-72/90-120"
+  ],
+  "left": [
+   "cold/speed/band 69-72/40-50",
+   "cold/temperature/band 50-55/0–10°C",
+   "cold/temperature/band 69-72/0–10°C"
+  ],
+  "entered": []
+ },
+ "bmsCells": [
+  {
+   "cell": "-5|72-100",
+   "headReason": "fewer than 10 drives; fewer than 5 days; fewer than 600 s",
+   "nowReason": "fewer than 10 drives; fewer than 5 days"
+  },
+  {
+   "cell": "0|40-50",
+   "headReason": "fewer than 10 drives; fewer than 600 s",
+   "nowReason": null
+  },
+  {
+   "cell": "0|50-55",
+   "headReason": "fewer than 10 drives",
+   "nowReason": null
+  },
+  {
+   "cell": "0|60-63",
+   "headReason": "fewer than 600 s",
+   "nowReason": null
+  },
+  {
+   "cell": "0|63-66",
+   "headReason": "fewer than 600 s",
+   "nowReason": null
+  },
+  {
+   "cell": "0|66-69",
+   "headReason": "fewer than 10 drives; fewer than 600 s",
+   "nowReason": null
+  },
+  {
+   "cell": "0|69-72",
+   "headReason": "fewer than 10 drives; fewer than 600 s",
+   "nowReason": null
+  },
+  {
+   "cell": "0|72-100",
+   "headReason": "fewer than 10 drives",
+   "nowReason": null
+  }
+ ],
+ "nBmsCellsChanged": 8,
+ "singles": []
+}

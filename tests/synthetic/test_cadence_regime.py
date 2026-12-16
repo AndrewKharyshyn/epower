@@ -10,13 +10,8 @@ import cadence_regime as C
 assert C.classify(0.85) == "fast" and C.classify(0.999) == "fast" and C.classify(1.14) == "slow" and C.classify(1.45) == "slow"
 assert C.classify(1.001) == "fast" and C.classify(1.055) == "fast" and C.classify(1.059) == "fast" and C.classify(1.087) == "fast" and C.classify(1.135) == "slow" and C.classify(1.137) == "slow"      # M578: threshold 1.10 s, guard zone [1.095, 1.135) since M827
 assert C.classify(None) is None and C.classify(float("nan")) is None
-for bad in (1.095, 1.0999, 1.1, 1.134):
-    try:
-        C.classify(bad)
-    except SystemExit as e:
-        assert "guard zone" in str(e)
-    else:
-        raise AssertionError("a drive inside the gap must STOP: %r" % bad)
+for per, want in ((1.095, "fast"), (1.0999, "fast"), (1.1, "slow"), (1.105, "slow"), (1.112, "slow"), (1.134, "slow")):
+    assert C.classify(per) == want, per          # M908: inside the frozen boundary band the strict rule applies (flag only)
 
 dm = pd.DataFrame({
     "file": list("abcdefgh"),
@@ -52,4 +47,13 @@ assert sm["classificationFastToSlow"]["reportedOnly"] == ["peak_discharge_kw", "
 assert abs(sm["corpusImplication"]["fastRegimeShareOfGrossThroughput"] - 0.1) < 1e-12 and abs(sm["corpusImplication"]["impliedCorpusGrossThroughputShiftIfAllSlow"] - 0.1 * (0.97 - 1.0)) < 1e-12
 assert sm["robustnessClassFlips"] == ["regen_share_of_charge"] and sm["study"]["nFastRegimeDrives"] == 1
 assert "not a causal cadence effect" in sm["basis"] and "not a correction" in sm["corpusImplication"]["note"]
+# ---- M908: a leaf written by another tool (M867 sensitivityRefresh) survives the from-scratch rebuild of the block ----
+_old = {"counts": {"fast": 1}, "sensitivityRefresh": {"basis": "M867 basis", "sets": {"A": {"nDrives": 3}}}}
+_new = C.carry_leaves(_old, {"counts": {"fast": 2}})
+assert _new["sensitivityRefresh"] == _old["sensitivityRefresh"] and _new["sensitivityRefresh"] is not _old["sensitivityRefresh"] and _new["counts"] == {"fast": 2}
+assert "sensitivityRefresh" not in C.carry_leaves(None, {"counts": {}}) and "sensitivityRefresh" not in C.carry_leaves({"counts": {}}, {"counts": {}})
+_own = C.carry_leaves(_old, {"sensitivityRefresh": "written by the builder"})
+assert _own["sensitivityRefresh"] == "written by the builder"           # the builder's own value is never overwritten
+_dropped = [k for k in ("sensitivityRefresh",) if k not in C.carry_leaves(_old, {})]
+assert not _dropped, "a carried leaf was dropped: %s" % _dropped
 print("test_cadence_regime: OK")

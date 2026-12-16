@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "note": "Hand-curated declarations (spec analyses/M557_spec.md Rev 2). The ingestion stage never edits this file; a change needs a spec revision and a CHANGELOG id. 'raw_logged' and 'app_calculated' nodes carry an exact header string that must exist in the raw files; 'latent_unlogged' nodes stand for inputs inside the app or ECU that are not logged.",
+ "note": "Hand-curated declarations (spec analyses/M557_spec.md Rev 2; Rev 3 addendum analyses/M908_m557_addendum.md adds seven nodes). The ingestion stage never edits this file; a change needs a spec revision and a CHANGELOG id. 'raw_logged' and 'app_calculated' nodes carry an exact header string that must exist in the raw files; 'latent_unlogged' nodes stand for inputs inside the app or ECU that are not logged.",
  "nodes": [
   {
    "id": "hv_current",
@@ -540,6 +540,81 @@
     "serial_trend_resistance"
    ],
    "derivation": "estimates the residual autocorrelation before and after a slow-mean removal, not the slope"
+  },
+  {
+   "id": "firststart_d0",
+   "label": "First-start onset D0 (released rule)",
+   "kind": "derived",
+   "source": "tools/firststart_candidates.py D0",
+   "parents": [
+    "engine_rpm"
+   ],
+   "derivation": "released first-start rule applied to the logged engine-speed series of the next drive of each pair"
+  },
+  {
+   "id": "firststart_d0_m890_recount",
+   "label": "M890 recount of the D0 channel counts",
+   "kind": "derived",
+   "source": "analyses M890 diagnostics channelCounts",
+   "parents": [
+    "engine_rpm"
+   ],
+   "derivation": "independently built per-variant counts of unchanged / earlier / later / lost / created D0 onsets; same derivation as the released D0 rule",
+   "sameDerivationAs": "firststart_d0"
+  },
+  {
+   "id": "soc_bands_event_shift",
+   "label": "Trigger-SoC shift of linked events (carried-over versus new)",
+   "kind": "derived",
+   "source": "tools/soc_bands_linked.py eventsByPosition",
+   "parents": [
+    "soc_reported",
+    "engine_rpm"
+   ],
+   "derivation": "engine-start events detected on the 1 s grid (rpm above the unified onset, SoC at the trigger), split by link status and event position"
+  },
+  {
+   "id": "soc_bands_later_event_control",
+   "label": "Later-position event control of the trigger-SoC shift",
+   "kind": "derived",
+   "source": "socBandsLinked.eventsByPosition.negativeControl",
+   "parents": [
+    "soc_bands_event_shift"
+   ],
+   "derivation": "continuing minus new median trigger SoC among later-position events only, day-clustered interval; a cell of the same analysis"
+  },
+  {
+   "id": "soc_episodes_decimation_bracket",
+   "label": "Continuous-SoC-episode leaves under decimation",
+   "kind": "model_output",
+   "source": "tools/soc_episodes_decimation.py",
+   "parents": [
+    "soc_reported",
+    "engine_rpm",
+    "vehicle_speed"
+   ],
+   "derivation": "released episode extract and build re-run on frames thinned to the decimated variants; bracket b per leaf"
+  },
+  {
+   "id": "soc_episodes_unreachable_control",
+   "label": "Decimation-unreachable-leaf control",
+   "kind": "derived",
+   "source": "socEpisodes.decimationBracket.strata.*.unreachableControl",
+   "parents": [
+    "soc_episodes_decimation_bracket"
+   ],
+   "derivation": "leaves decimation cannot reach must keep b = 0, the excluded drive and the logged seconds must stay unchanged; a harness check on the same run"
+  },
+  {
+   "id": "cadence_refresh_nonewdata_control",
+   "label": "No-new-data control of the M867 cadence refresh",
+   "kind": "model_output",
+   "source": "loggerCadence.sensitivityRefresh.noNewDataControl",
+   "parents": [
+    "gross_throughput_kwh"
+   ],
+   "derivation": "the 130 M379b drives re-run through the same emulator at the current code with the legacy per-drive seeds, compared with the M379 estimates",
+   "sameDerivationAs": "cadence_thinning_estimate"
   }
  ]
 }
