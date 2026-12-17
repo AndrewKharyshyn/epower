@@ -5,6 +5,7 @@ const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
+// M917: the thermal pins were re-pinned after the hp-era cells of S.socCeilingView were corrected (analyses/M917_spec.md); the HEAD pins were reproduced exactly from the origin/main build first; the digit-masked text difference is one cell: hp shoulder 40-50 no longer has a degenerate interval (1.0 [1, 1]) and shows an interval.
 // M911: the thermal pin was re-pinned after the refresh of S.socCeilingView on the 878-drive master (analyses/M911_spec.md); the HEAD pins were reproduced exactly from the HEAD build first; the digit-masked text difference is one sign (the lower bound of the cold raw pooled motored-seconds interval is now positive, a script-written interval).
 // M910: the thermal pins were re-pinned after the SoC-ceiling and linked-SoC-episode charts (analyses/M910_spec.md; old pins reproduced from the origin/main build, difference is pure insertion).
 // M909: overview, distribution and thermal digit-masked pins re-pinned (HEAD pins reproduced exactly from the HEAD build first; non-digit text difference: master hash strings, the M909 basis wording and one verdict word of the heat-soak gap sensitivity; analyses/M909_spec.md).
@@ -56,11 +57,11 @@ const PIN_OTHER = {
   "compare": "e3298dd399bdf7f6ce370f15bc48a1b7170aa076d743e6c58d03ec5370a4f341"
  },
  "thermal": {
-  "all": "4254ed959e9033b87aec9c108bc01253ec04943c0c30fe358d1e4b032bb4072c",
-  "warm": "d9fc54b665ea12e86aa64073572106f6e6639d8ecb5c14ffe6180e25c0ce7816",
-  "shoulder": "d9fc54b665ea12e86aa64073572106f6e6639d8ecb5c14ffe6180e25c0ce7816",
-  "cold": "79712ece4009a19f2cd22ccacef440c54734be1b68a280c5644ae088a129b677",
-  "compare": "136a48889f0c59034f66be1a3a892993298259bb8b8d6ecfdfbb3ba6c22589a3"
+  "all": "ec1a1accf5d986ef80816e93daafd4b2e74c2db634c7ecbf8e358e2b6c3c9b0f",
+  "warm": "15c034b93c82097a7b158328f8301a15128f55acf9e76aa564d82aab56beb5ba",
+  "shoulder": "15c034b93c82097a7b158328f8301a15128f55acf9e76aa564d82aab56beb5ba",
+  "cold": "0acf2a4558f52b0113fe4605ddfb636884350ad833598d9db391d912020de372",
+  "compare": "561f504dc2d55f1790ec9c38beec174d5bd1f0d598a02a7b2866b2c2a0322aa5"
  },
  "records": {
   "all": "7f4957a3fa385b5f0e41d368817ccee70eb051fc984e09baca50169ef37a9766",
