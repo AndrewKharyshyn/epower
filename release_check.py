@@ -193,6 +193,16 @@ def payload_checks(arrays_path):
         and str(cc.get("basis", "")).startswith(("mixed basis", "basis: ")) and isinstance(cc.get("carriedNotes"), list) and bool((cc.get("x3Provenance") or {}).get("inputFingerprint"))
         and not any(w in json.dumps(cc) for w in ("total_km_cloud", "netCloudOdometerGainKm", "lowerBiasedCloudTotal", "cloudLastOdoKm", "cloudPlusLogged", "bracketsReading")))
 
+    # M913: basis labels are read from the payload (staleness.corpusDrives / refreshedAt) instead of milestone-specific strings that had to be extended at every refresh
+    def _basis_names_corpus(blk, fmt):
+        n = (blk.get("staleness") or {}).get("corpusDrives")
+        return isinstance(n, int) and not isinstance(n, bool) and (fmt % n) in str(blk.get("basis"))
+
+    def _refresh_label_in_basis(blk):
+        """A recomputed block states in its basis the milestone that refreshed it: staleness.refreshedAt (when the stamp carries one) must be named there."""
+        r = (blk.get("staleness") or {}).get("refreshedAt")
+        return r is None or (isinstance(r, str) and re.fullmatch(r"M\d+", r) is not None and ("refreshed at %s" % r) in str(blk.get("basis")))
+
     # (5b2) M758: the carried heat-soak gap sensitivity block is present with its basis, labels and staleness fields, and its numbers equal the registered result leaf by leaf (tools/heatsoak_gap_payload.py --check).
     #       A stale basis (live master differs from the registered one) never fails the gate: it is disclosed on the page.
     hg = sa.get("heatSoakGapSensitivity") or {}
@@ -203,7 +213,7 @@ def payload_checks(arrays_path):
         _hg_eq = False
     checks["heat-soak gap sensitivity block present, carried- or recomputed-labelled and equal to the registered result (M758, M837)"] = bool(
         hg and (((hg.get("staleness") or {}).get("carried") is True and "later drives are not included" in str(hg.get("basis")))
-                or ((hg.get("staleness") or {}).get("carried") is False and ("recomputed once at M837" in str(hg.get("basis")) or "recomputed at M837 and rerun at M904" in str(hg.get("basis")) or "refreshed at M909 on the larger corpus" in str(hg.get("basis")))))
+                or ((hg.get("staleness") or {}).get("carried") is False and _basis_names_corpus(hg, "corpus of %d drives") and _refresh_label_in_basis(hg)))
         and hg.get("bins") and hg.get("tau") and (hg.get("setLabels") or {}).get("A") == "all pairs, registered corpus" and _hg_eq)
 
     # (5b3) M767: the carried grade-class share block is present with its basis, labels and staleness fields, and its numbers equal the registered result (tools/grade_shares_payload.py --check).
@@ -214,7 +224,7 @@ def payload_checks(arrays_path):
     except Exception:
         _gs_eq = False
     checks["grade-class share block present, carried-labelled and equal to the registered result (M767)"] = bool(
-        gs and ((gs.get("staleness") or {}).get("carried") is True and "later drives are not included" in str(gs.get("basis")) or (gs.get("staleness") or {}).get("carried") is False and "retest on" in str(gs.get("basis"))) and len(gs.get("classes") or []) == 5 and gs.get("coverage") and gs.get("limits") and _gs_eq)
+        gs and ((gs.get("staleness") or {}).get("carried") is True and "later drives are not included" in str(gs.get("basis")) or (gs.get("staleness") or {}).get("carried") is False and _basis_names_corpus(gs, "retest on %d drives")) and len(gs.get("classes") or []) == 5 and gs.get("coverage") and gs.get("limits") and _gs_eq)
 
     # (5c) M755: every ambientByDrive entry is readable by the shared reader (tools/ambient_protocol.readings) and the non-canonical ones are exactly the frozen legacy keys: a new bare number or one-reading list
     #      fails here instead of being skipped silently by a block that parses it list-only (the 66 drives of 11-22 Sep 2026 were).
