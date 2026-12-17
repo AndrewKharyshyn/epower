@@ -131,6 +131,30 @@ d = O7.decide("a", True, sh, {"shown": False, "autoHold": True}, {"F7": False}) 
 assert d["shown"] is False and d["autoHold"] is False and "escalates" in d["reason"]
 assert O7.decide("a", True, sh, {"shown": True, "signature": {"F7": False}}, {"F7": True})["shown"] is False   # F7 / F4 changed on a shown cell
 assert O7.decide("a", True, sh, {"shown": True, "signature": {"F7": True}}, {"F7": True})["shown"] is True
+# M914 ack path: narrow (cell identity + exact signature + corpus MD5), only for the signature-change escalation
+ack = {"a": {"F7": True}}
+assert O7.decide("a", True, sh, {"shown": True, "signature": {"F7": False}}, {"F7": True}, ack)["shown"] is True
+assert O7.decide("a", True, sh, {"shown": True, "signature": {"F7": False}}, {"F7": True}, {"a": {"F7": False}})["shown"] is False   # signature differs from the ruled one
+assert O7.decide("b", True, sh, {"shown": True, "signature": {"F7": False}}, {"F7": True}, ack)["shown"] is False                    # other cell: no ack
+assert O7.decide("z", True, sh, {"shown": True, "signature": {"F7": False}}, {"F7": True}, {"z": {"F7": True}})["shown"] is False   # not in the Director F2 ruling: an ack never adds a cell
+assert O7.decide("a", False, sh, {"shown": True, "signature": {"F7": False}}, {"F7": True}, ack)["autoHold"] is True                 # a failed criterion still holds
+assert O7.decide("a", True, sh, {"shown": False, "autoHold": True}, {"F7": True})["shown"] is False                                 # re-qualification after an automatic hold: held without an ack
+assert O7.decide("a", True, sh, {"shown": False, "autoHold": True}, {"F7": True}, ack)["shown"] is True                            # ... shown with a valid ack
+# M914 strengthening: an escalated cell stays held on every rerun (explicit 'escalated' field, and the pre-M914 reason-string bridge) until acked
+e1 = O7.decide("a", True, sh, {"shown": True, "signature": {"F7": False}}, {"F7": True})
+assert e1["shown"] is False and e1["escalated"] is True
+e2 = O7.decide("a", True, sh, {"shown": False, "autoHold": False, "escalated": True, "decision": "x"}, {"F7": True})                 # rerun with the same signature stays held
+assert e2["shown"] is False and e2["escalated"] is True
+e3 = O7.decide("a", True, sh, {"shown": False, "autoHold": False, "decision": "F4 / F7 changed on a shown cell: escalates, held until ruled"}, {"F7": True})   # pre-M914 payload entry
+assert e3["shown"] is False and e3["escalated"] is True
+assert O7.decide("a", True, sh, {"shown": False, "autoHold": False, "escalated": True}, {"F7": True}, ack)["shown"] is True        # ack on the held path
+assert O7.decide("a", True, sh, {"shown": False, "autoHold": False, "escalated": True}, {"F7": True}, {"a": {"F7": False}})["shown"] is False   # wrong signature
+assert O7.decide("a", True, sh, {"shown": True, "signature": {"F7": True}, "escalated": False}, {"F7": True}, {})["shown"] is True  # an acked (shown) cell stays shown after the ack expires
+assert O7.decide("a", True, sh, {"shown": False, "autoHold": False, "escalated": False, "decision": "not in the Director ruling"}, {"F7": True})["shown"] is True   # not escalated: unchanged rule
+import tempfile, json as _json, os as _os
+_t = _os.path.join(tempfile.mkdtemp(), "ack.json")
+open(_t, "w", encoding="utf-8").write(_json.dumps({"masterMd5": "abc", "acks": [{"key": "a", "signature": {"F7": True}, "decision": "show"}, {"key": "q", "signature": {}, "decision": "hold"}]}))
+assert O7.load_acks(_t, "abc")[0] == {"a": {"F7": True}} and O7.load_acks(_t, "other")[0] == {} and O7.load_acks(_t + ".none", "abc") == ({}, None)   # expires with the corpus MD5
 # near-limit cells: fast KE share 10.28 % passes (ii), 9.99 % fails it; 10 drives passes, 9 fails
 assert RC.f2_criteria("thin", "thin", 10.28, False, False, "warm")["eligible"] is True and RC.f2_criteria("thin", "thin", 9.99, False, False, "warm")["eligible"] is False
 assert O7.decide("a", RC.f2_criteria("thin", "thin", 9.99, False, False, "warm")["eligible"], sh, {"shown": True, "signature": {}}, {})["autoHold"] is True

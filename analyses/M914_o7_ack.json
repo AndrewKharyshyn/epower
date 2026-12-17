@@ -1,0 +1,9 @@
+{
+ "milestone": "M914",
+ "ruling": "analyses/M914_director_ruling.json",
+ "masterMd5": "68d1189870cf86c8155ce248af29a465",
+ "note": "narrow ack: honoured only for the listed cell identity with the exact signature while drive_master.csv has this MD5; expires at the next ingestion",
+ "acks": [
+  {"key": "all/temperature/band 40-50/20–30°C", "signature": {"F7": true}, "decision": "show"}
+ ]
+}

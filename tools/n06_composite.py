@@ -65,6 +65,20 @@ def boot_ratio(tot, atm, nb=4000, seed=42):
     return pt, ci
 
 
+IMPLAUSIBLE_FACTOR = 10.0     # M914: a drive maximum above FACTOR x the logged-maximum flag (63.70 kW) is reported as an implausible logged sample (flag-only; nothing is removed, repaired or capped)
+
+
+def implausible_maxima(stats, files, e_of, dname, day_of):
+    """M914 (Director ruling analyses/M914_director_ruling.json): disclosure of drives whose logged possible-power maximum exceeds IMPLAUSIBLE_FACTOR x the logged-maximum flag.
+    Flag-only: the sample stays in every statistic; the period maxima printed beside it are unchanged."""
+    import n06_bms_power_map as N
+    thr = IMPLAUSIBLE_FACTOR * N.MAX_FLAG_KW
+    rows = [{"file": f, "date": day_of[f], "period": "earlierLogs" if e_of[f] == "hp" else "laterLogs", "maxKw": round(stats[f]["dir"][dname]["maxValue"], 3),
+             "secondsAtDriveMax": round(stats[f]["dir"][dname]["secondsAtDriveMax"], 2)} for f in files if stats[f]["dir"][dname]["maxValue"] > thr]
+    return {"thresholdKw": round(thr, 2), "factor": IMPLAUSIBLE_FACTOR, "drives": rows, "flagOnly": True,
+            "label": "implausible logged sample, flag-only: kept in every statistic, not removed, repaired or capped; the period maximum it sets is not a device maximum"}
+
+
 def intervals_disjoint(a, b):
     return bool(a and b and (a[1] < b[0] or b[1] < a[0]))
 
@@ -174,6 +188,7 @@ def build(raw_dir=None, A=None):
     held, fcounts = [], {"F2": 0, "F4": 0, "F5": 0, "F7": 0, "effectivelySingleEra": 0}
     import m856_o7 as O7
     ruling, shown_ok, ruling_sha = O7.load_ruling(RULING)
+    acks_, acks_sha = O7.load_acks()
     prev_h = O7.prev_entries(A, "bmsPowerMapComposite")
     pend = []
     for dname in ("input", "output"):
@@ -270,8 +285,8 @@ def build(raw_dir=None, A=None):
         for ent, rec_, dn in [x for x in pend if x[2] == dname]:
             is_lad = ent["cell"].startswith("ladder|")
             ent["signature"] = {"F4": sorted(rec_["flags"].get("F4") or []), "F7": bool((f7l if is_lad else f7c)["flag"])}
-            dec = O7.decide(ent["key"], ent["criteria"]["eligible"], shown_ok, prev_h.get(ent["key"]), ent["signature"])
-            ent.update(shown=dec["shown"], decision=dec["reason"], autoHold=dec["autoHold"])
+            dec = O7.decide(ent["key"], ent["criteria"]["eligible"], shown_ok, prev_h.get(ent["key"]), ent["signature"], acks_)
+            ent.update(shown=dec["shown"], decision=dec["reason"], autoHold=dec["autoHold"], escalated=dec["escalated"])
             held.append(ent)
             if dec["shown"]:
                 rec_["f2Shown"] = True
@@ -283,6 +298,7 @@ def build(raw_dir=None, A=None):
         tot_s = sum(stats[f]["dir"][dname]["seconds"] for f in files); early_s = sum(stats[f]["dir"][dname]["seconds"] for f in files if e_of[f] == "hp")
         cdir["quantisation"] = {"declaredStepKw": {"earlierLogs": N.GRID_STEP["hp"], "laterLogs": N.GRID_STEP["kW"]}, "estimatorDependentMinHalfWidthKw": N.GRID_STEP["hp"],
                                 "periodMaximaKw": {"earlierLogs": round(own_max[dname]["hp"], 3), "laterLogs": round(own_max[dname]["kW"], 3)}, "loggedMaximumFlagKw": N.MAX_FLAG_KW,
+                                "implausibleMaximum": implausible_maxima(stats, files, e_of, dname, day_of),
                                 "gridShareOn0p05kW": {"earlierLogs": pe.get("gridShareOn0p05kW"), "laterLogs": pl.get("gridShareOn0p05kW")},
                                 "caveat": "the earlier logs are values converted to kW by the pipeline on a coarser value step (declared 0.1 kW) than the later logs (0.05 kW); the composite mixes two value grids; both period maxima are printed"}
         cdir["mix"] = {"earlierLogSecondsSharePct": None if tot_s <= 0 else round(100.0 * early_s / tot_s, 2), "earlierLogDrives": sum(1 for f in files if e_of[f] == "hp"), "laterLogDrives": sum(1 for f in files if e_of[f] == "kW"),
@@ -300,7 +316,7 @@ def build(raw_dir=None, A=None):
              "conversion": {"factorKwPerLoggedUnit": 0.73549875, "source": "metric unit factor of the pipeline (M626); earlier logs converted by the pipeline, later logs logged natively in kW"},
              "population": {"drivesWithChannel": len(stats), "canonicalCleanDrives": len(meta)},
              "input": out["input"], "output": out["output"], "gates": g, "flags": {"counts": fcounts, "F7ThresholdPp": F7_PP, "F2criteria": "analyses/M856_spec.md section 9.2 BMS analogues"},
-             "heldCells": held, "heldRuling": {"file": RULING, "present": bool(ruling), "sha256": ruling_sha, "nShow": len(shown_ok)}, "sensitivities": {"commonGrid": "per cell and ladder bin under sensitivities.commonGrid (later-log values rounded to 0.1 kW before the quantiles)"},
+             "heldCells": held, "heldRuling": {"file": RULING, "present": bool(ruling), "sha256": ruling_sha, "nShow": len(shown_ok), "ack": {"file": O7.ACK, "sha256": acks_sha, "nHonoured": len(acks_)}}, "sensitivities": {"commonGrid": "per cell and ladder bin under sensitivities.commonGrid (later-log values rounded to 0.1 kW before the quantiles)"},
              "disclosures": ["a mixture of two logging periods; descriptive, unadjusted for confounding (season, SoC, pack temperature, date and logging period move together)",
                              "below-maximum statistics are selected on the outcome (as in M658)", "the composite is not differenced against the per-period values; the per-period view stays unchanged",
                              "maxShare is reported at 63.70 kW (maxShareAtFlag) and at each period's own maximum (maxShareAtOwnMaximum)"],

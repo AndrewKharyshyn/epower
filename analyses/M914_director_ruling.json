@@ -1,0 +1,16 @@
+{
+ "milestone": "M914",
+ "decision": "R1 shown with the M908 F7 label; B1-B6 kept held",
+ "directorVerdictField": "revise (the Director's own word: the brief's single ack-for-all plan is revised into show R1 / hold B1-B6 / strengthen the escalation)",
+ "rulings": {
+  "R1": {"cell": "all/temperature/band 40-50/20–30°C", "ruling": "SHOW with the M908 F7 label verbatim on every shown cell of the view; compiled column stays non-default with the B6 FAILED note", "ack": {"key": "all/temperature/band 40-50/20–30°C", "signature": {"F7": true}, "masterMd5": "68d1189870cf86c8155ce248af29a465", "file": "analyses/M914_o7_ack.json"}},
+  "B1_B6": {"cells": ["35|55-60", "35|60-63", "35|63-66", "35|66-69", "35|69-72", "ladder|35"], "ruling": "KEEP HELD", "reason": "F4 maxShareIntervalsDisjoint comes entirely from one implausible logged sample (13254.75 kW, drive 2026-12-11_20-57-47, 15 s weight, over 200 times the 63.75 kW maximum elsewhere) that sets the later-log output period maximum; with the drive excluded from the period maximum all six return to share 1.0, CI [1,1]. The own-maximum share and the wording 'depends on the maximum definition' are artefacts and must not be displayed.", "language": "held label only; never call the sample corrected, removed or error-fixed: say 'implausible logged sample, flag-only'", "reRuling": "after a separate method milestone (period maximum over plausible samples within the declared device range): spec, blind audit, Director"}
+ },
+ "O7_strengthening": "recorded deviation from M908 ('shown at the next ingestion by the unchanged rule'): an explicit 'escalated' field replaces the reason-string logic; escalated cells (signature change on a shown cell, or re-qualification after an automatic hold) stay held on every rerun and ingestion until acked; the ack (cell identity + exact signature + corpus MD5) is honoured on that path; wrong MD5 or signature stays held; an automatic hold is never acked. Unit tests: rerun stays held; ack shows; wrong MD5 / signature stays held; autoHold re-qualification stays held without an ack.",
+ "disclosure": "CHANGELOG discloses drive 2026-12-11_20-57-47, 13254.75 kW, 15 s weight, flag-only, in the data-health / GateA2 flags",
+ "beforeMerge": "find every displayed key that uses the later-log output maximum (bmsPowerMap own-max shares, non-compiled strata, any shown 'logged maximum'); if one shows an artefact-driven value, flag it on the dashboard or escalate",
+ "limits": ["audit reproduced direction and counterfactual, not point values (temperature-bin choice: 0.665 vs 0.697, 44 vs 46 drives); acceptable because no new figure is shown", "data_health.json and delta_report.json were not in the brief", "the sample is not removed, repaired or capped (GateA2 flag-only)"],
+ "needs_andrii_signoff": false,
+ "article_use": false,
+ "note": "Director = research-director subagent (compact JSON brief); recorded by the main session from its hand-back message."
+}

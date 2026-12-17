@@ -1,0 +1,19 @@
+{
+ "milestone": "M914",
+ "renumberedFrom": "M913",
+ "reason": "milestone-id collision: the tooling session took M913 (commit 2f0f4326 on claude/tooling-post-m912-5f70b2); this work was never pushed under M913",
+ "method": "text substitution M913 -> M914 and m913 -> m914 in the files listed, file renames analyses/M913_* -> analyses/M914_*, tools/m913_o7_evidence.py -> tools/m914_o7_evidence.py; no content change; payload blocks and dashboard rebuilt afterwards",
+ "occurrencesReplaced": {
+  "analyses/M914_spec.md": 3,
+  "analyses/M914_evidence.json": 3,
+  "analyses/M914_blind_audit.json": 1,
+  "analyses/M914_director_ruling.json": 2,
+  "analyses/M914_o7_ack.json": 2,
+  "tools/m914_o7_evidence.py": 7,
+  "tools/m856_o7.py": 9,
+  "tools/n06_composite.py": 3,
+  "tools/regen_compiled.py": 0,
+  "tests/synthetic/test_m856_regen_compiled.py": 4,
+  "CHANGELOG.md (head entry)": 10
+ }
+}

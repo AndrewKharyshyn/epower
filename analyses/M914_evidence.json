@@ -1,0 +1,548 @@
+{
+ "milestone": "M914",
+ "spec": "analyses/M914_spec.md",
+ "masterMd5": "68d1189870cf86c8155ce248af29a465",
+ "script": "tools/m914_o7_evidence.py",
+ "scriptSha256": "95bd91688067798d111b8564fe88af6e8fe0705bae1d995db2a47ec3df22b21d",
+ "bms": {
+  "badSampleDrive": "2026-12-11_20-57-47.csv",
+  "badSampleDate": "2026-12-11",
+  "laterLogOwnMaxKw": 13254.75,
+  "laterLogOwnMaxExcludingDriveKw": 63.75,
+  "earlierLogOwnMaxKw": 63.75,
+  "topLaterLogDriveMaxima": [
+   [
+    13254.75,
+    "2026-12-11_20-57-47.csv"
+   ],
+   [
+    63.75,
+    "2026-12-14_08-12-05.csv"
+   ],
+   [
+    63.75,
+    "2026-12-14_07-54-52.csv"
+   ]
+  ],
+  "loggedMaximumFlagKw": 63.7,
+  "cells": {
+   "35|55-60": {
+    "flagCi95": [
+     1.0,
+     1.0
+    ],
+    "publishedOwn": {
+     "value": 0.6974,
+     "ci95": [
+      0.3884,
+      0.971
+     ]
+    },
+    "recomputedOwn": {
+     "value": 0.6974,
+     "ci95": [
+      0.3884,
+      0.971
+     ],
+     "disjointFromFlag": true,
+     "gap": 0.029
+    },
+    "counterfactualOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "disjointFromFlag": false,
+     "gap": 0.0
+    },
+    "earlierLogSecondsSharePct": 69.74,
+    "nDays": 20,
+    "nDrives": 46,
+    "earlierPeriodMaxShareCi95": [
+     1.0,
+     1.0
+    ],
+    "laterPeriodMaxShareCi95": [
+     1.0,
+     1.0
+    ],
+    "beforeIngestionOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "beforeIngestionFlags": [],
+    "nowFlags": [
+     "maxShareIntervalsDisjoint"
+    ]
+   },
+   "35|60-63": {
+    "flagCi95": [
+     1.0,
+     1.0
+    ],
+    "publishedOwn": {
+     "value": 0.5838,
+     "ci95": [
+      0.2865,
+      0.896
+     ]
+    },
+    "recomputedOwn": {
+     "value": 0.5838,
+     "ci95": [
+      0.2865,
+      0.896
+     ],
+     "disjointFromFlag": true,
+     "gap": 0.104
+    },
+    "counterfactualOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "disjointFromFlag": false,
+     "gap": 0.0
+    },
+    "earlierLogSecondsSharePct": 58.38,
+    "nDays": 21,
+    "nDrives": 47,
+    "earlierPeriodMaxShareCi95": [
+     1.0,
+     1.0
+    ],
+    "laterPeriodMaxShareCi95": [
+     1.0,
+     1.0
+    ],
+    "beforeIngestionOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "beforeIngestionFlags": [],
+    "nowFlags": [
+     "maxShareIntervalsDisjoint"
+    ]
+   },
+   "35|63-66": {
+    "flagCi95": [
+     1.0,
+     1.0
+    ],
+    "publishedOwn": {
+     "value": 0.5434,
+     "ci95": [
+      0.2661,
+      0.8783
+     ]
+    },
+    "recomputedOwn": {
+     "value": 0.5434,
+     "ci95": [
+      0.2661,
+      0.8783
+     ],
+     "disjointFromFlag": true,
+     "gap": 0.1217
+    },
+    "counterfactualOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "disjointFromFlag": false,
+     "gap": 0.0
+    },
+    "earlierLogSecondsSharePct": 54.34,
+    "nDays": 25,
+    "nDrives": 53,
+    "earlierPeriodMaxShareCi95": [
+     1.0,
+     1.0
+    ],
+    "laterPeriodMaxShareCi95": [
+     1.0,
+     1.0
+    ],
+    "beforeIngestionOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "beforeIngestionFlags": [],
+    "nowFlags": [
+     "maxShareIntervalsDisjoint"
+    ]
+   },
+   "35|66-69": {
+    "flagCi95": [
+     1.0,
+     1.0
+    ],
+    "publishedOwn": {
+     "value": 0.5065,
+     "ci95": [
+      0.2402,
+      0.8569
+     ]
+    },
+    "recomputedOwn": {
+     "value": 0.5065,
+     "ci95": [
+      0.2402,
+      0.8569
+     ],
+     "disjointFromFlag": true,
+     "gap": 0.1431
+    },
+    "counterfactualOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "disjointFromFlag": false,
+     "gap": 0.0
+    },
+    "earlierLogSecondsSharePct": 50.65,
+    "nDays": 25,
+    "nDrives": 50,
+    "earlierPeriodMaxShareCi95": [
+     1.0,
+     1.0
+    ],
+    "laterPeriodMaxShareCi95": [
+     1.0,
+     1.0
+    ],
+    "beforeIngestionOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "beforeIngestionFlags": [],
+    "nowFlags": [
+     "maxShareIntervalsDisjoint"
+    ]
+   },
+   "35|69-72": {
+    "flagCi95": [
+     1.0,
+     1.0
+    ],
+    "publishedOwn": {
+     "value": 0.5107,
+     "ci95": [
+      0.2424,
+      0.8786
+     ]
+    },
+    "recomputedOwn": {
+     "value": 0.5107,
+     "ci95": [
+      0.2424,
+      0.8786
+     ],
+     "disjointFromFlag": true,
+     "gap": 0.1214
+    },
+    "counterfactualOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "disjointFromFlag": false,
+     "gap": 0.0
+    },
+    "earlierLogSecondsSharePct": 51.07,
+    "nDays": 23,
+    "nDrives": 44,
+    "earlierPeriodMaxShareCi95": [
+     1.0,
+     1.0
+    ],
+    "laterPeriodMaxShareCi95": [
+     1.0,
+     1.0
+    ],
+    "beforeIngestionOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "beforeIngestionFlags": [],
+    "nowFlags": [
+     "maxShareIntervalsDisjoint"
+    ]
+   },
+   "ladder|35": {
+    "flagCi95": [
+     1.0,
+     1.0
+    ],
+    "publishedOwn": {
+     "value": 0.5937,
+     "ci95": [
+      0.3118,
+      0.894
+     ]
+    },
+    "recomputedOwn": {
+     "value": 0.5937,
+     "ci95": [
+      0.3118,
+      0.894
+     ],
+     "disjointFromFlag": true,
+     "gap": 0.106
+    },
+    "counterfactualOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "disjointFromFlag": false,
+     "gap": 0.0
+    },
+    "earlierLogSecondsSharePct": 59.37,
+    "nDays": 25,
+    "nDrives": 58,
+    "earlierPeriodMaxShareCi95": null,
+    "laterPeriodMaxShareCi95": null,
+    "beforeIngestionOwn": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "beforeIngestionFlags": [],
+    "nowFlags": [
+     "maxShareIntervalsDisjoint"
+    ]
+   }
+  }
+ },
+ "regen": {
+  "key": "all/temperature/band 40-50/20–30°C",
+  "viewBefore": {
+   "flags": {
+    "F7": false,
+    "F7SpreadPp": 31.43,
+    "F7ThresholdPp": 40.0,
+    "nCellsInShareRange": 4
+   },
+   "cells": {
+    "<-10°C": {
+     "status": "empty",
+     "fastKeSharePct": null,
+     "fastN": 0,
+     "slowN": 0,
+     "compiledN": 0
+    },
+    "-10–0°C": {
+     "status": "empty",
+     "fastKeSharePct": null,
+     "fastN": 0,
+     "slowN": 0,
+     "compiledN": 0
+    },
+    "0–10°C": {
+     "status": "thin",
+     "fastKeSharePct": 62.4,
+     "fastN": 28,
+     "slowN": 8,
+     "compiledN": 36
+    },
+    "10–20°C": {
+     "status": "thin",
+     "fastKeSharePct": 47.82,
+     "fastN": 104,
+     "slowN": 60,
+     "compiledN": 164
+    },
+    "20–30°C": {
+     "status": "supported",
+     "fastKeSharePct": 51.03,
+     "fastN": 106,
+     "slowN": 111,
+     "compiledN": 217
+    },
+    "30–40°C": {
+     "status": "supported",
+     "fastKeSharePct": 30.97,
+     "fastN": 122,
+     "slowN": 262,
+     "compiledN": 384
+    },
+    "40–50°C": {
+     "status": "failed",
+     "fastKeSharePct": 19.0,
+     "fastN": 6,
+     "slowN": 26,
+     "compiledN": 32
+    },
+    "50°C+": {
+     "status": "empty",
+     "fastKeSharePct": null,
+     "fastN": 0,
+     "slowN": 0,
+     "compiledN": 0
+    }
+   }
+  },
+  "viewNow": {
+   "flags": {
+    "F7": true,
+    "F7SpreadPp": 52.6,
+    "F7ThresholdPp": 40.0,
+    "nCellsInShareRange": 4
+   },
+   "cells": {
+    "<-10°C": {
+     "status": "empty",
+     "fastKeSharePct": null,
+     "fastN": 0,
+     "slowN": 0,
+     "compiledN": 0
+    },
+    "-10–0°C": {
+     "status": "empty",
+     "fastKeSharePct": null,
+     "fastN": 0,
+     "slowN": 0,
+     "compiledN": 0
+    },
+    "0–10°C": {
+     "status": "thin",
+     "fastKeSharePct": 83.57,
+     "fastN": 54,
+     "slowN": 8,
+     "compiledN": 62
+    },
+    "10–20°C": {
+     "status": "thin",
+     "fastKeSharePct": 47.98,
+     "fastN": 106,
+     "slowN": 60,
+     "compiledN": 166
+    },
+    "20–30°C": {
+     "status": "supported",
+     "fastKeSharePct": 51.03,
+     "fastN": 106,
+     "slowN": 111,
+     "compiledN": 217
+    },
+    "30–40°C": {
+     "status": "supported",
+     "fastKeSharePct": 30.97,
+     "fastN": 122,
+     "slowN": 262,
+     "compiledN": 384
+    },
+    "40–50°C": {
+     "status": "failed",
+     "fastKeSharePct": 19.0,
+     "fastN": 6,
+     "slowN": 26,
+     "compiledN": 32
+    },
+    "50°C+": {
+     "status": "empty",
+     "fastKeSharePct": null,
+     "fastN": 0,
+     "slowN": 0,
+     "compiledN": 0
+    }
+   }
+  },
+  "cellsWhoseFastKeShareMoved": [
+   "0–10°C",
+   "10–20°C"
+  ],
+  "cell": {
+   "before": {
+    "eff": 48.96,
+    "ci95": [
+     26.45,
+     68.96
+    ],
+    "n": 217,
+    "drives": 59,
+    "days": 42,
+    "fast": {
+     "n": 106,
+     "drives": 21,
+     "days": 15,
+     "eff": 48.21,
+     "ci95": [
+      22.44,
+      61.02
+     ],
+     "status": "thin"
+    },
+    "slow": {
+     "n": 111,
+     "drives": 38,
+     "days": 27,
+     "eff": 49.75,
+     "ci95": [
+      14.56,
+      83.83
+     ],
+     "status": "thin"
+    }
+   },
+   "now": {
+    "eff": 48.96,
+    "ci95": [
+     25.0,
+     69.65
+    ],
+    "n": 217,
+    "drives": 59,
+    "days": 42,
+    "fast": {
+     "n": 106,
+     "drives": 21,
+     "days": 15,
+     "eff": 48.21,
+     "ci95": [
+      21.34,
+      60.96
+     ],
+     "status": "thin"
+    },
+    "slow": {
+     "n": 111,
+     "drives": 38,
+     "days": 27,
+     "eff": 49.75,
+     "ci95": [
+      15.31,
+      83.29
+     ],
+     "status": "thin"
+    }
+   }
+  }
+ }
+}
