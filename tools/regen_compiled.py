@@ -161,6 +161,7 @@ def build(arrays=None, workers=5):
     held_cells, flag_counts = [], {"F1": 0, "F1NotEvaluable": 0, "F2": 0, "F3": 0, "F5": 0, "F6": 0, "F7": 0}
     import m856_o7 as O7
     ruling, shown_ok, ruling_sha = O7.load_ruling(RULING)
+    acks_, acks_sha = O7.load_acks()
     prev_h = O7.prev_entries(A, "regenDisplayV2Compiled")
     SELS, VIEWS = RD.SELS, RD.VIEWS
     for c, cm in masks.items():
@@ -307,8 +308,8 @@ def build(arrays=None, workers=5):
                 flag_counts["F7"] += int(f7)
                 for ent, r in pend:
                     ent["signature"] = {"F7": f7}
-                    dec = O7.decide(ent["key"], ent["criteria"]["eligible"], shown_ok, prev_h.get(ent["key"]), ent["signature"])
-                    ent.update(shown=dec["shown"], decision=dec["reason"], autoHold=dec["autoHold"])
+                    dec = O7.decide(ent["key"], ent["criteria"]["eligible"], shown_ok, prev_h.get(ent["key"]), ent["signature"], acks_)
+                    ent.update(shown=dec["shown"], decision=dec["reason"], autoHold=dec["autoHold"], escalated=dec["escalated"])
                     held_cells.append(ent)
                     if dec["shown"]:
                         r["f2Shown"] = True
@@ -382,7 +383,7 @@ def build(arrays=None, workers=5):
         "label": "Both (compiled): fast-polled and slow-polled drives (logger RPM sampling interval below / at or above 1 s) combined; fast-polled share X % of the kinetic energy of this bar. A mixture of two logger cadences, not a correction and not comparable with a single-cadence bar.",
         "gates": gates, "flags": {"counts": flag_counts, "F2cells": f2_total, "F2criteria": "analyses/M856_spec.md section 5: (i) both strata thin (ii) fast KE share in [10, 90] % (iii) no F5, no F6 (iv) not cold"},
         "regimeCrossTab": regime_crosstab(dm),
-        "heldCells": held_cells, "heldRuling": {"file": RULING, "present": bool(ruling), "sha256": ruling_sha, "nShow": len(shown_ok), "note": "a supportedOnlyCompiled cell is shown only if the Director ruling file lists its key, it still meets the criteria (i)-(iv) and the floor, and O7 does not escalate it (tools/m856_o7.py); every other cell is held (rendered 'not displayed pending review')"},
+        "heldCells": held_cells, "heldRuling": {"file": RULING, "present": bool(ruling), "sha256": ruling_sha, "nShow": len(shown_ok), "ack": {"file": O7.ACK, "sha256": acks_sha, "nHonoured": len(acks_)}, "note": "a supportedOnlyCompiled cell is shown only if the Director ruling file lists its key, it still meets the criteria (i)-(iv) and the floor, and O7 does not escalate it (tools/m856_o7.py); every other cell is held (rendered 'not displayed pending review')"},
         "cohorts": out_c,
         "disclosures": ["a mixture of two logger cadences; unadjusted for confounding (temperature, season, SOC, speed, route, date and the cadence move together); not a correction and not comparable with a single-cadence bar",
                         "the cadence-invariance check B6 FAILED and stays shown; the compiled column does not change that outcome",

@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-16T22:57:11+00:00",
- "changelog_head": "## M910 (2026-12-16): Charts for the BMS composite selection, the SoC-ceiling section and the linked-SoC-episode section (display only; no new estimate, no payload change)",
+ "generated_utc": "2026-12-17T10:40:19+00:00",
+ "changelog_head": "## M916 (2026-12-17): Recompute of the M880 decimation resolution bracket of socCeilingView on the 878-drive master (method unchanged, payload-only), no new escalation",
  "drive_master": {
   "rows": 878,
   "cols": 190,
@@ -11,10 +11,10 @@
   "top_level_keys": 251,
   "meta_totalDrives": 878,
   "meta_dateRange": "May 11 \u2013 Dec 14, 2026",
-  "md5": "90ad1c8da413d4c9e4267b37dfafe441"
+  "md5": "728f3cb9bd773151f09646fac3307824"
  },
  "raw": {
-  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\.claude\\worktrees\\refresh-cloud-heatsoak-e60509\\raw",
+  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\.claude\\worktrees\\o7-held-cells-6d4d0e\\raw",
   "csv_files_on_disk": 889,
   "manifest": {
    "snapshotId": "2026-12-15_b42d972cab467f82",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "3788679f",
+  "head": "86369608",
   "dirty": true
  },
  "python": "3.12.10"

@@ -1,0 +1,123 @@
+{
+ "auditor": "blind",
+ "C1": {
+  "reproduced": "yes",
+  "max_kW": 13254.75,
+  "drive": "2026-12-11 20-57-47",
+  "samples": 328,
+  "weight_s_at_max": 15.0,
+  "only_drive_above_63.75": true,
+  "top10_per_drive_max": "1 glitch 13254.75; ranks 2-10 all 63.75 (ties, 2026-08..12 files e.g. 2026-08-13 14-56-51, 2026-12-12 14-40-06, 2026-12-12 13-51-21)",
+  "era_drive_counts": {
+   "earlier_hp": 256,
+   "later_kW": 389
+  }
+ },
+ "C2": {
+  "reproduced": "yes (coarse)",
+  "primary_floor5C_[35,40)_eramax_all_drives": {
+   "incl": {
+    "thr": {
+     "earlier": 63.75,
+     "later": 13254.75
+    },
+    "share": 0.6653,
+    "ci": [
+     0.3671,
+     0.9698
+    ],
+    "drives_days": {
+     "earlier": [
+      27,
+      14
+     ],
+     "later": [
+      17,
+      6
+     ]
+    },
+    "total_drives": 44,
+    "total_days": 20,
+    "sec": 7706.4
+   },
+   "excl": {
+    "thr": {
+     "earlier": 63.75,
+     "later": 63.75
+    },
+    "share": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "drives_days": {
+     "earlier": [
+      27,
+      14
+     ],
+     "later": [
+      17,
+      6
+     ]
+    },
+    "total_drives": 44,
+    "total_days": 20,
+    "sec": 7706.4
+   }
+  },
+  "alt_round5C_[32.5,37.5)": {
+   "incl": {
+    "thr": {
+     "earlier": 63.75,
+     "later": 13254.75
+    },
+    "share": 0.5732,
+    "ci": [
+     0.331,
+     0.8496
+    ],
+    "drives_days": {
+     "earlier": [
+      39,
+      20
+     ],
+     "later": [
+      29,
+      10
+     ]
+    },
+    "total_drives": 68,
+    "total_days": 30,
+    "sec": 14250.6
+   },
+   "excl": {
+    "thr": {
+     "earlier": 63.75,
+     "later": 63.75
+    },
+    "share": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "drives_days": {
+     "earlier": [
+      39,
+      20
+     ],
+     "later": [
+      29,
+      10
+     ]
+    },
+    "total_drives": 68,
+    "total_days": 30,
+    "sec": 14250.6
+   }
+  },
+  "cell_only_max_variant": "glitch sample is not in the cell (SoC 55-60), so share=1.0 with CI [1,1] either way"
+ },
+ "methods": "era = column present (hp+0.73549875 before 2026-09-30, kW after; no file has both). pack T = mean of 4 sensors ffilled; SoC ffilled; weight=min(dt to next power sample,15), last sample 0. Era max over all era drives; threshold=round(max/0.05)*0.05-1e-9. Day-clustered bootstrap seed 42, 4000, rng.integers.",
+ "ambiguities": "temp-bin definition (floor vs round) changes drive/day counts (44/20 vs 68/30); 'Short' hp channel ignored (4 files); era-max scope (whole era vs cell) decides whether glitch matters; weight of last sample.",
+ "script": "audit/tmp/m914_blind.py"
+}

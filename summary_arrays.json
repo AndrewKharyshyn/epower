@@ -100493,15 +100493,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-16T00:01:08.108437+00:00",
+   "generatedAt": "2026-12-17T07:57:00.135384+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "68d1189870cf86c8155ce248af29a465"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M856: derived by tools/n06_composite.py from the cached per-drive possible-power statistics; additive composite (all logs, kW) view; descriptive mixture, not a correction",
-   "includedInReleaseAt": "2026-12-16T00:01:08.108437+00:00",
-   "computedAt": "2026-12-16T00:01:08.108437+00:00",
+   "includedInReleaseAt": "2026-12-17T07:57:00.135384+00:00",
+   "computedAt": "2026-12-17T07:57:00.135384+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "68d1189870cf86c8155ce248af29a465",
@@ -104582,15 +104582,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-15T23:55:36.265621+00:00",
+   "generatedAt": "2026-12-17T07:49:46.743694+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "68d1189870cf86c8155ce248af29a465"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M856: derived by tools/regen_compiled.py from the per-drive cache; additive compiled (both-cadence) column of the apparent KE recovery; descriptive mixture, not a correction",
-   "includedInReleaseAt": "2026-12-15T23:55:36.265621+00:00",
-   "computedAt": "2026-12-15T23:55:36.265621+00:00",
+   "includedInReleaseAt": "2026-12-17T07:49:46.743694+00:00",
+   "computedAt": "2026-12-17T07:49:46.743694+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "68d1189870cf86c8155ce248af29a465",
@@ -157285,6 +157285,13 @@
      "laterLogs": 63.75
     },
     "loggedMaximumFlagKw": 63.7,
+    "implausibleMaximum": {
+     "thresholdKw": 637.0,
+     "factor": 10.0,
+     "drives": [],
+     "flagOnly": true,
+     "label": "implausible logged sample, flag-only: kept in every statistic, not removed, repaired or capped; the period maximum it sets is not a device maximum"
+    },
     "gridShareOn0p05kW": {
      "earlierLogs": 1.0,
      "laterLogs": 1.0
@@ -164543,6 +164550,21 @@
      "laterLogs": 13254.75
     },
     "loggedMaximumFlagKw": 63.7,
+    "implausibleMaximum": {
+     "thresholdKw": 637.0,
+     "factor": 10.0,
+     "drives": [
+      {
+       "file": "2026-12-11_20-57-47.csv",
+       "date": "2026-12-11",
+       "period": "laterLogs",
+       "maxKw": 13254.75,
+       "secondsAtDriveMax": 15.0
+      }
+     ],
+     "flagOnly": true,
+     "label": "implausible logged sample, flag-only: kept in every statistic, not removed, repaired or capped; the period maximum it sets is not a device maximum"
+    },
     "gridShareOn0p05kW": {
      "earlierLogs": 1.0,
      "laterLogs": 1.0
@@ -164645,7 +164667,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "bms/input/35|60-63",
@@ -164688,7 +164711,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "bms/input/35|63-66",
@@ -164731,7 +164755,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "bms/input/35|69-72",
@@ -164774,7 +164799,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "bms/input/ladder|35",
@@ -164817,7 +164843,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "bms/output/35|55-60",
@@ -164859,8 +164886,9 @@
      "F7": true
     },
     "shown": false,
-    "decision": "F4 / F7 changed on a shown cell: escalates, held until ruled",
-    "autoHold": false
+    "decision": "escalated at an earlier refresh: stays held until ruled (M914)",
+    "autoHold": false,
+    "escalated": true
    },
    {
     "key": "bms/output/35|60-63",
@@ -164902,8 +164930,9 @@
      "F7": true
     },
     "shown": false,
-    "decision": "F4 / F7 changed on a shown cell: escalates, held until ruled",
-    "autoHold": false
+    "decision": "escalated at an earlier refresh: stays held until ruled (M914)",
+    "autoHold": false,
+    "escalated": true
    },
    {
     "key": "bms/output/35|63-66",
@@ -164945,8 +164974,9 @@
      "F7": true
     },
     "shown": false,
-    "decision": "F4 / F7 changed on a shown cell: escalates, held until ruled",
-    "autoHold": false
+    "decision": "escalated at an earlier refresh: stays held until ruled (M914)",
+    "autoHold": false,
+    "escalated": true
    },
    {
     "key": "bms/output/35|66-69",
@@ -164988,8 +165018,9 @@
      "F7": true
     },
     "shown": false,
-    "decision": "F4 / F7 changed on a shown cell: escalates, held until ruled",
-    "autoHold": false
+    "decision": "escalated at an earlier refresh: stays held until ruled (M914)",
+    "autoHold": false,
+    "escalated": true
    },
    {
     "key": "bms/output/35|69-72",
@@ -165031,8 +165062,9 @@
      "F7": true
     },
     "shown": false,
-    "decision": "F4 / F7 changed on a shown cell: escalates, held until ruled",
-    "autoHold": false
+    "decision": "escalated at an earlier refresh: stays held until ruled (M914)",
+    "autoHold": false,
+    "escalated": true
    },
    {
     "key": "bms/output/ladder|35",
@@ -165074,15 +165106,21 @@
      "F7": true
     },
     "shown": false,
-    "decision": "F4 / F7 changed on a shown cell: escalates, held until ruled",
-    "autoHold": false
+    "decision": "escalated at an earlier refresh: stays held until ruled (M914)",
+    "autoHold": false,
+    "escalated": true
    }
   ],
   "heldRuling": {
    "file": "analyses/M856_director_F2.json",
    "present": true,
    "sha256": "e74d3eae45bf7ecca475c4e998ce069ea0c659aad16e5f7c977097a579a4b8a6",
-   "nShow": 32
+   "nShow": 32,
+   "ack": {
+    "file": "analyses/M914_o7_ack.json",
+    "sha256": "a4e730a9ff910a3842af18b7cc3e875d169fc6d20ff7b78d075a02109892ff4d",
+    "nHonoured": 1
+   }
   },
   "sensitivities": {
    "commonGrid": "per cell and ladder bin under sensitivities.commonGrid (later-log values rounded to 0.1 kW before the quantiles)"
@@ -547184,9 +547222,10 @@
     "signature": {
      "F7": true
     },
-    "shown": false,
-    "decision": "F4 / F7 changed on a shown cell: escalates, held until ruled",
-    "autoHold": false
+    "shown": true,
+    "decision": "shown under the Director ruling",
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "all/speed/allSoc/110-120",
@@ -547228,7 +547267,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "all/speed/band 60-63/60-70",
@@ -547270,7 +547310,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "all/speed/band 60-63/80-90",
@@ -547312,7 +547353,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "all/speed/band 60-63/100-110",
@@ -547354,7 +547396,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "all/speed/band 63-66/100-110",
@@ -547396,7 +547439,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "all/speed/band 69-72/90-100",
@@ -547438,7 +547482,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "all/zones10/band 40-50/10-30",
@@ -547480,7 +547525,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "all/zones10/band 69-72/90-120",
@@ -547522,7 +547568,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "warm/temperature/band 63-66/10–20°C",
@@ -547564,7 +547611,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "warm/speed/band 60-63/50-60",
@@ -547606,7 +547654,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "warm/zones10/band 69-72/90-120",
@@ -547648,7 +547697,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "shoulder/temperature/allSoc/0–10°C",
@@ -547690,7 +547740,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "shoulder/temperature/band 50-55/30–40°C",
@@ -547732,7 +547783,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "shoulder/speed/allSoc/90-100",
@@ -547774,7 +547826,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "shoulder/speed/band 60-63/40-50",
@@ -547816,7 +547869,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "shoulder/speed/band 63-66/70-80",
@@ -547858,7 +547912,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "shoulder/speed/band 66-69/70-80",
@@ -547900,7 +547955,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "shoulder/speed/band 72-100/40-50",
@@ -547942,7 +547998,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "shoulder/zones10/allSoc/90-120",
@@ -547984,7 +548041,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    },
    {
     "key": "shoulder/zones10/band 72-100/60-90",
@@ -548026,7 +548084,8 @@
     },
     "shown": true,
     "decision": "shown under the Director ruling",
-    "autoHold": false
+    "autoHold": false,
+    "escalated": false
    }
   ],
   "heldRuling": {
@@ -548034,6 +548093,11 @@
    "present": true,
    "sha256": "e74d3eae45bf7ecca475c4e998ce069ea0c659aad16e5f7c977097a579a4b8a6",
    "nShow": 32,
+   "ack": {
+    "file": "analyses/M914_o7_ack.json",
+    "sha256": "a4e730a9ff910a3842af18b7cc3e875d169fc6d20ff7b78d075a02109892ff4d",
+    "nHonoured": 1
+   },
    "note": "a supportedOnlyCompiled cell is shown only if the Director ruling file lists its key, it still meets the criteria (i)-(iv) and the floor, and O7 does not escalate it (tools/m856_o7.py); every other cell is held (rendered 'not displayed pending review')"
   },
   "cohorts": {
@@ -548940,7 +549004,17 @@
           "drives": 59,
           "days": 42,
           "keKwh": 0.17786,
-          "status": "held",
+          "eff": 48.96,
+          "ci95": [
+           25.0,
+           69.65
+          ],
+          "precisionHalfWidth": 22.33,
+          "massRange": [
+           48.2,
+           49.74
+          ],
+          "status": "supported",
           "mix": {
            "fastKeSharePct": 51.03,
            "fastStrictIntervalSharePct": 48.85,
@@ -548971,55 +549045,42 @@
             "status": "thin"
            }
           },
+          "envelopePosition": 0.487,
           "bNatStrata": {
            "fast": 10.17,
            "slow": 20.45
           },
           "adjacentStepLabel": "resolution not evaluable",
-          "statusReason": "supported only after combining the two cadences; not displayed pending review",
+          "conventionRange": {
+           "strictOnly": 46.79,
+           "keptPlusTrimmed": 49.92
+          },
+          "statusReason": null,
+          "sensitivities": {
+           "cadenceWeighted": {
+            "eff": 49.25,
+            "ci95": [
+             22.76,
+             71.81
+            ]
+           },
+           "ensClean": {
+            "eff": 48.96,
+            "ci95": [
+             25.0,
+             69.65
+            ],
+            "n": 217,
+            "status": "supported"
+           }
+          },
           "flags": {
            "F5": false,
            "F6": false,
            "F2": true
           },
-          "valuesPayloadOnly": {
-           "eff": 48.96,
-           "ci95": [
-            25.0,
-            69.65
-           ],
-           "precisionHalfWidth": 22.33,
-           "massRange": [
-            48.2,
-            49.74
-           ],
-           "conventionRange": {
-            "strictOnly": 46.79,
-            "keptPlusTrimmed": 49.92
-           },
-           "ci95Weeks": null,
-           "envelopePosition": 0.487,
-           "sensitivities": {
-            "cadenceWeighted": {
-             "eff": 49.25,
-             "ci95": [
-              22.76,
-              71.81
-             ]
-            },
-            "ensClean": {
-             "eff": 48.96,
-             "ci95": [
-              25.0,
-              69.65
-             ],
-             "n": 217,
-             "status": "supported"
-            }
-           },
-           "effOffset": null
-          },
-          "held": true
+          "f2Shown": true,
+          "f2Label": "supported only after combining the two cadences; neither cadence alone meets the support floor"
          },
          "30–40°C": {
           "n": 384,
@@ -549203,21 +549264,34 @@
           }
          }
         },
-        "steps": [],
+        "steps": [
+         {
+          "a": "20–30°C",
+          "b": "30–40°C",
+          "stepPp": -20.39,
+          "ci95Days": [
+           -45.93,
+           9.99
+          ],
+          "gapBetween": false,
+          "basis": "observed cells of the selected SOC (not SOC-standardized)",
+          "label": "resolution not evaluable"
+         }
+        ],
         "narrative": {
-         "nSupported": 1,
+         "nSupported": 2,
          "thin": [
           "0–10°C",
           "10–20°C"
          ],
          "effMin": 28.57,
          "effMinLabel": "30–40°C",
-         "effMax": 28.57,
-         "effMaxLabel": "30–40°C"
+         "effMax": 48.96,
+         "effMaxLabel": "20–30°C"
         },
         "extent": [
          11.8,
-         50.23
+         69.65
         ],
         "flags": {
          "F7": true,
@@ -626628,7 +626702,7 @@
    "the primary follows the regen strata (all drives, no ens_outlier_v2 mask); the canonical-clean table is a sensitivity (flag F6)"
   ],
   "refresh": "recomputed at every ingestion by the stage regen_compiled (needs regen_v2); per-drive cache only",
-  "buildSeconds": 109
+  "buildSeconds": 195
  },
  "regenLegacySensitivity": {
   "milestone": "M440",
