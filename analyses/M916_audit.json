@@ -1,0 +1,17 @@
+{
+ "scope": "re-run of M880 socCeilingView decimation bracket, 878-drive basis; scoped blind audit (stored perVariant only)",
+ "tasks": {
+  "1_rederive_b_flag_escalation": "pass: 938 leaves x 2 strata (469 each) re-derived from perVariant; b equal on all non-support leaves; flags equal on all ratio/rate/contrast leaves incl. per-100km contrast vs 1% of native warm; flagged lists equal (fast 51, slow 52); escalation = 2 slow kW warm 66-69 ppAtMaxShare (2,0 / 2,1), identical to stored. Old leaf also reproduces (b to 6-digit rounding).",
+  "2_old_vs_new": "pass: exactly two flag changes: ON slow cells|cold|63-66|motSidecarPer100km|est; OFF fast cells|cold|72-100|motSidecarPer100km|est. Same 469 leaf keys per stratum, no support lost, no status flips either basis, escalation lists identical, no resolution-sensitive contrast (|native|>b old and not new: none).",
+  "3_pins": "pass: drive_master.csv MD5 68d1189870cf86c8155ce248af29a465; cadence_regime.csv 433 fast / 433 slow / 12 unknown = 878 = master rows; spec sha256 of M880_spec.md 992ecd5e... equals stamp and M880_spec.sha256; M916_spec.md sha equals the M916_spec.sha256 value; result states G1, G2a, coverage, controls (unchangedAfter, frameCheck 20/20) passed; old strata superset (358->433 fast, 426->433 slow).",
+  "4_premechanism": "pass: gap shares over limit increase monotonically f1<f2<f3 in every stratum and channel (fast rpm 0.019/0.89/19.4 %, slow rpm 0.68/25.8/99.9 %, fast power 0.045/59.0/99.8 %, slow power 3.0/99.8/100 %). Note: the M880 spec section 8.10 quotes slightly different figures (fast rpm f3 17.1 %, fast power f2 55 %) from the 796 basis; expected change, not an error."
+ },
+ "not_done": "The thinned tallies are NOT re-derived from raw here; the tool is unchanged since its M880 audit (which itself reproduced seconds only within 0.003 %, not exactly). This audit checks arithmetic on stored values, pins and gates, not the tallies.",
+ "concerns": [
+  "Two fast leaves (cells|shoulder|55-60 and 66-69 motPrimaryPer100km) have native 0 and a thinned nonzero rate (b 0.195 and 0.162); the b/native rule is undefined and the stored flag is False. Same in the old leaf; report as undefined, not as no sensitivity.",
+  "Native-0 rate leaves carry flag False (not null) in the leaf: convention only.",
+  "nCoveredNative is 873 of 878 (5 not tallied, e.g. skipped); wording must say 873 tallied drives, 878 in master.",
+  "Fast f=3 thins 3 drives under the 120 s rule (fast_3_2 loses 3 files); reported in gates."
+ ],
+ "verdict": "accept"
+}
