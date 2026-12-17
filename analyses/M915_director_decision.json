@@ -1,0 +1,14 @@
+{
+ "milestone": "M915",
+ "decision": "accept",
+ "decidedBy": "research-director (Opus), reading analyses/M915_spec.md, M915_comparison.json, M915_audit.json, M915_audit2.json, M911_director_decision.json; brief recorded as returned (no Andrii sign-off: nothing displayed anew, no article figure)",
+ "rulings": {
+  "Q1": "Accepted: a bootstrap random-stream change (per-era seed-42 streams) only. S2/S3 show no point estimate, status or n changed; 42 era intervals compared, 0 triggers a-d, largest bound shift 0.024 (Monte Carlo variation at 8-13 days). hp-era intervals no longer move when only kW or pooled days are added.",
+  "Q2": "Residual class-order coupling within a scope is acceptable now; per-class streams are a low-priority follow-up bundled with the next milestone that edits tools/m847_soc_ceiling.py.",
+  "Q3": "Disclose that contrast band support is evaluated once on the observed data and the band set is held fixed across draws (method string and CHANGELOG); the per-draw-support interval of the hp shoulder-minus-warm ppAtMaxShare contrast [-0.317, -0.022] is a sensitivity (same sign, zero excluded both ways, upper bound fragile). No era contrast verdict word is shown. The pooled raw cold-minus-warm motored contrast [0.0005, 0.0116] is unchanged and gets no 'excludes zero', 'significant' or 'established' wording.",
+  "Q4": "Audit 1 (revise; it re-extracted from raw with its own conventions) is resolved for M915's scope by audit 2 (tallies given: points exact, intervals within MC tolerance, hp independent of kW rows). Not resolved for the hp-era tally extraction: two independent from-raw auditors (M847 and M915 audit 1) reproduce hp warm 69-72 as 0.93 on 83 drives / 31 days, the tally gives 0.854 on 19 drives / 13 days."
+ },
+ "language": ["bootstrap random-stream change (per-era seed-42 streams)", "never corrected, more accurate, improved precision, fixed intervals", "ppAtMaxShare is BMS-reported, not measured", "hp-era cells: not independently reproduced from raw (eligibility / conversion at 63.70 kW)"],
+ "followUps": ["per-class streams (low priority, with the next edit of m847_soc_ceiling.py)", "new-analysis item: hp-era tally reconciliation (19 vs 83 drives in hp warm 69-72; era split by header vs by tally, eligibility, conversion) with blind audit and Director decision before any hp-era figure enters the article", "M916 bracket recompute only after M915 is merged"],
+ "needs_andrii_signoff": false
+}

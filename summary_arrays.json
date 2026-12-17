@@ -105685,20 +105685,20 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-16T20:37:30.763588+00:00",
+   "generatedAt": "2026-12-17T08:35:52.937571+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "68d1189870cf86c8155ce248af29a465"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M847: computed by tools/m847_soc_ceiling.py from per-drive frame tallies; carried at ingestion until a stage is added",
-   "includedInReleaseAt": "2026-12-16T20:37:30.763588+00:00",
+   "includedInReleaseAt": "2026-12-17T08:35:52.937571+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "68d1189870cf86c8155ce248af29a465",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-16T20:37:30.763588+00:00"
+   "computedAt": "2026-12-17T08:35:52.937571+00:00"
   },
   "socEpisodes": {
    "corpusHash": "68d1189870cf86c8155ce248af29a465",
@@ -694852,7 +694852,7 @@
     1.0
    ]
   },
-  "method": "day-clustered percentile bootstrap, seed 42, 4000 draws, stratified by class (not paired); engine-on rpm > 400 (engine_on_rule); logged maximum flag input possible power >= 63.70 kW in both eras",
+  "method": "day-clustered percentile bootstrap, seed 42, 4000 draws, stratified by class (not paired), one fresh seed-42 stream per scope (pooled, hp era, kW era; M915); contrast bands are the bands supported in both classes on the observed data, held fixed across draws (support is not re-evaluated per draw); engine-on rpm > 400 (engine_on_rule); logged maximum flag input possible power >= 63.70 kW in both eras",
   "label": "difference between thermal classes (season, route, load, SoC ceiling and period move together), never a temperature effect; SoC band is a mediator: matched bands estimate the difference at a given SoC, not the total difference; Cold exploratory",
   "cells": {
    "warm": {
@@ -695984,7 +695984,7 @@
       "ppAtMaxShare": {
        "est": 0.986854,
        "ci95": [
-        0.96341,
+        0.962809,
         1.0
        ]
       }
@@ -695999,8 +695999,8 @@
       "ppAtMaxShare": {
        "est": 0.959784,
        "ci95": [
-        0.891756,
-        0.996135
+        0.889276,
+        0.99641
        ]
       }
      },
@@ -696014,8 +696014,8 @@
       "ppAtMaxShare": {
        "est": 0.926489,
        "ci95": [
-        0.839499,
-        0.987027
+        0.837836,
+        0.98708
        ]
       }
      },
@@ -696029,8 +696029,8 @@
       "ppAtMaxShare": {
        "est": 0.934748,
        "ci95": [
-        0.83725,
-        0.994518
+        0.838465,
+        0.994515
        ]
       }
      },
@@ -696044,8 +696044,8 @@
       "ppAtMaxShare": {
        "est": 0.85984,
        "ci95": [
-        0.598618,
-        0.968831
+        0.600848,
+        0.96637
        ]
       }
      },
@@ -696059,8 +696059,8 @@
       "ppAtMaxShare": {
        "est": 0.854497,
        "ci95": [
-        0.452461,
-        0.981478
+        0.474588,
+        0.979346
        ]
       }
      },
@@ -696074,8 +696074,8 @@
       "ppAtMaxShare": {
        "est": 0.81087,
        "ci95": [
-        0.622084,
-        0.893805
+        0.609929,
+        0.890514
        ]
       }
      }
@@ -696114,8 +696114,8 @@
       "ppAtMaxShare": {
        "est": 0.968492,
        "ci95": [
-        0.941007,
-        0.98988
+        0.939947,
+        0.990183
        ]
       }
      },
@@ -696129,8 +696129,8 @@
       "ppAtMaxShare": {
        "est": 0.914453,
        "ci95": [
-        0.842539,
-        0.96297
+        0.840085,
+        0.962918
        ]
       }
      },
@@ -696144,8 +696144,8 @@
       "ppAtMaxShare": {
        "est": 0.806783,
        "ci95": [
-        0.684627,
-        0.907276
+        0.67959,
+        0.909444
        ]
       }
      },
@@ -696159,8 +696159,8 @@
       "ppAtMaxShare": {
        "est": 0.775883,
        "ci95": [
-        0.570377,
-        0.908734
+        0.565353,
+        0.909676
        ]
       }
      },
@@ -696174,8 +696174,8 @@
       "ppAtMaxShare": {
        "est": 0.620013,
        "ci95": [
-        0.317753,
-        0.797382
+        0.311759,
+        0.807176
        ]
       }
      },
@@ -696189,8 +696189,8 @@
       "ppAtMaxShare": {
        "est": 0.25495,
        "ci95": [
-        0.073901,
-        0.447255
+        0.074414,
+        0.452453
        ]
       }
      },
@@ -696204,8 +696204,8 @@
       "ppAtMaxShare": {
        "est": 0.035378,
        "ci95": [
-        0.005731,
-        0.104726
+        0.005468,
+        0.103332
        ]
       }
      }
@@ -696305,7 +696305,7 @@
       "ppAtMaxShare": {
        "est": 0.993994,
        "ci95": [
-        0.986611,
+        0.986799,
         1.0
        ]
       }
@@ -696320,7 +696320,7 @@
       "ppAtMaxShare": {
        "est": 0.95008,
        "ci95": [
-        0.877892,
+        0.874671,
         1.0
        ]
       }
@@ -696335,8 +696335,8 @@
       "ppAtMaxShare": {
        "est": 0.940626,
        "ci95": [
-        0.840174,
-        1.0
+        0.837375,
+        0.999396
        ]
       }
      },
@@ -696350,8 +696350,8 @@
       "ppAtMaxShare": {
        "est": 0.818024,
        "ci95": [
-        0.574347,
-        0.97744
+        0.571856,
+        0.975466
        ]
       }
      },
@@ -696365,8 +696365,8 @@
       "ppAtMaxShare": {
        "est": 0.789822,
        "ci95": [
-        0.542171,
-        0.951807
+        0.534526,
+        0.948923
        ]
       }
      },
@@ -696380,8 +696380,8 @@
       "ppAtMaxShare": {
        "est": 0.595032,
        "ci95": [
-        0.197232,
-        0.867422
+        0.221509,
+        0.872916
        ]
       }
      },
@@ -696395,8 +696395,8 @@
       "ppAtMaxShare": {
        "est": 0.723464,
        "ci95": [
-        0.191777,
-        0.940334
+        0.208772,
+        0.94761
        ]
       }
      },
@@ -696428,8 +696428,8 @@
       "ppAtMaxShare": {
        "est": 0.830524,
        "ci95": [
-        0.706032,
-        0.924239
+        0.705991,
+        0.922917
        ]
       }
      },
@@ -696443,8 +696443,8 @@
       "ppAtMaxShare": {
        "est": 0.840669,
        "ci95": [
-        0.767535,
-        0.900213
+        0.766823,
+        0.901218
        ]
       }
      },
@@ -696458,8 +696458,8 @@
       "ppAtMaxShare": {
        "est": 0.853297,
        "ci95": [
-        0.756977,
-        0.917916
+        0.759729,
+        0.917093
        ]
       }
      },
@@ -696473,8 +696473,8 @@
       "ppAtMaxShare": {
        "est": 0.889946,
        "ci95": [
-        0.771828,
-        0.943846
+        0.764627,
+        0.943056
        ]
       }
      },
@@ -696488,8 +696488,8 @@
       "ppAtMaxShare": {
        "est": 0.872653,
        "ci95": [
-        0.76532,
-        0.925661
+        0.763236,
+        0.923507
        ]
       }
      },
@@ -696503,8 +696503,8 @@
       "ppAtMaxShare": {
        "est": 0.77538,
        "ci95": [
-        0.58938,
-        0.864444
+        0.592228,
+        0.861605
        ]
       }
      },
@@ -696518,8 +696518,8 @@
       "ppAtMaxShare": {
        "est": 0.564826,
        "ci95": [
-        0.354111,
-        0.703686
+        0.347765,
+        0.694187
        ]
       }
      },
@@ -696533,8 +696533,8 @@
       "ppAtMaxShare": {
        "est": 0.194784,
        "ci95": [
-        0.066497,
-        0.328383
+        0.064984,
+        0.322844
        ]
       }
      }
@@ -696558,8 +696558,8 @@
       "ppAtMaxShare": {
        "est": 0.58006,
        "ci95": [
-        0.453073,
-        0.704549
+        0.453071,
+        0.702994
        ]
       }
      },
@@ -696573,8 +696573,8 @@
       "ppAtMaxShare": {
        "est": 0.612334,
        "ci95": [
-        0.490777,
-        0.709556
+        0.5017,
+        0.70879
        ]
       }
      },
@@ -696588,8 +696588,8 @@
       "ppAtMaxShare": {
        "est": 0.501668,
        "ci95": [
-        0.380243,
-        0.609446
+        0.385385,
+        0.608334
        ]
       }
      },
@@ -696603,8 +696603,8 @@
       "ppAtMaxShare": {
        "est": 0.516231,
        "ci95": [
-        0.335736,
-        0.660781
+        0.339788,
+        0.663376
        ]
       }
      },
@@ -696618,8 +696618,8 @@
       "ppAtMaxShare": {
        "est": 0.455823,
        "ci95": [
-        0.253351,
-        0.606254
+        0.255327,
+        0.605758
        ]
       }
      },
@@ -696633,8 +696633,8 @@
       "ppAtMaxShare": {
        "est": 0.363139,
        "ci95": [
-        0.170071,
-        0.51183
+        0.175802,
+        0.506324
        ]
       }
      },
@@ -696648,8 +696648,8 @@
       "ppAtMaxShare": {
        "est": 0.213997,
        "ci95": [
-        0.080874,
-        0.351247
+        0.081657,
+        0.347791
        ]
       }
      },
@@ -696663,8 +696663,8 @@
       "ppAtMaxShare": {
        "est": 0.016356,
        "ci95": [
-        0.000755,
-        0.037506
+        0.000799,
+        0.037486
        ]
       }
      }
@@ -696692,8 +696692,8 @@
       },
       "diff": -0.206757,
       "ci95": [
-       -0.320119,
-       -0.086698
+       -0.324985,
+       -0.08521
       ],
       "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
       "exploratory": false
@@ -696719,8 +696719,8 @@
       },
       "diff": 0.013137,
       "ci95": [
-       -0.182971,
-       0.253906
+       -0.183456,
+       0.257087
       ],
       "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
       "exploratory": false
@@ -696744,8 +696744,8 @@
       },
       "diff": -0.353506,
       "ci95": [
-       -0.563305,
-       -0.093139
+       -0.556848,
+       -0.096017
       ],
       "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
       "exploratory": true

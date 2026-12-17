@@ -141,9 +141,7 @@ def build():
     for f in d["file"]:
         ref_s += T[f]["rec"][:, 2]
     res = {"cells": {}, "contrast": {}, "support": {}, "cellsByEra": {}, "contrastByEra": {}}
-    rng = np.random.default_rng(SEED)
-
-    def make_per(dd):
+    def make_per(dd, rng):
         per = {}
         for c in CLASSES:
             sub = dd[dd["cohort"] == c]
@@ -199,14 +197,14 @@ def build():
         return out
 
     mot_m = [m for m in metrics if m != "ppAtMaxShare"]
-    per = make_per(d)
+    per = make_per(d, np.random.default_rng(SEED))  # pooled scope: first consumer of its own seed-42 stream (draws unchanged)
     res["cells"] = cells_of(per, mot_m)
     res["contrast"] = contrast_of(per, res["cells"], mot_m, {2: ref_s, 1: ref_km})
     for c in CLASSES:
         res["support"][c] = {"nDrives": per[c]["n"], "nDays": len(per[c]["days"])}
     for e in ("hp", "kW"):
         de = d[d["file"].map(lambda f: T[f].get("era")) == e]
-        pe = make_per(de)
+        pe = make_per(de, np.random.default_rng(SEED))  # M915: each era scope has its own fresh seed-42 stream
         ref_pp = np.zeros(nb)
         for f in de["file"]:
             ref_pp += T[f]["rec"][:, 5]
@@ -295,7 +293,7 @@ def build():
         "hpConversion": "hp-era possible-power rows are not audited at the released hp conversion factor (the blind audit used 0.7457; the pipeline uses the metric factor)",
         "coverage": "the tally covers drives with a SoC channel and at least 120 s; skipped drives are listed under coverage"}
     res.update({"milestone": "M847", "spec": "analyses/M847_spec.md", "specSha256": sha("analyses/M847_spec.md"), "masterMd5": md5("drive_master.csv"), "bands": LABELS, "metrics": {k: list(v) for k, v in metrics.items()},
-                "method": "day-clustered percentile bootstrap, seed 42, 4000 draws, stratified by class (not paired); engine-on rpm > 400 (engine_on_rule); logged maximum flag input possible power >= 63.70 kW in both eras",
+                "method": "day-clustered percentile bootstrap, seed 42, 4000 draws, stratified by class (not paired), one fresh seed-42 stream per scope (pooled, hp era, kW era; M915); contrast bands are the bands supported in both classes on the observed data, held fixed across draws (support is not re-evaluated per draw); engine-on rpm > 400 (engine_on_rule); logged maximum flag input possible power >= 63.70 kW in both eras",
                 "label": "difference between thermal classes (season, route, load, SoC ceiling and period move together), never a temperature effect; SoC band is a mediator: matched bands estimate the difference at a given SoC, not the total difference; Cold exploratory"})
     json.dump(res, open(OUT, "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False, default=float)
     print(json.dumps({"control": res["control"], "support": res["support"]}, default=float))
