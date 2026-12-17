@@ -379,6 +379,8 @@ def splice(res, recs, kw_x, A, ac_x, dis_x):
     before = {k: json.dumps(v, sort_keys=True) for k, v in A2.items() if k not in skip}
     stamps_before = {k: json.dumps(v, sort_keys=True) for k, v in A2["_artifactStamps"].items() if k != "powerPeakTemperature"}
     assert [p[5] for p in A2["cRatePointsAK"]] == [p[5] for p in A["cRatePointsAK"]] and set(block["kwViewX"]) == {p[5] for p in A2["cRatePointsAK"]} and set(block["acViewX"]) == set(block["kwViewX"]), "keyed map join assertion"
+    import carry_decimation_leaves as _cdl   # M913: keep the payload-only decimationBracket leaf (and its marker) across the whole-block rebuild
+    _cdl.preserve_leaf(A2.get("powerPeakTemperature"), block)
     A2["powerPeakTemperature"] = block
     st = copy.deepcopy(A2["_artifactStamps"]["fuelContract"])
     st.update(corpusHash=block["inputs"]["driveMasterMd5"], generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(), computationStatus="computed",

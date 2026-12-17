@@ -258,12 +258,21 @@ def cond_trendslope_flip_ack(prev, cur, path, bound, rule):
         return False
 
 
+def _declared_producer_block(k):
+    """M913: True when tools/stamp_dependencies.json declares block k with at least one producer stage."""
+    try:
+        dep = json.load(open(os.path.join(ROOT, "tools", "stamp_dependencies.json"), encoding="utf-8"))["blocks"].get(k)
+        return bool(dep and dep.get("producerStages"))
+    except (OSError, ValueError, KeyError, AttributeError):
+        return False
+
+
 def cond_stamp_computed_at_set(prev, cur, path, bound, rule):
     """M575 (Director ruling): a stamp's computedAtNote ('no calculation time ... M513 backfill') may vanish only where the previous computedAt was null and the current computedAt is the ingest run start
     (env XT_RUN_STARTED_AT, set by run_ingest for every stage), and only for the listed block keys."""
     k = bound.get("key")
     try:
-        if k not in rule["keys"]:
+        if k not in (rule.get("keys") or ()) and not (rule.get("keysFromDependencies") and _declared_producer_block(k)):      # M913: any block with a declared producer stage (tools/stamp_dependencies.json), so a refresh needs no per-key rule
             return False
         p_at, c_at = prev["_artifactStamps"][k].get("computedAt"), cur["_artifactStamps"][k].get("computedAt")
         if p_at is not None or not c_at:
@@ -453,14 +462,42 @@ def cond_stamp_carried_to_computed(prev, cur, path, bound, rule):
         body = cur.get(k)
         if not isinstance(body, dict) or body.get("carriedForward") is True or (body.get("staleness") or {}).get("carried") is True:
             return False
-        ev = []
+        ev_n, ev_m = [], []
         for f in ("corpusDrives", "nDrives"):
             if f in body:
                 pb = ps.get("basisNDrives")
-                ev.append(body[f] == nrows and isinstance(pb, int) and body[f] > pb)
+                ev_n.append(body[f] == nrows and isinstance(pb, int) and body[f] > pb)
         if "registeredMasterMd5" in body:
-            ev.append(body["registeredMasterMd5"] == md5)
-        return bool(ev) and all(ev)
+            ev_m.append(body["registeredMasterMd5"] == md5)
+        if rule.get("evidenceMode") == "count_or_md5":          # M913: a registered result may keep the md5 of the master it was registered on (M909 grade-class shares); the drive COUNT then carries the evidence and must all hold
+            return bool(ev_n or ev_m) and all(ev_n) and (not ev_m or all(ev_m) or bool(ev_n))
+        return bool(ev_n + ev_m) and all(ev_n + ev_m)
+    except (KeyError, IndexError, TypeError, AttributeError, OSError, ValueError):
+        return False
+
+
+def cond_stamp_input_path_renamed(prev, cur, path, bound, rule):
+    """M913: a stamp input-identity key (_artifactStamps/<k>/<section>/inputFileMd5/<repo path>) may vanish when the DECLARED input file moved: the current stamp is computed on the live master,
+    the old path is no longer in tools/stamp_dependencies.json inputFiles for block <k>, and the current section holds a key with the same file name that IS declared. Only the key is lost (the md5 is
+    the old file's); nothing else is licensed."""
+    k = bound.get("key")
+    try:
+        if len(path) != 5 or path[2] not in rule["sections"] or path[3] != "inputFileMd5":
+            return False
+        old = path[4]
+        cs = cur["_artifactStamps"][k]
+        md5, _ = _live_master()
+        if cs.get("computationStatus") != "computed" or cs.get("corpusHash") != md5:
+            return False
+        dep = json.load(open(os.path.join(ROOT, "tools", "stamp_dependencies.json"), encoding="utf-8"))["blocks"].get(k)
+        if not dep or not dep.get("producerStages"):
+            return False
+        declared = set(dep.get("inputFiles") or ())
+        if old in declared:
+            return False
+        sec = (cs.get(path[2]) or {}).get("inputFileMd5") or {}
+        base = old.replace("\\", "/").rsplit("/", 1)[-1]
+        return any(n != old and n in declared and n.replace("\\", "/").rsplit("/", 1)[-1] == base for n in sec)
     except (KeyError, IndexError, TypeError, AttributeError, OSError, ValueError):
         return False
 
@@ -498,11 +535,11 @@ CONDITIONS = {"entry_state_pinned": cond_entry_state_pinned, "field_changed": co
               "field_changed_and_empty": cond_field_changed_and_empty, "cohort_min_support_crossed": cond_cohort_min_support_crossed, "placeholder_row_observed": cond_placeholder_row_observed, "moved_to_complement_list": cond_moved_to_complement_list,
               "refit_recompute_transition": cond_refit_recompute_transition, "f03_list_cleared_by_refit": cond_f03_list_cleared_by_refit, "fit_attempts_shortened_converged": cond_fit_attempts_shortened_converged,
               "list_shortened_nonempty": cond_list_shortened_nonempty, "ancestor_list_shortened_nonempty": cond_ancestor_list_shortened_nonempty, "two_part_switch": cond_two_part_switch, "trendslope_flip_ack": cond_trendslope_flip_ack, "stamp_computed_at_set": cond_stamp_computed_at_set, "lodo_matches_k10": cond_lodo_matches_k10,
-              "lost_leaf_ack": cond_lost_leaf_ack, "stamp_carried_to_computed": cond_stamp_carried_to_computed, "key_step_count_normalised": cond_key_step_count_normalised}
+              "lost_leaf_ack": cond_lost_leaf_ack, "stamp_carried_to_computed": cond_stamp_carried_to_computed, "stamp_input_path_renamed": cond_stamp_input_path_renamed, "key_step_count_normalised": cond_key_step_count_normalised}
 
 
 REQUIRED_PARAMS = {"entry_state_pinned": ("entryDepth", "prevPath", "prevValue", "curPath", "curValue"), "sibling_present": ("sibling",), "field_changed": ("entryDepth", "field"), "field_changed_and_empty": ("entryDepth", "field"), "placeholder_row_observed": ("entryDepth", "allowedLeaves", "observedFields"),
-                   "moved_to_complement_list": ("listField", "complementField"), "trendslope_flip_ack": ("listField", "complementField", "ackFile"), "stamp_computed_at_set": ("keys",),
+                   "moved_to_complement_list": ("listField", "complementField"), "trendslope_flip_ack": ("listField", "complementField", "ackFile"), "stamp_input_path_renamed": ("sections",),
                    "refit_recompute_transition": ("prevMode", "curMode", "prevCorpus", "curCorpus"), "f03_list_cleared_by_refit": ("prevMode", "curMode", "prevCorpus", "curCorpus"),
                    "two_part_switch": ("threshold",), "ancestor_list_shortened_nonempty": ("listDepth",), "lost_leaf_ack": ("ackFile",), "stamp_carried_to_computed": ("fields",)}
 
@@ -514,6 +551,8 @@ def check_rules(rules):
                 raise SystemExit(f"leaf_guard rule {r.get('id')!r}: missing {k}")
         if r["condition"] not in CONDITIONS:
             raise SystemExit(f"leaf_guard rule {r['id']!r}: unknown condition {r['condition']!r}")
+        if r["condition"] == "stamp_computed_at_set" and not (r.get("keys") or r.get("keysFromDependencies")):       # M913: explicit keys or the dependency-declared set
+            raise SystemExit(f"leaf_guard rule {r['id']!r}: condition 'stamp_computed_at_set' needs 'keys' or 'keysFromDependencies'")
         for k in REQUIRED_PARAMS.get(r["condition"], ()):
             if r.get(k) in (None, "", []):
                 raise SystemExit(f"leaf_guard rule {r['id']!r}: condition {r['condition']!r} needs parameter {k!r}")

@@ -56,6 +56,22 @@ def basis_of(leaf):
             "basisMasterMd5": find_key(leaf, ("masterMd5", "corpusMd5"))}
 
 
+def preserve_leaf(old_block, new_block, leaf=LEAF):
+    """M913: called by a producer that REPLACES its whole block, with the block it is about to replace. Keeps the payload-only `decimationBracket` leaf
+    (and the carry marker `decimationBracketStaleness`, byte-identical, or a freshly derived one when the old block had the leaf without a marker) so the late
+    carry stage has nothing left to do. A value the builder wrote always wins. Never recomputes a bracket. Returns True when it kept the leaf."""
+    if not (isinstance(old_block, dict) and isinstance(new_block, dict)) or leaf in new_block or leaf not in old_block:
+        return False
+    new_block[leaf] = copy.deepcopy(old_block[leaf])
+    if STALE_KEY in old_block:
+        new_block[STALE_KEY] = copy.deepcopy(old_block[STALE_KEY])
+    else:
+        new_block[STALE_KEY] = {"carried": True, "carriedAt": os.environ.get("XT_INGEST_LABEL") or "unlabelled",
+                                "note": "decimation bracket kept by its producer from the previous payload, not recomputed at this ingestion (sensitivity on data already seen; not a gate or verdict)",
+                                **basis_of(old_block[leaf]), "leafSha256": sha(old_block[leaf])}
+    return True
+
+
 def carry(prev, cur, pairs=PAIRS):
     """-> (records). Mutates cur in place. A builder value (leaf present in cur) always beats the carry."""
     rec = []

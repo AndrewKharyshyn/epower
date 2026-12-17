@@ -370,6 +370,9 @@ def main():
     before = {k: json.dumps(v, sort_keys=True) for k, v in A.items() if k not in skip}
     stamps_before = {k: json.dumps(v, sort_keys=True) for k, v in A["_artifactStamps"].items() if k not in ("fuelStates", "fuelWarmup")}
     new = {"fuelStates": json.loads(json.dumps(out3, default=float)), "fuelWarmup": json.loads(json.dumps(out2, default=float))}
+    import carry_decimation_leaves as _cdl   # M913: keep the payload-only decimationBracket leaf (and its marker) across the whole-block rebuild
+    for _k in new:
+        _cdl.preserve_leaf(A.get(_k), new[_k])
     status = "unchanged" if all(A.get(k) == v for k, v in new.items()) else "written"
     live = out3["inputs"]["driveMasterMd5"]
     for key in new:
