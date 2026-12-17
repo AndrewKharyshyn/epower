@@ -1,0 +1,67 @@
+{
+ "audit": "M915 bootstrap-only audit 2 (tallies given)",
+ "script": "audit/tmp/m915_audit2.py",
+ "seed": "own (7 cells, 11 contrast)",
+ "task1_cells": {
+  "points": "all 5 match within 1e-6 (warm kW 66-69 0.595032; shoulder kW 60-63 0.889946; cold kW 50-55 0.612334; warm hp 69-72 0.854497; shoulder hp 66-69 0.620013)",
+  "intervals_repro": {
+   "warm kW 66-69": [
+    0.2096,
+    0.8768
+   ],
+   "shoulder kW 60-63": [
+    0.7691,
+    0.9426
+   ],
+   "cold kW 50-55": [
+    0.4958,
+    0.7102
+   ],
+   "warm hp 69-72": [
+    0.4737,
+    0.9798
+   ],
+   "shoulder hp 66-69": [
+    0.3225,
+    0.8031
+   ]
+  },
+  "n_days": {
+   "warm kW": 8,
+   "shoulder kW": 29,
+   "cold kW": 41,
+   "warm hp": 13,
+   "shoulder hp": 17
+  },
+  "result": "pass: points exact; intervals within 0.01 per bound except warm kW 66-69 lower at my seed 7 (0.2096 vs 0.2215); with seed 42 I get [0.2215,0.8729] = claim exactly; other seeds 0.204-0.217 lower (n=8 days, seed-sensitive)"
+ },
+ "task2_contrast": {
+  "claimed": [
+   -0.206757,
+   [
+    -0.324985,
+    -0.08521
+   ]
+  ],
+  "reproduced_point": -0.206757,
+  "reproduced_ci_fixed_bands": [
+   -0.3206,
+   -0.0868
+  ],
+  "reproduced_ci_bands_resupported_per_draw": [
+   -0.3168,
+   -0.0224
+  ],
+  "supported_bands": "40-50..72-100 (8 bands; <40 empty); 72-100 warm has 12 drives/6 days, 69-72 warm 19/9, all pass",
+  "ambiguity": "weights pooled 3 classes vs shoulder+warm only: point -0.2068 vs -0.2076; band-support fixed at observed vs re-evaluated per draw: upper bound -0.087 vs -0.022. Claim matches fixed-band convention. Per-draw support re-evaluation would not exclude zero tightly (upper -0.02).",
+  "result": "pass under fixed-band convention; disclose that convention"
+ },
+ "task3_leakage": "pass: hp cells identical (same seed) when kW rows deleted; hp rows only used (filter era==hp).",
+ "task4_hp_warm_69_72": "plausible: hp-only warm rows give [0.4737,0.9798] vs claimed [0.4746,0.9793]; 13 days, 19 drives, 2646 s.",
+ "concerns": [
+  "warm kW 66-69 only 8 days: lower bound varies 0.204-0.222 across seeds",
+  "contrast CI depends on fixed-vs-per-draw support convention; state it",
+  "cold hp has 2 files/1 day (not used)"
+ ],
+ "verdict": "accept with disclosure (bootstrap resampling reproduces; state band-support convention and low-day cells)"
+}
