@@ -209,7 +209,48 @@ class Checkpoints:
                     continue
                 (aux if is_codelike(rel) else data)[rel] = self._sha(p)
                 sizes[rel] = os.path.getsize(p)
+        for rel in self.record_only(data, aux):                  # M913: milestone record files that no code names are not part of the data state
+            data.pop(rel, None)
         return data, aux, sizes
+
+    def record_only(self, data, aux):
+        """M913 (resume robustness): a top-level analyses/*.json file that NO stage can read or write is a record (evidence, audit, state diff, map written once by a person or a one-off
+        tool), not a pipeline input: editing it between runs must not change the base key and discard the whole chain (cost about 4 h twice in M908). A file is a record only when
+        (a) neither its file name nor its stem occurs in any stage-reachable source text (tools/ and root *.py/*.js/*.jsx/*.sh, tools/ingest_stages.json; tests/ and docs/ do not count),
+        (b) it is not a declared output of any stage, (c) it is not a STAGE_INPUTS entry. Residual risk, documented: a stage that builds such a path at run time from pieces is not seen
+        (declare it in STAGE_INPUTS, as for the ack inputs). Set XT_CHECKPOINT_TRACK_ALL_DATA=1 to restore the old behaviour (every non-code data file is part of the base key)."""
+        if os.environ.get("XT_CHECKPOINT_TRACK_ALL_DATA") == "1":
+            return set()
+        cands = [r for r in data if r.startswith("analyses/") and r.count("/") == 1 and r.endswith(".json")]
+        if not cands:
+            return set()
+        corpus = self._ref_corpus(aux)
+        declared = {o for s in self.stages for o in (s.get("outputs") or [])} | {x for v in STAGE_INPUTS.values() for x in v}
+        out = set()
+        for r in cands:
+            base = os.path.basename(r)
+            if r in declared or base in corpus or base[:-5] in corpus:
+                continue
+            out.add(r)
+        return out
+
+    def _ref_corpus(self, aux):
+        """Concatenated text of every stage-reachable source file (memoised on the code-like state)."""
+        key = _h(json.dumps(sorted(aux.items())))
+        c = getattr(self, "_corpus", None)
+        if c and c[0] == key:
+            return c[1]
+        parts = []
+        for rel in aux:
+            if rel.startswith(("tests/", "docs/", "snapshots/")) or not (rel.endswith(SRC_EXT) or rel == "tools/ingest_stages.json"):
+                continue
+            try:
+                parts.append(open(os.path.join(self.root, rel), encoding="utf-8", errors="replace").read())
+            except OSError:
+                pass
+        text = "\n".join(parts)
+        self._corpus = (key, text)
+        return text
 
     def env_identity(self):
         return _h(*self.env_components().values())

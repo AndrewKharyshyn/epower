@@ -452,6 +452,8 @@ def main(argv):
     raw = open(p, encoding="utf-8", newline="").read()
     A = json.loads(raw)
     old = copy.deepcopy(A)
+    import carry_decimation_leaves as _cdl   # M913: keep the payload-only decimationBracket leaf (and its marker) across the whole-block rebuild
+    _cdl.preserve_leaf(old.get("exposureVector"), block)
     A["exposureVector"] = block
     stamp(A, md5)
     chk = copy.deepcopy(A)

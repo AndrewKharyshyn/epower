@@ -32,6 +32,31 @@ def unit_of(h):
     return m.group(1) if m else None
 
 
+def file_row(f, path, in_closure, primary=PRIMARY, alias=ALIAS):
+    """M913: the per-file part of main() (unit-tested). -> (row, equal) where equal is None unless the file carries BOTH columns, else whether the two arrays are exactly equal."""
+    hdr = pd.read_csv(path, nrows=0).columns
+    has_p, has_a = primary in hdr, alias in hdr
+    use = [c for c in (primary, alias) if c in hdr]
+    r = {"file": f, "hasPrimary": bool(has_p), "hasAlias": bool(has_a), "columnRead": ("primary" if has_p else ("alias" if has_a else None)),
+         "unitPrimary": unit_of(primary) if has_p else None, "unitAlias": unit_of(alias) if has_a else None}
+    same = None
+    if use:
+        d = pd.read_csv(path, usecols=use, low_memory=False)
+        col = primary if has_p else alias
+        v = pd.to_numeric(d[col], errors="coerce")
+        n = int(len(v)); nn = int(v.notna().sum())
+        r.update(nRows=n, nNumeric=nn, shareMissing=round(1 - nn / n, 4) if n else None, shareZeroOfNumeric=round(float((v.dropna() == 0).mean()), 4) if nn else None,
+                 max=float(v.max()) if nn else None, constant=bool(nn and v.dropna().nunique() <= 1))
+        r["droppedByEngine"] = bool(nn < 10)
+        if has_p and has_a:
+            a = pd.to_numeric(d[alias], errors="coerce")
+            same = bool(np.array_equal(v.values, a.values, equal_nan=True))
+    r["inClosureTable"] = bool(in_closure)
+    r["status"] = ("no fuel-rate column: drive not in the closure" if not use else
+                   ("fewer than 10 numeric samples: engine drops the drive (no fill)" if r.get("droppedByEngine") else "ok: column read as logged, series not filled"))
+    return r, same
+
+
 def main():
     raw_dir = os.environ.get("XT_RAW_DIR") or "raw"
     dm = pd.read_csv("drive_master.csv", low_memory=False)
@@ -43,29 +68,12 @@ def main():
         rn = names.get(key)
         if rn is None:
             rows.append({"file": f, "status": "raw file not found"}); continue
-        hdr = pd.read_csv(os.path.join(raw_dir, rn), nrows=0).columns
-        has_p, has_a = PRIMARY in hdr, ALIAS in hdr
-        use = [c for c in (PRIMARY, ALIAS) if c in hdr]
-        r = {"file": f, "hasPrimary": bool(has_p), "hasAlias": bool(has_a), "columnRead": ("primary" if has_p else ("alias" if has_a else None)),
-             "unitPrimary": unit_of(PRIMARY) if has_p else None, "unitAlias": unit_of(ALIAS) if has_a else None}
-        if use:
-            d = pd.read_csv(os.path.join(raw_dir, rn), usecols=use, low_memory=False)
-            col = PRIMARY if has_p else ALIAS
-            v = pd.to_numeric(d[col], errors="coerce")
-            n = int(len(v)); nn = int(v.notna().sum())
-            r.update(nRows=n, nNumeric=nn, shareMissing=round(1 - nn / n, 4) if n else None, shareZeroOfNumeric=round(float((v.dropna() == 0).mean()), 4) if nn else None,
-                     max=float(v.max()) if nn else None, constant=bool(nn and v.dropna().nunique() <= 1))
-            r["droppedByEngine"] = bool(nn < 10)
-            if has_p and has_a:
-                a = pd.to_numeric(d[ALIAS], errors="coerce")
-                eq["nBoth"] += 1
-                same = bool(np.array_equal(v.values, a.values, equal_nan=True))
-                eq["nEqual"] += int(same)
-                if not same:
-                    eq["notEqual"].append(f)
-        r["inClosureTable"] = bool(f in prev)
-        r["status"] = ("no fuel-rate column: drive not in the closure" if not use else
-                       ("fewer than 10 numeric samples: engine drops the drive (no fill)" if r.get("droppedByEngine") else "ok: column read as logged, series not filled"))
+        r, same = file_row(f, os.path.join(raw_dir, rn), f in prev)
+        if same is not None:
+            eq["nBoth"] += 1
+            eq["nEqual"] += int(same)
+            if not same:
+                eq["notEqual"].append(f)
         rows.append(r)
     import io, subprocess
     head_files = set(pd.read_csv(io.BytesIO(subprocess.check_output(["git", "show", "HEAD:drive_master.csv"], cwd=ROOT)), usecols=["file"])["file"])      # the drives of the previous ingestion

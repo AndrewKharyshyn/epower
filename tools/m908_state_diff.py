@@ -56,10 +56,8 @@ def inside(point, ci):
     return None if point is None or not ci else bool(ci[0] <= point <= ci[1])
 
 
-def main():
-    os.chdir(ROOT)
-    h = head()
-    a = json.load(open("summary_arrays.json", encoding="utf-8-sig"))
+def build_report(h, a, unexpected=None):
+    """M913: the pure part of main() (unit-tested): before/after tables of the previous payload `h` and the current payload `a`; `unexpected` = the lost paths of the leaf-guard report (or None)."""
     sup = (a.get("regenDisplayV2Compiled") or {}).get("support") or {}
     floors = {"n": sup.get("minStrictIntervals", FLOORS["n"]), "drives": sup.get("minDrives", FLOORS["drives"]), "days": sup.get("minDays", FLOORS["days"])}
     H, A = rows_of(h["regenDisplayV2Compiled"]["cohorts"]), rows_of(a["regenDisplayV2Compiled"]["cohorts"])
@@ -85,10 +83,9 @@ def main():
            "regenRows": regen, "nRegenRowsChanged": len(regen),
            "heldCells": {"head": sorted(held_h), "now": sorted(held_a), "left": sorted(set(held_h) - set(held_a)), "entered": sorted(set(held_a) - set(held_h))},
            "bmsCells": bms, "nBmsCellsChanged": len(bms)}
-    lg = os.path.join("analyses", "leaf_guard_report.json")
-    if os.path.exists(lg):
+    if unexpected is not None:
         sing = []
-        for p in json.load(open(lg, encoding="utf-8")).get("unexpected", []):
+        for p in unexpected:
             if "/decimationBracket" in p or p.startswith(("bmsPowerMapComposite", "regenDisplayV2Compiled")):
                 continue
             parts = p.split("/")
@@ -98,6 +95,16 @@ def main():
             anc = "/".join(parts[:k])
             sing.append({"path": p, "head": get(h, p), "presentAncestor": anc, "headAncestor": get(h, anc), "nowAncestor": get(a, anc) if k else None})
         rep["singles"] = sing
+    return rep
+
+
+def main():
+    os.chdir(ROOT)
+    h = head()
+    a = json.load(open("summary_arrays.json", encoding="utf-8-sig"))
+    lg = os.path.join("analyses", "leaf_guard_report.json")
+    rep = build_report(h, a, json.load(open(lg, encoding="utf-8")).get("unexpected", []) if os.path.exists(lg) else None)
+    regen, bms = rep["regenRows"], rep["bmsCells"]
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(rep, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps({"regenRowsChanged": len(regen), "heldLeft": rep["heldCells"]["left"], "heldEntered": rep["heldCells"]["entered"], "bmsCellsChanged": len(bms), "singles": len(rep.get("singles", []))}))

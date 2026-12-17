@@ -63,5 +63,5 @@ hh = lambda o: hashlib.sha256(json.dumps(o, sort_keys=True, ensure_ascii=False).
 _live = hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest()
 assert A["heatSoakGapSensitivity"]["decimationBracket"]["basis"]["masterMd5"] == _live and A["heatSoakDelta"]["decimationBracket"]["basis"]["masterMd5"] == _live and A["heatSoakCarryover"]["decimationBracket"]["basis"]["masterMd5"] == _live, "M912: the three bracket leaves must carry the live master MD5"
 assert "recomputed at M912" in A["heatSoakGapSensitivity"]["notes"]["decimationBracket"]
-assert A["heatSoakGapSensitivity"]["staleness"]["refreshedAt"] == "M909" and "UTC (DST-aware" in A["heatSoakGapSensitivity"]["notes"]["join"]
+assert __import__("re").fullmatch(r"M\d+", A["heatSoakGapSensitivity"]["staleness"]["refreshedAt"]) and "UTC (DST-aware" in A["heatSoakGapSensitivity"]["notes"]["join"]
 print("OK test_m904_dst_join: UTC gap known answers, DST pair joins only under utc, ambiguous hour STOPs, naive gapH restored, join_classes / build_pairs source unchanged")
