@@ -1,0 +1,246 @@
+{
+ "milestone": "M917",
+ "spec": "analyses/M917_spec.md",
+ "specSha256": "93448c06d859fd41e3ce5152c4deefd013f94eeab71775e3078f4ec7df53e44c",
+ "masterMd5": "68d1189870cf86c8155ce248af29a465",
+ "scriptSha256": "0f0152ba3069fc97d72e31cb8a6c08800b1ed6a41d439a0c45004a87274ac809",
+ "storedTallySha256": "78aa548e151ab499ff2b234364b0de9a58d17060ef297d9225ecbe7b82fda101",
+ "repairedTallySha256": "6d7d388821662a21261ef3d7ceccf9901a31feca3e79ca58ce16177c2442bcd0",
+ "D1_rawResolution": {
+  "nMaster": 878,
+  "resolvedByResolveRaw": 511,
+  "resolvedOnlyByDigitMatch": 367,
+  "unresolvedByBoth": 0,
+  "unresolvedKeyForms": {
+   "compactYYYYMMDD_HHMMSS": 367,
+   "other": 0
+  },
+  "headerEraCounts": {
+   "kW": 389,
+   "hp": 256,
+   "none": 233
+  }
+ },
+ "D2_eraCrosstab(header|tally)": {
+  "stored": {
+   "hp|hp": 122,
+   "hp|none": 134,
+   "kW|kW": 388,
+   "kW|notTallied": 1,
+   "none|none": 229,
+   "none|notTallied": 4
+  },
+  "repaired": {
+   "hp|hp": 256,
+   "kW|kW": 388,
+   "kW|notTallied": 1,
+   "none|none": 229,
+   "none|notTallied": 4
+  }
+ },
+ "D3_eligibility": {
+  "nFrame": 873,
+  "nAuditFrame": 864,
+  "onlyInFrame": [
+   "20260512_195020.csv",
+   "20260512_215542.csv",
+   "20260513_180335.csv",
+   "20260514_080426.csv",
+   "20260514_093059.csv",
+   "20260514_094436.csv",
+   "20260515_074031.csv",
+   "20260816_124817.csv",
+   "20260816_144003.csv"
+  ],
+  "nOnlyInFrame": 9,
+  "onlyInAudit": [],
+  "nOnlyInAudit": 0
+ },
+ "D4_class": {
+  "agreement": 1.0
+ },
+ "D5_cells": {
+  "hp warm 69-72": {
+   "stored": {
+    "nDrivesSoc": 19,
+    "nDrivesWithPp": 19,
+    "nDays": 9,
+    "socSeconds": 2649.0,
+    "ppSeconds": 2646.0,
+    "ppAtMaxShare": 0.8544973544973545
+   },
+   "repaired": {
+    "nDrivesSoc": 83,
+    "nDrivesWithPp": 83,
+    "nDays": 31,
+    "socSeconds": 16780.0,
+    "ppSeconds": 16776.0,
+    "ppAtMaxShare": 0.9309132093466858
+   },
+   "audit": {
+    "nDrives": 83,
+    "nDays": 31,
+    "seconds": 2403.0,
+    "ppAtMaxShare": 0.9363295880149812
+   }
+  },
+  "hp shoulder 66-69": {
+   "stored": {
+    "nDrivesSoc": 44,
+    "nDrivesWithPp": 44,
+    "nDays": 15,
+    "socSeconds": 4542.0,
+    "ppSeconds": 4537.0,
+    "ppAtMaxShare": 0.6200132245977518
+   },
+   "repaired": {
+    "nDrivesSoc": 60,
+    "nDrivesWithPp": 60,
+    "nDays": 22,
+    "socSeconds": 5941.0,
+    "ppSeconds": 5935.0,
+    "ppAtMaxShare": 0.5735467565290648
+   },
+   "audit": {
+    "nDrives": 60,
+    "nDays": 22,
+    "seconds": 532.0,
+    "ppAtMaxShare": 0.5808270676691729
+   }
+  },
+  "hp warm 72-100": {
+   "stored": {
+    "nDrivesSoc": 12,
+    "nDrivesWithPp": 12,
+    "nDays": 6,
+    "socSeconds": 1380.0,
+    "ppSeconds": 1380.0,
+    "ppAtMaxShare": 0.8108695652173913
+   },
+   "repaired": {
+    "nDrivesSoc": 59,
+    "nDrivesWithPp": 59,
+    "nDays": 24,
+    "socSeconds": 7241.0,
+    "ppSeconds": 7241.0,
+    "ppAtMaxShare": 0.7576301615798923
+   },
+   "audit": {
+    "nDrives": 58,
+    "nDays": 24,
+    "seconds": 1042.0,
+    "ppAtMaxShare": 0.755278310940499
+   }
+  },
+  "hp shoulder 69-72": {
+   "stored": {
+    "nDrivesSoc": 38,
+    "nDrivesWithPp": 38,
+    "nDays": 15,
+    "socSeconds": 3233.0,
+    "ppSeconds": 3232.0,
+    "ppAtMaxShare": 0.25495049504950495
+   },
+   "repaired": {
+    "nDrivesSoc": 53,
+    "nDrivesWithPp": 52,
+    "nDays": 22,
+    "socSeconds": 4218.0,
+    "ppSeconds": 4133.0,
+    "ppAtMaxShare": 0.22066295669005564
+   },
+   "audit": {
+    "nDrives": 49,
+    "nDays": 21,
+    "seconds": 369.0,
+    "ppAtMaxShare": 0.22764227642276422
+   }
+  },
+  "kW warm 66-69": {
+   "stored": {
+    "nDrivesSoc": 19,
+    "nDrivesWithPp": 19,
+    "nDays": 6,
+    "socSeconds": 1853.0,
+    "ppSeconds": 1852.0,
+    "ppAtMaxShare": 0.5950323974082073
+   },
+   "repaired": {
+    "nDrivesSoc": 19,
+    "nDrivesWithPp": 19,
+    "nDays": 6,
+    "socSeconds": 1853.0,
+    "ppSeconds": 1852.0,
+    "ppAtMaxShare": 0.5950323974082073
+   },
+   "audit": {
+    "nDrives": 18,
+    "nDays": 6,
+    "seconds": 230.0,
+    "ppAtMaxShare": 0.5478260869565217
+   }
+  },
+  "kW shoulder 60-63": {
+   "stored": {
+    "nDrivesSoc": 96,
+    "nDrivesWithPp": 96,
+    "nDays": 28,
+    "socSeconds": 25080.0,
+    "ppSeconds": 25006.0,
+    "ppAtMaxShare": 0.8899464128609134
+   },
+   "repaired": {
+    "nDrivesSoc": 96,
+    "nDrivesWithPp": 96,
+    "nDays": 28,
+    "socSeconds": 25080.0,
+    "ppSeconds": 25006.0,
+    "ppAtMaxShare": 0.8899464128609134
+   },
+   "audit": {
+    "nDrives": 96,
+    "nDays": 28,
+    "seconds": 2844.0,
+    "ppAtMaxShare": 0.8786919831223629
+   }
+  },
+  "kW cold 50-55": {
+   "stored": {
+    "nDrivesSoc": 118,
+    "nDrivesWithPp": 118,
+    "nDays": 34,
+    "socSeconds": 11270.0,
+    "ppSeconds": 11270.0,
+    "ppAtMaxShare": 0.6123336291038154
+   },
+   "repaired": {
+    "nDrivesSoc": 118,
+    "nDrivesWithPp": 118,
+    "nDays": 34,
+    "socSeconds": 11270.0,
+    "ppSeconds": 11270.0,
+    "ppAtMaxShare": 0.6123336291038154
+   },
+   "audit": {
+    "nDrives": 116,
+    "nDays": 34,
+    "seconds": 1419.0,
+    "ppAtMaxShare": 0.6081747709654687
+   }
+  }
+ },
+ "D6_eightyThreeSearch": {
+  "hp, all classes, any band": {
+   "nDrives": 255,
+   "nDays": 48
+  },
+  "hp, all classes, band 69-72": {
+   "nDrives": 133,
+   "nDays": 45
+  },
+  "hp, warm, any band": {
+   "nDrives": 174,
+   "nDays": 40
+  }
+ }
+}

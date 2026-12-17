@@ -60,7 +60,7 @@ def main():
     out["ppAtMaxShareNewlyAbove0p05"] = ppx
     out["counts"] = {"escalateNewNotInOld": len(out["escalate"]["newNotInOld"]), "flagTurnedOn": sum(len(out["strata"][s]["flagTurnedOn"]) for s in out["strata"]), "flagTurnedOff": sum(len(out["strata"][s]["flagTurnedOff"]) for s in out["strata"]),
                      "resolutionSensitiveContrasts": len(sens), "ppAtMaxShareNewlyAbove0p05": len(ppx)}
-    json.dump(out, open(os.path.join(ROOT, "analyses", "M916_comparison.json"), "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False, default=float)
+    json.dump(out, open(sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, "analyses", "M916_comparison.json"), "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False, default=float)
     print(json.dumps({"gatesNew": out["gatesNew"], "counts": out["counts"], "escalate": {k: (v if k.startswith("n") else len(v)) for k, v in out["escalate"].items()}, "population": out["population"],
                       "strata": {s: {k: (v if not isinstance(v, (list, dict)) or k in ("flagTurnedOn", "flagTurnedOff") else len(v)) for k, v in out["strata"][s].items() if k != "rows"} for s in out["strata"]}}, indent=1, default=float))
 

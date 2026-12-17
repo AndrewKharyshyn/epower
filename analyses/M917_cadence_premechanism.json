@@ -1,0 +1,55 @@
+{
+ "note": "inter-sample interval of kept samples (all phases pooled); limits: frame channels 3 s, power channel 15 s",
+ "strata": {
+  "slow": {
+   "power": {
+    "f1": {
+     "nGaps": 15176,
+     "medianS": 11.49750006198883,
+     "p90S": 12.651999950408936,
+     "shareGapOverLimit": 0.028861360042171852,
+     "limitS": 15.0
+    },
+    "f2": {
+     "nGaps": 14963,
+     "medianS": 23.024999856948853,
+     "p90S": 25.33279995918274,
+     "shareGapOverLimit": 0.9739357080799305,
+     "limitS": 15.0
+    },
+    "f3": {
+     "nGaps": 14750,
+     "medianS": 34.56699991226196,
+     "p90S": 38.1452999830246,
+     "shareGapOverLimit": 0.975864406779661,
+     "limitS": 15.0
+    }
+   }
+  },
+  "fast": {
+   "power": {
+    "f1": {
+     "nGaps": 54364,
+     "medianS": 7.35699987411499,
+     "p90S": 8.214000153541566,
+     "shareGapOverLimit": 0.0003862850415716283,
+     "limitS": 15.0
+    },
+    "f2": {
+     "nGaps": 53932,
+     "medianS": 14.794999957084656,
+     "p90S": 16.382999897003174,
+     "shareGapOverLimit": 0.4461544166728473,
+     "limitS": 15.0
+    },
+    "f3": {
+     "nGaps": 53500,
+     "medianS": 22.24899983406067,
+     "p90S": 24.57199981212616,
+     "shareGapOverLimit": 0.9957570093457944,
+     "limitS": 15.0
+    }
+   }
+  }
+ }
+}
