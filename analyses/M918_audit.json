@@ -1,0 +1,10 @@
+{
+ "milestone": "M918",
+ "auditor": "analytical-auditor (blind: claim + master + raw path only; scripts audit/tmp/m918_blind/)",
+ "verdict": "accept",
+ "reproduced": {"naiveUnresolved": 367, "naiveResolved": 511, "digit14Unresolved": 0, "keysWithMultipleDigitMatches": 0, "resolvedNotCanonical": 0,
+  "fuelFlowNonMissingCells_instantaneousAppCalculated": {"all878": {"fast": 434407, "slow": 120967, "blank": 26}, "naiveResolvedOnly": {"fast": 283252, "slow": 109976, "blank": 0}}},
+ "agreementWithAuthor": "unresolved counts identical (367 / 0 / 0 / 0); the author's current-master fuel_states cadence nFlowSamples equal the auditor's cell counts exactly (old fast 283252 / slow 109976, new fast 434407 / slow 120967)",
+ "caveats": ["manifest raw_name forms differ from on-disk names: role joined on the 14 digits", "the naive-resolved subset is fast-biased (fast 283252 vs slow 109976 against 434407 vs 120967)", "cell counts are raw-file rows, no clean filter"],
+ "methodConcerns": [], "languageConcerns": []
+}

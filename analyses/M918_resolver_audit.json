@@ -1,0 +1,442 @@
+{
+ "milestone": "M918",
+ "masterMd5": "68d1189870cf86c8155ce248af29a465",
+ "nMasterKeys": 878,
+ "scriptSha256": "295c7e278ffea488a63750ae6ff3d7a2303a8a5770bc2d6248fe3c9df18d86fb",
+ "unresolvedByLookup": {
+  "resolve_raw": 367,
+  "resolve_raw_any": 0,
+  "start_hazard_feasibility._resolve": 0,
+  "heatsoak_delta_decimation._raw_paths (digits index, used by the thinned runs)": 0,
+  "nAmbiguousDigitMatches": 0,
+  "nResolvedNotCanonical": 0,
+  "nCanonicalInManifest": 878
+ },
+ "callers": {
+  "M886basis.fuel_warmup_decimation.cadence": {
+   "old": {
+    "slow": {
+     "f1": {
+      "nGaps": 105470,
+      "medianS": 1.4160001277923584,
+      "p90S": 1.7249999046325684,
+      "shareOver5s": 0.00017066464397458994
+     },
+     "f2": {
+      "nGaps": 105298,
+      "medianS": 2.8669997453689575,
+      "p90S": 3.3010003566741943,
+      "shareOver5s": 0.005926038481262702
+     },
+     "f3": {
+      "nGaps": 105126,
+      "medianS": 4.31499981880188,
+      "p90S": 4.8540003299713135,
+      "shareOver5s": 0.06308620132032038
+     }
+    },
+    "fast": {
+     "f1": {
+      "nGaps": 225931,
+      "medianS": 0.9160003662109375,
+      "p90S": 1.1409997940063477,
+      "shareOver5s": 2.655678061000925e-05
+     },
+     "f2": {
+      "nGaps": 225674,
+      "medianS": 1.8559999465942383,
+      "p90S": 2.1749998807907103,
+      "shareOver5s": 0.0002570078963460567
+     },
+     "f3": {
+      "nGaps": 225417,
+      "medianS": 2.802999973297119,
+      "p90S": 3.2079999446868896,
+      "shareOver5s": 0.004542691988625525
+     }
+    }
+   },
+   "new": {
+    "unknown": {
+     "f1": {
+      "nGaps": 24,
+      "medianS": 0.7375000715255737,
+      "p90S": 115.46540000438682,
+      "shareOver5s": 0.16666666666666666
+     },
+     "f2": {
+      "nGaps": 22,
+      "medianS": 2.0015000104904175,
+      "p90S": 159.73300008773805,
+      "shareOver5s": 0.36363636363636365
+     },
+     "f3": {
+      "nGaps": 20,
+      "medianS": 20.45899999141693,
+      "p90S": 413.55639996528646,
+      "shareOver5s": 0.55
+     }
+    },
+    "fast": {
+     "f1": {
+      "nGaps": 376985,
+      "medianS": 0.875,
+      "p90S": 1.0930001735687256,
+      "shareOver5s": 2.652625436025306e-05
+     },
+     "f2": {
+      "nGaps": 376627,
+      "medianS": 1.7689998149871826,
+      "p90S": 2.1070001125335693,
+      "shareOver5s": 0.0002469286588587648
+     },
+     "f3": {
+      "nGaps": 376269,
+      "medianS": 2.6689999103546143,
+      "p90S": 3.125000238418579,
+      "shareOver5s": 0.0033699294919326333
+     }
+    },
+    "slow": {
+     "f1": {
+      "nGaps": 116423,
+      "medianS": 1.4170000553131104,
+      "p90S": 1.7300002574920654,
+      "shareOver5s": 0.00025768104240571024
+     },
+     "f2": {
+      "nGaps": 116213,
+      "medianS": 2.868000030517578,
+      "p90S": 3.311999797821045,
+      "shareOver5s": 0.008897455534234553
+     },
+     "f3": {
+      "nGaps": 116003,
+      "medianS": 4.319000005722046,
+      "p90S": 4.867000102996826,
+      "shareOver5s": 0.06679999655181332
+     }
+    }
+   }
+  },
+  "M886basis.fuel_states_decimation.cadence": {
+   "old": {
+    "slow": {
+     "f1": {
+      "nFlowSamples": 105642,
+      "shareSpeedAttachedWithin1p5s": 0.99997
+     },
+     "f2": {
+      "nFlowSamples": 105642,
+      "shareSpeedAttachedWithin1p5s": 0.99896
+     },
+     "f3": {
+      "nFlowSamples": 105642,
+      "shareSpeedAttachedWithin1p5s": 0.97866
+     }
+    },
+    "fast": {
+     "f1": {
+      "nFlowSamples": 226188,
+      "shareSpeedAttachedWithin1p5s": 0.9986
+     },
+     "f2": {
+      "nFlowSamples": 226188,
+      "shareSpeedAttachedWithin1p5s": 0.99842
+     },
+     "f3": {
+      "nFlowSamples": 226188,
+      "shareSpeedAttachedWithin1p5s": 0.99702
+     }
+    }
+   },
+   "new": {
+    "unknown": {
+     "f1": {
+      "nFlowSamples": 26,
+      "shareSpeedAttachedWithin1p5s": 0.80769
+     },
+     "f2": {
+      "nFlowSamples": 26,
+      "shareSpeedAttachedWithin1p5s": 0.76923
+     },
+     "f3": {
+      "nFlowSamples": 26,
+      "shareSpeedAttachedWithin1p5s": 0.80769
+     }
+    },
+    "fast": {
+     "f1": {
+      "nFlowSamples": 377343,
+      "shareSpeedAttachedWithin1p5s": 0.99902
+     },
+     "f2": {
+      "nFlowSamples": 377343,
+      "shareSpeedAttachedWithin1p5s": 0.99881
+     },
+     "f3": {
+      "nFlowSamples": 377343,
+      "shareSpeedAttachedWithin1p5s": 0.99743
+     }
+    },
+    "slow": {
+     "f1": {
+      "nFlowSamples": 116633,
+      "shareSpeedAttachedWithin1p5s": 0.99945
+     },
+     "f2": {
+      "nFlowSamples": 116633,
+      "shareSpeedAttachedWithin1p5s": 0.99594
+     },
+     "f3": {
+      "nFlowSamples": 116633,
+      "shareSpeedAttachedWithin1p5s": 0.97702
+     }
+    }
+   }
+  },
+  "M886basis.interdrive_carryover_decimation.frame_vs_raw_rpm": {
+   "old": {
+    "passed": true,
+    "nChecked": 0,
+    "bad": []
+   },
+   "new": {
+    "passed": true,
+    "nChecked": 0,
+    "bad": []
+   }
+  },
+  "current.fuel_warmup_decimation.cadence": {
+   "old": {
+    "slow": {
+     "f1": {
+      "nGaps": 109797,
+      "medianS": 1.4119999408721924,
+      "p90S": 1.7210001945495605,
+      "shareOver5s": 0.00043717041449219926
+     },
+     "f2": {
+      "nGaps": 109618,
+      "medianS": 2.8560001850128174,
+      "p90S": 3.2970001697540283,
+      "shareOver5s": 0.006267218887409002
+     },
+     "f3": {
+      "nGaps": 109439,
+      "medianS": 4.300000190734863,
+      "p90S": 4.8490002155303955,
+      "shareOver5s": 0.06265590877109622
+     }
+    },
+    "fast": {
+     "f1": {
+      "nGaps": 282920,
+      "medianS": 0.9240000247955322,
+      "p90S": 1.1529998779296875,
+      "shareOver5s": 2.8276544606249117e-05
+     },
+     "f2": {
+      "nGaps": 282588,
+      "medianS": 1.8690001964569092,
+      "p90S": 2.190999984741211,
+      "shareOver5s": 0.000279558933854233
+     },
+     "f3": {
+      "nGaps": 282256,
+      "medianS": 2.824000120162964,
+      "p90S": 3.2269997596740723,
+      "shareOver5s": 0.004761634827957599
+     }
+    }
+   },
+   "new": {
+    "unknown": {
+     "f1": {
+      "nGaps": 24,
+      "medianS": 0.7375000715255737,
+      "p90S": 115.46540000438682,
+      "shareOver5s": 0.16666666666666666
+     },
+     "f2": {
+      "nGaps": 22,
+      "medianS": 2.0015000104904175,
+      "p90S": 159.73300008773805,
+      "shareOver5s": 0.36363636363636365
+     },
+     "f3": {
+      "nGaps": 20,
+      "medianS": 20.45899999141693,
+      "p90S": 413.55639996528646,
+      "shareOver5s": 0.55
+     }
+    },
+    "fast": {
+     "f1": {
+      "nGaps": 433974,
+      "medianS": 0.8849999904632568,
+      "p90S": 1.1109998226165771,
+      "shareOver5s": 2.765142612230226e-05
+     },
+     "f2": {
+      "nGaps": 433541,
+      "medianS": 1.7960000038146973,
+      "p90S": 2.13100004196167,
+      "shareOver5s": 0.00026295090891057595
+     },
+     "f3": {
+      "nGaps": 433108,
+      "medianS": 2.7150001525878906,
+      "p90S": 3.1559998989105225,
+      "shareOver5s": 0.003666521976042927
+     }
+    },
+    "slow": {
+     "f1": {
+      "nGaps": 120750,
+      "medianS": 1.4140000343322754,
+      "p90S": 1.7279999256134033,
+      "shareOver5s": 0.0004968944099378882
+     },
+     "f2": {
+      "nGaps": 120533,
+      "medianS": 2.8590002059936523,
+      "p90S": 3.307000160217285,
+      "shareOver5s": 0.009101241983523184
+     },
+     "f3": {
+      "nGaps": 120316,
+      "medianS": 4.305000066757202,
+      "p90S": 4.863000154495239,
+      "shareOver5s": 0.06627547458359653
+     }
+    }
+   }
+  },
+  "current.fuel_states_decimation.cadence": {
+   "old": {
+    "slow": {
+     "f1": {
+      "nFlowSamples": 109976,
+      "shareSpeedAttachedWithin1p5s": 0.99995
+     },
+     "f2": {
+      "nFlowSamples": 109976,
+      "shareSpeedAttachedWithin1p5s": 0.99889
+     },
+     "f3": {
+      "nFlowSamples": 109976,
+      "shareSpeedAttachedWithin1p5s": 0.97809
+     }
+    },
+    "fast": {
+     "f1": {
+      "nFlowSamples": 283252,
+      "shareSpeedAttachedWithin1p5s": 0.99888
+     },
+     "f2": {
+      "nFlowSamples": 283252,
+      "shareSpeedAttachedWithin1p5s": 0.99867
+     },
+     "f3": {
+      "nFlowSamples": 283252,
+      "shareSpeedAttachedWithin1p5s": 0.99733
+     }
+    }
+   },
+   "new": {
+    "unknown": {
+     "f1": {
+      "nFlowSamples": 26,
+      "shareSpeedAttachedWithin1p5s": 0.80769
+     },
+     "f2": {
+      "nFlowSamples": 26,
+      "shareSpeedAttachedWithin1p5s": 0.76923
+     },
+     "f3": {
+      "nFlowSamples": 26,
+      "shareSpeedAttachedWithin1p5s": 0.80769
+     }
+    },
+    "fast": {
+     "f1": {
+      "nFlowSamples": 434407,
+      "shareSpeedAttachedWithin1p5s": 0.99915
+     },
+     "f2": {
+      "nFlowSamples": 434407,
+      "shareSpeedAttachedWithin1p5s": 0.99892
+     },
+     "f3": {
+      "nFlowSamples": 434407,
+      "shareSpeedAttachedWithin1p5s": 0.99757
+     }
+    },
+    "slow": {
+     "f1": {
+      "nFlowSamples": 120967,
+      "shareSpeedAttachedWithin1p5s": 0.99945
+     },
+     "f2": {
+      "nFlowSamples": 120967,
+      "shareSpeedAttachedWithin1p5s": 0.99599
+     },
+     "f3": {
+      "nFlowSamples": 120967,
+      "shareSpeedAttachedWithin1p5s": 0.97656
+     }
+    }
+   }
+  },
+  "current.interdrive_carryover_decimation.frame_vs_raw_rpm": {
+   "old": {
+    "passed": true,
+    "nChecked": 511,
+    "bad": []
+   },
+   "new": {
+    "passed": true,
+    "nChecked": 878,
+    "bad": []
+   }
+  }
+ },
+ "payloadKeyConsumers": {
+  "summary_arrays.json": {
+   "shareSpeedAttachedWithin1p5s": 0,
+   "shareOver5s": 0,
+   "frameVsRawRpm": 1,
+   "nFlowSamples": 0
+  },
+  "cohort_arrays.json": {
+   "shareSpeedAttachedWithin1p5s": 0,
+   "shareOver5s": 0,
+   "frameVsRawRpm": 0,
+   "nFlowSamples": 0
+  },
+  "summary_config.json": {
+   "shareSpeedAttachedWithin1p5s": 0,
+   "shareOver5s": 0,
+   "frameVsRawRpm": 0,
+   "nFlowSamples": 0
+  }
+ },
+ "storedResultsCarryingKeys": {
+  "M883_interdrive_carryover_bracket.json": {
+   "frameVsRawRpm": 1
+  },
+  "M886_premechanism.json": {
+   "shareOver5s": 6
+  },
+  "M888_premechanism.json": {
+   "shareSpeedAttachedWithin1p5s": 6,
+   "nFlowSamples": 6
+  }
+ },
+ "premechanismSha256": {
+  "M886_premechanism.json": "065e84440f41f7f42f961dd7ac949d377dff6d43f3ce6d150e84ee97087fda93",
+  "M888_premechanism.json": "76f1206fc3fed16c44ef30e14956d9fd2e074d0e996a711d5093d367428c8dee"
+ },
+ "note": "old = resolve_raw only; new = resolve_raw_any; M886basis = master of git 2ff7f4a9 (MD5 ce842f...), tool guards untouched; current = current master with the fuel_states master guard bypassed for this measurement only (stated deviation)"
+}

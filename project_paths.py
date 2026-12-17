@@ -97,3 +97,40 @@ def resolve_raw_any(fname: str, root: str | None = None) -> str | None:
             return os.path.join(root, c)
     return None
 
+
+
+def raw_lookup_report(files, root: str | None = None) -> dict:
+    """M918: counts of the corrected lookup (resolve_raw_any) over master keys: nExamined, nRawUnresolved, nAmbiguous (more than
+    one on-disk file with the same 14-digit stamp), nNonCanonical (resolved file is not a canonical raw_manifest.json entry)."""
+    import json
+    root = root or raw_dir()
+    files = list(files)
+    dig: dict = {}
+    for c in os.listdir(root):
+        if c.lower().endswith(".csv"):
+            dig.setdefault(re.sub(r"\D", "", os.path.splitext(c)[0]), []).append(c)
+    man = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raw_manifest.json")
+    canon = None
+    if os.path.exists(man):
+        with open(man, encoding="utf-8") as fh:
+            canon = {re.sub(r"\D", "", os.path.splitext(e["raw_name"])[0]) for e in json.load(fh)["files"] if e.get("role") == "canonical"}
+    unres = amb = non = 0
+    for f in files:
+        p = resolve_raw_any(f, root)
+        if not p:
+            unres += 1
+            continue
+        d = re.sub(r"\D", "", os.path.splitext(os.path.basename(p))[0])
+        if len(dig.get(d, [])) > 1:
+            amb += 1
+        if canon is not None and d not in canon:
+            non += 1
+    return {"nExamined": len(files), "nRawUnresolved": unres, "nAmbiguous": amb, "nNonCanonical": non}
+
+
+def assert_raw_lookup(files, root: str | None = None) -> dict:
+    """M918: raw_lookup_report, and stop when any of the three defect counts is not 0 (no silent drop)."""
+    rep = raw_lookup_report(files, root)
+    if rep["nRawUnresolved"] or rep["nAmbiguous"] or rep["nNonCanonical"]:
+        raise SystemExit("STOP (M918): raw lookup defect %s" % rep)
+    return rep

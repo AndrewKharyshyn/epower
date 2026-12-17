@@ -220,15 +220,15 @@ def cadence(out_path):
     cr = pd.read_csv("cadence_regime.csv", keep_default_na=False)
     reg = {r["file"]: (r["regime"] or None) for r in cr.to_dict("records")}
     import project_paths as PP
-    acc = {}
+    rawlook = PP.assert_raw_lookup(dm["file"])   # M918: stop on any unresolved / ambiguous / non-canonical key (resolve_raw missed 367 of 878)
+    acc = {}; n_skip_ch = 0
     for fn in dm["file"]:
-        pth = PP.resolve_raw(fn)
-        if not pth:
-            continue
+        pth = PP.resolve_raw_any(fn)
         s = reg.get(fn) if reg.get(fn) in ("fast", "slow") else "unknown"
         hd = pd.read_csv(pth, nrows=0, encoding="utf-8").columns
         fc = RE.CH["flow"] if RE.CH["flow"] in hd else RE.FLOW_ALIAS
         if fc not in hd:
+            n_skip_ch += 1
             continue
         df = pd.read_csv(pth, usecols=lambda c, fc=fc: c in ("time", fc), low_memory=False)
         t = RE._parse_time(df["time"]); v = pd.to_numeric(df[fc], errors="coerce"); ok = v.notna().to_numpy()
@@ -242,7 +242,7 @@ def cadence(out_path):
     for (s, f), lst in acc.items():
         g = np.concatenate(lst)
         out.setdefault(s, {})["f%d" % f] = {"nGaps": int(len(g)), "medianS": float(np.median(g)), "p90S": float(np.percentile(g, 90)), "shareOver5s": float((g > 5.0).mean())}
-    json.dump({"note": "per stratum: inter-sample interval of the fuel-flow series (non-missing cells) of the kept samples (all phases pooled) and the share of gaps over the 5 s cap; measured on the stratum drives before any thinned run", "strata": out}, open(out_path, "w", encoding="utf-8"), indent=1)
+    json.dump({"note": "per stratum: inter-sample interval of the fuel-flow series (non-missing cells) of the kept samples (all phases pooled) and the share of gaps over the 5 s cap; measured on the stratum drives before any thinned run", "rawLookup": dict(rawlook, nSkippedMissingChannel=n_skip_ch, nExaminedWithChannels=int(len(dm) - n_skip_ch)), "strata": out}, open(out_path, "w", encoding="utf-8"), indent=1)
     print(json.dumps(out)[:400]); return 0
 
 

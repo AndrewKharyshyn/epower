@@ -130,17 +130,19 @@ def frame_vs_raw_rpm():
     import project_paths as PP
     fl = drc.make_frame_loader()
     dm = pd.read_csv("drive_master.csv", low_memory=False)
-    col, bad, n = "Оберти двигуна (rpm)", [], 0
+    rawlook = PP.assert_raw_lookup(dm["file"])   # M918: resolve_raw missed 367 of 878 keys and the gate passed silently on the rest
+    col, bad, n, n_noframe = "Оберти двигуна (rpm)", [], 0, 0
     for fn in dm["file"]:
-        fr = fl(fn); rp = PP.resolve_raw(fn)
-        if fr is None or not rp or not os.path.exists(rp):
+        fr = fl(fn); rp = PP.resolve_raw_any(fn)
+        if fr is None:
+            n_noframe += 1
             continue
         raw = pd.read_csv(rp, usecols=lambda c: c == col, low_memory=False, encoding="utf-8")
         if col in fr.columns and col in raw.columns:
             n += 1
             if int(pd.to_numeric(fr[col], errors="coerce").notna().sum()) != int(pd.to_numeric(raw[col], errors="coerce").notna().sum()):
                 bad.append(fn)
-    return {"passed": not bad, "nChecked": n, "bad": bad[:10]}
+    return {"passed": not bad, "nChecked": n, "bad": bad[:10], "rawLookup": rawlook, "nSkippedNoFrame": n_noframe}
 
 
 def exempt_first_cell(dm):
