@@ -1,0 +1,14 @@
+{
+ "milestone": "M916",
+ "decision": "accept",
+ "decidedBy": "research-director (Opus), reading analyses/M916_spec.md, M916_comparison.json, M916_audit.json, M916_cadence_premechanism.json, M912_director_ruling.json; brief recorded as returned (no Andrii sign-off: payload-only, not displayed, no article figure)",
+ "rulings": {
+  "Q1": "Accepted: recompute of the M880 Rev 2 bracket on the 878-drive master (68d11898), payload-only splice of /socCeilingView/decimationBracket with a deep-diff asserted. All STOP gates pass; 469 leaves per stratum match between the bases; exactly one rate-leaf flag on (slow cells|cold|63-66|motSidecarPer100km|est) and one off (fast cells|cold|72-100|motSidecarPer100km|est); no contrast resolution-sensitive; no new ppAtMaxShare change above 0.05; the only escalation entries are the 2 known (slow, kW, warm, 66-69, ppAtMaxShare, variants 2,0 and 2,1), so spec section 5(a) does not trigger.",
+  "Q2": "Wording: 'decimation resolution bracket (partial), 878-drive basis, master 68d11898, sensitivity on data already seen'; '873 tallied drives of 878 in the master'; native-0 rate leaves (fast motPrimaryPer100km shoulder 55-60 and 66-69, thinned b 0.195 / 0.162): 'flag undefined (native rate 0)', never insensitive, no sensitivity or not flagged. Never corrected, validated, confirmed, robust, bound or measured.",
+  "Q3": "The M880 display bar stays: not displayed, no JSX binding is added.",
+  "Q4": "Conditions: deep-diff payload-only splice; drive_master MD5 unchanged; CHANGELOG records old and new nativeLeafSha256, spec sha unchanged, both m847 shas and the repeat after the text-only method-string change (identical results), the 873/878 basis and the native-0 wording; release_check and ci_local green; unrelated working-tree change analyses/M348_warmup_pool_check.json reverted."
+ },
+ "limits": ["partial bracket, sensitivity on data already seen, never a correction, cadence effect or gate", "the audit checked arithmetic, pins and gates, not the thinned tallies (tool unchanged since its M880 audit, seconds reproduced within 0.003 %)", "5 of 878 drives not tallied (same hard-skip reasons as at 796); 3 files lost under the 120 s rule at fast f=3 phase 2"],
+ "followUps": ["report old and new values of the M880 escalation cell for information only (cross-basis)", "recompute again only by a new ruling, e.g. at the winter ingestion with a no-new-drive control"],
+ "needs_andrii_signoff": false
+}

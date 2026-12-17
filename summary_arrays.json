@@ -697097,70 +697097,70 @@
        "20260629_175248.csv"
       ]
      },
-     "nCoveredNative": 791,
+     "nCoveredNative": 873,
      "nCovered": {
-      "native": 791,
-      "wrapped_1": 791,
-      "fast_2_0": 791,
-      "fast_2_1": 790,
-      "fast_3_0": 790,
-      "fast_3_1": 790,
-      "fast_3_2": 788,
-      "slow_2_0": 790,
-      "slow_2_1": 790
+      "native": 873,
+      "wrapped_1": 873,
+      "fast_2_0": 873,
+      "fast_2_1": 872,
+      "fast_3_0": 872,
+      "fast_3_1": 872,
+      "fast_3_2": 870,
+      "slow_2_0": 872,
+      "slow_2_1": 872
      }
     },
     "additive": {
      "native": {
-      "cellSeconds": 953337.0,
-      "nativeCellSeconds": 953337.0
+      "cellSeconds": 1015175.0,
+      "nativeCellSeconds": 1015175.0
      },
      "wrapped_1": {
-      "cellSeconds": 953337.0,
-      "nativeCellSeconds": 953337.0
+      "cellSeconds": 1015175.0,
+      "nativeCellSeconds": 1015175.0
      },
      "fast_2_0": {
-      "cellSeconds": 953218.0,
-      "nativeCellSeconds": 953337.0
+      "cellSeconds": 1015036.0,
+      "nativeCellSeconds": 1015175.0
      },
      "fast_2_1": {
-      "cellSeconds": 952598.0,
-      "nativeCellSeconds": 953337.0
+      "cellSeconds": 1014304.0,
+      "nativeCellSeconds": 1015175.0
      },
      "fast_3_0": {
-      "cellSeconds": 951953.0,
-      "nativeCellSeconds": 953337.0
+      "cellSeconds": 1013514.0,
+      "nativeCellSeconds": 1015175.0
      },
      "fast_3_1": {
-      "cellSeconds": 951501.0,
-      "nativeCellSeconds": 953337.0
+      "cellSeconds": 1012944.0,
+      "nativeCellSeconds": 1015175.0
      },
      "fast_3_2": {
-      "cellSeconds": 950805.0,
-      "nativeCellSeconds": 953337.0
+      "cellSeconds": 1012180.0,
+      "nativeCellSeconds": 1015175.0
      },
      "slow_2_0": {
-      "cellSeconds": 944854.0,
-      "nativeCellSeconds": 953337.0
+      "cellSeconds": 1006594.0,
+      "nativeCellSeconds": 1015175.0
      },
      "slow_2_1": {
-      "cellSeconds": 944005.0,
-      "nativeCellSeconds": 953337.0
+      "cellSeconds": 1005732.0,
+      "nativeCellSeconds": 1015175.0
      }
     },
-    "cadenceRegimeSha256": "3d56d421c5ec5b43b4cf6ec94827f9404f4d03a777871f1672af46dd60ceb00d",
+    "cadenceRegimeSha256": "1c8f753e1daa29af1404c0d6ac7ae77829e250bd4938332b723cda4b05f80931",
     "controlsUnchanged": {
      "passed": true
     }
    },
    "population": {
-    "fast": 358,
-    "slow": 426,
+    "fast": 433,
+    "slow": 433,
     "unknown": 12
    },
    "strata": {
     "fast": {
-     "nDrives": 358,
+     "nDrives": 433,
      "leaves": {
       "cells|warm|<40|seconds": {
        "native": 0.0,
@@ -699061,29 +699061,29 @@
        "flag": null
       },
       "cells|cold|40-50|seconds": {
-       "native": 2812.0,
+       "native": 3746.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 2796.0,
-        "2,1": 2794.0,
-        "3,0": 2761.0,
-        "3,1": 2778.0,
-        "3,2": 2770.0
+        "2,0": 3729.0,
+        "2,1": 3727.0,
+        "3,0": 3689.0,
+        "3,1": 3707.0,
+        "3,2": 3706.0
        },
-       "b": 42.333333,
-       "signedMeanChange": -32.2,
+       "b": 45.333333,
+       "signedMeanChange": -34.4,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|40-50|nDrives": {
-       "native": 53,
+       "native": 71,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 53,
-        "2,1": 53,
-        "3,0": 52,
-        "3,1": 53,
-        "3,2": 53
+        "2,0": 71,
+        "2,1": 71,
+        "3,0": 70,
+        "3,1": 71,
+        "3,2": 71
        },
        "b": 0.333333,
        "signedMeanChange": -0.2,
@@ -699091,14 +699091,14 @@
        "flag": null
       },
       "cells|cold|40-50|nDays": {
-       "native": 25,
+       "native": 33,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 25,
-        "2,1": 25,
-        "3,0": 25,
-        "3,1": 25,
-        "3,2": 25
+        "2,0": 33,
+        "2,1": 33,
+        "3,0": 33,
+        "3,1": 33,
+        "3,2": 33
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -699170,29 +699170,29 @@
        "flag": false
       },
       "cells|cold|50-55|seconds": {
-       "native": 7853.0,
+       "native": 11361.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 7865.0,
-        "2,1": 7776.0,
-        "3,0": 7760.0,
-        "3,1": 7745.0,
-        "3,2": 7738.0
+        "2,0": 11367.0,
+        "2,1": 11274.0,
+        "3,0": 11245.0,
+        "3,1": 11226.0,
+        "3,2": 11210.0
        },
-       "b": 105.333333,
-       "signedMeanChange": -76.2,
+       "b": 134.0,
+       "signedMeanChange": -96.6,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|50-55|nDrives": {
-       "native": 86,
+       "native": 119,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 86,
-        "2,1": 85,
-        "3,0": 84,
-        "3,1": 84,
-        "3,2": 85
+        "2,0": 119,
+        "2,1": 118,
+        "3,0": 117,
+        "3,1": 117,
+        "3,2": 118
        },
        "b": 1.666667,
        "signedMeanChange": -1.2,
@@ -699200,14 +699200,14 @@
        "flag": null
       },
       "cells|cold|50-55|nDays": {
-       "native": 26,
+       "native": 35,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 26,
-        "2,1": 26,
-        "3,0": 26,
-        "3,1": 26,
-        "3,2": 26
+        "2,0": 35,
+        "2,1": 35,
+        "3,0": 35,
+        "3,1": 35,
+        "3,2": 35
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -699279,44 +699279,44 @@
        "flag": false
       },
       "cells|cold|55-60|seconds": {
-       "native": 12342.0,
+       "native": 17349.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12320.0,
-        "2,1": 12260.0,
-        "3,0": 12216.0,
-        "3,1": 12180.0,
-        "3,2": 12162.0
+        "2,0": 17336.0,
+        "2,1": 17264.0,
+        "3,0": 17208.0,
+        "3,1": 17153.0,
+        "3,2": 17145.0
        },
-       "b": 156.0,
-       "signedMeanChange": -114.4,
+       "b": 180.333333,
+       "signedMeanChange": -127.8,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|55-60|nDrives": {
-       "native": 118,
+       "native": 167,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 118,
-        "2,1": 117,
-        "3,0": 117,
-        "3,1": 117,
-        "3,2": 117
+        "2,0": 167,
+        "2,1": 165,
+        "3,0": 165,
+        "3,1": 165,
+        "3,2": 166
        },
-       "b": 1.0,
-       "signedMeanChange": -0.8,
+       "b": 1.666667,
+       "signedMeanChange": -1.4,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|55-60|nDays": {
-       "native": 28,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28,
-        "3,0": 28,
-        "3,1": 28,
-        "3,2": 28
+        "2,0": 40,
+        "2,1": 40,
+        "3,0": 40,
+        "3,1": 40,
+        "3,2": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -699324,67 +699324,65 @@
        "flag": null
       },
       "cells|cold|55-60|motPrimaryPerEngineS|est": {
-       "native": 0.000461,
+       "native": 0.000333,
        "kind": "ratio",
        "perVariant": {
         "2,0": 0.0,
-        "2,1": 0.000461,
-        "3,0": 0.000235,
-        "3,1": 0.000702,
+        "2,1": 0.000333,
+        "3,0": 0.000169,
+        "3,1": 0.000507,
         "3,2": 0.0
        },
-       "b": 0.000309,
-       "signedMeanChange": -0.0001814,
+       "b": 0.000224,
+       "signedMeanChange": -0.00013120000000000002,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|55-60|motSidecarPerEngineS|est": {
-       "native": 0.000923,
+       "native": 0.000666,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.000694,
-        "2,1": 0.000461,
-        "3,0": 0.000235,
-        "3,1": 0.000702,
-        "3,2": 0.001164
+        "2,0": 0.0005,
+        "2,1": 0.000333,
+        "3,0": 0.000169,
+        "3,1": 0.000507,
+        "3,2": 0.000839
        },
-       "b": 0.000383,
-       "signedMeanChange": -0.00027179999999999994,
+       "b": 0.000276,
+       "signedMeanChange": -0.00019640000000000006,
        "supportLostIn": [],
-       "thinnedOutsideNativeCi95": [
-        "3,0"
-       ],
+       "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|55-60|motPrimaryPer100km|est": {
-       "native": 2.325337,
+       "native": 1.794652,
        "kind": "rate100",
        "perVariant": {
         "2,0": 0.0,
-        "2,1": 2.328417,
-        "3,0": 1.172264,
-        "3,1": 3.521253,
+        "2,1": 1.796555,
+        "3,0": 0.905016,
+        "3,1": 2.719773,
         "3,2": 0.0
        },
-       "b": 1.558109,
-       "signedMeanChange": -0.9209502,
+       "b": 1.203136,
+       "signedMeanChange": -0.7103832,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": true
       },
       "cells|cold|55-60|motSidecarPer100km|est": {
-       "native": 4.650675,
+       "native": 3.589304,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 3.499812,
-        "2,1": 2.328417,
-        "3,0": 1.172264,
-        "3,1": 3.521253,
-        "3,2": 5.886239
+        "2,0": 2.697687,
+        "2,1": 1.796555,
+        "3,0": 0.905016,
+        "3,1": 2.719773,
+        "3,2": 4.530034
        },
-       "b": 1.947799,
-       "signedMeanChange": -1.3690779999999996,
+       "b": 1.498183,
+       "signedMeanChange": -1.059491,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [
         "3,0"
@@ -699392,29 +699390,29 @@
        "flag": true
       },
       "cells|cold|60-63|seconds": {
-       "native": 12278.0,
+       "native": 16903.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12265.0,
-        "2,1": 12240.0,
-        "3,0": 12212.0,
-        "3,1": 12159.0,
-        "3,2": 12147.0
+        "2,0": 16873.0,
+        "2,1": 16858.0,
+        "3,0": 16815.0,
+        "3,1": 16733.0,
+        "3,2": 16732.0
        },
-       "b": 105.333333,
-       "signedMeanChange": -73.4,
+       "b": 143.0,
+       "signedMeanChange": -100.8,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|60-63|nDrives": {
-       "native": 128,
+       "native": 186,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 128,
-        "2,1": 128,
-        "3,0": 128,
-        "3,1": 128,
-        "3,2": 128
+        "2,0": 186,
+        "2,1": 186,
+        "3,0": 186,
+        "3,1": 186,
+        "3,2": 186
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -699422,14 +699420,14 @@
        "flag": null
       },
       "cells|cold|60-63|nDays": {
-       "native": 28,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28,
-        "3,0": 28,
-        "3,1": 28,
-        "3,2": 28
+        "2,0": 40,
+        "2,1": 40,
+        "3,0": 40,
+        "3,1": 40,
+        "3,2": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -699437,100 +699435,95 @@
        "flag": null
       },
       "cells|cold|60-63|motPrimaryPerEngineS|est": {
-       "native": 0.000365,
+       "native": 0.000396,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.00073,
-        "2,1": 0.000367,
-        "3,0": 0.000368,
-        "3,1": 0.000554,
-        "3,2": 0.000554
+        "2,0": 0.000529,
+        "2,1": 0.000398,
+        "3,0": 0.000534,
+        "3,1": 0.000403,
+        "3,2": 0.000401
        },
-       "b": 0.000183,
-       "signedMeanChange": 0.0001496,
+       "b": 6.8e-05,
+       "signedMeanChange": 5.700000000000001e-05,
        "supportLostIn": [],
-       "thinnedOutsideNativeCi95": [
-        "2,0"
-       ],
+       "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|60-63|motSidecarPerEngineS|est": {
-       "native": 0.002189,
+       "native": 0.002113,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.002553,
-        "2,1": 0.002934,
-        "3,0": 0.003316,
-        "3,1": 0.002403,
-        "3,2": 0.003139
+        "2,0": 0.002511,
+        "2,1": 0.002524,
+        "3,0": 0.002802,
+        "3,1": 0.002014,
+        "3,2": 0.003074
        },
-       "b": 0.000764,
-       "signedMeanChange": 0.00068,
+       "b": 0.000583,
+       "signedMeanChange": 0.0004720000000000002,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|60-63|motPrimaryPer100km|est": {
-       "native": 1.534108,
+       "native": 1.754195,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 3.066714,
-        "2,1": 1.537817,
-        "3,0": 1.542403,
-        "3,1": 2.316299,
-        "3,2": 2.312624
+        "2,0": 2.341614,
+        "2,1": 1.757611,
+        "3,0": 2.352078,
+        "3,1": 1.76838,
+        "3,2": 1.765639
        },
-       "b": 0.768158,
-       "signedMeanChange": 0.6210633999999999,
+       "b": 0.295417,
+       "signedMeanChange": 0.24286940000000007,
        "supportLostIn": [],
-       "thinnedOutsideNativeCi95": [
-        "2,0"
-       ],
+       "thinnedOutsideNativeCi95": [],
        "flag": true
       },
       "cells|cold|60-63|motSidecarPer100km|est": {
-       "native": 9.20465,
+       "native": 9.355707,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 10.733498,
-        "2,1": 12.30254,
-        "3,0": 13.881629,
-        "3,1": 10.037297,
-        "3,2": 13.104869
+        "2,0": 11.122666,
+        "2,1": 11.131535,
+        "3,0": 12.348411,
+        "3,1": 8.841899,
+        "3,2": 13.536567
        },
-       "b": 3.136615,
-       "signedMeanChange": 2.8073165999999996,
+       "b": 2.562457,
+       "signedMeanChange": 2.0405085999999995,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [
-        "3,0",
         "3,2"
        ],
        "flag": true
       },
       "cells|cold|63-66|seconds": {
-       "native": 13744.0,
+       "native": 20278.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 13728.0,
-        "2,1": 13723.0,
-        "3,0": 13654.0,
-        "3,1": 13679.0,
-        "3,2": 13658.0
+        "2,0": 20284.0,
+        "2,1": 20232.0,
+        "3,0": 20165.0,
+        "3,1": 20189.0,
+        "3,2": 20165.0
        },
-       "b": 80.333333,
-       "signedMeanChange": -55.6,
+       "b": 105.0,
+       "signedMeanChange": -71.0,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|63-66|nDrives": {
-       "native": 131,
+       "native": 194,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 131,
-        "2,1": 130,
-        "3,0": 131,
-        "3,1": 130,
-        "3,2": 130
+        "2,0": 194,
+        "2,1": 193,
+        "3,0": 194,
+        "3,1": 193,
+        "3,2": 193
        },
        "b": 0.666667,
        "signedMeanChange": -0.6,
@@ -699538,14 +699531,14 @@
        "flag": null
       },
       "cells|cold|63-66|nDays": {
-       "native": 28,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28,
-        "3,0": 28,
-        "3,1": 28,
-        "3,2": 28
+        "2,0": 40,
+        "2,1": 40,
+        "3,0": 40,
+        "3,1": 40,
+        "3,2": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -699553,101 +699546,99 @@
        "flag": null
       },
       "cells|cold|63-66|motPrimaryPerEngineS|est": {
-       "native": 0.000344,
+       "native": 0.000221,
        "kind": "ratio",
        "perVariant": {
         "2,0": 0.0,
-        "2,1": 0.000692,
+        "2,1": 0.000444,
         "3,0": 0.0,
-        "3,1": 0.00052,
-        "3,2": 0.000523
+        "3,1": 0.000334,
+        "3,2": 0.000337
        },
-       "b": 0.000346,
-       "signedMeanChange": 2.999999999999986e-06,
+       "b": 0.000222,
+       "signedMeanChange": 1.9999999999999944e-06,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|63-66|motSidecarPerEngineS|est": {
-       "native": 0.003961,
+       "native": 0.0031,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.004487,
-        "2,1": 0.005189,
-        "3,0": 0.006077,
-        "3,1": 0.005552,
-        "3,2": 0.003489
+        "2,0": 0.003552,
+        "2,1": 0.004,
+        "3,0": 0.004571,
+        "3,1": 0.004683,
+        "3,2": 0.002469
        },
-       "b": 0.001393,
-       "signedMeanChange": 0.0009977999999999996,
+       "b": 0.001228,
+       "signedMeanChange": 0.000755,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [
-        "2,1",
         "3,0",
         "3,1"
        ],
        "flag": false
       },
       "cells|cold|63-66|motPrimaryPer100km|est": {
-       "native": 1.360688,
+       "native": 0.905703,
        "kind": "rate100",
        "perVariant": {
         "2,0": 0.0,
-        "2,1": 2.722375,
+        "2,1": 1.81384,
         "3,0": 0.0,
-        "3,1": 2.049861,
-        "3,2": 2.054884
+        "3,1": 1.365448,
+        "3,2": 1.365699
        },
-       "b": 1.361187,
-       "signedMeanChange": 0.0047360000000000735,
+       "b": 0.90692,
+       "signedMeanChange": 0.0032943999999999417,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": true
       },
       "cells|cold|63-66|motSidecarPer100km|est": {
-       "native": 15.647914,
+       "native": 12.679835,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 17.736847,
-        "2,1": 20.417809,
-        "3,0": 23.993145,
-        "3,1": 21.865184,
-        "3,2": 13.69923
+        "2,0": 14.496401,
+        "2,1": 16.324556,
+        "3,0": 18.673829,
+        "3,1": 19.116277,
+        "3,2": 10.015124
        },
-       "b": 5.503728,
-       "signedMeanChange": 3.8945289999999995,
+       "b": 5.031716,
+       "signedMeanChange": 3.0454023999999995,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [
-        "2,1",
         "3,0",
         "3,1"
        ],
        "flag": true
       },
       "cells|cold|66-69|seconds": {
-       "native": 16176.0,
+       "native": 24004.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 16198.0,
-        "2,1": 16132.0,
-        "3,0": 16111.0,
-        "3,1": 16110.0,
-        "3,2": 16057.0
+        "2,0": 24007.0,
+        "2,1": 23966.0,
+        "3,0": 23932.0,
+        "3,1": 23926.0,
+        "3,2": 23804.0
        },
-       "b": 83.333333,
-       "signedMeanChange": -54.4,
+       "b": 116.666667,
+       "signedMeanChange": -77.0,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|66-69|nDrives": {
-       "native": 135,
+       "native": 203,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 135,
-        "2,1": 135,
-        "3,0": 135,
-        "3,1": 135,
-        "3,2": 135
+        "2,0": 203,
+        "2,1": 203,
+        "3,0": 203,
+        "3,1": 203,
+        "3,2": 203
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -699655,14 +699646,14 @@
        "flag": null
       },
       "cells|cold|66-69|nDays": {
-       "native": 29,
+       "native": 42,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 29,
-        "2,1": 29,
-        "3,0": 29,
-        "3,1": 29,
-        "3,2": 29
+        "2,0": 42,
+        "2,1": 42,
+        "3,0": 42,
+        "3,1": 42,
+        "3,2": 42
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -699670,17 +699661,17 @@
        "flag": null
       },
       "cells|cold|66-69|motPrimaryPerEngineS|est": {
-       "native": 0.000158,
+       "native": 0.000103,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.000316,
+        "2,0": 0.000205,
         "2,1": 0.0,
         "3,0": 0.0,
         "3,1": 0.0,
-        "3,2": 0.000479
+        "3,2": 0.000311
        },
-       "b": 0.000212,
-       "signedMeanChange": 1.0000000000000027e-06,
+       "b": 0.000138,
+       "signedMeanChange": 2.0000000000000486e-07,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [
         "3,2"
@@ -699688,35 +699679,35 @@
        "flag": false
       },
       "cells|cold|66-69|motSidecarPerEngineS|est": {
-       "native": 0.004582,
+       "native": 0.00421,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.005217,
-        "2,1": 0.005533,
-        "3,0": 0.005266,
-        "3,1": 0.00364,
-        "3,2": 0.0067
+        "2,0": 0.004725,
+        "2,1": 0.005027,
+        "3,0": 0.006111,
+        "3,1": 0.003189,
+        "3,2": 0.005288
        },
-       "b": 0.001248,
-       "signedMeanChange": 0.0006891999999999998,
+       "b": 0.001333,
+       "signedMeanChange": 0.000658,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [
-        "3,2"
+        "3,0"
        ],
        "flag": false
       },
       "cells|cold|66-69|motPrimaryPer100km|est": {
-       "native": 0.597874,
+       "native": 0.39924,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 1.193242,
+        "2,0": 0.798181,
         "2,1": 0.0,
         "3,0": 0.0,
         "3,1": 0.0,
-        "3,2": 1.800252
+        "3,2": 1.20403
        },
-       "b": 0.799375,
-       "signedMeanChange": 0.0008247999999999589,
+       "b": 0.534423,
+       "signedMeanChange": 0.0012021999999999977,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [
         "3,2"
@@ -699724,47 +699715,48 @@
        "flag": true
       },
       "cells|cold|66-69|motSidecarPer100km|est": {
-       "native": 17.338348,
+       "native": 16.368845,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 19.688497,
-        "2,1": 20.943696,
-        "3,0": 19.78905,
-        "3,1": 13.802392,
-        "3,2": 25.203528
+        "2,0": 18.358174,
+        "2,1": 19.555381,
+        "3,0": 23.6511,
+        "3,1": 12.402019,
+        "3,2": 20.468513
        },
-       "b": 4.617279,
-       "signedMeanChange": 2.5470846,
+       "b": 5.11625,
+       "signedMeanChange": 2.5181924,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [
+        "3,0",
         "3,2"
        ],
        "flag": true
       },
       "cells|cold|69-72|seconds": {
-       "native": 12340.0,
+       "native": 18855.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12328.0,
-        "2,1": 12344.0,
-        "3,0": 12238.0,
-        "3,1": 12259.0,
-        "3,2": 12243.0
+        "2,0": 18840.0,
+        "2,1": 18854.0,
+        "3,0": 18719.0,
+        "3,1": 18727.0,
+        "3,2": 18742.0
        },
-       "b": 93.333333,
-       "signedMeanChange": -57.6,
+       "b": 125.666667,
+       "signedMeanChange": -78.6,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|69-72|nDrives": {
-       "native": 132,
+       "native": 201,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 132,
-        "2,1": 132,
-        "3,0": 132,
-        "3,1": 132,
-        "3,2": 131
+        "2,0": 201,
+        "2,1": 201,
+        "3,0": 201,
+        "3,1": 201,
+        "3,2": 200
        },
        "b": 0.333333,
        "signedMeanChange": -0.2,
@@ -699772,14 +699764,14 @@
        "flag": null
       },
       "cells|cold|69-72|nDays": {
-       "native": 28,
+       "native": 41,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28,
-        "3,0": 28,
-        "3,1": 28,
-        "3,2": 28
+        "2,0": 41,
+        "2,1": 41,
+        "3,0": 41,
+        "3,1": 41,
+        "3,2": 41
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -699803,21 +699795,19 @@
        "flag": false
       },
       "cells|cold|69-72|motSidecarPerEngineS|est": {
-       "native": 0.004681,
+       "native": 0.005179,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.004687,
-        "2,1": 0.005692,
-        "3,0": 0.005277,
-        "3,1": 0.002342,
-        "3,2": 0.007586
+        "2,0": 0.005351,
+        "2,1": 0.005347,
+        "3,0": 0.005604,
+        "3,1": 0.003466,
+        "3,2": 0.006946
        },
-       "b": 0.001947,
-       "signedMeanChange": 0.00043579999999999964,
+       "b": 0.001302,
+       "signedMeanChange": 0.00016380000000000032,
        "supportLostIn": [],
-       "thinnedOutsideNativeCi95": [
-        "3,2"
-       ],
+       "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|69-72|motPrimaryPer100km|est": {
@@ -699837,48 +699827,47 @@
        "flag": false
       },
       "cells|cold|69-72|motSidecarPer100km|est": {
-       "native": 18.070954,
+       "native": 20.152807,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 18.045213,
-        "2,1": 22.013024,
-        "3,0": 20.235178,
-        "3,1": 9.068315,
-        "3,2": 29.162337
+        "2,0": 20.800832,
+        "2,1": 20.781233,
+        "3,0": 21.637379,
+        "3,1": 13.493329,
+        "3,2": 26.916643
        },
-       "b": 7.419415,
-       "signedMeanChange": 1.6338594000000004,
+       "b": 4.969295,
+       "signedMeanChange": 0.5730762000000006,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [
-        "3,1",
         "3,2"
        ],
        "flag": true
       },
       "cells|cold|72-100|seconds": {
-       "native": 40615.0,
+       "native": 67502.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 40600.0,
-        "2,1": 40511.0,
-        "3,0": 40391.0,
-        "3,1": 40237.0,
-        "3,2": 40110.0
+        "2,0": 67482.0,
+        "2,1": 67311.0,
+        "3,0": 67131.0,
+        "3,1": 66929.0,
+        "3,2": 66756.0
        },
-       "b": 369.0,
-       "signedMeanChange": -245.2,
+       "b": 563.333333,
+       "signedMeanChange": -380.2,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|72-100|nDrives": {
-       "native": 115,
+       "native": 181,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 115,
-        "2,1": 115,
-        "3,0": 115,
-        "3,1": 115,
-        "3,2": 114
+        "2,0": 181,
+        "2,1": 181,
+        "3,0": 181,
+        "3,1": 181,
+        "3,2": 180
        },
        "b": 0.333333,
        "signedMeanChange": -0.2,
@@ -699886,14 +699875,14 @@
        "flag": null
       },
       "cells|cold|72-100|nDays": {
-       "native": 27,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27,
-        "3,0": 27,
-        "3,1": 27,
-        "3,2": 27
+        "2,0": 40,
+        "2,1": 40,
+        "3,0": 40,
+        "3,1": 40,
+        "3,2": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -699901,68 +699890,68 @@
        "flag": null
       },
       "cells|cold|72-100|motPrimaryPerEngineS|est": {
-       "native": 0.023698,
+       "native": 0.025011,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.02456,
-        "2,1": 0.023453,
-        "3,0": 0.024491,
-        "3,1": 0.022836,
-        "3,2": 0.025092
+        "2,0": 0.025822,
+        "2,1": 0.024943,
+        "3,0": 0.026375,
+        "3,1": 0.024721,
+        "3,2": 0.025354
        },
-       "b": 0.001016,
-       "signedMeanChange": 0.00038839999999999914,
+       "b": 0.000666,
+       "signedMeanChange": 0.0004320000000000018,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|72-100|motSidecarPerEngineS|est": {
-       "native": 0.053238,
+       "native": 0.052719,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.053374,
-        "2,1": 0.053895,
-        "3,0": 0.054414,
-        "3,1": 0.053766,
-        "3,2": 0.054401
+        "2,0": 0.052898,
+        "2,1": 0.053375,
+        "3,0": 0.053468,
+        "3,1": 0.053166,
+        "3,2": 0.053688
        },
-       "b": 0.000956,
-       "signedMeanChange": 0.000731999999999998,
+       "b": 0.000722,
+       "signedMeanChange": 0.0005999999999999978,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|72-100|motPrimaryPer100km|est": {
-       "native": 318.511355,
+       "native": 354.823233,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 329.286029,
-        "2,1": 314.268564,
-        "3,0": 327.048065,
-        "3,1": 305.109348,
-        "3,2": 335.070525
+        "2,0": 365.644529,
+        "2,1": 353.017727,
+        "3,0": 372.419762,
+        "3,1": 349.179468,
+        "3,2": 357.855496
        },
-       "b": 12.832629,
-       "signedMeanChange": 3.645151200000021,
+       "b": 8.757519,
+       "signedMeanChange": 4.800163399999974,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": true
       },
       "cells|cold|72-100|motSidecarPer100km|est": {
-       "native": 715.521075,
+       "native": 747.911717,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 715.61818,
-        "2,1": 722.197059,
-        "3,0": 726.647521,
-        "3,1": 718.37313,
-        "3,2": 726.460205
+        "2,0": 749.032036,
+        "2,1": 755.423155,
+        "3,0": 754.980531,
+        "3,1": 750.946206,
+        "3,2": 757.770403
        },
-       "b": 8.305877,
-       "signedMeanChange": 6.338143999999988,
+       "b": 6.653996,
+       "signedMeanChange": 5.718749200000024,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
-       "flag": true
+       "flag": false
       },
       "cellsByEra|hp|warm|<40|seconds": {
        "native": 0.0,
@@ -702551,29 +702540,29 @@
        "flag": null
       },
       "cellsByEra|kW|cold|40-50|seconds": {
-       "native": 2762.0,
+       "native": 3696.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 2746.0,
-        "2,1": 2744.0,
-        "3,0": 2711.0,
-        "3,1": 2728.0,
-        "3,2": 2720.0
+        "2,0": 3679.0,
+        "2,1": 3677.0,
+        "3,0": 3639.0,
+        "3,1": 3657.0,
+        "3,2": 3656.0
        },
-       "b": 42.333333,
-       "signedMeanChange": -32.2,
+       "b": 45.333333,
+       "signedMeanChange": -34.4,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|40-50|nDrives": {
-       "native": 52,
+       "native": 70,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 52,
-        "2,1": 52,
-        "3,0": 51,
-        "3,1": 52,
-        "3,2": 52
+        "2,0": 70,
+        "2,1": 70,
+        "3,0": 69,
+        "3,1": 70,
+        "3,2": 70
        },
        "b": 0.333333,
        "signedMeanChange": -0.2,
@@ -702581,14 +702570,14 @@
        "flag": null
       },
       "cellsByEra|kW|cold|40-50|nDays": {
-       "native": 24,
+       "native": 32,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 24,
-        "2,1": 24,
-        "3,0": 24,
-        "3,1": 24,
-        "3,2": 24
+        "2,0": 32,
+        "2,1": 32,
+        "3,0": 32,
+        "3,1": 32,
+        "3,2": 32
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -702596,45 +702585,45 @@
        "flag": null
       },
       "cellsByEra|kW|cold|40-50|ppAtMaxShare|est": {
-       "native": 0.607182,
+       "native": 0.58006,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.606447,
-        "2,1": 0.606626,
-        "3,0": 0.614645,
-        "3,1": 0.614807,
-        "3,2": 0.621931
+        "2,0": 0.577889,
+        "2,1": 0.576487,
+        "3,0": 0.584265,
+        "3,1": 0.587835,
+        "3,2": 0.58664
        },
-       "b": 0.009946,
-       "signedMeanChange": 0.005709199999999992,
+       "b": 0.006187,
+       "signedMeanChange": 0.0025631999999999877,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|50-55|seconds": {
-       "native": 7762.0,
+       "native": 11270.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 7774.0,
-        "2,1": 7685.0,
-        "3,0": 7669.0,
-        "3,1": 7654.0,
-        "3,2": 7647.0
+        "2,0": 11276.0,
+        "2,1": 11183.0,
+        "3,0": 11154.0,
+        "3,1": 11135.0,
+        "3,2": 11119.0
        },
-       "b": 105.333333,
-       "signedMeanChange": -76.2,
+       "b": 134.0,
+       "signedMeanChange": -96.6,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|50-55|nDrives": {
-       "native": 85,
+       "native": 118,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 85,
-        "2,1": 84,
-        "3,0": 83,
-        "3,1": 83,
-        "3,2": 84
+        "2,0": 118,
+        "2,1": 117,
+        "3,0": 116,
+        "3,1": 116,
+        "3,2": 117
        },
        "b": 1.666667,
        "signedMeanChange": -1.2,
@@ -702642,14 +702631,14 @@
        "flag": null
       },
       "cellsByEra|kW|cold|50-55|nDays": {
-       "native": 25,
+       "native": 34,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 25,
-        "2,1": 25,
-        "3,0": 25,
-        "3,1": 25,
-        "3,2": 25
+        "2,0": 34,
+        "2,1": 34,
+        "3,0": 34,
+        "3,1": 34,
+        "3,2": 34
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -702657,60 +702646,60 @@
        "flag": null
       },
       "cellsByEra|kW|cold|50-55|ppAtMaxShare|est": {
-       "native": 0.647771,
+       "native": 0.612334,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.655567,
-        "2,1": 0.651206,
-        "3,0": 0.649466,
-        "3,1": 0.662175,
-        "3,2": 0.668493
+        "2,0": 0.616385,
+        "2,1": 0.616237,
+        "3,0": 0.623349,
+        "3,1": 0.628721,
+        "3,2": 0.631048
        },
-       "b": 0.012274,
-       "signedMeanChange": 0.009610399999999996,
+       "b": 0.015372,
+       "signedMeanChange": 0.010813999999999968,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": true
       },
       "cellsByEra|kW|cold|55-60|seconds": {
-       "native": 12087.0,
+       "native": 17094.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12065.0,
-        "2,1": 12005.0,
-        "3,0": 11961.0,
-        "3,1": 11925.0,
-        "3,2": 11907.0
+        "2,0": 17081.0,
+        "2,1": 17009.0,
+        "3,0": 16953.0,
+        "3,1": 16898.0,
+        "3,2": 16890.0
        },
-       "b": 156.0,
-       "signedMeanChange": -114.4,
+       "b": 180.333333,
+       "signedMeanChange": -127.8,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|55-60|nDrives": {
-       "native": 116,
+       "native": 165,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 116,
-        "2,1": 115,
-        "3,0": 115,
-        "3,1": 115,
-        "3,2": 115
+        "2,0": 165,
+        "2,1": 163,
+        "3,0": 163,
+        "3,1": 163,
+        "3,2": 164
        },
-       "b": 1.0,
-       "signedMeanChange": -0.8,
+       "b": 1.666667,
+       "signedMeanChange": -1.4,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|55-60|nDays": {
-       "native": 27,
+       "native": 39,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27,
-        "3,0": 27,
-        "3,1": 27,
-        "3,2": 27
+        "2,0": 39,
+        "2,1": 39,
+        "3,0": 39,
+        "3,1": 39,
+        "3,2": 39
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -702718,45 +702707,45 @@
        "flag": null
       },
       "cellsByEra|kW|cold|55-60|ppAtMaxShare|est": {
-       "native": 0.527231,
+       "native": 0.501668,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.532629,
-        "2,1": 0.533436,
-        "3,0": 0.522821,
-        "3,1": 0.529106,
-        "3,2": 0.533955
+        "2,0": 0.506602,
+        "2,1": 0.505728,
+        "3,0": 0.503281,
+        "3,1": 0.506291,
+        "3,2": 0.510097
        },
-       "b": 0.005802,
-       "signedMeanChange": 0.0031583999999999835,
+       "b": 0.004888,
+       "signedMeanChange": 0.004731799999999997,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|60-63|seconds": {
-       "native": 12170.0,
+       "native": 16795.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12157.0,
-        "2,1": 12132.0,
-        "3,0": 12104.0,
-        "3,1": 12051.0,
-        "3,2": 12039.0
+        "2,0": 16765.0,
+        "2,1": 16750.0,
+        "3,0": 16707.0,
+        "3,1": 16625.0,
+        "3,2": 16624.0
        },
-       "b": 105.333333,
-       "signedMeanChange": -73.4,
+       "b": 143.0,
+       "signedMeanChange": -100.8,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|60-63|nDrives": {
-       "native": 126,
+       "native": 184,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 126,
-        "2,1": 126,
-        "3,0": 126,
-        "3,1": 126,
-        "3,2": 126
+        "2,0": 184,
+        "2,1": 184,
+        "3,0": 184,
+        "3,1": 184,
+        "3,2": 184
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -702764,14 +702753,14 @@
        "flag": null
       },
       "cellsByEra|kW|cold|60-63|nDays": {
-       "native": 27,
+       "native": 39,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27,
-        "3,0": 27,
-        "3,1": 27,
-        "3,2": 27
+        "2,0": 39,
+        "2,1": 39,
+        "3,0": 39,
+        "3,1": 39,
+        "3,2": 39
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -702779,45 +702768,45 @@
        "flag": null
       },
       "cellsByEra|kW|cold|60-63|ppAtMaxShare|est": {
-       "native": 0.553683,
+       "native": 0.516231,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.554873,
-        "2,1": 0.557217,
-        "3,0": 0.549916,
-        "3,1": 0.562455,
-        "3,2": 0.541611
+        "2,0": 0.517117,
+        "2,1": 0.519833,
+        "3,0": 0.516759,
+        "3,1": 0.52334,
+        "3,2": 0.513674
        },
-       "b": 0.008204,
-       "signedMeanChange": -0.00046860000000006343,
+       "b": 0.003398,
+       "signedMeanChange": 0.0019136000000000042,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|63-66|seconds": {
-       "native": 13669.0,
+       "native": 20203.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 13653.0,
-        "2,1": 13648.0,
-        "3,0": 13579.0,
-        "3,1": 13604.0,
-        "3,2": 13583.0
+        "2,0": 20209.0,
+        "2,1": 20157.0,
+        "3,0": 20090.0,
+        "3,1": 20114.0,
+        "3,2": 20090.0
        },
-       "b": 80.333333,
-       "signedMeanChange": -55.6,
+       "b": 105.0,
+       "signedMeanChange": -71.0,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|63-66|nDrives": {
-       "native": 129,
+       "native": 192,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 129,
-        "2,1": 128,
-        "3,0": 129,
-        "3,1": 128,
-        "3,2": 128
+        "2,0": 192,
+        "2,1": 191,
+        "3,0": 192,
+        "3,1": 191,
+        "3,2": 191
        },
        "b": 0.666667,
        "signedMeanChange": -0.6,
@@ -702825,14 +702814,14 @@
        "flag": null
       },
       "cellsByEra|kW|cold|63-66|nDays": {
-       "native": 27,
+       "native": 39,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27,
-        "3,0": 27,
-        "3,1": 27,
-        "3,2": 27
+        "2,0": 39,
+        "2,1": 39,
+        "3,0": 39,
+        "3,1": 39,
+        "3,2": 39
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -702840,45 +702829,45 @@
        "flag": null
       },
       "cellsByEra|kW|cold|63-66|ppAtMaxShare|est": {
-       "native": 0.490819,
+       "native": 0.455823,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.493811,
-        "2,1": 0.491199,
-        "3,0": 0.492639,
-        "3,1": 0.482571,
-        "3,2": 0.491286
+        "2,0": 0.458589,
+        "2,1": 0.456674,
+        "3,0": 0.454013,
+        "3,1": 0.45168,
+        "3,2": 0.45992
        },
-       "b": 0.003512,
-       "signedMeanChange": -0.0005178000000000016,
+       "b": 0.00335,
+       "signedMeanChange": 0.00035220000000003583,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|66-69|seconds": {
-       "native": 16111.0,
+       "native": 23939.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 16133.0,
-        "2,1": 16067.0,
-        "3,0": 16046.0,
-        "3,1": 16045.0,
-        "3,2": 15992.0
+        "2,0": 23942.0,
+        "2,1": 23901.0,
+        "3,0": 23867.0,
+        "3,1": 23861.0,
+        "3,2": 23739.0
        },
-       "b": 83.333333,
-       "signedMeanChange": -54.4,
+       "b": 116.666667,
+       "signedMeanChange": -77.0,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|66-69|nDrives": {
-       "native": 134,
+       "native": 202,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 134,
-        "2,1": 134,
-        "3,0": 134,
-        "3,1": 134,
-        "3,2": 134
+        "2,0": 202,
+        "2,1": 202,
+        "3,0": 202,
+        "3,1": 202,
+        "3,2": 202
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -702886,14 +702875,14 @@
        "flag": null
       },
       "cellsByEra|kW|cold|66-69|nDays": {
-       "native": 28,
+       "native": 41,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28,
-        "3,0": 28,
-        "3,1": 28,
-        "3,2": 28
+        "2,0": 41,
+        "2,1": 41,
+        "3,0": 41,
+        "3,1": 41,
+        "3,2": 41
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -702901,45 +702890,45 @@
        "flag": null
       },
       "cellsByEra|kW|cold|66-69|ppAtMaxShare|est": {
-       "native": 0.409176,
+       "native": 0.363139,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.411103,
-        "2,1": 0.412522,
-        "3,0": 0.397901,
-        "3,1": 0.405954,
-        "3,2": 0.415747
+        "2,0": 0.365912,
+        "2,1": 0.366873,
+        "3,0": 0.3585,
+        "3,1": 0.361962,
+        "3,2": 0.364704
        },
-       "b": 0.007023,
-       "signedMeanChange": -0.0005305999999999922,
+       "b": 0.003254,
+       "signedMeanChange": 0.00045120000000000717,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|69-72|seconds": {
-       "native": 12325.0,
+       "native": 18840.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12313.0,
-        "2,1": 12329.0,
-        "3,0": 12223.0,
-        "3,1": 12244.0,
-        "3,2": 12228.0
+        "2,0": 18825.0,
+        "2,1": 18839.0,
+        "3,0": 18704.0,
+        "3,1": 18712.0,
+        "3,2": 18727.0
        },
-       "b": 93.333333,
-       "signedMeanChange": -57.6,
+       "b": 125.666667,
+       "signedMeanChange": -78.6,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|69-72|nDrives": {
-       "native": 131,
+       "native": 200,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 131,
-        "2,1": 131,
-        "3,0": 131,
-        "3,1": 131,
-        "3,2": 130
+        "2,0": 200,
+        "2,1": 200,
+        "3,0": 200,
+        "3,1": 200,
+        "3,2": 199
        },
        "b": 0.333333,
        "signedMeanChange": -0.2,
@@ -702947,14 +702936,14 @@
        "flag": null
       },
       "cellsByEra|kW|cold|69-72|nDays": {
-       "native": 27,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27,
-        "3,0": 27,
-        "3,1": 27,
-        "3,2": 27
+        "2,0": 40,
+        "2,1": 40,
+        "3,0": 40,
+        "3,1": 40,
+        "3,2": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -702962,45 +702951,45 @@
        "flag": null
       },
       "cellsByEra|kW|cold|69-72|ppAtMaxShare|est": {
-       "native": 0.245112,
+       "native": 0.213997,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.252723,
-        "2,1": 0.247748,
-        "3,0": 0.244633,
-        "3,1": 0.257999,
-        "3,2": 0.255794
+        "2,0": 0.218933,
+        "2,1": 0.216996,
+        "3,0": 0.211219,
+        "3,1": 0.222732,
+        "3,2": 0.222605
        },
-       "b": 0.008016,
-       "signedMeanChange": 0.006667399999999995,
+       "b": 0.006707,
+       "signedMeanChange": 0.004500000000000004,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|72-100|seconds": {
-       "native": 40615.0,
+       "native": 67502.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 40600.0,
-        "2,1": 40511.0,
-        "3,0": 40391.0,
-        "3,1": 40237.0,
-        "3,2": 40110.0
+        "2,0": 67482.0,
+        "2,1": 67311.0,
+        "3,0": 67131.0,
+        "3,1": 66929.0,
+        "3,2": 66756.0
        },
-       "b": 369.0,
-       "signedMeanChange": -245.2,
+       "b": 563.333333,
+       "signedMeanChange": -380.2,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|72-100|nDrives": {
-       "native": 115,
+       "native": 181,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 115,
-        "2,1": 115,
-        "3,0": 115,
-        "3,1": 115,
-        "3,2": 114
+        "2,0": 181,
+        "2,1": 181,
+        "3,0": 181,
+        "3,1": 181,
+        "3,2": 180
        },
        "b": 0.333333,
        "signedMeanChange": -0.2,
@@ -703008,14 +702997,14 @@
        "flag": null
       },
       "cellsByEra|kW|cold|72-100|nDays": {
-       "native": 27,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27,
-        "3,0": 27,
-        "3,1": 27,
-        "3,2": 27
+        "2,0": 40,
+        "2,1": 40,
+        "3,0": 40,
+        "3,1": 40,
+        "3,2": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -703023,17 +703012,17 @@
        "flag": null
       },
       "cellsByEra|kW|cold|72-100|ppAtMaxShare|est": {
-       "native": 0.0163,
+       "native": 0.016356,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.016724,
-        "2,1": 0.017477,
-        "3,0": 0.017336,
-        "3,1": 0.017769,
-        "3,2": 0.017415
+        "2,0": 0.017117,
+        "2,1": 0.017213,
+        "3,0": 0.017659,
+        "3,1": 0.017434,
+        "3,2": 0.01702
        },
-       "b": 0.001207,
-       "signedMeanChange": 0.0010442000000000014,
+       "b": 0.001015,
+       "signedMeanChange": 0.0009326000000000015,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
@@ -703054,47 +703043,47 @@
        "flag": null
       },
       "contrast|shoulder|motPrimaryPerEngineS|est|shoulder": {
-       "native": 0.00518,
+       "native": 0.006664,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.005139,
-        "2,1": 0.005204,
-        "3,0": 0.00506,
-        "3,1": 0.005175,
-        "3,2": 0.005229
+        "2,0": 0.006607,
+        "2,1": 0.006689,
+        "3,0": 0.006513,
+        "3,1": 0.006663,
+        "3,2": 0.006714
        },
-       "b": 5.8e-05,
-       "signedMeanChange": -1.859999999999952e-05,
+       "b": 6.7e-05,
+       "signedMeanChange": -2.6799999999999913e-05,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|shoulder|motPrimaryPerEngineS|est|warm": {
-       "native": 0.020891,
+       "native": 0.027043,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.02082,
-        "2,1": 0.020916,
-        "3,0": 0.020831,
-        "3,1": 0.020672,
-        "3,2": 0.02086
+        "2,0": 0.026957,
+        "2,1": 0.027065,
+        "3,0": 0.02696,
+        "3,1": 0.02676,
+        "3,2": 0.027001
        },
-       "b": 0.000103,
-       "signedMeanChange": -7.119999999999974e-05,
+       "b": 0.000136,
+       "signedMeanChange": -9.440000000000143e-05,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|shoulder|motPrimaryPerEngineS|diff": {
-       "native": -0.015711,
+       "native": -0.02038,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -0.015681,
-        "2,1": -0.015712,
-        "3,0": -0.015771,
-        "3,1": -0.015497,
-        "3,2": -0.015631
+        "2,0": -0.02035,
+        "2,1": -0.020377,
+        "3,0": -0.020447,
+        "3,1": -0.020097,
+        "3,2": -0.020286
        },
-       "b": 0.000118,
-       "signedMeanChange": 5.259999999999918e-05,
+       "b": 0.000148,
+       "signedMeanChange": 6.859999999999921e-05,
        "supportLostIn": [],
        "flag": false
       },
@@ -703114,47 +703103,47 @@
        "flag": null
       },
       "contrast|shoulder|motSidecarPerEngineS|est|shoulder": {
-       "native": 0.012251,
+       "native": 0.014531,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.01265,
-        "2,1": 0.012549,
-        "3,0": 0.012426,
-        "3,1": 0.012875,
-        "3,2": 0.012433
+        "2,0": 0.014956,
+        "2,1": 0.014793,
+        "3,0": 0.014717,
+        "3,1": 0.015106,
+        "3,2": 0.014721
        },
-       "b": 0.000348,
-       "signedMeanChange": 0.0003355999999999998,
+       "b": 0.000344,
+       "signedMeanChange": 0.0003275999999999994,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|shoulder|motSidecarPerEngineS|est|warm": {
-       "native": 0.029098,
+       "native": 0.036467,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.029614,
-        "2,1": 0.029264,
-        "3,0": 0.029358,
-        "3,1": 0.029074,
-        "3,2": 0.029418
+        "2,0": 0.037062,
+        "2,1": 0.036626,
+        "3,0": 0.036739,
+        "3,1": 0.036362,
+        "3,2": 0.036816
        },
-       "b": 0.000341,
-       "signedMeanChange": 0.0002476000000000006,
+       "b": 0.000377,
+       "signedMeanChange": 0.00025400000000000005,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|shoulder|motSidecarPerEngineS|diff": {
-       "native": -0.016847,
+       "native": -0.021936,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -0.016964,
-        "2,1": -0.016714,
-        "3,0": -0.016931,
-        "3,1": -0.016199,
-        "3,2": -0.016986
+        "2,0": -0.022106,
+        "2,1": -0.021833,
+        "3,0": -0.022022,
+        "3,1": -0.021256,
+        "3,2": -0.022094
        },
-       "b": 0.00029,
-       "signedMeanChange": 8.820000000000008e-05,
+       "b": 0.000308,
+       "signedMeanChange": 7.380000000000025e-05,
        "supportLostIn": [],
        "flag": false
       },
@@ -703174,47 +703163,47 @@
        "flag": null
       },
       "contrast|shoulder|motPrimaryPer100km|est|shoulder": {
-       "native": 18.350175,
+       "native": 20.060111,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 18.147521,
-        "2,1": 18.439512,
-        "3,0": 17.946843,
-        "3,1": 18.345346,
-        "3,2": 18.520053
+        "2,0": 19.833513,
+        "2,1": 20.145896,
+        "3,0": 19.610313,
+        "3,1": 20.047119,
+        "3,2": 20.221947
        },
-       "b": 0.19268,
-       "signedMeanChange": -0.07031999999999954,
+       "b": 0.208209,
+       "signedMeanChange": -0.08835339999999903,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|shoulder|motPrimaryPer100km|est|warm": {
-       "native": 20.121284,
+       "native": 21.987173,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 20.101521,
-        "2,1": 20.188214,
-        "3,0": 20.109312,
-        "3,1": 20.066073,
-        "3,2": 20.227796
+        "2,0": 21.964426,
+        "2,1": 22.050018,
+        "3,0": 21.962494,
+        "3,1": 21.907281,
+        "3,2": 22.086385
        },
-       "b": 0.057898,
-       "signedMeanChange": 0.01729920000000078,
+       "b": 0.067928,
+       "signedMeanChange": 0.006947800000001792,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|shoulder|motPrimaryPer100km|diff": {
-       "native": -1.771109,
+       "native": -1.927062,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -1.954,
-        "2,1": -1.748703,
-        "3,0": -2.162469,
-        "3,1": -1.720727,
-        "3,2": -1.707743
+        "2,0": -2.130912,
+        "2,1": -1.904122,
+        "3,0": -2.352181,
+        "3,1": -1.860162,
+        "3,2": -1.864438
        },
-       "b": 0.168369,
-       "signedMeanChange": -0.08761939999999994,
+       "b": 0.184881,
+       "signedMeanChange": -0.09530099999999994,
        "supportLostIn": [],
        "flag": false
       },
@@ -703234,47 +703223,47 @@
        "flag": null
       },
       "contrast|shoulder|motSidecarPer100km|est|shoulder": {
-       "native": 43.791467,
+       "native": 46.490782,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 45.178657,
-        "2,1": 44.794476,
-        "3,0": 44.409162,
-        "3,1": 46.000033,
-        "3,2": 44.419143
+        "2,0": 47.905092,
+        "2,1": 47.448281,
+        "3,0": 47.103478,
+        "3,1": 48.629573,
+        "3,2": 47.119538
        },
-       "b": 1.1951,
-       "signedMeanChange": 1.168827200000004,
+       "b": 1.185904,
+       "signedMeanChange": 1.1504103999999984,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|shoulder|motSidecarPer100km|est|warm": {
-       "native": 35.09886,
+       "native": 37.297361,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 36.11248,
-        "2,1": 35.542021,
-        "3,0": 35.717636,
-        "3,1": 35.678326,
-        "3,2": 35.923784
+        "2,0": 38.336817,
+        "2,1": 37.737232,
+        "3,0": 37.913944,
+        "3,1": 37.847163,
+        "3,2": 38.128563
        },
-       "b": 0.72839,
-       "signedMeanChange": 0.6959893999999963,
+       "b": 0.739663,
+       "signedMeanChange": 0.6953827999999987,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|shoulder|motSidecarPer100km|diff": {
-       "native": 8.692607,
+       "native": 9.193421,
        "kind": "contrast",
        "perVariant": {
-        "2,0": 9.066177,
-        "2,1": 9.252456,
-        "3,0": 8.691526,
-        "3,1": 10.321707,
-        "3,2": 8.495358
+        "2,0": 9.568275,
+        "2,1": 9.711049,
+        "3,0": 9.189534,
+        "3,1": 10.78241,
+        "3,2": 8.990975
        },
-       "b": 0.609143,
-       "signedMeanChange": 0.4728377999999992,
+       "b": 0.598441,
+       "signedMeanChange": 0.4550275999999993,
        "supportLostIn": [],
        "flag": true
       },
@@ -703294,47 +703283,47 @@
        "flag": null
       },
       "contrast|cold|motPrimaryPerEngineS|est|cold": {
-       "native": 0.002964,
+       "native": 0.003924,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.003035,
-        "2,1": 0.002984,
-        "3,0": 0.002923,
-        "3,1": 0.002935,
-        "3,2": 0.003175
+        "2,0": 0.004001,
+        "2,1": 0.003941,
+        "3,0": 0.004063,
+        "3,1": 0.00389,
+        "3,2": 0.003967
        },
-       "b": 9.4e-05,
-       "signedMeanChange": 4.6399999999999915e-05,
+       "b": 7.2e-05,
+       "signedMeanChange": 4.839999999999957e-05,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motPrimaryPerEngineS|est|warm": {
-       "native": 0.020891,
+       "native": 0.027043,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.02082,
-        "2,1": 0.020916,
-        "3,0": 0.020831,
-        "3,1": 0.020672,
-        "3,2": 0.02086
+        "2,0": 0.026957,
+        "2,1": 0.027065,
+        "3,0": 0.02696,
+        "3,1": 0.02676,
+        "3,2": 0.027001
        },
-       "b": 0.000103,
-       "signedMeanChange": -7.119999999999974e-05,
+       "b": 0.000136,
+       "signedMeanChange": -9.440000000000143e-05,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motPrimaryPerEngineS|diff": {
-       "native": -0.017927,
+       "native": -0.023119,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -0.017785,
-        "2,1": -0.017933,
-        "3,0": -0.017908,
-        "3,1": -0.017736,
-        "3,2": -0.017685
+        "2,0": -0.022956,
+        "2,1": -0.023124,
+        "3,0": -0.022897,
+        "3,1": -0.02287,
+        "3,2": -0.023033
        },
-       "b": 0.000151,
-       "signedMeanChange": 0.00011759999999999896,
+       "b": 0.000186,
+       "signedMeanChange": 0.00014300000000000006,
        "supportLostIn": [],
        "flag": false
       },
@@ -703354,47 +703343,47 @@
        "flag": null
       },
       "contrast|cold|motSidecarPerEngineS|est|cold": {
-       "native": 0.008543,
+       "native": 0.009977,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.008809,
-        "2,1": 0.009186,
-        "3,0": 0.0094,
-        "3,1": 0.008626,
-        "3,2": 0.009294
+        "2,0": 0.010237,
+        "2,1": 0.010425,
+        "3,0": 0.01074,
+        "3,1": 0.010016,
+        "3,2": 0.010448
        },
-       "b": 0.000564,
-       "signedMeanChange": 0.00052,
+       "b": 0.000424,
+       "signedMeanChange": 0.00039620000000000036,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motSidecarPerEngineS|est|warm": {
-       "native": 0.029098,
+       "native": 0.036467,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.029614,
-        "2,1": 0.029264,
-        "3,0": 0.029358,
-        "3,1": 0.029074,
-        "3,2": 0.029418
+        "2,0": 0.037062,
+        "2,1": 0.036626,
+        "3,0": 0.036739,
+        "3,1": 0.036362,
+        "3,2": 0.036816
        },
-       "b": 0.000341,
-       "signedMeanChange": 0.0002476000000000006,
+       "b": 0.000377,
+       "signedMeanChange": 0.00025400000000000005,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motSidecarPerEngineS|diff": {
-       "native": -0.020555,
+       "native": -0.026491,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -0.020805,
-        "2,1": -0.020078,
-        "3,0": -0.019958,
-        "3,1": -0.020448,
-        "3,2": -0.020124
+        "2,0": -0.026825,
+        "2,1": -0.026201,
+        "3,0": -0.025999,
+        "3,1": -0.026346,
+        "3,2": -0.026367
        },
-       "b": 0.000378,
-       "signedMeanChange": 0.00027240000000000044,
+       "b": 0.000312,
+       "signedMeanChange": 0.00014339999999999977,
        "supportLostIn": [],
        "flag": false
       },
@@ -703414,47 +703403,47 @@
        "flag": null
       },
       "contrast|cold|motPrimaryPer100km|est|cold": {
-       "native": 23.988922,
+       "native": 28.915252,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 24.677113,
-        "2,1": 23.902677,
-        "3,0": 24.069211,
-        "3,1": 23.378119,
-        "3,2": 25.473877
+        "2,0": 29.59766,
+        "2,1": 28.925987,
+        "3,0": 30.064534,
+        "3,1": 28.584743,
+        "3,2": 29.185061
        },
-       "b": 0.725349,
-       "signedMeanChange": 0.3112774000000016,
+       "b": 0.5832,
+       "signedMeanChange": 0.356345000000001,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|cold|motPrimaryPer100km|est|warm": {
-       "native": 20.121284,
+       "native": 21.987173,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 20.101521,
-        "2,1": 20.188214,
-        "3,0": 20.109312,
-        "3,1": 20.066073,
-        "3,2": 20.227796
+        "2,0": 21.964426,
+        "2,1": 22.050018,
+        "3,0": 21.962494,
+        "3,1": 21.907281,
+        "3,2": 22.086385
        },
-       "b": 0.057898,
-       "signedMeanChange": 0.01729920000000078,
+       "b": 0.067928,
+       "signedMeanChange": 0.006947800000001792,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motPrimaryPer100km|diff": {
-       "native": 3.867637,
+       "native": 6.928079,
        "kind": "contrast",
        "perVariant": {
-        "2,0": 4.575592,
-        "2,1": 3.714463,
-        "3,0": 3.959899,
-        "3,1": 3.312045,
-        "3,2": 5.246081
+        "2,0": 7.633234,
+        "2,1": 6.875968,
+        "3,0": 8.10204,
+        "3,1": 6.677463,
+        "3,2": 7.098675
        },
-       "b": 0.675433,
-       "signedMeanChange": 0.2939789999999999,
+       "b": 0.531724,
+       "signedMeanChange": 0.3493969999999999,
        "supportLostIn": [],
        "flag": true
       },
@@ -703474,47 +703463,47 @@
        "flag": null
       },
       "contrast|cold|motSidecarPer100km|est|cold": {
-       "native": 63.163292,
+       "native": 69.92923,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 64.385941,
-        "2,1": 66.381337,
-        "3,0": 67.323912,
-        "3,1": 63.168486,
-        "3,2": 67.288671
+        "2,0": 71.24961,
+        "2,1": 72.307641,
+        "3,0": 73.859058,
+        "3,1": 69.862764,
+        "3,2": 72.641015
        },
-       "b": 2.763731,
-       "signedMeanChange": 2.546377400000003,
+       "b": 2.236026,
+       "signedMeanChange": 2.0547875999999974,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|cold|motSidecarPer100km|est|warm": {
-       "native": 35.09886,
+       "native": 37.297361,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 36.11248,
-        "2,1": 35.542021,
-        "3,0": 35.717636,
-        "3,1": 35.678326,
-        "3,2": 35.923784
+        "2,0": 38.336817,
+        "2,1": 37.737232,
+        "3,0": 37.913944,
+        "3,1": 37.847163,
+        "3,2": 38.128563
        },
-       "b": 0.72839,
-       "signedMeanChange": 0.6959893999999963,
+       "b": 0.739663,
+       "signedMeanChange": 0.6953827999999987,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|cold|motSidecarPer100km|diff": {
-       "native": 28.064432,
+       "native": 32.631868,
        "kind": "contrast",
        "perVariant": {
-        "2,0": 28.273461,
-        "2,1": 30.839316,
-        "3,0": 31.606276,
-        "3,1": 27.49016,
-        "3,2": 31.364887
+        "2,0": 32.912793,
+        "2,1": 34.570409,
+        "3,0": 35.945113,
+        "3,1": 32.015601,
+        "3,2": 34.512452
        },
-       "b": 2.47219,
-       "signedMeanChange": 1.8503880000000001,
+       "b": 1.936699,
+       "signedMeanChange": 1.3594056000000023,
        "supportLostIn": [],
        "flag": true
       },
@@ -703579,122 +703568,122 @@
        "flag": false
       },
       "contrastByEra|kW|shoulder|ppAtMaxShare|referenceMassCovered": {
-       "native": 0.7886,
+       "native": 0.749,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 0.7904,
-        "2,1": 0.7913,
-        "3,0": 0.8049,
-        "3,1": 0.8059,
-        "3,2": 0.807
+        "2,0": 0.7508,
+        "2,1": 0.7519,
+        "3,0": 0.7667,
+        "3,1": 0.7677,
+        "3,2": 0.7689
        },
-       "b": 0.017333,
-       "signedMeanChange": 0.011300000000000022,
+       "b": 0.018767,
+       "signedMeanChange": 0.012200000000000034,
        "supportLostIn": [],
        "flag": null
       },
       "contrastByEra|kW|shoulder|ppAtMaxShare|est|shoulder": {
-       "native": 0.805711,
+       "native": 0.803422,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.806146,
-        "2,1": 0.808583,
-        "3,0": 0.8189,
-        "3,1": 0.820527,
-        "3,2": 0.820409
+        "2,0": 0.803877,
+        "2,1": 0.806301,
+        "3,0": 0.81691,
+        "3,1": 0.81859,
+        "3,2": 0.818571
        },
-       "b": 0.014234,
-       "signedMeanChange": 0.009202000000000066,
+       "b": 0.014602,
+       "signedMeanChange": 0.009427800000000052,
        "supportLostIn": [],
        "flag": true
       },
       "contrastByEra|kW|shoulder|ppAtMaxShare|est|warm": {
-       "native": 0.791772,
+       "native": 0.790284,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.79335,
-        "2,1": 0.791149,
-        "3,0": 0.805741,
-        "3,1": 0.810322,
-        "3,2": 0.809593
+        "2,0": 0.791767,
+        "2,1": 0.789644,
+        "3,0": 0.804523,
+        "3,1": 0.809067,
+        "3,2": 0.808673
        },
-       "b": 0.01678,
-       "signedMeanChange": 0.010258999999999973,
+       "b": 0.017137,
+       "signedMeanChange": 0.010450800000000005,
        "supportLostIn": [],
        "flag": true
       },
       "contrastByEra|kW|shoulder|ppAtMaxShare|diff": {
-       "native": 0.013939,
+       "native": 0.013137,
        "kind": "contrast",
        "perVariant": {
-        "2,0": 0.012797,
-        "2,1": 0.017434,
-        "3,0": 0.01316,
-        "3,1": 0.010205,
-        "3,2": 0.010816
+        "2,0": 0.01211,
+        "2,1": 0.016658,
+        "3,0": 0.012387,
+        "3,1": 0.009523,
+        "3,2": 0.009897
        },
-       "b": 0.002545,
-       "signedMeanChange": -0.0010566,
+       "b": 0.002535,
+       "signedMeanChange": -0.0010219999999999997,
        "supportLostIn": [],
        "flag": false
       },
       "contrastByEra|kW|cold|ppAtMaxShare|referenceMassCovered": {
-       "native": 0.7886,
+       "native": 0.749,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 0.7904,
-        "2,1": 0.7913,
-        "3,0": 0.8049,
-        "3,1": 0.8059,
-        "3,2": 0.807
+        "2,0": 0.7508,
+        "2,1": 0.7519,
+        "3,0": 0.7667,
+        "3,1": 0.7677,
+        "3,2": 0.7689
        },
-       "b": 0.017333,
-       "signedMeanChange": 0.011300000000000022,
+       "b": 0.018767,
+       "signedMeanChange": 0.012200000000000034,
        "supportLostIn": [],
        "flag": null
       },
       "contrastByEra|kW|cold|ppAtMaxShare|est|cold": {
-       "native": 0.474154,
+       "native": 0.436778,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.478011,
-        "2,1": 0.477078,
-        "3,0": 0.471003,
-        "3,1": 0.476765,
-        "3,2": 0.477677
+        "2,0": 0.439847,
+        "2,1": 0.439517,
+        "3,0": 0.436569,
+        "3,1": 0.440631,
+        "3,2": 0.44181
        },
-       "b": 0.00339,
-       "signedMeanChange": 0.0019527999999999878,
+       "b": 0.003031,
+       "signedMeanChange": 0.0028967999999999884,
        "supportLostIn": [],
        "flag": false
       },
       "contrastByEra|kW|cold|ppAtMaxShare|est|warm": {
-       "native": 0.791772,
+       "native": 0.790284,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.79335,
-        "2,1": 0.791149,
-        "3,0": 0.805741,
-        "3,1": 0.810322,
-        "3,2": 0.809593
+        "2,0": 0.791767,
+        "2,1": 0.789644,
+        "3,0": 0.804523,
+        "3,1": 0.809067,
+        "3,2": 0.808673
        },
-       "b": 0.01678,
-       "signedMeanChange": 0.010258999999999973,
+       "b": 0.017137,
+       "signedMeanChange": 0.010450800000000005,
        "supportLostIn": [],
        "flag": true
       },
       "contrastByEra|kW|cold|ppAtMaxShare|diff": {
-       "native": -0.317618,
+       "native": -0.353506,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -0.315339,
-        "2,1": -0.314071,
-        "3,0": -0.334738,
-        "3,1": -0.333558,
-        "3,2": -0.331916
+        "2,0": -0.35192,
+        "2,1": -0.350127,
+        "3,0": -0.367954,
+        "3,1": -0.368436,
+        "3,2": -0.366863
        },
-       "b": 0.015786,
-       "signedMeanChange": -0.008306399999999981,
+       "b": 0.014245,
+       "signedMeanChange": -0.007554000000000016,
        "supportLostIn": [],
        "flag": true
       },
@@ -703744,17 +703733,17 @@
        "flag": false
       },
       "rawContrast|primaryPerEngineS|cold|est|cold": {
-       "native": 0.010435,
+       "native": 0.01195,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.010785,
-        "2,1": 0.010346,
-        "3,0": 0.010717,
-        "3,1": 0.01007,
-        "3,2": 0.011061
+        "2,0": 0.012306,
+        "2,1": 0.011928,
+        "3,0": 0.012569,
+        "3,1": 0.011807,
+        "3,2": 0.012113
        },
-       "b": 0.000424,
-       "signedMeanChange": 0.00016080000000000017,
+       "b": 0.000308,
+       "signedMeanChange": 0.00019459999999999928,
        "supportLostIn": [],
        "flag": false
       },
@@ -703774,29 +703763,29 @@
        "flag": false
       },
       "rawContrast|primaryPerEngineS|cold|diff": {
-       "native": 0.004814,
+       "native": 0.006329,
        "kind": "contrast",
        "perVariant": {
-        "2,0": 0.005164,
-        "2,1": 0.004699,
-        "3,0": 0.005095,
-        "3,1": 0.004445,
-        "3,2": 0.005391
+        "2,0": 0.006685,
+        "2,1": 0.006281,
+        "3,0": 0.006947,
+        "3,1": 0.006181,
+        "3,2": 0.006444
        },
-       "b": 0.000409,
-       "signedMeanChange": 0.00014480000000000032,
+       "b": 0.000294,
+       "signedMeanChange": 0.0001785999999999996,
        "supportLostIn": [],
        "flag": false
       },
       "bandContribution|byClass|shoulder|contributionByBand|40-50": {
-       "native": 2.4e-05,
+       "native": 2.3e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 2.4e-05,
-        "2,1": 2.4e-05,
-        "3,0": 2.4e-05,
-        "3,1": 2.4e-05,
-        "3,2": 2.4e-05
+        "2,0": 2.3e-05,
+        "2,1": 2.3e-05,
+        "3,0": 2.3e-05,
+        "3,1": 2.3e-05,
+        "3,2": 2.3e-05
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -703807,29 +703796,29 @@
        "native": -1e-06,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 2.3e-05,
-        "2,1": -1.3e-05,
-        "3,0": -1.3e-05,
-        "3,1": -2.2e-05,
-        "3,2": 2.3e-05
+        "2,0": 2.2e-05,
+        "2,1": -1.2e-05,
+        "3,0": -1.2e-05,
+        "3,1": -2.1e-05,
+        "3,2": 2.2e-05
        },
-       "b": 1.9e-05,
-       "signedMeanChange": 6.00000000000001e-07,
+       "b": 1.8e-05,
+       "signedMeanChange": 8.000000000000005e-07,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|contributionByBand|55-60": {
-       "native": -5.6e-05,
+       "native": -5.3e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -4.2e-05,
-        "2,1": -5.2e-05,
-        "3,0": -5.2e-05,
-        "3,1": -5.2e-05,
-        "3,2": -6e-05
+        "2,0": -4e-05,
+        "2,1": -5e-05,
+        "3,0": -5e-05,
+        "3,1": -5e-05,
+        "3,2": -5.7e-05
        },
-       "b": 9e-06,
-       "signedMeanChange": 4.400000000000001e-06,
+       "b": 8e-06,
+       "signedMeanChange": 3.599999999999998e-06,
        "supportLostIn": [],
        "flag": null
       },
@@ -703840,46 +703829,46 @@
         "2,0": -9e-06,
         "2,1": 7e-06,
         "3,0": 4e-06,
-        "3,1": -3.3e-05,
-        "3,2": 1.9e-05
+        "3,1": -3.1e-05,
+        "3,2": 1.8e-05
        },
-       "b": 1.9e-05,
-       "signedMeanChange": -2.4e-06,
+       "b": 1.8e-05,
+       "signedMeanChange": -2.2e-06,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|contributionByBand|63-66": {
-       "native": -5.4e-05,
+       "native": -5.2e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -5.4e-05,
-        "2,1": -5.4e-05,
-        "3,0": -4.6e-05,
-        "3,1": -5.1e-05,
-        "3,2": -5.8e-05
+        "2,0": -5.2e-05,
+        "2,1": -5.2e-05,
+        "3,0": -4.5e-05,
+        "3,1": -4.9e-05,
+        "3,2": -5.6e-05
        },
        "b": 5e-06,
-       "signedMeanChange": 1.3999999999999989e-06,
+       "signedMeanChange": 1.199999999999998e-06,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|contributionByBand|66-69": {
-       "native": -1.3e-05,
+       "native": -1.2e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -1.3e-05,
-        "2,1": -1.3e-05,
-        "3,0": -1.3e-05,
+        "2,0": -1.2e-05,
+        "2,1": -1.2e-05,
+        "3,0": -1.2e-05,
         "3,1": 1.3e-05,
-        "3,2": -1.3e-05
+        "3,2": -1.2e-05
        },
-       "b": 9e-06,
-       "signedMeanChange": 5.199999999999999e-06,
+       "b": 8e-06,
+       "signedMeanChange": 4.9999999999999996e-06,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|contributionByBand|69-72": {
-       "native": 2.5e-05,
+       "native": 2.4e-05,
        "kind": "supportOnly",
        "perVariant": {
         "2,0": 1.3e-05,
@@ -703888,53 +703877,53 @@
         "3,1": 1.3e-05,
         "3,2": 1.3e-05
        },
-       "b": 1.2e-05,
-       "signedMeanChange": -9.600000000000001e-06,
+       "b": 1.1e-05,
+       "signedMeanChange": -8.600000000000002e-06,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|contributionByBand|72-100": {
-       "native": -0.015636,
+       "native": -0.020309,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -0.015622,
-        "2,1": -0.015636,
-        "3,0": -0.015688,
-        "3,1": -0.01539,
-        "3,2": -0.015579
+        "2,0": -0.020295,
+        "2,1": -0.020304,
+        "3,0": -0.020368,
+        "3,1": -0.019996,
+        "3,2": -0.020237
        },
-       "b": 0.000118,
-       "signedMeanChange": 5.300000000000027e-05,
+       "b": 0.000148,
+       "signedMeanChange": 6.900000000000031e-05,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|total": {
-       "native": -0.015711,
+       "native": -0.02038,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -0.01568,
-        "2,1": -0.015712,
-        "3,0": -0.015771,
-        "3,1": -0.015498,
-        "3,2": -0.015631
+        "2,0": -0.02035,
+        "2,1": -0.020375,
+        "3,0": -0.020447,
+        "3,1": -0.020098,
+        "3,2": -0.020286
        },
-       "b": 0.000118,
-       "signedMeanChange": 5.2599999999999523e-05,
+       "b": 0.000148,
+       "signedMeanChange": 6.879999999999872e-05,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|band72to100Share": {
-       "native": 0.9952,
+       "native": 0.9965,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 0.9963,
-        "2,1": 0.9952,
-        "3,0": 0.9947,
-        "3,1": 0.993,
-        "3,2": 0.9967
+        "2,0": 0.9973,
+        "2,1": 0.9965,
+        "3,0": 0.9961,
+        "3,1": 0.9949,
+        "3,2": 0.9976
        },
-       "b": 0.0014,
-       "signedMeanChange": -1.9999999999975594e-05,
+       "b": 0.001033,
+       "signedMeanChange": -2.0000000000042208e-05,
        "supportLostIn": [],
        "flag": null
       },
@@ -703954,76 +703943,76 @@
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|50-55": {
-       "native": -1.3e-05,
+       "native": -1.2e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -1.3e-05,
-        "2,1": -1.3e-05,
-        "3,0": -1.3e-05,
-        "3,1": -2.2e-05,
-        "3,2": -1.3e-05
+        "2,0": -1.2e-05,
+        "2,1": -1.2e-05,
+        "3,0": -1.2e-05,
+        "3,1": -2.1e-05,
+        "3,2": -1.2e-05
        },
        "b": 3e-06,
-       "signedMeanChange": -1.8000000000000001e-06,
+       "signedMeanChange": -1.7999999999999997e-06,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|55-60": {
-       "native": 3e-06,
+       "native": -1.3e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -5.6e-05,
-        "2,1": 7e-06,
-        "3,0": -2.2e-05,
-        "3,1": 3.8e-05,
-        "3,2": -6e-05
+        "2,0": -5.3e-05,
+        "2,1": -9e-06,
+        "3,0": -2.9e-05,
+        "3,1": 1.2e-05,
+        "3,2": -5.7e-05
        },
-       "b": 4.1e-05,
-       "signedMeanChange": -2.16e-05,
+       "b": 2.8e-05,
+       "signedMeanChange": -1.4200000000000003e-05,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|60-63": {
-       "native": -2.4e-05,
+       "native": -1.7e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 6e-05,
-        "2,1": -4.3e-05,
-        "3,0": -2e-05,
-        "3,1": -2e-06,
-        "3,2": 1e-05
+        "2,0": 1.5e-05,
+        "2,1": -3.4e-05,
+        "3,0": 1.6e-05,
+        "3,1": -3.4e-05,
+        "3,2": -2.3e-05
        },
-       "b": 5.2e-05,
-       "signedMeanChange": 2.5e-05,
+       "b": 2.4e-05,
+       "signedMeanChange": 5e-06,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|63-66": {
-       "native": 4e-06,
+       "native": -2.1e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -6.7e-05,
-        "2,1": 7.6e-05,
-        "3,0": -5.9e-05,
-        "3,1": 4.4e-05,
-        "3,2": 3.7e-05
+        "2,0": -6.5e-05,
+        "2,1": 2.3e-05,
+        "3,0": -5.7e-05,
+        "3,1": 5e-06,
+        "3,2": -2e-06
        },
-       "b": 7.2e-05,
-       "signedMeanChange": 2.199999999999998e-06,
+       "b": 4.4e-05,
+       "signedMeanChange": 1.7999999999999976e-06,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|66-69": {
-       "native": 1.1e-05,
+       "native": 3e-06,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 3.4e-05,
-        "2,1": -1.3e-05,
-        "3,0": -1.3e-05,
-        "3,1": -1.3e-05,
-        "3,2": 5.9e-05
+        "2,0": 1.7e-05,
+        "2,1": -1.2e-05,
+        "3,0": -1.2e-05,
+        "3,1": -1.2e-05,
+        "3,2": 3.3e-05
        },
-       "b": 3.2e-05,
+       "b": 2e-05,
        "signedMeanChange": -1.9999999999999944e-07,
        "supportLostIn": [],
        "flag": null
@@ -704036,55 +704025,55 @@
         "2,1": -9e-06,
         "3,0": -9e-06,
         "3,1": -9e-06,
-        "3,2": -1e-05
+        "3,2": -9e-06
        },
        "b": 0.0,
-       "signedMeanChange": -2.0000000000000012e-07,
+       "signedMeanChange": 0.0,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|72-100": {
-       "native": -0.017898,
+       "native": -0.02305,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -0.017734,
-        "2,1": -0.017937,
-        "3,0": -0.017772,
-        "3,1": -0.017773,
-        "3,2": -0.017707
+        "2,0": -0.022849,
+        "2,1": -0.02307,
+        "3,0": -0.022793,
+        "3,1": -0.022811,
+        "3,2": -0.022962
        },
-       "b": 0.000147,
-       "signedMeanChange": 0.0001134000000000003,
+       "b": 0.000195,
+       "signedMeanChange": 0.00015300000000000036,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|total": {
-       "native": -0.017926,
+       "native": -0.023119,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -0.017785,
-        "2,1": -0.017932,
-        "3,0": -0.017908,
-        "3,1": -0.017737,
-        "3,2": -0.017684
+        "2,0": -0.022956,
+        "2,1": -0.023123,
+        "3,0": -0.022896,
+        "3,1": -0.02287,
+        "3,2": -0.023032
        },
-       "b": 0.00015,
-       "signedMeanChange": 0.00011680000000000162,
+       "b": 0.000186,
+       "signedMeanChange": 0.00014359999999999997,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|band72to100Share": {
-       "native": 0.9984,
+       "native": 0.997,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 0.9971,
-        "2,1": 1.0003,
-        "3,0": 0.9924,
-        "3,1": 1.002,
-        "3,2": 1.0013
+        "2,0": 0.9953,
+        "2,1": 0.9977,
+        "3,0": 0.9955,
+        "3,1": 0.9974,
+        "3,2": 0.997
        },
-       "b": 0.004167,
-       "signedMeanChange": 0.00022000000000004237,
+       "b": 0.0012,
+       "signedMeanChange": -0.0004199999999999982,
        "supportLostIn": [],
        "flag": null
       },
@@ -704149,14 +704138,14 @@
        "flag": null
       },
       "support|cold|nDrives": {
-       "native": 156,
+       "native": 238,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 156,
-        "2,1": 155,
-        "3,0": 155,
-        "3,1": 155,
-        "3,2": 154
+        "2,0": 238,
+        "2,1": 237,
+        "3,0": 237,
+        "3,1": 237,
+        "3,2": 236
        },
        "b": 1.333333,
        "signedMeanChange": -1.0,
@@ -704164,14 +704153,14 @@
        "flag": null
       },
       "support|cold|nDays": {
-       "native": 29,
+       "native": 42,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 29,
-        "2,1": 29,
-        "3,0": 29,
-        "3,1": 29,
-        "3,2": 29
+        "2,0": 42,
+        "2,1": 42,
+        "3,0": 42,
+        "3,1": 42,
+        "3,2": 42
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -704329,14 +704318,14 @@
        "flag": null
       },
       "support|era_kW|cold|nDrives": {
-       "native": 154,
+       "native": 236,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 154,
-        "2,1": 153,
-        "3,0": 153,
-        "3,1": 153,
-        "3,2": 152
+        "2,0": 236,
+        "2,1": 235,
+        "3,0": 235,
+        "3,1": 235,
+        "3,2": 234
        },
        "b": 1.333333,
        "signedMeanChange": -1.0,
@@ -704344,14 +704333,14 @@
        "flag": null
       },
       "support|era_kW|cold|nDays": {
-       "native": 28,
+       "native": 41,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28,
-        "3,0": 28,
-        "3,1": 28,
-        "3,2": 28
+        "2,0": 41,
+        "2,1": 41,
+        "3,0": 41,
+        "3,1": 41,
+        "3,2": 41
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -704359,14 +704348,14 @@
        "flag": null
       },
       "coverage|nDrivesMaster": {
-       "native": 796,
+       "native": 878,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 796,
-        "2,1": 796,
-        "3,0": 796,
-        "3,1": 796,
-        "3,2": 796
+        "2,0": 878,
+        "2,1": 878,
+        "3,0": 878,
+        "3,1": 878,
+        "3,2": 878
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -704374,14 +704363,14 @@
        "flag": null
       },
       "coverage|nTallied": {
-       "native": 791,
+       "native": 873,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 791,
-        "2,1": 790,
-        "3,0": 790,
-        "3,1": 790,
-        "3,2": 788
+        "2,0": 873,
+        "2,1": 872,
+        "3,0": 872,
+        "3,1": 872,
+        "3,2": 870
        },
        "b": 1.666667,
        "signedMeanChange": -1.2,
@@ -704407,38 +704396,38 @@
      "statusFlips": {},
      "diagnostics": {
       "2,0": {
-       "grossBandSecondsLost": 1310.0,
-       "grossBandSecondsGained": 1185.0,
+       "grossBandSecondsLost": 1500.0,
+       "grossBandSecondsGained": 1355.0,
        "monotonicityViolations": 0,
        "drivesSecondsChangedOver2pct": 1,
        "statusFlips": 0
       },
       "2,1": {
-       "grossBandSecondsLost": 1680.0,
-       "grossBandSecondsGained": 1051.0,
+       "grossBandSecondsLost": 1952.0,
+       "grossBandSecondsGained": 1191.0,
        "monotonicityViolations": 0,
        "drivesSecondsChangedOver2pct": 1,
        "statusFlips": 0
       },
       "3,0": {
-       "grossBandSecondsLost": 2831.0,
-       "grossBandSecondsGained": 1554.0,
+       "grossBandSecondsLost": 3312.0,
+       "grossBandSecondsGained": 1758.0,
        "monotonicityViolations": 0,
-       "drivesSecondsChangedOver2pct": 13,
+       "drivesSecondsChangedOver2pct": 14,
        "statusFlips": 0
       },
       "3,1": {
-       "grossBandSecondsLost": 3089.0,
-       "grossBandSecondsGained": 1362.0,
+       "grossBandSecondsLost": 3691.0,
+       "grossBandSecondsGained": 1569.0,
        "monotonicityViolations": 0,
-       "drivesSecondsChangedOver2pct": 18,
+       "drivesSecondsChangedOver2pct": 22,
        "statusFlips": 0
       },
       "3,2": {
-       "grossBandSecondsLost": 3478.0,
-       "grossBandSecondsGained": 1296.0,
+       "grossBandSecondsLost": 4121.0,
+       "grossBandSecondsGained": 1476.0,
        "monotonicityViolations": 0,
-       "drivesSecondsChangedOver2pct": 33,
+       "drivesSecondsChangedOver2pct": 40,
        "statusFlips": 0
       }
      },
@@ -704472,7 +704461,6 @@
       "cells|cold|66-69|motSidecarPer100km|est",
       "cells|cold|69-72|motSidecarPer100km|est",
       "cells|cold|72-100|motPrimaryPer100km|est",
-      "cells|cold|72-100|motSidecarPer100km|est",
       "cellsByEra|kW|warm|60-63|ppAtMaxShare|est",
       "cellsByEra|kW|warm|63-66|ppAtMaxShare|est",
       "cellsByEra|kW|warm|66-69|ppAtMaxShare|est",
@@ -704498,7 +704486,7 @@
      ]
     },
     "slow": {
-     "nDrives": 426,
+     "nDrives": 433,
      "leaves": {
       "cells|warm|<40|seconds": {
        "native": 0.0,
@@ -706036,23 +706024,23 @@
        "flag": null
       },
       "cells|cold|40-50|seconds": {
-       "native": 2812.0,
+       "native": 3746.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 2812.0,
-        "2,1": 2813.0
+        "2,0": 3747.0,
+        "2,1": 3744.0
        },
-       "b": 0.5,
-       "signedMeanChange": 0.5,
+       "b": 1.5,
+       "signedMeanChange": -0.5,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|40-50|nDrives": {
-       "native": 53,
+       "native": 71,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 53,
-        "2,1": 53
+        "2,0": 71,
+        "2,1": 71
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706060,11 +706048,11 @@
        "flag": null
       },
       "cells|cold|40-50|nDays": {
-       "native": 25,
+       "native": 33,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 25,
-        "2,1": 25
+        "2,0": 33,
+        "2,1": 33
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706124,23 +706112,23 @@
        "flag": false
       },
       "cells|cold|50-55|seconds": {
-       "native": 7853.0,
+       "native": 11361.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 7851.0,
-        "2,1": 7848.0
+        "2,0": 11358.0,
+        "2,1": 11356.0
        },
-       "b": 3.5,
-       "signedMeanChange": -3.5,
+       "b": 4.0,
+       "signedMeanChange": -4.0,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|50-55|nDrives": {
-       "native": 86,
+       "native": 119,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 86,
-        "2,1": 86
+        "2,0": 119,
+        "2,1": 119
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706148,11 +706136,11 @@
        "flag": null
       },
       "cells|cold|50-55|nDays": {
-       "native": 26,
+       "native": 35,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 26,
-        "2,1": 26
+        "2,0": 35,
+        "2,1": 35
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706212,23 +706200,23 @@
        "flag": false
       },
       "cells|cold|55-60|seconds": {
-       "native": 12342.0,
+       "native": 17349.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12338.0,
-        "2,1": 12339.0
+        "2,0": 17344.0,
+        "2,1": 17345.0
        },
-       "b": 3.5,
-       "signedMeanChange": -3.5,
+       "b": 4.5,
+       "signedMeanChange": -4.5,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|55-60|nDrives": {
-       "native": 118,
+       "native": 167,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 118,
-        "2,1": 118
+        "2,0": 167,
+        "2,1": 167
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706236,11 +706224,11 @@
        "flag": null
       },
       "cells|cold|55-60|nDays": {
-       "native": 28,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28
+        "2,0": 40,
+        "2,1": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706248,24 +706236,24 @@
        "flag": null
       },
       "cells|cold|55-60|motPrimaryPerEngineS|est": {
-       "native": 0.000461,
+       "native": 0.000333,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.000462,
-        "2,1": 0.000461
+        "2,0": 0.000333,
+        "2,1": 0.000333
        },
-       "b": 1e-06,
-       "signedMeanChange": 5.000000000000122e-07,
+       "b": 0.0,
+       "signedMeanChange": 0.0,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|55-60|motSidecarPerEngineS|est": {
-       "native": 0.000923,
+       "native": 0.000666,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.000923,
-        "2,1": 0.000923
+        "2,0": 0.000666,
+        "2,1": 0.000666
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706274,49 +706262,49 @@
        "flag": false
       },
       "cells|cold|55-60|motPrimaryPer100km|est": {
-       "native": 2.325337,
+       "native": 1.794652,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 2.325878,
-        "2,1": 2.32545
+        "2,0": 1.79518,
+        "2,1": 1.794697
        },
-       "b": 0.000327,
-       "signedMeanChange": 0.00032699999999974416,
+       "b": 0.000287,
+       "signedMeanChange": 0.00028650000000007836,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|55-60|motSidecarPer100km|est": {
-       "native": 4.650675,
+       "native": 3.589304,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 4.651756,
-        "2,1": 4.6509
+        "2,0": 3.59036,
+        "2,1": 3.589393
        },
-       "b": 0.000653,
-       "signedMeanChange": 0.0006530000000002367,
+       "b": 0.000573,
+       "signedMeanChange": 0.0005725000000000868,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|60-63|seconds": {
-       "native": 12278.0,
+       "native": 16903.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12274.0,
-        "2,1": 12272.0
+        "2,0": 16895.0,
+        "2,1": 16898.0
        },
-       "b": 5.0,
-       "signedMeanChange": -5.0,
+       "b": 6.5,
+       "signedMeanChange": -6.5,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|60-63|nDrives": {
-       "native": 128,
+       "native": 186,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 128,
-        "2,1": 128
+        "2,0": 186,
+        "2,1": 186
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706324,11 +706312,11 @@
        "flag": null
       },
       "cells|cold|60-63|nDays": {
-       "native": 28,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28
+        "2,0": 40,
+        "2,1": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706336,11 +706324,11 @@
        "flag": null
       },
       "cells|cold|60-63|motPrimaryPerEngineS|est": {
-       "native": 0.000365,
+       "native": 0.000396,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.000365,
-        "2,1": 0.000365
+        "2,0": 0.000396,
+        "2,1": 0.000396
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706349,62 +706337,62 @@
        "flag": false
       },
       "cells|cold|60-63|motSidecarPerEngineS|est": {
-       "native": 0.002189,
+       "native": 0.002113,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.002188,
-        "2,1": 0.002189
+        "2,0": 0.002113,
+        "2,1": 0.002112
        },
-       "b": 1e-06,
-       "signedMeanChange": -5.000000000000664e-07,
+       "b": 0.0,
+       "signedMeanChange": -4.999999999998495e-07,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|60-63|motPrimaryPer100km|est": {
-       "native": 1.534108,
+       "native": 1.754195,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 1.53455,
-        "2,1": 1.534295
+        "2,0": 1.754781,
+        "2,1": 1.754493
        },
-       "b": 0.000314,
-       "signedMeanChange": 0.00031449999999999534,
+       "b": 0.000442,
+       "signedMeanChange": 0.00044200000000005346,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|60-63|motSidecarPer100km|est": {
-       "native": 9.20465,
+       "native": 9.355707,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 9.207298,
-        "2,1": 9.205768
+        "2,0": 9.358831,
+        "2,1": 9.357295
        },
-       "b": 0.001883,
-       "signedMeanChange": 0.001882999999999413,
+       "b": 0.002356,
+       "signedMeanChange": 0.0023559999999998027,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|63-66|seconds": {
-       "native": 13744.0,
+       "native": 20278.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 13741.0,
-        "2,1": 13744.0
+        "2,0": 20277.0,
+        "2,1": 20283.0
        },
-       "b": 1.5,
-       "signedMeanChange": -1.5,
+       "b": 3.0,
+       "signedMeanChange": 2.0,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|63-66|nDrives": {
-       "native": 131,
+       "native": 194,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 131,
-        "2,1": 131
+        "2,0": 194,
+        "2,1": 194
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706412,11 +706400,11 @@
        "flag": null
       },
       "cells|cold|63-66|nDays": {
-       "native": 28,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28
+        "2,0": 40,
+        "2,1": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706424,87 +706412,87 @@
        "flag": null
       },
       "cells|cold|63-66|motPrimaryPerEngineS|est": {
-       "native": 0.000344,
+       "native": 0.000221,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.000345,
-        "2,1": 0.000344
+        "2,0": 0.000222,
+        "2,1": 0.000221
        },
        "b": 0.0,
-       "signedMeanChange": 4.99999999999985e-07,
+       "signedMeanChange": 4.999999999999986e-07,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|63-66|motSidecarPerEngineS|est": {
-       "native": 0.003961,
+       "native": 0.0031,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.003964,
-        "2,1": 0.003959
+        "2,0": 0.003101,
+        "2,1": 0.002988
        },
-       "b": 2e-06,
-       "signedMeanChange": 4.999999999996327e-07,
+       "b": 5.6e-05,
+       "signedMeanChange": -5.549999999999978e-05,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|63-66|motPrimaryPer100km|est": {
-       "native": 1.360688,
+       "native": 0.905703,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 1.360706,
-        "2,1": 1.360614
+        "2,0": 0.905724,
+        "2,1": 0.905397
        },
-       "b": 4.6e-05,
-       "signedMeanChange": -2.799999999991698e-05,
+       "b": 0.000163,
+       "signedMeanChange": -0.00014250000000004537,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|63-66|motSidecarPer100km|est": {
-       "native": 15.647914,
+       "native": 12.679835,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 15.648121,
-        "2,1": 15.647057
+        "2,0": 12.680138,
+        "2,1": 12.222864
        },
-       "b": 0.000532,
-       "signedMeanChange": -0.00032500000000013074,
+       "b": 0.228637,
+       "signedMeanChange": -0.22833400000000115,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
-       "flag": false
+       "flag": true
       },
       "cells|cold|66-69|seconds": {
-       "native": 16176.0,
+       "native": 24004.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 16173.0,
-        "2,1": 16167.0
+        "2,0": 23999.0,
+        "2,1": 23987.0
        },
-       "b": 6.0,
-       "signedMeanChange": -6.0,
+       "b": 11.0,
+       "signedMeanChange": -11.0,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|66-69|nDrives": {
-       "native": 135,
+       "native": 203,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 135,
-        "2,1": 135
+        "2,0": 203,
+        "2,1": 202
        },
-       "b": 0.0,
-       "signedMeanChange": 0.0,
+       "b": 0.5,
+       "signedMeanChange": -0.5,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|66-69|nDays": {
-       "native": 29,
+       "native": 42,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 29,
-        "2,1": 29
+        "2,0": 42,
+        "2,1": 42
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706512,11 +706500,11 @@
        "flag": null
       },
       "cells|cold|66-69|motPrimaryPerEngineS|est": {
-       "native": 0.000158,
+       "native": 0.000103,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.000158,
-        "2,1": 0.000158
+        "2,0": 0.000103,
+        "2,1": 0.000103
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706525,62 +706513,62 @@
        "flag": false
       },
       "cells|cold|66-69|motSidecarPerEngineS|est": {
-       "native": 0.004582,
+       "native": 0.00421,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.00459,
-        "2,1": 0.00459
+        "2,0": 0.004216,
+        "2,1": 0.004216
        },
-       "b": 8e-06,
-       "signedMeanChange": 8.000000000000194e-06,
+       "b": 6e-06,
+       "signedMeanChange": 5.999999999999929e-06,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|66-69|motPrimaryPer100km|est": {
-       "native": 0.597874,
+       "native": 0.39924,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 0.597841,
-        "2,1": 0.597879
+        "2,0": 0.39923,
+        "2,1": 0.399377
        },
-       "b": 1.9e-05,
-       "signedMeanChange": -1.4000000000014001e-05,
+       "b": 7.4e-05,
+       "signedMeanChange": 6.349999999999412e-05,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|66-69|motSidecarPer100km|est": {
-       "native": 17.338348,
+       "native": 16.368845,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 17.337398,
-        "2,1": 17.338492
+        "2,0": 16.368418,
+        "2,1": 16.374447
        },
-       "b": 0.000547,
-       "signedMeanChange": -0.0004030000000003753,
+       "b": 0.003015,
+       "signedMeanChange": 0.0025874999999988546,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|69-72|seconds": {
-       "native": 12340.0,
+       "native": 18855.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12342.0,
-        "2,1": 12337.0
+        "2,0": 18852.0,
+        "2,1": 18843.0
        },
-       "b": 2.5,
-       "signedMeanChange": -0.5,
+       "b": 7.5,
+       "signedMeanChange": -7.5,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|69-72|nDrives": {
-       "native": 132,
+       "native": 201,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 132,
-        "2,1": 132
+        "2,0": 201,
+        "2,1": 201
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706588,11 +706576,11 @@
        "flag": null
       },
       "cells|cold|69-72|nDays": {
-       "native": 28,
+       "native": 41,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28
+        "2,0": 41,
+        "2,1": 41
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706613,14 +706601,14 @@
        "flag": false
       },
       "cells|cold|69-72|motSidecarPerEngineS|est": {
-       "native": 0.004681,
+       "native": 0.005179,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.004681,
-        "2,1": 0.004681
+        "2,0": 0.005178,
+        "2,1": 0.005178
        },
-       "b": 0.0,
-       "signedMeanChange": 0.0,
+       "b": 1e-06,
+       "signedMeanChange": -9.999999999992654e-07,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
@@ -706639,36 +706627,36 @@
        "flag": false
       },
       "cells|cold|69-72|motSidecarPer100km|est": {
-       "native": 18.070954,
+       "native": 20.152807,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 18.071004,
-        "2,1": 18.070147
+        "2,0": 20.149348,
+        "2,1": 20.149761
        },
-       "b": 0.000428,
-       "signedMeanChange": -0.0003785000000018357,
+       "b": 0.003252,
+       "signedMeanChange": -0.0032524999999985482,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|72-100|seconds": {
-       "native": 40615.0,
+       "native": 67502.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 40615.0,
-        "2,1": 40614.0
+        "2,0": 67414.0,
+        "2,1": 67405.0
        },
-       "b": 0.5,
-       "signedMeanChange": -0.5,
+       "b": 92.5,
+       "signedMeanChange": -92.5,
        "supportLostIn": [],
        "flag": null
       },
       "cells|cold|72-100|nDrives": {
-       "native": 115,
+       "native": 181,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 115,
-        "2,1": 115
+        "2,0": 181,
+        "2,1": 181
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706676,11 +706664,11 @@
        "flag": null
       },
       "cells|cold|72-100|nDays": {
-       "native": 27,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27
+        "2,0": 40,
+        "2,1": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -706688,53 +706676,53 @@
        "flag": null
       },
       "cells|cold|72-100|motPrimaryPerEngineS|est": {
-       "native": 0.023698,
+       "native": 0.025011,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.023698,
-        "2,1": 0.023699
+        "2,0": 0.025056,
+        "2,1": 0.025033
        },
-       "b": 1e-06,
-       "signedMeanChange": 5.000000000005e-07,
+       "b": 3.4e-05,
+       "signedMeanChange": 3.350000000000054e-05,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|72-100|motSidecarPerEngineS|est": {
-       "native": 0.053238,
+       "native": 0.052719,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.053238,
-        "2,1": 0.05324
+        "2,0": 0.052963,
+        "2,1": 0.05262
        },
-       "b": 1e-06,
-       "signedMeanChange": 1.000000000001e-06,
+       "b": 0.000172,
+       "signedMeanChange": 7.249999999999965e-05,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|72-100|motPrimaryPer100km|est": {
-       "native": 318.511355,
+       "native": 354.823233,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 318.501362,
-        "2,1": 318.516351
+        "2,0": 354.895421,
+        "2,1": 354.514934
        },
-       "b": 0.007495,
-       "signedMeanChange": -0.0024985000000015134,
+       "b": 0.190244,
+       "signedMeanChange": -0.1180555000000254,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cells|cold|72-100|motSidecarPer100km|est": {
-       "native": 715.521075,
+       "native": 747.911717,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 715.498627,
-        "2,1": 715.5323
+        "2,0": 750.151497,
+        "2,1": 745.211961
        },
-       "b": 0.016836,
-       "signedMeanChange": -0.005611499999986336,
+       "b": 2.469768,
+       "signedMeanChange": -0.22998799999999164,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
@@ -708817,23 +708805,23 @@
        "flag": null
       },
       "cellsByEra|kW|cold|40-50|seconds": {
-       "native": 2762.0,
+       "native": 3696.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 2762.0,
-        "2,1": 2762.0
+        "2,0": 3697.0,
+        "2,1": 3693.0
        },
-       "b": 0.0,
-       "signedMeanChange": 0.0,
+       "b": 2.0,
+       "signedMeanChange": -1.0,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|40-50|nDrives": {
-       "native": 52,
+       "native": 70,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 52,
-        "2,1": 52
+        "2,0": 70,
+        "2,1": 70
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -708841,11 +708829,11 @@
        "flag": null
       },
       "cellsByEra|kW|cold|40-50|nDays": {
-       "native": 24,
+       "native": 32,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 24,
-        "2,1": 24
+        "2,0": 32,
+        "2,1": 32
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -708853,36 +708841,36 @@
        "flag": null
       },
       "cellsByEra|kW|cold|40-50|ppAtMaxShare|est": {
-       "native": 0.607182,
+       "native": 0.58006,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.602494,
-        "2,1": 0.602574
+        "2,0": 0.574719,
+        "2,1": 0.574959
        },
-       "b": 0.004648,
-       "signedMeanChange": -0.0046479999999999855,
+       "b": 0.005221,
+       "signedMeanChange": -0.005221000000000031,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|50-55|seconds": {
-       "native": 7762.0,
+       "native": 11270.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 7762.0,
-        "2,1": 7759.0
+        "2,0": 11269.0,
+        "2,1": 11267.0
        },
-       "b": 1.5,
-       "signedMeanChange": -1.5,
+       "b": 2.0,
+       "signedMeanChange": -2.0,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|50-55|nDrives": {
-       "native": 85,
+       "native": 118,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 85,
-        "2,1": 85
+        "2,0": 118,
+        "2,1": 118
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -708890,11 +708878,11 @@
        "flag": null
       },
       "cellsByEra|kW|cold|50-55|nDays": {
-       "native": 25,
+       "native": 34,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 25,
-        "2,1": 25
+        "2,0": 34,
+        "2,1": 34
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -708902,36 +708890,36 @@
        "flag": null
       },
       "cellsByEra|kW|cold|50-55|ppAtMaxShare|est": {
-       "native": 0.647771,
+       "native": 0.612334,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.644607,
-        "2,1": 0.648775
+        "2,0": 0.606044,
+        "2,1": 0.608995
        },
-       "b": 0.002084,
-       "signedMeanChange": -0.0010799999999999699,
+       "b": 0.004815,
+       "signedMeanChange": -0.004814500000000055,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|55-60|seconds": {
-       "native": 12087.0,
+       "native": 17094.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12088.0,
-        "2,1": 12085.0
+        "2,0": 17094.0,
+        "2,1": 17091.0
        },
        "b": 1.5,
-       "signedMeanChange": -0.5,
+       "signedMeanChange": -1.5,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|55-60|nDrives": {
-       "native": 116,
+       "native": 165,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 116,
-        "2,1": 116
+        "2,0": 165,
+        "2,1": 165
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -708939,11 +708927,11 @@
        "flag": null
       },
       "cellsByEra|kW|cold|55-60|nDays": {
-       "native": 27,
+       "native": 39,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27
+        "2,0": 39,
+        "2,1": 39
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -708951,36 +708939,36 @@
        "flag": null
       },
       "cellsByEra|kW|cold|55-60|ppAtMaxShare|est": {
-       "native": 0.527231,
+       "native": 0.501668,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.530684,
-        "2,1": 0.530409
+        "2,0": 0.502499,
+        "2,1": 0.502233
        },
-       "b": 0.003316,
-       "signedMeanChange": 0.0033155000000000268,
+       "b": 0.000698,
+       "signedMeanChange": 0.0006980000000000319,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|60-63|seconds": {
-       "native": 12170.0,
+       "native": 16795.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12163.0,
-        "2,1": 12167.0
+        "2,0": 16784.0,
+        "2,1": 16793.0
        },
-       "b": 5.0,
-       "signedMeanChange": -5.0,
+       "b": 6.5,
+       "signedMeanChange": -6.5,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|60-63|nDrives": {
-       "native": 126,
+       "native": 184,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 126,
-        "2,1": 126
+        "2,0": 184,
+        "2,1": 184
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -708988,11 +708976,11 @@
        "flag": null
       },
       "cellsByEra|kW|cold|60-63|nDays": {
-       "native": 27,
+       "native": 39,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27
+        "2,0": 39,
+        "2,1": 39
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -709000,36 +708988,36 @@
        "flag": null
       },
       "cellsByEra|kW|cold|60-63|ppAtMaxShare|est": {
-       "native": 0.553683,
+       "native": 0.516231,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.556741,
-        "2,1": 0.556374
+        "2,0": 0.516836,
+        "2,1": 0.517387
        },
-       "b": 0.002875,
-       "signedMeanChange": 0.002874500000000002,
+       "b": 0.000881,
+       "signedMeanChange": 0.0008805000000000063,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|63-66|seconds": {
-       "native": 13669.0,
+       "native": 20203.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 13668.0,
-        "2,1": 13670.0
+        "2,0": 20204.0,
+        "2,1": 20209.0
        },
-       "b": 1.0,
-       "signedMeanChange": 0.0,
+       "b": 3.5,
+       "signedMeanChange": 3.5,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|63-66|nDrives": {
-       "native": 129,
+       "native": 192,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 129,
-        "2,1": 129
+        "2,0": 192,
+        "2,1": 192
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -709037,11 +709025,11 @@
        "flag": null
       },
       "cellsByEra|kW|cold|63-66|nDays": {
-       "native": 27,
+       "native": 39,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27
+        "2,0": 39,
+        "2,1": 39
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -709049,48 +709037,48 @@
        "flag": null
       },
       "cellsByEra|kW|cold|63-66|ppAtMaxShare|est": {
-       "native": 0.490819,
+       "native": 0.455823,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.492981,
-        "2,1": 0.491667
+        "2,0": 0.458337,
+        "2,1": 0.457003
        },
-       "b": 0.001505,
-       "signedMeanChange": 0.0015050000000000063,
+       "b": 0.001847,
+       "signedMeanChange": 0.0018470000000000153,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|66-69|seconds": {
-       "native": 16111.0,
+       "native": 23939.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 16106.0,
-        "2,1": 16102.0
+        "2,0": 23932.0,
+        "2,1": 23922.0
        },
-       "b": 7.0,
-       "signedMeanChange": -7.0,
+       "b": 12.0,
+       "signedMeanChange": -12.0,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|66-69|nDrives": {
-       "native": 134,
+       "native": 202,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 134,
-        "2,1": 134
+        "2,0": 202,
+        "2,1": 201
        },
-       "b": 0.0,
-       "signedMeanChange": 0.0,
+       "b": 0.5,
+       "signedMeanChange": -0.5,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|66-69|nDays": {
-       "native": 28,
+       "native": 41,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28
+        "2,0": 41,
+        "2,1": 41
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -709098,36 +709086,36 @@
        "flag": null
       },
       "cellsByEra|kW|cold|66-69|ppAtMaxShare|est": {
-       "native": 0.409176,
+       "native": 0.363139,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.411064,
-        "2,1": 0.411783
+        "2,0": 0.36559,
+        "2,1": 0.365928
        },
-       "b": 0.002248,
-       "signedMeanChange": 0.0022475000000000134,
+       "b": 0.00262,
+       "signedMeanChange": 0.002620000000000011,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|69-72|seconds": {
-       "native": 12325.0,
+       "native": 18840.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 12327.0,
-        "2,1": 12324.0
+        "2,0": 18837.0,
+        "2,1": 18830.0
        },
-       "b": 1.5,
-       "signedMeanChange": 0.5,
+       "b": 6.5,
+       "signedMeanChange": -6.5,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|69-72|nDrives": {
-       "native": 131,
+       "native": 200,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 131,
-        "2,1": 131
+        "2,0": 200,
+        "2,1": 200
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -709135,11 +709123,11 @@
        "flag": null
       },
       "cellsByEra|kW|cold|69-72|nDays": {
-       "native": 27,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27
+        "2,0": 40,
+        "2,1": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -709147,36 +709135,36 @@
        "flag": null
       },
       "cellsByEra|kW|cold|69-72|ppAtMaxShare|est": {
-       "native": 0.245112,
+       "native": 0.213997,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.24551,
-        "2,1": 0.24557
+        "2,0": 0.215025,
+        "2,1": 0.215404
        },
-       "b": 0.000428,
-       "signedMeanChange": 0.0004280000000000117,
+       "b": 0.001218,
+       "signedMeanChange": 0.0012175000000000102,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
       },
       "cellsByEra|kW|cold|72-100|seconds": {
-       "native": 40615.0,
+       "native": 67502.0,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 40615.0,
-        "2,1": 40614.0
+        "2,0": 67414.0,
+        "2,1": 67405.0
        },
-       "b": 0.5,
-       "signedMeanChange": -0.5,
+       "b": 92.5,
+       "signedMeanChange": -92.5,
        "supportLostIn": [],
        "flag": null
       },
       "cellsByEra|kW|cold|72-100|nDrives": {
-       "native": 115,
+       "native": 181,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 115,
-        "2,1": 115
+        "2,0": 181,
+        "2,1": 181
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -709184,11 +709172,11 @@
        "flag": null
       },
       "cellsByEra|kW|cold|72-100|nDays": {
-       "native": 27,
+       "native": 40,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 27,
-        "2,1": 27
+        "2,0": 40,
+        "2,1": 40
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -709196,14 +709184,14 @@
        "flag": null
       },
       "cellsByEra|kW|cold|72-100|ppAtMaxShare|est": {
-       "native": 0.0163,
+       "native": 0.016356,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.016311,
-        "2,1": 0.016313
+        "2,0": 0.016482,
+        "2,1": 0.016488
        },
-       "b": 1.2e-05,
-       "signedMeanChange": 1.2000000000001593e-05,
+       "b": 0.000129,
+       "signedMeanChange": 0.00012900000000000064,
        "supportLostIn": [],
        "thinnedOutsideNativeCi95": [],
        "flag": false
@@ -709221,38 +709209,38 @@
        "flag": null
       },
       "contrast|shoulder|motPrimaryPerEngineS|est|shoulder": {
-       "native": 0.00518,
+       "native": 0.006664,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.005151,
-        "2,1": 0.00517
+        "2,0": 0.006638,
+        "2,1": 0.006643
        },
-       "b": 1.9e-05,
-       "signedMeanChange": -1.9499999999999552e-05,
+       "b": 2.4e-05,
+       "signedMeanChange": -2.3500000000000083e-05,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|shoulder|motPrimaryPerEngineS|est|warm": {
-       "native": 0.020891,
+       "native": 0.027043,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.020393,
-        "2,1": 0.021093
+        "2,0": 0.02637,
+        "2,1": 0.027261
        },
-       "b": 0.00035,
-       "signedMeanChange": -0.00014799999999999883,
+       "b": 0.000445,
+       "signedMeanChange": -0.00022750000000000027,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|shoulder|motPrimaryPerEngineS|diff": {
-       "native": -0.015711,
+       "native": -0.02038,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -0.015243,
-        "2,1": -0.015923
+        "2,0": -0.019732,
+        "2,1": -0.020618
        },
-       "b": 0.00034,
-       "signedMeanChange": 0.00012799999999999964,
+       "b": 0.000443,
+       "signedMeanChange": 0.00020499999999999859,
        "supportLostIn": [],
        "flag": false
       },
@@ -709269,38 +709257,38 @@
        "flag": null
       },
       "contrast|shoulder|motSidecarPerEngineS|est|shoulder": {
-       "native": 0.012251,
+       "native": 0.014531,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.011887,
-        "2,1": 0.012592
+        "2,0": 0.014077,
+        "2,1": 0.014954
        },
-       "b": 0.000353,
-       "signedMeanChange": -1.1499999999999358e-05,
+       "b": 0.000439,
+       "signedMeanChange": -1.5500000000000756e-05,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|shoulder|motSidecarPerEngineS|est|warm": {
-       "native": 0.029098,
+       "native": 0.036467,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.028196,
-        "2,1": 0.030302
+        "2,0": 0.035307,
+        "2,1": 0.037704
        },
-       "b": 0.001053,
-       "signedMeanChange": 0.0001510000000000001,
+       "b": 0.001199,
+       "signedMeanChange": 3.850000000000034e-05,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|shoulder|motSidecarPerEngineS|diff": {
-       "native": -0.016847,
+       "native": -0.021936,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -0.016309,
-        "2,1": -0.01771
+        "2,0": -0.02123,
+        "2,1": -0.02275
        },
-       "b": 0.0007,
-       "signedMeanChange": -0.00016249999999999945,
+       "b": 0.00076,
+       "signedMeanChange": -5.3999999999998494e-05,
        "supportLostIn": [],
        "flag": false
       },
@@ -709317,38 +709305,38 @@
        "flag": null
       },
       "contrast|shoulder|motPrimaryPer100km|est|shoulder": {
-       "native": 18.350175,
+       "native": 20.060111,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 18.173806,
-        "2,1": 18.27022
+        "2,0": 19.898195,
+        "2,1": 19.979569
        },
-       "b": 0.128162,
-       "signedMeanChange": -0.12816200000000144,
+       "b": 0.121229,
+       "signedMeanChange": -0.12122899999999781,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|shoulder|motPrimaryPer100km|est|warm": {
-       "native": 20.121284,
+       "native": 21.987173,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 19.505704,
-        "2,1": 20.206314
+        "2,0": 21.32541,
+        "2,1": 22.075855
        },
-       "b": 0.350305,
-       "signedMeanChange": -0.26527499999999904,
+       "b": 0.375222,
+       "signedMeanChange": -0.2865404999999974,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|shoulder|motPrimaryPer100km|diff": {
-       "native": -1.771109,
+       "native": -1.927062,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -1.331898,
-        "2,1": -1.936094
+        "2,0": -1.427215,
+        "2,1": -2.096286
        },
-       "b": 0.302098,
-       "signedMeanChange": 0.13711300000000004,
+       "b": 0.334536,
+       "signedMeanChange": 0.16531150000000006,
        "supportLostIn": [],
        "flag": true
       },
@@ -709365,38 +709353,38 @@
        "flag": null
       },
       "contrast|shoulder|motSidecarPer100km|est|shoulder": {
-       "native": 43.791467,
+       "native": 46.490782,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 42.419386,
-        "2,1": 44.89689
+        "2,0": 45.03158,
+        "2,1": 47.710209
        },
-       "b": 1.238752,
-       "signedMeanChange": -0.13332899999999626,
+       "b": 1.339315,
+       "signedMeanChange": -0.11988750000000437,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|shoulder|motSidecarPer100km|est|warm": {
-       "native": 35.09886,
+       "native": 37.297361,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 33.80521,
-        "2,1": 37.656058
+        "2,0": 35.935413,
+        "2,1": 39.854534
        },
-       "b": 1.925424,
-       "signedMeanChange": 0.6317740000000001,
+       "b": 1.959561,
+       "signedMeanChange": 0.5976124999999968,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|shoulder|motSidecarPer100km|diff": {
-       "native": 8.692607,
+       "native": 9.193421,
        "kind": "contrast",
        "perVariant": {
-        "2,0": 8.614176,
-        "2,1": 7.240832
+        "2,0": 9.096167,
+        "2,1": 7.855675
        },
-       "b": 0.765103,
-       "signedMeanChange": -0.7651030000000003,
+       "b": 0.7175,
+       "signedMeanChange": -0.7175000000000011,
        "supportLostIn": [],
        "flag": true
       },
@@ -709413,38 +709401,38 @@
        "flag": null
       },
       "contrast|cold|motPrimaryPerEngineS|est|cold": {
-       "native": 0.002964,
+       "native": 0.003924,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.002987,
-        "2,1": 0.002988
+        "2,0": 0.003959,
+        "2,1": 0.003955
        },
-       "b": 2.4e-05,
-       "signedMeanChange": 2.3500000000000083e-05,
+       "b": 3.3e-05,
+       "signedMeanChange": 3.299999999999961e-05,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motPrimaryPerEngineS|est|warm": {
-       "native": 0.020891,
+       "native": 0.027043,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.020393,
-        "2,1": 0.021093
+        "2,0": 0.02637,
+        "2,1": 0.027261
        },
-       "b": 0.00035,
-       "signedMeanChange": -0.00014799999999999883,
+       "b": 0.000445,
+       "signedMeanChange": -0.00022750000000000027,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motPrimaryPerEngineS|diff": {
-       "native": -0.017927,
+       "native": -0.023119,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -0.017406,
-        "2,1": -0.018105
+        "2,0": -0.022412,
+        "2,1": -0.023305
        },
-       "b": 0.000349,
-       "signedMeanChange": 0.00017149999999999804,
+       "b": 0.000446,
+       "signedMeanChange": 0.0002605000000000003,
        "supportLostIn": [],
        "flag": false
       },
@@ -709461,38 +709449,38 @@
        "flag": null
       },
       "contrast|cold|motSidecarPerEngineS|est|cold": {
-       "native": 0.008543,
+       "native": 0.009977,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.008599,
-        "2,1": 0.008598
+        "2,0": 0.010075,
+        "2,1": 0.01
        },
-       "b": 5.5e-05,
-       "signedMeanChange": 5.5499999999999994e-05,
+       "b": 6.1e-05,
+       "signedMeanChange": 6.050000000000066e-05,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motSidecarPerEngineS|est|warm": {
-       "native": 0.029098,
+       "native": 0.036467,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.028196,
-        "2,1": 0.030302
+        "2,0": 0.035307,
+        "2,1": 0.037704
        },
-       "b": 0.001053,
-       "signedMeanChange": 0.0001510000000000001,
+       "b": 0.001199,
+       "signedMeanChange": 3.850000000000034e-05,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motSidecarPerEngineS|diff": {
-       "native": -0.020555,
+       "native": -0.026491,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -0.019597,
-        "2,1": -0.021704
+        "2,0": -0.025232,
+        "2,1": -0.027704
        },
-       "b": 0.001054,
-       "signedMeanChange": -9.55000000000001e-05,
+       "b": 0.001236,
+       "signedMeanChange": 2.300000000000045e-05,
        "supportLostIn": [],
        "flag": false
       },
@@ -709509,38 +709497,38 @@
        "flag": null
       },
       "contrast|cold|motPrimaryPer100km|est|cold": {
-       "native": 23.988922,
+       "native": 28.915252,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 24.036536,
-        "2,1": 24.092073
+        "2,0": 28.996945,
+        "2,1": 29.026289
        },
-       "b": 0.075383,
-       "signedMeanChange": 0.07538250000000168,
+       "b": 0.096365,
+       "signedMeanChange": 0.09636500000000048,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motPrimaryPer100km|est|warm": {
-       "native": 20.121284,
+       "native": 21.987173,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 19.505704,
-        "2,1": 20.206314
+        "2,0": 21.32541,
+        "2,1": 22.075855
        },
-       "b": 0.350305,
-       "signedMeanChange": -0.26527499999999904,
+       "b": 0.375222,
+       "signedMeanChange": -0.2865404999999974,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|cold|motPrimaryPer100km|diff": {
-       "native": 3.867637,
+       "native": 6.928079,
        "kind": "contrast",
        "perVariant": {
-        "2,0": 4.530832,
-        "2,1": 3.885759
+        "2,0": 7.671535,
+        "2,1": 6.950434
        },
-       "b": 0.340658,
-       "signedMeanChange": 0.3406585,
+       "b": 0.382905,
+       "signedMeanChange": 0.3829054999999997,
        "supportLostIn": [],
        "flag": true
       },
@@ -709557,38 +709545,38 @@
        "flag": null
       },
       "contrast|cold|motSidecarPer100km|est|cold": {
-       "native": 63.163292,
+       "native": 69.92923,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 63.285578,
-        "2,1": 63.40748
+        "2,0": 70.281005,
+        "2,1": 69.909528
        },
-       "b": 0.183237,
-       "signedMeanChange": 0.18323700000000187,
+       "b": 0.185738,
+       "signedMeanChange": 0.16603649999998993,
        "supportLostIn": [],
        "flag": false
       },
       "contrast|cold|motSidecarPer100km|est|warm": {
-       "native": 35.09886,
+       "native": 37.297361,
        "kind": "rate100",
        "perVariant": {
-        "2,0": 33.80521,
-        "2,1": 37.656058
+        "2,0": 35.935413,
+        "2,1": 39.854534
        },
-       "b": 1.925424,
-       "signedMeanChange": 0.6317740000000001,
+       "b": 1.959561,
+       "signedMeanChange": 0.5976124999999968,
        "supportLostIn": [],
        "flag": true
       },
       "contrast|cold|motSidecarPer100km|diff": {
-       "native": 28.064432,
+       "native": 32.631868,
        "kind": "contrast",
        "perVariant": {
-        "2,0": 29.480368,
-        "2,1": 25.751422
+        "2,0": 34.345592,
+        "2,1": 30.054994
        },
-       "b": 1.864473,
-       "signedMeanChange": -0.44853699999999996,
+       "b": 2.145299,
+       "signedMeanChange": -0.43157499999999516,
        "supportLostIn": [],
        "flag": true
       },
@@ -709641,98 +709629,98 @@
        "flag": false
       },
       "contrastByEra|kW|shoulder|ppAtMaxShare|referenceMassCovered": {
-       "native": 0.7886,
+       "native": 0.749,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 0.7765,
-        "2,1": 0.7765
+        "2,0": 0.737,
+        "2,1": 0.737
        },
-       "b": 0.0121,
-       "signedMeanChange": -0.0121,
+       "b": 0.012,
+       "signedMeanChange": -0.01200000000000001,
        "supportLostIn": [],
        "flag": null
       },
       "contrastByEra|kW|shoulder|ppAtMaxShare|est|shoulder": {
-       "native": 0.805711,
+       "native": 0.803422,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.791151,
-        "2,1": 0.791095
+        "2,0": 0.788497,
+        "2,1": 0.788471
        },
-       "b": 0.014588,
-       "signedMeanChange": -0.014587999999999934,
+       "b": 0.014938,
+       "signedMeanChange": -0.014937999999999951,
        "supportLostIn": [],
        "flag": true
       },
       "contrastByEra|kW|shoulder|ppAtMaxShare|est|warm": {
-       "native": 0.791772,
+       "native": 0.790284,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.768408,
-        "2,1": 0.766386
+        "2,0": 0.76635,
+        "2,1": 0.764298
        },
-       "b": 0.024375,
-       "signedMeanChange": -0.024375000000000036,
+       "b": 0.02496,
+       "signedMeanChange": -0.024959999999999982,
        "supportLostIn": [],
        "flag": true
       },
       "contrastByEra|kW|shoulder|ppAtMaxShare|diff": {
-       "native": 0.013939,
+       "native": 0.013137,
        "kind": "contrast",
        "perVariant": {
-        "2,0": 0.022743,
-        "2,1": 0.024709
+        "2,0": 0.022147,
+        "2,1": 0.024174
        },
-       "b": 0.009787,
-       "signedMeanChange": 0.009786999999999999,
+       "b": 0.010024,
+       "signedMeanChange": 0.010023500000000001,
        "supportLostIn": [],
        "flag": true
       },
       "contrastByEra|kW|cold|ppAtMaxShare|referenceMassCovered": {
-       "native": 0.7886,
+       "native": 0.749,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 0.7765,
-        "2,1": 0.7765
+        "2,0": 0.737,
+        "2,1": 0.737
        },
-       "b": 0.0121,
-       "signedMeanChange": -0.0121,
+       "b": 0.012,
+       "signedMeanChange": -0.01200000000000001,
        "supportLostIn": [],
        "flag": null
       },
       "contrastByEra|kW|cold|ppAtMaxShare|est|cold": {
-       "native": 0.474154,
+       "native": 0.436778,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.476093,
-        "2,1": 0.47622
+        "2,0": 0.437496,
+        "2,1": 0.43771
        },
-       "b": 0.002002,
-       "signedMeanChange": 0.0020024999999999626,
+       "b": 0.000825,
+       "signedMeanChange": 0.0008249999999999924,
        "supportLostIn": [],
        "flag": false
       },
       "contrastByEra|kW|cold|ppAtMaxShare|est|warm": {
-       "native": 0.791772,
+       "native": 0.790284,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.768408,
-        "2,1": 0.766386
+        "2,0": 0.76635,
+        "2,1": 0.764298
        },
-       "b": 0.024375,
-       "signedMeanChange": -0.024375000000000036,
+       "b": 0.02496,
+       "signedMeanChange": -0.024959999999999982,
        "supportLostIn": [],
        "flag": true
       },
       "contrastByEra|kW|cold|ppAtMaxShare|diff": {
-       "native": -0.317618,
+       "native": -0.353506,
        "kind": "contrast",
        "perVariant": {
-        "2,0": -0.292315,
-        "2,1": -0.290167
+        "2,0": -0.328853,
+        "2,1": -0.326588
        },
-       "b": 0.026377,
-       "signedMeanChange": 0.02637700000000001,
+       "b": 0.025785,
+       "signedMeanChange": 0.02578549999999999,
        "supportLostIn": [],
        "flag": true
       },
@@ -709773,14 +709761,14 @@
        "flag": false
       },
       "rawContrast|primaryPerEngineS|cold|est|cold": {
-       "native": 0.010435,
+       "native": 0.01195,
        "kind": "ratio",
        "perVariant": {
-        "2,0": 0.01044,
-        "2,1": 0.010438
+        "2,0": 0.011964,
+        "2,1": 0.011951
        },
-       "b": 4e-06,
-       "signedMeanChange": 3.9999999999996635e-06,
+       "b": 7e-06,
+       "signedMeanChange": 7.499999999999694e-06,
        "supportLostIn": [],
        "flag": false
       },
@@ -709797,26 +709785,26 @@
        "flag": false
       },
       "rawContrast|primaryPerEngineS|cold|diff": {
-       "native": 0.004814,
+       "native": 0.006329,
        "kind": "contrast",
        "perVariant": {
-        "2,0": 0.00498,
-        "2,1": 0.004768
+        "2,0": 0.006504,
+        "2,1": 0.006281
        },
-       "b": 0.000106,
-       "signedMeanChange": 6.000000000000016e-05,
+       "b": 0.000112,
+       "signedMeanChange": 6.349999999999975e-05,
        "supportLostIn": [],
        "flag": false
       },
       "bandContribution|byClass|shoulder|contributionByBand|40-50": {
-       "native": 2.4e-05,
+       "native": 2.3e-05,
        "kind": "supportOnly",
        "perVariant": {
         "2,0": 0.0,
-        "2,1": 3.5e-05
+        "2,1": 3.4e-05
        },
        "b": 1.7e-05,
-       "signedMeanChange": -6.500000000000002e-06,
+       "signedMeanChange": -6e-06,
        "supportLostIn": [],
        "flag": null
       },
@@ -709833,14 +709821,14 @@
        "flag": null
       },
       "bandContribution|byClass|shoulder|contributionByBand|55-60": {
-       "native": -5.6e-05,
+       "native": -5.3e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -6.1e-05,
-        "2,1": -4.5e-05
+        "2,0": -5.8e-05,
+        "2,1": -4.2e-05
        },
        "b": 8e-06,
-       "signedMeanChange": 2.9999999999999984e-06,
+       "signedMeanChange": 3.0000000000000018e-06,
        "supportLostIn": [],
        "flag": null
       },
@@ -709849,82 +709837,82 @@
        "kind": "supportOnly",
        "perVariant": {
         "2,0": -6e-06,
-        "2,1": -2.3e-05
+        "2,1": -2.2e-05
        },
-       "b": 1.5e-05,
-       "signedMeanChange": -1.45e-05,
+       "b": 1.4e-05,
+       "signedMeanChange": -1.4e-05,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|contributionByBand|63-66": {
-       "native": -5.4e-05,
+       "native": -5.2e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -7.5e-05,
-        "2,1": -4.8e-05
+        "2,0": -7.2e-05,
+        "2,1": -4.6e-05
        },
        "b": 1.3e-05,
-       "signedMeanChange": -7.499999999999999e-06,
+       "signedMeanChange": -7.000000000000004e-06,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|contributionByBand|66-69": {
-       "native": -1.3e-05,
+       "native": -1.2e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -9e-06,
+        "2,0": -8e-06,
         "2,1": -2.1e-05
        },
        "b": 6e-06,
-       "signedMeanChange": -2.0000000000000003e-06,
+       "signedMeanChange": -2.499999999999999e-06,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|contributionByBand|69-72": {
-       "native": 2.5e-05,
+       "native": 2.4e-05,
        "kind": "supportOnly",
        "perVariant": {
         "2,0": 1.1e-05,
         "2,1": 4e-06
        },
-       "b": 1.8e-05,
-       "signedMeanChange": -1.7500000000000002e-05,
+       "b": 1.7e-05,
+       "signedMeanChange": -1.65e-05,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|contributionByBand|72-100": {
-       "native": -0.015636,
+       "native": -0.020309,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -0.015115,
-        "2,1": -0.01581
+        "2,0": -0.019611,
+        "2,1": -0.02051
        },
-       "b": 0.000348,
-       "signedMeanChange": 0.00017350000000000004,
+       "b": 0.00045,
+       "signedMeanChange": 0.00024850000000000046,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|total": {
-       "native": -0.015711,
+       "native": -0.02038,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -0.015243,
-        "2,1": -0.015922
+        "2,0": -0.019732,
+        "2,1": -0.020617
        },
-       "b": 0.000339,
-       "signedMeanChange": 0.00012850000000000014,
+       "b": 0.000443,
+       "signedMeanChange": 0.00020549999999999909,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|shoulder|band72to100Share": {
-       "native": 0.9952,
+       "native": 0.9965,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 0.9916,
-        "2,1": 0.993
+        "2,0": 0.9939,
+        "2,1": 0.9948
        },
-       "b": 0.0029,
-       "signedMeanChange": -0.002899999999999958,
+       "b": 0.00215,
+       "signedMeanChange": -0.0021500000000000408,
        "supportLostIn": [],
        "flag": null
       },
@@ -709941,62 +709929,62 @@
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|50-55": {
-       "native": -1.3e-05,
+       "native": -1.2e-05,
        "kind": "supportOnly",
        "perVariant": {
         "2,0": 0.0,
-        "2,1": -2.6e-05
+        "2,1": -2.5e-05
        },
        "b": 1.3e-05,
-       "signedMeanChange": 0.0,
+       "signedMeanChange": -5.000000000000003e-07,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|55-60": {
-       "native": 3e-06,
+       "native": -1.3e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -2e-06,
-        "2,1": 1.4e-05
+        "2,0": -1.8e-05,
+        "2,1": -2e-06
        },
        "b": 8e-06,
-       "signedMeanChange": 3e-06,
+       "signedMeanChange": 2.9999999999999992e-06,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|60-63": {
-       "native": -2.4e-05,
+       "native": -1.7e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -1.8e-05,
-        "2,1": -6.1e-05
+        "2,0": -1.1e-05,
+        "2,1": -5.1e-05
        },
-       "b": 2.2e-05,
-       "signedMeanChange": -1.5499999999999997e-05,
+       "b": 2e-05,
+       "signedMeanChange": -1.4e-05,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|63-66": {
-       "native": 4e-06,
+       "native": -2.1e-05,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -1.7e-05,
-        "2,1": 2.3e-05
+        "2,0": -4.1e-05,
+        "2,1": -2e-06
        },
-       "b": 2e-05,
-       "signedMeanChange": -9.99999999999999e-07,
+       "b": 1.9e-05,
+       "signedMeanChange": -5.00000000000002e-07,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|66-69": {
-       "native": 1.1e-05,
+       "native": 3e-06,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 1.5e-05,
-        "2,1": 2e-06
+        "2,0": 7e-06,
+        "2,1": -6e-06
        },
        "b": 7e-06,
-       "signedMeanChange": -2.4999999999999998e-06,
+       "signedMeanChange": -2.5e-06,
        "supportLostIn": [],
        "flag": null
       },
@@ -710013,38 +710001,38 @@
        "flag": null
       },
       "bandContribution|byClass|cold|contributionByBand|72-100": {
-       "native": -0.017898,
+       "native": -0.02305,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -0.017384,
-        "2,1": -0.018037
+        "2,0": -0.02235,
+        "2,1": -0.023199
        },
-       "b": 0.000327,
-       "signedMeanChange": 0.00018750000000000017,
+       "b": 0.000425,
+       "signedMeanChange": 0.00027550000000000144,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|total": {
-       "native": -0.017926,
+       "native": -0.023119,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": -0.017406,
-        "2,1": -0.018104
+        "2,0": -0.022413,
+        "2,1": -0.023304
        },
-       "b": 0.000349,
-       "signedMeanChange": 0.000171000000000001,
+       "b": 0.000445,
+       "signedMeanChange": 0.00026050000000000205,
        "supportLostIn": [],
        "flag": null
       },
       "bandContribution|byClass|cold|band72to100Share": {
-       "native": 0.9984,
+       "native": 0.997,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 0.9987,
-        "2,1": 0.9963
+        "2,0": 0.9972,
+        "2,1": 0.9955
        },
-       "b": 0.0012,
-       "signedMeanChange": -0.0008999999999999564,
+       "b": 0.00085,
+       "signedMeanChange": -0.0006499999999999839,
        "supportLostIn": [],
        "flag": null
       },
@@ -710097,11 +710085,11 @@
        "flag": null
       },
       "support|cold|nDrives": {
-       "native": 156,
+       "native": 238,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 156,
-        "2,1": 156
+        "2,0": 238,
+        "2,1": 238
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -710109,11 +710097,11 @@
        "flag": null
       },
       "support|cold|nDays": {
-       "native": 29,
+       "native": 42,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 29,
-        "2,1": 29
+        "2,0": 42,
+        "2,1": 42
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -710241,11 +710229,11 @@
        "flag": null
       },
       "support|era_kW|cold|nDrives": {
-       "native": 154,
+       "native": 236,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 154,
-        "2,1": 154
+        "2,0": 236,
+        "2,1": 236
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -710253,11 +710241,11 @@
        "flag": null
       },
       "support|era_kW|cold|nDays": {
-       "native": 28,
+       "native": 41,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 28,
-        "2,1": 28
+        "2,0": 41,
+        "2,1": 41
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -710265,11 +710253,11 @@
        "flag": null
       },
       "coverage|nDrivesMaster": {
-       "native": 796,
+       "native": 878,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 796,
-        "2,1": 796
+        "2,0": 878,
+        "2,1": 878
        },
        "b": 0.0,
        "signedMeanChange": 0.0,
@@ -710277,11 +710265,11 @@
        "flag": null
       },
       "coverage|nTallied": {
-       "native": 791,
+       "native": 873,
        "kind": "supportOnly",
        "perVariant": {
-        "2,0": 790,
-        "2,1": 790
+        "2,0": 872,
+        "2,1": 872
        },
        "b": 1.0,
        "signedMeanChange": -1.0,
@@ -710304,17 +710292,17 @@
      "statusFlips": {},
      "diagnostics": {
       "2,0": {
-       "grossBandSecondsLost": 10008.0,
-       "grossBandSecondsGained": 1610.0,
+       "grossBandSecondsLost": 10124.0,
+       "grossBandSecondsGained": 1628.0,
        "monotonicityViolations": 0,
-       "drivesSecondsChangedOver2pct": 90,
+       "drivesSecondsChangedOver2pct": 92,
        "statusFlips": 0
       },
       "2,1": {
-       "grossBandSecondsLost": 10633.0,
-       "grossBandSecondsGained": 1382.0,
+       "grossBandSecondsLost": 10765.0,
+       "grossBandSecondsGained": 1403.0,
        "monotonicityViolations": 0,
-       "drivesSecondsChangedOver2pct": 106,
+       "drivesSecondsChangedOver2pct": 108,
        "statusFlips": 0
       }
      },
@@ -710343,6 +710331,7 @@
       "cells|shoulder|69-72|motPrimaryPer100km|est",
       "cells|shoulder|69-72|motSidecarPer100km|est",
       "cells|shoulder|72-100|motSidecarPer100km|est",
+      "cells|cold|63-66|motSidecarPer100km|est",
       "cellsByEra|hp|warm|66-69|ppAtMaxShare|est",
       "cellsByEra|hp|warm|69-72|ppAtMaxShare|est",
       "cellsByEra|hp|warm|72-100|ppAtMaxShare|est",
@@ -710388,21 +710377,21 @@
     }
    ],
    "basis": {
-    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "masterMd5": "68d1189870cf86c8155ce248af29a465",
     "specSha256": "992ecd5e1bdb2b85895f992545384a5373848d987bec0ef8c2b02ff4eb6ceccc",
     "m847SpecSha256": "0bab29b52fa012fb321f5f81636548284f24d63aad161eebbe32e2b46d2dc961",
-    "nativeLeafSha256": "e4d34b8cfedf1245f4c3ada2ce7f1022fc2af222481a2ac52ec9d5219938445f"
+    "nativeLeafSha256": "fc297669f0a70f5f41d9bb7c6dfc9cd3a8ec84fa8cf07666989cdfc62cbf3718"
    },
    "provenance": {
-    "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+    "masterMd5": "68d1189870cf86c8155ce248af29a465",
     "specSha256": "992ecd5e1bdb2b85895f992545384a5373848d987bec0ef8c2b02ff4eb6ceccc",
     "scriptSha256": {
      "soc_ceiling_decimation.py": "27854185cd8e2863",
      "powerduration_decimation.py": "a8ec19447aca6fb2",
-     "m847_soc_ceiling.py": "745d6a197016fe68"
+     "m847_soc_ceiling.py": "7ddb324127104449"
     },
     "timing": {
-     "seconds": 271
+     "seconds": 280
     }
    },
    "displayStatus": "not displayed in this milestone (a later step after a rendered-text check)"
