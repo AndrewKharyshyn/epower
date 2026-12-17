@@ -155,16 +155,16 @@ def cadence(out_path):
     dm = pd.read_csv("drive_master.csv", low_memory=False)
     cr = pd.read_csv("cadence_regime.csv", keep_default_na=False)
     reg = {r["file"]: (r["regime"] or None) for r in cr.to_dict("records")}
-    acc = {}
+    rawlook = PP.assert_raw_lookup(dm["file"])   # M918: stop on any unresolved / ambiguous / non-canonical key (resolve_raw missed 367 of 878)
+    acc = {}; n_skip_ch = 0
     for fn in dm["file"]:
-        pth = PP.resolve_raw(fn)
-        if not pth:
-            continue
+        pth = PP.resolve_raw_any(fn)
         s = reg.get(fn) if reg.get(fn) in ("fast", "slow") else "unknown"
         hd = pd.read_csv(pth, nrows=0, encoding="utf-8").columns
         fc = RE.CH["flow"] if RE.CH["flow"] in hd else RE.FLOW_ALIAS
         sc = "[VCM] Vehicle Speed (km/h)" if "[VCM] Vehicle Speed (km/h)" in hd else RE.CH["speed"]
         if fc not in hd or sc not in hd:
+            n_skip_ch += 1
             continue
         df = pd.read_csv(pth, usecols=lambda c, a=fc, b=sc: c in ("time", a, b), low_memory=False)
         t_ = RE._parse_time(df["time"]); tf = t_.to_numpy().astype("datetime64[ns]").astype("int64") / 1e9
@@ -182,7 +182,7 @@ def cadence(out_path):
     for (s, f), (ok, n) in acc.items():
         out.setdefault(s, {})["f%d" % f] = {"nFlowSamples": n, "shareSpeedAttachedWithin1p5s": round(ok / n, 5)}
     json.dump({"note": "per stratum: share of kept flow samples with a kept speed sample within 1.5 s (thin_frame per column, all phases pooled), measured before the thinned run; the flow-gap premechanism is analyses/M886_premechanism.json",
-               "m886PremechanismSha256": hashlib.sha256(open("analyses/M886_premechanism.json", "rb").read()).hexdigest(), "m886ResultMasterMd5": m886["masterMd5"], "strata": out}, open(out_path, "w", encoding="utf-8", newline="\n"), indent=1)
+               "m886PremechanismSha256": hashlib.sha256(open("analyses/M886_premechanism.json", "rb").read()).hexdigest(), "m886ResultMasterMd5": m886["masterMd5"], "rawLookup": dict(rawlook, nSkippedMissingChannel=n_skip_ch, nExaminedWithChannels=int(len(dm) - n_skip_ch)), "strata": out}, open(out_path, "w", encoding="utf-8", newline="\n"), indent=1)
     print(json.dumps(out)[:400]); return 0
 
 

@@ -1,0 +1,13 @@
+{
+ "milestone": "M918",
+ "reviewer": "research-director (subagent), spec Rev 1 -> revise (rulings R1-R4 adopted in Rev 2); results review -> revise, followed up by script-written S5 checks and the audit record",
+ "rulings": {
+  "Q1": "No re-issue of M886_premechanism.json / M888_premechanism.json. Descriptive pre-run inputs; only design use is the M888 R6 pre-stated cap-2 flip (2 s below the thinned fast f3 median); corrected 2.669 s is still above 2 s; F sets fast {2,3}, slow {2} unaffected (slow f3 median 4.315 -> 4.319 s). Record: historic, choice unaffected; files byte-unchanged (sha256 in M918_resolver_audit.json).",
+  "Q2": "Do not overwrite the payload leaf frameVsRawRpm nChecked 429 (it records what that run examined; 796 comes from analyses/M883_frame_check_all.json). Labelled note only (audit JSON, findings, CHANGELOG). A sibling leaf would need a spec amendment.",
+  "Q3": "No status, verdict word or interval changes; payload consumers of the cadence keys = 0; bracket leaves come from the digits index.",
+  "Q4": "Wording: lookup defect, population restored; the cadence pre-run measurements and the M883 frameVsRawRpm gate silently examined only drives resolved by resolve_raw (undeclared deviation of the pre-registered population); never 'corrected results', 'bracket invalid', 'error in the bracket'."
+ },
+ "limits_recorded": ["M886-basis frame_vs_raw_rpm reproduction shows nChecked 0 (old and new): the frame loader returned no frames in the basis directory; not measurable; the 796/796 check is M883_frame_check_all.json", "corrected cadence measurement adds an unknown stratum (24 gaps), never thinned, descriptive only"],
+ "escalate": false,
+ "needs_andrii_signoff": false
+}

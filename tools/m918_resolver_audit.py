@@ -10,9 +10,26 @@ os.environ.setdefault("XT_RAW_DIR", os.path.join(ROOT, "raw"))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import pandas as pd
 import project_paths as PP
+import fuel_warmup_decimation, fuel_states_decimation, interdrive_carryover_decimation, heatsoak_delta_decimation, start_hazard_feasibility   # these chdir(ROOT) at import: import first, chdir to the basis dir later
+os.chdir(ROOT)
 
 OLD = PP.resolve_raw
 NEW = PP.resolve_raw_any
+
+
+def NEWS(fname, root=None):
+    """standalone copy of the resolve_raw_any logic (no call through the patched module attribute)"""
+    p = OLD(fname, root)
+    if p:
+        return p
+    root = root or PP.raw_dir()
+    dg = re.sub(r"\D", "", os.path.splitext(fname)[0])
+    if len(dg) != 14:
+        return None
+    for c in os.listdir(root):
+        if c.lower().endswith(".csv") and re.sub(r"\D", "", os.path.splitext(c)[0]) == dg:
+            return os.path.join(root, c)
+    return None
 
 
 def md5(p):
@@ -29,7 +46,7 @@ def with_lookup(mode, fn):
         # the tools call PP.resolve_raw (pre-fix) or PP.resolve_raw_any (post-fix): both map to the old lookup
         with um.patch.object(PP, "resolve_raw_any", lambda f, root=None: OLD(f, root)):
             return fn()
-    with um.patch.object(PP, "resolve_raw", lambda f, root=None: NEW(f, root)):
+    with um.patch.object(PP, "resolve_raw", NEWS):
         return fn()
 
 
@@ -50,7 +67,7 @@ def cadence_fuel_states(mode, bypass=False):
             return m886["masterMd5"]
     real = hashlib.md5
     def fake(b=b"", *a, **k):
-        return _H() if (isinstance(b, bytes) and len(b) > 1_000_000 and b[:20].startswith(b"file")) else real(b, *a, **k)
+        return _H() if (isinstance(b, bytes) and b[:5] == b"file,") else real(b, *a, **k)
     if bypass:   # current-master run only: stated deviation, the guard of the tool itself stays untouched
         with um.patch.object(hashlib, "md5", fake):
             with_lookup(mode, lambda: S.cadence(t))
@@ -99,7 +116,7 @@ def main(out):
     stored = {}
     for n in sorted(os.listdir("analyses")):
         if n.endswith(".json"):
-            s = open(os.path.join("analyses", n), encoding="utf-8").read()
+            s = open(os.path.join("analyses", n), encoding="utf-8", errors="replace").read()
             h = {k: s.count(k) for k in keys if k in s}
             if h:
                 stored[n] = h

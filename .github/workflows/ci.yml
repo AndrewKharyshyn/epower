@@ -274,6 +274,7 @@ jobs:
           python tests/synthetic/test_m847_soc_ceiling.py
           python tests/synthetic/test_m915_era_streams.py
           python tests/synthetic/test_m917_raw_resolver.py
+          python tests/synthetic/test_m918_raw_lookup_guard.py
           python tests/synthetic/test_m850_soc_episodes.py
           python tests/synthetic/test_m857_soc_bands_linked.py
           python tests/synthetic/test_m857_pre_stage.py

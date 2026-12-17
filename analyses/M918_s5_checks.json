@@ -1,0 +1,182 @@
+{
+ "brackets": {
+  "analyses\\M868_peak_temperature_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "nPlotted": 751,
+    "nUnknownCadence": 0,
+    "nNativeNotOk": 0,
+    "nErrors": 0
+   },
+   "populationSum": 751
+  },
+  "analyses\\M869_event_detector_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 426,
+    "unknown": 12
+   },
+   "populationSum": 796
+  },
+  "analyses\\M873_exposure_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 426,
+    "unknown": 12
+   },
+   "populationSum": 796
+  },
+  "analyses\\M875_soc_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 426,
+    "unknown": 12
+   },
+   "populationSum": 796
+  },
+  "analyses\\M876_soc_bracket_400.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 426,
+    "unknown": 12
+   },
+   "populationSum": 796
+  },
+  "analyses\\M877_soc_episodes_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 426,
+    "unknown": 12
+   },
+   "populationSum": 796
+  },
+  "analyses\\M878_soc_hysteresis_v2_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 179,
+    "slow": 415,
+    "unknown": 12
+   },
+   "populationSum": 606
+  },
+  "analyses\\M879_gtr_recon_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 210,
+    "unknown": 0
+   },
+   "populationSum": 568
+  },
+  "analyses\\M880_soc_ceiling_bracket.json": {
+   "masterMd5": "68d1189870cf86c8155ce248af29a465",
+   "population": {
+    "fast": 433,
+    "slow": 433,
+    "unknown": 12
+   },
+   "populationSum": 878
+  },
+  "analyses\\M881_heatsoak_delta_bracket.json": {
+   "masterMd5": "68d1189870cf86c8155ce248af29a465",
+   "population": {
+    "fast": 433,
+    "slow": 433,
+    "unknown": 12
+   },
+   "populationSum": 878
+  },
+  "analyses\\M882_heatsoak_carryover_bracket.json": {
+   "masterMd5": "68d1189870cf86c8155ce248af29a465",
+   "population": {
+    "fast": 433,
+    "slow": 433,
+    "unknown": 12
+   },
+   "populationSum": 878
+  },
+  "analyses\\M883_interdrive_carryover_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 426,
+    "unknown": 12
+   },
+   "populationSum": 796
+  },
+  "analyses\\M884_warmup_points_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 426,
+    "unknown": 12
+   },
+   "populationSum": 796
+  },
+  "analyses\\M885_warmup_curve_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 426,
+    "unknown": 12
+   },
+   "populationSum": 796
+  },
+  "analyses\\M886_fuel_warmup_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 426,
+    "unknown": 12
+   },
+   "populationSum": 796
+  },
+  "analyses\\M887_heatsoak_gap_bracket.json": {
+   "masterMd5": "68d1189870cf86c8155ce248af29a465",
+   "population": {
+    "fast": 433,
+    "slow": 433,
+    "unknown": 12
+   },
+   "populationSum": 878
+  },
+  "analyses\\M888_fuel_states_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 426,
+    "unknown": 12
+   },
+   "populationSum": 796
+  },
+  "analyses\\M899_gtr_cohort_bracket.json": {
+   "masterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+   "population": {
+    "fast": 358,
+    "slow": 210,
+    "unknown": 0
+   },
+   "populationSum": 568
+  }
+ },
+ "ingestStagesInvokingAffectedTools": {
+  "fuel_states_decimation": 0,
+  "fuel_warmup_decimation": 0,
+  "interdrive_carryover_decimation": 0,
+  "m918_resolver_audit": 0
+ },
+ "isolationDiff": {
+  "summary_arrays.json": true,
+  "cohort_arrays.json": true,
+  "summary_config.json": true,
+  "drive_master.csv": true,
+  "raw_manifest.json": true,
+  "analyses/M886_premechanism.json": true,
+  "analyses/M888_premechanism.json": true
+ }
+}
