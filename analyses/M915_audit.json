@@ -1,0 +1,14 @@
+{"scope":"blind reproduction of 5 cells + hp contrast; resampling unit, era leakage; author code NOT read",
+"my_method":"seconds=min(gap to next sample,15 s); SoC=nearest valid within 5 s; flag pp>=63.70 kW; era by header (matches date split except 2 files on 2026-09-30); canonical-clean ens_outlier_v2==False, distance>0; class=seasonal thermal_regime_raw; day-clustered, class-stratified, 4000 draws, seed 20261217. n=644 drives, 109 days.",
+"cells_claimed_vs_mine":{
+"warm kW 66-69":{"claim":[0.595032,0.221509,0.872916],"mine":[0.608718,0.224852,0.883597],"n":"18d/6days","pass":false,"note":"est diff 0.0137"},
+"shoulder kW 60-63":{"claim":[0.889946,0.764627,0.943056],"mine":[0.890946,0.776282,0.945457],"n":"96d/28days","pass":true,"note":"est diff 0.001; lo diff 0.012"},
+"cold kW 50-55":{"claim":[0.612334,0.5017,0.70879],"mine":[0.609891,0.492264,0.707278],"n":"116d/34days","pass":true,"note":"lo diff 0.0094"},
+"warm hp 69-72":{"claim":[0.854497,0.474588,0.979346],"mine":[0.931771,0.875611,0.969432],"n":"83d/31days","pass":false,"note":"est diff 0.077, lo diff 0.40; NOT reproduced under any variant"},
+"shoulder hp 66-69":{"claim":[0.620013,0.311759,0.807176],"mine":[0.585693,0.354056,0.745594],"n":"60d/22days","pass":false,"note":"est diff 0.034"},
+"contrast shoulder-minus-warm hp":{"claim":[-0.206757,-0.324985,-0.08521],"mine":"-0.246 to -0.296 by weighting (pooled -0.257 [-0.362,-0.174])","pass":false,"note":"weighting unspecified in my reading; diff >=0.04"}},
+"sensitivity":"requiring valid pack temperature (map rule) or sample-count weights moved warm kW to 0.55, hp warm to 0.937, hp shoulder to 0.577-0.581; none reaches claimed hp warm 0.854.",
+"checks":{"1_ratio_of_sums":"cannot verify claimed estimates as exact ratios of sums: my ratios differ, claimed per-cell numerators/denominators not provided","2_resampling_unit":"mine: calendar day within class, within era; claim intervals not contradicted on unit but unverifiable without code","3_era_leakage":"my hp cell intervals use hp-header drives only (structurally separate); the claimed hp warm interval [0.475,0.979] is much wider than mine from hp drives alone [0.876,0.969], consistent with possible contamination or a different drive subset/weighting; not proven"},
+"concerns":["hp warm 69-72 claimed interval lower bound 0.47 vs 0.88 from hp-only data: investigate leakage/eligibility (n drives, days of the cell) before acceptance","12 drives have NaN ens_outlier_v2 (not in channel-bearing set after eligibility; no effect on results)","tolerance 0.01 on bounds exceeded for 4 of 5 cells"],
+"verdict":"revise",
+"files":["audit/tmp/m915_audit_extract.py","audit/tmp/m915_audit_boot.py","audit/tmp/m915_audit_extractT.py","audit/tmp/m915_audit_bootT.py","audit/tmp/m915_audit_extractN.py","audit/tmp/m915_audit_bootN.py"]}
