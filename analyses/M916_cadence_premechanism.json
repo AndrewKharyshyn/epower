@@ -1,0 +1,126 @@
+{
+ "note": "inter-sample interval of kept samples (all phases pooled); limits: frame channels 3 s, power channel 15 s",
+ "strata": {
+  "unknown": {
+   "rpm": {
+    "f1": {
+     "nGaps": 37537,
+     "medianS": 0.39499998092651367,
+     "p90S": 0.4910001754760742,
+     "shareGapOverLimit": 0.0007459306817273623,
+     "limitS": 3.0
+    },
+    "f2": {
+     "nGaps": 37525,
+     "medianS": 0.7909998893737793,
+     "p90S": 0.9239997863769531,
+     "shareGapOverLimit": 0.010073284477015323,
+     "limitS": 3.0
+    },
+    "f3": {
+     "nGaps": 37513,
+     "medianS": 1.191999912261963,
+     "p90S": 1.3507999420166046,
+     "shareGapOverLimit": 0.015887825553808015,
+     "limitS": 3.0
+    }
+   }
+  },
+  "fast": {
+   "rpm": {
+    "f1": {
+     "nGaps": 439063,
+     "medianS": 0.8839998245239258,
+     "p90S": 1.1090002059936523,
+     "shareGapOverLimit": 0.0001913165081093146,
+     "limitS": 3.0
+    },
+    "f2": {
+     "nGaps": 438630,
+     "medianS": 1.7929997444152832,
+     "p90S": 2.128000259399414,
+     "shareGapOverLimit": 0.008930077742060507,
+     "limitS": 3.0
+    },
+    "f3": {
+     "nGaps": 438197,
+     "medianS": 2.7100000381469727,
+     "p90S": 3.1529998779296875,
+     "shareGapOverLimit": 0.1940725290223347,
+     "limitS": 3.0
+    }
+   },
+   "power": {
+    "f1": {
+     "nGaps": 35347,
+     "medianS": 7.5920000076293945,
+     "p90S": 8.367000102996826,
+     "shareGapOverLimit": 0.0004526551051008572,
+     "limitS": 15.0
+    },
+    "f2": {
+     "nGaps": 35015,
+     "medianS": 15.213000059127808,
+     "p90S": 16.715599870681764,
+     "shareGapOverLimit": 0.590118520634014,
+     "limitS": 15.0
+    },
+    "f3": {
+     "nGaps": 34683,
+     "medianS": 22.83900022506714,
+     "p90S": 25.10800004005432,
+     "shareGapOverLimit": 0.9976645618891099,
+     "limitS": 15.0
+    }
+   }
+  },
+  "slow": {
+   "rpm": {
+    "f1": {
+     "nGaps": 439818,
+     "medianS": 1.2799997329711914,
+     "p90S": 1.8280000686645508,
+     "shareGapOverLimit": 0.0067664352072902886,
+     "limitS": 3.0
+    },
+    "f2": {
+     "nGaps": 439385,
+     "medianS": 2.559000015258789,
+     "p90S": 3.5840001106262207,
+     "shareGapOverLimit": 0.25810166482697405,
+     "limitS": 3.0
+    },
+    "f3": {
+     "nGaps": 438952,
+     "medianS": 3.8330001831054688,
+     "p90S": 5.359999656677246,
+     "shareGapOverLimit": 0.9987151214711404,
+     "limitS": 3.0
+    }
+   },
+   "power": {
+    "f1": {
+     "nGaps": 13647,
+     "medianS": 11.496000051498413,
+     "p90S": 12.65499997138977,
+     "shareGapOverLimit": 0.02967685205539679,
+     "limitS": 15.0
+    },
+    "f2": {
+     "nGaps": 13468,
+     "medianS": 23.019999980926514,
+     "p90S": 25.34500002861023,
+     "shareGapOverLimit": 0.997920997920998,
+     "limitS": 15.0
+    },
+    "f3": {
+     "nGaps": 13289,
+     "medianS": 34.555999994277954,
+     "p90S": 38.154999828338624,
+     "shareGapOverLimit": 1.0,
+     "limitS": 15.0
+    }
+   }
+  }
+ }
+}
