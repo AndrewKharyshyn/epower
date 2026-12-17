@@ -156,6 +156,12 @@ jobs:
           python tests/synthetic/test_plausibility_gate.py
           python tests/synthetic/test_plausibility_ack.py
           python tests/synthetic/test_carry_decimation_leaves.py
+          python tests/synthetic/test_preserve_leaf.py
+          python tests/synthetic/test_leaf_guard_m913.py
+          python tests/synthetic/test_checkpoint_record_only.py
+          python tests/synthetic/test_m908_evidence_tools.py
+          python tests/synthetic/test_delta_report_snapshot_only.py
+          python tests/synthetic/test_bootstrap_worktree.py
           python tests/synthetic/test_signal_representation.py
           python tests/synthetic/test_f03_provenance_wording.py
           python tests/synthetic/test_language_gate.py

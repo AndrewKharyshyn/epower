@@ -77,8 +77,11 @@ for s in ("A", "B", "C"):
 assert "kShiftVsA" not in blk["tau"]["A"] and blk["tau"]["B"]["kShiftVsA"] == 0.015 and blk["tau"]["C"]["verdictK"] == "small"
 assert blk["overall"] == res["overall"]
 # labels and staleness
-assert blk["staleness"] == {"carried": False, "corpusDrives": 878, "refreshedAt": "M909"}      # M909: refreshed on the 878-drive master (M904: DST-aware pair join)
-assert "corpus of 878 drives" in blk["basis"] and "recomputed at M837" in blk["basis"] and "rerun at M904" in blk["basis"] and "refreshed at M909 on the larger corpus" in blk["basis"] and M[:8] in blk["basis"] and hp.GAP_TABLE_SHA[:8] in blk["basis"]
+import re as _re      # M913: the corpus size and the refresh milestone are read from the payload and the live master, not typed per refresh
+_n_master = len(open(os.path.join(ROOT, "drive_master.csv"), "rb").read().splitlines()) - 1
+_st = blk["staleness"]
+assert _st["carried"] is False and _st["corpusDrives"] == _n_master and _re.fullmatch(r"M\d+", _st["refreshedAt"]) and set(_st) == {"carried", "corpusDrives", "refreshedAt"}
+assert "corpus of %d drives" % _n_master in blk["basis"] and "recomputed at M837" in blk["basis"] and "rerun at M904" in blk["basis"] and ("refreshed at %s on the larger corpus" % _st["refreshedAt"]) in blk["basis"] and M[:8] in blk["basis"] and hp.GAP_TABLE_SHA[:8] in blk["basis"]
 assert blk["setLabels"]["A"] == "all pairs, registered corpus" and "published" not in blk["setLabels"]["A"]
 assert "not an article figure" in blk["status"] and "not re-run at every ingestion" in blk["status"]
 for k in ("estimated", "lower bound", "sensitivity", "no OBD record"):

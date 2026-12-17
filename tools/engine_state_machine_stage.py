@@ -114,6 +114,9 @@ def build_block(dm, sdm, A, rebuild=False):
 
 def splice(A, blk, master_md5="", now=None):
     new = copy.deepcopy(A)
+    import carry_decimation_leaves as _cdl   # M913: keep the payload-only decimationBracket leaf (and its marker) across the whole-block rebuild
+    blk = copy.deepcopy(blk)
+    _cdl.preserve_leaf(A.get(KEY), blk)
     new[KEY] = blk
     old = (A.get("_artifactStamps") or {}).get(KEY)
     if old and A.get(KEY) == blk and old.get("corpusHash") == master_md5:
@@ -145,7 +148,7 @@ def main(argv=None):
         print(json.dumps({"STOP": "state-machine gates failed", "gates": gates}, default=float)[:3000])
         return 1
     if "--check" in argv:
-        keep = lambda b: {k: v for k, v in (b or {}).items() if k != "provenance"}
+        keep = lambda b: {k: v for k, v in (b or {}).items() if k not in ("provenance", "decimationBracket", "decimationBracketStaleness")}      # M913: the payload-only leaf is not part of the builder output
         ok = keep(A.get(KEY)) == keep(blk)
         print(json.dumps({"check": KEY, "matchesPayload": ok, "cacheHit": bool(gates.get("cacheHit"))}))
         return 0 if ok else 1

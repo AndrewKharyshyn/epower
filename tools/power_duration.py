@@ -339,6 +339,8 @@ def splice(res):
     skip = ("powerDuration", "_artifactStamps")
     before = {k: json.dumps(v, sort_keys=True) for k, v in A2.items() if k not in skip}
     stamps_before = {k: json.dumps(v, sort_keys=True) for k, v in A2["_artifactStamps"].items() if k != "powerDuration"}
+    import carry_decimation_leaves as _cdl   # M913: keep the payload-only decimationBracket leaf (and its marker) across the whole-block rebuild
+    _cdl.preserve_leaf(A2.get("powerDuration"), block)
     A2["powerDuration"] = block
     st = copy.deepcopy(A2["_artifactStamps"]["fuelContract"])
     st.update(corpusHash=block["inputs"]["driveMasterMd5"], generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(), computationStatus="computed",

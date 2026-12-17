@@ -59,11 +59,27 @@ def baseline_ref(hist, name):
     return None, None, False
 
 
+def baseline_staleness(hist, cur):
+    """M913 (report-only, never a flag): how far the 'previous snapshot' of this report lags the current corpus. The snapshot is appended by `--commit` / `--snapshot-only` after an
+    accepted ingestion (docs/open_items.md section 2 item 4a); when that step is skipped the next report compares against an older corpus (M908: previous 717 drives against 796)."""
+    now = (cur.get("meta.totalDrives") or {}).get("value")
+    if not hist:
+        return {"previousSnapshotUtc": None, "previousSnapshotDrives": None, "currentDrives": now, "drivesSinceSnapshot": None, "stale": None}
+    pv = ((hist[-1].get("kpis") or {}).get("meta.totalDrives") or {}).get("value")
+    ok = isinstance(now, (int, float)) and isinstance(pv, (int, float))
+    return {"previousSnapshotUtc": hist[-1].get("utc"), "previousSnapshotDrives": pv, "currentDrives": now, "drivesSinceSnapshot": (now - pv) if ok else None, "stale": (now != pv) if ok else None}
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--commit", action="store_true")
     ap.add_argument("--rebaseline", nargs="+", metavar="KPI", help="M743 (Director-ruled, one named KPI per decision; never run by an ingestion stage or data-worker): with --commit, append a record that moves the cumulative-drift reference of the named KPIs; this also resets 'prev' for ALL KPIs, so run it only on an accepted state")
     ap.add_argument("--milestone", help="milestone id recorded in the rebaseline record (required with --rebaseline)")
+    ap.add_argument("--snapshot-only", action="store_true", help="M913: append the current KPIs as the new snapshot (implies --commit) WITHOUT rewriting delta_report.json, so an accepted ingestion's report stays as it was recorded; the way to move a stale 'previous snapshot' forward as its own step. Not combinable with --rebaseline")
     a = ap.parse_args()
+    if a.snapshot_only and a.rebaseline:
+        raise SystemExit("delta_report: --snapshot-only cannot be combined with --rebaseline (the per-KPI re-baseline needs its Director decision and the flags of the run)")
+    if a.snapshot_only:
+        a.commit = True
     if a.rebaseline and (not a.commit or not a.milestone):
         raise SystemExit("delta_report: --rebaseline needs --commit and --milestone")
     arr = json.load(open(P("summary_arrays.json"), encoding="utf-8"))
@@ -149,10 +165,11 @@ def main():
         except ValueError:
             est_notes = []
     est = {"informational": "report-only (M614): a change of the mixed-effects sensitivity validity fields does not stop an ingestion and does not route to audit; the headline is the cluster-robust OLS", "notes": est_notes}
-    out = {"generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "has_baseline": bool(prev),
+    out = {"generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "has_baseline": bool(prev), "baselineStaleness": baseline_staleness(hist, cur),
            "flags": flags, "route_to_audit": bool(flags), "kpis": rep, "gtrFamily": gtr, "gtrClosure": gclo, "dissipationMonitor": dis, "cadenceMonitor": cad, "winterFreezeMonitor": winter, "estimatorValidity": est}
-    json.dump(out, open(P("delta_report.json"), "w"), indent=1)
-    print(json.dumps({"has_baseline": out["has_baseline"], "route_to_audit": out["route_to_audit"], "flags": flags}, indent=1))
+    if not a.snapshot_only:
+        json.dump(out, open(P("delta_report.json"), "w"), indent=1)
+    print(json.dumps({"has_baseline": out["has_baseline"], "baselineStaleness": out["baselineStaleness"], "route_to_audit": out["route_to_audit"], "flags": flags}, indent=1))
     if a.commit:
         rec = {"utc": out["generated_utc"], "kpis": cur, "readings": cur_readings}
         if a.rebaseline:      # M743 conditions C1-C3
