@@ -80,3 +80,20 @@ def resolve_raw(fname: str, root: str | None = None) -> str | None:
         if os.path.exists(p):
             return p
     return None
+
+
+def resolve_raw_any(fname: str, root: str | None = None) -> str | None:
+    """M917: like resolve_raw, and also matches a compact master key (YYYYMMDD_HHMMSS.csv) to the on-disk name
+    (YYYY-MM-DD HH-MM-SS.csv) by the digits of the stamp. resolve_raw itself is unchanged (other tools rely on it)."""
+    p = resolve_raw(fname, root)
+    if p:
+        return p
+    root = root or raw_dir()
+    digits = re.sub(r"\D", "", os.path.splitext(fname)[0])
+    if len(digits) != 14:
+        return None
+    for c in os.listdir(root):
+        if c.lower().endswith(".csv") and re.sub(r"\D", "", os.path.splitext(c)[0]) == digits:
+            return os.path.join(root, c)
+    return None
+

@@ -60,7 +60,7 @@ def extract():
             if "time" not in df.columns:
                 rows[fn] = {"skipped": "no time column"}; continue
             ppi, era = None, None
-            rawp = PP.resolve_raw(fn)
+            rawp = PP.resolve_raw_any(fn)      # M917: resolve_raw misses the compact key form (367 of 878 master keys), which silently dropped the power channel and the era
             if rawp and os.path.exists(rawp):
                 hd = pd.read_csv(rawp, nrows=0, encoding="utf-8").columns
                 pc = [c for pair in C._HDRM_PP_COLS.values() for c in pair[:1] if c in hd]
@@ -105,7 +105,7 @@ def extract():
                     continue
                 rec[k] = [m.sum(), float(sp[m].sum() / 3600.0), float(eon[m].sum()), float(mp[m].sum()), float(ms[m].sum()),
                           float(pp[m].notna().sum()), float((pp[m] >= MAX_FLAG_KW).sum())]
-            rows[fn] = {"rec": rec, "era": era}
+            rows[fn] = {"rec": rec, "era": era, "rawFound": bool(rawp and os.path.exists(rawp))}
         except Exception as e:                                                  # a drive that cannot be read contributes nothing and is counted
             rows[fn] = {"error": repr(e)[:120]}
     pickle.dump(rows, open(TALLY, "wb"))
@@ -277,7 +277,9 @@ def build():
     res["bandContribution"] = {"definition": "weight x (class estimate minus warm estimate) per supported band, point estimates, primary per engine-second", "byClass": share}
     skipped = {f: v["skipped"] for f, v in T.items() if "skipped" in v}
     dmf = pd.read_csv("drive_master.csv", usecols=["file"], low_memory=False)["file"].tolist()
-    res["coverage"] = {"nDrivesMaster": len(dmf), "nTallied": int(sum(1 for v in T.values() if "rec" in v)), "nSkipped": len(skipped), "skipped": skipped, "notInFrameStore": sorted(set(dmf) - set(T))}
+    res["coverage"] = {"nDrivesMaster": len(dmf), "nTallied": int(sum(1 for v in T.values() if "rec" in v)), "nSkipped": len(skipped), "skipped": skipped, "notInFrameStore": sorted(set(dmf) - set(T)),
+                       "nRawUnresolved": int(sum(1 for v in T.values() if "rec" in v and v.get("rawFound") is False))}
+    assert res["coverage"]["nRawUnresolved"] == 0, "M917: tallied drives whose raw file was not found: %s" % [f for f, v in T.items() if "rec" in v and v.get("rawFound") is False][:5]
     # known-answer control: unsplit primary motored seconds vs the released lowSpeedDissipation (classified-second basis differs: report both)
     A = json.load(open(ARR, encoding="utf-8"))
     tot = float(sum(T[f]["rec"][:, 3].sum() for f in d["file"]))

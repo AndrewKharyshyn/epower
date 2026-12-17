@@ -1,0 +1,34 @@
+# M917 spec: reconcile the hp-era tally of `socCeilingView` (19 drives in the tally versus 83 in two from-raw audits)
+
+Written BEFORE any recomputed figure exists. Status: new analysis (reconciliation; a code fix only if the Director rules it in). Basis: master `68d1189870cf86c8155ce248af29a465` (878 drives). `analyses/M847_spec.md` Rev 3 stays in force for the method (cells, floors, bootstrap: day clusters, seed 42, 4000 draws, class-stratified, one fresh seed-42 stream per scope as of M915). Open item: `docs/open_items.md` section 0 item 13(a) (M915 audit 1, `analyses/M915_audit.json`, cell "warm hp 69-72": claim 0.8545 [0.4746, 0.9793] on 19 drives / 9 days; auditor 0.9318 [0.8756, 0.9694]; the earlier M847 audit reproduced about 0.93).
+
+## 1. Question
+Why does the stored warm / hp-era / SoC 69-72 `ppAtMaxShare` cell count 19 drives while two from-raw reproductions count more, and which of three explanations holds: (E1) the stored tally is wrong (an input is missing or mis-assigned), (E2) the audits used a different cell definition, (E3) definitions differ and must be aligned.
+
+## 2. Hypothesis written before the run (from reading code and listing counts only, no cell recomputed)
+H1. `tools/m847_soc_ceiling.py` `extract()` locates each raw file with `project_paths.resolve_raw(fn)`. That function tries the key, the key with the first `_` replaced by a space, and the canonical key. Master keys of the compact form `YYYYMMDD_HHMMSS.csv` (367 of 878 files) are stored on disk as `YYYY-MM-DD HH-MM-SS.csv`, which none of the candidates reproduces, so `resolve_raw` returns `None`, the possible-power channel and the logger era are not read, and the drive enters the tally with `era = None` and zero possible-power seconds. The era split of `build()` (`T[f].get("era") == e`) then drops those drives from BOTH era scopes. The audits located raw files by digit matching and read the header, so they see these drives. Prediction: of the audits' hp-header drives, about 134 are missing from the stored tally and the stored hp-era counts (122 hp-header drives in the tally) are a strict subset; the kW era loses about 1 drive; drives with no possible-power channel (about 233) are unaffected.
+H2. Residual differences after the raw lookup is repaired are of a second order: seconds weights (audit: gap to next sample capped at 15 s; tally: 1 s resample with a 15 s hold), SoC pairing (audit: nearest valid SoC within 5 s; tally: 1 s forward fill limit 3 s), the interval stream (audit seed 20261217).
+
+## 3. Diagnosis script and result (primary deliverable)
+`tools/m917_hp_tally_reconcile.py`, one JSON `analyses/M917_reconcile.json` with provenance (master MD5, script sha, stored-tally pickle sha). Checks, each reported as counts, never tuned:
+- D1 raw resolution: master keys by resolution outcome (resolved by `resolve_raw`, resolved by digit match only, unresolved), and the era by header for every resolved file.
+- D2 era assignment: crosstab of header era (audit rule: kW column preferred, else hp column) against stored tally era.
+- D3 eligibility: the tally frame (`m646_cohort_contrast.load`, canonical, distance above 0, `ens_outlier_v2` False) against the audit frame (`ens_outlier_v2 == False`, distance above 0): identical drive set required, otherwise listed.
+- D4 class: `cohort` of the frame against `thermal_regime_raw`: agreement share.
+- D5 the cell: drives, days, seconds and estimate of warm / hp / 69-72 for (i) the stored tally, (ii) the audit tallies, (iii) the stored tally with the era taken from the header (diagnostic re-read of the raw channel for the unresolved files, written to a scratch pickle, not to the payload), and the same for the other hp and kW cells in the table.
+- D6 provenance of "83 drives / 31 days": which selection of the audit tally produces it.
+
+## 4. Decision rule (pre-registered)
+- The payload tally is WRONG (E1) if D2 shows drives with a possible-power channel and a header era that are absent from the stored era scopes, and D5 (iii) moves the cell by a count of drives. A code fix is then proposed: `extract()` resolves raw files with a resolver that also matches the compact key form and records `coverage.nRawUnresolved` (build stops if it is above 0 for drives with a frame); `tools/soc_ceiling_decimation.py` uses the same resolver (its native run must reproduce the stored block, so the M880 bracket must be recomputed and its G1 / G2a gates re-run). Method otherwise unchanged.
+- E2 / E3 if D5 (iii) reproduces the stored 19 drives (the stored tally is the intended definition) and the audits differ in selection: no code change, record the definition.
+- Alignment check after a fix (accept): stored warm / hp / 69-72 drives equal the audit cell drives (+- 0 for the selection; seconds within 5 %), estimate within 0.02 and each interval bound within 0.03 of the audit's (different stream and weights), same check on the four other audited cells (kW cells must stay within their M915 differences). Not met: report as residual definition difference and ask the Director; nothing is tuned toward the audit.
+- Falsification of H1: after the repaired lookup the cell still has about 19 drives, or the unresolved files are not hp-header files.
+
+## 5. If a fix is ruled in: scope and reporting
+Refresh `socCeilingView` by `--extract`, `--build`, `--splice` (additive splice, deep diff asserted: only `/socCeilingView` and its stamp change), then `tools/soc_ceiling_decimation.py` run and splice of `/socCeilingView/decimationBracket` (M916 procedure; its STOP rules stay). Report before / after for every changed cell (`cellsByEra`, `contrastByEra`, `support`, `coverage`), status changes (supported / exploratory / not shown), verdict-word changes on the dashboard, and the unchanged pooled cells (motored metrics do not read the power channel: expected byte-identical, asserted). Per-class bootstrap-stream coupling (item 13(b)) is folded in ONLY if the Director rules it in; otherwise unchanged. Seed 42, 4000 draws, day-clustered, class-stratified.
+
+## 6. Article and language
+No hp-era figure enters the article without the Opus audit and Andrii's sign-off (stated in the CHANGELOG entry). Wording: "logged maximum flag input possible power", "reconstructed / logged", never "measured capability". Estimates carry n (drives, days) and a day-clustered interval.
+
+## 7. Audit and Director
+Blind audit (`analytical-auditor`, Sonnet, high): claim = the new warm / hp cell table values and counts after the fix, data path = `raw/` and `drive_master.csv` only (no author code). Director (`research-director`, Opus): this spec, `analyses/M917_reconcile.json`, the blind audit, the before / after table; asked to rule on E1 / E2 / E3, on the fix scope (resolver in `project_paths.py` as a new additive function versus a local one; recompute of the M880 bracket) and on item 13(b).

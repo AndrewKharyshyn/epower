@@ -1,0 +1,26 @@
+{
+ "milestone": "M917",
+ "decision": "accept",
+ "scientific_meaning": "E1 holds. resolve_raw returned None for all 367 compact master keys, so 134 hp-header drives lost their possible-power channel and era and dropped out of both era scopes. Repaired, the hp cells reproduce under a blind audit (warm 69-72: 83 drives / 31 days, 0.931 [0.872, 0.969]); kW, pooled and motored are byte-identical; no status change; hp shoulder-minus-warm stays negative and excludes zero (-0.256 [-0.353, -0.174]).",
+ "limits": [
+  "Pre-registered alignment rule only partly met, recorded as deviation: target cell drives equal and seconds -3.3%, but 3 of 4 secondary cells are -1 drive and seconds differ beyond 5% (50-55 -7%, shoulder 66-69 -19%, shoulder 60-63 -16%). Estimates and bounds are in tolerance. Residuals are second-order definition differences (audit gap cap 10 s vs tally 15 s hold; 9 frame-only drives, D3). E3-type residual, documented, not tuned.",
+  "hp shoulder 69-72 (53 drives / 22 days) was not in the M917 blind set; the M915 audit had 49 / 21. Unreconciled 4-drive gap.",
+  "The hp and kW contrasts are not comparable: different eras and logger channel units."
+ ],
+ "language": [
+  "Say 'stored tally corrected: raw-file lookup missed compact keys', never 'measured'; 'logged maximum-flag input possible power'.",
+  "Contrast is a difference between thermal classes, not a temperature effect.",
+  "No hp-era figure enters the article without an Opus audit plus Andrii's sign-off (state in CHANGELOG)."
+ ],
+ "rulings": {
+  "fixScope": "accepted: additive resolve_raw_any; resolve_raw untouched",
+  "otherResolveRawCallers": "HIGH-priority follow-up milestone (each tool: unresolved count, silent-skip check, affected payload keys); add to open_items section 0",
+  "m880Bracket": "recompute in M917 with the M916 procedure; native run must reproduce the new block; re-run G1/G2a; any STOP or status change returns to the Director",
+  "item13b": "not folded in; stays open",
+  "dashboardCheck": "grep dashboard text, summary_config and payload readers of socCeilingView hp cells / contrastByEra for carried numbers and verdict words; list checked sites in CHANGELOG",
+  "changelog": "state E1, 134 drives, before/after of headline cell and contrast, the seconds / drive-count deviation, and that the M915 / M916 hp-era values were wrong"
+ },
+ "needs_andrii_signoff": false,
+ "signoffNote": "becomes true if any hp-era value goes to the article",
+ "decider": "research-director (Opus), relayed verbatim by the main session (the Director has no write tool)"
+}

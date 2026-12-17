@@ -1108,12 +1108,12 @@
   },
   "era_hp": {
    "warm": {
-    "nDrives": 65,
-    "nDays": 13
+    "nDrives": 174,
+    "nDays": 40
    },
    "shoulder": {
-    "nDrives": 55,
-    "nDays": 17
+    "nDrives": 79,
+    "nDays": 25
    },
    "cold": {
     "nDrives": 2,
@@ -1149,9 +1149,9 @@
     "40-50": {
      "band": "40-50",
      "class": "warm",
-     "seconds": 1629.0,
-     "nDrives": 31,
-     "nDays": 11,
+     "seconds": 6005.0,
+     "nDrives": 102,
+     "nDays": 37,
      "status": "supported",
      "ppAtMaxShare": {
       "est": 1.0,
@@ -1164,105 +1164,105 @@
     "50-55": {
      "band": "50-55",
      "class": "warm",
-     "seconds": 6926.0,
-     "nDrives": 54,
-     "nDays": 11,
+     "seconds": 21859.0,
+     "nDrives": 146,
+     "nDays": 37,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.986854,
+      "est": 0.994875,
       "ci95": [
-       0.962809,
-       1.0
+       0.988545,
+       0.999313
       ]
      }
     },
     "55-60": {
      "band": "55-60",
      "class": "warm",
-     "seconds": 12066.0,
-     "nDrives": 61,
-     "nDays": 13,
+     "seconds": 35561.0,
+     "nDrives": 161,
+     "nDays": 39,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.959784,
+      "est": 0.982305,
       "ci95": [
-       0.889276,
-       0.99641
+       0.961898,
+       0.995823
       ]
      }
     },
     "60-63": {
      "band": "60-63",
      "class": "warm",
-     "seconds": 7306.0,
-     "nDrives": 61,
-     "nDays": 13,
+     "seconds": 28208.0,
+     "nDrives": 161,
+     "nDays": 40,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.926489,
+      "est": 0.973048,
       "ci95": [
-       0.837836,
-       0.98708
+       0.946195,
+       0.991832
       ]
      }
     },
     "63-66": {
      "band": "63-66",
      "class": "warm",
-     "seconds": 7456.0,
-     "nDrives": 48,
-     "nDays": 13,
+     "seconds": 29967.0,
+     "nDrives": 134,
+     "nDays": 39,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.934748,
+      "est": 0.970258,
       "ci95": [
-       0.838465,
-       0.994515
+       0.937707,
+       0.992485
       ]
      }
     },
     "66-69": {
      "band": "66-69",
      "class": "warm",
-     "seconds": 5510.0,
-     "nDrives": 34,
-     "nDays": 12,
+     "seconds": 27921.0,
+     "nDrives": 107,
+     "nDays": 35,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.85984,
+      "est": 0.949307,
       "ci95": [
-       0.600848,
-       0.96637
+       0.905671,
+       0.979191
       ]
      }
     },
     "69-72": {
      "band": "69-72",
      "class": "warm",
-     "seconds": 2649.0,
-     "nDrives": 19,
-     "nDays": 9,
+     "seconds": 16780.0,
+     "nDrives": 83,
+     "nDays": 31,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.854497,
+      "est": 0.930913,
       "ci95": [
-       0.474588,
-       0.979346
+       0.872274,
+       0.969416
       ]
      }
     },
     "72-100": {
      "band": "72-100",
      "class": "warm",
-     "seconds": 1380.0,
-     "nDrives": 12,
-     "nDays": 6,
+     "seconds": 7241.0,
+     "nDrives": 59,
+     "nDays": 24,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.81087,
+      "est": 0.75763,
       "ci95": [
-       0.609929,
-       0.890514
+       0.642613,
+       0.857808
       ]
      }
     }
@@ -1279,14 +1279,14 @@
     "40-50": {
      "band": "40-50",
      "class": "shoulder",
-     "seconds": 2035.0,
-     "nDrives": 30,
-     "nDays": 16,
+     "seconds": 2591.0,
+     "nDrives": 41,
+     "nDays": 23,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 1.0,
+      "est": 0.998456,
       "ci95": [
-       1.0,
+       0.994336,
        1.0
       ]
      }
@@ -1294,105 +1294,105 @@
     "50-55": {
      "band": "50-55",
      "class": "shoulder",
-     "seconds": 4480.0,
-     "nDrives": 39,
-     "nDays": 16,
+     "seconds": 6421.0,
+     "nDrives": 56,
+     "nDays": 23,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.968492,
+      "est": 0.967113,
       "ci95": [
-       0.939947,
-       0.990183
+       0.935708,
+       0.988873
       ]
      }
     },
     "55-60": {
      "band": "55-60",
      "class": "shoulder",
-     "seconds": 6860.0,
-     "nDrives": 42,
-     "nDays": 17,
+     "seconds": 9590.0,
+     "nDrives": 60,
+     "nDays": 24,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.914453,
+      "est": 0.92188,
       "ci95": [
-       0.840085,
-       0.962918
+       0.866998,
+       0.962147
       ]
      }
     },
     "60-63": {
      "band": "60-63",
      "class": "shoulder",
-     "seconds": 4570.0,
-     "nDrives": 45,
-     "nDays": 17,
+     "seconds": 6410.0,
+     "nDrives": 65,
+     "nDays": 24,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.806783,
+      "est": 0.813261,
       "ci95": [
-       0.67959,
-       0.909444
+       0.718021,
+       0.89546
       ]
      }
     },
     "63-66": {
      "band": "63-66",
      "class": "shoulder",
-     "seconds": 4872.0,
-     "nDrives": 47,
-     "nDays": 17,
+     "seconds": 6686.0,
+     "nDrives": 66,
+     "nDays": 24,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.775883,
+      "est": 0.715355,
       "ci95": [
-       0.565353,
-       0.909676
+       0.53411,
+       0.855219
       ]
      }
     },
     "66-69": {
      "band": "66-69",
      "class": "shoulder",
-     "seconds": 4542.0,
-     "nDrives": 44,
-     "nDays": 15,
+     "seconds": 5941.0,
+     "nDrives": 60,
+     "nDays": 22,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.620013,
+      "est": 0.573547,
       "ci95": [
-       0.311759,
-       0.807176
+       0.339475,
+       0.738858
       ]
      }
     },
     "69-72": {
      "band": "69-72",
      "class": "shoulder",
-     "seconds": 3233.0,
-     "nDrives": 38,
-     "nDays": 15,
+     "seconds": 4218.0,
+     "nDrives": 53,
+     "nDays": 22,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.25495,
+      "est": 0.220663,
       "ci95": [
-       0.074414,
-       0.452453
+       0.077681,
+       0.383074
       ]
      }
     },
     "72-100": {
      "band": "72-100",
      "class": "shoulder",
-     "seconds": 7435.0,
-     "nDrives": 31,
-     "nDays": 14,
+     "seconds": 9014.0,
+     "nDrives": 40,
+     "nDays": 20,
      "status": "supported",
      "ppAtMaxShare": {
-      "est": 0.035378,
+      "est": 0.035425,
       "ci95": [
-       0.005468,
-       0.103332
+       0.008134,
+       0.092812
       ]
      }
     }
@@ -1874,13 +1874,13 @@
      ],
      "referenceMassCovered": 1.0,
      "est": {
-      "shoulder": 0.71482,
-      "warm": 0.921577
+      "shoulder": 0.699651,
+      "warm": 0.955608
      },
-     "diff": -0.206757,
+     "diff": -0.255957,
      "ci95": [
-      -0.324985,
-      -0.08521
+      -0.353359,
+      -0.174492
      ],
      "weights": "distance (per 100 km), engine-seconds (per engine-second) or channel seconds (maximum share), pooled canonical-clean reference",
      "exploratory": false
@@ -2100,7 +2100,8 @@
    "20260816_144003.csv": "no SoC channel",
    "2026-10-03_10-03-24.csv": "fewer than 120 s with SoC"
   },
-  "notInFrameStore": []
+  "notInFrameStore": [],
+  "nRawUnresolved": 0
  },
  "control": {
   "motoredSecondsAllDrives": 2761.0,

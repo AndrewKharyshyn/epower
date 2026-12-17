@@ -83,7 +83,7 @@ def _variant(a):
     M.TALLY = os.path.join(tmp, "tally.pkl"); M.OUT = os.path.join(tmp, "out.json")
     fs = set(files)
     assert M.SHIFT == 0, "XT_M847_EDGE_SHIFT must be 0 in every worker"
-    paths = [PP.resolve_raw(fn) for fn in files if PP.resolve_raw(fn)]
+    paths = [PP.resolve_raw_any(fn) for fn in files if PP.resolve_raw_any(fn)]
     ff, pp_ = (1 if force else f), p
     orig = drc.make_frame_loader
     def patched(*aa, **kk):
@@ -155,10 +155,10 @@ def frame_check(n=20):
     fl = drc.make_frame_loader()
     dm = pd.read_csv("drive_master.csv", low_memory=False)
     idx = sorted(np.random.default_rng(42).choice(len(dm), n, replace=False))
-    col, bad = "Оберти двигуна (rpm)", []
+    col, bad = "РћР±РµСЂС‚Рё РґРІРёРіСѓРЅР° (rpm)", []
     for i in idx:
         fn = dm["file"].iloc[i]
-        fr = fl(fn); rp = PP.resolve_raw(fn)
+        fr = fl(fn); rp = PP.resolve_raw_any(fn)
         if fr is None or not rp or not os.path.exists(rp):
             continue
         raw = pd.read_csv(rp, usecols=lambda c: c == col, low_memory=False, encoding="utf-8")
@@ -180,8 +180,8 @@ def cadence(out_path):
     for fn in dm["file"]:
         s = reg.get(fn) if reg.get(fn) in ("fast", "slow") else "unknown"
         fr = fl(fn)
-        if fr is not None and "time" in fr.columns and "Оберти двигуна (rpm)" in fr.columns:
-            t = C._ft(fr["time"]); r = fr["Оберти двигуна (rpm)"]
+        if fr is not None and "time" in fr.columns and "РћР±РµСЂС‚Рё РґРІРёРіСѓРЅР° (rpm)" in fr.columns:
+            t = C._ft(fr["time"]); r = fr["РћР±РµСЂС‚Рё РґРІРёРіСѓРЅР° (rpm)"]
             ok = r.notna().to_numpy()
             ts = t.to_numpy()[ok].astype("datetime64[ns]").astype("int64") / 1e9
             a = acc.setdefault((s, "rpm"), {1: [], 2: [], 3: []})
@@ -190,7 +190,7 @@ def cadence(out_path):
                     kept = ts[ph::f]
                     if len(kept) > 1:
                         a[f].append(np.diff(kept))
-        rawp = PP.resolve_raw(fn)
+        rawp = PP.resolve_raw_any(fn)
         if rawp and os.path.exists(rawp):
             hd = pd.read_csv(rawp, nrows=0, encoding="utf-8").columns
             pc = [c for pair in C._HDRM_PP_COLS.values() for c in pair[:1] if c in hd]

@@ -1,6 +1,6 @@
 {
  "m847SpecSha256": "0bab29b52fa012fb321f5f81636548284f24d63aad161eebbe32e2b46d2dc961",
- "nativeLeafSha256": "fc297669f0a70f5f41d9bb7c6dfc9cd3a8ec84fa8cf07666989cdfc62cbf3718",
+ "nativeLeafSha256": "bfe2e3fd6caa71f40417b2236dce80fd3b990fce6dbd0568749f55e4ac432fad",
  "controls": {
   "fingerprints": {
    "masterMd5": "68d1189870cf86c8155ce248af29a465",
@@ -19,9 +19,9 @@
  "specSha256": "992ecd5e1bdb2b85895f992545384a5373848d987bec0ef8c2b02ff4eb6ceccc",
  "masterMd5": "68d1189870cf86c8155ce248af29a465",
  "scriptSha256": {
-  "soc_ceiling_decimation.py": "27854185cd8e2863",
+  "soc_ceiling_decimation.py": "e00f7690868b9b3e",
   "powerduration_decimation.py": "a8ec19447aca6fb2",
-  "m847_soc_ceiling.py": "7ddb324127104449"
+  "m847_soc_ceiling.py": "2ed4997379117d9d"
  },
  "population": {
   "fast": 433,
@@ -2872,29 +2872,29 @@
      "flag": null
     },
     "cellsByEra|hp|warm|40-50|seconds": {
-     "native": 1629.0,
+     "native": 6005.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 1629.0,
-      "2,1": 1629.0,
-      "3,0": 1629.0,
-      "3,1": 1629.0,
-      "3,2": 1629.0
+      "2,0": 6004.0,
+      "2,1": 5962.0,
+      "3,0": 5973.0,
+      "3,1": 5974.0,
+      "3,2": 5958.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 36.666666666666664,
+     "signedMeanChange": -30.8,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|40-50|nDrives": {
-     "native": 31,
+     "native": 102,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 31,
-      "2,1": 31,
-      "3,0": 31,
-      "3,1": 31,
-      "3,2": 31
+      "2,0": 102,
+      "2,1": 102,
+      "3,0": 102,
+      "3,1": 102,
+      "3,2": 102
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -2902,14 +2902,14 @@
      "flag": null
     },
     "cellsByEra|hp|warm|40-50|nDays": {
-     "native": 11,
+     "native": 37,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 11,
-      "2,1": 11,
-      "3,0": 11,
-      "3,1": 11,
-      "3,2": 11
+      "2,0": 37,
+      "2,1": 37,
+      "3,0": 37,
+      "3,1": 37,
+      "3,2": 37
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -2933,29 +2933,29 @@
      "flag": false
     },
     "cellsByEra|hp|warm|50-55|seconds": {
-     "native": 6926.0,
+     "native": 21859.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 6926.0,
-      "2,1": 6926.0,
-      "3,0": 6926.0,
-      "3,1": 6926.0,
-      "3,2": 6926.0
+      "2,0": 21826.0,
+      "2,1": 21829.0,
+      "3,0": 21809.0,
+      "3,1": 21789.0,
+      "3,2": 21760.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 73.0,
+     "signedMeanChange": -56.4,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|50-55|nDrives": {
-     "native": 54,
+     "native": 146,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 54,
-      "2,1": 54,
-      "3,0": 54,
-      "3,1": 54,
-      "3,2": 54
+      "2,0": 146,
+      "2,1": 146,
+      "3,0": 146,
+      "3,1": 146,
+      "3,2": 146
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -2963,14 +2963,14 @@
      "flag": null
     },
     "cellsByEra|hp|warm|50-55|nDays": {
-     "native": 11,
+     "native": 37,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 11,
-      "2,1": 11,
-      "3,0": 11,
-      "3,1": 11,
-      "3,2": 11
+      "2,0": 37,
+      "2,1": 37,
+      "3,0": 37,
+      "3,1": 37,
+      "3,2": 37
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -2978,45 +2978,45 @@
      "flag": null
     },
     "cellsByEra|hp|warm|50-55|ppAtMaxShare|est": {
-     "native": 0.986854,
+     "native": 0.994875,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.986854,
-      "2,1": 0.986854,
-      "3,0": 0.986854,
-      "3,1": 0.986854,
-      "3,2": 0.986854
+      "2,0": 0.9949,
+      "2,1": 0.994946,
+      "3,0": 0.995189,
+      "3,1": 0.994084,
+      "3,2": 0.993902
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0006926666666666748,
+     "signedMeanChange": -0.0002707999999999711,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|warm|55-60|seconds": {
-     "native": 12066.0,
+     "native": 35561.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 12066.0,
-      "2,1": 12066.0,
-      "3,0": 12066.0,
-      "3,1": 12066.0,
-      "3,2": 12066.0
+      "2,0": 35569.0,
+      "2,1": 35473.0,
+      "3,0": 35496.0,
+      "3,1": 35428.0,
+      "3,2": 35426.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 111.0,
+     "signedMeanChange": -82.6,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|55-60|nDrives": {
-     "native": 61,
+     "native": 161,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 61,
-      "2,1": 61,
-      "3,0": 61,
-      "3,1": 61,
-      "3,2": 61
+      "2,0": 161,
+      "2,1": 161,
+      "3,0": 161,
+      "3,1": 161,
+      "3,2": 161
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3024,14 +3024,14 @@
      "flag": null
     },
     "cellsByEra|hp|warm|55-60|nDays": {
-     "native": 13,
+     "native": 39,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 13,
-      "2,1": 13,
-      "3,0": 13,
-      "3,1": 13,
-      "3,2": 13
+      "2,0": 39,
+      "2,1": 39,
+      "3,0": 39,
+      "3,1": 39,
+      "3,2": 39
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3039,45 +3039,45 @@
      "flag": null
     },
     "cellsByEra|hp|warm|55-60|ppAtMaxShare|est": {
-     "native": 0.959784,
+     "native": 0.982305,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.959784,
-      "2,1": 0.959784,
-      "3,0": 0.959784,
-      "3,1": 0.959784,
-      "3,2": 0.959784
+      "2,0": 0.982296,
+      "2,1": 0.982199,
+      "3,0": 0.98085,
+      "3,1": 0.980946,
+      "3,2": 0.980211
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0016359999999999708,
+     "signedMeanChange": -0.0010045999999999777,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|warm|60-63|seconds": {
-     "native": 7306.0,
+     "native": 28208.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 7306.0,
-      "2,1": 7306.0,
-      "3,0": 7306.0,
-      "3,1": 7306.0,
-      "3,2": 7306.0
+      "2,0": 28156.0,
+      "2,1": 28191.0,
+      "3,0": 28142.0,
+      "3,1": 28153.0,
+      "3,2": 28077.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 84.0,
+     "signedMeanChange": -64.2,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|60-63|nDrives": {
-     "native": 61,
+     "native": 161,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 61,
-      "2,1": 61,
-      "3,0": 61,
-      "3,1": 61,
-      "3,2": 61
+      "2,0": 161,
+      "2,1": 161,
+      "3,0": 161,
+      "3,1": 161,
+      "3,2": 161
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3085,14 +3085,14 @@
      "flag": null
     },
     "cellsByEra|hp|warm|60-63|nDays": {
-     "native": 13,
+     "native": 40,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 13,
-      "2,1": 13,
-      "3,0": 13,
-      "3,1": 13,
-      "3,2": 13
+      "2,0": 40,
+      "2,1": 40,
+      "3,0": 40,
+      "3,1": 40,
+      "3,2": 40
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3100,60 +3100,60 @@
      "flag": null
     },
     "cellsByEra|hp|warm|60-63|ppAtMaxShare|est": {
-     "native": 0.926489,
+     "native": 0.973048,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.926489,
-      "2,1": 0.926489,
-      "3,0": 0.926489,
-      "3,1": 0.926489,
-      "3,2": 0.926489
+      "2,0": 0.972951,
+      "2,1": 0.973126,
+      "3,0": 0.971162,
+      "3,1": 0.969241,
+      "3,2": 0.969555
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.003062000000000046,
+     "signedMeanChange": -0.001841000000000026,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|warm|63-66|seconds": {
-     "native": 7456.0,
+     "native": 29967.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 7456.0,
-      "2,1": 7456.0,
-      "3,0": 7456.0,
-      "3,1": 7456.0,
-      "3,2": 7456.0
+      "2,0": 29956.0,
+      "2,1": 29863.0,
+      "3,0": 29872.0,
+      "3,1": 29845.0,
+      "3,2": 29832.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 117.33333333333333,
+     "signedMeanChange": -93.4,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|63-66|nDrives": {
-     "native": 48,
+     "native": 134,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 48,
-      "2,1": 48,
-      "3,0": 48,
-      "3,1": 48,
-      "3,2": 48
+      "2,0": 134,
+      "2,1": 134,
+      "3,0": 134,
+      "3,1": 134,
+      "3,2": 133
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.3333333333333333,
+     "signedMeanChange": -0.2,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|63-66|nDays": {
-     "native": 13,
+     "native": 39,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 13,
-      "2,1": 13,
-      "3,0": 13,
-      "3,1": 13,
-      "3,2": 13
+      "2,0": 39,
+      "2,1": 39,
+      "3,0": 39,
+      "3,1": 39,
+      "3,2": 39
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3161,45 +3161,45 @@
      "flag": null
     },
     "cellsByEra|hp|warm|63-66|ppAtMaxShare|est": {
-     "native": 0.934748,
+     "native": 0.970258,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.934748,
-      "2,1": 0.934748,
-      "3,0": 0.934748,
-      "3,1": 0.934748,
-      "3,2": 0.934748
+      "2,0": 0.96951,
+      "2,1": 0.970646,
+      "3,0": 0.966719,
+      "3,1": 0.967596,
+      "3,2": 0.96837
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0026963333333333006,
+     "signedMeanChange": -0.0016897999999999636,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|warm|66-69|seconds": {
-     "native": 5510.0,
+     "native": 27921.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 5510.0,
-      "2,1": 5510.0,
-      "3,0": 5510.0,
-      "3,1": 5510.0,
-      "3,2": 5510.0
+      "2,0": 27889.0,
+      "2,1": 27981.0,
+      "3,0": 27923.0,
+      "3,1": 27897.0,
+      "3,2": 27879.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 46.0,
+     "signedMeanChange": -7.2,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|66-69|nDrives": {
-     "native": 34,
+     "native": 107,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 34,
-      "2,1": 34,
-      "3,0": 34,
-      "3,1": 34,
-      "3,2": 34
+      "2,0": 107,
+      "2,1": 107,
+      "3,0": 107,
+      "3,1": 107,
+      "3,2": 107
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3207,14 +3207,14 @@
      "flag": null
     },
     "cellsByEra|hp|warm|66-69|nDays": {
-     "native": 12,
+     "native": 35,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 12,
-      "2,1": 12,
-      "3,0": 12,
-      "3,1": 12,
-      "3,2": 12
+      "2,0": 35,
+      "2,1": 35,
+      "3,0": 35,
+      "3,1": 35,
+      "3,2": 35
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3222,45 +3222,45 @@
      "flag": null
     },
     "cellsByEra|hp|warm|66-69|ppAtMaxShare|est": {
-     "native": 0.85984,
+     "native": 0.949307,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.85984,
-      "2,1": 0.85984,
-      "3,0": 0.85984,
-      "3,1": 0.85984,
-      "3,2": 0.85984
+      "2,0": 0.94794,
+      "2,1": 0.950032,
+      "3,0": 0.943296,
+      "3,1": 0.946272,
+      "3,2": 0.942118
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.005411666666666666,
+     "signedMeanChange": -0.0033754000000000063,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|warm|69-72|seconds": {
-     "native": 2649.0,
+     "native": 16780.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 2649.0,
-      "2,1": 2649.0,
-      "3,0": 2649.0,
-      "3,1": 2649.0,
-      "3,2": 2649.0
+      "2,0": 16821.0,
+      "2,1": 16790.0,
+      "3,0": 16763.0,
+      "3,1": 16803.0,
+      "3,2": 16808.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 25.5,
+     "signedMeanChange": 17.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|69-72|nDrives": {
-     "native": 19,
+     "native": 83,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 19,
-      "2,1": 19,
-      "3,0": 19,
-      "3,1": 19,
-      "3,2": 19
+      "2,0": 83,
+      "2,1": 83,
+      "3,0": 83,
+      "3,1": 83,
+      "3,2": 83
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3268,14 +3268,14 @@
      "flag": null
     },
     "cellsByEra|hp|warm|69-72|nDays": {
-     "native": 9,
+     "native": 31,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 9,
-      "2,1": 9,
-      "3,0": 9,
-      "3,1": 9,
-      "3,2": 9
+      "2,0": 31,
+      "2,1": 31,
+      "3,0": 31,
+      "3,1": 31,
+      "3,2": 31
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3283,45 +3283,45 @@
      "flag": null
     },
     "cellsByEra|hp|warm|69-72|ppAtMaxShare|est": {
-     "native": 0.854497,
+     "native": 0.930913,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.854497,
-      "2,1": 0.854497,
-      "3,0": 0.854497,
-      "3,1": 0.854497,
-      "3,2": 0.854497
+      "2,0": 0.930796,
+      "2,1": 0.929493,
+      "3,0": 0.921045,
+      "3,1": 0.928132,
+      "3,2": 0.926519
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.00568100000000001,
+     "signedMeanChange": -0.0037160000000000084,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|warm|72-100|seconds": {
-     "native": 1380.0,
+     "native": 7241.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 1380.0,
-      "2,1": 1380.0,
-      "3,0": 1380.0,
-      "3,1": 1380.0,
-      "3,2": 1380.0
+      "2,0": 7279.0,
+      "2,1": 7278.0,
+      "3,0": 7291.0,
+      "3,1": 7266.0,
+      "3,2": 7267.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 37.5,
+     "signedMeanChange": 35.2,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|72-100|nDrives": {
-     "native": 12,
+     "native": 59,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 12,
-      "2,1": 12,
-      "3,0": 12,
-      "3,1": 12,
-      "3,2": 12
+      "2,0": 59,
+      "2,1": 59,
+      "3,0": 59,
+      "3,1": 59,
+      "3,2": 59
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3329,14 +3329,14 @@
      "flag": null
     },
     "cellsByEra|hp|warm|72-100|nDays": {
-     "native": 6,
+     "native": 24,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 6,
-      "2,1": 6,
-      "3,0": 6,
-      "3,1": 6,
-      "3,2": 6
+      "2,0": 24,
+      "2,1": 24,
+      "3,0": 24,
+      "3,1": 24,
+      "3,2": 24
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3344,17 +3344,17 @@
      "flag": null
     },
     "cellsByEra|hp|warm|72-100|ppAtMaxShare|est": {
-     "native": 0.81087,
+     "native": 0.75763,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.81087,
-      "2,1": 0.81087,
-      "3,0": 0.81087,
-      "3,1": 0.81087,
-      "3,2": 0.81087
+      "2,0": 0.753715,
+      "2,1": 0.76868,
+      "3,0": 0.768972,
+      "3,1": 0.757198,
+      "3,2": 0.760353
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.007482500000000003,
+     "signedMeanChange": 0.0041535999999999795,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
@@ -3408,29 +3408,29 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|40-50|seconds": {
-     "native": 2035.0,
+     "native": 2591.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 2035.0,
-      "2,1": 2035.0,
-      "3,0": 2035.0,
-      "3,1": 2035.0,
-      "3,2": 2035.0
+      "2,0": 2591.0,
+      "2,1": 2586.0,
+      "3,0": 2593.0,
+      "3,1": 2580.0,
+      "3,2": 2592.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 4.666666666666667,
+     "signedMeanChange": -2.6,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|40-50|nDrives": {
-     "native": 30,
+     "native": 41,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 30,
-      "2,1": 30,
-      "3,0": 30,
-      "3,1": 30,
-      "3,2": 30
+      "2,0": 41,
+      "2,1": 41,
+      "3,0": 41,
+      "3,1": 41,
+      "3,2": 41
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3438,14 +3438,14 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|40-50|nDays": {
-     "native": 16,
+     "native": 23,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 16,
-      "2,1": 16,
-      "3,0": 16,
-      "3,1": 16,
-      "3,2": 16
+      "2,0": 23,
+      "2,1": 23,
+      "3,0": 23,
+      "3,1": 23,
+      "3,2": 23
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3453,45 +3453,45 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|40-50|ppAtMaxShare|est": {
-     "native": 1.0,
+     "native": 0.998456,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 1.0,
-      "2,1": 1.0,
-      "3,0": 1.0,
-      "3,1": 1.0,
-      "3,2": 1.0
+      "2,0": 0.998456,
+      "2,1": 0.998453,
+      "3,0": 0.998434,
+      "3,1": 0.998429,
+      "3,2": 0.998428
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 2.566666666666458e-05,
+     "signedMeanChange": -1.5999999999993796e-05,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|50-55|seconds": {
-     "native": 4480.0,
+     "native": 6421.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 4480.0,
-      "2,1": 4480.0,
-      "3,0": 4480.0,
-      "3,1": 4480.0,
-      "3,2": 4480.0
+      "2,0": 6414.0,
+      "2,1": 6427.0,
+      "3,0": 6412.0,
+      "3,1": 6431.0,
+      "3,2": 6418.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 7.333333333333333,
+     "signedMeanChange": -0.6,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|50-55|nDrives": {
-     "native": 39,
+     "native": 56,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 39,
-      "2,1": 39,
-      "3,0": 39,
-      "3,1": 39,
-      "3,2": 39
+      "2,0": 56,
+      "2,1": 56,
+      "3,0": 56,
+      "3,1": 56,
+      "3,2": 56
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3499,14 +3499,14 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|50-55|nDays": {
-     "native": 16,
+     "native": 23,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 16,
-      "2,1": 16,
-      "3,0": 16,
-      "3,1": 16,
-      "3,2": 16
+      "2,0": 23,
+      "2,1": 23,
+      "3,0": 23,
+      "3,1": 23,
+      "3,2": 23
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3514,45 +3514,45 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|50-55|ppAtMaxShare|est": {
-     "native": 0.968492,
+     "native": 0.967113,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.968492,
-      "2,1": 0.968492,
-      "3,0": 0.968492,
-      "3,1": 0.968492,
-      "3,2": 0.968492
+      "2,0": 0.967078,
+      "2,1": 0.967144,
+      "3,0": 0.966439,
+      "3,1": 0.966487,
+      "3,2": 0.966534
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0006263333333333213,
+     "signedMeanChange": -0.0003765999999999936,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|55-60|seconds": {
-     "native": 6860.0,
+     "native": 9590.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 6860.0,
-      "2,1": 6860.0,
-      "3,0": 6860.0,
-      "3,1": 6860.0,
-      "3,2": 6860.0
+      "2,0": 9592.0,
+      "2,1": 9580.0,
+      "3,0": 9582.0,
+      "3,1": 9581.0,
+      "3,2": 9579.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 9.333333333333334,
+     "signedMeanChange": -7.2,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|55-60|nDrives": {
-     "native": 42,
+     "native": 60,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 42,
-      "2,1": 42,
-      "3,0": 42,
-      "3,1": 42,
-      "3,2": 42
+      "2,0": 60,
+      "2,1": 60,
+      "3,0": 60,
+      "3,1": 60,
+      "3,2": 60
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3560,14 +3560,14 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|55-60|nDays": {
-     "native": 17,
+     "native": 24,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 17,
-      "2,1": 17,
-      "3,0": 17,
-      "3,1": 17,
-      "3,2": 17
+      "2,0": 24,
+      "2,1": 24,
+      "3,0": 24,
+      "3,1": 24,
+      "3,2": 24
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3575,45 +3575,45 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|55-60|ppAtMaxShare|est": {
-     "native": 0.914453,
+     "native": 0.92188,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.914453,
-      "2,1": 0.914453,
-      "3,0": 0.914453,
-      "3,1": 0.914453,
-      "3,2": 0.914453
+      "2,0": 0.921503,
+      "2,1": 0.920648,
+      "3,0": 0.91883,
+      "3,1": 0.918623,
+      "3,2": 0.921355
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0022773333333333534,
+     "signedMeanChange": -0.0016882000000000286,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|60-63|seconds": {
-     "native": 4570.0,
+     "native": 6410.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 4570.0,
-      "2,1": 4570.0,
-      "3,0": 4570.0,
-      "3,1": 4570.0,
-      "3,2": 4570.0
+      "2,0": 6414.0,
+      "2,1": 6408.0,
+      "3,0": 6412.0,
+      "3,1": 6406.0,
+      "3,2": 6401.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 5.0,
+     "signedMeanChange": -1.8,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|60-63|nDrives": {
-     "native": 45,
+     "native": 65,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 45,
-      "2,1": 45,
-      "3,0": 45,
-      "3,1": 45,
-      "3,2": 45
+      "2,0": 65,
+      "2,1": 65,
+      "3,0": 65,
+      "3,1": 65,
+      "3,2": 65
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3621,14 +3621,14 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|60-63|nDays": {
-     "native": 17,
+     "native": 24,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 17,
-      "2,1": 17,
-      "3,0": 17,
-      "3,1": 17,
-      "3,2": 17
+      "2,0": 24,
+      "2,1": 24,
+      "3,0": 24,
+      "3,1": 24,
+      "3,2": 24
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3636,45 +3636,45 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|60-63|ppAtMaxShare|est": {
-     "native": 0.806783,
+     "native": 0.813261,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.806783,
-      "2,1": 0.806783,
-      "3,0": 0.806783,
-      "3,1": 0.806783,
-      "3,2": 0.806783
+      "2,0": 0.815716,
+      "2,1": 0.813017,
+      "3,0": 0.815416,
+      "3,1": 0.81265,
+      "3,2": 0.814366
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0013495000000000035,
+     "signedMeanChange": 0.0009719999999999951,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|63-66|seconds": {
-     "native": 4872.0,
+     "native": 6686.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 4872.0,
-      "2,1": 4872.0,
-      "3,0": 4872.0,
-      "3,1": 4872.0,
-      "3,2": 4872.0
+      "2,0": 6682.0,
+      "2,1": 6684.0,
+      "3,0": 6687.0,
+      "3,1": 6679.0,
+      "3,2": 6674.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 6.666666666666667,
+     "signedMeanChange": -4.8,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|63-66|nDrives": {
-     "native": 47,
+     "native": 66,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47,
-      "3,0": 47,
-      "3,1": 47,
-      "3,2": 47
+      "2,0": 66,
+      "2,1": 66,
+      "3,0": 66,
+      "3,1": 66,
+      "3,2": 66
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3682,14 +3682,14 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|63-66|nDays": {
-     "native": 17,
+     "native": 24,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 17,
-      "2,1": 17,
-      "3,0": 17,
-      "3,1": 17,
-      "3,2": 17
+      "2,0": 24,
+      "2,1": 24,
+      "3,0": 24,
+      "3,1": 24,
+      "3,2": 24
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3697,45 +3697,45 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|63-66|ppAtMaxShare|est": {
-     "native": 0.775883,
+     "native": 0.715355,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.775883,
-      "2,1": 0.775883,
-      "3,0": 0.775883,
-      "3,1": 0.775883,
-      "3,2": 0.775883
+      "2,0": 0.718928,
+      "2,1": 0.711527,
+      "3,0": 0.714395,
+      "3,1": 0.719676,
+      "3,2": 0.716799
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0037004999999999955,
+     "signedMeanChange": 0.000910000000000033,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|66-69|seconds": {
-     "native": 4542.0,
+     "native": 5941.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 4542.0,
-      "2,1": 4542.0,
-      "3,0": 4542.0,
-      "3,1": 4542.0,
-      "3,2": 4542.0
+      "2,0": 5942.0,
+      "2,1": 5938.0,
+      "3,0": 5934.0,
+      "3,1": 5944.0,
+      "3,2": 5941.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 3.3333333333333335,
+     "signedMeanChange": -1.2,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|66-69|nDrives": {
-     "native": 44,
+     "native": 60,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 44,
-      "2,1": 44,
-      "3,0": 44,
-      "3,1": 44,
-      "3,2": 44
+      "2,0": 60,
+      "2,1": 60,
+      "3,0": 60,
+      "3,1": 60,
+      "3,2": 60
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3743,14 +3743,14 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|66-69|nDays": {
-     "native": 15,
+     "native": 22,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 15,
-      "2,1": 15,
-      "3,0": 15,
-      "3,1": 15,
-      "3,2": 15
+      "2,0": 22,
+      "2,1": 22,
+      "3,0": 22,
+      "3,1": 22,
+      "3,2": 22
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3758,45 +3758,45 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|66-69|ppAtMaxShare|est": {
-     "native": 0.620013,
+     "native": 0.573547,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.620013,
-      "2,1": 0.620013,
-      "3,0": 0.620013,
-      "3,1": 0.620013,
-      "3,2": 0.620013
+      "2,0": 0.574798,
+      "2,1": 0.571645,
+      "3,0": 0.574766,
+      "3,1": 0.57369,
+      "3,2": 0.572379
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0015765000000000362,
+     "signedMeanChange": -9.140000000003034e-05,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|69-72|seconds": {
-     "native": 3233.0,
+     "native": 4218.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 3233.0,
-      "2,1": 3233.0,
-      "3,0": 3233.0,
-      "3,1": 3233.0,
-      "3,2": 3233.0
+      "2,0": 4219.0,
+      "2,1": 4221.0,
+      "3,0": 4227.0,
+      "3,1": 4216.0,
+      "3,2": 4215.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 4.666666666666667,
+     "signedMeanChange": 1.6,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|69-72|nDrives": {
-     "native": 38,
+     "native": 53,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 38,
-      "2,1": 38,
-      "3,0": 38,
-      "3,1": 38,
-      "3,2": 38
+      "2,0": 53,
+      "2,1": 53,
+      "3,0": 53,
+      "3,1": 53,
+      "3,2": 53
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3804,14 +3804,14 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|69-72|nDays": {
-     "native": 15,
+     "native": 22,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 15,
-      "2,1": 15,
-      "3,0": 15,
-      "3,1": 15,
-      "3,2": 15
+      "2,0": 22,
+      "2,1": 22,
+      "3,0": 22,
+      "3,1": 22,
+      "3,2": 22
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3819,45 +3819,45 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|69-72|ppAtMaxShare|est": {
-     "native": 0.25495,
+     "native": 0.220663,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.25495,
-      "2,1": 0.25495,
-      "3,0": 0.25495,
-      "3,1": 0.25495,
-      "3,2": 0.25495
+      "2,0": 0.220851,
+      "2,1": 0.22147,
+      "3,0": 0.219636,
+      "3,1": 0.220199,
+      "3,2": 0.220224
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0006433333333333291,
+     "signedMeanChange": -0.00018699999999999828,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|72-100|seconds": {
-     "native": 7435.0,
+     "native": 9014.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 7435.0,
-      "2,1": 7435.0,
-      "3,0": 7435.0,
-      "3,1": 7435.0,
-      "3,2": 7435.0
+      "2,0": 9014.0,
+      "2,1": 9013.0,
+      "3,0": 9011.0,
+      "3,1": 9016.0,
+      "3,2": 9012.0
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 2.3333333333333335,
+     "signedMeanChange": -0.8,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|72-100|nDrives": {
-     "native": 31,
+     "native": 40,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 31,
-      "2,1": 31,
-      "3,0": 31,
-      "3,1": 31,
-      "3,2": 31
+      "2,0": 40,
+      "2,1": 40,
+      "3,0": 40,
+      "3,1": 40,
+      "3,2": 40
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3865,14 +3865,14 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|72-100|nDays": {
-     "native": 14,
+     "native": 20,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 14,
-      "2,1": 14,
-      "3,0": 14,
-      "3,1": 14,
-      "3,2": 14
+      "2,0": 20,
+      "2,1": 20,
+      "3,0": 20,
+      "3,1": 20,
+      "3,2": 20
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -3880,17 +3880,17 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|72-100|ppAtMaxShare|est": {
-     "native": 0.035378,
+     "native": 0.035425,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.035378,
-      "2,1": 0.035378,
-      "3,0": 0.035378,
-      "3,1": 0.035378,
-      "3,2": 0.035378
+      "2,0": 0.035425,
+      "2,1": 0.035312,
+      "3,0": 0.034859,
+      "3,1": 0.034746,
+      "3,2": 0.034972
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0005659999999999971,
+     "signedMeanChange": -0.00036219999999999726,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
@@ -6393,47 +6393,47 @@
      "flag": null
     },
     "contrastByEra|hp|shoulder|ppAtMaxShare|est|shoulder": {
-     "native": 0.71482,
+     "native": 0.699651,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.71482,
-      "2,1": 0.71482,
-      "3,0": 0.71482,
-      "3,1": 0.71482,
-      "3,2": 0.71482
+      "2,0": 0.700385,
+      "2,1": 0.69807,
+      "3,0": 0.69928,
+      "3,1": 0.699502,
+      "3,2": 0.699285
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0011575000000000335,
+     "signedMeanChange": -0.0003466000000000191,
      "supportLostIn": [],
      "flag": false
     },
     "contrastByEra|hp|shoulder|ppAtMaxShare|est|warm": {
-     "native": 0.921577,
+     "native": 0.955608,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.921577,
-      "2,1": 0.921577,
-      "3,0": 0.921577,
-      "3,1": 0.921577,
-      "3,2": 0.921577
+      "2,0": 0.954906,
+      "2,1": 0.956338,
+      "3,0": 0.953014,
+      "3,1": 0.952946,
+      "3,2": 0.95236
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.002834666666666689,
+     "signedMeanChange": -0.0016952000000000078,
      "supportLostIn": [],
      "flag": false
     },
     "contrastByEra|hp|shoulder|ppAtMaxShare|diff": {
-     "native": -0.206757,
+     "native": -0.255957,
      "kind": "contrast",
      "perVariant": {
-      "2,0": -0.206757,
-      "2,1": -0.206757,
-      "3,0": -0.206757,
-      "3,1": -0.206757,
-      "3,2": -0.206757
+      "2,0": -0.254521,
+      "2,1": -0.258268,
+      "3,0": -0.253734,
+      "3,1": -0.253444,
+      "3,2": -0.253076
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.0025389999999999766,
+     "signedMeanChange": 0.001348399999999983,
      "supportLostIn": [],
      "flag": false
     },
@@ -7038,14 +7038,14 @@
      "flag": null
     },
     "support|era_hp|warm|nDrives": {
-     "native": 65,
+     "native": 174,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 65,
-      "2,1": 65,
-      "3,0": 65,
-      "3,1": 65,
-      "3,2": 65
+      "2,0": 174,
+      "2,1": 174,
+      "3,0": 174,
+      "3,1": 174,
+      "3,2": 174
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -7053,14 +7053,14 @@
      "flag": null
     },
     "support|era_hp|warm|nDays": {
-     "native": 13,
+     "native": 40,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 13,
-      "2,1": 13,
-      "3,0": 13,
-      "3,1": 13,
-      "3,2": 13
+      "2,0": 40,
+      "2,1": 40,
+      "3,0": 40,
+      "3,1": 40,
+      "3,2": 40
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -7068,14 +7068,14 @@
      "flag": null
     },
     "support|era_hp|shoulder|nDrives": {
-     "native": 55,
+     "native": 79,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 55,
-      "2,1": 55,
-      "3,0": 55,
-      "3,1": 55,
-      "3,2": 55
+      "2,0": 79,
+      "2,1": 79,
+      "3,0": 79,
+      "3,1": 79,
+      "3,2": 79
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -7083,14 +7083,14 @@
      "flag": null
     },
     "support|era_hp|shoulder|nDays": {
-     "native": 17,
+     "native": 25,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 17,
-      "2,1": 17,
-      "3,0": 17,
-      "3,1": 17,
-      "3,2": 17
+      "2,0": 25,
+      "2,1": 25,
+      "3,0": 25,
+      "3,1": 25,
+      "3,2": 25
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -7259,6 +7259,21 @@
      },
      "b": 1.6666666666666667,
      "signedMeanChange": 1.2,
+     "supportLostIn": [],
+     "flag": null
+    },
+    "coverage|nRawUnresolved": {
+     "native": 0,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 0,
+      "2,1": 0,
+      "3,0": 0,
+      "3,1": 0,
+      "3,2": 0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
      "supportLostIn": [],
      "flag": null
     }
@@ -9637,23 +9652,23 @@
      "flag": null
     },
     "cellsByEra|hp|warm|40-50|seconds": {
-     "native": 1629.0,
+     "native": 6005.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 1614.0,
-      "2,1": 1627.0
+      "2,0": 5981.0,
+      "2,1": 5997.0
      },
-     "b": 8.5,
-     "signedMeanChange": -8.5,
+     "b": 16.0,
+     "signedMeanChange": -16.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|40-50|nDrives": {
-     "native": 31,
+     "native": 102,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 31,
-      "2,1": 29
+      "2,0": 102,
+      "2,1": 100
      },
      "b": 1.0,
      "signedMeanChange": -1.0,
@@ -9661,11 +9676,11 @@
      "flag": null
     },
     "cellsByEra|hp|warm|40-50|nDays": {
-     "native": 11,
+     "native": 37,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 11,
-      "2,1": 10
+      "2,0": 37,
+      "2,1": 36
      },
      "b": 0.5,
      "signedMeanChange": -0.5,
@@ -9686,23 +9701,23 @@
      "flag": false
     },
     "cellsByEra|hp|warm|50-55|seconds": {
-     "native": 6926.0,
+     "native": 21859.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 6938.0,
-      "2,1": 6865.0
+      "2,0": 21869.0,
+      "2,1": 21775.0
      },
-     "b": 36.5,
-     "signedMeanChange": -24.5,
+     "b": 47.0,
+     "signedMeanChange": -37.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|50-55|nDrives": {
-     "native": 54,
+     "native": 146,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 54,
-      "2,1": 54
+      "2,0": 146,
+      "2,1": 146
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -9710,11 +9725,11 @@
      "flag": null
     },
     "cellsByEra|hp|warm|50-55|nDays": {
-     "native": 11,
+     "native": 37,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 11,
-      "2,1": 11
+      "2,0": 37,
+      "2,1": 37
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -9722,36 +9737,36 @@
      "flag": null
     },
     "cellsByEra|hp|warm|50-55|ppAtMaxShare|est": {
-     "native": 0.986854,
+     "native": 0.994875,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.986734,
-      "2,1": 0.987083
+      "2,0": 0.995601,
+      "2,1": 0.995718
      },
-     "b": 0.00017450000000002186,
-     "signedMeanChange": 5.450000000001287e-05,
+     "b": 0.0007845000000000213,
+     "signedMeanChange": 0.0007845000000000213,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|warm|55-60|seconds": {
-     "native": 12066.0,
+     "native": 35561.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 11997.0,
-      "2,1": 11988.0
+      "2,0": 35490.0,
+      "2,1": 35462.0
      },
-     "b": 73.5,
-     "signedMeanChange": -73.5,
+     "b": 85.0,
+     "signedMeanChange": -85.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|55-60|nDrives": {
-     "native": 61,
+     "native": 161,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 61,
-      "2,1": 61
+      "2,0": 161,
+      "2,1": 161
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -9759,11 +9774,11 @@
      "flag": null
     },
     "cellsByEra|hp|warm|55-60|nDays": {
-     "native": 13,
+     "native": 39,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 13,
-      "2,1": 13
+      "2,0": 39,
+      "2,1": 39
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -9771,48 +9786,48 @@
      "flag": null
     },
     "cellsByEra|hp|warm|55-60|ppAtMaxShare|est": {
-     "native": 0.959784,
+     "native": 0.982305,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.963734,
-      "2,1": 0.962239
+      "2,0": 0.985742,
+      "2,1": 0.985403
      },
-     "b": 0.003202499999999997,
-     "signedMeanChange": 0.003202499999999997,
+     "b": 0.0032675000000000343,
+     "signedMeanChange": 0.0032675000000000343,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|warm|60-63|seconds": {
-     "native": 7306.0,
+     "native": 28208.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 7301.0,
-      "2,1": 7256.0
+      "2,0": 28179.0,
+      "2,1": 28134.0
      },
-     "b": 27.5,
-     "signedMeanChange": -27.5,
+     "b": 51.5,
+     "signedMeanChange": -51.5,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|60-63|nDrives": {
-     "native": 61,
+     "native": 161,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 61,
-      "2,1": 61
+      "2,0": 161,
+      "2,1": 160
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.5,
+     "signedMeanChange": -0.5,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|60-63|nDays": {
-     "native": 13,
+     "native": 40,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 13,
-      "2,1": 13
+      "2,0": 40,
+      "2,1": 40
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -9820,36 +9835,36 @@
      "flag": null
     },
     "cellsByEra|hp|warm|60-63|ppAtMaxShare|est": {
-     "native": 0.926489,
+     "native": 0.973048,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.923924,
-      "2,1": 0.932438
+      "2,0": 0.976013,
+      "2,1": 0.978299
      },
-     "b": 0.004257000000000011,
-     "signedMeanChange": 0.0016919999999999713,
+     "b": 0.0041080000000000005,
+     "signedMeanChange": 0.0041080000000000005,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|warm|63-66|seconds": {
-     "native": 7456.0,
+     "native": 29967.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 7414.0,
-      "2,1": 7417.0
+      "2,0": 29830.0,
+      "2,1": 29842.0
      },
-     "b": 40.5,
-     "signedMeanChange": -40.5,
+     "b": 131.0,
+     "signedMeanChange": -131.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|63-66|nDrives": {
-     "native": 48,
+     "native": 134,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47
+      "2,0": 133,
+      "2,1": 133
      },
      "b": 1.0,
      "signedMeanChange": -1.0,
@@ -9857,11 +9872,11 @@
      "flag": null
     },
     "cellsByEra|hp|warm|63-66|nDays": {
-     "native": 13,
+     "native": 39,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 12,
-      "2,1": 13
+      "2,0": 38,
+      "2,1": 39
      },
      "b": 0.5,
      "signedMeanChange": -0.5,
@@ -9869,36 +9884,36 @@
      "flag": null
     },
     "cellsByEra|hp|warm|63-66|ppAtMaxShare|est": {
-     "native": 0.934748,
+     "native": 0.970258,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.93782,
-      "2,1": 0.936909
+      "2,0": 0.973585,
+      "2,1": 0.973596
      },
-     "b": 0.002616499999999966,
-     "signedMeanChange": 0.002616499999999966,
+     "b": 0.0033325000000000715,
+     "signedMeanChange": 0.0033325000000000715,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|warm|66-69|seconds": {
-     "native": 5510.0,
+     "native": 27921.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 5485.0,
-      "2,1": 5502.0
+      "2,0": 27677.0,
+      "2,1": 27682.0
      },
-     "b": 16.5,
-     "signedMeanChange": -16.5,
+     "b": 241.5,
+     "signedMeanChange": -241.5,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|66-69|nDrives": {
-     "native": 34,
+     "native": 107,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 34,
-      "2,1": 34
+      "2,0": 107,
+      "2,1": 107
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -9906,11 +9921,11 @@
      "flag": null
     },
     "cellsByEra|hp|warm|66-69|nDays": {
-     "native": 12,
+     "native": 35,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 12,
-      "2,1": 12
+      "2,0": 35,
+      "2,1": 35
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -9918,36 +9933,36 @@
      "flag": null
     },
     "cellsByEra|hp|warm|66-69|ppAtMaxShare|est": {
-     "native": 0.85984,
+     "native": 0.949307,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.871937,
-      "2,1": 0.871402
+      "2,0": 0.956396,
+      "2,1": 0.956271
      },
-     "b": 0.011829499999999937,
-     "signedMeanChange": 0.011829499999999937,
+     "b": 0.007026499999999991,
+     "signedMeanChange": 0.007026499999999991,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
-     "flag": true
+     "flag": false
     },
     "cellsByEra|hp|warm|69-72|seconds": {
-     "native": 2649.0,
+     "native": 16780.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 2638.0,
-      "2,1": 2615.0
+      "2,0": 16635.0,
+      "2,1": 16616.0
      },
-     "b": 22.5,
-     "signedMeanChange": -22.5,
+     "b": 154.5,
+     "signedMeanChange": -154.5,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|69-72|nDrives": {
-     "native": 19,
+     "native": 83,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 19,
-      "2,1": 19
+      "2,0": 83,
+      "2,1": 83
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -9955,11 +9970,11 @@
      "flag": null
     },
     "cellsByEra|hp|warm|69-72|nDays": {
-     "native": 9,
+     "native": 31,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 9,
-      "2,1": 9
+      "2,0": 31,
+      "2,1": 31
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -9967,36 +9982,36 @@
      "flag": null
     },
     "cellsByEra|hp|warm|69-72|ppAtMaxShare|est": {
-     "native": 0.854497,
+     "native": 0.930913,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.84607,
-      "2,1": 0.866889
+      "2,0": 0.93387,
+      "2,1": 0.935482
      },
-     "b": 0.010409500000000016,
-     "signedMeanChange": 0.0019825000000000537,
+     "b": 0.0037630000000000163,
+     "signedMeanChange": 0.0037630000000000163,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
-     "flag": true
+     "flag": false
     },
     "cellsByEra|hp|warm|72-100|seconds": {
-     "native": 1380.0,
+     "native": 7241.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 1388.0,
-      "2,1": 1362.0
+      "2,0": 7186.0,
+      "2,1": 7164.0
      },
-     "b": 13.0,
-     "signedMeanChange": -5.0,
+     "b": 66.0,
+     "signedMeanChange": -66.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|warm|72-100|nDrives": {
-     "native": 12,
+     "native": 59,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 12,
-      "2,1": 12
+      "2,0": 59,
+      "2,1": 59
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10004,11 +10019,11 @@
      "flag": null
     },
     "cellsByEra|hp|warm|72-100|nDays": {
-     "native": 6,
+     "native": 24,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 6,
-      "2,1": 6
+      "2,0": 24,
+      "2,1": 24
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10016,17 +10031,17 @@
      "flag": null
     },
     "cellsByEra|hp|warm|72-100|ppAtMaxShare|est": {
-     "native": 0.81087,
+     "native": 0.75763,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.821577,
-      "2,1": 0.825569
+      "2,0": 0.754658,
+      "2,1": 0.754498
      },
-     "b": 0.01270300000000002,
-     "signedMeanChange": 0.01270300000000002,
+     "b": 0.003051999999999999,
+     "signedMeanChange": -0.003051999999999999,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
-     "flag": true
+     "flag": false
     },
     "cellsByEra|hp|shoulder|<40|seconds": {
      "native": 0.0,
@@ -10068,23 +10083,23 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|40-50|seconds": {
-     "native": 2035.0,
+     "native": 2591.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 2019.0,
-      "2,1": 2029.0
+      "2,0": 2584.0,
+      "2,1": 2579.0
      },
-     "b": 11.0,
-     "signedMeanChange": -11.0,
+     "b": 9.5,
+     "signedMeanChange": -9.5,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|40-50|nDrives": {
-     "native": 30,
+     "native": 41,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 29,
-      "2,1": 30
+      "2,0": 40,
+      "2,1": 41
      },
      "b": 0.5,
      "signedMeanChange": -0.5,
@@ -10092,11 +10107,11 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|40-50|nDays": {
-     "native": 16,
+     "native": 23,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 16,
-      "2,1": 16
+      "2,0": 23,
+      "2,1": 23
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10104,36 +10119,36 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|40-50|ppAtMaxShare|est": {
-     "native": 1.0,
+     "native": 0.998456,
      "kind": "ratio",
      "perVariant": {
       "2,0": 1.0,
-      "2,1": 1.0
+      "2,1": 0.997294
      },
-     "b": 0.0,
-     "signedMeanChange": 0.0,
+     "b": 0.001352999999999993,
+     "signedMeanChange": 0.00019099999999999673,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|50-55|seconds": {
-     "native": 4480.0,
+     "native": 6421.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 4463.0,
-      "2,1": 4443.0
+      "2,0": 6407.0,
+      "2,1": 6379.0
      },
-     "b": 27.0,
-     "signedMeanChange": -27.0,
+     "b": 28.0,
+     "signedMeanChange": -28.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|50-55|nDrives": {
-     "native": 39,
+     "native": 56,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 39,
-      "2,1": 39
+      "2,0": 56,
+      "2,1": 56
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10141,11 +10156,11 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|50-55|nDays": {
-     "native": 16,
+     "native": 23,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 16,
-      "2,1": 16
+      "2,0": 23,
+      "2,1": 23
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10153,36 +10168,36 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|50-55|ppAtMaxShare|est": {
-     "native": 0.968492,
+     "native": 0.967113,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.967327,
-      "2,1": 0.970568
+      "2,0": 0.966674,
+      "2,1": 0.974593
      },
-     "b": 0.0016204999999999692,
-     "signedMeanChange": 0.0004554999999999976,
+     "b": 0.003959500000000005,
+     "signedMeanChange": 0.0035205000000000375,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|55-60|seconds": {
-     "native": 6860.0,
+     "native": 9590.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 6820.0,
-      "2,1": 6792.0
+      "2,0": 9533.0,
+      "2,1": 9508.0
      },
-     "b": 54.0,
-     "signedMeanChange": -54.0,
+     "b": 69.5,
+     "signedMeanChange": -69.5,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|55-60|nDrives": {
-     "native": 42,
+     "native": 60,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 42,
-      "2,1": 42
+      "2,0": 60,
+      "2,1": 60
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10190,11 +10205,11 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|55-60|nDays": {
-     "native": 17,
+     "native": 24,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 17,
-      "2,1": 17
+      "2,0": 24,
+      "2,1": 24
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10202,36 +10217,36 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|55-60|ppAtMaxShare|est": {
-     "native": 0.914453,
+     "native": 0.92188,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.910738,
-      "2,1": 0.921681
+      "2,0": 0.922421,
+      "2,1": 0.931024
      },
-     "b": 0.0054714999999999625,
-     "signedMeanChange": 0.0017565000000000497,
+     "b": 0.004842499999999972,
+     "signedMeanChange": 0.004842499999999972,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|60-63|seconds": {
-     "native": 4570.0,
+     "native": 6410.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 4555.0,
-      "2,1": 4522.0
+      "2,0": 6386.0,
+      "2,1": 6362.0
      },
-     "b": 31.5,
-     "signedMeanChange": -31.5,
+     "b": 36.0,
+     "signedMeanChange": -36.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|60-63|nDrives": {
-     "native": 45,
+     "native": 65,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 45,
-      "2,1": 45
+      "2,0": 65,
+      "2,1": 65
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10239,11 +10254,11 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|60-63|nDays": {
-     "native": 17,
+     "native": 24,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 17,
-      "2,1": 17
+      "2,0": 24,
+      "2,1": 24
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10251,36 +10266,36 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|60-63|ppAtMaxShare|est": {
-     "native": 0.806783,
+     "native": 0.813261,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.811796,
-      "2,1": 0.8055
+      "2,0": 0.827661,
+      "2,1": 0.811341
      },
-     "b": 0.003147999999999984,
-     "signedMeanChange": 0.00186499999999995,
+     "b": 0.00816,
+     "signedMeanChange": 0.006239999999999968,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|63-66|seconds": {
-     "native": 4872.0,
+     "native": 6686.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 4832.0,
-      "2,1": 4842.0
+      "2,0": 6643.0,
+      "2,1": 6652.0
      },
-     "b": 35.0,
-     "signedMeanChange": -35.0,
+     "b": 38.5,
+     "signedMeanChange": -38.5,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|63-66|nDrives": {
-     "native": 47,
+     "native": 66,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 47,
-      "2,1": 47
+      "2,0": 66,
+      "2,1": 66
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10288,11 +10303,11 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|63-66|nDays": {
-     "native": 17,
+     "native": 24,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 17,
-      "2,1": 17
+      "2,0": 24,
+      "2,1": 24
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10300,36 +10315,36 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|63-66|ppAtMaxShare|est": {
-     "native": 0.775883,
+     "native": 0.715355,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.768111,
-      "2,1": 0.789097
+      "2,0": 0.701754,
+      "2,1": 0.713089
      },
-     "b": 0.01049300000000003,
-     "signedMeanChange": 0.002721000000000029,
+     "b": 0.007933499999999982,
+     "signedMeanChange": -0.007933499999999982,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
-     "flag": true
+     "flag": false
     },
     "cellsByEra|hp|shoulder|66-69|seconds": {
-     "native": 4542.0,
+     "native": 5941.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 4537.0,
-      "2,1": 4499.0
+      "2,0": 5936.0,
+      "2,1": 5890.0
      },
-     "b": 24.0,
-     "signedMeanChange": -24.0,
+     "b": 28.0,
+     "signedMeanChange": -28.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|66-69|nDrives": {
-     "native": 44,
+     "native": 60,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 44,
-      "2,1": 44
+      "2,0": 60,
+      "2,1": 60
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10337,11 +10352,11 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|66-69|nDays": {
-     "native": 15,
+     "native": 22,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 15,
-      "2,1": 15
+      "2,0": 22,
+      "2,1": 22
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10349,36 +10364,36 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|66-69|ppAtMaxShare|est": {
-     "native": 0.620013,
+     "native": 0.573547,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.630723,
-      "2,1": 0.601005
+      "2,0": 0.583496,
+      "2,1": 0.553842
      },
-     "b": 0.014859000000000011,
-     "signedMeanChange": -0.004149000000000014,
+     "b": 0.014827000000000035,
+     "signedMeanChange": -0.004878000000000049,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": true
     },
     "cellsByEra|hp|shoulder|69-72|seconds": {
-     "native": 3233.0,
+     "native": 4218.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 3229.0,
-      "2,1": 3219.0
+      "2,0": 4190.0,
+      "2,1": 4186.0
      },
-     "b": 9.0,
-     "signedMeanChange": -9.0,
+     "b": 30.0,
+     "signedMeanChange": -30.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|69-72|nDrives": {
-     "native": 38,
+     "native": 53,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 38,
-      "2,1": 38
+      "2,0": 53,
+      "2,1": 53
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10386,11 +10401,11 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|69-72|nDays": {
-     "native": 15,
+     "native": 22,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 15,
-      "2,1": 15
+      "2,0": 22,
+      "2,1": 22
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10398,36 +10413,36 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|69-72|ppAtMaxShare|est": {
-     "native": 0.25495,
+     "native": 0.220663,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.266302,
-      "2,1": 0.246741
+      "2,0": 0.2312,
+      "2,1": 0.220985
      },
-     "b": 0.009780499999999998,
-     "signedMeanChange": 0.0015714999999999757,
+     "b": 0.00542949999999999,
+     "signedMeanChange": 0.00542949999999999,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
     },
     "cellsByEra|hp|shoulder|72-100|seconds": {
-     "native": 7435.0,
+     "native": 9014.0,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 7394.0,
-      "2,1": 7382.0
+      "2,0": 8933.0,
+      "2,1": 8909.0
      },
-     "b": 47.0,
-     "signedMeanChange": -47.0,
+     "b": 93.0,
+     "signedMeanChange": -93.0,
      "supportLostIn": [],
      "flag": null
     },
     "cellsByEra|hp|shoulder|72-100|nDrives": {
-     "native": 31,
+     "native": 40,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 31,
-      "2,1": 31
+      "2,0": 40,
+      "2,1": 40
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10435,11 +10450,11 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|72-100|nDays": {
-     "native": 14,
+     "native": 20,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 14,
-      "2,1": 14
+      "2,0": 20,
+      "2,1": 20
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -10447,14 +10462,14 @@
      "flag": null
     },
     "cellsByEra|hp|shoulder|72-100|ppAtMaxShare|est": {
-     "native": 0.035378,
+     "native": 0.035425,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.033992,
-      "2,1": 0.035261
+      "2,0": 0.035082,
+      "2,1": 0.038252
      },
-     "b": 0.0007514999999999987,
-     "signedMeanChange": -0.0007514999999999987,
+     "b": 0.0015849999999999996,
+     "signedMeanChange": 0.0012420000000000035,
      "supportLostIn": [],
      "thinnedOutsideNativeCi95": [],
      "flag": false
@@ -12463,38 +12478,38 @@
      "flag": null
     },
     "contrastByEra|hp|shoulder|ppAtMaxShare|est|shoulder": {
-     "native": 0.71482,
+     "native": 0.699651,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.714453,
-      "2,1": 0.715523
+      "2,0": 0.701292,
+      "2,1": 0.697863
      },
-     "b": 0.0005350000000000077,
-     "signedMeanChange": 0.00016800000000000148,
+     "b": 0.0017145000000000077,
+     "signedMeanChange": -7.350000000000412e-05,
      "supportLostIn": [],
      "flag": false
     },
     "contrastByEra|hp|shoulder|ppAtMaxShare|est|warm": {
-     "native": 0.921577,
+     "native": 0.955608,
      "kind": "ratio",
      "perVariant": {
-      "2,0": 0.924415,
-      "2,1": 0.927114
+      "2,0": 0.959241,
+      "2,1": 0.959758
      },
-     "b": 0.004187500000000011,
-     "signedMeanChange": 0.004187500000000011,
+     "b": 0.003891499999999992,
+     "signedMeanChange": 0.003891499999999992,
      "supportLostIn": [],
      "flag": false
     },
     "contrastByEra|hp|shoulder|ppAtMaxShare|diff": {
-     "native": -0.206757,
+     "native": -0.255957,
      "kind": "contrast",
      "perVariant": {
-      "2,0": -0.209963,
-      "2,1": -0.211591
+      "2,0": -0.257949,
+      "2,1": -0.261896
      },
-     "b": 0.00402000000000001,
-     "signedMeanChange": -0.00402000000000001,
+     "b": 0.003965500000000011,
+     "signedMeanChange": -0.003965500000000011,
      "supportLostIn": [],
      "flag": false
     },
@@ -12979,11 +12994,11 @@
      "flag": null
     },
     "support|era_hp|warm|nDrives": {
-     "native": 65,
+     "native": 174,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 65,
-      "2,1": 65
+      "2,0": 174,
+      "2,1": 174
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -12991,11 +13006,11 @@
      "flag": null
     },
     "support|era_hp|warm|nDays": {
-     "native": 13,
+     "native": 40,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 13,
-      "2,1": 13
+      "2,0": 40,
+      "2,1": 40
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -13003,11 +13018,11 @@
      "flag": null
     },
     "support|era_hp|shoulder|nDrives": {
-     "native": 55,
+     "native": 79,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 55,
-      "2,1": 55
+      "2,0": 79,
+      "2,1": 79
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -13015,11 +13030,11 @@
      "flag": null
     },
     "support|era_hp|shoulder|nDays": {
-     "native": 17,
+     "native": 25,
      "kind": "supportOnly",
      "perVariant": {
-      "2,0": 17,
-      "2,1": 17
+      "2,0": 25,
+      "2,1": 25
      },
      "b": 0.0,
      "signedMeanChange": 0.0,
@@ -13157,6 +13172,18 @@
      "signedMeanChange": 1.0,
      "supportLostIn": [],
      "flag": null
+    },
+    "coverage|nRawUnresolved": {
+     "native": 0,
+     "kind": "supportOnly",
+     "perVariant": {
+      "2,0": 0,
+      "2,1": 0
+     },
+     "b": 0.0,
+     "signedMeanChange": 0.0,
+     "supportLostIn": [],
+     "flag": null
     }
    },
    "statusFlips": {},
@@ -13202,10 +13229,6 @@
     "cells|shoulder|69-72|motSidecarPer100km|est",
     "cells|shoulder|72-100|motSidecarPer100km|est",
     "cells|cold|63-66|motSidecarPer100km|est",
-    "cellsByEra|hp|warm|66-69|ppAtMaxShare|est",
-    "cellsByEra|hp|warm|69-72|ppAtMaxShare|est",
-    "cellsByEra|hp|warm|72-100|ppAtMaxShare|est",
-    "cellsByEra|hp|shoulder|63-66|ppAtMaxShare|est",
     "cellsByEra|hp|shoulder|66-69|ppAtMaxShare|est",
     "cellsByEra|kW|warm|60-63|ppAtMaxShare|est",
     "cellsByEra|kW|warm|63-66|ppAtMaxShare|est",
@@ -13340,6 +13363,6 @@
   }
  ],
  "timing": {
-  "seconds": 280
+  "seconds": 348
  }
 }
