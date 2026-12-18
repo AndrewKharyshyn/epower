@@ -1,0 +1,50 @@
+{
+ "ruling": "analyses/M919_lost_leaf_director_ruling.json",
+ "masterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
+ "cause": {
+  "source": "data_health.json soc_spike.range_excluded",
+  "entry": {
+   "file": "2026-12-11_20-57-47.csv",
+   "value": 103.5,
+   "reason": "range",
+   "t_s_from_first_sample": 949.257,
+   "neighbours": [
+    80.0,
+    79.5
+   ],
+   "interval_before_s": 10.333,
+   "interval_after_s": 26.855,
+   "co_timed": {
+    "[BMS] Max Cell Voltage (V)": {
+     "n": 1,
+     "max_abs": 52.997,
+     "dt_s_at_max": 0.227,
+     "bound": 5.0,
+     "reason": "co_timed_implausible"
+    },
+    "[BMS] Output possible power (kW)": {
+     "n": 1,
+     "max_abs": 13254.75,
+     "dt_s_at_max": -0.173,
+     "bound": 1000.0,
+     "reason": "co_timed_implausible"
+    }
+   }
+  },
+  "rule": {
+   "min_pct": 0.0,
+   "max_pct": 100.0,
+   "order": "range first, then the spike rule on the surviving samples (M919)",
+   "co_timed_note": "other channels at the same event are RECORDED only (reason code 'co_timed_implausible'); no figure built on them is re-issued here; M914 holds six composite BMS cells; open item filed (M919 spec Q3)"
+  }
+ },
+ "leaves": {
+  "records/30/disclosure/rawExtremum": {
+   "previous": 103.5
+  },
+  "records/30/disclosure/excludedNote": {
+   "previous": "1 drive(s) with soc_max up to 103.5 % excluded as out-of-range artefacts (> 100 % cap); the reported record is the max of the in-range values."
+  }
+ },
+ "note": "written by tools/m919_write_acks.py; exact paths and previous values, valid for this master only"
+}

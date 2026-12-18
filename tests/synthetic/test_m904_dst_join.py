@@ -61,7 +61,10 @@ A = json.load(open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8"))
 hh = lambda o: hashlib.sha256(json.dumps(o, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 # M912: the three heat-soak decimation leaves were recomputed on the 878-drive master (M904 had pinned their byte hashes as unchanged); they now carry the live master MD5 in their own basis
 _live = hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest()
-assert A["heatSoakGapSensitivity"]["decimationBracket"]["basis"]["masterMd5"] == _live and A["heatSoakDelta"]["decimationBracket"]["basis"]["masterMd5"] == _live and A["heatSoakCarryover"]["decimationBracket"]["basis"]["masterMd5"] == _live, "M912: the three bracket leaves must carry the live master MD5"
+# M919: these leaves are carried sensitivities on the M912 basis (recomputed only by their own *_decimation.py, never at ingestion), so after a later ingestion or a re-issue they keep the M912 master MD5; they must agree with each other and be either the live master or the M912 registered master (the M919 SoC re-issue changes no heat-soak input)
+_M912_MASTER = "68d1189870cf86c8155ce248af29a465"
+_bm = {A[k]["decimationBracket"]["basis"]["masterMd5"] for k in ("heatSoakGapSensitivity", "heatSoakDelta", "heatSoakCarryover")}
+assert len(_bm) == 1 and _bm <= {_live, _M912_MASTER}, "M912: the three bracket leaves must carry one master MD5, the live one or the M912 registered one"
 assert "recomputed at M912" in A["heatSoakGapSensitivity"]["notes"]["decimationBracket"]
 assert __import__("re").fullmatch(r"M\d+", A["heatSoakGapSensitivity"]["staleness"]["refreshedAt"]) and "UTC (DST-aware" in A["heatSoakGapSensitivity"]["notes"]["join"]
 print("OK test_m904_dst_join: UTC gap known answers, DST pair joins only under utc, ambiguous hour STOPs, naive gapH restored, join_classes / build_pairs source unchanged")

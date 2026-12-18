@@ -1,20 +1,20 @@
 {
- "generated_utc": "2026-12-17T11:15:14+00:00",
- "changelog_head": "## M916 (2026-12-17): Recompute of the M880 decimation resolution bracket of socCeilingView on the 878-drive master (method unchanged, payload-only), no new escalation",
+ "generated_utc": "2026-12-18T17:42:03+00:00",
+ "changelog_head": "## M920 (2026-12-18): Checkpoint resume restored only 10 stages in chains over 100 stages (entry folders sorted as text): numeric order, regression test; release_check copies data_health.json",
  "drive_master": {
   "rows": 878,
   "cols": 190,
-  "md5": "68d1189870cf86c8155ce248af29a465",
-  "bytes": 925118
+  "md5": "91c147b1d7c31ab572375fdcc2f12bdc",
+  "bytes": 925996
  },
  "summary_arrays": {
   "top_level_keys": 251,
   "meta_totalDrives": 878,
   "meta_dateRange": "May 11 \u2013 Dec 14, 2026",
-  "md5": "728f3cb9bd773151f09646fac3307824"
+  "md5": "78482ef53d3585660883a16c17a1c0f8"
  },
  "raw": {
-  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\.claude\\worktrees\\bootstrap-era-m880-117423\\raw",
+  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
   "csv_files_on_disk": 889,
   "manifest": {
    "snapshotId": "2026-12-15_b42d972cab467f82",
@@ -28,8 +28,8 @@
   }
  },
  "git": {
-  "head": "6a62e260",
-  "dirty": false
+  "head": "bb56fa20",
+  "dirty": true
  },
  "python": "3.12.10"
 }

@@ -1,0 +1,36 @@
+{
+ "ruling": "analyses/M919_gtr_director_ruling.json",
+ "alsoCites": "analyses/M908_gtr_director_ruling.json",
+ "supersedes": "analyses/M908_gtr_flip_ack.json",
+ "driveMasterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
+ "previousDriveMasterMd5": "68d1189870cf86c8155ce248af29a465",
+ "sensitivityAxesSha256": "15c96a1239f3c8dfa798ab85adfab9119f5f67b87c0a5e5508daf29cb78f7d0b",
+ "acknowledged": [
+  {
+   "axis": "BASE (central)",
+   "fgen": 0.507
+  },
+  {
+   "axis": "BSFC optimistic (-6%)",
+   "fgen": 0.527
+  },
+  {
+   "axis": "η_gen high (0.97)",
+   "fgen": 0.515
+  },
+  {
+   "axis": "P_aux high (1.2kW)",
+   "fgen": 0.528
+  },
+  {
+   "axis": "cold penalty OFF",
+   "fgen": 0.531
+  },
+  {
+   "axis": "OPT band wide (1750-2250)",
+   "fgen": 0.508
+  }
+ ],
+ "ownerDecision": "none: no Andrii approval implied or required",
+ "note": "acknowledgement re-bound to the M919 master (content unchanged); written by tools/m919_write_acks.py from the stop record"
+}

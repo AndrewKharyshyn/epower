@@ -1,0 +1,494 @@
+{
+ "nFilesRead": 878,
+ "channels": {
+  "[BMS] HV State of charge (%)": {
+   "lo": 0.0,
+   "hi": 100.0,
+   "class": "A",
+   "basis": "physical: percent state of charge",
+   "nSamples": 904014,
+   "nOutside": 1,
+   "nDrivesTouched": 1,
+   "worstDrives": [
+    [
+     "2026-12-11 20-57-47.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    103.5
+   ]
+  },
+  "[BMS] HV Battery Temperature Sensor 1 (": {
+   "lo": -50.0,
+   "hi": 80.0,
+   "class": "A",
+   "basis": "physical: pack sensor window; 107 is a repeated sentinel across sensors and the intake air probe",
+   "nSamples": 383960,
+   "nOutside": 10,
+   "nDrivesTouched": 5,
+   "worstDrives": [
+    [
+     "2026-06-10 09-41-00.csv",
+     5
+    ],
+    [
+     "2026-06-27 08-52-19.csv",
+     2
+    ],
+    [
+     "2026-06-09 13-20-41.csv",
+     1
+    ],
+    [
+     "2026-06-12 14-24-00.csv",
+     1
+    ],
+    [
+     "2026-06-18 12-46-11.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    107.0
+   ]
+  },
+  "[BMS] HV Battery Temperature Sensor 2 (": {
+   "lo": -50.0,
+   "hi": 80.0,
+   "class": "A",
+   "basis": "same",
+   "nSamples": 377839,
+   "nOutside": 13,
+   "nDrivesTouched": 8,
+   "worstDrives": [
+    [
+     "2026-06-10 09-41-00.csv",
+     3
+    ],
+    [
+     "2026-06-27 08-52-19.csv",
+     3
+    ],
+    [
+     "2026-06-09 13-20-41.csv",
+     2
+    ],
+    [
+     "2026-06-12 14-24-00.csv",
+     1
+    ],
+    [
+     "2026-06-18 12-46-11.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    107.0
+   ]
+  },
+  "[BMS] HV Battery Temperature Sensor 3 (": {
+   "lo": -50.0,
+   "hi": 80.0,
+   "class": "A",
+   "basis": "same",
+   "nSamples": 377788,
+   "nOutside": 15,
+   "nDrivesTouched": 10,
+   "worstDrives": [
+    [
+     "2026-06-10 09-41-00.csv",
+     5
+    ],
+    [
+     "2026-06-27 08-52-19.csv",
+     2
+    ],
+    [
+     "2026-06-09 13-20-41.csv",
+     1
+    ],
+    [
+     "2026-06-12 14-24-00.csv",
+     1
+    ],
+    [
+     "2026-06-18 12-46-11.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    107.0
+   ]
+  },
+  "[BMS] HV Battery Temperature Sensor 4 (": {
+   "lo": -50.0,
+   "hi": 80.0,
+   "class": "A",
+   "basis": "same",
+   "nSamples": 377785,
+   "nOutside": 18,
+   "nDrivesTouched": 11,
+   "worstDrives": [
+    [
+     "2026-06-10 09-41-00.csv",
+     4
+    ],
+    [
+     "2026-06-27 08-52-19.csv",
+     3
+    ],
+    [
+     "2026-05-15 22-22-40.csv",
+     2
+    ],
+    [
+     "2026-07-24 17-48-28.csv",
+     2
+    ],
+    [
+     "2026-05-15 19-15-51.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    107.0
+   ]
+  },
+  "[BMS] HV Battery Intake Air Temperature (": {
+   "lo": -50.0,
+   "hi": 80.0,
+   "class": "A",
+   "basis": "physical: -100 is a missing-value sentinel, 107 a repeated glitch value; 80 equals the existing records cap",
+   "nSamples": 357666,
+   "nOutside": 29054,
+   "nDrivesTouched": 354,
+   "worstDrives": [
+    [
+     "2026-10-14 06-51-43.csv",
+     847
+    ],
+    [
+     "2026-10-10 06-57-23.csv",
+     765
+    ],
+    [
+     "2026-10-10 19-49-29.csv",
+     715
+    ],
+    [
+     "2026-10-17 18-22-49.csv",
+     658
+    ],
+    [
+     "2026-10-14 09-29-12.csv",
+     636
+    ]
+   ],
+   "exampleValues": [
+    -100.0,
+    107.0
+   ]
+  },
+  "[BMS] HV Battery voltage (V)": {
+   "lo": 200.0,
+   "hi": 450.0,
+   "class": "A",
+   "basis": "physical: pack nominal about 355 V; a pack above 450 V is not a battery state (corpus q99.99 is 396 V)",
+   "nSamples": 880167,
+   "nOutside": 7,
+   "nDrivesTouched": 5,
+   "worstDrives": [
+    [
+     "2026-12-11 20-57-47.csv",
+     3
+    ],
+    [
+     "2026-05-23 11-33-05.csv",
+     1
+    ],
+    [
+     "2026-06-09 13-20-41.csv",
+     1
+    ],
+    [
+     "2026-06-10 09-41-00.csv",
+     1
+    ],
+    [
+     "2026-06-25 12-28-50.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    529.96,
+    530.19
+   ]
+  },
+  "[BMS] Max Cell Voltage (V)": {
+   "lo": 1.5,
+   "hi": 5.0,
+   "class": "A",
+   "basis": "physical: Li-ion cell window; 52.997 is a decimal-shift style glitch",
+   "nSamples": 880130,
+   "nOutside": 13,
+   "nDrivesTouched": 9,
+   "worstDrives": [
+    [
+     "2026-12-11 20-57-47.csv",
+     5
+    ],
+    [
+     "2026-05-23 11-33-05.csv",
+     1
+    ],
+    [
+     "2026-06-09 13-20-41.csv",
+     1
+    ],
+    [
+     "2026-06-10 09-41-00.csv",
+     1
+    ],
+    [
+     "2026-06-11 06-11-20.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    52.996,
+    52.997
+   ]
+  },
+  "[BMS] Min Cell Voltage (V)": {
+   "lo": 1.5,
+   "hi": 5.0,
+   "class": "A",
+   "basis": "same",
+   "nSamples": 880079,
+   "nOutside": 18,
+   "nDrivesTouched": 10,
+   "worstDrives": [
+    [
+     "2026-06-10 09-41-00.csv",
+     5
+    ],
+    [
+     "2026-06-27 08-52-19.csv",
+     3
+    ],
+    [
+     "2026-12-11 20-57-47.csv",
+     3
+    ],
+    [
+     "2026-05-15 22-22-40.csv",
+     1
+    ],
+    [
+     "2026-06-09 13-20-41.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    52.996,
+    52.997,
+    52.998
+   ]
+  },
+  "[VCM] HV Battery Available Charge Display (%)": {
+   "lo": 0.0,
+   "hi": 100.0,
+   "class": "A",
+   "basis": "physical: percent; 255 is a 0xFF byte sentinel",
+   "nSamples": 345065,
+   "nOutside": 7,
+   "nDrivesTouched": 1,
+   "worstDrives": [
+    [
+     "2026-08-13 14-46-01.csv",
+     7
+    ]
+   ],
+   "exampleValues": [
+    255.0
+   ]
+  },
+  "[VCM] HV Coolant Temperature (": {
+   "lo": -50.0,
+   "hi": 150.0,
+   "class": "A",
+   "basis": "physical: coolant window; 547.5 is not a coolant state",
+   "nSamples": 606737,
+   "nOutside": 12,
+   "nDrivesTouched": 5,
+   "worstDrives": [
+    [
+     "2026-08-13 14-46-01.csv",
+     8
+    ],
+    [
+     "2026-06-09 13-20-41.csv",
+     1
+    ],
+    [
+     "2026-06-17 15-09-30.csv",
+     1
+    ],
+    [
+     "2026-06-18 12-46-11.csv",
+     1
+    ],
+    [
+     "2026-07-17 10-34-48.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    215.0,
+    547.5
+   ]
+  },
+  "[BMS] Output possible power (kW)": {
+   "lo": 0.0,
+   "hi": 200.0,
+   "class": "A",
+   "basis": "physical: pack discharge limit is below the 150 kW motor rating; 13,254.75 kW is a glitch (M914)",
+   "nSamples": 42355,
+   "nOutside": 1,
+   "nDrivesTouched": 1,
+   "worstDrives": [
+    [
+     "2026-12-11 20-57-47.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    13254.75
+   ]
+  },
+  "Миттєва витрата палива (л/год) (L/h)": {
+   "lo": 0.0,
+   "hi": 80.0,
+   "class": "A",
+   "basis": "physical: engine fuel flow cannot exceed about 48 L/h at full load; 154.75 L/h is a glitch",
+   "nSamples": 555400,
+   "nOutside": 1,
+   "nDrivesTouched": 1,
+   "worstDrives": [
+    [
+     "2026-05-11 18-57-09.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    154.7500023059547
+   ]
+  },
+  "Витрати палива (L/h)": {
+   "lo": 0.0,
+   "hi": 80.0,
+   "class": "A",
+   "basis": "same channel family",
+   "nSamples": 438192,
+   "nOutside": 1,
+   "nDrivesTouched": 1,
+   "worstDrives": [
+    [
+     "2026-05-11 18-57-09.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    154.7500023059547
+   ]
+  },
+  "Моментальна потужність двигуна (від витрати пального": {
+   "lo": 0.0,
+   "hi": 250.0,
+   "class": "A",
+   "basis": "physical: engine power from fuel flow cannot exceed a few hundred kW (engine about 106 kW); 605 kW is a glitch",
+   "nSamples": 555400,
+   "nOutside": 1,
+   "nDrivesTouched": 1,
+   "worstDrives": [
+    [
+     "2026-05-11 18-57-09.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    605.4126343543876
+   ]
+  },
+  "Абсолютне значення навантаження на двигун (%)": {
+   "lo": 0.0,
+   "hi": 300.0,
+   "class": "A",
+   "basis": "the existing records cap (OBD absolute load PID artefacts up to 1712.5 %)",
+   "nSamples": 898911,
+   "nOutside": 13,
+   "nDrivesTouched": 10,
+   "worstDrives": [
+    [
+     "2026-06-27 08-52-19.csv",
+     3
+    ],
+    [
+     "2026-05-15 22-22-40.csv",
+     2
+    ],
+    [
+     "2026-05-23 11-33-05.csv",
+     1
+    ],
+    [
+     "2026-06-09 13-20-41.csv",
+     1
+    ],
+    [
+     "2026-06-10 09-41-00.csv",
+     1
+    ]
+   ],
+   "exampleValues": [
+    401.5686274509804,
+    527.4509803921569,
+    540.3921568627451,
+    544.3137254901961,
+    1204.7058823529412,
+    1319.2156862745098,
+    1712.549019607843
+   ]
+  },
+  "Середня витрата палива (л/100 км) (Тиждень)": {
+   "lo": 0.0,
+   "hi": 30.0,
+   "class": "A",
+   "basis": "physical: fuel consumption; 18,724 L/100 km is a divide-by-small-distance glitch",
+   "nSamples": 553942,
+   "nOutside": 425,
+   "nDrivesTouched": 2,
+   "worstDrives": [
+    [
+     "2026-12-14 07-54-52.csv",
+     224
+    ],
+    [
+     "2026-12-07 07-42-36.csv",
+     201
+    ]
+   ],
+   "exampleValues": [
+    30.065037240216142,
+    30.26121597478833,
+    30.319701716990927,
+    30.40952751817237,
+    30.59844576503624,
+    30.623236291891786,
+    30.774446363365524,
+    30.80784951359569
+   ]
+  }
+ }
+}

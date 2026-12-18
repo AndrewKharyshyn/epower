@@ -104,7 +104,8 @@ def precompute(g):
     out['dist_km']=float(d.iloc[-1]-d.iloc[0]) if len(d)>2 else np.nan
     u=g['used'].dropna()
     out['fuel_used_L']=float(u.iloc[-1]-u.iloc[0]) if len(u)>2 else np.nan
-    s=g['soc'].dropna()
+    from soc_spike import soc_range_clean      # M919: out-of-range SoC is missing before first/last
+    s=pd.Series(soc_range_clean(g['soc'].to_numpy()),index=g.index).dropna()
     out['dsoc']=float(s.iloc[-1]-s.iloc[0]) if len(s)>2 else np.nan
     return out
 

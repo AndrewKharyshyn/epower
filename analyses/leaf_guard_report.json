@@ -1,10 +1,9 @@
 {
- "nPreviousLeaves": 505947,
- "nLost": 124,
+ "nPreviousLeaves": 505924,
+ "nLost": 2,
  "expectedByRule": {
-  "m912-heatSoakCarryover-bracket-ack": 34,
-  "m912-heatSoakDelta-bracket-ack": 65,
-  "m912-heatSoakGapSensitivity-bracket-ack": 25
+  "m919-records-soc-rawExtremum": 1,
+  "m919-records-soc-excludedNote": 1
  },
  "nUnexpected": 0,
  "unexpected": [],
@@ -167,6 +166,13 @@
   "m909-stamp-5",
   "m912-heatSoakCarryover-bracket-ack",
   "m912-heatSoakDelta-bracket-ack",
-  "m912-heatSoakGapSensitivity-bracket-ack"
+  "m912-heatSoakGapSensitivity-bracket-ack",
+  "m913-stamp-computedAtNote-general",
+  "m913-stamp-input-renamed-declaredIdentity",
+  "m913-stamp-input-renamed-upstreamHashes",
+  "m913-stamp-carried-to-computed-carriedForward-count",
+  "m913-stamp-carried-to-computed-basisNDrives-count",
+  "m919-records-soc-rawExtremum",
+  "m919-records-soc-excludedNote"
  ]
 }

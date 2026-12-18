@@ -52,6 +52,29 @@ SUPPORT = {
 }
 
 
+SOC_NOTE_OLD = ("Highest SoC observed in these logs. It does not establish the absolute controller ceiling or BMS intent; "
+                "no logged drive reached 100%.")
+SOC_NOTE_NEW = ("Highest SoC among retained samples. It does not establish the absolute controller ceiling or BMS intent; "
+                "no retained sample reached 100%. Out-of-range samples, where any exist, are quarantined at the source as "
+                "logging artefacts (see the record disclosure).")
+
+
+def _soc_quarantine_leaf():
+    """M919: count of SoC samples quarantined at the source by the physical-range rule, read from the script-written data_health.json (soc_spike.range_excluded)."""
+    import hashlib
+    p = os.path.join(WORK, "data_health.json")
+    try:
+        with open(p, "rb") as f:
+            raw = f.read()
+        blk = json.loads(raw.decode("utf-8"))["soc_spike"]
+        ex = blk.get("range_excluded") or []
+        return {"nSamples": len(ex), "nDrives": len({e["file"] for e in ex}), "maxValue": (max(e["value"] for e in ex) if ex else None),
+                "reason": "range", "rule": blk.get("range_rule", {}).get("order"), "source": "data_health.json soc_spike.range_excluded",
+                "dataHealthSha256": hashlib.sha256(raw).hexdigest()}
+    except (OSError, ValueError, KeyError):
+        return {"status": "not available: data_health.json soc_spike block missing"}
+
+
 def _cap_disclosure(dm, col, cap, direction, unit, chan_note):
     s = dm[col].dropna()
     if direction == "max":
@@ -130,6 +153,10 @@ def apply(arr, dm):
                 break
             if metric.startswith(prefix) and col in dm.columns:
                 disc = _cap_disclosure(dm, col, cap, direction, unit, chan_note)
+                if col == "soc_max":
+                    disc["quarantinedAtSource"] = _soc_quarantine_leaf()      # M919: the artefact is not hidden, it is quarantined and counted
+                    if isinstance(r.get("note"), str) and SOC_NOTE_OLD in r["note"]:      # idempotent migration of the payload text (the builder text carries the new wording)
+                        r["note"] = r["note"].replace(SOC_NOTE_OLD, SOC_NOTE_NEW)
                 break
         if disc is None:
             disc = {"eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap "

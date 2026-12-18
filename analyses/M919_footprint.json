@@ -1,0 +1,329 @@
+{
+ "milestone": "M919",
+ "comparedWith": "git HEAD (M918) summary_arrays.json",
+ "changedLeaves": 2097,
+ "changedTopKeys": 90,
+ "classes": {
+  "BOOKKEEPING": [
+   "allYearModel",
+   "batteryVsAmbientPeakConvention",
+   "betweenDriveLogging",
+   "bmsPowerMap",
+   "bmsPowerMapComposite",
+   "bmsRegenState",
+   "capacityAnchors",
+   "capacityBasis",
+   "cellObservability",
+   "cellSpreadRelaxationSensitivity",
+   "cellSpreadWeekly",
+   "changePoints",
+   "cohortContrast",
+   "coldNeutralContext",
+   "commonSupportBridge",
+   "energyPackets",
+   "energyPacketsCompiled",
+   "engineContextFields",
+   "engineOnBySpeedRule",
+   "engineOnDurationRule",
+   "engineOnRule",
+   "engineStartRate",
+   "evTraction",
+   "exposureScenarios",
+   "exposureVector",
+   "fuelAnalytics",
+   "fuelContract",
+   "fuelStates",
+   "fuelWarmup",
+   "generatorTractionRecon",
+   "heatSoakDelta",
+   "highwayStates",
+   "hvcTurboActivityRule",
+   "loggerCadence",
+   "motoredShare",
+   "observedMixDetail",
+   "parkedTimeBudget",
+   "pidEpoch",
+   "powerDuration",
+   "powerDurationUninterrupted",
+   "powerFadeTemperatureControls",
+   "powerFadeTemperatureSpecs",
+   "powerFadeWindowSensitivity",
+   "powerPeakTemperature",
+   "regenCaptureV2",
+   "regenCaptureV2H",
+   "regenDisplayV2",
+   "regenDisplayV2Compiled",
+   "regenSocStandardized",
+   "resistanceJointSensitivity",
+   "resistanceSupportRestricted",
+   "restartTemperature",
+   "rpmModeCentres",
+   "rpmOptBand",
+   "seasonalCharts",
+   "seasonalFits",
+   "signalValidity",
+   "socBandsLinked",
+   "socHysteresis",
+   "socHysteresisV2",
+   "spreadFitProvenance",
+   "steadyLoadSpread",
+   "stopGoPerDrive",
+   "temperatureProbeRanking",
+   "thermalProvenance",
+   "torqueDecoder",
+   "turboByRpmRule",
+   "turboBySpeedCtxRule",
+   "urbanContrastBalance"
+  ],
+  "BOOKKEEPING(stamps)": [
+   "_artifactStamps",
+   "determinism",
+   "evidenceLedger"
+  ],
+  "DRIFT": [
+   "channelDependency"
+  ],
+  "EFFECT": [
+   "dissipationCensus",
+   "dodSocLevelSensitivity",
+   "eolBaselines",
+   "highwayVsCity",
+   "kLadderScenarios",
+   "ledgerCrossCheck",
+   "meta",
+   "records",
+   "rfCycleCumulative",
+   "rfDodHistogram",
+   "socBandReset",
+   "socVcmMapping"
+  ],
+  "EFFECT(dependent, control-tree attributed)": [
+   "cellSpreadStep",
+   "earlyLateContrast",
+   "socEpisodes",
+   "windowUse",
+   "windowUseCompiled"
+  ]
+ },
+ "leafCountByKey": {
+  "_artifactStamps": 1482,
+  "socEpisodes": 248,
+  "cellSpreadStep": 72,
+  "seasonalCharts": 30,
+  "earlyLateContrast": 19,
+  "generatorTractionRecon": 19,
+  "windowUse": 16,
+  "dodSocLevelSensitivity": 13,
+  "rfDodHistogram": 13,
+  "kLadderScenarios": 11,
+  "records": 11,
+  "evidenceLedger": 10,
+  "ledgerCrossCheck": 10,
+  "windowUseCompiled": 9,
+  "dissipationCensus": 6,
+  "powerFadeTemperatureControls": 6,
+  "channelDependency": 5,
+  "spreadFitProvenance": 5,
+  "exposureScenarios": 4,
+  "rfCycleCumulative": 4,
+  "socBandReset": 4,
+  "regenCaptureV2": 3,
+  "regenCaptureV2H": 3,
+  "regenDisplayV2Compiled": 3,
+  "socVcmMapping": 3,
+  "allYearModel": 2,
+  "batteryVsAmbientPeakConvention": 2,
+  "bmsPowerMapComposite": 2,
+  "changePoints": 2,
+  "engineOnBySpeedRule": 2,
+  "engineOnDurationRule": 2,
+  "engineOnRule": 2,
+  "eolBaselines": 2,
+  "evTraction": 2,
+  "exposureVector": 2,
+  "highwayVsCity": 2,
+  "hvcTurboActivityRule": 2,
+  "meta": 2,
+  "motoredShare": 2,
+  "powerFadeTemperatureSpecs": 2,
+  "rpmModeCentres": 2,
+  "rpmOptBand": 2,
+  "socBandsLinked": 2,
+  "socHysteresis": 2,
+  "socHysteresisV2": 2,
+  "turboByRpmRule": 2,
+  "turboBySpeedCtxRule": 2,
+  "urbanContrastBalance": 2,
+  "betweenDriveLogging": 1,
+  "bmsPowerMap": 1,
+  "bmsRegenState": 1,
+  "capacityAnchors": 1,
+  "capacityBasis": 1,
+  "cellObservability": 1,
+  "cellSpreadRelaxationSensitivity": 1,
+  "cellSpreadWeekly": 1,
+  "cohortContrast": 1,
+  "coldNeutralContext": 1,
+  "commonSupportBridge": 1,
+  "determinism": 1,
+  "energyPackets": 1,
+  "energyPacketsCompiled": 1,
+  "engineContextFields": 1,
+  "engineStartRate": 1,
+  "fuelAnalytics": 1,
+  "fuelContract": 1,
+  "fuelStates": 1,
+  "fuelWarmup": 1,
+  "heatSoakDelta": 1,
+  "highwayStates": 1,
+  "loggerCadence": 1,
+  "observedMixDetail": 1,
+  "parkedTimeBudget": 1,
+  "pidEpoch": 1,
+  "powerDuration": 1,
+  "powerDurationUninterrupted": 1,
+  "powerFadeWindowSensitivity": 1,
+  "powerPeakTemperature": 1,
+  "regenDisplayV2": 1,
+  "regenSocStandardized": 1,
+  "resistanceJointSensitivity": 1,
+  "resistanceSupportRestricted": 1,
+  "restartTemperature": 1,
+  "seasonalFits": 1,
+  "signalValidity": 1,
+  "steadyLoadSpread": 1,
+  "stopGoPerDrive": 1,
+  "temperatureProbeRanking": 1,
+  "thermalProvenance": 1,
+  "torqueDecoder": 1
+ },
+ "otherKeysWithValueLeaves": {},
+ "expectedValueLeaves": {
+  "^/capacityBasis/exposure/socRainflowEFC/value$": [
+   "/capacityBasis/exposure/socRainflowEFC/value"
+  ],
+  "^/seasonalCharts/charts/SocLevelSensitivityChart/": [
+   "/seasonalCharts/charts/SocLevelSensitivityChart/data/all/classRatioAtHiRungVsCity/highway",
+   "/seasonalCharts/charts/SocLevelSensitivityChart/data/all/classRatioAtHiRungVsCity/mixed",
+   "/seasonalCharts/charts/SocLevelSensitivityChart/data/all/perClassPerKm/rf_damage_k2/city",
+   "/seasonalCharts/charts/SocLevelSensitivityChart/data/all/perClassPerKm/rf_damage_k2_socband_hi/city",
+   "/seasonalCharts/charts/SocLevelSensitivityChart/data/all/scenarios/Observed logged mix/flatPerKm",
+   "/seasonalCharts/charts/SocLevelSensitivityChart/data/all/scenarios/Observed logged mix/ladder/0/weightedPerKm"
+  ],
+  "/provenance/reparsedDrives$": [
+   "/engineOnBySpeedRule/provenance/reparsedDrives",
+   "/engineOnDurationRule/provenance/reparsedDrives",
+   "/engineOnRule/provenance/reparsedDrives",
+   "/hvcTurboActivityRule/provenance/reparsedDrives",
+   "/motoredShare/provenance/reparsedDrives",
+   "/rpmModeCentres/provenance/reparsedDrives"
+  ],
+  "^/exposureScenarios/sources/": [
+   "/exposureScenarios/sources/exposure_frame_check.json",
+   "/exposureScenarios/sources/scenario_gates.json",
+   "/exposureScenarios/sources/state_params.json"
+  ],
+  "^/generatorTractionRecon/refreshedBlocks/\\d+/(source/|status$)": [
+   "/generatorTractionRecon/refreshedBlocks/0/source/O",
+   "/generatorTractionRecon/refreshedBlocks/0/source/scripts/recon_engine.py",
+   "/generatorTractionRecon/refreshedBlocks/0/status",
+   "/generatorTractionRecon/refreshedBlocks/1/source/O",
+   "/generatorTractionRecon/refreshedBlocks/1/source/scripts/recon_engine.py",
+   "/generatorTractionRecon/refreshedBlocks/1/status"
+  ],
+  "retention/consecutive$": [
+   "/powerFadeTemperatureControls/resistanceProxyS0/crossValidation/retention/consecutive",
+   "/powerFadeTemperatureControls/resistanceProxyS1/crossValidation/retention/consecutive"
+  ],
+  "^/spreadFitProvenance/nRecords$": [
+   "/spreadFitProvenance/nRecords"
+  ],
+  "^/socHysteresisV2/tempLadderMonitor/generated$": [
+   "/socHysteresisV2/tempLadderMonitor/generated"
+  ]
+ },
+ "expectedValueLeafReasons": {
+  "^/capacityBasis/exposure/socRainflowEFC/value$": "EFFECT: Rainflow-EFC on the energy-supported set (533.125 -> 532.89), same cause as rfEfcSum",
+  "^/seasonalCharts/charts/SocLevelSensitivityChart/": "EFFECT: chart data mirror of dodSocLevelSensitivity",
+  "/provenance/reparsedDrives$": "BOOKKEEPING: number of drives reparsed this run (cache state: 82 -> 0), not a result",
+  "^/exposureScenarios/sources/": "BOOKKEEPING: sha256 of sidecar files read by the scenario block",
+  "^/generatorTractionRecon/refreshedBlocks/\\d+/(source/|status$)": "BOOKKEEPING: source hashes (recon_engine.py got the range filter) and the label 'ingestion M908' -> 'M919' in the status text",
+  "retention/consecutive$": "BOOKKEEPING: counter of consecutive cross-validation retentions, incremented by one more pipeline run on a new master",
+  "^/spreadFitProvenance/nRecords$": "BOOKKEEPING: one more provenance record appended (history of fits)",
+  "^/socHysteresisV2/tempLadderMonitor/generated$": "BOOKKEEPING: timestamp"
+ },
+ "verdictLikeLeavesChanged": [
+  {
+   "path": "/dissipationCensus/record/label",
+   "old": "Dec11 D4",
+   "new": "Jul19 D1"
+  }
+ ],
+ "nVerdictLikeLeavesChanged": 1,
+ "estimatesVsPreviousCi95": {
+  "inside": 14,
+  "outside": [],
+  "nOutside": 0
+ },
+ "driveAndDayCounts": {
+  "windowUse": {
+   "nCountLeaves": 92,
+   "changed": {}
+  },
+  "windowUseCompiled": {
+   "nCountLeaves": 70,
+   "changed": {}
+  },
+  "socEpisodes": {
+   "nCountLeaves": 453,
+   "changed": {}
+  },
+  "earlyLateContrast": {
+   "nCountLeaves": 10,
+   "changed": {}
+  }
+ },
+ "reissuedKpis": {
+  "meta.rfEfcSum": [
+   537.1,
+   536.8
+  ],
+  "meta.rfDamageK2Sum": [
+   55.34,
+   55.17
+  ],
+  "eolBaselines.socWindow": [
+   {
+    "minPct": 42.0,
+    "maxPct": 103.5,
+    "spanPp": 61.5
+   },
+   {
+    "minPct": 42.0,
+    "maxPct": 88.0,
+    "spanPp": 46.0
+   }
+  ]
+ },
+ "controlTreeAttribution": {
+  "tree": "git worktree at origin/main (M918 code, M918 master 68d1189870cf86c8155ce248af29a465)",
+  "stagesRunAlone": [
+   "cell_spread_step",
+   "early_late_contrast",
+   "dependency_audit",
+   "window_use",
+   "m850_refresh"
+  ],
+  "reproducesHead": [
+   "cellSpreadStep",
+   "earlyLateContrast",
+   "windowUse",
+   "windowUseCompiled",
+   "socEpisodes"
+  ],
+  "doesNotReproduceHead": [
+   "channelDependency"
+  ],
+  "note": "channelDependency in HEAD was a stale carried block: the control gives the values the M919 run gives (provenance drift, not an M919 effect)"
+ }
+}

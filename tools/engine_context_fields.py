@@ -127,6 +127,9 @@ def _grid(df):
     if "Витрати палива (L/h)" not in g.columns and "Миттєва витрата палива (л/год) (L/h)" in g.columns: g = g.assign(**{"Витрати палива (L/h)": g["Миттєва витрата палива (л/год) (L/h)"]})   # M827 alias
     keep = [c for c in COLS if c in g.columns]
     g = g[keep].apply(pd.to_numeric, errors="coerce").rename(columns=COLS)
+    if "soc" in g.columns:                                        # M919: out-of-range SoC is missing (soc_hi threshold, dropna rule)
+        from soc_spike import soc_range_clean
+        g["soc"] = soc_range_clean(g["soc"].to_numpy())
     return g.resample("1s").mean().ffill(limit=3), df
 
 

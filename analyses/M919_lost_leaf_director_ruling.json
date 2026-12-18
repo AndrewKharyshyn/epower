@@ -1,0 +1,24 @@
+{
+ "milestone": "M919",
+ "date": "2026-12-17",
+ "role": "research-director (subagent, Opus), brief of the main session (leaf_guard collected finding of the M919 stop-collection pass runs/20261217T223452Z)",
+ "decision": "accept (conditional)",
+ "q1": "YES. The two lost leaves records/30/disclosure/rawExtremum and records/30/disclosure/excludedNote are accepted as expected under a new script-written ack. New stop type (not an M908 re-bind), covered by this ruling. It follows mechanically from the pre-registered range-first rule (spec Rev 2); the record value and winner do not change; nothing moves outside a CI. No extra blind audit beyond the M919 T2/T3 audit, but the ack is valid only after that audit passes (analyses/M919_audit.json: reproduced).",
+ "q2": "The caption 'no logged drive reached 100%' overstated things once the disclosure was gone (the raw log of 2026-12-11 20-57-47 contains a 103.5 sample): the caption refers to retained samples and points to the quarantine.",
+ "q3": "Stamp re-issue: no objection, provided the 12 keys with substantive changes (73 leaves) are inside the dependent set named by the spec; any key outside escalates. Carried blocks (generatorTractionRecon.crossval, the M119-v2 carry and the other carriedForward stamps) keep their carried labels and are not restamped as computed (spec).",
+ "conditions": [
+  "The ack rules match exact paths and exact previous values (no wildcard) and are bound to master MD5 91c147b1d7c31ab572375fdcc2f12bdc AND to the cause: the data_health soc_range entry (file, timestamp, value 103.5, reason 'range'). An ack bound only to the MD5 is not enough.",
+  "The ack script asserts the current state: excludedByCap == 0, keptExtremum == 88.0 (20260719_154351.csv), record value and winnerFiles unchanged, cap == 100 still present; it fails if any differ.",
+  "Keep the disclosure visible: a script-written leaf in records/30/disclosure (quarantinedAtSource: samples, drives, link to data_health soc_range) is added; the artefact is not hidden.",
+  "CHANGELOG: the cap stays in force but no longer excludes any drive because the single out-of-range sample is quarantined at the source; before/after MD5, the control-versus-patched effect set (12 keys, 73 leaves, script-written) and the ack file.",
+  "No PR until the T2/T3 blind audit (done), C1/C2 of the GTR ruling and the G8 regen O7 check have passed."
+ ],
+ "wording": [
+  "Caption: 'Highest SoC among retained samples; it does not establish the controller ceiling or BMS intent. No retained sample reached 100 %; one out-of-range sample (103.5 %, one drive) is quarantined at the source as a logging artefact (data_health soc_range).'",
+  "Say 'quarantined/excluded as out-of-range', never 'corrected', 'fixed' or 'error removed'; raw files are unchanged.",
+  "Never 'the battery never exceeds/reaches X %' or any claim about a ceiling.",
+  "Add the old wording 'no logged drive reached 100%' to language_gate as a rule with ledger id M919.",
+  "No new article figure."
+ ],
+ "needs_andrii_signoff": false
+}
