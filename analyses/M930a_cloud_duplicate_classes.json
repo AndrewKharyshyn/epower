@@ -1,0 +1,168 @@
+{
+ "conflictFieldsByClass": {
+  "float_representation": 93,
+  "stored_precision": 0,
+  "substantive": 6
+ },
+ "importerConflictCount": 99,
+ "milestone": "M930a item 6",
+ "perStream": {
+  "Geolocation": {
+   "complementary_timestamps": 1710,
+   "conflict_fields_by_class": {
+    "float_representation": 93,
+    "stored_precision": 0,
+    "substantive": 2
+   },
+   "conflict_timestamps": 90,
+   "rows_absorbed_exact_repeat": 60,
+   "rows_in_store": 46138,
+   "rows_read_all_exports": 46198,
+   "timestamps_with_several_rows": 1800
+  },
+  "Odometer": {
+   "complementary_timestamps": 0,
+   "conflict_fields_by_class": {
+    "float_representation": 0,
+    "stored_precision": 0,
+    "substantive": 4
+   },
+   "conflict_timestamps": 2,
+   "rows_absorbed_exact_repeat": 58,
+   "rows_in_store": 44307,
+   "rows_read_all_exports": 44365,
+   "timestamps_with_several_rows": 2
+  },
+  "System_Safety_Alerts": {
+   "complementary_timestamps": 23,
+   "conflict_fields_by_class": {
+    "float_representation": 0,
+    "stored_precision": 0,
+    "substantive": 0
+   },
+   "conflict_timestamps": 0,
+   "rows_absorbed_exact_repeat": 3,
+   "rows_in_store": 1390,
+   "rows_read_all_exports": 1393,
+   "timestamps_with_several_rows": 23
+  },
+  "Trip_Information": {
+   "complementary_timestamps": 731,
+   "conflict_fields_by_class": {
+    "float_representation": 0,
+    "stored_precision": 0,
+    "substantive": 0
+   },
+   "conflict_timestamps": 0,
+   "rows_absorbed_exact_repeat": 54,
+   "rows_in_store": 43581,
+   "rows_read_all_exports": 43635,
+   "timestamps_with_several_rows": 731
+  },
+  "Vehicle_Autonomy": {
+   "complementary_timestamps": 0,
+   "conflict_fields_by_class": {
+    "float_representation": 0,
+    "stored_precision": 0,
+    "substantive": 0
+   },
+   "conflict_timestamps": 0,
+   "rows_absorbed_exact_repeat": 3,
+   "rows_in_store": 1353,
+   "rows_read_all_exports": 1356,
+   "timestamps_with_several_rows": 0
+  },
+  "Vehicle_Information": {
+   "complementary_timestamps": 30,
+   "conflict_fields_by_class": {
+    "float_representation": 0,
+    "stored_precision": 0,
+    "substantive": 0
+   },
+   "conflict_timestamps": 0,
+   "rows_absorbed_exact_repeat": 57,
+   "rows_in_store": 44201,
+   "rows_read_all_exports": 44258,
+   "timestamps_with_several_rows": 30
+  }
+ },
+ "provenance": {
+  "conflicts_csv_sha256": "f51599c77edb3c4d8f401e9b7bb35b9d3770a49b475dec267a47aee0e9bc1674",
+  "manifest_sha256": "e9506765b689490d700c3658a956677a4029eefdf1b6598bf631bf140ec78db1",
+  "n_source_exports": 5,
+  "script_sha256": "680f807f4dd804ee3202e4bf571ebdc216d5715c1f53c87480bc3d9ac9ec9b8d",
+  "store_digest": "dbd1ee8b7e5423c2c98b38e36f2f13c97f6cd4b8d900cdcfc46ae5691a00c114"
+ },
+ "role": "auxiliary; read-only classification, no row changed",
+ "rule": {
+  "dedup": "exact-row only (tools/mynissan_import.py); no deduplication on the timestamp alone downstream",
+  "float_representation": "|a-b| <= 1e-9 * max(1,|a|)",
+  "stored_precision": "the coarser value equals the finer value rounded to the coarser value's decimals",
+  "substantive": "anything else"
+ },
+ "spec": "analyses/M930_spec.md Rev 2",
+ "substantiveRows": [
+  {
+   "diff_m": 82.12996306216553,
+   "diff_native_units": 0.0011594439999988992,
+   "field": "LocationLongitude",
+   "stream": "Geolocation",
+   "timestamp_utc": "2026-06-19 17:55:44.000",
+   "values": [
+    "25.74163",
+    "25.742789444"
+   ]
+  },
+  {
+   "diff_m": 2.9343248556251567,
+   "diff_native_units": 2.6389000005622165e-05,
+   "field": "LocationLatitude",
+   "stream": "Geolocation",
+   "timestamp_utc": "2026-06-19 17:55:44.000",
+   "values": [
+    "50.42856",
+    "50.428586389"
+   ]
+  },
+  {
+   "diff_native_units": 0.08984375,
+   "field": "StatusDistanceTotalizer",
+   "stream": "Odometer",
+   "timestamp_utc": "2026-06-19 17:55:44.000",
+   "values": [
+    "37701.3984375",
+    "37701.48828125"
+   ]
+  },
+  {
+   "diff_native_units": 0.08984375,
+   "field": "StatusDistanceTotalizerComputed",
+   "stream": "Odometer",
+   "timestamp_utc": "2026-06-19 17:55:44.000",
+   "values": [
+    "37701.3984375",
+    "37701.48828125"
+   ]
+  },
+  {
+   "diff_native_units": 0.2578125,
+   "field": "StatusDistanceTotalizer",
+   "stream": "Odometer",
+   "timestamp_utc": "2026-08-26 18:40:47.000",
+   "values": [
+    "43428.94140625",
+    "43429.19921875"
+   ]
+  },
+  {
+   "diff_native_units": 0.2578125,
+   "field": "StatusDistanceTotalizerComputed",
+   "stream": "Odometer",
+   "timestamp_utc": "2026-08-26 18:40:47.000",
+   "values": [
+    "43428.94140625",
+    "43429.19921875"
+   ]
+  }
+ ]
+}

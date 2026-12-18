@@ -13,7 +13,7 @@ import mynissan_import as mi
 
 ROOT = mi.ROOT
 KYIV = ZoneInfo("Europe/Kyiv")
-# M750 (owner, 2026-11-23): the physical car limit is 180 km/h; a cloud speed between 130 and 180 km/h is a valid reading in any export (the current export's display is clipped at exactly 130.0, measured, but no tool may assume 130 as a limit); only a reading above 180 km/h or below 0 is implausible and is dropped
+# M750 (owner, 2026-11-23): the physical car limit is 180 km/h; a cloud speed between 130 and 180 km/h is a valid reading in any export (M930a: in the current export 63 of 42,842 readings sit at exactly 130.0 and one reads 131.2, which is retained; a display clip at 130 is therefore not established and no tool may assume 130 as a limit); only a reading above 180 km/h or below 0 is implausible and is dropped
 PHYSICAL_MAX_KMH = 180.0
 STEP_MAX_S, STEP_MAX_KMH, BURST_GAP_S = 35, PHYSICAL_MAX_KMH, 120
 BOX = (44.0, 52.5, 22.0, 40.5)  # provisional lat/lon box; Ukraine polygon screen is a later milestone
@@ -93,9 +93,14 @@ def build(store, master, pad, outdir):
     spd = Series([(t, speed_kmh(x["SpeedDisplayedValueinkmh"])) for t, x in st["Trip_Information"] if speed_kmh(x["SpeedDisplayedValueinkmh"]) is not None])
     veh = st["Vehicle_Information"]
     pos = []
+    n_pos_missing = n_pos_zero = 0   # M930a: counted separately (the old field name "outside_box_or_zero" counted only the out-of-box rows)
     for t, x in st["Geolocation"]:
         la, lo = fnum(x["LocationLatitude"]), fnum(x["LocationLongitude"])
-        if la is None or lo is None or (la == 0 and lo == 0):
+        if la is None or lo is None:
+            n_pos_missing += 1
+            continue
+        if la == 0 and lo == 0:
+            n_pos_zero += 1
             continue
         pos.append((t, (la, lo)))
     pos_ok = Series([(t, p) for t, p in pos if BOX[0] <= p[0] <= BOX[1] and BOX[2] <= p[1] <= BOX[3]])
@@ -130,7 +135,9 @@ def build(store, master, pad, outdir):
     bk = [h for h in holes if any(abs(h[1] - e) < 60 for e in s_end) and any(abs(h[2] - b) < 60 for b in s_beg)]
     hole = bk[0] if bk else (0, 0, 0)
     iso = lambda t: datetime.fromtimestamp(t, KYIV).isoformat()
-    brk = {"slice_boundary_hole": ({"hours": round(hole[0] / 3600, 2), "from_kyiv": iso(hole[1]), "to_kyiv": iso(hole[2]),
+    brk = {"gap_class_rule": "class export_break = the first slice-boundary break only (legacy M729 rule, kept so the 877 classes reproduce); coverage of every break and every odometer silence >= 24 h is in the gap columns slice_break_* and odo_silence_ge24h_*",
+           "slice_boundary_holes_all": [{"hours": round(h[0] / 3600, 2), "from_kyiv": iso(h[1]), "to_kyiv": iso(h[2])} for h in bk],
+           "slice_boundary_hole": ({"hours": round(hole[0] / 3600, 2), "from_kyiv": iso(hole[1]), "to_kyiv": iso(hole[2]),
                                     "odo_before": odo.nearest(hole[1], 1)[1], "odo_after": odo.nearest(hole[2], 1)[1]} if bk else None),
            "odometer_holes_ge_24h": [{"hours": round(h[0] / 3600, 1), "from_kyiv": iso(h[1]), "to_kyiv": iso(h[2]),
                                       "odo_equal_across": odo.nearest(h[1], 1)[1] == odo.nearest(h[2], 1)[1]} for h in holes]}
@@ -180,7 +187,15 @@ def build(store, master, pad, outdir):
             row["class"] = "overlap_or_zero"; gaps.append(row); continue
         lo, hi = g0 + pad, g1 - pad
         covered = g0 >= exp_t0 and g1 <= exp_t1
-        spans_break = bool(bk) and lo < hole[2] and hi > hole[1]
+        spans_break = bool(bk) and lo < hole[2] and hi > hole[1]   # legacy M729 class rule, kept on purpose (M930a): the 877 movement classes reproduce exactly; ALL breaks are in the flags below
+        # M930a coverage flags (separate from the movement class): overlap in hours of the raw gap [g0, g1] with every slice-boundary break and with every
+        # odometer silence >= 24 h; `odo_rises_across` = the odometer differs across the silence (distance was driven while no row was exported)
+        row["slice_break_n"] = sum(1 for b in bk if g0 < b[2] and g1 > b[1])
+        row["slice_break_overlap_h"] = round(sum(max(0.0, min(g1, b[2]) - max(g0, b[1])) for b in bk) / 3600, 3)
+        ovl = [h for h in holes if g0 < h[2] and g1 > h[1]]
+        row["odo_silence_ge24h_n"] = len(ovl)
+        row["odo_silence_ge24h_overlap_h"] = round(sum(max(0.0, min(g1, h[2]) - max(g0, h[1])) for h in ovl) / 3600, 3)
+        row["odo_silence_rises_across"] = int(any(odo.nearest(h[1], 1)[1] != odo.nearest(h[2], 1)[1] for h in ovl))
         i, j = bisect.bisect_right([s[0] for s in steps], lo - 1e-9), bisect.bisect_right([s[1] for s in steps], hi)
         sel = [s for s in steps if s[0] >= lo and s[1] <= hi] if hi > lo else []
         mv_km = sum(s[2] for s in sel)
@@ -244,13 +259,15 @@ def build(store, master, pad, outdir):
                    "dates_observed": len(alld), "dates_in_span": len(span), "dates_without_rows": len(missing), "dates_without_rows_list": missing,
                    "holes": brk, "populated_study_fields": sum(len(v["populated"]) for v in man["streams"].values()),
                    "blank_columns": sum(len(v["blank"]) for v in man["streams"].values()), "conflicts": man["conflicts"],
-                   "positions_outside_box_or_zero_rows": n_pos_out},
+                   "positions_zero_pairs": n_pos_zero, "positions_missing_coordinate": n_pos_missing, "positions_outside_box": n_pos_out},
         "drives": {"n": len(drives), "in_export_range": len(covd), "with_speed_ge3": sum(d["n_speed"] >= 3 for d in drives),
                    "with_ambient_after3min_ge5": sum(d["n_ambient_after3min"] >= 5 for d in drives),
                    "with_coolant_end": sum(d["coolant_end_c"] != "" for d in drives), "with_tyre_4corner": sum(d["tyre_4corner_n"] > 0 for d in drives),
                    "with_cloud_odometer_ends": sum("cloud_km" in d for d in drives), "with_position": sum(d["n_pos_ok"] > 0 for d in drives),
                    "without_any_cloud_speed": sum(d["n_speed"] == 0 for d in drives)},
-        "gaps": {"n": len(gaps), "classes": cls_count, "driving_observed_km": round(sum(g.get("moved_km", 0) for g in gaps if g["class"] == "driving_observed"), 1)},
+        "gaps": {"n": len(gaps), "classes": cls_count, "with_slice_break": sum(1 for g in gaps if g.get("slice_break_n")),
+                 "with_odo_silence_ge24h": sum(1 for g in gaps if g.get("odo_silence_ge24h_n")),
+                 "odo_silence_rises_across": sum(1 for g in gaps if g.get("odo_silence_rises_across")),"driving_observed_km": round(sum(g.get("moved_km", 0) for g in gaps if g["class"] == "driving_observed"), 1)},
         "cloud_odometer": {"first": odo.v[0], "last": odo.v[-1], "net_gain_km": round(odo.v[-1] - odo.v[0], 1)},
         "cloud_only_movement_km": {"crude_all_steps_outside_windows": round(sum(s[2] for s in out), 1), "strict_bursts_km": round(sum(s[2] for b in strict for s in b), 1),
                                    "strict_burst_count": len(strict), "step_rule": f"gap<={STEP_MAX_S}s, positive, <= {STEP_MAX_KMH} km/h, speed>0 at an end"},

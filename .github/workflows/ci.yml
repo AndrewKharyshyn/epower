@@ -102,6 +102,8 @@ jobs:
           python tests/synthetic/test_leaf_guard_m827.py
           python tests/synthetic/test_ingest_resume_chain.py
           python tests/synthetic/test_resume_entry_order.py
+          python tests/synthetic/test_cloud_conflict_classes.py
+          python tests/synthetic/test_clock_offset_tie.py
           python tests/synthetic/test_ingest_tooling_m828.py
           python tests/synthetic/test_ingest_hoist_m829.py
           python tests/synthetic/test_raw_prescan.py
