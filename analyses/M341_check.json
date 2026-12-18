@@ -185,10 +185,22 @@
    "class": "core(category_B)",
    "topLevelStatus": "computed",
    "parityEvaluated": true,
-   "parityMode": "exact",
+   "parityMode": "superset",
    "additiveStoredLeaves": {
-    "count": 0,
-    "keys": []
+    "count": 44,
+    "keys": [
+     "[i]/maxDrive",
+     "[i]/maxKm",
+     "[i]/median",
+     "[i]/n",
+     "[i]/nDays",
+     "[i]/nShort",
+     "[i]/p10",
+     "[i]/p25",
+     "[i]/p75",
+     "[i]/p90",
+     "[i]/shortKm"
+    ]
    },
    "framesLoadedAllRows": 878,
    "parity": true,
@@ -1098,29 +1110,29 @@
   }
  },
  "timings": {
-  "category_B_all_s": 86.0,
+  "category_B_all_s": 91.8,
   "category_B_warm_s": 0.0,
   "category_B_shoulder_s": 0.0,
   "category_B_cold_s": 0.0,
-  "ThermalWarmupLag_all_s": 24.7,
-  "ThermalFuelPenalty_all_s": 285.3,
-  "HighSocRegen_all_s": 97.9,
-  "BufferDebtRecovery_all_s": 122.7,
-  "HandoffSequence_all_s": 36.2,
-  "EngineStartContext_all_s": 46.6,
-  "CellSpreadRelaxation_all_s": 28.4,
-  "DepartureArrival_all_s": 40.0,
-  "RpmSpeedSync_all_s": 27.3,
-  "EnergyShifting_all_s": 27.2,
-  "VgtAirPath_all_s": 90.8,
-  "EngineStateMachine_all_s": 33.5,
-  "AccelDecelEnvelopes_all_s": 32.6,
-  "CrawlStopGo_all_s": 241.8,
+  "ThermalWarmupLag_all_s": 30.9,
+  "ThermalFuelPenalty_all_s": 327.1,
+  "HighSocRegen_all_s": 102.3,
+  "BufferDebtRecovery_all_s": 133.4,
+  "HandoffSequence_all_s": 40.5,
+  "EngineStartContext_all_s": 53.2,
+  "CellSpreadRelaxation_all_s": 29.1,
+  "DepartureArrival_all_s": 44.7,
+  "RpmSpeedSync_all_s": 30.5,
+  "EnergyShifting_all_s": 32.5,
+  "VgtAirPath_all_s": 95.2,
+  "EngineStateMachine_all_s": 37.6,
+  "AccelDecelEnvelopes_all_s": 36.4,
+  "CrawlStopGo_all_s": 272.9,
   "ThermalWarmupLag_warm_s": 0.0,
   "ThermalFuelPenalty_warm_s": 0.0,
   "HighSocRegen_warm_s": 0.0,
   "BufferDebtRecovery_warm_s": 0.0,
-  "HandoffSequence_warm_s": 0.1,
+  "HandoffSequence_warm_s": 0.0,
   "EngineStartContext_warm_s": 0.0,
   "CellSpreadRelaxation_warm_s": 0.0,
   "DepartureArrival_warm_s": 0.0,
@@ -1254,5 +1266,5 @@
  "parityFailed": [
   "RpmSpeedSync"
  ],
- "totalSeconds": 302.2
+ "totalSeconds": 364.6
 }

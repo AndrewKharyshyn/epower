@@ -68,6 +68,43 @@
   }
  },
  "soc_spike": {
+  "n_range_excluded": 1,
+  "range_excluded": [
+   {
+    "file": "2026-12-11_20-57-47.csv",
+    "value": 103.5,
+    "reason": "range",
+    "t_s_from_first_sample": 949.257,
+    "neighbours": [
+     80.0,
+     79.5
+    ],
+    "interval_before_s": 10.333,
+    "interval_after_s": 26.855,
+    "co_timed": {
+     "[BMS] Max Cell Voltage (V)": {
+      "n": 1,
+      "max_abs": 52.997,
+      "dt_s_at_max": 0.227,
+      "bound": 5.0,
+      "reason": "co_timed_implausible"
+     },
+     "[BMS] Output possible power (kW)": {
+      "n": 1,
+      "max_abs": 13254.75,
+      "dt_s_at_max": -0.173,
+      "bound": 1000.0,
+      "reason": "co_timed_implausible"
+     }
+    }
+   }
+  ],
+  "range_rule": {
+   "min_pct": 0.0,
+   "max_pct": 100.0,
+   "order": "range first, then the spike rule on the surviving samples (M919)",
+   "co_timed_note": "other channels at the same event are RECORDED only (reason code 'co_timed_implausible'); no figure built on them is re-issued here; M914 holds six composite BMS cells; open item filed (M919 spec Q3)"
+  },
   "rule": {
    "jump_pp": 20.0,
    "neighbour_tol_pp": 1.0,
@@ -90,26 +127,20 @@
     "interval_after_s": 1.569
    }
   ],
-  "n_failing_only_time_guard": 1,
-  "failing_only_time_guard": [
-   {
-    "file": "2026-12-11_20-57-47.csv",
-    "values": [
-     80.0,
-     103.5,
-     79.5
-    ]
-   }
-  ],
-  "treatment": "logger glitch flagged as missing in the frame loader, per-drive code and the two rainflow functions; study figures are not corrected",
+  "n_failing_only_time_guard": 0,
+  "failing_only_time_guard": [],
+  "treatment": "range-first quarantine (M919) and the single-sample spike rule: quarantined samples are missing in the frame loader, per-drive code and the two rainflow functions; the six raw readers without a time vector get the range test only",
   "uncovered_readers": [
-   "compute_summary_arrays._hf_perdrive (soc-balanced fuel dSoC, last minus first: interior spike has no effect)",
-   "compute_summary_arrays._fcs_snapshot (full-cell case-study SoC)",
-   "compute_summary_arrays._of_grid (warm-up / thermal fuel penalty SoC statistics)",
-   "frame_loader-is-None fallbacks (no effect when the frame loader is supplied)",
-   "energy_mc_precompute (start/end SoC and a coulomb cross-check; _series path to be confirmed)",
-   "recon_engine (first-to-last dSoC, unaffected)",
-   "m119v2_model (frozen, hash-gated; sees the glitch at 1 Hz)"
+   "compute_summary_arrays._hf_perdrive (first/last dSoC): range test since M919",
+   "compute_summary_arrays._fcs_snapshot (point SoC): range test since M919",
+   "compute_summary_arrays._of_grid (1 s grid SoC): range test since M919",
+   "recon_engine (first/last dSoC): range test since M919",
+   "tools/engine_context_fields (soc_hi threshold): range test since M919",
+   "tools/dissipation_events (segment mean, presence rule): range test since M919",
+   "range clip (0, 100) already present, no change needed: energy_mc_precompute._series, tools/scenario_frame, tools/restart_census, tools/m902_warmup_factors",
+   "m119v2_model (frozen, hash-gated; own (0, 100) clip, not patched: a change needs a refit or a hash-gate decision)",
+   "tools/m559_audit_sample (SoC read as a channel, no extrema: not patched)",
+   "frozen copies under analyses/M731_frozen_engine (frozen by design, not patched)"
   ],
   "no_time_guard_in_uncovered_readers": true,
   "ref": "CHANGELOG M388c, M390"
@@ -141,10 +172,10 @@
    "ks": 0.172
   },
   "soc_band": {
-   "smd": 0.307,
+   "smd": 0.203,
    "n_new": 30,
    "n_old": 846,
-   "ks": 0.176
+   "ks": 0.159
   },
   "regen_share_of_charge": {
    "smd": -0.198,

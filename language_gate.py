@@ -853,6 +853,10 @@ M856_SCOPED = Rule("M856-compiled-wording", "regex", "M856 (spec Rev 3 section 1
 RULES.append(Rule("M908-winter-wording", "regex", "M908/Director: December to February dates (one calendar month, calendar-dated, not temperature-based) are a cohort view, never described as winter observed or as a supported winter inference",
                   rx=r"\bwinter (?:is |was |has been )?observed\b|\bwinter inference (?:is |was )?supported\b"))
 
+# Ledger id M919 (Director ruling analyses/M919_lost_leaf_director_ruling.json): the Maximum SoC record text and every caption refer to RETAINED samples; the raw log of 2026-12-11 20-57-47 holds one out-of-range sample (103.5 %) that is quarantined at the source (soc_spike.py, range first).
+RULES.append(Rule("M919-soc-retained-samples", "regex", "M919/Director: the SoC record refers to retained samples; one out-of-range sample is quarantined at the source as a logging artefact; never 'no logged drive reached 100 %' and never a claim that the battery never exceeds or reaches a SoC value",
+                  rx=r"\bno logged drive reached 100 ?%|\bthe battery never (?:exceeds|reaches)\b|\bSoC (?:record )?(?:was |is )?corrected\b"))
+
 
 # Ledger id M872 (M856 deviation): the ordered-relation ('monotone') text of the per-period BMS payload is NOT carried into the composite (trend wording on a compiled series, F7). Its OLD wording is a rule SCOPED to the compiled BMS block and the data-bms-composite node.
 M856_SCOPED_BMS = Rule("M856-compiled-wording", "regex", "M872 (M856 deviation 2; SCOPED to bmsPowerMapComposite and data-bms-composite): the ordered-relation text of the per-period map ('is higher / lower in each warmer supported bin', 'no ordered relation is established') is dropped from the composite",

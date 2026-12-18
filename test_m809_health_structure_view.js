@@ -1,4 +1,5 @@
 // M809 (analyses/M809_spec.md Rev 2): Battery health, Cell-Spread section: Result and the authoritative reading stay visible, sensitivity checks sit in one closed disclosure, page text unchanged apart from the disclosure title.
+// M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
 const fs = require('fs'), crypto = require('crypto'), cp = require('child_process');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 const TITLE = 'Sensitivity checks of the cell-spread slope (inference procedure, serial dependence, step date, matched bins, exposure, steady load)';
@@ -33,6 +34,6 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   fs.readdirSync('tabtext').filter(x => /^health__.*\.txt$/.test(x)).sort().forEach(x => { const own = []; for (const k of fs.readFileSync('tabtext/' + x, 'utf8').replace(/\s+/g, '').replace('Data&methodsmethods?Methods&Glossary', '')) own.push(k); titleCh.forEach(k => { const i = own.indexOf(k); if (i >= 0) own.splice(i, 1); }); own.forEach(k => ch.push(x + '|' + k)); });
   ch.sort();
   // M908: re-pinned after the 82-drive December batch (data-bound digits and generated status words only; replicated HEAD pin 9b8dd7e2 exactly before re-pinning). M855: re-pinned after the cell-spread weekly view gained the 'How to read it' line, legend wording and x-axis title (diffed against HEAD build text).
-  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === '5dae7a4b5c310781881a2e58f2f56c1ea6e40178a2bf1891a1bc8b97fea6cd67');
+  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === 'a1ea86ca9bf5b5c508f1b855322ff831c1a345367353432eef46a5d77297c387');
   console.log(f ? 'M809 HEALTH STRUCTURE TEST FAILED' : 'M809 HEALTH STRUCTURE TEST PASSED'); process.exit(f ? 1 : 0);
 })();

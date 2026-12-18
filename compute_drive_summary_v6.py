@@ -381,7 +381,7 @@ _REJECTED_CHANNELS = {
 
 
 from clock_unwrap import unwrap_clock      # M467 (audit F06)
-from soc_spike import soc_spike_mask, SOC_SPIKE_JUMP_PP, SOC_SPIKE_NEIGHBOUR_TOL_PP, SOC_SPIKE_MAX_GAP_S   # M388c / M390 (analyses/M390_spec.md)
+from soc_spike import soc_spike_mask, soc_quarantine_mask, SOC_SPIKE_JUMP_PP, SOC_SPIKE_NEIGHBOUR_TOL_PP, SOC_SPIKE_MAX_GAP_S   # M388c / M390 (analyses/M390_spec.md); M919 range-first quarantine (analyses/M919_spec.md)
 
 
 def _series(df, t, col, lo=None, hi=None):
@@ -397,8 +397,8 @@ def _series(df, t, col, lo=None, hi=None):
     if hi is not None:
         s = s[s['v'] <= hi]
     s = s.sort_values('t').reset_index(drop=True)
-    if col == 'soc':                       # M388c
-        s = s[~soc_spike_mask(s['v'].to_numpy(), s['t'].to_numpy())].reset_index(drop=True)
+    if col == 'soc':                       # M388c; M919: physical range first, then the spike rule on the survivors
+        s = s[~soc_quarantine_mask(s['v'].to_numpy(), s['t'].to_numpy())].reset_index(drop=True)
     return s if len(s) else None
 
 

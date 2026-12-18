@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
 // M876: highway vs city re-pinned (speed-band legend now >= 60 km/h; the threshold of the start-ratio sentence is bound to the payload).
 // Run `node dump_tabs.js` first (writes tabtext/). Pinned hashes = M809 build (Overview + Distribution character multiset per mode; other tabs byte hash over the five modes).
 const fs = require('fs'), crypto = require('crypto');
@@ -27,12 +28,12 @@ const PIN_COMBINED = {
  "compare": "dd7e12efaae1b2ba627b1497284afc4ea913c934514d1b4820a88b67dcc999ba"
 };
 const PIN_OTHER = {
- "charts": "a1596db838bea5b6800c12e670041cac323bb45409a4b3459d8edeb4e534d9a5",
- "fuel": "fbd864875f3104be233cd4fbf35b408e90a27e285a65fc4154206be348c7c056",
- "highway vs city": "2404fb34c310fa2f35f33e34f71a04262928748ac0ec2cf22c20019a2c60fd9c",
- "thermal": "8ef1f4ac3989bbc382f6bd3bc453cab9073e5232698e3fbbb9f8584c9e6604cc",
- "records": "164ea001ebc863d41dc28bc7770a2d032489e507fc19ec6145849410a01e1fe9",
- "health": "8033827cb386e884c15d1f1fb643bbcaaa71840a2d15173ea1383a307838cca2",
+ "charts": "c89c5eb141ea22069bb9bc846519a6b450128b9f203be21a33335494f536f991",
+ "fuel": "78dac3c268302acb789941f50c1af1188f20aec75b152fb4dd356c3c97695e4f",
+ "highway vs city": "2118a0d6d4ee49c54c2fae299c410958f8348fc9e77bc06d01868f434e7878f4",
+ "thermal": "c7727a199d25b5fab89224eacddd79e60f561b3c43144878969b71d15f2a14a9",
+ "records": "406ca7ea81840e3a1bb7b7c0e718663691f3f411087e856336e0e5422f6fe225",
+ "health": "f4d691fa8e8316433cb63246335f1a23728e9a4977590753be219fa49b0939dc",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 const NAV = 'Data&methodsmethods?Methods&Glossary';

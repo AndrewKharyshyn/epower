@@ -14,12 +14,40 @@ KEY = ["gross_throughput_kwh", "distance_km", "engine_on_pct", "ev_dist_pct", "s
        "speed_mean_moving", "rf_n_cycles", "peak_discharge_kw", "peak_I_charge", "n_I_samples", "I_sample_period_s"]
 
 
-UNCOVERED_SOC_READERS = [   # M390 blind audit: raw-bytes readers of the SoC PID outside the frame loader / _series / the two patched rainflow functions
-    "compute_summary_arrays._hf_perdrive (soc-balanced fuel dSoC, last minus first: interior spike has no effect)",
-    "compute_summary_arrays._fcs_snapshot (full-cell case-study SoC)", "compute_summary_arrays._of_grid (warm-up / thermal fuel penalty SoC statistics)",
-    "frame_loader-is-None fallbacks (no effect when the frame loader is supplied)",
-    "energy_mc_precompute (start/end SoC and a coulomb cross-check; _series path to be confirmed)",
-    "recon_engine (first-to-last dSoC, unaffected)", "m119v2_model (frozen, hash-gated; sees the glitch at 1 Hz)"]
+UNCOVERED_SOC_READERS = [   # M390 blind audit list, revised by M919 (analyses/M919_spec.md Rev 2): these raw readers carry no time vector, so the spike rule (needs sample times) is NOT applied; the physical range test IS (soc_spike.soc_range_clean)
+    "compute_summary_arrays._hf_perdrive (first/last dSoC): range test since M919", "compute_summary_arrays._fcs_snapshot (point SoC): range test since M919",
+    "compute_summary_arrays._of_grid (1 s grid SoC): range test since M919", "recon_engine (first/last dSoC): range test since M919",
+    "tools/engine_context_fields (soc_hi threshold): range test since M919", "tools/dissipation_events (segment mean, presence rule): range test since M919",
+    "range clip (0, 100) already present, no change needed: energy_mc_precompute._series, tools/scenario_frame, tools/restart_census, tools/m902_warmup_factors",
+    "m119v2_model (frozen, hash-gated; own (0, 100) clip, not patched: a change needs a refit or a hash-gate decision)",
+    "tools/m559_audit_sample (SoC read as a channel, no extrema: not patched)", "frozen copies under analyses/M731_frozen_engine (frozen by design, not patched)"]
+
+
+CO_TIMED_BOUNDS = {"[BMS] HV Battery Current (A)": ("abs_gt", 300.0), "[BMS] Max Cell Voltage (V)": ("gt", 5.0), "[BMS] Min Cell Voltage (V)": ("gt", 5.0),
+                   "[BMS] Output possible power (kW)": ("gt", 1000.0)}      # fixed plausibility bounds, record-only (M919 spec Q3)
+
+
+def _co_timed(path, t_abs_s, half_window_s=120.0):
+    """M919 (spec Q3): other BMS channels with implausible samples within +-half_window_s of a range-excluded SoC sample. Recorded only; nothing is excluded or re-issued from it."""
+    out = {}
+    try:
+        cols = ["time"] + list(CO_TIMED_BOUNDS)
+        d = pd.read_csv(path, usecols=lambda c: c in cols, low_memory=False)
+        t = pd.to_datetime(d["time"], format="mixed", errors="coerce")
+        tt = ((t - pd.Timestamp("1900-01-01")).dt.total_seconds()).to_numpy()
+        near = np.isfinite(tt) & (np.abs(tt - t_abs_s) <= half_window_s)
+        for c, (kind, lim) in CO_TIMED_BOUNDS.items():
+            if c not in d.columns:
+                continue
+            x = pd.to_numeric(d[c], errors="coerce").to_numpy(float)
+            bad = (np.abs(x) > lim) if kind == "abs_gt" else (x > lim)
+            hit = bad & near
+            if hit.any():
+                j = int(np.nanargmax(np.where(hit, np.abs(x), -np.inf)))
+                out[c] = {"n": int(hit.sum()), "max_abs": float(np.abs(x[j])), "dt_s_at_max": round(float(tt[j] - t_abs_s), 3), "bound": lim, "reason": "co_timed_implausible"}
+    except Exception as e:
+        out["error"] = str(e)[:80]
+    return out
 
 
 def soc_spike_block(dm):
@@ -32,7 +60,7 @@ def soc_spike_block(dm):
         return {"status": "not computed: raw directory not available"}
     dg = lambda n: re.sub(r"\D", "", os.path.basename(n))
     idx = {dg(f): f for f in glob.glob(os.path.join(raw_dir, "*.csv"))}
-    n_files = n_int = 0; flagged = []; near = []
+    n_files = n_int = 0; flagged = []; near = []; ranged = []
     for f in dm["file"].astype(str):
         path = idx.get(dg(f))
         if not path:
@@ -48,16 +76,31 @@ def soc_spike_block(dm):
         v = d.loc[m, S.SOC_RAW_COL].to_numpy(float)
         ts = ((t[m] - pd.Timestamp("1900-01-01")).dt.total_seconds()).to_numpy()
         n_files += 1; n_int += int(len(v) - 1)
-        with_t, no_t = S.soc_spike_mask(v, ts), S.soc_spike_mask(v)
+        rs = S.soc_quarantine_reasons(v, ts)                                  # M919: range first, then the spike rule on the survivors
+        rng = rs == S.REASON_RANGE
+        with_t = rs == S.REASON_SPIKE
+        no_t = np.zeros(len(v), dtype=bool)
+        sv = np.where(~rng)[0]
+        if len(sv) >= 3:
+            no_t[sv] = S.soc_spike_mask(v[sv])
         for i in np.where(with_t)[0]:
             flagged.append({"file": f, "values": [float(v[i - 1]), float(v[i]), float(v[i + 1])],
                             "interval_before_s": round(float(ts[i] - ts[i - 1]), 3), "interval_after_s": round(float(ts[i + 1] - ts[i]), 3)})
         for i in np.where(no_t & ~with_t)[0]:
             near.append({"file": f, "values": [float(v[i - 1]), float(v[i]), float(v[i + 1])]})
-    return {"rule": {"jump_pp": S.SOC_SPIKE_JUMP_PP, "neighbour_tol_pp": S.SOC_SPIKE_NEIGHBOUR_TOL_PP, "short_side_s": S.SOC_SPIKE_MAX_GAP_S, "verified": False,
+        for i in np.where(rng)[0]:
+            ranged.append({"file": f, "value": float(v[i]), "reason": "range", "t_s_from_first_sample": round(float(ts[i] - ts[0]), 3),
+                           "neighbours": [float(v[i - 1]) if i > 0 else None, float(v[i + 1]) if i + 1 < len(v) else None],
+                           "interval_before_s": round(float(ts[i] - ts[i - 1]), 3) if i > 0 else None,
+                           "interval_after_s": round(float(ts[i + 1] - ts[i]), 3) if i + 1 < len(v) else None,
+                           "co_timed": _co_timed(path, float(ts[i]))})
+    return {"n_range_excluded": len(ranged), "range_excluded": ranged,
+            "range_rule": {"min_pct": S.SOC_PHYS_MIN_PCT, "max_pct": S.SOC_PHYS_MAX_PCT, "order": "range first, then the spike rule on the surviving samples (M919)",
+                           "co_timed_note": "other channels at the same event are RECORDED only (reason code 'co_timed_implausible'); no figure built on them is re-issued here; M914 holds six composite BMS cells; open item filed (M919 spec Q3)"},
+            "rule": {"jump_pp": S.SOC_SPIKE_JUMP_PP, "neighbour_tol_pp": S.SOC_SPIKE_NEIGHBOUR_TOL_PP, "short_side_s": S.SOC_SPIKE_MAX_GAP_S, "verified": False,
                      "basis": "fixed, not tuned; a >=20 pp move within 5 s would imply roughly 300 kW if CAP_KWH=2.1 (verified:false), above the 150 kW motor rating (unverified); order-of-magnitude plausibility bound"},
             "files_with_soc": n_files, "intervals": n_int, "n_flagged": len(flagged), "flagged": flagged, "n_failing_only_time_guard": len(near), "failing_only_time_guard": near,
-            "treatment": "logger glitch flagged as missing in the frame loader, per-drive code and the two rainflow functions; study figures are not corrected",
+            "treatment": "range-first quarantine (M919) and the single-sample spike rule: quarantined samples are missing in the frame loader, per-drive code and the two rainflow functions; the six raw readers without a time vector get the range test only",
             "uncovered_readers": UNCOVERED_SOC_READERS, "no_time_guard_in_uncovered_readers": True, "ref": "CHANGELOG M388c, M390"}
 
 

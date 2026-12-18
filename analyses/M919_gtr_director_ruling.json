@@ -1,0 +1,22 @@
+{
+ "milestone": "M919",
+ "date": "2026-12-17",
+ "role": "research-director (subagent, Opus), brief of the main session (GTR flip stop of gtr_family_refresh after the M919 master row change)",
+ "decision": "accept: re-bind the M908 flip acknowledgement to the M919 master (content unchanged)",
+ "q1": "YES. Re-issue the flip ack as analyses/M919_gtr_flip_ack.json, written by a script from the stop record (acknowledged pairs copied, not typed); bound to driveMasterMd5 91c147b1d7c31ab572375fdcc2f12bdc with previousDriveMasterMd5 68d1189870cf86c8155ce248af29a465; sensitivityAxesSha256 unchanged (15c96a12...f7d0b); supersedes analyses/M908_gtr_flip_ack.json; ownerDecision 'none: no Andrii approval implied or required'. The axes content is byte-identical, nothing new is acknowledged.",
+ "q2": "Re-run, do not assume. C1: before the flip ack takes effect, a script-written proof that the recon_engine dSoC range filter changes no GTR output (fuel_recon_master.csv before vs after: byte-identical or a 0-row diff). C2: gtr_closure_refresh must run; if its perDriveSha256 and stopsSha256 and its single escalation (/alphaStar/nInfeasibleDrivesBaseline) equal the M908 closure ack, re-bind it the same way; I3 and (c) then carry over unchanged. Any differing hash: STOP and come back to the Director.",
+ "q3": "YES, with limits. A mechanical re-bind without a new blind audit is acceptable when ALL hold: (a) same stop type and stage as an existing M908 ack; (b) every content binding (axes sha, rows sha, per-drive and stops sha, exact leaf / band / breach set) is identical; (c) the only change is the master MD5 68d1...->91c1... and G1/G2 passed; (d) the file is script-written, cites this ruling and supersedes the M908 file. Different content, a new stop type, a new or changed escalation leaf, or an ack that binds only to the MD5 comes back to the Director. The G8 regen_v2 O7 check and the M919 T2/T3 blind audit are separate and not covered.",
+ "conditions": [
+  "C1 GTR zero-effect proof before the flip ack is used (done by the main session: fuel_recon.py rerun leaves fuel_recon_master.csv and fuel_recon_offset_report.json byte-identical to HEAD)",
+  "C2 closure hashes identical, otherwise STOP",
+  "each re-bind lists the before/after MD5 and the predecessor ack in the CHANGELOG",
+  "no PR until C1, C2 and the M919 blind audit pass"
+ ],
+ "wording": [
+  "'acknowledgement re-bound to the M919 master (content unchanged)'; never 're-validated' or 'confirmed'",
+  "f_gen is estimated/reconstructed; the side of 0.5 is not established; never 'generator majority' or 'crossed 0.5'",
+  "alpha* is an implied closure parameter, not a generator share",
+  "No new article figure"
+ ],
+ "needs_andrii_signoff": false
+}

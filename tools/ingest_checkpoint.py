@@ -35,6 +35,15 @@ MAX_BYTES = RJ.MAX_COPY_BYTES
 _PATH_RE = re.compile(r"^[\w./\\-]+$")
 
 
+def entry_order(names):
+    """M919 follow-up: checkpoint entry folders are named '%02d_<stage id>'. A plain text sort puts '100_x' before '10_y', so any chain of more than 100 stages was read out of order and a resume restored only
+    the first 10 stages (found when the M919 release run failed at stage 133). Sort by the integer prefix (a name without one goes last)."""
+    def k(n):
+        h = n.split("_", 1)[0]
+        return (int(h) if h.isdigit() else 10 ** 9, n)
+    return sorted(names, key=k)
+
+
 class CheckpointError(RuntimeError):
     pass
 
@@ -594,7 +603,7 @@ class Checkpoints:
     def _load_entries(self):
         out = []
         if os.path.isdir(self.chain_dir):
-            for n in sorted(os.listdir(self.chain_dir)):
+            for n in entry_order(os.listdir(self.chain_dir)):
                 ep = os.path.join(self.chain_dir, n, "entry.json")
                 if os.path.isfile(ep):
                     out.append((n, json.load(open(ep, encoding="utf-8"))))

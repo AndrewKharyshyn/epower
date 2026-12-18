@@ -1,0 +1,64 @@
+{
+ "milestone": "M919",
+ "mode": "--write",
+ "file": "2026-12-11_20-57-47.csv",
+ "rowsCurrent": 878,
+ "rowsNew": 878,
+ "md5Before": "68d1189870cf86c8155ce248af29a465",
+ "columnsIdentical": true,
+ "otherRowDiffs": {},
+ "rowChangedColumns": [
+  "soc_max",
+  "soc_band",
+  "rf_efc",
+  "rf_efc_f05",
+  "rf_dod_wmean_pct",
+  "rf_dod_max_pct",
+  "rf_damage_k2",
+  "rf_damage_k2_socband_hi",
+  "rf_socmean_wtd_pct"
+ ],
+ "rowBeforeAfter": {
+  "soc_max": [
+   "103.5",
+   "80.0"
+  ],
+  "soc_band": [
+   "54.0",
+   "30.5"
+  ],
+  "rf_efc": [
+   "1.4475",
+   "1.2125"
+  ],
+  "rf_efc_f05": [
+   "1.5925",
+   "1.3575"
+  ],
+  "rf_dod_wmean_pct": [
+   "5.46",
+   "4.58"
+  ],
+  "rf_dod_max_pct": [
+   "54.0",
+   "30.5"
+  ],
+  "rf_damage_k2": [
+   "0.33716",
+   "0.16444"
+  ],
+  "rf_damage_k2_socband_hi": [
+   "0.33716",
+   "0.16444"
+  ],
+  "rf_socmean_wtd_pct": [
+   "65.14",
+   "64.69"
+  ]
+ },
+ "nonSocChanged": [],
+ "socStartEndUnchanged": true,
+ "octoberZeroRowIdentical": true,
+ "ok": true,
+ "md5After": "91c147b1d7c31ab572375fdcc2f12bdc"
+}

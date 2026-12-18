@@ -36,6 +36,13 @@ def grid_from_csv_bytes(b):
         return None
     g = df.loc[ok].drop(columns=['time']).rename(columns=COLS).apply(pd.to_numeric, errors='coerce')
     g.index = pd.Timestamp('1900-01-01') + t[ok]
+    if 'soc' in g.columns:                                          # M919: out-of-range SoC is missing (presence rule and segment mean)
+        import os as _os, sys as _sys
+        _root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+        if _root not in _sys.path:
+            _sys.path.insert(0, _root)
+        from soc_spike import soc_range_clean
+        g['soc'] = soc_range_clean(g['soc'].to_numpy())
     return g.resample('1s').mean().ffill(limit=3)
 
 

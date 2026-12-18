@@ -40,6 +40,7 @@ import numpy as np
 import pandas as pd
 import os as _os_xf
 from drive_raw_cache import fast_time as _ft   # M386 (audit F21): exact, faster replacement of pd.to_datetime on raw time strings
+from soc_spike import soc_range_clean as _soc_range_clean   # M919 (analyses/M919_spec.md Rev 2): range test for raw SoC readers without a time vector
 import degradation_trends
 
 
@@ -1698,8 +1699,10 @@ def _records(dm):
          'in favour of gross throughput (M35).',
          ('class', 'trip', 'vmov')),
         ('Maximum SoC', f"{soc_max_v:.1f}%" if soc_max_v is not None else None, soc_max_i,
-         'Highest SoC observed in these logs. It does not establish the absolute '
-         'controller ceiling or BMS intent; no logged drive reached 100%.',
+         'Highest SoC among retained samples. It does not establish the absolute '
+         'controller ceiling or BMS intent; no retained sample reached 100%. '
+         'Out-of-range samples, where any exist, are quarantined at the source as '
+         'logging artefacts (see the record disclosure).',
          ('class', 'trip', 'soc')),
         ('Minimum SoC', f"{soc_min_v:.1f}%" if soc_min_v is not None else None, soc_min_i,
          'Lowest SoC reached. The floor is defended by starting the generator; '
@@ -5259,7 +5262,7 @@ def _k_ladder_scenarios(dm, raw_loader, frame_loader, fade_capacity,
         t = _ft(df['time'], mixed=True)
         v = pd.to_numeric(df[_SOC_RAW], errors='coerce')
         s = pd.DataFrame({'t': t, 'v': v}).dropna().sort_values('t')
-        s = s[~_v6.soc_spike_mask(s['v'].to_numpy(), s['t'].to_numpy())]   # M388c / M390
+        s = s[~_v6.soc_quarantine_mask(s['v'].to_numpy(), s['t'].to_numpy())]   # M388c / M390; M919 range first
         if len(s) < 10:                      # M17 rainflow eligibility gate
             continue
         cyc = list(_rainflow.extract_cycles(s['v'].values))
@@ -5436,7 +5439,7 @@ def _rf_dod_histogram(dm, raw_loader, frame_loader=None, floor_pct=None):
         t = _ft(df['time'], mixed=True)
         v = pd.to_numeric(df[_SOC_RAW], errors='coerce')
         s = pd.DataFrame({'t': t, 'v': v}).dropna().sort_values('t')
-        s = s[~_v6.soc_spike_mask(s['v'].to_numpy(), s['t'].to_numpy())]   # M388c / M390
+        s = s[~_v6.soc_quarantine_mask(s['v'].to_numpy(), s['t'].to_numpy())]   # M388c / M390; M919 range first
         if len(s) < 10:                      # M17 rainflow eligibility gate
             continue
         cyc = list(_rainflow.extract_cycles(s['v'].values))
@@ -12632,7 +12635,8 @@ def _hf_perdrive(fn, raw_loader, raw_dir):
         return None
     if _HF_SOC not in df.columns:
         return None
-    soc = pd.to_numeric(df[_HF_SOC], errors='coerce').dropna()
+    soc = pd.to_numeric(df[_HF_SOC], errors='coerce')
+    soc = pd.Series(_soc_range_clean(soc.to_numpy()), index=soc.index).dropna()      # M919: out-of-range SoC is missing
     if len(soc) < 10:
         return None
     dsoc = float(soc.iloc[-1] - soc.iloc[0])
@@ -14802,6 +14806,7 @@ def _fcs_snapshot(fn, raw_loader, raw_dir):
     soc_val = None
     if _FCS_SOC in df.columns:
         sg = pd.to_numeric(df[_FCS_SOC], errors='coerce')
+        sg = pd.Series(_soc_range_clean(sg.to_numpy()), index=sg.index)      # M919: out-of-range SoC is missing
         sg.index = t
         sg = sg.resample('1s').mean().ffill(limit=90)
         v = sg.get(best_i)
@@ -14931,7 +14936,7 @@ def _of_grid(fn, raw_loader, raw_dir):
                 if c in df.columns else np.full(len(df), np.nan))
     # .values is required: passing an integer-indexed Series with index=t reindexes to NaN
     d = pd.DataFrame({'acc': col(_OF_FUEL), 'cool': col(_OF_COOL), 'spd': spd,
-                      'erpm': col(_OF_ERPM), 'load': col(_OF_LOAD), 'soc': col(_OF_SOC),
+                      'erpm': col(_OF_ERPM), 'load': col(_OF_LOAD), 'soc': _soc_range_clean(col(_OF_SOC)),   # M919
                       'oil': col(_OF_OIL)},
                      index=pd.DatetimeIndex(t))
     d = d[d.index.notna()]

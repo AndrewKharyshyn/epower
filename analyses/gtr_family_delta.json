@@ -1,5 +1,5 @@
 {
- "label": "M908",
+ "label": "M919",
  "bands": {
   "speedSplitFgenAbs": 0.05,
   "simultaneityShareAbsPP": 5.0,
@@ -8,58 +8,58 @@
  "blocks": {
   "sensitivity": {
    "nDrives": {
-    "previous": 566,
+    "previous": 648,
     "new": 648
    },
    "nDays": {
-    "previous": 98,
+    "previous": 111,
     "new": 111
    },
-   "nDaysRelativeChange": 0.1327,
+   "nDaysRelativeChange": 0.0,
    "maxAbsMove": {
-    "gen100": 0.54,
-    "trac100": 0.42,
-    "fgen": 0.006,
-    "etaBus": 0.002
+    "gen100": 0.0,
+    "trac100": 0.0,
+    "fgen": 0.0,
+    "etaBus": 0.0
    }
   },
   "simultaneity": {
    "nDrives": {
-    "previous": 566,
+    "previous": 648,
     "new": 648
    },
    "nDays": {
-    "previous": 98,
+    "previous": 111,
     "new": 111
    },
-   "nDaysRelativeChange": 0.1327,
+   "nDaysRelativeChange": 0.0,
    "maxAbsMovePP": {
-    "genPlusBattDischarge": 0.4,
-    "chargesAndDrives": 0.6,
-    "genAloneNeutral": 2.0,
-    "fullyBanked": 1.5
+    "genPlusBattDischarge": 0.0,
+    "chargesAndDrives": 0.0,
+    "genAloneNeutral": 0.0,
+    "fullyBanked": 0.0
    },
    "rowMovePP": {
     "urban": {
-     "genPlusBattDischarge": -0.1,
-     "chargesAndDrives": -0.4,
-     "genAloneNeutral": 2.0,
-     "fullyBanked": -1.5
+     "genPlusBattDischarge": 0.0,
+     "chargesAndDrives": 0.0,
+     "genAloneNeutral": 0.0,
+     "fullyBanked": 0.0
     },
     "mixed": {
-     "genPlusBattDischarge": 0.2,
+     "genPlusBattDischarge": 0.0,
      "chargesAndDrives": 0.0,
-     "genAloneNeutral": 0.1,
-     "fullyBanked": -0.2
+     "genAloneNeutral": 0.0,
+     "fullyBanked": 0.0
     },
     "mixed_highway": {
-     "genPlusBattDischarge": -0.4,
-     "chargesAndDrives": 0.6,
+     "genPlusBattDischarge": 0.0,
+     "chargesAndDrives": 0.0,
      "genAloneNeutral": 0.0,
-     "fullyBanked": -0.2
+     "fullyBanked": 0.0
     },
     "highway": {
-     "genPlusBattDischarge": 0.1,
+     "genPlusBattDischarge": 0.0,
      "chargesAndDrives": 0.0,
      "genAloneNeutral": 0.0,
      "fullyBanked": 0.0
@@ -68,20 +68,20 @@
   },
   "speedSplit": {
    "nDrives": {
-    "previous": 566,
+    "previous": 648,
     "new": 648
    },
    "nDays": {
-    "previous": 98,
+    "previous": 111,
     "new": 111
    },
-   "nDaysRelativeChange": 0.1327,
-   "maxAbsMoveFgen": 0.0406
+   "nDaysRelativeChange": 0.0,
+   "maxAbsMoveFgen": 0.0
   }
  },
  "flipAcknowledgement": {
-  "ruling": "analyses/M908_gtr_director_ruling.json",
-  "driveMasterMd5": "68d1189870cf86c8155ce248af29a465",
+  "ruling": "analyses/M919_gtr_director_ruling.json",
+  "driveMasterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
   "sensitivityAxesSha256": "15c96a1239f3c8dfa798ab85adfab9119f5f67b87c0a5e5508daf29cb78f7d0b",
   "acknowledged": [
    {
@@ -111,6 +111,6 @@
   ],
   "scope": "sensitivity f_gen >= 0.5 stop only; the frozen M373 flip list is unchanged"
  },
- "changedPaths": 116,
+ "changedPaths": 17,
  "stops": []
 }

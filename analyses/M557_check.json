@@ -877,13 +877,13 @@
    "expectedOutcome": "null",
    "nullMechanism": "the carried-over status of a drive (continuing versus new) should not shift the trigger SoC of later-position events",
    "observedOutcome": {
-    "urban.shift": -0.8125,
-    "urban.nEventsContinuing": 1587,
-    "urban.nEventsNew": 1492,
+    "urban.shift": -1.0,
+    "urban.nEventsContinuing": 1650,
+    "urban.nEventsNew": 1633,
     "urban.status": "shown",
     "urban.material": false,
     "mixed.shift": -0.5,
-    "mixed.nEventsContinuing": 401,
+    "mixed.nEventsContinuing": 414,
     "mixed.nEventsNew": 240,
     "mixed.status": "shown",
     "mixed.material": false
