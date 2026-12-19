@@ -79,19 +79,24 @@ STAMP_POLICY = {
 }
 
 
-def _previous_basis(key, stamp):
+def _previous_basis(key, stamp, block=None, arrays=None):
     """A carried stamp without basisNDrives (the regen stamps are written by regen_v2_stage.stamp_for): the basis is the committed arrays' meta.totalDrives, read from git HEAD,
     and only if this stamp is byte-identical to the committed one (an unchanged carry; never typed)."""
     try:
         head = json.loads(subprocess.check_output(["git", "show", "HEAD:summary_arrays.json"], cwd=ROOT).decode("utf-8"))
         if head["_artifactStamps"][key]["corpusHash"] == stamp.get("corpusHash") and isinstance(head["meta"]["totalDrives"], int):
             return head["meta"]["totalDrives"]
+        # M930c: a payload stage that re-stamps a carried block with its REGISTERED corpus (not the committed stamp's) leaves the block content unchanged; the committed basisNDrives then still holds.
+        # Accepted only when the committed stamp is a carry with an integer basisNDrives and the block equals the committed block (deep equality, never typed).
+        hs = head["_artifactStamps"].get(key) or {}
+        if block is not None and isinstance(hs.get("basisNDrives"), int) and not isinstance(hs.get("basisNDrives"), bool) and hs.get("computationStatus") == "carriedForward" and head.get(key) == block:
+            return hs["basisNDrives"]
     except (subprocess.CalledProcessError, KeyError, ValueError, OSError):
         pass
     return None
 
 
-def plan(stamps, live_md5, n_drives):
+def plan(stamps, live_md5, n_drives, arrays=None):
     """Returns [(key, kind, note, basis)] for every stale stamp; raises ValueError for a stale key without a policy or a carried key without a basis."""
     out, unknown = [], []
     for k, s in sorted(stamps.items()):
@@ -105,7 +110,7 @@ def plan(stamps, live_md5, n_drives):
         if kind == "carried":
             basis = s.get("basisNDrives")
             if not isinstance(basis, int):
-                basis = _previous_basis(k, s)
+                basis = _previous_basis(k, s, None if arrays is None else arrays.get(k))
             if not isinstance(basis, int):
                 raise ValueError(f"carried key {k} has no previous basisNDrives in its stamp: decide the basis by hand (tools/restamp_blocks.py)")
         out.append((k, kind, None if note is None else note.format(n=n_drives), basis))
@@ -124,7 +129,7 @@ def main():
     A = json.load(open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8"))
     n = A.get("meta", {}).get("totalDrives")
     try:
-        todo = plan(A.get("_artifactStamps") or {}, live, n)
+        todo = plan(A.get("_artifactStamps") or {}, live, n, A)
     except ValueError as e:
         print("STOP:", e); return 1
     print(json.dumps({"label": label, "liveMd5": live, "nDrives": n, "stale": [t[0] for t in todo]}))

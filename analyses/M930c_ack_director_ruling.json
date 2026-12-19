@@ -1,0 +1,29 @@
+{
+ "milestone": "M930c",
+ "date": "2026-12-19",
+ "role": "research-director (subagent, Opus), brief of the main session (recurring-ack stops after the label-only master change)",
+ "decision": "accept (conditional): the M919 q3 rule extends to M930c",
+ "meaning": "The masters differ only in a provenance label that no GTR, urban or records stage reads, so an acknowledgement whose content bindings are identical acknowledges nothing new. Re-binding records that the content did not change; it is not a re-validation.",
+ "conditions": [
+  "C1 the script recomputes the drop-distance_source md5 itself on the backup and the live master; oldMd5 equals the predecessor bound MD5, newMd5 the live MD5, equivalent true",
+  "C2 predecessor MD5 is read from the predecessor file; the closure ack is re-bound only if perDrive/stops sha and the single escalation /alphaStar/nInfeasibleDrivesBaseline equal the M908 ack AND a recorded M919 C2 pass exists, otherwise STOP",
+  "C3 lost_leaf: same two paths, same previous values, same data_health soc_range cause; every state assertion passes; any other lost leaf is a new stop",
+  "C4 flip/urban: exact axes sha and (axis,fgen) set, exact bands and overallVerdict, outsideAllowList empty",
+  "C5 zero-effect proof: GTR stage outputs byte-identical to HEAD and the payload diff limited to the R5 set",
+  "C6 the script refuses without an equivalence certificate, never applies to row or value changes, has a synthetic test that STOPs on perturbed content, encoding utf-8",
+  "C7 files script-written, citing the M919 rulings and this ruling, superseding the predecessor; the CHANGELOG lists before/after MD5 and the predecessor per ack"
+ ],
+ "blind_audit": "No separate audit; the item 7 blind audit adds one mechanical check that every re-bound ack content equals the predecessor. No PR before it passes.",
+ "limits": [
+  "covers only masters certified equivalent except distance_source",
+  "no content judgement is renewed"
+ ],
+ "wording": [
+  "acknowledgement re-bound to the M930c master (content unchanged; equivalent per M930c_equivalence)",
+  "never re-validated or confirmed",
+  "M919 f_gen / alpha* wording carries over",
+  "no new article figure"
+ ],
+ "needs_andrii_signoff": false,
+ "recordedBy": "main session, from the Director hand-back of 2026-12-19"
+}
