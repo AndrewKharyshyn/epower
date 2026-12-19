@@ -863,6 +863,11 @@ RULES.append(Rule("M930a-cloud-crossref", "regex", "M930a/Director: retired word
                   rx=r"\bearlier movement.?unit analysis\W*relative difference\b|\bthe two (?:totals|sources) agree\b|\bcloud (?:movement|distance|kilometres) (?:was |is |were )?(?:measured|validated)\b"))
 
 
+# Ledger id M930b (analyses/M930_spec.md item 2): the exposure-scenario status sentences are bound to the gate objects; the old typed wording (both gates failed, +28 % / +32 % starts below 15 C, 3.5 % project-rule gap) is retired.
+RULES.append(Rule("M930b-scenario-gate-text", "regex", "M930b: scenario gate sentences come from the gate objects; never the typed claim that G-S2 and G-S2b both failed with +28 % / +32 % simulated starts below 15 C",
+                  rx=r"\bfailed on starts with pack temperature below 15 c\b|\bsimulated 28 32 above\b|\bis 3 5 lower on throughput\b|\bg s2b (?:validates|validated)\b|\bvalidation passed\b"))
+
+
 # Ledger id M872 (M856 deviation): the ordered-relation ('monotone') text of the per-period BMS payload is NOT carried into the composite (trend wording on a compiled series, F7). Its OLD wording is a rule SCOPED to the compiled BMS block and the data-bms-composite node.
 M856_SCOPED_BMS = Rule("M856-compiled-wording", "regex", "M872 (M856 deviation 2; SCOPED to bmsPowerMapComposite and data-bms-composite): the ordered-relation text of the per-period map ('is higher / lower in each warmer supported bin', 'no ordered relation is established') is dropped from the composite",
                        rx=r"\b(?:is )?(?:higher|lower) in each warmer supported bin\b|\bno ordered relation is established\b|\bordered relation\b", scope=("payload",))

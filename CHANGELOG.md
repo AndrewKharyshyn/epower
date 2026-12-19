@@ -1,3 +1,15 @@
+## M930b (2026-12-19): M930b: exposure-scenario gate sentences bound to the gate objects (audit item 2)
+
+**Rationale.** The scenario status sentences were typed and stale (both gates failed, +28 % / +32 % starts below 15 C, hot share -5.8 / -3.3 points, 3.5 % project-rule gap). They are now built from analyses/M713/scenario_gates.json: G-S2 fails the 15 % rule (+17.8 %, previously typed +28 %; still a fail), G-S2b passes (0.0 %, previously typed as failed) but is not a clean hold-out, hot share -5.6 / -2.4 points (-14 % / -20 %), project-rule gap 3.4 %. Correction of the spec: item 2 does not flip G-S2 from pass to fail (it failed before and fails now). The support group stays notSupported (Director M713 option A). No estimate changed; payload gate booleans unchanged; 3 text leaves, scriptSha256 and 3 stamp times changed; master MD5 unchanged. Director: go with conditions (met). Also adds the M930a test line missing from ci.yml. Language rule M930b-scenario-gate-text.
+
+**State.** `drive_master.csv` 878 rows, MD5 `91c147b1d7c31ab572375fdcc2f12bdc`.
+
+**Gates.** Not an ingestion: py_compile, new test (m930b_scenario_text), Director decision (go, conditions met), jsdom, text pins unchanged, release_check.
+
+
+**Files.** `tools/exposure_scenarios_block.py`, `language_gate.py`, `tests/synthetic/test_m930b_scenario_text.py`, `.github/workflows/ci.yml`, `analyses/M930_spec.md`, `summary_arrays.json`, `xtrail_dashboard.html`.
+
+
 ## M930a (2026-12-19): M930a: cloud lineage and denominators (items 6, 5, 4, 1, 3, 8)
 
 **Rationale.** Cloud duplicate classes (99 same-timestamp conflicts: 93 float noise, 6 substantive), coverage flags for every export break and odometer silence, split positions counts, clock-offset tie tolerance; the M776 total is now compared with the M739 total only on the same span and OBD window set (339 units 1,835.36 km against E2 1,873.9 km, +2.1 %, was -3.9 % against a 796-drive file; digest reproduced from the streams); M776 windows from the first logged row and re-run on master 91c147b1; ambient coverage integrated inside the analysis window in the live run (eligible 623 to 621, ratio never above 1; the 717 control keeps the registered rule, 0 leaves differ); X1 and X4 re-run and X2 reused on the 878-drive corpus (X3 n 623 to 621; X4 interval [17,17] s to [17,18] s). Blind audit reproduced items 1 and 3 exactly (drives with ratio above 1: 83 unrounded, 78 at three decimals, 80 audit; not displayed). Director: go, conditions C1-C5 met. M734 escalation block is identical on HEAD (pre-existing). Items 2 and 7 are M930b and M930c.

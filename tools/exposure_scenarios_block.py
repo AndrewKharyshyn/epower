@@ -39,12 +39,28 @@ def metric_status(name):
     return "supported"
 
 
-STATUS_TEXT = {
-    "supported": "supported: passes the replay identity, the odometer anchoring and the reproduction of the prototype; independent of the parked-temperature model",
-    "notSupported": "NOT SUPPORTED (model-derived): the consistency check (G-S2) and the month-blocked hold-out (G-S2b) failed on starts with pack temperature below 15 C (simulated +28 % / +32 % above the logged count); not displayed, not used in the article",
-    "bracket": "bracket: the simulated hot share is biased low (-5.8 points in-sample, -3.3 points in the month-blocked hold-out; -13 % / -25 % relative); read it as a lower bound with the hold-out bias as its bound",
-    "index": "exposure-weighted index (Arrhenius-weighted hours or Ah), not ageing and not damage; sensitive to the parked pack temperature (offset bracket 0 to 2.7 C reported)",
-}
+def _pct(x, nd=1):
+    """Signed percent of a relative error, rounded half away from zero by Python's round on the decimal repr; -0.0 prints as 0.0."""
+    v = round(float(x) * 100.0, nd)
+    return "%.*f" % (nd, 0.0) if v == 0 else "%+.*f" % (nd, v)
+
+
+def status_text(G):
+    """M930b (audit item 2): the status sentences are built from the gate objects (analyses/M713/scenario_gates.json), never typed. Pass states, relative errors and the integration-rule gap are read from G."""
+    g2, g2b, ir = G["G-S2"], G["G-S2b"], G["integrationRule"]["relDiffOfMeans"]["ah_throughput"]
+    rule = re.search(r"([0-9.]+) ?%", g2b["gate"]["tolerance"].split("and", 1)[1])
+    lim = rule.group(1) if rule else "15"
+    verb = lambda g: "passes" if g["pass"] else "fails"
+    clean = "" if g2b["gate"].get("cleanHoldout") else ", but it is not a clean hold-out"
+    return {
+        "supported": "supported: passes the replay identity, the odometer anchoring and the reproduction of the prototype; independent of the parked-temperature model",
+        "notSupported": ("NOT SUPPORTED (model-derived): on starts with pack temperature below 15 C the consistency check (G-S2) %s the %s %% rule (simulated %s %% against the logged count) and the month-blocked hold-out (G-S2b) %s it (%s %%)%s; not displayed, not used in the article"
+                         % (verb(g2), lim, _pct(g2["startsBelow15C"]["relError"]), verb(g2b), _pct(g2b["startsBelow15C"]["relError"]), clean)),
+        "bracket": ("bracket: the simulated hot share is biased low (%s points in-sample, %s points in the month-blocked hold-out; %s %% / %s %% relative); read it as a lower bound with the hold-out bias as its bound"
+                    % (_pct(g2["ahShare_ge35"]["diffPoints"] / 100.0), _pct(g2b["ahShare_ge35"]["diffPoints"] / 100.0), _pct(g2["ahShare_ge35"]["relError"], 0), _pct(g2b["ahShare_ge35"]["relError"], 0))),
+        "index": "exposure-weighted index (Arrhenius-weighted hours or Ah), not ageing and not damage; sensitive to the parked pack temperature (offset bracket 0 to 2.7 C reported)",
+        "_integrationGap": "%.1f %% %s" % (abs(ir) * 100.0, "lower" if ir < 0 else "higher"),
+    }
 
 
 def load(name):
@@ -55,6 +71,7 @@ def assemble(md5=None):
     md5 = md5 or hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest()
     R, E, G, A, S, L = (load(n) for n in ("scenario_results_production.json", "scenario_expected.json", "scenario_gates.json", "scenario_attribution.json", "scenario_sensitivity.json", "scenario_lodo.json"))
     ST, O, PR, V, VD, FC = (load(n) for n in ("state_params.json", "odometer_check.json", "scenario_results_production_projectrule_S2.json", "scenario_validation.json", "scenario_validation_diagnostics.json", "exposure_frame_check.json"))
+    STATUS_TEXT = status_text(G)   # M930b: sentences bound to the gate objects
     names = [k for k in R if k[:1] == "S" and isinstance(R[k], dict) and "E_real" in R[k]]
     scen = {}
     for nm in names:
@@ -92,7 +109,7 @@ def assemble(md5=None):
                         "reading": "the rise of the cold-charge index and of the Ah share below 10 C against the prototype comes from the one-offset park model; the same park model overpredicts starts below 15 C"},
         "diagnostics": {"startsBelow15C_byParkConstants": VD["variants"], "note": VD["note"]},
         "integrationRule": {"S2_projectRule": {k: pr[k] for k in ("ah_throughput", "gtc_5Ah_rated", "gtc_2p1kWh_legacy", "annual_km")}, "relDiffVsZeroOrderHold": G["integrationRule"]["relDiffOfMeans"],
-                            "note": "the frame uses the zero-order-hold 1 Hz rule (prototype); the project rule (Ah sidecar, master kWh) is 3.5 % lower on throughput"},
+                            "note": "the frame uses the zero-order-hold 1 Hz rule (prototype); the project rule (Ah sidecar, master kWh) is %s on throughput" % STATUS_TEXT["_integrationGap"]},
         "sensitivity": {"rangesSha256": S["rangesSha256"], "sobolN": S["sobol"]["N"], "outputs": sens, "tornado": tor, "reading": "the ranking follows the chosen ranges: it describes this table, it is not a finding about the vehicle"},
         "influence": G["leaveOneDayOut"],
         "limits": ["one vehicle, a half-year window of logged days; annual distance is anchored on the dash odometer, not identified by the window", "no sub-zero pack data: cold behaviour is an extrapolation",
