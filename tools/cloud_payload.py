@@ -13,14 +13,15 @@ from decimal import Decimal, ROUND_HALF_UP
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 A_DIR = os.path.join(ROOT, "analyses")
 PINS = {
-    "M730_clock_offset.json": "896fcd66e7072ebd5f5f3f79ebf8eb4738ded8356c59fc4c9e7a29b256704353",
-    "M739_unlogged_exposure.json": "058ec32200d660dfa52bed82c80d1d7516d70aeac4fd91c748660bf361d21967",
-    "M766_odometer_agreement_P.json": "15b1dd482b6c26ccf4c5892d5db4029b5cbb958abe191fef099d6130a8c372ec",
+    "M730_clock_offset.json": "9eb5b8e6e1ac530c68f2b6d7d0d802499db09f578e13b4804c92844d663d747b",
+    "M739_unlogged_exposure.json": "9dbf2476d0fead18d8ec54c131ab4783d9f8243a406e68ddac20582c6f2c20b2",
+    "M766_odometer_agreement_P.json": "9226e8934133965011fbcdec787ed1d0716b196cf530b7e87bdf9bff911a2d20",
     "M765_director_decision.json": "38e9e94b847e57ede2e97e5a4905ea4d2f0ab4beb516383d3d57ddab9a59082d",
 }
-FILE_OF = {}   # M840: X2 (M739), X4 (M730) and X1 (M766) now read their 796-basis results; the 717-basis copies (*_717.*) stay on disk for provenance; X3 (M734) stays the registered 717-basis result
+FILE_OF = {fn: "M930a_cloud_refresh/" + fn for fn in ("M730_clock_offset.json", "M739_unlogged_exposure.json", "M766_odometer_agreement_P.json", "M765_director_decision.json")}   # M930a item 8: X1, X2 and X4 refreshed on the 878-drive corpus (M730 and M766 re-run on master 91c147b1; the M739 tool is pinned to master 68d11898, so the M909 result of the identical 878 drives is used and its U1 digest is reproduced from the streams and the live master by tools/mynissan_unlogged.strict_unlogged_units). Earlier text: M840: X2 (M739), X4 (M730) and X1 (M766) now read their 796-basis results; the 717-basis copies (*_717.*) stay on disk for provenance; X3 (M734) stays the registered 717-basis result
 REGISTERED_MASTER = "d514d6009d6d9a0a168ad4fb09b9bb98"      # the 717-drive master: basis of the carried note X3 (M734)
-MASTER_796 = "ce842f32d43aa213a46a3d45bb0b0248"             # M840: basis of the refreshed notes X1, X2, X4
+MASTER_796 = "91c147b1d7c31ab572375fdcc2f12bdc"             # M930a: master of the refreshed notes X1 and X4 (name kept; was ce842f32 at M840)
+MASTER_M739 = "68d1189870cf86c8155ce248af29a465"             # M930a: master of the M909 M739 result (same 878 drives; the M739 tool is pinned to it)
 KEY = "cloudCrossChecks"
 U2_CLASSES = ("below30", "30to80", "above80", "length_t1", "length_t2", "length_t3", "weekend", "night")
 
@@ -172,7 +173,7 @@ def x3_strata(m34):
 
 def build(src, pins=PINS):
     m30, m34, m39 = (src[k] for k in ("M730_clock_offset.json", "M734_thermal_forcing.json", "M739_unlogged_exposure.json"))
-    if m39["masterMd5"] != MASTER_796 or m30.get("masterMd5") != MASTER_796:
+    if m39["masterMd5"] != MASTER_M739 or m30.get("masterMd5") != MASTER_796:
         raise Stop("a registered source was not computed on its registered master")
     check_x3_provenance(m34)
     n_master = int(m39["alignment"]["drives_in_master"])
@@ -181,8 +182,8 @@ def build(src, pins=PINS):
     same = (m34["masterMd5"] == MASTER_796)
     lab34 = "refreshed on %d drives (master %s, M842 stage)" % (n34, m34["masterMd5"][:8])
     n_x1 = int(src["M766_odometer_agreement_P.json"]["masterRows"])
-    lab_new = "refreshed on %d drives (master ce842f32, M840)" % n_master
-    basis = (("basis: all four notes on %d drives (master ce842f32); X3 under the M842 stage, X1, X2 and X4 refreshed with M840; export span %s to %s" % (n_master, span[0][:10], span[1][:10])) if same else
+    lab_new = "refreshed on %d drives (master %s, M930a; note X2 from the identical drive set on master %s)" % (n_master, MASTER_796[:8], MASTER_M739[:8])
+    basis = (("basis: all four notes on %d drives (master %s); X3 under the M842 stage, X1, X2 and X4 refreshed with M930a; export span %s to %s" % (n_master, MASTER_796[:8], span[0][:10], span[1][:10])) if same else
              ("mixed basis: notes X1, X2 and X4 %s, export span %s to %s; note X3 %s" % (lab_new, span[0][:10], span[1][:10], lab34)))
     tail = "auxiliary; not an article figure"
     u1, v1, u2 = m39["U1_unlogged"], m39["V1_reconstruction_error"], m39["U2_representativeness"]["km_weighted_primary"]

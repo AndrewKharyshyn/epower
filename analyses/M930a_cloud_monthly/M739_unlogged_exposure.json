@@ -1,0 +1,613 @@
+{
+ "milestone": "M739",
+ "spec": "analyses/M739_spec.md Rev 2.1 (Rev 2 clarified by section 9)",
+ "spec_sha256_file": "e524d620ffffa2b2a2d6100a40b752e3460d95cc68eb58f094e6f23b74e26b65",
+ "spec_rev2_sha256": "de4a827b7be3093f42fa0ef1410ccfe6043a0b081fd12d20f7edd666871fa2dc",
+ "role": "auxiliary",
+ "masterMd5": "68d1189870cf86c8155ce248af29a465",
+ "pinnedMd5": "68d1189870cf86c8155ce248af29a465",
+ "privacy": "aggregates only; no coordinates or per-drive tracks",
+ "external_inputs_used": [],
+ "alignment": {
+  "drives_in_master": 878,
+  "drives_in_export_span": 877,
+  "export_range_kyiv": [
+   "2026-05-10T12:25:56+03:00",
+   "2026-12-14T08:18:33+02:00"
+  ],
+  "cloud_odometer_gain_km": 14118.0703125,
+  "accepted_steps": 35190,
+  "units": 1367,
+  "strict_units": 1145
+ },
+ "V2_detection": {
+  "drives_in_span": 877,
+  "recall_all_in_span": 0.8426453819840365,
+  "recall_n": 739,
+  "drives_with_cloud_coverage": 815,
+  "recall_among_covered": 0.9067484662576687,
+  "units_in_window_overlap_ge_10pct": 901,
+  "precision_in_window_units_matched_ge_90pct": 0.9922308546059934,
+  "precision_note": "an in-window unit always overlaps a drive by construction; precision is the share of in-window units whose overlap is at least 90 % (the rest are boundary cases)",
+  "boundary_units": 7,
+  "disclosed_sensitivities_recall_other_assignment_readings": {
+   "a_unit_may_match_several_drives": 0.847,
+   "single_unit_test": 0.804,
+   "source": "blind audit, analyses/M739_audit.json; not results"
+  }
+ },
+ "V1_n": {
+  "validation_drives": 789,
+  "days": 159,
+  "ref_km": 10649.539999999999
+ },
+ "V1_reconstruction_error": {
+  "distance": {
+   "median_abs_rel_err": 0.022727272727272783,
+   "ci95_day": [
+    0.020633012820512844,
+    0.025390625000000038
+   ],
+   "aggregate_signed_bias": -0.05934684150676922,
+   "bias_ci95_day": [
+    -0.0977626331543857,
+    -0.029157478160609148
+   ]
+  },
+  "duration": {
+   "median_abs_err_s": 45.69999999999999,
+   "ci95_day": [
+    40.849999999999994,
+    49.89999999999998
+   ],
+   "aggregate_signed_bias": -0.13035355554017297,
+   "bias_ci95_day": [
+    -0.1588345645304892,
+    -0.10653831066569999
+   ],
+   "note": "cloud duration runs from the first to the last accepted step; the OBD duration includes stationary lead-in and lead-out, so a negative bias is expected"
+  },
+  "time_shares": {
+   "n_drives": 789,
+   "median_tv": 0.06385575348567622,
+   "ci95_day": [
+    0.05778096589075732,
+    0.06861638720289677
+   ],
+   "signed_mean_error_by_class": {
+    "below30": -0.02273147203568877,
+    "30to80": 0.01789587374175045,
+    "above80": 0.004835598293938317
+   }
+  },
+  "ambient": {
+   "n_drives": 622,
+   "median_abs_diff_C": 0.10170717592592604,
+   "ci95_day": [
+    0.0065788187477493045,
+    0.19565217391304301
+   ],
+   "note": "reference is the driver-recorded ambient; the M734 screening rules were tuned on the same drives (in-sample)"
+  },
+  "mean_speed_descriptive": {
+   "n_drives": 789,
+   "median_abs_err_kmh": 2.7768382352941146
+  },
+  "time_shares_by_length_tercile": {
+   "0": {
+    "n_drives": 262,
+    "median_tv": 0.06570320294707951
+   },
+   "1": {
+    "n_drives": 264,
+    "median_tv": 0.06072818952812515
+   },
+   "2": {
+    "n_drives": 263,
+    "median_tv": 0.06385575348567622
+   }
+  }
+ },
+ "R1_verdicts": {
+  "support_floor_met": true,
+  "distance": {
+   "median_rel": "met",
+   "aggregate_bias": "not met"
+  },
+  "duration": {
+   "median_abs_err_s": "met",
+   "aggregate_bias": "not met"
+  },
+  "time_shares": "met",
+  "ambient": "met"
+ },
+ "R1_carried_to_U": {
+  "distance": false,
+  "duration": false,
+  "time_shares": true,
+  "ambient": true
+ },
+ "V1_strata": {
+  "length_tercile_cuts_km_cloud": [
+   2.1796875,
+   5.026041666666668
+  ],
+  "strata": {
+   "0/weekday": {
+    "n_drives": 155,
+    "n_days": 68,
+    "agg_bias": -0.23508171797795505,
+    "bias_ci95_day": [
+     -0.46032094813232,
+     -0.007252853657215055
+    ],
+    "supported": true
+   },
+   "0/weekend": {
+    "n_drives": 107,
+    "n_days": 35,
+    "agg_bias": -0.08792479045189512,
+    "bias_ci95_day": [
+     -0.21122232684252382,
+     0.010026090724427183
+    ],
+    "supported": true
+   },
+   "1/weekday": {
+    "n_drives": 166,
+    "n_days": 74,
+    "agg_bias": 0.026989085211712806,
+    "bias_ci95_day": [
+     0.012426696969002126,
+     0.04288688545592284
+    ],
+    "supported": true
+   },
+   "1/weekend": {
+    "n_drives": 98,
+    "n_days": 39,
+    "agg_bias": 0.01002941678035455,
+    "bias_ci95_day": [
+     -0.01241875749020112,
+     0.028180335018169175
+    ],
+    "supported": true
+   },
+   "2/weekday": {
+    "n_drives": 148,
+    "n_days": 74,
+    "agg_bias": -0.06089937487396652,
+    "bias_ci95_day": [
+     -0.11399738337778405,
+     -0.023140283550628214
+    ],
+    "supported": true
+   },
+   "2/weekend": {
+    "n_drives": 115,
+    "n_days": 46,
+    "agg_bias": -0.059944151983359034,
+    "bias_ci95_day": [
+     -0.12231576077201263,
+     -0.013759944908690378
+    ],
+    "supported": true
+   }
+  },
+  "shortest_decile_cut_km_cloud": 1.0703125
+ },
+ "U1_unlogged": {
+  "strict_units": 361,
+  "days": 94,
+  "total_km_cloud": 1997.734375,
+  "total_hours_cloud": 63.58111111111111,
+  "crude_units_all": 466,
+  "crude_total_km_cloud": 2032.25390625,
+  "mean_unit_km_cloud": 5.533890235457064,
+  "median_unit_km_cloud": 2.4296875,
+  "mean_logged_drive_km_master_OBD": 13.497515842839036,
+  "mean_logged_drive_km_cloud_reconstructed": 12.69648090937896,
+  "bases_note": "the cloud unit mean and the master (OBD) drive mean are different bases: units are cloud-odometer steps, drives are OBD windows; the cloud-reconstructed logged mean is the like-for-like comparator",
+  "km_and_hours_label": "lower-biased cloud totals (distance and duration are R1 not met); not reconstructed exposure",
+  "in_support": {
+   "units": 360,
+   "km_cloud": 1996.67578125,
+   "days": 94
+  },
+  "outside_validation_support": {
+   "units": 1,
+   "km_cloud": 1.05859375,
+   "days": 1,
+   "rule": "stratum with fewer than 30 validation drives, or cloud km below the shortest decile of the validated drives",
+   "note": "count, km and days only; no exposure statement"
+  },
+  "in_support_km_bias_bracket_V1_stratum": {
+   "bracket_km": [
+    1998.4332109849902,
+    2303.010654929118
+   ],
+   "carried": false,
+   "note": "illustrative only: distance is not carried (R1 not met); interval covers measurement error only (a census of the export), V1 stratum bias interval propagated"
+  },
+  "time_share_km_weighted": {
+   "below30": 0.40492350001628735,
+   "30to80": 0.46600793473748575,
+   "above80": 0.12906856524622695
+  },
+  "monthly_ratio_unlogged_over_logged_km": {
+   "2026-05": {
+    "unlogged_km_cloud": 420.2578125,
+    "logged_km_cloud": 293.1328125,
+    "ratio": 1.4336771408011513
+   },
+   "2026-06": {
+    "unlogged_km_cloud": 407.40234375,
+    "logged_km_cloud": 2407.70703125,
+    "ratio": 0.1692076064331176
+   },
+   "2026-07": {
+    "unlogged_km_cloud": 67.0859375,
+    "logged_km_cloud": 2866.6484375,
+    "ratio": 0.02340222003591956
+   },
+   "2026-08": {
+    "unlogged_km_cloud": 133.859375,
+    "logged_km_cloud": 1503.12890625,
+    "ratio": 0.08905382262520108
+   },
+   "2026-09": {
+    "unlogged_km_cloud": 173.9296875,
+    "logged_km_cloud": 788.28515625,
+    "ratio": 0.2206431088052091
+   },
+   "2026-10": {
+    "unlogged_km_cloud": 556.02734375,
+    "logged_km_cloud": 926.53125,
+    "ratio": 0.6001172046274748
+   },
+   "2026-11": {
+    "unlogged_km_cloud": 191.6875,
+    "logged_km_cloud": 858.37109375,
+    "ratio": 0.22331541846611724
+   },
+   "2026-12": {
+    "unlogged_km_cloud": 47.484375,
+    "logged_km_cloud": 373.71875,
+    "ratio": 0.12705911865540598
+   }
+  }
+ },
+ "U2_representativeness": {
+  "carried": true,
+  "km_weighted_primary": {
+   "below30": {
+    "estimate": 0.15572396726106522,
+    "ci95_day": [
+     0.06214087610341968,
+     0.2681192528657874
+    ],
+    "mde_80pct_power": 0.14828991640552203
+   },
+   "30to80": {
+    "estimate": 0.03013082214982654,
+    "ci95_day": [
+     -0.03710018274422681,
+     0.08223233951931204
+    ],
+    "mde_80pct_power": 0.08535388647335755
+   },
+   "above80": {
+    "estimate": -0.18585478941089179,
+    "ci95_day": [
+     -0.2851403617180211,
+     -0.0822200356491653
+    ],
+    "mde_80pct_power": 0.14623871820687823
+   },
+   "length_t1": {
+    "estimate": 0.061520078765438586,
+    "ci95_day": [
+     0.027917429399482604,
+     0.10815216051473982
+    ],
+    "mde_80pct_power": 0.05763624404624762
+   },
+   "length_t2": {
+    "estimate": 0.20803867063206746,
+    "ci95_day": [
+     0.12288503182725645,
+     0.33710388543160996
+    ],
+    "mde_80pct_power": 0.15282501046437336
+   },
+   "length_t3": {
+    "estimate": -0.269558749397506,
+    "ci95_day": [
+     -0.44098692387046845,
+     -0.15514584386606553
+    ],
+    "mde_80pct_power": 0.20159332021753307
+   },
+   "weekend": {
+    "estimate": -0.10630542421567257,
+    "ci95_day": [
+     -0.37128955215482556,
+     0.13051192022679398
+    ],
+    "mde_80pct_power": 0.35654182751260055
+   },
+   "night": {
+    "estimate": 0.00938237774769055,
+    "ci95_day": [
+     -0.022779936533245344,
+     0.06221778288422158
+    ],
+    "mde_80pct_power": 0.06316525040873441
+   }
+  },
+  "time_weighted_sensitivity": {
+   "below30": {
+    "estimate": 0.12801994977749892,
+    "ci95_day": [
+     0.04147144052855404,
+     0.21512205422613176
+    ],
+    "mde_80pct_power": 0.12485719029101515
+   },
+   "30to80": {
+    "estimate": -0.011129155779559863,
+    "ci95_day": [
+     -0.061999860982794384,
+     0.03515655076838874
+    ],
+    "mde_80pct_power": 0.06953618953353319
+   },
+   "above80": {
+    "estimate": -0.11689079399793904,
+    "ci95_day": [
+     -0.18528904768915366,
+     -0.04539091370641589
+    ],
+    "mde_80pct_power": 0.10159171159076287
+   },
+   "length_t1": {
+    "estimate": 0.0725268438136869,
+    "ci95_day": [
+     0.026997991705863457,
+     0.12315417014367734
+    ],
+    "mde_80pct_power": 0.068534050291331
+   },
+   "length_t2": {
+    "estimate": 0.23627162088918482,
+    "ci95_day": [
+     0.15272481454152406,
+     0.3338720903415101
+    ],
+    "mde_80pct_power": 0.1309458804272782
+   },
+   "length_t3": {
+    "estimate": -0.30879846470287176,
+    "ci95_day": [
+     -0.44185170112382566,
+     -0.19253542985965622
+    ],
+    "mde_80pct_power": 0.1771159498623124
+   },
+   "weekend": {
+    "estimate": -0.16264356219165965,
+    "ci95_day": [
+     -0.3438356487764212,
+     0.013551478943744064
+    ],
+    "mde_80pct_power": 0.252689894602753
+   },
+   "night": {
+    "estimate": 0.0025564643300213553,
+    "ci95_day": [
+     -0.022139632712274985,
+     0.03578965372912138
+    ],
+    "mde_80pct_power": 0.04249301113793209
+   }
+  },
+  "tv_km_weighted_mean_shares": {
+   "observed": 0.18585478941089154,
+   "permutation_p_within_day_labels": 0.04295704295704296,
+   "note": "labels shuffled WITHIN each day (deviation from the spec wording 'day-level null': each day carries both groups, so a whole-day label swap is not exchangeable); TV is non-negative and biased upward, so only the permutation p is read; p is descriptive only"
+  },
+  "n": {
+   "logged_cloud_vectors": 789,
+   "unlogged_in_support_units": 360,
+   "days": 190
+  },
+  "reading": "descriptive selection difference, confounded by unit length; not an effect; not a correction of any KPI"
+ },
+ "U3_km_decomposition": {
+  "matched_units": 10237.00390625,
+  "unlogged_units": 2032.25390625,
+  "boundary_units": 35.0546875,
+  "remainder": 1813.7578125,
+  "partition_exhaustive": true,
+  "remainder_nonnegative": true,
+  "label": "unlogged_units here = ALL unlogged units (crude definition); the strict subset is U1 (strict_units, total_km_cloud)",
+  "illustrative_bias_brackets_km": {
+   "matched_units": [
+    10544.45358126118,
+    11346.242443981704
+   ],
+   "unlogged_units": [
+    2093.2889325857127,
+    2252.460362349133
+   ],
+   "boundary_units": [
+    36.10749087667092,
+    38.85306548825123
+   ]
+  },
+  "bracket_note": "V1 aggregate distance bias interval applied to the cloud km; illustrative, distance is not carried (R1 not met)"
+ },
+ "sensitivities": {
+  "unpadded": {
+   "units_changing_class": 45,
+   "unlogged_strict_units": 361,
+   "unlogged_km_cloud": 1997.734375
+  },
+  "shift_plus16s": {
+   "units_changing_class": 4,
+   "unlogged_strict_units": 361,
+   "unlogged_km_cloud": 1997.734375
+  },
+  "shift_minus16s": {
+   "units_changing_class": 7,
+   "unlogged_strict_units": 361,
+   "unlogged_km_cloud": 1997.734375
+  },
+  "boundary_km_bracket": {
+   "lower_excludes": 1997.734375,
+   "upper_adds_non_overlap": 2005.3047283616315,
+   "boundary_km": 35.0546875
+  }
+ },
+ "cloud_missingness": {
+  "holes_ge_24h": [
+   {
+    "hours": 26.0,
+    "from": "2026-05-19",
+    "to": "2026-05-20"
+   },
+   {
+    "hours": 24.0,
+    "from": "2026-05-30",
+    "to": "2026-05-31"
+   },
+   {
+    "hours": 38.4,
+    "from": "2026-06-01",
+    "to": "2026-06-03"
+   },
+   {
+    "hours": 44.8,
+    "from": "2026-06-14",
+    "to": "2026-06-16"
+   },
+   {
+    "hours": 24.4,
+    "from": "2026-06-19",
+    "to": "2026-06-20"
+   },
+   {
+    "hours": 73.2,
+    "from": "2026-06-29",
+    "to": "2026-07-02"
+   },
+   {
+    "hours": 61.6,
+    "from": "2026-07-02",
+    "to": "2026-07-05"
+   },
+   {
+    "hours": 52.5,
+    "from": "2026-07-05",
+    "to": "2026-07-07"
+   },
+   {
+    "hours": 47.0,
+    "from": "2026-07-07",
+    "to": "2026-07-09"
+   },
+   {
+    "hours": 38.2,
+    "from": "2026-07-09",
+    "to": "2026-07-11"
+   },
+   {
+    "hours": 36.6,
+    "from": "2026-07-26",
+    "to": "2026-07-28"
+   },
+   {
+    "hours": 47.5,
+    "from": "2026-07-28",
+    "to": "2026-07-30"
+   },
+   {
+    "hours": 43.2,
+    "from": "2026-07-30",
+    "to": "2026-08-01"
+   },
+   {
+    "hours": 43.9,
+    "from": "2026-08-06",
+    "to": "2026-08-08"
+   },
+   {
+    "hours": 26.3,
+    "from": "2026-08-12",
+    "to": "2026-08-13"
+   },
+   {
+    "hours": 29.9,
+    "from": "2026-08-19",
+    "to": "2026-08-20"
+   },
+   {
+    "hours": 25.2,
+    "from": "2026-08-25",
+    "to": "2026-08-26"
+   },
+   {
+    "hours": 44.8,
+    "from": "2026-08-26",
+    "to": "2026-08-28"
+   },
+   {
+    "hours": 52.5,
+    "from": "2026-10-18",
+    "to": "2026-10-20"
+   },
+   {
+    "hours": 43.8,
+    "from": "2026-10-20",
+    "to": "2026-10-22"
+   },
+   {
+    "hours": 45.7,
+    "from": "2026-10-22",
+    "to": "2026-10-24"
+   },
+   {
+    "hours": 98.7,
+    "from": "2026-10-25",
+    "to": "2026-10-29"
+   },
+   {
+    "hours": 36.6,
+    "from": "2026-10-29",
+    "to": "2026-10-31"
+   },
+   {
+    "hours": 25.3,
+    "from": "2026-11-16",
+    "to": "2026-11-17"
+   },
+   {
+    "hours": 39.1,
+    "from": "2026-11-19",
+    "to": "2026-11-21"
+   },
+   {
+    "hours": 28.5,
+    "from": "2026-12-08",
+    "to": "2026-12-09"
+   }
+  ],
+  "note": "unlogged driving inside these holes and on dates without export rows is unobservable here; listed, not modelled"
+ },
+ "deviations_from_spec": [
+  "Rev 2.1 (section 9) was written after the first run and audit round; no threshold, estimand or decision rule changed",
+  "U2 permutation shuffles labels within days (not a whole-day null); p is descriptive only",
+  "U1/U3 kilometre intervals are illustrative bracket values because distance is not carried (R1 not met)"
+ ],
+ "scope": "M726: no U1/U2 output feeds the winter session; no winter prediction is scored or extended"
+}

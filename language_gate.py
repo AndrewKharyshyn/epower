@@ -858,6 +858,11 @@ RULES.append(Rule("M919-soc-retained-samples", "regex", "M919/Director: the SoC 
                   rx=r"\bno logged drive reached 100 ?%|\bthe battery never (?:exceeds|reaches)\b|\bSoC (?:record )?(?:was |is )?corrected\b"))
 
 
+# Ledger id M930a (Director ruling, analyses/M930_spec.md Rev 3): the M776 total is compared with the M739 total only on the same span and OBD window set, as a difference between two unit constructions; the old comparison (a 796-drive file over another span, -3.9 %) is retired; cloud kilometres are estimated from cloud rows and "at least", never measured or validated.
+RULES.append(Rule("M930a-cloud-crossref", "regex", "M930a/Director: retired wording of the M776-M739 comparison (unaligned 'relative difference' sentence); the two totals are unit constructions, never 'agree', 'validated' or 'measured'",
+                  rx=r"\bearlier movement.?unit analysis\W*relative difference\b|\bthe two (?:totals|sources) agree\b|\bcloud (?:movement|distance|kilometres) (?:was |is |were )?(?:measured|validated)\b"))
+
+
 # Ledger id M872 (M856 deviation): the ordered-relation ('monotone') text of the per-period BMS payload is NOT carried into the composite (trend wording on a compiled series, F7). Its OLD wording is a rule SCOPED to the compiled BMS block and the data-bms-composite node.
 M856_SCOPED_BMS = Rule("M856-compiled-wording", "regex", "M872 (M856 deviation 2; SCOPED to bmsPowerMapComposite and data-bms-composite): the ordered-relation text of the per-period map ('is higher / lower in each warmer supported bin', 'no ordered relation is established') is dropped from the composite",
                        rx=r"\b(?:is )?(?:higher|lower) in each warmer supported bin\b|\bno ordered relation is established\b|\bordered relation\b", scope=("payload",))

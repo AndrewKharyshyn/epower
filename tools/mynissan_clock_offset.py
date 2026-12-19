@@ -18,6 +18,16 @@ MIN_MATCH, MIN_SD, MIN_CLOUD_KMH, MAX_OBD_GAP = 8, 3.0, 10.0, 3.0
 KEY = lambda name: re.sub(r"\D", "", os.path.splitext(name)[0])
 
 
+TIE_TOL = 1e-9   # M930a: scores within this absolute tolerance (km/h) are a tie; the tie is then broken by the smaller |offset|
+
+
+def pick_offset(score):
+    """offset with the lowest score; offsets whose score is within TIE_TOL of the minimum tie and the smaller |offset| wins (then the lower offset).
+    Before M930a the comparison was exact, so a 14 s versus 15 s pair that differs by < 1e-12 km/h was decided by floating-point noise."""
+    m = min(score.values())
+    return min((o for o, v in score.items() if v <= m + TIE_TOL), key=lambda o: (abs(o), o))
+
+
 def obd_series(path, date):
     d = pd.read_csv(path, usecols=lambda c: c in ("time", SPEED, PEDAL), dtype=str)
     hms = d["time"].str.extract(r"(\d+):(\d+):(\d+(?:\.\d+)?)").astype(float)
@@ -87,7 +97,7 @@ def main(argv=None):
         if len(errs[0]) < MIN_MATCH or np.std(V[~np.isnan(q0)]) < MIN_SD:
             continue
         med = {o: float(np.median(e)) for o, e in errs.items() if len(e)}
-        best = min(med, key=lambda o: (med[o], abs(o)))
+        best = pick_offset(med)
         mp = (pt >= d["t0"]) & (pt <= d["t1"])
         drives.append({"file": d["file"], "date": d["date"], "month": d["date"][:7], "day": int(d["date"][8:]), "dur_s": d["t1"] - d["t0"], "n": len(errs[0]),
                        "best": best, "mae0": med[0], "mae_best": med[best], "errs": errs, "pedal": (pt[mp], pv[mp], s.get("pedal"))})
@@ -101,7 +111,7 @@ def main(argv=None):
     def best_global(sub):
         sc = {int(o): pooled(sub, int(o)) for o in OFFS}
         sc = {o: v for o, v in sc.items() if not np.isnan(v)}
-        return min(sc, key=lambda o: (sc[o], abs(o))), sc
+        return pick_offset(sc), sc
 
     gl, sc = best_global(drives)
     bests = np.array([x["best"] for x in drives])

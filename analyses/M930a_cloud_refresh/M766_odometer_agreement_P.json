@@ -1,0 +1,1142 @@
+{
+ "milestone": "M766",
+ "spec": "analyses/M766_spec.md Rev 3",
+ "rule": "P (revised rule, M765)",
+ "role": "the M752 odometer-agreement outputs under the revised jump rule P; report-only",
+ "masterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
+ "masterRows": 878,
+ "storeManifestSha256": "e9506765b689490d700c3658a956677a4029eefdf1b6598bf631bf140ec78db1",
+ "cloudGainKm": 14118.0703125,
+ "basis717Files": "analyses/M837_basis717_files.json",
+ "m752ToolSha256": "741bc24b8ac4eeed7bbdf98f93658a9ff66f6487e01f59418aa8b6ade7ae9037",
+ "m752ResultSha256": "60c2a3277af28eca113c7e26ac349b2eb3dd6a7c2d389df3042601ca187b6967",
+ "m765ResultSha256": "59afeb41b7eb18e766834231642403d1a2df978d1d54577a91427a549121a46d",
+ "toolSha256": "fa0249a85ab21e418a612dd3c04e00a349d5d08277bc9020cd3ef85441e6aa28",
+ "seed": 42,
+ "nBoot": 4000,
+ "control_R0": {
+  "rule": "B",
+  "reproduced_leaf_by_leaf": true,
+  "design": "Rev 3: per-drive reproduction of the registered M752 per-drive table on the 717 registered drives (R0') and leaf-for-leaf reproduction of the M752 blocks on that subset (R0'')",
+  "nControlledDrives": 717,
+  "reasonRelabelled": 4,
+  "reasonRelabelledNote": "Rev 3.1: registered outside_span, still unavailable, label changed on the larger store",
+  "blocks": [
+   "P0_coverage",
+   "P0_selection_check",
+   "P1_agreement",
+   "P2_resolution"
+  ]
+ },
+ "consistency_R2": {
+  "equals_M765_P": true,
+  "design": "Rev 3: rule P on the 717 subset equals the M765 P results (R2')",
+  "S1_count_717_subset": 22,
+  "S1_count": 22
+ },
+ "P0_coverage": {
+  "drives": 878,
+  "E_int": {
+   "available": 730,
+   "unavailableByReason": {
+    "no_row_within_cap": 116,
+    "hole": 18,
+    "odometer_jump": 13,
+    "outside_span": 1
+   }
+  },
+  "E_br": {
+   "available": 730,
+   "unavailableByReason": {
+    "no_row_within_cap": 116,
+    "hole": 18,
+    "odometer_jump": 13,
+    "outside_span": 1
+   }
+  },
+  "E_near": {
+   "available": 729,
+   "unavailableByReason": {
+    "no_row_within_cap": 136,
+    "odometer_jump": 13
+   }
+  },
+  "E_near60": {
+   "available": 751,
+   "unavailableByReason": {
+    "no_row_within_cap": 114,
+    "odometer_jump": 13
+   }
+  },
+  "E_int_shift16": {
+   "available": 745,
+   "unavailableByReason": {
+    "no_row_within_cap": 108,
+    "hole": 18,
+    "odometer_jump": 7
+   }
+  }
+ },
+ "P0_selection_check": {
+  "byStratum": {
+   "below2km": {
+    "drives": 253,
+    "available": 224
+   },
+   "2to10km": {
+    "drives": 420,
+    "available": 351
+   },
+   "10kmplus": {
+    "drives": 205,
+    "available": 155
+   }
+  },
+  "byMonth": {
+   "2026-05": {
+    "drives": 38,
+    "available": 34
+   },
+   "2026-06": {
+    "drives": 63,
+    "available": 54
+   },
+   "2026-07": {
+    "drives": 93,
+    "available": 90
+   },
+   "2026-08": {
+    "drives": 111,
+    "available": 78
+   },
+   "2026-09": {
+    "drives": 186,
+    "available": 173
+   },
+   "2026-10": {
+    "drives": 115,
+    "available": 65
+   },
+   "2026-11": {
+    "drives": 187,
+    "available": 168
+   },
+   "2026-12": {
+    "drives": 85,
+    "available": 68
+   }
+  }
+ },
+ "P1_agreement": {
+  "E_int": {
+   "identityClass": {
+    "identity": {
+     "nDrives": 719,
+     "nDays": 156,
+     "median": {
+      "est": 0.07617,
+      "ci95": [
+       0.06797,
+       0.08203
+      ]
+     },
+     "medianAbs": {
+      "est": 0.07812,
+      "ci95": [
+       0.06953,
+       0.08867
+      ]
+     },
+     "p90Abs": {
+      "est": 0.34937,
+      "ci95": [
+       0.28294,
+       0.43984
+      ]
+     },
+     "relative": {
+      "est": 0.01221,
+      "ci95": [
+       0.01012,
+       0.01466
+      ]
+     }
+    },
+    "notIdentity": {
+     "nDrives": 0,
+     "nDays": 0,
+     "note": "sensitivity class (trip_meter, repaired or other non-identity drives): counts only unless the floor is met"
+    }
+   },
+   "strata": {
+    "below2km": {
+     "nDrives": 218,
+     "nDays": 95,
+     "status": "counts only: no agreement verdict below 2 km (resolution)"
+    },
+    "2to10km": {
+     "nDrives": 349,
+     "nDays": 130,
+     "median": {
+      "est": 0.06875,
+      "ci95": [
+       0.06094,
+       0.07969
+      ]
+     },
+     "medianAbs": {
+      "est": 0.07305,
+      "ci95": [
+       0.0625,
+       0.08203
+      ]
+     },
+     "p90Abs": {
+      "est": 0.17109,
+      "ci95": [
+       0.15,
+       0.18828
+      ]
+     },
+     "relative": {
+      "est": 0.02295,
+      "ci95": [
+       0.02032,
+       0.02589
+      ]
+     }
+    },
+    "10kmplus": {
+     "nDrives": 152,
+     "nDays": 84,
+     "median": {
+      "est": 0.30898,
+      "ci95": [
+       0.27812,
+       0.35521
+      ]
+     },
+     "medianAbs": {
+      "est": 0.31328,
+      "ci95": [
+       0.27812,
+       0.35898
+      ]
+     },
+     "p90Abs": {
+      "est": 1.06633,
+      "ci95": [
+       0.71703,
+       1.37062
+      ]
+     },
+     "relative": {
+      "est": 0.00976,
+      "ci95": [
+       0.00776,
+       0.01208
+      ]
+     }
+    }
+   },
+   "primary_identity_ge2km": {
+    "nDrives": 501,
+    "nDays": 151,
+    "median": {
+     "est": 0.10677,
+     "ci95": [
+      0.0918,
+      0.12031
+     ]
+    },
+    "medianAbs": {
+     "est": 0.10781,
+     "ci95": [
+      0.09375,
+      0.12109
+     ]
+    },
+    "p90Abs": {
+     "est": 0.44063,
+     "ci95": [
+      0.34969,
+      0.57384
+     ]
+    },
+    "relative": {
+     "est": 0.01169,
+     "ci95": [
+      0.0097,
+      0.01414
+     ]
+    }
+   },
+   "all_ge2km": {
+    "nDrives": 501,
+    "nDays": 151,
+    "median": {
+     "est": 0.10677,
+     "ci95": [
+      0.0918,
+      0.12031
+     ]
+    },
+    "medianAbs": {
+     "est": 0.10781,
+     "ci95": [
+      0.09375,
+      0.12109
+     ]
+    },
+    "p90Abs": {
+     "est": 0.44063,
+     "ci95": [
+      0.34969,
+      0.57384
+     ]
+    },
+    "relative": {
+     "est": 0.01169,
+     "ci95": [
+      0.0097,
+      0.01414
+     ]
+    }
+   }
+  },
+  "E_br": {
+   "identityClass": {
+    "identity": {
+     "nDrives": 719,
+     "nDays": 156,
+     "median": {
+      "est": 0.07891,
+      "ci95": [
+       0.06953,
+       0.08906
+      ]
+     },
+     "medianAbs": {
+      "est": 0.07891,
+      "ci95": [
+       0.06953,
+       0.08906
+      ]
+     },
+     "p90Abs": {
+      "est": 0.35156,
+      "ci95": [
+       0.28906,
+       0.44063
+      ]
+     },
+     "relative": {
+      "est": 0.01271,
+      "ci95": [
+       0.01059,
+       0.01524
+      ]
+     }
+    },
+    "notIdentity": {
+     "nDrives": 0,
+     "nDays": 0,
+     "note": "sensitivity class (trip_meter, repaired or other non-identity drives): counts only unless the floor is met"
+    }
+   },
+   "strata": {
+    "below2km": {
+     "nDrives": 218,
+     "nDays": 95,
+     "status": "counts only: no agreement verdict below 2 km (resolution)"
+    },
+    "2to10km": {
+     "nDrives": 349,
+     "nDays": 130,
+     "median": {
+      "est": 0.07734,
+      "ci95": [
+       0.06797,
+       0.08203
+      ]
+     },
+     "medianAbs": {
+      "est": 0.07734,
+      "ci95": [
+       0.06875,
+       0.0875
+      ]
+     },
+     "p90Abs": {
+      "est": 0.17188,
+      "ci95": [
+       0.15062,
+       0.18984
+      ]
+     },
+     "relative": {
+      "est": 0.02456,
+      "ci95": [
+       0.0221,
+       0.02735
+      ]
+     }
+    },
+    "10kmplus": {
+     "nDrives": 152,
+     "nDays": 84,
+     "median": {
+      "est": 0.31484,
+      "ci95": [
+       0.27852,
+       0.35781
+      ]
+     },
+     "medianAbs": {
+      "est": 0.31797,
+      "ci95": [
+       0.27891,
+       0.36016
+      ]
+     },
+     "p90Abs": {
+      "est": 1.0893,
+      "ci95": [
+       0.71797,
+       1.37062
+      ]
+     },
+     "relative": {
+      "est": 0.00992,
+      "ci95": [
+       0.008,
+       0.0122
+      ]
+     }
+    }
+   },
+   "primary_identity_ge2km": {
+    "nDrives": 501,
+    "nDays": 151,
+    "median": {
+     "est": 0.11016,
+     "ci95": [
+      0.09844,
+      0.12266
+     ]
+    },
+    "medianAbs": {
+     "est": 0.11016,
+     "ci95": [
+      0.09844,
+      0.12891
+     ]
+    },
+    "p90Abs": {
+     "est": 0.44766,
+     "ci95": [
+      0.35467,
+      0.57384
+     ]
+    },
+    "relative": {
+     "est": 0.01207,
+     "ci95": [
+      0.01009,
+      0.01458
+     ]
+    }
+   },
+   "all_ge2km": {
+    "nDrives": 501,
+    "nDays": 151,
+    "median": {
+     "est": 0.11016,
+     "ci95": [
+      0.09844,
+      0.12266
+     ]
+    },
+    "medianAbs": {
+     "est": 0.11016,
+     "ci95": [
+      0.09844,
+      0.12891
+     ]
+    },
+    "p90Abs": {
+     "est": 0.44766,
+     "ci95": [
+      0.35467,
+      0.57384
+     ]
+    },
+    "relative": {
+     "est": 0.01207,
+     "ci95": [
+      0.01009,
+      0.01458
+     ]
+    }
+   }
+  },
+  "E_near": {
+   "identityClass": {
+    "identity": {
+     "nDrives": 718,
+     "nDays": 156,
+     "median": {
+      "est": 0.07109,
+      "ci95": [
+       0.06719,
+       0.08047
+      ]
+     },
+     "medianAbs": {
+      "est": 0.07852,
+      "ci95": [
+       0.06875,
+       0.0875
+      ]
+     },
+     "p90Abs": {
+      "est": 0.33766,
+      "ci95": [
+       0.27891,
+       0.43875
+      ]
+     },
+     "relative": {
+      "est": 0.0124,
+      "ci95": [
+       0.01032,
+       0.01487
+      ]
+     }
+    },
+    "notIdentity": {
+     "nDrives": 0,
+     "nDays": 0,
+     "note": "sensitivity class (trip_meter, repaired or other non-identity drives): counts only unless the floor is met"
+    }
+   },
+   "strata": {
+    "below2km": {
+     "nDrives": 219,
+     "nDays": 95,
+     "status": "counts only: no agreement verdict below 2 km (resolution)"
+    },
+    "2to10km": {
+     "nDrives": 350,
+     "nDays": 131,
+     "median": {
+      "est": 0.06914,
+      "ci95": [
+       0.06094,
+       0.07891
+      ]
+     },
+     "medianAbs": {
+      "est": 0.0707,
+      "ci95": [
+       0.06797,
+       0.07969
+      ]
+     },
+     "p90Abs": {
+      "est": 0.17109,
+      "ci95": [
+       0.15,
+       0.18618
+      ]
+     },
+     "relative": {
+      "est": 0.02257,
+      "ci95": [
+       0.02008,
+       0.02536
+      ]
+     }
+    },
+    "10kmplus": {
+     "nDrives": 149,
+     "nDays": 84,
+     "median": {
+      "est": 0.30078,
+      "ci95": [
+       0.27148,
+       0.35
+      ]
+     },
+     "medianAbs": {
+      "est": 0.30859,
+      "ci95": [
+       0.27539,
+       0.35781
+      ]
+     },
+     "p90Abs": {
+      "est": 1.08656,
+      "ci95": [
+       0.69316,
+       1.39746
+      ]
+     },
+     "relative": {
+      "est": 0.00997,
+      "ci95": [
+       0.00795,
+       0.01233
+      ]
+     }
+    }
+   },
+   "primary_identity_ge2km": {
+    "nDrives": 499,
+    "nDays": 152,
+    "median": {
+     "est": 0.10703,
+     "ci95": [
+      0.09063,
+      0.12031
+     ]
+    },
+    "medianAbs": {
+     "est": 0.10859,
+     "ci95": [
+      0.09219,
+      0.12031
+     ]
+    },
+    "p90Abs": {
+     "est": 0.43984,
+     "ci95": [
+      0.34922,
+      0.53984
+     ]
+    },
+    "relative": {
+     "est": 0.01188,
+     "ci95": [
+      0.00988,
+      0.01433
+     ]
+    }
+   },
+   "all_ge2km": {
+    "nDrives": 499,
+    "nDays": 152,
+    "median": {
+     "est": 0.10703,
+     "ci95": [
+      0.09063,
+      0.12031
+     ]
+    },
+    "medianAbs": {
+     "est": 0.10859,
+     "ci95": [
+      0.09219,
+      0.12031
+     ]
+    },
+    "p90Abs": {
+     "est": 0.43984,
+     "ci95": [
+      0.34922,
+      0.53984
+     ]
+    },
+    "relative": {
+     "est": 0.01188,
+     "ci95": [
+      0.00988,
+      0.01433
+     ]
+    }
+   }
+  },
+  "E_near60": {
+   "identityClass": {
+    "identity": {
+     "nDrives": 740,
+     "nDays": 156,
+     "median": {
+      "est": 0.07266,
+      "ci95": [
+       0.06797,
+       0.08086
+      ]
+     },
+     "medianAbs": {
+      "est": 0.07891,
+      "ci95": [
+       0.06953,
+       0.08828
+      ]
+     },
+     "p90Abs": {
+      "est": 0.34148,
+      "ci95": [
+       0.28828,
+       0.43984
+      ]
+     },
+     "relative": {
+      "est": 0.01214,
+      "ci95": [
+       0.01021,
+       0.01442
+      ]
+     }
+    },
+    "notIdentity": {
+     "nDrives": 0,
+     "nDays": 0,
+     "note": "sensitivity class (trip_meter, repaired or other non-identity drives): counts only unless the floor is met"
+    }
+   },
+   "strata": {
+    "below2km": {
+     "nDrives": 220,
+     "nDays": 95,
+     "status": "counts only: no agreement verdict below 2 km (resolution)"
+    },
+    "2to10km": {
+     "nDrives": 363,
+     "nDays": 132,
+     "median": {
+      "est": 0.06953,
+      "ci95": [
+       0.06094,
+       0.07891
+      ]
+     },
+     "medianAbs": {
+      "est": 0.07109,
+      "ci95": [
+       0.06797,
+       0.08008
+      ]
+     },
+     "p90Abs": {
+      "est": 0.17109,
+      "ci95": [
+       0.15,
+       0.18766
+      ]
+     },
+     "relative": {
+      "est": 0.02252,
+      "ci95": [
+       0.02012,
+       0.02524
+      ]
+     }
+    },
+    "10kmplus": {
+     "nDrives": 157,
+     "nDays": 86,
+     "median": {
+      "est": 0.30859,
+      "ci95": [
+       0.27536,
+       0.34922
+      ]
+     },
+     "medianAbs": {
+      "est": 0.30937,
+      "ci95": [
+       0.27812,
+       0.35781
+      ]
+     },
+     "p90Abs": {
+      "est": 1.04641,
+      "ci95": [
+       0.71795,
+       1.34766
+      ]
+     },
+     "relative": {
+      "est": 0.00976,
+      "ci95": [
+       0.00783,
+       0.01195
+      ]
+     }
+    }
+   },
+   "primary_identity_ge2km": {
+    "nDrives": 520,
+    "nDays": 152,
+    "median": {
+     "est": 0.10859,
+     "ci95": [
+      0.09063,
+      0.12031
+     ]
+    },
+    "medianAbs": {
+     "est": 0.10938,
+     "ci95": [
+      0.09375,
+      0.1207
+     ]
+    },
+    "p90Abs": {
+     "est": 0.43984,
+     "ci95": [
+      0.34922,
+      0.55
+     ]
+    },
+    "relative": {
+     "est": 0.01165,
+     "ci95": [
+      0.00978,
+      0.01395
+     ]
+    }
+   },
+   "all_ge2km": {
+    "nDrives": 520,
+    "nDays": 152,
+    "median": {
+     "est": 0.10859,
+     "ci95": [
+      0.09063,
+      0.12031
+     ]
+    },
+    "medianAbs": {
+     "est": 0.10938,
+     "ci95": [
+      0.09375,
+      0.1207
+     ]
+    },
+    "p90Abs": {
+     "est": 0.43984,
+     "ci95": [
+      0.34922,
+      0.55
+     ]
+    },
+    "relative": {
+     "est": 0.01165,
+     "ci95": [
+      0.00978,
+      0.01395
+     ]
+    }
+   }
+  },
+  "E_int_shift16": {
+   "identityClass": {
+    "identity": {
+     "nDrives": 734,
+     "nDays": 156,
+     "median": {
+      "est": 0.07549,
+      "ci95": [
+       0.06875,
+       0.08203
+      ]
+     },
+     "medianAbs": {
+      "est": 0.07734,
+      "ci95": [
+       0.06953,
+       0.0875
+      ]
+     },
+     "p90Abs": {
+      "est": 0.34977,
+      "ci95": [
+       0.28836,
+       0.43984
+      ]
+     },
+     "relative": {
+      "est": 0.01247,
+      "ci95": [
+       0.01023,
+       0.01504
+      ]
+     }
+    },
+    "notIdentity": {
+     "nDrives": 0,
+     "nDays": 0,
+     "note": "sensitivity class (trip_meter, repaired or other non-identity drives): counts only unless the floor is met"
+    }
+   },
+   "strata": {
+    "below2km": {
+     "nDrives": 222,
+     "nDays": 95,
+     "status": "counts only: no agreement verdict below 2 km (resolution)"
+    },
+    "2to10km": {
+     "nDrives": 359,
+     "nDays": 131,
+     "median": {
+      "est": 0.07109,
+      "ci95": [
+       0.06719,
+       0.08047
+      ]
+     },
+     "medianAbs": {
+      "est": 0.07109,
+      "ci95": [
+       0.06797,
+       0.08203
+      ]
+     },
+     "p90Abs": {
+      "est": 0.17125,
+      "ci95": [
+       0.15078,
+       0.18969
+      ]
+     },
+     "relative": {
+      "est": 0.02406,
+      "ci95": [
+       0.02161,
+       0.0268
+      ]
+     }
+    },
+    "10kmplus": {
+     "nDrives": 153,
+     "nDays": 84,
+     "median": {
+      "est": 0.3125,
+      "ci95": [
+       0.27812,
+       0.35352
+      ]
+     },
+     "medianAbs": {
+      "est": 0.31875,
+      "ci95": [
+       0.27852,
+       0.35781
+      ]
+     },
+     "p90Abs": {
+      "est": 1.0774,
+      "ci95": [
+       0.71717,
+       1.36969
+      ]
+     },
+     "relative": {
+      "est": 0.00977,
+      "ci95": [
+       0.00765,
+       0.01213
+      ]
+     }
+    }
+   },
+   "primary_identity_ge2km": {
+    "nDrives": 512,
+    "nDays": 152,
+    "median": {
+     "est": 0.10898,
+     "ci95": [
+      0.09219,
+      0.12188
+     ]
+    },
+    "medianAbs": {
+     "est": 0.10938,
+     "ci95": [
+      0.09629,
+      0.12891
+     ]
+    },
+    "p90Abs": {
+     "est": 0.44055,
+     "ci95": [
+      0.35359,
+      0.56017
+     ]
+    },
+    "relative": {
+     "est": 0.0119,
+     "ci95": [
+      0.00982,
+      0.01444
+     ]
+    }
+   },
+   "all_ge2km": {
+    "nDrives": 512,
+    "nDays": 152,
+    "median": {
+     "est": 0.10898,
+     "ci95": [
+      0.09219,
+      0.12188
+     ]
+    },
+    "medianAbs": {
+     "est": 0.10938,
+     "ci95": [
+      0.09629,
+      0.12891
+     ]
+    },
+    "p90Abs": {
+     "est": 0.44055,
+     "ci95": [
+      0.35359,
+      0.56017
+     ]
+    },
+    "relative": {
+     "est": 0.0119,
+     "ci95": [
+      0.00982,
+      0.01444
+     ]
+    }
+   }
+  }
+ },
+ "P1_verdict_wording": {
+  "primary_E_int_identity_ge2km": {
+   "within1pct": "aggregate relative difference 1.17 % [0.97, 1.41]: the interval includes 1 %",
+   "within3pct": "consistent within +-3 %"
+  }
+ },
+ "P2_resolution": {
+  "smallestPositiveCloudIncrementKm": 0.00781,
+  "loggedResolutionKm": 0.1,
+  "note": "a per-drive difference below the combined resolution is not read as disagreement"
+ },
+ "P3_anchor": {
+  "differenceKm": -0.876,
+  "n": 1,
+  "note": "the anchor does not depend on the jump rule; carried as the difference and n only"
+ },
+ "P_vs_B_counts_717basis_M765": {
+  "jump_flagged_B": 17,
+  "jump_flagged_B1_strictly_inside": 7,
+  "jump_flagged_P": 13,
+  "R2": {
+   "rule_flagged_P_keeps": {
+    "B": 4,
+    "B1": 2,
+    "B3": 2
+   },
+   "P_flagged_rule_keeps": {
+    "B": 0,
+    "B1": 6,
+    "B3": 6
+   },
+   "reading": "B over-exclusive (4), under-exclusive (0); B3 over-exclusive (2), under-exclusive (6) relative to P (available-by-A drives only)",
+   "note": "a zero 'P_flagged_rule_keeps' for B does not mean P never excludes more: against B3, P excludes 6 drives that B3 keeps"
+  }
+ },
+ "excursionSensitivity": {
+  "S1_strict": {
+   "drives_with_an_endpoint_inside_an_excursion": 22,
+   "available_all_drives_after": 715,
+   "primary_identity_ge2km": {
+    "nDrives": 493,
+    "nDays": 150,
+    "median": {
+     "est": 0.10781,
+     "ci95": [
+      0.09433,
+      0.12109
+     ]
+    },
+    "medianAbs": {
+     "est": 0.10938,
+     "ci95": [
+      0.09805,
+      0.12266
+     ]
+    },
+    "p90Abs": {
+     "est": 0.44047,
+     "ci95": [
+      0.35,
+      0.58047
+     ]
+    },
+    "relative": {
+     "est": 0.01167,
+     "ci95": [
+      0.00959,
+      0.01416
+     ]
+    }
+   },
+   "verdict_words": {
+    "within1pct": "aggregate relative difference 1.17 % [0.96, 1.42]: the interval includes 1 %",
+    "within3pct": "consistent within +-3 %"
+   }
+  },
+  "S2_wide": {
+   "drives_with_an_endpoint_inside_an_excursion": 31,
+   "available_all_drives_after": 715,
+   "primary_identity_ge2km": {
+    "nDrives": 493,
+    "nDays": 150,
+    "median": {
+     "est": 0.10781,
+     "ci95": [
+      0.09433,
+      0.12109
+     ]
+    },
+    "medianAbs": {
+     "est": 0.10938,
+     "ci95": [
+      0.09805,
+      0.12266
+     ]
+    },
+    "p90Abs": {
+     "est": 0.44047,
+     "ci95": [
+      0.35,
+      0.58047
+     ]
+    },
+    "relative": {
+     "est": 0.01167,
+     "ci95": [
+      0.00959,
+      0.01416
+     ]
+    }
+   },
+   "verdict_words": {
+    "within1pct": "aggregate relative difference 1.17 % [0.96, 1.42]: the interval includes 1 %",
+    "within3pct": "consistent within +-3 %"
+   }
+  }
+ },
+ "excursions_recorded": 18,
+ "negative_steps": 18,
+ "level_excursions": 18,
+ "maxExcursionKm": 101.35,
+ "deviations_from_spec": [
+  "the M752 audit-count fields (7 jump-excluded, n 420, 586 available) are not used under the revised rule; the jump-rule difference is carried as the Director's disclosure sentence of M765",
+  "E_near and E_near60 use the endpoint rows of their own windows under P; their nearest row is one of the bracketing rows, so the stretch equals the bracketing stretch (spec 7.7 a); they are not displayed",
+  "the within-1-% and within-3-% wording is the three-valued function of M765 (verdict_three), not the two-valued M752 wording; counts and intervals are unchanged by this",
+  "the anchor is carried as the difference and n only (spec 7.8); the absolute fields of the M752 result are not copied",
+  "Rev 3 (M840): master, store manifest and gain pins replaced by the per-drive control R0' and the 717-subset controls R0'' and R2'; the S1 and S2 counts on 796 drives (22 and 31) are reported next to the 717-basis figures 22 and 31, not stopped on"
+ ],
+ "scope": "report-only: no master column, payload or dashboard change inside this result; never substituted into distance_km or the logged-share KPI",
+ "seconds": 60.4
+}

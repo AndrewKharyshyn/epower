@@ -52,7 +52,7 @@ Track A = fixes (correct what is wrong), B = new analyses (spec first), C = tool
 
 **Out of scope.** Loosening the spike gap; any change to how SoC is mapped to display SoC.
 
-### M920: lineage, coverage and denominator defects (payload + tooling)
+### M930 (was M920; M920 was used for the checkpoint resume-order fix, 2026-12-18): lineage, coverage and denominator defects (payload + tooling). Spec: analyses/M930_spec.md
 
 Each item is independent; ship together in one payload branch.
 1. **M739 lineage.** `tools/cloud_monthly_coverage.py` (about line 290) reads `analyses/M739_unlogged_exposure.json` unconditionally; the M909 producer writes `analyses/M909_cloud_monthly/`. Pass the selected M739 path in; at assembly (`tools/cloud_monthly_payload.py`) verify master and cloud digests, study boundaries, timezone, log roles (the two comparison captures count as recorded movement) and window timestamps; reject mismatched populations. Keep step rule (M776) and episode rule (M739) separate. Targets: original 361 episodes / 1,997.73 km preserved; aligned 339 episodes, 1,835.36 km vs 1,873.88 km, +2.10 %; the eight monthly rows sum to the unrounded totals before display rounding. The dashboard's -3.9 % comparison must disappear or be relabelled as a different-population comparison. Use actual first and last raw timestamps for the M776 windows (median first-sample offset 19.18 s; 12 drives over a minute).

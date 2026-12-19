@@ -119,6 +119,19 @@ def classify_unit(frac):
     return "unlogged" if frac < UNLOGGED_MAX else ("matched" if frac >= MATCHED_MIN else "boundary")
 
 
+def strict_unlogged_units(odo, spd, master, pad=PAD):
+    """M930a item 1: the strict unlogged units of U1 as (t0, t1, km), recomputed from the same primitives main() uses (accepted_steps, join_units,
+    overlap_fraction, classify_unit, is_strict); main() is unchanged. master: rows with t0, t1 (mc.load_master). Used to align the M739 total
+    with another window and to check the pinned U1 digest."""
+    w = sorted((m["t0"] - pad, m["t1"] + pad) for m in master)
+    out = []
+    for u in join_units(accepted_steps(odo, spd)):
+        f, _ = overlap_fraction(u[0][0], u[-1][1], w)
+        if classify_unit(f) == "unlogged" and is_strict(u):
+            out.append((u[0][0], u[-1][1], float(sum(s[2] for s in u))))
+    return out
+
+
 def tv_distance(p, q):
     return 0.5 * float(np.abs(np.asarray(p, float) - np.asarray(q, float)).sum())
 

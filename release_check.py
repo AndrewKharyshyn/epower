@@ -193,6 +193,12 @@ def payload_checks(arrays_path):
         and str(cc.get("basis", "")).startswith(("mixed basis", "basis: ")) and isinstance(cc.get("carriedNotes"), list) and bool((cc.get("x3Provenance") or {}).get("inputFingerprint"))
         and not any(w in json.dumps(cc) for w in ("total_km_cloud", "netCloudOdometerGainKm", "lowerBiasedCloudTotal", "cloudLastOdoKm", "cloudPlusLogged", "bracketsReading")))
 
+    # (5b1) M930a (Director C5): the M776 cross-reference to M739 names the file used, its role and master, reproduces the M739 digest and carries the aligned population (same span, same OBD window set); the legacy -3.9 % comparison key is gone
+    _x = (sa.get("cloudMonthlyCoverage") or {}).get("crossReferenceM739") or {}
+    checks["M776 cross-reference to M739 is digest-reproduced, role auxiliary, aligned population stated, legacy relativeDifference absent (M930a)"] = bool(
+        _x and _x.get("digestReproduced") is True and _x.get("m739Role") == "auxiliary" and _x.get("m739Units") == _x.get("recomputedUnits") and _x.get("m739File") and _x.get("m739MasterMd5")
+        and isinstance(_x.get("alignedUnits"), int) and isinstance(_x.get("alignedRelativeDifference"), float) and "relativeDifference" not in _x and "alignmentRule" in _x)
+
     # M913: basis labels are read from the payload (staleness.corpusDrives / refreshedAt) instead of milestone-specific strings that had to be extended at every refresh
     def _basis_names_corpus(blk, fmt):
         n = (blk.get("staleness") or {}).get("corpusDrives")
