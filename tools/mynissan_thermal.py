@@ -48,10 +48,40 @@ def movement_start(speed, thr=0.0):
     return None
 
 
-def screened_mean(amb, m0, t_end, cutoff, quantum=1.0):
-    """in-drive ambient after m0 + cutoff: needs >= 5 samples and >= 70 % of (t_end - (m0 + cutoff)) represented; drift flag-only."""
+CLIP_WINDOW = False   # M930a item 3: True = the coverage window is intersected with the analysis window (main() sets it for the live run; the permanent 717 control keeps the registered rule)
+
+
+def trap_window(samples, lo, hi):
+    """M930a item 3: trapezoidal mean over [lo, hi] only. Adjacent samples at most 35 s apart contribute the part of their interval inside the window,
+    values linearly interpolated at the clipped ends. Returns (mean, covered_s, n_inside); covered_s <= hi - lo by construction."""
+    area = cov = 0.0
+    for (t0, v0), (t1, v1) in zip(samples, samples[1:]):
+        dt = t1 - t0
+        if not (0 < dt <= GAP35):
+            continue
+        a, b = max(t0, lo), min(t1, hi)
+        if b <= a:
+            continue
+        va = v0 + (v1 - v0) * (a - t0) / dt
+        vb = v0 + (v1 - v0) * (b - t0) / dt
+        area += 0.5 * (va + vb) * (b - a); cov += b - a
+    return (area / cov if cov > 0 else None), cov, sum(1 for t, _ in samples if lo <= t <= hi)
+
+
+def screened_mean(amb, m0, t_end, cutoff, quantum=1.0, clip=None):
+    """in-drive ambient after m0 + cutoff: needs >= 5 samples and >= 70 % of (t_end - (m0 + cutoff)) represented; drift flag-only.
+    clip (default CLIP_WINDOW): the registered rule reads samples up to t_end + PAD and the trapezoid may extend past t_end, so `represented` can exceed 1;
+    the M930a rule integrates only inside [m0 + cutoff, t_end]."""
     if m0 is None or t_end <= m0 + cutoff:
         return None
+    if CLIP_WINDOW if clip is None else clip:
+        lo, hi = m0 + cutoff, t_end
+        s = [x for x in amb if lo - GAP35 <= x[0] <= hi + GAP35]
+        mean, cov, n = trap_window(s, lo, hi)
+        if n < MIN_N or mean is None or cov / (hi - lo) < MIN_COV:
+            return None
+        last = [v for t, v in s if hi - 60.0 <= t <= hi]
+        return {"mean": mean, "n": n, "represented": cov / (hi - lo), "drift": bool(len(last) > 0 and max(last) - min(last) > max(1.0, quantum))}
     s = [x for x in amb if m0 + cutoff <= x[0] <= t_end + PAD]
     if len(s) < MIN_N:
         return None
@@ -493,6 +523,8 @@ def main(argv=None):
     master_md5 = mc.md5(a.master)
     frozen = [os.path.join(ROOT, "analyses", "M717_winter_predictions.json")]
     frozen_before = {p: mc.md5(p) for p in frozen if os.path.exists(p)}
+    global CLIP_WINDOW
+    CLIP_WINDOW = not a.control   # M930a item 3: the live run intersects the coverage window with the analysis window; the permanent 717 control keeps the registered rule so it still reproduces
     use_f = bool(a.control)    # Rev 2 group rule (primary = before F) only in the control; the 796 run has one primary basis
     n_master_rows = int(len(pd.read_csv(a.master, usecols=["file"])))
     tool_sha, spec_sha = _sha256(os.path.abspath(__file__)), _sha256(os.path.join(ROOT, "analyses", "M842_spec.md"))
@@ -579,6 +611,7 @@ def main(argv=None):
         d = d[d.file.isin(files717)].reset_index(drop=True)    # M842 Rev 2.2: the control frame holds only the 717 files (gap construction included)
     byf = d.set_index("file")
     rows, scr = [], {c: {} for c in ("cut120", "cut180", "cut300", "cut180_speed5", "cut180_driftfree")}
+    legacy180 = {}
     m0s = {}
     for f, m in win.items():
         lo, hi = m["t0"] - PAD, m["t1"] + PAD
@@ -591,6 +624,9 @@ def main(argv=None):
         r = {"file": f, "date": m["date"], "group": grp2 if use_f else "primary", "manual_c": manual, "baseline_c": None if base is None else round(base["mean"], 3), "m0_found": m0 is not None}
         for cut in CUTOFFS:
             s = screened_mean(aa, m0, m["t1"], cut, quantum)
+            if cut == 180.0 and not a.control:   # M930a item 3: the registered rule beside the window-intersected rule (report only)
+                sl = screened_mean(aa, m0, m["t1"], cut, quantum, clip=False)
+                legacy180[f] = None if sl is None else sl["represented"]
             r["screened%d_c" % cut] = None if s is None else round(s["mean"], 3)
             if cut == 180.0:
                 r["drift_flag"] = None if s is None else int(s["drift"]); r["represented_180"] = None if s is None else round(s["represented"], 3)
@@ -954,6 +990,13 @@ def main(argv=None):
         except Exception:
             acc_ = None
         res["escalation"] = escalation(res, reg_, acc_)
+    if not a.control:
+        elig_new = int(R["screened180_c"].notna().sum()) if "screened180_c" in R else None
+        res["ambientWindowRule"] = {"rule": "M930a item 3: coverage integrated over [m0 + cutoff, drive end] only; primary cutoff 180 s, sensitivity 300 s (cut300 columns)", "clipToWindow": True,
+                                    "legacyRule": "registered M734 rule (samples to drive end + 60 s, trapezoid not clipped); still used by the permanent 717 control",
+                                    "eligibleDrives180": elig_new, "eligibleDrives180Legacy": int(sum(1 for v in legacy180.values() if v is not None)),
+                                    "legacyRepresentedAbove1": int(sum(1 for v in legacy180.values() if v is not None and v > 1.0)),
+                                    "legacyRepresentedMax": None if not [v for v in legacy180.values() if v is not None] else round(max(v for v in legacy180.values() if v is not None), 3)}
     res["basis"] = {"drives_registered717": int((R.basis == "registered717").sum()), "drives_post717": int((R.basis == "post717").sum()), "rev2_group_rule_used": bool(use_f),
                     "note": "796 primary: one basis, every drive labelled; excluded_near_F drives enter the primary set; folds are rebuilt on the enlarged gap set"}
     # ---- gates and outputs

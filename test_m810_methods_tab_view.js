@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M930a: overview (combined) and thermal pins re-pinned after the cloud monthly cross-reference (aligned M739 comparison, first-row windows) and the refreshed cloud notes X1-X4 on the 878-drive master with window-intersected ambient coverage (analyses/M930_spec.md Rev 3); the HEAD-vs-current tab text difference is limited to the cloud monthly paragraph/table and the cloud cross-check notes; no other tab changed.
 // M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
 // M876: highway vs city re-pinned (speed-band legend now >= 60 km/h; the threshold of the start-ratio sentence is bound to the payload).
 // Run `node dump_tabs.js` first (writes tabtext/). Pinned hashes = M809 build (Overview + Distribution character multiset per mode; other tabs byte hash over the five modes).
@@ -21,17 +22,17 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "2e6c695cf0e960b93b0cbe18f572b197ec72dfeebfe3de30e7db39f522b834d6",
- "warm": "097c7a71ea802404a26d3ca6eb399d41a422dd3fa21e1d92c00b8ea84fac8bf1",
- "shoulder": "5c1ee1c9e9f6bfbf846535f7f4494f206dbc211490e8711007c750704e3dc432",
- "cold": "0e09430fa6d3e0ca8e54316f5576f90644116ae27541137e62bfc4a678675d94",
- "compare": "dd7e12efaae1b2ba627b1497284afc4ea913c934514d1b4820a88b67dcc999ba"
+ "all": "e6031c12be55779198c71bd16767b3acf9ba942ee9d3c9963ff702c09f4671d8",
+ "warm": "a51901ca8d105a587746912b858c3552a09d438493ae5d25cd11b30e8ce49cc0",
+ "shoulder": "f9cbf7feffc2f6583f5228d6fdf9551d95d1901be20018a12df6e472ca67da36",
+ "cold": "538c4daae07c9f5c05d6799ab25569aa7bf54dd7579da7711b2a2b2325eb683a",
+ "compare": "2855b775e3cb145713b3c60dd4570547a49b6dae89d2d53170d2b80e8b6731b0"
 };
 const PIN_OTHER = {
  "charts": "c89c5eb141ea22069bb9bc846519a6b450128b9f203be21a33335494f536f991",
  "fuel": "78dac3c268302acb789941f50c1af1188f20aec75b152fb4dd356c3c97695e4f",
  "highway vs city": "2118a0d6d4ee49c54c2fae299c410958f8348fc9e77bc06d01868f434e7878f4",
- "thermal": "c7727a199d25b5fab89224eacddd79e60f561b3c43144878969b71d15f2a14a9",
+ "thermal": "50bfa26fa5cd59901a20d84497af3ecbeac0682ff62e313d62505247fc6296d4",
  "records": "406ca7ea81840e3a1bb7b7c0e718663691f3f411087e856336e0e5422f6fe225",
  "health": "f4d691fa8e8316433cb63246335f1a23728e9a4977590753be219fa49b0939dc",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"

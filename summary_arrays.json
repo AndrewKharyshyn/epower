@@ -100742,15 +100742,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-18T17:15:27.660963+00:00",
+   "generatedAt": "2026-12-19T08:48:12.464098+00:00",
    "pipelineVersion": 6,
    "computationStatus": "carriedForward",
    "computationStatusNote": "M919: CARRIED FORWARD at the 717-drive basis (not recomputed on the live corpus): M749 registered-result block (auxiliary, cloud), carried at its own corpus basis; the M827 cloud export was imported into the store but the registered analyses behind this block are not re-run at ingestion",
-   "includedInReleaseAt": "2026-12-18T17:15:27.660963+00:00",
-   "computedAt": "2026-12-18T07:10:15.032395+00:00",
+   "includedInReleaseAt": "2026-12-19T08:48:12.464098+00:00",
+   "computedAt": "2026-12-19T08:45:40Z",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M930a"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "inputBasis": {
@@ -100762,11 +100762,11 @@
     "corpusHash": "91c147b1d7c31ab572375fdcc2f12bdc",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "analyses/M730_clock_offset.json": "9cd96ef9ed1c76e73cc3d0307a82a1c8",
-     "analyses/M734_thermal_forcing.json": "8a97791d5f1ac98ba5ca5d41683cbda0",
-     "analyses/M739_unlogged_exposure_717.json": "2030235d4476944c4b649a000fd7d6ff",
-     "analyses/M766_odometer_agreement_P.json": "1313b4b697c3d45a18f8cd1d54d6ee5d",
-     "analyses/M765_director_decision.json": "562e1ed2e7d089b0da1048a3ebb208aa"
+     "analyses/M930a_cloud_refresh/M730_clock_offset.json": "8ec09c3a8cf4a033a588d4e9d8f591a2",
+     "analyses/M734_thermal_forcing.json": "ac3d3a20e855512624e47970d4f3f66d",
+     "analyses/M930a_cloud_refresh/M739_unlogged_exposure.json": "56ce69bcf6d824b84488093e78877155",
+     "analyses/M930a_cloud_refresh/M766_odometer_agreement_P.json": "c7918d1fec99950d8a5dd7248ec5adf8",
+     "analyses/M930a_cloud_refresh/M765_director_decision.json": "562e1ed2e7d089b0da1048a3ebb208aa"
     }
    },
    "stampLineage": [
@@ -100904,17 +100904,33 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-18T17:15:43.210141+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "91c147b1d7c31ab572375fdcc2f12bdc",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "analyses/M730_clock_offset.json": "9cd96ef9ed1c76e73cc3d0307a82a1c8",
+       "analyses/M734_thermal_forcing.json": "8a97791d5f1ac98ba5ca5d41683cbda0",
+       "analyses/M739_unlogged_exposure_717.json": "2030235d4476944c4b649a000fd7d6ff",
+       "analyses/M766_odometer_agreement_P.json": "1313b4b697c3d45a18f8cd1d54d6ee5d",
+       "analyses/M765_director_decision.json": "562e1ed2e7d089b0da1048a3ebb208aa"
+      }
+     },
+     "supersededAtMilestone": "M930a",
+     "supersededAt": "2026-12-19T08:48:12.464098+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "upstreamHashes": {
     "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "analyses/M730_clock_offset.json": "9cd96ef9ed1c76e73cc3d0307a82a1c8",
-     "analyses/M734_thermal_forcing.json": "8a97791d5f1ac98ba5ca5d41683cbda0",
-     "analyses/M739_unlogged_exposure_717.json": "2030235d4476944c4b649a000fd7d6ff",
-     "analyses/M766_odometer_agreement_P.json": "1313b4b697c3d45a18f8cd1d54d6ee5d",
-     "analyses/M765_director_decision.json": "562e1ed2e7d089b0da1048a3ebb208aa"
+     "analyses/M930a_cloud_refresh/M730_clock_offset.json": "8ec09c3a8cf4a033a588d4e9d8f591a2",
+     "analyses/M734_thermal_forcing.json": "ac3d3a20e855512624e47970d4f3f66d",
+     "analyses/M930a_cloud_refresh/M739_unlogged_exposure.json": "56ce69bcf6d824b84488093e78877155",
+     "analyses/M930a_cloud_refresh/M766_odometer_agreement_P.json": "c7918d1fec99950d8a5dd7248ec5adf8",
+     "analyses/M930a_cloud_refresh/M765_director_decision.json": "562e1ed2e7d089b0da1048a3ebb208aa"
     }
    },
    "carriedForward": true,
@@ -100926,15 +100942,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-18T17:15:27.660963+00:00",
+   "generatedAt": "2026-12-19T08:48:38.042401+00:00",
    "pipelineVersion": 6,
-   "computationStatus": "carriedForward",
-   "computationStatusNote": "M919: CARRIED FORWARD at the 878-drive basis (not recomputed on the live corpus): M776 result refreshed on the 796-drive master by M830 (tools/cloud_monthly_coverage.py with the export of 2026-12-01), carried at that basis; a later refresh is a re-run with a new pin and a CHANGELOG entry",
-   "includedInReleaseAt": "2026-12-18T17:15:27.660963+00:00",
-   "computedAt": "2026-12-18T07:10:15.032395+00:00",
+   "computationStatus": "computed",
+   "computationStatusNote": "M776: copied by tools/cloud_monthly_payload.py from the registered monthly cloud-movement result (auxiliary; spec analyses/M776_spec.md Rev 2)",
+   "includedInReleaseAt": "2026-12-19T08:48:38.042401+00:00",
+   "computedAt": "2026-12-19T08:45:40Z",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M930a"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "stampLineage": [
@@ -101003,31 +101019,51 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-18T17:15:43.210141+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "91c147b1d7c31ab572375fdcc2f12bdc",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "analyses/M909_cloud_monthly/M776_cloud_monthly.json": "0f9034241ae1d39b9dca8e224f7d94db",
+       "analyses/M909_cloud_monthly/M739_unlogged_exposure.json": "56ce69bcf6d824b84488093e78877155"
+      }
+     },
+     "supersededAtMilestone": "M930a",
+     "supersededAt": "2026-12-19T08:48:12.464098+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "91c147b1d7c31ab572375fdcc2f12bdc",
+      "generatedAt": "2026-12-19T08:48:38.042401+00:00"
+     },
+     "supersededAtMilestone": "M930a",
+     "supersededAt": "2026-12-19T08:48:40.833056+00:00",
+     "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
    "inputBasis": {
     "nDrives": 878,
-    "masterMd5": "68d1189870cf86c8155ce248af29a465",
-    "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"
+    "masterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "declaredIdentity": {
     "corpusHash": "91c147b1d7c31ab572375fdcc2f12bdc",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "analyses/M909_cloud_monthly/M776_cloud_monthly.json": "0f9034241ae1d39b9dca8e224f7d94db",
-     "analyses/M909_cloud_monthly/M739_unlogged_exposure.json": "56ce69bcf6d824b84488093e78877155"
+     "analyses/M930a_cloud_monthly/M776_cloud_monthly.json": "7afb85fe96ec8ffe8a8cfdb89a7c4986",
+     "analyses/M930a_cloud_monthly/M739_unlogged_exposure.json": "56ce69bcf6d824b84488093e78877155"
     }
    },
    "upstreamHashes": {
-    "driveMasterMd5": "68d1189870cf86c8155ce248af29a465",
+    "driveMasterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "analyses/M909_cloud_monthly/M776_cloud_monthly.json": "0f9034241ae1d39b9dca8e224f7d94db",
-     "analyses/M909_cloud_monthly/M739_unlogged_exposure.json": "56ce69bcf6d824b84488093e78877155"
+     "analyses/M930a_cloud_monthly/M776_cloud_monthly.json": "7afb85fe96ec8ffe8a8cfdb89a7c4986",
+     "analyses/M930a_cloud_monthly/M739_unlogged_exposure.json": "56ce69bcf6d824b84488093e78877155"
     }
-   },
-   "carriedForward": true,
-   "basisNDrives": 878
+   }
   },
   "cohortContrast": {
    "corpusHash": "91c147b1d7c31ab572375fdcc2f12bdc",
@@ -175555,9 +175591,9 @@
   ]
  },
  "cloudCrossChecks": {
-  "basis": "mixed basis: notes X1, X2 and X4 refreshed on 796 drives (master ce842f32, M840), export span 2026-05-10 to 2026-12-01; note X3 refreshed on 878 drives (master 68d11898, M842 stage)",
+  "basis": "basis: all four notes on 878 drives (master 91c147b1); X3 under the M842 stage, X1, X2 and X4 refreshed with M930a; export span 2026-05-10 to 2026-12-14",
   "registeredMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-  "refreshedMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248",
+  "refreshedMasterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
   "refreshedNotes": [
    "x1LoggedDistance",
    "x2BetweenDriveLogging",
@@ -175566,53 +175602,53 @@
   ],
   "carriedNotes": [],
   "x3Provenance": {
-   "masterMd5": "68d1189870cf86c8155ce248af29a465",
+   "masterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
    "masterRows": 878,
-   "toolSha256": "d5c814f2f35c1b6db61bf0a79286f635911f05214a1365d307eb5097aad602f9",
+   "toolSha256": "f67ae504f2a08ac5d815a2b0a55e506e19cfac9e0d9455f0ccaafc8f7ef1d461",
    "specSha256": "450296eac13b8f1ee484b08a7413c591778aedbb627729380601fb9acc4b98a9",
-   "inputFingerprint": "bb334e7538e227f58d64b2eefad4e56ab7ae43f9fdc4c97fd80da76d057c0320"
+   "inputFingerprint": "223c62fca66539b084cf97a96ba918eff640bc79beadc317615c2ebae1c7ce42"
   },
   "sourceSha256": {
-   "M730_clock_offset.json": "896fcd66e7072ebd5f5f3f79ebf8eb4738ded8356c59fc4c9e7a29b256704353",
-   "M739_unlogged_exposure.json": "058ec32200d660dfa52bed82c80d1d7516d70aeac4fd91c748660bf361d21967",
-   "M766_odometer_agreement_P.json": "15b1dd482b6c26ccf4c5892d5db4029b5cbb958abe191fef099d6130a8c372ec",
+   "M730_clock_offset.json": "9eb5b8e6e1ac530c68f2b6d7d0d802499db09f578e13b4804c92844d663d747b",
+   "M739_unlogged_exposure.json": "9dbf2476d0fead18d8ec54c131ab4783d9f8243a406e68ddac20582c6f2c20b2",
+   "M766_odometer_agreement_P.json": "9226e8934133965011fbcdec787ed1d0716b196cf530b7e87bdf9bff911a2d20",
    "M765_director_decision.json": "38e9e94b847e57ede2e97e5a4905ea4d2f0ab4beb516383d3d57ddab9a59082d"
   },
   "status": "auxiliary; not an article figure",
   "x1LoggedDistance": {
    "label": "Independent cross-check (auxiliary): cloud-reported, interpolated odometer at both ends of a drive compared with the logged (app-calculated) drive distance",
    "ruleLabel": "revised rule P (the earlier note used the M752 window rule)",
-   "nDrives": 470,
-   "nDays": 141,
-   "available": 664,
-   "drivesInCorpus": 796,
+   "nDrives": 501,
+   "nDays": 151,
+   "available": 730,
+   "drivesInCorpus": 878,
    "medianDifferenceKm": {
-    "est": 0.1,
+    "est": 0.11,
     "ci95": [
      0.09,
      0.12
     ],
     "raw": {
-     "est": 0.10326,
+     "est": 0.10677,
      "ci95": [
-      0.09063,
+      0.0918,
       0.12031
      ]
     }
    },
    "relativeDifferencePercent": {
-    "est": 1.15,
+    "est": 1.17,
     "ci95": [
-     0.95,
-     1.39
+     0.97,
+     1.41
     ],
-    "nDrives": 470,
-    "nDays": 141,
+    "nDrives": 501,
+    "nDays": 151,
     "rawFraction": {
-     "est": 0.01151,
+     "est": 0.01169,
      "ci95": [
-      0.00949,
-      0.01393
+      0.0097,
+      0.01414
      ]
     }
    },
@@ -175624,68 +175660,68 @@
    "aggregateDefinition": "aggregate = sum of per-drive differences over the sum of logged kilometres (km-weighted), so long drives dominate; day-clustered bootstrap, seed 42, 4000 draws",
    "strata": {
     "2to10km": {
-     "est": 2.26,
+     "est": 2.3,
      "ci95": [
-      1.99,
-      2.57
+      2.03,
+      2.59
      ],
-     "nDrives": 326,
-     "nDays": 120,
+     "nDrives": 349,
+     "nDays": 130,
      "rawFraction": {
-      "est": 0.02264,
+      "est": 0.02295,
       "ci95": [
-       0.01988,
-       0.02569
+       0.02032,
+       0.02589
       ]
      }
     },
     "10kmplus": {
-     "est": 0.97,
+     "est": 0.98,
      "ci95": [
-      0.76,
-      1.2
+      0.78,
+      1.21
      ],
-     "nDrives": 144,
-     "nDays": 78,
+     "nDrives": 152,
+     "nDays": 84,
      "rawFraction": {
-      "est": 0.00965,
+      "est": 0.00976,
       "ci95": [
-       0.00757,
-       0.01202
+       0.00776,
+       0.01208
       ]
      }
     }
    },
    "sensitivity": {
     "bracketedEndpoints": {
-     "est": 1.19,
+     "est": 1.21,
      "ci95": [
-      0.99,
-      1.43
+      1.01,
+      1.46
      ],
-     "nDrives": 470,
-     "nDays": 141,
+     "nDrives": 501,
+     "nDays": 151,
      "rawFraction": {
-      "est": 0.01189,
+      "est": 0.01207,
       "ci95": [
-       0.00987,
-       0.01433
+       0.01009,
+       0.01458
       ]
      }
     },
     "shift16s": {
-     "est": 1.17,
+     "est": 1.19,
      "ci95": [
-      0.96,
-      1.43
+      0.98,
+      1.44
      ],
-     "nDrives": 480,
-     "nDays": 142,
+     "nDrives": 512,
+     "nDays": 152,
      "rawFraction": {
-      "est": 0.01173,
+      "est": 0.0119,
       "ci95": [
-       0.00959,
-       0.0143
+       0.00982,
+       0.01444
       ]
      }
     },
@@ -175694,18 +175730,18 @@
    "excursionSensitivity": {
     "S1_strict": {
      "drivesDropped": 22,
-     "est": 1.15,
+     "est": 1.17,
      "ci95": [
-      0.94,
-      1.39
+      0.96,
+      1.42
      ],
-     "nDrives": 462,
-     "nDays": 140,
+     "nDrives": 493,
+     "nDays": 150,
      "rawFraction": {
-      "est": 0.01149,
+      "est": 0.01167,
       "ci95": [
-       0.00942,
-       0.01387
+       0.00959,
+       0.01416
       ]
      },
      "verdict": {
@@ -175715,18 +175751,18 @@
     },
     "S2_wide": {
      "drivesDropped": 31,
-     "est": 1.15,
+     "est": 1.17,
      "ci95": [
-      0.94,
-      1.39
+      0.96,
+      1.42
      ],
-     "nDrives": 462,
-     "nDays": 140,
+     "nDrives": 493,
+     "nDays": 150,
      "rawFraction": {
-      "est": 0.01149,
+      "est": 0.01167,
       "ci95": [
-       0.00942,
-       0.01387
+       0.00959,
+       0.01416
       ]
      },
      "verdict": {
@@ -175738,23 +175774,23 @@
    },
    "coverage": {
     "unavailableByReason": {
-     "no_row_within_cap": 102,
-     "hole": 16,
+     "no_row_within_cap": 116,
+     "hole": 18,
      "odometer_jump": 13,
      "outside_span": 1
     },
     "byStratum": {
      "below2km": {
-      "drives": 213,
-      "available": 189
+      "drives": 253,
+      "available": 224
      },
      "2to10km": {
-      "drives": 388,
-      "available": 328
+      "drives": 420,
+      "available": 351
      },
      "10kmplus": {
-      "drives": 195,
-      "available": 147
+      "drives": 205,
+      "available": 155
      }
     },
     "byMonth": {
@@ -175787,61 +175823,61 @@
       "available": 168
      },
      "2026-12": {
-      "drives": 3,
-      "available": 2
+      "drives": 85,
+      "available": 68
      }
     }
    },
    "integrity": {
-    "negativeSteps": 17,
-    "levelExcursions": 17,
+    "negativeSteps": 18,
+    "levelExcursions": 18,
     "maxExcursionKm": 101.35,
     "jumpExcluded": 13
    },
    "anchor": {
-    "differenceKm": -0.64,
-    "rawDifferenceKm": -0.641,
+    "differenceKm": -0.88,
+    "rawDifferenceKm": -0.876,
     "n": 1
    },
    "disclosures": [
     "Both counters rest on the same wheel-speed scale, so this checks logging completeness, not distance accuracy; a shared scale offset cannot be detected.",
     "The earlier note used the M752 window rule; it is replaced by the revised rule P (a jump counts only between the last row at or before the drive start and the first row at or after its end).",
     "The 17 vs 7 jump-excluded drives come from extra edge rows in the M752 tool's window. Under the revised rule P, 4 drives excluded by the tool rule are kept; relative to the audit-like rule B3, P keeps 2 it excludes and excludes 6 it keeps (bracketing rows more than 35 s from a drive end). A 6-drive availability difference against the M752 audit is not resolved.",
-    "Jump-excluded drives under the revised rule: 13; drives with a cloud odometer: 664 of 796.",
+    "Jump-excluded drives under the revised rule: 13; drives with a cloud odometer: 730 of 878.",
     "Availability is selected by month and by drive length (counts in the payload); a selection effect on the aggregate is not excluded.",
-    "The cloud odometer stream has 17 negative steps and 17 level excursions (largest 101.35 km); the rule can miss an excursion that starts before the first endpoint row, which is why the sensitivity with those drives dropped (22 strict, 31 wide) is shown.",
+    "The cloud odometer stream has 18 negative steps and 18 level excursions (largest 101.35 km); the rule can miss an excursion that starts before the first endpoint row, which is why the sensitivity with those drives dropped (22 strict, 31 wide) is shown.",
     "Both interpolation variants (interpolated and bracketed endpoints) give a positive difference, so the parked-edge model of the design is not confirmed.",
     "The end-of-record anchor is one point (n = 1), one-sided and not a known answer.",
     "Cause wording: consistent with logger edge losses (a hypothesis); per-sample speed quantisation in the app integral is an untested alternative; the positive sign argues against a parked-edge interpolation artefact.",
     "Nothing is replaced or corrected: no cloud kilometre or odometer value is shown and the logged distance and logged-share KPI are unchanged."
    ],
-   "basisLabel": "basis: refreshed on 796 drives (master ce842f32, M840)"
+   "basisLabel": "basis: refreshed on 878 drives (master 91c147b1, M930a; note X2 from the identical drive set on master 68d11898)"
   },
   "x2BetweenDriveLogging": {
-   "basisLabel": "basis: refreshed on 796 drives (master ce842f32, M840)",
-   "label": "Independent cross-check (auxiliary): the cloud export shows 342 strict movement units on 89 days outside logged drives (units are odometer-step bursts, not trips).",
-   "strictUnits": 342,
-   "days": 89,
+   "basisLabel": "basis: refreshed on 878 drives (master 91c147b1, M930a; note X2 from the identical drive set on master 68d11898)",
+   "label": "Independent cross-check (auxiliary): the cloud export shows 361 strict movement units on 94 days outside logged drives (units are odometer-step bursts, not trips).",
+   "strictUnits": 361,
+   "days": 94,
    "direction": {
     "timeBelow30": "larger",
     "timeAbove80": "smaller",
     "longUnits": "smaller"
    },
    "exportReconstructionErrorTimeShares": {
-    "medianTotalVariation": 0.0648,
+    "medianTotalVariation": 0.0639,
     "ci95Day": [
-     0.0588,
-     0.0692
+     0.0578,
+     0.0686
     ],
-    "validationDrives": 718,
-    "validationDays": 146
+    "validationDrives": 789,
+    "validationDays": 159
    },
    "note": "Descriptive; not an effect. The cloud export comes from the same vehicle, so this checks what was recorded, not sensor accuracy. The gap kilometres above are not replaced or corrected, and no cloud kilometres or hours are shown here"
   },
   "x3Ambient": {
-   "basisLabel": "basis: refreshed on 878 drives (master 68d11898, M842 stage)",
+   "basisLabel": "basis: refreshed on 878 drives (master 91c147b1, M842 stage)",
    "label": "Independent cross-check (auxiliary): screened cloud ambient minus driver-recorded ambient",
-   "nDrives": 623,
+   "nDrives": 621,
    "nDays": 160,
    "median": 0.0,
    "ci95Day": [
@@ -175864,12 +175900,12 @@
     },
     "5 to 15 C": {
      "status": "supported",
-     "nDrives": 155,
+     "nDrives": 154,
      "nDays": 61
     },
     "15 C or warmer": {
      "status": "supported",
-     "nDrives": 316,
+     "nDrives": 315,
      "nDays": 94,
      "median": 0.0,
      "ci95Day": [
@@ -175878,7 +175914,7 @@
      ]
     }
    },
-   "strataSentence": "Strata of the driver-recorded ambient, below 0 C: supported (70 drives, 19 days); 0 to 5 C: supported (82 drives, 26 days); 5 to 15 C: supported (155 drives, 61 days); 15 C or warmer: supported (316 drives, 94 days). Parked-pack comparison (model-derived, auxiliary): evaluated above 0 C; below 0 C: exploratory (25 gaps, 6 days).",
+   "strataSentence": "Strata of the driver-recorded ambient, below 0 C: supported (70 drives, 19 days); 0 to 5 C: supported (82 drives, 26 days); 5 to 15 C: supported (154 drives, 61 days); 15 C or warmer: supported (315 drives, 94 days). Parked-pack comparison (model-derived, auxiliary): evaluated above 0 C; below 0 C: exploratory (25 gaps, 6 days).",
    "fullRangeClaim": {
     "T1": true,
     "T3": false
@@ -175886,16 +175922,16 @@
    "escalateToDirector": true
   },
   "x4Timestamps": {
-   "basisLabel": "basis: refreshed on 796 drives (master ce842f32, M840)",
+   "basisLabel": "basis: refreshed on 878 drives (master 91c147b1, M930a; note X2 from the identical drive set on master 68d11898)",
    "label": "Estimated cloud-to-OBD clock offset (auxiliary)",
    "medianPerDriveBestS": 17.0,
    "pooledS": 16,
    "dayBootstrapCi95S": [
     17.0,
-    17.0
+    18.0
    ],
-   "nDrives": 573,
-   "nDays": 148,
+   "nDrives": 619,
+   "nDays": 161,
    "adoptGlobalOffset": false,
    "convention": "a positive offset compares a cloud value at time t with the OBD value at t + offset",
    "note": "Not adopted as a correction (held-out rule not met); no displayed figure uses it"
@@ -175903,10 +175939,10 @@
  },
  "cloudMonthlyCoverage": {
   "label": "OBD-logged distance and speed-supported cloud movement outside the logs, by month",
-  "status": "auxiliary; not an article figure; snapshot registered on 878 drives (master 68d11898, M909 refresh; 878 start inside the export span 2026-05-10 to 2026-12-14); not recomputed with later drives",
+  "status": "auxiliary; not an article figure; snapshot registered on 878 drives (master 91c147b1, M930a re-run of the M909 snapshot; 878 start inside the export span 2026-05-10 to 2026-12-14); not recomputed with later drives",
   "spec": "analyses/M776_spec.md Rev 2.1",
   "specSha256": "b7ab20334b90984a1e9c4f2c2f986defae37b011164ba8a783c0c7b8e615f704",
-  "registeredMasterMd5": "68d1189870cf86c8155ce248af29a465",
+  "registeredMasterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
   "sourceSha256": [
    "M776_cloud_monthly.json",
    "M739_unlogged_exposure.json"
@@ -175934,7 +175970,7 @@
     "g2N": 4,
     "definitionRangeKm": [
      337.7,
-     350.7
+     350.6
     ],
     "cloudInsideLogsKm": 335.5,
     "captureInsideLogs": 0.936,
@@ -175947,20 +175983,20 @@
     "obdDrives": 63,
     "obdDays": 18,
     "cloudOutsideKm": 413.3,
-    "cloudOutsideSteps": 1284,
-    "cloudOutsideDays": 17,
+    "cloudOutsideSteps": 1283,
+    "cloudOutsideDays": 16,
     "e2SensitivityMinKm": 0.1,
     "e2SensitivityMaxKm": 413.4,
-    "e2SensitivityMinKmGap35Plus": 413.3,
+    "e2SensitivityMinKmGap35Plus": 412.8,
     "e2SensitivityMaxKmGap35Plus": 413.4,
     "small": false,
-    "g1Km": 0.0,
-    "g1N": 0,
-    "g2Km": 203.0,
-    "g2N": 6,
+    "g1Km": 0.7,
+    "g1N": 1,
+    "g2Km": 202.3,
+    "g2N": 5,
     "definitionRangeKm": [
      413.3,
-     413.3
+     414.0
     ],
     "cloudInsideLogsKm": 2419.7,
     "captureInsideLogs": 0.932,
@@ -175998,23 +176034,23 @@
     "obdKm": 2130.5,
     "obdDrives": 111,
     "obdDays": 26,
-    "cloudOutsideKm": 105.8,
+    "cloudOutsideKm": 105.6,
     "cloudOutsideSteps": 349,
-    "cloudOutsideDays": 14,
+    "cloudOutsideDays": 15,
     "e2SensitivityMinKm": 0.4,
-    "e2SensitivityMaxKm": 106.0,
+    "e2SensitivityMaxKm": 105.8,
     "e2SensitivityMinKmGap35Plus": 105.4,
-    "e2SensitivityMaxKmGap35Plus": 106.0,
+    "e2SensitivityMaxKmGap35Plus": 105.8,
     "small": false,
     "g1Km": 0.6,
     "g1N": 2,
     "g2Km": 475.6,
     "g2N": 29,
     "definitionRangeKm": [
-     105.8,
-     106.4
+     105.6,
+     106.1
     ],
-    "cloudInsideLogsKm": 1709.2,
+    "cloudInsideLogsKm": 1709.4,
     "captureInsideLogs": 0.802,
     "belowResolution": false
    },
@@ -176024,23 +176060,23 @@
     "obdKm": 799.8,
     "obdDrives": 186,
     "obdDays": 30,
-    "cloudOutsideKm": 181.8,
-    "cloudOutsideSteps": 1096,
-    "cloudOutsideDays": 20,
+    "cloudOutsideKm": 181.7,
+    "cloudOutsideSteps": 1098,
+    "cloudOutsideDays": 21,
     "e2SensitivityMinKm": 0.7,
-    "e2SensitivityMaxKm": 181.8,
+    "e2SensitivityMaxKm": 181.9,
     "e2SensitivityMinKmGap35Plus": 181.7,
-    "e2SensitivityMaxKmGap35Plus": 181.8,
+    "e2SensitivityMaxKmGap35Plus": 181.9,
     "small": false,
     "g1Km": 4.3,
     "g1N": 2,
     "g2Km": 88.7,
     "g2N": 8,
     "definitionRangeKm": [
-     181.8,
-     186.1
+     181.7,
+     186.0
     ],
-    "cloudInsideLogsKm": 787.9,
+    "cloudInsideLogsKm": 788.0,
     "captureInsideLogs": 0.985,
     "belowResolution": false
    },
@@ -176050,24 +176086,24 @@
     "obdKm": 1707.0,
     "obdDrives": 115,
     "obdDays": 17,
-    "cloudOutsideKm": 560.3,
-    "cloudOutsideSteps": 1512,
-    "cloudOutsideDays": 15,
+    "cloudOutsideKm": 560.5,
+    "cloudOutsideSteps": 1516,
+    "cloudOutsideDays": 16,
     "e2SensitivityMinKm": 0.5,
-    "e2SensitivityMaxKm": 560.4,
-    "e2SensitivityMinKmGap35Plus": 560.3,
-    "e2SensitivityMaxKmGap35Plus": 560.4,
+    "e2SensitivityMaxKm": 560.7,
+    "e2SensitivityMinKmGap35Plus": 560.4,
+    "e2SensitivityMaxKmGap35Plus": 560.7,
     "small": false,
-    "g1Km": 96.2,
-    "g1N": 2,
-    "g2Km": 899.7,
-    "g2N": 30,
+    "g1Km": 94.7,
+    "g1N": 1,
+    "g2Km": 901.2,
+    "g2N": 31,
     "definitionRangeKm": [
-     560.3,
-     656.6
+     560.5,
+     655.2
     ],
-    "cloudInsideLogsKm": 927.8,
-    "captureInsideLogs": 0.544,
+    "cloudInsideLogsKm": 927.6,
+    "captureInsideLogs": 0.543,
     "belowResolution": false
    },
    {
@@ -176077,12 +176113,12 @@
     "obdDrives": 187,
     "obdDays": 30,
     "cloudOutsideKm": 198.7,
-    "cloudOutsideSteps": 1058,
+    "cloudOutsideSteps": 1060,
     "cloudOutsideDays": 23,
     "e2SensitivityMinKm": 0.5,
-    "e2SensitivityMaxKm": 198.8,
+    "e2SensitivityMaxKm": 198.9,
     "e2SensitivityMinKmGap35Plus": 198.5,
-    "e2SensitivityMaxKmGap35Plus": 198.8,
+    "e2SensitivityMaxKmGap35Plus": 198.9,
     "small": false,
     "g1Km": 3.3,
     "g1N": 3,
@@ -176092,7 +176128,7 @@
      198.7,
      202.0
     ],
-    "cloudInsideLogsKm": 867.6,
+    "cloudInsideLogsKm": 867.7,
     "captureInsideLogs": 0.955,
     "belowResolution": false
    },
@@ -176126,22 +176162,33 @@
   "monthUnknown": [
    {
     "cloudOutsideKm": 0.0,
-    "g1Km": 0.0,
-    "g2Km": 2.5
+    "g1Km": 2.5,
+    "g2Km": 0.0
    }
   ],
   "totals": {
    "obdKm": 11778.7,
-   "cloudOutsideKm": 1874.1,
-   "g1Km": 117.4,
-   "g2Km": 1852.9,
-   "cloudInsideLogsKm": 10336.4
+   "cloudOutsideKm": 1874.0,
+   "g1Km": 119.1,
+   "g2Km": 1851.2,
+   "cloudInsideLogsKm": 10336.6
   },
   "crossReferenceM739": {
-   "m739StrictUnitsKm": 1950.2,
-   "m776E2TotalKm": 1874.1,
-   "relativeDifference": -0.039,
-   "explanation": "M739 joins steps into movement units (pauses up to 120 s) with a 60 s pad and a different support rule; M776 counts single steps with a 45 s pad, so the totals are close but not equal. The difference is reported, not reconciled."
+   "m739File": "analyses/M930a_cloud_monthly/M739_unlogged_exposure.json",
+   "m739MasterMd5": "68d1189870cf86c8155ce248af29a465",
+   "m739Role": "auxiliary",
+   "m739Units": 361,
+   "m739StrictUnitsKm": 1997.7,
+   "recomputedUnits": 361,
+   "recomputedKm": 1997.73,
+   "digestReproduced": true,
+   "timeZone": "Europe/Kyiv (calendar months); intervals compared in UTC epochs",
+   "m776E2TotalKm": 1873.9,
+   "explanation": "M739 joins steps into movement units (pauses up to 120 s) with a 60 s pad and a different support rule; M776 counts single steps with a 45 s pad, so the totals are close but not equal. The comparison is made on the same time span: M739 units that lie inside the M776 study span. The difference is reported, not reconciled.",
+   "alignedUnits": 339,
+   "alignedM739Km": 1835.36,
+   "alignedRelativeDifference": 0.021,
+   "alignmentRule": "M739 strict unlogged units inside [study start, export end] that are also unlogged against the M776 OBD window set (all raw OBD csv files, including the files that are not master drives); M776 E2 over the same span"
   },
   "d4": {
    "cloudMovementOnDayWithoutObd": [

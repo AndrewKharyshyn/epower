@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 KYIV = ZoneInfo("Europe/Kyiv")
-PINNED_MD5 = "68d1189870cf86c8155ce248af29a465"
+PINNED_MD5 = "91c147b1d7c31ab572375fdcc2f12bdc"   # M930a: re-registered on the post-M919 master (was 68d11898 at M909)
 MAX_KMH = 180.0
 PRIMARY = {"pad": 45.0, "shift": 0.0, "near": 25.0, "floor": 2.0, "gap": 35.0}
 GRID = {"pad": (30.0, 45.0, 60.0), "shift": (-16.0, 0.0, 16.0), "near": (20.0, 25.0), "floor": (0.0, 2.0), "gap": (25.0, 35.0, 45.0)}
@@ -153,10 +153,20 @@ def raw_windows(raw_dir):
             dur = (tl - tf).total_seconds()
             if dur < 0:
                 dur += 86400.0
+            # M930a item 1: the window runs from the FIRST logged row to the LAST logged row. The file name carries the app start time, which
+            # precedes the first row (logging starts after key-on); the time of day is read on the file-name date and rolled to the next day when
+            # it falls before the name time by more than 12 h.
+            t_first, _ = parse_local(d, first[:8])
+            if t_first < t0 - 43200.0:
+                t_first += 86400.0
+            if not (t0 - 60.0 <= t_first <= t0 + 43200.0):   # implausible: keep the name start and count it
+                notes["first_row_fallback_to_name"] = notes.get("first_row_fallback_to_name", 0) + 1
+                t_first = t0
         except (ValueError, IndexError):
             notes["unparsed"].append(base)
             continue
-        out.append((t0, t0 + dur, base))
+        notes["first_row_after_name_max_s"] = max(notes.get("first_row_after_name_max_s", 0.0), t_first - t0)
+        out.append((t_first, t_first + dur, base))
         notes["files"] += 1
         notes["ambiguous_start"] += int(amb)
     return out, notes
@@ -205,8 +215,41 @@ def reporting_gaps(odo, spd, t_lo, t_hi):
 
 
 # ------------------------------------------------------------------ main
-def run(store, raw_dir, master_path, out_path):
+M739_EXPLANATION = ("M739 joins steps into movement units (pauses up to 120 s) with a 60 s pad and a different support rule; M776 counts single steps with a 45 s pad, "
+                    "so the totals are close but not equal. The comparison is made on the same time span: M739 units that lie inside the M776 study span. The difference is reported, not reconciled.")
+
+
+def cross_reference_m739(m739_path, store, master_path, odo, spd, study_lo, t_hi, out_m, recs, windows):
+    """M930a item 1: compare M776 E2 with the M739 strict unlogged total on a stated basis. The M739 file is the one passed in (never a default
+    elsewhere); its role, its U1 digest (units, km) and its corpus are verified against a recomputation from the same streams and the master
+    in use, and the comparison is restricted to the M776 study span. If the digest does not reproduce the comparison is withheld."""
+    import mynissan_coverage as mc
     import mynissan_unlogged as mu
+    m739 = json.load(open(m739_path, encoding="utf-8"))
+    u1 = m739["U1_unlogged"]
+    units = mu.strict_unlogged_units(odo, spd, mc.load_master(master_path))
+    n_all, km_all = len(units), sum(x[2] for x in units)
+    digest_ok = (m739.get("role") == "auxiliary" and n_all == u1["strict_units"] and abs(km_all - u1["total_km_cloud"]) < 1e-6)
+    e2tot = sum(r["km"] for r in recs if r["cls"] == "step_outside" and study_lo <= r["t1"] and r["t2"] <= t_hi)
+    x = {"m739File": os.path.relpath(m739_path, os.path.dirname(HERE)).replace("\\", "/"), "m739MasterMd5": m739.get("masterMd5"), "m739Role": m739.get("role"),
+         "m739Units": u1["strict_units"], "m739StrictUnitsKm": round(u1["total_km_cloud"], 1),
+         "recomputedUnits": n_all, "recomputedKm": round(km_all, 2), "digestReproduced": digest_ok,
+         "timeZone": "Europe/Kyiv (calendar months); intervals compared in UTC epochs", "m776E2TotalKm": round(e2tot, 1), "explanation": M739_EXPLANATION}
+    if digest_ok:
+        ww = sorted((a - mu.PAD, b + mu.PAD) for a, b in windows)   # the M776 OBD window set: every raw OBD csv, including the files that are not master drives
+        al = [u for u in units if study_lo <= u[0] and u[1] <= t_hi and mu.classify_unit(mu.overlap_fraction(u[0], u[1], ww)[0]) == "unlogged"]
+        akm = sum(u[2] for u in al)
+        x.update({"alignedUnits": len(al), "alignedM739Km": round(akm, 2), "alignedRelativeDifference": round((e2tot - akm) / akm, 4) if akm else None,
+                  "alignmentRule": "M739 strict unlogged units inside [study start, export end] that are also unlogged against the M776 OBD window set (all raw OBD csv files, including the files that are not master drives); M776 E2 over the same span"})
+    else:
+        x["alignedRelativeDifference"] = None
+        x["withheld"] = "the M739 file does not reproduce from the streams and the master in use (units or km differ, or role is not auxiliary); no comparison is drawn"
+    return x
+
+
+def run(store, raw_dir, master_path, out_path, m739_path=None):
+    import mynissan_unlogged as mu
+    m739_path = m739_path or os.path.join(os.path.dirname(os.path.abspath(out_path)), "M739_unlogged_exposure.json")
     odo, spd, _ = mu.load_streams(store)
     t_lo, t_hi = odo[0][0], odo[-1][0]
     rows = master_rows(master_path)
@@ -287,11 +330,7 @@ def run(store, raw_dir, master_path, out_path):
     d4 = {"cloudMovementOnDayWithoutObd": [x["date"] for x in days if x["obdKm"] == 0.0 and x["e2Km"] > 0],
           "longGapIncrementInG2NotE2": [x["date"] for x in days if x["g2Km"] > 100.0 and x["g2Km"] > 10 * max(x["e2Km"], 1e-9) and x["obdKm"] > 0],
           "day2026_10_18": dd.get("2026-10-18"), "day2026_10_17": dd.get("2026-10-17")}
-    m739 = json.load(open(os.path.join(os.path.dirname(HERE), "analyses", "M739_unlogged_exposure.json"), encoding="utf-8"))
-    strict = m739["U1_unlogged"]["total_km_cloud"]
-    e2tot = sum(x["cloudOutsideKm"] for x in out_m)
-    xref = {"m739StrictUnitsKm": round(strict, 1), "m776E2TotalKm": round(e2tot, 1), "relativeDifference": round((e2tot - strict) / strict, 4),
-            "explanation": "M739 joins steps into movement units (pauses up to 120 s) with a 60 s pad and a different support rule; M776 counts single steps with a 45 s pad, so the totals are close but not equal. The difference is reported, not reconciled."}
+    xref = cross_reference_m739(m739_path, store, master_path, odo, spd, study_lo, t_hi, out_m, recs, windows)
     missing, holes = reporting_gaps(odo, spd, study_lo, t_hi)
     rej = {}
     for r in recs:
@@ -325,12 +364,13 @@ def main(argv=None):
     ap.add_argument("--raw-dir", default=os.environ.get("XT_RAW_DIR") or os.path.join(root, "raw"))
     ap.add_argument("--master", default=os.path.join(root, "drive_master.csv"))
     ap.add_argument("--out", default=os.path.join(root, "analyses", "M776_cloud_monthly.json"))
+    ap.add_argument("--m739", default=None, help="M739 result to cross-reference (default: the M739_unlogged_exposure.json next to --out)")
     a = ap.parse_args(argv)
     if not os.path.isdir(os.path.join(a.store, "streams")):
         print("cloud_monthly_coverage: no cloud store at %s; skipped" % a.store)
         return 0
     before = md5(a.master)
-    res = run(a.store, a.raw_dir, a.master, a.out)
+    res = run(a.store, a.raw_dir, a.master, a.out, a.m739)
     assert md5(a.master) == before
     print("wrote", a.out, res["totals"])
     return 0

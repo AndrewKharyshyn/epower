@@ -8,12 +8,12 @@ Usage: python tools/cloud_monthly_payload.py [--splice] [--dry-run] [--check]   
 import copy, hashlib, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-A_DIR = os.path.join(ROOT, "analyses", "M909_cloud_monthly")   # M909: the 878-drive results live here; the 796-basis files in analyses/ stay frozen (M739 for cloudCrossChecks, M776 for the all-year model)
+A_DIR = os.path.join(ROOT, "analyses", "M930a_cloud_monthly")   # M930a: M776 re-run on the 878-drive master with first-row windows and the aligned M739 cross-reference; the M739 file is the unchanged M909 result (the 796-basis files in analyses/ stay frozen: M739 for cloudCrossChecks, M776 for the all-year model; M909 folder = earlier registration)
 PINS = {
-    "M776_cloud_monthly.json": "36b9159dd8de7b39a715b2ea669f497cbdbe4ce68f2c944425879caba9903443",
+    "M776_cloud_monthly.json": "937889636f1e843fd0ca9aee19d316c54a5bad892344b1c01762bc3fcc146f8b",
     "M739_unlogged_exposure.json": "9dbf2476d0fead18d8ec54c131ab4783d9f8243a406e68ddac20582c6f2c20b2",
 }
-REGISTERED_MASTER = "68d1189870cf86c8155ce248af29a465"
+REGISTERED_MASTER = "91c147b1d7c31ab572375fdcc2f12bdc"   # M776 re-run at M930a on the post-M919 master (878 drives); the M739 result stays on the M912 master 68d11898 and is verified by digest in crossReferenceM739
 REGISTERED_DRIVES = 878
 KEY = "cloudMonthlyCoverage"
 MONTH_FIELDS = ("month", "partial", "obdKm", "obdDrives", "obdDays", "cloudOutsideKm", "cloudOutsideSteps", "cloudOutsideDays",
@@ -56,8 +56,8 @@ def build(src):
     shortest = {k: v for k, v in short.items() if k.startswith("0/") and v.get("supported")}
     block = {
         "label": "OBD-logged distance and speed-supported cloud movement outside the logs, by month",
-        "status": "auxiliary; not an article figure; snapshot registered on %d drives (master 68d11898, M909 refresh; %d start inside the export span %s to %s); not recomputed with later drives" % (
-            REGISTERED_DRIVES, sum(r["obdDrives"] for r in m["months"]), m["exportSpanKyiv"][0][:10], m["exportSpanKyiv"][1][:10]),
+        "status": "auxiliary; not an article figure; snapshot registered on %d drives (master %s, M930a re-run of the M909 snapshot; %d start inside the export span %s to %s); not recomputed with later drives" % (
+            REGISTERED_DRIVES, REGISTERED_MASTER[:8], sum(r["obdDrives"] for r in m["months"]), m["exportSpanKyiv"][0][:10], m["exportSpanKyiv"][1][:10]),
         "spec": "analyses/M776_spec.md Rev 2.1", "specSha256": m["specSha256"],
         "registeredMasterMd5": REGISTERED_MASTER,
         "sourceSha256": [fn for fn in PINS],

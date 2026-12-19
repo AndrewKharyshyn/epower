@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M930a: overview (combined) and thermal pins re-pinned after the cloud monthly cross-reference (aligned M739 comparison, first-row windows) and the refreshed cloud notes X1-X4 on the 878-drive master with window-intersected ambient coverage (analyses/M930_spec.md Rev 3); the HEAD-vs-current tab text difference is limited to the cloud monthly paragraph/table and the cloud cross-check notes; no other tab changed.
 // M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
 // M876: highway vs city re-pinned (speed-band legend now >= 60 km/h; the threshold of the start-ratio sentence is bound to the payload).
 // Run `node dump_tabs.js` first. Pins = digit-masked text of the M810 build (digits and number runs become #, so an ingestion that only changes numbers does not break it; any wording change does and must be repinned deliberately).
@@ -23,11 +24,11 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M838 (D2): thermal pins re-pinned (heat-soak gap sensitivity recomputed on the 796-drive corpus, analyses/M837_spec.md D2); M837 (D1): thermal pins re-pinned (peak-convention disclosure on the 796-drive master, analyses/M837_spec.md D1); M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
-  "all": "4a679e2352d79dc91ee5cd6decb0fb0bf56f9fa457af57707fc19f073445cac1",
-  "warm": "9600231896ac30f6e5f6813f01ee48ac240258c4da596617ad5fc50a9408db79",
-  "shoulder": "e264d2382e955c1f69c78fd9e2b90483134eb0e308be91bf9856561b43352310",
-  "cold": "ea140f06f0bb1500986e20450acae9e7b915157077ed097519af4b3f29666d68",
-  "compare": "821bc4ab2510f49f28f33aaa8cfc3683cedeca212c471e5377e82a7fa6f6d241"
+  "all": "f5599ebc4d852db5561d281f11a81f10d10a70878bae4db41a1ad59d669daa5d",
+  "warm": "4b357f718b267adc28d96db096787e9a526fd4acdd6e938b7d47d7617b3c3015",
+  "shoulder": "8a15a329dbbb6c9129b78f07291763e36e0a0a5742c732725850e5b05c9f24f9",
+  "cold": "e2ba4c4055739463ea9d77c58c5e4abb1b95397a3262d29c9f3b4cf3be887215",
+  "compare": "39c57dfe3ef211086419ebee700241dc3890d5de004414f9ca7ff9a910607ae1"
  },
  "charts": {
   "all": "c6c01d4b2d5823eeb99836edf92291cc3319299e37e117cbb204d64a874611e8",
@@ -58,11 +59,11 @@ const PIN_OTHER = {
   "compare": "e3298dd399bdf7f6ce370f15bc48a1b7170aa076d743e6c58d03ec5370a4f341"
  },
  "thermal": {
-  "all": "c3e0ac77424b0e1b95d6fdd7aee5cb9f3aaf48820c0aaaf8e05a2905374fad9f",
-  "warm": "71f6ebe9426d9535712e742aaf3930d7cebfbe08c0cd72ab29d48e64e993438e",
-  "shoulder": "71f6ebe9426d9535712e742aaf3930d7cebfbe08c0cd72ab29d48e64e993438e",
-  "cold": "25e46866bbede861e0bf7fc85ff043d9c42d072dd43b006df2265abddf9a6824",
-  "compare": "941937dd7671eff3ef6ecf1f717cc78af4bebef6eb03743eeac0d7482d95d0ea"
+  "all": "5b1077253bf2f225c5ecba564332b41be3ae5d288444124c1c93ae79acda511a",
+  "warm": "c2fb7620391794825b74f72e0cffe510df2f0d2d5ea18bf159d41da61c054406",
+  "shoulder": "c2fb7620391794825b74f72e0cffe510df2f0d2d5ea18bf159d41da61c054406",
+  "cold": "9aaf659723e2db2d6c195ea3198e6d9c631581acc71f9a04df0d9e7a77886c43",
+  "compare": "1771ec3251cec00e5f354653da38b077089c487a2edcf5bf600bdc2cee2ef4c0"
  },
  "records": {
   "all": "37e5a3cfc47c6bab00ea0ad91709ddcaf6a82ae2b4191af65b498a74dff7fb28",

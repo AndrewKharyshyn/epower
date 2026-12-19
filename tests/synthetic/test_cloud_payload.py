@@ -143,9 +143,10 @@ if src is not None:
     # fail closed: a changed source, a missing source, a wrong registered master
     tmp = tempfile.mkdtemp()
     for fn in list(cp.PINS) + [cp.LIVE_X3]:
+        os.makedirs(os.path.dirname(os.path.join(tmp, cp.FILE_OF.get(fn, fn))), exist_ok=True)
         shutil.copy(os.path.join(cp.A_DIR, cp.FILE_OF.get(fn, fn)), os.path.join(tmp, cp.FILE_OF.get(fn, fn)))
     cp.load(tmp)
-    with open(os.path.join(tmp, "M730_clock_offset.json"), "ab") as f:
+    with open(os.path.join(tmp, cp.FILE_OF.get("M730_clock_offset.json", "M730_clock_offset.json")), "ab") as f:
         f.write(b" ")
     try:
         cp.load(tmp)
