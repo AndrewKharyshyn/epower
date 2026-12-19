@@ -109,6 +109,7 @@ jobs:
           python tests/synthetic/test_distance_source.py
           python tests/synthetic/test_rebind_acks.py
           python tests/synthetic/test_restamp_unchanged_carry.py
+          python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_ingest_tooling_m828.py
           python tests/synthetic/test_ingest_hoist_m829.py
           python tests/synthetic/test_raw_prescan.py

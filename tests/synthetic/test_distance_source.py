@@ -49,5 +49,5 @@ if os.path.exists(p):
     ka = D.check_known_answer(rr)
     assert ka["publishedOdoEndpointRows"] > 0 and ka["ruleDisagrees"] == 0 and ka["tripMeterLabelledByRule"] == 0, ka
     nw, fl, un = D.plan(rr)
-    assert not un and D.gates(rr, nw)["pass"]
+    assert all(u.get("reason") for u in un) and D.gates(rr, nw)["pass"]   # an unresolved row is allowed (M919: it stays in the corpus) but must carry a stated reason
 print("OK test_distance_source")

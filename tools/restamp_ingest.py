@@ -96,13 +96,55 @@ def _previous_basis(key, stamp, block=None, arrays=None):
     return None
 
 
-def plan(stamps, live_md5, n_drives, arrays=None):
-    """Returns [(key, kind, note, basis)] for every stale stamp; raises ValueError for a stale key without a policy or a carried key without a basis."""
+def _head_arrays():
+    try:
+        return json.loads(subprocess.check_output(["git", "show", "HEAD:summary_arrays.json"], cwd=ROOT).decode("utf-8"))
+    except (subprocess.CalledProcessError, ValueError, OSError):
+        return None
+
+
+# M930c (Director ruling, equivalence re-point): generator stems that read the column distance_source -> the payload keys they write. The list of stems is derived by a scan, an unmapped stem STOPs.
+DISTANCE_SOURCE_CONSUMERS = {"driving_mix": ["drivingMix"], "drive_odometer": [], "drive_odometer_rev": [], "replay_master": [], "m930c_footprint": []}
+DISTANCE_SOURCE_SKIP = {"distance_source", "rebind_acks", "ingest_core", "restamp_ingest", "master_equivalence"}
+
+
+def consumer_keys():
+    """Payload keys whose generator reads `distance_source`, derived by scanning the generators (not typed); raises ValueError for a generator stem that is not mapped."""
+    import glob
+    keys, unmapped = set(), []
+    for f in glob.glob(os.path.join(ROOT, "*.py")) + glob.glob(os.path.join(ROOT, "tools", "*.py")):
+        stem = os.path.splitext(os.path.basename(f))[0]
+        if stem in DISTANCE_SOURCE_SKIP:
+            continue
+        try:
+            txt = open(f, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        if "distance_source" in txt:
+            if stem in DISTANCE_SOURCE_CONSUMERS:
+                keys.update(DISTANCE_SOURCE_CONSUMERS[stem])
+            else:
+                unmapped.append(stem)
+    if unmapped:
+        raise ValueError("generator(s) read distance_source but are not mapped to payload keys: %s" % sorted(unmapped))
+    return keys
+
+
+def plan(stamps, live_md5, n_drives, arrays=None, equiv=None):
+    """Returns [(key, kind, note, basis)] for every stale stamp; raises ValueError for a stale key without a policy or a carried key without a basis.
+    equiv (tools/master_equivalence.valid result, ok): a stale stamp WITHOUT a policy entry at the certificate's old MD5 is re-pointed (kind "equivalent") when its block equals the block in git HEAD, the payload has the
+    same drive count as HEAD and the key is not a distance_source consumer; anything else stays unknown and STOPs."""
     out, unknown = [], []
+    head = _head_arrays() if (equiv and equiv.get("ok")) else None
+    consumers = consumer_keys() if head is not None else set()
     for k, s in sorted(stamps.items()):
         if not isinstance(s, dict) or s.get("corpusHash") in (None, live_md5):
             continue
         if k not in STAMP_POLICY:
+            if (head is not None and arrays is not None and s.get("corpusHash") == equiv["old"] and k not in consumers and k in arrays and head.get(k) == arrays.get(k)
+                    and (head.get("meta") or {}).get("totalDrives") == (arrays.get("meta") or {}).get("totalDrives")):
+                out.append((k, "equivalent", "stamp re-pointed to the M930c master (content unchanged; equivalent per M930c_equivalence)", None))
+                continue
             unknown.append(k)
             continue
         kind, note = STAMP_POLICY[k]
@@ -119,6 +161,27 @@ def plan(stamps, live_md5, n_drives, arrays=None):
     return out
 
 
+def apply_equivalent(keys, equiv, label, now_iso):
+    """Re-point the stamps of `keys`: only corpusHash (and upstreamHashes.driveMasterMd5 when it equals the old MD5) change; computedAt, computationStatus and basisNDrives stay; the prior identity goes to the append-only stampLineage with the certificate reference."""
+    P = os.path.join(ROOT, "summary_arrays.json")
+    raw = open(P, encoding="utf-8", newline="").read()
+    A = json.loads(raw)
+    for k in keys:
+        s = A["_artifactStamps"][k]
+        prior = {"corpusHash": s.get("corpusHash")}
+        if isinstance(s.get("upstreamHashes"), dict):
+            prior["upstreamHashes"] = s["upstreamHashes"]
+        lineage = list(s.get("stampLineage") or [])
+        lineage.append({"identity": prior, "supersededAtMilestone": label, "supersededAt": now_iso, "certificate": "analyses/M930c_equivalence.json", "certificateSha256": equiv["certSha256"],
+                        "reason": "stamp re-pointed to the M930c master (content unchanged; equivalent per M930c_equivalence)"})
+        s["stampLineage"] = lineage
+        s["corpusHash"] = equiv["new"]
+        if isinstance(s.get("upstreamHashes"), dict) and s["upstreamHashes"].get("driveMasterMd5") == equiv["old"]:
+            s["upstreamHashes"] = dict(s["upstreamHashes"], driveMasterMd5=equiv["new"])
+    with open(P, "w", encoding="utf-8", newline="") as f:
+        f.write(json.dumps(A, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
+
+
 def main():
     dry = "--dry-run" in sys.argv
     label = os.environ.get("XT_INGEST_LABEL")
@@ -129,13 +192,21 @@ def main():
     A = json.load(open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8"))
     n = A.get("meta", {}).get("totalDrives")
     try:
-        todo = plan(A.get("_artifactStamps") or {}, live, n, A)
+        import master_equivalence as ME
+        eq = ME.valid(live)
+        todo = plan(A.get("_artifactStamps") or {}, live, n, A, eq if eq.get("ok") else None)
     except ValueError as e:
         print("STOP:", e); return 1
     print(json.dumps({"label": label, "liveMd5": live, "nDrives": n, "stale": [t[0] for t in todo]}))
     if dry or not todo:
         pass
     else:
+        equiv_keys = [t[0] for t in todo if t[1] == "equivalent"]
+        todo = [t for t in todo if t[1] != "equivalent"]
+        if equiv_keys:
+            import datetime
+            apply_equivalent(equiv_keys, eq, label, datetime.datetime.now(datetime.timezone.utc).isoformat())
+            print(json.dumps({"equivalentRepointed": len(equiv_keys), "certificateSha256": eq["certSha256"]}))
         cmd = [sys.executable, "tools/restamp_blocks.py", "--milestone", label]
         for k, kind, note, basis in todo:
             if kind == "regen":
@@ -144,7 +215,7 @@ def main():
                 cmd += ["--regen", f"{k}=placeholder, replaced by tools/stamp_notes.py"]
             else:
                 cmd += ["--carried", f"{k}={basis}={note}"]
-        rc = subprocess.run(cmd, cwd=ROOT).returncode
+        rc = subprocess.run(cmd, cwd=ROOT).returncode if todo else 0
         if rc:
             return rc
         if any(t[1] == "gtr" for t in todo):
