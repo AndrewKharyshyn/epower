@@ -106,6 +106,7 @@ jobs:
           python tests/synthetic/test_clock_offset_tie.py
           python tests/synthetic/test_m930a_window_and_units.py
           python tests/synthetic/test_m930b_scenario_text.py
+          python tests/synthetic/test_distance_source.py
           python tests/synthetic/test_ingest_tooling_m828.py
           python tests/synthetic/test_ingest_hoist_m829.py
           python tests/synthetic/test_raw_prescan.py

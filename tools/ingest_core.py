@@ -175,6 +175,16 @@ def step1_master(dm_old, new_paths):
             dm_new.loc[is_old, c] = old[c].reindex(dm_new.loc[is_old, "file"]).values
     # ---- M312: the Huber spread adjustment must be a function of the PUBLISHED (restored) ens_outlier_v2, not of the refit one used inside postprocess_master
     dm_new, _m19b = v6.m19b_huber_adjust(dm_new)
+    # ---- M930c (audit item 7): NEW rows get the distance provenance label from their own odometer endpoints (tools/distance_source.py); pre-existing rows are never touched here (they stay under the 0-diff gate below)
+    import distance_source as _ds
+    if "distance_source" not in dm_new.columns:
+        dm_new["distance_source"] = None
+    _ds_unres = []
+    for _i in dm_new.index[~is_old.values if hasattr(is_old, "values") else ~is_old]:
+        if dm_new.at[_i, "distance_source"] is None or str(dm_new.at[_i, "distance_source"]) in ("", "nan", "None"):
+            dm_new.at[_i, "distance_source"] = _ds.derive({"odo_start": dm_new.at[_i, "odo_start"], "odo_end": dm_new.at[_i, "odo_end"], "distance_km": dm_new.at[_i, "distance_km"]})
+            if dm_new.at[_i, "distance_source"] is None:   # M930c R3: an unresolved new row stays in the corpus (M919); it is flagged in the ingest report, not a gate failure
+                _ds_unres.append(str(dm_new.at[_i, "file"]))
     # ---- GATES (compare through CSV text, exactly what lands on disk)
     tmp = os.path.join(ROOT, "runs", "_ingest_core_tmp_master.csv")
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
@@ -207,7 +217,7 @@ def step1_master(dm_old, new_paths):
         if hard and not ACK["recal"]:
             raise Gate(f"corpus-refit recalibration HARD FLAG {hard} (blind audit + Director; rerun with --ack-recalibration REASON); see recalibration.json")
     os.remove(tmp)
-    return dm_new, {"ml16_diffs": f"{len(ml_diffs)}/16", "preexisting_row_diffs": 0}
+    return dm_new, {"ml16_diffs": f"{len(ml_diffs)}/16", "preexisting_row_diffs": 0, "distance_source_unresolved": _ds_unres}
 
 
 def step2_manifest(new_paths, dm_files_all):
