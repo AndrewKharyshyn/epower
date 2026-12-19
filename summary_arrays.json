@@ -102770,20 +102770,20 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-18T15:23:10.688946+00:00",
+   "generatedAt": "2026-12-19T12:42:51.919422+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "91c147b1d7c31ab572375fdcc2f12bdc"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M714: assembled by tools/exposure_scenarios_block.py from the M713 result files (tools/scenario_*.py, exposure_state.py, exposure_odometer.py; spec analyses/M712_spec.md Rev 1.1); model-derived exposure scenarios, cold outputs not supported",
-   "includedInReleaseAt": "2026-12-18T15:23:10.688946+00:00",
+   "includedInReleaseAt": "2026-12-19T12:42:51.919422+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-18T15:23:10.688946+00:00"
+   "computedAt": "2026-12-19T12:42:51.919422+00:00"
   },
   "exposureVector": {
    "corpusHash": "91c147b1d7c31ab572375fdcc2f12bdc",
@@ -240139,14 +240139,14 @@
   "masterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
   "nDrives": 878,
   "basisNDrives": 878,
-  "scriptSha256": "e4a2531d5a25af4d45d5cf2be1590bfb3bb918e11fe78f487d18fc94a040d012",
+  "scriptSha256": "6e44a98c9ebaa9e9a7fd8e6f0029272de4fa8e62dcb6f5d3dca74d62c6d19577",
   "label": "exposure scenarios of one vehicle-year from a day-block replay with a pack-temperature state model: ESTIMATED, model-derived exposure indices (Ah, GTC, FCE, temperature, dose); not measured, not an ageing or end-of-life estimate; capacity bases 5 Ah rated and 2.1 kWh legacy, both unverified",
   "supportStatus": {
    "ruling": "Director ruling of M713 (option A): the pre-registered one-offset park model stays the baseline, the offset bracket 0 to 2.7 C is an assumption range, the failed gates are never relaxed",
    "byGroup": {
     "supported": "supported: passes the replay identity, the odometer anchoring and the reproduction of the prototype; independent of the parked-temperature model",
-    "notSupported": "NOT SUPPORTED (model-derived): the consistency check (G-S2) and the month-blocked hold-out (G-S2b) failed on starts with pack temperature below 15 C (simulated +28 % / +32 % above the logged count); not displayed, not used in the article",
-    "bracket": "bracket: the simulated hot share is biased low (-5.8 points in-sample, -3.3 points in the month-blocked hold-out; -13 % / -25 % relative); read it as a lower bound with the hold-out bias as its bound",
+    "notSupported": "NOT SUPPORTED (model-derived): on starts with pack temperature below 15 C the consistency check (G-S2) fails the 15 % rule (simulated +17.8 % against the logged count) and the month-blocked hold-out (G-S2b) passes it (0.0 %), but it is not a clean hold-out; not displayed, not used in the article",
+    "bracket": "bracket: the simulated hot share is biased low (-5.6 points in-sample, -2.4 points in the month-blocked hold-out; -14 % / -20 % relative); read it as a lower bound with the hold-out bias as its bound",
     "index": "exposure-weighted index (Arrhenius-weighted hours or Ah), not ageing and not damage; sensitive to the parked pack temperature (offset bracket 0 to 2.7 C reported)"
    },
    "byMetric": {
@@ -246393,7 +246393,7 @@
     "gtc_5Ah_rated": -0.0338,
     "gtc_2p1kWh_legacy": -0.0337
    },
-   "note": "the frame uses the zero-order-hold 1 Hz rule (prototype); the project rule (Ah sidecar, master kWh) is 3.5 % lower on throughput"
+   "note": "the frame uses the zero-order-hold 1 Hz rule (prototype); the project rule (Ah sidecar, master kWh) is 3.4 % lower on throughput"
   },
   "sensitivity": {
    "rangesSha256": "770a8f008e1e9e0e2965ea96c3819c09e0c838071871d9fa2402a430d1562f57",
