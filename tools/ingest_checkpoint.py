@@ -12,6 +12,7 @@ import ast, hashlib, json, os, platform, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import release_journal as RJ
+import raw_identity as RI      # M929 (D1): the raw listing identity is by content
 
 SRC_EXT = (".py", ".js", ".jsx", ".sh")
 STORE = os.path.join("runs", ".checkpoints")
@@ -25,7 +26,7 @@ NARROW_VIEWS = {"refresh_cohort_meta": {"xtrail_summary.jsx": r"COHORT_MIN_SUPPO
 CI_YML = ".github/workflows/ci.yml"
 LEAF_RULES = "analyses/leaf_guard_rules.json"      # M827: declared rules of the lost-leaf guard; tracked through the code hash of the leaf_guard stage only (MASKED_INPUTS), so a rule edit reruns that stage and not the whole chain
 UNTRACKED = {CI_YML, LEAF_RULES}      # M722: outside the data state and the code-like state: an edit of ci.yml between runs (a new test line) must not discard the whole chain. It is tracked through the code hash of the stage that reads/writes it (MASKED_INPUTS), and that stage is rerun_on_resume so its anchor is rewritten after a restore
-MASKED_INPUTS = {"ci_anchor": {CI_YML: r"(--expect-master-md5\s+)[0-9a-f]{32}"}, "leaf_guard": {LEAF_RULES: r"([\s\S]*)"}}      # stage id -> file -> regex whose group 1 is kept and the rest of the match masked (the stage rewrites exactly that value, so it differs before and after the stage)
+MASKED_INPUTS = {"ci_anchor": {CI_YML: r"(?s)\A.*?(--expect-master-md5\s+)[0-9a-f]{32}.*\Z"}, "leaf_guard": {LEAF_RULES: r"([\s\S]*)"}}      # stage id -> file -> regex whose group 1 is kept and the rest of the match masked (the stage rewrites exactly that value, so it differs before and after the stage)
 ACCEPTED_PATTERN = "analyses/M713/accepted_failure_pattern.json"
 STAGE_INPUTS = {"scenario_refresh": (ACCEPTED_PATTERN,), "leaf_guard_early": (LEAF_RULES,), "ingest_core": (LEAF_RULES,)}      # M828 (audit): decision files that a stage reads by a path built at run time (not a string constant, so the closure walk misses it) and that are outside the data state (ack inputs): hashed raw into that stage's code term
 DECLARED_READS = "analyses/M835_declared_reads.json"      # M835 (R9): referrers whose comment-only file-name mentions are not reads (the declaration is hashed into the code hash of every stage whose closure holds one)
@@ -267,7 +268,7 @@ class Checkpoints:
     def env_components(self):
         """M610a: the parts of the environment identity, by name (their values joined in this order are the identity)."""
         raw = os.path.join(self.root, "raw")
-        listing = sorted((f, os.path.getsize(os.path.join(raw, f)), os.stat(os.path.join(raw, f)).st_mtime_ns) for f in os.listdir(raw)) if os.path.isdir(raw) else []
+        listing = RI.raw_listing_identity(raw)               # M929 (D1): (name, size, sha256 of the content); a same-size, preserved-timestamp replacement changes the key
         xt = {k: v for k, v in sorted(os.environ.items()) if k.startswith("XT_") and k != "XT_RAW_DIR" and not k.startswith("XT_ACK_") and not k.startswith("XT_RUN_") and k != "XT_RESUME_RESTORED" and k not in STAGE_ENV}      # M575: acks are consulted only by the stage that stops on them
         import subprocess
         try:                                                   # blobs of the files that stages read from git (leaf_guard git:HEAD, m321 update): a code-only commit does not change them

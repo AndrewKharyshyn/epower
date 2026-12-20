@@ -109,6 +109,11 @@ jobs:
           python tests/synthetic/test_distance_source.py
           python tests/synthetic/test_rebind_acks.py
           python tests/synthetic/test_restamp_unchanged_carry.py
+          python tests/synthetic/test_m929_raw_identity.py
+          python tests/synthetic/test_m929_fingerprint.py
+          python tests/synthetic/test_m929_ci_anchor_view.py
+          python tests/synthetic/test_m929_preflight_env.py
+          python tests/synthetic/test_m929_recover_guard.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
           python tests/synthetic/test_ingest_tooling_m828.py

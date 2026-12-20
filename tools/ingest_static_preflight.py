@@ -141,6 +141,73 @@ def check_ci_anchor(root, n_new):
     return [] if h == m.group(1) else ["ci.yml anchor %s differs from drive_master.csv MD5 %s" % (m.group(1), h)]
 
 
+PIP_TO_IMPORT = {"scikit-learn": "sklearn", "pyyaml": "yaml", "pillow": "PIL"}
+MIN_FREE_GB = 5.0
+
+
+def check_environment(root, which=None, run=None, disk_usage=None, platform_name=None, packages=None):
+    """M929 (D3): import-first environment check, every problem listed together (a long run must not fail at hour one on a missing module, tool or permission).
+    Packages come from requirements.pinned.txt (pip name mapped to the import name) and are imported in ONE subprocess; node and jsdom, bash (on Windows the WSL launcher in System32 is rejected: the
+    Git bash is required), free space on the drive of runs/, a write test in runs/ and a readable raw directory."""
+    import shutil, subprocess, tempfile
+    which = which or shutil.which
+    run = run or subprocess.run
+    disk_usage = disk_usage or shutil.disk_usage
+    plat = platform_name or sys.platform
+    problems = []
+    if packages is None:
+        packages = []
+        try:
+            for ln in open(os.path.join(root, "requirements.pinned.txt"), encoding="utf-8"):
+                s = ln.strip()
+                if s and not s.startswith("#"):
+                    packages.append(re.split(r"[=<>!~ ]", s, 1)[0])
+        except OSError:
+            problems.append("requirements.pinned.txt not readable")
+    mods = [PIP_TO_IMPORT.get(p.lower(), p.replace("-", "_")) for p in packages]
+    if mods:
+        code = "import importlib, json\nbad = []\nfor m in %r:\n    try:\n        importlib.import_module(m)\n    except Exception as e:\n        bad.append(m + ': ' + type(e).__name__)\nprint(json.dumps(bad))" % (mods,)
+        try:
+            r = run([sys.executable, "-c", code], capture_output=True, text=True, timeout=300)
+            bad = json.loads((r.stdout or "[]").strip().splitlines()[-1]) if r.returncode == 0 and r.stdout.strip() else ["the import probe failed: " + (r.stderr or "")[-200:]]
+            problems += ["python module not importable: " + b for b in bad]
+        except (OSError, ValueError, subprocess.SubprocessError) as ex:
+            problems.append("the python import probe could not run: %r" % (ex,))
+    node = which("node")
+    if not node:
+        problems.append("node is not on PATH (build_html, jsdom and the text pins need it)")
+    else:
+        try:
+            r = run([node, "-e", "require('jsdom')"], cwd=root, capture_output=True, text=True, timeout=120)
+            if r.returncode != 0:
+                problems.append("node cannot require('jsdom') in the repository (run npm ci)")
+        except (OSError, subprocess.SubprocessError) as ex:
+            problems.append("node probe could not run: %r" % (ex,))
+    bash = which("bash")
+    if not bash:
+        problems.append("bash is not on PATH (release_check and test_post_step_idempotent run apply_m284_post.sh through it; on Windows put Git for Windows usr/bin on PATH)")
+    elif plat.startswith("win") and bash.replace("/", "\\").lower().endswith("\\windows\\system32\\bash.exe"):
+        problems.append("bash resolves to the WSL launcher (%s), not Git bash" % bash)
+    try:
+        free = disk_usage(os.path.join(root, "runs") if os.path.isdir(os.path.join(root, "runs")) else root).free / 1e9
+        if free < MIN_FREE_GB:
+            problems.append("only %.1f GB free next to runs/ (need at least %.0f GB for the journal snapshot and the checkpoints)" % (free, MIN_FREE_GB))
+    except OSError as ex:
+        problems.append("free disk space could not be read: %r" % (ex,))
+    try:
+        os.makedirs(os.path.join(root, "runs"), exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=os.path.join(root, "runs"), prefix=".m929_", delete=True):
+            pass
+    except OSError as ex:
+        problems.append("runs/ is not writable: %r" % (ex,))
+    raw = os.environ.get("XT_RAW_DIR") or os.path.join(root, "raw")
+    if not os.path.isdir(raw):
+        problems.append("the raw directory %s does not exist" % raw)
+    elif not os.access(raw, os.R_OK):
+        problems.append("the raw directory %s is not readable" % raw)
+    return problems
+
+
 def reminders(n_new, env=None):
     """P-08 (M670): traps that cannot be decided before the run; printed with every preflight so none is rediscovered by a failed run (informational, never a failure)."""
     e = env if env is not None else os.environ
@@ -169,6 +236,11 @@ def run(root):
         except Exception as ex:                                 # a check that cannot run is a failed check, never a silent pass
             out["checks"].append({"name": name, "ok": False, "problems": ["check could not run: %r" % (ex,)]})
     out["checks"].append({"name": "ingest_label", "ok": not check_label(n_new), "problems": check_label(n_new)})
+    try:
+        _e = check_environment(root)
+    except Exception as ex:
+        _e = ["check could not run: %r" % (ex,)]
+    out["checks"].append({"name": "environment", "ok": not _e, "problems": _e})
     try:
         _a = check_ci_anchor(root, n_new)
     except Exception as ex:

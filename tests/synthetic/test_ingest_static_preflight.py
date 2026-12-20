@@ -9,6 +9,7 @@ os.environ.pop("XT_RAW_DIR", None)
 for k in [k for k in os.environ if k.startswith("XT_ACK_")]:
     del os.environ[k]
 import ingest_static_preflight as SP
+SP.check_environment = lambda root, *a, **k: []     # M929 (D3): the environment check needs the real repository (requirements, node_modules); it has its own test, test_m929_preflight_env.py
 import language_gate as LG
 
 

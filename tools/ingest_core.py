@@ -382,10 +382,9 @@ def estimator_gate_keep(prev, arrays, ack=None, run_dir=None):
 
 
 def _raw_listing(d):
-    """(name, size, mtime_ns) of the effective raw directory (XT_RAW_DIR may point outside the checkout; the environment part of the key lists only ROOT/raw)."""
-    if not d or not os.path.isdir(d):
-        return []
-    return sorted((f, os.path.getsize(os.path.join(d, f)), os.stat(os.path.join(d, f)).st_mtime_ns) for f in os.listdir(d))
+    """(name, size, sha256) of the effective raw directory (XT_RAW_DIR may point outside the checkout; the environment part of the key lists only ROOT/raw). M929 (D1): by content, not by mtime."""
+    import raw_identity as RI
+    return RI.raw_listing_identity(d)
 
 
 def step4_arrays(dm, raw_stage, recompute_m119v2):

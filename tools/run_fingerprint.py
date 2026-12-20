@@ -10,8 +10,8 @@ analysis stages would run on identical inputs. Components are kept separately so
 This is opt-in (run_ingest --skip-unchanged); it is never a reason to skip the integrity/rendering/gate stages (ALWAYS_RUN)."""
 import hashlib, json, os, platform, sys
 
-FP_VERSION = 2          # M405 (audit N05): raw content hashed, raw directory resolved
-ALWAYS_RUN = ("static_preflight", "preflight", "build_html", "jsdom", "release_check", "state")
+FP_VERSION = 3          # M405 (audit N05): raw content hashed, raw directory resolved
+ALWAYS_RUN = ("static_preflight", "preflight", "build_html", "dump_tabs", "semantic_gate", "jsdom", "release_identity", "release_check", "state")      # M929 (D2): the rendering and identity checks always follow a rebuilt HTML
 EXCLUDED_OUTPUTS = ("xtrail_dashboard.html",)
 SRC_EXT = (".py", ".js", ".jsx", ".sh")
 PKGS = ("numpy", "pandas", "scipy", "scikit-learn", "statsmodels", "rainflow")
@@ -69,6 +69,18 @@ def raw_dir_identity(root, rd):
     return rel.replace(os.sep, "/") if not rel.startswith("..") else rd.replace(os.sep, "/")
 
 
+def cloud_store_identity():
+    """M929 (D2): sha256 of the cloud store manifest (its store_digest and per-export hashes) and conflicts.csv; None without a store. A changed store changes the fingerprint (before, only the path of XT_CLOUD_STORE was in it)."""
+    d = os.environ.get("XT_CLOUD_STORE")
+    if not d or not os.path.isdir(d):
+        return None
+    h = hashlib.sha256()
+    for f in ("manifest.json", "conflicts.csv"):
+        p = os.path.join(d, f)
+        h.update(f.encode() + b"\0" + (_sha(p).encode() if os.path.isfile(p) else b"-") + b"\0")
+    return h.hexdigest()
+
+
 def components(root, stages):
     outs = sorted({o for s in stages for o in s.get("outputs", []) if o not in EXCLUDED_OUTPUTS})
     comp = {
@@ -82,6 +94,7 @@ def components(root, stages):
                                              sort_keys=True).encode()).hexdigest(),
         "master": _sha(os.path.join(root, "drive_master.csv")) if os.path.isfile(os.path.join(root, "drive_master.csv")) else None,
         "rawManifest": _sha(os.path.join(root, "raw_manifest.json")) if os.path.isfile(os.path.join(root, "raw_manifest.json")) else None,
+        "cloudStore": cloud_store_identity(),
         "rawListing": None,
         "rawDir": None,
         "env": hashlib.sha256(json.dumps({"python": platform.python_version(), "pkgs": _versions(),
