@@ -224,6 +224,43 @@ def reminders(n_new, env=None):
     return r
 
 
+def scan_new_raw_soc(root, files=None, read_soc=None):
+    """M929b (spec analyses/M929bc_spec.md Rev 2, b3, Director-restricted): FLAG-ONLY scan of the SoC PID of the raw files not yet in raw_manifest.json for samples outside the
+    physical range [0, 100] % (the only approved range, M919: soc_spike.soc_range_mask). Informational: the result is reported under "flags", never ANDed into "ok", never repairs,
+    never writes and never drops a drive (owner rule 2026-12-18: an out-of-range sample is isolated at the source by the shared entry point, not by this scan). Other PIDs wait
+    for the owner-approved per-PID bounds table (roadmap 5c). files / read_soc are injectable for tests; a scan that cannot run is reported as a flag, not a failure."""
+    out = []
+    try:
+        sys.path.insert(0, root)
+        import numpy as np
+        import soc_spike as SS
+        if files is None:
+            sys.path.insert(0, os.path.join(root, "tools"))
+            import new_raw_files as NRF
+            raw = os.environ.get("XT_RAW_DIR") or os.path.join(root, "raw")
+            files = [os.path.join(raw, f) for f in NRF.new_files(raw, os.path.join(root, "raw_manifest.json"))]
+        if read_soc is None:
+            import pandas as pd
+
+            def read_soc(path):
+                head = pd.read_csv(path, nrows=0, encoding="utf-8", encoding_errors="replace").columns
+                if SS.SOC_RAW_COL not in head:
+                    return None
+                return pd.to_numeric(pd.read_csv(path, usecols=[SS.SOC_RAW_COL], encoding="utf-8", encoding_errors="replace")[SS.SOC_RAW_COL], errors="coerce").to_numpy()
+        for f in files:
+            v = read_soc(f)
+            if v is None:
+                continue
+            v = np.asarray(v, dtype=float)
+            m = SS.soc_range_mask(v)
+            if m.any():
+                out.append({"file": os.path.basename(f), "nSamples": int(np.isfinite(v).sum()), "nOutOfRange": int(m.sum()),
+                            "min": float(np.nanmin(v)), "max": float(np.nanmax(v)), "rule": "SoC outside [0, 100] % (flag only; isolated at the source by soc_quarantine_mask)"})
+    except Exception as ex:
+        out.append({"file": None, "scanError": repr(ex)})
+    return out
+
+
 def run(root):
     out = {"checks": [], "notPrerunnable": NOT_PRERUNNABLE}
     n_new = 0
@@ -247,6 +284,7 @@ def run(root):
         _a = ["check could not run: %r" % (ex,)]
     out["checks"].append({"name": "ci_anchor", "ok": not _a, "problems": _a})
     out["reminders"] = reminders(n_new)
+    out["flags"] = {"socRange": scan_new_raw_soc(root) if n_new else []}   # informational only, never part of "ok" (M929b)
     out["nNewRawFiles"] = n_new
     out["ok"] = all(c["ok"] for c in out["checks"])
     return out
@@ -267,6 +305,8 @@ def main():
                 print("    - " + p)
         for r in res.get("reminders", []):
             print("  note: " + r)
+        for fl in res.get("flags", {}).get("socRange", []):
+            print("  flag: " + json.dumps(fl, ensure_ascii=False))
         print("new raw files: %d; not decidable before the run: %s" % (res["nNewRawFiles"], ", ".join(res["notPrerunnable"])))
     sys.exit(0 if res["ok"] else 1)
 
