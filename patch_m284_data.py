@@ -45,7 +45,7 @@ note = "M284 (2026-09-19): "
 # new key: stamp cloned from constantProvenance (same corpus/config provenance), config hash of the M284 config
 import re
 def _stamped(n):  # M300 idempotence: a block whose note already cites milestone M284 or later is stamped; never re-stamp it
-    return re.search(r"\bM(28[4-9]|29\d|[3-9]\d\d)\b", n or "") is not None
+    return re.search(r"\bM(28[4-9]|29\d|[3-9]\d\d|[1-9]\d{3,})(?![0-9])", n or "") is not None  # M929b: a letter suffix (M930c) and four-digit ids match
 if "assumptionsRegistry" not in st:  # content above is always rebuilt; the provenance stamp is written once
     st["assumptionsRegistry"] = dict(copy.deepcopy(st["constantProvenance"]), generatedAt=now, fullConfigHash=cfg_md5,
         computationStatus="computed", computationStatusNote=note + "typed assumptions registry built by build_assumptions_registry.py; corpusHash unchanged.")
