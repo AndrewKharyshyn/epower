@@ -1,0 +1,44 @@
+{
+ "milestone": "M930c",
+ "spec": "analyses/M930c_spec.md Rev 1",
+ "masterMd5Before": "91c147b1d7c31ab572375fdcc2f12bdc",
+ "rule": "odo_endpoint when odo_start, odo_end present, odo_end >= odo_start and |distance_km - (odo_end - odo_start)| <= 1e-06 on the parsed floats",
+ "maxResidualKm": 1.4566126083082054e-12,
+ "filledAtSensitivityTol0p005": 468,
+ "continuity": {
+  "odoStartBelowPreviousEnd": 3,
+  "odoStartZero": 1,
+  "distanceZero": 3,
+  "note": "report only; no label depends on it"
+ },
+ "rows": 878,
+ "filled": 468,
+ "unresolved": [],
+ "knownAnswer": {
+  "publishedOdoEndpointRows": 409,
+  "ruleDisagrees": 0,
+  "tripMeterRows": 1,
+  "tripMeterLabelledByRule": 0
+ },
+ "gates": {
+  "rowCountUnchanged": true,
+  "headerUnchanged": true,
+  "cellsChangedOutsideDistanceSource": 0,
+  "ml16Diffs": "0/16",
+  "labelledCellsOverwritten": 0,
+  "pass": true
+ },
+ "applied": true,
+ "toolSha256": "2363d5a47cf2286fd9c9caff41b948159938f2d8f40388cd0eac4491ed35f797",
+ "masterMd5After": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "equivalence": {
+  "milestone": "M930c",
+  "oldMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
+  "newMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+  "droppedColumn": "distance_source",
+  "dropHashOld": "f296c3c4de98205bc145c58b797e687a",
+  "dropHashNew": "f296c3c4de98205bc145c58b797e687a",
+  "equivalent": true,
+  "meaning": "the two masters differ only in the column distance_source (a provenance label); pinned tools may accept either MD5 for results that do not read that column; nothing is re-pinned silently"
+ }
+}
