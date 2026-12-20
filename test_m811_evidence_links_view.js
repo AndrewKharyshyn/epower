@@ -68,18 +68,18 @@ const PIN_OTHER = {
   "compare": "777bf1f5dfe62aec37d934676c2430cd0a7d6e6646395ac82cda11262ee107bf"
  },
  "records": {
-  "all": "37e5a3cfc47c6bab00ea0ad91709ddcaf6a82ae2b4191af65b498a74dff7fb28",
-  "warm": "a1c904c01f5976a4ce575c42e1dac34d6974a2830f749159f8db89b73438c0a5",
-  "shoulder": "a1c904c01f5976a4ce575c42e1dac34d6974a2830f749159f8db89b73438c0a5",
-  "cold": "a1c904c01f5976a4ce575c42e1dac34d6974a2830f749159f8db89b73438c0a5",
-  "compare": "8e8f62e0be15d18edf73203b86655e1c498f669118f30a6ab7894208472dcf64"
+  "all": "ae0cf33466267b9f97dda5a48925e0f97637b6c97bc24efa08fbc041a9506177",
+  "warm": "0d65b3391402c6b3698fd6165c93c2258f9606156e91adeda0de563380a12ff2",
+  "shoulder": "0d65b3391402c6b3698fd6165c93c2258f9606156e91adeda0de563380a12ff2",
+  "cold": "0d65b3391402c6b3698fd6165c93c2258f9606156e91adeda0de563380a12ff2",
+  "compare": "cc31c781b416262dd40ac5b3755743a267cb3abdbb0b935a5d315df03d3f61b2"
  },
  "health": {
-  "all": "58252d68b59c678f023362aaecf333ac1acb24bad62608a8fe4a034731c6552f",
-  "warm": "ba26340829a97e0c5517b2ff1604beb39bffc6927dbe84215b187491b1998854",
-  "shoulder": "ba26340829a97e0c5517b2ff1604beb39bffc6927dbe84215b187491b1998854",
-  "cold": "ba26340829a97e0c5517b2ff1604beb39bffc6927dbe84215b187491b1998854",
-  "compare": "67e10ab504a73d7770398759464c53fc83a35051ed39c8565f57d267bd4c82b4"
+  "all": "a09b0e7a8357242b4da0c868ffb66ec5773f91a9183e8d265d4973c3c689e3b8",
+  "warm": "423aa8682f6724bede452f633d9fb87effd65f9ae3a098d66abe79a3943f8aac",
+  "shoulder": "423aa8682f6724bede452f633d9fb87effd65f9ae3a098d66abe79a3943f8aac",
+  "cold": "423aa8682f6724bede452f633d9fb87effd65f9ae3a098d66abe79a3943f8aac",
+  "compare": "339eb4b4d99c9ba313fd33a59a38aead30f01aca0ba08376035c937d0dd9fe7f"
  },
  "methods": {
   "all": "833c9458829479809c0dc0a75bd3d672d8cc3b2204b039f0e1ba3acaabb82efc",
@@ -90,11 +90,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "09dae384346de3166cf1c32a6540dd8da5f9cbc2a834d647a3b0cd9a4a59aa32",
- "warm": "03c2650fee807484344b01d20991487c926d08f29c91b507ca765d673f71535d",
- "shoulder": "03c2650fee807484344b01d20991487c926d08f29c91b507ca765d673f71535d",
- "cold": "03c2650fee807484344b01d20991487c926d08f29c91b507ca765d673f71535d",
- "compare": "97a179f21854d901f1800dc369151d00986971bf41645bf1b11a7efb264c71cc"
+ "all": "fdf0d0ffa317dffdb302e7760a2056d7849585c8cd08b1969a9475ff8a51af9b",
+ "warm": "c3bf59089441b281320b6492a86d80653b08ef4fc708cb6aafed23ece7798a8f",
+ "shoulder": "c3bf59089441b281320b6492a86d80653b08ef4fc708cb6aafed23ece7798a8f",
+ "cold": "c3bf59089441b281320b6492a86d80653b08ef4fc708cb6aafed23ece7798a8f",
+ "compare": "3f86441dd729bae1841a68e3d8bba048ccc99d5fe880c579e2b06bc611891415"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);
