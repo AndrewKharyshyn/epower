@@ -868,6 +868,16 @@ RULES.append(Rule("M930b-scenario-gate-text", "regex", "M930b: scenario gate sen
                   rx=r"\bfailed on starts with pack temperature below 15 c\b|\bsimulated 28 32 above\b|\bis 3 5 lower on throughput\b|\bg s2b (?:validates|validated)\b|\bvalidation passed\b"))
 
 
+# Ledger id M921 (wave A, analyses/M921_spec.md Rev 2, Director wording review): the OLD wording of the starts legend (300 rpm), the winter claims, the driver-perceived sentence, the p95 "resting" label and the Fuel "whole corpus" population words; enforced on the rendered text and the JSX strings (config and payload keep their own text, wave B).
+RULES.append(Rule("M921-starts-threshold", "regex", "M921/M845: the starts legend states the one project engine On/Off rule (rpm above 400); the 300 rpm onset exists only as the labelled count-only sensitivity",
+                  rx=r"\bengine start onsets rpm above 300 for at least 2 s\b", scope=("dom", "jsx")))
+RULES.append(Rule("M921-winter-claims", "regex", "M921: say what the data hold (no complete winter season is logged; sub-zero start ambients exist on N days; no cold-tail response curve is claimed), never that winter cold-start driving is excluded or not yet captured",
+                  rx=r"\bwinter cold start driving is excluded entirely\b|\bwinter cold start data\b[^.]{0,40}\bnot yet captured\b|\buntil winter data exists\b|\bsub zero cold starts c rate demand\b", scope=("dom", "jsx")))
+RULES.append(Rule("M921-driver-perceived", "regex", "M921: the voltage-floor mode is a hypothesis about available power; perceived performance is not measured",
+                  rx=r"\bmost likely to affect driver perceived performance\b", scope=("dom", "jsx")))
+RULES.append(Rule("M921-low-current-label", "regex", "M921: |I| < 5 A is a low-current condition, not electrochemical rest; the Fuel flow names its population instead of the whole corpus",
+                  rx=r"\bp95 resting\b|\benergy flow whole corpus per 100 km\b|\bacross the whole corpus the share\b", scope=("dom", "jsx")))
+
 # Ledger id M872 (M856 deviation): the ordered-relation ('monotone') text of the per-period BMS payload is NOT carried into the composite (trend wording on a compiled series, F7). Its OLD wording is a rule SCOPED to the compiled BMS block and the data-bms-composite node.
 M856_SCOPED_BMS = Rule("M856-compiled-wording", "regex", "M872 (M856 deviation 2; SCOPED to bmsPowerMapComposite and data-bms-composite): the ordered-relation text of the per-period map ('is higher / lower in each warmer supported bin', 'no ordered relation is established') is dropped from the composite",
                        rx=r"\b(?:is )?(?:higher|lower) in each warmer supported bin\b|\bno ordered relation is established\b|\bordered relation\b", scope=("payload",))

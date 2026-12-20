@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M921 (wave A, analyses/M921_spec.md Rev 2): charts (digit only), conclusions, distribution, fuel and health pins re-pinned after the wording pass; the HEAD-vs-current tab text difference is limited to the sentences listed in the spec (starts legend threshold, winter claims, driver-perceived and low-current wording, Urban sentence printed once, Fuel population words, Health chips); no payload value and no other tab changed.
 // M930c: fuel (milestone label M919 -> M930c in the GTR source note) and thermal (master hash string in the basis sentence, 91c147b1 -> eb7eeecf) pins re-pinned after the distance_source backfill and the pipeline run on the new master (analyses/M930c_spec.md); the HEAD-vs-current tab text difference is limited to those tokens; no other tab and no wording changed.
 // M930a: overview (combined) and thermal pins re-pinned after the cloud monthly cross-reference (aligned M739 comparison, first-row windows) and the refreshed cloud notes X1-X4 on the 878-drive master with window-intersected ambient coverage (analyses/M930_spec.md Rev 3); the HEAD-vs-current tab text difference is limited to the cloud monthly paragraph/table and the cloud cross-check notes; no other tab changed.
 // M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
@@ -39,17 +40,17 @@ const PIN_OTHER = {
   "compare": "286fd6030b738bc26d2da53ef37be6b58d314d7e18e7d82905241d998f0550bb"
  },
  "fuel": {
-  "all": "8bda696eecd1cbbce4315e7b7105ba8c0d189120ac296199d266bb1e536b6411",
-  "warm": "67bf9d6047cae81e90ea7af73c29c3132d3d2b676d1ba2fcecd852f05e0e459d",
-  "shoulder": "2ca92d69e0c82db0814c4670b128e42602621f80bf5eb73a96c4b8482032a39a",
-  "cold": "3e2918c1046bdc92c8c1d9ee88d5d79700dde350ccbb796c2b34ef800763c754",
+  "all": "b47a1c682029aceb715b9985f0fd4cbc3affc2a7e8b6a45e2c0a8a4b3f4a8845",
+  "warm": "0d1118e382de6ca6360807d578466720f6499058ef46d431c982f0ca1c764c2c",
+  "shoulder": "e5248e76699c5934b8ed25c57bf617b833ed03b3136f69c9bfe401992481963f",
+  "cold": "a4f157352b8d61319dfd81e07e872ee68876b1bb861c382dd4a86fcfa2b14a78",
   "compare": "c647af0eb233538bf6772a50482f727a031de4735a38a94333fe891f0f680177"
  },
  "distribution": {
-  "all": "ebfe5553ed13f4322be2765cef5bef0358d93746d2060fbed61b91e6f91535f7",
+  "all": "fe4c7064f1f206c4a2aba817509710397adeb4fda274e7790d4e603d746f41b5",
   "warm": "dfa10c31adad550411274be1df19e29456588a230a1748b990d3e6b0e40f6a0b",
-  "shoulder": "e83152ccfe388480953cfea5ba0772130f2cfeae08a42ee6d60e22ba5be534c2",
-  "cold": "9090a392f724a47895f6447eb0d78f9515567f87c9f216a36dbd09eb42d6a4b2",
+  "shoulder": "bae7b6414ad75245342189ea89594a82766597776c46363ec0e9eb3ab0c22eb0",
+  "cold": "d59144fd1aea4d88eb59d8d8d906c44201dc722c45bbaa106f35a520e187d372",
   "compare": "0c385282eb9ee15498d6868f721a0862ddb13c5562cb6d3b4994314c83b136d9"
  },
  "highway vs city": {
@@ -74,11 +75,11 @@ const PIN_OTHER = {
   "compare": "8e8f62e0be15d18edf73203b86655e1c498f669118f30a6ab7894208472dcf64"
  },
  "health": {
-  "all": "9f0c05e0196303ea49f71584a2aa8af242c81e1737aa7b75859d94b4d3de130f",
-  "warm": "8488cb66e834ce5c3b2ef3429a68f3fd8ecee1d551ef1c8cb28ab2e1565daa51",
-  "shoulder": "8488cb66e834ce5c3b2ef3429a68f3fd8ecee1d551ef1c8cb28ab2e1565daa51",
-  "cold": "8488cb66e834ce5c3b2ef3429a68f3fd8ecee1d551ef1c8cb28ab2e1565daa51",
-  "compare": "168e0f5321ded4c09b496b69c5b1c844ba8aba2fff83926d117b5a248a9da041"
+  "all": "7c141c2d26ea9a9e3fb8e56f0b9b99b054d3e7b067fcbd56ee89c5b4da6035b0",
+  "warm": "3888c4d66dae9b222301a816c381e90dc75a77249e2a424c0772c8413a1be6a3",
+  "shoulder": "3888c4d66dae9b222301a816c381e90dc75a77249e2a424c0772c8413a1be6a3",
+  "cold": "3888c4d66dae9b222301a816c381e90dc75a77249e2a424c0772c8413a1be6a3",
+  "compare": "f8604cf577cb4e656d2322cecc8c8826c5958a2195d78a96a387ee4bdbe1455c"
  },
  "methods": {
   "all": "833c9458829479809c0dc0a75bd3d672d8cc3b2204b039f0e1ba3acaabb82efc",
@@ -89,11 +90,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "6597f34a0f34afe9dfd4408236271c52e20a0ce38697d3132781e06695f57c9f",
- "warm": "72828142d100cea51a9ed1779713183c7695b7b9fa1a03f1a76b5c3eb51152ab",
- "shoulder": "72828142d100cea51a9ed1779713183c7695b7b9fa1a03f1a76b5c3eb51152ab",
- "cold": "72828142d100cea51a9ed1779713183c7695b7b9fa1a03f1a76b5c3eb51152ab",
- "compare": "ba5ae1552274e8d7a0b8734cf19db4ebb12e450a1d3816ebe66d40afa7e277a9"
+ "all": "f75f0296a5a9bf978950cc07face3d409e7d1285dff7752e8bb03240a5ea2e0f",
+ "warm": "6a3124a682b8510402bee53bd8ee540b8ecfd854c6044f6a5a2941337ef6bc29",
+ "shoulder": "6a3124a682b8510402bee53bd8ee540b8ecfd854c6044f6a5a2941337ef6bc29",
+ "cold": "6a3124a682b8510402bee53bd8ee540b8ecfd854c6044f6a5a2941337ef6bc29",
+ "compare": "aef7f023f0b47d6e7c1bc55d803659ec098a92a30a95be78b4ebfbbf5de5ab97"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);
