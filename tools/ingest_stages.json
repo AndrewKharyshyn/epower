@@ -936,6 +936,20 @@
    ]
   },
   {
+   "id": "temp_complete_set",
+   "title": "M923: complete-set pack-probe temperature record (all four probes within a tolerance; 3 s primary, 1 s and 10 s sensitivities) as a labelled sensitivity beside the legacy pack-mean record, with the reproduction layer R against the master columns (stops above 1 % mismatch) and the consumer population diff: additive payload block temperatureRecordComplete (+ stamp); master columns unchanged",
+   "cmd": [
+    "python3",
+    "tools/temp_complete_set.py",
+    "--splice"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M923_result.json"
+   ]
+  },
+  {
    "id": "power_peak_temp",
    "title": "M550: temperature and freshness at the peak-charge-power sample (audit 2026-10-29 F05 + N07 partial): additive payload block powerPeakTemperature (+ stamp) with per-drive ages and tiers (cotimed <= 1 s, nearby <= 3 s, late 3-10 s, none) for the peak charge power and the master's replicated peak-current pairing, and the keyed kW-view map; per-drive records cached by the raw sha256 and the extractor hash (powerpeak_cache/); STOP on a known-answer miss (rebuilt peak_charge_kw / peak_I_charge / T1_at_peak_Crate must equal the master); needs raw/ and cadence_regime.csv; spec analyses/M550_spec.md Rev 3",
    "cmd": [

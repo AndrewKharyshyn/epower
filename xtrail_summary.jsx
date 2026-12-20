@@ -15242,6 +15242,24 @@ export default function App() {
               </div>
             ) : null;
           })()}
+          {(() => {
+            // M923 (analyses/M923_spec.md Rev 2): the complete-set pack-mean record as a labelled sensitivity beside the legacy row; every number is read from S.temperatureRecordComplete.
+            const T = S.temperatureRecordComplete, R = T && T.record && T.record.primary;
+            if (!R) return null;
+            const L = T.legacyRecord, D = T.differences || {}, ru = R.runnerUpOtherDay, pct = x => (x == null ? "n/a" : (100 * x).toFixed(1) + "%");
+            const ci = x => (x && x.ci95 ? " (95% day-clustered interval " + (100 * x.ci95[0]).toFixed(1) + "\u2013" + (100 * x.ci95[1]).toFixed(1) + "%, " + x.nDays + " days)" : "");
+            const cad = D.byCadence || {}, nFast = cad.fast ? cad.fast.nGe0_5 : null, nAll = Object.values(cad).reduce((a, c) => a + c.nGe0_5, 0);
+            return (
+              <div data-temp-record-complete="1" style={{fontSize:10,color:"#64748b",marginTop:6,lineHeight:1.55}}>
+                <strong style={{color:"#fbbf24"}}>Battery temp (pack mean, all four probes): {R.value.toFixed(2)}&#176;C.</strong> Observed maximum of the mean of four probes read within {T.rule.primaryToleranceS} s of each other, on {R.day} at {R.clock} ({R.nComplete} complete readings in that drive; the farthest probe {R.ageS} s from the anchor). It is a sensitivity beside the "Battery temp (pack mean)" row above, not a replacement: that row averages the probes that are present, so a single probe can set it, and the two rules differ by definition.
+                {T.record.tauStable ? <> Tolerances of 1, 3 and 10 s give the same value and drive.</> : <> The record is tolerance-dependent: {Object.entries(T.record.byToleranceValueC).map(([k, v]) => k + " s: " + v + "\u00B0C").join(", ")}.</>}
+                {ru ? <> The runner-up on another day is {ru.value}&#176;C ({ru.marginC}&#176;C lower); a maximum is a sampled extremum, so it carries counts, not an interval.</> : null}
+                {L ? <> The legacy row's value of {L.value}&#176;C is shared by {L.drives.length} {L.drives.length === 1 ? "drive" : "drives"}.</> : null}
+                {D.nComparable ? <> Across {D.nComparable} canonical drives the per-drive maximum of the legacy rule is higher in {D.nLegacyHigher}, equal in {D.nEqual} and lower in {D.nCompleteHigher}; it differs by 0.5&#176;C or more in {pct(D.ge0_5 && D.ge0_5.estimate)}{ci(D.ge0_5)} and by 2&#176;C or more in {pct(D.ge2 && D.ge2.estimate)}{ci(D.ge2)}.{nFast != null && nAll ? <> {nFast} of the {nAll} drives that differ by 0.5&#176;C or more are fast-polled, so the difference follows the logger cadence as well as the rule.</> : null}</> : null}
+                {" "}Estimated from app-reported probe channels; not a cell or battery temperature.
+              </div>
+            );
+          })()}
           <div style={{fontSize:10,color:"#64748b",marginTop:6}}>
             <strong style={{color:"#fbbf24"}}>How records are chosen:</strong> each record is the true highest or lowest
             value across all {S.totalDrives} drives. It is taken without the data-quality filter (<em>ens_outlier_v2</em>) that is used for trend
@@ -15304,7 +15322,7 @@ export default function App() {
             const cb=S.riskColdEngineBattery||null;
             const live={
               "Heat soak / sustained high temp": {
-                detail:`Result: the highest temperature logged is ${S.tPeakC}\u00B0C on the hottest probe (${S.tPeakDrive}). No drive among the ${S.totalDrives} logged has exceeded it. In that drive the highest pack-mean temperature was ${S.tPeakPackMeanC}\u00B0C; the two maxima are separate and need not occur at the same moment. The hottest probe runs a median ${S.thermalHighwayBand?.gapMedianC ?? "\u2014"}\u00B0C above the mean of the four pack sensors (maximum ${S.thermalHighwayBand?.gapMaxC ?? "\u2014"}\u00B0C). Across ${S.thermalConvergence.length} drives longer than 60 min, pack temperature levelled off and did not keep climbing. Scope: ${S.totalDrives} logged drives. Reading: the \u226544\u00B0C accelerated-ageing line used for comparison is generic Li-ion guidance, not a rating of this pack.`
+                detail:`Result: the highest temperature logged is ${S.tPeakC}\u00B0C on the hottest probe (${S.tPeakDrive}). No drive among the ${S.totalDrives} logged has exceeded it. In that drive the highest pack-mean temperature was ${S.tPeakPackMeanC}\u00B0C; the two maxima are separate and need not occur at the same moment. Sensor 1 runs a median ${S.thermalHighwayBand?.gapMedianC ?? "\u2014"}\u00B0C above the mean of the probes present (up to four; maximum ${S.thermalHighwayBand?.gapMaxC ?? "\u2014"}\u00B0C). With all four probes required, the hottest probe's largest excess over the simultaneous mean is ${S.temperatureRecordComplete?.gradient?.D1_maxHotMinusMeanC ?? "\u2014"}\u00B0C (a pooled sampled maximum; 99th percentile ${S.temperatureRecordComplete?.gradient?.pooledP99C != null ? S.temperatureRecordComplete.gradient.pooledP99C.toFixed(2) : "\u2014"}\u00B0C), and the median over drives of each drive's largest excess is ${S.temperatureRecordComplete?.gradient?.D3_medianPerDriveMax?.estimate ?? "\u2014"}\u00B0C. Across ${S.thermalConvergence.length} drives longer than 60 min, pack temperature levelled off and did not keep climbing. Scope: ${S.totalDrives} logged drives. Reading: the \u226544\u00B0C accelerated-ageing line used for comparison is generic Li-ion guidance, not a rating of this pack.`
               },
               "Engine cold on short trips": {
                 status:"CORRECTED",
@@ -15572,7 +15590,7 @@ export default function App() {
             <ConclusionItem status="derived"
               title="Pack thermal soft ceiling under sustained highway load"
               metric={`peak ${S.tPeakC}\u00B0C hottest probe / ${S.tPeakPackMeanC}\u00B0C pack-mean maximum, each its own maximum in the drive (${S.tPeakDrive})`}
-              text={`Under sustained highway load the hottest probe holds ${S.thermalHighwayBand?.highwayLoC}\u2013${S.thermalHighwayBand?.highwayHiC}\u00B0C (median ${S.thermalHighwayBand?.highwayMedianC}\u00B0C), running a small, consistent ~${S.thermalHighwayBand?.gapMedianC}\u00B0C above the pack mean (up to four sensors per second). Observed exposure only: no applicable pack-specific thermal margin is established by these logs.`}
+              text={`Under sustained highway load the hottest probe holds ${S.thermalHighwayBand?.highwayLoC}\u2013${S.thermalHighwayBand?.highwayHiC}\u00B0C (median ${S.thermalHighwayBand?.highwayMedianC}\u00B0C), with Sensor 1 running a median ~${S.thermalHighwayBand?.gapMedianC}\u00B0C above the mean of the probes present (up to four per second). Observed exposure only: no applicable pack-specific thermal margin is established by these logs.`}
               coverage={`Observed ${M294.dateRange} temperature regimes (${M294.regimesObserved} analysed; Cold: ${M294.coldNote}). ${coldProbeSentence()}`}
             />
             <ConclusionItem status="modelled"

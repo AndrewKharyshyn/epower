@@ -1,0 +1,301 @@
+{
+ "populations": {
+  "drives": 878,
+  "withAnyProbe": 871,
+  "withAllFourProbes": 870
+ },
+ "reproductionR": {
+  "nCompared": 871,
+  "nMismatch": 0,
+  "mismatchShare": 0.0,
+  "stopForDirector": false,
+  "byMonth": {},
+  "examples": []
+ },
+ "legacyRecord": {
+  "value": 46.0,
+  "drives": [
+   "20260816_171638.csv",
+   "20260816_173527.csv",
+   "20260816_174235.csv"
+  ],
+  "n": 871,
+  "cap": 80.0
+ },
+ "record": {
+  "1": {
+   "capOnly": {
+    "value": 45.75,
+    "drive": "20260720_165307.csv",
+    "day": "2026-07-20",
+    "clock": "17:19:23.260",
+    "ageS": 0.109,
+    "nComplete": 8856,
+    "completeShare": 1.0,
+    "nDrives": 870,
+    "nDays": 163,
+    "runnerUpOtherDay": {
+     "value": 45.5,
+     "drive": "20260718_163414.csv",
+     "marginC": 0.25
+    }
+   },
+   "canonicalClean": {
+    "value": 45.75,
+    "drive": "20260720_165307.csv",
+    "day": "2026-07-20",
+    "clock": "17:19:23.260",
+    "ageS": 0.109,
+    "nComplete": 8856,
+    "completeShare": 1.0,
+    "nDrives": 869,
+    "nDays": 163,
+    "runnerUpOtherDay": {
+     "value": 45.5,
+     "drive": "20260718_163414.csv",
+     "marginC": 0.25
+    }
+   }
+  },
+  "3": {
+   "capOnly": {
+    "value": 45.75,
+    "drive": "20260720_165307.csv",
+    "day": "2026-07-20",
+    "clock": "17:19:23.260",
+    "ageS": 0.109,
+    "nComplete": 8856,
+    "completeShare": 1.0,
+    "nDrives": 870,
+    "nDays": 163,
+    "runnerUpOtherDay": {
+     "value": 45.5,
+     "drive": "20260718_163414.csv",
+     "marginC": 0.25
+    }
+   },
+   "canonicalClean": {
+    "value": 45.75,
+    "drive": "20260720_165307.csv",
+    "day": "2026-07-20",
+    "clock": "17:19:23.260",
+    "ageS": 0.109,
+    "nComplete": 8856,
+    "completeShare": 1.0,
+    "nDrives": 869,
+    "nDays": 163,
+    "runnerUpOtherDay": {
+     "value": 45.5,
+     "drive": "20260718_163414.csv",
+     "marginC": 0.25
+    }
+   }
+  },
+  "10": {
+   "capOnly": {
+    "value": 45.75,
+    "drive": "20260720_165307.csv",
+    "day": "2026-07-20",
+    "clock": "17:19:23.260",
+    "ageS": 0.109,
+    "nComplete": 8856,
+    "completeShare": 1.0,
+    "nDrives": 870,
+    "nDays": 163,
+    "runnerUpOtherDay": {
+     "value": 45.5,
+     "drive": "20260718_163414.csv",
+     "marginC": 0.25
+    }
+   },
+   "canonicalClean": {
+    "value": 45.75,
+    "drive": "20260720_165307.csv",
+    "day": "2026-07-20",
+    "clock": "17:19:23.260",
+    "ageS": 0.109,
+    "nComplete": 8856,
+    "completeShare": 1.0,
+    "nDrives": 869,
+    "nDays": 163,
+    "runnerUpOtherDay": {
+     "value": 45.5,
+     "drive": "20260718_163414.csv",
+     "marginC": 0.25
+    }
+   }
+  }
+ },
+ "recordTauStable": true,
+ "legacyMinusComplete_union3": {
+  "nComparable": 869,
+  "ge0_5": {
+   "estimate": 0.1806674338319908,
+   "ci95": [
+    0.12659297528935878,
+    0.23675818587324154
+   ],
+   "nDrives": 869,
+   "nDays": 163
+  },
+  "ge2": {
+   "estimate": 0.04948216340621404,
+   "ci95": [
+    0.028014616321559074,
+    0.0741638435837437
+   ],
+   "nDrives": 869,
+   "nDays": 163
+  },
+  "maxAbs": 5.0,
+  "nLegacyHigher": 174,
+  "nCompleteHigher": 0,
+  "nEqual": 695
+ },
+ "legacyMinusComplete_t1Anchored": {
+  "nComparable": 869,
+  "ge0_5": {
+   "estimate": 0.1806674338319908,
+   "ci95": [
+    0.12659297528935878,
+    0.23675818587324154
+   ],
+   "nDrives": 869,
+   "nDays": 163
+  },
+  "ge2": {
+   "estimate": 0.04948216340621404,
+   "ci95": [
+    0.028014616321559074,
+    0.0741638435837437
+   ],
+   "nDrives": 869,
+   "nDays": 163
+  },
+  "maxAbs": 5.0,
+  "nLegacyHigher": 174,
+  "nCompleteHigher": 0,
+  "nEqual": 695
+ },
+ "differenceByCadence": {
+  "fast": {
+   "nComparable": 432,
+   "nGe0_5": 151
+  },
+  "slow": {
+   "nComparable": 432,
+   "nGe0_5": 6
+  },
+  "unknown": {
+   "nComparable": 5,
+   "nGe0_5": 0
+  }
+ },
+ "avgDiff_t1Anchored": {
+  "nComparable": 869,
+  "ge0_5": 51,
+  "maxAbs": 1.6894977168949765
+ },
+ "consumerDiff": [
+  {
+   "consumer": "recordsPackMeanRow",
+   "column": "T_pack_mean_max",
+   "population": 869,
+   "nChangedGe0_5": 157,
+   "action": "relabel (legacy row stays; the new row is the sensitivity)"
+  },
+  {
+   "consumer": "tPeakPackMeanC and Records pack context",
+   "column": "T_pack_mean_max",
+   "population": 869,
+   "nChangedGe0_5": 157,
+   "action": "relabel: mean of the probes present"
+  },
+  {
+   "consumer": "powerFadeTemperatureCovariates",
+   "column": "T_pack_mean_max",
+   "population": 869,
+   "nChangedGe0_5": 157,
+   "action": "refit candidate (separate milestone)"
+  },
+  {
+   "consumer": "loadedSpreadAdjustedModel",
+   "column": "T_pack_mean_avg",
+   "population": 826,
+   "nChangedGe0_5": 50,
+   "action": "refit candidate (separate milestone)"
+  },
+  {
+   "consumer": "coldWarmBlock",
+   "column": "T_pack_mean_avg",
+   "population": 869,
+   "nChangedGe0_5": 51,
+   "action": "refit candidate (separate milestone)"
+  },
+  {
+   "consumer": "thermalExposure",
+   "column": "T_pack_mean_avg",
+   "population": 869,
+   "nChangedGe0_5": 51,
+   "action": "relabel unless a displayed value leaves its interval"
+  },
+  {
+   "consumer": "seasonalCharts",
+   "column": "T_pack_mean_avg",
+   "population": 869,
+   "nChangedGe0_5": 51,
+   "action": "relabel unless a displayed value leaves its interval"
+  }
+ ],
+ "gradient": {
+  "D1_maxHotMinusMeanC": 6.0,
+  "pooledP99C": 5.050000000000001,
+  "nObservations": 1451338,
+  "D3_medianPerDriveMax": {
+   "estimate": 1.75,
+   "ci95": [
+    1.5,
+    1.75
+   ],
+   "nDrives": 870,
+   "nDays": 163
+  },
+  "D2_medianSeparatePeaks_nonSimultaneous": {
+   "estimate": 1.375,
+   "ci95": [
+    1.25,
+    1.5
+   ],
+   "nDrives": 870,
+   "nDays": 163
+  }
+ },
+ "completeShareByCadence": {
+  "fast": {
+   "nDrives": 433,
+   "pooledCompleteShare": 0.8754
+  },
+  "slow": {
+   "nDrives": 433,
+   "pooledCompleteShare": 0.9998
+  },
+  "unknown": {
+   "nDrives": 5,
+   "pooledCompleteShare": 0.9815
+  }
+ },
+ "milestone": "M923",
+ "spec": "analyses/M923_spec.md Rev 2",
+ "stats": {
+  "cacheHits": 871,
+  "extracted": 7,
+  "noProbeColumns": 7,
+  "noRawFile": 0
+ },
+ "extractorSourceHash": "d0158aa50f567544",
+ "seed": 42,
+ "draws": 4000,
+ "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db",
+ "toolSha256": "8711376d9cd1c42f7bc677b1852e2b84806a2c15fed75e4ca69586620152740f"
+}

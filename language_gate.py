@@ -884,6 +884,9 @@ RULES.append(Rule("M921b-energy-n-clean", "regex", "M921b: the pack-energy n nam
                   rx=r"\bintegrated from them over n (?:\w+ ){1,3}(?<!canonical )clean drives\b", scope=("dom", "jsx")))
 RULES.append(Rule("M921b-archived-baseline-same", "regex", "M921b: the archived 13,741-sample baseline is a hand-typed early pool, not the same p95 as the pooled recomputation",
                   rx=r"\bearlier archived baseline of 13 741 samples\b|\bgave the same 27 mv p95\b", scope=("dom", "jsx")))
+# M923 (spec analyses/M923_spec.md Rev 2): the gradient sentences name what is compared (Sensor 1 minus the mean of the probes present; complete-set quantities from S.temperatureRecordComplete).
+RULES.append(Rule("M923-gradient-wording", "regex", "M923: the gap is Sensor 1 minus the mean of the probes present (up to four), not 'the hottest probe above the mean of the four pack sensors'; the complete-set quantities carry their own definition",
+                  rx=r"\bhottest probe runs a median\b|\babove the mean of the four pack sensors\b|\brunning a small consistent \S+ above the pack mean\b", scope=("dom", "jsx")))
 RULES.append(Rule("M921b-config-cold-start-note", "regex", "M921b: the SOH note states what the counter omits (a cold-start stress term), not that cold start is the dataset's named risk",
                   rx=r"\bdoes not yet reflect winter cold start driving\b|\bthe dataset s 1 named risk\b", scope=("config",)))
 

@@ -119,6 +119,7 @@ jobs:
           python tests/synthetic/test_m929b_preflight_soc_flag.py
           python tests/synthetic/test_m929c_trace_reads.py
           python tests/synthetic/test_m929c_acceptance_matrix.py
+          python tests/synthetic/test_m923_complete_set.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
           python tests/synthetic/test_ingest_tooling_m828.py
@@ -562,6 +563,7 @@ jobs:
           node test_m817_battery_ambient_view.js
           node test_m921_wording_view.js
           node test_m921b_wording_view.js
+          node test_m923_records_view.js
           node test_leak_tokens.js
           node test_m805_no_cross_vehicle.js
           node test_common_support_view.js
