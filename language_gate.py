@@ -877,6 +877,15 @@ RULES.append(Rule("M921-driver-perceived", "regex", "M921: the voltage-floor mod
                   rx=r"\bmost likely to affect driver perceived performance\b", scope=("dom", "jsx")))
 RULES.append(Rule("M921-low-current-label", "regex", "M921: |I| < 5 A is a low-current condition, not electrochemical rest; the Fuel flow names its population instead of the whole corpus",
                   rx=r"\bp95 resting\b|\benergy flow whole corpus per 100 km\b|\bacross the whole corpus the share\b", scope=("dom", "jsx")))
+# M921 wave B (spec analyses/M921b_spec.md Rev 2): population and baseline wording.
+RULES.append(Rule("M921b-clean-drives-after-exclusions", "regex", "M921b: the 876 is 'drives in the analysis basis' (logged drives minus canonical exclusions); the bare word clean no longer names it",
+                  rx=r"\bclean drives after\b[^.]{0,40}\bcanonical exclusions?\b", scope=("dom", "jsx")))
+RULES.append(Rule("M921b-energy-n-clean", "regex", "M921b: the pack-energy n names its filter (canonical-clean drives with complete pack-energy integrals)",
+                  rx=r"\bintegrated from them over n (?:\w+ ){1,3}(?<!canonical )clean drives\b", scope=("dom", "jsx")))
+RULES.append(Rule("M921b-archived-baseline-same", "regex", "M921b: the archived 13,741-sample baseline is a hand-typed early pool, not the same p95 as the pooled recomputation",
+                  rx=r"\bearlier archived baseline of 13 741 samples\b|\bgave the same 27 mv p95\b", scope=("dom", "jsx")))
+RULES.append(Rule("M921b-config-cold-start-note", "regex", "M921b: the SOH note states what the counter omits (a cold-start stress term), not that cold start is the dataset's named risk",
+                  rx=r"\bdoes not yet reflect winter cold start driving\b|\bthe dataset s 1 named risk\b", scope=("config",)))
 
 # Ledger id M872 (M856 deviation): the ordered-relation ('monotone') text of the per-period BMS payload is NOT carried into the composite (trend wording on a compiled series, F7). Its OLD wording is a rule SCOPED to the compiled BMS block and the data-bms-composite node.
 M856_SCOPED_BMS = Rule("M856-compiled-wording", "regex", "M872 (M856 deviation 2; SCOPED to bmsPowerMapComposite and data-bms-composite): the ordered-relation text of the per-period map ('is higher / lower in each warmer supported bin', 'no ordered relation is established') is dropped from the composite",
