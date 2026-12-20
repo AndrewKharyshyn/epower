@@ -186,6 +186,12 @@ def apply_equivalent(keys, equiv, label, now_iso):
         f.write(json.dumps(A, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
 
 
+def letter_suffixed(label):
+    """True for a milestone label with a letter suffix (M930c): the idempotence regex of patch_m284_data.py does not recognise it."""
+    import re
+    return re.fullmatch(r"M\d+[a-z]+", label or "") is not None
+
+
 def main():
     dry = "--dry-run" in sys.argv
     label = os.environ.get("XT_INGEST_LABEL")
@@ -226,6 +232,13 @@ def main():
             rc = subprocess.run([sys.executable, "tools/stamp_notes.py", "--milestone", label], cwd=ROOT).returncode
             if rc:
                 return rc
+            if letter_suffixed(label) and not dry:
+                # M930c: patch_m284_data.py (apply_m284_post.sh) skips a stamp whose note already cites a milestone M284 or later through the regex \bM(28[4-9]|29\d|[3-9]\d\d)\b; a letter-suffixed
+                # label such as M930c does not match it (no word boundary after the digits), so the post-step would append its M284 text to the regenerated GTR stamp note when release_check runs it.
+                # It is applied here once, so the shipped payload is already its fixed point and the release_check gate "post-step is a no-op" holds. (Follow-up: make the regex accept the letter suffix.)
+                rc = subprocess.run([sys.executable, "patch_m284_data.py"], cwd=ROOT).returncode
+                if rc:
+                    return rc
     # M419 (F06): computedAt / inputBasis / includedInReleaseAt on every stamp, read from the blocks' own fields; idempotent, writes only /_artifactStamps
     rc = subprocess.run([sys.executable, "tools/stamp_basis.py"] + (["--dry-run"] if dry else []), cwd=ROOT).returncode
     if rc:

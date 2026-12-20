@@ -77,4 +77,6 @@ assert build(old, new)["ok"] is True
 assert build(old, bad)["ok"] is False                                   # a cell outside the column differs
 assert build(old, new, {"newMd5": "0" * 32})["ok"] is False
 assert build(old, new, {"equivalent": False})["ok"] is False
+# M930c: a letter-suffixed milestone label is recognised (the post-step idempotence regex of patch_m284_data.py does not match it)
+assert R.letter_suffixed("M930c") and not R.letter_suffixed("M919") and not R.letter_suffixed(None)
 print("OK test_restamp_equivalent")
