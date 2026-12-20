@@ -35,6 +35,13 @@ def readings_of(arr):
         rec = dig(arr, ["cellSpreadSupport", "records", fl])
         if isinstance(rec, dict) and rec.get("drive"):
             out["cellSpreadSupport." + fl + ".winner"] = rec["drive"]
+    sr = dig(arr, ["bufferPowerBand", "strictRecord", "2.5", "canonicalCleanLegacyPopulation", "record"])      # M925: the strict 130+ record and the display state of the zone cells
+    if isinstance(sr, dict) and sr.get("drive"):
+        out["bufferPowerBand.strict.winner"] = sr["drive"]
+        out["bufferPowerBand.strict.value"] = "%.1f" % sr["value"]
+    for zn, zb in (dig(arr, ["bufferPowerBand", "regions"]) or {}).items():
+        if isinstance(zb, dict) and zn != "80-120":
+            out["bufferPowerBand.zone." + zn + ".display"] = "hidden" if zb.get("belowDisplayFloor") else "shown"
     for k in ("W", "L"):                                                  # M833 spec section 6(b): the computed ladder id of the window sensitivities
         lid = dig(arr, ["powerFadeWindowSensitivity", "computed", k, "id"])
         if lid:
@@ -44,8 +51,23 @@ def readings_of(arr):
 
 def reading_flags(prev, cur):
     """A flag per name whose reading differs from the previous published block; a name absent in either is not a change. A move inside the seed-noise band is the reading 'withinSeedNoiseOfZero' on both sides, hence not a change."""
-    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
+    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "bufferPowerBand: changed (%s: %s -> %s)" if k.startswith("bufferPowerBand.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
             for k in sorted(cur) if k in (prev or {}) and prev[k] != cur[k]]
+
+
+def buffer_power_flags(arr, shift_limit_pp=3.0):
+    """M925 (Director): the strict run must not exceed the capped run of the same drive, and a one-sample alignment shift must not move the pooled joint share by more than `shift_limit_pp` points."""
+    out = []
+    b = dig(arr, ["bufferPowerBand"])
+    if not isinstance(b, dict):
+        return out
+    if b.get("strictNotAboveCapped") is False:
+        out.append("bufferPowerBand: a strict 130+ run exceeds the capped run of the same drive")
+    for k, v in ((b.get("alignmentShift") or {}).get("changeVsZero") or {}).items():
+        x = v.get("joint_tau0_pooled")
+        if isinstance(x, (int, float)) and abs(100.0 * x) > shift_limit_pp:
+            out.append("bufferPowerBand: alignment shift %s moves the pooled joint share by %.1f pp (limit %.1f)" % (k, 100.0 * x, shift_limit_pp))
+    return out
 
 
 def cell_spread_margin_flags(arr, limit_mv=1.0):
@@ -112,6 +134,7 @@ def main():
     cur_readings = readings_of(arr)
     flags += reading_flags((hist[-1].get("readings") if hist else None) or {}, cur_readings)      # M723 C3
     flags += cell_spread_margin_flags(arr)                                                         # M924
+    flags += buffer_power_flags(arr)                                                               # M925
     for name, c in cur.items():
         r = {"value": c["value"], "ci": c["ci"]}
         if prev and name in prev and isinstance(c["value"], (int, float)) and isinstance(prev[name]["value"], (int, float)):

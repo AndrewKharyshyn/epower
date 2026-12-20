@@ -964,6 +964,20 @@
    ]
   },
   {
+   "id": "buffer_power_band",
+   "title": "M925: buffer power and energy in the 80-120 km/h band (battery power computed from logged V and I, sign-aware; how often / how much power / how much energy by speed zone, current threshold 0 / 5 / 10 A, rpm state and fuel state; strict episodes; one-sample alignment shift; unclassified accounting) and the strict 130+ km/h record beside the capped one; reproduction layers R1 (master B and D), R2 (highwayShare and highwayStates shares) and R3 (capped run) stop above 1 % or on a share difference: additive payload block bufferPowerBand (+ stamp); master columns, highwayShare and highwayStates unchanged",
+   "cmd": [
+    "python3",
+    "tools/buffer_power_band.py",
+    "--splice"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M925_result.json"
+   ]
+  },
+  {
    "id": "power_peak_temp",
    "title": "M550: temperature and freshness at the peak-charge-power sample (audit 2026-10-29 F05 + N07 partial): additive payload block powerPeakTemperature (+ stamp) with per-drive ages and tiers (cotimed <= 1 s, nearby <= 3 s, late 3-10 s, none) for the peak charge power and the master's replicated peak-current pairing, and the keyed kW-view map; per-drive records cached by the raw sha256 and the extractor hash (powerpeak_cache/); STOP on a known-answer miss (rebuilt peak_charge_kw / peak_I_charge / T1_at_peak_Crate must equal the master); needs raw/ and cadence_regime.csv; spec analyses/M550_spec.md Rev 3",
    "cmd": [
