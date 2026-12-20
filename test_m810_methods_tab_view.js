@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M921 (wave A, analyses/M921_spec.md Rev 2): charts (digit only), conclusions, distribution, fuel and health pins re-pinned after the wording pass; the HEAD-vs-current tab text difference is limited to the sentences listed in the spec (starts legend threshold, winter claims, driver-perceived and low-current wording, Urban sentence printed once, Fuel population words, Health chips); no payload value and no other tab changed.
 // M930c: fuel (milestone label M919 -> M930c in the GTR source note) and thermal (master hash string in the basis sentence, 91c147b1 -> eb7eeecf) pins re-pinned after the distance_source backfill and the pipeline run on the new master (analyses/M930c_spec.md); the HEAD-vs-current tab text difference is limited to those tokens; no other tab and no wording changed.
 // M930a: overview (combined) and thermal pins re-pinned after the cloud monthly cross-reference (aligned M739 comparison, first-row windows) and the refreshed cloud notes X1-X4 on the 878-drive master with window-intersected ambient coverage (analyses/M930_spec.md Rev 3); the HEAD-vs-current tab text difference is limited to the cloud monthly paragraph/table and the cloud cross-check notes; no other tab changed.
 // M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
@@ -23,19 +24,19 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "e6031c12be55779198c71bd16767b3acf9ba942ee9d3c9963ff702c09f4671d8",
+ "all": "e46e49eb77a3af9ec28e2c5bfc75f303794f723df588ac83711aa2d5862ab88a",
  "warm": "a51901ca8d105a587746912b858c3552a09d438493ae5d25cd11b30e8ce49cc0",
- "shoulder": "f9cbf7feffc2f6583f5228d6fdf9551d95d1901be20018a12df6e472ca67da36",
- "cold": "538c4daae07c9f5c05d6799ab25569aa7bf54dd7579da7711b2a2b2325eb683a",
+ "shoulder": "bdd67f683a619a3c3a4f5e7d70d33039e79345888da3ba12c2d1bb8f755a0c9d",
+ "cold": "8c04596c1bf66d4aafb3393eecd0a059f08cf8a3bbaa0a3e35a96918640e704f",
  "compare": "2855b775e3cb145713b3c60dd4570547a49b6dae89d2d53170d2b80e8b6731b0"
 };
 const PIN_OTHER = {
- "charts": "c89c5eb141ea22069bb9bc846519a6b450128b9f203be21a33335494f536f991",
- "fuel": "95195f246b6bd4ba652a5e522c411c75007bb358b9d4fbf8e62f267d2c5a9d40",
+ "charts": "b101bb5c78fb98790894c8897e1d9449b2643db330a48b82a5a1ef87429769b0",
+ "fuel": "a41546580d2d122ff6a904c6b7ae534aa346a39d337a1a7dc2753de41927af26",
  "highway vs city": "2118a0d6d4ee49c54c2fae299c410958f8348fc9e77bc06d01868f434e7878f4",
  "thermal": "926d0787a54f190680b0380de19257a4c7801353e425e936ae017aeba8b3bc53",
  "records": "406ca7ea81840e3a1bb7b7c0e718663691f3f411087e856336e0e5422f6fe225",
- "health": "f4d691fa8e8316433cb63246335f1a23728e9a4977590753be219fa49b0939dc",
+ "health": "30a9d3ecd7ce6b27a40f7ed83c4b25786ace9f5222742c7a2d252ab41dd28d44",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 const NAV = 'Data&methodsmethods?Methods&Glossary';
