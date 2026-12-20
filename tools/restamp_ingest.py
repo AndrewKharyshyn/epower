@@ -75,6 +75,10 @@ STAMP_POLICY = {
     "stepResistance": ("carried", "M702: step-event resistance study (tools/step_events.py, tools/step_resistance.py), on-demand, simulation gate failed, carried at its own basis (docs/open_items.md)"),
     "oemCrossCheckC1": ("carried", "M705: rpm-window occupancy C1 (tools/rpm_window_cache.py, tools/oem_crosscheck.py), on-demand descriptive study carried at its own basis"),
     "oemCrossCheckC2": ("carried", "M705: rpm-window occupancy C2 (tools/rpm_window_cache.py, tools/oem_crosscheck.py), on-demand descriptive study carried at its own basis"),
+    # M930c (Director ruling, equivalence re-point): blocks whose own stage recomputes a provenance leaf (masterMd5, resultSha256, generated) on the live master without an arrays rebuild; before M930c the arrays rebuild of every ingestion re-stamped them.
+    "evTraction": ("regen", "detector-sensitivity leaf refreshed by tools/m432_refresh.py on the {n}-drive corpus (M432)"),
+    "socHysteresis": ("regen", "start-ratio leaf refreshed by tools/m497_refresh.py (stage start_ratio_refresh) on the {n}-drive corpus (M497)"),
+    "socHysteresisV2": ("carried", "temperature-ladder monitor leaf refreshed by tools/m321_ladder_monitor.py; the block is carried at its own basis"),
     "exposureScenarios": ("carried", "M714/M720: exposure scenarios; the stage scenario_refresh (tools/scenario_refresh.py) recomputes and splices the block after this restamp step, this entry is the fallback until it runs; cold outputs not supported (M713 ruling)"),
 }
 
