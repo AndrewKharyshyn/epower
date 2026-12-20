@@ -42,19 +42,20 @@ assert stops(bad_drives) is not None                                    # drive 
 cert_wrong = dict(EQ, old="e" * 32)
 assert stops(ok, cert_wrong) is not None                                # stamps are not at the certificate's old MD5
 
-# apply: only corpusHash changes, lineage appended and earlier entries kept byte-identical, idempotent
+# apply: undeclared stamp -> corpusHash + legacy reissue fields, NO stampLineage (M518 gate); declared-like stamp -> corpusHash only; computedAt/status kept; idempotent
 d = tempfile.mkdtemp()
 R.ROOT = d
-ok["_artifactStamps"]["blkA"]["stampLineage"] = [{"identity": {"corpusHash": "z" * 32}, "reason": "earlier"}]
+ok["_artifactStamps"]["blkB"]["declaredIdentity"] = {"corpusHash": OLD}
+ok["_artifactStamps"]["blkB"]["stampLineage"] = [{"identity": {"corpusHash": "z" * 32}, "reason": "earlier"}]
 json.dump(ok, open(os.path.join(d, "summary_arrays.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 R.apply_equivalent(["blkA", "blkB"], EQ, "M930c", "2026-12-20T00:00:00+00:00")
 after = json.load(open(os.path.join(d, "summary_arrays.json"), encoding="utf-8"))
-a = after["_artifactStamps"]["blkA"]
+a, b = after["_artifactStamps"]["blkA"], after["_artifactStamps"]["blkB"]
 assert a["corpusHash"] == NEW and a["computedAt"] == "t0" and a["computationStatus"] == "computed"
-assert a["stampLineage"][0] == {"identity": {"corpusHash": "z" * 32}, "reason": "earlier"} and a["stampLineage"][1]["certificateSha256"] == "c" * 64 and a["stampLineage"][1]["identity"]["corpusHash"] == OLD
-assert after["blkA"] == HEAD["blkA"] and after["_artifactStamps"]["blkB"]["corpusHash"] == NEW
+assert a["reissuedFrom"] == OLD and "c" * 64 in a["reissueNote"] and "stampLineage" not in a and "declaredIdentity" not in a     # undeclared stamp: never a declared-dependency field
+assert b["corpusHash"] == NEW and "reissuedFrom" not in b and b["stampLineage"] == [{"identity": {"corpusHash": "z" * 32}, "reason": "earlier"}]   # declared stamp: lineage untouched here
+assert after["blkA"] == HEAD["blkA"] and after["blkB"] == HEAD["blkB"]
 assert R.plan(after["_artifactStamps"], NEW, 10, after, EQ) == []       # idempotent: nothing stale afterwards
-
 # master_equivalence.valid recomputes the drop-column hash from the backup and the live master
 H = ["file", "odo_start", "odo_end", "distance_km", "distance_source", "x"]
 old = [H, ["a", "1", "2", "1", "", "p"]]

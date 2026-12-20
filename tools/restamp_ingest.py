@@ -166,19 +166,19 @@ def plan(stamps, live_md5, n_drives, arrays=None, equiv=None):
 
 
 def apply_equivalent(keys, equiv, label, now_iso):
-    """Re-point the stamps of `keys`: only corpusHash (and upstreamHashes.driveMasterMd5 when it equals the old MD5) change; computedAt, computationStatus and basisNDrives stay; the prior identity goes to the append-only stampLineage with the certificate reference."""
+    """Re-point the stamps of `keys`: only corpusHash (and upstreamHashes.driveMasterMd5 when it equals the old MD5) change; computedAt, computationStatus and basisNDrives stay.
+    These blocks are UNDECLARED (no entry in tools/stamp_dependencies.json), so the prior identity is kept in the legacy reissue fields (the M312 precedent: reissuedFrom = old master MD5,
+    reissueNote = what changed); stampLineage and the other declared-dependency fields are reserved for declared blocks and the M518 gate refuses them on an undeclared stamp."""
     P = os.path.join(ROOT, "summary_arrays.json")
     raw = open(P, encoding="utf-8", newline="").read()
     A = json.loads(raw)
+    note = ("%s: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 %s); the two masters differ only in the column distance_source; at %s"
+            % (label, equiv["certSha256"], now_iso))
     for k in keys:
         s = A["_artifactStamps"][k]
-        prior = {"corpusHash": s.get("corpusHash")}
-        if isinstance(s.get("upstreamHashes"), dict):
-            prior["upstreamHashes"] = s["upstreamHashes"]
-        lineage = list(s.get("stampLineage") or [])
-        lineage.append({"identity": prior, "supersededAtMilestone": label, "supersededAt": now_iso, "certificate": "analyses/M930c_equivalence.json", "certificateSha256": equiv["certSha256"],
-                        "reason": "stamp re-pointed to the M930c master (content unchanged; equivalent per M930c_equivalence)"})
-        s["stampLineage"] = lineage
+        if not any(f in s for f in ("declaredIdentity", "stampLineage", "dependencies")):   # undeclared: keep the prior master in the legacy reissue fields; a declared stamp is re-derived with its own lineage by stamp_dependencies
+            s["reissuedFrom"] = s.get("corpusHash")
+            s["reissueNote"] = note
         s["corpusHash"] = equiv["new"]
         if isinstance(s.get("upstreamHashes"), dict) and s["upstreamHashes"].get("driveMasterMd5") == equiv["old"]:
             s["upstreamHashes"] = dict(s["upstreamHashes"], driveMasterMd5=equiv["new"])
