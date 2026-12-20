@@ -1,0 +1,253 @@
+{
+ "denominators": {
+  "drivesAnyPair": 865,
+  "drivesLoaded": 827,
+  "drivesLowCurrent": 865,
+  "drivesLoadedOrLowCurrent": 865,
+  "nLoadedPairs": 95700
+ },
+ "reproductionR1_master": {
+  "nCompared": 827,
+  "nMismatch": 0,
+  "mismatchShare": 0.0,
+  "stopForDirector": false,
+  "examples": []
+ },
+ "reproductionR2_pooled": {
+  "n": 95700,
+  "payloadN": 95700,
+  "p95": 28.0,
+  "payloadP95": 28.0,
+  "median": 16.0,
+  "payloadMedian": 16.0,
+  "masterLoadedDrives": 827,
+  "extractedLoadedDrives": 827,
+  "nSpreadFilesPayload": 865,
+  "ok": true,
+  "stopForDirector": false
+ },
+ "records": {
+  "legacyNoFloor": {
+   "value": 159.2,
+   "drive": "2026-12-02_07-40-12.csv",
+   "day": "2026-12-02",
+   "clock": "07:57:40",
+   "nLoaded": 3,
+   "supportClass": "thin",
+   "nEvents5": 3,
+   "nEvents10": 3,
+   "medianPairIntervalS": 359.8580000400543,
+   "maxVSkewMs": 60.0,
+   "maxISkewMs": 100.0,
+   "nInverted": 0,
+   "canonicalClean": true,
+   "nEligibleDrives": 827,
+   "runnerUpOtherDay": {
+    "value": 56.2,
+    "drive": "2026-11-01_18-15-30.csv",
+    "marginMv": 103.0
+   }
+  },
+  "floor20": {
+   "value": 43.0,
+   "drive": "2026-11-28_15-25-13.csv",
+   "day": "2026-11-28",
+   "clock": "15:29:55",
+   "nLoaded": 51,
+   "supportClass": "supported",
+   "nEvents5": 11,
+   "nEvents10": 9,
+   "medianPairIntervalS": 0.9900000095367432,
+   "maxVSkewMs": 107.0,
+   "maxISkewMs": 179.0,
+   "nInverted": 0,
+   "canonicalClean": true,
+   "nEligibleDrives": 631,
+   "runnerUpOtherDay": {
+    "value": 42.8,
+    "drive": "2026-11-22_20-02-53.csv",
+    "marginMv": 0.2
+   }
+  },
+  "floor50": {
+   "value": 43.0,
+   "drive": "2026-11-28_15-25-13.csv",
+   "day": "2026-11-28",
+   "clock": "15:29:55",
+   "nLoaded": 51,
+   "supportClass": "supported",
+   "nEvents5": 11,
+   "nEvents10": 9,
+   "medianPairIntervalS": 0.9900000095367432,
+   "maxVSkewMs": 107.0,
+   "maxISkewMs": 179.0,
+   "nInverted": 0,
+   "canonicalClean": true,
+   "nEligibleDrives": 332,
+   "runnerUpOtherDay": {
+    "value": 42.0,
+    "drive": "2026-11-27_11-11-23.csv",
+    "marginMv": 1.0
+   }
+  },
+  "floor20EqualsFloor50": true
+ },
+ "singleSample": {
+  "value": 173.0,
+  "drive": "2026-12-02_07-40-12.csv",
+  "day": "2026-12-02",
+  "clock": "07:57:40",
+  "nLoaded": 3,
+  "supportClass": "thin",
+  "nEvents5": 3,
+  "nEvents10": 3,
+  "medianPairIntervalS": 359.8580000400543,
+  "maxVSkewMs": 60.0,
+  "maxISkewMs": 100.0,
+  "nInverted": 0,
+  "canonicalClean": true,
+  "nEligibleDrives": 827,
+  "runnerUpOtherDay": {
+   "value": 151.0,
+   "drive": "2026-11-28_15-25-13.csv",
+   "marginMv": 22.0
+  }
+ },
+ "supportClasses": {
+  "nDrives": 827,
+  "thin": 196,
+  "limited": 299,
+  "supported": 332
+ },
+ "pooled": {
+  "all": {
+   "nPairs": 95700,
+   "nDrives": 827,
+   "nDays": 159,
+   "p95": 28.0,
+   "median": 16.0,
+   "p95Interval": {
+    "ci95": [
+     27.0,
+     29.0
+    ],
+    "degenerate": false,
+    "nDays": 159
+   },
+   "medianInterval": {
+    "ci95": [
+     16.0,
+     16.0
+    ],
+    "degenerate": true,
+    "nDays": 159
+   }
+  },
+  "noInv": {
+   "nPairs": 93857,
+   "nDrives": 827,
+   "nDays": 159,
+   "p95": 28.0,
+   "median": 16.0,
+   "p95Interval": {
+    "ci95": [
+     27.0,
+     29.0
+    ],
+    "degenerate": false,
+    "nDays": 159
+   },
+   "medianInterval": {
+    "ci95": [
+     16.0,
+     17.0
+    ],
+    "degenerate": false,
+    "nDays": 159
+   }
+  },
+  "tight": {
+   "nPairs": 26748,
+   "nDrives": 787,
+   "nDays": 158,
+   "p95": 27.0,
+   "median": 17.0,
+   "p95Interval": {
+    "ci95": [
+     26.0,
+     28.0
+    ],
+    "degenerate": false,
+    "nDays": 158
+   },
+   "medianInterval": {
+    "ci95": [
+     16.0,
+     17.0
+    ],
+    "degenerate": false,
+    "nDays": 158
+   }
+  }
+ },
+ "inversion": {
+  "pooled": {
+   "estimate": 0.019258098223615464,
+   "ci95": [
+    0.017324674761210544,
+    0.021197299027019556
+   ],
+   "nDays": 159,
+   "nInverted": 1843,
+   "nLoadedPairs": 95700,
+   "nDrivesWithInversion": 354
+  },
+  "byCadence": {
+   "fast": {
+    "estimate": 0.018344115961018755,
+    "ci95": [
+     0.014610851603612744,
+     0.02185013296065323
+    ],
+    "nDays": 77,
+    "nLoadedPairs": 36633,
+    "nDrives": 402
+   },
+   "slow": {
+    "estimate": 0.01982494455448897,
+    "ci95": [
+     0.017603963676186447,
+     0.022195099117357307
+    ],
+    "nDays": 94,
+    "nLoadedPairs": 59067,
+    "nDrives": 425
+   }
+  }
+ },
+ "tightByStratum": {
+  "fast": {
+   "nTight": 13114,
+   "nLoaded": 36633
+  },
+  "slow": {
+   "nTight": 13634,
+   "nLoaded": 59067
+  }
+ },
+ "milestone": "M924",
+ "spec": "analyses/M924_spec.md Rev 2",
+ "stats": {
+  "cacheHits": 865,
+  "extracted": 13,
+  "noPairs": 13,
+  "noRawFile": 0
+ },
+ "extractorSourceHash": "6dfe94fe4a6995c0",
+ "seed": 42,
+ "draws": 4000,
+ "pandasVersion": "3.0.2",
+ "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db",
+ "toolSha256": "0721856f69e1bcfba06a7254226605c5aa8d00b6bf44e7103eb24b74d09b51df"
+}

@@ -887,6 +887,11 @@ RULES.append(Rule("M921b-archived-baseline-same", "regex", "M921b: the archived 
 # M923 (spec analyses/M923_spec.md Rev 2): the gradient sentences name what is compared (Sensor 1 minus the mean of the probes present; complete-set quantities from S.temperatureRecordComplete).
 RULES.append(Rule("M923-gradient-wording", "regex", "M923: the gap is Sensor 1 minus the mean of the probes present (up to four), not 'the hottest probe above the mean of the four pack sensors'; the complete-set quantities carry their own definition",
                   rx=r"\bhottest probe runs a median\b|\babove the mean of the four pack sensors\b|\brunning a small consistent \S+ above the pack mean\b", scope=("dom", "jsx")))
+# M924 (spec analyses/M924_spec.md Rev 2): the loaded-spread denominators name the drives each count covers (827 contribute loaded pairs; 865 is the union with low-current pairs).
+RULES.append(Rule("M924-loaded-spread-denominator", "regex", "M924: '95,700 paired samples, 865 drives' named the union of drives with loaded OR low-current pairs as the loaded pool; the loaded pairs come from the drives with loaded pairs (S.cellSpreadSupport.denominators)",
+                  rx=r"\bpaired samples \d+ drives pooled recomputation\b|\bpaired samples s eolbaselines nspreadfiles drives\b", scope=("dom", "jsx")))
+RULES.append(Rule("M924-pooled-baseline-drives", "regex", "M924: the pooled-baseline drive count says which pairs it covers (paired cell-voltage+current samples, of which N contribute loaded pairs)",
+                  rx=r"\bwith paired cell voltage current \d+ with all four pack sensors\b", scope=("dom",)))
 RULES.append(Rule("M921b-config-cold-start-note", "regex", "M921b: the SOH note states what the counter omits (a cold-start stress term), not that cold start is the dataset's named risk",
                   rx=r"\bdoes not yet reflect winter cold start driving\b|\bthe dataset s 1 named risk\b", scope=("config",)))
 

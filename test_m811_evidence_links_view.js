@@ -68,11 +68,11 @@ const PIN_OTHER = {
   "compare": "777bf1f5dfe62aec37d934676c2430cd0a7d6e6646395ac82cda11262ee107bf"
  },
  "records": {
-  "all": "ae0cf33466267b9f97dda5a48925e0f97637b6c97bc24efa08fbc041a9506177",
-  "warm": "0d65b3391402c6b3698fd6165c93c2258f9606156e91adeda0de563380a12ff2",
-  "shoulder": "0d65b3391402c6b3698fd6165c93c2258f9606156e91adeda0de563380a12ff2",
-  "cold": "0d65b3391402c6b3698fd6165c93c2258f9606156e91adeda0de563380a12ff2",
-  "compare": "cc31c781b416262dd40ac5b3755743a267cb3abdbb0b935a5d315df03d3f61b2"
+  "all": "8199ef661b3e152d0860e9c268f26a54cd8efca2d349cd45d8b96708a33cb709",
+  "warm": "831eea4fe4d652bfa4dfaebb4b9e66c82daa5e50b2f1c17d0106f4fd43b4c472",
+  "shoulder": "831eea4fe4d652bfa4dfaebb4b9e66c82daa5e50b2f1c17d0106f4fd43b4c472",
+  "cold": "831eea4fe4d652bfa4dfaebb4b9e66c82daa5e50b2f1c17d0106f4fd43b4c472",
+  "compare": "16db1406ff1aa6999d61feb0ab94562710728c8d4d57f432dcf1e6b44e6c753a"
  },
  "health": {
   "all": "a09b0e7a8357242b4da0c868ffb66ec5773f91a9183e8d265d4973c3c689e3b8",
@@ -90,11 +90,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "fdf0d0ffa317dffdb302e7760a2056d7849585c8cd08b1969a9475ff8a51af9b",
- "warm": "c3bf59089441b281320b6492a86d80653b08ef4fc708cb6aafed23ece7798a8f",
- "shoulder": "c3bf59089441b281320b6492a86d80653b08ef4fc708cb6aafed23ece7798a8f",
- "cold": "c3bf59089441b281320b6492a86d80653b08ef4fc708cb6aafed23ece7798a8f",
- "compare": "3f86441dd729bae1841a68e3d8bba048ccc99d5fe880c579e2b06bc611891415"
+ "all": "2bd50b7416df003b76f5a1786fa70a2473f5dddb9431d258086547c02c4723c4",
+ "warm": "f10c1711279b8651f6fec75ec85b51f4bfd6b33cd842e1b8c1b211bdd6fb44ce",
+ "shoulder": "f10c1711279b8651f6fec75ec85b51f4bfd6b33cd842e1b8c1b211bdd6fb44ce",
+ "cold": "f10c1711279b8651f6fec75ec85b51f4bfd6b33cd842e1b8c1b211bdd6fb44ce",
+ "compare": "14b0602ed2735b001821350a4641d3d20f72572f5d5bb942bc06f151cf379c85"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

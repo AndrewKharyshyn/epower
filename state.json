@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-20T20:24:35+00:00",
- "changelog_head": "## M923 (2026-12-20): M923: complete-set (all four probes) pack-probe temperature record as a labelled sensitivity beside the legacy pack-mean record",
+ "generated_utc": "2026-12-20T21:52:18+00:00",
+ "changelog_head": "## M924 (2026-12-20): M924: cell-spread support floors, load events, timing skew and inverted extrema, loaded-pair drive denominators (beside the legacy rows)",
  "drive_master": {
   "rows": 878,
   "cols": 190,
@@ -8,10 +8,10 @@
   "bytes": 931612
  },
  "summary_arrays": {
-  "top_level_keys": 252,
+  "top_level_keys": 253,
   "meta_totalDrives": 878,
   "meta_dateRange": "May 11 \u2013 Dec 14, 2026",
-  "md5": "20a70f1d2214cbd0e87655a8f755517e"
+  "md5": "f025c3ab8e887450230cf39a111b89e4"
  },
  "raw": {
   "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "ac6e8b6f",
+  "head": "a1e2fc55",
   "dirty": true
  },
  "python": "3.12.10"

@@ -31,6 +31,10 @@ def readings_of(arr):
     oc = dig(arr, ["powerFadeTemperatureSpecs", "decision", "outcome"])
     if oc:
         out["powerFadeTemperatureSpecs.decision"] = oc
+    for fl in ("floor20", "floor50"):                                     # M924: the floored per-drive p95 winner (a changed winner is a flag, not a failure)
+        rec = dig(arr, ["cellSpreadSupport", "records", fl])
+        if isinstance(rec, dict) and rec.get("drive"):
+            out["cellSpreadSupport." + fl + ".winner"] = rec["drive"]
     for k in ("W", "L"):                                                  # M833 spec section 6(b): the computed ladder id of the window sensitivities
         lid = dig(arr, ["powerFadeWindowSensitivity", "computed", k, "id"])
         if lid:
@@ -40,7 +44,19 @@ def readings_of(arr):
 
 def reading_flags(prev, cur):
     """A flag per name whose reading differs from the previous published block; a name absent in either is not a change. A move inside the seed-noise band is the reading 'withinSeedNoiseOfZero' on both sides, hence not a change."""
-    return ["powerFade: reading changed (%s: %s -> %s)" % (k, prev[k], cur[k]) for k in sorted(cur) if k in (prev or {}) and prev[k] != cur[k]]
+    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
+            for k in sorted(cur) if k in (prev or {}) and prev[k] != cur[k]]
+
+
+def cell_spread_margin_flags(arr, limit_mv=1.0):
+    """M924 (Director): a floored per-drive p95 winner within `limit_mv` of its runner-up on another day is a near-tie, flagged for review (the displayed ranking is then not resolved)."""
+    out = []
+    for fl in ("floor20", "floor50"):
+        rec = dig(arr, ["cellSpreadSupport", "records", fl])
+        ru = rec.get("runnerUpOtherDay") if isinstance(rec, dict) else None
+        if ru and isinstance(ru.get("marginMv"), (int, float)) and ru["marginMv"] < limit_mv:
+            out.append("cellSpreadSupport: %s winner within %s mV of the runner-up on another day (near-tie)" % (fl, ru["marginMv"]))
+    return out
 
 
 def _ok_entry(e):
@@ -95,6 +111,7 @@ def main():
     rep, flags = {}, []
     cur_readings = readings_of(arr)
     flags += reading_flags((hist[-1].get("readings") if hist else None) or {}, cur_readings)      # M723 C3
+    flags += cell_spread_margin_flags(arr)                                                         # M924
     for name, c in cur.items():
         r = {"value": c["value"], "ci": c["ci"]}
         if prev and name in prev and isinstance(c["value"], (int, float)) and isinstance(prev[name]["value"], (int, float)):
