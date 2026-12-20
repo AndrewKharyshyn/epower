@@ -109,7 +109,7 @@ def _head_arrays():
 
 # M930c (Director ruling, equivalence re-point): generator stems that read the column distance_source -> the payload keys they write. The list of stems is derived by a scan, an unmapped stem STOPs.
 DISTANCE_SOURCE_CONSUMERS = {"driving_mix": ["drivingMix"], "drive_odometer": [], "drive_odometer_rev": [], "replay_master": [], "m930c_footprint": []}
-DISTANCE_SOURCE_SKIP = {"distance_source", "rebind_acks", "ingest_core", "restamp_ingest", "master_equivalence"}
+DISTANCE_SOURCE_SKIP = {"distance_source", "distance_source_leaf_ack", "rebind_acks", "ingest_core", "restamp_ingest", "master_equivalence"}
 
 
 def consumer_keys():
