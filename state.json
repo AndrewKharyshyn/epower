@@ -1,17 +1,17 @@
 {
- "generated_utc": "2026-12-18T17:42:03+00:00",
- "changelog_head": "## M920 (2026-12-18): Checkpoint resume restored only 10 stages in chains over 100 stages (entry folders sorted as text): numeric order, regression test; release_check copies data_health.json",
+ "generated_utc": "2026-12-20T06:58:13+00:00",
+ "changelog_head": "## M930c (2026-12-20): M930c: distance_source backfill for 468 master rows (audit item 7), master re-anchor eb7eeecf",
  "drive_master": {
   "rows": 878,
   "cols": 190,
-  "md5": "91c147b1d7c31ab572375fdcc2f12bdc",
-  "bytes": 925996
+  "md5": "eb7eeecf78689b4a041193e5feb4f7f6",
+  "bytes": 931612
  },
  "summary_arrays": {
   "top_level_keys": 251,
   "meta_totalDrives": 878,
   "meta_dateRange": "May 11 \u2013 Dec 14, 2026",
-  "md5": "78482ef53d3585660883a16c17a1c0f8"
+  "md5": "9dfdc96cca76e4547a8848b6a2e5d805"
  },
  "raw": {
   "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "bb56fa20",
+  "head": "baabe2ab",
   "dirty": true
  },
  "python": "3.12.10"

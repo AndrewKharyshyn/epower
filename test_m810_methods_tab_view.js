@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M930c: fuel (milestone label M919 -> M930c in the GTR source note) and thermal (master hash string in the basis sentence, 91c147b1 -> eb7eeecf) pins re-pinned after the distance_source backfill and the pipeline run on the new master (analyses/M930c_spec.md); the HEAD-vs-current tab text difference is limited to those tokens; no other tab and no wording changed.
 // M930a: overview (combined) and thermal pins re-pinned after the cloud monthly cross-reference (aligned M739 comparison, first-row windows) and the refreshed cloud notes X1-X4 on the 878-drive master with window-intersected ambient coverage (analyses/M930_spec.md Rev 3); the HEAD-vs-current tab text difference is limited to the cloud monthly paragraph/table and the cloud cross-check notes; no other tab changed.
 // M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
 // M876: highway vs city re-pinned (speed-band legend now >= 60 km/h; the threshold of the start-ratio sentence is bound to the payload).
@@ -30,9 +31,9 @@ const PIN_COMBINED = {
 };
 const PIN_OTHER = {
  "charts": "c89c5eb141ea22069bb9bc846519a6b450128b9f203be21a33335494f536f991",
- "fuel": "78dac3c268302acb789941f50c1af1188f20aec75b152fb4dd356c3c97695e4f",
+ "fuel": "95195f246b6bd4ba652a5e522c411c75007bb358b9d4fbf8e62f267d2c5a9d40",
  "highway vs city": "2118a0d6d4ee49c54c2fae299c410958f8348fc9e77bc06d01868f434e7878f4",
- "thermal": "50bfa26fa5cd59901a20d84497af3ecbeac0682ff62e313d62505247fc6296d4",
+ "thermal": "926d0787a54f190680b0380de19257a4c7801353e425e936ae017aeba8b3bc53",
  "records": "406ca7ea81840e3a1bb7b7c0e718663691f3f411087e856336e0e5422f6fe225",
  "health": "f4d691fa8e8316433cb63246335f1a23728e9a4977590753be219fa49b0939dc",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"

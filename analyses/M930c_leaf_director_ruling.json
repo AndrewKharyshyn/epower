@@ -1,0 +1,24 @@
+{
+ "milestone": "M930c",
+ "date": "2026-12-20",
+ "role": "research-director (subagent, Opus), brief of the main session (leaf_guard stop after the distance_source backfill)",
+ "decision": "accept",
+ "scientific_meaning": "The lost leaf is the empty-string no-label bucket of observedMixDetail.repairedDistance.distanceSources (tools/driving_mix.py). It disappears because M930c labels exactly those rows: a relabelling inside a count, not a loss of data; the key is not bound in the jsx.",
+ "limits": [
+  "bucket sum is script-computed (875 on the current master), never a typed 878",
+  "the R5 path drivingMix.distanceSources is corrected to observedMixDetail.repairedDistance.distanceSources (same builder, tools/driving_mix.py); recorded in the spec addendum and the CHANGELOG"
+ ],
+ "conditions": [
+  "acknowledgement lists exactly one leaf with previous read from git HEAD, plus ruling and the live master MD5; rule has maxCount 1, exact pathTemplate, no matchPrefix",
+  "the writer asserts and records: new sum == HEAD sum; new odo_endpoint == HEAD odo_endpoint + HEAD empty bucket; trip_meter unchanged; no other keys",
+  "the writer asserts siblings nDrives, km and pctOfAllValidKm are byte-equal to HEAD (leaf_guard does not catch value changes)",
+  "any other lost leaf still stops",
+  "the item 7 blind audit payload leaf-diff scope includes this path"
+ ],
+ "wording": [
+  "relabelled: unlabelled rows now carry distance_source=odo_endpoint (inferred from the M930c rule)",
+  "never corrected or measured"
+ ],
+ "needs_andrii_signoff": false,
+ "recordedBy": "main session, from the Director hand-back of 2026-12-20"
+}

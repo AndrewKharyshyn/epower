@@ -1,0 +1,26 @@
+{
+ "ruling": "analyses/M930c_leaf_director_ruling.json",
+ "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "cause": {
+  "source": "analyses/M930c_distance_source.json",
+  "wording": "relabelled: unlabelled rows now carry distance_source=odo_endpoint (inferred from the M930c rule)"
+ },
+ "leaves": {
+  "observedMixDetail/repairedDistance/distanceSources/": {
+   "previous": 468
+  }
+ },
+ "checked": {
+  "bucketSum": 875,
+  "headBuckets": {
+   "": 468,
+   "odo_endpoint": 406,
+   "trip_meter": 1
+  },
+  "newBuckets": {
+   "odo_endpoint": 874,
+   "trip_meter": 1
+  }
+ },
+ "note": "written by tools/distance_source_leaf_ack.py; exact path and previous value, valid for this master only"
+}

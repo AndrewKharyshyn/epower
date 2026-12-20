@@ -1,13 +1,9 @@
 {
- "nPreviousLeaves": 505924,
- "nLost": 3,
+ "nPreviousLeaves": 506217,
+ "nLost": 0,
  "expectedByRule": {},
- "nUnexpected": 3,
- "unexpected": [
-  "determinism/harness",
-  "determinism/scopeLabel",
-  "determinism/releaseTest"
- ],
+ "nUnexpected": 0,
+ "unexpected": [],
  "previous": "git:HEAD",
  "rules": [
   "stamp-reissue-notes",
@@ -174,6 +170,7 @@
   "m913-stamp-carried-to-computed-carriedForward-count",
   "m913-stamp-carried-to-computed-basisNDrives-count",
   "m919-records-soc-rawExtremum",
-  "m919-records-soc-excludedNote"
+  "m919-records-soc-excludedNote",
+  "m930c-distance-source-bucket"
  ]
 }
