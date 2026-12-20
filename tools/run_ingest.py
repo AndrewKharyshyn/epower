@@ -122,13 +122,15 @@ def main():
     ap.add_argument("--continue-on-gate-failure", action="store_true", help="M722: with --collect-stops: a plain gate failure of a stage outside COLLECT_HARD_STOPS is recorded (runs/<ts>/gate_failures.json) and the pass goes on to the next stage (default unchanged: the first plain failure ends the pass); result collect_done_with_gate_failures, exit code 7; still never commits")
     ap.add_argument("--record-normalised", action="store_true", help="M610b pilot: record in status.json, per stage, the normalised hash of every declared output (tools/state_hash.py normalised_sha: pre-registered run-time stamp leaves dropped) so tools/collect_pass_compare.py can compare a collect pass with the real run; slower, never needed for an ordinary run")
     ap.add_argument("--recover", action="store_true", help="M416: roll back an interrupted or kept release from its journal, then exit")
+    ap.add_argument("--keep-code-edits", action="store_true", help="M929: with --recover, keep code files edited after the snapshot (default: stop and list them)")
+    ap.add_argument("--discard-code-edits", action="store_true", help="M929: with --recover, restore the snapshot over code files edited after it")
     a = ap.parse_args()
     a.resume = not a.fresh                      # M609: resume is the default for a full journaled run (chain keys decide validity; an empty or invalid chain just runs every stage)
     explicit_resume = "--resume" in sys.argv
     import release_journal as RJ
     if a.recover:
         try:
-            rep_ = RJ.Journal.recover(ROOT)
+            rep_ = RJ.Journal.recover(ROOT, code_edits="keep" if a.keep_code_edits else "discard" if a.discard_code_edits else None)
         except RJ.ReleaseError as ex:
             print(json.dumps({"error": str(ex)}), file=sys.stderr)
             return 4

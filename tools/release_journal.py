@@ -46,6 +46,25 @@ def is_ack_input(rel):
     """M575/M609: gate acknowledgements, Director rulings and the leaf-guard rule list are human inputs, not run outputs: consulted only by the stage that stops on them."""
     return rel in _ack_files() or (rel.startswith("analyses/") and re.search(r"(_ack|_ruling|_director_ruling)[^/]*\.json$", rel) is not None)
 LOCK = os.path.join("runs", ".release.lock")
+# M929 (D5): code edits made while a journal is open (after its snapshot) are a person's work, not run output: a rollback / recovery must not silently restore the snapshot over them.
+CODE_SUFFIX = (".py", ".js", ".jsx", ".sh", ".yml", ".yaml")
+CODE_PREFIX = ("docs/", "tests/")
+CI_YML = ".github/workflows/ci.yml"
+_ANCHOR_RX = re.compile(r"(--expect-master-md5\s+)[0-9a-f]{32}")
+
+
+def is_code_like(rel):
+    return rel.endswith(CODE_SUFFIX) or rel.startswith(CODE_PREFIX)
+
+
+def _declared_outputs(root):
+    """Union of the declared outputs of every stage in tools/ingest_stages.json (a stage writes these; they are run output, never an edit); empty when the file is unreadable."""
+    try:
+        d = json.load(open(os.path.join(root, "tools", "ingest_stages.json"), encoding="utf-8"))
+        stages = d["stages"] if isinstance(d, dict) else d
+        return {o for s in stages for o in (s.get("outputs") or [])}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return set()
 
 
 class ReleaseError(RuntimeError):
@@ -196,6 +215,30 @@ class Journal:
     def _drop_copies(self):
         shutil.rmtree(self.files_dir, ignore_errors=True)
 
+    def _anchor_only(self, rel):
+        """True when the only difference between the working file and its snapshot copy is the 32-hex master anchor of ci.yml (the stage ci_anchor rewrites it: a run write, not an edit)."""
+        try:
+            a = open(os.path.join(self.root, rel), encoding="utf-8", newline="").read()
+            b = open(os.path.join(self.files_dir, rel), encoding="utf-8", newline="").read()
+        except OSError:
+            return False
+        return _ANCHOR_RX.sub(r"\g<1>X", a) == _ANCHOR_RX.sub(r"\g<1>X", b)
+
+    def code_edits(self, now=None, snap=None):
+        """Code-like files changed, created or deleted since the snapshot that are NOT declared stage outputs (and not the ci.yml anchor alone): edits made by a person while the journal was open."""
+        snap = snap if snap is not None else self.data["snapshot"]
+        now = now if now is not None else tree(self.root)
+        changed, created, deleted = self._diff(now, snap)
+        declared = _declared_outputs(self.root)
+        out = []
+        for rel in changed + created + deleted:
+            if not is_code_like(rel) or rel in declared:
+                continue
+            if rel == CI_YML and rel in changed and self._anchor_only(rel):
+                continue
+            out.append(rel)
+        return sorted(out)
+
     # ---------------------------------------------------------------- commit
     def commit(self, declared_outputs=()):
         snap = self.data["snapshot"]
@@ -211,11 +254,21 @@ class Journal:
         return self.data
 
     # ---------------------------------------------------------------- rollback
-    def rollback(self, reason, keep_copies=False):
-        """Restore the snapshot. Returns the report; state 'rolled_back' only if the re-hashed tree equals the snapshot."""
+    def rollback(self, reason, keep_copies=False, code_edits="keep"):
+        """Restore the snapshot. Returns the report; state 'rolled_back' only if the re-hashed tree equals the snapshot.
+        M929 (D5): code_edits "keep" (default: the automatic rollback after a failed stage) leaves code edits made after the snapshot in place and reports them (restored.keptCodeEdits); "discard" restores
+        them like any other file; "stop" raises ReleaseError (listing them) before anything is touched."""
         snap = self.data["snapshot"]
         now = tree(self.root)
         changed, created, deleted = self._diff(now, snap)
+        edits = self.code_edits(now, snap)
+        if edits and code_edits == "stop":
+            raise ReleaseError("code files were edited after the snapshot of run %s and a recovery would revert them: %s%s; rerun with --keep-code-edits (keep them) or --discard-code-edits (restore the snapshot)"
+                               % (self.data.get("run"), ", ".join(edits[:20]), " ..." if len(edits) > 20 else ""))
+        kept_code = set(edits) if code_edits == "keep" else set()
+        changed = [r for r in changed if r not in kept_code]
+        created = [r for r in created if r not in kept_code]
+        deleted = [r for r in deleted if r not in kept_code]
         errors = []
         for rel in changed + deleted:
             if rel in self.data.get("uncopiedLargeFiles", []):
@@ -234,10 +287,10 @@ class Journal:
             except OSError as ex:
                 errors.append("remove %s: %r" % (rel, ex))
         after = tree(self.root)
-        mism = sorted(r for r in set(after) | set(snap) if r not in kept_inputs and after.get(r, [None, None])[1] != snap.get(r, [None, None])[1])
+        mism = sorted(r for r in set(after) | set(snap) if r not in kept_inputs and r not in kept_code and after.get(r, [None, None])[1] != snap.get(r, [None, None])[1])
         ok = not errors and not mism
         self.data.update(state="rolled_back" if ok else "rollback_failed", rolledBackAt=_now(), reason=str(reason)[:500],
-                         restored={"changed": changed, "created": created, "deleted": deleted, "keptAckInputs": kept_inputs}, rollbackErrors=errors[:20], rollbackMismatches=mism[:50],
+                         restored={"changed": changed, "created": created, "deleted": deleted, "keptAckInputs": kept_inputs, "keptCodeEdits": sorted(kept_code)}, rollbackErrors=errors[:20], rollbackMismatches=mism[:50],
                          rawAdded=sorted(set(raw_listing(self.root)) - set(self.data.get("rawListing", []))))
         self._write()
         if ok:
@@ -254,7 +307,8 @@ class Journal:
 
     # ---------------------------------------------------------------- recovery of an interrupted run
     @staticmethod
-    def recover(root):
+    def recover(root, code_edits=None):
+        """M929 (D5): code_edits None = stop (ReleaseError) when code files were edited after the snapshot; "keep" / "discard" as in rollback."""
         reports = []
         for name, d in Journal.open_journals(root):
             j = Journal(root, os.path.join(root, "runs", name))
@@ -263,7 +317,7 @@ class Journal:
                 raise ReleaseError("run %s is still running (pid %s)" % (name, d.get("pid")))
             if not os.path.isdir(j.files_dir):
                 raise ReleaseError("journal %s has no snapshot copies (cannot roll back)" % name)
-            rep = j.rollback("recovery of an interrupted or kept release")
+            rep = j.rollback("recovery of an interrupted or kept release", code_edits=code_edits or "stop")
             reports.append({"run": name, "state": rep["state"], "restored": {k: len(v) for k, v in rep["restored"].items()}, "mismatches": rep["rollbackMismatches"][:10]})
         lp = os.path.join(root, LOCK)
         if os.path.exists(lp) and all(r["state"] == "rolled_back" for r in reports):
@@ -278,8 +332,9 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     if "--recover" in argv:
+        mode = "keep" if "--keep-code-edits" in argv else "discard" if "--discard-code-edits" in argv else None
         try:
-            rep = Journal.recover(root)
+            rep = Journal.recover(root, code_edits=mode)
         except ReleaseError as ex:
             print(json.dumps({"error": str(ex)})); return 4
         print(json.dumps({"recovered": rep}, indent=1)); return 0 if all(r["state"] == "rolled_back" for r in rep) else 4

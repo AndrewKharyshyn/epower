@@ -67,7 +67,7 @@ def main():
         assert open(ci, encoding="utf-8").read() == "run: verify --expect-master-md5 " + "0" * 32 + "\n# t1\n", "rolled back"
         T.write(ci, "run: verify --expect-master-md5 " + "0" * 32 + "\n# t1\n# a new test line\n")
         rc, st, _ = T.run(root, L("10"))
-        assert rc == 1 and T.executed(L("10")) == ["b", "c"] and st["checkpoint"]["restoredStages"] == 1, (T.executed(L("10")), st["checkpoint"])
+        assert rc == 1 and T.executed(L("10")) == ["b", "c"] and st["checkpoint"]["restoredStages"] == 2 and st["checkpoint"]["lastRestored"] == "ci_anchor", (T.executed(L("10")), st["checkpoint"])   # M929 (D4): the anchor stage key covers only the anchor line, so a new test line restores a AND ci_anchor (before: only a); ci_anchor still re-executes (rerun_on_resume) and c has no checkpoint (it failed in run 9)
         T.write(os.path.join(root, "tools", "c_flag.txt"), "OK")        # data change: whole chain invalid, fine; now a green run keeps the user's edit and sets the anchor
         rc, st, _ = T.run(root, L("10b"))
         assert rc == 0 and "# a new test line" in open(ci, encoding="utf-8").read() and "1" * 32 in open(ci, encoding="utf-8").read()
