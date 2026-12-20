@@ -117,6 +117,8 @@ jobs:
           python tests/synthetic/test_m929b_stamped_regex.py
           python tests/synthetic/test_m929b_stamp_carry_audit.py
           python tests/synthetic/test_m929b_preflight_soc_flag.py
+          python tests/synthetic/test_m929c_trace_reads.py
+          python tests/synthetic/test_m929c_acceptance_matrix.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
           python tests/synthetic/test_ingest_tooling_m828.py
