@@ -156,4 +156,10 @@ assert _r936[1].hits("the excess is caused by the fuel-rate channel family")
 assert _r936[2].hits("the excess is explained away by the channel family")
 for _k in _r936:
     assert not _k.hits("family and date are not separable by this comparison; the channel family moves with the date")
+# M937: the old ledger artifact claims are detected, the replacement wording is not
+_r937 = [_r[k] for k in ("M937-ledger-load-artifact", "M937-ledger-coolstart-artifact")]
+assert _r937[0].hits("a load/temperature artifact of the deep SoC swing, not divergence.")
+assert _r937[1].hits("a cool-start/low-pack-T artifact (M25 R is strongly T-dependent), not divergence.")
+for _k in _r937:
+    assert not _k.hits("these two values do not identify the cause of the raw spread; consistent with a cool start / low pack temperature; one drive does not separate temperature from other causes")
 print("OK language_gate: normalisation, plural/stripped/ctx/negation rules, payload-values-only, jsx comments WARN, %d legacy phrases still detectable" % len(phrases))

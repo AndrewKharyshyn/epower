@@ -910,6 +910,8 @@ RULES.append(Rule("M935-cell-spread-artifact", "phrase", "M935 (M924 C9 follow-u
 RULES.append(Rule("M936-family-explains", "phrase", "M936: the fuel-rate channel family is not identified as the cause of the later-set excess (family and date are collinear); no attribution wording", phrase="explained by the channel family"))
 RULES.append(Rule("M936-family-causes", "phrase", "M936: the fuel-rate channel family is not identified as the cause of the later-set excess (family and date are collinear); no attribution wording", phrase="caused by the fuel-rate channel family"))
 RULES.append(Rule("M936-family-explained-away", "phrase", "M936: the later-set excess is not explained away by the channel family (family and date are collinear)", phrase="explained away by the channel family"))
+RULES.append(Rule("M937-ledger-load-artifact", "phrase", "M937 (M935 leftover): the cause of a high loaded cell spread is not identified by the ledger values; no artifact-not-divergence claim", phrase="a load/temperature artifact of the deep SoC swing, not divergence"))
+RULES.append(Rule("M937-ledger-coolstart-artifact", "phrase", "M937 (M935 leftover): one drive does not separate a cool start from other causes of a high pack-resistance proxy; no artifact-not-divergence claim", phrase="a cool-start/low-pack-T artifact (M25 R is strongly T-dependent), not divergence"))
 RULES.append(Rule("M921b-config-cold-start-note", "regex", "M921b: the SOH note states what the counter omits (a cold-start stress term), not that cold start is the dataset's named risk",
                   rx=r"\bdoes not yet reflect winter cold start driving\b|\bthe dataset s 1 named risk\b", scope=("config",)))
 
