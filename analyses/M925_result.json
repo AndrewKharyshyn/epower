@@ -1,0 +1,2561 @@
+{
+ "populations": {
+  "drives": 878,
+  "withFrame": 864,
+  "eligibleBand": 121
+ },
+ "noFrameDrives": [
+  {
+   "file": "20260511_185709.csv",
+   "day": "2026-05-11",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260512_111617.csv",
+   "day": "2026-05-12",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260512_195020.csv",
+   "day": "2026-05-12",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260512_215542.csv",
+   "day": "2026-05-12",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260513_180335.csv",
+   "day": "2026-05-13",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260513_224232.csv",
+   "day": "2026-05-13",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260514_080426.csv",
+   "day": "2026-05-14",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260514_093059.csv",
+   "day": "2026-05-14",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260514_094436.csv",
+   "day": "2026-05-14",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260515_074031.csv",
+   "day": "2026-05-15",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260813_145651.csv",
+   "day": "2026-08-13",
+   "cadence": "slow",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260813_150341.csv",
+   "day": "2026-08-13",
+   "cadence": "slow",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260816_124817.csv",
+   "day": "2026-08-16",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  },
+  {
+   "file": "20260816_144003.csv",
+   "day": "2026-08-16",
+   "cadence": "unknown",
+   "reason": "no usable current + voltage frame (fewer than three current samples with a voltage, or no current series)"
+  }
+ ],
+ "fuelChannel": {
+  "maxLph": 42.40000063180924,
+  "maxDrive": "2026-10-17_16-05-39.csv",
+  "nDrivesWithFuelSeries": 648,
+  "note": "app-calculated fuel rate, read as logged; not range-gated beyond >= 0 (M919 / roadmap 5c)"
+ },
+ "reproduction": {
+  "R1_master": {
+   "nCompared": 864,
+   "nMismatch": 0,
+   "mismatchShare": 0.0,
+   "stopForDirector": false,
+   "examples": []
+  },
+  "R2_shares": {
+   "pooledJointPct": 50.34,
+   "payloadPooled": 50.34,
+   "perDriveMeanPct": 48.49,
+   "payloadPerDriveMean": 48.49,
+   "pooledDead5APct": 37.53,
+   "payloadDead5APooled": 37.53,
+   "ok": true,
+   "stopForDirector": false
+  },
+  "R3_capped130": {
+   "nCompared": 864,
+   "nMismatch": 0,
+   "examples": []
+  }
+ },
+ "regions": {
+  "0-20": {
+   "nDrives": 816,
+   "nDays": 161,
+   "seconds": 342993.811,
+   "rpmSeconds": {
+    "rotating": 74294.731,
+    "stopped": 268687.235,
+    "unknown": 11.844999999999999
+   },
+   "tau": {
+    "0": {
+     "joint": {
+      "pooled": {
+       "est": 0.04506578108489544,
+       "nDrives": 816,
+       "nDays": 161,
+       "ci95": [
+        0.03644123032106394,
+        0.05467034276536119
+       ]
+      },
+      "perDriveMean": {
+       "est": 4.05066122837532,
+       "nDrives": 816,
+       "nDays": 161,
+       "ci95": [
+        3.407057210287948,
+        4.757958502188026
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.20805356977468567,
+       "nDrives": 726,
+       "nDays": 160,
+       "ci95": [
+        0.1856262812098698,
+        0.22954579408092082
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 10.889074307908894,
+      "stopped": 183.50694313380907,
+      "unknown": 0.002631371809999847
+     },
+     "ePlusRotatingShareOfDischarge": 0.05601414605692021,
+     "eMinusKwh": {
+      "rotating": 103.34484039385978,
+      "stopped": 25.33693144134772,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 160,
+      "seconds": 15457.284,
+      "p50": {
+       "est": 1.2,
+       "ci95": [
+        1.0,
+        1.4
+       ]
+      },
+      "p90": {
+       "est": 6.2,
+       "ci95": [
+        5.6,
+        7.0
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 11493.175,
+       "ePlusKwh": 5.930459110641846
+      },
+      "zero": {
+       "seconds": 2175.161,
+       "ePlusKwh": 3.213624330764009
+      },
+      "notAligned": {
+       "seconds": 2.3259999999999996,
+       "ePlusKwh": 0.00691664358999998
+      },
+      "uninstrumented": {
+       "seconds": 1757.89,
+       "ePlusKwh": 1.7096567235391513
+      },
+      "constantFlow": {
+       "seconds": 28.732,
+       "ePlusKwh": 0.028417499373888575
+      }
+     }
+    },
+    "5": {
+     "joint": {
+      "pooled": {
+       "est": 0.015296363467036434,
+       "nDrives": 816,
+       "nDays": 161,
+       "ci95": [
+        0.013484453924810036,
+        0.01723947492749417
+       ]
+      },
+      "perDriveMean": {
+       "est": 1.613934535741158,
+       "nDrives": 816,
+       "nDays": 161,
+       "ci95": [
+        1.4387096714060044,
+        1.793031120738953
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.07061817075560849,
+       "nDrives": 726,
+       "nDays": 160,
+       "ci95": [
+        0.06467805955492098,
+        0.07729142206134672
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 8.802238576415375,
+      "stopped": 143.2985017040544,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.057871109372540065,
+     "eMinusKwh": {
+      "rotating": 100.63158104971147,
+      "stopped": 22.34606029508457,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 157,
+      "seconds": 5246.558,
+      "p50": {
+       "est": 4.2,
+       "ci95": [
+        4.1,
+        4.4
+       ]
+      },
+      "p90": {
+       "est": 12.3,
+       "ci95": [
+        11.4,
+        13.8
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 2726.02,
+       "ePlusKwh": 4.238750864615257
+      },
+      "zero": {
+       "seconds": 1579.746,
+       "ePlusKwh": 3.0564767682323475
+      },
+      "notAligned": {
+       "seconds": 1.186,
+       "ePlusKwh": 0.006537141073333324
+      },
+      "uninstrumented": {
+       "seconds": 916.941,
+       "ePlusKwh": 1.4730433730017978
+      },
+      "constantFlow": {
+       "seconds": 22.665000000000003,
+       "ePlusKwh": 0.027430429492638648
+      }
+     }
+    },
+    "10": {
+     "joint": {
+      "pooled": {
+       "est": 0.00879875059903049,
+       "nDrives": 816,
+       "nDays": 161,
+       "ci95": [
+        0.0077928693674566745,
+        0.009859387377280595
+       ]
+      },
+      "perDriveMean": {
+       "est": 0.954347128125756,
+       "nDrives": 816,
+       "nDays": 161,
+       "ci95": [
+        0.8538478993492435,
+        1.0616457082606838
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.04062087525426265,
+       "nDrives": 726,
+       "nDays": 160,
+       "ci95": [
+        0.03717132494346911,
+        0.04453955790227571
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 7.1905189816459485,
+      "stopped": 105.52520899448203,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.06379339521427592,
+     "eMinusKwh": {
+      "rotating": 93.29204278504307,
+      "stopped": 16.790732947750904,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 155,
+      "seconds": 3017.9170000000004,
+      "p50": {
+       "est": 6.4,
+       "ci95": [
+        6.1,
+        6.6
+       ]
+      },
+      "p90": {
+       "est": 16.7,
+       "ci95": [
+        15.5,
+        17.7
+       ]
+      }
+     }
+    }
+   }
+  },
+  "20-40": {
+   "nDrives": 589,
+   "nDays": 152,
+   "seconds": 181918.775,
+   "rpmSeconds": {
+    "rotating": 55557.469,
+    "stopped": 126356.306,
+    "unknown": 5.0
+   },
+   "tau": {
+    "0": {
+     "joint": {
+      "pooled": {
+       "est": 0.07625879187016293,
+       "nDrives": 589,
+       "nDays": 152,
+       "ci95": [
+        0.06839261935504393,
+        0.08459438340397923
+       ]
+      },
+      "perDriveMean": {
+       "est": 8.694438173653877,
+       "nDrives": 589,
+       "nDays": 152,
+       "ci95": [
+        7.905336827460229,
+        9.499521618783923
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.24970370770489922,
+       "nDrives": 576,
+       "nDays": 152,
+       "ci95": [
+        0.23437277065145892,
+        0.2646602869642123
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 29.964534102795724,
+      "stopped": 223.20770333097133,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.11835631902820629,
+     "eMinusKwh": {
+      "rotating": 157.4991023417899,
+      "stopped": 87.90534714557059,
+      "unknown": 0.006109493055555602
+     },
+     "power": {
+      "nDays": 151,
+      "seconds": 13872.906,
+      "p50": {
+       "est": 4.7,
+       "ci95": [
+        4.4,
+        5.0
+       ]
+      },
+      "p90": {
+       "est": 20.0,
+       "ci95": [
+        17.7,
+        22.3
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 8351.539999999999,
+       "ePlusKwh": 14.889930682133272
+      },
+      "zero": {
+       "seconds": 2483.207,
+       "ePlusKwh": 6.047902361994701
+      },
+      "notAligned": {
+       "seconds": 30.432000000000002,
+       "ePlusKwh": 0.08558789830777755
+      },
+      "uninstrumented": {
+       "seconds": 2950.555,
+       "ePlusKwh": 8.880865415639834
+      },
+      "constantFlow": {
+       "seconds": 57.172,
+       "ePlusKwh": 0.06024774472013845
+      }
+     }
+    },
+    "5": {
+     "joint": {
+      "pooled": {
+       "est": 0.06016467514141958,
+       "nDrives": 589,
+       "nDays": 152,
+       "ci95": [
+        0.054327303173191475,
+        0.06638636333147269
+       ]
+      },
+      "perDriveMean": {
+       "est": 6.875041382781296,
+       "nDrives": 589,
+       "nDays": 152,
+       "ci95": [
+        6.288967391765837,
+        7.476008690616241
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.19700472676320085,
+       "nDrives": 576,
+       "nDays": 152,
+       "ci95": [
+        0.18490626579262912,
+        0.20910036990930608
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 29.228495799303666,
+      "stopped": 220.59169674087363,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.11699813174470673,
+     "eMinusKwh": {
+      "rotating": 156.56912274502182,
+      "stopped": 86.2741723029736,
+      "unknown": 0.006109493055555602
+     },
+     "power": {
+      "nDays": 151,
+      "seconds": 10945.084,
+      "p50": {
+       "est": 6.0,
+       "ci95": [
+        5.7,
+        6.4
+       ]
+      },
+      "p90": {
+       "est": 22.7,
+       "ci95": [
+        20.3,
+        24.5
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 6223.086,
+       "ePlusKwh": 14.352612394693566
+      },
+      "zero": {
+       "seconds": 2174.817,
+       "ePlusKwh": 5.964419100195677
+      },
+      "notAligned": {
+       "seconds": 27.731,
+       "ePlusKwh": 0.0846604032561109
+      },
+      "uninstrumented": {
+       "seconds": 2468.9519999999998,
+       "ePlusKwh": 8.767548175405395
+      },
+      "constantFlow": {
+       "seconds": 50.498,
+       "ePlusKwh": 0.059255725752916266
+      }
+     }
+    },
+    "10": {
+     "joint": {
+      "pooled": {
+       "est": 0.04571202724952386,
+       "nDrives": 589,
+       "nDays": 152,
+       "ci95": [
+        0.04149449357764688,
+        0.05014129980207373
+       ]
+      },
+      "perDriveMean": {
+       "est": 5.218150255287746,
+       "nDrives": 589,
+       "nDays": 152,
+       "ci95": [
+        4.773197584359001,
+        5.668586000952419
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.1496806127003374,
+       "nDrives": 576,
+       "nDays": 152,
+       "ci95": [
+        0.13957606932635014,
+        0.1599257683989652
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 27.235874815036045,
+      "stopped": 212.86399427872257,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.11343560876495304,
+     "eMinusKwh": {
+      "rotating": 154.0941347740651,
+      "stopped": 82.57149604309078,
+      "unknown": 0.006109493055555602
+     },
+     "power": {
+      "nDays": 150,
+      "seconds": 8315.876,
+      "p50": {
+       "est": 7.7,
+       "ci95": [
+        7.2,
+        8.4
+       ]
+      },
+      "p90": {
+       "est": 25.1,
+       "ci95": [
+        23.4,
+        27.2
+       ]
+      }
+     }
+    }
+   }
+  },
+  "40-60": {
+   "nDrives": 280,
+   "nDays": 119,
+   "seconds": 131398.884,
+   "rpmSeconds": {
+    "rotating": 57289.798,
+    "stopped": 74109.086,
+    "unknown": 0.0
+   },
+   "tau": {
+    "0": {
+     "joint": {
+      "pooled": {
+       "est": 0.13169131634329556,
+       "nDrives": 280,
+       "nDays": 119,
+       "ci95": [
+        0.12033630912730327,
+        0.1422503203560228
+       ]
+      },
+      "perDriveMean": {
+       "est": 13.002118828620038,
+       "nDrives": 280,
+       "nDays": 119,
+       "ci95": [
+        11.957026768896466,
+        14.058852838730889
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.3020449120801577,
+       "nDrives": 280,
+       "nDays": 119,
+       "ci95": [
+        0.27859568780030214,
+        0.32375585054923556
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 50.15972244080249,
+      "stopped": 147.46302014263168,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.25381553653737804,
+     "eMinusKwh": {
+      "rotating": 145.33660137661076,
+      "stopped": 86.24101222415368,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 119,
+      "seconds": 17304.092,
+      "p50": {
+       "est": 7.7,
+       "ci95": [
+        7.1,
+        8.3
+       ]
+      },
+      "p90": {
+       "est": 23.5,
+       "ci95": [
+        22.6,
+        24.3
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 6023.933,
+       "ePlusKwh": 14.759872206382733
+      },
+      "zero": {
+       "seconds": 869.02,
+       "ePlusKwh": 4.283193199597077
+      },
+      "notAligned": {
+       "seconds": 54.20200000000001,
+       "ePlusKwh": 0.16031621932444384
+      },
+      "uninstrumented": {
+       "seconds": 10356.937,
+       "ePlusKwh": 30.956340815498237
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "5": {
+     "joint": {
+      "pooled": {
+       "est": 0.11266326280214069,
+       "nDrives": 280,
+       "nDays": 119,
+       "ci95": [
+        0.10178687060476088,
+        0.12280259671991181
+       ]
+      },
+      "perDriveMean": {
+       "est": 11.025197820281571,
+       "nDrives": 280,
+       "nDays": 119,
+       "ci95": [
+        10.098983145474685,
+        11.956341607510764
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.2584024995165805,
+       "nDrives": 280,
+       "nDays": 119,
+       "ci95": [
+        0.23516828969309794,
+        0.2796294178162091
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 49.54111686697182,
+      "stopped": 146.3136101192249,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.2529482827874935,
+     "eMinusKwh": {
+      "rotating": 144.61544301650628,
+      "stopped": 85.42859369843866,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 119,
+      "seconds": 14803.827,
+      "p50": {
+       "est": 9.4,
+       "ci95": [
+        8.8,
+        9.9
+       ]
+      },
+      "p90": {
+       "est": 24.8,
+       "ci95": [
+        23.9,
+        25.7
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 4862.061,
+       "ePlusKwh": 14.473746681223714
+      },
+      "zero": {
+       "seconds": 822.833,
+       "ePlusKwh": 4.269094773491105
+      },
+      "notAligned": {
+       "seconds": 44.625,
+       "ePlusKwh": 0.1568951051927773
+      },
+      "uninstrumented": {
+       "seconds": 9074.308,
+       "ePlusKwh": 30.64138030706422
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "10": {
+     "joint": {
+      "pooled": {
+       "est": 0.09709548979122228,
+       "nDrives": 280,
+       "nDays": 119,
+       "ci95": [
+        0.08716494255918272,
+        0.10661291984414699
+       ]
+      },
+      "perDriveMean": {
+       "est": 9.441997321775846,
+       "nDrives": 280,
+       "nDays": 119,
+       "ci95": [
+        8.624925518689148,
+        10.25674457677439
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.22269652617731342,
+       "nDrives": 280,
+       "nDays": 119,
+       "ci95": [
+        0.20060010540249795,
+        0.24281147264894778
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 48.0034879146342,
+      "stopped": 143.03524931304744,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.2512761998495793,
+     "eMinusKwh": {
+      "rotating": 142.450712672255,
+      "stopped": 83.46920460921503,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 119,
+      "seconds": 12758.238999999998,
+      "p50": {
+       "est": 11.0,
+       "ci95": [
+        10.4,
+        11.5
+       ]
+      },
+      "p90": {
+       "est": 25.9,
+       "ci95": [
+        25.1,
+        26.9
+       ]
+      }
+     }
+    }
+   }
+  },
+  "60-80": {
+   "nDrives": 182,
+   "nDays": 81,
+   "seconds": 141058.368,
+   "rpmSeconds": {
+    "rotating": 77961.568,
+    "stopped": 63096.8,
+    "unknown": 0.0
+   },
+   "tau": {
+    "0": {
+     "joint": {
+      "pooled": {
+       "est": 0.17238581691232951,
+       "nDrives": 182,
+       "nDays": 81,
+       "ci95": [
+        0.1581693362725811,
+        0.18477465245365893
+       ]
+      },
+      "perDriveMean": {
+       "est": 16.50837444659308,
+       "nDrives": 182,
+       "nDays": 81,
+       "ci95": [
+        14.880334279328679,
+        18.30246148850615
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.3119031931220265,
+       "nDrives": 182,
+       "nDays": 81,
+       "ci95": [
+        0.286628334485163,
+        0.3337153300016611
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 63.56146338755618,
+      "stopped": 134.30795533310626,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.32122934306128226,
+     "eMinusKwh": {
+      "rotating": 167.15513924146686,
+      "stopped": 71.97238010689723,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 81,
+      "seconds": 24316.462000000003,
+      "p50": {
+       "est": 7.2,
+       "ci95": [
+        6.6,
+        7.7
+       ]
+      },
+      "p90": {
+       "est": 20.3,
+       "ci95": [
+        19.6,
+        20.9
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 7206.881,
+       "ePlusKwh": 15.623392682868419
+      },
+      "zero": {
+       "seconds": 769.243,
+       "ePlusKwh": 3.6354520666120775
+      },
+      "notAligned": {
+       "seconds": 35.32200000000001,
+       "ePlusKwh": 0.07564512983680512
+      },
+      "uninstrumented": {
+       "seconds": 16305.016,
+       "ePlusKwh": 44.22697350823888
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "5": {
+     "joint": {
+      "pooled": {
+       "est": 0.1462088729113894,
+       "nDrives": 182,
+       "nDays": 81,
+       "ci95": [
+        0.13297614449394896,
+        0.15794690621801447
+       ]
+      },
+      "perDriveMean": {
+       "est": 13.580406986470384,
+       "nDrives": 182,
+       "nDays": 81,
+       "ci95": [
+        12.075404496183513,
+        15.222807509579908
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.2645404079097024,
+       "nDrives": 182,
+       "nDays": 81,
+       "ci95": [
+        0.23997177245239648,
+        0.2857227383865149
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 62.621491498060934,
+      "stopped": 133.59475141898395,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.319145298916643,
+     "eMinusKwh": {
+      "rotating": 166.08365478066904,
+      "stopped": 71.44615865711805,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 81,
+      "seconds": 20623.985,
+      "p50": {
+       "est": 8.7,
+       "ci95": [
+        8.2,
+        9.3
+       ]
+      },
+      "p90": {
+       "est": 21.2,
+       "ci95": [
+        20.6,
+        21.6
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 5790.081,
+       "ePlusKwh": 15.259386727895512
+      },
+      "zero": {
+       "seconds": 711.646,
+       "ePlusKwh": 3.617582337720828
+      },
+      "notAligned": {
+       "seconds": 32.845,
+       "ePlusKwh": 0.07457765094347184
+      },
+      "uninstrumented": {
+       "seconds": 14089.413,
+       "ePlusKwh": 43.66994478150112
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "10": {
+     "joint": {
+      "pooled": {
+       "est": 0.12210125669396657,
+       "nDrives": 182,
+       "nDays": 81,
+       "ci95": [
+        0.10981546487253077,
+        0.13305235076965927
+       ]
+      },
+      "perDriveMean": {
+       "est": 10.999737164657024,
+       "nDrives": 182,
+       "nDays": 81,
+       "ci95": [
+        9.675348839711676,
+        12.429403959338243
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.22092172389349587,
+       "nDrives": 182,
+       "nDays": 81,
+       "ci95": [
+        0.1977538492241926,
+        0.2412529546994168
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 60.05489989597499,
+      "stopped": 131.11615883651146,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.3141422153235668,
+     "eMinusKwh": {
+      "rotating": 162.79534721863845,
+      "stopped": 70.06133188372831,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 81,
+      "seconds": 17223.404,
+      "p50": {
+       "est": 10.5,
+       "ci95": [
+        10.0,
+        10.9
+       ]
+      },
+      "p90": {
+       "est": 22.1,
+       "ci95": [
+        21.5,
+        22.7
+       ]
+      }
+     }
+    }
+   }
+  },
+  "80-100": {
+   "nDrives": 86,
+   "nDays": 44,
+   "seconds": 66514.19,
+   "rpmSeconds": {
+    "rotating": 53317.157,
+    "stopped": 13197.033,
+    "unknown": 0.0
+   },
+   "tau": {
+    "0": {
+     "joint": {
+      "pooled": {
+       "est": 0.4105030821242806,
+       "nDrives": 86,
+       "nDays": 44,
+       "ci95": [
+        0.3933036114393112,
+        0.4308169953854779
+       ]
+      },
+      "perDriveMean": {
+       "est": 41.516315683108736,
+       "nDrives": 86,
+       "nDays": 44,
+       "ci95": [
+        39.282573423014576,
+        44.1506838389527
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.5121105763384947,
+       "nDrives": 86,
+       "nDays": 44,
+       "ci95": [
+        0.4936239659225665,
+        0.530871439741858
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 70.53960984644421,
+      "stopped": 24.73027780221813,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.7404187365747843,
+     "eMinusKwh": {
+      "rotating": 82.48782231264717,
+      "stopped": 40.03925118013033,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 44,
+      "seconds": 27304.28,
+      "p50": {
+       "est": 7.6,
+       "ci95": [
+        6.9,
+        8.2
+       ]
+      },
+      "p90": {
+       "est": 19.2,
+       "ci95": [
+        18.2,
+        19.9
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 9107.751,
+       "ePlusKwh": 19.18152963333799
+      },
+      "zero": {
+       "seconds": 265.42199999999997,
+       "ePlusKwh": 1.5603354221319428
+      },
+      "notAligned": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "uninstrumented": {
+       "seconds": 17931.107,
+       "ePlusKwh": 49.79774479097428
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "5": {
+     "joint": {
+      "pooled": {
+       "est": 0.35923836703115525,
+       "nDrives": 86,
+       "nDays": 44,
+       "ci95": [
+        0.3436752145968287,
+        0.37683884827873065
+       ]
+      },
+      "perDriveMean": {
+       "est": 35.48907759231177,
+       "nDrives": 86,
+       "nDays": 44,
+       "ci95": [
+        33.53990187018117,
+        37.63909276744126
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.4481568475228339,
+       "nDrives": 86,
+       "nDays": 44,
+       "ci95": [
+        0.4273681053045067,
+        0.46931515599777107
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 69.66350152551271,
+      "stopped": 24.61390196750383,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.7389204511839672,
+     "eMinusKwh": {
+      "rotating": 81.70033468919908,
+      "stopped": 39.945073047472135,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 44,
+      "seconds": 23894.449000000004,
+      "p50": {
+       "est": 8.6,
+       "ci95": [
+        8.0,
+        9.3
+       ]
+      },
+      "p90": {
+       "est": 19.9,
+       "ci95": [
+        19.0,
+        20.4
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 7691.733,
+       "ePlusKwh": 18.805106015338
+      },
+      "zero": {
+       "seconds": 252.003,
+       "ePlusKwh": 1.5576442274465259
+      },
+      "notAligned": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "uninstrumented": {
+       "seconds": 15950.713,
+       "ePlusKwh": 49.300751282728186
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "10": {
+     "joint": {
+      "pooled": {
+       "est": 0.30859891701304637,
+       "nDrives": 86,
+       "nDays": 44,
+       "ci95": [
+        0.29375812390454314,
+        0.32399168171106507
+       ]
+      },
+      "perDriveMean": {
+       "est": 29.66771225459378,
+       "nDrives": 86,
+       "nDays": 44,
+       "ci95": [
+        27.92899407356854,
+        31.588478621312596
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.3849831490452501,
+       "nDrives": 86,
+       "nDays": 44,
+       "ci95": [
+        0.3614932128642639,
+        0.40683164174985287
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 67.11036237789413,
+      "stopped": 24.15458088361925,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.7353356061986915,
+     "eMinusKwh": {
+      "rotating": 79.4748852554892,
+      "stopped": 39.68541055151755,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 44,
+      "seconds": 20526.207,
+      "p50": {
+       "est": 9.9,
+       "ci95": [
+        9.2,
+        10.5
+       ]
+      },
+      "p90": {
+       "est": 20.6,
+       "ci95": [
+        19.8,
+        21.1
+       ]
+      }
+     }
+    }
+   }
+  },
+  "100-120": {
+   "nDrives": 68,
+   "nDays": 35,
+   "seconds": 84154.715,
+   "rpmSeconds": {
+    "rotating": 82471.63,
+    "stopped": 1683.085,
+    "unknown": 0.0
+   },
+   "tau": {
+    "0": {
+     "joint": {
+      "pooled": {
+       "est": 0.5785938553769685,
+       "nDrives": 68,
+       "nDays": 35,
+       "ci95": [
+        0.5664834716860151,
+        0.5900841955700716
+       ]
+      },
+      "perDriveMean": {
+       "est": 58.66451847340253,
+       "nDrives": 68,
+       "nDays": 35,
+       "ci95": [
+        57.194272853906,
+        60.123162011085256
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.5904018266645149,
+       "nDrives": 68,
+       "nDays": 35,
+       "ci95": [
+        0.5793249794701371,
+        0.6026681003288579
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 64.71952586703154,
+      "stopped": 1.512033756725691,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.9771704944694777,
+     "eMinusKwh": {
+      "rotating": 68.43351336664237,
+      "stopped": 10.663962801387788,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 35,
+      "seconds": 48691.401,
+      "p50": {
+       "est": 3.1,
+       "ci95": [
+        2.7,
+        3.6
+       ]
+      },
+      "p90": {
+       "est": 11.2,
+       "ci95": [
+        10.3,
+        12.3
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 12658.474,
+       "ePlusKwh": 14.081588366304779
+      },
+      "zero": {
+       "seconds": 30.938,
+       "ePlusKwh": 0.15310792907527757
+      },
+      "notAligned": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "uninstrumented": {
+       "seconds": 36001.989,
+       "ePlusKwh": 50.484829571651474
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "5": {
+     "joint": {
+      "pooled": {
+       "est": 0.38773648036238967,
+       "nDrives": 68,
+       "nDays": 35,
+       "ci95": [
+        0.36887126908897055,
+        0.4135720001826011
+       ]
+      },
+      "perDriveMean": {
+       "est": 42.10807861803219,
+       "nDrives": 68,
+       "nDays": 35,
+       "ci95": [
+        39.49313759214778,
+        45.06511803716704
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.3956494251417124,
+       "nDrives": 68,
+       "nDays": 35,
+       "ci95": [
+        0.3748558340193956,
+        0.42391595509575913
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 60.68593497860236,
+      "stopped": 1.5007913019029135,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.9758663722683631,
+     "eMinusKwh": {
+      "rotating": 65.73886425268658,
+      "stopped": 10.655110309752372,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 35,
+      "seconds": 32629.853000000003,
+      "p50": {
+       "est": 5.0,
+       "ci95": [
+        4.6,
+        5.3
+       ]
+      },
+      "p90": {
+       "est": 13.3,
+       "ci95": [
+        12.6,
+        14.2
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 7787.72,
+       "ePlusKwh": 12.841407295749116
+      },
+      "zero": {
+       "seconds": 28.16,
+       "ePlusKwh": 0.15249833547416647
+      },
+      "notAligned": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "uninstrumented": {
+       "seconds": 24813.973,
+       "ePlusKwh": 47.69202934737908
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "10": {
+     "joint": {
+      "pooled": {
+       "est": 0.2581552917147898,
+       "nDrives": 68,
+       "nDays": 35,
+       "ci95": [
+        0.23513506077708535,
+        0.2878989588037148
+       ]
+      },
+      "perDriveMean": {
+       "est": 29.115040301650875,
+       "nDrives": 68,
+       "nDays": 35,
+       "ci95": [
+        26.14902010651555,
+        32.57432085809581
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.26342373735065017,
+       "nDrives": 68,
+       "nDays": 35,
+       "ci95": [
+        0.23884996451841803,
+        0.29565760000662344
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 52.72674810399204,
+      "stopped": 1.4652044489008305,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.9729626931697885,
+     "eMinusKwh": {
+      "rotating": 61.34490786088694,
+      "stopped": 10.63400227743515,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 35,
+      "seconds": 21724.985,
+      "p50": {
+       "est": 6.9,
+       "ci95": [
+        6.7,
+        7.3
+       ]
+      },
+      "p90": {
+       "est": 15.5,
+       "ci95": [
+        14.9,
+        16.3
+       ]
+      }
+     }
+    }
+   }
+  },
+  "120+": {
+   "nDrives": 8,
+   "nDays": 6,
+   "seconds": 2515.518,
+   "belowDisplayFloor": true,
+   "rpmSeconds": {
+    "rotating": 2474.306,
+    "stopped": 41.212,
+    "unknown": 0.0
+   },
+   "tau": {
+    "0": {
+     "joint": {
+      "pooled": {
+       "est": 0.518038829378283,
+       "nDrives": 8,
+       "nDays": 6,
+       "ci95": [
+        0.48996976442610696,
+        0.5395369804281956
+       ]
+      },
+      "perDriveMean": {
+       "est": 51.73997612533493,
+       "nDrives": 8,
+       "nDays": 6,
+       "ci95": [
+        48.728985578213845,
+        54.20877100660041
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.5266672755916204,
+       "nDrives": 8,
+       "nDays": 6,
+       "ci95": [
+        0.4947527680804985,
+        0.5512885732111149
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 1.9086732846366545,
+      "stopped": 0.01374057755513886,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.992852435250611,
+     "eMinusKwh": {
+      "rotating": 2.5772939899909826,
+      "stopped": 0.38533646412833367,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 6,
+      "seconds": 1303.136,
+      "p50": {
+       "est": 2.9,
+       "ci95": [
+        2.5,
+        4.7
+       ]
+      },
+      "p90": {
+       "est": 13.4,
+       "ci95": [
+        9.1,
+        19.8
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "zero": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "notAligned": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "uninstrumented": {
+       "seconds": 1303.136,
+       "ePlusKwh": 1.9086732846366545
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "5": {
+     "joint": {
+      "pooled": {
+       "est": 0.3555072951177451,
+       "nDrives": 8,
+       "nDays": 6,
+       "ci95": [
+        0.317303095333648,
+        0.4158422102685697
+       ]
+      },
+      "perDriveMean": {
+       "est": 36.82268817057157,
+       "nDrives": 8,
+       "nDays": 6,
+       "ci95": [
+        30.477963255000873,
+        43.55616710395686
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.36142861877229404,
+       "nDrives": 8,
+       "nDays": 6,
+       "ci95": [
+        0.32215745692347414,
+        0.4254670483937593
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 1.800507999160686,
+      "stopped": 0.01374057755513886,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.9924262982859756,
+     "eMinusKwh": {
+      "rotating": 2.4864962486402846,
+      "stopped": 0.38533646412833367,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 6,
+      "seconds": 894.285,
+      "p50": {
+       "est": 4.6,
+       "ci95": [
+        4.2,
+        6.8
+       ]
+      },
+      "p90": {
+       "est": 16.5,
+       "ci95": [
+        12.8,
+        20.6
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "zero": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "notAligned": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "uninstrumented": {
+       "seconds": 894.2850000000001,
+       "ePlusKwh": 1.800507999160686
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "10": {
+     "joint": {
+      "pooled": {
+       "est": 0.2251190410881576,
+       "nDrives": 8,
+       "nDays": 6,
+       "ci95": [
+        0.19392851320832127,
+        0.30641712912466595
+       ]
+      },
+      "perDriveMean": {
+       "est": 24.225417690580727,
+       "nDrives": 8,
+       "nDays": 6,
+       "ci95": [
+        17.876280833390563,
+        33.98191087115946
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.2288686201302507,
+       "nDrives": 8,
+       "nDays": 6,
+       "ci95": [
+        0.19687323729129616,
+        0.3159125190284321
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 1.5682036695015225,
+      "stopped": 0.012050491611249988,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.9923743332510737,
+     "eMinusKwh": {
+      "rotating": 2.298672374410282,
+      "stopped": 0.38533646412833367,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 6,
+      "seconds": 566.291,
+      "p50": {
+       "est": 7.2,
+       "ci95": [
+        6.0,
+        9.8
+       ]
+      },
+      "p90": {
+       "est": 19.8,
+       "ci95": [
+        16.0,
+        22.505000000000017
+       ]
+      }
+     }
+    }
+   }
+  },
+  "80-120": {
+   "nDrives": 121,
+   "nDays": 57,
+   "seconds": 155855.931,
+   "rpmSeconds": {
+    "rotating": 140187.755,
+    "stopped": 15668.176,
+    "unknown": 0.0
+   },
+   "tau": {
+    "0": {
+     "joint": {
+      "pooled": {
+       "est": 0.5033510659276739,
+       "nDrives": 121,
+       "nDays": 57,
+       "ci95": [
+        0.4899685508726948,
+        0.5141357779890682
+       ]
+      },
+      "perDriveMean": {
+       "est": 48.49058504040699,
+       "nDrives": 121,
+       "nDays": 57,
+       "ci95": [
+        46.62533971277891,
+        50.28276866266292
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.5596084265704947,
+       "nDrives": 121,
+       "nDays": 57,
+       "ci95": [
+        0.549258351382718,
+        0.5693616051169685
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 140.0775327004985,
+      "stopped": 27.345156853555483,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.8366699464308459,
+     "eMinusKwh": {
+      "rotating": 156.22506368889358,
+      "stopped": 53.81014826722507,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 57,
+      "seconds": 78450.249,
+      "p50": {
+       "est": 4.3,
+       "ci95": [
+        3.8,
+        5.0
+       ]
+      },
+      "p90": {
+       "est": 15.1,
+       "ci95": [
+        14.0,
+        16.3
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 23173.989,
+       "ePlusKwh": 35.834961852552205
+      },
+      "zero": {
+       "seconds": 310.37,
+       "ePlusKwh": 1.7758360111155533
+      },
+      "notAligned": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "uninstrumented": {
+       "seconds": 54965.89,
+       "ePlusKwh": 102.46673483683075
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "5": {
+     "joint": {
+      "pooled": {
+       "est": 0.3752737391816035,
+       "nDrives": 121,
+       "nDays": 57,
+       "ci95": [
+        0.36055206883908303,
+        0.3930519766597686
+       ]
+      },
+      "perDriveMean": {
+       "est": 37.44019502251847,
+       "nDrives": 121,
+       "nDays": 57,
+       "ci95": [
+        35.71217870707295,
+        39.140509589098265
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.41721645374804667,
+       "nDrives": 121,
+       "nDays": 57,
+       "ci95": [
+        0.39637417388438756,
+        0.44248260192426137
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 135.03736025548102,
+      "stopped": 27.20924708954452,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.8322969735096974,
+     "eMinusKwh": {
+      "rotating": 152.6353704576451,
+      "stopped": 53.70329010021492,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 57,
+      "seconds": 58488.638000000006,
+      "p50": {
+       "est": 6.3,
+       "ci95": [
+        5.9,
+        6.8
+       ]
+      },
+      "p90": {
+       "est": 17.0,
+       "ci95": [
+        16.2,
+        17.9
+       ]
+      }
+     },
+     "fuel": {
+      "positive": {
+       "seconds": 16594.357,
+       "ePlusKwh": 34.13863635316169
+      },
+      "zero": {
+       "seconds": 293.498,
+       "ePlusKwh": 1.7724310309540259
+      },
+      "notAligned": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      },
+      "uninstrumented": {
+       "seconds": 41600.782999999996,
+       "ePlusKwh": 99.12629287136532
+      },
+      "constantFlow": {
+       "seconds": 0.0,
+       "ePlusKwh": 0.0
+      }
+     }
+    },
+    "10": {
+     "joint": {
+      "pooled": {
+       "est": 0.28055372496539766,
+       "nDrives": 121,
+       "nDays": 57,
+       "ci95": [
+        0.2620160352687718,
+        0.3030854373127054
+       ]
+      },
+      "perDriveMean": {
+       "est": 27.96221428946325,
+       "nDrives": 121,
+       "nDays": 57,
+       "ci95": [
+        26.158057801545123,
+        29.75199153610698
+       ]
+      }
+     },
+     "conditional": {
+      "pooled": {
+       "est": 0.31190999527740493,
+       "nDrives": 121,
+       "nDays": 57,
+       "ci95": [
+        0.2875491645054002,
+        0.34206793176720596
+       ]
+      }
+     },
+     "ePlusKwh": {
+      "rotating": 124.1592063580956,
+      "stopped": 26.68540976650661,
+      "unknown": 0.0
+     },
+     "ePlusRotatingShareOfDischarge": 0.8230933893957232,
+     "eMinusKwh": {
+      "rotating": 145.79527580647394,
+      "stopped": 53.4121606754127,
+      "unknown": 0.0
+     },
+     "power": {
+      "nDays": 57,
+      "seconds": 43725.962,
+      "p50": {
+       "est": 8.2,
+       "ci95": [
+        7.9,
+        8.5
+       ]
+      },
+      "p90": {
+       "est": 18.7,
+       "ci95": [
+        18.1,
+        19.4
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "byCadence": {
+  "fast": {
+   "nDrives": 38,
+   "nDays": 21,
+   "joint_tau0": {
+    "est": 0.5178263352611329,
+    "nDrives": 38,
+    "nDays": 21,
+    "ci95": [
+     0.48279521032653083,
+     0.5308157247365615
+    ]
+   },
+   "joint_tau5": {
+    "est": 0.37777272025423037,
+    "nDrives": 38,
+    "nDays": 21,
+    "ci95": [
+     0.3419444938162845,
+     0.4300104936475135
+    ]
+   },
+   "joint_tau10": {
+    "est": 0.27417286226444465,
+    "nDrives": 38,
+    "nDays": 21,
+    "ci95": [
+     0.2275638037944055,
+     0.34628111517505816
+    ]
+   },
+   "ePlusRotatingKwh_tau0": 27.167025274951836,
+   "power_tau0": {
+    "nDays": 21,
+    "seconds": 16416.102000000003,
+    "p50": {
+     "est": 4.0,
+     "ci95": [
+      3.097500000000001,
+      5.9
+     ]
+    },
+    "p90": {
+     "est": 13.7,
+     "ci95": [
+      11.3,
+      16.3
+     ]
+    }
+   }
+  },
+  "slow": {
+   "nDrives": 83,
+   "nDays": 37,
+   "joint_tau0": {
+    "est": 0.4996548962995034,
+    "nDrives": 83,
+    "nDays": 37,
+    "ci95": [
+     0.4837694242930544,
+     0.5118430080225125
+    ]
+   },
+   "joint_tau5": {
+    "est": 0.3746356399705122,
+    "nDrives": 83,
+    "nDays": 37,
+    "ci95": [
+     0.35949826862037937,
+     0.39209602711643216
+    ]
+   },
+   "joint_tau10": {
+    "est": 0.28218303840844866,
+    "nDrives": 83,
+    "nDays": 37,
+    "ci95": [
+     0.26394653813745095,
+     0.30440747629644105
+    ]
+   },
+   "ePlusRotatingKwh_tau0": 112.91050742554667,
+   "power_tau0": {
+    "nDays": 37,
+    "seconds": 62034.147,
+    "p50": {
+     "est": 4.4,
+     "ci95": [
+      3.9,
+      5.2
+     ]
+    },
+    "p90": {
+     "est": 15.5,
+     "ci95": [
+      14.2,
+      16.8
+     ]
+    }
+   }
+  }
+ },
+ "alignmentShift": {
+  "byShift": {
+   "-1": {
+    "joint_tau0_pooled": 0.49123654460092375,
+    "joint_tau5_pooled": 0.3637406458404204,
+    "ePlusRotatingKwh_tau0": 132.32469630338073
+   },
+   "0": {
+    "joint_tau0_pooled": 0.5033510659276739,
+    "joint_tau5_pooled": 0.3752737391816035,
+    "ePlusRotatingKwh_tau0": 140.0775327004985
+   },
+   "1": {
+    "joint_tau0_pooled": 0.5216188083339606,
+    "joint_tau5_pooled": 0.3930861315762183,
+    "ePlusRotatingKwh_tau0": 155.22521372411168
+   }
+  },
+  "changeVsZero": {
+   "-1": {
+    "joint_tau0_pooled": -0.012114521326750116,
+    "joint_tau5_pooled": -0.011533093341183132,
+    "ePlusRotatingKwh_tau0": -7.752836397117761
+   },
+   "1": {
+    "joint_tau0_pooled": 0.018267742406286702,
+    "joint_tau5_pooled": 0.017812392394614796,
+    "ePlusRotatingKwh_tau0": 15.147681023613188
+   }
+  }
+ },
+ "episodes": {
+  "strict0": {
+   "durationS": {
+    "median": {
+     "est": 3.533500075340271,
+     "n": 9178,
+     "nDays": 57,
+     "ci95": [
+      3.2870001792907715,
+      3.7199997901916504
+     ]
+    },
+    "p90": {
+     "est": 16.105799841880817,
+     "n": 9178,
+     "nDays": 57,
+     "ci95": [
+      14.766999959945679,
+      17.632099921703357
+     ]
+    }
+   },
+   "energyKwh": {
+    "median": {
+     "est": 0.0039009681090489555,
+     "n": 9178,
+     "nDays": 57,
+     "ci95": [
+      0.0031387893976863963,
+      0.0046596356784060974
+     ]
+    }
+   }
+  },
+  "strict5": {
+   "durationS": {
+    "median": {
+     "est": 3.3429999351501465,
+     "n": 7379,
+     "nDays": 57,
+     "ci95": [
+      2.828000068664551,
+      3.5040374487638477
+     ]
+    },
+    "p90": {
+     "est": 13.953400087356567,
+     "n": 7379,
+     "nDays": 57,
+     "ci95": [
+      13.04247518658638,
+      14.94402505040169
+     ]
+    }
+   },
+   "energyKwh": {
+    "median": {
+     "est": 0.00555161553885962,
+     "n": 7379,
+     "nDays": 57,
+     "ci95": [
+      0.004887389370249717,
+      0.0062214681994372705
+     ]
+    }
+   }
+  },
+  "capped0": {
+   "durationS": {
+    "median": {
+     "est": 3.0945,
+     "n": 13390,
+     "nDays": 57,
+     "ci95": [
+      2.676,
+      3.4460249999999997
+     ]
+    },
+    "p90": {
+     "est": 14.068200000000001,
+     "n": 13390,
+     "nDays": 57,
+     "ci95": [
+      12.636769999999997,
+      15.361045
+     ]
+    }
+   },
+   "energyKwh": {
+    "median": {
+     "est": 0.0031454605657638374,
+     "n": 13390,
+     "nDays": 57,
+     "ci95": [
+      0.0025747759975624993,
+      0.003919965654626712
+     ]
+    }
+   }
+  }
+ },
+ "unclassified": {
+  "loggedSeconds": 1007749.832,
+  "speedMissingS": {
+   "seconds": 323.621,
+   "share": 0.0003211322787896034
+  },
+  "rpmMissingS": {
+   "seconds": 156.829,
+   "share": 0.00015562294829536623
+  },
+  "excessOverCapS": {
+   "seconds": 7129.674,
+   "share": 0.007074845138748681
+  },
+  "droppedCurrentSamplesNoVoltage": 62,
+  "rpmUnknownInBandSeconds": 0.0
+ },
+ "strictRecord": {
+  "2.5": {
+   "canonicalCleanLegacyPopulation": {
+    "record": {
+     "winnerValidity": "canonical_clean",
+     "value": 18.004,
+     "drive": "20260714_123712.csv",
+     "day": "2026-07-14",
+     "clock": "12:40:54.830",
+     "cappedSameDriveS": 19.248,
+     "cadence": "slow",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 15.566,
+      "drive": "20260726_141738.csv",
+      "marginS": 2.438
+     },
+     "nCandidates": 28
+    },
+    "nEligible": 858,
+    "nNotEligible": 4,
+    "eligibleByCadence": {
+     "fast": 432,
+     "slow": 426
+    }
+   },
+   "everyDrive": {
+    "record": {
+     "winnerValidity": "canonical_clean",
+     "value": 18.004,
+     "drive": "20260714_123712.csv",
+     "day": "2026-07-14",
+     "clock": "12:40:54.830",
+     "cappedSameDriveS": 19.248,
+     "cadence": "slow",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 15.566,
+      "drive": "20260726_141738.csv",
+      "marginS": 2.438
+     },
+     "nCandidates": 28
+    },
+    "nEligible": 859,
+    "nNotEligible": 5,
+    "eligibleByCadence": {
+     "fast": 433,
+     "slow": 426
+    }
+   }
+  },
+  "1.6": {
+   "canonicalCleanLegacyPopulation": {
+    "record": {
+     "winnerValidity": "canonical_clean",
+     "value": 18.004,
+     "drive": "20260714_123712.csv",
+     "day": "2026-07-14",
+     "clock": "12:40:54.830",
+     "cappedSameDriveS": 19.248,
+     "cadence": "slow",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 15.566,
+      "drive": "20260726_141738.csv",
+      "marginS": 2.438
+     },
+     "nCandidates": 25
+    },
+    "nEligible": 797,
+    "nNotEligible": 65,
+    "eligibleByCadence": {
+     "fast": 432,
+     "slow": 365
+    }
+   },
+   "everyDrive": {
+    "record": {
+     "winnerValidity": "canonical_clean",
+     "value": 18.004,
+     "drive": "20260714_123712.csv",
+     "day": "2026-07-14",
+     "clock": "12:40:54.830",
+     "cappedSameDriveS": 19.248,
+     "cadence": "slow",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 15.566,
+      "drive": "20260726_141738.csv",
+      "marginS": 2.438
+     },
+     "nCandidates": 25
+    },
+    "nEligible": 798,
+    "nNotEligible": 66,
+    "eligibleByCadence": {
+     "fast": 433,
+     "slow": 365
+    }
+   }
+  },
+  "5.0": {
+   "canonicalCleanLegacyPopulation": {
+    "record": {
+     "winnerValidity": "canonical_clean",
+     "value": 18.004,
+     "drive": "20260714_123712.csv",
+     "day": "2026-07-14",
+     "clock": "12:40:54.830",
+     "cappedSameDriveS": 19.248,
+     "cadence": "slow",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 15.566,
+      "drive": "20260726_141738.csv",
+      "marginS": 2.438
+     },
+     "nCandidates": 28
+    },
+    "nEligible": 862,
+    "nNotEligible": 0,
+    "eligibleByCadence": {
+     "fast": 432,
+     "slow": 430
+    }
+   },
+   "everyDrive": {
+    "record": {
+     "winnerValidity": "canonical_clean",
+     "value": 18.004,
+     "drive": "20260714_123712.csv",
+     "day": "2026-07-14",
+     "clock": "12:40:54.830",
+     "cappedSameDriveS": 19.248,
+     "cadence": "slow",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 15.566,
+      "drive": "20260726_141738.csv",
+      "marginS": 2.438
+     },
+     "nCandidates": 28
+    },
+    "nEligible": 864,
+    "nNotEligible": 0,
+    "eligibleByCadence": {
+     "fast": 433,
+     "slow": 431
+    }
+   }
+  }
+ },
+ "strictRecordByCadence": {
+  "fast": {
+   "nDrives": 432,
+   "nEligible": 432,
+   "nCandidates": 11,
+   "record": {
+    "value": 10.888,
+    "drive": "20260830_155318.csv",
+    "day": "2026-08-30",
+    "cappedSameDriveS": 12.004
+   }
+  },
+  "slow": {
+   "nDrives": 430,
+   "nEligible": 426,
+   "nCandidates": 17,
+   "record": {
+    "value": 18.004,
+    "drive": "20260714_123712.csv",
+    "day": "2026-07-14",
+    "cappedSameDriveS": 19.248
+   }
+  }
+ },
+ "episodesByCadence": {
+  "fast": {
+   "durationS": {
+    "median": {
+     "est": 2.7879998683929443,
+     "n": 2325,
+     "nDays": 21,
+     "ci95": [
+      2.4819998741149902,
+      3.008000135421753
+     ]
+    },
+    "p90": {
+     "est": 13.76859998703003,
+     "n": 2325,
+     "nDays": 21,
+     "ci95": [
+      12.935999870300293,
+      15.22000002861023
+     ]
+    }
+   }
+  },
+  "slow": {
+   "durationS": {
+    "median": {
+     "est": 3.67900013923645,
+     "n": 6853,
+     "nDays": 37,
+     "ci95": [
+      3.527999994158745,
+      3.8909997940063477
+     ]
+    },
+    "p90": {
+     "est": 16.70479993820191,
+     "n": 6853,
+     "nDays": 37,
+     "ci95": [
+      15.323654879331592,
+      18.365039771795274
+     ]
+    }
+   }
+  }
+ },
+ "legacyRows": {
+  "contiguousRun130": {
+   "value": 19.2,
+   "drive": "20260714_123712.csv"
+  },
+  "cumulative130": {
+   "value": 142.6,
+   "drive": "20260726_141738.csv"
+  }
+ },
+ "strictNotAboveCapped": true,
+ "milestone": "M925",
+ "spec": "analyses/M925_spec.md Rev 2",
+ "stats": {
+  "cacheHits": 0,
+  "extracted": 878,
+  "noFrame": 14,
+  "noRawFile": 0
+ },
+ "extractorSourceHash": "361600768a1613f4",
+ "seed": 42,
+ "draws": 4000,
+ "pandasVersion": "3.0.2",
+ "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db",
+ "toolSha256": "e7efc2f89634ee1072da70004edc7b13b04e0ec20d004c0458887edfe193b4b5"
+}

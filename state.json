@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-20T21:52:18+00:00",
- "changelog_head": "## M924 (2026-12-20): M924: cell-spread support floors, load events, timing skew and inverted extrema, loaded-pair drive denominators (beside the legacy rows)",
+ "generated_utc": "2026-12-20T23:12:38+00:00",
+ "changelog_head": "## M925 (2026-12-21): M925: buffer power and energy in the 80-120 km/h band (how often, how much power, how much energy) and the strict 130+ km/h record, beside the existing views",
  "drive_master": {
   "rows": 878,
   "cols": 190,
@@ -8,10 +8,10 @@
   "bytes": 931612
  },
  "summary_arrays": {
-  "top_level_keys": 253,
+  "top_level_keys": 254,
   "meta_totalDrives": 878,
   "meta_dateRange": "May 11 \u2013 Dec 14, 2026",
-  "md5": "f025c3ab8e887450230cf39a111b89e4"
+  "md5": "d8756efc8d804875e33382f24676e0ed"
  },
  "raw": {
   "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "a1e2fc55",
+  "head": "f7eed78e",
   "dirty": true
  },
  "python": "3.12.10"

@@ -121,6 +121,7 @@ jobs:
           python tests/synthetic/test_m929c_acceptance_matrix.py
           python tests/synthetic/test_m923_complete_set.py
           python tests/synthetic/test_m924_cell_spread.py
+          python tests/synthetic/test_m925_buffer_power.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
           python tests/synthetic/test_ingest_tooling_m828.py
@@ -566,6 +567,7 @@ jobs:
           node test_m921b_wording_view.js
           node test_m923_records_view.js
           node test_m924_cell_support_view.js
+          node test_m925_buffer_power_view.js
           node test_leak_tokens.js
           node test_m805_no_cross_vehicle.js
           node test_common_support_view.js
