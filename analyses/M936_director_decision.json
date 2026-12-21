@@ -1,0 +1,20 @@
+{
+ "milestone": "M936",
+ "decision": "accept-with-changes (payload only)",
+ "ladderRule": "1",
+ "changesApplied": [
+  "the verdict sentences carry the cell sizes, the estimate and interval, the 'interval bound nearest 0 is close to 0' caveat, the trip-length non-robustness and the not-estimable start-ambient adjustment, script-written from the payload numbers",
+  "the K1 sentence states the interval and the smallest separable difference and 'not established is not no difference'",
+  "'outside the feasible allocation interval' in every sentence so it is not read as a confidence interval",
+  "limits: script-written day range, unadjusted intervals over three contrasts, bootstrap-stream sensitivity of the bound nearest 0 (no audit figure typed)",
+  "caption as the spec section 6 plus the E_gen sentence and the multiplicity line"
+ ],
+ "ladderUnchanged": "no 'borderline' rung is added (it would be a post hoc change to the ladder)",
+ "display": "payload only, not rendered; recomputed at every ingestion by the cold_channel_family stage; revisit after the winter re-read",
+ "deviationsFromSpec": [
+  "the sentences first left out the interval and the in-sentence non-robustness clause (spec section 4): fixed by the changes above",
+  "the auditor's bootstrap intervals differ from the script's by about 0.01 (its own stream): recorded here and in the CHANGELOG"
+ ],
+ "article": "not cleared (an Opus audit and Andrii's sign-off are needed)",
+ "needsAndriiSignoff": false
+}

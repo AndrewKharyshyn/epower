@@ -128,6 +128,7 @@ jobs:
           python tests/synthetic/test_m932_trip_distance_bins.py
           python tests/synthetic/test_m928_generator_feasibility.py
           python tests/synthetic/test_m935_records_cell_spread_wording.py
+          python tests/synthetic/test_m936_cold_channel_family.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
           python tests/synthetic/test_ingest_tooling_m828.py
