@@ -8,7 +8,7 @@ power P = V x Id / 1000 kW sits at the same end sample ("battery power computed 
 Classes: speed zone (the seven M792 zones, half-open; the merged band is the inclusive [80, 120] km/h of M597); RPM state rotating (> 400, tools/engine_on_rule.py) / stopped / unknown; current state for
 tau in {0, 5, 10} A (DISCHARGE Id > tau, CHARGE Id < -tau); fuel state per sample: positive / zero / instrumented-not-aligned / uninstrumented, constant-flow drives (M908) their own class.
 Episodes use the strict interval rule (consecutive qualifying samples whose interval is at most G = 2.5 s; duration = the sum of those intervals); the capped per-sample version is the pipeline's and a sensitivity.
-Strict record: speed >= 130 km/h, rpm > 400, Id > 0 at BOTH ends of every interval, speed and rpm samples within 2 s of the current sample, no interval above G (primary 2.5, sensitivities 1.6 and 5);
+Strict record: speed >= 130 km/h, engine turning (the shared engine rule), Id > 0 at BOTH ends of every interval, speed and rpm samples within 2 s of the current sample, no interval above G (primary 2.5, sensitivities 1.6 and 5);
 a drive whose median native current interval exceeds G is NOT ELIGIBLE (never 0). Day-clustered intervals only (owner rule), records are sampled extrema (no interval).
 Modes: --check (writes analyses/M925_result.json) | --splice. Usage: python tools/buffer_power_band.py --check|--splice [--sample N]"""
 import hashlib, inspect, json, os, sys
