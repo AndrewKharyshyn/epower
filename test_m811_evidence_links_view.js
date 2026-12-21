@@ -82,11 +82,11 @@ const PIN_OTHER = {
   "compare": "339eb4b4d99c9ba313fd33a59a38aead30f01aca0ba08376035c937d0dd9fe7f"
  },
  "methods": {
-  "all": "738b3a4f7b6225ead9f14b15423a46abea8e10cb9207af5be828b21efa289eab",
-  "warm": "b9eef208b91f3f5952a01063c8f75f51986fb05f4ef4bb6bb256f9ee3c2d3593",
-  "shoulder": "b9eef208b91f3f5952a01063c8f75f51986fb05f4ef4bb6bb256f9ee3c2d3593",
-  "cold": "b9eef208b91f3f5952a01063c8f75f51986fb05f4ef4bb6bb256f9ee3c2d3593",
-  "compare": "7a85b4af36bb5bb482863c8ee934ebfa6ed3685e68b66f01d959cac8ffca3af6"
+  "all": "9522de3d75a1f742378069efb598b371b20535e43e0c76f36067e58e7ca8f795",
+  "warm": "708f9f0e274bfc1650bc2aad2b4b763e3b00c66878c21d55205fc332ce6496d4",
+  "shoulder": "708f9f0e274bfc1650bc2aad2b4b763e3b00c66878c21d55205fc332ce6496d4",
+  "cold": "708f9f0e274bfc1650bc2aad2b4b763e3b00c66878c21d55205fc332ce6496d4",
+  "compare": "33b0dbee6561aaf0652fa2813e1bfcaa33febd7c4c3e1a72c01998c9e9485f4f"
  }
 };
 const PIN_CONCL = {
