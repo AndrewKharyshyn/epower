@@ -1,0 +1,15 @@
+{
+ "milestone": "M926",
+ "auditor": "analytical-auditor (blind: claim wording and data path only; no tool code, no result file, no roadmap)",
+ "date": "2026-12-21",
+ "reproduced": {
+  "C1_sideChange": {"masterGe2_DfrLt2": 16, "masterLt2_DfrGe2": 0, "absDiffMedianKm": 0.030, "absDiffP95Km": 0.078, "maxKm": 0.100, "multiSegmentDrives": 0},
+  "C2_legacy": {"trips": 430, "days": 107, "LPer100km": 6.0218, "ci95": [5.800, 6.343], "resets": 0, "resetThresholdL": 0.01},
+  "C3_primary": {"trips": 416, "days": 107, "LPer100km": 6.0046, "ci95": [5.786, 6.317], "pairedPminusL": -0.0172, "pairedCi95": [-0.0399, -0.0026], "onlyLegacyTrips": 14, "onlyPrimaryTrips": 0},
+  "C4_20260906_122920": {"tripMeter": "0.0 to 0.443 km, no fall", "odometer": "one fall of 2.94 km", "fuelCounter": "monotone, no reset", "Dfr": 0.443},
+  "C5_resolutionClasses_clean873": {"ge0.05": 26, "0.005to0.05": 153, "lt0.005": 694}
+ },
+ "firstPassDeviation": "the auditor's first intervals used 32 / 87 calendar days (a file-name date parse that failed on the dashed names); after deriving the day from the file-name digits the days (107 for the fuel trips, 164 for the clean set) and every interval equal the tool's",
+ "notReproduced": "none after the correction",
+ "concernsRaised": ["the 2 km cut changes the pooled rate by about 0.017 L/100 km", "total-odometer glitches exist, hence the trip meter (not the odometer) is the primary distance channel", "master distance_km has 0.1 km resolution, so a rounding artefact near 2 km is possible (confirmed: 16 drives)"]
+}

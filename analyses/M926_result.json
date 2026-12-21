@@ -1,0 +1,6128 @@
+{
+ "arms": {
+  "L": {
+   "nTrips": 430,
+   "nDays": 107,
+   "est": 6.02179,
+   "support": "ci",
+   "ci95": [
+    5.79976,
+    6.34348
+   ]
+  },
+  "S": {
+   "nTrips": 416,
+   "nDays": 107,
+   "est": 6.00456,
+   "support": "ci",
+   "ci95": [
+    5.78527,
+    6.31713
+   ]
+  },
+  "N": {
+   "nTrips": 430,
+   "nDays": 107,
+   "est": 6.02252,
+   "support": "ci",
+   "ci95": [
+    5.8005,
+    6.34515
+   ]
+  },
+  "P": {
+   "nTrips": 416,
+   "nDays": 107,
+   "est": 6.00463,
+   "support": "ci",
+   "ci95": [
+    5.78587,
+    6.31738
+   ]
+  }
+ },
+ "paired": {
+  "P-L": {
+   "est": -0.01716,
+   "ci95": [
+    -0.03988,
+    -0.00261
+   ],
+   "nDaysUnion": 107
+  },
+  "S-L": {
+   "est": -0.01722,
+   "ci95": [
+    -0.04023,
+    -0.00274
+   ],
+   "nDaysUnion": 107
+  },
+  "N-L": {
+   "est": 0.00074,
+   "ci95": [
+    -0.00069,
+    0.00239
+   ],
+   "nDaysUnion": 107
+  },
+  "interaction P-S-N+L": {
+   "est": -0.00067,
+   "ci95": [
+    -0.00144,
+    -0.00023
+   ],
+   "nDaysUnion": 107
+  }
+ },
+ "R1": {
+  "payloadTrips": 430,
+  "toolTrips": 430,
+  "payloadDays": 107,
+  "toolDays": 107,
+  "payloadEst": 6.02179,
+  "toolEst": 6.02179,
+  "payloadCi95": [
+   5.79976,
+   6.34348
+  ],
+  "toolCi95": [
+   5.79976,
+   6.34348
+  ],
+  "exact": true
+ },
+ "R2": {
+  "nCompared": 877,
+  "nMismatch": 217,
+  "mismatchShare": 0.24743,
+  "mismatches": [
+   {
+    "file": "20260512_195020.csv",
+    "master": 7.2,
+    "odoMaxMin": 7.3
+   },
+   {
+    "file": "20260512_215542.csv",
+    "master": 12.1,
+    "odoMaxMin": 12.0
+   },
+   {
+    "file": "20260515_074031.csv",
+    "master": 1.6,
+    "odoMaxMin": 1.5
+   },
+   {
+    "file": "20260515_194744.csv",
+    "master": 10.7,
+    "odoMaxMin": 10.6
+   },
+   {
+    "file": "20260516_182041.csv",
+    "master": 1.3,
+    "odoMaxMin": 1.2
+   },
+   {
+    "file": "20260516_191121.csv",
+    "master": 4.5,
+    "odoMaxMin": 4.6
+   },
+   {
+    "file": "20260517_112115.csv",
+    "master": 2.8,
+    "odoMaxMin": 2.7
+   },
+   {
+    "file": "20260517_120100.csv",
+    "master": 2.9,
+    "odoMaxMin": 3.0
+   },
+   {
+    "file": "20260517_141712.csv",
+    "master": 2.5,
+    "odoMaxMin": 2.4
+   },
+   {
+    "file": "20260518_073827.csv",
+    "master": 3.2,
+    "odoMaxMin": 3.3
+   },
+   {
+    "file": "20260523_113305.csv",
+    "master": 2.9,
+    "odoMaxMin": 2.8
+   },
+   {
+    "file": "20260523_120859.csv",
+    "master": 4.5,
+    "odoMaxMin": 4.6
+   },
+   {
+    "file": "20260523_124943.csv",
+    "master": 2.4,
+    "odoMaxMin": 2.3
+   },
+   {
+    "file": "20260603_122008.csv",
+    "master": 2.3,
+    "odoMaxMin": 2.4
+   },
+   {
+    "file": "20260609_132041.csv",
+    "master": 89.5,
+    "odoMaxMin": 89.6
+   },
+   {
+    "file": "20260611_061120.csv",
+    "master": 167.6,
+    "odoMaxMin": 167.7
+   },
+   {
+    "file": "20260611_134347.csv",
+    "master": 30.2,
+    "odoMaxMin": 30.1
+   },
+   {
+    "file": "20260613_101500.csv",
+    "master": 62.0,
+    "odoMaxMin": 62.1
+   },
+   {
+    "file": "20260613_195920.csv",
+    "master": 60.4,
+    "odoMaxMin": 60.3
+   },
+   {
+    "file": "20260616_160533.csv",
+    "master": 2.5,
+    "odoMaxMin": 2.6
+   },
+   {
+    "file": "20260620_165602.csv",
+    "master": 5.9,
+    "odoMaxMin": 6.0
+   },
+   {
+    "file": "20260620_182933.csv",
+    "master": 5.5,
+    "odoMaxMin": 5.4
+   },
+   {
+    "file": "20260620_220001.csv",
+    "master": 2.0,
+    "odoMaxMin": 2.1
+   },
+   {
+    "file": "20260621_124457.csv",
+    "master": 2.2,
+    "odoMaxMin": 2.1
+   },
+   {
+    "file": "20260621_145249.csv",
+    "master": 1.8,
+    "odoMaxMin": 1.9
+   },
+   {
+    "file": "20260622_214145.csv",
+    "master": 1.8,
+    "odoMaxMin": 1.7
+   },
+   {
+    "file": "20260627_154430.csv",
+    "master": 127.5,
+    "odoMaxMin": 127.4
+   },
+   {
+    "file": "20260707_222959.csv",
+    "master": 8.6,
+    "odoMaxMin": 8.5
+   },
+   {
+    "file": "20260711_221618.csv",
+    "master": 33.8,
+    "odoMaxMin": 33.7
+   },
+   {
+    "file": "20260713_203027.csv",
+    "master": 7.6,
+    "odoMaxMin": 7.7
+   },
+   {
+    "file": "20260713_214505.csv",
+    "master": 24.7,
+    "odoMaxMin": 24.6
+   },
+   {
+    "file": "20260714_110056.csv",
+    "master": 2.7,
+    "odoMaxMin": 2.8
+   },
+   {
+    "file": "20260714_115210.csv",
+    "master": 5.7,
+    "odoMaxMin": 5.6
+   },
+   {
+    "file": "20260715_194309.csv",
+    "master": 43.0,
+    "odoMaxMin": 43.1
+   },
+   {
+    "file": "20260717_134302.csv",
+    "master": 3.7,
+    "odoMaxMin": 3.6
+   },
+   {
+    "file": "20260719_171252.csv",
+    "master": 1.1,
+    "odoMaxMin": 1.0
+   },
+   {
+    "file": "20260719_184433.csv",
+    "master": 11.0,
+    "odoMaxMin": 11.1
+   },
+   {
+    "file": "20260719_204958.csv",
+    "master": 20.1,
+    "odoMaxMin": 20.0
+   },
+   {
+    "file": "20260720_134059.csv",
+    "master": 159.5,
+    "odoMaxMin": 159.4
+   },
+   {
+    "file": "20260720_204835.csv",
+    "master": 43.5,
+    "odoMaxMin": 43.4
+   }
+  ],
+  "stopForDirector": true,
+  "R2b_roundedEndpoints": {
+   "definition": "master distance_km vs round(odometer last, 1) - round(odometer first, 1) of the quarantined odometer",
+   "nCompared": 877,
+   "nMatch": 868,
+   "matchShare": 0.98974,
+   "misses": [
+    {
+     "file": "20260902_075316.csv",
+     "master": 4.7,
+     "roundedEndpointDifference": 4.8,
+     "odoFirst": 7866.33,
+     "odoLast": 7871.05,
+     "endpointTie": true
+    },
+    {
+     "file": "20260902_201704.csv",
+     "master": 2.4,
+     "roundedEndpointDifference": 2.3,
+     "odoFirst": 7871.05,
+     "odoLast": 7873.38,
+     "endpointTie": true
+    },
+    {
+     "file": "2026-09-13_17-11-06.csv",
+     "master": 6.8,
+     "roundedEndpointDifference": 6.7,
+     "odoFirst": 8188.83,
+     "odoLast": 8195.55,
+     "endpointTie": true
+    },
+    {
+     "file": "2026-09-16_07-35-39.csv",
+     "master": 2.4,
+     "roundedEndpointDifference": 2.3,
+     "odoFirst": 8309.17,
+     "odoLast": 8311.55,
+     "endpointTie": true
+    },
+    {
+     "file": "2026-09-16_07-49-37.csv",
+     "master": 2.6,
+     "roundedEndpointDifference": 2.7,
+     "odoFirst": 8311.55,
+     "odoLast": 8314.18,
+     "endpointTie": true
+    },
+    {
+     "file": "2026-09-26_13-05-40.csv",
+     "master": 2.3,
+     "roundedEndpointDifference": 2.4,
+     "odoFirst": 8505.47,
+     "odoLast": 8507.85,
+     "endpointTie": true
+    },
+    {
+     "file": "2026-09-26_13-47-37.csv",
+     "master": 2.0,
+     "roundedEndpointDifference": 1.9,
+     "odoFirst": 8507.85,
+     "odoLast": 8509.81,
+     "endpointTie": true
+    },
+    {
+     "file": "2026-09-26_17-57-23.csv",
+     "master": 2.3,
+     "roundedEndpointDifference": 2.2,
+     "odoFirst": 8541.89,
+     "odoLast": 8544.15,
+     "endpointTie": true
+    },
+    {
+     "file": "2026-09-26_18-08-40.csv",
+     "master": 2.3,
+     "roundedEndpointDifference": 2.4,
+     "odoFirst": 8544.15,
+     "odoLast": 8546.48,
+     "endpointTie": true
+    }
+   ],
+   "nMissesWithEndpointAtX5Tie": 9,
+   "status": "post-hoc diagnostic (Director M926): R2 as pre-registered is recorded as FAILED; its reference was mis-specified because the master distance is round(odometer end, 1) minus round(odometer start, 1)"
+  }
+ },
+ "R3": {
+  "files": [
+   {
+    "id": "20260611_215131",
+    "tripRes": 0.00061,
+    "class": "finer"
+   },
+   {
+    "id": "20260830_192834",
+    "tripRes": 0.1,
+    "class": "0.1"
+   },
+   {
+    "id": "2026-09-24_20-27-48",
+    "tripRes": 0.01,
+    "class": "0.01"
+   },
+   {
+    "id": "2026-11-08_11-49-25",
+    "tripRes": 0.00044,
+    "class": "finer"
+   },
+   {
+    "id": "2026-12-02_14-41-47",
+    "tripRes": 0.00047,
+    "class": "finer"
+   }
+  ],
+  "nFound": 5
+ },
+ "inventory": {
+  "nDrivesWithFrame": 878,
+  "nWithFullResDistance": 878,
+  "nNoDistanceChannel": 0,
+  "bySource": {
+   "tripMeter": 875,
+   "odometerFallback": 3
+  },
+  "byResolutionClass": {
+   "finer": 696,
+   "0.01": 153,
+   "0.1": 26,
+   "unknown": 3
+  },
+  "notFullResolution": 26,
+  "absDiffDfrMasterKm": {
+   "median": 0.02997,
+   "p95": 0.07782,
+   "max": 0.1
+  },
+  "sideChangeAt2km": {
+   "n": 16,
+   "toAbove": 0,
+   "toBelow": 16,
+   "list": [
+    {
+     "file": "20260725_163749.csv",
+     "master": 2.0,
+     "full": 1.9122
+    },
+    {
+     "file": "20260901_112814.csv",
+     "master": 2.0,
+     "full": 1.99
+    },
+    {
+     "file": "20260907_174600.csv",
+     "master": 2.0,
+     "full": 1.96
+    },
+    {
+     "file": "2026-09-12_14-48-27.csv",
+     "master": 2.0,
+     "full": 1.99
+    },
+    {
+     "file": "2026-09-12_15-01-43.csv",
+     "master": 2.0,
+     "full": 1.97
+    },
+    {
+     "file": "2026-09-13_12-22-44.csv",
+     "master": 2.0,
+     "full": 1.99
+    },
+    {
+     "file": "2026-09-26_13-47-37.csv",
+     "master": 2.0,
+     "full": 1.97
+    },
+    {
+     "file": "2026-10-03_14-33-03.csv",
+     "master": 2.0,
+     "full": 1.9383
+    },
+    {
+     "file": "2026-11-04_19-12-25.csv",
+     "master": 2.0,
+     "full": 1.9374
+    },
+    {
+     "file": "2026-11-07_12-10-30.csv",
+     "master": 2.0,
+     "full": 1.9341
+    },
+    {
+     "file": "2026-11-13_15-11-13.csv",
+     "master": 2.0,
+     "full": 1.9813
+    },
+    {
+     "file": "2026-11-27_14-11-44.csv",
+     "master": 2.0,
+     "full": 1.9843
+    },
+    {
+     "file": "2026-11-28_09-55-15.csv",
+     "master": 2.0,
+     "full": 1.9439
+    },
+    {
+     "file": "2026-11-28_10-20-05.csv",
+     "master": 2.0,
+     "full": 1.9406
+    },
+    {
+     "file": "2026-11-28_16-38-58.csv",
+     "master": 2.0,
+     "full": 1.951
+    },
+    {
+     "file": "2026-12-12_15-04-00.csv",
+     "master": 2.0,
+     "full": 1.9563
+    }
+   ]
+  },
+  "distReset": {
+   "n": 0,
+   "files": [],
+   "tripMeterReset": 0,
+   "odometerOnlyReset": 1
+  },
+  "tripVsOdometerByClass": {
+   "0.01": {
+    "nDrives": 153,
+    "medianSignedDfrMinusDodoKm": 0.0,
+    "ratioSumDfrOverSumDodo": 1.0001,
+    "ratioCi95": [
+     0.99987,
+     1.00034
+    ],
+    "nDays": 32,
+    "nBeyondTolerance": 0
+   },
+   "0.1": {
+    "nDrives": 26,
+    "medianSignedDfrMinusDodoKm": 0.0,
+    "ratioSumDfrOverSumDodo": 0.99962,
+    "ratioCi95": [
+     0.99862,
+     1.00017
+    ],
+    "nDays": 18,
+    "nBeyondTolerance": 0
+   },
+   "finer": {
+    "nDrives": 696,
+    "medianSignedDfrMinusDodoKm": -0.0,
+    "ratioSumDfrOverSumDodo": 0.99976,
+    "ratioCi95": [
+     0.99917,
+     1.0
+    ],
+    "nDays": 147,
+    "nBeyondTolerance": 1
+   },
+   "unknown": {
+    "nDrives": 3,
+    "medianSignedDfrMinusDodoKm": 0.0,
+    "ratioSumDfrOverSumDodo": null,
+    "ratioCi95": null,
+    "nDays": 3,
+    "nBeyondTolerance": 0
+   }
+  },
+  "nBeyondResolutionTolerance": 1,
+  "shareBeyondResolutionTolerance": 0.00114,
+  "beyondToleranceFiles": [
+   "20260906_122920.csv"
+  ],
+  "quarantineTotals": {
+   "trip": {
+    "range": 0,
+    "spike": 0
+   },
+   "odo": {
+    "range": 0,
+    "spike": 0
+   }
+  }
+ },
+ "sensitivities": {
+  "D_lf": {
+   "selectionAndDenominator": {
+    "nTrips": 416,
+    "nDays": 107,
+    "est": 6.00463,
+    "support": "ci",
+    "ci95": [
+     5.78587,
+     6.31738
+    ]
+   }
+  },
+  "thresholdOnDfr": {
+   "1.95": {
+    "nTrips": 425,
+    "nDays": 107,
+    "est": 6.00868,
+    "support": "ci",
+    "ci95": [
+     5.78865,
+     6.32373
+    ]
+   },
+   "2.05": {
+    "nTrips": 409,
+    "nDays": 107,
+    "est": 5.9937,
+    "support": "ci",
+    "ci95": [
+     5.77627,
+     6.30177
+    ]
+   }
+  },
+  "rateIntegralOnP": {
+   "cap2s": {
+    "nTrips": 416,
+    "nDays": 107,
+    "est": 5.99434,
+    "support": "ci",
+    "ci95": [
+     5.77211,
+     6.30591
+    ]
+   },
+   "cap5s": {
+    "nTrips": 416,
+    "nDays": 107,
+    "est": 6.00833,
+    "support": "ci",
+    "ci95": [
+     5.78822,
+     6.31967
+    ]
+   },
+   "cap10s": {
+    "nTrips": 416,
+    "nDays": 107,
+    "est": 6.00883,
+    "support": "ci",
+    "ci95": [
+     5.78913,
+     6.32067
+    ]
+   }
+  },
+  "resolutionClassAlone": {
+   "0.01": {
+    "nTrips": 91,
+    "nDays": 29,
+    "est": 7.08859,
+    "support": "ci",
+    "ci95": [
+     6.6584,
+     7.64866
+    ]
+   },
+   "0.1": {
+    "nTrips": 26,
+    "nDays": 18,
+    "est": 5.21816,
+    "support": "ci",
+    "ci95": [
+     4.5903,
+     5.60123
+    ]
+   },
+   "finer": {
+    "nTrips": 299,
+    "nDays": 75,
+    "est": 6.08942,
+    "support": "ci",
+    "ci95": [
+     5.8205,
+     6.50205
+    ]
+   }
+  },
+  "dropNotFullResolution": {
+   "nTrips": 390,
+   "nDays": 104,
+   "est": 6.16385,
+   "support": "ci",
+   "ci95": [
+    5.89402,
+    6.57837
+   ]
+  },
+  "labels": "resolutionClassAlone, dropNotFullResolution and byCadence are composition-driven descriptive strata (season, route, cadence and period move with the logger export resolution): no contrast is drawn (B6 stays failed)",
+  "byCadence": {
+   "fast": {
+    "L": {
+     "nTrips": 290,
+     "nDays": 77,
+     "est": 6.25265,
+     "support": "ci",
+     "ci95": [
+      5.96418,
+      6.68549
+     ]
+    },
+    "P": {
+     "nTrips": 280,
+     "nDays": 77,
+     "est": 6.22792,
+     "support": "ci",
+     "ci95": [
+      5.94569,
+      6.65471
+     ]
+    }
+   },
+   "slow": {
+    "L": {
+     "nTrips": 140,
+     "nDays": 37,
+     "est": 5.50942,
+     "support": "ci",
+     "ci95": [
+      5.27299,
+      5.93445
+     ]
+    },
+    "P": {
+     "nTrips": 136,
+     "nDays": 37,
+     "est": 5.50921,
+     "support": "ci",
+     "ci95": [
+      5.27286,
+      5.9347
+     ]
+    }
+   }
+  },
+  "distanceOnCounterWindow": {
+   "nTrips": 416,
+   "nDays": 107,
+   "est": 6.00483,
+   "support": "ci",
+   "ci95": [
+    5.78597,
+    6.31758
+   ]
+  },
+  "flatCounterIncluded": {
+   "nFlatAdded": 0,
+   "files": [],
+   "result": {
+    "nTrips": 416,
+    "nDays": 107,
+    "est": 6.00463,
+    "support": "ci",
+    "ci95": [
+     5.78587,
+     6.31738
+    ]
+   },
+   "definition": "counter column present but flat or with fewer than two values, rate positive, canonical-clean, no distance reset, D_fr >= 2 km; the two flat-counter cases named by the external audit use another definition and are not reconciled here",
+   "note": "flat-counter trips use the app-calculated rate integral (5 s cap) while the other trips use the counter delta: a mixed-volume sensitivity, never primary (FUEL-12: the dt cap changes the integral)"
+  }
+ },
+ "regressionCase": {
+  "file": "20260906_122920",
+  "distResetOnSourceChannel": false,
+  "legacyFuelCounterReset": false,
+  "tripMeterReset": false,
+  "odometerReset": true,
+  "DfrKm": 0.443,
+  "source": "tripMeter",
+  "belowThresholdInAllArms": true
+ },
+ "verdict": {
+  "reviewMarginLper100": 0.01,
+  "PminusL": {
+   "est": -0.01716,
+   "ci95": [
+    -0.03988,
+    -0.00261
+   ],
+   "nDaysUnion": 107
+  },
+  "practicalDifference": true,
+  "wording": "a basis difference (selection and distance definition), not a correction of the legacy figure"
+ },
+ "distResetScope": "distReset is judged on the channel that supplies D_fr (the trip meter, odometer only as the labelled fallback); a fall in the other channel is reported separately (odometerOnlyReset) and does not exclude a trip (clarification of spec Rev 2 item 4)",
+ "sideChangeAsymmetry": "the master rounds to the nearest 0.1 km and the cut is inclusive (>= 2): a trip with a full-resolution distance of 1.95 to 1.999 km is stored as 2.0 and passes, while no trip stored below 2 can have a full-resolution distance of 2 km or more, so every side change goes from above to below",
+ "legacyResetThresholdL": 0.01,
+ "counterResolutionL": 8.88170568780211e-06,
+ "nFuelDrivesLegacyPool": 590,
+ "nTripsChangingSideAmongFuelTrips": 14,
+ "nDistResetAmongFuelTrips": 0,
+ "nLegacyResetAmongFuelTrips": 0,
+ "resetOverlap": 0,
+ "perDrive": [
+  {
+   "id": "20260812085229",
+   "day": "2026-08-12",
+   "km": 2.3,
+   "Dfr": 2.3718,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260812093511",
+   "day": "2026-08-12",
+   "km": 2.5,
+   "Dfr": 2.4217,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260813115220",
+   "day": "2026-08-13",
+   "km": 4.5,
+   "Dfr": 4.5466,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260813145651",
+   "day": "2026-08-13",
+   "km": 2.2,
+   "Dfr": 2.2745,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260813150341",
+   "day": "2026-08-13",
+   "km": 4.6,
+   "Dfr": 4.5852,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260814101007",
+   "day": "2026-08-14",
+   "km": 0.7,
+   "Dfr": 0.7249,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260814121438",
+   "day": "2026-08-14",
+   "km": 2.6,
+   "Dfr": 2.6451,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260814122308",
+   "day": "2026-08-14",
+   "km": 2.7,
+   "Dfr": 2.6548,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260814182203",
+   "day": "2026-08-14",
+   "km": 34.1,
+   "Dfr": 34.1714,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260814213416",
+   "day": "2026-08-14",
+   "km": 34.2,
+   "Dfr": 34.1683,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260816165356",
+   "day": "2026-08-16",
+   "km": 3.3,
+   "Dfr": 3.2583,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260816171638",
+   "day": "2026-08-16",
+   "km": 10.8,
+   "Dfr": 10.8785,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260816173527",
+   "day": "2026-08-16",
+   "km": 0.8,
+   "Dfr": 0.7191,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260816174235",
+   "day": "2026-08-16",
+   "km": 1.1,
+   "Dfr": 1.1102,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260817084821",
+   "day": "2026-08-17",
+   "km": 10.9,
+   "Dfr": 10.966,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260817175652",
+   "day": "2026-08-17",
+   "km": 1.4,
+   "Dfr": 1.3544,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260817181818",
+   "day": "2026-08-17",
+   "km": 1.8,
+   "Dfr": 1.773,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260817183543",
+   "day": "2026-08-17",
+   "km": 38.3,
+   "Dfr": 38.3575,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260818092516",
+   "day": "2026-08-18",
+   "km": 9.1,
+   "Dfr": 9.0669,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260818111200",
+   "day": "2026-08-18",
+   "km": 20.8,
+   "Dfr": 20.7987,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260818124141",
+   "day": "2026-08-18",
+   "km": 2.1,
+   "Dfr": 2.1155,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260818140544",
+   "day": "2026-08-18",
+   "km": 9.5,
+   "Dfr": 9.5431,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260818150110",
+   "day": "2026-08-18",
+   "km": 3.0,
+   "Dfr": 2.9785,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260819123747",
+   "day": "2026-08-19",
+   "km": 0.6,
+   "Dfr": 0.6134,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260819124907",
+   "day": "2026-08-19",
+   "km": 18.8,
+   "Dfr": 18.7742,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260819135903",
+   "day": "2026-08-19",
+   "km": 14.7,
+   "Dfr": 14.7252,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260820105758",
+   "day": "2026-08-20",
+   "km": 44.6,
+   "Dfr": 44.5604,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260820201853",
+   "day": "2026-08-20",
+   "km": 25.2,
+   "Dfr": 25.2313,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260820214927",
+   "day": "2026-08-20",
+   "km": 23.1,
+   "Dfr": 23.101,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260820225027",
+   "day": "2026-08-20",
+   "km": 3.6,
+   "Dfr": 3.6005,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260821081939",
+   "day": "2026-08-21",
+   "km": 25.1,
+   "Dfr": 25.0776,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260821193713",
+   "day": "2026-08-21",
+   "km": 2.5,
+   "Dfr": 2.4659,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260821205225",
+   "day": "2026-08-21",
+   "km": 9.2,
+   "Dfr": 9.225,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260821225137",
+   "day": "2026-08-21",
+   "km": 27.3,
+   "Dfr": 27.3563,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260822102139",
+   "day": "2026-08-22",
+   "km": 14.3,
+   "Dfr": 14.2049,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260822110317",
+   "day": "2026-08-22",
+   "km": 24.0,
+   "Dfr": 24.0773,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260822141715",
+   "day": "2026-08-22",
+   "km": 12.7,
+   "Dfr": 12.6671,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260822173539",
+   "day": "2026-08-22",
+   "km": 5.7,
+   "Dfr": 5.6539,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260822191324",
+   "day": "2026-08-22",
+   "km": 6.9,
+   "Dfr": 6.9372,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260822205359",
+   "day": "2026-08-22",
+   "km": 3.9,
+   "Dfr": 3.8884,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260822215052",
+   "day": "2026-08-22",
+   "km": 26.0,
+   "Dfr": 26.0535,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260823152957",
+   "day": "2026-08-23",
+   "km": 17.5,
+   "Dfr": 17.5168,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260823161315",
+   "day": "2026-08-23",
+   "km": 9.1,
+   "Dfr": 9.021,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260823210116",
+   "day": "2026-08-23",
+   "km": 27.8,
+   "Dfr": 27.8075,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260824081823",
+   "day": "2026-08-24",
+   "km": 19.6,
+   "Dfr": 19.587,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260824104612",
+   "day": "2026-08-24",
+   "km": 9.6,
+   "Dfr": 9.6441,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260824133602",
+   "day": "2026-08-24",
+   "km": 5.4,
+   "Dfr": 5.3782,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260824174511",
+   "day": "2026-08-24",
+   "km": 12.0,
+   "Dfr": 11.9911,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260824202635",
+   "day": "2026-08-24",
+   "km": 13.5,
+   "Dfr": 13.5233,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260824212048",
+   "day": "2026-08-24",
+   "km": 27.7,
+   "Dfr": 27.6746,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260824222425",
+   "day": "2026-08-24",
+   "km": 2.4,
+   "Dfr": 2.4335,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260825102604",
+   "day": "2026-08-25",
+   "km": 19.5,
+   "Dfr": 19.5351,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260825123247",
+   "day": "2026-08-25",
+   "km": 7.7,
+   "Dfr": 7.6546,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260825183427",
+   "day": "2026-08-25",
+   "km": 26.8,
+   "Dfr": 26.8476,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260826203739",
+   "day": "2026-08-26",
+   "km": 32.1,
+   "Dfr": 32.1004,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260826224518",
+   "day": "2026-08-26",
+   "km": 30.9,
+   "Dfr": 30.8911,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260828202030",
+   "day": "2026-08-28",
+   "km": 43.8,
+   "Dfr": 43.7827,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260829100447",
+   "day": "2026-08-29",
+   "km": 44.7,
+   "Dfr": 44.7,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260829191404",
+   "day": "2026-08-29",
+   "km": 1.5,
+   "Dfr": 1.53,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260829193046",
+   "day": "2026-08-29",
+   "km": 3.3,
+   "Dfr": 3.3,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260829194121",
+   "day": "2026-08-29",
+   "km": 1.8,
+   "Dfr": 1.76,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260830121043",
+   "day": "2026-08-30",
+   "km": 3.9,
+   "Dfr": 3.94,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260830122801",
+   "day": "2026-08-30",
+   "km": 19.4,
+   "Dfr": 19.3,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260830125410",
+   "day": "2026-08-30",
+   "km": 118.0,
+   "Dfr": 118.0,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260830155318",
+   "day": "2026-08-30",
+   "km": 82.6,
+   "Dfr": 82.6,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260830165926",
+   "day": "2026-08-30",
+   "km": 101.0,
+   "Dfr": 101.0,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260830190907",
+   "day": "2026-08-30",
+   "km": 5.0,
+   "Dfr": 5.04,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260830192834",
+   "day": "2026-08-30",
+   "km": 10.6,
+   "Dfr": 10.6,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260830200617",
+   "day": "2026-08-30",
+   "km": 1.7,
+   "Dfr": 1.73,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260831134403",
+   "day": "2026-08-31",
+   "km": 2.5,
+   "Dfr": 2.49,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260831201658",
+   "day": "2026-08-31",
+   "km": 2.6,
+   "Dfr": 2.54,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260831203855",
+   "day": "2026-08-31",
+   "km": 16.7,
+   "Dfr": 16.7,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260901074917",
+   "day": "2026-09-01",
+   "km": 1.2,
+   "Dfr": 1.23,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260901080956",
+   "day": "2026-09-01",
+   "km": 1.3,
+   "Dfr": 1.32,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260901111543",
+   "day": "2026-09-01",
+   "km": 2.3,
+   "Dfr": 2.29,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260901112814",
+   "day": "2026-09-01",
+   "km": 2.0,
+   "Dfr": 1.99,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260902074300",
+   "day": "2026-09-02",
+   "km": 1.2,
+   "Dfr": 1.22,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260902075316",
+   "day": "2026-09-02",
+   "km": 4.7,
+   "Dfr": 4.71,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260902201704",
+   "day": "2026-09-02",
+   "km": 2.4,
+   "Dfr": 2.34,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260902203318",
+   "day": "2026-09-02",
+   "km": 0.9,
+   "Dfr": 0.95,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260902204646",
+   "day": "2026-09-02",
+   "km": 12.2,
+   "Dfr": 12.2,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260902211511",
+   "day": "2026-09-02",
+   "km": 4.7,
+   "Dfr": 4.67,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260903074822",
+   "day": "2026-09-03",
+   "km": 1.2,
+   "Dfr": 1.17,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260903082326",
+   "day": "2026-09-03",
+   "km": 1.5,
+   "Dfr": 1.53,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260903200514",
+   "day": "2026-09-03",
+   "km": 1.8,
+   "Dfr": 1.84,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260903213855",
+   "day": "2026-09-03",
+   "km": 11.0,
+   "Dfr": 11.0,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260904075123",
+   "day": "2026-09-04",
+   "km": 1.2,
+   "Dfr": 1.17,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260904080352",
+   "day": "2026-09-04",
+   "km": 1.1,
+   "Dfr": 1.17,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260904203411",
+   "day": "2026-09-04",
+   "km": 18.3,
+   "Dfr": 18.2,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260905103157",
+   "day": "2026-09-05",
+   "km": 2.1,
+   "Dfr": 2.16,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260905104841",
+   "day": "2026-09-05",
+   "km": 2.8,
+   "Dfr": 2.78,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260905110415",
+   "day": "2026-09-05",
+   "km": 2.5,
+   "Dfr": 2.47,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260905122311",
+   "day": "2026-09-05",
+   "km": 2.7,
+   "Dfr": 2.71,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260905123511",
+   "day": "2026-09-05",
+   "km": 0.4,
+   "Dfr": 0.401,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260905124450",
+   "day": "2026-09-05",
+   "km": 2.2,
+   "Dfr": 2.26,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260905162310",
+   "day": "2026-09-05",
+   "km": 1.9,
+   "Dfr": 1.89,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260905163145",
+   "day": "2026-09-05",
+   "km": 1.9,
+   "Dfr": 1.87,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260905164824",
+   "day": "2026-09-05",
+   "km": 7.2,
+   "Dfr": 7.24,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260905172322",
+   "day": "2026-09-05",
+   "km": 10.6,
+   "Dfr": 10.6,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260905175245",
+   "day": "2026-09-05",
+   "km": 1.4,
+   "Dfr": 1.41,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260905183226",
+   "day": "2026-09-05",
+   "km": 3.4,
+   "Dfr": 3.31,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260906121520",
+   "day": "2026-09-06",
+   "km": 2.5,
+   "Dfr": 2.5,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260906122920",
+   "day": "2026-09-06",
+   "km": 0.44,
+   "Dfr": 0.443,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260906130754",
+   "day": "2026-09-06",
+   "km": 1.5,
+   "Dfr": 1.52,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260906131945",
+   "day": "2026-09-06",
+   "km": 1.9,
+   "Dfr": 1.9,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260906134827",
+   "day": "2026-09-06",
+   "km": 1.2,
+   "Dfr": 1.23,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260906195140",
+   "day": "2026-09-06",
+   "km": 2.5,
+   "Dfr": 2.45,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260906201552",
+   "day": "2026-09-06",
+   "km": 7.9,
+   "Dfr": 7.9,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260907074534",
+   "day": "2026-09-07",
+   "km": 2.4,
+   "Dfr": 2.36,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260907081855",
+   "day": "2026-09-07",
+   "km": 1.5,
+   "Dfr": 1.5,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260907165532",
+   "day": "2026-09-07",
+   "km": 2.5,
+   "Dfr": 2.44,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260907171659",
+   "day": "2026-09-07",
+   "km": 1.3,
+   "Dfr": 1.35,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260907174600",
+   "day": "2026-09-07",
+   "km": 2.0,
+   "Dfr": 1.96,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260908074435",
+   "day": "2026-09-08",
+   "km": 2.4,
+   "Dfr": 2.38,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260908075934",
+   "day": "2026-09-08",
+   "km": 2.4,
+   "Dfr": 2.47,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260908085530",
+   "day": "2026-09-08",
+   "km": 4.1,
+   "Dfr": 4.07,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260908123156",
+   "day": "2026-09-08",
+   "km": 2.4,
+   "Dfr": 2.4,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260908124726",
+   "day": "2026-09-08",
+   "km": 2.5,
+   "Dfr": 2.54,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260909073950",
+   "day": "2026-09-09",
+   "km": 2.4,
+   "Dfr": 2.34,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260909075611",
+   "day": "2026-09-09",
+   "km": 2.5,
+   "Dfr": 2.48,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260909133503",
+   "day": "2026-09-09",
+   "km": 1.6,
+   "Dfr": 1.61,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260909140527",
+   "day": "2026-09-09",
+   "km": 0.4,
+   "Dfr": 0.476,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260909143711",
+   "day": "2026-09-09",
+   "km": 2.2,
+   "Dfr": 2.16,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260909153731",
+   "day": "2026-09-09",
+   "km": 2.4,
+   "Dfr": 2.41,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260909154548",
+   "day": "2026-09-09",
+   "km": 2.5,
+   "Dfr": 2.53,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260910074344",
+   "day": "2026-09-10",
+   "km": 2.4,
+   "Dfr": 2.38,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260910075908",
+   "day": "2026-09-10",
+   "km": 0.7,
+   "Dfr": 0.648,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260910081613",
+   "day": "2026-09-10",
+   "km": 1.8,
+   "Dfr": 1.88,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260910135648",
+   "day": "2026-09-10",
+   "km": 2.4,
+   "Dfr": 2.37,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260910143202",
+   "day": "2026-09-10",
+   "km": 4.4,
+   "Dfr": 4.36,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260911074227",
+   "day": "2026-09-11",
+   "km": 2.4,
+   "Dfr": 2.39,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260911080127",
+   "day": "2026-09-11",
+   "km": 2.5,
+   "Dfr": 2.53,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260911150447",
+   "day": "2026-09-11",
+   "km": 1.7,
+   "Dfr": 1.74,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260911152318",
+   "day": "2026-09-11",
+   "km": 2.2,
+   "Dfr": 2.14,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260911192441",
+   "day": "2026-09-11",
+   "km": 2.6,
+   "Dfr": 2.64,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260911193740",
+   "day": "2026-09-11",
+   "km": 3.2,
+   "Dfr": 3.14,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260911215707",
+   "day": "2026-09-11",
+   "km": 20.9,
+   "Dfr": 20.9,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260912132513",
+   "day": "2026-09-12",
+   "km": 1.1,
+   "Dfr": 1.09,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260912133336",
+   "day": "2026-09-12",
+   "km": 3.9,
+   "Dfr": 3.95,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260912135702",
+   "day": "2026-09-12",
+   "km": 1.7,
+   "Dfr": 1.71,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260912141541",
+   "day": "2026-09-12",
+   "km": 2.4,
+   "Dfr": 2.35,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260912144827",
+   "day": "2026-09-12",
+   "km": 2.0,
+   "Dfr": 1.99,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260912165934",
+   "day": "2026-09-12",
+   "km": 17.5,
+   "Dfr": 17.5,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260913114859",
+   "day": "2026-09-13",
+   "km": 2.2,
+   "Dfr": 2.19,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260913120109",
+   "day": "2026-09-13",
+   "km": 0.7,
+   "Dfr": 0.751,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260913122244",
+   "day": "2026-09-13",
+   "km": 2.0,
+   "Dfr": 1.99,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260913130146",
+   "day": "2026-09-13",
+   "km": 33.0,
+   "Dfr": 33.0,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260913134617",
+   "day": "2026-09-13",
+   "km": 48.2,
+   "Dfr": 48.3,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260913171106",
+   "day": "2026-09-13",
+   "km": 6.8,
+   "Dfr": 6.72,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260913190019",
+   "day": "2026-09-13",
+   "km": 0.8,
+   "Dfr": 0.829,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260913191018",
+   "day": "2026-09-13",
+   "km": 6.2,
+   "Dfr": 6.25,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260913194544",
+   "day": "2026-09-13",
+   "km": 46.8,
+   "Dfr": 46.8,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260913203029",
+   "day": "2026-09-13",
+   "km": 33.0,
+   "Dfr": 33.0,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260914073658",
+   "day": "2026-09-14",
+   "km": 2.4,
+   "Dfr": 2.39,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260914075059",
+   "day": "2026-09-14",
+   "km": 2.5,
+   "Dfr": 2.52,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260914165610",
+   "day": "2026-09-14",
+   "km": 2.4,
+   "Dfr": 2.38,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260914170807",
+   "day": "2026-09-14",
+   "km": 3.8,
+   "Dfr": 3.79,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260914180948",
+   "day": "2026-09-14",
+   "km": 3.5,
+   "Dfr": 3.57,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260914184932",
+   "day": "2026-09-14",
+   "km": 3.6,
+   "Dfr": 3.57,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260915074933",
+   "day": "2026-09-15",
+   "km": 2.3,
+   "Dfr": 2.3,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260915080611",
+   "day": "2026-09-15",
+   "km": 4.2,
+   "Dfr": 4.23,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260915144440",
+   "day": "2026-09-15",
+   "km": 2.1,
+   "Dfr": 2.05,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260916073539",
+   "day": "2026-09-16",
+   "km": 2.4,
+   "Dfr": 2.38,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260916074937",
+   "day": "2026-09-16",
+   "km": 2.6,
+   "Dfr": 2.63,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260916140115",
+   "day": "2026-09-16",
+   "km": 2.1,
+   "Dfr": 2.04,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260916144056",
+   "day": "2026-09-16",
+   "km": 2.8,
+   "Dfr": 2.82,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260916180746",
+   "day": "2026-09-16",
+   "km": 1.0,
+   "Dfr": 1.07,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260916181721",
+   "day": "2026-09-16",
+   "km": 1.5,
+   "Dfr": 1.42,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260916190034",
+   "day": "2026-09-16",
+   "km": 6.8,
+   "Dfr": 6.88,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260916192942",
+   "day": "2026-09-16",
+   "km": 13.0,
+   "Dfr": 12.9,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260917074209",
+   "day": "2026-09-17",
+   "km": 2.3,
+   "Dfr": 2.37,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260917081751",
+   "day": "2026-09-17",
+   "km": 1.9,
+   "Dfr": 1.87,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260917184224",
+   "day": "2026-09-17",
+   "km": 1.0,
+   "Dfr": 1.03,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260917195400",
+   "day": "2026-09-17",
+   "km": 14.1,
+   "Dfr": 14.1,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260918074341",
+   "day": "2026-09-18",
+   "km": 2.4,
+   "Dfr": 2.37,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260918080132",
+   "day": "2026-09-18",
+   "km": 2.5,
+   "Dfr": 2.52,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260919093629",
+   "day": "2026-09-19",
+   "km": 2.1,
+   "Dfr": 2.11,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260919120429",
+   "day": "2026-09-19",
+   "km": 1.0,
+   "Dfr": 0.95,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260919121753",
+   "day": "2026-09-19",
+   "km": 2.5,
+   "Dfr": 2.48,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260919125656",
+   "day": "2026-09-19",
+   "km": 6.0,
+   "Dfr": 6.01,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260919130620",
+   "day": "2026-09-19",
+   "km": 3.6,
+   "Dfr": 3.6,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260919154441",
+   "day": "2026-09-19",
+   "km": 4.7,
+   "Dfr": 4.73,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260919172221",
+   "day": "2026-09-19",
+   "km": 1.5,
+   "Dfr": 1.49,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260919174240",
+   "day": "2026-09-19",
+   "km": 11.7,
+   "Dfr": 11.7,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260920064420",
+   "day": "2026-09-20",
+   "km": 3.9,
+   "Dfr": 3.9,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260920103825",
+   "day": "2026-09-20",
+   "km": 1.8,
+   "Dfr": 1.81,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260920112327",
+   "day": "2026-09-20",
+   "km": 1.5,
+   "Dfr": 1.52,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260920180244",
+   "day": "2026-09-20",
+   "km": 2.2,
+   "Dfr": 2.17,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260920192718",
+   "day": "2026-09-20",
+   "km": 2.2,
+   "Dfr": 2.15,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260920202525",
+   "day": "2026-09-20",
+   "km": 1.9,
+   "Dfr": 1.93,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260920205921",
+   "day": "2026-09-20",
+   "km": 2.4,
+   "Dfr": 2.35,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260921073637",
+   "day": "2026-09-21",
+   "km": 2.3,
+   "Dfr": 2.33,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260921075020",
+   "day": "2026-09-21",
+   "km": 2.5,
+   "Dfr": 2.5,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260921120222",
+   "day": "2026-09-21",
+   "km": 1.8,
+   "Dfr": 1.82,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260921203524",
+   "day": "2026-09-21",
+   "km": 2.6,
+   "Dfr": 2.54,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260921205526",
+   "day": "2026-09-21",
+   "km": 11.3,
+   "Dfr": 11.3,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260922074542",
+   "day": "2026-09-22",
+   "km": 1.2,
+   "Dfr": 1.25,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260922075937",
+   "day": "2026-09-22",
+   "km": 1.3,
+   "Dfr": 1.32,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260922115557",
+   "day": "2026-09-22",
+   "km": 3.3,
+   "Dfr": 3.29,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260922215914",
+   "day": "2026-09-22",
+   "km": 1.7,
+   "Dfr": 1.73,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260922221410",
+   "day": "2026-09-22",
+   "km": 16.5,
+   "Dfr": 16.5,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260923073938",
+   "day": "2026-09-23",
+   "km": 1.3,
+   "Dfr": 1.3,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260923075139",
+   "day": "2026-09-23",
+   "km": 0.7,
+   "Dfr": 0.646,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260923081114",
+   "day": "2026-09-23",
+   "km": 1.5,
+   "Dfr": 1.51,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260923183322",
+   "day": "2026-09-23",
+   "km": 3.4,
+   "Dfr": 3.41,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260924202748",
+   "day": "2026-09-24",
+   "km": 7.0,
+   "Dfr": 7.0,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260924222934",
+   "day": "2026-09-24",
+   "km": 6.7,
+   "Dfr": 6.69,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260925134833",
+   "day": "2026-09-25",
+   "km": 0.7,
+   "Dfr": 0.752,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260925140921",
+   "day": "2026-09-25",
+   "km": 5.2,
+   "Dfr": 5.2,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260925143029",
+   "day": "2026-09-25",
+   "km": 5.7,
+   "Dfr": 5.63,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260925195515",
+   "day": "2026-09-25",
+   "km": 1.7,
+   "Dfr": 1.72,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260925201416",
+   "day": "2026-09-25",
+   "km": 1.7,
+   "Dfr": 1.7,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260926120759",
+   "day": "2026-09-26",
+   "km": 3.3,
+   "Dfr": 3.3,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260926122117",
+   "day": "2026-09-26",
+   "km": 2.4,
+   "Dfr": 2.38,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260926130540",
+   "day": "2026-09-26",
+   "km": 2.3,
+   "Dfr": 2.38,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260926134737",
+   "day": "2026-09-26",
+   "km": 2.0,
+   "Dfr": 1.97,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260926140650",
+   "day": "2026-09-26",
+   "km": 1.9,
+   "Dfr": 1.92,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260926164735",
+   "day": "2026-09-26",
+   "km": 30.2,
+   "Dfr": 30.1,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260926175723",
+   "day": "2026-09-26",
+   "km": 2.3,
+   "Dfr": 2.25,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260926180840",
+   "day": "2026-09-26",
+   "km": 2.3,
+   "Dfr": 2.33,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260926200042",
+   "day": "2026-09-26",
+   "km": 28.0,
+   "Dfr": 28.0,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260927134358",
+   "day": "2026-09-27",
+   "km": 1.2,
+   "Dfr": 1.23,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260927135446",
+   "day": "2026-09-27",
+   "km": 2.3,
+   "Dfr": 2.31,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260927141239",
+   "day": "2026-09-27",
+   "km": 1.1,
+   "Dfr": 1.11,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260927145446",
+   "day": "2026-09-27",
+   "km": 1.9,
+   "Dfr": 1.84,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260927151243",
+   "day": "2026-09-27",
+   "km": 10.6,
+   "Dfr": 10.6,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260927165042",
+   "day": "2026-09-27",
+   "km": 2.9,
+   "Dfr": 2.94,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260927170121",
+   "day": "2026-09-27",
+   "km": 1.9,
+   "Dfr": 1.87,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260927173435",
+   "day": "2026-09-27",
+   "km": 2.2,
+   "Dfr": 2.16,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260927174923",
+   "day": "2026-09-27",
+   "km": 1.2,
+   "Dfr": 1.18,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260927195733",
+   "day": "2026-09-27",
+   "km": 5.4,
+   "Dfr": 5.4,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260927220451",
+   "day": "2026-09-27",
+   "km": 3.5,
+   "Dfr": 3.52,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260928212427",
+   "day": "2026-09-28",
+   "km": 18.9,
+   "Dfr": 18.9,
+   "src": "tripMeter",
+   "class": "0.1",
+   "distReset": false
+  },
+  {
+   "id": "20260929100034",
+   "day": "2026-09-29",
+   "km": 1.3,
+   "Dfr": 1.29,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260929101301",
+   "day": "2026-09-29",
+   "km": 1.8,
+   "Dfr": 1.86,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260929203913",
+   "day": "2026-09-29",
+   "km": 2.4,
+   "Dfr": 2.36,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260929221011",
+   "day": "2026-09-29",
+   "km": 2.5,
+   "Dfr": 2.49,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260929222240",
+   "day": "2026-09-29",
+   "km": 1.7,
+   "Dfr": 1.72,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260930080832",
+   "day": "2026-09-30",
+   "km": 1.2,
+   "Dfr": 1.22,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260930082117",
+   "day": "2026-09-30",
+   "km": 1.3,
+   "Dfr": 1.31,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260930103905",
+   "day": "2026-09-30",
+   "km": 1.3,
+   "Dfr": 1.29,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260930105147",
+   "day": "2026-09-30",
+   "km": 1.3,
+   "Dfr": 1.28,
+   "src": "tripMeter",
+   "class": "0.01",
+   "distReset": false
+  },
+  {
+   "id": "20260930201247",
+   "day": "2026-09-30",
+   "km": 1.8,
+   "Dfr": 1.7538,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20260930203900",
+   "day": "2026-09-30",
+   "km": 11.8,
+   "Dfr": 11.866,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261001073847",
+   "day": "2026-10-01",
+   "km": 1.2,
+   "Dfr": 1.2059,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261001075702",
+   "day": "2026-10-01",
+   "km": 0.7,
+   "Dfr": 0.6429,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261001081408",
+   "day": "2026-10-01",
+   "km": 1.5,
+   "Dfr": 1.529,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261001165731",
+   "day": "2026-10-01",
+   "km": 1.4,
+   "Dfr": 1.4047,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261001174007",
+   "day": "2026-10-01",
+   "km": 1.3,
+   "Dfr": 1.3576,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261001181932",
+   "day": "2026-10-01",
+   "km": 5.9,
+   "Dfr": 5.8728,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261001195838",
+   "day": "2026-10-01",
+   "km": 17.4,
+   "Dfr": 17.3957,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261002075049",
+   "day": "2026-10-02",
+   "km": 1.2,
+   "Dfr": 1.2505,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261002080404",
+   "day": "2026-10-02",
+   "km": 1.3,
+   "Dfr": 1.2367,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261002190406",
+   "day": "2026-10-02",
+   "km": 3.8,
+   "Dfr": 3.8709,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261002210225",
+   "day": "2026-10-02",
+   "km": 2.3,
+   "Dfr": 2.3494,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261003094844",
+   "day": "2026-10-03",
+   "km": 2.0,
+   "Dfr": 2.0003,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261003143303",
+   "day": "2026-10-03",
+   "km": 2.0,
+   "Dfr": 1.9383,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261003150124",
+   "day": "2026-10-03",
+   "km": 2.3,
+   "Dfr": 2.364,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261003160223",
+   "day": "2026-10-03",
+   "km": 2.8,
+   "Dfr": 2.7778,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261003161905",
+   "day": "2026-10-03",
+   "km": 2.4,
+   "Dfr": 2.3468,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261003163903",
+   "day": "2026-10-03",
+   "km": 1.9,
+   "Dfr": 1.9138,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261003170543",
+   "day": "2026-10-03",
+   "km": 4.9,
+   "Dfr": 4.8961,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261003183235",
+   "day": "2026-10-03",
+   "km": 9.8,
+   "Dfr": 9.7822,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261003185209",
+   "day": "2026-10-03",
+   "km": 3.6,
+   "Dfr": 3.6608,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261004113819",
+   "day": "2026-10-04",
+   "km": 3.0,
+   "Dfr": 2.9233,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261004120258",
+   "day": "2026-10-04",
+   "km": 1.4,
+   "Dfr": 1.4583,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261004125259",
+   "day": "2026-10-04",
+   "km": 1.1,
+   "Dfr": 1.0459,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261004130556",
+   "day": "2026-10-04",
+   "km": 2.0,
+   "Dfr": 2.0464,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261004145200",
+   "day": "2026-10-04",
+   "km": 2.3,
+   "Dfr": 2.3582,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261005074108",
+   "day": "2026-10-05",
+   "km": 2.4,
+   "Dfr": 2.3932,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261005075502",
+   "day": "2026-10-05",
+   "km": 2.5,
+   "Dfr": 2.5138,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261005112302",
+   "day": "2026-10-05",
+   "km": 2.4,
+   "Dfr": 2.3613,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261005113800",
+   "day": "2026-10-05",
+   "km": 2.4,
+   "Dfr": 2.3857,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261006074104",
+   "day": "2026-10-06",
+   "km": 2.4,
+   "Dfr": 2.3669,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261006081457",
+   "day": "2026-10-06",
+   "km": 1.9,
+   "Dfr": 1.8822,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261006195008",
+   "day": "2026-10-06",
+   "km": 2.2,
+   "Dfr": 2.1771,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261006201330",
+   "day": "2026-10-06",
+   "km": 4.4,
+   "Dfr": 4.4013,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261006203800",
+   "day": "2026-10-06",
+   "km": 16.9,
+   "Dfr": 16.9023,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261007074159",
+   "day": "2026-10-07",
+   "km": 2.3,
+   "Dfr": 2.3383,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261007081633",
+   "day": "2026-10-07",
+   "km": 4.1,
+   "Dfr": 4.1898,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261007185244",
+   "day": "2026-10-07",
+   "km": 3.4,
+   "Dfr": 3.3147,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261007221343",
+   "day": "2026-10-07",
+   "km": 3.0,
+   "Dfr": 3.0005,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008073540",
+   "day": "2026-10-08",
+   "km": 2.4,
+   "Dfr": 2.3936,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008075451",
+   "day": "2026-10-08",
+   "km": 2.5,
+   "Dfr": 2.525,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008083436",
+   "day": "2026-10-08",
+   "km": 22.6,
+   "Dfr": 22.5995,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008101458",
+   "day": "2026-10-08",
+   "km": 24.6,
+   "Dfr": 24.6361,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008105520",
+   "day": "2026-10-08",
+   "km": 2.4,
+   "Dfr": 2.409,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008115702",
+   "day": "2026-10-08",
+   "km": 2.4,
+   "Dfr": 2.3721,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008120651",
+   "day": "2026-10-08",
+   "km": 2.4,
+   "Dfr": 2.3852,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008124334",
+   "day": "2026-10-08",
+   "km": 2.3,
+   "Dfr": 2.354,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008125439",
+   "day": "2026-10-08",
+   "km": 2.4,
+   "Dfr": 2.3897,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008153505",
+   "day": "2026-10-08",
+   "km": 2.1,
+   "Dfr": 2.0288,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008154519",
+   "day": "2026-10-08",
+   "km": 1.8,
+   "Dfr": 1.8784,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008195851",
+   "day": "2026-10-08",
+   "km": 10.0,
+   "Dfr": 9.9881,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008202800",
+   "day": "2026-10-08",
+   "km": 2.6,
+   "Dfr": 2.5472,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008210551",
+   "day": "2026-10-08",
+   "km": 2.3,
+   "Dfr": 2.3569,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261008212403",
+   "day": "2026-10-08",
+   "km": 2.4,
+   "Dfr": 2.371,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261009190639",
+   "day": "2026-10-09",
+   "km": 5.5,
+   "Dfr": 5.5187,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261009195319",
+   "day": "2026-10-09",
+   "km": 25.7,
+   "Dfr": 25.6389,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261009203610",
+   "day": "2026-10-09",
+   "km": 25.6,
+   "Dfr": 25.5851,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261009212700",
+   "day": "2026-10-09",
+   "km": 3.0,
+   "Dfr": 3.0316,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261009215051",
+   "day": "2026-10-09",
+   "km": 2.2,
+   "Dfr": 2.2339,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261010065723",
+   "day": "2026-10-10",
+   "km": 127.4,
+   "Dfr": 127.3358,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261010140942",
+   "day": "2026-10-10",
+   "km": 5.0,
+   "Dfr": 4.9999,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261010155326",
+   "day": "2026-10-10",
+   "km": 5.4,
+   "Dfr": 5.4356,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261010194929",
+   "day": "2026-10-10",
+   "km": 118.1,
+   "Dfr": 118.0824,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261010214135",
+   "day": "2026-10-10",
+   "km": 2.2,
+   "Dfr": 2.2642,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261011104238",
+   "day": "2026-10-11",
+   "km": 0.9,
+   "Dfr": 0.8546,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261011123817",
+   "day": "2026-10-11",
+   "km": 6.8,
+   "Dfr": 6.8265,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261011131622",
+   "day": "2026-10-11",
+   "km": 5.9,
+   "Dfr": 5.8398,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261011135937",
+   "day": "2026-10-11",
+   "km": 4.7,
+   "Dfr": 4.6913,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261011142647",
+   "day": "2026-10-11",
+   "km": 2.9,
+   "Dfr": 2.9746,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261011151620",
+   "day": "2026-10-11",
+   "km": 1.2,
+   "Dfr": 1.2034,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261012084125",
+   "day": "2026-10-12",
+   "km": 5.1,
+   "Dfr": 5.0968,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261012092415",
+   "day": "2026-10-12",
+   "km": 2.4,
+   "Dfr": 2.3761,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261012093613",
+   "day": "2026-10-12",
+   "km": 2.4,
+   "Dfr": 2.3507,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261013074234",
+   "day": "2026-10-13",
+   "km": 2.3,
+   "Dfr": 2.3702,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261013081025",
+   "day": "2026-10-13",
+   "km": 2.3,
+   "Dfr": 2.2846,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261013082607",
+   "day": "2026-10-13",
+   "km": 2.5,
+   "Dfr": 2.5286,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261013160043",
+   "day": "2026-10-13",
+   "km": 1.0,
+   "Dfr": 1.0542,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261013194736",
+   "day": "2026-10-13",
+   "km": 2.2,
+   "Dfr": 2.17,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261013200405",
+   "day": "2026-10-13",
+   "km": 26.5,
+   "Dfr": 26.5152,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261013215223",
+   "day": "2026-10-13",
+   "km": 2.4,
+   "Dfr": 2.3835,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261013220801",
+   "day": "2026-10-13",
+   "km": 22.0,
+   "Dfr": 21.9941,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261013225532",
+   "day": "2026-10-13",
+   "km": 2.4,
+   "Dfr": 2.4665,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261014065143",
+   "day": "2026-10-14",
+   "km": 183.0,
+   "Dfr": 182.9773,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261014092912",
+   "day": "2026-10-14",
+   "km": 128.9,
+   "Dfr": 128.873,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261014222529",
+   "day": "2026-10-14",
+   "km": 44.9,
+   "Dfr": 44.9195,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261015080705",
+   "day": "2026-10-15",
+   "km": 29.9,
+   "Dfr": 29.8968,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261015093709",
+   "day": "2026-10-15",
+   "km": 21.7,
+   "Dfr": 21.6479,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261015101934",
+   "day": "2026-10-15",
+   "km": 5.9,
+   "Dfr": 5.9507,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261015104056",
+   "day": "2026-10-15",
+   "km": 3.9,
+   "Dfr": 3.9021,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261015135510",
+   "day": "2026-10-15",
+   "km": 26.4,
+   "Dfr": 26.3564,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261015145744",
+   "day": "2026-10-15",
+   "km": 30.1,
+   "Dfr": 30.1,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261015183000",
+   "day": "2026-10-15",
+   "km": 44.0,
+   "Dfr": 44.0224,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261016075205",
+   "day": "2026-10-16",
+   "km": 44.7,
+   "Dfr": 44.7086,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261016192356",
+   "day": "2026-10-16",
+   "km": 44.1,
+   "Dfr": 44.1209,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261017100949",
+   "day": "2026-10-17",
+   "km": 43.9,
+   "Dfr": 43.8749,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261017114533",
+   "day": "2026-10-17",
+   "km": 8.2,
+   "Dfr": 8.2537,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261017124221",
+   "day": "2026-10-17",
+   "km": 6.2,
+   "Dfr": 6.2011,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261017140226",
+   "day": "2026-10-17",
+   "km": 68.8,
+   "Dfr": 68.7496,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261017160539",
+   "day": "2026-10-17",
+   "km": 138.0,
+   "Dfr": 138.0069,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261017182249",
+   "day": "2026-10-17",
+   "km": 186.2,
+   "Dfr": 186.2291,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261017220120",
+   "day": "2026-10-17",
+   "km": 1.9,
+   "Dfr": 1.8586,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261017222041",
+   "day": "2026-10-17",
+   "km": 2.4,
+   "Dfr": 2.3603,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261017231301",
+   "day": "2026-10-17",
+   "km": 2.3,
+   "Dfr": 2.3732,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261101143631",
+   "day": "2026-11-01",
+   "km": 12.8,
+   "Dfr": 12.7747,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261101151023",
+   "day": "2026-11-01",
+   "km": 3.5,
+   "Dfr": 3.4834,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261101161127",
+   "day": "2026-11-01",
+   "km": 9.7,
+   "Dfr": 9.7282,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261101173614",
+   "day": "2026-11-01",
+   "km": 2.5,
+   "Dfr": 2.53,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261101175638",
+   "day": "2026-11-01",
+   "km": 3.1,
+   "Dfr": 3.0146,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261101181530",
+   "day": "2026-11-01",
+   "km": 1.6,
+   "Dfr": 1.6372,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261102074002",
+   "day": "2026-11-02",
+   "km": 2.3,
+   "Dfr": 2.3478,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261102081215",
+   "day": "2026-11-02",
+   "km": 1.9,
+   "Dfr": 1.8927,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261102143412",
+   "day": "2026-11-02",
+   "km": 2.5,
+   "Dfr": 2.4366,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261102144215",
+   "day": "2026-11-02",
+   "km": 4.0,
+   "Dfr": 4.0211,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261103074010",
+   "day": "2026-11-03",
+   "km": 2.4,
+   "Dfr": 2.3947,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261103075355",
+   "day": "2026-11-03",
+   "km": 3.6,
+   "Dfr": 3.5949,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261103150748",
+   "day": "2026-11-03",
+   "km": 1.7,
+   "Dfr": 1.7609,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261103152337",
+   "day": "2026-11-03",
+   "km": 2.2,
+   "Dfr": 2.1289,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261103195557",
+   "day": "2026-11-03",
+   "km": 19.1,
+   "Dfr": 19.1629,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261104074512",
+   "day": "2026-11-04",
+   "km": 2.5,
+   "Dfr": 2.4319,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261104082516",
+   "day": "2026-11-04",
+   "km": 1.0,
+   "Dfr": 1.0508,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261104191225",
+   "day": "2026-11-04",
+   "km": 2.0,
+   "Dfr": 1.9374,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261104192352",
+   "day": "2026-11-04",
+   "km": 2.1,
+   "Dfr": 2.1864,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261104194019",
+   "day": "2026-11-04",
+   "km": 2.3,
+   "Dfr": 2.2422,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261104212625",
+   "day": "2026-11-04",
+   "km": 0.8,
+   "Dfr": 0.7864,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261104213414",
+   "day": "2026-11-04",
+   "km": 18.0,
+   "Dfr": 18.0234,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261105091342",
+   "day": "2026-11-05",
+   "km": 5.9,
+   "Dfr": 5.9336,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261105192415",
+   "day": "2026-11-05",
+   "km": 2.1,
+   "Dfr": 2.0291,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261105195241",
+   "day": "2026-11-05",
+   "km": 1.9,
+   "Dfr": 1.8914,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261105215215",
+   "day": "2026-11-05",
+   "km": 12.6,
+   "Dfr": 12.6296,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261106074822",
+   "day": "2026-11-06",
+   "km": 4.2,
+   "Dfr": 4.2083,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261106142259",
+   "day": "2026-11-06",
+   "km": 1.9,
+   "Dfr": 1.8917,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261106204543",
+   "day": "2026-11-06",
+   "km": 23.1,
+   "Dfr": 23.1467,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261106212328",
+   "day": "2026-11-06",
+   "km": 33.6,
+   "Dfr": 33.5533,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261107095001",
+   "day": "2026-11-07",
+   "km": 4.1,
+   "Dfr": 4.1463,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261107112419",
+   "day": "2026-11-07",
+   "km": 9.0,
+   "Dfr": 9.0176,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261107115136",
+   "day": "2026-11-07",
+   "km": 3.6,
+   "Dfr": 3.5914,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261107121030",
+   "day": "2026-11-07",
+   "km": 2.0,
+   "Dfr": 1.9341,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261107134743",
+   "day": "2026-11-07",
+   "km": 6.8,
+   "Dfr": 6.8528,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261107141949",
+   "day": "2026-11-07",
+   "km": 7.5,
+   "Dfr": 7.4422,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261107144512",
+   "day": "2026-11-07",
+   "km": 1.5,
+   "Dfr": 1.5605,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261107150129",
+   "day": "2026-11-07",
+   "km": 0.9,
+   "Dfr": 0.8971,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261107152529",
+   "day": "2026-11-07",
+   "km": 2.1,
+   "Dfr": 2.0484,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261107165428",
+   "day": "2026-11-07",
+   "km": 3.1,
+   "Dfr": 3.1395,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261108114925",
+   "day": "2026-11-08",
+   "km": 2.4,
+   "Dfr": 2.3909,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261108122611",
+   "day": "2026-11-08",
+   "km": 2.4,
+   "Dfr": 2.3725,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261108125629",
+   "day": "2026-11-08",
+   "km": 2.2,
+   "Dfr": 2.1888,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261108130932",
+   "day": "2026-11-08",
+   "km": 2.1,
+   "Dfr": 2.1744,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261108162723",
+   "day": "2026-11-08",
+   "km": 1.1,
+   "Dfr": 1.0671,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261108165701",
+   "day": "2026-11-08",
+   "km": 5.6,
+   "Dfr": 5.5814,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261108183425",
+   "day": "2026-11-08",
+   "km": 15.0,
+   "Dfr": 15.0151,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261109074526",
+   "day": "2026-11-09",
+   "km": 2.3,
+   "Dfr": 2.3419,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261109080401",
+   "day": "2026-11-09",
+   "km": 2.5,
+   "Dfr": 2.4879,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261109160741",
+   "day": "2026-11-09",
+   "km": 1.8,
+   "Dfr": 1.7575,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261109161916",
+   "day": "2026-11-09",
+   "km": 2.1,
+   "Dfr": 2.0994,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261109183227",
+   "day": "2026-11-09",
+   "km": 1.6,
+   "Dfr": 1.6832,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261109195436",
+   "day": "2026-11-09",
+   "km": 2.4,
+   "Dfr": 2.3653,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261109201142",
+   "day": "2026-11-09",
+   "km": 2.4,
+   "Dfr": 2.3708,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261110183720",
+   "day": "2026-11-10",
+   "km": 4.4,
+   "Dfr": 4.3706,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261110195035",
+   "day": "2026-11-10",
+   "km": 4.9,
+   "Dfr": 4.9846,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261111073956",
+   "day": "2026-11-11",
+   "km": 2.4,
+   "Dfr": 2.3444,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261111081153",
+   "day": "2026-11-11",
+   "km": 4.2,
+   "Dfr": 4.2225,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261111213101",
+   "day": "2026-11-11",
+   "km": 2.5,
+   "Dfr": 2.5215,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261112074146",
+   "day": "2026-11-12",
+   "km": 2.4,
+   "Dfr": 2.4045,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261112081552",
+   "day": "2026-11-12",
+   "km": 1.8,
+   "Dfr": 1.8616,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261113074229",
+   "day": "2026-11-13",
+   "km": 2.5,
+   "Dfr": 2.4332,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261113080059",
+   "day": "2026-11-13",
+   "km": 1.3,
+   "Dfr": 1.3637,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261113080859",
+   "day": "2026-11-13",
+   "km": 2.5,
+   "Dfr": 2.5064,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261113144859",
+   "day": "2026-11-13",
+   "km": 2.8,
+   "Dfr": 2.7608,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261113151113",
+   "day": "2026-11-13",
+   "km": 2.0,
+   "Dfr": 1.9813,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261113152154",
+   "day": "2026-11-13",
+   "km": 3.7,
+   "Dfr": 3.7131,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261113193007",
+   "day": "2026-11-13",
+   "km": 2.5,
+   "Dfr": 2.5573,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261113195324",
+   "day": "2026-11-13",
+   "km": 2.7,
+   "Dfr": 2.6391,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261114120116",
+   "day": "2026-11-14",
+   "km": 4.6,
+   "Dfr": 4.6659,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261114121615",
+   "day": "2026-11-14",
+   "km": 2.2,
+   "Dfr": 2.1628,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261114141728",
+   "day": "2026-11-14",
+   "km": 1.8,
+   "Dfr": 1.7622,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261114145942",
+   "day": "2026-11-14",
+   "km": 1.7,
+   "Dfr": 1.7339,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261114151459",
+   "day": "2026-11-14",
+   "km": 5.0,
+   "Dfr": 5.0323,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261114161750",
+   "day": "2026-11-14",
+   "km": 1.9,
+   "Dfr": 1.8529,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261115115148",
+   "day": "2026-11-15",
+   "km": 2.5,
+   "Dfr": 2.5472,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261115121030",
+   "day": "2026-11-15",
+   "km": 3.1,
+   "Dfr": 3.0176,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261115130341",
+   "day": "2026-11-15",
+   "km": 2.2,
+   "Dfr": 2.2078,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261115131944",
+   "day": "2026-11-15",
+   "km": 84.5,
+   "Dfr": 84.5672,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261115145800",
+   "day": "2026-11-15",
+   "km": 3.2,
+   "Dfr": 3.1684,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261115173010",
+   "day": "2026-11-15",
+   "km": 5.8,
+   "Dfr": 5.7906,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261115181913",
+   "day": "2026-11-15",
+   "km": 65.0,
+   "Dfr": 64.9936,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261115192552",
+   "day": "2026-11-15",
+   "km": 29.1,
+   "Dfr": 29.095,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261116074222",
+   "day": "2026-11-16",
+   "km": 2.4,
+   "Dfr": 2.4447,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261116075952",
+   "day": "2026-11-16",
+   "km": 4.0,
+   "Dfr": 3.9533,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261116134416",
+   "day": "2026-11-16",
+   "km": 1.7,
+   "Dfr": 1.7646,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261116135534",
+   "day": "2026-11-16",
+   "km": 5.5,
+   "Dfr": 5.5116,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261116141933",
+   "day": "2026-11-16",
+   "km": 8.1,
+   "Dfr": 8.0091,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261117181916",
+   "day": "2026-11-17",
+   "km": 1.0,
+   "Dfr": 1.0753,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261117182750",
+   "day": "2026-11-17",
+   "km": 1.5,
+   "Dfr": 1.4606,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261117194657",
+   "day": "2026-11-17",
+   "km": 3.3,
+   "Dfr": 3.2706,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261117201110",
+   "day": "2026-11-17",
+   "km": 17.3,
+   "Dfr": 17.316,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261118075513",
+   "day": "2026-11-18",
+   "km": 2.3,
+   "Dfr": 2.334,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261118081318",
+   "day": "2026-11-18",
+   "km": 1.2,
+   "Dfr": 1.174,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261118090534",
+   "day": "2026-11-18",
+   "km": 2.9,
+   "Dfr": 2.9588,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261118201238",
+   "day": "2026-11-18",
+   "km": 2.6,
+   "Dfr": 2.5491,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261119073643",
+   "day": "2026-11-19",
+   "km": 2.4,
+   "Dfr": 2.3892,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261119075136",
+   "day": "2026-11-19",
+   "km": 2.8,
+   "Dfr": 2.8081,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261119081942",
+   "day": "2026-11-19",
+   "km": 1.9,
+   "Dfr": 1.8858,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261120084535",
+   "day": "2026-11-20",
+   "km": 2.4,
+   "Dfr": 2.4344,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261120090232",
+   "day": "2026-11-20",
+   "km": 1.5,
+   "Dfr": 1.4781,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261120092936",
+   "day": "2026-11-20",
+   "km": 1.1,
+   "Dfr": 1.0525,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261121094652",
+   "day": "2026-11-21",
+   "km": 4.0,
+   "Dfr": 4.0323,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261121121220",
+   "day": "2026-11-21",
+   "km": 1.1,
+   "Dfr": 1.0836,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261121144018",
+   "day": "2026-11-21",
+   "km": 1.9,
+   "Dfr": 1.9479,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261121152249",
+   "day": "2026-11-21",
+   "km": 1.8,
+   "Dfr": 1.7742,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261121154022",
+   "day": "2026-11-21",
+   "km": 1.9,
+   "Dfr": 1.9195,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261121155124",
+   "day": "2026-11-21",
+   "km": 6.0,
+   "Dfr": 5.9889,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261121170258",
+   "day": "2026-11-21",
+   "km": 1.9,
+   "Dfr": 1.8686,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261121175652",
+   "day": "2026-11-21",
+   "km": 4.0,
+   "Dfr": 4.0457,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261121215753",
+   "day": "2026-11-21",
+   "km": 2.2,
+   "Dfr": 2.1914,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261122054608",
+   "day": "2026-11-22",
+   "km": 4.0,
+   "Dfr": 3.9487,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261122132529",
+   "day": "2026-11-22",
+   "km": 1.5,
+   "Dfr": 1.5294,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261122134341",
+   "day": "2026-11-22",
+   "km": 0.7,
+   "Dfr": 0.7243,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261122135957",
+   "day": "2026-11-22",
+   "km": 1.9,
+   "Dfr": 1.855,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261122141357",
+   "day": "2026-11-22",
+   "km": 3.6,
+   "Dfr": 3.5962,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261122150053",
+   "day": "2026-11-22",
+   "km": 7.1,
+   "Dfr": 7.1136,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261122160047",
+   "day": "2026-11-22",
+   "km": 13.3,
+   "Dfr": 13.2773,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261122181103",
+   "day": "2026-11-22",
+   "km": 2.6,
+   "Dfr": 2.6239,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261122193355",
+   "day": "2026-11-22",
+   "km": 2.2,
+   "Dfr": 2.1989,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261122200253",
+   "day": "2026-11-22",
+   "km": 2.2,
+   "Dfr": 2.2162,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261123074629",
+   "day": "2026-11-23",
+   "km": 2.4,
+   "Dfr": 2.3271,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261123080934",
+   "day": "2026-11-23",
+   "km": 2.4,
+   "Dfr": 2.4946,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261123205834",
+   "day": "2026-11-23",
+   "km": 13.2,
+   "Dfr": 13.1375,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261123214138",
+   "day": "2026-11-23",
+   "km": 2.5,
+   "Dfr": 2.5481,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261124075232",
+   "day": "2026-11-24",
+   "km": 2.4,
+   "Dfr": 2.3975,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261124082614",
+   "day": "2026-11-24",
+   "km": 4.2,
+   "Dfr": 4.2015,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261124205021",
+   "day": "2026-11-24",
+   "km": 18.4,
+   "Dfr": 18.3876,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261125074456",
+   "day": "2026-11-25",
+   "km": 5.2,
+   "Dfr": 5.2317,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126075013",
+   "day": "2026-11-26",
+   "km": 2.3,
+   "Dfr": 2.3395,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126082224",
+   "day": "2026-11-26",
+   "km": 1.1,
+   "Dfr": 1.1441,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126083626",
+   "day": "2026-11-26",
+   "km": 2.7,
+   "Dfr": 2.7018,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126141428",
+   "day": "2026-11-26",
+   "km": 3.8,
+   "Dfr": 3.7616,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126170101",
+   "day": "2026-11-26",
+   "km": 2.3,
+   "Dfr": 2.3443,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126171713",
+   "day": "2026-11-26",
+   "km": 1.3,
+   "Dfr": 1.2902,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126172412",
+   "day": "2026-11-26",
+   "km": 2.1,
+   "Dfr": 2.1224,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126184131",
+   "day": "2026-11-26",
+   "km": 2.2,
+   "Dfr": 2.2015,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126185246",
+   "day": "2026-11-26",
+   "km": 2.2,
+   "Dfr": 2.1881,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126195331",
+   "day": "2026-11-26",
+   "km": 2.1,
+   "Dfr": 2.1942,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261126200810",
+   "day": "2026-11-26",
+   "km": 27.0,
+   "Dfr": 26.9705,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127075520",
+   "day": "2026-11-27",
+   "km": 2.4,
+   "Dfr": 2.3409,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127081048",
+   "day": "2026-11-27",
+   "km": 2.5,
+   "Dfr": 2.4959,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127104935",
+   "day": "2026-11-27",
+   "km": 5.2,
+   "Dfr": 5.2537,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127111123",
+   "day": "2026-11-27",
+   "km": 5.6,
+   "Dfr": 5.6308,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127141144",
+   "day": "2026-11-27",
+   "km": 2.0,
+   "Dfr": 1.9843,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127142915",
+   "day": "2026-11-27",
+   "km": 4.9,
+   "Dfr": 4.8804,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127145308",
+   "day": "2026-11-27",
+   "km": 5.9,
+   "Dfr": 5.9311,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127152835",
+   "day": "2026-11-27",
+   "km": 1.5,
+   "Dfr": 1.4189,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127155532",
+   "day": "2026-11-27",
+   "km": 1.8,
+   "Dfr": 1.8147,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127162241",
+   "day": "2026-11-27",
+   "km": 3.0,
+   "Dfr": 2.959,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261127193529",
+   "day": "2026-11-27",
+   "km": 1.6,
+   "Dfr": 1.6274,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261128095515",
+   "day": "2026-11-28",
+   "km": 2.0,
+   "Dfr": 1.9439,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261128102005",
+   "day": "2026-11-28",
+   "km": 2.0,
+   "Dfr": 1.9406,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261128115409",
+   "day": "2026-11-28",
+   "km": 1.9,
+   "Dfr": 1.9315,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261128122019",
+   "day": "2026-11-28",
+   "km": 1.9,
+   "Dfr": 1.8642,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261128144135",
+   "day": "2026-11-28",
+   "km": 2.4,
+   "Dfr": 2.3708,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261128152513",
+   "day": "2026-11-28",
+   "km": 8.5,
+   "Dfr": 8.5641,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261128160012",
+   "day": "2026-11-28",
+   "km": 5.0,
+   "Dfr": 4.9369,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261128162212",
+   "day": "2026-11-28",
+   "km": 1.7,
+   "Dfr": 1.7532,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261128163858",
+   "day": "2026-11-28",
+   "km": 2.0,
+   "Dfr": 1.951,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261128170705",
+   "day": "2026-11-28",
+   "km": 1.8,
+   "Dfr": 1.8557,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261129151950",
+   "day": "2026-11-29",
+   "km": 22.6,
+   "Dfr": 22.6126,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261129163418",
+   "day": "2026-11-29",
+   "km": 1.2,
+   "Dfr": 1.1446,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261129170148",
+   "day": "2026-11-29",
+   "km": 2.5,
+   "Dfr": 2.5271,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261129174118",
+   "day": "2026-11-29",
+   "km": 30.9,
+   "Dfr": 30.8821,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261130075026",
+   "day": "2026-11-30",
+   "km": 2.4,
+   "Dfr": 2.3882,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261130080818",
+   "day": "2026-11-30",
+   "km": 4.8,
+   "Dfr": 4.8654,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261130083059",
+   "day": "2026-11-30",
+   "km": 2.5,
+   "Dfr": 2.4896,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261130170336",
+   "day": "2026-11-30",
+   "km": 5.1,
+   "Dfr": 5.0247,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261201074638",
+   "day": "2026-12-01",
+   "km": 2.4,
+   "Dfr": 2.4021,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261201080600",
+   "day": "2026-12-01",
+   "km": 0.7,
+   "Dfr": 0.738,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261201082119",
+   "day": "2026-12-01",
+   "km": 1.9,
+   "Dfr": 1.8921,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261201195500",
+   "day": "2026-12-01",
+   "km": 1.9,
+   "Dfr": 1.8815,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261201201257",
+   "day": "2026-12-01",
+   "km": 2.2,
+   "Dfr": 2.2174,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261202074012",
+   "day": "2026-12-02",
+   "km": 6.3,
+   "Dfr": 6.2863,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261202142755",
+   "day": "2026-12-02",
+   "km": 2.1,
+   "Dfr": 2.0774,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261202144147",
+   "day": "2026-12-02",
+   "km": 1.9,
+   "Dfr": 1.9003,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261202193014",
+   "day": "2026-12-02",
+   "km": 1.7,
+   "Dfr": 1.7057,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261202204514",
+   "day": "2026-12-02",
+   "km": 2.5,
+   "Dfr": 2.5523,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261202211249",
+   "day": "2026-12-02",
+   "km": 17.0,
+   "Dfr": 17.0167,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261203075414",
+   "day": "2026-12-03",
+   "km": 1.0,
+   "Dfr": 1.0105,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261203081505",
+   "day": "2026-12-03",
+   "km": 1.0,
+   "Dfr": 1.0124,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261203082616",
+   "day": "2026-12-03",
+   "km": 2.6,
+   "Dfr": 2.5419,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261203084017",
+   "day": "2026-12-03",
+   "km": 2.4,
+   "Dfr": 2.3779,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261203091935",
+   "day": "2026-12-03",
+   "km": 4.7,
+   "Dfr": 4.7252,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261204074534",
+   "day": "2026-12-04",
+   "km": 1.2,
+   "Dfr": 1.2271,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261204075859",
+   "day": "2026-12-04",
+   "km": 1.4,
+   "Dfr": 1.3703,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261204205008",
+   "day": "2026-12-04",
+   "km": 2.4,
+   "Dfr": 2.38,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261204210212",
+   "day": "2026-12-04",
+   "km": 3.6,
+   "Dfr": 3.6518,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261204213151",
+   "day": "2026-12-04",
+   "km": 1.9,
+   "Dfr": 1.8611,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261204214948",
+   "day": "2026-12-04",
+   "km": 10.9,
+   "Dfr": 10.9102,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205094520",
+   "day": "2026-12-05",
+   "km": 1.1,
+   "Dfr": 1.1308,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205095513",
+   "day": "2026-12-05",
+   "km": 1.6,
+   "Dfr": 1.5222,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205101344",
+   "day": "2026-12-05",
+   "km": 2.1,
+   "Dfr": 2.1137,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205115155",
+   "day": "2026-12-05",
+   "km": 1.1,
+   "Dfr": 1.1228,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205120508",
+   "day": "2026-12-05",
+   "km": 1.1,
+   "Dfr": 1.1095,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205141229",
+   "day": "2026-12-05",
+   "km": 2.4,
+   "Dfr": 2.3691,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205142419",
+   "day": "2026-12-05",
+   "km": 2.1,
+   "Dfr": 2.0806,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205145855",
+   "day": "2026-12-05",
+   "km": 2.3,
+   "Dfr": 2.3671,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205154008",
+   "day": "2026-12-05",
+   "km": 15.2,
+   "Dfr": 15.1845,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205162208",
+   "day": "2026-12-05",
+   "km": 2.4,
+   "Dfr": 2.3795,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261205170859",
+   "day": "2026-12-05",
+   "km": 4.4,
+   "Dfr": 4.36,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261206165031",
+   "day": "2026-12-06",
+   "km": 0.9,
+   "Dfr": 0.8915,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261206173616",
+   "day": "2026-12-06",
+   "km": 1.4,
+   "Dfr": 1.3557,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261206175629",
+   "day": "2026-12-06",
+   "km": 2.5,
+   "Dfr": 2.5503,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261206205037",
+   "day": "2026-12-06",
+   "km": 12.3,
+   "Dfr": 12.3103,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261207074236",
+   "day": "2026-12-07",
+   "km": 1.2,
+   "Dfr": 1.2175,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261207075555",
+   "day": "2026-12-07",
+   "km": 1.3,
+   "Dfr": 1.2306,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261208074643",
+   "day": "2026-12-08",
+   "km": 1.2,
+   "Dfr": 1.2807,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261208081730",
+   "day": "2026-12-08",
+   "km": 1.5,
+   "Dfr": 1.5308,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261208150836",
+   "day": "2026-12-08",
+   "km": 2.2,
+   "Dfr": 2.1958,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261209125336",
+   "day": "2026-12-09",
+   "km": 4.9,
+   "Dfr": 4.9155,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261209134356",
+   "day": "2026-12-09",
+   "km": 3.1,
+   "Dfr": 3.146,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261209143716",
+   "day": "2026-12-09",
+   "km": 0.8,
+   "Dfr": 0.7477,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261209210845",
+   "day": "2026-12-09",
+   "km": 1.7,
+   "Dfr": 1.7074,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261209215227",
+   "day": "2026-12-09",
+   "km": 12.0,
+   "Dfr": 11.9792,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261210074437",
+   "day": "2026-12-10",
+   "km": 1.2,
+   "Dfr": 1.1981,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261210080200",
+   "day": "2026-12-10",
+   "km": 0.6,
+   "Dfr": 0.6119,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261210081926",
+   "day": "2026-12-10",
+   "km": 2.1,
+   "Dfr": 2.1162,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261211075436",
+   "day": "2026-12-11",
+   "km": 1.2,
+   "Dfr": 1.2452,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261211080927",
+   "day": "2026-12-11",
+   "km": 2.6,
+   "Dfr": 2.5393,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261211082622",
+   "day": "2026-12-11",
+   "km": 2.3,
+   "Dfr": 2.3739,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261211205747",
+   "day": "2026-12-11",
+   "km": 20.4,
+   "Dfr": 20.407,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261211221611",
+   "day": "2026-12-11",
+   "km": 1.8,
+   "Dfr": 1.7243,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261212094232",
+   "day": "2026-12-12",
+   "km": 2.1,
+   "Dfr": 2.1548,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261212120728",
+   "day": "2026-12-12",
+   "km": 6.6,
+   "Dfr": 6.5754,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261212135121",
+   "day": "2026-12-12",
+   "km": 1.1,
+   "Dfr": 1.1566,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261212144006",
+   "day": "2026-12-12",
+   "km": 3.9,
+   "Dfr": 3.8735,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261212150400",
+   "day": "2026-12-12",
+   "km": 2.0,
+   "Dfr": 1.9563,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261212151246",
+   "day": "2026-12-12",
+   "km": 2.3,
+   "Dfr": 2.3692,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261212163407",
+   "day": "2026-12-12",
+   "km": 1.4,
+   "Dfr": 1.3457,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261212164513",
+   "day": "2026-12-12",
+   "km": 3.1,
+   "Dfr": 3.0876,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261212192356",
+   "day": "2026-12-12",
+   "km": 2.0,
+   "Dfr": 2.0326,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261212194655",
+   "day": "2026-12-12",
+   "km": 1.9,
+   "Dfr": 1.8809,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261213114807",
+   "day": "2026-12-13",
+   "km": 33.1,
+   "Dfr": 33.0802,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261213124800",
+   "day": "2026-12-13",
+   "km": 48.4,
+   "Dfr": 48.4186,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261213152843",
+   "day": "2026-12-13",
+   "km": 7.0,
+   "Dfr": 6.9933,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261213163501",
+   "day": "2026-12-13",
+   "km": 1.0,
+   "Dfr": 1.0399,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261213180430",
+   "day": "2026-12-13",
+   "km": 2.6,
+   "Dfr": 2.6023,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261213192929",
+   "day": "2026-12-13",
+   "km": 66.1,
+   "Dfr": 66.1165,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261213204346",
+   "day": "2026-12-13",
+   "km": 23.1,
+   "Dfr": 23.0873,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261213222721",
+   "day": "2026-12-13",
+   "km": 2.8,
+   "Dfr": 2.7476,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261214075452",
+   "day": "2026-12-14",
+   "km": 1.2,
+   "Dfr": 1.2507,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  },
+  {
+   "id": "20261214081205",
+   "day": "2026-12-14",
+   "km": 1.3,
+   "Dfr": 1.2496,
+   "src": "tripMeter",
+   "class": "finer",
+   "distReset": false
+  }
+ ],
+ "milestone": "M926",
+ "spec": "analyses/M926_spec.md Rev 2",
+ "stats": {
+  "cacheHits": 878,
+  "extracted": 0,
+  "noRawFile": 0
+ },
+ "extractorSourceHash": "33423db6d203bdd7",
+ "seed": 42,
+ "draws": 4000,
+ "pandasVersion": "3.0.2",
+ "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db",
+ "toolSha256": "ce8add39908eef15e4fcc46988cea70b83f1017bfa61538eff41bacd9a4bdd95"
+}

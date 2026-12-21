@@ -892,6 +892,8 @@ RULES.append(Rule("M924-loaded-spread-denominator", "regex", "M924: '95,700 pair
                   rx=r"\bpaired samples \d+ drives pooled recomputation\b|\bpaired samples s eolbaselines nspreadfiles drives\b", scope=("dom", "jsx")))
 RULES.append(Rule("M924-pooled-baseline-drives", "regex", "M924: the pooled-baseline drive count says which pairs it covers (paired cell-voltage+current samples, of which N contribute loaded pairs)",
                   rx=r"\bwith paired cell voltage current \d+ with all four pack sensors\b", scope=("dom",)))
+RULES.append(Rule("M926-fullres-wording", "regex", "M926: the full-resolution distance is a distance basis, never a corrected, true or more accurate distance (the master 0.1 km value is not an error); the difference between rows is a basis difference, not a correction of the legacy figure",
+                  rx=r"\b(?:corrected|true|more accurate) (?:trip )?distance\b|\bcorrected (?:fuel )?(?:rate|figure)\b", scope=("dom", "jsx")))
 RULES.append(Rule("M921b-config-cold-start-note", "regex", "M921b: the SOH note states what the counter omits (a cold-start stress term), not that cold start is the dataset's named risk",
                   rx=r"\bdoes not yet reflect winter cold start driving\b|\bthe dataset s 1 named risk\b", scope=("config",)))
 

@@ -10594,6 +10594,30 @@ function FxCohortGate({coh,chart,children}){
 function FxScopeNote({coh}){
   return coh==="all"?null:<div data-fx-cohort-note="1" style={{fontSize:9.5,color:"#b45309",marginBottom:4}}>Cohort view: individual trips of the selected thermal cohort are shown on common axes; the intervals and band statistics in the All-data view are corpus-wide and are not recomputed per cohort.</div>;
 }
+function FuelFullResView(){
+  const T = S.fuelTripEligibility;
+  if(!T || !T.arms || !T.arms.L || !T.arms.P || !T.paired || !T.inventory) return null;
+  const A = T.arms, PR = T.paired, I = T.inventory, sc = I.sideChangeAt2km, cl = I.byResolutionClass || {};
+  const f2 = x => x==null ? "n/a" : Number(x).toFixed(2), f3 = x => x==null ? "n/a" : Number(x).toFixed(3), f0 = x => x==null ? "n/a" : Number(x).toFixed(0);
+  const est = e => e && e.est!=null ? f3(e.est) + (e.ci95 ? " (" + f3(e.ci95[0]) + "\u2013" + f3(e.ci95[1]) + ")" : "") : "n/a";
+  const dif = e => e && e.est!=null ? (e.est>0?"+":"") + f3(e.est) + (e.ci95 ? " (" + (e.ci95[0]>0?"+":"") + f3(e.ci95[0]) + " to " + (e.ci95[1]>0?"+":"") + f3(e.ci95[1]) + ")" : "") : "n/a";
+  const rows = [["L","Legacy set: master distance (rounded to 0.1 km) of 2 km or more"],["S","Selection by full-resolution distance, master distance as denominator"],["N","Selection by master distance, full-resolution distance as denominator"],["P","Selection and denominator both on full-resolution distance"]];
+  const rc = T.regressionCase, V = T.verdict;
+  return (
+    <div data-fuel-fullres="1" style={{fontSize:10.5,color:"#334155",lineHeight:1.6}}>
+      <p style={{margin:"0 0 6px"}}><strong>Fuel rate of logged trips of 2 km or more on full-resolution distance (logged counter and logged distance channels; beside the set above, replacing nothing).</strong> The master stores each trip distance rounded to 0.1 km, so the 2 km cut can fall on the wrong side for a borderline trip. Here the distance comes from the raw trip meter at its own resolution; the four rows change the selection, the denominator, or both. Trips under 2 km are not in this table; the trip-length section above shows them from 0.5 km.</p>
+      <table style={{fontSize:10,borderCollapse:"collapse"}} data-ff-table="1">
+        <thead><tr style={{textAlign:"left",color:"#64748b"}}><th style={{padding:"2px 8px"}}>Set</th><th style={{padding:"2px 8px"}}>Trips / days</th><th style={{padding:"2px 8px"}}>Pooled L/100 km (95% interval, calendar days resampled)</th></tr></thead>
+        <tbody>{rows.map(([k,lab]) => A[k] ? (<tr key={k} data-ff-row={k}><td style={{padding:"2px 8px"}}>{lab}</td><td style={{padding:"2px 8px"}}>{A[k].nTrips} / {A[k].nDays}</td><td style={{padding:"2px 8px"}}>{est(A[k])}</td></tr>) : null)}</tbody>
+      </table>
+      <p style={{margin:"6px 0 0"}} data-ff-diff="1">Difference to the legacy set, L/100 km (paired on the same resampled days): both {dif(PR["P-L"])}; selection only {dif(PR["S-L"])}; denominator only {dif(PR["N-L"])}. {V && V.practicalDifference ? "The both-changed difference is at or above the review margin of " + f2(V.reviewMarginLper100) + " L/100 km; it is a basis difference (selection and distance definition), not a correction of the legacy figure." : "The both-changed difference is below the review margin of " + (V ? f2(V.reviewMarginLper100) : "n/a") + " L/100 km: no practical difference at this margin."}</p>
+      <p style={{margin:"4px 0 0"}} data-ff-side="1">{sc.n} of {I.nWithFullResDistance} drives change side of 2 km when the full-resolution distance replaces the rounded one ({sc.toBelow} fall below 2 km, {sc.toAbove} rise above it; {T.nTripsChangingSideAmongFuelTrips} of them are fuel-logged trips). The distance differs from the master value by a median of {f0(1000*I.absDiffDfrMasterKm.median)} m and a 95th percentile of {f0(1000*I.absDiffDfrMasterKm.p95)} m. Why all of them fall below 2 km: {T.sideChangeAsymmetry}.</p>
+      <p style={{margin:"4px 0 0"}} data-ff-res="1">Distance resolution of the trip meter in the logged files: {Object.keys(cl).filter(k => k!=="unknown").map(k => (k==="finer" ? "finer than 0.01 km" : k + " km") + " in " + cl[k] + " drives").join(", ")}{cl.unknown ? "; " + cl.unknown + " on the odometer fallback" : ""}. Drives at 0.1 km resolution ({I.notFullResolution}) are labelled not full-resolution and stay in the table.</p>
+      {rc ? (<p style={{margin:"4px 0 0"}} data-ff-reset="1">The 2026-09-06 counter reset ({rc.file.replace(".csv","")}): the total odometer falls while the trip meter and the fuel counter do not; the trip meter gives {f3(rc.DfrKm)} km and the trip is below 2 km in every row.</p>) : null}
+      <p style={{margin:"4px 0 0",fontSize:9.5,color:"#94a3b8"}}>Fuel counter and rate are logged / app-calculated, not an external calibration; the distance channels are logged / app-calculated and their origin is not established from the file. A difference between rows mixes the selection with the distance definition. Day-clustered intervals only; no cadence contrast is drawn. Not cleared for the article.</p>
+    </div>
+  );
+}
 function FuelAgreement(){
   const Z=S.fuelAnalytics; if(!Z) return null;
   const coh=useCohort(); const F=Z.fuel12, R=Z.reconciliation, W=R.withoutFuelData;
@@ -14351,6 +14375,7 @@ export default function App() {
         <Section seasonAware title={`Fuel data consistency: rate integral versus counter (logged/app-calculated; ${S.fuelAnalytics?.reconciliation?.analysisEligible} trips)`} accent="#0f766e"><FuelAgreement/></Section>
         <Section seasonAware title="Fuel consumption versus trip length (logged counter; descriptive)" accent="#0f766e"><FuelVsTripLength/></Section>
         <Section seasonAware title="Fuel use across trips and over time (logged counter; descriptive)" accent="#0f766e"><FuelDistributionTrend/></Section>
+        <Section seasonAware title="Fuel rate on full-resolution trip distance (logged counter; beside the 2 km set)" accent="#0f766e"><FuelFullResView/></Section>
         <Section seasonAware title="Fuel used while stopped (logged rate; temporal states)" accent="#0f766e"><FuelStates/></Section>
         <Section seasonAware title="Warm-up fuel trajectory after the first engine start (logged rate; descriptive associations)" accent="#0f766e"><FuelWarmup/></Section>
       </>)}
