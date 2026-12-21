@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-21T10:08:19+00:00",
- "changelog_head": "## M927 (2026-12-21): M927: cloud signal-specific lookup offsets (speed, pedal, coolant, position) as a labelled auxiliary later-file check, with the cloud-note provenance",
+ "generated_utc": "2026-12-21T11:13:59+00:00",
+ "changelog_head": "## M932 (2026-12-21): M932: drives per trip-distance bin and each bin's share of the total distance (chart on the distribution tab)",
  "drive_master": {
   "rows": 878,
   "cols": 190,
@@ -8,10 +8,10 @@
   "bytes": 931612
  },
  "summary_arrays": {
-  "top_level_keys": 257,
+  "top_level_keys": 258,
   "meta_totalDrives": 878,
   "meta_dateRange": "May 11 \u2013 Dec 14, 2026",
-  "md5": "4afd68ace14d22f956411ef7d5a2039c"
+  "md5": "0a8dad88f0df30d723fed749b2016917"
  },
  "raw": {
   "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "32626031",
+  "head": "ac891c67",
   "dirty": true
  },
  "python": "3.12.10"

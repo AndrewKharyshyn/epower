@@ -1,0 +1,484 @@
+{
+ "byCohort": {
+  "all": {
+   "nDrives": 875,
+   "nFlagged": 2,
+   "km": 11778.9,
+   "kmMasterBasis": 11778.74,
+   "bins": [
+    {
+     "label": "below 0.5",
+     "short": "<0.5",
+     "fromKm": 0.0,
+     "toKm": 0.5,
+     "nDrives": 16,
+     "shareDrives": 0.01829,
+     "km": 5.94,
+     "shareKm": 0.0005,
+     "nFlagged": 0,
+     "nMasterBasis": 15
+    },
+    {
+     "label": "0.5 to 1",
+     "short": "0.5\u20131",
+     "fromKm": 0.5,
+     "toKm": 1.0,
+     "nDrives": 61,
+     "shareDrives": 0.06971,
+     "km": 45.49,
+     "shareKm": 0.00386,
+     "nFlagged": 1,
+     "nMasterBasis": 58
+    },
+    {
+     "label": "1 to 2",
+     "short": "1\u20132",
+     "fromKm": 1.0,
+     "toKm": 2.0,
+     "nDrives": 189,
+     "shareDrives": 0.216,
+     "km": 287.22,
+     "shareKm": 0.02438,
+     "nFlagged": 0,
+     "nMasterBasis": 177
+    },
+    {
+     "label": "2 to 5",
+     "short": "2\u20135",
+     "fromKm": 2.0,
+     "toKm": 5.0,
+     "nDrives": 322,
+     "shareDrives": 0.368,
+     "km": 920.19,
+     "shareKm": 0.07812,
+     "nFlagged": 0,
+     "nMasterBasis": 334
+    },
+    {
+     "label": "5 to 10",
+     "short": "5\u201310",
+     "fromKm": 5.0,
+     "toKm": 10.0,
+     "nDrives": 83,
+     "shareDrives": 0.09486,
+     "km": 567.89,
+     "shareKm": 0.04821,
+     "nFlagged": 0,
+     "nMasterBasis": 86
+    },
+    {
+     "label": "10 to 20",
+     "short": "10\u201320",
+     "fromKm": 10.0,
+     "toKm": 20.0,
+     "nDrives": 67,
+     "shareDrives": 0.07657,
+     "km": 950.52,
+     "shareKm": 0.0807,
+     "nFlagged": 0,
+     "nMasterBasis": 68
+    },
+    {
+     "label": "20 to 50",
+     "short": "20\u201350",
+     "fromKm": 20.0,
+     "toKm": 50.0,
+     "nDrives": 84,
+     "shareDrives": 0.096,
+     "km": 2623.25,
+     "shareKm": 0.22271,
+     "nFlagged": 1,
+     "nMasterBasis": 84
+    },
+    {
+     "label": "50 and longer",
+     "short": "50+",
+     "fromKm": 50.0,
+     "toKm": null,
+     "nDrives": 53,
+     "shareDrives": 0.06057,
+     "km": 6378.4,
+     "shareKm": 0.54151,
+     "nFlagged": 0,
+     "nMasterBasis": 53
+    }
+   ],
+   "nChangeBinAgainstMasterDistance": 26,
+   "under2km": {
+    "shareDrives": 0.304,
+    "shareKm": 0.02875,
+    "nDrives": 266
+   },
+   "under1km": {
+    "shareDrives": 0.088,
+    "shareKm": 0.00437,
+    "nDrives": 77
+   }
+  },
+  "warm": {
+   "nDrives": 421,
+   "nFlagged": 1,
+   "km": 8279.36,
+   "kmMasterBasis": 8279.4,
+   "bins": [
+    {
+     "label": "below 0.5",
+     "short": "<0.5",
+     "fromKm": 0.0,
+     "toKm": 0.5,
+     "nDrives": 4,
+     "shareDrives": 0.0095,
+     "km": 1.68,
+     "shareKm": 0.0002,
+     "nFlagged": 0,
+     "nMasterBasis": 4
+    },
+    {
+     "label": "0.5 to 1",
+     "short": "0.5\u20131",
+     "fromKm": 0.5,
+     "toKm": 1.0,
+     "nDrives": 21,
+     "shareDrives": 0.04988,
+     "km": 16.57,
+     "shareKm": 0.002,
+     "nFlagged": 1,
+     "nMasterBasis": 19
+    },
+    {
+     "label": "1 to 2",
+     "short": "1\u20132",
+     "fromKm": 1.0,
+     "toKm": 2.0,
+     "nDrives": 66,
+     "shareDrives": 0.15677,
+     "km": 100.92,
+     "shareKm": 0.01219,
+     "nFlagged": 0,
+     "nMasterBasis": 62
+    },
+    {
+     "label": "2 to 5",
+     "short": "2\u20135",
+     "fromKm": 2.0,
+     "toKm": 5.0,
+     "nDrives": 147,
+     "shareDrives": 0.34917,
+     "km": 427.29,
+     "shareKm": 0.05161,
+     "nFlagged": 0,
+     "nMasterBasis": 150
+    },
+    {
+     "label": "5 to 10",
+     "short": "5\u201310",
+     "fromKm": 5.0,
+     "toKm": 10.0,
+     "nDrives": 47,
+     "shareDrives": 0.11164,
+     "km": 328.28,
+     "shareKm": 0.03965,
+     "nFlagged": 0,
+     "nMasterBasis": 49
+    },
+    {
+     "label": "10 to 20",
+     "short": "10\u201320",
+     "fromKm": 10.0,
+     "toKm": 20.0,
+     "nDrives": 42,
+     "shareDrives": 0.09976,
+     "km": 583.99,
+     "shareKm": 0.07054,
+     "nFlagged": 0,
+     "nMasterBasis": 43
+    },
+    {
+     "label": "20 to 50",
+     "short": "20\u201350",
+     "fromKm": 20.0,
+     "toKm": 50.0,
+     "nDrives": 51,
+     "shareDrives": 0.12114,
+     "km": 1608.17,
+     "shareKm": 0.19424,
+     "nFlagged": 0,
+     "nMasterBasis": 51
+    },
+    {
+     "label": "50 and longer",
+     "short": "50+",
+     "fromKm": 50.0,
+     "toKm": null,
+     "nDrives": 43,
+     "shareDrives": 0.10214,
+     "km": 5212.47,
+     "shareKm": 0.62957,
+     "nFlagged": 0,
+     "nMasterBasis": 43
+    }
+   ],
+   "nChangeBinAgainstMasterDistance": 12,
+   "under2km": {
+    "shareDrives": 0.21615,
+    "shareKm": 0.01439,
+    "nDrives": 91
+   },
+   "under1km": {
+    "shareDrives": 0.05938,
+    "shareKm": 0.0022,
+    "nDrives": 25
+   }
+  },
+  "shoulder": {
+   "nDrives": 216,
+   "nFlagged": 1,
+   "km": 2227.82,
+   "kmMasterBasis": 2227.64,
+   "bins": [
+    {
+     "label": "below 0.5",
+     "short": "<0.5",
+     "fromKm": 0.0,
+     "toKm": 0.5,
+     "nDrives": 6,
+     "shareDrives": 0.02778,
+     "km": 2.05,
+     "shareKm": 0.00092,
+     "nFlagged": 0,
+     "nMasterBasis": 6
+    },
+    {
+     "label": "0.5 to 1",
+     "short": "0.5\u20131",
+     "fromKm": 0.5,
+     "toKm": 1.0,
+     "nDrives": 16,
+     "shareDrives": 0.07407,
+     "km": 11.31,
+     "shareKm": 0.00508,
+     "nFlagged": 0,
+     "nMasterBasis": 15
+    },
+    {
+     "label": "1 to 2",
+     "short": "1\u20132",
+     "fromKm": 1.0,
+     "toKm": 2.0,
+     "nDrives": 51,
+     "shareDrives": 0.23611,
+     "km": 77.47,
+     "shareKm": 0.03478,
+     "nFlagged": 0,
+     "nMasterBasis": 50
+    },
+    {
+     "label": "2 to 5",
+     "short": "2\u20135",
+     "fromKm": 2.0,
+     "toKm": 5.0,
+     "nDrives": 81,
+     "shareDrives": 0.375,
+     "km": 227.29,
+     "shareKm": 0.10202,
+     "nFlagged": 0,
+     "nMasterBasis": 83
+    },
+    {
+     "label": "5 to 10",
+     "short": "5\u201310",
+     "fromKm": 5.0,
+     "toKm": 10.0,
+     "nDrives": 18,
+     "shareDrives": 0.08333,
+     "km": 125.37,
+     "shareKm": 0.05627,
+     "nFlagged": 0,
+     "nMasterBasis": 18
+    },
+    {
+     "label": "10 to 20",
+     "short": "10\u201320",
+     "fromKm": 10.0,
+     "toKm": 20.0,
+     "nDrives": 14,
+     "shareDrives": 0.06481,
+     "km": 208.67,
+     "shareKm": 0.09366,
+     "nFlagged": 0,
+     "nMasterBasis": 14
+    },
+    {
+     "label": "20 to 50",
+     "short": "20\u201350",
+     "fromKm": 20.0,
+     "toKm": 50.0,
+     "nDrives": 23,
+     "shareDrives": 0.10648,
+     "km": 723.83,
+     "shareKm": 0.3249,
+     "nFlagged": 1,
+     "nMasterBasis": 23
+    },
+    {
+     "label": "50 and longer",
+     "short": "50+",
+     "fromKm": 50.0,
+     "toKm": null,
+     "nDrives": 7,
+     "shareDrives": 0.03241,
+     "km": 851.84,
+     "shareKm": 0.38237,
+     "nFlagged": 0,
+     "nMasterBasis": 7
+    }
+   ],
+   "nChangeBinAgainstMasterDistance": 3,
+   "under2km": {
+    "shareDrives": 0.33796,
+    "shareKm": 0.04077,
+    "nDrives": 73
+   },
+   "under1km": {
+    "shareDrives": 0.10185,
+    "shareKm": 0.00599,
+    "nDrives": 22
+   }
+  },
+  "cold": {
+   "nDrives": 238,
+   "nFlagged": 0,
+   "km": 1271.72,
+   "kmMasterBasis": 1271.7,
+   "bins": [
+    {
+     "label": "below 0.5",
+     "short": "<0.5",
+     "fromKm": 0.0,
+     "toKm": 0.5,
+     "nDrives": 6,
+     "shareDrives": 0.02521,
+     "km": 2.21,
+     "shareKm": 0.00174,
+     "nFlagged": 0,
+     "nMasterBasis": 5
+    },
+    {
+     "label": "0.5 to 1",
+     "short": "0.5\u20131",
+     "fromKm": 0.5,
+     "toKm": 1.0,
+     "nDrives": 24,
+     "shareDrives": 0.10084,
+     "km": 17.61,
+     "shareKm": 0.01385,
+     "nFlagged": 0,
+     "nMasterBasis": 24
+    },
+    {
+     "label": "1 to 2",
+     "short": "1\u20132",
+     "fromKm": 1.0,
+     "toKm": 2.0,
+     "nDrives": 72,
+     "shareDrives": 0.30252,
+     "km": 108.83,
+     "shareKm": 0.08558,
+     "nFlagged": 0,
+     "nMasterBasis": 65
+    },
+    {
+     "label": "2 to 5",
+     "short": "2\u20135",
+     "fromKm": 2.0,
+     "toKm": 5.0,
+     "nDrives": 94,
+     "shareDrives": 0.39496,
+     "km": 265.61,
+     "shareKm": 0.20886,
+     "nFlagged": 0,
+     "nMasterBasis": 101
+    },
+    {
+     "label": "5 to 10",
+     "short": "5\u201310",
+     "fromKm": 5.0,
+     "toKm": 10.0,
+     "nDrives": 18,
+     "shareDrives": 0.07563,
+     "km": 114.24,
+     "shareKm": 0.08983,
+     "nFlagged": 0,
+     "nMasterBasis": 19
+    },
+    {
+     "label": "10 to 20",
+     "short": "10\u201320",
+     "fromKm": 10.0,
+     "toKm": 20.0,
+     "nDrives": 11,
+     "shareDrives": 0.04622,
+     "km": 157.87,
+     "shareKm": 0.12414,
+     "nFlagged": 0,
+     "nMasterBasis": 11
+    },
+    {
+     "label": "20 to 50",
+     "short": "20\u201350",
+     "fromKm": 20.0,
+     "toKm": 50.0,
+     "nDrives": 10,
+     "shareDrives": 0.04202,
+     "km": 291.25,
+     "shareKm": 0.22902,
+     "nFlagged": 0,
+     "nMasterBasis": 10
+    },
+    {
+     "label": "50 and longer",
+     "short": "50+",
+     "fromKm": 50.0,
+     "toKm": null,
+     "nDrives": 3,
+     "shareDrives": 0.01261,
+     "km": 314.09,
+     "shareKm": 0.24698,
+     "nFlagged": 0,
+     "nMasterBasis": 3
+    }
+   ],
+   "nChangeBinAgainstMasterDistance": 11,
+   "under2km": {
+    "shareDrives": 0.42857,
+    "shareKm": 0.10116,
+    "nDrives": 102
+   },
+   "under1km": {
+    "shareDrives": 0.12605,
+    "shareKm": 0.01558,
+    "nDrives": 30
+   }
+  }
+ },
+ "population": {
+  "nMasterDrives": 878,
+  "nZeroOrMissingDistance": 3,
+  "nDrives": 875,
+  "nFlagged": 2,
+  "nNoRegime": 0,
+  "nTripMeter": 875,
+  "nOdometerFallback": 0,
+  "nMasterDistanceFallback": 0
+ },
+ "milestone": "M932",
+ "spec": "analyses/M932_spec.md Rev 2",
+ "stats": {
+  "cacheHits": 878,
+  "extracted": 0,
+  "noRawFile": 0
+ },
+ "extractorSourceHash": "4c634624cd6abd7f",
+ "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db"
+}
