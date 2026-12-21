@@ -43,7 +43,7 @@ def main():
         if defs:
             out.append("`" + ", ".join(f"{name}@{ln}" for ln, name in defs[:400]) + "`")
         out.append("")
-    open(os.path.join(ROOT, "docs", "script_index.md"), "w").write("\n".join(out))
+    open(os.path.join(ROOT, "docs", "script_index.md"), "w", encoding="utf-8").write("\n".join(out))
     print("wrote docs/script_index.md")
 
 
