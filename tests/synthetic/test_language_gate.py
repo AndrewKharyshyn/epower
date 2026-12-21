@@ -149,4 +149,11 @@ assert _r935["M935-cell-spread-collapses"].hits("it collapses back to the ~10 mV
 assert _r935["M935-cell-spread-artifact"].hits("A polarization/thermal artifact, not divergence -- it collapses back")
 for _k in _r935.values():
     assert not _k.hits("this row does not identify which; neither row is identified here as the preferred statistic; a high value can come from polarization, a temperature difference or timing skew")
+# M936: attribution wording of the channel-family comparison is detected; the plain description is not
+_r936 = [_r[k] for k in ("M936-family-explains", "M936-family-causes", "M936-family-explained-away")]
+assert _r936[0].hits("the later excess is explained by the channel family")
+assert _r936[1].hits("the excess is caused by the fuel-rate channel family")
+assert _r936[2].hits("the excess is explained away by the channel family")
+for _k in _r936:
+    assert not _k.hits("family and date are not separable by this comparison; the channel family moves with the date")
 print("OK language_gate: normalisation, plural/stripped/ctx/negation rules, payload-values-only, jsx comments WARN, %d legacy phrases still detectable" % len(phrases))

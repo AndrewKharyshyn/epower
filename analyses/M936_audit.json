@@ -1,0 +1,43 @@
+{
+ "milestone": "M936",
+ "auditor": "analytical-auditor (Sonnet, high), blind: claim and data paths only",
+ "firstRun": "C reproduced as 25 of 71: the author's brief stated the rounding threshold as 0.0005 kWh; the code uses 0.00015 kWh (three terms each rounded to 0.5e-4); a brief error, not a code defect",
+ "rerun": "with 0.00015 kWh: cells A 9/69, B 11/69, C 26/71 and K1, K2, K3, K2 without the shared day and the trip-length-standardised K2 reproduced to three decimals (point estimates); the auditor's own bootstrap intervals differ from the script's by about 0.01 (K2 lower bound nearer 0 in the script); ambient stratification not estimable (one drive in the upper stratum of the later set)",
+ "verdict": "accept with language limits",
+ "concerns": [
+  "family and period are fully confounded in K2 and K3",
+  "K1 is the only family contrast at a near-matched period: null with a wide interval, a large family effect cannot be excluded",
+  "the K2 lower bound is borderline and not to be called established",
+  "the ambient shift across cells is large and cannot be standardised",
+  "use 'not established', not 'no family effect'"
+ ],
+ "auditorBrief": {
+  "RES": 0.00015,
+  "cells": {
+   "A": "9/69, 18 d, 0.130 [0.058,0.236]",
+   "B": "11/69, 11 d, 0.159 [0.062,0.307]",
+   "C": "26/71, 14 d, 0.366 [0.242,0.518]",
+   "AB": "20/138, 29 d, 0.145 [0.084,0.226]"
+  },
+  "contrasts": {
+   "K1": "+0.029 [-0.110,0.199] mdd 0.215",
+   "K2": "+0.207 [0.018,0.383] mdd 0.263",
+   "K3": "+0.221 [0.076,0.381] mdd 0.225",
+   "K2_no_shared_day": "+0.256 [0.095,0.438] mdd 0.245",
+   "K2_std_trip_length": "+0.162 [-0.034,0.333] mdd 0.265",
+   "ambient": "not estimable (C high stratum 1 drive)"
+  },
+  "reproduced": "yes, all items; C = 26/71; all point estimates match the author to 3 decimals; intervals plausible (lower bound of K2 just above 0)",
+  "supersedes": "earlier RES=0.0005 run (C 25/71) was due to the wrong threshold, not a defect",
+  "method_concerns": [
+   "C is all alias-only and December: family and period fully confounded in K2/K3",
+   "K1 is the only near-matched-period family contrast; null, wide",
+   "K2 lower bound 0.018 borderline",
+   "ambient shift large, not standardisable"
+  ],
+  "language_concerns": [
+   "Comparison cannot separate a channel family effect from season/ambient/period; use 'not established', not 'no effect'"
+  ],
+  "verdict": "accept (with the language limits above)"
+ }
+}
