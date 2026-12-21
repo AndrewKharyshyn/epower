@@ -142,4 +142,11 @@ assert _r512.hits("Total engine (generator) runtime and its rate") and _r512.hit
 _r933h, _r933f = _r["M933-revision-tags-heading"], _r["M933-revision-tags-footer"]
 assert _r933h.hits("Revision tags (M-numbers)") and _r933h.hits("<Grp title=\"Revision tags (M-numbers)\"/>") and not _r933h.hits("Abbreviations") and not _r933h.hits("Methods & statistics")
 assert _r933f.hits("M-numbers are internal revision identifiers; names above summarise the CHANGELOG entry") and not _r933f.hits("Revision history is kept in CHANGELOG.md")
+# M935 (M924 C9 follow-up): the old cell-spread Records wording is detected, the replacement wording is not
+_r935 = {k: _r[k] for k in ("M935-cell-spread-defensible", "M935-cell-spread-collapses", "M935-cell-spread-artifact")}
+assert _r935["M935-cell-spread-defensible"].hits("shown for completeness against the p95 row, which is the defensible statistic.")
+assert _r935["M935-cell-spread-collapses"].hits("it collapses back to the ~10 mV resting baseline within the same drive.")
+assert _r935["M935-cell-spread-artifact"].hits("A polarization/thermal artifact, not divergence -- it collapses back")
+for _k in _r935.values():
+    assert not _k.hits("this row does not identify which; neither row is identified here as the preferred statistic; a high value can come from polarization, a temperature difference or timing skew")
 print("OK language_gate: normalisation, plural/stripped/ctx/negation rules, payload-values-only, jsx comments WARN, %d legacy phrases still detectable" % len(phrases))
