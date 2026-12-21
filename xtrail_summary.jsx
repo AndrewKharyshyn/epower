@@ -7764,6 +7764,8 @@ function TripDistanceBins() {
   const P = B.population, pc = x => x==null ? "n/a" : (100*x).toFixed(1) + " %", f0 = x => x==null ? "n/a" : Number(x).toLocaleString("en-US",{maximumFractionDigits:0});
   const W = 420, H = 202, PL = 40, PR = 10, PT = 12, PB = 46, pw = W - PL - PR, ph = H - PT - PB;
   const hatchId = "m932hatch";
+  // M934: the label of a bar: one decimal; below 0.1 "<0.1"; an empty bin "0"; narrow bars (four series) print 10 and above as an integer
+  const barLab = (v, narrow) => { const s = v.toFixed(1); return v === 0 ? "0" : v < 0.1 ? "<0.1" : (narrow && Number(s) >= 10) ? Number(s).toFixed(0) : s; };
   const chart = (bins, series, yLabel) => {
     const mx = Math.max(10, Math.ceil(Math.max(...series.flatMap(sr => sr.vals.map(v => (v||0)*100)))/10)*10);
     const yS = v => ph - (v/mx)*ph, nb = bins.length, gw = pw/nb, bw = Math.min(16, (gw - 6)/series.length);
@@ -7776,6 +7778,7 @@ function TripDistanceBins() {
           const x0 = PL + i*gw + (gw - series.length*bw)/2;
           return (<g key={b.short}>
             {series.map((sr, k) => { const v = (sr.vals[i]||0)*100; return (<rect key={k} x={x0 + k*bw} y={PT+yS(v)} width={bw-1} height={Math.max(0, ph-yS(v))} fill={sr.hatch ? `url(#${hatchId})` : sr.col} stroke={sr.col} strokeWidth={1}><title>{sr.label}: {v.toFixed(1)} % ({(sr.binsArr ? sr.binsArr[i] : b).nDrives} drives, {f0((sr.binsArr ? sr.binsArr[i] : b).km)} km)</title></rect>); })}
+            {series.map((sr, k) => { const v = (sr.vals[i]||0)*100; return (<text key={"l"+k} x={x0 + k*bw + (bw-1)/2} y={PT+yS(v)-2} textAnchor="middle" fill="#64748b" fontSize={6.5} data-tdb-value="1">{barLab(v, bw < 12)}</text>); })}
             {series[0].showN && <text x={PL + (i+0.5)*gw} y={PT+ph+23} textAnchor="middle" fill="#64748b" fontSize={8}>n={b.nDrives}</text>}
             <text x={PL + (i+0.5)*gw} y={PT+ph+12} textAnchor="middle" fill="#64748b" fontSize={8.5} fontWeight={600}>{b.short}</text>
           </g>);
