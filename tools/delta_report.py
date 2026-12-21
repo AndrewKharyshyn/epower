@@ -70,6 +70,14 @@ def readings_of(arr):
         out["tripDistanceBins.nDrives"] = str(tdb.get("nDrives"))
         out["tripDistanceBins.under2kmDrives"] = str(dig(tdb, ["under2km", "nDrives"]))
         out["tripDistanceBins.under1kmDrives"] = str(dig(tdb, ["under1km", "nDrives"]))
+    gf = dig(arr, ["generatorFeasibility"])                               # M928: the headline share outside the feasible allocation interval and the later-set share
+    if isinstance(gf, dict):
+        out["generatorFeasibility.PE.nOutside"] = str(dig(gf, ["rows", "PE", "outside", "nOutside"]))
+        for nm, path in (("PE.share", ["rows", "PE", "outside", "share"]), ("LATE.share", ["periods", "byPeriod", "LATE", "outside", "share"])):
+            e = dig(gf, path)
+            if e is not None:
+                out["generatorFeasibility." + nm] = "%.3f" % e
+        out["generatorFeasibility.R2equalSets"] = str(dig(gf, ["R2", "equalSets"]))
     for k in ("W", "L"):                                                  # M833 spec section 6(b): the computed ladder id of the window sensitivities
         lid = dig(arr, ["powerFadeWindowSensitivity", "computed", k, "id"])
         if lid:
@@ -79,7 +87,7 @@ def readings_of(arr):
 
 def reading_flags(prev, cur):
     """A flag per name whose reading differs from the previous published block; a name absent in either is not a change. A move inside the seed-noise band is the reading 'withinSeedNoiseOfZero' on both sides, hence not a change."""
-    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "bufferPowerBand: changed (%s: %s -> %s)" if k.startswith("bufferPowerBand.") else "fuelTripEligibility: changed (%s: %s -> %s)" if k.startswith("fuelTripEligibility.") else "fuelShortTrips: changed (%s: %s -> %s)" if k.startswith("fuelShortTrips.") else "cloudSignalLookup: changed (%s: %s -> %s)" if k.startswith("cloudSignalLookup.") else "tripDistanceBins: changed (%s: %s -> %s)" if k.startswith("tripDistanceBins.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
+    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "bufferPowerBand: changed (%s: %s -> %s)" if k.startswith("bufferPowerBand.") else "fuelTripEligibility: changed (%s: %s -> %s)" if k.startswith("fuelTripEligibility.") else "fuelShortTrips: changed (%s: %s -> %s)" if k.startswith("fuelShortTrips.") else "cloudSignalLookup: changed (%s: %s -> %s)" if k.startswith("cloudSignalLookup.") else "tripDistanceBins: changed (%s: %s -> %s)" if k.startswith("tripDistanceBins.") else "generatorFeasibility: changed (%s: %s -> %s)" if k.startswith("generatorFeasibility.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
             for k in sorted(cur) if k in (prev or {}) and prev[k] != cur[k]]
 
 
@@ -165,6 +173,8 @@ def main():
     flags += buffer_power_flags(arr)                                                               # M925
     if dig(arr, ["cloudSignalLookup", "late", "frozenListMatches"]) is False:                                                       # M927: the frozen LATE list
         flags.append("cloudSignalLookup: the frozen later-file set no longer matches its recorded list hash")
+    if dig(arr, ["generatorFeasibility", "R2", "equalSets"]) is False:                                                          # M928: the feasibility test must equal the closure baseline infeasible set
+        flags.append("generatorFeasibility: the strict feasibility test no longer equals the closure baseline infeasible set (R2)")
     if dig(arr, ["fuelShortTrips", "R1", "exact"]) is False or dig(arr, ["fuelShortTrips", "R2", "exact"]) is False:                 # M931: the reproduction layers must stay exact
         flags.append("fuelShortTrips: a reproduction layer (R1 or R2) no longer matches the published fuel blocks")
     if dig(arr, ["fuelTripEligibility", "R1", "exact"]) is False:                                  # M926: the legacy arm must reproduce fuelAnalytics exactly

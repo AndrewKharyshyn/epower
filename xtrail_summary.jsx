@@ -7344,6 +7344,61 @@ function GtrAccountingTable({cols}){
   </div>;
 }
 // M336: interval accounting of the generator node, bound to S.generatorTractionRecon.gtrClosure (script-written by tools/gtr_closure_block.py)
+/* M928 (spec analyses/M928_spec.md Rev 2): per-drive feasible allocation intervals of the generator energy, a COMPANION beside the unchanged flow diagram; bound to S.generatorFeasibility (tools/generator_feasibility.py); model-derived intermediate quantities. */
+function GeneratorFeasibilityView() {
+  const G = S.generatorFeasibility;
+  if(!G || !G.rows || !G.rows.PE || !G.points) return null;
+  const R = G.rows, PE = R.PE, per = G.periods, rob = G.robustness, env = G.envelope;
+  const pc = x => x==null ? "n/a" : (100*x).toFixed(1) + " %", f1 = x => x==null ? "n/a" : Number(x).toFixed(1), f3 = x => x==null ? "n/a" : Number(x).toFixed(3);
+  const out = o => o ? (o.nOutside + " / " + o.n + " (" + pc(o.share) + (o.ci95 ? ", " + pc(o.ci95[0]) + " to " + pc(o.ci95[1]) : o.support && o.support!=="ci" ? "; " + o.support : "") + ")") : "n/a";
+  const tr = (label, row, o, key) => (<tr key={key} data-gf-row={key}><td style={{padding:"1px 8px"}}>{label}</td><td style={{padding:"1px 8px"}}>{row.n}</td><td style={{padding:"1px 8px"}}>{o ? out(o) : row.nOutsideBeyondResolution + " of " + row.n + " outside"}</td><td style={{padding:"1px 8px"}}>{row.nAbove10Wh}</td><td style={{padding:"1px 8px"}}>{row.nAbove50Wh}</td><td style={{padding:"1px 8px"}}>{f3(row.sumAbsGapKWh)}</td></tr>);
+  // strip chart: signed gap (Wh) against the date, linear inside +-10 Wh and logarithmic beyond
+  const W = 420, H = 190, PL = 44, PR = 10, PT = 10, PB = 26, pw = W-PL-PR, ph = H-PT-PB;
+  const ts = G.points.map(q => Date.parse(q.d)), t0 = Math.min(...ts), t1 = Math.max(...ts);
+  const tf = g => { const a = Math.abs(g); const v = a <= 10 ? a/10 : 1 + Math.log10(a/10); return g < 0 ? -v : v; };
+  const vmax = Math.max(...G.points.map(q => Math.abs(tf(q.g)))), yS = g => PT + ph/2 - (tf(g)/vmax)*(ph/2), xS = d => PL + ((Date.parse(d)-t0)/Math.max(1,t1-t0))*pw;
+  const yt = [-200,-100,-50,-10,0,10,50,100,200].filter(v => Math.abs(tf(v)) <= vmax*1.02);
+  const col = {PE:"#0f766e", D0:"#c2410c", Z:"#b91c1c", P1other:"#64748b"};
+  const mon = []; for(let d = new Date(t0); d <= new Date(t1); d.setUTCMonth(d.getUTCMonth()+1, 1)) mon.push(new Date(d));
+  const dots = G.points.filter(q => Math.abs(q.g) < 0.0001), outp = G.points.filter(q => Math.abs(q.g) >= 0.0001);
+  return (
+    <div style={{fontSize:10.5,color:"#334155",lineHeight:1.6}} data-gen-feasibility="1">
+      <p style={{margin:"0 0 6px"}}><strong>Per-drive feasible allocation intervals for the generator energy (companion; the flow diagram above is unchanged).</strong> For each drive, the generated energy minus the energy already allocated to traction and to engine-only charging must lie between zero and the ambiguous charge for some share of the ambiguous charge to go to the engine. A drive is inside or outside that interval; this is an allocation interval, not a closure. All quantities are model-derived intermediate quantities, not measurements. This section is corpus-wide and not filtered by the cohort selector; its scope is the {G.populations.P0} closure drives of the flow diagram above.</p>
+      <table style={{fontSize:10,borderCollapse:"collapse"}} data-gf-table="1">
+        <thead><tr style={{textAlign:"left",color:"#64748b"}}><th style={{padding:"1px 8px"}}>Population</th><th style={{padding:"1px 8px"}}>Drives</th><th style={{padding:"1px 8px"}}>Outside the interval (share, 95% interval over calendar days)</th><th style={{padding:"1px 8px"}}>|gap| above 10 Wh</th><th style={{padding:"1px 8px"}}>|gap| above 50 Wh</th><th style={{padding:"1px 8px"}}>Sum of |gap|, kWh</th></tr></thead>
+        <tbody>
+          {tr("Drives with ambiguous charge and generated energy (headline)", PE, PE.outside, "PE")}
+          {per.byPeriod.EARLY && tr("Headline, earlier files (post hoc split)", per.byPeriod.EARLY, per.byPeriod.EARLY.outside, "EARLY")}
+          {per.byPeriod.LATE && tr("Headline, frozen later set (start key 2026-12-01 19:55): " + per.lateDrivesInClosure + " closure drives, " + per.byPeriod.LATE.n + " in the headline; post hoc split", per.byPeriod.LATE, per.byPeriod.LATE.outside, "LATE")}
+          {["warm","shoulder","cold"].map(k => G.strata.cohort[k] ? tr("Headline, " + k + " cohort", G.strata.cohort[k], G.strata.cohort[k].outside, "c-" + k) : null)}
+          {Object.keys(G.strata.trip).map(k => tr("Headline, trips " + k, G.strata.trip[k], G.strata.trip[k].outside, "t-" + k))}
+          {tr("No ambiguous charge (interval is the single point zero)", R.D0, null, "D0")}
+          {tr("No generated energy with a positive allocation (class Z)", R.Z, null, "Z")}
+        </tbody>
+      </table>
+      <p style={{margin:"3px 0 0",fontSize:9.5,color:"#94a3b8"}} data-gf-strata-note="1">The cohort and trip-length rows are descriptive: no cohort contrast and no test (season, route mix and period move together). The headline row counts {PE.nAbove50Wh} drives above 50 Wh; the drives of the two rows below it are outside the headline population.</p>
+      <p style={{margin:"4px 0 0"}} data-gf-contrast="1">Later minus earlier share outside the interval: {per.lateMinusEarly ? (100*per.lateMinusEarly.est).toFixed(1) + " percentage points (" + (100*per.lateMinusEarly.ci95[0]).toFixed(1) + " to " + (100*per.lateMinusEarly.ci95[1]).toFixed(1) + ")" : "n/a"}. The split is post hoc, the later set also carries the new-style fuel-rate channel family (E_gen is derived from the logged fuel rate, so a change of the fuel-rate channel family can move it), and period, season and trip length move together, so this is not a batch effect. Gaps at the file's own rounding ({(G.resolutionKWh*1000).toFixed(2)} Wh) are not counted as outside.</p>
+      <p style={{margin:"4px 0 0"}} data-gf-robust="1">Across the {rob.physicalVariants.length} physical variants of the closure sensitivity run, {rob.nPerVariantMin} to {rob.nPerVariantMax} drives fall outside the interval; {rob.nInfeasibleInEveryPhysicalVariant} drives ({rob.nInEveryVariantAndInPE} of them in the headline population) fall outside in every variant. The set is not robust: {rob.nBaselineButFeasibleSomewhere} of the baseline drives outside the interval are inside it in at least one variant.</p>
+      <div style={{overflowX:"auto"}}>
+        <table style={{fontSize:9.5,borderCollapse:"collapse",margin:"6px 0"}} data-gf-list="1">
+          <thead><tr style={{textAlign:"left",color:"#64748b"}}><th style={{padding:"1px 6px"}}>Date</th><th style={{padding:"1px 6px"}}>Class</th><th style={{padding:"1px 6px"}}>km / min</th><th style={{padding:"1px 6px"}}>Cohort</th><th style={{padding:"1px 6px"}}>Gap, Wh (per minute)</th><th style={{padding:"1px 6px"}}>Candidate explanations (rule-based, not identified causes)</th></tr></thead>
+          <tbody>{[["PE","Headline drives (" + G.list.filter(x => x.class==="PE").length + " above 50 Wh)"],["D0","Outside the headline population: no ambiguous charge (D0)"],["Z","Outside the headline population: class Z (no generated energy)"]].map(([cl, lab]) => { const rows = G.list.filter(x => x.class===cl); return rows.length ? [<tr key={"h"+cl} data-gf-group={cl}><td colSpan={6} style={{padding:"3px 6px 1px",fontWeight:700,color:"#334155"}}>{lab}</td></tr>].concat(rows.map((x, i) => (<tr key={cl+i}><td style={{padding:"1px 6px"}}>{x.date}</td><td style={{padding:"1px 6px"}}>{x.class}</td><td style={{padding:"1px 6px"}}>{x.km} / {f1(x.durationMin)}</td><td style={{padding:"1px 6px"}}>{x.cohort}</td><td style={{padding:"1px 6px"}}>{x.gapWh>0?"+":""}{x.gapWh} ({x.whPerMin==null?"n/a":(x.whPerMin>0?"+":"") + x.whPerMin})</td><td style={{padding:"1px 6px"}}>{x.flags.join("; ")}</td></tr>))) : null; })}</tbody>
+        </table>
+      </div>
+      <p style={{margin:"0 0 4px"}} data-gf-listnote="1">The {G.list.length} drives with |gap| above 50 Wh; gap = allocated minus generated (positive: the minimum allocation exceeds the generation; negative: the generation exceeds the maximum allocation). Among the {G.flagShareAbove10Wh.n} drives above 10 Wh: {pc(G.flagShareAbove10Wh.shares["start coolant below 40 C"])} had a start coolant below 40 C, {pc(G.flagShareAbove10Wh.shares["high stationary share"])} a high stationary share (above {G.flagShareAbove10Wh.stationaryP75} %) and {pc(G.flagShareAbove10Wh.shares["trip under 2 km"])} were under 2 km; a flag is a candidate explanation, never an identified cause.</p>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{overflow:"visible"}} role="img" aria-label="Signed gap to the feasible allocation interval, Wh per drive, by date" data-gf-chart="1">
+        {yt.map(v => (<g key={v}><line x1={PL} y1={yS(v)} x2={PL+pw} y2={yS(v)} stroke={Math.abs(v)===50 ? "#94a3b8" : "#eef2f7"} strokeDasharray={Math.abs(v)===50 ? "4 3" : ""} strokeWidth={1}/><text x={PL-4} y={yS(v)+3} textAnchor="end" fill="#6b7280" fontSize={8}>{v}</text></g>))}
+        {dots.map((q, i) => (<circle key={"d"+i} cx={xS(q.d)} cy={yS(0)} r={1.1} fill="#cbd5e1"/>))}
+        {outp.map((q, i) => (q.c==="Z" ? <rect key={"o"+i} x={xS(q.d)-2.5} y={yS(q.g)-2.5} width={5} height={5} fill={col.Z}/> : q.c==="D0" ? <path key={"o"+i} d={`M${xS(q.d)},${yS(q.g)-3.2} l3.2,3.2 l-3.2,3.2 l-3.2,-3.2 z`} fill={q.r?"#fff":col.D0} stroke={col.D0}/> : <circle key={"o"+i} cx={xS(q.d)} cy={yS(q.g)} r={2.4} fill={q.r?"#fff":col[q.c]||"#64748b"} stroke={col[q.c]||"#64748b"}/>))}
+        <line x1={PL} y1={PT} x2={PL} y2={PT+ph} stroke="#d1d5db"/>
+        {mon.filter(m => m.toISOString().slice(8,10) === "01").map((m, i) => (<text key={i} x={xS(m.toISOString().slice(0,10))} y={PT+ph+14} fill="#64748b" fontSize={8} textAnchor="start">{m.toISOString().slice(0,7)}</text>))}
+        <text x={9} y={PT+ph/2} textAnchor="middle" fill="#64748b" fontSize={8} transform={`rotate(-90,9,${PT+ph/2})`}>Gap to the interval, Wh</text>
+      </svg>
+      <div style={{fontSize:9.5,color:"#94a3b8",marginTop:2}} data-gf-legend="1">Grey dots at zero: inside the interval. Circles: headline drives outside it; diamonds: no ambiguous charge; squares: class Z (no generated energy); hollow marks: gaps at the file's rounding. Vertical axis: linear within 10 Wh and logarithmic beyond; dashed lines at 50 Wh.</div>
+      <p style={{margin:"4px 0 0"}} data-gf-agg="1">The fraction of the ambiguous charge that would balance the aggregate identity ({pc(G.aggregate.aggregateImpliedFractionOfDual)}) is a fitted closure parameter solved from the same data: it is circular and is not confirmation of the energy path. Not assessed here: flows on native time windows from motor torque times angular velocity (they need a decoder of the logged torque registers that has passed its own validation) and the winter fit against a frozen summer fit (the corpus has no winter months yet). No efficiency, combustion-map or saturation verdict follows from these intervals; not an article figure.</p>
+    </div>
+  );
+}
 function GtrClosureBlock(){
   const Z=S.generatorTractionRecon?.gtrClosure;
   if(!Z) return null;
@@ -14481,6 +14536,7 @@ export default function App() {
         <FuelBasisBanner/>
         <div data-fuel-links="1" style={{fontSize:10.5,color:"#64748b",marginBottom:8}}>Logged pack-terminal energy accounting stays in the <button onClick={()=>setTab("charts")} style={{fontSize:10.5,border:"none",background:"none",color:"#2563eb",cursor:"pointer",textDecoration:"underline",padding:0}}>Charts tab</button>; engine RPM/speed behaviour and the engine state machine stay in <button onClick={()=>setTab("distribution")} style={{fontSize:10.5,border:"none",background:"none",color:"#2563eb",cursor:"pointer",textDecoration:"underline",padding:0}}>Distribution tab</button>.</div>
         <GeneratorTractionRecon/>
+        <Section title="Generator allocation: feasible interval per drive (companion to the flow diagram above; reconstructed quantities)" accent="#0f766e"><GeneratorFeasibilityView/></Section>
         <Section title={`SoC-Balanced Fuel Consumption (accumulator subset${S.socBalancedFuel?.dateSpan ? `, ${S.socBalancedFuel.dateSpan[0]}–${S.socBalancedFuel.dateSpan[1]}` : ""})`} accent="#16a34a"><SocBalancedFuel/></Section>
         <Section seasonAware title={`Cold-start fuel-rate association (adjusted; accumulator subset${S.thermalFuelPenalty?.dateSpan ? `, ${S.thermalFuelPenalty.dateSpan[0]}–${S.thermalFuelPenalty.dateSpan[1]}` : ""})`} accent="#dc2626"><ThermalFuelPenalty/><ThermalSupport part="fuel"/></Section>
         <Section seasonAware title={`Fuel data consistency: rate integral versus counter (logged/app-calculated; ${S.fuelAnalytics?.reconciliation?.analysisEligible} trips)`} accent="#0f766e"><FuelAgreement/></Section>

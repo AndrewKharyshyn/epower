@@ -32,7 +32,7 @@ const PIN_COMBINED = {
 };
 const PIN_OTHER = {
  "charts": "3265713b810ec5c1c5daac2376376189a44d7f7f7d9402a85f4f45cf509c4420",
- "fuel": "8946f0ffe886c45a026f58b631d35832df54d8e6fd6f8c2b0c6e1a5ff8c86824",
+ "fuel": "4633c0ca11a76edcae6918262a149cb444960f9b6cde0d2e73d9f220e226478d",
  "highway vs city": "1dcb6b995e26b69fd407638c3dd154b21ae38ecb6b0a7aa1bf280902d29f0e44",
  "thermal": "2e4bc99fcf6314fb51b5905d2b585e26b3723db187f8fca35d8ae9b5dc1987ce",
  "records": "f094bc6dac27a653e310fd3d3d4adf10d094880e0eece6a329c587d947a092b2",
