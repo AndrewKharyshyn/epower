@@ -11145,7 +11145,7 @@
    "metric": "Cell spread under load (per-drive p95)",
    "value": "159 mV",
    "drive": "Dec02 D1",
-   "note": "Highest 95th-percentile max-min cell delta under load. A polarization/thermal artifact, not divergence -- it collapses back to the ~10 mV resting baseline within the same drive. Set on: urban · peak 48 km/h · pack mean 1°C.",
+   "note": "Highest per-drive 95th percentile of the max-min cell-voltage spread over a drive's loaded pairs, computed with no minimum number of pairs; the sentence below the table gives the number of loaded pairs behind the value and the ranking with a declared minimum. A high value can come from polarization, a temperature difference across the pack, timing skew between asynchronously polled readings or a cell-to-cell difference in state of charge or resistance; this row does not identify which. Set on: urban · peak 48 km/h · pack mean 1°C.",
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
     "excludedByCap": 0,
@@ -11159,7 +11159,7 @@
    "metric": "Cell spread under load (single-sample)",
    "value": "173 mV",
    "drive": "Dec02 D1",
-   "note": "Highest single-sample cell delta under load -- a transient at a current step, shown for completeness against the p95 row, which is the defensible statistic. Set on: urban · peak 48 km/h · pack mean 1°C.",
+   "note": "Highest single max-min cell-voltage spread among loaded pairs: one paired sample at one moment, so a transient at a current step is one possible reading. Shown beside the per-drive p95 row; neither row is identified here as the preferred statistic, and the sentence below the table states how many loaded pairs stand behind each value. Set on: urban · peak 48 km/h · pack mean 1°C.",
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
     "excludedByCap": 0,

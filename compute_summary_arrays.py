@@ -1737,16 +1737,19 @@ def _records(dm):
         ('Cell spread under load (per-drive p95)',
          f"{dm['cell_spread_loaded_p95_mv'].max():.0f} mV"
          if spread_p95_i is not None else None, spread_p95_i,
-         'Highest 95th-percentile max-min cell delta under load. A '
-         'polarization/thermal artifact, not divergence -- it collapses back to '
-         'the ~10 mV resting baseline within the same drive.',
+         "Highest per-drive 95th percentile of the max-min cell-voltage spread over a drive's loaded pairs, "
+         'computed with no minimum number of pairs; the sentence below the table gives the number of loaded pairs '
+         'behind the value and the ranking with a declared minimum. A high value can come from polarization, a '
+         'temperature difference across the pack, timing skew between asynchronously polled readings or a '
+         'cell-to-cell difference in state of charge or resistance; this row does not identify which.',
          ('class', 'vmax', 'pack')),
         ('Cell spread under load (single-sample)',
          f"{dm['cell_spread_loaded_max_mv'].max():.0f} mV"
          if spread_ss_i is not None else None, spread_ss_i,
-         'Highest single-sample cell delta under load -- a transient at a '
-         'current step, shown for completeness against the p95 row, which is '
-         'the defensible statistic.',
+         'Highest single max-min cell-voltage spread among loaded pairs: one paired sample at one moment, so a '
+         'transient at a current step is one possible reading. Shown beside the per-drive p95 row; neither row is '
+         'identified here as the preferred statistic, and the sentence below the table states how many loaded '
+         'pairs stand behind each value.',
          ('class', 'vmax', 'pack')),
         ('Highest key-on standstill draw',
          f"{ss:.2f} kW" if ss is not None else None, ss_i,
