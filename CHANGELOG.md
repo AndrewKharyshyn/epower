@@ -1,3 +1,14 @@
+## M934 (2026-12-21): M934: value labels on the bars of the trip-distance chart
+
+**Rationale.** The owner suggested small value labels on the trip-distance chart bars; each bar now prints its share in percent (one decimal, the tooltip's own rounding), in every cohort mode, as a display of values that already sit in the payload.
+
+**State.** `drive_master.csv` 878 rows, MD5 `eb7eeecf78689b4a041193e5feb4f7f6`.
+
+**Gates.** Not an ingestion (no master change; master MD5 as above). Display only: owner request 2026-12-21 ("may be it would be better to add small value labels to the histograms?") for the M932 chart "Trip distance: drives and share of the distance by bin". Every bar of `TripDistanceBins` gets a small percentage label above it (6.5 px, neutral grey, no unit: the y-axis label states percent), in every cohort mode: one decimal built with the same `toFixed(1)` call as the tooltip; a value below 0.1 prints "<0.1", an empty bin "0"; on narrow bars (four series in compare mode) a value that rounds to 10 or more prints as an integer. The drive counts stay under the bin labels; tooltips unchanged. No payload key touched: `summary_arrays.json` is byte-identical to HEAD (falsifier held); the distribution-tab digit-masked pins were re-pinned after a before/after sentence diff showing only the label digits. Tests: `test_m934_bar_labels.js` (jsdom; the label function is read from the source) compares the printed labels with the payload shares in order for the all view (16 labels), the cold view and the four-series compare view (64 labels, integer rule incl. the 9.96 case); `test_m932_trip_distance_view.js` gains a label check. Visual check in the browser pane: the all view and the compare view with all four series switched on showed no overlapping labels (falsifier 2 held). Director wording review: go-with-changes, applied (spec Rev 2: the exact `toFixed` call, the in-order label test with a compare-mode case, the unit sentence, this record). Local gates: py_compile; the new and changed JS tests; semantic gate; `release_check.py` result in the PR. Dashboard: the trip-distance chart on the distribution tab carries bar labels (binds `S.tripDistanceBins`, no new key).
+
+**Files.** `xtrail_summary.jsx`, `xtrail_dashboard.html`, `test_m932_trip_distance_view.js`, `test_m934_bar_labels.js`, `.github/workflows/ci.yml`, `test_m810_methods_tab_view.js`, `test_m811_evidence_links_view.js`, `analyses/M934_spec.md`.
+
+
 ## M933 (2026-12-21): M933: remove the Revision tags (M-numbers) list from the Methods & Glossary panel
 
 **Rationale.** The owner asked for the milestone history to leave the dashboard because the CHANGELOG replaces it; scoped on 2026-12-21 to the Revision tags (M-numbers) list of the Methods & Glossary panel, removed entirely, with the Sessions ledger notes untouched.

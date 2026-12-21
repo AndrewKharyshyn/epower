@@ -24,11 +24,11 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "eedeeef68929385c6a8dd26995f32b2946b61fe5f829cee7a9605272fbb5b8d3",
- "warm": "e3b265c0051a886a2149e37f13ed1c0d6a8ab70c3355570cfbd1d8e0930c9b76",
- "shoulder": "86fd056d6336f5df892d4bff344567b986d599b199df7b1462732c9f57f9a2f7",
- "cold": "71adaef1c0cb1dbb3ad9b39222cfc76b394fc398e14458058aa61b91d9073087",
- "compare": "fcd0ffc6f67355c41de1ef0faaac69c9679d34c736c186da715a92e161a78019"
+ "all": "46d4bbbf4ffa71f11b3345d11d5d54d052b2c0bd3420fbf31bd257aaca4590f0",
+ "warm": "626c4b6291951474b384a2fa46de786b892b5cc987a63cc4ac75216168386efd",
+ "shoulder": "eb79af2f3714c8a35953aa5a542805b2f80ab0edf784c0778cdd3ddbc9581417",
+ "cold": "49c5aae6797887425df7bdf04bef30f79e0aa0d64ba62454981af7e4ca5df733",
+ "compare": "286318b0e52c90fefc6c61460f71e959e74685f1cecc6ed66b1db9f75c5bfaeb"
 };
 const PIN_OTHER = {
  "charts": "3265713b810ec5c1c5daac2376376189a44d7f7f7d9402a85f4f45cf509c4420",

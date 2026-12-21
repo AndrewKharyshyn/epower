@@ -47,11 +47,11 @@ const PIN_OTHER = {
   "compare": "eab1be6e5ad190a3c1f223fa080725e02a6cd19378aae4528ea76c3415e0c15c"
  },
  "distribution": {
-  "all": "13035ee05f9384795cb18e736d08e67ea0d9c9adf0d7a4d6deeb2d2e6c83b807",
-  "warm": "434cfc03577d6ba3f9e0ca5b793adfda2df83bca03de20b5806e967f23c52429",
-  "shoulder": "2b63eb1e336cad0310fc6bdbea54177b70e22f827a4fdb96808b44cffeb5dcbe",
-  "cold": "cd8d9ad04af8edd84fb1ae5d7025976d2bd2a61dbf924fca9bb506d9019a5b9d",
-  "compare": "a81335d77009753d1f005a9d25a74af108ed58356cfd7f4b99736c29368f3226"
+  "all": "71a7885a0b3ba5ccf1fbccc21f2dcf04869f5edbbd77d9690b44bc1c678b3bb6",
+  "warm": "1951b1d3600eeb66d24ae4799949ff44118f041820cf2f482390993a3f51078d",
+  "shoulder": "91715abc841d569fe43e7a850d91a1ec22d1aadb3eab3e35872581cc416ba040",
+  "cold": "e42f9beec3d97590f4eeaa53b46a8fa0de49c0d213035cc55163be6df6e6cd9a",
+  "compare": "647f3afa7e125ce8196c2255e9e27594fa0f867fd3f2f197ccd825032a4cf174"
  },
  "highway vs city": {
   "all": "cf137bb9c097171a7298ba93b3ad3f1719b23abedbdb03087d23bc81dc7b520b",
