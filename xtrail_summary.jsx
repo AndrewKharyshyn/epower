@@ -774,8 +774,7 @@ function AssumptionsRegistryTable({ reg }) {
 }
 
 // Methods & Glossary reference panel (dashboard-review installment 2). Content is
-// static reference text; abbreviations and methods are self-contained, M-tag names
-// are drawn from CHANGELOG headings and the dashboard's own in-context descriptions.
+// static reference text; abbreviations and methods are self-contained.
 const GLOSSARY_ABBR = [
   ["SoC","State of Charge \u2014 how full the battery is (%). The internal BMS value, not the driver display."],
   ["BMS","Battery Management System \u2014 the controller that protects and governs the pack; its limits track the single most-stressed cell."],
@@ -808,24 +807,6 @@ const GLOSSARY_METHODS = [
   ["Sen's slope","A robust trend estimate from the median of all pairwise slopes."],
   ["Arrhenius relation","Chemistry ages faster when hotter, in a specific accelerating way."],
 ];
-const GLOSSARY_MTAGS = [
-  ["M12","Target-torque-based charge-mode split (commanded-torque proxy)"],
-  ["M17","Rainflow shallow-cycle / depth-protection finding"],
-  ["M21","Time-weighted drive-condition / gross-throughput basis"],
-  ["M25","Voltage-sag (power-fade) resistance proxy"],
-  ["M41","Highway engine-on discharge decomposition"],
-  ["M42","Near-limiter generator-headroom test"],
-  ["M46 / M48","Motored ceiling-defence detector; M48 re-thresholds it and retracts the barometric/elevation reading"],
-  ["M61","Capacity-fade vs power-fade separation"],
-  ["M105","Manufacturer-literature cross-check (Nissan Technical Review No.89)"],
-  ["M116 / M118","Engine-start buffer-impulse quantification; ramp-latency / plateau segmentation"],
-  ["M119 / M119-v2","SoC-hysteresis probability surface; five-variable engine start/stop hazard model"],
-  ["M124","Class-conditional vehicle-mass assumption"],
-  ["M128\u2013M135","e-4ORCE AWD cross-check rail (discontinued 2026-11-29; not rendered; it entered no estimate of the primary study)"],
-  ["M140","BMS possible-power headroom utilization"],
-  ["M141\u2013M143","Heat-soak carryover; thermal step response; drive-type regime transition matrix"],
-  ["M146","Rainflow depth-of-discharge histogram"],
-];
 function Glossary({ onClose }) {
   const Grp = ({title, rows}) => (
     <div style={{marginBottom:14}}>
@@ -848,10 +829,6 @@ function Glossary({ onClose }) {
       </div>
       <Grp title="Abbreviations" rows={GLOSSARY_ABBR}/>
       <Grp title="Methods &amp; statistics" rows={GLOSSARY_METHODS}/>
-      <Grp title="Revision tags (M-numbers)" rows={GLOSSARY_MTAGS}/>
-      <div style={{fontSize:10,color:"#94a3b8",lineHeight:1.5,marginTop:4}}>
-        M-numbers are internal revision identifiers; names above summarise the CHANGELOG entry or the dashboard's own in-context description. Full, verbatim provenance for every M-tag is in CHANGELOG.md.
-      </div>
     </div>
   );
 }

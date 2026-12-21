@@ -138,4 +138,8 @@ assert _r["M510-A02-degradation-claim"].hits("The cell-spread slope proves pack 
 assert _r["M510-A02-capacity-proven"].hits("this confirms the pack capacity is 1.8 kWh") and not _r["M510-A02-capacity-proven"].hits("does not prove that the full pack is a 1.8 kWh pack")
 _r512 = _r["M512-A04-engine-runtime"]
 assert _r512.hits("Total engine (generator) runtime and its rate") and _r512.hits("measured engine-on hours") and not _r512.hits("Engine-on time inside RPM-supported intervals (duration-scaled, imputed)")
+# M933 (owner 2026-12-21): the removed revision-tag list wording is detected, the neighbouring glossary group titles are not
+_r933h, _r933f = _r["M933-revision-tags-heading"], _r["M933-revision-tags-footer"]
+assert _r933h.hits("Revision tags (M-numbers)") and _r933h.hits("<Grp title=\"Revision tags (M-numbers)\"/>") and not _r933h.hits("Abbreviations") and not _r933h.hits("Methods & statistics")
+assert _r933f.hits("M-numbers are internal revision identifiers; names above summarise the CHANGELOG entry") and not _r933f.hits("Revision history is kept in CHANGELOG.md")
 print("OK language_gate: normalisation, plural/stripped/ctx/negation rules, payload-values-only, jsx comments WARN, %d legacy phrases still detectable" % len(phrases))
