@@ -1,0 +1,217 @@
+{
+ "milestone": "M928",
+ "auditor": "analytical-auditor (blind: definitions and data paths only; no tool code, no result file, no roadmap, no payload block, no audit document)",
+ "date": "2026-12-21",
+ "reproduced": {
+  "K1_populations": {
+   "P0": 646,
+   "P1": 580,
+   "PE": 578,
+   "Z": 2,
+   "D0": 66,
+   "other": 0,
+   "dualGt0OutsideStrict": 68,
+   "baselineInfeasibleSetSize": 68,
+   "symmetricDifference": 0
+  },
+  "K2_PE_outsideBeyondResolution": {
+   "all": {
+    "n": 578,
+    "nOutside": 65,
+    "share": 0.1125,
+    "ci95": [
+     0.0833,
+     0.1475
+    ],
+    "days": 109
+   },
+   "EARLY": {
+    "n": 507,
+    "nOutside": 39,
+    "share": 0.0769,
+    "ci95": [
+     0.055,
+     0.1021
+    ],
+    "days": 96
+   },
+   "LATE": {
+    "n": 71,
+    "nOutside": 26,
+    "share": 0.3662,
+    "ci95": [
+     0.2424,
+     0.5179
+    ],
+    "days": 14
+   },
+   "lateMinusEarly": {
+    "est": 0.2893,
+    "ci95": [
+     0.1566,
+     0.4451
+    ]
+   }
+  },
+  "K3": {
+   "gapAbove10Wh": 21,
+   "gapAbove50Wh": 4,
+   "sumAbsGapKWh": 0.8596
+  },
+  "K4": {
+   "cold": [
+    46,
+    209
+   ],
+   "shoulder": [
+    13,
+    169
+   ],
+   "warm": [
+    6,
+    200
+   ],
+   "kmUnder2": [
+    42,
+    154
+   ],
+   "km2AndLonger": [
+    23,
+    424
+   ]
+  },
+  "K5_above50Wh": [
+   [
+    "2026-05-15",
+    "Z",
+    173.2,
+    15.95
+   ],
+   [
+    "2026-06-03",
+    "Z",
+    230.2,
+    25.57
+   ],
+   [
+    "2026-11-02",
+    "D0",
+    69.79,
+    10.53
+   ],
+   [
+    "2026-11-02",
+    "D0",
+    107.73,
+    12.42
+   ],
+   [
+    "2026-11-03",
+    "D0",
+    86.88,
+    10.68
+   ],
+   [
+    "2026-11-03",
+    "D0",
+    62.26,
+    4.33
+   ],
+   [
+    "2026-12-01",
+    "PE",
+    -50.66,
+    -3.8
+   ],
+   [
+    "2026-12-02",
+    "PE",
+    -58.25,
+    -1.72
+   ],
+   [
+    "2026-12-09",
+    "PE",
+    -73.35,
+    -2.47
+   ],
+   [
+    "2026-12-12",
+    "PE",
+    -69.54,
+    -2.94
+   ]
+  ],
+  "K6_robustness": {
+   "outsideInEveryPhysicalVariant": 18,
+   "perVariantMin": 31,
+   "perVariantMax": 144,
+   "baselineInfeasibleButFeasibleInSomeVariant": 50
+  },
+  "K7_aggregateImpliedFraction": 0.6459
+ },
+ "concernsRaised": [
+  "LATE is 71 drives on 14 days: the period contrast is exploratory",
+  "50 of the 68 baseline infeasible drives are feasible in at least one variant: the infeasible set is not robust across the sensitivity variants",
+  "the large-gap Z and D0 drives are not in the headline population"
+ ],
+ "notReproduced": "none",
+ "addendum": {
+  "requestedBy": "Director M928 decision, required change 6 (displayed figures not in K1-K7)",
+  "reproduced": {
+   "B1_PEOutsideShareWithDayCi95": {
+    "warm": [
+     6,
+     200,
+     [
+      0.0099,
+      0.0533
+     ]
+    ],
+    "shoulder": [
+     13,
+     169,
+     [
+      0.0428,
+      0.1143
+     ]
+    ],
+    "cold": [
+     46,
+     209,
+     [
+      0.1517,
+      0.2969
+     ]
+    ],
+    "kmUnder2": [
+     42,
+     154,
+     [
+      0.1988,
+      0.351
+     ]
+    ],
+    "km2AndLonger": [
+     23,
+     424,
+     [
+      0.0318,
+      0.0826
+     ]
+    ]
+   },
+   "B2_stationaryPctP75_all646": 30.7,
+   "B3_gapAbove10Wh_all646": {
+    "n": 27,
+    "stationaryAboveP75": 0.63,
+    "kmUnder2": 0.259,
+    "absSocChangeAtLeast10": 0.444,
+    "dual0": 0.148,
+    "classZ": 0.074
+   }
+  },
+  "notAudited": "the start-coolant flag (66.7 % of the 27 drives) and the M931 class flag need the raw files and the M931 extraction; they are tool values only and the display labels them candidate explanations",
+  "notReproduced": "none"
+ }
+}
