@@ -119,9 +119,9 @@ fuel_recon.py — ADDITIVE generator/traction electrical-energy reconstruction
 ingest_e4orce.py  (M128, 2026-08-17)
 `_load_v6@91, _apply_soc_anchored_offset@180, _is_long_format@223, _date_from_name@228, _normalize_bytes@236, _load_ambient@263, ingest@270`
 
-## language_gate.py (948 lines)
+## language_gate.py (950 lines)
 language_gate.py (M326): robust forbidden-wording matcher used by semantic_gate.py check A2 (spec analyses/M326_spec.md rev 2).
-`norm@14, _words@19, _phrase_rx@23, hit_phrase@28, hit_ctx@37, prepare@53, Rule@59, scan_text@762, payload_strings@778, scan_payload@790, split_jsx@798, scan_jsx@812, cell_spread_trend_violations@817, compiled_payload_strings@921, scan_compiled_payload@928, scan_compiled_dom@940, scan_compiled_leaks@945`
+`norm@14, _words@19, _phrase_rx@23, hit_phrase@28, hit_ctx@37, prepare@53, Rule@59, scan_text@762, payload_strings@778, scan_payload@790, split_jsx@798, scan_jsx@812, cell_spread_trend_violations@817, compiled_payload_strings@923, scan_compiled_payload@930, scan_compiled_dom@942, scan_compiled_leaks@947`
 
 ## leak_tokens.js (55 lines)
 M820 (analyses/M820_spec.md Rev 2): the text-aware leaked-token check, shared with the semantic gate through leak_tokens.json (one pattern, no flags).
@@ -489,6 +489,10 @@ M933 (analyses/M933_spec.md Rev 2): the Methods & Glossary panel no longer carri
 ## test_m934_bar_labels.js (40 lines)
 M934 (analyses/M934_spec.md Rev 2): the small value labels on the bars of the trip-distance chart, checked in jsdom against S.tripDistanceBins: the labels are t
 `HTML@7`
+
+## test_m937_loaded_pair_sentence.js (37 lines)
+M937 (analyses/M937_spec.md Rev 2): the loaded-pair sentence under the Records table reads its three numbers from S.cellSpreadSupport.rule; the old ledger artif
+`HTML@6, OLD@9`
 
 ## test_motored_share_view.js (47 lines)
 M531 (analyses/M531_spec.md Rev 2): the motored share inside the RPM Distribution chart's "Fuelled, extended" view is not reached by the default tab/mode dump. 

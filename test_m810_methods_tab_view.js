@@ -24,18 +24,18 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "46d4bbbf4ffa71f11b3345d11d5d54d052b2c0bd3420fbf31bd257aaca4590f0",
- "warm": "626c4b6291951474b384a2fa46de786b892b5cc987a63cc4ac75216168386efd",
- "shoulder": "eb79af2f3714c8a35953aa5a542805b2f80ab0edf784c0778cdd3ddbc9581417",
- "cold": "49c5aae6797887425df7bdf04bef30f79e0aa0d64ba62454981af7e4ca5df733",
- "compare": "286318b0e52c90fefc6c61460f71e959e74685f1cecc6ed66b1db9f75c5bfaeb"
+ "all": "d6637907433625fe22cca5926347c3aebd62048955aaa5a47c01baac19c667b4",
+ "warm": "c6b05a7715919583ddcb087642123f9765ac0080ba879cad9fea1754f4f22d8c",
+ "shoulder": "073b3427c26780cc1b635f9f46e3603c0d771881e08fced2b7853568ef0f74ae",
+ "cold": "a30d3ea19507f55bbd884bda6fab2e65b47c5eb80def93489250b6aee69a87f8",
+ "compare": "ae21b88a811e7cf87646a64d459e80b5583575612c299e2a228fd4df9093c810"
 };
 const PIN_OTHER = {
  "charts": "3265713b810ec5c1c5daac2376376189a44d7f7f7d9402a85f4f45cf509c4420",
  "fuel": "4633c0ca11a76edcae6918262a149cb444960f9b6cde0d2e73d9f220e226478d",
  "highway vs city": "1dcb6b995e26b69fd407638c3dd154b21ae38ecb6b0a7aa1bf280902d29f0e44",
  "thermal": "2e4bc99fcf6314fb51b5905d2b585e26b3723db187f8fca35d8ae9b5dc1987ce",
- "records": "513f3611031ad39678cd146750bb254dc31761feaf484e81a083328d3a8a37c5",
+ "records": "d1cc28dd71b2cad867f8905a6ba7c439373ec6a810ad9755b6eb72557ba69bdb",
  "health": "5075905fd5aa14b7e9774860da4d6046adbc91d453c31ee715193e5d4e82a333",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
