@@ -142,7 +142,7 @@ try:
     import importlib
     importlib.reload(C)
     ids = [t[0] for t in C.TOOLS]
-    assert ids == ["import", "coverage", "clock_offset", "tyre", "thermal", "grade", "grade_shares", "unlogged"]
+    assert ids == ["import", "coverage", "clock_offset", "signal_lookup", "tyre", "thermal", "grade", "grade_shares", "unlogged"]       # M927: signal_lookup (retest only) after clock_offset
     assert {t[0] for t in C.TOOLS if t[4]} == {"thermal", "grade", "unlogged"}
     assert "summary_arrays.json" in C.PROTECTED and "analyses/M767_grade_class_shares.json" in C.PROTECTED
 finally:

@@ -4384,6 +4384,30 @@ function CloudCrossCheckDistance(){
     </div>
   );
 }
+function CloudSignalLookupView(){
+  const L = S.cloudSignalLookup;
+  if(!L || !L.signals || !L.late || !L.provenance) return null;
+  const f2 = x => x==null ? "n/a" : Number(x).toFixed(2), P = L.provenance, sg = L.signals, sc = L.speedClustering || {}, m130 = sc.matchedAtOrAbove130 || {};
+  const names = {speed:"Displayed speed", pedal:"Accelerator pedal", coolant:"Engine coolant", position:"Position (GPS fix)"};
+  const order = ["speed","pedal","coolant","position"].filter(k => sg[k]);
+  const off = b => b.selectedOffsetS==null ? "none" : (b.selectedOffsetS>0?"+":"") + b.selectedOffsetS + " s" + (b.identifiability && b.identifiability.argminCi95 ? " (" + b.identifiability.argminCi95[0] + " to " + b.identifiability.argminCi95[1] + ")" : "");
+  const lt = b => b.late && b.late.nObs>0 ? b.late.nDrives + " / " + b.late.nDays + " / " + b.late.nObs : "none";
+  const err = b => b.late && b.late.errAt0!=null ? f2(b.late.errAt0) + " to " + f2(b.late.errAtD) + " " + b.unit + (b.late.diffCi95 ? " (difference " + f2(b.late.diff) + ", interval " + f2(b.late.diffCi95[0]) + " to " + f2(b.late.diffCi95[1]) + ")" : "") : "n/a";
+  return (
+    <div style={{fontSize:9,color:"#64748b",margin:"0 0 10px 0",lineHeight:1.6}} data-cloud-lookup="1">
+      <div><strong>Estimated cloud-to-OBD lookup offset per signal (auxiliary, later-file check).</strong> An offset of +d compares the cloud value at time t with the OBD value at t + d. It is chosen on the earlier files and checked unchanged on the {L.late.nDrives} drives from 2026-12-01 ({L.late.nDays} days; a frozen list that the earlier audit had already looked at, so this is not an independent validation). The fit is about equally good for offsets inside the interval (the minimum is flat), so an offset is a band, not a precise lag. An offset is never applied to a stored value, each signal keeps its native clock, and one offset is never applied to every signal.</div>
+      <table style={{fontSize:9,borderCollapse:"collapse",margin:"4px 0"}} data-cl-table="1">
+        <thead><tr style={{textAlign:"left"}}><th style={{padding:"1px 8px"}}>Signal</th><th style={{padding:"1px 8px"}}>Offset chosen on earlier files (day-bootstrap interval)</th><th style={{padding:"1px 8px"}}>Later files: drives / days / observations</th><th style={{padding:"1px 8px"}}>Later files: median absolute difference at 0 s to at the offset</th><th style={{padding:"1px 8px"}}>Verdict</th></tr></thead>
+        <tbody>{order.map(k => (<tr key={k} data-cl-row={k}><td style={{padding:"1px 8px"}}>{names[k]}</td><td style={{padding:"1px 8px"}}>{off(sg[k])}</td><td style={{padding:"1px 8px"}}>{lt(sg[k])}</td><td style={{padding:"1px 8px"}}>{err(sg[k])}</td><td style={{padding:"1px 8px"}}>{sg[k].verdict}</td></tr>))}
+          <tr data-cl-row="odometer"><td style={{padding:"1px 8px"}}>Odometer endpoints</td><td style={{padding:"1px 8px"}}>none</td><td style={{padding:"1px 8px"}}>n/a</td><td style={{padding:"1px 8px"}}>n/a</td><td style={{padding:"1px 8px"}}>{L.odometer.layer}</td></tr></tbody>
+      </table>
+      {sg.coolant && sg.coolant.diagnostics ? <div data-cl-coolant="1">Engine coolant: the cloud value is populated in {f2(100*sg.coolant.diagnostics.cloudRowsPopulatedShare)} % of its rows and the OBD coolant is logged about every {f2(sg.coolant.diagnostics.obdMedianSampleIntervalS)} s ({sg.coolant.diagnostics.obdIntervalStatistic}), wider than the {sg.coolant.diagnostics.bracketRuleS} s bracket the common-observation rule requires, so {sg.coolant.diagnostics.qualifyingObservationsAllOffsets} observations qualify.</div> : null}
+      <div data-cl-clustering="1">The displayed speed is grouped at a few values: {sc.cloudReadings ? sc.cloudReadings["90"] : "n/a"} readings at exactly 90 km/h, {sc.cloudReadings ? sc.cloudReadings["110"] : "n/a"} at 110, {sc.cloudReadings ? sc.cloudReadings["125"] : "n/a"} at 125 and {sc.cloudReadings ? sc.cloudReadings["130"] : "n/a"} at 130, with {sc.cloudReadings ? sc.cloudReadings.above130 : "n/a"} above 130 km/h (highest {sc.cloudReadings ? Number(sc.cloudReadings.max).toFixed(1) : "n/a"}). Where the OBD speed is 130 km/h or more{m130.offsetSelected ? " at the chosen offset (" + m130.offsetSelected.n + " observations)" : ""}, the median OBD speed is {m130.offsetSelected ? m130.offsetSelected.medianObdKmh : "n/a"} km/h and the median displayed speed {m130.offsetSelected ? m130.offsetSelected.medianDisplayedKmh : "n/a"} km/h. Peak speed, high-speed time and short transients stay on the OBD; the 30 s cloud cadence cannot validate one- or two-second switching.</div>
+      {sg.position ? <div data-cl-position="1">Position: {sg.position.late.nPairs===0 ? "no later-file fix pair qualifies (" + sg.position.obdPositionChannelDrives.late + " of the " + sg.position.obdPositionChannelDrives.lateTotal + " later drives have an OBD position channel), so there is no independent later-batch validation of the position offset" : "later-file fixes: " + sg.position.late.nPairs}; the position test uses screened fixes only (a selected consistency test).</div> : null}
+      <div data-cl-prov="1">Provenance (auxiliary): MyNISSAN export store {String(P.storeDigest).slice(0,12)}, role {P.storeRole}, primary source {P.primarySource}, {P.nSources} source files, span {P.exportSpan[0].slice(0,10)} to {P.exportSpan[1].slice(0,10)}; support rule: {P.supportRule}. Notes: X1 {P.notes.X1.nDrives} drives ({P.notes.X1.basisLabel}); X2 {P.notes.X2.nDrives==null?(P.notes.X2.nDays==null?"no count":"on " + P.notes.X2.nDays + " days"):P.notes.X2.nDrives + " drives"} ({P.notes.X2.basisLabel}); X3 {P.notes.X3.nDrives} drives ({P.notes.X3.basisLabel}); X4 {P.notes.X4.nDrives} drives ({P.notes.X4.basisLabel}).</div>
+    </div>
+  );
+}
 function CloudCrossCheckThermal(){
   const C=S.cloudCrossChecks; if(!C||!C.x3Ambient||!C.x4Timestamps) return null;
   const A=C.x3Ambient, T=C.x4Timestamps;
@@ -4410,6 +4434,7 @@ function ThermalProvenanceLine(){
       HV-battery intake air logged on {ia.nValid} drives ({ia.firstValidDate} to {ia.lastValidDate}); empty on the {ia.nAfterLastValid} drives since (logging fact; the owner reports a battery software update as the cause, which the logs cannot confirm). Engine coolant logged continuously enough (flag ok) in {grp(ec)} drives; HV coolant in {grp(hv)} drives. Manual ambient: driver-recorded dash readings; reading times inferred, freshness not observable.
     </div>
     <CloudCrossCheckThermal/>
+    <CloudSignalLookupView/>
     </>
   );
 }

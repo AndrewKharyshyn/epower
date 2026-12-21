@@ -896,6 +896,8 @@ RULES.append(Rule("M926-fullres-wording", "regex", "M926: the full-resolution di
                   rx=r"\b(?:corrected|true|more accurate) (?:trip )?distance\b|\bcorrected (?:fuel )?(?:rate|figure)\b", scope=("dom", "jsx")))
 RULES.append(Rule("M931-short-trip-wording", "regex", "M931: the short-trip rows describe fuel-logged trips on the logged counter and rate, not a fuel economy of short trips; a flat counter is below one counter step, never a proven zero fuel use",
                   rx=r"\bfuel economy of short trips\b|\bshort trips? fuel economy\b|\bshort trips? (?:use|burn)s? no fuel\b|\bzero fuel use\b|\bzero fuel trips?\b", scope=("dom", "jsx")))
+RULES.append(Rule("M927-cloud-signal-wording", "regex", "M927: the cloud lookup offsets are estimated lookup offsets per signal (later-file check, auxiliary), never a clock fault, a corrected, shifted or aligned dataset, an independent validation or a measured offset; one offset is never applied to every signal",
+                  rx=r"\bcloud clock (?:fault|error|is wrong|drift)\b|\b(?:clock|signal) (?:is|was) (?:corrected|shifted|aligned)\b|\bindependently validated (?:offset|lookup)\b|\bmeasured (?:clock|lookup) offset\b|\bshift(?:ed)? every signal\b|\bcloud data (?:are|is) (?:corrected|aligned)\b|\bvalidated as an auxiliary lookup offset\b", scope=("dom", "jsx")))
 RULES.append(Rule("M921b-config-cold-start-note", "regex", "M921b: the SOH note states what the counter omits (a cold-start stress term), not that cold start is the dataset's named risk",
                   rx=r"\bdoes not yet reflect winter cold start driving\b|\bthe dataset s 1 named risk\b", scope=("config",)))
 

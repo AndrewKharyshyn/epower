@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """M746 (spec analyses/M746_spec.md Rev 3 to Rev 5): optional, non-blocking ingestion stage `cloud_auxiliary` for the MyNISSAN cloud auxiliary tools.
 
-Runs, in order, import (only when XT_CLOUD_EXPORTS holds ZIPs), coverage, clock_offset, tyre, thermal, grade, grade_shares, unlogged. Every tool runs in a subprocess (own timeout, process tree killed on timeout) with an
+Runs, in order, import (only when XT_CLOUD_EXPORTS holds ZIPs), coverage, clock_offset, signal_lookup (M927), tyre, thermal, grade, grade_shares, unlogged. Every tool runs in a subprocess (own timeout, process tree killed on timeout) with an
 out-dir in a scratch directory; only after exit 0 are its files promoted by rename into analyses/cloud_retests/<tool>_<master md5 first 8>/. The registered results in analyses/ are NEVER written. Tools whose Rev 3
 addendum is not registered yet (thermal, grade, unlogged: pinned to the registered master) are recorded as skipped_pinned_master. Status file: analyses/cloud_stage_status.json.
 Protected files are hashed before and after each tool; a change is an integrity breach (remaining tools abort, exit 2). Tool failures, timeouts, missing inputs: exit 0. An exception in the wrapper is
@@ -16,7 +16,7 @@ PY = sys.executable
 STATUSES = ("ok", "skipped_no_store", "skipped_no_new_input", "skipped_up_to_date", "skipped_pinned_master", "skipped_no_dem", "skipped_upstream_failed", "skipped_opt_out", "skipped_locked", "failed", "timeout", "integrity_breach")
 PROTECTED = ["drive_master.csv", "summary_arrays.json", "summary_config.json", "cohort_arrays.json", "raw_manifest.json", "release_identity.json", "analyses/M717_winter_predictions.json",
              "analyses/M726_extractor_registry.json", "analyses/M737_g0.json", "analyses/M734_thermal_forcing.json", "analyses/M734_park_gaps.csv", "analyses/M734_ambient_drives.csv",
-             "analyses/M739_unlogged_exposure.json", "analyses/M767_grade_class_shares.json", "analyses/M762_dem_crosscheck.json", "analyses/M730_clock_offset.json", "analyses/M733_tyre_pressure.json",
+             "analyses/M739_unlogged_exposure.json", "analyses/M767_grade_class_shares.json", "analyses/M762_dem_crosscheck.json", "analyses/M730_clock_offset.json", "analyses/M927_signal_lookup.json", "analyses/M733_tyre_pressure.json",
              "analyses/M729_cloud_coverage.csv"]
 PROTECTED_DIRS = ["analyses/M717_frozen_sources", "seasonal_fits_cache"]
 # id, script, needs, retest outputs (names the tool writes), pinned (no Rev 3 addendum yet)
@@ -24,6 +24,7 @@ TOOLS = [
     ("import", "mynissan_import.py", [], [], False),
     ("coverage", "mynissan_coverage.py", [], ["M729_cloud_coverage.csv", "M729_cloud_gaps.csv", "M729_cloud_brief.json"], False),
     ("clock_offset", "mynissan_clock_offset.py", [], ["M730_clock_offset.json", "M730_clock_offset_drives.csv"], False),
+    ("signal_lookup", "mynissan_signal_lookup.py", [], ["M927_signal_lookup.json"], False),
     ("tyre", "mynissan_tyre.py", ["coverage"], ["M733_tyre_pressure.json", "M733_tyre_snapshots.csv"], False),
     ("thermal", "mynissan_thermal.py", ["coverage"], ["M734_thermal_forcing.json"], True),
     ("grade", "mynissan_grade.py", [], ["M737_g0.json"], True),
@@ -116,6 +117,8 @@ def tool_cmd(tid, script, scratch, master_md5, store, cov_dir):
         return base + ["--store", store, "--out-dir", scratch]
     if tid == "clock_offset":
         return base + ["--store", store, "--raw", os.environ.get("XT_RAW_DIR") or P("raw"), "--out-dir", scratch]
+    if tid == "signal_lookup":
+        return base + ["--run", "--store", store, "--raw", os.environ.get("XT_RAW_DIR") or P("raw"), "--out-dir", scratch]
     if tid == "tyre":
         return base + ["--store", store, "--out-dir", scratch, "--coverage", os.path.join(cov_dir, "M729_cloud_coverage.csv")]
     if tid == "grade_shares":
