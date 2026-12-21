@@ -894,6 +894,8 @@ RULES.append(Rule("M924-pooled-baseline-drives", "regex", "M924: the pooled-base
                   rx=r"\bwith paired cell voltage current \d+ with all four pack sensors\b", scope=("dom",)))
 RULES.append(Rule("M926-fullres-wording", "regex", "M926: the full-resolution distance is a distance basis, never a corrected, true or more accurate distance (the master 0.1 km value is not an error); the difference between rows is a basis difference, not a correction of the legacy figure",
                   rx=r"\b(?:corrected|true|more accurate) (?:trip )?distance\b|\bcorrected (?:fuel )?(?:rate|figure)\b", scope=("dom", "jsx")))
+RULES.append(Rule("M931-short-trip-wording", "regex", "M931: the short-trip rows describe fuel-logged trips on the logged counter and rate, not a fuel economy of short trips; a flat counter is below one counter step, never a proven zero fuel use",
+                  rx=r"\bfuel economy of short trips\b|\bshort trips? fuel economy\b|\bshort trips? (?:use|burn)s? no fuel\b|\bzero fuel use\b|\bzero fuel trips?\b", scope=("dom", "jsx")))
 RULES.append(Rule("M921b-config-cold-start-note", "regex", "M921b: the SOH note states what the counter omits (a cold-start stress term), not that cold start is the dataset's named risk",
                   rx=r"\bdoes not yet reflect winter cold start driving\b|\bthe dataset s 1 named risk\b", scope=("config",)))
 

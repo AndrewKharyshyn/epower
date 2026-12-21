@@ -10618,6 +10618,28 @@ function FuelFullResView(){
     </div>
   );
 }
+function FuelShortTripsView(){
+  const T = S.fuelShortTrips;
+  if(!T || !T.rows || !T.rows["0.5+"] || !T.shares || !T.paired) return null;
+  const R = T.rows, sh = T.shares, z = T.zEvidence || {}, st = T.counterStepL || {};
+  const f1 = x => x==null ? "n/a" : Number(x).toFixed(1), f2 = x => x==null ? "n/a" : Number(x).toFixed(2), pc = x => x==null ? "n/a" : (100*x).toFixed(1) + " %";
+  const est = e => e && e.est!=null ? f2(e.est) + (e.ci95 ? " (" + f2(e.ci95[0]) + "\u2013" + f2(e.ci95[1]) + ")" : " (no interval)") : "n/a";
+  const bands = [["below0.5","below 0.5 km"],["0.5-1","0.5 to 1 km"],["1-2","1 to 2 km"],["2-5","2 to 5 km"],["5+","5 km and longer"],["0.5+","all of 0.5 km and longer"],["noFloor","all, no distance floor"]];
+  const pz = T.paired["U+Z0 minus U (D_fr >= 0.5)"], rr = T.R3 || {};
+  return (
+    <div data-fuel-short="1" style={{fontSize:10.5,color:"#334155",lineHeight:1.6}}>
+      <p style={{margin:"0 0 6px"}}><strong>Short fuel-logged trips and the trips the counter-based rate leaves out (full-resolution distance; logged counter and rate; beside the 2 km set).</strong> The counter-based rate counts only trips whose fuel counter moved. A trip with a flat counter, no positive logged rate and an rpm that never exceeds the engine-on rule is listed here as a no-fuel-logged trip: no fuel logged at counter resolution. The column "With no-fuel-logged trips" puts those trips back.</p>
+      <table style={{fontSize:10,borderCollapse:"collapse"}} data-fs-table="1">
+        <thead><tr style={{textAlign:"left",color:"#64748b"}}><th style={{padding:"2px 8px"}}>Trip distance</th><th style={{padding:"2px 8px"}}>Trips (shown / no-fuel-logged)</th><th style={{padding:"2px 8px"}}>Counter-based, L/100 km (95% interval, days resampled)</th><th style={{padding:"2px 8px"}}>With no-fuel-logged trips, L/100 km</th><th style={{padding:"2px 8px"}}>Battery state-of-charge drop of these trips, kWh (SoC change x assumed 2.1 kWh, verified:false; positive = drawn)</th></tr></thead>
+        <tbody>{bands.map(([k,lab]) => R[k] ? (<tr key={k} data-fs-row={k}><td style={{padding:"2px 8px"}}>{lab}</td><td style={{padding:"2px 8px"}}>{R[k].nTripsShown} / {R[k].classCounts.Z0}</td><td style={{padding:"2px 8px"}}>{est(R[k].U)} on {R[k].U.nTrips} trips{(k==="below0.5"||k==="0.5-1") ? ", a selected subset" : ""}</td><td style={{padding:"2px 8px"}}>{est(R[k].UplusZ0)}</td><td style={{padding:"2px 8px"}}>{f1(R[k].socKwhSumShown)}</td></tr>) : null)}</tbody>
+      </table>
+      <p style={{margin:"6px 0 0"}} data-fs-shares="1">Trips shorter than 2 km are {pc(sh.tripShareUnder2km)} of the {sh.nTripsF} fuel-logged trips and {pc(sh.kmShareUnder2km)} of their distance; trips shorter than 1 km are {pc(sh.tripShareUnder1km)} of the trips and {pc(sh.kmShareUnder1km)} of the distance. {pc(sh.classShare_Z0_ofTripsUnder2km)} of the trips under 2 km are no-fuel-logged trips.</p>
+      <p style={{margin:"4px 0 0"}} data-fs-all="1">For all trips of 0.5 km and longer the pooled rate moves from {f2(R["0.5+"].U.est)} to {f2(R["0.5+"].UplusZ0.est)} L/100 km when the no-fuel-logged trips are put back (paired difference {pz.est>0?"+":""}{f2(pz.est)}, interval {f2(pz.ci95[0])} to {f2(pz.ci95[1])}): the short bands move much more than the pooled figure because short trips carry little distance. A flat counter means a volume below one counter step (smallest step {st.min==null?"n/a":Number(st.min).toExponential(1)} L), not a proven zero.</p>
+      <p style={{margin:"4px 0 0"}} data-fs-q="1">{z.reclassifiedToQ>0 ? z.reclassifiedToQ + " further trips are not in the table: fuel not observed (no positive logged rate while the rpm shows the engine turning). " : ""}The {rr.noCounterColumn} drives without a fuel counter column are not included in any figure here; battery energy is shown because no-fuel-logged trips draw charge that later trips repay, so the band rates are not SoC-corrected and say nothing about how much fuel a short trip needs.</p>
+      <p style={{margin:"4px 0 0",fontSize:9.5,color:"#94a3b8"}}>Fuel counter and rate are logged / app-calculated, not an external calibration. The first 20 to 30 seconds after key-on and the last 10 to 15 seconds before key-off are not logged and weigh most on short trips. Band membership differs between the master distance and the full-resolution distance, so band rows are descriptive; day-clustered intervals cover day sampling only and no cadence contrast is drawn. Not cleared for the article.</p>
+    </div>
+  );
+}
 function FuelAgreement(){
   const Z=S.fuelAnalytics; if(!Z) return null;
   const coh=useCohort(); const F=Z.fuel12, R=Z.reconciliation, W=R.withoutFuelData;
@@ -14376,6 +14398,7 @@ export default function App() {
         <Section seasonAware title="Fuel consumption versus trip length (logged counter; descriptive)" accent="#0f766e"><FuelVsTripLength/></Section>
         <Section seasonAware title="Fuel use across trips and over time (logged counter; descriptive)" accent="#0f766e"><FuelDistributionTrend/></Section>
         <Section seasonAware title="Fuel rate on full-resolution trip distance (logged counter; beside the 2 km set)" accent="#0f766e"><FuelFullResView/></Section>
+        <Section seasonAware title="Short fuel-logged trips and trips the counter-based rate leaves out (logged counter and rate; descriptive)" accent="#0f766e"><FuelShortTripsView/></Section>
         <Section seasonAware title="Fuel used while stopped (logged rate; temporal states)" accent="#0f766e"><FuelStates/></Section>
         <Section seasonAware title="Warm-up fuel trajectory after the first engine start (logged rate; descriptive associations)" accent="#0f766e"><FuelWarmup/></Section>
       </>)}

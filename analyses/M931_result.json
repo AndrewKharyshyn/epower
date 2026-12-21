@@ -1,0 +1,1122 @@
+{
+ "counterStepL": {
+  "min": 8.88170568780211e-06,
+  "median": 0.00018156063534435773,
+  "p95": 0.0009999999999999992
+ },
+ "legacyResetThresholdL": 0.01,
+ "arms": {
+  "L": {
+   "nTrips": 587,
+   "nDays": 109,
+   "est": 6.22787,
+   "support": "ci",
+   "ci95": [
+    5.94699,
+    6.61132
+   ]
+  },
+  "S": {
+   "nTrips": 587,
+   "nDays": 109,
+   "est": 6.22787,
+   "support": "ci",
+   "ci95": [
+    5.94699,
+    6.61132
+   ]
+  },
+  "N": {
+   "nTrips": 587,
+   "nDays": 109,
+   "est": 6.22764,
+   "support": "ci",
+   "ci95": [
+    5.94638,
+    6.61112
+   ]
+  },
+  "P": {
+   "nTrips": 587,
+   "nDays": 109,
+   "est": 6.22764,
+   "support": "ci",
+   "ci95": [
+    5.94638,
+    6.61112
+   ]
+  }
+ },
+ "paired": {
+  "P-L": {
+   "est": -0.00023,
+   "ci95": [
+    -0.00159,
+    0.00105
+   ],
+   "nDaysUnion": 109
+  },
+  "S-L": {
+   "est": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "nDaysUnion": 109
+  },
+  "N-L": {
+   "est": -0.00023,
+   "ci95": [
+    -0.00159,
+    0.00105
+   ],
+   "nDaysUnion": 109
+  },
+  "interaction P-S-N+L": {
+   "est": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "nDaysUnion": 109
+  },
+  "U+Z0 minus U (D_fr >= 0.5)": {
+   "est": -0.04939,
+   "ci95": [
+    -0.08179,
+    -0.02859
+   ],
+   "nDaysUnion": 109
+  }
+ },
+ "R1": {
+  "pooledAll": {
+   "payload": {
+    "nTrips": 587,
+    "nDays": 109,
+    "est": 6.22787,
+    "ci95": [
+     5.94699,
+     6.61132
+    ]
+   },
+   "tool": {
+    "nTrips": 587,
+    "nDays": 109,
+    "est": 6.22787,
+    "support": "ci",
+    "ci95": [
+     5.94699,
+     6.61132
+    ]
+   }
+  },
+  "band0.5-2": {
+   "payload": {
+    "nTrips": 157,
+    "nDays": 76,
+    "est": 10.66462,
+    "ci95": [
+     9.74691,
+     11.64182
+    ]
+   },
+   "tool": {
+    "nTrips": 157,
+    "nDays": 76,
+    "est": 10.66462,
+    "support": "ci",
+    "ci95": [
+     9.74691,
+     11.64182
+    ]
+   }
+  },
+  "exact": true
+ },
+ "R2": {
+  "L": {
+   "payload": {
+    "nTrips": 430,
+    "nDays": 107,
+    "est": 6.02179,
+    "ci95": [
+     5.79976,
+     6.34348
+    ]
+   },
+   "tool": {
+    "nTrips": 430,
+    "nDays": 107,
+    "est": 6.02179,
+    "ci95": [
+     5.79976,
+     6.34348
+    ]
+   }
+  },
+  "P": {
+   "payload": {
+    "nTrips": 416,
+    "nDays": 107,
+    "est": 6.00463,
+    "ci95": [
+     5.78587,
+     6.31738
+    ]
+   },
+   "tool": {
+    "nTrips": 416,
+    "nDays": 107,
+    "est": 6.00463,
+    "ci95": [
+     5.78587,
+     6.31738
+    ]
+   }
+  },
+  "exact": true
+ },
+ "R3": {
+  "drivesWithRawFile": 878,
+  "noCounterColumn": 226,
+  "flatOrUnusableLegacyBasis": 61,
+  "classedNotUOnTheSameBasis": 61,
+  "legacyCountsReproduced": true,
+  "exclusionsFromF": {
+   "notCanonicalCleanOrNoDistance": 3,
+   "legacyCounterReset": 0,
+   "distReset": 0,
+   "noFullResDistance": 0
+  },
+  "classTallyF": {
+   "U": 590,
+   "Z0": 56,
+   "Q": 3,
+   "X": 0
+  },
+  "nF": 649,
+  "legacyCountsPayload": {
+   "noCounterColumn": 226,
+   "counterFlatOrRateUnusable": 61
+  },
+  "matchesPayload": true
+ },
+ "rows": {
+  "below0.5": {
+   "nTripsAllClasses": 14,
+   "nTripsShown": 14,
+   "nTripsFuelNotObserved": 0,
+   "km": 5.15,
+   "U": {
+    "nTrips": 3,
+    "nDays": 3,
+    "est": 13.74242,
+    "support": "points only",
+    "ci95": null
+   },
+   "UplusC": {
+    "nTrips": 3,
+    "nDays": 3,
+    "est": 13.74242,
+    "support": "points only",
+    "ci95": null
+   },
+   "UplusZ0": {
+    "nTrips": 14,
+    "nDays": 12,
+    "est": 3.51939,
+    "support": "ci",
+    "ci95": [
+     0.0,
+     8.71178
+    ]
+   },
+   "bracketLow": {
+    "nTrips": 14,
+    "nDays": 12,
+    "est": 3.51939,
+    "support": "ci",
+    "ci95": [
+     0.0,
+     8.71178
+    ]
+   },
+   "bracketHigh": {
+    "nTrips": 14,
+    "nDays": 12,
+    "est": 3.52128,
+    "support": "ci",
+    "ci95": [
+     0.0027,
+     8.71327
+    ]
+   },
+   "bracketHighP95Step": {
+    "nTrips": 14,
+    "nDays": 12,
+    "est": 3.7328,
+    "support": "ci",
+    "ci95": [
+     0.30453,
+     8.8695
+    ]
+   },
+   "classCounts": {
+    "U": 3,
+    "C": 0,
+    "Z0": 11,
+    "Zunk": 0,
+    "Q": 0
+   },
+   "socKwhSum": 1.533,
+   "socKwhSumShown": 1.533,
+   "socKwhByClass": {
+    "U": 0.221,
+    "C": 0.0,
+    "Z0": 1.312,
+    "Zunk": 0.0,
+    "Q": 0.0
+   }
+  },
+  "0.5-1": {
+   "nTripsAllClasses": 52,
+   "nTripsShown": 52,
+   "nTripsFuelNotObserved": 0,
+   "km": 38.07,
+   "U": {
+    "nTrips": 19,
+    "nDays": 18,
+    "est": 14.32862,
+    "support": "ci",
+    "ci95": [
+     9.78817,
+     19.26693
+    ]
+   },
+   "UplusC": {
+    "nTrips": 19,
+    "nDays": 18,
+    "est": 14.32862,
+    "support": "ci",
+    "ci95": [
+     9.78817,
+     19.26693
+    ]
+   },
+   "UplusZ0": {
+    "nTrips": 52,
+    "nDays": 39,
+    "est": 5.4484,
+    "support": "ci",
+    "ci95": [
+     3.20414,
+     7.95219
+    ]
+   },
+   "bracketLow": {
+    "nTrips": 52,
+    "nDays": 39,
+    "est": 5.4484,
+    "support": "ci",
+    "ci95": [
+     3.20414,
+     7.95219
+    ]
+   },
+   "bracketHigh": {
+    "nTrips": 52,
+    "nDays": 39,
+    "est": 5.44917,
+    "support": "ci",
+    "ci95": [
+     3.20508,
+     7.95288
+    ]
+   },
+   "bracketHighP95Step": {
+    "nTrips": 52,
+    "nDays": 39,
+    "est": 5.53507,
+    "support": "ci",
+    "ci95": [
+     3.30561,
+     8.03011
+    ]
+   },
+   "classCounts": {
+    "U": 19,
+    "C": 0,
+    "Z0": 33,
+    "Zunk": 0,
+    "Q": 0
+   },
+   "socKwhSum": 5.848,
+   "socKwhSumShown": 5.848,
+   "socKwhByClass": {
+    "U": -0.84,
+    "C": 0.0,
+    "Z0": 6.689,
+    "Zunk": 0.0,
+    "Q": 0.0
+   }
+  },
+  "1-2": {
+   "nTripsAllClasses": 165,
+   "nTripsShown": 164,
+   "nTripsFuelNotObserved": 1,
+   "km": 253.21,
+   "U": {
+    "nTrips": 152,
+    "nDays": 74,
+    "est": 10.22325,
+    "support": "ci",
+    "ci95": [
+     9.28581,
+     11.09899
+    ]
+   },
+   "UplusC": {
+    "nTrips": 152,
+    "nDays": 74,
+    "est": 10.22325,
+    "support": "ci",
+    "ci95": [
+     9.28581,
+     11.09899
+    ]
+   },
+   "UplusZ0": {
+    "nTrips": 164,
+    "nDays": 74,
+    "est": 9.56049,
+    "support": "ci",
+    "ci95": [
+     8.68091,
+     10.3909
+    ]
+   },
+   "bracketLow": {
+    "nTrips": 165,
+    "nDays": 75,
+    "est": 9.50268,
+    "support": "ci",
+    "ci95": [
+     8.63505,
+     10.35073
+    ]
+   },
+   "bracketHigh": {
+    "nTrips": 165,
+    "nDays": 75,
+    "est": 9.50273,
+    "support": "ci",
+    "ci95": [
+     8.6351,
+     10.35079
+    ]
+   },
+   "bracketHighP95Step": {
+    "nTrips": 165,
+    "nDays": 75,
+    "est": 9.50782,
+    "support": "ci",
+    "ci95": [
+     8.64007,
+     10.35736
+    ]
+   },
+   "classCounts": {
+    "U": 152,
+    "C": 0,
+    "Z0": 12,
+    "Zunk": 0,
+    "Q": 1
+   },
+   "socKwhSum": -3.864,
+   "socKwhSumShown": -3.801,
+   "socKwhByClass": {
+    "U": -7.361,
+    "C": 0.0,
+    "Z0": 3.56,
+    "Zunk": 0.0,
+    "Q": -0.063
+   }
+  },
+  "2-5": {
+   "nTripsAllClasses": 258,
+   "nTripsShown": 257,
+   "nTripsFuelNotObserved": 1,
+   "km": 722.76,
+   "U": {
+    "nTrips": 257,
+    "nDays": 91,
+    "est": 9.12458,
+    "support": "ci",
+    "ci95": [
+     8.58976,
+     9.70364
+    ]
+   },
+   "UplusC": {
+    "nTrips": 257,
+    "nDays": 91,
+    "est": 9.12458,
+    "support": "ci",
+    "ci95": [
+     8.58976,
+     9.70364
+    ]
+   },
+   "UplusZ0": {
+    "nTrips": 257,
+    "nDays": 91,
+    "est": 9.12458,
+    "support": "ci",
+    "ci95": [
+     8.58976,
+     9.70364
+    ]
+   },
+   "bracketLow": {
+    "nTrips": 258,
+    "nDays": 92,
+    "est": 9.09469,
+    "support": "ci",
+    "ci95": [
+     8.57278,
+     9.68104
+    ]
+   },
+   "bracketHigh": {
+    "nTrips": 258,
+    "nDays": 92,
+    "est": 9.09469,
+    "support": "ci",
+    "ci95": [
+     8.57278,
+     9.68104
+    ]
+   },
+   "bracketHighP95Step": {
+    "nTrips": 258,
+    "nDays": 92,
+    "est": 9.09483,
+    "support": "ci",
+    "ci95": [
+     8.5733,
+     9.68118
+    ]
+   },
+   "classCounts": {
+    "U": 257,
+    "C": 0,
+    "Z0": 0,
+    "Zunk": 0,
+    "Q": 1
+   },
+   "socKwhSum": -25.41,
+   "socKwhSumShown": -25.189,
+   "socKwhByClass": {
+    "U": -25.189,
+    "C": 0.0,
+    "Z0": 0.0,
+    "Zunk": 0.0,
+    "Q": -0.221
+   }
+  },
+  "5+": {
+   "nTripsAllClasses": 160,
+   "nTripsShown": 159,
+   "nTripsFuelNotObserved": 1,
+   "km": 4029.63,
+   "U": {
+    "nTrips": 159,
+    "nDays": 77,
+    "est": 5.44586,
+    "support": "ci",
+    "ci95": [
+     5.25923,
+     5.62598
+    ]
+   },
+   "UplusC": {
+    "nTrips": 159,
+    "nDays": 77,
+    "est": 5.44586,
+    "support": "ci",
+    "ci95": [
+     5.25923,
+     5.62598
+    ]
+   },
+   "UplusZ0": {
+    "nTrips": 159,
+    "nDays": 77,
+    "est": 5.44586,
+    "support": "ci",
+    "ci95": [
+     5.25923,
+     5.62598
+    ]
+   },
+   "bracketLow": {
+    "nTrips": 160,
+    "nDays": 78,
+    "est": 5.43603,
+    "support": "ci",
+    "ci95": [
+     5.24605,
+     5.61585
+    ]
+   },
+   "bracketHigh": {
+    "nTrips": 160,
+    "nDays": 78,
+    "est": 5.43603,
+    "support": "ci",
+    "ci95": [
+     5.24605,
+     5.61585
+    ]
+   },
+   "bracketHighP95Step": {
+    "nTrips": 160,
+    "nDays": 78,
+    "est": 5.43605,
+    "support": "ci",
+    "ci95": [
+     5.24619,
+     5.61588
+    ]
+   },
+   "classCounts": {
+    "U": 159,
+    "C": 0,
+    "Z0": 0,
+    "Zunk": 0,
+    "Q": 1
+   },
+   "socKwhSum": 2.762,
+   "socKwhSumShown": 2.636,
+   "socKwhByClass": {
+    "U": 2.636,
+    "C": 0.0,
+    "Z0": 0.0,
+    "Zunk": 0.0,
+    "Q": 0.126
+   }
+  },
+  "0.5+": {
+   "nTripsAllClasses": 635,
+   "nTripsShown": 632,
+   "nTripsFuelNotObserved": 3,
+   "km": 5043.67,
+   "U": {
+    "nTrips": 587,
+    "nDays": 109,
+    "est": 6.22764,
+    "support": "ci",
+    "ci95": [
+     5.94638,
+     6.61112
+    ]
+   },
+   "UplusC": {
+    "nTrips": 587,
+    "nDays": 109,
+    "est": 6.22764,
+    "support": "ci",
+    "ci95": [
+     5.94638,
+     6.61112
+    ]
+   },
+   "UplusZ0": {
+    "nTrips": 632,
+    "nDays": 109,
+    "est": 6.17825,
+    "support": "ci",
+    "ci95": [
+     5.91511,
+     6.5408
+    ]
+   },
+   "bracketLow": {
+    "nTrips": 635,
+    "nDays": 112,
+    "est": 6.16456,
+    "support": "ci",
+    "ci95": [
+     5.92298,
+     6.51654
+    ]
+   },
+   "bracketHigh": {
+    "nTrips": 635,
+    "nDays": 112,
+    "est": 6.16457,
+    "support": "ci",
+    "ci95": [
+     5.92298,
+     6.51655
+    ]
+   },
+   "bracketHighP95Step": {
+    "nTrips": 635,
+    "nDays": 112,
+    "est": 6.16552,
+    "support": "ci",
+    "ci95": [
+     5.92366,
+     6.51764
+    ]
+   },
+   "classCounts": {
+    "U": 587,
+    "C": 0,
+    "Z0": 45,
+    "Zunk": 0,
+    "Q": 3
+   },
+   "socKwhSum": -20.664,
+   "socKwhSumShown": -20.507,
+   "socKwhByClass": {
+    "U": -30.755,
+    "C": 0.0,
+    "Z0": 10.248,
+    "Zunk": 0.0,
+    "Q": -0.158
+   }
+  },
+  "noFloor": {
+   "nTripsAllClasses": 649,
+   "nTripsShown": 646,
+   "nTripsFuelNotObserved": 3,
+   "km": 5048.82,
+   "U": {
+    "nTrips": 590,
+    "nDays": 109,
+    "est": 6.22963,
+    "support": "ci",
+    "ci95": [
+     5.94889,
+     6.61374
+    ]
+   },
+   "UplusC": {
+    "nTrips": 590,
+    "nDays": 109,
+    "est": 6.22963,
+    "support": "ci",
+    "ci95": [
+     5.94889,
+     6.61374
+    ]
+   },
+   "UplusZ0": {
+    "nTrips": 646,
+    "nDays": 109,
+    "est": 6.17553,
+    "support": "ci",
+    "ci95": [
+     5.91438,
+     6.53697
+    ]
+   },
+   "bracketLow": {
+    "nTrips": 649,
+    "nDays": 112,
+    "est": 6.16186,
+    "support": "ci",
+    "ci95": [
+     5.92198,
+     6.51151
+    ]
+   },
+   "bracketHigh": {
+    "nTrips": 649,
+    "nDays": 112,
+    "est": 6.16187,
+    "support": "ci",
+    "ci95": [
+     5.92199,
+     6.51153
+    ]
+   },
+   "bracketHighP95Step": {
+    "nTrips": 649,
+    "nDays": 112,
+    "est": 6.16303,
+    "support": "ci",
+    "ci95": [
+     5.92311,
+     6.51303
+    ]
+   },
+   "classCounts": {
+    "U": 590,
+    "C": 0,
+    "Z0": 56,
+    "Zunk": 0,
+    "Q": 3
+   },
+   "socKwhSum": -19.131,
+   "socKwhSumShown": -18.973,
+   "socKwhByClass": {
+    "U": -30.534,
+    "C": 0.0,
+    "Z0": 11.561,
+    "Zunk": 0.0,
+    "Q": -0.158
+   }
+  }
+ },
+ "belowHalfKm": {
+  "U": {
+   "nTrips": 3,
+   "km": 1.32,
+   "litresCounter": 0.1814
+  },
+  "C": {
+   "nTrips": 0,
+   "km": 0.0,
+   "litresCounter": 0.0
+  },
+  "Z0": {
+   "nTrips": 11,
+   "km": 3.834,
+   "litresCounter": 0.0
+  },
+  "Zunk": {
+   "nTrips": 0,
+   "km": 0.0,
+   "litresCounter": 0.0
+  },
+  "Q": {
+   "nTrips": 0,
+   "km": 0.0,
+   "litresCounter": 0.0
+  }
+ },
+ "shares": {
+  "nTripsF": 649,
+  "kmF": 5048.8,
+  "tripShareUnder2km": 0.3559,
+  "tripShareUnder1km": 0.1017,
+  "kmShareUnder2km": 0.0587,
+  "kmShareUnder1km": 0.0086,
+  "classShare_Z0_ofTripsUnder2km": 0.2424,
+  "classShare_Zunk_ofTripsUnder2km": 0.0,
+  "classShare_Q_ofTripsUnder2km": 0.0043
+ },
+ "classesByCadence": {
+  "fast": {
+   "U": 392,
+   "C": 0,
+   "Z0": 40,
+   "Zunk": 0,
+   "Q": 0
+  },
+  "slow": {
+   "U": 198,
+   "C": 0,
+   "Z0": 16,
+   "Zunk": 0,
+   "Q": 2
+  },
+  "unknown": {
+   "U": 0,
+   "C": 0,
+   "Z0": 0,
+   "Zunk": 0,
+   "Q": 1
+  }
+ },
+ "classesByMonth": {
+  "202605": {
+   "U": 0,
+   "C": 0,
+   "Z0": 0,
+   "Zunk": 0,
+   "Q": 2
+  },
+  "202606": {
+   "U": 0,
+   "C": 0,
+   "Z0": 0,
+   "Zunk": 0,
+   "Q": 1
+  },
+  "202608": {
+   "U": 72,
+   "C": 0,
+   "Z0": 1,
+   "Zunk": 0,
+   "Q": 0
+  },
+  "202609": {
+   "U": 172,
+   "C": 0,
+   "Z0": 14,
+   "Zunk": 0,
+   "Q": 0
+  },
+  "202610": {
+   "U": 102,
+   "C": 0,
+   "Z0": 13,
+   "Zunk": 0,
+   "Q": 0
+  },
+  "202611": {
+   "U": 169,
+   "C": 0,
+   "Z0": 18,
+   "Zunk": 0,
+   "Q": 0
+  },
+  "202612": {
+   "U": 75,
+   "C": 0,
+   "Z0": 10,
+   "Zunk": 0,
+   "Q": 0
+  }
+ },
+ "qDiagnostics": {
+  "nQ": 3,
+  "nFromReclassifiedZ": 3,
+  "integralAboveMinStep": {
+   "cap2": 0,
+   "cap5": 0,
+   "cap10": 0
+  },
+  "integralAboveP95Step": {
+   "cap2": 0,
+   "cap5": 0,
+   "cap10": 0
+  },
+  "litresRateIntegralBound": {
+   "cap2": 0.0,
+   "cap5": 0.0,
+   "cap10": 0.0
+  }
+ },
+ "sensitivities": {
+  "floorOnDfr": {
+   "0.45": {
+    "nTrips": 588,
+    "nDays": 109,
+    "est": 6.22774,
+    "support": "ci",
+    "ci95": [
+     5.94649,
+     6.61112
+    ]
+   },
+   "0.55": {
+    "nTrips": 587,
+    "nDays": 109,
+    "est": 6.22764,
+    "support": "ci",
+    "ci95": [
+     5.94638,
+     6.61112
+    ]
+   },
+   "0.95": {
+    "nTrips": 570,
+    "nDays": 109,
+    "est": 6.20579,
+    "support": "ci",
+    "ci95": [
+     5.929,
+     6.58598
+    ]
+   },
+   "1.05": {
+    "nTrips": 563,
+    "nDays": 109,
+    "est": 6.20036,
+    "support": "ci",
+    "ci95": [
+     5.92249,
+     6.57743
+    ]
+   }
+  },
+  "rateIntegralVolumeForU_cap5": {
+   "nTrips": 587,
+   "nDays": 109,
+   "est": 6.23137,
+   "support": "ci",
+   "ci95": [
+    5.95188,
+    6.61485
+   ]
+  },
+  "dropResolution0.1Class": {
+   "nTrips": 561,
+   "nDays": 108,
+   "est": 6.41983,
+   "support": "ci",
+   "ci95": [
+    6.09036,
+    6.89871
+   ]
+  },
+  "plusMinusHalfP95Step": {
+   "plus": {
+    "nTrips": 587,
+    "nDays": 109,
+    "est": 6.23352,
+    "support": "ci",
+    "ci95": [
+     5.95155,
+     6.61934
+    ]
+   },
+   "minus": {
+    "nTrips": 587,
+    "nDays": 109,
+    "est": 6.22176,
+    "support": "ci",
+    "ci95": [
+     5.94143,
+     6.60288
+    ]
+   }
+  },
+  "byCadence_0.5-2_U": {
+   "fast": {
+    "nTrips": 110,
+    "nDays": 52,
+    "est": 10.9865,
+    "support": "ci",
+    "ci95": [
+     9.90572,
+     12.09562
+    ]
+   },
+   "slow": {
+    "nTrips": 61,
+    "nDays": 28,
+    "est": 9.53532,
+    "support": "ci",
+    "ci95": [
+     8.14095,
+     11.05854
+    ]
+   }
+  },
+  "byStartTemperature_0.5-2_U": {
+   "<40C": {
+    "nTrips": 79,
+    "nDays": 51,
+    "est": 13.79831,
+    "support": "ci",
+    "ci95": [
+     12.35521,
+     15.29424
+    ]
+   },
+   "40-60C": {
+    "nTrips": 67,
+    "nDays": 46,
+    "est": 8.17242,
+    "support": "ci",
+    "ci95": [
+     7.40213,
+     8.95689
+    ]
+   },
+   ">=60C": {
+    "nTrips": 25,
+    "nDays": 19,
+    "est": 6.63457,
+    "support": "ci",
+    "ci95": [
+     5.93531,
+     7.28545
+    ]
+   }
+  },
+  "edgeFlags_0.1km_class_near_0.5_and_1km": {
+   "near0.5": 0,
+   "near1": 0
+  }
+ },
+ "sideChange": {
+  "0.5": {
+   "n": 1,
+   "toAbove": 0,
+   "toBelow": 1
+  },
+  "1.0": {
+   "n": 3,
+   "toAbove": 0,
+   "toBelow": 3
+  },
+  "2.0": {
+   "n": 15,
+   "toAbove": 0,
+   "toBelow": 15
+  }
+ },
+ "verdict": {
+  "bracketWidthHighMinusUZ0": {
+   "below0.5": 0.0019,
+   "0.5-1": 0.0008,
+   "1-2": -0.0578,
+   "2-5": -0.0299,
+   "5+": -0.0098,
+   "0.5+": -0.0137,
+   "noFloor": -0.0137
+  },
+  "bandRangeOnlyOver2": [],
+  "uz0MinusU": {
+   "est": -0.04939,
+   "ci95": [
+    -0.08179,
+    -0.02859
+   ],
+   "nDaysUnion": 109
+  },
+  "uz0MinusUByRow": {
+   "below0.5": -10.223,
+   "0.5-1": -8.8802,
+   "1-2": -0.6628,
+   "2-5": 0.0,
+   "5+": 0.0,
+   "0.5+": -0.0494,
+   "noFloor": -0.0541
+  },
+  "noMovementAtMargin": false,
+  "pooledWithinMargin": true,
+  "note": "noMovementAtMargin is the pre-registered rule over every row (false: the short bands move); pooledWithinMargin tests the pooled 0.5 km-and-up row only (point and paired interval inside +-0.1 L/100 km); the sentence that the exclusion does not move the rate is never shown"
+ },
+ "zEvidence": {
+  "Z0": 56,
+  "Zunk": 0,
+  "reclassifiedToQ": 3
+ },
+ "milestone": "M931",
+ "spec": "analyses/M931_spec.md Rev 2",
+ "stats": {
+  "cacheHits": 878,
+  "extracted": 0,
+  "noRawFile": 0,
+  "m931": {
+   "cacheHits": 878,
+   "extracted": 0
+  }
+ },
+ "extractorSourceHash": "205945368264cfb2+33423db6d203bdd7",
+ "seed": 42,
+ "draws": 4000,
+ "pandasVersion": "3.0.2",
+ "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db",
+ "toolSha256": "07eccfb62cab11eb52f8558a92f4a783e49784bed026560687e64772984cf93d"
+}
