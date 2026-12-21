@@ -162,4 +162,10 @@ assert _r937[0].hits("a load/temperature artifact of the deep SoC swing, not div
 assert _r937[1].hits("a cool-start/low-pack-T artifact (M25 R is strongly T-dependent), not divergence.")
 for _k in _r937:
     assert not _k.hits("these two values do not identify the cause of the raw spread; consistent with a cool start / low pack temperature; one drive does not separate temperature from other causes")
+# M938: the old ledger "null trend" wording is detected, the replacement is not (and passes every other rule)
+_r938 = _r["M938-ledger-trend-null"]
+assert _r938.hits("M25 proxy; T-controlled trend remains null, CI [-7.24, +5.52] mohm/month")
+_new938 = "the T-controlled monthly trend of this estimated proxy is not resolved in this window, CI [-7.24, +5.52] mohm/month; this does not establish that there is no trend"
+for _k in _r.values():
+    assert not _k.hits(_new938), _k
 print("OK language_gate: normalisation, plural/stripped/ctx/negation rules, payload-values-only, jsx comments WARN, %d legacy phrases still detectable" % len(phrases))

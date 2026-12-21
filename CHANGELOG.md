@@ -1,3 +1,14 @@
+## M938 (2026-12-21): July ledger note: the monthly resistance-proxy trend is not resolved, not null
+
+**Rationale.** The July Sessions-ledger note said the T-controlled trend of the M25 resistance proxy remained null, which reads as no trend although the slope interval is wide and contains zero; it now says the trend of the estimated proxy is not resolved and that this does not establish there is none.
+
+**State.** `drive_master.csv` 878 rows, MD5 `eb7eeecf78689b4a041193e5feb4f7f6`.
+
+**Gates.** Not an ingestion (no master change; master MD5 as above). Wording only (spec `analyses/M938_spec.md` Rev 2; Director wording review go-with-changes, applied: the Rev 1 text 'not distinguishable from zero' followed the framing M408 retired, so the note says 'not resolved' and names the proxy as estimated; no blind audit). One hand-curated Sessions-ledger note in `summary_config.json`: "T-controlled trend remains null, CI [−7.24, +5.52] mΩ/month" now reads "the T-controlled monthly trend of this estimated proxy is not resolved in this window, CI [−7.24, +5.52] mΩ/month; this does not establish that there is no trend" (both CI bounds and the unit kept, no digit added). `summary_arrays.json` untouched; the tab-text diff shows only this sentence (Methods tab); Methods digit-masked pins re-pinned. Rule `M938-ledger-trend-null` (old wording; case in `tests/synthetic/test_language_gate.py` that also checks the new sentence passes every rule). Local gates: `test_language_gate`, M810 and M811 jsdom tests pass; the rest in the PR. Not an article figure. Dashboard: one reworded ledger sentence on the Methods tab (config text; no `S.*` key).
+
+**Files.** `summary_config.json`, `language_gate.py`, `tests/synthetic/test_language_gate.py`, `analyses/M938_spec.md`.
+
+
 ## M937 (2026-12-21): Cell-spread leftovers: two ledger notes reworded and the loaded-pair rule stated on the Records tab
 
 **Rationale.** M935 left two ledger notes that state an artifact-not-divergence cause for one drive and a Records support sentence that used loaded pairs without defining them; the notes now keep their numbers and drop the cause claim, and the sentence reads its definition from the payload rule.
