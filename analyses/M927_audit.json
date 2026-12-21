@@ -1,0 +1,183 @@
+{
+ "milestone": "M927",
+ "auditor": "analytical-auditor (blind: definitions and data paths only; no tool code, no result file, no roadmap, no payload block)",
+ "date": "2026-12-21",
+ "reproduced": {
+  "K1_speed_early": {
+   "drives": 546,
+   "days": 147,
+   "observations": 20343,
+   "selectedOffsetS": 16,
+   "pooledMedianAbsDiffAt0": 7.2,
+   "at16": 3.264
+  },
+  "K2_speed_late": {
+   "drives": 46,
+   "days": 14,
+   "observations": 1046,
+   "at0": 7.29,
+   "at16": 2.748,
+   "pairedDiff": 4.542,
+   "ci95": [
+    3.874,
+    5.519
+   ],
+   "bestOffsetOnLateOnly": 17
+  },
+  "K3_pedal": {
+   "early": {
+    "drives": 369,
+    "days": 92,
+    "observations": 9008,
+    "selectedOffsetS": 17,
+    "at0": 9.27,
+    "at17": 6.097
+   },
+   "late": {
+    "drives": 45,
+    "days": 14,
+    "observations": 1009,
+    "at0": 8.76,
+    "at17": 5.217,
+    "pairedDiff": 3.543,
+    "ci95": [
+     2.389,
+     5.426
+    ],
+    "bestOffsetOnLateOnly": 16
+   }
+  },
+  "K4_coolant": {
+   "qualifyingObservationsAllOffsets": 0,
+   "finiteShareOfVehicleInformationRows": 0.0306,
+   "obdCoolantMedianIntervalS": 3.476
+  },
+  "K5_speedClustering": {
+   "exactly90": 2334,
+   "exactly110": 2718,
+   "exactly125": 150,
+   "exactly130": 63,
+   "above130": 1,
+   "max": 131.2,
+   "finiteReadings": 42842,
+   "obdAtLeast130AtOffset0": {
+    "n": 46,
+    "medianObd": 136.0,
+    "medianDisplayed": 130.0
+   },
+   "obdAtLeast130AtOffset16": {
+    "n": 49,
+    "medianObd": 136.0,
+    "medianDisplayed": 130.0
+   }
+  },
+  "K6_speedEarlyMonthOptima": {
+   "2026-05": 17,
+   "2026-06": 16,
+   "2026-07": 15,
+   "2026-08": 14,
+   "2026-09": 15,
+   "2026-10": 16,
+   "2026-11": 17
+  }
+ },
+ "differences": "the OBD coolant sampling interval is a different summary statistic (auditor 3.476 s pooled; the tool reports the median over drives of the per-drive median interval, 4.725 s); both exceed the 3 s bracket, the qualifying count is 0 in both",
+ "concernsRaised": [
+  "the selected offsets sit on a flat basin (16 on the earlier files, 17 on the later files alone; monthly optima 14 to 17): single-offset statements carry that spread",
+  "LATE has 14 days, so the pedal interval is wide",
+  "the displayed 130 km/h is a cluster of 63 readings with one 131.2 reading above it (the auditor reads this as a possible display cap; the dashboard documents counts only and makes no saturation claim)"
+ ],
+ "auditorVerdictNote": "the auditor's own verdict was 'revise (provisional)' only because no author values were supplied in the brief; every claim was reproduced",
+ "notReproduced": "none",
+ "addendum": {
+  "requestedBy": "Director M927 decision, required change 3 (displayed or verdict-bearing values not covered by K1-K6)",
+  "auditor": "analytical-auditor (blind: definitions and data paths only)",
+  "reproduced": {
+   "A1_earlyArgminDayBootstrapCi95": {
+    "speed": {
+     "selectedS": 16,
+     "ci95": [
+      15,
+      17
+     ],
+     "drives": 546,
+     "days": 147
+    },
+    "pedal": {
+     "selectedS": 17,
+     "ci95": [
+      14,
+      17
+     ],
+     "drives": 369,
+     "days": 92
+    },
+    "position": {
+     "selectedS": 13,
+     "ci95": [
+      12,
+      14
+     ],
+     "drives": 216,
+     "days": 87,
+     "fixes": 4442,
+     "drawRange": [
+      12,
+      17
+     ]
+    }
+   },
+   "A2_pedalEarlyMonthOptima": {
+    "2026-08": 14,
+    "2026-09": 14,
+    "2026-10": 15,
+    "2026-11": 17
+   },
+   "A3_oddEvenInsideEarly": {
+    "speed": {
+     "oddToEven": {
+      "offsetS": 16,
+      "errAt0": 7.1,
+      "errAtOffset": 3.342
+     },
+     "evenToOdd": {
+      "offsetS": 15,
+      "errAt0": 7.28,
+      "errAtOffset": 3.258
+     }
+    },
+    "pedal": {
+     "oddToEven": {
+      "offsetS": 17,
+      "errAt0": 9.875,
+      "errAtOffset": 6.437
+     },
+     "evenToOdd": {
+      "offsetS": 17,
+      "errAt0": 8.61,
+      "errAtOffset": 5.731
+     }
+    }
+   },
+   "A4_position": {
+    "early": {
+     "selectedOffsetS": 13,
+     "drives": 216,
+     "days": 87,
+     "qualifyingFixes": 4442,
+     "medianDistanceM": {
+      "at0": 150.4,
+      "at13": 22.0
+     }
+    },
+    "late": {
+     "qualifyingFixes": 0,
+     "lateDrivesWithObdLatitudeLongtitudeColumns": 0,
+     "lateDrivesTotal": 82
+    }
+   }
+  },
+  "differences": "position: the auditor counts 216 drives and 4,442 qualifying fixes against 217 and 4,455 in the registered result (the selected offset, the 87 days and the later-file zero are identical); the gap is a screening edge case (the cloud-speed interpolation gap rule and the 8-fix minimum were left to each implementation) and changes no verdict; the position bootstrap interval [12, 14] was reproduced by the auditor on its own screens",
+  "notReproduced": "none"
+ }
+}

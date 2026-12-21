@@ -59,6 +59,12 @@ def readings_of(arr):
             if e is not None:
                 out["fuelShortTrips." + nm] = "%.3f" % e
         out["fuelShortTrips.R1R2exact"] = str(bool(dig(fst, ["R1", "exact"]) and dig(fst, ["R2", "exact"])))
+    csl = dig(arr, ["cloudSignalLookup"])                                 # M927: per signal, the selected lookup offset and the verdict word (auxiliary, never a KPI)
+    if isinstance(csl, dict):
+        for sg, b in (csl.get("signals") or {}).items():
+            if isinstance(b, dict):
+                out["cloudSignalLookup." + sg + ".offset"] = str(b.get("selectedOffsetS"))
+                out["cloudSignalLookup." + sg + ".verdict"] = str(b.get("verdict"))
     for k in ("W", "L"):                                                  # M833 spec section 6(b): the computed ladder id of the window sensitivities
         lid = dig(arr, ["powerFadeWindowSensitivity", "computed", k, "id"])
         if lid:
@@ -68,7 +74,7 @@ def readings_of(arr):
 
 def reading_flags(prev, cur):
     """A flag per name whose reading differs from the previous published block; a name absent in either is not a change. A move inside the seed-noise band is the reading 'withinSeedNoiseOfZero' on both sides, hence not a change."""
-    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "bufferPowerBand: changed (%s: %s -> %s)" if k.startswith("bufferPowerBand.") else "fuelTripEligibility: changed (%s: %s -> %s)" if k.startswith("fuelTripEligibility.") else "fuelShortTrips: changed (%s: %s -> %s)" if k.startswith("fuelShortTrips.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
+    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "bufferPowerBand: changed (%s: %s -> %s)" if k.startswith("bufferPowerBand.") else "fuelTripEligibility: changed (%s: %s -> %s)" if k.startswith("fuelTripEligibility.") else "fuelShortTrips: changed (%s: %s -> %s)" if k.startswith("fuelShortTrips.") else "cloudSignalLookup: changed (%s: %s -> %s)" if k.startswith("cloudSignalLookup.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
             for k in sorted(cur) if k in (prev or {}) and prev[k] != cur[k]]
 
 
@@ -152,6 +158,8 @@ def main():
     flags += reading_flags((hist[-1].get("readings") if hist else None) or {}, cur_readings)      # M723 C3
     flags += cell_spread_margin_flags(arr)                                                         # M924
     flags += buffer_power_flags(arr)                                                               # M925
+    if dig(arr, ["cloudSignalLookup", "late", "frozenListMatches"]) is False:                                                       # M927: the frozen LATE list
+        flags.append("cloudSignalLookup: the frozen later-file set no longer matches its recorded list hash")
     if dig(arr, ["fuelShortTrips", "R1", "exact"]) is False or dig(arr, ["fuelShortTrips", "R2", "exact"]) is False:                 # M931: the reproduction layers must stay exact
         flags.append("fuelShortTrips: a reproduction layer (R1 or R2) no longer matches the published fuel blocks")
     if dig(arr, ["fuelTripEligibility", "R1", "exact"]) is False:                                  # M926: the legacy arm must reproduce fuelAnalytics exactly

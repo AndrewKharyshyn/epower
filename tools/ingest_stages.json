@@ -1716,6 +1716,19 @@
    ]
   },
   {
+   "id": "cloud_signal_lookup_payload",
+   "title": "M927 (spec analyses/M927_spec.md Rev 2): additive payload block cloudSignalLookup (auxiliary cloud-to-OBD lookup offsets per signal, selected on earlier files and checked on the frozen later set, labelled sensitivity, native clocks preserved, not an article figure), spliced from the REGISTERED result analyses/M927_signal_lookup.json (no cloud store needed; the store-dependent re-run is the cloud_auxiliary retest); cloudCrossChecks and every other key unchanged",
+   "cmd": [
+    "python3",
+    "tools/mynissan_signal_lookup.py",
+    "--splice"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
    "id": "heatsoak_gap_payload",
    "title": "M758 (spec analyses/M758_spec.md Rev 2): additive CARRIED payload block heatSoakGapSensitivity (labelled sensitivity of the 6-12 h retained-heat median to estimated unlogged driving, copied from the registered M756 rerun result pinned by sha256); not refreshed by ingestion; fails closed (exit 3, nothing written) on a pin mismatch, a missing source or an R1 mismatch; byte-identical on unchanged sources; its stamp is derived by the stamp_dependencies stage",
    "cmd": [
