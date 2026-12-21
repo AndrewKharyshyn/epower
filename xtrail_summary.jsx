@@ -7725,6 +7725,70 @@ function DriveDurationDist() {
   );
 }
 
+/* M932 (spec analyses/M932_spec.md Rev 2): drives per trip-distance bin and each bin's share of the total distance; a display of existing values (counts and sums), bound to S.tripDistanceBins (tools/trip_distance_bins.py); no estimator, no interval. */
+function TripDistanceBins() {
+  const B = S.tripDistanceBins, coh = useCohort(), sel = React.useContext(CompareCtx);
+  if(!B || !B.byCohort || !B.byCohort.all) return null;
+  const P = B.population, pc = x => x==null ? "n/a" : (100*x).toFixed(1) + " %", f0 = x => x==null ? "n/a" : Number(x).toLocaleString("en-US",{maximumFractionDigits:0});
+  const W = 420, H = 202, PL = 40, PR = 10, PT = 12, PB = 46, pw = W - PL - PR, ph = H - PT - PB;
+  const hatchId = "m932hatch";
+  const chart = (bins, series, yLabel) => {
+    const mx = Math.max(10, Math.ceil(Math.max(...series.flatMap(sr => sr.vals.map(v => (v||0)*100)))/10)*10);
+    const yS = v => ph - (v/mx)*ph, nb = bins.length, gw = pw/nb, bw = Math.min(16, (gw - 6)/series.length);
+    const ticks = []; for(let t = 0; t <= mx; t += mx > 60 ? 20 : 10) ticks.push(t);
+    return (
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{overflow:"visible"}} role="img" aria-label={yLabel}>
+        <defs><pattern id={hatchId} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><line x1="0" y1="0" x2="0" y2="4" stroke="#b45309" strokeWidth="2"/></pattern></defs>
+        {ticks.map(t => (<g key={t}><line x1={PL} y1={PT+yS(t)} x2={PL+pw} y2={PT+yS(t)} stroke="#e5e7eb" strokeWidth={1}/><text x={PL-4} y={PT+yS(t)+3} textAnchor="end" fill="#6b7280" fontSize={8}>{t}</text></g>))}
+        {bins.map((b, i) => {
+          const x0 = PL + i*gw + (gw - series.length*bw)/2;
+          return (<g key={b.short}>
+            {series.map((sr, k) => { const v = (sr.vals[i]||0)*100; return (<rect key={k} x={x0 + k*bw} y={PT+yS(v)} width={bw-1} height={Math.max(0, ph-yS(v))} fill={sr.hatch ? `url(#${hatchId})` : sr.col} stroke={sr.col} strokeWidth={1}><title>{sr.label}: {v.toFixed(1)} % ({(sr.binsArr ? sr.binsArr[i] : b).nDrives} drives, {f0((sr.binsArr ? sr.binsArr[i] : b).km)} km)</title></rect>); })}
+            {series[0].showN && <text x={PL + (i+0.5)*gw} y={PT+ph+23} textAnchor="middle" fill="#64748b" fontSize={8}>n={b.nDrives}</text>}
+            <text x={PL + (i+0.5)*gw} y={PT+ph+12} textAnchor="middle" fill="#64748b" fontSize={8.5} fontWeight={600}>{b.short}</text>
+          </g>);
+        })}
+        <line x1={PL} y1={PT+ph} x2={PL+pw} y2={PT+ph} stroke="#d1d5db"/><line x1={PL} y1={PT} x2={PL} y2={PT+ph} stroke="#d1d5db"/>
+        <text x={PL+pw/2} y={H-6} textAnchor="middle" fill="#64748b" fontSize={8.5}>Trip distance (km)</text>
+        <text x={9} y={PT+ph/2} textAnchor="middle" fill="#64748b" fontSize={8} transform={`rotate(-90,9,${PT+ph/2})`}>{yLabel}</text>
+      </svg>);
+  };
+  const legend = series => (<div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:9.5,color:"#475569",margin:"2px 0"}}>{series.map((sr, k) => (<span key={k} style={{display:"inline-flex",alignItems:"center",gap:4}}><span style={{width:10,height:9,border:`1px solid ${sr.col}`,background: sr.hatch ? "repeating-linear-gradient(45deg,#fff,#fff 2px,"+sr.col+" 2px,"+sr.col+" 4px)" : sr.col,display:"inline-block"}}></span>{sr.label}</span>))}</div>);
+  const note = (Cn, who) => { const tb = Cn.bins[Cn.bins.length-1]; return (<div style={{marginTop:4,fontSize:9.5,color:"#94a3b8",lineHeight:1.5}} data-tdb-note="1">Each series sums to 100 % across the bins. The bins have unequal widths and the last one is open (50 km and longer: {f0(tb.km)} km in {tb.nDrives} drives{who ? ", " + who : ""}), so a bar is a share per bin, not per km. Distance: logged trip meter (full resolution); {P.nOdometerFallback>0 ? P.nOdometerFallback + " drives on the odometer fallback (coarser resolution)" : "no drive in the chart uses the odometer fallback"}. The sum of the trip-meter distances differs from the master kilometres shown elsewhere. Descriptive counts over one car and one driver; not an article figure.</div>); };
+  // ---- compare mode: the same bins as the share of each cohort's drives and of each cohort's distance, no difference and no interval
+  if(coh === "compare") {
+    const ser = activeCompareSeries(sel).filter(sr => B.byCohort[sr.key] && B.byCohort[sr.key].bins && B.byCohort[sr.key].bins.length);
+    if(!ser.length) return (<CmpFrame title="Drives per trip distance"><div style={{fontSize:11,color:"#64748b",padding:"6px 0"}}>No comparison series selected: enable at least one series in the filter bar above.</div></CmpFrame>);
+    const bins = B.byCohort.all.bins;
+    const mk = key => ser.map(sr => ({label: sr.label + " (" + B.byCohort[sr.key].nDrives + " drives)", col: sr.col, vals: B.byCohort[sr.key].bins.map(b => b[key]), binsArr: B.byCohort[sr.key].bins}));
+    return (
+      <CmpFrame title="Drives per trip distance" series={ser} note={null}>
+        <div data-tdb-compare="1">
+          <div style={{fontSize:10.5,fontWeight:700,color:"#334155"}}>Share of each cohort's drives</div>{chart(bins, mk("shareDrives"), "Share of the cohort's drives (%)")}
+          <div style={{fontSize:10.5,fontWeight:700,color:"#334155",marginTop:6}}>Share of each cohort's total distance</div>{chart(bins, mk("shareKm"), "Share of the cohort's distance (%)")}
+          {ser.some(x => x.key==="cold") && <ColdConcentrationNote/>}
+          {note(B.byCohort.all, "all drives")}
+        </div>
+      </CmpFrame>);
+  }
+  if(coh !== "all" && !cohortAvailable(coh)) return <ColdNoData chart="Drives per trip distance" cohort={coh}/>;
+  const C = B.byCohort[coh];
+  if(!C || !C.bins || !C.bins.length) return <ColdNoData chart="Drives per trip distance" cohort={coh}/>;
+  const isAll = coh === "all";
+  const series = [{label: isAll ? "Share of all drives" : "Share of the cohort's drives", col:"#0f766e", vals:C.bins.map(b => b.shareDrives), showN:true, binsArr:C.bins}, {label: isAll ? "Share of total distance" : "Share of the cohort's distance", col:"#b45309", hatch:true, vals:C.bins.map(b => b.shareKm), binsArr:C.bins}];
+  return (
+    <div style={{marginTop:14}} data-trip-distance-bins="1">
+      <div style={{fontSize:11,fontWeight:700,color:"#334155",marginBottom:4}}>Drives per trip distance ({C.nDrives} drives{coh==="all" ? "" : ", " + coh + " cohort"})</div>
+      {legend(series)}
+      {chart(C.bins, series, isAll ? "Share of all drives / of total distance (%)" : "Share of the cohort's drives / of its distance (%)")}
+      <div style={{marginTop:6,fontSize:10.5,color:"#334155",lineHeight:1.6}} data-tdb-sentence="1">
+        {coh==="all" ? <>All {C.nDrives} drives with a distance above 0 ({C.nFlagged} of them flagged by the energy-balance outlier test, which applies to energy rates only; the duration boxes above use the ensemble-clean set, so their n differs{P.nZeroOrMissingDistance>0 ? "; " + P.nZeroOrMissingDistance + " drives with no usable distance are not in the chart" : ""})</> : <>The {coh} cohort, {C.nDrives} drives ({C.nFlagged} flagged by the energy-balance outlier test, which applies to energy rates only)</>}: drives shorter than 2 km are {pc(C.under2km.shareDrives)} of the drives and {pc(C.under2km.shareKm)} of the distance; drives shorter than 1 km are {pc(C.under1km.shareDrives)} of the drives and {pc(C.under1km.shareKm)} of the distance. These shares are for {isAll ? "all drives" : "all drives of the cohort"}; the fuel tables cover fuel-logged trips only, so their shares differ. {C.nChangeBinAgainstMasterDistance} drives change bin against the 0.1 km master distance.
+      </div>
+      {coh==="cold" && <ColdConcentrationNote/>}
+      {note(C, isAll ? "" : "this cohort")}
+    </div>);
+}
+
 function DriveTypeChart() {
   const _coh=useCohort();
   if(cohortNoData(_coh,["DriveTypeChart"])) return <ColdNoData chart="Drive Type Distribution" cohort={_coh}/>;
@@ -14429,6 +14493,7 @@ export default function App() {
       </>)}
       {tab==="distribution"&&(<>
         <Section sid="drive-type" seasonAware title="Drive Type Distribution"><DriveTypeChart/></Section>
+        <Section sid="trip-distance" seasonAware title="Trip distance: drives and share of the distance by bin"><TripDistanceBins/></Section>
         <Section sid="speed-range" seasonAware title={`Speed Range Distribution (${S.totalDrives} drives / ${S.totalKm.toFixed(1)} km)`}><SpeedChart/></Section>
         <Section sid="torque-speed" seasonAware title="Motor Torque vs Speed — Accel / Cruise / Regen"><TorqueChart/></Section>
         <Section sid="buffer-saturation" title="Buffer-Saturation Dissipation (motored engine)" accent="#7c3aed"><LowSpeedDissipation/></Section>

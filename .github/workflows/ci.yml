@@ -125,6 +125,7 @@ jobs:
           python tests/synthetic/test_m926_fuel_fullres.py
           python tests/synthetic/test_m931_fuel_short.py
           python tests/synthetic/test_m927_signal_lookup.py
+          python tests/synthetic/test_m932_trip_distance_bins.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
           python tests/synthetic/test_ingest_tooling_m828.py
@@ -574,6 +575,7 @@ jobs:
           node test_m926_fuel_view.js
           node test_m931_fuel_short_view.js
           node test_m927_signal_lookup_view.js
+          node test_m932_trip_distance_view.js
           node test_leak_tokens.js
           node test_m805_no_cross_vehicle.js
           node test_common_support_view.js
