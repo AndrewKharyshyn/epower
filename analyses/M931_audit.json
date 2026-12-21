@@ -1,0 +1,22 @@
+{
+ "milestone": "M931",
+ "auditor": "analytical-auditor (blind: claim wording, class definitions and data path only; no tool code, no result file, no roadmap)",
+ "date": "2026-12-21",
+ "reproduced": {
+  "K1_classes_cleanWithCounter": {"U": 590, "C": 0, "Z0": 56, "Q": 3, "Zunk": 0, "X": 0, "noCounterColumn_clean": 224},
+  "K1_legacyBasis_allDrivesWithRaw": {"noCounterColumn": 226, "counterColumnNotClassU": 61},
+  "K2_bands_trips_days_rate_ci": {
+   "below0.5": {"U": "3/3 13.74 [7.27,26.41]", "UplusZ0": "14/12 3.52 [0.00,8.71]"},
+   "0.5-1": {"U": "19/18 14.33 [9.79,19.27]", "UplusZ0": "52/39 5.45 [3.20,7.95]"},
+   "1-2": {"U": "152/74 10.22 [9.29,11.10]", "UplusZ0": "164/74 9.56 [8.68,10.39]"},
+   "2-5": {"both": "257/91 9.13 [8.59,9.70]"},
+   "5+": {"both": "159/77 5.45 [5.26,5.63]"},
+   "0.5+": {"U": "587/109 6.23 [5.95,6.61]", "UplusZ0": "632/109 6.18 [5.92,6.54]"},
+   "D>0": {"U": "590/109 6.23 [5.95,6.61]", "UplusZ0": "646/109 6.18 [5.91,6.54]"}},
+  "K3_pairedUZ0minusU_Dge0.5": {"diff": -0.0494, "ci95": [-0.0818, -0.0286], "days": 109},
+  "K4_shares": {"nTrips": 649, "tripShareUnder2km": 0.3559, "tripShareUnder1km": 0.1017, "distShareUnder2km": 0.0587, "distShareUnder1km": 0.00856, "totalKm": 5048.8},
+  "K5_socDeltaKwh_U_plus_Z0": {"below0.5": 1.533, "0.5-1": 5.848, "1-2": -3.801, "2-5": -25.095, "5+": 2.636, "0.5+": -20.412, "D>0": -18.879}
+ },
+ "difference": "the tool's battery-energy sum per row covers every trip of the row including the 3 Q trips (1-2 band -3.864, 2-5 band -25.221, 5+ band 2.51); the auditor summed U plus Z0 only; the payload also carries socKwhByClass",
+ "notReproduced": "none"
+}
