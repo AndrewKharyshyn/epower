@@ -42,6 +42,16 @@ def readings_of(arr):
     for zn, zb in (dig(arr, ["bufferPowerBand", "regions"]) or {}).items():
         if isinstance(zb, dict) and zn != "80-120":
             out["bufferPowerBand.zone." + zn + ".display"] = "hidden" if zb.get("belowDisplayFloor") else "shown"
+    fte = dig(arr, ["fuelTripEligibility"])                               # M926: the full-resolution fuel rate, its difference to the legacy set and the side-change count
+    if isinstance(fte, dict):
+        for arm in ("L", "P"):
+            e = dig(fte, ["arms", arm, "est"])
+            if e is not None:
+                out["fuelTripEligibility.arm" + arm] = "%.3f" % e
+        n = dig(fte, ["inventory", "sideChangeAt2km", "n"])
+        if n is not None:
+            out["fuelTripEligibility.sideChange"] = str(n)
+        out["fuelTripEligibility.R1exact"] = str(dig(fte, ["R1", "exact"]))
     for k in ("W", "L"):                                                  # M833 spec section 6(b): the computed ladder id of the window sensitivities
         lid = dig(arr, ["powerFadeWindowSensitivity", "computed", k, "id"])
         if lid:
@@ -51,7 +61,7 @@ def readings_of(arr):
 
 def reading_flags(prev, cur):
     """A flag per name whose reading differs from the previous published block; a name absent in either is not a change. A move inside the seed-noise band is the reading 'withinSeedNoiseOfZero' on both sides, hence not a change."""
-    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "bufferPowerBand: changed (%s: %s -> %s)" if k.startswith("bufferPowerBand.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
+    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "bufferPowerBand: changed (%s: %s -> %s)" if k.startswith("bufferPowerBand.") else "fuelTripEligibility: changed (%s: %s -> %s)" if k.startswith("fuelTripEligibility.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
             for k in sorted(cur) if k in (prev or {}) and prev[k] != cur[k]]
 
 
@@ -135,6 +145,8 @@ def main():
     flags += reading_flags((hist[-1].get("readings") if hist else None) or {}, cur_readings)      # M723 C3
     flags += cell_spread_margin_flags(arr)                                                         # M924
     flags += buffer_power_flags(arr)                                                               # M925
+    if dig(arr, ["fuelTripEligibility", "R1", "exact"]) is False:                                  # M926: the legacy arm must reproduce fuelAnalytics exactly
+        flags.append("fuelTripEligibility: the legacy arm no longer reproduces fuelAnalytics (R1)")
     for name, c in cur.items():
         r = {"value": c["value"], "ci": c["ci"]}
         if prev and name in prev and isinstance(c["value"], (int, float)) and isinstance(prev[name]["value"], (int, float)):
