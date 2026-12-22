@@ -1,0 +1,251 @@
+{
+ "_artifactStamps": {
+  "nLeafDiffs": 835,
+  "nStampLike": 263,
+  "nOther": 572,
+  "maxRelNumeric": null,
+  "examples": [
+   [
+    "_artifactStamps/hvcTurboActivity/fullConfigHash",
+    "'c2d2a923f1ed2d6111b98fe217ca144d' | '672b0f1eae1585911a72858d732b546e'",
+    null
+   ],
+   [
+    "_artifactStamps/hvcTurboActivity/upstreamHashes/rawManifestSnapshotId",
+    "'2026-10-20_9aee34b759a8c1f5' | '2026-10-19_9aee34b759a8c1f5'",
+    null
+   ],
+   [
+    "_artifactStamps/hvcTurboActivity/includedInReleaseAt",
+    "only-shipped",
+    null
+   ],
+   [
+    "_artifactStamps/hvcTurboActivity/inputBasis",
+    "only-shipped",
+    null
+   ],
+   [
+    "_artifactStamps/powerFadeEquivalence",
+    "only-shipped",
+    null
+   ],
+   [
+    "_artifactStamps/engineHoursByType/fullConfigHash",
+    "'c2d2a923f1ed2d6111b98fe217ca144d' | '672b0f1eae1585911a72858d732b546e'",
+    null
+   ]
+  ]
+ },
+ "_provenance": {
+  "nLeafDiffs": 1,
+  "nStampLike": 0,
+  "nOther": 1,
+  "maxRelNumeric": null,
+  "examples": [
+   [
+    "_provenance/new_no_archived_counterpart/seasonalLife.observedConstant",
+    "'M92 (2026-08-06). Observed logged distance mix carried thro | 'M92 (2026-08-06). Observed logged distance mix carried thro",
+    null
+   ]
+  ]
+ },
+ "crawlStopGo": {
+  "nLeafDiffs": 1,
+  "nStampLike": 0,
+  "nOther": 1,
+  "maxRelNumeric": null,
+  "examples": [
+   [
+    "crawlStopGo/phaseEnergy/blindAudit",
+    "only-shipped",
+    null
+   ]
+  ]
+ },
+ "determinism": {
+  "nLeafDiffs": 1,
+  "nStampLike": 1,
+  "nOther": 0,
+  "maxRelNumeric": null,
+  "examples": []
+ },
+ "energyUncertaintyMC": {
+  "nLeafDiffs": 2,
+  "nStampLike": 0,
+  "nOther": 2,
+  "maxRelNumeric": 8.290499088044187e-05,
+  "examples": [
+   [
+    "energyUncertaintyMC/grossThroughputMC/dataQualityNote/topContributors[2]/nominalKwh_1500ms",
+    "1.2061 | 1.2062",
+    8.290499088044187e-05
+   ],
+   [
+    "energyUncertaintyMC/grossThroughputMC/dataQualityNote/topContributors[3]/nominalKwh_1500ms",
+    "2.5564 | 2.5563",
+    3.911903923647891e-05
+   ]
+  ]
+ },
+ "engineStartsByType": {
+  "nLeafDiffs": 44,
+  "nStampLike": 0,
+  "nOther": 44,
+  "maxRelNumeric": null,
+  "examples": [
+   [
+    "engineStartsByType[0]/p75",
+    "only-shipped",
+    null
+   ],
+   [
+    "engineStartsByType[0]/p10",
+    "only-shipped",
+    null
+   ],
+   [
+    "engineStartsByType[0]/maxDrive",
+    "only-shipped",
+    null
+   ],
+   [
+    "engineStartsByType[0]/p25",
+    "only-shipped",
+    null
+   ],
+   [
+    "engineStartsByType[0]/shortKm",
+    "only-shipped",
+    null
+   ],
+   [
+    "engineStartsByType[0]/p90",
+    "only-shipped",
+    null
+   ]
+  ]
+ },
+ "evTraction": {
+  "nLeafDiffs": 2,
+  "nStampLike": 0,
+  "nOther": 2,
+  "maxRelNumeric": null,
+  "examples": [
+   [
+    "evTraction/zeroFuelVariant",
+    "only-shipped",
+    null
+   ],
+   [
+    "evTraction/detectorSensitivity",
+    "only-shipped",
+    null
+   ]
+  ]
+ },
+ "evidenceLedger": {
+  "nLeafDiffs": 5,
+  "nStampLike": 5,
+  "nOther": 0,
+  "maxRelNumeric": null,
+  "examples": []
+ },
+ "fadeModes": {
+  "nLeafDiffs": 1,
+  "nStampLike": 0,
+  "nOther": 1,
+  "maxRelNumeric": null,
+  "examples": [
+   [
+    "fadeModes/capacity/rows[5]/basis",
+    "'seasonal re-weighting of the same estimated per-class inten | 'seasonal re-weighting of the same estimated per-class inten",
+    null
+   ]
+  ]
+ },
+ "meta": {
+  "nLeafDiffs": 6,
+  "nStampLike": 0,
+  "nOther": 6,
+  "maxRelNumeric": null,
+  "examples": [
+   [
+    "meta/carAgeAsOf",
+    "only-shipped",
+    null
+   ],
+   [
+    "meta/odometerAsOf",
+    "only-shipped",
+    null
+   ],
+   [
+    "meta/registeredDate",
+    "only-shipped",
+    null
+   ],
+   [
+    "meta/kmLoggedToOdometerDate",
+    "only-shipped",
+    null
+   ],
+   [
+    "meta/intakeAir",
+    "only-shipped",
+    null
+   ],
+   [
+    "meta/kmLoggedAfterOdometerDate",
+    "only-shipped",
+    null
+   ]
+  ]
+ },
+ "records": {
+  "nLeafDiffs": 1,
+  "nStampLike": 0,
+  "nOther": 1,
+  "maxRelNumeric": null,
+  "examples": [
+   [
+    "records",
+    "[{'metric': 'Battery temp max', 'value': '51\u00b0C', 'drive': 'J | [{'metric': 'Battery temp max', 'value': '51\u00b0C', 'drive': 'J",
+    null
+   ]
+  ]
+ },
+ "socHysteresisV2": {
+  "nLeafDiffs": 5,
+  "nStampLike": 0,
+  "nOther": 5,
+  "maxRelNumeric": null,
+  "examples": [
+   [
+    "socHysteresisV2/methodologyCorrectionNote",
+    "only-rebuild",
+    null
+   ],
+   [
+    "socHysteresisV2/currentCorpusSize",
+    "only-rebuild",
+    null
+   ],
+   [
+    "socHysteresisV2/recomputeBlockedReason",
+    "'OOM-kill risk in this <=4GB-RAM environment (M148); recompu | None",
+    null
+   ],
+   [
+    "socHysteresisV2/frozenBasis",
+    "True | False",
+    null
+   ],
+   [
+    "socHysteresisV2/recomputeMode",
+    "'carriedForward' | 'fresh'",
+    null
+   ]
+  ]
+ }
+}

@@ -1,0 +1,449 @@
+{
+ "corpus": {
+  "canonical": 665,
+  "shaMatch": 665,
+  "rowsDataframe": 14406881,
+  "rowsManifest": 14406881,
+  "filesIge2": 654,
+  "filesVge2": 659,
+  "backwards": 0,
+  "rawCsvOnDisk": 676,
+  "manifestRecords": 678,
+  "roles": {
+   "canonical": 665,
+   "auxiliary": 9,
+   "comparison_only": 2,
+   "derived": 2
+  },
+  "nonCanonScanned": [
+   "2026-07-30 22-06-51.csv",
+   "2026-08-01 20-53-20.csv"
+  ],
+  "ownPrimaryNull": 11,
+  "ownPrimaryZeroH": 14,
+  "masterEnergyNull": 14
+ },
+ "overlaps": 0,
+ "gaps": {
+  "n": 664,
+  "lt1h": 346,
+  "shareHoursLt1h": 0.0237,
+  "shareHoursGe24": 0.4295,
+  "maxH": 351.2,
+  "n_ge24": 24,
+  "loggedShareElapsed": 0.056
+ },
+ "trips": {
+  "medKm": 2.8,
+  "medMin": 10.05,
+  "lt3": 338,
+  "lt5": 410,
+  "drivesPer20k": 1238,
+  "hPer20k": 456,
+  "medDrivesPerDay": 5.0,
+  "km_ge80_share": 0.4147
+ },
+ "rate": {
+  "point": 17.43,
+  "week": [
+   16.01,
+   19.78
+  ],
+  "day": [
+   15.89,
+   19.52
+  ]
+ },
+ "cohorts": {
+  "cold": {
+   "n": 55,
+   "km": 404.2,
+   "own": 19.82,
+   "pub": 19.84,
+   "largestShare": 0.453,
+   "effDays": 3.91,
+   "urbanLt3": {
+    "n": 40,
+    "own": 38.13,
+    "pub": 38.21
+   },
+   "urban3_10": [
+    9,
+    4
+   ],
+   "urbanGe10": [
+    5,
+    4
+   ]
+  },
+  "shoulder": {
+   "n": 180,
+   "km": 2034.2,
+   "own": 19.21,
+   "pub": 19.38,
+   "largestShare": 0.092,
+   "effDays": 11.19,
+   "urbanLt3": {
+    "n": 103,
+    "own": 36.89,
+    "pub": 37.33
+   },
+   "urban3_10": [
+    33,
+    24
+   ],
+   "urbanGe10": [
+    29,
+    21
+   ]
+  },
+  "warm": {
+   "n": 416,
+   "km": 8093.2,
+   "own": 16.87,
+   "pub": 17.21,
+   "largestShare": 0.035,
+   "effDays": 26.85,
+   "urbanLt3": {
+    "n": 187,
+    "own": 35.09,
+    "pub": 37.0
+   },
+   "urban3_10": [
+    90,
+    55
+   ],
+   "urbanGe10": [
+    64,
+    40
+   ]
+  }
+ },
+ "coldAllDrives": {
+  "n": 55,
+  "days": 11,
+  "largestShare": 0.453,
+  "effDays": 3.91,
+  "T1startAfterLt1h": [
+   31,
+   15.8
+  ],
+  "T1startAfterGe12h": [
+   3,
+   7.8
+  ]
+ },
+ "gapTable": {
+  "<15m": {
+   "n": 212,
+   "medDrop": 0.0,
+   "nextAboveAmb": 9.67
+  },
+  "15m-1h": {
+   "n": 134,
+   "medDrop": 0.25,
+   "nextAboveAmb": 9.0
+  },
+  "1-4h": {
+   "n": 135,
+   "medDrop": 1.5,
+   "nextAboveAmb": 8.5
+  },
+  "4-12h": {
+   "n": 86,
+   "medDrop": 4.12,
+   "nextAboveAmb": 5.75
+  },
+  "12-24h": {
+   "n": 73,
+   "medDrop": 14.5,
+   "nextAboveAmb": 0.3
+  },
+  ">=24h": {
+   "n": 24,
+   "medDrop": 12.25,
+   "nextAboveAmb": -0.5
+  }
+ },
+ "urbanAfter": {
+  "afterHighwayClass": [
+   9,
+   17.25
+  ],
+  "afterUrban": [
+   279,
+   8.83
+  ]
+ },
+ "cooldown": {
+  "ext_like_L1_end_all": {
+   "n": 632,
+   "tau": 7.88,
+   "maeC": 1.11,
+   "persistenceMaeC": 3.57
+  },
+  "L2_end_all": {
+   "n": 632,
+   "tau": 7.85,
+   "maeC": 1.11,
+   "persistenceMaeC": 3.57
+  },
+  "L1_end_masterStart": {
+   "n": 632,
+   "tau": 8.22,
+   "maeC": 1.29,
+   "persistenceMaeC": 3.59
+  },
+  "L1_prevMax_all": {
+   "n": 632,
+   "tau": 7.11,
+   "maeC": 1.33,
+   "persistenceMaeC": 4.19
+  },
+  "B_like_prevMax_gap025_exc4": {
+   "n": 356,
+   "tau": 7.12,
+   "maeC": 1.71,
+   "persistenceMaeC": 6.74
+  },
+  "L1_end_exc3": {
+   "n": 535,
+   "tau": 7.88,
+   "maeC": 1.12,
+   "persistenceMaeC": 4.03
+  },
+  "L1_end_gap1plus": {
+   "n": 293,
+   "tau": 7.82,
+   "maeC": 2.02,
+   "persistenceMaeC": 7.22
+  },
+  "L1_end_gap4plus": {
+   "n": 160,
+   "tau": 7.36,
+   "maeC": 2.98,
+   "persistenceMaeC": 11.31
+  },
+  "project_like_loglin_exc3_resid05": {
+   "n": 493,
+   "tau": 10.97
+  },
+  "loglin_exc3_resid05_prevMax": {
+   "n": 498,
+   "tau": 7.54
+  },
+  "L1_end_exc3_resid05": {
+   "n": 493,
+   "tau": 8.25,
+   "maeC": 0.92,
+   "persistenceMaeC": 3.06
+  }
+ },
+ "trend": {
+  "cs_raw_T": {
+   "n": 630,
+   "days": 126,
+   "slope": 0.614,
+   "ciWeek": [
+    0.1,
+    1.01
+   ]
+  },
+  "cs_raw_T_I": {
+   "n": 630,
+   "days": 126,
+   "slope": 0.682,
+   "ciWeek": [
+    0.12,
+    1.09
+   ]
+  },
+  "cs_master_T": {
+   "n": 634,
+   "days": 126,
+   "slope": 0.81,
+   "ciWeek": [
+    0.2,
+    1.32
+   ]
+  },
+  "cs_rest_T": {
+   "n": 376,
+   "days": 114,
+   "slope": 0.189,
+   "ciWeek": [
+    -0.01,
+    0.35
+   ]
+  },
+  "R_raw_T": {
+   "n": 603,
+   "days": 126,
+   "slope": 0.37,
+   "ciWeek": [
+    -1.1,
+    1.47
+   ]
+  },
+  "R_raw_T_T2": {
+   "n": 603,
+   "days": 126,
+   "slope": 0.106,
+   "ciWeek": [
+    -1.24,
+    1.39
+   ]
+  },
+  "R_raw_arrh": {
+   "n": 603,
+   "days": 126,
+   "slope": 0.258,
+   "ciWeek": [
+    -1.23,
+    1.49
+   ]
+  },
+  "R_raw_T_20_37": {
+   "n": 399,
+   "days": 116,
+   "slope": -0.419,
+   "ciWeek": [
+    -1.65,
+    0.93
+   ]
+  },
+  "R_raw_T_n10": {
+   "n": 447,
+   "days": 123,
+   "slope": 0.422,
+   "ciWeek": [
+    -0.62,
+    1.51
+   ]
+  },
+  "R_master_T": {
+   "n": 294,
+   "days": 107,
+   "slope": 1.299,
+   "ciWeek": [
+    0.02,
+    2.65
+   ]
+  },
+  "R_master_T_T2": {
+   "n": 294,
+   "days": 107,
+   "slope": 1.102,
+   "ciWeek": [
+    0.16,
+    2.2
+   ]
+  }
+ },
+ "R_level": 119.2,
+ "rainflow": {
+  "rf1_raw": 468.833,
+  "rf1_clean": 468.138,
+  "rf05_raw": 524.13,
+  "rf05_clean": 523.435,
+  "rf0_raw": 524.13,
+  "tv_raw": 524.13,
+  "k1.5_raw": 135.396,
+  "k2_raw": 46.636,
+  "k2_clean": 46.097,
+  "k3_raw": 7.905,
+  "k1.5_clean": 134.785,
+  "k3_clean": 7.488,
+  "master_rf": 468.138,
+  "master_f05": 523.435,
+  "master_k2": 46.097,
+  "all_rf1_raw": 472.79,
+  "all_master": 472.095,
+  "perDriveAgree": 662,
+  "perDriveN": 663
+ },
+ "torqueTight": {
+  "tol0.02": [
+   0,
+   NaN
+  ],
+  "tol0.05": [
+   294698,
+   0.738
+  ],
+  "tol0.1": [
+   600067,
+   0.7323
+  ],
+  "absTarget>=20": [
+   419937,
+   0.694
+  ],
+  "medPairDt": 0.043
+ },
+ "hwNative_floor30": {
+  "n": 151,
+  "joint": 50.75,
+  "cond": 56.45
+ },
+ "hwNative_floor60": {
+  "n": 141,
+  "joint": 50.79,
+  "cond": 56.49
+ },
+ "hwNative_floor120": {
+  "n": 113,
+  "joint": 50.86,
+  "cond": 56.52
+ },
+ "regenVariants": {
+  "all_dv3": {
+   "n": 18688,
+   "drives": 648,
+   "r1950": 70.1,
+   "r1800": 75.94,
+   "r2100": 65.09,
+   "over100": 0.081
+  },
+  "dv10_v0ge30": {
+   "n": 5190,
+   "drives": 555,
+   "r1950": 75.61,
+   "r1800": 81.91,
+   "r2100": 70.21,
+   "over100": 0.103
+  },
+  "dv10_dec0.5-2.5": {
+   "n": 5809,
+   "drives": 619,
+   "r1950": 73.63,
+   "r1800": 79.76,
+   "r2100": 68.37,
+   "over100": 0.057
+  },
+  "dv15_v0ge40_dec0.7-2": {
+   "n": 1363,
+   "drives": 325,
+   "r1950": 75.99,
+   "r1800": 82.32,
+   "r2100": 70.56,
+   "over100": 0.051
+  },
+  "dv20_dec>=1": {
+   "n": 564,
+   "drives": 243,
+   "r1950": 69.76,
+   "r1800": 75.57,
+   "r2100": 64.78,
+   "over100": 0.005
+  },
+  "dv10_dur>=5_dec>=0.8": {
+   "n": 1531,
+   "drives": 412,
+   "r1950": 73.11,
+   "r1800": 79.2,
+   "r2100": 67.89,
+   "over100": 0.03
+  }
+ }
+}

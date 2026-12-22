@@ -1,0 +1,246 @@
+{
+ "generatedAt": "2026-10-23T23:03:28",
+ "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "template": "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_cache",
+ "tests": [
+  {
+   "id": "DRC-1",
+   "cache": "raw_cache (drive_raw_cache.make_frame_loader, raw_dir set)",
+   "change": "one HV-current cell of the raw file changed on disk",
+   "expected": "entry not served",
+   "observed": {
+    "served": false,
+    "stats": {
+     "archiveOnlyServed": 0,
+     "missingSource": 0,
+     "staleSource": 1
+    },
+    "servedTime0": null,
+    "freshTime0": "1900-01-01 19:28:49.993000",
+    "servedEqualsFresh": null
+   },
+   "verdict": "OK"
+  },
+  {
+   "id": "DRC-2",
+   "cache": "raw_cache",
+   "change": "SCHEMA_VERSION bumped 7 -> 8",
+   "expected": "entry not served",
+   "observed": {
+    "served": false,
+    "stats": {
+     "archiveOnlyServed": 0,
+     "missingSource": 0,
+     "staleSource": 0
+    },
+    "servedTime0": null,
+    "freshTime0": "1900-01-01 19:28:49.993000",
+    "servedEqualsFresh": null
+   },
+   "verdict": "OK"
+  },
+  {
+   "id": "DRC-3",
+   "cache": "raw_cache",
+   "change": "clock_unwrap.unwrap_clock (applied inside add_file at cache build) changed on disk; SCHEMA_VERSION not bumped",
+   "expected": "entry not served (the cached frame no longer equals what add_file now produces)",
+   "observed": {
+    "served": true,
+    "stats": {
+     "archiveOnlyServed": 0,
+     "missingSource": 0,
+     "staleSource": 0
+    },
+    "servedTime0": "1900-01-01 19:28:49.993000",
+    "freshTime0": "1900-01-01 19:28:50.993000",
+    "servedEqualsFresh": false
+   },
+   "verdict": "GAP"
+  },
+  {
+   "id": "DRC-4",
+   "cache": "raw_cache",
+   "change": "add_file body changed (first row dropped); SCHEMA_VERSION not bumped",
+   "expected": "entry not served",
+   "observed": {
+    "served": true,
+    "servedRows": 13262,
+    "freshRows": 13261
+   },
+   "verdict": "GAP"
+  },
+  {
+   "id": "DRC-5",
+   "cache": "drive_raw_cache.fast_time / cached 'time'",
+   "change": "process run on a different calendar day (pd.Timestamp.now shifted by -1 day)",
+   "expected": "absolute timestamps independent of the run date, or never persisted",
+   "observed": {
+    "fastTimeToday0": "2026-10-23 19:28:49.993000",
+    "fastTimeYesterday0": "2026-10-22 19:28:49.993000",
+    "sameValues": false,
+    "sameDurations": true,
+    "cachedTime0": "1900-01-01 19:28:49.993000",
+    "inferredParse0": "2026-10-23 19:28:49.993000"
+   },
+   "verdict": "GAP",
+   "note": "durations identical; absolute dates differ between run days and between the cached path (1900-01-01) and the inferring parse (today)"
+  },
+  {
+   "id": "CAP-1",
+   "cache": "capacity_cache (tools/capacity_basis.load_records)",
+   "change": "raw file content changed",
+   "expected": "record recomputed",
+   "observed": {
+    "before": {
+     "nI": 1371,
+     "h": "8042cd56c1626131"
+    },
+    "after": {
+     "nI": 1371,
+     "h": "bca96e06f040a5bb"
+    },
+    "fresh": {
+     "nI": 1371,
+     "h": "bca96e06f040a5bb"
+    }
+   },
+   "verdict": "OK"
+  },
+  {
+   "id": "CAP-2",
+   "cache": "capacity_cache",
+   "change": "helper compute_drive_summary_v6._series changed on disk (current x 1.01); METHOD_VERSION unchanged",
+   "expected": "record recomputed",
+   "observed": {
+    "before": {
+     "nI": 1371,
+     "h": "8042cd56c1626131"
+    },
+    "after": {
+     "nI": 1371,
+     "h": "8042cd56c1626131"
+    },
+    "fresh": {
+     "nI": 1371,
+     "h": "d70b2cc61272cf0d"
+    }
+   },
+   "verdict": "GAP"
+  },
+  {
+   "id": "CAP-3",
+   "cache": "capacity_cache",
+   "change": "extraction parameter GAP_S 10 -> 1 s in capacity_basis.py; METHOD_VERSION unchanged",
+   "expected": "record recomputed",
+   "observed": {
+    "before": {
+     "nI": 1371,
+     "h": "8042cd56c1626131"
+    },
+    "after": {
+     "nI": 1371,
+     "h": "8042cd56c1626131"
+    },
+    "fresh": {
+     "nI": 1371,
+     "h": "aac4e4bddd480510"
+    }
+   },
+   "verdict": "GAP"
+  },
+  {
+   "id": "AH-1",
+   "cache": "ah_throughput.csv row reuse",
+   "change": "raw file content changed",
+   "expected": "row recomputed",
+   "observed": {
+    "before": {
+     "ah_throughput": 6.29457,
+     "sha": "260d9e4de0f7",
+     "manifestLookup": null
+    },
+    "after": {
+     "ah_throughput": 6.292688,
+     "sha": "04e51d9e4069",
+     "manifestLookup": null
+    },
+    "fresh": {
+     "ah_throughput": 6.292688,
+     "sha": "04e51d9e4069",
+     "manifestLookup": null
+    }
+   },
+   "verdict": "OK"
+  },
+  {
+   "id": "AH-2",
+   "cache": "ah_throughput.csv row reuse",
+   "change": "estimator ah_from_bytes changed on disk; METHOD_VERSION unchanged",
+   "expected": "row recomputed",
+   "observed": {
+    "before": {
+     "ah_throughput": 6.29457,
+     "sha": "260d9e4de0f7",
+     "manifestLookup": null
+    },
+    "after": {
+     "ah_throughput": 6.29457,
+     "sha": "260d9e4de0f7",
+     "manifestLookup": null
+    },
+    "fresh": {
+     "ah_throughput": 6.357515,
+     "sha": "260d9e4de0f7",
+     "manifestLookup": null
+    }
+   },
+   "verdict": "GAP"
+  },
+  {
+   "id": "AH-3",
+   "cache": "ah_throughput.manifest_sha_lookup (shared by ah_throughput, timing_support, capacity_basis, pair_cache, powerfade_equivalence)",
+   "change": "none (inspection of the lookup on the current raw_manifest.json)",
+   "expected": "returns the recorded sha256 of a canonical file",
+   "observed": {
+    "lookup": null
+   },
+   "verdict": "GAP",
+   "note": "the lookup reads raw_manifest.json['records'] but the manifest stores its list under 'files'; the fast path is dead and every run reads and hashes all raw files (correct, but the 'recorded sha' shortcut would trust the append-only manifest instead of disk if re-enabled)"
+  },
+  {
+   "id": "REGEN-1",
+   "cache": "regen_cache key (tools/regen_v2_cache.code_hashes)",
+   "change": "clock_unwrap.unwrap_clock changed (it shapes every cached raw_cache frame the extractor reads)",
+   "expected": "key changes",
+   "observed": {
+    "closureSrc0": "617b824f341f9e2e",
+    "closureSrc1": "85bd36c9f68fe42b"
+   },
+   "verdict": "OK"
+  },
+  {
+   "id": "REGEN-2",
+   "cache": "regen_cache key",
+   "change": "drive_raw_cache.add_file body changed (frames the extractor consumes change)",
+   "expected": "key changes",
+   "observed": {
+    "closureSrc0": "617b824f341f9e2e",
+    "closureSrc1": "617b824f341f9e2e"
+   },
+   "verdict": "GAP"
+  },
+  {
+   "id": "REGEN-3",
+   "cache": "regen_cache key",
+   "change": "policy constant dtMaxS 5 -> 4 in tools/regen_v2.py",
+   "expected": "key changes",
+   "observed": {
+    "policyHash0": "221bd77473ef9726",
+    "policyHash1": "0ccd049e4de7baa5"
+   },
+   "verdict": "OK"
+  }
+ ],
+ "nOK": 6,
+ "nGAP": 8
+}

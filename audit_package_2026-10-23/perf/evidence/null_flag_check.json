@@ -1,0 +1,26 @@
+{
+ "nNullFlag": 12,
+ "files": [
+  "20260511_185709.csv",
+  "20260512_111617.csv",
+  "20260512_195020.csv",
+  "20260512_215542.csv",
+  "20260513_180335.csv",
+  "20260513_224232.csv",
+  "20260514_080426.csv",
+  "20260514_093059.csv",
+  "20260514_094436.csv",
+  "20260515_074031.csv",
+  "20260816_124817.csv",
+  "20260816_144003.csv"
+ ],
+ "nullFlagWithIVSamples": 0,
+ "inTypedClean": 9,
+ "inEvCensus": 7,
+ "kmInEvCensus": 191.9,
+ "inCurrentIntegral": 0,
+ "semantics": {
+  "eligibility.py": "missing ens_outlier_v2 -> EligibilityError (never treated as clean), fuel-instrumented rows only",
+  "compute_summary_arrays._audit_eligibility / _as_bool": "NaN -> not excluded (clean)"
+ }
+}

@@ -1,0 +1,1685 @@
+{
+ "work": "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work",
+ "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "env": {
+  "XT_RAW_DIR": "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\raw",
+  "PYTHONUTF8": "1"
+ },
+ "startedAt": "2026-10-23T22:51:17",
+ "steps": [
+  {
+   "cmd": "python -m compileall -q *.py tools",
+   "rc": 0,
+   "wall_s": 3.26,
+   "child_cpu_s": 0.0,
+   "tail": [],
+   "name": "compileall"
+  },
+  {
+   "cmd": "python tools/verify_import.py --quick --expect-master-md5 5556a0c6c8bcde0f6c64b8b9655208ed",
+   "rc": 0,
+   "wall_s": 0.37,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "  \"missing\": [],",
+    "  \"sha256_mismatch\": [],",
+    "  \"sha_checked\": false",
+    " },",
+    " \"master\": {",
+    "  \"rows\": 606,",
+    "  \"md5\": \"5556a0c6c8bcde0f6c64b8b9655208ed\",",
+    "  \"matches_expected\": true",
+    " },",
+    " \"originals\": {",
+    "  \"status\": \"not checked (quick mode)\",",
+    "  \"nRecords\": 333",
+    " },",
+    " \"status\": \"OK\"",
+    "}"
+   ],
+   "name": "verify_import"
+  },
+  {
+   "cmd": "python test_seasonal_adjust.py",
+   "rc": 0,
+   "wall_s": 22.52,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "  ok  08 different seed -> (slightly) different CI",
+    "  ok  09 BH textbook example",
+    "  ok  09 true effect survives FDR",
+    "  ok  09 null outcomes not declared significant",
+    "  ok  09 family bookkeeping",
+    "  ok  10 null effect, generous margin -> practically_equivalent",
+    "  ok  10 large effect -> difference_exceeds_margin",
+    "  ok  10 tiny margin -> inconclusive",
+    "  ok  11 null coverage of 95% CI = 0.96 (>= 0.80; n=24, 8s)",
+    "  ok  12 empty cohort",
+    "  ok  12 thin cohort -> unavailable",
+    "  ok  12 cluster key missing -> singleton clusters counted, no crash",
+    "  ok  13 v1 fields present",
+    "",
+    "34 passed, 0 failed"
+   ],
+   "name": "test_seasonal_adjust"
+  },
+  {
+   "cmd": "python test_seasonal.py",
+   "rc": 0,
+   "wall_s": 56.87,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "  ok  20 adjusted carries raw + adjusted + CI",
+    "  ok  20 warm-vs-cold unavailable (no cold)",
+    "  ok  20 support ok on overlapping confounder",
+    "  ok  20 raw confounded diff is positive",
+    "  ok  20 adjusted ~0 (CI spans 0)",
+    "  ok  20 disjoint support -> unavailable",
+    "  ok  21 WarmupCurve now data-ready (not staged)",
+    "  ok  21 warm oil warm-up rises over elapsed time",
+    "  ok  21 shoulder starts colder than warm (physical direction)",
+    "  ok  21 cold cohort curve: nulls not zero while empty, populated once open",
+    "  ok  21 four frozen not-applicable charts",
+    "  ok  21 frozen charts carry not_applicable + frozen flag",
+    "  ok  21 staged reduced to 4 (warmup closed)",
+    "",
+    "114 passed, 0 failed"
+   ],
+   "name": "test_seasonal"
+  },
+  {
+   "cmd": "python test_assumptions_registry.py",
+   "rc": 0,
+   "wall_s": 2.48,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "........",
+    "----------------------------------------------------------------------",
+    "Ran 8 tests in 0.031s",
+    "",
+    "OK"
+   ],
+   "name": "test_assumptions_registry"
+  },
+  {
+   "cmd": "python test_track4.py",
+   "rc": 0,
+   "wall_s": 2.58,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "  ok  4 resistance record == rebuild",
+    "  ok  4 record states NOT SOH",
+    "  ok  4 record discloses gate sensitivity",
+    "  ok  5 rainflow records == rebuild",
+    "  ok  8 records disclosure contract present",
+    "  ok  9 (M295) no record is won by a canonically invalid drive",
+    "  ok  6 new records present exactly once; metric names unique",
+    "  ok  7 cohortDistributions == rebuild",
+    "  ok  7 per-cohort arrays sorted",
+    "  ok  7 warm+shoulder+cold(when open)+suppressed(below min support) n == all n (engine_on_pct)",
+    "  ok  7 no fabricated Cold distribution (None while empty; when open one array per metric, sorted, of the cohort's drives)",
+    "",
+    "26 passed, 0 failed",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\test_track4.py:21: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`",
+    "  d[\"_clean\"] = ~(_bad(\"ens_invalid\") | _bad(\"ens_outlier_v2\"))"
+   ],
+   "name": "test_track4"
+  },
+  {
+   "cmd": "python test_cohort_rates.py",
+   "rc": 0,
+   "wall_s": 0.33,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "PASS null-numerator drive excluded from denominator (value=10, not 5)",
+    "PASS paired_n counts only the paired-eligible drive (1)",
+    "PASS paired_km is only the paired distance (100)",
+    "PASS cohort_per_100km wrapper agrees with detail.value",
+    "PASS real-zero numerator stays paired-eligible (n=2)",
+    "PASS real-zero numerator counted in km (100)",
+    "PASS rate over real-zero + 4 = 100*4/100 = 4",
+    "PASS zero/None-distance drives excluded (paired_n=1)",
+    "PASS rate uses only the positive-distance drive (100*5/10=50)",
+    "PASS NaN numerator excluded (paired_n=1, value=10)",
+    "PASS empty cohort -> value None, paired_n 0, paired_km 0",
+    "PASS events rate: null-event drive excluded (value=3, paired_n=1)",
+    "PASS cohort_hourly_rate excludes null-event hours (3.0, not 1.5)",
+    "PASS detail dict exposes value+paired_n+paired_km",
+    "COHORT-RATE CONTRACT PASSED"
+   ],
+   "name": "test_cohort_rates"
+  },
+  {
+   "cmd": "python test_post_step_idempotent.py",
+   "rc": 1,
+   "wall_s": 55.74,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "Traceback (most recent call last):",
+    "  File \"C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\test_post_step_idempotent.py\", line 20, in <module>",
+    "    assert md5(os.path.join(tmp, n)) == h, f\"{n} changed after post-step run {i}\"",
+    "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "AssertionError: summary_arrays.json changed after post-step run 1"
+   ],
+   "name": "test_post_step_idempotent"
+  },
+  {
+   "cmd": "python tests/synthetic/test_estimator_gate.py",
+   "rc": 0,
+   "wall_s": 0.54,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK estimator gate: aborts on flip, passes unchanged, records acknowledged change"
+   ],
+   "name": "tests/synthetic/test_estimator_gate.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m296_parity_additive.py",
+   "rc": 0,
+   "wall_s": 0.24,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_m296_parity_additive OK"
+   ],
+   "name": "tests/synthetic/test_m296_parity_additive.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regen_v2_study_locks.py",
+   "rc": 0,
+   "wall_s": 6.18,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regen_v2_study_locks OK"
+   ],
+   "name": "tests/synthetic/test_regen_v2_study_locks.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regen_exact_integral.py",
+   "rc": 0,
+   "wall_s": 5.65,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_regen_exact_integral (3 random intervals, 27 pieces)"
+   ],
+   "name": "tests/synthetic/test_regen_exact_integral.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regen_touch_subdivision.py",
+   "rc": 0,
+   "wall_s": 2.72,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regen_touch_subdivision OK"
+   ],
+   "name": "tests/synthetic/test_regen_touch_subdivision.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_ingest_checkpoint.py",
+   "rc": 0,
+   "wall_s": 18.48,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_ingest_checkpoint"
+   ],
+   "name": "tests/synthetic/test_ingest_checkpoint.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_ingest_preflight.py",
+   "rc": 0,
+   "wall_s": 0.72,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_ingest_preflight"
+   ],
+   "name": "tests/synthetic/test_ingest_preflight.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_ingest_grown_corpus.py",
+   "rc": 0,
+   "wall_s": 354.93,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_ingest_grown_corpus"
+   ],
+   "name": "tests/synthetic/test_ingest_grown_corpus.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_leaf_guard_m463.py",
+   "rc": 0,
+   "wall_s": 0.19,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_leaf_guard_m463 OK"
+   ],
+   "name": "tests/synthetic/test_leaf_guard_m463.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_gtr_carry_label.py",
+   "rc": 0,
+   "wall_s": 0.13,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_gtr_carry_label OK"
+   ],
+   "name": "tests/synthetic/test_gtr_carry_label.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_gtr_ratio_of_sums.py",
+   "rc": 0,
+   "wall_s": 1.67,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_gtr_ratio_of_sums (376 drives, etaEng 0.3547, etaBus 0.3285)"
+   ],
+   "name": "tests/synthetic/test_gtr_ratio_of_sums.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_cohort_support.py",
+   "rc": 0,
+   "wall_s": 7.89,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_cohort_support (cold 13 drives, 5 days, largest share 0.9077)"
+   ],
+   "name": "tests/synthetic/test_cohort_support.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_highway_session_gtc.py",
+   "rc": 0,
+   "wall_s": 16.47,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_highway_session_gtc OK"
+   ],
+   "name": "tests/synthetic/test_highway_session_gtc.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m489_hardening.py",
+   "rc": 0,
+   "wall_s": 8.5,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "test_m489_hardening OK"
+   ],
+   "name": "tests/synthetic/test_m489_hardening.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m491_joint_day.py",
+   "rc": 0,
+   "wall_s": 3.27,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_m491_joint_day OK (KAT1 0.067, KAT2 1.007 / 0.994, KAT3 1.415, dropped 1404 of 4000)"
+   ],
+   "name": "tests/synthetic/test_m491_joint_day.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_timing_support.py",
+   "rc": 0,
+   "wall_s": 2.16,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK   (a) flag_gap20_i only for the outage drive",
+    "OK   (a) row coverage is a separate variable (1.0 here)",
+    "OK   (b) sidecar reads the reporting offset: median 10 ms and 250 ms",
+    "OK   (b) skew flag only for the 0.25 s offset",
+    "OK   (b) production loaded p95 differs between the two offsets although the simultaneous spread is 20 mV in both (mechanism on a synthetic, not a size in real data)",
+    "OK   (b) n_loaded equals the production n_loaded_spread_samples",
+    "OK   (c) 7 negative pairs counted among 200, all loaded, none dropped",
+    "OK   (d) 80 loaded pairs: 55 discharge, 25 charge; 2 episodes (30 and 50); largest share 0.625",
+    "OK   (d) matched current is 50 ms from its pair; |I| median 80 A, p95 100 A; SoC 60 %",
+    "OK   (d) flags: support below 20 and 30 false, fewer than 3 episodes true",
+    "OK   (d) n_loaded equals the production n_loaded_spread_samples",
+    "OK   (e) incremental rerun reuses stored rows without reading raw files; rebuild is byte-identical",
+    "OK   (e) matched support against a master that carries the production counts",
+    "OK   (f) window medians on both sides of 1.05 s set regime_cross while the drive median stays fast; a uniform drive does not",
+    "OK test_timing_support"
+   ],
+   "name": "tests/synthetic/test_timing_support.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m480.py",
+   "rc": 0,
+   "wall_s": 7.65,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK   (4) supported_provisional: all above half, three lower bounds above zero",
+    "OK   (4) not_supported: two specifications below half with the upper bound below S0",
+    "OK   (4) not_supported: a negative point estimate whose upper bound is below S0",
+    "OK   (4) attenuated_inconclusive: a wide interval keeps a below-half estimate from counting as explained",
+    "OK   (4) attenuated_inconclusive: fewer than three non-imprecise specifications",
+    "OK   (4) not_evaluable when S0 on the rows is not positive",
+    "OK   (5) log1p(0) = 0 (no break), log1p(gap), indicator of a positive share above 3 s, charge share undefined at zero loaded pairs",
+    "OK   (6) p95 of n=5 is lower on average than p95 of n=400 from the same distribution (sample-size dependence of the outcome)",
+    "OK   (7) S0 slope and interval equal the released cluster-robust OLS (t(G-1)) to 4 decimals",
+    "OK   (8) CR2 standard error equals HC2 with singleton clusters",
+    "OK   (8) the wild cluster row is deterministic for a fixed seed",
+    "OK   (9) a mismatch between S0 and the released model stops the run",
+    "OK   (10) VIF of months is very large for a nearly collinear covariate",
+    "OK   (10) five days carry all the leverage when months moves on five days only: half of it needs 3 days",
+    "OK test_m480"
+   ],
+   "name": "tests/synthetic/test_m480.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m480b.py",
+   "rc": 0,
+   "wall_s": 10.51,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK   (5) known Delta -0.3: analytic and bootstrap intervals contain it and exclude zero",
+    "OK   (5) identical outcomes: Delta = 0 with zero width",
+    "OK   (6) detection probability is small at theta = 0 and about 1 at a large theta",
+    "OK   (6) minimum effect with 80 % power = (t_.975 + t_.80) * SE with df = G - 1",
+    "OK   (7) supported_provisional",
+    "OK   (7) not_supported: both informative, each below half with Delta upper bound below zero",
+    "OK   (7) not_supported: a negative point estimate with Delta upper bound below zero (single informative outcome)",
+    "OK   (7) worked example: ONE informative outcome below half, Delta upper below zero, positive point -> consistent_imprecise",
+    "OK   (7) consistent_imprecise: informative, lower bound of CR1 not above zero",
+    "OK   (7) underpowered_inconclusive: no informative primary outcome",
+    "OK   (7) the supported verdict names its informative outcome",
+    "OK   (8) slope in every pair set: O0m, O1m, O2m recover 0.5 and the verdict is supported_provisional naming both outcomes",
+    "OK   (8) the results carry Delta (analytic and bootstrap), power gate at three slopes, MDE, regime mix, moving blocks, sensitivities, slow regime and cutoffs",
+    "OK   (8) slope only outside the restricted sets: O1m and O2m have no slope while O0m keeps one; the verdict is not_supported",
+    "OK test_m480b"
+   ],
+   "name": "tests/synthetic/test_m480b.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_window_caveat.py",
+   "rc": 0,
+   "wall_s": 16.32,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK   (8) a 10-day window gives notEvaluable leave-last-k rows (support, or nothing left to fit), not a fit",
+    "OK   (8b) daily counts equal the brute-force loop (evaluable fits, positive / negative exclusions of zero, sign changes)",
+    "OK   (8b) the early days below the support rule are not counted as evaluable fits",
+    "OK   (9) only /windowCaveat and its stamp change; a second run with the same block and corpus hash changes nothing",
+    "OK   (9) the stamp is coherent (includedInReleaseAt = computedAt = generatedAt, M419) and the carried-forward flag is gone",
+    "OK   (9) an incoherent existing stamp is re-issued instead of reused",
+    "OK   (10) the sentence is generated from the block, names cell-spread, carries no first-exclusion date and none of the forbidden words",
+    "OK   (10) sentence counts 0 of 6 cutoffs and the",
+    "OK   (10) sentence counts 6 of 6 cutoffs and the",
+    "OK   (10b) K = the smallest k whose interval includes zero",
+    "OK   (10b) none includes zero: the evaluable k are listed",
+    "OK   (10b) a notEvaluable row is skipped; with no evaluable row the clause is omitted",
+    "OK   (10b) the sentence carries the daily-grid clause (a of b, p positive, q negative) and no last-k clause when none is evaluable, and stays free of the forbidden words",
+    "OK   (11) tools/window_caveat.py imports nothing from the m480* tools",
+    "OK test_window_caveat"
+   ],
+   "name": "tests/synthetic/test_window_caveat.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_powerfade_equivalence.py",
+   "rc": 0,
+   "wall_s": 6.0,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK   (4) the sidecar is incremental by raw sha256 (no raw file read on reuse) and the rebuild is byte-identical",
+    "OK   (4) a 1.6 s update with every second row carrying a sample gives median 1.6 and coverage 0.5",
+    "OK   (4) a changed raw hash recomputes that drive (the stored hash is the hash of the bytes read)",
+    "OK   (5) only /powerFadeEquivalence and its stamp change; a second run changes nothing; the stamp is coherent (M419)",
+    "OK   (6) sentence for notEstablished",
+    "OK   (6) sentence for procedureDependent",
+    "OK   (6) sentence for established",
+    "OK   (6) Rev 3: maximum SE for equivalence = bound / t0.95,df (0.5439 and df 97 give about 0.3275)",
+    "OK   (6) Rev 3: the not-attainable clause (even a slope of exactly 0 would not lie inside the bound), 3-decimal numbers",
+    "OK   (6) Rev 3: the attainable clause",
+    "OK   (6) Rev 3: an empty cadence clause still gives a capitalised new sentence (no lowercase 'this')",
+    "OK   (6) Rev 3: the block carries the field and flag",
+    "OK   (6) the short clause for the S0 panels",
+    "OK   (7) the tool imports nothing from the m480* tools",
+    "OK test_powerfade_equivalence"
+   ],
+   "name": "tests/synthetic/test_powerfade_equivalence.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_cluster_t_interval.py",
+   "rc": 0,
+   "wall_s": 5.86,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_cluster_t_interval (cellSpread [0.2665, 0.7814], resistance [-0.1798, 1.9518])"
+   ],
+   "name": "tests/synthetic/test_cluster_t_interval.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_capacity_narrative.py",
+   "rc": 0,
+   "wall_s": 0.28,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_capacity_narrative (scale 4.8926 Ah, 592 drives, 117 days)"
+   ],
+   "name": "tests/synthetic/test_capacity_narrative.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_plausibility_gate.py",
+   "rc": 1,
+   "wall_s": 3.83,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "Traceback (most recent call last):",
+    "  File \"C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\tests\\synthetic\\test_plausibility_gate.py\", line 101, in <module>",
+    "    os.symlink(RAW, os.path.join(tmp, \"raw\"))",
+    "OSError: [WinError 1314] A required privilege is not held by the client: 'C:\\\\Users\\\\AndriiKharyshyn\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\\\scratchpad\\\\pf_work\\\\tests\\\\synthetic\\\\..\\\\..\\\\raw' -> 'C:\\\\Users\\\\ANDRII~1\\\\AppData\\\\Local\\\\Temp\\\\tmp80dh4vjx\\\\raw'"
+   ],
+   "name": "tests/synthetic/test_plausibility_gate.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_signal_representation.py",
+   "rc": 0,
+   "wall_s": 1.88,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK signal_representation: known-answer record, idempotent additive sidecar, atomic, fail-closed conflicts, supersede path"
+   ],
+   "name": "tests/synthetic/test_signal_representation.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_f03_provenance_wording.py",
+   "rc": 0,
+   "wall_s": 0.28,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK f03 provenance wording and originals manifest"
+   ],
+   "name": "tests/synthetic/test_f03_provenance_wording.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_language_gate.py",
+   "rc": 0,
+   "wall_s": 0.32,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK language_gate: normalisation, plural/stripped/ctx/negation rules, payload-values-only, jsx comments WARN, 27 legacy phrases still detectable"
+   ],
+   "name": "tests/synthetic/test_language_gate.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_language_gate_equiv.py",
+   "rc": 0,
+   "wall_s": 40.47,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_language_gate_equiv (1453 texts, 262 rules; former 31.14 s, now 7.00 s)"
+   ],
+   "name": "tests/synthetic/test_language_gate_equiv.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_trend_facts.py",
+   "rc": 0,
+   "wall_s": 0.16,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_trend_facts"
+   ],
+   "name": "tests/synthetic/test_trend_facts.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_cs_missing.py",
+   "rc": 0,
+   "wall_s": 1.61,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_cs_missing"
+   ],
+   "name": "tests/synthetic/test_cs_missing.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_year_rollover.py",
+   "rc": 0,
+   "wall_s": 1.68,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "OK test_year_rollover"
+   ],
+   "name": "tests/synthetic/test_year_rollover.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_source_inventory.py",
+   "rc": 0,
+   "wall_s": 0.34,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_source_inventory (564 tracked, 564 scanned)"
+   ],
+   "name": "tests/synthetic/test_source_inventory.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_clock_unwrap.py",
+   "rc": 0,
+   "wall_s": 13.96,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "OK test_clock_unwrap (25 corpus files identity)"
+   ],
+   "name": "tests/synthetic/test_clock_unwrap.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_sha_memo_ns.py",
+   "rc": 0,
+   "wall_s": 1.69,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_sha_memo_ns"
+   ],
+   "name": "tests/synthetic/test_sha_memo_ns.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_replay_expected_eligible.py",
+   "rc": 0,
+   "wall_s": 1.86,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_replay_expected_eligible (592 eligible rows)"
+   ],
+   "name": "tests/synthetic/test_replay_expected_eligible.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m428_oot.py",
+   "rc": 0,
+   "wall_s": 18.25,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m428_oot"
+   ],
+   "name": "tests/synthetic/test_m428_oot.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m429_soak_tau.py",
+   "rc": 0,
+   "wall_s": 54.89,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m429_soak_tau (coverage day-clustered 0.935, pair-iid 0.580)"
+   ],
+   "name": "tests/synthetic/test_m429_soak_tau.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m430_fitq.py",
+   "rc": 0,
+   "wall_s": 34.64,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "planted rates {'i_exp': 1.0, 'ii_two': 0.94, 'iii_none': 1.0}",
+    "OK test_m430_fitq (i 1.00, ii 0.94, iii 1.00)"
+   ],
+   "name": "tests/synthetic/test_m430_fitq.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_fit_contract.py",
+   "rc": 0,
+   "wall_s": 5.76,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_fit_contract",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\statsmodels\\genmod\\generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.",
+    "  wls_results = wls_model.fit(method=wls_method2)",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages\\statsmodels\\genmod\\generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.",
+    "  wls_results = wls_model.fit(method=wls_method2)"
+   ],
+   "name": "tests/synthetic/test_fit_contract.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m432_ev_sens.py",
+   "rc": 0,
+   "wall_s": 5.09,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "OK test_m432_ev_sens"
+   ],
+   "name": "tests/synthetic/test_m432_ev_sens.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_literal_defaults.py",
+   "rc": 0,
+   "wall_s": 0.36,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_literal_defaults"
+   ],
+   "name": "tests/synthetic/test_literal_defaults.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_cache_keys.py",
+   "rc": 0,
+   "wall_s": 5.23,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "OK test_cache_keys"
+   ],
+   "name": "tests/synthetic/test_cache_keys.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_time_to_threshold.py",
+   "rc": 0,
+   "wall_s": 8.94,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "K=1.5 coverage F(600) 0.938 ; F(1500) 0.948 (mean at risk 13.7, not gated) ; censored share 0.54",
+    "K=1.0 coverage F(600) 0.958 ; F(1500) 0.950 (mean at risk 22.0, not gated) ; censored share 0.55",
+    "informative theta0=0.5: Kaplan-Meier bias +0.0460 (se 0.0009), tilt(theta0) bias -0.0008 (se 0.0009), truth 0.4548",
+    "informative theta0=2.0: Kaplan-Meier bias -0.0712 (se 0.0009), tilt(theta0) bias -0.0014 (se 0.0010), truth 0.5720",
+    "OK test_time_to_threshold"
+   ],
+   "name": "tests/synthetic/test_time_to_threshold.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m435_tte.py",
+   "rc": 0,
+   "wall_s": 17.3,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m435_tte"
+   ],
+   "name": "tests/synthetic/test_m435_tte.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m437_fill.py",
+   "rc": 0,
+   "wall_s": 5.43,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m437_fill"
+   ],
+   "name": "tests/synthetic/test_m437_fill.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m438_strata.py",
+   "rc": 0,
+   "wall_s": 40.85,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "pooled bias +0.0971 (se 0.0011), standardized bias -0.0015 (se 0.0013), truth 0.5330",
+    "K=1.5: coverage E2_std 0.945, contrast 0.922 over 400 simulations with an interval (0 not available); truth 0.431, contrast truth 0.365",
+    "K=1.0: coverage E2_std 0.927, contrast 0.925 over 400 simulations with an interval (0 not available); truth 0.469, contrast truth 0.377",
+    "OK test_m438_strata"
+   ],
+   "name": "tests/synthetic/test_m438_strata.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m440_regen_sens.py",
+   "rc": 0,
+   "wall_s": 6.49,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m440_regen_sens"
+   ],
+   "name": "tests/synthetic/test_m440_regen_sens.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regen_v2.py",
+   "rc": 0,
+   "wall_s": 6.56,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regen_v2: ALL PASSED {'cadence10b_pp': 0.176, 'legacy_contrast_pp': np.float64(26.052), 'legacy': {1.0: np.float64(51.56), 1.4: np.float64(41.76), 2.6: np.float64(25.51)}, 'v2': {1.0: 66.96, 1.4: 67.11, 2.6: 66.94}}"
+   ],
+   "name": "tests/synthetic/test_regen_v2.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regen_v2_agg.py",
+   "rc": 0,
+   "wall_s": 8.11,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regen_v2_agg: ALL PASSED"
+   ],
+   "name": "tests/synthetic/test_regen_v2_agg.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regen_v2h.py",
+   "rc": 0,
+   "wall_s": 4.8,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regen_v2h: ALL PASSED {'native': {}, 'harmonized': {}}"
+   ],
+   "name": "tests/synthetic/test_regen_v2h.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_pcl1.py",
+   "rc": 0,
+   "wall_s": 1.77,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_pcl1: ALL PASSED"
+   ],
+   "name": "tests/synthetic/test_pcl1.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regen_std.py",
+   "rc": 0,
+   "wall_s": 8.9,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regen_std: ALL PASSED"
+   ],
+   "name": "tests/synthetic/test_regen_std.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regen_display.py",
+   "rc": 0,
+   "wall_s": 6.58,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regen_display: all known-answer tests passed"
+   ],
+   "name": "tests/synthetic/test_regen_display.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_car_off_standby.py",
+   "rc": 0,
+   "wall_s": 46.99,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_car_off_standby: all known-answer tests passed (coverage clustered 0.960, iid 0.720)"
+   ],
+   "name": "tests/synthetic/test_car_off_standby.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_zero_fuel.py",
+   "rc": 0,
+   "wall_s": 1.47,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "test_zero_fuel: all known-answer tests passed"
+   ],
+   "name": "tests/synthetic/test_zero_fuel.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_nested_carry.py",
+   "rc": 0,
+   "wall_s": 0.17,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_nested_carry: OK"
+   ],
+   "name": "tests/synthetic/test_nested_carry.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m369_raw_cache.py",
+   "rc": 0,
+   "wall_s": 1.37,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_m369_raw_cache: ok"
+   ],
+   "name": "tests/synthetic/test_m369_raw_cache.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_leaf_guard.py",
+   "rc": 0,
+   "wall_s": 0.55,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_leaf_guard: OK",
+    "test_leaf_guard M426 conditions: OK",
+    "test_leaf_guard M426 review fixes: OK",
+    "test_leaf_guard field_changed_and_empty: OK"
+   ],
+   "name": "tests/synthetic/test_leaf_guard.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_cold_support_sync.py",
+   "rc": 0,
+   "wall_s": 0.16,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_cold_support_sync: OK"
+   ],
+   "name": "tests/synthetic/test_cold_support_sync.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regime_override.py",
+   "rc": 0,
+   "wall_s": 0.28,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regime_override: OK"
+   ],
+   "name": "tests/synthetic/test_regime_override.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regime_override_sensitivity.py",
+   "rc": 0,
+   "wall_s": 0.52,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regime_override_sensitivity: OK"
+   ],
+   "name": "tests/synthetic/test_regime_override_sensitivity.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_restamp_write_retry.py",
+   "rc": 0,
+   "wall_s": 0.17,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_restamp_write_retry: OK"
+   ],
+   "name": "tests/synthetic/test_restamp_write_retry.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regen_temp_bins.py",
+   "rc": 0,
+   "wall_s": 4.18,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regen_temp_bins: OK (8 bins)"
+   ],
+   "name": "tests/synthetic/test_regen_temp_bins.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_mc_dq_corpus_total.py",
+   "rc": 0,
+   "wall_s": 1.72,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_mc_dq_corpus_total: corpusTotalKwh = 7.501"
+   ],
+   "name": "tests/synthetic/test_mc_dq_corpus_total.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_restamp_ingest.py",
+   "rc": 0,
+   "wall_s": 0.18,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK restamp_ingest: plans stale stamps, stops on unknown key / missing basis, idempotent",
+    "fatal: not a git repository (or any of the parent directories): .git"
+   ],
+   "name": "tests/synthetic/test_restamp_ingest.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_soc_spike.py",
+   "rc": 0,
+   "wall_s": 1.23,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK soc_spike: rule, short-side guard, edges, frame form",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\tests\\synthetic\\..\\..\\soc_spike.py:54: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.",
+    "  t = pd.to_datetime(df.loc[nn, tcol], errors='coerce').to_numpy()          # string times coerced; unparseable -> NaT -> guard fails (not a spike)"
+   ],
+   "name": "tests/synthetic/test_soc_spike.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_recal_gate.py",
+   "rc": 0,
+   "wall_s": 1.28,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "recal_gate tests ok",
+    "block_null tests ok",
+    "window null tests ok"
+   ],
+   "name": "tests/synthetic/test_recal_gate.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_dissipation_monitor.py",
+   "rc": 0,
+   "wall_s": 1.79,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK dissipation monitor: PUB / FUEL detectors, sustained vs transient, flags, idempotence, not-evaluable"
+   ],
+   "name": "tests/synthetic/test_dissipation_monitor.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_dissipation_events_m400.py",
+   "rc": 0,
+   "wall_s": 1.45,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_dissipation_events_m400"
+   ],
+   "name": "tests/synthetic/test_dissipation_events_m400.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_cadence_monitor.py",
+   "rc": 0,
+   "wall_s": 1.41,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK cadence monitor: bootstrap, fast confirmed, slow flag with details, history once, unknown info, ordering, rerun-safe, never raises"
+   ],
+   "name": "tests/synthetic/test_cadence_monitor.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m465_cold_extension.py",
+   "rc": 0,
+   "wall_s": 1.49,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_m465_cold_extension OK"
+   ],
+   "name": "tests/synthetic/test_m465_cold_extension.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_powerfade_cadence.py",
+   "rc": 0,
+   "wall_s": 10.41,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "OK powerfade cadence: specification set, latest-fast-run cut, bias recovery, generated statement"
+   ],
+   "name": "tests/synthetic/test_powerfade_cadence.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_run_ingest_launch.py",
+   "rc": 0,
+   "wall_s": 0.23,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK run_ingest launch: running interpreter used, other commands unchanged, launch failure recorded"
+   ],
+   "name": "tests/synthetic/test_run_ingest_launch.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_closure_attribution.py",
+   "rc": 0,
+   "wall_s": 1.46,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK closure attribution: exact identity, four conditions (each STOPs separately), unique re-pin, history kept, manual path unchanged"
+   ],
+   "name": "tests/synthetic/test_closure_attribution.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_post_splices.py",
+   "rc": 0,
+   "wall_s": 3.41,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_post_splices: OK",
+    "test_post_splices (blind audit): OK"
+   ],
+   "name": "tests/synthetic/test_post_splices.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m377_pin.py",
+   "rc": 0,
+   "wall_s": 0.24,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_m377_pin: OK"
+   ],
+   "name": "tests/synthetic/test_m377_pin.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_gtr_family_splice.py",
+   "rc": 0,
+   "wall_s": 10.96,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_gtr_family_splice: OK (9 changed leaves, all allow-listed)"
+   ],
+   "name": "tests/synthetic/test_gtr_family_splice.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_gtr_closure_ack.py",
+   "rc": 0,
+   "wall_s": 1.29,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_gtr_closure_ack: OK"
+   ],
+   "name": "tests/synthetic/test_gtr_closure_ack.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_gtr_closure_refresh.py",
+   "rc": 0,
+   "wall_s": 1.35,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_gtr_closure_refresh: OK"
+   ],
+   "name": "tests/synthetic/test_gtr_closure_refresh.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_cadence_regime.py",
+   "rc": 0,
+   "wall_s": 1.22,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_cadence_regime: OK"
+   ],
+   "name": "tests/synthetic/test_cadence_regime.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_cadence_emulate.py",
+   "rc": 0,
+   "wall_s": 7.52,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "test_cadence_emulate: OK"
+   ],
+   "name": "tests/synthetic/test_cadence_emulate.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regime_stratified.py",
+   "rc": 0,
+   "wall_s": 3.41,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_regime_stratified: OK"
+   ],
+   "name": "tests/synthetic/test_regime_stratified.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_run_ingest_select.py",
+   "rc": 0,
+   "wall_s": 0.14,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_run_ingest_select"
+   ],
+   "name": "tests/synthetic/test_run_ingest_select.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_release_journal.py",
+   "rc": 0,
+   "wall_s": 24.84,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "crash scenario: hard-kill path (journal left open, refuse, recover)",
+    "OK test_release_journal"
+   ],
+   "name": "tests/synthetic/test_release_journal.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_replay_master.py",
+   "rc": 0,
+   "wall_s": 12.54,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_replay_master"
+   ],
+   "name": "tests/synthetic/test_replay_master.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m382_wording.py",
+   "rc": 0,
+   "wall_s": 4.36,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m382_wording"
+   ],
+   "name": "tests/synthetic/test_m382_wording.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m399_wording.py",
+   "rc": 0,
+   "wall_s": 1.33,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m399_wording"
+   ],
+   "name": "tests/synthetic/test_m399_wording.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_mc_summed_curves.py",
+   "rc": 0,
+   "wall_s": 2.45,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_mc_summed_curves: 68 leaves equal, peak 574 MB -> 23 MB"
+   ],
+   "name": "tests/synthetic/test_mc_summed_curves.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_day_bootstrap.py",
+   "rc": 0,
+   "wall_s": 9.4,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_day_bootstrap: old 6.52 s, new 0.024 s (275x)"
+   ],
+   "name": "tests/synthetic/test_day_bootstrap.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m492_ols_day_bootstrap.py",
+   "rc": 0,
+   "wall_s": 4.94,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "test_m492_ols_day_bootstrap OK (synthetic max diff 5.12e-13; S1 real design: 4000 draws, max diff 1.02e-12, old 0.37 s, new 0.060 s)"
+   ],
+   "name": "tests/synthetic/test_m492_ols_day_bootstrap.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m493_density_memo.py",
+   "rc": 0,
+   "wall_s": 6.28,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "test_m493_density_memo OK"
+   ],
+   "name": "tests/synthetic/test_m493_density_memo.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m494_block_bootstrap.py",
+   "rc": 0,
+   "wall_s": 3.43,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_m494_block_bootstrap OK (KAT1 0.983, KAT6 1.111, KAT2 1.399 / 1.396, KAT3 0.996, KAT7 bias circular -0.0218 vs released -0.0803)"
+   ],
+   "name": "tests/synthetic/test_m494_block_bootstrap.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m495_rolling_origin.py",
+   "rc": 0,
+   "wall_s": 11.65,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_m495_rolling_origin OK (KAT1 folds 3, KAT2 flagged [1, 2], KAT5 extrapolation [1], KAT4 skipped)"
+   ],
+   "name": "tests/synthetic/test_m495_rolling_origin.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_day_bootstrap_guards.py",
+   "rc": 0,
+   "wall_s": 1.28,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_day_bootstrap_guards"
+   ],
+   "name": "tests/synthetic/test_day_bootstrap_guards.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_odometer_check.py",
+   "rc": 0,
+   "wall_s": 1.25,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_odometer_check"
+   ],
+   "name": "tests/synthetic/test_odometer_check.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_ah_throughput.py",
+   "rc": 0,
+   "wall_s": 4.31,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "matched support on 25 sampled drives, worst |kWh - master| = 4.91e-05",
+    "OK test_ah_throughput"
+   ],
+   "name": "tests/synthetic/test_ah_throughput.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_capacity_basis.py",
+   "rc": 0,
+   "wall_s": 14.04,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "OK test_capacity_basis: B 5.000 Ah/100 CI [4.9991, 5.0], kWh/100 1.750, range [4.6953, 5.0505]"
+   ],
+   "name": "tests/synthetic/test_capacity_basis.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_capacity_tests.py",
+   "rc": 0,
+   "wall_s": 3.99,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "OK test_capacity_tests"
+   ],
+   "name": "tests/synthetic/test_capacity_tests.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_dependence_sensitivity.py",
+   "rc": 0,
+   "wall_s": 5.13,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_dependence_sensitivity: CR1 coverage 0.843 vs CR2 0.983 (nominal 0.95, 12 clusters); wild size 0.083 / power 0.925; week/day width ratio 2.87 (weekly shock) 0.88 (independent days)"
+   ],
+   "name": "tests/synthetic/test_dependence_sensitivity.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m406_wording.py",
+   "rc": 0,
+   "wall_s": 0.23,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m406_wording"
+   ],
+   "name": "tests/synthetic/test_m406_wording.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m408_wording.py",
+   "rc": 0,
+   "wall_s": 0.37,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m408_wording"
+   ],
+   "name": "tests/synthetic/test_m408_wording.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_serial_dependence.py",
+   "rc": 0,
+   "wall_s": 4.76,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_serial_dependence"
+   ],
+   "name": "tests/synthetic/test_serial_dependence.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_thermal_support_ledger.py",
+   "rc": 0,
+   "wall_s": 4.29,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_thermal_support_ledger"
+   ],
+   "name": "tests/synthetic/test_thermal_support_ledger.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m418_wording.py",
+   "rc": 0,
+   "wall_s": 0.28,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m418_wording"
+   ],
+   "name": "tests/synthetic/test_m418_wording.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_stamp_basis.py",
+   "rc": 0,
+   "wall_s": 3.05,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_stamp_basis"
+   ],
+   "name": "tests/synthetic/test_stamp_basis.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_integration_scenarios.py",
+   "rc": 0,
+   "wall_s": 2.07,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_integration_scenarios"
+   ],
+   "name": "tests/synthetic/test_integration_scenarios.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m420_wording.py",
+   "rc": 0,
+   "wall_s": 0.32,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m420_wording"
+   ],
+   "name": "tests/synthetic/test_m420_wording.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m421_wording.py",
+   "rc": 0,
+   "wall_s": 0.63,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m421_wording"
+   ],
+   "name": "tests/synthetic/test_m421_wording.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_ingest_core_order.py",
+   "rc": 0,
+   "wall_s": 1.37,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_ingest_core_order"
+   ],
+   "name": "tests/synthetic/test_ingest_core_order.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_exposure_basis_refresh.py",
+   "rc": 0,
+   "wall_s": 4.77,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_exposure_basis_refresh"
+   ],
+   "name": "tests/synthetic/test_exposure_basis_refresh.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_regen_seasonal_pool.py",
+   "rc": 0,
+   "wall_s": 8.97,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_regen_seasonal_pool"
+   ],
+   "name": "tests/synthetic/test_regen_seasonal_pool.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_fixed_interval_self_transition.py",
+   "rc": 0,
+   "wall_s": 10.23,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "note: frame cache not available (0 of 606 drives): real-corpus comparison skipped",
+    "OK test_fixed_interval_self_transition (42 synthetic + 0 real sequences)"
+   ],
+   "name": "tests/synthetic/test_fixed_interval_self_transition.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_start_event_scan.py",
+   "rc": 0,
+   "wall_s": 8.26,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_start_event_scan (40 synthetic frames, 176 events, 0 real frames)"
+   ],
+   "name": "tests/synthetic/test_start_event_scan.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m410_wording.py",
+   "rc": 0,
+   "wall_s": 0.23,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m410_wording"
+   ],
+   "name": "tests/synthetic/test_m410_wording.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_exposure_frame.py",
+   "rc": 0,
+   "wall_s": 1.42,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_exposure_frame"
+   ],
+   "name": "tests/synthetic/test_exposure_frame.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_exposure_readers.py",
+   "rc": 0,
+   "wall_s": 3.67,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_exposure_readers (12 routed, 14 legacy-by-design)"
+   ],
+   "name": "tests/synthetic/test_exposure_readers.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_m404_wording.py",
+   "rc": 0,
+   "wall_s": 0.23,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_m404_wording"
+   ],
+   "name": "tests/synthetic/test_m404_wording.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_encoding_guard.py",
+   "rc": 0,
+   "wall_s": 4.7,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_encoding_guard (195 un-encoded calls in 74 files; baseline 195)"
+   ],
+   "name": "tests/synthetic/test_encoding_guard.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_eligibility.py",
+   "rc": 0,
+   "wall_s": 3.24,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "test_eligibility: ok"
+   ],
+   "name": "tests/synthetic/test_eligibility.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_ambient_provenance.py",
+   "rc": 0,
+   "wall_s": 1.34,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "PASS all: mean-kind counts equal the counts recomputed from the number of readings ({'trapezoidal': 26, 'endpointPair': 511, 'singleValue': 69})",
+    "PASS all: n = 606, recorded + substituted = n, mixed 0",
+    "PASS warm: mean-kind counts equal the counts recomputed from the number of readings ({'trapezoidal': 19, 'endpointPair': 366, 'singleValue': 38})",
+    "PASS warm: n = 423, recorded + substituted = n, mixed 0",
+    "PASS shoulder: mean-kind counts equal the counts recomputed from the number of readings ({'trapezoidal': 6, 'endpointPair': 133, 'singleValue': 31})",
+    "PASS shoulder: n = 170, recorded + substituted = n, mixed 0",
+    "PASS cold: mean-kind counts equal the counts recomputed from the number of readings ({'trapezoidal': 1, 'endpointPair': 12, 'singleValue': 0})",
+    "PASS cold: n = 13, recorded + substituted = n, mixed 0",
+    "PASS cohorts sum to the corpus (live drive count, not a typed snapshot)",
+    "PASS single readings == nSingleValueLegacy",
+    "PASS every row mk matches its reading count",
+    "PASS definitions present: thermal class, battery vs ambient, aux load (start reading only), scope",
+    "PASS keys named in the definitions exist: batteryVsAmbient, belowAmbient, auxLoadAmbient",
+    "AMBIENT_PROVENANCE FAILS = 0"
+   ],
+   "name": "tests/synthetic/test_ambient_provenance.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_v6_prep_parity.py",
+   "rc": 0,
+   "wall_s": 12.6,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "OK test_v6_prep_parity"
+   ],
+   "name": "tests/synthetic/test_v6_prep_parity.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_undefined_names.py",
+   "rc": 0,
+   "wall_s": 2.55,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_undefined_names (297 scripts)"
+   ],
+   "name": "tests/synthetic/test_undefined_names.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_recon_time_dates.py",
+   "rc": 0,
+   "wall_s": 11.97,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_recon_time_dates (20 parse files, 1 drives)"
+   ],
+   "name": "tests/synthetic/test_recon_time_dates.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_parity_compare.py",
+   "rc": 0,
+   "wall_s": 4.18,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_parity_compare"
+   ],
+   "name": "tests/synthetic/test_parity_compare.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_run_fingerprint.py",
+   "rc": 1,
+   "wall_s": 35.33,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "Traceback (most recent call last):",
+    "  File \"C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\tests\\synthetic\\test_run_fingerprint.py\", line 50, in <module>",
+    "    changed(\"raw/y.csv\", \"new drive\", \"rawListing\", None)",
+    "  File \"C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\tests\\synthetic\\test_run_fingerprint.py\", line 36, in changed",
+    "    assert skip == set() and component in why, (rel, why)",
+    "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "AssertionError: ('raw/y.csv', 'fingerprint equal to the last fully green run (run r1)')"
+   ],
+   "name": "tests/synthetic/test_run_fingerprint.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_fast_time.py",
+   "rc": 0,
+   "wall_s": 22.41,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "  old = pd.to_datetime(s, errors=\"coerce\", format=\"mixed\") if mixed else pd.to_datetime(s, errors=\"coerce\")",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\tests\\synthetic\\test_fast_time.py:14: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.",
+    "  old = pd.to_datetime(s, errors=\"coerce\", format=\"mixed\") if mixed else pd.to_datetime(s, errors=\"coerce\")",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\tests\\synthetic\\test_fast_time.py:21: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.",
+    "  old = pd.to_datetime(ser, errors=\"coerce\", format=\"mixed\") if mixed else pd.to_datetime(ser, errors=\"coerce\")",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\drive_raw_cache.py:131: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.",
+    "  return unwrap_clock(pd.to_datetime(s, errors=\"coerce\", format=\"mixed\") if mixed else pd.to_datetime(s, errors=\"coerce\"))",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\tests\\synthetic\\test_fast_time.py:21: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.",
+    "  old = pd.to_datetime(ser, errors=\"coerce\", format=\"mixed\") if mixed else pd.to_datetime(ser, errors=\"coerce\")",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\drive_raw_cache.py:131: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.",
+    "  return unwrap_clock(pd.to_datetime(s, errors=\"coerce\", format=\"mixed\") if mixed else pd.to_datetime(s, errors=\"coerce\"))",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\tests\\synthetic\\test_fast_time.py:21: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.",
+    "  old = pd.to_datetime(ser, errors=\"coerce\", format=\"mixed\") if mixed else pd.to_datetime(ser, errors=\"coerce\")",
+    "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\tests\\synthetic\\test_fast_time.py:23: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.",
+    "  dt = pd.to_datetime(pd.Series([\"12:00:00.500\", \"12:00:01.250\"]), errors=\"coerce\")"
+   ],
+   "name": "tests/synthetic/test_fast_time.py"
+  },
+  {
+   "cmd": "python tests/synthetic/test_csg_phase_np.py",
+   "rc": 0,
+   "wall_s": 7.38,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "OK test_csg_phase_np (4800 windows, bit-identical incl. signed zeros)"
+   ],
+   "name": "tests/synthetic/test_csg_phase_np.py"
+  },
+  {
+   "cmd": "python tools/fuel_analytics2.py --no-write --limit 3",
+   "rc": 0,
+   "wall_s": 3.52,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "  \"counterLitres\": 0.718,",
+    "  \"integralOverCounter\": -0.0,",
+    "  \"partitionMaxAbsErrL\": 2.7755575615628914e-17",
+    " },",
+    " \"speedRes\": {",
+    "  \"VCM\": 1.0,",
+    "  \"OBD\": null",
+    " },",
+    " \"primary\": {",
+    "  \"stationary\": 0.00763,",
+    "  \"moving\": 0.99237,",
+    "  \"unknown\": 0.0",
+    " },",
+    " \"nCurves\": 3",
+    "}"
+   ],
+   "name": "tools/fuel_analytics2.py"
+  },
+  {
+   "cmd": "python tools/parity_load_drive.py --fuel 20",
+   "rc": 0,
+   "wall_s": 6.76,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "{'files': 20, 'noFuelOrShort': 0, 'mismatches': [], 'nMismatches': 0, 'oldSeconds': 4.29, 'newSeconds': 1.16, 'speedup': 3.7}"
+   ],
+   "name": "tools/parity_load_drive.py"
+  },
+  {
+   "cmd": "node test_gtr_gate.js",
+   "rc": 0,
+   "wall_s": 25.32,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "PASS cold/cold: residual branches present and equal the accounting residuals",
+    "PASS cold/cold: residual branch drawn at the shared px scale (minimum 5 px)",
+    "PASS cold: adjacent non-closure note (not closed, not distributed, f_gen includes 0.5, new raw label)",
+    "PASS cold: no \"repaired\" / \"closed by\" wording in the panel",
+    "PASS compare default Warm+Shoulder (+Cold once it meets the support rule, M465): one column and one Sankey per selected series and the difference table",
+    "PASS compare + All: one column and one Sankey per selected series",
+    "PASS compare reduced selection: one column and one Sankey per selected series, no reveal button",
+    "PASS compare single series: one column, no Warm-Shoulder difference table",
+    "PASS cold: selector present; while below the minimum support it is disabled (no Cold column or sketch can be reached), once above it the Cold mode was rendered and checked in the loop above",
+    "PASS no console errors (real payload)",
+    "PASS balanced guard: patch target found in the built HTML",
+    "PASS balanced guard: closure text shown, no warning",
+    "PASS balanced guard: residual cells read +0/0",
+    "",
+    "GTR GATE: all passed"
+   ],
+   "name": "test_gtr_gate.js"
+  },
+  {
+   "cmd": "node test_fuel_tab.js",
+   "rc": 0,
+   "wall_s": 10.91,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "PASS T2 warm: Cold follows the support rule in the Fuel tab (same state as in the other tabs; selectable once it meets the minimum support)",
+    "PASS T3 warm: SoC-balanced fuel (not cohort-native) carries the All-data badge",
+    "PASS T3 warm: GTR accounting table is cohort-aware (one column per series in Compare)",
+    "PASS T3 warm: cold-start association is cohort-native (no All-data badge)",
+    "PASS T2 compare: selection persists after switching charts -> fuel",
+    "PASS T2 compare: Cold follows the support rule in the Fuel tab (same state as in the other tabs; selectable once it meets the minimum support)",
+    "PASS T3 compare: SoC-balanced fuel (not cohort-native) carries the All-data badge",
+    "PASS T3 compare: GTR accounting table is cohort-aware (one column per series in Compare)",
+    "PASS T3 compare: cold-start association is cohort-native (no All-data badge)",
+    "PASS T5 banner numbers and month rows equal the payload",
+    "PASS T5 banner states logged/app-calculated, model-derived, scenario, association, no fuel cost",
+    "PASS no fuel cost column text anywhere in the dashboard",
+    "PASS no console errors",
+    "",
+    "FUEL TAB: all passed"
+   ],
+   "name": "test_fuel_tab.js"
+  },
+  {
+   "cmd": "node test_regen_axes.js",
+   "rc": 0,
+   "wall_s": 20.07,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "PASS cold: the B6 FAILED badge is shown beside the chart",
+    "PASS cold: the caption names the cohort",
+    "PASS cold: no undefined / NaN artefact and no retired wording",
+    "PASS cold: no contrast note in the single-stratum mode",
+    "PASS cold: \"Both\" carries the not-a-contrast note",
+    "PASS cold: the fast stratum is selectable and bound to its own rows",
+    "PASS cold: the SOC selector lists All SOC, the eight bands and below 40 %",
+    "PASS cold: a single SOC band with the standardized basis falls back to observed with a visible note",
+    "PASS cold: All SOC with the standardized basis falls back to observed with the reason",
+    "PASS cold: speed chart rendered with the drawn bins only (0-10 km/h and >=130 km/h are payload-only)",
+    "PASS cold: the speed axis states the interpolated speed during braking",
+    "PASS cold: zone chart rendered with 10-30 as the first zone",
+    "PASS cold: no undefined / NaN artefact in the zone view",
+    "PASS cold: the type view shows its not-affected note and no artefact",
+    "OK test_regen_axes"
+   ],
+   "name": "test_regen_axes.js"
+  }
+ ],
+ "total_wall_s": 1375.5,
+ "n": 139,
+ "nPass": 136,
+ "failed": [
+  "test_post_step_idempotent",
+  "tests/synthetic/test_plausibility_gate.py",
+  "tests/synthetic/test_run_fingerprint.py"
+ ]
+}

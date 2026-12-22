@@ -1,0 +1,267 @@
+{
+ "source": "summary_arrays.json",
+ "driveMasterMd5": "5556a0c6c8bcde0f6c64b8b9655208ed",
+ "meta": {
+  "totalDrives": 606,
+  "totalKm": 10460.8,
+  "totalHours": 232.6,
+  "loggedDates": 121,
+  "daysSpan": 159,
+  "dateRange": "May 11 – Oct 17, 2026",
+  "gtcSum": 987.4,
+  "fceSum": 493.7,
+  "rfEfcSum": 453.1,
+  "deficitMeanPct": 48.9,
+  "deficitValidN": 112,
+  "odometer": 46930,
+  "grossThroughputKwh": 1790.1
+ },
+ "gtrCorpus": {
+  "generator": 15.9,
+  "tractionGross": 18.29,
+  "fGen": 0.518,
+  "fuelL": 5.64,
+  "fuelChem": 48.39,
+  "etaEng": 0.355,
+  "etaBus": 0.329
+ },
+ "gtrNProduction": 376,
+ "powerFade": {
+  "slopeMohmPerMoTctrl": 0.656,
+  "ci95MohmPerMo": [
+   -0.426,
+   1.837
+  ],
+  "nClean": 274,
+  "rMedianMohm": 130.3
+ },
+ "powerFadeEquivalenceVerdict": "notEstablished",
+ "powerFadeEquivalenceBound": 0.5439,
+ "powerFadeS1": {
+  "slope": 0.6564,
+  "se": 0.5574,
+  "df": 97,
+  "ci90": [
+   -0.2693,
+   1.5821
+  ],
+  "pTOST": 0.5798,
+  "equivalent": false,
+  "nDrives": 274,
+  "nDays": 98,
+  "formula": "y ~ months + T + I + de + dc",
+  "seMaxForEquivalence": 0.3275,
+  "equivalenceAttainable": false
+ },
+ "cellSpreadAuthoritative": {
+  "slope": null,
+  "slopeMvPerMo": null,
+  "ci95": null,
+  "n": null,
+  "nDays": 117,
+  "tost": null,
+  "verdict": null
+ },
+ "cellSpreadKeys": [
+  "ycol",
+  "unit",
+  "nObs",
+  "nDays",
+  "windowMonths",
+  "primaryEstimator",
+  "tostEstimatorBasis",
+  "tostSlopeUsed",
+  "tostSeUsed",
+  "mixedEffects",
+  "clusterRobustOLS",
+  "releasedBoundLabel",
+  "releasedEquivalence",
+  "tostCandidates",
+  "equivalenceBoundStatus",
+  "restingSpreadMedianMv"
+ ],
+ "cellHealthTrendNonAuth": {
+  "olsSlopeMvPerMo": 0.46,
+  "ci95": [
+   0.19,
+   0.72
+  ],
+  "n": 576,
+  "authoritative": false
+ },
+ "windowSpanMonths": 5.1,
+ "socBandStats": {
+  "urban": {
+   "n": 510,
+   "floorMed": 49.0,
+   "ceilMed": 69.0,
+   "floorIqr": [
+    47.0,
+    52.5
+   ],
+   "ceilIqr": [
+    65.0,
+    73.5
+   ]
+  },
+  "mixed": {
+   "n": 33,
+   "floorMed": 48.5,
+   "ceilMed": 74.5,
+   "floorIqr": [
+    46.5,
+    51.5
+   ],
+   "ceilIqr": [
+    73.0,
+    76.0
+   ]
+  },
+  "mixed_highway": {
+   "n": 37,
+   "floorMed": 50.8,
+   "ceilMed": 77.0,
+   "floorIqr": [
+    47.4,
+    55.1
+   ],
+   "ceilIqr": [
+    74.9,
+    80.0
+   ]
+  },
+  "highway": {
+   "n": 23,
+   "floorMed": 55.8,
+   "ceilMed": 78.0,
+   "floorIqr": [
+    50.1,
+    58.5
+   ],
+   "ceilIqr": [
+    76.0,
+    80.0
+   ]
+  },
+  "city": {
+   "n": 510,
+   "floorMed": 49.0,
+   "ceilMed": 69.0,
+   "floorIqr": [
+    47.0,
+    52.5
+   ],
+   "ceilIqr": [
+    65.0,
+    73.5
+   ]
+  }
+ },
+ "stationaryVsHighwayContrast": [
+  {
+   "socBin": 60.0,
+   "stationaryProb": 0.00046,
+   "highwayProb": 0.12092,
+   "ratio": 262.9
+  },
+  {
+   "socBin": 55.0,
+   "stationaryProb": 0.00089,
+   "highwayProb": 0.13529,
+   "ratio": 152.0
+  },
+  {
+   "socBin": 65.0,
+   "stationaryProb": 0.00121,
+   "highwayProb": 0.04896,
+   "ratio": 40.5
+  },
+  {
+   "socBin": 80.0,
+   "stationaryProb": 0.03072,
+   "highwayProb": 0.44186,
+   "ratio": 14.4
+  },
+  {
+   "socBin": 75.0,
+   "stationaryProb": 0.00552,
+   "highwayProb": 0.02476,
+   "ratio": 4.5
+  }
+ ],
+ "evTraction": {
+  "evPctDistance": 34.9,
+  "evPctTime": 56.4,
+  "nValid": 510
+ },
+ "loggerCadenceCounts": {
+  "fast": 179,
+  "slow": 415,
+  "null": 12
+ },
+ "regenDisplayV2Label": "cadence-stratified native apparent battery-side KE recovery (assumed masses), resolution-conditional; fast-polled and slow-polled drives are not comparable; not a correction of the legacy values",
+ "regenDisplayV2Reading": "Native v2 apparent KE recovery (ratio of sums over engine-off deceleration intervals, assumed class masses, 300 rpm engine-off proxy) for each polling stratum separately. A level depends on the logger's sampling resolution; the resolution bracket b_nat is the largest change of the cell value when the drives of the stratum are thinned (fast-polled by 2 and 3, slow-polled by 2). The day-clustered interval, the assumed-mass range, the resolution bracket and the plateau convention range are separate and are never combined. The two strata differ in date, season and temperature and are not contrasted; the fast-versus-slow comparison of M442 (G2) is not testable and the paired-cadence protocol PCL-1 was not run. Observed uses the actual SOC mix; SOC-standardized uses one common reference mix over the stated common-support bands and adjusts for SOC composition only.",
+ "rollingOriginKeys": [
+  "milestone",
+  "spec",
+  "specSha256",
+  "result",
+  "resultSha256",
+  "scriptSha256",
+  "masterMd5",
+  "bootstrap",
+  "geometry",
+  "fidelityM428",
+  "fits",
+  "label",
+  "thresholds",
+  "reading",
+  "start",
+  "stop"
+ ],
+ "rollingOriginVerdict": null,
+ "cycleLifeThresholdVerified": false,
+ "capacityBasisAhPer100": {
+  "point": 4.8926,
+  "bootstrapCI95": [
+   4.8,
+   4.993
+  ],
+  "nDrawsUsed": 4000,
+  "methodRange": [
+   4.6355,
+   5.3836
+  ],
+  "methodRangeEntries": {
+   "B_primary": 4.8926,
+   "B_reverse": 5.3836,
+   "A_segments": 4.6355,
+   "B_gap3s": 4.8674,
+   "B_zoh": 4.9,
+   "B_fast_regime": 4.7725,
+   "B_slow_regime": 4.9401,
+   "W5": 4.9798,
+   "W10": 4.9322,
+   "W15": 4.9116,
+   "whole_drive": 4.6938,
+   "W10_discharge_only": 5.1788,
+   "W10_charge_only": 5.1974,
+   "W10_lag_minus2s": 4.9375,
+   "W10_lag_plus2s": 4.8705,
+   "W10_literal": 4.9434,
+   "W10_literal_lag_minus2s": 4.6651,
+   "W10_literal_lag_plus2s": 5.1832
+  },
+  "uncertaintyIncluded": [
+   "day-to-day sampling variation within the specified logged-signal model (bootstrapCI95)"
+  ],
+  "uncertaintyOmitted": [
+   "BMS SoC semantics and any remapping",
+   "current-sensor gain and offset calibration",
+   "logging-time skew between channels (lag is a scenario, not a CI)",
+   "voltage-model, quantization and integration-policy effects beyond the listed method-range entries"
+  ],
+  "reporting": "bootstrapCI95 and methodRange are separate; the range is a min-max over a fixed list, not a confidence interval; they are never merged"
+ },
+ "crossVehicleNAux": 9
+}

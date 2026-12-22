@@ -1,0 +1,71 @@
+{
+ "stream": "cadence",
+ "prefix": "CD-",
+ "workCopy": "C:\\Users\\ANDRII~1\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\work",
+ "driveMasterMd5": "5556a0c6c8bcde0f6c64b8b9655208ed",
+ "cadenceRegimeCsvMd5": "a78e6a488e5c9370adaf05bfb5ea907c",
+ "python": "3.12.10",
+ "numpy": "2.4.4",
+ "pandas": "3.0.2",
+ "scipy": "1.17.1",
+ "sklearn": "1.8.0",
+ "statsmodels": "0.15.0",
+ "seeds": {
+  "bootstrap": 42,
+  "nBoot": 4000,
+  "drop30": "per drive int(last 8 digits of file key)",
+  "m393_emulation": "pool rng(7), drive rng(n*100003), as analyses/M393_resistance_cadence.py"
+ },
+ "tolerances": {
+  "spread_pair_s": 0.3,
+  "spread_I_s": 1.5,
+  "vreg_V_soc_s": 1.5,
+  "interp_bracket_max_s": 2.5,
+  "tol0.1_variant": [
+   0.1,
+   0.3
+  ],
+  "skew_injection_s": [
+   0.3,
+   -0.3
+  ],
+  "steady_dI_A": 10,
+  "loaded_A": 50,
+  "gaps": "60 s removed every 300 s",
+  "dec": "keep every k-th poll cycle, cycle = time-nearest HV-current sample",
+  "quant": "I to 1 A, V to 0.1 V"
+ },
+ "vregRules": {
+  "min_n": 300,
+  "min_I_p95_A": 40,
+  "rest_A": 5,
+  "R_window_ohm": [
+   0,
+   0.5
+  ],
+  "estimator": "sklearn HuberRegressor(epsilon=1.35,max_iter=500) V ~ soc + Id"
+ },
+ "outputs": {
+  "cd_m393_emulation_skew.json": "8ed054f36632f026209506a745d884809281df9b496b51bd2b9f32dd117a479f",
+  "cd_perturbation_effects.json": "339e508b1a475a0cbd4035827f15e24a68fde448275325eced67be092aed4116",
+  "cd_raw_metrics.csv": "f5ba88d79022e228a125bcddf06e849cec2509ae829235dcc89b248a3b0df188",
+  "cd_raw_spread_bands.csv": "e9f8364e65882cd54fd98b8d25e4d7538648a7ebb382deea96da95f15c7fd95d",
+  "cd_step_vs_slope.json": "8d29b7ab84a3b4a84d9f3320b2d6fde7848a00574b7ec0ef63caf9e792a2cb66",
+  "cd_timing_inventory.csv": "f9c80831791c6f68607bcd61cf939d1a4864eeaf2073967b91555fce1fca29ff",
+  "cd_timing_inventory_enriched.csv": "86fbc3a85e54e969fd7e27c4ff341fc82ccaafdffd33a44d8ae4828f760756c2",
+  "cd_timing_summary.json": "36a4bbaf46ea242640b31d25d1a3bd3385002acb2b7f2d900f0be4796edb5d54",
+  "cd_trend_cellspread.json": "0f68e67043fa367b55393721fbb1fc4ce6f7a1f2fdad301b38753730991fd2d6",
+  "cd_trend_supplement.json": "25e9f13dd7d14d8cb969b302e811f148675fa8bde499ffb03e5bf1b627ced601",
+  "cd_trend_vreg.json": "c50b53109dbdc46d1f6b2cd8428f98db2181c5ecee808a38a214b6435eda813a"
+ },
+ "scripts": [
+  "cd_m393_emulation_skew.py",
+  "cd_perturbation_effects.py",
+  "cd_raw_metrics.py",
+  "cd_raw_spread_bands.py",
+  "cd_step_vs_slope.py",
+  "cd_timing_inventory.py",
+  "cd_trend_confounding.py",
+  "cd_trend_supplement.py"
+ ]
+}

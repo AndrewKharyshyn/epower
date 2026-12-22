@@ -1,0 +1,674 @@
+{
+ "ycol": "cell_spread_loaded_p95_mv",
+ "model": "y ~ months + T + I, OLS, CR1 day-cluster, t(G-1); independent re-implementation (numpy)",
+ "seed": 42,
+ "nBoot": 4000,
+ "released_reproduction": {
+  "slope": 0.5239,
+  "se": 0.13,
+  "ci95": [
+   0.2665,
+   0.7814
+  ],
+  "n": 576,
+  "nDays": 117,
+  "G": 117,
+  "ciExcludesZero": true
+ },
+ "era_counts": [
+  {
+   "era": "E1_slow_fine",
+   "n": 219,
+   "nDays": 54,
+   "yMedian": 23.0,
+   "TMedian": 32.5,
+   "IMedian": 126.5,
+   "first": "2026-05-15",
+   "last": "2026-08-13"
+  },
+  {
+   "era": "E2_fast_fine",
+   "n": 52,
+   "nDays": 13,
+   "yMedian": 22.0,
+   "TMedian": 32.3,
+   "IMedian": 135.55,
+   "first": "2026-08-14",
+   "last": "2026-08-28"
+  },
+  {
+   "era": "E3_fast_int",
+   "n": 50,
+   "nDays": 9,
+   "yMedian": 21.4,
+   "TMedian": 28.3,
+   "IMedian": 105.0,
+   "first": "2026-08-29",
+   "last": "2026-09-06"
+  },
+  {
+   "era": "E4_slow_int",
+   "n": 146,
+   "nDays": 24,
+   "yMedian": 21.15,
+   "TMedian": 22.3,
+   "IMedian": 77.5,
+   "first": "2026-09-07",
+   "last": "2026-09-30"
+  },
+  {
+   "era": "E5_fast_fine",
+   "n": 109,
+   "nDays": 17,
+   "yMedian": 24.1,
+   "TMedian": 23.6,
+   "IMedian": 90.6,
+   "first": "2026-10-01",
+   "last": "2026-10-17"
+  }
+ ],
+ "uncertainty": {
+  "iid_OLS": {
+   "slope": 0.5239,
+   "se": 0.1209,
+   "ci95": [
+    0.2864,
+    0.7614
+   ]
+  },
+  "cr1_day": {
+   "slope": 0.5239,
+   "se": 0.13,
+   "ci95": [
+    0.2665,
+    0.7814
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "cr1_week": {
+   "slope": 0.5239,
+   "se": 0.1887,
+   "ci95": [
+    0.1325,
+    0.9153
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 23,
+   "ciExcludesZero": true
+  },
+  "cr1_calmonth": {
+   "slope": 0.5239,
+   "se": 0.2493,
+   "ci95": [
+    -0.117,
+    1.1648
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 6,
+   "ciExcludesZero": false
+  },
+  "pairs_boot_day": {
+   "ci95": [
+    0.2545,
+    0.7873
+   ],
+   "nBlocks": 117,
+   "nDraws": 4000
+  },
+  "pairs_boot_week": {
+   "ci95": [
+    0.0722,
+    0.9116
+   ],
+   "nBlocks": 23,
+   "nDraws": 4000
+  },
+  "moving_block_7obsdays": {
+   "L_days": 7,
+   "ci95": [
+    0.0559,
+    0.8876
+   ]
+  },
+  "moving_block_14obsdays": {
+   "L_days": 14,
+   "ci95": [
+    -0.0663,
+    0.9152
+   ]
+  },
+  "hac_daily_L3": {
+   "L": 3,
+   "nDays": 117,
+   "slope": 0.4867,
+   "se": 0.2013,
+   "ci95": [
+    0.0879,
+    0.8854
+   ]
+  },
+  "hac_daily_L7": {
+   "L": 7,
+   "nDays": 117,
+   "slope": 0.4867,
+   "se": 0.2335,
+   "ci95": [
+    0.0241,
+    0.9492
+   ]
+  },
+  "hac_daily_L14": {
+   "L": 14,
+   "nDays": 117,
+   "slope": 0.4867,
+   "se": 0.2633,
+   "ci95": [
+    -0.0349,
+    1.0082
+   ]
+  }
+ },
+ "confounding": {
+  "plus_fast": {
+   "slope": 0.5736,
+   "se": 0.1376,
+   "ci95": [
+    0.3011,
+    0.846
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_int1A": {
+   "slope": 0.6074,
+   "se": 0.1354,
+   "ci95": [
+    0.3392,
+    0.8756
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_fast_int1A": {
+   "slope": 0.704,
+   "se": 0.1629,
+   "ci95": [
+    0.3814,
+    1.0266
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_era_dummies": {
+   "slope": 0.0271,
+   "se": 0.3243,
+   "ci95": [
+    -0.6152,
+    0.6693
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": false
+  },
+  "plus_Iperiod": {
+   "slope": 0.5503,
+   "se": 0.1371,
+   "ci95": [
+    0.2788,
+    0.8219
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_Iperiod_coverage": {
+   "slope": 0.5566,
+   "se": 0.1373,
+   "ci95": [
+    0.2846,
+    0.8285
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_log_nloaded": {
+   "slope": 0.5096,
+   "se": 0.1291,
+   "ci95": [
+    0.2539,
+    0.7652
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_pairgap": {
+   "slope": 0.5213,
+   "se": 0.131,
+   "ci95": [
+    0.2619,
+    0.7806
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_rf_socmean_wtd_pct": {
+   "slope": 0.478,
+   "se": 0.1274,
+   "ci95": [
+    0.2257,
+    0.7303
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_pct_highway": {
+   "slope": 0.562,
+   "se": 0.1188,
+   "ci95": [
+    0.3266,
+    0.7974
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_speed_mean": {
+   "slope": 0.5594,
+   "se": 0.119,
+   "ci95": [
+    0.3237,
+    0.7952
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_duration_s": {
+   "slope": 0.5622,
+   "se": 0.1212,
+   "ci95": [
+    0.3221,
+    0.8024
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_soc_min": {
+   "slope": 0.4266,
+   "se": 0.1184,
+   "ci95": [
+    0.1922,
+    0.661
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_T_pack_mean_max": {
+   "slope": 0.5146,
+   "se": 0.1293,
+   "ci95": [
+    0.2585,
+    0.7707
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_peak_discharge_kw": {
+   "slope": 0.5429,
+   "se": 0.1277,
+   "ci95": [
+    0.29,
+    0.7959
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_engine_on_pct": {
+   "slope": 0.5801,
+   "se": 0.1224,
+   "ci95": [
+    0.3377,
+    0.8225
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_soc_route_duration": {
+   "slope": 0.5237,
+   "se": 0.1182,
+   "ci95": [
+    0.2897,
+    0.7578
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "plus_soc_route_duration_eras": {
+   "slope": 0.0599,
+   "se": 0.287,
+   "ci95": [
+    -0.5086,
+    0.6283
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": false
+  },
+  "T_only": {
+   "slope": 0.4287,
+   "se": 0.1723,
+   "ci95": [
+    0.0876,
+    0.7699
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "no_covariates": {
+   "slope": 0.1073,
+   "se": 0.1917,
+   "ci95": [
+    -0.2723,
+    0.487
+   ],
+   "n": 576,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": false
+  }
+ },
+ "within_era": {
+  "E1_slow_fine": {
+   "slope": -0.3092,
+   "se": 0.3061,
+   "ci95": [
+    -0.9231,
+    0.3048
+   ],
+   "n": 219,
+   "nDays": 54,
+   "G": 54,
+   "ciExcludesZero": false
+  },
+  "E2_fast_fine": {
+   "slope": -4.6501,
+   "se": 2.7918,
+   "ci95": [
+    -10.733,
+    1.4328
+   ],
+   "n": 52,
+   "nDays": 13,
+   "G": 13,
+   "ciExcludesZero": false
+  },
+  "E4_slow_int": {
+   "slope": 2.0318,
+   "se": 1.6082,
+   "ci95": [
+    -1.295,
+    5.3586
+   ],
+   "n": 146,
+   "nDays": 24,
+   "G": 24,
+   "ciExcludesZero": false
+  },
+  "E5_fast_fine": {
+   "slope": 5.0946,
+   "se": 2.1401,
+   "ci95": [
+    0.5578,
+    9.6314
+   ],
+   "n": 109,
+   "nDays": 17,
+   "G": 17,
+   "ciExcludesZero": true
+  },
+  "slow_regime_only": {
+   "slope": 0.4687,
+   "se": 0.1385,
+   "ci95": [
+    0.1933,
+    0.7442
+   ],
+   "n": 407,
+   "nDays": 85,
+   "G": 85,
+   "ciExcludesZero": true
+  },
+  "fast_regime_only": {
+   "slope": 2.77,
+   "se": 2.4201,
+   "ci95": [
+    -2.1431,
+    7.683
+   ],
+   "n": 169,
+   "nDays": 36,
+   "G": 36,
+   "ciExcludesZero": false
+  },
+  "fine_current_only": {
+   "slope": 0.6167,
+   "se": 0.1355,
+   "ci95": [
+    0.3476,
+    0.8857
+   ],
+   "n": 391,
+   "nDays": 92,
+   "G": 92,
+   "ciExcludesZero": true
+  }
+ },
+ "influence": {
+  "leave_one_day_out": {
+   "nLeft": 117,
+   "slopeMin": 0.4524,
+   "slopeMax": 0.5603,
+   "ciLowMin": 0.2182,
+   "nCiLowLE0": 0,
+   "mostInfluential": [
+    "2026-10-17",
+    "2026-06-09",
+    "2026-08-30"
+   ]
+  },
+  "leave_one_week_out": {
+   "nLeft": 23,
+   "slopeMin": 0.3471,
+   "slopeMax": 0.5932,
+   "ciLowMin": 0.1028,
+   "nCiLowLE0": 0,
+   "mostInfluential": [
+    "2026-W42",
+    "2026-W24",
+    "2026-W41"
+   ]
+  },
+  "leave_one_calmonth_out": {
+   "nLeft": 6,
+   "slopeMin": 0.1594,
+   "slopeMax": 0.661,
+   "ciLowMin": -0.1299,
+   "nCiLowLE0": 1,
+   "mostInfluential": [
+    "2026-10",
+    "2026-09",
+    "2026-06"
+   ]
+  },
+  "drop_first_cal_month": {
+   "slope": 0.5868,
+   "se": 0.1706,
+   "ci95": [
+    0.2487,
+    0.9249
+   ],
+   "n": 549,
+   "nDays": 111,
+   "G": 111,
+   "ciExcludesZero": true
+  },
+  "drop_last_cal_month": {
+   "slope": 0.1594,
+   "se": 0.1458,
+   "ci95": [
+    -0.1299,
+    0.4486
+   ],
+   "n": 467,
+   "nDays": 100,
+   "G": 100,
+   "ciExcludesZero": false
+  },
+  "drop_May": {
+   "slope": 0.5868,
+   "se": 0.1706,
+   "ci95": [
+    0.2487,
+    0.9249
+   ],
+   "n": 549,
+   "nDays": 111,
+   "G": 111,
+   "ciExcludesZero": true
+  },
+  "to_2026-08-13": {
+   "slope": -0.3092,
+   "se": 0.3061,
+   "ci95": [
+    -0.9231,
+    0.3048
+   ],
+   "n": 219,
+   "nDays": 54,
+   "G": 54,
+   "ciExcludesZero": false
+  },
+  "from_2026-06-01": {
+   "slope": 0.5868,
+   "se": 0.1706,
+   "ci95": [
+    0.2487,
+    0.9249
+   ],
+   "n": 549,
+   "nDays": 111,
+   "G": 111,
+   "ciExcludesZero": true
+  }
+ },
+ "eligibility": {
+  "all_rows_no_exclusion": {
+   "slope": 0.5221,
+   "se": 0.1299,
+   "ci95": [
+    0.2647,
+    0.7794
+   ],
+   "n": 577,
+   "nDays": 117,
+   "G": 117,
+   "ciExcludesZero": true
+  },
+  "n_loaded_ge20": {
+   "slope": 0.5714,
+   "se": 0.1498,
+   "ci95": [
+    0.2746,
+    0.8682
+   ],
+   "n": 456,
+   "nDays": 115,
+   "G": 115,
+   "ciExcludesZero": true
+  },
+  "n_loaded_ge50": {
+   "slope": 0.4572,
+   "se": 0.1908,
+   "ci95": [
+    0.0786,
+    0.8358
+   ],
+   "n": 269,
+   "nDays": 100,
+   "G": 100,
+   "ciExcludesZero": true
+  },
+  "n_loaded_ge100": {
+   "slope": 0.4437,
+   "se": 0.2202,
+   "ci95": [
+    0.0051,
+    0.8823
+   ],
+   "n": 186,
+   "nDays": 76,
+   "G": 76,
+   "ciExcludesZero": true
+  },
+  "n_loaded_ge200": {
+   "slope": 0.3576,
+   "se": 0.2643,
+   "ci95": [
+    -0.1721,
+    0.8873
+   ],
+   "n": 115,
+   "nDays": 56,
+   "G": 56,
+   "ciExcludesZero": false
+  }
+ },
+ "day_mean_regression_week_cluster": {
+  "slope": 0.4867,
+  "se": 0.2231,
+  "ci95": [
+   0.0241,
+   0.9493
+  ],
+  "nDays": 117,
+  "nWeeks": 23
+ }
+}

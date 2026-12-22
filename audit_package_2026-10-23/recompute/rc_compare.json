@@ -1,0 +1,636 @@
+{
+ "duration_s": {
+  "tol": 0.050001000000000004,
+  "tolBasis": "1 dp",
+  "nBoth": 606,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.05000000000563887,
+  "masterSum": 837484.0,
+  "rcSum": 837485.0080000001,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "odo_start": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 606,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 4,
+  "maxAbsDiff": 0.1000000000003638,
+  "masterSum": 3824943.0999999996,
+  "rcSum": 3824943.0999999996,
+  "nullMismatchFiles": [],
+  "overTolFiles": [
+   "20260902_201704.csv",
+   "20260916_074937.csv",
+   "20260926_134737.csv",
+   "20260926_180840.csv"
+  ]
+ },
+ "odo_end": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 606,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 5,
+  "maxAbsDiff": 0.1000000000003638,
+  "masterSum": 3835401.0,
+  "rcSum": 3835400.9,
+  "nullMismatchFiles": [],
+  "overTolFiles": [
+   "20260902_075316.csv",
+   "20260913_171106.csv",
+   "20260916_073539.csv",
+   "20260926_130540.csv",
+   "20260926_175723.csv"
+  ]
+ },
+ "distance_km": {
+  "tol": 0.0050000010000000004,
+  "tolBasis": "2 dp of rounded endpoints",
+  "nBoth": 606,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 10,
+  "maxAbsDiff": 2.94,
+  "masterSum": 10460.84,
+  "rcSum": 10457.8,
+  "nullMismatchFiles": [],
+  "overTolFiles": [
+   "20260902_075316.csv",
+   "20260902_201704.csv",
+   "20260906_122920.csv",
+   "20260913_171106.csv",
+   "20260916_073539.csv",
+   "20260916_074937.csv",
+   "20260926_130540.csv",
+   "20260926_134737.csv",
+   "20260926_175723.csv",
+   "20260926_180840.csv"
+  ]
+ },
+ "n_I_samples": {
+  "tol": 0,
+  "tolBasis": "count",
+  "nBoth": 606,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.0,
+  "masterSum": 671008.0,
+  "rcSum": 671008.0,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "gross_discharge_kwh": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 4.9983295598465816e-05,
+  "masterSum": 867.7008000000001,
+  "rcSum": 867.7002129415853,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "gross_charge_kwh": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 4.994031671573529e-05,
+  "masterSum": 922.3599999999999,
+  "rcSum": 922.3604511117616,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "gross_throughput_kwh": {
+  "tol": 0.00010000100000000001,
+  "tolBasis": "sum of two 4-dp roundings",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 9.72361586923931e-05,
+  "masterSum": 1790.0607999999997,
+  "rcSum": 1790.060664053347,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "net_draw_kwh": {
+  "tol": 0.00010000100000000001,
+  "tolBasis": "difference of two 4-dp roundings",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 9.850379067349868e-05,
+  "masterSum": -54.6592,
+  "rcSum": -54.660238170176285,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "n_sign_crossings": {
+  "tol": 0,
+  "tolBasis": "count",
+  "nBoth": 592,
+  "nNullPatternMismatch": 2,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.0,
+  "masterSum": 96986.0,
+  "rcSum": 96986.0,
+  "nullMismatchFiles": [
+   "20260813_145651.csv",
+   "20260813_150341.csv"
+  ],
+  "overTolFiles": []
+ },
+ "integr_time_h": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 4.999999999999449e-05,
+  "masterSum": 223.5824,
+  "rcSum": 223.58306888888887,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "V_pack_median": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.05000000000001137,
+  "masterSum": 212773.59999999998,
+  "rcSum": 212773.445,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "peak_discharge_kw": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.04999999999999716,
+  "masterSum": 21795.2,
+  "rcSum": 21795.726156499986,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "peak_charge_kw": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.04990000000000805,
+  "masterSum": -23802.3,
+  "rcSum": -23801.93840250001,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "peak_I_discharge": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.05000000000001137,
+  "masterSum": 62840.4,
+  "rcSum": 62847.899999999965,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "peak_I_charge": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.05000000000001137,
+  "masterSum": -63401.200000000004,
+  "rcSum": -63392.95000000003,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "charge_eng_on_kwh": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 4.996047393068803e-05,
+  "masterSum": 610.7203,
+  "rcSum": 610.719991672283,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "charge_eng_off_kwh": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 4.9930071686965505e-05,
+  "masterSum": 311.6411,
+  "rcSum": 311.64045943947855,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "charge_pure_regen_kwh": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 4.994274122283038e-05,
+  "masterSum": 253.0058,
+  "rcSum": 253.00673595130257,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "charge_dual_kwh": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 2,
+  "maxAbsDiff": 0.0015113451983694848,
+  "masterSum": 201.628,
+  "rcSum": 201.62879308082555,
+  "nullMismatchFiles": [],
+  "overTolFiles": [
+   "20260627_175120.csv",
+   "20261013_074234.csv"
+  ]
+ },
+ "charge_eng_only_kwh": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 2,
+  "maxAbsDiff": 0.0015233161391901007,
+  "masterSum": 409.0905,
+  "rcSum": 409.09119859145744,
+  "nullMismatchFiles": [],
+  "overTolFiles": [
+   "20260627_175120.csv",
+   "20261013_074234.csv"
+  ]
+ },
+ "charge_lowtq_engoff_kwh": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 4.996674241460053e-05,
+  "masterSum": 58.63419999999999,
+  "rcSum": 58.63372348817597,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "soc_start": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 604,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.0,
+  "masterSum": 36357.5,
+  "rcSum": 36357.5,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "soc_end": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 604,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.0,
+  "masterSum": 37524.5,
+  "rcSum": 37524.5,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "soc_min": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 604,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.0,
+  "masterSum": 30705.0,
+  "rcSum": 30705.0,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "soc_max": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 604,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.0,
+  "masterSum": 42624.5,
+  "rcSum": 42624.5,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "soc_delta_kwh": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 592,
+  "nNullPatternMismatch": 12,
+  "nOverTol": 0,
+  "maxAbsDiff": 1.1102230246251565e-16,
+  "masterSum": -23.561999999999998,
+  "rcSum": -23.562,
+  "nullMismatchFiles": [
+   "20260511_185709.csv",
+   "20260512_111617.csv",
+   "20260512_195020.csv",
+   "20260512_215542.csv",
+   "20260513_180335.csv",
+   "20260513_224232.csv",
+   "20260514_080426.csv",
+   "20260514_093059.csv",
+   "20260514_094436.csv",
+   "20260515_074031.csv",
+   "20260813_145651.csv",
+   "20260813_150341.csv"
+  ],
+  "overTolFiles": []
+ },
+ "energy_residual_kwh": {
+  "tol": 0.00015000099999999998,
+  "tolBasis": "4 dp of a value built from 4-dp inputs",
+  "nBoth": 592,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 9.850379067349868e-05,
+  "masterSum": -31.0972,
+  "rcSum": -31.098238170176277,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "rf_efc": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 604,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 1.7763568394002505e-15,
+  "masterSum": 453.06,
+  "rcSum": 453.06,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "rf_efc_f05": {
+  "tol": 5.0001000000000005e-05,
+  "tolBasis": "4 dp",
+  "nBoth": 604,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 1.7763568394002505e-15,
+  "masterSum": 506.58,
+  "rcSum": 506.58000000000004,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "rf_n_cycles": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 604,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.0,
+  "masterSum": 11038.0,
+  "rcSum": 11038.0,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "stationary_pct": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 606,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.0,
+  "masterSum": 12486.4,
+  "rcSum": 12486.4,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "engine_on_pct": {
+  "tol": 0.050000001,
+  "tolBasis": "1 dp",
+  "nBoth": 606,
+  "nNullPatternMismatch": 0,
+  "nOverTol": 0,
+  "maxAbsDiff": 0.0,
+  "masterSum": 19421.699999999997,
+  "rcSum": 19421.699999999997,
+  "nullMismatchFiles": [],
+  "overTolFiles": []
+ },
+ "speed_source": {
+  "nEqual": 606,
+  "nDiffer": 0,
+  "files": []
+ },
+ "_internalConsistency": {
+  "gtc_eq_thr_over_2p1": 0,
+  "fce_eq_thr_over_4p2": 0,
+  "net_draw_per100km_rebuild_overTol": 0,
+  "offset2p_values": [
+   -0.387
+  ],
+  "offset_2p_kwh_removed_overTol": 12,
+  "net_draw_kwh_corr2p_overTol": 0,
+  "residual_eq_net_minus_socdelta_overTol": 0,
+  "socdelta_eq_dsoc_x_2p1_overTol": 0,
+  "charge_split_sum_eq_gross_charge_overTol": 0,
+  "charge_4way_sum_eq_gross_charge_overTol": 0,
+  "cap_ah_est_eq_2100_over_Vmed_overTol": 0
+ },
+ "ahSidecar": {
+  "ah_discharge": {
+   "nBoth": 592,
+   "nNullMismatch": 0,
+   "maxAbsDiff": 4.972395757363302e-07,
+   "nOver_1e-5": 0,
+   "sidecarSum": 2436.325429,
+   "rcSum": 2436.3254309695117
+  },
+  "ah_charge": {
+   "nBoth": 592,
+   "nNullMismatch": 0,
+   "maxAbsDiff": 4.999569602759379e-07,
+   "nOver_1e-5": 0,
+   "sidecarSum": 2500.743892,
+   "rcSum": 2500.743892018138
+  },
+  "ah_throughput": {
+   "nBoth": 592,
+   "nNullMismatch": 0,
+   "maxAbsDiff": 4.99702231815391e-07,
+   "nOver_1e-5": 0,
+   "sidecarSum": 4937.069321999999,
+   "rcSum": 4937.06932298765
+  },
+  "ah_net": {
+   "nBoth": 592,
+   "nNullMismatch": 0,
+   "maxAbsDiff": 5.000011815692318e-07,
+   "nOver_1e-5": 0,
+   "sidecarSum": -64.418465,
+   "rcSum": -64.4184610486266
+  }
+ },
+ "fuel": {
+  "nTrips": 346,
+  "V_cnt_maxAbsDiff": 4.9576051935673604e-05,
+  "V_cnt_nOver_5e-5": 0,
+  "V_int_maxAbsDiff_vs_rc_zohright": 4.981944445348052e-05,
+  "V_int_nOver_5e-4": 0,
+  "sum_V_cnt_payload": 209.93249999999998,
+  "sum_V_cnt_rc": 209.93262020260806,
+  "sum_V_int_payload": 210.1009,
+  "sum_rate_int_rc_zohright": 210.10032313151777,
+  "sum_rate_int_rc_trap": 210.0688275618025,
+  "fuelStates_all_litres": 210.083,
+  "nRcCounterAvailable_allCanonical": 380,
+  "rcCounterPositive_allCanonical": 347,
+  "worstVcnt": [
+   {
+    "file": "20261010_140942.csv",
+    "payload": 0.4955,
+    "rc": 0.4954504239480643
+   },
+   {
+    "file": "20261009_203610.csv",
+    "payload": 1.1572,
+    "rc": 1.15724902208602
+   },
+   {
+    "file": "20261013_074234.csv",
+    "payload": 0.4324,
+    "rc": 0.4324487091037099
+   },
+   {
+    "file": "20261003_163903.csv",
+    "payload": 0.1069,
+    "rc": 0.1068518782727726
+   },
+   {
+    "file": "20261017_114533.csv",
+    "payload": 0.4262,
+    "rc": 0.4262480434071463
+   }
+  ],
+  "recon": {
+   "nRows": 378,
+   "nCompared": 378,
+   "sum_L_recon_from_L100xkm": 209.96265280000003,
+   "sum_counter_rc": 210.00492349802016,
+   "sum_rateint_rc": 210.17262782703963,
+   "medianRelDiff_recon_vs_counter": -0.0002321016108920297,
+   "medianRelDiff_recon_vs_rateint": -0.0003205702461181036,
+   "distance_recon_vs_master_nDiff": 0
+  }
+ },
+ "aggregates": {
+  "totalKm": {
+   "payload": 10460.8,
+   "rc": 10457.8,
+   "master": 10460.8,
+   "absDiff": 3.0
+  },
+  "totalHours": {
+   "payload": 232.6,
+   "rc": 232.6,
+   "absDiff": 0.0
+  },
+  "grossThroughputKwh": {
+   "payload": 1790.1,
+   "rc": 1790.1,
+   "absDiff": 0.0
+  },
+  "mc.grossDischargeKwh": {
+   "payload": 867.7,
+   "rc": 867.7,
+   "absDiff": 0.0
+  },
+  "mc.grossChargeKwh": {
+   "payload": 922.36,
+   "rc": 922.36,
+   "absDiff": 0.0
+  },
+  "mc.grossDischargeAh": {
+   "payload": 2436.3,
+   "rc": 2436.3,
+   "absDiff": 0.0
+  },
+  "mc.grossChargeAh": {
+   "payload": 2500.7,
+   "rc": 2500.7,
+   "absDiff": 0.0
+  },
+  "gtcSum(rated5Ah: Ah_thr/5)": {
+   "payload": 987.4,
+   "rc": 987.4,
+   "absDiff": 0.0
+  },
+  "fceSum(rated5Ah: Ah_thr/10)": {
+   "payload": 493.7,
+   "rc": 493.7,
+   "absDiff": 0.0
+  },
+  "mc.efcStandard(Ah_dis/5)": {
+   "payload": 487.3,
+   "rc": 487.3,
+   "absDiff": 0.0
+  },
+  "legacy gtc sum (kWh_thr/2.1) [master column]": {
+   "payload_meta_gtcSum": 987.4,
+   "rc": 852.4,
+   "master_sum_gtc_column": 852.4
+  },
+  "rfEfcSum": {
+   "payload": 453.1,
+   "rc": 453.1,
+   "absDiff": 0.0
+  },
+  "engineOnHours": {
+   "payload": 98.4,
+   "rc": 98.4,
+   "absDiff": 0.0
+  },
+  "stationaryHours": {
+   "payload": 33.6,
+   "rc": 33.6,
+   "absDiff": 0.0
+  },
+  "energyPath.chargeKwh(clean)": {
+   "payload": 922.29,
+   "rc": 922.29,
+   "absDiff": 0.0
+  },
+  "energyPath.pure_regen(clean)": {
+   "payload": 253.0,
+   "rc": 253.0,
+   "absDiff": 0.0
+  },
+  "ahSummary.ahNet": {
+   "payload": -64.4185,
+   "rc": -64.4185,
+   "absDiff": 0.0
+  }
+ }
+}

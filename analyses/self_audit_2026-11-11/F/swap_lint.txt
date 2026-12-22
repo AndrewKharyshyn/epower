@@ -1,0 +1,5 @@
+base {'violations': 0, 'shared': 1, 'candidates': 3121, 'stages': 88, 'baselined': 21, 'ok': True} 204
+comparison_cube urban_week_block {'violations': 0, 'shared': 1, 'candidates': 3121, 'stages': 88, 'baselined': 21, 'ok': True} []
+build_html jsdom {'violations': 0, 'shared': 1, 'candidates': 3121, 'stages': 88, 'baselined': 21, 'ok': True} []
+thermal_support_ledger thermal_provenance {'violations': 1, 'shared': 1, 'candidates': 3120, 'stages': 88, 'baselined': 21, 'ok': False} [{"kind": "needs_after", "stage": "thermal_provenance", "needs": "thermal_support_ledger", "stageIndex": 66, "needsIndex": 67}]
+ah_throughput exposure_coverage {'violations': 4, 'shared': 1, 'candidates': 3121, 'stages': 88, 'baselined': 21, 'ok': False} [{"kind": "reads_before_writer", "stage": "exposure_coverage", "file": "ah_throughput.csv", "writers": ["ah_throughput"], "firstWriterIndex": 6, "stageIndex": 4}, {"kind": "reads_before_writer", "stage": "exposure_coverage", "file": "ah_throughput_summary.json", "writers": ["ah_throughput"], "firstW

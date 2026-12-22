@@ -1,0 +1,4546 @@
+{
+ "hot": {
+  "packMean": {
+   ">=30C": {
+    "timeShare": {
+     "est": 0.623,
+     "lo": 0.547,
+     "hi": 0.688,
+     "nDays": 128,
+     "n": 128
+    },
+    "ahShare": {
+     "est": 0.676,
+     "lo": 0.603,
+     "hi": 0.735,
+     "nDays": 128,
+     "n": 128
+    },
+    "chargeAhShare": {
+     "est": 0.667,
+     "lo": 0.593,
+     "hi": 0.727,
+     "nDays": 128,
+     "n": 128
+    },
+    "hours": 149.4,
+    "ah": 3635.1,
+    "bySeason": {
+     "summer": {
+      "timeShare": {
+       "est": 0.772,
+       "lo": 0.708,
+       "hi": 0.819,
+       "nDays": 72,
+       "n": 72
+      },
+      "ahShare": {
+       "est": 0.804,
+       "lo": 0.746,
+       "hi": 0.846,
+       "nDays": 72,
+       "n": 72
+      }
+     },
+     "autumn": {
+      "timeShare": {
+       "est": 0.354,
+       "lo": 0.218,
+       "hi": 0.466,
+       "nDays": 56,
+       "n": 56
+      },
+      "ahShare": {
+       "est": 0.391,
+       "lo": 0.245,
+       "hi": 0.502,
+       "nDays": 56,
+       "n": 56
+      }
+     }
+    }
+   },
+   ">=35C": {
+    "timeShare": {
+     "est": 0.386,
+     "lo": 0.294,
+     "hi": 0.469,
+     "nDays": 128,
+     "n": 128
+    },
+    "ahShare": {
+     "est": 0.45,
+     "lo": 0.351,
+     "hi": 0.531,
+     "nDays": 128,
+     "n": 128
+    },
+    "chargeAhShare": {
+     "est": 0.44,
+     "lo": 0.342,
+     "hi": 0.522,
+     "nDays": 128,
+     "n": 128
+    },
+    "hours": 92.64,
+    "ah": 2416.6,
+    "bySeason": {
+     "summer": {
+      "timeShare": {
+       "est": 0.543,
+       "lo": 0.438,
+       "hi": 0.623,
+       "nDays": 72,
+       "n": 72
+      },
+      "ahShare": {
+       "est": 0.593,
+       "lo": 0.491,
+       "hi": 0.669,
+       "nDays": 72,
+       "n": 72
+      }
+     },
+     "autumn": {
+      "timeShare": {
+       "est": 0.103,
+       "lo": 0.032,
+       "hi": 0.172,
+       "nDays": 56,
+       "n": 56
+      },
+      "ahShare": {
+       "est": 0.13,
+       "lo": 0.037,
+       "hi": 0.214,
+       "nDays": 56,
+       "n": 56
+      }
+     }
+    }
+   },
+   ">=40C": {
+    "timeShare": {
+     "est": 0.103,
+     "lo": 0.055,
+     "hi": 0.152,
+     "nDays": 128,
+     "n": 128
+    },
+    "ahShare": {
+     "est": 0.133,
+     "lo": 0.073,
+     "hi": 0.191,
+     "nDays": 128,
+     "n": 128
+    },
+    "chargeAhShare": {
+     "est": 0.128,
+     "lo": 0.07,
+     "hi": 0.185,
+     "nDays": 128,
+     "n": 128
+    },
+    "hours": 24.75,
+    "ah": 715.1,
+    "bySeason": {
+     "summer": {
+      "timeShare": {
+       "est": 0.16,
+       "lo": 0.095,
+       "hi": 0.221,
+       "nDays": 72,
+       "n": 72
+      },
+      "ahShare": {
+       "est": 0.193,
+       "lo": 0.117,
+       "hi": 0.263,
+       "nDays": 72,
+       "n": 72
+      }
+     },
+     "autumn": {
+      "timeShare": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "nDays": 56,
+       "n": 56
+      },
+      "ahShare": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "nDays": 56,
+       "n": 56
+      }
+     }
+    }
+   },
+   ">=45C": {
+    "timeShare": {
+     "est": 0.001,
+     "lo": 0.0,
+     "hi": 0.002,
+     "nDays": 128,
+     "n": 128
+    },
+    "ahShare": {
+     "est": 0.001,
+     "lo": 0.0,
+     "hi": 0.003,
+     "nDays": 128,
+     "n": 128
+    },
+    "chargeAhShare": {
+     "est": 0.001,
+     "lo": 0.0,
+     "hi": 0.002,
+     "nDays": 128,
+     "n": 128
+    },
+    "hours": 0.26,
+    "ah": 6.9,
+    "bySeason": {
+     "summer": {
+      "timeShare": {
+       "est": 0.002,
+       "lo": 0.0,
+       "hi": 0.004,
+       "nDays": 72,
+       "n": 72
+      },
+      "ahShare": {
+       "est": 0.002,
+       "lo": 0.0,
+       "hi": 0.004,
+       "nDays": 72,
+       "n": 72
+      }
+     },
+     "autumn": {
+      "timeShare": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "nDays": 56,
+       "n": 56
+      },
+      "ahShare": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "nDays": 56,
+       "n": 56
+      }
+     }
+    }
+   }
+  },
+  "T1probe": {
+   ">=30C": {
+    "timeShare": {
+     "est": 0.661,
+     "lo": 0.588,
+     "hi": 0.722,
+     "nDays": 128,
+     "n": 128
+    },
+    "ahShare": {
+     "est": 0.714,
+     "lo": 0.646,
+     "hi": 0.767,
+     "nDays": 128,
+     "n": 128
+    },
+    "chargeAhShare": {
+     "est": 0.706,
+     "lo": 0.636,
+     "hi": 0.759,
+     "nDays": 128,
+     "n": 128
+    },
+    "hours": 158.46,
+    "ah": 3839.3,
+    "bySeason": {
+     "summer": {
+      "timeShare": {
+       "est": 0.804,
+       "lo": 0.748,
+       "hi": 0.844,
+       "nDays": 72,
+       "n": 72
+      },
+      "ahShare": {
+       "est": 0.834,
+       "lo": 0.783,
+       "hi": 0.869,
+       "nDays": 72,
+       "n": 72
+      }
+     },
+     "autumn": {
+      "timeShare": {
+       "est": 0.402,
+       "lo": 0.262,
+       "hi": 0.514,
+       "nDays": 56,
+       "n": 56
+      },
+      "ahShare": {
+       "est": 0.448,
+       "lo": 0.303,
+       "hi": 0.556,
+       "nDays": 56,
+       "n": 56
+      }
+     }
+    }
+   },
+   ">=35C": {
+    "timeShare": {
+     "est": 0.505,
+     "lo": 0.413,
+     "hi": 0.583,
+     "nDays": 128,
+     "n": 128
+    },
+    "ahShare": {
+     "est": 0.563,
+     "lo": 0.473,
+     "hi": 0.636,
+     "nDays": 128,
+     "n": 128
+    },
+    "chargeAhShare": {
+     "est": 0.556,
+     "lo": 0.465,
+     "hi": 0.629,
+     "nDays": 128,
+     "n": 128
+    },
+    "hours": 121.06,
+    "ah": 3028.6,
+    "bySeason": {
+     "summer": {
+      "timeShare": {
+       "est": 0.65,
+       "lo": 0.553,
+       "hi": 0.723,
+       "nDays": 72,
+       "n": 72
+      },
+      "ahShare": {
+       "est": 0.694,
+       "lo": 0.605,
+       "hi": 0.757,
+       "nDays": 72,
+       "n": 72
+      }
+     },
+     "autumn": {
+      "timeShare": {
+       "est": 0.242,
+       "lo": 0.114,
+       "hi": 0.361,
+       "nDays": 56,
+       "n": 56
+      },
+      "ahShare": {
+       "est": 0.273,
+       "lo": 0.131,
+       "hi": 0.39,
+       "nDays": 56,
+       "n": 56
+      }
+     }
+    }
+   },
+   ">=40C": {
+    "timeShare": {
+     "est": 0.257,
+     "lo": 0.179,
+     "hi": 0.329,
+     "nDays": 128,
+     "n": 128
+    },
+    "ahShare": {
+     "est": 0.314,
+     "lo": 0.224,
+     "hi": 0.393,
+     "nDays": 128,
+     "n": 128
+    },
+    "chargeAhShare": {
+     "est": 0.307,
+     "lo": 0.218,
+     "hi": 0.384,
+     "nDays": 128,
+     "n": 128
+    },
+    "hours": 61.61,
+    "ah": 1687.0,
+    "bySeason": {
+     "summer": {
+      "timeShare": {
+       "est": 0.378,
+       "lo": 0.282,
+       "hi": 0.455,
+       "nDays": 72,
+       "n": 72
+      },
+      "ahShare": {
+       "est": 0.433,
+       "lo": 0.33,
+       "hi": 0.511,
+       "nDays": 72,
+       "n": 72
+      }
+     },
+     "autumn": {
+      "timeShare": {
+       "est": 0.038,
+       "lo": 0.002,
+       "hi": 0.075,
+       "nDays": 56,
+       "n": 56
+      },
+      "ahShare": {
+       "est": 0.05,
+       "lo": 0.002,
+       "hi": 0.096,
+       "nDays": 56,
+       "n": 56
+      }
+     }
+    }
+   },
+   ">=45C": {
+    "timeShare": {
+     "est": 0.072,
+     "lo": 0.037,
+     "hi": 0.109,
+     "nDays": 128,
+     "n": 128
+    },
+    "ahShare": {
+     "est": 0.093,
+     "lo": 0.048,
+     "hi": 0.14,
+     "nDays": 128,
+     "n": 128
+    },
+    "chargeAhShare": {
+     "est": 0.089,
+     "lo": 0.046,
+     "hi": 0.135,
+     "nDays": 128,
+     "n": 128
+    },
+    "hours": 17.17,
+    "ah": 498.4,
+    "bySeason": {
+     "summer": {
+      "timeShare": {
+       "est": 0.111,
+       "lo": 0.061,
+       "hi": 0.163,
+       "nDays": 72,
+       "n": 72
+      },
+      "ahShare": {
+       "est": 0.134,
+       "lo": 0.075,
+       "hi": 0.195,
+       "nDays": 72,
+       "n": 72
+      }
+     },
+     "autumn": {
+      "timeShare": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "nDays": 56,
+       "n": 56
+      },
+      "ahShare": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "nDays": 56,
+       "n": 56
+      }
+     }
+    }
+   }
+  },
+  "note_ZOH": "Ah on the own zero-order-hold 1 Hz grid; pack mean = mean of the valid probes (>= 2); 107 C logger sentinels dropped",
+  "perDriveQuantiles_p5_25_50_75_95_max": {
+   "summer": {
+    "T_start": [
+     17.0,
+     23.5,
+     29.2,
+     35.0,
+     40.5,
+     47.5
+    ],
+    "T_end": [
+     20.2,
+     28.2,
+     34.0,
+     37.8,
+     42.0,
+     45.2
+    ],
+    "T_max": [
+     20.2,
+     28.2,
+     34.2,
+     38.2,
+     42.7,
+     47.5
+    ],
+    "T1_max": [
+     20.0,
+     29.0,
+     36.0,
+     41.0,
+     46.0,
+     51.0
+    ],
+    "probe_spread_max": [
+     1.0,
+     2.0,
+     4.0,
+     7.0,
+     10.0,
+     12.0
+    ]
+   },
+   "autumn": {
+    "T_start": [
+     11.0,
+     16.5,
+     21.0,
+     27.0,
+     33.8,
+     41.0
+    ],
+    "T_end": [
+     13.2,
+     18.5,
+     23.2,
+     30.1,
+     35.8,
+     38.8
+    ],
+    "T_max": [
+     13.5,
+     18.5,
+     23.2,
+     30.1,
+     36.0,
+     41.0
+    ],
+    "T1_max": [
+     14.0,
+     19.0,
+     24.0,
+     31.0,
+     39.0,
+     43.0
+    ],
+    "probe_spread_max": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     7.0,
+     11.0
+    ]
+   }
+  },
+  "T1_minus_packMean_meanC": {
+   "est": 1.199,
+   "lo": 1.044,
+   "hi": 1.369,
+   "nDays": 128,
+   "n": 657
+  },
+  "hotSoak_gapsBelow1h": {
+   "n": 343,
+   "meanDeltaC": {
+    "est": 0.019,
+    "lo": -0.067,
+    "hi": 0.098,
+    "nDays": 106,
+    "n": 343
+   },
+   "shareRising": 0.376,
+   "byPrevEndT": [
+    {
+     "TendBand": "0-20",
+     "n": 83,
+     "meanDeltaC": 0.29
+    },
+    {
+     "TendBand": "20-30",
+     "n": 123,
+     "meanDeltaC": 0.09
+    },
+    {
+     "TendBand": "30-35",
+     "n": 65,
+     "meanDeltaC": -0.25
+    },
+    {
+     "TendBand": "35-40",
+     "n": 51,
+     "meanDeltaC": -0.19
+    },
+    {
+     "TendBand": "40-50",
+     "n": 21,
+     "meanDeltaC": -0.11
+    }
+   ]
+  },
+  "heatingRate_C_per_h": {
+   "n": 350,
+   "model": "rate = b0 + b1*Irms^2/1000 + b2*(Tstart-25) + b3*vmean/100",
+   "coef": [
+    3.917,
+    12.77,
+    -0.667,
+    -14.463
+   ],
+   "r2": 0.679,
+   "byType": [
+    {
+     "drive_type": "highway",
+     "n": 22,
+     "rate_med": 1.77,
+     "irms_med": 33.68,
+     "Tmax_med": 39.25,
+     "dur_med_h": 1.6
+    },
+    {
+     "drive_type": "mixed",
+     "n": 33,
+     "rate_med": 9.59,
+     "irms_med": 31.76,
+     "Tmax_med": 34.75,
+     "dur_med_h": 0.56
+    },
+    {
+     "drive_type": "mixed_highway",
+     "n": 36,
+     "rate_med": 6.7,
+     "irms_med": 37.11,
+     "Tmax_med": 38.5,
+     "dur_med_h": 1.22
+    },
+    {
+     "drive_type": "unknown",
+     "n": 1,
+     "rate_med": -0.5,
+     "irms_med": 0.0,
+     "Tmax_med": 32.67,
+     "dur_med_h": 0.29
+    },
+    {
+     "drive_type": "urban",
+     "n": 565,
+     "rate_med": 11.16,
+     "irms_med": 26.91,
+     "Tmax_med": 26.5,
+     "dur_med_h": 0.14
+    }
+   ]
+  },
+  "hotTailBy_drive_type": [
+   {
+    "drive_type": "highway",
+    "ah": 882.981,
+    "ah35": 649.948,
+    "ah40": 245.281,
+    "h": 36.288,
+    "h35": 24.826,
+    "shareOfHotAh35": 0.269,
+    "shareOfHotAh40": 0.343,
+    "shareOfAllAh": 0.164,
+    "ownAhShare35": 0.736
+   },
+   {
+    "drive_type": "mixed",
+    "ah": 455.151,
+    "ah35": 168.957,
+    "ah40": 25.959,
+    "h": 18.933,
+    "h35": 7.116,
+    "shareOfHotAh35": 0.07,
+    "shareOfHotAh40": 0.036,
+    "shareOfAllAh": 0.085,
+    "ownAhShare35": 0.371
+   },
+   {
+    "drive_type": "mixed_highway",
+    "ah": 1392.039,
+    "ah35": 1026.708,
+    "ah40": 329.817,
+    "h": 50.792,
+    "h35": 36.365,
+    "shareOfHotAh35": 0.425,
+    "shareOfHotAh40": 0.461,
+    "shareOfAllAh": 0.259,
+    "ownAhShare35": 0.738
+   },
+   {
+    "drive_type": "unknown",
+    "ah": 0.003,
+    "ah35": 0.0,
+    "ah40": 0.0,
+    "h": 0.329,
+    "h35": 0.0,
+    "shareOfHotAh35": 0.0,
+    "shareOfHotAh40": 0.0,
+    "shareOfAllAh": 0.0,
+    "ownAhShare35": 0.0
+   },
+   {
+    "drive_type": "urban",
+    "ah": 2644.965,
+    "ah35": 571.024,
+    "ah40": 114.008,
+    "h": 133.336,
+    "h35": 24.328,
+    "shareOfHotAh35": 0.236,
+    "shareOfHotAh40": 0.159,
+    "shareOfAllAh": 0.492,
+    "ownAhShare35": 0.216
+   }
+  ],
+  "hotTailBy_sb": [
+   {
+    "sb": "noSpeed",
+    "ah": 2.34,
+    "ah35": 0.277,
+    "ah40": 0.042,
+    "h": 2.528,
+    "h35": 0.155,
+    "shareOfHotAh35": 0.0,
+    "shareOfHotAh40": 0.0,
+    "shareOfAllAh": 0.0,
+    "ownAhShare35": 0.118
+   },
+   {
+    "sb": "stop",
+    "ah": 137.821,
+    "ah35": 30.156,
+    "ah40": 6.795,
+    "h": 31.639,
+    "h35": 7.003,
+    "shareOfHotAh35": 0.012,
+    "shareOfHotAh40": 0.01,
+    "shareOfAllAh": 0.026,
+    "ownAhShare35": 0.219
+   },
+   {
+    "sb": "1-20",
+    "ah": 615.693,
+    "ah35": 138.178,
+    "ah40": 32.558,
+    "h": 45.35,
+    "h35": 10.406,
+    "shareOfHotAh35": 0.057,
+    "shareOfHotAh40": 0.046,
+    "shareOfAllAh": 0.115,
+    "ownAhShare35": 0.224
+   },
+   {
+    "sb": "20-40",
+    "ah": 1242.351,
+    "ah35": 321.94,
+    "ah40": 86.348,
+    "h": 43.368,
+    "h35": 10.139,
+    "shareOfHotAh35": 0.133,
+    "shareOfHotAh40": 0.121,
+    "shareOfAllAh": 0.231,
+    "ownAhShare35": 0.259
+   },
+   {
+    "sb": "40-60",
+    "ah": 1208.621,
+    "ah35": 552.667,
+    "ah40": 173.501,
+    "h": 37.09,
+    "h35": 16.275,
+    "shareOfHotAh35": 0.229,
+    "shareOfHotAh40": 0.243,
+    "shareOfAllAh": 0.225,
+    "ownAhShare35": 0.457
+   },
+   {
+    "sb": "60-90",
+    "ah": 1492.991,
+    "ah35": 943.908,
+    "ah40": 291.136,
+    "h": 47.88,
+    "h35": 29.209,
+    "shareOfHotAh35": 0.391,
+    "shareOfHotAh40": 0.407,
+    "shareOfAllAh": 0.278,
+    "ownAhShare35": 0.632
+   },
+   {
+    "sb": "90-120",
+    "ah": 646.309,
+    "ah35": 413.838,
+    "ah40": 120.592,
+    "h": 30.763,
+    "h35": 18.762,
+    "shareOfHotAh35": 0.171,
+    "shareOfHotAh40": 0.169,
+    "shareOfAllAh": 0.12,
+    "ownAhShare35": 0.64
+   },
+   {
+    "sb": "120+",
+    "ah": 29.014,
+    "ah35": 15.672,
+    "ah40": 4.094,
+    "h": 1.061,
+    "h35": 0.686,
+    "shareOfHotAh35": 0.006,
+    "shareOfHotAh40": 0.006,
+    "shareOfAllAh": 0.005,
+    "ownAhShare35": 0.54
+   }
+  ],
+  "hotTailBy_pb": [
+   {
+    "pb": "<5kW",
+    "ah": 631.458,
+    "ah35": 225.349,
+    "ah40": 55.619,
+    "h": 116.3,
+    "h35": 38.85,
+    "shareOfHotAh35": 0.093,
+    "shareOfHotAh40": 0.078,
+    "shareOfAllAh": 0.117,
+    "ownAhShare35": 0.357
+   },
+   {
+    "pb": "5-15",
+    "ah": 2094.95,
+    "ah35": 861.238,
+    "ah40": 234.462,
+    "h": 81.653,
+    "h35": 33.337,
+    "shareOfHotAh35": 0.356,
+    "shareOfHotAh40": 0.328,
+    "shareOfAllAh": 0.39,
+    "ownAhShare35": 0.411
+   },
+   {
+    "pb": "15-30",
+    "ah": 1947.75,
+    "ah35": 942.611,
+    "ah40": 292.612,
+    "h": 34.694,
+    "h35": 16.595,
+    "shareOfHotAh35": 0.39,
+    "shareOfHotAh40": 0.409,
+    "shareOfAllAh": 0.362,
+    "ownAhShare35": 0.484
+   },
+   {
+    "pb": "30-50",
+    "ah": 637.359,
+    "ah35": 344.337,
+    "ah40": 118.64,
+    "h": 6.634,
+    "h35": 3.587,
+    "shareOfHotAh35": 0.142,
+    "shareOfHotAh40": 0.166,
+    "shareOfAllAh": 0.119,
+    "ownAhShare35": 0.54
+   },
+   {
+    "pb": ">=50",
+    "ah": 63.622,
+    "ah35": 43.1,
+    "ah40": 13.732,
+    "h": 0.396,
+    "h35": 0.266,
+    "shareOfHotAh35": 0.018,
+    "shareOfHotAh40": 0.019,
+    "shareOfAllAh": 0.012,
+    "ownAhShare35": 0.677
+   }
+  ],
+  "hotTailBy_tripKm": [
+   {
+    "kmband": "<3",
+    "n": 336,
+    "km": 611.797,
+    "ah": 636.683,
+    "ah35": 49.655,
+    "ah40": 6.1,
+    "afah50": 629.945,
+    "shareHotAh35": 0.021,
+    "shareAh": 0.118,
+    "AFcycle50": 0.989
+   },
+   {
+    "kmband": "3-10",
+    "n": 143,
+    "km": 773.192,
+    "ah": 668.502,
+    "ah35": 120.814,
+    "ah40": 26.051,
+    "afah50": 898.768,
+    "shareHotAh35": 0.05,
+    "shareAh": 0.124,
+    "AFcycle50": 1.344
+   },
+   {
+    "kmband": "10-30",
+    "n": 95,
+    "km": 1747.133,
+    "ah": 1087.893,
+    "ah35": 308.124,
+    "ah40": 76.536,
+    "afah50": 1741.838,
+    "shareHotAh35": 0.128,
+    "shareAh": 0.202,
+    "AFcycle50": 1.601
+   },
+   {
+    "kmband": "30-100",
+    "n": 56,
+    "km": 2683.881,
+    "ah": 1263.286,
+    "ah35": 577.352,
+    "ah40": 111.83,
+    "afah50": 2286.427,
+    "shareHotAh35": 0.239,
+    "shareAh": 0.235,
+    "AFcycle50": 1.81
+   },
+   {
+    "kmband": ">=100",
+    "n": 32,
+    "km": 4979.402,
+    "ah": 1718.78,
+    "ah35": 1360.691,
+    "ah40": 494.549,
+    "afah50": 3919.672,
+    "shareHotAh35": 0.563,
+    "shareAh": 0.32,
+    "AFcycle50": 2.28
+   }
+  ],
+  "socAtHighT": {
+   "meanSoc_ge35": 64.68,
+   "meanSoc_lt35": 62.42,
+   "timeShare_soc>=70_ge35": 0.148,
+   "timeShare_soc>=70_lt35": 0.145
+  },
+  "chargeWhileHot": {
+   "chargeAhShare_ge35_and_gt10C": {
+    "est": 0.227,
+    "lo": 0.171,
+    "hi": 0.274,
+    "nDays": 128,
+    "n": 128
+   },
+   "chargeAhShare_ge40_and_gt10C": {
+    "est": 0.073,
+    "lo": 0.04,
+    "hi": 0.106,
+    "nDays": 128,
+    "n": 128
+   }
+  },
+  "arrheniusDrive": {
+   "assumption": "Ea 40-60 kJ/mol (literature range for calendar/cycle ageing of Li-ion; ASSUMPTION, not identified from this vehicle), reference 25 C",
+   "Ea40": {
+    "timeWeightedAF": {
+     "est": 1.469,
+     "lo": 1.363,
+     "hi": 1.556,
+     "nDays": 130,
+     "n": 665
+    },
+    "ahWeightedAF": {
+     "est": 1.551,
+     "lo": 1.441,
+     "hi": 1.636,
+     "nDays": 130,
+     "n": 665
+    },
+    "bySeason_timeAF": {
+     "summer": {
+      "est": 1.674,
+      "lo": 1.578,
+      "hi": 1.75,
+      "nDays": 74,
+      "n": 305
+     },
+     "autumn": {
+      "est": 1.099,
+      "lo": 0.974,
+      "hi": 1.204,
+      "nDays": 56,
+      "n": 360
+     }
+    }
+   },
+   "Ea50": {
+    "timeWeightedAF": {
+     "est": 1.652,
+     "lo": 1.507,
+     "hi": 1.771,
+     "nDays": 130,
+     "n": 665
+    },
+    "ahWeightedAF": {
+     "est": 1.763,
+     "lo": 1.61,
+     "hi": 1.883,
+     "nDays": 130,
+     "n": 665
+    },
+    "bySeason_timeAF": {
+     "summer": {
+      "est": 1.928,
+      "lo": 1.791,
+      "hi": 2.037,
+      "nDays": 74,
+      "n": 305
+     },
+     "autumn": {
+      "est": 1.151,
+      "lo": 0.988,
+      "hi": 1.289,
+      "nDays": 56,
+      "n": 360
+     }
+    }
+   },
+   "Ea60": {
+    "timeWeightedAF": {
+     "est": 1.87,
+     "lo": 1.677,
+     "hi": 2.029,
+     "nDays": 130,
+     "n": 665
+    },
+    "ahWeightedAF": {
+     "est": 2.017,
+     "lo": 1.812,
+     "hi": 2.178,
+     "nDays": 130,
+     "n": 665
+    },
+    "bySeason_timeAF": {
+     "summer": {
+      "est": 2.231,
+      "lo": 2.044,
+      "hi": 2.38,
+      "nDays": 74,
+      "n": 305
+     },
+     "autumn": {
+      "est": 1.215,
+      "lo": 1.01,
+      "hi": 1.39,
+      "nDays": 56,
+      "n": 360
+     }
+    }
+   }
+  },
+  "parked": {
+   "label": "MODELLED parked pack temperature (never logged): cool-down model anchored at each observed key-off temperature; parking outdoors (owner), ambient = vehicle sensor at drives + fitted diurnal term",
+   "parkedHours": 4081.0,
+   "drivingHours": 244.8,
+   "nGaps": 656,
+   "meanParkedPackT": 21.38,
+   "hours": {
+    ">=30": 535.1,
+    ">=35": 168.2,
+    ">=40": 24.6,
+    "<15": 812.8,
+    "<10": 222.6,
+    "<5": 40.0,
+    "<0": 0.0
+   },
+   "parkedAF_Ea40": {
+    "est": 0.883,
+    "lo": 0.798,
+    "hi": 0.967,
+    "nDays": 128,
+    "n": 656
+   },
+   "parkedShareOfArrheniusTimeDose_Ea40": {
+    "est": 0.911,
+    "lo": 0.893,
+    "hi": 0.927,
+    "nDays": 130,
+    "n": 130
+   },
+   "parkedAF_Ea50": {
+    "est": 0.878,
+    "lo": 0.778,
+    "hi": 0.979,
+    "nDays": 128,
+    "n": 656
+   },
+   "parkedShareOfArrheniusTimeDose_Ea50": {
+    "est": 0.901,
+    "lo": 0.88,
+    "hi": 0.918,
+    "nDays": 130,
+    "n": 130
+   },
+   "parkedAF_Ea60": {
+    "est": 0.883,
+    "lo": 0.768,
+    "hi": 1.001,
+    "nDays": 128,
+    "n": 656
+   },
+   "parkedShareOfArrheniusTimeDose_Ea60": {
+    "est": 0.889,
+    "lo": 0.867,
+    "hi": 0.91,
+    "nDays": 130,
+    "n": 130
+   },
+   "bySeason_parkedAF_Ea50": {
+    "summer": {
+     "est": 0.994,
+     "lo": 0.896,
+     "hi": 1.108,
+     "nDays": 72,
+     "n": 297
+    },
+    "autumn": {
+     "est": 0.695,
+     "lo": 0.587,
+     "hi": 0.823,
+     "nDays": 56,
+     "n": 359
+    }
+   },
+   "parkedSoc_hoursWeighted": {
+    "mean": 60.52,
+    "shareHours_soc>=70": 0.065,
+    "shareHours_soc<55": 0.197,
+    "bySeasonMean": {
+     "summer": 59.55,
+     "autumn": 62.06
+    }
+   },
+   "socDriftWhileParked": [
+    {
+     "gapH": [
+      0,
+      1
+     ],
+     "n": 343,
+     "meanPts": -1.13,
+     "medianPts": -1.0
+    },
+    {
+     "gapH": [
+      1,
+      6
+     ],
+     "n": 151,
+     "meanPts": -2.18,
+     "medianPts": -1.5
+    },
+    {
+     "gapH": [
+      6,
+      24
+     ],
+     "n": 138,
+     "meanPts": -3.45,
+     "medianPts": -2.0
+    },
+    {
+     "gapH": [
+      24,
+      400
+     ],
+     "n": 23,
+     "meanPts": -2.22,
+     "medianPts": -4.5
+    }
+   ]
+  }
+ },
+ "cold": {
+  "inventory": {
+   "lowestPackMeanStartC": 1.5,
+   "lowestProbeC": 1.0,
+   "lowestAmbientC": -1.0,
+   "ambientSource": "vehicle ambient sensor read at drive start / end (ambient_samples.json: source vehicle_sensor, uncalibrated); no independent thermometer",
+   "subZeroPackData": false,
+   "counts": {
+    "Tstart<20": {
+     "nDrives": 205,
+     "nDays": 83
+    },
+    "Tstart<15": {
+     "nDrives": 68,
+     "nDays": 33
+    },
+    "Tstart<10": {
+     "nDrives": 13,
+     "nDays": 10
+    },
+    "Tstart<5": {
+     "nDrives": 1,
+     "nDays": 1
+    },
+    "ambient<10": {
+     "nDrives": 113,
+     "nDays": 30
+    },
+    "ambient<5": {
+     "nDrives": 44,
+     "nDays": 10
+    },
+    "ambient<0": {
+     "nDrives": 2,
+     "nDays": 1
+    }
+   }
+  },
+  "warmUp_from_Tstart_lt15": {
+   "n": 68,
+   "nDays": 33,
+   "medianDurationMin": 7.8,
+   "riseAfter": {
+    "5min": {
+     "n": 55,
+     "medianC": 1.0,
+     "p25": 0.58,
+     "p75": 1.75
+    },
+    "10min": {
+     "n": 21,
+     "medianC": 3.75,
+     "p25": 3.0,
+     "p75": 4.25
+    },
+    "20min": {
+     "n": 8,
+     "medianC": 7.54,
+     "p25": 6.44,
+     "p75": 8.31
+    }
+   },
+   "targets": {
+    "10C": {
+     "nStartsBelow": 13,
+     "nReached": 11,
+     "shareReachedWithinDrive": 0.846,
+     "amongReached_median": {
+      "minutes": 5.5,
+      "km": 1.69,
+      "ahThroughput": 1.59,
+      "kwhThroughput": 0.568,
+      "chargeAh": 1.0
+     },
+     "note": "censored: drives that end before the target are not in the medians (short autumn trips end cold)"
+    },
+    "15C": {
+     "nStartsBelow": 68,
+     "nReached": 31,
+     "shareReachedWithinDrive": 0.456,
+     "amongReached_median": {
+      "minutes": 5.5,
+      "km": 1.51,
+      "ahThroughput": 1.81,
+      "kwhThroughput": 0.664,
+      "chargeAh": 1.24
+     },
+     "note": "censored: drives that end before the target are not in the medians (short autumn trips end cold)"
+    },
+    "20C": {
+     "nStartsBelow": 68,
+     "nReached": 6,
+     "shareReachedWithinDrive": 0.088,
+     "amongReached_median": {
+      "minutes": 20.9,
+      "km": 15.47,
+      "ahThroughput": 7.73,
+      "kwhThroughput": 2.85,
+      "chargeAh": 4.23
+     },
+     "note": "censored: drives that end before the target are not in the medians (short autumn trips end cold)"
+    }
+   }
+  },
+  "warmUp_model": {
+   "tau_d_h": [
+    0.98684,
+    0.92296,
+    1.06943
+   ],
+   "alpha": [
+    0.01309,
+    0.01186,
+    0.0146
+   ],
+   "Tc": "c0 + c1*ambient",
+   "c0": [
+    23.87718,
+    22.00414,
+    25.31027
+   ],
+   "c1": [
+    0.2201,
+    0.16894,
+    0.2769
+   ],
+   "reading": "in-drive relaxation time about 1 h towards an effective coolant-air temperature plus I^2 heating; a 10 min trip covers about 15 % of the gap"
+  },
+  "startTemperatureByGapAndAmbient": [
+   {
+    "ambc": "<5",
+    "gapc": "<1h",
+    "n": 24,
+    "nDays": 9,
+    "Tstart_med": 17.88,
+    "excess_med": 16.5,
+    "share_lt15": 0.46,
+    "share_lt10": 0.08
+   },
+   {
+    "ambc": "<5",
+    "gapc": "1-4h",
+    "n": 8,
+    "nDays": 5,
+    "Tstart_med": 19.0,
+    "excess_med": 15.62,
+    "share_lt15": 0.12,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "<5",
+    "gapc": "4-8h",
+    "n": 2,
+    "nDays": 2,
+    "Tstart_med": 9.25,
+    "excess_med": 5.25,
+    "share_lt15": 1.0,
+    "share_lt10": 0.5
+   },
+   {
+    "ambc": "<5",
+    "gapc": "8-12h",
+    "n": 7,
+    "nDays": 6,
+    "Tstart_med": 12.75,
+    "excess_med": 9.75,
+    "share_lt15": 0.71,
+    "share_lt10": 0.29
+   },
+   {
+    "ambc": "<5",
+    "gapc": "12-24h",
+    "n": 3,
+    "nDays": 3,
+    "Tstart_med": 7.5,
+    "excess_med": 5.0,
+    "share_lt15": 1.0,
+    "share_lt10": 1.0
+   },
+   {
+    "ambc": "5-10",
+    "gapc": "<1h",
+    "n": 37,
+    "nDays": 18,
+    "Tstart_med": 17.67,
+    "excess_med": 10.67,
+    "share_lt15": 0.24,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "5-10",
+    "gapc": "1-4h",
+    "n": 7,
+    "nDays": 6,
+    "Tstart_med": 21.5,
+    "excess_med": 12.5,
+    "share_lt15": 0.29,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "5-10",
+    "gapc": "4-8h",
+    "n": 6,
+    "nDays": 5,
+    "Tstart_med": 14.5,
+    "excess_med": 7.0,
+    "share_lt15": 0.5,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "5-10",
+    "gapc": "8-12h",
+    "n": 9,
+    "nDays": 9,
+    "Tstart_med": 14.25,
+    "excess_med": 8.0,
+    "share_lt15": 0.56,
+    "share_lt10": 0.11
+   },
+   {
+    "ambc": "5-10",
+    "gapc": "12-24h",
+    "n": 8,
+    "nDays": 8,
+    "Tstart_med": 12.12,
+    "excess_med": 4.12,
+    "share_lt15": 0.88,
+    "share_lt10": 0.38
+   },
+   {
+    "ambc": "5-10",
+    "gapc": ">=24h",
+    "n": 1,
+    "nDays": 1,
+    "Tstart_med": 5.33,
+    "excess_med": -1.67,
+    "share_lt15": 1.0,
+    "share_lt10": 1.0
+   },
+   {
+    "ambc": "10-15",
+    "gapc": "<1h",
+    "n": 70,
+    "nDays": 35,
+    "Tstart_med": 21.25,
+    "excess_med": 8.75,
+    "share_lt15": 0.03,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "10-15",
+    "gapc": "1-4h",
+    "n": 19,
+    "nDays": 16,
+    "Tstart_med": 28.25,
+    "excess_med": 15.5,
+    "share_lt15": 0.05,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "10-15",
+    "gapc": "4-8h",
+    "n": 5,
+    "nDays": 5,
+    "Tstart_med": 18.5,
+    "excess_med": 6.5,
+    "share_lt15": 0.2,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "10-15",
+    "gapc": "8-12h",
+    "n": 15,
+    "nDays": 12,
+    "Tstart_med": 19.25,
+    "excess_med": 6.0,
+    "share_lt15": 0.2,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "10-15",
+    "gapc": "12-24h",
+    "n": 15,
+    "nDays": 15,
+    "Tstart_med": 16.0,
+    "excess_med": 4.0,
+    "share_lt15": 0.33,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "10-15",
+    "gapc": ">=24h",
+    "n": 3,
+    "nDays": 3,
+    "Tstart_med": 16.0,
+    "excess_med": 1.5,
+    "share_lt15": 0.33,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "15-20",
+    "gapc": "<1h",
+    "n": 74,
+    "nDays": 34,
+    "Tstart_med": 28.62,
+    "excess_med": 10.75,
+    "share_lt15": 0.0,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "15-20",
+    "gapc": "1-4h",
+    "n": 33,
+    "nDays": 27,
+    "Tstart_med": 27.0,
+    "excess_med": 9.0,
+    "share_lt15": 0.06,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "15-20",
+    "gapc": "4-8h",
+    "n": 3,
+    "nDays": 3,
+    "Tstart_med": 29.25,
+    "excess_med": 11.25,
+    "share_lt15": 0.0,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "15-20",
+    "gapc": "8-12h",
+    "n": 12,
+    "nDays": 12,
+    "Tstart_med": 23.88,
+    "excess_med": 6.5,
+    "share_lt15": 0.0,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "15-20",
+    "gapc": "12-24h",
+    "n": 17,
+    "nDays": 17,
+    "Tstart_med": 18.0,
+    "excess_med": 1.5,
+    "share_lt15": 0.12,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": "15-20",
+    "gapc": ">=24h",
+    "n": 7,
+    "nDays": 7,
+    "Tstart_med": 20.0,
+    "excess_med": 1.0,
+    "share_lt15": 0.0,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": ">=20",
+    "gapc": "<1h",
+    "n": 139,
+    "nDays": 54,
+    "Tstart_med": 31.0,
+    "excess_med": 8.0,
+    "share_lt15": 0.0,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": ">=20",
+    "gapc": "1-4h",
+    "n": 66,
+    "nDays": 41,
+    "Tstart_med": 30.38,
+    "excess_med": 5.88,
+    "share_lt15": 0.0,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": ">=20",
+    "gapc": "4-8h",
+    "n": 15,
+    "nDays": 15,
+    "Tstart_med": 26.0,
+    "excess_med": 3.0,
+    "share_lt15": 0.0,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": ">=20",
+    "gapc": "8-12h",
+    "n": 11,
+    "nDays": 10,
+    "Tstart_med": 26.5,
+    "excess_med": 0.0,
+    "share_lt15": 0.0,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": ">=20",
+    "gapc": "12-24h",
+    "n": 28,
+    "nDays": 28,
+    "Tstart_med": 21.75,
+    "excess_med": -3.75,
+    "share_lt15": 0.07,
+    "share_lt10": 0.0
+   },
+   {
+    "ambc": ">=20",
+    "gapc": ">=24h",
+    "n": 12,
+    "nDays": 12,
+    "Tstart_med": 23.25,
+    "excess_med": -4.05,
+    "share_lt15": 0.0,
+    "share_lt10": 0.0
+   }
+  ],
+  "chargeByColdestProbe": [
+   {
+    "TminBand": "[-5, 5)",
+    "nDrives": 1,
+    "nDays": 1,
+    "hours": 0.12,
+    "chargeAh": 1.5,
+    "chargeAh_regenEngOff": 0.1,
+    "chargeAh_engOn": 1.4,
+    "chargeC_p50": 5.56,
+    "chargeC_p95": 14.78,
+    "chargeC_p99": 15.92,
+    "chargeC_max": 17.17,
+    "regenC_p99": null,
+    "engChargeC_p99": 16.05,
+    "chargeAhShare_gt10C": 0.583,
+    "chargeAhWeightedC": 10.31,
+    "dischargeC_p99": 10.69,
+    "engineOnShare": 0.406,
+    "pin_med_kW": 37.2,
+    "peakChargePower_kW": 33.5,
+    "utilisation_p99": 0.952,
+    "utilisation_max": 0.958,
+    "shareChargeSeconds_ge80pctOfLimit": 0.1156,
+    "nSecondsWithLimit": 147
+   },
+   {
+    "TminBand": "[10, 15)",
+    "nDrives": 74,
+    "nDays": 37,
+    "hours": 7.62,
+    "chargeAh": 72.1,
+    "chargeAh_regenEngOff": 9.2,
+    "chargeAh_engOn": 62.9,
+    "chargeC_p50": 3.41,
+    "chargeC_p95": 13.15,
+    "chargeC_p99": 17.69,
+    "chargeC_max": 26.41,
+    "regenC_p99": 17.16,
+    "engChargeC_p99": 17.73,
+    "chargeAhShare_gt10C": 0.334,
+    "chargeAhWeightedC": 8.41,
+    "dischargeC_p99": 13.3,
+    "engineOnShare": 0.448,
+    "pin_med_kW": 49.0,
+    "peakChargePower_kW": 49.7,
+    "utilisation_p99": 0.756,
+    "utilisation_max": 0.976,
+    "shareChargeSeconds_ge80pctOfLimit": 0.0057,
+    "nSecondsWithLimit": 9434
+   },
+   {
+    "TminBand": "[15, 20)",
+    "nDrives": 174,
+    "nDays": 85,
+    "hours": 19.95,
+    "chargeAh": 183.0,
+    "chargeAh_regenEngOff": 34.6,
+    "chargeAh_engOn": 148.4,
+    "chargeC_p50": 4.0,
+    "chargeC_p95": 14.0,
+    "chargeC_p99": 18.8,
+    "chargeC_max": 27.94,
+    "regenC_p99": 15.31,
+    "engChargeC_p99": 19.36,
+    "chargeAhShare_gt10C": 0.34,
+    "chargeAhWeightedC": 8.84,
+    "dischargeC_p99": 14.6,
+    "engineOnShare": 0.333,
+    "pin_med_kW": 59.0,
+    "peakChargePower_kW": 49.5,
+    "utilisation_p99": 0.639,
+    "utilisation_max": 0.951,
+    "shareChargeSeconds_ge80pctOfLimit": 0.002,
+    "nSecondsWithLimit": 19577
+   },
+   {
+    "TminBand": "[20, 30)",
+    "nDrives": 360,
+    "nDays": 120,
+    "hours": 76.98,
+    "chargeAh": 786.4,
+    "chargeAh_regenEngOff": 231.4,
+    "chargeAh_engOn": 555.0,
+    "chargeC_p50": 4.53,
+    "chargeC_p95": 16.15,
+    "chargeC_p99": 20.98,
+    "chargeC_max": 41.79,
+    "regenC_p99": 20.59,
+    "engChargeC_p99": 21.19,
+    "chargeAhShare_gt10C": 0.41,
+    "chargeAhWeightedC": 9.94,
+    "dischargeC_p99": 16.8,
+    "engineOnShare": 0.347,
+    "pin_med_kW": 64.6,
+    "peakChargePower_kW": 79.8,
+    "utilisation_p99": 0.604,
+    "utilisation_max": 1.252,
+    "shareChargeSeconds_ge80pctOfLimit": 0.001,
+    "nSecondsWithLimit": 60777
+   },
+   {
+    "TminBand": "[30, 40)",
+    "nDrives": 263,
+    "nDays": 77,
+    "hours": 134.1,
+    "chargeAh": 1662.4,
+    "chargeAh_regenEngOff": 611.4,
+    "chargeAh_engOn": 1051.0,
+    "chargeC_p50": 4.79,
+    "chargeC_p95": 17.35,
+    "chargeC_p99": 21.53,
+    "chargeC_max": 42.6,
+    "regenC_p99": 24.34,
+    "engChargeC_p99": 20.98,
+    "chargeAhShare_gt10C": 0.49,
+    "chargeAhWeightedC": 10.95,
+    "dischargeC_p99": 19.15,
+    "engineOnShare": 0.471,
+    "pin_med_kW": 64.6,
+    "peakChargePower_kW": 77.9,
+    "utilisation_p99": 0.601,
+    "utilisation_max": 1.205,
+    "shareChargeSeconds_ge80pctOfLimit": 0.0017,
+    "nSecondsWithLimit": 49656
+   },
+   {
+    "TminBand": "[40, 60)",
+    "nDrives": 14,
+    "nDays": 12,
+    "hours": 0.26,
+    "chargeAh": 2.5,
+    "chargeAh_regenEngOff": 1.3,
+    "chargeAh_engOn": 1.2,
+    "chargeC_p50": 3.0,
+    "chargeC_p95": 14.63,
+    "chargeC_p99": 20.23,
+    "chargeC_max": 36.53,
+    "regenC_p99": 24.43,
+    "engChargeC_p99": 20.04,
+    "chargeAhShare_gt10C": 0.327,
+    "chargeAhWeightedC": 9.57,
+    "dischargeC_p99": 21.61,
+    "engineOnShare": 0.422
+   },
+   {
+    "TminBand": "[5, 10)",
+    "nDrives": 15,
+    "nDays": 10,
+    "hours": 1.63,
+    "chargeAh": 15.6,
+    "chargeAh_regenEngOff": 1.0,
+    "chargeAh_engOn": 14.6,
+    "chargeC_p50": 3.1,
+    "chargeC_p95": 12.99,
+    "chargeC_p99": 16.62,
+    "chargeC_max": 19.14,
+    "regenC_p99": 9.87,
+    "engChargeC_p99": 16.71,
+    "chargeAhShare_gt10C": 0.331,
+    "chargeAhWeightedC": 8.3,
+    "dischargeC_p99": 11.93,
+    "engineOnShare": 0.583,
+    "pin_med_kW": 36.5,
+    "peakChargePower_kW": 37.5,
+    "utilisation_p99": 0.868,
+    "utilisation_max": 0.98,
+    "shareChargeSeconds_ge80pctOfLimit": 0.0215,
+    "nSecondsWithLimit": 2190
+   }
+  ],
+  "chargeByColdestProbe_note": "C-rate = native per-second peak charge current / 5 A (rated basis, verified:false); \"limit\" = logged BMS input possible power (channel saturates near 64.6 kW, so warm rows are censored)",
+  "chargeAhShare_Tmin<15": {
+   "est": 0.03272,
+   "lo": 0.0203,
+   "hi": 0.04852,
+   "nDays": 36,
+   "n": 665,
+   "ah": 89.11,
+   "nDrives": 74,
+   "coldChargeStress_AhxC": 746.0,
+   "peakChargeC_max": 26.41
+  },
+  "chargeAhShare_Tmin<10": {
+   "est": 0.00626,
+   "lo": 0.0024,
+   "hi": 0.01148,
+   "nDays": 10,
+   "n": 665,
+   "ah": 17.04,
+   "nDrives": 15,
+   "coldChargeStress_AhxC": 143.4,
+   "peakChargeC_max": 19.14
+  },
+  "chargeAhShare_Tmin<5": {
+   "est": 0.00053,
+   "lo": 0.0,
+   "hi": 0.00188,
+   "nDays": 1,
+   "n": 665,
+   "ah": 1.46,
+   "nDrives": 1,
+   "coldChargeStress_AhxC": 14.9,
+   "peakChargeC_max": 17.17
+  },
+  "chargeAhShare_Tmin<0": {
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "nDays": 0,
+   "n": 665,
+   "ah": 0.0,
+   "nDrives": 0,
+   "coldChargeStress_AhxC": 0.0,
+   "peakChargeC_max": null
+  },
+  "perColdStart_Tstart_lt10": {
+   "n": 13,
+   "nDays": 10,
+   "chargeAhBelow10_median": 1.2,
+   "coldChargeStress_median_AhxC": 10.24,
+   "peakChargeC_below10_median": 17.13,
+   "km_median": 2.37,
+   "hoursBelow10_median": 0.103
+  },
+  "bmsChargeLimit": {
+   "label": "logged BMS \"Input possible power\" (kW; hp x 0.7457 before the 2026-09-30 logger change) by coldest-probe temperature; app-reported limit, 120 s hold",
+   "rows": [
+    {
+     "tb": "[-5.0, 2.5)",
+     "n_s": 334,
+     "nDrives": 1,
+     "nDays": 1,
+     "pin_p05": 31.75,
+     "pin_med": 39.5,
+     "pin_p95": 44.0,
+     "pout_med": 43.75,
+     "soc": 55.90999984741211,
+     "V": 349.7699890136719,
+     "pin_med_Crate_5Ah": 22.59000015258789
+    },
+    {
+     "tb": "[2.5, 5.0)",
+     "n_s": 79,
+     "nDrives": 1,
+     "nDays": 1,
+     "pin_p05": 28.6200008392334,
+     "pin_med": 34.25,
+     "pin_p95": 38.25,
+     "pout_med": 54.0,
+     "soc": 61.66999816894531,
+     "V": 381.0799865722656,
+     "pin_med_Crate_5Ah": 17.979999542236328
+    },
+    {
+     "tb": "[5.0, 7.5)",
+     "n_s": 1954,
+     "nDrives": 6,
+     "nDays": 5,
+     "pin_p05": 24.0,
+     "pin_med": 42.25,
+     "pin_p95": 52.75,
+     "pout_med": 57.25,
+     "soc": 62.7400016784668,
+     "V": 365.54998779296875,
+     "pin_med_Crate_5Ah": 23.1200008392334
+    },
+    {
+     "tb": "[7.5, 10.0)",
+     "n_s": 3916,
+     "nDrives": 14,
+     "nDays": 10,
+     "pin_p05": 25.0,
+     "pin_med": 35.5,
+     "pin_p95": 62.25,
+     "pout_med": 63.75,
+     "soc": 67.69999694824219,
+     "V": 371.260009765625,
+     "pin_med_Crate_5Ah": 19.1200008392334
+    },
+    {
+     "tb": "[10.0, 12.5)",
+     "n_s": 11527,
+     "nDrives": 39,
+     "nDays": 21,
+     "pin_p05": 28.25,
+     "pin_med": 45.5,
+     "pin_p95": 63.75,
+     "pout_med": 63.75,
+     "soc": 66.44000244140625,
+     "V": 366.42999267578125,
+     "pin_med_Crate_5Ah": 24.829999923706055
+    },
+    {
+     "tb": "[12.5, 15.0)",
+     "n_s": 13391,
+     "nDrives": 54,
+     "nDays": 32,
+     "pin_p05": 31.25,
+     "pin_med": 52.5,
+     "pin_p95": 64.68000030517578,
+     "pout_med": 63.75,
+     "soc": 64.52999877929688,
+     "V": 364.3399963378906,
+     "pin_med_Crate_5Ah": 28.81999969482422
+    },
+    {
+     "tb": "[15.0, 20.0)",
+     "n_s": 58249,
+     "nDrives": 144,
+     "nDays": 59,
+     "pin_p05": 37.0099983215332,
+     "pin_med": 59.25,
+     "pin_p95": 64.68000030517578,
+     "pout_med": 63.75,
+     "soc": 64.8499984741211,
+     "V": 362.6499938964844,
+     "pin_med_Crate_5Ah": 32.68000030517578
+    },
+    {
+     "tb": "[20.0, 25.0)",
+     "n_s": 77636,
+     "nDrives": 153,
+     "nDays": 65,
+     "pin_p05": 57.25,
+     "pin_med": 63.75,
+     "pin_p95": 64.62999725341797,
+     "pout_med": 64.62999725341797,
+     "soc": 62.25,
+     "V": 359.5,
+     "pin_med_Crate_5Ah": 35.470001220703125
+    },
+    {
+     "tb": "[25.0, 30.0)",
+     "n_s": 104533,
+     "nDrives": 143,
+     "nDays": 53,
+     "pin_p05": 63.75,
+     "pin_med": 64.62999725341797,
+     "pin_p95": 64.62999725341797,
+     "pout_med": 64.62999725341797,
+     "soc": 61.63999938964844,
+     "V": 358.4599914550781,
+     "pin_med_Crate_5Ah": 36.060001373291016
+    },
+    {
+     "tb": "[30.0, 35.0)",
+     "n_s": 123294,
+     "nDrives": 109,
+     "nDays": 37,
+     "pin_p05": 63.75,
+     "pin_med": 64.62999725341797,
+     "pin_p95": 64.62999725341797,
+     "pout_med": 64.62999725341797,
+     "soc": 63.52000045776367,
+     "V": 360.20001220703125,
+     "pin_med_Crate_5Ah": 35.88999938964844
+    },
+    {
+     "tb": "[35.0, 40.0)",
+     "n_s": 18145,
+     "nDrives": 25,
+     "nDays": 12,
+     "pin_p05": 64.62999725341797,
+     "pin_med": 64.62999725341797,
+     "pin_p95": 64.62999725341797,
+     "pout_med": 64.62999725341797,
+     "soc": 62.61000061035156,
+     "V": 359.8299865722656,
+     "pin_med_Crate_5Ah": 35.91999816894531
+    },
+    {
+     "tb": "[40.0, 50.0)",
+     "n_s": 2,
+     "nDrives": 2,
+     "nDays": 2,
+     "pin_p05": 63.790000915527344,
+     "pin_med": 64.19000244140625,
+     "pin_p95": 64.58999633789062,
+     "pout_med": 64.19000244140625,
+     "soc": NaN,
+     "V": NaN,
+     "pin_med_Crate_5Ah": NaN
+    }
+   ],
+   "fit_lt20C": {
+    "pin_at_0C_soc60_kW": [
+     33.92,
+     32.72,
+     35.47
+    ],
+    "slope_kW_perC": [
+     1.553,
+     1.45,
+     1.629
+    ],
+    "slope_kW_perSocPt": [
+     -1.01,
+     -1.048,
+     -0.962
+    ],
+    "n_s": 89334,
+    "nDays": 60,
+    "TminRange": [
+     1.0,
+     19.0
+    ],
+    "zeroCrossing_C_soc60": -21.8
+   }
+  },
+  "platingNote": "lithium plating is a mechanism-level risk that depends on local anode potential; it is NOT observable from pack-level OBD data. The index counts exposure (Ah x C-rate while cold), not damage."
+ },
+ "gapsWarmCool": {
+  "calendar": {
+   "windowDays": 183,
+   "daysWithDrives": 130,
+   "note": "days without a log are treated as non-driving days (ASSUMPTION: the annualised logged distance 21.5 thousand km agrees with the odometer lifetime mean 21.1 thousand km per year, so logging is near complete; unlogged driving cannot be excluded)"
+  },
+  "summer": {
+   "calendarDays": 113,
+   "drivingDayShare": {
+    "est": 0.655,
+    "lo": 0.566,
+    "hi": 0.743,
+    "nDays": 113,
+    "n": 113
+   },
+   "drivesPerCalendarDay": {
+    "est": 2.699,
+    "lo": 2.23,
+    "hi": 3.195,
+    "nDays": 113,
+    "n": 113
+   },
+   "kmPerCalendarDay": {
+    "est": 70.892,
+    "lo": 48.041,
+    "hi": 96.963,
+    "nDays": 113,
+    "n": 113
+   },
+   "ahPerCalendarDay": {
+    "est": 32.805,
+    "lo": 23.957,
+    "hi": 42.469,
+    "nDays": 113,
+    "n": 113
+   },
+   "driveHoursPerCalendarDay": {
+    "est": 1.413,
+    "lo": 1.07,
+    "hi": 1.788,
+    "nDays": 113,
+    "n": 113
+   },
+   "startsAfter>=4hPerDay": {
+    "est": 0.788,
+    "lo": 0.664,
+    "hi": 0.912,
+    "nDays": 113,
+    "n": 113
+   },
+   "startsWithTstart<15PerDay": {
+    "est": 0.053,
+    "lo": 0.009,
+    "hi": 0.115,
+    "nDays": 113,
+    "n": 113
+   },
+   "engineStartsPerDay": {
+    "est": 56.31,
+    "lo": 39.708,
+    "hi": 73.993,
+    "nDays": 113,
+    "n": 113
+   },
+   "ahPerKm": {
+    "est": 0.4627,
+    "lo": 0.4209,
+    "hi": 0.5216,
+    "nDays": 74,
+    "n": 305
+   },
+   "gtcPerKm_5Ah": {
+    "est": 0.0925,
+    "lo": 0.0842,
+    "hi": 0.1043,
+    "nDays": 74,
+    "n": 305
+   },
+   "gtcPerKm_2p1kWh": {
+    "est": 0.0799,
+    "lo": 0.0727,
+    "hi": 0.09,
+    "nDays": 74,
+    "n": 305
+   },
+   "tripKm_median": {
+    "est": 7.271,
+    "lo": 5.039,
+    "hi": 10.264,
+    "nDays": 74,
+    "n": 305
+   },
+   "tripMin_median": {
+    "est": 17.683,
+    "lo": 14.483,
+    "hi": 22.283,
+    "nDays": 74,
+    "n": 305
+   },
+   "share_trips_lt3km": {
+    "est": 0.311,
+    "lo": 0.248,
+    "hi": 0.378,
+    "nDays": 74,
+    "n": 305
+   },
+   "gapQuantiles_h": {
+    "10": 0.13,
+    "25": 0.37,
+    "50": 1.47,
+    "75": 8.42,
+    "90": 20.15
+   },
+   "gapShares": {
+    "<10min": {
+     "est": 0.148,
+     "lo": 0.107,
+     "hi": 0.189,
+     "nDays": 73,
+     "n": 304
+    },
+    "<1h": {
+     "est": 0.441,
+     "lo": 0.379,
+     "hi": 0.499,
+     "nDays": 73,
+     "n": 304
+    },
+    ">=4h": {
+     "est": 0.293,
+     "lo": 0.255,
+     "hi": 0.337,
+     "nDays": 73,
+     "n": 304
+    },
+    ">=12h": {
+     "est": 0.207,
+     "lo": 0.176,
+     "hi": 0.244,
+     "nDays": 73,
+     "n": 304
+    }
+   },
+   "warmRestart<10min_shareOfAh": {
+    "est": 0.113,
+    "lo": 0.07,
+    "hi": 0.162,
+    "nDays": 74,
+    "n": 305
+   },
+   "urbanShareOfKm_speedBelow60": 0.282,
+   "Tstart_median": 29.2,
+   "ambient_median": 22.0
+  },
+  "autumn": {
+   "calendarDays": 70,
+   "drivingDayShare": {
+    "est": 0.8,
+    "lo": 0.7,
+    "hi": 0.886,
+    "nDays": 70,
+    "n": 70
+   },
+   "drivesPerCalendarDay": {
+    "est": 5.143,
+    "lo": 4.3,
+    "hi": 6.0,
+    "nDays": 70,
+    "n": 70
+   },
+   "kmPerCalendarDay": {
+    "est": 39.78,
+    "lo": 24.217,
+    "hi": 59.833,
+    "nDays": 70,
+    "n": 70
+   },
+   "ahPerCalendarDay": {
+    "est": 23.831,
+    "lo": 17.657,
+    "hi": 31.191,
+    "nDays": 70,
+    "n": 70
+   },
+   "driveHoursPerCalendarDay": {
+    "est": 1.216,
+    "lo": 0.935,
+    "hi": 1.539,
+    "nDays": 70,
+    "n": 70
+   },
+   "startsAfter>=4hPerDay": {
+    "est": 1.343,
+    "lo": 1.143,
+    "hi": 1.543,
+    "nDays": 70,
+    "n": 70
+   },
+   "startsWithTstart<15PerDay": {
+    "est": 0.886,
+    "lo": 0.586,
+    "hi": 1.257,
+    "nDays": 70,
+    "n": 70
+   },
+   "engineStartsPerDay": {
+    "est": 32.029,
+    "lo": 20.971,
+    "hi": 45.173,
+    "nDays": 70,
+    "n": 70
+   },
+   "ahPerKm": {
+    "est": 0.5991,
+    "lo": 0.5015,
+    "hi": 0.7626,
+    "nDays": 56,
+    "n": 360
+   },
+   "gtcPerKm_5Ah": {
+    "est": 0.1198,
+    "lo": 0.1003,
+    "hi": 0.1525,
+    "nDays": 56,
+    "n": 360
+   },
+   "gtcPerKm_2p1kWh": {
+    "est": 0.1033,
+    "lo": 0.0866,
+    "hi": 0.1314,
+    "nDays": 56,
+    "n": 360
+   },
+   "tripKm_median": {
+    "est": 2.364,
+    "lo": 2.295,
+    "hi": 2.389,
+    "nDays": 56,
+    "n": 360
+   },
+   "tripMin_median": {
+    "est": 7.867,
+    "lo": 7.467,
+    "hi": 8.367,
+    "nDays": 56,
+    "n": 360
+   },
+   "share_trips_lt3km": {
+    "est": 0.678,
+    "lo": 0.613,
+    "hi": 0.738,
+    "nDays": 56,
+    "n": 360
+   },
+   "gapQuantiles_h": {
+    "10": 0.08,
+    "25": 0.15,
+    "50": 0.46,
+    "75": 4.58,
+    "90": 11.83
+   },
+   "gapShares": {
+    "<10min": {
+     "est": 0.297,
+     "lo": 0.258,
+     "hi": 0.335,
+     "nDays": 56,
+     "n": 360
+    },
+    "<1h": {
+     "est": 0.589,
+     "lo": 0.547,
+     "hi": 0.625,
+     "nDays": 56,
+     "n": 360
+    },
+    ">=4h": {
+     "est": 0.261,
+     "lo": 0.222,
+     "hi": 0.309,
+     "nDays": 56,
+     "n": 360
+    },
+    ">=12h": {
+     "est": 0.094,
+     "lo": 0.074,
+     "hi": 0.118,
+     "nDays": 56,
+     "n": 360
+    }
+   },
+   "warmRestart<10min_shareOfAh": {
+    "est": 0.195,
+    "lo": 0.13,
+    "hi": 0.274,
+    "nDays": 56,
+    "n": 360
+   },
+   "urbanShareOfKm_speedBelow60": 0.493,
+   "Tstart_median": 21.0,
+   "ambient_median": 13.0
+  },
+  "all": {
+   "calendarDays": 183,
+   "drivingDayShare": {
+    "est": 0.71,
+    "lo": 0.645,
+    "hi": 0.776,
+    "nDays": 183,
+    "n": 183
+   },
+   "drivesPerCalendarDay": {
+    "est": 3.634,
+    "lo": 3.158,
+    "hi": 4.104,
+    "nDays": 183,
+    "n": 183
+   },
+   "kmPerCalendarDay": {
+    "est": 58.991,
+    "lo": 43.21,
+    "hi": 75.778,
+    "nDays": 183,
+    "n": 183
+   },
+   "ahPerCalendarDay": {
+    "est": 29.372,
+    "lo": 23.333,
+    "hi": 35.572,
+    "nDays": 183,
+    "n": 183
+   },
+   "driveHoursPerCalendarDay": {
+    "est": 1.338,
+    "lo": 1.097,
+    "hi": 1.59,
+    "nDays": 183,
+    "n": 183
+   },
+   "startsAfter>=4hPerDay": {
+    "est": 1.0,
+    "lo": 0.885,
+    "hi": 1.115,
+    "nDays": 183,
+    "n": 183
+   },
+   "startsWithTstart<15PerDay": {
+    "est": 0.372,
+    "lo": 0.235,
+    "hi": 0.525,
+    "nDays": 183,
+    "n": 183
+   },
+   "engineStartsPerDay": {
+    "est": 47.022,
+    "lo": 36.022,
+    "hi": 58.525,
+    "nDays": 183,
+    "n": 183
+   },
+   "ahPerKm": {
+    "est": 0.4979,
+    "lo": 0.4558,
+    "hi": 0.5577,
+    "nDays": 130,
+    "n": 665
+   },
+   "gtcPerKm_5Ah": {
+    "est": 0.0996,
+    "lo": 0.0912,
+    "hi": 0.1115,
+    "nDays": 130,
+    "n": 665
+   },
+   "gtcPerKm_2p1kWh": {
+    "est": 0.086,
+    "lo": 0.0787,
+    "hi": 0.0962,
+    "nDays": 130,
+    "n": 665
+   },
+   "tripKm_median": {
+    "est": 2.845,
+    "lo": 2.484,
+    "hi": 3.638,
+    "nDays": 130,
+    "n": 665
+   },
+   "tripMin_median": {
+    "est": 10.05,
+    "lo": 8.783,
+    "hi": 12.133,
+    "nDays": 130,
+    "n": 665
+   },
+   "share_trips_lt3km": {
+    "est": 0.51,
+    "lo": 0.449,
+    "hi": 0.568,
+    "nDays": 130,
+    "n": 665
+   },
+   "gapQuantiles_h": {
+    "10": 0.1,
+    "25": 0.18,
+    "50": 0.81,
+    "75": 5.9,
+    "90": 15.82
+   },
+   "gapShares": {
+    "<10min": {
+     "est": 0.229,
+     "lo": 0.196,
+     "hi": 0.259,
+     "nDays": 129,
+     "n": 664
+    },
+    "<1h": {
+     "est": 0.521,
+     "lo": 0.481,
+     "hi": 0.556,
+     "nDays": 129,
+     "n": 664
+    },
+    ">=4h": {
+     "est": 0.276,
+     "lo": 0.248,
+     "hi": 0.308,
+     "nDays": 129,
+     "n": 664
+    },
+    ">=12h": {
+     "est": 0.146,
+     "lo": 0.126,
+     "hi": 0.169,
+     "nDays": 129,
+     "n": 664
+    }
+   },
+   "warmRestart<10min_shareOfAh": {
+    "est": 0.138,
+    "lo": 0.101,
+    "hi": 0.18,
+    "nDays": 130,
+    "n": 665
+   },
+   "urbanShareOfKm_speedBelow60": 0.336,
+   "Tstart_median": 24.5,
+   "ambient_median": 18.0
+  },
+  "byMonth": [
+   {
+    "month": 5,
+    "calendarDays": 21.0,
+    "drivingDays": 10.0,
+    "drives": 38.0,
+    "km": 357.6,
+    "ah": 191.9,
+    "driveHours": 11.8
+   },
+   {
+    "month": 6,
+    "calendarDays": 30.0,
+    "drivingDays": 18.0,
+    "drives": 63.0,
+    "km": 2616.4,
+    "ah": 1077.2,
+    "driveHours": 44.1
+   },
+   {
+    "month": 7,
+    "calendarDays": 31.0,
+    "drivingDays": 20.0,
+    "drives": 93.0,
+    "km": 2897.6,
+    "ah": 1409.5,
+    "driveHours": 56.0
+   },
+   {
+    "month": 8,
+    "calendarDays": 31.0,
+    "drivingDays": 26.0,
+    "drives": 111.0,
+    "km": 2139.1,
+    "ah": 1028.4,
+    "driveHours": 47.8
+   },
+   {
+    "month": 9,
+    "calendarDays": 30.0,
+    "drivingDays": 30.0,
+    "drives": 186.0,
+    "km": 799.8,
+    "ah": 629.5,
+    "driveHours": 33.6
+   },
+   {
+    "month": 10,
+    "calendarDays": 31.0,
+    "drivingDays": 17.0,
+    "drives": 115.0,
+    "km": 1707.0,
+    "ah": 823.1,
+    "driveHours": 39.3
+   },
+   {
+    "month": 11,
+    "calendarDays": 9.0,
+    "drivingDays": 9.0,
+    "drives": 59.0,
+    "km": 277.9,
+    "ah": 215.6,
+    "driveHours": 12.2
+   }
+  ],
+  "byWeekday": [
+   {
+    "season": "autumn",
+    "wd": 0,
+    "days": 10.0,
+    "drivesPerDay": 3.9,
+    "kmPerDay": 11.51,
+    "ahPerDay": 10.89
+   },
+   {
+    "season": "autumn",
+    "wd": 1,
+    "days": 10.0,
+    "drivesPerDay": 4.7,
+    "kmPerDay": 18.88,
+    "ahPerDay": 15.07
+   },
+   {
+    "season": "autumn",
+    "wd": 2,
+    "days": 10.0,
+    "drivesPerDay": 4.9,
+    "kmPerDay": 49.92,
+    "ahPerDay": 22.36
+   },
+   {
+    "season": "autumn",
+    "wd": 3,
+    "days": 10.0,
+    "drivesPerDay": 5.2,
+    "kmPerDay": 36.26,
+    "ahPerDay": 26.73
+   },
+   {
+    "season": "autumn",
+    "wd": 4,
+    "days": 10.0,
+    "drivesPerDay": 3.3,
+    "kmPerDay": 29.86,
+    "ahPerDay": 19.32
+   },
+   {
+    "season": "autumn",
+    "wd": 5,
+    "days": 10.0,
+    "drivesPerDay": 7.4,
+    "kmPerDay": 96.98,
+    "ahPerDay": 47.67
+   },
+   {
+    "season": "autumn",
+    "wd": 6,
+    "days": 10.0,
+    "drivesPerDay": 6.6,
+    "kmPerDay": 35.06,
+    "ahPerDay": 24.79
+   },
+   {
+    "season": "summer",
+    "wd": 0,
+    "days": 17.0,
+    "drivesPerDay": 2.24,
+    "kmPerDay": 38.22,
+    "ahPerDay": 24.78
+   },
+   {
+    "season": "summer",
+    "wd": 1,
+    "days": 16.0,
+    "drivesPerDay": 2.56,
+    "kmPerDay": 51.19,
+    "ahPerDay": 24.15
+   },
+   {
+    "season": "summer",
+    "wd": 2,
+    "days": 16.0,
+    "drivesPerDay": 1.62,
+    "kmPerDay": 26.73,
+    "ahPerDay": 14.35
+   },
+   {
+    "season": "summer",
+    "wd": 3,
+    "days": 16.0,
+    "drivesPerDay": 2.56,
+    "kmPerDay": 74.79,
+    "ahPerDay": 33.68
+   },
+   {
+    "season": "summer",
+    "wd": 4,
+    "days": 16.0,
+    "drivesPerDay": 1.94,
+    "kmPerDay": 75.47,
+    "ahPerDay": 33.03
+   },
+   {
+    "season": "summer",
+    "wd": 5,
+    "days": 16.0,
+    "drivesPerDay": 4.19,
+    "kmPerDay": 108.08,
+    "ahPerDay": 51.79
+   },
+   {
+    "season": "summer",
+    "wd": 6,
+    "days": 16.0,
+    "drivesPerDay": 3.81,
+    "kmPerDay": 123.81,
+    "ahPerDay": 48.35
+   }
+  ],
+  "startsByHour": [
+   {
+    "season": "autumn",
+    "hb": "[12, 15)",
+    "n": 77,
+    "km_med": 2.3,
+    "Tstart_med": 20.5,
+    "gap_med_h": 0.39
+   },
+   {
+    "season": "autumn",
+    "hb": "[15, 18)",
+    "n": 62,
+    "km_med": 2.08,
+    "Tstart_med": 24.88,
+    "gap_med_h": 0.27
+   },
+   {
+    "season": "autumn",
+    "hb": "[18, 21)",
+    "n": 73,
+    "km_med": 3.32,
+    "Tstart_med": 26.5,
+    "gap_med_h": 0.97
+   },
+   {
+    "season": "autumn",
+    "hb": "[21, 24)",
+    "n": 28,
+    "km_med": 2.74,
+    "Tstart_med": 26.42,
+    "gap_med_h": 0.9
+   },
+   {
+    "season": "autumn",
+    "hb": "[6, 9)",
+    "n": 81,
+    "km_med": 2.35,
+    "Tstart_med": 17.0,
+    "gap_med_h": 0.24
+   },
+   {
+    "season": "autumn",
+    "hb": "[9, 12)",
+    "n": 39,
+    "km_med": 2.37,
+    "Tstart_med": 17.25,
+    "gap_med_h": 0.82
+   },
+   {
+    "season": "summer",
+    "hb": "[12, 15)",
+    "n": 69,
+    "km_med": 4.67,
+    "Tstart_med": 25.25,
+    "gap_med_h": 1.36
+   },
+   {
+    "season": "summer",
+    "hb": "[15, 18)",
+    "n": 61,
+    "km_med": 10.76,
+    "Tstart_med": 30.33,
+    "gap_med_h": 0.72
+   },
+   {
+    "season": "summer",
+    "hb": "[18, 21)",
+    "n": 74,
+    "km_med": 7.11,
+    "Tstart_med": 32.25,
+    "gap_med_h": 1.46
+   },
+   {
+    "season": "summer",
+    "hb": "[21, 24)",
+    "n": 45,
+    "km_med": 12.04,
+    "Tstart_med": 34.75,
+    "gap_med_h": 0.88
+   },
+   {
+    "season": "summer",
+    "hb": "[6, 9)",
+    "n": 13,
+    "km_med": 3.64,
+    "Tstart_med": 22.5,
+    "gap_med_h": 13.62
+   },
+   {
+    "season": "summer",
+    "hb": "[9, 12)",
+    "n": 43,
+    "km_med": 5.81,
+    "Tstart_med": 22.21,
+    "gap_med_h": 11.74
+   }
+  ],
+  "dayNight": {
+   "summer": {
+    "shareOfAh_night_21to06": 0.135
+   },
+   "autumn": {
+    "shareOfAh_night_21to06": 0.097
+   }
+  },
+  "coolDownModel": {
+   "tau_h": 7.55,
+   "tau_ci": [
+    6.94,
+    8.26
+   ],
+   "offset_summer_C": 1.16,
+   "offset_summer_ci": [
+    0.33,
+    1.97
+   ],
+   "offset_autumn_C": 3.41,
+   "offset_autumn_ci": [
+    2.57,
+    4.2
+   ],
+   "mae_C": 0.97,
+   "bias_C": -0.29,
+   "n": 369,
+   "nDays": 126,
+   "byGap": [
+    {
+     "gapH": [
+      0.05,
+      0.5
+     ],
+     "n": 267,
+     "mae": 0.41,
+     "bias": -0.29,
+     "obsDeltaT": 0.08,
+     "maePersistence": 0.45
+    },
+    {
+     "gapH": [
+      0.5,
+      2
+     ],
+     "n": 128,
+     "mae": 0.5,
+     "bias": -0.23,
+     "obsDeltaT": -0.95,
+     "maePersistence": 1.25
+    },
+    {
+     "gapH": [
+      2,
+      6
+     ],
+     "n": 81,
+     "mae": 1.22,
+     "bias": -0.53,
+     "obsDeltaT": -1.82,
+     "maePersistence": 2.82
+    },
+    {
+     "gapH": [
+      6,
+      12
+     ],
+     "n": 66,
+     "mae": 2.36,
+     "bias": -0.99,
+     "obsDeltaT": -7.19,
+     "maePersistence": 10.26
+    },
+    {
+     "gapH": [
+      12,
+      24
+     ],
+     "n": 71,
+     "mae": 1.62,
+     "bias": 0.34,
+     "obsDeltaT": -14.24,
+     "maePersistence": 14.39
+    },
+    {
+     "gapH": [
+      24,
+      400
+     ],
+     "n": 23,
+     "mae": 3.29,
+     "bias": 0.31,
+     "obsDeltaT": -12.26,
+     "maePersistence": 12.97
+    }
+   ],
+   "holdout_fitSummer_predictAutumn": {
+    "tau_h": 8.71,
+    "offset_C": 0.54,
+    "n": 346,
+    "mae_C": 1.04,
+    "bias_C": -0.78,
+    "gaps>=6h": {
+     "n": 82,
+     "mae": 2.64,
+     "bias": -2.07
+    }
+   }
+  },
+  "diurnalAmbient": {
+   "label": "A = day mean + amp cos(w (h - hpk)); vehicle ambient sensor at drive start/end, day fixed effects (sensor uncalibrated; heat-soak bias possible)",
+   "autumn": {
+    "amp": 5.81,
+    "amp_ci": [
+     4.53,
+     7.33
+    ],
+    "hpk": 15.53,
+    "nSamples": 665,
+    "nDays": 56,
+    "bootDraws": 400
+   },
+   "summer": {
+    "amp": 6.61,
+    "amp_ci": [
+     5.63,
+     7.68
+    ],
+    "hpk": 15.93,
+    "nSamples": 624,
+    "nDays": 74,
+    "bootDraws": 400
+   },
+   "all": {
+    "amp": 5.97,
+    "amp_ci": [
+     5.11,
+     6.83
+    ],
+    "hpk": 15.69,
+    "nSamples": 1289,
+    "nDays": 130,
+    "bootDraws": 400
+   }
+  },
+  "stateModelValidation": {
+   "label": "free-running simulation over all 665 drives from the first observed start temperature; no re-anchoring (inputs: ambient at drives, I^2 slices, clock)",
+   "mae_Tstart": 1.93,
+   "bias_Tstart": -0.64,
+   "mae_Tend": 1.8,
+   "bias_Tend": -0.53,
+   "ahShareByTbin_sim": {
+    "<0": 0.0,
+    "0-5": 0.0001,
+    "5-10": 0.0024,
+    "10-15": 0.0171,
+    "15-20": 0.0597,
+    "20-25": 0.1155,
+    "25-30": 0.172,
+    "30-35": 0.2441,
+    "35-40": 0.2117,
+    "40-45": 0.159,
+    ">=45": 0.0183
+   },
+   "ahShareByTbin_obs": {
+    "<0": 0.0,
+    "0-5": 0.0005,
+    "5-10": 0.0042,
+    "10-15": 0.0208,
+    "15-20": 0.0609,
+    "20-25": 0.1018,
+    "25-30": 0.1399,
+    "30-35": 0.2285,
+    "35-40": 0.317,
+    "40-45": 0.1256,
+    ">=45": 0.0009
+   },
+   "ahShare_ge35_sim": 0.389,
+   "ahShare_ge35_obs": 0.4436,
+   "ahShare_lt15_sim": 0.0197,
+   "ahShare_lt15_obs": 0.0254,
+   "summer": {
+    "mae_Tstart": 2.02,
+    "bias_Tstart": -0.9,
+    "mae_Tend": 1.83,
+    "bias_Tend": -0.9
+   },
+   "autumn": {
+    "mae_Tstart": 1.85,
+    "bias_Tstart": -0.43,
+    "mae_Tend": 1.77,
+    "bias_Tend": -0.22
+   },
+   "holdout_summerFit_autumnFreeRun": {
+    "n": 360,
+    "mae_Tstart": 2.09,
+    "bias_Tstart": -0.91,
+    "mae_Tend": 1.92,
+    "bias_Tend": -0.16,
+    "ahShare_lt15_sim": 0.0697,
+    "ahShare_lt15_obs": 0.0794,
+    "ahShare_ge35_sim": 0.0976,
+    "ahShare_ge35_obs": 0.1185
+   }
+  }
+ },
+ "dynamics": {
+  "summer": {
+   "nDrives": 305,
+   "nDays": 74,
+   "episodes_chg_gt10C_per100km": {
+    "est": 178.7,
+    "lo": 160.14,
+    "hi": 203.73,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_chg_gt10C_perHour": {
+    "est": 89.64,
+    "lo": 80.25,
+    "hi": 97.67,
+    "nDays": 74,
+    "n": 305
+   },
+   "seconds_chg_gt10C_perHour": {
+    "est": 274.29,
+    "lo": 247.7,
+    "hi": 296.67,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_chg_gt15C_per100km": {
+    "est": 84.27,
+    "lo": 76.37,
+    "hi": 93.56,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_chg_gt15C_perHour": {
+    "est": 42.27,
+    "lo": 36.64,
+    "hi": 46.79,
+    "nDays": 74,
+    "n": 305
+   },
+   "seconds_chg_gt15C_perHour": {
+    "est": 112.46,
+    "lo": 96.58,
+    "hi": 125.87,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_chg_gt20C_per100km": {
+    "est": 25.73,
+    "lo": 22.67,
+    "hi": 28.68,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_chg_gt20C_perHour": {
+    "est": 12.91,
+    "lo": 10.67,
+    "hi": 14.84,
+    "nDays": 74,
+    "n": 305
+   },
+   "seconds_chg_gt20C_perHour": {
+    "est": 26.49,
+    "lo": 21.93,
+    "hi": 30.72,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_chg_gt30C_per100km": {
+    "est": 3.23,
+    "lo": 2.34,
+    "hi": 3.97,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_chg_gt30C_perHour": {
+    "est": 1.62,
+    "lo": 1.08,
+    "hi": 2.12,
+    "nDays": 74,
+    "n": 305
+   },
+   "seconds_chg_gt30C_perHour": {
+    "est": 3.14,
+    "lo": 2.14,
+    "hi": 4.03,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_dis_gt10C_per100km": {
+    "est": 147.08,
+    "lo": 132.23,
+    "hi": 166.6,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_dis_gt10C_perHour": {
+    "est": 73.78,
+    "lo": 65.45,
+    "hi": 80.81,
+    "nDays": 74,
+    "n": 305
+   },
+   "seconds_dis_gt10C_perHour": {
+    "est": 207.5,
+    "lo": 185.49,
+    "hi": 226.16,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_dis_gt15C_per100km": {
+    "est": 58.66,
+    "lo": 51.65,
+    "hi": 67.44,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_dis_gt15C_perHour": {
+    "est": 29.42,
+    "lo": 25.39,
+    "hi": 32.97,
+    "nDays": 74,
+    "n": 305
+   },
+   "seconds_dis_gt15C_perHour": {
+    "est": 54.56,
+    "lo": 47.68,
+    "hi": 60.7,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_dis_gt20C_per100km": {
+    "est": 22.12,
+    "lo": 19.1,
+    "hi": 25.9,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_dis_gt20C_perHour": {
+    "est": 11.1,
+    "lo": 9.32,
+    "hi": 12.73,
+    "nDays": 74,
+    "n": 305
+   },
+   "seconds_dis_gt20C_perHour": {
+    "est": 15.47,
+    "lo": 12.94,
+    "hi": 17.66,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_dis_gt30C_per100km": {
+    "est": 2.67,
+    "lo": 2.16,
+    "hi": 3.31,
+    "nDays": 74,
+    "n": 305
+   },
+   "episodes_dis_gt30C_perHour": {
+    "est": 1.34,
+    "lo": 1.06,
+    "hi": 1.61,
+    "nDays": 74,
+    "n": 305
+   },
+   "seconds_dis_gt30C_perHour": {
+    "est": 1.87,
+    "lo": 1.45,
+    "hi": 2.29,
+    "nDays": 74,
+    "n": 305
+   },
+   "engineStarts_per100km": {
+    "est": 79.43,
+    "lo": 71.78,
+    "hi": 90.03,
+    "nDays": 74,
+    "n": 305
+   },
+   "engineStarts_perHour": {
+    "est": 39.84,
+    "lo": 36.02,
+    "hi": 43.31,
+    "nDays": 74,
+    "n": 305
+   },
+   "engineOnTimeShare": {
+    "est": 0.455,
+    "lo": 0.408,
+    "hi": 0.49,
+    "nDays": 74,
+    "n": 305
+   },
+   "startImpulse_median_A": {
+    "est": 66.2,
+    "lo": 63.7,
+    "hi": 69.3,
+    "nDays": 73,
+    "n": 298
+   },
+   "hardAccel_gt2ms2_per100km": {
+    "est": 11.73,
+    "lo": 9.25,
+    "hi": 15.35,
+    "nDays": 74,
+    "n": 305
+   },
+   "hardDecel_lt-2ms2_per100km": {
+    "est": 13.73,
+    "lo": 11.41,
+    "hi": 16.87,
+    "nDays": 74,
+    "n": 305
+   },
+   "a_rms_medianPerDrive": {
+    "est": 0.492,
+    "lo": 0.48,
+    "hi": 0.506,
+    "nDays": 73,
+    "n": 302
+   },
+   "jerk_rms_medianPerDrive": {
+    "est": 0.238,
+    "lo": 0.228,
+    "hi": 0.246,
+    "nDays": 73,
+    "n": 302
+   },
+   "pke_m_s2_medianPerDrive": {
+    "est": 0.313,
+    "lo": 0.293,
+    "hi": 0.329,
+    "nDays": 73,
+    "n": 302
+   },
+   "a_p95_medianPerDrive": {
+    "est": 0.833,
+    "lo": 0.694,
+    "hi": 0.833,
+    "nDays": 73,
+    "n": 302
+   },
+   "a_p05_medianPerDrive": {
+    "est": -0.833,
+    "lo": -0.833,
+    "hi": -0.833,
+    "nDays": 73,
+    "n": 302
+   },
+   "peak_c_chg_medianPerDrive": {
+    "est": 22.35,
+    "lo": 21.6,
+    "hi": 23.41,
+    "nDays": 74,
+    "n": 305
+   },
+   "peak_c_dis_medianPerDrive": {
+    "est": 24.41,
+    "lo": 21.5,
+    "hi": 26.95,
+    "nDays": 74,
+    "n": 305
+   },
+   "i2h_per_km": {
+    "est": 22.5,
+    "lo": 20.5,
+    "hi": 25.2,
+    "nDays": 74,
+    "n": 305
+   },
+   "Irms_A": 33.61,
+   "byCadenceRegime_chg_gt20C_per100km": {
+    "fast": {
+     "est": 20.52,
+     "lo": 17.36,
+     "hi": 25.09,
+     "nDays": 17,
+     "n": 69
+    },
+    "slow": {
+     "est": 27.47,
+     "lo": 24.24,
+     "hi": 30.78,
+     "nDays": 54,
+     "n": 224
+    }
+   },
+   "byCadenceRegime_dis_gt20C_per100km": {
+    "fast": {
+     "est": 24.46,
+     "lo": 19.97,
+     "hi": 31.14,
+     "nDays": 17,
+     "n": 69
+    },
+    "slow": {
+     "est": 22.36,
+     "lo": 19.03,
+     "hi": 26.95,
+     "nDays": 54,
+     "n": 224
+    }
+   }
+  },
+  "autumn": {
+   "nDrives": 360,
+   "nDays": 56,
+   "episodes_chg_gt10C_per100km": {
+    "est": 188.75,
+    "lo": 163.16,
+    "hi": 223.79,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_chg_gt10C_perHour": {
+    "est": 61.76,
+    "lo": 51.65,
+    "hi": 71.45,
+    "nDays": 56,
+    "n": 360
+   },
+   "seconds_chg_gt10C_perHour": {
+    "est": 194.96,
+    "lo": 172.69,
+    "hi": 218.06,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_chg_gt15C_per100km": {
+    "est": 84.64,
+    "lo": 72.66,
+    "hi": 101.41,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_chg_gt15C_perHour": {
+    "est": 27.69,
+    "lo": 21.78,
+    "hi": 33.94,
+    "nDays": 56,
+    "n": 360
+   },
+   "seconds_chg_gt15C_perHour": {
+    "est": 70.1,
+    "lo": 56.56,
+    "hi": 85.1,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_chg_gt20C_per100km": {
+    "est": 22.19,
+    "lo": 16.63,
+    "hi": 29.66,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_chg_gt20C_perHour": {
+    "est": 7.26,
+    "lo": 4.52,
+    "hi": 10.4,
+    "nDays": 56,
+    "n": 360
+   },
+   "seconds_chg_gt20C_perHour": {
+    "est": 14.25,
+    "lo": 9.69,
+    "hi": 18.95,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_chg_gt30C_per100km": {
+    "est": 1.19,
+    "lo": 0.62,
+    "hi": 1.77,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_chg_gt30C_perHour": {
+    "est": 0.39,
+    "lo": 0.17,
+    "hi": 0.63,
+    "nDays": 56,
+    "n": 360
+   },
+   "seconds_chg_gt30C_perHour": {
+    "est": 0.75,
+    "lo": 0.32,
+    "hi": 1.18,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_dis_gt10C_per100km": {
+    "est": 138.83,
+    "lo": 119.84,
+    "hi": 163.05,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_dis_gt10C_perHour": {
+    "est": 45.43,
+    "lo": 36.16,
+    "hi": 54.67,
+    "nDays": 56,
+    "n": 360
+   },
+   "seconds_dis_gt10C_perHour": {
+    "est": 128.44,
+    "lo": 107.22,
+    "hi": 148.28,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_dis_gt15C_per100km": {
+    "est": 47.08,
+    "lo": 38.89,
+    "hi": 57.87,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_dis_gt15C_perHour": {
+    "est": 15.4,
+    "lo": 10.98,
+    "hi": 19.93,
+    "nDays": 56,
+    "n": 360
+   },
+   "seconds_dis_gt15C_perHour": {
+    "est": 29.41,
+    "lo": 22.69,
+    "hi": 35.86,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_dis_gt20C_per100km": {
+    "est": 13.9,
+    "lo": 10.82,
+    "hi": 17.26,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_dis_gt20C_perHour": {
+    "est": 4.55,
+    "lo": 2.86,
+    "hi": 6.16,
+    "nDays": 56,
+    "n": 360
+   },
+   "seconds_dis_gt20C_perHour": {
+    "est": 6.56,
+    "lo": 4.42,
+    "hi": 8.46,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_dis_gt30C_per100km": {
+    "est": 1.51,
+    "lo": 0.96,
+    "hi": 2.27,
+    "nDays": 56,
+    "n": 360
+   },
+   "episodes_dis_gt30C_perHour": {
+    "est": 0.49,
+    "lo": 0.29,
+    "hi": 0.69,
+    "nDays": 56,
+    "n": 360
+   },
+   "seconds_dis_gt30C_perHour": {
+    "est": 0.69,
+    "lo": 0.37,
+    "hi": 1.07,
+    "nDays": 56,
+    "n": 360
+   },
+   "engineStarts_per100km": {
+    "est": 80.51,
+    "lo": 70.35,
+    "hi": 94.39,
+    "nDays": 56,
+    "n": 360
+   },
+   "engineStarts_perHour": {
+    "est": 26.34,
+    "lo": 21.51,
+    "hi": 31.01,
+    "nDays": 56,
+    "n": 360
+   },
+   "engineOnTimeShare": {
+    "est": 0.358,
+    "lo": 0.301,
+    "hi": 0.411,
+    "nDays": 56,
+    "n": 360
+   },
+   "startImpulse_median_A": {
+    "est": 44.2,
+    "lo": 36.8,
+    "hi": 50.0,
+    "nDays": 56,
+    "n": 328
+   },
+   "hardAccel_gt2ms2_per100km": {
+    "est": 14.26,
+    "lo": 9.91,
+    "hi": 20.58,
+    "nDays": 56,
+    "n": 360
+   },
+   "hardDecel_lt-2ms2_per100km": {
+    "est": 16.7,
+    "lo": 13.01,
+    "hi": 22.23,
+    "nDays": 56,
+    "n": 360
+   },
+   "a_rms_medianPerDrive": {
+    "est": 0.505,
+    "lo": 0.484,
+    "hi": 0.524,
+    "nDays": 56,
+    "n": 360
+   },
+   "jerk_rms_medianPerDrive": {
+    "est": 0.231,
+    "lo": 0.223,
+    "hi": 0.238,
+    "nDays": 56,
+    "n": 360
+   },
+   "pke_m_s2_medianPerDrive": {
+    "est": 0.327,
+    "lo": 0.314,
+    "hi": 0.345,
+    "nDays": 56,
+    "n": 360
+   },
+   "a_p95_medianPerDrive": {
+    "est": 0.833,
+    "lo": 0.833,
+    "hi": 0.833,
+    "nDays": 56,
+    "n": 360
+   },
+   "a_p05_medianPerDrive": {
+    "est": -0.833,
+    "lo": -0.833,
+    "hi": -0.833,
+    "nDays": 56,
+    "n": 360
+   },
+   "peak_c_chg_medianPerDrive": {
+    "est": 18.4,
+    "lo": 17.88,
+    "hi": 19.2,
+    "nDays": 56,
+    "n": 360
+   },
+   "peak_c_dis_medianPerDrive": {
+    "est": 15.87,
+    "lo": 15.0,
+    "hi": 17.4,
+    "nDays": 56,
+    "n": 360
+   },
+   "i2h_per_km": {
+    "est": 25.0,
+    "lo": 21.1,
+    "hi": 30.8,
+    "nDays": 56,
+    "n": 360
+   },
+   "Irms_A": 28.58,
+   "byCadenceRegime_chg_gt20C_per100km": {
+    "fast": {
+     "est": 25.3,
+     "lo": 14.47,
+     "hi": 38.49,
+     "nDays": 28,
+     "n": 159
+    },
+    "slow": {
+     "est": 19.65,
+     "lo": 15.41,
+     "hi": 23.88,
+     "nDays": 34,
+     "n": 201
+    }
+   },
+   "byCadenceRegime_dis_gt20C_per100km": {
+    "fast": {
+     "est": 16.12,
+     "lo": 10.41,
+     "hi": 21.78,
+     "nDays": 28,
+     "n": 159
+    },
+    "slow": {
+     "est": 12.08,
+     "lo": 8.91,
+     "hi": 15.08,
+     "nDays": 34,
+     "n": 201
+    }
+   }
+  },
+  "all": {
+   "nDrives": 665,
+   "nDays": 130,
+   "episodes_chg_gt10C_per100km": {
+    "est": 181.29,
+    "lo": 165.79,
+    "hi": 201.49,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_chg_gt10C_perHour": {
+    "est": 79.95,
+    "lo": 72.45,
+    "hi": 86.55,
+    "nDays": 130,
+    "n": 665
+   },
+   "seconds_chg_gt10C_perHour": {
+    "est": 246.71,
+    "lo": 225.32,
+    "hi": 265.89,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_chg_gt15C_per100km": {
+    "est": 84.37,
+    "lo": 77.7,
+    "hi": 92.43,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_chg_gt15C_perHour": {
+    "est": 37.21,
+    "lo": 32.75,
+    "hi": 41.4,
+    "nDays": 130,
+    "n": 665
+   },
+   "seconds_chg_gt15C_perHour": {
+    "est": 97.73,
+    "lo": 84.88,
+    "hi": 109.63,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_chg_gt20C_per100km": {
+    "est": 24.82,
+    "lo": 21.96,
+    "hi": 27.71,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_chg_gt20C_perHour": {
+    "est": 10.94,
+    "lo": 9.02,
+    "hi": 12.84,
+    "nDays": 130,
+    "n": 665
+   },
+   "seconds_chg_gt20C_perHour": {
+    "est": 22.23,
+    "lo": 18.58,
+    "hi": 25.8,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_chg_gt30C_per100km": {
+    "est": 2.7,
+    "lo": 1.99,
+    "hi": 3.39,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_chg_gt30C_perHour": {
+    "est": 1.19,
+    "lo": 0.79,
+    "hi": 1.6,
+    "nDays": 130,
+    "n": 665
+   },
+   "seconds_chg_gt30C_perHour": {
+    "est": 2.31,
+    "lo": 1.56,
+    "hi": 3.06,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_dis_gt10C_per100km": {
+    "est": 144.95,
+    "lo": 132.47,
+    "hi": 160.65,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_dis_gt10C_perHour": {
+    "est": 63.92,
+    "lo": 57.03,
+    "hi": 70.22,
+    "nDays": 130,
+    "n": 665
+   },
+   "seconds_dis_gt10C_perHour": {
+    "est": 180.01,
+    "lo": 162.25,
+    "hi": 196.35,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_dis_gt15C_per100km": {
+    "est": 55.67,
+    "lo": 49.98,
+    "hi": 62.71,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_dis_gt15C_perHour": {
+    "est": 24.55,
+    "lo": 21.17,
+    "hi": 27.64,
+    "nDays": 130,
+    "n": 665
+   },
+   "seconds_dis_gt15C_perHour": {
+    "est": 45.82,
+    "lo": 40.34,
+    "hi": 51.14,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_dis_gt20C_per100km": {
+    "est": 20.0,
+    "lo": 17.61,
+    "hi": 22.92,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_dis_gt20C_perHour": {
+    "est": 8.82,
+    "lo": 7.39,
+    "hi": 10.18,
+    "nDays": 130,
+    "n": 665
+   },
+   "seconds_dis_gt20C_perHour": {
+    "est": 12.37,
+    "lo": 10.45,
+    "hi": 14.25,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_dis_gt30C_per100km": {
+    "est": 2.37,
+    "lo": 1.95,
+    "hi": 2.88,
+    "nDays": 130,
+    "n": 665
+   },
+   "episodes_dis_gt30C_perHour": {
+    "est": 1.05,
+    "lo": 0.84,
+    "hi": 1.26,
+    "nDays": 130,
+    "n": 665
+   },
+   "seconds_dis_gt30C_perHour": {
+    "est": 1.46,
+    "lo": 1.15,
+    "hi": 1.8,
+    "nDays": 130,
+    "n": 665
+   },
+   "engineStarts_per100km": {
+    "est": 79.71,
+    "lo": 73.09,
+    "hi": 88.2,
+    "nDays": 130,
+    "n": 665
+   },
+   "engineStarts_perHour": {
+    "est": 35.15,
+    "lo": 31.9,
+    "hi": 38.2,
+    "nDays": 130,
+    "n": 665
+   },
+   "engineOnTimeShare": {
+    "est": 0.421,
+    "lo": 0.382,
+    "hi": 0.455,
+    "nDays": 130,
+    "n": 665
+   },
+   "startImpulse_median_A": {
+    "est": 56.1,
+    "lo": 51.1,
+    "hi": 60.9,
+    "nDays": 129,
+    "n": 626
+   },
+   "hardAccel_gt2ms2_per100km": {
+    "est": 12.38,
+    "lo": 9.96,
+    "hi": 15.52,
+    "nDays": 130,
+    "n": 665
+   },
+   "hardDecel_lt-2ms2_per100km": {
+    "est": 14.5,
+    "lo": 12.44,
+    "hi": 17.19,
+    "nDays": 130,
+    "n": 665
+   },
+   "a_rms_medianPerDrive": {
+    "est": 0.498,
+    "lo": 0.487,
+    "hi": 0.512,
+    "nDays": 129,
+    "n": 662
+   },
+   "jerk_rms_medianPerDrive": {
+    "est": 0.233,
+    "lo": 0.228,
+    "hi": 0.239,
+    "nDays": 129,
+    "n": 662
+   },
+   "pke_m_s2_medianPerDrive": {
+    "est": 0.321,
+    "lo": 0.312,
+    "hi": 0.332,
+    "nDays": 129,
+    "n": 662
+   },
+   "a_p95_medianPerDrive": {
+    "est": 0.833,
+    "lo": 0.833,
+    "hi": 0.833,
+    "nDays": 129,
+    "n": 662
+   },
+   "a_p05_medianPerDrive": {
+    "est": -0.833,
+    "lo": -0.833,
+    "hi": -0.833,
+    "nDays": 129,
+    "n": 662
+   },
+   "peak_c_chg_medianPerDrive": {
+    "est": 20.0,
+    "lo": 19.4,
+    "hi": 21.0,
+    "nDays": 130,
+    "n": 665
+   },
+   "peak_c_dis_medianPerDrive": {
+    "est": 18.68,
+    "lo": 17.74,
+    "hi": 20.09,
+    "nDays": 130,
+    "n": 665
+   },
+   "i2h_per_km": {
+    "est": 23.1,
+    "lo": 21.3,
+    "hi": 25.6,
+    "nDays": 130,
+    "n": 665
+   },
+   "Irms_A": 31.95,
+   "byCadenceRegime_chg_gt20C_per100km": {
+    "fast": {
+     "est": 22.94,
+     "lo": 17.28,
+     "hi": 30.75,
+     "nDays": 45,
+     "n": 228
+    },
+    "slow": {
+     "est": 26.0,
+     "lo": 23.3,
+     "hi": 28.92,
+     "nDays": 88,
+     "n": 425
+    }
+   },
+   "byCadenceRegime_dis_gt20C_per100km": {
+    "fast": {
+     "est": 20.23,
+     "lo": 16.56,
+     "hi": 24.48,
+     "nDays": 45,
+     "n": 228
+    },
+    "slow": {
+     "est": 20.42,
+     "lo": 17.6,
+     "hi": 23.96,
+     "nDays": 88,
+     "n": 425
+    }
+   }
+  },
+  "cadenceNote": "episode counts depend on the logger polling cadence (fast vs slow regime; the regime mix differs by season, see regimeBySeason), so season contrasts of episode counts are partly confounded with cadence; the cadence strata are shown beside the pooled value",
+  "regimeBySeason": {
+   "fast": {
+    "autumn": 159,
+    "summer": 69
+   },
+   "slow": {
+    "autumn": 201,
+    "summer": 224
+   }
+  },
+  "episodes": {
+   "chg_gt10C": {
+    "n": 19571,
+    "nDrives": 592,
+    "nDays": 126,
+    "duration_s_p50_p95_max": [
+     2.0,
+     9.0,
+     37.0
+    ],
+    "peakC_p50_p95_max": [
+     14.2,
+     22.5,
+     42.6
+    ],
+    "soc_p5_p50_p95": [
+     53.0,
+     64.5,
+     72.0
+    ],
+    "T_p5_p50_p95": [
+     19.0,
+     35.0,
+     42.2
+    ],
+    "speed_p50": 61.0,
+    "engineOnShare": 0.738,
+    "share_T>=35": 0.508,
+    "share_T<15": 0.019,
+    "share_soc>=70": 0.116
+   },
+   "chg_gt20C": {
+    "n": 2679,
+    "nDrives": 331,
+    "nDays": 109,
+    "duration_s_p50_p95_max": [
+     2.0,
+     5.0,
+     22.0
+    ],
+    "peakC_p50_p95_max": [
+     21.8,
+     36.2,
+     42.6
+    ],
+    "soc_p5_p50_p95": [
+     55.5,
+     62.5,
+     70.5
+    ],
+    "T_p5_p50_p95": [
+     21.2,
+     35.2,
+     42.0
+    ],
+    "speed_p50": 87.0,
+    "engineOnShare": 0.718,
+    "share_T>=35": 0.538,
+    "share_T<15": 0.004,
+    "share_soc>=70": 0.07
+   },
+   "dis_gt10C": {
+    "n": 15648,
+    "nDrives": 607,
+    "nDays": 125,
+    "duration_s_p50_p95_max": [
+     2.0,
+     7.0,
+     33.0
+    ],
+    "peakC_p50_p95_max": [
+     13.4,
+     25.4,
+     41.0
+    ],
+    "soc_p5_p50_p95": [
+     55.5,
+     65.5,
+     73.0
+    ],
+    "T_p5_p50_p95": [
+     20.5,
+     35.5,
+     42.5
+    ],
+    "speed_p50": 52.0,
+    "engineOnShare": 0.3,
+    "share_T>=35": 0.548,
+    "share_T<15": 0.009,
+    "share_soc>=70": 0.16
+   },
+   "dis_gt20C": {
+    "n": 2159,
+    "nDrives": 296,
+    "nDays": 103,
+    "duration_s_p50_p95_max": [
+     1.0,
+     2.0,
+     13.0
+    ],
+    "peakC_p50_p95_max": [
+     23.9,
+     32.6,
+     41.0
+    ],
+    "soc_p5_p50_p95": [
+     56.5,
+     66.0,
+     72.5
+    ],
+    "T_p5_p50_p95": [
+     23.0,
+     36.2,
+     42.8
+    ],
+    "speed_p50": 55.0,
+    "engineOnShare": 0.553,
+    "share_T>=35": 0.607,
+    "share_T<15": 0.002,
+    "share_soc>=70": 0.138
+   }
+  },
+  "bySpeedBin": [
+   {
+    "season": "autumn",
+    "speedBin": "stop",
+    "hours": 14.4,
+    "km": 0.0,
+    "ah": 58.0,
+    "ahPerKm": null,
+    "ahPerHour": 4.04,
+    "chargeC_p95": 3.75,
+    "chargeC_p99": 4.4,
+    "dischargeC_p95": 1.32,
+    "dischargeC_p99": 3.15,
+    "timeShare_chg_gt10C": 0.0,
+    "timeShare_dis_gt10C": 0.0005,
+    "engineOnShare": 0.166,
+    "Irms": 6.0
+   },
+   {
+    "season": "autumn",
+    "speedBin": "1-20",
+    "hours": 21.4,
+    "km": 237.0,
+    "ah": 293.1,
+    "ahPerKm": 1.2372,
+    "ahPerHour": 13.7,
+    "chargeC_p95": 11.0,
+    "chargeC_p99": 14.0,
+    "dischargeC_p95": 8.12,
+    "dischargeC_p99": 12.57,
+    "timeShare_chg_gt10C": 0.0218,
+    "timeShare_dis_gt10C": 0.0193,
+    "engineOnShare": 0.195,
+    "Irms": 20.2
+   },
+   {
+    "season": "autumn",
+    "speedBin": "20-40",
+    "hours": 22.8,
+    "km": 692.0,
+    "ah": 608.1,
+    "ahPerKm": 0.8787,
+    "ahPerHour": 26.73,
+    "chargeC_p95": 15.89,
+    "chargeC_p99": 18.8,
+    "dischargeC_p95": 12.8,
+    "dischargeC_p99": 17.65,
+    "timeShare_chg_gt10C": 0.0718,
+    "timeShare_dis_gt10C": 0.0596,
+    "engineOnShare": 0.296,
+    "Irms": 34.1
+   },
+   {
+    "season": "autumn",
+    "speedBin": "40-60",
+    "hours": 9.5,
+    "km": 468.0,
+    "ah": 294.0,
+    "ahPerKm": 0.6286,
+    "ahPerHour": 31.07,
+    "chargeC_p95": 17.35,
+    "chargeC_p99": 21.8,
+    "dischargeC_p95": 13.2,
+    "dischargeC_p99": 18.6,
+    "timeShare_chg_gt10C": 0.1227,
+    "timeShare_dis_gt10C": 0.06,
+    "engineOnShare": 0.462,
+    "Irms": 38.6
+   },
+   {
+    "season": "autumn",
+    "speedBin": "60-90",
+    "hours": 10.8,
+    "km": 784.0,
+    "ah": 308.1,
+    "ahPerKm": 0.393,
+    "ahPerHour": 28.53,
+    "chargeC_p95": 17.05,
+    "chargeC_p99": 20.64,
+    "dischargeC_p95": 12.4,
+    "dischargeC_p99": 19.41,
+    "timeShare_chg_gt10C": 0.0901,
+    "timeShare_dis_gt10C": 0.0512,
+    "engineOnShare": 0.65,
+    "Irms": 36.5
+   },
+   {
+    "season": "autumn",
+    "speedBin": "90-120",
+    "hours": 5.8,
+    "km": 596.0,
+    "ah": 103.5,
+    "ahPerKm": 0.1736,
+    "ahPerHour": 17.98,
+    "chargeC_p95": 19.74,
+    "chargeC_p99": 23.16,
+    "dischargeC_p95": 8.97,
+    "dischargeC_p99": 16.65,
+    "timeShare_chg_gt10C": 0.0621,
+    "timeShare_dis_gt10C": 0.0228,
+    "engineOnShare": 0.968,
+    "Irms": 29.4
+   },
+   {
+    "season": "autumn",
+    "speedBin": "120+",
+    "hours": 0.1,
+    "km": 7.0,
+    "ah": 3.4,
+    "ahPerKm": 0.4576,
+    "ahPerHour": 59.04,
+    "chargeC_p95": 30.35,
+    "chargeC_p99": 41.14,
+    "dischargeC_p95": 24.51,
+    "dischargeC_p99": 25.9,
+    "timeShare_chg_gt10C": 0.2927,
+    "timeShare_dis_gt10C": 0.1366,
+    "engineOnShare": 0.839,
+    "Irms": 78.3
+   },
+   {
+    "season": "summer",
+    "speedBin": "stop",
+    "hours": 18.7,
+    "km": 1.0,
+    "ah": 79.9,
+    "ahPerKm": null,
+    "ahPerHour": 4.28,
+    "chargeC_p95": 3.56,
+    "chargeC_p99": 3.98,
+    "dischargeC_p95": 1.54,
+    "dischargeC_p99": 3.19,
+    "timeShare_chg_gt10C": 0.0,
+    "timeShare_dis_gt10C": 0.0002,
+    "engineOnShare": 0.086,
+    "Irms": 5.9
+   },
+   {
+    "season": "summer",
+    "speedBin": "1-20",
+    "hours": 24.5,
+    "km": 270.0,
+    "ah": 322.6,
+    "ahPerKm": 1.194,
+    "ahPerHour": 13.16,
+    "chargeC_p95": 9.1,
+    "chargeC_p99": 12.22,
+    "dischargeC_p95": 8.85,
+    "dischargeC_p99": 14.19,
+    "timeShare_chg_gt10C": 0.0092,
+    "timeShare_dis_gt10C": 0.0255,
+    "engineOnShare": 0.147,
+    "Irms": 19.9
+   },
+   {
+    "season": "summer",
+    "speedBin": "20-40",
+    "hours": 21.2,
+    "km": 650.0,
+    "ah": 634.2,
+    "ahPerKm": 0.9753,
+    "ahPerHour": 29.98,
+    "chargeC_p95": 16.11,
+    "chargeC_p99": 18.97,
+    "dischargeC_p95": 16.16,
+    "dischargeC_p99": 22.1,
+    "timeShare_chg_gt10C": 0.0718,
+    "timeShare_dis_gt10C": 0.1133,
+    "engineOnShare": 0.243,
+    "Irms": 39.3
+   },
+   {
+    "season": "summer",
+    "speedBin": "40-60",
+    "hours": 28.2,
+    "km": 1435.0,
+    "ah": 914.6,
+    "ahPerKm": 0.6373,
+    "ahPerHour": 32.48,
+    "chargeC_p95": 16.15,
+    "chargeC_p99": 21.79,
+    "dischargeC_p95": 14.92,
+    "dischargeC_p99": 21.41,
+    "timeShare_chg_gt10C": 0.1364,
+    "timeShare_dis_gt10C": 0.0857,
+    "engineOnShare": 0.464,
+    "Irms": 41.1
+   },
+   {
+    "season": "summer",
+    "speedBin": "60-90",
+    "hours": 38.1,
+    "km": 2773.0,
+    "ah": 1184.9,
+    "ahPerKm": 0.4273,
+    "ahPerHour": 31.1,
+    "chargeC_p95": 17.39,
+    "chargeC_p99": 21.28,
+    "dischargeC_p95": 13.77,
+    "dischargeC_p99": 21.33,
+    "timeShare_chg_gt10C": 0.1144,
+    "timeShare_dis_gt10C": 0.0748,
+    "engineOnShare": 0.597,
+    "Irms": 40.5
+   },
+   {
+    "season": "summer",
+    "speedBin": "90-120",
+    "hours": 25.8,
+    "km": 2744.0,
+    "ah": 542.8,
+    "ahPerKm": 0.1978,
+    "ahPerHour": 21.04,
+    "chargeC_p95": 20.0,
+    "chargeC_p99": 23.93,
+    "dischargeC_p95": 10.65,
+    "dischargeC_p99": 17.23,
+    "timeShare_chg_gt10C": 0.0816,
+    "timeShare_dis_gt10C": 0.0335,
+    "engineOnShare": 0.948,
+    "Irms": 34.2
+   },
+   {
+    "season": "summer",
+    "speedBin": "120+",
+    "hours": 1.1,
+    "km": 138.0,
+    "ah": 25.7,
+    "ahPerKm": 0.1865,
+    "ahPerHour": 24.2,
+    "chargeC_p95": 22.09,
+    "chargeC_p99": 27.69,
+    "dischargeC_p95": 14.4,
+    "dischargeC_p99": 23.9,
+    "timeShare_chg_gt10C": 0.1085,
+    "timeShare_dis_gt10C": 0.0493,
+    "engineOnShare": 0.964,
+    "Irms": 42.2
+   }
+  ],
+  "socDwell_driveTimeShare": [
+   {
+    "socb": "<45",
+    "autumn": 0.0006,
+    "summer": 0.0005
+   },
+   {
+    "socb": "45-50",
+    "autumn": 0.03,
+    "summer": 0.0259
+   },
+   {
+    "socb": "50-55",
+    "autumn": 0.1054,
+    "summer": 0.0726
+   },
+   {
+    "socb": "55-60",
+    "autumn": 0.1854,
+    "summer": 0.1419
+   },
+   {
+    "socb": "60-65",
+    "autumn": 0.269,
+    "summer": 0.3216
+   },
+   {
+    "socb": "65-70",
+    "autumn": 0.2376,
+    "summer": 0.3068
+   },
+   {
+    "socb": "70-75",
+    "autumn": 0.1049,
+    "summer": 0.1084
+   },
+   {
+    "socb": ">=75",
+    "autumn": 0.0671,
+    "summer": 0.0222
+   }
+  ],
+  "socWindow": {
+   "summer": {
+    "p1": 48.0,
+    "p50": 64.0,
+    "p99": 78.0,
+    "min": 43.5,
+    "max": 88.0
+   },
+   "autumn": {
+    "p1": 47.5,
+    "p50": 63.0,
+    "p99": 79.5,
+    "min": 0.0,
+    "max": 82.5
+   }
+  },
+  "microCycles": {
+   "method": "own zig-zag (hysteresis 0.05 Ah = 1 % of 5 Ah rated) on the cumulative charge; depth in Ah (percent of 5 Ah = x20); not the project rainflow",
+   "summer": {
+    "halfCycles_per100km": {
+     "est": 129.9,
+     "lo": 117.7,
+     "hi": 144.2,
+     "nDays": 74,
+     "n": 305
+    },
+    "halfCycles_perHour": {
+     "est": 65.1,
+     "lo": 57.0,
+     "hi": 71.7,
+     "nDays": 74,
+     "n": 305
+    },
+    "depth_median_ah": {
+     "est": 0.178,
+     "lo": 0.17,
+     "hi": 0.19,
+     "nDays": 61,
+     "n": 181
+    },
+    "depth_p95_ah_medianOverDrives": 0.523,
+    "depth_max_ah": 1.52,
+    "k2DamageProxy_per100km": {
+     "est": 5.175,
+     "lo": 4.711,
+     "hi": 5.728,
+     "nDays": 74,
+     "n": 305
+    }
+   },
+   "autumn": {
+    "halfCycles_per100km": {
+     "est": 95.5,
+     "lo": 73.0,
+     "hi": 112.7,
+     "nDays": 56,
+     "n": 360
+    },
+    "halfCycles_perHour": {
+     "est": 31.2,
+     "lo": 19.0,
+     "hi": 42.2,
+     "nDays": 56,
+     "n": 360
+    },
+    "depth_median_ah": {
+     "est": 0.188,
+     "lo": 0.173,
+     "hi": 0.205,
+     "nDays": 39,
+     "n": 95
+    },
+    "depth_p95_ah_medianOverDrives": 0.513,
+    "depth_max_ah": 1.25,
+    "k2DamageProxy_per100km": {
+     "est": 3.903,
+     "lo": 3.172,
+     "hi": 4.606,
+     "nDays": 56,
+     "n": 360
+    }
+   }
+  },
+  "scaling": {
+   "summer": {
+    "model": "Ah = perStart + perKm*km + perStoppedHour*h_stopped",
+    "perStart_Ah": 2.149,
+    "perKm_Ah": 0.3438,
+    "perStoppedHour_Ah": 20.49,
+    "r2": 0.909,
+    "shareOfAh_fromPerStartTerm": 0.17,
+    "shareOfAh_fromStopped": 0.106
+   },
+   "autumn": {
+    "model": "Ah = perStart + perKm*km + perStoppedHour*h_stopped",
+    "perStart_Ah": 1.616,
+    "perKm_Ah": 0.3193,
+    "perStoppedHour_Ah": 13.58,
+    "r2": 0.897,
+    "shareOfAh_fromPerStartTerm": 0.346,
+    "shareOfAh_fromStopped": 0.121
+   }
+  },
+  "ahPerKm_byTripLength": [
+   {
+    "season": "autumn",
+    "kmband": "<3",
+    "n": 244.0,
+    "ahPerKm": 1.047,
+    "engStartsPer100km": 94.907,
+    "chg20_per100km": 19.118,
+    "ah": 460.205
+   },
+   {
+    "season": "autumn",
+    "kmband": "3-10",
+    "n": 65.0,
+    "ahPerKm": 0.871,
+    "engStartsPer100km": 105.873,
+    "chg20_per100km": 26.769,
+    "ah": 289.662
+   },
+   {
+    "season": "autumn",
+    "kmband": "10-30",
+    "n": 32.0,
+    "ahPerKm": 0.647,
+    "engStartsPer100km": 86.33,
+    "chg20_per100km": 19.791,
+    "ah": 379.044
+   },
+   {
+    "season": "autumn",
+    "kmband": "30-100",
+    "n": 13.0,
+    "ahPerKm": 0.487,
+    "engStartsPer100km": 71.17,
+    "chg20_per100km": 14.307,
+    "ah": 265.238
+   },
+   {
+    "season": "autumn",
+    "kmband": ">=100",
+    "n": 6.0,
+    "ahPerKm": 0.311,
+    "engStartsPer100km": 65.686,
+    "chg20_per100km": 28.475,
+    "ah": 274.042
+   },
+   {
+    "season": "summer",
+    "kmband": "<3",
+    "n": 92.0,
+    "ahPerKm": 1.024,
+    "engStartsPer100km": 110.195,
+    "chg20_per100km": 36.538,
+    "ah": 176.478
+   },
+   {
+    "season": "summer",
+    "kmband": "3-10",
+    "n": 78.0,
+    "ahPerKm": 0.86,
+    "engStartsPer100km": 115.72,
+    "chg20_per100km": 32.447,
+    "ah": 378.84
+   },
+   {
+    "season": "summer",
+    "kmband": "10-30",
+    "n": 63.0,
+    "ahPerKm": 0.611,
+    "engStartsPer100km": 86.39,
+    "chg20_per100km": 23.858,
+    "ah": 708.849
+   },
+   {
+    "season": "summer",
+    "kmband": "30-100",
+    "n": 43.0,
+    "ahPerKm": 0.467,
+    "engStartsPer100km": 85.004,
+    "chg20_per100km": 23.659,
+    "ah": 998.048
+   },
+   {
+    "season": "summer",
+    "kmband": ">=100",
+    "n": 26.0,
+    "ahPerKm": 0.353,
+    "engStartsPer100km": 69.303,
+    "chg20_per100km": 26.16,
+    "ah": 1444.738
+   }
+  ]
+ },
+ "extraFactors": {
+  "packCalendarAge": {
+   "registered": "2024-08-07",
+   "ageAtWindowEnd_days": 824,
+   "windowDays": 183,
+   "windowShareOfAge": 0.222
+  },
+  "probeGradient": {
+   "meanSpread_C": {
+    "est": 2.979,
+    "lo": 2.669,
+    "hi": 3.317,
+    "nDays": 128,
+    "n": 657
+   },
+   "maxSpread_p95_C": 9.0,
+   "T1_minus_mean_C": 1.2,
+   "bySeason_meanSpread": {
+    "summer": 3.46,
+    "autumn": 2.59
+   }
+  },
+  "i2rHeat": {
+   "label": "reconstructed ohmic heat I^2 R(T) with the own pulse-resistance proxy (model-derived)",
+   "kWh_total": 23.77,
+   "meanW_driving": 97.0,
+   "kWhPer100km": {
+    "summer": 0.202,
+    "autumn": 0.2724
+   },
+   "shareOfThroughputEnergy": 0.0122
+  },
+  "standstill": {
+   "summer": {
+    "hours": 16.1,
+    "meanCurrent_A_chargePositive": -2.79,
+    "meanAbsCurrent_A": 4.58,
+    "shareOfAh": 0.02,
+    "engineOnShare": 0.081
+   },
+   "autumn": {
+    "hours": 14.1,
+    "meanCurrent_A_chargePositive": -1.17,
+    "meanAbsCurrent_A": 4.1,
+    "shareOfAh": 0.035,
+    "engineOnShare": 0.168
+   }
+  },
+  "channels": {
+   "drivesWithGpsAltitude": 53,
+   "drivesWithChargeLimit": 432,
+   "drivesWithHvCoolant": 659,
+   "drivesWithBatteryIntakeAir": 270,
+   "drivesWithEngineIAT": 439,
+   "altRange_median_m": 145.0
+  },
+  "hvCoolantVsPack": {
+   "corr_Thvc_start_vs_Tstart": 0.808,
+   "mean_Thvc_start_minus_Tstart": 1.41
+  },
+  "driverStyle": {
+   "corr_aRms_vs_ahPerKm": 0.359,
+   "corr_pke_vs_ahPerKm": 0.462
+  },
+  "cellSpreadVsT": {
+   "corr_loadedP95Spread_vs_Tmean": 0.09,
+   "corr_loadedP95Spread_vs_pulseR": null
+  }
+ }
+}

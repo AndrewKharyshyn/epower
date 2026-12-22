@@ -1,0 +1,34 @@
+{
+ "C3_ahThroughput": {
+  "incremental_s": 1.8,
+  "fullRebuild_s": 53.1,
+  "incrementalEqualsFull": true,
+  "fullEqualsShipped": true,
+  "nRows": 606
+ },
+ "C1_capacityCache": {
+  "cold_s": 58.0,
+  "warm_s": 15.9,
+  "coldEqualsWarm": true,
+  "nRecords": 606,
+  "nNone": 12
+ },
+ "C2_regenCacheBase": {
+  "iOff": -0.387,
+  "cold_s": 17.1,
+  "warm_s": 9.6,
+  "coldStats": {
+   "nFiles": 606,
+   "cacheHits": 0,
+   "extracted": 606,
+   "noFrame": 0
+  },
+  "warmStats": {
+   "nFiles": 606,
+   "cacheHits": 606,
+   "extracted": 0,
+   "noFrame": 0
+  },
+  "workers": 5
+ }
+}

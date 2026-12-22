@@ -1,0 +1,1350 @@
+{
+ "currentMasterMd5": "5556a0c6c8bcde0f6c64b8b9655208ed",
+ "nDataFiles": 50,
+ "refClassCounts": {
+  "code": 48,
+  "doc-only": 2
+ },
+ "unreferencedByCode": [
+  [
+   "f01_perdrive_correction.csv",
+   "doc-only",
+   26203
+  ],
+  [
+   "masterRefitAudit.json",
+   "doc-only",
+   3912
+  ]
+ ],
+ "filesWithStaleMasterStamp": [
+  [
+   "delta_report.json",
+   [
+    [
+     "gtrClosure.set.previousPerDrive.master",
+     "a641f34d",
+     false
+    ]
+   ]
+  ],
+  [
+   "fuel_contract.json",
+   [
+    [
+     "inputs.driveMasterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "inputs.fuelReconMasterMd5",
+     "ac76f192",
+     false
+    ]
+   ]
+  ],
+  [
+   "masterRefitAudit.json",
+   [
+    [
+     "publishedMasterMD5",
+     "0bcfc400",
+     false
+    ]
+   ]
+  ],
+  [
+   "spread_fit_history.json",
+   [
+    [
+     "records[0].masterMd5",
+     "bd9d1072",
+     false
+    ],
+    [
+     "records[1].masterMd5",
+     "7c3bc988",
+     false
+    ],
+    [
+     "records[2].masterMd5",
+     "d02d392e",
+     false
+    ]
+   ]
+  ],
+  [
+   "state.json",
+   [
+    [
+     "drive_master.md5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "summary_arrays.md5",
+     "24805364",
+     false
+    ]
+   ]
+  ],
+  [
+   "summary_arrays.json",
+   [
+    [
+     "evTraction.detectorSensitivity.masterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "evTraction.zeroFuelVariant.masterMd5",
+     "a641f34d",
+     false
+    ],
+    [
+     "socHysteresisV2.tempLadder.start.provenance.master_md5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "socHysteresisV2.tempLadder.stop.provenance.master_md5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "socHysteresisV2.tempLadderMonitor.masterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "socHysteresisV2.outOfTimeEvaluation.masterMd5",
+     "a641f34d",
+     false
+    ],
+    [
+     "socHysteresisV2.rollingOriginEvaluation.masterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "socHysteresisV2.prospectiveProtocol.frozenMasterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "rawManifest.corpusMd5",
+     "b8dc22e5",
+     false
+    ],
+    [
+     "_artifactStamps.meta.inputBasis.masterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "_artifactStamps.turboMeta.inputBasis.masterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "_artifactStamps.standstillStats.inputBasis.masterMd5",
+     "5556a0c6",
+     true
+    ]
+   ]
+  ],
+  [
+   "tools/ingest_core_report.json",
+   [
+    [
+     "md5_before",
+     "a641f34d",
+     false
+    ],
+    [
+     "md5_after",
+     "5556a0c6",
+     true
+    ]
+   ]
+  ],
+  [
+   "warm_baseline_freeze.json",
+   [
+    [
+     "sourceMasterMd5",
+     "0b3c7d1c",
+     false
+    ]
+   ]
+  ]
+ ],
+ "rows": [
+  {
+   "path": "ah_throughput.csv",
+   "bytes": 103420,
+   "codeRefs": [
+    "analyses/M402_audit/compare.py",
+    "analyses/M415_audit/repro.py",
+    "analyses/M415_method_change/build_record.py",
+    "release_check.py",
+    "semantic_gate.py",
+    "test_post_step_idempotent.py",
+    "tests/synthetic/test_capacity_tests.py",
+    "tests/synthetic/test_exposure_frame.py"
+   ],
+   "nCodeRefs": 19,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "analyses/M402_spec.md",
+    "analyses/M403_spec.md",
+    "analyses/M413_cap_inventory.md",
+    "analyses/M413_spec.md",
+    "analyses/M464_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "ah_throughput_summary.json",
+   "bytes": 945,
+   "codeRefs": [
+    "tests/synthetic/test_ingest_core_order.py",
+    "tools/ah_throughput.py",
+    "tools/ingest_core.py"
+   ],
+   "nCodeRefs": 3,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "analyses/M402_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "battery_temp_extremes.csv",
+   "bytes": 24220,
+   "codeRefs": [
+    "battery_temp_extremes.py",
+    "compute_summary_arrays.py",
+    "records_disclosure.py",
+    "release_check.py",
+    "tools/ingest_core.py",
+    "tools/m340_splice.py",
+    "tools/m388c_rebuild_arrays.py"
+   ],
+   "nCodeRefs": 7,
+   "stageOrCi": [],
+   "docRefs": [
+    "analyses/HANDOFF_2026-10-03_post-M347.md",
+    "analyses/M308_plausibility_gate_spec.md",
+    "analyses/M340_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "c1_joint_temp_crate_results.csv",
+   "bytes": 22869,
+   "codeRefs": [
+    "c1_joint_temp_crate.py"
+   ],
+   "nCodeRefs": 1,
+   "stageOrCi": [],
+   "docRefs": [],
+   "inChangelog": false,
+   "refClass": "code"
+  },
+  {
+   "path": "cadence_regime.csv",
+   "bytes": 34138,
+   "codeRefs": [
+    "analyses/M393_resistance_cadence.py",
+    "tools/cadence_monitor.py",
+    "tools/cadence_regime.py",
+    "tools/cadence_sensitivity.py",
+    "tools/regime_stratified.py"
+   ],
+   "nCodeRefs": 5,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "analyses/M379_spec.md",
+    "analyses/M380_definitions.md",
+    "analyses/M380_spec.md",
+    "analyses/M396_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "cohort_arrays.json",
+   "bytes": 56937,
+   "codeRefs": [
+    "build_seasonal_dashboard.py",
+    "cohort_arrays.py",
+    "release_check.py",
+    "tools/cadence_regime.py",
+    "tools/regime_stratified.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 6,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "CLAUDE.md",
+    "HANDOFF_2026-10-04_post-M366.md",
+    "analyses/M312_spec.md",
+    "analyses/M348_spec.md",
+    "analyses/M359_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "crossval.csv",
+   "bytes": 12697,
+   "codeRefs": [
+    "crossval_gtr.py",
+    "tools/m370_labels_splice.py"
+   ],
+   "nCodeRefs": 2,
+   "stageOrCi": [],
+   "docRefs": [
+    "HANDOFF_2026-10-04_post-M366.md",
+    "analyses/M370_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "data_health.json",
+   "bytes": 5639,
+   "codeRefs": [
+    "tools/data_health.py"
+   ],
+   "nCodeRefs": 1,
+   "stageOrCi": [],
+   "docRefs": [
+    ".claude/agents/research-director.md",
+    ".claude/skills/new-analysis/SKILL.md",
+    "analyses/M361_spec.md",
+    "analyses/audit_v3_triage/director_brief_v2.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "delta_report.json",
+   "bytes": 10982,
+   "codeRefs": [
+    "tools/changelog_draft.py",
+    "tools/delta_report.py"
+   ],
+   "nCodeRefs": 2,
+   "stageOrCi": [],
+   "docRefs": [
+    ".claude/agents/research-director.md",
+    ".claude/skills/ingest-drive/SKILL.md",
+    "CLAUDE.md",
+    "analyses/M377_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [
+    [
+     "gtrClosure.set.previousPerDrive.master",
+     "a641f34d",
+     false
+    ]
+   ],
+   "staleMd5Stamps": 1
+  },
+  {
+   "path": "determinism_check.json",
+   "bytes": 4482,
+   "codeRefs": [
+    "determinism_check.py"
+   ],
+   "nCodeRefs": 1,
+   "stageOrCi": [],
+   "docRefs": [
+    "MIGRATION.md",
+    "docs/workflow-and-tools.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "drive_master.csv",
+   "bytes": 642934,
+   "codeRefs": [
+    "analyses/F03_originals/G4_audit/g4.py",
+    "analyses/M325_audit/audit.py",
+    "analyses/M334_audit/audit.py",
+    "analyses/M356_audit/audit_csg.py",
+    "analyses/M360_audit/audit_m361_gtr_recheck.py",
+    "analyses/M372_audit/audit.py",
+    "analyses/M373_audit/audit.py",
+    "analyses/M375_audit/partA.py"
+   ],
+   "nCodeRefs": 270,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "CLAUDE.md",
+    "HANDOFF_2026-10-04_post-M366.md",
+    "MIGRATION.md",
+    "STATE.md",
+    "analyses/F03/README.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "e4orce_ambient.csv",
+   "bytes": 303,
+   "codeRefs": [
+    "corpus_manifest.py",
+    "crosscheck_vehicles.py",
+    "ingest_e4orce.py",
+    "tools/ingest_core.py",
+    "tools/stage_raw.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 6,
+   "stageOrCi": [],
+   "docRefs": [
+    "CLAUDE.md",
+    "docs/workflow-and-tools.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "e4orce_master.csv",
+   "bytes": 7208,
+   "codeRefs": [
+    "corpus_manifest.py",
+    "crosscheck_events.py",
+    "crosscheck_vehicles.py",
+    "ingest_e4orce.py",
+    "tools/ingest_core.py",
+    "tools/m388c_rebuild_arrays.py",
+    "tools/stage_raw.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 8,
+   "stageOrCi": [],
+   "docRefs": [
+    "CLAUDE.md",
+    "analyses/M413_cap_inventory.md",
+    "docs/workflow-and-tools.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "energy_uncertainty_mc.json",
+   "bytes": 9725,
+   "codeRefs": [
+    "energy_uncertainty_mc.py",
+    "release_check.py",
+    "semantic_gate.py",
+    "tests/synthetic/reference/energy_uncertainty_mc_pre_m383.py",
+    "tools/write_mc_sidecar.py"
+   ],
+   "nCodeRefs": 5,
+   "stageOrCi": [],
+   "docRefs": [
+    "analyses/M399_wording_spec.md",
+    "analyses/audit_2026-10-05_feasibility.md",
+    "analyses/audit_feasibility_2026-10-11/FEASIBILITY.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "event_ledger.json",
+   "bytes": 2089,
+   "codeRefs": [
+    "compute_seasonal.py",
+    "release_check.py",
+    "test_seasonal.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 4,
+   "stageOrCi": [],
+   "docRefs": [],
+   "inChangelog": false,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "f01_perdrive_correction.csv",
+   "bytes": 26203,
+   "codeRefs": [],
+   "nCodeRefs": 0,
+   "stageOrCi": [],
+   "docRefs": [
+    "CLAUDE.md",
+    "analyses/M335_housekeeping_spec.md",
+    "analyses/audit_v3_triage/HANDOFF.md",
+    "analyses/audit_v3_triage/README.md"
+   ],
+   "inChangelog": false,
+   "refClass": "doc-only"
+  },
+  {
+   "path": "f03_provenance.json",
+   "bytes": 6328,
+   "codeRefs": [
+    "apply_m284_post.sh",
+    "f03_provenance_flag.py",
+    "release_check.py",
+    "tests/synthetic/test_f03_provenance_wording.py",
+    "tools/f03_provenance_build.py",
+    "tools/m427_splice.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 7,
+   "stageOrCi": [],
+   "docRefs": [
+    "CLAUDE.md",
+    "analyses/HANDOFF_2026-10-03_post-M347.md",
+    "analyses/M325_result.md",
+    "analyses/M325_spec.md",
+    "analyses/M328_W3a_addendum.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "fuel_contract.json",
+   "bytes": 4668,
+   "codeRefs": [
+    "apply_m284_post.sh",
+    "fuel_contract_flag.py",
+    "release_check.py",
+    "tools/fuel_contract.py",
+    "tools/m349_deepdiff.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 6,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [
+    [
+     "inputs.driveMasterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "inputs.fuelReconMasterMd5",
+     "ac76f192",
+     false
+    ]
+   ],
+   "staleMd5Stamps": 1
+  },
+  {
+   "path": "fuel_recon_master.csv",
+   "bytes": 68972,
+   "codeRefs": [
+    "analyses/M334_audit/audit.py",
+    "analyses/M349_audit/blind_m349.py",
+    "analyses/M360_audit/audit_m360_gtr_node.py",
+    "analyses/M360_audit/audit_m361_gtr_recheck.py",
+    "analyses/M372_audit/audit.py",
+    "analyses/M373_audit/audit.py",
+    "analyses/M375_audit/partA.py",
+    "analyses/M375_audit/partBC.py"
+   ],
+   "nCodeRefs": 36,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "CLAUDE.md",
+    "HANDOFF_2026-10-04_post-M366.md",
+    "analyses/HANDOFF_2026-10-03_post-M347.md",
+    "analyses/M312_spec.md",
+    "analyses/M334_result.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "fuel_recon_offset_report.json",
+   "bytes": 250,
+   "codeRefs": [
+    "fuel_recon.py",
+    "tools/m349_result.py"
+   ],
+   "nCodeRefs": 2,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "highspeed_130_runlength_check.csv",
+   "bytes": 778,
+   "codeRefs": [
+    "tools/m340_splice.py"
+   ],
+   "nCodeRefs": 1,
+   "stageOrCi": [],
+   "docRefs": [
+    "CLAUDE.md",
+    "analyses/M335_housekeeping_spec.md",
+    "analyses/M340_spec.md",
+    "analyses/audit_v3_triage/HANDOFF.md",
+    "analyses/audit_v3_triage/README.md"
+   ],
+   "inChangelog": false,
+   "refClass": "code"
+  },
+  {
+   "path": "manual_observations_template.csv",
+   "bytes": 24899,
+   "codeRefs": [
+    "compute_seasonal.py"
+   ],
+   "nCodeRefs": 1,
+   "stageOrCi": [],
+   "docRefs": [],
+   "inChangelog": false,
+   "refClass": "code"
+  },
+  {
+   "path": "masterRefitAudit.json",
+   "bytes": 3912,
+   "codeRefs": [],
+   "nCodeRefs": 0,
+   "stageOrCi": [],
+   "docRefs": [
+    "CLAUDE.md",
+    "analyses/M417_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "doc-only",
+   "md5Stamps": [
+    [
+     "publishedMasterMD5",
+     "0bcfc400",
+     false
+    ]
+   ],
+   "staleMd5Stamps": 1
+  },
+  {
+   "path": "odometer_anomalies.json",
+   "bytes": 1655,
+   "codeRefs": [
+    "release_check.py",
+    "tests/synthetic/test_odometer_check.py",
+    "tools/odometer_check.py"
+   ],
+   "nCodeRefs": 3,
+   "stageOrCi": [],
+   "docRefs": [
+    "analyses/M401_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "originals_manifest.json",
+   "bytes": 99336,
+   "codeRefs": [
+    "release_check.py",
+    "tests/synthetic/test_f03_provenance_wording.py",
+    "tools/f03_fuel_columns_check.py",
+    "tools/f03_provenance_build.py",
+    "tools/f03_speed_hv_check.py",
+    "tools/originals_manifest.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 7,
+   "stageOrCi": [],
+   "docRefs": [
+    "CLAUDE.md",
+    "HANDOFF_2026-10-04_post-M366.md",
+    "analyses/HANDOFF_2026-10-03_post-M347.md",
+    "analyses/M325_result.md",
+    "analyses/M325_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "package-lock.json",
+   "bytes": 43332,
+   "codeRefs": [
+    "release_check.py",
+    "tools/run_fingerprint.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 3,
+   "stageOrCi": [],
+   "docRefs": [
+    "MIGRATION.md",
+    "analyses/M385_spec.md",
+    "docs/workflow-and-tools.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "package.json",
+   "bytes": 229,
+   "codeRefs": [
+    "release_check.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 2,
+   "stageOrCi": [],
+   "docRefs": [
+    "docs/workflow-and-tools.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "powerfade_density.csv",
+   "bytes": 34613,
+   "codeRefs": [
+    "release_check.py",
+    "tests/synthetic/test_m493_density_memo.py",
+    "tools/powerfade_equivalence.py"
+   ],
+   "nCodeRefs": 3,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "analyses/M486_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "precision_allowlist.json",
+   "bytes": 3,
+   "codeRefs": [
+    "precision_gate.py",
+    "release_check.py",
+    "semantic_gate.py"
+   ],
+   "nCodeRefs": 3,
+   "stageOrCi": [],
+   "docRefs": [],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "raw_manifest.json",
+   "bytes": 261275,
+   "codeRefs": [
+    "analyses/F03_originals/G4_audit/g4.py",
+    "analyses/M324_audit/audit.py",
+    "analyses/M325_audit/audit.py",
+    "analyses/M366_audit/c12.py",
+    "analyses/audit_v3_triage/zip_sweep.py",
+    "compute_drive_summary_v6.py",
+    "compute_summary_arrays.py",
+    "corpus_manifest.py"
+   ],
+   "nCodeRefs": 41,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    ".claude/skills/ingest-drive/SKILL.md",
+    "CLAUDE.md",
+    "HANDOFF_2026-10-04_post-M366.md",
+    "MIGRATION.md",
+    "analyses/F03_originals/spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "raw_temperature_triplets.csv",
+   "bytes": 131882,
+   "codeRefs": [
+    "cohort_arrays.py",
+    "compute_seasonal.py",
+    "raw_temp_pass.py",
+    "release_check.py",
+    "test_seasonal.py",
+    "tools/build_ambient_table.py",
+    "tools/extend_session_ledgers.py",
+    "tools/run_raw_temp_pass.py"
+   ],
+   "nCodeRefs": 9,
+   "stageOrCi": [],
+   "docRefs": [
+    "analyses/M312_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "seasonal_arrays.json",
+   "bytes": 24793,
+   "codeRefs": [
+    "build_seasonal_dashboard.py",
+    "compute_seasonal.py",
+    "freeze_warm_baseline.py",
+    "release_check.py",
+    "seasonal_integration.py",
+    "test_seasonal.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 7,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "analyses/M312_spec.md",
+    "docs/workflow-and-tools.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "seasonal_config.json",
+   "bytes": 5283,
+   "codeRefs": [
+    "build_assumptions_registry.py",
+    "build_seasonal_dashboard.py",
+    "compute_seasonal.py",
+    "freeze_warm_baseline.py",
+    "release_check.py",
+    "seasonal_core.py",
+    "seasonal_integration.py",
+    "test_seasonal.py"
+   ],
+   "nCodeRefs": 14,
+   "stageOrCi": [],
+   "docRefs": [
+    "analyses/M354_spec.md",
+    "analyses/M426_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "seasonal_dependency.json",
+   "bytes": 15810,
+   "codeRefs": [
+    "classify_all_columns.py",
+    "cohort_arrays.py",
+    "compute_seasonal.py",
+    "release_check.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 5,
+   "stageOrCi": [],
+   "docRefs": [
+    "HANDOFF_2026-10-04_post-M366.md",
+    "analyses/M361_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "seasonal_drive_master.csv",
+   "bytes": 497897,
+   "codeRefs": [
+    "analyses/M356_audit/audit_csg.py",
+    "analyses/M375_audit/partA.py",
+    "analyses/M435_audit/build_records.py",
+    "analyses/M437_audit/build_m437.py",
+    "cohort_arrays.py",
+    "cohort_distributions.py",
+    "cohort_fixes_p0.py",
+    "compute_seasonal.py"
+   ],
+   "nCodeRefs": 51,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "analyses/HANDOFF_2026-10-03_post-M347.md",
+    "analyses/M337_spec.md",
+    "analyses/M341_spec.md",
+    "analyses/M343_spec.md",
+    "analyses/M352_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "signal_representation.json",
+   "bytes": 2873889,
+   "codeRefs": [
+    "tests/synthetic/test_signal_representation.py",
+    "tools/ingest_core.py",
+    "tools/signal_representation.py"
+   ],
+   "nCodeRefs": 3,
+   "stageOrCi": [],
+   "docRefs": [
+    "CLAUDE.md",
+    "analyses/M324_gatea2_spec.md",
+    "analyses/M324_result.md",
+    "analyses/audit_v3_triage/HANDOFF.md",
+    "analyses/audit_v3_triage/wave1_digest.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "soc_patterns.json",
+   "bytes": 202068,
+   "codeRefs": [
+    "build_html.js",
+    "release_check.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 3,
+   "stageOrCi": [],
+   "docRefs": [
+    "CLAUDE.md",
+    "analyses/M330_W5a_addendum.md",
+    "analyses/M331_W6a_addendum.md",
+    "analyses/M335_housekeeping_spec.md",
+    "analyses/audit_v3_triage/HANDOFF.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "spread_fit_history.json",
+   "bytes": 23764,
+   "codeRefs": [
+    "tools/record_spread_fit.py"
+   ],
+   "nCodeRefs": 1,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "analyses/M317_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [
+    [
+     "records[0].masterMd5",
+     "bd9d1072",
+     false
+    ],
+    [
+     "records[1].masterMd5",
+     "7c3bc988",
+     false
+    ],
+    [
+     "records[2].masterMd5",
+     "d02d392e",
+     false
+    ]
+   ],
+   "staleMd5Stamps": 3
+  },
+  {
+   "path": "state.json",
+   "bytes": 1009,
+   "codeRefs": [
+    "tools/changelog_draft.py",
+    "tools/ingest_checkpoint.py",
+    "tools/regen_refresh_report.py",
+    "tools/regen_v2_stage.py",
+    "tools/state.py"
+   ],
+   "nCodeRefs": 5,
+   "stageOrCi": [],
+   "docRefs": [
+    "CLAUDE.md",
+    "HANDOFF_2026-10-04_post-M366.md",
+    "analyses/HANDOFF_2026-10-03_post-M347.md",
+    "analyses/M444_spec.md",
+    "analyses/M446_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [
+    [
+     "drive_master.md5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "summary_arrays.md5",
+     "24805364",
+     false
+    ]
+   ],
+   "staleMd5Stamps": 1
+  },
+  {
+   "path": "summary_arrays.json",
+   "bytes": 7558942,
+   "codeRefs": [
+    "analyses/M348_audit/warmup_pool_audit.py",
+    "analyses/M366_audit/recount.py",
+    "analyses/M366_audit/run.py",
+    "analyses/M366_audit/why.py",
+    "analyses/M393_resistance_cadence.py",
+    "analyses/M403_audit/compare.py",
+    "analyses/M404_audit/compare.py",
+    "analyses/M406_audit/compare.py"
+   ],
+   "nCodeRefs": 230,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "CLAUDE.md",
+    "HANDOFF_2026-10-04_post-M366.md",
+    "MIGRATION.md",
+    "STATE.md",
+    "analyses/HANDOFF_2026-10-03_post-M347.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [
+    [
+     "evTraction.detectorSensitivity.masterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "evTraction.zeroFuelVariant.masterMd5",
+     "a641f34d",
+     false
+    ],
+    [
+     "socHysteresisV2.tempLadder.start.provenance.master_md5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "socHysteresisV2.tempLadder.stop.provenance.master_md5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "socHysteresisV2.tempLadderMonitor.masterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "socHysteresisV2.outOfTimeEvaluation.masterMd5",
+     "a641f34d",
+     false
+    ],
+    [
+     "socHysteresisV2.rollingOriginEvaluation.masterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "socHysteresisV2.prospectiveProtocol.frozenMasterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "rawManifest.corpusMd5",
+     "b8dc22e5",
+     false
+    ],
+    [
+     "_artifactStamps.meta.inputBasis.masterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "_artifactStamps.turboMeta.inputBasis.masterMd5",
+     "5556a0c6",
+     true
+    ],
+    [
+     "_artifactStamps.standstillStats.inputBasis.masterMd5",
+     "5556a0c6",
+     true
+    ]
+   ],
+   "staleMd5Stamps": 26
+  },
+  {
+   "path": "summary_config.json",
+   "bytes": 332565,
+   "codeRefs": [
+    "build_assumptions_registry.py",
+    "build_html.js",
+    "compute_drive_summary_v6.py",
+    "compute_seasonal.py",
+    "compute_summary_arrays.py",
+    "m296_refresh_master_seasonal.py",
+    "patch_m284_data.py",
+    "release_check.py"
+   ],
+   "nCodeRefs": 40,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    ".claude/skills/ingest-drive/SKILL.md",
+    "CLAUDE.md",
+    "MIGRATION.md",
+    "analyses/HANDOFF_2026-10-03_post-M347.md",
+    "analyses/M326_W0_addendum.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "sustained_current_peaks.csv",
+   "bytes": 26629,
+   "codeRefs": [
+    "sustained_current_peaks.py"
+   ],
+   "nCodeRefs": 1,
+   "stageOrCi": [],
+   "docRefs": [
+    "analyses/M413_cap_inventory.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "timing_support.csv",
+   "bytes": 479584,
+   "codeRefs": [
+    "release_check.py",
+    "tools/m480_spread_sensitivity.py",
+    "tools/m480b_pair_outcomes.py",
+    "tools/timing_support.py"
+   ],
+   "nCodeRefs": 4,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "analyses/M479_spec.md",
+    "analyses/M480_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code"
+  },
+  {
+   "path": "timing_support_summary.json",
+   "bytes": 4926,
+   "codeRefs": [
+    "tools/timing_support.py"
+   ],
+   "nCodeRefs": 1,
+   "stageOrCi": [
+    "tools/ingest_stages.json"
+   ],
+   "docRefs": [
+    "analyses/M479_spec.md",
+    "analyses/M480b_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "tools/encoding_baseline.json",
+   "bytes": 2787,
+   "codeRefs": [
+    "tests/synthetic/test_encoding_guard.py",
+    "tools/encoding_scan.py"
+   ],
+   "nCodeRefs": 2,
+   "stageOrCi": [],
+   "docRefs": [
+    "analyses/M401_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "tools/f03_headline_kpis.json",
+   "bytes": 4353,
+   "codeRefs": [
+    "tools/f03_headline_delta.py"
+   ],
+   "nCodeRefs": 1,
+   "stageOrCi": [],
+   "docRefs": [
+    "analyses/F03/README.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "tools/ingest_core_report.json",
+   "bytes": 4510,
+   "codeRefs": [
+    "tests/synthetic/test_plausibility_gate.py",
+    "tools/ingest_core.py"
+   ],
+   "nCodeRefs": 2,
+   "stageOrCi": [],
+   "docRefs": [
+    "HANDOFF_2026-10-04_post-M366.md",
+    "analyses/HANDOFF_2026-10-03_post-M347.md",
+    "analyses/M300_ingest_core_spec.md",
+    "docs/workflow-and-tools.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [
+    [
+     "md5_before",
+     "a641f34d",
+     false
+    ],
+    [
+     "md5_after",
+     "5556a0c6",
+     true
+    ]
+   ],
+   "staleMd5Stamps": 1
+  },
+  {
+   "path": "tools/ingest_stages.json",
+   "bytes": 21232,
+   "codeRefs": [
+    "tests/synthetic/test_exposure_basis_refresh.py",
+    "tests/synthetic/test_ingest_checkpoint.py",
+    "tests/synthetic/test_ingest_core_order.py",
+    "tests/synthetic/test_m410_wording.py",
+    "tests/synthetic/test_m418_wording.py",
+    "tests/synthetic/test_m420_wording.py",
+    "tests/synthetic/test_release_journal.py",
+    "tools/ingest_checkpoint.py"
+   ],
+   "nCodeRefs": 10,
+   "stageOrCi": [],
+   "docRefs": [
+    ".claude/skills/ingest-drive/SKILL.md",
+    "CLAUDE.md",
+    "MIGRATION.md",
+    "analyses/M321_spec.md",
+    "analyses/M324_gatea2_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "tools/kpi_paths.json",
+   "bytes": 1502,
+   "codeRefs": [
+    "tools/cadence_sensitivity.py",
+    "tools/delta_report.py"
+   ],
+   "nCodeRefs": 2,
+   "stageOrCi": [],
+   "docRefs": [
+    "MIGRATION.md",
+    "analyses/F03/README.md",
+    "analyses/M379_spec.md"
+   ],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [],
+   "staleMd5Stamps": 0
+  },
+  {
+   "path": "warm_baseline_freeze.json",
+   "bytes": 1357,
+   "codeRefs": [
+    "freeze_warm_baseline.py",
+    "release_check.py",
+    "test_seasonal.py",
+    "tools/verify_import.py"
+   ],
+   "nCodeRefs": 4,
+   "stageOrCi": [],
+   "docRefs": [],
+   "inChangelog": true,
+   "refClass": "code",
+   "md5Stamps": [
+    [
+     "sourceMasterMd5",
+     "0b3c7d1c",
+     false
+    ]
+   ],
+   "staleMd5Stamps": 1
+  }
+ ]
+}

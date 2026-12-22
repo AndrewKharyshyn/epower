@@ -1,0 +1,1092 @@
+{
+ "_meta": {
+  "script": "st_empirical.py",
+  "B": 4000,
+  "seed": 42,
+  "python": "3.12.10",
+  "numpy": "2.4.4",
+  "pandas": "3.0.2",
+  "inputs": {
+   "drive_master.csv": "5556a0c6c8bcde0f6c64b8b9655208ed",
+   "seasonal_drive_master.csv": "0018476d259a6e17102708d0f80dbdc3",
+   "powerfade_density.csv": "8301d56b72cf85a95a0f9b27c17f86fc",
+   "fuel_recon_master.csv": "ac76f19219bbf7eae543637b249c5876",
+   "summary_arrays.json": "2480536412aff5e45ef9036521ba902a"
+  },
+  "nMaster": 606,
+  "nCleanCanonical": 604,
+  "ensInvalidEqualsOutlierV2": true
+ },
+ "H1_corpusEnergyIntensity": {
+  "estimate": 17.493,
+  "nDrives": 590,
+  "nDays": 117,
+  "nWeeks": 23,
+  "ci95": {
+   "dayClusterPercentile": [
+    15.991,
+    19.703
+   ],
+   "driveLevelPercentile": [
+    16.439,
+    18.709
+   ],
+   "isoWeekBlockPercentile": [
+    16.069,
+    19.7
+   ],
+   "dayLinearisedT": [
+    15.68,
+    19.305
+   ],
+   "hacBartlettL7": [
+    15.72,
+    19.266
+   ],
+   "hacBartlettL14": [
+    15.558,
+    19.428
+   ]
+  },
+  "widthRatioToDay": {
+   "drive": 0.612,
+   "week": 0.978,
+   "lin": 0.977,
+   "hac7": 0.955,
+   "hac14": 1.043
+  }
+ },
+ "H2_urbanWarmVsShoulder": [
+  {
+   "band": "all urban trips",
+   "warm": {
+    "estimate": 27.621,
+    "nDrives": 340,
+    "nDays": 90,
+    "nWeeks": 20,
+    "ci95": {
+     "dayClusterPercentile": [
+      26.357,
+      29.114
+     ],
+     "driveLevelPercentile": [
+      26.589,
+      28.788
+     ],
+     "isoWeekBlockPercentile": [
+      26.077,
+      29.903
+     ],
+     "dayLinearisedT": [
+      26.248,
+      28.995
+     ],
+     "hacBartlettL7": [
+      25.767,
+      29.476
+     ],
+     "hacBartlettL14": [
+      25.57,
+      29.673
+     ]
+    },
+    "widthRatioToDay": {
+     "drive": 0.798,
+     "week": 1.388,
+     "lin": 0.997,
+     "hac7": 1.346,
+     "hac14": 1.488
+    }
+   },
+   "shoulder": {
+    "estimate": 25.956,
+    "nDrives": 147,
+    "nDays": 45,
+    "nWeeks": 11,
+    "ci95": {
+     "dayClusterPercentile": [
+      24.272,
+      28.651
+     ],
+     "driveLevelPercentile": [
+      24.592,
+      27.795
+     ],
+     "isoWeekBlockPercentile": [
+      23.421,
+      29.972
+     ],
+     "dayLinearisedT": [
+      23.768,
+      28.143
+     ],
+     "hacBartlettL7": [
+      23.057,
+      28.854
+     ],
+     "hacBartlettL14": [
+      22.874,
+      29.037
+     ]
+    },
+    "widthRatioToDay": {
+     "drive": 0.731,
+     "week": 1.496,
+     "lin": 0.999,
+     "hac7": 1.324,
+     "hac14": 1.407
+    }
+   },
+   "difference": {
+    "estimate": -1.666,
+    "direction": "Shoulder minus Warm",
+    "nUnionDays": 107,
+    "nSharedDays": 28,
+    "ci95": {
+     "jointDayPercentile": [
+      -3.91,
+      1.113
+     ],
+     "independentDayPercentile": [
+      -3.988,
+      1.125
+     ],
+     "driveLevelIndependentPercentile": [
+      -3.516,
+      0.425
+     ],
+     "linearisedJointT": [
+      -4.132,
+      0.8
+     ],
+     "linearisedIndependentNormal": [
+      -4.188,
+      0.857
+     ],
+     "hacBartlettL7": [
+      -4.726,
+      1.395
+     ]
+    },
+    "sharedCovarianceTermShareOfIndependentVar": -0.0558,
+    "dateMatched": {
+     "estimate": -2.765,
+     "ci95": [
+      -6.209,
+      -0.094
+     ],
+     "nDays": 28,
+     "nWarmDrives": 102,
+     "nShoulderDrives": 79
+    }
+   },
+   "published": {
+    "warm": 27.62,
+    "warmCi": [
+     26.34,
+     29.1
+    ],
+    "shoulder": 25.96,
+    "shoulderCi": [
+     24.37,
+     28.63
+    ],
+    "diff": -1.67,
+    "diffCiJoint": [
+     -3.88,
+     1.33
+    ],
+    "diffCiIndependent": [
+     -3.96,
+     1.27
+    ],
+    "B": 4000,
+    "seed": 20260925
+   }
+  },
+  {
+   "band": "< 3 km",
+   "warm": {
+    "estimate": 37.042,
+    "nDrives": 186,
+    "nDays": 69,
+    "nWeeks": 18,
+    "ci95": {
+     "dayClusterPercentile": [
+      35.895,
+      38.329
+     ],
+     "driveLevelPercentile": [
+      36.001,
+      38.117
+     ],
+     "isoWeekBlockPercentile": [
+      35.802,
+      38.481
+     ],
+     "dayLinearisedT": [
+      35.812,
+      38.272
+     ],
+     "hacBartlettL7": [
+      35.65,
+      38.433
+     ],
+     "hacBartlettL14": [
+      35.763,
+      38.32
+     ]
+    },
+    "widthRatioToDay": {
+     "drive": 0.869,
+     "week": 1.101,
+     "lin": 1.011,
+     "hac7": 1.144,
+     "hac14": 1.051
+    }
+   },
+   "shoulder": {
+    "estimate": 37.075,
+    "nDrives": 93,
+    "nDays": 36,
+    "nWeeks": 10,
+    "ci95": {
+     "dayClusterPercentile": [
+      35.668,
+      38.493
+     ],
+     "driveLevelPercentile": [
+      35.574,
+      38.702
+     ],
+     "isoWeekBlockPercentile": [
+      34.742,
+      39.532
+     ],
+     "dayLinearisedT": [
+      35.572,
+      38.578
+     ],
+     "hacBartlettL7": [
+      35.097,
+      39.053
+     ],
+     "hacBartlettL14": [
+      35.075,
+      39.075
+     ]
+    },
+    "widthRatioToDay": {
+     "drive": 1.107,
+     "week": 1.696,
+     "lin": 1.064,
+     "hac7": 1.4,
+     "hac14": 1.416
+    }
+   },
+   "difference": {
+    "estimate": 0.033,
+    "direction": "Shoulder minus Warm",
+    "nUnionDays": 86,
+    "nSharedDays": 19,
+    "ci95": {
+     "jointDayPercentile": [
+      -1.936,
+      1.918
+     ],
+     "independentDayPercentile": [
+      -1.912,
+      1.838
+     ],
+     "driveLevelIndependentPercentile": [
+      -1.786,
+      1.94
+     ],
+     "linearisedJointT": [
+      -1.909,
+      1.975
+     ],
+     "linearisedIndependentNormal": [
+      -1.855,
+      1.922
+     ],
+     "hacBartlettL7": [
+      -2.354,
+      2.421
+     ]
+    },
+    "sharedCovarianceTermShareOfIndependentVar": 0.0383,
+    "dateMatched": {
+     "estimate": -0.223,
+     "ci95": [
+      -2.722,
+      2.014
+     ],
+     "nDays": 19,
+     "nWarmDrives": 53,
+     "nShoulderDrives": 48
+    }
+   },
+   "published": {
+    "warm": 37.04,
+    "warmCi": [
+     35.84,
+     38.36
+    ],
+    "shoulder": 37.07,
+    "shoulderCi": [
+     35.69,
+     38.51
+    ],
+    "diff": 0.03,
+    "diffCiJoint": [
+     -1.93,
+     1.89
+    ],
+    "diffCiIndependent": [
+     -1.87,
+     1.86
+    ],
+    "B": 4000,
+    "seed": 20260925
+   }
+  },
+  {
+   "band": "3–10 km",
+   "warm": {
+    "estimate": 33.208,
+    "nDrives": 90,
+    "nDays": 55,
+    "nWeeks": 20,
+    "ci95": {
+     "dayClusterPercentile": [
+      31.885,
+      34.61
+     ],
+     "driveLevelPercentile": [
+      32.021,
+      34.423
+     ],
+     "isoWeekBlockPercentile": [
+      31.906,
+      34.53
+     ],
+     "dayLinearisedT": [
+      31.804,
+      34.612
+     ],
+     "hacBartlettL7": [
+      31.911,
+      34.505
+     ],
+     "hacBartlettL14": [
+      32.06,
+      34.357
+     ]
+    },
+    "widthRatioToDay": {
+     "drive": 0.882,
+     "week": 0.963,
+     "lin": 1.03,
+     "hac7": 0.952,
+     "hac14": 0.843
+    }
+   },
+   "shoulder": {
+    "estimate": 30.722,
+    "nDrives": 28,
+    "nDays": 21,
+    "nWeeks": 9,
+    "ci95": {
+     "dayClusterPercentile": [
+      27.956,
+      34.005
+     ],
+     "driveLevelPercentile": [
+      28.117,
+      33.581
+     ],
+     "isoWeekBlockPercentile": [
+      27.54,
+      33.602
+     ],
+     "dayLinearisedT": [
+      27.461,
+      33.983
+     ],
+     "hacBartlettL7": [
+      27.624,
+      33.82
+     ],
+     "hacBartlettL14": [
+      27.796,
+      33.648
+     ]
+    },
+    "widthRatioToDay": {
+     "drive": 0.903,
+     "week": 1.002,
+     "lin": 1.078,
+     "hac7": 1.024,
+     "hac14": 0.967
+    }
+   },
+   "difference": {
+    "estimate": -2.486,
+    "direction": "Shoulder minus Warm",
+    "nUnionDays": 71,
+    "nSharedDays": 5,
+    "ci95": {
+     "jointDayPercentile": [
+      -5.601,
+      1.278
+     ],
+     "independentDayPercentile": [
+      -5.615,
+      1.157
+     ],
+     "driveLevelIndependentPercentile": [
+      -5.404,
+      0.627
+     ],
+     "linearisedJointT": [
+      -5.872,
+      0.899
+     ],
+     "linearisedIndependentNormal": [
+      -5.844,
+      0.871
+     ],
+     "hacBartlettL7": [
+      -5.535,
+      0.562
+     ]
+    },
+    "sharedCovarianceTermShareOfIndependentVar": 0.0107,
+    "dateMatched": {
+     "estimate": -2.97,
+     "ci95": [
+      -9.881,
+      7.566
+     ],
+     "nDays": 5,
+     "nWarmDrives": 5,
+     "nShoulderDrives": 7
+    }
+   },
+   "published": {
+    "warm": 33.21,
+    "warmCi": [
+     31.85,
+     34.55
+    ],
+    "shoulder": 30.72,
+    "shoulderCi": [
+     28.0,
+     33.95
+    ],
+    "diff": -2.49,
+    "diffCiJoint": [
+     -5.65,
+     1.21
+    ],
+    "diffCiIndependent": [
+     -5.47,
+     1.19
+    ],
+    "B": 4000,
+    "seed": 20260925
+   }
+  },
+  {
+   "band": "≥ 10 km",
+   "warm": {
+    "estimate": 23.21,
+    "nDrives": 64,
+    "nDays": 40,
+    "nWeeks": 16,
+    "ci95": {
+     "dayClusterPercentile": [
+      22.248,
+      24.26
+     ],
+     "driveLevelPercentile": [
+      22.36,
+      24.109
+     ],
+     "isoWeekBlockPercentile": [
+      22.05,
+      24.137
+     ],
+     "dayLinearisedT": [
+      22.202,
+      24.219
+     ],
+     "hacBartlettL7": [
+      22.252,
+      24.168
+     ],
+     "hacBartlettL14": [
+      22.268,
+      24.152
+     ]
+    },
+    "widthRatioToDay": {
+     "drive": 0.869,
+     "week": 1.037,
+     "lin": 1.002,
+     "hac7": 0.952,
+     "hac14": 0.936
+    }
+   },
+   "shoulder": {
+    "estimate": 22.174,
+    "nDrives": 26,
+    "nDays": 18,
+    "nWeeks": 9,
+    "ci95": {
+     "dayClusterPercentile": [
+      20.955,
+      23.598
+     ],
+     "driveLevelPercentile": [
+      21.006,
+      23.348
+     ],
+     "isoWeekBlockPercentile": [
+      20.799,
+      24.295
+     ],
+     "dayLinearisedT": [
+      20.795,
+      23.554
+     ],
+     "hacBartlettL7": [
+      20.514,
+      23.835
+     ],
+     "hacBartlettL14": [
+      20.472,
+      23.877
+     ]
+    },
+    "widthRatioToDay": {
+     "drive": 0.886,
+     "week": 1.323,
+     "lin": 1.044,
+     "hac7": 1.256,
+     "hac14": 1.288
+    }
+   },
+   "difference": {
+    "estimate": -1.036,
+    "direction": "Shoulder minus Warm",
+    "nUnionDays": 55,
+    "nSharedDays": 3,
+    "ci95": {
+     "jointDayPercentile": [
+      -2.677,
+      0.666
+     ],
+     "independentDayPercentile": [
+      -2.576,
+      0.646
+     ],
+     "driveLevelIndependentPercentile": [
+      -2.463,
+      0.472
+     ],
+     "linearisedJointT": [
+      -2.657,
+      0.586
+     ],
+     "linearisedIndependentNormal": [
+      -2.648,
+      0.576
+     ],
+     "hacBartlettL7": [
+      -2.853,
+      0.782
+     ]
+    },
+    "sharedCovarianceTermShareOfIndependentVar": -0.0059,
+    "dateMatched": {
+     "estimate": -0.854,
+     "ci95": [
+      -2.341,
+      -0.063
+     ],
+     "nDays": 3,
+     "nWarmDrives": 4,
+     "nShoulderDrives": 3
+    }
+   },
+   "published": {
+    "warm": 23.21,
+    "warmCi": [
+     22.28,
+     24.17
+    ],
+    "shoulder": 22.17,
+    "shoulderCi": [
+     20.98,
+     23.55
+    ],
+    "diff": -1.04,
+    "diffCiJoint": [
+     -2.66,
+     0.68
+    ],
+    "diffCiIndependent": [
+     -2.62,
+     0.62
+    ],
+    "B": 4000,
+    "seed": 20260925
+   }
+  }
+ ],
+ "H2_balance": {
+  "distance_km": {
+   "warmMedian": 2.6,
+   "shoulderMedian": 2.4,
+   "smd": 0.005,
+   "overlap_shoulderShareInsideWarmP5P95": 0.803
+  },
+  "speed_mean_moving": {
+   "warmMedian": 25.35,
+   "shoulderMedian": 22.2,
+   "smd": -0.309,
+   "overlap_shoulderShareInsideWarmP5P95": 0.878
+  },
+  "stationary_pct": {
+   "warmMedian": 19.45,
+   "shoulderMedian": 21.5,
+   "smd": 0.125,
+   "overlap_shoulderShareInsideWarmP5P95": 0.803
+  },
+  "duration_s": {
+   "warmMedian": 519.45,
+   "shoulderMedian": 522.0,
+   "smd": 0.023,
+   "overlap_shoulderShareInsideWarmP5P95": 0.857
+  },
+  "soc_start": {
+   "warmMedian": 58.0,
+   "shoulderMedian": 61.5,
+   "smd": 0.628,
+   "overlap_shoulderShareInsideWarmP5P95": 0.728
+  },
+  "engine_on_pct": {
+   "warmMedian": 27.25,
+   "shoulderMedian": 25.5,
+   "smd": 0.028,
+   "overlap_shoulderShareInsideWarmP5P95": 0.68
+  },
+  "hour": {
+   "warmMedian": 15.93,
+   "shoulderMedian": 13.13,
+   "smd": -0.389,
+   "overlap_shoulderShareInsideWarmP5P95": 0.537
+  },
+  "doy": {
+   "warmMedian": 232.0,
+   "shoulderMedian": 266.0,
+   "smd": 0.997,
+   "overlap_shoulderShareInsideWarmP5P95": 0.694
+  },
+  "ambient_time_mean_c": {
+   "warmMedian": 21.0,
+   "shoulderMedian": 12.0,
+   "smd": -2.98,
+   "overlap_shoulderShareInsideWarmP5P95": 0.0
+  },
+  "T_pack_mean_avg": {
+   "warmMedian": 28.95,
+   "shoulderMedian": 20.8,
+   "smd": -0.94,
+   "overlap_shoulderShareInsideWarmP5P95": 0.769
+  }
+ },
+ "H3_powerFadeS1": {
+  "label": "powerFade S1: vreg ~ months + T + I + de + dc",
+  "n": 274,
+  "nDays": 98,
+  "nWeeks": 23,
+  "slope": 0.6564,
+  "ci95": {
+   "CR1_day_t(G-1)": [
+    -0.45,
+    1.7629
+   ],
+   "HC1_drive_normal": [
+    -0.3416,
+    1.6544
+   ],
+   "CR1_isoWeek_t(W-1)": [
+    -0.351,
+    1.6638
+   ],
+   "DriscollKraay_L7_normal": [
+    -0.3114,
+    1.6242
+   ],
+   "DriscollKraay_L14_normal": [
+    -0.318,
+    1.6308
+   ],
+   "dayPairsBootstrapPercentile": [
+    -0.4262,
+    1.8374
+   ],
+   "wildClusterRademacher_t_B999": [
+    -0.449,
+    1.688
+   ]
+  },
+  "se": {
+   "CR1_day_t(G-1)": 0.5575,
+   "HC1_drive_normal": 0.5092,
+   "CR1_isoWeek_t(W-1)": 0.4858,
+   "DriscollKraay_L3_normal": 0.5563,
+   "DriscollKraay_L7_normal": 0.4938,
+   "DriscollKraay_L14_normal": 0.4971,
+   "dayPairsBootstrap_impliedSE": 0.5775
+  },
+  "bootFractionPositive": 0.885,
+  "tost": {
+   "CR1_day_t(G-1)": {
+    "pTOST": 0.5798,
+    "ci90": [
+     -0.2694,
+     1.5822
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": false,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "HC1_drive_normal": {
+    "pTOST": 0.5874,
+    "ci90": [
+     -0.1811,
+     1.4939
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": false,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "CR1_isoWeek_t(W-1)": {
+    "pTOST": 0.5905,
+    "ci90": [
+     -0.1777,
+     1.4905
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": false,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "DriscollKraay_L3_normal": {
+    "pTOST": 0.5801,
+    "ci90": [
+     -0.2586,
+     1.5714
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": false,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "DriscollKraay_L7_normal": {
+    "pTOST": 0.5901,
+    "ci90": [
+     -0.1557,
+     1.4686
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": false,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "DriscollKraay_L14_normal": {
+    "pTOST": 0.5895,
+    "ci90": [
+     -0.1613,
+     1.4741
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": false,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "dayPairsBootstrap_impliedSE": {
+    "pTOST": 0.5772,
+    "ci90": [
+     -0.2934,
+     1.6063
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": false,
+    "ci90EntirelyBelowMinusBound": false
+   }
+  },
+  "delta": 0.5439,
+  "mde80_CR1": 1.5777,
+  "ciHalfWidth_CR1": 1.1064,
+  "published": {
+   "slope": 0.656,
+   "ci95DayBoot": [
+    -0.426,
+    1.837
+   ],
+   "nClean": 274,
+   "mdeField": 1.131,
+   "s1": {
+    "slope": 0.6564,
+    "se": 0.5574,
+    "df": 97,
+    "ci90": [
+     -0.2693,
+     1.5821
+    ],
+    "pTOST": 0.5798,
+    "equivalent": false,
+    "nDrives": 274,
+    "nDays": 98,
+    "formula": "y ~ months + T + I + de + dc",
+    "seMaxForEquivalence": 0.3275,
+    "equivalenceAttainable": false
+   }
+  }
+ },
+ "H4_cellSpread": {
+  "label": "cellSpread: loaded p95 spread ~ months + T + Ipeak",
+  "n": 576,
+  "nDays": 117,
+  "nWeeks": 23,
+  "slope": 0.5239,
+  "ci95": {
+   "CR1_day_t(G-1)": [
+    0.2665,
+    0.7814
+   ],
+   "HC1_drive_normal": [
+    0.3235,
+    0.7243
+   ],
+   "CR1_isoWeek_t(W-1)": [
+    0.1325,
+    0.9153
+   ],
+   "DriscollKraay_L7_normal": [
+    0.1621,
+    0.8858
+   ],
+   "DriscollKraay_L14_normal": [
+    0.12,
+    0.9278
+   ],
+   "dayPairsBootstrapPercentile": [
+    0.2545,
+    0.7873
+   ],
+   "wildClusterRademacher_t_B999": [
+    0.2622,
+    0.7826
+   ]
+  },
+  "se": {
+   "CR1_day_t(G-1)": 0.13,
+   "HC1_drive_normal": 0.1022,
+   "CR1_isoWeek_t(W-1)": 0.1887,
+   "DriscollKraay_L3_normal": 0.1556,
+   "DriscollKraay_L7_normal": 0.1846,
+   "DriscollKraay_L14_normal": 0.2061,
+   "dayPairsBootstrap_impliedSE": 0.1359
+  },
+  "bootFractionPositive": 1.0,
+  "tost": {
+   "CR1_day_t(G-1)": {
+    "pTOST": 0.9867,
+    "ci90": [
+     0.3084,
+     0.7394
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": true,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "HC1_drive_normal": {
+    "pTOST": 0.9979,
+    "ci90": [
+     0.3557,
+     0.6921
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": true,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "CR1_isoWeek_t(W-1)": {
+    "pTOST": 0.932,
+    "ci90": [
+     0.1998,
+     0.848
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": false,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "DriscollKraay_L3_normal": {
+    "pTOST": 0.9698,
+    "ci90": [
+     0.268,
+     0.7798
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": true,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "DriscollKraay_L7_normal": {
+    "pTOST": 0.9432,
+    "ci90": [
+     0.2202,
+     0.8276
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": false,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "DriscollKraay_L14_normal": {
+    "pTOST": 0.9218,
+    "ci90": [
+     0.185,
+     0.8629
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": false,
+    "ci90EntirelyBelowMinusBound": false
+   },
+   "dayPairsBootstrap_impliedSE": {
+    "pTOST": 0.9842,
+    "ci90": [
+     0.3003,
+     0.7475
+    ],
+    "equivalent": false,
+    "ci90EntirelyAboveBound": true,
+    "ci90EntirelyBelowMinusBound": false
+   }
+  },
+  "delta": 0.2318,
+  "mde80_CR1": 0.3672,
+  "ciHalfWidth_CR1": 0.2574,
+  "published": {
+   "slope": 0.5239,
+   "ci95": [
+    0.2665,
+    0.7814
+   ],
+   "tost": {
+    "label": "reach50mV_over14yr",
+    "rationale": "all-paired-sample mean spread grows from 11.1 mV to a 50 mV balancing-concern level over the ~14 yr horizon",
+    "delta": 0.2318,
+    "pTOST": 0.9867,
+    "equivCI90": [
+     0.3083,
+     0.7395
+    ],
+    "equivalent": false,
+    "refDist": "t(df=116)"
+   }
+  }
+ },
+ "H4_sesoiBasis": {
+  "boundFormula": "(50 - median(cell_spread_mean_mv, <=2026-08-11)) / 168",
+  "baselineMedianMeanSpreadMv": 11.05,
+  "currentMedianOutcomeLoadedP95Mv": 22.7,
+  "currentMedianMeanSpreadMv": 11.0,
+  "boundIfDerivedFromOutcomeMedian": 0.1607
+ },
+ "H5_fGen": {
+  "estimate": 0.518,
+  "nDrives": 376,
+  "nDays": 67,
+  "nWeeks": 12,
+  "ci95": {
+   "dayClusterPercentile": [
+    0.425,
+    0.58
+   ],
+   "driveLevelPercentile": [
+    0.464,
+    0.564
+   ],
+   "isoWeekBlockPercentile": [
+    0.408,
+    0.584
+   ],
+   "dayLinearisedT": [
+    0.44,
+    0.596
+   ],
+   "hacBartlettL7": [
+    0.435,
+    0.601
+   ],
+   "hacBartlettL14": [
+    0.436,
+    0.6
+   ]
+  },
+  "widthRatioToDay": {
+   "drive": 0.648,
+   "week": 1.141,
+   "lin": 1.006,
+   "hac7": 1.078,
+   "hac14": 1.064
+  },
+  "published": {
+   "corpusFGen": 0.518,
+   "closureFGen": {
+    "est": 0.5182,
+    "ci95": [
+     0.425,
+     0.5798
+    ],
+    "ciContains0p5": true,
+    "variantMin": 0.4759,
+    "variantMax": 0.5398,
+    "pointBelow0p5AllVariants": false,
+    "nVariants": 23,
+    "stopTriggered": true
+   }
+  }
+ },
+ "H6_startContrast": {
+  "socBin": 60.0,
+  "stationary": {
+   "socBin": 60.0,
+   "speedBand": "stationary",
+   "n": 30292,
+   "k": 14,
+   "prob": 0.00046
+  },
+  "high": {
+   "socBin": 60.0,
+   "speedBand": "high",
+   "n": 13745,
+   "k": 1662,
+   "prob": 0.12092
+  },
+  "publishedRatio": 262.9,
+  "wilsonStationary": [
+   0.000275,
+   0.000776
+  ],
+  "wilsonHigh": [
+   0.11557,
+   0.12647
+  ],
+  "ratioKatzLogCI_iidSeconds": [
+   154.7,
+   442.6
+  ],
+  "note": "intervals treat each at-risk second as an independent Bernoulli trial; per-drive/per-day counts are not in the payload, so a clustered interval cannot be formed from the payload alone"
+ }
+}

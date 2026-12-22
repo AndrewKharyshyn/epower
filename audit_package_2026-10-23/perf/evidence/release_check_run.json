@@ -1,0 +1,39 @@
+{
+ "work": "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work",
+ "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "env": {
+  "XT_RAW_DIR": "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\raw",
+  "PYTHONUTF8": "1"
+ },
+ "startedAt": "2026-10-24T00:43:23",
+ "steps": [
+  {
+   "cmd": "python release_check.py",
+   "rc": 0,
+   "wall_s": 376.45,
+   "child_cpu_s": 0.0,
+   "tail": [
+    "PASS originals_manifest.json is a consistent second archive (not the archive of record; sha256 equal to raw_manifest; owner decision recorded) (M346)",
+    "PASS every canonical raw file matches raw_manifest.json sha256 (raw/ = sha256-verified originals; 333 removed re-exports recorded) (M366)",
+    "WARN degradationTrends.cellSpread: mixed-effects degenerate -> primaryEstimator=clusterRobustOLS (fallback is disclosed; ingest_core aborts if it CHANGES vs the previous arrays)",
+    "WARN degradationTrends.resistanceVreg: mixed-effects degenerate -> primaryEstimator=clusterRobustOLS (fallback is disclosed; ingest_core aborts if it CHANGES vs the previous arrays)",
+    "WARN _artifactStamps fullConfigHash ['5fb4cded584af182d0847ca6136ea8de', '672b0f1eae1585911a72858d732b546e', 'c9d5a8d8ac8e218bc8b6bfa3401b2152'] != md5(summary_config.json) c2d2a923f1ed2d6111b98fe217ca144d - stamped under a different config revision; under investigation (M300)",
+    "WARN _artifactStamps: 8 computed stamps name a raw-manifest corpus hash other than the live 9aee34b759a8: ['ambientTable', 'assumptionsRegistry', 'cohortMeta', 'crossVehicle', 'generatorTractionRecon', 'provenanceSensitivity', 'seasonalCharts', 'spreadFitProvenance']",
+    "WARN M321 W2 cold candidate (start): the 15 C band passes the support gate (135 events, 48 event days); a colder level needs a new spec, no silent refit",
+    "NOTE degradationTrends.cellSpread: mixed-effects degenerate -> primaryEstimator=clusterRobustOLS (fallback is disclosed; ingest_core aborts if it CHANGES vs the previous arrays)",
+    "NOTE degradationTrends.resistanceVreg: mixed-effects degenerate -> primaryEstimator=clusterRobustOLS (fallback is disclosed; ingest_core aborts if it CHANGES vs the previous arrays)",
+    "NOTE _artifactStamps fullConfigHash ['5fb4cded584af182d0847ca6136ea8de', '672b0f1eae1585911a72858d732b546e', 'c9d5a8d8ac8e218bc8b6bfa3401b2152'] != md5(summary_config.json) c2d2a923f1ed2d6111b98fe217ca144d - stamped under a different config revision; under investigation (M300)",
+    "NOTE _artifactStamps: 8 computed stamps name a raw-manifest corpus hash other than the live 9aee34b759a8: ['ambientTable', 'assumptionsRegistry', 'cohortMeta', 'crossVehicle', 'generatorTractionRecon', 'provenanceSensitivity', 'seasonalCharts', 'spreadFitProvenance']",
+    "NOTE M321 W2 cold candidate (start): the 15 C band passes the support gate (135 events, 48 event days); a colder level needs a new spec, no silent refit",
+    "NOTE full-corpus replay (tools/replay_master.py --full): last report for the CURRENT master 5556a0c6, 178 of 186 shared columns identical, registered exceptions only: True",
+    "NOT COVERED at every release: the full-corpus raw -> master replay (on demand: tools/replay_master.py --full); the ML16 columns are a frozen historic fit restored from the published master, and the clean-room refit differs (open item); ML16 determinism is a separate harness.",
+    "RELEASE CHECK PASSED"
+   ],
+   "name": "release_check"
+  }
+ ],
+ "total_wall_s": 376.4,
+ "n": 1,
+ "nPass": 1,
+ "failed": []
+}

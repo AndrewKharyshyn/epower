@@ -1,0 +1,44 @@
+{
+ "_meta": {
+  "seed": 20261024,
+  "reps": 2000,
+  "bootDraws": 999,
+  "truth": 0.3,
+  "nominal": 0.95
+ },
+ "5": {
+  "percentileCoverage": 0.8345,
+  "linearisedTCoverage": 0.92,
+  "mcse": 0.0049
+ },
+ "7": {
+  "percentileCoverage": 0.8625,
+  "linearisedTCoverage": 0.923,
+  "mcse": 0.0049
+ },
+ "10": {
+  "percentileCoverage": 0.884,
+  "linearisedTCoverage": 0.928,
+  "mcse": 0.0049
+ },
+ "15": {
+  "percentileCoverage": 0.9065,
+  "linearisedTCoverage": 0.927,
+  "mcse": 0.0049
+ },
+ "20": {
+  "percentileCoverage": 0.9165,
+  "linearisedTCoverage": 0.9365,
+  "mcse": 0.0049
+ },
+ "40": {
+  "percentileCoverage": 0.9285,
+  "linearisedTCoverage": 0.938,
+  "mcse": 0.0049
+ },
+ "100": {
+  "percentileCoverage": 0.937,
+  "linearisedTCoverage": 0.9415,
+  "mcse": 0.0049
+ }
+}

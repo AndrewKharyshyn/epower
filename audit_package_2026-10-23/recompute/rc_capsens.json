@@ -1,0 +1,61 @@
+{
+ "2.1": {
+  "offset2pA": -0.387,
+  "nDomainExcluded": 2,
+  "excludedFiles": [
+   "20260513_182950.csv",
+   "20260813_144601.csv"
+  ],
+  "corrNetSumKwh": -23.493
+ },
+ "1.7984": {
+  "offset2pA": -0.429,
+  "nDomainExcluded": 2,
+  "excludedFiles": [
+   "20260513_182950.csv",
+   "20260813_144601.csv"
+  ],
+  "corrNetSumKwh": -20.11
+ },
+ "1.8": {
+  "offset2pA": -0.4288,
+  "nDomainExcluded": 2,
+  "excludedFiles": [
+   "20260513_182950.csv",
+   "20260813_144601.csv"
+  ],
+  "corrNetSumKwh": -20.128
+ },
+ "_published": {
+  "I_offset_2p_A_applied": -0.387,
+  "nEnsOutlierV2": 2,
+  "filesEnsOutlierV2": [
+   "20260513_182950.csv",
+   "20260813_144601.csv"
+  ],
+  "capacityBasis_kWhPer100": {
+   "point": 1.7984,
+   "bootstrapCI95": [
+    1.7581,
+    1.8429
+   ],
+   "methodRange": [
+    1.7026,
+    1.8927
+   ],
+   "methodRangeEntries": {
+    "B_terminal": 1.7984,
+    "W5": 1.8147,
+    "W10": 1.8034,
+    "W15": 1.7987,
+    "whole_drive": 1.7148,
+    "W10_lag_minus2s": 1.8043,
+    "W10_lag_plus2s": 1.7818,
+    "W10_literal": 1.8031,
+    "W10_literal_lag_minus2s": 1.7026,
+    "W10_literal_lag_plus2s": 1.8927
+   },
+   "note": "terminal energy (includes resistive loss on charge and discharge); fitted separately from the charge model; not Ah x a voltage"
+  }
+ }
+}

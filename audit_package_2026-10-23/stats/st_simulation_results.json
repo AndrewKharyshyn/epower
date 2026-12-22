@@ -1,0 +1,270 @@
+{
+ "_meta": {
+  "seed": 20261023,
+  "reps": 1000,
+  "bootDraws": 999,
+  "calendarDays": 156,
+  "phis": [
+   0.0,
+   0.3,
+   0.6,
+   0.9
+  ],
+  "note": "AR(1) is on the CALENDAR-day axis (unobserved days still evolve the process); nominal coverage 0.95; mcse = sqrt(p(1-p)/reps)",
+  "elapsedS": 245.7
+ },
+ "A_ratioCoverage": {
+  "0.0": {
+   "dayPercentile": {
+    "coverage": 0.946,
+    "mcse": 0.0071
+   },
+   "drivePercentile": {
+    "coverage": 0.84,
+    "mcse": 0.0116
+   },
+   "weekPercentile": {
+    "coverage": 0.938,
+    "mcse": 0.0076
+   },
+   "dayLinearisedT": {
+    "coverage": 0.953,
+    "mcse": 0.0067
+   },
+   "hacL7": {
+    "coverage": 0.939,
+    "mcse": 0.0076
+   }
+  },
+  "0.3": {
+   "dayPercentile": {
+    "coverage": 0.909,
+    "mcse": 0.0091
+   },
+   "drivePercentile": {
+    "coverage": 0.779,
+    "mcse": 0.0131
+   },
+   "weekPercentile": {
+    "coverage": 0.934,
+    "mcse": 0.0079
+   },
+   "dayLinearisedT": {
+    "coverage": 0.918,
+    "mcse": 0.0087
+   },
+   "hacL7": {
+    "coverage": 0.934,
+    "mcse": 0.0079
+   }
+  },
+  "0.6": {
+   "dayPercentile": {
+    "coverage": 0.808,
+    "mcse": 0.0125
+   },
+   "drivePercentile": {
+    "coverage": 0.676,
+    "mcse": 0.0148
+   },
+   "weekPercentile": {
+    "coverage": 0.894,
+    "mcse": 0.0097
+   },
+   "dayLinearisedT": {
+    "coverage": 0.812,
+    "mcse": 0.0124
+   },
+   "hacL7": {
+    "coverage": 0.9,
+    "mcse": 0.0095
+   }
+  },
+  "0.9": {
+   "dayPercentile": {
+    "coverage": 0.529,
+    "mcse": 0.0158
+   },
+   "drivePercentile": {
+    "coverage": 0.404,
+    "mcse": 0.0155
+   },
+   "weekPercentile": {
+    "coverage": 0.732,
+    "mcse": 0.014
+   },
+   "dayLinearisedT": {
+    "coverage": 0.537,
+    "mcse": 0.0158
+   },
+   "hacL7": {
+    "coverage": 0.747,
+    "mcse": 0.0137
+   }
+  }
+ },
+ "B_slopeCoverage": {
+  "0.0": {
+   "CR1_day_t": {
+    "coverage": 0.933,
+    "mcse": 0.0079
+   },
+   "CR1_week_t": {
+    "coverage": 0.919,
+    "mcse": 0.0086
+   },
+   "DK_L7_normal": {
+    "coverage": 0.901,
+    "mcse": 0.0094
+   },
+   "dayPairsBootstrap": {
+    "coverage": 0.933,
+    "mcse": 0.0079
+   },
+   "meanSE_CR1day": 0.0962,
+   "empiricalSD_slope": 0.1
+  },
+  "0.3": {
+   "CR1_day_t": {
+    "coverage": 0.914,
+    "mcse": 0.0089
+   },
+   "CR1_week_t": {
+    "coverage": 0.925,
+    "mcse": 0.0083
+   },
+   "DK_L7_normal": {
+    "coverage": 0.912,
+    "mcse": 0.009
+   },
+   "dayPairsBootstrap": {
+    "coverage": 0.91,
+    "mcse": 0.009
+   },
+   "meanSE_CR1day": 0.0954,
+   "empiricalSD_slope": 0.1058
+  },
+  "0.6": {
+   "CR1_day_t": {
+    "coverage": 0.828,
+    "mcse": 0.0119
+   },
+   "CR1_week_t": {
+    "coverage": 0.872,
+    "mcse": 0.0106
+   },
+   "DK_L7_normal": {
+    "coverage": 0.857,
+    "mcse": 0.0111
+   },
+   "dayPairsBootstrap": {
+    "coverage": 0.817,
+    "mcse": 0.0122
+   },
+   "meanSE_CR1day": 0.0943,
+   "empiricalSD_slope": 0.1379
+  },
+  "0.9": {
+   "CR1_day_t": {
+    "coverage": 0.554,
+    "mcse": 0.0157
+   },
+   "CR1_week_t": {
+    "coverage": 0.718,
+    "mcse": 0.0142
+   },
+   "DK_L7_normal": {
+    "coverage": 0.684,
+    "mcse": 0.0147
+   },
+   "dayPairsBootstrap": {
+    "coverage": 0.549,
+    "mcse": 0.0157
+   },
+   "meanSE_CR1day": 0.0879,
+   "empiricalSD_slope": 0.227
+  }
+ },
+ "B_tostSize": {
+  "delta": 0.3,
+  "basis": "3 x empirical SD of the slope at phi = 0",
+  "0.0": {
+   "sizeAtBound": {
+    "tostEquiv_CR1day": 0.053,
+    "tostEquiv_CR1week": 0.065,
+    "tostEquiv_DK7": 0.078
+   },
+   "mcseAt5pct": 0.0069,
+   "powerAtZero": {
+    "tostEquiv_CR1day": 0.848,
+    "tostEquiv_CR1week": 0.824,
+    "tostEquiv_DK7": 0.876
+   }
+  },
+  "0.3": {
+   "sizeAtBound": {
+    "tostEquiv_CR1day": 0.074,
+    "tostEquiv_CR1week": 0.073,
+    "tostEquiv_DK7": 0.082
+   },
+   "mcseAt5pct": 0.0069,
+   "powerAtZero": {
+    "tostEquiv_CR1day": 0.818,
+    "tostEquiv_CR1week": 0.752,
+    "tostEquiv_DK7": 0.798
+   }
+  },
+  "0.6": {
+   "sizeAtBound": {
+    "tostEquiv_CR1day": 0.131,
+    "tostEquiv_CR1week": 0.086,
+    "tostEquiv_DK7": 0.094
+   },
+   "mcseAt5pct": 0.0069,
+   "powerAtZero": {
+    "tostEquiv_CR1day": 0.702,
+    "tostEquiv_CR1week": 0.564,
+    "tostEquiv_DK7": 0.61
+   }
+  },
+  "0.9": {
+   "sizeAtBound": {
+    "tostEquiv_CR1day": 0.221,
+    "tostEquiv_CR1week": 0.129,
+    "tostEquiv_DK7": 0.14
+   },
+   "mcseAt5pct": 0.0069,
+   "powerAtZero": {
+    "tostEquiv_CR1day": 0.472,
+    "tostEquiv_CR1week": 0.298,
+    "tostEquiv_DK7": 0.324
+   }
+  }
+ },
+ "C_sharedDateContrast": {
+  "0.0": {
+   "jointCoverage": 0.93,
+   "independentCoverage": 0.953,
+   "medianWidthRatioIndependentOverJoint": 1.078,
+   "mcse": 0.0069
+  },
+  "0.3": {
+   "jointCoverage": 0.934,
+   "independentCoverage": 0.954,
+   "medianWidthRatioIndependentOverJoint": 1.08,
+   "mcse": 0.0069
+  },
+  "0.6": {
+   "jointCoverage": 0.927,
+   "independentCoverage": 0.952,
+   "medianWidthRatioIndependentOverJoint": 1.082,
+   "mcse": 0.0069
+  },
+  "0.9": {
+   "jointCoverage": 0.931,
+   "independentCoverage": 0.951,
+   "medianWidthRatioIndependentOverJoint": 1.079,
+   "mcse": 0.0069
+  }
+ }
+}

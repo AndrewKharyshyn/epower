@@ -1,0 +1,193 @@
+{
+ "energy": {
+  "n": 651,
+  "master_dis": 904.14,
+  "master_chg": 962.81,
+  "own_drop": [
+   903.29,
+   962.04
+  ],
+  "own_cap": [
+   904.25,
+   962.69
+  ],
+  "own_rect": [
+   944.3,
+   1003.58
+  ],
+  "thr_pct_drop": -0.087,
+  "thr_pct_cap": -0.001,
+  "thr_pct_rect": 4.335,
+  "net_master": -58.67,
+  "net_drop": -58.76,
+  "net_cap": -58.43,
+  "gap_share": 0.009,
+  "published_MC_p2.5_97.5": [
+   1866.4231,
+   1874.0672
+  ],
+  "perdrive_abs_pct_cap": {
+   "median": 0.004,
+   "p95": 0.017,
+   "max": 1.6,
+   "worst": "20260513_182950.csv"
+  }
+ },
+ "gtc": {
+  "own_ah_gross/5": 1005.4,
+  "pub": 1029.6,
+  "own_kwh/2.1": 889.0
+ },
+ "distance": {
+  "n": 653,
+  "own_speed_int": 10565.5,
+  "master": 10538.4,
+  "pct": 0.26,
+  "src": {
+   "odo_endpoint": 409,
+   "trip_meter": 1
+  }
+ },
+ "capacity": {
+  "n": 651,
+  "own_wholeDrive_ah100": 4.698,
+  "ci": [
+   4.6037,
+   4.7826
+  ],
+  "own_reverse": 4.96,
+  "own_absdsoc>=5": [
+   400,
+   4.699
+  ],
+  "own_offset_A": 0.0549,
+  "pub_point": 4.8952,
+  "pub_ci": [
+   4.8089,
+   4.9921
+  ],
+  "pub_whole_drive": 4.7281,
+  "pub_range": [
+   4.6668,
+   5.3533
+  ]
+ },
+ "regen": {
+  "fast": {
+   "own_eff": 66.48,
+   "own_ci": [
+    64.7025,
+    67.992
+   ],
+   "n_drives": 216,
+   "days": 44,
+   "ke_kwh": 85.7,
+   "pub_eff": 65.4,
+   "pub_ci": [
+    63.64,
+    66.94
+   ],
+   "pub_drives": 218,
+   "pub_ke": 90.61749
+  },
+  "slow": {
+   "own_eff": 70.84,
+   "own_ci": [
+    69.044,
+    72.4845
+   ],
+   "n_drives": 434,
+   "days": 90,
+   "ke_kwh": 267.6,
+   "pub_eff": 69.32,
+   "pub_ci": [
+    67.54,
+    70.96
+   ],
+   "pub_drives": 434,
+   "pub_ke": 253.56499
+  }
+ },
+ "gtr": {
+  "n_pub": 437,
+  "n_own": 437,
+  "pub_fgen": {
+   "est": 0.5093,
+   "ci95": [
+    0.4196,
+    0.5696
+   ],
+   "ciContains0p5": true,
+   "variantMin": 0.4676,
+   "variantMax": 0.5312,
+   "pointBelow0p5AllVariants": false,
+   "nVariants": 23,
+   "stopTriggered": true
+  },
+  "recheck_from_fuel_recon_master": {
+   "fgen": 0.5092,
+   "gen100": 15.95,
+   "trac100": 18.28,
+   "fuelL100": 5.694,
+   "km": 4023.2,
+   "mean_of_drive_fgen": 0.3302,
+   "median_drive_fgen": 0.3176
+  },
+  "own_fgen_bsfc230_paux0.5": [
+   0.5251
+  ],
+  "own_fgen_bsfc230_paux1.2": [
+   0.5459
+  ],
+  "own_fgen_bsfc250_paux0.5": [
+   0.4943,
+   0.4104,
+   0.5559
+  ],
+  "own_fgen_bsfc250_paux1.2": [
+   0.5145
+  ],
+  "own_fgen_bsfc270_paux0.5": [
+   0.4659
+  ],
+  "own_fgen_bsfc270_paux1.2": [
+   0.4854
+  ],
+  "own_fuelL100": 5.69,
+  "own_fuelL100_counter": 5.695,
+  "own_gen100_b250": 15.83,
+  "own_trac100_b250_p0.5": 18.23,
+  "fuel_subset_bias": {
+   "fuel_km_share": 0.375,
+   "type_mix_fuel": {
+    "urban": 0.924,
+    "mixed": 0.041,
+    "mixed_highway": 0.023,
+    "highway": 0.011
+   },
+   "type_mix_all_km": {
+    "highway": 0.28,
+    "mixed": 0.083,
+    "mixed_highway": 0.316,
+    "unknown": 0.0,
+    "urban": 0.321
+   },
+   "type_mix_fuel_km": {
+    "highway": 0.162,
+    "mixed": 0.125,
+    "mixed_highway": 0.185,
+    "urban": 0.528
+   },
+   "fuel_dates": [
+    "2026-05-13",
+    "2026-11-09"
+   ]
+  }
+ },
+ "engineOn": {
+  "own_h": 101.2,
+  "own_share_valid": 0.4295,
+  "pub_h": 102.7,
+  "master_gate300_share": 0.4205
+ }
+}

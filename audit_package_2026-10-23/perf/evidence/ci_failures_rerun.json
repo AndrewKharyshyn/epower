@@ -1,0 +1,11 @@
+{
+ "context": "Re-run of the 3 tests that failed in ci_unit_run.json (pf_work, Windows 11, Python 3.12.10). run_ci_list.py had exported XT_RAW_DIR=<work>/raw for EVERY step; ci.yml sets XT_RAW_DIR only for the verify_import and release-gate steps.",
+ "reruns": [
+  {"test": "tests/synthetic/test_run_fingerprint.py", "env": "XT_RAW_DIR unset (as in ci.yml Unit tests step), PYTHONUTF8=1", "rc": 0,
+   "diagnosis": "fails (AssertionError raw/y.csv 'fingerprint equal') when XT_RAW_DIR is exported, because tools/run_fingerprint.raw_dir() prefers XT_RAW_DIR over the test's temp root; CLAUDE.md tells operators to export XT_RAW_DIR, so the test is order/env-sensitive locally"},
+  {"test": "tests/synthetic/test_plausibility_gate.py", "env": "XT_RAW_DIR unset", "rc": 1,
+   "diagnosis": "os.symlink -> WinError 1314 (symlink privilege not held); Windows environment limitation, not a code defect on the Linux CI runner"},
+  {"test": "test_post_step_idempotent.py", "env": "PYTHONPATH=tools/eol_shim (as release_check.py and run_ingest.py set it)", "rc": 0,
+   "diagnosis": "without the shim the post-step writes CRLF on Windows (JSON content identical, bytes differ; see poststep_diag.json)"}
+ ]
+}

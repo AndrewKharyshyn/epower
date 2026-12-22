@@ -1,0 +1,8 @@
+{"verdict":"supported",
+"ah_per_100pts":{"estimate":4.89,"ci95":[4.78,5.00],"method":"B: Q at SoC-transition events (boundary level known) on level, segment FE + pooled drift (offset) term; day-cluster pct bootstrap seed 42, 4000"},
+"kwh_per_100pts":{"terminal":1.797,"terminal_ci95":[1.749,1.846],"ocv_I2R_removed":1.788,"ocv_ci95":[1.747,1.829],"R_int_ohm":0.123,"Vpack_median_V":358.9},
+"second_estimator":{"A_segment_coulomb_offset":4.58,"ci95":[4.36,4.76],"A_reverse":5.28,"B_reverse":5.43,"ci95_B_rev":[5.08,5.82],"posthoc_5min_window_geomean":5.00,"ci95_5min":[4.96,5.03],"note":"forward vs reverse bracket EIV; converge to 4.94-5.07 in 2-20 min windows"},
+"n_drives":539,"n_days":108,
+"max_discrepancy_vs_claim_pct":{"Ah_primary":-2.2,"Ah_any_estimator":[-8.5,8.7],"kWh_primary":-0.2,"kWh_A":-6.6},
+"threats_to_validity":["SoC scale nonlinear or confounded: 4.47 (mid-SoC<55, 63 seg) / 4.84 / 5.10 (>=65) Ah/100, CIs disjoint","per 100 pts extrapolates from observed SoC 44-82.5","method spread (~+/-9%) exceeds day-bootstrap CI (~+/-2%)","EIV: SoC quantisation attenuates A; Q random-walk attenuates reverse fits","window choice post-hoc","median V 358.9 not 353","1.2 s round-robin sampling of pulsed current"],
+"recommendation":"Accept ~5.0 Ah/100 pts and ~1.75-1.80 kWh/100 pts as an apparent BMS-SoC scale over SoC 44-83; 2.1 kWh/100 (needs ~5.85-5.95 Ah) excluded by every estimator except the attenuated whole-segment reverse fit (upper CI 5.82). Report the CI as a method range (4.6-5.4 fwd/rev bracket), disclose SoC-range dependence, say estimated/apparent, not rated capacity."}

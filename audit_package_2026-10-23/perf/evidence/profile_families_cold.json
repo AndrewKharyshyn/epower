@@ -1,0 +1,441 @@
+{
+ "profiledBuildCumS": 1914.81,
+ "bootFamily": [
+  {
+   "fn": "boot_slopes",
+   "file": "soak_tau.py",
+   "line": 31,
+   "calls": 22,
+   "selfS": 18.02,
+   "cumS": 280.01
+  },
+  {
+   "fn": "_dayboot_ols",
+   "file": "compute_summary_arrays.py",
+   "line": 14982,
+   "calls": 2,
+   "selfS": 5.53,
+   "cumS": 14.57
+  },
+  {
+   "fn": "_csg_dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 9182,
+   "calls": 15,
+   "selfS": 2.12,
+   "cumS": 5.65
+  },
+  {
+   "fn": "dayboot_median_of_bins_p95",
+   "file": "compute_summary_arrays.py",
+   "line": 13058,
+   "calls": 2,
+   "selfS": 1.07,
+   "cumS": 4.52
+  },
+  {
+   "fn": "dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 12795,
+   "calls": 1,
+   "selfS": 0.84,
+   "cumS": 4.4
+  },
+  {
+   "fn": "dayboot_p95",
+   "file": "compute_summary_arrays.py",
+   "line": 13040,
+   "calls": 3,
+   "selfS": 0.9,
+   "cumS": 3.82
+  },
+  {
+   "fn": "dayboot_prop",
+   "file": "compute_summary_arrays.py",
+   "line": 9590,
+   "calls": 19,
+   "selfS": 2.29,
+   "cumS": 3.62
+  },
+  {
+   "fn": "dayboot_corr",
+   "file": "compute_summary_arrays.py",
+   "line": 13972,
+   "calls": 1,
+   "selfS": 0.28,
+   "cumS": 2.19
+  },
+  {
+   "fn": "dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 11213,
+   "calls": 5,
+   "selfS": 1.11,
+   "cumS": 2.04
+  },
+  {
+   "fn": "dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 10827,
+   "calls": 4,
+   "selfS": 0.89,
+   "cumS": 1.66
+  },
+  {
+   "fn": "dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 12331,
+   "calls": 2,
+   "selfS": 0.42,
+   "cumS": 1.12
+  },
+  {
+   "fn": "_ade_dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 9838,
+   "calls": 2,
+   "selfS": 0.44,
+   "cumS": 0.82
+  },
+  {
+   "fn": "dayboot_paired",
+   "file": "compute_summary_arrays.py",
+   "line": 11034,
+   "calls": 2,
+   "selfS": 0.43,
+   "cumS": 0.81
+  },
+  {
+   "fn": "dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 11947,
+   "calls": 1,
+   "selfS": 0.29,
+   "cumS": 0.61
+  },
+  {
+   "fn": "_ols_day_boot",
+   "file": "compute_drive_summary_v6.py",
+   "line": 1977,
+   "calls": 8,
+   "selfS": 0.0,
+   "cumS": 0.58
+  },
+  {
+   "fn": "ols_boot_slopes",
+   "file": "day_bootstrap.py",
+   "line": 54,
+   "calls": 8,
+   "selfS": 0.19,
+   "cumS": 0.58
+  },
+  {
+   "fn": "dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 10620,
+   "calls": 1,
+   "selfS": 0.21,
+   "cumS": 0.45
+  },
+  {
+   "fn": "dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 12650,
+   "calls": 1,
+   "selfS": 0.23,
+   "cumS": 0.45
+  },
+  {
+   "fn": "dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 10140,
+   "calls": 1,
+   "selfS": 0.22,
+   "cumS": 0.42
+  },
+  {
+   "fn": "dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 13727,
+   "calls": 1,
+   "selfS": 0.23,
+   "cumS": 0.42
+  },
+  {
+   "fn": "dayboot",
+   "file": "compute_summary_arrays.py",
+   "line": 10365,
+   "calls": 1,
+   "selfS": 0.22,
+   "cumS": 0.41
+  },
+  {
+   "fn": "dayboot_fleet",
+   "file": "compute_summary_arrays.py",
+   "line": 12128,
+   "calls": 1,
+   "selfS": 0.22,
+   "cumS": 0.31
+  },
+  {
+   "fn": "_block_bootstrap",
+   "file": "soak_fitq.py",
+   "line": 123,
+   "calls": 18,
+   "selfS": 0.15,
+   "cumS": 0.19
+  },
+  {
+   "fn": "_get_n_samples_bootstrap",
+   "file": "_bagging.py",
+   "line": 49,
+   "calls": 5,
+   "selfS": 0.0,
+   "cumS": 0.0
+  }
+ ],
+ "senSlope": [
+  {
+   "fn": "_sen_slope",
+   "file": "compute_summary_arrays.py",
+   "line": 15349,
+   "calls": 88810,
+   "selfS": 153.91,
+   "cumS": 262.85
+  }
+ ],
+ "csvParse": [
+  {
+   "fn": "read_csv",
+   "file": "readers.py",
+   "line": 349,
+   "calls": 4357,
+   "selfS": 0.08,
+   "cumS": 148.63
+  },
+  {
+   "fn": "read",
+   "file": "readers.py",
+   "line": 1931,
+   "calls": 4357,
+   "selfS": 0.07,
+   "cumS": 138.73
+  },
+  {
+   "fn": "read",
+   "file": "c_parser_wrapper.py",
+   "line": 203,
+   "calls": 4357,
+   "selfS": 132.04,
+   "cumS": 133.02
+  }
+ ],
+ "datetimeParse": [
+  {
+   "fn": "to_datetime",
+   "file": "datetimes.py",
+   "line": 687,
+   "calls": 48917,
+   "selfS": 0.69,
+   "cumS": 204.29
+  },
+  {
+   "fn": "_array_strptime_with_fallback",
+   "file": "datetimes.py",
+   "line": 459,
+   "calls": 4161,
+   "selfS": 79.91,
+   "cumS": 80.65
+  }
+ ],
+ "pickleGzip": [
+  {
+   "fn": "<method 'decompress' of 'zlib._ZlibDecompressor' objects>",
+   "file": "~",
+   "line": 0,
+   "calls": 139158,
+   "selfS": 60.76,
+   "cumS": 60.76
+  },
+  {
+   "fn": "<function DecompressReader.close at 0x000001EFFF61DEE0>",
+   "file": "~",
+   "line": 0,
+   "calls": 23223,
+   "selfS": 0.01,
+   "cumS": 0.01
+  },
+  {
+   "fn": "load",
+   "file": "__init__.py",
+   "line": 274,
+   "calls": 5,
+   "selfS": 0.0,
+   "cumS": 0.0
+  }
+ ],
+ "jsonIO": [
+  {
+   "fn": "load",
+   "file": "__init__.py",
+   "line": 274,
+   "calls": 5,
+   "selfS": 0.0,
+   "cumS": 0.0
+  },
+  {
+   "fn": "decode",
+   "file": "decoder.py",
+   "line": 333,
+   "calls": 6,
+   "selfS": 0.0,
+   "cumS": 0.01
+  },
+  {
+   "fn": "loads",
+   "file": "__init__.py",
+   "line": 299,
+   "calls": 6,
+   "selfS": 0.0,
+   "cumS": 0.01
+  },
+  {
+   "fn": "dumps",
+   "file": "__init__.py",
+   "line": 183,
+   "calls": 2,
+   "selfS": 0.0,
+   "cumS": 0.02
+  },
+  {
+   "fn": "iterencode",
+   "file": "encoder.py",
+   "line": 205,
+   "calls": 2,
+   "selfS": 0.02,
+   "cumS": 0.02
+  }
+ ],
+ "fitting": [
+  {
+   "fn": "_fit",
+   "file": "huber_slope_ci.py",
+   "line": 34,
+   "calls": 4000,
+   "selfS": 0.03,
+   "cumS": 83.7
+  },
+  {
+   "fn": "fit",
+   "file": "_huber.py",
+   "line": 277,
+   "calls": 8001,
+   "selfS": 0.22,
+   "cumS": 80.16
+  },
+  {
+   "fn": "_minimize_lbfgsb",
+   "file": "_lbfgsb_py.py",
+   "line": 294,
+   "calls": 8005,
+   "selfS": 1.91,
+   "cumS": 76.77
+  },
+  {
+   "fn": "_huber_loss_and_gradient",
+   "file": "_huber.py",
+   "line": 19,
+   "calls": 258065,
+   "selfS": 16.9,
+   "cumS": 40.74
+  },
+  {
+   "fn": "fit_quality",
+   "file": "soak_fitq.py",
+   "line": 197,
+   "calls": 3,
+   "selfS": 0.02,
+   "cumS": 25.98
+  },
+  {
+   "fn": "_dayboot_ols",
+   "file": "compute_summary_arrays.py",
+   "line": 14982,
+   "calls": 2,
+   "selfS": 5.53,
+   "cumS": 14.57
+  },
+  {
+   "fn": "<built-in method scipy.optimize._lbfgsb.setulb>",
+   "file": "~",
+   "line": 0,
+   "calls": 481968,
+   "selfS": 14.57,
+   "cumS": 14.57
+  },
+  {
+   "fn": "fit_predict",
+   "file": "base.py",
+   "line": 1079,
+   "calls": 5,
+   "selfS": 0.0,
+   "cumS": 4.1
+  },
+  {
+   "fn": "fit",
+   "file": "_iforest.py",
+   "line": 298,
+   "calls": 5,
+   "selfS": 0.09,
+   "cumS": 3.69
+  },
+  {
+   "fn": "fit",
+   "file": "_kmeans.py",
+   "line": 1432,
+   "calls": 205,
+   "selfS": 0.02,
+   "cumS": 3.41
+  },
+  {
+   "fn": "_fit",
+   "file": "_bagging.py",
+   "line": 454,
+   "calls": 5,
+   "selfS": 0.0,
+   "cumS": 3.04
+  },
+  {
+   "fn": "fit",
+   "file": "_classes.py",
+   "line": 1377,
+   "calls": 2500,
+   "selfS": 0.01,
+   "cumS": 1.06
+  },
+  {
+   "fn": "_fit",
+   "file": "_classes.py",
+   "line": 234,
+   "calls": 2500,
+   "selfS": 0.24,
+   "cumS": 1.04
+  },
+  {
+   "fn": "fit",
+   "file": "mixed_linear_model.py",
+   "line": 2249,
+   "calls": 4,
+   "selfS": 0.0,
+   "cumS": 0.76
+  },
+  {
+   "fn": "_fit",
+   "file": "optimizer.py",
+   "line": 37,
+   "calls": 4,
+   "selfS": 0.0,
+   "cumS": 0.71
+  }
+ ]
+}
