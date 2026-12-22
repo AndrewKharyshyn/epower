@@ -4,6 +4,23 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M948 (2026-12-23): Frozen resistance-proxy map for drives after the freeze (pre-registered; no data, payload or dashboard change)
+
+**Rationale.** Self-audit action 5: the resistance trend depends on the temperature model, so a map of the roughly 1 s resistance proxy is frozen before any winter data and only later drives are scored against it.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** New analysis, pre-registered: spec `analyses/M948_spec.md` (Director review of Rev 0: revise, 10 changes applied), known-answer test, blind reproduction by `analytical-auditor` (same 851 drives and terms; per-drive R equal within 2e-7), its score-mode defects fixed and re-checked (pass), Director decision `analyses/M948_director_decision.json` (accept the frozen instrument; no finding, display or article use). No master, payload or dashboard change; no pipeline run.
+
+**What is frozen.** 851 drives on 161 days (2026-05-15 to 2026-12-14); map terms: 1/T, month (held at the development mean when predicting), iT2, dt. One formal scoring on data to 2027-05-11; an interim run returns D only. It does not replace the M622 looks or prediction P3.
+
+**Rev 2 (disclosed).** A first run with a 1.0 s current-bracket limit kept 472 of 878 drives (none polled at 1.3 s or slower). The limit was raised to 2.0 s from coverage counts, after that run's development trend output had been seen; it was deleted and is not used. 1.5 s gave similar coverage, so 2.0 s is a judgement.
+
+**Limits.** Terms iT2+dt are inside one standard error of the best CV set (iT2+SoC+dt) by 0.0003 mOhm. Current is interpolated over up to 2 s on each side (residual cadence bias of unknown sign). The development month coefficient runs from 0.02 to 0.66 %/month across temperature forms (margin 0.446). Forecast 90 % half-width 1.9 % against a margin of 2.5 %. One vehicle; season, software and logger changes are not separated. Manual checks at scoring: the logger's current and voltage PID definitions and polling are unchanged; no drive after 2026-12-14 was opened before the freeze.
+
+**Files.** `analyses/M948_spec.md`, `tools/m948_r_map.py`, `tests/synthetic/test_m948_r_map.py`, `analyses/M948_freeze.json`, `analyses/M948_dev_drives.csv`, `analyses/M948_dev_result.json`, `analyses/M948_audit.json`, `analyses/M948_director_decision.json`, `.github/workflows/ci.yml`, `docs/open_items.md`.
+
+
 ## M947 (2026-12-22): guard_paths.py wired to Bash and PowerShell; two lexer and cmd.exe gaps fixed (settings change on the owner's approval; no data change)
 
 **Rationale.** The path guard ran only before Edit, Write and MultiEdit; shell writes to the raw files and the master were not checked although the guard already contained the shell checks. The hook is now wired to Bash and PowerShell too, after a probe found and fixed two gaps.
