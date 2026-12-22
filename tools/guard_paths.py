@@ -14,6 +14,7 @@ PROTECTED = [
     r"(^|/)analyses/M717_frozen_sources/",              # M726 (G1): the frozen inputs of the winter freeze
     r"(^|/)analyses/M717_winter_predictions\.json$",    # M726 (G1): the frozen winter predictions
     r"(^|/)analyses/M726_extractor_registry\.json$",     # M727: the extractor registry of the winter freeze
+    r"(^|/)docs/history/changelog/CHANGELOG_\d{4}-\d{2}\.md$",         # M942: closed change-log months are never edited (sha256 in MANIFEST.json; tools/changelog_roll.py writes them from Python)
     r"(^|/)tools/winter_extractors\.py$",                # M727: the frozen extractors
     r"(^|/)analyses/M728_extractor_registry\.json$",     # M728: the extractor registry (version 2)
     r"(^|/)tools/winter_extractors_b\.py$",              # M728: the frozen P4 extractor

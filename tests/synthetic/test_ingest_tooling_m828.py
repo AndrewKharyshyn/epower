@@ -204,7 +204,7 @@ def part_audit_regressions():
     for s in stg:
         for a in s["cmd"]:
             r = cp._resolve(a.replace(chr(92), "/")) if ICP._PATH_RE.match(a) else None
-            if r and ICP.is_codelike(r) and r not in ICP.NO_CODE_HASH:
+            if r and ICP.is_codelike(r) and not ICP.no_code_hash(r):
                 covered |= set(cp.closure(r, tuple(ICP.NARROW_VIEWS.get(s["id"], {}))))
     for f in json.load(open(os.path.join(REPO, "tools", "ack_inputs.json"), encoding="utf-8"))["files"]:
         assert f in covered, "ack input %s is in no stage code hash: an edit would be restored over" % f

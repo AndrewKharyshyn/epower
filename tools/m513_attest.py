@@ -56,7 +56,8 @@ def main(argv=None):
         tags = git("tag", "--points-at", c).decode().split()
         # run record: the stamp's own note and the CHANGELOG headings of the milestones whose entries name the producing refresh (R7: the producer ran at or before C)
         notes = (head["_artifactStamps"].get(b) or {}).get("computationStatusNote")
-        heads = [l.strip()[:300] for l in open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8") if l.startswith(("## M463 ", "## M466 "))]
+        import changelog_io as _CIO
+        heads = [l.strip()[:300] for l in _CIO.read_all(ROOT).splitlines() if l.startswith(("## M463 ", "## M466 "))]
         ok = man.get("corpusHash") == live and bool(heads) and bool(notes)
         out[b] = {"attested": ok, "commit": c, "commitSubject": subj, "tags": tags, "blockMd5AtCommitAndHead": head_md5[b],
                   "rawManifestCorpusHashAtCommit": man.get("corpusHash"), "rawManifestSnapshotIdAtCommit": man.get("snapshotId"), "liveRawManifestCorpusHash": live,

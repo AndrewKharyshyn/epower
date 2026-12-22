@@ -37,8 +37,14 @@ def sha_file(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 
 
+def _cl_all():
+    """M942: the whole change log (recent file plus the history parts) through tools/changelog_io.py."""
+    import changelog_io
+    return changelog_io.read_all()
+
+
 def frozen_ok(schedule_path):
-    head = open("CHANGELOG.md", encoding="utf-8").read()
+    head = _cl_all()
     sched_sha = PS.read(schedule_path)[4]
     return ("PCL1 spec sha256 " + sha_file(SPEC)) in head and sched_sha is not None and ("PCL1 schedule sha256 " + sched_sha) in head
 

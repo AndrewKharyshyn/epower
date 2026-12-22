@@ -22,6 +22,11 @@ EXTRA_EXCLUDE_TOP = {"regen_cache"}                      # content-keyed cache: 
 CODELIKE_PREFIX = ("docs/", "tests/", "snapshots/")
 CODELIKE_FILES = ("tools/ingest_stages.json", "CHANGELOG.md", "CLAUDE.md", "STATE.md", "state.json")
 NO_CODE_HASH = ("CHANGELOG.md", "STATE.md", "state.json", "CLAUDE.md")          # M621 (P-02a): documentation written every milestone (M828: CLAUDE.md too: standing rules are never executed, and it sat in the closure of the first stage only); still code-like (excluded from the data state) but never part of a stage's code hash
+NO_CODE_HASH_PREFIX = ("docs/history/changelog/",)                                                                   # M942: closed change-log months are documentation, never code
+def no_code_hash(rel):
+    """True for a file the code hash ignores: the exact-match list above or a documentation prefix."""
+    return rel in NO_CODE_HASH or rel.startswith(NO_CODE_HASH_PREFIX)
+
 NARROW_VIEWS = {"refresh_cohort_meta": {"xtrail_summary.jsx": r"COHORT_MIN_SUPPORT_DRIVES\s*=\s*\d+"}}   # M621 (P-02a): stage id -> file -> the only lines of it the stage reads (a jsx wording fix must not restart at this stage)
 CI_YML = ".github/workflows/ci.yml"
 LEAF_RULES = "analyses/leaf_guard_rules.json"      # M827: declared rules of the lost-leaf guard; tracked through the code hash of the leaf_guard stage only (MASKED_INPUTS), so a rule edit reruns that stage and not the whole chain
@@ -368,7 +373,7 @@ class Checkpoints:
                 self.dropped.update((rel, r) for r in dropped)
                 out = out - dropped
         out.discard(rel)
-        return {r for r in out if is_codelike(r) and r not in NO_CODE_HASH}      # data files are covered by the data state, not by the code hash
+        return {r for r in out if is_codelike(r) and not no_code_hash(r)}      # data files are covered by the data state, not by the code hash
 
     def closure(self, rel, narrow=()):
         """Static closure: source files are followed for imports and named files; any other referenced file (documentation, CHANGELOG) is a leaf."""
@@ -556,7 +561,7 @@ class Checkpoints:
         files, uses = set(), {}
         for a in stage["cmd"]:
             r = self._resolve(a.replace("\\", "/")) if _PATH_RE.match(a) else None
-            if r and is_codelike(r) and r not in NO_CODE_HASH:           # M722: a data file named on the command line (`--out analyses/x.json`, an input) is covered by the data state; hashing its content made the key of a stage that writes its own named output differ before and after the stage ran, so the chain broke at that stage
+            if r and is_codelike(r) and not no_code_hash(r):           # M722: a data file named on the command line (`--out analyses/x.json`, an input) is covered by the data state; hashing its content made the key of a stage that writes its own named output differ before and after the stage ran, so the chain broke at that stage
                 fl, us = self.closure_views(r, tuple(narrow))
                 files |= set(fl)
                 for t, u in us.items():                                   # M829 (R4a): None (whole file) dominates over any used-symbol set

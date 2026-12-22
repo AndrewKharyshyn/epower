@@ -234,8 +234,8 @@ def ref_resolves(ref, root=ROOT):
         cl = os.path.join(root, "CHANGELOG.md")
         if not os.path.exists(cl):
             return False
-        with open(cl, "r", encoding="utf-8", errors="replace") as f:
-            return any(line.startswith("## " + tok + " ") or line.rstrip() == "## " + tok for line in f)
+        import changelog_io as _CIO                                    # M942: the recent file and the closed months
+        return _CIO.has_heading(tok, root)
     return os.path.isfile(os.path.join(root, "analyses", os.path.basename(tok))) or os.path.isfile(os.path.join(root, tok))
 
 
