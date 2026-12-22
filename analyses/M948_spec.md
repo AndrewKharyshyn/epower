@@ -4,6 +4,9 @@ Status: Rev 1 (Director review of Rev 0: revise, changes 1-10 applied; no second
 
 Wording: a roughly 1 s resistance **proxy**, never measured resistance or DCIR; "not established" is not "no degradation".
 
+## Rev 2 (2026-12-22, after a first run, before any freeze)
+The first run, with a 1.0 s bracket limit, kept 472 of 878 drives: 392 had too few pairs, and no drive with a current sampling period of 1.3 s or more had any. The limit was changed to 2.0 s from **coverage counts only** (drives with >= 30 pairs in every 8th drive: 1.0 s 59 of 110, 1.5 s 100, 2.0 s 105). The first run's output, including its development month coefficients (all four intervals spanned zero), was seen by the agent, was deleted, and is not used. Also fixed before this run: the sign of R (logged pack current is negative on discharge).
+
 ## 0. What has been seen (disclosure)
 The self-audit computed this kind of estimator and its monthly trend on the development set under several temperature forms (`audit/self_audit_2026-12-22/science/`). Those figures are exploratory, are not reused as results, and decide nothing here. No drive after 2026-12-14 has been ingested or opened (`raw/` holds 889 files, all to 2026-12-14). Season, temperature, logger cadence and time are confounded in the development set.
 
@@ -12,7 +15,7 @@ At matched pack temperature, state of charge and sampling, is the resistance pro
 
 ## 2. Per-drive quantity
 - Source: raw CSVs through the shared quarantine (`sample_bounds.py`; SoC via `soc_spike.py`). Never a whole-drive cap.
-- Current is linearly interpolated to each voltage time stamp from the two bracketing current samples; no value if either is more than 1.0 s away.
+- Current is linearly interpolated to each voltage time stamp from the two bracketing current samples; no value if either is more than 2.0 s away (Rev 2; the same as the longest allowed pair step).
 - Pairs: consecutive voltage samples with 0.3 < dt < 2.0 s, |dSoC| <= 1 point, |dI| > 5 A, pack temperature (mean of the four probes) present.
 - Fit dV = -R dI + c by least squares, one trimming pass (keep |residual| < 3 x 1.4826 x MAD), refit. R in mOhm.
 - Eligible drive: `ens_outlier_v2` False; >= 30 pairs after trimming; 20 < R < 600 mOhm. A missing `ens_outlier_v2` flag counts as not eligible. Exclusions are counted by reason.
