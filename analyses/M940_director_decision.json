@@ -1,0 +1,38 @@
+{
+  "milestone": "M940",
+  "reviewer": "research-director (Opus), 2026-12-22",
+  "decision": "revise, then accept as flag-only after the Q4 text corrections (applied: the raw_temp_pass.py re-run replaces the cell-deletion estimate; no new blind audit needed because Q1-Q3 numbers were reproduced and only the Q4 text changed)",
+  "classification": "physical reading not excluded, flag-only. The Rev 4 rule is applied as written; it is not overridden to 'artefact-consistent'. The smooth-share test is uninformative: n = 2 and both samples are same-run neighbours of one flag.",
+  "scientificMeaning": "The flagged readings co-occur with other-channel out-of-range samples more often than the within-file circular-shift null. The cause is not identified.",
+  "limits": [
+    "No code samples exist in Nov-Dec: physical cold readings near these values remain untested",
+    "Q2 informative basis: 12 events, 10 drives, 10 days; all flags: 14 events, 12 drives, 11 days",
+    "The day-clustered interval [1.0, 1.0] is degenerate, not precision; the Monte Carlo p = 0.00025 is the resolution floor of 4000 draws"
+  ],
+  "language": [
+    "Q2: 'all 12 flagged events in the 10 files with another artefact lie within 120 s of one (12 of 14 overall; Monte Carlo p = 0.00025, the resolution floor); descriptive'",
+    "Never: caused by, proven fault, error, corrected, physical reading confirmed",
+    "'flagged, kept in range, not quarantined'; the A-40 decoding is an unconfirmed assumption; not article-cleared"
+  ],
+  "dashboard": "no change and no new line",
+  "q4Corrections": [
+    "E1: 'the cells would be blank' was wrong: raw_temp_pass.trajectory takes the nearest valid sample within max(5 s, half the bin), so a removed sample is replaced by a neighbour and a cell is blank only if none is in tolerance; the fields are now recomputed by re-running raw_temp_pass.process_file with the samples set to missing",
+    "E2: medians are not the relevant test: cohort_arrays.py writes cohort means to 2 decimals; the pooled means move by 0.01 to 0.17 C in the re-run (see M940_result.json Q4.rawTempPassRerun)",
+    "E3: the consumer list is completed: compute_seasonal.py (oil and coolant start and time means) and tools/extend_session_ledgers.py (start values) also read the sidecar; whether the dashboard draws the cohort_arrays means is not checked (open)"
+  ],
+  "followUps": [
+    "Separate low-priority milestone, warranted: route raw_temp_pass.py through the shared table, re-derive the sidecar and its consumers, isolation diff. It will not remove the six values (-36 .. -28 C are inside -40..200 and inside the local -40..160 / -40..130 limits); provenance harmonisation only",
+    "In it, as a sensitivity only: the re-run with the flagged samples missing, with and without the equal-value run",
+    "Bound rule for the two sensors: not now. Needs winter confirmation (out-of-sample), its own spec, blind audit and the owner's consent; use context / step, not a fixed low cut, and cover whole runs (R7)"
+  ],
+  "deviationsFromSpec": [
+    "share denominator: informative events (12 of 12 = 1.0) versus all 14 events (0.857); both reported",
+    "merge gap strictly < 10 s",
+    "one random offset per file per draw",
+    "day-clustered interval [1.0, 1.0] (the script, informative events only) versus [0.667, 1.0] (the blind audit); the denominator is the likely reason, descriptive in both",
+    "Rev 4 was appended to the spec before the first run but the spec was not committed first, so the pre-run order is documented here, not verifiable from git; the result records the spec git blob sha",
+    "Q4 originally estimated by deleting cells; replaced after this review by the raw_temp_pass.py re-run"
+  ],
+  "needsAndriiSignoff": false,
+  "signoffNote": "not needed to close M940 as flag-only; needed for any later bound rule"
+}

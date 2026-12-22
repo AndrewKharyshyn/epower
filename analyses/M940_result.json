@@ -1,0 +1,1343 @@
+{
+ "milestone": "M940",
+ "spec": "analyses/M940_spec.md",
+ "specGitBlobSha1": "2b7371b28ef1c2ddb7d83338a56482361897bb64",
+ "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+ "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
+ "scriptSha256": "df8f1e1993846a542ce5c2a7621ae293aef9004338a3e66beecec1b3870062bc",
+ "ambientSamplesSha256": "3369ce7205d363bffb3c28e5a062ad47a73e9b695b27c56e88c4fe2cad6d7905",
+ "dataHealthSha256": "8309c646593b5e130203f3c4c5ebd4c2ca1e59438343508921a0105cdf18c831",
+ "nDrives": 878,
+ "nFlagged": 14,
+ "nFlaggedDrives": 12,
+ "nFlaggedDays": 11,
+ "seed": 42,
+ "draws": 4000,
+ "flags": [
+  {
+   "file": "20260515_222240.csv",
+   "channel": "T_oil",
+   "value": -23.0,
+   "impliedRawByte": 17.0,
+   "pos": 41,
+   "of": 891,
+   "driveAmbientMeanC": 14.1,
+   "belowAmbientC": 37.0,
+   "adjacentValues": [
+    42.0,
+    -28.0
+   ]
+  },
+  {
+   "file": "20260515_222240.csv",
+   "channel": "T_oil",
+   "value": -28.0,
+   "impliedRawByte": 12.0,
+   "pos": 42,
+   "of": 891,
+   "driveAmbientMeanC": 14.1,
+   "belowAmbientC": 42.0,
+   "adjacentValues": [
+    -23.0,
+    53.0
+   ]
+  },
+  {
+   "file": "20260523_113305.csv",
+   "channel": "T_eng_coolant",
+   "value": -36.0,
+   "impliedRawByte": 4.0,
+   "pos": 8,
+   "of": 137,
+   "driveAmbientMeanC": 19.5,
+   "belowAmbientC": 55.5,
+   "adjacentValues": [
+    24.0,
+    24.0
+   ]
+  },
+  {
+   "file": "20260609_132041.csv",
+   "channel": "T_eng_coolant",
+   "value": -36.0,
+   "impliedRawByte": 4.0,
+   "pos": 149,
+   "of": 1434,
+   "driveAmbientMeanC": 23.1,
+   "belowAmbientC": 59.1,
+   "adjacentValues": [
+    86.0,
+    85.0
+   ]
+  },
+  {
+   "file": "20260609_223056.csv",
+   "channel": "T_oil",
+   "value": -36.0,
+   "impliedRawByte": 4.0,
+   "pos": 1380,
+   "of": 1537,
+   "driveAmbientMeanC": 17.6,
+   "belowAmbientC": 53.5,
+   "adjacentValues": [
+    88.0,
+    87.0
+   ]
+  },
+  {
+   "file": "20260610_094100.csv",
+   "channel": "T_oil",
+   "value": -36.0,
+   "impliedRawByte": 4.0,
+   "pos": 46,
+   "of": 2907,
+   "driveAmbientMeanC": 23.3,
+   "belowAmbientC": 59.3,
+   "adjacentValues": [
+    39.0,
+    -36.0
+   ]
+  },
+  {
+   "file": "20260610_094100.csv",
+   "channel": "T_oil",
+   "value": -28.0,
+   "impliedRawByte": 12.0,
+   "pos": 49,
+   "of": 2907,
+   "driveAmbientMeanC": 23.3,
+   "belowAmbientC": 51.3,
+   "adjacentValues": [
+    -36.0,
+    42.0
+   ]
+  },
+  {
+   "file": "20260617_150930.csv",
+   "channel": "T_oil",
+   "value": -28.0,
+   "impliedRawByte": 12.0,
+   "pos": 16,
+   "of": 214,
+   "driveAmbientMeanC": 22.0,
+   "belowAmbientC": 50.0,
+   "adjacentValues": [
+    16.0,
+    17.0
+   ]
+  },
+  {
+   "file": "20260621_124457.csv",
+   "channel": "T_oil",
+   "value": -28.0,
+   "impliedRawByte": 12.0,
+   "pos": 4,
+   "of": 421,
+   "driveAmbientMeanC": 25.0,
+   "belowAmbientC": 53.0,
+   "adjacentValues": [
+    23.0,
+    23.0
+   ]
+  },
+  {
+   "file": "20260625_122850.csv",
+   "channel": "T_eng_coolant",
+   "value": -36.0,
+   "impliedRawByte": 4.0,
+   "pos": 3,
+   "of": 100,
+   "driveAmbientMeanC": 27.0,
+   "belowAmbientC": 63.0,
+   "adjacentValues": [
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "file": "20260627_085219.csv",
+   "channel": "T_eng_coolant",
+   "value": -36.0,
+   "impliedRawByte": 4.0,
+   "pos": 11,
+   "of": 139,
+   "driveAmbientMeanC": 25.0,
+   "belowAmbientC": 61.0,
+   "adjacentValues": [
+    25.0,
+    33.0
+   ]
+  },
+  {
+   "file": "20260720_113826.csv",
+   "channel": "T_oil",
+   "value": -35.0,
+   "impliedRawByte": 5.0,
+   "pos": 37,
+   "of": 655,
+   "driveAmbientMeanC": 18.0,
+   "belowAmbientC": 53.0,
+   "adjacentValues": [
+    19.0,
+    19.0
+   ]
+  },
+  {
+   "file": "20260723_113724.csv",
+   "channel": "T_eng_coolant",
+   "value": -36.0,
+   "impliedRawByte": 4.0,
+   "pos": 10,
+   "of": 1964,
+   "driveAmbientMeanC": 18.5,
+   "belowAmbientC": 54.5,
+   "adjacentValues": [
+    21.0,
+    21.0
+   ]
+  },
+  {
+   "file": "20260724_174828.csv",
+   "channel": "T_eng_coolant",
+   "value": -36.0,
+   "impliedRawByte": 4.0,
+   "pos": 110,
+   "of": 1025,
+   "driveAmbientMeanC": 11.5,
+   "belowAmbientC": 47.5,
+   "adjacentValues": [
+    75.0,
+    73.0
+   ]
+  }
+ ],
+ "Q1": {
+  "flaggedValues": [
+   -36.0,
+   -35.0,
+   -28.0,
+   -23.0
+  ],
+  "impliedRawBytesAssumingAminus40": [
+   4.0,
+   5.0,
+   12.0,
+   17.0
+  ],
+  "repeatedRawByte": {
+   "4": 8,
+   "12": 4,
+   "17": 1,
+   "5": 1
+  },
+  "candidateCodes": [
+   -40.0,
+   -36.0,
+   -35.0,
+   -28.0,
+   -23.0
+  ],
+  "nCodeSamplesAllDrives": 16,
+  "nOutsideFlags": 2,
+  "nSmoothOutsideFlags": 1,
+  "nIsolatedOutsideFlags": 0,
+  "smoothShareOutsideFlags": 0.5,
+  "smoothInWinterMonths": 0,
+  "outsideFlagsInWinterMonths": 0,
+  "byCode": {
+   "T_eng_coolant -36": {
+    "nTotal": 6,
+    "nFlagged": 6,
+    "nOther": 0,
+    "nSmooth": 0,
+    "nIsolated": 0,
+    "months": []
+   },
+   "T_oil -36": {
+    "nTotal": 4,
+    "nFlagged": 2,
+    "nOther": 2,
+    "nSmooth": 1,
+    "nIsolated": 0,
+    "months": [
+     "2026-06"
+    ]
+   },
+   "T_oil -35": {
+    "nTotal": 1,
+    "nFlagged": 1,
+    "nOther": 0,
+    "nSmooth": 0,
+    "nIsolated": 0,
+    "months": []
+   },
+   "T_oil -28": {
+    "nTotal": 4,
+    "nFlagged": 4,
+    "nOther": 0,
+    "nSmooth": 0,
+    "nIsolated": 0,
+    "months": []
+   },
+   "T_oil -23": {
+    "nTotal": 1,
+    "nFlagged": 1,
+    "nOther": 0,
+    "nSmooth": 0,
+    "nIsolated": 0,
+    "months": []
+   }
+  },
+  "falsifierThreshold": 0.25,
+  "physicalReadingNotExcluded": true,
+  "note": "descriptive only (the 14 values were seen before the spec); A-40 decoding is an unconfirmed assumption (owner 2026-12-22)"
+ },
+ "Q2": {
+  "nInformativeFiles": 10,
+  "nFlaggedEvents": 12,
+  "windows": {
+   "120": {
+    "observedShare": 1.0,
+    "nullMean": 0.261,
+    "null2p5": 0.0,
+    "null97p5": 0.5,
+    "mcP": 0.00025,
+    "nullAtOrAboveObserved": 0
+   },
+   "30": {
+    "observedShare": 1.0,
+    "nullMean": 0.1069,
+    "null2p5": 0.0,
+    "null97p5": 0.3333,
+    "mcP": 0.00025,
+    "nullAtOrAboveObserved": 0
+   },
+   "60": {
+    "observedShare": 1.0,
+    "nullMean": 0.1618,
+    "null2p5": 0.0,
+    "null97p5": 0.4167,
+    "mcP": 0.00025,
+    "nullAtOrAboveObserved": 0
+   },
+   "300": {
+    "observedShare": 1.0,
+    "nullMean": 0.4942,
+    "null2p5": 0.25,
+    "null97p5": 0.75,
+    "mcP": 0.00025,
+    "nullAtOrAboveObserved": 0
+   }
+  },
+  "perFile": [
+   {
+    "file": "20260515_222240.csv",
+    "nFlaggedEvents": 2,
+    "nOtherEvents": 6,
+    "nearestOtherS": [
+     0.5,
+     2.0
+    ]
+   },
+   {
+    "file": "20260523_113305.csv",
+    "nFlaggedEvents": 1,
+    "nOtherEvents": 1,
+    "nearestOtherS": [
+     2.2
+    ]
+   },
+   {
+    "file": "20260609_132041.csv",
+    "nFlaggedEvents": 1,
+    "nOtherEvents": 2,
+    "nearestOtherS": [
+     3.1
+    ]
+   },
+   {
+    "file": "20260609_223056.csv",
+    "nFlaggedEvents": 1,
+    "nOtherEvents": 0,
+    "nearestOtherS": [
+     null
+    ]
+   },
+   {
+    "file": "20260610_094100.csv",
+    "nFlaggedEvents": 2,
+    "nOtherEvents": 5,
+    "nearestOtherS": [
+     7.4,
+     0.0
+    ]
+   },
+   {
+    "file": "20260617_150930.csv",
+    "nFlaggedEvents": 1,
+    "nOtherEvents": 2,
+    "nearestOtherS": [
+     0.3
+    ]
+   },
+   {
+    "file": "20260621_124457.csv",
+    "nFlaggedEvents": 1,
+    "nOtherEvents": 1,
+    "nearestOtherS": [
+     0.0
+    ]
+   },
+   {
+    "file": "20260625_122850.csv",
+    "nFlaggedEvents": 1,
+    "nOtherEvents": 1,
+    "nearestOtherS": [
+     1.7
+    ]
+   },
+   {
+    "file": "20260627_085219.csv",
+    "nFlaggedEvents": 1,
+    "nOtherEvents": 5,
+    "nearestOtherS": [
+     2.1
+    ]
+   },
+   {
+    "file": "20260720_113826.csv",
+    "nFlaggedEvents": 1,
+    "nOtherEvents": 0,
+    "nearestOtherS": [
+     null
+    ]
+   },
+   {
+    "file": "20260723_113724.csv",
+    "nFlaggedEvents": 1,
+    "nOtherEvents": 1,
+    "nearestOtherS": [
+     3.4
+    ]
+   },
+   {
+    "file": "20260724_174828.csv",
+    "nFlaggedEvents": 1,
+    "nOtherEvents": 3,
+    "nearestOtherS": [
+     10.0
+    ]
+   }
+  ],
+  "estimable": true,
+  "filesWithOtherEvent": 10,
+  "flaggedFiles": 12,
+  "sensitivityNotAvailableCodeIncluded": {
+   "nInformativeFiles": 10,
+   "nFlaggedEvents": 12,
+   "windows": {
+    "120": {
+     "observedShare": 1.0,
+     "nullMean": 0.261,
+     "null2p5": 0.0,
+     "null97p5": 0.5,
+     "mcP": 0.00025,
+     "nullAtOrAboveObserved": 0
+    }
+   }
+  },
+  "dayClusteredIntervalDescriptive": [
+   1.0,
+   1.0
+  ],
+  "nDays": 10,
+  "primaryWindowS": 120.0,
+  "supported": true
+ },
+ "Q3": [
+  {
+   "month": "2026-05",
+   "nDrives": 38,
+   "nTestable": 38,
+   "nFlaggedDrives": 2,
+   "nDaysTestable": 10,
+   "nDaysFlagged": 2,
+   "hasT_eng_coolant": 33,
+   "hasT_oil": 29,
+   "medianOfMedianDtS": 0.06,
+   "shareDtAtLeast2s": 0.0,
+   "monthTestable": true,
+   "flaggedDriveRate": 0.0526,
+   "flaggedDriveRateCI95ClopperPearson": [
+    0.0064,
+    0.1775
+   ],
+   "flaggedDayRateCI95ClopperPearson": [
+    0.0252,
+    0.5561
+   ]
+  },
+  {
+   "month": "2026-06",
+   "nDrives": 63,
+   "nTestable": 63,
+   "nFlaggedDrives": 7,
+   "nDaysTestable": 18,
+   "nDaysFlagged": 6,
+   "hasT_eng_coolant": 63,
+   "hasT_oil": 63,
+   "medianOfMedianDtS": 0.049,
+   "shareDtAtLeast2s": 0.0,
+   "monthTestable": true,
+   "flaggedDriveRate": 0.1111,
+   "flaggedDriveRateCI95ClopperPearson": [
+    0.0459,
+    0.2156
+   ],
+   "flaggedDayRateCI95ClopperPearson": [
+    0.1334,
+    0.5901
+   ]
+  },
+  {
+   "month": "2026-07",
+   "nDrives": 93,
+   "nTestable": 93,
+   "nFlaggedDrives": 3,
+   "nDaysTestable": 20,
+   "nDaysFlagged": 3,
+   "hasT_eng_coolant": 93,
+   "hasT_oil": 93,
+   "medianOfMedianDtS": 0.048,
+   "shareDtAtLeast2s": 0.0,
+   "monthTestable": true,
+   "flaggedDriveRate": 0.0323,
+   "flaggedDriveRateCI95ClopperPearson": [
+    0.0067,
+    0.0914
+   ],
+   "flaggedDayRateCI95ClopperPearson": [
+    0.0321,
+    0.3789
+   ]
+  },
+  {
+   "month": "2026-08",
+   "nDrives": 111,
+   "nTestable": 111,
+   "nFlaggedDrives": 0,
+   "nDaysTestable": 26,
+   "nDaysFlagged": 0,
+   "hasT_eng_coolant": 109,
+   "hasT_oil": 109,
+   "medianOfMedianDtS": 0.064,
+   "shareDtAtLeast2s": 0.0,
+   "monthTestable": true,
+   "flaggedDriveRate": 0.0,
+   "flaggedDriveRateCI95ClopperPearson": [
+    0.0,
+    0.0327
+   ],
+   "flaggedDayRateCI95ClopperPearson": [
+    0.0,
+    0.1323
+   ]
+  },
+  {
+   "month": "2026-09",
+   "nDrives": 186,
+   "nTestable": 186,
+   "nFlaggedDrives": 0,
+   "nDaysTestable": 30,
+   "nDaysFlagged": 0,
+   "hasT_eng_coolant": 186,
+   "hasT_oil": 186,
+   "medianOfMedianDtS": 0.049,
+   "shareDtAtLeast2s": 0.0,
+   "monthTestable": true,
+   "flaggedDriveRate": 0.0,
+   "flaggedDriveRateCI95ClopperPearson": [
+    0.0,
+    0.0196
+   ],
+   "flaggedDayRateCI95ClopperPearson": [
+    0.0,
+    0.1157
+   ]
+  },
+  {
+   "month": "2026-10",
+   "nDrives": 115,
+   "nTestable": 115,
+   "nFlaggedDrives": 0,
+   "nDaysTestable": 17,
+   "nDaysFlagged": 0,
+   "hasT_eng_coolant": 115,
+   "hasT_oil": 115,
+   "medianOfMedianDtS": 0.073,
+   "shareDtAtLeast2s": 0.0,
+   "monthTestable": true,
+   "flaggedDriveRate": 0.0,
+   "flaggedDriveRateCI95ClopperPearson": [
+    0.0,
+    0.0316
+   ],
+   "flaggedDayRateCI95ClopperPearson": [
+    0.0,
+    0.1951
+   ]
+  },
+  {
+   "month": "2026-11",
+   "nDrives": 187,
+   "nTestable": 187,
+   "nFlaggedDrives": 0,
+   "nDaysTestable": 30,
+   "nDaysFlagged": 0,
+   "hasT_eng_coolant": 187,
+   "hasT_oil": 187,
+   "medianOfMedianDtS": 0.053,
+   "shareDtAtLeast2s": 0.0,
+   "monthTestable": true,
+   "flaggedDriveRate": 0.0,
+   "flaggedDriveRateCI95ClopperPearson": [
+    0.0,
+    0.0195
+   ],
+   "flaggedDayRateCI95ClopperPearson": [
+    0.0,
+    0.1157
+   ]
+  },
+  {
+   "month": "2026-12",
+   "nDrives": 85,
+   "nTestable": 85,
+   "nFlaggedDrives": 0,
+   "nDaysTestable": 14,
+   "nDaysFlagged": 0,
+   "hasT_eng_coolant": 85,
+   "hasT_oil": 85,
+   "medianOfMedianDtS": 0.053,
+   "shareDtAtLeast2s": 0.0,
+   "monthTestable": true,
+   "flaggedDriveRate": 0.0,
+   "flaggedDriveRateCI95ClopperPearson": [
+    0.0,
+    0.0425
+   ],
+   "flaggedDayRateCI95ClopperPearson": [
+    0.0,
+    0.2316
+   ]
+  }
+ ],
+ "Q4": {
+  "perDriveChannel": [
+   {
+    "file": "20260515_222240.csv",
+    "channel": "T_oil",
+    "with": {
+     "n": 891,
+     "min": -28.0,
+     "first": 44.0,
+     "mean_first3": 44.0,
+     "mean": 68.14141414141415,
+     "max": 79.0
+    },
+    "without": {
+     "n": 889,
+     "min": 42.0,
+     "first": 44.0,
+     "mean_first3": 44.0,
+     "mean": 68.35208098987627,
+     "max": 79.0
+    },
+    "changedStatistics": {
+     "min": 70.0,
+     "mean": 0.211
+    },
+    "flaggedPositions": [
+     41,
+     42
+    ],
+    "inFirstThreeValid": []
+   },
+   {
+    "file": "20260523_113305.csv",
+    "channel": "T_eng_coolant",
+    "with": {
+     "n": 137,
+     "min": -36.0,
+     "first": 24.0,
+     "mean_first3": 24.0,
+     "mean": 39.40875912408759,
+     "max": 62.0
+    },
+    "without": {
+     "n": 136,
+     "min": 24.0,
+     "first": 24.0,
+     "mean_first3": 24.0,
+     "mean": 39.963235294117645,
+     "max": 62.0
+    },
+    "changedStatistics": {
+     "min": 60.0,
+     "mean": 0.554
+    },
+    "flaggedPositions": [
+     8
+    ],
+    "inFirstThreeValid": []
+   },
+   {
+    "file": "20260609_132041.csv",
+    "channel": "T_eng_coolant",
+    "with": {
+     "n": 1434,
+     "min": -36.0,
+     "first": 42.0,
+     "mean_first3": 42.0,
+     "mean": 84.59344490934448,
+     "max": 92.0
+    },
+    "without": {
+     "n": 1433,
+     "min": 42.0,
+     "first": 42.0,
+     "mean_first3": 42.0,
+     "mean": 84.67759944173064,
+     "max": 92.0
+    },
+    "changedStatistics": {
+     "min": 78.0,
+     "mean": 0.084
+    },
+    "flaggedPositions": [
+     149
+    ],
+    "inFirstThreeValid": []
+   },
+   {
+    "file": "20260609_223056.csv",
+    "channel": "T_oil",
+    "with": {
+     "n": 1537,
+     "min": -36.0,
+     "first": 54.0,
+     "mean_first3": 54.0,
+     "mean": 73.7957059206246,
+     "max": 90.0
+    },
+    "without": {
+     "n": 1536,
+     "min": 53.0,
+     "first": 54.0,
+     "mean_first3": 54.0,
+     "mean": 73.8671875,
+     "max": 90.0
+    },
+    "changedStatistics": {
+     "min": 89.0,
+     "mean": 0.071
+    },
+    "flaggedPositions": [
+     1380
+    ],
+    "inFirstThreeValid": []
+   },
+   {
+    "file": "20260610_094100.csv",
+    "channel": "T_oil",
+    "with": {
+     "n": 2907,
+     "min": -36.0,
+     "first": 22.0,
+     "mean_first3": 22.0,
+     "mean": 79.30271757825938,
+     "max": 93.0
+    },
+    "without": {
+     "n": 2905,
+     "min": -36.0,
+     "first": 22.0,
+     "mean_first3": 22.0,
+     "mean": 79.37934595524958,
+     "max": 93.0
+    },
+    "changedStatistics": {
+     "mean": 0.077
+    },
+    "flaggedPositions": [
+     46,
+     49
+    ],
+    "inFirstThreeValid": []
+   },
+   {
+    "file": "20260617_150930.csv",
+    "channel": "T_oil",
+    "with": {
+     "n": 214,
+     "min": -28.0,
+     "first": 16.0,
+     "mean_first3": 16.0,
+     "mean": 25.85514018691589,
+     "max": 40.0
+    },
+    "without": {
+     "n": 213,
+     "min": 16.0,
+     "first": 16.0,
+     "mean_first3": 16.0,
+     "mean": 26.107981220657276,
+     "max": 40.0
+    },
+    "changedStatistics": {
+     "min": 44.0,
+     "mean": 0.253
+    },
+    "flaggedPositions": [
+     16
+    ],
+    "inFirstThreeValid": []
+   },
+   {
+    "file": "20260621_124457.csv",
+    "channel": "T_oil",
+    "with": {
+     "n": 421,
+     "min": -28.0,
+     "first": 23.0,
+     "mean_first3": 23.0,
+     "mean": 40.89311163895487,
+     "max": 45.0
+    },
+    "without": {
+     "n": 420,
+     "min": 23.0,
+     "first": 23.0,
+     "mean_first3": 23.0,
+     "mean": 41.05714285714286,
+     "max": 45.0
+    },
+    "changedStatistics": {
+     "min": 51.0,
+     "mean": 0.164
+    },
+    "flaggedPositions": [
+     4
+    ],
+    "inFirstThreeValid": []
+   },
+   {
+    "file": "20260625_122850.csv",
+    "channel": "T_eng_coolant",
+    "with": {
+     "n": 100,
+     "min": -36.0,
+     "first": 30.0,
+     "mean_first3": 8.0,
+     "mean": 54.61,
+     "max": 66.0
+    },
+    "without": {
+     "n": 99,
+     "min": 30.0,
+     "first": 30.0,
+     "mean_first3": 30.0,
+     "mean": 55.525252525252526,
+     "max": 66.0
+    },
+    "changedStatistics": {
+     "min": 66.0,
+     "mean_first3": 22.0,
+     "mean": 0.915
+    },
+    "flaggedPositions": [
+     3
+    ],
+    "inFirstThreeValid": [
+     3
+    ]
+   },
+   {
+    "file": "20260627_085219.csv",
+    "channel": "T_eng_coolant",
+    "with": {
+     "n": 139,
+     "min": -36.0,
+     "first": 25.0,
+     "mean_first3": 25.0,
+     "mean": 70.56834532374101,
+     "max": 87.0
+    },
+    "without": {
+     "n": 138,
+     "min": 25.0,
+     "first": 25.0,
+     "mean_first3": 25.0,
+     "mean": 71.34057971014492,
+     "max": 87.0
+    },
+    "changedStatistics": {
+     "min": 61.0,
+     "mean": 0.772
+    },
+    "flaggedPositions": [
+     11
+    ],
+    "inFirstThreeValid": []
+   },
+   {
+    "file": "20260720_113826.csv",
+    "channel": "T_oil",
+    "with": {
+     "n": 655,
+     "min": -35.0,
+     "first": 19.0,
+     "mean_first3": 19.0,
+     "mean": 49.25190839694657,
+     "max": 65.0
+    },
+    "without": {
+     "n": 654,
+     "min": 19.0,
+     "first": 19.0,
+     "mean_first3": 19.0,
+     "mean": 49.38073394495413,
+     "max": 65.0
+    },
+    "changedStatistics": {
+     "min": 54.0,
+     "mean": 0.129
+    },
+    "flaggedPositions": [
+     37
+    ],
+    "inFirstThreeValid": []
+   },
+   {
+    "file": "20260723_113724.csv",
+    "channel": "T_eng_coolant",
+    "with": {
+     "n": 1964,
+     "min": -36.0,
+     "first": 21.0,
+     "mean_first3": 21.0,
+     "mean": 79.32077393075356,
+     "max": 98.0
+    },
+    "without": {
+     "n": 1963,
+     "min": 21.0,
+     "first": 21.0,
+     "mean_first3": 21.0,
+     "mean": 79.37952114111054,
+     "max": 98.0
+    },
+    "changedStatistics": {
+     "min": 57.0,
+     "mean": 0.059
+    },
+    "flaggedPositions": [
+     10
+    ],
+    "inFirstThreeValid": []
+   },
+   {
+    "file": "20260724_174828.csv",
+    "channel": "T_eng_coolant",
+    "with": {
+     "n": 1025,
+     "min": -36.0,
+     "first": 62.0,
+     "mean_first3": 62.0,
+     "mean": 78.16780487804878,
+     "max": 88.0
+    },
+    "without": {
+     "n": 1024,
+     "min": 60.0,
+     "first": 62.0,
+     "mean_first3": 62.0,
+     "mean": 78.279296875,
+     "max": 88.0
+    },
+    "changedStatistics": {
+     "min": 96.0,
+     "mean": 0.111
+    },
+    "flaggedPositions": [
+     110
+    ],
+    "inFirstThreeValid": []
+   }
+  ],
+  "nDriveChannels": 12,
+  "nWithAnyChangedStatistic": 12,
+  "nMaxChanged": 0,
+  "masterColumns": "T_eng_coolant_max and T_oil_max are maxima: unchanged unless the maximum changed (nMaxChanged)",
+  "readersOfTheTwoChannels": [
+   {
+    "file": "compute_summary_arrays.py",
+    "channels": [
+     "T_eng_coolant"
+    ],
+    "importsSampleBounds": true
+   },
+   {
+    "file": "raw_temp_pass.py",
+    "channels": [
+     "T_eng_coolant",
+     "T_oil"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "recon_engine.py",
+    "channels": [
+     "T_eng_coolant",
+     "T_oil"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/channel_rename_check.py",
+    "channels": [
+     "T_eng_coolant",
+     "T_oil"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/engine_context_fields.py",
+    "channels": [
+     "T_eng_coolant"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/m559_audit_sample.py",
+    "channels": [
+     "T_eng_coolant"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/m902_warmup_factors.py",
+    "channels": [
+     "T_eng_coolant"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/restart_census.py",
+    "channels": [
+     "T_eng_coolant"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/scenario_frame.py",
+    "channels": [
+     "T_eng_coolant"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/thermal_provenance.py",
+    "channels": [
+     "T_eng_coolant"
+    ],
+    "importsSampleBounds": false
+   }
+  ],
+  "limit": "reader code is not re-run with the 14 samples removed (spec Rev 4)",
+  "rawTempPassRerun": {
+   "method": "raw_temp_pass.process_file on each flagged file as written, with the flagged samples set to missing (A) and with the whole equal-value run around each flag set to missing (B)",
+   "baselineReproducesSidecar": true,
+   "perDrive": [
+    {
+     "file": "20260515_222240.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "oil_temp_time_mean_c": {
+       "sidecar": 65.164,
+       "withoutFlaggedSamples": 65.927,
+       "withoutWholeEqualValueRun": 65.927
+      }
+     }
+    },
+    {
+     "file": "20260523_113305.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "engine_coolant_time_mean_c": {
+       "sidecar": 34.079,
+       "withoutFlaggedSamples": 38.301,
+       "withoutWholeEqualValueRun": 38.301
+      },
+      "cool_wu_30s": {
+       "sidecar": -36.0,
+       "withoutFlaggedSamples": 24.0,
+       "withoutWholeEqualValueRun": 24.0
+      }
+     }
+    },
+    {
+     "file": "20260609_132041.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {}
+    },
+    {
+     "file": "20260609_223056.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "oil_temp_time_mean_c": {
+       "sidecar": 73.675,
+       "withoutFlaggedSamples": 74.188,
+       "withoutWholeEqualValueRun": 74.188
+      }
+     }
+    },
+    {
+     "file": "20260610_094100.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "oil_temp_time_mean_c": {
+       "sidecar": 76.565,
+       "withoutFlaggedSamples": 78.072,
+       "withoutWholeEqualValueRun": 78.072
+      },
+      "oil_wu_300s": {
+       "sidecar": -36.0,
+       "withoutFlaggedSamples": -36.0,
+       "withoutWholeEqualValueRun": 39.0
+      }
+     }
+    },
+    {
+     "file": "20260617_150930.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "oil_temp_time_mean_c": {
+       "sidecar": 24.205,
+       "withoutFlaggedSamples": 25.544,
+       "withoutWholeEqualValueRun": 25.544
+      }
+     }
+    },
+    {
+     "file": "20260621_124457.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "oil_temp_time_mean_c": {
+       "sidecar": 37.693,
+       "withoutFlaggedSamples": 40.378,
+       "withoutWholeEqualValueRun": 40.378
+      },
+      "oil_wu_30s": {
+       "sidecar": -28.0,
+       "withoutFlaggedSamples": null,
+       "withoutWholeEqualValueRun": null
+      }
+     }
+    },
+    {
+     "file": "20260625_122850.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "engine_coolant_time_mean_c": {
+       "sidecar": 51.938,
+       "withoutFlaggedSamples": 54.614,
+       "withoutWholeEqualValueRun": 54.614
+      },
+      "cool_wu_30s": {
+       "sidecar": -36.0,
+       "withoutFlaggedSamples": null,
+       "withoutWholeEqualValueRun": null
+      }
+     }
+    },
+    {
+     "file": "20260627_085219.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "engine_coolant_time_mean_c": {
+       "sidecar": 60.228,
+       "withoutFlaggedSamples": 63.205,
+       "withoutWholeEqualValueRun": 63.205
+      },
+      "cool_wu_120s": {
+       "sidecar": -36.0,
+       "withoutFlaggedSamples": 25.0,
+       "withoutWholeEqualValueRun": 25.0
+      }
+     }
+    },
+    {
+     "file": "20260720_113826.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "oil_temp_time_mean_c": {
+       "sidecar": 45.96,
+       "withoutFlaggedSamples": 47.287,
+       "withoutWholeEqualValueRun": 47.287
+      }
+     }
+    },
+    {
+     "file": "20260723_113724.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "engine_coolant_time_mean_c": {
+       "sidecar": 78.532,
+       "withoutFlaggedSamples": 79.176,
+       "withoutWholeEqualValueRun": 79.176
+      },
+      "cool_wu_60s": {
+       "sidecar": -36.0,
+       "withoutFlaggedSamples": 21.0,
+       "withoutWholeEqualValueRun": 21.0
+      }
+     }
+    },
+    {
+     "file": "20260724_174828.csv",
+     "baselineEqualsSidecar": true,
+     "fields": {
+      "engine_coolant_time_mean_c": {
+       "sidecar": 77.89,
+       "withoutFlaggedSamples": 78.513,
+       "withoutWholeEqualValueRun": 78.513
+      }
+     }
+    }
+   ],
+   "pooledMeans2dp": {
+    "oil_temp_time_mean_c": {
+     "meanSidecar": 52.89,
+     "meanWithoutFlaggedSamples": 52.9,
+     "meanWithoutWholeRun": 52.9,
+     "nSidecar": 867,
+     "nWithoutFlaggedSamples": 867,
+     "nWithoutWholeRun": 867,
+     "minSidecar": -1.07,
+     "minWithoutFlaggedSamples": -1.07,
+     "minWithoutWholeRun": -1.07
+    },
+    "engine_coolant_time_mean_c": {
+     "meanSidecar": 60.29,
+     "meanWithoutFlaggedSamples": 60.3,
+     "meanWithoutWholeRun": 60.3,
+     "nSidecar": 870,
+     "nWithoutFlaggedSamples": 870,
+     "nWithoutWholeRun": 870,
+     "minSidecar": 0.0,
+     "minWithoutFlaggedSamples": 0.0,
+     "minWithoutWholeRun": 0.0
+    },
+    "oil_wu_30s": {
+     "meanSidecar": 40.5,
+     "meanWithoutFlaggedSamples": 40.58,
+     "meanWithoutWholeRun": 40.58,
+     "nSidecar": 860,
+     "nWithoutFlaggedSamples": 859,
+     "nWithoutWholeRun": 859,
+     "minSidecar": -28.0,
+     "minWithoutFlaggedSamples": -7.0,
+     "minWithoutWholeRun": -7.0
+    },
+    "oil_wu_300s": {
+     "meanSidecar": 49.54,
+     "meanWithoutFlaggedSamples": 49.54,
+     "meanWithoutWholeRun": 49.63,
+     "nSidecar": 852,
+     "nWithoutFlaggedSamples": 852,
+     "nWithoutWholeRun": 852,
+     "minSidecar": -36.0,
+     "minWithoutFlaggedSamples": -36.0,
+     "minWithoutWholeRun": -2.0
+    },
+    "cool_wu_30s": {
+     "meanSidecar": 43.93,
+     "meanWithoutFlaggedSamples": 44.09,
+     "meanWithoutWholeRun": 44.09,
+     "nSidecar": 857,
+     "nWithoutFlaggedSamples": 856,
+     "nWithoutWholeRun": 856,
+     "minSidecar": -36.0,
+     "minWithoutFlaggedSamples": -6.0,
+     "minWithoutWholeRun": -6.0
+    },
+    "cool_wu_60s": {
+     "meanSidecar": 43.61,
+     "meanWithoutFlaggedSamples": 43.67,
+     "meanWithoutWholeRun": 43.67,
+     "nSidecar": 865,
+     "nWithoutFlaggedSamples": 865,
+     "nWithoutWholeRun": 865,
+     "minSidecar": -36.0,
+     "minWithoutFlaggedSamples": -6.0,
+     "minWithoutWholeRun": -6.0
+    },
+    "cool_wu_120s": {
+     "meanSidecar": 46.59,
+     "meanWithoutFlaggedSamples": 46.66,
+     "meanWithoutWholeRun": 46.66,
+     "nSidecar": 866,
+     "nWithoutFlaggedSamples": 866,
+     "nWithoutWholeRun": 866,
+     "minSidecar": -36.0,
+     "minWithoutFlaggedSamples": -6.0,
+     "minWithoutWholeRun": -6.0
+    }
+   },
+   "cellsEqualFlaggedValueInSidecar": [
+    {
+     "file": "20260621_124457.csv",
+     "column": "oil_wu_30s",
+     "value": -28.0
+    },
+    {
+     "file": "20260610_094100.csv",
+     "column": "oil_wu_300s",
+     "value": -36.0
+    },
+    {
+     "file": "20260523_113305.csv",
+     "column": "cool_wu_30s",
+     "value": -36.0
+    },
+    {
+     "file": "20260625_122850.csv",
+     "column": "cool_wu_30s",
+     "value": -36.0
+    },
+    {
+     "file": "20260723_113724.csv",
+     "column": "cool_wu_60s",
+     "value": -36.0
+    },
+    {
+     "file": "20260627_085219.csv",
+     "column": "cool_wu_120s",
+     "value": -36.0
+    }
+   ],
+   "consumers": [
+    "cohort_arrays.py (WarmupCurve cohort means to 2 decimals)",
+    "tools/build_ambient_table.py (per-drive ow / cw)",
+    "compute_seasonal.py (oil and coolant start and time means)",
+    "tools/extend_session_ledgers.py (start values, 30 s medians)"
+   ],
+   "open": "whether the dashboard draws the cohort_arrays means (the JSX warm-up chart also reads S.warmupCurve) is not checked here",
+   "note": "the readings are inside the range of the shared table (-40..200) and of raw_temp_pass (-40..160 oil, -40..130 coolant): routing raw_temp_pass through the table would not remove them"
+  }
+ },
+ "classification": "physical reading not excluded, flag-only",
+ "escalateToDirector": true,
+ "wording": "flagged, kept in range, not quarantined; the A-40 decoding is an unconfirmed assumption; not cleared for the article"
+}

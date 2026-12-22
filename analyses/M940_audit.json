@@ -1,0 +1,23 @@
+{
+  "milestone": "M940",
+  "what": "blind reproduction of Q1-Q4 from raw/ by analytical-auditor (Sonnet); the auditor did not read tools/m940_flag_context.py or analyses/M940_result.json",
+  "auditorScript": "audit/m940_blind/repro.py (git-ignored scratch)",
+  "verdict": "reproduced",
+  "scope": "878 drives, 11 flag days, all 14 flags located exactly once",
+  "Q1": {
+    "countsTotalFlagsOther": {"T_oil -36": "4/2/2", "T_oil -35": "1/1/0", "T_oil -28": "4/4/0", "T_oil -23": "1/1/0", "T_eng_coolant -36": "6/6/0", "-40 on either channel": 0},
+    "otherSteps": "the 2 non-flag T_oil -36 samples are samples 46 and 47 of the same run in 20260610_094100 (39, -36 flag, -36, -36, -28 flag, 42): larger neighbour step 0 and 8 C; smooth (<= 5 C) 1 of 2 = 50 %, isolated (> 20 C) 0; winter (Nov-Mar) code samples 0; no code sample exists outside the 12 flagged files"
+  },
+  "Q2": {
+    "flaggedEvents": 14, "informativeFiles": 10, "filesWithoutOtherEvent": ["20260609_223056.csv", "20260720_113826.csv"],
+    "nearestEdgeS": "all 12 events of the 10 informative files within 10 s (0.0 to 9.99 s)",
+    "w120": {"observedShareInformative": 1.0, "observedShareAllFourteen": 0.857, "nullMean": 0.227, "null97p5": 0.429, "mcP": 0.00025},
+    "sensitivities": "30, 60, 300 s: observed above the null 97.5th percentile, p = 0.00025 each; not-available code included: p = 0.001",
+    "dayBootstrapDescriptive": [0.667, 1.0]
+  },
+  "Q3": {"flaggedDrivesByMonth": {"2026-05": "2 of 38", "2026-06": "7 of 63", "2026-07": "3 of 93", "2026-08 to 2026-12": 0}, "headers": "T_oil / T_eng_coolant missing only in 2026-05 (9 / 5 drives) and 2026-08 (2 / 2)", "ambient": "all 878 drives have driver ambient", "medianRowDtS": "0.048 to 0.073, no epoch break in June-July"},
+  "Q4": {"cellsEqualFlagged": 6, "list": ["20260523 cool_wu_30s -36", "20260610 oil_wu_300s -36", "20260621 oil_wu_30s -28", "20260625 cool_wu_30s -36", "20260627 cool_wu_120s -36", "20260723 cool_wu_60s -36"], "effect": "minima move from -36 / -28 to about -7 / -2 / -6; medians unchanged in every column"},
+  "unspecifiedChoicesNoted": ["share denominator (all 14 flagged events vs the events of informative files)", "strict < 10 s merge gap", "one offset per file per draw", "different random generator draws: Monte Carlo p resolution 1/4001"],
+  "classificationNote": "Rev 4 classification reads 'physical reading not excluded' (smooth share 50 % >= 25 %), driven by the 2 same-run neighbours of one flag: n = 2, not independent",
+  "auditorNotReproduced": "none"
+}
