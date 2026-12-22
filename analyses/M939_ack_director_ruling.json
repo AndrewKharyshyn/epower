@@ -1,0 +1,17 @@
+{
+ "milestone": "M939",
+ "decision": "accept (conditional)",
+ "basis": "New ruling, not an extension of M930c: M930c and its limits exclude value changes. Content is unchanged: axes sha, the 6 (axis, fgen) pairs, the 4 urban bands and the overall verdict equal the predecessor acknowledgements, the stop records and the stage log.",
+ "engineLoad": "Enters neither computation. Urban uses flags, date, drive_type, distance, gross throughput, regime. recon_engine loads only the CALCULATED load PID (a different channel, 0 samples out of range).",
+ "wording": "Acknowledgements re-bound to master 9a77e3e105f98f5d389be104f2c580a1 (content unchanged; master differs from eb7eeecf78689b4a041193e5feb4f7f6 only in eng_load_abs_mean/max/p95 of 10 rows, 13 samples quarantined at the source as out-of-range; neither computation reads them). Not re-validated or confirmed. f_gen stays model-derived; the 3-10 km urban reading still depends on the resampling unit. No new article figure.",
+ "sources": "Flip values are read from analyses/M377_O_blocks.json and the urban bands from the stage log runs/20261221T231911Z/urban_week_block.log (not from the stop record).",
+ "conditions": [
+  "C1 this file exists before the acknowledgements are used; both acks cite it",
+  "C2 on the rerun, fuel_recon_master.csv and the GTR blocks (sensitivity, simultaneity, speedSplit, closure) equal HEAD except stamps and labels, otherwise STOP",
+  "C3 synthetic test: tools/m939_rebind_acks.py STOPs on another changed column, an 11th changed row, altered axes or altered bands",
+  "C4 any other stop, or a new master MD5, voids both acknowledgements",
+  "C5 the blind audit checks the ack content against the predecessors; the CHANGELOG lists both master MD5s"
+ ],
+ "needsAndriiSignoff": false,
+ "ownerDecision": "none: no Andrii approval implied or required"
+}

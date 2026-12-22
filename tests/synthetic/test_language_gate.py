@@ -168,4 +168,10 @@ assert _r938.hits("M25 proxy; T-controlled trend remains null, CI [-7.24, +5.52]
 _new938 = "the T-controlled monthly trend of this estimated proxy is not resolved in this window, CI [-7.24, +5.52] mohm/month; this does not establish that there is no trend"
 for _k in _r.values():
     assert not _k.hits(_new938), _k
+# M939: the old whole-drive wording of two Records notes is detected, the replacement is not
+_r939 = [_r[k] for k in ("M939-engine-load-in-range", "M939-intake-excluded-whole")]
+assert _r939[0].hits("Highest in-range OBD Absolute Engine Load PID value (can exceed 100% under boost")
+assert _r939[1].hits("valid range -40 to 80 \u00b0C; a drive whose maximum exceeds 80 \u00b0C is excluded whole)")
+for _k in _r939:
+    assert not _k.hits("Highest retained OBD Absolute Engine Load PID value; samples above the 300% policy limit are quarantined at the source as out-of-range samples; samples outside it are quarantined at the source as out-of-range samples and the drive stays")
 print("OK language_gate: normalisation, plural/stripped/ctx/negation rules, payload-values-only, jsx comments WARN, %d legacy phrases still detectable" % len(phrases))

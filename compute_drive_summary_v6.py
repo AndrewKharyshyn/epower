@@ -381,6 +381,7 @@ _REJECTED_CHANNELS = {
 
 
 from clock_unwrap import unwrap_clock      # M467 (audit F06)
+import sample_bounds as SB                  # M939 (analyses/M939_spec.md): plausible range per channel, sample level, one table
 from soc_spike import soc_spike_mask, soc_quarantine_mask, SOC_SPIKE_JUMP_PP, SOC_SPIKE_NEIGHBOUR_TOL_PP, SOC_SPIKE_MAX_GAP_S   # M388c / M390 (analyses/M390_spec.md); M919 range-first quarantine (analyses/M919_spec.md)
 
 
@@ -392,10 +393,13 @@ def _series(df, t, col, lo=None, hi=None):
     if not m.any():
         return None
     s = pd.DataFrame({'t': t[m].values, 'v': df.loc[m, col].astype(float).values})
-    if lo is not None:
-        s = s[s['v'] >= lo]
-    if hi is not None:
-        s = s[s['v'] <= hi]
+    if SB.has_bound(col) and col != 'soc':          # M939: ONE shared table of plausible ranges (sample_bounds.py); the call-site lo / hi are not read for these channels
+        s = s[~SB.quarantine_mask(col, s['v'].to_numpy())]
+    else:
+        if lo is not None:
+            s = s[s['v'] >= lo]
+        if hi is not None:
+            s = s[s['v'] <= hi]
     s = s.sort_values('t').reset_index(drop=True)
     if col == 'soc':                       # M388c; M919: physical range first, then the spike rule on the survivors
         s = s[~soc_quarantine_mask(s['v'].to_numpy(), s['t'].to_numpy())].reset_index(drop=True)
@@ -557,9 +561,7 @@ def _v5_analyze_bytes(csv_bytes, filename, _prep=None):
     r['duration_s'] = round((t.max() - t.min()).total_seconds(), 1)
 
     # ---------- per-PID series (native timestamps) ----------
-    I = _series(df, t, 'I')
-    if I is not None:
-        I = I[I['v'].abs() < 900]                     # artifact samples only
+    I = _series(df, t, 'I')                           # M939: |I| artefact samples are quarantined by the shared table (sample_bounds.py; was |I| < 900)
     V = _series(df, t, 'V', lo=200, hi=450)
     soc = _series(df, t, 'soc')
     spd = _series(df, t, 'speed', lo=0, hi=260)

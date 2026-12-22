@@ -1,7 +1,7 @@
 {
  "milestone": "M573",
  "spec": "analyses/M573_spec.md Rev 1",
- "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
  "masterRows": 878,
  "analysisFrame": {
   "n": 826,
@@ -690,7 +690,7 @@
     9.137
    ]
   },
-  "evaluationNumber": 7,
+  "evaluationNumber": 8,
   "terminalEvaluation": {
    "frozen": true,
    "rule": "terminal = first calendar day D after the cutoff 2026-10-17 with >= 20 in-range drives on >= 10 distinct in-range days (in-range = within the pre-step fit temperature range); fallback: the drives dated <= 2027-01-31; later looks are descriptive",
@@ -736,5 +736,5 @@
   },
   "lookLabel": "after the terminal evaluation; descriptive"
  },
- "masterMd5After": "eb7eeecf78689b4a041193e5feb4f7f6"
+ "masterMd5After": "9a77e3e105f98f5d389be104f2c580a1"
 }

@@ -20,7 +20,6 @@
   "vsag_I_mean_A": 0.559,
   "vsag_soc_mean": 0.559,
   "vsag_R_iqr_mohm": 0.559,
-  "distance_source": 0.533,
   "distance_reset_repaired": 0.533,
   "ev_nr_kwh": 0.286,
   "ev_nr_run_max_km": 0.286,
@@ -33,15 +32,15 @@
   "ev_kwh_per100km": 0.112,
   "dual_peak_A": 0.106,
   "dual_peak_Crate": 0.106,
+  "map_kpa_max": 0.064,
   "map_kpa_mean": 0.064,
   "boost_max": 0.064,
-  "map_kpa_max": 0.064,
   "T1_at_peak_Crate": 0.059,
-  "cell_spread_loaded_p95_adj_hub_mv": 0.059,
   "T1_at_peak_Crate_isFallback": 0.059,
+  "cell_spread_loaded_p95_adj_hub_mv": 0.059,
+  "cell_spread_loaded_max_mv": 0.058,
   "n_loaded_spread_samples": 0.058,
   "cell_spread_loaded_p95_mv": 0.058,
-  "cell_spread_loaded_max_mv": 0.058,
   "cell_spread_loaded_p95_adj_mv": 0.058,
   "cell_spread_loaded_mean_mv": 0.058
  },
@@ -144,6 +143,2087 @@
   ],
   "no_time_guard_in_uncovered_readers": true,
   "ref": "CHANGELOG M388c, M390"
+ },
+ "sample_quarantine": {
+  "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
+  "nFilesScanned": 878,
+  "rule": "per-sample, inclusive bounds, one shared table (sample_bounds.py); the drive stays in the corpus; raw files untouched; SoC is reported by the soc_spike block",
+  "channels": {
+   "I": {
+    "nSamples": 17,
+    "nDrives": 10,
+    "reasons": {
+     "above_range": 17
+    },
+    "maxValue": 1049.95,
+    "minValue": 1049.8,
+    "samples": [
+     {
+      "file": "20260515_222240.csv",
+      "value": 1049.8000000000002,
+      "reason": "above_range",
+      "t_s_from_first_sample": 206.993
+     },
+     {
+      "file": "20260515_222240.csv",
+      "value": 1049.9500000000005,
+      "reason": "above_range",
+      "t_s_from_first_sample": 620.072
+     },
+     {
+      "file": "20260609_132041.csv",
+      "value": 1049.9500000000005,
+      "reason": "above_range",
+      "t_s_from_first_sample": 670.044
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 1049.8500000000004,
+      "reason": "above_range",
+      "t_s_from_first_sample": 298.747
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 1049.8500000000004,
+      "reason": "above_range",
+      "t_s_from_first_sample": 325.681
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 1049.8500000000004,
+      "reason": "above_range",
+      "t_s_from_first_sample": 403.235
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 1049.9500000000005,
+      "reason": "above_range",
+      "t_s_from_first_sample": 427.998
+     },
+     {
+      "file": "20260612_142400.csv",
+      "value": 1049.9500000000005,
+      "reason": "above_range",
+      "t_s_from_first_sample": 20.584
+     },
+     {
+      "file": "20260618_124611.csv",
+      "value": 1049.9500000000005,
+      "reason": "above_range",
+      "t_s_from_first_sample": 174.816
+     },
+     {
+      "file": "20260622_203803.csv",
+      "value": 1049.9,
+      "reason": "above_range",
+      "t_s_from_first_sample": 28.339
+     },
+     {
+      "file": "20260625_122850.csv",
+      "value": 1049.9,
+      "reason": "above_range",
+      "t_s_from_first_sample": 41.355
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 1049.9,
+      "reason": "above_range",
+      "t_s_from_first_sample": 145.694
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 1049.9,
+      "reason": "above_range",
+      "t_s_from_first_sample": 168.923
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 1049.9,
+      "reason": "above_range",
+      "t_s_from_first_sample": 199.456
+     },
+     {
+      "file": "20260723_113724.csv",
+      "value": 1049.9,
+      "reason": "above_range",
+      "t_s_from_first_sample": 63.103
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 1049.9500000000005,
+      "reason": "above_range",
+      "t_s_from_first_sample": 763.033
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 1049.9500000000005,
+      "reason": "above_range",
+      "t_s_from_first_sample": 798.426
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "policy",
+    "bound": [
+     -500.0,
+     500.0
+    ],
+    "unit": "A",
+    "samplesListed": 17,
+    "samplesListedCap": 200
+   },
+   "V": {
+    "nSamples": 7,
+    "nDrives": 5,
+    "reasons": {
+     "above_range": 7
+    },
+    "maxValue": 530.19,
+    "minValue": 529.96,
+    "samples": [
+     {
+      "file": "20260523_113305.csv",
+      "value": 529.96,
+      "reason": "above_range",
+      "t_s_from_first_sample": 39.722
+     },
+     {
+      "file": "20260609_132041.csv",
+      "value": 529.96,
+      "reason": "above_range",
+      "t_s_from_first_sample": 668.999
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 529.96,
+      "reason": "above_range",
+      "t_s_from_first_sample": 427.219
+     },
+     {
+      "file": "20260625_122850.csv",
+      "value": 529.96,
+      "reason": "above_range",
+      "t_s_from_first_sample": 35.683
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 529.96,
+      "reason": "above_range",
+      "t_s_from_first_sample": 759.398
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 530.19,
+      "reason": "above_range",
+      "t_s_from_first_sample": 891.905
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 529.96,
+      "reason": "above_range",
+      "t_s_from_first_sample": 952.064
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "existing",
+    "bound": [
+     200.0,
+     450.0
+    ],
+    "unit": "V",
+    "samplesListed": 7,
+    "samplesListedCap": 200
+   },
+   "T1": {
+    "nSamples": 10,
+    "nDrives": 5,
+    "reasons": {
+     "above_range": 10
+    },
+    "maxValue": 107.0,
+    "minValue": 107.0,
+    "samples": [
+     {
+      "file": "20260609_132041.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 671.616
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 301.323
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 328.25
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 366.997
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 408.843
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 428.718
+     },
+     {
+      "file": "20260612_142400.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 23.187
+     },
+     {
+      "file": "20260618_124611.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 176.76
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 148.658
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 171.187
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "existing",
+    "bound": [
+     -40.0,
+     90.0
+    ],
+    "unit": "C",
+    "samplesListed": 10,
+    "samplesListedCap": 200
+   },
+   "T2": {
+    "nSamples": 13,
+    "nDrives": 8,
+    "reasons": {
+     "above_range": 13
+    },
+    "maxValue": 107.0,
+    "minValue": 107.0,
+    "samples": [
+     {
+      "file": "20260609_132041.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 644.429
+     },
+     {
+      "file": "20260609_132041.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 672.913
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 328.909
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 409.646
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 428.765
+     },
+     {
+      "file": "20260612_142400.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 24.266
+     },
+     {
+      "file": "20260618_124611.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 178.356
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 149.283
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 172.263
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 203.915
+     },
+     {
+      "file": "20260717_103448.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 71.26
+     },
+     {
+      "file": "20260802_163037.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 43.161
+     },
+     {
+      "file": "20260809_120000.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 158.957
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "existing",
+    "bound": [
+     -40.0,
+     90.0
+    ],
+    "unit": "C",
+    "samplesListed": 13,
+    "samplesListedCap": 200
+   },
+   "T3": {
+    "nSamples": 15,
+    "nDrives": 10,
+    "reasons": {
+     "above_range": 15
+    },
+    "maxValue": 107.0,
+    "minValue": 107.0,
+    "samples": [
+     {
+      "file": "20260609_132041.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 673.271
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 304.146
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 329.007
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 371.251
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 410.977
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 429.019
+     },
+     {
+      "file": "20260612_142400.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 24.351
+     },
+     {
+      "file": "20260618_124611.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 178.751
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 149.588
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 173.355
+     },
+     {
+      "file": "20260717_103448.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 71.524
+     },
+     {
+      "file": "20260720_134059.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 20.009
+     },
+     {
+      "file": "20260723_113724.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 71.721
+     },
+     {
+      "file": "20260724_174828.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 304.182
+     },
+     {
+      "file": "20260802_163037.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 43.235
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "existing",
+    "bound": [
+     -40.0,
+     90.0
+    ],
+    "unit": "C",
+    "samplesListed": 15,
+    "samplesListedCap": 200
+   },
+   "T4": {
+    "nSamples": 18,
+    "nDrives": 11,
+    "reasons": {
+     "above_range": 18
+    },
+    "maxValue": 107.0,
+    "minValue": 107.0,
+    "samples": [
+     {
+      "file": "20260515_191551.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 47.132
+     },
+     {
+      "file": "20260515_222240.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 184.0
+     },
+     {
+      "file": "20260515_222240.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 218.516
+     },
+     {
+      "file": "20260609_132041.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 673.296
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 330.797
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 372.114
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 412.165
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 429.139
+     },
+     {
+      "file": "20260612_142400.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 25.095
+     },
+     {
+      "file": "20260617_150930.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 52.444
+     },
+     {
+      "file": "20260618_124611.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 179.543
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 57.824
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 149.887
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 174.491
+     },
+     {
+      "file": "20260717_103448.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 71.921
+     },
+     {
+      "file": "20260720_134059.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 20.045
+     },
+     {
+      "file": "20260724_174828.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 305.897
+     },
+     {
+      "file": "20260724_174828.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 1108.71
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "existing",
+    "bound": [
+     -40.0,
+     90.0
+    ],
+    "unit": "C",
+    "samplesListed": 18,
+    "samplesListedCap": 200
+   },
+   "T_intake": {
+    "nSamples": 29054,
+    "nDrives": 354,
+    "reasons": {
+     "above_range": 20,
+     "not_available_code": 29034
+    },
+    "maxValue": 107.0,
+    "minValue": -100.0,
+    "samples": [
+     {
+      "file": "20260515_191551.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 48.887
+     },
+     {
+      "file": "20260515_222240.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 184.357
+     },
+     {
+      "file": "20260515_222240.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 218.996
+     },
+     {
+      "file": "20260609_132041.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 646.388
+     },
+     {
+      "file": "20260609_132041.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 674.028
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 307.542
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 331.638
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 413.005
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 429.57
+     },
+     {
+      "file": "20260611_100510.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 74.132
+     },
+     {
+      "file": "20260612_142400.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 27.314
+     },
+     {
+      "file": "20260617_150930.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 54.463
+     },
+     {
+      "file": "20260618_124611.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 179.663
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 58.135
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 174.564
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 209.459
+     },
+     {
+      "file": "20260717_103448.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 72.32
+     },
+     {
+      "file": "20260723_215445.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 1731.606
+     },
+     {
+      "file": "20260724_165858.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 2031.979
+     },
+     {
+      "file": "20260724_174828.csv",
+      "value": 107.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 306.516
+     }
+    ],
+    "notAvailableByDrive": {
+     "20260824_104612.csv": 198,
+     "20260824_133602.csv": 113,
+     "20260824_174511.csv": 207,
+     "20260824_202635.csv": 172,
+     "20260824_212048.csv": 246,
+     "20260824_222425.csv": 54,
+     "20260825_102604.csv": 193,
+     "20260825_123247.csv": 184,
+     "20260825_183427.csv": 388,
+     "20260826_203739.csv": 436,
+     "20260826_224518.csv": 344,
+     "20260828_202030.csv": 413,
+     "20260829_100447.csv": 354,
+     "20260829_191404.csv": 81,
+     "20260829_193046.csv": 37,
+     "20260829_194121.csv": 51,
+     "20260830_121043.csv": 66,
+     "20260830_122801.csv": 182,
+     "20260830_125410.csv": 620,
+     "20260830_155318.csv": 343,
+     "20260830_165926.csv": 502,
+     "20260830_190907.csv": 97,
+     "20260830_192834.csv": 138,
+     "20260830_200617.csv": 48,
+     "20260831_134403.csv": 89,
+     "20260831_201658.csv": 63,
+     "20260831_203855.csv": 261,
+     "20260901_074917.csv": 46,
+     "20260901_080956.csv": 59,
+     "20260901_111543.csv": 89,
+     "20260901_112814.csv": 96,
+     "20260902_074300.csv": 43,
+     "20260902_075316.csv": 187,
+     "20260902_201704.csv": 54,
+     "20260902_203318.csv": 31,
+     "20260902_204646.csv": 159,
+     "20260902_211511.csv": 116,
+     "20260903_074822.csv": 48,
+     "20260903_080232.csv": 23,
+     "20260903_082326.csv": 52,
+     "20260903_200514.csv": 47,
+     "20260903_213855.csv": 148,
+     "20260904_075123.csv": 41,
+     "20260904_080352.csv": 42,
+     "20260904_203411.csv": 234,
+     "20260905_103157.csv": 49,
+     "20260905_104841.csv": 60,
+     "20260905_110415.csv": 54,
+     "20260905_122311.csv": 63,
+     "20260905_123511.csv": 20,
+     "20260905_124450.csv": 46,
+     "20260905_162310.csv": 40,
+     "20260905_163145.csv": 38,
+     "20260905_164824.csv": 188,
+     "20260905_172322.csv": 128,
+     "20260905_175245.csv": 27,
+     "20260905_183226.csv": 80,
+     "20260906_121520.csv": 54,
+     "20260906_122920.csv": 63,
+     "20260906_130754.csv": 21,
+     "20260906_131945.csv": 33,
+     "20260906_134827.csv": 26,
+     "20260906_195140.csv": 37,
+     "20260906_201552.csv": 85,
+     "20260907_074534.csv": 38,
+     "20260907_080214.csv": 15,
+     "20260907_081855.csv": 23,
+     "20260907_082522.csv": 14,
+     "20260907_165532.csv": 30,
+     "20260907_171659.csv": 22,
+     "20260907_172745.csv": 9,
+     "20260907_174600.csv": 24,
+     "20260908_074435.csv": 35,
+     "20260908_075934.csv": 32,
+     "20260908_085530.csv": 83,
+     "20260908_123156.csv": 29,
+     "20260908_124726.csv": 33,
+     "20260909_073950.csv": 27,
+     "20260909_075611.csv": 36,
+     "20260909_133503.csv": 22,
+     "20260909_140527.csv": 11,
+     "20260909_143711.csv": 29,
+     "20260909_153731.csv": 27,
+     "20260909_154548.csv": 32,
+     "20260910_074344.csv": 34,
+     "20260910_075908.csv": 21,
+     "20260910_081613.csv": 24,
+     "20260910_135648.csv": 25,
+     "20260910_143202.csv": 64,
+     "2026-09-11_07-42-27.csv": 36,
+     "2026-09-11_08-01-27.csv": 39,
+     "2026-09-11_15-04-47.csv": 21,
+     "2026-09-11_15-23-18.csv": 27,
+     "2026-09-11_19-24-41.csv": 31,
+     "2026-09-11_19-37-40.csv": 71,
+     "2026-09-11_21-57-07.csv": 185,
+     "2026-09-12_13-25-13.csv": 16,
+     "2026-09-12_13-33-36.csv": 50,
+     "2026-09-12_13-57-02.csv": 25,
+     "2026-09-12_14-15-41.csv": 32,
+     "2026-09-12_14-48-27.csv": 25,
+     "2026-09-12_15-01-43.csv": 26,
+     "2026-09-12_16-59-34.csv": 129,
+     "2026-09-13_11-48-59.csv": 25,
+     "2026-09-13_12-01-09.csv": 14,
+     "2026-09-13_12-08-25.csv": 11,
+     "2026-09-13_12-22-44.csv": 30,
+     "2026-09-13_13-01-46.csv": 181,
+     "2026-09-13_13-46-17.csv": 198,
+     "2026-09-13_17-11-06.csv": 92,
+     "2026-09-13_19-00-19.csv": 15,
+     "2026-09-13_19-10-18.csv": 60,
+     "2026-09-13_19-45-44.csv": 182,
+     "2026-09-13_20-30-29.csv": 146,
+     "2026-09-14_07-36-58.csv": 34,
+     "2026-09-14_07-50-59.csv": 41,
+     "2026-09-14_16-56-10.csv": 30,
+     "2026-09-14_17-08-07.csv": 92,
+     "2026-09-14_18-09-48.csv": 34,
+     "2026-09-14_18-49-32.csv": 38,
+     "2026-09-15_07-49-33.csv": 34,
+     "2026-09-15_08-06-11.csv": 71,
+     "2026-09-15_14-44-40.csv": 26,
+     "2026-09-16_07-35-39.csv": 36,
+     "2026-09-16_07-49-37.csv": 51,
+     "2026-09-16_13-54-36.csv": 12,
+     "2026-09-16_14-01-15.csv": 27,
+     "2026-09-16_14-40-56.csv": 34,
+     "2026-09-16_18-07-46.csv": 16,
+     "2026-09-16_18-17-21.csv": 22,
+     "2026-09-16_19-00-34.csv": 68,
+     "2026-09-16_19-29-42.csv": 96,
+     "2026-09-17_07-42-09.csv": 33,
+     "2026-09-17_08-01-31.csv": 15,
+     "2026-09-17_08-17-51.csv": 26,
+     "2026-09-17_18-42-24.csv": 10,
+     "2026-09-17_18-50-09.csv": 11,
+     "2026-09-17_19-54-00.csv": 149,
+     "2026-09-18_07-43-41.csv": 32,
+     "2026-09-18_08-01-32.csv": 39,
+     "2026-09-19_09-36-29.csv": 54,
+     "2026-09-19_12-04-29.csv": 17,
+     "2026-09-19_12-17-53.csv": 29,
+     "2026-09-19_12-56-56.csv": 31,
+     "2026-09-19_13-06-20.csv": 36,
+     "2026-09-19_15-44-41.csv": 66,
+     "2026-09-19_17-22-21.csv": 47,
+     "2026-09-19_17-42-40.csv": 76,
+     "2026-09-20_06-44-20.csv": 108,
+     "2026-09-20_10-38-25.csv": 26,
+     "2026-09-20_11-23-27.csv": 23,
+     "2026-09-20_18-02-44.csv": 31,
+     "2026-09-20_19-27-18.csv": 32,
+     "2026-09-20_20-25-25.csv": 23,
+     "2026-09-20_20-52-42.csv": 10,
+     "2026-09-20_20-59-21.csv": 35,
+     "2026-09-21_07-36-37.csv": 35,
+     "2026-09-21_07-50-20.csv": 46,
+     "2026-09-21_12-02-22.csv": 32,
+     "2026-09-21_20-35-24.csv": 37,
+     "2026-09-21_20-55-26.csv": 96,
+     "2026-09-22_07-45-42.csv": 36,
+     "2026-09-22_07-59-37.csv": 35,
+     "2026-09-22_11-55-57.csv": 62,
+     "2026-09-22_16-13-42.csv": 16,
+     "2026-09-22_16-21-26.csv": 19,
+     "2026-09-22_21-59-14.csv": 27,
+     "2026-09-22_22-14-10.csv": 133,
+     "2026-09-23_07-39-38.csv": 24,
+     "2026-09-23_07-51-39.csv": 16,
+     "2026-09-23_08-11-14.csv": 28,
+     "2026-09-23_18-33-22.csv": 46,
+     "2026-09-24_20-27-48.csv": 74,
+     "2026-09-24_22-29-34.csv": 64,
+     "2026-09-25_13-48-33.csv": 35,
+     "2026-09-25_14-09-21.csv": 48,
+     "2026-09-25_14-30-29.csv": 80,
+     "2026-09-25_19-55-15.csv": 24,
+     "2026-09-25_20-14-16.csv": 27,
+     "2026-09-26_12-07-59.csv": 44,
+     "2026-09-26_12-21-17.csv": 28,
+     "2026-09-26_13-05-40.csv": 25,
+     "2026-09-26_13-47-37.csv": 26,
+     "2026-09-26_14-06-50.csv": 20,
+     "2026-09-26_16-47-35.csv": 187,
+     "2026-09-26_17-57-23.csv": 19,
+     "2026-09-26_18-08-40.csv": 19,
+     "2026-09-26_20-00-42.csv": 147,
+     "2026-09-27_13-43-58.csv": 24,
+     "2026-09-27_13-54-46.csv": 36,
+     "2026-09-27_14-12-39.csv": 22,
+     "2026-09-27_14-54-46.csv": 24,
+     "2026-09-27_15-12-43.csv": 80,
+     "2026-09-27_16-50-42.csv": 25,
+     "2026-09-27_17-01-21.csv": 18,
+     "2026-09-27_17-15-25.csv": 23,
+     "2026-09-27_17-34-35.csv": 47,
+     "2026-09-27_17-49-23.csv": 30,
+     "2026-09-27_19-57-33.csv": 59,
+     "2026-09-27_22-04-51.csv": 32,
+     "2026-09-28_21-24-27.csv": 157,
+     "2026-09-29_10-00-34.csv": 22,
+     "2026-09-29_10-13-01.csv": 22,
+     "2026-09-29_10-21-46.csv": 8,
+     "2026-09-29_20-39-13.csv": 28,
+     "2026-09-29_22-10-11.csv": 24,
+     "2026-09-29_22-22-40.csv": 22,
+     "2026-09-30_08-08-32.csv": 23,
+     "2026-09-30_08-21-17.csv": 22,
+     "2026-09-30_10-39-05.csv": 21,
+     "2026-09-30_10-51-47.csv": 21,
+     "2026-09-30_20-12-47.csv": 29,
+     "2026-09-30_20-39-00.csv": 122,
+     "2026-10-01_07-38-47.csv": 19,
+     "2026-10-01_07-57-02.csv": 19,
+     "2026-10-01_08-14-08.csv": 26,
+     "2026-10-01_16-45-44.csv": 42,
+     "2026-10-01_16-57-31.csv": 45,
+     "2026-10-01_17-40-07.csv": 37,
+     "2026-10-01_18-19-32.csv": 136,
+     "2026-10-01_19-58-38.csv": 222,
+     "2026-10-02_07-50-49.csv": 45,
+     "2026-10-02_08-04-04.csv": 47,
+     "2026-10-02_19-04-06.csv": 152,
+     "2026-10-02_19-35-32.csv": 14,
+     "2026-10-02_21-02-25.csv": 49,
+     "2026-10-03_09-48-44.csv": 57,
+     "2026-10-03_09-58-07.csv": 14,
+     "2026-10-03_10-03-24.csv": 14,
+     "2026-10-03_12-06-18.csv": 44,
+     "2026-10-03_14-33-03.csv": 47,
+     "2026-10-03_15-01-24.csv": 52,
+     "2026-10-03_16-02-23.csv": 53,
+     "2026-10-03_16-19-05.csv": 51,
+     "2026-10-03_16-39-03.csv": 35,
+     "2026-10-03_17-05-43.csv": 75,
+     "2026-10-03_17-27-25.csv": 46,
+     "2026-10-03_18-32-35.csv": 77,
+     "2026-10-03_18-52-09.csv": 101,
+     "2026-10-04_11-38-19.csv": 74,
+     "2026-10-04_12-02-58.csv": 31,
+     "2026-10-04_12-13-56.csv": 23,
+     "2026-10-04_12-52-59.csv": 28,
+     "2026-10-04_13-05-56.csv": 43,
+     "2026-10-04_14-38-51.csv": 29,
+     "2026-10-04_14-52-00.csv": 66,
+     "2026-10-05_07-41-08.csv": 69,
+     "2026-10-05_07-55-02.csv": 73,
+     "2026-10-05_11-23-02.csv": 49,
+     "2026-10-05_11-38-00.csv": 54,
+     "2026-10-06_07-41-04.csv": 55,
+     "2026-10-06_07-58-35.csv": 27,
+     "2026-10-06_08-14-57.csv": 47,
+     "2026-10-06_19-50-08.csv": 50,
+     "2026-10-06_20-13-30.csv": 102,
+     "2026-10-06_20-38-00.csv": 233,
+     "2026-10-07_07-41-59.csv": 48,
+     "2026-10-07_07-57-02.csv": 22,
+     "2026-10-07_08-16-33.csv": 103,
+     "2026-10-07_18-52-44.csv": 81,
+     "2026-10-07_22-13-43.csv": 52,
+     "2026-10-08_07-35-40.csv": 51,
+     "2026-10-08_07-54-51.csv": 76,
+     "2026-10-08_08-34-36.csv": 234,
+     "2026-10-08_10-14-58.csv": 132,
+     "2026-10-08_10-55-20.csv": 24,
+     "2026-10-08_11-57-02.csv": 25,
+     "2026-10-08_12-06-51.csv": 41,
+     "2026-10-08_12-43-34.csv": 19,
+     "2026-10-08_12-54-39.csv": 29,
+     "2026-10-08_15-35-05.csv": 25,
+     "2026-10-08_15-45-19.csv": 22,
+     "2026-10-08_19-58-51.csv": 68,
+     "2026-10-08_20-28-00.csv": 34,
+     "2026-10-08_21-05-51.csv": 31,
+     "2026-10-08_21-24-03.csv": 30,
+     "2026-10-09_19-06-39.csv": 101,
+     "2026-10-09_19-53-19.csv": 161,
+     "2026-10-09_20-36-10.csv": 119,
+     "2026-10-09_21-27-00.csv": 55,
+     "2026-10-09_21-50-51.csv": 27,
+     "2026-10-10_06-57-23.csv": 765,
+     "2026-10-10_14-09-42.csv": 94,
+     "2026-10-10_15-53-26.csv": 100,
+     "2026-10-10_19-49-29.csv": 715,
+     "2026-10-10_21-41-35.csv": 57,
+     "2026-10-11_10-42-38.csv": 30,
+     "2026-10-11_11-10-55.csv": 38,
+     "2026-10-11_12-38-17.csv": 111,
+     "2026-10-11_13-16-22.csv": 88,
+     "2026-10-11_13-59-37.csv": 151,
+     "2026-10-11_14-26-47.csv": 70,
+     "2026-10-11_15-16-20.csv": 58,
+     "2026-10-12_08-41-25.csv": 140,
+     "2026-10-12_09-24-15.csv": 54,
+     "2026-10-12_09-36-13.csv": 52,
+     "2026-10-13_07-42-34.csv": 62,
+     "2026-10-13_07-56-36.csv": 30,
+     "2026-10-13_08-10-25.csv": 96,
+     "2026-10-13_08-26-07.csv": 49,
+     "2026-10-13_15-41-11.csv": 18,
+     "2026-10-13_16-00-43.csv": 22,
+     "2026-10-13_19-47-36.csv": 101,
+     "2026-10-13_20-04-05.csv": 310,
+     "2026-10-13_21-52-23.csv": 35,
+     "2026-10-13_22-08-01.csv": 181,
+     "2026-10-13_22-55-32.csv": 83,
+     "2026-10-14_06-51-43.csv": 847,
+     "2026-10-14_09-29-12.csv": 636,
+     "2026-10-14_22-25-29.csv": 340,
+     "2026-10-15_08-07-05.csv": 436,
+     "2026-10-15_09-37-09.csv": 153,
+     "2026-10-15_10-19-34.csv": 23,
+     "2026-10-15_10-40-56.csv": 43,
+     "2026-10-15_13-55-10.csv": 164,
+     "2026-10-15_14-57-44.csv": 243,
+     "2026-10-15_18-30-00.csv": 299,
+     "2026-10-16_07-52-05.csv": 324,
+     "2026-10-16_19-23-56.csv": 223,
+     "2026-10-17_10-09-49.csv": 202,
+     "2026-10-17_11-45-33.csv": 61,
+     "2026-10-17_12-42-21.csv": 39,
+     "2026-10-17_14-02-26.csv": 294,
+     "2026-10-17_16-05-39.csv": 467,
+     "2026-10-17_18-22-49.csv": 658,
+     "2026-10-17_22-01-20.csv": 24,
+     "2026-10-17_22-20-41.csv": 31,
+     "2026-10-17_23-13-01.csv": 33,
+     "2026-11-01_14-36-31.csv": 84,
+     "2026-11-01_15-10-23.csv": 34,
+     "2026-11-01_16-11-27.csv": 75,
+     "2026-11-01_17-36-14.csv": 30,
+     "2026-11-01_17-56-38.csv": 43,
+     "2026-11-01_18-15-30.csv": 54,
+     "2026-11-02_07-40-02.csv": 34,
+     "2026-11-02_07-57-54.csv": 16,
+     "2026-11-02_08-12-15.csv": 25,
+     "2026-11-02_14-34-12.csv": 49,
+     "2026-11-02_14-42-15.csv": 64,
+     "2026-11-03_07-40-10.csv": 60,
+     "2026-11-03_07-53-55.csv": 104
+    },
+    "kind": "existing",
+    "bound": [
+     -40.0,
+     90.0
+    ],
+    "unit": "C",
+    "samplesListed": 20,
+    "samplesListedCap": 200
+   },
+   "T_coolant": {
+    "nSamples": 12,
+    "nDrives": 5,
+    "reasons": {
+     "above_range": 12
+    },
+    "maxValue": 547.5,
+    "minValue": 215.0,
+    "samples": [
+     {
+      "file": "20260609_132041.csv",
+      "value": 547.5,
+      "reason": "above_range",
+      "t_s_from_first_sample": 651.525
+     },
+     {
+      "file": "20260617_150930.csv",
+      "value": 547.5,
+      "reason": "above_range",
+      "t_s_from_first_sample": 56.846
+     },
+     {
+      "file": "20260618_124611.csv",
+      "value": 547.5,
+      "reason": "above_range",
+      "t_s_from_first_sample": 181.227
+     },
+     {
+      "file": "20260717_103448.csv",
+      "value": 547.5,
+      "reason": "above_range",
+      "t_s_from_first_sample": 72.896
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 547.5,
+      "reason": "above_range",
+      "t_s_from_first_sample": 449.75
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 215.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 465.325
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 215.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 484.164
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 215.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 505.406
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 215.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 524.501
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 215.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 549.742
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 215.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 568.601
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 215.0,
+      "reason": "above_range",
+      "t_s_from_first_sample": 591.842
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "existing",
+    "bound": [
+     -40.0,
+     200.0
+    ],
+    "unit": "C",
+    "samplesListed": 12,
+    "samplesListedCap": 200
+   },
+   "Vcell_max": {
+    "nSamples": 13,
+    "nDrives": 9,
+    "reasons": {
+     "above_range": 13
+    },
+    "maxValue": 52.997,
+    "minValue": 52.996,
+    "samples": [
+     {
+      "file": "20260523_113305.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 40.993
+     },
+     {
+      "file": "20260609_132041.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 669.792
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 427.722
+     },
+     {
+      "file": "20260611_061120.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 3269.494
+     },
+     {
+      "file": "20260618_124611.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 174.011
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 52.996,
+      "reason": "above_range",
+      "t_s_from_first_sample": 143.321
+     },
+     {
+      "file": "20260723_113724.csv",
+      "value": 52.996,
+      "reason": "above_range",
+      "t_s_from_first_sample": 60.26
+     },
+     {
+      "file": "2026-12-01_19-55-00.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 82.077
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 761.273
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 797.278
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 952.269
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 52.996,
+      "reason": "above_range",
+      "t_s_from_first_sample": 1382.812
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 52.996,
+      "reason": "above_range",
+      "t_s_from_first_sample": 1416.677
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "existing",
+    "bound": [
+     2.0,
+     5.0
+    ],
+    "unit": "V",
+    "samplesListed": 13,
+    "samplesListedCap": 200
+   },
+   "Vcell_min": {
+    "nSamples": 18,
+    "nDrives": 10,
+    "reasons": {
+     "above_range": 18
+    },
+    "maxValue": 52.998,
+    "minValue": 52.996,
+    "samples": [
+     {
+      "file": "20260515_222240.csv",
+      "value": 52.998,
+      "reason": "above_range",
+      "t_s_from_first_sample": 620.048
+     },
+     {
+      "file": "20260609_132041.csv",
+      "value": 52.998,
+      "reason": "above_range",
+      "t_s_from_first_sample": 669.865
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 52.996,
+      "reason": "above_range",
+      "t_s_from_first_sample": 297.11
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 52.996,
+      "reason": "above_range",
+      "t_s_from_first_sample": 324.578
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 52.996,
+      "reason": "above_range",
+      "t_s_from_first_sample": 361.423
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 52.996,
+      "reason": "above_range",
+      "t_s_from_first_sample": 402.298
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 52.998,
+      "reason": "above_range",
+      "t_s_from_first_sample": 427.926
+     },
+     {
+      "file": "20260611_061120.csv",
+      "value": 52.998,
+      "reason": "above_range",
+      "t_s_from_first_sample": 3269.543
+     },
+     {
+      "file": "20260618_124611.csv",
+      "value": 52.998,
+      "reason": "above_range",
+      "t_s_from_first_sample": 174.636
+     },
+     {
+      "file": "20260625_122850.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 39.208
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 144.387
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 168.203
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 52.996,
+      "reason": "above_range",
+      "t_s_from_first_sample": 199.248
+     },
+     {
+      "file": "20260723_113724.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 62.421
+     },
+     {
+      "file": "2026-12-01_19-55-00.csv",
+      "value": 52.998,
+      "reason": "above_range",
+      "t_s_from_first_sample": 83.324
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 52.998,
+      "reason": "above_range",
+      "t_s_from_first_sample": 761.423
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 52.998,
+      "reason": "above_range",
+      "t_s_from_first_sample": 797.978
+     },
+     {
+      "file": "2026-12-11_20-57-47.csv",
+      "value": 52.997,
+      "reason": "above_range",
+      "t_s_from_first_sample": 1418.266
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "existing",
+    "bound": [
+     2.0,
+     5.0
+    ],
+    "unit": "V",
+    "samplesListed": 18,
+    "samplesListedCap": 200
+   },
+   "eng_load_abs": {
+    "nSamples": 13,
+    "nDrives": 10,
+    "reasons": {
+     "above_range": 13
+    },
+    "maxValue": 1712.549,
+    "minValue": 401.569,
+    "samples": [
+     {
+      "file": "20260515_222240.csv",
+      "value": 1319.2156862745098,
+      "reason": "above_range",
+      "t_s_from_first_sample": 195.016
+     },
+     {
+      "file": "20260515_222240.csv",
+      "value": 544.3137254901961,
+      "reason": "above_range",
+      "t_s_from_first_sample": 231.717
+     },
+     {
+      "file": "20260523_113305.csv",
+      "value": 1712.549019607843,
+      "reason": "above_range",
+      "t_s_from_first_sample": 37.861
+     },
+     {
+      "file": "20260609_132041.csv",
+      "value": 1204.7058823529412,
+      "reason": "above_range",
+      "t_s_from_first_sample": 663.805
+     },
+     {
+      "file": "20260610_094100.csv",
+      "value": 540.3921568627451,
+      "reason": "above_range",
+      "t_s_from_first_sample": 424.83
+     },
+     {
+      "file": "20260617_150930.csv",
+      "value": 401.5686274509804,
+      "reason": "above_range",
+      "t_s_from_first_sample": 74.715
+     },
+     {
+      "file": "20260621_124457.csv",
+      "value": 401.5686274509804,
+      "reason": "above_range",
+      "t_s_from_first_sample": 22.647
+     },
+     {
+      "file": "20260625_122850.csv",
+      "value": 1204.7058823529412,
+      "reason": "above_range",
+      "t_s_from_first_sample": 32.012
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 1204.7058823529412,
+      "reason": "above_range",
+      "t_s_from_first_sample": 116.515
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 1204.7058823529412,
+      "reason": "above_range",
+      "t_s_from_first_sample": 137.611
+     },
+     {
+      "file": "20260627_085219.csv",
+      "value": 527.4509803921569,
+      "reason": "above_range",
+      "t_s_from_first_sample": 157.894
+     },
+     {
+      "file": "20260723_113724.csv",
+      "value": 1204.7058823529412,
+      "reason": "above_range",
+      "t_s_from_first_sample": 51.96
+     },
+     {
+      "file": "20260724_174828.csv",
+      "value": 1204.7058823529412,
+      "reason": "above_range",
+      "t_s_from_first_sample": 322.029
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "policy",
+    "bound": [
+     0.0,
+     300.0
+    ],
+    "unit": "%",
+    "samplesListed": 13,
+    "samplesListedCap": 200
+   },
+   "soc_vcm": {
+    "nSamples": 7,
+    "nDrives": 1,
+    "reasons": {
+     "saturation_code": 7
+    },
+    "maxValue": 255.0,
+    "minValue": 255.0,
+    "samples": [
+     {
+      "file": "20260813_144601.csv",
+      "value": 255.0,
+      "reason": "saturation_code",
+      "t_s_from_first_sample": 450.809
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 255.0,
+      "reason": "saturation_code",
+      "t_s_from_first_sample": 470.341
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 255.0,
+      "reason": "saturation_code",
+      "t_s_from_first_sample": 489.281
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 255.0,
+      "reason": "saturation_code",
+      "t_s_from_first_sample": 510.472
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 255.0,
+      "reason": "saturation_code",
+      "t_s_from_first_sample": 529.534
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 255.0,
+      "reason": "saturation_code",
+      "t_s_from_first_sample": 554.722
+     },
+     {
+      "file": "20260813_144601.csv",
+      "value": 255.0,
+      "reason": "saturation_code",
+      "t_s_from_first_sample": 597.085
+     }
+    ],
+    "notAvailableByDrive": {},
+    "kind": "physical",
+    "bound": [
+     0.0,
+     100.0
+    ],
+    "unit": "%",
+    "samplesListed": 7,
+    "samplesListedCap": 200
+   }
+  },
+  "eventWindowsByFile": [
+   {
+    "file": "2026-10-14_06-51-43.csv",
+    "nSamples": 847,
+    "channels": {
+     "T_intake": 847
+    },
+    "spanS": 7847.5
+   },
+   {
+    "file": "2026-10-10_06-57-23.csv",
+    "nSamples": 765,
+    "channels": {
+     "T_intake": 765
+    },
+    "spanS": 7312.0
+   },
+   {
+    "file": "2026-10-10_19-49-29.csv",
+    "nSamples": 715,
+    "channels": {
+     "T_intake": 715
+    },
+    "spanS": 6106.3
+   },
+   {
+    "file": "2026-10-17_18-22-49.csv",
+    "nSamples": 658,
+    "channels": {
+     "T_intake": 658
+    },
+    "spanS": 9028.3
+   },
+   {
+    "file": "2026-10-14_09-29-12.csv",
+    "nSamples": 636,
+    "channels": {
+     "T_intake": 636
+    },
+    "spanS": 6089.8
+   },
+   {
+    "file": "20260830_125410.csv",
+    "nSamples": 620,
+    "channels": {
+     "T_intake": 620
+    },
+    "spanS": 5246.4
+   },
+   {
+    "file": "20260830_165926.csv",
+    "nSamples": 502,
+    "channels": {
+     "T_intake": 502
+    },
+    "spanS": 4906.7
+   },
+   {
+    "file": "2026-10-17_16-05-39.csv",
+    "nSamples": 467,
+    "channels": {
+     "T_intake": 467
+    },
+    "spanS": 6457.8
+   },
+   {
+    "file": "20260826_203739.csv",
+    "nSamples": 436,
+    "channels": {
+     "T_intake": 436
+    },
+    "spanS": 3765.6
+   },
+   {
+    "file": "2026-10-15_08-07-05.csv",
+    "nSamples": 436,
+    "channels": {
+     "T_intake": 436
+    },
+    "spanS": 3931.2
+   },
+   {
+    "file": "20260828_202030.csv",
+    "nSamples": 413,
+    "channels": {
+     "T_intake": 413
+    },
+    "spanS": 3259.8
+   },
+   {
+    "file": "20260825_183427.csv",
+    "nSamples": 388,
+    "channels": {
+     "T_intake": 388
+    },
+    "spanS": 3135.8
+   },
+   {
+    "file": "20260829_100447.csv",
+    "nSamples": 354,
+    "channels": {
+     "T_intake": 354
+    },
+    "spanS": 3042.5
+   },
+   {
+    "file": "20260826_224518.csv",
+    "nSamples": 344,
+    "channels": {
+     "T_intake": 344
+    },
+    "spanS": 2729.8
+   },
+   {
+    "file": "20260830_155318.csv",
+    "nSamples": 343,
+    "channels": {
+     "T_intake": 343
+    },
+    "spanS": 3293.6
+   },
+   {
+    "file": "2026-10-14_22-25-29.csv",
+    "nSamples": 340,
+    "channels": {
+     "T_intake": 340
+    },
+    "spanS": 3098.8
+   },
+   {
+    "file": "2026-10-16_07-52-05.csv",
+    "nSamples": 324,
+    "channels": {
+     "T_intake": 324
+    },
+    "spanS": 4443.2
+   },
+   {
+    "file": "2026-10-13_20-04-05.csv",
+    "nSamples": 310,
+    "channels": {
+     "T_intake": 310
+    },
+    "spanS": 2652.8
+   },
+   {
+    "file": "2026-10-15_18-30-00.csv",
+    "nSamples": 299,
+    "channels": {
+     "T_intake": 299
+    },
+    "spanS": 4143.2
+   },
+   {
+    "file": "2026-10-17_14-02-26.csv",
+    "nSamples": 294,
+    "channels": {
+     "T_intake": 294
+    },
+    "spanS": 5073.8
+   },
+   {
+    "file": "20260831_203855.csv",
+    "nSamples": 261,
+    "channels": {
+     "T_intake": 261
+    },
+    "spanS": 2066.4
+   },
+   {
+    "file": "20260824_212048.csv",
+    "nSamples": 246,
+    "channels": {
+     "T_intake": 246
+    },
+    "spanS": 2279.2
+   },
+   {
+    "file": "2026-10-15_14-57-44.csv",
+    "nSamples": 243,
+    "channels": {
+     "T_intake": 243
+    },
+    "spanS": 3504.2
+   },
+   {
+    "file": "20260904_203411.csv",
+    "nSamples": 234,
+    "channels": {
+     "T_intake": 234
+    },
+    "spanS": 1872.7
+   },
+   {
+    "file": "2026-10-08_08-34-36.csv",
+    "nSamples": 234,
+    "channels": {
+     "T_intake": 234
+    },
+    "spanS": 1935.0
+   },
+   {
+    "file": "2026-10-06_20-38-00.csv",
+    "nSamples": 233,
+    "channels": {
+     "T_intake": 233
+    },
+    "spanS": 1973.3
+   },
+   {
+    "file": "2026-10-16_19-23-56.csv",
+    "nSamples": 223,
+    "channels": {
+     "T_intake": 223
+    },
+    "spanS": 3070.1
+   },
+   {
+    "file": "2026-10-01_19-58-38.csv",
+    "nSamples": 222,
+    "channels": {
+     "T_intake": 222
+    },
+    "spanS": 1855.3
+   },
+   {
+    "file": "20260824_174511.csv",
+    "nSamples": 207,
+    "channels": {
+     "T_intake": 207
+    },
+    "spanS": 1657.9
+   },
+   {
+    "file": "2026-10-17_10-09-49.csv",
+    "nSamples": 202,
+    "channels": {
+     "T_intake": 202
+    },
+    "spanS": 2774.6
+   },
+   {
+    "file": "20260824_104612.csv",
+    "nSamples": 198,
+    "channels": {
+     "T_intake": 198
+    },
+    "spanS": 1690.3
+   },
+   {
+    "file": "2026-09-13_13-46-17.csv",
+    "nSamples": 198,
+    "channels": {
+     "T_intake": 198
+    },
+    "spanS": 2703.4
+   },
+   {
+    "file": "20260825_102604.csv",
+    "nSamples": 193,
+    "channels": {
+     "T_intake": 193
+    },
+    "spanS": 1515.4
+   },
+   {
+    "file": "20260905_164824.csv",
+    "nSamples": 188,
+    "channels": {
+     "T_intake": 188
+    },
+    "spanS": 1438.4
+   },
+   {
+    "file": "20260902_075316.csv",
+    "nSamples": 187,
+    "channels": {
+     "T_intake": 187
+    },
+    "spanS": 1426.5
+   },
+   {
+    "file": "2026-09-26_16-47-35.csv",
+    "nSamples": 187,
+    "channels": {
+     "T_intake": 187
+    },
+    "spanS": 2793.2
+   },
+   {
+    "file": "2026-09-11_21-57-07.csv",
+    "nSamples": 185,
+    "channels": {
+     "T_intake": 185
+    },
+    "spanS": 2789.2
+   },
+   {
+    "file": "20260825_123247.csv",
+    "nSamples": 184,
+    "channels": {
+     "T_intake": 184
+    },
+    "spanS": 1739.9
+   },
+   {
+    "file": "20260830_122801.csv",
+    "nSamples": 182,
+    "channels": {
+     "T_intake": 182
+    },
+    "spanS": 1456.9
+   },
+   {
+    "file": "2026-09-13_19-45-44.csv",
+    "nSamples": 182,
+    "channels": {
+     "T_intake": 182
+    },
+    "spanS": 2496.3
+   }
+  ],
+  "nFilesWithQuarantinedSamples": 366,
+  "implausibleContextFlags": {
+   "rule": "flag only, never quarantined (owner 2026-12-21): engine-coolant or oil reading inside the range, more than 8 C below the mean driver-recorded ambient of the drive and more than 20 C from an adjacent valid sample of the same sensor",
+   "n": 14,
+   "nDrives": 12,
+   "flags": [
+    {
+     "file": "20260515_222240.csv",
+     "channel": "T_oil",
+     "value": -23.0,
+     "driveAmbientMeanC": 14.1,
+     "belowAmbientC": 37.0,
+     "adjacentValues": [
+      42.0,
+      -28.0
+     ],
+     "maxJumpC": 65.0,
+     "month": "2026-05"
+    },
+    {
+     "file": "20260515_222240.csv",
+     "channel": "T_oil",
+     "value": -28.0,
+     "driveAmbientMeanC": 14.1,
+     "belowAmbientC": 42.0,
+     "adjacentValues": [
+      -23.0,
+      53.0
+     ],
+     "maxJumpC": 81.0,
+     "month": "2026-05"
+    },
+    {
+     "file": "20260523_113305.csv",
+     "channel": "T_eng_coolant",
+     "value": -36.0,
+     "driveAmbientMeanC": 19.5,
+     "belowAmbientC": 55.5,
+     "adjacentValues": [
+      24.0,
+      24.0
+     ],
+     "maxJumpC": 60.0,
+     "month": "2026-05"
+    },
+    {
+     "file": "20260609_132041.csv",
+     "channel": "T_eng_coolant",
+     "value": -36.0,
+     "driveAmbientMeanC": 23.1,
+     "belowAmbientC": 59.1,
+     "adjacentValues": [
+      86.0,
+      85.0
+     ],
+     "maxJumpC": 122.0,
+     "month": "2026-06"
+    },
+    {
+     "file": "20260609_223056.csv",
+     "channel": "T_oil",
+     "value": -36.0,
+     "driveAmbientMeanC": 17.6,
+     "belowAmbientC": 53.5,
+     "adjacentValues": [
+      88.0,
+      87.0
+     ],
+     "maxJumpC": 124.0,
+     "month": "2026-06"
+    },
+    {
+     "file": "20260610_094100.csv",
+     "channel": "T_oil",
+     "value": -36.0,
+     "driveAmbientMeanC": 23.3,
+     "belowAmbientC": 59.3,
+     "adjacentValues": [
+      39.0,
+      -36.0
+     ],
+     "maxJumpC": 75.0,
+     "month": "2026-06"
+    },
+    {
+     "file": "20260610_094100.csv",
+     "channel": "T_oil",
+     "value": -28.0,
+     "driveAmbientMeanC": 23.3,
+     "belowAmbientC": 51.3,
+     "adjacentValues": [
+      -36.0,
+      42.0
+     ],
+     "maxJumpC": 70.0,
+     "month": "2026-06"
+    },
+    {
+     "file": "20260617_150930.csv",
+     "channel": "T_oil",
+     "value": -28.0,
+     "driveAmbientMeanC": 22.0,
+     "belowAmbientC": 50.0,
+     "adjacentValues": [
+      16.0,
+      17.0
+     ],
+     "maxJumpC": 45.0,
+     "month": "2026-06"
+    },
+    {
+     "file": "20260621_124457.csv",
+     "channel": "T_oil",
+     "value": -28.0,
+     "driveAmbientMeanC": 25.0,
+     "belowAmbientC": 53.0,
+     "adjacentValues": [
+      23.0,
+      23.0
+     ],
+     "maxJumpC": 51.0,
+     "month": "2026-06"
+    },
+    {
+     "file": "20260625_122850.csv",
+     "channel": "T_eng_coolant",
+     "value": -36.0,
+     "driveAmbientMeanC": 27.0,
+     "belowAmbientC": 63.0,
+     "adjacentValues": [
+      30.0,
+      30.0
+     ],
+     "maxJumpC": 66.0,
+     "month": "2026-06"
+    },
+    {
+     "file": "20260627_085219.csv",
+     "channel": "T_eng_coolant",
+     "value": -36.0,
+     "driveAmbientMeanC": 25.0,
+     "belowAmbientC": 61.0,
+     "adjacentValues": [
+      25.0,
+      33.0
+     ],
+     "maxJumpC": 69.0,
+     "month": "2026-06"
+    },
+    {
+     "file": "20260720_113826.csv",
+     "channel": "T_oil",
+     "value": -35.0,
+     "driveAmbientMeanC": 18.0,
+     "belowAmbientC": 53.0,
+     "adjacentValues": [
+      19.0,
+      19.0
+     ],
+     "maxJumpC": 54.0,
+     "month": "2026-07"
+    },
+    {
+     "file": "20260723_113724.csv",
+     "channel": "T_eng_coolant",
+     "value": -36.0,
+     "driveAmbientMeanC": 18.5,
+     "belowAmbientC": 54.5,
+     "adjacentValues": [
+      21.0,
+      21.0
+     ],
+     "maxJumpC": 57.0,
+     "month": "2026-07"
+    },
+    {
+     "file": "20260724_174828.csv",
+     "channel": "T_eng_coolant",
+     "value": -36.0,
+     "driveAmbientMeanC": 11.5,
+     "belowAmbientC": 47.5,
+     "adjacentValues": [
+      75.0,
+      73.0
+     ],
+     "maxJumpC": 111.0,
+     "month": "2026-07"
+    }
+   ]
+  },
+  "ref": "analyses/M939_spec.md"
  },
  "last_n": 30,
  "shift_last_n_vs_rest": {

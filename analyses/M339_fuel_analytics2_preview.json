@@ -665,7 +665,7 @@
   "basis": "logged/app-calculated fuel rate (Car Scanner ELM OBD2); raw/ = sha256-verified originals (M366); not M299-reproducible; temporal states, associations only",
   "method": "day-clustered percentile bootstrap (seed 42, 4000 draws), ratio-of-sums; interval only with >= 10 trips and >= 7 distinct days at a position (shares: >= 7 days; 5-6 low-cluster; < 5 points only)",
   "inputs": {
-   "driveMasterMd5": "eb7eeecf78689b4a041193e5feb4f7f6"
+   "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1"
   },
   "tripRows": [
    {
@@ -56031,7 +56031,7 @@
   "basis": "logged/app-calculated fuel rate (Car Scanner ELM OBD2); raw/ = sha256-verified originals (M366); not M299-reproducible; temporal states, associations only",
   "method": "day-clustered percentile bootstrap (seed 42, 4000 draws), ratio-of-sums; interval only with >= 10 trips and >= 7 distinct days at a position (shares: >= 7 days; 5-6 low-cluster; < 5 points only)",
   "inputs": {
-   "driveMasterMd5": "eb7eeecf78689b4a041193e5feb4f7f6"
+   "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1"
   }
  }
 }

@@ -1,0 +1,677 @@
+{
+ "milestone": "M939",
+ "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
+ "C1_sidecar": {
+  "diffNewVersusCommitted": {
+   "intake_min": {
+    "nDrives": 878,
+    "nDifferent": 0,
+    "differentFiles": []
+   },
+   "intake_max": {
+    "nDrives": 878,
+    "nDifferent": 0,
+    "differentFiles": []
+   },
+   "intake_max_raw": {
+    "nDrives": 878,
+    "nDifferent": 0,
+    "differentFiles": []
+   }
+  },
+  "nDrivesWithRawIntakeAbove90": 13,
+  "drivesAbove90": [
+   {
+    "file": "20260515_191551.csv",
+    "rawMax": 107.0,
+    "retainedMax": 26.0
+   },
+   {
+    "file": "20260515_222240.csv",
+    "rawMax": 107.0,
+    "retainedMax": 25.0
+   },
+   {
+    "file": "20260609_132041.csv",
+    "rawMax": 107.0,
+    "retainedMax": 29.0
+   },
+   {
+    "file": "20260610_094100.csv",
+    "rawMax": 107.0,
+    "retainedMax": 26.0
+   },
+   {
+    "file": "20260611_100510.csv",
+    "rawMax": 107.0,
+    "retainedMax": 29.0
+   },
+   {
+    "file": "20260612_142400.csv",
+    "rawMax": 107.0,
+    "retainedMax": 24.0
+   },
+   {
+    "file": "20260617_150930.csv",
+    "rawMax": 107.0,
+    "retainedMax": 15.0
+   },
+   {
+    "file": "20260618_124611.csv",
+    "rawMax": 107.0,
+    "retainedMax": 17.0
+   },
+   {
+    "file": "20260627_085219.csv",
+    "rawMax": 107.0,
+    "retainedMax": 23.0
+   },
+   {
+    "file": "20260717_103448.csv",
+    "rawMax": 107.0,
+    "retainedMax": 23.0
+   },
+   {
+    "file": "20260723_215445.csv",
+    "rawMax": 107.0,
+    "retainedMax": 28.0
+   },
+   {
+    "file": "20260724_165858.csv",
+    "rawMax": 107.0,
+    "retainedMax": 26.0
+   },
+   {
+    "file": "20260724_174828.csv",
+    "rawMax": 107.0,
+    "retainedMax": 27.0
+   }
+  ],
+  "corpusHighestRetainedIntakeMax": 36.0,
+  "corpusLowestRetainedIntakeMin": 9.0,
+  "forwardRule": "a retained intake-air maximum in (80, 90] C escalates to the Director before it can set the record (the 80 C cap of M340 is replaced by the 90 C table bound; no effect today)"
+ },
+ "C2_readers": {
+  "nFiles": 44,
+  "routedThroughSharedTable": [
+   "compute_summary_arrays.py",
+   "tools/data_health.py"
+  ],
+  "readers": [
+   {
+    "file": "c1_joint_temp_crate.py",
+    "channels": [
+     "I",
+     "V",
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "compute_summary_arrays.py",
+    "channels": [
+     "I",
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T_eng_coolant",
+     "T_intake",
+     "V",
+     "Vcell_max",
+     "Vcell_min",
+     "boost",
+     "eng_load_calc",
+     "eng_rpm",
+     "soc_vcm",
+     "speed",
+     "speed_obd",
+     "target_torque"
+    ],
+    "importsSampleBounds": true
+   },
+   {
+    "file": "drive_raw_cache.py",
+    "channels": [
+     "I",
+     "V",
+     "Vcell_max",
+     "Vcell_min",
+     "soc_vcm",
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "energy_mc_precompute.py",
+    "channels": [
+     "I",
+     "V"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "m119v2_model.py",
+    "channels": [
+     "I",
+     "V",
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "raw_temp_pass.py",
+    "channels": [
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T_coolant",
+     "T_eng_coolant",
+     "T_intake",
+     "T_motor",
+     "T_oil",
+     "speed",
+     "speed_obd"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "recon_engine.py",
+    "channels": [
+     "I",
+     "T_eng_coolant",
+     "T_oil",
+     "V",
+     "boost",
+     "eng_load_calc",
+     "eng_rpm",
+     "speed_obd"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "rpm_opt_pass.py",
+    "channels": [
+     "eng_rpm"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "sustained_current_peaks.py",
+    "channels": [
+     "I"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/cell_observability.py",
+    "channels": [
+     "V",
+     "Vcell_max",
+     "Vcell_min"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/channel_rename_check.py",
+    "channels": [
+     "T_eng_coolant",
+     "T_oil"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/data_health.py",
+    "channels": [
+     "I",
+     "Vcell_max",
+     "Vcell_min"
+    ],
+    "importsSampleBounds": true
+   },
+   {
+    "file": "tools/dissipation_events.py",
+    "channels": [
+     "I",
+     "boost",
+     "eng_load_calc",
+     "eng_rpm",
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/engine_context_fields.py",
+    "channels": [
+     "I",
+     "T_eng_coolant",
+     "boost",
+     "eng_load_calc",
+     "eng_rpm",
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/f03_f3_inspect.py",
+    "channels": [
+     "I"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/f03_grid_check.py",
+    "channels": [
+     "Vcell_max",
+     "Vcell_min"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/f03_speed_hv_check.py",
+    "channels": [
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/fuel_analytics2.py",
+    "channels": [
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/fuel_states_decimation.py",
+    "channels": [
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/gtr_interval_sens.py",
+    "channels": [
+     "target_torque"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/integration_scenarios.py",
+    "channels": [
+     "I",
+     "V"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/interdrive_carryover_decimation.py",
+    "channels": [
+     "eng_rpm"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/m340_splice.py",
+    "channels": [
+     "T_intake"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/m559_audit_sample.py",
+    "channels": [
+     "I",
+     "T_eng_coolant",
+     "boost",
+     "eng_load_calc",
+     "eng_rpm",
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/m560_window_keys.py",
+    "channels": [
+     "I",
+     "Vcell_max",
+     "Vcell_min"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/m847_soc_ceiling.py",
+    "channels": [
+     "boost",
+     "eng_load_calc",
+     "eng_rpm",
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/m850_soc_episodes.py",
+    "channels": [
+     "eng_rpm",
+     "speed"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/m883_frame_check_all.py",
+    "channels": [
+     "eng_rpm"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/m902_warmup_factors.py",
+    "channels": [
+     "I",
+     "T_eng_coolant",
+     "V",
+     "eng_rpm",
+     "speed",
+     "speed_obd"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/mynissan_clock_offset.py",
+    "channels": [
+     "speed_obd"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/mynissan_grade.py",
+    "channels": [
+     "speed",
+     "speed_obd"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/mynissan_unlogged.py",
+    "channels": [
+     "speed",
+     "speed_obd"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/park_two_state.py",
+    "channels": [
+     "I"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/pid_epoch.py",
+    "channels": [
+     "T_intake"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/plausibility_gate.py",
+    "channels": [
+     "Vcell_max",
+     "Vcell_min"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/powerfade_covariates.py",
+    "channels": [
+     "I"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/restart_census.py",
+    "channels": [
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T_eng_coolant",
+     "speed",
+     "speed_obd"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/rpm_mode_centres.py",
+    "channels": [
+     "eng_rpm"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/scenario_frame.py",
+    "channels": [
+     "I",
+     "T1",
+     "T2",
+     "T3",
+     "T4",
+     "T_coolant",
+     "T_eng_coolant",
+     "T_intake",
+     "T_motor",
+     "V",
+     "Vcell_max",
+     "Vcell_min",
+     "eng_rpm",
+     "speed",
+     "speed_obd",
+     "target_torque"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/signal_resolution.py",
+    "channels": [
+     "I",
+     "V"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/start_hazard_feasibility.py",
+    "channels": [
+     "eng_rpm"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/step_events.py",
+    "channels": [
+     "I"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/thermal_provenance.py",
+    "channels": [
+     "T_coolant",
+     "T_eng_coolant",
+     "T_intake"
+    ],
+    "importsSampleBounds": false
+   },
+   {
+    "file": "tools/warmup_curve_decimation.py",
+    "channels": [
+     "speed"
+    ],
+    "importsSampleBounds": false
+   }
+  ],
+  "decision": "the builder (compute_drive_summary_v6._series), battery_temp_extremes and the data_health scan use the shared table; every other file listed reads raw headers directly and keeps its own existing filters, which are not changed here (their headline outputs are not recomputed by M939 and the only master-visible effect is the 10 engine-load rows); routing them is a follow-up milestone recorded in docs/open_items.md"
+ },
+ "C3_flagged": {
+  "n": 14,
+  "nInFirstThree": 1,
+  "nEqualDriveMinimum": 12,
+  "rows": [
+   {
+    "file": "20260515_222240.csv",
+    "channel": "T_oil",
+    "value": -23.0,
+    "positionsOfValue": [
+     40
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": false
+   },
+   {
+    "file": "20260515_222240.csv",
+    "channel": "T_oil",
+    "value": -28.0,
+    "positionsOfValue": [
+     41
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260523_113305.csv",
+    "channel": "T_eng_coolant",
+    "value": -36.0,
+    "positionsOfValue": [
+     7
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260609_132041.csv",
+    "channel": "T_eng_coolant",
+    "value": -36.0,
+    "positionsOfValue": [
+     148
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260609_223056.csv",
+    "channel": "T_oil",
+    "value": -36.0,
+    "positionsOfValue": [
+     1379
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260610_094100.csv",
+    "channel": "T_oil",
+    "value": -36.0,
+    "positionsOfValue": [
+     45,
+     46,
+     47
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260610_094100.csv",
+    "channel": "T_oil",
+    "value": -28.0,
+    "positionsOfValue": [
+     48
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": false
+   },
+   {
+    "file": "20260617_150930.csv",
+    "channel": "T_oil",
+    "value": -28.0,
+    "positionsOfValue": [
+     15
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260621_124457.csv",
+    "channel": "T_oil",
+    "value": -28.0,
+    "positionsOfValue": [
+     3
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260625_122850.csv",
+    "channel": "T_eng_coolant",
+    "value": -36.0,
+    "positionsOfValue": [
+     2
+    ],
+    "inFirstThreeValidSamples": true,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260627_085219.csv",
+    "channel": "T_eng_coolant",
+    "value": -36.0,
+    "positionsOfValue": [
+     10
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260720_113826.csv",
+    "channel": "T_oil",
+    "value": -35.0,
+    "positionsOfValue": [
+     36
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260723_113724.csv",
+    "channel": "T_eng_coolant",
+    "value": -36.0,
+    "positionsOfValue": [
+     9
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   },
+   {
+    "file": "20260724_174828.csv",
+    "channel": "T_eng_coolant",
+    "value": -36.0,
+    "positionsOfValue": [
+     109
+    ],
+    "inFirstThreeValidSamples": false,
+    "equalsDriveMinimum": true
+   }
+  ],
+  "consumers": [
+   "classify_all_columns.py",
+   "compute_seasonal.py",
+   "compute_summary_arrays.py",
+   "records_disclosure.py",
+   "sample_bounds.py",
+   "tools/example_traces.py",
+   "tools/m939_conditions.py",
+   "tools/m939_inventory.py",
+   "tools/raw_prescan.py",
+   "tools/regime_stratified.py",
+   "tools/sample_quarantine_scan.py",
+   "tools/warmup_points_decimation.py"
+  ]
+ }
+}

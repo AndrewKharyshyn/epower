@@ -29,6 +29,7 @@ intake_min -- the reproducible artifact) plus the two record dicts, ready to
 splice into summary_arrays.json['records'] (see splice_battery_temp_extremes.py).
 """
 import pandas as pd, numpy as np, sys, os
+import sample_bounds as SB      # M939: shared plausible-range table, sample level
 
 # NOTE: importing compute_summary_arrays.py directly pulls in its full heavy
 # dependency chain (statsmodels/sklearn/etc., not needed for this side-pass).
@@ -104,12 +105,13 @@ def raw_pass(dm, raw_dir):
             ridx = rowmin.idxmin()
             pack_min = float(rowmin.loc[ridx])
             pack_min_sensor = int(pack.loc[ridx].idxmin()[len('[BMS] HV Battery Temperature Sensor ')])
-        intake_s = df[INTAKE_COL].where(df[INTAKE_COL] >= FLOOR) if INTAKE_COL in df.columns else pd.Series(dtype=float)
-        intake_min = float(intake_s.min()) if intake_s.notna().any() else np.nan
-        # M340 (audit F07): native valid-sample maximum, same floor and the Records ceiling; never a per-drive mean
-        intake_v = df[INTAKE_COL].where((df[INTAKE_COL] >= FLOOR) & (df[INTAKE_COL] <= CEIL)) if INTAKE_COL in df.columns else pd.Series(dtype=float)
+        intake_s = df[INTAKE_COL].where(df[INTAKE_COL] >= FLOOR) if INTAKE_COL in df.columns else pd.Series(dtype=float)       # M939: kept only to report the maximum before the bound (intake_max_raw)
+        # M939: the shared sample-level table (sample_bounds.py) decides which samples are valid (range -40..90 C and the not-available code -100); the drive stays
+        intake_v = df[INTAKE_COL].where(~SB.quarantine_mask('T_intake', pd.to_numeric(df[INTAKE_COL], errors='coerce').to_numpy(float))) if INTAKE_COL in df.columns else pd.Series(dtype=float)
+        intake_min = float(intake_v.min()) if intake_v.notna().any() else np.nan
+        # M340 (audit F07): native valid-sample maximum; never a per-drive mean
         intake_max = float(intake_v.max()) if intake_v.notna().any() else np.nan
-        intake_max_raw = float(intake_s.max()) if intake_s.notna().any() else np.nan     # before the ceiling: for the records disclosure (excludedByCap, rawExtremum)
+        intake_max_raw = float(intake_s.max()) if intake_s.notna().any() else np.nan     # before the bound: for the records disclosure (rawExtremum)
         rows.append((f, pack_min, pack_min_sensor, intake_min, intake_max, intake_max_raw))
     return pd.DataFrame(rows, columns=['file', 'pack_min', 'pack_min_sensor', 'intake_min', 'intake_max', 'intake_max_raw'])
 
@@ -128,7 +130,7 @@ def intake_note_texts(dm):
           f'the counterpart of the maximum row on the same basis. It is not the dataset coldest condition: the channel is unavailable since {d}, '
           f'and most of the coldest drives by logged ambient fall after it.')
     mx = (f'Highest single native sample of the intake-air temperature channel (row-level maximum over the drive logs, the same native-sample basis as the minimum row; '
-          f'valid range -40 to 80 °C; a drive whose maximum exceeds 80 °C is excluded whole). Pre-outage scope: drives up to {d}; the channel is unavailable since {d}.')
+          f'valid range -40 to 90 °C; samples outside it are quarantined at the source as out-of-range samples and the drive stays). Pre-outage scope: drives up to {d}; the channel is unavailable since {d}.')
     return mn, mx
 
 

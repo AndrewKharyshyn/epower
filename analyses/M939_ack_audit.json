@@ -1,0 +1,13 @@
+{
+ "milestone": "M939",
+ "what": "blind content check of the two re-bound acknowledgements (Director condition C5)",
+ "verdict": "accept, with two caveats",
+ "gtrFlip": "reproduced on content: the 6 flipped axes (fgen >= 0.5) from analyses/M377_O_blocks.json sensitivity.axes equal both the M939 and the M930c acknowledgements; the 4 other axes are below 0.5; axes live == HEAD. The sensitivityAxesSha256 string equals the predecessor's; its recipe was not independently recomputed by the auditor.",
+ "urbanWeekBlock": "reproduced: bands, overallVerdict ('depends on the resampling unit') and nDrives (878) equal the M930c acknowledgement and the last 'bands' line of the stage log. The log used is runs/20261222T060209Z/urban_week_block.log (the later runs restored the stage from a checkpoint and wrote no new log); that line has nChanged 0 and outsideAllowList [].",
+ "master": "reproduced: HEAD MD5 eb7eeecf78689b4a041193e5feb4f7f6, live MD5 9a77e3e105f98f5d389be104f2c580a1; 878 rows x 190 columns, same column order; only eng_load_abs_mean, eng_load_abs_max, eng_load_abs_p95 differ, in exactly 10 rows (20260515_222240, 20260523_113305, 20260609_132041, 20260610_094100, 20260617_150930, 20260621_124457, 20260625_122850, 20260627_085219, 20260723_113724, 20260724_174828).",
+ "caveats": [
+  "the axes-sha recipe is not independently recomputed (string equality with the predecessor only)",
+  "the urban digest comes from the 060209Z run log"
+ ],
+ "auditor": "analytical-auditor (Sonnet), blind: acknowledgement files and data only, not the re-bind script"
+}

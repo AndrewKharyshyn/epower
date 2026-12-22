@@ -40,11 +40,11 @@ const PIN_OTHER = {
   "compare": "46708c7fcf289d84b911c12ffd11eac38c4744f20589b522119c288759ff9cb5"
  },
  "fuel": {
-  "all": "670782d9f456c468dcdfae4ec7c63ba0bdd12d25c83ba2261528663ad61f49ac",
-  "warm": "51dcad2888136545fe3a6dd62f1a03ea90ed170a6626426ffe028f68654da007",
-  "shoulder": "4e012de0cd4ab08d526b2c88a47505fe5661d72640d1e930aa1730f7547c2584",
-  "cold": "8ca2f5e6659f4d61ab3752ee05b513197bd6e2d7865178a8501ff09576ed8492",
-  "compare": "eab1be6e5ad190a3c1f223fa080725e02a6cd19378aae4528ea76c3415e0c15c"
+  "all": "1fb7dd6091c1c317ba8935d7324af176008039a72084bb8e75bef9b0a32518e7",
+  "warm": "191429c384df31c8b8df7c24008f0cdf6c0c234d505a3775d9ac1e16b5a3639b",
+  "shoulder": "c2b66de5bdbbb19c7a93a5f64c072b26d2dff1421cde504ef48b97d62436c962",
+  "cold": "a7c7a39f1a20f05c496485281bc636061d944fcc23fa22b8ee3ae2b30749691b",
+  "compare": "f907efae6fa86633ae3cb31cd0d19d0114e88d59101136a5e03c96f51950c7b0"
  },
  "distribution": {
   "all": "71a7885a0b3ba5ccf1fbccc21f2dcf04869f5edbbd77d9690b44bc1c678b3bb6",
@@ -61,18 +61,18 @@ const PIN_OTHER = {
   "compare": "3dadbd5db71e86a40aa1b0044257a7480be02aa8315a5e2f6858ba8c1c6e5b19"
  },
  "thermal": {
-  "all": "39d60cc45d4166053f50f4fdfc405071fee2b2538dd7d0f4be49b07eaa56b384",
-  "warm": "ade7704fd5918e52b6a9203f58a29bb046e36d4813721fe907beb49072ac8d14",
-  "shoulder": "ade7704fd5918e52b6a9203f58a29bb046e36d4813721fe907beb49072ac8d14",
-  "cold": "07c426bf9761c985778e8a99c2953296ed7f9c43264570d3ee449cf8a73adffa",
-  "compare": "95a23723801a425fcaceb15d3b4262798eda600f19e389e8c8c69293878760fb"
+  "all": "c3b4d8d272e31d40a7eee5a45871fbcc65a44262d2cdbca4c523053af5ce3d87",
+  "warm": "bf52a62edd09825a837777842fee91e54eaa973c5db1ff89016ad5e21f2f7bb9",
+  "shoulder": "bf52a62edd09825a837777842fee91e54eaa973c5db1ff89016ad5e21f2f7bb9",
+  "cold": "7be1bb3f91f15228c1354d7bf3a99c6b4c8c63f3170bac43720b52497e4ee765",
+  "compare": "8bb7ebbfb7a82bc1b52547cec45d76ffbcb7ce646e7f25eab9e07373fc5d6603"
  },
  "records": {
-  "all": "85b0b52bab6abd480f182425ad106765ec1cfcb979dcc1f82a1dc1141695081b",
-  "warm": "9e266f1d63e2e0cab86560d2a98fa446e93c6028de3fcd483b1fde75298b5614",
-  "shoulder": "9e266f1d63e2e0cab86560d2a98fa446e93c6028de3fcd483b1fde75298b5614",
-  "cold": "9e266f1d63e2e0cab86560d2a98fa446e93c6028de3fcd483b1fde75298b5614",
-  "compare": "4452a458ec331d9d8d77f6494d9af21585b7175db511735c1e8d125c48ff40d2"
+  "all": "b3c61b3f985939c962173eeb9623792a329961cb32a73662dd9408a3ee0d6161",
+  "warm": "07d551e20df861f86d029754df04c5d3da77ce5f961637ca2bf1c64a9eadb197",
+  "shoulder": "07d551e20df861f86d029754df04c5d3da77ce5f961637ca2bf1c64a9eadb197",
+  "cold": "07d551e20df861f86d029754df04c5d3da77ce5f961637ca2bf1c64a9eadb197",
+  "compare": "ea756dde6326686740e05868216bc2ea29b93def06fc20e7d6af21fa345827f9"
  },
  "health": {
   "all": "a09b0e7a8357242b4da0c868ffb66ec5773f91a9183e8d265d4973c3c689e3b8",
@@ -90,11 +90,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "2bd50b7416df003b76f5a1786fa70a2473f5dddb9431d258086547c02c4723c4",
- "warm": "f10c1711279b8651f6fec75ec85b51f4bfd6b33cd842e1b8c1b211bdd6fb44ce",
- "shoulder": "f10c1711279b8651f6fec75ec85b51f4bfd6b33cd842e1b8c1b211bdd6fb44ce",
- "cold": "f10c1711279b8651f6fec75ec85b51f4bfd6b33cd842e1b8c1b211bdd6fb44ce",
- "compare": "14b0602ed2735b001821350a4641d3d20f72572f5d5bb942bc06f151cf379c85"
+ "all": "1acaa9952eb4a8c5b1097a5b5153b2e71465763ce22674fcad6021ef09c2b507",
+ "warm": "861939b993f1d0555ab9553c3da2ecf6b2fa62605c040d503d4df3a207c03411",
+ "shoulder": "861939b993f1d0555ab9553c3da2ecf6b2fa62605c040d503d4df3a207c03411",
+ "cold": "861939b993f1d0555ab9553c3da2ecf6b2fa62605c040d503d4df3a207c03411",
+ "compare": "ba0d7d4b9ae973da884ef0571da763b0b06e35683ef252b579faf184531dd743"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

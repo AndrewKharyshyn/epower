@@ -152,6 +152,8 @@ def main():
                            "evidence of change. The warmupPoints third value (HV-battery intake air below 30 C; not an engine cold start) maps NaN to False, so False means no data or intake air at or above 30 C.",
                 "ref": "CHANGELOG M319"}}
     out["soc_spike"] = soc_spike_block(dm)
+    import sample_quarantine_scan as _sq                                  # M939: every other channel, the same shared table as the builder (sample_bounds.py)
+    out["sample_quarantine"] = _sq.scan(dm)
     out["last_n"] = a.last
     out["shift_last_n_vs_rest"] = shift
     out["shift_flags"] = [c for c, d in shift.items() if abs(d["smd"]) > 0.5 or d.get("ks", 0) > 0.4]
