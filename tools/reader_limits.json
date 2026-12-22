@@ -1,0 +1,524 @@
+{
+ "milestone": "M943",
+ "note": "Plausibility limits that readers of the raw files apply on their own (static inventory 2026-12-22, pattern based: a reader not listed has no own limit found by grep). All drop the sample (NaN); plausibility_gate.py only flags and quarantines the whole file at ingest. Counts of the bands between each limit and the shared table: analyses/M943_inventory.json (all empty on the M939 master). Carried model block m119v2_model.py and the ingestion gate plausibility_gate.py are listed but not to be routed.",
+ "scanFile": "analyses/M943_inventory.json",
+ "limits": [
+  {
+   "file": "c1_joint_temp_crate.py",
+   "channel": "I",
+   "lo": -900,
+   "hi": 900,
+   "line": 90
+  },
+  {
+   "file": "c1_joint_temp_crate.py",
+   "channel": "V",
+   "lo": 200,
+   "hi": 450,
+   "line": 91
+  },
+  {
+   "file": "c1_joint_temp_crate.py",
+   "channel": "T1",
+   "lo": -40,
+   "hi": 90,
+   "line": 92
+  },
+  {
+   "file": "energy_mc_precompute.py",
+   "channel": "I",
+   "lo": -900,
+   "hi": 900,
+   "line": 561
+  },
+  {
+   "file": "energy_mc_precompute.py",
+   "channel": "V",
+   "lo": 200,
+   "hi": 450,
+   "line": 562
+  },
+  {
+   "file": "sustained_current_peaks.py",
+   "channel": "I",
+   "lo": -900,
+   "hi": 900,
+   "line": 47
+  },
+  {
+   "file": "m119v2_model.py",
+   "channel": "I",
+   "lo": -1000,
+   "hi": 1000,
+   "line": 222
+  },
+  {
+   "file": "m119v2_model.py",
+   "channel": "V",
+   "lo": 100,
+   "hi": 500,
+   "line": 222
+  },
+  {
+   "file": "m119v2_model.py",
+   "channel": "speed",
+   "lo": 0,
+   "hi": 260,
+   "line": 221
+  },
+  {
+   "file": "m119v2_model.py",
+   "channel": "speed_obd",
+   "lo": 0,
+   "hi": 260,
+   "line": 221
+  },
+  {
+   "file": "m119v2_model.py",
+   "channel": "T1",
+   "lo": -40,
+   "hi": 80,
+   "line": 227
+  },
+  {
+   "file": "m119v2_model.py",
+   "channel": "T2",
+   "lo": -40,
+   "hi": 80,
+   "line": 227
+  },
+  {
+   "file": "m119v2_model.py",
+   "channel": "T3",
+   "lo": -40,
+   "hi": 80,
+   "line": 227
+  },
+  {
+   "file": "m119v2_model.py",
+   "channel": "T4",
+   "lo": -40,
+   "hi": 80,
+   "line": 227
+  },
+  {
+   "file": "m119v2_model.py",
+   "channel": "T_eng_coolant",
+   "lo": -40,
+   "hi": 130,
+   "line": 223
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "T1",
+   "lo": -40,
+   "hi": 80,
+   "line": 45
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "T2",
+   "lo": -40,
+   "hi": 80,
+   "line": 45
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "T3",
+   "lo": -40,
+   "hi": 80,
+   "line": 45
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "T4",
+   "lo": -40,
+   "hi": 80,
+   "line": 45
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "T_intake",
+   "lo": -40,
+   "hi": 80,
+   "line": 46
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "T_coolant",
+   "lo": -40,
+   "hi": 150,
+   "line": 46
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "T_motor",
+   "lo": -40,
+   "hi": 180,
+   "line": 46
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "T_oil",
+   "lo": -40,
+   "hi": 160,
+   "line": 47
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "T_eng_coolant",
+   "lo": -40,
+   "hi": 130,
+   "line": 47
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "speed",
+   "lo": 0,
+   "hi": 260,
+   "line": 48
+  },
+  {
+   "file": "raw_temp_pass.py",
+   "channel": "speed_obd",
+   "lo": 0,
+   "hi": 260,
+   "line": 48
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "I",
+   "lo": -900,
+   "hi": 900,
+   "line": 92
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "V",
+   "lo": 200,
+   "hi": 450,
+   "line": 92
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "T1",
+   "lo": -40,
+   "hi": 130,
+   "line": 94
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "T2",
+   "lo": -40,
+   "hi": 130,
+   "line": 94
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "T3",
+   "lo": -40,
+   "hi": 130,
+   "line": 94
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "T4",
+   "lo": -40,
+   "hi": 130,
+   "line": 94
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "T_intake",
+   "lo": -40,
+   "hi": 130,
+   "line": 94
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "T_coolant",
+   "lo": -40,
+   "hi": 130,
+   "line": 94
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "T_motor",
+   "lo": -40,
+   "hi": 130,
+   "line": 94
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "T_eng_coolant",
+   "lo": -40,
+   "hi": 130,
+   "line": 94
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "speed",
+   "lo": 0,
+   "hi": 260,
+   "line": 95
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "eng_rpm",
+   "lo": 0,
+   "hi": 9000,
+   "line": 95
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "Vcell_max",
+   "lo": 2,
+   "hi": 5,
+   "line": 95
+  },
+  {
+   "file": "tools/scenario_frame.py",
+   "channel": "Vcell_min",
+   "lo": 2,
+   "hi": 5,
+   "line": 95
+  },
+  {
+   "file": "tools/m902_warmup_factors.py",
+   "channel": "V",
+   "lo": 150,
+   "hi": 500,
+   "line": 73
+  },
+  {
+   "file": "tools/m902_warmup_factors.py",
+   "channel": "T_eng_coolant",
+   "lo": -40,
+   "hi": 150,
+   "line": 73
+  },
+  {
+   "file": "tools/m902_warmup_factors.py",
+   "channel": "eng_rpm",
+   "lo": 0,
+   "hi": 6500,
+   "line": 73
+  },
+  {
+   "file": "tools/m902_warmup_factors.py",
+   "channel": "T1",
+   "lo": -40,
+   "hi": 80,
+   "line": 74
+  },
+  {
+   "file": "tools/m902_warmup_factors.py",
+   "channel": "T2",
+   "lo": -40,
+   "hi": 80,
+   "line": 74
+  },
+  {
+   "file": "tools/m902_warmup_factors.py",
+   "channel": "T3",
+   "lo": -40,
+   "hi": 80,
+   "line": 74
+  },
+  {
+   "file": "tools/m902_warmup_factors.py",
+   "channel": "T4",
+   "lo": -40,
+   "hi": 80,
+   "line": 74
+  },
+  {
+   "file": "tools/m902_warmup_factors.py",
+   "channel": "speed",
+   "lo": 0,
+   "hi": 250,
+   "line": 76
+  },
+  {
+   "file": "tools/m902_warmup_factors.py",
+   "channel": "speed_obd",
+   "lo": 0,
+   "hi": 250,
+   "line": 76
+  },
+  {
+   "file": "tools/m902_warmup_factors.py",
+   "channel": "I",
+   "lo": -500,
+   "hi": 500,
+   "line": 78
+  },
+  {
+   "file": "tools/thermal_provenance.py",
+   "channel": "T_intake",
+   "lo": -40,
+   "hi": 90,
+   "line": 24
+  },
+  {
+   "file": "tools/thermal_provenance.py",
+   "channel": "T_eng_coolant",
+   "lo": -40,
+   "hi": 150,
+   "line": 24
+  },
+  {
+   "file": "tools/thermal_provenance.py",
+   "channel": "T_coolant",
+   "lo": -40,
+   "hi": 120,
+   "line": 24
+  },
+  {
+   "file": "tools/restart_census.py",
+   "channel": "T1",
+   "lo": -40,
+   "hi": 70,
+   "line": 79
+  },
+  {
+   "file": "tools/restart_census.py",
+   "channel": "T2",
+   "lo": -40,
+   "hi": 70,
+   "line": 79
+  },
+  {
+   "file": "tools/restart_census.py",
+   "channel": "T3",
+   "lo": -40,
+   "hi": 70,
+   "line": 79
+  },
+  {
+   "file": "tools/restart_census.py",
+   "channel": "T4",
+   "lo": -40,
+   "hi": 70,
+   "line": 79
+  },
+  {
+   "file": "tools/restart_census.py",
+   "channel": "T_eng_coolant",
+   "lo": -40,
+   "hi": 150,
+   "line": 79
+  },
+  {
+   "file": "tools/restart_census.py",
+   "channel": "speed",
+   "lo": 0,
+   "hi": 260,
+   "line": 71
+  },
+  {
+   "file": "tools/restart_census.py",
+   "channel": "speed_obd",
+   "lo": 0,
+   "hi": 260,
+   "line": 71
+  },
+  {
+   "file": "tools/step_events.py",
+   "channel": "I",
+   "lo": -900,
+   "hi": 900,
+   "line": 27
+  },
+  {
+   "file": "tools/step_events.py",
+   "channel": "V",
+   "lo": 200,
+   "hi": 450,
+   "line": 28
+  },
+  {
+   "file": "tools/integration_scenarios.py",
+   "channel": "I",
+   "lo": -900,
+   "hi": 900,
+   "line": 105
+  },
+  {
+   "file": "tools/integration_scenarios.py",
+   "channel": "V",
+   "lo": 200,
+   "hi": 450,
+   "line": 106
+  },
+  {
+   "file": "tools/park_two_state.py",
+   "channel": "I",
+   "lo": -900,
+   "hi": 900,
+   "line": 69
+  },
+  {
+   "file": "tools/plausibility_gate.py",
+   "channel": "Vcell_max",
+   "lo": 2.5,
+   "hi": 4.3,
+   "line": 21
+  },
+  {
+   "file": "tools/plausibility_gate.py",
+   "channel": "Vcell_min",
+   "lo": 2.5,
+   "hi": 4.3,
+   "line": 21
+  },
+  {
+   "file": "tools/cell_observability.py",
+   "channel": "V",
+   "lo": 200,
+   "hi": 450,
+   "line": 159
+  }
+ ],
+ "knownDifferences": {
+  "items": [
+   {
+    "file": "tools/scenario_frame.py",
+    "channel": "T1",
+    "readerHi": 130,
+    "tableHi": 90,
+    "samplesInBand": 10
+   },
+   {
+    "file": "tools/scenario_frame.py",
+    "channel": "T2",
+    "readerHi": 130,
+    "tableHi": 90,
+    "samplesInBand": 13
+   },
+   {
+    "file": "tools/scenario_frame.py",
+    "channel": "T3",
+    "readerHi": 130,
+    "tableHi": 90,
+    "samplesInBand": 15
+   },
+   {
+    "file": "tools/scenario_frame.py",
+    "channel": "T4",
+    "readerHi": 130,
+    "tableHi": 90,
+    "samplesInBand": 18
+   },
+   {
+    "file": "tools/scenario_frame.py",
+    "channel": "T_intake",
+    "readerHi": 130,
+    "tableHi": 90,
+    "samplesInBand": 20
+   }
+  ],
+  "effect": "analyses/M943_scenario_effect.json (11 of 17 affected drives change; T_mean by at most 0.03 C, T_max by at most 0.25 C, Arrhenius hours by at most 0.17 %)",
+  "decision": "not routed now (owner delegated 2026-12-22): the difference is immaterial and its fix changes a sidecar and the exposure scenarios block, which a full refresh recomputes anyway; route the temperature masks of scenario_frame through the table at the winter ingestion"
+ }
+}

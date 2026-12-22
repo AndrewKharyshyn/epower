@@ -1,0 +1,471 @@
+{
+ "milestone": "M943",
+ "purpose": "read-only inventory of the bands between each reader's own plausibility limit and the shared table",
+ "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
+ "nDrives": 878,
+ "tableBounds": {
+  "I": [
+   -500.0,
+   500.0
+  ],
+  "V": [
+   200.0,
+   450.0
+  ],
+  "T1": [
+   -40.0,
+   90.0
+  ],
+  "T2": [
+   -40.0,
+   90.0
+  ],
+  "T3": [
+   -40.0,
+   90.0
+  ],
+  "T4": [
+   -40.0,
+   90.0
+  ],
+  "T_intake": [
+   -40.0,
+   90.0
+  ],
+  "T_coolant": [
+   -40.0,
+   200.0
+  ],
+  "T_motor": [
+   -40.0,
+   200.0
+  ],
+  "T_eng_coolant": [
+   -40.0,
+   200.0
+  ],
+  "T_oil": [
+   -40.0,
+   200.0
+  ],
+  "speed": [
+   0.0,
+   180.0
+  ],
+  "speed_obd": [
+   0.0,
+   180.0
+  ],
+  "eng_rpm": [
+   0.0,
+   7000.0
+  ],
+  "Vcell_max": [
+   2.0,
+   5.0
+  ],
+  "Vcell_min": [
+   2.0,
+   5.0
+  ]
+ },
+ "counts": {
+  "I": {
+   "above": {
+    "500": {
+     "samples": 17,
+     "drives": 10
+    },
+    "900": {
+     "samples": 17,
+     "drives": 10
+    },
+    "1000": {
+     "samples": 17,
+     "drives": 10
+    }
+   },
+   "below": {
+    "-500": {
+     "samples": 0,
+     "drives": 0
+    },
+    "-900": {
+     "samples": 0,
+     "drives": 0
+    },
+    "-1000": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 873930
+  },
+  "V": {
+   "above": {
+    "450": {
+     "samples": 7,
+     "drives": 5
+    },
+    "500": {
+     "samples": 7,
+     "drives": 5
+    }
+   },
+   "below": {
+    "200": {
+     "samples": 0,
+     "drives": 0
+    },
+    "150": {
+     "samples": 0,
+     "drives": 0
+    },
+    "100": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 880167
+  },
+  "T1": {
+   "above": {
+    "70": {
+     "samples": 10,
+     "drives": 5
+    },
+    "80": {
+     "samples": 10,
+     "drives": 5
+    },
+    "90": {
+     "samples": 10,
+     "drives": 5
+    },
+    "130": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "-40": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 383960
+  },
+  "T2": {
+   "above": {
+    "70": {
+     "samples": 13,
+     "drives": 8
+    },
+    "80": {
+     "samples": 13,
+     "drives": 8
+    },
+    "90": {
+     "samples": 13,
+     "drives": 8
+    },
+    "130": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "-40": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 377839
+  },
+  "T3": {
+   "above": {
+    "70": {
+     "samples": 15,
+     "drives": 10
+    },
+    "80": {
+     "samples": 15,
+     "drives": 10
+    },
+    "90": {
+     "samples": 15,
+     "drives": 10
+    },
+    "130": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "-40": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 377788
+  },
+  "T4": {
+   "above": {
+    "70": {
+     "samples": 18,
+     "drives": 11
+    },
+    "80": {
+     "samples": 18,
+     "drives": 11
+    },
+    "90": {
+     "samples": 18,
+     "drives": 11
+    },
+    "130": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "-40": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 377785
+  },
+  "T_intake": {
+   "above": {
+    "80": {
+     "samples": 20,
+     "drives": 13
+    },
+    "90": {
+     "samples": 20,
+     "drives": 13
+    },
+    "130": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "-40": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 328632
+  },
+  "T_coolant": {
+   "above": {
+    "120": {
+     "samples": 12,
+     "drives": 5
+    },
+    "130": {
+     "samples": 12,
+     "drives": 5
+    },
+    "150": {
+     "samples": 12,
+     "drives": 5
+    },
+    "200": {
+     "samples": 12,
+     "drives": 5
+    }
+   },
+   "below": {
+    "-40": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 606737
+  },
+  "T_motor": {
+   "above": {
+    "130": {
+     "samples": 0,
+     "drives": 0
+    },
+    "180": {
+     "samples": 0,
+     "drives": 0
+    },
+    "200": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "-40": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 369943
+  },
+  "T_eng_coolant": {
+   "above": {
+    "130": {
+     "samples": 0,
+     "drives": 0
+    },
+    "150": {
+     "samples": 0,
+     "drives": 0
+    },
+    "200": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "-40": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 271610
+  },
+  "T_oil": {
+   "above": {
+    "160": {
+     "samples": 0,
+     "drives": 0
+    },
+    "200": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "-40": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 874460
+  },
+  "speed": {
+   "above": {
+    "180": {
+     "samples": 0,
+     "drives": 0
+    },
+    "250": {
+     "samples": 0,
+     "drives": 0
+    },
+    "260": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "0": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 326885
+  },
+  "speed_obd": {
+   "above": {
+    "180": {
+     "samples": 0,
+     "drives": 0
+    },
+    "250": {
+     "samples": 0,
+     "drives": 0
+    },
+    "260": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "0": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 922298
+  },
+  "eng_rpm": {
+   "above": {
+    "6500": {
+     "samples": 0,
+     "drives": 0
+    },
+    "7000": {
+     "samples": 0,
+     "drives": 0
+    },
+    "9000": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "below": {
+    "0": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 917296
+  },
+  "Vcell_max": {
+   "above": {
+    "4.3": {
+     "samples": 13,
+     "drives": 9
+    },
+    "5.0": {
+     "samples": 13,
+     "drives": 9
+    }
+   },
+   "below": {
+    "2.5": {
+     "samples": 0,
+     "drives": 0
+    },
+    "2.0": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 880130
+  },
+  "Vcell_min": {
+   "above": {
+    "4.3": {
+     "samples": 18,
+     "drives": 10
+    },
+    "5.0": {
+     "samples": 18,
+     "drives": 10
+    }
+   },
+   "below": {
+    "2.5": {
+     "samples": 0,
+     "drives": 0
+    },
+    "2.0": {
+     "samples": 0,
+     "drives": 0
+    }
+   },
+   "nValid": 880079
+  }
+ },
+ "reading": "samples above t = valid samples with value > t; a reader limit hi_r above the table hi_t keeps (above(hi_t) - above(hi_r)) samples the table would drop; a reader limit below the table hi_t drops (above(hi_r) - above(hi_t)) samples the table would keep; lower bounds likewise with below()"
+}
