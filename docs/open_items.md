@@ -53,12 +53,14 @@ Waits for the next ingestion batch (the winter corpus):
 9. [WAITS] Rerun of the warm-up factors (M902 factor attribution, M903 ambient given starting temperature) on the winter corpus (owner 2026-12-14).
 
 Needs an owner decision:
-10. [OPEN] The `heatSoakDelta` stamp-policy ruling: not part of the 2026-12-22 answer; stays open until the owner decides.
+10. [DONE M946 2026-12-22, owner: 'Yes, same rule'] `heatSoakDelta` and `heatSoakGapSensitivity` follow the grade-shares rule (owner 2026-11-24): refreshed at an ingestion where a MyNISSAN cloud export is available, otherwise carried and labelled with their corpus basis (867 pairs, 878-drive master 68d11898, M909). The stale stamp-policy texts in `tools/restamp_ingest.py` were corrected. The refresh itself is a new analysis (the M909 recipe: rebuild `heatsoak_pair_delta.csv` with `tools/heatsoak_delta.py --rebuild`, `heatsoak_gap_payload`, `heatsoak_delta_payload`; spec, blind audit, Director) and an automatic skip-cleanly stage is the open M746-type tooling item shared with the grade shares (see 0.1 item 0b).
 
 Parked on purpose (do not propose): the road-load versus fuel cross-validation M456, the M747 Stage 1 compute.
 Dropped by the owner 2026-12-22: stripping milestone sentences from the Sessions-ledger notes.
 
 ### 0.1 At the winter ingestion (the next ingestion; in this order)
+
+0b. [WAITS, from M946] If a MyNISSAN cloud export is available at the winter ingestion: refresh `heatSoakDelta` and `heatSoakGapSensitivity` together (and `gradeClassShares`) by the M909 recipe as one new analysis, and watch the 6-12 h B/C verdict words (M909 Director follow-up); if there is no export, say in the CHANGELOG entry that they stay carried at their corpus basis.
 0. [WAITS, from M943] `tools/scenario_frame.py` line 94: mask T1-T4, Tbin (battery intake) at the table bound 90 C instead of 130 C (the other temperatures at the table bounds too); the stage `scenario_refresh` recomputes the sidecar and the exposure scenarios block, so the effect (about 0.03 C, 0.25 C, 0.17 %, 11 drives) lands in that run; read the delta and state it in the CHANGELOG entry. Also run the preflight flag `readerLimitBands` on the new raw files (it is part of `python tools/ingest_static_preflight.py`).
 1. [OPEN] Start with skill `ingest-drive` (the SessionStart hook reports new raw CSVs). It needs the driver-recorded ambients (ask Andrii if missing) and the dash ODO (as of the END of the newest drive; do not ask about the date). Flags: `PYTHONUTF8=1 XT_RAW_DIR=$PWD/raw XT_INGEST_LABEL=M### XT_ALLOW_STALE_CARRY=1`. The new days must appear in the session ledgers (`extend_session_ledgers`).
 2. [OPEN] Stage verification. 45 stages are `verified:false` in `tools/ingest_stages.json` as of 2026-12-14 (script-written list below). None has been flipped yet (the flags are still false after the M827 ingestion, checked 2026-12-14): verify each against its spec, then flip. Section 2 item 2 names the original 20; the later ones are the M836 / M842 / M852 additions.
