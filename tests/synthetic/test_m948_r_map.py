@@ -46,7 +46,7 @@ def panel(step=0.0, trend=0.01, seed=7, n_days=150, per_day=5, start_day=0, t_hi
             rows.append({"file": f"{date}_{k}.csv", "date": str(date), "time_start": "12:00:00", "R": np.exp(lnR), "T": T,
                          "soc": rng.uniform(50, 70), "lnrms": rng.normal(3.0, 0.2), "dt": rng.uniform(0.8, 1.4),
                          "bracket": rng.uniform(0.8, 1.4), "month": month, "eligible": True, "ens_ok": True,
-                         "ambient": T - 5.0, "vreg": np.exp(lnR), "vreg_T": T})
+                         "reason": "", "ambient": T - 5.0, "vreg": np.exp(lnR), "vreg_T": T})
     return pd.DataFrame(rows)
 
 
@@ -96,15 +96,19 @@ def test_score_tables_end_to_end(tmp_path=None):
            "support": M.support_limits(dev),
            "coefficients": [float(v) for v in M.wls(X, np.log(dev["R"].to_numpy(float)), M.day_weights(dev["date"]))]}
     new = panel(step=0.08, trend=0.0, seed=23, n_days=60, start_day=300, t_hi=25.0, t_lo=12.0)
-    res = M.score_tables(frz, dev, new, pd.Timestamp("2026-12-30"), final=False)
+    interim = M.score_tables(frz, dev, new, pd.Timestamp("2026-12-30"), final=False)
+    if interim["status"] == "interim, no verdict":
+        assert set(interim["sets"]["primary"]["outcome"]) <= {"nDrives", "nDays", "Dpct"}
+        assert all("outcome" not in o for o in interim["sets"]["primary"]["sensitivities"].values())
+    res = M.score_tables(frz, dev, new, pd.Timestamp("2026-12-30"), final=True)
     prim = res["sets"]["primary"]
-    assert res["status"] == "formal scoring" or res["status"] == "interim, no verdict"
+    assert res["status"] == "formal scoring"
     assert prim["outcome"]["outcome"] == "higher than the frozen map", prim["outcome"]
     assert abs(prim["outcome"]["Dpct"] - 8.3) < 2.0, prim["outcome"]
     assert set(prim["sensitivities"]) == {"S1_noMonth", "S2_packMinusAmbient", "S3_linearT", "S4_spline", "S5_fast", "S5_slow",
                                           "S6_vreg", "S7_allTerms", "S8_weekClusters"}
     assert res["sets"]["secondary"]["outcome"]["outcome"] == "not attainable"
-    early = M.score_tables(frz, dev, new, pd.Timestamp("2028-01-01"), final=False)
+    early = M.score_tables(frz, dev, new, pd.Timestamp("2028-01-01"), final=True)
     assert early["sets"]["primary"]["outcome"]["outcome"] == "not attainable"
 
 

@@ -2,11 +2,11 @@
 """M948 (spec analyses/M948_spec.md Rev 2): frozen resistance-proxy map, scored only on drives after the freeze.
 
   python tools/m948_r_map.py freeze                 # development set: writes M948_dev_drives.csv, M948_freeze.json, M948_dev_result.json
-  python tools/m948_r_map.py score [--final] [--freeze-time ISO]     # later drives: writes analyses/M948_score.json
+  python tools/m948_r_map.py score [--final]                        # later drives: writes analyses/M948_score.json
 
 A roughly 1 s resistance PROXY, never measured resistance. No payload key, no dashboard change.
 """
-import argparse, datetime as dt, hashlib, io, itertools, json, os, subprocess, sys
+import argparse, datetime as dt, hashlib, io, itertools, json, os, subprocess, sys, types
 import numpy as np
 import pandas as pd
 
@@ -458,13 +458,38 @@ def with_dta(df):
 
 # ---------------------------------------------------------------- score
 
-def freeze_time_from_git():
-    r = subprocess.run(["git", "log", "origin/main", "--first-parent", "-m", "--diff-filter=A", "--format=%cI", "--", "analyses/M948_freeze.json"],
-                       cwd=REPO, capture_output=True, text=True, encoding="utf-8", check=True)
-    lines = [x for x in r.stdout.split("\n") if x.strip()]
+def git(*args):
+    return subprocess.run(["git", *args], cwd=REPO, capture_output=True, check=True).stdout
+
+
+def freeze_commit():
+    """(sha, committer time) of the first-parent commit on origin/main that added the freeze (the merge commit)."""
+    out = git("log", "origin/main", "--first-parent", "-m", "--diff-filter=A", "--format=%H %cI", "--", "analyses/M948_freeze.json").decode()
+    lines = [x.split() for x in out.split("\n") if x.count(" ") == 1]
     if not lines:
-        raise SystemExit("M948: the freeze is not on origin/main; pass --freeze-time only for a test")
-    return lines[-1].strip()
+        raise SystemExit("M948: the freeze is not on origin/main; nothing can be scored")
+    return lines[-1][0], lines[-1][1]
+
+
+def use_frozen_modules(commit, hashes):
+    """Replace every changed reader module by its frozen source from the freeze commit (spec s3: scoring uses the frozen code and bounds)."""
+    changed = [f for f, h in hashes.items() if sha_file(os.path.join(REPO, f)) != h]
+    for f in changed:
+        src = git("show", f"{commit}:{f}")
+        if hashlib.sha256(src).hexdigest() != hashes[f]:
+            raise SystemExit(f"M948: the frozen source of {f} cannot be recovered")
+        mod = types.ModuleType("m948_frozen_" + f[:-3])
+        mod.__file__ = os.path.join(REPO, f)
+        exec(compile(src.decode("utf-8"), f, "exec"), mod.__dict__)
+        if f == "sample_bounds.py":
+            globals()["SB"] = mod
+        elif f == "soc_spike.py":
+            globals()["SS"] = mod
+        elif f == "clock_unwrap.py":
+            globals()["unwrap_clock"] = mod.unwrap_clock
+        else:
+            globals()["resolve_raw_any"] = mod.resolve_raw_any
+    return changed
 
 
 def local_naive(iso):
@@ -472,8 +497,17 @@ def local_naive(iso):
     return t.tz_convert("Europe/Kyiv").tz_localize(None) if t.tzinfo else t
 
 
+def apart_months(dev, sc):
+    """Months between the day-weighted mean dates of a development set and a scoring set."""
+    return float(np.average(sc["month"], weights=day_weights(sc["date"])) - np.average(dev["month"], weights=day_weights(dev["date"])))
+
+
+def held_month(d):
+    return float(np.average(d["month"], weights=day_weights(d["date"])))
+
+
 def score_tables(frz, dev_all, new_all, freeze_local, final):
-    """Pure scoring from the frozen development table and the later drives."""
+    """Pure scoring from the frozen development table and the later drives. An interim run returns D only (spec s4: no verdict)."""
     dev = dev_all[dev_all["eligible"]].reset_index(drop=True)
     terms, m0, spl, sup = frz["terms"], frz["heldMonth"], frz["splineBoundaryC"], frz["support"]
     X, _ = design(dev, terms)
@@ -485,67 +519,95 @@ def score_tables(frz, dev_all, new_all, freeze_local, final):
     last = max(new_all["date"]) if len(new_all) else ""
     formal = final or (last >= str(CUTOFF))
     result = {"milestone": "M948", "freezeTimeLocal": str(freeze_local), "status": "formal scoring" if formal else "interim, no verdict", "sets": {}}
+    need = [t for t in terms if t != "iT2"]
+
+    def run(d_dev, sc, t, month, floor=True, **kw):
+        if len(sc) < 2 or sc["date"].nunique() < 2:
+            return {"outcome": "not supported", "nDrives": int(len(sc))}
+        return outcome(score_D(d_dev, sc, t, month, **kw), apart_months(d_dev, sc), floor)
+
     for label, g in groups.items():
         g = g[g["date"] <= str(CUTOFF)]
-        el = g[g["eligible"]].reset_index(drop=True)
+        el = g[g["eligible"].astype(bool)].reset_index(drop=True)
         ok = el[supported(el, sup)].reset_index(drop=True) if len(el) else el
         entry = {"nIngested": int(len(g)), "nEligible": int(len(el)), "nSupported": int(len(ok)),
+                 "exclusions": {str(k): int(v) for k, v in g.loc[~g["eligible"].astype(bool), "reason"].value_counts().items()},
                  "excludedShare": float(1 - len(ok) / len(el)) if len(el) else None}
         result["sets"][label] = entry
         if len(ok) < 2 or ok["date"].nunique() < 2:
             entry["outcome"] = {"outcome": "not attainable", "nDrives": int(len(ok))}
             continue
-        apart = float(ok.groupby("date")["month"].mean().mean()) - m0
-        prim = outcome(score_D(dev, ok, terms, m0), apart)
-        sens = {"S1_noMonth": outcome(score_D(dev, ok, terms, m0, with_month=False), apart),
-                "S3_linearT": outcome(score_D(dev, ok, terms, m0, "linT"), apart),
-                "S4_spline": outcome(score_D(dev, ok, terms, m0, "spline", spl=spl), apart),
-                "S7_allTerms": outcome(score_D(dev, ok, list(OPTIONAL), m0), apart),
-                "S8_weekClusters": outcome(score_D(dev, ok, terms, m0, cluster="week"), apart)}
-        d2, s2 = with_dta(dev), with_dta(ok)
-        sens["S2_packMinusAmbient"] = outcome(score_D(d2, s2, terms + ["dTa"], m0), apart) if len(s2) else {"outcome": "not supported"}
+        prim = run(dev, ok, terms, m0)
+        sens = {"S1_noMonth": run(dev, ok, terms, m0, with_month=False),
+                "S3_linearT": run(dev, ok, terms, m0, temp="linT"),
+                "S4_spline": run(dev, ok, terms, m0, temp="spline", spl=spl),
+                "S7_allTerms": run(dev, ok, list(OPTIONAL), m0),
+                "S8_weekClusters": run(dev, ok, terms, m0, cluster="week")}
+        s2 = with_dta(ok)
+        sens["S2_packMinusAmbient"] = run(with_dta(dev), s2, terms + ["dTa"], m0) if len(s2) else {"outcome": "not supported"}
         for name, fast in (("S5_fast", True), ("S5_slow", False)):
             dv = dev[(dev["dt"] < 1.1) == fast].reset_index(drop=True)
             sv = el[(el["dt"] < 1.1) == fast].reset_index(drop=True)
-            sv = sv[supported(sv, support_limits(dv))].reset_index(drop=True) if len(dv) >= 30 and len(sv) else sv.iloc[0:0]
-            sens[name] = outcome(score_D(dv, sv, terms, float(np.average(dv["month"], weights=day_weights(dv["date"])))), apart) if len(sv) >= 2 else {"outcome": "not supported"}
+            if len(dv) >= 30 and len(sv):
+                sv = sv[supported(sv, support_limits(dv))].reset_index(drop=True)
+                sens[name] = run(dv, sv, terms, held_month(dv))
+            else:
+                sens[name] = {"outcome": "not supported"}
         vd, vs = vreg_frame(dev_all), vreg_frame(g)
-        vs = vs[(np.floor(vs["T"] / 5.0) * 5).isin(sup["cells"])]
-        vd = vd.dropna(subset=[t for t in terms if t != "iT2"]).reset_index(drop=True)
-        vs = vs.dropna(subset=[t for t in terms if t != "iT2"]).reset_index(drop=True)
-        sens["S6_vreg"] = outcome(score_D(vd, vs, terms, m0), apart) if len(vs) >= 2 else {"outcome": "not supported"}
+        vd = vd.dropna(subset=need).reset_index(drop=True)
+        vs = vs.dropna(subset=need)
+        vs = vs[supported(vs, sup)].reset_index(drop=True) if len(vs) else vs
+        sens["S6_vreg"] = run(vd, vs, terms, held_month(vd))
         if any(sens[k].get("outcome") != prim["outcome"] for k in ("S1_noMonth", "S7_allTerms")):
             prim["qualification"] = "depends on the model form"
         cells = (np.floor(ok["T"] / 5.0) * 5).astype(int)
         Xs, _ = design(ok, terms, month=m0)
         resid = np.log(ok["R"].to_numpy(float)) - Xs @ beta
-        entry.update(outcome=prim, sensitivities=sens,
-                     byCell={int(c): {"n": int((cells == c).sum()), "meanResidualPct": pct(resid[(cells == c).to_numpy()].mean())} for c in sorted(set(cells))})
+        by_cell = {}
+        for c in sorted(set(cells)):
+            sel = (cells == c).to_numpy()
+            by_cell[int(c)] = {"n": int(sel.sum()), "meanResidualPct": pct(np.average(resid[sel], weights=day_weights(ok["date"][sel])))}
+        entry.update(outcome=prim, sensitivities=sens, byCell=by_cell)
+        if not formal:
+            keep = ("nDrives", "nDays", "Dpct")
+            entry["outcome"] = {k: v for k, v in prim.items() if k in keep}
+            entry["sensitivities"] = {n: {k: v for k, v in o.items() if k in keep} for n, o in sens.items()}
     return result
 
 
-def score(final, freeze_time):
+def score(final):
+    target = os.path.join(OUT, "M948_score.json")
+    if os.path.exists(target):
+        with open(target, encoding="utf-8") as f:
+            if json.load(f).get("status") == "formal scoring":
+                raise SystemExit("M948: the formal scoring has been run; it is scored once")
     with open(os.path.join(OUT, "M948_freeze.json"), encoding="utf-8") as f:
         frz = json.load(f)
+    commit, when = freeze_commit()
+    if sha_file(os.path.abspath(__file__)) != frz["scriptSha256"]:
+        raise SystemExit(f"M948: this script differs from the frozen one; run the version of commit {commit}")
     csv = os.path.join(REPO, frz["devDrivesCsv"])
     if sha_file(csv) != frz["devDrivesCsvSha256"]:
         raise SystemExit("M948: the frozen development table has changed")
     dev_all = pd.read_csv(csv, encoding="utf-8", dtype={"date": str, "time_start": str, "file": str}, keep_default_na=True)
-    changed = [f for f, h in frz["modules"].items() if sha_file(os.path.join(REPO, f)) != h]
     recomputed = None
-    if changed:
+    changed = [f for f, h in frz["modules"].items() if sha_file(os.path.join(REPO, f)) != h]
+    if changed:                                   # report what the CURRENT modules would give on the development drives, then score with the frozen ones
         now = extract(list(dev_all["file"]))
         a, b = dev_all.set_index("file"), now.set_index("file")
         rel = ((b["R"] - a["R"]).abs() / a["R"])
         recomputed = {"modulesChanged": changed, "nDrivesRdiffersOver0p5pct": int((rel > 0.005).sum()),
-                      "eligibilityChanged": int((a["eligible"] != b["eligible"]).sum()), "note": "the frozen version stays primary"}
+                      "eligibilityChanged": int((a["eligible"] != b["eligible"]).sum()), "note": "scored with the frozen modules"}
+        use_frozen_modules(commit, frz["modules"])
     m = master_table()
     new = extract([f for f in m["file"] if f not in set(dev_all["file"])])
-    when = local_naive(freeze_time or freeze_time_from_git())
-    res = score_tables(frz, dev_all, new, when, final)
-    res["moduleRecheck"] = recomputed
-    res["masterMd5"] = md5_file(os.path.join(REPO, "drive_master.csv"))
-    write_json(os.path.join(OUT, "M948_score.json"), res)
+    missing = int((new["reason"] == "raw_missing").sum()) if len(new) else 0
+    if missing:
+        raise SystemExit(f"M948: {missing} later drives have no raw file; nothing is scored")
+    res = score_tables(frz, dev_all, new, local_naive(when), final)
+    res.update(freezeCommit=commit, moduleRecheck=recomputed, masterMd5=md5_file(os.path.join(REPO, "drive_master.csv")),
+               manualCheck="spec s8: confirm that the logger's current and voltage PID definitions and polling profile are unchanged")
+    write_json(target, res)
     print(json.dumps({"status": res["status"], "sets": {k: v.get("outcome") for k, v in res["sets"].items()}}))
 
 
@@ -553,7 +615,6 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["freeze", "score"])
     ap.add_argument("--final", action="store_true")
-    ap.add_argument("--freeze-time")
     a = ap.parse_args(argv)
     if a.mode == "freeze":
         if os.path.exists(os.path.join(OUT, "M948_freeze.json")) and subprocess.run(
@@ -561,7 +622,7 @@ def main(argv=None):
             raise SystemExit("M948: already frozen on main; a refit is a new version")
         freeze()
     else:
-        score(a.final, a.freeze_time)
+        score(a.final)
 
 
 if __name__ == "__main__":
