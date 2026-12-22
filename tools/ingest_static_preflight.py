@@ -268,6 +268,46 @@ def scan_new_raw_soc(root, files=None, read_soc=None):
     return out
 
 
+def scan_new_raw_limit_bands(root, files=None, read_cols=None):
+    """M943 (spec analyses/M943_spec.md): FLAG-ONLY scan of the raw files not yet in raw_manifest.json for samples on which a raw reader's OWN plausibility limit (tools/reader_limits.json) and the shared
+    table (sample_bounds.py) disagree. On the 878 drives of the M939 master the bands are empty (analyses/M943_inventory.json); a flag means a reader would now keep or drop a sample the table does
+    the opposite with, so the reader limit must be read (and the registry or the reader changed) before the ingestion's sidecars are trusted. Informational: never part of "ok", never repairs, never writes.
+    files / read_cols are injectable for tests; a scan that cannot run is reported as a flag, not a failure."""
+    out = []
+    try:
+        sys.path.insert(0, root)
+        sys.path.insert(0, os.path.join(root, "tools"))
+        import numpy as np
+        import reader_limits as RL
+        import sample_bounds as SB
+        chans = sorted({e["channel"] for e in RL.load(os.path.join(root, "tools", "reader_limits.json"))["limits"]})
+        if files is None:
+            import new_raw_files as NRF
+            raw = os.environ.get("XT_RAW_DIR") or os.path.join(root, "raw")
+            files = [os.path.join(raw, f) for f in NRF.new_files(raw, os.path.join(root, "raw_manifest.json"))]
+        if read_cols is None:
+            import pandas as pd
+            import compute_drive_summary_v6 as v6
+
+            def read_cols(path):
+                df = pd.read_csv(path, low_memory=False, encoding="utf-8", encoding_errors="replace")
+                df = df.rename(columns={k: v for k, v in v6.COL_MAP.items() if k in df.columns})
+                return {c: pd.to_numeric(df[c], errors="coerce").to_numpy(float) for c in chans if c in df.columns}
+        reg = RL.load(os.path.join(root, "tools", "reader_limits.json"))
+        for f in files:
+            cols = read_cols(f)
+            for c, v in cols.items():
+                if c not in SB.BOUNDS:
+                    continue
+                bad = RL.band_counts(c, np.asarray(v, dtype=float), reg)
+                if bad:
+                    out.append({"file": os.path.basename(f), "channel": c, "readersDisagreeingWithTheTable": bad,
+                                "rule": "a reader's own plausibility limit and sample_bounds.py disagree on these samples (flag only; see tools/reader_limits.py)"})
+    except Exception as ex:
+        out.append({"file": None, "scanError": repr(ex)})
+    return out
+
+
 def run(root):
     out = {"checks": [], "notPrerunnable": NOT_PRERUNNABLE}
     n_new = 0
@@ -291,7 +331,7 @@ def run(root):
         _a = ["check could not run: %r" % (ex,)]
     out["checks"].append({"name": "ci_anchor", "ok": not _a, "problems": _a})
     out["reminders"] = reminders(n_new)
-    out["flags"] = {"socRange": scan_new_raw_soc(root) if n_new else []}   # informational only, never part of "ok" (M929b)
+    out["flags"] = {"socRange": scan_new_raw_soc(root) if n_new else [], "readerLimitBands": scan_new_raw_limit_bands(root) if n_new else []}   # informational only, never part of "ok" (M929b, M943)
     out["nNewRawFiles"] = n_new
     out["ok"] = all(c["ok"] for c in out["checks"])
     return out
@@ -313,6 +353,8 @@ def main():
         for r in res.get("reminders", []):
             print("  note: " + r)
         for fl in res.get("flags", {}).get("socRange", []):
+            print("  flag: " + json.dumps(fl, ensure_ascii=False))
+        for fl in res.get("flags", {}).get("readerLimitBands", []):
             print("  flag: " + json.dumps(fl, ensure_ascii=False))
         print("new raw files: %d; not decidable before the run: %s" % (res["nNewRawFiles"], ", ".join(res["notPrerunnable"])))
     sys.exit(0 if res["ok"] else 1)
