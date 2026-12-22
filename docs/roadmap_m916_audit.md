@@ -179,6 +179,7 @@ Proposed milestone (id from the CHANGELOG head; type: new analysis; spec, Direct
 5. Known-answer checks: every record that excludes a drive today is listed with its old and new winner; a record whose winner changes goes to the Director; no record may report a value above its bound.
 6. Language: "quarantined at the source as an out-of-range sample", never "corrected"; update the capped-records disclosure text and `recordsContract`; add the old wording to `language_gate.py`.
 Dependencies: M919 merged (soc_spike pattern, data_health `range_excluded` block); independent of M923-M928.
+Status (2026-12-22): DONE as M939 (shared table `sample_bounds.py`; engine load re-derived for 10 drives; Records disclose counts). The remaining raw readers are a follow-up (`docs/open_items.md` 0.0b item 1).
 
 ## 6. Deferred, waiting or declined
 

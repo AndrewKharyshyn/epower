@@ -21,10 +21,10 @@ WORK = os.environ.get("XT_WORK") or (_HERE if os.path.exists(os.path.join(_HERE,
 
 # metric-prefix -> (column, cap, direction, unit, note-on-the-channel)
 CAPPED = [
-    ("Peak engine load", "eng_load_abs_max", 300, "max", "%",
+    ("Peak engine load", "eng_load_abs_max", None, "max", "%",
      "OBD Absolute Engine Load PID; values above the cap are sensor/PID artefacts"),
-    ("Peak motor torque", "target_torque_max", 400, "max", "Nm", "target-torque channel"),
-    ("Max speed", "speed_max", 200, "max", "km/h", "vehicle speed"),
+    ("Peak motor torque", "target_torque_max", None, "max", "Nm", "target-torque channel"),
+    ("Max speed", "speed_max", None, "max", "km/h", "vehicle speed"),
     ("Battery temp (pack mean)", "T_pack_mean_max", 80, "max", "C", "pack-mean temperature"),
     ("Engine coolant peak", "T_eng_coolant_max", 120, "max", "C", "engine coolant"),
     ("HV coolant peak", "T_coolant_max", 120, "max", "C", "VCM/HV coolant loop"),
@@ -32,15 +32,18 @@ CAPPED = [
     ("Oil temperature peak", "T_oil_max", 150, "max", "C", "oil temperature"),
     ("Peak discharge current", "peak_I_discharge", 300, "max", "A", "discharge current"),
     ("Peak discharge power", "peak_discharge_kw", 150, "max", "kW", "discharge power"),
-    ("Max engine speed", "eng_rpm_max", 7000, "max", "rpm", "engine rpm"),
-    ("Peak boost", "boost_max", 3.0, "max", "bar", "boost pressure"),
-    ("Peak intake manifold pressure", "map_kpa_max", 400, "max", "kPa", "manifold absolute pressure"),
+    ("Max engine speed", "eng_rpm_max", None, "max", "rpm", "engine rpm"),
+    ("Peak boost", "boost_max", None, "max", "bar", "boost pressure"),
+    ("Peak intake manifold pressure", "map_kpa_max", None, "max", "kPa", "manifold absolute pressure"),
     ("Battery intake air temperature max", "T_intake", 80, "max", "C", "intake-air temperature"),
     ("Largest single-drive throughput", "gross_throughput_kwh", 100, "max", "kWh", "per-drive gross throughput"),
     ("Maximum SoC", "soc_max", 100, "max", "%", "state of charge"),
     ("Deepest 80-120", "soc_band", 100, "max", "%", "engine-on discharge band share"),
     ("Highest moving-average speed", "speed_mean_moving", 200, "max", "km/h", "moving-average speed"),
 ]
+# M939: CAPPED rows with cap None have NO whole-drive cap: the channel is quarantined sample by sample at the source (sample_bounds.py); column -> channel of the shared table
+SAMPLE_CHANNEL = {"eng_load_abs_max": "eng_load_abs", "target_torque_max": "target_torque", "speed_max": "speed", "eng_rpm_max": "eng_rpm", "boost_max": "boost", "map_kpa_max": "map_kpa"}
+PID_CEILING = {"map_kpa_max": 255}      # a one-byte PID cannot report above this: a value at the ceiling may be clipped
 # additional minimum-support / eligibility notes for pooled or gated records
 SUPPORT = {
     "Longest contiguous 130+": "contiguous run of net discharge above 130 km/h from the per-drive run column; capped timeline steps are summed across log gaps (gaps are not broken), so it can overstate a run; 0 s reported as unavailable",
@@ -75,8 +78,34 @@ def _soc_quarantine_leaf():
         return {"status": "not available: data_health.json soc_spike block missing"}
 
 
+def _sample_quarantine_leaf(channel):
+    """M939: counts of samples quarantined at the source for one channel, read from the script-written data_health.json (sample_quarantine block)."""
+    import hashlib
+    import sample_bounds as SB
+    p = os.path.join(WORK, "data_health.json")
+    try:
+        with open(p, "rb") as f:
+            raw = f.read()
+        blk = json.loads(raw.decode("utf-8"))["sample_quarantine"]["channels"].get(channel) or {}
+        b = SB.BOUNDS[channel]
+        return {"nSamples": int(blk.get("nSamples", 0)), "nDrives": int(blk.get("nDrives", 0)), "maxValue": blk.get("maxValue"), "minValue": blk.get("minValue"),
+                "reasons": blk.get("reasons", {}), "bound": [b["lo"], b["hi"]], "unit": b["unit"], "kind": b["kind"],
+                "boundsTableSha256": SB.table_sha256(), "source": "data_health.json sample_quarantine", "dataHealthSha256": hashlib.sha256(raw).hexdigest()}
+    except (OSError, ValueError, KeyError):
+        return {"status": "not available: data_health.json sample_quarantine block missing"}
+
+
 def _cap_disclosure(dm, col, cap, direction, unit, chan_note):
     s = dm[col].dropna()
+    if cap is None:          # M939: no whole-drive cap; the sample-level bound is the rule
+        ext = float(s.max()) if direction == "max" else float(s.min())
+        d = {"eligibilityRule": f"no whole-drive cap: samples of {chan_note} outside the plausible range are quarantined at the source as out-of-range samples, one sample at a time (sample_bounds.py, M939); the drive stays in the record",
+             "column": col, "cap": None, "nNonNull": int(len(s)), "excludedByCap": 0, "keptExtremum": round(ext, 3),
+             "quarantinedAtSource": _sample_quarantine_leaf(SAMPLE_CHANNEL[col])}
+        if col in PID_CEILING:
+            d["atPidCeiling"] = {"ceiling": PID_CEILING[col], "nDrivesAtCeiling": int((s >= PID_CEILING[col]).sum()),
+                                 "reading": "a one-byte PID cannot report above its ceiling: a value at the ceiling may be clipped, so the extremum is a lower bound of the true peak"}
+        return d
     if direction == "max":
         n_ex = int((s > cap).sum())
         kept = s[s <= cap]
@@ -142,11 +171,15 @@ def apply(arr, dm):
                 import hashlib as _hl
                 _te = pd.read_csv(_te_p)
                 if "intake_max_raw" in _te.columns:
-                    disc = _cap_disclosure(_te, "intake_max_raw", 80, "max", "C", "intake-air temperature (native samples, battery_temp_extremes.csv)")
+                    # M939: no whole-drive cap; the native samples are quarantined one by one (range -40..90 C and the not-available code -100, sample_bounds.py)
+                    _nn = _te["intake_max"].dropna()
+                    disc = {"eligibilityRule": "no whole-drive cap: intake-air samples outside the plausible range are quarantined at the source as out-of-range samples, one sample at a time (sample_bounds.py, M939); the drive stays in the record",
+                            "column": "intake_max", "cap": None, "nNonNull": int(len(_nn)), "excludedByCap": 0, "keptExtremum": round(float(_nn.max()), 3),
+                            "rawExtremum": round(float(_te["intake_max_raw"].max()), 3), "quarantinedAtSource": _sample_quarantine_leaf("T_intake")}
                     disc["sidecar"] = "battery_temp_extremes.csv"
                     _bad = set(dm.loc[dm.ens_invalid.astype(str).str.lower().eq("true") | dm.ens_outlier_v2.astype(str).str.lower().eq("true"), "file"])
                     disc["nNonNullCanonicalClean"] = int(_te[~_te.file.isin(_bad)]["intake_max_raw"].notna().sum())
-                    disc["capAppliesTo"] = "each drive's native maximum: a drive whose maximum exceeds the cap is excluded whole"
+                    disc["appliesTo"] = "each native sample: a sample outside the plausible range is set to missing; the drive's other samples count"
                     disc["sidecarSha256"] = _hl.sha256(open(_te_p, "rb").read()).hexdigest()
         for prefix, col, cap, direction, unit, chan_note in CAPPED:
             if disc is not None:
@@ -193,7 +226,7 @@ if __name__ == "__main__":
     p = os.path.join(WORK, "summary_arrays.json")
     arr = json.load(open(p, encoding="utf-8"))
     arr = apply(arr, dm)
-    json.dump(arr, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(arr, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)      # M939: LF, as the splice and the payload writers
     flagged = [(r["metric"], r["disclosure"]["excludedByCap"], r["disclosure"].get("rawExtremum"))
                for r in arr["records"] if r.get("disclosure", {}).get("excludedByCap", 0) > 0]
     print("records:", len(arr["records"]), "| with disclosure:", sum("disclosure" in r for r in arr["records"]))

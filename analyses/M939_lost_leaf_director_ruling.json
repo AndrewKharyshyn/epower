@@ -1,0 +1,25 @@
+{
+ "milestone": "M939",
+ "date": "2026-12-21",
+ "role": "research-director (subagent, Opus), decision review of the main session brief",
+ "decision": "accept (conditional)",
+ "lost_leaf_ruling": "records/15 rawExtremum and excludedNote, and records/6 excludedNote and capAppliesTo, may vanish. The out-of-range samples behind the cap exclusions are now quarantined at the source and counted in quarantinedAtSource. No drive is excluded and value and winner are unchanged. Valid only for master 9a77e3e105f98f5d389be104f2c580a1, the bounds table sha 7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a and the data_health counts in the ack; any change voids it.",
+ "q5": "confirmed: keep the sample at 255 (continuous tail up to 255; consistent with boost 1.56 bar); bound 0..255 labelled PID range; atPidCeiling disclosed",
+ "q4": "freezing the ML16 scores of the 10 drives is acceptable and must be disclosed; if an ML16 input derives from eng_load_abs, say those 10 scores were computed on contaminated inputs and attribute the change to the refit / clean-room item",
+ "conditions": [
+  "C1: audit addendum with the 13 intake-air drives' retained maximum, the sidecar diff and an explicit verdict",
+  "C2: commit the reader inventory (routed or out of scope, with reason)",
+  "C3: script check whether any flagged coolant/oil reading sets a warm-up (M902/M903) start value or a minimum record; disclose any that do",
+  "C4: CHANGELOG states the intake-cap deviation (the 80 C cap is gone, the 90 C bound is looser; no effect today) plus the forward rule: a retained intake maximum in (80, 90] C escalates to the Director before it can set the record"
+ ],
+ "language": [
+  "quarantined at the source as an out-of-range sample; never corrected",
+  "engine load 300 %: a policy limit",
+  "MAP: reached the PID ceiling (255 kPa is a lower bound of the true peak)",
+  "ML16 of the 10 drives: frozen (restored from the published master), not refitted"
+ ],
+ "followUps": [
+  "ask Andrii whether to open a separate co-occurrence / context analysis for the 14 coolant/oil flags (all in 12 drives that also carry the I / V / T artefact bursts; repeated -36 / -28 values suggest one mechanism); flag-only stays"
+ ],
+ "needs_andrii_signoff": false
+}

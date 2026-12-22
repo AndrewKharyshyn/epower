@@ -2,7 +2,7 @@
  "stage": "cloud_auxiliary",
  "spec": "analyses/M746_spec.md Rev 5",
  "verified": false,
- "startedAt": "2026-12-20T08:45:38+0200",
+ "startedAt": "2026-12-22T12:30:02+0200",
  "tools": {
   "import": {
    "status": "skipped_no_new_input"
@@ -11,6 +11,9 @@
    "status": "skipped_no_store"
   },
   "clock_offset": {
+   "status": "skipped_no_store"
+  },
+  "signal_lookup": {
    "status": "skipped_no_store"
   },
   "tyre": {
@@ -29,9 +32,9 @@
    "status": "skipped_no_store"
   }
  },
- "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
  "integrity": {
   "protectedUnchanged": true
  },
- "finishedAt": "2026-12-20T08:45:51+0200"
+ "finishedAt": "2026-12-22T12:30:14+0200"
 }

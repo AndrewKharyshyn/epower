@@ -1,0 +1,47 @@
+{
+ "ruling": "analyses/M939_ack_director_ruling.json",
+ "supersedes": "analyses/M930c_gtr_flip_ack.json",
+ "alsoCites": [
+  "analyses/M919_gtr_director_ruling.json",
+  "analyses/M908_gtr_director_ruling.json"
+ ],
+ "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+ "previousDriveMasterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "sensitivityAxesSha256": "15c96a1239f3c8dfa798ab85adfab9119f5f67b87c0a5e5508daf29cb78f7d0b",
+ "acknowledged": [
+  {
+   "axis": "BASE (central)",
+   "fgen": 0.507
+  },
+  {
+   "axis": "BSFC optimistic (-6%)",
+   "fgen": 0.527
+  },
+  {
+   "axis": "η_gen high (0.97)",
+   "fgen": 0.515
+  },
+  {
+   "axis": "P_aux high (1.2kW)",
+   "fgen": 0.528
+  },
+  {
+   "axis": "cold penalty OFF",
+   "fgen": 0.531
+  },
+  {
+   "axis": "OPT band wide (1750-2250)",
+   "fgen": 0.508
+  }
+ ],
+ "masterDifference": {
+  "columns": [
+   "eng_load_abs_max",
+   "eng_load_abs_mean",
+   "eng_load_abs_p95"
+  ],
+  "rows": 10
+ },
+ "ownerDecision": "none: no Andrii approval implied or required",
+ "note": "acknowledgement re-bound to the M939 master (content unchanged; master differs only in engine-load columns of 10 rows); written by tools/m939_rebind_acks.py from the live stop record"
+}

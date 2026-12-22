@@ -1,0 +1,49 @@
+{
+ "ruling": "analyses/M939_lost_leaf_director_ruling.json",
+ "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+ "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
+ "cause": {
+  "source": "data_health.json sample_quarantine.channels",
+  "eng_load_abs": {
+   "nSamples": 13,
+   "nDrives": 10,
+   "maxValue": 1712.549,
+   "reasons": {
+    "above_range": 13
+   },
+   "bound": [
+    0.0,
+    300.0
+   ]
+  },
+  "T_intake": {
+   "nSamples": 29054,
+   "nDrives": 354,
+   "maxValue": 107.0,
+   "minValue": -100.0,
+   "reasons": {
+    "above_range": 20,
+    "not_available_code": 29034
+   },
+   "bound": [
+    -40.0,
+    90.0
+   ]
+  }
+ },
+ "leaves": {
+  "records/15/disclosure/rawExtremum": {
+   "previous": 1712.5
+  },
+  "records/15/disclosure/excludedNote": {
+   "previous": "10 drive(s) with eng_load_abs_max up to 1712.5 % excluded as out-of-range artefacts (> 300 % cap); the reported record is the max of the in-range values."
+  },
+  "records/6/disclosure/excludedNote": {
+   "previous": "13 drive(s) with intake_max_raw up to 107.0 C excluded as out-of-range artefacts (> 80 C cap); the reported record is the max of the in-range values."
+  },
+  "records/6/disclosure/capAppliesTo": {
+   "previous": "each drive's native maximum: a drive whose maximum exceeds the cap is excluded whole"
+  }
+ },
+ "note": "written by tools/m939_write_acks.py; exact paths and previous values, valid for this master only"
+}

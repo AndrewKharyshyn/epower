@@ -8,6 +8,8 @@ Checks:
   language_sources   summary_config.json string values and xtrail_summary.jsx strings do not hit a language_gate rule whose scope covers config / jsx (the same A2 rule scopes as semantic_gate.py)
   ack_inputs         every XT_ACK_* variable that names a .json file points to a file that exists and parses, and the ruling it cites (`ruling`) exists
   leaf_guard_rules   analyses/leaf_guard_rules.json parses
+  staging_imports    (M939) every repo-local module imported by the post-step chain of release_check.py (apply_m284_post.sh, cohort_arrays.py) is staged by it (tools/staging_imports_check.py);
+                     a missing one would crash the release gate about 75 minutes into the run
 NOT decidable before the run (listed in the report with the reason, they stay late gates): STAMP_POLICY coverage (depends on which stamps the new corpus makes stale), REQUIRED_BLOCKS and
 leaf_guard diffs (depend on the recomputed arrays), build_html compile and semantic_gate B-D (need the rebuilt payload and dashboard).
 Usage: python tools/ingest_static_preflight.py [--root DIR] [--json]"""
@@ -23,6 +25,11 @@ NOT_PRERUNNABLE = {"stamp_policy_coverage": "depends on which _artifactStamps th
 
 def jload(p):
     return json.load(open(p, encoding="utf-8"))
+
+
+def check_staging_imports(root):
+    import staging_imports_check as SIC
+    return ["%s is imported by %s but is not staged by release_check.py (add it to REQUIRED / TOOLS_REQUIRED)" % (k, ", ".join(v[:3])) for k, v in SIC.check().items()]
 
 
 def check_stage_list(root):
@@ -264,7 +271,7 @@ def scan_new_raw_soc(root, files=None, read_soc=None):
 def run(root):
     out = {"checks": [], "notPrerunnable": NOT_PRERUNNABLE}
     n_new = 0
-    for name, fn in (("stage_list", check_stage_list), ("ambients", check_ambients), ("language_sources", check_language), ("ack_inputs", check_acks), ("leaf_guard_rules", check_leaf_rules)):
+    for name, fn in (("stage_list", check_stage_list), ("ambients", check_ambients), ("language_sources", check_language), ("ack_inputs", check_acks), ("leaf_guard_rules", check_leaf_rules), ("staging_imports", check_staging_imports)):
         try:
             r = fn(root)
             if name == "ambients":

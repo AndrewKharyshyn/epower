@@ -27,7 +27,7 @@ jobs:
       - name: Compile all Python
         run: python -m compileall -q *.py tools
       - name: Import integrity (files present, raw names/rows, master MD5)
-        run: python tools/verify_import.py --quick --expect-master-md5 eb7eeecf78689b4a041193e5feb4f7f6
+        run: python tools/verify_import.py --quick --expect-master-md5 9a77e3e105f98f5d389be104f2c580a1
         env: {XT_RAW_DIR: raw}
       - name: Unit tests (python, shard ${{ matrix.shard }} of 3)
         env: {SHARD: "${{ matrix.shard }}"}   # M904: the shard number is passed through env so the run script holds no expression (GitHub caps one expression at 21000 characters and the whole script counted as one)
@@ -129,6 +129,9 @@ jobs:
           python tests/synthetic/test_m928_generator_feasibility.py
           python tests/synthetic/test_m935_records_cell_spread_wording.py
           python tests/synthetic/test_m936_cold_channel_family.py
+          python tests/synthetic/test_m939_sample_bounds.py
+          python tests/synthetic/test_m939_rebind_acks.py
+          python tests/synthetic/test_staging_imports_check.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
           python tests/synthetic/test_ingest_tooling_m828.py
@@ -583,6 +586,7 @@ jobs:
           node test_m933_glossary_no_revision_tags.js
           node test_m934_bar_labels.js
           node test_m937_loaded_pair_sentence.js
+          node test_m939_quarantine_disclosure.js
           node test_leak_tokens.js
           node test_m805_no_cross_vehicle.js
           node test_common_support_view.js

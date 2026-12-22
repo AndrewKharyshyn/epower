@@ -56,8 +56,9 @@ if os.path.exists(carrier):
         if thin:
             bb, _ = E.emulate(bb, slow, np.random.default_rng(5), factor=1.0)
         return C.analyze_bytes(bb, "synthetic.csv")["gross_discharge_kwh"]
-    ramp, step = (lambda x: 0.5 * x), (lambda x: np.where(x > span / 2, 100.0, 0.0))
-    exact_ramp = 350.0 * 0.5 * span ** 2 / 2.0 / 3.6e6
+    slope = 400.0 / span                                        # M939: the ramp peaks at 400 A, inside the plausible-range bound of the shared table (sample_bounds.py: |I| <= 500 A)
+    ramp, step = (lambda x: slope * x), (lambda x: np.where(x > span / 2, 100.0, 0.0))
+    exact_ramp = 350.0 * slope * span ** 2 / 2.0 / 3.6e6
     exact_step = 350.0 * 100.0 * (span / 2.0) / 3.6e6
     assert abs(run(ramp, False) / exact_ramp - 1.0) < 1e-3, "pipeline integrates a ramp exactly at the native cadence"
     assert abs(run(step, False) / exact_step - 1.0) < 5e-3, "pipeline integrates a step at the native cadence"

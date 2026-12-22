@@ -1376,7 +1376,8 @@ def _records(dm):
     pre-existing rows reproduce byte-identically (value + attribution)."""
     def sane_max(col, cap):
         s = dm[col].dropna()
-        s = s[s <= cap]
+        if cap is not None:          # M939: cap None = the channel is quarantined sample by sample at the source (sample_bounds.py), no whole-drive cap
+            s = s[s <= cap]
         if not len(s):
             return None, None
         idx = s.idxmax()
@@ -1417,9 +1418,9 @@ def _records(dm):
     tpm, tpm_i = sane_max('T_pack_mean_max', 80)
     tec, tec_i = sane_max('T_eng_coolant_max', 120)
     thvc, thvc_i = sane_max('T_coolant_max', 120)   # [VCM] HV coolant loop
-    tq, tq_i = sane_max('target_torque_max', 400)
-    load, load_i = sane_max('eng_load_abs_max', 300)
-    spd, spd_i = sane_max('speed_max', 200)
+    tq, tq_i = sane_max('target_torque_max', None)          # M939: whole-drive cap retired (bound in sample_bounds.py is at least as tight)
+    load, load_i = sane_max('eng_load_abs_max', None)          # M939: whole-drive cap retired (bound in sample_bounds.py is at least as tight)
+    spd, spd_i = sane_max('speed_max', None)          # M939: whole-drive cap retired (bound in sample_bounds.py is at least as tight)
     tmo, tmo_i = sane_max('T_motor_max', 130)
     toil, toil_i = sane_max('T_oil_max', 150)
 
@@ -1491,9 +1492,9 @@ def _records(dm):
     engchg, engchg_i = abs_min('eng_charge_peak_A', 300)
     engchg_c = float(dm.at[engchg_i, 'eng_charge_peak_Crate']) if engchg_i is not None else None
 
-    rpm, rpm_i = sane_max('eng_rpm_max', 7000)
-    boost, boost_i = sane_max('boost_max', 3.0)
-    mapk, mapk_i = sane_max('map_kpa_max', 400)
+    rpm, rpm_i = sane_max('eng_rpm_max', None)          # M939: whole-drive cap retired (bound in sample_bounds.py is at least as tight)
+    boost, boost_i = sane_max('boost_max', None)          # M939: whole-drive cap retired (bound in sample_bounds.py is at least as tight)
+    mapk, mapk_i = sane_max('map_kpa_max', None)          # M939: whole-drive cap retired (bound in sample_bounds.py is at least as tight)
     tin, tin_i = sane_max('T_intake', 80)
 
     dur_i = dm['duration_s'].idxmax() if dm['duration_s'].notna().any() else None
@@ -1616,8 +1617,10 @@ def _records(dm):
          'shaft torque or a verified output ceiling.',
          ('class', 'vmax', 'trip')),
         ('Peak engine load', f"{load:.1f}%" if load is not None else None, load_i,
-         'Highest in-range OBD Absolute Engine Load PID value (can exceed 100% '
-         'under boost; not a rated engine capability). In series '
+         'Highest retained OBD Absolute Engine Load PID value (can exceed 100% '
+         'under boost; not a rated engine capability). Samples above the 300% '
+         'policy limit are quarantined at the source as out-of-range samples; '
+         'the drive stays in the record (counts in the disclosure). In series '
          'hybrid this reflects electrical demand plus pack recharge, not road '
          'load -- the engine is decoupled from the wheels.',
          ('class', 'rpm', 'vmax')),
@@ -1635,7 +1638,9 @@ def _records(dm):
          f"{mapk:.0f} kPa abs" if mapk is not None else None, mapk_i,
          'Highest absolute manifold pressure -- an independent sensor '
          'corroborating the boost channel above (subtract ~100 kPa ambient for '
-         'the gauge-boost equivalent).',
+         'the gauge-boost equivalent).'
+         + (' The PID is one byte and 255 kPa is its ceiling, so a value at 255 '
+            'may be clipped: read it as at least this high.' if (mapk is not None and mapk >= 255) else ''),
          ('class', 'vmax', 'rpm')),
         ('Peak acceleration',
          f"+{dm['accel_max_g'].max():.2f}g / {dm['accel_min_g'].min():.2f}g"

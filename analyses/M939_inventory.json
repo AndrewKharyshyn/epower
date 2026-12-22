@@ -1,0 +1,787 @@
+{
+ "milestone": "M939",
+ "step": "inventory (read-only)",
+ "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+ "nDrives": 878,
+ "channels": {
+  "soc": {
+   "lo": 0.0,
+   "hi": 100.0,
+   "kind": "physical",
+   "builderToday": "range+spike rule (M919)",
+   "note": "approved class A",
+   "nSamples": 904014,
+   "nDrives": 876,
+   "nOutside": 1,
+   "nOutsideDrives": 1,
+   "outsideMin": 103.5,
+   "outsideMax": 103.5,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "2026-12-11_20-57-47.csv",
+     1,
+     103.5
+    ]
+   ]
+  },
+  "I": {
+   "lo": -500.0,
+   "hi": 500.0,
+   "kind": "policy",
+   "builderToday": "|I| < 900",
+   "note": "pack current; no OEM figure; observed legitimate range about -205 to +213 A",
+   "nSamples": 873930,
+   "nDrives": 867,
+   "nOutside": 17,
+   "nOutsideDrives": 10,
+   "outsideMin": 1049.8000000000002,
+   "outsideMax": 1049.9500000000005,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "20260515_222240.csv",
+     2,
+     1049.9500000000005
+    ],
+    [
+     "20260609_132041.csv",
+     1,
+     1049.9500000000005
+    ],
+    [
+     "20260610_094100.csv",
+     4,
+     1049.9500000000005
+    ],
+    [
+     "20260612_142400.csv",
+     1,
+     1049.9500000000005
+    ],
+    [
+     "20260618_124611.csv",
+     1,
+     1049.9500000000005
+    ]
+   ]
+  },
+  "V": {
+   "lo": 200.0,
+   "hi": 450.0,
+   "kind": "existing",
+   "builderToday": "200..450",
+   "note": "pack voltage",
+   "nSamples": 880167,
+   "nDrives": 872,
+   "nOutside": 7,
+   "nOutsideDrives": 5,
+   "outsideMin": 529.96,
+   "outsideMax": 530.19,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "2026-12-11_20-57-47.csv",
+     3,
+     530.19
+    ],
+    [
+     "20260523_113305.csv",
+     1,
+     529.96
+    ],
+    [
+     "20260609_132041.csv",
+     1,
+     529.96
+    ],
+    [
+     "20260610_094100.csv",
+     1,
+     529.96
+    ],
+    [
+     "20260625_122850.csv",
+     1,
+     529.96
+    ]
+   ]
+  },
+  "T1": {
+   "lo": -40.0,
+   "hi": 90.0,
+   "kind": "existing",
+   "builderToday": "-40..90",
+   "note": "BMS temperature sensor",
+   "nSamples": 383960,
+   "nDrives": 871,
+   "nOutside": 10,
+   "nOutsideDrives": 5,
+   "outsideMin": 107.0,
+   "outsideMax": 107.0,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "20260609_132041.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260610_094100.csv",
+     5,
+     107.0
+    ],
+    [
+     "20260612_142400.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260618_124611.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260627_085219.csv",
+     2,
+     107.0
+    ]
+   ]
+  },
+  "T2": {
+   "lo": -40.0,
+   "hi": 90.0,
+   "kind": "existing",
+   "builderToday": "-40..90",
+   "note": "BMS temperature sensor",
+   "nSamples": 377839,
+   "nDrives": 870,
+   "nOutside": 13,
+   "nOutsideDrives": 8,
+   "outsideMin": 107.0,
+   "outsideMax": 107.0,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "20260609_132041.csv",
+     2,
+     107.0
+    ],
+    [
+     "20260610_094100.csv",
+     3,
+     107.0
+    ],
+    [
+     "20260612_142400.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260618_124611.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260627_085219.csv",
+     3,
+     107.0
+    ]
+   ]
+  },
+  "T3": {
+   "lo": -40.0,
+   "hi": 90.0,
+   "kind": "existing",
+   "builderToday": "-40..90",
+   "note": "BMS temperature sensor",
+   "nSamples": 377788,
+   "nDrives": 870,
+   "nOutside": 15,
+   "nOutsideDrives": 10,
+   "outsideMin": 107.0,
+   "outsideMax": 107.0,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "20260609_132041.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260610_094100.csv",
+     5,
+     107.0
+    ],
+    [
+     "20260612_142400.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260618_124611.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260627_085219.csv",
+     2,
+     107.0
+    ]
+   ]
+  },
+  "T4": {
+   "lo": -40.0,
+   "hi": 90.0,
+   "kind": "existing",
+   "builderToday": "-40..90",
+   "note": "BMS temperature sensor",
+   "nSamples": 377785,
+   "nDrives": 870,
+   "nOutside": 18,
+   "nOutsideDrives": 11,
+   "outsideMin": 107.0,
+   "outsideMax": 107.0,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "20260515_191551.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260515_222240.csv",
+     2,
+     107.0
+    ],
+    [
+     "20260609_132041.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260610_094100.csv",
+     4,
+     107.0
+    ],
+    [
+     "20260612_142400.csv",
+     1,
+     107.0
+    ]
+   ]
+  },
+  "T_intake": {
+   "lo": -40.0,
+   "hi": 90.0,
+   "kind": "existing",
+   "builderToday": "-40..90",
+   "note": "intake air; the -100 value is a not-available code",
+   "nSamples": 357666,
+   "nDrives": 611,
+   "nOutside": 29054,
+   "nOutsideDrives": 354,
+   "outsideMin": -100.0,
+   "outsideMax": 107.0,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "20260515_191551.csv",
+     1,
+     107.0
+    ],
+    [
+     "20260515_222240.csv",
+     2,
+     107.0
+    ],
+    [
+     "20260609_132041.csv",
+     2,
+     107.0
+    ],
+    [
+     "20260610_094100.csv",
+     4,
+     107.0
+    ],
+    [
+     "20260611_100510.csv",
+     1,
+     107.0
+    ]
+   ]
+  },
+  "T_coolant": {
+   "lo": -40.0,
+   "hi": 200.0,
+   "kind": "existing",
+   "builderToday": "-40..200",
+   "note": "HV coolant loop",
+   "nSamples": 606737,
+   "nDrives": 872,
+   "nOutside": 12,
+   "nOutsideDrives": 5,
+   "outsideMin": 215.0,
+   "outsideMax": 547.5,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "20260609_132041.csv",
+     1,
+     547.5
+    ],
+    [
+     "20260617_150930.csv",
+     1,
+     547.5
+    ],
+    [
+     "20260618_124611.csv",
+     1,
+     547.5
+    ],
+    [
+     "20260717_103448.csv",
+     1,
+     547.5
+    ],
+    [
+     "20260813_144601.csv",
+     8,
+     547.5
+    ]
+   ]
+  },
+  "T_motor": {
+   "lo": -40.0,
+   "hi": 200.0,
+   "kind": "existing",
+   "builderToday": "-40..200",
+   "note": "traction motor",
+   "nSamples": 369943,
+   "nDrives": 843,
+   "nOutside": 0,
+   "nOutsideDrives": 0,
+   "outsideMin": null,
+   "outsideMax": null,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": []
+  },
+  "T_eng_coolant": {
+   "lo": -40.0,
+   "hi": 200.0,
+   "kind": "existing",
+   "builderToday": "-40..200",
+   "note": "engine coolant",
+   "nSamples": 271610,
+   "nDrives": 871,
+   "nOutside": 0,
+   "nOutsideDrives": 0,
+   "outsideMin": null,
+   "outsideMax": null,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": []
+  },
+  "T_oil": {
+   "lo": -40.0,
+   "hi": 200.0,
+   "kind": "existing",
+   "builderToday": "-40..200",
+   "note": "engine oil",
+   "nSamples": 874460,
+   "nDrives": 867,
+   "nOutside": 0,
+   "nOutsideDrives": 0,
+   "outsideMin": null,
+   "outsideMax": null,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": []
+  },
+  "Vcell_max": {
+   "lo": 2.0,
+   "hi": 5.0,
+   "kind": "existing",
+   "builderToday": "2..5",
+   "note": "cell voltage",
+   "nSamples": 880130,
+   "nDrives": 871,
+   "nOutside": 13,
+   "nOutsideDrives": 9,
+   "outsideMin": 52.996,
+   "outsideMax": 52.997,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "20260523_113305.csv",
+     1,
+     52.997
+    ],
+    [
+     "20260609_132041.csv",
+     1,
+     52.997
+    ],
+    [
+     "20260610_094100.csv",
+     1,
+     52.997
+    ],
+    [
+     "20260611_061120.csv",
+     1,
+     52.997
+    ],
+    [
+     "20260618_124611.csv",
+     1,
+     52.997
+    ]
+   ]
+  },
+  "Vcell_min": {
+   "lo": 2.0,
+   "hi": 5.0,
+   "kind": "existing",
+   "builderToday": "2..5",
+   "note": "cell voltage",
+   "nSamples": 880079,
+   "nDrives": 871,
+   "nOutside": 18,
+   "nOutsideDrives": 10,
+   "outsideMin": 52.996,
+   "outsideMax": 52.998,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": [
+    [
+     "20260515_222240.csv",
+     1,
+     52.998
+    ],
+    [
+     "20260609_132041.csv",
+     1,
+     52.998
+    ],
+    [
+     "20260610_094100.csv",
+     5,
+     52.998
+    ],
+    [
+     "20260611_061120.csv",
+     1,
+     52.998
+    ],
+    [
+     "20260618_124611.csv",
+     1,
+     52.998
+    ]
+   ]
+  },
+  "speed": {
+   "lo": 0.0,
+   "hi": 180.0,
+   "kind": "policy",
+   "builderToday": "0..260",
+   "note": "VCM vehicle speed; owner 2026-12-21: 180 km/h (official limit 170 km/h for the FWD vehicle)",
+   "nSamples": 326885,
+   "nDrives": 231,
+   "nOutside": 0,
+   "nOutsideDrives": 0,
+   "outsideMin": null,
+   "outsideMax": null,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": []
+  },
+  "speed_obd": {
+   "lo": 0.0,
+   "hi": 180.0,
+   "kind": "policy",
+   "builderToday": null,
+   "note": "OBD vehicle speed; owner 2026-12-21: 180 km/h",
+   "nSamples": 922298,
+   "nDrives": 878,
+   "nOutside": 0,
+   "nOutsideDrives": 0,
+   "outsideMin": null,
+   "outsideMax": null,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": []
+  },
+  "eng_rpm": {
+   "lo": 0.0,
+   "hi": 7000.0,
+   "kind": "policy",
+   "builderToday": ">= 0",
+   "note": "engine speed",
+   "nSamples": 917296,
+   "nDrives": 878,
+   "nOutside": 0,
+   "nOutsideDrives": 0,
+   "outsideMin": null,
+   "outsideMax": null,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": []
+  },
+  "boost": {
+   "lo": -1.0,
+   "hi": 3.0,
+   "kind": "policy",
+   "builderToday": null,
+   "note": "boost, bar gauge; -1 is absolute vacuum",
+   "nSamples": 828684,
+   "nDrives": 822,
+   "nOutside": 0,
+   "nOutsideDrives": 0,
+   "outsideMin": null,
+   "outsideMax": null,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": []
+  },
+  "eng_load_abs": {
+   "lo": 0.0,
+   "hi": 300.0,
+   "kind": "policy",
+   "builderToday": null,
+   "note": "OBD absolute engine load, percent; the PID itself allows far larger values",
+   "nSamples": 898911,
+   "nDrives": 867,
+   "nOutside": 13,
+   "nOutsideDrives": 10,
+   "outsideMin": 401.5686274509804,
+   "outsideMax": 1712.549019607843,
+   "outsideNotDroppedToday": 13,
+   "outsideDrivesNotDroppedToday": 10,
+   "worst": [
+    [
+     "20260523_113305.csv",
+     1,
+     1712.549019607843
+    ],
+    [
+     "20260515_222240.csv",
+     2,
+     1319.2156862745098
+    ],
+    [
+     "20260609_132041.csv",
+     1,
+     1204.7058823529412
+    ],
+    [
+     "20260625_122850.csv",
+     1,
+     1204.7058823529412
+    ],
+    [
+     "20260627_085219.csv",
+     3,
+     1204.7058823529412
+    ]
+   ]
+  },
+  "eng_load_calc": {
+   "lo": 0.0,
+   "hi": 100.0,
+   "kind": "physical",
+   "builderToday": null,
+   "note": "calculated engine load, percent",
+   "nSamples": 899881,
+   "nDrives": 873,
+   "nOutside": 0,
+   "nOutsideDrives": 0,
+   "outsideMin": null,
+   "outsideMax": null,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": []
+  },
+  "map_kpa": {
+   "lo": 0.0,
+   "hi": 255.0,
+   "kind": "policy",
+   "builderToday": null,
+   "note": "intake manifold absolute pressure; 255 is the one-byte PID ceiling: kept and flagged at the ceiling, not quarantined",
+   "nSamples": 828684,
+   "nDrives": 822,
+   "nOutside": 0,
+   "nOutsideDrives": 0,
+   "outsideMin": null,
+   "outsideMax": null,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": []
+  },
+  "target_torque": {
+   "lo": -400.0,
+   "hi": 400.0,
+   "kind": "policy",
+   "builderToday": null,
+   "note": "target motor torque",
+   "nSamples": 877423,
+   "nDrives": 872,
+   "nOutside": 0,
+   "nOutsideDrives": 0,
+   "outsideMin": null,
+   "outsideMax": null,
+   "outsideNotDroppedToday": 0,
+   "outsideDrivesNotDroppedToday": 0,
+   "worst": []
+  },
+  "soc_vcm": {
+   "lo": 0.0,
+   "hi": 100.0,
+   "kind": "physical",
+   "builderToday": null,
+   "note": "available charge display, percent",
+   "nSamples": 345065,
+   "nDrives": 236,
+   "nOutside": 7,
+   "nOutsideDrives": 1,
+   "outsideMin": 255.0,
+   "outsideMax": 255.0,
+   "outsideNotDroppedToday": 7,
+   "outsideDrivesNotDroppedToday": 1,
+   "worst": [
+    [
+     "20260813_144601.csv",
+     7,
+     255.0
+    ]
+   ]
+  }
+ },
+ "engineLoadDrives": [
+  {
+   "file": "20260515_222240.csv",
+   "nOutside": 2,
+   "max_old": 1319.2156862745098,
+   "max_new": 194.11764705882356,
+   "mean_old": 21.31115072291543,
+   "mean_new": 19.26288625686495,
+   "p95_old": 71.76470588235294,
+   "p95_new": 71.76470588235294,
+   "master_eng_load_abs_max": 1319.2
+  },
+  {
+   "file": "20260523_113305.csv",
+   "nOutside": 1,
+   "max_old": 1712.549019607843,
+   "max_new": 80.0,
+   "mean_old": 23.81199538638985,
+   "mean_new": 17.580493451993345,
+   "p95_old": 79.6078431372549,
+   "p95_new": 79.6078431372549,
+   "master_eng_load_abs_max": 1712.5
+  },
+  {
+   "file": "20260609_132041.csv",
+   "nOutside": 1,
+   "max_old": 1204.7058823529412,
+   "max_new": 186.2745098039216,
+   "mean_old": 41.81743572908759,
+   "mean_new": 41.41168260744633,
+   "p95_old": 71.76470588235294,
+   "p95_new": 71.76470588235294,
+   "master_eng_load_abs_max": 1204.7
+  },
+  {
+   "file": "20260610_094100.csv",
+   "nOutside": 1,
+   "max_old": 540.3921568627451,
+   "max_new": 163.13725490196077,
+   "mean_old": 34.34551651986096,
+   "mean_new": 34.1712580348944,
+   "p95_old": 71.37254901960785,
+   "p95_new": 71.37254901960785,
+   "master_eng_load_abs_max": 540.4
+  },
+  {
+   "file": "20260617_150930.csv",
+   "nOutside": 1,
+   "max_old": 401.5686274509804,
+   "max_new": 80.7843137254902,
+   "mean_old": 30.357339197361185,
+   "mean_new": 28.614563196170486,
+   "p95_old": 80.3921568627451,
+   "p95_new": 80.3921568627451,
+   "master_eng_load_abs_max": 401.6
+  },
+  {
+   "file": "20260621_124457.csv",
+   "nOutside": 1,
+   "max_old": 401.5686274509804,
+   "max_new": 81.96078431372548,
+   "mean_old": 14.792976573052025,
+   "mean_new": 13.872082166199815,
+   "p95_old": 67.84313725490196,
+   "p95_new": 64.49019607843121,
+   "master_eng_load_abs_max": 401.6
+  },
+  {
+   "file": "20260625_122850.csv",
+   "nOutside": 1,
+   "max_old": 1204.7058823529412,
+   "max_new": 79.6078431372549,
+   "mean_old": 24.107843137254903,
+   "mean_new": 18.175189673859496,
+   "p95_old": 79.2156862745098,
+   "p95_new": 78.86274509803921,
+   "master_eng_load_abs_max": 1204.7
+  },
+  {
+   "file": "20260627_085219.csv",
+   "nOutside": 3,
+   "max_old": 1204.7058823529412,
+   "max_new": 79.6078431372549,
+   "mean_old": 37.22092447087138,
+   "mean_new": 26.909975669099758,
+   "p95_old": 78.43137254901961,
+   "p95_new": 71.37254901960785,
+   "master_eng_load_abs_max": 1204.7
+  },
+  {
+   "file": "20260723_113724.csv",
+   "nOutside": 1,
+   "max_old": 1204.7058823529412,
+   "max_new": 204.7058823529412,
+   "mean_old": 33.05089652969131,
+   "mean_new": 32.7525377352367,
+   "p95_old": 72.54901960784314,
+   "p95_new": 72.54901960784314,
+   "master_eng_load_abs_max": 1204.7
+  },
+  {
+   "file": "20260724_174828.csv",
+   "nOutside": 1,
+   "max_old": 1204.7058823529412,
+   "max_new": 114.50980392156865,
+   "mean_old": 22.860640841702534,
+   "mean_new": 22.28384960621633,
+   "p95_old": 70.58823529411765,
+   "p95_new": 70.58823529411765,
+   "master_eng_load_abs_max": 1204.7
+  }
+ ],
+ "note": "Bounds are PROPOSED (analyses/M939_spec.md section 2) and need the owner's approval; this file counts samples outside them."
+}

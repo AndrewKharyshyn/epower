@@ -1,7 +1,12 @@
 {
- "nPreviousLeaves": 506217,
- "nLost": 0,
- "expectedByRule": {},
+ "nPreviousLeaves": 513856,
+ "nLost": 4,
+ "expectedByRule": {
+  "m939-records-6-disclosure-excludedNote": 1,
+  "m939-records-6-disclosure-capAppliesTo": 1,
+  "m939-records-15-disclosure-rawExtremum": 1,
+  "m939-records-15-disclosure-excludedNote": 1
+ },
  "nUnexpected": 0,
  "unexpected": [],
  "previous": "git:HEAD",
@@ -171,6 +176,10 @@
   "m913-stamp-carried-to-computed-basisNDrives-count",
   "m919-records-soc-rawExtremum",
   "m919-records-soc-excludedNote",
-  "m930c-distance-source-bucket"
+  "m930c-distance-source-bucket",
+  "m939-records-15-disclosure-rawExtremum",
+  "m939-records-15-disclosure-excludedNote",
+  "m939-records-6-disclosure-excludedNote",
+  "m939-records-6-disclosure-capAppliesTo"
  ]
 }

@@ -15430,6 +15430,25 @@ export default function App() {
                   {r.disclosure.rawExtremum!=null?<> Raw pre-cap extremum: {r.disclosure.rawExtremum}.</>:null}
                 </div>
               ):null}
+              {/* M939: samples quarantined at the source (sample_bounds.py); the drive stays, the record is computed from the retained samples. */}
+              {r.disclosure&&r.disclosure.quarantinedAtSource&&r.disclosure.quarantinedAtSource.nSamples>0?(() => {
+                const Q = r.disclosure.quarantinedAtSource;
+                const na = Q.reasons && Q.reasons.not_available_code ? Q.reasons.not_available_code : 0;
+                return (
+                  <div data-record-quarantine={r.metric} data-quarantined-samples={Q.nSamples}
+                    style={{fontSize:9,color:"#94a3b8",lineHeight:1.5,marginTop:2,paddingRight:8}}>
+                    <strong>Quarantined at the source:</strong> {Q.nSamples} out-of-range sample{Q.nSamples===1?"":"s"} in {Q.nDrives} drive{Q.nDrives===1?"":"s"}
+                    {Q.bound?<> (outside {Q.bound[0]} to {Q.bound[1]} {Q.unit}{Q.maxValue!=null?<>; largest {Q.maxValue}</>:null})</>:(Q.maxValue!=null?<> (largest {Q.maxValue})</>:null)}
+                    {na>0?<>; {na} of them are the not-available code</>:null}.
+                    The drive{Q.nDrives===1?"":"s"} stay{Q.nDrives===1?"s":""} in the record, which is computed from the retained samples.
+                  </div>
+                );
+              })():null}
+              {r.disclosure&&r.disclosure.atPidCeiling?(
+                <div data-record-pid-ceiling={r.metric} style={{fontSize:9,color:"#94a3b8",lineHeight:1.5,marginTop:2,paddingRight:8}}>
+                  <strong>At the PID ceiling:</strong> {r.disclosure.atPidCeiling.nDrivesAtCeiling} drive{r.disclosure.atPidCeiling.nDrivesAtCeiling===1?"":"s"} reach{r.disclosure.atPidCeiling.nDrivesAtCeiling===1?"es":""} the one-byte ceiling of {r.disclosure.atPidCeiling.ceiling}; read the extremum as a lower bound of the true peak.
+                </div>
+              ):null}
             </div>
           ))}
           {(() => {
