@@ -1,0 +1,53 @@
+{
+ "monthsOfSlopePerDegC": {
+  "value": 4.37,
+  "formula": "|powerFade.bTMohmPerDegC| / powerFade.slopeMohmPerMoTctrl",
+  "inputs": [
+   -2.868,
+   0.656
+  ]
+ },
+ "approxWindowMonthsForSeMax": {
+  "value": 7.27,
+  "formula": "spanMonths * (se/seMax)^(2/3); assumes uniform sampling, stationary residual dependence, no added season confounding (approximation, not a power analysis)",
+  "inputs": {
+   "spanMonths": 5.1,
+   "se": 0.5574,
+   "seMax": 0.3275
+  }
+ },
+ "slopeVsBound": {
+  "s1Slope": 0.6564,
+  "bound": 0.5439,
+  "note": "a point slope above the bound cannot become 'equivalent' by precision alone"
+ },
+ "oemBoundRecompute": {
+  "value": 0.5439,
+  "formula": "0.75 * baselineMedianMohm / 168 months",
+  "payloadBound": 0.5439
+ },
+ "startRatioAcrossBins": {
+  "min": 4.5,
+  "max": 262.9,
+  "headlineBin": 60.0,
+  "headlineRatio": 262.9,
+  "nBins": 5
+ },
+ "gtrGeneratorExcessKwh100": {
+  "value": 0.85,
+  "formula": "genToTraction + genToBatt - generatorElec"
+ },
+ "regenB6": {
+  "source": "regenCaptureV2Study.cadenceInvariance.decision",
+  "supportedCellsFailing": 14,
+  "nSupportedCells": 21,
+  "blocksStageME": true,
+  "note": "the pre-registered cadence-invariance check B6 (fast-polled drives against their thinned version) FAILED; shown beside the display; the condition (2) of M441 Rev 2.2 is not discharged (M446 Rev 1.1 D1)"
+ },
+ "window": {
+  "spanMonths": 5.1,
+  "nDays": 117,
+  "firstDay": "2026-05-15",
+  "lastDay": "2026-10-17"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "rc": 0,
+ "seconds": 39.3,
+ "stderrTail": "",
+ "files": {
+  "summary_arrays.json": {
+   "bytesEqual": false,
+   "size": [
+    7558942,
+    7912610
+   ],
+   "crlf": [
+    0,
+    353668
+   ],
+   "md5": [
+    "24805364",
+    "8856987e"
+   ],
+   "jsonEqual": true,
+   "reserialisedEqual": {
+    "indent1": false,
+    "firstDiffOffset": 1
+   },
+   "context": [
+    "{\n \"meta\": {\n  \"totalDrives\": 606,\n  \"totalKm\": 10460.8,\n  \"t",
+    "{\r\n \"meta\": {\r\n  \"totalDrives\": 606,\r\n  \"totalKm\": 10460.8,\r\n"
+   ]
+  },
+  "summary_config.json": {
+   "bytesEqual": false,
+   "size": [
+    332565,
+    336883
+   ],
+   "crlf": [
+    0,
+    4318
+   ],
+   "md5": [
+    "c2d2a923",
+    "9c96408d"
+   ],
+   "jsonEqual": true,
+   "reserialisedEqual": {
+    "indent1": false,
+    "firstDiffOffset": 1
+   },
+   "context": [
+    "{\n \"sessionGroups\": [\n  {\n   \"name\": \"May 11–18\",\n   \"phase",
+    "{\r\n \"sessionGroups\": [\r\n  {\r\n   \"name\": \"May 11–18\",\r\n   \"p"
+   ]
+  }
+ }
+}

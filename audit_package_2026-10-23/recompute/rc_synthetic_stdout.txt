@@ -1,0 +1,322 @@
+compute_drive_summary_v6.py loaded OK
+{
+"T1_constant_known_answer": {
+"expected_kwh": 3.5989999999999998,
+"expected_ah": 9.997222222222222,
+"prod": {
+"gross_discharge_kwh": 3.599,
+"gross_charge_kwh": 0.0,
+"gross_throughput_kwh": 3.599,
+"net_draw_kwh": 3.599,
+"n_sign_crossings": 0,
+"integr_time_h": 0.9997,
+"duration_s": 3599.0,
+"energy_null_reason": null
+},
+"prodAh": {
+"ah_discharge": 9.997222222222222,
+"ah_charge": 0.0,
+"reason": null
+},
+"rc": {
+"gross_discharge_kwh": 3.5990000000000015,
+"gross_charge_kwh": 0.0,
+"gross_throughput_kwh": 3.5990000000000015,
+"net_draw_kwh": 3.5990000000000015,
+"n_sign_crossings": 0,
+"integr_time_h": 0.9997222222222222,
+"duration_s": 3599.0,
+"ah_discharge": 9.99722222222222,
+"ah_charge": 0.0
+},
+"pass_prod": true,
+"pass_rc": true
+},
+"T2_zero_crossing_known_answer": {
+"expected_discharge_kwh": 0.0006944444444444445,
+"expected_charge_kwh": 0.0034722222222222225,
+"prod": {
+"gross_discharge_kwh": 0.0007,
+"gross_charge_kwh": 0.0035,
+"gross_throughput_kwh": 0.0042,
+"net_draw_kwh": -0.0028,
+"n_sign_crossings": 1,
+"integr_time_h": 0.0006,
+"duration_s": 2.0,
+"energy_null_reason": null
+},
+"prodAh": {
+"ah_discharge": 0.001736111111111111,
+"ah_charge": 0.008680555555555556,
+"reason": null
+},
+"rc": {
+"gross_discharge_kwh": 0.0006944444444444445,
+"gross_charge_kwh": 0.0034722222222222225,
+"gross_throughput_kwh": 0.004166666666666667,
+"net_draw_kwh": -0.002777777777777778,
+"n_sign_crossings": 1,
+"integr_time_h": 0.0005555555555555556,
+"duration_s": 2.0,
+"ah_discharge": 0.001736111111111111,
+"ah_charge": 0.008680555555555556
+},
+"pass_prod": true,
+"pass_rc": true
+},
+"T3_sinusoid_cadence_convergence": {
+"0.25": {
+"exact_gross_kwh": 2.122065907891938,
+"prod": 2.1216,
+"rc": 2.121581072056978,
+"rc_zoh_left": 2.121581072056979,
+"prod_rel_err": -0.00021955392158434783,
+"zoh_rel_err": -0.00022847350459576088
+},
+"1.0": {
+"exact_gross_kwh": 2.122065907891938,
+"prod": 2.1144,
+"rc": 2.114303212049464,
+"rc_zoh_left": 2.1143032120494647,
+"prod_rel_err": -0.003612473987461451,
+"zoh_rel_err": -0.003658084234615
+},
+"2.0": {
+"exact_gross_kwh": 2.122065907891938,
+"prod": 2.0912,
+"rc": 2.091201913069713,
+"rc_zoh_left": 2.1143032120494647,
+"prod_rel_err": -0.014545216421953722,
+"zoh_rel_err": -0.003658084234615
+},
+"4.0": {
+"exact_gross_kwh": 2.122065907891938,
+"prod": 2.0008,
+"rc": 2.0008500781998366,
+"rc_zoh_left": 2.114303212049464,
+"prod_rel_err": -0.05714521280463147,
+"zoh_rel_err": -0.003658084234615444
+}
+},
+"T4_subdivision_invariance": {
+"prod_before": 0.2415,
+"prod_after": 0.2415,
+"rc_before": 0.24147448210555678,
+"rc_after": 0.24147448210555678,
+"prodAh_before": 0.6802098087480473,
+"prodAh_after": 0.6802098087480473,
+"pass_prod": true,
+"pass_rc": true,
+"note": "midpoints inserted exactly on the linear interpolant: an exact piecewise-linear integrator must be invariant (crossings included)"
+},
+"T4b_subdivision_varyingV": {
+"prod_before": 0.2321,
+"prod_after": 0.2321,
+"rc_before": 0.2321169731221874,
+"rc_after": 0.23211687824797048,
+"relChange_prod": 0.0,
+"note": "expected small change: the product of two linear signals is quadratic"
+},
+"T5_timestamp_shift": {
+"plus3h": {
+"prod_equal": true,
+"rc_equal": true,
+"prod_duration": 1799.0,
+"prod_thr": 5.2822,
+"rc_duration": 1799.0
+},
+"crossMidnight": {
+"prod_equal": true,
+"rc_equal": true,
+"prod_duration": 1799.0,
+"prod_thr": 5.2822,
+"rc_duration": 1799.0
+},
+"startAt0000": {
+"prod_equal": true,
+"rc_equal": true,
+"prod_duration": 1799.0,
+"prod_thr": 5.2822,
+"rc_duration": 1799.0
+}
+},
+"T6_unit_scaling": {
+"prod_ratio_I2": 2.0000189315058123,
+"prodAh_ratio_I2": 2.0,
+"prod_ratio_V1p1": 1.0999962136988377,
+"rc_ratio_I2": 2.0,
+"rc_ratio_V1p1": 1.0999999999999999
+},
+"T6b_voltage_outside_band": {
+"prod_thr": null,
+"prod_null_reason": null,
+"prodAh_reason": "no_iv_series",
+"rc_thr": null
+},
+"T7_row_order_shuffle": {
+"gross_throughput_kwh": {
+"prod": [
+5.2822,
+5.2822
+],
+"rc": [
+5.282226590686742,
+5.282226590686742
+]
+},
+"duration_s": {
+"prod": [
+1799.0,
+1799.0
+],
+"rc": [
+1799.0,
+1799.0
+]
+},
+"distance_km": {
+"prod": [
+20.0,
+20.0
+],
+"rc": [
+20.0,
+20.0
+]
+},
+"soc_start": {
+"prod": [
+60.0,
+60.0
+],
+"rc": [
+60.0,
+60.0
+]
+},
+"soc_end": {
+"prod": [
+55.0,
+55.0
+],
+"rc": [
+55.0,
+55.0
+]
+},
+"pass_prod": true,
+"time_start_string_prod": [
+"12:00:00.000",
+"12:21:22.000"
+]
+},
+"T7b_shuffle_across_midnight": {
+"prod_duration": 78796670.0,
+"prod_thr": 0.1013,
+"rc_duration": 78796670.0,
+"rc_thr": 0.10125566318203655,
+"true_duration": 1799.0,
+"true_thr": 5.2822
+},
+"T8_exact_duplicate_rows": {
+"prod": [
+5.2822,
+5.2822
+],
+"rc": [
+5.282226590686742,
+5.282226590686742
+],
+"pass_prod": true,
+"pass_rc": true
+},
+"T8b_conflicting_duplicates_file_order": {
+"prod": [
+5.2632,
+5.2642
+],
+"rc": [
+5.26327736015891,
+5.2641732010257325
+],
+"note": "zero-length intervals carry no area, but the conflicting value becomes the endpoint of the neighbouring interval, so the result depends on which duplicate the (unstable) sort puts last"
+},
+"T9_gap_cap": {
+"true_kwh_if_power_constant": 0.7194444444444444,
+"capped_expected_kwh": 0.5638888888888889,
+"prod": 0.5639,
+"rc": 0.5638888888888889,
+"prod_integr_time_h": 0.0564,
+"prod_duration_s": 259.0
+},
+"T10_iv_offset_beyond_tolerance": {
+"prod_thr": null,
+"prod_reason": "no_integrable_iv_pairs",
+"prodAh_reason": "no_integrable_iv_pairs",
+"rc_thr": null,
+"rc_pairs": 0
+},
+"T11_sign_convention": {
+"negBMS_current_is_discharge_prod": true,
+"sign_check_neg": "ok",
+"posBMS_current_with_propulsion_torque_sign_check": "ANOMALY",
+"rc_discharge": 0.29500000000000004
+},
+"T12_soc_spike": {
+"prod_soc_max": 60.0,
+"rc_soc_max": 60.0,
+"prod_lastSampleSpike_soc_end": 85.0,
+"rc_lastSampleSpike_soc_end": 85.0,
+"prod_soc_delta_kwh_lastSpike": -0.525,
+"note": "an excursion on the LAST sample is kept by design and moves soc_end / soc_delta_kwh / residual"
+},
+"T13_rainflow_known_answer": {
+"expected_rf_efc": 0.2,
+"prod": 0.2,
+"rc": 0.2,
+"pass_prod": true,
+"pass_rc": true
+},
+"T14_distance_endpoint_rounding": {
+"true_km": 2.319999999999993,
+"prod_distance_km": 2.4,
+"rc_distance_km(production rule)": 2.4,
+"rc_unrounded_km": 2.319999999999993
+},
+"T15_note": "pandas merge_asof(direction=nearest) resolves an exact tie to the EARLIER sample (below), as rc_lib does; the two corpus drives that differ in charge_dual/eng_only (rc_compare.json) have an I sample exactly midway between two torque samples on the millisecond clock: production (datetime64 ns, exact) and rc_lib (float seconds, ~1e-11 s rounding) break the tie on opposite sides, i.e. one interval (~1.5 Wh) changes class",
+"T15_pandas_tie_side": "earlier",
+"_passSummary": {
+"T1_constant_known_answer": {
+"pass_prod": true,
+"pass_rc": true
+},
+"T2_zero_crossing_known_answer": {
+"pass_prod": true,
+"pass_rc": true
+},
+"T4_subdivision_invariance": {
+"pass_prod": true,
+"pass_rc": true
+},
+"T7_row_order_shuffle": {
+"pass_prod": true
+},
+"T8_exact_duplicate_rows": {
+"pass_prod": true,
+"pass_rc": true
+},
+"T13_rainflow_known_answer": {
+"pass_prod": true,
+"pass_rc": true
+}
+},
+"_env": {
+"production_module": "C:/Users/ANDRII~1/AppData/Local/Temp/claude/C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo/c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5/scratchpad/work\\compute_drive_summary_v6.py",
+"production_functions": [
+"compute_drive_summary_v6._v5_analyze_bytes",
+"tools/ah_throughput.ah_from_bytes"
+],
+"pandas": "3.0.2",
+"numpy": "2.4.4"
+}
+}

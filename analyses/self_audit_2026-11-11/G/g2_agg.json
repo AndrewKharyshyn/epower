@@ -1,0 +1,464 @@
+{
+ "corpus": {
+  "rawFilesScanned": 667,
+  "canonicalMatched": 0,
+  "shaMatch": 0,
+  "rowsCanonical": 0,
+  "rowsManifest": 0,
+  "backwards": 0,
+  "nI_ge2": 0,
+  "masterRows": 665,
+  "masterEnergyNonNull": 651,
+  "clean": 651,
+  "cleanAndE": 649,
+  "noOwnEnergy": 11,
+  "noOwnEnergy_wide": 11,
+  "days": 130,
+  "hours": 244.80441666666664
+ },
+ "energyPolicies": {
+  "p1.6_1.6": {
+   "dis": 710.26,
+   "chg": 763.79,
+   "tot": 1474.05,
+   "h": 182.92,
+   "ah": 4062.82,
+   "pct_vs_pub": -21.045
+  },
+  "p2.5_3.5": {
+   "dis": 888.98,
+   "chg": 947.18,
+   "tot": 1836.17,
+   "h": 230.63,
+   "ah": 5063.0,
+   "pct_vs_pub": -1.649
+  },
+  "p3.5_3.5": {
+   "dis": 901.11,
+   "chg": 958.52,
+   "tot": 1859.63,
+   "h": 234.22,
+   "ah": 5128.01,
+   "pct_vs_pub": -0.392
+  },
+  "p5_5": {
+   "dis": 903.93,
+   "chg": 961.09,
+   "tot": 1865.01,
+   "h": 235.23,
+   "ah": 5143.03,
+   "pct_vs_pub": -0.104
+  },
+  "p10_10": {
+   "dis": 904.83,
+   "chg": 961.59,
+   "tot": 1866.42,
+   "h": 235.59,
+   "ah": 5146.96,
+   "pct_vs_pub": -0.028
+  },
+  "p30_30": {
+   "dis": 905.85,
+   "chg": 962.95,
+   "tot": 1868.8,
+   "h": 236.03,
+   "ah": 5153.52,
+   "pct_vs_pub": 0.099
+  },
+  "p1e+09_1e+09": {
+   "dis": 908.26,
+   "chg": 964.86,
+   "tot": 1873.12,
+   "h": 237.49,
+   "ah": 5165.47,
+   "pct_vs_pub": 0.331
+  }
+ },
+ "published": {
+  "dis": 904.14,
+  "chg": 962.81,
+  "tot": 1866.95,
+  "n": 651,
+  "km": 10531.6,
+  "durH": 239.45
+ },
+ "projectEmulation": {
+  "prj_total": 1866.95,
+  "prj_le2p5": 1836.4,
+  "prj_2p5_3p5": 23.93,
+  "prj_3p5_5": 5.04,
+  "prj_gt5": 1.58,
+  "prj_h_le2p5": 230.67,
+  "prj_h_2p5_3p5": 3.69,
+  "prj_h_3p5_5": 0.92,
+  "prj_h_gt5": 2.15,
+  "prj_gt5_capped_h": 0.4,
+  "prj_span_h": 237.44
+ },
+ "perDriveDiffWh_primary": {
+  "medAbs": 3.38,
+  "p95": 219.2,
+  "p99": 569.9
+ },
+ "worstDrive": {
+  "file": "20260804_215437.csv",
+  "own": 12.32,
+  "pub": 17.13,
+  "support": 0.687
+ },
+ "ah": {
+  "ahI_drop2.5": 5063.39,
+  "ahI_drop5": 5143.83,
+  "ahI_drop10": 5147.43,
+  "ahI_drop1e+09": 5165.56,
+  "ahI_cap5": 5149.07,
+  "ahI_held": 5389.44,
+  "ah_pairs": 5371.02,
+  "n_absI_ge199": 24,
+  "drives_ge199": 20
+ },
+ "rate_kwh100_primary": 17.43,
+ "capacity": {
+  "legsAll": 3940,
+  "legs": 3940,
+  "drives": 620,
+  "days": 126,
+  "ratioOfSums": 4.742,
+  "ci": [
+   4.71,
+   4.772
+  ],
+  "medianLeg": 4.841,
+  "charge": 4.778,
+  "discharge": 4.694,
+  "olsOrigin": 4.749,
+  "olsSlopeIntercept": [
+   0.048,
+   -0.006
+  ],
+  "medDurS": 73.3
+ },
+ "hotTail": {
+  "supH": 237.5,
+  "ge35": 0.3897,
+  "ge40": 0.1045,
+  "ge30": 0.6259,
+  "meanC": 31.07
+ },
+ "i2h": {
+  "shareT1ge35": 0.5898
+ },
+ "coldCharge": {
+  "cleanChargeAh": 2569.46,
+  "cleanChargeAh_T1ok": 2569.46,
+  "lt10": 11.57,
+  "lt10_ge25": 8.92,
+  "daysLt10_25": 7,
+  "lt10_ge25_soc70": 1.517,
+  "lt15_ge25": 44.62,
+  "lt15": 60.77,
+  "daysLt10": 8
+ },
+ "torque": {
+  "filesWithActual": 645,
+  "filesWithTarget": 655,
+  "pairs": 704306,
+  "sameRow": 0,
+  "medOfDriveRatio": 259.8,
+  "ratioIQR": [
+   257.9,
+   261.9
+  ],
+  "match256": 0.7236,
+  "match1": 0.1494,
+  "actAbsMaxMed": 0.719,
+  "actAbsMaxMax": 1.297,
+  "tgtAbsMaxMed": 185.3,
+  "actIsMultipleOf1over256": 0.753
+ },
+ "motorRpmNeg": {
+  "n": 486392,
+  "neg": 0.2538,
+  "drivesWithAnyNeg": 646,
+  "drivesMostlyNeg": 14
+ },
+ "possiblePower": {
+  "ppInHp": {
+   "files": 256,
+   "medOfMed": 86.68,
+   "maxMax": 86.74
+  },
+  "ppOutHp": {
+   "files": 256,
+   "medOfMed": 86.68,
+   "maxMax": 86.68
+  },
+  "ppInKw": {
+   "files": 176,
+   "medOfMed": 63.75,
+   "maxMax": 63.75
+  },
+  "ppOutKw": {
+   "files": 176,
+   "medOfMed": 63.75,
+   "maxMax": 63.75
+  },
+  "bothHp": 256,
+  "bothKw": 176,
+  "anyBoth": 432,
+  "hpAndKwSameFile": 0,
+  "hpDates": [
+   "2026-05-15",
+   "2026-09-30"
+  ],
+  "kwDates": [
+   "2026-09-30",
+   "2026-11-09"
+  ]
+ },
+ "rpmOcc": {
+  "fix_time": 0.633,
+  "fix_samples": 0.632,
+  "b44_time": 0.00134,
+  "b44_samples": 0.0015
+ },
+ "highway80_120": {
+  "floor30": {
+   "n": 151,
+   "days": 72,
+   "joint": 51.13,
+   "cond": 56.38,
+   "perDriveJoint": 48.03
+  },
+  "floor30_on30": {
+   "n": 151,
+   "days": 72,
+   "joint": 51.13,
+   "cond": 56.38,
+   "perDriveJoint": 48.03
+  },
+  "floor1": {
+   "n": 173,
+   "days": 82,
+   "joint": 51.09,
+   "cond": 56.33,
+   "perDriveJoint": 44.97
+  },
+  "clean30": {
+   "n": 151,
+   "days": 72,
+   "joint": 51.13,
+   "cond": 56.38,
+   "perDriveJoint": 48.03
+  }
+ },
+ "startRates": {
+  "s6575_lt5": {
+   "offH": 9.89,
+   "onsets": 68,
+   "perH": 6.9
+  },
+  "s6575_5_20": {
+   "offH": 10.13,
+   "onsets": 196,
+   "perH": 19.3
+  },
+  "s6575_20_40": {
+   "offH": 11.51,
+   "onsets": 492,
+   "perH": 42.7
+  },
+  "s6575_40_60": {
+   "offH": 12.93,
+   "onsets": 1044,
+   "perH": 80.7
+  },
+  "s6575_ge60": {
+   "offH": 15.65,
+   "onsets": 1847,
+   "perH": 118.0
+  },
+  "sall_lt5": {
+   "offH": 33.16,
+   "onsets": 351,
+   "perH": 10.6
+  },
+  "sall_5_20": {
+   "offH": 29.88,
+   "onsets": 839,
+   "perH": 28.1
+  },
+  "sall_20_40": {
+   "offH": 31.24,
+   "onsets": 1362,
+   "perH": 43.6
+  },
+  "sall_40_60": {
+   "offH": 19.3,
+   "onsets": 2101,
+   "perH": 108.9
+  },
+  "sall_ge60": {
+   "offH": 19.51,
+   "onsets": 2949,
+   "perH": 151.2
+  }
+ },
+ "regen": {
+  "events": 10355,
+  "drives": 639,
+  "r1950": 73.13,
+  "ci": [
+   71.75,
+   74.41
+  ],
+  "r1800": 79.22,
+  "r2100": 67.9,
+  "shareOver100": 0.1019,
+  "v0ge40": 75.53,
+  "meanOfEventRatios": 68.09
+ },
+ "distance": {
+  "tripEndpoints": 10739.06,
+  "tripMaxMin": 10739.06,
+  "speedInt": 10761.49,
+  "speedIntCap10": 10744.29,
+  "master": 10738.84,
+  "tripEndpoints_E": 10531.8
+ },
+ "cellSpreadLoaded": {
+  "n": 630,
+  "days": 126,
+  "olsNoCov": 0.438,
+  "olsCiWeek": [
+   -0.17,
+   0.87
+  ],
+  "dayTheilSen": 0.366,
+  "tsCiWeek": [
+   -0.13,
+   0.87
+  ],
+  "level": 21.0
+ },
+ "cellSpreadRest": {
+  "n": 376,
+  "days": 114,
+  "olsNoCov": 0.375,
+  "olsCiWeek": [
+   0.26,
+   0.49
+  ],
+  "dayTheilSen": 0.417,
+  "tsCiWeek": [
+   0.26,
+   0.53
+  ],
+  "level": 9.0
+ },
+ "resistanceSteps": {
+  "n": 603,
+  "days": 126,
+  "olsNoCov": 8.065,
+  "olsCiWeek": [
+   4.46,
+   11.77
+  ],
+  "dayTheilSen": 6.987,
+  "tsCiWeek": [
+   3.72,
+   10.39
+  ],
+  "level": 119.2
+ },
+ "cellPairs": {
+  "pairs250ms": 717733,
+  "sameMs": 0
+ },
+ "socZero": [
+  [
+   "2026-10-08 10-14-58.csv",
+   1,
+   [
+    69.5,
+    69.5
+   ]
+  ]
+ ],
+ "rates": {
+  "own": {
+   "highway": 10.1,
+   "mixed": 17.36,
+   "mixed_highway": 14.55,
+   "urban": 26.54,
+   "highway_class": 12.45
+  },
+  "own_scen20k": {
+   "highwayHeavy": {
+    "kwh": 3348,
+    "gtcLegacy": 1594,
+    "gtcRatedApprox": 1846,
+    "gtc21132": 1684
+   },
+   "logged": {
+    "kwh": 3470,
+    "gtcLegacy": 1652,
+    "gtcRatedApprox": 1914,
+    "gtc21132": 1746
+   },
+   "selected": {
+    "kwh": 3715,
+    "gtcLegacy": 1769,
+    "gtcRatedApprox": 2049,
+    "gtc21132": 1869
+   },
+   "cityHeavy": {
+    "kwh": 4659,
+    "gtcLegacy": 2219,
+    "gtcRatedApprox": 2569,
+    "gtc21132": 2344
+   }
+  },
+  "gross_throughput_kwh": {
+   "highway": 10.31,
+   "mixed": 17.8,
+   "mixed_highway": 14.63,
+   "urban": 27.06,
+   "highway_class": 12.59
+  },
+  "gross_throughput_kwh_scen20k": {
+   "highwayHeavy": {
+    "kwh": 3409,
+    "gtcLegacy": 1623,
+    "gtcRatedApprox": 1880,
+    "gtc21132": 1715
+   },
+   "logged": {
+    "kwh": 3527,
+    "gtcLegacy": 1680,
+    "gtcRatedApprox": 1945,
+    "gtc21132": 1775
+   },
+   "selected": {
+    "kwh": 3780,
+    "gtcLegacy": 1800,
+    "gtcRatedApprox": 2084,
+    "gtc21132": 1902
+   },
+   "cityHeavy": {
+    "kwh": 4752,
+    "gtcLegacy": 2263,
+    "gtcRatedApprox": 2621,
+    "gtc21132": 2391
+   }
+  },
+  "kmShare": {
+   "highway": 0.279,
+   "mixed": 0.085,
+   "mixed_highway": 0.311,
+   "urban": 0.324
+  },
+  "overall_own": 17.43,
+  "overall_pub": 17.73
+ }
+}

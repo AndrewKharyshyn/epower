@@ -1,0 +1,205 @@
+{
+ "env": "XT_RAW_DIR unset, PYTHONUTF8=1, PYTHONPATH=tools/eol_shim",
+ "n": 21,
+ "nPass": 17,
+ "results": [
+  {
+   "test": "test_cohort_p0.py",
+   "rc": 1,
+   "wall_s": 0.3,
+   "tail": [
+    "    return _orig_open(file, mode, buffering, encoding, errors, newline, closefd, opener)",
+    "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/project/seasonal_drive_master.csv'"
+   ]
+  },
+  {
+   "test": "test_schema_contract.py",
+   "rc": 1,
+   "wall_s": 1.3,
+   "tail": [
+    "    return _orig_open(file, mode, buffering, encoding, errors, newline, closefd, opener)",
+    "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/project/drive_master.csv'"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_ci_basis.py",
+   "rc": 0,
+   "wall_s": 2.0,
+   "tail": [
+    "PASS resistanceVreg: half-width / se = 1.985 (t(G-1) with 98 days = 1.985; the normal reference would be 1.960)",
+    "PASS resistanceVreg: ciReference states the reference",
+    "CI_BASIS FAILS = 0"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_cohort_observed.py",
+   "rc": 0,
+   "wall_s": 1.3,
+   "tail": [
+    "PASS all: nDaysObserved equals distinct dates",
+    "PASS min support is one value everywhere",
+    "COHORT_OBSERVED FAILS = 0"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_crate_axes.py",
+   "rc": 0,
+   "wall_s": 4.1,
+   "tail": [
+    "PASS typical line is a per-axis median over the ens-clean dual_peak rows (a, b, d)",
+    "PASS secondary-axis mode reflects the pre-registered 3% rule",
+    "FAILS: 0"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_csg_phases.py",
+   "rc": 0,
+   "wall_s": 4.1,
+   "tail": [
+    "PASS all-NaN launch window -> (None, None, None, 0.0)",
+    "PASS one NaN sample in the launch window -> coverage 0.75, net 7.0/3.6",
+    "CSG_PHASES FAILS = 0"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_fuel_analytics.py",
+   "rc": 0,
+   "wall_s": 1.4,
+   "tail": [
+    "PASS support: >=7 days ci, 5-6 low-cluster, <5 points only",
+    "PASS temp bands: <40, 40-60, >=60, unknown",
+    "FUEL ANALYTICS TESTS: all passed"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_fuel_analytics2.py",
+   "rc": 0,
+   "wall_s": 1.3,
+   "tail": [
+    "PASS sign convention: raw charge-positive +10 A at 350 V -> Pbatt = -3.5 kW (charging)",
+    "PASS applied offset is in the discharge-positive frame: -I - offset",
+    "FUEL ANALYTICS 2 TESTS: all passed"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_fuel_recon_offset.py",
+   "rc": 1,
+   "wall_s": 1.5,
+   "tail": [
+    "FAIL 20260813_145651.csv: imputed, f_gen != 1 and equals the effect table - 0.5752",
+    "FAIL 20260813_150341.csv: imputed, f_gen != 1 and equals the effect table - 0.364",
+    "FUEL_RECON_OFFSET FAILS = 2"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_huber_slope_ci.py",
+   "rc": 0,
+   "wall_s": 10.7,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "OK huber_slope_ci: determinism, seed sensitivity, week blocks, two-stage bundle, inconclusive rule, T_ref sync"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_intake_air_meta.py",
+   "rc": 0,
+   "wall_s": 1.3,
+   "tail": [
+    "PASS sentinel excluded from intake_min / intake_max (x keeps the valid samples only)",
+    "PASS all-sentinel drive gives NaN, never -100",
+    "FAILS: 0"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_m19b.py",
+   "rc": 0,
+   "wall_s": 7.2,
+   "tail": [
+    "compute_drive_summary_v6.py loaded OK",
+    "OK m19b: canonical keep set, full rewrite, known-answer coefficients, fallback, no input mutation"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_m321_acknowledge.py",
+   "rc": 0,
+   "wall_s": 1.3,
+   "tail": [
+    "M321 acknowledge tests OK"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_m321_monitor.py",
+   "rc": 0,
+   "wall_s": 5.2,
+   "tail": [
+    "M321 monitor tests OK"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_m368_fmt.py",
+   "rc": 0,
+   "wall_s": 0.1,
+   "tail": [
+    "test_m368_fmt: ok 11"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_meta_sources.py",
+   "rc": 0,
+   "wall_s": 1.3,
+   "tail": [
+    "PASS odometer in meta equals the config reading",
+    "PASS eligibility families named in the Overview line exist",
+    "META_SOURCES FAILS = 0"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_nan_offset_pattern.py",
+   "rc": 0,
+   "wall_s": 1.3,
+   "tail": [
+    "PASS resolve_offset('x') is finite and imputed",
+    "PASS resolve_offset(nan) is finite and imputed",
+    "NAN_OFFSET_PATTERN FAILS = 0"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_precision_gate.py",
+   "rc": 0,
+   "wall_s": 0.1,
+   "tail": [
+    "test_precision_gate: ok"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_starts_summary.py",
+   "rc": 0,
+   "wall_s": 4.1,
+   "tail": [
+    "PASS maximum drive and its distance",
+    "PASS no pooled field is written (the chart binds to M343)",
+    "FAILS: 0"
+   ]
+  },
+  {
+   "test": "tests/synthetic/test_wire_gtr_import_guard.py",
+   "rc": 0,
+   "wall_s": 7.8,
+   "tail": [
+    "test_wire_gtr_import_guard: ok"
+   ]
+  },
+  {
+   "test": "tests/test_ambient_protocol.py",
+   "rc": 1,
+   "wall_s": 0.1,
+   "tail": [
+    "  File \"C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work\\tests\\test_ambient_protocol.py\", line 3, in <module>",
+    "    import pytest",
+    "ModuleNotFoundError: No module named 'pytest'"
+   ]
+  }
+ ]
+}

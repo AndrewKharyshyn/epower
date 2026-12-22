@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X-Trail self-audit 2026-11-11</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1c2430;--mut:#5b6675;--line:#dde2e9;--acc:#1f5fbf;--hi:#b3261e;--med:#b26a00;--lo:#2e7d32;--info:#5b6675;--warnbg:#fff6e0;--warnline:#e0b050}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1a2029;--ink:#e6eaf0;--mut:#9aa6b6;--line:#2c3542;--acc:#6ea8ff;--hi:#ff8a80;--med:#ffb74d;--lo:#81c784;--info:#9aa6b6;--warnbg:#2b2412;--warnline:#7a6224}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1020px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:20px;margin:40px 0 6px;padding-top:12px;border-top:2px solid var(--line)}
+h3{font-size:16px;margin:22px 0 6px}
+p{margin:6px 0}
+.sub{color:var(--mut);margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card b{display:block;font-size:22px}
+.card span{color:var(--mut);font-size:13px}
+.banner{background:var(--warnbg);border:1px solid var(--warnline);border-radius:10px;padding:12px 14px;margin:14px 0}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{background:rgba(127,127,127,.1);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;border:1px solid currentColor}
+.hi{color:var(--hi)}.med{color:var(--med)}.lo{color:var(--lo)}.info{color:var(--info)}
+code{font:13px ui-monospace,Consolas,monospace;background:rgba(127,127,127,.14);padding:1px 4px;border-radius:3px}
+ul{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:14px}
+nav a{color:var(--acc);text-decoration:none}
+.foot{color:var(--mut);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+<h1>X-Trail T33 e-POWER: self-audit 2026-11-11</h1>
+<div class="sub">State audited: M619, 665 drives, 130 logged days (May 11 to Nov 09 2026), <code>drive_master.csv</code> MD5 <code>77bbe275…</code>. Five Fable 5.2 agents (A to E). Nothing in the repo was changed. Revised after owner comments of 2026-11-12.</div>
+
+<nav>
+<a href="#sum">Summary</a><a href="#a">A Correctness</a><a href="#b">B Scenarios</a><a href="#c">C Dashboard</a><a href="#d">D Process</a><a href="#e">E Science</a><a href="#next">Next steps</a>
+</nav>
+
+<div class="banner"><b>Read this first.</b> Study scope: 12 months (about May 2027). The cold season has only just begun: the lowest ambient so far is about −1 °C, and December to February are not yet observed. Every scenario statement below is therefore <b>provisional</b> and is an early indication, not a conclusion. Two earlier agent proposals were withdrawn because they conflict with the study design: checkpoints at 18 and 24 months, and a route-repeat panel (the study measures real-world use, so routes are not controlled).</div>
+
+<h2 id="sum">Summary</h2>
+<div class="cards">
+<div class="card"><b>11 of 12</b><span>headline figures reproduced by an independent method, inside published CIs</span></div>
+<div class="card"><b>1 confirmed bug</b><span>aux load vs ambient: cold drives all land in the "10–15 °C" bin</span></div>
+<div class="card"><b>5,355 s</b><span>full ingestion chain (88 stages); repeated runs cost 5 to 8 times the unique work</span></div>
+<div class="card"><b>3.1 / 5</b><span>overall quality (agent E rubric): strong integrity, weak external anchoring</span></div>
+</div>
+<table>
+<tr><th>Area</th><th>Verdict</th></tr>
+<tr><td>Computation</td><td>Sound. Headline values match independent recomputation. One code bug, one temperature-model dependence, several stale literals.</td></tr>
+<tr><td>Scenarios</td><td>Throughput exposure is identified. Denominators (2.1 kWh, 5 Ah, 4.895 Ah SoC scale), the 20,000 GTC threshold and M28 seasonal priors are assumptions. Re-test them as winter data arrive.</td></tr>
+<tr><td>Dashboard</td><td>83 tables remain. Compare mode has layout defects that block comparison (overlap, clipped labels, tiny text).</td></tr>
+<tr><td>Process</td><td>Time is lost to re-runs after late stops, not to compute. A narrowed stage hash and earlier gates remove most of it.</td></tr>
+<tr><td>Science</td><td>No external ground truth for capacity, resistance or generator power. Twelve additional analyses are feasible with the data in hand.</td></tr>
+</table>
+
+<h2 id="a">A. Precision and correctness</h2>
+<h3>Independent recomputation (selected)</h3>
+<div class="tw"><table>
+<tr><th>Quantity</th><th class="n">Published</th><th class="n">Independent</th><th>Verdict</th></tr>
+<tr><td>Gross discharge / charge, kWh</td><td class="n">904.14 / 962.81</td><td class="n">904.25 / 962.69</td><td class="lo">match (−0.001 %)</td></tr>
+<tr><td>Distance, km</td><td class="n">10538.4</td><td class="n">10565.5</td><td class="lo">match (+0.26 %)</td></tr>
+<tr><td>Cell-spread slope, mV/month</td><td class="n">0.867 [0.56, 1.18]</td><td class="n">0.867; week-block [0.40, 1.33]</td><td class="med">point matches; published CI is the narrowest</td></tr>
+<tr><td>Resistance S0, mΩ/month</td><td class="n">1.25 [0.03, 2.47]</td><td class="n">0.91 with T²</td><td class="med">interval spans zero under T²</td></tr>
+<tr><td>Regen, fast / slow, %</td><td class="n">65.4 / 69.3</td><td class="n">66.5 / 70.8</td><td class="lo">inside CIs</td></tr>
+<tr><td>GTR f_gen (estimated)</td><td class="n">0.509 [0.42, 0.57]</td><td class="n">0.494 [0.41, 0.56]</td><td class="lo">match</td></tr>
+<tr><td>Fuel rate, L/100 km (app-calculated)</td><td class="n">5.72</td><td class="n">5.69</td><td class="lo">match</td></tr>
+<tr><td>Apparent capacity, Ah/100 % SoC</td><td class="n">4.895 [4.81, 4.99]</td><td class="n">4.698 [4.60, 4.78]</td><td class="med">outside bootstrap CI, inside method range 4.667 to 5.353</td></tr>
+<tr><td>TOST verdicts</td><td class="n" colspan="2">not established</td><td class="lo">same under every estimator</td></tr>
+</table></div>
+
+<h3>Findings</h3>
+<div class="tw"><table>
+<tr><th>ID</th><th>Severity</th><th>Finding</th><th>Fix</th></tr>
+<tr><td>A-1</td><td><span class="tag hi">HIGH</span></td><td><code>_aux_load_ambient</code> (<code>compute_summary_arrays.py</code> ~14199) bins with edges 10..40, so every drive below 15 °C (about 126 below 10 °C) sits in "10–15". Stale comment at line 14169. Own bins: ≤5 °C 1.20 kW, 5–10 °C 0.86, 10–15 °C 0.92, 30–40 °C 1.90 (U-shaped). Dashboard text "rises monotonically above ~15 °C" (<code>xtrail_summary.jsx:8439</code>) ignores the cold branch.</td><td>Add bins below 10 °C, generate the sentence from the bins. Re-run as winter data grow. Needs new-analysis.</td></tr>
+<tr><td>A-2</td><td><span class="tag med">MED</span></td><td>Resistance S0 depends on linear temperature (ΔAIC about 98 against T²). The no-covariate slope is 9.43, so the result is mostly the temperature model.</td><td>Extend the temperature specifications to S0 (see Arrhenius form in section B).</td></tr>
+<tr><td>A-3</td><td><span class="tag med">MED</span></td><td>Hardcoded literals beside live bindings: "~38 % (p95 ~43 %)", "0.85–0.90 at SoC 70–80 %", "~63 %", "~62 %" (<code>compute_summary_arrays.py:1666, 18019–18022, 18334</code>; <code>xtrail_summary.jsx:12805, 13985</code>).</td><td>Bind to computed keys or label as historic with date and n.</td></tr>
+<tr><td>A-4</td><td><span class="tag med">MED</span></td><td>Cold regen strata have 4 and 2 weeks against <code>minWeeksPerCell: 5</code> yet show a CI and status "supported". Week floor and day floor disagree.</td><td>Declare which floor governs; keep the exploratory label on the totals row.</td></tr>
+<tr><td>A-5</td><td><span class="tag med">MED</span></td><td>f_gen is computed on a fuel subset with 52.8 % urban km (corpus: 32.1 %). Mean per-drive f_gen 0.33 against 0.509 ratio-of-sums. Reweighted to the corpus mix: about 0.59 (agent arithmetic).</td><td>Add a mix-standardised f_gen as a labelled sensitivity.</td></tr>
+<tr><td>A-6</td><td><span class="tag lo">LOW–MED</span></td><td>Cell spread: slope 0.16 before 2026-10-01, 3.68 after; step model 0.27. Residual lag-1 autocorrelation 0.35. Season, cadence and SoC regime are confounded with the step.</td><td>Show the step model and the week-block interval beside the headline.</td></tr>
+<tr><td>A-7</td><td><span class="tag lo">LOW–MED</span></td><td>Warm-vs-cold adjusted contrast uses 200 bootstrap draws (standard 4000); covariate balance not achieved (SMD 0.214).</td><td>Use 4000 draws; caption the raw +15.3 % as composition-confounded.</td></tr>
+<tr><td>A-8 to A-12</td><td><span class="tag info">LOW</span></td><td>Capacity bootstrap CI (about ±1.9 %) is much narrower than the method range (−4.7 % / +9.4 %). "435 clean" vs 437 fuel rows. <code>P_AUX_KW</code> 0.5 kW vs standstill 0.9 to 1.9 kW (about +0.02 on f_gen). Stale doc bounds and line counts. <code>mdeMohmPerMo</code> is a CI half-width, not a power-based MDE.</td><td>Quote bootstrap CI only with the method range; refresh docs; rename key at next schema change.</td></tr>
+</table></div>
+
+<h2 id="b">B. Exposure and degradation scenarios <span class="tag med">PROVISIONAL</span></h2>
+<div class="banner">Data cover warm and shoulder seasons plus the first cold weeks (down to about −1 °C ambient, 45 drives below 5 °C). Findings marked "early indication" must be re-tested at the winter checkpoints. Nothing here supports retiring the M28 priors yet.</div>
+
+<h3>What is identified and what is assumed</h3>
+<div class="tw"><table>
+<tr><th>Block</th><th>Status</th><th>Note</th></tr>
+<tr><td>Throughput exposure (5,147.6 Ah / 1,866.8 kWh)</td><td><span class="tag lo">identified</span></td><td>The only reference-free exposure (estimated, offset-uncorrected).</td></tr>
+<tr><td>GTC / FCE / EFC counts</td><td><span class="tag med">denominator assumed</span></td><td>2.1 kWh: FCE 444.5. 5 Ah: 514.8. 4.895 Ah: 525.8. Rainflow: 468–471. Factor 1.158 across references.</td></tr>
+<tr><td>20,000 GTC threshold, class mix, km/yr</td><td><span class="tag hi">no provenance</span></td><td>Year outputs were correctly retracted (M113/M114).</td></tr>
+<tr><td>M28 seasonal life</td><td><span class="tag med">assumption-driven</span></td><td>Partly testable now, fully only after winter.</td></tr>
+<tr><td>Resistance proxy, cell spread</td><td><span class="tag med">observable proxies</span></td><td>TOST not established, which is not "no degradation".</td></tr>
+</table></div>
+
+<h3>Real-use distribution (130 logged days)</h3>
+<div class="two">
+<div class="card"><b>5 drives per logged day</b><span>median (p95 10, max 15); about 25 per week; 71 % of days logged</span></div>
+<div class="card"><b>2.8 km, 10 min</b><span>median drive; 62 % under 5 km, 25 % under 2 km; drives over 50 km carry 57 % of km</span></div>
+<div class="card"><b>0.81 h</b><span>median inter-drive gap; 32 % under 15 min; 10 gaps over 48 h (longest 351 h)</span></div>
+<div class="card"><b>τ = 6.9 h</b><span>pack cool-down constant (CI 6.5 to 7.3); pack starts +7.7 °C above ambient</span></div>
+<div class="card"><b>19C / 20C</b><span>median peak discharge / charge C-rate (5 Ah ref.); charge peak lower when cold (16.8C below 15 °C)</span></div>
+<div class="card"><b>86 % / 32 %</b><span>urban share of drives / of km; urban costs 7.5 FCE per 100 km vs 2.8 to 4.0 highway</span></div>
+</div>
+<p>Drive mix is confounded with season: June to July is 8 to 28 % urban km, November is 100 %. In November 35 % of drive time and 32 % of Ah were at pack temperature below 15 °C.</p>
+
+<h3>M28 assumptions against data so far (early indications)</h3>
+<div class="tw"><table>
+<tr><th>Quantity</th><th>M28 assumes</th><th>Observed to date</th><th>Support</th></tr>
+<tr><td>Throughput change per °C below 15 °C (ln Ah/km)</td><td class="n">+0.006 to +0.016</td><td class="n">−0.004 [−0.008, +0.0001]</td><td>228 drives below 15 °C; 45 below 5 °C; not tested below −1 °C</td></tr>
+<tr><td>Pack to ambient coupling</td><td class="n">1.0, shrunk rise</td><td class="n">0.54 [0.44, 0.63]</td><td>pack rise grew in the cold (14.4 vs 9.4 °C); cabin heating is a plausible but unverified cause</td></tr>
+<tr><td>November city pack temperature</td><td class="n">10.9 °C</td><td class="n">18.3 °C</td><td>one month</td></tr>
+<tr><td>Calendar factor (Ea 0.5 eV)</td><td class="n">0.399</td><td class="n">0.69 when drive heat and cool-down are included</td><td>model-derived</td></tr>
+</table></div>
+
+<h3>One-year simulation (assumption-labelled, to be re-run each winter checkpoint)</h3>
+<p>Resampling of whole logged days to Kyiv climatology (daily SD 4.5 °C, daytime bias +2 °C, 120 simulated years). 42 % of simulated drives need a shift above 3 °C, so the cold tail is extrapolation. Spreads are across simulated years, not vehicle CIs.</p>
+<div class="tw"><table>
+<tr><th>Quantity</th><th class="n">Observed 6 months</th><th class="n">Simulated year</th></tr>
+<tr><td>FCE per 100 km</td><td class="n">4.90</td><td class="n">5.20 (4.86 to 5.69)</td></tr>
+<tr><td>Ah share at pack ≥ 35 °C</td><td class="n">46 %</td><td class="n">29 %</td></tr>
+<tr><td>Ah share at pack &lt; 10 °C</td><td class="n">0.3 %</td><td class="n">3.4 % (5.0 to 5.6 % in a cold year)</td></tr>
+<tr><td>Arrhenius-weighted cycle factor</td><td class="n">1.71</td><td class="n">1.42</td></tr>
+</table></div>
+<p><b>Most sensitive inputs:</b> winter drive mix, climate ±3 °C, parking temperature (+5 °C raises the calendar factor 19 %), Ea, annual km (21k vs up to about 35k if the 6,647 km unlogged estimate holds), capacity reference, threshold.</p>
+
+<h3>Identifiability and timing (inside the 12-month study)</h3>
+<ul>
+<li>Time and pack temperature are collinear (r about −0.5). Only 57 % of post-October resistance drives lie inside the pre-October temperature range.</li>
+<li>An Arrhenius temperature form beats linear in day-blocked CV (11.3 vs 12.7 mΩ) and stays within ±0.07 mΩ/month under zero true ageing, while linear drifts by up to −0.14.</li>
+<li>Projected resistance-slope SE: 0.56 now, 0.36 at 8.8 months, 0.19 at 11.8 months. TOST equivalence needs SE ≤ 0.328, so it becomes attainable around months 9 to 10 (February to March 2027), within the study. Provisional: depends on how much cold-season data arrive.</li>
+</ul>
+
+<h3>Recommendations (revised for a 12-month study)</h3>
+<ol>
+<li>Pre-register an Arrhenius (or spline with support flag) temperature control for resistance <b>before</b> winter data arrive.</li>
+<li>Replace M28 priors by fitted seasonal quantities (throughput slope, pack-ambient coupling, cool-down constant) with day-clustered CIs, refreshed each ingestion, labelled exploratory until days near −10 °C exist.</li>
+<li>Report exposure as a reference-free vector: Ah by pack-temperature bin, time at temperature including parked and cool-down, charge C-rate by temperature, rainflow depth spectrum. Treat GTC, the 20,000 threshold and Ea as labelled multipliers.</li>
+<li><b>Two checkpoints only:</b> about month 9 (end of winter, around February 2027) and month 12 (final). Fix the equivalence SE threshold and the escalation rule in advance; the repeated TOST looks have no alpha spending today.</li>
+<li>Within-study ageing contrast: compare early vs late data <b>within matched pack-temperature, current, SoC and cadence bins</b>. A same-season year-on-year comparison (May to June 2027 vs 2026) is not available (at most one month of overlap); it only becomes possible if the study is extended.</li>
+<li>Track apparent SoC-scale capacity quarterly as a leading indicator. True capacity needs two relaxed-OCV anchors (rest over 2 h before and after a wide SoC swing); 14 % of starts follow rests over 12 h and are candidates.</li>
+<li>Control for real-use confounders by covariates (drive class, speed profile, pedal demand, ambient), not by route.</li>
+<li>Imbalance: add rest-relaxed spread and weakest-cell identity; test whether the October spread step persists through winter.</li>
+<li>Log parking context (garage or street) and reconcile the 6,647 km unlogged estimate with the odometer.</li>
+<li>Calendar and cycle terms will not separate on one vehicle (Ah and time are near-collinear). State this as a design limit.</li>
+</ol>
+
+<h2 id="c">C. Dashboard</h2>
+<h3>Table to chart conversions (top 15, ranked by value over effort)</h3>
+<div class="tw"><table>
+<tr><th class="n">#</th><th>Table (tab)</th><th>Chart</th><th>Effort</th></tr>
+<tr><td class="n">1</td><td>Six time-to-threshold tables + six charts (distribution)</td><td>2×3 small multiples; Kaplan-Meier step line with band, observed share with CI, Manski range, at-risk strip, shared axes</td><td>M</td></tr>
+<tr><td class="n">2</td><td>Start-temperature terciles (2 tables)</td><td>Forest plot, 3 strata × 2 cells</td><td>S</td></tr>
+<tr><td class="n">3</td><td>"Who stops early"</td><td>Dumbbell: reached vs censored</td><td>S</td></tr>
+<tr><td class="n">4</td><td>Fill sensitivity</td><td>Interval plot over fill setting</td><td>S</td></tr>
+<tr><td class="n">5</td><td>Cell-spread procedures (4 tables, health)</td><td>Forest with zero line, mV and mΩ panels</td><td>S</td></tr>
+<tr><td class="n">6</td><td>Step-sensitivity models (8 rows)</td><td>Forest of slope; AIC and CV RMSE as text columns</td><td>S</td></tr>
+<tr><td class="n">7</td><td>Heat-soak carryover skill (10 rows)</td><td>Small-multiple forest with zero reference</td><td>M</td></tr>
+<tr><td class="n">8</td><td>Warm-up fuel trajectory (2 tables)</td><td>Lines with band per start-temperature band, n strip</td><td>S</td></tr>
+<tr><td class="n">9</td><td>Fuel by speed state (14 rows)</td><td>100 % stacked bar, CI tick, support hatch</td><td>S</td></tr>
+<tr><td class="n">10</td><td>Drive-class comparison (12×4)</td><td>Dot strips, one metric per axis</td><td>M</td></tr>
+<tr><td class="n">11</td><td>Urban warm vs shoulder band table</td><td>Forest, verdict text kept</td><td>S</td></tr>
+<tr><td class="n">12</td><td>Sessions ledger (105 phases)</td><td>Calendar heatmap (km per day, border = dominant class); shows logging gaps</td><td>M</td></tr>
+<tr><td class="n">13</td><td>Cross-vehicle RPM-bin tables</td><td>Mirrored bars, companion only (owner kept tables 2026-11-02)</td><td>S</td></tr>
+<tr><td class="n">14</td><td>P(start|off), P(stop|on) by SoC bin</td><td>Two lines with Wilson bands, companion only</td><td>S</td></tr>
+<tr><td class="n">15</td><td>Methods "choice" shift table (15 rows)</td><td>Tornado chart</td><td>M</td></tr>
+</table></div>
+<p>Keep as tables: assumptions registry, evidence ledger, channel validity, fuel basis, coverage map, records, energy-run percentiles, cohort support.</p>
+
+<h3>Compare mode defects (measured at 1024 px)</h3>
+<ul>
+<li>105 overlapping text pairs (11 in All-data mode). 725 of 1,622 SVG texts are below 8 px. Width is capped at 740 px (page) and 520 px (each chart), <code>jsx:12388</code>.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>#</th><th>Defect</th><th>Location</th><th>Fix</th></tr>
+<tr><td>1</td><td>Value labels collide (all at <code>cy−6</code>)</td><td><code>jsx:12074, 12011</code></td><td>Fixed right-hand value column per cohort, or a collision pass</td></tr>
+<tr><td>2</td><td>Left labels clipped ("ost involvement…")</td><td><code>jsx:11981</code> labelW=152</td><td>Wrap or widen to 190</td></tr>
+<tr><td>3</td><td>Notes printed twice</td><td><code>jsx:12017, 12158</code></td><td>Print once</td></tr>
+<tr><td>4</td><td>Legend shows colour only, encoding uses marker and dash too</td><td><code>jsx:11737, 11911</code></td><td>Legend with marker shapes</td></tr>
+<tr><td>5</td><td>Faint, 7 px, three-tick axes; none in CmpKpi</td><td>Compare charts</td><td>9 px floor, real axes</td></tr>
+<tr><td>6</td><td>Zero anchoring hides differences</td><td><code>jsx:11994</code></td><td>Anchor only shares and rates; add a difference panel (cohort minus Warm, with CI)</td></tr>
+<tr><td>7</td><td>Whisker meaning unlabelled (range vs p10–p90 vs CI)</td><td><code>jsx:11769</code></td><td>Name in title; different stroke for range and CI</td></tr>
+<tr><td>8</td><td>Zero drawn as data for unsupported Cold cells</td><td>rpm &gt; 300 share at 120+ km/h</td><td>Hatched "not observed" below support floor</td></tr>
+<tr><td>9</td><td>Counts plotted as estimates (Handoffs)</td><td><code>jsx:11980, 11860</code></td><td>Explicit <code>count:true</code></td></tr>
+<tr><td>10</td><td>6 px box plots, 6.5 px n labels</td><td><code>CycleByType</code></td><td>boxH 10, n in right column</td></tr>
+<tr><td>11</td><td>Sticky header covers about 160 px of a 600 px viewport</td><td><code>jsx:11699, 12317</code></td><td>Collapse on scroll, opaque</td></tr>
+<tr><td>12</td><td>No tooltips beyond SVG title; no responsive rule</td><td>all</td><td>min-width 420 px with scroll, two columns above 1200 px</td></tr>
+<tr><td>13</td><td><span class="tag hi">Director question</span> Compare regen charts connect Cold and Warm/Shoulder points (40–50 °C: 62.8 vs 78.1), against the 2026-10-19 and 2026-11-10 no-contrast decisions</td><td>Compare regen</td><td>Remove connector or label as legacy</td></tr>
+</table></div>
+
+<h3>Coolant / oil warm-up section (distribution tab)</h3>
+<ul>
+<li>Curve spaces nine unequal bins (30 to 300 s) evenly, overstating late slope (<code>jsx:9560</code>); draw on a true time axis at bin mid-time.</li>
+<li>No n or IQR per bin; the jump from 68.5 to 81 °C is partly composition. Add n and p25/p75 in <code>_thermal_warmup_lag</code> (<code>compute_summary_arrays.py:11391</code>).</li>
+<li>"Cold start" means coolant &lt; 60 °C in the lag section and ≤ 50 °C in the curve. State the threshold in titles.</li>
+<li>The lag is tagged "measured" (<code>jsx:9592</code>) but is a difference of two crossings: use "derived".</li>
+<li>Reachers-only medians conflict with the curve (262 s vs more than 600 s); use the Kaplan-Meier median with CI from <code>thermalSupportLedger</code>. In Compare mode use the observed share at 600 s with CI per cohort.</li>
+<li>Proposed layout (about 1,800 px instead of 6,700): curve with bands, KM grid, lag ECDF with CI of the median, three forests. Lag cross-correlation and cool-down decay by ambient would be new analyses.</li>
+</ul>
+
+<h3>Plausibility checks</h3>
+<p>Seven displayed values were checked against <code>summary_arrays.json</code> and matched (lag 326.5 s, coolant 80 °C within 600 s 31.9 %, oil 70 °C within 600 s 12.8 %, cycling rate 19.1 / 9.9 / 8.4, 244.8 h, 1866.95 kWh). Issues: locale-dependent number formatting ("10 738,8 km" next to "10738.8 km"), a session note "93.2C peak" with no payload backing (<code>summary_config.json:57</code>), spurious precision on the kWh CI, and a thin cold cohort (55 drives on 11 dates, relaxation CI spans the axis).</p>
+
+<h2 id="d">D. Methodology and ingestion</h2>
+<div class="cards">
+<div class="card"><b>1,819 s</b><span>ingest_core, 34 % of the 5,355 s chain</span></div>
+<div class="card"><b>690 vs 84 min</b><span>Nov 3–4 batch: executed vs unique work (Nov 5: 501 vs 103)</span></div>
+<div class="card"><b>53 / 32 / 12</b><span>stops: hard / escalation / environment</span></div>
+<div class="card"><b>20 + 13 + 13 + 12</b><span>stops at release_check, ingest_core, leaf_guard, gtr_family_refresh</span></div>
+</div>
+<div class="tw"><table>
+<tr><th class="n">#</th><th>Change</th><th>Saving (estimate)</th><th>Risk</th></tr>
+<tr><td class="n">1</td><td>Narrow the stage code hash. <code>refresh_cohort_meta</code> reads <code>xtrail_summary.jsx</code> for one constant (<code>tools/refresh_cohort_meta.py:48</code>); CHANGELOG, STATE.md and state.json sit in the hash of 55–56 stages (<code>tools/ingest_checkpoint.py:22</code>). A wording fix after a release_check stop restarted at stage 10 (2,640 to 3,981 s instead of about 450 s).</td><td>45–55 min per late stop</td><td>low</td></tr>
+<tr><td class="n">2</td><td>Earlier gates: semantic/language gate right after <code>build_html</code> (now only in release_check, stage 87); M321 acknowledgement check at stage 14; keep arrays as a candidate when <code>estimator_gate</code> stops; one shared S1 fidelity check.</td><td>6–90 min per stop</td><td>low</td></tr>
+<tr><td class="n">3</td><td><code>tools/ci_local.py</code>: parse the CI list from <code>ci.yml</code>, run in a temp copy (avoids clobbering tracked files), report all failures; shards run to the end; assert the CI MD5 anchor equals the live master; fix <code>tools/state.py:72,83</code> (no utf-8, mojibake in STATE.md).</td><td>one 10-min CI cycle per red PR</td><td>low</td></tr>
+<tr><td class="n">4</td><td>Remove duplicates: <code>stage_raw</code> and <code>ah_throughput</code> run inside ingest_core and again; release_check repeats npm ci, build_html, jsdom.</td><td>5–9 min per chain</td><td>low</td></tr>
+<tr><td class="n">5</td><td>Standing rulings with a declared validity envelope for recurring acknowledgements (GTR reading flip stopped 12 runs; urban week-block three acks).</td><td>1–3 reruns per ingestion</td><td>medium (Director and owner)</td></tr>
+<tr><td class="n">6</td><td>Carry all previous leaves in ingest_core (deny-list) and run <code>leaf_guard</code> right after it.</td><td>removes 13 hard stops</td><td>medium</td></tr>
+<tr><td class="n">7</td><td>Declare payload-key reads/writes per stage (the order lint exempts files written by 3+ stages; about 80 stages write <code>summary_arrays.json</code>); then fragment files and a 3-worker pool for independent sidecars.</td><td>20–25 min of 88</td><td>medium-high</td></tr>
+<tr><td class="n">8</td><td>Per-drive sufficient-statistic cache for the ingest_core raw pass (pattern of <code>regen_cache/</code>), after reading <code>phases.json</code>.</td><td>up to 15–20 min</td><td>high</td></tr>
+<tr><td class="n">9</td><td>Profile <code>fit_glm</code> in M119-v2 before any bootstrap (about 20 s per draw).</td><td>not sized</td><td>medium</td></tr>
+</table></div>
+<h3>Documentation drift and methodology</h3>
+<ul>
+<li>CLAUDE.md quotes about 440 s (full reprocess) and about 260 s (regen_v2); measured: ingest_core 1,819 s, regen_v2 319–530 s. F03 is "resolved by M366" in one bullet and "open until re-anchoring" in another. <code>SKILL.md:16</code> and the <code>_note</code> in <code>ingest_stages.json</code> are stale. Three always-run stages are <code>verified:false</code>.</li>
+<li>Recurring traps (<code>XT_ALLOW_STALE_CARRY</code>, CI anchor update, per-ingestion expected counts in <code>test_m527_display.py</code> and <code>test_m531_display.py</code>, running the CI list before push) live only in memory notes: encode them as preflight checks.</li>
+<li>The blind auditor has repo-wide read access, so blindness rests on the brief. Use a worktree holding only data and spec.</li>
+<li>About 60 lines of dated owner decisions load into every session; move them to <code>docs/</code>. Batch wording-only passes (M598–M602) into one M###.</li>
+</ul>
+
+<h2 id="e">E. Science: models, gaps, manufacturer cross-check, quality</h2>
+<h3>Additional analyses feasible with existing channels</h3>
+<div class="tw"><table>
+<tr><th class="n">#</th><th>Model</th><th>Channels</th><th>Insight</th><th>Over-claim risk</th></tr>
+<tr><td class="n">1</td><td>BMS power-limit map (parked stage MF)</td><td>possible power in/out, T, SoC</td><td>direct regen-limit vs temperature evidence for winter</td><td>low</td></tr>
+<tr><td class="n">2</td><td>Change-point detection on per-drive offset, R, spread, Ah per SoC, PID period</td><td>master columns</td><td>objective dating of the battery software update and logger steps</td><td>low (exploratory)</td></tr>
+<tr><td class="n">3</td><td>Rest-OCV vs SoC and hysteresis</td><td>V, cell V, I, SoC</td><td>independent Ah-per-SoC check of capacity basis</td><td>medium</td></tr>
+<tr><td class="n">4</td><td>Thevenin 1-RC per drive, R0(T, SoC)</td><td>I, V, SoC, T1–4</td><td>one physical parameter set instead of two proxies</td><td>high: say "apparent 1 s resistance", stratify by cadence</td></tr>
+<tr><td class="n">5</td><td>Bayesian state-space SoH tracker (random-walk R and Ah per SoC)</td><td>master columns</td><td>filtered state with credible band, detection-horizon statement</td><td>medium</td></tr>
+<tr><td class="n">6</td><td>Demand-aware engine-start hazard (pedal, target torque)</td><td>pedal, torque, speed, SoC, rpm</td><td>tests Nissan's stated speed/SoC/demand start logic</td><td>medium</td></tr>
+<tr><td class="n">7</td><td>Semi-Markov duty-cycle model (EV, charge-sustain, assist, regen)</td><td>I, rpm, speed, torque, fuel</td><td>synthetic buffer duty cycle usable as a cell-test protocol</td><td>low</td></tr>
+<tr><td class="n">8</td><td>Engine operating-point map (rpm × load) with fixed-point residency</td><td>rpm, MAF, fuel rate, MAP</td><td>quantifies fixed-point residency</td><td>high (app-calculated torque and fuel)</td></tr>
+<tr><td class="n">9</td><td>Lumped thermal RC of pack, oil and coolant</td><td>I, R, T1–4, coolant, ambient</td><td>time constants and heat-rejection coefficient</td><td>medium</td></tr>
+<tr><td class="n">10</td><td>Cell-imbalance dynamics (max − min cell V vs I, SoC, T)</td><td>cell V extrema, I</td><td>static vs resistive spread</td><td>medium</td></tr>
+<tr><td class="n">11</td><td>Driver-demand clustering</td><td>pedal, acceleration, speed</td><td>covariate for models 5, 6, 7 and for real-use confounding</td><td>low</td></tr>
+</table></div>
+<p>Suggested order: 1, 2, 3, then 4 and 5. A route-repeat panel was proposed by agent E and is <b>withdrawn</b>: the study estimates real-world usage, so routes are not repeated or controlled. Model 11 and covariate adjustment replace it. Possible trap for model 1: the raw header names <code>[BMS] Input possible power (kW)</code> but <code>compute_summary_arrays.py:6729–6730</code> defines the column as <code>(hp)</code>; loader normalisation was not checked.</p>
+
+<h3>Scientific and technical gaps</h3>
+<ul>
+<li><b>No ground truth</b> for capacity, resistance, generator power or fuel. Close with a dealer SoH readout and a tank-to-tank fuel series; otherwise frame the paper as observational characterisation.</li>
+<li><b>f_gen identifiability.</b> Path A is parked without road-load data. An in-data coast-down fit (engine-off, near-zero-torque decelerations) could give F0/F2 with intervals and revive the cross-validation.</li>
+<li><b>Cadence and quantisation.</b> About 1 s asynchronous PIDs; current on a 1 A grid in 185 of 606 inventoried drives; B6 cadence check failed; PCL-1 infeasible as sized. Use within-drive decimation of fast-polled drives for every cadence-sensitive metric and report a bracket.</li>
+<li><b>CAP_KWH = 2.1 unverified</b> while the apparent 4.895 Ah brackets the Article 10 rated 5 Ah. Director decision: Ah basis as primary, 2.1 kWh as sensitivity. No silent change.</li>
+<li><b>Time confounded</b> with season, logger configuration and the battery software update; no degradation claim is supportable before the 12-month cycle is complete.</li>
+<li><b>One vehicle, one driver, one region.</b> The e-4ORCE rail (9 drives) cannot carry generalisation; release the per-drive master (GPS stripped) and code.</li>
+<li><b>Publication readiness.</b> One primary estimand per claim, literature positioning, data-availability statement, reduction from 210 payload keys to about six figures. IEEE TVT suits start hazard and duty-cycle models; Applied Energy needs an energy-system implication.</li>
+</ul>
+
+<h3>Manufacturer cross-check</h3>
+<p>Sources are third-party or search summaries only; none was independently verified by the audit.</p>
+<div class="tw"><table>
+<tr><th>Published behaviour</th><th>Source</th><th>Test on our data</th><th>Agreement means</th></tr>
+<tr><td>Rated 5.0 Ah; 0.21 Ω and 66 kW at 80 % SoC</td><td>Article 10 table in <code>officialDisclosureCorrelation</code> (no public URL captured)</td><td>capacity basis vs 5.0; BMS output power near 80 % SoC; apparent R from pulses ≥ 10 s</td><td>5.0 inside the method range (true on stored payload). Replace the circular "ours 5.84 Ah" row.</td></tr>
+<tr><td>2.1 kWh gross / 1.73 net / 1.8</td><td>auto-data.net, carexpert.com.au</td><td>energy per 100 SoC points</td><td>clearly below 2.1 supports 2.1 being gross (lead only)</td></tr>
+<tr><td>Starts depend on speed, SoC and demand; fewer at low speed</td><td>Nissan Technical Review No. 89</td><td>start hazard vs speed at matched SoC and demand</td><td>hazard rising with speed at fixed SoC and demand</td></tr>
+<tr><td>Rough-road generation trigger</td><td>Nissan e-POWER control page</td><td>low-speed starts vs speed-variance proxy</td><td>weakly testable; wheel speeds not logged</td></tr>
+<tr><td>SoC managed for an electric next departure</td><td>same</td><td>key-off SoC and engine-off first segment</td><td>key-off SoC above start threshold in most warm departures</td></tr>
+<tr><td>Fixed-point generation; 217 g/kWh best BSFC</td><td>Technical Review 89 (value not re-verified)</td><td>rpm occupancy, operating-point map</td><td>residency in a narrow rpm/load island (BSFC not testable: fuel is app-calculated)</td></tr>
+<tr><td>Battery warranty 8 years (market dependent)</td><td>nissan.ph</td><td>none direct</td><td>not testable: no SoH threshold published</td></tr>
+</table></div>
+<p>Not found publicly: SoC window limits, regen limit vs temperature, pack cooling specification, cell count.</p>
+
+<h3>Quality rubric (agent E, 1 to 5; judged from documentation, not execution)</h3>
+<div class="tw"><table>
+<tr><th>Criterion</th><th class="n">Score</th><th>Note</th></tr>
+<tr><td>Provenance and data integrity</td><td class="n">5</td><td>sha256 manifest, MD5 anchor, F03 handled with recorded decisions</td></tr>
+<tr><td>Claim discipline</td><td class="n">5</td><td>language gate; failed checks displayed</td></tr>
+<tr><td>Statistical rigour</td><td class="n">4</td><td>day-clustered bootstrap, TOST/MDE; several post hoc thresholds</td></tr>
+<tr><td>Tooling and gates</td><td class="n">4</td><td>staged ingestion, release gate, CI</td></tr>
+<tr><td>Reproducibility</td><td class="n">3</td><td>clean-room rebuild open; ML columns drift</td></tr>
+<tr><td>Dashboard communication</td><td class="n">3</td><td>honest but dense</td></tr>
+<tr><td>Validity / ground truth</td><td class="n">2</td><td>no external reference</td></tr>
+<tr><td>Scientific focus</td><td class="n">2</td><td>210 payload keys, 619 milestones</td></tr>
+<tr><td>Maintainability</td><td class="n">2</td><td>13k to 18k-line monoliths, CHANGELOG over 1 MB</td></tr>
+<tr><td>Generalisability</td><td class="n">2</td><td>one vehicle, one driver</td></tr>
+<tr><td>Publication readiness</td><td class="n">2</td><td>manuscript and figure selection not done</td></tr>
+<tr><td><b>Mean</b></td><td class="n"><b>3.1</b></td><td></td></tr>
+</table></div>
+
+<h2 id="next">Suggested next steps</h2>
+<ol>
+<li><b>Fix A-1</b> (aux-load cold bins and text) through new-analysis; it will change as winter data grow.</li>
+<li><b>Ingestion speed:</b> items 1 to 4 of section D are low risk and need no owner decision.</li>
+<li><b>Pre-register the winter protocol</b> now: Arrhenius resistance control, month-9 and month-12 checkpoints, equivalence SE threshold.</li>
+<li><b>Director questions:</b> capacity basis (Ah vs 2.1 kWh), Compare-mode Cold vs Warm connectors, standing rulings with envelopes.</li>
+<li><b>Compare-mode and warm-up chart fixes</b> from section C.</li>
+</ol>
+
+<div class="foot">Sources: agents A to E (Fable 5.2); scripts and outputs for A and B in <code>analyses/self_audit_2026-11-11/A</code> and <code>/B</code>. Only A-1 was re-verified on disk by the coordinator; other figures are agent-reported. Machine-oriented condensed notes: <code>SELF_AUDIT_2026-11-11.md</code> (same folder).</div>
+</main>
+</body>
+</html>

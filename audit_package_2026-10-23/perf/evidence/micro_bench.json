@@ -1,0 +1,230 @@
+{
+ "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "numpy": "2.4.4",
+ "pandas": "3.0.2",
+ "repeats": 5,
+ "B1_streamIdentity": true,
+ "B1_dayboot": [
+  {
+   "column": "engine_on_pct",
+   "nDrives": 606,
+   "nDays": 121,
+   "orig_s": 0.2378,
+   "vec_s": 0.0359,
+   "speedup": 6.6,
+   "ci95_orig": [
+    27.5,
+    30.6
+   ],
+   "ci95_vec": [
+    27.5,
+    30.6
+   ],
+   "resultEqual": true,
+   "allDrawMediansBitwiseEqual": true
+  },
+  {
+   "column": "speed_mean",
+   "nDrives": 606,
+   "nDays": 121,
+   "orig_s": 0.2358,
+   "vec_s": 0.0361,
+   "speedup": 6.5,
+   "ci95_orig": [
+    19.2,
+    22.4
+   ],
+   "ci95_vec": [
+    19.2,
+    22.4
+   ],
+   "resultEqual": true,
+   "allDrawMediansBitwiseEqual": true
+  },
+  {
+   "column": "cell_spread_loaded_p95_adj_mv",
+   "nDrives": 577,
+   "nDays": 117,
+   "orig_s": 0.2382,
+   "vec_s": 0.0337,
+   "speedup": 7.1,
+   "ci95_orig": [
+    21.7,
+    22.6
+   ],
+   "ci95_vec": [
+    21.7,
+    22.6
+   ],
+   "resultEqual": true,
+   "allDrawMediansBitwiseEqual": true
+  },
+  {
+   "column": "net_draw_per100km_corr2p",
+   "nDrives": 592,
+   "nDays": 118,
+   "orig_s": 0.2363,
+   "vec_s": 0.035,
+   "speedup": 6.8,
+   "ci95_orig": [
+    -0.36,
+    -0.12
+   ],
+   "ci95_vec": [
+    -0.36,
+    -0.12
+   ],
+   "resultEqual": true,
+   "allDrawMediansBitwiseEqual": true
+  }
+ ],
+ "B2_json": {
+  "bytes": 7558942,
+  "topLevelKeys": 173,
+  "read_s": 0.0083,
+  "loads_s": 0.067,
+  "dumps_indent1_s": 0.3395,
+  "roundTripEqualBytes": true
+ },
+ "B3_csv": {
+  "files": [
+   {
+    "file": "2026-05-11 18-57-09.csv",
+    "MB": 1.28,
+    "nCols": 94,
+    "nSlim": 20,
+    "full_s": 0.0284,
+    "usecols_s": 0.0234,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-06-12 14-24-00.csv",
+    "MB": 0.47,
+    "nCols": 37,
+    "nSlim": 24,
+    "full_s": 0.0086,
+    "usecols_s": 0.0075,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-07-02 20-46-13.csv",
+    "MB": 2.46,
+    "nCols": 39,
+    "nSlim": 26,
+    "full_s": 0.0508,
+    "usecols_s": 0.0433,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-07-19 21-29-12.csv",
+    "MB": 0.51,
+    "nCols": 39,
+    "nSlim": 26,
+    "full_s": 0.0092,
+    "usecols_s": 0.0081,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-08-02 21-33-51.csv",
+    "MB": 1.07,
+    "nCols": 42,
+    "nSlim": 27,
+    "full_s": 0.0182,
+    "usecols_s": 0.0169,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-08-18 12-41-41.csv",
+    "MB": 0.65,
+    "nCols": 77,
+    "nSlim": 24,
+    "full_s": 0.0108,
+    "usecols_s": 0.0079,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-08-31 20-38-55.csv",
+    "MB": 3.36,
+    "nCols": 78,
+    "nSlim": 24,
+    "full_s": 0.0576,
+    "usecols_s": 0.0458,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-09-09 07-39-50.csv",
+    "MB": 0.87,
+    "nCols": 78,
+    "nSlim": 24,
+    "full_s": 0.017,
+    "usecols_s": 0.0134,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-09-16 18-07-46.csv",
+    "MB": 0.51,
+    "nCols": 77,
+    "nSlim": 24,
+    "full_s": 0.0118,
+    "usecols_s": 0.009,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-09-26 12-07-59.csv",
+    "MB": 1.39,
+    "nCols": 78,
+    "nSlim": 24,
+    "full_s": 0.0278,
+    "usecols_s": 0.0214,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-10-03 14-33-03.csv",
+    "MB": 0.78,
+    "nCols": 78,
+    "nSlim": 24,
+    "full_s": 0.013,
+    "usecols_s": 0.01,
+    "slimFrameEqual": true
+   },
+   {
+    "file": "2026-10-10 06-57-23.csv",
+    "MB": 16.14,
+    "nCols": 80,
+    "nSlim": 24,
+    "full_s": 0.2956,
+    "usecols_s": 0.2046,
+    "slimFrameEqual": true
+   }
+  ],
+  "sumFull_s": 0.549,
+  "sumUsecols_s": 0.411,
+  "allEqual": true,
+  "MB": 29.5
+ },
+ "B4_senSlopeClusterBoot": {
+  "note": "x = day offset + 1e-3 * row index (distinct x within a day, like a continuous time axis); y = cell_spread_loaded_p95_adj_mv; cluster = date",
+  "runs": {
+   "150": {
+    "n": 150,
+    "nDays": 39,
+    "draws": 100,
+    "orig_s": 0.0344,
+    "pairs_s": 0.0063,
+    "speedup": 5.5,
+    "bitwiseEqualAllDraws": true,
+    "maxAbsDiff": 0.0
+   },
+   "576": {
+    "n": 576,
+    "nDays": 117,
+    "draws": 100,
+    "orig_s": 0.5747,
+    "pairs_s": 0.1425,
+    "speedup": 4.0,
+    "bitwiseEqualAllDraws": true,
+    "maxAbsDiff": 0.0
+   }
+  }
+ }
+}

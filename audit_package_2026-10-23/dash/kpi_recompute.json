@@ -1,0 +1,719 @@
+[
+ {
+  "kpi": "totalDrives",
+  "independent": 606,
+  "payload": 606,
+  "displayString": "606",
+  "renderedIn": [
+   "overview__all",
+   "overview__cold",
+   "overview__compare",
+   "overview__shoulder",
+   "overview__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "drives",
+  "note": ""
+ },
+ {
+  "kpi": "totalKm (Kpi, 0 dp)",
+  "independent": 10460.8,
+  "payload": 10460.8,
+  "displayString": "10461",
+  "renderedIn": [
+   "overview__all",
+   "overview__cold",
+   "overview__compare",
+   "overview__shoulder",
+   "overview__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "km",
+  "note": ""
+ },
+ {
+  "kpi": "totalKm (1 dp)",
+  "independent": 10460.8,
+  "payload": 10460.8,
+  "displayString": "10460.8",
+  "renderedIn": [
+   "overview__all",
+   "overview__cold",
+   "overview__compare",
+   "overview__shoulder",
+   "overview__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "km",
+  "note": ""
+ },
+ {
+  "kpi": "totalHours",
+  "independent": 232.6,
+  "payload": 232.6,
+  "displayString": "232.6",
+  "renderedIn": [
+   "overview__all",
+   "overview__cold",
+   "overview__compare",
+   "overview__shoulder",
+   "overview__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "h",
+  "note": ""
+ },
+ {
+  "kpi": "stationaryHours",
+  "independent": 33.6,
+  "payload": 33.6,
+  "displayString": "33.6h stationary",
+  "renderedIn": [
+   "overview__all",
+   "overview__cold",
+   "overview__compare",
+   "overview__shoulder",
+   "overview__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "h",
+  "note": "duration_s*stationary_pct"
+ },
+ {
+  "kpi": "movingHours",
+  "independent": 199.1,
+  "payload": 199.1,
+  "displayString": "199.1h moving",
+  "renderedIn": [
+   "overview__all",
+   "overview__cold",
+   "overview__compare",
+   "overview__shoulder",
+   "overview__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "h",
+  "note": ""
+ },
+ {
+  "kpi": "loggedDates",
+  "independent": 121,
+  "payload": 121,
+  "displayString": "121 logged dates",
+  "renderedIn": [
+   "overview__all",
+   "overview__cold",
+   "overview__compare",
+   "overview__shoulder",
+   "overview__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "days",
+  "note": ""
+ },
+ {
+  "kpi": "gtcSum",
+  "independent": 852.4,
+  "payload": 987.4,
+  "displayString": "852.4",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all",
+   "conclusions__cold"
+  ],
+  "nRenderedFiles": 14,
+  "payloadAgrees": false,
+  "unit": "GTC",
+  "note": ""
+ },
+ {
+  "kpi": "fceSum",
+  "independent": 426.2,
+  "payload": 493.7,
+  "displayString": "426.2",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all",
+   "conclusions__cold"
+  ],
+  "nRenderedFiles": 9,
+  "payloadAgrees": false,
+  "unit": "FCE",
+  "note": ""
+ },
+ {
+  "kpi": "rfEfcSum",
+  "independent": 453.1,
+  "payload": 453.1,
+  "displayString": "453.1",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 15,
+  "payloadAgrees": true,
+  "unit": "RF-EFC",
+  "note": ""
+ },
+ {
+  "kpi": "grossThroughputKwh",
+  "independent": 1790.1,
+  "payload": 1790.1,
+  "displayString": "1,790.1",
+  "renderedIn": [
+   "conclusions__all",
+   "conclusions__cold",
+   "conclusions__compare",
+   "conclusions__shoulder",
+   "conclusions__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "kWh",
+  "note": ""
+ },
+ {
+  "kpi": "peakDischargeA",
+  "independent": 205.1,
+  "payload": 205.1,
+  "displayString": "205.1",
+  "renderedIn": [
+   "conclusions__all",
+   "conclusions__cold",
+   "conclusions__compare",
+   "conclusions__shoulder",
+   "conclusions__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "A",
+  "note": ""
+ },
+ {
+  "kpi": "peakChargeA",
+  "independent": 213.0,
+  "payload": 213.0,
+  "displayString": "213.0",
+  "renderedIn": [],
+  "nRenderedFiles": 0,
+  "payloadAgrees": true,
+  "unit": "A",
+  "note": ""
+ },
+ {
+  "kpi": "tPeakC (T1_peak max)",
+  "independent": 51.0,
+  "payload": 51.0,
+  "displayString": "51",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "C",
+  "note": ""
+ },
+ {
+  "kpi": "engineOnHours",
+  "independent": 98.4,
+  "payload": 98.4,
+  "displayString": "98.4",
+  "renderedIn": [
+   "charts__compare",
+   "conclusions__all",
+   "conclusions__cold",
+   "conclusions__compare",
+   "conclusions__shoulder",
+   "conclusions__warm"
+  ],
+  "nRenderedFiles": 17,
+  "payloadAgrees": true,
+  "unit": "h",
+  "note": ""
+ },
+ {
+  "kpi": "engineHoursPer10k",
+  "independent": 94.04,
+  "payload": 94.04,
+  "displayString": "94.04",
+  "renderedIn": [
+   "conclusions__all",
+   "conclusions__cold",
+   "conclusions__compare",
+   "conclusions__shoulder",
+   "conclusions__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "h/10k km",
+  "note": ""
+ },
+ {
+  "kpi": "longDrivesN (>60 min)",
+  "independent": 53,
+  "payload": 53,
+  "displayString": "53",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "drives",
+  "note": ""
+ },
+ {
+  "kpi": "exclInvalid (ens_invalid)",
+  "independent": 2,
+  "payload": 2,
+  "displayString": "2",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "drives",
+  "note": ""
+ },
+ {
+  "kpi": "exclExtreme (ens_extreme)",
+  "independent": 41,
+  "payload": 41,
+  "displayString": "41",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "drives",
+  "note": ""
+ },
+ {
+  "kpi": "ens_outlier_v2 count",
+  "independent": 2,
+  "payload": 2,
+  "displayString": "2",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "drives",
+  "note": "canonical exclusion"
+ },
+ {
+  "kpi": "logged share of odometer %",
+  "independent": 22.3,
+  "payload": 22.3,
+  "displayString": "22.3",
+  "renderedIn": [
+   "overview__all",
+   "overview__cold",
+   "overview__compare",
+   "overview__shoulder",
+   "overview__warm"
+  ],
+  "nRenderedFiles": 5,
+  "payloadAgrees": true,
+  "unit": "%",
+  "note": "odometer external"
+ },
+ {
+  "kpi": "dateRange first",
+  "independent": "2026-05-11",
+  "payload": "2026-05-11",
+  "displayString": "2026-05-11",
+  "renderedIn": [
+   "charts__compare",
+   "conclusions__compare",
+   "cross-vehicle__compare",
+   "distribution__compare",
+   "fuel__all",
+   "fuel__cold"
+  ],
+  "nRenderedFiles": 18,
+  "payloadAgrees": true,
+  "unit": "",
+  "note": ""
+ },
+ {
+  "kpi": "dateRange last",
+  "independent": "2026-10-17",
+  "payload": "2026-10-17",
+  "displayString": "2026-10-17",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "",
+  "note": ""
+ },
+ {
+  "kpi": "cohort warm n",
+  "independent": 423,
+  "payload": 423,
+  "displayString": "423",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "drives",
+  "note": ""
+ },
+ {
+  "kpi": "cohort warm km",
+  "independent": 8279.4,
+  "payload": 8279.4,
+  "displayString": "8,279.4",
+  "renderedIn": [
+   "charts__compare",
+   "conclusions__compare",
+   "cross-vehicle__compare",
+   "distribution__compare",
+   "distribution__warm",
+   "fuel__compare"
+  ],
+  "nRenderedFiles": 11,
+  "payloadAgrees": true,
+  "unit": "km",
+  "note": ""
+ },
+ {
+  "kpi": "cohort warm days",
+  "independent": 101,
+  "payload": 101,
+  "displayString": "101",
+  "renderedIn": [
+   "charts__all",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all",
+   "conclusions__cold",
+   "conclusions__compare"
+  ],
+  "nRenderedFiles": 43,
+  "payloadAgrees": true,
+  "unit": "days",
+  "note": ""
+ },
+ {
+  "kpi": "cohort warm dateFrom",
+  "independent": "2026-05-11",
+  "payload": "2026-05-11",
+  "displayString": "2026-05-11",
+  "renderedIn": [
+   "charts__compare",
+   "conclusions__compare",
+   "cross-vehicle__compare",
+   "distribution__compare",
+   "fuel__all",
+   "fuel__cold"
+  ],
+  "nRenderedFiles": 18,
+  "payloadAgrees": true,
+  "unit": "",
+  "note": ""
+ },
+ {
+  "kpi": "cohort warm dateTo",
+  "independent": "2026-10-10",
+  "payload": "2026-10-10",
+  "displayString": "2026-10-10",
+  "renderedIn": [
+   "charts__compare",
+   "conclusions__all",
+   "conclusions__cold",
+   "conclusions__compare",
+   "conclusions__shoulder",
+   "conclusions__warm"
+  ],
+  "nRenderedFiles": 23,
+  "payloadAgrees": true,
+  "unit": "",
+  "note": ""
+ },
+ {
+  "kpi": "cohort warm ambient_time_mean range",
+  "independent": [
+   15.0,
+   37.0
+  ],
+  "payload": ">=15",
+  "note": "overrides in cohort: 0"
+ },
+ {
+  "kpi": "cohort shoulder n",
+  "independent": 170,
+  "payload": 170,
+  "displayString": "170",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "drives",
+  "note": ""
+ },
+ {
+  "kpi": "cohort shoulder km",
+  "independent": 1979.8,
+  "payload": 1979.84,
+  "displayString": "1,979.8",
+  "renderedIn": [
+   "charts__compare",
+   "conclusions__compare",
+   "cross-vehicle__compare",
+   "distribution__compare",
+   "distribution__shoulder",
+   "fuel__compare"
+  ],
+  "nRenderedFiles": 11,
+  "payloadAgrees": true,
+  "unit": "km",
+  "note": ""
+ },
+ {
+  "kpi": "cohort shoulder days",
+  "independent": 50,
+  "payload": 50,
+  "displayString": "50",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "days",
+  "note": ""
+ },
+ {
+  "kpi": "cohort shoulder dateFrom",
+  "independent": "2026-05-12",
+  "payload": "2026-05-12",
+  "displayString": "2026-05-12",
+  "renderedIn": [
+   "charts__compare",
+   "conclusions__compare",
+   "cross-vehicle__compare",
+   "distribution__compare",
+   "fuel__compare",
+   "health__compare"
+  ],
+  "nRenderedFiles": 10,
+  "payloadAgrees": true,
+  "unit": "",
+  "note": ""
+ },
+ {
+  "kpi": "cohort shoulder dateTo",
+  "independent": "2026-10-17",
+  "payload": "2026-10-17",
+  "displayString": "2026-10-17",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "",
+  "note": ""
+ },
+ {
+  "kpi": "cohort shoulder ambient_time_mean range",
+  "independent": [
+   5.0,
+   14.85
+  ],
+  "payload": ">5 && <15",
+  "note": "overrides in cohort: 1"
+ },
+ {
+  "kpi": "cohort cold n",
+  "independent": 13,
+  "payload": 13,
+  "displayString": "13",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "drives",
+  "note": ""
+ },
+ {
+  "kpi": "cohort cold km",
+  "independent": 201.6,
+  "payload": 201.6,
+  "displayString": "201.6",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "conclusions__compare",
+   "cross-vehicle__compare",
+   "distribution__cold"
+  ],
+  "nRenderedFiles": 18,
+  "payloadAgrees": true,
+  "unit": "km",
+  "note": ""
+ },
+ {
+  "kpi": "cohort cold days",
+  "independent": 5,
+  "payload": 5,
+  "displayString": "5",
+  "renderedIn": [
+   "charts__all",
+   "charts__cold",
+   "charts__compare",
+   "charts__shoulder",
+   "charts__warm",
+   "conclusions__all"
+  ],
+  "nRenderedFiles": 50,
+  "payloadAgrees": true,
+  "unit": "days",
+  "note": ""
+ },
+ {
+  "kpi": "cohort cold dateFrom",
+  "independent": "2026-09-30",
+  "payload": "2026-09-30",
+  "displayString": "2026-09-30",
+  "renderedIn": [
+   "charts__compare",
+   "conclusions__all",
+   "conclusions__cold",
+   "conclusions__compare",
+   "conclusions__shoulder",
+   "conclusions__warm"
+  ],
+  "nRenderedFiles": 22,
+  "payloadAgrees": true,
+  "unit": "",
+  "note": ""
+ },
+ {
+  "kpi": "cohort cold dateTo",
+  "independent": "2026-10-14",
+  "payload": "2026-10-14",
+  "displayString": "2026-10-14",
+  "renderedIn": [
+   "charts__compare",
+   "conclusions__all",
+   "conclusions__cold",
+   "conclusions__compare",
+   "conclusions__shoulder",
+   "conclusions__warm"
+  ],
+  "nRenderedFiles": 26,
+  "payloadAgrees": true,
+  "unit": "",
+  "note": ""
+ },
+ {
+  "kpi": "cohort cold ambient_time_mean range",
+  "independent": [
+   3.0,
+   5.0
+  ],
+  "payload": "<=5",
+  "note": "overrides in cohort: 0"
+ },
+ {
+  "kpi": "drive_type counts",
+  "independent": {
+   "urban": 510,
+   "mixed_highway": 37,
+   "mixed": 33,
+   "highway": 23,
+   "unknown": 3
+  },
+  "payload": null
+ },
+ {
+  "kpi": "sessionGroups sums",
+  "independent": {
+   "drives": 606,
+   "km": 10460.8
+  },
+  "payload": {
+   "drives": 606,
+   "km": 10460.9,
+   "maxGroupKm": 1091.2,
+   "barScaleKm": 1100
+  }
+ }
+]

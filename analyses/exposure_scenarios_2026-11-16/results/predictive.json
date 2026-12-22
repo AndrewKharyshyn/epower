@@ -1,0 +1,259 @@
+{
+ "pulseResistance": {
+  "M0_T_soc_cadence": {
+   "n": 385,
+   "nDays": 120,
+   "resid_sd_log": 0.0855,
+   "invT": [
+    2114.6422,
+    1974.6887,
+    2244.8758
+   ],
+   "soc_c": [
+    -0.0026,
+    -0.0049,
+    -0.0004
+   ],
+   "slow": [
+    -2.1268,
+    -4.0455,
+    0.0002
+   ]
+  },
+  "M1_plus_time": {
+   "n": 385,
+   "nDays": 120,
+   "resid_sd_log": 0.0852,
+   "invT": [
+    2152.848,
+    2001.094,
+    2293.8458
+   ],
+   "soc_c": [
+    -0.0025,
+    -0.0049,
+    -0.0004
+   ],
+   "slow": [
+    -2.7909,
+    -4.7228,
+    -0.6573
+   ],
+   "t_days": [
+    -6.5576,
+    -16.1938,
+    2.6805
+   ]
+  },
+  "M2_plus_time_step": {
+   "n": 385,
+   "nDays": 120,
+   "resid_sd_log": 0.0849,
+   "invT": [
+    2173.4709,
+    2019.1347,
+    2317.3728
+   ],
+   "soc_c": [
+    -0.0023,
+    -0.0045,
+    -0.0002
+   ],
+   "slow": [
+    -2.944,
+    -4.9131,
+    -0.881
+   ],
+   "t_days": [
+    -0.9635,
+    -12.7796,
+    11.1966
+   ],
+   "post": [
+    -2.5699,
+    -5.8687,
+    0.2675
+   ]
+  },
+  "M3_step_only": {
+   "n": 385,
+   "nDays": 120,
+   "resid_sd_log": 0.0849,
+   "invT": [
+    2170.8611,
+    2023.5191,
+    2311.9051
+   ],
+   "soc_c": [
+    -0.0023,
+    -0.0045,
+    -0.0002
+   ],
+   "slow": [
+    -2.887,
+    -4.6757,
+    -1.0702
+   ],
+   "post": [
+    -2.7149,
+    -5.2925,
+    -0.4261
+   ]
+  },
+  "units": "t_days: percent per year; post, slow: percent level; invT: K (Ea = coef x 8.314e-3 kJ/mol)"
+ },
+ "identification": {
+  "corr_calendarDays_vs_cumAh": 0.9899,
+  "corr_calendarDays_vs_cumArrheniusAh": 0.9693,
+  "corr_calendarDays_vs_step": 0.7305,
+  "corr_calendarDays_vs_invT": 0.5317,
+  "corr_step_vs_invT": 0.498,
+  "VIF_time_in_M2": 2.6,
+  "VIF_time_when_cumAh_added": 99.3,
+  "reading": "calendar time and cumulative throughput are nearly collinear on one vehicle: a calendar term and a cycle term cannot be separated by regression; only their sum (a time trend) is estimable, and the step shares variance with it"
+ },
+ "power": {
+  "dayResidual_sd_log": 0.0547,
+  "dayResidual_lag1_autocorr": 0.194,
+  "nDays": 120,
+  "projection": {
+   "span183d_noStep": {
+    "se_pctPerYear": 4.09,
+    "mde80_pctPerYear": 11.45
+   },
+   "span183d_withStep": {
+    "se_pctPerYear": 5.93,
+    "mde80_pctPerYear": 16.6
+   },
+   "span365d_noStep": {
+    "se_pctPerYear": 1.46,
+    "mde80_pctPerYear": 4.09
+   },
+   "span365d_withStep": {
+    "se_pctPerYear": 2.72,
+    "mde80_pctPerYear": 7.61
+   },
+   "span730d_noStep": {
+    "se_pctPerYear": 0.52,
+    "mde80_pctPerYear": 1.45
+   },
+   "span730d_withStep": {
+    "se_pctPerYear": 0.71,
+    "mde80_pctPerYear": 1.99
+   }
+  },
+  "note": "minimum detectable linear trend of the resistance proxy (80 % power, two-sided 5 %), AR(1) day errors, same day density; the step at day 142 (2026-09-30) costs precision because it sits inside the window"
+ },
+ "holdoutByMonth_resistance": {
+  "train": {
+   "n": 214,
+   "nDays": 67,
+   "EaR_kJmol": [
+    16.63,
+    14.85,
+    18.29
+   ],
+   "T_range": [
+    14.9,
+    44.0
+   ]
+  },
+  "test": {
+   "n": 171,
+   "nDays": 53,
+   "T_range": [
+    8.5,
+    37.8
+   ],
+   "meanLogError_pct": {
+    "est": -0.46,
+    "lo": -2.19,
+    "hi": 1.27
+   },
+   "rmse_log": 0.1022,
+   "byTband": [
+    {
+     "T": "5-15",
+     "n": 18,
+     "meanErr_pct": 5.78
+    },
+    {
+     "T": "15-20",
+     "n": 32,
+     "meanErr_pct": 1.47
+    },
+    {
+     "T": "20-25",
+     "n": 39,
+     "meanErr_pct": -2.39
+    },
+    {
+     "T": "25-30",
+     "n": 36,
+     "meanErr_pct": -2.03
+    },
+    {
+     "T": "30-45",
+     "n": 46,
+     "meanErr_pct": -1.39
+    }
+   ]
+  }
+ },
+ "cellSpread": {
+  "time_only": {
+   "n": 633,
+   "nDays": 126,
+   "Tc": [
+    -0.033,
+    -0.101,
+    0.039
+   ],
+   "Ipk": [
+    5.504,
+    4.47,
+    6.533
+   ],
+   "slow": [
+    0.36,
+    -0.805,
+    1.52
+   ],
+   "t_days": [
+    10.981,
+    6.721,
+    15.862
+   ]
+  },
+  "time_and_step": {
+   "n": 633,
+   "nDays": 126,
+   "Tc": [
+    -0.015,
+    -0.083,
+    0.066
+   ],
+   "Ipk": [
+    5.4,
+    4.311,
+    6.403
+   ],
+   "slow": [
+    0.955,
+    -0.148,
+    2.246
+   ],
+   "t_days": [
+    3.817,
+    0.187,
+    7.483
+   ],
+   "post": [
+    3.536,
+    2.245,
+    5.132
+   ]
+  },
+  "units": "mV; t_days per year; Tc per C; Ipk per 100 A; model-derived association, cause unidentified"
+ }
+}

@@ -1,0 +1,853 @@
+{
+ "tag": "cold",
+ "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "work": "C:\\Users\\AndriiKharyshyn\\AppData\\Local\\Temp\\claude\\C--Users-AndriiKharyshyn-Downloads-X-Trail-Investigation-Repo-xtrail-repo\\c79bb726-9a5d-4cd6-a1f9-aaa18adb4ec5\\scratchpad\\pf_work",
+ "rawCacheEntriesBefore": 0,
+ "addMissing": {
+  "added": 606,
+  "pending": 0,
+  "wall_s": 71.7,
+  "cpu_s": 68.7,
+  "peakWS_MiB": 0.0
+ },
+ "build": {
+  "wall_s": 1914.8,
+  "cpu_s": 1883.3,
+  "peakWS_MiB": 0.0,
+  "cprofile": true
+ },
+ "topCumulativeCsa": [
+  {
+   "fn": "build_summary_arrays",
+   "file": "compute_summary_arrays.py",
+   "line": 16987,
+   "calls": 1,
+   "selfS": 0.29,
+   "cumS": 1914.81
+  },
+  {
+   "fn": "_sen_slope",
+   "file": "compute_summary_arrays.py",
+   "line": 15349,
+   "calls": 88810,
+   "selfS": 153.91,
+   "cumS": 262.85
+  },
+  {
+   "fn": "_buffer_impulse_events",
+   "file": "compute_summary_arrays.py",
+   "line": 5863,
+   "calls": 3359,
+   "selfS": 6.35,
+   "cumS": 209.22
+  },
+  {
+   "fn": "category_A",
+   "file": "compute_summary_arrays.py",
+   "line": 798,
+   "calls": 1,
+   "selfS": 0.01,
+   "cumS": 203.55
+  },
+  {
+   "fn": "_thermal_fuel_penalty",
+   "file": "compute_summary_arrays.py",
+   "line": 14249,
+   "calls": 1,
+   "selfS": 0.81,
+   "cumS": 172.35
+  },
+  {
+   "fn": "_carryover_thermal_decay",
+   "file": "compute_summary_arrays.py",
+   "line": 14868,
+   "calls": 2,
+   "selfS": 0.0,
+   "cumS": 144.78
+  },
+  {
+   "fn": "_start_event_chain",
+   "file": "compute_summary_arrays.py",
+   "line": 12428,
+   "calls": 1,
+   "selfS": 0.35,
+   "cumS": 135.07
+  },
+  {
+   "fn": "comb_ratio_from",
+   "file": "compute_summary_arrays.py",
+   "line": 14333,
+   "calls": 4001,
+   "selfS": 1.85,
+   "cumS": 121.74
+  },
+  {
+   "fn": "_car_off_standby",
+   "file": "compute_summary_arrays.py",
+   "line": 15383,
+   "calls": 1,
+   "selfS": 0.0,
+   "cumS": 113.48
+  },
+  {
+   "fn": "_csg_grid",
+   "file": "compute_summary_arrays.py",
+   "line": 8970,
+   "calls": 4242,
+   "selfS": 0.38,
+   "cumS": 89.7
+  },
+  {
+   "fn": "_cell_health_trend",
+   "file": "compute_summary_arrays.py",
+   "line": 621,
+   "calls": 1,
+   "selfS": 4.41,
+   "cumS": 89.37
+  },
+  {
+   "fn": "_buffer_debt_recovery",
+   "file": "compute_summary_arrays.py",
+   "line": 10559,
+   "calls": 1,
+   "selfS": 0.16,
+   "cumS": 86.67
+  },
+  {
+   "fn": "_buffer_debt_recovery_events",
+   "file": "compute_summary_arrays.py",
+   "line": 10458,
+   "calls": 979,
+   "selfS": 0.58,
+   "cumS": 85.39
+  },
+  {
+   "fn": "_ramp_latency_events",
+   "file": "compute_summary_arrays.py",
+   "line": 6057,
+   "calls": 1774,
+   "selfS": 4.67,
+   "cumS": 81.16
+  },
+  {
+   "fn": "_crawl_stop_go",
+   "file": "compute_summary_arrays.py",
+   "line": 9205,
+   "calls": 1,
+   "selfS": 0.74,
+   "cumS": 77.86
+  },
+  {
+   "fn": "_of_grid",
+   "file": "compute_summary_arrays.py",
+   "line": 14180,
+   "calls": 1212,
+   "selfS": 0.07,
+   "cumS": 73.24
+  },
+  {
+   "fn": "_start_event_analytics",
+   "file": "compute_summary_arrays.py",
+   "line": 6242,
+   "calls": 1,
+   "selfS": 0.25,
+   "cumS": 72.66
+  },
+  {
+   "fn": "_heat_soak_carryover",
+   "file": "compute_summary_arrays.py",
+   "line": 7366,
+   "calls": 1,
+   "selfS": 0.02,
+   "cumS": 50.11
+  },
+  {
+   "fn": "_thermal_fuel_penalty_continuous",
+   "file": "compute_summary_arrays.py",
+   "line": 14466,
+   "calls": 1,
+   "selfS": 0.39,
+   "cumS": 47.34
+  },
+  {
+   "fn": "_power_fade",
+   "file": "compute_summary_arrays.py",
+   "line": 2375,
+   "calls": 1,
+   "selfS": 0.0,
+   "cumS": 46.69
+  },
+  {
+   "fn": "_baro_compensation",
+   "file": "compute_summary_arrays.py",
+   "line": 13831,
+   "calls": 1,
+   "selfS": 0.28,
+   "cumS": 45.42
+  },
+  {
+   "fn": "category_B",
+   "file": "compute_summary_arrays.py",
+   "line": 5264,
+   "calls": 1,
+   "selfS": 0.45,
+   "cumS": 45.07
+  },
+  {
+   "fn": "_bc_aligned",
+   "file": "compute_summary_arrays.py",
+   "line": 13807,
+   "calls": 606,
+   "selfS": 0.04,
+   "cumS": 43.69
+  },
+  {
+   "fn": "_buffer_impulse_summary",
+   "file": "compute_summary_arrays.py",
+   "line": 5948,
+   "calls": 1,
+   "selfS": 0.14,
+   "cumS": 41.68
+  },
+  {
+   "fn": "add",
+   "file": "compute_summary_arrays.py",
+   "line": 3805,
+   "calls": 606,
+   "selfS": 2.81,
+   "cumS": 37.14
+  },
+  {
+   "fn": "_vgt_airpath",
+   "file": "compute_summary_arrays.py",
+   "line": 12762,
+   "calls": 1,
+   "selfS": 0.2,
+   "cumS": 35.4
+  },
+  {
+   "fn": "_ramp_latency_summary",
+   "file": "compute_summary_arrays.py",
+   "line": 6130,
+   "calls": 1,
+   "selfS": 0.19,
+   "cumS": 33.38
+  },
+  {
+   "fn": "_engine_start_context",
+   "file": "compute_summary_arrays.py",
+   "line": 10293,
+   "calls": 1,
+   "selfS": 0.28,
+   "cumS": 32.88
+  },
+  {
+   "fn": "_soc_balanced_fuel",
+   "file": "compute_summary_arrays.py",
+   "line": 12080,
+   "calls": 1,
+   "selfS": 0.2,
+   "cumS": 32.16
+  },
+  {
+   "fn": "_hf_perdrive",
+   "file": "compute_summary_arrays.py",
+   "line": 12030,
+   "calls": 606,
+   "selfS": 0.04,
+   "cumS": 31.57
+  },
+  {
+   "fn": "_handoff_sequence_events",
+   "file": "compute_summary_arrays.py",
+   "line": 12219,
+   "calls": 1168,
+   "selfS": 1.25,
+   "cumS": 31.32
+  },
+  {
+   "fn": "_vgt_drive",
+   "file": "compute_summary_arrays.py",
+   "line": 12727,
+   "calls": 606,
+   "selfS": 0.04,
+   "cumS": 30.58
+  },
+  {
+   "fn": "_headroom_utilization_summary",
+   "file": "compute_summary_arrays.py",
+   "line": 6653,
+   "calls": 1,
+   "selfS": 0.26,
+   "cumS": 28.61
+  },
+  {
+   "fn": "_k_ladder_scenarios",
+   "file": "compute_summary_arrays.py",
+   "line": 4957,
+   "calls": 1,
+   "selfS": 0.17,
+   "cumS": 28.36
+  },
+  {
+   "fn": "_headroom_utilization_events",
+   "file": "compute_summary_arrays.py",
+   "line": 6595,
+   "calls": 375,
+   "selfS": 0.07,
+   "cumS": 27.75
+  },
+  {
+   "fn": "_soc_control_surface",
+   "file": "compute_summary_arrays.py",
+   "line": 13399,
+   "calls": 1,
+   "selfS": 0.18,
+   "cumS": 27.09
+  },
+  {
+   "fn": "_esm_grid",
+   "file": "compute_summary_arrays.py",
+   "line": 11108,
+   "calls": 1212,
+   "selfS": 0.11,
+   "cumS": 25.75
+  },
+  {
+   "fn": "_handoff_sequence",
+   "file": "compute_summary_arrays.py",
+   "line": 12282,
+   "calls": 1,
+   "selfS": 0.14,
+   "cumS": 22.68
+  },
+  {
+   "fn": "_high_soc_regen",
+   "file": "compute_summary_arrays.py",
+   "line": 12924,
+   "calls": 1,
+   "selfS": 0.22,
+   "cumS": 22.21
+  },
+  {
+   "fn": "_crawl_stop_go_phases",
+   "file": "compute_summary_arrays.py",
+   "line": 9406,
+   "calls": 1,
+   "selfS": 0.18,
+   "cumS": 20.55
+  }
+ ],
+ "topSelfAll": [
+  {
+   "fn": "_sen_slope",
+   "file": "compute_summary_arrays.py",
+   "line": 15349,
+   "calls": 88810,
+   "selfS": 153.91,
+   "cumS": 262.85
+  },
+  {
+   "fn": "read",
+   "file": "c_parser_wrapper.py",
+   "line": 203,
+   "calls": 4357,
+   "selfS": 132.04,
+   "cumS": 133.02
+  },
+  {
+   "fn": "__iter__",
+   "file": "datetimes.py",
+   "line": 670,
+   "calls": 12648633,
+   "selfS": 103.01,
+   "cumS": 103.28
+  },
+  {
+   "fn": "_array_strptime_with_fallback",
+   "file": "datetimes.py",
+   "line": 459,
+   "calls": 4161,
+   "selfS": 79.91,
+   "cumS": 80.65
+  },
+  {
+   "fn": "<method 'partition' of 'numpy.ndarray' objects>",
+   "file": "~",
+   "line": 0,
+   "calls": 785578,
+   "selfS": 76.4,
+   "cumS": 76.4
+  },
+  {
+   "fn": "<method 'decompress' of 'zlib._ZlibDecompressor' objects>",
+   "file": "~",
+   "line": 0,
+   "calls": 139158,
+   "selfS": 60.76,
+   "cumS": 60.76
+  },
+  {
+   "fn": "<built-in method builtins.isinstance>",
+   "file": "~",
+   "line": 0,
+   "calls": 273314627,
+   "selfS": 44.4,
+   "cumS": 70.43
+  },
+  {
+   "fn": "<built-in method _io.open>",
+   "file": "~",
+   "line": 0,
+   "calls": 30921,
+   "selfS": 41.05,
+   "cumS": 41.05
+  },
+  {
+   "fn": "<method 'reduce' of 'numpy.ufunc' objects>",
+   "file": "~",
+   "line": 0,
+   "calls": 15230517,
+   "selfS": 37.85,
+   "cumS": 37.85
+  },
+  {
+   "fn": "<built-in method zlib.crc32>",
+   "file": "~",
+   "line": 0,
+   "calls": 162381,
+   "selfS": 36.28,
+   "cumS": 36.28
+  },
+  {
+   "fn": "__finalize__",
+   "file": "generic.py",
+   "line": 6131,
+   "calls": 6865301,
+   "selfS": 21.12,
+   "cumS": 31.01
+  },
+  {
+   "fn": "<genexpr>",
+   "file": "_twodim_base_impl.py",
+   "line": 1137,
+   "calls": 266430,
+   "selfS": 21.09,
+   "cumS": 23.1
+  },
+  {
+   "fn": "<built-in method _pickle.load>",
+   "file": "~",
+   "line": 0,
+   "calls": 23223,
+   "selfS": 19.64,
+   "cumS": 141.27
+  },
+  {
+   "fn": "boot_slopes",
+   "file": "soak_tau.py",
+   "line": 31,
+   "calls": 22,
+   "selfS": 18.02,
+   "cumS": 280.01
+  },
+  {
+   "fn": "_huber_loss_and_gradient",
+   "file": "_huber.py",
+   "line": 19,
+   "calls": 258065,
+   "selfS": 16.9,
+   "cumS": 40.74
+  },
+  {
+   "fn": "sanitize_array",
+   "file": "construction.py",
+   "line": 531,
+   "calls": 2285800,
+   "selfS": 15.81,
+   "cumS": 43.29
+  },
+  {
+   "fn": "<built-in method scipy.optimize._lbfgsb.setulb>",
+   "file": "~",
+   "line": 0,
+   "calls": 481968,
+   "selfS": 14.57,
+   "cumS": 14.57
+  },
+  {
+   "fn": "_objects_to_td64ns",
+   "file": "timedeltas.py",
+   "line": 1242,
+   "calls": 292,
+   "selfS": 13.85,
+   "cumS": 25.43
+  },
+  {
+   "fn": "<built-in method nt._path_exists>",
+   "file": "~",
+   "line": 0,
+   "calls": 46455,
+   "selfS": 13.83,
+   "cumS": 13.83
+  },
+  {
+   "fn": "<built-in method builtins.len>",
+   "file": "~",
+   "line": 0,
+   "calls": 57772003,
+   "selfS": 12.28,
+   "cumS": 17.21
+  },
+  {
+   "fn": "__setattr__",
+   "file": "generic.py",
+   "line": 6208,
+   "calls": 8692060,
+   "selfS": 12.24,
+   "cumS": 27.33
+  },
+  {
+   "fn": "readinto",
+   "file": "_compression.py",
+   "line": 66,
+   "calls": 139158,
+   "selfS": 11.52,
+   "cumS": 112.94
+  },
+  {
+   "fn": "<method 'read' of '_io.BufferedReader' objects>",
+   "file": "~",
+   "line": 0,
+   "calls": 812145,
+   "selfS": 11.43,
+   "cumS": 119.08
+  },
+  {
+   "fn": "iget",
+   "file": "managers.py",
+   "line": 1205,
+   "calls": 2240012,
+   "selfS": 11.1,
+   "cumS": 35.04
+  },
+  {
+   "fn": "_take_nd_ndarray",
+   "file": "take.py",
+   "line": 118,
+   "calls": 1361611,
+   "selfS": 10.86,
+   "cumS": 20.33
+  },
+  {
+   "fn": "_instancecheck",
+   "file": "generic.py",
+   "line": 43,
+   "calls": 33116266,
+   "selfS": 10.83,
+   "cumS": 24.64
+  },
+  {
+   "fn": "<built-in method builtins.getattr>",
+   "file": "~",
+   "line": 0,
+   "calls": 60595846,
+   "selfS": 10.38,
+   "cumS": 11.17
+  },
+  {
+   "fn": "__init__",
+   "file": "generic.py",
+   "line": 258,
+   "calls": 6390115,
+   "selfS": 9.52,
+   "cumS": 12.49
+  },
+  {
+   "fn": "__init__",
+   "file": "series.py",
+   "line": 369,
+   "calls": 1405279,
+   "selfS": 9.44,
+   "cumS": 70.84
+  },
+  {
+   "fn": "should_cache",
+   "file": "datetimes.py",
+   "line": 156,
+   "calls": 47574,
+   "selfS": 9.4,
+   "cumS": 113.97
+  },
+  {
+   "fn": "_check",
+   "file": "generic.py",
+   "line": 38,
+   "calls": 33209158,
+   "selfS": 9.14,
+   "cumS": 13.26
+  },
+  {
+   "fn": "lstsq",
+   "file": "_linalg.py",
+   "line": 2417,
+   "calls": 21250,
+   "selfS": 8.86,
+   "cumS": 9.15
+  },
+  {
+   "fn": "_simple_new",
+   "file": "base.py",
+   "line": 652,
+   "calls": 4778269,
+   "selfS": 8.14,
+   "cumS": 11.6
+  },
+  {
+   "fn": "__getitem__",
+   "file": "frame.py",
+   "line": 4337,
+   "calls": 2501481,
+   "selfS": 8.05,
+   "cumS": 189.79
+  },
+  {
+   "fn": "__getitem__",
+   "file": "_mixins.py",
+   "line": 287,
+   "calls": 6478869,
+   "selfS": 8.03,
+   "cumS": 20.61
+  },
+  {
+   "fn": "_compile",
+   "file": "__init__.py",
+   "line": 280,
+   "calls": 19195577,
+   "selfS": 7.38,
+   "cumS": 12.47
+  },
+  {
+   "fn": "<method 'flatten' of 'numpy.ndarray' objects>",
+   "file": "~",
+   "line": 0,
+   "calls": 820546,
+   "selfS": 7.35,
+   "cumS": 7.35
+  },
+  {
+   "fn": "apply",
+   "file": "managers.py",
+   "line": 396,
+   "calls": 1563998,
+   "selfS": 7.26,
+   "cumS": 46.93
+  },
+  {
+   "fn": "_call_cython_op",
+   "file": "ops.py",
+   "line": 358,
+   "calls": 36221,
+   "selfS": 7.23,
+   "cumS": 8.05
+  },
+  {
+   "fn": "__init__",
+   "file": "c_parser_wrapper.py",
+   "line": 65,
+   "calls": 4357,
+   "selfS": 6.99,
+   "cumS": 7.61
+  }
+ ],
+ "readCsv": [
+  {
+   "fn": "load",
+   "file": "__init__.py",
+   "line": 274,
+   "calls": 5,
+   "selfS": 0.0,
+   "cumS": 0.0
+  },
+  {
+   "fn": "loads",
+   "file": "__init__.py",
+   "line": 299,
+   "calls": 6,
+   "selfS": 0.0,
+   "cumS": 0.01
+  },
+  {
+   "fn": "dumps",
+   "file": "__init__.py",
+   "line": 183,
+   "calls": 2,
+   "selfS": 0.0,
+   "cumS": 0.02
+  },
+  {
+   "fn": "percentile",
+   "file": "_function_base_impl.py",
+   "line": 4052,
+   "calls": 29938,
+   "selfS": 0.14,
+   "cumS": 6.23
+  },
+  {
+   "fn": "concatenate",
+   "file": "multiarray.py",
+   "line": 197,
+   "calls": 1110643,
+   "selfS": 0.15,
+   "cumS": 0.15
+  },
+  {
+   "fn": "median",
+   "file": "_function_base_impl.py",
+   "line": 3902,
+   "calls": 753201,
+   "selfS": 0.75,
+   "cumS": 105.63
+  },
+  {
+   "fn": "to_datetime",
+   "file": "datetimes.py",
+   "line": 687,
+   "calls": 48917,
+   "selfS": 0.69,
+   "cumS": 204.29
+  },
+  {
+   "fn": "median",
+   "file": "extras.py",
+   "line": 678,
+   "calls": 4,
+   "selfS": 0.0,
+   "cumS": 0.0
+  },
+  {
+   "fn": "median",
+   "file": "generic.py",
+   "line": 11835,
+   "calls": 56567,
+   "selfS": 0.08,
+   "cumS": 7.09
+  },
+  {
+   "fn": "median",
+   "file": "series.py",
+   "line": 8117,
+   "calls": 56567,
+   "selfS": 0.07,
+   "cumS": 7.16
+  },
+  {
+   "fn": "read_csv",
+   "file": "readers.py",
+   "line": 349,
+   "calls": 4357,
+   "selfS": 0.08,
+   "cumS": 148.63
+  }
+ ],
+ "vsShipped": {
+  "nKeys": [
+   135,
+   173
+  ],
+  "identical": 123,
+  "differing": [
+   "_artifactStamps",
+   "_provenance",
+   "ambientTable",
+   "assumptionsRegistry",
+   "capacityBasis",
+   "cohortDistributions",
+   "cohortMeta",
+   "cohortSupport",
+   "comparisonCube",
+   "crawlStopGo",
+   "crossVehicle",
+   "dependenceSensitivity",
+   "determinism",
+   "energyUncertaintyMC",
+   "engineStartRate",
+   "engineStartsByType",
+   "evTraction",
+   "evidenceLedger",
+   "exposureBasis",
+   "fadeModes",
+   "fuelAnalytics",
+   "fuelContract",
+   "fuelStates",
+   "fuelWarmup",
+   "generatorTractionRecon",
+   "highwaySessionGtc",
+   "integrationScenarios",
+   "loggerCadence",
+   "masterRefitAudit",
+   "masterRefitProvenance",
+   "meta",
+   "powerFadeEquivalence",
+   "provenanceSensitivity",
+   "records",
+   "recordsContract",
+   "regenCaptureV2",
+   "regenCaptureV2H",
+   "regenCaptureV2HStudy",
+   "regenCaptureV2Study",
+   "regenDisplayV2",
+   "regenLegacySensitivity",
+   "regenSocStandardized",
+   "regenSocStandardizedStudy",
+   "seasonalCharts",
+   "serialDependence",
+   "socHysteresisV2",
+   "spreadFitProvenance",
+   "thermalSupportLedger",
+   "urbanContrastBlocks",
+   "windowCaveat"
+  ],
+  "missingInRebuild": [
+   "ambientTable",
+   "assumptionsRegistry",
+   "capacityBasis",
+   "cohortDistributions",
+   "cohortMeta",
+   "cohortSupport",
+   "comparisonCube",
+   "crossVehicle",
+   "dependenceSensitivity",
+   "engineStartRate",
+   "exposureBasis",
+   "fuelAnalytics",
+   "fuelContract",
+   "fuelStates",
+   "fuelWarmup",
+   "generatorTractionRecon",
+   "highwaySessionGtc",
+   "integrationScenarios",
+   "loggerCadence",
+   "masterRefitAudit",
+   "masterRefitProvenance",
+   "powerFadeEquivalence",
+   "provenanceSensitivity",
+   "recordsContract",
+   "regenCaptureV2",
+   "regenCaptureV2H",
+   "regenCaptureV2HStudy",
+   "regenCaptureV2Study",
+   "regenDisplayV2",
+   "regenLegacySensitivity",
+   "regenSocStandardized",
+   "regenSocStandardizedStudy",
+   "seasonalCharts",
+   "serialDependence",
+   "spreadFitProvenance",
+   "thermalSupportLedger",
+   "urbanContrastBlocks",
+   "windowCaveat"
+  ],
+  "extraInRebuild": []
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "distance": {
+  "channel": "\u041f\u0440\u043e\u0439\u0434\u0435\u043d\u0438\u0439 \u0448\u043b\u044f\u0445(\u0437\u0430\u0433\u0430\u043b\u044c\u043d\u0438\u0439) (km): logger-app cumulative distance counter (raw resolution about 1e-6 km), not the vehicle odometer",
+  "masterRule": "round(odo_end,1) - round(odo_start,1) (endpoint rounding before differencing)",
+  "nCompared": 605,
+  "maxAbsDiff_master_vs_unrounded_km": 0.09515199999968793,
+  "meanAbsDiff_km": 0.03135464297526727,
+  "sumDiff_km": -0.5252109999993829,
+  "n_absDiff_gt_0p05": 143,
+  "shortTrips_lt2km": {
+   "n": 158,
+   "medianAbsRelErr": 0.022988505747003774,
+   "p95AbsRelErr": 0.0764268132121465,
+   "maxAbsRelErr": 0.27932315276320513
+  },
+  "repairedRow": {
+   "distance_km": 0.44,
+   "distance_endpoint_raw_km": -2.5,
+   "odo_start": 7969.5,
+   "odo_end": 7967.0,
+   "file": "20260906_122920.csv",
+   "rc_trip_meter_km": 0.443,
+   "rc_speed_obd_integral_km": 0.442517222222252
+  },
+  "tripMeter_vs_odoCounter": {
+   "n": 593,
+   "medianRel": 0.0,
+   "p05": -3.897979404566857e-06,
+   "p95": 4.796229118171848e-06
+  },
+  "speed_obdIntegral_vs_odoCounter": {
+   "n": 593,
+   "medianRel": -2.5545495146063233e-05,
+   "p05": -0.0030165135301578687,
+   "p95": 0.004469379115386236,
+   "sumRel": -3.2974125195025394e-05
+  },
+  "speed_vcmIntegral_vs_odoCounter": {
+   "n": 227,
+   "medianRel": 0.016773586942089087,
+   "p05": 0.006292342792003697,
+   "p95": 0.03954677328777734,
+   "sumRel": 0.00842439236509737
+  }
+ },
+ "integrators": {
+  "baseline": {
+   "name": "piecewise-linear power with exact zero-crossing split, V nearest within 1.5 s, step cap 5 s",
+   "corpusThrKwh": 1790.060664053347,
+   "corpusNetKwh": -54.660238170176285,
+   "nDrives": 592
+  },
+  "alternatives": {
+   "trap_netsplit": {
+    "corpusThrKwh": 1748.7133556490705,
+    "corpusThrRelToBaseline": -0.023098272161710454,
+    "corpusNetKwh": -54.660238170176285,
+    "corpusNetShiftKwh": 0.0,
+    "perDriveRelThr_p05_p50_p95": [
+     -0.03489570936687807,
+     -0.014002732500230292,
+     -0.004213706271369199
+    ],
+    "perDriveMaxAbsRelThr": 0.05812022940256269,
+    "nDrives": 592
+   },
+   "zoh_left": {
+    "corpusThrKwh": 1869.2505417822192,
+    "corpusThrRelToBaseline": 0.04423865588418541,
+    "corpusNetKwh": -55.52156591124133,
+    "corpusNetShiftKwh": -0.8613277410650468,
+    "perDriveRelThr_p05_p50_p95": [
+     0.008248752552165022,
+     0.027701166267303446,
+     0.06712453253890242
+    ],
+    "perDriveMaxAbsRelThr": 0.11751082529143068,
+    "nDrives": 592
+   },
+   "zoh_right": {
+    "corpusThrKwh": 1868.8244246080485,
+    "corpusThrRelToBaseline": 0.044000609664452295,
+    "corpusNetKwh": -53.79891042911124,
+    "corpusNetShiftKwh": 0.8613277410650468,
+    "perDriveRelThr_p05_p50_p95": [
+     0.008578907599199518,
+     0.02780991271346659,
+     0.06758219250207456
+    ],
+    "perDriveMaxAbsRelThr": 0.12779866950903068,
+    "nDrives": 592
+   },
+   "pwl_nocap": {
+    "corpusThrKwh": 1795.947785130808,
+    "corpusThrRelToBaseline": 0.0032887829980747796,
+    "corpusNetKwh": -54.27338954545382,
+    "corpusNetShiftKwh": 0.38684862472246806,
+    "perDriveRelThr_p05_p50_p95": [
+     0.0,
+     0.0,
+     0.022395989330954453
+    ],
+    "perDriveMaxAbsRelThr": 0.4274871498229426,
+    "nDrives": 592
+   },
+   "pwl_cap2": {
+    "corpusThrKwh": 1773.5702343558605,
+    "corpusThrRelToBaseline": -0.009212218350268753,
+    "corpusNetKwh": -55.245334124376214,
+    "corpusNetShiftKwh": -0.5850959541999288,
+    "perDriveRelThr_p05_p50_p95": [
+     -0.06772978775871427,
+     -0.0024164469565905638,
+     0.0
+    ],
+    "perDriveMaxAbsRelThr": 0.48581978445146523,
+    "nDrives": 592
+   },
+   "pwl_cap10": {
+    "corpusThrKwh": 1790.9591105638083,
+    "corpusThrRelToBaseline": 0.0005019084148951691,
+    "corpusNetKwh": -54.58462753386829,
+    "corpusNetShiftKwh": 0.07561063630799225,
+    "perDriveRelThr_p05_p50_p95": [
+     0.0,
+     0.0,
+     0.005030436570931182
+    ],
+    "perDriveMaxAbsRelThr": 0.07259351155274493,
+    "nDrives": 592
+   },
+   "grid1hz": {
+    "corpusThrKwh": 1788.6589290526085,
+    "corpusThrRelToBaseline": -0.0007830656406718761,
+    "corpusNetKwh": -54.80895931346015,
+    "corpusNetShiftKwh": -0.14872114328386488,
+    "perDriveRelThr_p05_p50_p95": [
+     -0.008271305690142963,
+     3.766392842166833e-05,
+     0.0032522492034160054
+    ],
+    "perDriveMaxAbsRelThr": 0.1742172523591978,
+    "nDrives": 592
+   },
+   "pwl_Vlinear": {
+    "corpusThrKwh": 1790.049479480345,
+    "corpusThrRelToBaseline": -6.248153052279548e-06,
+    "corpusNetKwh": -54.42599213246511,
+    "corpusNetShiftKwh": 0.23424603771117347,
+    "perDriveRelThr_p05_p50_p95": [
+     -5.3120172067346584e-05,
+     8.761069347730696e-06,
+     7.523777002340428e-05
+    ],
+    "perDriveMaxAbsRelThr": 0.0007661262733362856,
+    "nDrives": 592
+   },
+   "pwl_allI_Vnearest_notol": {
+    "corpusThrKwh": 1790.419554739059,
+    "corpusThrRelToBaseline": 0.0002004907950434731,
+    "corpusNetKwh": -54.721958907509126,
+    "corpusNetShiftKwh": -0.061720737332841225,
+    "perDriveRelThr_p05_p50_p95": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "perDriveMaxAbsRelThr": 1.362217540271984,
+    "nDrives": 592
+   }
+  }
+ },
+ "gapCap": {
+  "corpusIntegrTimeH": 223.58306888888887,
+  "corpusPairedSpanH": 225.30790166666668,
+  "corpusDurationH_allRows": 227.2771919444445,
+  "timeLostToCapH": 1.7248327777777859,
+  "nDrivesLosingGt1pctTime": 51,
+  "note": "energy across a step longer than 5 s is credited for 5 s only; the uncapped variant (pwl_nocap) bounds the effect"
+ },
+ "soc": {
+  "shareDrivesAllSamplesOn0p5Grid": 0.9966996699669967,
+  "minNonzeroStep_pp_median": 0.5,
+  "nDrivesWithSpikeRemoved": 1,
+  "spikeFiles": [
+   "20261008_101458.csv"
+  ],
+  "socDeltaKwhQuantum": 0.0105,
+  "endpointQuantisationBound_kwh": 0.0105,
+  "note": "SoC is logged on a 0.5 pp grid: soc_delta_kwh has a quantum of 0.0105 kWh (CAP_KWH=2.1, verified:false), so per-drive residuals below ~0.01 kWh are not resolvable",
+  "largestAbsDeltaSoc_pp": [
+   {
+    "file": "20261007_074159.csv",
+    "dsoc_pp": 35.5,
+    "km": 2.3382540000002336,
+    "net_kwh": -0.6147586298224812,
+    "residual_kwh": 0.1307413701775187
+   },
+   {
+    "file": "20260711_160253.csv",
+    "dsoc_pp": 32.0,
+    "km": 120.6958139999997,
+    "net_kwh": -0.9200474416151874,
+    "residual_kwh": -0.2480474416151873
+   },
+   {
+    "file": "20260916_073539.csv",
+    "dsoc_pp": 30.5,
+    "km": 2.3799999999992,
+    "net_kwh": -0.5633475391250193,
+    "residual_kwh": 0.0771524608749806
+   },
+   {
+    "file": "20260922_215914.csv",
+    "dsoc_pp": 29.0,
+    "km": 1.7199999999993452,
+    "net_kwh": -0.5218817809027593,
+    "residual_kwh": 0.0871182190972407
+   },
+   {
+    "file": "20261006_074104.csv",
+    "dsoc_pp": 28.0,
+    "km": 2.366857999999411,
+    "net_kwh": -0.5175569918669907,
+    "residual_kwh": 0.0704430081330094
+   },
+   {
+    "file": "20260922_074542.csv",
+    "dsoc_pp": 27.5,
+    "km": 1.25,
+    "net_kwh": -0.4904635794305576,
+    "residual_kwh": 0.0870364205694425
+   }
+  ],
+  "impliedGlobalOffsetA_rc": -0.3869706204907914,
+  "offsetCapacitySweep_rc_vs_payload": {
+   "1.7": {
+    "rc": -0.4427,
+    "payload": -0.4427
+   },
+   "1.8": {
+    "rc": -0.4288,
+    "payload": -0.4287
+   },
+   "1.9": {
+    "rc": -0.4148,
+    "payload": -0.4148
+   },
+   "2.0": {
+    "rc": -0.4009,
+    "payload": -0.4009
+   },
+   "2.1": {
+    "rc": -0.387,
+    "payload": -0.387
+   },
+   "2.2": {
+    "rc": -0.373,
+    "payload": -0.373
+   },
+   "2.3": {
+    "rc": -0.3591,
+    "payload": -0.3591
+   },
+   "2.4": {
+    "rc": -0.3452,
+    "payload": -0.3452
+   },
+   "2.5": {
+    "rc": -0.3313,
+    "payload": -0.3312
+   }
+  },
+  "nInSolve_rc": 590,
+  "publishedOffset2pA": -0.387
+ },
+ "cohort": {
+  "thresholdsUsed": {
+   "cold_max_c": 5.0,
+   "warm_min_c": 15.0
+  },
+  "nPhysicalMismatch_vs_thermal_regime_physical": 0,
+  "nEffectiveMismatch_vs_thermal_regime_raw": 0,
+  "counts_thermal_regime": {
+   "warm": 423,
+   "shoulder": 170,
+   "cold": 13
+  },
+  "overrides": {
+   "20261010_065723.csv": "shoulder"
+  },
+  "nearBoundary_within0p5C": 29,
+  "ambientSourcePrimary": {
+   "vehicle_sensor": 606
+  },
+  "seasonalMaster_distance_km_nDiff_vs_master": 0,
+  "seasonalMaster_duration_s_nDiff_vs_master": 0,
+  "seasonalMaster_gross_throughput_kwh_nDiff_vs_master": 0,
+  "seasonalMaster_integr_time_h_nDiff_vs_master": 0
+ },
+ "basisMixing": {
+  "seasonalMaster_gtc_sum": 987.4141999999999,
+  "driveMaster_gtc_sum": 852.4096,
+  "perDriveRatio_seasonal_over_master_p05_p50_p95": [
+   1.139026210564915,
+   1.1644988179510705,
+   1.184825854845484
+  ],
+  "rc_rated_gtc_sum_AhThr_over_5": 987.4138645975299,
+  "rc_legacy_gtc_sum_kWhThr_over_2p1": 852.4098400254032,
+  "rc_kwh_per_ah_median_V": 360.66315360154067,
+  "impliedRatedEnergy_5Ah_x_Veff_kWh": 1.8128777893785966
+ },
+ "sample": {
+  "nStratified": 62,
+  "nSpecial": 57,
+  "nTotal": 109,
+  "nStrata": 33,
+  "cohortCounts": {
+   "warm": 39,
+   "shoulder": 18,
+   "cold": 5
+  },
+  "nWithAnyOverTol": 14,
+  "note": "the full corpus (606) was recomputed; the sample is the reported stratified subset; seed 42, up to 2 drives per cohort x month x drive_type stratum"
+ },
+ "specialCases": {
+  "noEnergy_noIVseries": [
+   "20260511_185709.csv",
+   "20260512_111617.csv",
+   "20260512_195020.csv",
+   "20260512_215542.csv",
+   "20260513_180335.csv",
+   "20260513_224232.csv",
+   "20260514_080426.csv",
+   "20260514_093059.csv",
+   "20260514_094436.csv",
+   "20260515_074031.csv",
+   "20260816_124817.csv",
+   "20260816_144003.csv"
+  ],
+  "noEnergy_noIntegrablePairs": [
+   "20260813_145651.csv",
+   "20260813_150341.csv"
+  ],
+  "zeroBms19colSchema_briefs2": [
+   "20260816_124817.csv",
+   "20260816_144003.csv"
+  ],
+  "dupTimestampFiles": 36,
+  "midnightRollovers": 0,
+  "backwardSteps": 0,
+  "unparsedTimes": 0,
+  "largestGapS": 226.1369999999952
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "rawSha": {
+  "nCanonicalManifest": 606,
+  "match": 606,
+  "mismatch": 0,
+  "missing": 0,
+  "mismatchFirst": []
+ },
+ "fGen_all": {
+  "n": 378,
+  "km": 3745.2,
+  "fGen": 0.5181,
+  "generator": 15.811
+ },
+ "fGen_canonicalClean": {
+  "n": 376,
+  "km": 3723.6,
+  "fGen": 0.5181,
+  "generator": 15.897
+ },
+ "headWindowGates": [
+  "m442_gate.py:60000",
+  "pcl_gate.py:80000",
+  "regen_std.py:80000",
+  "zero_fuel.py:150000"
+ ],
+ "nChecks": 50,
+ "statusCounts": {
+  "closed-confirmed": 32,
+  "open": 18
+ },
+ "masterMd5": "5556a0c6c8bcde0f6c64b8b9655208ed",
+ "python": "3.12.10"
+}

@@ -1,0 +1,44 @@
+{
+ "steps": [
+  {
+   "cmd": "node build_html.js",
+   "rc": 0,
+   "wall_s": 5.0,
+   "peakWS_MiB": 552.7,
+   "tail": [
+    "WARN \u2014 possible hardcoded snapshot literals in JSX (should bind to S.*): 259 drives, 93 drives, 10 drives, 51 drives, 186 drives, 320 drives, 17 drives, 53 drives, 107 drives",
+    "wrote xtrail_dashboard.html 6322KB"
+   ]
+  },
+  {
+   "cmd": "node validate_jsdom.js",
+   "rc": 0,
+   "wall_s": 61.6,
+   "peakWS_MiB": 788.4,
+   "tail": [
+    "  COHORT-OK: 5 modes [all,compare,warm,shoulder,cold]; cold disabled=false (n=13, min 10); compare toggles; 0 errors",
+    "VALIDATION PASSED \u2014 10 tabs, 0 console errors, 0 semantic warning(s)"
+   ]
+  },
+  {
+   "cmd": "node dump_tabs.js",
+   "rc": 0,
+   "wall_s": 27.2,
+   "peakWS_MiB": 783.9,
+   "tail": [
+    "dumped 51 files; console errors 0"
+   ]
+  },
+  {
+   "cmd": "python.exe semantic_gate.py",
+   "rc": 0,
+   "wall_s": 30.1,
+   "peakWS_MiB": 267.3,
+   "tail": [
+    "",
+    "SEMANTIC GATE: 1471 passed, 0 failed"
+   ]
+  }
+ ],
+ "htmlBytes": 6494032
+}

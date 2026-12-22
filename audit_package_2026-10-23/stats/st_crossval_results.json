@@ -1,0 +1,26 @@
+{
+ "n": 82,
+ "nDays": 21,
+ "generator": {
+  "pearsonTotals": 0.9966,
+  "pearsonPerKm": 0.8495,
+  "spearmanPerKm": 0.6749,
+  "ratioOfSumsRoadloadOverFuel": 1.2341,
+  "ci95DayCluster": [
+   1.1906,
+   1.2652
+  ],
+  "medianPerDriveRatio": 1.177
+ },
+ "traction": {
+  "pearsonTotals": 0.9748,
+  "pearsonPerKm": 0.1119,
+  "spearmanPerKm": 0.0259,
+  "ratioOfSumsRoadloadOverFuel": 0.7526,
+  "ci95DayCluster": [
+   0.6345,
+   0.8678
+  ],
+  "medianPerDriveRatio": 0.5722
+ }
+}
