@@ -40,7 +40,7 @@ LEGACY_BY_DESIGN = {
 sys.path.insert(0, os.path.join(os.getcwd(), "tools"))
 from source_inventory import tracked_py       # M427 (audit F30): git ls-files in a checkout, a directory scan in a zip export
 files = tracked_py(os.getcwd())
-skip = ("analyses/", "runs/", "tests/", "tabtext/")
+skip = ("analyses/", "runs/", "tests/", "tabtext/", "audit_package_2026-10-23/")      # M944: the committed audit package holds scratch evidence scripts, not pipeline code
 readers = []
 for f in files:
     if f.startswith(skip) or not os.path.exists(f):
