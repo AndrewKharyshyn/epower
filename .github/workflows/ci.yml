@@ -132,6 +132,7 @@ jobs:
           python tests/synthetic/test_m939_sample_bounds.py
           python tests/synthetic/test_m939_rebind_acks.py
           python tests/synthetic/test_staging_imports_check.py
+          python tests/synthetic/test_m940_flag_context.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
           python tests/synthetic/test_ingest_tooling_m828.py
