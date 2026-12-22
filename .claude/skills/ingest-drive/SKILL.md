@@ -1,11 +1,11 @@
 ---
 name: ingest-drive
-description: Routine ingestion of new drive CSVs into the corpus with the full validation chain. Use when new raw drive files are added to raw/.
+description: Routine ingestion of new drive CSVs into the corpus with the full validation chain, and the standing rules for ingestions (session ledgers, ODO reading date, seasonal and recompute flags, MyNISSAN cloud and grade shares, CI and release gate). Use when new raw drive files are added to raw/, when running or checking tools/run_ingest.py, or when asked about ledgers, ODO or the release gate.
 ---
 
 Trigger (M508): this skill starts automatically when the SessionStart hook `.claude/hooks/new-drives-check.sh` (`tools/new_raw_files.py`) reports raw CSVs that are not in `raw_manifest.json`; you can also run `python tools/new_raw_files.py` yourself. The ambient temperatures of the new drives are needed before `run_ingest.py` (see the protocol below); ask Andrii for them if they are missing.
 
-Preconditions: new CSVs are in `raw/` (do not modify existing files). Run every command with `PYTHONUTF8=1 XT_RAW_DIR=$PWD/raw XT_INGEST_LABEL=M### XT_ALLOW_STALE_CARRY=1` (M### = next number after the CHANGELOG head). M119-v2 is recomputed on demand only, so the stale-carry waiver is standing (owner 2026-11-20): never ask about it, disclose the carry in the CHANGELOG entry and the report. The ODO Andrii gives is as of the newest drive in the batch (CLAUDE.md, ODO reading date).
+Preconditions: new CSVs are in `raw/` (do not modify existing files). Run every command with `PYTHONUTF8=1 XT_RAW_DIR=$PWD/raw XT_INGEST_LABEL=M### XT_ALLOW_STALE_CARRY=1` (M### = next number after the CHANGELOG head). M119-v2 is recomputed on demand only, so the stale-carry waiver is standing (owner 2026-11-20): never ask about it, disclose the carry in the CHANGELOG entry and the report. The ODO Andrii gives is as of the newest drive in the batch (section "ODO reading date" below).
 
 1. Dispatch `data-worker`: `python tools/state.py` then `python tools/run_ingest.py --dry-run`; confirm the list of new
    files vs `raw_manifest.json` (typed roles; comparison/e4ORCE files are never canonical).
@@ -27,7 +27,7 @@ Preconditions: new CSVs are in `raw/` (do not modify existing files). Run every 
 7b. Session ledgers (standing rule, M313): the new drives must be in "Sessions (grouped by phase)". Stage `extend_session_ledgers` adds one
    `sessionGroups` + `sessions` row per new day from the master and regenerates `sessionLedgerAudit`; `release_check.py` fails if the newest
    drive date is uncovered. Confirm the new days render in the dashboard before reporting done.
-8. Dashboard: if `xtrail_dashboard.html` changed in content, follow the "Dashboard change rule" in `CLAUDE.md`: show it here
+8. Dashboard: if `xtrail_dashboard.html` changed in content, follow the Dashboard change rule in the `dashboard-change` skill: show it here
    (the session's file-display tool, `SendUserFile` with `display: "render"` where available) with a one-line list of what changed, and commit + push it to GitHub with its sources.
 9. Pull request and merge (CLAUDE.md, Version control): push the milestone branch, open the PR yourself, wait for every CI check including `release-gate` to be green on the PR head, merge with a merge commit (`expectedHeadSha`), tag `M###` on the merged `main`, then `git fetch origin main && git checkout -B <branch> origin/main`. Never merge on red or pending CI.
 
@@ -51,3 +51,50 @@ Before `run_ingest.py` (ingest_core has no ambient logic): write the day-keyed s
 `python tools/ambient_protocol.py add --spec spec.json` (dry-run; fails on drive-count mismatch per day or duplicates),
 rerun with `--write`, and `python tools/ambient_protocol.py check` must exit 0 for new entries. Ambients are
 driver-recorded (`vehicle_sensor`), never from the raw PID.
+
+## Standing rules moved from CLAUDE.md
+
+Moved verbatim from `CLAUDE.md` (M945, 2026-12-22; the complete previous file is `docs/rules/CLAUDE_md_before_M945.md`).
+
+- `recompute_m119v2=False` by default (~11 min); `recompute_energy_mc=True` every ingestion.
+
+- Seasonal data (`compute_seasonal.py`, `cohort_arrays.py`, `refresh_seasonal_kpis.py`, `speed_split.py`,
+  `battery_temp_extremes.py`, `refresh_gtr_headline.py`) is recomputed on every ingestion.
+
+### Session ledgers (standing, owner decision 2026-09-30)
+On EVERY ingestion the new drives must appear in the dashboard section "Sessions (grouped by phase)": `summary_config.json`
+`sessionGroups` (that section) and `sessions` (the detailed per-day panel) get one row per new calendar day. They are hand-curated
+ledgers that nothing else extends, so this is enforced: stage `extend_session_ledgers` (`tools/extend_session_ledgers.py`, numbers
+computed from the master, never typed) runs in `tools/ingest_stages.json`, and `release_check.py` fails if the newest drive date is
+not covered or a ledger row disagrees with the master (`sessionLedgerAudit`). An ingestion is not complete until the new days show in
+that section (verify in the rebuilt dashboard). The historical Sep 04-11 gap was backfilled in M313 (`--from-date` backfills any uncovered window).
+
+### ODO reading date (standing, owner decision 2026-11-03)
+The dash ODO that Andrii gives with an ingestion ("ODO: <km>") is always as of the END of the last ingested drive, i.e. the date of the newest
+drive in the batch. Set `summary_config.json` `vehicle.odometerKm` to the value and `vehicle.odometerAsOf` to that newest drive date; do not
+infer the date from a parenthetical such as an unlogged-driving window, and do not ask.
+
+### Workflow entry points
+- Ingestion standing facts: run with `PYTHONUTF8=1 XT_RAW_DIR=$PWD/raw XT_INGEST_LABEL=M### XT_ALLOW_STALE_CARRY=1` (M119-v2 is recomputed on demand only, so its carried block lags the corpus at every ingestion: never ask about the waiver, disclose the carry in the CHANGELOG/report, recompute only when Andrii asks; owner 2026-11-20). MyNISSAN cloud data are auxiliary and complementary: days without cloud rows are standstill days, never "reporting gaps" (owner 2026-11-25); the M767 grade-class shares are refreshed when a cloud export is available at the ingestion, otherwise they stay carried and labelled with their corpus basis (owner 2026-11-24).
+- Routine ingestion: skill `ingest-drive` (runs `python tools/run_ingest.py`; stops on any failed gate). Automatic trigger (M508, owner 2026-10-25): the SessionStart hook `.claude/hooks/new-drives-check.sh` (`tools/new_raw_files.py`) reports raw CSVs in `raw/` that are not in `raw_manifest.json`; when it does, start the `ingest-drive` skill before any other work (it needs the driver-recorded ambients first; ask Andrii if they are missing). The hook is silent when nothing is new and never blocks a session.
+- New analysis / method change: skill `new-analysis` (pre-registered spec, blind audit, Director decision).
+- Article claims: no register (retired M301). A figure entering the article needs an Opus audit and Andrii's explicit sign-off, recorded in the CHANGELOG entry.
+- Release gate (authoritative, clean environment): `python release_check.py`.
+- CI (M368, Actions-minutes budget): `.github/workflows/ci.yml` runs on `pull_request` and manual `workflow_dispatch` only, as parallel jobs `python-tests` (a 3-shard matrix over the python test list, round-robin by line: add a new python test as one line in the list, M563), `js-tests` and `release-check` plus the aggregator `release-gate` (needs all three; M562, owner 2026-11-02: repository public, minutes no longer critical), cancelled per ref when a newer push arrives. There is no push trigger: a branch without a PR is not checked by CI, so run `python tools/ci_local.py` (local mirror of the CI list; runs in a temporary copy so tests cannot clobber tracked files, M628) and `python release_check.py` (which does not run the unit list) locally before pushing. A PR run took about 25 minutes serial and about 10 minutes with the M562 split (measure from `gh run list`; the old "~7 minutes" figure was stale). The merge condition below applies to the PR run's checks; `release-gate` is green only if all three jobs are.
+- jsdom validation needs `node_modules` (`npm ci`); wait a full 300 ms per tab before targeting content.
+
+- Ingesting new drives (new phone exports) is allowed under: sha256/normHash of each new file recorded at ingestion and an
+  off-chat backup kept; 0/16 ML diffs and 0 pre-existing-row diffs gates; arrays step attributed via a no-new-drive control build
+  (or splice) so provenance drift is not mixed into new-data changes; post-ingest arrays labelled "not M299-reproducible".
+
+- Do not modify raw files or `raw_manifest.json` records; `tools/verify_import.py` (full mode) keeps reporting the mismatch.
+
+### Open items (verify against CHANGELOG/disk before acting; history in `docs/owner_decisions.md`)
+- Backlog follow-ups and the next-ingestion checklist (owner decision 2026-11-16: the remaining items continue with the next ingestion): `docs/open_items.md`; read it when starting an ingestion or when asked what is still open. Start from its section 0, the hand-over index of ALL pending items (M905, owner request 2026-12-14; each line tagged OPEN / WAITS / CLOSED / CHECK); re-verify a line against the CHANGELOG head before acting and update the section when an item closes.
+- Clean-room raw->master rebuild is an OPEN item (published master differs from a fresh rebuild in ML columns).
+- F03 is resolved at the raw-file level (M366). Four of the five GTR blocks left carried are re-run at every ingestion (`gtrClosure`, `sensitivity`, `simultaneity`, `speedSplit`); only `crossval` stays a labelled carried block (`generatorTractionRecon.staleBlocks`: pre-M366 basis, 82 drives, not recomputable, not a validation of the current headline). Remaining: a new cross-validation (new analysis: spec, blind audit, Director) and the clean-room rebuild. F02: the originals of the 333 re-exported files exist outside `raw/`; the 156 hash-passing files already match. Audit v3 follow-up plan: `analyses/audit_v3_triage/HANDOFF.md` (milestone numbers there are proposals).
+- `recon_engine.py` battery-current sign convention: confirm resolution in CHANGELOG (M258+); GTR headline must
+  match `fuel_recon_master.csv` regenerated by `fuel_recon.py --all`.
+- Regeneration programme (M439-M451): stage ME is DONE (M446-M451, merged as PR 140): the dashboard binds to `regenDisplayV2` (see Owner decisions 2026-10-19); every ingestion refreshes it through the `regen_v2` stage (about 320-350 s (runs/20261110T232013Z: 316 s; runs/20261105T173024Z: 353 s); the decimated variants d2p0 d2p1 d3p0 d3p1 d3p2 are extended for new drives). Open: stage MF (BMS charge-limit channel, corroboration only); the displayed rows change with new drives, so check `analyses/regen_std_state.json` flags and escalate to the Director if a displayed cell changes support status, if S* changes in a displayed view or if a point leaves its previous day interval (M446 Rev 1.1 O7). PCL-1 (`analyses/PCL1_spec.md`, `tools/pcl_*.py`) is NOT RUN: Andrii delegated the decision (chat, 2026-10-15) and the agent decided not to start it (`analyses/PCL1_sizing.json`: resolves about +-2.6 pp at 100 paired days against a cadence effect of about 1 pp; G2 pass probability 0; about five months of switching the logger polling setting); Andrii can start it by choosing a START DATE (spec hashes in the CHANGELOG before the first trip).
+- Parked on purpose (2026-10-19, Andrii in chat): (1) the road-load (Path A) versus fuel (Path B) cross-validation, spec `analyses/M456_spec.md`: Andrii has NO vehicle road-load data (CoC / WLTP F0 F1 F2, Cd x A, mass in running order) and cannot provide it; the carried `generatorTractionRecon.crossval` block stays labelled historic; resume only if such data appear. (2) stage MF (BMS possible input power), spec `analyses/M457_spec.md` Rev 1.1: shelved, not frozen, not built. (3) the M119 refit waits for the next ingestions; the clean-room raw -> master rebuild follows it.
+- Article: three-way EFC disambiguation; the stationary-vs-high-speed start ratio is the SoC-standardised, day-clustered M497 estimate (`socHysteresis.startRatioClustered`: counts, days, intervals and wording ladder are script-written there; the former "7 events" referred to one SoC-60 cell and is stale). No article figure from it without the Opus audit and Andrii's sign-off.
