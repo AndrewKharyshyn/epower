@@ -1,4 +1,4 @@
-"""Fast known-answer / determinism tests for tools/huber_slope_ci.py (M317). The full calibration (500 simulated datasets) is tools/m317_calibration.py.
+"""Fast known-answer / determinism tests for tools/huber_slope_ci.py (M317). The full calibration (500 simulated datasets) is tools/archive/m317_calibration.py.
 Run: python tests/synthetic/test_huber_slope_ci.py"""
 import os, sys
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")

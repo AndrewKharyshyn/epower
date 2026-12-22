@@ -1,0 +1,245 @@
+{
+ "movedBy": "safe cleanup 2026-12-22",
+ "files": [
+  {
+   "old": "tools/m312_analysis.py",
+   "new": "tools/archive/m312_analysis.py",
+   "lastCommit": "2026-09-30"
+  },
+  {
+   "old": "tools/m312_posthoc.py",
+   "new": "tools/archive/m312_posthoc.py",
+   "lastCommit": "2026-09-30"
+  },
+  {
+   "old": "tools/m317_apply.py",
+   "new": "tools/archive/m317_apply.py",
+   "lastCommit": "2026-09-30"
+  },
+  {
+   "old": "tools/m317_calibration.py",
+   "new": "tools/archive/m317_calibration.py",
+   "lastCommit": "2026-09-30"
+  },
+  {
+   "old": "tools/m326_w0_splice.py",
+   "new": "tools/archive/m326_w0_splice.py",
+   "lastCommit": "2026-10-02"
+  },
+  {
+   "old": "tools/m348_patch_jsx.py",
+   "new": "tools/archive/m348_patch_jsx.py",
+   "lastCommit": "2026-10-03"
+  },
+  {
+   "old": "tools/m349_deepdiff.py",
+   "new": "tools/archive/m349_deepdiff.py",
+   "lastCommit": "2026-10-03"
+  },
+  {
+   "old": "tools/m349_inventory.py",
+   "new": "tools/archive/m349_inventory.py",
+   "lastCommit": "2026-10-03"
+  },
+  {
+   "old": "tools/m349_result.py",
+   "new": "tools/archive/m349_result.py",
+   "lastCommit": "2026-10-03"
+  },
+  {
+   "old": "tools/m351_triage.py",
+   "new": "tools/archive/m351_triage.py",
+   "lastCommit": "2026-10-03"
+  },
+  {
+   "old": "tools/m356_compare_audit.py",
+   "new": "tools/archive/m356_compare_audit.py",
+   "lastCommit": "2026-10-03"
+  },
+  {
+   "old": "tools/set_stale_waiver.py",
+   "new": "tools/archive/set_stale_waiver.py",
+   "lastCommit": "2026-10-05"
+  },
+  {
+   "old": "tools/parity_analyze_bytes.py",
+   "new": "tools/archive/parity_analyze_bytes.py",
+   "lastCommit": "2026-10-06"
+  },
+  {
+   "old": "tools/m399_splice.py",
+   "new": "tools/archive/m399_splice.py",
+   "lastCommit": "2026-10-11"
+  },
+  {
+   "old": "tools/m428_splice.py",
+   "new": "tools/archive/m428_splice.py",
+   "lastCommit": "2026-10-14"
+  },
+  {
+   "old": "tools/m453_wording_splice.py",
+   "new": "tools/archive/m453_wording_splice.py",
+   "lastCommit": "2026-10-19"
+  },
+  {
+   "old": "tools/m458_standby_splice.py",
+   "new": "tools/archive/m458_standby_splice.py",
+   "lastCommit": "2026-10-19"
+  },
+  {
+   "old": "tools/m466_ladder_compare.py",
+   "new": "tools/archive/m466_ladder_compare.py",
+   "lastCommit": "2026-10-21"
+  },
+  {
+   "old": "tools/m466_ladder_control.py",
+   "new": "tools/archive/m466_ladder_control.py",
+   "lastCommit": "2026-10-21"
+  },
+  {
+   "old": "tools/m466_m119v2_compare.py",
+   "new": "tools/archive/m466_m119v2_compare.py",
+   "lastCommit": "2026-10-21"
+  },
+  {
+   "old": "tools/m484_wording_splice.py",
+   "new": "tools/archive/m484_wording_splice.py",
+   "lastCommit": "2026-10-22"
+  },
+  {
+   "old": "tools/m502_text_splice.py",
+   "new": "tools/archive/m502_text_splice.py",
+   "lastCommit": "2026-10-24"
+  },
+  {
+   "old": "tools/m520_delta_splice.py",
+   "new": "tools/archive/m520_delta_splice.py",
+   "lastCommit": "2026-10-27"
+  },
+  {
+   "old": "tools/m528_a3_sweep.py",
+   "new": "tools/archive/m528_a3_sweep.py",
+   "lastCommit": "2026-10-28"
+  },
+  {
+   "old": "tools/m530_a3_sweep.py",
+   "new": "tools/archive/m530_a3_sweep.py",
+   "lastCommit": "2026-10-28"
+  },
+  {
+   "old": "tools/engine_dwell_sensitivity.py",
+   "new": "tools/archive/engine_dwell_sensitivity.py",
+   "lastCommit": "2026-10-31"
+  },
+  {
+   "old": "tools/engine_on_blocks_g0.py",
+   "new": "tools/archive/engine_on_blocks_g0.py",
+   "lastCommit": "2026-10-31"
+  },
+  {
+   "old": "tools/engine_state_machine_g0.py",
+   "new": "tools/archive/engine_state_machine_g0.py",
+   "lastCommit": "2026-10-31"
+  },
+  {
+   "old": "tools/m550_sample_rule.py",
+   "new": "tools/archive/m550_sample_rule.py",
+   "lastCommit": "2026-10-31"
+  },
+  {
+   "old": "tools/m559_audit_compare.py",
+   "new": "tools/archive/m559_audit_compare.py",
+   "lastCommit": "2026-11-01"
+  },
+  {
+   "old": "tools/m559_window_report.py",
+   "new": "tools/archive/m559_window_report.py",
+   "lastCommit": "2026-11-01"
+  },
+  {
+   "old": "tools/m560_audit_compare.py",
+   "new": "tools/archive/m560_audit_compare.py",
+   "lastCommit": "2026-11-01"
+  },
+  {
+   "old": "tools/m560_audit_sample.py",
+   "new": "tools/archive/m560_audit_sample.py",
+   "lastCommit": "2026-11-01"
+  },
+  {
+   "old": "tools/csr_wording_splice.py",
+   "new": "tools/archive/csr_wording_splice.py",
+   "lastCommit": "2026-11-02"
+  },
+  {
+   "old": "tools/ingest_watch.py",
+   "new": "tools/archive/ingest_watch.py",
+   "lastCommit": "2026-11-05"
+  },
+  {
+   "old": "tools/prev_ci_check.py",
+   "new": "tools/archive/prev_ci_check.py",
+   "lastCommit": "2026-11-05"
+  },
+  {
+   "old": "tools/m592_m574_recheck.py",
+   "new": "tools/archive/m592_m574_recheck.py",
+   "lastCommit": "2026-11-06"
+  },
+  {
+   "old": "tools/m593_splice.py",
+   "new": "tools/archive/m593_splice.py",
+   "lastCommit": "2026-11-06"
+  },
+  {
+   "old": "tools/m619_splice.py",
+   "new": "tools/archive/m619_splice.py",
+   "lastCommit": "2026-11-11"
+  },
+  {
+   "old": "tools/m623_splice.py",
+   "new": "tools/archive/m623_splice.py",
+   "lastCommit": "2026-11-12"
+  },
+  {
+   "old": "tools/m624_splice.py",
+   "new": "tools/archive/m624_splice.py",
+   "lastCommit": "2026-11-12"
+  },
+  {
+   "old": "tools/oem_source_register.py",
+   "new": "tools/archive/oem_source_register.py",
+   "lastCommit": "2026-11-16"
+  },
+  {
+   "old": "tools/m721_powerfade_wording_splice.py",
+   "new": "tools/archive/m721_powerfade_wording_splice.py",
+   "lastCommit": "2026-11-21"
+  },
+  {
+   "old": "tools/winter_p1_check.py",
+   "new": "tools/archive/winter_p1_check.py",
+   "lastCommit": "2026-11-22"
+  },
+  {
+   "old": "tools/winter_p1_replay.py",
+   "new": "tools/archive/winter_p1_replay.py",
+   "lastCommit": "2026-11-22"
+  },
+  {
+   "old": "tools/winter_p2_band_check2.py",
+   "new": "tools/archive/winter_p2_band_check2.py",
+   "lastCommit": "2026-11-22"
+  },
+  {
+   "old": "tools/winter_p6_check.py",
+   "new": "tools/archive/winter_p6_check.py",
+   "lastCommit": "2026-11-22"
+  },
+  {
+   "old": "tools/ambient_control_diff.py",
+   "new": "tools/archive/ambient_control_diff.py",
+   "lastCommit": "2026-11-23"
+  }
+ ]
+}

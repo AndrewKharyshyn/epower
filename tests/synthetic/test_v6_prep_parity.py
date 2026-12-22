@@ -1,7 +1,7 @@
 """M383 (audit F21): compute_drive_summary_v6 time-parse fast path and shared read/parse in analyze_bytes.
 (1) _parse_time_col == pd.to_datetime(format='mixed') up to the date component (compared as offsets from the first sample, NaT positions equal) on real raw files;
 (2) other forms / a malformed row fall back to the whole-column 'mixed' parse; (3) analyze_bytes (one shared read + parse, per-family copies) equals the
-three families run independently. Full-corpus old/new parity: tools/parity_analyze_bytes.py."""
+three families run independently. Full-corpus old/new parity: tools/archive/parity_analyze_bytes.py."""
 import io, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 os.chdir(ROOT); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
