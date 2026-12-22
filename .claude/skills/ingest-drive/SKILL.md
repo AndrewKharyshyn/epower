@@ -52,6 +52,10 @@ Before `run_ingest.py` (ingest_core has no ambient logic): write the day-keyed s
 rerun with `--write`, and `python tools/ambient_protocol.py check` must exit 0 for new entries. Ambients are
 driver-recorded (`vehicle_sensor`), never from the raw PID.
 
+## Cloud-derived blocks: refresh rule (owner 2026-11-24 for the grade shares, extended 2026-12-22, M946)
+
+`gradeClassShares`, `heatSoakDelta` and `heatSoakGapSensitivity` are refreshed at an ingestion where a MyNISSAN cloud export is available; otherwise they stay carried and are labelled with their corpus basis (the CHANGELOG entry says so). The refresh is a new analysis (spec, blind audit, Director) following the M909 recipe: rebuild the pair table `heatsoak_pair_delta.csv` (`tools/heatsoak_delta.py --rebuild`), then `heatsoak_gap_payload` and `heatsoak_delta_payload`; the grade-shares retest goes through `tools/cloud_stage.py` and its promotion. Days without cloud rows are standstill days, never reporting gaps.
+
 ## Standing rules moved from CLAUDE.md
 
 Moved verbatim from `CLAUDE.md` (M945, 2026-12-22; the complete previous file is `docs/rules/CLAUDE_md_before_M945.md`).

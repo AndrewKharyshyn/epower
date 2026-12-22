@@ -76,7 +76,7 @@ Default main session: Sonnet. Subagents (`.claude/agents/`): `data-worker` (Haik
 - ONE engine On/Off threshold everywhere: rpm > 400 strict, `tools/engine_on_rule.py` (2026-12-06, M845); former thresholds only in labelled sensitivities; M119-v2 hysteresis, 800, 1400, 2000 are different constructs. (`dashboard-change`)
 - All-year model (2026-12-08, M852): "estimated mix", never average / typical driver / representative / typical year; MyNISSAN factors for it only; waits for the winter ingestion. (`dashboard-change`)
 - Compiled column only (2026-12-08, M856): regen "Both (compiled)", packets and window "Both cadences (compiled)", BMS composite in kW (no hp); never the default, not in Compare mode, labelled a mixture of two logger cadences, B6 FAILED note kept. (`dashboard-change`)
-- ODO: the dash ODO given with an ingestion is as of the END of the last ingested drive; set `vehicle.odometerKm` and `odometerAsOf` to the newest drive date, never infer, never ask. MyNISSAN cloud data are auxiliary (days without rows are standstill days, never "reporting gaps"); session ledgers must cover every new calendar day. (`ingest-drive`)
+- ODO: the dash ODO given with an ingestion is as of the END of the last ingested drive; set `vehicle.odometerKm` and `odometerAsOf` to the newest drive date, never infer, never ask. MyNISSAN cloud data are auxiliary (days without rows are standstill days, never "reporting gaps"; the grade shares and the two heat-soak blocks are refreshed when a cloud export is available at an ingestion, else carried and labelled with their corpus basis: owner 2026-11-24 and 2026-12-22); session ledgers must cover every new calendar day. (`ingest-drive`)
 
 ## Where the rest lives (open the skill before that kind of work)
 | Work | Open |

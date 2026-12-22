@@ -4,6 +4,17 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M946 (2026-12-22): Heat-soak blocks follow the grade-shares refresh rule (owner decision; stale stamp texts corrected; no data change)
+
+**Rationale.** Owner answer 'Yes, same rule' (2026-12-22): heatSoakDelta and heatSoakGapSensitivity are refreshed at an ingestion where a MyNISSAN cloud export is available, otherwise carried and labelled with their corpus basis, as the grade shares already are.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1` (unchanged).
+
+**Gates.** Not an ingestion and not an analysis (no master, payload or dashboard change; master MD5 as above). Owner decision (2026-12-22, answer 'Yes, same rule' to the question on the `heatSoakDelta` stamp policy; verbatim record in `docs/owner_decisions.md`): `heatSoakDelta` and `heatSoakGapSensitivity` follow the rule the owner set for the grade shares on 2026-11-24: refreshed at an ingestion where a MyNISSAN cloud export is available, otherwise carried and labelled with their corpus basis (867 registered pairs, 878-drive master 68d11898, M909). What changed: the two stale stamp-policy texts in `tools/restamp_ingest.py` (`heatSoakDelta` said '706 pairs, master d514d600; not re-run at ingestion', `heatSoakGapSensitivity` said 'not refreshed by ingestion') now state the 867-pair basis and the rule; `docs/open_items.md` 0.0c item 10 closed and a winter-ingestion item 0b added; the skill `ingest-drive` has a section on the refresh rule of the three cloud-derived blocks; the CLAUDE.md core line on the MyNISSAN data names it. Not done: the refresh itself (a new analysis following the M909 recipe: `heatsoak_pair_delta.csv` rebuilt with `tools/heatsoak_delta.py --rebuild`, then `heatsoak_gap_payload` and `heatsoak_delta_payload`; spec, blind audit, Director) and an automatic stage that skips cleanly when no export is present (the open M746-type tooling item, shared with the grade shares). The payload text of the two blocks changes at the next restamp. Checks: `test_stamp_policy_ondemand`, `test_stamp_basis`, `test_restamp_*`, `test_m635_docs`, encoding guard; the full list runs in CI.
+
+**Files.** `tools/restamp_ingest.py`, `docs/owner_decisions.md`, `docs/open_items.md`, `.claude/skills/ingest-drive/SKILL.md`, `CLAUDE.md`.
+
+
 ## M945 (2026-12-22): CLAUDE.md split: a 14 KB core plus skills (ingest-drive, new-analysis, new dashboard-change); the complete previous file kept verbatim (no data change)
 
 **Rationale.** CLAUDE.md was 30 KB loaded at every session; the rules that are irreversible or silent stay in a small core with one line per owner decision, the procedures and display decisions move verbatim into skills that load on use, and the complete previous file is archived.
