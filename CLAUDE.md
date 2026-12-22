@@ -7,8 +7,8 @@ Owner: Andrii. Detail lives in `docs/` (load on demand, do not read everything a
 ## First actions each session
 1. `python tools/state.py` and read `STATE.md` (CHANGELOG head, drive_master rows/MD5, key counts). Disk is ground
    truth; memory, chat history and earlier summaries are frequently stale.
-2. Do NOT read `CHANGELOG.md` (about 3.5 MB, 800+ entries), `xtrail_summary.jsx` (~16.5k lines), `compute_summary_arrays.py` (~19.3k lines)
-   or any raw CSV in full. Use `grep -n`, `head`, `sed -n 'a,bp'`, or `docs/script_index.md`.
+2. Do NOT read `xtrail_summary.jsx` (~16.5k lines), `compute_summary_arrays.py` (~19.3k lines), `CHANGELOG.md` (recent entries only, about 0.5 MB; closed months
+   are byte-exact under `docs/history/changelog/`) or any raw CSV in full. Use `grep -n`, `head`, `sed -n 'a,bp'`, or `docs/script_index.md`.
 3. Deterministic work is done by scripts. Never re-type a number that a script can write; never quote a figure from
    memory. Every reported figure comes from a JSON/CSV written by a script this session, with its provenance.
 
@@ -50,7 +50,7 @@ CI fails on `tests/synthetic/test_encoding_guard.py` otherwise). Run `python tes
 ## CHANGELOG (standing rule)
 Every applied change is recorded: newest first, `## M###` prefix, prepended by concatenation (never a
 boundary-spanning `str_replace` on a heading). Use `python tools/changelog_draft.py ...`; the model writes only the
-rationale line. Large function insertions: two-step marker-then-body pattern.
+rationale line. Large function insertions: two-step marker-then-body pattern. Closed months leave `CHANGELOG.md` with `python tools/changelog_roll.py --write` (M942; clean tree, no run live; history parts are never edited, sha256 in `docs/history/changelog/MANIFEST.json`); code that searches old entries calls `tools/changelog_io.py` `read_all`, never `open("CHANGELOG.md")`.
 
 ## Session ledgers (standing, owner decision 2026-09-30)
 On EVERY ingestion the new drives must appear in the dashboard section "Sessions (grouped by phase)": `summary_config.json`

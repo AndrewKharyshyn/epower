@@ -370,8 +370,14 @@ def spec_sha():
     return hashlib.sha256(open(SPEC, "rb").read()).hexdigest()
 
 
+def _cl_all():
+    """M942: the whole change log (recent file plus the history parts) through tools/changelog_io.py."""
+    import changelog_io
+    return changelog_io.read_all()
+
+
 def frozen_ok():
-    return ("M446 spec sha256 " + spec_sha()) in open("CHANGELOG.md", encoding="utf-8").read()      # M490: the whole file; a 120000-character head window silently skipped regenDisplayV2 once newer entries pushed the M446/M451 record out of it
+    return ("M446 spec sha256 " + spec_sha()) in _cl_all()      # M490: the whole file; a 120000-character head window silently skipped regenDisplayV2 once newer entries pushed the M446/M451 record out of it
 
 
 def sha_file(p):

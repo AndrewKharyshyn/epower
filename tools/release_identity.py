@@ -18,12 +18,12 @@ def digest(p, algo):
 def build():
     arrays = json.load(open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8"))
     head = None
-    with open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8") as f:
-        for line in f:
-            m = re.match(r"## (M\d+[a-z]?) \((\d{4}-\d{2}-\d{2})\)", line)
-            if m:
-                head = {"milestone": m.group(1), "date": m.group(2)}
-                break
+    import changelog_io as _CIO                                        # M942: the recent file without its preamble
+    for line in _CIO.read_recent(ROOT).splitlines():
+        m = re.match(r"## (M\d+[a-z]?) \((\d{4}-\d{2}-\d{2})\)", line)
+        if m:
+            head = {"milestone": m.group(1), "date": m.group(2)}
+            break
     try:
         git = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     except Exception:

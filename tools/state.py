@@ -18,10 +18,10 @@ def changelog_head():
     p = P("CHANGELOG.md")
     if not os.path.exists(p):
         return None
-    with open(p, encoding="utf-8") as f:
-        for line in f:
-            if re.match(r"^#{1,3}\s*M\d+", line):
-                return line.strip()[:200]
+    import changelog_io as _CIO                                        # M942: the recent file without its preamble
+    for line in _CIO.read_recent(ROOT).splitlines():
+        if re.match(r"^#{1,3}\s*M\d+", line):
+            return line.strip()[:200]
     return None
 
 

@@ -23,7 +23,7 @@ Ground truth for state is `python tools/state.py`. Statements here predate M299;
 `py_compile` -> JSON round-trip -> `build_html.js` (REQUIRED_BLOCKS + M94 stale-key gates) -> jsdom 9-tab click-through (0 errors, 0 semantic warnings) -> isolation diff (only intended keys changed) -> acceptance tests -> `release_check.py` (clean environment, authoritative) -> `semantic_gate.py` (M299).
 
 ## Conventions
-- CHANGELOG: newest-first, M-prefixed, prepend via concatenation (never a boundary-spanning `str_replace` on a heading). Large insertions: two-step marker-then-body.
+- CHANGELOG: newest-first, M-prefixed, prepend via concatenation (never a boundary-spanning `str_replace` on a heading). Large insertions: two-step marker-then-body. Since M942 `CHANGELOG.md` holds the recent entries and the closed months are byte-exact parts under `docs/history/changelog/` (read through `tools/changelog_io.py`; roll with `tools/changelog_roll.py`).
 - Always prepend a CHANGELOG entry after changes are applied (standing rule; Andrii should not have to ask).
 - Corpus-state verification: read from disk (grep CHANGELOG head, `drive_master.csv` rows + MD5, `summary_arrays.json` key count).
 - Previously: "present every updated file for download and say if it need not be stored in Project Knowledge". In the repo workflow, git replaces file hand-off: report changed files and commit.

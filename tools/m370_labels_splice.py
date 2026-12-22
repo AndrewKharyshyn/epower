@@ -11,7 +11,8 @@ os.chdir(ROOT)
 DRY = "--dry-run" in sys.argv
 A = json.load(open("summary_arrays.json", encoding="utf-8"))
 G = A["generatorTractionRecon"]
-log = open("CHANGELOG.md", encoding="utf-8").read()
+import changelog_io as _CIO
+log = _CIO.read_all()
 
 
 def entry(mid):

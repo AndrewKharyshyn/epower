@@ -1,0 +1,41 @@
+{
+ "milestone": "M942",
+ "original": {
+  "gitRef": "b8b67a9d",
+  "bytes": 3564742,
+  "sha256": "dd701b2abb84d08e9576bfb68deb26f318c243e9dee74f3f069ae941464a3bb9",
+  "entryHeadings": 843,
+  "allHeadings": 849
+ },
+ "rule": "history parts are never changed; the last `original.bytes` of the joined history (recent entries, then the parts newest first) equal the original file",
+ "historyParts": [
+  {
+   "file": "CHANGELOG_2026-11.md",
+   "month": "2026-11",
+   "bytes": 1019036,
+   "sha256": "f805c062fd418a99a607bb7ee07ad08bd33165ec80acd3fb78f63c5c0077b7a7",
+   "entries": 262
+  },
+  {
+   "file": "CHANGELOG_2026-10.md",
+   "month": "2026-10",
+   "bytes": 829006,
+   "sha256": "e8de5f385f4fb2eb4c2e5bdbbff7ee6c0f9c877cbb14ee3639a50429ba9f7543",
+   "entries": 239
+  },
+  {
+   "file": "CHANGELOG_2026-09.md",
+   "month": "2026-09",
+   "bytes": 632973,
+   "sha256": "4ba7b09743e102ce3db05eb21db9cb4b61fcd14e62f494ec58c564589c232518",
+   "entries": 116
+  },
+  {
+   "file": "CHANGELOG_2026-08.md",
+   "month": "2026-08",
+   "bytes": 564661,
+   "sha256": "3b0243fe57ed48817331ef3a14870851f9c3c7e31685d627dbef549608f5eade",
+   "entries": 108
+  }
+ ]
+}

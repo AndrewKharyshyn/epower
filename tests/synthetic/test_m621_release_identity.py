@@ -5,6 +5,7 @@ tmp = tempfile.mkdtemp(prefix="xt_rid_")
 try:
     os.makedirs(os.path.join(tmp, "tools"))
     shutil.copy2(os.path.join(REPO, "tools", "release_identity.py"), os.path.join(tmp, "tools"))
+    shutil.copy2(os.path.join(REPO, "tools", "changelog_io.py"), os.path.join(tmp, "tools"))        # M942: the change log is read through changelog_io
     open(os.path.join(tmp, "drive_master.csv"), "w", newline="", encoding="utf-8").write("a,b\n1,2\n")
     json.dump({"meta": {"totalDrives": 1}, "k": 1}, open(os.path.join(tmp, "summary_arrays.json"), "w", encoding="utf-8"))
     json.dump({"snapshotId": "s1"}, open(os.path.join(tmp, "raw_manifest.json"), "w", encoding="utf-8"))
