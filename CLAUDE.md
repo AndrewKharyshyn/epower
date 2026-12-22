@@ -21,7 +21,7 @@ Flat working tree (scripts assume it): scripts, `drive_master.csv`, `summary_*.j
 New tooling only under `tools/`. Do not reorganise the tree without a tooling milestone (`docs/history/MIGRATION.md` records the original import).
 
 ## Integrity rules (do not violate)
-- Raw CSVs are read-only. `drive_master.csv` is written only by pipeline scripts, never by hand or by an LLM edit. Its MD5 is the corpus anchor: verify before and after every milestone. A hook blocks Edit/Write on these files (it does not see every shell write: never write them from a shell either).
+- Raw CSVs are read-only. `drive_master.csv` is written only by pipeline scripts, never by hand or by an LLM edit. Its MD5 is the corpus anchor: verify before and after every milestone. A hook (`tools/guard_paths.py`, wired to Edit, Write, MultiEdit, Bash and PowerShell since M947) blocks Edit/Write and the obvious shell writes to these files; it reads the command text and does not see a write done inside a script it runs: never write them from a shell or a script either.
 - ML16 freeze/restore is mandatory on every ingestion (16 ML/domain columns restored byte-exact, 0/16 diffs).
 - Never call `run_pipeline()` / `compute_drive_summary_v6.py` CLI for routine ingestion or arrays-only updates: it reprocesses every raw file (hours at 878 drives) and refits ML columns (drifts vs the published master; `masterRefitAudit.json`). Clean-room audit only (`master_refit_audit.py`). Arrays-only updates use the additive-splice pattern: compute only the changed key, deep-diff, leaf-level splice.
 - All displayed dashboard figures bind to pipeline-computed `S.*` keys; hardcoded literals are an anti-pattern.

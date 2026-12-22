@@ -135,6 +135,8 @@ def _lex(cmd):
                     j += 1
                 buf.append(cmd[j]); j += 1
             cur.append("".join(buf)); quoted = True; i = j + 1
+        elif c == chr(92) and i + 1 < n and cur and (cmd[i + 1].isalnum() or cmd[i + 1] in "_.-"):
+            cur.append("/"); i += 1                                      # M947: inside a word a backslash before a name character is a Windows path separator (raw\\x.csv), not an escape
         elif c == chr(92) and i + 1 < n:
             cur.append(cmd[i + 1]); i += 2
         elif c == "#" and not cur and not quoted:                       # an unquoted word starting with # is a comment up to the newline
@@ -262,6 +264,10 @@ def _write_targets(words):
         return [], "run"
     if name in PS_WRITE:
         return [x for x in nf], False
+    if name in ("del", "erase", "rd", "copy", "xcopy", "move", "ren", "rename", "robocopy"):          # M947: cmd.exe built-ins (flags are /q /f ...)
+        return [x for x in rest if not re.fullmatch(r"/[A-Za-z?]+(:.*)?", x)], False
+    if name == "cmd" and any(x.lower() in ("/c", "/k") for x in rest):
+        return [], "nested"
     if name in ("powershell", "pwsh") or (name in SHELLS and any(re.fullmatch(r"-[a-z]*c", x) for x in rest)) or name == "eval":
         return [], "nested"
     return [], False
@@ -295,7 +301,7 @@ def bash_block_reason(command, root=ROOT, cwd=None, _depth=0):
                 return "integrity-anchored file %s" % t
         if mode == "nested":
             inner = " ".join(_args(words)[1:])
-            m = re.search(r"-(?:[a-z]*c|command)\s+(.*)$", inner, re.S | re.I) or re.search(r"^(.*)$", inner, re.S)
+            m = re.search(r"-(?:[a-z]*c|command)\s+(.*)$", inner, re.S | re.I) or re.search(r"(?:^|\s)/[ck]\s+(.*)$", inner, re.S | re.I) or re.search(r"^(.*)$", inner, re.S)
             body = m.group(1) if m else inner
             if _args(words)[0].lower().endswith(("powershell", "pwsh", "powershell.exe", "pwsh.exe")) and re.search(r"\b(%s)\b" % "|".join(PS_WRITE), body, re.I) and run:
                 return "live release run %s: PowerShell write cmdlet in a nested command" % run
