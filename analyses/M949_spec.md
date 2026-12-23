@@ -49,3 +49,11 @@ One vehicle; one spring; only the two extreme cells are logged; pack temperature
 
 ## 9. Implementation
 `tools/m949_spread.py` (`freeze`, `score`), `tests/synthetic/test_m949_spread.py` (synthetic drive with known rest and bd; synthetic panels where the spring set returns, stays, returns by half (must be "not resolved"), overshoots each reference, where there is no rise, and where a cold-driven spread meets a cold March (must not be "mostly retained")), outputs as in section 3 plus `analyses/M949_dev_result.json`. Blind audit, Director decision. `score` mode written and audited before the merge.
+
+## 10. Addendum (after G and the audit were seen; no rule, term, window or threshold changed)
+- Replaces the section 7 reading: "mostly retained" means only that most of the rise remains at matched pack temperature within the warm-reference pack-minus-ambient range. That range (to 24.1 C) overlaps the cold reference, so this does not count against a cold-weather explanation.
+- S1 extrapolates the cold reference; its G, including the negative development value, supports no cause. S3 cannot be computed (no common temperature cell). S4 slow is unsupported; its floors (30 drives per reference, 10 after S7 restriction) were not in this spec.
+- Development G (269 drives) omits the pack-minus-ambient support condition.
+- The cold 25 C cell has 11 drives on 5 days (section 0: 10 on 4), exactly at the day floor.
+- In 9 drives the 60-sample floor was counted before charge samples were dropped; eligibility is unchanged.
+- bd forecast: half-widths 0.024 (A) and 0.029 (B) against G/4 = 0.023 mV/A, so even a full return or full retention may read "not resolved". Rest: development G is below 0; "no development rise to test" is expected.
