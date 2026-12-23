@@ -1,0 +1,193 @@
+{
+ "milestone": "M948",
+ "label": "development set, post hoc, descriptive; not for display; resistance proxy, never measured resistance",
+ "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+ "scriptSha256": "7cb31ce779c47bda46a23650e417fe6b5b52659005118c022cb3957e88360c92",
+ "nDrives": 851,
+ "nDays": 161,
+ "medianRmohm": 131.86602197539517,
+ "terms": [
+  "iT2",
+  "dt"
+ ],
+ "bestCvTerms": [
+  "iT2",
+  "soc",
+  "dt"
+ ],
+ "cvTable": [
+  {
+   "terms": [],
+   "cvRmseMohm": 18.30961678114436,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "iT2"
+   ],
+   "cvRmseMohm": 13.050770335261182,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "soc"
+   ],
+   "cvRmseMohm": 18.418411484530417,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "lnrms"
+   ],
+   "cvRmseMohm": 18.30081835254591,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "dt"
+   ],
+   "cvRmseMohm": 18.296389631462663,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "iT2",
+    "soc"
+   ],
+   "cvRmseMohm": 12.900712467281366,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "iT2",
+    "lnrms"
+   ],
+   "cvRmseMohm": 13.06590336371263,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "iT2",
+    "dt"
+   ],
+   "cvRmseMohm": 12.96092006372854,
+   "within1se": true
+  },
+  {
+   "terms": [
+    "soc",
+    "lnrms"
+   ],
+   "cvRmseMohm": 18.408539842472535,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "soc",
+    "dt"
+   ],
+   "cvRmseMohm": 18.401222582810554,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "lnrms",
+    "dt"
+   ],
+   "cvRmseMohm": 18.30849505780594,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "iT2",
+    "soc",
+    "lnrms"
+   ],
+   "cvRmseMohm": 12.912960718484097,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "iT2",
+    "soc",
+    "dt"
+   ],
+   "cvRmseMohm": 12.820955410784322,
+   "within1se": true
+  },
+  {
+   "terms": [
+    "iT2",
+    "lnrms",
+    "dt"
+   ],
+   "cvRmseMohm": 12.959442677209827,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "soc",
+    "lnrms",
+    "dt"
+   ],
+   "cvRmseMohm": 18.41230416954866,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "iT2",
+    "soc",
+    "lnrms",
+    "dt"
+   ],
+   "cvRmseMohm": 12.823059258377892,
+   "within1se": true
+  }
+ ],
+ "monthCoefficient": {
+  "primary": {
+   "pctPerMonth": 0.01758172991679352,
+   "ci95pctPerMonth": [
+    -0.5046714330173119,
+    0.5726634949906328
+   ],
+   "nDrives": 851,
+   "nDays": 161
+  },
+  "S2_packMinusAmbient": {
+   "pctPerMonth": 0.60270450847002,
+   "ci95pctPerMonth": [
+    -0.005655685196193083,
+    1.2850601718933152
+   ],
+   "nDrives": 851,
+   "nDays": 161
+  },
+  "S3_linearT": {
+   "pctPerMonth": 0.6594876067687716,
+   "ci95pctPerMonth": [
+    -0.04507790966864489,
+    1.3610356424205161
+   ],
+   "nDrives": 851,
+   "nDays": 161
+  },
+  "S4_spline": {
+   "pctPerMonth": 0.12515646163346883,
+   "ci95pctPerMonth": [
+    -0.40634616127763756,
+    0.6857426164818436
+   ],
+   "nDrives": 851,
+   "nDays": 161
+  }
+ },
+ "corrMonthT": -0.6846646854008118,
+ "vifMonth": 2.1542362279453076,
+ "vifInvT": 2.1543530098848063,
+ "forecast": {
+  "basis": "40 development days at or below the median pack temperature as a stand-in scoring set; no decision weight",
+  "halfWidth90Pct": 1.9057303772448075,
+  "marginPct": 2.5288995340823934
+ }
+}
