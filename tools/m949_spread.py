@@ -340,7 +340,14 @@ def score_endpoint(dev_all, new_all, y_name, terms):
             "S8_weekClusters": one("steady", primary_set, cluster="week")}
     if any(sens[k]["outcome"] != prim["outcome"] for k in ("S2_allSamples", "S7_commonCellReferences", "S8_weekClusters")):
         prim["qualification"] = "depends on the model form"
-    return {"outcome": prim, "sensitivities": sens}
+    warm, cold = refs("steady")
+    sup = support_limits(warm, cold)
+    n_sup = int(supported(primary_set, sup).sum()) if len(primary_set) else 0
+    sc = primary_set[supported(primary_set, sup)] if len(primary_set) else primary_set
+    c_dta = cold["dTa"].dropna()
+    counts = {"nEligible": int(len(primary_set)), "nSupported": n_sup, "excludedShare": float(1 - n_sup / len(primary_set)) if len(primary_set) else None,
+              "S1_shareInsideColdDTaRange": float(sc["dTa"].between(np.percentile(c_dta, 1), np.percentile(c_dta, 99)).mean()) if len(sc) else None}
+    return {"outcome": prim, "counts": counts, "sensitivities": sens}
 
 
 def score_tables(frz, dev_all, new_all, freeze_local):

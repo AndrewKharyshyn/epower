@@ -1,0 +1,12 @@
+{"verdict":"pass (void rule not triggered); revise score-mode diagnostics before merge",
+"agreement":{"n_drives":777,"n_days":160,"eligible_mismatch":0,"bd_rest_max_diff":0,"coef_max_diff_bootSE":0,"G_bd":[0.0923,0.0710,0.1216],"G_rest":[-0.942,-1.320,-0.570],"S1_G_bd":[-0.105,-0.171,-0.054],"terms":"bd T2; rest T2,soc,lnrms; cells 15,20,25","abs_diff":"<1e-14","known_answer_test":"pass 4/4"},
+"S1":"reproduced exactly: extrapolation artefact, not code. Cold ref ambient 1-99% -7..8 C holds 33% of supported dev drives; S1 G inside +0.04, outside -0.17, at cold-period drives +0.06 (primary 0.09)",
+"defects":[
+{"sev":"medium","at":"tools/m949_spread.py:332","d":"S1 extrapolates the cold ref in ambient (support :237 uses warm dTa range only); spring S1 will be uninterpretable"},
+{"sev":"medium","at":"tools/m949_spread.py:334","d":"S3 can never compute: soak refs share no temperature cell"},
+{"sev":"medium","at":"tests/synthetic/test_m949_spread.py:test_cold_march","d":"guard uses dTa 18 vs warm 10+-2; real cold ref dTa (p90 21.6) is inside warm range to 24.1, so gradient-driven spread can still read 'mostly retained'; do not say it rules out cold weather"},
+{"sev":"low","at":"tools/m949_spread.py:317","d":"S4 slow never supported (17 cold drives <30); 30/10 floors not in spec"},
+{"sev":"low","at":"tools/m949_spread.py:440","d":"--final can be run early and locks the once-only score; freeze.json terms not checked against origin/main"},
+{"sev":"low","at":"tools/m949_spread.py:275","d":"unsupported drives not counted explicitly (spec s4)"},
+{"sev":"low","at":"tools/m949_spread.py:53","d":"n and 60-floor counted before dropping charge samples (9 drives; no eligibility change)"},
+{"sev":"info","at":"spec s0","d":"cold 25 C is 11 drives/5 days in the table (spec 10/4), so cell is in support at the boundary; rest G<0, so spring rest is effectively 'no development rise to test'"}]}

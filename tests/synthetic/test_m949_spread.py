@@ -73,6 +73,7 @@ def test_extraction_recovers_rest_and_load_parts():
 def test_outcomes():
     full = run(WARM_BD)
     assert full["outcome"]["outcome"] == "mostly returned", full["outcome"]
+    assert full["counts"]["nSupported"] == full["outcome"]["nDrives"] and 0 <= full["counts"]["excludedShare"] < 1
     assert run(COLD_BD)["outcome"]["outcome"] == "mostly retained"
     assert run((WARM_BD + COLD_BD) / 2)["outcome"]["outcome"] == "not resolved"
     low = run(WARM_BD - 0.05)["outcome"]
