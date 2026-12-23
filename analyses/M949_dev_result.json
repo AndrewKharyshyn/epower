@@ -1,0 +1,343 @@
+{
+ "milestone": "M949",
+ "label": "development set, post hoc, descriptive; not for display",
+ "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+ "scriptSha256": "a4dd7fb18f75aabe1ff466df1a36c0c36183c3235c1fb2c18fcb488b377bc59d",
+ "nDrives": 777,
+ "nDays": 160,
+ "nWarm": 416,
+ "nCold": 254,
+ "supportCells": [
+  15,
+  20,
+  25
+ ],
+ "endpoints": {
+  "bd": {
+   "terms": [
+    "T2"
+   ],
+   "bestCvTerms": [
+    "T2",
+    "lnrms"
+   ],
+   "cvTable": [
+    {
+     "terms": [],
+     "cvRmse": 0.0681752913407305,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2"
+     ],
+     "cvRmse": 0.06440746352830803,
+     "within1se": true
+    },
+    {
+     "terms": [
+      "soc"
+     ],
+     "cvRmse": 0.06781525643419277,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "lnrms"
+     ],
+     "cvRmse": 0.06819025918276843,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "dt"
+     ],
+     "cvRmse": 0.06836351105273672,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2",
+      "soc"
+     ],
+     "cvRmse": 0.0644332866413188,
+     "within1se": true
+    },
+    {
+     "terms": [
+      "T2",
+      "lnrms"
+     ],
+     "cvRmse": 0.06431922769306539,
+     "within1se": true
+    },
+    {
+     "terms": [
+      "T2",
+      "dt"
+     ],
+     "cvRmse": 0.06442171205880157,
+     "within1se": true
+    },
+    {
+     "terms": [
+      "soc",
+      "lnrms"
+     ],
+     "cvRmse": 0.06780079330647153,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "soc",
+      "dt"
+     ],
+     "cvRmse": 0.06796902474403885,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "lnrms",
+      "dt"
+     ],
+     "cvRmse": 0.06837765128324724,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2",
+      "soc",
+      "lnrms"
+     ],
+     "cvRmse": 0.06433037572884917,
+     "within1se": true
+    },
+    {
+     "terms": [
+      "T2",
+      "soc",
+      "dt"
+     ],
+     "cvRmse": 0.06443856977660876,
+     "within1se": true
+    },
+    {
+     "terms": [
+      "T2",
+      "lnrms",
+      "dt"
+     ],
+     "cvRmse": 0.0643680994522802,
+     "within1se": true
+    },
+    {
+     "terms": [
+      "soc",
+      "lnrms",
+      "dt"
+     ],
+     "cvRmse": 0.0679560188768827,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2",
+      "soc",
+      "lnrms",
+      "dt"
+     ],
+     "cvRmse": 0.0643707929638278,
+     "within1se": true
+    }
+   ],
+   "median": 0.11083691188622682,
+   "G": 0.09230601194389161,
+   "G_ci": [
+    0.07104519224419287,
+    0.12161707659944138
+   ],
+   "S1_G": -0.10451185082771802,
+   "S1_G_ci": [
+    -0.17128973682663132,
+    -0.05444391262768165
+   ],
+   "supportedDrives": 269,
+   "perCell": {
+    "15": 94,
+    "20": 97,
+    "25": 78
+   },
+   "forecast": {
+    "basis": "40 development days as a stand-in scoring set; no decision weight",
+    "halfWidthA": 0.02389604922037403,
+    "halfWidthB": 0.0285941900989056,
+    "quarterG": 0.023076502985972903
+   }
+  },
+  "rest": {
+   "terms": [
+    "T2",
+    "soc",
+    "lnrms"
+   ],
+   "bestCvTerms": [
+    "T2",
+    "soc",
+    "lnrms",
+    "dt"
+   ],
+   "cvTable": [
+    {
+     "terms": [],
+     "cvRmse": 1.3757297036601908,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2"
+     ],
+     "cvRmse": 1.3804948690280807,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "soc"
+     ],
+     "cvRmse": 1.0206879223115464,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "lnrms"
+     ],
+     "cvRmse": 1.3552925995924858,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "dt"
+     ],
+     "cvRmse": 1.3772226633634141,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2",
+      "soc"
+     ],
+     "cvRmse": 0.981166715268609,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2",
+      "lnrms"
+     ],
+     "cvRmse": 1.3596364340389424,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2",
+      "dt"
+     ],
+     "cvRmse": 1.3821055231054917,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "soc",
+      "lnrms"
+     ],
+     "cvRmse": 1.0081330337072107,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "soc",
+      "dt"
+     ],
+     "cvRmse": 1.0207454784434942,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "lnrms",
+      "dt"
+     ],
+     "cvRmse": 1.3556177235211067,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2",
+      "soc",
+      "lnrms"
+     ],
+     "cvRmse": 0.9656648234211197,
+     "within1se": true
+    },
+    {
+     "terms": [
+      "T2",
+      "soc",
+      "dt"
+     ],
+     "cvRmse": 0.9826480516988887,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2",
+      "lnrms",
+      "dt"
+     ],
+     "cvRmse": 1.36020595781555,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "soc",
+      "lnrms",
+      "dt"
+     ],
+     "cvRmse": 1.0059611828087578,
+     "within1se": false
+    },
+    {
+     "terms": [
+      "T2",
+      "soc",
+      "lnrms",
+      "dt"
+     ],
+     "cvRmse": 0.9653387645241327,
+     "within1se": true
+    }
+   ],
+   "median": 9.14844135520003,
+   "G": -0.9417359253735804,
+   "G_ci": [
+    -1.3202386419333243,
+    -0.569843440299889
+   ],
+   "S1_G": -0.46320695736003203,
+   "S1_G_ci": [
+    -1.0624343871873403,
+    0.2537997577967012
+   ],
+   "supportedDrives": 269,
+   "perCell": {
+    "15": 94,
+    "20": 97,
+    "25": 78
+   },
+   "forecast": {
+    "basis": "40 development days as a stand-in scoring set; no decision weight",
+    "halfWidthA": 0.3379134770929368,
+    "halfWidthB": 0.34690838175766825,
+    "quarterG": -0.2354339813433951
+   }
+  }
+ }
+}
