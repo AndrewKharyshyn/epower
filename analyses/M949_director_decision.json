@@ -1,0 +1,7 @@
+{"milestone":"M949","decision":"accept","scope":"merge of frozen references and score mode; no finding, display or article use",
+"scientificMeaning":"The frozen references reproduce exactly and show a development-set rise in bd (G 0.092 mV/A, 97.5 % CI 0.071-0.122; 269 supported drives). The spring test has limited resolution and cannot identify a cause. Rest has no development rise to test.",
+"conditions":["append spec section 10; rerun freeze, only specSha256 changes","known-answer test and audit of the score-output count lines before merge","CI and release gate green"],
+"limits":["not resolved is a likely outcome even after full return or retention","S1 and S3 give no causal evidence","mostly retained does not exclude cold weather","cold 25 C cell at the day floor","development G omits the pack-minus-ambient condition","one vehicle, one spring"],
+"manualChecks":["at scoring: M949_freeze.json identical to origin/main","--final only after Andrii's recorded statement that ingestion has ended","at scoring: confirm cell-voltage and current PID definitions and polling profile unchanged","at scoring: report cold 25 C cell share, supported count and S1 in-range share"],
+"language":["never: imbalance is growing, ageing, measured gradient","not resolved is not no change","development G: descriptive, not for display"],
+"needsAndriiSignoff":false,"signoffNote":"required before any article use"}

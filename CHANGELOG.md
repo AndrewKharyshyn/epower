@@ -4,6 +4,23 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M949 (2026-12-23): Frozen warm and cold cell-spread references for a spring 2027 reversal test (pre-registered; no data, payload or dashboard change)
+
+**Rationale.** Self-audit action 6: the rise of the load part of cell spread is frozen as warm-season and cold-season references before any winter data, so that spring 2027 drives can test whether it reverses.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** New analysis, pre-registered: spec `analyses/M949_spec.md` (Director review of Rev 0: revise, 9 changes applied; section 10 addendum after the results), known-answer test, blind reproduction by `analytical-auditor` (exact: same 777 drives, endpoints, coefficients and G), Director decision `analyses/M949_director_decision.json` (accept the frozen instrument; no finding, display or article use). No master, payload or dashboard change; no pipeline run.
+
+**What is frozen.** Per drive, cell spread on steady-current samples split into a load part (bd) and a zero-current part (rest). Warm reference 2026-05-11 to 09-30 (416 drives), cold reference 11-01 to 12-14 (254). One scoring, on 2027-03-01 to 05-11 drives at matched pack temperature (15-25 C) and pack-minus-ambient: has the rise mostly returned or mostly been retained.
+
+**Development (descriptive, not for display).** bd rise G = 0.092 mV/A [0.071, 0.122] (97.5 %, 269 drives). The rest part shows no rise (lower in cold). With pack-minus-ambient added, G reverses sign; that is an extrapolation and supports no cause.
+
+**Limits.** The forecast half-width is about equal to the decision band, so "not resolved" is likely even after a full return. "Mostly retained" does not exclude a cold-weather explanation. The soak-start sensitivity cannot be computed. One vehicle, one spring; only the extreme cells are logged.
+
+**Files.** `analyses/M949_spec.md`, `tools/m949_spread.py`, `tests/synthetic/test_m949_spread.py`, `analyses/M949_freeze.json`, `analyses/M949_dev_drives.csv`, `analyses/M949_dev_result.json`, `analyses/M949_audit.json`, `analyses/M949_director_decision.json`, `.github/workflows/ci.yml`, `docs/open_items.md`.
+
+
 ## M948 (2026-12-23): Frozen resistance-proxy map for drives after the freeze (pre-registered; no data, payload or dashboard change)
 
 **Rationale.** Self-audit action 5: the resistance trend depends on the temperature model, so a map of the roughly 1 s resistance proxy is frozen before any winter data and only later drives are scored against it.
