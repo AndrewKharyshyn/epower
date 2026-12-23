@@ -332,7 +332,10 @@ def dependents():
         return False
     keys = sorted(k for k, v in A.items() if not k.startswith("_") and (want.search(k) or hit(v)))
     return {"milestone": "M950", "masterColumns": list(COLUMNS), "scriptsReadingThem": uses, "scriptsWithTheR0Split": split,
-            "payloadTopLevelKeysByName": keys, "note": "found by name matching; a later switch confirms each one"}
+            "payloadTopLevelKeysByName": keys,
+            "thresholdAndModelUses": [
+                "compute_drive_summary_v6.py ens_outlier rule R1: distance > 5 km and gross_throughput_kwh < 0.3 (a switch keeps ens_outlier_v2 fixed)",
+                "compute_drive_summary_v6.py LOF features thr_per100km (gross_throughput_kwh) and efc_per100km (gtc)"], "note": "found by name matching; a later switch confirms each one"}
 
 
 # ---------------------------------------------------------------- run

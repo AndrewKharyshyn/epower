@@ -384,6 +384,25 @@
    "gross_charge_kwh",
    "gross_discharge_kwh"
   ],
+  "tools/m950_integration.py": [
+   "charge_dual_kwh",
+   "charge_eng_off_kwh",
+   "charge_eng_on_kwh",
+   "charge_eng_only_kwh",
+   "charge_fraction",
+   "charge_lowtq_engoff_kwh",
+   "charge_pure_regen_kwh",
+   "efc",
+   "fce",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "gtc",
+   "net_draw_kwh",
+   "regen_share_of_charge",
+   "rf_efc",
+   "rf_efc_f05"
+  ],
   "tools/mc_dq_note_refresh.py": [
    "gross_throughput_kwh"
   ],
@@ -424,7 +443,8 @@
   "tools/exposure_vector.py",
   "tools/grade_energy_flows.py",
   "tools/integration_scenarios.py",
-  "tools/m641_energy_ladder.py"
+  "tools/m641_energy_ladder.py",
+  "tools/m950_integration.py"
  ],
  "payloadTopLevelKeysByName": [
   "allYearModel",
@@ -459,6 +479,10 @@
   "socEpisodes",
   "windowUse",
   "windowUseCompiled"
+ ],
+ "thresholdAndModelUses": [
+  "compute_drive_summary_v6.py ens_outlier rule R1: distance > 5 km and gross_throughput_kwh < 0.3 (a switch keeps ens_outlier_v2 fixed)",
+  "compute_drive_summary_v6.py LOF features thr_per100km (gross_throughput_kwh) and efc_per100km (gtc)"
  ],
  "note": "found by name matching; a later switch confirms each one"
 }
