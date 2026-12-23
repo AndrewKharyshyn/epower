@@ -61,6 +61,8 @@ Dropped by the owner 2026-12-22: stripping milestone sentences from the Sessions
 
 ### 0.1 At the winter ingestion (the next ingestion; in this order)
 
+0e. [WAITS, owner] Throughput headline rule (M950): choose C1 (2220 kWh, direction-separated trapezoid; recommended, with R0 beside it) or keep R0 (2133 kWh, released). A switch is its own milestone: conditions in `analyses/M950_director_decision.json`, scope in `analyses/M950_dependents.json`. Until then ingest on R0.
+
 0d. [WAITS, from M949] Cell-spread reversal test: run `python tools/m949_spread.py score` once, when the data reach 2027-05-11 (no interim figure at the winter ingestion; `--final` only after Andrii's recorded statement that ingestion has ended). Spec `analyses/M949_spec.md` (section 10 binds the reading), decision `analyses/M949_director_decision.json`. At scoring: `analyses/M949_freeze.json` identical to origin/main; the logger's cell-voltage and current PID definitions and polling unchanged; report the cold 25 C cell share, the supported count and the S1 in-range share.
 
 0c. [WAITS, from M948] After the winter ingestion run `python tools/m948_r_map.py score` (interim: D only, no verdict; spec `analyses/M948_spec.md`, decision `analyses/M948_director_decision.json`). Manual checks at every scoring, recorded with date and evidence: the logger's current and voltage PID definitions and polling profile are unchanged (else 'not attainable' for later drives); no drive after 2026-12-14 was opened before the freeze. The one formal scoring is on data to 2027-05-11, or at the last ingestion of the project (`--final`). Print S2-S5 and S7 beside the primary.

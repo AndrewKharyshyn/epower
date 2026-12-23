@@ -197,6 +197,12 @@ def corpus():
     return pd.DataFrame(rows), np.concatenate(diffs), keep
 
 
+def noise_alternatives(diffs):
+    """other sigma estimators on the same standstill differences (post hoc: the registered gate uses the median)."""
+    a = np.abs(diffs)
+    return {"trimmed99": float(np.sqrt(np.mean(a[a <= np.percentile(a, 99)] ** 2) / 2)), "rms": float(np.sqrt(np.mean(a ** 2) / 2))}
+
+
 def noise(diffs):
     a = np.round(np.abs(diffs), 6)
     nz = a[a > 0]
@@ -382,7 +388,12 @@ def run():
         kwh = float(sum(excess_kwh(cur, vw, s) for _, cur, vw in keep))
         excess[f"sigmaX{mult}"] = {"kWh": kwh, "pctOfC1": 100 * kwh / float(thr["C1"].sum())}
     diff = float((thr["C1"] - thr["R0"]).sum())
-    t3 = dict(nz, rectification=excess, c1MinusR0Kwh=diff,
+    sensitivity = {}
+    for name, s in noise_alternatives(diffs).items():
+        kwh = float(sum(excess_kwh(cur, vw, 2 * s) for _, cur, vw in keep))
+        sensitivity[name] = {"sigma_A": s, "boundAt2SigmaKWh": kwh, "pctOfC1": 100 * kwh / float(thr["C1"].sum()), "shareOfC1MinusR0": kwh / diff,
+                             "wouldPass": 100 * kwh / float(thr["C1"].sum()) <= 1.0 and kwh < diff / 2}
+    t3 = dict(nz, rectification=excess, c1MinusR0Kwh=diff, sensitivityPostHoc=sensitivity,
               **{"pass": excess["sigmaX2"]["pctOfC1"] <= 1.0 and excess["sigmaX2"]["kWh"] < diff / 2})
 
     stats = {}

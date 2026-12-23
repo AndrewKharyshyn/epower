@@ -1,0 +1,40 @@
+{
+ "milestone": "M950",
+ "decision": "accept",
+ "scope": "merge of the study; no headline switch, no dashboard or master change",
+ "recommendationToOwner": "C1 (direction-separated trapezoid) as the throughput headline with R0 always beside it; keeping R0 is also defensible",
+ "scientificMeaning": "Gross throughput is rule-dependent by about 4 % under the instantaneous-sampling assumption; net energy is identical. R0 depends on cadence; C1 does not under thinning. This supports C1 conditionally and does not establish the true throughput.",
+ "gate3Reading": "The registered pass stands; the RMS estimator is a post-hoc sensitivity under which gate 3 fails. A 2 A deadband removes about 8.5 kWh of C1 against the 87 kWh difference; this does not exclude larger noise under load.",
+ "limits": [
+  "gate 3 depends on the noise estimator (median and 99 %-trimmed pass, RMS fails); noise under load is unknown",
+  "averaged current would bias both rules low",
+  "synthetic sign-change shares (ou1 0.35-0.39) exceed the corpus 0.11-0.17: the tau-1 s R0 bias is overstated (spec deviation: share was not matched)",
+  "noisy T1 cells equal the clean cells and add no evidence",
+  "the project script tests one direction of interval-signal dependence; the blind audit tested both signs and C1 stayed closer",
+  "thinning tests cadence invariance, not truth",
+  "SoC and coulomb balance cannot separate the rules (net is identical)",
+  "the ratio interval covers day sampling, not rule or noise uncertainty"
+ ],
+ "auditDefects": {
+  "gate3Estimator": "disclosed; script-written post-hoc sensitivity T3.sensitivityPostHoc",
+  "dependents": "fixed (R1 rule and LOF features listed)",
+  "signChangeShare": "disclosed",
+  "noisyCellsAndOneDirection": "disclosed"
+ },
+ "language": [
+  "rule-dependent under the instantaneous-sampling assumption",
+  "state both values with their rules",
+  "never measured, true or corrected; R0 is not a defect",
+  "do not call the standstill sigma an upper bound",
+  "never say all gates pass without the RMS sensitivity"
+ ],
+ "switchConditions": [
+  "separate milestone after the owner's recorded choice, never with an ingestion",
+  "change all M950_dependents.json items together; no mixed rules",
+  "ens_outlier_v2 and ML columns stay fixed and labelled R0-based",
+  "R0 kept as a labelled sensitivity; check the 20,000 GTC comparison basis",
+  "new blind audit and Director review"
+ ],
+ "needsAndriiSignoff": true,
+ "signoffNote": "for the headline choice and any article figure, not for merging M950"
+}

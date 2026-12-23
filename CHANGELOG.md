@@ -4,6 +4,23 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M950 (2026-12-23): Throughput integration rule study: rule-dependent by 4 % (no data, payload or dashboard change)
+
+**Rationale.** Self-audit item N1: the released rule falls when logger samples are thinned, so the rule was tested against a candidate before the owner picks the headline.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** New analysis, pre-registered: spec `analyses/M950_spec.md` (Director review of Rev 0: revise, 9 changes applied), known-answer test, blind reproduction by `analytical-auditor` (every number reproduced), Director decision `analyses/M950_director_decision.json` (accept, qualified; no switch). No master, payload or dashboard change; no pipeline run.
+
+**Result (864 drives, 162 days).** R0 (released: linear power, zero-crossing split) gives 2133 kWh gross throughput; C1 (trapezoid of each direction separately) gives 2220 kWh, ratio 1.041 [1.037, 1.045]; net energy identical. Removing every second logger sample lowers R0 by 2.3 % and leaves C1 unchanged. The ratio is 1.023 for fast-cadence drives and 1.050 for slow ones.
+
+**Gates of the spec.** All four pass as registered. Post hoc: with an RMS noise estimate instead of the registered median-based one the noise gate fails.
+
+**Limits.** Rule-dependent under the instantaneous-sampling assumption: neither value is the true throughput; averaged current would bias both low; noise under load is unknown. The synthetic sign-change share was not matched to the corpus. The headline rule is the owner's choice and is open; until then ingestion stays on R0.
+
+**Files.** `analyses/M950_spec.md`, `tools/m950_integration.py`, `tests/synthetic/test_m950_integration.py`, `analyses/M950_result.json`, `analyses/M950_drives.csv`, `analyses/M950_dependents.json`, `analyses/M950_audit.json`, `analyses/M950_director_decision.json`, `.github/workflows/ci.yml`, `docs/open_items.md`.
+
+
 ## M949 (2026-12-23): Frozen warm and cold cell-spread references for a spring 2027 reversal test (pre-registered; no data, payload or dashboard change)
 
 **Rationale.** Self-audit action 6: the rise of the load part of cell spread is frozen as warm-season and cold-season references before any winter data, so that spring 2027 drives can test whether it reverses.

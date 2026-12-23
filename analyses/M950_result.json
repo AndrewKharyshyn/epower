@@ -2,7 +2,7 @@
  "milestone": "M950",
  "spec": "analyses/M950_spec.md",
  "specSha256": "765f47ecfa6610f809f84ab28c79bbce4d896faa9259896d530a8f1714718569",
- "scriptSha256": "94d94847d72e36b5559b60c627ae3c31020d541b4606e8dd50c29e9336e31752",
+ "scriptSha256": "47b03bf1d00e00bbc3bf43ad1e0c1a6897a73e8858d484471cd7c267c09b3551",
  "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
  "gates": {
   "T1": true,
@@ -3565,6 +3565,22 @@
    }
   },
   "c1MinusR0Kwh": 87.10855438232558,
+  "sensitivityPostHoc": {
+   "trimmed99": {
+    "sigma_A": 0.5398491406452066,
+    "boundAt2SigmaKWh": 12.035030277681729,
+    "pctOfC1": 0.5420078226405058,
+    "shareOfC1MinusR0": 0.13816129039243533,
+    "wouldPass": true
+   },
+   "rms": {
+    "sigma_A": 1.1423637287193666,
+    "boundAt2SigmaKWh": 55.13588692586255,
+    "pctOfC1": 2.4830915529525677,
+    "shareOfC1MinusR0": 0.6329560548538925,
+    "wouldPass": false
+   }
+  },
   "pass": true
  },
  "T4": {
