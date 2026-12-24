@@ -1293,6 +1293,24 @@ _lc = json.load(open(_lc_p, encoding="utf-8")) if os.path.exists(_lc_p) else Non
 _lc_ok, _lc_iss = _LL.check_candidates(_lc, list(T))
 ok("C M826 no leaked token at leaf level (exact NaN, undefined, Infinity, null, [object Object], Invalid Date as a whole text node; short leaf with NaN, undefined or Infinity) in any tab/mode", _lc_ok, _lc_iss[:4])
 
+# ---------- M955 (analyses/M955_spec.md): recurrence gates for the self-audit wording classes (tools/consistency_checks.py) ----------
+import consistency_checks as CC
+_pstr = {"payload %d" % i: x for i, x in enumerate(LG.payload_strings(A))}
+_n1, _b1 = CC.interval_wording(T)
+_b1 += CC.interval_wording(_pstr)[1]
+ok("M955 R1 'spans / includes / excludes zero' agrees with the printed interval in every tab/mode and payload string (at least 5 pairs read)", _n1 >= 5 and not _b1, f"{_n1} pairs; {_b1[:2]}")
+import pandas as _pd955
+_cold955 = int((_pd955.read_csv(P("seasonal_drive_master.csv"), usecols=["thermal_regime"], low_memory=False).thermal_regime == "cold").sum())
+_b2 = CC.winter_phrases(T, _cold955) + CC.winter_phrases(_pstr, _cold955)
+ok("M955 R2 no text says cold or winter data are absent while the Cold cohort holds drives (%d)" % _cold955, not _b2, str(_b2[:3]))
+_code955, _ = LG.split_jsx(open("xtrail_summary.jsx", encoding="utf-8").read())
+_b3 = CC.new_literals(CC.literal_drive_counts(_code955), json.load(open(os.path.join("tools", "literal_drive_counts_baseline.json"), encoding="utf-8")))
+ok("M955 R3 no new typed 'N drives' literal in the dashboard code (bind the count to S.*)", not _b3, str(_b3[:5]))
+_b4 = CC.empty_values(T)
+ok("M955 R4 no rendered sentence with a hole where a value belongs", not _b4, str(_b4[:2]))
+_n5, _b5 = CC.point_in_interval(A)
+ok("M955 R5 every payload point lies inside its 95 %% interval (%d checked)" % _n5, _n5 >= 500 and not _b5, str(_b5[:3]))
+
 # ---------- D. payload integrity ----------
 ok("D no record won by a canonically invalid drive",
    all(r.get("disclosure", {}).get("winnerValidity") != "canonically_invalid" for r in A["records"]))

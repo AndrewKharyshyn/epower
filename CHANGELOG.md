@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M955 (2026-12-24): Recurrence gates for the self-audit wording classes
+
+**Rationale.** The High-severity wording defects fixed in M953 get automated checks so they cannot return (analyses/M955_spec.md); the empty-value check found one more: a sentence printing an empty column list, now conditional.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Five new semantic-gate checks (R1 interval wording against the bounds, R2 winter-absence phrases while Cold drives exist, R3 no new typed drive counts, R4 blank values, R5 payload points inside their intervals); semantic gate 2347 passed, 0 failed; known-answer test test_m955_consistency_checks.py passed; local tools/ci_local.py 587 commands, 0 failed. The first release_check.py run failed because the two new tools/ files were not on its staged list; added. No ingestion, no payload change; drive_master.csv unchanged.
+
+**Delta.** One displayed sentence: the clean-room rebuild note no longer prints "0 column not yet published (, ...)". Allowed cases are listed by name in tools/consistency_checks.py: spreadFitProvenance.latest.slopeI (point outside an interval from a different first stage, not displayed) and the Thermal filter control whose number inputs carry no text.
+
+**Limits.** R1 reads only an interval followed by the words in the same clause; R5 reads payload values, not rendered text; R2 is a phrase list; R3 is a ratchet over a baseline, not a check that the remaining literals are right.
+
+**Files.** `tools/consistency_checks.py`, `tools/literal_drive_counts_baseline.json`, `tests/synthetic/test_m955_consistency_checks.py`, `semantic_gate.py`, `xtrail_summary.jsx`, `xtrail_dashboard.html`, `test_m811_evidence_links_view.js`, `.github/workflows/ci.yml`, `analyses/M955_spec.md`, `release_check.py`.
+
+
 ## M954 (2026-12-24): Day-bootstrap fix for the cold-start fuel intervals (self-audit A1)
 
 **Rationale.** The bootstrap in _thermal_fuel_penalty counted a day drawn k times once, so its intervals did not match the stated day-clustered method and were too narrow; each draw now weights a day by its multiplicity (analyses/M954_spec.md Rev 1, blind audit, Director accept).
