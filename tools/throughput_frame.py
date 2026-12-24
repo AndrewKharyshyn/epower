@@ -39,7 +39,10 @@ def throughput_frame(dm, rule=None, sidecar_path=None):
         raise ValueError("unknown rule %r" % (rule,))
     sc = _sidecar(sidecar_path)
     out = dm.copy()
-    replaced = [c for c in sc.columns if c not in AH_COLS + ("date", "raw_sha256", "method_version") and c in out.columns]
+    replaced = [c for c in TR.REPLACED_COLUMNS if c in out.columns]
+    absent = [c for c in replaced if c not in sc.columns]
+    if absent:
+        raise ThroughputCoverageError("sidecar lacks rule-dependent columns: %r" % absent)
     for c in replaced:
         new = out["file"].map(sc[c])
         missing = out[c].notna() & new.isna()

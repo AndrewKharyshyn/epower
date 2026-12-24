@@ -48,6 +48,12 @@ def test_frame():
         out = F.throughput_frame(dm, TR.C1, p)
         assert out["gross_throughput_kwh"].iloc[0] == 1.2 and np.isnan(out["gross_throughput_kwh"].iloc[1])
         assert out["net_draw_kwh"].equals(dm["net_draw_kwh"]) and dm["gross_throughput_kwh"].iloc[0] == 1.0
+        try:
+            F.throughput_frame(dm.assign(gtc=[0.5, np.nan]), TR.C1, p)
+        except F.ThroughputCoverageError:
+            pass
+        else:
+            raise AssertionError("a sidecar without a rule-dependent column must be a coverage error")
         pd.DataFrame({"file": ["b"], "gross_throughput_kwh": [5.0]}).to_csv(p, index=False, encoding="utf-8")
         try:
             F.throughput_frame(dm, TR.C1, p)

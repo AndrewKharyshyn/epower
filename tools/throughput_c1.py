@@ -3,7 +3,8 @@
 
 The r0 pass repeats the master's rounding order and must reproduce every master column at stored precision, and ah_throughput.csv; else nothing is written.
 The c1 values go to the sidecar throughput_c1.csv. drive_master.csv is read only.
-Usage: python tools/throughput_c1.py [--check] [--rebuild]
+Every run recomputes every drive (no reuse of earlier rows: a change of bounds, loader, rule or master must not leave stale values).
+Usage: python tools/throughput_c1.py [--check]
 """
 import json, os, sys
 
@@ -19,10 +20,7 @@ import ah_throughput as AH            # noqa: E402  (raw loader by master file k
 SIDECAR = os.path.join(ROOT, "throughput_c1.csv")
 SUMMARY = os.path.join(ROOT, "throughput_c1_summary.json")
 METHOD_VERSION = 1
-KWH = ("gross_discharge_kwh", "gross_charge_kwh", "gross_throughput_kwh", "charge_eng_on_kwh", "charge_eng_off_kwh", "charge_eng_only_kwh",
-       "charge_dual_kwh", "charge_pure_regen_kwh", "charge_lowtq_engoff_kwh")
-DERIVED = ("charge_fraction", "regen_share_of_charge", "motor_regen_lower_pct", "motor_regen_upper_pct", "gtc", "fce")
-REPLACED = KWH + DERIVED                 # master columns the c1 frame replaces; net_draw and peaks are not rule dependent
+REPLACED = TR.REPLACED_COLUMNS           # master columns the c1 frame replaces
 AH_COLS = ("ah_discharge", "ah_charge", "ah_throughput")
 MASTER_TOL = 1e-9
 AH_TOL = 1.5e-6                          # ah_throughput.csv is exported with 6 decimals
@@ -101,10 +99,6 @@ def main(argv=None):
     os.chdir(ROOT)
     master = pd.read_csv("drive_master.csv", low_memory=False, encoding="utf-8")
     ah = pd.read_csv(AH.SIDECAR, encoding="utf-8", keep_default_na=False, na_values=[""]).set_index("file")
-    old = {}
-    if os.path.exists(SIDECAR) and "--rebuild" not in argv and "--check" not in argv:
-        o = pd.read_csv(SIDECAR, encoding="utf-8", dtype={"raw_sha256": str})
-        old = {r["file"]: r for r in o.to_dict("records") if r["method_version"] == METHOD_VERSION}
     load = AH.raw_loader()
     rows, bad, errors = [], [], []
     for m in master.to_dict("records"):
@@ -114,9 +108,6 @@ def main(argv=None):
             errors.append((f, "raw file missing"))
             continue
         sha = AH.hashlib.sha256(data).hexdigest()
-        if f in old and old[f]["raw_sha256"] == sha:
-            rows.append(old[f])
-            continue
         row = {"file": f, "date": m["date"], "raw_sha256": sha, "method_version": METHOD_VERSION}
         s = None if pd.isna(m["gross_discharge_kwh"]) else pairs(data)
         if s is None:
