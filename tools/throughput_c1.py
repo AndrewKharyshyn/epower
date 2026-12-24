@@ -16,6 +16,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import throughput_rule as TR          # noqa: E402
 import ah_throughput as AH            # noqa: E402  (raw loader by master file key)
+from engine_on_rule import engine_on   # noqa: E402  (the one engine-on rule)
 
 SIDECAR = os.path.join(ROOT, "throughput_c1.csv")
 SUMMARY = os.path.join(ROOT, "throughput_c1_summary.json")
@@ -46,7 +47,7 @@ def pairs(csv_bytes):
     tqr = None
     if tq is not None:
         tqr = (D._asof(e.copy(), tq, "tq", "1500ms")["tq"].fillna(0) < -15).to_numpy()
-    return {"dt": dt, "P": e["P"].to_numpy(), "Id": e["Id"].to_numpy(dtype=float), "eng": (e["eng_rpm"].fillna(0) > 400).to_numpy(), "tqr": tqr,
+    return {"dt": dt, "P": e["P"].to_numpy(), "Id": e["Id"].to_numpy(dtype=float), "eng": engine_on(e["eng_rpm"]), "tqr": tqr,
             "cap_kwh": D.CAP_KWH}
 
 
