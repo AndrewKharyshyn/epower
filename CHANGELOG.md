@@ -4,6 +4,23 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M951 (2026-12-24): Throughput headline switch to C1, stage 1: per-drive C1 values and substitution point (no displayed change)
+
+**Rationale.** Owner chose C1 on 2026-12-24 after M950; stage 1 builds the C1 values and the single substitution point without wiring them into any build.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Spec `analyses/M951_spec.md` (Director review of Rev 0: revise, 10 changes applied), known-answer test, blind reproduction of the sidecar by `analytical-auditor` (totals within 0.0011 kWh; two code points found and fixed). No master, payload or dashboard change; no pipeline run; master MD5 unchanged.
+
+**Owner decision (2026-12-24).** C1 (trapezoid of each direction separately) becomes the throughput headline; R0 stays as a labelled sensitivity.
+
+**Stage 1.** `tools/throughput_c1.py` reproduces every rule-dependent master column under R0 and writes the C1 values to `throughput_c1.csv` (gross throughput 2220.45 kWh on 864 drives; reconstructed from logged current and voltage, not measured). `tools/throughput_frame.py` is the one substitution point and is not wired into any build. `analyses/M951_r0_frozen.md` lists what stays on R0.
+
+**Deviation from the spec.** `compute_drive_summary_v6.py` is not edited (the release gate records its hash), so no fresh-build diff was run: no existing build file changed. The ingest step for the sidecar and the reader gate move to stage 2.
+
+**Files.** `analyses/M951_spec.md`, `throughput_rule.py`, `tools/throughput_c1.py`, `tools/throughput_frame.py`, `throughput_c1.csv`, `throughput_c1_summary.json`, `analyses/M951_r0_frozen.md`, `analyses/M951_audit.json`, `tests/synthetic/test_m951_throughput.py`, `tests/synthetic/test_exposure_readers.py`, `.github/workflows/ci.yml`, `docs/open_items.md`.
+
+
 ## M950 (2026-12-23): Throughput integration rule study: rule-dependent by 4 % (no data, payload or dashboard change)
 
 **Rationale.** Self-audit item N1: the released rule falls when logger samples are thinned, so the rule was tested against a candidate before the owner picks the headline.
