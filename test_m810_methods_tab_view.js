@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M953: pins re-pinned after the High-severity wording fixes; every old pin was reproduced from the origin/main build first and the tab text differences are only the sentences of analyses/M953_spec.md.
 // M921 (wave A, analyses/M921_spec.md Rev 2): charts (digit only), conclusions, distribution, fuel and health pins re-pinned after the wording pass; the HEAD-vs-current tab text difference is limited to the sentences listed in the spec (starts legend threshold, winter claims, driver-perceived and low-current wording, Urban sentence printed once, Fuel population words, Health chips); no payload value and no other tab changed.
 // M930c: fuel (milestone label M919 -> M930c in the GTR source note) and thermal (master hash string in the basis sentence, 91c147b1 -> eb7eeecf) pins re-pinned after the distance_source backfill and the pipeline run on the new master (analyses/M930c_spec.md); the HEAD-vs-current tab text difference is limited to those tokens; no other tab and no wording changed.
 // M930a: overview (combined) and thermal pins re-pinned after the cloud monthly cross-reference (aligned M739 comparison, first-row windows) and the refreshed cloud notes X1-X4 on the 878-drive master with window-intersected ambient coverage (analyses/M930_spec.md Rev 3); the HEAD-vs-current tab text difference is limited to the cloud monthly paragraph/table and the cloud cross-check notes; no other tab changed.
@@ -24,19 +25,19 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "73901d301a10aa62c263dcbf3f879c3803dec8c6d0c58b27ff43340de0310300",
- "warm": "eb63fbb4fff2bbaacb81cf54e8780bd75716f4162a2ddf14398194fccb6b0f0e",
- "shoulder": "ecc14fafdee80f19ebdc19295469046267a295aacd5790d3d49e039d5bec169d",
- "cold": "cc2851cbc264c31a69bb25747835cfc882db7138a4695ab82bd93d53abc02fb4",
- "compare": "15ed0e3161c6d1a8e8c7466403aa98fd37e1217cf7fdb661026805fa419eb28b"
+ "all": "b79e117572c8b0a41f2fe2e167593fb78541d64c274986b2825c89698b042b04",
+ "warm": "ae77e87a319a24dec4c5a58f228da5e9dc841a0d450335af5db3a9fb5fb10245",
+ "shoulder": "aabf1efb3117351025a06c0dead64b6a04adcf7a288caec967a732a5223c5e96",
+ "cold": "d4b78c05fe574899293cf838d3cca1d96ba4883b9512d6da5e5e924c8ba8d4a8",
+ "compare": "3f2a5390a77e8552e3bb0c5fba38e29676dc11195fba86733c2443367179e2b3"
 };
 const PIN_OTHER = {
- "charts": "3265713b810ec5c1c5daac2376376189a44d7f7f7d9402a85f4f45cf509c4420",
- "fuel": "cd1fa20a952dc1c5df7cdc0b9838787b6ccd626d36f8b2b86b232ac32b9bf914",
+ "charts": "d400e7ec7017604a756cb66dad3f12b16253b3fdc333f6d4f662886fbbce0284",
+ "fuel": "c185e4b2aeb54f662c01a41f4b5fa93ecbd77a5b5566b1904e1dd56142e67f41",
  "highway vs city": "1dcb6b995e26b69fd407638c3dd154b21ae38ecb6b0a7aa1bf280902d29f0e44",
- "thermal": "c19a5e858f9517501c3b9c785b62d40b9b77c9ec3bc3f569d2603343ab7975e2",
- "records": "1d141abe05b7f9189f7f040cf0f931f972de48e39c6fa06aea0dee32256514f4",
- "health": "5075905fd5aa14b7e9774860da4d6046adbc91d453c31ee715193e5d4e82a333",
+ "thermal": "686f74d4dd951fc5b5e4a8e1b445f7e746f9d6b5830ad97f29bff65db1627a0e",
+ "records": "8ac1763d543aebb44e2b84e8c9fe8cac0354950425a884908bc5f3b16fc8e2d5",
+ "health": "57c86e4a2ab0233984448cc8d3eba27d4408e78a2b96b1416ac907f3fbbca47d",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 const NAV = 'Data&methodsmethods?Methods&Glossary';
