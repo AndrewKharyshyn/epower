@@ -406,7 +406,7 @@ if _ds:
         _mixed_rv = any(x <= 0 for x in _lows_rv) and any(x > 0 for x in _lows_rv)
         _sp = _cs["seedSpread"]["wildPValueRange"]
         ok("A2 REQUIRED M407 %s: sign sentence follows the payload (lower bound sign change computed from the five lower bounds) and the wild p is shown with its seed range" % _k,
-           (_pn.count("lower bound changes sign across procedures; upper bound") == int(_mixed) + int(_mixed_rv)) and ("null-imposed p about %.2f (seed range %.3f-%.3f)" % (_cs["wildClusterBootstrapT"]["pValueNullImposed"], _sp[0], _sp[1])) in _pn)
+           (_pn.count("lower bound changes sign across procedures; upper bound") == int(_mixed) + int(_mixed_rv)) and (("null-imposed p < 0.001 (every seed)" if _cs["wildClusterBootstrapT"]["pValueNullImposed"] < 0.001 and _sp[1] < 0.001 else "null-imposed p about %.2f (seed range %.3f-%.3f)" % (_cs["wildClusterBootstrapT"]["pValueNullImposed"], _sp[0], _sp[1])) in _pn))
         ok("A2 REQUIRED M407 %s: the minimum-effect label (Director wording, CR2 value bound) stands beside the zero-slope statement and not in the equivalence sentence" % _k,
            _pn.count("slope a two-sided 5 % test flags with 80 % probability at the observed SE (design-conditional)") == 2
            and len(_re407.findall(r"Zero-slope test \((?:trend not resolved|interval excludes 0)\): slope a two-sided 5 % test flags with 80 % probability at the observed SE \(design-conditional\): [\d.]+ \S+ \(CR2\)", _pn)) == 2
@@ -1015,7 +1015,7 @@ _all_t = " ".join(T.values())
 ok("A2 REQUIRED M364 qualified thesis wording present (consistent with ... not a test; described as a power buffer; Pack Energy per Cycle title)", all(x in _all_t for x in ("this reading is an interpretation, not a test", "it does not by itself establish it", "it does not by itself test the power-buffer description", "Crawl & Stop-Go — Pack Energy per Cycle", "described as a power buffer", "not tested against an alternative such as a controller SoC policy")))
 ok("A2 REQUIRED M364 conclusion scope is bound (S.dateRange and observed counts from cohortMeta), no typed season", "${S.dateRange}; ${S.cohortMeta?.warm?.observed" in _src and "warm and shoulder season" not in _src)
 _meas = [i + 1 for i, ln in enumerate(_src.split(chr(10))) if 'EvidenceBadge status="measured"' in ln]
-ok("A2 REQUIRED M364 badge audit: only the two non-thesis Measured badges (AFR, departure speed artefact; M624: the oil/coolant lag badge is Derived because coolant and oil are logged / app-calculated) remain; M818: the register legend no longer carries a Measured badge, its key lists Derived and Modelled with definitions (%d: %s)" % (len(_meas), _meas), len(_meas) == 2)
+ok("A2 REQUIRED M364 badge audit: only the one non-thesis Measured badge (AFR; M956: the departure speed artefact is a set of deltas, so Derived; M624: the oil/coolant lag badge is Derived because coolant and oil are logged / app-calculated) remain; M818: the register legend no longer carries a Measured badge, its key lists Derived and Modelled with definitions (%d: %s)" % (len(_meas), _meas), len(_meas) == 1)
 # M363 (D-13 remainder + engine-cycling section text)
 _esr = json.load(open("summary_arrays.json", encoding="utf-8"))
 _det = _esr["engineStartRate"]["detector"]
@@ -1463,7 +1463,7 @@ _bd = A.get("betweenDriveLogging") or {}
 if _bd.get("months"):
     _ov = T.get("overview__all", "")
     _w = _bd["window"]
-    _need = [f"the odometer advance within logged drives sums to {_w['odometerAdvanceKm']:.1f} km (logged distance {_w['loggedKm']:.1f} km)", f"a further {_w['unloggedGapKm']:.1f} km of odometer advance lies in {_w['nGapSteps']} gaps",
+    _need = [f"the app distance counter advances within logged drives by {_w['odometerAdvanceKm']:.1f} km (logged distance {_w['loggedKm']:.1f} km)", f"a further {_w['unloggedGapKm']:.1f} km of counter advance lies in {_w['nGapSteps']} gaps",
              f"the between-drive logged share is {100 * _w['shareOdometerBasis']:.1f}% on the odometer basis"]
     for _m in _bd["months"]:
         _lab = (" (" + ", ".join(_m["labels"]) + ")") if _m.get("labels") else ""

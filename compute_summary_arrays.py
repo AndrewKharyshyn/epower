@@ -1539,8 +1539,8 @@ def _records(dm):
          'reached without runaway in these logs; a finite maximum is a sampled extremum, not a test of asymptotic thermal equilibrium.',
          ('class', 'trip', 'vmax', 'pack')),
         ('Battery temp (pack mean)', f"{tpm:.0f}\u00b0C" if tpm is not None else None, tpm_i,
-         'Highest 4-sensor mean -- the bulk-cell temperature, always below the '
-         'hottest-probe figure by the fixed ~9\u00b0C spatial gradient. This is '
+         'Highest 4-sensor mean -- the bulk-cell temperature, never above the '
+         'hottest-probe figure. This is '
          'the number that drives Arrhenius calendar aging, not the probe max.',
          ('class', 'trip', 'vmax', 'engon')),
         ('Engine coolant peak', f"{tec:.0f}\u00b0C" if tec is not None else None, tec_i,
@@ -2934,7 +2934,7 @@ def _fade_modes(dm, cyc, seasonal, power_fade):
                 'measurement, and carries zero capacity-fade information. A '
                 'real measurement needs a coulomb count between two relaxed-'
                 'OCV anchors spanning most of the pack window; the buffer '
-                'never leaves ~44-82 % SoC in normal use, so passive OBD '
+                'never leaves its observed SoC range in normal use, so passive OBD '
                 'logging cannot produce one. A BMS that rescales its own SoC '
                 'as the pack ages would additionally mask fade from any '
                 'SoC-referenced proxy.'),
@@ -8490,7 +8490,7 @@ def _soc_band_reset(dm):
         windows.append({'withinH': hi, 'n': int(len(a)),
                         'ceilMedPct': round(float(a.median()), 1),
                         'pVsBaseline': (round(p, 3) if p is not None else None),
-                        'elevated': (bool(p < 0.05) if p is not None else None)})
+                        'elevated': (bool(p < 0.05 and a.median() > base.median()) if p is not None else None)})
 
     bins = [0, 6, 12, 24, 44, 72, 168, 1e9]
     lbl = ['<6h', '6-12h', '12-24h', '24-44h', '44-72h', '72h-1wk', '>1wk']
@@ -8528,9 +8528,11 @@ def _soc_band_reset(dm):
                       'reason': 'the drives the claim rested on (Jun 16-18) were '
                                 'already 50-97 h past the last highway drive, so '
                                 'they cannot bound a 44 h window; across the full '
-                                'corpus the elevation is detectable only within '
-                                'about the first 6 h and hours-since-highway does '
-                                'not predict urban ceiling monotonically.'},
+                                'corpus ' + ('an elevation above the baseline is '
+                                'resolved within %d h' % persist if persist else
+                                'no elevation above the baseline is resolved at '
+                                'any tested window') + ' and hours-since-highway '
+                                'does not predict urban ceiling monotonically.'},
     }
 
 
@@ -17694,11 +17696,7 @@ def _evidence_ledger(arrays):
                      'adjusted for HV-current logging density and the other is not (see their '
                      'own methodology strings for the full distinction) -- '
                      + _resistance_ledger_sentence(pf.get('ci95MohmPerMo'), rv_ols.get('ci95'), arrays.get('powerFadeTemperatureSpecs'))
-                     + ' Both metrics\' own SECONDARY '
-                     'method (day random-intercept mixed-effects, '
-                     'statsmodels 0.15.0) failed to converge (LinAlgError: '
-                     'Singular matrix) -- disclosed here rather than '
-                     'omitted; cluster-robust OLS is authoritative for '
+                     + ' ' + _mixed_effects_sentence(dt) + ' Cluster-robust OLS is authoritative for '
                      'both, as already documented in degradationTrends.'
                      'cellSpread/resistanceVreg themselves.'),
         })
@@ -17780,6 +17778,23 @@ def _raise_drive_errors():
     if _DRIVE_ERRORS:
         raise DriveReadError("%d per-drive read error(s), the affected drives would be missing from the arrays: %s"
                              % (len(_DRIVE_ERRORS), "; ".join("%s %s (%s)" % e for e in _DRIVE_ERRORS[:10])))
+
+
+def _mixed_effects_sentence(dt):
+    """M956: the ledger's secondary-method sentence, from the same records the Methods tab prints."""
+    out = []
+    for key, name, unit in (('cellSpread', 'cell spread', 'mV/month'), ('resistanceVreg', 'resistance', 'mOhm/month')):
+        m = ((dt.get(key) or {}).get('mixedEffects')) or {}
+        if not m:
+            continue
+        failed = [s.get('solver') for s in m.get('solversTried', []) if s.get('returned') is False]
+        first = (' after %s raised' % ', '.join(failed)) if failed else ''
+        if m.get('converged') and m.get('ci95'):
+            tail = 'verified by a second solver' if m.get('valid') else 'only one solver counted, so it is unverified'
+            out.append('%s %.2f [%.2f, %.2f] %s (%s converged%s; %s)' % (name, m['slope'], m['ci95'][0], m['ci95'][1], unit, m.get('solver'), first, tail))
+        else:
+            out.append('%s did not converge' % name)
+    return ('Secondary method (day random-intercept mixed-effects): ' + '; '.join(out) + '.') if out else ''
 
 
 def _resistance_ledger_sentence(pf_ci, rv_ci, specs):
