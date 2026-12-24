@@ -96,7 +96,7 @@ def build_block(E, P, previous=None):
         "reproductionGates": repro,
         "deltaFlags": flags,
         "reading": "Restart change = next start minus previous end of the logged pack-probe readings (whole degrees), by gap class. A one-step rise of a single probe is a resolution artefact of whole-degree readings, not an event rate. Pairs with evidence of use inside the gap (state of charge up, engine coolant warm) are flagged and kept in the primary table; the park model fits drop them.",
-        "limits": ["whole-degree probe readings; no sub-zero pack data yet", "the hold-out is not clean (ambient amplitude and peak hour fitted on the whole corpus; split confounded with slow polling and the battery software update)",
+        "limits": ["whole-degree probe readings; sub-zero pack data are sparse", "the hold-out is not clean (ambient amplitude and peak hour fitted on the whole corpus; split confounded with slow polling and the battery software update)",
                    "ambient is the vehicle sensor read only while driving (uncalibrated, heat-soaked after parking)", "the unlogged-use flags miss short unlogged legs", "the two-state model was evaluated once (M718) and is not justified by these data; it is not re-run at ingestion"],
         "refresh": "recomputed at every ingestion by the stage restart_census; reproduction gates only on the 665-drive basis, new data fall under the outside-previous-interval flag",
     }

@@ -311,7 +311,7 @@ def splice(out, prov):
     raw = open(P, encoding="utf-8", newline="").read()
     A = json.loads(raw)
     cut = lambda d: {k: {kk: v.get(kk) for kk in ("n", "nDays", "slope", "dayCi95", "weekCi95", "dayIncludesZero", "releasedCi95Crt", "nonDecisive", "estimable") if kk in v} for k, v in d.items()}
-    blk = {"label": "sensitivity of the estimated resistance-proxy trend to the current-voltage alignment rule (reporting only; production stays A0 nearest within 1500 ms; estimated proxy, an association within one warm-season window, not a degradation rate; basis raw/ = sha256-verified originals (M366))",
+    blk = {"label": "sensitivity of the estimated resistance-proxy trend to the current-voltage alignment rule (reporting only; production stays A0 nearest within 1500 ms; estimated proxy, an association within one window without a complete winter, not a degradation rate; basis raw/ = sha256-verified originals (M366))",
            "spec": "analyses/M505_spec.md", "specRevision": "Rev 3", "specRev3": "analyses/M505_spec_rev3.md", **{k: prov[k] for k in ("specSha256", "specRev3Sha256", "scriptSha256", "masterMd5", "rawManifestSha256", "basis", "seed", "nDraws")},
            "snapshot": {"nDrives": prov["nCanonicalManifest"], "a0S1Slope": out["fidelity"]["S1"]["slope"], "a0S1PublishedSlope": out["fidelity"]["S1"]["publishedSlope"], "note": "dated snapshot; semantic_gate warns when the live powerFade slope differs from a0S1Slope"},
            "variantsRule": out["variantsRule"], "fidelity": out["fidelity"], "own": {v: cut(out["own"][v]) for v in VARIANTS},

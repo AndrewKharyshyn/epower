@@ -181,7 +181,7 @@ def build_block(dm, side, dens, A, nb=RJ.NB):
             continue
         r = copy.deepcopy(recs[cid]); r["readingAcrossProcedures"] = reading_across(r); r["sizeMatchedNull"] = nulls[cid]
         cells.append(r)
-    blk = {"label": "support-restricted refits of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; POST HOC exploratory sensitivity (the restricted values were seen before registration); estimated proxy, a conditional association in one warm window, not a degradation rate, SOH or true resistance",
+    blk = {"label": "support-restricted refits of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; POST HOC exploratory sensitivity (the restricted values were seen before registration); estimated proxy, a conditional association in one window without a complete winter, not a degradation rate, SOH or true resistance",
            "postHoc": True, "confirmatory": False, "displayed": False,
            "spec": "analyses/M520_spec.md (Rev 2.1)", "specSha256": hashlib.sha256(open(SPEC, "rb").read()).hexdigest(),
            "scriptSha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(), "masterMd5": hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest(),

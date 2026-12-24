@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M953 (2026-12-24): High-severity wording fixes from the self-audit
+
+**Rationale.** Sentences that contradicted the payload or claimed more than the data support are replaced with text bound to S.* keys (analyses/M953_spec.md Rev 1, Director wording review; no new result, no blind audit). Recorded deviation: the registered M622 temperature-control switch rule is met but not applied; its 'consecutive' counter counts distinct master MD5s, not ingestions.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Semantic gate 2342 passed, 0 failed; jsdom validation passed (10 tabs, 0 console errors); tests/synthetic/test_highway_session_gtc.py and test_summary_lead_view.js passed. Local full test list (tools/ci_local.py --python-only): 505 commands, 2 failed because the payload stored the previous hashes of edited producer scripts; the stored scriptSha256 values in summary_arrays.json were updated (tool --check results match the payload) and the two tests then passed. analyses/ result files keep their historical hashes. CI on the pull request confirms the whole list. No ingestion and no full rebuild; drive_master.csv unchanged.
+
+**Delta.** Wording only, plus two additive leaves S.highwaySessionGtc.corpusKmWithAh (11,571.5 km) and totalKmWithAh (2,022.7 km), same drive population as the ledger. New displayed values: about 102 turnovers per 1,000 km (rated 5 Ah reference), median SoC band 19 pp, road-trip distance share 17 % against 13 % of cycles, integration-rule shift about 4 % (S.integrationScenarios B1/B2). 21 payload string leaves spliced to match their producers. Retired sentences are M953-* rules in language_gate.py.
+
+**Deviations and notes.** (1) M622 temperature controls: the switch rule is met (switchTriggered true) but Arrhenius is still shown as the nominal primary; disclosed on the power-fade view, queued in docs/open_items.md for before 2027-02-11. The consecutive counter (value 7) counts distinct master MD5s, not ingestions, so it is not printed. (2) W14 says "not the whole uncertainty" where the spec said "total", because rule M420 forbids that phrase. (3) The C1 throughput figure is not named; it comes with M951 stage 2.
+
+**Files.** `xtrail_summary.jsx`, `xtrail_dashboard.html`, `summary_arrays.json`, `summary_config.json`, `compute_summary_arrays.py`, `language_gate.py`, `semantic_gate.py`, `tools/highway_session_gtc.py`, `docs/open_items.md`, `analyses/M953_spec.md`.
+
+
 ## M952a (2026-12-24): Ingestion safety, rest of the plan items: stop collection as the first pass, CI duration, two suspicions dismissed
 
 **Rationale.** Owner asked to finish M952 before the wording work (2026-12-24).

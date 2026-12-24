@@ -351,7 +351,7 @@ def ladder(cells, ref_rec):
 
 
 STATEMENT = ("Joint instrumentation sensitivity matrix of the resistance-proxy months coefficient (powerFade S1 design; 54 pre-declared cells: alignment A0/A1 x logged grid period G0/G1/G2 x cadence and support C0/C1/C2 x temperature "
-             "specification T0/T1/T2) on one paired drive set. It reports how the reading changes across choices; it replaces no estimate, is a conditional association in one warm window (not a degradation rate, SOH or true resistance), "
+             "specification T0/T1/T2) on one paired drive set. It reports how the reading changes across choices; it replaces no estimate, is a conditional association in one window without a complete winter (not a degradation rate, SOH or true resistance), "
              "and G1/G2 are aliased with calendar time (one contiguous logged-grid run). Cells are never selected or averaged.")
 
 
@@ -410,7 +410,7 @@ def compute(dm, side, dens, nb=NB, quick=False):
             sub = (S2 if g == 2 else F)
             nn = sub["a1_n"] if a == 1 else sub[N_]
             support[cid] = {"nDrivesWithNVregSamplesAtLeast2xMin": int((nn >= 600).sum()), "n": int(len(sub))}
-    blk = {"label": "joint instrumentation sensitivity matrix of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; estimated proxy, a conditional association in one warm window, not a degradation rate, SOH or true resistance",
+    blk = {"label": "joint instrumentation sensitivity matrix of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; estimated proxy, a conditional association in one window without a complete winter, not a degradation rate, SOH or true resistance",
            "spec": "analyses/M514_spec.md (Rev 2)", "specSha256": hashlib.sha256(open("analyses/M514_spec.md", "rb").read()).hexdigest(),
            "scriptSha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(), "masterMd5": hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest(),
            "seed": SEED, "nBoot": nb, "factors": {"A": "A0 production alignment | A1 synchronous-interpolation variant (M505 Rev 2 R1)", "G": "G0 none | G1 gridChange indicator | G2 gridChange drives excluded",

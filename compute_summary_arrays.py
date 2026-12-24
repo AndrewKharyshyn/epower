@@ -1595,7 +1595,7 @@ def _records(dm):
          f"{dual:.0f} A ({dual_c:.1f}C)" if dual is not None else None, dual_i,
          'Highest current with the engine charging while the motor is '
          'simultaneously regenerating -- the two charge paths summing into one '
-         'pack. The architecture\'s worst-case charge-acceptance event.',
+         'pack. The highest observed in these logs.',
          ('class', 'vmax', 'rpm')),
         ('Peak pure-regen charge (engine off)',
          f"{regen:.0f} A ({regen_c:.1f}C)" if regen is not None else None, regen_i,
@@ -1603,11 +1603,10 @@ def _records(dm):
          'Isolates the regen channel\'s own ceiling from engine-charge '
          'contamination.',
          ('class', 'vmax', 'pack')),
-        ('Peak engine-only charge',
+        ('Peak charge current, engine on',
          f"{engchg:.0f} A ({engchg_c:.1f}C)" if engchg is not None else None, engchg_i,
-         'Highest current from the generator alone. Together with the '
-         'pure-regen peak, decomposes the dual-channel record into its two '
-         'physical sources.',
+         'Largest single-sample charge current with the engine on (braking '
+         'not excluded), so it does not isolate the generator\'s contribution.',
          ('class', 'vmax', 'rpm')),
         # ---- drivetrain / ICE ----
         ('Peak motor torque', f"+{tq:.0f} Nm" if tq is not None else None, tq_i,
@@ -2926,7 +2925,8 @@ def _fade_modes(dm, cyc, seasonal, power_fade):
                   'separation of capacity-fade and power-fade mechanisms.'),
         'capacity': {
             'mechanism': 'usable-capacity (Ah) loss',
-            'evidenceStatus': 'MODELED ONLY - no observable in this corpus',
+            'evidenceStatus': ('MODELED ONLY - no observable of usable capacity or state of health in this corpus; '
+                               'an apparent capacity of the logged SoC scale is estimated separately'),
             'observable': None,
             'whyNoObservable': (
                 'cap_ah_est = CAP_KWH / V_pack_median is an algebraic '
@@ -2985,7 +2985,7 @@ def _fade_modes(dm, cyc, seasonal, power_fade):
             'The 20,000-GTC convention implicitly bundles both mechanisms into '
             'one throughput budget. They are reported separately here because '
             'their evidence status differs by kind, not by degree: one is '
-            'entirely modeled, the other is measured and currently null.')}
+            'entirely modeled, the other is an estimated proxy whose trend is not established.')}
 
 
 def _od_power_note(power, pk=None):
@@ -12177,7 +12177,7 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
     categories -- in every field name, cluster label, and prose string
     this function produces.
 
-    Single vehicle / ~single driver, warm-season only -- exactly the
+    Single vehicle / ~single driver, one window without a complete winter -- exactly the
     boundary condition the source proposal's own Sec.2 flags as likely to
     produce weak cluster stability; a null result here would itself be a
     legitimate, publishable finding given these stated study boundaries,
@@ -12306,7 +12306,7 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
         'cluster is reported as real. Output is labelled recurring DUTY '
         'PROFILES throughout -- never "personality" or driver categories '
         '(proposal Sec.4.6\'s explicit framing requirement). Single '
-        'vehicle / ~single driver, warm-season only -- exactly the '
+        'vehicle / ~single driver, one window without a complete winter -- exactly the '
         'boundary condition the source proposal\'s own Sec.2 flags as '
         'likely to produce weak cluster stability; a null result here is '
         'a legitimate, publishable finding given these study boundaries, '
@@ -12351,7 +12351,7 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
                     'minimum for even attempting a stability check -- no '
                     'cluster structure is reported. A legitimate, '
                     'publishable finding given the study\'s single-'
-                    'vehicle, single-driver, warm-season boundaries '
+                    'vehicle, single-driver, single-window boundaries '
                     '(source proposal Sec.2), not a failure of the '
                     'method.' % (round(best_sil, 4) if best_k is not None else 'n/a')),
             'dailyFingerprintsMethodology': method_text,
@@ -15207,8 +15207,8 @@ def _thermal_fuel_penalty(dm, raw_loader=None, raw_dir=None):
             '(a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, '
             '4000 draws); (3) dutyCycle = engine-on fraction at matched road speed '
             '(a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour '
-            'at standstill. SUBSET CAVEATS: warm-season only (mild cold-start, coolant '
-            'starts ~ambient, NOT winter), urban-dominated. Emissions NOT instrumented; '
+            'at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, '
+            'not a complete winter, urban-dominated. Emissions NOT instrumented; '
             'no generator-efficiency/CAP used. Single vehicle / ~single driver -- '
             'descriptive.')}
 
@@ -17673,9 +17673,8 @@ def _evidence_ledger(arrays):
                      'magnitude difference is expected since one is '
                      'adjusted for HV-current logging density and the other is not (see their '
                      'own methodology strings for the full distinction) -- '
-                     'both slopes\' 95% CIs span zero, so neither detects '
-                     'a resolvable fade trend at this corpus size/window, '
-                     'a trend is not resolved in this window (an absence of detection, not evidence of no change). Both metrics\' own SECONDARY '
+                     + _resistance_ledger_sentence(pf.get('ci95MohmPerMo'), rv_ols.get('ci95'), arrays.get('powerFadeTemperatureSpecs'))
+                     + ' Both metrics\' own SECONDARY '
                      'method (day random-intercept mixed-effects, '
                      'statsmodels 0.15.0) failed to converge (LinAlgError: '
                      'Singular matrix) -- disclosed here rather than '
@@ -17761,6 +17760,28 @@ def _raise_drive_errors():
     if _DRIVE_ERRORS:
         raise DriveReadError("%d per-drive read error(s), the affected drives would be missing from the arrays: %s"
                              % (len(_DRIVE_ERRORS), "; ".join("%s %s (%s)" % e for e in _DRIVE_ERRORS[:10])))
+
+
+def _resistance_ledger_sentence(pf_ci, rv_ci, specs):
+    """M953 (analyses/M953_spec.md W1): every includes/excludes word comes from the published bounds."""
+    def word(ci):
+        return None if not ci else ('includes' if ci[0] <= 0 <= ci[1] else 'excludes')
+    a, b = word(pf_ci), word(rv_ci)
+    t = specs or {}
+    out = ''
+    if a:
+        out += 'In the published linear-temperature model the powerFade day-clustered 95 %% interval %s zero' % a
+        wk = ((t.get('specs') or {}).get('T0') or {}).get('weekIncludesZero')
+        if wk is not None:
+            out += '; its week-clustered sensitivity interval %s it' % ('includes' if wk else 'excludes')
+        out += '.'
+    if b:
+        out += (' The resistanceVreg check interval %s zero; it is a sensitivity on the same drives, not independent confirmation.' % b)
+    dec = t.get('decision') or {}
+    if dec.get('outcome') == 'dependent':
+        out += (' The result depends on how temperature enters the model (%d of %d specifications exclude zero).'
+                % (len(dec.get('specificationsExcludingZero') or []), len(t.get('specs') or {})))
+    return out + ' The trend is not established and no fade rate is claimed.'
 
 
 def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
