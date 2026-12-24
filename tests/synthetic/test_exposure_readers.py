@@ -16,6 +16,7 @@ ROUTED = {"compute_summary_arrays.py": "build_summary_arrays: exposure_frame() a
           "tools/exposure_basis_refresh.py": "exposure_frame(dm, 'legacy2p1kWh') for the legacy disclosure values of the exposureBasis block (M423)"}
 LEGACY_BY_DESIGN = {
     "tools/m950_integration.py": "M950 study: reports the master gtc and fce sums (legacy 2.1 kWh reference, labelled gtcMasterBasis/fceMasterBasis) scaled by the rule ratio; nothing is published or recomputed from them",
+    "tools/throughput_c1.py": "M951: rebuilds the legacy 2.1 kWh gtc and fce under both integration rules (r0 to reproduce the master, c1 to the sidecar); the rated basis takes Ah, applied in stage S2",
     "tools/allyear_exposure.py": "M852 (spec analyses/M852_spec.md section 22): Y3 is FCE per km from the master column fce on the legacy 2.1 kWh reference, labelled verified:false; the rated-basis variant is a registered sensitivity",
     "tools/allyear_stage0.py": "M852: stage-0 outcome Y3 reads the master fce column (legacy 2.1 kWh reference) as the same labelled quantity as allyear_exposure.py",
     "tools/allyear_sensitivity.py": "M853: V4 re-bases FCE through tools/exposure_frame.py (the routed reader) and V7 reads the master rf_efc and fce columns as labelled registered sensitivities of the M852 All-year model",
