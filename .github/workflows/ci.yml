@@ -140,6 +140,30 @@ jobs:
           python tests/synthetic/test_m949_spread.py
           python tests/synthetic/test_m950_integration.py
           python tests/synthetic/test_m951_throughput.py
+          python tests/synthetic/test_ci_basis.py
+          python tests/synthetic/test_cohort_observed.py
+          python tests/synthetic/test_crate_axes.py
+          python tests/synthetic/test_csg_phases.py
+          python tests/synthetic/test_fuel_analytics.py
+          python tests/synthetic/test_fuel_analytics2.py
+          python tests/synthetic/test_fuel_recon_offset.py
+          python tests/synthetic/test_huber_slope_ci.py
+          python tests/synthetic/test_intake_air_meta.py
+          python tests/synthetic/test_m19b.py
+          python tests/synthetic/test_m320_ladder.py
+          python tests/synthetic/test_m321_acknowledge.py
+          python tests/synthetic/test_m321_monitor.py
+          python tests/synthetic/test_m368_fmt.py
+          python tests/synthetic/test_m862_c4.py
+          python tests/synthetic/test_meta_sources.py
+          python tests/synthetic/test_nan_offset_pattern.py
+          python tests/synthetic/test_precision_gate.py
+          python tests/synthetic/test_starts_summary.py
+          python tests/synthetic/test_wire_gtr_import_guard.py
+          python tests/test_ambient_protocol.py
+          python tests/synthetic/test_ci_lists_every_test.py
+          python tests/synthetic/test_m952_drive_errors.py
+          python tests/synthetic/test_m952_run_watch.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
           python tests/synthetic/test_ingest_tooling_m828.py

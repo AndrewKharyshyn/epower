@@ -1816,8 +1816,8 @@ def _records(dm):
                         out[_pos[0]] = _r          # M340: native-sample intake-air maximum replaces the per-drive-mean row in place
                     else:
                         out.append(_r)
-    except Exception:
-        pass  # side-pass unavailable this session -- degrade gracefully, don't fail _records()
+    except Exception as _ex:
+        _drive_err('_records', None, _ex)  # side-pass unavailable this session -- degrade gracefully, don't fail _records()
 
     return out
 
@@ -5265,7 +5265,8 @@ def _k_ladder_scenarios(dm, raw_loader, frame_loader, fade_capacity,
                     continue
                 df = pd.read_csv(io.BytesIO(raw), usecols=['time', _SOC_RAW],
                                  low_memory=False)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_k_ladder_scenarios', fn, _ex)
             continue
         t = _ft(df['time'], mixed=True)
         v = pd.to_numeric(df[_SOC_RAW], errors='coerce')
@@ -5532,7 +5533,8 @@ def category_B(dm, raw_loader, frame_loader=None):
             else:
                 raw = raw_loader(fn)
                 df = pd.read_csv(io.BytesIO(raw), low_memory=False)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('category_B', fn, _ex)
             continue
         acc.add(df, dist.get(fn), cond.get(fn), label.get(fn), fn)
     return acc.finalize()
@@ -5603,7 +5605,8 @@ def _battery_temp_traj(dm, raw_loader, frame_loader=None):
                     continue
                 df = pd.read_csv(io.BytesIO(raw), usecols=['time'] + use + use2,
                                  low_memory=False)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_battery_temp_traj', fn, _ex)
             continue
         rec = {}
         t = _ft(df['time'], mixed=True)
@@ -5703,7 +5706,8 @@ def _motor_temp_stats(dm, raw_loader, frame_loader=None):
             try:
                 raw = raw_loader(fn)
                 cols = pd.read_csv(io.BytesIO(raw), nrows=0).columns
-            except Exception:
+            except Exception as _ex:
+                _drive_err('_motor_temp_stats', fn, _ex)
                 continue
         if _MOTOR_RAW not in cols or 'time' not in cols:
             continue
@@ -5718,7 +5722,8 @@ def _motor_temp_stats(dm, raw_loader, frame_loader=None):
                 df = pd.read_csv(io.BytesIO(raw),
                                  usecols=['time', _MOTOR_RAW] + tcols + scols,
                                  low_memory=False)
-            except Exception:
+            except Exception as _ex:
+                _drive_err('_motor_temp_stats', fn, _ex)
                 continue
         df, _ = _apply_speed_priority(df)
         t = _ft(df['time'], mixed=True)
@@ -5747,7 +5752,8 @@ def _motor_temp_stats(dm, raw_loader, frame_loader=None):
             hi, peak_fn = mmax, fn
         try:
             aligned = g.resample('1s').mean().ffill(limit=3)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_motor_temp_stats', fn, _ex)
             continue
         rec = pd.DataFrame({'m': aligned['m']})
         if tcols:
@@ -5840,7 +5846,8 @@ def _highspeed_census(dm, raw_loader, frame_loader=None):
             try:
                 raw = raw_loader(fn)
                 cols = pd.read_csv(io.BytesIO(raw), nrows=0).columns
-            except Exception:
+            except Exception as _ex:
+                _drive_err('_highspeed_census', fn, _ex)
                 continue
             if 'time' not in cols or (_SPEED_RAW not in cols
                                        and _SPEED_OBD_RAW not in cols):
@@ -5851,7 +5858,8 @@ def _highspeed_census(dm, raw_loader, frame_loader=None):
                 df = pd.read_csv(io.BytesIO(raw),
                                  usecols=usecols,
                                  low_memory=False)
-            except Exception:
+            except Exception as _ex:
+                _drive_err('_highspeed_census', fn, _ex)
                 continue
             df, _ = _apply_speed_priority(df)      # M167, retrofitted
             if _SPEED_RAW not in df.columns:
@@ -5864,7 +5872,8 @@ def _highspeed_census(dm, raw_loader, frame_loader=None):
             continue
         try:
             s = g['v'].resample('1s').mean().ffill(limit=3).dropna()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_highspeed_census', fn, _ex)
             continue
         if not len(s):
             continue
@@ -5975,7 +5984,8 @@ def _near_limiter(dm, raw_loader, frame_loader=None):
     for fn in dm['file']:
         try:
             g = grid_fn(fn)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_near_limiter', fn, _ex)
             continue
         if g is None or 'rpm' not in g or 'load' not in g:
             continue
@@ -7020,7 +7030,8 @@ def _headroom_utilization_summary(dm, raw_loader=None):
         n_scanned += 1
         try:
             b = raw_loader(fn)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_headroom_utilization_summary', row.get('file'), _ex)
             continue
         ev = _headroom_utilization_events(b, fn)
         if ev is None:
@@ -8315,7 +8326,8 @@ def _dissipation_census(dm, raw_loader, frame_loader=None):
     for fn in dm['file']:
         try:
             g = grid_fn(fn)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_dissipation_census', fn, _ex)
             continue
         # M126 (2026-08-16): 'soc' and 'load' were absent from this presence
         # gate although the block below unconditionally indexes both
@@ -9174,7 +9186,8 @@ def _low_speed_dissipation(dm, raw_loader, frame_loader=None):
     for fn in dm['file']:
         try:
             g = grid_fn(fn)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_low_speed_dissipation', fn, _ex)
             continue
         if g is None or len(g) < 120:
             continue
@@ -9758,7 +9771,8 @@ def _crawl_stop_go(dm, raw_loader, frame_loader=None):
         day = str(row.get('date'))[:10]
         try:
             g = _csg_grid(fn, raw_loader, frame_loader)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_crawl_stop_go', fn, _ex)
             continue
         r = _csg_events(g)
         if r is None:
@@ -9894,7 +9908,8 @@ def _crawl_stop_go(dm, raw_loader, frame_loader=None):
         for _, row in dm.iterrows():
             try:
                 g = _csg_grid(row['file'], raw_loader, frame_loader)
-            except Exception:
+            except Exception as _ex:
+                _drive_err('_crawl_stop_go', row['file'], _ex)
                 continue
             r = _csg_events(g, stop_v=sv_, stopgo_ceil=ceil_)
             if r is None:
@@ -9961,7 +9976,8 @@ def _crawl_stop_go_phases(dm, raw_loader, frame_loader=None):
         day = str(row.get('date'))[:10]
         try:
             g = _csg_grid(row['file'], raw_loader, frame_loader)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_crawl_stop_go_phases', row['file'], _ex)
             continue
         r = _csg_events(g)
         if r is None or not r['hasIV']:
@@ -10096,7 +10112,8 @@ def _crawl_stop_go_two_part(dm, raw_loader, frame_loader=None):
         day = str(row.get('date'))[:10]
         try:
             g = _csg_grid(fn, raw_loader, frame_loader)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_crawl_stop_go_two_part', fn, _ex)
             continue
         r = _csg_events(g)
         if r is None:
@@ -12090,8 +12107,8 @@ def _daily_fingerprints_starts_by_file(files, frame_loader):
                 fr = frame_loader(fn)
                 trig = _engine_start_triggers(fr) if fr is not None else []
                 starts_by_file[fn] = len(trig) if trig else 0
-            except Exception:
-                pass
+            except Exception as _ex:
+                _drive_err('_daily_fingerprints_starts_by_file', fn, _ex)
     return starts_by_file
 
 
@@ -17727,6 +17744,25 @@ def _xbasis(dm=None):
     return _load_exposure_frame().basis_from_env()
 
 
+# M952 (self-audit 2026-12-22, C2): a per-drive read or grid step that raises used to drop the drive silently. Each such handler records here; build_summary_arrays fails if anything was recorded.
+_DRIVE_ERRORS = []
+
+
+class DriveReadError(RuntimeError):
+    pass
+
+
+def _drive_err(where, fn, ex):
+    _DRIVE_ERRORS.append((where, None if fn is None else str(fn), "%s: %s" % (type(ex).__name__, str(ex)[:200])))
+    print("WARNING: per-drive read error in %s (%s): %s" % _DRIVE_ERRORS[-1], flush=True)
+
+
+def _raise_drive_errors():
+    if _DRIVE_ERRORS:
+        raise DriveReadError("%d per-drive read error(s), the affected drives would be missing from the arrays: %s"
+                             % (len(_DRIVE_ERRORS), "; ".join("%s %s (%s)" % e for e in _DRIVE_ERRORS[:10])))
+
+
 def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
                          seasonal_cfg=None, ambient_by_drive=None,
                          frame_loader=None, session_cfg=None, raw_dir=None,
@@ -17735,6 +17771,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
                          recompute_rolling_origin_cv=False):
     # M414 (analyses/M413_spec.md): the exposure normalisation reference is chosen in ONE place. Default basis legacy2p1kWh returns the very same
     # DataFrame (byte-identical build); the rated5Ah flip (M415) is applied to switched leaves only, by an allow-listed splice of build B vs build A.
+    del _DRIVE_ERRORS[:]
     _XB_LEGACY['dm'] = dm
     dm = _load_exposure_frame().exposure_frame(dm)
     # M44 (2026-07-19): frame_loader(fname)->slim DataFrame (drive_raw_cache)
@@ -18046,8 +18083,15 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
                     _v2['recomputeBlockedReason'] = None
                     _v2['recomputePolicy'] = _M119V2_RECOMPUTE_POLICY
                 arrays['socHysteresisV2'] = _v2
-            except Exception:
-                arrays['socHysteresisV2'] = _prev_v2
+            except Exception as _e:
+                _keep = dict(_prev_v2) if _prev_v2 else None
+                if _keep is not None:
+                    _keep['recomputeMode'] = 'carriedForward_recomputeFailed'
+                    _keep['recomputeError'] = f'{type(_e).__name__}: {_e}'[:400]
+                    _keep['currentCorpusSize'] = int(len(dm))
+                    _keep['frozenBasis'] = True
+                print(f'WARNING: M119-v2 recompute failed, previous block carried: {type(_e).__name__}: {_e}')
+                arrays['socHysteresisV2'] = _keep
         elif _prev_v2:
             _v2 = dict(_prev_v2)
             _v2['recomputeMode'] = 'carriedForward'
@@ -19122,6 +19166,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
                 {'corpusHashShort': (_st.get('corpusHash') or '')[:12],
                  'generatedAt': _st.get('generatedAt')} if _st else None)
 
+    _raise_drive_errors()
     return arrays
 
 
