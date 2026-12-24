@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M954: fuel pin re-pinned after the two cold-start intervals were corrected (analyses/M954_spec.md); the old pin was reproduced from the origin/main build and only those interval numbers differ.
 // M953: pins re-pinned after the High-severity wording fixes; every old pin was reproduced from the origin/main build first and the tab text differences are only the sentences of analyses/M953_spec.md.
 // M921 (wave A, analyses/M921_spec.md Rev 2): charts (digit only), conclusions, distribution, fuel and health pins re-pinned after the wording pass; the HEAD-vs-current tab text difference is limited to the sentences listed in the spec (starts legend threshold, winter claims, driver-perceived and low-current wording, Urban sentence printed once, Fuel population words, Health chips); no payload value and no other tab changed.
 // M930c: fuel (milestone label M919 -> M930c in the GTR source note) and thermal (master hash string in the basis sentence, 91c147b1 -> eb7eeecf) pins re-pinned after the distance_source backfill and the pipeline run on the new master (analyses/M930c_spec.md); the HEAD-vs-current tab text difference is limited to those tokens; no other tab and no wording changed.
@@ -33,7 +34,7 @@ const PIN_COMBINED = {
 };
 const PIN_OTHER = {
  "charts": "d400e7ec7017604a756cb66dad3f12b16253b3fdc333f6d4f662886fbbce0284",
- "fuel": "c185e4b2aeb54f662c01a41f4b5fa93ecbd77a5b5566b1904e1dd56142e67f41",
+ "fuel": "9acf8594bdae6607238f180179a008e9a86b7c5207cd1e8651c358296bca4096",
  "highway vs city": "1dcb6b995e26b69fd407638c3dd154b21ae38ecb6b0a7aa1bf280902d29f0e44",
  "thermal": "686f74d4dd951fc5b5e4a8e1b445f7e746f9d6b5830ad97f29bff65db1627a0e",
  "records": "8ac1763d543aebb44e2b84e8c9fe8cac0354950425a884908bc5f3b16fc8e2d5",
