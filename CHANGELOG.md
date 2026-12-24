@@ -4,6 +4,32 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M954 (2026-12-24): Day-bootstrap fix for the cold-start fuel intervals (self-audit A1)
+
+**Rationale.** The bootstrap in _thermal_fuel_penalty counted a day drawn k times once, so its intervals did not match the stated day-clustered method and were too narrow; each draw now weights a day by its multiplicity (analyses/M954_spec.md Rev 1, blind audit, Director accept).
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Known-answer test test_m954_day_bootstrap.py passed. Attribution control: the pre-fix function reproduced the stored points, n and intervals in all four populations. Blind audit: all 16 interval endpoints within the pre-set Monte Carlo tolerance. Local tools/ci_local.py: 586 commands, 1 failed (the unmasked Fuel-tab text pin of test_m810_methods_tab_view.js, re-pinned after confirming only the interval numbers differ); release_check.py passed. drive_master.csv unchanged; no ingestion, no full rebuild.
+
+**Delta.** All 8 intervals widened; points, resolvedAboveUnity (true) and inclusion of 1 unchanged; no stamp leaf written.
+
+| Population (days / drives) | Quantity | Point | Old 95 % interval (width) | New 95 % interval (width) |
+|---|---|---|---|---|
+| all (92 / 234) | fuel-rate ratio | 1.05 | 1.038-1.067 (0.029) | 1.033-1.07 (0.037) |
+| all (92 / 234) | engine-on ratio | 2.238 | 1.98-2.551 (0.571) | 1.908-2.632 (0.724) |
+| warm (42 / 95) | fuel-rate ratio | 1.067 | 1.055-1.081 (0.026) | 1.052-1.09 (0.038) |
+| warm (42 / 95) | engine-on ratio | 2.421 | 2.169-2.775 (0.606) | 2.106-2.876 (0.77) |
+| shoulder (35 / 58) | fuel-rate ratio | 1.07 | 1.055-1.089 (0.034) | 1.05-1.093 (0.043) |
+| shoulder (35 / 58) | engine-on ratio | 3.567 | 2.911-4.761 (1.85) | 2.734-5.083 (2.349) |
+| cold (33 / 81) | fuel-rate ratio | 1.049 | 1.022-1.115 (0.093) | 1.018-1.13 (0.112) |
+| cold (33 / 81) | engine-on ratio | 1.212 | 0.964-1.533 (0.569) | 0.92-1.644 (0.724) |
+
+**Notes.** The matched-cell set is re-decided in each draw (all drives: 13 cells at the point, 10 to 14 across draws), so the fuel-rate interval includes cell-composition variation. Cohort intervals are not independent (17 days carry two cohorts), and percentile coverage may be below nominal at 33 to 42 days. Deviation: the audit used the exported 1 Hz grid, not raw data, so grid and drive eligibility were not independently reproduced.
+
+**Files.** `compute_summary_arrays.py`, `summary_arrays.json`, `xtrail_dashboard.html`, `tools/m954_bootstrap_splice.py`, `tests/synthetic/test_m954_day_bootstrap.py`, `.github/workflows/ci.yml`, `analyses/M954_spec.md`, `analyses/M954_result.json`, `docs/open_items.md`.
+
+
 ## M953 (2026-12-24): High-severity wording fixes from the self-audit
 
 **Rationale.** Sentences that contradicted the payload or claimed more than the data support are replaced with text bound to S.* keys (analyses/M953_spec.md Rev 1, Director wording review; no new result, no blind audit). Recorded deviation: the registered M622 temperature-control switch rule is met but not applied; its 'consecutive' counter counts distinct master MD5s, not ingestions.

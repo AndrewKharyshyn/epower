@@ -1,0 +1,387 @@
+{
+ "spec": "analyses/M954_spec.md",
+ "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+ "scriptSha256": "79d3c983c5d9c037b998b913d8e8c8777a6cea770895d25fcafb4574086f562a",
+ "seed": 42,
+ "nBoot": 4000,
+ "populations": {
+  "all": {
+   "nDays": 92,
+   "nDrives": 234,
+   "droppedDraws": {
+    "combustion": 0,
+    "duty": 0
+   },
+   "combustion": {
+    "point": 1.05,
+    "oldCi95": [
+     1.038,
+     1.067
+    ],
+    "newCi95": [
+     1.033,
+     1.07
+    ],
+    "oldWidth": 0.029,
+    "newWidth": 0.037,
+    "mcSe": [
+     0.00036,
+     0.00037
+    ],
+    "includesOne": {
+     "old": false,
+     "new": false
+    }
+   },
+   "duty": {
+    "point": 2.238,
+    "oldCi95": [
+     1.98,
+     2.551
+    ],
+    "newCi95": [
+     1.908,
+     2.632
+    ],
+    "oldWidth": 0.571,
+    "newWidth": 0.724,
+    "mcSe": [
+     0.00703,
+     0.00672
+    ],
+    "includesOne": {
+     "old": false,
+     "new": false
+    }
+   },
+   "resolvedAboveUnity": {
+    "old": true,
+    "new": true
+   }
+  },
+  "warm": {
+   "nDays": 42,
+   "nDrives": 95,
+   "droppedDraws": {
+    "combustion": 0,
+    "duty": 0
+   },
+   "combustion": {
+    "point": 1.067,
+    "oldCi95": [
+     1.055,
+     1.081
+    ],
+    "newCi95": [
+     1.052,
+     1.09
+    ],
+    "oldWidth": 0.026,
+    "newWidth": 0.038,
+    "mcSe": [
+     0.00034,
+     0.0006
+    ],
+    "includesOne": {
+     "old": false,
+     "new": false
+    }
+   },
+   "duty": {
+    "point": 2.421,
+    "oldCi95": [
+     2.169,
+     2.775
+    ],
+    "newCi95": [
+     2.106,
+     2.876
+    ],
+    "oldWidth": 0.606,
+    "newWidth": 0.77,
+    "mcSe": [
+     0.00621,
+     0.01013
+    ],
+    "includesOne": {
+     "old": false,
+     "new": false
+    }
+   },
+   "resolvedAboveUnity": {
+    "old": true,
+    "new": true
+   }
+  },
+  "shoulder": {
+   "nDays": 35,
+   "nDrives": 58,
+   "droppedDraws": {
+    "combustion": 0,
+    "duty": 0
+   },
+   "combustion": {
+    "point": 1.07,
+    "oldCi95": [
+     1.055,
+     1.089
+    ],
+    "newCi95": [
+     1.05,
+     1.093
+    ],
+    "oldWidth": 0.034,
+    "newWidth": 0.043,
+    "mcSe": [
+     0.00031,
+     0.00057
+    ],
+    "includesOne": {
+     "old": false,
+     "new": false
+    }
+   },
+   "duty": {
+    "point": 3.567,
+    "oldCi95": [
+     2.911,
+     4.761
+    ],
+    "newCi95": [
+     2.734,
+     5.083
+    ],
+    "oldWidth": 1.85,
+    "newWidth": 2.349,
+    "mcSe": [
+     0.01495,
+     0.05118
+    ],
+    "includesOne": {
+     "old": false,
+     "new": false
+    }
+   },
+   "resolvedAboveUnity": {
+    "old": true,
+    "new": true
+   }
+  },
+  "cold": {
+   "nDays": 33,
+   "nDrives": 81,
+   "droppedDraws": {
+    "combustion": 0,
+    "duty": 0
+   },
+   "combustion": {
+    "point": 1.049,
+    "oldCi95": [
+     1.022,
+     1.115
+    ],
+    "newCi95": [
+     1.018,
+     1.13
+    ],
+    "oldWidth": 0.093,
+    "newWidth": 0.112,
+    "mcSe": [
+     0.00071,
+     0.00337
+    ],
+    "includesOne": {
+     "old": false,
+     "new": false
+    }
+   },
+   "duty": {
+    "point": 1.212,
+    "oldCi95": [
+     0.964,
+     1.533
+    ],
+    "newCi95": [
+     0.92,
+     1.644
+    ],
+    "oldWidth": 0.569,
+    "newWidth": 0.724,
+    "mcSe": [
+     0.00574,
+     0.01371
+    ],
+    "includesOne": {
+     "old": true,
+     "new": true
+    }
+   },
+   "resolvedAboveUnity": {
+    "old": true,
+    "new": true
+   }
+  }
+ },
+ "blindAudit": {
+  "note": "Independent estimator and bootstrap on an exported 1 Hz grid; the grid and drive eligibility come from the unchanged _of_grid and are not independently reproduced.",
+  "seed": 20261224,
+  "draws": 20000,
+  "rows": [
+   {
+    "population": "all",
+    "quantity": "combustion",
+    "auditPoint": 1.0503,
+    "auditCi95": [
+     1.033,
+     1.0695
+    ],
+    "absDiff": [
+     0.0,
+     0.0005
+    ],
+    "tolerance": [
+     0.0022,
+     0.0022
+    ],
+    "pass": true
+   },
+   {
+    "population": "all",
+    "quantity": "duty",
+    "auditPoint": 2.2377,
+    "auditCi95": [
+     1.9014,
+     2.6257
+    ],
+    "absDiff": [
+     0.0066,
+     0.0063
+    ],
+    "tolerance": [
+     0.0243,
+     0.0241
+    ],
+    "pass": true
+   },
+   {
+    "population": "warm",
+    "quantity": "combustion",
+    "auditPoint": 1.067,
+    "auditCi95": [
+     1.0525,
+     1.0893
+    ],
+    "absDiff": [
+     0.0005,
+     0.0007
+    ],
+    "tolerance": [
+     0.0021,
+     0.0029
+    ],
+    "pass": true
+   },
+   {
+    "population": "warm",
+    "quantity": "duty",
+    "auditPoint": 2.4211,
+    "auditCi95": [
+     2.099,
+     2.8651
+    ],
+    "absDiff": [
+     0.007,
+     0.0109
+    ],
+    "tolerance": [
+     0.0214,
+     0.0349
+    ],
+    "pass": true
+   },
+   {
+    "population": "shoulder",
+    "quantity": "combustion",
+    "auditPoint": 1.0697,
+    "auditCi95": [
+     1.0507,
+     1.0925
+    ],
+    "absDiff": [
+     0.0007,
+     0.0005
+    ],
+    "tolerance": [
+     0.0021,
+     0.0028
+    ],
+    "pass": true
+   },
+   {
+    "population": "shoulder",
+    "quantity": "duty",
+    "auditPoint": 3.5667,
+    "auditCi95": [
+     2.7419,
+     5.0726
+    ],
+    "absDiff": [
+     0.0079,
+     0.0104
+    ],
+    "tolerance": [
+     0.0494,
+     0.1666
+    ],
+    "pass": true
+   },
+   {
+    "population": "cold",
+    "quantity": "combustion",
+    "auditPoint": 1.0489,
+    "auditCi95": [
+     1.0179,
+     1.126
+    ],
+    "absDiff": [
+     0.0001,
+     0.004
+    ],
+    "tolerance": [
+     0.0033,
+     0.0118
+    ],
+    "pass": true
+   },
+   {
+    "population": "cold",
+    "quantity": "duty",
+    "auditPoint": 1.2119,
+    "auditCi95": [
+     0.9182,
+     1.662
+    ],
+    "absDiff": [
+     0.0018,
+     0.018
+    ],
+    "tolerance": [
+     0.0192,
+     0.0448
+    ],
+    "pass": true
+   }
+  ],
+  "pass": true,
+  "concerns": "The matched-cell set is re-decided in each draw (all drives: 13 cells at the point, 10 to 14 across draws), so the fuel-rate interval includes composition variation; 17 days carry two cohorts, so cohort intervals are not independent; percentile coverage may be below nominal with 33 to 42 days and skewed tails."
+ },
+ "controls": {
+  "attribution": "the pre-fix function on the same corpus reproduced the stored points, n and intervals in all four populations (tool stops otherwise)",
+  "isolation": "only combustionPenalty.ci95 and dutyCycle.matched2040Ci95 changed (20 lines of summary_arrays.json); resolvedAboveUnity unchanged; no stamp leaf written"
+ },
+ "director": {
+  "decision": "accept",
+  "date": "2026-12-24",
+  "condition": "release gate green; CHANGELOG note only for the cell-set composition concern; no wording change in M954"
+ }
+}

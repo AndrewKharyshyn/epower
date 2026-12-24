@@ -14996,7 +14996,50 @@ def _day_key(fn):
     return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else str(fn)[:10]
 
 
-def _thermal_fuel_penalty(dm, raw_loader=None, raw_dir=None):
+def _of_day_matrices(agg, days, keys):
+    """M954: per-day (day, cell, state) sum and count arrays of an aggregated frame; keys = the cell columns (may be empty); state 0 = warmup, 1 = warm."""
+    cells = sorted(set(map(tuple, agg[keys].astype(str).values.tolist()))) if keys else [()]
+    di = {d: i for i, d in enumerate(days)}
+    ci = {c: i for i, c in enumerate(cells)}
+    S = np.zeros((len(days), len(cells), 2))
+    N = np.zeros((len(days), len(cells), 2))
+    cell_of = [tuple(r) for r in agg[keys].astype(str).values.tolist()] if keys else [()] * len(agg)
+    for day, cell, state, sm, n in zip(agg['day'], cell_of, agg['state'], agg['sum'], agg['count']):
+        j = 0 if state == 'warmup' else 1
+        S[di[day], ci[cell], j] += sm
+        N[di[day], ci[cell], j] += n
+    return S, N
+
+
+def _of_comb_ratio(S, N, w):
+    """M954: matched-cell warm-up / warm fuel-rate ratio with day i counted w[i] times (the >= 15 rule applies to the weighted counts)."""
+    s, n = np.tensordot(w, S, 1), np.tensordot(w, N, 1)
+    ok = (n[:, 0] >= 15) & (n[:, 1] >= 15) & (s[:, 1] > 1e-9)
+    s, n = s[ok], n[ok]
+    mean_w, mean_m = s[:, 0] / n[:, 0], s[:, 1] / n[:, 1]
+    keep = mean_m > 1e-9
+    if not keep.any():
+        return np.nan
+    weights = n[keep, 1]
+    return float((mean_w[keep] / mean_m[keep] * weights).sum() / weights.sum())
+
+
+def _of_duty_ratio(S, N, w):
+    """M954: warm-up / warm engine-on fraction with day i counted w[i] times."""
+    s, n = np.tensordot(w, S, 1).sum(axis=0), np.tensordot(w, N, 1).sum(axis=0)
+    if n[0] == 0 or n[1] == 0 or s[1] == 0:
+        return np.nan
+    return float((s[0] / n[0]) / (s[1] / n[1]))
+
+
+def _of_day_bootstrap(fn, S, N, days, rng, n_boot=4000):
+    """M954: day-clustered bootstrap; a day drawn k times has weight k (before M954 it counted once)."""
+    days_arr = np.array(days)
+    return np.array([fn(S, N, np.bincount(np.searchsorted(days_arr, rng.choice(days, len(days), replace=True)),
+                                          minlength=len(days)).astype(float)) for _ in range(n_boot)])
+
+
+def _thermal_fuel_penalty(dm, raw_loader=None, raw_dir=None, diag=None):
     qual = []
     for _, r in dm.iterrows():
         fn = r['file']
@@ -15080,25 +15123,8 @@ def _thermal_fuel_penalty(dm, raw_loader=None, raw_dir=None):
     agg = (C.groupby(['day', 'rb', 'lb', 'state'], observed=True)['dfuel']
              .agg(['sum', 'count']).reset_index())
 
-    def comb_ratio_from(day_list):
-        sub = agg[agg['day'].isin(day_list)] if day_list is not None else agg
-        piv = sub.groupby(['rb', 'lb', 'state'], observed=True)[['sum', 'count']].sum().reset_index()
-        cells, weights = [], []
-        for (rb, lb), s2 in piv.groupby(['rb', 'lb'], observed=True):
-            w = s2[s2.state == 'warmup']; m = s2[s2.state == 'warm']
-            if len(w) and len(m):
-                nw, nm = int(w['count'].iloc[0]), int(m['count'].iloc[0])
-                sw, sm = float(w['sum'].iloc[0]), float(m['sum'].iloc[0])
-                if nw >= 15 and nm >= 15 and sm > 1e-9:
-                    mean_w, mean_m = sw / nw, sm / nm
-                    if mean_m > 1e-9:
-                        cells.append(mean_w / mean_m); weights.append(nm)
-        if not cells:
-            return np.nan
-        cells, weights = np.array(cells), np.array(weights, float)
-        return float((cells * weights).sum() / weights.sum())
-
-    comb_point = comb_ratio_from(None)
+    comb_S, comb_N = _of_day_matrices(agg, days, ['rb', 'lb'])
+    comb_point = _of_comb_ratio(comb_S, comb_N, np.ones(len(days)))
     # by-cell table (point)
     by_cell = []
     piv0 = agg.groupby(['rb', 'lb', 'state'], observed=True)[['sum', 'count']].sum().reset_index()
@@ -15112,9 +15138,8 @@ def _thermal_fuel_penalty(dm, raw_loader=None, raw_dir=None):
                                 'warmupLPerS': round(sw / nw, 6), 'warmLPerS': round(sm / nm, 6),
                                 'ratio': round((sw / nw) / (sm / nm), 3), 'nWarmup': nw, 'nWarm': nm})
     rng = np.random.default_rng(42)
-    cb = np.array([comb_ratio_from(list(rng.choice(days, len(days), replace=True)))
-                   for _ in range(4000)])
-    cb = cb[np.isfinite(cb)]
+    cb_all = _of_day_bootstrap(_of_comb_ratio, comb_S, comb_N, days, rng)
+    cb = cb_all[np.isfinite(cb_all)]
     comb = {
         'exposureWeightedRatio': round(comb_point, 3),
         'ci95': [round(float(np.percentile(cb, 2.5)), 3), round(float(np.percentile(cb, 97.5)), 3)],
@@ -15161,17 +15186,12 @@ def _thermal_fuel_penalty(dm, raw_loader=None, raw_dir=None):
     band = D[(D.spd >= 20) & (D.spd < 40)]
     dagg = band.groupby(['day', 'state'], observed=True)['on'].agg(['sum', 'count']).reset_index()
 
-    def duty_ratio_from(day_list):
-        sub = dagg[dagg['day'].isin(day_list)] if day_list is not None else dagg
-        w = sub[sub.state == 'warmup']; m = sub[sub.state == 'warm']
-        wn, wc = w['sum'].sum(), w['count'].sum(); mn, mc = m['sum'].sum(), m['count'].sum()
-        if mc == 0 or wc == 0 or mn == 0:
-            return np.nan
-        return float((wn / wc) / (mn / mc))
-    duty_point = duty_ratio_from(None)
-    db = np.array([duty_ratio_from(list(rng.choice(days, len(days), replace=True)))
-                   for _ in range(4000)])
-    db = db[np.isfinite(db)]
+    duty_S, duty_N = _of_day_matrices(dagg, days, [])
+    duty_point = _of_duty_ratio(duty_S, duty_N, np.ones(len(days)))
+    db_all = _of_day_bootstrap(_of_duty_ratio, duty_S, duty_N, days, rng)
+    db = db_all[np.isfinite(db_all)]
+    if diag is not None:
+        diag.update(combDraws=cb, dutyDraws=db, combDropped=int(len(cb_all) - len(cb)), dutyDropped=int(len(db_all) - len(db)))
     duty = {
         'speedBins': _OF_SPEED_BINS, 'bySpeed': by_speed,
         'matched2040Ratio': round(duty_point, 3),
