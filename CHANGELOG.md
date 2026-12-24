@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M952a (2026-12-24): Ingestion safety, rest of the plan items: stop collection as the first pass, CI duration, two suspicions dismissed
+
+**Rationale.** Owner asked to finish M952 before the wording work (2026-12-24).
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Documentation only; no code, data or payload change.
+
+**Changes.** The `ingest-drive` skill makes `--collect-stops --continue-on-gate-failure` the first pass of every ingestion (a procedure default: `run_ingest.py` itself is unchanged, because a collect pass never commits). CI duration corrected to a measured median of 18 min (14 to 20, 30 green first-attempt PR runs).
+
+**Checked, no change.** `highway_states` compares against `S.engineOnBySpeed`, which only the arrays build writes, so it is current at that stage. The suspected reads of later-stage sidecars by `rpm_mode_centres` and `engine_on_rule` are imports of the `rpm_opt_band` module, not file reads; `steady_load_spread` reads no `window_use` output by name. `exposureBasis` has one writing stage (`exposure_basis_refresh`).
+
+**Files.** `.claude/skills/ingest-drive/SKILL.md`.
+
+
 ## M952 (2026-12-24): Ingestion safety: read errors fail the build, all tests listed, stage order, data-health stage, stall alarm
 
 **Rationale.** Self-audit 2026-12-22 ingestion findings, done before the winter ingestion (owner request 2026-12-24).

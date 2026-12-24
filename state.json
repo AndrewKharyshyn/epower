@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-24T11:09:40+00:00",
- "changelog_head": "## M952 (2026-12-24): Ingestion safety: read errors fail the build, all tests listed, stage order, data-health stage, stall alarm",
+ "generated_utc": "2026-12-24T12:32:23+00:00",
+ "changelog_head": "## M952a (2026-12-24): Ingestion safety, rest of the plan items: stop collection as the first pass, CI duration, two suspicions dismissed",
  "drive_master": {
   "rows": 878,
   "cols": 190,
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "e111495b",
+  "head": "c7719801",
   "dirty": true
  },
  "python": "3.12.10"
