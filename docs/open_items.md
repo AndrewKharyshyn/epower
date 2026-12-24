@@ -61,7 +61,7 @@ Dropped by the owner 2026-12-22: stripping milestone sentences from the Sessions
 
 ### 0.1 At the winter ingestion (the next ingestion; in this order)
 
-0e. [WAITS, owner] Throughput headline rule (M950): choose C1 (2220 kWh, direction-separated trapezoid; recommended, with R0 beside it) or keep R0 (2133 kWh, released). A switch is its own milestone: conditions in `analyses/M950_director_decision.json`, scope in `analyses/M950_dependents.json`. Until then ingest on R0.
+0e. [OPEN] Throughput headline switch to C1 (owner chose C1 on 2026-12-24 after M950): spec `analyses/M951_spec.md`, two stages, never with an ingestion. Ingest on R0 until the flip is merged. Self-audit plan numbers from M951 (wording) onward shift by one.
 
 0d. [WAITS, from M949] Cell-spread reversal test: run `python tools/m949_spread.py score` once, when the data reach 2027-05-11 (no interim figure at the winter ingestion; `--final` only after Andrii's recorded statement that ingestion has ended). Spec `analyses/M949_spec.md` (section 10 binds the reading), decision `analyses/M949_director_decision.json`. At scoring: `analyses/M949_freeze.json` identical to origin/main; the logger's cell-voltage and current PID definitions and polling unchanged; report the cold 25 C cell share, the supported count and the S1 in-range share.
 
