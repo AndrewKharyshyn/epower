@@ -1076,7 +1076,7 @@ if _er and _se and _bi and _sb and _cc:
     ok("A2 REQUIRED M818 Conclusions: the engine rotating-time rate and interval, the restart gate share and counts and the speed-band SoC median and IQR equal the payload in every Conclusions dump",
        all(_w1 in t and _w4 in t and _w4b in t and _w5 in t for t in _cc.values()), [x[:50] for x in (_w1, _w4, _w4b, _w5) if not all(x in t for t in _cc.values())])
     def _ratio_ok(t):
-        m = re.search(r"Gross throughput \(charge plus discharge\) is ([0-9.]+) times gross discharge because charge and discharge are nearly equal \(charge/discharge ([0-9.]+)\)", t)
+        m = re.search(r"Gross throughput \(charge plus discharge\) is ([0-9.]+) times gross discharge \(charge/discharge ([0-9.]+)\); this is arithmetic for any pack with nearly balanced charge and discharge", t)
         return bool(m) and abs(float(m.group(1)) - 1.0 - float(m.group(2))) <= 0.0015
     ok("A2 REQUIRED M818 Conclusions: the gross-to-gross-discharge ratio equals 1 plus the charge-to-discharge ratio (the near-definitional reason is stated)", all(_ratio_ok(t) for t in _cc.values()))
     ok("A2 REQUIRED M818 Conclusions: no Measured badge on the tab, the legend defines Derived and Modelled, and the engine-runtime entries do not claim a demand or speed association",

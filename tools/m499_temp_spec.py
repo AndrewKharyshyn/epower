@@ -90,7 +90,7 @@ def build_block(res):
         if "pack_ambient" in v:
             specs[k]["packAmbient"] = v["pack_ambient"]
     t = res["tipping"]
-    return {"label": "temperature-specification sensitivity of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; estimated proxy, an association within one warm-season window, not a degradation rate",
+    return {"label": "temperature-specification sensitivity of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; estimated proxy, an association within one window without a complete winter, not a degradation rate",
             "spec": res["spec"], "specSha256": res["provenance"]["specSha256"], "scriptSha256": res["provenance"]["scriptSha256"], "masterMd5": res["provenance"]["masterMd5"],
             "seasonalMasterMd5": res["provenance"]["seasonalMasterMd5"], "seed": res["provenance"]["seed"], "nBoot": res["provenance"]["nBoot"], "window": res["window"], "fidelity": res["fidelity"], "specs": specs,
             "pairedT0": {k: {"slope": round(v["slope"], 4), "n": v["n"], "dayCi95": [round(x, 4) for x in v["day"]["ci95"]]} for k, v in res["pairedT0"].items()},

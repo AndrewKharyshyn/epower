@@ -9,8 +9,8 @@ const gg1 = idx(/<GeneralGroup title=/, tab), eg1 = idx(/<EvidenceGroup title=/,
 const lastIdx = (re, from, to) => { let r = -1; for (let i = from; i < to; i++) if (re.test(src[i])) r = i; return r; };
 const regEnd = lastIdx(/^\s*<\/EvidenceGroup>/, eg1, eg1 + 400), genEnd = lastIdx(/^\s*<\/GeneralGroup>/, gg1, gg1 + 100);
 t('synthesis comes before the register in the source', gg1 > 0 && eg1 > gg1);
-t('register statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804, M805, M813, M817, M818 and M819)', hash(src.slice(eg1, regEnd + 1)) === '3a18d578d45ec97e4b243f1aff127678b64e411ce31db4d929e1179910200f51');
-t('synthesis statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804 and M805)', hash(src.slice(gg1, genEnd + 1)) === 'a996073afaa081b6abc51b3a8862d656435e521ad44583ed37051011c2b0429d');
+t('register statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804, M805, M813, M817, M818 and M819)', hash(src.slice(eg1, regEnd + 1)) === 'a0125059bf593641adec490052bc1c3bd88340f97b6e978490ab4a38942c270a');
+t('synthesis statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804 and M805)', hash(src.slice(gg1, genEnd + 1)) === '7cb0f24e93b39a8fe0b58fd6dd103d2378559f91998b6aae4346c332d5b06c24');
 const regTitles = src.slice(eg1, regEnd + 1).map(x => (x.match(/<EvidenceGroup title="([^"]+)"/) || [])[1]).filter(Boolean);
 const gens = src.slice(gg1, genEnd + 1).map(x => x.match(/<GeneralGroup title="([^"]+)" evidence=\{\["([^"]+)"\]\}>/)).filter(Boolean);
 const nGen = src.slice(gg1, genEnd + 1).filter(x => /<GeneralGroup title=/.test(x)).length;

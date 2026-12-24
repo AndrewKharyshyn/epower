@@ -10769,7 +10769,7 @@
    "metric": "Peak dual-channel charge (engine + regen)",
    "value": "213 A (42.6C)",
    "drive": "Jun19 D3",
-   "note": "Highest current with the engine charging while the motor is simultaneously regenerating -- the two charge paths summing into one pack. The architecture's worst-case charge-acceptance event. Set on: highway · peak 124 km/h · engine peak 4585 rpm.",
+   "note": "Highest current with the engine charging while the motor is simultaneously regenerating -- the two charge paths summing into one pack. The highest observed in these logs. Set on: highway · peak 124 km/h · engine peak 4585 rpm.",
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
     "excludedByCap": 0,
@@ -10794,10 +10794,10 @@
    }
   },
   {
-   "metric": "Peak engine-only charge",
+   "metric": "Peak charge current, engine on",
    "value": "213 A (42.6C)",
    "drive": "Jun19 D3",
-   "note": "Highest current from the generator alone. Together with the pure-regen peak, decomposes the dual-channel record into its two physical sources. Set on: highway · peak 124 km/h · engine peak 4585 rpm.",
+   "note": "Largest single-sample charge current with the engine on (braking not excluded), so it does not isolate the generator's contribution. Set on: highway · peak 124 km/h · engine peak 4585 rpm.",
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
     "excludedByCap": 0,
@@ -16309,7 +16309,7 @@
   "basis": "M61. Two-dimensional scenario sensitivity replacing the five single-threshold crossing labels, plus explicit separation of capacity-fade and power-fade mechanisms.",
   "capacity": {
    "mechanism": "usable-capacity (Ah) loss",
-   "evidenceStatus": "MODELED ONLY - no observable in this corpus",
+   "evidenceStatus": "MODELED ONLY - no observable of usable capacity or state of health in this corpus; an apparent capacity of the logged SoC scale is estimated separately",
    "observable": null,
    "whyNoObservable": "cap_ah_est = CAP_KWH / V_pack_median is an algebraic restatement of the assumed 2.1 kWh nameplate, not a measurement, and carries zero capacity-fade information. A real measurement needs a coulomb count between two relaxed-OCV anchors spanning most of the pack window; the buffer never leaves ~44-82 % SoC in normal use, so passive OBD logging cannot produce one. A BMS that rescales its own SoC as the pack ages would additionally mask fade from any SoC-referenced proxy.",
    "projectedBy": "cumulative gross capacity turnover (GTC) vs an unverified generic threshold",
@@ -17324,7 +17324,7 @@
    "meanDodPct": 4.23,
    "relevance": "For a series-hybrid power buffer cycled at 20-33 C peaks and ~4 % mean DoD, resistance rise is the more plausible functional limit than Ah loss; it is also the only one of the two this dataset can observe."
   },
-  "coupling": "The 20,000-GTC convention implicitly bundles both mechanisms into one throughput budget. They are reported separately here because their evidence status differs by kind, not by degree: one is entirely modeled, the other is measured and currently null."
+  "coupling": "The 20,000-GTC convention implicitly bundles both mechanisms into one throughput budget. They are reported separately here because their evidence status differs by kind, not by degree: one is entirely modeled, the other is an estimated proxy whose trend is not established."
  },
  "officialDisclosureCorrelation": {
   "basis": "M79 (2026-07-31). Cross-check of the Nissan X-Trail e-POWER (T33) Article 10 (Regulation (EU) 2023/1542) battery durability disclosure against this study's own logged and estimated figures. Source disclosure and supplier identity are external reference content (cfg.officialDisclosure / cfg.batterySupplier); every comparison figure on this side is pipeline-computed from the live drive_master.csv + config, so the whole block recomputes as the corpus grows.",
@@ -17506,7 +17506,7 @@
    {
     "parameter": "Capacity fade",
     "official": "34.0% @ 190,000 km",
-    "ours": "no observable in this corpus (fadeModes.capacity: MODELED ONLY)",
+    "ours": "no observable of usable capacity or state of health in this corpus (fadeModes.capacity: MODELED ONLY)",
     "verdict": "scenario_only",
     "note": "Nissan's 190,000 km / 34.0% maximum capacity fade (stated for 14 years or that mileage) maps, via this study's estimated gtcPerKm (from logged current; assumed capacity) per usage mix, onto 15,407–21,768 GTC -- a band that includes the study's assumed 20,000 GTC capacity-fade threshold. This is an arithmetic scenario with no evidentiary weight: this study's own estimated gtcPerKm (from logged current; assumed capacity basis) multiplied by the sheet's 190,000 km. The band lies near the assumed threshold only because both rest on this study's own intensities and assumed capacity; it neither calibrates nor verifies the threshold (still verified:false), and the sheet gives the 34% as a maximum decrease after 14 years or 190,000 km of normal customer use in the European market, which may vary with driving style, charging behaviour and environmental factors, not as a defined GTC endpoint."
    },
@@ -83072,7 +83072,7 @@
    "highSpeedSecondsSum": 0.453
   },
   "verdict": "2 stable recurring duty profiles detected (day-bootstrap median ARI=0.947)",
-  "dailyFingerprintsMethodology": "M227.2 (P1.6, enhancement plan): per-day feature vectors from drive_master.csv columns (distance-weighted shares/means) plus ambient temperature and genuine per-day engine-start counts (frame_loader + _engine_start_triggers, reused verbatim). coldStartCount and lowSpeedDriveShare are DISCLOSED PROXIES (gap-since-previous-drive; mean-moving-speed<20km/h), not the literal coolant-at-start/stop-go-cycle features, since those live only in other functions' aggregate-only or differently-gated raw passes. peakPowerKw is max(abs(discharge peak), abs(charge peak)) (M231, audit F07: previously plain max() over the two signed columns, which silently discarded any charging peak on any day with a positive discharge peak -- nearly always; the signed components are kept separately as peakPowerDischargeKw/peakPowerChargeKw). Features z-scored; k-means (seed=42) swept k=2-6, k chosen by best silhouette score among candidates >0.15 (a data-driven criterion, not fixed a priori). Stability: 200 day-bootstrap resamples (seed=42), adjusted Rand index against the original clustering: median ARI must reach >=0.4 before ANY cluster is reported as real. Output is labelled recurring DUTY PROFILES throughout -- never \"personality\" or driver categories (proposal Sec.4.6's explicit framing requirement). Single vehicle / ~single driver, warm-season only -- exactly the boundary condition the source proposal's own Sec.2 flags as likely to produce weak cluster stability; a null result here is a legitimate, publishable finding given these study boundaries, not a failure of the method."
+  "dailyFingerprintsMethodology": "M227.2 (P1.6, enhancement plan): per-day feature vectors from drive_master.csv columns (distance-weighted shares/means) plus ambient temperature and genuine per-day engine-start counts (frame_loader + _engine_start_triggers, reused verbatim). coldStartCount and lowSpeedDriveShare are DISCLOSED PROXIES (gap-since-previous-drive; mean-moving-speed<20km/h), not the literal coolant-at-start/stop-go-cycle features, since those live only in other functions' aggregate-only or differently-gated raw passes. peakPowerKw is max(abs(discharge peak), abs(charge peak)) (M231, audit F07: previously plain max() over the two signed columns, which silently discarded any charging peak on any day with a positive discharge peak -- nearly always; the signed components are kept separately as peakPowerDischargeKw/peakPowerChargeKw). Features z-scored; k-means (seed=42) swept k=2-6, k chosen by best silhouette score among candidates >0.15 (a data-driven criterion, not fixed a priori). Stability: 200 day-bootstrap resamples (seed=42), adjusted Rand index against the original clustering: median ARI must reach >=0.4 before ANY cluster is reported as real. Output is labelled recurring DUTY PROFILES throughout -- never \"personality\" or driver categories (proposal Sec.4.6's explicit framing requirement). Single vehicle / ~single driver, one window without a complete winter -- exactly the boundary condition the source proposal's own Sec.2 flags as likely to produce weak cluster stability; a null result here is a legitimate, publishable finding given these study boundaries, not a failure of the method."
  },
  "thermalWarmupLag": {
   "nColdStart": 643,
@@ -88498,7 +88498,7 @@
    "nWarmup": 33743,
    "nWarm": 18952
   },
-  "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-12-13, 92 days, 234 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: warm-season only (mild cold-start, coolant starts ~ambient, NOT winter), urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
+  "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-12-13, 92 days, 234 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
   "continuousCovariateModel": {
    "nSamples": 88197,
    "nDays": 73,
@@ -97247,7 +97247,7 @@
      }
     ],
     "validationStatus": "partially confirmed",
-    "notes": "powerFade and resistanceVreg are explicitly linked (resistanceVreg.primaryEstimandRef=powerFade): a magnitude difference is expected since one is adjusted for HV-current logging density and the other is not (see their own methodology strings for the full distinction) -- both slopes' 95% CIs span zero, so neither detects a resolvable fade trend at this corpus size/window, a trend is not resolved in this window (an absence of detection, not evidence of no change). Both metrics' own SECONDARY method (day random-intercept mixed-effects, statsmodels 0.15.0) failed to converge (LinAlgError: Singular matrix) -- disclosed here rather than omitted; cluster-robust OLS is authoritative for both, as already documented in degradationTrends.cellSpread/resistanceVreg themselves.",
+    "notes": "powerFade and resistanceVreg are explicitly linked (resistanceVreg.primaryEstimandRef=powerFade): a magnitude difference is expected since one is adjusted for HV-current logging density and the other is not (see their own methodology strings for the full distinction) -- In the published linear-temperature model the powerFade day-clustered 95 % interval excludes zero; its week-clustered sensitivity interval includes it. The resistanceVreg check interval excludes zero; it is a sensitivity on the same drives, not independent confirmation. The result depends on how temperature enters the model (3 of 6 specifications exclude zero). The trend is not established and no fade rate is claimed. Both metrics' own SECONDARY method (day random-intercept mixed-effects, statsmodels 0.15.0) failed to converge (LinAlgError: Singular matrix) -- disclosed here rather than omitted; cluster-robust OLS is authoritative for both, as already documented in degradationTrends.cellSpread/resistanceVreg themselves.",
     "artifactIdentity": {
      "corpusHashShort": "9a77e3e105f9",
      "generatedAt": "2026-12-21T21:59:19.658862+00:00"
@@ -104184,20 +104184,20 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-20T04:38:22.485344+00:00",
+   "generatedAt": "2026-12-24T13:23:46.851186+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
-    "driveMasterMd5": "eb7eeecf78689b4a041193e5feb4f7f6"
+    "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M488: derived by tools/highway_session_gtc.py from ah_throughput.csv (explicit inclusive dates, unrounded Ah); additive block",
-   "includedInReleaseAt": "2026-12-20T04:38:22.485344+00:00",
+   "includedInReleaseAt": "2026-12-24T13:23:46.851186+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-20T04:38:22.485344+00:00",
+   "computedAt": "2026-12-24T13:23:46.851186+00:00",
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
    "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
   },
@@ -241801,7 +241801,7 @@
   "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
   "nDrives": 878,
   "basisNDrives": 878,
-  "scriptSha256": "6e44a98c9ebaa9e9a7fd8e6f0029272de4fa8e62dcb6f5d3dca74d62c6d19577",
+  "scriptSha256": "d4c83cc41b16f1d4d182ba076adc778cf7796dddf7f3dc191db5bbae0e6649ea",
   "label": "exposure scenarios of one vehicle-year from a day-block replay with a pack-temperature state model: ESTIMATED, model-derived exposure indices (Ah, GTC, FCE, temperature, dose); not measured, not an ageing or end-of-life estimate; capacity bases 5 Ah rated and 2.1 kWh legacy, both unverified",
   "supportStatus": {
    "ruling": "Director ruling of M713 (option A): the pre-registered one-offset park model stays the baseline, the offset bracket 0 to 2.7 C is an assumption range, the failed gates are never relaxed",
@@ -248461,7 +248461,7 @@
   },
   "limits": [
    "one vehicle, a half-year window of logged days; annual distance is anchored on the dash odometer, not identified by the window",
-   "no sub-zero pack data: cold behaviour is an extrapolation",
+   "sub-zero pack data are sparse: cold behaviour is an extrapolation",
    "parked pack temperature is never logged: the park model is estimated on restart pairs; the climate normal is an external assumption",
    "the hold-out is not clean",
    "calendar and cycle terms cannot be separated on one vehicle",
@@ -352893,6 +352893,8 @@
    "2026-06-21": 236.0
   },
   "totalGtc": 153.922559,
+  "corpusKmWithAh": 11571.5,
+  "totalKmWithAh": 2022.7,
   "corpusGtc": 1175.517522,
   "sharePct": 13.094,
   "reading": [
@@ -371454,10 +371456,10 @@
   }
  },
  "powerFadeTemperatureSpecs": {
-  "label": "temperature-specification sensitivity of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; estimated proxy, an association within one warm-season window, not a degradation rate",
+  "label": "temperature-specification sensitivity of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; estimated proxy, an association within one window without a complete winter, not a degradation rate",
   "spec": "analyses/M499_spec.md",
   "specSha256": "0e54cab1c65a3b65c864f1fb303f7fe42c207b508104faa56320291123867d02",
-  "scriptSha256": "da1d2db31a08386a82af59cdd7cc85df5c0eee3522574d3693311cbffb3ef605",
+  "scriptSha256": "a1f9866bf608fc35f3a69ecc4dd2ad872c1eb83fd60beab3821a8e24c7940980",
   "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
   "seasonalMasterMd5": "b5a872880dfcd48481f25565850da0e7",
   "seed": 42,
@@ -648849,10 +648851,10 @@
   "refresh": "on demand: each ingestion carries this block forward unchanged"
  },
  "resistanceJointSensitivity": {
-  "label": "joint instrumentation sensitivity matrix of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; estimated proxy, a conditional association in one warm window, not a degradation rate, SOH or true resistance",
+  "label": "joint instrumentation sensitivity matrix of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; estimated proxy, a conditional association in one window without a complete winter, not a degradation rate, SOH or true resistance",
   "spec": "analyses/M514_spec.md (Rev 2)",
   "specSha256": "7d57dfa49e9e7bcb0f0d86f0225248959284571bb8aedcdfbb92d0e1f534cbcc",
-  "scriptSha256": "4eba094286023161ae8d744cfe4bd010fbba82d6ea5ea9483f626f7debd1f818",
+  "scriptSha256": "8f37def2d22a161eab5db8f585900c28a7340909fe95775817e0df2feb72b8e8",
   "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
   "seed": 42,
   "nBoot": 4000,
@@ -652925,7 +652927,7 @@
    ],
    "l2Needs": "blind audit and Director decision before display"
   },
-  "statement": "Joint instrumentation sensitivity matrix of the resistance-proxy months coefficient (powerFade S1 design; 54 pre-declared cells: alignment A0/A1 x logged grid period G0/G1/G2 x cadence and support C0/C1/C2 x temperature specification T0/T1/T2) on one paired drive set. It reports how the reading changes across choices; it replaces no estimate, is a conditional association in one warm window (not a degradation rate, SOH or true resistance), and G1/G2 are aliased with calendar time (one contiguous logged-grid run). Cells are never selected or averaged.",
+  "statement": "Joint instrumentation sensitivity matrix of the resistance-proxy months coefficient (powerFade S1 design; 54 pre-declared cells: alignment A0/A1 x logged grid period G0/G1/G2 x cadence and support C0/C1/C2 x temperature specification T0/T1/T2) on one paired drive set. It reports how the reading changes across choices; it replaces no estimate, is a conditional association in one window without a complete winter (not a degradation rate, SOH or true resistance), and G1/G2 are aliased with calendar time (one contiguous logged-grid run). Cells are never selected or averaged.",
   "repeatedLooks": "re-run at every ingestion, no alpha spending; up to 216 intervals, no multiplicity adjustment; a ladder change escalates to the Director",
   "blindAuditRef": {
    "file": "analyses/M514_audit.json",
@@ -652995,15 +652997,15 @@
   "mcRule": "an M7/M14 interval is non-decisive when its endpoint nearest zero lies within 2 x the larger Monte Carlo SD of the two endpoints (8 repeats on separate streams; the 2 x SD threshold is an implementation choice taken from the M494 result review, recorded here)"
  },
  "resistanceSupportRestricted": {
-  "label": "support-restricted refits of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; POST HOC exploratory sensitivity (the restricted values were seen before registration); estimated proxy, a conditional association in one warm window, not a degradation rate, SOH or true resistance",
+  "label": "support-restricted refits of the resistance-proxy (vreg_R_pack_mohm) months coefficient, powerFade S1 design; POST HOC exploratory sensitivity (the restricted values were seen before registration); estimated proxy, a conditional association in one window without a complete winter, not a degradation rate, SOH or true resistance",
   "postHoc": true,
   "confirmatory": false,
   "displayed": false,
   "spec": "analyses/M520_spec.md (Rev 2.1)",
   "specSha256": "724f92c463a9a6ebeba920f826a0b393f452d46bf20f48d0fa0bc16d836e09e7",
-  "scriptSha256": "7cc066e587a54f7d295be7b70f02db0123c0e400124f381d121ee321161eea7b",
+  "scriptSha256": "8816667b97595310e9cd2d854acf2b16e514ee2cb1f1f54ba043f3e95b094d96",
   "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
-  "m514ScriptSha256": "4eba094286023161ae8d744cfe4bd010fbba82d6ea5ea9483f626f7debd1f818",
+  "m514ScriptSha256": "8f37def2d22a161eab5db8f585900c28a7340909fe95775817e0df2feb72b8e8",
   "seed": 42,
   "nBoot": 4000,
   "supportMargin": {
@@ -653626,7 +653628,7 @@
   "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
   "nDrives": 878,
   "scriptSha256": {
-   "restart_stage": "3fc86185195121d9c3084ae706a568e84934770583edfe03f246bf798290a0af",
+   "restart_stage": "27136677445352b5c84fec60bc3475d73d443661137a215bbcbcf1571f8a854c",
    "restart_census": "b655d9ce0009a96fb1aaf42ef3f2ca0190ede370310b7f27bb8593e3393a63d7",
    "park_model": "c0cb3cc530f213edca6d1af4aa3f38a93d269eaf6a7899c860fb7e36b5115a2b"
   },
@@ -655487,7 +655489,7 @@
   ],
   "reading": "Restart change = next start minus previous end of the logged pack-probe readings (whole degrees), by gap class. A one-step rise of a single probe is a resolution artefact of whole-degree readings, not an event rate. Pairs with evidence of use inside the gap (state of charge up, engine coolant warm) are flagged and kept in the primary table; the park model fits drop them.",
   "limits": [
-   "whole-degree probe readings; no sub-zero pack data yet",
+   "whole-degree probe readings; sub-zero pack data are sparse",
    "the hold-out is not clean (ambient amplitude and peak hour fitted on the whole corpus; split confounded with slow polling and the battery software update)",
    "ambient is the vehicle sensor read only while driving (uncalibrated, heat-soaked after parking)",
    "the unlogged-use flags miss short unlogged legs",
@@ -668579,7 +668581,7 @@
        "nWarmup": 33743,
        "nWarm": 18952
       },
-      "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-12-13, 92 days, 234 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: warm-season only (mild cold-start, coolant starts ~ambient, NOT winter), urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
+      "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-12-13, 92 days, 234 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
       "continuousCovariateModel": {
        "nSamples": 88197,
        "nDays": 73,
@@ -668849,7 +668851,7 @@
        "nWarmup": 7558,
        "nWarm": 12411
       },
-      "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-10-10, 42 days, 95 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: warm-season only (mild cold-start, coolant starts ~ambient, NOT winter), urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
+      "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-10-10, 42 days, 95 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
       "continuousCovariateModel": {
        "nSamples": 32361,
        "nDays": 42,
@@ -669137,7 +669139,7 @@
        "nWarmup": 7960,
        "nWarm": 4359
       },
-      "methodology": "Fuel-accumulator subset (2026-09-03 to 2026-11-18, 35 days, 58 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: warm-season only (mild cold-start, coolant starts ~ambient, NOT winter), urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
+      "methodology": "Fuel-accumulator subset (2026-09-03 to 2026-11-18, 35 days, 58 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
       "continuousCovariateModel": {
        "nSamples": 37532,
        "nDays": 35,
@@ -669407,7 +669409,7 @@
        "nWarmup": 18225,
        "nWarm": 2182
       },
-      "methodology": "Fuel-accumulator subset (2026-10-01 to 2026-12-13, 33 days, 81 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: warm-season only (mild cold-start, coolant starts ~ambient, NOT winter), urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
+      "methodology": "Fuel-accumulator subset (2026-10-01 to 2026-12-13, 33 days, 81 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
       "continuousCovariateModel": {
        "nSamples": 18304,
        "nDays": 14,
@@ -745236,13 +745238,13 @@
   ]
  },
  "vregAlignmentSensitivity": {
-  "label": "sensitivity of the estimated resistance-proxy trend to the current-voltage alignment rule (reporting only; production stays A0 nearest within 1500 ms; estimated proxy, an association within one warm-season window, not a degradation rate; basis raw/ = sha256-verified originals (M366))",
+  "label": "sensitivity of the estimated resistance-proxy trend to the current-voltage alignment rule (reporting only; production stays A0 nearest within 1500 ms; estimated proxy, an association within one window without a complete winter, not a degradation rate; basis raw/ = sha256-verified originals (M366))",
   "spec": "analyses/M505_spec.md",
   "specRevision": "Rev 3",
   "specRev3": "analyses/M505_spec_rev3.md",
   "specSha256": "c52a67c6cb7a257c364ca7d654a2d18145cdcb80770c7c8f071d3a7169d0258a",
   "specRev3Sha256": "ea9aeae2296bfde092a677d5497b109ced9e94eeff5c28ce0a23ffa15753cf3d",
-  "scriptSha256": "0effeccb500ca99c9889099657f8df8c5ba1edeea0ab794e1ab5982967112db9",
+  "scriptSha256": "1209715dffa18509f2911fbefd964a70b2d8b03c52a3573c6be7884bce422639",
   "masterMd5": "1574a8156a36c6ea4ea1dfdaafc7cc72",
   "rawManifestSha256": "9dbacd48a9182e070ba2b7a7b80ca196a3f46d9f2294cf0ded1ba2d1689dbe02",
   "basis": "raw/ = sha256-verified originals (M366)",
@@ -763957,7 +763959,7 @@
   ],
   "deferred": {
    "nativeWindowTorqueFlows": "not assessed here: needs a decoder of the logged torque registers that has passed its own validation, and timing (separate spec)",
-   "winterVersusFrozenSummer": "not assessed here: the corpus has no winter months yet; waits for the winter ingestion"
+   "winterVersusFrozenSummer": "not assessed here: a complete winter is not covered; waits for the winter ingestion"
   },
   "limits": [
    "intermediate model quantities, not measurements: the combustion map, the efficiencies, the auxiliary draw and the charge classes are assumptions of the reconstruction",
@@ -763968,7 +763970,7 @@
    "the implied closure parameter is fitted from the same data and is circular; no saturation or efficiency verdict is drawn",
    "native-window torque x angular velocity flows and the winter-versus-frozen-summer fit are not assessed here"
   ],
-  "extractorSourceHash": "6244e538c894c091"
+  "extractorSourceHash": "152b5a5a5d64ef84"
  },
  "coldChannelFamily": {
   "_provenance": "GENERATED by tools/cold_channel_family.py (M936, spec analyses/M936_spec.md Rev 2). Do not hand-edit.",

@@ -236,7 +236,7 @@ def build(c, master, seas, step2, payload, m931):
     points = [{"d": row.day, "g": round(float(row.r_wh), 2), "c": row.cls, "r": bool(row.atRes)} for row in c.itertuples()]
     return {"populations": pops, "rows": rows, "periods": periods, "strata": strata, "robustness": rob, "envelope": env, "list": lst, "listNonZ": len(nz), "flagShareAbove10Wh": {"n": int(len(m10)), "shares": flag_share, "stationaryP75": round(stat_p75, 3)},
             "aggregate": agg, "R1": R1, "R2": R2, "R3": R3, "resolutionKWh": RES_KWH, "points": points,
-            "deferred": {"nativeWindowTorqueFlows": "not assessed here: needs a decoder of the logged torque registers that has passed its own validation, and timing (separate spec)", "winterVersusFrozenSummer": "not assessed here: the corpus has no winter months yet; waits for the winter ingestion"}}
+            "deferred": {"nativeWindowTorqueFlows": "not assessed here: needs a decoder of the logged torque registers that has passed its own validation, and timing (separate spec)", "winterVersusFrozenSummer": "not assessed here: a complete winter is not covered; waits for the winter ingestion"}}
 
 
 def block_from(res):
