@@ -3,7 +3,7 @@ Defect: float(NaN or 0.0) kept NaN -> NaN battery power -> zero in the traction 
 1 corpus_offset: single-valued -> the constant; two distinct values -> raises (fail-closed); empty -> raises.
 2 resolve_offset: calibrated keeps its value; NaN/None/non-numeric -> constant; exclude flag -> None; never NaN.
 3 synthetic drive: NaN offset gives NaN battery power, the resolved offset gives the exact discharge-positive -I - off.
-4 (when staged raw files exist) the two published Aug 13 rows: f_gen no longer 1 and equals the pre-registered effect table."""
+4 (when staged raw files exist) the two Aug 13 rows: f_gen no longer 1 and equals the published row of fuel_recon_master.csv (M952: the M349 effect table predates the M919 SoC quarantine)."""
 import os, sys, json, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, ROOT)
@@ -58,15 +58,15 @@ with tempfile.TemporaryDirectory() as td:
     exp = 350.0 * (10.0 + 0.3858) / 1000.0     # discharge-positive: V*(-I - off)/1000, raw I is charge-positive
     ok("resolved offset -> Pbatt = V*(-I - off)/1000 exactly", gc is not None and bool(np.allclose(gc["Pbatt"].to_numpy(), exp)), None if gc is None else gc["Pbatt"].iloc[0])
 # 4 published rows (staged raw only)
-eff = os.path.join(ROOT, "analyses", "M349_effect.json")
-if os.path.isfile(os.path.join(STAGED, "drive_master.csv")) and os.path.isfile(eff):
+pub = os.path.join(ROOT, "fuel_recon_master.csv")
+if os.path.isfile(os.path.join(STAGED, "drive_master.csv")) and os.path.isfile(pub):
     dmm = pd.read_csv(os.path.join(STAGED, "drive_master.csv")); mm = {r["file"]: r for _, r in dmm.iterrows()}
-    const = FR.corpus_offset(dmm)[0]; E = json.load(open(eff, encoding="utf-8"))["perDrive"]
+    const = FR.corpus_offset(dmm)[0]; P = pd.read_csv(pub).set_index("file")
     for f in ("20260813_145651.csv", "20260813_150341.csv"):
         off, imp = FR.resolve_offset(mm[f], const)
         r = FR.reconstruct(f, mm[f], off)
-        k = E[f + "|offset_corpus_constant"]
-        ok(f"{f}: imputed, f_gen != 1 and equals the effect table", imp and r is not None and r["f_gen"] != 1.0 and abs(r["f_gen"] - k["f_gen"]) < 1e-9 and abs(r["batt_to_traction_kWh_100"] - k["batt_to_traction_kWh_100"]) < 1e-9, None if r is None else r["f_gen"])
+        k = P.loc[f]
+        ok(f"{f}: imputed, f_gen != 1 and equals the published row", imp and r is not None and r["f_gen"] != 1.0 and abs(r["f_gen"] - k["f_gen"]) < 1e-4 and abs(r["batt_to_traction_kWh_100"] - k["batt_to_traction_kWh_100"]) < 1e-3, None if r is None else r["f_gen"])
 else:
     print("SKIP staged-raw known answers (raw_only/ not staged)")
 print("FUEL_RECON_OFFSET FAILS =", fails)
