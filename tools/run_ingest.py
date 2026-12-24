@@ -8,7 +8,7 @@ Exit codes: 0 ok, 1 gate failed, 3 stage not implemented, 4 rollback/recovery fa
 M416 (audit F20): the run is a journaled release (tools/release_journal.py): the working tree outside raw/ is snapshotted before the first stage; a failed stage, an exception or SIGINT/SIGTERM rolls every file back
 and verifies the tree hash, a green run commits and records its write set. --keep-on-failure leaves the state for inspection (journal stays open until --recover); --no-journal disables it (development only);
 --recover rolls an interrupted or kept release back."""
-import argparse, datetime as dt, hashlib, json, os, signal, subprocess, sys, time
+import argparse, datetime as dt, hashlib, json, os, signal, subprocess, sys, threading, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -102,6 +102,48 @@ def launch(cmd, **kw):
         class _Failed:                                           # same interface as CompletedProcess for the fields used below
             returncode = 127
         return _Failed(), repr(ex)
+
+
+STALL_FACTOR, STALL_MIN_S = 3.0, 600.0          # M952: alarm when a stage runs past 3x its median of earlier runs (never below 10 minutes); report only, nothing is stopped
+
+
+def stage_medians(runs_dir):
+    """median seconds per stage over the ok records of earlier runs/<ts>/status.json."""
+    got = {}
+    for d in (sorted(os.listdir(runs_dir)) if os.path.isdir(runs_dir) else []):
+        try:
+            with open(os.path.join(runs_dir, d, "status.json"), encoding="utf-8") as f:
+                recs = json.load(f).get("stages") or []
+        except (OSError, ValueError, AttributeError):
+            continue
+        for r in recs:
+            if r.get("status") == "ok" and (r.get("seconds") or 0) > 0:
+                got.setdefault(r.get("id"), []).append(r["seconds"])
+    return {k: sorted(v)[len(v) // 2] for k, v in got.items()}
+
+
+def stall_limit(medians, stage_id):
+    m = medians.get(stage_id)
+    return None if m is None else max(STALL_MIN_S, STALL_FACTOR * m)
+
+
+def stall_timer(stage_id, limit):
+    if limit is None:
+        return None
+
+    def alarm():
+        print("run_ingest: ALARM stage %s has run for more than %.0f min (3x its median); it may be stalled (check that the machine did not sleep)" % (stage_id, limit / 60), file=sys.stderr, flush=True)
+    t = threading.Timer(limit, alarm)
+    t.daemon = True
+    t.start()
+    return t
+
+
+def keep_awake():
+    """M952: ask Windows not to sleep while a run is live, released when this process ends (a request: modern standby on battery can still override it). No effect elsewhere."""
+    if os.name == "nt":
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
 
 
 def main():
@@ -201,6 +243,7 @@ def main():
         env["XT_RAW_DIR"] = want
     status = {"run": ts, "stages": [], "result": "ok", "runStartedAt": run_started_at}
     rc_final = 0
+    medians = stage_medians(os.path.join(ROOT, "runs"))
     cp, k_restored = None, 0
     collect_nosave = False
     gate_failures = []                                            # M722: plain gate failures recorded by a collect pass
@@ -261,7 +304,13 @@ def main():
                     if os.path.exists(lg_report):
                         os.remove(lg_report)
                     cmd_ = collect_cmd(cmd_, lg_report)
-                r, launch_error = launch(cmd_, cwd=ROOT, env=senv, stdout=lf, stderr=subprocess.STDOUT)
+                keep_awake()
+                watch_ = stall_timer(s["id"], stall_limit(medians, s["id"]))
+                try:
+                    r, launch_error = launch(cmd_, cwd=ROOT, env=senv, stdout=lf, stderr=subprocess.STDOUT)
+                finally:
+                    if watch_ is not None:
+                        watch_.cancel()
                 if launch_error:
                     lf.write("run_ingest: the stage could not be launched: %s (command %r)\n" % (launch_error, s["cmd"]))
             rec = {"id": s["id"], "rc": r.returncode, "seconds": round(time.time() - t0, 1),

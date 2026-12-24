@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M952 (2026-12-24): Ingestion safety: read errors fail the build, all tests listed, stage order, data-health stage, stall alarm
+
+**Rationale.** Self-audit 2026-12-22 ingestion findings, done before the winter ingestion (owner request 2026-12-24).
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** No ingestion and no displayed change; master and payload unchanged. A full arrays build over the staged corpus (878 drives, Monte Carlo and M119-v2 not recomputed, nothing written) recorded 0 per-drive read errors in 35.4 min.
+
+**Changes.** (C2) every per-drive handler that used to skip a drive silently now records it and `build_summary_arrays` raises `DriveReadError`; standalone producers that call single functions print a warning only. (C6) a failed M119-v2 recompute is flagged `carriedForward_recomputeFailed`. 21 test files that nothing ran are now in the CI list (two legacy `/mnt/project` checks excluded by name) and a gate fails on any unlisted file. `dependency_audit` moves after the last block writers; `data_health` is now a stage (about 14 min) before its readers. `run_ingest.py` asks Windows not to sleep and prints an alarm when a stage exceeds 3 x its median.
+
+**Not done.** The bookkeeping dry-run already exists (`static_preflight`, M610a/M929/M939); collecting all decision stops stays an explicit flag; parallel scenario validation and reusable stage results are not built. The keep-awake request has not been observed in a real run.
+
+**Files.** `compute_summary_arrays.py`, `tools/run_ingest.py`, `tools/ingest_stages.json`, `.github/workflows/ci.yml`, `tests/synthetic/test_m952_drive_errors.py`, `tests/synthetic/test_m952_run_watch.py`, `tests/synthetic/test_ci_lists_every_test.py`, `tests/test_ambient_protocol.py`, `release_identity.json`, `docs/open_items.md`.
+
+
 ## M951 (2026-12-24): Throughput headline switch to C1, stage 1: per-drive C1 values and substitution point (no displayed change)
 
 **Rationale.** Owner chose C1 on 2026-12-24 after M950; stage 1 builds the C1 values and the single substitution point without wiring them into any build.

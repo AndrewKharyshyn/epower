@@ -304,6 +304,18 @@
    "verified": true
   },
   {
+   "id": "data_health",
+   "title": "M952: data-health scan of the final master (missingness, shifts, SoC and sample quarantine) into data_health.json; was a manual step, so the release gate could stage a previous corpus' file",
+   "cmd": [
+    "python3",
+    "tools/data_health.py"
+   ],
+   "verified": false,
+   "outputs": [
+    "data_health.json"
+   ]
+  },
+  {
    "id": "post_steps",
    "title": "M284 post-steps (records, seasonal KPI refresh, registry) - idempotent",
    "cmd": [
@@ -1193,20 +1205,6 @@
    }
   },
   {
-   "id": "dependency_audit",
-   "title": "M557: channel-dependency graph and independence audit of the evidence-ledger checks and the named negative controls (audit 2026-10-29 N08): computes the class of every claim (coding check only / circular / model adequacy / shared raw input / independent) from the hand-curated channel_dependency_graph.json and independence_claims.json, checks coverage against the evidence ledger and the payload key scan, reads each control's observed outcome from the payload and writes the additive payload block channelDependency (+ stamp); a wording conflict is reported and no validationStatus is changed; STOP on a coverage or schema miss; never edits the declarations; spec analyses/M557_spec.md Rev 2",
-   "cmd": [
-    "python3",
-    "tools/dependency_audit.py",
-    "--splice"
-   ],
-   "verified": true,
-   "outputs": [
-    "summary_arrays.json",
-    "analyses/M557_check.json"
-   ]
-  },
-  {
    "id": "csr_sensitivity",
    "title": "M560: sensitivity of the cell-spread relaxation (M194 cellSpreadRelaxation) to Max/Min pairing, forward fill, freshness and gap collapsing: V0 must reproduce the stored block exactly (STOP otherwise); re-measurement on the fixed V0 windows (polling-cycle pairing, nearest 1.5 s pairing, native pair level) and window-set variants (no/1 s Max-Min fill, no/1 s current fill, real samples only, strict contiguity) with a placebo null, per cadence stratum, never pooled; per-drive cache csr_cache/ keyed by raw sha256 and extractor hash; additive payload block cellSpreadRelaxationSensitivity (+ stamp); the published block and its text are unchanged; spec analyses/M560_spec.md Rev 2",
    "cmd": [
@@ -1882,6 +1880,20 @@
    "outputs": [
     "summary_arrays.json",
     "analyses/M908_carried_leaves.json"
+   ]
+  },
+  {
+   "id": "dependency_audit",
+   "title": "M557: channel-dependency graph and independence audit of the evidence-ledger checks and the named negative controls (audit 2026-10-29 N08): computes the class of every claim (coding check only / circular / model adequacy / shared raw input / independent) from the hand-curated channel_dependency_graph.json and independence_claims.json, checks coverage against the evidence ledger and the payload key scan, reads each control's observed outcome from the payload and writes the additive payload block channelDependency (+ stamp); a wording conflict is reported and no validationStatus is changed; STOP on a coverage or schema miss; never edits the declarations; spec analyses/M557_spec.md Rev 2",
+   "cmd": [
+    "python3",
+    "tools/dependency_audit.py",
+    "--splice"
+   ],
+   "verified": true,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M557_check.json"
    ]
   },
   {
