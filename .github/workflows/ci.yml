@@ -139,6 +139,7 @@ jobs:
           python tests/synthetic/test_m948_r_map.py
           python tests/synthetic/test_m949_spread.py
           python tests/synthetic/test_m950_integration.py
+          python tests/synthetic/test_m951_throughput.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
           python tests/synthetic/test_ingest_tooling_m828.py
