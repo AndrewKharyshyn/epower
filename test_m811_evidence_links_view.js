@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M955: conclusions pins re-pinned after the clean-room rebuild sentence stopped printing an empty column list (found by gate M955 R4); old pins reproduced from the origin/main build.
 // M953: pins re-pinned after the High-severity wording fixes; every old pin was reproduced from the origin/main build first and the tab text differences are only the sentences of analyses/M953_spec.md.
 // M921 (wave A, analyses/M921_spec.md Rev 2): charts (digit only), conclusions, distribution, fuel and health pins re-pinned after the wording pass; the HEAD-vs-current tab text difference is limited to the sentences listed in the spec (starts legend threshold, winter claims, driver-perceived and low-current wording, Urban sentence printed once, Fuel population words, Health chips); no payload value and no other tab changed.
 // M930c: fuel (milestone label M919 -> M930c in the GTR source note) and thermal (master hash string in the basis sentence, 91c147b1 -> eb7eeecf) pins re-pinned after the distance_source backfill and the pipeline run on the new master (analyses/M930c_spec.md); the HEAD-vs-current tab text difference is limited to those tokens; no other tab and no wording changed.
@@ -91,11 +92,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "0165bc2bb39f4477bd83c131e7829470cca83147b70228413548f6dae35eb206",
- "warm": "dfda53e8c25c684f7b8e268d73aca786663985bc276385c9bacb59ed08a40b4e",
- "shoulder": "dfda53e8c25c684f7b8e268d73aca786663985bc276385c9bacb59ed08a40b4e",
- "cold": "dfda53e8c25c684f7b8e268d73aca786663985bc276385c9bacb59ed08a40b4e",
- "compare": "ad0e8902d9725b7278f4eabec3ec07d66f1e552ca0b92be9f3dd8c1997e77ea2"
+ "all": "7eb3226c6e15d8164e8da22d4353335915989562785e11f8709e4aaa7ad2c5d9",
+ "warm": "9e29d4ab5c57ae111648d9bee59d53df147d851776bf37592bb4ff3f4749d4cd",
+ "shoulder": "9e29d4ab5c57ae111648d9bee59d53df147d851776bf37592bb4ff3f4749d4cd",
+ "cold": "9e29d4ab5c57ae111648d9bee59d53df147d851776bf37592bb4ff3f4749d4cd",
+ "compare": "547f5fc0074977aa6acc6a21c6a54a23ea0b4df84bc68296ac8fae6f936ef584"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

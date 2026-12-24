@@ -164,6 +164,7 @@ jobs:
           python tests/synthetic/test_ci_lists_every_test.py
           python tests/synthetic/test_m952_drive_errors.py
           python tests/synthetic/test_m954_day_bootstrap.py
+          python tests/synthetic/test_m955_consistency_checks.py
           python tests/synthetic/test_m952_run_watch.py
           python tests/synthetic/test_restamp_equivalent.py
           python tests/synthetic/test_distance_source_leaf_ack.py
