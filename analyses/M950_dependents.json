@@ -1,0 +1,488 @@
+{
+ "milestone": "M950",
+ "masterColumns": [
+  "gross_discharge_kwh",
+  "gross_charge_kwh",
+  "gross_throughput_kwh",
+  "net_draw_kwh",
+  "gtc",
+  "fce",
+  "efc",
+  "charge_fraction",
+  "regen_share_of_charge",
+  "charge_eng_on_kwh",
+  "charge_eng_off_kwh",
+  "charge_eng_only_kwh",
+  "charge_dual_kwh",
+  "charge_pure_regen_kwh",
+  "charge_lowtq_engoff_kwh",
+  "rf_efc",
+  "rf_efc_f05"
+ ],
+ "scriptsReadingThem": {
+  "audit_package_2026-10-23/M504_blind/repro.py": [
+   "gross_throughput_kwh"
+  ],
+  "audit_package_2026-10-23/perf/eligibility_inventory.py": [
+   "fce",
+   "gross_throughput_kwh",
+   "gtc",
+   "regen_share_of_charge",
+   "rf_efc"
+  ],
+  "audit_package_2026-10-23/perf/null_flag_check.py": [
+   "gross_throughput_kwh"
+  ],
+  "audit_package_2026-10-23/recompute/rc_analysis.py": [
+   "gross_throughput_kwh",
+   "gtc",
+   "net_draw_kwh"
+  ],
+  "audit_package_2026-10-23/recompute/rc_capsens.py": [
+   "gross_throughput_kwh",
+   "net_draw_kwh"
+  ],
+  "audit_package_2026-10-23/recompute/rc_compare.py": [
+   "charge_dual_kwh",
+   "charge_eng_off_kwh",
+   "charge_eng_on_kwh",
+   "charge_eng_only_kwh",
+   "charge_lowtq_engoff_kwh",
+   "charge_pure_regen_kwh",
+   "fce",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "gtc",
+   "net_draw_kwh",
+   "rf_efc",
+   "rf_efc_f05"
+  ],
+  "audit_package_2026-10-23/recompute/rc_lib.py": [
+   "charge_dual_kwh",
+   "charge_eng_off_kwh",
+   "charge_eng_on_kwh",
+   "charge_eng_only_kwh",
+   "charge_lowtq_engoff_kwh",
+   "charge_pure_regen_kwh",
+   "net_draw_kwh",
+   "rf_efc",
+   "rf_efc_f05"
+  ],
+  "audit_package_2026-10-23/recompute/rc_synthetic.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "net_draw_kwh",
+   "rf_efc"
+  ],
+  "audit_package_2026-10-23/stats/st_empirical.py": [
+   "gross_throughput_kwh"
+  ],
+  "build_seasonal_dashboard.py": [
+   "gross_throughput_kwh",
+   "regen_share_of_charge"
+  ],
+  "classify_all_columns.py": [
+   "charge_dual_kwh",
+   "charge_eng_off_kwh",
+   "charge_eng_on_kwh",
+   "charge_eng_only_kwh",
+   "charge_fraction",
+   "charge_lowtq_engoff_kwh",
+   "charge_pure_regen_kwh",
+   "fce",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "gtc",
+   "net_draw_kwh",
+   "regen_share_of_charge",
+   "rf_efc",
+   "rf_efc_f05"
+  ],
+  "cohort_arrays.py": [
+   "gross_throughput_kwh",
+   "regen_share_of_charge",
+   "rf_efc"
+  ],
+  "cohort_distributions.py": [
+   "gross_throughput_kwh",
+   "regen_share_of_charge"
+  ],
+  "cohort_fixes_p0.py": [
+   "gross_throughput_kwh"
+  ],
+  "compute_drive_summary_v6.py": [
+   "charge_dual_kwh",
+   "charge_eng_off_kwh",
+   "charge_eng_on_kwh",
+   "charge_eng_only_kwh",
+   "charge_fraction",
+   "charge_lowtq_engoff_kwh",
+   "charge_pure_regen_kwh",
+   "efc",
+   "fce",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "gtc",
+   "net_draw_kwh",
+   "regen_share_of_charge",
+   "rf_efc",
+   "rf_efc_f05"
+  ],
+  "compute_seasonal.py": [
+   "charge_eng_off_kwh",
+   "gross_throughput_kwh",
+   "gtc",
+   "regen_share_of_charge",
+   "rf_efc"
+  ],
+  "compute_summary_arrays.py": [
+   "charge_dual_kwh",
+   "charge_eng_off_kwh",
+   "charge_eng_on_kwh",
+   "charge_eng_only_kwh",
+   "charge_lowtq_engoff_kwh",
+   "charge_pure_regen_kwh",
+   "efc",
+   "fce",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "gtc",
+   "net_draw_kwh",
+   "regen_share_of_charge",
+   "rf_efc"
+  ],
+  "crosscheck_vehicles.py": [
+   "fce",
+   "gtc"
+  ],
+  "energy_mc_precompute.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "energy_uncertainty_mc.py": [
+   "fce",
+   "gtc"
+  ],
+  "ingest_e4orce.py": [
+   "charge_dual_kwh",
+   "charge_eng_off_kwh",
+   "charge_eng_on_kwh",
+   "charge_eng_only_kwh",
+   "charge_fraction",
+   "charge_lowtq_engoff_kwh",
+   "charge_pure_regen_kwh",
+   "fce",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "gtc",
+   "net_draw_kwh",
+   "regen_share_of_charge"
+  ],
+  "m297_comparison_cube.py": [
+   "charge_pure_regen_kwh",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh"
+  ],
+  "recon_engine.py": [
+   "charge_dual_kwh",
+   "charge_eng_only_kwh",
+   "charge_pure_regen_kwh",
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "records_disclosure.py": [
+   "gross_throughput_kwh"
+  ],
+  "records_rainflow.py": [
+   "fce"
+  ],
+  "refresh_seasonal_kpis.py": [
+   "gross_throughput_kwh"
+  ],
+  "semantic_gate.py": [
+   "fce",
+   "gross_throughput_kwh",
+   "gtc"
+  ],
+  "sensitivity_gtr.py": [
+   "charge_dual_kwh",
+   "charge_eng_only_kwh",
+   "charge_pure_regen_kwh",
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "tools/ah_throughput.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "tools/allyear_exposure.py": [
+   "fce",
+   "gross_throughput_kwh"
+  ],
+  "tools/allyear_payload.py": [
+   "fce"
+  ],
+  "tools/allyear_sensitivity.py": [
+   "fce",
+   "rf_efc"
+  ],
+  "tools/allyear_stage0.py": [
+   "fce",
+   "gross_throughput_kwh"
+  ],
+  "tools/cadence_emulate.py": [
+   "fce",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "net_draw_kwh",
+   "regen_share_of_charge",
+   "rf_efc"
+  ],
+  "tools/cadence_refresh.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/cadence_regime.py": [
+   "fce",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "rf_efc"
+  ],
+  "tools/cadence_sensitivity.py": [
+   "fce",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "regen_share_of_charge",
+   "rf_efc"
+  ],
+  "tools/capacity_basis.py": [
+   "gross_throughput_kwh",
+   "net_draw_kwh"
+  ],
+  "tools/capacity_tests.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "net_draw_kwh",
+   "rf_efc"
+  ],
+  "tools/cohort_support.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/common_support.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "tools/data_health.py": [
+   "gross_throughput_kwh",
+   "regen_share_of_charge"
+  ],
+  "tools/dependence_sensitivity.py": [
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "net_draw_kwh"
+  ],
+  "tools/energy_packets.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh"
+  ],
+  "tools/energy_reasons.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/exposure_basis_refresh.py": [
+   "fce",
+   "gtc"
+  ],
+  "tools/exposure_frame.py": [
+   "fce",
+   "gtc"
+  ],
+  "tools/exposure_splice.py": [
+   "fce",
+   "gtc"
+  ],
+  "tools/extend_session_ledgers.py": [
+   "gross_throughput_kwh",
+   "gtc"
+  ],
+  "tools/f03_followups.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "net_draw_kwh"
+  ],
+  "tools/grade_energy_flows.py": [
+   "charge_eng_off_kwh",
+   "charge_pure_regen_kwh",
+   "gross_charge_kwh"
+  ],
+  "tools/gtr_closure_decimation.py": [
+   "charge_dual_kwh",
+   "charge_eng_only_kwh",
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "tools/gtr_closure_diag.py": [
+   "charge_dual_kwh",
+   "charge_eng_only_kwh",
+   "charge_pure_regen_kwh",
+   "gross_charge_kwh"
+  ],
+  "tools/gtr_family_decimation.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "tools/gtr_interval_sens.py": [
+   "charge_dual_kwh",
+   "charge_eng_only_kwh",
+   "charge_pure_regen_kwh",
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "tools/gtr_recon_decimation.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "tools/highway_session_gtc.py": [
+   "gtc"
+  ],
+  "tools/integration_scenarios.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "tools/m368_ledger_round.py": [
+   "gross_throughput_kwh",
+   "gtc"
+  ],
+  "tools/m382_splice.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/m641_energy_ladder.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/m646_cohort_contrast.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/m745_decomposition.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/m827_alias_sensitivity.py": [
+   "charge_dual_kwh",
+   "charge_eng_only_kwh"
+  ],
+  "tools/m902_warmup_factors.py": [
+   "gross_charge_kwh",
+   "gross_discharge_kwh"
+  ],
+  "tools/m950_integration.py": [
+   "charge_dual_kwh",
+   "charge_eng_off_kwh",
+   "charge_eng_on_kwh",
+   "charge_eng_only_kwh",
+   "charge_fraction",
+   "charge_lowtq_engoff_kwh",
+   "charge_pure_regen_kwh",
+   "efc",
+   "fce",
+   "gross_charge_kwh",
+   "gross_discharge_kwh",
+   "gross_throughput_kwh",
+   "gtc",
+   "net_draw_kwh",
+   "regen_share_of_charge",
+   "rf_efc",
+   "rf_efc_f05"
+  ],
+  "tools/mc_dq_note_refresh.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/power_duration.py": [
+   "net_draw_kwh"
+  ],
+  "tools/regime_stratified.py": [
+   "gross_throughput_kwh",
+   "gtc"
+  ],
+  "tools/scenario_engine.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/scenario_frame.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/urban_balance.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/urban_week_block.py": [
+   "gross_throughput_kwh"
+  ],
+  "tools/weather_proxy.py": [
+   "gross_discharge_kwh",
+   "regen_share_of_charge"
+  ],
+  "tools/window_use.py": [
+   "gross_throughput_kwh",
+   "net_draw_kwh"
+  ]
+ },
+ "scriptsWithTheR0Split": [
+  "compute_drive_summary_v6.py",
+  "energy_mc_precompute.py",
+  "tools/ah_throughput.py",
+  "tools/common_support.py",
+  "tools/energy_packets.py",
+  "tools/exposure_vector.py",
+  "tools/grade_energy_flows.py",
+  "tools/integration_scenarios.py",
+  "tools/m641_energy_ladder.py",
+  "tools/m950_integration.py"
+ ],
+ "payloadTopLevelKeysByName": [
+  "allYearModel",
+  "capacityBasis",
+  "cellSpreadWeekly",
+  "commonSupportBridge",
+  "constantProvenance",
+  "crossVehicle",
+  "cycleLife",
+  "dailyFingerprints",
+  "dependenceSensitivity",
+  "energyPath",
+  "energyUncertaintyMC",
+  "exposureBasis",
+  "exposureScenarios",
+  "exposureVector",
+  "fadeModes",
+  "highwaySessionGtc",
+  "integrationScenarios",
+  "kLadderScenarios",
+  "ledgerCrossCheck",
+  "loggerCadence",
+  "meta",
+  "metricConvention",
+  "observedMix",
+  "officialDisclosureCorrelation",
+  "regenByTypeMeta",
+  "riskColdEngineBattery",
+  "seasonalCharts",
+  "seasonalLife",
+  "socBandsLinked",
+  "socEpisodes",
+  "windowUse",
+  "windowUseCompiled"
+ ],
+ "thresholdAndModelUses": [
+  "compute_drive_summary_v6.py ens_outlier rule R1: distance > 5 km and gross_throughput_kwh < 0.3 (a switch keeps ens_outlier_v2 fixed)",
+  "compute_drive_summary_v6.py LOF features thr_per100km (gross_throughput_kwh) and efc_per100km (gtc)"
+ ],
+ "note": "found by name matching; a later switch confirms each one"
+}
