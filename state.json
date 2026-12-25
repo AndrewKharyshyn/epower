@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-25T21:19:19+00:00",
- "changelog_head": "## M974 (2026-12-25): M969 repair: the steady-current cell-spread block was missing from the payload",
+ "generated_utc": "2026-12-25T22:20:21+00:00",
+ "changelog_head": "## M972 (2026-12-25): Apparent net battery energy over the deceleration intervals (payload only, not displayed)",
  "drive_master": {
   "rows": 878,
   "cols": 190,
@@ -8,10 +8,10 @@
   "bytes": 931600
  },
  "summary_arrays": {
-  "top_level_keys": 262,
+  "top_level_keys": 263,
   "meta_totalDrives": 878,
   "meta_dateRange": "May 11 \u2013 Dec 14, 2026",
-  "md5": "3457a8ea3916f731efdae1c814a44115"
+  "md5": "fec3e5b023c6f7be89ef66cfdc1c913a"
  },
  "raw": {
   "raw_dir": "C:/Users/AndriiKharyshyn/Downloads/X-Trail Investigation/Repo/xtrail-repo/raw",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "fac5ee88",
+  "head": "b3db1d9b",
   "dirty": true
  },
  "python": "3.12.10"

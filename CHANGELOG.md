@@ -4,6 +4,23 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M972 (2026-12-25): Apparent net battery energy over the deceleration intervals (payload only, not displayed)
+
+**Rationale.** Self-audit: the regeneration bars count charging only. The net of charge and discharge over the same intervals is computed and stored; showing it is an owner decision (analyses/M972_spec.md).
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Blind audit (analyses/M972_audit.json: every value reproduced) and Director decision (revise text and metadata, applied; numbers unchanged). Known-answer test test_m972_net_energy.py. The spec was not committed before the run and is not claimed as pre-registered. Full local test list and release check left to CI (owner decision 2026-12-26).
+
+**Delta.** New payload key regenNetEnergyV2, not rendered. Fast-polled: charge only 63.61, apparent net 47.36 % [44.14, 50.05] (395 drives, 79 days). Slow-polled: 69.01 and 52.12 % [49.26, 54.36] (469 drives, 107 days). No existing value changes.
+
+**Audit findings, not in the interval.** Net with a -1 s / +1 s current-voltage lag: fast 27.6 / 45.5, slow 33.5 / 49.2. With the -0.387 A current offset: 45.4 and 50.4.
+
+**Limits.** Discharge in these intervals includes every load on the pack. Resolution- and alignment-conditional; no strata contrast.
+
+**Files.** `tools/regen_net_energy.py`, `tools/ingest_stages.json`, `tools/restamp_ingest.py`, `tests/synthetic/test_m972_net_energy.py`, `summary_arrays.json`, `xtrail_dashboard.html`.
+
+
 ## M974 (2026-12-25): M969 repair: the steady-current cell-spread block was missing from the payload
 
 **Rationale.** M969 as merged did not contain steadySpreadRecords, although its entry said so: the finishing script reset the payload and re-added only the Records row. The block is regenerated; a test now pins it.

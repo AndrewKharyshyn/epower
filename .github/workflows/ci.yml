@@ -438,6 +438,7 @@ jobs:
           python tests/synthetic/test_m970_ari.py
           python tests/synthetic/test_m969_record_floors.py
           python tests/synthetic/test_m974_payload_blocks.py
+          python tests/synthetic/test_m972_net_energy.py
           python tests/synthetic/test_local_gap.py
           python tests/synthetic/test_fuel_recon_write.py
           python tests/synthetic/test_ingest_core_order.py

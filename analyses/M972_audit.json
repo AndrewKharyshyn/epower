@@ -1,0 +1,4 @@
+{"milestone":"M972","blind":true,"agrees":true,"absDiff":0.0,
+ "reproduced":{"fast":{"chargePct":63.61,"netPct":47.36,"netCi95":[44.14,50.05],"drives":395,"days":79,"strictN":61298},"slow":{"chargePct":69.01,"netPct":52.12,"netCi95":[49.26,54.36],"drives":469,"days":107,"strictN":75936}},
+ "findings":{"strictDropsOnlyChargeNetPct":{"fast":[61.87,52.53],"slow":[67.93,55.89]},"netPctCurrentVoltageLagMinus1s":{"fast":27.6,"slow":33.5},"netPctCurrentVoltageLagPlus1s":{"fast":45.5,"slow":49.2},"netPctTrapezoid":{"fast":45.8,"slow":46.4},"netPctStepHold":{"fast":50.2,"slow":52.0},"netPctCurrentOffsetMinus0387A":{"fast":45.4,"slow":50.4}},
+ "note":"none of the sensitivities is inside the day interval; own code from raw/, interval rules and mass/strata from tools/regen_v2*.py","directorDecision":"revise text and metadata (applied); numbers stand"}
