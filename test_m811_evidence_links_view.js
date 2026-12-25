@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M958: pins re-pinned (dash-odometer comparison replaced the app-counter share); old pins reproduced from the origin/main build.
 // M956: pins re-pinned after the text-consistency wording changes (analyses/M956_spec.md); old pins reproduced from the origin/main build.
 // M955: conclusions pins re-pinned after the clean-room rebuild sentence stopped printing an empty column list (found by gate M955 R4); old pins reproduced from the origin/main build.
 // M953: pins re-pinned after the High-severity wording fixes; every old pin was reproduced from the origin/main build first and the tab text differences are only the sentences of analyses/M953_spec.md.
@@ -29,11 +30,11 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M838 (D2): thermal pins re-pinned (heat-soak gap sensitivity recomputed on the 796-drive corpus, analyses/M837_spec.md D2); M837 (D1): thermal pins re-pinned (peak-convention disclosure on the 796-drive master, analyses/M837_spec.md D1); M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
-  "all": "fd32e1c13b642c8a45161d5ad47c215d12843d208a5c0c1bd4af191da8b17e55",
-  "warm": "314d2b9e7e16cb0acd444ec1af1df8d4f736d2cd36923a1c3629429edba296af",
-  "shoulder": "ae9dfbed336359b01ce3642a2788ace4d3fef94590e661964dd4555e2448f12e",
-  "cold": "4a5bf2ecc18052168d9918a2658c3d1c0e680f59007fd7f814690813235b995a",
-  "compare": "1ef1ca5b68e0f6f46087c710945d7667264c0c4868bb971f6483c8e6fdb67ee0"
+  "all": "2cddc7b27321a2ca8352d7a0d80431e8592440d8d72496d436e958650907db19",
+  "warm": "5e8269d78c64a52084b82c807920e41bc25e34e6c8030ae1f3f25a529f472de3",
+  "shoulder": "e64181f5a06483ca727f1fa5d971f6d2c0be0bdeb73757a960d0075840962b02",
+  "cold": "648fe36c1f92c0bdd0315e560b2442da3e7c683c29c6c97e7a2d653a4dadbf60",
+  "compare": "5a3c16685736fb1f9a06f6045e6b247c2401f48cd79853f1a0bbb1c6cfdba886"
  },
  "charts": {
   "all": "c81dc71b72ac81c1948a33b6dc2f27b50ae63f5562563dc40f446376489a257c",

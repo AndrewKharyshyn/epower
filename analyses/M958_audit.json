@@ -1,0 +1,19 @@
+{
+ "agent": "analytical-auditor (blind)",
+ "date": "2026-12-25",
+ "reproduced": true,
+ "total": {
+  "dashKm": 8257,
+  "loggedKm": 6868.8,
+  "sharePct": 83.2,
+  "nDrives": 693,
+  "loggedDays": 119
+ },
+ "issues": [
+  "one interval share above 100 % (reading-day or scale)",
+  "boundary sensitivity: assigning the reading day to the following interval, [from,to), gives 6958.8 km, 84.3 %",
+  "08-14 and 09-09 readings derived; dropping them leaves the total unchanged",
+  "distance_km is mostly the OBD speed fallback; scale against the dash not established",
+  "one ens_outlier_v2 drive (0.9 km) included"
+ ]
+}

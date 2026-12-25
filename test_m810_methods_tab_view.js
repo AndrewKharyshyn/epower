@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M958: pins re-pinned (dash-odometer comparison replaced the app-counter share); old pins reproduced from the origin/main build.
 // M956: pins re-pinned after the text-consistency wording changes (analyses/M956_spec.md); old pins reproduced from the origin/main build.
 // M954: fuel pin re-pinned after the two cold-start intervals were corrected (analyses/M954_spec.md); the old pin was reproduced from the origin/main build and only those interval numbers differ.
 // M953: pins re-pinned after the High-severity wording fixes; every old pin was reproduced from the origin/main build first and the tab text differences are only the sentences of analyses/M953_spec.md.
@@ -27,11 +28,11 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "260dd4953668d6f91180498cc9c663f475df66cec1481b2ffbabd96dcf1d4a6a",
- "warm": "fc40e83cf26c077ed1708f4d7d641bd151dc15b28f8d791eb63e279ba6b2d325",
- "shoulder": "ca9adb9a65fc6ec5b0dde7b4f6f805a1caad55a811a9d6b93f11cf823c1dcadb",
- "cold": "929d9525d58d38adf643e3f9fa88dc6dd87602c1ecc0bf8c3725ec7b6fb6efad",
- "compare": "dce1008fba61d82887f575c2397bb79a758afb215ef0be6129bca73690524c08"
+ "all": "4d3c4f109907d1d8b87766c600b5b789df6aa691708469e7f2704160250aa500",
+ "warm": "7471647380ecb1c2d5cd83f9c64917e323f6dcb417f376cacb40fca61f099318",
+ "shoulder": "bb4ec7113bfa5d718932d839c2b1af43a4d9377512db9dfc5307f65423422baf",
+ "cold": "9c0dfbe7bdc30a1da57742127ded947a1b769f233e32c7e18ddbb4c3d5305b29",
+ "compare": "706d00bfc01d5d198a8cc800c218cf11a7014bc048b821786a9d0f5caecfcac8"
 };
 const PIN_OTHER = {
  "charts": "cf8e24ba277c59b9fe4411c2a0663f386f19ee000187ef1e8321650313fc1d6b",

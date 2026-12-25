@@ -108806,6 +108806,26 @@
    "computedAt": "2026-12-22T08:42:11.603909+00:00",
    "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
    "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+  },
+  "dashOdometerCoverage": {
+   "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
+   "fullConfigHashSource": "file:summary_config.json",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1"
+   },
+   "generatedAt": "2026-12-25T02:14:30.576263+00:00",
+   "computedAt": "2026-12-25T02:14:30.576263+00:00",
+   "includedInReleaseAt": "2026-12-25T02:14:30.576263+00:00",
+   "computationStatus": "computed",
+   "inputBasis": {
+    "nDrives": 878,
+    "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   }
   }
  },
  "allYearModel": {
@@ -764410,5 +764430,149 @@
   ],
   "extractorSourceHash": "760a79afaf5eb264",
   "caption": "Cold cohort only; cells are post hoc (earlier files with the primary fuel-rate column, earlier files with the alias-only column, the later set). The fuel-rate channel family is a property of the logger PID set; it moves with the date, so it cannot be separated from the date, temperature and trip length by this comparison. E_gen is reconstructed from the app-calculated fuel rate. Unadjusted 95 % intervals over three contrasts. Descriptive, not a batch effect and not a cause."
+ },
+ "dashOdometerCoverage": {
+  "label": "Logged distance against the dash-odometer readings (descriptive; a fixed window, not a sample)",
+  "spec": "analyses/M958_spec.md",
+  "window": {
+   "from": "2026-07-24",
+   "to": "2026-12-14"
+  },
+  "nReadings": 15,
+  "nIntervals": 14,
+  "nDrives": 693,
+  "nLoggedDays": 119,
+  "derivedReadings": [
+   "2026-08-14",
+   "2026-09-09"
+  ],
+  "intervals": [
+   {
+    "from": "2026-07-24",
+    "to": "2026-08-02",
+    "dashKm": 1247,
+    "loggedKm": 1166.6,
+    "share": 0.936,
+    "derivedEnd": false
+   },
+   {
+    "from": "2026-08-02",
+    "to": "2026-08-14",
+    "dashKm": 618,
+    "loggedKm": 583.5,
+    "share": 0.944,
+    "derivedEnd": true
+   },
+   {
+    "from": "2026-08-14",
+    "to": "2026-09-09",
+    "dashKm": 1616,
+    "loggedKm": 1460.0,
+    "share": 0.903,
+    "derivedEnd": true
+   },
+   {
+    "from": "2026-09-09",
+    "to": "2026-09-22",
+    "dashKm": 538,
+    "loggedKm": 439.9,
+    "share": 0.818,
+    "derivedEnd": true
+   },
+   {
+    "from": "2026-09-22",
+    "to": "2026-10-04",
+    "dashKm": 329,
+    "loggedKm": 280.1,
+    "share": 0.851,
+    "derivedEnd": false
+   },
+   {
+    "from": "2026-10-04",
+    "to": "2026-10-08",
+    "dashKm": 174,
+    "loggedKm": 136.8,
+    "share": 0.786,
+    "derivedEnd": false
+   },
+   {
+    "from": "2026-10-08",
+    "to": "2026-10-13",
+    "dashKm": 374,
+    "loggedKm": 418.6,
+    "share": 1.119,
+    "derivedEnd": false
+   },
+   {
+    "from": "2026-10-13",
+    "to": "2026-10-17",
+    "dashKm": 1354,
+    "loggedKm": 1065.4,
+    "share": 0.787,
+    "derivedEnd": false
+   },
+   {
+    "from": "2026-10-17",
+    "to": "2026-11-03",
+    "dashKm": 467,
+    "loggedKm": 73.5,
+    "share": 0.157,
+    "derivedEnd": false
+   },
+   {
+    "from": "2026-11-03",
+    "to": "2026-11-05",
+    "dashKm": 80,
+    "loggedKm": 53.0,
+    "share": 0.662,
+    "derivedEnd": false
+   },
+   {
+    "from": "2026-11-05",
+    "to": "2026-11-09",
+    "dashKm": 196,
+    "loggedKm": 151.5,
+    "share": 0.773,
+    "derivedEnd": false
+   },
+   {
+    "from": "2026-11-09",
+    "to": "2026-11-20",
+    "dashKm": 437,
+    "loggedKm": 323.4,
+    "share": 0.74,
+    "derivedEnd": false
+   },
+   {
+    "from": "2026-11-20",
+    "to": "2026-12-01",
+    "dashKm": 364,
+    "loggedKm": 316.3,
+    "share": 0.869,
+    "derivedEnd": false
+   },
+   {
+    "from": "2026-12-01",
+    "to": "2026-12-14",
+    "dashKm": 463,
+    "loggedKm": 400.2,
+    "share": 0.864,
+    "derivedEnd": false
+   }
+  ],
+  "total": {
+   "dashKm": 8257,
+   "loggedKm": 6868.8,
+   "notInLogsKm": 1388.2,
+   "share": 0.832
+  },
+  "shareRange": [
+   0.157,
+   1.119
+  ],
+  "followingDayConvention": {
+   "loggedKm": 6958.8,
+   "share": 0.843
+  }
  }
 }

@@ -772,6 +772,10 @@ RULES.append(Rule("M956-early", "phrase", "M956: count is computed", phrase='Fiv
 RULES.append(Rule("M956-oldsoc", "phrase", "M956: observed range is bound", phrase='about 44–82% SoC'))
 RULES.append(Rule("M956-hist", "phrase", "M956: internal history", phrase='In the historical v5-era corpus'))
 RULES.append(Rule("M956-odo", "phrase", "M956: the channel is the app distance counter", phrase='of odometer advance lies in'))
+RULES.append(Rule("M958-share", "phrase", "M958: the app counter share is near 1 by construction and is not a coverage measure", phrase='between-drive logged share is'))
+RULES.append(Rule("M958-label", "phrase", "M958: the app counter share is near 1 by construction and is not a coverage measure", phrase='Show the between-drive logged share'))
+RULES.append(Rule("M958-column", "phrase", "M958: the app counter share is near 1 by construction and is not a coverage measure", phrase='between-drive share, odometer basis'))
+RULES.append(Rule("M958-column2", "phrase", "M958: the app counter share is near 1 by construction and is not a coverage measure", phrase='between-drive share, distance basis'))
 
 
 def scan_text(text, rules=RULES):

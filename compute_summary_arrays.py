@@ -8420,6 +8420,53 @@ def _dissipation_census(dm, raw_loader, frame_loader=None):
     return out
 
 
+def _dash_odometer_coverage(dm, cfg, readings_path=None):
+    """M958 (analyses/M958_spec.md): logged km against the owner's dash-odometer readings, per interval and pooled (ratio of sums).
+    A census of one fixed window, not a sample: no interval estimate. Logged km = master distance_km of the drives whose start date d satisfies from < d <= to (all drives)."""
+    path = readings_path or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'analyses', 'M713', 'odometer_readings.json')
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding='utf-8') as fh:
+        readings = {r['asOf']: dict(r) for r in json.load(fh)['readings']}
+    veh = (cfg or {}).get('vehicle') or {}
+    km_now, as_of = veh.get('odometerKm'), veh.get('odometerAsOf')
+    if km_now is not None and as_of:
+        if as_of in readings and readings[as_of]['km'] != km_now:
+            raise RuntimeError('odometer reading for %s differs: table %s, config %s' % (as_of, readings[as_of]['km'], km_now))
+        readings.setdefault(as_of, {'asOf': as_of, 'km': km_now, 'source': 'summary_config.json vehicle'})
+    rows = [readings[k] for k in sorted(readings)]
+    if len(rows) < 2:
+        return None
+    days = dm['date'].astype(str).str[:10]
+    intervals, n_drives, logged_days = [], 0, set()
+    for a, b in zip(rows[:-1], rows[1:]):
+        m = (days > a['asOf']) & (days <= b['asOf'])
+        dash = b['km'] - a['km']
+        logged = float(dm.loc[m, 'distance_km'].sum())
+        n_drives += int(m.sum())
+        logged_days |= set(days[m])
+        intervals.append({'from': a['asOf'], 'to': b['asOf'], 'dashKm': int(dash), 'loggedKm': round(logged, 1),
+                          'share': round(logged / dash, 3) if dash > 0 else None,
+                          'derivedEnd': str(b.get('source', '')).startswith('derived') or str(a.get('source', '')).startswith('derived')})
+    dash = rows[-1]['km'] - rows[0]['km']
+    m = (days > rows[0]['asOf']) & (days <= rows[-1]['asOf'])
+    logged = float(dm.loc[m, 'distance_km'].sum())
+    shares = [i['share'] for i in intervals if i['share'] is not None]
+    return {'label': 'Logged distance against the dash-odometer readings (descriptive; a fixed window, not a sample)', 'spec': 'analyses/M958_spec.md',
+            'window': {'from': rows[0]['asOf'], 'to': rows[-1]['asOf']}, 'nReadings': len(rows), 'nIntervals': len(intervals), 'nDrives': n_drives, 'nLoggedDays': len(logged_days),
+            'derivedReadings': [r['asOf'] for r in rows if str(r.get('source', '')).startswith('derived')],
+            'intervals': intervals,
+            'total': {'dashKm': int(dash), 'loggedKm': round(logged, 1), 'notInLogsKm': round(dash - logged, 1), 'share': round(logged / dash, 3)},
+            'shareRange': [min(shares), max(shares)] if shares else None,
+            'followingDayConvention': _dash_following_day(dm, days, rows)}
+
+
+def _dash_following_day(dm, days, rows):
+    """M958: the same pooled share with the reading day counted in the following interval, [from, to). An alternative convention, not an interval or a bound."""
+    logged = float(dm.loc[(days >= rows[0]['asOf']) & (days < rows[-1]['asOf']), 'distance_km'].sum())
+    return {'loggedKm': round(logged, 1), 'share': round(logged / (rows[-1]['km'] - rows[0]['km']), 3)}
+
+
 def _soc_band_reset(dm):
     """M59 (2026-07-27): session-adjacency derivation of the highway SoC-band
     "reset window". Closes the audit item M45 deliberately left open ("item 7
@@ -17853,6 +17900,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     # M59 (2026-07-27): session-adjacency derivation of the SoC-band reset
     # window (audit item left open by M45). Master-derived only.
     arrays['socBandReset'] = _soc_band_reset(dm)
+    arrays['dashOdometerCoverage'] = _dash_odometer_coverage(dm, cfg)
     # M142 (2026-08-19): drive-type regime transition matrix (first-order
     # Markov, cell-suppressed). Master-only -- no raw pass required.
     arrays['regimeTransition'] = _regime_transition(dm)
