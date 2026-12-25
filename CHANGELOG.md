@@ -4,6 +4,23 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M969 (2026-12-25): Records: a distance floor for the highest net draw, and cell spread over steady-current pairs
+
+**Rationale.** Self-audit record findings (analyses/M969_spec.md Rev 1): an extreme over a 0.3 km drive and over three loaded pairs was set by the small support. Additive rows; nothing replaced.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director spec review, blind audit (analyses/M969_audit.json: every value reproduced) and Director decision (accept, five wording fixes applied). Known-answer test test_m969_record_floors.py. Semantic gate 0 failed.
+
+**Delta.** New Records row: highest net battery draw among canonical-clean drives of at least 1 km, 28.0 kWh/100 km (790 drives, 161 days); the holder changes with the floor and the row says so (11 clean drives of at least 1 km have no net-draw value). New block steadySpreadRecords (272 drives, 118 days with at least 20 steady-current pairs): p95 39.0 mV, single sample 95 mV; over all loaded pairs on the same drives 39.4 and 147. No existing value or row changes.
+
+**Display decision.** The single seeded random-subset figures are kept in the payload and not shown (one draw).
+
+**Limits.** Extremes among qualifying drives, no interval, no cause identified; fewer pairs per drive alone can lower a maximum. Net regeneration energy moves to M972.
+
+**Files.** `compute_summary_arrays.py`, `records_disclosure.py`, `tools/steady_spread_records.py`, `tools/m969_splice.py`, `tools/ingest_stages.json`, `tools/restamp_ingest.py`, `xtrail_summary.jsx`, `summary_arrays.json`, `xtrail_dashboard.html`.
+
+
 ## M957 (2026-12-25): One value for one thing: regeneration estimator, fuel figures side by side, median engine starts, names and units
 
 **Rationale.** Self-audit dashboard Medium 4, 13, 15, 16 and the naming part of Medium 1, the spread-fit interval key and the generator check (analyses/M957_spec.md Rev 1). No new estimate.

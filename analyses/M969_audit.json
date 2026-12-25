@@ -1,0 +1,17 @@
+{
+ "milestone": "M969",
+ "claim": "highest net battery draw among drives of at least 1 km; cell-spread records over steady-current pairs among drives with at least 20 of them",
+ "blind": true,
+ "reproduced": {"A": {"maxKwhPer100km": 28.03, "drive": "2026-12-12_11-38-06", "km": 1.1, "nDrives": 790, "nDays": 161, "shorterCleanExcluded": 72},
+                "C": {"nDrives": 272, "nDays": 118, "p95MaxSteadyMv": 39.0, "p95MaxAllLoadedMv": 39.4, "maxSteadyMv": 95, "maxAllLoadedMv": 147}},
+ "agrees": true,
+ "absDiff": 0.0,
+ "concerns": [
+  "The >= 20 steady-pair gate drives the comparison: drives with >= 20 loaded pairs give a p95 maximum of 43.0 mV and a single maximum of 151 mV; any eligible loaded pair gives 173 mV",
+  "Extremes rest on one drive (next steady p95 36.35 mV; next net draw on another day 23.37)",
+  "The steady definition depends on which adjacent current sample is used (next-sample variant: 283 drives, max 99 mV)",
+  "11 clean drives of >= 1 km have no net draw value (801 to 790 drives, 164 to 161 days)",
+  "Maxima must be stated as among the qualifying drives; extremes carry no interval"
+ ],
+ "verdict": "accept with scope wording"
+}

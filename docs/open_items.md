@@ -1,6 +1,8 @@
 # Open items and the next-ingestion checklist (written 2026-11-16, after M705)
 
 - [CLOSED, M970] Daily-profile stability index now counts each bootstrap day once.
+- [OPEN, milestone M972] Net battery energy over the same decelerations (charge minus discharge): compute to the payload per analyses/M969_spec.md Part B with the Director's changes; display needs the owner's answer (regeneration is an owner-decided area). A sentence that the bars count charging only may ship after a wording review.
+- [OPEN, from M969] Owner: whether to replace or hide the unfloored legacy record rows (M924 keeps them beside). `compute_seasonal.py` about line 230 falls back from a temperature column (C) to a mV column (3 drives, no display use found).
 - [OPEN, from M957, owner decision] Displayed turnover still appears on the legacy 2.1 kWh basis in the threshold blocks and the energy Monte Carlo (kept on purpose by M413/M415; the 20,000 GTC threshold has no stated basis). Remove or rebase (rebase needs a blind audit), with or after M951 stage 2.
 - [OPEN, from M957, milestone M971] Evidence-ledger energy check: the mean deviation (0.32 %) is driven by one excluded drive (20260813_144601); publishing the median needs a raw re-run of energy_mc_precompute over 864 drives and a blind audit.
 - [OPEN, from M970] Before the daily day groups are displayed or described as distinct groups: a null test under a new spec (the 0.4 criterion is also met by unstructured data).

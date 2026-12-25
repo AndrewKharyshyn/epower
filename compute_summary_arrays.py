@@ -1369,6 +1369,55 @@ def _ctx(dm, idx, keys):
     return ' \u00b7 '.join(frags)
 
 
+NET_DRAW_FLOORS = ((0.5, '>'), (1.0, '>='), (2.0, '>='), (5.0, '>='))   # M969: km; 1.0 (>=) is the declared floor (MIN_KM_INTENSITY of cohort_distributions.py), the others are sensitivities
+
+
+def _net_draw_floor(dm):
+    """M969 (spec analyses/M969_spec.md Rev 1, Part A): highest net battery draw per 100 km (column net_draw_per100km,
+    uncorrected basis) among canonical-clean drives of at least 1.0 km, with the holder at every floor of NET_DRAW_FLOORS.
+    A sampled extremum: counts and a runner-up on another day, no interval. Returns None without an eligible drive."""
+    flag = lambda c: dm[c].map(lambda x: x is True or str(x).strip().lower() == 'true')
+    v, km = pd.to_numeric(dm['net_draw_per100km'], errors='coerce'), pd.to_numeric(dm['distance_km'], errors='coerce')
+    pool = np.isfinite(v) & ~(flag('ens_invalid') | flag('ens_outlier_v2'))
+    rows, idx1 = [], None
+    for floor, op in NET_DRAW_FLOORS:
+        e = v[pool & ((km > floor) if op == '>' else (km >= floor))]
+        if not len(e):
+            continue
+        i = e.idxmax()
+        other = e[dm.loc[e.index, 'date'] != dm.at[i, 'date']]
+        j = other.idxmax() if len(other) else None
+        rows.append({'floorKm': floor, 'op': op, 'value': round(float(e[i]), 3), 'file': str(dm.at[i, 'file']), 'drive': _day_label(dm, i),
+                     'distanceKm': round(float(km[i]), 3), 'nEligible': int(len(e)), 'nExcludedByFloor': int(pool.sum() - len(e)),
+                     'nDays': int(dm.loc[e.index, 'date'].nunique()),
+                     'runnerUpOtherDay': None if j is None else {'value': round(float(e[j]), 3), 'file': str(dm.at[j, 'file']), 'drive': _day_label(dm, j),
+                                                                 'distanceKm': round(float(km[j]), 3), 'margin': round(float(e[i] - e[j]), 3)}})
+        if floor == 1.0:
+            idx1 = i
+    if idx1 is None:
+        return None
+    return {'column': 'net_draw_per100km', 'basis': 'uncorrected (the energy-balance closure term is not subtracted)', 'unit': 'kWh/100km', 'declaredFloorKm': 1.0,
+            'population': 'canonical-clean drives with a net-draw value', 'nPopulation': int(pool.sum()), 'byFloor': rows,
+            'dependsOnFloor': len({r['file'] for r in rows}) > 1, 'interval': None, '_idx': idx1}
+
+
+def _net_draw_floor_note(F):
+    """M969: the sentences of the floored row, every number from the block of _net_draw_floor."""
+    P = next(r for r in F['byFloor'] if r['floorKm'] == F['declaredFloorKm'])
+    ru = P['runnerUpOtherDay']
+    lab = lambda r: f"{'above' if r['op'] == '>' else 'at least'} {r['floorKm']:g} km {r['value']:.1f} ({r['drive']}, {r['distanceKm']:.1f} km, {r['nEligible']} drives)"
+    t = (f"Highest net depletion per 100 km (uncorrected basis: the energy-balance closure term is not subtracted) among the {P['nEligible']} canonical-clean drives "
+         f"of at least {P['floorKm']:g} km with a net-draw value on {P['nDays']} days; the floor leaves out {P['nExcludedByFloor']} shorter clean drives. ")
+    if F['dependsOnFloor']:
+        t += ("The record depends on the distance floor, so it is not a stable property of the car. Holder by floor, in kWh/100km: "
+              + '; '.join(lab(r) for r in F['byFloor']) + '. ')
+    else:
+        t += 'The same drive holds the record at every distance floor tested (' + ', '.join(f"{r['floorKm']:g}" for r in F['byFloor']) + ' km). '
+    if ru:
+        t += f"Runner-up on another day: {ru['value']:.1f} ({ru['drive']}, {ru['distanceKm']:.1f} km). "
+    return t + 'A sampled maximum: it carries counts, not an interval.'
+
+
 def _records(dm):
     """Auto-extract headline records from master maxima with artefact guards.
     Each record carries a 'drive' attribution label (day + ordinal-in-day,
@@ -1465,6 +1514,10 @@ def _records(dm):
 
     hi_draw_i = dm['net_draw_per100km'].idxmax() if dm['net_draw_per100km'].notna().any() else None
     hi_draw = dm['net_draw_per100km'].max() if hi_draw_i is not None else None
+
+    ndf = _net_draw_floor(dm)          # M969: the same quantity with a declared 1 km floor, a row beside the unfloored one
+    ndf_i = ndf.pop('_idx') if ndf else None
+    ndf_v = next(r['value'] for r in ndf['byFloor'] if r['floorKm'] == ndf['declaredFloorKm']) if ndf else None
 
     stat_pool = dm.loc[dm['distance_km'] > 0.5, 'stationary_pct']
     stat_i = stat_pool.idxmax() if stat_pool.notna().any() else None
@@ -1716,6 +1769,10 @@ def _records(dm):
          'which is why net draw was retired as the headline efficiency metric '
          'in favour of gross throughput (M35).',
          ('class', 'trip', 'vmov')),
+        ('Highest net battery draw (drives of at least 1 km)',
+         f"{ndf_v:.1f} kWh/100km" if ndf else None, ndf_i,
+         _net_draw_floor_note(ndf) if ndf else '',
+         ('class', 'trip', 'vmov')),
         ('Maximum SoC', f"{soc_max_v:.1f}%" if soc_max_v is not None else None, soc_max_i,
          'Highest SoC among retained samples. It does not establish the absolute '
          'controller ceiling or BMS intent; no retained sample reached 100%. '
@@ -1800,6 +1857,8 @@ def _records(dm):
             # sensor attribution belongs in narrative prose, not the row
             # label -- exposed here for the JSX to render as a footnote.
             rec['sensor'] = tbatt_sensor
+        if m == 'Highest net battery draw (drives of at least 1 km)':
+            rec['distanceFloor'] = ndf          # M969: structured counts and holders by floor (records_disclosure.py reads the eligibility from here)
         out.append(rec)
 
     # M255 (2026-09-14): "Battery temp min" / "Battery intake air temperature

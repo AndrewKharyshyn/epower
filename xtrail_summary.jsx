@@ -15582,6 +15582,25 @@ export default function App() {
             );
           })()}
           {(() => {
+            // M969 (analyses/M969_spec.md Rev 1): cell-spread records over steady-current pairs beside the M924 note; every number is read from S.steadySpreadRecords.
+            const B = S.steadySpreadRecords, U = B && B.rule, P = B && B.steadyPairs.floor20, Q = B && B.steadyPairs.floor50, L = B && B.loadedPairs.floor20, D = B && B.sameDrives.floor20, N = B && B.sensitivityM949Rule.floor20;
+            if (!P || !P.max || !L || !L.max) return null;
+            const mv = r => r.value.toFixed(1) + " mV", at = r => mv(r) + " on " + r.day + " at " + r.maxClock;
+            const ru = r => r.runnerUpOtherDay ? (r.rankingResolved ? "runner-up on another day " + r.runnerUpOtherDay.marginMv.toFixed(1) + " mV lower" : "within " + U.resolutionMv + " mV of the runner-up on another day, so the ranking is not resolved") : "no other day";
+            const cad = c => Object.entries(c.byCadence).map(([k, v]) => k + "-polled " + v).join(", ");
+            const pair = x => mv(x.p95) + " and " + mv(x.max);
+            const flagged = [...new Set([P.p95, P.max, L.max].filter(r => !r.canonicalClean).map(r => r.day))];
+            return (
+              <div data-steady-spread-records="1" style={{fontSize:10,color:"#64748b",marginTop:6,lineHeight:1.55}}>
+                <strong style={{color:"#fbbf24"}}>Cell spread over steady-current pairs:</strong> a steady-current pair is a loaded pair whose Vmax and Vmin readings are at most {U.vSkewMsMax} ms apart, whose current reading is at most {U.iSkewMsMax} ms away and for which the last current reading at or before the Vmax reading and the first one after it differ by at most {U.adjacentCurrentWithinA} A. Among the {P.nDrives} drives with at least 20 such pairs ({P.nDays} days; {cad(P)}), the highest per-drive p95 is {mv(P.p95)} on {P.p95.day} ({P.p95.nSteady} steady-current pairs in {P.p95.nEvents5} load {P.p95.nEvents5 === 1 ? "event" : "events"}, {P.p95.cadence}-polled; {ru(P.p95)}) and the highest single sample is {at(P.max)} ({P.max.nSteady} pairs, {P.max.cadence}-polled, Vmax-Vmin skew {P.max.maxPairVSkewMs.toFixed(0)} ms; {ru(P.max)}).
+                {" "}On the same {D.nDrives} drives the p95 and single-sample records over all loaded pairs are {pair(D.allLoaded)}. The steady-current set has fewer pairs per drive, which alone can lower a maximum, so the difference is not read as a timing effect. These records hold only among the qualifying drives.
+                {Q && Q.max ? <> With at least 50 steady-current pairs ({Q.nDrives} drives, {Q.nDays} days) the records are {pair(Q)}.</> : null}{N && N.max ? <> Under a second steady-current rule (current within 5 A across the readings, the Vmin reading within 1 s, above {U.loadedAboveA} A) they are {pair(N)} on {N.nDrives} drives{N.p95.rankingResolved ? "" : " (p95 ranking not resolved: " + ru(N.p95) + ")"}.</> : null}
+                {" "}For comparison with the single-sample row above, the highest single sample among the {L.nDrives} drives with at least 20 loaded pairs of any kind is {at(L.max)} ({L.max.nLoaded} loaded pairs; {ru(L.max)}).{flagged.length ? <> Record drives flagged by the energy-balance screen: {flagged.join(", ")}.</> : null}
+                {" "}A steady-current pair limits the timing offset between readings; it does not remove it, and no cause is identified. With 20 pairs a p95 lies between the second-highest and the highest pair, so it is close to the maximum. These are sampled extrema: they carry counts, not an interval.
+              </div>
+            );
+          })()}
+          {(() => {
             // M925 (analyses/M925_spec.md Rev 2): the strict 130+ km/h run beside the capped timeline row; every number is read from S.bufferPowerBand.
             const B = S.bufferPowerBand, X = B && B.strictRecord && B.strictRecord["2.5"] && B.strictRecord["2.5"].canonicalCleanLegacyPopulation, R = X && X.record;
             if (!R) return null;
