@@ -12158,6 +12158,30 @@ def _engine_dwell_survival(dm, raw_loader, frame_loader=None):
     }
 
 
+def _ari_stability(X, labels, k, n_boot=200, seed=42):
+    """M970 (analyses/M970_spec.md): agreement between a k-partition of the days and k-means refitted on a day bootstrap. Primary: adjusted Rand index over the DISTINCT days of each draw (a repeated day is
+    two identical rows that both labelings keep together, which tends to raise the index). Sensitivity: the refitted model predicts the days left out of the draw. `withDup` is the former estimator."""
+    from sklearn.cluster import KMeans
+    from sklearn.metrics import adjusted_rand_score
+    rng = np.random.default_rng(seed)
+    n = len(X)
+    idx_all = np.arange(n)
+    out = {'distinct': [], 'withDup': [], 'oob': []}
+    for _ in range(n_boot):
+        picks = rng.choice(idx_all, n, replace=True)
+        try:
+            kmb = KMeans(n_clusters=k, random_state=42, n_init=10).fit(X[picks])
+        except Exception:
+            continue
+        days, first = np.unique(picks, return_index=True)
+        out['distinct'].append(float(adjusted_rand_score(labels[days], kmb.labels_[first])))
+        out['withDup'].append(float(adjusted_rand_score(labels[picks], kmb.labels_)))
+        left = np.setdiff1d(idx_all, days)
+        if len(left) >= 2:
+            out['oob'].append(float(adjusted_rand_score(labels[left], kmb.predict(X[left]))))
+    return out
+
+
 def _daily_fingerprints_starts_by_file(files, frame_loader):
     """M231: the one raw-file-reading step _daily_fingerprints() needs,
     split out so it can be run once and its result reused across re-fits
@@ -12227,16 +12251,15 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
     no clustering is fit at all. STABILITY: day-bootstrap resampling (200
     draws, seed=42) -- each draw resamples days with replacement, refits
     k-means at the SAME k, and computes the adjusted Rand index against
-    the original clustering restricted to the same (repeated) days.
-    Median bootstrap ARI >= 0.4 (a conventional "reasonable agreement"
-    threshold in the clustering-stability literature) is required before
-    ANY cluster is reported as real -- below that, this function reports
-    "no stable recurring duty profiles detected at this corpus size" as
-    the headline finding, per the plan's own explicit honest-null
-    instruction, not a forced cluster count.
+    the original clustering restricted to the distinct days of the draw.
+    M970: the index is computed over the distinct days of each draw. A median
+    of at least 0.4 (a pre-set project threshold) is required before any cluster
+    is listed; below it the block reports that the partition does not reproduce,
+    per the plan's own explicit honest-null instruction. Reproducing under
+    resampling does not show that distinct groups exist.
 
     EXPLICIT FRAMING REQUIREMENT (proposal Sec.4.6): output is labelled
-    recurring DUTY PROFILES throughout -- never "personality" or driver
+    DESCRIPTIVE DAY GROUPS throughout -- never "personality" or driver
     categories -- in every field name, cluster label, and prose string
     this function produces.
 
@@ -12365,9 +12388,14 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
         'chosen by best silhouette score among candidates >0.15 (a data-'
         'driven criterion, not fixed a priori). Stability: 200 day-'
         'bootstrap resamples (seed=42), adjusted Rand index against the '
-        'original clustering: median ARI must reach >=0.4 before ANY '
-        'cluster is reported as real. Output is labelled recurring DUTY '
-        'PROFILES throughout -- never "personality" or driver categories '
+        'original clustering over the distinct days of each draw (M970): '
+        'median ARI must reach the pre-set project threshold 0.4 before '
+        'any cluster is listed; this asks whether a k-cut repeats, not '
+        'whether distinct groups exist. Meeting the 0.4 threshold is not '
+        'evidence of distinct groups: the M970 blind audit found that data '
+        'without group structure also meet it, so the listed groups are a '
+        'descriptive split of the days. Output is labelled DESCRIPTIVE DAY '
+        'GROUPS throughout -- never "personality" or driver categories '
         '(proposal Sec.4.6\'s explicit framing requirement). Single '
         'vehicle / ~single driver, one window without a complete winter -- exactly the '
         'boundary condition the source proposal\'s own Sec.2 flags as '
@@ -12379,7 +12407,7 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
         return {
             'nDays': len(F), 'nDaysComplete': len(Fc),
             'clusters': None, 'stabilityCheck': None, 'featureLoadings': None,
-            'verdict': 'no stable recurring duty profiles detected at this corpus size',
+            'verdict': 'no descriptive day groups reported at this corpus size',
             'note': ('Fewer than 15 days have complete feature vectors '
                     '(missing ambient temperature or engine-start coverage '
                     'on the rest) -- insufficient for a clustering attempt '
@@ -12409,7 +12437,7 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
         return {
             'nDays': len(F), 'nDaysComplete': len(Fc), 'silhouetteByK': sil_by_k,
             'clusters': None, 'stabilityCheck': None, 'featureLoadings': None,
-            'verdict': 'no stable recurring duty profiles detected at this corpus size',
+            'verdict': 'no descriptive day groups reported at this corpus size',
             'note': ('Best silhouette score (%s) does not clear the 0.15 '
                     'minimum for even attempting a stability check -- no '
                     'cluster structure is reported. A legitimate, '
@@ -12420,39 +12448,38 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
             'dailyFingerprintsMethodology': method_text,
         }
 
-    rng = np.random.default_rng(42)
-    aris = []
-    idx_all = np.arange(n)
-    for _ in range(200):
-        picks = rng.choice(idx_all, n, replace=True)
-        try:
-            kmb = KMeans(n_clusters=best_k, random_state=42, n_init=10).fit(X[picks])
-        except Exception:
-            continue
-        aris.append(float(adjusted_rand_score(best_labels[picks], kmb.labels_)))
+    st = _ari_stability(X, best_labels, best_k)
+    aris = st['distinct']
+    rng_of = lambda v: ([round(float(np.percentile(v, 2.5)), 4), round(float(np.percentile(v, 97.5)), 4)] if len(v) >= 30 else None)
+    med_of = lambda v: round(float(np.median(v)), 4) if v else None
     median_ari = float(np.median(aris)) if aris else None
     stable = bool(median_ari is not None and median_ari >= 0.4)
     stability_check = {
         'k': best_k, 'silhouette': round(best_sil, 4), 'nBootstraps': len(aris),
-        'medianAri': round(median_ari, 4) if median_ari is not None else None,
-        'ariCi95': ([round(float(np.percentile(aris, 2.5)), 4),
-                    round(float(np.percentile(aris, 97.5)), 4)] if len(aris) >= 30 else None),
+        'medianAri': med_of(aris),
+        'ariCi95': rng_of(aris),
+        'ariBasis': 'distinct days of each bootstrap draw; ariCi95 is the 2.5-97.5 percentile range of the draws',
+        'shareDrawsBelow04': round(float(np.mean([a < 0.4 for a in aris])), 4) if aris else None,
+        'medianAriWithDuplicates': med_of(st['withDup']), 'ariCi95WithDuplicates': rng_of(st['withDup']),
+        'oobMedianAri': med_of(st['oob']), 'oobAriRange': rng_of(st['oob']), 'oobDraws': len(st['oob']),
         'stabilityThreshold': 0.4, 'stable': stable,
     }
+    oob_disagrees = bool(stable and st['oob'] and np.median(st['oob']) < 0.4)
 
     if not stable:
         return {
             'nDays': len(F), 'nDaysComplete': len(Fc), 'silhouetteByK': sil_by_k,
             'clusters': None, 'stabilityCheck': stability_check, 'featureLoadings': None,
-            'verdict': 'no stable recurring duty profiles detected at this corpus size',
+            'verdict': ('the k=%d partition does not reproduce under day resampling (median ARI %s, distinct days)'
+                        % (best_k, ('%.3f' % median_ari) if median_ari is not None else 'n/a')),
             'note': (('A k=%d clustering was fit (silhouette=%.3f) but its '
                      'day-bootstrap median adjusted Rand index (%s) falls '
                      'below the 0.4 stability threshold -- the candidate '
                      'grouping does not reproduce reliably under '
-                     'resampling, so no duty profile is reported as real. '
+                     'resampling, so no duty profile is reported. '
                      'A legitimate, publishable null result given the '
-                     'study\'s single-vehicle/single-driver/warm-season '
-                     'boundaries, not a failure of the method.')
+                     'study\'s single-vehicle, single-driver boundaries, '
+                     'not a failure of the method.')
                     % (best_k, best_sil,
                        ('%.3f' % median_ari) if median_ari is not None else 'n/a')),
             'dailyFingerprintsMethodology': method_text,
@@ -12473,8 +12500,9 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
         'nDays': len(F), 'nDaysComplete': len(Fc), 'silhouetteByK': sil_by_k,
         'clusters': {'k': best_k, 'profiles': profiles},
         'stabilityCheck': stability_check, 'featureLoadings': feature_loadings,
-        'verdict': ('%d stable recurring duty profiles detected (day-bootstrap '
-                   'median ARI=%.3f)' % (best_k, median_ari)),
+        'verdict': ('%d-group partition reproduces under day resampling (median ARI %.3f, 2.5-97.5 percentile range of draws %.3f-%.3f, %d days, distinct days); this is not evidence that distinct groups exist'
+                    % (best_k, median_ari, stability_check['ariCi95'][0], stability_check['ariCi95'][1], len(Fc))
+                    + ('; on the days left out of each draw the median is %.3f, below the 0.4 threshold' % np.median(st['oob']) if oob_disagrees else '')),
         'dailyFingerprintsMethodology': method_text,
     }
 

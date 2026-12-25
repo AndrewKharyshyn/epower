@@ -1,6 +1,8 @@
 # Open items and the next-ingestion checklist (written 2026-11-16, after M705)
 
-- [OPEN, from M961, milestone M970] Daily-profile stability: bootstrap duplicates enter the adjusted Rand index (compute_summary_arrays.py, `best_labels[picks]`). Fix the estimator first, report old and new values whatever the verdict (stored: median ARI 0.9472 [0.2159, 1.0], threshold 0.4); spec and blind audit.
+- [CLOSED, M970] Daily-profile stability index now counts each bootstrap day once.
+- [OPEN, from M970] Before the daily day groups are displayed or described as distinct groups: a null test under a new spec (the 0.4 criterion is also met by unstructured data).
+- [OPEN, from M970] `_daily_fingerprints` reports engine starts per hour as 0 for a drive the frame loader does not serve (missing data shown as zero): fail or set missing.
 - [OPEN, from M961] Not changed because each defines a column or a method: longest high-speed discharge run not ended by a logging gap (compute_drive_summary_v6.py); missing engine rpm counted as engine off (master column and compute_summary_arrays.py regen path); heat-soak fits keep the naive local gap (M904); `time_end` has no midnight wrap in `_soc_band_reset`; isolated speed spikes.
 - [OPEN, from M961] `socBandReset` p-value treats drives as independent (748 drives on 147 days), and the `_soc_band_reset` docstring still states rho -0.10, p 0.27 while the block now gives rho 0.18: review with a day-clustered test.
 - [OPEN, from M961] Cohort histograms now carry `nBelow` / `nAbove`; the dashboard does not display them.
