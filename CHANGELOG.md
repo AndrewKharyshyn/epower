@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M974 (2026-12-25): M969 repair: the steady-current cell-spread block was missing from the payload
+
+**Rationale.** M969 as merged did not contain steadySpreadRecords, although its entry said so: the finishing script reset the payload and re-added only the Records row. The block is regenerated; a test now pins it.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** New test_m974_payload_blocks.py (payload, Records row and built dashboard against analyses/M969_result.json). Semantic gate 0 failed. No new analysis: values are those of the M969 audit and Director decision. Locally: dashboard JS tests, validation and related Python tests pass; the full local list and release check were left to CI (owner decision 2026-12-25, this milestone).
+
+**Delta.** Payload block steadySpreadRecords added (272 drives, 118 days; steady p95 39.0 mV, single sample 95 mV); its paragraph now shows on Records. The block is the only new key.
+
+**Limits.** M969 was tagged without this block; its text claims were not true of the released dashboard until this entry.
+
+**Files.** `summary_arrays.json`, `xtrail_dashboard.html`, `tests/synthetic/test_m974_payload_blocks.py`, `.github/workflows/ci.yml`.
+
+
 ## M973 (2026-12-25): Cold-start callout: the engine-on share ratio is stated with its interval
 
 **Rationale.** Left over from M954: the callout said more often even where the interval includes 1, and ranked two associations. Director wording applied (analyses/M973_spec.md).
