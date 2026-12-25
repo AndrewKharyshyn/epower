@@ -21,7 +21,7 @@ for p in ("compute_summary_arrays.py", "crosscheck_events.py", "energy_uncertain
     t = open(p, encoding="utf-8").read()
     assert not re.search(r"current-sensor (?:offset|bias)|sensor-offset residual|offset-corrected|offset correction|real, sign-consistent|not a fitting artefact", t), p
 jsx = open("xtrail_summary.jsx", encoding="utf-8").read()
-i = jsx.index('title="A model-derived residual-balance current offset is applied to net-draw metrics')
+i = jsx.index('title="Energy-balance closure term (not separated from resistive loss)')  # M960 renamed the card
 card_start = jsx.rindex("<ConclusionItem", 0, i)
 assert jsx[card_start:i].startswith('<ConclusionItem status="modelled"'), "the offset card must not be tagged measured"
 for must in ("function offsetCapBand(", "S.offsetUncertainty?.pointEstimateA", "not an uncertainty of a sensor zero", "is not a zero reference", "not separable from zero", "Calibrating a sensor zero needs a zero-current reference",

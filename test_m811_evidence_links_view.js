@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M960: pins re-pinned (energy-balance closure term wording); old pins reproduced from the origin/main build.
 // M959: pins re-pinned (chart display corrections); old pins reproduced from the origin/main build.
 // M958: pins re-pinned (dash-odometer comparison replaced the app-counter share); old pins reproduced from the origin/main build.
 // M956: pins re-pinned after the text-consistency wording changes (analyses/M956_spec.md); old pins reproduced from the origin/main build.
@@ -38,10 +39,10 @@ const PIN_OTHER = {
   "compare": "5a3c16685736fb1f9a06f6045e6b247c2401f48cd79853f1a0bbb1c6cfdba886"
  },
  "charts": {
-  "all": "dd0cdcb97597537c6393985f8c9519a1d5ddadc95e14f3dd17e0e569c44ac4cb",
-  "warm": "8d764987d2ef57d677ad928426049e1464b72504e10d0d981d5683a62afc2ddb",
-  "shoulder": "50dd0408db9714e2e641fc91916a70c9536e59d2347687573e25ba7fe9a0378b",
-  "cold": "cc833a8c36e9129dd23e609bd6791e6dc88b14b8d2e65a4429790dee59b115b1",
+  "all": "c8bb507a41d0f54e8cb1da7bcbd3cb704808fe9f011a304ed9d393d14bafb733",
+  "warm": "13e7f188adea9b7b89c750571c9dc81e99973e74c8f41cf8602d79ef6aec6edc",
+  "shoulder": "b99265f61459ddba0fe77d4bda4d549ee1e7ad7448f6a46b64d6fb5e82878f47",
+  "cold": "041d3efb0232a6f176a58fa53e26a21cd89abf0e3c751aef52909e18563753d3",
   "compare": "8b968bc116862556001dad25cac900bef8ef94282b76ffbe47f5650973ee55a6"
  },
  "fuel": {
@@ -73,33 +74,33 @@ const PIN_OTHER = {
   "compare": "8bb7ebbfb7a82bc1b52547cec45d76ffbcb7ce646e7f25eab9e07373fc5d6603"
  },
  "records": {
-  "all": "fbbc53c6b0bbf3cc80666c185631386ce9d2bf22980dde0c08b7d07553042f75",
-  "warm": "6cc362ef2afe78b05e0fc01239d84b5deb9272bacd24d8a97e33f02105545ca3",
-  "shoulder": "6cc362ef2afe78b05e0fc01239d84b5deb9272bacd24d8a97e33f02105545ca3",
-  "cold": "6cc362ef2afe78b05e0fc01239d84b5deb9272bacd24d8a97e33f02105545ca3",
-  "compare": "7b8508a71e54a86b27175aea25a49ba776f38edb8b71338b4b01b0677abeecd5"
+  "all": "7890f51c40cb68651749c1f8d8fc40323c4b853926e59189f5cb25b2039e3601",
+  "warm": "a68c6c6c6f9e7e7f1a57e668a8e669fe6b21ab24281897f5ae2b98a181c26153",
+  "shoulder": "a68c6c6c6f9e7e7f1a57e668a8e669fe6b21ab24281897f5ae2b98a181c26153",
+  "cold": "a68c6c6c6f9e7e7f1a57e668a8e669fe6b21ab24281897f5ae2b98a181c26153",
+  "compare": "948d8643d8f5638264cb3136df467c633d1296c5aa4f4b01f86db4add9fdae81"
  },
  "health": {
-  "all": "56e84a05667b0120db166035ed8498b520fb182549874047fe20ebf3c55dfc70",
-  "warm": "be6df4fcc70b32f881b0ccadd09dde772d617e01d8379cb907e219ed08374c43",
-  "shoulder": "be6df4fcc70b32f881b0ccadd09dde772d617e01d8379cb907e219ed08374c43",
-  "cold": "be6df4fcc70b32f881b0ccadd09dde772d617e01d8379cb907e219ed08374c43",
-  "compare": "dd50ad855ae0440566756c2ffdbc21e9f09e63f46f27964ba629b65649719afc"
+  "all": "89bd0a4c40ad1f096b9c4808f704a9476933e088c297af856938e7234a32835d",
+  "warm": "da662807c4b089470113e10da474b4c55c1983cf9ef624531143101d5ea7ee8c",
+  "shoulder": "da662807c4b089470113e10da474b4c55c1983cf9ef624531143101d5ea7ee8c",
+  "cold": "da662807c4b089470113e10da474b4c55c1983cf9ef624531143101d5ea7ee8c",
+  "compare": "aa6d00e4525c6f8892267b4a0fa19d28fe85bbd4b1da6cc33162678bfc1b62b4"
  },
  "methods": {
-  "all": "d3469a54f74ade3ba05ae3043165f5c1a0bde060b4126befd0ba6135cd9b1f3a",
-  "warm": "acbbcefadf61141e0283b3c880a22c70b0df62ae94631834fe5fa05d4c5ccdcc",
-  "shoulder": "acbbcefadf61141e0283b3c880a22c70b0df62ae94631834fe5fa05d4c5ccdcc",
-  "cold": "acbbcefadf61141e0283b3c880a22c70b0df62ae94631834fe5fa05d4c5ccdcc",
-  "compare": "e105b098c4762d8300586a04e5b3fc2dc3df6d2fec4c9b24521088d913dae7c7"
+  "all": "4e5c1eea1b8d7cf658b2d961d7f30f63cb40a22917cb225b799c39c2c3ce5c18",
+  "warm": "9f39d5b1851056ecf7fc3067d1bbf67f058a4cc99eb3933f20dafc7361b92b3b",
+  "shoulder": "9f39d5b1851056ecf7fc3067d1bbf67f058a4cc99eb3933f20dafc7361b92b3b",
+  "cold": "9f39d5b1851056ecf7fc3067d1bbf67f058a4cc99eb3933f20dafc7361b92b3b",
+  "compare": "593d42888f3853e996525ce0fac6d494faee50e55667b013d28c14a8ad1160bb"
  }
 };
 const PIN_CONCL = {
- "all": "bc1e826312e7a6b4576b6ad30cfd6bfda28be4f1cc1b372b0acd82e5e8bd320e",
- "warm": "8aa64827fd857b4b4f5b2da5258be7355e6e47aee8b36a0c198825d6d5771167",
- "shoulder": "8aa64827fd857b4b4f5b2da5258be7355e6e47aee8b36a0c198825d6d5771167",
- "cold": "8aa64827fd857b4b4f5b2da5258be7355e6e47aee8b36a0c198825d6d5771167",
- "compare": "e7f9a7d398c641d8ec129158b533ca783d8750c584f34645d1dce98a914e3e20"
+ "all": "c3cf668793db7d9746740548c20d1765d7d72fc6d5f1ed1e2586f3f030e7b9d1",
+ "warm": "f868243467006a06fd9c423f71f0f7621e5378f2ce303a06df80673bcea9591f",
+ "shoulder": "f868243467006a06fd9c423f71f0f7621e5378f2ce303a06df80673bcea9591f",
+ "cold": "f868243467006a06fd9c423f71f0f7621e5378f2ce303a06df80673bcea9591f",
+ "compare": "ff58b46dd1e516455f223a03092737147eab16886517a456d1622e03bdc72b99"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M960 (2026-12-25): The -0.39 A figure is shown as an energy-balance closure term, not a current offset
+
+**Rationale.** Self-audit numeric D2: the energy balance without a loss term returns -0.39 A, while the ampere-hour balance gives a value near zero, so the figure is not identified as a sensor offset. Wording only.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director spec review (Rev 1) and Director wording review (revise: ten fixes, all applied). No blind audit: no number changes. Semantic gate 2452 passed, 0 failed; dashboard tests pass (test_crate_axes.js fails on main too, not in CI). language_gate rules M960-offset-applied, M960-offset-declared, M960-offset-reported. The first full local run failed one test (test_m421_wording.py, anchored on the former card title); the anchor was moved to the new title and the test passes; the full suite then runs in CI.
+
+**Delta.** Payload: 8 text leaves (assumptions registry i_offset, integration scenarios D1-D3 and Monte Carlo input list, lowest-net-draw record note); 0 numeric differences; drive_master.csv unchanged. The offset card now states where the single-pass and the two-pass values are subtracted and binds capacityBasis.currentOffsetFitA. Regeneration variants V6 and VCb are kept, relabelled as sensitivities.
+
+**Limits.** The term is not separable from resistive loss, and the ampere-hour balance cannot see an offset if the BMS SoC integrates the same sensor. Deviation from spec Rev 1 item 3: the net-draw Monte Carlo uses the two-pass value. Moving displayed net-draw figures to the uncorrected basis is a separate milestone with a blind audit and is not done.
+
+**Files.** `xtrail_summary.jsx`, `build_assumptions_registry.py`, `compute_summary_arrays.py`, `tools/integration_scenarios.py`, `tools/m960_splice.py`, `summary_arrays.json`, `xtrail_dashboard.html`, `language_gate.py`, `semantic_gate.py`, `analyses/M960_spec.md`, `test_conclusions_structure_view.js`, `test_m809_health_structure_view.js`, `test_m810_methods_tab_view.js`, `test_m811_evidence_links_view.js`.
+
+
 ## M959 (2026-12-25): Chart display corrections from the self-audit
 
 **Rationale.** A 14-day fuel window on 2.5 km set the axis, a warm-up class of 5 drives was drawn as a line and two captions overstated (analyses/M959_spec.md).
