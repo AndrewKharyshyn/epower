@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M961 (2026-12-25): Remaining code defects from the self-audit: DST-aware gaps, histogram overflow counts, carried-stamp basis, exact fuel rebuild
+
+**Rationale.** Self-audit code items A3, A4, A7, A8 (part) and A9 (analyses/M961_spec.md Rev 1, Director review); no displayed number changes.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director spec review (revise, applied in Rev 1). Blind audit of the one moved value (analyses/M961_audit.json: reproduced, absolute difference 0). Known-answer tests test_local_gap.py and test_fuel_recon_write.py; test_crate_axes.js fixed and added to CI. Semantic gate 2452 passed, 0 failed.
+
+**Delta.** Gaps between drives are taken in UTC (tools/local_gap.py), due before the 2027-03-28 clock change. On the current corpus one gap differs (351 h to 352 h, across 2026-10-25) and one payload leaf moves: socBandReset.pHoursVsCeiling 6.72e-07 to 6.43e-07 (not displayed). cohort_arrays.json: added nBelow / nAbove on 24 histograms, nothing else. _artifactStamps: added computedOnMasterMd5 on carried stamps (null with a note on two). fuel_recon.py --all writes exactly the computed set, fails closed on a missing or unreadable raw file or an empty result, and writes atomically. The 14 drives without battery energy are classified in docs/open_items.md.
+
+**Limits.** Heat-soak fits keep the naive local gap (M904). The fuel master was not rebuilt. The daily-profile stability estimator moves to M970. Items that define columns or methods are listed in docs/open_items.md.
+
+**Files.** `tools/local_gap.py`, `seasonal_core.py`, `compute_summary_arrays.py`, `cohort_arrays.py`, `cohort_arrays.json`, `tools/stamp_basis.py`, `fuel_recon.py`, `tools/m961_splice.py`, `summary_arrays.json`, `xtrail_dashboard.html`.
+
+
 ## M960 (2026-12-25): The -0.39 A figure is shown as an energy-balance closure term, not a current offset
 
 **Rationale.** Self-audit numeric D2: the energy balance without a loss term returns -0.39 A, while the ampere-hour balance gives a value near zero, so the figure is not identified as a sensor offset. Wording only.

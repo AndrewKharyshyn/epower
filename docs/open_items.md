@@ -1,6 +1,11 @@
 # Open items and the next-ingestion checklist (written 2026-11-16, after M705)
 
-- [OPEN, from M956] (1) Old master hash 91c147b1 in carried MyNISSAN basis notes: move hashes out of reader text (M965). (2) `test_crate_axes.js` fails on main too (`xbRated` not defined in the extracted model) and is not in CI: fix or retire (M961). (3) The pack/probe offsets quoted on Health and Conclusions were not verified.
+- [OPEN, from M961, milestone M970] Daily-profile stability: bootstrap duplicates enter the adjusted Rand index (compute_summary_arrays.py, `best_labels[picks]`). Fix the estimator first, report old and new values whatever the verdict (stored: median ARI 0.9472 [0.2159, 1.0], threshold 0.4); spec and blind audit.
+- [OPEN, from M961] Not changed because each defines a column or a method: longest high-speed discharge run not ended by a logging gap (compute_drive_summary_v6.py); missing engine rpm counted as engine off (master column and compute_summary_arrays.py regen path); heat-soak fits keep the naive local gap (M904); `time_end` has no midnight wrap in `_soc_band_reset`; isolated speed spikes.
+- [OPEN, from M961] `socBandReset` p-value treats drives as independent (748 drives on 147 days), and the `_soc_band_reset` docstring still states rho -0.10, p 0.27 while the block now gives rho 0.18: review with a day-clustered test.
+- [OPEN, from M961] Cohort histograms now carry `nBelow` / `nAbove`; the dashboard does not display them.
+- [CLOSED, M961] The 14 master drives without battery energy: 10 drives of 2026-05-11 to 05-15 have no usable pack current (absent; 2 samples in one); 2 of 2026-08-13 were already explained; 2 highway drives of 2026-08-16 logged no BMS PID at all.
+- [OPEN, from M956] (1) Old master hash 91c147b1 in carried MyNISSAN basis notes: move hashes out of reader text (M965). (2) `test_crate_axes.js`: fixed and added to CI in M961. (3) The pack/probe offsets quoted on Health and Conclusions were not verified.
 
 Owner decision (Andrii, 2026-11-16, chat): the remaining backlog items continue **with the next ingestion**. This file is the hand-over for a fresh session. Disk is ground truth: verify against `STATE.md`, the CHANGELOG head and `git log` before acting. Numbers here are pointers; every figure comes from a script-written JSON.
 

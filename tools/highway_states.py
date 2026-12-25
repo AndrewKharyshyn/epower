@@ -204,7 +204,7 @@ def reconcile(side, share, master):
 
 
 def engine_on_crosscheck(side, A):
-    """D3: pooled engine-on share (rpm > 300 variant, same threshold as S.engineOnBySpeed) per zone over all drives with a zone value, against the stored integer percentage. Printed, never adjusted."""
+    """D3: pooled engine-on share (the former rpm > 300 variant, kept from M792; S.engineOnBySpeed reads the unified rpm > 400 rule of tools/engine_on_rule.py) per zone over all drives with a zone value, against the stored integer percentage. Printed, never adjusted."""
     pub = {r["zone"]: r["pct"] for r in A.get("engineOnBySpeed", [])}
     out = []
     for k, z in enumerate(ZONES):

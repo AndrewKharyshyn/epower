@@ -13942,7 +13942,7 @@
    }
   ],
   "rhoHoursVsCeiling": 0.18,
-  "pHoursVsCeiling": 6.721905400424659e-07,
+  "pHoursVsCeiling": 6.426884574591158e-07,
   "persistenceH": null,
   "retracted": {
    "claim": "highway SoC band resets within ~44 hours",
@@ -99219,7 +99219,9 @@
    "computedAt": null,
    "computedAtNote": "the block carries no timestamp; the stamp time is the stamping pass, not the computation",
    "carriedForward": true,
-   "basisNDrives": 606
+   "basisNDrives": 606,
+   "computedOnMasterMd5": null,
+   "computedOnMasterMd5Note": "the carried block records no master MD5 of its own"
   },
   "headroomUtilization": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -101429,7 +101431,8 @@
     }
    },
    "carriedForward": true,
-   "basisNDrives": 878
+   "basisNDrives": 878,
+   "computedOnMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
   },
   "cloudMonthlyCoverage": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -101584,7 +101587,8 @@
      "analyses/M930a_cloud_monthly/M776_cloud_monthly.json": "7afb85fe96ec8ffe8a8cfdb89a7c4986",
      "analyses/M930a_cloud_monthly/M739_unlogged_exposure.json": "56ce69bcf6d824b84488093e78877155"
     }
-   }
+   },
+   "computedOnMasterMd5": "91c147b1d7c31ab572375fdcc2f12bdc"
   },
   "cohortContrast": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -103045,7 +103049,8 @@
    "carriedForward": true,
    "basisNDrives": 796,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
   },
   "engineRuntime": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -103252,7 +103257,8 @@
    "carriedForward": true,
    "basisNDrives": 665,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "77bbe275f8c22eaf62d8636867764af3"
   },
   "engineStartRate": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -103508,7 +103514,8 @@
    "carriedForward": true,
    "basisNDrives": 717,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
   },
   "exposureBasis": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -103600,7 +103607,8 @@
    "carriedForward": true,
    "basisNDrives": 606,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "5556a0c6c8bcde0f6c64b8b9655208ed"
   },
   "fuelAnalytics": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -104012,7 +104020,8 @@
     "inputFileMd5": {
      "analyses/M767_grade_class_shares.json": "da28715254178a84d9e275a5eb2654f5"
     }
-   }
+   },
+   "computedOnMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98"
   },
   "heatSoakDelta": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -104176,7 +104185,8 @@
     }
    },
    "carriedForward": true,
-   "basisNDrives": 878
+   "basisNDrives": 878,
+   "computedOnMasterMd5": "68d1189870cf86c8155ce248af29a465"
   },
   "highwaySessionGtc": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -104711,7 +104721,8 @@
     "masterMd5": "0bcfc400d8ce2a0b15cdc7f3ddd8efff",
     "source": "masterRefitAudit.nRowsPublished / publishedMasterMD5 / generatedAt"
    },
-   "computedAt": "2026-09-25T07:52:23.219768+00:00"
+   "computedAt": "2026-09-25T07:52:23.219768+00:00",
+   "computedOnMasterMd5": "0bcfc400d8ce2a0b15cdc7f3ddd8efff"
   },
   "masterRefitProvenance": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -104741,7 +104752,8 @@
     "source": "masterRefitProvenance.rebuildFromRepositoryArchive.nRowsRebuilt / publishedMasterMD5"
    },
    "computedAt": null,
-   "computedAtNote": "the block carries no timestamp; the stamp time is the stamping pass, not the computation"
+   "computedAtNote": "the block carries no timestamp; the stamp time is the stamping pass, not the computation",
+   "computedOnMasterMd5": "5197ab6dc2a44b99ccb246af03f8f6b0"
   },
   "motoredShare": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -105130,7 +105142,8 @@
    "carriedForward": true,
    "basisNDrives": 665,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "77bbe275f8c22eaf62d8636867764af3"
   },
   "oemCrossCheckC2": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -105155,7 +105168,8 @@
    "carriedForward": true,
    "basisNDrives": 665,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "77bbe275f8c22eaf62d8636867764af3"
   },
   "parkedTimeBudget": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -105978,7 +105992,8 @@
    "carriedForward": true,
    "basisNDrives": 578,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "a641f34d7528d004b900c151cbde3d6d"
   },
   "regenCaptureV2Study": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -106003,7 +106018,8 @@
    "carriedForward": true,
    "basisNDrives": 796,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "ce842f32d43aa213a46a3d45bb0b0248"
   },
   "regenDisplayV2": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -106074,7 +106090,8 @@
    "carriedForward": true,
    "basisNDrives": 606,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "5556a0c6c8bcde0f6c64b8b9655208ed"
   },
   "regenSocStandardized": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -106122,7 +106139,8 @@
    "carriedForward": true,
    "basisNDrives": 578,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "a641f34d7528d004b900c151cbde3d6d"
   },
   "resistanceJointSensitivity": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -106589,7 +106607,8 @@
    "carriedForward": true,
    "basisNDrives": 665,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "77bbe275f8c22eaf62d8636867764af3"
   },
   "rpmModeCentres": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -107353,7 +107372,8 @@
    "carriedForward": true,
    "basisNDrives": 606,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "5556a0c6c8bcde0f6c64b8b9655208ed"
   },
   "signalValidity": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -107425,7 +107445,8 @@
    "carriedForward": true,
    "basisNDrives": 878,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "68d1189870cf86c8155ce248af29a465"
   },
   "socEpisodes": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -107800,7 +107821,8 @@
    "carriedForward": true,
    "basisNDrives": 665,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "77bbe275f8c22eaf62d8636867764af3"
   },
   "stopGoPerDrive": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -108512,7 +108534,8 @@
    "carriedForward": true,
    "basisNDrives": 632,
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
-   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+   "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged.",
+   "computedOnMasterMd5": "1574a8156a36c6ea4ea1dfdaafc7cc72"
   },
   "windowCaveat": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -108728,7 +108751,9 @@
    "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
    "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00",
    "carriedForward": true,
-   "basisNDrives": 878
+   "basisNDrives": 878,
+   "computedOnMasterMd5": null,
+   "computedOnMasterMd5Note": "the carried block records no master MD5 of its own"
   },
   "tripDistanceBins": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",

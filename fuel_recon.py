@@ -158,6 +158,40 @@ def reconstruct(fname, mrow, offset, band=False):
         row.update({k: json.dumps(sorted(v)) for k, v in acc.items()})
     return row
 
+def write_master(out):
+    """M961: atomic write (a failed write leaves the file as it was)."""
+    tmp = MASTER + '.tmp'
+    out.to_csv(tmp, index=False)
+    os.replace(tmp, MASTER)
+
+
+def replace_master(rows):
+    """M961 (audit A7), --all only: the file holds exactly the computed set. Refuses an empty set."""
+    rows = [r for r in rows if r]
+    if not rows:
+        raise SystemExit('fuel_recon --all: empty result, %s not written' % MASTER)
+    write_master(pd.DataFrame(rows).sort_values(['drive_type', 'date', 'file']).reset_index(drop=True))
+    print(f'{MASTER}: {len(rows)} rows total (exact set of this run)')
+
+
+def all_targets(files):
+    """M961: the fuel-instrumented drives of the master. Fails closed on a missing or unreadable raw file; a drive without the fuel-flow PID is listed as excluded."""
+    missing = [f for f in files if not os.path.exists(BASE + f)]
+    if missing:
+        raise SystemExit('fuel_recon --all: %d raw file(s) missing (%s), %s not written' % (len(missing), ', '.join(missing[:5]), MASTER))
+    out = []
+    for f in files:
+        try:
+            pd.read_csv(BASE + f, nrows=0, low_memory=False)
+        except Exception as e:
+            raise SystemExit('fuel_recon --all: %s cannot be read (%s), %s not written' % (f, e, MASTER))
+        if _has_fuel(BASE + f):
+            out.append(f)
+        else:
+            print(f'  excluded {f}: no fuel-flow PID')
+    return out
+
+
 def upsert_master(rows):
     rows = [r for r in rows if r]
     if not rows:
@@ -170,7 +204,7 @@ def upsert_master(rows):
     else:
         out = new
     out = out.sort_values(['drive_type', 'date', 'file']).reset_index(drop=True)
-    out.to_csv(MASTER, index=False)
+    write_master(out)
     print(f'{MASTER}: {len(out)} rows total ({len(new)} added/updated)')
 
 def main():
@@ -182,8 +216,7 @@ def main():
     a = ap.parse_args()
     dm = pd.read_csv(BASE + 'drive_master.csv')
     master = {r['file']: r for _, r in dm.iterrows()}
-    targets = ([f for f in dm['file'] if os.path.exists(BASE + f) and _has_fuel(BASE + f)]
-               if a.all else [os.path.basename(f) for f in a.files])
+    targets = all_targets(list(dm['file'])) if a.all else [os.path.basename(f) for f in a.files]
     print(f'processing {len(targets)} fuel drive(s); band={bool(a.mc)}')
     const, n_cal, n_dist = corpus_offset(dm)     # M349: fail-closed if the calibrated offsets are not single-valued
     print(f'corpus offset {const} A (n={n_cal} calibrated, {n_dist} distinct)')
@@ -203,7 +236,7 @@ def main():
             rows.append(r); print(f'  ok  {f}: gen={r["generator_kWh_100"]} f_gen={r["f_gen"]} eta_eng={r["eta_eng"]}')
         else:
             print(f'  --  {f}: reconstruction returned None')
-    upsert_master(rows)
+    (replace_master if a.all else upsert_master)(rows)
     rep = {'corpusOffsetA': const, 'nCalibrated': n_cal, 'nDistinctOffsets': n_dist, 'imputedWithCorpusConstant': imputed_files,
            'excludedNanOffset': excluded, 'nRows': len(rows)}
     print('M349 offset report:', json.dumps(rep))

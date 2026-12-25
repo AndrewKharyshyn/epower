@@ -188,7 +188,9 @@ def histogram(vals, edges):
             if edges[i] <= v < edges[i + 1]:
                 counts[i] += 1
                 break
-    return {"edges": edges, "counts": counts, "n": sum(counts)}
+    vs = [v for v in vals if v is not None]
+    # M961 (audit A4): values outside the edges are in no bin and not in n; they are counted here
+    return {"edges": edges, "counts": counts, "n": sum(counts), "nBelow": sum(1 for v in vs if v < edges[0]), "nAbove": sum(1 for v in vs if v >= edges[-1])}
 
 
 def metric_cohort(pool, key, kind):
@@ -355,7 +357,7 @@ def build():
         "stagedCharts": {c: r for c, r in STAGED.items()},
         "charts": charts,
     }
-    json.dump(payload, open(P("cohort_arrays.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(payload, open(P("cohort_arrays.json"), "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False)
     return payload
 
 
