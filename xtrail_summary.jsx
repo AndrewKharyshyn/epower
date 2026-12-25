@@ -6553,35 +6553,42 @@ function CloudMonthlyCoverageView(){
   );
 }
 function BetweenDriveLoggingView(){
-  const B=S.betweenDriveLogging;
-  if(!B||!B.window||!Array.isArray(B.months)||!B.months.length) return null;
-  const W=B.window, f=(x,n=1)=>x==null?"n/a":Number(x).toFixed(n), pc=(x)=>x==null?"n/a":(100*Number(x)).toFixed(1)+"%";
-  const same=W.shareOdometerBasis===W.shareDistanceBasis;
+  const B=S.betweenDriveLogging, D=S.dashOdometerCoverage;
+  if(!B||!B.window||!Array.isArray(B.months)||!B.months.length||!D) return null;
+  const W=B.window, T=D.total, f=(x,n=1)=>x==null?"n/a":Number(x).toFixed(n), pc=(x)=>x==null?"n/a":(100*Number(x)).toFixed(1)+"%";
+  const mx=Math.max(...D.intervals.map(r=>Math.max(r.dashKm,r.loggedKm)));
+  const bar=(v,col)=><span style={{display:"block",height:6,borderRadius:2,background:col,width:(100*v/mx).toFixed(1)+"%"}}/>;
   return (
-    <Section title="Continuity of the app-distance counter (descriptive)" accent="#64748b" collapsed={true} collapsedLabel="Show the between-drive logged share and the cloud cross-checks">
+    <Section title="Logged distance against the dash odometer (descriptive)" accent="#64748b" collapsed={true} collapsedLabel="Show logged km against the dash readings and the cloud cross-checks">
       <div style={{fontSize:10.5,color:"#0f172a",lineHeight:1.6,marginBottom:6}} data-bdl-caption="1">
-        Between the first and the last logged drive ({W.firstDate} to {W.lastDate}) the app distance counter advances within logged drives by {f(W.odometerAdvanceKm)} km (logged distance {f(W.loggedKm)} km); a further {f(W.unloggedGapKm)} km of counter advance lies in {W.nGapSteps} gaps between consecutive logged drives (anomaly and R1-adjacent steps excluded), so the between-drive logged share is {pc(W.shareOdometerBasis)} on the odometer basis{same?" and on the distance basis":` and ${pc(W.shareDistanceBasis)} on the distance basis`}. A gap holds logger start/stop latency as well as missed trips and is not a measure of unlogged driving.
+        Between the dash readings of {D.window.from} and {D.window.to} the odometer advanced {T.dashKm} km and the logged drives of those days cover {f(T.loggedKm)} km: the logged share of dash-odometer distance is {pc(T.share)} ({D.nIntervals} intervals, {D.nDrives} drives on {D.nLoggedDays} logged days). The dash distance not in the logs, {f(T.notInLogsKm)} km, also contains any difference between the app and dash distance scales and the reading-day ambiguity; it is not a measurement of driving without the logger. The logged total is below the distance driven in this window.
       </div>
-      <div style={{fontSize:9,color:"#64748b",marginTop:2}} data-bdl-label="1">{B.label}</div>
-      <ChartWithTable chart={<div data-bdl-bars="1" style={{display:"grid",gridTemplateColumns:"70px 1fr 56px",gap:"3px 8px",alignItems:"center",fontSize:9.5,color:"#334155",marginTop:6}}>
-        {B.months.map(m=>(<React.Fragment key={m.month}>
-          <span>{m.month}</span>
-          <span style={{background:"#e2e8f0",borderRadius:3,height:10,display:"block"}} aria-hidden="true"><span style={{display:"block",height:10,borderRadius:3,background:"#64748b",width:(100*m.shareOdometerBasis).toFixed(1)+"%"}}/></span>
-          <span style={{textAlign:"right"}}>{pc(m.shareOdometerBasis)}</span>
+      <ChartWithTable chart={<div data-dash-bars="1" style={{display:"grid",gridTemplateColumns:"150px 1fr 118px",gap:"4px 8px",alignItems:"center",fontSize:9.5,color:"#334155",marginTop:6}}>
+        {D.intervals.map(r=>(<React.Fragment key={r.to}>
+          <span>{r.from.slice(5)} to {r.to.slice(5)}{r.derivedEnd?" *":""}</span>
+          <span style={{display:"block"}} aria-hidden="true">{bar(r.dashKm,"#cbd5e1")}{bar(r.loggedKm,"#475569")}</span>
+          <span style={{textAlign:"right"}}>{f(r.loggedKm,0)} of {r.dashKm} km</span>
         </React.Fragment>))}
-        <span style={{gridColumn:"1 / span 3",fontSize:9,color:"#64748b"}}>Bars start at 0% and end at 100%; gap km and steps per month are in the table.</span>
+        <span style={{gridColumn:"1 / span 3",fontSize:9,color:"#64748b"}}>Light bar: dash-odometer advance; dark bar: logged km. * one end of the interval is a reading derived from a neighbouring reading and interval, not read from the dash. The interval shares run from {pc(D.shareRange&&D.shareRange[0])} to {pc(D.shareRange&&D.shareRange[1])}; this is the raw range including reading-day ambiguity (one day), not an uncertainty. Counting the reading day in the following interval instead gives {pc(D.followingDayConvention&&D.followingDayConvention.share)} ({f(D.followingDayConvention&&D.followingDayConvention.loggedKm)} km). This table starts at {D.window.from}; the all-time logged km / dash ODO figure on this page has a different window.</span>
       </div>}>
         <table style={{width:"100%",fontSize:9,borderCollapse:"collapse",marginTop:6}}>
-          <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>month (gaps assigned to the month of the next drive)</th><th>drives</th><th>driving days / calendar days</th><th>logged km</th><th>odometer advance, km</th><th>gaps, km (steps)</th><th>between-drive share, odometer basis</th><th>between-drive share, distance basis</th></tr></thead>
+          <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>interval</th><th>dash advance, km</th><th>logged km</th><th>logged share of dash distance</th></tr></thead>
           <tbody>
-            {B.months.map(m=>(<tr key={m.month} data-bdl-row={m.month} style={{borderTop:"1px solid #e2e8f0"}}><td>{m.month}{(m.labels&&m.labels.length)?" ("+m.labels.join(", ")+")":""}</td><td>{m.nDrives}</td><td>{m.nDrivingDays} / {m.nCalendarDays}</td><td>{f(m.loggedKm)}</td><td>{f(m.odometerAdvanceKm)}</td><td>{f(m.unloggedGapKm)} ({m.nGapSteps})</td><td>{pc(m.shareOdometerBasis)}</td><td>{pc(m.shareDistanceBasis)}</td></tr>))}
-            <tr data-bdl-row="window" style={{borderTop:"2px solid #cbd5e1",fontWeight:600}}><td>window ({W.firstDate} to {W.lastDate})</td><td>{W.nDrives}</td><td>-</td><td>{f(W.loggedKm)}</td><td>{f(W.odometerAdvanceKm)}</td><td>{f(W.unloggedGapKm)} ({W.nGapSteps})</td><td>{pc(W.shareOdometerBasis)}</td><td>{pc(W.shareDistanceBasis)}</td></tr>
+            {D.intervals.map(r=>(<tr key={r.to} data-dash-row={r.to} style={{borderTop:"1px solid #e2e8f0"}}><td>{r.from} to {r.to}{r.derivedEnd?" *":""}</td><td>{r.dashKm}</td><td>{f(r.loggedKm)}</td><td>{pc(r.share)}</td></tr>))}
+            <tr data-dash-row="window" style={{borderTop:"2px solid #cbd5e1",fontWeight:600}}><td>{D.window.from} to {D.window.to}</td><td>{T.dashKm}</td><td>{f(T.loggedKm)}</td><td>{pc(T.share)}</td></tr>
           </tbody>
         </table>
       </ChartWithTable>
-      <div style={{fontSize:9,color:"#475569",lineHeight:1.6,marginTop:6}} data-bdl-reading="1">
-        {(B.reading||[]).map((t,i)=><p key={i} style={{margin:"2px 0"}}>{t}</p>)}
+      <div style={{fontSize:10,color:"#334155",lineHeight:1.6,marginTop:8}} data-bdl-reading="1">
+        <strong>Continuity of the app-distance counter.</strong> Between the first and the last logged drive ({W.firstDate} to {W.lastDate}) the app distance counter advances within logged drives by {f(W.odometerAdvanceKm)} km (logged distance {f(W.loggedKm)} km); a further {f(W.unloggedGapKm)} km of counter advance lies in {W.nGapSteps} gaps between consecutive logged drives (anomaly and R1-adjacent steps excluded). The counter advances almost only while logging, so it does not show driving outside the logs.
       </div>
+      <table style={{width:"100%",fontSize:9,borderCollapse:"collapse",marginTop:4}}>
+        <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>month (gaps assigned to the month of the next drive)</th><th>drives</th><th>driving days / calendar days</th><th>logged km</th><th>counter advance, km</th><th>counter gaps, km (steps)</th></tr></thead>
+        <tbody>
+          {B.months.map(m=>(<tr key={m.month} data-bdl-row={m.month} style={{borderTop:"1px solid #e2e8f0"}}><td>{m.month}{(m.labels&&m.labels.length)?" ("+m.labels.join(", ")+")":""}</td><td>{m.nDrives}</td><td>{m.nDrivingDays} / {m.nCalendarDays}</td><td>{f(m.loggedKm)}</td><td>{f(m.odometerAdvanceKm)}</td><td>{f(m.unloggedGapKm)} ({m.nGapSteps})</td></tr>))}
+          <tr data-bdl-row="window" style={{borderTop:"2px solid #cbd5e1",fontWeight:600}}><td>window ({W.firstDate} to {W.lastDate})</td><td>{W.nDrives}</td><td>-</td><td>{f(W.loggedKm)}</td><td>{f(W.odometerAdvanceKm)}</td><td>{f(W.unloggedGapKm)} ({W.nGapSteps})</td></tr>
+        </tbody>
+      </table>
       <CloudCrossCheckLogging/>
       <CloudCrossCheckDistance/>
     </Section>

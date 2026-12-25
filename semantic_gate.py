@@ -1458,19 +1458,24 @@ if _elv and _elv.get("status") != "interval with simulated coverage":
 elif _elv:
     ok("A7 M689 early-versus-late display shown only with the supported interval status (guard present in the rendered tab)", "late minus early, matched state bins" in T.get("health__all", "").lower())
 
-# ---------- A7 (M683): the between-drive logged-share display equals betweenDriveLogging (window sentence, every month row) ----------
+# ---------- A7 (M683, M958): the counter-continuity table equals betweenDriveLogging; the dash-odometer comparison equals dashOdometerCoverage ----------
 _bd = A.get("betweenDriveLogging") or {}
-if _bd.get("months"):
+_dc = A.get("dashOdometerCoverage") or {}
+ok("A7 M958 dashOdometerCoverage present", bool(_dc.get("intervals")))
+if _bd.get("months") and _dc.get("intervals"):
     _ov = T.get("overview__all", "")
-    _w = _bd["window"]
+    _w, _t = _bd["window"], _dc["total"]
     _need = [f"the app distance counter advances within logged drives by {_w['odometerAdvanceKm']:.1f} km (logged distance {_w['loggedKm']:.1f} km)", f"a further {_w['unloggedGapKm']:.1f} km of counter advance lies in {_w['nGapSteps']} gaps",
-             f"the between-drive logged share is {100 * _w['shareOdometerBasis']:.1f}% on the odometer basis"]
+             f"the odometer advanced {_t['dashKm']} km and the logged drives of those days cover {_t['loggedKm']:.1f} km: the logged share of dash-odometer distance is {100 * _t['share']:.1f}% ({_dc['nIntervals']} intervals, {_dc['nDrives']} drives on {_dc['nLoggedDays']} logged days)"]
     for _m in _bd["months"]:
         _lab = (" (" + ", ".join(_m["labels"]) + ")") if _m.get("labels") else ""
-        _need.append(f"{_m['month']}{_lab}{_m['nDrives']}{_m['nDrivingDays']} / {_m['nCalendarDays']}{_m['loggedKm']:.1f}{_m['odometerAdvanceKm']:.1f}{_m['unloggedGapKm']:.1f} ({_m['nGapSteps']}){100 * _m['shareOdometerBasis']:.1f}%{100 * _m['shareDistanceBasis']:.1f}%")
+        _need.append(f"{_m['month']}{_lab}{_m['nDrives']}{_m['nDrivingDays']} / {_m['nCalendarDays']}{_m['loggedKm']:.1f}{_m['odometerAdvanceKm']:.1f}{_m['unloggedGapKm']:.1f} ({_m['nGapSteps']})")
+    for _r in _dc["intervals"]:
+        _need.append(f"{_r['from']} to {_r['to']}{' *' if _r['derivedEnd'] else ''}{_r['dashKm']}{_r['loggedKm']:.1f}{100 * _r['share']:.1f}%")
     _miss = [x for x in _need if x not in _ov]
-    ok("A7 M683 between-drive logged share display: window sentence and every month row (drives, days, km, gaps, share) equal betweenDriveLogging", not _miss, f"missing: {_miss[:3]}")
-    ok("A7 M683 display: states that a gap is not a measure of unlogged driving and is descriptive", "is not a measure of unlogged driving" in _ov and "(descriptive)" in _ov)
+    ok("A7 M958 display: counter-continuity sentence and month rows, dash comparison sentence and every interval row equal the payload", not _miss, f"missing: {_miss[:3]}")
+    ok("A7 M958 display: the interval sums equal the total and the not-in-logs remainder is not called measured unlogged driving",
+       sum(r["dashKm"] for r in _dc["intervals"]) == _t["dashKm"] and abs(sum(r["loggedKm"] for r in _dc["intervals"]) - _t["loggedKm"]) <= 0.06 * _dc["nIntervals"] and "it is not a measurement of driving without the logger" in _ov)
 
 # ---------- A7 (M684): the exposure-vector display equals exposureVector (every temperature bin row, the screens S1-S4, the caption figures; no share interval, S5 not shown) ----------
 _ev = A.get("exposureVector") or {}

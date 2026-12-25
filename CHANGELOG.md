@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M958 (2026-12-25): Logged distance against the dash odometer replaces the app-counter share
+
+**Rationale.** Self-audit H1: the 99.3 % between-drive share came from the logger app's counter and was near 1 by construction (analyses/M958_spec.md).
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director spec review and result go/no-go (both accept with changes, applied); blind audit reproduced all 14 intervals and the total (analyses/M958_audit.json); semantic gate 2424 passed, 0 failed; 4 language-gate rules (M958-*). drive_master.csv unchanged.
+
+**Delta.** New block S.dashOdometerCoverage: dash readings 2026-07-24 to 2026-12-14, 8257 km dash, 6868.8 km logged, 83.2 % (14 intervals, 693 drives, 119 logged days); following-day convention 84.3 %. The 99.3 % share and monthly share bars are removed from the reader view; counter-gap facts stay. betweenDriveLogging keys unchanged. Not an article figure.
+
+**Limits.** A census of one window, no CI; two readings are derived; one interval is above 100 %; the app and dash distance scales are not established; coverage before 2026-07-24 is not covered. The all-time logged km / dash ODO figure (24.1 %) is unchanged.
+
+**Files.** `compute_summary_arrays.py`, `summary_arrays.json`, `tools/m958_splice.py`, `xtrail_summary.jsx`, `xtrail_dashboard.html`, `semantic_gate.py`, `language_gate.py`, `test_m810_methods_tab_view.js`, `test_m811_evidence_links_view.js`, `analyses/M958_spec.md`, `analyses/M958_audit.json`.
+
+
 ## M956 (2026-12-25): Text consistency fixes from the self-audit, and the SoC-memory sign error
 
 **Rationale.** Self-audit dashboard Medium/Low wording items (analyses/M956_spec.md, Director wording review); the review found that the SoC-ceiling memory claim had the wrong sign, fixed with its flag.
