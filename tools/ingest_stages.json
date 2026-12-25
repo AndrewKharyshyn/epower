@@ -1501,6 +1501,25 @@
    ]
   },
   {
+   "id": "regen_net_energy",
+   "title": "M972 (spec analyses/M972_spec.md Rev 0): net battery energy over the same decelerations (charge minus discharge) per polling stratum, over exactly the intervals of the regenDisplayV2 bars; discharge = the unchanged extractor on the negated current, sidecar regen_cache/net_discharge/ (only new or invalidated drives); STOP when the intervals or the charge differ from the cache of the bars or the charge-only cells do not reproduce regenDisplayV2: additive payload block regenNetEnergyV2 (+ stamp), NOT DISPLAYED",
+   "cmd": [
+    "python3",
+    "tools/regen_net_energy.py",
+    "--splice"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ],
+   "writes": [
+    "arrays:regenNetEnergyV2"
+   ],
+   "needs": [
+    "regen_v2"
+   ]
+  },
+  {
    "id": "regen_compiled",
    "title": "M856 (spec analyses/M856_spec.md Rev 3): compiled (both-cadence) column of regenDisplayV2 (additive payload block regenDisplayV2Compiled + stamp) from the per-drive cache; STOP when a hard gate fails (reproduction of the strata, reconciliation, mixture identity, one-cluster rule, reference-mix sha256); flags F1 F2 F5 F6 F7 written to the block; F2 cells stay held until a Director ruling; refuses to run unless CHANGELOG carries the M856 spec sha256; runtime recorded at the first ingestion run",
    "cmd": [
