@@ -976,6 +976,19 @@
    ]
   },
   {
+   "id": "steady_spread_records",
+   "title": "M969: cell-spread records over steady-current pairs (per-drive p95 and single-sample maximum, floors 20 and 50 pairs), the same statistics on the same drives over all loaded pairs and over one seeded random subset of equal size, and the M949 steady rule above 50 A as a sensitivity; stops when the M924 reproduction layers fail: additive payload block steadySpreadRecords (+ stamp); cellSpreadSupport, legacy Records rows and master columns unchanged",
+   "cmd": [
+    "python3",
+    "tools/steady_spread_records.py",
+    "--splice"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
    "id": "buffer_power_band",
    "title": "M925: buffer power and energy in the 80-120 km/h band (battery power computed from logged V and I, sign-aware; how often / how much power / how much energy by speed zone, current threshold 0 / 5 / 10 A, rpm state and fuel state; strict episodes; one-sample alignment shift; unclassified accounting) and the strict 130+ km/h record beside the capped one; reproduction layers R1 (master B and D), R2 (highwayShare and highwayStates shares) and R3 (capped run) stop above 1 % or on a share difference: additive payload block bufferPowerBand (+ stamp); master columns, highwayShare and highwayStates unchanged",
    "cmd": [

@@ -1,0 +1,689 @@
+{
+ "milestone": "M969",
+ "spec": "analyses/M969_spec.md Rev 1",
+ "specSha256": "f4bc3c11e516cd0d20d64017519b00df7a9e8d642d8d88932415128e7dcb9d7e",
+ "provenance": {
+  "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+  "nDrivesMaster": 878,
+  "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db",
+  "codeSha256": {
+   "tools/steady_spread_records.py": "c3d0e248a22cbdd2ee8e442bd765ddd96d913bc5f1f1f97d29ee2cecafb6a94e",
+   "tools/cell_spread_support.py": "0721856f69e1bcfba06a7254226605c5aa8d00b6bf44e7103eb24b74d09b51df",
+   "tools/m949_spread.py": "2829b263cd893edc736450fe4d5fd45b514505a4a4db1f5f3029e4902443326a",
+   "tools/m969_splice.py": "d8e1ba40b7072e1a3f527e6c9af590ead3a93afc386ddce626743562a5606145",
+   "compute_summary_arrays.py": "be46f1cdbccaceebaa8ff35d81eeb0cd4b279ef5682b7d4ef1aa9160023cefdd",
+   "records_disclosure.py": "f2eaf2b0ce33660b50c9be961cf1bf47e667a60a2e7e3b8468980c960d4b5ae0"
+  },
+  "raw": "raw/ = sha256-verified originals (M366)"
+ },
+ "partA_netDrawFloor": {
+  "row": {
+   "metric": "Highest net battery draw (drives of at least 1 km)",
+   "value": "28.0 kWh/100km",
+   "drive": "Dec12 D3",
+   "note": "Highest net depletion per 100 km (uncorrected basis: the energy-balance closure term is not subtracted) among the 790 canonical-clean drives of at least 1 km on 161 days; the floor leaves out 72 shorter clean drives. The record depends on the distance floor, so it is not a stable property of the car. Holder by floor, in kWh/100km: above 0.5 km 32.0 (Nov23 D2, 0.6 km, 845 drives); at least 1 km 28.0 (Dec12 D3, 1.1 km, 790 drives); at least 2 km 17.3 (Jul25 D5, 2.0 km, 617 drives); at least 5 km 5.7 (Sep25 D2, 5.2 km, 286 drives). Runner-up on another day: 23.4 (Nov21 D2, 1.0 km). A sampled maximum: it carries counts, not an interval. Set on: urban · 1.1 km / 5 min · 20 km/h moving avg."
+  },
+  "column": "net_draw_per100km",
+  "basis": "uncorrected (the energy-balance closure term is not subtracted)",
+  "unit": "kWh/100km",
+  "declaredFloorKm": 1.0,
+  "population": "canonical-clean drives with a net-draw value",
+  "nPopulation": 862,
+  "byFloor": [
+   {
+    "floorKm": 0.5,
+    "op": ">",
+    "value": 32.02,
+    "file": "2026-11-23_08-02-40.csv",
+    "drive": "Nov23 D2",
+    "distanceKm": 0.6,
+    "nEligible": 845,
+    "nExcludedByFloor": 17,
+    "nDays": 161,
+    "runnerUpOtherDay": {
+     "value": 30.67,
+     "file": "2026-10-06_07-58-35.csv",
+     "drive": "Oct06 D2",
+     "distanceKm": 0.6,
+     "margin": 1.35
+    }
+   },
+   {
+    "floorKm": 1.0,
+    "op": ">=",
+    "value": 28.03,
+    "file": "2026-12-12_11-38-06.csv",
+    "drive": "Dec12 D3",
+    "distanceKm": 1.1,
+    "nEligible": 790,
+    "nExcludedByFloor": 72,
+    "nDays": 161,
+    "runnerUpOtherDay": {
+     "value": 23.37,
+     "file": "2026-11-21_12-05-35.csv",
+     "drive": "Nov21 D2",
+     "distanceKm": 1.0,
+     "margin": 4.66
+    }
+   },
+   {
+    "floorKm": 2.0,
+    "op": ">=",
+    "value": 17.28,
+    "file": "20260725_163749.csv",
+    "drive": "Jul25 D5",
+    "distanceKm": 2.0,
+    "nEligible": 617,
+    "nExcludedByFloor": 245,
+    "nDays": 159,
+    "runnerUpOtherDay": {
+     "value": 13.15,
+     "file": "2026-09-12_15-01-43.csv",
+     "drive": "Sep12 D6",
+     "distanceKm": 2.0,
+     "margin": 4.13
+    }
+   },
+   {
+    "floorKm": 5.0,
+    "op": ">=",
+    "value": 5.71,
+    "file": "2026-09-25_14-09-21.csv",
+    "drive": "Sep25 D2",
+    "distanceKm": 5.2,
+    "nEligible": 286,
+    "nExcludedByFloor": 576,
+    "nDays": 121,
+    "runnerUpOtherDay": {
+     "value": 3.8,
+     "file": "2026-11-27_14-53-08.csv",
+     "drive": "Nov27 D7",
+     "distanceKm": 5.9,
+     "margin": 1.91
+    }
+   }
+  ],
+  "dependsOnFloor": true,
+  "interval": null
+ },
+ "partB": "not run here: split off to M972 (spec Rev 1)",
+ "partC_cellSpread": {
+  "rule": {
+   "loadedAboveA": 50.0,
+   "vSkewMsMax": 100.0,
+   "iSkewMsMax": 500.0,
+   "adjacentCurrentWithinA": 5.0,
+   "floors": [
+    20,
+    50
+   ],
+   "percentile": "np.quantile, linear",
+   "seed": 42,
+   "resolutionMv": 1.0,
+   "population": "every logged drive, flagged ones included, as the legacy rows; the winner states its own flag"
+  },
+  "loadedPairs": {
+   "floor20": {
+    "nDrives": 631,
+    "nDays": 156,
+    "byCadence": {
+     "fast": 313,
+     "slow": 318
+    },
+    "p95": {
+     "value": 43.0,
+     "drive": "2026-11-28_15-25-13.csv",
+     "day": "2026-11-28",
+     "nLoaded": 51,
+     "nSteady": 18,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 42.8,
+      "drive": "2026-11-22_20-02-53.csv",
+      "day": "2026-11-22",
+      "marginMv": 0.2
+     },
+     "rankingResolved": false,
+     "nPairsUsed": 51,
+     "maxClock": "15:29:55",
+     "maxPairVSkewMs": 71.0,
+     "maxPairISkewMs": 155.0,
+     "maxPairCurrentA": -78.2,
+     "nEvents5": 11,
+     "nEvents10": 9,
+     "maxVSkewMs": 107.0,
+     "maxISkewMs": 179.0,
+     "nInverted": 0
+    },
+    "max": {
+     "value": 151.0,
+     "drive": "2026-11-28_15-25-13.csv",
+     "day": "2026-11-28",
+     "nLoaded": 51,
+     "nSteady": 18,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 147.0,
+      "drive": "20260723_113724.csv",
+      "day": "2026-07-23",
+      "marginMv": 4.0
+     },
+     "rankingResolved": true,
+     "nPairsUsed": 51,
+     "maxClock": "15:29:55",
+     "maxPairVSkewMs": 71.0,
+     "maxPairISkewMs": 155.0,
+     "maxPairCurrentA": -78.2,
+     "nEvents5": 11,
+     "nEvents10": 9,
+     "maxVSkewMs": 107.0,
+     "maxISkewMs": 179.0,
+     "nInverted": 0
+    }
+   },
+   "floor50": {
+    "nDrives": 332,
+    "nDays": 131,
+    "byCadence": {
+     "fast": 159,
+     "slow": 173
+    },
+    "p95": {
+     "value": 43.0,
+     "drive": "2026-11-28_15-25-13.csv",
+     "day": "2026-11-28",
+     "nLoaded": 51,
+     "nSteady": 18,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 42.0,
+      "drive": "2026-11-27_11-11-23.csv",
+      "day": "2026-11-27",
+      "marginMv": 1.0
+     },
+     "rankingResolved": true,
+     "nPairsUsed": 51,
+     "maxClock": "15:29:55",
+     "maxPairVSkewMs": 71.0,
+     "maxPairISkewMs": 155.0,
+     "maxPairCurrentA": -78.2,
+     "nEvents5": 11,
+     "nEvents10": 9,
+     "maxVSkewMs": 107.0,
+     "maxISkewMs": 179.0,
+     "nInverted": 0
+    },
+    "max": {
+     "value": 151.0,
+     "drive": "2026-11-28_15-25-13.csv",
+     "day": "2026-11-28",
+     "nLoaded": 51,
+     "nSteady": 18,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 147.0,
+      "drive": "20260723_113724.csv",
+      "day": "2026-07-23",
+      "marginMv": 4.0
+     },
+     "rankingResolved": true,
+     "nPairsUsed": 51,
+     "maxClock": "15:29:55",
+     "maxPairVSkewMs": 71.0,
+     "maxPairISkewMs": 155.0,
+     "maxPairCurrentA": -78.2,
+     "nEvents5": 11,
+     "nEvents10": 9,
+     "maxVSkewMs": 107.0,
+     "maxISkewMs": 179.0,
+     "nInverted": 0
+    }
+   }
+  },
+  "steadyPairs": {
+   "floor20": {
+    "nDrives": 272,
+    "nDays": 118,
+    "byCadence": {
+     "fast": 149,
+     "slow": 123
+    },
+    "p95": {
+     "value": 39.0,
+     "drive": "2026-12-03_09-19-35.csv",
+     "day": "2026-12-03",
+     "nLoaded": 73,
+     "nSteady": 26,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 36.35,
+      "drive": "2026-12-13_18-04-30.csv",
+      "day": "2026-12-13",
+      "marginMv": 2.65
+     },
+     "rankingResolved": true,
+     "nPairsUsed": 26,
+     "maxClock": "09:23:51",
+     "maxPairVSkewMs": 83.0,
+     "maxPairISkewMs": 167.0,
+     "maxPairCurrentA": -89.1,
+     "nEvents5": 15,
+     "nEvents10": 11,
+     "maxVSkewMs": 83.0,
+     "maxISkewMs": 167.0,
+     "nInverted": 0
+    },
+    "max": {
+     "value": 95.0,
+     "drive": "2026-11-26_20-08-10.csv",
+     "day": "2026-11-26",
+     "nLoaded": 375,
+     "nSteady": 141,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 90.0,
+      "drive": "20260725_140026.csv",
+      "day": "2026-07-25",
+      "marginMv": 5.0
+     },
+     "rankingResolved": true,
+     "nPairsUsed": 141,
+     "maxClock": "20:45:26",
+     "maxPairVSkewMs": 72.0,
+     "maxPairISkewMs": 145.0,
+     "maxPairCurrentA": -105.1,
+     "nEvents5": 49,
+     "nEvents10": 37,
+     "maxVSkewMs": 96.0,
+     "maxISkewMs": 173.0,
+     "nInverted": 1
+    }
+   },
+   "floor50": {
+    "nDrives": 141,
+    "nDays": 70,
+    "byCadence": {
+     "fast": 75,
+     "slow": 66
+    },
+    "p95": {
+     "value": 36.0,
+     "drive": "20260830_192834.csv",
+     "day": "2026-08-30",
+     "nLoaded": 143,
+     "nSteady": 68,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 34.3,
+      "drive": "2026-12-13_11-48-07.csv",
+      "day": "2026-12-13",
+      "marginMv": 1.7
+     },
+     "rankingResolved": true,
+     "nPairsUsed": 68,
+     "maxClock": "19:42:09",
+     "maxPairVSkewMs": 71.0,
+     "maxPairISkewMs": 71.0,
+     "maxPairCurrentA": -102.0,
+     "nEvents5": 8,
+     "nEvents10": 7,
+     "maxVSkewMs": 97.0,
+     "maxISkewMs": 97.0,
+     "nInverted": 0
+    },
+    "max": {
+     "value": 95.0,
+     "drive": "2026-11-26_20-08-10.csv",
+     "day": "2026-11-26",
+     "nLoaded": 375,
+     "nSteady": 141,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 90.0,
+      "drive": "20260725_140026.csv",
+      "day": "2026-07-25",
+      "marginMv": 5.0
+     },
+     "rankingResolved": true,
+     "nPairsUsed": 141,
+     "maxClock": "20:45:26",
+     "maxPairVSkewMs": 72.0,
+     "maxPairISkewMs": 145.0,
+     "maxPairCurrentA": -105.1,
+     "nEvents5": 49,
+     "nEvents10": 37,
+     "maxVSkewMs": 96.0,
+     "maxISkewMs": 173.0,
+     "nInverted": 1
+    }
+   }
+  },
+  "sameDrives": {
+   "floor20": {
+    "nDrives": 272,
+    "nDays": 118,
+    "byCadence": {
+     "fast": 149,
+     "slow": 123
+    },
+    "allLoaded": {
+     "p95": {
+      "value": 39.4,
+      "drive": "2026-12-03_09-19-35.csv",
+      "day": "2026-12-03",
+      "nLoaded": 73,
+      "nSteady": 26,
+      "cadence": "fast",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 37.5,
+       "drive": "2026-12-13_11-48-07.csv",
+       "day": "2026-12-13",
+       "marginMv": 1.9
+      },
+      "rankingResolved": true
+     },
+     "max": {
+      "value": 147.0,
+      "drive": "20260723_113724.csv",
+      "day": "2026-07-23",
+      "nLoaded": 821,
+      "nSteady": 230,
+      "cadence": "slow",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 142.0,
+       "drive": "2026-12-13_11-48-07.csv",
+       "day": "2026-12-13",
+       "marginMv": 5.0
+      },
+      "rankingResolved": true
+     }
+    },
+    "randomSubset": {
+     "p95": {
+      "value": 44.95,
+      "drive": "20260723_132356.csv",
+      "day": "2026-07-23",
+      "nLoaded": 77,
+      "nSteady": 32,
+      "cadence": "slow",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 42.7,
+       "drive": "20260802_153306.csv",
+       "day": "2026-08-02",
+       "marginMv": 2.25
+      },
+      "rankingResolved": true
+     },
+     "max": {
+      "value": 129.0,
+      "drive": "2026-12-13_11-48-07.csv",
+      "day": "2026-12-13",
+      "nLoaded": 336,
+      "nSteady": 115,
+      "cadence": "fast",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 115.0,
+       "drive": "2026-09-19_17-42-40.csv",
+       "day": "2026-09-19",
+       "marginMv": 14.0
+      },
+      "rankingResolved": true
+     }
+    },
+    "steady": {
+     "p95": {
+      "value": 39.0,
+      "drive": "2026-12-03_09-19-35.csv",
+      "day": "2026-12-03",
+      "nLoaded": 73,
+      "nSteady": 26,
+      "cadence": "fast",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 36.35,
+       "drive": "2026-12-13_18-04-30.csv",
+       "day": "2026-12-13",
+       "marginMv": 2.65
+      },
+      "rankingResolved": true
+     },
+     "max": {
+      "value": 95.0,
+      "drive": "2026-11-26_20-08-10.csv",
+      "day": "2026-11-26",
+      "nLoaded": 375,
+      "nSteady": 141,
+      "cadence": "fast",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 90.0,
+       "drive": "20260725_140026.csv",
+       "day": "2026-07-25",
+       "marginMv": 5.0
+      },
+      "rankingResolved": true
+     }
+    },
+    "steadyMaxEqualsAllPairsMax": false
+   },
+   "floor50": {
+    "nDrives": 141,
+    "nDays": 70,
+    "byCadence": {
+     "fast": 75,
+     "slow": 66
+    },
+    "allLoaded": {
+     "p95": {
+      "value": 37.5,
+      "drive": "2026-12-13_11-48-07.csv",
+      "day": "2026-12-13",
+      "nLoaded": 336,
+      "nSteady": 115,
+      "cadence": "fast",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 36.0,
+       "drive": "2026-11-29_15-19-50.csv",
+       "day": "2026-11-29",
+       "marginMv": 1.5
+      },
+      "rankingResolved": true
+     },
+     "max": {
+      "value": 147.0,
+      "drive": "20260723_113724.csv",
+      "day": "2026-07-23",
+      "nLoaded": 821,
+      "nSteady": 230,
+      "cadence": "slow",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 142.0,
+       "drive": "2026-12-13_11-48-07.csv",
+       "day": "2026-12-13",
+       "marginMv": 5.0
+      },
+      "rankingResolved": true
+     }
+    },
+    "randomSubset": {
+     "p95": {
+      "value": 39.0,
+      "drive": "2026-11-26_20-08-10.csv",
+      "day": "2026-11-26",
+      "nLoaded": 375,
+      "nSteady": 141,
+      "cadence": "fast",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 37.95,
+       "drive": "20260830_192834.csv",
+       "day": "2026-08-30",
+       "marginMv": 1.05
+      },
+      "rankingResolved": true
+     },
+     "max": {
+      "value": 129.0,
+      "drive": "2026-12-13_11-48-07.csv",
+      "day": "2026-12-13",
+      "nLoaded": 336,
+      "nSteady": 115,
+      "cadence": "fast",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 103.0,
+       "drive": "2026-11-15_19-25-52.csv",
+       "day": "2026-11-15",
+       "marginMv": 26.0
+      },
+      "rankingResolved": true
+     }
+    },
+    "steady": {
+     "p95": {
+      "value": 36.0,
+      "drive": "20260830_192834.csv",
+      "day": "2026-08-30",
+      "nLoaded": 143,
+      "nSteady": 68,
+      "cadence": "fast",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 34.3,
+       "drive": "2026-12-13_11-48-07.csv",
+       "day": "2026-12-13",
+       "marginMv": 1.7
+      },
+      "rankingResolved": true
+     },
+     "max": {
+      "value": 95.0,
+      "drive": "2026-11-26_20-08-10.csv",
+      "day": "2026-11-26",
+      "nLoaded": 375,
+      "nSteady": 141,
+      "cadence": "fast",
+      "canonicalClean": true,
+      "runnerUpOtherDay": {
+       "value": 90.0,
+       "drive": "20260725_140026.csv",
+       "day": "2026-07-25",
+       "marginMv": 5.0
+      },
+      "rankingResolved": true
+     }
+    },
+    "steadyMaxEqualsAllPairsMax": false
+   }
+  },
+  "sensitivityM949Rule": {
+   "rule": "tools/m949_spread.py steady rule unchanged (current step < 5 A across the bracket, current at the Vmin time within 5 A, Vmin within 1 s), restricted to |I| > 50 A",
+   "nMaskMismatch": 0,
+   "floor20": {
+    "nDrives": 275,
+    "nDays": 118,
+    "byCadence": {
+     "fast": 153,
+     "slow": 122
+    },
+    "p95": {
+     "value": 39.0,
+     "drive": "2026-12-03_09-19-35.csv",
+     "day": "2026-12-03",
+     "nLoaded": 73,
+     "nSteady": 26,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 38.05,
+      "drive": "2026-11-30_08-08-18.csv",
+      "day": "2026-11-30",
+      "marginMv": 0.95
+     },
+     "rankingResolved": false
+    },
+    "max": {
+     "value": 95.0,
+     "drive": "2026-11-26_20-08-10.csv",
+     "day": "2026-11-26",
+     "nLoaded": 375,
+     "nSteady": 144,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 90.0,
+      "drive": "20260725_140026.csv",
+      "day": "2026-07-25",
+      "marginMv": 5.0
+     },
+     "rankingResolved": true
+    }
+   },
+   "floor50": {
+    "nDrives": 140,
+    "nDays": 70,
+    "byCadence": {
+     "fast": 75,
+     "slow": 65
+    },
+    "p95": {
+     "value": 36.0,
+     "drive": "20260830_192834.csv",
+     "day": "2026-08-30",
+     "nLoaded": 143,
+     "nSteady": 62,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 34.8,
+      "drive": "2026-11-29_17-41-18.csv",
+      "day": "2026-11-29",
+      "marginMv": 1.2
+     },
+     "rankingResolved": true
+    },
+    "max": {
+     "value": 95.0,
+     "drive": "2026-11-26_20-08-10.csv",
+     "day": "2026-11-26",
+     "nLoaded": 375,
+     "nSteady": 144,
+     "cadence": "fast",
+     "canonicalClean": true,
+     "runnerUpOtherDay": {
+      "value": 90.0,
+      "drive": "20260725_140026.csv",
+      "day": "2026-07-25",
+      "marginMv": 5.0
+     },
+     "rankingResolved": true
+    }
+   }
+  },
+  "limits": [
+   "sampled extrema: counts and a runner-up on another day, no interval",
+   "with 20 pairs the p95 lies between the second-highest and the highest pair, so it is close to the maximum",
+   "the random subset is one seeded draw per drive",
+   "a steady-current pair lowers the timing contribution to the spread, it does not remove it; no cause is identified",
+   "the p95 record over loaded pairs reproduces the M924 record"
+  ]
+ },
+ "methodFlags": {
+  "interval": "none: sampled extrema",
+  "randomSubset": "one seeded draw per drive (seed 42)"
+ }
+}

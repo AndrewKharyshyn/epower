@@ -11171,6 +11171,109 @@
    }
   },
   {
+   "metric": "Highest net battery draw (drives of at least 1 km)",
+   "value": "28.0 kWh/100km",
+   "drive": "Dec12 D3",
+   "note": "Highest net depletion per 100 km (uncorrected basis: the energy-balance closure term is not subtracted) among the 790 canonical-clean drives of at least 1 km with a net-draw value on 161 days; the floor leaves out 72 shorter clean drives. The record depends on the distance floor, so it is not a stable property of the car. Holder by floor, in kWh/100km: above 0.5 km 32.0 (Nov23 D2, 0.6 km, 845 drives); at least 1 km 28.0 (Dec12 D3, 1.1 km, 790 drives); at least 2 km 17.3 (Jul25 D5, 2.0 km, 617 drives); at least 5 km 5.7 (Sep25 D2, 5.2 km, 286 drives). Runner-up on another day: 23.4 (Nov21 D2, 1.0 km). A sampled maximum: it carries counts, not an interval. Set on: urban · 1.1 km / 5 min · 20 km/h moving avg.",
+   "distanceFloor": {
+    "column": "net_draw_per100km",
+    "basis": "uncorrected (the energy-balance closure term is not subtracted)",
+    "unit": "kWh/100km",
+    "declaredFloorKm": 1.0,
+    "population": "canonical-clean drives with a net-draw value",
+    "nPopulation": 862,
+    "byFloor": [
+     {
+      "floorKm": 0.5,
+      "op": ">",
+      "value": 32.02,
+      "file": "2026-11-23_08-02-40.csv",
+      "drive": "Nov23 D2",
+      "distanceKm": 0.6,
+      "nEligible": 845,
+      "nExcludedByFloor": 17,
+      "nDays": 161,
+      "runnerUpOtherDay": {
+       "value": 30.67,
+       "file": "2026-10-06_07-58-35.csv",
+       "drive": "Oct06 D2",
+       "distanceKm": 0.6,
+       "margin": 1.35
+      }
+     },
+     {
+      "floorKm": 1.0,
+      "op": ">=",
+      "value": 28.03,
+      "file": "2026-12-12_11-38-06.csv",
+      "drive": "Dec12 D3",
+      "distanceKm": 1.1,
+      "nEligible": 790,
+      "nExcludedByFloor": 72,
+      "nDays": 161,
+      "runnerUpOtherDay": {
+       "value": 23.37,
+       "file": "2026-11-21_12-05-35.csv",
+       "drive": "Nov21 D2",
+       "distanceKm": 1.0,
+       "margin": 4.66
+      }
+     },
+     {
+      "floorKm": 2.0,
+      "op": ">=",
+      "value": 17.28,
+      "file": "20260725_163749.csv",
+      "drive": "Jul25 D5",
+      "distanceKm": 2.0,
+      "nEligible": 617,
+      "nExcludedByFloor": 245,
+      "nDays": 159,
+      "runnerUpOtherDay": {
+       "value": 13.15,
+       "file": "2026-09-12_15-01-43.csv",
+       "drive": "Sep12 D6",
+       "distanceKm": 2.0,
+       "margin": 4.13
+      }
+     },
+     {
+      "floorKm": 5.0,
+      "op": ">=",
+      "value": 5.71,
+      "file": "2026-09-25_14-09-21.csv",
+      "drive": "Sep25 D2",
+      "distanceKm": 5.2,
+      "nEligible": 286,
+      "nExcludedByFloor": 576,
+      "nDays": 121,
+      "runnerUpOtherDay": {
+       "value": 3.8,
+       "file": "2026-11-27_14-53-08.csv",
+       "drive": "Nov27 D7",
+       "distanceKm": 5.9,
+       "margin": 1.91
+      }
+     }
+    ],
+    "dependsOnFloor": true,
+    "interval": null
+   },
+   "disclosure": {
+    "eligibilityRule": "canonical-clean drives with a net-draw value and distance_km >= 1 km; no plausibility cap applied",
+    "excludedByCap": 0,
+    "column": "net_draw_per100km",
+    "minDistanceKm": 1.0,
+    "nEligible": 790,
+    "excludedByDistanceFloor": 72,
+    "dependsOnFloor": true,
+    "winnerValidity": "canonical_clean",
+    "winnerFiles": [
+     "2026-12-12_11-38-06.csv"
+    ]
+   }
+  },
+  {
    "metric": "Maximum SoC",
    "value": "88.0%",
    "drive": "Jul19 D1",

@@ -191,6 +191,11 @@ def apply(arr, dm):
                     if isinstance(r.get("note"), str) and SOC_NOTE_OLD in r["note"]:      # idempotent migration of the payload text (the builder text carries the new wording)
                         r["note"] = r["note"].replace(SOC_NOTE_OLD, SOC_NOTE_NEW)
                 break
+        if disc is None and isinstance(r.get("distanceFloor"), dict):          # M969: a declared distance floor; the counts come from the builder's block
+            F = r["distanceFloor"]
+            P = next(x for x in F["byFloor"] if x["floorKm"] == F["declaredFloorKm"])
+            disc = {"eligibilityRule": f"{F['population']} and distance_km >= {F['declaredFloorKm']:g} km; no plausibility cap applied", "excludedByCap": 0, "column": F["column"],
+                    "minDistanceKm": F["declaredFloorKm"], "nEligible": P["nEligible"], "excludedByDistanceFloor": P["nExcludedByFloor"], "dependsOnFloor": F["dependsOnFloor"]}
         if disc is None:
             disc = {"eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap "
                                        "applied (or cap not exceeded)", "excludedByCap": 0}
