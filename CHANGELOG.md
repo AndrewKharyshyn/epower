@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M973 (2026-12-25): Cold-start callout: the engine-on share ratio is stated with its interval
+
+**Rationale.** Left over from M954: the callout said more often even where the interval includes 1, and ranked two associations. Director wording applied (analyses/M973_spec.md).
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director wording review (revise: two residual strings, applied). No numeric change, so no blind audit. Semantic gate 0 failed; language_gate rules M973. Locally: dashboard JS tests and related Python tests pass; the full local list and release check were left to CI (owner decision 2026-12-25, this milestone).
+
+**Delta.** Cold-start callout: engine-on share during warm-up as a multiple of the warm-engine share with its CI, plus 'not established' when the interval includes 1; 'the larger of the two associations', 'only' and 'runs the ICE more when cold' removed. Payload note strings only.
+
+**Limits.** attenuationDistance.ci95Km still bootstraps unweighted day means while its point is sample-pooled (open).
+
+**Files.** `xtrail_summary.jsx`, `compute_summary_arrays.py`, `summary_arrays.json`, `language_gate.py`, `docs/open_items.md`, `xtrail_dashboard.html`.
+
+
 ## M969 (2026-12-25): Records: a distance floor for the highest net draw, and cell spread over steady-current pairs
 
 **Rationale.** Self-audit record findings (analyses/M969_spec.md Rev 1): an extreme over a 0.3 km drive and over three loaded pairs was set by the small support. Additive rows; nothing replaced.

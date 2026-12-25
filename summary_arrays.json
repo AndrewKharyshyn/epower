@@ -88604,7 +88604,7 @@
     1.908,
     2.632
    ],
-   "note": "Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. The series-hybrid runs the ICE more when cold; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism."
+   "note": "Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. The ratio is read with its interval; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism."
   },
   "idle": {
    "speedMaxKmh": 3,
@@ -88614,7 +88614,7 @@
    "nWarmup": 33743,
    "nWarm": 18952
   },
-  "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-12-13, 92 days, 234 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
+  "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-12-13, 92 days, 234 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
   "continuousCovariateModel": {
    "nSamples": 88197,
    "nDays": 73,
@@ -668785,7 +668785,7 @@
         1.908,
         2.632
        ],
-       "note": "Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. The series-hybrid runs the ICE more when cold; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism."
+       "note": "Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. The ratio is read with its interval; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism."
       },
       "idle": {
        "speedMaxKmh": 3,
@@ -668795,7 +668795,7 @@
        "nWarmup": 33743,
        "nWarm": 18952
       },
-      "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-12-13, 92 days, 234 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
+      "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-12-13, 92 days, 234 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
       "continuousCovariateModel": {
        "nSamples": 88197,
        "nDays": 73,
@@ -669055,7 +669055,7 @@
         2.106,
         2.876
        ],
-       "note": "Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. The series-hybrid runs the ICE more when cold; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism."
+       "note": "Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. The ratio is read with its interval; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism."
       },
       "idle": {
        "speedMaxKmh": 3,
@@ -669065,7 +669065,7 @@
        "nWarmup": 7558,
        "nWarm": 12411
       },
-      "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-10-10, 42 days, 95 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
+      "methodology": "Fuel-accumulator subset (2026-08-12 to 2026-10-10, 42 days, 95 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
       "continuousCovariateModel": {
        "nSamples": 32361,
        "nDays": 42,
@@ -669343,7 +669343,7 @@
         2.734,
         5.083
        ],
-       "note": "Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. The series-hybrid runs the ICE more when cold; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism."
+       "note": "Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. The ratio is read with its interval; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism."
       },
       "idle": {
        "speedMaxKmh": 3,
@@ -669353,7 +669353,7 @@
        "nWarmup": 7960,
        "nWarm": 4359
       },
-      "methodology": "Fuel-accumulator subset (2026-09-03 to 2026-11-18, 35 days, 58 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
+      "methodology": "Fuel-accumulator subset (2026-09-03 to 2026-11-18, 35 days, 58 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
       "continuousCovariateModel": {
        "nSamples": 37532,
        "nDays": 35,
@@ -669613,7 +669613,7 @@
         0.92,
         1.644
        ],
-       "note": "Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. The series-hybrid runs the ICE more when cold; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism."
+       "note": "Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. The ratio is read with its interval; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism."
       },
       "idle": {
        "speedMaxKmh": 3,
@@ -669623,7 +669623,7 @@
        "nWarmup": 18225,
        "nWarm": 2182
       },
-      "methodology": "Fuel-accumulator subset (2026-10-01 to 2026-12-13, 33 days, 81 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
+      "methodology": "Fuel-accumulator subset (2026-10-01 to 2026-12-13, 33 days, 81 cold-start drives; Module H fuel channel). Cold-start drives: coolant start <60 C reaching >=70 C, carrying the used-fuel accumulator. 1 Hz grid (generous ffill for the ~0.25 Hz coolant multiplex group). Four views: (1) tripLevel naive warm-up-window vs warm-window L/100km (regime- and SoC-confounded, disclosed); (2) combustionPenalty = fuel per engine-on second at matched RPMxload (a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, 4000 draws); (3) dutyCycle = engine-on fraction at matched road speed (a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled); (4) idle fuel/hour at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, not a complete winter, urban-dominated. Emissions NOT instrumented; no generator-efficiency/CAP used. Single vehicle / ~single driver -- descriptive.",
       "continuousCovariateModel": {
        "nSamples": 18304,
        "nDays": 14,
