@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M959: pins re-pinned (chart display corrections); old pins reproduced from the origin/main build.
 // M958: pins re-pinned (dash-odometer comparison replaced the app-counter share); old pins reproduced from the origin/main build.
 // M956: pins re-pinned after the text-consistency wording changes (analyses/M956_spec.md); old pins reproduced from the origin/main build.
 // M955: conclusions pins re-pinned after the clean-room rebuild sentence stopped printing an empty column list (found by gate M955 R4); old pins reproduced from the origin/main build.
@@ -37,14 +38,14 @@ const PIN_OTHER = {
   "compare": "5a3c16685736fb1f9a06f6045e6b247c2401f48cd79853f1a0bbb1c6cfdba886"
  },
  "charts": {
-  "all": "c81dc71b72ac81c1948a33b6dc2f27b50ae63f5562563dc40f446376489a257c",
-  "warm": "ba24b88b2f942945966cf35468725066807b673552f0c83383bacb8b033c8496",
-  "shoulder": "bbd541b9ba7e990167f0ad5a23d604114599f70e4940e698f58c663d471f3963",
-  "cold": "43c24f02e3ebab180b1cb3e5cd6be637de89827af872ca25c568f05d82b8220f",
+  "all": "dd0cdcb97597537c6393985f8c9519a1d5ddadc95e14f3dd17e0e569c44ac4cb",
+  "warm": "8d764987d2ef57d677ad928426049e1464b72504e10d0d981d5683a62afc2ddb",
+  "shoulder": "50dd0408db9714e2e641fc91916a70c9536e59d2347687573e25ba7fe9a0378b",
+  "cold": "cc833a8c36e9129dd23e609bd6791e6dc88b14b8d2e65a4429790dee59b115b1",
   "compare": "8b968bc116862556001dad25cac900bef8ef94282b76ffbe47f5650973ee55a6"
  },
  "fuel": {
-  "all": "0e4237832c4e759986f663e2a8fd0d109dc16399f7e83a0ee97b351aac606989",
+  "all": "bbc021aefebd9b77bee6782e550ea477bea178fcf24daa6b2b66257cf80ca790",
   "warm": "8f754118363aad7d2577cc2e80768663a6d660c5a514ef202737e330065ad60d",
   "shoulder": "fca6d0b41eabba56e71ad02684555b892cfb2c350fb7658756762c181f98028c",
   "cold": "09102ed3e9d0c4ac2e60358c657a4c507ba39fd49f327c7a383e1bdcf8ba779a",

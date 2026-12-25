@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M959: pins re-pinned (chart display corrections); old pins reproduced from the origin/main build.
 // M958: pins re-pinned (dash-odometer comparison replaced the app-counter share); old pins reproduced from the origin/main build.
 // M956: pins re-pinned after the text-consistency wording changes (analyses/M956_spec.md); old pins reproduced from the origin/main build.
 // M954: fuel pin re-pinned after the two cold-start intervals were corrected (analyses/M954_spec.md); the old pin was reproduced from the origin/main build and only those interval numbers differ.
@@ -35,8 +36,8 @@ const PIN_COMBINED = {
  "compare": "706d00bfc01d5d198a8cc800c218cf11a7014bc048b821786a9d0f5caecfcac8"
 };
 const PIN_OTHER = {
- "charts": "cf8e24ba277c59b9fe4411c2a0663f386f19ee000187ef1e8321650313fc1d6b",
- "fuel": "f39c9560a6834ea2bec1a354e41470b896da114578c33b111be685715a15d794",
+ "charts": "a93a292cb07e5bcd5f3571f5e8f01cddeed94fdd0cf00541631cb671387b4e59",
+ "fuel": "ec3985a6d054eb36949e261494437839282f83b5c03580041872e36a0223c94c",
  "highway vs city": "5b2456de4ff17dd33dd71c114a5468deddcf94fc49e274b71e44ecda4b814606",
  "thermal": "686f74d4dd951fc5b5e4a8e1b445f7e746f9d6b5830ad97f29bff65db1627a0e",
  "records": "e1a7e38d1928d1f43f4f25f367d7c1ce6ef84ce4bdb9e0db6b429aaebb2d557b",

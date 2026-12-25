@@ -1865,7 +1865,7 @@ function EngineCyclingChart() {
           const D=_est, urb=D.find(x=>x.label==="Urban"), hw=D.find(x=>x.label==="Highway");
           const uv=urb&&(typeof urb.median==="number"?urb.median:urb.avg), hv=hw&&(typeof hw.median==="number"?hw.median:hw.avg), kind=(urb&&typeof urb.median==="number")?"median per-drive rate":"per-drive mean";
           return (urb&&hw&&hv>0) ? `${urb.label} (${uv}/100km) has ${(uv/hv).toFixed(1)}× the ${kind} of ${hw.label.toLowerCase()} (${hv}/100km) (drive-weighted, descriptive, no CI)` : "Shorter, lower-speed drives show more engine-start onsets per km than highway drives";
-        })()} — an observed association across drive classes; the mechanism is not identified here.{" "}
+        })()} — an observed association across drive classes; the mechanism is not identified here. Detected start counts depend on how often the logger samples RPM, so rates from drives logged at different cadences are not directly comparable.{" "}
         <strong style={{color:"#0f172a"}}>ON Duration</strong> shows the length of detector-defined ON runs on a log scale (descriptive). {(()=>{
           const D=_eod||[], u=D.find(x=>x.label==="Urban"), h=D.find(x=>x.label==="Highway");
           if(!u||!h) return "";
@@ -4738,6 +4738,7 @@ function CRateRiskMap() {
    engine-coolant <= 50°C), pooled per condition class into a median + IQR band
    over 0–8 km from the cold anchor. All values bind to S.warmupCurve — no
    synthetic model curves, no hand-typed ambient table. */
+const WARMUP_POINTS_BELOW = 10;   // M959: the project cohort floor (drives)
 function WarmupCurve() {
   const [hover, setHover] = useState(null);
   const _coh=useCohort();
@@ -4776,6 +4777,7 @@ function WarmupCurve() {
     return up.concat(lo).join(" ");
   };
   const line = pts => pts.map(p=>`${PL+xS(p.km)},${PT+yS(p.med)}`).join(" ");
+  const sparse = d => !!d && d.nDrives < WARMUP_POINTS_BELOW;   // M959: under the cohort floor a class is drawn as points: no line, band or crossing distance
   // M435 (audit F17): beyond the distance where fewer than 10 drives or 5 days still contribute, the curve averages only the drives still running: drawn de-emphasised
   const _cs = S.thermalSupportLedger?.timeToThreshold?.curveSupport?.[_coh] || {};
   const endKm = k => (_cs[k] && _cs[k].supportEndsKm != null) ? _cs[k].supportEndsKm : null;
@@ -4802,11 +4804,11 @@ function WarmupCurve() {
           </g>
         ))}
         {/* IQR bands (drawn first, behind) */}
-        {series.map(s=>(
+        {series.filter(s=>!sparse(s.d)).map(s=>(
           <polygon key={s.key+"-band"} points={band(s.d.points)} fill={s.color} opacity={0.10}/>
         ))}
         {/* per-class median crossing markers */}
-        {series.map((s,si)=> s.d.crossKm!=null && (
+        {series.map((s,si)=> !sparse(s.d) && s.d.crossKm!=null && (
           <g key={s.key+"-x"}>
             <line x1={PL+xS(s.d.crossKm)} y1={PT+yS(op)} x2={PL+xS(s.d.crossKm)} y2={PT+ph}
                   stroke={s.color} strokeWidth={1.2} strokeDasharray="3 2" opacity={0.7}/>
@@ -4819,8 +4821,8 @@ function WarmupCurve() {
         {/* median lines + points */}
         {series.map(s=>(
           <g key={s.key}>
-            <polyline points={line(solidPts(s))} fill="none" stroke={s.color} strokeWidth={2.4}/>
-            {tailPts(s).length>1 && <polyline points={line(tailPts(s))} fill="none" stroke={s.color} strokeWidth={1.4} strokeDasharray="3 3" opacity={0.4}/>}
+            {sparse(s.d) ? s.d.points.map(p=><circle key={p.km} data-warmup-point={s.key} cx={PL+xS(p.km)} cy={PT+yS(p.med)} r={2.8} fill={s.color}/>) : <polyline points={line(solidPts(s))} fill="none" stroke={s.color} strokeWidth={2.4}/>}
+            {!sparse(s.d) && tailPts(s).length>1 && <polyline points={line(tailPts(s))} fill="none" stroke={s.color} strokeWidth={1.4} strokeDasharray="3 3" opacity={0.4}/>}
             {s.d.points.map((p,i)=>{
               const cx=PL+xS(p.km), cy=PT+yS(p.med), isH=hover&&hover.k===s.key&&hover.i===i;
               return (
@@ -4846,7 +4848,7 @@ function WarmupCurve() {
       </svg>
       <div style={{display:"flex",gap:14,marginTop:6,fontSize:9,flexWrap:"wrap",alignItems:"center"}}>
         {series.map(s=>(
-          <span key={s.key} style={{color:s.color,fontWeight:600}}>&#9679; {s.label} (n={s.d.nDrives})</span>
+          <span key={s.key} style={{color:s.color,fontWeight:600}}>&#9679; {s.label} (n={s.d.nDrives}{sparse(s.d)?", points only":""})</span>
         ))}
         <span style={{color:"#64748b"}}>line = median &#183; shaded = p25&#8211;p75 across drives</span>
         {/* M86: generalized over all four classes (was hand-typed for
@@ -4881,11 +4883,12 @@ function WarmupCurve() {
           const hwy=series.find(s=>s.key==="highway")?.d;
           const mhwy=series.find(s=>s.key==="mixed_highway")?.d;
           if (!cty || cty.crossKm==null) return null;
-          if (hwy && hwy.crossKm!=null) {
+          if (hwy && hwy.crossKm!=null && !sparse(hwy)) {
             return (
               <span> Sustained highway load reaches the {op}&#176;C thermostat point by <strong style={{color:"#22c55e"}}>~{hwy.crossKm} km</strong> vs <strong style={{color:"#ef4444"}}>~{cty.crossKm} km</strong> for stop-go urban driving, where engine-off EV intervals pause the rise. Both settle onto the same ~83&#8211;85&#176;C regulated plateau.</span>
             );
           }
+          if (hwy && sparse(hwy)) return <span> The highway class has only {hwy.nDrives} cold-start drives and is drawn as points; no highway warm-up distance is compared.</span>;
           if (mhwy && mhwy.crossKm!=null) {
             return (
               <span> The standalone highway class has <strong>no cold-start representation</strong> — none of its drives begin from a cold engine (highway legs in this corpus never open a session, they extend one already underway) — so no highway warm-up line can be drawn. The closest available comparison is mixed-highway vs. stop-go urban: mixed-highway reaches {op}&#176;C by <strong style={{color:"#3b82f6"}}>~{mhwy.crossKm} km</strong> vs <strong style={{color:"#ef4444"}}>~{cty.crossKm} km</strong> for urban, where engine-off EV intervals pause the rise. Both settle onto the same ~83&#8211;85&#176;C regulated plateau.</span>
@@ -4895,10 +4898,10 @@ function WarmupCurve() {
         })()}
         {_h80 && (
           <div style={{marginTop:6,fontSize:9,color:"#64748b"}}>
-            Reaching {op}&#176;C (M173, all cold+warm drives, native drive-type class): urban {_h80.urban||"\u2014"}; mixed {_h80.mixed||"\u2014"}; mixed highway {_h80.mixed_highway||"\u2014"}; highway {_h80.highway||"\u2014"}.
+            Reaching {op}&#176;C (M173, all cold+warm drives, native drive-type class; a different and larger drive set than the curves above, not a comparison with them): urban {_h80.urban||"\u2014"}; mixed {_h80.mixed||"\u2014"}; mixed highway {_h80.mixed_highway||"\u2014"}; highway {_h80.highway||"\u2014"}.
           </div>
         )}
-        <div style={{marginTop:4,fontSize:9,color:"#94a3b8"}}>Distance-from-start is speed-integrated on the 1 Hz grid; each class point requires &#8805;{wc.minN} drives. Recorded sub-zero starts: {subZeroStarts().n} on {subZeroStarts().days} {subZeroStarts().days===1?"day":"days"}; the coldest observed anchor is ~{Math.min(...series.map(s=>s.d.points[0].med))}&#176;C.</div>
+        <div style={{marginTop:4,fontSize:9,color:"#94a3b8"}}>Distance-from-start is speed-integrated on the 1 Hz grid; each class point requires &#8805;{wc.minN} drives; classes under the {WARMUP_POINTS_BELOW}-drive floor are drawn as points only. Recorded sub-zero starts: {subZeroStarts().n} on {subZeroStarts().days} {subZeroStarts().days===1?"day":"days"}; the lowest class median at distance 0 is ~{Math.min(...series.map(s=>s.d.points[0].med))}&#176;C.</div>
       </div>
     </div>
   );
@@ -10899,13 +10902,14 @@ function BoxWhisker({ row, xLabel, ariaLabel }) {
   );
 }
 const _MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const WINDOW_KM_FLOOR = 100;   // M959: a 14-day window under this distance gets its bar but no consumption point
 function WindowSeries({ F }) {
   const T = F.trend, step = T.primaryWindowDays * 86400000;
   const win = T.windows14, t0 = Date.parse(win[0].start), t1 = Date.parse(win[win.length - 1].start);
   const slots = []; for (let t = t0; t <= t1 + 1; t += step) { const iso = new Date(t).toISOString().slice(0, 10); slots.push({ iso, w: win.find(x => x.start === iso) || null }); }
   const W = 560, PL = 52, PR = 12, PT = 22, H1 = 150, GAP = 14, H2 = 64, H = PT + H1 + GAP + H2 + 40;
   const pw = W - PL - PR, sw = pw / slots.length;
-  const ci = slots.filter(s => s.w).flatMap(s => s.w.pooledL100.ci95 || [s.w.pooledL100.est]);
+  const ci = slots.filter(s => s.w && s.w.km >= WINDOW_KM_FLOOR).flatMap(s => s.w.pooledL100.ci95 || [s.w.pooledL100.est]);
   const lo = Math.floor(Math.min(...ci)) - 0.5, hi = Math.ceil(Math.max(...ci)) + 0.5;
   const ty = v => PT + H1 - ((v - lo) / ((hi - lo) || 1)) * H1;
   const kmMax = Math.max(...slots.filter(s => s.w).map(s => s.w.km));
@@ -10918,9 +10922,11 @@ function WindowSeries({ F }) {
       <text x={12} y={PT + H1 / 2} textAnchor="middle" fontSize={11} fill="#334155" transform={`rotate(-90 12 ${PT + H1 / 2})`}>L/100 km</text>
       {slots.map((s, i) => s.w ? (
         <g key={s.iso} data-window-point={s.iso}>
-          {s.w.pooledL100.ci95 && <g><line x1={cx(i)} y1={ty(s.w.pooledL100.ci95[0])} x2={cx(i)} y2={ty(s.w.pooledL100.ci95[1])} stroke="#2563eb" strokeWidth={1.6} /><line x1={cx(i) - 5} y1={ty(s.w.pooledL100.ci95[0])} x2={cx(i) + 5} y2={ty(s.w.pooledL100.ci95[0])} stroke="#2563eb" strokeWidth={1.4} /><line x1={cx(i) - 5} y1={ty(s.w.pooledL100.ci95[1])} x2={cx(i) + 5} y2={ty(s.w.pooledL100.ci95[1])} stroke="#2563eb" strokeWidth={1.4} /></g>}
+          {s.w.km >= WINDOW_KM_FLOOR ? <g>
+            {s.w.pooledL100.ci95 && <g><line x1={cx(i)} y1={ty(s.w.pooledL100.ci95[0])} x2={cx(i)} y2={ty(s.w.pooledL100.ci95[1])} stroke="#2563eb" strokeWidth={1.6} /><line x1={cx(i) - 5} y1={ty(s.w.pooledL100.ci95[0])} x2={cx(i) + 5} y2={ty(s.w.pooledL100.ci95[0])} stroke="#2563eb" strokeWidth={1.4} /><line x1={cx(i) - 5} y1={ty(s.w.pooledL100.ci95[1])} x2={cx(i) + 5} y2={ty(s.w.pooledL100.ci95[1])} stroke="#2563eb" strokeWidth={1.4} /></g>}
           <circle cx={cx(i)} cy={ty(s.w.pooledL100.est)} r={2.6} fill="#2563eb" />
           <text x={cx(i)} y={ty(s.w.pooledL100.ci95 ? s.w.pooledL100.ci95[1] : s.w.pooledL100.est) - 6} textAnchor="middle" fontSize={9} fontWeight={600} fill="#0f172a">{s.w.pooledL100.est.toFixed(1)}</text>
+          </g> : <text data-window-floor={s.iso} x={cx(i)} y={PT + H1 / 2} textAnchor="middle" fontSize={9} fill="#94a3b8">under {WINDOW_KM_FLOOR} km</text>}
           <rect x={cx(i) - sw * 0.28} y={PT + H1 + GAP + H2 - (s.w.km / kmMax) * H2} width={sw * 0.56} height={(s.w.km / kmMax) * H2} fill="#94a3b8" opacity={0.55} />
           <text x={cx(i)} y={PT + H1 + GAP + H2 - (s.w.km / kmMax) * H2 - 3} textAnchor="middle" fontSize={8.5} fill="#475569">{Math.round(s.w.km)}</text>
           <text x={cx(i)} y={PT + H1 + GAP + H2 + 26} textAnchor="middle" fontSize={8.5} fill="#64748b">{Math.round(100 * s.w.shareKmInTripsUnder5km)}% (s)</text>
@@ -10929,7 +10935,7 @@ function WindowSeries({ F }) {
         <g key={s.iso} data-window-empty={s.iso}><rect x={cx(i) - sw * 0.35} y={PT} width={sw * 0.7} height={H1} fill="none" stroke="#cbd5e1" strokeDasharray="3 3" /><text x={cx(i)} y={PT + H1 / 2} textAnchor="middle" fontSize={10.5} fill="#94a3b8">no fuel-logged trips</text></g>
       ))}
       {slots.map((s, i) => <text key={"l" + s.iso} x={cx(i)} y={PT + H1 + GAP + H2 + 14} textAnchor="middle" fontSize={11} fill="#334155">{lab(s.iso)}</text>)}
-      <text x={PL} y={PT + H1 + GAP + 8} fontSize={9.5} fill="#64748b">bars: kilometres driven in the window (km)</text>
+      <text x={PL} y={PT + H1 + GAP + 8} fontSize={9.5} fill="#64748b">bars: kilometres driven in the window (km); no point under {WINDOW_KM_FLOOR} km</text>
       <text x={W - PR} y={H - 2} textAnchor="end" fontSize={9.5} fill="#64748b">(s) row: % of the window's kilometres driven in short trips, i.e. trips under 5 km</text>
     </svg>
   );
@@ -10965,7 +10971,7 @@ function FuelDistributionTrend(){
   const path=pts=>pts.map((p,i)=>`${i?"L":"M"}${fx(p.x).toFixed(1)} ${fy(p.y).toFixed(1)}`).join(" ");
   const series=coh==="compare"?fxPanels("compare",prim).flatMap(p=>[{k:p.key+"t",lab:p.label+" trip-weighted",col:p.col,dash:p.key==="shoulder"?"6 3":"",pts:fxEcdf(p.trips,false)},{k:p.key+"d",lab:p.label+" distance-weighted",col:p.col,dash:"1.5 2",pts:fxEcdf(p.trips,true)}])
     :fxPanels(coh,prim).flatMap(p=>[{k:"t",lab:"trip-weighted",col:"#2563eb",dash:"",pts:fxEcdf(p.trips,false)},{k:"d",lab:"distance-weighted",col:"#dc2626",dash:"",pts:fxEcdf(p.trips,true)}]);
-  const win=F.trend.windows14, ovl=F.trend.windows14.every(a=>F.trend.windows14.every(b=>!a.pooledL100.ci95||!b.pooledL100.ci95||(a.pooledL100.ci95[0]<=b.pooledL100.ci95[1]&&b.pooledL100.ci95[0]<=a.pooledL100.ci95[1]))), ws=Math.max(...win.map(x=>x.pooledL100.ci95?x.pooledL100.ci95[1]:x.pooledL100.est))*1.1;
+  const win=F.trend.windows14, ovl=F.trend.windows14.every(a=>F.trend.windows14.every(b=>!a.pooledL100.ci95||!b.pooledL100.ci95||(a.pooledL100.ci95[0]<=b.pooledL100.ci95[1]&&b.pooledL100.ci95[0]<=a.pooledL100.ci95[1]))), shown=win.filter(x=>x.km>=WINDOW_KM_FLOOR), ws=Math.max(...shown.map(x=>x.pooledL100.ci95?x.pooledL100.ci95[1]:x.pooledL100.est))*1.1;
   const tx=i=>m.l+(i+0.5)/win.length*(w-m.l-m.r), ty=v=>h-m.b-v/ws*(h-m.t-m.b);
   return <FxCohortGate coh={coh} chart="Consumption distribution and chronological trend"><div data-fuel-distribution="1">
     <FxScopeNote coh={coh}/>
@@ -10985,8 +10991,8 @@ function FuelDistributionTrend(){
         <svg width="100%" viewBox={`0 0 ${w} ${h}`} style={{overflow:"visible"}} data-fx-trend="1">
           <rect x={m.l} y={m.t} width={w-m.l-m.r} height={h-m.t-m.b} fill="#fafafa" stroke="#e2e8f0"/>
           {[0,Math.round(ws/2*10)/10,Math.round(ws*10)/10].map(v=><text key={v} x={m.l-5} y={ty(v)+3} fontSize={8} textAnchor="end" fill="#64748b">{v}</text>)}
-          {win.map((x,i)=><g key={x.start}>{x.pooledL100.ci95&&<line x1={tx(i)} x2={tx(i)} y1={ty(x.pooledL100.ci95[0])} y2={ty(x.pooledL100.ci95[1])} stroke="#64748b"/>}
-            <circle cx={tx(i)} cy={ty(x.pooledL100.est)} r={3.2} fill="#2563eb"/><text x={tx(i)} y={h-m.b+12} fontSize={7.5} textAnchor="middle" fill="#64748b">{x.start.slice(5)}</text></g>)}
+          {win.map((x,i)=><g key={x.start}>{x.km>=WINDOW_KM_FLOOR&&x.pooledL100.ci95&&<line x1={tx(i)} x2={tx(i)} y1={ty(x.pooledL100.ci95[0])} y2={ty(x.pooledL100.ci95[1])} stroke="#64748b"/>}
+            {x.km>=WINDOW_KM_FLOOR&&<circle cx={tx(i)} cy={ty(x.pooledL100.est)} r={3.2} fill="#2563eb"/>}<text x={tx(i)} y={h-m.b+12} fontSize={7.5} textAnchor="middle" fill="#64748b">{x.start.slice(5)}</text></g>)}
           <text x={9} y={(h-m.b+m.t)/2} fontSize={8.5} textAnchor="middle" fill="#334155" transform={`rotate(-90 9 ${(h-m.b+m.t)/2})`}>pooled L/100 km</text>
         </svg></div>
     </div>
@@ -10994,8 +11000,8 @@ function FuelDistributionTrend(){
       <table style={{fontSize:10,borderCollapse:"collapse",margin:"6px 0"}}><thead><tr style={{color:"#64748b"}}><th style={{padding:"2px 8px",textAlign:"left"}}>trips ≥ 2 km ({fxN(D)})</th>{["q10","q25","q50","q75","q90"].map(q=><th key={q} style={{padding:"2px 8px"}}>{q}</th>)}</tr></thead><tbody>
         {[["trip-weighted","tripWeighted","trip_"],["distance-weighted","distanceWeighted","dist_"]].map(([lab,k,pre])=><tr key={k} style={{borderTop:"1px solid #f1f5f9"}}><td style={{padding:"2px 8px"}}>{lab} L/100 km (95% CI)</td>{["q10","q25","q50","q75","q90"].map(q=><td key={q} style={{padding:"2px 8px",textAlign:"center"}}>{D.est[k][q].toFixed(2)}{D.ci95?<span style={{color:"#94a3b8"}}> ({D.ci95[pre+q][0].toFixed(1)}–{D.ci95[pre+q][1].toFixed(1)})</span>:""}</td>)}</tr>)}</tbody></table>
       <table style={{fontSize:10,borderCollapse:"collapse"}}><thead><tr style={{color:"#64748b"}}><th style={{padding:"2px 8px",textAlign:"left"}}>window start</th><th style={{padding:"2px 8px"}}>trips · days</th><th style={{padding:"2px 8px"}}>pooled L/100 km (95% CI)</th><th style={{padding:"2px 8px"}}>km in trips &lt; 5 km</th><th style={{padding:"2px 8px"}}>trips with start coolant &lt; 40 °C</th><th style={{padding:"2px 8px",textAlign:"left"}}>support</th></tr></thead><tbody>
-        {win.map(x=><tr key={x.start} style={{borderTop:"1px solid #f1f5f9"}}><td style={{padding:"2px 8px"}}>{x.start}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{x.nTrips} · {x.nDays}</td><td style={{padding:"2px 8px",textAlign:"center",fontWeight:700}}>{x.pooledL100.est.toFixed(2)}{x.pooledL100.ci95?` (${x.pooledL100.ci95[0].toFixed(2)}–${x.pooledL100.ci95[1].toFixed(2)})`:""}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{Math.round(x.shareKmInTripsUnder5km*100)}%</td><td style={{padding:"2px 8px",textAlign:"center"}}>{Math.round(x.shareTripsStartCoolantUnder40C*100)}%</td><td style={{padding:"2px 8px"}}>{x.support}</td></tr>)}</tbody></table>
-      <div style={{fontSize:10.5,color:"#334155",marginTop:6}}>The trip-weighted and the distance-weighted distributions are different statistics. The trip-weighted median is {D.est.tripWeighted.q50.toFixed(2)} L/100 km and the distance-weighted median is {D.est.distanceWeighted.q50.toFixed(2)} L/100 km. They differ because short, high-rate trips count more by number than by distance. {ovl?"The 95% intervals of the windows overlap":"Some window intervals do not overlap"}. The share of km driven in trips under 5 km goes from {Math.round(win[0].shareKmInTripsUnder5km*100)}% to {Math.round(win[win.length-1].shareKmInTripsUnder5km*100)}%. The windows are therefore descriptive only: they show a change in trip mix, not a consumption trend. There is no trend test and no seasonal reading. A window with no eligible trips would appear as a gap. The rates are not corrected for the change in battery charge. Basis: raw/ = sha256-verified originals (M366); not M299-reproducible.</div>
+        {win.map(x=><tr key={x.start} style={{borderTop:"1px solid #f1f5f9"}}><td style={{padding:"2px 8px"}}>{x.start}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{x.nTrips} · {x.nDays}</td><td style={{padding:"2px 8px",textAlign:"center",fontWeight:700}}>{x.pooledL100.est.toFixed(2)}{x.pooledL100.ci95?` (${x.pooledL100.ci95[0].toFixed(2)}–${x.pooledL100.ci95[1].toFixed(2)})`:""}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{Math.round(x.shareKmInTripsUnder5km*100)}%</td><td style={{padding:"2px 8px",textAlign:"center"}}>{Math.round(x.shareTripsStartCoolantUnder40C*100)}%</td><td style={{padding:"2px 8px"}}>{x.support}{x.km<WINDOW_KM_FLOOR?`; under ${WINDOW_KM_FLOOR} km, not plotted`:""}</td></tr>)}</tbody></table>
+      <div style={{fontSize:10.5,color:"#334155",marginTop:6}}>The trip-weighted and the distance-weighted distributions are different statistics. The trip-weighted median is {D.est.tripWeighted.q50.toFixed(2)} L/100 km and the distance-weighted median is {D.est.distanceWeighted.q50.toFixed(2)} L/100 km. They differ because short, high-rate trips count more by number than by distance. {ovl?"The 95% intervals of the windows overlap":"Some window intervals do not overlap"}. The share of km driven in trips under 5 km goes from {Math.round(shown[0].shareKmInTripsUnder5km*100)}% to {Math.round(shown[shown.length-1].shareKmInTripsUnder5km*100)}% (first and last windows of at least {WINDOW_KM_FLOOR} km). The windows are therefore descriptive only: they show a change in trip mix, not a consumption trend. There is no trend test and no seasonal reading. A window with no eligible trips would appear as a gap. Windows under {WINDOW_KM_FLOOR} km keep the distance bar but get no point (a display rule, not a statistical threshold); their values are in the table. The rates are not corrected for the change in battery charge. Basis: raw/ = sha256-verified originals (M366); not M299-reproducible.</div>
     </div>}
     </NotesIf>
   </div></FxCohortGate>;
