@@ -11675,9 +11675,8 @@ function ThermalFuelPenalty() {
   // (real per-second cold-start fuel/coolant/oil grids, not a
   // reimplementation) against cohort-filtered drive subsets -- the "all"
   // output verified byte-identical to the pre-existing corpus-wide value
-  // (including the continuous-model merge) before wiring. Shoulder rests on
-  // only 6 cold-start fuel-instrumented drives / 4 days -- genuinely thin,
-  // reflected honestly in wide bootstrap CIs rather than hidden.
+  // (including the continuous-model merge) before wiring. The support of each cohort
+  // is printed from the block (nColdStartDrives, nDays).
   const C = cohortOr("ThermalFuelPenalty",_coh,S.thermalFuelPenalty);
   if (!C || !C.tripLevel) return null;
   const trip = C.tripLevel || {}, comb = C.combustionPenalty || {}, duty = C.dutyCycle || {}, idle = C.idle || {};
@@ -11724,7 +11723,7 @@ function ThermalFuelPenalty() {
         subset — {C.nColdStartDrives} cold-start drives, {C.nDays} days ({C.dateSpan?.[0]}–{C.dateSpan?.[1]}) —
         the naive warm-up-window-vs-warm-window ratio is decomposed into
         {" "}<strong style={{ color: "#dc2626" }}>duty-cycle</strong> (how much the engine runs) and
-        {" "}<strong style={{ color: "#2563eb" }}>combustion</strong> (how thirsty it is once running), each
+        {" "}<strong style={{ color: "#2563eb" }}>combustion</strong> (fuel rate once running), each
         adjusted for the confound the other view ignores (a stratified observational contrast).
       </div>
 
@@ -11739,10 +11738,10 @@ function ThermalFuelPenalty() {
 
       <Callout kind="finding">
         The naive <MetricHighlight tone="derived">{tripR.median}×</MetricHighlight> trip-level ratio
-        decomposes into two associations. At matched road speed the series-hybrid runs the engine
-        {" "}<MetricHighlight tone="derived">{duty.matched2040Ratio}× more often</MetricHighlight> when cold
-        (CI {ci(duty.matched2040Ci95)}) — the larger of the two associations — while at a matched RPM×load operating point
-        each engine-on second shows only <MetricHighlight tone="derived">{comb.exposureWeightedRatio}× the
+        decomposes into two associations. At matched road speed (20-40 km/h) the engine-on share during warm-up is
+        {" "}<MetricHighlight tone="derived">{duty.matched2040Ratio}× the warm-engine share</MetricHighlight>
+        {" "}(CI {ci(duty.matched2040Ci95)}){duty.matched2040Ci95 && duty.matched2040Ci95[0] <= 1 && duty.matched2040Ci95[1] >= 1 ? "; the interval includes 1, so a difference is not established for this selection" : ""}. At a matched RPM×load operating point
+        each engine-on second shows <MetricHighlight tone="derived">{comb.exposureWeightedRatio}× the
         fuel rate</MetricHighlight> (CI {ci(comb.ci95)}, resolved above unity: {comb.resolvedAboveUnity ? "yes" : "no"}).
         {recon && <> Duty × fuel-rate ratio ≈ <strong>{recon}×</strong> vs the naive {tripR.median}×; the decomposition is not exact and the residual is not attributed
         (warm-up trips skew early/low-speed/urban).</>} <EvidenceBadge status="derived" />

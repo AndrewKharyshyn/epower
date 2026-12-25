@@ -15348,7 +15348,7 @@ def _thermal_fuel_penalty(dm, raw_loader=None, raw_dir=None, diag=None):
         'matched2040Ci95': [round(float(np.percentile(db, 2.5)), 3),
                             round(float(np.percentile(db, 97.5)), 3)],
         'note': ('Engine-on fraction (rpm>400) at matched road speed, cold vs warm: a descriptive conditional contrast. '
-                 'The series-hybrid runs the ICE more when cold; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism.')}
+                 'The ratio is read with its interval; catalyst light-off, cold charge/idle strategy, coolant and oil state and demand stay entangled, so it is not attributed to one mechanism.')}
 
     # (4) idle fuel per hour
     I = pd.DataFrame(idle_rows, columns=['day', 'cool', 'dfuel'])
@@ -15376,7 +15376,7 @@ def _thermal_fuel_penalty(dm, raw_loader=None, raw_dir=None, diag=None):
             '(2) combustionPenalty = fuel per engine-on second at matched RPMxload '
             '(a conditional contrast at matched RPMxload; enrichment, cold friction, oil and coolant state and demand stay entangled; day-clustered bootstrap, seed 42, '
             '4000 draws); (3) dutyCycle = engine-on fraction at matched road speed '
-            '(a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled; the larger of the two contrasts); (4) idle fuel/hour '
+            '(a conditional duty contrast at matched road speed; strategy, coolant, oil and catalyst state and demand stay entangled); (4) idle fuel/hour '
             'at standstill. SUBSET CAVEATS: the fuel-accumulator drives only, '
             'not a complete winter, urban-dominated. Emissions NOT instrumented; '
             'no generator-efficiency/CAP used. Single vehicle / ~single driver -- '

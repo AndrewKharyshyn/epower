@@ -794,6 +794,9 @@ RULES.append(Rule('M957-gtc-name', "phrase", 'M957: one name per turnover quanti
 RULES.append(Rule('M957-shared-prior-r', "phrase", 'M957: the shared-prior correlation is not shown', phrase='paths with shared priors correlate'))
 RULES.append(Rule('M957-legacy-regen', "phrase", 'M957: the legacy regeneration estimator is not quoted on Conclusions', phrase='legacy extraction reference (regenCaptureMeta'))
 RULES.append(Rule('M957-efc-literal', "phrase", 'M957: typed EFC factor', phrase='2.058 × standard EFC by construction'))
+RULES.append(Rule('M973-larger-association', "phrase", 'M973: the two cold-start contrasts are not ranked', phrase='larger of the two associations'))
+RULES.append(Rule("M973-ice-more-when-cold", "phrase", "M973: the cold/warm ratio is read with its interval", phrase="runs the ICE more when cold"))
+RULES.append(Rule('M973-more-often', "phrase", 'M973: the ratio is stated with its interval, not as more often', phrase='runs the engine more often'))
 
 
 def scan_text(text, rules=RULES):
