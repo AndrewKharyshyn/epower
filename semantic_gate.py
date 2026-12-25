@@ -263,7 +263,7 @@ if _rls:
     def _sg(v):
         return "−" + ("%.2f" % abs(v)) if v < 0 else (("+" if v > 0 else "") + ("%.2f" % abs(v)))
     _LAB = {"V1_rpmKnown": "RPM must be known (legacy: missing = engine off)", "V2_age2": "Samples no older than 2 s", "V2_age5": "Samples no older than 5 s", "V2_age10": "Samples no older than 10 s", "V3_contiguous": "Consecutive 1 s rows only",
-            "V4_startSpeedBin": "Speed bins by start speed (legacy: end speed)", "V5_fullProbe": "All four temperature probes present", "V6_offset": "Declared current offset applied"}
+            "V4_startSpeedBin": "Speed bins by start speed (legacy: end speed)", "V5_fullProbe": "All four temperature probes present", "V6_offset": "Closure term treated as a constant sensor offset (sensitivity)"}
     for _mode in ("all", "warm", "shoulder"):
         _t = T.get("charts__" + _mode, "")
         _c = _rls["cohorts"].get(_mode)
@@ -416,7 +416,7 @@ if _ds:
         ok("A2 REQUIRED M407 %s: regimes labelled imprecise / not a regime comparison; fewer-than-10-blocks flag shown for the fast regime" % _k,
            _pn.count("imprecise; not a regime comparison") == 2 and ("fewer than 10" in _pn) == _few407(_cs, _rvm) and _has407(_cs, _rvm))
         ok("A2 REQUIRED M407 %s: KPI table has K2 corrected and raw, throughput 'integrated from logged current, estimated', the M366 raw label and the width-ratio sentence bound to the payload" % _k,
-           "Net share of throughput, offset-adjusted" in _pn and "Net share of throughput, before the offset adjustment" in _pn and "integrated from logged current, estimated" in _pn
+           "Net share of throughput, closure term subtracted" in _pn and "Net share of throughput, closure term not subtracted" in _pn and "integrated from logged current, estimated" in _pn
            and "raw/ = sha256-verified originals (M366)" in _pn and ("%.2f-%.2f times wider" % tuple(_ds["kpiWidthRatioWeekOverDay"]["driveMedians"])) in _pn
            and ("%.2f-%.2f times" % tuple(_ds["kpiWidthRatioWeekOverDay"]["corpusRatios"])) in _pn)
         ok("A2 REQUIRED M407 %s: none of the forbidden inference words in the panel" % _k,
@@ -546,18 +546,18 @@ _rows = _ou["capacitySensitivity"]["rows"]
 _band = "%s A at %s kWh to %s A at %s kWh" % (_f2(_rows[0]["offsetA"]), _rows[0]["capKwh"], _f2(_rows[-1]["offsetA"]), _rows[-1]["capKwh"])
 for _mode in ("all", "warm", "shoulder"):
     _t = T.get("conclusions__" + _mode, "")
-    _ttl = "A model-derived residual-balance current offset is applied to net-draw metrics (conditional on the SoC/capacity ledger; not a calibrated sensor zero)"
+    _ttl = "Energy-balance closure term (not separated from resistive loss): subtracted in some net-draw and reconstruction figures, not in gross throughput"
     _i = _t.find(_ttl)
     _card = _t[_i:_i + 2600] if _i >= 0 else ""
     ok("A2 REQUIRED M421 %s: the offset card carries the modelled badge (not Measured), the payload-bound offset, fit-variability interval, n, assumed capacity and the capacity scenarios" % _mode,
-       _i >= 0 and bool(re.match(re.escape(_ttl) + r".{0,12}Modelled", _t[_i:_i + len(_ttl) + 40], re.S)) and ("two-pass offset %s A" % _f2(_ou["pointEstimateA"])) in _card
+       _i >= 0 and bool(re.match(re.escape(_ttl) + r".{0,12}Modelled", _t[_i:_i + len(_ttl) + 40], re.S)) and ("two-pass closure term %s A" % _f2(_ou["pointEstimateA"])) in _card
        and ("[%s, %s] A (fit variability; %s drives, %s days)" % (_f2(_ou["ci95A"][0]), _f2(_ou["ci95A"][1]), _ou["nDrives"], _ou["nDays"])) in _card and "CAP_KWH=2.1 kWh assumed, verified:false" in _card and _band in _card)
     ok("A2 REQUIRED M421 %s: the offset card says the interval is fit variability, the I2R variant is not separable from zero (not adopted), the Ready-mode current is not a zero reference, gross throughput is not offset-adjusted, and a zero-current reference is needed" % _mode,
        all(x in _card for x in ("not an uncertainty of a sensor zero", "not a confidence interval", "not separable from zero", "that variant is not adopted", "carries auxiliary load and is not a zero reference",
-                                "gross throughput is not offset-adjusted", "Calibrating a sensor zero needs a zero-current reference")))
-    _pb = _t[_t.find("Residual-balance offset, conditional on the SoC/capacity ledger:"):][:2200]
+                                "gross throughput is not offset-adjusted", "It is not identified as a sensor offset", "No new offset is applied", "Calibrating a sensor zero needs a zero-current reference")))
+    _pb = _t[_t.find("Energy-balance closure term (not separated from resistive loss), conditional on the SoC/capacity ledger:"):][:2400]
     ok("A2 REQUIRED M421 %s: Provenance B names the model-derived residual-balance offset, its conditionality and that it is not a calibrated sensor zero; the Ready-mode current is not read as corroboration" % _mode,
-       _pb.startswith("Residual-balance offset") and all(x in _pb for x in ("model-derived residual-balance offset, not a calibrated sensor zero", "not an uncertainty of a sensor zero", _band, "is not a zero reference", "not separable from zero"))
+       _pb.startswith("Energy-balance closure term") and all(x in _pb for x in ("model-derived energy-balance closure term, not a calibrated sensor zero", "not an uncertainty of a sensor zero", _band, "is not a zero reference", "not separable from zero"))
        and "excludes zero" not in _pb and "consistent in sign" not in _pb)
     _fu = T.get("fuel__" + _mode, "")
     ok("A2 REQUIRED M421 %s: the generator-closure note states that physical validation needs an independent electrical reference and that Path A/B agreement and the dual bracket are model consistency" % _mode,

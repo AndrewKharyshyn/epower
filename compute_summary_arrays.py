@@ -1693,7 +1693,8 @@ def _records(dm):
          'Lowest net depletion per 100 km among drives that started and ended '
          'at effectively the same SoC (|\u0394| < 0.05 kWh), so the figure is not '
          'flattered by simply landing lower in the buffer. A battery-draw '
-         'figure, not fuel economy.',
+         'figure, not fuel economy. The energy-balance closure term '
+         '(single-pass value) is subtracted.',
          ('class', 'trip', 'vmov')),
         ('Highest net battery draw',
          f"{hi_draw:.1f} kWh/100km" if hi_draw is not None else None, hi_draw_i,

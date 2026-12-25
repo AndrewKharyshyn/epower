@@ -34,9 +34,9 @@ SCENARIOS = [
     ("C3", "gaps", "data process", "step cap 3 s (baseline 5 s)", {"cap": 3.0}, "partial"),
     ("C4", "gaps", "data process", "step cap 10 s (baseline 5 s)", {"cap": 10.0}, "partial"),
     ("C5", "gaps", "data process", "step cap 30 s (baseline 5 s)", {"cap": 30.0}, "partial"),
-    ("D1", "offset", "data process", "sample-level current offset at the released point estimate subtracted before the discharge / charge split", {"offset": "point"}, True),
-    ("D2", "offset", "data process", "offset at the lower end of its day-cluster 95 % interval (a deterministic row at an interval end)", {"offset": "lo"}, True),
-    ("D3", "offset", "data process", "offset at the upper end of its day-cluster 95 % interval (a deterministic row at an interval end)", {"offset": "hi"}, True),
+    ("D1", "offset", "data process", "energy-balance closure term at its point estimate, treated as a sensor offset and subtracted from every sample before the discharge / charge split", {"offset": "point"}, True),
+    ("D2", "offset", "data process", "the same term at the lower end of its day-cluster 95 % interval (a deterministic row at an interval end)", {"offset": "lo"}, True),
+    ("D3", "offset", "data process", "the same term at the upper end of its day-cluster 95 % interval (a deterministic row at an interval end)", {"offset": "hi"}, True),
 ]
 NO_CI = ("D2", "D3")
 COL_MAP = {"[BMS] HV Battery Current (A)": "I", "[BMS] HV Battery voltage (V)": "V"}
@@ -257,7 +257,7 @@ def build(dm, raw_dir, A, workers=4):
            "capacityReferences": capacity_references(A),
            "monteCarlo": {"interval95Kwh": [mcb["throughputKwh"]["p2_5"], mcb["throughputKwh"]["p97_5"]], "nominalKwh": mcb["nominalReleasedThroughputKwh"], "centreMinusNominalKwh": round(centre, 4),
                           "centreNote": "the Monte Carlo centre is not the nominal released value: the offset component shifts it (offsetGrossSensitivity)",
-                          "included": ["I/V alignment tolerance (500-2000 ms)", "ADC quantisation of current and voltage", "gap truncation (time beyond the 5 s step cap)", "current offset (day-cluster interval)"],
+                          "included": ["I/V alignment tolerance (500-2000 ms)", "ADC quantisation of current and voltage", "gap truncation (time beyond the 5 s step cap)", "energy-balance closure term treated as a current offset (day-cluster interval)"],
                           "omitted": ["I/V lag beyond the tolerance sweep (not identifiable from round-robin logs; the Ready-mode experiment is pending)", "I-V co-timing and PID polling order", "voltage-sag and internal-resistance effects on power", "current-sensor gain", "logger sampling cadence (see the carried emulation)", "fuel-side quantities (not part of this integral)",
                                       "unlogged drives and unlogged intervals", "the interpolation rule, backward-only alignment and the no-bridging choice (scenario rows A3, B1, B2, C1)"],
                           "reading": "the Monte Carlo interval is conditional on the included components; it is not a statement of physical accuracy and is not combined with, drawn beside or drawn as whiskers on any scenario row"},

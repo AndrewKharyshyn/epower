@@ -782,6 +782,11 @@ RULES.append(Rule("M968-unapplied", "phrase", "M968: the registered temperature-
 RULES.append(Rule("M959-anchor", "phrase", "M959: the figure is the lowest class median at distance 0, not the coldest observation", phrase="coldest observed anchor"))
 
 
+RULES.append(Rule("M960-offset-applied", "phrase", "M960: the figure is an energy-balance closure term, not a sensor offset", phrase="residual-balance current offset is applied"))
+RULES.append(Rule("M960-offset-declared", "phrase", "M960: the figure is an energy-balance closure term, not a sensor offset", phrase="Declared current offset applied"))
+RULES.append(Rule("M960-offset-reported", "phrase", "M960: only some net-draw figures subtract the closure term", phrase="Net-draw metrics are reported with this offset applied"))
+
+
 def scan_text(text, rules=RULES):
     """Rule ids that hit `text`, in rule order. M470: the text is normalised once for all rules and the result is cached per text for the shared RULES list; a cached result is returned as a copy."""
     if rules is not RULES:      # only the shared module list is cached (a caller's temporary list could reuse an object id)

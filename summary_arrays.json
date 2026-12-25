@@ -11143,7 +11143,7 @@
    "metric": "Lowest net battery draw (SoC-neutral)",
    "value": "0.01 kWh/100km",
    "drive": "Jul15 D2",
-   "note": "Lowest net depletion per 100 km among drives that started and ended at effectively the same SoC (|Δ| < 0.05 kWh), so the figure is not flattered by simply landing lower in the buffer. A battery-draw figure, not fuel economy. Set on: mixed · 43.0 km / 66 min · 48 km/h moving avg.",
+   "note": "Lowest net depletion per 100 km among drives that started and ended at effectively the same SoC (|Δ| < 0.05 kWh), so the figure is not flattered by simply landing lower in the buffer. A battery-draw figure, not fuel economy. The energy-balance closure term (single-pass value) is subtracted. Set on: mixed · 43.0 km / 66 min · 48 km/h moving avg.",
    "auditOnly": true,
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
@@ -139361,19 +139361,19 @@
    {
     "id": "i_offset",
     "symbol": "I_offset_2p_A_applied",
-    "label": "BMS current offset (one corpus-wide constant, re-solved per corpus build)",
+    "label": "Energy-balance closure term on the BMS current (one corpus-wide constant, re-solved per corpus build; not separated from resistive loss)",
     "raw": -0.3867,
     "value": "-0.3867 A (two-pass solve; 95% CI -0.4122 to -0.3588; v5 single-pass -0.3861 A)",
     "unit": "A",
     "klass": "derived_corpus_constant",
     "verified": false,
-    "source": "M24/M107 two-pass SoC-anchored solve, estimated (not measured): fitted on the 862 domain-clean drives (161 days; excludes f_domain_2p), day-cluster bootstrap CI; stamped on the 864 drives that have a SoC-anchored energy residual and subtracted from every drive with V_pack_median and duration; the v5 single-pass value feeds the retired net_draw_*_corr columns; coupled to the unverified CAP_KWH (capacitySensitivity); extra uncertainty sigma 0.15 A carried in Monte Carlo",
+    "source": "M24/M107 two-pass SoC-anchored solve, estimated (not measured): fitted on the 862 domain-clean drives (161 days; excludes f_domain_2p), day-cluster bootstrap CI; stamped on the 864 drives that have a SoC-anchored energy residual and subtracted from every drive with V_pack_median and duration; the v5 single-pass value feeds the net_draw_*_corr columns (lowest-net-draw record, net-share KPIs) and the fuel and generator reconstruction; coupled to the unverified CAP_KWH (capacitySensitivity); extra uncertainty sigma 0.15 A carried in Monte Carlo",
     "usedBy": [
      "net_draw_kwh_corr2p",
      "energy_residual_kwh_corr2p",
      "net_draw_per100km_corr2p"
     ],
-    "sensitivity": "Net-draw and residual correction only: not applied to gross throughput, GTC or FCE (released convention; notAppliedTo: gross_discharge_kwh, gross_charge_kwh, gross_throughput_kwh, gtc, fce). The corrected energy residual is the SoC-anchored residual minus the offset energy; it sums to about zero on the fit set by construction and depends on CAP_KWH, so it is not an independent validation. Applying the offset before the discharge/charge split would raise gross throughput by 0.3636 % (7.7569 kWh; energyUncertaintyMC.offsetGrossSensitivity). Point and interval are method-dependent (day-cluster bootstrap, Methodology B).",
+    "sensitivity": "The two-pass value is subtracted from the corr2p net-draw columns, the net-draw Monte Carlo and the energy residual: not applied to gross throughput, GTC or FCE (released convention; notAppliedTo: gross_discharge_kwh, gross_charge_kwh, gross_throughput_kwh, gtc, fce). The corrected energy residual is the SoC-anchored residual minus the energy of this term; it sums to about zero on the fit set by construction and depends on CAP_KWH, so it is not an independent validation. Treating it as a sensor offset and applying it before the discharge/charge split would raise gross throughput by 0.3636 % (7.7569 kWh; energyUncertaintyMC.offsetGrossSensitivity). Point and interval are method-dependent (day-cluster bootstrap, Methodology B).",
     "band": [
      -0.4122,
      -0.3588
@@ -356602,7 +356602,7 @@
     "id": "D1",
     "family": "offset",
     "kind": "data process",
-    "definition": "sample-level current offset at the released point estimate subtracted before the discharge / charge split",
+    "definition": "energy-balance closure term at its point estimate, treated as a sensor offset and subtracted from every sample before the discharge / charge split",
     "status": "computed in this run",
     "inMonteCarlo": true,
     "grossDischargeKwh": 1055.2949,
@@ -356638,7 +356638,7 @@
     "id": "D2",
     "family": "offset",
     "kind": "data process",
-    "definition": "offset at the lower end of its day-cluster 95 % interval (a deterministic row at an interval end)",
+    "definition": "the same term at the lower end of its day-cluster 95 % interval (a deterministic row at an interval end)",
     "status": "computed in this run",
     "inMonteCarlo": true,
     "grossDischargeKwh": 1056.8521,
@@ -356672,7 +356672,7 @@
     "id": "D3",
     "family": "offset",
     "kind": "data process",
-    "definition": "offset at the upper end of its day-cluster 95 % interval (a deterministic row at an interval end)",
+    "definition": "the same term at the upper end of its day-cluster 95 % interval (a deterministic row at an interval end)",
     "status": "computed in this run",
     "inMonteCarlo": true,
     "grossDischargeKwh": 1053.5925,
@@ -356800,7 +356800,7 @@
     "I/V alignment tolerance (500-2000 ms)",
     "ADC quantisation of current and voltage",
     "gap truncation (time beyond the 5 s step cap)",
-    "current offset (day-cluster interval)"
+    "energy-balance closure term treated as a current offset (day-cluster interval)"
    ],
    "omitted": [
     "I/V lag beyond the tolerance sweep (not identifiable from round-robin logs; the Ready-mode experiment is pending)",

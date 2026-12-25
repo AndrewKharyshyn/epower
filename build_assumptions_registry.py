@@ -164,17 +164,17 @@ def build(cfg, arr):
     _dm = _pd.read_csv("drive_master.csv", low_memory=False)
     _v5 = _dm["I_offset_A_applied"].dropna().round(4); _p2 = _dm["I_offset_2p_A_applied"].dropna().round(4)
     assert _v5.nunique() == 1 and _p2.nunique() == 1 and abs(float(_p2.iloc[0]) - ou["pointEstimateA"]) < 1e-4, "offset is no longer single-valued: rewrite this entry"
-    add(id="i_offset", symbol="I_offset_2p_A_applied", label="BMS current offset (one corpus-wide constant, re-solved per corpus build)", raw=ou["pointEstimateA"],
+    add(id="i_offset", symbol="I_offset_2p_A_applied", label="Energy-balance closure term on the BMS current (one corpus-wide constant, re-solved per corpus build; not separated from resistive loss)", raw=ou["pointEstimateA"],
         value=f'{_f(ou["pointEstimateA"])} A (two-pass solve; 95% CI {_f(ou["ci95A"][0])} to {_f(ou["ci95A"][1])}; v5 single-pass {_f(float(_v5.iloc[0]))} A)', unit="A",
         klass="derived_corpus_constant", verified=False,
         source=(f'M24/M107 two-pass SoC-anchored solve, estimated (not measured): fitted on the {ou["nDrives"]} domain-clean drives ({ou["nDays"]} days; excludes f_domain_2p), '
                 f'day-cluster bootstrap CI; stamped on the {int(_p2.size)} drives that have a SoC-anchored energy residual and subtracted from every drive with V_pack_median and duration; '
-                f'the v5 single-pass value feeds the retired net_draw_*_corr columns; coupled to the unverified CAP_KWH (capacitySensitivity); '
+                f'the v5 single-pass value feeds the net_draw_*_corr columns (lowest-net-draw record, net-share KPIs) and the fuel and generator reconstruction; coupled to the unverified CAP_KWH (capacitySensitivity); '
                 f'extra uncertainty sigma {_f(MC.I_OFFSET_SIGMA_A)} A carried in Monte Carlo'),
         usedBy=list(cs_["appliesTo"]),
-        sensitivity=(f'Net-draw and residual correction only: not applied to gross throughput, GTC or FCE (released convention; notAppliedTo: {", ".join(cs_["notAppliedTo"])}). '
-                     f'The corrected energy residual is the SoC-anchored residual minus the offset energy; it sums to about zero on the fit set by construction and depends on CAP_KWH, so it is not an independent validation. '
-                     f'Applying the offset before the discharge/charge split would raise gross throughput by {_f(og["throughputShiftPct"])} % ({_f(og["throughputShiftKwh"])} kWh; energyUncertaintyMC.offsetGrossSensitivity). '
+        sensitivity=(f'The two-pass value is subtracted from the corr2p net-draw columns, the net-draw Monte Carlo and the energy residual: not applied to gross throughput, GTC or FCE (released convention; notAppliedTo: {", ".join(cs_["notAppliedTo"])}). '
+                     f'The corrected energy residual is the SoC-anchored residual minus the energy of this term; it sums to about zero on the fit set by construction and depends on CAP_KWH, so it is not an independent validation. '
+                     f'Treating it as a sensor offset and applying it before the discharge/charge split would raise gross throughput by {_f(og["throughputShiftPct"])} % ({_f(og["throughputShiftKwh"])} kWh; energyUncertaintyMC.offsetGrossSensitivity). '
                      f'Point and interval are method-dependent (day-cluster bootstrap, Methodology B).'),
         band=list(ou["ci95A"]))
     return E
