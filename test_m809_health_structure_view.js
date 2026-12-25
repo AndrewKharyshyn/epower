@@ -1,4 +1,5 @@
 // M809 (analyses/M809_spec.md Rev 2): Battery health, Cell-Spread section: Result and the authoritative reading stay visible, sensitivity checks sit in one closed disclosure, page text unchanged apart from the disclosure title.
+// M956: pins re-pinned after the text-consistency wording changes (analyses/M956_spec.md); old pins reproduced from the origin/main build.
 // M953: pins re-pinned after the High-severity wording fixes; every old pin was reproduced from the origin/main build first and the tab text differences are only the sentences of analyses/M953_spec.md.
 // M921 (wave A): the Health text pin was re-pinned after the two chips of the cell-health row (positive conditional slope, battery deterioration not established) and the "established from the logged data" sentence; analyses/M921_spec.md Rev 2.
 // M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
@@ -36,6 +37,6 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   fs.readdirSync('tabtext').filter(x => /^health__.*\.txt$/.test(x)).sort().forEach(x => { const own = []; for (const k of fs.readFileSync('tabtext/' + x, 'utf8').replace(/\s+/g, '').replace('Data&methodsmethods?Methods&Glossary', '')) own.push(k); titleCh.forEach(k => { const i = own.indexOf(k); if (i >= 0) own.splice(i, 1); }); own.forEach(k => ch.push(x + '|' + k)); });
   ch.sort();
   // M908: re-pinned after the 82-drive December batch (data-bound digits and generated status words only; replicated HEAD pin 9b8dd7e2 exactly before re-pinning). M855: re-pinned after the cell-spread weekly view gained the 'How to read it' line, legend wording and x-axis title (diffed against HEAD build text).
-  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === 'cabf1eeeb1575321656b55f4e788767d8894121931c51892530242b5b296db9f');
+  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === 'b4273f28c0ebcf60ee5acb0d36eb9e074853dec37b819541878d5e73349625ec');
   console.log(f ? 'M809 HEALTH STRUCTURE TEST FAILED' : 'M809 HEALTH STRUCTURE TEST PASSED'); process.exit(f ? 1 : 0);
 })();

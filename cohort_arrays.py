@@ -252,6 +252,8 @@ def build():
                     mc["vs_warm_pct"] = None
                 per_cohort[c] = mc
             metrics[key] = per_cohort
+            if key == "starts_per_100km":  # M956 (A5): the value counts pack-current reversals; the old key stays, deprecated
+                metrics["current_reversals_per_100km"] = per_cohort
         charts[chart] = {
             "dependencyClass": spec["class"],
             "comparisonType": spec["ct"],

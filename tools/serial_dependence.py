@@ -371,7 +371,7 @@ def build(dm, released_block=None, B=N_BOOT):
             "reading": "sensitivities of conditional intervals to serial dependence between neighbouring days; they do not remove season, logging-regime or calendar-drift confounding and do not change the released estimators; 'not supported' is not evidence of absence",
             "limits": ["one vehicle, " + (__import__("scope_label").month_span(list(DS._design(dm, "cell_spread_loaded_p95_mv", ("T", "I"), "peak_I_discharge")[0]["date"]) + list(DS._design(dm, "vreg_R_pack_mohm", ("T", "I"), "vreg_I_p95_A")[0]["date"])) or "scope not available") + " data", "most day pairs at distance 1-3 days come from dense weeks; larger distances are imprecise",
                        "a smooth drift and positive residual autocorrelation are not separable without a model of the mean; the control addresses one direction only",
-                       "HAC and block procedures are asymptotic with about 22 effective weeks; GLS assumes a stationary Gaussian AR(1)",
+                       "HAC and block procedures are asymptotic with %d ISO week clusters; GLS assumes a stationary Gaussian AR(1)" % out["cellSpread"]["nWeeks"],
                        "none of these procedures removes confounding by season, logging regime or calendar",
                        "season (or any smooth drift) collinear with months enters the slope and is invisible to residual diagnostics (a seasonal signal absorbed by the months regressor produced no residual autocorrelation in the harness)"]}
 

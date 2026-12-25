@@ -1,4 +1,5 @@
 // M802 (analyses/M802_spec.md Rev 2, Wave D Conclusions): structure test. Statement source (text, status, metric) is byte-identical to the pre-M802 hashes; synthesis comes before the register; the register is collapsed and opens on a link click; every GeneralGroup links to an existing register group.
+// M956: pins re-pinned after the text-consistency wording changes (analyses/M956_spec.md); old pins reproduced from the origin/main build.
 const fs = require('fs'), crypto = require('crypto');
 const src = fs.readFileSync('xtrail_summary.jsx', 'utf8').split('\n');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
@@ -9,8 +10,8 @@ const gg1 = idx(/<GeneralGroup title=/, tab), eg1 = idx(/<EvidenceGroup title=/,
 const lastIdx = (re, from, to) => { let r = -1; for (let i = from; i < to; i++) if (re.test(src[i])) r = i; return r; };
 const regEnd = lastIdx(/^\s*<\/EvidenceGroup>/, eg1, eg1 + 400), genEnd = lastIdx(/^\s*<\/GeneralGroup>/, gg1, gg1 + 100);
 t('synthesis comes before the register in the source', gg1 > 0 && eg1 > gg1);
-t('register statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804, M805, M813, M817, M818 and M819)', hash(src.slice(eg1, regEnd + 1)) === 'a0125059bf593641adec490052bc1c3bd88340f97b6e978490ab4a38942c270a');
-t('synthesis statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804 and M805)', hash(src.slice(gg1, genEnd + 1)) === '7cb0f24e93b39a8fe0b58fd6dd103d2378559f91998b6aae4346c332d5b06c24');
+t('register statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804, M805, M813, M817, M818 and M819)', hash(src.slice(eg1, regEnd + 1)) === 'a1d5f09b9ee2d4f0be71b70ab086d5ff3dce769c212f1600d6cd0c7c1b885300');
+t('synthesis statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804 and M805)', hash(src.slice(gg1, genEnd + 1)) === '1e4975a5aa82c6d02aaf2aeaaea62c1a59e84fada6e935d45083e75f74f079c4');
 const regTitles = src.slice(eg1, regEnd + 1).map(x => (x.match(/<EvidenceGroup title="([^"]+)"/) || [])[1]).filter(Boolean);
 const gens = src.slice(gg1, genEnd + 1).map(x => x.match(/<GeneralGroup title="([^"]+)" evidence=\{\["([^"]+)"\]\}>/)).filter(Boolean);
 const nGen = src.slice(gg1, genEnd + 1).filter(x => /<GeneralGroup title=/.test(x)).length;

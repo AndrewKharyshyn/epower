@@ -10573,7 +10573,7 @@
    "metric": "Battery temp (pack mean)",
    "value": "46°C",
    "drive": "Aug16 D4",
-   "note": "Highest 4-sensor mean -- the bulk-cell temperature, always below the hottest-probe figure by the fixed ~9°C spatial gradient. This is the number that drives Arrhenius calendar aging, not the probe max. Set on: urban · 10.8 km / 13 min · peak 111 km/h · engine on 53% of drive.",
+   "note": "Highest 4-sensor mean -- the bulk-cell temperature, never above the hottest-probe figure. This is the number that drives Arrhenius calendar aging, not the probe max. Set on: urban · 10.8 km / 13 min · peak 111 km/h · engine on 53% of drive.",
    "disclosure": {
     "eligibilityRule": "sanity cap: T_pack_mean_max <= 80 C (physical-plausibility bound on pack-mean temperature)",
     "column": "T_pack_mean_max",
@@ -13887,14 +13887,14 @@
     "n": 151,
     "ceilMedPct": 71.5,
     "pVsBaseline": 0.008,
-    "elevated": true
+    "elevated": false
    },
    {
     "withinH": 72,
     "n": 210,
     "ceilMedPct": 71.0,
     "pVsBaseline": 0.001,
-    "elevated": true
+    "elevated": false
    }
   ],
   "decay": [
@@ -13943,11 +13943,11 @@
   ],
   "rhoHoursVsCeiling": 0.18,
   "pHoursVsCeiling": 6.721905400424659e-07,
-  "persistenceH": 72,
+  "persistenceH": null,
   "retracted": {
    "claim": "highway SoC band resets within ~44 hours",
    "status": "NOT SUPPORTED",
-   "reason": "the drives the claim rested on (Jun 16-18) were already 50-97 h past the last highway drive, so they cannot bound a 44 h window; across the full corpus the elevation is detectable only within about the first 6 h and hours-since-highway does not predict urban ceiling monotonically."
+   "reason": "the drives the claim rested on (Jun 16-18) were already 50-97 h past the last highway drive, so they cannot bound a 44 h window; across the full corpus no elevation above the baseline is resolved at any tested window and hours-since-highway does not predict urban ceiling monotonically."
   }
  },
  "regimeTransition": {
@@ -16311,7 +16311,7 @@
    "mechanism": "usable-capacity (Ah) loss",
    "evidenceStatus": "MODELED ONLY - no observable of usable capacity or state of health in this corpus; an apparent capacity of the logged SoC scale is estimated separately",
    "observable": null,
-   "whyNoObservable": "cap_ah_est = CAP_KWH / V_pack_median is an algebraic restatement of the assumed 2.1 kWh nameplate, not a measurement, and carries zero capacity-fade information. A real measurement needs a coulomb count between two relaxed-OCV anchors spanning most of the pack window; the buffer never leaves ~44-82 % SoC in normal use, so passive OBD logging cannot produce one. A BMS that rescales its own SoC as the pack ages would additionally mask fade from any SoC-referenced proxy.",
+   "whyNoObservable": "cap_ah_est = CAP_KWH / V_pack_median is an algebraic restatement of the assumed 2.1 kWh nameplate, not a measurement, and carries zero capacity-fade information. A real measurement needs a coulomb count between two relaxed-OCV anchors spanning most of the pack window; the buffer never leaves its observed SoC range in normal use, so passive OBD logging cannot produce one. A BMS that rescales its own SoC as the pack ages would additionally mask fade from any SoC-referenced proxy.",
    "projectedBy": "cumulative gross capacity turnover (GTC) vs an unverified generic threshold",
    "thresholdGtc": 20000,
    "thresholdVerified": false,
@@ -97247,7 +97247,7 @@
      }
     ],
     "validationStatus": "partially confirmed",
-    "notes": "powerFade and resistanceVreg are explicitly linked (resistanceVreg.primaryEstimandRef=powerFade): a magnitude difference is expected since one is adjusted for HV-current logging density and the other is not (see their own methodology strings for the full distinction) -- In the published linear-temperature model the powerFade day-clustered 95 % interval excludes zero; its week-clustered sensitivity interval includes it. The resistanceVreg check interval excludes zero; it is a sensitivity on the same drives, not independent confirmation. The result depends on how temperature enters the model (3 of 6 specifications exclude zero). The trend is not established and no fade rate is claimed. Both metrics' own SECONDARY method (day random-intercept mixed-effects, statsmodels 0.15.0) failed to converge (LinAlgError: Singular matrix) -- disclosed here rather than omitted; cluster-robust OLS is authoritative for both, as already documented in degradationTrends.cellSpread/resistanceVreg themselves.",
+    "notes": "powerFade and resistanceVreg are explicitly linked (resistanceVreg.primaryEstimandRef=powerFade): a magnitude difference is expected since one is adjusted for HV-current logging density and the other is not (see their own methodology strings for the full distinction) -- In the published linear-temperature model the powerFade day-clustered 95 % interval excludes zero; its week-clustered sensitivity interval includes it. The resistanceVreg check interval excludes zero; it is a sensitivity on the same drives, not independent confirmation. The result depends on how temperature enters the model (3 of 6 specifications exclude zero). The trend is not established and no fade rate is claimed. Secondary method (day random-intercept mixed-effects): cell spread 1.50 [1.09, 1.91] mV/month (bfgs converged after lbfgs raised; only one solver counted, so it is unverified); resistance 1.86 [0.37, 3.34] mOhm/month (bfgs converged after lbfgs raised; verified by a second solver). Cluster-robust OLS is authoritative for both, as already documented in degradationTrends.cellSpread/resistanceVreg themselves.",
     "artifactIdentity": {
      "corpusHashShort": "9a77e3e105f9",
      "generatedAt": "2026-12-21T21:59:19.658862+00:00"
@@ -171987,7 +171987,7 @@
   "schemaVersion": 1,
   "stepPreferred": true,
   "monthsSlopeWithStepSpansZero": false,
-  "statement": "Within the 6.97-month window, a level shift around late September / early October (date chosen post hoc) fits better than a steady linear trend (model-derived), and the months slope still excludes zero with the shift allowed; degradation and real imbalance growth are neither established nor excluded; the cause is unidentified; the step size is conditional on a post hoc date and is not adjusted for selection.",
+  "statement": "Within the 6.97-month window, a level shift around late September / early October (date chosen post hoc) fits better than a steady linear trend (model-derived), and the months slope still excludes zero with the shift allowed; degradation and real imbalance growth are neither established nor excluded; the cause is unidentified; the step size is conditional on a post hoc date and is not adjusted for selection. A model with calendar-month fixed effects fits better still (AIC 5361.6 against 5390.1) and gives no linear slope.",
   "stepDate": "2026-10-01",
   "stepDateNote": "chosen post hoc and fixed; never re-picked (M573 Rev 2)",
   "inputs": {
@@ -172487,8 +172487,8 @@
   },
   "limits": [
    "step date chosen post hoc (the data-driven scan's best date is reported); AIC and intervals ignore date selection and multiplicity",
-   "residual lag-1 autocorrelation about 0.27; the late window is 8 days and the week-cluster count is small",
-   "month fixed effects fit as well as the step, so a single October step is not uniquely supported",
+   "residual lag-1 autocorrelation of day means 0.54; the late window of the matched contrast is 8 days; 30 week clusters",
+   "month fixed effects fit better than the step, so a single October step is not uniquely supported",
    "cold-start early-window intervals are wide: not detected, not excluded",
    "the polling regime is reported with the step, not excluded",
    "cell-level temperatures are not logged; the four pack sensors are integer degC",
@@ -200349,7 +200349,7 @@
   "reportingRule": "all procedures are shown in this fixed order with the same format; no single interval is designated primary and no envelope is formed; disagreement between procedures is reported, not tuned away",
   "reading": "sensitivities of conditional intervals to the choice of resampling unit and to small-cluster bias; they do not remove season, logging-regime or calendar-drift confounding and do not change the released estimators",
   "limits": [
-   "week blocks address serial dependence at the weekly scale only and about 20 weeks make the block bootstrap coarse",
+   "week blocks address serial dependence at the weekly scale only and 31 ISO weeks make the block bootstrap coarse",
    "CR2 and the wild bootstrap are small-cluster corrections, not a model of dependence",
    "the trend slopes are conditional on the design y ~ months + T + I",
    "one vehicle, May-December 2026 data"
@@ -328568,7 +328568,7 @@
    }
   ],
   "limitations": [
-   "Canonical-clean fuel-flow PID coverage is 648/878 drives (~43% of corpus km) and is urban-skewed (608/648 fuel drives are urban; only 5/23 highway drives are fuel-instrumented) and shoulder-enriched (30% of fuel drives vs 25% of the corpus; 238 Cold-cohort drives) — the headline figures rest on that subset, not the full corpus.",
+   "Canonical-clean fuel-flow PID coverage is 648/878 drives (~43% of corpus km) and is urban-skewed (608/648 fuel drives are urban; only 5/23 highway drives are fuel-instrumented) and unevenly spread over the thermal classes (shoulder 30% of fuel drives vs 25% of the corpus, Cold 37% vs 27%) — the headline figures rest on that subset, not the full corpus.",
    "Highway (n=5) and mixed-highway (n=14) drive-type splits are thin, fuel-instrumented samples; read as indicative, not settled.",
    "The generator→traction path has no logged PID anywhere in the corpus (§20 identifiability gap): every number in this section is a model-derived allocation, never a direct measurement.",
    "217 g/kWh (Nissan TR No.89) is a floor/optimum for the BSFC surface, never a flat conversion factor; TR No.90 (a different, 50%-efficiency concept engine) is corroborating context only, never a calibration input.",
@@ -686860,7 +686860,7 @@
    "one vehicle, May-December 2026 data",
    "most day pairs at distance 1-3 days come from dense weeks; larger distances are imprecise",
    "a smooth drift and positive residual autocorrelation are not separable without a model of the mean; the control addresses one direction only",
-   "HAC and block procedures are asymptotic with about 22 effective weeks; GLS assumes a stationary Gaussian AR(1)",
+   "HAC and block procedures are asymptotic with 30 ISO week clusters; GLS assumes a stationary Gaussian AR(1)",
    "none of these procedures removes confounding by season, logging regime or calendar",
    "season (or any smooth drift) collinear with months enters the slope and is invisible to residual diagnostics (a seasonal signal absorbed by the months regressor produced no residual autocorrelation in the harness)"
   ]

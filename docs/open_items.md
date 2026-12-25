@@ -1,5 +1,7 @@
 # Open items and the next-ingestion checklist (written 2026-11-16, after M705)
 
+- [OPEN, from M956] (1) Old master hash 91c147b1 in carried MyNISSAN basis notes: move hashes out of reader text (M965). (2) `test_crate_axes.js` fails on main too (`xbRated` not defined in the extracted model) and is not in CI: fix or retire (M961). (3) The pack/probe offsets quoted on Health and Conclusions were not verified.
+
 Owner decision (Andrii, 2026-11-16, chat): the remaining backlog items continue **with the next ingestion**. This file is the hand-over for a fresh session. Disk is ground truth: verify against `STATE.md`, the CHANGELOG head and `git log` before acting. Numbers here are pointers; every figure comes from a script-written JSON.
 
 ## 0. Hand-over index for the next session (written 2026-12-14, after M904; reviewed against the CHANGELOG, `tools/ingest_stages.json`, the payload and `xtrail_summary.jsx` on that date)

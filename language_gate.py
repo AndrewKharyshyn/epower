@@ -757,6 +757,21 @@ RULES = [
 ]
 
 _SCAN_CACHE = {}
+RULES.append(Rule("M956-gradient", "phrase", "M956: 9 C is the pack-to-intake gap, not the sensor gradient", phrase='by the fixed ~9°C spatial gradient'))
+RULES.append(Rule("M956-outpredicts", "phrase", "M956: absolute skill is low", phrase='clearly out-predicts SoC alone'))
+RULES.append(Rule("M956-trigger", "phrase", "M956: associational chart", phrase='demand, not SoC, sets the trigger'))
+RULES.append(Rule("M956-leading", "phrase", "M956: tags, derived from the sorted shares", phrase='The two leading triggers are'))
+RULES.append(Rule("M956-depleted", "phrase", "M956: the SoC difference is not resolved on All data", phrase='with a depleted buffer'))
+RULES.append(Rule("M956-benign", "phrase", "M956: p >= 0.05 is not resolved", phrase='moves in the benign direction'))
+RULES.append(Rule("M956-adverse", "phrase", "M956: derived from the p value", phrase='One measure looks adverse'))
+RULES.append(Rule("M956-elevmem", "phrase", "M956: sign error: the long windows are below baseline", phrase='an elevation is resolved only within'))
+RULES.append(Rule("M956-intent", "phrase", "M956: unobserved control intent", phrase='the generator holds it there'))
+RULES.append(Rule("M956-ride", "phrase", "M956: unobserved control intent", phrase='lets it ride a lower setpoint'))
+RULES.append(Rule("M956-baro", "phrase", "M956: corpus relief is about 1 km", phrase='Flat terrain means baro'))
+RULES.append(Rule("M956-early", "phrase", "M956: count is computed", phrase='Five early-May files lack the speed channel'))
+RULES.append(Rule("M956-oldsoc", "phrase", "M956: observed range is bound", phrase='about 44–82% SoC'))
+RULES.append(Rule("M956-hist", "phrase", "M956: internal history", phrase='In the historical v5-era corpus'))
+RULES.append(Rule("M956-odo", "phrase", "M956: the channel is the app distance counter", phrase='of odometer advance lies in'))
 
 
 def scan_text(text, rules=RULES):

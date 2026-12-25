@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M956 (2026-12-25): Text consistency fixes from the self-audit, and the SoC-memory sign error
+
+**Rationale.** Self-audit dashboard Medium/Low wording items (analyses/M956_spec.md, Director wording review); the review found that the SoC-ceiling memory claim had the wrong sign, fixed with its flag.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Semantic gate 2407 passed, 0 failed; 15 new language-gate rules (M956-*) for the retired wordings; two gate expectations updated (one Measured badge remains; wild-bootstrap p below 0.001 prints as such); four text-pin tests re-pinned from a reproduced main build. No ingestion; drive_master.csv unchanged.
+
+**Delta.** Wording: see the spec table and Rev 1. Stated deviation from "wording only": socBandReset.windows[44 h, 72 h].elevated true -> false, persistenceH 72 -> null, retracted.reason. The flag tested p < 0.05 without a sign; both ceilings (71.5, 71.0 %) are below the 73.5 % baseline, so the Conclusions claim of an elevation resolved within 44 h was wrong. Risk-map headline now counts the drawn rule (289 of 826, was 273). New key current_reversals_per_100km beside the deprecated starts_per_100km. Sentences spliced by tools/m956_splice.py; no estimate recomputed.
+
+**Deferred.** Master hash 91c147b1 in carried notes (M965); test_crate_axes.js already failing on main and outside CI (M961).
+
+**Files.** `xtrail_summary.jsx`, `compute_summary_arrays.py`, `derived_literals.py`, `cohort_arrays.py`, `cohort_arrays.json`, `summary_arrays.json`, `tools/m956_splice.py`, `tools/m573_cell_spread_step.py`, `tools/dependence_sensitivity.py`, `tools/serial_dependence.py`, `language_gate.py`, `semantic_gate.py`, `test_fmtp.js`, `test_conclusions_structure_view.js`, `test_m809_health_structure_view.js`, `test_m810_methods_tab_view.js`, `test_m811_evidence_links_view.js`, `xtrail_dashboard.html`, `analyses/M956_spec.md`, `docs/open_items.md`.
+
+
 ## M955 (2026-12-24): Recurrence gates for the self-audit wording classes
 
 **Rationale.** The High-severity wording defects fixed in M953 get automated checks so they cannot return (analyses/M955_spec.md); the empty-value check found one more: a sentence printing an empty column list, now conditional.
