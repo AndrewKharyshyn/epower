@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M957 (2026-12-25): One value for one thing: regeneration estimator, fuel figures side by side, median engine starts, names and units
+
+**Rationale.** Self-audit dashboard Medium 4, 13, 15, 16 and the naming part of Medium 1, the spread-fit interval key and the generator check (analyses/M957_spec.md Rev 1). No new estimate.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director spec review and wording review (fixes applied; binding check: 0 value mismatches). Semantic gate 0 failed; four text pins re-pinned; language_gate M957 rules.
+
+**Delta.** Conclusions regeneration lines read the cadence-stratified display (no pooled value, no contrast; B6 FAILED shown) instead of the former extraction. New Fuel-tab table lists the displayed L/100 km figures with population and method. Engine starts quoted as per-drive medians. One name for GTC; the energy-based factor states its unit; two typed EFC factors removed. City-heavy tile states its scenario mix. The shared-prior correlation between the two generator paths is no longer displayed (level ratio kept). spreadFitProvenance interval renamed ci95OlsFirstStage and the consistency-check exception removed.
+
+**Limits.** Legacy 2.1 kWh turnover figures are unchanged (owner decision, docs/open_items.md). The evidence-ledger energy median is M971.
+
+**Files.** `xtrail_summary.jsx`, `summary_config.json`, `summary_arrays.json`, `language_gate.py`, `tools/record_spread_fit.py`, `tools/consistency_checks.py`, `xtrail_dashboard.html`.
+
+
 ## M970 (2026-12-25): Daily-profile stability index without bootstrap duplicates
 
 **Rationale.** Self-audit code item A8, split from M961 (analyses/M970_spec.md Rev 1, Director review): a day drawn twice was counted twice in the adjusted Rand index. The block is not displayed.

@@ -74,9 +74,7 @@ def empty_values(texts):
 _POINT_KEYS = ("estimate", "value", "slope", "point", "median", "mean", "ratio", "diff", "difference")
 _CI_KEYS = {"ci95": None, "CI95": None, "matched2040Ci95": "matched2040Ratio", "ci95MohmPerMo": "slopeMohmPerMoTctrl"}
 # path -> reason the point may lie outside its interval
-POINT_ALLOWED = {
-    "/spreadFitProvenance/latest/slopeI": "OLS slope of the Huber-adjusted series beside a day-bootstrap interval with an OLS first stage (different estimator, labelled so in the payload); not displayed",
-}
+POINT_ALLOWED = {}      # M957: the former spread-fit exception is gone (its interval key now says which fit it belongs to)
 
 
 def point_in_interval(payload, rel_tol=0.005):

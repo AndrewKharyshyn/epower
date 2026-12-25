@@ -786,6 +786,14 @@ RULES.append(Rule("M960-offset-applied", "phrase", "M960: the figure is an energ
 RULES.append(Rule("M960-offset-declared", "phrase", "M960: the figure is an energy-balance closure term, not a sensor offset", phrase="Declared current offset applied"))
 RULES.append(Rule("M960-offset-reported", "phrase", "M960: only some net-draw figures subtract the closure term", phrase="Net-draw metrics are reported with this offset applied"))
 RULES.append(Rule('M970-duty-profiles', "phrase", 'M970: the day partition reproducing under resampling is not evidence of distinct duty profiles', phrase='stable recurring duty profiles'))
+RULES.append(Rule('M957-crawl-title', "phrase", 'M957: the low-crawl claim rested on the unquoted 0-10 km/h bin', phrase='lower at crawl speeds than at arterial'))
+RULES.append(Rule('M957-higher-speeds', "phrase", 'M957: recovery is not monotone in speed', phrase='higher at higher speeds'))
+RULES.append(Rule('M957-matched-routes', "phrase", 'M957: the values are drive-class medians', phrase='start frequency (matched routes)'))
+RULES.append(Rule('M957-pure-city', "phrase", 'M957: the city-heavy scenario is a mix, not pure city', phrase='pure city-heavy'))
+RULES.append(Rule('M957-gtc-name', "phrase", 'M957: one name per turnover quantity', phrase='gross throughput cycles'))
+RULES.append(Rule('M957-shared-prior-r', "phrase", 'M957: the shared-prior correlation is not shown', phrase='paths with shared priors correlate'))
+RULES.append(Rule('M957-legacy-regen', "phrase", 'M957: the legacy regeneration estimator is not quoted on Conclusions', phrase='legacy extraction reference (regenCaptureMeta'))
+RULES.append(Rule('M957-efc-literal', "phrase", 'M957: typed EFC factor', phrase='2.058 × standard EFC by construction'))
 
 
 def scan_text(text, rules=RULES):
