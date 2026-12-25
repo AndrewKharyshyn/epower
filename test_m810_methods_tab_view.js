@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M957: pins re-pinned (value-consistency wording, fuel table and regeneration line (analyses/M957_spec.md)); old pins reproduced from the origin/main build.
 // M960: pins re-pinned (energy-balance closure term wording); old pins reproduced from the origin/main build.
 // M959: pins re-pinned (chart display corrections); old pins reproduced from the origin/main build.
 // M958: pins re-pinned (dash-odometer comparison replaced the app-counter share); old pins reproduced from the origin/main build.
@@ -30,19 +31,19 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "efdbfbf2089a4fb92e5e3b521972b35b6b8f11cfcdb36f9c91871fe34928f7bb",
- "warm": "375ebe365f85e02f4a83a60a4b4c64ed67734b39baf2a196f024534602a255ab",
- "shoulder": "ac4930339d9da3d5fb559a9d0cc63e814ae3c224f4e079ae8142db21d32e58e3",
- "cold": "c8854592fdfe56481a075619024aee52328c32eaf11e33456fa1a66409256d48",
- "compare": "e25466cd727e79b97fabb4bbb4e3c77a410f873dc52a35c9f00806b348a02ea2"
+ "all": "9c28e5bd61dbd5b692724d29ff61146b58c3e1f88d099dcf082a0cbd8012de81",
+ "warm": "c51910fc0dce6ed2cc995206fdb8fa40f7e599f8ee49b3703c999ba805c78ed2",
+ "shoulder": "2d4434722a7420347b2b81c918c8c232aef7547978e2d1ac81d394b39b6d9116",
+ "cold": "3d7d593d98ff8b7721005c077892732a3a48684aa94fd3d02f4ae8085d6b260b",
+ "compare": "8b743e3c33e73fd181f90824f2760aae64d2b65c2716097d872130036489cae0"
 };
 const PIN_OTHER = {
- "charts": "2efb0f855e4ed5f20cefcea474c67faa082ac94e951f6a53037811bcd9fe8736",
- "fuel": "ec3985a6d054eb36949e261494437839282f83b5c03580041872e36a0223c94c",
+ "charts": "ba7acd07bc20d84add97796afbe609f3bc88e385594fada4e6b5bb72887a07f6",
+ "fuel": "99b268b9effc027e75b6b18f3ad174fd4d7029686732a5b859255a5bd9adb9a8",
  "highway vs city": "5b2456de4ff17dd33dd71c114a5468deddcf94fc49e274b71e44ecda4b814606",
  "thermal": "686f74d4dd951fc5b5e4a8e1b445f7e746f9d6b5830ad97f29bff65db1627a0e",
  "records": "df160d2b5f43131e190a74c91509baeead7ff7df5bcd8136dcbd657ef85b6f1c",
- "health": "9848b857335ffa2ef75d9e7713699bed887eb209a5086ade03e5eb27f80e6ee7",
+ "health": "1812613a74c2fde2ee7899495ba72f489ff32a7cb233fcfff56f01db1f782b81",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 const NAV = 'Data&methodsmethods?Methods&Glossary';

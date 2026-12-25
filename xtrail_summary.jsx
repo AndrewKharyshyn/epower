@@ -172,6 +172,21 @@ const S = buildS(config, arrays);
 const capKwhText = () => { const v = S.constantProvenance?.CAP_KWH?.value; return v==null ? "n/a (CAP_KWH missing from the payload)" : v; };
 const capSrcText = () => S.constantProvenance?.CAP_KWH?.source || "source unavailable";
 // M415 exposure-basis helpers: every text below binds to S.exposureBasis (payload labels, factor line, legacy disclosure values); nothing is typed
+/* M957 (analyses/M957_spec.md): the Conclusions regeneration line, bound to the cadence-stratified display (S.regenDisplayV2, all drives): the 10-20 km/h cell and the five cells 50-100 km/h per polling group,
+   no pooled value and no contrast between the groups. An unsupported cell prints "not shown". */
+const regenStrataLine = () => {
+  const D = S.regenDisplayV2, C = D && D.cohorts && D.cohorts.all; if (!C) return "cadence-stratified display not available";
+  const HI = ["50-60", "60-70", "70-80", "80-90", "90-100"], f = v => Number(v).toFixed(2);
+  const one = (key, label) => {
+    const s = C.strata && C.strata[key]; const rows = s && s.views.speed.bySoc.allSoc.rows; if (!rows) return `${label}: not shown`;
+    const lo = rows["10-20"], hi = HI.map(k => rows[k]);
+    const low = lo && lo.status === "supported" ? `10–20 km/h ${f(lo.eff)} % [${f(lo.ci95[0])}, ${f(lo.ci95[1])}]` : "10–20 km/h not shown";
+    const high = hi.every(r => r && r.status === "supported") ? `five 10 km/h cells over 50–100 km/h ${f(Math.min(...hi.map(r => r.eff)))}–${f(Math.max(...hi.map(r => r.eff)))} % (cell CIs within ${f(Math.min(...hi.map(r => r.ci95[0])))}–${f(Math.max(...hi.map(r => r.ci95[1])))})` : "cells over 50–100 km/h not shown";
+    return `${label} (${s.design.drives} drives, ${s.design.days} days): ${low}; ${high}`;
+  };
+  const b6 = D.b6Reference;
+  return `Cadence-stratified native apparent KE recovery (assumed mass), all drives, 95 % day-clustered CI · ${one("slow", "Slow-polled")} · ${one("fast", "Fast-polled")} · groups not compared${b6 ? ` · B6 cadence-invariance check FAILED (${b6.supportedCellsFailing} of ${b6.nSupportedCells} supported cells failing)` : ""}`;
+};
 const xbRated = () => S.exposureBasis?.basis === "rated5Ah";
 const xbLab = (k) => S.exposureBasis?.labels?.[k] || "";
 const xbRefUnit = () => xbRated() ? `${S.exposureBasis.referenceAh} Ah` : `${capKwhText()} kWh`;
@@ -792,9 +807,9 @@ const GLOSSARY_ABBR = [
   ["PID","Parameter ID \u2014 one OBD data channel; 'PID-covered' drives are those where that channel was logged."],
   ["RPM","Engine speed. The engine is a generator here, decoupled from road speed."],
   ["DoD","Depth of Discharge \u2014 how far the battery is drained in one cycle (%). A buffer pack cycles shallow and often."],
-  ["GTC","Gross Throughput Cycles \u2014 energy cycled through the cells \u00F7 1\u00D7 pack capacity (double-counts charge + discharge). A local wear-exposure proxy, NOT a recognised industry cycle-life metric \u2014 depends on the reference capacity (" + (xbRated() ? xbLab("rated") : "the unverified 2.1 kWh") + "). \u2248 2\u00D7 FCE / standard EFC."],
+  ["GTC","Gross capacity turnover \u2014 energy cycled through the cells \u00F7 1\u00D7 pack capacity (double-counts charge + discharge). A local wear-exposure proxy, NOT a recognised industry cycle-life metric \u2014 depends on the reference capacity (" + (xbRated() ? xbLab("rated") : "the unverified 2.1 kWh") + "). \u2248 2\u00D7 FCE / standard EFC."],
   ["FCE","Full-Cycle Equivalents \u2014 gross throughput \u00F7 2\u00D7 pack capacity (a full cycle = one discharge + one charge), so FCE \u2248 GTC \u00F7 2. The quantity on this dashboard that maps onto the industry-standard EFC definition below \u2014 distinct from GTC."],
-  ["EFC (standard)","Equivalent Full Cycles, industry convention \u2014 gross discharge \u00F7 pack capacity (depth-referenced: one 100% cycle = two 50% cycles = ten 10% cycles = 1 EFC). \u2248 FCE on this corpus (differ by " + (S.metricConvention ? ((S.metricConvention.fceOverStandardEfc - 1) * 100).toFixed(1) : "a few") + "%, the charge-discharge imbalance: SoC drift, unlogged use, energy-balance closure term, auxiliaries); a different quantity from GTC and from Rainflow-EFC below \u2014 do not conflate any of the three."],
+  ["EFC (standard)","Equivalent Full Cycles, industry convention \u2014 gross discharge \u00F7 pack capacity (depth-referenced: one 100% cycle = two 50% cycles = ten 10% cycles = 1 EFC). \u2248 FCE on this corpus (in Ah they differ by " + (S.metricConvention ? ((S.metricConvention.fceOverStandardEfc - 1) * 100).toFixed(1) : "a few") + "%, the charge-discharge imbalance: SoC drift, unlogged use, energy-balance closure term, auxiliaries); a different quantity from GTC and from Rainflow-EFC below \u2014 do not conflate any of the three."],
   ["EFC (Rainflow)","A separate cycle count from ASTM-style rainflow decomposition of the raw SoC trace \u2014 sums counted depth-of-discharge (DoD) fractions rather than integrating current. Differs from FCE / standard EFC on this corpus by " + (S.ledgerCrossCheck?.matchedAll ? Math.abs(S.ledgerCrossCheck.matchedAll.excessPct).toFixed(1) + "% (" + (S.ledgerCrossCheck.matchedAll.excessPct > 0 ? "above" : "below") + " coulometric FCE on the current exposure reference; the sign and size depend on the reference)" : "a few percent") + "; a definitional offset (different algorithm, different signal path), not a measurement disagreement."],
   ["SOH","State of Health \u2014 remaining capacity/performance vs new (%). The 80% figure used here is generic guidance, not a pack rating."],
   ["CI","Confidence Interval \u2014 the plausible range; one that spans zero means 'not distinguishable from no effect.'"],
@@ -2614,7 +2629,7 @@ function CycleProjectionChart() {
       style: {
         color: "#0f172a"
       }
-    }, "Gross Throughput Cycles (GTC)"), " is the total charge + discharge energy passing through the battery divided by the assumed pack capacity. Because both directions are counted, roughly ", /*#__PURE__*/React.createElement("strong", null, "2 GTC ≈ one conventional full-cycle equivalent"), ". GTC is an exposure counter, ", /*#__PURE__*/React.createElement("strong", null, "not"), " a battery-health measurement — more GTC means more accumulated use, but it does not translate into a specific percentage of capacity loss.", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+    }, "Gross capacity turnover (GTC)"), " is the total charge + discharge energy passing through the battery divided by the assumed pack capacity. Because both directions are counted, roughly ", /*#__PURE__*/React.createElement("strong", null, "2 GTC ≈ one conventional full-cycle equivalent"), ". GTC is an exposure counter, ", /*#__PURE__*/React.createElement("strong", null, "not"), " a battery-health measurement — more GTC means more accumulated use, but it does not translate into a specific percentage of capacity loss.", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
       style: {
         color: "#b45309"
       }
@@ -3405,7 +3420,7 @@ function CycleProjectionChart() {
             [Math.round(observedRate).toLocaleString("en-US"),"GTC / year",
               `observed pace, v5 accounting (${daysIncl} days, highway-heavy — M238: not the Capacity-fade tab's lifetime-avg-mileage figure)`,"#22c55e"],
             [cityHeavyProj ? cityHeavyProj.rate.toLocaleString("en-US") : "—","GTC / year",
-              "pure city-heavy equivalent (v5 scenario model" + (xbRated() ? "; legacy 2.1 kWh basis; scenario, not comparable with the rated pace" : "") + ")","#f97316"],
+              "city-heavy scenario mix, " + (cityHeavyProj&&cityHeavyProj.mix?`${cityHeavyProj.mix.city}/${cityHeavyProj.mix.mixed}/${cityHeavyProj.mix.highway} % city/mixed/highway`:"mix not stored") + " (v5 scenario model" + (xbRated() ? "; legacy 2.1 kWh basis; scenario, not comparable with the rated pace" : "") + ")","#f97316"],
           ].map(([v,l,n,c],i)=>(
             <div key={l+i} style={{background:"#f1f5f9",borderRadius:6,padding:"8px 10px",textAlign:"center"}}>
               <div style={{fontSize:16,fontWeight:800,color:c}}>{v}</div>
@@ -7562,7 +7577,7 @@ function GeneratorTractionRecon() {
           <li style={{marginBottom:5}}><strong>In the reconstruction f_gen rises with drive class.</strong> Urban <strong>{(dtUrban?.fGen*100).toFixed(0)}%</strong> → mixed {(dts.find(d=>d.type==="mixed")?.fGen*100||0).toFixed(0)}% → mixed-highway {(dts.find(d=>d.type==="mixed_highway")?.fGen*100||0).toFixed(0)}% → highway <strong>{(dtHwy?.fGen*100).toFixed(0)}%</strong>. This is the model-derived ordering only: steadier, higher-average-power demand is allocated more to the generator under the assumed priors.</li>
           <li style={{marginBottom:5}}><strong>Efficiency chain (model-derived indices, not measured).</strong> Engine-brake/fuel ratio η_eng ≈ <strong>{C.corpus.etaEng}</strong> (implied by the assumed BSFC surface; fuel energy = logged volume × assumed E10 LHV); generator-bus/fuel ratio η_bus ≈ <strong>{C.corpus.etaBus}</strong> (affected by SoC drift, regen and unmetered auxiliary loads); net traction/fuel index ≈ {(F.etaTankToTraction*100).toFixed(0)}%.</li>
           <li style={{marginBottom:5}}><strong>The engine-efficiency surface (BSFC) is an assumption; the share of time in each engine-speed range is logged.</strong> The best-point (OPT) band, {S.rpmOptBand?.primary?.band?.[0] ?? "n/a"}–{S.rpmOptBand?.primary?.band?.[1] ?? "n/a"} rpm, holds {(() => { const O=S.rpmOptBand, P=O&&O.primaryRule, P3=O&&O.primary; if(!P) return "a share of engine-on time (n/a)"; const ev=[P.pct,...Object.values(O.edgeSensitivityRule||{})].filter(x=>typeof x==="number"); return <><strong>{P.pct.toFixed(1)}%</strong> of engine-on time (rpm &gt; 400, 1&nbsp;Hz grid, pooled, all drives; 95 % CI {P.ci95Pct[0].toFixed(1)}–{P.ci95Pct[1].toFixed(1)}, day-clustered bootstrap; {P.nDrives} drives, {P.nDaysWithEngineOn} days with engine-on time ({P.nDays} resampled), <strong>{(P.ruleEngineOnSeconds/3600).toFixed(1)}</strong> engine-on h); moving both band edges by 50 or 100 rpm gives {Math.min(...ev).toFixed(1)}–{Math.max(...ev).toFixed(1)}%, a band-definition range, not an interval</>; })()} — an observed occupancy of logged engine rpm (rpm &gt; 400, 1&nbsp;Hz grid, duration-weighted). The optimum itself is an external OEM value (Nissan Technical Review No. 89, KR15DDT; model_constants.py) and the surface is assumed, keyed on RPM/boost bins. Nissan's own “&gt;{R.rpmFinding.nissanClaimPct}% at best point” claim is context, not the source, and is not comparable with this occupancy. </li>
-          <li style={{marginBottom:5}}><strong>Two model paths with shared priors correlate; the level offset is the informative quantity.</strong> A fuel/BSFC model (Path B) and a vehicle-speed road-load model (Path A) show a correlation of <strong>r = {R.crossval.pearsonR}</strong> across n={R.crossval.nDrives} drives — an association under shared priors that does not validate the generator split. A residual level offset (Path A/Path B ratio median {R.crossval.genRatioMedian}, IQR [{R.crossval.genRatioIqr[0]}, {R.crossval.genRatioIqr[1]}]) is reported, not tuned away.</li>
+          <li style={{marginBottom:5}}><strong>Two model paths with shared priors: the level offset is the informative quantity.</strong> A fuel/BSFC model (Path B) and a vehicle-speed road-load model (Path A) share priors, so their agreement does not validate the generator split (n={R.crossval.nDrives} drives). A residual level offset (Path A/Path B ratio median {R.crossval.genRatioMedian}, IQR [{R.crossval.genRatioIqr[0]}, {R.crossval.genRatioIqr[1]}]), a spread over drives, not a confidence interval (n={R.crossval.nDrives}, pre-M366 basis), is reported, not tuned away.</li>
           <li><strong>How f_gen changes when one assumption changes.</strong> The sensitivity test changes one assumption at a time (nine changes in all: BSFC up and down, generator efficiency, auxiliary power, cold-start penalty). Under each change f_gen is <strong>{fgLo!=null?fgLo.toFixed(2):"—"}–{fgHi!=null?fgHi.toFixed(2):"—"}</strong> (point values). {(fgLo!=null&&fgHi!=null&&fgLo<=0.5&&fgHi>=0.5)?"This range includes one half, so this reconstruction does not establish whether the battery or the generator supplies the larger share":"This is the model-derived range under these changes"}. <span style={{color:"#94a3b8"}}>The sensitivity values are recomputed on the current corpus at every ingestion, on raw/ = sha256-verified originals (M366). They are descriptive point values with no interval. The cross-validation still rests on its 82-drive recovered file, which predates the current raw basis and cannot be recomputed (see the crossval label and Limitation 5). The engine-speed finding is a one-off pass on {R.rpmFinding.corpusWideDrives} drives and is not refreshed.</span></li>
         </ol>
       </div>
@@ -10731,6 +10746,27 @@ function HandoffSequence() {
 
 
 // M334 (owner decision O1): the Fuel tab banner renders ONLY from the script-written S.fuelContract (tools/fuel_contract.py); no number is typed here.
+/* M957 (analyses/M957_spec.md): the displayed L/100 km figures side by side, each with its population and method; every value binds to the key its own chart reads. No figure is recomputed or ranked. */
+function FuelReconcile() {
+  const G = S.generatorTractionRecon, B = S.socBalancedFuel, Z = S.fuelAnalytics, T = S.fuelShortTrips, E = S.fuelTripEligibility;
+  const P = Z && Z.fuel01 && Z.fuel01.pooledAll, H = Z && Z.headline2km && Z.headline2km.e1, U = T && T.rows && T.rows["0.5+"] && T.rows["0.5+"].UplusZ0, A = E && E.arms && E.arms.P;
+  const ci = c => c ? `${Number(c[0]).toFixed(2)}–${Number(c[1]).toFixed(2)}` : "no interval stored", v = x => x == null ? "—" : Number(x).toFixed(2), n = x => x == null ? "—" : x.toLocaleString("en-US");
+  const rows = [
+    G && G.corpus && ["Reconstruction corpus", v(G.corpus.fuelL), "no interval stored", `${n(G.nDrives)} drives, ${n(G.commonSupport?.headline?.days)} days, ${n(G.kmProduction)} km`, "logged fuel rate integrated over engine-on samples, master distance"],
+    B && ["Fuel-counter drives, canonical-clean", v(B.rawFleetL100), "no interval stored", `${n(B.nDrives)} drives, ${n(B.nDays)} days, ${n(B.totalDistKm)} km`, "app-calculated counter over integrated speed distance"],
+    B && B.socBalancedFleetBoot && ["Same drives, SoC-balanced (scenario)", v(B.socBalancedFleetL100), ci(B.socBalancedFleetBoot.ci95), `${n(B.nDrives)} drives, ${n(B.nDays)} days`, `counter with a scenario correction (assumed ${B.capKwhAssumed} kWh and engine efficiency)`],
+    P && ["Trips ≥ 0.5 km with fuel logged", v(P.est), ci(P.ci95), `${n(P.nTrips)} trips, ${n(P.nDays)} days`, "counter, ratio of sums, master distance"],
+    U && ["Trips ≥ 0.5 km, trips with no fuel logged counted as zero", v(U.est), ci(U.ci95), `${n(U.nTrips)} trips, ${n(U.nDays)} days`, "counter, ratio of sums, master distance"],
+    H && ["Trips ≥ 2 km", v(H.est), ci(H.ci95), `${n(H.nTrips)} trips, ${n(H.nDays)} days`, "counter, ratio of sums, master distance"],
+    A && ["Trips ≥ 2 km on full-resolution distance", v(A.est), ci(A.ci95), `${n(A.nTrips)} trips, ${n(A.nDays)} days`, "counter, ratio of sums, selection and distance at full resolution"]
+  ].filter(Boolean);
+  return (<div data-fuel-reconcile="1" style={{overflowX:"auto"}}>
+    <table style={{width:"100%",borderCollapse:"collapse",fontSize:10}}><thead><tr style={{color:"#64748b",textAlign:"left"}}><th style={{padding:"2px 8px"}}>Figure</th><th>L/100 km</th><th>95 % interval</th><th>Population</th><th>Method</th></tr></thead>
+      <tbody>{rows.map(r => (<tr key={r[0]} style={{borderTop:"1px solid #e2e8f0"}}>{r.map((c, i) => (<td key={i} style={{padding:"2px 8px"}}>{c}</td>))}</tr>))}</tbody></table>
+    <p style={{fontSize:9.5,color:"#475569",marginTop:4}}>The figures differ in population, fuel source (rate or counter), distance basis and, in one row, a scenario correction. None is singled out as the correct one. Intervals are day-clustered 95 % bootstrap intervals; the scenario interval does not include the uncertainty of the assumed capacity and engine efficiency.</p>
+  </div>);
+}
+
 // M337 Fuel analytics v1 (FUEL-12, FUEL-01, FUEL-11): every figure binds to S.fuelAnalytics (script-written by tools/fuel_analytics.py)
 const FX_TEMP_COL={"<40C":"#2563eb","40-60C":"#f59e0b",">=60C":"#dc2626",unknown:"#94a3b8"};
 const fxPct=(v,d=2)=>(v>0?"+":v<0?"−":"")+Math.abs(v*100).toFixed(d)+"%";
@@ -14569,6 +14605,7 @@ export default function App() {
         <Section title="Generator allocation: feasible interval per drive (companion to the flow diagram above; reconstructed quantities)" accent="#0f766e"><GeneratorFeasibilityView/></Section>
         <Section title={`SoC-Balanced Fuel Consumption (accumulator subset${S.socBalancedFuel?.dateSpan ? `, ${S.socBalancedFuel.dateSpan[0]}–${S.socBalancedFuel.dateSpan[1]}` : ""})`} accent="#16a34a"><SocBalancedFuel/></Section>
         <Section seasonAware title={`Cold-start fuel-rate association (adjusted; accumulator subset${S.thermalFuelPenalty?.dateSpan ? `, ${S.thermalFuelPenalty.dateSpan[0]}–${S.thermalFuelPenalty.dateSpan[1]}` : ""})`} accent="#dc2626"><ThermalFuelPenalty/><ThermalSupport part="fuel"/></Section>
+        <Section title="Fuel consumption figures side by side (L/100 km)" accent="#0f766e"><FuelReconcile/></Section>
         <Section seasonAware title={`Fuel data consistency: rate integral versus counter (logged/app-calculated; ${S.fuelAnalytics?.reconciliation?.analysisEligible} trips)`} accent="#0f766e"><FuelAgreement/></Section>
         <Section seasonAware title="Fuel consumption versus trip length (logged counter; descriptive)" accent="#0f766e"><FuelVsTripLength/></Section>
         <Section seasonAware title="Fuel use across trips and over time (logged counter; descriptive)" accent="#0f766e"><FuelDistributionTrend/></Section>
@@ -15728,7 +15765,7 @@ export default function App() {
           </GeneralGroup>
 
           <GeneralGroup title="Regenerative braking" evidence={["Regenerative braking"]}>
-            <GeneralConclusion status="derived" text="Apparent kinetic-energy recovery is the energy returned to the battery divided by the kinetic energy of the speed drop (assumed mass; no correction for grade or losses). It is low at crawl speeds and higher at higher speeds. The ratio does not say why." metric={`earlier extraction method (not the one shown on the Regeneration tab) · all drives · apparent ratio 50\u2013110 km/h ${S.regenCaptureMeta?.plateauLo}–${S.regenCaptureMeta?.plateauHi}%`} items={["Apparent kinetic-energy recovery proxy is lower at crawl speeds than at arterial/highway speeds"]} />
+            <GeneralConclusion status="derived" text="Apparent kinetic-energy recovery is the energy returned to the battery divided by the kinetic energy of the speed drop (assumed mass; no correction for grade or losses). The ratio does not say why." metric={regenStrataLine()} items={["Apparent kinetic-energy recovery is lower at 10–20 km/h than at 50–100 km/h within each polling group"]} />
           </GeneralGroup>
 
           <GeneralGroup title="Driving-condition effects" evidence={["Validation, uncertainty & evidence limits"]}>
@@ -15773,7 +15810,7 @@ export default function App() {
           <EvidenceGroup title="Architecture & control behaviour">
             <ConclusionItem status="derived"
               title="The traction battery is used as a power buffer rather than as an energy reservoir"
-              metric={`gross throughput ${M294.grossKwh?.toLocaleString("en-US")} kWh = ${M294.grossOverDischarge}× gross discharge (${M294.dischargeKwh?.toLocaleString("en-US")} kWh, arithmetic, not evidence of buffer use) · charge/discharge ${M294.chargeOverDischarge}`}
+              metric={`gross throughput ${M294.grossKwh?.toLocaleString("en-US")} kWh = ${M294.grossOverDischarge}× gross discharge in kWh (${M294.dischargeKwh?.toLocaleString("en-US")} kWh, arithmetic, not evidence of buffer use) · charge/discharge ${M294.chargeOverDischarge}`}
               text="Propulsion energy comes from fuel via the generator. The pack repeatedly absorbs and releases short bursts to balance power. Gross throughput (charge plus discharge) is about twice gross discharge because charge and discharge are nearly equal. The per-drive SoC change is small by comparison, so the pack ends near where it began. Net SoC change is a percentage, not an energy, and is not converted to kWh without a capacity/OCV model."
               caveat={`One vehicle, ${S.dateRange}; ${S.cohortMeta?.warm?.observed ?? "—"} Warm, ${S.cohortMeta?.shoulder?.observed ?? "—"} Shoulder and ${S.cohortMeta?.cold?.observed ?? "—"} Cold observed drives; pack behaviour below the coldest logged probe reading is not observed. This interprets a usage pattern and was not tested against an alternative such as a controller SoC policy. It is not a measured chemistry or capacity. Pack kWh (integrated from logged BMS V and I) do not depend on pack capacity; GTC/FCE and C-rate are normalised by ${xbRated() ? "the rated 5 Ah reference (documentary) and scale inversely with it" : "the unverified 2.1 kWh constant and scale with it"}; rainflow EFC uses SoC percentage amplitudes and does not.`}
             />
@@ -15805,7 +15842,7 @@ export default function App() {
             <ConclusionItem status="derived"
               title="Cumulative throughput and cycle-equivalents (capacity-scaled)"
               metric={`${S.grossThroughputKwh?.toLocaleString("en-US")} kWh gross · GTC ${S.gtcSum?.toFixed(1)} · FCE ${S.fceSum?.toFixed(1)} · rainflow-EFC ${S.rfEfcSum?.toFixed(1)}`}
-              text="Gross throughput divided by pack capacity gives gross-throughput cycles (GTC); a full cycle is one discharge plus one charge, so full-cycle-equivalents (FCE) ≈ GTC ÷ 2. Rainflow counting on the raw SoC trace derives a matching cycle total from an independent signal path."
+              text="Gross throughput divided by pack capacity gives gross capacity turnovers (GTC); a full cycle is one discharge plus one charge, so full-cycle-equivalents (FCE) ≈ GTC ÷ 2. Rainflow counting on the raw SoC trace derives a matching cycle total from an independent signal path."
               caveat={"GTC is a project-specific wear proxy, not a rated cycle life. GTC and FCE scale inversely with the selected reference (currently " + xbRefText() + "; physical throughput unchanged); rainflow-EFC uses the logged SoC scale and does not." + xbLegacyNote() + (S.loggerCadence?.sensitivity ? ` Emulated sampling sensitivity: thinning the fast-cadence drives to the slow-regime cadence lowers their gross throughput by ${((1-S.loggerCadence.sensitivity.grossThroughputRatio.fastToSlow.ci95[1])*100).toFixed(1)}–${((1-S.loggerCadence.sensitivity.grossThroughputRatio.fastToSlow.ci95[0])*100).toFixed(1)}% (95% CI; point ${((1-S.loggerCadence.sensitivity.grossThroughputRatio.fastToSlow.estimate)*100).toFixed(1)}%); those drives carry ${(S.loggerCadence.sensitivity.corpusImplication.fastRegimeShareOfGrossThroughput*100).toFixed(1)}% of this total (descriptive, under the emulation; see Methods, Data provenance).` : "")}
             />
             <ConclusionItem status="derived"
@@ -15866,9 +15903,9 @@ export default function App() {
 
           <EvidenceGroup title="Regenerative braking">
             <ConclusionItem status="derived"
-              title="Apparent kinetic-energy recovery proxy is lower at crawl speeds than at arterial/highway speeds"
-              metric={`legacy extraction reference (regenCaptureMeta; not the displayed regenDisplayV2 estimator) · all drives · 50\u2013110 km/h ${S.regenCaptureMeta?.plateauLo}\u2013${S.regenCaptureMeta?.plateauHi}% · 0\u201330 km/h ${S.regenCaptureMeta?.crawlEff}%`}
-              text="Apparent kinetic-energy recovery is charge-direction energy at the battery terminals (from logged current and voltage) divided by assumed-mass ½m·Δv². It is lower at crawl speeds and higher at arterial/highway speeds. The ratio does not say why."
+              title="Apparent kinetic-energy recovery is lower at 10–20 km/h than at 50–100 km/h within each polling group"
+              metric={regenStrataLine()}
+              text="Apparent kinetic-energy recovery is charge-direction energy at the battery terminals (from logged current and voltage) divided by assumed-mass ½m·Δv². The ratio does not say why."
               caveat="Not corrected for grade, friction braking, aero or rolling losses, so it is not a closed energy balance. A balance needs the GPS-altitude grade channel, present on later drives."
             />
           </EvidenceGroup>
@@ -16213,10 +16250,10 @@ export default function App() {
                 watch:"Band narrowing below 15 pp median (unvalidated screening threshold) would be consistent with reduced usable window from BMS derating the weakest cell; other causes (control-strategy change, driving mix) are not excluded. Generator trigger and stop thresholds will also shift.",
                 col:"#60a5fa"
               },{
-                n:"6", label:"Engine-generator start frequency (matched routes)",
+                n:"6", label:"Engine-generator start frequency (drive-class medians)",
                 ref:(()=>{
                   const D=S.engineStartsByType||[], urb=D.find(x=>x.label==="Urban"), hw=D.find(x=>x.label==="Highway");
-                  return (urb&&hw) ? `${urb.label}: ${urb.avg} starts / 100 km · ${hw.label}: ${hw.avg} starts / 100 km.` : "See Engine ON/OFF Cycling chart.";
+                  return (urb&&hw) ? `median per-drive · ${urb.label}: ${urb.median} starts / 100 km (n=${urb.n} drives) · ${hw.label}: ${hw.median} starts / 100 km (n=${hw.n} drives).` : "See Engine ON/OFF Cycling chart.";
                 })(),
                 watch:"Rising start frequency on matched routes at matched speed and temperature would be a candidate symptom of capacity fade forcing shorter buffer cycles (hypothesis; control-strategy changes are an alternative).",
                 col:"#a78bfa"

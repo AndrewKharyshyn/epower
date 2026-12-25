@@ -35,6 +35,6 @@ assert not CC.empty_values({"a": "Any reading betweenand°CDownload; (95% CI) Ka
 # R5
 n, bad = CC.point_in_interval({"a": {"value": 2.0, "ci95": [1.0, 1.5]}, "b": [{"estimate": 1.2, "ci95": [1.0, 1.5]}], "matched2040Ratio": 2, "c": {"matched2040Ratio": 3.0, "matched2040Ci95": [2.0, 4.0]}})
 assert n == 3 and [b[0] for b in bad] == ["/a"], (n, bad)
-n, bad = CC.point_in_interval({"spreadFitProvenance": {"latest": {"slopeI": {"value": 1.033, "ci95": [0.612, 1.025]}}}})
-assert n == 1 and not bad and all(CC.POINT_ALLOWED.values()), "the listed case is allowed by name, with its reason"
+n, bad = CC.point_in_interval({"spreadFitProvenance": {"latest": {"slopeI": {"value": 1.033, "ci95OlsFirstStage": [0.612, 1.025]}}}})
+assert n == 0 and not bad and not CC.POINT_ALLOWED, "M957: a differently named interval is not read as the interval of the point"
 print("test_m955_consistency_checks: OK")
