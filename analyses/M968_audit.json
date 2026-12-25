@@ -1,0 +1,34 @@
+{
+ "agent": "analytical-auditor (blind)",
+ "date": "2026-12-25",
+ "reproduced": true,
+ "n": 350,
+ "days": 132,
+ "cvDiffQuadMinusArr": -1.109,
+ "se": 0.468,
+ "seedsBeatingBy1SE": "200/200",
+ "seedsBeatingBy2SE": "134/200",
+ "slopes": {
+  "quad": [
+   0.75,
+   -0.077,
+   1.673
+  ],
+  "arr": [
+   1.05,
+   0.091,
+   2.149
+  ],
+  "linear": [
+   1.501,
+   0.26,
+   2.964
+  ]
+ },
+ "issues": [
+  "Arrhenius original-scale slope differs by definition (auditor: beta times mean smeared fit; script: M622 reference covariates); quadratic matches exactly",
+  "Arrhenius interval excluding zero depends on specification",
+  "1 SE of 10 overlapping folds is a weak bar",
+  "day-blocked CV ranks interpolation fit only; no forward-in-time or cold extrapolation test"
+ ]
+}

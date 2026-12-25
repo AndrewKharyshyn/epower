@@ -17,5 +17,7 @@ ok('provisional and not-a-formal-test wording', /provisional/.test(txt)&&/not a 
 ok('month 9 descriptive, month 12 full alpha, ceiling vs current SE stated from the payload', /month 9 \(descriptive only\)/.test(txt)&&/month 12 \(full alpha\)/.test(txt)&&txt.includes(String((R.attainability.month12.seCeiling)))&&txt.includes(String(R.attainability.month12.currentSe)));
 ok('the banned phrase is absent', !/not every interval spans zero/i.test(txt));
 ok('equivalence test and locked bound stated as unchanged', /equivalence test and its locked bound are unchanged/.test(txt));
+ok('M968: the switched primary and the recorded deviation are stated from the payload record', !R.switchRecord || (/recorded deviation/.test(txt)&&/since M968/.test(txt)&&R.primary===R.switchRecord.to));
+ok('M968: the unapplied-switch wording is gone', !/has not been applied|nominal primary/.test(txt));
 console.log(txt.slice(0,900));
 process.exit(fails?1:0);
