@@ -91,4 +91,15 @@ cvu, _ = W.cv_errors(y_noisy, t, T, [I], days, clip=False)
 assert set(cvu) == set(cv)
 import language_gate as LG
 assert "M634-not-every-interval-zero" in LG.scan_text("Under the temperature controls not every interval spans zero.") and not LG.scan_text("The quadratic interval includes zero; the linear one does not.")
+# M968: a new master on the same raw corpus is not a new ingestion; a new raw corpus is
+h1 = W.retention(cvx, None, eligible={"T-spl": False}, master_md5="m1", raw_hash="r1")
+h2 = W.retention(cvx, h1, eligible={"T-spl": False}, master_md5="m2", raw_hash="r1")
+assert h2["consecutive"] == 1 and not h2["switchTriggered"]
+h3 = W.retention(cvx, h2, eligible={"T-spl": False}, master_md5="m3", raw_hash="r2")
+assert h3["consecutive"] == 2 and h3["switchTriggered"]
+# M968: under the switched primary the count restarts and the former primary can challenge
+q = W.retention(cvx, h3, eligible={"T-spl": False}, master_md5="m3", raw_hash="r2", primary="T-quad")
+assert q["primary"] == "T-quad" and q["challenger"] is None and q["consecutive"] == 0 and "T-quad" not in q["bySpec"]
+rec = W.make_switch_record(cvx, h3, {"T-spl": False}, "m3", "r2", {"masterStates": 3, "rawCorpora": 2})
+assert rec["from"] == "T-arr" and rec["to"] == "T-quad" and rec["meanRmseDifference"] < 0 and len(rec["foldRmseDifference"]) == 10
 print("PASS test_m634_winter_controls")

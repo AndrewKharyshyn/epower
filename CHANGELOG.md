@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M968 (2026-12-25): Registered temperature-control switch applied to the resistance proxy
+
+**Rationale.** M622 rule met (analyses/M968_spec.md): the quadratic control predicts held-out days better than the Arrhenius primary for both resistance-proxy designs.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director spec review (accept with changes, applied) and result go/no-go; blind audit reproduced the cross-validation difference (-1.109 +- 0.468 mOhm; quadratic better by more than 1 SE on 200 of 200 fold seeds) and the quadratic slope (analyses/M968_audit.json); semantic gate 2436 passed, 0 failed; 3 language-gate rules (M968-*). drive_master.csv unchanged.
+
+**Delta.** S.powerFadeTemperatureControls: primary and switchRecord per metric (resistanceProxyS0/S1 quadratic, cellSpread Arrhenius); switch counters count distinct raw corpora (4 raw corpora, 7 master states). All slopes, intervals and fold errors unchanged. On S0 the primary interval moves from excluding zero (Arrhenius 1.02 [0.09, 2.09]) to including it (quadratic 0.75 [-0.08, 1.67] mOhm/month, 350 drives, 132 days). Headline slope and equivalence test unchanged. Not an article figure.
+
+**Limits.** Recorded deviation from M622. The cross-validation ranks interpolation only (held-out temperatures clipped; no cold extrapolation test); successive corpora overlap. The auditor's Arrhenius slope is not an exact reproduction: 1.05 [0.09, 2.15] against 1.02 [0.09, 2.09], a different back-transformation definition. S1: cross-validation difference -1.09 +- 0.47 and quadratic slope 0.81 [-0.06, 1.77] (audit) match the script.
+
+**Files.** `tools/m634_winter_controls.py`, `tools/m968_history.py`, `summary_arrays.json`, `xtrail_summary.jsx`, `xtrail_dashboard.html`, `language_gate.py`, `test_temp_controls_sentence.js`, `tests/synthetic/test_m634_winter_controls.py`, `docs/open_items.md`, `analyses/M968_spec.md`, `analyses/M968_audit.json`, `analyses/M968_history.json`.
+
+
 ## M958 (2026-12-25): Logged distance against the dash odometer replaces the app-counter share
 
 **Rationale.** Self-audit H1: the 99.3 % between-drive share came from the logger app's counter and was near 1 by construction (analyses/M958_spec.md).

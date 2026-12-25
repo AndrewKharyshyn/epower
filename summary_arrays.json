@@ -105437,24 +105437,22 @@
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
    "corpusHashSource": "file:drive_master.csv",
    "configHash": "249865eaf54afba07e65f7710d5df046",
-   "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
+   "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-22T08:02:43.866468+00:00",
+   "generatedAt": "2026-12-25T03:06:45.518045+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M634: derived by tools/m634_winter_controls.py from drive_master.csv and the tracked powerfade_density.csv (spec analyses/M622_spec.md Rev 1)",
-   "includedInReleaseAt": "2026-12-22T08:02:43.866468+00:00",
+   "includedInReleaseAt": "2026-12-25T03:06:45.518045+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-22T08:02:43.866468+00:00",
-   "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
-   "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+   "computedAt": "2026-12-25T03:06:45.518045+00:00"
   },
   "powerFadeTemperatureSpecs": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -370463,7 +370461,7 @@
   "label": "temperature-control specifications of the resistance-proxy and cell-spread months coefficients (M622 spec Rev 1): trend / sensitivity specifications; the headline and the equivalence test are unchanged; a proxy trend, never measured resistance; the study is 12 months, every figure before the month-12 look is provisional",
   "spec": "analyses/M622_spec.md",
   "specSha256": "2e1c61ddd8ed67d7caf39347545769e9cbedaff7457b02885a83f21efcedde75",
-  "scriptSha256": "bd14aaa923fe6135311f5baaae8327d63d19ba4e4c471160a4e2169e8562fb7c",
+  "scriptSha256": "a7f7317ed35de18c69dc2a6f222a9ae4cb5952773ff8ba14e515b63ceab77a2d",
   "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
   "seed": 42,
   "nBoot": 4000,
@@ -370646,19 +370644,20 @@
     },
     "clipping": "held-out temperatures are clipped to the training range for every specification (like-for-like; the spline cannot extrapolate); the unclipped figures are descriptive",
     "retention": {
-     "primary": "T-arr",
+     "primary": "T-quad",
+     "rawCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
      "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
      "bySpec": {
       "T-lin": {
-       "meanRmseDifferenceVsPrimary": 2.774687960578643,
-       "seDifference": 0.32308839706014064,
+       "meanRmseDifferenceVsPrimary": 3.883896827153309,
+       "seDifference": 0.7325654703962847,
        "beatsPrimary": false,
        "nFolds": 10
       },
-      "T-quad": {
-       "meanRmseDifferenceVsPrimary": -1.1092088665746656,
+      "T-arr": {
+       "meanRmseDifferenceVsPrimary": 1.1092088665746656,
        "seDifference": 0.46822273336307507,
-       "beatsPrimary": true,
+       "beatsPrimary": false,
        "nFolds": 10
       },
       "T-spl": {
@@ -370668,14 +370667,14 @@
        "nFolds": 0,
        "eligible": false,
        "reason": "not reportable (temperature support)",
-       "descriptiveMeanRmseDifference": -1.2771723741734573,
-       "descriptiveSeDifference": 0.3016472215908782
+       "descriptiveMeanRmseDifference": -0.16796350759879192,
+       "descriptiveSeDifference": 0.3335467878684794
       }
      },
-     "challenger": "T-quad",
-     "consecutive": 7,
-     "switchTriggered": true,
-     "rule": "the primary is retained unless another specification has a lower paired fold-wise RMSE by more than its standard error on two consecutive ingestions; any switch is a recorded deviation and is not applied retroactively"
+     "challenger": null,
+     "consecutive": 0,
+     "switchTriggered": false,
+     "rule": "the primary is retained unless another specification has a lower paired fold-wise RMSE by more than its standard error on two consecutive ingestions (distinct raw corpora); any switch is a recorded deviation, applied by a milestone and not retroactively"
     }
    },
    "temperatureSupport": {
@@ -370792,6 +370791,31 @@
     "supportedCells": 7,
     "supportedBelow10C": 0,
     "floor": "10 drives on 5 days"
+   },
+   "primary": "T-quad",
+   "switchRecord": {
+    "label": "recorded deviation (analyses/M622_spec.md section 3)",
+    "from": "T-arr",
+    "to": "T-quad",
+    "appliedAt": "M968",
+    "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+    "rawCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+    "consecutiveMasterStates": 7,
+    "consecutiveRawCorpora": 4,
+    "meanRmseDifference": -1.1092088665746656,
+    "seDifference": 0.46822273336307507,
+    "foldRmseDifference": [
+     -2.09,
+     0.964,
+     -3.6309,
+     -0.0466,
+     -2.4275,
+     0.1967,
+     -0.3297,
+     -2.2286,
+     -1.5924,
+     0.093
+    ]
    },
    "attainability": {
     "month9": {
@@ -370979,19 +371003,20 @@
     },
     "clipping": "held-out temperatures are clipped to the training range for every specification (like-for-like; the spline cannot extrapolate); the unclipped figures are descriptive",
     "retention": {
-     "primary": "T-arr",
+     "primary": "T-quad",
+     "rawCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
      "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
      "bySpec": {
       "T-lin": {
-       "meanRmseDifferenceVsPrimary": 2.757772025661906,
-       "seDifference": 0.32524862103203916,
+       "meanRmseDifferenceVsPrimary": 3.852057418024331,
+       "seDifference": 0.737049861462231,
        "beatsPrimary": false,
        "nFolds": 10
       },
-      "T-quad": {
-       "meanRmseDifferenceVsPrimary": -1.0942853923624245,
+      "T-arr": {
+       "meanRmseDifferenceVsPrimary": 1.0942853923624245,
        "seDifference": 0.4703610974892858,
-       "beatsPrimary": true,
+       "beatsPrimary": false,
        "nFolds": 10
       },
       "T-spl": {
@@ -371001,14 +371026,14 @@
        "nFolds": 0,
        "eligible": false,
        "reason": "not reportable (temperature support)",
-       "descriptiveMeanRmseDifference": -1.2863436790422824,
-       "descriptiveSeDifference": 0.3073000788335435
+       "descriptiveMeanRmseDifference": -0.19205828667985783,
+       "descriptiveSeDifference": 0.3369764374848802
       }
      },
-     "challenger": "T-quad",
-     "consecutive": 7,
-     "switchTriggered": true,
-     "rule": "the primary is retained unless another specification has a lower paired fold-wise RMSE by more than its standard error on two consecutive ingestions; any switch is a recorded deviation and is not applied retroactively"
+     "challenger": null,
+     "consecutive": 0,
+     "switchTriggered": false,
+     "rule": "the primary is retained unless another specification has a lower paired fold-wise RMSE by more than its standard error on two consecutive ingestions (distinct raw corpora); any switch is a recorded deviation, applied by a milestone and not retroactively"
     }
    },
    "temperatureSupport": {
@@ -371125,6 +371150,31 @@
     "supportedCells": 7,
     "supportedBelow10C": 0,
     "floor": "10 drives on 5 days"
+   },
+   "primary": "T-quad",
+   "switchRecord": {
+    "label": "recorded deviation (analyses/M622_spec.md section 3)",
+    "from": "T-arr",
+    "to": "T-quad",
+    "appliedAt": "M968",
+    "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+    "rawCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+    "consecutiveMasterStates": 7,
+    "consecutiveRawCorpora": 4,
+    "meanRmseDifference": -1.0942853923624245,
+    "seDifference": 0.4703610974892858,
+    "foldRmseDifference": [
+     -2.1108,
+     0.9933,
+     -3.6289,
+     -0.0965,
+     -2.3213,
+     0.2764,
+     -0.4022,
+     -2.2325,
+     -1.6176,
+     0.1972
+    ]
    },
    "attainability": {
     "month9": {
@@ -371313,6 +371363,7 @@
     "clipping": "held-out temperatures are clipped to the training range for every specification (like-for-like; the spline cannot extrapolate); the unclipped figures are descriptive",
     "retention": {
      "primary": "T-arr",
+     "rawCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
      "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
      "bySpec": {
       "T-lin": {
@@ -371337,7 +371388,7 @@
      "challenger": null,
      "consecutive": 0,
      "switchTriggered": false,
-     "rule": "the primary is retained unless another specification has a lower paired fold-wise RMSE by more than its standard error on two consecutive ingestions; any switch is a recorded deviation and is not applied retroactively"
+     "rule": "the primary is retained unless another specification has a lower paired fold-wise RMSE by more than its standard error on two consecutive ingestions (distinct raw corpora); any switch is a recorded deviation, applied by a milestone and not retroactively"
     }
    },
    "temperatureSupport": {
@@ -371455,6 +371506,8 @@
     "supportedBelow10C": 2,
     "floor": "10 drives on 5 days"
    },
+   "primary": "T-arr",
+   "switchRecord": null,
    "attainability": {
     "month9": {
      "cutoff": "2027-02-11",

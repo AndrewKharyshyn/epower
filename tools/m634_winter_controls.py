@@ -9,7 +9,7 @@ Specifications (spec section 3), on the SAME rows as the released S0 / S1 fits (
 The headline estimator and the equivalence test (locked bound, mOhm per month) are NOT touched: these are TREND / SENSITIVITY specifications.
 Intervals: day-clustered percentile bootstrap (calendar day = cluster, seed 42, 4000 draws) for every specification; cluster-robust (CR1, t(G-1)) interval for the specifications linear in the months coefficient.
 Cross-validation (R4): K = min(10, number of days) day-blocked folds, fold assignment by a seeded permutation of the days; error on the original scale (smearing for T-arr; held-out temperatures clipped to the training range for every specification); comparison = mean of the PAIRED fold-wise
-RMSE difference versus the primary and its standard error across folds; the primary (T-arr) is retained unless another specification has a lower error by more than that standard error on two consecutive ingestions.
+RMSE difference versus the primary and its standard error across folds; the registered primary (T-arr) is retained unless another specification has a lower error by more than that standard error on two consecutive ingestions; M968 applied the met rule (primary per metric, payload switchRecord).
 Usage: python tools/m634_winter_controls.py [--out analyses/M634_result.json] [--nb 4000] | --splice"""
 import datetime, hashlib, json, math, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -156,13 +156,15 @@ def cv_errors(y, t, T, extra, days, K=None, seed=SEED, clip=True):
     return out, K
 
 
-def retention(cv, prev=None, eligible=None, master_md5=None):
+def retention(cv, prev=None, eligible=None, master_md5=None, primary=PRIMARY, raw_hash=None):
     """R4: the primary stays unless another specification has a lower error by more than the standard error of the paired fold-wise RMSE difference, on two consecutive ingestions."""
-    arr = np.asarray(cv[PRIMARY], float)
+    if prev and prev.get("primary", PRIMARY) != primary:                             # M968: the count restarts when the primary changes
+        prev = None
+    arr = np.asarray(cv[primary], float)
     rows = {}
     challenger, best = None, None
     for s in SPECS:
-        if s == PRIMARY:
+        if s == primary:
             continue
         x = np.asarray(cv[s], float)
         if eligible is not None and not eligible.get(s, True):
@@ -183,13 +185,16 @@ def retention(cv, prev=None, eligible=None, master_md5=None):
         if beats and (best is None or np.mean(d) < best):
             challenger, best = s, float(np.mean(d))
     prev_c = (prev or {}).get("challenger")
-    same_corpus = bool(prev and master_md5 and prev.get("masterMd5") == master_md5)       # a re-run on the SAME corpus is not a new ingestion: the count is carried, never incremented
+    if prev and raw_hash and prev.get("rawCorpusHash"):                                # M968: an ingestion is a new raw corpus; a re-issued master on the same raw files is not
+        same_corpus = prev["rawCorpusHash"] == raw_hash
+    else:
+        same_corpus = bool(prev and master_md5 and prev.get("masterMd5") == master_md5)
     if same_corpus:
         consecutive = int(prev.get("consecutive", 0)) if challenger == prev_c else (1 if challenger else 0)
     else:
         consecutive = (int((prev or {}).get("consecutive", 0)) + 1) if (challenger and challenger == prev_c) else (1 if challenger else 0)
-    return {"primary": PRIMARY, "masterMd5": master_md5, "bySpec": rows, "challenger": challenger, "consecutive": consecutive, "switchTriggered": bool(consecutive >= 2),
-            "rule": "the primary is retained unless another specification has a lower paired fold-wise RMSE by more than its standard error on two consecutive ingestions; any switch is a recorded deviation and is not applied retroactively"}
+    return {"primary": primary, "rawCorpusHash": raw_hash, "masterMd5": master_md5, "bySpec": rows, "challenger": challenger, "consecutive": consecutive, "switchTriggered": bool(consecutive >= 2),
+            "rule": "the primary is retained unless another specification has a lower paired fold-wise RMSE by more than its standard error on two consecutive ingestions (distinct raw corpora); any switch is a recorded deviation, applied by a milestone and not retroactively"}
 
 
 def support_cells(T, days):
@@ -218,7 +223,7 @@ class FidelityError(SystemExit):
     pass
 
 
-def analyse_metric(label, d, ycol, icol, extra_names, nb, prev_cv=None, delta=None, se_now=None, unit="mOhm", released_slope=None, master_md5=None):
+def analyse_metric(label, d, ycol, icol, extra_names, nb, prev_cv=None, delta=None, se_now=None, unit="mOhm", released_slope=None, master_md5=None, switch_record=None, raw_hash=None, apply_switch=None):
     """One metric. `d` has columns y, date, T, I (+ extras). Returns the block for this metric."""
     d = d.sort_values(["date"], kind="stable").reset_index(drop=True)
     t0 = pd.to_datetime(d["date"]).min()
@@ -248,7 +253,11 @@ def analyse_metric(label, d, ycol, icol, extra_names, nb, prev_cv=None, delta=No
     n_sup_below10 = sum(1 for c in cells if c["supported"] and c["cellC"][1] <= 10)
     rows["T-spl"]["reportable"] = bool(n_sup >= 4 and all(any(c["supported"] for c in cells if lo <= c["cellC"][0] < hi) for lo, hi in ((-10, 10), (10, 20), (20, 30))))
     rows["T-spl"]["supportReason"] = "%d supported 5 C cells (%d below 10 C); reportable needs at least 4 and a supported cell in each of <10, 10-20 and 20-30 C" % (n_sup, n_sup_below10)
-    ret = retention(cv, prev_cv, eligible={"T-spl": rows["T-spl"]["reportable"]}, master_md5=master_md5)
+    eligible = {"T-spl": rows["T-spl"]["reportable"]}
+    if switch_record is None and apply_switch and (prev_cv or {}).get("switchTriggered"):
+        switch_record = make_switch_record(cv, prev_cv, eligible, master_md5, raw_hash, apply_switch)
+    primary = switch_record["to"] if switch_record else PRIMARY              # M968: read from the payload record, so an ingestion can neither switch nor revert
+    ret = retention(cv, prev_cv, eligible=eligible, master_md5=master_md5, primary=primary, raw_hash=raw_hash)
     cv_unc, _ = cv_errors(y, t, T, extra, days, clip=False)
     block = {"metric": label, "unit": unit + " per month", "nDrives": int(len(d)), "nDays": int(G), "monthsScale": "days / 30.44 from the minimum date of the rows", "specs": rows,
              "crossValidation": {"K": int(K), "seed": SEED, "foldRmse": {s: [None if not np.isfinite(x) else round(x, 4) for x in cv[s]] for s in SPECS},
@@ -256,9 +265,24 @@ def analyse_metric(label, d, ycol, icol, extra_names, nb, prev_cv=None, delta=No
                                  "meanRmseUnclippedDescriptive": {s: (None if not np.isfinite(np.nanmean(cv_unc[s])) else round(float(np.nanmean(cv_unc[s])), 4)) for s in SPECS},
                                  "clipping": "held-out temperatures are clipped to the training range for every specification (like-for-like; the spline cannot extrapolate); the unclipped figures are descriptive", "retention": ret},
              "temperatureSupport": {"cells": cells, "supportedCells": n_sup, "supportedBelow10C": n_sup_below10, "floor": "%d drives on %d days" % (MIN_CELL_DRIVES, MIN_CELL_DAYS)}}
+    block["primary"] = primary
+    block["switchRecord"] = switch_record
     if delta is not None and se_now is not None:
         block["attainability"] = attainability(delta, G - 1, se_now)
     return block
+
+
+def make_switch_record(cv, prev_cv, eligible, master_md5, raw_hash, history):
+    """M968 (analyses/M968_spec.md): the record of a registered switch, built on the current folds. Refuses if the challenger no longer beats the primary."""
+    now = retention(cv, None, eligible=eligible, master_md5=master_md5, primary=PRIMARY, raw_hash=raw_hash)
+    to = prev_cv.get("challenger")
+    if now["challenger"] != to:
+        raise SystemExit("STOP M968: the registered challenger %s no longer beats %s (now %s)" % (to, PRIMARY, now["challenger"]))
+    a, b = np.asarray(cv[to], float), np.asarray(cv[PRIMARY], float)
+    return {"label": "recorded deviation (analyses/M622_spec.md section 3)", "from": PRIMARY, "to": to, "appliedAt": "M968", "masterMd5": master_md5, "rawCorpusHash": raw_hash,
+            "consecutiveMasterStates": history["masterStates"], "consecutiveRawCorpora": history["rawCorpora"],
+            "meanRmseDifference": now["bySpec"][to]["meanRmseDifferenceVsPrimary"], "seDifference": now["bySpec"][to]["seDifference"],
+            "foldRmseDifference": [round(float(x), 4) for x in (a - b)]}
 
 
 def design_names(spec):
@@ -275,6 +299,12 @@ def main(argv):
     side = PE._read(PE.SIDECAR)
     dens = {r["file"]: (float(r["eff_dt_s"]) if pd.notna(r["eff_dt_s"]) else np.nan, float(r["coverage_frac"]) if pd.notna(r["coverage_frac"]) else np.nan) for r in side.to_dict("records")}
     prev = (A.get("powerFadeTemperatureControls") or {})
+    with open("raw_" + "manifest.json", encoding="utf-8") as fh:
+        raw_hash = json.load(fh)["corpusHash"]
+    history = None
+    if "--apply-switch" in argv:                       # M968: one-time, explicit; counts come from tools/m968_history.py
+        with open("analyses/M968_history.json", encoding="utf-8") as fh:
+            history = json.load(fh)
     res = {"spec": SPEC_PATH, "provenance": {"masterMd5": hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest(), "scriptSha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
                                              "specSha256": hashlib.sha256(open(SPEC_PATH, "rb").read()).hexdigest(), "seed": SEED, "nBoot": nb,
                                              "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat()}}
@@ -287,15 +317,15 @@ def main(argv):
     # the M622 months origin is the minimum date of the rows of each metric (the released fits use the same convention per metric)
     blocks = {}
     blocks["resistanceProxyS0"] = analyse_metric("resistance proxy, S0 design y ~ months + T-control + I", r, PE.RCOL, PE.ICOL, ["I"], nb, (prev.get("resistanceProxyS0") or {}).get("crossValidation", {}).get("retention"),
-                                                 delta_r, A["powerFadeEquivalence"]["s0Control"]["se"], "mOhm", A["powerFadeEquivalence"]["s0Control"]["slope"], res["provenance"]["masterMd5"])
+                                                 delta_r, A["powerFadeEquivalence"]["s0Control"]["se"], "mOhm", A["powerFadeEquivalence"]["s0Control"]["slope"], res["provenance"]["masterMd5"], switch_record=(prev.get("resistanceProxyS0") or {}).get("switchRecord"), raw_hash=raw_hash, apply_switch=(history or {}).get("resistanceProxyS0"))
     blocks["resistanceProxyS1"] = analyse_metric("resistance proxy, S1 design y ~ months + T-control + I + de + dc", r, PE.RCOL, PE.ICOL, ["I", "_de", "_dc"], nb, (prev.get("resistanceProxyS1") or {}).get("crossValidation", {}).get("retention"),
-                                                 delta_r, A["powerFadeEquivalence"]["s1"]["se"], "mOhm", A["powerFadeEquivalence"]["s1"]["slope"], res["provenance"]["masterMd5"])
+                                                 delta_r, A["powerFadeEquivalence"]["s1"]["se"], "mOhm", A["powerFadeEquivalence"]["s1"]["slope"], res["provenance"]["masterMd5"], switch_record=(prev.get("resistanceProxyS1") or {}).get("switchRecord"), raw_hash=raw_hash, apply_switch=(history or {}).get("resistanceProxyS1"))
     # cell spread: the released design y ~ months + T + I on drive_master rows (DT._prep)
     dcs = DT._prep(dm, "cell_spread_loaded_p95_mv", icol="peak_I_discharge")
     dcs = dcs.dropna(subset=["T", "I"]).copy()
     dcs["date"] = dcs["date"].dt.date.astype(str)
     blocks["cellSpread"] = analyse_metric("cell spread (loaded p95), design y ~ months + T-control + I", dcs, "cell_spread_loaded_p95_mv", "peak_I_discharge", ["I"], nb,
-                                          (prev.get("cellSpread") or {}).get("crossValidation", {}).get("retention"), delta_c, cs["tostSeUsed"], "mV", cs["tostSlopeUsed"], res["provenance"]["masterMd5"])
+                                          (prev.get("cellSpread") or {}).get("crossValidation", {}).get("retention"), delta_c, cs["tostSeUsed"], "mV", cs["tostSlopeUsed"], res["provenance"]["masterMd5"], switch_record=(prev.get("cellSpread") or {}).get("switchRecord"), raw_hash=raw_hash, apply_switch=None)
     res["blocks"] = blocks
     res["looks"] = LOOKS
     res["label"] = ("temperature-control specifications of the resistance-proxy and cell-spread months coefficients (M622 spec Rev 1): trend / sensitivity specifications; the headline and the "
