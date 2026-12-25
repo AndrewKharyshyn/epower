@@ -4,6 +4,23 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M970 (2026-12-25): Daily-profile stability index without bootstrap duplicates
+
+**Rationale.** Self-audit code item A8, split from M961 (analyses/M970_spec.md Rev 1, Director review): a day drawn twice was counted twice in the adjusted Rand index. The block is not displayed.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director spec review, blind audit (analyses/M970_audit.json: every value reproduced) and Director decision on the result. Control: the former estimator reproduced the stored 0.9472 [0.2159, 1.0] before anything was written. Known-answer test test_m970_ari.py. language_gate rule M970-duty-profiles.
+
+**Delta.** dailyFingerprints stabilityCheck: median adjusted Rand index over distinct days 0.9554, percentile range of 200 draws [0.2212, 1.0] (former, with duplicates: 0.9472); days left out of each draw: median 1.0. Verdict and methodology reworded. Clusters unchanged.
+
+**Deviation.** The verdict string extends the spec's (range, day count and caveat), on the Director's decision. The audit found that data without group structure also pass the 0.4 threshold, so the groups are a descriptive split of the days, not evidence of distinct profiles.
+
+**Limits.** Days treated as independent, scaling from the full sample, k chosen on the same days.
+
+**Files.** `compute_summary_arrays.py`, `summary_arrays.json`, `language_gate.py`, `tools/m970_splice.py`.
+
+
 ## M961 (2026-12-25): Remaining code defects from the self-audit: DST-aware gaps, histogram overflow counts, carried-stamp basis, exact fuel rebuild
 
 **Rationale.** Self-audit code items A3, A4, A7, A8 (part) and A9 (analyses/M961_spec.md Rev 1, Director review); no displayed number changes.

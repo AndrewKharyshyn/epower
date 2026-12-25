@@ -83051,11 +83051,24 @@
    "k": 2,
    "silhouette": 0.401,
    "nBootstraps": 200,
-   "medianAri": 0.9472,
+   "medianAri": 0.9554,
    "ariCi95": [
+    0.2212,
+    1.0
+   ],
+   "ariBasis": "distinct days of each bootstrap draw; ariCi95 is the 2.5-97.5 percentile range of the draws",
+   "shareDrawsBelow04": 0.08,
+   "medianAriWithDuplicates": 0.9472,
+   "ariCi95WithDuplicates": [
     0.2159,
     1.0
    ],
+   "oobMedianAri": 1.0,
+   "oobAriRange": [
+    0.3732,
+    1.0
+   ],
+   "oobDraws": 200,
    "stabilityThreshold": 0.4,
    "stable": true
   },
@@ -83071,8 +83084,8 @@
    "ambientTempC": 0.483,
    "highSpeedSecondsSum": 0.453
   },
-  "verdict": "2 stable recurring duty profiles detected (day-bootstrap median ARI=0.947)",
-  "dailyFingerprintsMethodology": "M227.2 (P1.6, enhancement plan): per-day feature vectors from drive_master.csv columns (distance-weighted shares/means) plus ambient temperature and genuine per-day engine-start counts (frame_loader + _engine_start_triggers, reused verbatim). coldStartCount and lowSpeedDriveShare are DISCLOSED PROXIES (gap-since-previous-drive; mean-moving-speed<20km/h), not the literal coolant-at-start/stop-go-cycle features, since those live only in other functions' aggregate-only or differently-gated raw passes. peakPowerKw is max(abs(discharge peak), abs(charge peak)) (M231, audit F07: previously plain max() over the two signed columns, which silently discarded any charging peak on any day with a positive discharge peak -- nearly always; the signed components are kept separately as peakPowerDischargeKw/peakPowerChargeKw). Features z-scored; k-means (seed=42) swept k=2-6, k chosen by best silhouette score among candidates >0.15 (a data-driven criterion, not fixed a priori). Stability: 200 day-bootstrap resamples (seed=42), adjusted Rand index against the original clustering: median ARI must reach >=0.4 before ANY cluster is reported as real. Output is labelled recurring DUTY PROFILES throughout -- never \"personality\" or driver categories (proposal Sec.4.6's explicit framing requirement). Single vehicle / ~single driver, one window without a complete winter -- exactly the boundary condition the source proposal's own Sec.2 flags as likely to produce weak cluster stability; a null result here is a legitimate, publishable finding given these study boundaries, not a failure of the method."
+  "verdict": "2-group partition reproduces under day resampling (median ARI 0.955, 2.5-97.5 percentile range of draws 0.221-1.000, 162 days, distinct days); this is not evidence that distinct groups exist",
+  "dailyFingerprintsMethodology": "M227.2 (P1.6, enhancement plan): per-day feature vectors from drive_master.csv columns (distance-weighted shares/means) plus ambient temperature and genuine per-day engine-start counts (frame_loader + _engine_start_triggers, reused verbatim). coldStartCount and lowSpeedDriveShare are DISCLOSED PROXIES (gap-since-previous-drive; mean-moving-speed<20km/h), not the literal coolant-at-start/stop-go-cycle features, since those live only in other functions' aggregate-only or differently-gated raw passes. peakPowerKw is max(abs(discharge peak), abs(charge peak)) (M231, audit F07: previously plain max() over the two signed columns, which silently discarded any charging peak on any day with a positive discharge peak -- nearly always; the signed components are kept separately as peakPowerDischargeKw/peakPowerChargeKw). Features z-scored; k-means (seed=42) swept k=2-6, k chosen by best silhouette score among candidates >0.15 (a data-driven criterion, not fixed a priori). Stability: 200 day-bootstrap resamples (seed=42), adjusted Rand index against the original clustering over the distinct days of each draw (M970): median ARI must reach the pre-set project threshold 0.4 before any cluster is listed; this asks whether a k-cut repeats, not whether distinct groups exist. Meeting the 0.4 threshold is not evidence of distinct groups: the M970 blind audit found that data without group structure also meet it, so the listed groups are a descriptive split of the days. Output is labelled DESCRIPTIVE DAY GROUPS throughout -- never \"personality\" or driver categories (proposal Sec.4.6's explicit framing requirement). Single vehicle / ~single driver, one window without a complete winter -- exactly the boundary condition the source proposal's own Sec.2 flags as likely to produce weak cluster stability; a null result here is a legitimate, publishable finding given these study boundaries, not a failure of the method."
  },
  "thermalWarmupLag": {
   "nColdStart": 643,

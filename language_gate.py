@@ -785,6 +785,7 @@ RULES.append(Rule("M959-anchor", "phrase", "M959: the figure is the lowest class
 RULES.append(Rule("M960-offset-applied", "phrase", "M960: the figure is an energy-balance closure term, not a sensor offset", phrase="residual-balance current offset is applied"))
 RULES.append(Rule("M960-offset-declared", "phrase", "M960: the figure is an energy-balance closure term, not a sensor offset", phrase="Declared current offset applied"))
 RULES.append(Rule("M960-offset-reported", "phrase", "M960: only some net-draw figures subtract the closure term", phrase="Net-draw metrics are reported with this offset applied"))
+RULES.append(Rule('M970-duty-profiles', "phrase", 'M970: the day partition reproducing under resampling is not evidence of distinct duty profiles', phrase='stable recurring duty profiles'))
 
 
 def scan_text(text, rules=RULES):
