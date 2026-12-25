@@ -48,6 +48,7 @@ def derive(A):
     total = A["meta"]["totalDrives"]
     for k, s in st.items():
         s["includedInReleaseAt"] = s.get("generatedAt")
+        no_own_md5 = False
         ob = own_basis(A, k) if k in A else None
         carried = bool(s.get("carriedForward")) or str(s.get("computationStatus", "")).startswith("carriedForward")
         if ob:
@@ -72,6 +73,8 @@ def derive(A):
                                else {"nDrives": s["basisNDrives"], "masterMd5": s.get("corpusHash"), "source": "carried stamp: basisNDrives, corpusHash"})
             s["computedAt"] = s.get("generatedAt")
             s.pop("computedAtNote", None)
+            if not own_md5:
+                no_own_md5 = True
         else:
             s["inputBasis"] = {"nDrives": total, "masterMd5": s.get("corpusHash"), "source": "stamping pass: meta.totalDrives, corpusHash"}
             s["computedAt"] = s.get("generatedAt")
@@ -92,6 +95,17 @@ def derive(A):
             s.pop("carriedFromMaster")
         if k in CARRIED_BLOCKS:
             s["carriedBlocks"] = CARRIED_BLOCKS[k](A)
+        # M961 (audit A9): a carried stamp states the master its block was computed on, from the block's own record only (corpusHash is the live corpus at stamping)
+        if bool(s.get("carriedForward")) or str(s.get("computationStatus", "")).startswith("carriedForward"):
+            md5 = None if no_own_md5 else (s.get("inputBasis") or {}).get("masterMd5")
+            s["computedOnMasterMd5"] = md5
+            if md5:
+                s.pop("computedOnMasterMd5Note", None)
+            else:
+                s["computedOnMasterMd5Note"] = "the carried block records no master MD5 of its own"
+        else:
+            s.pop("computedOnMasterMd5", None)
+            s.pop("computedOnMasterMd5Note", None)
     return st
 
 
@@ -136,6 +150,15 @@ def check(A):
                 bad.append((k, "status disagrees with the block's recomputeMode"))
         if "carriedFromMaster" in s:
             bad.append((k, "outdated carriedFromMaster flag"))
+        if carried:
+            if "computedOnMasterMd5" not in s:
+                bad.append((k, "carried stamp without computedOnMasterMd5"))
+            elif s["computedOnMasterMd5"] is None and not s.get("computedOnMasterMd5Note"):
+                bad.append((k, "computedOnMasterMd5 null without a note"))
+            elif s["computedOnMasterMd5"] not in (None, ib.get("masterMd5")):
+                bad.append((k, "computedOnMasterMd5 != inputBasis.masterMd5"))
+        elif "computedOnMasterMd5" in s:
+            bad.append((k, "computed stamp with computedOnMasterMd5"))
     return bad
 
 

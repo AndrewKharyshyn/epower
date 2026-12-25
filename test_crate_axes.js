@@ -2,7 +2,7 @@
 const fs=require('fs');
 const src=fs.readFileSync('xtrail_summary.jsx','utf8');
 const m=src.match(/\/\*M358-MODEL-BEGIN\*\/([\s\S]*?)\/\*M358-MODEL-END\*\//); if(!m){console.error('FAIL: model not found');process.exit(1);}
-const {crateAxisModel,crateNiceStep}=new Function(m[1]+';return {crateAxisModel,crateNiceStep};')();
+const {crateAxisModel,crateNiceStep}=new Function('xbRated',m[1]+';return {crateAxisModel,crateNiceStep};')(()=>false);   // M961: xbRated (rated-5-Ah basis switch) is defined outside the model block; false = the capacity-constant basis the cases below assume
 let f=0; const t=(n,c)=>{ if(!c){f++;console.log('FAIL',n);} else console.log('  ok:',n); };
 const pts=[[16,9.8,'city',54.9,21.0],[31,16.5,'city',96.4,35.6],[33,28.9,'city',200,null],[25,10,'mixed',null,30]];
 const AXp={cPerA:{median:0.17,secondaryAxisMode:'axis'},vPackMedianCorpus:370};

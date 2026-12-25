@@ -68,6 +68,19 @@ def _load_engine_on_rule():
 
 
 _ER = _load_engine_on_rule()
+
+
+def _load_local_gap():
+    """M961: path-based import of tools/local_gap.py (gap hours in UTC)."""
+    import importlib.util
+    p = _os_xf.path.join(_os_xf.path.dirname(_os_xf.path.abspath(__file__)), "tools", "local_gap.py")
+    spec = importlib.util.spec_from_file_location("local_gap", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+_LG = _load_local_gap()
 ENGINE_ON_STORED_RPM = _EOB.ENGINE_ON_STORED_RPM
 # M845 (owner 2026-12-06): the RPM onset detector and the regen engine-off proxy use the one project threshold (tools/engine_on_rule.THRESHOLD_RPM = 400); equality is pinned by tests/synthetic/test_m845_rpm_unify.py.
 # _RawAccum takes both as constructor arguments so the labelled 300 sensitivities (onsetSensitivity300, regenSensitivity300) run the same code.
@@ -7272,7 +7285,7 @@ def _regime_transition(dm, min_cell=5, max_gap_h=None, _variant=False):
         cls = r['drive_type'] if r['drive_type'] in idx else None
         gap_h = None
         if prev is not None and prev_te is not None and pd.notna(r['ts_full']):
-            gap_h = (r['ts_full'] - prev_te).total_seconds() / 3600.0
+            gap_h = _LG.gap_hours(prev_te, r['ts_full'])
         if cls is None:
             if cur:
                 segments.append(cur); cur = []
@@ -7427,7 +7440,7 @@ def _regime_transition_hardening(dm, min_cell=5, n_perm=4000, seed=42):
         cls = r['drive_type'] if r['drive_type'] in idx else None
         gap_h = None
         if prev is not None and prev_te is not None and pd.notna(r['ts_full']):
-            gap_h = (r['ts_full'] - prev_te).total_seconds() / 3600.0
+            gap_h = _LG.gap_hours(prev_te, r['ts_full'])
         day = str(r['ts_full'])[:10] if pd.notna(r['ts_full']) else None
         hour = r['ts_full'].hour if pd.notna(r['ts_full']) else None
         weekday = r['ts_full'].weekday() if pd.notna(r['ts_full']) else None
@@ -8509,7 +8522,7 @@ def _soc_band_reset(dm):
     HW = {'highway', 'mixed_highway'}
     last_end, gaps = None, []
     for _, r in d.iterrows():
-        gaps.append((r['dt'] - last_end).total_seconds() / 3600
+        gaps.append(_LG.gap_hours(last_end, r['dt'])
                     if last_end is not None and pd.notna(r['dt']) else np.nan)
         if r['type'] in HW and pd.notna(r['dte']):
             last_end = r['dte']
@@ -12252,7 +12265,7 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
     fd = _full_datetimes(dm).dropna(subset=['ts_full']).sort_values('ts_full')
     gap_h, prev_te = {}, None
     for _, r in fd.iterrows():
-        gap_h[r['file']] = ((r['ts_full'] - prev_te).total_seconds() / 3600.0
+        gap_h[r['file']] = (_LG.gap_hours(prev_te, r['ts_full'])
                             if prev_te is not None and pd.notna(r['ts_full']) else None)
         prev_te = r['te_full'] if pd.notna(r.get('te_full')) else r['ts_full']
     d['gapH'] = d['file'].map(gap_h)

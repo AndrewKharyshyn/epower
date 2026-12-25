@@ -1,0 +1,10 @@
+{
+ "milestone": "M961",
+ "claim": "socBandReset: Spearman rho and p between real (UTC) hours since the last highway or mixed-highway drive and the urban SoC maximum",
+ "blind": true,
+ "reproduced": {"nDrives": 748, "nDays": 147, "rho": 0.18081, "p": 6.426885e-07, "pNaiveLocal": 6.721905e-07},
+ "agrees": true,
+ "absDiff": 0.0,
+ "concerns": ["p treats drives as independent although they cluster in 147 days (not a day-clustered test); no interval"],
+ "verdict": "accept"
+}

@@ -435,6 +435,8 @@ jobs:
           python tests/synthetic/test_integration_scenarios.py
           python tests/synthetic/test_m420_wording.py
           python tests/synthetic/test_m421_wording.py
+          python tests/synthetic/test_local_gap.py
+          python tests/synthetic/test_fuel_recon_write.py
           python tests/synthetic/test_ingest_core_order.py
           python tests/synthetic/test_exposure_basis_refresh.py
           python tests/synthetic/test_regen_seasonal_pool.py
@@ -556,6 +558,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Dashboard tests (jsdom)
         run: |
+          node test_crate_axes.js
           node test_gtr_gate.js
           node test_fuel_tab.js
           node test_regen_axes.js

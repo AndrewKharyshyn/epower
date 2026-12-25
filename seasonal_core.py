@@ -268,6 +268,16 @@ def ambient_derived_fields(samples):
 # ---------------------------------------------------------------------------
 # Parking continuity + cold-soak (interval-censored, evidence classes)
 # ---------------------------------------------------------------------------
+def _local_gap_hours():
+    """M961: path-based import of tools/local_gap.py."""
+    import importlib.util, os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "local_gap.py")
+    spec = importlib.util.spec_from_file_location("local_gap", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.gap_hours
+
+
 def parking_continuity(prev_end_local, prev_odo_end, cur_start_local,
                        cur_odo_start, unlogged_use="unknown",
                        odo_tolerance_km=1.0):
@@ -281,7 +291,7 @@ def parking_continuity(prev_end_local, prev_odo_end, cur_start_local,
     reason = []
     logged_gap_h = None
     if prev_end_local is not None and cur_start_local is not None:
-        logged_gap_h = (cur_start_local - prev_end_local).total_seconds() / 3600.0
+        logged_gap_h = _local_gap_hours()(prev_end_local, cur_start_local)      # M961: in UTC, so a DST transition is counted
 
     odo_gap_raw = None
     if prev_odo_end is not None and cur_odo_start is not None:
