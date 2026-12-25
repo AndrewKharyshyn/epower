@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M974: pins re-pinned (M969 steady-current paragraph now renders); old pins reproduced from the origin/main build.
 // M973: pins re-pinned (cold-start callout wording (analyses/M973_spec.md)); old pins reproduced from the origin/main build.
 // M969: pins re-pinned (records distance floor and steady-pair cell spread (analyses/M969_spec.md)); old pins reproduced from the origin/main build.
 // M957: pins re-pinned (value-consistency wording, fuel table and regeneration line (analyses/M957_spec.md)); old pins reproduced from the origin/main build.
@@ -77,11 +78,11 @@ const PIN_OTHER = {
   "compare": "8bb7ebbfb7a82bc1b52547cec45d76ffbcb7ce646e7f25eab9e07373fc5d6603"
  },
  "records": {
-  "all": "d07c81a2a39b8fd0d33da79e6f09b535ec82949122487f86f1d2b35769606e2e",
-  "warm": "359c52beb0534d8d87d692b1f2f8989574ad2296df2e54aa3c4af01b5d26ec9a",
-  "shoulder": "359c52beb0534d8d87d692b1f2f8989574ad2296df2e54aa3c4af01b5d26ec9a",
-  "cold": "359c52beb0534d8d87d692b1f2f8989574ad2296df2e54aa3c4af01b5d26ec9a",
-  "compare": "fe43845b654351fd7df506c3806d549d018e9f7b9b1bc93de021adfadb666475"
+  "all": "27c688fec60604d6bc23807fd05521e7ed88d4d933e2040358a8024dd9e8a6d4",
+  "warm": "a52b41b9605df655c4d7b47e7db122bf4633487108b6afce80cd8a6fbdb53b8d",
+  "shoulder": "a52b41b9605df655c4d7b47e7db122bf4633487108b6afce80cd8a6fbdb53b8d",
+  "cold": "a52b41b9605df655c4d7b47e7db122bf4633487108b6afce80cd8a6fbdb53b8d",
+  "compare": "401837aae6fcefda949fdb5c1fa12e060dce8c0b8946f8c0969f065bb9a2d4fa"
  },
  "health": {
   "all": "6c787fc3383f9dd8d662289481bd81c7e6280b0e0a30f5c3eafbb6ee4fad9138",

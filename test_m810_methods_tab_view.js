@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M974: pins re-pinned (M969 steady-current paragraph now renders); old pins reproduced from the origin/main build.
 // M973: pins re-pinned (cold-start callout wording (analyses/M973_spec.md)); old pins reproduced from the origin/main build.
 // M969: pins re-pinned (records distance floor and steady-pair cell spread (analyses/M969_spec.md)); old pins reproduced from the origin/main build.
 // M957: pins re-pinned (value-consistency wording, fuel table and regeneration line (analyses/M957_spec.md)); old pins reproduced from the origin/main build.
@@ -44,7 +45,7 @@ const PIN_OTHER = {
  "fuel": "80fb10c6a1ae95ab61338ad626a71e812af07bed8f4b556c49cd6f83314e43b4",
  "highway vs city": "5b2456de4ff17dd33dd71c114a5468deddcf94fc49e274b71e44ecda4b814606",
  "thermal": "686f74d4dd951fc5b5e4a8e1b445f7e746f9d6b5830ad97f29bff65db1627a0e",
- "records": "9638d28c365cb646d9adf05fbb5cf6f898aff0f0f4527180c6687c37388121b4",
+ "records": "8330c29d2f82039a8b2f666864131c449a318d98c0f83afc36fd54d4206a0d7a",
  "health": "1812613a74c2fde2ee7899495ba72f489ff32a7cb233fcfff56f01db1f782b81",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
