@@ -779,6 +779,7 @@ RULES.append(Rule("M958-column2", "phrase", "M958: the app counter share is near
 RULES.append(Rule("M968-nominal", "phrase", "M968: the registered temperature-control switch is applied; the unapplied-switch wording is retired", phrase='Arrhenius is still shown as the nominal primary'))
 RULES.append(Rule("M968-nominal2", "phrase", "M968: the registered temperature-control switch is applied; the unapplied-switch wording is retired", phrase='Arrhenius form (nominal primary)'))
 RULES.append(Rule("M968-unapplied", "phrase", "M968: the registered temperature-control switch is applied; the unapplied-switch wording is retired", phrase='the switch has not been applied'))
+RULES.append(Rule("M959-anchor", "phrase", "M959: the figure is the lowest class median at distance 0, not the coldest observation", phrase="coldest observed anchor"))
 
 
 def scan_text(text, rules=RULES):

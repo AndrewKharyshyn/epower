@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M959 (2026-12-25): Chart display corrections from the self-audit
+
+**Rationale.** A 14-day fuel window on 2.5 km set the axis, a warm-up class of 5 drives was drawn as a line and two captions overstated (analyses/M959_spec.md).
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director display/wording review (revise; all changes applied); semantic gate 2440 passed, 0 failed; language-gate rule M959-anchor. Display only: no payload or drive_master change.
+
+**Delta.** Both 14-day fuel charts plot no point for a window under 100 km (33.2 km and 2.5 km windows; values stay in the tables); the warm-up curve draws a class under 10 drives as points (highway, 5 drives) without crossing distance; a cadence caveat on engine-start counts; "coldest observed anchor" relabelled as the lowest class median at distance 0.
+
+**Limits.** The 100 km floor is a display rule chosen after seeing the data, not a statistical threshold. Records support floor, regeneration net of draw and steady-current spread maxima move to M969; the example-window layout item moves to M965.
+
+**Files.** `xtrail_summary.jsx`, `xtrail_dashboard.html`, `language_gate.py`, `test_fuel_distribution_redesign.js`, `test_m810_methods_tab_view.js`, `test_m811_evidence_links_view.js`, `analyses/M959_spec.md`.
+
+
 ## M968 (2026-12-25): Registered temperature-control switch applied to the resistance proxy
 
 **Rationale.** M622 rule met (analyses/M968_spec.md): the quadratic control predicts held-out days better than the Arrhenius primary for both resistance-proxy designs.
