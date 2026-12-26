@@ -97057,7 +97057,11 @@
     "p95AbsDevWh": 0.94,
     "maxAbsDevPctThroughput": 245.5774,
     "meanAbsDevPctThroughput": 0.3185,
-    "p95AbsDevPctThroughput": 0.0743
+    "p95AbsDevPctThroughput": 0.0743,
+    "maxAbsDevPctFile": "20260813_144601.csv",
+    "medianAbsDevPctThroughput": 0.0034,
+    "nDrivesAbsDevPctAbove1": 9,
+    "meanAbsDevPctThroughputWithoutLargest": 0.0343
    },
    "midpointRule": {
     "n": 864,
@@ -97119,7 +97123,7 @@
       "nVSamples": 324
      }
     ],
-    "finding": "Deviation concentrates in two distinct patterns, not one: (a) low-sample-count drives (tens of I/V samples) where linear interpolation across a real multi-minute coverage gap fabricates intermediate current/voltage values, and the per-union-interval DT_CAP_S cap does not recognize that several such fabricated sub-intervals sit inside what is actually ONE real gap -- over-crediting energy there, unlike production's per-original-channel gap handling; and (b) a smaller number of HIGH-sample-count drives (thousands of I/V samples, nI==nV) that still show substantial absolute deviation, indicating a genuine, non-gap-driven sensitivity of the alignment method itself (interpolation vs. nearest-match) on those particular drives -- not yet root-caused further within this milestone's scope."
+    "finding": "The largest absolute deviations occur in drives with very different sample counts (see topContributorsTrueTrapezoidal). One possible mechanism is linear interpolation across a logging gap: the interpolated sub-intervals can each pass the DT_CAP_S cap although they lie inside one real gap, so energy is over-credited there. This has not been established drive by drive; sensitivity to the alignment method (interpolation or nearest match) is another candidate."
    },
    "method": "M220.1 (P0.4 closure): three alternative re-integrations (true trapezoidal on linearly-interpolated native-union timestamps; midpoint/sample-and-hold rule; production frame downsampled to a uniform 1 Hz grid) plus a coulomb-counting cross-check (current-only integration -> expected SoC delta via assumed CAP_KWH and this drive's own mean pack voltage, vs. BMS-observed SoC delta), each run on the SAME native (I, V, SoC) series already loaded for the tolerance grid above -- genuinely independent numerical methods from _integrate() (documented elsewhere as literally the same algorithm as compute_drive_summary_v6.py, i.e. a coding-bug check, not a methodological cross-check). Wh/%% deviations are vs. the released gross_discharge/charge/throughput_kwh at the nominal 1500ms tolerance; pp deviations are percentage points of SoC."
   },
@@ -97228,11 +97232,12 @@
       "value": 0.3185,
       "unit": "% mean deviation",
       "p95Value": 0.0743,
-      "validationStatus": "confirmed"
+      "validationStatus": "confirmed",
+      "medianValue": 0.0034
      }
     ],
     "validationStatus": "confirmed",
-    "notes": "Same-algorithm check confirms no coding bug (near-exact by construction). Independent re-integration via a genuinely different numerical method agrees to ~0.32% mean / ~0.07% p95 -- a small, explained deviation (see independentIntegrationCheck.dataQualityNote), not a discrepancy requiring resolution.",
+    "notes": "Same-algorithm check confirms no coding bug (near-exact by construction). The independent re-integration applies a different numerical method to the same samples: it describes agreement between two computations, not accuracy. Over all 864 drives, outliers included, the median absolute per-drive deviation is 0.0034% of the released throughput, the 95th percentile 0.0743% and the mean 0.3185% (0.0343% without the largest deviation, a sensitivity); 9 drives deviate by more than 1%, the largest by 245.6% (20260813_144601). The causes of the large deviations have not been established drive by drive (see independentIntegrationCheck.dataQualityNote).",
     "artifactIdentity": {
      "corpusHashShort": "9a77e3e105f9",
      "generatedAt": "2026-12-21T21:59:19.658862+00:00"

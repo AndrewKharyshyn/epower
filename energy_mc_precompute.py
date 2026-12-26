@@ -359,7 +359,7 @@ def _aggregate_independent_integration_check(rows, tol_ms=V_ALIGN_TOL_MS):
     methods = ['trueTrapezoidal', 'midpointRule', 'downsampleComparison1Hz']
     agg = {}
     for m in methods:
-        devs_wh, devs_pct = [], []
+        devs_wh, devs_pct, pct_files = [], [], []
         n_skipped = 0
         for r in rows:
             blk = (r.get('independentIntegrationCheck') or {}).get(m)
@@ -371,6 +371,7 @@ def _aggregate_independent_integration_check(rows, tol_ms=V_ALIGN_TOL_MS):
             ref_thr = (r.get('grid') or {}).get(tol_ms, {}).get('throughput')
             if ref_thr:
                 devs_pct.append(100.0 * abs(blk['devThroughputKwh']) / ref_thr)
+                pct_files.append(r['file'])
         if not devs_wh:
             agg[m] = {'n': 0, 'nSkipped': n_skipped,
                       'note': 'no drives produced a valid result for this estimator'}
@@ -385,6 +386,13 @@ def _aggregate_independent_integration_check(rows, tol_ms=V_ALIGN_TOL_MS):
             'maxAbsDevPctThroughput': round(float(p.max()), 4) if p is not None else None,
             'meanAbsDevPctThroughput': round(float(p.mean()), 4) if p is not None else None,
             'p95AbsDevPctThroughput': round(float(np.percentile(p, 95)), 4) if p is not None else None}
+        if m == 'trueTrapezoidal' and p is not None:      # M971: where the mean comes from
+            i = int(p.argmax())
+            agg[m].update({
+                'maxAbsDevPctFile': pct_files[i],
+                'medianAbsDevPctThroughput': round(float(np.median(p)), 4),
+                'nDrivesAbsDevPctAbove1': int((p > 1.0).sum()),
+                'meanAbsDevPctThroughputWithoutLargest': round(float(np.delete(p, i).mean()), 4) if len(p) > 1 else None})
     cc_devs = []
     n_cc_skipped = 0
     for r in rows:
@@ -420,20 +428,7 @@ def _aggregate_independent_integration_check(rows, tol_ms=V_ALIGN_TOL_MS):
     agg['dataQualityNote'] = {
         'topContributorsTrueTrapezoidal': top,
         'finding': (
-            'Deviation concentrates in two distinct patterns, not one: (a) '
-            'low-sample-count drives (tens of I/V samples) where linear '
-            'interpolation across a real multi-minute coverage gap '
-            'fabricates intermediate current/voltage values, and the '
-            'per-union-interval DT_CAP_S cap does not recognize that '
-            'several such fabricated sub-intervals sit inside what is '
-            'actually ONE real gap -- over-crediting energy there, unlike '
-            'production\'s per-original-channel gap handling; and (b) a '
-            'smaller number of HIGH-sample-count drives (thousands of I/V '
-            'samples, nI==nV) that still show substantial absolute '
-            'deviation, indicating a genuine, non-gap-driven sensitivity '
-            'of the alignment method itself (interpolation vs. nearest-'
-            'match) on those particular drives -- not yet root-caused '
-            'further within this milestone\'s scope.')}
+            'The largest absolute deviations occur in drives with very different sample counts (see topContributorsTrueTrapezoidal). One possible mechanism is linear interpolation across a logging gap: the interpolated sub-intervals can each pass the DT_CAP_S cap although they lie inside one real gap, so energy is over-credited there. This has not been established drive by drive; sensitivity to the alignment method (interpolation or nearest match) is another candidate.')}
     agg['method'] = (
         'M220.1 (P0.4 closure): three alternative re-integrations '
         '(true trapezoidal on linearly-interpolated native-union '

@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M971 (2026-12-26): Evidence ledger: median of the independent energy re-integration deviation
+
+**Rationale.** Self-audit: a mean of 0.32 % against a p95 of 0.07 % is set by very few drives. The median and the concentration are now shown beside it (analyses/M971_spec.md Rev 1).
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director spec review, blind audit (analyses/M971_audit.json: reproduced, largest value differs by 0.0001 point) and Director decision (revise wording, applied; numbers unchanged). Semantic gate 0 failed. Full local test list and release check left to CI (owner decision 2026-12-26).
+
+**Delta.** Over 864 drives: median absolute per-drive deviation 0.0034 %, p95 0.0743 % and mean 0.3185 % (unchanged), mean without the largest deviation 0.0343 %; 9 drives above 1 %, so no single-drive explanation is written. Deviation from the spec's 'no existing value changes', text only: the ledger note and dataQualityNote.finding are rewritten (the old finding did not fit its own top-5 list).
+
+**Limits.** The 864 include 2 canonical-excluded drives, one with the largest deviation. Both computations share sample bounds, the 5 s cap and the zero-crossing split: agreement between two computations, not accuracy.
+
+**Files.** `energy_mc_precompute.py`, `compute_summary_arrays.py`, `tools/m971_splice.py`, `xtrail_summary.jsx`, `language_gate.py`, `summary_arrays.json`, `xtrail_dashboard.html`.
+
+
 ## M972 (2026-12-25): Apparent net battery energy over the deceleration intervals (payload only, not displayed)
 
 **Rationale.** Self-audit: the regeneration bars count charging only. The net of charge and discharge over the same intervals is computed and stored; showing it is an owner decision (analyses/M972_spec.md).

@@ -797,6 +797,10 @@ RULES.append(Rule('M957-efc-literal', "phrase", 'M957: typed EFC factor', phrase
 RULES.append(Rule('M973-larger-association', "phrase", 'M973: the two cold-start contrasts are not ranked', phrase='larger of the two associations'))
 RULES.append(Rule("M973-ice-more-when-cold", "phrase", "M973: the cold/warm ratio is read with its interval", phrase="runs the ICE more when cold"))
 RULES.append(Rule('M973-more-often', "phrase", 'M973: the ratio is stated with its interval, not as more often', phrase='runs the engine more often'))
+RULES.append(Rule('M971-explained-deviation', "phrase", 'M971: some deviations of the independent re-integration are not root-caused', phrase='small, explained deviation'))
+RULES.append(Rule('M971-corroboration', "phrase", 'M971: the re-integration uses the same samples; agreement between two computations, not corroboration of accuracy', phrase='small enough to read as corroboration'))
+RULES.append(Rule('M971-outliers-traced', "phrase", 'M971: large deviations also occur in drives with thousands of samples and are not root-caused', phrase='outliers traced to specific low-sample-count drives'))
+RULES.append(Rule("M971-two-patterns", "phrase", "M971: the causes of the large deviations are not established drive by drive", phrase="two distinct patterns not one"))
 
 
 def scan_text(text, rules=RULES):

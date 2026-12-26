@@ -1,0 +1,91 @@
+{
+ "milestone": "M971",
+ "spec": "analyses/M971_spec.md Rev 1",
+ "specSha256": "09e685f0ebec73b233ecc7ac9dd10ec6ec991dc6cad5569e4c1aa5d7c737eab2",
+ "provenance": {
+  "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+  "raw": "raw/ = sha256-verified originals (M366)",
+  "codeSha256": {
+   "energy_mc_precompute.py": "928c6875dee4b3b99d992c1f2f58ae7c06677437ae74e6a515fc7c7ea26f57a1",
+   "compute_summary_arrays.py": "901d5b8dde3aee1b9dfd9a156e2db547b25d3d04766751cdee642f0272d3c440",
+   "tools/m971_splice.py": "b2178d07112175514e7c22aecaf42f9754f75701fb04d5843157169c5cb150e2"
+  }
+ },
+ "control": {
+  "publishedValuesReproducedExactly": true,
+  "nDrivesReintegrated": 864
+ },
+ "estimand": "per-drive absolute deviation of the true-trapezoidal re-integration from the released gross throughput, % of that drive's released throughput; a description of agreement between two numerical methods on the same samples, no interval",
+ "nDrives": 864,
+ "nDays": 162,
+ "nDrivesWithPercentage": 864,
+ "trueTrapezoidal": {
+  "n": 864,
+  "nSkipped": 0,
+  "maxAbsDevWh": 453.02,
+  "meanAbsDevWh": 0.99,
+  "p95AbsDevWh": 0.94,
+  "maxAbsDevPctThroughput": 245.5774,
+  "meanAbsDevPctThroughput": 0.3185,
+  "p95AbsDevPctThroughput": 0.0743,
+  "maxAbsDevPctFile": "20260813_144601.csv",
+  "medianAbsDevPctThroughput": 0.0034,
+  "nDrivesAbsDevPctAbove1": 9,
+  "meanAbsDevPctThroughputWithoutLargest": 0.0343
+ },
+ "largestDriveShareOfSum": 0.8924,
+ "singleDriveCriteria": {
+  "largestShareOfSumAtLeast0.5": true,
+  "leaveOneOutMeanAtMostP95": true,
+  "countAbove1AtMost5": false
+ },
+ "singleDriveSentenceAllowed": false,
+ "medianUnrounded": 0.003372102821348884,
+ "largestPct": [
+  245.5774,
+  4.3494,
+  2.7843,
+  1.7566,
+  1.5145,
+  1.4491,
+  1.346,
+  1.2972
+ ],
+ "payloadChanges": [
+  {
+   "path": "/energyUncertaintyMC/independentIntegrationCheck/trueTrapezoidal/maxAbsDevPctFile",
+   "old": "<absent>",
+   "new": "20260813_144601.csv"
+  },
+  {
+   "path": "/energyUncertaintyMC/independentIntegrationCheck/trueTrapezoidal/medianAbsDevPctThroughput",
+   "old": "<absent>",
+   "new": 0.0034
+  },
+  {
+   "path": "/energyUncertaintyMC/independentIntegrationCheck/trueTrapezoidal/nDrivesAbsDevPctAbove1",
+   "old": "<absent>",
+   "new": 9
+  },
+  {
+   "path": "/energyUncertaintyMC/independentIntegrationCheck/trueTrapezoidal/meanAbsDevPctThroughputWithoutLargest",
+   "old": "<absent>",
+   "new": 0.0343
+  },
+  {
+   "path": "/energyUncertaintyMC/independentIntegrationCheck/dataQualityNote/finding",
+   "old": "Deviation concentrates in two distinct patterns, not one: (a) low-sample-count drives (tens of I/V samples) where linear interpolation across a real multi-minute coverage gap fabricates intermediate current/voltage values, and the per-union-interval DT_CAP_S cap does not recognize that several such fabricated sub-intervals sit inside what is actually ONE real gap -- over-crediting energy there, unlike production's per-original-channel gap handling; and (b) a smaller number of HIGH-sample-count drives (thousands of I/V samples, nI==nV) that still show substantial absolute deviation, indicating a genuine, non-gap-driven sensitivity of the alignment method itself (interpolation vs. nearest-match) on those particular drives -- not yet root-caused further within this milestone's scope.",
+   "new": "The largest absolute deviations occur in drives with very different sample counts (see topContributorsTrueTrapezoidal). One possible mechanism is linear interpolation across a logging gap: the interpolated sub-intervals can each pass the DT_CAP_S cap although they lie inside one real gap, so energy is over-credited there. This has not been established drive by drive; sensitivity to the alignment method (interpolation or nearest match) is another candidate."
+  },
+  {
+   "path": "/evidenceLedger/rows/0/checks/1/medianValue",
+   "old": "<absent>",
+   "new": 0.0034
+  },
+  {
+   "path": "/evidenceLedger/rows/0/notes",
+   "old": "Same-algorithm check confirms no coding bug (near-exact by construction). Independent re-integration via a genuinely different numerical method agrees to ~0.32% mean / ~0.07% p95 -- a small, explained deviation (see independentIntegrationCheck.dataQualityNote), not a discrepancy requiring resolution.",
+   "new": "Same-algorithm check confirms no coding bug (near-exact by construction). The independent re-integration applies a different numerical method to the same samples: it describes agreement between two computations, not accuracy. Over all 864 drives, outliers included, the median absolute per-drive deviation is 0.0034% of the released throughput, the 95th percentile 0.0743% and the mean 0.3185% (0.0343% without the largest deviation, a sensitivity); 9 drives deviate by more than 1%, the largest by 245.6% (20260813_144601). The causes of the large deviations have not been established drive by drive (see independentIntegrationCheck.dataQualityNote)."
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{"milestone":"M971","blind":true,"agrees":true,"absDiff":0.0001,
+ "reproduced":{"nDrives":864,"nDays":162,"medianAbsDevPct":0.0034,"p95Pct":0.0743,"meanPct":0.3185,"meanWithoutLargestPct":0.0343,"maxPct":245.5775,"maxDrive":"20260813_144601","nDrivesAbove1Pct":9},
+ "extras":{"medianCi95Day":[0.0030,0.0040],"meanCi95Day":[0.020,0.953],"excludingTwoCanonicalExcluded":{"n":862,"medianPct":0.0034,"p95Pct":0.0713,"meanPct":0.0343,"maxPct":4.35,"nAbove1":8}},
+ "concerns":["The 864 drives include 2 canonical-excluded drives; one of them sets the mean","Both paths share sample bounds, the 5 s gap cap and the zero-crossing split: the check tests current-voltage alignment, not energy accuracy","Logging gaps as the cause of the other drives above 1 % is not established","Wording: agreement of two reconstructions, not validation or measurement"],
+ "verdict":"accept"}
