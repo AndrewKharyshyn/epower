@@ -2,22 +2,22 @@
  "milestone": "M560",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 878,
-  "extracted": 0,
+  "cacheHits": 0,
+  "extracted": 878,
   "noRaw": 0,
   "notCovered": 13
  },
  "knownAnswer": {
   "nDrivesCovered": 865,
-  "nWindows": 985,
+  "nWindows": 980,
   "storedNDrivesCovered": 865,
-  "storedNRestWindows": 985,
+  "storedNRestWindows": 980,
   "medianMagnitude": 1.0,
   "storedMedian": 1.0,
   "reproducesStored": true,
   "pooledIntervalMatchesStored": true
  },
- "extractorSourceHash": "e64fb75769ae096b",
+ "extractorSourceHash": "c93ba996f887a23c",
  "strata": {
   "fast": {
    "nDrives": 183,
@@ -246,11 +246,11 @@
    }
   },
   "slow": {
-   "nDrives": 258,
+   "nDrives": 257,
    "nDays": 83,
-   "nWindows": 643,
+   "nWindows": 638,
    "V0": {
-    "n": 643,
+    "n": 638,
     "nDays": 83,
     "median": 1.0,
     "p25": -0.5,
@@ -259,13 +259,13 @@
      1.0,
      1.5
     ],
-    "shareAbove1mV": 0.5365,
+    "shareAbove1mV": 0.5408,
     "shareOnHalfMvLattice": 0.9984
    },
    "V0_halfCategoriesStrict": null,
    "familyA_fixedWindows": {
     "V3": {
-     "n": 643,
+     "n": 638,
      "nDays": 83,
      "median": 1.0,
      "p25": -0.5,
@@ -274,14 +274,14 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.4837,
+     "shareAbove1mV": 0.4875,
      "shareOnHalfMvLattice": 0.9984,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V4": {
-     "n": 643,
+     "n": 638,
      "nDays": 83,
      "median": 1.0,
      "p25": -0.5,
@@ -290,14 +290,14 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.4837,
+     "shareAbove1mV": 0.4875,
      "shareOnHalfMvLattice": 0.9984,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V8": {
-     "n": 643,
+     "n": 638,
      "nDays": 83,
      "median": 2.0,
      "p25": -0.5,
@@ -306,20 +306,20 @@
       1.5,
       2.0
      ],
-     "shareAbove1mV": 0.5661,
+     "shareAbove1mV": 0.5674,
      "shareOnHalfMvLattice": 1.0,
      "notRemeasurable": 0,
      "differenceOfMediansMv": 1.0,
      "insideV0Interval": false,
-     "straddlingPairsExcluded": 22,
+     "straddlingPairsExcluded": 21,
      "differenceVsV0MaxAbsMedianMv": 1.0
     }
    },
    "trailingFill": {
     "windowsWithTrailingFill": 7,
-    "shareOfV0": 0.0109,
+    "shareOfV0": 0.011,
     "V0WithoutThem": {
-     "n": 636,
+     "n": 631,
      "nDays": 82,
      "median": 1.0,
      "p25": -0.5,
@@ -328,32 +328,32 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.5377,
+     "shareAbove1mV": 0.542,
      "shareOnHalfMvLattice": 0.9984
     },
     "note": "an onset or asymptote second lies after a channel's last real sample and is forward-filled (up to 3 s) past the end of that channel's data; a published-construction artefact of the 1 s grid"
    },
    "familyB_windowSet": {
     "V1_fillMM0": {
-     "n": 372,
-     "nDays": 69,
-     "median": 1.25,
+     "n": 371,
+     "nDays": 68,
+     "median": 1.5,
      "p25": 0.0,
-     "p75": 2.62,
+     "p75": 2.75,
      "ci95": [
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.5,
+     "shareAbove1mV": 0.5013,
      "shareOnHalfMvLattice": 0.9973,
-     "added": 115,
-     "dropped": 386,
-     "keptShareOfV0": 0.3997,
-     "differenceOfMediansMv": 0.25,
+     "added": 114,
+     "dropped": 381,
+     "keptShareOfV0": 0.4028,
+     "differenceOfMediansMv": 0.5,
      "insideV0Interval": true
     },
     "V2_fillMM1": {
-     "n": 604,
+     "n": 603,
      "nDays": 83,
      "median": 1.0,
      "p25": -0.5,
@@ -362,16 +362,16 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.495,
+     "shareAbove1mV": 0.4959,
      "shareOnHalfMvLattice": 0.9983,
      "added": 6,
-     "dropped": 45,
-     "keptShareOfV0": 0.93,
+     "dropped": 41,
+     "keptShareOfV0": 0.9357,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V9a_fillI0": {
-     "n": 370,
+     "n": 367,
      "nDays": 69,
      "median": 1.5,
      "p25": 0.0,
@@ -380,16 +380,16 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.527,
+     "shareAbove1mV": 0.5313,
      "shareOnHalfMvLattice": 0.9973,
      "added": 74,
-     "dropped": 347,
-     "keptShareOfV0": 0.4603,
+     "dropped": 345,
+     "keptShareOfV0": 0.4592,
      "differenceOfMediansMv": 0.5,
      "insideV0Interval": true
     },
     "V9b_fillI1": {
-     "n": 602,
+     "n": 599,
      "nDays": 83,
      "median": 1.0,
      "p25": -0.5,
@@ -398,11 +398,11 @@
       1.0,
       1.5
      ],
-     "shareAbove1mV": 0.4967,
+     "shareAbove1mV": 0.4992,
      "shareOnHalfMvLattice": 0.9983,
      "added": 4,
-     "dropped": 45,
-     "keptShareOfV0": 0.93,
+     "dropped": 43,
+     "keptShareOfV0": 0.9326,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
@@ -419,8 +419,8 @@
      "shareAbove1mV": 0.7143,
      "shareOnHalfMvLattice": 1.0,
      "added": 0,
-     "dropped": 629,
-     "keptShareOfV0": 0.0218,
+     "dropped": 624,
+     "keptShareOfV0": 0.0219,
      "differenceOfMediansMv": 0.75,
      "insideV0Interval": false
     },
@@ -437,8 +437,8 @@
      "shareAbove1mV": 0.5397,
      "shareOnHalfMvLattice": 0.9984,
      "added": 0,
-     "dropped": 13,
-     "keptShareOfV0": 0.9798,
+     "dropped": 8,
+     "keptShareOfV0": 0.9875,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true,
      "halfTimeCategoryCountsSeconds": {
@@ -451,8 +451,8 @@
     }
    },
    "placebo": {
-    "n": 285,
-    "nDays": 66,
+    "n": 284,
+    "nDays": 65,
     "median": 0.0,
     "p25": -1.0,
     "p75": 1.0,
@@ -460,7 +460,7 @@
      0.0,
      0.5
     ],
-    "shareAbove1mV": 0.2386,
+    "shareAbove1mV": 0.2394,
     "shareOnHalfMvLattice": 1.0,
     "v0InsidePlaceboIQR": true,
     "placeboMedianAtLeastV0": false
@@ -473,7 +473,7 @@
   }
  },
  "pooledV0": {
-  "n": 985,
+  "n": 980,
   "nDays": 144,
   "median": 1.0,
   "p25": -0.5,
@@ -482,8 +482,8 @@
    1.0,
    1.5
   ],
-  "shareAbove1mV": 0.5239,
-  "shareOnHalfMvLattice": 0.9259,
+  "shareAbove1mV": 0.5265,
+  "shareOnHalfMvLattice": 0.9255,
   "storedInterval": [
    1.0,
    1.5

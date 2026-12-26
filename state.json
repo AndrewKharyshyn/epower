@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-26T16:48:18+00:00",
- "changelog_head": "## M978 (2026-12-26): One source for the battery capacity figure; ingestion crash fixed",
+ "generated_utc": "2026-12-26T20:51:42+00:00",
+ "changelog_head": "## M979 (2026-12-26): Out-of-range samples quarantined in the raw frame loader",
  "drive_master": {
   "rows": 878,
   "cols": 190,
@@ -11,7 +11,7 @@
   "top_level_keys": 264,
   "meta_totalDrives": 878,
   "meta_dateRange": "May 11 \u2013 Dec 14, 2026",
-  "md5": "09cc9cc9c7e6717c10fec3e313465dd9"
+  "md5": "c7adc7cf6b0e6cbe890d24ccf7c83dfd"
  },
  "raw": {
   "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "8c7e2be1",
+  "head": "727a6b46",
   "dirty": true
  },
  "python": "3.12.10"

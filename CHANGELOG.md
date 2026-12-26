@@ -4,6 +4,25 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M979 (2026-12-26): Out-of-range samples quarantined in the raw frame loader
+
+**Rationale.** The plausibility table of M939 now also applies where raw frames are loaded, so one out-of-range sample no longer enters loader-based aggregates; no drive is dropped and raw files are unchanged.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Changed figures** (every old and new value: `analyses/M979_result.json`; out-of-range samples are quarantined at the source as out-of-range samples):
+- Battery cycling, 0-20 km/h: 941.8 -> 923.1 Ah, rate 31.4 -> 30.8. The non-displayed legacy-basis block follows (`exposureBasis.legacy.cycleBySpeed`: 0-20 rate 27.0 -> 26.5, kWh 340.1 -> 333.4; 20-60 1015.5 -> 1015.2; 90-120 242.5 -> 241.9).
+- Cell-spread rest windows: 985 -> 980.
+- Older regeneration charts, apparent recovery with its assumed-mass range (not a CI): 90-120 km/h 63.7 (63.6-63.8) -> 63.5 (63.3-63.6); 90-100 km/h 63.3 (63.2-63.4) -> 62.9 (62.8-63.0). Both shifts come from one drive, `20260609_132041.csv` (current 1049.95 A at 13:32:12).
+- Slow-polled regeneration, non-default SoC bands: two step labels flip, label sensitive to decimation phase (not a new or lost effect): band 69-72 %, 40-50 to 50-60 km/h not resolved -> resolved; band 55-60 %, 10-30 to 30-60 resolved -> not resolved. The second is displayed (the regeneration caption binds it). Point values, step sizes and day intervals are unchanged in every leaf.
+
+**Checks.** Blind audit (`audit/tmp/m979_blind/`, local) reproduced the cycling, rest-window and regeneration-zone changes exactly. Director: accept, decimation kept as is. Loader sample counts equal `data_health` in all 19 channels. Semantic gate 2592/0; 85 jsdom tests run, one tab-text pin (`test_m810`, digits only) re-pinned and passing. Full Python run before the legacy-block refresh: 505 run, 5 failed (legacy block, then refreshed and its test passes; stamp dependencies, fixed; CI-list test, passes with Git bash on PATH; run fingerprint, passed on rerun, cause not checked; plausibility gate, needs a Windows symlink privilege, not verified here). The full suite was not rerun after the refresh; CI is the full gate. `soc_bands_linked` run live: values unchanged. Master MD5 unchanged.
+
+**Deviations from the allow-list** (the list was written before the build and not appended): 5 evidenceLedger build times, 2 other times and 5 code/sidecar hashes; separately, 4 VALUE leaves in `exposureBasis.legacy.cycleBySpeed`, missed by the pre-build trace (Director: accept). The excursion rule for temperature dips is held (`analyses/M979b_excursion_rule_held.md`); the owner's 2026-12-21 flag-only decision stands.
+
+**Files.** `.github/workflows/ci.yml`, `analyses/M341_check.json`, `analyses/M549_check.json`, `analyses/M559_check.json`, `analyses/M560_check.json`, `analyses/M560_window_keys.json`, `analyses/M857_result.json`, `analyses/M923_result.json`, `analyses/M924_result.json`, `docs/open_items.md`, `drive_raw_cache.py`, `stopgo_per_drive.csv`, `summary_arrays.json`, `test_m810_methods_tab_view.js`, `tests/synthetic/test_cache_code_keys.py`, `tools/cell_spread_support.py`, `tools/csr_sensitivity.py`, `tools/dissipation_events.py`, `tools/engine_context_fields.py`, `tools/engine_state_machine_stage.py`, `tools/m560_window_keys.py`, `tools/probe_ranking.py`, `tools/rpm_window_cache.py`, `tools/soc_bands_linked.py`, `tools/temp_complete_set.py`, `xtrail_dashboard.html`, `analyses/M979_allow_leaves.txt.gz`, `analyses/M979_allow_list.json`, `analyses/M979_result.json`, `analyses/M979_spec.md`, `analyses/M979b_excursion_rule_held.md`, `tests/synthetic/test_m979_loader_quarantine.py`, `tools/m979_splice.py`.
+
+
 ## M978 (2026-12-26): One source for the battery capacity figure; ingestion crash fixed
 
 **Rationale.** Owner 2026-12-26: one capacity figure everywhere; this is groundwork only (analyses/M978_spec.md). Grouped plan in docs/next_steps_plan.md.
