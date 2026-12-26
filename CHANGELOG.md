@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M977 (2026-12-26): Plainer wording on Overview and Conclusions
+
+**Rationale.** Owner 2026-12-26: simpler wording instead of a two-level layout (analyses/M977_spec.md; before/after in analyses/M977_changes.md).
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director wording review (revise: five sentences, applied). Wording only, so no blind audit. Semantic gate 0 failed. Full local test list and release check left to CI (owner decision 2026-12-26).
+
+**Delta.** About 120 sentences on Overview, Conclusions and shared callouts shortened; numbers stay bound. One meaning fix: the braking/engine-on overlap share is included in the engine-on share, not 'a further' share. New sentence under the regeneration bars: they count only energy going into the battery. Expected strings in the semantic gate updated with the sentences.
+
+**Limits.** Other tabs, payload-generated text and the methodology blocks are unchanged. A typed 'about 38% engine load' remains in Cross-Session Confirmations (open).
+
+**Files.** `xtrail_summary.jsx`, `language_gate.py`, `semantic_gate.py`, `test_conclusions_structure_view.js`, `xtrail_dashboard.html`.
+
+
 ## M976 (2026-12-26): Records: each row shows the better-supported value
 
 **Rationale.** Owner decision 2026-12-26: review every record and show the correct one, hiding nothing. Rule in analyses/M976_spec.md, set after seeing the data.

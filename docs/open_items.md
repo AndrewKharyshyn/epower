@@ -1,3 +1,4 @@
+- [OPEN, from M977] Plainer wording, later parts: other tabs, payload-generated text, methodology blocks. Typed literal 'about 38% engine load' in Cross-Session Confirmations is not bound to S.*.
 - [OPEN, from M976] Readings of -36 C (oil_uk, engine coolant) and a constant -40 C fuel-rail channel look like sentinel codes: check the sample bounds (sample_bounds.py).
 # Open items and the next-ingestion checklist (written 2026-11-16, after M705)
 

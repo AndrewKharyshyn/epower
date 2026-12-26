@@ -810,6 +810,17 @@ RULES.append(Rule("M976-zero-speed", "phrase", "M976: the share counts time belo
 RULES.append(Rule("M976-coldest-cells", "phrase", "M976: the pack minimum is a probe reading, not a cell temperature", phrase="coldest state the cells have been observed in"))
 RULES.append(Rule("M976-pack-mean-beside", "phrase", "M976: the complete-set value is now the Records row (owner 2026-12-26)", phrase='It is a sensitivity beside the "Battery temp (pack mean)" row above'))
 RULES.append(Rule("M976-run-row", "phrase", "M976: the strict run is now the Records row; the capped timeline is the former value", phrase='130+ km/h discharge run" row above is a capped timeline'))
+# M977 (analyses/M977_spec.md): plainer wording of the Overview and Conclusions tabs; the replaced sentences do not return
+RULES.append(Rule("M977-overlap-further", "regex", "M977: the braking and engine-on overlap is part of the engine-on share, not a further share", rx=r"\ba further \d+(?: \d+)? overlapped braking and engine on\b"))
+RULES.append(Rule("M977-headroom-deficits", "phrase", "M977: plainer wording (SoC reserve at speed)", phrase="holding more headroom at speed so the pack can cover transient deficits"))
+RULES.append(Rule("M977-jointly-propagating", "phrase", "M977: plainer wording (Monte Carlo inputs)", phrase="A Monte Carlo jointly propagating I/V-alignment tolerance"))
+RULES.append(Rule("M977-honest-scorecard", "phrase", "M977: plainer wording (rare events and PR-AUC)", phrase="is the honest scorecard"))
+RULES.append(Rule("M977-regime-sequenced", "phrase", "M977: plainer wording (order of drive types)", phrase="Operating regime is sequenced, not random"))
+RULES.append(Rule("M977-source-or-sink", "phrase", "M977: plainer wording (power limit of a buffer)", phrase="can no longer source or sink the transient power"))
+RULES.append(Rule("M977-flattering", "phrase", "M977: plainer wording (day grouping in cross-validation)", phrase="stops that pseudo-replication from flattering the error estimate"))
+RULES.append(Rule("M977-choice-artefact", "phrase", "M977: plainer wording (scenario spread)", phrase="A scenario spread is a choice artefact"))
+RULES.append(Rule("M977-comparison-tab", "phrase", "M977: the tab is named Highway vs city", phrase="as on the Comparison tab"))
+RULES.append(Rule("M977-speed-supported-lead", "phrase", "M977: plainer wording (cloud movement backed by a speed reading)", phrase="km of speed-supported movement outside"))
 
 
 def scan_text(text, rules=RULES):
