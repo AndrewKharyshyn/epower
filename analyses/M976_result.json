@@ -1,0 +1,1121 @@
+{
+ "milestone": "M976",
+ "spec": "analyses/M976_spec.md Rev 2",
+ "specSha256": "2c3591e5ac189e0e0c3fde069b25e8699fc6bcdcb67d1bb4126362b1fcc4303a",
+ "label": "support rule set 2026-12-26 after seeing the data",
+ "provenance": {
+  "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+  "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db",
+  "nDrives": 878,
+  "raw": "raw/ = sha256-verified originals (M366)",
+  "codeSha256": {
+   "tools/records_support.py": "4274ba0087e1a8eb24e1868c4d3070c5407d40f6cd25200e2869e8d71f405032",
+   "compute_summary_arrays.py": "2a195f6c705f86b4d34e2b379054dee9cb4c1c56ec5ee6df28ab61653e43d3da",
+   "records_disclosure.py": "e2ac70563e7cdd90351a93adc5694e38fbf1ec263b7822948803d7738ad073a5",
+   "tools/power_peak_temp.py": "62c64a1e3b9f7c19ba9a5f9e1c06820ecd88e81a6c8ab9fe7f2010e26e0588d0",
+   "xtrail_summary.jsx": "713f0be0e2ed55544a77892f0e00b76c75d621f19273c3eef23e7eee95ba43c1"
+  }
+ },
+ "counts": {
+  "kept": 29,
+  "better-supported value": 7,
+  "relabelled": 7
+ },
+ "rows": [
+  {
+   "metric": "Battery temp max",
+   "decision": "kept",
+   "before": {
+    "value": "51°C",
+    "drive": "Jul20 D3"
+   },
+   "after": {
+    "value": "51°C",
+    "drive": "Jul20 D3",
+    "label": "Battery temp max"
+   }
+  },
+  {
+   "metric": "Battery temp (pack mean)",
+   "decision": "better-supported value",
+   "before": {
+    "value": "46°C",
+    "drive": "Aug16 D4"
+   },
+   "after": {
+    "value": "45.75°C",
+    "drive": "Jul20 D3",
+    "label": "Battery temp (pack mean, all four probes)"
+   }
+  },
+  {
+   "metric": "Engine coolant peak",
+   "decision": "kept",
+   "before": {
+    "value": "102°C",
+    "drive": "Jul21 D1"
+   },
+   "after": {
+    "value": "102°C",
+    "drive": "Jul21 D1",
+    "label": "Engine coolant peak"
+   }
+  },
+  {
+   "metric": "HV coolant peak",
+   "decision": "kept",
+   "before": {
+    "value": "47°C",
+    "drive": "Aug06 D1"
+   },
+   "after": {
+    "value": "47°C",
+    "drive": "Aug06 D1",
+    "label": "HV coolant peak"
+   }
+  },
+  {
+   "metric": "Traction motor temperature",
+   "decision": "kept",
+   "before": {
+    "value": "100°C",
+    "drive": "Jun27 D7"
+   },
+   "after": {
+    "value": "100°C",
+    "drive": "Jun27 D7",
+    "label": "Traction motor temperature"
+   }
+  },
+  {
+   "metric": "Oil temperature peak",
+   "decision": "kept",
+   "before": {
+    "value": "105°C",
+    "drive": "Aug08 D4"
+   },
+   "after": {
+    "value": "105°C",
+    "drive": "Aug08 D4",
+    "label": "Oil temperature peak"
+   }
+  },
+  {
+   "metric": "Battery intake air temperature max",
+   "decision": "kept",
+   "before": {
+    "value": "36.0°C",
+    "drive": "Aug22 D4"
+   },
+   "after": {
+    "value": "36.0°C",
+    "drive": "Aug22 D4",
+    "label": "Battery intake air temperature max"
+   }
+  },
+  {
+   "metric": "Peak discharge current",
+   "decision": "kept",
+   "before": {
+    "value": "205 A (41.0C)",
+    "drive": "Jun27 D4"
+   },
+   "after": {
+    "value": "205 A (41.0C)",
+    "drive": "Jun27 D4",
+    "label": "Peak discharge current"
+   }
+  },
+  {
+   "metric": "Peak charge current",
+   "decision": "kept",
+   "before": {
+    "value": "213 A (42.6C)",
+    "drive": "Jun19 D3"
+   },
+   "after": {
+    "value": "213 A (42.6C)",
+    "drive": "Jun19 D3",
+    "label": "Peak charge current"
+   }
+  },
+  {
+   "metric": "Peak discharge power",
+   "decision": "better-supported value",
+   "before": {
+    "value": "73.3 kW",
+    "drive": "Jun19 D1"
+   },
+   "after": {
+    "value": "71.1 kW",
+    "drive": "Oct01 D8",
+    "label": "Peak discharge power"
+   }
+  },
+  {
+   "metric": "Peak charge power",
+   "decision": "kept",
+   "before": {
+    "value": "80.5 kW",
+    "drive": "Jun19 D3"
+   },
+   "after": {
+    "value": "80.5 kW",
+    "drive": "Jun19 D3",
+    "label": "Peak charge power"
+   }
+  },
+  {
+   "metric": "Peak dual-channel charge (engine + regen)",
+   "decision": "better-supported value",
+   "before": {
+    "value": "213 A (42.6C)",
+    "drive": "Jun19 D3"
+   },
+   "after": {
+    "value": "209 A (41.8C)",
+    "drive": "Oct17 D5",
+    "label": "Peak dual-channel charge (engine + regen)"
+   }
+  },
+  {
+   "metric": "Peak pure-regen charge (engine off)",
+   "decision": "kept",
+   "before": {
+    "value": "200 A (40.0C)",
+    "drive": "Jul26 D2"
+   },
+   "after": {
+    "value": "200 A (40.0C)",
+    "drive": "Jul26 D2",
+    "label": "Peak pure-regen charge (engine off)"
+   }
+  },
+  {
+   "metric": "Peak charge current, engine on",
+   "decision": "kept",
+   "before": {
+    "value": "213 A (42.6C)",
+    "drive": "Jun19 D3"
+   },
+   "after": {
+    "value": "213 A (42.6C)",
+    "drive": "Jun19 D3",
+    "label": "Peak charge current, engine on"
+   }
+  },
+  {
+   "metric": "Peak motor torque",
+   "decision": "relabelled",
+   "before": {
+    "value": "+330 Nm",
+    "drive": "Jul05 D2"
+   },
+   "after": {
+    "value": "+330 Nm",
+    "drive": "Jul05 D2 / Sep19 D8",
+    "label": "Peak motor torque (target)"
+   }
+  },
+  {
+   "metric": "Peak engine load",
+   "decision": "kept",
+   "before": {
+    "value": "216.5%",
+    "drive": "Nov26 D13"
+   },
+   "after": {
+    "value": "216.5%",
+    "drive": "Nov26 D13",
+    "label": "Peak engine load"
+   }
+  },
+  {
+   "metric": "Max engine speed",
+   "decision": "kept",
+   "before": {
+    "value": "4634 rpm",
+    "drive": "Jun10 D2"
+   },
+   "after": {
+    "value": "4634 rpm",
+    "drive": "Jun10 D2",
+    "label": "Max engine speed"
+   }
+  },
+  {
+   "metric": "Peak boost",
+   "decision": "relabelled",
+   "before": {
+    "value": "1.56 bar",
+    "drive": "Jul20 D6"
+   },
+   "after": {
+    "value": "1.56 bar",
+    "drive": "Jul20 D6 / Sep13 D10",
+    "label": "Peak boost (app-calculated)"
+   }
+  },
+  {
+   "metric": "Peak intake manifold pressure",
+   "decision": "relabelled",
+   "before": {
+    "value": "255 kPa abs",
+    "drive": "Sep13 D10"
+   },
+   "after": {
+    "value": "at least 255 kPa abs",
+    "drive": "Sep13 D10",
+    "label": "Peak intake manifold pressure"
+   }
+  },
+  {
+   "metric": "Peak acceleration",
+   "decision": "better-supported value",
+   "before": {
+    "value": "+0.52g / -0.53g",
+    "drive": "May31 D2 / Aug20 D1"
+   },
+   "after": {
+    "value": "+0.42g / -0.55g",
+    "drive": "May31 D2 / Aug20 D1",
+    "label": "Peak acceleration / braking (mean over 1.0 to 2.5 s)"
+   }
+  },
+  {
+   "metric": "Max speed",
+   "decision": "kept",
+   "before": {
+    "value": "170 km/h",
+    "drive": "Jul14 D4"
+   },
+   "after": {
+    "value": "170 km/h",
+    "drive": "Jul14 D4",
+    "label": "Max speed"
+   }
+  },
+  {
+   "metric": "Highest moving-average speed",
+   "decision": "kept",
+   "before": {
+    "value": "105.6 km/h",
+    "drive": "Jun27 D5"
+   },
+   "after": {
+    "value": "105.6 km/h",
+    "drive": "Jun27 D5",
+    "label": "Highest moving-average speed"
+   }
+  },
+  {
+   "metric": "Longest single drive",
+   "decision": "kept",
+   "before": {
+    "value": "284.20 km / 249min",
+    "drive": "Jun19 D1"
+   },
+   "after": {
+    "value": "284.20 km / 249min",
+    "drive": "Jun19 D1",
+    "label": "Longest single drive"
+   }
+  },
+  {
+   "metric": "Longest duration drive",
+   "decision": "kept",
+   "before": {
+    "value": "4.15 hr",
+    "drive": "Jun19 D1"
+   },
+   "after": {
+    "value": "4.15 hr",
+    "drive": "Jun19 D1",
+    "label": "Longest duration drive"
+   }
+  },
+  {
+   "metric": "Largest single-drive throughput",
+   "decision": "kept",
+   "before": {
+    "value": "35.5 kWh",
+    "drive": "Jun19 D1"
+   },
+   "after": {
+    "value": "35.5 kWh",
+    "drive": "Jun19 D1",
+    "label": "Largest single-drive throughput"
+   }
+  },
+  {
+   "metric": "Widest SoC excursion (single drive)",
+   "decision": "kept",
+   "before": {
+    "value": "42.0 pp",
+    "drive": "Nov25 D1"
+   },
+   "after": {
+    "value": "42.0 pp",
+    "drive": "Nov25 D1",
+    "label": "Widest SoC excursion (single drive)"
+   }
+  },
+  {
+   "metric": "Rainflow — most counted cycles in one drive",
+   "decision": "kept",
+   "before": {
+    "value": "226.5 cycles",
+    "drive": "Jul20 D2"
+   },
+   "after": {
+    "value": "226.5 cycles",
+    "drive": "Jul20 D2",
+    "label": "Rainflow — most counted cycles in one drive"
+   }
+  },
+  {
+   "metric": "Rainflow — largest equivalent-full-cycle (EFC) drive",
+   "decision": "kept",
+   "before": {
+    "value": "8.56 EFC",
+    "drive": "Jun19 D1"
+   },
+   "after": {
+    "value": "8.56 EFC",
+    "drive": "Jun19 D1",
+    "label": "Rainflow — largest equivalent-full-cycle (EFC) drive"
+   }
+  },
+  {
+   "metric": "Lowest net battery draw (SoC-neutral)",
+   "decision": "kept",
+   "before": {
+    "value": "0.01 kWh/100km",
+    "drive": "Jul15 D2"
+   },
+   "after": {
+    "value": "0.01 kWh/100km",
+    "drive": "Jul15 D2",
+    "label": "Lowest net battery draw (SoC-neutral)"
+   }
+  },
+  {
+   "metric": "Highest net battery draw (drives of at least 1 km)",
+   "decision": "kept",
+   "before": {
+    "value": "28.0 kWh/100km",
+    "drive": "Dec12 D3"
+   },
+   "after": {
+    "value": "28.0 kWh/100km",
+    "drive": "Dec12 D3",
+    "label": "Highest net battery draw (drives of at least 1 km)"
+   }
+  },
+  {
+   "metric": "Highest net battery draw",
+   "decision": "relabelled",
+   "before": {
+    "value": "46.1 kWh/100km",
+    "drive": "Dec05 D12"
+   },
+   "after": {
+    "value": "46.1 kWh/100km",
+    "drive": "Dec05 D12",
+    "label": "Highest net battery draw, no distance minimum (context: this drive is below the 1 km minimum)"
+   }
+  },
+  {
+   "metric": "Maximum SoC",
+   "decision": "kept",
+   "before": {
+    "value": "88.0%",
+    "drive": "Jul19 D1"
+   },
+   "after": {
+    "value": "88.0%",
+    "drive": "Jul19 D1",
+    "label": "Maximum SoC"
+   }
+  },
+  {
+   "metric": "Minimum SoC",
+   "decision": "kept",
+   "before": {
+    "value": "42.0%",
+    "drive": "Nov25 D1"
+   },
+   "after": {
+    "value": "42.0%",
+    "drive": "Nov25 D1",
+    "label": "Minimum SoC"
+   }
+  },
+  {
+   "metric": "Deepest 80-120 km/h engine-on discharge share",
+   "decision": "kept",
+   "before": {
+    "value": "79% of band",
+    "drive": "Oct16 D1"
+   },
+   "after": {
+    "value": "79% of band",
+    "drive": "Oct16 D1",
+    "label": "Deepest 80-120 km/h engine-on discharge share"
+   }
+  },
+  {
+   "metric": "Longest contiguous 130+ km/h discharge run",
+   "decision": "better-supported value",
+   "before": {
+    "value": "19.2 s",
+    "drive": "Jul14 D4"
+   },
+   "after": {
+    "value": "18.0 s",
+    "drive": "Jul14 D4",
+    "label": "Longest contiguous 130+ km/h engine-on discharge run"
+   }
+  },
+  {
+   "metric": "Cumulative 130+ km/h discharge exposure (single drive)",
+   "decision": "relabelled",
+   "before": {
+    "value": "143 s",
+    "drive": "Jul26 D2"
+   },
+   "after": {
+    "value": "143 s",
+    "drive": "Jul26 D2",
+    "label": "Cumulative 130+ km/h engine-on discharge exposure (single drive)"
+   }
+  },
+  {
+   "metric": "Cell spread under load (per-drive p95)",
+   "decision": "better-supported value",
+   "before": {
+    "value": "159 mV",
+    "drive": "Dec02 D1"
+   },
+   "after": {
+    "value": "43.0 mV",
+    "drive": "Nov28 D8",
+    "label": "Cell spread under load (per-drive p95, at least 20 loaded pairs)"
+   }
+  },
+  {
+   "metric": "Cell spread under load (single-sample)",
+   "decision": "better-supported value",
+   "before": {
+    "value": "173 mV",
+    "drive": "Dec02 D1"
+   },
+   "after": {
+    "value": "95 mV",
+    "drive": "Nov26 D13",
+    "label": "Cell spread under load (single sample, steady-current pairs)"
+   }
+  },
+  {
+   "metric": "Pack resistance proxy — excitation-gated maximum (V-regression)",
+   "decision": "kept",
+   "before": {
+    "value": "283.9 mΩ (gated V-reg proxy)",
+    "drive": "Dec06 D5"
+   },
+   "after": {
+    "value": "283.9 mΩ (gated V-reg proxy)",
+    "drive": "Dec06 D5",
+    "label": "Pack resistance proxy — excitation-gated maximum (V-regression)"
+   }
+  },
+  {
+   "metric": "Highest key-on standstill draw",
+   "decision": "relabelled",
+   "before": {
+    "value": "2.84 kW",
+    "drive": "Aug30 D4"
+   },
+   "after": {
+    "value": "2.84 kW",
+    "drive": "Aug30 D4",
+    "label": "Highest typical standstill draw in one drive (median, engine off)"
+   }
+  },
+  {
+   "metric": "Most stationary",
+   "decision": "relabelled",
+   "before": {
+    "value": "71% stopped",
+    "drive": "Dec12 D11"
+   },
+   "after": {
+    "value": "71% of the time",
+    "drive": "Dec12 D11",
+    "label": "Most stationary (below 3 km/h)"
+   }
+  },
+  {
+   "metric": "Battery temp min",
+   "decision": "kept",
+   "before": {
+    "value": "-7°C",
+    "drive": "Dec01 D1"
+   },
+   "after": {
+    "value": "-7°C",
+    "drive": "Dec01 D1",
+    "label": "Battery temp min"
+   }
+  },
+  {
+   "metric": "Battery intake air temperature min",
+   "decision": "kept",
+   "before": {
+    "value": "9.0°C",
+    "drive": "May14 D1"
+   },
+   "after": {
+    "value": "9.0°C",
+    "drive": "May14 D1",
+    "label": "Battery intake air temperature min"
+   }
+  }
+ ],
+ "differencesFromSpecExpectation": [
+  {
+   "row": "Peak acceleration (braking)",
+   "expected": "-0.61 g (Jun27 D4)",
+   "result": {
+    "value": -0.552,
+    "file": "20260820_105758.csv",
+    "drive": "Aug20 D1",
+    "day": "2026-08-20",
+    "clock": "11:51:23.378",
+    "durS": 1.692,
+    "v0": 48.0,
+    "v1": 15.0,
+    "nReadings": 3,
+    "nSpeeds": 3,
+    "channel": "speed_obd",
+    "byChannel": {
+     "speed_obd": -0.552
+    }
+   },
+   "reason": "the -0.61 g window holds two speed readings; rule 3 needs three"
+  },
+  {
+   "row": "Peak acceleration (acceleration)",
+   "expected": "+0.42 g at 0 to 15 km/h in 1.0 s (review)",
+   "result": {
+    "value": 0.425,
+    "file": "20260531_200637.csv",
+    "drive": "May31 D2",
+    "day": "2026-05-31",
+    "clock": "20:18:39.040",
+    "durS": 1.4,
+    "v0": 17.0,
+    "v1": 38.0,
+    "nReadings": 19,
+    "nSpeeds": 19,
+    "channel": "speed_obd",
+    "byChannel": {
+     "speed_obd": 0.425,
+     "speed": 0.206
+    }
+   },
+   "reason": "the strongest qualifying window of the same pull-away in the same drive is at 17 to 38 km/h; the value agrees with the review"
+  }
+ ],
+ "officialDisclosurePeak": {
+  "measuredPeakKw": 71.1,
+  "measuredPeakDrive": "Oct01 D8",
+  "note": "Single-sample peak battery discharge (71.1 kW, Oct01 D8; a reconstructed I x V sample) exceeds the 66.0 kW figure, which the OEM material discloses at 80 % SoC; no pulse duration is stated, so the two are not directly comparable, and this study does not explain the exceedance. The nearest logged Sensor-1 probe reading was 34 C, nearby (within 3 s): the T1 sample is 1.484 s after the peak sample. The motor's rated output (150 kW) exceeds the disclosed battery figure by 84.0 kW (difference of rated figures, losses not included); the split of such demand between battery and generator cannot be resolved from the BMS shunt alone (see energyPath)."
+ },
+ "reproduction": {
+  "T_eng_coolant_max": {
+   "n": 871,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "T_coolant_max": {
+   "n": 872,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "T_motor_max": {
+   "n": 843,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "T_oil_max": {
+   "n": 867,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "target_torque_max": {
+   "n": 872,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "eng_load_abs_max": {
+   "n": 867,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "eng_rpm_max": {
+   "n": 878,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "boost_max": {
+   "n": 822,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "map_kpa_max": {
+   "n": 822,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "speed_max": {
+   "n": 878,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "soc_max": {
+   "n": 876,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "soc_min": {
+   "n": 876,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "peak_I_discharge": {
+   "n": 864,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "peak_I_charge": {
+   "n": 864,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "peak_discharge_kw": {
+   "n": 864,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "peak_charge_kw": {
+   "n": 863,
+   "nMismatch": 0,
+   "examples": []
+  }
+ },
+ "changedTopKeys": [
+  "_artifactStamps",
+  "officialDisclosureCorrelation",
+  "records",
+  "recordsSupport"
+ ],
+ "movedRows": [
+  [
+   29,
+   "Highest net battery draw (drives of at least 1 km)"
+  ],
+  [
+   30,
+   "Highest net battery draw"
+  ]
+ ],
+ "changedLeaves": [
+  {
+   "path": "/records[Battery temp (pack mean)]/disclosure/cap",
+   "change": "removed"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/disclosure/column",
+   "change": "removed"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/disclosure/eligibilityRule",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/disclosure/keptExtremum",
+   "change": "removed"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/disclosure/nEligible",
+   "change": "added"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/disclosure/nNonNull",
+   "change": "removed"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/disclosure/winnerFiles/0",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/drive",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/former",
+   "change": "added"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/support",
+   "change": "added"
+  },
+  {
+   "path": "/records[Battery temp (pack mean)]/value",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak discharge power]/disclosure/cap",
+   "change": "removed"
+  },
+  {
+   "path": "/records[Peak discharge power]/disclosure/column",
+   "change": "removed"
+  },
+  {
+   "path": "/records[Peak discharge power]/disclosure/eligibilityRule",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak discharge power]/disclosure/keptExtremum",
+   "change": "removed"
+  },
+  {
+   "path": "/records[Peak discharge power]/disclosure/nEligible",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak discharge power]/disclosure/nNonNull",
+   "change": "removed"
+  },
+  {
+   "path": "/records[Peak discharge power]/disclosure/winnerFiles/0",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak discharge power]/drive",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak discharge power]/former",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak discharge power]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak discharge power]/support",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak discharge power]/value",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak charge power]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak dual-channel charge (engine + regen)]/disclosure/eligibilityRule",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak dual-channel charge (engine + regen)]/disclosure/nEligible",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak dual-channel charge (engine + regen)]/disclosure/winnerFiles/0",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak dual-channel charge (engine + regen)]/drive",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak dual-channel charge (engine + regen)]/former",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak dual-channel charge (engine + regen)]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak dual-channel charge (engine + regen)]/support",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak dual-channel charge (engine + regen)]/value",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak motor torque]/disclosure/winnerFiles",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak motor torque]/drive",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak motor torque]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak motor torque]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak boost]/disclosure/winnerFiles",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak boost]/drive",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak boost]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak boost]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak intake manifold pressure]/displayValue",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak intake manifold pressure]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak intake manifold pressure]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak acceleration]/disclosure/eligibilityRule",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak acceleration]/disclosure/nEligible",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak acceleration]/former",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak acceleration]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak acceleration]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Peak acceleration]/support",
+   "change": "added"
+  },
+  {
+   "path": "/records[Peak acceleration]/value",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Highest net battery draw]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Deepest 80-120 km/h engine-on discharge share]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Longest contiguous 130+ km/h discharge run]/disclosure/eligibilityRule",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Longest contiguous 130+ km/h discharge run]/disclosure/minSupport",
+   "change": "removed"
+  },
+  {
+   "path": "/records[Longest contiguous 130+ km/h discharge run]/disclosure/nEligible",
+   "change": "added"
+  },
+  {
+   "path": "/records[Longest contiguous 130+ km/h discharge run]/former",
+   "change": "added"
+  },
+  {
+   "path": "/records[Longest contiguous 130+ km/h discharge run]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Longest contiguous 130+ km/h discharge run]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Longest contiguous 130+ km/h discharge run]/support",
+   "change": "added"
+  },
+  {
+   "path": "/records[Longest contiguous 130+ km/h discharge run]/value",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cumulative 130+ km/h discharge exposure (single drive)]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Cumulative 130+ km/h discharge exposure (single drive)]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cell spread under load (per-drive p95)]/disclosure/eligibilityRule",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cell spread under load (per-drive p95)]/disclosure/nEligible",
+   "change": "added"
+  },
+  {
+   "path": "/records[Cell spread under load (per-drive p95)]/disclosure/winnerFiles/0",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cell spread under load (per-drive p95)]/drive",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cell spread under load (per-drive p95)]/former",
+   "change": "added"
+  },
+  {
+   "path": "/records[Cell spread under load (per-drive p95)]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Cell spread under load (per-drive p95)]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cell spread under load (per-drive p95)]/support",
+   "change": "added"
+  },
+  {
+   "path": "/records[Cell spread under load (per-drive p95)]/value",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cell spread under load (single-sample)]/disclosure/eligibilityRule",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cell spread under load (single-sample)]/disclosure/nEligible",
+   "change": "added"
+  },
+  {
+   "path": "/records[Cell spread under load (single-sample)]/disclosure/winnerFiles/0",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cell spread under load (single-sample)]/drive",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cell spread under load (single-sample)]/former",
+   "change": "added"
+  },
+  {
+   "path": "/records[Cell spread under load (single-sample)]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Cell spread under load (single-sample)]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Cell spread under load (single-sample)]/support",
+   "change": "added"
+  },
+  {
+   "path": "/records[Cell spread under load (single-sample)]/value",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Highest key-on standstill draw]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Highest key-on standstill draw]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Most stationary]/displayValue",
+   "change": "added"
+  },
+  {
+   "path": "/records[Most stationary]/label",
+   "change": "added"
+  },
+  {
+   "path": "/records[Most stationary]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/records[Battery temp min]/note",
+   "change": "changed"
+  },
+  {
+   "path": "/_artifactStamps/recordsSupport",
+   "change": "added"
+  },
+  {
+   "path": "/officialDisclosureCorrelation/power/measuredPeakDrive",
+   "change": "changed"
+  },
+  {
+   "path": "/officialDisclosureCorrelation/power/measuredPeakKw",
+   "change": "changed"
+  },
+  {
+   "path": "/officialDisclosureCorrelation/power/note",
+   "change": "changed"
+  },
+  {
+   "path": "/officialDisclosureCorrelation/rows/1/ours",
+   "change": "changed"
+  },
+  {
+   "path": "/recordsSupport",
+   "change": "added"
+  }
+ ],
+ "presence": {
+  "checked": "every new key and every row value, drive, label and displayed value in summary_arrays.json and xtrail_dashboard.html",
+  "missing": []
+ },
+ "methodFlags": {
+  "postHocRule": true,
+  "interval": "none: sampled extrema",
+  "rev2": "rule 1 for slowly polled temperature channels was set after the first audit (Director decision)",
+  "blindAudit": "first audit (of Rev 1) reproduced all values: 71.117 kW, 208.95 A, 45.75 degC, 0.425 g, 0.552 g, 80.45 kW"
+ }
+}

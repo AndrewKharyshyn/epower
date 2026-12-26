@@ -39,6 +39,8 @@ def readings_of(arr):
     if isinstance(sr, dict) and sr.get("drive"):
         out["bufferPowerBand.strict.winner"] = sr["drive"]
         out["bufferPowerBand.strict.value"] = "%.1f" % sr["value"]
+    for d in dig(arr, ["recordsSupport", "rows"]) or []:                    # M976: the holder of every Records row (a changed holder is a flag)
+        out["recordsSupport." + d["metric"] + ".holder"] = str(d["drive"])
     for zn, zb in (dig(arr, ["bufferPowerBand", "regions"]) or {}).items():
         if isinstance(zb, dict) and zn != "80-120":
             out["bufferPowerBand.zone." + zn + ".display"] = "hidden" if zb.get("belowDisplayFloor") else "shown"
@@ -87,7 +89,7 @@ def readings_of(arr):
 
 def reading_flags(prev, cur):
     """A flag per name whose reading differs from the previous published block; a name absent in either is not a change. A move inside the seed-noise band is the reading 'withinSeedNoiseOfZero' on both sides, hence not a change."""
-    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "bufferPowerBand: changed (%s: %s -> %s)" if k.startswith("bufferPowerBand.") else "fuelTripEligibility: changed (%s: %s -> %s)" if k.startswith("fuelTripEligibility.") else "fuelShortTrips: changed (%s: %s -> %s)" if k.startswith("fuelShortTrips.") else "cloudSignalLookup: changed (%s: %s -> %s)" if k.startswith("cloudSignalLookup.") else "tripDistanceBins: changed (%s: %s -> %s)" if k.startswith("tripDistanceBins.") else "generatorFeasibility: changed (%s: %s -> %s)" if k.startswith("generatorFeasibility.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
+    return [("cellSpreadSupport: winner changed (%s: %s -> %s)" if k.startswith("cellSpreadSupport.") else "recordsSupport: holder changed (%s: %s -> %s)" if k.startswith("recordsSupport.") else "bufferPowerBand: changed (%s: %s -> %s)" if k.startswith("bufferPowerBand.") else "fuelTripEligibility: changed (%s: %s -> %s)" if k.startswith("fuelTripEligibility.") else "fuelShortTrips: changed (%s: %s -> %s)" if k.startswith("fuelShortTrips.") else "cloudSignalLookup: changed (%s: %s -> %s)" if k.startswith("cloudSignalLookup.") else "tripDistanceBins: changed (%s: %s -> %s)" if k.startswith("tripDistanceBins.") else "generatorFeasibility: changed (%s: %s -> %s)" if k.startswith("generatorFeasibility.") else "powerFade: reading changed (%s: %s -> %s)") % (k, prev[k], cur[k])
             for k in sorted(cur) if k in (prev or {}) and prev[k] != cur[k]]
 
 

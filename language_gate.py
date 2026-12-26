@@ -801,6 +801,15 @@ RULES.append(Rule('M971-explained-deviation', "phrase", 'M971: some deviations o
 RULES.append(Rule('M971-corroboration', "phrase", 'M971: the re-integration uses the same samples; agreement between two computations, not corroboration of accuracy', phrase='small enough to read as corroboration'))
 RULES.append(Rule('M971-outliers-traced', "phrase", 'M971: large deviations also occur in drives with thousands of samples and are not root-caused', phrase='outliers traced to specific low-sample-count drives'))
 RULES.append(Rule("M971-two-patterns", "phrase", "M971: the causes of the large deviations are not established drive by drive", phrase="two distinct patterns not one"))
+RULES.append(Rule("M976-map-independent", "phrase", "M976: the boost channel is calculated by the app from manifold pressure; the two are not independent", phrase="an independent sensor corroborating the boost channel"))
+RULES.append(Rule("M976-boost-dedicated", "phrase", "M976: boost is app-calculated, not a dedicated sensor", phrase="Highest turbocharger boost from the dedicated channel"))
+RULES.append(Rule("M976-map-peaks", "phrase", "M976: 255 kPa is the ceiling of a one-byte channel; state the highest logged value, not a peak", phrase="Intake-manifold pressure peaks at"))
+RULES.append(Rule("M976-pack-mean-four", "phrase", "M976: the former pack mean averages the probes present at that moment, up to four", phrase="Highest 4-sensor mean"))
+RULES.append(Rule("M976-standstill-bound", "phrase", "M976: the standstill row is the highest per-drive median, not an upper bound", phrase="Sets the upper bound on the parasitic term"))
+RULES.append(Rule("M976-zero-speed", "phrase", "M976: the share counts time below 3 km/h", phrase="Highest share of drive time at zero speed"))
+RULES.append(Rule("M976-coldest-cells", "phrase", "M976: the pack minimum is a probe reading, not a cell temperature", phrase="coldest state the cells have been observed in"))
+RULES.append(Rule("M976-pack-mean-beside", "phrase", "M976: the complete-set value is now the Records row (owner 2026-12-26)", phrase='It is a sensitivity beside the "Battery temp (pack mean)" row above'))
+RULES.append(Rule("M976-run-row", "phrase", "M976: the strict run is now the Records row; the capped timeline is the former value", phrase='130+ km/h discharge run" row above is a capped timeline'))
 
 
 def scan_text(text, rules=RULES):

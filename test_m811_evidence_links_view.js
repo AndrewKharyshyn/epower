@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M976: pins re-pinned (records support rule (analyses/M976_spec.md)); old pins reproduced from the origin/main build.
 // M975: pins re-pinned (evidence-ledger class and seasonal spread column (analyses/M975_spec.md)); old pins reproduced from the origin/main build.
 // M971: pins re-pinned (evidence-ledger re-integration median (analyses/M971_spec.md)); old pins reproduced from the origin/main build.
 // M974: pins re-pinned (M969 steady-current paragraph now renders); old pins reproduced from the origin/main build.
@@ -66,25 +67,25 @@ const PIN_OTHER = {
   "compare": "bd9a8477731fd3e6e0469876903db78f6e0de29ea5c978f20e238fc1dee04eee"
  },
  "highway vs city": {
-  "all": "cb6938880d6f3e38fe44e87623299fb266e330caed031c9097090af8aa7c1742",
-  "warm": "ff4a6106a710ac7198903753ae8cf86d5b0838b1cc4dec6f5f1e2ac9813e7083",
-  "shoulder": "89c96f7a8549a1884fcdcfafd3af0e7b11dde62e4304a448844ceec1ba3e2b3d",
-  "cold": "6eb318b719fcb99c39b5225ceef70717b541773fbd54a2b4437982cedab3aa73",
-  "compare": "a552f5ca8a6d62d00164db21a6a9dc1319607c42d524ef3325e927f856860adb"
+  "all": "8b5a4227bdd4f29efa4cf89fa95e2227dd23aeaea10c4a477787dc1d01e13b9d",
+  "warm": "1ca17410a99339cf78e5779888f015a3daa7e490ea53c08aff9d21126ebddd1c",
+  "shoulder": "d8514a25073eea14051b78e31bdc6361d327fd27dde1b6b1bc92e0eb268a2a32",
+  "cold": "7af110dd8de92c2ef92b08867000475aff1ccd3236bf95cec26d19e598da2d51",
+  "compare": "abf4a98e48544421d95b52ef6ef9c8471640c75ff7f67dbb8c3156679dadc0e7"
  },
  "thermal": {
-  "all": "77bab25f241101b7075bcdf82af34fe1ec97552bc12ed2cc686e4a07c78b1f74",
-  "warm": "8d24e3a093b38d9c56883c044515c02cf92435138834e89e8839cf20309bf3c4",
-  "shoulder": "8d24e3a093b38d9c56883c044515c02cf92435138834e89e8839cf20309bf3c4",
-  "cold": "e9b358f959825b3c864a9f538363b616ed23ed01071f854b0ffeeca00741262f",
-  "compare": "8bb7ebbfb7a82bc1b52547cec45d76ffbcb7ce646e7f25eab9e07373fc5d6603"
+  "all": "6b85bea0385ff5939564c9642b4ec785d358fe1a71838364ee398f4a481b2087",
+  "warm": "5946e0169dda56a0d89ab1ea833358737ac5041f298056d136375623a5cdd7fb",
+  "shoulder": "5946e0169dda56a0d89ab1ea833358737ac5041f298056d136375623a5cdd7fb",
+  "cold": "e734d6ac0773d3fbcf187ddf4dcedb887a1fa8af691db692ead4ddf69a179f09",
+  "compare": "3488115762cee5194628eb9842aa89107d7dcce49dbf4bafb48c2eb4d2951013"
  },
  "records": {
-  "all": "27c688fec60604d6bc23807fd05521e7ed88d4d933e2040358a8024dd9e8a6d4",
-  "warm": "a52b41b9605df655c4d7b47e7db122bf4633487108b6afce80cd8a6fbdb53b8d",
-  "shoulder": "a52b41b9605df655c4d7b47e7db122bf4633487108b6afce80cd8a6fbdb53b8d",
-  "cold": "a52b41b9605df655c4d7b47e7db122bf4633487108b6afce80cd8a6fbdb53b8d",
-  "compare": "401837aae6fcefda949fdb5c1fa12e060dce8c0b8946f8c0969f065bb9a2d4fa"
+  "all": "c4c44d88fb6eaf43eebff8d6f5d0bf2714a7460df2ab80736892e18563c346cb",
+  "warm": "dcf57d18ad39342be37a131f695b2e3de48a16a0161ccc9ba63f1561a441f2f0",
+  "shoulder": "dcf57d18ad39342be37a131f695b2e3de48a16a0161ccc9ba63f1561a441f2f0",
+  "cold": "dcf57d18ad39342be37a131f695b2e3de48a16a0161ccc9ba63f1561a441f2f0",
+  "compare": "ee4911954f8ad6d8b5c1752afe30e0ffb6d2bd678547760ab54e9635ef07350f"
  },
  "health": {
   "all": "6c787fc3383f9dd8d662289481bd81c7e6280b0e0a30f5c3eafbb6ee4fad9138",
@@ -102,11 +103,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "04e812f286c591b4146071c06b299529bbf5ac8d757715cbb4aed977a748564e",
- "warm": "89cff6260a0c6c611d68f289e76ce0c46d6c8c30e5d7178256b6aec1dd229741",
- "shoulder": "89cff6260a0c6c611d68f289e76ce0c46d6c8c30e5d7178256b6aec1dd229741",
- "cold": "89cff6260a0c6c611d68f289e76ce0c46d6c8c30e5d7178256b6aec1dd229741",
- "compare": "30b4ce89583e207939e0cf1fdda6a237ab1947e94830247ed2c3c6ce17d584e1"
+ "all": "ec7a4e43ec4b5ef43f0cf29f67036aa08a4b424853320cb8ab043054387c0945",
+ "warm": "9c5d9a1639a09263137964fad522b867b5841451c44d1815343e0ea0ae082ac9",
+ "shoulder": "9c5d9a1639a09263137964fad522b867b5841451c44d1815343e0ea0ae082ac9",
+ "cold": "9c5d9a1639a09263137964fad522b867b5841451c44d1815343e0ea0ae082ac9",
+ "compare": "138af5dd1bfd2d7b6da4a7a845378ed12848f4217cd99762ff4664258bfdb0e8"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

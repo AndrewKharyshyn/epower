@@ -12,11 +12,11 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 const rec = rd('records');
 t('Records: the row is present with the value from the payload', rec.includes('Battery temp (pack mean, all four probes): ' + R.value.toFixed(2) + '\u00b0C.'));
 t('Records: day, clock, complete readings and tolerance come from the payload', rec.includes('on ' + R.day + ' at ' + R.clock) && rec.includes('(' + R.nComplete + ' complete readings') && rec.includes('within ' + T.rule.primaryToleranceS + ' s of each other'));
-t('Records: it is a sensitivity beside the legacy row, and a definition difference', rec.includes('sensitivity beside the "Battery temp (pack mean)" row above, not a replacement') && rec.includes('the two rules differ by definition'));
-t('Records: the legacy tie is named by count', rec.includes("The legacy row's value of " + L.value + '\u00b0C is shared by ' + L.drives.length + ' drives'));
+t('Records: the row above shows this value (M976), and the former rule differs by definition', rec.includes('The row above shows this value.') && rec.includes('the two rules differ by definition'));
+t('Records: the legacy tie is named by count', rec.includes("The former value of " + L.value + '\u00b0C is shared by ' + L.drives.length + ' drives'));
 t('Records: runner-up on another day and no interval on a maximum', R.runnerUpOtherDay ? rec.includes('The runner-up on another day is ' + R.runnerUpOtherDay.value + '\u00b0C') && rec.includes('sampled extremum, so it carries counts, not an interval') : true);
 t('Records: counts higher / equal / lower and the cadence sentence', rec.includes('higher in ' + D.nLegacyHigher + ', equal in ' + D.nEqual + ' and lower in ' + D.nCompleteHigher) && /of the \d+ drives that differ by 0\.5\u00b0C or more are fast-polled/.test(rec));
-t('Records: no "corrected", "true temperature" or "inflated" wording in the row', (() => { const i = rec.indexOf('Battery temp (pack mean, all four probes)'); const s = rec.slice(i, i + 2200); return !/corrected|true temperature|inflated|measured temperature/i.test(s) && s.includes('not a cell or battery temperature'); })());
+t('Records: no "corrected", "true temperature" or "inflated" wording in the row', (() => { const i = rec.indexOf('Battery temp (pack mean, all four probes): '); const s = rec.slice(i, i + 2200); return !/corrected|true temperature|inflated|measured temperature/i.test(s) && s.includes('not a cell or battery temperature'); })());
 t('Records: the row is in every cohort mode (the legacy rows are not cohort-filtered)', MODES.every(m => rd('records', m).includes('Battery temp (pack mean, all four probes)')));
 const th = rd('thermal'), concl = rd('conclusions'), all = ['thermal', 'conclusions', 'charts', 'health', 'records'].map(x => rd(x)).join('\n');
 t('Gradient: Sensor 1 minus the mean of the probes present, and the complete-set D1 / D3 from the payload',

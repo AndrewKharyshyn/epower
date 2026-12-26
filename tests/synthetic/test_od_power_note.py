@@ -8,13 +8,13 @@ import language_gate as L
 
 A = json.load(open("summary_arrays.json", encoding="utf-8")); P = A["powerPeakTemperature"]; od = A["officialDisclosureCorrelation"]
 dm = pd.read_csv("drive_master.csv", low_memory=False)
-pkf = dm.loc[dm["peak_discharge_kw"].idxmax(), "file"]
+pkf = next(d for d in A["recordsSupport"]["rows"] if d["metric"] == "Peak discharge power")["shown"]["file"]      # M976: the holder of the Records row (voltage within 0.25 s), not the master maximum
 e = dict(P["dischargePeak"][pkf], file=pkf)
 assert od["power"]["note"] == C._od_power_note(od["power"], e), od["power"]["note"][:120]
 assert od["rows"][1]["note"] == C._od_power_row_note(od["power"])
 assert "%s C, " % format(e["x"], "g") in od["power"]["note"] and "the T1 sample is %s s " % format(abs(e["ageS"]), "g") in od["power"]["note"] and e["tier"] in ("cotimed", "nearby", "late")
 assert od["rows"][1]["verdict"] == "not_comparable"              # Director final ruling: no pulse duration is stated
-assert abs(e["kw"] - od["power"]["measuredPeakKw"]) < 0.051                      # the peak sample is the corpus peak
+assert abs(e["kw"] - od["power"]["measuredPeakKw"]) < 0.051                      # the peak sample is the Records row
 for t in (od["power"]["note"], od["rows"][1]["note"]):
     assert not L.scan_text(t), L.scan_text(t)
 for old in ["whereas the corpus peak is a warm-pack (median 28.0 C) instantaneous extremum", "Warm/instantaneous peak exceeds the derated rating as expected", "the rating is a sustained/derated figure", "which must be sourced directly from the generator", "the rated traction demand of the motor", "Observed instantaneous peak battery discharge"]:

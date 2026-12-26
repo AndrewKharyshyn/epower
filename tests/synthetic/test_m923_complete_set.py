@@ -82,5 +82,6 @@ dm = pd.read_csv(os.path.join(ROOT, "drive_master.csv"), usecols=["file", "T_pac
 live = T.legacy_record(list(zip(dm["file"], dm["T_pack_mean_max"])))
 A = json.load(open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8"))
 row = next(r for r in A["records"] if r["metric"] == "Battery temp (pack mean)")
-assert row["value"] == "%.0f\u00b0C" % live["value"], (row["value"], live)
+assert row.get("former", row)["value"] == "%.0f\u00b0C" % live["value"], (row["value"], live)      # M976: the row shows the complete-set record, the legacy value is its former value
+assert row["value"] == "%.2f\u00b0C" % A["temperatureRecordComplete"]["record"]["primary"]["value"], row["value"]
 print("test_m923_complete_set: OK (legacy record %.1f C, %d drive(s) at the maximum)" % (live["value"], len(live["drives"])))

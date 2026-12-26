@@ -1087,6 +1087,19 @@
    ]
   },
   {
+   "id": "records_support",
+   "title": "M976: which value each Records row shows (support rule set 2026-12-26 after seeing the data): a neighbouring reading or another day for single-channel peaks, a voltage within 0.25 s for power, the state on both sides for engine / braking rows, a 1.0 to 2.5 s mean with three speeds for acceleration, the declared floors for per-drive statistics; winners over all drives from the raw files, per-drive cache by raw sha256; runs after temp_complete_set, cell_spread_support, steady_spread_records, buffer_power_band and power_peak_temp; stops when the master extrema are not reproduced or when the rule picks another holder for a row without a decision: writes recordsSupport (+ stamp), the Records rows (former value kept) and the peak-power leaves of officialDisclosureCorrelation",
+   "cmd": [
+    "python3",
+    "tools/records_support.py",
+    "--splice"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
    "id": "energy_packets",
    "title": "M551: energy packets = observed same-sign electrical exchange runs with boundary censoring (audit 2026-10-29 N01), per logger-cadence stratum, no pooled headline: additive payload block energyPackets (+ stamp) from the master's own current / voltage pairing and the released-ledger directional split; per-drive records cached by the raw sha256 and the extractor hash (packet_cache/, only new drives are extracted); STOP when a drive's run energies plus the gap-bridged energy do not reconcile to the master gross_discharge_kwh / gross_charge_kwh / gross_throughput_kwh; the escalation flags (censored share, deadband change, unknown-cadence share) are written to the block; needs raw/ and cadence_regime.csv; spec analyses/M551_spec.md Rev 2",
    "cmd": [
