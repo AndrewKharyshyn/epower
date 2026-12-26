@@ -81,6 +81,20 @@ def _load_local_gap():
 
 
 _LG = _load_local_gap()
+
+
+def _load_capacity_ref():
+    """M978: path-based import of tools/capacity_ref.py (the one place of the battery capacity references)."""
+    import importlib.util
+    p = _os_xf.path.join(_os_xf.path.dirname(_os_xf.path.abspath(__file__)), "tools", "capacity_ref.py")
+    spec = importlib.util.spec_from_file_location("capacity_ref", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+_CR = _load_capacity_ref()
+CAP_AH_RATED = _CR.CAP_AH_RATED
 ENGINE_ON_STORED_RPM = _EOB.ENGINE_ON_STORED_RPM
 # M845 (owner 2026-12-06): the RPM onset detector and the regen engine-off proxy use the one project threshold (tools/engine_on_rule.THRESHOLD_RPM = 400); equality is pinned by tests/synthetic/test_m845_rpm_unify.py.
 # _RawAccum takes both as constructor arguments so the labelled 300 sensitivities (onsetSensitivity300, regenSensitivity300) run the same code.
@@ -102,7 +116,7 @@ except Exception:                    # pragma: no cover - keeps arrays build res
 # ----------------------------------------------------------------------
 # Vehicle / study constants (mirror compute_drive_summary_v5 where shared)
 # ----------------------------------------------------------------------
-CAP_KWH        = 2.1
+CAP_KWH        = _CR.CAP_KWH_LEGACY
 VEHICLE_MASS_KG = 1950.0     # M20 kinetic-energy basis (curb + driver + kit).
                               # DEPRECATED as of M124 (2026-08-15): retained
                               # only as the fallback for drive_type == 'unknown'.
@@ -205,7 +219,7 @@ _T01_GOLDEN = (289, 213.0, '2026-08-28')  # M181: updated from (219, 213.0,
 
 # M56 (audit F-09/6.2): source + uncertainty provenance for hardcoded constants.
 CONSTANT_PROVENANCE = {
-    'CAP_KWH': {'value': 2.1, 'unit': 'kWh',
+    'CAP_KWH': {'value': CAP_KWH, 'unit': 'kWh',
                 'source': 'assumed normalization constant (Nissan Australia, '
                           '13 Oct 2022, publishes 2.1 kWh for the X-Trail '
                           'e-POWER with e-4ORCE without defining gross versus '
@@ -228,7 +242,7 @@ CONSTANT_PROVENANCE = {
                         'see CAP_AH_RATED) is a charge (Ah) figure, not energy '
                         '(kWh), and is not silently converted without a stated '
                         'pack-voltage basis.'},
-    'CAP_AH_RATED': {'value': 5.0,
+    'CAP_AH_RATED': {'value': CAP_AH_RATED,
                     'unit': 'Ah',
                     'class': 'documentary',
                     'quantity': 'rated capacity (full reference); Nissan defines it as rated energy (Wh) divided by the nominal battery voltage',
@@ -4704,7 +4718,7 @@ class _RawAccum:
                 continue
             _rated = _xbasis() == 'rated5Ah'
             cs.append({'zone': lbl,
-                       'rate': round((self.cy_ah[i] / 5.0 if _rated else self.cy_kwh[i] / CAP_KWH) / self.cy_km[i] * 100, 1),
+                       'rate': round((self.cy_ah[i] / CAP_AH_RATED if _rated else self.cy_kwh[i] / CAP_KWH) / self.cy_km[i] * 100, 1),
                        'kwh': round(float(self.cy_kwh[i]), 1),
                        **({'ah': round(float(self.cy_ah[i]), 1)} if _rated else {}),
                        'km': round(float(self.cy_km[i]), 1),
@@ -6579,7 +6593,7 @@ def _ladder(vals, ps=(10, 25, 50, 75, 90, 95, 99)):
     return {('p%d' % p): round(float(_np.percentile(v, p)), 2) for p in ps}
 
 
-def _start_event_analytics(dm, frame_loader=None, cap_kwh_assumed=2.1):
+def _start_event_analytics(dm, frame_loader=None, cap_kwh_assumed=CAP_KWH):
     """M122. One frame_loader pass; re-runs the canonical M116/M118 detectors
     per drive and returns three merge-ready blocks:
       bufferExtra  -> merged into arrays['bufferImpulse']
@@ -12772,7 +12786,7 @@ _HF_FUEL = '\u0412\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u043d\u0435 \
 _HF_SOC = '[BMS] HV State of charge (%)'
 _HF_SPD_VCM = '[VCM] Vehicle Speed (km/h)'
 _HF_SPD_OBD = '\u0428\u0432\u0438\u0434\u043a\u0456\u0441\u0442\u044c \u0430\u0432\u0442\u043e\u043c\u043e\u0431\u0456\u043b\u044f (km/h)'
-_HF_CAP_KWH = 2.1          # verified:false (disclosed)
+_HF_CAP_KWH = CAP_KWH      # verified:false (disclosed)
 import model_constants as _mc_hf
 # M338 (audit C05): ONE assumed E10 basis for the SoC-balanced scenario, taken from model_constants (no typed literal): density x LHV -> kWh/L.
 # The fuel composition is NOT measured; the value is stored rounded to 4 dp (lhvKwhPerL), computed with the full constant.
@@ -16332,7 +16346,7 @@ def _standby_ci_mod():
     return _sb
 
 
-def _car_off_standby(dm, cap_kwh=2.1, n_boot=4000):
+def _car_off_standby(dm, cap_kwh=CAP_KWH, n_boot=4000):
     """M27 (2026-07-10), interval rule revised in M458. Replaces a hand-typed '-28 W / 0.67 kWh/day' Car-OFF
     standby caption that was never derived from data and is falsified by it: at 28 W the 2.1 kWh pack would
     fully drain in ~75 h, but the dataset has key-off gaps of 124/144/188 h with |SoC delta| under 20 pp.
@@ -16632,7 +16646,7 @@ def _metric_convention(dm):
     if _xbasis(dm) == 'rated5Ah' and 'gross_throughput_ah' in dm:
         # M415 (exposure basis rated5Ah): counts normalised on the rated 5.0 Ah reference (Nissan Article-10, documentary) from the Ah sidecar; the kWh sums stay as logged
         Dah = float(dm['gross_discharge_ah'].sum()); Cah = float(dm['gross_charge_ah'].sum()); Tah = float(dm['gross_throughput_ah'].sum())
-        REF = 5.0
+        REF = CAP_AH_RATED
         efc_r = Dah / REF
         return {'exposureBasis': 'rated5Ah', 'referenceAh': REF, 'capKwh': CAP_KWH, 'capVerified': False,
                 'grossDischargeKwh': round(D, 2), 'grossChargeKwh': round(C, 2), 'grossThroughputKwh': round(T, 2),
@@ -18045,7 +18059,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     # M59 (2026-07-27): session-adjacency derivation of the SoC-band reset
     # window (audit item left open by M45). Master-derived only.
     arrays['socBandReset'] = _soc_band_reset(dm)
-    arrays['dashOdometerCoverage'] = _dash_odometer_coverage(dm, cfg)
+    arrays['dashOdometerCoverage'] = _dash_odometer_coverage(dm, session_cfg)
     # M142 (2026-08-19): drive-type regime transition matrix (first-order
     # Markov, cell-suppressed). Master-only -- no raw pass required.
     arrays['regimeTransition'] = _regime_transition(dm)

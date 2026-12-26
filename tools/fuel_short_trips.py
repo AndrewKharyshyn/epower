@@ -14,6 +14,7 @@ import pandas as pd
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import fuel_trip_fullres as FT
+from capacity_ref import CAP_KWH_LEGACY
 
 OUT = os.path.join(ROOT, "analyses", "M931_result.json")
 CACHE = os.path.join(ROOT, "probe_cache")
@@ -22,7 +23,7 @@ KEY = "fuelShortTrips"
 BANDS = [("below0.5", 0.0, 0.5), ("0.5-1", 0.5, 1.0), ("1-2", 1.0, 2.0), ("2-5", 2.0, 5.0), ("5+", 5.0, float("inf"))]
 CLASSES = ["U", "C", "Z0", "Zunk", "Q", "X"]
 MIN_RPM_SAMPLES = 20
-CAPE_KWH = 2.1                           # verified:false (the project's assumed constant), used only when the master has no soc_delta_kwh
+CAPE_KWH = CAP_KWH_LEGACY                # verified:false (the project's assumed constant), used only when the master has no soc_delta_kwh
 THRESH_SENS = (0.45, 0.55, 0.95, 1.05)
 DAY = "day"
 

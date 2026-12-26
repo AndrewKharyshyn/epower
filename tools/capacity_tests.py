@@ -20,8 +20,8 @@ if ROOT not in sys.path:
 if os.path.dirname(__file__) not in sys.path:
     sys.path.insert(0, os.path.dirname(__file__))
 import capacity_basis as CB
+from capacity_ref import CAP_AH_RATED, CAP_KWH_LEGACY
 
-CAP_KWH_LEGACY = 2.1
 OFFSET_MARGIN_A = 0.10
 LEVEL_MARGIN_AH_PER10 = 0.10
 R_RATIO_MAX = 1.25
@@ -93,7 +93,7 @@ def exposure(dm, side, q_est, e_est):
             "primaryRaw": {"dischargeKwh": Ed, "chargeKwh": Ec, "throughputKwh": Ed + Ec, "dischargeAh": Ahd, "chargeAh": Ahc, "throughputAh": Ahd + Ahc,
                            "note": "integrated from logged current samples (estimated throughput, raw-current integral before any offset); the reference-normalised counts below are secondary and inversely proportional to the chosen reference"},
             "energyReferences": {"legacy_2.1kWh": energy_row(CAP_KWH_LEGACY), "apparentSoCScale": energy_row(e_est)},
-            "chargeReferences": {"rated_5.0Ah": charge_row(5.0), "apparentSoCScale": charge_row(q_est), "windowFractionBand_fMinEnd": charge_row(q_equiv_21)},
+            "chargeReferences": {"rated_5.0Ah": charge_row(CAP_AH_RATED), "apparentSoCScale": charge_row(q_est), "windowFractionBand_fMinEnd": charge_row(q_equiv_21)},
             "windowFractionBand": {"fMin": f_min, "fMinEndReferenceAh": q_equiv_21, "qSocEstAhPer100": q_est, "referenceAhRangeFromQSocEstOverF": [q_est, q_equiv_21], "vConvKwhPerAh": vconv,
                                    "note": "scenario parameter, not an estimate: f = Q_SOC_EST / Q_full; the lower bound reads 2.1 kWh as a gross figure converted with the same V_CONV; not testable from BMS-scale data"},
             "socRainflowEFC": {"value": rf, "reference": "logged BMS SoC scale (unchanged)"},

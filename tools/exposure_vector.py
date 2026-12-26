@@ -11,6 +11,7 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
 import numpy as np
 import pandas as pd
+from capacity_ref import CAP_AH_RATED
 
 METHOD_VERSION = 1
 CACHE_DIR = os.path.join(ROOT, "exposure_vector_cache")
@@ -323,7 +324,7 @@ def q3_table(recs, variant):
     for q in range(NB):
         qq = hist_quantiles([hs[k][q] for k in range(nh)], mx[q])
         rows.append({"bin": BIN_LABELS[q], "chargeHours": round(float(sum(hs[k][q] for k in range(nh))), 6), "currentA": qq,
-                     "cRateOnRated5Ah": ({k: round(v / 5.0, 4) for k, v in qq.items()} if qq else None)})
+                     "cRateOnRated5Ah": ({k: round(v / CAP_AH_RATED, 4) for k, v in qq.items()} if qq else None)})
     return rows
 
 

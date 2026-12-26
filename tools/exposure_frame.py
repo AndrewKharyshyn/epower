@@ -16,10 +16,13 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if os.path.dirname(os.path.abspath(__file__)) not in map(os.path.abspath, sys.path):      # some callers load this file by path
+    sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+from capacity_ref import CAP_AH_RATED
+
 LEGACY, RATED = "legacy2p1kWh", "rated5Ah"
 BASES = (LEGACY, RATED)
 DEFAULT_BASIS = RATED   # M415 (spec M413 S2): the flip. XT_EXPOSURE_BASIS=legacy2p1kWh reproduces the legacy build (control build A).
-CAP_AH_RATED = 5.0
 CRATE_PEAKS = {"dual_peak_Crate": "dual_peak_A", "regen_peak_Crate": "regen_peak_A", "eng_charge_peak_Crate": "eng_charge_peak_A"}
 EXPOSURE_COLUMNS = ("gtc", "fce", "cap_ah_est") + tuple(CRATE_PEAKS)
 SIDECAR = os.path.join(ROOT, "ah_throughput.csv")

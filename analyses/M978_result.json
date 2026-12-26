@@ -1,0 +1,505 @@
+{
+ "milestone": "M978",
+ "spec": "analyses/M978_spec.md Rev 1",
+ "specSha256": "8223c9c6e82fbf2d61b14c0c8fcb39093cf60688994927b518cecb5bcde74ed8",
+ "accepted": true,
+ "provenance": {
+  "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+  "raw": "raw/ = sha256-verified originals (M366)",
+  "baseCommit": "8c7e2be145b0b1874393cf0c90e5cc646d43a240",
+  "codeSha256": {
+   "c1_joint_temp_crate.py": "8fad44768f7ea4ae7f32148c19097f590d068e08c046178d50da8e8036e2a1a0",
+   "compute_drive_summary_v6.py": "72bf2883dc19013c2390f611b770e587f7f08dd62b6e208a8c21306551151cbf",
+   "compute_summary_arrays.py": "3cf8fa55fb6fe05b4c1bab2a6b50f3f1d319b02e42969c0ac229e7e94cce3b2b",
+   "energy_mc_precompute.py": "7f4ebbecd768eca44b76d63d9764990e838ee4cf8f4949d1c8a91870c1fa9b01",
+   "energy_uncertainty_mc.py": "9fb02d44a44d55cf8c0f830560798abc63b2b94529a326dffd28a4f4257e3852",
+   "fuel_recon.py": "a90c7eead160f2411db1ac33fcbb7108475286a1a80fc64bcf98d8d667a0efbf",
+   "sustained_current_peaks.py": "75bc85b168fd357a17207296b1008233419cd827b2211d97e8fe19b37103ff27",
+   "tests/synthetic/test_m978_capacity_ref.py": "287bfc78cf711dc4188a7c5edc5a664269de6272cb88c2b59c7583b104752adb",
+   "tools/cadence_compiled.py": "b2c6665d219d6fd5f6cc4d0f76f27f8466cb0ae38e6ee0665486346b9f3de543",
+   "tools/capacity_ref.py": "f7f5699fab0a33145842e6121768a709affcbf1c994cedceb0e5941ae83d47f0",
+   "tools/capacity_tests.py": "19987fc5280c0fdf6da031d52eb6d062a850fd572d6475c7e858df116c672897",
+   "tools/exposure_frame.py": "f69012800610a5d716d67a676cb5ddf010b91732a2aa1709263fc1b066865b14",
+   "tools/exposure_splice.py": "840adc07d9da0b4e2802c10d28a707a6ee85315ef4ce67d9aabab57cad75404a",
+   "tools/exposure_vector.py": "60ec4ab88bf51568b981eae3e8a9a918d21d7bb02556336ebe3e3d91d51fa7cb",
+   "tools/fuel_short_trips.py": "c2af1050aa917634379c56b4827c2db6ff734d6c61202b9f349aedaa094558a5",
+   "tools/standby_ci.py": "094e58c32d533ee9b45c0f7b5dcb1eebb082d08ae13b4c5c3e34cb5c48eaaf18",
+   "tools/window_use.py": "9fb7402150e4346a038a61e9e958275c4b93511719003d02e866aaf68f6fff9d"
+  }
+ },
+ "changedWriters": {
+  "compute_drive_summary_v6.py": {
+   "verifiedBy": "function equivalence only",
+   "how": "analyze_bytes on all drives: every per-drive value identical; bytecode and constants of every function identical (postprocess included); the master was not written",
+   "static": {
+    "nFunctions": 31,
+    "functionsChanged": [],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 53,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [],
+    "globalsRemoved": []
+   }
+  },
+  "compute_summary_arrays.py": {
+   "verifiedBy": "rebuilt",
+   "how": "full arrays build with raw passes and the energy Monte Carlo, old code against new code",
+   "static": {
+    "nFunctions": 233,
+    "functionsChanged": [
+     "_RawAccum.finalize",
+     "_metric_convention"
+    ],
+    "functionsAdded": [
+     "_load_capacity_ref"
+    ],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 213,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [
+     "CAP_AH_RATED"
+    ],
+    "globalsRemoved": []
+   }
+  },
+  "energy_mc_precompute.py": {
+   "verifiedBy": "rebuilt + function equivalence",
+   "how": "runs inside the arrays build (recompute_energy_mc=True); all functions identical",
+   "static": {
+    "nFunctions": 8,
+    "functionsChanged": [],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 8,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [],
+    "globalsRemoved": []
+   }
+  },
+  "energy_uncertainty_mc.py": {
+   "verifiedBy": "rebuilt + function equivalence",
+   "how": "runs inside the arrays build; all functions identical",
+   "static": {
+    "nFunctions": 4,
+    "functionsChanged": [],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 9,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [],
+    "globalsRemoved": []
+   }
+  },
+  "tools/standby_ci.py": {
+   "verifiedBy": "rebuilt + function equivalence",
+   "how": "carOffStandby inside the arrays build",
+   "static": {
+    "nFunctions": 6,
+    "functionsChanged": [],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 6,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [
+     "CAP_KWH_LEGACY"
+    ],
+    "globalsRemoved": []
+   }
+  },
+  "tools/exposure_frame.py": {
+   "verifiedBy": "rebuilt + function equivalence",
+   "how": "used by the arrays build and the exposure refresh; all functions identical",
+   "static": {
+    "nFunctions": 7,
+    "functionsChanged": [],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 8,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [],
+    "globalsRemoved": []
+   }
+  },
+  "tools/window_use.py": {
+   "verifiedBy": "rebuilt",
+   "how": "stage --splice from cached per-drive extractions (cache key unchanged)",
+   "static": {
+    "nFunctions": 13,
+    "functionsChanged": [
+     "stratum_block"
+    ],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 16,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [
+     "CAP_AH_RATED",
+     "CAP_KWH_LEGACY"
+    ],
+    "globalsRemoved": []
+   }
+  },
+  "tools/cadence_compiled.py": {
+   "verifiedBy": "rebuilt",
+   "how": "stage --splice from cached per-drive extractions",
+   "static": {
+    "nFunctions": 16,
+    "functionsChanged": [],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 3,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [
+     "CAP_KWH_LEGACY"
+    ],
+    "globalsRemoved": []
+   }
+  },
+  "tools/capacity_tests.py": {
+   "verifiedBy": "rebuilt",
+   "how": "through the stage tools/capacity_basis.py from cached extractions (cache key unchanged)",
+   "static": {
+    "nFunctions": 10,
+    "functionsChanged": [
+     "exposure"
+    ],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 11,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [
+     "CAP_AH_RATED"
+    ],
+    "globalsRemoved": []
+   }
+  },
+  "tools/exposure_vector.py": {
+   "verifiedBy": "rebuilt",
+   "how": "aggregation rebuilt from the cached per-drive records of the former code tag (extraction functions identical; 6 drives extracted afresh with both versions gave identical records)",
+   "static": {
+    "nFunctions": 20,
+    "functionsChanged": [
+     "q3_table"
+    ],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 20,
+    "globalsWithDifferentValue": [
+     "CODE_TAG"
+    ],
+    "globalsAdded": [
+     "CAP_AH_RATED"
+    ],
+    "globalsRemoved": []
+   }
+  },
+  "tools/exposure_splice.py": {
+   "verifiedBy": "rebuilt",
+   "how": "through tools/exposure_basis_refresh.py",
+   "static": {
+    "nFunctions": 7,
+    "functionsChanged": [
+     "build_block",
+     "populations"
+    ],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 6,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [
+     "CAP_AH_RATED"
+    ],
+    "globalsRemoved": []
+   }
+  },
+  "tools/fuel_short_trips.py": {
+   "verifiedBy": "rebuilt",
+   "how": "stage --splice from cached per-drive extractions",
+   "static": {
+    "nFunctions": 13,
+    "functionsChanged": [],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 11,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [
+     "CAP_KWH_LEGACY"
+    ],
+    "globalsRemoved": []
+   }
+  },
+  "fuel_recon.py": {
+   "verifiedBy": "function equivalence only",
+   "how": "raw stage not re-run; all functions identical; the capacity fallback evaluated on all drives with the SoC ends removed: identical",
+   "static": {
+    "nFunctions": 11,
+    "functionsChanged": [],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 5,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [],
+    "globalsRemoved": []
+   }
+  },
+  "c1_joint_temp_crate.py": {
+   "verifiedBy": "function equivalence only",
+   "how": "standalone probe; process_one on 22 drives identical",
+   "static": {
+    "nFunctions": 4,
+    "functionsChanged": [],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 4,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [],
+    "globalsRemoved": []
+   }
+  },
+  "sustained_current_peaks.py": {
+   "verifiedBy": "function equivalence only",
+   "how": "standalone probe; _one on 22 drives identical",
+   "static": {
+    "nFunctions": 4,
+    "functionsChanged": [],
+    "functionsAdded": [],
+    "functionsRemoved": [],
+    "nSimpleGlobals": 7,
+    "globalsWithDifferentValue": [],
+    "globalsAdded": [],
+    "globalsRemoved": []
+   }
+  }
+ },
+ "otherChangedPython": [
+  "release_check.py",
+  "test_post_step_idempotent.py",
+  "tests/synthetic/test_m978_capacity_ref.py",
+  "tools/capacity_ref.py"
+ ],
+ "builds": {
+  "arraysBuild": {
+   "leavesCompared": 49179,
+   "topLevelKeys": 137,
+   "differingValueLeaves": 0,
+   "examples": [],
+   "timestampLeaves": 138,
+   "codeHashLeaves": []
+  },
+  "postBuildStages": {
+   "leavesCompared": 517441,
+   "topLevelKeys": 264,
+   "differingValueLeaves": 0,
+   "examples": [],
+   "timestampLeaves": 10,
+   "codeHashLeaves": [
+    "/exposureVector/provenance/scriptSha256"
+   ]
+  },
+  "shortTripResult": {
+   "leavesCompared": 683,
+   "topLevelKeys": 27,
+   "differingValueLeaves": 0,
+   "examples": [],
+   "timestampLeaves": 0,
+   "codeHashLeaves": [
+    "/toolSha256"
+   ]
+  },
+  "windowCheck": {
+   "leavesCompared": 5804,
+   "topLevelKeys": 9,
+   "differingValueLeaves": 0,
+   "examples": [],
+   "timestampLeaves": 0,
+   "codeHashLeaves": []
+  },
+  "postBuildStages_vs_publishedPayload": {
+   "differingLeaves": 14,
+   "notTimestamp": [
+    [
+     "/_artifactStamps/exposureBasis/computedAt",
+     "2026-12-22T09:31:46.003570+00:00",
+     "ABSENT"
+    ],
+    [
+     "/_artifactStamps/exposureBasis/includedInReleaseAt",
+     "2026-12-22T09:31:46.003570+00:00",
+     "ABSENT"
+    ],
+    [
+     "/_artifactStamps/exposureBasis/inputBasis",
+     "{'nDrives': 878, 'masterMd5': '9a77e3e105f98f5d389be104f2c580a1', 'source': 'stamping pass: meta.tot",
+     "ABSENT"
+    ],
+    [
+     "/exposureVector/provenance/scriptSha256",
+     "0ee5e25948c986ba123cfe98c26031c4ad7904b62a50001d8c76aad724c34bec",
+     "60ec4ab88bf51568b981eae3e8a9a918d21d7bb02556336ebe3e3d91d51fa7cb"
+    ]
+   ]
+  },
+  "arraysBuild_vs_publishedPayload": {
+   "note": "information only: the published payload also carries later post-steps and splices, so a bare arrays build never equals it; the acceptance comparison is old code against new code",
+   "topLevelKeysThatDiffer": 148
+  }
+ },
+ "perDriveEquivalence": {
+  "v6": {
+   "nDrives": 878,
+   "nIdentical": 878,
+   "nNonNull": 878,
+   "nValues": 130495,
+   "different": [],
+   "seconds": 164
+  },
+  "recon": {
+   "nDrives": 878,
+   "nIdentical": 878,
+   "nNonNull": 878,
+   "nValues": 2634,
+   "different": [],
+   "seconds": 18
+  },
+  "c1": {
+   "nDrives": 22,
+   "nIdentical": 22,
+   "nNonNull": 22,
+   "nValues": 264,
+   "different": [],
+   "seconds": 16
+  },
+  "peaks": {
+   "nDrives": 22,
+   "nIdentical": 22,
+   "nNonNull": 22,
+   "nValues": 220,
+   "different": [],
+   "seconds": 16
+  }
+ },
+ "pinnedFiles": {
+  "nFiles": 53,
+  "identicalBeforeAndAfter": true,
+  "importClosure": [
+   "tools/m428_oot.py",
+   "tools/winter_exposure_monitor.py"
+  ],
+  "freezeJson": [
+   "analyses/M495_frozen_fit.json",
+   "analyses/M717_frozen_sources/analyses__M713__state_params.json",
+   "analyses/M726_extractor_registry.json",
+   "analyses/M728_extractor_registry.json",
+   "analyses/M731_extractor_registry.json",
+   "analyses/M731_frozen_engine/index.json",
+   "analyses/M731_frozen_engine/root/analyses/M713/state_params.json",
+   "analyses/M732_extractor_registry.json",
+   "analyses/M736_extractor_registry.json",
+   "analyses/M831_winter_v2_freeze.json",
+   "analyses/M832/freeze.json",
+   "analyses/M948_freeze.json",
+   "analyses/M949_freeze.json"
+  ],
+  "sha256": {
+   "analyses/M495_frozen_fit.json": "0be2cf961ae221f460fa074462e8ab0980fdb3e10d42fc2163fd310f8aca88e4",
+   "analyses/M717_frozen_sources/analyses__M713__state_params.json": "0dda8c93f54ee222eb698d9cf326f274275e7d505732f67774a05f0992e6fdda",
+   "analyses/M726_extractor_registry.json": "b2e5d315e10797550e7544b05c22eb2189976d924f5bed8e8eaac8d2dfff0e96",
+   "analyses/M728_extractor_registry.json": "8ab523459fd50dedb13b54503289aa3f288435a346ff927ecd259c63958ab767",
+   "analyses/M731_extractor_registry.json": "5823933efcdf1ae2aa6b7e64d087b1d759f358b75cb9151e994fefc4f7944d03",
+   "analyses/M731_frozen_engine/index.json": "a63bc497c1851cb388512b32235d6e04e8ba539789a5aac508a4c67cf761688b",
+   "analyses/M731_frozen_engine/root/analyses/M713/state_params.json": "0dda8c93f54ee222eb698d9cf326f274275e7d505732f67774a05f0992e6fdda",
+   "analyses/M731_frozen_engine/root/tools/exposure_state.py": "9d55f6c9c0ac5db8b5ddd94cfeb50558c624160ce67e068192fe88fc8c2b3c39",
+   "analyses/M731_frozen_engine/root/tools/park_model.py": "c0cb3cc530f213edca6d1af4aa3f38a93d269eaf6a7899c860fb7e36b5115a2b",
+   "analyses/M731_frozen_engine/root/tools/raw_resolver.py": "4acf7ff7c54e09778194d8abca12df79ce2f6c3088bba33135d856cacc2863b4",
+   "analyses/M731_frozen_engine/root/tools/restart_census.py": "b655d9ce0009a96fb1aaf42ef3f2ca0190ede370310b7f27bb8593e3393a63d7",
+   "analyses/M731_frozen_engine/root/tools/scenario_engine.py": "e6bcc75551a6ea6c84f06c0522321f599f13bd9a036822c35746184d1d14bcb3",
+   "analyses/M731_frozen_engine/root/tools/scenario_frame.py": "9ea3435e7c6bf3dce4b267df45d235d0ba88d242125b2a505975391a44f14770",
+   "analyses/M732_extractor_registry.json": "49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e",
+   "analyses/M736_extractor_registry.json": "00c2ee9dce9b1a814e8740052b7779e83b48c55adebe7db8c966aa644e968617",
+   "analyses/M831_winter_v2_freeze.json": "c2164e204451dcb68cdda418045e4a368d4844f72d00f276b2a73914ab88f952",
+   "analyses/M832/freeze.json": "93f2a8036a8967651d53cda48680b2a76da671841cc4615688cb9c9031179e64",
+   "analyses/M948_freeze.json": "fc64aca0c5c505b4dd7de2719c5943f294af4b2e4c4dfe95d1807a27a63132b2",
+   "analyses/M949_freeze.json": "dd431a02bebdf57422722b8356cc0893b06a7b77dc0d3417056f5cd2dacae605",
+   "clock_unwrap.py": "c882596b2afb7e4f8b64b9a77056ac6d3c9c85e5f6e0dc06acb42f5f6d48b9ec",
+   "m119v2_model.py": "69d4a5712137c71d97c89f46297e49a4e11b286f010adcfdaa5872e6e94dfdd6",
+   "project_paths.py": "6c67e42574a44babc675b58db9fdefa9d1892a5a2c20d2e7daf8c50f1f24952f",
+   "sample_bounds.py": "890b0c2c81fb97f00ea3db41737d2a75913e50baf7787a329dde7bd76f82a3b2",
+   "soc_spike.py": "27eaad70e2ed1ab21f960f734ff0c3317480e5cf2159691dbaaa942618165dc7",
+   "tools/exposure_state.py": "9d55f6c9c0ac5db8b5ddd94cfeb50558c624160ce67e068192fe88fc8c2b3c39",
+   "tools/m428_oot.py": "c28951d8f9aa7ad1241084f42fd57f2945fe840c27fac0e5773461f348d6109b",
+   "tools/m495_rolling_origin.py": "cfa520e6b12079cfe77b835c3c22915b5e8b004cb350b4ac8bb92537fe95d51c",
+   "tools/m948_r_map.py": "7cb31ce779c47bda46a23650e417fe6b5b52659005118c022cb3957e88360c92",
+   "tools/m949_spread.py": "2829b263cd893edc736450fe4d5fd45b514505a4a4db1f5f3029e4902443326a",
+   "tools/park_model.py": "c0cb3cc530f213edca6d1af4aa3f38a93d269eaf6a7899c860fb7e36b5115a2b",
+   "tools/raw_resolver.py": "4acf7ff7c54e09778194d8abca12df79ce2f6c3088bba33135d856cacc2863b4",
+   "tools/restart_census.py": "b655d9ce0009a96fb1aaf42ef3f2ca0190ede370310b7f27bb8593e3393a63d7",
+   "tools/scenario_engine.py": "a3f1f3a8df886bf014277a7db2f54f5cb7b162d5e3fc936635b65da519e754a0",
+   "tools/scenario_frame.py": "fc3949625f544a37e5f6b70d4137145818f6db9d684913dc40eac4514ea2d643",
+   "tools/scenario_gates.py": "6515920f8aa047014dc4cb2993a8ea7628bd242b652bef60a61e03fb86669fcf",
+   "tools/scenario_validation.py": "eb4dbb9d3fac2c9c7c0aba7e6add3c5bc841dfcc85a06f022315c821c6d1c631",
+   "tools/winter_exposure_monitor.py": "46a69b65bf54b47f43d80bc64da6e155e2242e6196905a90b1c015fceaea65b9",
+   "tools/winter_extractors.py": "7d8ae215e9316cb6d9bc198130e5ebcaeb37145308493ee2c7296a17c2e4b4f6",
+   "tools/winter_extractors_b.py": "78c27c6efdca32973483a490e58aeb5b9486f301ac8c6103d1e2ea953818ed3c",
+   "tools/winter_extractors_b_check.py": "0895c1266a7c0ee95087c347433ea5c07de5d37e26124ccd689e45c3388bf8de",
+   "tools/winter_extractors_b_freeze.py": "09d07bfb45e29e8e931ab46af34fef90480b8bb1d849bc6d30286837115abcff",
+   "tools/winter_extractors_c_freeze.py": "a69096cfc4de1ba205ff4581f19f024c37e5c392b02b938c44b28d068fd63bf2",
+   "tools/winter_extractors_check.py": "5cabc6ce6ecb5422082edc9fefb4ecc37be874bc84fd4251ebfd6d8fa24245ae",
+   "tools/winter_extractors_d_freeze.py": "30590600472b7fc1705b7ead0b95ee8d314208fa0496e9ddcbb52abc0a0a5614",
+   "tools/winter_extractors_e_freeze.py": "c518daaa626a8eca0664c9245a75dc845e3f3b421a03dac67b32fd40ef1918ba",
+   "tools/winter_extractors_freeze.py": "1f73dedcb4a1fa3aef07bb696e90cc4af53d29d1f16ce6c9e0eec3086daf82c7",
+   "tools/winter_freeze.py": "62675473cedd6869467b535a7c836504b5e6e26d6271fd084363adc11ffc14e9",
+   "tools/winter_p1.py": "0c8d7971fd4762f4da3019b225684264ca17e236d75fe33c0d2c86b29bae3a83",
+   "tools/winter_p2_band.py": "fd7801ee50cc87a32ea9a9c86af8c379ebdbc417913cdeb7cc40007f5a6210a0",
+   "tools/winter_p2_band_run.py": "047ee28d9f19e84f63acb10a836b6ea58f779f20cbf7c49b4caeae2e5e0dd6af",
+   "tools/winter_p2_v4.py": "c4c1876a8888d6e5e9fbff73bfde43cd1728b011a4591d48b9708382c561ade5",
+   "tools/winter_p6.py": "ba0c20e10619ee62063a4b1a5b15fe718c2ff3546cdfdbde2c1b99a48353a69d",
+   "tools/winter_score.py": "760dc982e3774ab6bd5d30a7a520516c0643a601f4e06d906570426463bf613f"
+  }
+ },
+ "dashboard": {
+  "rebuiltWithNewCodeDiffersOnlyIn": "generatedAt",
+  "xtrail_dashboard.html": "not rewritten"
+ },
+ "invalidatedCachesAndStamps": {
+  "cacheKeysChanged": {
+   "exposure_vector:CODE_TAG": {
+    "old": "0ee5e259",
+    "new": "60ec4ab8"
+   },
+   "records_support:src_hash()": {
+    "old": "929028af3574968a",
+    "new": "36e5ea741efd19e5"
+   },
+   "replay_master:code_hashes()": {
+    "old": {
+     "compute_drive_summary_v6.py": "5f7f135de373fed1",
+     "drive_raw_cache.py": "4c5d362aa838f0da",
+     "tools/ingest_core.py": "fd1a9677dae402ff"
+    },
+    "new": {
+     "compute_drive_summary_v6.py": "72bf2883dc19013c",
+     "drive_raw_cache.py": "4c5d362aa838f0da",
+     "tools/ingest_core.py": "fd1a9677dae402ff"
+    }
+   },
+   "soc_bands_linked:_code_hash()": {
+    "old": "fa5183b6bda6e89ea15a9b2851dceb8d1ee7c7c888f6f50765ac3c2df59a3e5a",
+    "new": "5783b6459502315a6872190dd4dfa3f39d4260ec8c196d451867bc5ff58c6a3f"
+   }
+  },
+  "cacheKeysUnchanged": 42,
+  "effectAtNextIngestion": {
+   "exposure_vector_cache": "whole-file code tag: all drives are re-extracted from raw by the stage exposure_vector",
+   "records_cache": "key hashes the whole compute_drive_summary_v6.py: all drives are re-extracted by the stage records_support",
+   "soc_events_cache": "key hashes the whole compute_summary_arrays.py: tools/soc_bands_linked.py re-extracts when it is run",
+   "replay_master": "analyzer hash differs from the last full replay report (on-demand tool)"
+  },
+  "stampsKeyedToChangedCode": "release_identity.json (compute_summary_arrays.py sha256) must be re-issued; the carried sensitivity leaves whose basis.analyzerSha256 names compute_summary_arrays.py or compute_drive_summary_v6.py print STALE as a NOTE (warning only)",
+  "rawReRunsDoneHere": "none written to the repository; caches of the repository untouched"
+ },
+ "deviations": [
+  "compute_summary_arrays.build_summary_arrays raises NameError (cfg, line _dash_odometer_coverage(dm, cfg), since M958) on the unmodified code; the control builds supply cfg as a module global in BOTH trees; the defect is NOT fixed by M978",
+  "energy_uncertainty_mc.CAP_KWH_ALT = 1.80 has no reader and is allow-listed, not removed"
+ ]
+}
