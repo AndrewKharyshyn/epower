@@ -17632,6 +17632,34 @@ def _artifact_stamp(dm, arrays, raw_manifest_path='raw_manifest.json',
     return stamps
 
 
+def _integration_agreement_note(tt):
+    """M971 (analyses/M971_spec.md Rev 1): ledger note on the independent
+    re-integration. The distribution is reported as it is; no sentence
+    attributes the mean to a single drive (criteria in the spec)."""
+    def pct(v, nd):
+        if v is None:
+            return '?'
+        # a positive value that rounds to zero is shown as a bound, never as 0
+        return ('<%.*f%%' % (nd, 10 ** -nd)) if round(v, nd) == 0 else '%.*f%%' % (nd, v)
+    return ('Same-algorithm check confirms no coding bug (near-exact by '
+            'construction). The independent re-integration applies a different '
+            'numerical method to the same samples: it describes agreement '
+            'between two computations, not accuracy. Over all %s drives, '
+            'outliers included, the median absolute per-drive deviation is %s '
+            'of the released throughput, the 95th percentile %s and the mean '
+            '%s (%s without the largest deviation, a sensitivity); %s drives '
+            'deviate by more than 1%%, the largest by %s (%s). The causes of the large '
+            'deviations have not been established drive by drive (see '
+            'independentIntegrationCheck.dataQualityNote).'
+            % (tt.get('n'), pct(tt.get('medianAbsDevPctThroughput'), 4),
+               pct(tt.get('p95AbsDevPctThroughput'), 4),
+               pct(tt.get('meanAbsDevPctThroughput'), 4),
+               pct(tt.get('meanAbsDevPctThroughputWithoutLargest'), 4),
+               tt.get('nDrivesAbsDevPctAbove1', '?'),
+               pct(tt.get('maxAbsDevPctThroughput'), 1),
+               str(tt.get('maxAbsDevPctFile', '?')).replace('.csv', '')))
+
+
 def _evidence_ledger(arrays):
     """M225 (Dashboard 7.1, enhancement plan): Evidence & Cross-Validation
     Ledger. Pure post-processing over the already-assembled `arrays` dict
@@ -17685,21 +17713,12 @@ def _evidence_ledger(arrays):
                 {'label': ('Independent re-integration (M220, true '
                           'trapezoidal on interpolated native timestamps)'),
                  'value': tt.get('meanAbsDevPctThroughput'), 'unit': '% mean deviation',
+                 'medianValue': tt.get('medianAbsDevPctThroughput'),
                  'p95Value': tt.get('p95AbsDevPctThroughput'),
                  'validationStatus': 'confirmed'},
             ],
             'validationStatus': 'confirmed',
-            'notes': ('Same-algorithm check confirms no coding bug (near-'
-                     'exact by construction). Independent re-integration '
-                     'via a genuinely different numerical method agrees to '
-                     '~%s%% mean / ~%s%% p95 -- a small, explained '
-                     'deviation (see independentIntegrationCheck.'
-                     'dataQualityNote), not a discrepancy requiring '
-                     'resolution.'
-                     % (round(tt.get('meanAbsDevPctThroughput'), 2)
-                        if tt.get('meanAbsDevPctThroughput') is not None else '?',
-                        round(tt.get('p95AbsDevPctThroughput'), 2)
-                        if tt.get('p95AbsDevPctThroughput') is not None else '?')),
+            'notes': _integration_agreement_note(tt),
         })
 
     # ---- Row 2: Engine-start buffer (discharge impulse + full-chain reconciliation) ----

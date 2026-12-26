@@ -16353,13 +16353,13 @@ export default function App() {
               <p><strong>Independent re-integration, not just a tolerance sweep:</strong> everything
               above varies the SAME algorithm's own inputs (tolerance, quantization, gap handling). A
               genuinely different numerical method — true trapezoidal integration on linearly-interpolated
-              native timestamps, instead of nearest-match-and-average — agrees with the released figure to a
-              mean {tt?.meanAbsDevPctThroughput}% / p95 {tt?.p95AbsDevPctThroughput}% deviation across the
-              corpus; a structurally independent check (current alone, integrated to Ah and converted through
+              native timestamps, instead of nearest-match-and-average — is applied to the same samples. Over all {tt?.n} drives,
+              outliers included, the median absolute per-drive deviation from the released throughput is{" "}
+              {tt?.medianAbsDevPctThroughput>0?tt.medianAbsDevPctThroughput:"<0.0001"}%, the 95th percentile {tt?.p95AbsDevPctThroughput}% and the mean {tt?.meanAbsDevPctThroughput}% ({tt?.meanAbsDevPctThroughputWithoutLargest}%
+              without the largest deviation, a sensitivity); {tt?.nDrivesAbsDevPctAbove1} drives deviate by more than 1%, the largest by {fmtKeep(tt?.maxAbsDevPctThroughput,1)}% ({(tt?.maxAbsDevPctFile||"n/a").replace(".csv","")}). A structurally independent check (current alone, integrated to Ah and converted through
               the assumed pack capacity, compared against the BMS's own observed SoC change — no power
               integration at all) shows a mean {cc?.meanAbsDevPp} / p95 {cc?.p95AbsDevPp} percentage-point gap.
-              Both small enough to read as corroboration, not a discrepancy requiring resolution — with the
-              largest individual outliers traced to specific low-sample-count drives, not a systematic bias.</p>
+              The re-integration describes agreement between two computations on the same samples, not accuracy. The causes of the large deviations have not been established drive by drive.</p>
               );})()}
               <p><strong>Closure term treated as a sensor offset, effect on gross metrics (sensitivity):</strong> a constant current does not cancel in a |I| integral. Subtracting the whole term as if it were a sensor offset ({S.energyUncertaintyMC.offsetGrossSensitivity.atPointEstimateOffsetA} A) from the raw samples before the discharge/charge split would <strong>increase</strong> gross throughput by {S.energyUncertaintyMC.offsetGrossSensitivity.throughputShiftKwh} kWh ({S.energyUncertaintyMC.offsetGrossSensitivity.throughputShiftPct}%; {S.energyUncertaintyMC.offsetGrossSensitivity.throughputShiftAcrossCi95Kwh[1]}–{S.energyUncertaintyMC.offsetGrossSensitivity.throughputShiftAcrossCi95Kwh[0]} kWh across the term's 95% CI) — reported as a sensitivity alongside the released offset-uncorrected values, not applied to them, since extending the adjustment to gross metrics is a convention decision rather than a data question.</p>
               <p><strong>Net draw with the closure term subtracted:</strong> propagating the same alignment/quantization/gap sources plus the bootstrap uncertainty of the term gives the corpus net draw (two-pass value of the term subtracted) a 95% interval of <strong>[{S.energyUncertaintyMC.netDrawCorrMC.netDrawKwhCorr.p2_5}, {S.energyUncertaintyMC.netDrawCorrMC.netDrawKwhCorr.p97_5}] kWh</strong> around a released value of {S.energyUncertaintyMC.netDrawCorrMC.nominalReleasedNetDrawCorrKwh} kWh.</p>
@@ -16535,6 +16535,8 @@ export default function App() {
                       {(r.checks||[]).map((c,ci)=>(
                         <div key={ci} style={{marginBottom:ci<((r.checks?.length||1)-1)?4:0}}>
                           {c.label}: <strong>{c.value}{c.unit?` ${c.unit}`:""}</strong>
+                          {c.medianValue!=null && <span>; median absolute per-drive deviation <strong>{c.medianValue>0?c.medianValue:"<0.0001"} %</strong></span>}
+                          {c.p95Value!=null && <span>; 95th percentile {c.p95Value} %</span>}
                           {c.ci95 && <span style={{color:"#64748b"}}> [{c.ci95[0]}, {c.ci95[1]}]</span>}
                         </div>
                       ))}
