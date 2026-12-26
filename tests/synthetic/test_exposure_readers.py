@@ -7,7 +7,7 @@ os.chdir(ROOT)
 PAT = re.compile(r"""['"](gtc|fce|cap_ah_est|dual_peak_Crate|regen_peak_Crate|eng_charge_peak_Crate|efc_per100km)['"]|\.(gtc|fce)\b""")
 # M415: files that call the arrays producers on a master frame read the exposure columns indirectly
 CALLERS = re.compile(r"\b(category_A|category_B)\(")
-ROUTED = {"compute_summary_arrays.py": "build_summary_arrays: exposure_frame() at the single substitution point", "cohort_arrays.py": "row_overrides() for the C-rate extras",
+ROUTED = {"tools/records_support.py": "exposure_frame() for the capacity reference and the builder rows it compares against", "compute_summary_arrays.py": "build_summary_arrays: exposure_frame() at the single substitution point", "cohort_arrays.py": "row_overrides() for the C-rate extras",
           "compute_seasonal.py": "row_overrides() for the seasonal-master gtc", "tools/regime_stratified.py": "exposure_frame()", "tools/extend_session_ledgers.py": "exposure_frame()",
           "tools/m368_ledger_round.py": "exposure_frame(), pinned legacy (ledger prose stays legacy)", "tools/exposure_frame.py": "the shared function itself",
           "records_rainflow.py": "exposure_frame() in its main path (coulometric FCE in the record note)", "m296_refresh_master_seasonal.py": "exposure_frame() before category_A on the cohort subsets",
