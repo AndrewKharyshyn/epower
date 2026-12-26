@@ -116,7 +116,8 @@ def summarize(r, p):
 
 
 def _src_hash():
-    return hashlib.sha256("".join(inspect.getsource(f) for f in (coolant_age, classify, summarize, drive_record, _grid, _legacy_motored)).encode()).hexdigest()[:16]
+    from drive_raw_cache import quarantine_key
+    return hashlib.sha256(("".join(inspect.getsource(f) for f in (coolant_age, classify, summarize, drive_record, _grid, _legacy_motored)) + quarantine_key()).encode()).hexdigest()[:16]  # M979: the frame loader quarantines out-of-range samples; its key is part of the cache key
 
 
 # ---------------------------------------------------------------- per-drive extraction
@@ -139,7 +140,8 @@ def drive_record(b):
     if "time" not in hdr:
         return {"ok": False, "why": "no time column"}
     need = lambda c: c in COLS or c == "Миттєва витрата палива (л/год) (L/h)" or c == "time" or c == C._SPEED_OBD_RAW or c == COOL
-    df = pd.read_csv(io.BytesIO(b), usecols=lambda c: need(c), low_memory=False)
+    from drive_raw_cache import quarantine_frame                  # M979: same sample quarantine as the frame loader of the M46 census
+    df = quarantine_frame(pd.read_csv(io.BytesIO(b), usecols=lambda c: need(c), low_memory=False))
     g, df2 = _grid(df)
     fu = g["fuel"].to_numpy(float) if "fuel" in g else np.array([])
     flags = {"hasBoost": "boost" in g and bool(np.isfinite(g["boost"]).any()), "hasLoad": "load" in g and bool(np.isfinite(g["load"]).any()),

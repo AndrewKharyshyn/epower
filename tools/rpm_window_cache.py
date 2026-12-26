@@ -30,7 +30,8 @@ for k in (-50, -25, 25, 50):
 def code_hash():
     import compute_summary_arrays as C
     import inspect
-    src = inspect.getsource(C._esm_grid) + open(__file__, encoding="utf-8").read()
+    from drive_raw_cache import quarantine_key
+    src = inspect.getsource(C._esm_grid) + open(__file__, encoding="utf-8").read() + quarantine_key()  # M979: the frame loader quarantines out-of-range samples; its key is part of the cache key
     return hashlib.sha256(src.encode("utf-8")).hexdigest()[:12]
 
 

@@ -13,7 +13,7 @@ assert rb, "raw file not resolved: %s" % fn
 
 # ---- PF-01: raw frame cache. The code key must change when clock_unwrap (reached by add_file) changes, and a stale-code entry must not be served
 with tempfile.TemporaryDirectory() as td:
-    for f in ("drive_raw_cache.py", "clock_unwrap.py", "soc_spike.py"):
+    for f in ("drive_raw_cache.py", "clock_unwrap.py", "soc_spike.py", "sample_bounds.py"):
         shutil.copy(os.path.join(ROOT, f), td)
     os.makedirs(os.path.join(td, "tools")); shutil.copy(os.path.join(ROOT, "tools", "dep_hash.py"), os.path.join(td, "tools"))
     code = textwrap.dedent('''

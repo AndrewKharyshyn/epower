@@ -114,7 +114,7 @@ def extract(df):
 
 
 def _src_hash():
-    return hashlib.sha256("".join(inspect.getsource(f) for f in (rank_counts, _step, extract_core, extract)).encode()).hexdigest()[:16]
+    return hashlib.sha256(("".join(inspect.getsource(f) for f in (rank_counts, _step, extract_core, extract)) + drc.quarantine_key()).encode()).hexdigest()[:16]  # M979: the frame loader quarantines out-of-range samples; its key is part of the cache key
 
 
 # ---------------------------------------------------------------- aggregation

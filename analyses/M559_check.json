@@ -2,8 +2,8 @@
  "milestone": "M559",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 878,
-  "extracted": 0,
+  "cacheHits": 0,
+  "extracted": 878,
   "noRaw": 0,
   "notOk": 11
  },
@@ -17,7 +17,7 @@
   "dissipationCensusPayloadMotoredSamples": 2761,
   "residualSeconds": 0
  },
- "extractorSourceHash": "6a2cf3f24747e920",
+ "extractorSourceHash": "d6aa52ca94407c19",
  "eligible": {
   "masterRows": 878,
   "withRaw": 878,
@@ -1319,13 +1319,13 @@
    "rotatingSeconds": 269966,
    "flow": {
     "charging": {
-     "share": 0.558244,
+     "share": 0.558241,
      "ci95": [
-      0.525022,
+      0.525018,
       0.602726
      ],
      "pairs": 269966,
-     "violations": 150707,
+     "violations": 150706,
      "nDrives": 414,
      "nDays": 92
     },
@@ -1352,13 +1352,13 @@
      "nDays": 92
     },
     "unknown": {
-     "share": 0.000641,
+     "share": 0.000645,
      "ci95": [
-      0.000367,
-      0.001012
+      0.000369,
+      0.001023
      ],
      "pairs": 269966,
-     "violations": 173,
+     "violations": 174,
      "nDrives": 414,
      "nDays": 92
     }
@@ -1996,7 +1996,7 @@
      "supported": false
     },
     "charging|warming|no_signal|n|-": {
-     "seconds": 2683,
+     "seconds": 2682,
      "nDrives": 51,
      "nDays": 17,
      "supported": true
@@ -2764,9 +2764,9 @@
      "supported": false
     },
     "unknown|warming|no_signal|n|-": {
-     "seconds": 2,
-     "nDrives": 1,
-     "nDays": 1,
+     "seconds": 3,
+     "nDrives": 2,
+     "nDays": 2,
      "supported": false
     },
     "unknown|warming|no_signal|n|S": {

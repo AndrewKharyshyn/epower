@@ -44,6 +44,7 @@ import pandas as pd
 
 from clock_unwrap import unwrap_clock      # M467 (audit F06)
 from soc_spike import despike_frame      # M390 (analyses/M390_spec.md)
+import sample_bounds as SB               # M979 (analyses/M979_spec.md): the shared plausible-range table (M939), sample level
 
 SCHEMA_VERSION = 7
 
@@ -128,6 +129,65 @@ SLIM_COLS = [
     # thermal work. Schema bumped v6 -> v7 to add it.
     '\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430 \u043e\u043b\u0456\u0457 \u0443 \u0434\u0432\u0438\u0433\u0443\u043d\u0456 (\u2103)',
 ]
+
+# M979: raw header -> channel of sample_bounds.BOUNDS. Keyed on the RAW header on purpose: the short name T_coolant means engine coolant in
+# compute_summary_arrays.RAW_MAP and HV coolant in the builder. Equal to compute_drive_summary_v6.COL_MAP restricted to the bounded channels
+# (tests/synthetic/test_m979_loader_quarantine.py); the SoC channel is not here, soc_spike.despike_frame owns its rule.
+QUARANTINE_COLS = {
+    '[BMS] HV Battery Current (A)': 'I',
+    '[BMS] HV Battery voltage (V)': 'V',
+    '[BMS] HV Battery Temperature Sensor 1 (\u2103)': 'T1',
+    '[BMS] HV Battery Temperature Sensor 2 (\u2103)': 'T2',
+    '[BMS] HV Battery Temperature Sensor 3 (\u2103)': 'T3',
+    '[BMS] HV Battery Temperature Sensor 4 (\u2103)': 'T4',
+    '[BMS] HV Battery Intake Air Temperature (\u2103)': 'T_intake',
+    '[BMS] Max Cell Voltage (V)': 'Vcell_max',
+    '[BMS] Min Cell Voltage (V)': 'Vcell_min',
+    '[VCM] Vehicle Speed (km/h)': 'speed',
+    '[VCM] Target Motor Torque (N\u22c5m)': 'target_torque',
+    '[VCM] HV Coolant Temperature (\u2103)': 'T_coolant',
+    '[VCM] Traction motor temperature (\u2103)': 'T_motor',
+    '[VCM] HV Battery Available Charge Display (%)': 'soc_vcm',
+    'Оберти двигуна (rpm)': 'eng_rpm',
+    'Розрахунковий наддув (bar)': 'boost',
+    'Температура охолодної рідини (\u2103)': 'T_eng_coolant',
+    'Температура олії у двигуні (\u2103)': 'T_oil',
+    'Температура моторної оливи (\u2103)': 'T_oil',      # M827 alias
+    'Швидкість автомобіля (km/h)': 'speed_obd',
+    'Абсолютне значення навантаження на двигун (%)': 'eng_load_abs',
+    'Розрахункове значення навантаження на двигун (%)': 'eng_load_calc',
+    'Тиск у впускному колекторі (абсолютний) (kPa)': 'map_kpa',
+}
+
+
+def quarantine_frame(df):
+    """M979: set to missing every cell of a bounded channel that sample_bounds.quarantine_mask rejects (raw column names; row alignment kept; the drive stays).
+    Returns df itself when nothing is flagged, otherwise a shallow copy with only the affected columns replaced. An out-of-range sample is quarantined at the
+    source: a consumer that forward-fills now carries the last valid value over it, where it formerly filled the out-of-range value and then dropped it."""
+    if df is None:
+        return df
+    out = df
+    for col, ch in QUARANTINE_COLS.items():
+        if col not in df.columns:
+            continue
+        v = pd.to_numeric(df[col], errors='coerce')
+        b = SB.BOUNDS[ch]
+        lo, hi = v.min(), v.max()                       # NaN ignored; cheap test for the usual case of a clean column
+        if not (lo < b['lo'] or hi > b['hi']) and not (b['codes'] and v.isin(list(b['codes'])).any()):
+            continue
+        m = SB.quarantine_mask(ch, v.to_numpy(dtype=float))
+        if out is df:
+            out = df.copy(deep=False)
+        out[col] = v.astype(float).mask(m)
+    return out
+
+
+def quarantine_key():
+    """M979: short hash of the sample quarantine (code, column map, bounds table) for result caches whose own key does not reach the frame loader."""
+    import inspect
+    blob = inspect.getsource(quarantine_frame) + json.dumps(QUARANTINE_COLS, sort_keys=True) + SB.table_sha256()
+    return hashlib.sha256(blob.encode('utf-8')).hexdigest()[:12]
+
 
 CACHE_DIR = 'raw_cache'
 MANIFEST = 'manifest.json'
@@ -245,7 +305,7 @@ def make_frame_loader(cache_dir=CACHE_DIR, verify_schema=True, raw_dir=None, arc
             elif _raw_md5(src) != payload.get('src_md5'):
                 stats["staleSource"] += 1
                 return None
-        return despike_frame(payload['df'])      # M390: single-sample SoC logger glitch -> NaN (row alignment kept)
+        return quarantine_frame(despike_frame(payload['df']))      # M390: single-sample SoC logger glitch -> NaN (row alignment kept); M979: every other bounded channel, the shared table
     _load.stats = stats
     return _load
 

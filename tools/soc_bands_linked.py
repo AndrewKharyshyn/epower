@@ -104,7 +104,7 @@ def extract(use_cache=True):
     import compute_summary_arrays as C
     import drive_raw_cache as drc
     dm = pd.read_csv("drive_master.csv", low_memory=False)
-    key = hashlib.sha256((sha("raw_manifest.json") + "|" + _code_hash() + "|" + str(C.ENGINE_ONSET_RPM)).encode()).hexdigest()
+    key = hashlib.sha256((sha("raw_manifest.json") + "|" + _code_hash() + "|" + str(C.ENGINE_ONSET_RPM) + "|" + drc.quarantine_key()).encode()).hexdigest()  # M979: the frame loader quarantines out-of-range samples; its key is part of the cache key
     os.makedirs(CACHE_DIR, exist_ok=True)
     cp = os.path.join(CACHE_DIR, "events_%s.pkl" % key[:16])
     if use_cache and os.path.exists(cp):

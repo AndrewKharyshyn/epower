@@ -443,6 +443,7 @@ jobs:
           python tests/synthetic/test_m975_followups.py
           python tests/synthetic/test_m976_records_support.py
           python tests/synthetic/test_m978_capacity_ref.py
+          python tests/synthetic/test_m979_loader_quarantine.py
           python tests/synthetic/test_no_undefined_globals.py
           python tests/synthetic/test_local_gap.py
           python tests/synthetic/test_fuel_recon_write.py

@@ -1,5 +1,6 @@
 Plan and order of work: `docs/next_steps_plan.md` (2026-12-26).
 - [OPEN, from M977] Plainer wording, later parts: other tabs, payload-generated text, methodology blocks. Typed literal 'about 38% engine load' in Cross-Session Confirmations is not bound to S.*.
+- [WAITS, from M979] Isolated coolant / oil excursion rule is HELD (owner 2026-12-21: leave in range, flag only). The rule is frozen as written in `analyses/M979b_excursion_rule_held.md`; test it read-only on winter drives logged after 2026-12-26, then ask the owner.
 - [OPEN, from M976] Readings of -36 C (oil_uk, engine coolant) and a constant -40 C fuel-rail channel look like sentinel codes: check the sample bounds (sample_bounds.py).
 # Open items and the next-ingestion checklist (written 2026-11-16, after M705)
 

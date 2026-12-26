@@ -1,0 +1,2021 @@
+{
+ "milestone": "M979",
+ "status": "SPLICED into summary_arrays.json after the Director ruling; dashboard rebuilt",
+ "writtenAt": "2026-12-26T19:29:39.113880+00:00",
+ "stops": {
+  "unlistedLeavesArraysBuild": [
+   {
+    "leaf": "evidenceLedger/rows/0/artifactIdentity/generatedAt",
+    "old": "2026-12-26T18:17:28.138768+00:00",
+    "new": "2026-12-26T18:28:23.307508+00:00",
+    "class": "UNLISTED"
+   },
+   {
+    "leaf": "evidenceLedger/rows/1/artifactIdentity/generatedAt",
+    "old": "2026-12-26T18:17:28.138768+00:00",
+    "new": "2026-12-26T18:28:23.307508+00:00",
+    "class": "UNLISTED"
+   },
+   {
+    "leaf": "evidenceLedger/rows/2/artifactIdentity/generatedAt",
+    "old": "2026-12-26T18:17:28.138768+00:00",
+    "new": "2026-12-26T18:28:23.307508+00:00",
+    "class": "UNLISTED"
+   },
+   {
+    "leaf": "evidenceLedger/rows/3/artifactIdentity/generatedAt",
+    "old": "2026-12-26T18:17:28.138768+00:00",
+    "new": "2026-12-26T18:28:23.307508+00:00",
+    "class": "UNLISTED"
+   },
+   {
+    "leaf": "evidenceLedger/rows/4/artifactIdentity/generatedAt",
+    "old": "2026-12-26T18:17:28.138768+00:00",
+    "new": "2026-12-26T18:28:23.307508+00:00",
+    "class": "UNLISTED"
+   }
+  ],
+  "unlistedLeavesLaterStages": [
+   {
+    "leaf": "seasonalCharts/_meta/generatedAt",
+    "old": "2026-12-26T18:27:22.876795+00:00",
+    "new": "2026-12-26T18:40:10.395815+00:00",
+    "class": "UNLISTED"
+   },
+   {
+    "leaf": "seasonalCharts/_staleness/refreshedRawCharts/generatedAt",
+    "old": "2026-12-26T18:27:22.876795+00:00",
+    "new": "2026-12-26T18:40:10.395815+00:00",
+    "class": "UNLISTED"
+   },
+   {
+    "leaf": "stopGoPerDrive/provenance/methodHash",
+    "old": "bcc61143123e2ab4",
+    "new": "3045811289ad2c46",
+    "class": "UNLISTED"
+   },
+   {
+    "leaf": "stopGoPerDrive/provenance/sidecar/sha256",
+    "old": "261158752ade29daf5f9a2f77c059de4c3fa165e6685d72053b6860aafee6e92",
+    "new": "d4bd551259042f4f30027594aa65ba8d77c570e66c33d7fe193ece6a2ed8aed8",
+    "class": "UNLISTED"
+   },
+   {
+    "leaf": "temperatureRecordComplete/extractorSourceHash",
+    "old": "d0158aa50f567544",
+    "new": "784ce4decc4e5f3f",
+    "class": "UNLISTED"
+   },
+   {
+    "leaf": "cellSpreadSupport/extractorSourceHash",
+    "old": "6dfe94fe4a6995c0",
+    "new": "424691e9a8f0ce8e",
+    "class": "UNLISTED"
+   },
+   {
+    "leaf": "steadySpreadRecords/extractorSourceHash",
+    "old": "6dfe94fe4a6995c0",
+    "new": "424691e9a8f0ce8e",
+    "class": "UNLISTED"
+   }
+  ],
+  "decisionLabelFlips": [
+   {
+    "leaf": "regenDisplayV2/cohorts/all/strata/slow/views/speed/bySoc/band 69-72/steps/3/label",
+    "old": "not resolved",
+    "new": "resolved"
+   },
+   {
+    "leaf": "regenDisplayV2/cohorts/all/strata/slow/views/zones10/bySoc/band 55-60/narrative/effMaxStepsResolved",
+    "old": true,
+    "new": false
+   },
+   {
+    "leaf": "regenDisplayV2/cohorts/all/strata/slow/views/zones10/bySoc/band 55-60/narrative/effMinStepsResolved",
+    "old": true,
+    "new": false
+   },
+   {
+    "leaf": "regenDisplayV2/cohorts/all/strata/slow/views/zones10/bySoc/band 55-60/steps/0/label",
+    "old": "resolved",
+    "new": "not resolved"
+   }
+  ],
+  "outsidePublishedInterval": [
+   {
+    "leaf": "regenByZone/3/eff",
+    "old": 63.7,
+    "new": 63.5,
+    "publishedInterval": [
+     63.6,
+     63.8
+    ],
+    "intervalKind": "effRangeMassUncertainty"
+   },
+   {
+    "leaf": "seasonalCharts/charts/RegenByZone/data/all/3/eff",
+    "old": 63.7,
+    "new": 63.5,
+    "publishedInterval": [
+     63.6,
+     63.8
+    ],
+    "intervalKind": "effRangeMassUncertainty"
+   },
+   {
+    "leaf": "seasonalCharts/charts/RegenByZone/data/warm/3/eff",
+    "old": 63.5,
+    "new": 63.3,
+    "publishedInterval": [
+     63.4,
+     63.6
+    ],
+    "intervalKind": "effRangeMassUncertainty"
+   },
+   {
+    "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/all/9/1",
+    "old": 63.3,
+    "new": 62.9,
+    "publishedInterval": [
+     63.2,
+     63.4
+    ],
+    "intervalKind": "assumed-mass range"
+   },
+   {
+    "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/warm/9/1",
+    "old": 63.1,
+    "new": 62.7,
+    "publishedInterval": [
+     63.1,
+     63.2
+    ],
+    "intervalKind": "assumed-mass range"
+   }
+  ],
+  "intervalTestsMade": 80,
+  "intervalTestScope": "point values with a sibling interval; other leaves were not tested"
+ },
+ "regenCause": {
+  "nativeCacheDrivesChanged": 0,
+  "decimatedCacheDrivesChanged": [
+   "2026-12-11_20-57-47.csv",
+   "20260515_222240.csv",
+   "20260609_132041.csv",
+   "20260610_094100.csv",
+   "20260612_142400.csv",
+   "20260618_124611.csv",
+   "20260622_203803.csv",
+   "20260625_122850.csv",
+   "20260627_085219.csv",
+   "20260723_113724.csv"
+  ],
+  "phaseCancelFlips": 12,
+  "explanation": "decimation keeps every k-th native sample by index; a removed current sample shifts the index for the rest of the drive. Native estimates are identical; only decimation-based fields and labels that use them change."
+ },
+ "payloadCounts": {
+  "arraysBuild": {
+   "listed": 33,
+   "UNLISTED": 5,
+   "stampOther": 103,
+   "stamp": 30
+  },
+  "afterLaterStages": {
+   "listed": 1896,
+   "stampOther": 22,
+   "stamp": 34,
+   "UNLISTED": 7
+  }
+ },
+ "changedArrayLeaves": [
+  {
+   "leaf": "cycleBySpeed/0/rate",
+   "old": 31.4,
+   "new": 30.8
+  },
+  {
+   "leaf": "cycleBySpeed/0/kwh",
+   "old": 340.1,
+   "new": 333.4
+  },
+  {
+   "leaf": "cycleBySpeed/0/ah",
+   "old": 941.8,
+   "new": 923.1
+  },
+  {
+   "leaf": "cycleBySpeed/1/kwh",
+   "old": 1015.5,
+   "new": 1015.2
+  },
+  {
+   "leaf": "cycleBySpeed/1/ah",
+   "old": 2802.5,
+   "new": 2801.9
+  },
+  {
+   "leaf": "cycleBySpeed/3/kwh",
+   "old": 242.5,
+   "new": 241.9
+  },
+  {
+   "leaf": "cycleBySpeed/3/ah",
+   "old": 668.3,
+   "new": 666.8
+  },
+  {
+   "leaf": "regenByZone/3/eff",
+   "old": 63.7,
+   "new": 63.5
+  },
+  {
+   "leaf": "regenByZone/3/effRangeMassUncertainty/0",
+   "old": 63.6,
+   "new": 63.3
+  },
+  {
+   "leaf": "regenByZone/3/effRangeMassUncertainty/1",
+   "old": 63.8,
+   "new": 63.6
+  },
+  {
+   "leaf": "regenCaptureMeasured/9/1",
+   "old": 63.3,
+   "new": 62.9
+  },
+  {
+   "leaf": "regenCaptureMeasuredMassUncertainty/9/1",
+   "old": 63.2,
+   "new": 62.8
+  },
+  {
+   "leaf": "regenCaptureMeasuredMassUncertainty/9/2",
+   "old": 63.4,
+   "new": 63.0
+  },
+  {
+   "leaf": "regenByTempMeasured/5/effRangeMassUncertainty/0",
+   "old": 61.3,
+   "new": 61.2
+  },
+  {
+   "leaf": "eolBaselines/s1Delta/nSamples",
+   "old": 4685349,
+   "new": 4685351
+  },
+  {
+   "leaf": "eolBaselines/s1Delta/dayClustered/nRows",
+   "old": 4685349,
+   "new": 4685351
+  },
+  {
+   "leaf": "crawlStopGo/movingSegmentComparison/movingNetWh/median",
+   "old": 10.62,
+   "new": 10.64
+  },
+  {
+   "leaf": "departureArrival/absWindows/battKw/departure",
+   "old": 1.874,
+   "new": 1.876
+  },
+  {
+   "leaf": "engineStateMachine/perState/off/battKw/n",
+   "old": 575367,
+   "new": 575366
+  },
+  {
+   "leaf": "engineStateMachine/perState/loadPoint/battKw/n",
+   "old": 371933,
+   "new": 371932
+  },
+  {
+   "leaf": "cellSpreadRelaxation/nRestWindows",
+   "old": 985,
+   "new": 980
+  },
+  {
+   "leaf": "cellSpreadRelaxation/loadedSpreadMv/n",
+   "old": 985,
+   "new": 980
+  },
+  {
+   "leaf": "cellSpreadRelaxation/restAsymptoteMv/p75",
+   "old": 11.5,
+   "new": 12.0
+  },
+  {
+   "leaf": "cellSpreadRelaxation/restAsymptoteMv/n",
+   "old": 985,
+   "new": 980
+  },
+  {
+   "leaf": "cellSpreadRelaxation/relaxationMagnitudeMv/n",
+   "old": 985,
+   "new": 980
+  },
+  {
+   "leaf": "cellSpreadRelaxation/pctRestsWithRelaxationGt1mV",
+   "old": 52.4,
+   "new": 52.7
+  },
+  {
+   "leaf": "cellSpreadRelaxation/relaxationMagnitudeBoot/nEvents",
+   "old": 985,
+   "new": 980
+  },
+  {
+   "leaf": "cellSpreadRelaxation/interpretation",
+   "old": "Exploratory. Over 985 rest windows (865 drives, 144 days) the median logged max-min cell spread is 11 mV at load-off (IQR 9-13.5) and 10 mV at rest (IQR 8-11.5). The median relaxation magnitude is 1 mV (day-clustered 95% CI 1 to 1.5), at the 1 mV step of the logged spread; the relaxation time is not resolvable at the logged cadence. Max and Min are BMS-reported channels polled in a cycle; this is not a cell balance, health or stress diagnosis.",
+   "new": "Exploratory. Over 980 rest windows (865 drives, 144 days) the median logged max-min cell spread is 11 mV at load-off (IQR 9-13.5) and 10 mV at rest (IQR 8-12). The median relaxation magnitude is 1 mV (day-clustered 95% CI 1 to 1.5), at the 1 mV step of the logged spread; the relaxation time is not resolvable at the logged cadence. Max and Min are BMS-reported channels polled in a cycle; this is not a cell balance, health or stress diagnosis."
+  },
+  {
+   "leaf": "highSocRegen/nChargingSamples",
+   "old": 361575,
+   "new": 361576
+  },
+  {
+   "leaf": "highSocRegen/envelopeBySoc/2/n",
+   "old": 46609,
+   "new": 46610
+  },
+  {
+   "leaf": "highSocRegen/nRegenSamplesCovariates",
+   "old": 361575,
+   "new": 361576
+  },
+  {
+   "leaf": "highSocRegen/conditionControlledQuantiles/low/2/n",
+   "old": 29894,
+   "new": 29895
+  },
+  {
+   "leaf": "highSocRegen/covariateAdjustedP95/low/2/n",
+   "old": 29894,
+   "new": 29895
+  }
+ ],
+ "changedLaterStageLeavesPerBlock": {
+  "cycleBySpeed": 7,
+  "regenByZone": 3,
+  "regenCaptureMeasured": 1,
+  "regenCaptureMeasuredMassUncertainty": 2,
+  "regenByTempMeasured": 1,
+  "eolBaselines": 2,
+  "crawlStopGo": 1,
+  "departureArrival": 1,
+  "engineStateMachine": 2,
+  "cellSpreadRelaxation": 8,
+  "highSocRegen": 5,
+  "cellSpreadRelaxationSensitivity": 47,
+  "engineContextFields": 11,
+  "engineStateMachineRule": 7,
+  "regenCaptureV2": 2,
+  "regenDisplayV2": 1203,
+  "regenDisplayV2Compiled": 251,
+  "seasonalCharts/charts/CycleBySpeed": 20,
+  "seasonalCharts/charts/RegenByZone": 8,
+  "seasonalCharts/charts/RegenByTempMeasured": 4,
+  "seasonalCharts/charts/RegenCaptureMeasured": 2,
+  "seasonalCharts/charts/RegenCaptureMeasuredMassUncertainty": 4,
+  "seasonalCharts/charts/HighSocRegen": 10,
+  "seasonalCharts/charts/CellSpreadRelaxation": 28,
+  "seasonalCharts/charts/DepartureArrival": 2,
+  "seasonalCharts/charts/EngineStateMachine": 6,
+  "seasonalCharts/charts/CrawlStopGo": 2,
+  "temperatureProbeRanking": 219,
+  "regenNetEnergyV2": 30
+ },
+ "displayedChanges": [
+  {
+   "tab": "charts",
+   "after": "te. It is now pipeline-computed on the same gross-throughput basis as the drive-type view:",
+   "old": "0-20 31.4 · 20-60 15.1 · 60-90 8.4 · 90-120 4 · 120+ 4.2",
+   "new": "0-20 30.8 · 20-60 15.1 · 60-90 8.4 · 90-120 4 · 120+ 4.2",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "80 / %",
+   "old": "Slow-polled drives, 10-20: 52.13 %, day interval 50.25–53.94, assumed-mass range 51.48–52.81, resolution bracket b_nat 1.27 pp",
+   "new": "Slow-polled drives, 10-20: 52.13 %, day interval 50.25–53.94, assumed-mass range 51.48–52.81, resolution bracket b_nat 1.26 pp",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 15807",
+   "old": "Slow-polled drives, 20-30: 69.17 %, day interval 67.18–71.54, assumed-mass range 68.32–70.04, resolution bracket b_nat 2.44 pp",
+   "new": "Slow-polled drives, 20-30: 69.17 %, day interval 67.18–71.54, assumed-mass range 68.32–70.04, resolution bracket b_nat 2.40 pp",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 12796",
+   "old": "Slow-polled drives, 30-40: 72.75 %, day interval 70.96–74.56, assumed-mass range 71.94–73.59, resolution bracket b_nat 2.67 pp",
+   "new": "Slow-polled drives, 30-40: 72.75 %, day interval 70.96–74.56, assumed-mass range 71.94–73.59, resolution bracket b_nat 2.68 pp",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 11176",
+   "old": "Slow-polled drives, 40-50: 75.98 %, day interval 73.70–78.21, assumed-mass range 75.28–76.69, resolution bracket b_nat 2.84 pp",
+   "new": "Slow-polled drives, 40-50: 75.98 %, day interval 73.70–78.21, assumed-mass range 75.28–76.69, resolution bracket b_nat 2.77 pp",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 8398",
+   "old": "Slow-polled drives, 50-60: 75.64 %, day interval 72.41–78.49, assumed-mass range 75.08–76.20, resolution bracket b_nat 2.33 pp",
+   "new": "Slow-polled drives, 50-60: 75.64 %, day interval 72.41–78.49, assumed-mass range 75.08–76.20, resolution bracket b_nat 2.22 pp",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 7384",
+   "old": "Slow-polled drives, 60-70: 70.25 %, day interval 67.49–72.70, assumed-mass range 69.90–70.61, resolution bracket b_nat 0.88 pp",
+   "new": "Slow-polled drives, 60-70: 70.25 %, day interval 67.49–72.70, assumed-mass range 69.90–70.61, resolution bracket b_nat 0.98 pp",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 6950",
+   "old": "Slow-polled drives, 70-80: 69.32 %, day interval 65.31–73.34, assumed-mass range 69.14–69.50, resolution bracket b_nat 1.19 pp",
+   "new": "Slow-polled drives, 70-80: 69.32 %, day interval 65.31–73.34, assumed-mass range 69.14–69.50, resolution bracket b_nat 1.28 pp",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 4624",
+   "old": "Slow-polled drives, 80-90: 72.52 %, day interval 69.04–75.61, assumed-mass range 72.40–72.65, resolution bracket b_nat 2.10 pp",
+   "new": "Slow-polled drives, 80-90: 72.52 %, day interval 69.04–75.61, assumed-mass range 72.40–72.65, resolution bracket b_nat 2.09 pp",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "50.25–53.94 / 51.48–52.81",
+   "old": "1.27",
+   "new": "1.26",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "67.18–71.54 / 68.32–70.04",
+   "old": "2.44",
+   "new": "2.40",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "70.96–74.56 / 71.94–73.59",
+   "old": "2.67",
+   "new": "2.68",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "73.70–78.21 / 75.28–76.69",
+   "old": "2.84",
+   "new": "2.77",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "72.41–78.49 / 75.08–76.20",
+   "old": "2.33",
+   "new": "2.22",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "67.49–72.70 / 69.90–70.61",
+   "old": "0.88",
+   "new": "0.98",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "65.31–73.34 / 69.14–69.50",
+   "old": "1.19",
+   "new": "1.28",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "69.04–75.61 / 72.40–72.65",
+   "old": "2.10",
+   "new": "2.09",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "te. It is now pipeline-computed on the same gross-throughput basis as the drive-type view:",
+   "old": "0-20 31.8 · 20-60 15.5 · 60-90 8.6 · 90-120 4.1 · 120+ 3.9",
+   "new": "0-20 31 · 20-60 15.5 · 60-90 8.6 · 90-120 4.1 · 120+ 3.9",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "80 / %",
+   "old": "Slow-polled drives, 10-20: 50.60 %, day interval 48.17–53.07, assumed-mass range 50.02–51.20, resolution bracket b_nat 1.06 pp",
+   "new": "Slow-polled drives, 10-20: 50.60 %, day interval 48.17–53.07, assumed-mass range 50.02–51.20, resolution bracket b_nat 1.04 pp",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 10586",
+   "old": "Slow-polled drives, 20-30: 69.26 %, day interval 66.68–72.75, assumed-mass range 68.49–70.04, resolution bracket b_nat 2.70 pp",
+   "new": "Slow-polled drives, 20-30: 69.26 %, day interval 66.68–72.75, assumed-mass range 68.49–70.04, resolution bracket b_nat 2.64 pp",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 8415",
+   "old": "Slow-polled drives, 30-40: 73.75 %, day interval 71.87–75.63, assumed-mass range 73.03–74.50, resolution bracket b_nat 2.83 pp",
+   "new": "Slow-polled drives, 30-40: 73.75 %, day interval 71.87–75.63, assumed-mass range 73.03–74.50, resolution bracket b_nat 2.84 pp",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 7545",
+   "old": "Slow-polled drives, 40-50: 76.23 %, day interval 73.85–78.68, assumed-mass range 75.63–76.83, resolution bracket b_nat 2.96 pp",
+   "new": "Slow-polled drives, 40-50: 76.23 %, day interval 73.85–78.68, assumed-mass range 75.63–76.83, resolution bracket b_nat 2.86 pp",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 6523",
+   "old": "Slow-polled drives, 50-60: 76.81 %, day interval 73.68–79.99, assumed-mass range 76.36–77.26, resolution bracket b_nat 2.25 pp",
+   "new": "Slow-polled drives, 50-60: 76.81 %, day interval 73.68–79.99, assumed-mass range 76.36–77.26, resolution bracket b_nat 2.10 pp",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 5898",
+   "old": "Slow-polled drives, 60-70: 70.48 %, day interval 67.48–73.05, assumed-mass range 70.21–70.74, resolution bracket b_nat 0.91 pp",
+   "new": "Slow-polled drives, 60-70: 70.48 %, day interval 67.48–73.05, assumed-mass range 70.21–70.74, resolution bracket b_nat 1.02 pp",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 5976",
+   "old": "Slow-polled drives, 70-80: 70.87 %, day interval 67.20–74.93, assumed-mass range 70.73–71.00, resolution bracket b_nat 1.00 pp",
+   "new": "Slow-polled drives, 70-80: 70.87 %, day interval 67.20–74.93, assumed-mass range 70.73–71.00, resolution bracket b_nat 1.10 pp",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 4159",
+   "old": "Slow-polled drives, 80-90: 73.52 %, day interval 70.44–76.43, assumed-mass range 73.42–73.62, resolution bracket b_nat 2.17 pp",
+   "new": "Slow-polled drives, 80-90: 73.52 %, day interval 70.44–76.43, assumed-mass range 73.42–73.62, resolution bracket b_nat 2.15 pp",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "48.17–53.07 / 50.02–51.20",
+   "old": "1.06",
+   "new": "1.04",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "66.68–72.75 / 68.49–70.04",
+   "old": "2.70",
+   "new": "2.64",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "71.87–75.63 / 73.03–74.50",
+   "old": "2.83",
+   "new": "2.84",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "73.85–78.68 / 75.63–76.83",
+   "old": "2.96",
+   "new": "2.86",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "73.68–79.99 / 76.36–77.26",
+   "old": "2.25",
+   "new": "2.10",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "67.48–73.05 / 70.21–70.74",
+   "old": "0.91",
+   "new": "1.02",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "67.20–74.93 / 70.73–71.00",
+   "old": "1.00",
+   "new": "1.10",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "70.44–76.43 / 73.42–73.62",
+   "old": "2.17",
+   "new": "2.15",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "te. It is now pipeline-computed on the same gross-throughput basis as the drive-type view:",
+   "old": "0-20 28.9 · 20-60 15.1 · 60-90 8 · 90-120 3.6 · 120+ 8.4",
+   "new": "0-20 28.7 · 20-60 15.1 · 60-90 8 · 90-120 3.6 · 120+ 8.4",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "100 / %",
+   "old": "Slow-polled drives, 10-20: 56.73 %, day interval 54.95–58.29, assumed-mass range 55.90–57.59, resolution bracket b_nat 1.94 pp",
+   "new": "Slow-polled drives, 10-20: 56.73 %, day interval 54.95–58.29, assumed-mass range 55.90–57.59, resolution bracket b_nat 1.93 pp",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 4161",
+   "old": "Slow-polled drives, 20-30: 70.35 %, day interval 67.65–72.90, assumed-mass range 69.32–71.40, resolution bracket b_nat 1.72 pp",
+   "new": "Slow-polled drives, 20-30: 70.35 %, day interval 67.65–72.90, assumed-mass range 69.32–71.40, resolution bracket b_nat 1.70 pp",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 3492",
+   "old": "Slow-polled drives, 30-40: 71.70 %, day interval 68.21–75.44, assumed-mass range 70.68–72.75, resolution bracket b_nat 2.36 pp",
+   "new": "Slow-polled drives, 30-40: 71.70 %, day interval 68.21–75.44, assumed-mass range 70.68–72.75, resolution bracket b_nat 2.37 pp",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "n= / 3076",
+   "old": "Slow-polled drives, 40-50: 76.18 %, day interval 71.46–81.66, assumed-mass range 75.15–77.24, resolution bracket b_nat 2.41 pp",
+   "new": "Slow-polled drives, 40-50: 76.18 %, day interval 71.46–81.66, assumed-mass range 75.15–77.24, resolution bracket b_nat 2.45 pp",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "54.95–58.29 / 55.90–57.59",
+   "old": "1.94",
+   "new": "1.93",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "67.65–72.90 / 69.32–71.40",
+   "old": "1.72",
+   "new": "1.70",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "68.21–75.44 / 70.68–72.75",
+   "old": "2.36",
+   "new": "2.37",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "71.46–81.66 / 75.15–77.24",
+   "old": "2.41",
+   "new": "2.45",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "te. It is now pipeline-computed on the same gross-throughput basis as the drive-type view:",
+   "old": "0-20 33.2 · 20-60 13.9 · 60-90 7.3 · 90-120 3.1 · 120+ 11.7",
+   "new": "0-20 32.5 · 20-60 13.9 · 60-90 7.3 · 90-120 3.1 · 120+ 11.7",
+   "modes": [
+    "cold"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "Cold / 0.0",
+   "old": "16.6",
+   "new": "16.3",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "Cold / 0.0",
+   "old": "33.2",
+   "new": "32.5",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "0-20 / 0-20",
+   "old": "31.8",
+   "new": "31.0",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "0-20 / 0-20",
+   "old": "28.9",
+   "new": "28.7",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "0-20 / 0-20",
+   "old": "33.2",
+   "new": "32.5",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 51.20",
+   "old": "; resolution bracket b_nat 1.06 pp",
+   "new": "; resolution bracket b_nat 1.04 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 57.59",
+   "old": "; resolution bracket b_nat 1.94 pp",
+   "new": "; resolution bracket b_nat 1.93 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 70.04",
+   "old": "; resolution bracket b_nat 2.70 pp",
+   "new": "; resolution bracket b_nat 2.64 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 71.40",
+   "old": "; resolution bracket b_nat 1.72 pp",
+   "new": "; resolution bracket b_nat 1.70 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 74.50",
+   "old": "; resolution bracket b_nat 2.83 pp",
+   "new": "; resolution bracket b_nat 2.84 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 72.75",
+   "old": "; resolution bracket b_nat 2.36 pp",
+   "new": "; resolution bracket b_nat 2.37 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 76.83",
+   "old": "; resolution bracket b_nat 2.96 pp",
+   "new": "; resolution bracket b_nat 2.86 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 77.24",
+   "old": "; resolution bracket b_nat 2.41 pp",
+   "new": "; resolution bracket b_nat 2.45 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 77.26",
+   "old": "; resolution bracket b_nat 2.25 pp",
+   "new": "; resolution bracket b_nat 2.10 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 70.74",
+   "old": "; resolution bracket b_nat 0.91 pp",
+   "new": "; resolution bracket b_nat 1.02 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 71.00",
+   "old": "; resolution bracket b_nat 1.00 pp",
+   "new": "; resolution bracket b_nat 1.10 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "– / 73.62",
+   "old": "; resolution bracket b_nat 2.17 pp",
+   "new": "; resolution bracket b_nat 2.15 pp",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "30–40°C / 30–40°C",
+   "old": "61.5",
+   "new": "61.4",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "charts",
+   "after": "90-120 / 90-120",
+   "old": "63.5",
+   "new": "63.3",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "distribution",
+   "after": "72,348 / ). The broader all-charging population (",
+   "old": "361,575",
+   "new": "361,576",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "distribution",
+   "after": "kW / (buffer supplying), load-point",
+   "old": "-5.111",
+   "new": "-5.11",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "distribution",
+   "after": "11 / s",
+   "old": "-5.111",
+   "new": "-5.11",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "distribution",
+   "after": "16,314 / ). The broader all-charging population (",
+   "old": "76,299",
+   "new": "76,300",
+   "modes": [
+    "shoulder"
+   ]
+  },
+  {
+   "tab": "thermal",
+   "after": "). / The chart above draws the four probes separately. Over",
+   "old": "4,685,349",
+   "new": "4,685,351",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "conclusions",
+   "after": "Sensor 1 peak and Sensor 1-minus-pack-mean delta / Baseline:",
+   "old": "Sensor 1 median +2.5°C above 4-sensor mean; p90 +4.2°C; max +6°C. By the first-index rule Sensor 1 is ranked hottest in 86% of native rows (a tie-biased diagnostic, not a physical share; uniquely hottest 26.4 % (95 % CI 17.7–34.3) of observed time; tied for the extreme 48.6 % (95 % CI 43.4–54.5); 869 drives, 163 days) (870-drive pool, n = 4,685,349 four-sensor rows; the recomputation reproduces the archived deltas exactly).",
+   "new": "Sensor 1 median +2.5°C above 4-sensor mean; p90 +4.2°C; max +6°C. By the first-index rule Sensor 1 is ranked hottest in 86% of native rows (a tie-biased diagnostic, not a physical share; uniquely hottest 26.4 % (95 % CI 17.7–34.3) of observed time; tied for the extreme 48.6 % (95 % CI 43.4–54.5); 869 drives, 163 days) (870-drive pool, n = 4,685,351 four-sensor rows; the recomputation reproduces the archived deltas exactly).",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "slow-polled drives / :",
+   "old": "258",
+   "new": "257",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "83 / days,",
+   "old": "643",
+   "new": "638",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "window set: no forward fill of Max / / Min",
+   "old": "1.25 (1.00, 1.50)",
+   "new": "1.50 (1.00, 1.50)",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "added / dropped / published rule (reference)",
+   "old": "643",
+   "new": "638",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "- / re-measured on the same windows: polling-cycle pairing",
+   "old": "643",
+   "new": "638",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "0 not re-measurable / re-measured on the same windows: nearest-reading pairing (1.5 s)",
+   "old": "643",
+   "new": "638",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "0 not re-measurable / separate estimand: native pair level, no 1 s mean",
+   "old": "643",
+   "new": "638",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "1.00 mV / (outside the reference interval)",
+   "old": "22 straddling pairs excluded",
+   "new": "21 straddling pairs excluded",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "22 straddling pairs excluded / window set: no forward fill of Max / Min",
+   "old": "372",
+   "new": "371",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "372 / (",
+   "old": "40.0 %",
+   "new": "40.3 %",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "40.0 % / of the reference windows kept)",
+   "old": "1.25 mV [1.00 mV, 1.50 mV]",
+   "new": "1.50 mV [1.00 mV, 1.50 mV]",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "40.0 % / of the reference windows kept)",
+   "old": "0.25 mV",
+   "new": "0.50 mV",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "40.0 % / of the reference windows kept)",
+   "old": "115",
+   "new": "114",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "115 / /",
+   "old": "386",
+   "new": "381",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "386 / window set: 1 s fill of Max / Min",
+   "old": "604",
+   "new": "603",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "604 / (",
+   "old": "93.0 %",
+   "new": "93.6 %",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "6 / /",
+   "old": "45",
+   "new": "41",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "45 / window set: no fill of the current",
+   "old": "370",
+   "new": "367",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "370 / (",
+   "old": "46.0 %",
+   "new": "45.9 %",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "74 / /",
+   "old": "347",
+   "new": "345",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "347 / window set: 1 s fill of the current",
+   "old": "602",
+   "new": "599",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "602 / (",
+   "old": "93.0 %",
+   "new": "93.3 %",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "4 / /",
+   "old": "45",
+   "new": "43",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "0 / /",
+   "old": "629",
+   "new": "624",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "630 / (",
+   "old": "98.0 %",
+   "new": "98.8 %",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "0 / /",
+   "old": "13",
+   "new": "8",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "13 / placebo: pseudo load-offs inside long rests without preceding load",
+   "old": "285",
+   "new": "284",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "- / Reference:",
+   "old": "985",
+   "new": "980",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "llI0 adds over 5 % windows; reference inside the placebo quartile range / . Trailing fill:",
+   "old": "fast-polled drives: 4 of 342 windows (1.2 %) use a second filled past a channel's last real sample; the reference median without them is 1.00 mV [0.50 mV, 1.50 mV] | slow-polled drives: 7 of 643 windows (1.1 %) use a second filled past a channel's last real sample; the reference median without them is 1.00 mV [1.00 mV, 1.50 mV]",
+   "new": "fast-polled drives: 4 of 342 windows (1.2 %) use a second filled past a channel's last real sample; the reference median without them is 1.00 mV [0.50 mV, 1.50 mV] | slow-polled drives: 7 of 638 windows (1.1 %) use a second filled past a channel's last real sample; the reference median without them is 1.00 mV [1.00 mV, 1.50 mV]",
+   "modes": [
+    "all",
+    "warm",
+    "shoulder",
+    "cold",
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "EXPLORATORY / Does the max–min cell-voltage spread widen under load and relax at rest? On",
+   "old": "985",
+   "new": "980",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "mV / rest asymptote",
+   "old": "IQR 8–11.5",
+   "new": "IQR 8–12",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "How it's calculated / .",
+   "old": "Exploratory. Over 985 rest windows (865 drives, 144 days) the median logged max-min cell spread is 11 mV at load-off (IQR 9-13.5) and 10 mV at rest (IQR 8-11.5). The median relaxation magnitude is 1 mV (day-clustered 95% CI 1 to 1.5), at the 1 mV step of the logged spread; the relaxation time is not resolvable at the logged cadence. Max and Min are BMS-reported channels polled in a cycle; this is not a cell balance, health or stress diagnosis.",
+   "new": "Exploratory. Over 980 rest windows (865 drives, 144 days) the median logged max-min cell spread is 11 mV at load-off (IQR 9-13.5) and 10 mV at rest (IQR 8-12). The median relaxation magnitude is 1 mV (day-clustered 95% CI 1 to 1.5), at the 1 mV step of the logged spread; the relaxation time is not resolvable at the logged cadence. Max and Min are BMS-reported channels polled in a cycle; this is not a cell balance, health or stress diagnosis.",
+   "modes": [
+    "all"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "EXPLORATORY / Does the max–min cell-voltage spread widen under load and relax at rest? On",
+   "old": "653",
+   "new": "650",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "mV / spread at load-off",
+   "old": "IQR 9–13",
+   "new": "IQR 9–13.37",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "How it's calculated / .",
+   "old": "Exploratory. Over 653 rest windows (418 drives, 85 days) the median logged max-min cell spread is 11 mV at load-off (IQR 9-13) and 9 mV at rest (IQR 8-11). The median relaxation magnitude is 1 mV (day-clustered 95% CI 1 to 1.5), at the 1 mV step of the logged spread; the relaxation time is not resolvable at the logged cadence. Max and Min are BMS-reported channels polled in a cycle; this is not a cell balance, health or stress diagnosis.",
+   "new": "Exploratory. Over 650 rest windows (418 drives, 85 days) the median logged max-min cell spread is 11 mV at load-off (IQR 9-13.37) and 9 mV at rest (IQR 8-11). The median relaxation magnitude is 1 mV (day-clustered 95% CI 1 to 1.5), at the 1 mV step of the logged spread; the relaxation time is not resolvable at the logged cadence. Max and Min are BMS-reported channels polled in a cycle; this is not a cell balance, health or stress diagnosis.",
+   "modes": [
+    "warm"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "EXPLORATORY / Does the max–min cell-voltage spread widen under load and relax at rest? On",
+   "old": "116",
+   "new": "114",
+   "modes": [
+    "cold"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "32 / days. No cell diagnosis.",
+   "old": "11.13",
+   "new": "11.25",
+   "modes": [
+    "cold"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "mV / spread at load-off",
+   "old": "IQR 8.5–13.5",
+   "new": "IQR 9–13.5",
+   "modes": [
+    "cold"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "mV / rest asymptote",
+   "old": "IQR 8.87–11",
+   "new": "IQR 8.63–11",
+   "modes": [
+    "cold"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "mV / rest asymptote",
+   "old": "1.37",
+   "new": "1.5",
+   "modes": [
+    "cold"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "How it's calculated / .",
+   "old": "Exploratory. Over 116 rest windows (238 drives, 32 days) the median logged max-min cell spread is 11.13 mV at load-off (IQR 8.5-13.5) and 10 mV at rest (IQR 8.87-11). The median relaxation magnitude is 1.37 mV (day-clustered 95% CI 0.5 to 2), at the 1 mV step of the logged spread; the relaxation time is not resolvable at the logged cadence. Max and Min are BMS-reported channels polled in a cycle; this is not a cell balance, health or stress diagnosis.",
+   "new": "Exploratory. Over 114 rest windows (238 drives, 32 days) the median logged max-min cell spread is 11.25 mV at load-off (IQR 9-13.5) and 10 mV at rest (IQR 8.63-11). The median relaxation magnitude is 1.5 mV (day-clustered 95% CI 0.5 to 2), at the 1 mV step of the logged spread; the relaxation time is not resolvable at the logged cadence. Max and Min are BMS-reported channels polled in a cycle; this is not a cell balance, health or stress diagnosis.",
+   "modes": [
+    "cold"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "Derived / Spread at load-off (loaded)",
+   "old": "11.13",
+   "new": "11.25",
+   "modes": [
+    "cold"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "mV / The gap — the load-induced widening that relaxes — is only ~",
+   "old": "1.37",
+   "new": "1.5",
+   "modes": [
+    "cold"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "11.0 / 11.5",
+   "old": "11.1",
+   "new": "11.3",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "Cold / :",
+   "old": "1.4",
+   "new": "1.5",
+   "modes": [
+    "compare"
+   ]
+  },
+  {
+   "tab": "methods",
+   "after": "ap of the median; no ESS stored; quantised signal, zero-width interval = resolution limit)",
+   "old": "1.4",
+   "new": "1.5",
+   "modes": [
+    "compare"
+   ]
+  }
+ ],
+ "displayedChangesNote": "visible text of 10 tabs in 5 modes, published dashboard against a scratch dashboard; bar lengths and hover text that is not in the page text are not listed",
+ "sampleCounts": {
+  "channelsServedByLoader": [
+   "I",
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T_eng_coolant",
+   "T_intake",
+   "T_motor",
+   "T_oil",
+   "V",
+   "Vcell_max",
+   "Vcell_min",
+   "boost",
+   "eng_load_calc",
+   "eng_rpm",
+   "soc_vcm",
+   "speed",
+   "speed_obd",
+   "target_torque"
+  ],
+  "perChannel": {
+   "I": {
+    "loader": [
+     17,
+     10
+    ],
+    "dataHealth": [
+     17,
+     10
+    ],
+    "equal": true
+   },
+   "T1": {
+    "loader": [
+     10,
+     5
+    ],
+    "dataHealth": [
+     10,
+     5
+    ],
+    "equal": true
+   },
+   "T2": {
+    "loader": [
+     13,
+     8
+    ],
+    "dataHealth": [
+     13,
+     8
+    ],
+    "equal": true
+   },
+   "T3": {
+    "loader": [
+     15,
+     10
+    ],
+    "dataHealth": [
+     15,
+     10
+    ],
+    "equal": true
+   },
+   "T4": {
+    "loader": [
+     18,
+     11
+    ],
+    "dataHealth": [
+     18,
+     11
+    ],
+    "equal": true
+   },
+   "T_eng_coolant": {
+    "loader": [
+     0,
+     0
+    ],
+    "dataHealth": [
+     0,
+     0
+    ],
+    "equal": true
+   },
+   "T_intake": {
+    "loader": [
+     29054,
+     354
+    ],
+    "dataHealth": [
+     29054,
+     354
+    ],
+    "equal": true
+   },
+   "T_motor": {
+    "loader": [
+     0,
+     0
+    ],
+    "dataHealth": [
+     0,
+     0
+    ],
+    "equal": true
+   },
+   "T_oil": {
+    "loader": [
+     0,
+     0
+    ],
+    "dataHealth": [
+     0,
+     0
+    ],
+    "equal": true
+   },
+   "V": {
+    "loader": [
+     7,
+     5
+    ],
+    "dataHealth": [
+     7,
+     5
+    ],
+    "equal": true
+   },
+   "Vcell_max": {
+    "loader": [
+     13,
+     9
+    ],
+    "dataHealth": [
+     13,
+     9
+    ],
+    "equal": true
+   },
+   "Vcell_min": {
+    "loader": [
+     18,
+     10
+    ],
+    "dataHealth": [
+     18,
+     10
+    ],
+    "equal": true
+   },
+   "boost": {
+    "loader": [
+     0,
+     0
+    ],
+    "dataHealth": [
+     0,
+     0
+    ],
+    "equal": true
+   },
+   "eng_load_calc": {
+    "loader": [
+     0,
+     0
+    ],
+    "dataHealth": [
+     0,
+     0
+    ],
+    "equal": true
+   },
+   "eng_rpm": {
+    "loader": [
+     0,
+     0
+    ],
+    "dataHealth": [
+     0,
+     0
+    ],
+    "equal": true
+   },
+   "soc_vcm": {
+    "loader": [
+     7,
+     1
+    ],
+    "dataHealth": [
+     7,
+     1
+    ],
+    "equal": true
+   },
+   "speed": {
+    "loader": [
+     0,
+     0
+    ],
+    "dataHealth": [
+     0,
+     0
+    ],
+    "equal": true
+   },
+   "speed_obd": {
+    "loader": [
+     0,
+     0
+    ],
+    "dataHealth": [
+     0,
+     0
+    ],
+    "equal": true
+   },
+   "target_torque": {
+    "loader": [
+     0,
+     0
+    ],
+    "dataHealth": [
+     0,
+     0
+    ],
+    "equal": true
+   }
+  },
+  "rejectedSamplesLeftInLoaderFrames": 0,
+  "nDrivesTouched": 365,
+  "nDrivesTouchedOtherThanIntakeCode": 21,
+  "notServedByLoader": {
+   "T_coolant": [
+    12,
+    5
+   ],
+   "eng_load_abs": [
+    13,
+    10
+   ]
+  }
+ },
+ "cacheKeys": {
+  "before": {
+   "probe_ranking": "e56fe2d7c31206ca",
+   "cell_spread_support": "6dfe94fe4a6995c0",
+   "temp_complete_set": "d0158aa50f567544",
+   "csr_sensitivity": "e64fb75769ae096b",
+   "engine_context_fields": "6a2cf3f24747e920",
+   "rpm_window_cache": "b96a8f18d829",
+   "regen_v2_cache.closureSrc": "c9dab40f1158fd55",
+   "raw_cache code_key (must be equal: frames not rebuilt)": "0be72b66eda76d2a",
+   "loader closure hash": "f931685dc678072eed2d535ad0c5d8e3c79e04c5886df50c6a1257d8eef4b3a4"
+  },
+  "after": {
+   "probe_ranking": "5a009521d2e033cd",
+   "cell_spread_support": "424691e9a8f0ce8e",
+   "temp_complete_set": "784ce4decc4e5f3f",
+   "csr_sensitivity": "c93ba996f887a23c",
+   "engine_context_fields": "d6aa52ca94407c19",
+   "rpm_window_cache": "91deeee1603b",
+   "regen_v2_cache.closureSrc": "8955c3a364ae1dda",
+   "raw_cache code_key (must be equal: frames not rebuilt)": "0be72b66eda76d2a",
+   "loader closure hash": "93b2a19af20ff011783ce5391e9a89249436130dcabf8c9c1ea552b69ee9cb10"
+  }
+ },
+ "readers": {
+  "rebuiltInScratch": [
+   "regen_seasonal_raw",
+   "stopgo_per_drive",
+   "engine_on_blocks_stage",
+   "engine_state_machine_stage",
+   "probe_ranking",
+   "temp_complete_set",
+   "cell_spread_support",
+   "steady_spread_records",
+   "csr_sensitivity",
+   "engine_context_fields",
+   "cold_neutral_context",
+   "regen_v2_stage",
+   "regen_net_energy",
+   "regen_compiled",
+   "thermal_provenance",
+   "thermal_support_ledger",
+   "engine_start_rate",
+   "battery_ambient_peak_sensitivity",
+   "soc_bands_linked",
+   "m560_window_keys",
+   "dissipation_monitor"
+  ],
+  "stageExitCodes": {
+   "regen_seasonal_raw": {
+    "rc": 0,
+    "s": 687.8
+   },
+   "stopgo_per_drive": {
+    "rc": 0,
+    "s": 44.2
+   },
+   "engine_on_blocks_stage": {
+    "rc": 0,
+    "s": 20.1
+   },
+   "engine_state_machine_stage": {
+    "rc": 0,
+    "s": 140.2
+   },
+   "probe_ranking": {
+    "rc": 0,
+    "s": 55.0
+   },
+   "temp_complete_set": {
+    "rc": 0,
+    "s": 55.4
+   },
+   "cell_spread_support": {
+    "rc": 0,
+    "s": 73.2
+   },
+   "steady_spread_records": {
+    "rc": 0,
+    "s": 67.6
+   },
+   "csr_sensitivity": {
+    "rc": 0,
+    "s": 383.4
+   },
+   "engine_context_fields": {
+    "rc": 0,
+    "s": 245.9
+   },
+   "cold_neutral_context": {
+    "rc": 0,
+    "s": 34.1
+   },
+   "regen_v2_stage": {
+    "rc": 0,
+    "s": 406.5
+   },
+   "regen_net_energy": {
+    "rc": 0,
+    "s": 359.7
+   },
+   "regen_compiled": {
+    "rc": 0,
+    "s": 124.7
+   },
+   "thermal_provenance": {
+    "rc": 0,
+    "s": 57.4
+   },
+   "thermal_support_ledger": {
+    "rc": 0,
+    "s": 225.0
+   },
+   "engine_start_rate": {
+    "rc": 0,
+    "s": 119.7
+   },
+   "battery_ambient_peak_sensitivity": {
+    "rc": 0,
+    "s": 79.7
+   },
+   "soc_bands_linked": {
+    "rc": 1,
+    "s": 31.5
+   },
+   "m560_window_keys": {
+    "rc": 0,
+    "s": 111.1
+   },
+   "dissipation_monitor": {
+    "rc": 0,
+    "s": 1.6
+   }
+  },
+  "soc_bands_linked": "failed in both scratch trees (missing tally file); run live after the splice: exit 0, values unchanged",
+  "rawLoaderOnlyReadersInComputeSummaryArrays": {
+   "useTheTableAlready": [
+    "_power_fade",
+    "_headroom_utilization"
+   ],
+   "readNoChannelWithAQuarantinedSample": [
+    "_hf_perdrive",
+    "_vgt_drive",
+    "_bc_aligned",
+    "_fcs_snapshot",
+    "_of_grid"
+   ],
+   "basis": "code reading, not a rebuild comparison"
+  },
+  "carriedOnFormerBasis": [
+   "run-once study blocks (regenCaptureV2Study and similar)",
+   "socHysteresisV2 (own reader)",
+   "records of closed milestones"
+  ]
+ },
+ "notRun": [
+  "full ci_local and release_check (CI is the full gate)"
+ ],
+ "stopsNote": "the stops below were raised before the splice; the Director ruled on them (directorRuling)",
+ "directorRuling": {
+  "date": "2026-12-26",
+  "basis": "relayed to this session by the coordinator",
+  "verdict": "GO",
+  "unlistedLeaves": "accepted as a recorded deviation (times and hashes only); the allow-list was not appended",
+  "stepLabelFlips": "accepted; decimation kept as is; label sensitive to decimation phase",
+  "massRangeShifts": "accepted; value and range published together"
+ },
+ "blindAudit": {
+  "source": "audit/tmp/m979_blind/ (local, not tracked)",
+  "reproduced": {
+   "cycleBySpeed before": true,
+   "cycleBySpeed after": true,
+   "regenByZone before": true,
+   "regenByZone after": true,
+   "rest windows before/after": [
+    true,
+    true
+   ]
+  },
+  "checkedHere": "the comparisons above were made by script between the audit file and the payload before and after the splice",
+  "relayedByCoordinator": [
+   "eff, ci95, stepPp and ci95Days of the regeneration bars unchanged",
+   "stopgo_per_drive.csv differs only in method_hash",
+   "the 90-100 and 90-120 km/h shifts trace to 20260609_132041.csv (1049.95 A at 13:32:12.212)"
+  ]
+ },
+ "liveSplice": {
+  "tool": "tools/m979_splice.py",
+  "leavesChangedOutsideStamps": 1905,
+  "visibleTextAgainstBuildA": "identical in 50 tab / mode states",
+  "payloadAgainstBuildA": "the live file keeps fields that the scratch stage run does not write: seasonalCharts coverage, EngineStartsByType and CrawlStopGo fields added by later ingestion steps; the five evidenceLedger build times keep the live stamps",
+  "socBandsLinked": "stage run live, exit 0; only the script hash and times changed",
+  "cohort_arrays.json": "not touched: it does not use the frame loader"
+ },
+ "openStop": {
+  "status": "OPEN, needs a Director ruling; not spliced",
+  "leaves": [
+   {
+    "leaf": "exposureBasis/legacy/cycleBySpeed/0/rate",
+    "live": 27.0,
+    "rebuilt": 26.5
+   },
+   {
+    "leaf": "exposureBasis/legacy/cycleBySpeed/0/kwh",
+    "live": 340.1,
+    "rebuilt": 333.4
+   },
+   {
+    "leaf": "exposureBasis/legacy/cycleBySpeed/1/kwh",
+    "live": 1015.5,
+    "rebuilt": 1015.2
+   },
+   {
+    "leaf": "exposureBasis/legacy/cycleBySpeed/3/kwh",
+    "live": 242.5,
+    "rebuilt": 241.9
+   }
+  ],
+  "cause": "exposureBasis.legacy.cycleBySpeed is derived from cycleBySpeed (tools/exposure_basis_refresh.py). The trace before the build missed it, so it is not on the allow-list; these are values, not times or hashes, so the ruling on unlisted leaves does not cover them.",
+  "displayed": false,
+  "effect": "tests/synthetic/test_exposure_basis_refresh.py fails until the block is refreshed",
+  "fix": "python tools/exposure_basis_refresh.py, then rebuild the dashboard"
+ },
+ "textPins": "test_m810_methods_tab_view.js: seven pins renewed (Overview + Distribution + Methods in five modes, Charts, Thermal); the old pins were reproduced from the old dashboard first; the text differs in digits only"
+}

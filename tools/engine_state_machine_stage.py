@@ -30,7 +30,7 @@ def cache_key(dm, sdm):
     import ah_throughput as AH
     load = AH.raw_loader()
     files = [(f, hashlib.sha256(load(f) or b"").hexdigest()) for f in sorted(dm["file"])]
-    src = "".join(inspect.getsource(x) for x in (C._esm_grid, C._esm_classify, C._engine_state_machine, drc.fast_time, C._apply_speed_priority))
+    src = "".join(inspect.getsource(x) for x in (C._esm_grid, C._esm_classify, C._engine_state_machine, drc.fast_time, C._apply_speed_priority)) + drc.quarantine_key()  # M979: the frame loader quarantines out-of-range samples; its key is part of the cache key
     parts = {"files": files, "dates": sorted(zip(dm["file"], dm["date"].astype(str))), "regime": sorted((f, str(sdm.get(f))) for f in dm["file"]), "loaderMode": "frame_loader raw_only/ (pipeline)",
              "sourceSha256": hashlib.sha256(src.encode("utf-8")).hexdigest(), "esmCols": repr(sorted(C._ESM_COLS.items())), "esmStates": repr(C._ESM_STATES), "edges": repr(C._ESM_EDGES), "strictOff": True}
     return hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode("utf-8")).hexdigest()
