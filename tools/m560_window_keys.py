@@ -15,7 +15,8 @@ def read_frame(b):
     hdr = list(pd.read_csv(io.BytesIO(b), nrows=0).columns)
     if "time" not in hdr or MAXV not in hdr or MINV not in hdr:
         return None
-    return pd.read_csv(io.BytesIO(b), usecols=[c for c in ("time", MAXV, MINV, CUR) if c in hdr], low_memory=False)
+    from drive_raw_cache import quarantine_frame      # M979: same sample quarantine as the frame loader of _cell_spread_relaxation
+    return quarantine_frame(pd.read_csv(io.BytesIO(b), usecols=[c for c in ("time", MAXV, MINV, CUR) if c in hdr], low_memory=False))
 
 
 def build_grid(fr, fill_mm=3, fill_i=3):

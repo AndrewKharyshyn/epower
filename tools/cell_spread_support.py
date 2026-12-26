@@ -105,7 +105,8 @@ def support_class(n):
 
 
 def _src_hash():
-    return hashlib.sha256("".join(inspect.getsource(f) for f in (_series, build_pairs, _events, drive_stats)).encode()).hexdigest()[:16]
+    from drive_raw_cache import quarantine_key
+    return hashlib.sha256(("".join(inspect.getsource(f) for f in (_series, build_pairs, _events, drive_stats)) + quarantine_key()).encode()).hexdigest()[:16]  # M979: the frame loader quarantines out-of-range samples; its key is part of the cache key
 
 
 # ---------------------------------------------------------------- intervals

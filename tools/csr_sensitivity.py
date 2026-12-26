@@ -91,7 +91,8 @@ def half_category(h, mag):
 
 
 def _src_hash():
-    return hashlib.sha256("".join(inspect.getsource(f) for f in (onset_asym, pair_series, grid_from_pairs, native_magnitude, placebo_magnitudes, half_category, drive_record, W.build_grid, W.find_windows, W.read_frame)).encode()).hexdigest()[:16]
+    from drive_raw_cache import quarantine_key
+    return hashlib.sha256("".join(inspect.getsource(f) for f in (onset_asym, pair_series, grid_from_pairs, native_magnitude, placebo_magnitudes, half_category, drive_record, W.build_grid, W.find_windows, W.read_frame)).encode() + quarantine_key().encode()).hexdigest()[:16]  # M979: the frame loader quarantines out-of-range samples; its key is part of the cache key
 
 
 # ---------------------------------------------------------------- per-drive extraction

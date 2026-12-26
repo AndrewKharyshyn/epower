@@ -1,0 +1,101 @@
+{
+ "milestone": "M979",
+ "writtenBeforeBuildAt": "2026-12-26T17:25:47.025029+00:00",
+ "rule": "a changed leaf (control build against build A) that is not in analyses/M979_allow_leaves.txt.gz is a STOP; the list is not appended after the build",
+ "arraysBuild": {
+  "cycleBySpeed": "current / pack voltage without an own limit before the 1 s mean",
+  "batteryThermalCurve": "T1-T4 and T_intake: own limit only after the 15-row fill (fill-order effect)",
+  "batteryThermalMeta": "derived from batteryThermalCurve",
+  "sensorSummary": "T1-T4 fill-order effect",
+  "socVcmPoints": "soc_vcm 255 (one drive) fill-order effect",
+  "socVcmMapping": "derived from socVcmPoints",
+  "regenByZone": "current / pack voltage without an own limit before the 1 s mean",
+  "regenCaptureMeasured": "current / pack voltage without an own limit before the 1 s mean",
+  "regenCaptureMeasuredMassUncertainty": "current / pack voltage without an own limit before the 1 s mean",
+  "regenByTempMeasured": "current / pack voltage without an own limit before the 1 s mean; T1-T4 fill order",
+  "regenCaptureMeta": "derived from regenByZone / regenByTempMeasured",
+  "eolBaselines/s1Delta": "T1-T4 fill-order effect",
+  "eolBaselines/intakeBelowPackMedianC": "T_intake -100 fill-order effect",
+  "bufferImpulse": "current / pack voltage without an own limit before the 1 s mean",
+  "startEventReconcile": "derived from the start-event detectors",
+  "dissipationCensus": "current / pack voltage without an own limit before the 1 s mean",
+  "lowSpeedDissipation": "current / pack voltage without an own limit before the 1 s mean",
+  "mountainPattern": "current / pack voltage without an own limit before the 1 s mean",
+  "crawlStopGo": "current / pack voltage without an own limit before the 1 s mean; T1 107 C",
+  "accelDecelEnvelopes": "current / pack voltage without an own limit before the 1 s mean",
+  "engineStartContext": "current / pack voltage without an own limit before the 1 s mean",
+  "bufferDebtRecovery": "current / pack voltage without an own limit before the 1 s mean",
+  "drivingStateTaxonomy": "current / pack voltage without an own limit before the 1 s mean",
+  "departureArrival": "current / pack voltage without an own limit before the 1 s mean",
+  "engineStateMachine": "current / pack voltage without an own limit before the 1 s mean; T1 107 C",
+  "engineDwellSurvival": "current / pack voltage without an own limit before the 1 s mean; T1 107 C",
+  "handoffSequence": "current / pack voltage without an own limit before the 1 s mean",
+  "startEventChain": "joined start events; T1 107 C",
+  "cellSpreadRelaxation": "current; cell voltage 53 V",
+  "highSocRegen": "current / pack voltage without an own limit before the 1 s mean; T1 107 C",
+  "energyShifting": "current / pack voltage without an own limit before the 1 s mean"
+ },
+ "laterStages": {
+  "seasonalCharts/charts/CycleBySpeed/data": "cohort version of the same block",
+  "seasonalCharts/charts/RegenByZone/data": "cohort version of the same block",
+  "seasonalCharts/charts/RegenByTempMeasured/data": "cohort version of the same block",
+  "seasonalCharts/charts/RegenCaptureMeasured/data": "cohort version of the same block",
+  "seasonalCharts/charts/RegenCaptureMeasuredMassUncertainty/data": "cohort version of the same block",
+  "seasonalCharts/charts/BatteryThermalCurve/data": "cohort version of the same block",
+  "seasonalCharts/charts/BatteryThermalMeta/data": "cohort version of the same block",
+  "seasonalCharts/charts/SensorSummary/data": "cohort version of the same block",
+  "seasonalCharts/charts/HighSocRegen/data": "cohort version of the same block",
+  "seasonalCharts/charts/BufferDebtRecovery/data": "cohort version of the same block",
+  "seasonalCharts/charts/HandoffSequence/data": "cohort version of the same block",
+  "seasonalCharts/charts/EngineStartContext/data": "cohort version of the same block",
+  "seasonalCharts/charts/CellSpreadRelaxation/data": "cohort version of the same block",
+  "seasonalCharts/charts/DepartureArrival/data": "cohort version of the same block",
+  "seasonalCharts/charts/EnergyShifting/data": "cohort version of the same block",
+  "seasonalCharts/charts/EngineStateMachine/data": "cohort version of the same block",
+  "seasonalCharts/charts/AccelDecelEnvelopes/data": "cohort version of the same block",
+  "seasonalCharts/charts/CrawlStopGo/data": "cohort version of the same block",
+  "engineStateMachineRule": "same grid as engineStateMachine",
+  "temperatureProbeRanking": "T1-T4 fill-order effect",
+  "regenCaptureV2": "regen_v2 has no current limit",
+  "regenCaptureV2H": "same",
+  "regenSocStandardized": "same",
+  "regenDisplayV2": "same",
+  "regenDisplayV2Compiled": "same",
+  "regenNetEnergyV2": "same",
+  "cellSpreadRelaxationSensitivity": "companion of cellSpreadRelaxation (tools/m560_window_keys.py)",
+  "engineContextFields": "current (tools/engine_context_fields.py)"
+ },
+ "notListed": {
+  "proven or expected zero (a changed leaf here is a STOP)": {
+   "own limit applied to the raw sample before any fill or mean": [
+    "thermalConvergence",
+    "batteryVsAmbient",
+    "batteryTempRanges",
+    "belowAmbient",
+    "motorTemp",
+    "thermalStepResponse",
+    "eolBaselines/loaded",
+    "eolBaselines/resting",
+    "eolBaselines/gapP95Mv",
+    "socControlSurface",
+    "temperatureRecordComplete",
+    "cellSpreadSupport",
+    "steadySpreadRecords",
+    "batteryVsAmbientPeakConvention"
+   ],
+   "reads no channel with a quarantined sample in the 878 drives": [
+    "every other raw-backed block: speed, rpm, torque, boost, calculated load, coolant, oil, motor temperature and SoC have no loader sample that the table rejects"
+   ],
+   "block reads one drive without a quarantined sample": [
+    "nearLimiter (Jul14 D4)"
+   ]
+  }
+ },
+ "alsoAllowed": {
+  "stamps": "_artifactStamps of a listed key; hashes, times and code keys (provenance) of the rebuilt stages",
+  "newOrRemovedLeaves": "only under a listed prefix"
+ },
+ "nLeaves": 172087,
+ "leavesSha256": "5292c2784124ca9ac6ae76e430c9822cc13f8bdd913e48fe90527de5b1714be3",
+ "missingInPayload": []
+}
