@@ -1,6 +1,6 @@
 {
  "milestone": "M557",
- "mode": "--splice",
+ "mode": "--check",
  "graphSha256": "9bdc7a65254e8a4bd31fae7c8b92c7a305e60071e53d29419c9869a91818890a",
  "claimsSha256": "378cd0c5189f8916d1bf478abe141210b97707f84de5fda8e0f9b42fdd00fbd4",
  "graphProblems": [],
@@ -70,10 +70,8 @@
    "ledgerCheckLabel": "Same-algorithm re-implementation (coding-bug check only, not methodologically independent)",
    "currentValidationStatus": "confirmed",
    "rowValidationStatus": "confirmed",
-   "evidenceClass": "measured",
-   "wordingConflicts": [
-    "evidenceClass 'measured' on a derived quantity"
-   ],
+   "evidenceClass": "derived",
+   "wordingConflicts": [],
    "settledClass": "coding_check_only",
    "auditNotes": [],
    "preRegisteredClass": "coding_check_only",
@@ -126,10 +124,9 @@
    "ledgerCheckLabel": "Independent re-integration (M220, true trapezoidal on interpolated native timestamps)",
    "currentValidationStatus": "confirmed",
    "rowValidationStatus": "confirmed",
-   "evidenceClass": "measured",
+   "evidenceClass": "derived",
    "wordingConflicts": [
-    "the ledger text says 'independent' but the computed class is shared_raw_input",
-    "evidenceClass 'measured' on a derived quantity"
+    "the ledger text says 'independent' but the computed class is shared_raw_input"
    ],
    "settledClass": "shared_raw_input",
    "auditNotes": [],
@@ -182,10 +179,9 @@
    "ledgerCheckLabel": "Full 4-detector chain reconciliation (M221 startEventChain: buffer AND ramp AND handoff AND recovery)",
    "currentValidationStatus": "partially confirmed",
    "rowValidationStatus": "partially confirmed",
-   "evidenceClass": "measured",
+   "evidenceClass": "derived",
    "wordingConflicts": [
-    "the ledger text says 'independent' but the computed class is circular",
-    "evidenceClass 'measured' on a derived quantity"
+    "the ledger text says 'independent' but the computed class is circular"
    ],
    "settledClass": "circular",
    "auditNotes": [],
@@ -1070,7 +1066,6 @@
   "external_reference": 0
  },
  "conflictClaims": [
-  "E1",
   "E2",
   "E3"
  ],

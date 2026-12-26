@@ -97210,7 +97210,7 @@
   "rows": [
    {
     "topic": "Energy throughput (gross discharge/charge, GTC/FCE)",
-    "evidenceClass": "measured",
+    "evidenceClass": "derived",
     "sourceKey": "energyUncertaintyMC",
     "primary": {
      "label": "Released gross throughput (energy_mc_precompute, nominal 1500ms tolerance)",
@@ -97245,7 +97245,7 @@
    },
    {
     "topic": "Engine-start discharge-impulse buffer event",
-    "evidenceClass": "measured",
+    "evidenceClass": "derived",
     "sourceKey": "startEventChain",
     "primary": {
      "label": "Buffer discharge-impulse detector (bufferImpulse, M116)",
@@ -100608,7 +100608,7 @@
      "ambientByDrive": "b7cd841048d4aa67f94ce6d282bc18a3"
     },
     "inputFileMd5": {
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "raw_temperature_triplets.csv": "93c29ea3c0a085d9eab1510b9bde394f",
      "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c"
     }
@@ -100628,7 +100628,7 @@
      "ambientByDrive": "b7cd841048d4aa67f94ce6d282bc18a3"
     },
     "inputFileMd5": {
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "raw_temperature_triplets.csv": "93c29ea3c0a085d9eab1510b9bde394f",
      "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c"
     }
@@ -100794,6 +100794,22 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {
+       "ambientByDrive": "b7cd841048d4aa67f94ce6d282bc18a3"
+      },
+      "inputFileMd5": {
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+       "raw_temperature_triplets.csv": "93c29ea3c0a085d9eab1510b9bde394f",
+       "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c"
+      }
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "dependencies": {
@@ -101771,7 +101787,7 @@
     "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d"
     }
    },
    "computationStatus": "computed",
@@ -101787,7 +101803,7 @@
     "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d"
     }
    },
    "stampLineage": [
@@ -101917,6 +101933,18 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+      }
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
@@ -102344,7 +102372,7 @@
      "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     }
    },
@@ -102364,7 +102392,7 @@
      "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     },
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -102581,6 +102609,24 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
+       "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
+       "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+       "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
+      },
+      "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+      "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "dependencies": {
@@ -102606,7 +102652,7 @@
      "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     }
    },
@@ -102626,7 +102672,7 @@
      "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     },
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -102843,6 +102889,24 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
+       "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
+       "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+       "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
+      },
+      "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+      "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "dependencies": {
@@ -102868,7 +102932,7 @@
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M540_spec.md": "bf4bcf97ee4c45dfe959581055c3edcc",
      "analyses/M542_spec.md": "5660edc33d93163b44bc21bc3d57a5ea",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_rule.py": "1dcc972202d63e7a68e19a1e944074f4"
     }
    },
@@ -102888,7 +102952,7 @@
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M540_spec.md": "bf4bcf97ee4c45dfe959581055c3edcc",
      "analyses/M542_spec.md": "5660edc33d93163b44bc21bc3d57a5ea",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_rule.py": "1dcc972202d63e7a68e19a1e944074f4"
     },
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -103139,6 +103203,24 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
+       "analyses/M540_spec.md": "bf4bcf97ee4c45dfe959581055c3edcc",
+       "analyses/M542_spec.md": "5660edc33d93163b44bc21bc3d57a5ea",
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+       "tools/engine_on_rule.py": "1dcc972202d63e7a68e19a1e944074f4"
+      },
+      "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+      "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages engine_on_rule ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "dependencies": {
@@ -103419,7 +103501,7 @@
     "configSectionHashes": {},
     "inputFileMd5": {
      "analyses/M546_spec.md": "fd090200e6c3306cf2ea9e76ae014b56",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d"
     }
    },
    "computationStatus": "computed",
@@ -103436,7 +103518,7 @@
     "configSectionHashes": {},
     "inputFileMd5": {
      "analyses/M546_spec.md": "fd090200e6c3306cf2ea9e76ae014b56",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d"
     },
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
     "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages engine_state_machine_rule ran OK; raw_manifest.json corpusHash of this run"
@@ -103604,6 +103686,21 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "analyses/M546_spec.md": "fd090200e6c3306cf2ea9e76ae014b56",
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+      },
+      "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+      "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages engine_state_machine_rule ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "dependencies": {
@@ -104526,7 +104623,7 @@
      "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     }
    },
@@ -104546,7 +104643,7 @@
      "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     },
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -104763,6 +104860,24 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
+       "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
+       "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+       "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
+      },
+      "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+      "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "dependencies": {
@@ -105604,7 +105719,7 @@
     "configSectionHashes": {},
     "inputFileMd5": {
      "powerfade_density.csv": "8fc060d634320e09e0bf8ac5c0c051b6",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d"
     }
    },
    "computationStatus": "computed",
@@ -105621,7 +105736,7 @@
     "configSectionHashes": {},
     "inputFileMd5": {
      "powerfade_density.csv": "8fc060d634320e09e0bf8ac5c0c051b6",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d"
     },
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
     "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages powerfade_temperature_specs ran OK; raw_manifest.json corpusHash of this run"
@@ -105774,6 +105889,21 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "powerfade_density.csv": "8fc060d634320e09e0bf8ac5c0c051b6",
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+      },
+      "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+      "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages powerfade_temperature_specs ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "dependencies": {
@@ -107206,7 +107336,7 @@
     },
     "inputFileMd5": {
      "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d"
     }
    },
    "computationStatus": "computed",
@@ -107230,7 +107360,7 @@
     },
     "inputFileMd5": {
      "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d"
     },
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
     "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages compute_seasonal,refresh_master_seasonal,refresh_raw_seasonal ran OK; raw_manifest.json corpusHash of this run"
@@ -107416,6 +107546,24 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {
+       "ambientByDrive": "b7cd841048d4aa67f94ce6d282bc18a3",
+       "socLevelWeighting": "d1cf7d0b4b60f1ee2b7c906b75b36418"
+      },
+      "inputFileMd5": {
+       "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c",
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7"
+      },
+      "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+      "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages compute_seasonal,refresh_master_seasonal,refresh_raw_seasonal ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
@@ -108079,7 +108227,7 @@
      "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     }
    },
@@ -108099,7 +108247,7 @@
      "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     },
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -108316,6 +108464,24 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
+       "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
+       "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+       "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
+      },
+      "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+      "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "dependencies": {
@@ -108341,7 +108507,7 @@
      "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     }
    },
@@ -108361,7 +108527,7 @@
      "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
      "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+     "seasonal_drive_master.csv": "24a790684b04179c9300912a70e3966d",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     },
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -108578,6 +108744,24 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-22T09:40:41.969878+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_blocks_sidecar.json": "50777217c9ef1fd3e9c4e8c2d3a68d5b",
+       "engine_on_rule_sidecar.csv": "2751f388c3d933fe4c00d8c8148aab93",
+       "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
+       "seasonal_drive_master.csv": "b5a872880dfcd48481f25565850da0e7",
+       "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
+      },
+      "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
+      "rawIdentitySource": "ingest run 2026-12-21T23:19:11.676039+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M975",
+     "supersededAt": "2026-12-26T10:11:46.924623+00:00",
+     "reason": "M975: input file changed only in column pack_spread_max_c of the drives listed in analyses/M975_result.json; no producer of this block reads that column, so the block is not recomputed and its content is unchanged"
     }
    ],
    "dependencies": {
@@ -176417,10 +176601,8 @@
     "ledgerCheckLabel": "Same-algorithm re-implementation (coding-bug check only, not methodologically independent)",
     "currentValidationStatus": "confirmed",
     "rowValidationStatus": "confirmed",
-    "evidenceClass": "measured",
-    "wordingConflicts": [
-     "evidenceClass 'measured' on a derived quantity"
-    ],
+    "evidenceClass": "derived",
+    "wordingConflicts": [],
     "settledClass": "coding_check_only",
     "auditNotes": [],
     "preRegisteredClass": "coding_check_only",
@@ -176473,10 +176655,9 @@
     "ledgerCheckLabel": "Independent re-integration (M220, true trapezoidal on interpolated native timestamps)",
     "currentValidationStatus": "confirmed",
     "rowValidationStatus": "confirmed",
-    "evidenceClass": "measured",
+    "evidenceClass": "derived",
     "wordingConflicts": [
-     "the ledger text says 'independent' but the computed class is shared_raw_input",
-     "evidenceClass 'measured' on a derived quantity"
+     "the ledger text says 'independent' but the computed class is shared_raw_input"
     ],
     "settledClass": "shared_raw_input",
     "auditNotes": [],
@@ -176529,10 +176710,9 @@
     "ledgerCheckLabel": "Full 4-detector chain reconciliation (M221 startEventChain: buffer AND ramp AND handoff AND recovery)",
     "currentValidationStatus": "partially confirmed",
     "rowValidationStatus": "partially confirmed",
-    "evidenceClass": "measured",
+    "evidenceClass": "derived",
     "wordingConflicts": [
-     "the ledger text says 'independent' but the computed class is circular",
-     "evidenceClass 'measured' on a derived quantity"
+     "the ledger text says 'independent' but the computed class is circular"
     ],
     "settledClass": "circular",
     "auditNotes": [],
@@ -177416,7 +177596,6 @@
    "decision_rule": 1
   },
   "conflictClaims": [
-   "E1",
    "E2",
    "E3"
   ],
