@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M976 (2026-12-26): Records: each row shows the better-supported value
+
+**Rationale.** Owner decision 2026-12-26: review every record and show the correct one, hiding nothing. Rule in analyses/M976_spec.md, set after seeing the data.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director rule review, blind audit and narrow re-audit (analyses/M976_audit.json), Director decision (revise, applied). Semantic gate 0 failed. Full local test list and release check left to CI (owner decision 2026-12-26).
+
+**Delta.** 43 Records rows reviewed: 29 kept, 7 better-supported, 7 relabelled; no row removed, former value in the note. Pack mean 46 to 45.75 C; discharge power 73.3 to 71.1 kW; engine + regen charge 213 to 209 A; acceleration +0.52 to +0.42 g and braking -0.53 to -0.55 g; 130+ km/h run 19.2 to 18.0 s; cell spread p95 159 to 43.0 mV; single sample 173 to 95 mV. M924/M969 'beside' layout superseded for headlines.
+
+**Limits.** The rule is post hoc (spec Rev 2 changed it once after the audit, for slow temperature channels; the 30 s limit is a choice). Sampled extrema, no interval. Braking and acceleration differ from the review's expectation. Not for article use without sign-off.
+
+**Files.** `tools/records_support.py`, `compute_summary_arrays.py`, `records_disclosure.py`, `tools/power_peak_temp.py`, `tools/delta_report.py`, `tools/ingest_stages.json`, `xtrail_summary.jsx`, `summary_arrays.json`, `xtrail_dashboard.html`.
+
+
 ## M975 (2026-12-26): Follow-ups: cold-start distance interval code, ledger evidence class, seasonal pack-spread column
 
 **Rationale.** Three follow-ups (analyses/M975_spec.md Rev 1): an interval of a different estimator than its point, a computed quantity labelled measured, and millivolts falling back into a temperature column.

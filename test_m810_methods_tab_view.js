@@ -1,4 +1,5 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
+// M976: pins re-pinned (records support rule (analyses/M976_spec.md)); old pins reproduced from the origin/main build.
 // M975: pins re-pinned (evidence-ledger class and seasonal spread column (analyses/M975_spec.md)); old pins reproduced from the origin/main build.
 // M974: pins re-pinned (M969 steady-current paragraph now renders); old pins reproduced from the origin/main build.
 // M973: pins re-pinned (cold-start callout wording (analyses/M973_spec.md)); old pins reproduced from the origin/main build.
@@ -44,9 +45,9 @@ const PIN_COMBINED = {
 const PIN_OTHER = {
  "charts": "ba7acd07bc20d84add97796afbe609f3bc88e385594fada4e6b5bb72887a07f6",
  "fuel": "80fb10c6a1ae95ab61338ad626a71e812af07bed8f4b556c49cd6f83314e43b4",
- "highway vs city": "5b2456de4ff17dd33dd71c114a5468deddcf94fc49e274b71e44ecda4b814606",
- "thermal": "686f74d4dd951fc5b5e4a8e1b445f7e746f9d6b5830ad97f29bff65db1627a0e",
- "records": "8330c29d2f82039a8b2f666864131c449a318d98c0f83afc36fd54d4206a0d7a",
+ "highway vs city": "e119daad124ce0c14877224a6d3a9cf6830aae5e566b862ea8fb130c47266250",
+ "thermal": "206ba58f1934623fe15726da8ef0a2cdebc31814a8183402bfcb9093032fc050",
+ "records": "bb6a41dcaff9493265f00697991c3d6325b06d739a3ec7fafcb6f2296764d7ff",
  "health": "1812613a74c2fde2ee7899495ba72f489ff32a7cb233fcfff56f01db1f782b81",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };

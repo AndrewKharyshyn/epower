@@ -146,10 +146,9 @@ def build_records(dm, res):
         idx = file_to_idx.get(w['file'])
         drive = _day_label(dm, idx) if idx is not None else None
         ctx = _ctx(dm, idx, ('class', 'trip', 'pack')) if idx is not None else ''
-        why = ('Coldest single pack probe in the dataset (row-wise min over sensors '
-               '1-4, mirroring the M32 true-maximum convention). Marks the coldest '
-               'state the cells have been observed in \u2014 the starting point for '
-               'internal resistance and available power at a cold start.')
+        why = ('Coldest single pack-probe reading in the dataset (minimum over sensors '
+               '1-4). A probe reading, not a cell temperature. Internal resistance '
+               'and available power at a cold start depend on the pack temperature.')
         rec = {'metric': 'Battery temp min', 'value': f"{w['pack_min']:.0f}\u00b0C",
                'drive': drive or ''}
         rec['note'] = f"{why} Set on: {ctx}." if ctx else why

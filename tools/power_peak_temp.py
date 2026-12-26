@@ -391,9 +391,10 @@ def splice(res, recs, kw_x, A, ac_x, dis_x):
     # M568: the officialDisclosureCorrelation notes are regenerated from the generator's own helpers with the discharge-peak entry of the corpus-peak drive
     import compute_summary_arrays as CSA
     dmx = pd.read_csv("drive_master.csv", low_memory=False)
-    pkf = dmx.loc[dmx["peak_discharge_kw"].idxmax(), "file"]
     odc = A2["officialDisclosureCorrelation"]
-    odc["power"]["note"] = CSA._od_power_note(odc["power"], dict(block["dischargePeak"][pkf], file=pkf))
+    pkf = next(dmx.at[i, "file"] for i in dmx["peak_discharge_kw"].sort_values(ascending=False).index if CSA._day_label(dmx, i) == odc["power"]["measuredPeakDrive"])      # M976: the drive the block names (records_support may have set a better-supported one)
+    if abs(block["dischargePeak"][pkf]["kw"] - odc["power"]["measuredPeakKw"]) < 0.051:      # same sample; otherwise the note of records_support stays
+        odc["power"]["note"] = CSA._od_power_note(odc["power"], dict(block["dischargePeak"][pkf], file=pkf))
     odc["rows"][1]["note"] = CSA._od_power_row_note(odc["power"])
     odc["rows"][1]["verdict"] = "not_comparable"        # Director final ruling (M568): no pulse duration is stated, so the observed peak and the disclosed figure are not directly comparable; the generator sets the same value
     assert {k: v for k, v in A["officialDisclosureCorrelation"].items() if k not in ("power", "rows")} == {k: v for k, v in odc.items() if k not in ("power", "rows")}

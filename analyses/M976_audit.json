@@ -1,0 +1,5 @@
+{"milestone":"M976","blind":true,"agrees":true,
+ "reproduced":{"dischargeKw":71.117,"engineRegenA":208.95,"packMeanMaxC":45.75,"accelG":0.425,"brakeG":0.552,"chargeKw":80.45,"batteryTempMinC":-7,"batteryTempMaxC":51,"hvCoolantMaxC":47,"motorMaxC":100,"oilMaxC":105,"engineCoolantMaxC":102,"battIntakeMaxC":36,"battIntakeMinC":9},
+ "firstPass":"reproduced all values under Rev 1; found that the 3 s test cannot pass for one temperature sensor read about every 10 s",
+ "reAudit":"Rev 2 slow-channel rule: -7 C (Dec01) and 45.75 C agree; no maximum changes",
+ "concerns":["Power and acceleration extremes are sampled values with no interval","-36 readings in two oil/coolant channels and a constant -40 fuel-rail channel look like sentinel codes (none is a Records row)"]}

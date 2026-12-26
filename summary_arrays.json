@@ -10571,19 +10571,28 @@
   },
   {
    "metric": "Battery temp (pack mean)",
-   "value": "46°C",
-   "drive": "Aug16 D4",
-   "note": "Highest 4-sensor mean -- the bulk-cell temperature, never above the hottest-probe figure. This is the number that drives Arrhenius calendar aging, not the probe max. Set on: urban · 10.8 km / 13 min · peak 111 km/h · engine on 53% of drive.",
+   "value": "45.75°C",
+   "drive": "Jul20 D3",
+   "note": "Highest mean of the four pack probes, each read within 3 s of the others (870 drives on 163 days). Estimated from app-reported probe channels; not a cell temperature. Runner-up on another day: 45.5°C (Jul18 D5). Former value, kept as context: 46°C (Aug16 D4): it averages the probes present at that moment, so one probe can set it. A sampled maximum: it carries counts, not an interval. Set on: mixed-highway · 43.3 km / 44 min · peak 123 km/h · engine on 59% of drive.",
+   "label": "Battery temp (pack mean, all four probes)",
+   "former": {
+    "value": "46°C",
+    "drive": "Aug16 D4",
+    "note": "Highest mean of the pack probes present at that moment (up to four), never above the hottest-probe figure. This is the number that drives Arrhenius calendar aging, not the probe max. Set on: urban · 10.8 km / 13 min · peak 111 km/h · engine on 53% of drive."
+   },
+   "support": {
+    "rule": "R2",
+    "label": "support rule set 2026-12-26 after seeing the data",
+    "nEligible": 870,
+    "eligibilityRule": "all four pack probes are read within 3 s of each other (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win"
+   },
    "disclosure": {
-    "eligibilityRule": "sanity cap: T_pack_mean_max <= 80 C (physical-plausibility bound on pack-mean temperature)",
-    "column": "T_pack_mean_max",
-    "cap": 80,
-    "nNonNull": 871,
+    "eligibilityRule": "all four pack probes are read within 3 s of each other (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win",
     "excludedByCap": 0,
-    "keptExtremum": 46.0,
+    "nEligible": 870,
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
-     "20260816_171638.csv"
+     "20260720_165307.csv"
     ]
    }
   },
@@ -10735,19 +10744,27 @@
   },
   {
    "metric": "Peak discharge power",
-   "value": "73.3 kW",
-   "drive": "Jun19 D1",
-   "note": "Peak power delivered by the buffer (I·V at the pack terminals). The traction-motor demand the pack alone had to cover at that instant, over and above whatever the generator was supplying. Set on: highway · peak 135 km/h · engine on 60% of drive.",
+   "value": "71.1 kW",
+   "drive": "Oct01 D8",
+   "note": "Highest power delivered by the buffer in one sample, calculated from the logged current and voltage (203 A and 350 V read 0.06 s apart). The voltage must be read within 0.25 s of the current. Holder by that limit: 0.10 s 71.1 kW (Oct01 D8); 0.20 s 71.1 kW (Oct01 D8); 0.30 s 71.1 kW (Oct01 D8); 0.35 s 73.3 kW (Jun19 D1). Runner-up on another day: 70.5 kW (Jun25 D4). Former value, kept as context: 73.3 kW (Jun19 D1): its voltage was read 0.31 s away from the current, so it returns at the 0.35 s limit. It is not a rated limit. A sampled maximum: it carries counts, not an interval. Set on: urban · peak 136 km/h · engine on 26% of drive.",
+   "former": {
+    "value": "73.3 kW",
+    "drive": "Jun19 D1",
+    "note": "Peak power delivered by the buffer (I·V at the pack terminals). The traction-motor demand the pack alone had to cover at that instant, over and above whatever the generator was supplying. Set on: highway · peak 135 km/h · engine on 60% of drive."
+   },
+   "support": {
+    "rule": "R2",
+    "label": "support rule set 2026-12-26 after seeing the data",
+    "nEligible": 861,
+    "eligibilityRule": "the voltage is read within 0.25 s of the current (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win"
+   },
    "disclosure": {
-    "eligibilityRule": "sanity cap: peak_discharge_kw <= 150 kW (physical-plausibility bound on discharge power)",
-    "column": "peak_discharge_kw",
-    "cap": 150,
-    "nNonNull": 864,
+    "eligibilityRule": "the voltage is read within 0.25 s of the current (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win",
     "excludedByCap": 0,
-    "keptExtremum": 73.3,
+    "nEligible": 861,
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
-     "20260619_122407.csv"
+     "2026-10-01_19-58-38.csv"
     ]
    }
   },
@@ -10755,7 +10772,7 @@
    "metric": "Peak charge power",
    "value": "80.5 kW",
    "drive": "Jun19 D3",
-   "note": "Peak power absorbed by the buffer. Bounds how much generator surplus plus regen the pack absorbed at once in these logs -- an observed maximum, not a rated acceptance limit. Set on: highway · peak 124 km/h · engine on 71% of drive.",
+   "note": "Highest power absorbed by the buffer in one sample, calculated from the logged current and voltage (213 A and 378 V read 0.23 s apart). The voltage must be read within 0.25 s of the current. Holder by that limit: 0.10 s 79.4 kW (Oct14 D2); 0.20 s 79.8 kW (Jul26 D2); 0.30 s 80.5 kW (Jun19 D3); 0.35 s 80.5 kW (Jun19 D3). Runner-up on another day: 79.8 kW (Jul26 D2). An observed maximum, not a rated acceptance limit. A sampled maximum: it carries counts, not an interval. Set on: highway · peak 124 km/h · engine on 71% of drive.",
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
     "excludedByCap": 0,
@@ -10767,15 +10784,27 @@
   },
   {
    "metric": "Peak dual-channel charge (engine + regen)",
-   "value": "213 A (42.6C)",
-   "drive": "Jun19 D3",
-   "note": "Highest current with the engine charging while the motor is simultaneously regenerating -- the two charge paths summing into one pack. The highest observed in these logs. Set on: highway · peak 124 km/h · engine peak 4585 rpm.",
+   "value": "209 A (41.8C)",
+   "drive": "Oct17 D5",
+   "note": "Highest charge current with the engine above 400 rpm and the motor torque below -15 Nm in the readings on both sides of the current reading, each within 3 s (787 drives have such a sample). Runner-up on another day: 208 A (Jul26 D2). With both sides within 1 s: 208 A (Jul26 D2). The lead over 208 A is under 1 A and depends on the 3 s limit. Former value, kept as context: 213 A (42.6C) (Jun19 D3): the readings on its two sides do not both show this state. A sampled maximum: it carries counts, not an interval. Set on: highway · peak 129 km/h · engine peak 4595 rpm.",
+   "former": {
+    "value": "213 A (42.6C)",
+    "drive": "Jun19 D3",
+    "note": "Highest current with the engine charging while the motor is simultaneously regenerating -- the two charge paths summing into one pack. The highest observed in these logs. Set on: highway · peak 124 km/h · engine peak 4585 rpm."
+   },
+   "support": {
+    "rule": "R2",
+    "label": "support rule set 2026-12-26 after seeing the data",
+    "nEligible": 787,
+    "eligibilityRule": "the state holds in the readings on both sides, each within 3 s (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win"
+   },
    "disclosure": {
-    "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
+    "eligibilityRule": "the state holds in the readings on both sides, each within 3 s (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win",
     "excludedByCap": 0,
+    "nEligible": 787,
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
-     "20260619_190927.csv"
+     "2026-10-17_16-05-39.csv"
     ]
    }
   },
@@ -10810,8 +10839,9 @@
   {
    "metric": "Peak motor torque",
    "value": "+330 Nm",
-   "drive": "Jul05 D2",
-   "note": "Highest commanded traction torque. The single front motor is the only path to the wheels, so this is the peak commanded (target) torque of that motor, not one axle's share; it is not a measured shaft torque or a verified output ceiling. Set on: urban · peak 100 km/h · 10.5 km / 23 min.",
+   "drive": "Jul05 D2 / Sep19 D8",
+   "note": "Highest commanded traction torque. The single front motor is the only path to the wheels, so this is the peak commanded (target) torque of that motor, not one axle's share; it is not a measured shaft torque or a verified output ceiling. The same value was also logged on Sep19 D8. Set on: urban · peak 100 km/h · 10.5 km / 23 min.",
+   "label": "Peak motor torque (target)",
    "disclosure": {
     "eligibilityRule": "no whole-drive cap: samples of target-torque channel outside the plausible range are quarantined at the source as out-of-range samples, one sample at a time (sample_bounds.py, M939); the drive stays in the record",
     "column": "target_torque_max",
@@ -10837,6 +10867,7 @@
     },
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
+     "2026-09-19_17-42-40.csv",
      "20260705_122016.csv"
     ]
    }
@@ -10914,8 +10945,9 @@
   {
    "metric": "Peak boost",
    "value": "1.56 bar",
-   "drive": "Jul20 D6",
-   "note": "Highest turbocharger boost from the dedicated channel. Marks the generator being driven at its high-power operating point, typically during high-speed buffer recharge legs (M41 reframing). Set on: urban · peak 112 km/h · engine peak 4591 rpm.",
+   "drive": "Jul20 D6 / Sep13 D10",
+   "note": "Highest calculated boost. The logger app derives this channel from manifold pressure; it is not a separate sensor (M976). Marks the generator being driven at its high-power operating point, typically during high-speed buffer recharge legs (M41 reframing). The same value was also logged on Sep13 D10. On Sep13 D10 the pressure channel was at its ceiling, so the boost there is at least this value. Set on: urban · peak 112 km/h · engine peak 4591 rpm.",
+   "label": "Peak boost (app-calculated)",
    "disclosure": {
     "eligibilityRule": "no whole-drive cap: samples of boost pressure outside the plausible range are quarantined at the source as out-of-range samples, one sample at a time (sample_bounds.py, M939); the drive stays in the record",
     "column": "boost_max",
@@ -10941,6 +10973,7 @@
     },
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
+     "2026-09-13_19-45-44.csv",
      "20260720_204835.csv"
     ]
    }
@@ -10949,7 +10982,9 @@
    "metric": "Peak intake manifold pressure",
    "value": "255 kPa abs",
    "drive": "Sep13 D10",
-   "note": "Highest absolute manifold pressure -- an independent sensor corroborating the boost channel above (subtract ~100 kPa ambient for the gauge-boost equivalent). The PID is one byte and 255 kPa is its ceiling, so a value at 255 may be clipped: read it as at least this high. Set on: mixed-highway · peak 110 km/h · engine peak 4591 rpm.",
+   "note": "Highest absolute manifold pressure (subtract ~100 kPa ambient for the gauge-boost equivalent). The boost channel above is calculated from it. The PID is one byte and 255 kPa is its ceiling, so a value at 255 may be clipped: read it as at least this high. Set on: mixed-highway · peak 110 km/h · engine peak 4591 rpm.",
+   "label": "Peak intake manifold pressure",
+   "displayValue": "at least 255 kPa abs",
    "disclosure": {
     "eligibilityRule": "no whole-drive cap: samples of manifold absolute pressure outside the plausible range are quarantined at the source as out-of-range samples, one sample at a time (sample_bounds.py, M939); the drive stays in the record",
     "column": "map_kpa_max",
@@ -10986,12 +11021,25 @@
   },
   {
    "metric": "Peak acceleration",
-   "value": "+0.52g / -0.53g",
+   "value": "+0.42g / -0.55g",
    "drive": "May31 D2 / Aug20 D1",
-   "note": "Hardest longitudinal acceleration / braking events (derived from the speed trace, so smoothed relative to a true accelerometer). The braking extreme is the regen channel's demand side.",
+   "note": "Strongest qualifying mean acceleration and braking over 1.0 to 2.5 s, calculated from the logged speed. The window needs at least 3 readings with 3 different speeds and no reversal; 720 of 878 drives have such a window (acceleration 706, braking 700). Acceleration: 17 to 38 km/h in 1.4 s, 19 readings of the OBD speed channel. Braking: 48 to 15 km/h in 1.7 s, 3 readings of the OBD speed channel. Runners-up on another day: +0.32g (Jun09 D4) and -0.53g (Aug21 D4). -0.61g (Jun27 D4, 52 to 21 km/h in 1.4 s) is left out: its window holds only 2 readings. Former value, kept as context: +0.52g / -0.53g (May31 D2 / Aug20 D1): single readings of the app-calculated acceleration channel. Sampled extrema: they carry counts, not an interval.",
+   "label": "Peak acceleration / braking (mean over 1.0 to 2.5 s)",
+   "former": {
+    "value": "+0.52g / -0.53g",
+    "drive": "May31 D2 / Aug20 D1",
+    "note": "Hardest longitudinal acceleration / braking events (derived from the speed trace, so smoothed relative to a true accelerometer). The braking extreme is the regen channel's demand side."
+   },
+   "support": {
+    "rule": "R3",
+    "label": "support rule set 2026-12-26 after seeing the data",
+    "nEligible": 705,
+    "eligibilityRule": "mean speed change over 1.0 to 2.5 s with at least 3 readings, 3 different speeds and no reversal (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win"
+   },
    "disclosure": {
-    "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
+    "eligibilityRule": "mean speed change over 1.0 to 2.5 s with at least 3 readings, 3 different speeds and no reversal (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win",
     "excludedByCap": 0,
+    "nEligible": 705,
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
      "20260531_200637.csv",
@@ -11157,20 +11205,6 @@
    }
   },
   {
-   "metric": "Highest net battery draw",
-   "value": "46.1 kWh/100km",
-   "drive": "Dec05 D12",
-   "note": "Highest net depletion per 100 km (uncorrected basis). On short trips this is dominated by where the drive happened to end in the buffer, which is why net draw was retired as the headline efficiency metric in favour of gross throughput (M35). Set on: urban · 0.3 km / 3 min · 10 km/h moving avg.",
-   "disclosure": {
-    "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
-    "excludedByCap": 0,
-    "winnerValidity": "canonical_clean",
-    "winnerFiles": [
-     "2026-12-05_16-59-26.csv"
-    ]
-   }
-  },
-  {
    "metric": "Highest net battery draw (drives of at least 1 km)",
    "value": "28.0 kWh/100km",
    "drive": "Dec12 D3",
@@ -11274,6 +11308,21 @@
    }
   },
   {
+   "metric": "Highest net battery draw",
+   "value": "46.1 kWh/100km",
+   "drive": "Dec05 D12",
+   "note": "Highest net depletion per 100 km (uncorrected basis). On short trips this is dominated by where the drive happened to end in the buffer, which is why net draw was retired as the headline efficiency metric in favour of gross throughput (M35). Set on: urban · 0.3 km / 3 min · 10 km/h moving avg.",
+   "label": "Highest net battery draw, no distance minimum (context: this drive is below the 1 km minimum)",
+   "disclosure": {
+    "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
+    "excludedByCap": 0,
+    "winnerValidity": "canonical_clean",
+    "winnerFiles": [
+     "2026-12-05_16-59-26.csv"
+    ]
+   }
+  },
+  {
    "metric": "Maximum SoC",
    "value": "88.0%",
    "drive": "Jul19 D1",
@@ -11318,7 +11367,7 @@
    "metric": "Deepest 80-120 km/h engine-on discharge share",
    "value": "79% of band",
    "drive": "Oct16 D1",
-   "note": "Largest share of time in the 80-120 km/h band spent net-discharging with the engine running. M41 reframing: a control-strategy observable (SoC steering toward the ~62% setpoint, generator load-point quantization, transient power blending), not generator saturation -- calc engine load during these seconds averages ~38% (p95 ~43%), and the sustained-saturation gate (load>85%, Id>30 A, >=5 s) fires 0 s corpus-wide. Gated to drives with >=120 s of band time (M14). Set on: urban · 44.7 km / 74 min · engine on 41% of drive.",
+   "note": "Largest share of time in the 80-120 km/h band spent net-discharging with the engine running. M41 reframing: a control-strategy observable (SoC steering toward the ~62% setpoint, generator load-point quantization, transient power blending), not generator saturation -- calc engine load during these seconds averages ~38% (p95 ~43%), and the sustained-saturation gate (load>85%, Id>30 A, >=5 s) fires 0 s corpus-wide. Gated to drives with >=120 s of band time (M14). The holder depends on the minimum time in the band: 120 s 79.4% (Oct16 D1); 180 s 67.7% (Jul13 D4); 240 s 63.6% (May31 D1). Set on: urban · 44.7 km / 74 min · engine on 41% of drive.",
    "disclosure": {
     "eligibilityRule": "sanity cap: soc_band <= 100 % (physical-plausibility bound on engine-on discharge band share)",
     "column": "soc_band",
@@ -11335,13 +11384,25 @@
   },
   {
    "metric": "Longest contiguous 130+ km/h discharge run",
-   "value": "19.2 s",
+   "value": "18.0 s",
    "drive": "Jul14 D4",
-   "note": "Longest contiguous run of net discharge above 130 km/h, taken from the per-drive run column (capped timeline steps are summed across log gaps, so a gap does not break a run and the value can overstate it). An observed run maximum: not a limit set by the SoC floor and not evidence that the SoC floor forced a speed compromise. Cumulative exposure is a separate row below. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%.",
+   "note": "Longest unbroken run at 130 km/h or more with the engine above 400 rpm and the battery discharging at every reading, no interval longer than 2.5 s. Runner-up on another day: 15.6 s (Jul26 D2). Former value, kept as context: 19.2 s (Jul14 D4): a capped timeline that sums time steps across log gaps. An observed run, not a limit set by the SoC floor. A sampled maximum: it carries counts, not an interval. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%.",
+   "label": "Longest contiguous 130+ km/h engine-on discharge run",
+   "former": {
+    "value": "19.2 s",
+    "drive": "Jul14 D4",
+    "note": "Longest contiguous run of net discharge above 130 km/h, taken from the per-drive run column (capped timeline steps are summed across log gaps, so a gap does not break a run and the value can overstate it). An observed run maximum: not a limit set by the SoC floor and not evidence that the SoC floor forced a speed compromise. Cumulative exposure is a separate row below. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%."
+   },
+   "support": {
+    "rule": "R4",
+    "label": "support rule set 2026-12-26 after seeing the data",
+    "nEligible": 858,
+    "eligibilityRule": "the declared minimum of the statistic is met (20 loaded pairs, 1 km, 120 s) (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win"
+   },
    "disclosure": {
-    "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
+    "eligibilityRule": "the declared minimum of the statistic is met (20 loaded pairs, 1 km, 120 s) (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win",
     "excludedByCap": 0,
-    "minSupport": "contiguous run of net discharge above 130 km/h from the per-drive run column; capped timeline steps are summed across log gaps (gaps are not broken), so it can overstate a run; 0 s reported as unavailable",
+    "nEligible": 858,
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
      "20260714_123712.csv"
@@ -11352,7 +11413,8 @@
    "metric": "Cumulative 130+ km/h discharge exposure (single drive)",
    "value": "143 s",
    "drive": "Jul26 D2",
-   "note": "Largest total time in one drive spent in net discharge above 130 km/h, added up across separate stretches (cumulative exposure, not a continuous run). Read beside the contiguous-run row above. Set on: highway · peak 157 km/h · SoC 59.0-80.0%.",
+   "note": "Largest total time in one drive spent in net discharge at 130 km/h or more with the engine on, added up across separate stretches (cumulative exposure, not a continuous run). Read beside the contiguous-run row above. Set on: highway · peak 157 km/h · SoC 59.0-80.0%.",
+   "label": "Cumulative 130+ km/h engine-on discharge exposure (single drive)",
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
     "excludedByCap": 0,
@@ -11365,29 +11427,55 @@
   },
   {
    "metric": "Cell spread under load (per-drive p95)",
-   "value": "159 mV",
-   "drive": "Dec02 D1",
-   "note": "Highest per-drive 95th percentile of the max-min cell-voltage spread over a drive's loaded pairs, computed with no minimum number of pairs; the sentence below the table gives the number of loaded pairs behind the value and the ranking with a declared minimum. A high value can come from polarization, a temperature difference across the pack, timing skew between asynchronously polled readings or a cell-to-cell difference in state of charge or resistance; this row does not identify which. Set on: urban · peak 48 km/h · pack mean 1°C.",
+   "value": "43.0 mV",
+   "drive": "Nov28 D8",
+   "note": "Highest per-drive 95th percentile of the max-min cell-voltage spread over a drive's loaded pairs, among the 631 drives with at least 20 loaded pairs (51 pairs in this drive). A minimum of 50 pairs gives the same drive. Runner-up on another day: 42.8 mV (Nov22 D10). The difference is below the resolution of the readings, so the lead is not resolved. Former value, kept as context: 159 mV (Dec02 D1): a 95th percentile of only 3 loaded pairs. The cause of a high value is not identified. A sampled maximum: it carries counts, not an interval. Set on: urban · peak 86 km/h · pack mean 14°C.",
+   "label": "Cell spread under load (per-drive p95, at least 20 loaded pairs)",
+   "former": {
+    "value": "159 mV",
+    "drive": "Dec02 D1",
+    "note": "Highest per-drive 95th percentile of the max-min cell-voltage spread over a drive's loaded pairs, computed with no minimum number of pairs; the sentence below the table gives the number of loaded pairs behind the value and the ranking with a declared minimum. A high value can come from polarization, a temperature difference across the pack, timing skew between asynchronously polled readings or a cell-to-cell difference in state of charge or resistance; this row does not identify which. Set on: urban · peak 48 km/h · pack mean 1°C."
+   },
+   "support": {
+    "rule": "R4",
+    "label": "support rule set 2026-12-26 after seeing the data",
+    "nEligible": 631,
+    "eligibilityRule": "the declared minimum of the statistic is met (20 loaded pairs, 1 km, 120 s) (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win"
+   },
    "disclosure": {
-    "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
+    "eligibilityRule": "the declared minimum of the statistic is met (20 loaded pairs, 1 km, 120 s) (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win",
     "excludedByCap": 0,
+    "nEligible": 631,
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
-     "2026-12-02_07-40-12.csv"
+     "2026-11-28_15-25-13.csv"
     ]
    }
   },
   {
    "metric": "Cell spread under load (single-sample)",
-   "value": "173 mV",
-   "drive": "Dec02 D1",
-   "note": "Highest single max-min cell-voltage spread among loaded pairs: one paired sample at one moment, so a transient at a current step is one possible reading. Shown beside the per-drive p95 row; neither row is identified here as the preferred statistic, and the sentence below the table states how many loaded pairs stand behind each value. Set on: urban · peak 48 km/h · pack mean 1°C.",
+   "value": "95 mV",
+   "drive": "Nov26 D13",
+   "note": "Highest single max-min cell-voltage spread at steady current, among the 272 drives with at least 20 steady-current pairs (141 in this drive). Runner-up on another day: 90 mV (Jul25 D4). Former value, kept as context: 173 mV (Dec02 D1): taken without the steady-current condition. The cause of a high value is not identified. A sampled maximum: it carries counts, not an interval. Set on: urban · peak 142 km/h · pack mean 33°C.",
+   "label": "Cell spread under load (single sample, steady-current pairs)",
+   "former": {
+    "value": "173 mV",
+    "drive": "Dec02 D1",
+    "note": "Highest single max-min cell-voltage spread among loaded pairs: one paired sample at one moment, so a transient at a current step is one possible reading. Shown beside the per-drive p95 row; neither row is identified here as the preferred statistic, and the sentence below the table states how many loaded pairs stand behind each value. Set on: urban · peak 48 km/h · pack mean 1°C."
+   },
+   "support": {
+    "rule": "R2",
+    "label": "support rule set 2026-12-26 after seeing the data",
+    "nEligible": 272,
+    "eligibilityRule": "the pair is taken at steady current, in a drive with at least 20 such pairs (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win"
+   },
    "disclosure": {
-    "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
+    "eligibilityRule": "the pair is taken at steady current, in a drive with at least 20 such pairs (support rule set 2026-12-26 after seeing the data); a canonically invalid drive cannot win",
     "excludedByCap": 0,
+    "nEligible": 272,
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
-     "2026-12-02_07-40-12.csv"
+     "2026-11-26_20-08-10.csv"
     ]
    }
   },
@@ -11409,7 +11497,8 @@
    "metric": "Highest key-on standstill draw",
    "value": "2.84 kW",
    "drive": "Aug30 D4",
-   "note": "Largest stationary hotel load (climate + electronics) with the car on and not moving. Sets the upper bound on the parasitic term that inflates any per-km figure computed on a stop-heavy drive. Set on: highway · 82.6 km / 55 min · pack mean 40°C.",
+   "note": "Highest per-drive median battery draw (climate and electronics) with the car on, standing still and the engine off, in drives with at least 10 such samples. Single readings can be higher. Set on: highway · 82.6 km / 55 min · pack mean 40°C.",
+   "label": "Highest typical standstill draw in one drive (median, engine off)",
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
     "excludedByCap": 0,
@@ -11423,7 +11512,9 @@
    "metric": "Most stationary",
    "value": "71% stopped",
    "drive": "Dec12 D11",
-   "note": "Highest share of drive time at zero speed (drives >0.5 km only, so parked diagnostic logs are excluded). The worst-case congestion duty cycle in the corpus. Set on: urban · 2.0 km / 19 min · 22 km/h moving avg.",
+   "note": "Highest share of drive time below 3 km/h (drives >0.5 km only, so parked diagnostic logs are excluded). The worst-case congestion duty cycle in the corpus. Among drives of at least 5 km the holder is Dec02 D1 (46%). Set on: urban · 2.0 km / 19 min · 22 km/h moving avg.",
+   "label": "Most stationary (below 3 km/h)",
+   "displayValue": "71% of the time",
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
     "excludedByCap": 0,
@@ -11438,7 +11529,7 @@
    "metric": "Battery temp min",
    "value": "-7°C",
    "drive": "Dec01 D1",
-   "note": "Coldest single pack probe in the dataset (row-wise min over sensors 1-4, mirroring the M32 true-maximum convention). Marks the coldest state the cells have been observed in — the starting point for internal resistance and available power at a cold start. Set on: urban · 2.4 km / 13 min · pack mean -6°C.",
+   "note": "Coldest single pack-probe reading in the dataset (minimum over sensors 1-4). A probe reading, not a cell temperature. Internal resistance and available power at a cold start depend on the pack temperature. Set on: urban · 2.4 km / 13 min · pack mean -6°C.",
    "sensor": 3,
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
@@ -17488,12 +17579,12 @@
   "power": {
    "officialKw": 66.0,
    "officialConditionSoc": 80,
-   "measuredPeakKw": 73.3,
-   "measuredPeakDrive": "Jun19 D1",
+   "measuredPeakKw": 71.1,
+   "measuredPeakDrive": "Oct01 D8",
    "motorRatedKw": 150,
    "motorRatedNm": 330,
    "bufferedChannelDeficitKw": 84.0,
-   "note": "Single-sample peak battery discharge (73.3 kW, Jun19 D1; a reconstructed I x V sample) exceeds the 66.0 kW figure, which the OEM material discloses at 80 % SoC; no pulse duration is stated, so the two are not directly comparable, and this study does not explain the exceedance. The nearest logged Sensor-1 probe reading was 39 C, co-timed (within 1 s): the T1 sample is 0.167 s after the peak sample. The motor's rated output (150 kW) exceeds the disclosed battery figure by 84.0 kW (difference of rated figures, losses not included); the split of such demand between battery and generator cannot be resolved from the BMS shunt alone (see energyPath)."
+   "note": "Single-sample peak battery discharge (71.1 kW, Oct01 D8; a reconstructed I x V sample) exceeds the 66.0 kW figure, which the OEM material discloses at 80 % SoC; no pulse duration is stated, so the two are not directly comparable, and this study does not explain the exceedance. The nearest logged Sensor-1 probe reading was 34 C, nearby (within 3 s): the T1 sample is 1.484 s after the peak sample. The motor's rated output (150 kW) exceeds the disclosed battery figure by 84.0 kW (difference of rated figures, losses not included); the split of such demand between battery and generator cannot be resolved from the BMS shunt alone (see energyPath)."
   },
   "resistance": {
    "officialNewMohm": 210.0,
@@ -17581,7 +17672,7 @@
    {
     "parameter": "Power",
     "official": "66.0 kW @ 80% SoC",
-    "ours": "73.3 kW peak (Jun19 D1)",
+    "ours": "71.1 kW peak (Oct01 D8)",
     "verdict": "not_comparable",
     "note": "Single-sample peak exceeds the disclosed figure; the disclosure states no pulse duration, so the two are not directly comparable. The motor's rated output (150 kW) exceeds the disclosed figure (difference of rated figures)."
    },
@@ -109197,6 +109288,28 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-12-25T21:47:08.429568+00:00"
+  },
+  "recordsSupport": {
+   "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2026-12-26T11:53:33.360305+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+    "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db"
+   },
+   "computationStatus": "computed",
+   "computationStatusNote": "M976: computed by tools/records_support.py from the raw bytes and the M923 / M924 / M925 / M969 blocks; also sets the Records rows and the peak-power leaves of officialDisclosureCorrelation; not M299-reproducible.",
+   "includedInReleaseAt": "2026-12-26T11:53:33.360305+00:00",
+   "inputBasis": {
+    "nDrives": 878,
+    "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   },
+   "computedAt": "2026-12-26T11:53:33.360305+00:00"
   }
  },
  "allYearModel": {
@@ -767043,5 +767156,1805 @@
    "engine off is the RPM <= 400 proxy; assumed class masses; descriptive and unadjusted"
   ],
   "refresh": "recomputed at every ingestion by the stage regen_net_energy (needs regen_v2)"
+ },
+ "recordsSupport": {
+  "_provenance": "GENERATED by tools/records_support.py (M976, spec analyses/M976_spec.md Rev 2). Do not hand-edit.",
+  "schemaVersion": 1,
+  "label": "support rule set 2026-12-26 after seeing the data",
+  "postHoc": true,
+  "basis": "app-reported channels; power is calculated from logged current and voltage; raw/ = sha256-verified originals (M366); master columns unchanged",
+  "inputs": {
+   "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+   "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db"
+  },
+  "rule": {
+   "neighbourS": 3.0,
+   "relativeMargin": 0.05,
+   "unitMargin": 1.0,
+   "voltageGapS": 0.25,
+   "voltageGapSensitivityS": [
+    0.1,
+    0.2,
+    0.3,
+    0.35
+   ],
+   "stateSideS": 3.0,
+   "stateSideSensitivityS": 1.0,
+   "engineRpmAbove": 400.0,
+   "torqueBelowNm": -15.0,
+   "accelWindowS": [
+    1.0,
+    2.5
+   ],
+   "accelMinReadings": 3,
+   "accelMinSpeeds": 3,
+   "slowTemperatureGapS": 30.0,
+   "slowTemperatureNote": "Rev 2, set after the first audit; the 30 s limit is a choice, not derived from the data",
+   "text": {
+    "R1": "a neighbouring reading within 3 s or another calendar day within 5 % (1 unit for temperature and SoC); a temperature reading with no other reading of its channel within 3 s uses the previous or next one within 30 s",
+    "R2": "the second channel supports the value at that moment (voltage within 0.25 s; engine and braking state in the readings on both sides within 3 s; all four probes within 3 s; steady current for one cell-spread sample)",
+    "R3": "mean speed change over 1.0 to 2.5 s with at least 3 readings, 3 different speeds and no reversal",
+    "R4": "the declared minimum of the statistic is met (20 loaded pairs, 1 km, 120 s)"
+   }
+  },
+  "population": {
+   "nDrives": 878,
+   "nCanonicalClean": 876,
+   "preselection": "none: every drive is a candidate"
+  },
+  "nRows": 43,
+  "counts": {
+   "kept": 29,
+   "better-supported value": 7,
+   "relabelled": 7
+  },
+  "rows": [
+   {
+    "metric": "Battery temp max",
+    "decision": "kept",
+    "value": "51°C",
+    "drive": "Jul20 D3",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 51.0,
+     "file": "20260720_165307.csv",
+     "drive": "Jul20 D3",
+     "day": "2026-07-20",
+     "clock": "17:19:23.260",
+     "supportedBy": [
+      "neighbouring reading",
+      "another day"
+     ],
+     "channel": "T1max"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 50.0,
+     "file": "20260718_163414.csv",
+     "drive": "Jul18 D5",
+     "day": "2026-07-18",
+     "clock": "17:20:43.693",
+     "margin": 1.0
+    },
+    "nDrives": 869,
+    "nDays": 163
+   },
+   {
+    "metric": "Battery temp (pack mean)",
+    "decision": "better-supported value",
+    "value": "45.75°C",
+    "drive": "Jul20 D3",
+    "former": {
+     "value": "46°C",
+     "drive": "Aug16 D4"
+    },
+    "changedFields": [
+     "value",
+     "drive"
+    ],
+    "rule": "R2",
+    "shown": {
+     "file": "20260720_165307.csv",
+     "drive": "Jul20 D3",
+     "day": "2026-07-20",
+     "value": 45.75,
+     "clock": "17:19:23.260"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "nDrives": 870,
+    "nDays": 163,
+    "source": "temperatureRecordComplete.record.primary",
+    "runnerUpOtherDay": {
+     "file": "20260718_163414.csv",
+     "drive": "Jul18 D5",
+     "day": "2026-07-18",
+     "value": 45.5,
+     "margin": 0.25
+    }
+   },
+   {
+    "metric": "Engine coolant peak",
+    "decision": "kept",
+    "value": "102°C",
+    "drive": "Jul21 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 102.0,
+     "file": "20260721_114246.csv",
+     "drive": "Jul21 D1",
+     "day": "2026-07-21",
+     "clock": "12:03:23.933",
+     "supportedBy": [
+      "another day"
+     ],
+     "channel": "engCoolant"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 101.0,
+     "file": "20260720_204835.csv",
+     "drive": "Jul20 D6",
+     "day": "2026-07-20",
+     "clock": "21:14:40.488",
+     "margin": 1.0
+    },
+    "nDrives": 869,
+    "nDays": 164
+   },
+   {
+    "metric": "HV coolant peak",
+    "decision": "kept",
+    "value": "47°C",
+    "drive": "Aug06 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 47.0,
+     "file": "20260806_155444.csv",
+     "drive": "Aug06 D1",
+     "day": "2026-08-06",
+     "clock": "16:15:01.383",
+     "supportedBy": [
+      "neighbouring reading",
+      "another day"
+     ],
+     "channel": "hvCoolant"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 46.0,
+     "file": "20260627_144929.csv",
+     "drive": "Jun27 D5",
+     "day": "2026-06-27",
+     "clock": "14:50:16.362",
+     "margin": 1.0
+    },
+    "nDrives": 870,
+    "nDays": 164
+   },
+   {
+    "metric": "Traction motor temperature",
+    "decision": "kept",
+    "value": "100°C",
+    "drive": "Jun27 D7",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 100.0,
+     "file": "20260627_175120.csv",
+     "drive": "Jun27 D7",
+     "day": "2026-06-27",
+     "clock": "18:40:58.860",
+     "supportedBy": [
+      "neighbouring reading"
+     ],
+     "channel": "motor"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 98.0,
+     "file": "20260830_155318.csv",
+     "drive": "Aug30 D4",
+     "day": "2026-08-30",
+     "clock": "16:43:39.432",
+     "margin": 2.0
+    },
+    "nDrives": 841,
+    "nDays": 159
+   },
+   {
+    "metric": "Oil temperature peak",
+    "decision": "kept",
+    "value": "105°C",
+    "drive": "Aug08 D4",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 105.0,
+     "file": "20260808_160215.csv",
+     "drive": "Aug08 D4",
+     "day": "2026-08-08",
+     "clock": "16:48:23.731",
+     "supportedBy": [
+      "neighbouring reading"
+     ],
+     "channel": "oil"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 103.0,
+     "file": "20260726_141738.csv",
+     "drive": "Jul26 D2",
+     "day": "2026-07-26",
+     "clock": "15:27:12.812",
+     "margin": 2.0
+    },
+    "nDrives": 866,
+    "nDays": 163
+   },
+   {
+    "metric": "Battery intake air temperature max",
+    "decision": "kept",
+    "value": "36.0°C",
+    "drive": "Aug22 D4",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 36.0,
+     "file": "20260822_173539.csv",
+     "drive": "Aug22 D4",
+     "day": "2026-08-22",
+     "clock": "17:36:01.583",
+     "supportedBy": [
+      "previous or next reading within 30 s",
+      "another day"
+     ],
+     "channel": "intakeMax"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 35.0,
+     "file": "20260621_212214.csv",
+     "drive": "Jun21 D4",
+     "day": "2026-06-21",
+     "clock": "21:22:33.405",
+     "margin": 1.0
+    },
+    "nDrives": 269,
+    "nDays": 66
+   },
+   {
+    "metric": "Peak discharge current",
+    "decision": "kept",
+    "value": "205 A (41.0C)",
+    "drive": "Jun27 D4",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 205.1,
+     "file": "20260627_114435.csv",
+     "drive": "Jun27 D4",
+     "day": "2026-06-27",
+     "clock": "12:07:30.584",
+     "supportedBy": [
+      "another day"
+     ],
+     "channel": "Idis"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 204.7,
+     "file": "20260625_212737.csv",
+     "drive": "Jun25 D4",
+     "day": "2026-06-25",
+     "clock": "21:38:58.767",
+     "margin": 0.4
+    },
+    "nDrives": 865,
+    "nDays": 162
+   },
+   {
+    "metric": "Peak charge current",
+    "decision": "kept",
+    "value": "213 A (42.6C)",
+    "drive": "Jun19 D3",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 213.0,
+     "file": "20260619_190927.csv",
+     "drive": "Jun19 D3",
+     "day": "2026-06-19",
+     "clock": "19:46:18.298",
+     "supportedBy": [
+      "another day"
+     ],
+     "channel": "Ichg"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 211.1,
+     "file": "20260726_141738.csv",
+     "drive": "Jul26 D2",
+     "day": "2026-07-26",
+     "clock": "14:57:47.243",
+     "margin": 1.9
+    },
+    "nDrives": 865,
+    "nDays": 162
+   },
+   {
+    "metric": "Peak discharge power",
+    "decision": "better-supported value",
+    "value": "71.1 kW",
+    "drive": "Oct01 D8",
+    "former": {
+     "value": "73.3 kW",
+     "drive": "Jun19 D1"
+    },
+    "changedFields": [
+     "value",
+     "drive"
+    ],
+    "rule": "R2",
+    "shown": {
+     "value": 71.117,
+     "file": "2026-10-01_19-58-38.csv",
+     "drive": "Oct01 D8",
+     "day": "2026-10-01",
+     "clock": "20:23:26.936",
+     "currentA": 203.0,
+     "voltageV": 350.33,
+     "gapS": 0.06
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 70.493,
+     "file": "20260625_212737.csv",
+     "drive": "Jun25 D4",
+     "day": "2026-06-25",
+     "clock": "21:38:58.767",
+     "margin": 0.624
+    },
+    "nDrives": 861,
+    "nDays": 161,
+    "byGapLimitS": {
+     "0.10": {
+      "value": 71.117,
+      "file": "2026-10-01_19-58-38.csv",
+      "drive": "Oct01 D8",
+      "day": "2026-10-01",
+      "clock": "20:23:26.936",
+      "currentA": 203.0,
+      "voltageV": 350.33,
+      "gapS": 0.06
+     },
+     "0.20": {
+      "value": 71.117,
+      "file": "2026-10-01_19-58-38.csv",
+      "drive": "Oct01 D8",
+      "day": "2026-10-01",
+      "clock": "20:23:26.936",
+      "currentA": 203.0,
+      "voltageV": 350.33,
+      "gapS": 0.06
+     },
+     "0.30": {
+      "value": 71.117,
+      "file": "2026-10-01_19-58-38.csv",
+      "drive": "Oct01 D8",
+      "day": "2026-10-01",
+      "clock": "20:23:26.936",
+      "currentA": 203.0,
+      "voltageV": 350.33,
+      "gapS": 0.06
+     },
+     "0.35": {
+      "value": 73.346,
+      "file": "20260619_122407.csv",
+      "drive": "Jun19 D1",
+      "day": "2026-06-19",
+      "clock": "16:05:15.818",
+      "currentA": 200.25,
+      "voltageV": 366.27,
+      "gapS": 0.313
+     }
+    },
+    "formerPairing": {
+     "value": 73.346,
+     "file": "20260619_122407.csv",
+     "drive": "Jun19 D1",
+     "day": "2026-06-19",
+     "clock": "16:05:15.818",
+     "currentA": 200.25,
+     "voltageV": 366.27,
+     "gapS": 0.313
+    },
+    "formerReturnsAtS": 0.35
+   },
+   {
+    "metric": "Peak charge power",
+    "decision": "kept",
+    "value": "80.5 kW",
+    "drive": "Jun19 D3",
+    "former": null,
+    "changedFields": [],
+    "rule": "R2",
+    "shown": {
+     "value": 80.45,
+     "file": "20260619_190927.csv",
+     "drive": "Jun19 D3",
+     "day": "2026-06-19",
+     "clock": "19:46:18.298",
+     "currentA": -213.0,
+     "voltageV": 377.7,
+     "gapS": 0.227
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 79.834,
+     "file": "20260726_141738.csv",
+     "drive": "Jul26 D2",
+     "day": "2026-07-26",
+     "clock": "14:57:47.243",
+     "margin": 0.616
+    },
+    "nDrives": 862,
+    "nDays": 161,
+    "byGapLimitS": {
+     "0.10": {
+      "value": 79.368,
+      "file": "2026-10-14_09-29-12.csv",
+      "drive": "Oct14 D2",
+      "day": "2026-10-14",
+      "clock": "10:32:30.743",
+      "currentA": -205.75,
+      "voltageV": 385.75,
+      "gapS": 0.06
+     },
+     "0.20": {
+      "value": 79.834,
+      "file": "20260726_141738.csv",
+      "drive": "Jul26 D2",
+      "day": "2026-07-26",
+      "clock": "14:57:47.243",
+      "currentA": -211.1,
+      "voltageV": 378.18,
+      "gapS": 0.131
+     },
+     "0.30": {
+      "value": 80.45,
+      "file": "20260619_190927.csv",
+      "drive": "Jun19 D3",
+      "day": "2026-06-19",
+      "clock": "19:46:18.298",
+      "currentA": -213.0,
+      "voltageV": 377.7,
+      "gapS": 0.227
+     },
+     "0.35": {
+      "value": 80.45,
+      "file": "20260619_190927.csv",
+      "drive": "Jun19 D3",
+      "day": "2026-06-19",
+      "clock": "19:46:18.298",
+      "currentA": -213.0,
+      "voltageV": 377.7,
+      "gapS": 0.227
+     }
+    },
+    "formerPairing": {
+     "value": 80.45,
+     "file": "20260619_190927.csv",
+     "drive": "Jun19 D3",
+     "day": "2026-06-19",
+     "clock": "19:46:18.298",
+     "currentA": -213.0,
+     "voltageV": 377.7,
+     "gapS": 0.227
+    },
+    "formerReturnsAtS": 0.25
+   },
+   {
+    "metric": "Peak dual-channel charge (engine + regen)",
+    "decision": "better-supported value",
+    "value": "209 A (41.8C)",
+    "drive": "Oct17 D5",
+    "former": {
+     "value": "213 A (42.6C)",
+     "drive": "Jun19 D3"
+    },
+    "changedFields": [
+     "value",
+     "drive"
+    ],
+    "rule": "R2",
+    "shown": {
+     "value": 209.0,
+     "file": "2026-10-17_16-05-39.csv",
+     "drive": "Oct17 D5",
+     "day": "2026-10-17",
+     "clock": "17:48:43.504"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 208.1,
+     "file": "20260726_141738.csv",
+     "drive": "Jul26 D2",
+     "day": "2026-07-26",
+     "clock": "15:07:04.628",
+     "margin": 0.8
+    },
+    "nDrives": 787,
+    "nDays": 161,
+    "at1s": {
+     "shown": {
+      "value": 208.1,
+      "file": "20260726_141738.csv",
+      "drive": "Jul26 D2",
+      "day": "2026-07-26",
+      "clock": "15:07:04.628"
+     },
+     "nDrives": 586
+    }
+   },
+   {
+    "metric": "Peak pure-regen charge (engine off)",
+    "decision": "kept",
+    "value": "200 A (40.0C)",
+    "drive": "Jul26 D2",
+    "former": null,
+    "changedFields": [],
+    "rule": "R2",
+    "shown": {
+     "value": 200.0,
+     "file": "20260726_141738.csv",
+     "drive": "Jul26 D2",
+     "day": "2026-07-26",
+     "clock": "15:27:09.609"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 197.7,
+     "file": "20260814_213416.csv",
+     "drive": "Aug14 D6",
+     "day": "2026-08-14",
+     "clock": "21:54:47.528",
+     "margin": 2.3
+    },
+    "nDrives": 843,
+    "nDays": 161,
+    "at1s": {
+     "shown": {
+      "value": 200.0,
+      "file": "20260726_141738.csv",
+      "drive": "Jul26 D2",
+      "day": "2026-07-26",
+      "clock": "15:27:09.609"
+     },
+     "nDrives": 632
+    }
+   },
+   {
+    "metric": "Peak charge current, engine on",
+    "decision": "kept",
+    "value": "213 A (42.6C)",
+    "drive": "Jun19 D3",
+    "former": null,
+    "changedFields": [],
+    "rule": "R2",
+    "shown": {
+     "value": 213.0,
+     "file": "20260619_190927.csv",
+     "drive": "Jun19 D3",
+     "day": "2026-06-19",
+     "clock": "19:46:18.298"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 211.1,
+     "file": "20260726_141738.csv",
+     "drive": "Jul26 D2",
+     "day": "2026-07-26",
+     "clock": "14:57:47.243",
+     "margin": 1.9
+    },
+    "nDrives": 806,
+    "nDays": 161,
+    "at1s": {
+     "shown": {
+      "value": 213.0,
+      "file": "20260619_190927.csv",
+      "drive": "Jun19 D3",
+      "day": "2026-06-19",
+      "clock": "19:46:18.298"
+     },
+     "nDrives": 799
+    }
+   },
+   {
+    "metric": "Peak motor torque",
+    "decision": "relabelled",
+    "value": "+330 Nm",
+    "drive": "Jul05 D2 / Sep19 D8",
+    "former": null,
+    "changedFields": [
+     "drive"
+    ],
+    "rule": "R1",
+    "shown": {
+     "value": 330.0,
+     "file": "20260705_122016.csv",
+     "drive": "Jul05 D2",
+     "day": "2026-07-05",
+     "clock": "12:39:14.571",
+     "supportedBy": [
+      "neighbouring reading",
+      "another day"
+     ],
+     "channel": "torque"
+    },
+    "ties": [
+     "Sep19 D8"
+    ],
+    "tieFiles": [
+     "2026-09-19_17-42-40.csv"
+    ],
+    "runnerUpOtherDay": {
+     "value": 330.0,
+     "file": "2026-09-19_17-42-40.csv",
+     "drive": "Sep19 D8",
+     "day": "2026-09-19",
+     "clock": "17:53:53.205",
+     "margin": 0.0
+    },
+    "nDrives": 870,
+    "nDays": 164
+   },
+   {
+    "metric": "Peak engine load",
+    "decision": "kept",
+    "value": "216.5%",
+    "drive": "Nov26 D13",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 216.5,
+     "file": "2026-11-26_20-08-10.csv",
+     "drive": "Nov26 D13",
+     "day": "2026-11-26",
+     "clock": "20:45:25.597",
+     "supportedBy": [
+      "another day"
+     ],
+     "channel": "load"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 211.0,
+     "file": "2026-09-13_19-45-44.csv",
+     "drive": "Sep13 D10",
+     "day": "2026-09-13",
+     "clock": "20:11:55.449",
+     "margin": 5.5
+    },
+    "nDrives": 866,
+    "nDays": 162
+   },
+   {
+    "metric": "Max engine speed",
+    "decision": "kept",
+    "value": "4634 rpm",
+    "drive": "Jun10 D2",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 4634.0,
+     "file": "20260610_105454.csv",
+     "drive": "Jun10 D2",
+     "day": "2026-06-10",
+     "clock": "11:15:12.079",
+     "supportedBy": [
+      "neighbouring reading",
+      "another day"
+     ],
+     "channel": "rpm"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 4621.0,
+     "file": "20260726_141738.csv",
+     "drive": "Jul26 D2",
+     "day": "2026-07-26",
+     "clock": "15:26:53.052",
+     "margin": 13.0
+    },
+    "nDrives": 876,
+    "nDays": 165
+   },
+   {
+    "metric": "Peak boost",
+    "decision": "relabelled",
+    "value": "1.56 bar",
+    "drive": "Jul20 D6 / Sep13 D10",
+    "former": null,
+    "changedFields": [
+     "drive"
+    ],
+    "rule": "R1",
+    "shown": {
+     "value": 1.56,
+     "file": "20260720_204835.csv",
+     "drive": "Jul20 D6",
+     "day": "2026-07-20",
+     "clock": "21:03:54.027",
+     "supportedBy": [
+      "another day"
+     ],
+     "channel": "boost"
+    },
+    "ties": [
+     "Sep13 D10"
+    ],
+    "tieFiles": [
+     "2026-09-13_19-45-44.csv"
+    ],
+    "runnerUpOtherDay": {
+     "value": 1.56,
+     "file": "2026-09-13_19-45-44.csv",
+     "drive": "Sep13 D10",
+     "day": "2026-09-13",
+     "clock": "20:11:55.328",
+     "margin": 0.0
+    },
+    "nDrives": 820,
+    "nDays": 150
+   },
+   {
+    "metric": "Peak intake manifold pressure",
+    "decision": "relabelled",
+    "value": "at least 255 kPa abs",
+    "drive": "Sep13 D10",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 255.0,
+     "file": "2026-09-13_19-45-44.csv",
+     "drive": "Sep13 D10",
+     "day": "2026-09-13",
+     "clock": "20:11:55.328",
+     "supportedBy": [
+      "neighbouring reading",
+      "another day"
+     ],
+     "channel": "map"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 254.0,
+     "file": "2026-10-17_16-05-39.csv",
+     "drive": "Oct17 D5",
+     "day": "2026-10-17",
+     "clock": "17:17:51.953",
+     "margin": 1.0
+    },
+    "nDrives": 820,
+    "nDays": 150
+   },
+   {
+    "metric": "Peak acceleration",
+    "decision": "better-supported value",
+    "value": "+0.42g / -0.55g",
+    "drive": "May31 D2 / Aug20 D1",
+    "former": {
+     "value": "+0.52g / -0.53g",
+     "drive": "May31 D2 / Aug20 D1"
+    },
+    "changedFields": [
+     "value"
+    ],
+    "rule": "R3",
+    "shown": null,
+    "acceleration": {
+     "shown": {
+      "value": 0.425,
+      "file": "20260531_200637.csv",
+      "drive": "May31 D2",
+      "day": "2026-05-31",
+      "clock": "20:18:39.040",
+      "durS": 1.4,
+      "v0": 17.0,
+      "v1": 38.0,
+      "nReadings": 19,
+      "nSpeeds": 19,
+      "channel": "speed_obd",
+      "byChannel": {
+       "speed_obd": 0.425,
+       "speed": 0.206
+      }
+     },
+     "ties": [],
+     "tieFiles": [],
+     "runnerUpOtherDay": {
+      "value": 0.319,
+      "file": "20260609_223056.csv",
+      "drive": "Jun09 D4",
+      "day": "2026-06-09",
+      "clock": "22:58:30.712",
+      "margin": 0.106
+     },
+     "nDrives": 705,
+     "nDays": 156,
+     "withTwoReadings": {
+      "value": 0.425,
+      "file": "20260531_200637.csv",
+      "drive": "May31 D2",
+      "day": "2026-05-31",
+      "clock": "20:18:39.040",
+      "durS": 1.4,
+      "v0": 17.0,
+      "v1": 38.0,
+      "nReadings": 19,
+      "nSpeeds": 19,
+      "channel": "speed_obd"
+     }
+    },
+    "braking": {
+     "shown": {
+      "value": -0.552,
+      "file": "20260820_105758.csv",
+      "drive": "Aug20 D1",
+      "day": "2026-08-20",
+      "clock": "11:51:23.378",
+      "durS": 1.692,
+      "v0": 48.0,
+      "v1": 15.0,
+      "nReadings": 3,
+      "nSpeeds": 3,
+      "channel": "speed_obd",
+      "byChannel": {
+       "speed_obd": -0.552
+      }
+     },
+     "ties": [],
+     "tieFiles": [],
+     "runnerUpOtherDay": {
+      "value": -0.528,
+      "file": "20260821_225137.csv",
+      "drive": "Aug21 D4",
+      "day": "2026-08-21",
+      "clock": "23:01:49.469",
+      "margin": 0.024
+     },
+     "nDrives": 699,
+     "nDays": 154,
+     "withTwoReadings": {
+      "value": -0.61,
+      "file": "20260627_114435.csv",
+      "drive": "Jun27 D4",
+      "day": "2026-06-27",
+      "clock": "12:30:22.284",
+      "durS": 1.439,
+      "v0": 52.0,
+      "v1": 21.0,
+      "nReadings": 2,
+      "nSpeeds": 2,
+      "channel": "speed_obd"
+     }
+    },
+    "nDrives": 705,
+    "nDays": 156,
+    "windowDrives": {
+     "either": 720,
+     "acceleration": 706,
+     "braking": 700,
+     "of": 878
+    }
+   },
+   {
+    "metric": "Max speed",
+    "decision": "kept",
+    "value": "170 km/h",
+    "drive": "Jul14 D4",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 170.0,
+     "file": "20260714_123712.csv",
+     "drive": "Jul14 D4",
+     "day": "2026-07-14",
+     "clock": "12:43:15.567",
+     "supportedBy": [
+      "neighbouring reading",
+      "another day"
+     ],
+     "channel": "speed"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 166.0,
+     "file": "20260830_155318.csv",
+     "drive": "Aug30 D4",
+     "day": "2026-08-30",
+     "clock": "16:43:14.321",
+     "margin": 4.0
+    },
+    "nDrives": 876,
+    "nDays": 165
+   },
+   {
+    "metric": "Highest moving-average speed",
+    "decision": "kept",
+    "value": "105.6 km/h",
+    "drive": "Jun27 D5",
+    "former": null,
+    "changedFields": [],
+    "rule": "R4",
+    "shown": {
+     "value": 105.6,
+     "file": "20260627_144929.csv",
+     "drive": "Jun27 D5",
+     "day": "2026-06-27"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 101.7,
+     "file": "20260619_180138.csv",
+     "drive": "Jun19 D2",
+     "day": "2026-06-19",
+     "margin": 3.9
+    },
+    "nDrives": 801,
+    "nDays": 164,
+    "byFloor": {
+     "column": "distance_km",
+     "rows": [
+      {
+       "floor": 1,
+       "op": ">=",
+       "nDrives": 801,
+       "value": 105.6,
+       "drive": "Jun27 D5",
+       "file": "20260627_144929.csv"
+      },
+      {
+       "floor": 5,
+       "op": ">=",
+       "nDrives": 290,
+       "value": 105.6,
+       "drive": "Jun27 D5",
+       "file": "20260627_144929.csv"
+      },
+      {
+       "floor": 20,
+       "op": ">=",
+       "nDrives": 136,
+       "value": 105.6,
+       "drive": "Jun27 D5",
+       "file": "20260627_144929.csv"
+      }
+     ]
+    },
+    "dependsOnFloor": false
+   },
+   {
+    "metric": "Longest single drive",
+    "decision": "kept",
+    "value": "284.20 km / 249min",
+    "drive": "Jun19 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "whole-drive total",
+    "shown": {
+     "value": 284.2,
+     "file": "20260619_122407.csv",
+     "drive": "Jun19 D1",
+     "day": "2026-06-19"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 222.0,
+     "file": "20260726_141738.csv",
+     "drive": "Jul26 D2",
+     "day": "2026-07-26",
+     "margin": 62.2
+    },
+    "nDrives": 876,
+    "nDays": 165
+   },
+   {
+    "metric": "Longest duration drive",
+    "decision": "kept",
+    "value": "4.15 hr",
+    "drive": "Jun19 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "whole-drive total",
+    "shown": {
+     "value": 14942.0,
+     "file": "20260619_122407.csv",
+     "drive": "Jun19 D1",
+     "day": "2026-06-19"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 11726.0,
+     "file": "20260621_164617.csv",
+     "drive": "Jun21 D3",
+     "day": "2026-06-21",
+     "margin": 3217.0
+    },
+    "nDrives": 876,
+    "nDays": 165
+   },
+   {
+    "metric": "Largest single-drive throughput",
+    "decision": "kept",
+    "value": "35.5 kWh",
+    "drive": "Jun19 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "whole-drive total",
+    "shown": {
+     "value": 35.5,
+     "file": "20260619_122407.csv",
+     "drive": "Jun19 D1",
+     "day": "2026-06-19"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 32.6,
+     "file": "20260621_164617.csv",
+     "drive": "Jun21 D3",
+     "day": "2026-06-21",
+     "margin": 2.9
+    },
+    "nDrives": 862,
+    "nDays": 161
+   },
+   {
+    "metric": "Widest SoC excursion (single drive)",
+    "decision": "kept",
+    "value": "42.0 pp",
+    "drive": "Nov25 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "whole-drive total",
+    "shown": {
+     "value": 42.0,
+     "file": "2026-11-25_07-44-56.csv",
+     "drive": "Nov25 D1",
+     "day": "2026-11-25"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 40.5,
+     "file": "20260719_154351.csv",
+     "drive": "Jul19 D1",
+     "day": "2026-07-19",
+     "margin": 1.5
+    },
+    "nDrives": 874,
+    "nDays": 165
+   },
+   {
+    "metric": "Rainflow — most counted cycles in one drive",
+    "decision": "kept",
+    "value": "226.5 cycles",
+    "drive": "Jul20 D2",
+    "former": null,
+    "changedFields": [],
+    "rule": "whole-drive total",
+    "shown": {
+     "value": 226.5,
+     "file": "20260720_134059.csv",
+     "drive": "Jul20 D2",
+     "day": "2026-07-20"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 222.5,
+     "file": "20260621_164617.csv",
+     "drive": "Jun21 D3",
+     "day": "2026-06-21",
+     "margin": 4.0
+    },
+    "nDrives": 874,
+    "nDays": 165
+   },
+   {
+    "metric": "Rainflow — largest equivalent-full-cycle (EFC) drive",
+    "decision": "kept",
+    "value": "8.56 EFC",
+    "drive": "Jun19 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "whole-drive total",
+    "shown": {
+     "value": 8.56,
+     "file": "20260619_122407.csv",
+     "drive": "Jun19 D1",
+     "day": "2026-06-19"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 7.88,
+     "file": "20260726_103326.csv",
+     "drive": "Jul26 D1",
+     "day": "2026-07-26",
+     "margin": 0.67
+    },
+    "nDrives": 874,
+    "nDays": 165
+   },
+   {
+    "metric": "Lowest net battery draw (SoC-neutral)",
+    "rule": "own gate",
+    "decision": "kept",
+    "reason": "audit only (M295); near zero by construction",
+    "value": "0.01 kWh/100km",
+    "drive": "Jul15 D2"
+   },
+   {
+    "metric": "Highest net battery draw (drives of at least 1 km)",
+    "decision": "kept",
+    "value": "28.0 kWh/100km",
+    "drive": "Dec12 D3",
+    "former": null,
+    "changedFields": [],
+    "rule": "R4",
+    "shown": {
+     "file": "2026-12-12_11-38-06.csv",
+     "drive": "Dec12 D3",
+     "day": "2026-12-12",
+     "value": 28.03
+    },
+    "ties": [],
+    "tieFiles": [],
+    "nDrives": 790,
+    "nDays": 161,
+    "dependsOnFloor": true,
+    "source": "records row distanceFloor (M969)",
+    "runnerUpOtherDay": {
+     "file": "2026-11-21_12-05-35.csv",
+     "drive": "Nov21 D2",
+     "day": "2026-11-21",
+     "value": 23.37,
+     "margin": 4.66
+    }
+   },
+   {
+    "metric": "Highest net battery draw",
+    "decision": "relabelled",
+    "value": "46.1 kWh/100km",
+    "drive": "Dec05 D12",
+    "former": null,
+    "changedFields": [],
+    "rule": "R4",
+    "shown": {
+     "value": 46.1,
+     "file": "2026-12-05_16-59-26.csv",
+     "drive": "Dec05 D12",
+     "day": "2026-12-05"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 41.2,
+     "file": "2026-11-28_10-14-44.csv",
+     "drive": "Nov28 D2",
+     "day": "2026-11-28",
+     "margin": 4.9
+    },
+    "nDrives": 862,
+    "nDays": 161,
+    "byFloor": {
+     "column": "distance_km",
+     "rows": [
+      {
+       "floor": 0,
+       "op": ">",
+       "nDrives": 862,
+       "value": 46.1,
+       "drive": "Dec05 D12",
+       "file": "2026-12-05_16-59-26.csv"
+      }
+     ]
+    },
+    "dependsOnFloor": false,
+    "belowDeclaredFloorKm": 1.0
+   },
+   {
+    "metric": "Maximum SoC",
+    "decision": "kept",
+    "value": "88.0%",
+    "drive": "Jul19 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 88.0,
+     "file": "20260719_154351.csv",
+     "drive": "Jul19 D1",
+     "day": "2026-07-19",
+     "clock": "16:07:16.268",
+     "supportedBy": [
+      "neighbouring reading"
+     ],
+     "channel": "socMax"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 85.5,
+     "file": "20260721_172632.csv",
+     "drive": "Jul21 D3",
+     "day": "2026-07-21",
+     "clock": "17:41:18.622",
+     "margin": 2.5
+    },
+    "nDrives": 874,
+    "nDays": 165
+   },
+   {
+    "metric": "Minimum SoC",
+    "decision": "kept",
+    "value": "42.0%",
+    "drive": "Nov25 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 42.0,
+     "file": "2026-11-25_07-44-56.csv",
+     "drive": "Nov25 D1",
+     "day": "2026-11-25",
+     "clock": "07:47:25.771",
+     "supportedBy": [
+      "neighbouring reading",
+      "another day"
+     ],
+     "channel": "socMin"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 42.5,
+     "file": "2026-09-16_07-35-39.csv",
+     "drive": "Sep16 D1",
+     "day": "2026-09-16",
+     "clock": "07:37:53.410",
+     "margin": 0.5
+    },
+    "nDrives": 874,
+    "nDays": 165
+   },
+   {
+    "metric": "Deepest 80-120 km/h engine-on discharge share",
+    "decision": "kept",
+    "value": "79% of band",
+    "drive": "Oct16 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "R4",
+    "shown": {
+     "value": 79.4,
+     "file": "2026-10-16_07-52-05.csv",
+     "drive": "Oct16 D1",
+     "day": "2026-10-16"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 77.5,
+     "file": "20260829_100447.csv",
+     "drive": "Aug29 D1",
+     "day": "2026-08-29",
+     "margin": 1.9
+    },
+    "nDrives": 121,
+    "nDays": 57,
+    "byFloor": {
+     "column": "band_80_120_s",
+     "rows": [
+      {
+       "floor": 120,
+       "op": ">=",
+       "nDrives": 121,
+       "value": 79.4,
+       "drive": "Oct16 D1",
+       "file": "2026-10-16_07-52-05.csv"
+      },
+      {
+       "floor": 180,
+       "op": ">=",
+       "nDrives": 86,
+       "value": 67.7,
+       "drive": "Jul13 D4",
+       "file": "20260713_214505.csv"
+      },
+      {
+       "floor": 240,
+       "op": ">=",
+       "nDrives": 69,
+       "value": 63.6,
+       "drive": "May31 D1",
+       "file": "20260531_183645.csv"
+      }
+     ]
+    },
+    "dependsOnFloor": true
+   },
+   {
+    "metric": "Longest contiguous 130+ km/h discharge run",
+    "decision": "better-supported value",
+    "value": "18.0 s",
+    "drive": "Jul14 D4",
+    "former": {
+     "value": "19.2 s",
+     "drive": "Jul14 D4"
+    },
+    "changedFields": [
+     "value"
+    ],
+    "rule": "R4",
+    "shown": {
+     "file": "20260714_123712.csv",
+     "drive": "Jul14 D4",
+     "day": "2026-07-14",
+     "value": 18.004,
+     "clock": "12:40:54.830"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "nDrives": 858,
+    "source": "bufferPowerBand.strictRecord['2.5'].canonicalCleanLegacyPopulation",
+    "runnerUpOtherDay": {
+     "file": "20260726_141738.csv",
+     "drive": "Jul26 D2",
+     "day": "2026-07-26",
+     "value": 15.566,
+     "margin": 2.438
+    }
+   },
+   {
+    "metric": "Cumulative 130+ km/h discharge exposure (single drive)",
+    "decision": "relabelled",
+    "value": "143 s",
+    "drive": "Jul26 D2",
+    "former": null,
+    "changedFields": [],
+    "rule": "whole-drive total",
+    "shown": {
+     "value": 142.6,
+     "file": "20260726_141738.csv",
+     "drive": "Jul26 D2",
+     "day": "2026-07-26"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 79.9,
+     "file": "20260808_160215.csv",
+     "drive": "Aug08 D4",
+     "day": "2026-08-08",
+     "margin": 62.7
+    },
+    "nDrives": 862,
+    "nDays": 161
+   },
+   {
+    "metric": "Cell spread under load (per-drive p95)",
+    "decision": "better-supported value",
+    "value": "43.0 mV",
+    "drive": "Nov28 D8",
+    "former": {
+     "value": "159 mV",
+     "drive": "Dec02 D1"
+    },
+    "changedFields": [
+     "value",
+     "drive"
+    ],
+    "rule": "R4",
+    "shown": {
+     "file": "2026-11-28_15-25-13.csv",
+     "drive": "Nov28 D8",
+     "day": "2026-11-28",
+     "value": 43.0,
+     "nPairs": 51
+    },
+    "ties": [],
+    "tieFiles": [],
+    "nDrives": 631,
+    "source": "cellSpreadSupport.records.floor20",
+    "runnerUpOtherDay": {
+     "file": "2026-11-22_20-02-53.csv",
+     "drive": "Nov22 D10",
+     "day": "2026-11-22",
+     "value": 42.8,
+     "margin": 0.2
+    },
+    "rankingResolved": false,
+    "byFloor": {
+     "column": "loaded pairs",
+     "rows": [
+      {
+       "floor": 20,
+       "op": ">=",
+       "value": 43.0,
+       "drive": "Nov28 D8",
+       "file": "2026-11-28_15-25-13.csv",
+       "nDrives": 631
+      },
+      {
+       "floor": 50,
+       "op": ">=",
+       "value": 43.0,
+       "drive": "Nov28 D8",
+       "file": "2026-11-28_15-25-13.csv",
+       "nDrives": 332
+      }
+     ]
+    },
+    "dependsOnFloor": false
+   },
+   {
+    "metric": "Cell spread under load (single-sample)",
+    "decision": "better-supported value",
+    "value": "95 mV",
+    "drive": "Nov26 D13",
+    "former": {
+     "value": "173 mV",
+     "drive": "Dec02 D1"
+    },
+    "changedFields": [
+     "value",
+     "drive"
+    ],
+    "rule": "R2",
+    "shown": {
+     "file": "2026-11-26_20-08-10.csv",
+     "drive": "Nov26 D13",
+     "day": "2026-11-26",
+     "value": 95.0,
+     "clock": "20:45:26",
+     "nPairs": 141
+    },
+    "ties": [],
+    "tieFiles": [],
+    "nDrives": 272,
+    "nDays": 118,
+    "source": "steadySpreadRecords.steadyPairs.floor20.max",
+    "rankingResolved": true,
+    "runnerUpOtherDay": {
+     "file": "20260725_140026.csv",
+     "drive": "Jul25 D4",
+     "day": "2026-07-25",
+     "value": 90.0,
+     "margin": 5.0
+    }
+   },
+   {
+    "metric": "Pack resistance proxy — excitation-gated maximum (V-regression)",
+    "rule": "own gate",
+    "decision": "kept",
+    "reason": "excitation gate of records_resistance.py (741 samples); holder by gate in the row note",
+    "value": "283.9 mΩ (gated V-reg proxy)",
+    "drive": "Dec06 D5"
+   },
+   {
+    "metric": "Highest key-on standstill draw",
+    "decision": "relabelled",
+    "value": "2.84 kW",
+    "drive": "Aug30 D4",
+    "former": null,
+    "changedFields": [],
+    "rule": "R4",
+    "shown": {
+     "value": 2.84,
+     "file": "20260830_155318.csv",
+     "drive": "Aug30 D4",
+     "day": "2026-08-30"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 2.79,
+     "file": "20260802_163037.csv",
+     "drive": "Aug02 D5",
+     "day": "2026-08-02",
+     "margin": 0.05
+    },
+    "nDrives": 845,
+    "nDays": 161,
+    "byFloor": {
+     "column": "n_standstill_samples",
+     "rows": [
+      {
+       "floor": 10,
+       "op": ">=",
+       "nDrives": 845,
+       "value": 2.84,
+       "drive": "Aug30 D4",
+       "file": "20260830_155318.csv"
+      },
+      {
+       "floor": 20,
+       "op": ">=",
+       "nDrives": 779,
+       "value": 2.84,
+       "drive": "Aug30 D4",
+       "file": "20260830_155318.csv"
+      },
+      {
+       "floor": 50,
+       "op": ">=",
+       "nDrives": 536,
+       "value": 2.84,
+       "drive": "Aug30 D4",
+       "file": "20260830_155318.csv"
+      }
+     ]
+    },
+    "dependsOnFloor": false
+   },
+   {
+    "metric": "Most stationary",
+    "decision": "relabelled",
+    "value": "71% of the time",
+    "drive": "Dec12 D11",
+    "former": null,
+    "changedFields": [],
+    "rule": "R4",
+    "shown": {
+     "value": 70.8,
+     "file": "2026-12-12_19-23-56.csv",
+     "drive": "Dec12 D11",
+     "day": "2026-12-12"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 69.4,
+     "file": "20260721_200534.csv",
+     "drive": "Jul21 D6",
+     "day": "2026-07-21",
+     "margin": 1.4
+    },
+    "nDrives": 856,
+    "nDays": 164,
+    "byFloor": {
+     "column": "distance_km",
+     "rows": [
+      {
+       "floor": 0.5,
+       "op": ">",
+       "nDrives": 856,
+       "value": 70.8,
+       "drive": "Dec12 D11",
+       "file": "2026-12-12_19-23-56.csv"
+      },
+      {
+       "floor": 1,
+       "op": ">=",
+       "nDrives": 801,
+       "value": 70.8,
+       "drive": "Dec12 D11",
+       "file": "2026-12-12_19-23-56.csv"
+      },
+      {
+       "floor": 2,
+       "op": ">=",
+       "nDrives": 624,
+       "value": 70.8,
+       "drive": "Dec12 D11",
+       "file": "2026-12-12_19-23-56.csv"
+      },
+      {
+       "floor": 5,
+       "op": ">=",
+       "nDrives": 290,
+       "value": 46.3,
+       "drive": "Dec02 D1",
+       "file": "2026-12-02_07-40-12.csv"
+      }
+     ]
+    },
+    "dependsOnFloor": true
+   },
+   {
+    "metric": "Battery temp min",
+    "decision": "kept",
+    "value": "-7°C",
+    "drive": "Dec01 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": -7.0,
+     "file": "2026-12-01_07-46-38.csv",
+     "drive": "Dec01 D1",
+     "day": "2026-12-01",
+     "clock": "07:46:54.825",
+     "supportedBy": [
+      "previous or next reading within 30 s"
+     ],
+     "channel": "T3min"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": -5.0,
+     "file": "2026-12-02_07-40-12.csv",
+     "drive": "Dec02 D1",
+     "day": "2026-12-02",
+     "clock": "07:40:43.579",
+     "margin": 2.0
+    },
+    "nDrives": 869,
+    "nDays": 163
+   },
+   {
+    "metric": "Battery intake air temperature min",
+    "decision": "kept",
+    "value": "9.0°C",
+    "drive": "May14 D1",
+    "former": null,
+    "changedFields": [],
+    "rule": "R1",
+    "shown": {
+     "value": 9.0,
+     "file": "20260514_080426.csv",
+     "drive": "May14 D1",
+     "day": "2026-05-14",
+     "clock": "08:04:59.446",
+     "supportedBy": [
+      "previous or next reading within 30 s",
+      "another day"
+     ],
+     "channel": "intakeMin"
+    },
+    "ties": [],
+    "tieFiles": [],
+    "runnerUpOtherDay": {
+     "value": 10.0,
+     "file": "20260515_074031.csv",
+     "drive": "May15 D1",
+     "day": "2026-05-15",
+     "clock": "07:40:54.422",
+     "margin": 1.0
+    },
+    "nDrives": 269,
+    "nDays": 66
+   }
+  ],
+  "reproduction": {
+   "T_eng_coolant_max": {
+    "n": 871,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "T_coolant_max": {
+    "n": 872,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "T_motor_max": {
+    "n": 843,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "T_oil_max": {
+    "n": 867,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "target_torque_max": {
+    "n": 872,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "eng_load_abs_max": {
+    "n": 867,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "eng_rpm_max": {
+    "n": 878,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "boost_max": {
+    "n": 822,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "map_kpa_max": {
+    "n": 822,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "speed_max": {
+    "n": 878,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "soc_max": {
+    "n": 876,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "soc_min": {
+    "n": 876,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "peak_I_discharge": {
+    "n": 864,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "peak_I_charge": {
+    "n": 864,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "peak_discharge_kw": {
+    "n": 864,
+    "nMismatch": 0,
+    "examples": []
+   },
+   "peak_charge_kw": {
+    "n": 863,
+    "nMismatch": 0,
+    "examples": []
+   }
+  },
+  "limits": [
+   "the rule was set after seeing the data",
+   "sampled extrema: counts and a runner-up on another day, no interval",
+   "whole-drive totals are ranked over all drives without a further support test"
+  ],
+  "extractorSourceHash": "929028af3574968a"
  }
 }

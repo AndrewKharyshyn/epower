@@ -1,8 +1,8 @@
+- [OPEN, from M976] Readings of -36 C (oil_uk, engine coolant) and a constant -40 C fuel-rail channel look like sentinel codes: check the sample bounds (sample_bounds.py).
 # Open items and the next-ingestion checklist (written 2026-11-16, after M705)
 
 - [CLOSED, M970] Daily-profile stability index now counts each bootstrap day once.
 - [OPEN, from M972, owner decision] Apparent net battery energy over the deceleration intervals is in the payload (regenNetEnergyV2), not displayed. Owner: display it or not, and if displayed, the bars' population or strict speed drops as headline. Before any display: script-written I/V lag, integration and offset sensitivity for both strata, then audit (Director). A sentence that the bars count charging only may ship after a wording review.
-- [OPEN, from M969] Owner: whether to replace or hide the unfloored legacy record rows (M924 keeps them beside). `compute_seasonal.py` about line 230 falls back from a temperature column (C) to a mV column (3 drives, no display use found).
 - [OPEN, from M957, owner decision] Displayed turnover still appears on the legacy 2.1 kWh basis in the threshold blocks and the energy Monte Carlo (kept on purpose by M413/M415; the 20,000 GTC threshold has no stated basis). Remove or rebase (rebase needs a blind audit), with or after M951 stage 2.
 - [OPEN, from M970] Before the daily day groups are displayed or described as distinct groups: a null test under a new spec (the 0.4 criterion is also met by unstructured data).
 - [OPEN, from M970] `_daily_fingerprints` reports engine starts per hour as 0 for a drive the frame loader does not serve (missing data shown as zero): fail or set missing.

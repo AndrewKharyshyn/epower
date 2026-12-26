@@ -82,7 +82,7 @@ top = dm.loc[dm["cell_spread_loaded_p95_mv"].idxmax()]
 import json
 A = json.load(open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8"))
 row = next(r for r in A["records"] if r["metric"] == "Cell spread under load (per-drive p95)")
-assert row["value"] == "%.0f mV" % top["cell_spread_loaded_p95_mv"], (row["value"], top.to_dict())
+assert row.get("former", row)["value"] == "%.0f mV" % top["cell_spread_loaded_p95_mv"], (row["value"], top.to_dict())      # M976: the row shows the record with the 20-pair floor, the unfloored value is its former value
 # 9. delta-report helpers (Director): a changed floored winner and a near-tie are flags; a clear margin is not
 import delta_report as D
 arr = {"cellSpreadSupport": {"records": {"floor20": {"drive": "a", "runnerUpOtherDay": {"marginMv": 0.2}}, "floor50": {"drive": "a", "runnerUpOtherDay": {"marginMv": 1.0}}}}}

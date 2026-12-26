@@ -29,7 +29,8 @@ for ph in OLD_PHRASES:
 for r in A["records"]:
     if r["metric"] in W.ROWS:
         old, new = W.ROWS[r["metric"]]
-        assert r["note"].startswith(new) and "Set on:" in r["note"][len(new):] and r["value"] and r["drive"] and r["disclosure"]["winnerValidity"], r["metric"]
+        n = r.get("former", r)["note"]                                                  # M976: the builder note stays with the former value
+        assert n.startswith(new) and "Set on:" in n[len(new):] and r["value"] and r["drive"] and r["disclosure"]["winnerValidity"], r["metric"]
 
 # ---- the splice: exact prefix, idempotent, isolated (on a copy)
 import copy

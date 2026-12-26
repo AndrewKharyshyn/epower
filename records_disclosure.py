@@ -181,6 +181,8 @@ def apply(arr, dm):
                     disc["nNonNullCanonicalClean"] = int(_te[~_te.file.isin(_bad)]["intake_max_raw"].notna().sum())
                     disc["appliesTo"] = "each native sample: a sample outside the plausible range is set to missing; the drive's other samples count"
                     disc["sidecarSha256"] = _hl.sha256(open(_te_p, "rb").read()).hexdigest()
+        if disc is None and isinstance(r.get("support"), dict):          # M976: the headline value was picked by the support rule; its eligibility is that rule, not the former row's cap
+            disc = {"eligibilityRule": r["support"]["eligibilityRule"], "excludedByCap": 0, "nEligible": r["support"].get("nEligible")}
         for prefix, col, cap, direction, unit, chan_note in CAPPED:
             if disc is not None:
                 break
@@ -200,7 +202,7 @@ def apply(arr, dm):
             disc = {"eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap "
                                        "applied (or cap not exceeded)", "excludedByCap": 0}
         for prefix, txt in SUPPORT.items():
-            if metric.startswith(prefix):
+            if metric.startswith(prefix) and not isinstance(r.get("support"), dict):
                 disc["minSupport"] = txt
         disc.update(_winner_validity(dm, r.get("drive")))
         for prefix, why in AUDIT_ONLY.items():

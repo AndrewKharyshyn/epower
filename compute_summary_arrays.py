@@ -1605,7 +1605,7 @@ def _records(dm):
          'reached without runaway in these logs; a finite maximum is a sampled extremum, not a test of asymptotic thermal equilibrium.',
          ('class', 'trip', 'vmax', 'pack')),
         ('Battery temp (pack mean)', f"{tpm:.0f}\u00b0C" if tpm is not None else None, tpm_i,
-         'Highest 4-sensor mean -- the bulk-cell temperature, never above the '
+         'Highest mean of the pack probes present at that moment (up to four), never above the '
          'hottest-probe figure. This is '
          'the number that drives Arrhenius calendar aging, not the probe max.',
          ('class', 'trip', 'vmax', 'engon')),
@@ -1695,15 +1695,15 @@ def _records(dm):
          'link to the wheels.',
          ('class', 'vmax', 'engon')),
         ('Peak boost', f"{boost:.2f} bar" if boost is not None else None, boost_i,
-         'Highest turbocharger boost from the dedicated channel. Marks the '
+         'Highest calculated boost. The logger app derives this channel from manifold pressure; '
+         'it is not a separate sensor (M976). Marks the '
          'generator being driven at its high-power operating point, typically '
          'during high-speed buffer recharge legs (M41 reframing).',
          ('class', 'vmax', 'rpm')),
         ('Peak intake manifold pressure',
          f"{mapk:.0f} kPa abs" if mapk is not None else None, mapk_i,
-         'Highest absolute manifold pressure -- an independent sensor '
-         'corroborating the boost channel above (subtract ~100 kPa ambient for '
-         'the gauge-boost equivalent).'
+         'Highest absolute manifold pressure (subtract ~100 kPa ambient for '
+         'the gauge-boost equivalent). The boost channel above is calculated from it.'
          + (' The PID is one byte and 255 kPa is its ceiling, so a value at 255 '
             'may be clipped: read it as at least this high.' if (mapk is not None and mapk >= 255) else ''),
          ('class', 'vmax', 'rpm')),
@@ -1805,7 +1805,7 @@ def _records(dm):
          ('class', 'vmax', 'soc')),
         ('Cumulative 130+ km/h discharge exposure (single drive)',
          f"{hsc:.0f} s" if hsc is not None else None, hsc_i,
-         'Largest total time in one drive spent in net discharge above 130 km/h, added up across separate '
+         'Largest total time in one drive spent in net discharge at 130 km/h or more with the engine on, added up across separate '
          'stretches (cumulative exposure, not a continuous run). Read beside the contiguous-run row above.',
          ('class', 'vmax', 'soc')),
         # ---- cell / parasitic ----
@@ -1828,14 +1828,14 @@ def _records(dm):
          ('class', 'vmax', 'pack')),
         ('Highest key-on standstill draw',
          f"{ss:.2f} kW" if ss is not None else None, ss_i,
-         'Largest stationary hotel load (climate + electronics) with the car '
-         'on and not moving. Sets the upper bound on the parasitic term that '
-         'inflates any per-km figure computed on a stop-heavy drive.',
+         'Highest per-drive median battery draw (climate and electronics) with the car '
+         'on, standing still and the engine off, in drives with at least 10 such samples. '
+         'Single readings can be higher.',
          ('class', 'trip', 'pack')),
         # exclude sub-0.5 km parked diagnostic logs (100%-stationary non-drives)
         ('Most stationary',
          f"{stat:.0f}% stopped" if stat is not None else None, stat_i,
-         'Highest share of drive time at zero speed (drives >0.5 km only, so '
+         'Highest share of drive time below 3 km/h (drives >0.5 km only, so '
          'parked diagnostic logs are excluded). The worst-case congestion duty '
          'cycle in the corpus.',
          ('class', 'trip', 'vmov')),
@@ -3081,6 +3081,15 @@ def _od_power_note(power, pk=None):
     return t
 
 
+def _od_set_peak(od, kw, drive, pk=None):
+    """M976: the peak-power leaves of the official-disclosure correlation follow the Records row 'Peak discharge power' (voltage read within 0.25 s of the current); called by tools/records_support.py, which picks the value over all drives from the raw files."""
+    p = od['power']
+    p.update(measuredPeakKw=kw, measuredPeakDrive=drive)
+    p['note'] = _od_power_note(p, pk)
+    row = next(r for r in od['rows'] if r['parameter'] == 'Power')
+    row.update(ours=f"{kw} kW peak ({drive})", note=_od_power_row_note(p))
+
+
 def _od_power_row_note(power):
     base = "Single-sample peak exceeds the disclosed figure; the disclosure states no pulse duration, so the two are not directly comparable."
     if power.get("motorRatedKw") is not None:
@@ -3161,6 +3170,7 @@ def _official_disclosure_correlation(dm, cfg, cyc, fade_modes, power_fade):
                  'computed figure (V_pack_median extrema).')}
 
     # ---- 2. power ------------------------------------------------------
+    # M976: provisional value from the master column (current and voltage up to 1.5 s apart); the later stage records_support sets the better-supported value through _od_set_peak.
     peak_kw, peak_drive, peak_pack_c = None, None, None
     if 'peak_discharge_kw' in dm.columns and dm['peak_discharge_kw'].notna().any():
         pidx = dm['peak_discharge_kw'].idxmax()
