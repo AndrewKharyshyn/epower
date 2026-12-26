@@ -1030,7 +1030,7 @@ _ia_line = "Intake-air channel: unavailable since %s (last valid drive %s; no va
 _fh = (A.get("fuelAnalytics") or {}).get("headline2km"); _fq = ((A.get("fuelAnalytics") or {}).get("fuel11") or {}).get("distribution", {}).get("primary_km_ge_2", {}).get("est", {}).get("tripWeighted")
 if _fh and _fq:
     _d1 = lambda v: "%.1f" % v
-    _fig = ("pooled (distance-weighted) %s to %s L/100 km, logged / app-calculated, depending on the pre-registered distance threshold (1.5 to 2.5 km) and fuel quantity. This is a range of point estimates, not an interval" % (_d1(_fh["stopRule"]["range"][0]), _d1(_fh["stopRule"]["range"][1]))) if _fh["stopRule"]["display"] == "range" else ("pooled (distance-weighted) %s L/100 km, 95%% interval %s to %s, logged / app-calculated" % (_d1(_fh["e1"]["est"]), _d1(_fh["e1"]["ci95"][0]), _d1(_fh["e1"]["ci95"][1])))
+    _fig = ("Fuel-logged trips of about 2 km or more used %s to %s L/100 km (pooled, weighted by distance; logged / app-calculated). The value depends on the pre-registered distance threshold (1.5 to 2.5 km) and on the fuel quantity used. This is a range of point estimates, not an interval" % (_d1(_fh["stopRule"]["range"][0]), _d1(_fh["stopRule"]["range"][1]))) if _fh["stopRule"]["display"] == "range" else ("Fuel-logged trips of about 2 km or more used %s L/100 km, 95%% interval %s to %s (pooled, weighted by distance; logged / app-calculated" % (_d1(_fh["e1"]["est"]), _d1(_fh["e1"]["ci95"][0]), _d1(_fh["e1"]["ci95"][1])))
     _tail = "%d trips on %d days at 2 km, %s to %s" % (_fh["e1"]["nTrips"], _fh["e1"]["nDays"], _fh["firstDay"], _fh["lastDay"])
     _mid = "The middle half of trips used %s to %s L/100 km." % (_d1(_fq["q25"]), _d1(_fq["q75"]))
     _ov = {k: t for k, t in T.items() if k.startswith("overview__")}
@@ -1069,18 +1069,18 @@ _er = A.get("engineRuntime"); _se = A.get("startEventReconcile"); _bi = A.get("b
 _cc = {k: t for k, t in T.items() if k.startswith("conclusions__") and not k.endswith("__compare")}
 if _er and _se and _bi and _sb and _cc:
     _ri = _er["rateIntervals"]["supportedOnPer10kKm"]
-    _w1 = "is %.1f h per 10,000 km of RPM-supported time (95%% day-clustered interval %.1f\u2013%.1f, %d days, %d drives)" % (_er["totals"]["supportedOnPer10kKm"], _ri["ci95"][0], _ri["ci95"][1], _ri["nDays"], _er["totals"]["nDrives"])
-    _w4 = "Engine restarts coincide with brief, bounded battery discharge impulses on %s%% of start triggers" % _se["bufferGatePct"]
+    _w1 = "for %.1f h per 10,000 km of RPM-supported time (95%% day-clustered interval %.1f\u2013%.1f, %d days, %d drives)" % (_er["totals"]["supportedOnPer10kKm"], _ri["ci95"][0], _ri["ci95"][1], _ri["nDays"], _er["totals"]["nDrives"])
+    _w4 = "On %s%% of engine-start triggers, the battery gives a brief, bounded discharge impulse" % _se["bufferGatePct"]
     _w4b = "Of {:,} start triggers, %s%% pass the buffer-impulse gate ({:,} detected events)".format(_se["nStartTriggers"], _bi["nEvents"]) % _se["bufferGatePct"]
     _bd = _sb[4]; _w5 = "120+ km/h band pooled time-sample SoC median %s%% (IQR %s\u2013%s%%)" % (_bd[4], _bd[3], _bd[5])
     ok("A2 REQUIRED M818 Conclusions: the engine rotating-time rate and interval, the restart gate share and counts and the speed-band SoC median and IQR equal the payload in every Conclusions dump",
        all(_w1 in t and _w4 in t and _w4b in t and _w5 in t for t in _cc.values()), [x[:50] for x in (_w1, _w4, _w4b, _w5) if not all(x in t for t in _cc.values())])
     def _ratio_ok(t):
-        m = re.search(r"Gross throughput \(charge plus discharge\) is ([0-9.]+) times gross discharge \(charge/discharge ([0-9.]+)\); this is arithmetic for any pack with nearly balanced charge and discharge", t)
+        m = re.search(r"Gross throughput \(charge plus discharge\) is ([0-9.]+) times gross discharge \(charge/discharge ([0-9.]+)\)\. This is arithmetic for any pack with nearly balanced charge and discharge", t)
         return bool(m) and abs(float(m.group(1)) - 1.0 - float(m.group(2))) <= 0.0015
     ok("A2 REQUIRED M818 Conclusions: the gross-to-gross-discharge ratio equals 1 plus the charge-to-discharge ratio (the near-definitional reason is stated)", all(_ratio_ok(t) for t in _cc.values()))
     ok("A2 REQUIRED M818 Conclusions: no Measured badge on the tab, the legend defines Derived and Modelled, and the engine-runtime entries do not claim a demand or speed association",
-       all("Measured" not in t and "Derived: computed from logged channels by a stated rule or selection." in t and not re.search(r"associated with demand", t) and "dependence on demand or road speed is not tested here" in t.lower().replace("dependence", "dependence") for t in _cc.values()))
+       all("Measured" not in t and "Derived: calculated from the logged data with a stated rule or selection." in t and not re.search(r"associated with demand", t) and "Whether the time depends on demand or road speed is not tested here" in t and "Whether it depends on demand or road speed is not tested here" in t for t in _cc.values()))
 # M819 (analyses/M819_spec.md Rev 2): the Thermal-tab Sensor-1 gap sentences are bound to eolBaselines.s1Delta and thermalHighwayBand and carry no typed range.
 _s1 = (A.get("eolBaselines") or {}).get("s1Delta"); _hb = A.get("thermalHighwayBand")
 if _s1 and _hb:
@@ -1465,8 +1465,8 @@ ok("A7 M958 dashOdometerCoverage present", bool(_dc.get("intervals")))
 if _bd.get("months") and _dc.get("intervals"):
     _ov = T.get("overview__all", "")
     _w, _t = _bd["window"], _dc["total"]
-    _need = [f"the app distance counter advances within logged drives by {_w['odometerAdvanceKm']:.1f} km (logged distance {_w['loggedKm']:.1f} km)", f"a further {_w['unloggedGapKm']:.1f} km of counter advance lies in {_w['nGapSteps']} gaps",
-             f"the odometer advanced {_t['dashKm']} km and the logged drives of those days cover {_t['loggedKm']:.1f} km: the logged share of dash-odometer distance is {100 * _t['share']:.1f}% ({_dc['nIntervals']} intervals, {_dc['nDrives']} drives on {_dc['nLoggedDays']} logged days)"]
+    _need = [f"the app's distance counter rose by {_w['odometerAdvanceKm']:.1f} km during logged drives (logged distance {_w['loggedKm']:.1f} km)", f"It rose by a further {_w['unloggedGapKm']:.1f} km in {_w['nGapSteps']} gaps",
+             f"the logs cover {100 * _t['share']:.1f}% of the distance on the dash odometer ({_dc['nIntervals']} intervals, {_dc['nDrives']} drives on {_dc['nLoggedDays']} logged days). The odometer advanced {_t['dashKm']} km, and the logged drives of those days cover {_t['loggedKm']:.1f} km"]
     for _m in _bd["months"]:
         _lab = (" (" + ", ".join(_m["labels"]) + ")") if _m.get("labels") else ""
         _need.append(f"{_m['month']}{_lab}{_m['nDrives']}{_m['nDrivingDays']} / {_m['nCalendarDays']}{_m['loggedKm']:.1f}{_m['odometerAdvanceKm']:.1f}{_m['unloggedGapKm']:.1f} ({_m['nGapSteps']})")
@@ -1475,7 +1475,7 @@ if _bd.get("months") and _dc.get("intervals"):
     _miss = [x for x in _need if x not in _ov]
     ok("A7 M958 display: counter-continuity sentence and month rows, dash comparison sentence and every interval row equal the payload", not _miss, f"missing: {_miss[:3]}")
     ok("A7 M958 display: the interval sums equal the total and the not-in-logs remainder is not called measured unlogged driving",
-       sum(r["dashKm"] for r in _dc["intervals"]) == _t["dashKm"] and abs(sum(r["loggedKm"] for r in _dc["intervals"]) - _t["loggedKm"]) <= 0.06 * _dc["nIntervals"] and "it is not a measurement of driving without the logger" in _ov)
+       sum(r["dashKm"] for r in _dc["intervals"]) == _t["dashKm"] and abs(sum(r["loggedKm"] for r in _dc["intervals"]) - _t["loggedKm"]) <= 0.06 * _dc["nIntervals"] and f"The remaining {_t['notInLogsKm']:.1f} km are not a measurement of driving without the logger" in _ov)
 
 # ---------- A7 (M684): the exposure-vector display equals exposureVector (every temperature bin row, the screens S1-S4, the caption figures; no share interval, S5 not shown) ----------
 _ev = A.get("exposureVector") or {}
