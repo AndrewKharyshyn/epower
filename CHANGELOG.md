@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M975 (2026-12-26): Follow-ups: cold-start distance interval code, ledger evidence class, seasonal pack-spread column
+
+**Rationale.** Three follow-ups (analyses/M975_spec.md Rev 1): an interval of a different estimator than its point, a computed quantity labelled measured, and millivolts falling back into a temperature column.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director decision (revise, applied). No blind audit: the attenuation distance is not estimable before or after (deferred; the test enforces it). Semantic gate 0 failed. Full local test list and release check left to CI (owner decision 2026-12-26).
+
+**Delta.** The interval code now resamples the point's own estimator; no displayed value changes. Two evidence-ledger rows (energy throughput, engine-start buffer event) read 'derived', not 'measured'. seasonal_drive_master.csv pack_spread_max_c: 3 rows corrected (80, 21, 19 mV values removed; missing, missing, 0.0 degC).
+
+**Limits.** 11 declared seasonal stamps re-pointed, not recomputed (no producer reads the column). The in-block seasonalMasterMd5 of powerFadeTemperatureSpecs, seasonalCharts._meta and urbanContrastBalance keeps the old value as compute-time provenance.
+
+**Files.** `compute_summary_arrays.py`, `compute_seasonal.py`, `seasonal_drive_master.csv`, `tools/m975_splice.py`, `summary_arrays.json`, `xtrail_dashboard.html`.
+
+
 ## M971 (2026-12-26): Evidence ledger: median of the independent energy re-integration deviation
 
 **Rationale.** Self-audit: a mean of 0.32 % against a p95 of 0.07 % is set by very few drives. The median and the concentration are now shown beside it (analyses/M971_spec.md Rev 1).

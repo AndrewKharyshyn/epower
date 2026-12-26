@@ -15383,7 +15383,45 @@ def _thermal_fuel_penalty(dm, raw_loader=None, raw_dir=None, diag=None):
             'descriptive.')}
 
 
-def _thermal_fuel_penalty_continuous(dm, raw_loader=None, raw_dir=None):
+def _attenuation_slope(rates, counts, edges):
+    """M975: the attenuationDistance rules on sample-pooled bins; ONE definition for the point and for every bootstrap replicate.
+
+    rates = pooled mean fuel rate per bin (L/h), counts = samples per bin. Bins with >= 20 samples, at least 4 of them, baseline = the last such bin,
+    excess > 0.01 L/h in at least 3 bins; slope of ln(excess) on distance through the origin. None when a rule is not met (the caller requires slope < 0)."""
+    ok = [b for b in range(len(edges) - 1) if counts[b] >= 20]
+    if len(ok) < 4:
+        return None
+    excess = [(edges[b], rates[b] - rates[ok[-1]]) for b in ok]
+    excess = [(d, e) for d, e in excess if e > 0.01]
+    if len(excess) < 3:
+        return None
+    xs = np.array([d for d, e in excess])
+    ys = np.log(np.array([e for d, e in excess]))
+    return float(np.sum(xs * ys) / np.sum(xs * xs))
+
+
+def _attenuation_boot(dd, days, edges, n_boot=2000):
+    """M975: valid attenuation distances (km) of the day-clustered bootstrap (seed 42): a day drawn k times has weight k, its samples are pooled
+    (per-day sums and counts) and the point's rules are applied to the pooled bins."""
+    days_arr = np.array(days)                                   # sorted, as the caller builds it
+    n_bins = len(edges) - 1
+    S = np.zeros((len(days_arr), n_bins))
+    N = np.zeros((len(days_arr), n_bins))
+    di = np.searchsorted(days_arr, dd['day'].values.astype(days_arr.dtype))
+    np.add.at(S, (di, dd['bin'].values), dd['dfuel'].values)
+    np.add.at(N, (di, dd['bin'].values), 1.0)
+    rng = np.random.default_rng(42)
+    boots = []
+    for _ in range(n_boot):
+        w = np.bincount(np.searchsorted(days_arr, rng.choice(days_arr, len(days_arr), replace=True)), minlength=len(days_arr)).astype(float)
+        s, n = w @ S, w @ N
+        slope = _attenuation_slope(3600.0 * s / np.where(n > 0, n, 1.0), n, edges)
+        if slope is not None and slope < 0:
+            boots.append(-1.0 / slope)
+    return boots
+
+
+def _thermal_fuel_penalty_continuous(dm, raw_loader=None, raw_dir=None, diag=None):
     """M226.3 (P1.4, enhancement plan): continuous thermal-settling /
     cold-start fuel. `thermalFuelPenalty` (above) already separates
     `combustionPenalty` from `dutyCycle` -- the core conceptual split the
@@ -15513,49 +15551,24 @@ def _thermal_fuel_penalty_continuous(dm, raw_loader=None, raw_dir=None):
         Dd = pd.DataFrame(dist_rows, columns=['day', 'distKm', 'dfuel'])
         edges = WARMUP_GRID
         Dd['bin'] = np.digitize(Dd['distKm'], edges[1:-1])
-        bin_stats = []
+        if diag is not None:
+            diag.update(attenuationRows=Dd, attenuationDays=days)          # M975: for the splice report and the audit only
+        bin_stats, rates_all, counts_all = [], [np.nan] * (len(edges) - 1), [0] * (len(edges) - 1)
         for b in range(len(edges) - 1):
             sub = Dd[Dd['bin'] == b]
             if len(sub) >= 20:
                 bin_stats.append({'binIdx': b, 'distKm': edges[b],
                                  'meanRateLPerHr': float(sub['dfuel'].mean() * 3600.0),
                                  'n': int(len(sub))})
+                rates_all[b], counts_all[b] = bin_stats[-1]['meanRateLPerHr'], len(sub)
         if len(bin_stats) >= 4:
             baseline = bin_stats[-1]['meanRateLPerHr']
-            excess = [(b['distKm'], b['meanRateLPerHr'] - baseline) for b in bin_stats]
-            excess = [(d, e) for d, e in excess if e > 0.01]
-            if len(excess) >= 3:
-                xs = np.array([d for d, e in excess])
-                ys = np.log(np.array([e for d, e in excess]))
-                slope = np.sum(xs * ys) / np.sum(xs * xs)
+            slope = _attenuation_slope(rates_all, counts_all, edges)
+            if slope is not None:
                 if slope < 0:
                     atten_km = -1.0 / slope
-                    uniq_d = np.array(days)
-                    by_day_bins = {}
-                    for dv in uniq_d:
-                        sub = Dd[Dd['day'] == dv]
-                        bs = []
-                        for b in range(len(edges) - 1):
-                            s2 = sub[sub['bin'] == b]
-                            bs.append(float(s2['dfuel'].mean() * 3600.0) if len(s2) >= 5 else np.nan)
-                        by_day_bins[dv] = np.array(bs)
-                    rng = np.random.default_rng(42)
-                    boots = []
-                    for _ in range(2000):
-                        picks = rng.choice(uniq_d, len(uniq_d), replace=True)
-                        stacked = np.vstack([by_day_bins[p] for p in picks])
-                        mm = np.nanmean(stacked, axis=0)
-                        if np.isnan(mm[-1]):
-                            continue
-                        bl = mm[-1]
-                        exx = [(edges[i], mm[i] - bl) for i in range(len(mm))
-                              if mm[i] == mm[i] and (mm[i] - bl) > 0.01]
-                        if len(exx) < 3:
-                            continue
-                        xb = np.array([d for d, e in exx]); yb = np.log(np.array([e for d, e in exx]))
-                        sb = np.sum(xb * yb) / np.sum(xb * xb)
-                        if sb < 0:
-                            boots.append(-1.0 / sb)
+                    # M975: each replicate pools the samples of the drawn days and applies the point's rules (before M975: unweighted mean of per-day bin means)
+                    boots = _attenuation_boot(Dd, days, edges)
                     ci95 = ([round(float(np.percentile(boots, 2.5)), 2),
                             round(float(np.percentile(boots, 97.5)), 2)]
                            if len(boots) >= 30 else None)
@@ -15586,7 +15599,9 @@ def _thermal_fuel_penalty_continuous(dm, raw_loader=None, raw_dir=None):
                                   '(the identical convention '
                                   'heatSoakCarryover\'s own tau fit uses, '
                                   'here in km rather than hours), day-'
-                                  'clustered bootstrap CI (seed=42). '
+                                  'clustered bootstrap CI (seed=42; the samples '
+                                  'of the drawn days are pooled and the rules of '
+                                  'the point are applied to each replicate). '
                                   'isMonotonicDecay=false means the raw '
                                   'bin sequence is NOT a clean decay (e.g. '
                                   'fuel rate can rise from a low-RPM cold-'
@@ -17699,7 +17714,7 @@ def _evidence_ledger(arrays):
     if val and tt:
         rows.append({
             'topic': 'Energy throughput (gross discharge/charge, GTC/FCE)',
-            'evidenceClass': 'measured',
+            'evidenceClass': 'derived',        # M975: integrated from logged current and voltage
             'sourceKey': 'energyUncertaintyMC',
             'primary': {
                 'label': 'Released gross throughput (energy_mc_precompute, nominal 1500ms tolerance)',
@@ -17731,7 +17746,7 @@ def _evidence_ledger(arrays):
         pct = round(100.0 * n_full / n_buf, 1) if n_buf else None
         rows.append({
             'topic': 'Engine-start discharge-impulse buffer event',
-            'evidenceClass': 'measured',
+            'evidenceClass': 'derived',        # M975: events detected from logged signals
             'sourceKey': 'startEventChain',
             'primary': {
                 'label': 'Buffer discharge-impulse detector (bufferImpulse, M116)',

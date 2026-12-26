@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M975: pins re-pinned (evidence-ledger class and seasonal spread column (analyses/M975_spec.md)); old pins reproduced from the origin/main build.
 // M971: pins re-pinned (evidence-ledger re-integration median (analyses/M971_spec.md)); old pins reproduced from the origin/main build.
 // M974: pins re-pinned (M969 steady-current paragraph now renders); old pins reproduced from the origin/main build.
 // M973: pins re-pinned (cold-start callout wording (analyses/M973_spec.md)); old pins reproduced from the origin/main build.
@@ -93,19 +94,19 @@ const PIN_OTHER = {
   "compare": "abd39cfa1a5ad6baa9ef7d63c113d5dbcee63c97caf4cf14c587f37d3cf9d6c6"
  },
  "methods": {
-  "all": "c1116e2c3e46c1dca67d20207acafe80c673edcd3a4437ef9d322a8befdb22f5",
-  "warm": "bba2c41ed7d6d2325002c50fbee16b5c00f932c6bcf9e0e1fb6e2d27addc7198",
-  "shoulder": "bba2c41ed7d6d2325002c50fbee16b5c00f932c6bcf9e0e1fb6e2d27addc7198",
-  "cold": "bba2c41ed7d6d2325002c50fbee16b5c00f932c6bcf9e0e1fb6e2d27addc7198",
-  "compare": "4a7fbdbb5b5ec8bb9d6e402d884e4422c1b5d8dfa899d9fcf56af2a4bec58ea6"
+  "all": "7ea1009d6fe567716c45de9e087dcaa0b48f9cb8533ac66a59ec281e4da905aa",
+  "warm": "723d39c514d7bf27bad7b8f1676be03df1906ccf7f4cb87f17e09ead80cef602",
+  "shoulder": "723d39c514d7bf27bad7b8f1676be03df1906ccf7f4cb87f17e09ead80cef602",
+  "cold": "723d39c514d7bf27bad7b8f1676be03df1906ccf7f4cb87f17e09ead80cef602",
+  "compare": "2fe3ffbdfa64286b791e4cc185e0c2b011cc93fd85b093bfe0180611ed4df7c7"
  }
 };
 const PIN_CONCL = {
- "all": "07c1cde4e46516c1c4824099ce0d871831cf28dc7d57ff18f17ad127075eedde",
- "warm": "1225bdd6f6bd674cbc2f3047d6e603f7917c19b1d881d51e76f50915abf4ef08",
- "shoulder": "1225bdd6f6bd674cbc2f3047d6e603f7917c19b1d881d51e76f50915abf4ef08",
- "cold": "1225bdd6f6bd674cbc2f3047d6e603f7917c19b1d881d51e76f50915abf4ef08",
- "compare": "3a58f4e1a6177fb7306a1c3045b1e5079d39db1c02b56e62d10e8db7d654b501"
+ "all": "04e812f286c591b4146071c06b299529bbf5ac8d757715cbb4aed977a748564e",
+ "warm": "89cff6260a0c6c611d68f289e76ce0c46d6c8c30e5d7178256b6aec1dd229741",
+ "shoulder": "89cff6260a0c6c611d68f289e76ce0c46d6c8c30e5d7178256b6aec1dd229741",
+ "cold": "89cff6260a0c6c611d68f289e76ce0c46d6c8c30e5d7178256b6aec1dd229741",
+ "compare": "30b4ce89583e207939e0cf1fdda6a237ab1947e94830247ed2c3c6ce17d584e1"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

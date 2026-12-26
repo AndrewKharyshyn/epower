@@ -4,7 +4,6 @@
 - [OPEN, from M972, owner decision] Apparent net battery energy over the deceleration intervals is in the payload (regenNetEnergyV2), not displayed. Owner: display it or not, and if displayed, the bars' population or strict speed drops as headline. Before any display: script-written I/V lag, integration and offset sensitivity for both strata, then audit (Director). A sentence that the bars count charging only may ship after a wording review.
 - [OPEN, from M969] Owner: whether to replace or hide the unfloored legacy record rows (M924 keeps them beside). `compute_seasonal.py` about line 230 falls back from a temperature column (C) to a mV column (3 drives, no display use found).
 - [OPEN, from M957, owner decision] Displayed turnover still appears on the legacy 2.1 kWh basis in the threshold blocks and the energy Monte Carlo (kept on purpose by M413/M415; the 20,000 GTC threshold has no stated basis). Remove or rebase (rebase needs a blind audit), with or after M951 stage 2.
-- [OPEN, from M971] Evidence-ledger row 1 carries evidenceClass 'measured' for an integrated estimate: wording milestone.
 - [OPEN, from M970] Before the daily day groups are displayed or described as distinct groups: a null test under a new spec (the 0.4 criterion is also met by unstructured data).
 - [OPEN, from M970] `_daily_fingerprints` reports engine starts per hour as 0 for a drive the frame loader does not serve (missing data shown as zero): fail or set missing.
 - [OPEN, from M961] Not changed because each defines a column or a method: longest high-speed discharge run not ended by a logging gap (compute_drive_summary_v6.py); missing engine rpm counted as engine off (master column and compute_summary_arrays.py regen path); heat-soak fits keep the naive local gap (M904); `time_end` has no midnight wrap in `_soc_band_reset`; isolated speed spikes.
@@ -98,7 +97,7 @@ Dropped by the owner 2026-12-22: stripping milestone sentences from the Sessions
 - [OPEN, from M960, 2026-12-25] Decide whether displayed net-draw figures move to the basis without the closure term (spec and blind audit needed; M960 changed wording only).
 - [OPEN, from M959, 2026-12-25] New quantities moved out of M959 (M969; spec and blind audit): support floor for Records (minimum distance and loaded-pair count); regeneration net of simultaneous draw as a second figure (bars unchanged); cell-spread maxima from steady-current pairs. Layout item (open Overview with the example buffer window) waits for the owner with M965.
 
-- [OPEN, from M954; wording part done in M973] `attenuationDistance.ci95Km` bootstraps unweighted day means while its point is sample-pooled.
+- [OPEN, from M975] `attenuationDistance` is not estimable in any population now; when a point appears, blind audit before it is shown (analyses/M975_spec.md Rev 1).
 
 ### 0.2 Waiting for an owner decision (do not start without it)
 - [OPEN] Whether and how to SHOW the decimation resolution brackets on the dashboard (M879 to M888, M899 to M901; all payload-only partial brackets): one limitations section or the article's limitations; needs a rendered-text check; the audited families M895 to M898 and M882 / M883 say a second bootstrap-inclusive audit before any surfacing where noted.
