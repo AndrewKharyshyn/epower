@@ -1,10 +1,11 @@
+Plan and order of work: `docs/next_steps_plan.md` (2026-12-26).
 - [OPEN, from M977] Plainer wording, later parts: other tabs, payload-generated text, methodology blocks. Typed literal 'about 38% engine load' in Cross-Session Confirmations is not bound to S.*.
 - [OPEN, from M976] Readings of -36 C (oil_uk, engine coolant) and a constant -40 C fuel-rail channel look like sentinel codes: check the sample bounds (sample_bounds.py).
 # Open items and the next-ingestion checklist (written 2026-11-16, after M705)
 
 - [CLOSED, M970] Daily-profile stability index now counts each bootstrap day once.
-- [OPEN, from M972, owner decision] Apparent net battery energy over the deceleration intervals is in the payload (regenNetEnergyV2), not displayed. Owner: display it or not, and if displayed, the bars' population or strict speed drops as headline. Before any display: script-written I/V lag, integration and offset sensitivity for both strata, then audit (Director). A sentence that the bars count charging only may ship after a wording review.
-- [OPEN, from M957, owner decision] Displayed turnover still appears on the legacy 2.1 kWh basis in the threshold blocks and the energy Monte Carlo (kept on purpose by M413/M415; the 20,000 GTC threshold has no stated basis). Remove or rebase (rebase needs a blind audit), with or after M951 stage 2.
+- [CLOSED 2026-12-26] M972 net regeneration: owner left the decision to Claude; not displayed (too sensitive to a 1 s lag); M977 added that the bars count only energy into the battery.
+- [OPEN] M957 turnover basis: owner decided 2026-12-26 on one capacity figure; stages in analyses/M978_spec.md and docs/next_steps_plan.md.
 - [OPEN, from M970] Before the daily day groups are displayed or described as distinct groups: a null test under a new spec (the 0.4 criterion is also met by unstructured data).
 - [OPEN, from M970] `_daily_fingerprints` reports engine starts per hour as 0 for a drive the frame loader does not serve (missing data shown as zero): fail or set missing.
 - [OPEN, from M961] Not changed because each defines a column or a method: longest high-speed discharge run not ended by a logging gap (compute_drive_summary_v6.py); missing engine rpm counted as engine off (master column and compute_summary_arrays.py regen path); heat-soak fits keep the naive local gap (M904); `time_end` has no midnight wrap in `_soc_band_reset`; isolated speed spikes.

@@ -10,14 +10,15 @@ import copy, datetime, hashlib, inspect, json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import numpy as np, pandas as pd
+from capacity_ref import CAP_AH_RATED, CAP_KWH_LEGACY
 
 ARR = os.path.join(ROOT, "summary_arrays.json")
 OUT = os.path.join(ROOT, "analyses", "M553_check.json")
 CACHE = os.path.join(ROOT, "window_cache")
 GAP_S = 5.0
-CAPS = (1.5, 2.1, 3.0)                 # assumed windows (kWh), CAP_KWH = 2.1 verified:false and unchanged
-CAP_MAIN = 2.1
-AH_LEAD = 5.0                          # OEM Article-10 rated 5 Ah: an Ah twin, a lead, not adopted
+CAPS = (1.5, CAP_KWH_LEGACY, 3.0)      # assumed windows (kWh), CAP_KWH = 2.1 verified:false and unchanged
+CAP_MAIN = CAP_KWH_LEGACY
+AH_LEAD = CAP_AH_RATED                 # OEM Article-10 rated 5 Ah: an Ah twin, a lead, not adopted
 SHARES = (0.25, 0.5, 1.0)
 MIN_ELIG_S = (600.0, 1800.0)
 PCTS = (50, 90, 95, 99)
@@ -135,10 +136,10 @@ def stratum_block(recs, soc_range):
     R = gross[ok] / ku[ok]; rd = [d for d, o in zip(days, ok) if o]
     medci = _boot(R, rd, np.median) if len(set(rd)) >= 5 else None
     rl = gross[ku > 0] / np.maximum(kl[ku > 0], 1e-12)
-    used = {c: res["assumedWindow"][str(c)]["drivesWithShareAtLeast1.0"]["share"] for c in (1.5, 2.1)}
+    used = {c: res["assumedWindow"][str(c)]["drivesWithShareAtLeast1.0"]["share"] for c in (1.5, CAP_KWH_LEGACY)}
     res["throughputOverExcursion"] = {"definition": "R = gross_throughput_kwh / terminal-energy excursion (upper bracket); CAP-free", "median": round(float(np.median(R)), 3), "ci95": [round(c, 3) for c in medci] if medci else None,
                                       "p5": round(float(np.percentile(R, 5)), 3), "nDrives": int(ok.sum()), "nDays": len(set(rd)), "excludedZeroExcursion": int((~ok).sum()), "medianLowerBracket": round(float(np.median(rl)), 3)}
-    for c in (1.5, 2.1):
+    for c in (1.5, CAP_KWH_LEGACY):
         res["throughputOverExcursion"][f"verdictAtCap{c}"] = ("consistent with buffer use" if (medci and medci[0] > R_THRESHOLD and used[c] <= WINDOW_USED_MAX) else "not supported")
     res["throughputOverExcursion"]["rule"] = f"consistent with buffer use iff lower 95 % bound of median R > {R_THRESHOLD} AND share of drives with share >= 1.0 <= {WINDOW_USED_MAX}; otherwise not supported"
     if len(recs) > 2:

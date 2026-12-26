@@ -9,6 +9,7 @@ import copy, hashlib, json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import numpy as np
+from capacity_ref import CAP_KWH_LEGACY
 
 SPEC = "analyses/M856_spec.md"
 F7_PP = 40.0
@@ -189,7 +190,7 @@ def build_packets(EP, dm, recs, stats, A_pub, gates):
 
 
 # ------------------------------------------------------------------------------------------------ window
-def weighted_window_sensitivity(WU, fast, slow, soc_cap=2.1):
+def weighted_window_sensitivity(WU, fast, slow, soc_cap=CAP_KWH_LEGACY):
     """Equal-group-weight mixture (spec section 7): weighted median of R and weighted share of drives with share >= 1.0 at 2.1 kWh, each group 50 %; day-clustered bootstrap with the group weights re-normalised in each draw."""
     def vals(rs):
         ku = np.array([r["rec"]["kwh"]["upper"] for r in rs]); gr = np.array([r["gross"] for r in rs]); ok = ku > 0

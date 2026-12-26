@@ -56,7 +56,11 @@ cross-check.
 import json
 import numpy as np
 
-CAP_KWH_CURRENT = 2.1
+import importlib.util as _ilu_cr, os as _os_cr      # M978: the capacity references come from tools/capacity_ref.py (path-based: tools/ is not on sys.path for every importer)
+_sp_cr = _ilu_cr.spec_from_file_location("capacity_ref", _os_cr.path.join(_os_cr.path.dirname(_os_cr.path.abspath(__file__)), "tools", "capacity_ref.py"))
+_CR = _ilu_cr.module_from_spec(_sp_cr)
+_sp_cr.loader.exec_module(_CR)
+CAP_KWH_CURRENT = _CR.CAP_KWH_LEGACY
 CAP_KWH_ALT = 1.80          # 5.0 Ah x this corpus's V_pack_median (359.2 V)
                              # / 1000 -- the one officially-disclosure-
                              # consistent alternative; not a random draw.

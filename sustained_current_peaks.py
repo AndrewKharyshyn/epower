@@ -45,7 +45,11 @@ CSVDIR   = os.environ.get('CSVDIR', '/mnt/project')
 MASTER   = os.path.join(CSVDIR, 'drive_master.csv')
 CUR_COL  = '[BMS] HV Battery Current (A)'
 GATE_A   = 900.0          # |I| >= 900 A -> logging artifact (master gate)
-CAP_KWH  = 2.1            # UNVERIFIED pack capacity assumption
+import importlib.util as _ilu_cr, os as _os_cr      # M978: the capacity references come from tools/capacity_ref.py (path-based: tools/ is not on sys.path for every importer)
+_sp_cr = _ilu_cr.spec_from_file_location("capacity_ref", _os_cr.path.join(_os_cr.path.dirname(_os_cr.path.abspath(__file__)), "tools", "capacity_ref.py"))
+_CR = _ilu_cr.module_from_spec(_sp_cr)
+_sp_cr.loader.exec_module(_CR)
+CAP_KWH  = _CR.CAP_KWH_LEGACY            # UNVERIFIED pack capacity assumption
 WINDOWS  = (1, 5, 10, 30)
 # shipped M273 sustained-discharge record (corpus maxima) — reproduction gate
 DIS_GOLD = {1: 205.1, 5: 173.4, 10: 145.1, 30: 82.7}

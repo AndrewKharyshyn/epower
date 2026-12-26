@@ -9,12 +9,13 @@ import numpy as np
 import pandas as pd
 
 import soak_tau as ST
+from capacity_ref import CAP_KWH_LEGACY
 
 B_DEFAULT = ST.B_DEFAULT
 SEED = ST.SEED
 ODO_JUMP_KM = 0.5
 DISAGREE_FRAC = 0.25
-CAP_KWH_ASSUMED = 2.1
+CAP_KWH_ASSUMED = CAP_KWH_LEGACY
 
 
 def gap_table(dm):

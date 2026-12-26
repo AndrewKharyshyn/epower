@@ -4,6 +4,21 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M978 (2026-12-26): One source for the battery capacity figure; ingestion crash fixed
+
+**Rationale.** Owner 2026-12-26: one capacity figure everywhere; this is groundwork only (analyses/M978_spec.md). Grouped plan in docs/next_steps_plan.md.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Gates.** Director spec review (revise, applied). Equality proof old code against new (analyses/M978_result.json): no value differences; no blind audit (no value changes). Semantic gate 0 failed. Full local test list and release check left to CI.
+
+**Delta.** No figure changes. tools/capacity_ref.py holds the capacity figures; 15 files read it; a test blocks new typed capacity literals. Fixed: build_summary_arrays read an undefined name `cfg` since M958, so the next ingestion would have failed; new test for undefined globals. All-year amendment written before the winter data (analyses/M978_amendment_M852.md).
+
+**Limits.** Raw-stage writers are checked for function equivalence only. The next ingestion re-extracts the exposure_vector and records_support caches. The dashboard still uses two capacity bases.
+
+**Files.** `tools/capacity_ref.py`, `compute_summary_arrays.py`, `compute_drive_summary_v6.py`, `release_check.py`, `.github/workflows/ci.yml`, `tests/synthetic/test_m978_capacity_ref.py`, `tests/synthetic/test_no_undefined_globals.py`, `docs/next_steps_plan.md`, `docs/open_items.md`.
+
+
 ## M977 (2026-12-26): Plainer wording on Overview and Conclusions
 
 **Rationale.** Owner 2026-12-26: simpler wording instead of a two-level layout (analyses/M977_spec.md; before/after in analyses/M977_changes.md).
