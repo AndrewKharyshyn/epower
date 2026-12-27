@@ -163,6 +163,7 @@ def main():
     ap.add_argument("--collect-stops", action="store_true", help="M610b: discovery pass: stages whose gate needs a ruling (acknowledgeable escalations) record a stop (runs/<ts>/stops/) and are treated as acknowledged with their splice withheld, so every escalation of the batch is found in one pass; any other failure still stops it. Never commits: the tree is always rolled back; exit code 6 = collect_done (tools/stop_protocol.py)")
     ap.add_argument("--continue-on-gate-failure", action="store_true", help="M722: with --collect-stops: a plain gate failure of a stage outside COLLECT_HARD_STOPS is recorded (runs/<ts>/gate_failures.json) and the pass goes on to the next stage (default unchanged: the first plain failure ends the pass); result collect_done_with_gate_failures, exit code 7; still never commits")
     ap.add_argument("--record-normalised", action="store_true", help="M610b pilot: record in status.json, per stage, the normalised hash of every declared output (tools/state_hash.py normalised_sha: pre-registered run-time stamp leaves dropped) so tools/collect_pass_compare.py can compare a collect pass with the real run; slower, never needed for an ordinary run")
+    ap.add_argument("--prune", action="store_true", help="M982: after a green full run also DELETE old checkpoint chains, closed journals and ingest_core backups (tools/prune_runs.py); default: only list them in runs/<ts>/prune.json")
     ap.add_argument("--recover", action="store_true", help="M416: roll back an interrupted or kept release from its journal, then exit")
     ap.add_argument("--keep-code-edits", action="store_true", help="M929: with --recover, keep code files edited after the snapshot (default: stop and list them)")
     ap.add_argument("--discard-code-edits", action="store_true", help="M929: with --recover, restore the snapshot over code files edited after it")
@@ -396,6 +397,15 @@ def main():
     json.dump(status, open(os.path.join(rd, "status.json"), "w"), indent=1)
     if full_run and not skip_ids and status["result"] == "ok" and not collect_token:
         RF.save_ledger(ROOT, RF.components(ROOT, cfg["stages"]), ts)      # M385: state left by a fully green, fully executed run
+        if journal is not None:                       # M982: last action of a green run: nothing it needs is left to do, the lock is released; upkeep never changes the result
+            try:
+                import prune_runs as PR_
+                pr = PR_.prune(ROOT, apply=a.prune)
+                with open(os.path.join(rd, "prune.json"), "w", encoding="utf-8", newline="\n") as f_:
+                    json.dump(pr, f_, indent=1)
+                print("run_ingest: pruning: %s, %d item(s) %s" % (pr["status"], len(pr["deleted" if a.prune else "wouldDelete"]), "deleted" if a.prune else "could be deleted (listed only; --prune deletes)"), file=sys.stderr)
+            except Exception as ex_:                              # a toy root without the module, an unreadable folder
+                print("run_ingest: pruning skipped: %r" % (ex_,), file=sys.stderr)
     print(json.dumps({"run": ts, "result": status["result"], "status_path": os.path.relpath(os.path.join(rd, "status.json"), ROOT)}))
     return rc_final
 

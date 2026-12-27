@@ -105,5 +105,5 @@ if __name__ == "__main__":
     recs.insert(idx, rec); a["records"] = recs
     a["_artifactStamps"]["records"]["computationStatusNote"] = re.sub(r" \| M284:.*$", "", a["_artifactStamps"]["records"]["computationStatusNote"]) + \
         " | M284: added excitation-gated pack-resistance-proxy record (method, gate, covariates, bootstrap interval, gate sensitivity; not SOH) per audit Sec 10."
-    json.dump(a, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(a, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     print(rec["metric"], "|", rec["value"], "|", rec["drive"]); print(rec["note"])

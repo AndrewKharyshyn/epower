@@ -14,7 +14,11 @@ import datetime as dt, hashlib, json, os, re, shutil, sys, time
 
 EXCLUDE_TOP = {".git", "node_modules", "runs", "raw", "raw_only", "raw_cache", "drive_raw_cache", "capacity_cache", "audit", "tabtext", ".pytest_cache", ".claude",
                # M575: git-ignored, content-keyed caches (83k of the 92k journaled files; the snapshot took 27 min and every rollback/recover rescanned it); a rollback leaves their entries, which are keyed and additive
-               "bridge_cache", "cell_cache", "csr_cache", "duration_cache", "ecf_cache", "packet_cache", "pair_cache", "powerpeak_cache", "probe_cache", "regen_cache", "validity_cache", "window_cache"}   # regenerable caches, git-ignored logs, raw originals
+               "bridge_cache", "cell_cache", "csr_cache", "duration_cache", "ecf_cache", "packet_cache", "pair_cache", "powerpeak_cache", "probe_cache", "regen_cache", "validity_cache", "window_cache",
+               # M982 (analyses/M982_spec.md): 12 more git-ignored per-drive caches; an entry is reused only when the raw sha256 AND an automatic code hash match, so an entry left by a rolled-back run is harmless.
+               # Deliberately NOT here: bms_map_cache and seasonal_fits_cache (hand-set version in the key, no code hash), reverse_mask_cache (tools/start_hazard.py reads entries of any code tag).
+               "bms_regen_cache", "cnc_cache", "exposure_vector_cache", "m588_cache", "records_cache", "reverse_tau0_cache", "reverse_tau0_cache_obd", "rpm_window_cache", "scenario_cache", "soc_events_cache",
+               "torque_decoder_cache", "tp_cache"}   # regenerable caches, git-ignored logs, raw originals
 MAX_COPY_BYTES = 30_000_000   # larger files are hashed (changes are detected and reported) but not copied: a rollback cannot restore them and says so (rollback_failed)
 EXCLUDE_ANY = {"__pycache__"}
 EXCLUDE_SUFFIX = (".pyc",)

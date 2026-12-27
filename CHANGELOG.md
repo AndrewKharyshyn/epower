@@ -4,6 +4,23 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M982 (2026-12-27): Speed and upkeep: cache exclusions, parallel scenario step, opt-in pruning, LF post-step writers
+
+**Rationale.** Release snapshots stop hashing regenerable caches, the scenario step runs independent parts in parallel, old run artefacts can be listed or pruned, and Windows runs no longer rewrite line endings.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**What changed** (spec and results `analyses/M982_spec.md`; no dashboard value changes, no summary file changed):
+- 12 regenerable cache folders (16,894 files) excluded from the release snapshot and checkpoints; 3 stay journaled because nothing keys them to their code. A process killed mid-write can leave a cut-off cache file that rollback does not remove: the next read stops with an error; delete that file.
+- Scenario step: independent parts run in parallel (`--workers 1` is the serial path); all six outputs matched the committed serial files byte for byte; 2390 s against 3188 s and 4481 s in the last two serial runs.
+- `tools/prune_runs.py`: keeps 2 checkpoint chains, 5 closed journals, 2 `ingest_core` backups; refuses during a live run. **Nothing is deleted automatically**: a green full run only lists candidates, deletion needs `--prune`, and the limits await the owner.
+- Six post-step writers write LF on every platform (`test_post_step_idempotent.py` now passes on Windows).
+
+**Checks.** New test `test_m982_upkeep.py` and related Python tests pass on Windows. No full local `ci_local` / `release_check`; CI is the full gate. Master MD5 unchanged.
+
+**Files.** `.github/workflows/ci.yml`, `cohort_distributions.py`, `f03_provenance_flag.py`, `patch_m284_data.py`, `records_rainflow.py`, `records_resistance.py`, `refresh_seasonal_kpis.py`, `tools/release_journal.py`, `tools/run_ingest.py`, `tools/scenario_refresh.py`, `analyses/M982_spec.md`, `tests/synthetic/test_m982_upkeep.py`, `tools/prune_runs.py`.
+
+
 ## M981 (2026-12-27): Plainer wording; unsupported high-speed blending and SoC claims withdrawn; load figure bound to data
 
 **Rationale.** Easier reading on Charts, Distribution and Highway vs city, internal codes and hashes moved out of reader text, and several old claims that the data do not support replaced or withdrawn.

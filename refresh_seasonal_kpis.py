@@ -138,7 +138,7 @@ if __name__ == "__main__":
     p = os.path.join(WORK, "summary_arrays.json")
     arr = json.load(open(p, encoding="utf-8"))
     arr = refresh(arr)
-    with open(p, "w", encoding="utf-8") as f:
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
         json.dump(arr, f, ensure_ascii=False, indent=1)
     ei = arr["seasonalCharts"]["charts"]["EnergyIntensity"]["data"]
     for k, v in ei.items():
