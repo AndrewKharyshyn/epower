@@ -16,7 +16,7 @@ def main():
     base = {"nDrives": 3, "evKm": 1.5}
     extra = dict(base, detectorSensitivity={"x": 1}, zeroFuelVariant={"y": 2})
     v, add = top({"evTraction": extra}, "evTraction")
-    assert add == {"evTraction": ("detectorSensitivity", "zeroFuelVariant")}, add
+    assert add == {"evTraction": ("detectorSensitivity", "zeroFuelVariant"), "energyPath": ("rpmUnknown",)}, add      # M980
     assert v == base, v
     # any other extra leaf is NOT excluded (parity would fail)
     v, _ = top({"evTraction": dict(base, newLeaf=1)}, "evTraction")

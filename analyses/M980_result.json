@@ -1,0 +1,1317 @@
+{
+ "milestone": "M980",
+ "spec": "analyses/M980_spec.md Rev 1",
+ "generatedAt": "2026-12-26T23:20:59.690788+00:00",
+ "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+ "nDrives": 878,
+ "provenance": "raw/ = sha256-verified originals (M366); control and patched arrays builds with tools/m919_arrays_build.py, then the affected stages, spliced by tools/m980_splice.py",
+ "verdicts": {
+  "6 h": {
+   "n": 48,
+   "nDays": 18,
+   "nIntervals": 22,
+   "diffPp": -0.75,
+   "diffCi95": [
+    -4.0,
+    1.76
+   ],
+   "diffCi95Interval": [
+    -6.5,
+    4.5
+   ],
+   "rankEffect": -0.036,
+   "rankEffectCi95": [
+    -0.146,
+    0.075
+   ],
+   "rankEffectCi95Interval": [
+    -0.211,
+    0.185
+   ],
+   "verdict": "not resolved"
+  },
+  "12 h": {
+   "n": 61,
+   "nDays": 22,
+   "nIntervals": 25,
+   "diffPp": -0.5,
+   "diffCi95": [
+    -3.5,
+    2.0
+   ],
+   "diffCi95Interval": [
+    -6.5,
+    5.0
+   ],
+   "rankEffect": -0.033,
+   "rankEffectCi95": [
+    -0.133,
+    0.071
+   ],
+   "rankEffectCi95Interval": [
+    -0.209,
+    0.191
+   ],
+   "verdict": "not resolved"
+  },
+  "24 h": {
+   "n": 110,
+   "nDays": 32,
+   "nIntervals": 30,
+   "diffPp": -1.0,
+   "diffCi95": [
+    -4.0,
+    1.5
+   ],
+   "diffCi95Interval": [
+    -6.5,
+    4.5
+   ],
+   "rankEffect": -0.049,
+   "rankEffectCi95": [
+    -0.136,
+    0.039
+   ],
+   "rankEffectCi95Interval": [
+    -0.193,
+    0.132
+   ],
+   "verdict": "not resolved"
+  },
+  "44 h": {
+   "n": 151,
+   "nDays": 43,
+   "nIntervals": 31,
+   "diffPp": -2.0,
+   "diffCi95": [
+    -5.0,
+    1.5
+   ],
+   "diffCi95Interval": [
+    -7.5,
+    4.0
+   ],
+   "rankEffect": -0.072,
+   "rankEffectCi95": [
+    -0.152,
+    0.005
+   ],
+   "rankEffectCi95Interval": [
+    -0.207,
+    0.104
+   ],
+   "verdict": "not resolved"
+  },
+  "72 h": {
+   "n": 210,
+   "nDays": 54,
+   "nIntervals": 33,
+   "diffPp": -2.5,
+   "diffCi95": [
+    -5.0,
+    0.75
+   ],
+   "diffCi95Interval": [
+    -7.5,
+    3.0
+   ],
+   "rankEffect": -0.082,
+   "rankEffectCi95": [
+    -0.155,
+    -0.01
+   ],
+   "rankEffectCi95Interval": [
+    -0.209,
+    0.084
+   ],
+   "verdict": "not resolved"
+  }
+ },
+ "rho": {
+  "rhoHoursVsCeiling": 0.18,
+  "rhoCi95": [
+   0.069,
+   0.286
+  ],
+  "rhoNDays": 147,
+  "rhoCi95Interval": [
+   -0.159,
+   0.366
+  ],
+  "rhoNIntervals": 34,
+  "rhoSensitivity": {
+   "monthAdjusted": {
+    "rho": -0.06,
+    "ci95": [
+     -0.146,
+     0.03
+    ],
+    "ci95Interval": [
+     -0.146,
+     0.158
+    ],
+    "n": 748,
+    "nDays": 147,
+    "nIntervals": 34,
+    "pDayCluster": 0.1925
+   },
+   "within168h": {
+    "rho": -0.082,
+    "ci95": [
+     -0.25,
+     0.089
+    ],
+    "ci95Interval": [
+     -0.304,
+     0.122
+    ],
+    "n": 338,
+    "nDays": 79,
+    "nIntervals": 33,
+    "pDayCluster": 0.3559
+   }
+  }
+ },
+ "rpmUnknown": {
+  "kwh": 0.055,
+  "pct": 0.005,
+  "nDrives": 8,
+  "nDays": 8,
+  "inResidualKwh": 0.055,
+  "inBrakingKwh": 0.0,
+  "nDrivesChecked": 862,
+  "note": "calculated from the logged current, voltage and rpm timing; a sample without an rpm reading in the alignment window is counted as engine-off in the bar"
+ },
+ "run130": {
+  "reproduction": {
+   "nCompared": 864,
+   "nMismatch": 0,
+   "examples": []
+  },
+  "note": "all drives re-extracted from raw with the gap rule; equal to the master column written under the former rule"
+ },
+ "line644": "sign_check is the same on every drive with and without the rule",
+ "line4498": {
+  "steps": 169974,
+  "stepsAcrossGap": 7,
+  "drives": 6,
+  "days": 6,
+  "kePct": 0.051,
+  "chargePct": 0.001,
+  "maxGapS": 17.0,
+  "zones": [
+   {
+    "zone": [
+     0,
+     30
+    ],
+    "steps": 88807,
+    "acrossGap": 3,
+    "capturePct": 49.4,
+    "capturePctWithout": 49.41
+   },
+   {
+    "zone": [
+     30,
+     60
+    ],
+    "steps": 51518,
+    "acrossGap": 2,
+    "capturePct": 68.58,
+    "capturePctWithout": 68.6
+   },
+   {
+    "zone": [
+     60,
+     90
+    ],
+    "steps": 25384,
+    "acrossGap": 1,
+    "capturePct": 61.34,
+    "capturePctWithout": 61.38
+   },
+   {
+    "zone": [
+     90,
+     300
+    ],
+    "steps": 4265,
+    "acrossGap": 1,
+    "capturePct": 62.98,
+    "capturePctWithout": 63.08
+   }
+  ]
+ },
+ "checks": {
+  "unlistedLeaves": [],
+  "nChangedLeaves": 127,
+  "largestRegenMovePoints": 0.2,
+  "shoulderOrColdRegenMoved": false
+ },
+ "changedLeaves": [
+  {
+   "leaf": "records/34/note",
+   "old": "Longest unbroken run at 130 km/h or more with the engine above 400 rpm and the battery discharging at every reading, no interval longer than 2.5 s. Runner-up on another day: 15.6 s (Jul26 D2). Former value, kept as context: 19.2 s (Jul14 D4): a capped timeline that sums time steps across log gaps. An observed run, not a limit set by the SoC floor. A sampled maximum: it carries counts, not an interval. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%.",
+   "new": "Longest unbroken run at 130 km/h or more with the engine above 400 rpm and the battery discharging at every reading, no interval longer than 2.5 s. Runner-up on another day: 15.6 s (Jul26 D2). Former value, kept as context: 19.2 s (Jul14 D4): a less strict rule that checks the state only at the end of each time step and counts steps of up to 5 s. An observed run, not a limit set by the SoC floor. A sampled maximum: it carries counts, not an interval. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%.",
+   "added": false
+  },
+  {
+   "leaf": "records/34/former/note",
+   "old": "Longest contiguous run of net discharge above 130 km/h, taken from the per-drive run column (capped timeline steps are summed across log gaps, so a gap does not break a run and the value can overstate it). An observed run maximum: not a limit set by the SoC floor and not evidence that the SoC floor forced a speed compromise. Cumulative exposure is a separate row below. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%.",
+   "new": "Longest contiguous run of net discharge above 130 km/h, taken from the per-drive run column (the state is checked only at the end of each time step and steps of up to 5 s count, so the value can overstate the run). An observed run maximum: not a limit set by the SoC floor and not evidence that the SoC floor forced a speed compromise. Cumulative exposure is a separate row below. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%.",
+   "added": false
+  },
+  {
+   "leaf": "energyPath/rpmUnknown",
+   "old": null,
+   "new": {
+    "kwh": 0.055,
+    "pct": 0.005,
+    "nDrives": 8,
+    "nDays": 8,
+    "inResidualKwh": 0.055,
+    "inBrakingKwh": 0.0,
+    "nDrivesChecked": 862,
+    "note": "calculated from the logged current, voltage and rpm timing; a sample without an rpm reading in the alignment window is counted as engine-off in the bar"
+   },
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/nDays",
+   "old": null,
+   "new": 18,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/nIntervals",
+   "old": null,
+   "new": 22,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/diffPp",
+   "old": null,
+   "new": -0.75,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/diffCi95",
+   "old": null,
+   "new": [
+    -4.0,
+    1.76
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/diffCi95Interval",
+   "old": null,
+   "new": [
+    -6.5,
+    4.5
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/pDayCluster",
+   "old": null,
+   "new": 0.4949,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/pIntervalCluster",
+   "old": null,
+   "new": 0.8308,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/verdict",
+   "old": null,
+   "new": "not resolved",
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/rankEffect",
+   "old": null,
+   "new": -0.036,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/rankEffectCi95",
+   "old": null,
+   "new": [
+    -0.146,
+    0.075
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/0/rankEffectCi95Interval",
+   "old": null,
+   "new": [
+    -0.211,
+    0.185
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/nDays",
+   "old": null,
+   "new": 22,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/nIntervals",
+   "old": null,
+   "new": 25,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/diffPp",
+   "old": null,
+   "new": -0.5,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/diffCi95",
+   "old": null,
+   "new": [
+    -3.5,
+    2.0
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/diffCi95Interval",
+   "old": null,
+   "new": [
+    -6.5,
+    5.0
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/pDayCluster",
+   "old": null,
+   "new": 0.5889,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/pIntervalCluster",
+   "old": null,
+   "new": 0.8728,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/verdict",
+   "old": null,
+   "new": "not resolved",
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/rankEffect",
+   "old": null,
+   "new": -0.033,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/rankEffectCi95",
+   "old": null,
+   "new": [
+    -0.133,
+    0.071
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/1/rankEffectCi95Interval",
+   "old": null,
+   "new": [
+    -0.209,
+    0.191
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/nDays",
+   "old": null,
+   "new": 32,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/nIntervals",
+   "old": null,
+   "new": 30,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/diffPp",
+   "old": null,
+   "new": -1.0,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/diffCi95",
+   "old": null,
+   "new": [
+    -4.0,
+    1.5
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/diffCi95Interval",
+   "old": null,
+   "new": [
+    -6.5,
+    4.5
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/pDayCluster",
+   "old": null,
+   "new": 0.4549,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/pIntervalCluster",
+   "old": null,
+   "new": 0.8093,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/verdict",
+   "old": null,
+   "new": "not resolved",
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/rankEffect",
+   "old": null,
+   "new": -0.049,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/rankEffectCi95",
+   "old": null,
+   "new": [
+    -0.136,
+    0.039
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/2/rankEffectCi95Interval",
+   "old": null,
+   "new": [
+    -0.193,
+    0.132
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/nDays",
+   "old": null,
+   "new": 43,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/nIntervals",
+   "old": null,
+   "new": 31,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/diffPp",
+   "old": null,
+   "new": -2.0,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/diffCi95",
+   "old": null,
+   "new": [
+    -5.0,
+    1.5
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/diffCi95Interval",
+   "old": null,
+   "new": [
+    -7.5,
+    4.0
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/pDayCluster",
+   "old": null,
+   "new": 0.2904,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/pIntervalCluster",
+   "old": null,
+   "new": 0.6848,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/verdict",
+   "old": null,
+   "new": "not resolved",
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/rankEffect",
+   "old": null,
+   "new": -0.072,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/rankEffectCi95",
+   "old": null,
+   "new": [
+    -0.152,
+    0.005
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/3/rankEffectCi95Interval",
+   "old": null,
+   "new": [
+    -0.207,
+    0.104
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/nDays",
+   "old": null,
+   "new": 54,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/nIntervals",
+   "old": null,
+   "new": 33,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/diffPp",
+   "old": null,
+   "new": -2.5,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/diffCi95",
+   "old": null,
+   "new": [
+    -5.0,
+    0.75
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/diffCi95Interval",
+   "old": null,
+   "new": [
+    -7.5,
+    3.0
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/pDayCluster",
+   "old": null,
+   "new": 0.1475,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/pIntervalCluster",
+   "old": null,
+   "new": 0.5634,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/verdict",
+   "old": null,
+   "new": "not resolved",
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/rankEffect",
+   "old": null,
+   "new": -0.082,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/rankEffectCi95",
+   "old": null,
+   "new": [
+    -0.155,
+    -0.01
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/windows/4/rankEffectCi95Interval",
+   "old": null,
+   "new": [
+    -0.209,
+    0.084
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/pHoursVsCeiling",
+   "old": 6.426884574591158e-07,
+   "new": 0.0025,
+   "added": false
+  },
+  {
+   "leaf": "socBandReset/retracted/reason",
+   "old": "the drives the claim rested on (Jun 16-18) were already 50-97 h past the last highway drive, so they cannot bound a 44 h window; across the full corpus no elevation above the baseline is resolved at any tested window and hours-since-highway does not predict urban ceiling monotonically.",
+   "new": "the drives the claim rested on (Jun 16-18) were already 50-97 h past the last highway drive, so they cannot bound a 44 h window; over all urban drives no raised ceiling is resolved at any tested window (limits by calendar day and by highway interval), and no time course is established.",
+   "added": false
+  },
+  {
+   "leaf": "socBandReset/baselineNDays",
+   "old": null,
+   "new": 84,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/baselineNIntervals",
+   "old": null,
+   "new": 8,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/rhoCi95",
+   "old": null,
+   "new": [
+    0.069,
+    0.286
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/rhoN",
+   "old": null,
+   "new": 748,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/rhoNDays",
+   "old": null,
+   "new": 147,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/rhoCi95Interval",
+   "old": null,
+   "new": [
+    -0.159,
+    0.366
+   ],
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/rhoNIntervals",
+   "old": null,
+   "new": 34,
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/rhoSensitivity",
+   "old": null,
+   "new": {
+    "monthAdjusted": {
+     "rho": -0.06,
+     "ci95": [
+      -0.146,
+      0.03
+     ],
+     "ci95Interval": [
+      -0.146,
+      0.158
+     ],
+     "n": 748,
+     "nDays": 147,
+     "nIntervals": 34,
+     "pDayCluster": 0.1925
+    },
+    "within168h": {
+     "rho": -0.082,
+     "ci95": [
+      -0.25,
+      0.089
+     ],
+     "ci95Interval": [
+      -0.304,
+      0.122
+     ],
+     "n": 338,
+     "nDays": 79,
+     "nIntervals": 33,
+     "pDayCluster": 0.3559
+    }
+   },
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/canonicalClean",
+   "old": null,
+   "new": {
+    "windows": [
+     {
+      "withinH": 6,
+      "nDays": 18,
+      "nIntervals": 22,
+      "diffPp": -0.75,
+      "diffCi95": [
+       -4.0,
+       2.0
+      ],
+      "diffCi95Interval": [
+       -6.5,
+       4.75
+      ],
+      "pDayCluster": 0.5099,
+      "pIntervalCluster": 0.8378,
+      "verdict": "not resolved",
+      "rankEffect": -0.036,
+      "rankEffectCi95": [
+       -0.145,
+       0.075
+      ],
+      "rankEffectCi95Interval": [
+       -0.211,
+       0.186
+      ]
+     },
+     {
+      "withinH": 12,
+      "nDays": 22,
+      "nIntervals": 25,
+      "diffPp": -0.5,
+      "diffCi95": [
+       -3.5,
+       2.0
+      ],
+      "diffCi95Interval": [
+       -6.5,
+       5.0
+      ],
+      "pDayCluster": 0.6023,
+      "pIntervalCluster": 0.8798,
+      "verdict": "not resolved",
+      "rankEffect": -0.033,
+      "rankEffectCi95": [
+       -0.133,
+       0.071
+      ],
+      "rankEffectCi95Interval": [
+       -0.209,
+       0.192
+      ]
+     },
+     {
+      "withinH": 24,
+      "nDays": 32,
+      "nIntervals": 30,
+      "diffPp": -1.0,
+      "diffCi95": [
+       -4.0,
+       1.5
+      ],
+      "diffCi95Interval": [
+       -6.5,
+       4.5
+      ],
+      "pDayCluster": 0.4709,
+      "pIntervalCluster": 0.8178,
+      "verdict": "not resolved",
+      "rankEffect": -0.049,
+      "rankEffectCi95": [
+       -0.136,
+       0.039
+      ],
+      "rankEffectCi95Interval": [
+       -0.193,
+       0.135
+      ]
+     },
+     {
+      "withinH": 44,
+      "nDays": 43,
+      "nIntervals": 31,
+      "diffPp": -2.0,
+      "diffCi95": [
+       -5.0,
+       1.5
+      ],
+      "diffCi95Interval": [
+       -7.5,
+       4.0
+      ],
+      "pDayCluster": 0.3004,
+      "pIntervalCluster": 0.6908,
+      "verdict": "not resolved",
+      "rankEffect": -0.072,
+      "rankEffectCi95": [
+       -0.152,
+       0.005
+      ],
+      "rankEffectCi95Interval": [
+       -0.208,
+       0.106
+      ]
+     },
+     {
+      "withinH": 72,
+      "nDays": 54,
+      "nIntervals": 33,
+      "diffPp": -2.5,
+      "diffCi95": [
+       -5.0,
+       0.75
+      ],
+      "diffCi95Interval": [
+       -7.5,
+       3.0
+      ],
+      "pDayCluster": 0.155,
+      "pIntervalCluster": 0.5719,
+      "verdict": "not resolved",
+      "rankEffect": -0.082,
+      "rankEffectCi95": [
+       -0.155,
+       -0.009
+      ],
+      "rankEffectCi95Interval": [
+       -0.209,
+       0.085
+      ]
+     }
+    ],
+    "rho": {
+     "rho": 0.181,
+     "ci95": [
+      0.069,
+      0.286
+     ],
+     "ci95Interval": [
+      -0.159,
+      0.366
+     ],
+     "n": 747,
+     "nDays": 147,
+     "nIntervals": 34,
+     "pDayCluster": 0.0025
+    },
+    "rhoMonthAdjusted": {
+     "rho": -0.06,
+     "ci95": [
+      -0.146,
+      0.03
+     ],
+     "ci95Interval": [
+      -0.146,
+      0.158
+     ],
+     "n": 747,
+     "nDays": 147,
+     "nIntervals": 34,
+     "pDayCluster": 0.193
+    }
+   },
+   "added": true
+  },
+  {
+   "leaf": "socBandReset/method",
+   "old": null,
+   "new": {
+    "bootstrap": "percentile, seed 42, 4000 draws, all urban clusters resampled together",
+    "primaryCluster": "calendar day of the drive",
+    "secondCluster": "highway interval: urban drives after the same highway or mixed-highway drive; drives before the first one form one interval",
+    "displayRule": "raised or lower only if the day and the highway-interval 95 % limits of the median difference exclude 0 on the same side; otherwise not resolved (rule set after the sizing run)",
+    "monthAdjustment": "mean rank of each calendar month subtracted from both rank vectors, in the sample and in every draw",
+    "windows": "nested, not adjusted for multiplicity",
+    "spec": "analyses/M980_spec.md Rev 1"
+   },
+   "added": true
+  },
+  {
+   "leaf": "regenByZone/0/n",
+   "old": 88809,
+   "new": 88807,
+   "added": false
+  },
+  {
+   "leaf": "regenByZone/0/effRangeMassUncertainty/0",
+   "old": 48.7,
+   "new": 48.8,
+   "added": false
+  },
+  {
+   "leaf": "regenByZone/0/effRangeMassUncertainty/1",
+   "old": 50.0,
+   "new": 50.1,
+   "added": false
+  },
+  {
+   "leaf": "regenByZone/1/eff",
+   "old": 68.5,
+   "new": 68.6,
+   "added": false
+  },
+  {
+   "leaf": "regenByZone/1/n",
+   "old": 51521,
+   "new": 51518,
+   "added": false
+  },
+  {
+   "leaf": "regenByZone/1/effRangeMassUncertainty/1",
+   "old": 69.2,
+   "new": 69.3,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureMeasured/0/2",
+   "old": 29219,
+   "new": 29218,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureMeasured/1/1",
+   "old": 43.8,
+   "new": 43.9,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureMeasured/1/2",
+   "old": 33067,
+   "new": 33066,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureMeasured/4/1",
+   "old": 69.4,
+   "new": 69.5,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureMeasured/4/2",
+   "old": 15113,
+   "new": 15110,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureMeasuredMassUncertainty/0/1",
+   "old": 9.6,
+   "new": 9.5,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureMeasuredMassUncertainty/1/2",
+   "old": 44.4,
+   "new": 44.5,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureMeasuredMassUncertainty/4/1",
+   "old": 68.7,
+   "new": 68.8,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureMeasuredMassUncertainty/4/2",
+   "old": 70.1,
+   "new": 70.2,
+   "added": false
+  },
+  {
+   "leaf": "regenByTempMeasured/4/n",
+   "old": 44871,
+   "new": 44866,
+   "added": false
+  },
+  {
+   "leaf": "regenByTempMeasured/4/effRangeMassUncertainty/0",
+   "old": 60.4,
+   "new": 60.5,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureMeta/speedEffMax",
+   "old": 69.4,
+   "new": 69.5,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureV2/legacyComparison/temperature/20–30°C/legacy/n",
+   "old": 44871,
+   "new": 44866,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureV2/legacyComparison/temperature/20–30°C/legacy/massRange/0",
+   "old": 60.4,
+   "new": 60.5,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureV2/legacyComparison/speed/0-10/legacy/n",
+   "old": 29219,
+   "new": 29218,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureV2/legacyComparison/speed/10-20/legacy/n",
+   "old": 33067,
+   "new": 33066,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureV2/legacyComparison/speed/10-20/legacy/eff",
+   "old": 43.8,
+   "new": 43.9,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureV2/legacyComparison/speed/40-50/legacy/n",
+   "old": 15113,
+   "new": 15110,
+   "added": false
+  },
+  {
+   "leaf": "regenCaptureV2/legacyComparison/speed/40-50/legacy/eff",
+   "old": 69.4,
+   "new": 69.5,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByZone/data/all/0/n",
+   "old": 88809,
+   "new": 88807,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByZone/data/all/0/effRangeMassUncertainty/0",
+   "old": 48.7,
+   "new": 48.8,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByZone/data/all/0/effRangeMassUncertainty/1",
+   "old": 50.0,
+   "new": 50.1,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByZone/data/all/1/eff",
+   "old": 68.5,
+   "new": 68.6,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByZone/data/all/1/n",
+   "old": 51521,
+   "new": 51518,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByZone/data/all/1/effRangeMassUncertainty/1",
+   "old": 69.2,
+   "new": 69.3,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByZone/data/warm/0/n",
+   "old": 48311,
+   "new": 48309,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByZone/data/warm/0/effRangeMassUncertainty/0",
+   "old": 47.1,
+   "new": 47.2,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByZone/data/warm/1/n",
+   "old": 32113,
+   "new": 32110,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByZone/data/warm/1/effRangeMassUncertainty/1",
+   "old": 69.0,
+   "new": 69.1,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByTempMeasured/data/all/4/n",
+   "old": 44871,
+   "new": 44866,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByTempMeasured/data/all/4/effRangeMassUncertainty/0",
+   "old": 60.4,
+   "new": 60.5,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByTempMeasured/data/warm/4/n",
+   "old": 24118,
+   "new": 24113,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByTempMeasured/data/warm/4/eff",
+   "old": 60.8,
+   "new": 61.0,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByTempMeasured/data/warm/4/effRangeMassUncertainty/0",
+   "old": 60.1,
+   "new": 60.2,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenByTempMeasured/data/warm/4/effRangeMassUncertainty/1",
+   "old": 61.6,
+   "new": 61.7,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/all/0/2",
+   "old": 29219,
+   "new": 29218,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/all/1/1",
+   "old": 43.8,
+   "new": 43.9,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/all/1/2",
+   "old": 33067,
+   "new": 33066,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/all/4/1",
+   "old": 69.4,
+   "new": 69.5,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/all/4/2",
+   "old": 15113,
+   "new": 15110,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/warm/0/2",
+   "old": 16389,
+   "new": 16388,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/warm/1/2",
+   "old": 18243,
+   "new": 18242,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/warm/4/1",
+   "old": 69.5,
+   "new": 69.6,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasured/data/warm/4/2",
+   "old": 10201,
+   "new": 10198,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasuredMassUncertainty/data/all/0/1",
+   "old": 9.6,
+   "new": 9.5,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasuredMassUncertainty/data/all/1/2",
+   "old": 44.4,
+   "new": 44.5,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasuredMassUncertainty/data/all/4/1",
+   "old": 68.7,
+   "new": 68.8,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasuredMassUncertainty/data/all/4/2",
+   "old": 70.1,
+   "new": 70.2,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasuredMassUncertainty/data/warm/0/2",
+   "old": 9.4,
+   "new": 9.3,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasuredMassUncertainty/data/warm/4/1",
+   "old": 68.9,
+   "new": 69.0,
+   "added": false
+  },
+  {
+   "leaf": "seasonalCharts/charts/RegenCaptureMeasuredMassUncertainty/data/warm/4/2",
+   "old": 70.1,
+   "new": 70.2,
+   "added": false
+  }
+ ],
+ "limits": [
+  "8 highway intervals in the baseline, 4 hold 88 % of drives: interval-clustered limits may under-cover",
+  "day-clustered limits ignore dependence within a highway interval",
+  "no ens_outlier_v2 filter in the primary (canonicalClean stored, same verdicts)",
+  "the display rule was set after sizing",
+  "season is not separated from highway use"
+ ],
+ "notRun": [
+  "full tools/ci_local.py and local release_check.py (CI is the full gate)"
+ ],
+ "blindAudit": {
+  "outcome": "all claimed numbers reproduced; wording and disclosure changes only",
+  "rpmUnknownChargeKWh": 0.055,
+  "rpmUnknownNote": "0.055 kWh is charge only",
+  "auditDerivedDischarge": {
+   "kWh": 0.15,
+   "drives": 19,
+   "days": 18,
+   "source": "blind audit, not pipeline-computed"
+  }
+ },
+ "directorDecision": {
+  "decision": "accept",
+  "condition": "merge after wording edits 1-5 and green CI; no re-audit if no number changes"
+ }
+}

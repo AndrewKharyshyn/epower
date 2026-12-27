@@ -999,6 +999,15 @@ RULES.append(Rule('M953-warm-window', "phrase", 'M953: the window includes cold 
 RULES.append(Rule('M953-warm-only', "phrase", 'M953: the window includes cold months', phrase='warm-season only'))
 RULES.append(Rule("M921b-config-cold-start-note", "regex", "M921b: the SOH note states what the counter omits (a cold-start stress term), not that cold start is the dataset's named risk",
                   rx=r"\bdoes not yet reflect winter cold start driving\b|\bthe dataset s 1 named risk\b", scope=("config",)))
+RULES.append(Rule("M980-log-gap-steps", "phrase", "M980: run length text named a cause that is not in the data", phrase="capped timeline steps are summed across log gaps"))
+RULES.append(Rule("M980-log-gap-row", "phrase", "M980: run length text named a cause that is not in the data", phrase="a capped timeline that sums time steps across log gaps"))
+RULES.append(Rule("M980-log-gap-records", "phrase", "M980: run length text named a cause that is not in the data", phrase="it sums capped time steps across log gaps"))
+RULES.append(Rule("M980-monotonic", "phrase", "M980: drives are not independent; no time course is established", phrase="do not predict the later urban ceiling in a steady (monotonic) way"))
+RULES.append(Rule("M980-monotonic-payload", "phrase", "M980: drives are not independent; no time course is established", phrase="hours-since-highway does not predict urban ceiling monotonically"))
+RULES.append(Rule("M980-lower-p", "phrase", "M980: lower ceiling rested on a drive-level p; not resolved by day and by highway interval", phrase="the ceiling is lower than the baseline (unadjusted p)"))
+RULES.append(Rule("M980-lower-p-item", "phrase", "M980: lower ceiling rested on a drive-level p; not resolved by day and by highway interval", phrase="the ceiling is lower than the baseline, not higher (unadjusted p"))
+RULES.append(Rule("M980-nonsig-reset", "phrase", "M980: an unresolved result, no test against zero", phrase="a non-significant result does not prove a reset mechanism"))
+RULES.append(Rule("M980-nonsig-window", "phrase", "M980: an unresolved result, no test against zero", phrase="A non-significant later window does not prove a reset"))
 
 # Ledger id M872 (M856 deviation): the ordered-relation ('monotone') text of the per-period BMS payload is NOT carried into the composite (trend wording on a compiled series, F7). Its OLD wording is a rule SCOPED to the compiled BMS block and the data-bms-composite node.
 M856_SCOPED_BMS = Rule("M856-compiled-wording", "regex", "M872 (M856 deviation 2; SCOPED to bmsPowerMapComposite and data-bms-composite): the ordered-relation text of the per-period map ('is higher / lower in each warmer supported bin', 'no ordered relation is established') is dropped from the composite",

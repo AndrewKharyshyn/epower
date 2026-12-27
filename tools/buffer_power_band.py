@@ -175,11 +175,11 @@ def strict_run(F, G):
 
 
 def capped_run(F):
-    """the pipeline's longest run: per-sample capped dt summed over consecutive samples with speed >= 130, rpm > 400 (NaN -> 0) and Id > 0 (reproduces highspeed_discharge_longest_run_s_130p)."""
+    """the pipeline's longest run: per-sample capped dt summed over consecutive samples with speed >= 130, rpm > 400 (NaN -> 0) and Id > 0 (reproduces highspeed_discharge_longest_run_s_130p). M980: a time step longer than DT_CAP_S ends the run; the sample after it starts a new run at 0 s."""
     q = (F["speed"] >= 130.0) & (np.nan_to_num(F["rpm"], nan=0.0) > RPM_THR) & (np.nan_to_num(F["Id"], nan=0.0) > 0)
     best = cur = 0.0
     for i in range(len(q)):
-        if q[i]:
+        if q[i] and F["raw"][i] <= DT_CAP_S:
             cur += F["dt"][i]
             best = max(best, cur)
         else:

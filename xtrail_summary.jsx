@@ -233,8 +233,7 @@ const M294 = (() => {
   const win = (S.socBandReset?.windows || []);
   const baseC = S.socBandReset?.baselineCeilMedPct;
   const firstElev = win.find(w => w.elevated && w.ceilMedPct > baseC);
-  const lowerH = win.filter(w => w.pVsBaseline < 0.05 && w.ceilMedPct < baseC).map(w => w.withinH);
-  const firstNs = win.find(w => !w.elevated);
+  const lowerH = win.filter(w => w.verdict === "lower").map(w => w.withinH);
   const dr = S.meta?.dateRange || S.dateRange;
   const cc = S.seasonalCharts?._meta?.cohortCounts || {};
   const regimes = ["warm", "shoulder", "cold"].filter(k => (cc[k] || 0) > 0)
@@ -253,8 +252,7 @@ const M294 = (() => {
     peakC: peak ? peak[1] : null, peakT: peak ? peak[0] : null,
     socFirstElevH: firstElev ? firstElev.withinH : null,
     socLowerH: lowerH,
-    socFirstNsH: firstNs ? firstNs.withinH : null,
-    socFirstNsP: firstNs ? firstNs.pVsBaseline : null,
+    socRankOnly: win.filter(w => w.verdict === "not resolved" && w.rankEffectCi95 && (w.rankEffectCi95[1] < 0 || w.rankEffectCi95[0] > 0)),      // M980: rank effect outside 0 by day, median difference not resolved
     socWin6: win.find(w => w.withinH === 6) || null,
     socWin24: win.find(w => w.withinH === 24) || null,
     dateRange: dr,
@@ -5406,6 +5404,11 @@ function EnergyArchitecture() {
           </div>
         ))}
       </div>
+      {E.rpmUnknown && E.rpmUnknown.kwh > 0 ? (
+        <div data-rpm-unknown="1" style={{fontSize:9,color:"#64748b",marginTop:4}}>
+          All drives: {E.rpmUnknown.kwh} kWh ({E.rpmUnknown.pct} % of the charge; {E.rpmUnknown.nDrives} drives, {E.rpmUnknown.nDays} days) arrived without an engine speed reading. The bar counts it as engine-off{E.rpmUnknown.inBrakingKwh === 0 ? " residual charge" : ""}. This amount is calculated, not measured.
+        </div>
+      ) : null}
 
       {/* ── MEASURED: headline quantities ───────────────────────────────── */}
       <div style={{marginTop:10,display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:6}}>
@@ -15607,7 +15610,7 @@ export default function App() {
             const ru = R.runnerUpOtherDay, L = B.legacyRows && B.legacyRows.contiguousRun130, CU = B.legacyRows && B.legacyRows.cumulative130, BC = B.strictRecordByCadence, nIn = X.nNotEligible;
             return (
               <div data-strict-record="1" style={{fontSize:10,color:"#64748b",marginTop:6,lineHeight:1.55}}>
-                <strong style={{color:"#fbbf24"}}>Longest contiguous 130+ km/h discharge run, strict: {R.value.toFixed(1)} s</strong> on {R.day} at {R.clock}. It requires speed of at least 130 km/h, engine speed above 400 rpm and a discharging battery at both ends of every interval, speed and rpm readings within {B.rule.strictRecord.ageMaxS} s, and no interval longer than {B.rule.strictRecord.gapS[0]} s; its duration is the span between the first and last qualifying samples, the sum of those intervals; the state between samples is not observed (the current is polled about every 1 to 1.7 s). The row above shows this value. The former value is a capped timeline, a different rule: it sums capped time steps across log gaps{L ? <> and reads {L.value} s{L.drive === R.drive ? ", on the same drive" : ""}</> : null}. {CU ? <>The cumulative row ({CU.value} s on {CU.drive.replace(".csv", "")}) is a different quantity and is unchanged. </> : null}{same ? <>The strict value and drive are the same for gap limits of {B.rule.strictRecord.gapS[1]} s and {B.rule.strictRecord.gapS[2]} s.</> : <>The strict value depends on the gap limit.</>}{ru ? <> The runner-up on another day is {ru.value.toFixed(1)} s ({ru.marginS.toFixed(1)} s lower); a record is a sampled extremum and carries no interval.</> : null} Winner validity: {R.winnerValidity === "canonical_clean" ? "canonical-clean" : "not canonical-clean"}. {BC && BC.fast && BC.fast.record ? <>Among fast-polled drives the strict maximum is {BC.fast.record.value.toFixed(1)} s ({BC.fast.record.day}); among slow-polled drives {BC.slow && BC.slow.record ? BC.slow.record.value.toFixed(1) + " s (" + BC.slow.record.day + ")" : "n/a"}; the two strata are not compared. </> : null}{nIn} of {X.nEligible + nIn} drives are not eligible for a strict run because the median interval of their aligned current samples (those with a voltage within 1.5 s) is above the gap limit (not counted as zero){X.eligibleByCadence ? <>; eligible: {Object.entries(X.eligibleByCadence).map(([k, v]) => k + "-polled " + v).join(", ")}</> : null}.
+                <strong style={{color:"#fbbf24"}}>Longest contiguous 130+ km/h discharge run, strict: {R.value.toFixed(1)} s</strong> on {R.day} at {R.clock}. It requires speed of at least 130 km/h, engine speed above 400 rpm and a discharging battery at both ends of every interval, speed and rpm readings within {B.rule.strictRecord.ageMaxS} s, and no interval longer than {B.rule.strictRecord.gapS[0]} s; its duration is the span between the first and last qualifying samples, the sum of those intervals; the state between samples is not observed (the current is polled about every 1 to 1.7 s). The row above shows this value. The former value uses a less strict rule: it checks the state only at the end of each time step and counts steps of up to 5 s{L ? <>; it reads {L.value} s{L.drive === R.drive ? ", on the same drive" : ""}</> : null}. {CU ? <>The cumulative row ({CU.value} s on {CU.drive.replace(".csv", "")}) is a different quantity and is unchanged. </> : null}{same ? <>The strict value and drive are the same for gap limits of {B.rule.strictRecord.gapS[1]} s and {B.rule.strictRecord.gapS[2]} s.</> : <>The strict value depends on the gap limit.</>}{ru ? <> The runner-up on another day is {ru.value.toFixed(1)} s ({ru.marginS.toFixed(1)} s lower); a record is a sampled extremum and carries no interval.</> : null} Winner validity: {R.winnerValidity === "canonical_clean" ? "canonical-clean" : "not canonical-clean"}. {BC && BC.fast && BC.fast.record ? <>Among fast-polled drives the strict maximum is {BC.fast.record.value.toFixed(1)} s ({BC.fast.record.day}); among slow-polled drives {BC.slow && BC.slow.record ? BC.slow.record.value.toFixed(1) + " s (" + BC.slow.record.day + ")" : "n/a"}; the two strata are not compared. </> : null}{nIn} of {X.nEligible + nIn} drives are not eligible for a strict run because the median interval of their aligned current samples (those with a voltage within 1.5 s) is above the gap limit (not counted as zero){X.eligibleByCadence ? <>; eligible: {Object.entries(X.eligibleByCadence).map(([k, v]) => k + "-polled " + v).join(", ")}</> : null}.
               </div>
             );
           })()}
@@ -15774,7 +15777,7 @@ export default function App() {
           </GeneralGroup>
 
           <GeneralGroup title="SoC control" evidence={["SoC management"]}>
-            <GeneralConclusion status="derived" text={`The SoC ceiling (the upper end of the band in use) is higher during highway driving. In later urban drives ${M294.socFirstElevH != null ? `a raised ceiling is resolved within ${M294.socFirstElevH} h` : "no raised ceiling is resolved at any tested window"}${M294.socLowerH.length ? `, and within ${M294.socLowerH.join(" h and ")} h the ceiling is lower than the baseline (unadjusted p)` : ""}. No time course is established. This is consistent with a controller that adapts to demand; a non-significant result does not prove a reset mechanism.`} metric={`+${ceilDeltaMed} pp ceiling`} items={["Highway SoC band is higher — chiefly a raised ceiling, not a uniform shift", "The highway ceiling elevation is concurrent with highway driving and is not resolved afterwards"]} />
+            <GeneralConclusion status="derived" text={`The SoC ceiling (the upper end of the band in use) is higher during highway driving. In later urban drives ${M294.socFirstElevH != null ? `a raised ceiling is resolved within ${M294.socFirstElevH} h` : "no raised ceiling is resolved at any tested window"}. No time course is established, and season is not separated from highway use. This is consistent with a controller that adapts to demand; an unresolved result does not prove a reset mechanism.`} metric={`+${ceilDeltaMed} pp ceiling`} items={["Highway SoC band is higher — chiefly a raised ceiling, not a uniform shift", "The highway ceiling elevation is concurrent with highway driving and is not resolved afterwards"]} />
             <GeneralConclusion status="derived" text="Near the top of the SoC range, the logs are consistent with the engine being turned without fuel to use up surplus braking energy (the unfuelled state is inferred, not measured). At the highest speeds the battery works in a narrower SoC window." items={["Near the SoC ceiling the data show a threshold dissipation signature consistent with active defence", "Operating band narrows at the highest speeds"]} />
           </GeneralGroup>
 
@@ -15895,8 +15898,15 @@ export default function App() {
             />
             <ConclusionItem status="derived"
               title="The highway ceiling elevation is concurrent with highway driving and is not resolved afterwards"
-              metric={`highway ceiling median ${S.socBandReset?.highwayCeilMedPct}% vs urban baseline ${S.socBandReset?.baselineCeilMedPct}% · later urban drives: ≤6 h ${M294.socWin6?.ceilMedPct ?? "—"}% (${fmtP(M294.socWin6?.pVsBaseline)}), ≤24 h ${M294.socWin24?.ceilMedPct ?? "—"}% (${fmtP(M294.socWin24?.pVsBaseline)})`}
-              text={`With all drives in time order, the hours since highway driving do not predict the later urban ceiling in a steady (monotonic) way (Spearman \u03C1=${S.socBandReset?.rhoHoursVsCeiling}). ${M294.socFirstElevH != null ? `A raised ceiling is resolved in urban drives within ${M294.socFirstElevH} h of highway driving.` : `No raised ceiling is resolved in later urban drives at any tested window.`}${M294.socLowerH.length ? ` Within ${M294.socLowerH.join(" h and ")} h the ceiling is lower than the baseline, not higher (unadjusted p, several windows tested).` : ""} A non-significant later window does not prove a reset or a controller memory. The data fit a controller that adapts to demand.`}
+              metric={`highway ceiling median ${S.socBandReset?.highwayCeilMedPct}% vs urban baseline ${S.socBandReset?.baselineCeilMedPct}% \u00B7 later urban drives minus baseline: ${[M294.socWin6, M294.socWin24].filter(w => w && w.diffCi95).map(w => `\u2264${w.withinH} h ${w.diffPp.toFixed(1)} pp (95% day-clustered interval ${w.diffCi95[0].toFixed(1)} to ${w.diffCi95[1].toFixed(1)}; ${w.n} drives, ${w.nDays} days in the window)`).join(", ")}; baseline ${S.socBandReset?.baselineN} drives, ${S.socBandReset?.baselineNDays} days`}
+              text={(() => {
+                const B = S.socBandReset || {}, M = B.rhoSensitivity?.monthAdjusted, f = v => Number(v).toFixed(2), ci = c => `${f(c[0])} to ${f(c[1])}`;
+                const rho = B.rhoCi95 && B.rhoCi95Interval ? `Hours since highway driving against the later urban ceiling: Spearman \u03C1=${f(B.rhoHoursVsCeiling)} (95% interval ${ci(B.rhoCi95)} with ${B.rhoNDays} days as clusters, ${ci(B.rhoCi95Interval)} with ${B.rhoNIntervals} intervals between highway drives as clusters)${M ? `; adjusted for calendar month \u03C1=${f(M.rho)} (${ci(M.ci95)} by day)` : ""}. ` : "";
+                const up = M294.socFirstElevH != null ? `A raised ceiling is resolved in urban drives within ${M294.socFirstElevH} h of highway driving.` : "No raised ceiling is resolved in later urban drives at any tested window.";
+                const low = M294.socLowerH.length ? ` A lower ceiling is resolved within ${M294.socLowerH.join(" h and ")} h.` : "";
+                const rk = M294.socRankOnly.length ? ` Within ${M294.socRankOnly.map(w => w.withinH).join(" h and ")} h two methods disagree: by rank the ceiling is ${M294.socRankOnly.every(w => w.rankEffect < 0) ? "lower" : "different"} with days as clusters${M294.socRankOnly.every(w => w.rankEffectCi95Interval && w.rankEffectCi95Interval[0] <= 0 && w.rankEffectCi95Interval[1] >= 0) ? " but not resolved with highway intervals as clusters, and" : ", but"} the difference of the medians is not resolved.` : "";
+                return `${rho}No time course is established. ${up}${low}${rk} The windows are nested and unadjusted. The windows and the baseline cover different parts of the year, so season is not separated from highway use. The baseline spans only ${B.baselineNIntervals} highway intervals, so the interval-clustered limits are approximate. An unresolved window does not prove a reset or a controller memory. The data are consistent with a controller that adapts to demand.`;
+              })()}
             />
             <ConclusionItem status="derived"
               title="Operating band narrows at the highest speeds"

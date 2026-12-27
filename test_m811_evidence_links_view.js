@@ -1,4 +1,5 @@
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
+// M980: pins re-pinned (SoC ceiling wording, Records 130+ note, rpm-unknown charge note (analyses/M980_spec.md)); old pins reproduced from the origin/main build.
 // M977: pins re-pinned (plainer wording, Overview and Conclusions (analyses/M977_spec.md)); old pins reproduced from the origin/main build.
 // M976: pins re-pinned (records support rule (analyses/M976_spec.md)); old pins reproduced from the origin/main build.
 // M975: pins re-pinned (evidence-ledger class and seasonal spread column (analyses/M975_spec.md)); old pins reproduced from the origin/main build.
@@ -47,7 +48,7 @@ const PIN_OTHER = {
   "compare": "4a337f3d350caae0c836af73fd2333599a3df1116ac97a9095bb6f6c57207c69"
  },
  "charts": {
-  "all": "ea2101f96bfbf53bcf9f4aa98e5e4881c28bde4a541aa8216f03321f680a5ee3",
+  "all": "6604941a98ca1e7dd532e2323c44f14bf4e10e471e1fd03d2a1ebcf8ffa9a537",
   "warm": "35b46b27a89342fc6144365bd637346bb8dd895d64f81c6c95dd36283ec19d9c",
   "shoulder": "d86c654afb9a5b8a92fab3fe6dd5e012e6926238e10674fa11efa89152ca8753",
   "cold": "bf581bfe4cd06f7de81602bd1ca93995e6f0b275929a87d4d30c10a5ac73f98a",
@@ -82,11 +83,11 @@ const PIN_OTHER = {
   "compare": "3488115762cee5194628eb9842aa89107d7dcce49dbf4bafb48c2eb4d2951013"
  },
  "records": {
-  "all": "c4c44d88fb6eaf43eebff8d6f5d0bf2714a7460df2ab80736892e18563c346cb",
-  "warm": "dcf57d18ad39342be37a131f695b2e3de48a16a0161ccc9ba63f1561a441f2f0",
-  "shoulder": "dcf57d18ad39342be37a131f695b2e3de48a16a0161ccc9ba63f1561a441f2f0",
-  "cold": "dcf57d18ad39342be37a131f695b2e3de48a16a0161ccc9ba63f1561a441f2f0",
-  "compare": "ee4911954f8ad6d8b5c1752afe30e0ffb6d2bd678547760ab54e9635ef07350f"
+  "all": "30c7096ee32751c983a4e58a88ba2f24f195664fcb8b6189e405f7c4782df94b",
+  "warm": "1e0ce0eb9f64bdb73cef3ad6ed6316c3a12ef5e9298a909aca772fcc12fd54c5",
+  "shoulder": "1e0ce0eb9f64bdb73cef3ad6ed6316c3a12ef5e9298a909aca772fcc12fd54c5",
+  "cold": "1e0ce0eb9f64bdb73cef3ad6ed6316c3a12ef5e9298a909aca772fcc12fd54c5",
+  "compare": "32e6c5ba916a784277443bf67bc0d2a6fce0f69cea158a1395e6224622e1d25e"
  },
  "health": {
   "all": "6c787fc3383f9dd8d662289481bd81c7e6280b0e0a30f5c3eafbb6ee4fad9138",
@@ -104,11 +105,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "5851de38309503f1346b118d1e6721e2de7f2b46de856aeb8e12abb63b8cf596",
- "warm": "0eb4887df3c31427164b4ae09d10f82607eff182ad449d8560d060371e2f257f",
- "shoulder": "0eb4887df3c31427164b4ae09d10f82607eff182ad449d8560d060371e2f257f",
- "cold": "0eb4887df3c31427164b4ae09d10f82607eff182ad449d8560d060371e2f257f",
- "compare": "c3d8407e8d021eef92bcfafceec925d0eddcdd4d05b0cdc35b681b1a55d7b903"
+ "all": "d5a28b44eb369c0cf91d2873f4f6ffc2719080b083d3122902dd64ece774e9fa",
+ "warm": "f4634545e415052bdacc8d9e860c41e97b25fe404f195a494d5c183ab26eccff",
+ "shoulder": "f4634545e415052bdacc8d9e860c41e97b25fe404f195a494d5c183ab26eccff",
+ "cold": "f4634545e415052bdacc8d9e860c41e97b25fe404f195a494d5c183ab26eccff",
+ "compare": "1f7d0db805721f1f7d5839c6462418c9332e17b6f8b27c8ef500df75a163b8a6"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

@@ -11386,12 +11386,12 @@
    "metric": "Longest contiguous 130+ km/h discharge run",
    "value": "18.0 s",
    "drive": "Jul14 D4",
-   "note": "Longest unbroken run at 130 km/h or more with the engine above 400 rpm and the battery discharging at every reading, no interval longer than 2.5 s. Runner-up on another day: 15.6 s (Jul26 D2). Former value, kept as context: 19.2 s (Jul14 D4): a capped timeline that sums time steps across log gaps. An observed run, not a limit set by the SoC floor. A sampled maximum: it carries counts, not an interval. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%.",
+   "note": "Longest unbroken run at 130 km/h or more with the engine above 400 rpm and the battery discharging at every reading, no interval longer than 2.5 s. Runner-up on another day: 15.6 s (Jul26 D2). Former value, kept as context: 19.2 s (Jul14 D4): a less strict rule that checks the state only at the end of each time step and counts steps of up to 5 s. An observed run, not a limit set by the SoC floor. A sampled maximum: it carries counts, not an interval. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%.",
    "label": "Longest contiguous 130+ km/h engine-on discharge run",
    "former": {
     "value": "19.2 s",
     "drive": "Jul14 D4",
-    "note": "Longest contiguous run of net discharge above 130 km/h, taken from the per-drive run column (capped timeline steps are summed across log gaps, so a gap does not break a run and the value can overstate it). An observed run maximum: not a limit set by the SoC floor and not evidence that the SoC floor forced a speed compromise. Cumulative exposure is a separate row below. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%."
+    "note": "Longest contiguous run of net discharge above 130 km/h, taken from the per-drive run column (the state is checked only at the end of each time step and steps of up to 5 s count, so the value can overstate the run). An observed run maximum: not a limit set by the SoC floor and not evidence that the SoC floor forced a speed compromise. Cumulative exposure is a separate row below. Set on: mixed-highway · peak 170 km/h · SoC 51.5-78.0%."
    },
    "support": {
     "rule": "R4",
@@ -14000,7 +14000,17 @@
     "quantity": "component efficiencies (generator, inverter, motor)",
     "why": "each needs input and output power at the same node simultaneously; only one side of each node is instrumented"
    }
-  ]
+  ],
+  "rpmUnknown": {
+   "kwh": 0.055,
+   "pct": 0.005,
+   "nDrives": 8,
+   "nDays": 8,
+   "inResidualKwh": 0.055,
+   "inBrakingKwh": 0.0,
+   "nDrivesChecked": 862,
+   "note": "calculated from the logged current, voltage and rpm timing; a sample without an rpm reading in the alignment window is counted as engine-off in the bar"
+  }
  },
  "sessionLedgerAudit": {
   "masterDrives": 878,
@@ -14060,35 +14070,150 @@
     "n": 48,
     "ceilMedPct": 72.8,
     "pVsBaseline": 0.408,
-    "elevated": false
+    "elevated": false,
+    "nDays": 18,
+    "nIntervals": 22,
+    "diffPp": -0.75,
+    "diffCi95": [
+     -4.0,
+     1.76
+    ],
+    "diffCi95Interval": [
+     -6.5,
+     4.5
+    ],
+    "pDayCluster": 0.4949,
+    "pIntervalCluster": 0.8308,
+    "verdict": "not resolved",
+    "rankEffect": -0.036,
+    "rankEffectCi95": [
+     -0.146,
+     0.075
+    ],
+    "rankEffectCi95Interval": [
+     -0.211,
+     0.185
+    ]
    },
    {
     "withinH": 12,
     "n": 61,
     "ceilMedPct": 73.0,
     "pVsBaseline": 0.405,
-    "elevated": false
+    "elevated": false,
+    "nDays": 22,
+    "nIntervals": 25,
+    "diffPp": -0.5,
+    "diffCi95": [
+     -3.5,
+     2.0
+    ],
+    "diffCi95Interval": [
+     -6.5,
+     5.0
+    ],
+    "pDayCluster": 0.5889,
+    "pIntervalCluster": 0.8728,
+    "verdict": "not resolved",
+    "rankEffect": -0.033,
+    "rankEffectCi95": [
+     -0.133,
+     0.071
+    ],
+    "rankEffectCi95Interval": [
+     -0.209,
+     0.191
+    ]
    },
    {
     "withinH": 24,
     "n": 110,
     "ceilMedPct": 72.5,
     "pVsBaseline": 0.111,
-    "elevated": false
+    "elevated": false,
+    "nDays": 32,
+    "nIntervals": 30,
+    "diffPp": -1.0,
+    "diffCi95": [
+     -4.0,
+     1.5
+    ],
+    "diffCi95Interval": [
+     -6.5,
+     4.5
+    ],
+    "pDayCluster": 0.4549,
+    "pIntervalCluster": 0.8093,
+    "verdict": "not resolved",
+    "rankEffect": -0.049,
+    "rankEffectCi95": [
+     -0.136,
+     0.039
+    ],
+    "rankEffectCi95Interval": [
+     -0.193,
+     0.132
+    ]
    },
    {
     "withinH": 44,
     "n": 151,
     "ceilMedPct": 71.5,
     "pVsBaseline": 0.008,
-    "elevated": false
+    "elevated": false,
+    "nDays": 43,
+    "nIntervals": 31,
+    "diffPp": -2.0,
+    "diffCi95": [
+     -5.0,
+     1.5
+    ],
+    "diffCi95Interval": [
+     -7.5,
+     4.0
+    ],
+    "pDayCluster": 0.2904,
+    "pIntervalCluster": 0.6848,
+    "verdict": "not resolved",
+    "rankEffect": -0.072,
+    "rankEffectCi95": [
+     -0.152,
+     0.005
+    ],
+    "rankEffectCi95Interval": [
+     -0.207,
+     0.104
+    ]
    },
    {
     "withinH": 72,
     "n": 210,
     "ceilMedPct": 71.0,
     "pVsBaseline": 0.001,
-    "elevated": false
+    "elevated": false,
+    "nDays": 54,
+    "nIntervals": 33,
+    "diffPp": -2.5,
+    "diffCi95": [
+     -5.0,
+     0.75
+    ],
+    "diffCi95Interval": [
+     -7.5,
+     3.0
+    ],
+    "pDayCluster": 0.1475,
+    "pIntervalCluster": 0.5634,
+    "verdict": "not resolved",
+    "rankEffect": -0.082,
+    "rankEffectCi95": [
+     -0.155,
+     -0.01
+    ],
+    "rankEffectCi95Interval": [
+     -0.209,
+     0.084
+    ]
    }
   ],
   "decay": [
@@ -14136,12 +14261,230 @@
    }
   ],
   "rhoHoursVsCeiling": 0.18,
-  "pHoursVsCeiling": 6.426884574591158e-07,
+  "pHoursVsCeiling": 0.0025,
   "persistenceH": null,
   "retracted": {
    "claim": "highway SoC band resets within ~44 hours",
    "status": "NOT SUPPORTED",
-   "reason": "the drives the claim rested on (Jun 16-18) were already 50-97 h past the last highway drive, so they cannot bound a 44 h window; across the full corpus no elevation above the baseline is resolved at any tested window and hours-since-highway does not predict urban ceiling monotonically."
+   "reason": "the drives the claim rested on (Jun 16-18) were already 50-97 h past the last highway drive, so they cannot bound a 44 h window; over all urban drives no raised ceiling is resolved at any tested window (limits by calendar day and by highway interval), and no time course is established."
+  },
+  "baselineNDays": 84,
+  "baselineNIntervals": 8,
+  "rhoCi95": [
+   0.069,
+   0.286
+  ],
+  "rhoN": 748,
+  "rhoNDays": 147,
+  "rhoCi95Interval": [
+   -0.159,
+   0.366
+  ],
+  "rhoNIntervals": 34,
+  "rhoSensitivity": {
+   "monthAdjusted": {
+    "rho": -0.06,
+    "ci95": [
+     -0.146,
+     0.03
+    ],
+    "ci95Interval": [
+     -0.146,
+     0.158
+    ],
+    "n": 748,
+    "nDays": 147,
+    "nIntervals": 34,
+    "pDayCluster": 0.1925
+   },
+   "within168h": {
+    "rho": -0.082,
+    "ci95": [
+     -0.25,
+     0.089
+    ],
+    "ci95Interval": [
+     -0.304,
+     0.122
+    ],
+    "n": 338,
+    "nDays": 79,
+    "nIntervals": 33,
+    "pDayCluster": 0.3559
+   }
+  },
+  "canonicalClean": {
+   "windows": [
+    {
+     "withinH": 6,
+     "nDays": 18,
+     "nIntervals": 22,
+     "diffPp": -0.75,
+     "diffCi95": [
+      -4.0,
+      2.0
+     ],
+     "diffCi95Interval": [
+      -6.5,
+      4.75
+     ],
+     "pDayCluster": 0.5099,
+     "pIntervalCluster": 0.8378,
+     "verdict": "not resolved",
+     "rankEffect": -0.036,
+     "rankEffectCi95": [
+      -0.145,
+      0.075
+     ],
+     "rankEffectCi95Interval": [
+      -0.211,
+      0.186
+     ]
+    },
+    {
+     "withinH": 12,
+     "nDays": 22,
+     "nIntervals": 25,
+     "diffPp": -0.5,
+     "diffCi95": [
+      -3.5,
+      2.0
+     ],
+     "diffCi95Interval": [
+      -6.5,
+      5.0
+     ],
+     "pDayCluster": 0.6023,
+     "pIntervalCluster": 0.8798,
+     "verdict": "not resolved",
+     "rankEffect": -0.033,
+     "rankEffectCi95": [
+      -0.133,
+      0.071
+     ],
+     "rankEffectCi95Interval": [
+      -0.209,
+      0.192
+     ]
+    },
+    {
+     "withinH": 24,
+     "nDays": 32,
+     "nIntervals": 30,
+     "diffPp": -1.0,
+     "diffCi95": [
+      -4.0,
+      1.5
+     ],
+     "diffCi95Interval": [
+      -6.5,
+      4.5
+     ],
+     "pDayCluster": 0.4709,
+     "pIntervalCluster": 0.8178,
+     "verdict": "not resolved",
+     "rankEffect": -0.049,
+     "rankEffectCi95": [
+      -0.136,
+      0.039
+     ],
+     "rankEffectCi95Interval": [
+      -0.193,
+      0.135
+     ]
+    },
+    {
+     "withinH": 44,
+     "nDays": 43,
+     "nIntervals": 31,
+     "diffPp": -2.0,
+     "diffCi95": [
+      -5.0,
+      1.5
+     ],
+     "diffCi95Interval": [
+      -7.5,
+      4.0
+     ],
+     "pDayCluster": 0.3004,
+     "pIntervalCluster": 0.6908,
+     "verdict": "not resolved",
+     "rankEffect": -0.072,
+     "rankEffectCi95": [
+      -0.152,
+      0.005
+     ],
+     "rankEffectCi95Interval": [
+      -0.208,
+      0.106
+     ]
+    },
+    {
+     "withinH": 72,
+     "nDays": 54,
+     "nIntervals": 33,
+     "diffPp": -2.5,
+     "diffCi95": [
+      -5.0,
+      0.75
+     ],
+     "diffCi95Interval": [
+      -7.5,
+      3.0
+     ],
+     "pDayCluster": 0.155,
+     "pIntervalCluster": 0.5719,
+     "verdict": "not resolved",
+     "rankEffect": -0.082,
+     "rankEffectCi95": [
+      -0.155,
+      -0.009
+     ],
+     "rankEffectCi95Interval": [
+      -0.209,
+      0.085
+     ]
+    }
+   ],
+   "rho": {
+    "rho": 0.181,
+    "ci95": [
+     0.069,
+     0.286
+    ],
+    "ci95Interval": [
+     -0.159,
+     0.366
+    ],
+    "n": 747,
+    "nDays": 147,
+    "nIntervals": 34,
+    "pDayCluster": 0.0025
+   },
+   "rhoMonthAdjusted": {
+    "rho": -0.06,
+    "ci95": [
+     -0.146,
+     0.03
+    ],
+    "ci95Interval": [
+     -0.146,
+     0.158
+    ],
+    "n": 747,
+    "nDays": 147,
+    "nIntervals": 34,
+    "pDayCluster": 0.193
+   }
+  },
+  "method": {
+   "bootstrap": "percentile, seed 42, 4000 draws, all urban clusters resampled together",
+   "primaryCluster": "calendar day of the drive",
+   "secondCluster": "highway interval: urban drives after the same highway or mixed-highway drive; drives before the first one form one interval",
+   "displayRule": "raised or lower only if the day and the highway-interval 95 % limits of the median difference exclude 0 on the same side; otherwise not resolved (rule set after the sizing run)",
+   "monthAdjustment": "mean rank of each calendar month subtracted from both rank vectors, in the sample and in every draw",
+   "windows": "nested, not adjusted for multiplicity",
+   "spec": "analyses/M980_spec.md Rev 1"
   }
  },
  "regimeTransition": {
@@ -19517,21 +19860,21 @@
    "zone": "0-30",
    "pct": 20.3,
    "eff": 49.4,
-   "n": 88809,
+   "n": 88807,
    "effRangeMassUncertainty": [
-    48.7,
-    50.0
+    48.8,
+    50.1
    ],
    "urbanMixedKeShare": 0.842
   },
   {
    "zone": "30-60",
    "pct": 40.5,
-   "eff": 68.5,
-   "n": 51521,
+   "eff": 68.6,
+   "n": 51518,
    "effRangeMassUncertainty": [
     67.9,
-    69.2
+    69.3
    ],
    "urbanMixedKeShare": 0.645
   },
@@ -19573,12 +19916,12 @@
   [
    5,
    9.7,
-   29219
+   29218
   ],
   [
    15,
-   43.8,
-   33067
+   43.9,
+   33066
   ],
   [
    25,
@@ -19592,8 +19935,8 @@
   ],
   [
    45,
-   69.4,
-   15113
+   69.5,
+   15110
   ],
   [
    55,
@@ -19639,13 +19982,13 @@
  "regenCaptureMeasuredMassUncertainty": [
   [
    5,
-   9.6,
+   9.5,
    9.8
   ],
   [
    15,
    43.3,
-   44.4
+   44.5
   ],
   [
    25,
@@ -19659,8 +20002,8 @@
   ],
   [
    45,
-   68.7,
-   70.1
+   68.8,
+   70.2
   ],
   [
    55,
@@ -19753,10 +20096,10 @@
    "label": "20–30°C",
    "lo": 20,
    "hi": 30,
-   "n": 44871,
+   "n": 44866,
    "eff": 61.2,
    "effRangeMassUncertainty": [
-    60.4,
+    60.5,
     62.0
    ],
    "valid": true
@@ -97016,7 +97359,7 @@
  },
  "regenCaptureMeta": {
   "speedEffMin": 9.7,
-  "speedEffMax": 69.4,
+  "speedEffMax": 69.5,
   "plateauLo": 60.0,
   "plateauHi": 67.0,
   "crawlEff": 10.0,
@@ -98091,7 +98434,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-21T21:59:19.658862+00:00",
+   "generatedAt": "2026-12-26T22:07:05.016750+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -98099,15 +98442,16 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-21T21:59:19.658862+00:00",
+   "includedInReleaseAt": "2026-12-26T22:07:05.016750+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-21T21:59:19.658862+00:00",
+   "computedAt": "2026-12-26T22:07:05.016750+00:00",
    "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
-   "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+   "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00",
+   "computationStatusNote": "M980: additive energyPath.rpmUnknown written by tools/rpm_unknown_charge.py; the other leaves are unchanged"
   },
   "sessionLedgerAudit": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -98163,7 +98507,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-21T21:59:19.658862+00:00",
+   "generatedAt": "2026-12-26T22:53:40.292458+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -98171,15 +98515,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-21T21:59:19.658862+00:00",
+   "includedInReleaseAt": "2026-12-26T22:53:40.292458+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-21T21:59:19.658862+00:00",
-   "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
-   "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+   "computedAt": "2026-12-26T22:53:40.292458+00:00",
+   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md)."
   },
   "regimeTransition": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -98862,7 +99205,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-26T18:28:23.307508+00:00",
+   "generatedAt": "2026-12-26T22:53:40.292458+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -98870,16 +99213,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-26T18:28:23.307508+00:00",
+   "includedInReleaseAt": "2026-12-26T22:53:40.292458+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-26T18:28:23.307508+00:00",
-   "computationStatusNote": "M979: rebuilt with the frame loader that quarantines out-of-range samples at the source (sample_bounds.py).",
-   "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
-   "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+   "computedAt": "2026-12-26T22:53:40.292458+00:00",
+   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md)."
   },
   "regenCaptureMeasured": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -98887,7 +99228,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-26T18:28:23.307508+00:00",
+   "generatedAt": "2026-12-26T22:53:40.292458+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -98895,16 +99236,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-26T18:28:23.307508+00:00",
+   "includedInReleaseAt": "2026-12-26T22:53:40.292458+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-26T18:28:23.307508+00:00",
-   "computationStatusNote": "M979: rebuilt with the frame loader that quarantines out-of-range samples at the source (sample_bounds.py).",
-   "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
-   "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+   "computedAt": "2026-12-26T22:53:40.292458+00:00",
+   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md)."
   },
   "regenCaptureMeasuredMassUncertainty": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -98912,7 +99251,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-26T18:28:23.307508+00:00",
+   "generatedAt": "2026-12-26T22:53:40.292458+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -98920,16 +99259,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-26T18:28:23.307508+00:00",
+   "includedInReleaseAt": "2026-12-26T22:53:40.292458+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-26T18:28:23.307508+00:00",
-   "computationStatusNote": "M979: rebuilt with the frame loader that quarantines out-of-range samples at the source (sample_bounds.py).",
-   "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
-   "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+   "computedAt": "2026-12-26T22:53:40.292458+00:00",
+   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md)."
   },
   "regenByTempMeasured": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -98937,7 +99274,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-26T18:28:23.307508+00:00",
+   "generatedAt": "2026-12-26T22:53:40.292458+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -98945,16 +99282,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-26T18:28:23.307508+00:00",
+   "includedInReleaseAt": "2026-12-26T22:53:40.292458+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-26T18:28:23.307508+00:00",
-   "computationStatusNote": "M979: rebuilt with the frame loader that quarantines out-of-range samples at the source (sample_bounds.py).",
-   "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
-   "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+   "computedAt": "2026-12-26T22:53:40.292458+00:00",
+   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md)."
   },
   "engineStartsByType": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -100607,7 +100942,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-21T21:59:19.658862+00:00",
+   "generatedAt": "2026-12-26T22:53:40.292458+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -100615,15 +100950,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-21T21:59:19.658862+00:00",
+   "includedInReleaseAt": "2026-12-26T22:53:40.292458+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-21T21:59:19.658862+00:00",
-   "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
-   "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+   "computedAt": "2026-12-26T22:53:40.292458+00:00",
+   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md)."
   },
   "energyUncertaintyMC": {
    "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
@@ -106282,20 +106616,20 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-26T18:59:42.129368+00:00",
+   "generatedAt": "2026-12-26T23:07:03.934929+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M441: derived by tools/regen_v2_stage.py from the per-drive cache of the interval extractor v2 and the frame cache; additive observed apparent KE recovery by pack temperature, speed and SOC band",
-   "includedInReleaseAt": "2026-12-26T18:59:42.129368+00:00",
+   "includedInReleaseAt": "2026-12-26T23:07:03.934929+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-26T18:59:42.129368+00:00",
+   "computedAt": "2026-12-26T23:07:03.934929+00:00",
    "reissuedFrom": "eb7eeecf78689b4a041193e5feb4f7f6",
    "reissueNote": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
   },
@@ -109068,7 +109402,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-22T08:40:30.372374+00:00",
+   "generatedAt": "2026-12-26T22:05:16.362223+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1",
@@ -109076,13 +109410,13 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M925: computed by tools/buffer_power_band.py from the raw frames; additive, no published value recomputed; not M299-reproducible.",
-   "includedInReleaseAt": "2026-12-22T08:40:30.372374+00:00",
+   "includedInReleaseAt": "2026-12-26T22:05:16.362223+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-22T08:40:30.372374+00:00",
+   "computedAt": "2026-12-26T22:05:16.362223+00:00",
    "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
    "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
   },
@@ -109306,7 +109640,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-26T11:53:33.360305+00:00",
+   "generatedAt": "2026-12-26T22:11:59.113996+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1",
@@ -109314,13 +109648,13 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M976: computed by tools/records_support.py from the raw bytes and the M923 / M924 / M925 / M969 blocks; also sets the Records rows and the peak-power leaves of officialDisclosureCorrelation; not M299-reproducible.",
-   "includedInReleaseAt": "2026-12-26T11:53:33.360305+00:00",
+   "includedInReleaseAt": "2026-12-26T22:11:59.113996+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-26T11:53:33.360305+00:00"
+   "computedAt": "2026-12-26T22:11:59.113996+00:00"
   }
  },
  "allYearModel": {
@@ -438224,10 +438558,10 @@
     },
     "20–30°C": {
      "legacy": {
-      "n": 44871,
+      "n": 44866,
       "eff": 61.2,
       "massRange": [
-       60.4,
+       60.5,
        62.0
       ],
       "valid": true
@@ -438356,7 +438690,7 @@
    "speed": {
     "0-10": {
      "legacy": {
-      "n": 29219,
+      "n": 29218,
       "eff": 9.7
      },
      "bridge": {
@@ -438389,8 +438723,8 @@
     },
     "10-20": {
      "legacy": {
-      "n": 33067,
-      "eff": 43.8
+      "n": 33066,
+      "eff": 43.9
      },
      "bridge": {
       "S2_intervalIntegration": {
@@ -438488,8 +438822,8 @@
     },
     "40-50": {
      "legacy": {
-      "n": 15113,
-      "eff": 69.4
+      "n": 15110,
+      "eff": 69.5
      },
      "bridge": {
       "S2_intervalIntegration": {
@@ -657771,7 +658105,7 @@
    },
    "corpusMd5": "9a77e3e105f98f5d389be104f2c580a1",
    "seasonalMasterMd5": "b5a872880dfcd48481f25565850da0e7",
-   "generatedAt": "2026-12-26T18:40:10.395815+00:00",
+   "generatedAt": "2026-12-26T23:06:11.020235+00:00",
    "phase": "0B_seed+1_master+2_raw+wire14",
    "provenance": "Phase-0 corrected-aggregation seed. Reproduces the three defect fixes (energy-intensity ratio-of-sums; starts/100km resolution; histogram conservation) as cohort-native scalars. Native chart CONTRACTS (cycleByType/regenByZone/speedDist/... per cohort) populate in Phase 1/2. cold=null (empty cohort), never zero.",
    "nativeEquivalence": {
@@ -662006,21 +662340,21 @@
        "zone": "0-30",
        "pct": 20.3,
        "eff": 49.4,
-       "n": 88809,
+       "n": 88807,
        "effRangeMassUncertainty": [
-        48.7,
-        50.0
+        48.8,
+        50.1
        ],
        "urbanMixedKeShare": 0.842
       },
       {
        "zone": "30-60",
        "pct": 40.5,
-       "eff": 68.5,
-       "n": 51521,
+       "eff": 68.6,
+       "n": 51518,
        "effRangeMassUncertainty": [
         67.9,
-        69.2
+        69.3
        ],
        "urbanMixedKeShare": 0.645
       },
@@ -662063,9 +662397,9 @@
        "zone": "0-30",
        "pct": 16.1,
        "eff": 47.7,
-       "n": 48311,
+       "n": 48309,
        "effRangeMassUncertainty": [
-        47.1,
+        47.2,
         48.3
        ],
        "urbanMixedKeShare": 0.786
@@ -662074,10 +662408,10 @@
        "zone": "30-60",
        "pct": 38.7,
        "eff": 68.4,
-       "n": 32113,
+       "n": 32110,
        "effRangeMassUncertainty": [
         67.8,
-        69.0
+        69.1
        ],
        "urbanMixedKeShare": 0.567
       },
@@ -662330,10 +662664,10 @@
        "label": "20–30°C",
        "lo": 20,
        "hi": 30,
-       "n": 44871,
+       "n": 44866,
        "eff": 61.2,
        "effRangeMassUncertainty": [
-        60.4,
+        60.5,
         62.0
        ],
        "valid": true
@@ -662416,11 +662750,11 @@
        "label": "20–30°C",
        "lo": 20,
        "hi": 30,
-       "n": 24118,
-       "eff": 60.8,
+       "n": 24113,
+       "eff": 61.0,
        "effRangeMassUncertainty": [
-        60.1,
-        61.6
+        60.2,
+        61.7
        ],
        "valid": true
       },
@@ -662691,12 +663025,12 @@
       [
        5,
        9.7,
-       29219
+       29218
       ],
       [
        15,
-       43.8,
-       33067
+       43.9,
+       33066
       ],
       [
        25,
@@ -662710,8 +663044,8 @@
       ],
       [
        45,
-       69.4,
-       15113
+       69.5,
+       15110
       ],
       [
        55,
@@ -662758,12 +663092,12 @@
       [
        5,
        9.2,
-       16389
+       16388
       ],
       [
        15,
        41.7,
-       18243
+       18242
       ],
       [
        25,
@@ -662777,8 +663111,8 @@
       ],
       [
        45,
-       69.5,
-       10201
+       69.6,
+       10198
       ],
       [
        55,
@@ -667130,13 +667464,13 @@
      "all": [
       [
        5,
-       9.6,
+       9.5,
        9.8
       ],
       [
        15,
        43.3,
-       44.4
+       44.5
       ],
       [
        25,
@@ -667150,8 +667484,8 @@
       ],
       [
        45,
-       68.7,
-       70.1
+       68.8,
+       70.2
       ],
       [
        55,
@@ -667198,7 +667532,7 @@
       [
        5,
        9.1,
-       9.4
+       9.3
       ],
       [
        15,
@@ -667217,8 +667551,8 @@
       ],
       [
        45,
-       68.9,
-       70.1
+       69.0,
+       70.2
       ],
       [
        55,
@@ -686070,7 +686404,7 @@
     },
     "milestone": "M341",
     "basisNDrives": 878,
-    "generatedAt": "2026-12-26T18:40:10.395815+00:00",
+    "generatedAt": "2026-12-26T23:06:11.020235+00:00",
     "method": "same released builders as the top-level blocks, called per thermal cohort on the live corpus (raw_only/, frame cache schema 7); parity-guarded (f(all rows) == top-level block, exact or with extra stored keys only at splice-registered paths: additiveLeavesNotRefreshed counts them; M384); cohort-derived cutpoints are cohort-relative (see analyses/M341_check.json)"
    },
    "perChartStatus": {
@@ -756889,7 +757223,7 @@
    "the alignment shift sign: +1 pairs each speed and rpm sample with the current and voltage of the PREVIOUS sample, -1 with the next sample; the 95 % intervals cover day sampling only and do not include the alignment uncertainty",
    "channel values pass the frame's own gates (current below 900 A, voltage 200-450 V, speed 0-260 km/h); they do not go through the M919 data_health log (roadmap 5c)"
   ],
-  "extractorSourceHash": "361600768a1613f4"
+  "extractorSourceHash": "7c04e1bb3b6b1864"
  },
  "fuelTripEligibility": {
   "_provenance": "GENERATED by tools/fuel_trip_fullres.py (M926, spec analyses/M926_spec.md Rev 2). Do not hand-edit.",
@@ -768966,6 +769300,6 @@
    "sampled extrema: counts and a runner-up on another day, no interval",
    "whole-drive totals are ranked over all drives without a further support test"
   ],
-  "extractorSourceHash": "929028af3574968a"
+  "extractorSourceHash": "1107bed8bccd6abb"
  }
 }

@@ -393,6 +393,19 @@
    ]
   },
   {
+   "id": "rpm_unknown_charge",
+   "title": "M980 pack charge without an rpm reading (calculated from raw, checked against the master per drive) -> energyPath.rpmUnknown (additive leaf)",
+   "cmd": [
+    "python3",
+    "tools/rpm_unknown_charge.py",
+    "--splice"
+   ],
+   "verified": true,
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
    "id": "cold_support_sync",
    "title": "M426: per-chart cold-cohort markers follow the cohort support rule (status / coverage / EfficiencyBands.coldStatus of charts whose cold view is not built; builds no cold view, adds no figure)",
    "cmd": [

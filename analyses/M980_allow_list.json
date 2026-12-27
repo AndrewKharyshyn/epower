@@ -1,0 +1,39 @@
+{
+ "milestone": "M980",
+ "writtenBeforeBuildAt": "2026-12-26T21:55:00.329461+00:00",
+ "rule": "every leaf that differs between the control and the patched build must match one regular expression below from its start; anything else is a STOP. Not appended after the build. Paths are joined with '/'; list items by index.",
+ "limits": [
+  "a regeneration value may move by at most 0.2 points",
+  "no Shoulder or Cold regeneration leaf may move",
+  "socBandReset medians, n, decay, rhoHoursVsCeiling, elevated and persistenceH keep their values",
+  "drive_master.csv is not written"
+ ],
+ "provenance": [
+  "_artifactStamps/",
+  "evidenceLedger/.*([Gg]eneratedAt|computedAt|[Tt]ime)",
+  ".*(generatedAt|computedAt|buildSeconds|[Hh]ash|[Ss]ha256|cacheKey)$"
+ ],
+ "arraysBuild": {
+  "socBandReset/windows/\\d/(diffPp|diffCi95|diffCi95Interval|pDayCluster|pIntervalCluster|verdict|rankEffect|rankEffectCi95|rankEffectCi95Interval|nDays|nIntervals)": "added: cluster intervals and verdict",
+  "socBandReset/(baselineNDays|baselineNIntervals|rhoCi95|rhoN|rhoNDays|rhoCi95Interval|rhoNIntervals|rhoSensitivity|canonicalClean|method)(/|$)": "added",
+  "socBandReset/pHoursVsCeiling$": "day-clustered p",
+  "socBandReset/retracted/reason$": "wording",
+  "regenByZone/[01]/(n|eff|pct|effRangeMassUncertainty|urbanMixedKeShare)": "steps without rpm leave",
+  "regenCaptureMeasured/[014](/|$)": "steps without rpm leave (5, 15, 45 km/h)",
+  "regenCaptureMeasuredMassUncertainty/[014](/|$)": "steps without rpm leave",
+  "regenByTempMeasured/4/(n|eff|effRangeMassUncertainty)": "steps without rpm leave (20-30 C)",
+  "regenCaptureMeta/": "derived from the regeneration arrays",
+  "records/\\d+/(note|former/note)$": "Records wording"
+ },
+ "laterStages": {
+  "seasonalCharts/charts/RegenByZone/data/(all|warm)/[01]/(n|eff|pct|effRangeMassUncertainty|urbanMixedKeShare)": "cohort copy",
+  "seasonalCharts/charts/RegenCaptureMeasured/data/(all|warm)/[014](/|$)": "cohort copy",
+  "seasonalCharts/charts/RegenCaptureMeasuredMassUncertainty/data/(all|warm)/[014](/|$)": "cohort copy",
+  "seasonalCharts/charts/RegenByTempMeasured/data/(all|warm)/4/(n|eff|effRangeMassUncertainty)": "cohort copy",
+  "regenCaptureV2/legacyComparison/.*/legacy/": "refreshed copy of the legacy bins",
+  "energyPath/rpmUnknown(/|$)": "added",
+  "bufferPowerBand/extractorSourceHash$": "code hash",
+  "recordsSupport/extractorSourceHash$": "code hash",
+  "records/\\d+/(note|former/note)$": "Records wording"
+ }
+}

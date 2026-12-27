@@ -54,7 +54,7 @@ full = produce(dm_r)
 TOP = dict(CAT_A, EnergyPath="energyPath", SocLevelSensitivityChart="dodSocLevelSensitivity")
 # M463 (owner-approved): additive leaves carried forward onto the top-level evTraction block after the fresh build (M432 detectorSensitivity,
 # M461 zeroFuelVariant) are not part of category_A; only these two are excluded from the parity comparison, every other leaf must match exactly.
-ADDITIVE_TOP = {"evTraction": ("detectorSensitivity", "zeroFuelVariant")}
+ADDITIVE_TOP = {"evTraction": ("detectorSensitivity", "zeroFuelVariant"), "energyPath": ("rpmUnknown",)}      # M980: energyPath.rpmUnknown is written by tools/rpm_unknown_charge.py
 def _top(key):
     v = A.get(key)
     return {k: x for k, x in v.items() if k not in ADDITIVE_TOP[key]} if key in ADDITIVE_TOP and isinstance(v, dict) else v
