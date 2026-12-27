@@ -4,6 +4,25 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M980 (2026-12-27): Calculation fixes: clustered SoC-ceiling intervals, missing rpm, gap guards
+
+**Rationale.** The urban SoC ceiling after highway driving is now tested with calendar days as clusters and shown with a second clustering by highway interval; missing rpm and logging gaps are handled explicitly instead of silently.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Changed figures** (127 value leaves, all on the list written before the build; old and new in `analyses/M980_result.json`):
+- SoC ceiling in urban drives after highway driving: no raised or lowered ceiling is resolved at any of the 5 windows under the two-cluster rule (6 h -0.75 pp, day interval -4.0 to 1.76, 48 drives, 18 window days; 24 h -1.0 pp, -4.0 to 1.5, 110 drives, 32 days). The former "lower within 44 h and 72 h" (drives treated as independent) is withdrawn. This does not show absence of an effect. Rank correlation 0.18: day interval 0.07 to 0.29, highway-interval -0.16 to 0.37, month-adjusted -0.06.
+- Pack charge without an rpm reading (counted as engine off in the master columns, disclosed, not rewritten): 0.055 kWh of charge, 8 drives. Discharge: 0.150 kWh, 19 drives, 18 days (audit-derived, not pipeline-computed).
+- Older regeneration charts, missing rpm no longer counted as engine off: largest move 0.2 points.
+- Guards with no value change: engine starts with no rpm data, 130+ km/h run across a logging gap (`bufferPowerBand` re-extracted for 878 drives, 0 mismatches).
+
+**Limits.** The baseline spans 8 highway intervals (4 hold 88 %), so interval limits may under-cover; day limits ignore dependence within an interval; no `ens_outlier_v2` filter in the primary (canonical-clean stored, same verdicts); the display rule was set after sizing; season is not separated from highway use. Speed differences across missing seconds are an open item (`docs/open_items.md`).
+
+**Checks.** Blind audit (`audit/tmp/m980_blind/`, local) reproduced every claimed number. Director: accept after wording edits, applied; no number changed afterwards. Semantic gate 2628/0; 85 jsdom tests run, two tab-text pins re-pinned and passing. No full local `ci_local` / `release_check`; CI is the full gate. Master MD5 and `raw/` unchanged; no pinned file edited.
+
+**Files.** `.github/workflows/ci.yml`, `analyses/M341_check.json`, `analyses/M925_result.json`, `compute_drive_summary_v6.py`, `compute_summary_arrays.py`, `docs/open_items.md`, `language_gate.py`, `m296_refresh_master_seasonal.py`, `records_disclosure.py`, `summary_arrays.json`, `test_conclusions_structure_view.js`, `test_m810_methods_tab_view.js`, `test_m811_evidence_links_view.js`, `test_m925_buffer_power_view.js`, `tests/synthetic/test_m296_parity_additive.py`, `tools/buffer_power_band.py`, `tools/engine_start_rate.py`, `tools/ingest_stages.json`, `tools/records_support.py`, `xtrail_dashboard.html`, `xtrail_summary.jsx`, `analyses/M980_allow_list.json`, `analyses/M980_result.json`, `analyses/M980_spec.md`, `tests/synthetic/test_m980_missing_and_clusters.py`, `tools/m980_splice.py`, `tools/rpm_unknown_charge.py`.
+
+
 ## M979 (2026-12-26): Out-of-range samples quarantined in the raw frame loader
 
 **Rationale.** The plausibility table of M939 now also applies where raw frames are loaded, so one out-of-range sample no longer enters loader-based aggregates; no drive is dropped and raw files are unchanged.

@@ -45,6 +45,12 @@ def build_hz(df, lim=15):
     return g1.resample("1s").mean().ffill(limit=lim)
 
 
+def has_rpm(df):
+    """M980: at least 2 finite rpm samples (the rule of _RawAccum.add); fewer means a missing start count, not 0."""
+    d = df.rename(columns={k: v for k, v in C.RAW_MAP.items() if k in df.columns})
+    return "eng_rpm" in d and int(np.isfinite(pd.to_numeric(d["eng_rpm"], errors="coerce")).sum()) >= 2
+
+
 def onsets(hz, thr=ONSET_RPM):
     """M845: thr = ONSET_RPM (400, the project engine-on rule) is the detector of record ('RPM onset (> 400 rpm, run >= 2 s)'); thr = 300 is the labelled count-only sensitivity (the pre-M845 detector, never the headline)"""
     er = hz["eng_rpm"].values
@@ -101,7 +107,7 @@ def main():
         if km and km > 0 and cls and len(acc.starts[cls]) > before.get(cls, 0):
             rel = acc.starts[cls][-1]
         hz = build_hz(df)
-        if hz is None or "eng_rpm" not in hz.columns:
+        if hz is None or "eng_rpm" not in hz.columns or not has_rpm(df):      # M980: missing rpm is not 0 starts
             continue
         s_idx, seg, lc = onsets(hz)
         n = int(len(s_idx))

@@ -572,7 +572,7 @@ def compose(m, o, base, cx):
         return dict(replaced=True, label="Cell spread under load (single sample, steady-current pairs)", value=f"{s['value']:.0f} mV", drive=s["drive"], note=t + so(s["file"], "class", "vmax", "pack"))
     if m == "Longest contiguous 130+ km/h discharge run":
         t = ("Longest unbroken run at 130 km/h or more with the engine above 400 rpm and the battery discharging at every reading, no interval longer than 2.5 s." + _ru(o, lambda v: f"{v:.1f} s")
-             + f" {former}: a capped timeline that sums time steps across log gaps. An observed run, not a limit set by the SoC floor. {SAMPLED}")
+             + f" {former}: a less strict rule that checks the state only at the end of each time step and counts steps of up to 5 s. An observed run, not a limit set by the SoC floor. {SAMPLED}")
         return dict(replaced=True, label="Longest contiguous 130+ km/h engine-on discharge run", value=f"{s['value']:.1f} s", drive=s["drive"], note=t + so(s["file"], "class", "vmax", "soc"))
     if m == "Cumulative 130+ km/h discharge exposure (single drive)":
         return dict(label="Cumulative 130+ km/h engine-on discharge exposure (single drive)")

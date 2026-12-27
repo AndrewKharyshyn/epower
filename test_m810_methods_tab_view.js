@@ -1,5 +1,6 @@
 // M810 (analyses/M810_spec.md Rev 2): Data & methods tab. Moved sections keep their text; the glossary is reachable again; the sessions filter narrows rows and an empty filter restores them.
 // M979: pins re-pinned (out-of-range samples quarantined at the source in the arrays loader (analyses/M979_spec.md)); old pins reproduced from the origin/main build; the text differs in digits only.
+// M980: pins re-pinned (SoC ceiling intervals, former-rule wording of the 130+ run, pack charge without an rpm reading (analyses/M980_spec.md)); old pins reproduced from the origin/main build.
 // M977: pins re-pinned (plainer wording, Overview and Conclusions (analyses/M977_spec.md)); old pins reproduced from the origin/main build.
 // M976: pins re-pinned (records support rule (analyses/M976_spec.md)); old pins reproduced from the origin/main build.
 // M975: pins re-pinned (evidence-ledger class and seasonal spread column (analyses/M975_spec.md)); old pins reproduced from the origin/main build.
@@ -45,11 +46,11 @@ const PIN_COMBINED = {
  "compare": "9b3d02944225e0327681e0b636a61acdcb9fc24a4308baf7a713be5bc1102d28"
 };
 const PIN_OTHER = {
- "charts": "b0c68c459e650883fae2b488852ea11fdf0de74f80b54538b3c6170a2c6fcece",
+ "charts": "0b60e3d0b62355ce7ccab170308e107da9b8ce92c033ab597778685099131aff",
  "fuel": "80fb10c6a1ae95ab61338ad626a71e812af07bed8f4b556c49cd6f83314e43b4",
  "highway vs city": "e119daad124ce0c14877224a6d3a9cf6830aae5e566b862ea8fb130c47266250",
  "thermal": "d4039a8bf1856b368755c7335f4658aef75ab1a5ad4bff4b34ff71ab87ee5074",
- "records": "bb6a41dcaff9493265f00697991c3d6325b06d739a3ec7fafcb6f2296764d7ff",
+ "records": "0a53bd74c1b4fafc533497878794c3a8f7957637210286b32c0feef6d07ce435",
  "health": "1812613a74c2fde2ee7899495ba72f489ff32a7cb233fcfff56f01db1f782b81",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };

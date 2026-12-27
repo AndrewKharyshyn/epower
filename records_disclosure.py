@@ -46,7 +46,7 @@ SAMPLE_CHANNEL = {"eng_load_abs_max": "eng_load_abs", "target_torque_max": "targ
 PID_CEILING = {"map_kpa_max": 255}      # a one-byte PID cannot report above this: a value at the ceiling may be clipped
 # additional minimum-support / eligibility notes for pooled or gated records
 SUPPORT = {
-    "Longest contiguous 130+": "contiguous run of net discharge above 130 km/h from the per-drive run column; capped timeline steps are summed across log gaps (gaps are not broken), so it can overstate a run; 0 s reported as unavailable",
+    "Longest contiguous 130+": "contiguous run of net discharge above 130 km/h from the per-drive run column; the state is checked only at the end of each time step and steps of up to 5 s count, so it can overstate a run; 0 s reported as unavailable",
     "Cumulative 130+": "cumulative time in net discharge above 130 km/h in one drive (not a continuous run)",
     "Most stationary": "eligible drives require distance_km > 0.5 km (excludes standstill-only logs)",
     "Lowest net battery draw": "SoC-neutral pool: |soc_delta_kwh| < 0.05 and net_draw > 0",

@@ -841,17 +841,20 @@ def _v5_analyze_bytes(csv_bytes, filename, _prep=None):
             r['highspeed_discharge_s_130p'] = round(
                 float(dts[(e['speed'] >= 130) & eng_on & (e['Id'] > 0)].sum()), 1)
             # M271 (audit Sec 10): the field above is a CUMULATIVE sum of all
-            # qualifying-sample dt, not a contiguous run. Add the true gap-aware
-            # LONGEST CONTIGUOUS RUN on the same per-sample frame: the maximal
-            # block of consecutive samples all satisfying (speed>=130 & engine-on
-            # & discharging), duration = summed dt within the block (dt already
-            # capped at DT_CAP, so timeline gaps do not inflate the run).
+            # qualifying-sample dt, not a contiguous run. Add the LONGEST CONTIGUOUS
+            # RUN on the same per-sample frame: the maximal block of consecutive
+            # samples all satisfying (speed>=130 & engine-on & discharging), duration =
+            # summed dt within the block. M980: a time step longer than DT_CAP_S ends
+            # the run; the sample after it starts a new run at 0 s.
             _q130 = ((e['speed'] >= 130) & eng_on & (e['Id'] > 0)).to_numpy()
             _dtv = (dts).to_numpy()
+            _gap = e['t'].diff().dt.total_seconds().fillna(0).to_numpy() > DT_CAP_S
             _best = 0.0
             _cur = 0.0
             for _i in range(len(_q130)):
-                if _q130[_i]:
+                if _q130[_i] and _gap[_i]:
+                    _cur = 0.0
+                elif _q130[_i]:
                     _cur += float(_dtv[_i])
                     if _cur > _best:
                         _best = _cur

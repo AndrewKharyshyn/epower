@@ -1582,7 +1582,7 @@ def _records(dm):
     thr, thr_i = sane_max('gross_throughput_kwh', 100)
     band, band_i = sane_max('soc_band', 100)
     # M340 (audit F06): the contiguous-run record uses the contiguous-run column; the cumulative exposure is a separate record.
-    # Both pools use the shared canonical mask. The master column sums capped timeline steps across log gaps (v6, DT_CAP): gaps are not broken.
+    # Both pools use the shared canonical mask. The master column asks the state only at the END of each time step and counts steps of up to DT_CAP (5 s); a longer step ends the run (M980).
     _hs_ok = ~_canonical_bad(dm)
     _hs_run = dm['highspeed_discharge_longest_run_s_130p'].where(_hs_ok).dropna()
     hs_i = _hs_run.idxmax() if len(_hs_run) else None
@@ -1813,8 +1813,8 @@ def _records(dm):
         ('Longest contiguous 130+ km/h discharge run',
          f"{hs:.1f} s" if hs is not None else None, hs_i,
          'Longest contiguous run of net discharge above 130 km/h, taken from the per-drive run column '
-         '(capped timeline steps are summed across log gaps, so a gap does not break a run and the value can '
-         'overstate it). An observed run maximum: not a limit set by the SoC floor and not evidence that the '
+         '(the state is checked only at the end of each time step and steps of up to 5 s count, so the value can '
+         'overstate the run). An observed run maximum: not a limit set by the SoC floor and not evidence that the '
          'SoC floor forced a speed compromise. Cumulative exposure is a separate row below.',
          ('class', 'vmax', 'soc')),
         ('Cumulative 130+ km/h discharge exposure (single drive)',
@@ -4156,6 +4156,7 @@ class _RawAccum:
 
         spd = col('speed', 0, 260)
         rpm = col('eng_rpm', 0)
+        n_rpm = int(np.isfinite(pd.to_numeric(df['eng_rpm'], errors='coerce')).sum()) if 'eng_rpm' in df else 0      # M980: raw samples, before the forward fill
         soc = col('soc', 0, 100)
         socv = col('soc_vcm', 0, 100)
         tq = col('target_torque')
@@ -4498,7 +4499,7 @@ class _RawAccum:
         rq = hz.dropna(subset=['speed', 'I', 'V'])
         if len(rq) >= 4:
             sp = rq['speed'].values
-            rp = rq['eng_rpm'].fillna(0).values
+            rp = np.nan_to_num(rq['eng_rpm'].values, nan=np.inf)      # M980: a second without rpm is not engine-off
             Iv, Vv = rq['I'].values, rq['V'].values
             eng_off = rp <= self.off_proxy_rpm
             v_prev = np.concatenate([sp[:1], sp[:-1]])
@@ -4569,7 +4570,7 @@ class _RawAccum:
         if dist_km and dist_km > 0 and 'eng_rpm' in hz.columns:
             cls = _cond_class(cond_class)
             er = hz['eng_rpm'].values
-            if cls and er.size:
+            if cls and er.size and n_rpm >= 2:          # M980: fewer than 2 rpm samples = missing, not 0 starts
                 on = np.nan_to_num(er, nan=0.0) > self.onset_rpm     # NaN -> off boundary
                 edges = np.diff(np.concatenate([[0], on.astype(int), [0]]))
                 starts_idx = np.where(edges == 1)[0]       # original-index run starts
@@ -6572,6 +6573,15 @@ def _engine_start_triggers(fr, pre_off_s=3.0):
     return [t0.isoformat() for _i, t0 in _engine_start_scan(rpm, pre_off_s)]
 
 
+def _start_count(fr):
+    """M980: engine starts of one drive for a per-drive rate: the number of triggers, or None (missing, never 0) when the drive has fewer than 2 finite rpm samples."""
+    if fr is None or _BUFIMP_RPM_COL not in fr.columns:
+        return None
+    if int(np.isfinite(pd.to_numeric(fr[_BUFIMP_RPM_COL], errors='coerce')).sum()) < 2:
+        return None
+    return len(_engine_start_triggers(fr))
+
+
 def _hist_counts(vals, edges):
     """Right-open bins [edges[i], edges[i+1]); the final bin is closed and
     absorbs the overflow tail. Returns integer counts of len(edges)-1."""
@@ -8564,28 +8574,95 @@ def _dash_following_day(dm, days, rows):
     return {'loggedKm': round(logged, 1), 'share': round(logged / (rows[-1]['km'] - rows[0]['km']), 3)}
 
 
+# M980 (analyses/M980_spec.md Rev 1, item 2): cluster bootstrap for _soc_band_reset. A cluster is a calendar day (primary) or a highway interval.
+def _cluster_draws(n, B=4000, seed=42):
+    return np.random.default_rng(seed).integers(0, n, size=(B, n))
+
+
+def _pct_ci(x, nd):
+    x = np.asarray(x, dtype=float)
+    x = x[np.isfinite(x)]
+    return [round(float(v), nd) for v in np.percentile(x, [2.5, 97.5])] if len(x) else None
+
+
+def _boot_p(x):
+    """two-sided p from bootstrap draws of a difference (stored, not displayed)"""
+    x = np.asarray(x, dtype=float)
+    x = x[np.isfinite(x)]
+    return round(float(min(1.0, 2.0 * min((x <= 0).sum() + 1, (x >= 0).sum() + 1) / (len(x) + 1))), 4) if len(x) else None
+
+
+def _two_group_boot(values, clusters, in_a, in_b, B=4000):
+    """median(a) - median(b) and the rank effect P(a > b) + P(a = b) / 2 - 0.5, with ALL clusters resampled together; computed from the value counts of each cluster.
+    Returns (difference, its draws, rank effect, its draws); a draw without values of both groups is NaN."""
+    v, vi = np.unique(np.asarray(values, dtype=float), return_inverse=True)
+    g, gi = np.unique(np.asarray(clusters), return_inverse=True)
+
+    def table(m):
+        z = np.zeros((len(g), len(v)))
+        m = np.asarray(m, dtype=bool)
+        np.add.at(z, (gi[m], vi[m]), 1.0)
+        return z
+
+    def med(c):
+        n, cs = c.sum(1), c.cumsum(1)
+        lo = v[(cs > np.floor((n - 1) / 2.0)[:, None]).argmax(1)]
+        hi = v[(cs > np.floor(n / 2.0)[:, None]).argmax(1)]
+        return np.where(n > 0, (lo + hi) / 2.0, np.nan)
+
+    def rank(a, b):
+        with np.errstate(divide='ignore', invalid='ignore'):
+            return (a * (b.cumsum(1) - b / 2.0)).sum(1) / (a.sum(1) * b.sum(1)) - 0.5
+    W = np.stack([np.bincount(r, minlength=len(g)) for r in _cluster_draws(len(g), B)]).astype(float)
+    ha, hb = table(in_a), table(in_b)
+    a0, b0, A, Bm = ha.sum(0)[None], hb.sum(0)[None], W @ ha, W @ hb
+    return float((med(a0) - med(b0))[0]), med(A) - med(Bm), float(rank(a0, b0)[0]), rank(A, Bm)
+
+
+def _spearman_boot(x, y, clusters, month=None, B=4000):
+    """Spearman rho with a cluster bootstrap. With month: the mean rank of each calendar month is subtracted from both rank vectors, in the sample and in every draw."""
+    from scipy.stats import rankdata
+    x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    mi = None if month is None else pd.factorize(np.asarray(month))[0]
+
+    def rho(ix):
+        a, b = rankdata(x[ix]), rankdata(y[ix])
+        m = np.zeros(len(ix), dtype=int) if mi is None else mi[ix]
+        n = np.maximum(np.bincount(m), 1)
+        a, b = a - (np.bincount(m, a) / n)[m], b - (np.bincount(m, b) / n)[m]
+        d = float(np.sqrt((a @ a) * (b @ b)))
+        return float(a @ b) / d if d > 0 else np.nan
+    g, gi = np.unique(np.asarray(clusters), return_inverse=True)
+    rows = [np.flatnonzero(gi == i) for i in range(len(g))]
+    return rho(np.arange(len(x))), np.array([rho(np.concatenate([rows[j] for j in r])) for r in _cluster_draws(len(g), B)]), len(g)
+
+
+def _ceiling_verdict(ci_day, ci_interval):
+    """'raised' / 'lower' only if both cluster choices exclude 0 on the same side (rule set after the sizing run, analyses/M980_spec.md)"""
+    if ci_day and ci_interval:
+        if ci_day[0] > 0 and ci_interval[0] > 0:
+            return 'raised'
+        if ci_day[1] < 0 and ci_interval[1] < 0:
+            return 'lower'
+    return 'not resolved'
+
+
 def _soc_band_reset(dm):
-    """M59 (2026-07-27): session-adjacency derivation of the highway SoC-band
-    "reset window". Closes the audit item M45 deliberately left open ("item 7
-    is left untouched pending a proper session-adjacency derivation").
+    """M59 (2026-07-27), M980 (analyses/M980_spec.md Rev 1): the SoC ceiling of urban
+    drives by the time since the END of the most recent highway / mixed-highway drive.
 
-    RESULT: the long-standing "resets within ~44 hours" claim is NOT supported
-    and is retracted. Ordering every drive by wall-clock start and measuring
-    hours elapsed since the END of the most recent highway/mixed-highway drive:
+    The long-standing "resets within ~44 hours" claim is retracted. The drives it rested
+    on (Jun 16-18) were already 50-97 h past the last highway drive, so they cannot bound
+    a 44 h window: the figure was the elapsed gap between two particular drives, not a
+    decay constant.
 
-      * the elevated urban ceiling is detectable only in the first ~6 h
-        (Mann-Whitney vs the no-recent-highway baseline, p ~0.03);
-      * it is already indistinguishable from baseline by ~12 h (p ~0.07) and
-        far beyond it at 44 h (p ~0.23);
-      * hours-since-highway does not predict urban ceiling monotonically
-        (Spearman rho ~ -0.10, p ~0.27).
-
-    ORIGIN OF THE ERROR: the Jun 16-18 drives the original claim rested on were
-    already 50-97 h past the last highway drive. They therefore could not
-    demonstrate a 44 h reset window at all -- they show a normal city band,
-    which is consistent with reset at ANY time <= 50 h. The "~44 hours" figure
-    was the elapsed gap between two particular drives, not a measured decay
-    constant.
+    Drives are not independent, so the limits come from a cluster bootstrap (seed 42,
+    4000 draws): calendar days (primary) and highway intervals (all urban drives after
+    the same highway drive share one clock; the drives before the first one form one
+    more interval). The word 'raised' or 'lower' needs both limits on the same side of
+    0, else 'not resolved'. The windows are nested and unadjusted. pVsBaseline is the
+    former drive-level Mann-Whitney p; it is kept in the payload and not displayed.
+    Results are read from the returned block, never quoted here.
     """
     need = {'date', 'time_start', 'time_end', 'drive_type', 'soc_max', 'soc_min'}
     if not need.issubset(dm.columns):
@@ -8598,18 +8675,24 @@ def _soc_band_reset(dm):
         'type': dm['drive_type'].astype(str),
         'smax': pd.to_numeric(dm['soc_max'], errors='coerce'),
         'smin': pd.to_numeric(dm['soc_min'], errors='coerce'),
-    }).sort_values('dt').reset_index(drop=True)
+        'day': dm['date'].astype(str), 'bad': np.asarray(_canonical_bad(dm), dtype=bool),
+    })
+    _wrap = d['dte'] < d['dt']                       # M980: a drive that ends after midnight
+    d.loc[_wrap, 'dte'] = d.loc[_wrap, 'dte'] + pd.Timedelta(days=1)
+    d = d.sort_values('dt').reset_index(drop=True)
     if d['dt'].isna().all():
         return None
 
     HW = {'highway', 'mixed_highway'}
-    last_end, gaps = None, []
+    last_end, gaps, ivs, iv = None, [], [], 0
     for _, r in d.iterrows():
+        ivs.append(iv)
         gaps.append(_LG.gap_hours(last_end, r['dt'])
                     if last_end is not None and pd.notna(r['dt']) else np.nan)
         if r['type'] in HW and pd.notna(r['dte']):
             last_end = r['dte']
-    d['h'] = gaps
+            iv += 1
+    d['h'], d['iv'] = gaps, ivs
 
     urb = d[d['type'] == 'urban']
     base = urb[(urb['h'].isna()) | (urb['h'] > 168)]['smax'].dropna()
@@ -8625,16 +8708,31 @@ def _soc_band_reset(dm):
         except Exception:
             return None
 
+    def _window(u, hi):
+        """M980: difference and rank effect of one window with both cluster choices"""
+        u = u[u['smax'].notna()]
+        in_b = (u['h'].isna() | (u['h'] > 168)).values
+        in_a = ((u['h'] >= 0) & (u['h'] < hi)).values
+        diff, dd, rk, rd = _two_group_boot(u['smax'], u['day'], in_a, in_b)
+        _, di, _, ri = _two_group_boot(u['smax'], u['iv'], in_a, in_b)
+        cd, ci = _pct_ci(dd, 2), _pct_ci(di, 2)
+        return {'nDays': int(u['day'][in_a].nunique()), 'nIntervals': int(u['iv'][in_a].nunique()),
+                'diffPp': round(diff, 2), 'diffCi95': cd, 'diffCi95Interval': ci,
+                'pDayCluster': _boot_p(dd), 'pIntervalCluster': _boot_p(di),
+                'verdict': _ceiling_verdict(cd, ci), 'rankEffect': round(rk, 3),
+                'rankEffectCi95': _pct_ci(rd, 3), 'rankEffectCi95Interval': _pct_ci(ri, 3)}
+
     windows = []
     for hi in (6, 12, 24, 44, 72):
         a = urb[(urb['h'] >= 0) & (urb['h'] < hi)]['smax'].dropna()
         if len(a) < 4:
             continue
         p = _mwu(a, base)
+        w = _window(urb, hi)
         windows.append({'withinH': hi, 'n': int(len(a)),
                         'ceilMedPct': round(float(a.median()), 1),
                         'pVsBaseline': (round(p, 3) if p is not None else None),
-                        'elevated': (bool(p < 0.05 and a.median() > base.median()) if p is not None else None)})
+                        'elevated': w['verdict'] == 'raised', **w})
 
     bins = [0, 6, 12, 24, 44, 72, 168, 1e9]
     lbl = ['<6h', '6-12h', '12-24h', '24-44h', '44-72h', '72h-1wk', '>1wk']
@@ -8646,37 +8744,52 @@ def _soc_band_reset(dm):
                       'ceilMedPct': round(float(gg['smax'].median()), 1),
                       'floorMedPct': round(float(gg['smin'].median()), 1)})
 
-    rho = p_rho = None
+    def _rho(t, month=False):
+        """M980: rho with both cluster choices; None below 20 drives"""
+        if len(t) < 20:
+            return None
+        mo = t['day'].str[:7] if month else None
+        e, b, nd = _spearman_boot(t['h'], t['smax'], t['day'], mo)
+        _, bi, ni = _spearman_boot(t['h'], t['smax'], t['iv'], mo)
+        return {'rho': round(e, 3), 'ci95': _pct_ci(b, 3), 'ci95Interval': _pct_ci(bi, 3), 'n': int(len(t)),
+                'nDays': int(nd), 'nIntervals': int(ni), 'pDayCluster': _boot_p(b)}
     t2 = urb.dropna(subset=['h', 'smax'])
-    if len(t2) >= 20:
-        try:
-            from scipy import stats
-            rr, pp = stats.spearmanr(t2['h'], t2['smax'])
-            rho, p_rho = round(float(rr), 2), float(pp)
-        except Exception:
-            pass
+    r0 = _rho(t2) or {}
+    cl = urb[~urb['bad']]
+    t3 = cl.dropna(subset=['h', 'smax'])
+    _ub = urb[(urb['h'].isna()) | (urb['h'] > 168)].dropna(subset=['smax'])
 
     sig = [w for w in windows if w.get('elevated')]
     persist = max((w['withinH'] for w in sig), default=None)
+    lower = [w['withinH'] for w in windows if w['verdict'] == 'lower']
     hwy_ceil = d[d['type'].isin(HW)]['smax'].dropna()
 
     return {
         'baselineCeilMedPct': round(float(base.median()), 1), 'baselineN': int(len(base)),
+        'baselineNDays': int(_ub['day'].nunique()), 'baselineNIntervals': int(_ub['iv'].nunique()),
         'highwayCeilMedPct': (round(float(hwy_ceil.median()), 1)
                               if len(hwy_ceil) else None),
         'windows': windows, 'decay': decay,
-        'rhoHoursVsCeiling': rho, 'pHoursVsCeiling': p_rho,
+        'rhoHoursVsCeiling': (round(r0['rho'], 2) if r0 else None), 'pHoursVsCeiling': r0.get('pDayCluster'),
+        'rhoCi95': r0.get('ci95'), 'rhoN': r0.get('n'), 'rhoNDays': r0.get('nDays'),
+        'rhoCi95Interval': r0.get('ci95Interval'), 'rhoNIntervals': r0.get('nIntervals'),
+        'rhoSensitivity': {'monthAdjusted': _rho(t2, month=True), 'within168h': _rho(t2[t2['h'] <= 168])},
+        'canonicalClean': {'windows': [dict({'withinH': w['withinH']}, **_window(cl, w['withinH'])) for w in windows],
+                           'rho': _rho(t3), 'rhoMonthAdjusted': _rho(t3, month=True)},
         'persistenceH': persist,
+        'method': {'bootstrap': 'percentile, seed 42, 4000 draws, all urban clusters resampled together',
+                   'primaryCluster': 'calendar day of the drive',
+                   'secondCluster': 'highway interval: urban drives after the same highway or mixed-highway drive; drives before the first one form one interval',
+                   'displayRule': 'raised or lower only if the day and the highway-interval 95 % limits of the median difference exclude 0 on the same side; otherwise not resolved (rule set after the sizing run)',
+                   'monthAdjustment': 'mean rank of each calendar month subtracted from both rank vectors, in the sample and in every draw',
+                   'windows': 'nested, not adjusted for multiplicity', 'spec': 'analyses/M980_spec.md Rev 1'},
         'retracted': {'claim': 'highway SoC band resets within ~44 hours',
                       'status': 'NOT SUPPORTED',
-                      'reason': 'the drives the claim rested on (Jun 16-18) were '
-                                'already 50-97 h past the last highway drive, so '
-                                'they cannot bound a 44 h window; across the full '
-                                'corpus ' + ('an elevation above the baseline is '
-                                'resolved within %d h' % persist if persist else
-                                'no elevation above the baseline is resolved at '
-                                'any tested window') + ' and hours-since-highway '
-                                'does not predict urban ceiling monotonically.'},
+                      'reason': 'the drives the claim rested on (Jun 16-18) were already 50-97 h past the last highway drive, so they '
+                                'cannot bound a 44 h window; over all urban drives '
+                                + ('a raised ceiling is resolved within %d h' % persist if persist else 'no raised ceiling is resolved at any tested window')
+                                + (', a lower one within %s h' % ', '.join(map(str, lower)) if lower else '')
+                                + ' (limits by calendar day and by highway interval), and no time course is established.'},
     }
 
 
@@ -12269,14 +12382,16 @@ def _daily_fingerprints_starts_by_file(files, frame_loader):
     """M231: the one raw-file-reading step _daily_fingerprints() needs,
     split out so it can be run once and its result reused across re-fits
     that only touch drive_master-column-derived features (e.g. the F07
-    peak-sign fix), without re-reading every raw CSV."""
+    peak-sign fix), without re-reading every raw CSV.
+    M980: a drive the loader does not serve is a read error (the build stops); a served drive without rpm has a missing count (None), not 0."""
     starts_by_file = {}
     if frame_loader is not None:
         for fn in files:
             try:
                 fr = frame_loader(fn)
-                trig = _engine_start_triggers(fr) if fr is not None else []
-                starts_by_file[fn] = len(trig) if trig else 0
+                if fr is None:
+                    raise LookupError('the frame loader does not serve this drive')
+                starts_by_file[fn] = _start_count(fr)
             except Exception as _ex:
                 _drive_err('_daily_fingerprints_starts_by_file', fn, _ex)
     return starts_by_file
@@ -12424,7 +12539,8 @@ def _daily_fingerprints(dm, ambient_by_drive=None, frame_loader=None,
         peak_chg_kw = (float(np.nanmin(g['peak_charge_kw'].values))
                       if 'peak_charge_kw' in g.columns
                       and np.isfinite(g['peak_charge_kw'].values).any() else None)
-        eng_hours = (float((g['engine_on_pct'].fillna(0) / 100.0 * g['duration_s']).sum() / 3600.0)
+        _gs = g[g['nStarts'].notna()]                  # M980: a drive with a missing start count leaves the starts and the hours
+        eng_hours = (float((_gs['engine_on_pct'].fillna(0) / 100.0 * _gs['duration_s']).sum() / 3600.0)
                     if 'engine_on_pct' in g.columns and 'duration_s' in g.columns else 0.0)
         n_starts = g['nStarts'].sum() if g['nStarts'].notna().any() else None
         days_out.append({
