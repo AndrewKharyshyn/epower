@@ -1,0 +1,25 @@
+{
+ "milestone": "M981",
+ "writtenBeforeBuildAt": "2026-12-27T01:10:33.635874+00:00",
+ "rule": "every leaf of summary_arrays.json that differs from HEAD must match one regular expression below from its start; anything else is a STOP. Paths are joined with '/'; list items by index. Not appended after the build.",
+ "limits": [
+  "drive_master.csv and raw/ are not written",
+  "no value leaf of an existing block moves: the only changed existing leaves are two texts",
+  "the interval of the difference of the means includes 0, otherwise STOP"
+ ],
+ "value": {
+  "highSpeedEngineLoad(/|$)": "new block",
+  "riskDischargeShare/detail$": "wording, bound to the new block",
+  "records/33/note$": "wording of the row 'Deepest 80-120 km/h engine-on discharge share', bound to the new block",
+  "generatorTractionRecon/limitations/5$": "wording"
+ },
+ "provenance": [
+  "_artifactStamps/(highSpeedEngineLoad|riskDischargeShare|records)(/|$)"
+ ],
+ "directorAddition": {
+  "leaf": "generatorTractionRecon/limitations/5",
+  "note": "added by the Director after the first build and before the second one; wording only",
+  "old": "reports SoC steering with generator headroom and no saturation",
+  "new": "reports no event on the declared saturation screen; generator reserve is not logged"
+ }
+}

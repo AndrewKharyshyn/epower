@@ -1,0 +1,191 @@
+{
+ "milestone": "M981",
+ "generatedAt": "2026-12-27T03:05:08.765630+00:00",
+ "spec": "analyses/M981_spec.md",
+ "specSha256": "9c558a6a334cb05302e0673047a2d207e4115a41d305a669e9f999bd9dfccabd",
+ "allowListSha256": "65c29a93b7f31ca6490671c5e3b094f6dc1ff9f241ed6eabbf72fe02d7e0b4cc",
+ "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+ "status": "implemented with both Director decisions; the second one gives merge GO",
+ "highSpeedEngineLoad": {
+  "discharge": {
+   "meanPct": 39.54,
+   "ci95": [
+    39.06,
+    40.18
+   ],
+   "p50Pct": 41.25,
+   "p95Pct": 51.75,
+   "hours": 21.79,
+   "nDrives": 121,
+   "nDays": 57
+  },
+  "charge": {
+   "meanPct": 39.47,
+   "ci95": [
+    39.08,
+    39.98
+   ],
+   "p50Pct": 41.75,
+   "p95Pct": 43.75,
+   "hours": 17.0,
+   "nDrives": 121,
+   "nDays": 57
+  },
+  "differenceOfMeans": {
+   "est": 0.07,
+   "ci95": [
+    -0.2,
+    0.49
+   ],
+   "nDrives": 121,
+   "nDays": 57
+  },
+  "steadyDischargeCurrent": {
+   "medianA": {
+    "est": 7.0,
+    "ci95": [
+     6.4,
+     7.9
+    ],
+    "iqr": [
+     3.2,
+     13.1
+    ]
+   },
+   "medianKw": {
+    "est": 2.5,
+    "ci95": [
+     2.31,
+     2.84
+    ],
+    "iqr": [
+     1.16,
+     4.69
+    ]
+   },
+   "hours": 11.59,
+   "nDrives": 121,
+   "nDays": 57
+  },
+  "loadCoverage": {
+   "discharge": 1.0,
+   "charge": 1.0
+  },
+  "nDrivesValid": 121,
+  "definition": {
+   "population": "drives with at least 120 s in the 80-120 km/h band (deficit_80_120_valid) and a logged calculated engine load",
+   "seconds": "speed 80 to 120 km/h, engine on (rpm > 400), pack discharging (Id > 0) or charging (Id < 0)",
+   "timeBase": "native current samples; step cap 5 s; nearest alignment within 3 s (voltage within 1.5 s)",
+   "mean": "time-weighted over the pooled seconds",
+   "interval": "percentile bootstrap over calendar days, seed 42, 4000 draws",
+   "differenceOfMeans": "discharge minus charge; both arms are resampled by the same days",
+   "percentiles": "p50 and p95 from 0.5-point bins (centre of the bin), no interval",
+   "steadyDischargeCurrent": "discharge seconds with speed changing by less than 0.5 km/h per second and current of 30 A or less; time-weighted median and quartiles, interval of the median by calendar day",
+   "load": "app-reported calculated engine load; generator output and reserve are not logged"
+  },
+  "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+  "scriptSha256": "72ccd6cebcfda7ae9b6585f62abb5fb04a8016d96d9cf1ba7e6e0a3de3071ec9"
+ },
+ "payload": {
+  "changedLeaves": 11,
+  "unlisted": 0,
+  "provenanceLeaves": [
+   "_artifactStamps/records/generatedAt",
+   "_artifactStamps/records/includedInReleaseAt",
+   "_artifactStamps/records/computedAt",
+   "_artifactStamps/riskDischargeShare/generatedAt",
+   "_artifactStamps/riskDischargeShare/includedInReleaseAt",
+   "_artifactStamps/riskDischargeShare/computedAt",
+   "_artifactStamps/highSpeedEngineLoad"
+  ],
+  "valueLeaves": [
+   {
+    "path": "records/33/note",
+    "old": "Largest share of time in the 80-120 km/h band spent net-discharging with the engine running. M41 reframing: a control-strategy observable (SoC steering toward the ~62% setpoint, generator load-point quantization, transient power blending), not generator saturation -- calc engine load during these seconds averages ~38% (p95 ~43%), and the sustained-saturation gate (load>85%, Id>30 A, >=5 s) fires 0 s corpus-wide. Gated to drives with >=120 s of band time (M14). The holder depends on the minimum time in the band: 120 s 79.4% (Oct16 D1); 180 s 67.7% (Jul13 D4); 240 s 63.6% (May31 D1). Set on: urban · 44.7 km / 74 min · engine on 41% of drive.",
+    "new": "Largest share of time in the 80-120 km/h band spent net-discharging with the engine running. M41 reframing: a control-strategy observable (steady low-current discharge, generator load-point quantization, transient power blending), not generator saturation -- over all qualifying drives, calculated engine load during such seconds averages 39.5% (p95 about 52%), and the sustained-saturation gate (load>85%, Id>30 A, >=5 s) fires 0 s corpus-wide. Gated to drives with >=120 s of band time (M14). The holder depends on the minimum time in the band: 120 s 79.4% (Oct16 D1); 180 s 67.7% (Jul13 D4); 240 s 63.6% (May31 D1). Set on: urban · 44.7 km / 74 min · engine on 41% of drive."
+   },
+   {
+    "path": "riskDischargeShare/detail",
+    "old": "M41 (2026-07-17) reframing: NOT generator saturation. Engine-on discharge share in the 80-120 km/h band is reproducible across the full logged window -- mean 48.5% of band time, range 13.1-79.4%, n=121 M14-valid drives (>=120 s band time) of 878 -- but decomposes into 54.4% transient power blending (|dv/dt|>=0.5 km/h/s or >30 A; p25-p75 41.3-67.4%) and 45.6% steady SoC steering / generator load-point quantization. Calc engine load during these discharge seconds averages ~38% (p95 ~43%) -- indistinguishable from engine-on CHARGING seconds, i.e. unused generator headroom; discharge probability rises monotonically with SoC above ~63% (0.85-0.90 at SoC 70-80% vs 0.33-0.43 in the 60-65% target band), the signature of steering toward the setpoint. Sustained-saturation gate (load>85% AND >30 A, >=5 s): 0.0 s across all 878 drives (0 affected, 864-drive PID coverage) -- a null result. Transient dual-channel peaks remain real and confirmed (213 A engine-charge, 36.4C, Jun19). Battery cycling at high speed is a designed control strategy, not an architectural shortfall.",
+    "new": "M41 (2026-07-17) reframing: NOT generator saturation. Engine-on discharge share in the 80-120 km/h band is reproducible across the full logged window -- mean 48.5% of band time, range 13.1-79.4%, n=121 M14-valid drives (>=120 s band time) of 878 -- but decomposes into 54.4% transient power blending (|dv/dt|>=0.5 km/h/s or >30 A; p25-p75 41.3-67.4%) and 45.6% steady low-current discharge / generator load-point quantization. During these discharge seconds the calculated engine load averages 39.5% [39.1, 40.2] (p95 about 52%). In engine-on charging seconds it averages 39.5% (p95 about 44%); the difference of the means is 0.07 points [-0.20, 0.49]; no difference of the means is resolved (day-clustered 95% intervals; both arms are resampled by the same days; 121 drives, 57 days). 95% of these discharge seconds are at or below about 52%; the saturation screen requires more than 85%. Sustained-saturation gate (load>85% AND >30 A, >=5 s): 0.0 s across all 878 drives (0 affected, 864-drive PID coverage) -- a null result. Transient dual-channel peaks remain real and confirmed (213 A engine-charge, 36.4C, Jun19). Battery cycling at high speed is consistent with a control strategy; generator reserve is not logged."
+   },
+   {
+    "path": "generatorTractionRecon/limitations/5",
+    "old": "The per-second 'engine-state simultaneity by drive type' sub-analysis was rebuilt (M282) from recon_engine.central_estimate_v2_persample at the M265 battery-current sign convention and recomputed on the live corpus at ingestion on raw/ = sha256-verified originals; its lost classification code was reconstructed and checked by the per-drive persample→aggregate energy identity (exact). The sign convention inverted the earlier (sign-flipped) reading: most urban engine-on time is classified as charge-and-drive or fully banked, not battery-assisting (point shares, no interval). It covers the fuel-instrumented drives only (engine-on seconds; engine-off EV driving excluded by construction), §4a's M41/M42 decomposition of the high-speed gen+battery-discharge state reports SoC steering with generator headroom and no saturation (not tested here).",
+    "new": "The per-second 'engine-state simultaneity by drive type' sub-analysis was rebuilt (M282) from recon_engine.central_estimate_v2_persample at the M265 battery-current sign convention and recomputed on the live corpus at ingestion on raw/ = sha256-verified originals; its lost classification code was reconstructed and checked by the per-drive persample→aggregate energy identity (exact). The sign convention inverted the earlier (sign-flipped) reading: most urban engine-on time is classified as charge-and-drive or fully banked, not battery-assisting (point shares, no interval). It covers the fuel-instrumented drives only (engine-on seconds; engine-off EV driving excluded by construction), §4a's M41/M42 decomposition of the high-speed gen+battery-discharge state reports no event on the declared saturation screen; generator reserve is not logged (not tested here)."
+   },
+   {
+    "path": "highSpeedEngineLoad",
+    "old": "<absent>",
+    "new": "see above"
+   }
+  ]
+ },
+ "followUpAmps": {
+  "typed": "median 9-17 A, about 3-6 kW",
+  "reproduced": false,
+  "scratch": {
+   "script": "audit/tmp/m981/amps.py (local, not audited)",
+   "Jun19 D1": {
+    "medianA": 7.2,
+    "medianKw": 2.57
+   },
+   "Jun27 D3": "no steady discharge seconds in the band (2.2 km drive)",
+   "Jul16 D4": {
+    "medianA": 5.5,
+    "medianKw": 1.98
+   }
+  },
+  "action": "bound to highSpeedEngineLoad.steadyDischargeCurrent"
+ },
+ "directorDecision2": {
+  "recordedIn": "analyses/M981_spec.md, section 'Director decision on the High-Speed Power Blending paragraph'",
+  "verdict": "merge GO after the listed changes; no re-audit if no new number is displayed",
+  "applied": [
+   "bound load comparison replaces the three signs; the no-difference clause shows only while the CI includes 0",
+   "two unsupported sentences deleted",
+   "'SoC steering' reads 'steady low-current discharge' in displayed text",
+   "generatorTractionRecon/limitations/5 and its producer reworded (allow-list addition by the Director)",
+   "seven gate rules",
+   "p95 displayed as whole numbers with 'about'",
+   "open item for the dated M41 record"
+  ],
+  "finding": {
+   "text": "the withdrawn paragraph said discharge seconds have negative and charging seconds positive mean acceleration",
+   "status": "does not reproduce from raw (unaudited check); no value is displayed"
+  }
+ },
+ "deviations": [
+  "the name 'SoC-steering setpoint' (SoC-by-speed chart, Charts) is not on the Director's list: kept, and the gate rule lets this one name pass; needs a ruling",
+  "steadyDischargeCurrent is an added part of the key (the ruling allowed 'bind it')",
+  "p50 and p95 are bin centres, as in the numbers the Director saw",
+  "test_dependency_audit_view.js anchor follows statement C4",
+  "readerBasis keeps 're-run of the snapshot', which the Rev 0 helper dropped"
+ ],
+ "checks": {
+  "semanticGate": "SEMANTIC GATE: 2925 passed, 0 failed\r",
+  "jsTests": {
+   "run": 86,
+   "notOk": []
+  },
+  "pythonTests": {
+   "run": 228,
+   "notOk": 0
+  },
+  "tabPinsRepinned": [
+   "test_conclusions_structure_view.js",
+   "test_m809_health_structure_view.js",
+   "test_m810_methods_tab_view.js",
+   "test_m811_evidence_links_view.js"
+  ],
+  "lostNumbers": "per tab: only removed codes, hashes and dates of codes, the typed 38/43 and 9-17/3-6, and the withdrawn SoC sentence"
+ },
+ "codeSha256": {
+  "tools/high_speed_engine_load.py": "72ccd6cebcfda7ae9b6585f62abb5fb04a8016d96d9cf1ba7e6e0a3de3071ec9",
+  "compute_summary_arrays.py": "4a78bd2e8948b861cf26c5ebf9ec41e4b2d89993cfa095c95615ce37ca5bac2a",
+  "tools/records_support.py": "bd31d55d35e1e73fd8499b6071e2298202e10615c76fd9816aecfcd3a4f0109c",
+  "xtrail_summary.jsx": "25f57541226b67851f762c435f868d066e1d27eb050621d9a810dc1f30ee30fa",
+  "language_gate.py": "77d5e88d99d9794699bef341f4d68fac18eb875c3dea1ebd77e789d4c8b0749d",
+  "build_seasonal_dashboard.py": "6e3dfbac6769a9dc3e6148205dd4a8407d83cc727b19718920d2055c27f1d539"
+ }
+}

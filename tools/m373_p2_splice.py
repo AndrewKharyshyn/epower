@@ -76,7 +76,7 @@ for old_txt, new_txt in [
     ("at the corrected M265 sign; its lost classification code was reconstructed and validated by the per-drive persample\u2192aggregate energy identity (exact) and by threshold-robustness of the four-state split. The corrected sign inverted the earlier (sign-flipped) reading: urban engine-on time is predominantly battery-CHARGING, not battery-assisting.",
      "at the M265 battery-current sign convention and refreshed at M373 on raw/ = sha256-verified originals; its lost classification code was reconstructed and checked by the per-drive persample\u2192aggregate energy identity (exact). The sign convention inverted the earlier (sign-flipped) reading: most urban engine-on time is classified as charge-and-drive or fully banked, not battery-assisting (point shares, no interval)."),
     ("and \u00a74a's M41/M42 decomposition applies to the high-speed gen+battery-discharge state \u2014 it is SoC-steering with generator headroom, not saturation.",
-     "\u00a74a's M41/M42 decomposition of the high-speed gen+battery-discharge state reports SoC steering with generator headroom and no saturation (not tested here)."),
+     "\u00a74a's M41/M42 decomposition of the high-speed gen+battery-discharge state reports no event on the declared saturation screen; generator reserve is not logged (not tested here)."),
 ]:
     assert L5.count(old_txt) == 1, old_txt[:60]
     L5 = L5.replace(old_txt, new_txt)

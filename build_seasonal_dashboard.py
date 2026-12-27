@@ -245,7 +245,7 @@ function distOverlay(key, per){
       <div style="display:flex;align-items:flex-end;height:48px;width:100%;justify-content:center">${seg}</div>
       <div style="font-size:9px;color:var(--mut)">${edges[i]}</div></div>`;
   }
-  const leg = cohHas.map(c=>`<span style="color:${CCOL[c]}">■ ${c} (n=${per[c].hist.n})</span>`).join('  ');
+  const leg = cohHas.map(c=>`<span style="color:${CCOL[c]}">■ ${c} (n=${per[c].hist.n}${per[c].hist.nBelow?`; ${per[c].hist.nBelow} below the range, not drawn`:""}${per[c].hist.nAbove?`; ${per[c].hist.nAbove} above the range, not drawn`:""})</span>`).join('  ');
   return `<div style="font-size:12px;color:var(--mut);margin:8px 0 2px">${key} — normalised distribution</div>
     <div style="display:flex;align-items:flex-end;gap:0">${bars}</div>
     <div style="font-size:11px;margin-top:4px">${leg}</div>`;

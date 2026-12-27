@@ -18,7 +18,7 @@ const btns=()=>[...d.querySelectorAll('button')];
   const note=d.querySelector('[data-depend-note]');
   ok('panel rendered',!!note);
   if(note){
-    ok('note: hand-curated, class computed, no status changed, conflict marked',/hand-curated declarations/.test(note.textContent)&&/computed from them/.test(note.textContent)&&/No validation status is changed here/.test(note.textContent)&&/conflict is marked/.test(note.textContent));
+    ok('note: declarations written by hand, class computed, no status changed, conflict marked',/declarations written by hand/.test(note.textContent)&&/computed from them/.test(note.textContent)&&/No validation status is changed here/.test(note.textContent)&&/conflict is marked/.test(note.textContent));
     for(const c of B.claims){const r=d.querySelector(`[data-depend-row="${c.id}"]`);ok(c.id+': row present',!!r&&r.textContent.includes(c.targetLabel),r&&r.textContent.slice(0,100));}
     const e3=d.querySelector('[data-depend-row="E3"]').textContent;
     ok('E3 shown as circular with its current status and a marked conflict',/circular/.test(e3)&&e3.includes(B.claims.find(c=>c.id==='E3').currentValidationStatus)&&/conflict marked/.test(e3),e3.slice(0,200));

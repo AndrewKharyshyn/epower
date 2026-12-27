@@ -11367,7 +11367,7 @@
    "metric": "Deepest 80-120 km/h engine-on discharge share",
    "value": "79% of band",
    "drive": "Oct16 D1",
-   "note": "Largest share of time in the 80-120 km/h band spent net-discharging with the engine running. M41 reframing: a control-strategy observable (SoC steering toward the ~62% setpoint, generator load-point quantization, transient power blending), not generator saturation -- calc engine load during these seconds averages ~38% (p95 ~43%), and the sustained-saturation gate (load>85%, Id>30 A, >=5 s) fires 0 s corpus-wide. Gated to drives with >=120 s of band time (M14). The holder depends on the minimum time in the band: 120 s 79.4% (Oct16 D1); 180 s 67.7% (Jul13 D4); 240 s 63.6% (May31 D1). Set on: urban · 44.7 km / 74 min · engine on 41% of drive.",
+   "note": "Largest share of time in the 80-120 km/h band spent net-discharging with the engine running. M41 reframing: a control-strategy observable (steady low-current discharge, generator load-point quantization, transient power blending), not generator saturation -- over all qualifying drives, calculated engine load during such seconds averages 39.5% (p95 about 52%), and the sustained-saturation gate (load>85%, Id>30 A, >=5 s) fires 0 s corpus-wide. Gated to drives with >=120 s of band time (M14). The holder depends on the minimum time in the band: 120 s 79.4% (Oct16 D1); 180 s 67.7% (Jul13 D4); 240 s 63.6% (May31 D1). Set on: urban · 44.7 km / 74 min · engine on 41% of drive.",
    "disclosure": {
     "eligibilityRule": "sanity cap: soc_band <= 100 % (physical-plausibility bound on engine-on discharge band share)",
     "column": "soc_band",
@@ -96280,7 +96280,7 @@
   "factor": "High-speed engine-on discharge (80-120 km/h)",
   "severity": "INFO",
   "status": "REFRAMED (M41)",
-  "detail": "M41 (2026-07-17) reframing: NOT generator saturation. Engine-on discharge share in the 80-120 km/h band is reproducible across the full logged window -- mean 48.5% of band time, range 13.1-79.4%, n=121 M14-valid drives (>=120 s band time) of 878 -- but decomposes into 54.4% transient power blending (|dv/dt|>=0.5 km/h/s or >30 A; p25-p75 41.3-67.4%) and 45.6% steady SoC steering / generator load-point quantization. Calc engine load during these discharge seconds averages ~38% (p95 ~43%) -- indistinguishable from engine-on CHARGING seconds, i.e. unused generator headroom; discharge probability rises monotonically with SoC above ~63% (0.85-0.90 at SoC 70-80% vs 0.33-0.43 in the 60-65% target band), the signature of steering toward the setpoint. Sustained-saturation gate (load>85% AND >30 A, >=5 s): 0.0 s across all 878 drives (0 affected, 864-drive PID coverage) -- a null result. Transient dual-channel peaks remain real and confirmed (213 A engine-charge, 36.4C, Jun19). Battery cycling at high speed is a designed control strategy, not an architectural shortfall."
+  "detail": "M41 (2026-07-17) reframing: NOT generator saturation. Engine-on discharge share in the 80-120 km/h band is reproducible across the full logged window -- mean 48.5% of band time, range 13.1-79.4%, n=121 M14-valid drives (>=120 s band time) of 878 -- but decomposes into 54.4% transient power blending (|dv/dt|>=0.5 km/h/s or >30 A; p25-p75 41.3-67.4%) and 45.6% steady low-current discharge / generator load-point quantization. During these discharge seconds the calculated engine load averages 39.5% [39.1, 40.2] (p95 about 52%). In engine-on charging seconds it averages 39.5% (p95 about 44%); the difference of the means is 0.07 points [-0.20, 0.49]; no difference of the means is resolved (day-clustered 95% intervals; both arms are resampled by the same days; 121 drives, 57 days). 95% of these discharge seconds are at or below about 52%; the saturation screen requires more than 85%. Sustained-saturation gate (load>85% AND >30 A, >=5 s): 0.0 s across all 878 drives (0 affected, 864-drive PID coverage) -- a null result. Transient dual-channel peaks remain real and confirmed (213 A engine-charge, 36.4C, Jun19). Battery cycling at high speed is consistent with a control strategy; generator reserve is not logged."
  },
  "eligibility": {
   "totalRows": 878,
@@ -98192,7 +98192,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-21T21:59:19.658862+00:00",
+   "generatedAt": "2026-12-27T02:08:21.789105+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -98201,13 +98201,13 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M340: contiguous 130+ km/h run row, new cumulative-exposure row and native-sample intake-air maximum row (audit F06/F07); other rows unchanged. | M284: added excitation-gated pack-resistance-proxy record (method, gate, covariates, bootstrap interval, gate sensitivity; not SOH) per audit Sec 10. | M284: added two rainflow-exposure records (cycle count, EFC); k=2 damage kept separate (audit Sec 10).",
-   "includedInReleaseAt": "2026-12-21T21:59:19.658862+00:00",
+   "includedInReleaseAt": "2026-12-27T02:08:21.789105+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-21T21:59:19.658862+00:00",
+   "computedAt": "2026-12-27T02:08:21.789105+00:00",
    "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
    "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
   },
@@ -100654,7 +100654,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-21T21:59:19.658862+00:00",
+   "generatedAt": "2026-12-27T02:08:21.789105+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "b42d972cab467f825968ae4b9d4bd980d534204383ef8c98184ee02b7bdd9e2f",
@@ -100662,13 +100662,13 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-21T21:59:19.658862+00:00",
+   "includedInReleaseAt": "2026-12-27T02:08:21.789105+00:00",
    "inputBasis": {
     "nDrives": 878,
     "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-21T21:59:19.658862+00:00",
+   "computedAt": "2026-12-27T02:08:21.789105+00:00",
    "reissuedFrom": "91c147b1d7c31ab572375fdcc2f12bdc",
    "reissueNote": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
   },
@@ -109655,6 +109655,28 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-12-26T22:11:59.113996+00:00"
+  },
+  "highSpeedEngineLoad": {
+   "corpusHash": "9a77e3e105f98f5d389be104f2c580a1",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "2f0b5d62207987384730b1677fa09fe1",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2026-12-27T01:48:55.921590+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+    "scriptSha256": "72ccd6cebcfda7ae9b6585f62abb5fb04a8016d96d9cf1ba7e6e0a3de3071ec9"
+   },
+   "computationStatus": "computed",
+   "includedInReleaseAt": "2026-12-27T01:48:55.921590+00:00",
+   "inputBasis": {
+    "nDrives": 878,
+    "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   },
+   "computedAt": "2026-12-27T01:48:55.921590+00:00",
+   "computationStatusNote": "M981: computed by tools/high_speed_engine_load.py from the raw bytes; not M299-reproducible."
   }
  },
  "allYearModel": {
@@ -329417,7 +329439,7 @@
    "The generator→traction path has no logged PID anywhere in the corpus (§20 identifiability gap): every number in this section is a model-derived allocation, never a direct measurement.",
    "217 g/kWh (Nissan TR No.89) is a floor/optimum for the BSFC surface, never a flat conversion factor; TR No.90 (a different, 50%-efficiency concept engine) is corroborating context only, never a calibration input.",
    "The Path A (road-load) vs Path B (fuel/BSFC) cross-validation stands at its 82-drive fuel subset (all 82 are in the current corpus). Its generator statistics are sign-invariant: Path B generator energy is fuel-derived and therefore unchanged by the M265 battery-current fix — verified by re-running the corrected engine on the same 82 drives (E_gen 15.74→15.74 kWh/100 km, ratio median 1.177 and the correlation all identical, M280) — so the M265 fix did not change them (the figures are on the 82-drive recovered file, pre-M366 basis; see the crossval label). It is NOT expanded to the full clean subset because Path A's road-load coefficients (m, C_rr, C_dA, η_dt) were not preserved and re-introducing them would be assumption, not measurement. (As a by-product, the sign fix moved Path B distance-weighted traction 23.19→18.00 kWh/100 km, closer to the Path A road-load traction 17.45; Path A and Path B share priors, so this is not an independent check of M265.) The sensitivity table, the simultaneity table and the speed-binned traction split were recomputed on the live corpus at ingestion on raw/ = sha256-verified originals (M366) as descriptive point values with no interval (see the refreshed-blocks line). The headline corpus figures and the drive-type split are current; the RPM empirical-grounding OPT-band occupancy of the earlier one-off 410-drive pass (M281) is superseded by the live rpmOptBand (M525).",
-   "The per-second 'engine-state simultaneity by drive type' sub-analysis was rebuilt (M282) from recon_engine.central_estimate_v2_persample at the M265 battery-current sign convention and recomputed on the live corpus at ingestion on raw/ = sha256-verified originals; its lost classification code was reconstructed and checked by the per-drive persample→aggregate energy identity (exact). The sign convention inverted the earlier (sign-flipped) reading: most urban engine-on time is classified as charge-and-drive or fully banked, not battery-assisting (point shares, no interval). It covers the fuel-instrumented drives only (engine-on seconds; engine-off EV driving excluded by construction), §4a's M41/M42 decomposition of the high-speed gen+battery-discharge state reports SoC steering with generator headroom and no saturation (not tested here).",
+   "The per-second 'engine-state simultaneity by drive type' sub-analysis was rebuilt (M282) from recon_engine.central_estimate_v2_persample at the M265 battery-current sign convention and recomputed on the live corpus at ingestion on raw/ = sha256-verified originals; its lost classification code was reconstructed and checked by the per-drive persample→aggregate energy identity (exact). The sign convention inverted the earlier (sign-flipped) reading: most urban engine-on time is classified as charge-and-drive or fully banked, not battery-assisting (point shares, no interval). It covers the fuel-instrumented drives only (engine-on seconds; engine-off EV driving excluded by construction), §4a's M41/M42 decomposition of the high-speed gen+battery-discharge state reports no event on the declared saturation screen; generator reserve is not logged (not tested here).",
    "The per-second ‘supply split by vehicle speed’ sub-analysis was rebuilt (M255) from recon_engine.py’s per-drive reconstruction (central_estimate_v2_persample, a copy of the aggregate formula that additionally exposes per-second arrays) and recomputed on the live corpus at ingestion on raw/ = sha256-verified originals (M366). Before the speed-binned output was used, the per-drive sums were checked against fuel_recon_master.csv’s figures to <0.01 kWh/100km; the number of drives checked and matched is stated in the speed-split text above (script-written, from the M373 run). The 120+ bin is thin; read as indicative."
   ],
   "sources": {
@@ -769301,5 +769323,85 @@
    "whole-drive totals are ranked over all drives without a further support test"
   ],
   "extractorSourceHash": "1107bed8bccd6abb"
+ },
+ "highSpeedEngineLoad": {
+  "discharge": {
+   "meanPct": 39.54,
+   "ci95": [
+    39.06,
+    40.18
+   ],
+   "p50Pct": 41.25,
+   "p95Pct": 51.75,
+   "hours": 21.79,
+   "nDrives": 121,
+   "nDays": 57
+  },
+  "charge": {
+   "meanPct": 39.47,
+   "ci95": [
+    39.08,
+    39.98
+   ],
+   "p50Pct": 41.75,
+   "p95Pct": 43.75,
+   "hours": 17.0,
+   "nDrives": 121,
+   "nDays": 57
+  },
+  "differenceOfMeans": {
+   "est": 0.07,
+   "ci95": [
+    -0.2,
+    0.49
+   ],
+   "nDrives": 121,
+   "nDays": 57
+  },
+  "steadyDischargeCurrent": {
+   "medianA": {
+    "est": 7.0,
+    "ci95": [
+     6.4,
+     7.9
+    ],
+    "iqr": [
+     3.2,
+     13.1
+    ]
+   },
+   "medianKw": {
+    "est": 2.5,
+    "ci95": [
+     2.31,
+     2.84
+    ],
+    "iqr": [
+     1.16,
+     4.69
+    ]
+   },
+   "hours": 11.59,
+   "nDrives": 121,
+   "nDays": 57
+  },
+  "loadCoverage": {
+   "discharge": 1.0,
+   "charge": 1.0
+  },
+  "nDrivesValid": 121,
+  "definition": {
+   "population": "drives with at least 120 s in the 80-120 km/h band (deficit_80_120_valid) and a logged calculated engine load",
+   "seconds": "speed 80 to 120 km/h, engine on (rpm > 400), pack discharging (Id > 0) or charging (Id < 0)",
+   "timeBase": "native current samples; step cap 5 s; nearest alignment within 3 s (voltage within 1.5 s)",
+   "mean": "time-weighted over the pooled seconds",
+   "interval": "percentile bootstrap over calendar days, seed 42, 4000 draws",
+   "differenceOfMeans": "discharge minus charge; both arms are resampled by the same days",
+   "percentiles": "p50 and p95 from 0.5-point bins (centre of the bin), no interval",
+   "steadyDischargeCurrent": "discharge seconds with speed changing by less than 0.5 km/h per second and current of 30 A or less; time-weighted median and quartiles, interval of the median by calendar day",
+   "load": "app-reported calculated engine load; generator output and reserve are not logged"
+  },
+  "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+  "scriptSha256": "72ccd6cebcfda7ae9b6585f62abb5fb04a8016d96d9cf1ba7e6e0a3de3071ec9"
  }
 }

@@ -615,7 +615,7 @@ def base_rows(dm, A):
     """the builder's rows (compute_summary_arrays._records) in payload order; rows of other producers as they are in the payload"""
     import compute_summary_arrays as C
     import exposure_frame as XF
-    built = {r["metric"]: r for r in json.loads(json.dumps(C._records(XF.exposure_frame(dm)), default=float))}
+    built = {r["metric"]: r for r in json.loads(json.dumps(C._records(XF.exposure_frame(dm), A.get("highSpeedEngineLoad")), default=float))}
     pay = [copy.deepcopy(r) for r in A["records"]]
     for r in pay:
         for k in ("label", "displayValue", "former", "support"):
