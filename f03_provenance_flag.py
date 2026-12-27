@@ -14,5 +14,5 @@ if isinstance(stamps, dict) and "provenanceSensitivity" not in stamps and "recor
         st["computationStatusNote"] = ("M307: F03 provenance-sensitivity notice injected by f03_provenance_flag.py from f03_provenance.json "
                                        "(tools/f03_provenance_build.py); no recomputation of any published value.")
         stamps["provenanceSensitivity"] = st
-json.dump(arr, open(ARR, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(arr, open(ARR, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 print("provenanceSensitivity injected:", src, "->", ARR)

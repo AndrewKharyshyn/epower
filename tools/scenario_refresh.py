@@ -8,8 +8,11 @@ scenario_validation_diagnostics.json. A gate that fails on new data is recorded 
 comparison with the previous block and left to the Director (flag only, never a stop).
 Freshness: the inputs of the chain (master MD5, the dash odometer and its date, the SHA-256 of every tool script and of the frozen ranges file) are recorded in analyses/M713/refresh_state.json; when they equal the recorded state the stage
 is a no-op apart from the block check, so an ingestion that adds no drive does not pay the multi-hour run.
-Usage: python tools/scenario_refresh.py [--plan] [--force] [--only a,b] [--dry-run]   (--plan prints the steps and the freshness verdict; --force ignores the freshness record)"""
-import argparse, hashlib, json, os, subprocess, sys, time
+Parallel part (M982, spec analyses/M982_spec.md): the steps between `state` and `gates` read only the frame, the odometer check and the state parameters, never each other's output, so they run side by side (validation as three
+commands, one per output file) in a private folder holding only those inputs; the outputs are copied to analyses/M713 after ALL of them are green. A hidden dependence therefore fails, and a child that outlives a killed run
+cannot write into the tree after a rollback. --workers 1 is the former serial path; both give byte-identical files.
+Usage: python tools/scenario_refresh.py [--plan] [--force] [--only a,b] [--dry-run] [--workers N]   (--plan prints the steps and the freshness verdict; --force ignores the freshness record)"""
+import argparse, hashlib, json, os, shutil, subprocess, sys, tempfile, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 os.chdir(ROOT)
@@ -29,6 +32,17 @@ STEPS = [
     ("splice", ["tools/exposure_scenarios_block.py", "--splice"]),
     ("check", ["tools/exposure_scenarios_block.py", "--check"]),
 ]
+
+PARALLEL_INPUTS = ("exposure_drives.csv", "exposure_slices.npz", "state_params.json", "odometer_check.json")
+# step -> [(command, output file)]; a command gets "--dir <private folder>", and the step's own "--out" is redirected there
+PARALLEL = {
+    "engine_production": [(["tools/scenario_engine.py", "--mode", "production"], "scenario_results_production.json")],
+    "engine_projectrule": [(["tools/scenario_engine.py", "--integration", "project", "--scenarios", "S2_balanced_owner_expected"], "scenario_results_production_projectrule_S2.json")],
+    "validation": [(["tools/scenario_validation.py", "--what", "consistency,holdout"], "scenario_validation.json"), (["tools/scenario_validation.py", "--what", "lodo"], "scenario_lodo.json"),
+                   (["tools/scenario_validation.py", "--what", "expected"], "scenario_expected.json")],
+    "sensitivity": [(["tools/scenario_sensitivity.py"], "scenario_sensitivity.json")],
+}
+WORKERS = max(1, min(6, (os.cpu_count() or 2) // 2))
 
 
 def sha(p):
@@ -62,9 +76,63 @@ def compare(prev, new):
     return {"statusChanged": sorted(k for k in set(ps) | set(ns) if ps.get(k) != ns.get(k)), "previousMasterMd5": prev.get("masterMd5"), "newMasterMd5": new.get("masterMd5")}
 
 
-def run(names, dry=False):
-    for n, cmd in STEPS:
-        if names and n not in names:
+def run_parallel(steps, dir_, workers, table=None, inputs=PARALLEL_INPUTS):
+    """Run the commands of `steps` side by side in a private copy of the inputs. -> the first failed step in the order of `steps` (nothing published) or None (every output copied to dir_)."""
+    table = PARALLEL if table is None else table
+    tmp = tempfile.mkdtemp(prefix="xt_scenario_")
+    todo = [(n, cmd, out) for n in steps for cmd, out in table[n]]
+    live, failed = [], set()
+    try:
+        for f in inputs:
+            shutil.copyfile(os.path.join(dir_, f), os.path.join(tmp, f))
+        while todo or live:
+            while todo and len(live) < workers and not failed:
+                n, cmd, out = todo.pop(0)
+                full = [PY] + cmd + ["--dir", tmp] + (["--out", os.path.join(tmp, out)] if cmd[0].endswith("scenario_engine.py") else [])
+                print("[scenario_refresh] %s: %s (parallel)" % (n, " ".join(cmd)), flush=True)
+                lf = open(os.path.join(tmp, out + ".log"), "w+", encoding="utf-8", errors="replace")
+                live.append((n, out, lf, time.time(), subprocess.Popen(full, cwd=ROOT, stdout=lf, stderr=subprocess.STDOUT)))
+            if failed:
+                todo = []
+            for x in [x for x in live if x[4].poll() is not None]:
+                live.remove(x)
+                n, out, lf, t0, p = x
+                rc = p.returncode
+                lf.seek(0)
+                print(lf.read(), end="", flush=True)
+                lf.close()
+                if rc == 0 and not os.path.isfile(os.path.join(tmp, out)):
+                    print("[scenario_refresh] %s wrote no %s" % (n, out), flush=True)
+                    rc = 1
+                print("[scenario_refresh] %s (%s) rc=%d in %.0f s" % (n, out, rc, time.time() - t0), flush=True)
+                if rc:
+                    failed.add(n)
+            time.sleep(0.2)
+        if failed:
+            return next(n for n in steps if n in failed)
+        for n in steps:
+            for _, out in table[n]:
+                dst = os.path.join(dir_, out)
+                shutil.copyfile(os.path.join(tmp, out), dst + ".tmp")
+                os.replace(dst + ".tmp", dst)
+        return None
+    finally:
+        for _, _, lf, _, p in live:                        # only after an exception (Ctrl-C): leave no child behind
+            p.kill()
+            p.wait()
+            lf.close()
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def run(names, dry=False, workers=1):
+    sel = [(n, cmd) for n, cmd in STEPS if not names or n in names]
+    group = [n for n, _ in sel if n in PARALLEL] if workers > 1 and not dry else []
+    for n, cmd in sel:
+        if n in group:
+            if n == group[0]:                              # the members are neighbours in STEPS: all of them run at the place of the first
+                bad = run_parallel(group, DIR, workers)
+                if bad:
+                    return bad
             continue
         t = time.time()
         print("[scenario_refresh] %s: %s" % (n, " ".join(cmd)), flush=True)
@@ -83,6 +151,7 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--workers", type=int, default=WORKERS, help="parallel commands between the steps state and gates (1 = serial)")
     a = ap.parse_args(argv)
     cur = inputs()
     state = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else None
@@ -95,7 +164,7 @@ def main(argv=None):
         print("[scenario_refresh] inputs unchanged since the recorded refresh: only the block check runs")
         return run(["check"], a.dry_run) and 1 or 0
     prev = block_summary(json.load(open("summary_arrays.json", encoding="utf-8")))
-    failed = run(names, a.dry_run)
+    failed = run(names, a.dry_run, a.workers)
     if failed:
         print("[scenario_refresh] STOPPED at step %s" % failed)
         return 1

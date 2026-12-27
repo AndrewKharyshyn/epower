@@ -44,5 +44,5 @@ if __name__ == "__main__":
     n = a["_artifactStamps"]["records"]["computationStatusNote"]
     if "rainflow-exposure records" not in n:
         a["_artifactStamps"]["records"]["computationStatusNote"] = n + " | M284: added two rainflow-exposure records (cycle count, EFC); k=2 damage kept separate (audit Sec 10)."
-    json.dump(a, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(a, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     for r in new: print(r["metric"], "|", r["value"], "|", r["drive"], "\n ", r["note"])

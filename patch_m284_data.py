@@ -8,7 +8,7 @@ from derived_literals import gtr_limitations_head
 import build_assumptions_registry as BAR
 
 ARR, CFG, DM = "summary_arrays.json", "summary_config.json", "drive_master.csv"
-arr = json.load(open(ARR)); cfg = json.load(open(CFG))
+arr = json.load(open(ARR, encoding="utf-8")); cfg = json.load(open(CFG, encoding="utf-8"))
 dm = pd.read_csv(DM, low_memory=False)
 
 # (1) limitations
@@ -35,7 +35,7 @@ arr["assumptionsRegistry"] = {
                    "Values are read from source, not retyped; test_assumptions_registry.py re-derives every entry.",
     "nEntries": len(E_), "nUnverified": sum(1 for e in E_ if not e["verified"]), "entries": E_}
 
-json.dump(cfg, open(CFG, "w"), ensure_ascii=False, indent=1)
+json.dump(cfg, open(CFG, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 import hashlib, datetime, copy
 cfg_md5 = hashlib.md5(open(CFG, "rb").read()).hexdigest()
 st = arr["_artifactStamps"]
@@ -56,5 +56,5 @@ for k, why in (("determinism", "harness/scope/release-test labelling only; no re
         continue  # already stamped (M284 text or any later milestone note): do NOT re-stamp (fullConfigHash/generatedAt untouched)
     st[k] = dict(st[k], generatedAt=now, fullConfigHash=cfg_md5,
                  computationStatusNote=(prev + " | " if prev else "") + note + why + " corpusHash unchanged.")
-json.dump(arr, open(ARR, "w"), ensure_ascii=False, indent=1)
+json.dump(arr, open(ARR, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 print(l1); print(l2); print("registry", len(E_))

@@ -48,6 +48,6 @@ if __name__ == "__main__":
     st["computationStatus"] = "computed"
     st["computationStatusNote"] = "M284: per-drive cohort distributions for ECDF small multiples (cohort_distributions.py); derived from drive_master.csv + seasonal_drive_master.csv."
     a["_artifactStamps"]["cohortDistributions"] = st
-    json.dump(a, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(a, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     for k, m in a["cohortDistributions"]["metrics"].items():
         print(k, {c: (len(v) if v else None) for c, v in m["cohorts"].items()}, "KS", m["ksWarmShoulder"])
