@@ -82,7 +82,7 @@ assert lg.scan_text("a bidirectional pattern consistent with a power-buffer role
 assert "W1-enrichment" in lg.scan_text("enrichment") and lg.scan_text("isolates enrichment cold friction from duty cycle") == ["M427-F18-isolates"]        # M427 (audit F18) supersedes the earlier W1b allowance: matched cells give a conditional contrast, they do not isolate
 assert "W1-independentcorrob" in lg.scan_text("an independent corroboration of M265.")
 assert "M813-withinday-corroboration" in lg.scan_text("Independent corroboration (M223.2). A second test corroborating the persistence finding above via a completely different mechanism.")
-assert "M813-withinday-corroboration" not in lg.scan_text("Within-day order test (M223.2). It tests within-day order only, not resemblance across days.")
+assert "M813-withinday-corroboration" not in lg.scan_text("Within-day order test. It tests within-day order only, not resemblance across days.")
 assert "M817-battery-ambient-wording" in lg.scan_text("Pack-mean (4-sensor) battery temperature vs the ambient. Pack driven +16 to +26 C above ambient on long fast legs. Both are expected given the conditions.")
 assert "M817-battery-ambient-wording" not in lg.scan_text("Mean of the pack temperature sensors logged in each second (up to four; seconds with fewer than four sensors are included).")
 assert "M818-conclusions-wording" in lg.scan_text("Engine runtime is associated with demand-related buffering behaviour rather than road speed. Total energy cycled through the cells is large relative to net discharge. Each engine restart is buffered.")

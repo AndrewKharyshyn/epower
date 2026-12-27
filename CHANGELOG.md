@@ -4,6 +4,28 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M981 (2026-12-27): Plainer wording; unsupported high-speed blending and SoC claims withdrawn; load figure bound to data
+
+**Rationale.** Easier reading on Charts, Distribution and Highway vs city, internal codes and hashes moved out of reader text, and several old claims that the data do not support replaced or withdrawn.
+
+**State.** `drive_master.csv` 878 rows, MD5 `9a77e3e105f98f5d389be104f2c580a1`.
+
+**Withdrawn or corrected claims** (spec `analyses/M981_spec.md`, result `analyses/M981_result.json`):
+- High-speed power blending: the text had the acceleration signs reversed (discharge seconds are accelerating, not decelerating); withdrawn, no replacement figure shown (unregistered, one computation).
+- "Discharge probability rises with SoC above about 63 %" is not supported (it falls in the corpus count); withdrawn, no figure shown.
+- "Generator headroom" wording withdrawn: generator output and reserve are not logged. "SoC steering" is now "steady low-current discharge".
+- The typed "38 % / 43 % engine load" is replaced by `S.highSpeedEngineLoad` (from raw, day-clustered): 39.5 % in discharge and in engine-on charging seconds, difference 0.07 points (95 % CI -0.20 to 0.49; 121 drives, 57 days), no difference of the means resolved; this does not show the two are equal. p95 about 52 % and 44 %.
+- The former "median 9-17 A" did not reproduce; replaced by a bound time-weighted median of 7.0 A (95 % CI 6.4 to 7.9).
+- "P(stop) rises with SoC" replaced by a sentence bound to `S.socHysteresis.stopProbBySoc` (it peaks in the 70-75 % bin).
+- The SoC-by-speed reference line is labelled a mean of two bin medians, not a logged setpoint.
+
+**Display.** 15 plainer statements; internal codes and hashes out of reader text (hashes kept in hover titles); out-of-range counts "not drawn" on the companion seasonal page. 11 payload leaves changed, all allow-listed.
+
+**Checks.** Blind audit (`audit/tmp/m981_blind/`, local) reproduced the load and current figures. Director rulings recorded in the spec. Semantic gate 2933/0; 86 jsdom tests run, four tab-text tests re-pinned (old pins reproduced from the origin/main build) and passing. Related Python tests pass. No full local `ci_local` / `release_check`; CI is the full gate. Master MD5, `raw/` and `summary_config.json` unchanged. The dated M41 record that repeats the reversed text is an open item. Article use of any of these figures needs the owner's sign-off.
+
+**Files.** `.github/workflows/ci.yml`, `build_seasonal_dashboard.py`, `compute_summary_arrays.py`, `docs/open_items.md`, `language_gate.py`, `semantic_gate.py`, `summary_arrays.json`, `test_conclusions_structure_view.js`, `test_dependency_audit_view.js`, `test_m809_health_structure_view.js`, `test_m810_methods_tab_view.js`, `test_m811_evidence_links_view.js`, `test_m927_signal_lookup_view.js`, `tests/synthetic/test_language_gate.py`, `tools/ingest_stages.json`, `tools/m373_p2_splice.py`, `tools/records_support.py`, `tools/restamp_ingest.py`, `xtrail_dashboard.html`, `xtrail_summary.jsx`, `analyses/M981_allow_list.json`, `analyses/M981_result.json`, `analyses/M981_spec.md`, `test_m981_reader_text.js`, `tests/synthetic/test_m981_high_speed_load.py`, `tools/high_speed_engine_load.py`.
+
+
 ## M980 (2026-12-27): Calculation fixes: clustered SoC-ceiling intervals, missing rpm, gap guards
 
 **Rationale.** The urban SoC ceiling after highway driving is now tested with calendar days as clusters and shown with a second clustering by highway interval; missing rpm and logging gaps are handled explicitly instead of silently.

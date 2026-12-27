@@ -406,6 +406,19 @@
    ]
   },
   {
+   "id": "high_speed_engine_load",
+   "title": "M981 calculated engine load in engine-on seconds of the 80-120 km/h band (day-clustered, from raw; discharge and steady seconds checked against the master per drive) -> highSpeedEngineLoad, and the two payload texts that quote it",
+   "cmd": [
+    "python3",
+    "tools/high_speed_engine_load.py",
+    "--splice"
+   ],
+   "verified": true,
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
    "id": "cold_support_sync",
    "title": "M426: per-chart cold-cohort markers follow the cohort support rule (status / coverage / EfficiencyBands.coldStatus of charts whose cold view is not built; builds no cold view, adds no figure)",
    "cmd": [

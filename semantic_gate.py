@@ -154,7 +154,7 @@ if _ds:
     ok("M432 per-axis share range equals the released share plus the min-max paired effect of the comparable core rows (stress rows excluded)", _ax_ok)
     ok("M432 factorial share range is the released share plus the paired effect range, and the comparable count is stated", abs(_ds["factorial"]["sharePctRange"][0] - (_s0 + _ds["factorial"]["deltaPpRange"][0])) < 0.011 and abs(_ds["factorial"]["sharePctRange"][1] - (_s0 + _ds["factorial"]["deltaPpRange"][1])) < 0.011 and _ds["factorial"]["nComparable"] + _ds["factorial"]["nNotComparable"] == _ds["factorial"]["nCells"])
     ok("M432 released block equals the carried evPctDistance (rounded to 1 dp) and the interval contains the point", round(_ds["released"]["sharePct"], 1) == A["evTraction"]["evPctDistance"] and _ds["released"]["samplingCi95"][0] <= _s0 <= _ds["released"]["samplingCi95"][1])
-    _dd = {k: t for k, t in T.items() if "Detector-sensitivity range of the engine-off distance share (M432" in t}
+    _dd = {k: t for k, t in T.items() if "Detector-sensitivity range of the engine-off distance share" in t}
     ok("M432 detector-sensitivity panel rendered in the EV tab dump", len(_dd) >= 1, f"{sorted(_dd)}")
     ok("M432 rendered range, released share and sampling interval equal the payload and the text says it is not a confidence interval and not a bound on the true share",
        all(("%.1f to %.1f%%" % tuple(_ds["factorial"]["sharePctRange"])) in t and ("is %.1f%% of distance" % _s0) in t and ("%.1f to %.1f%%" % tuple(_ds["released"]["samplingCi95"])) in t
@@ -214,7 +214,7 @@ if _fs:
     ok("A2 REQUIRED M437 all: the fill table renders the payload (cold starts, observed share, estimate, statement, sample interval) with the label 'range over declared conventions, not a confidence interval'",
        "range over declared conventions, not a confidence interval" in _dfs and all(_fs["statement"][k_]["text"] in _dfs for k_ in _fs["headlineCells"])
        and all(("%.3f" % _fs["settings"][str(F_)][k_]["E1"]["point"]) in _dfs and ("%.3f" % _fs["settings"][str(F_)][k_]["E2"]["point"]) in _dfs for F_ in _fs["fills"] for k_ in _fs["headlineCells"] if _fs["settings"][str(F_)][k_]["supported600"])
-       and ("coolant %.2f s" % _fs["sampleIntervalS"]["coolant"]["medianS"]) in _dfs and _dfs.count("Sensitivity to the forward-fill limit and the trip-end tolerance (M437)") == 1)
+       and ("coolant %.2f s" % _fs["sampleIntervalS"]["coolant"]["medianS"]) in _dfs and _dfs.count("Sensitivity to the forward-fill limit and the trip-end tolerance") == 1)
 # M580 (analyses/M580_spec.md Rev 1 R5): whenever the M574 confirmatory block is evaluated, its row prints both count pairs, the extrapolation count, the cause sentence and the caveat, all from the payload
 _cfm = (A.get("cellSpreadStep") or {}).get("confirmatory")
 if _cfm and _cfm.get("status") == "evaluated":
@@ -251,7 +251,7 @@ if _ss:
        all(v is True for v in _ss["checks"].values()) and all(_W438.weights_match_shares(c_["weights"], [s_["n"] for s_ in c_["strata"]], c_["n"]) for c_ in _ss["cells"].values()))
     _dss = T.get("distribution__all", "")
     ok("A2 REQUIRED M438 all: the strata block renders the cut points, the required sentences, every class statement and the standardized values of the payload",
-       _dss.count("Within start-temperature terciles (M438).") == 1 and _ss["required"]["entanglement"] in _dss and _ss["required"]["R1"] in _dss and _ss["required"]["contrasts"] in _dss
+       _dss.count("Within start-temperature terciles.") == 1 and _ss["required"]["entanglement"] in _dss and _ss["required"]["R1"] in _dss and _ss["required"]["contrasts"] in _dss
        and ("cut points %.1f and %.1f" % tuple(_ss["cutPointsC"])) in _dss and all(s_["classStatement"] in _dss for c_ in _ss["cells"].values() for s_ in c_["strata"])
        and all(("%.3f" % c_["standardized"][str(_ss["headlineH"])]["E2std"]["point"]) in _dss for c_ in _ss["cells"].values() if c_["standardized"][str(_ss["headlineH"])]["available"])
        and all(c_["notes"].get("pattern", "") in _dss and c_["notes"].get("dNote", "") in _dss and all(t_ in _dss for t_ in (c_["notes"].get("thin") or [])) for c_ in _ss["cells"].values())

@@ -889,7 +889,7 @@ def _category_a_frames(dm):
     return dm, clean
 
 
-def category_A(dm, odometer_km=None):
+def category_A(dm, odometer_km=None, hs_load=None):
     """odometer_km: the vehicle's TRUE dashboard odometer at the latest drive
     (external ground truth; NOT derivable from the logs, whose 'odo' PID is a
     cumulative logged-distance counter ~= sum of trip distances, not the car's
@@ -1284,7 +1284,7 @@ def category_A(dm, odometer_km=None):
     out['cRatePoints'] = crp
 
     # ---- records (auto-maxed with robust artefact caps) ----
-    out['records'] = _records(dm)
+    out['records'] = _records(dm, hs_load)
 
     # ---- cycle projections + calendar life scalars ----
     out['cycleLife'] = _cycle_projection(_pin_legacy(dm), _pin_legacy(clean), age_yr, odo)   # M415: threshold block stays on the legacy basis
@@ -1432,7 +1432,61 @@ def _net_draw_floor_note(F):
     return t + 'A sampled maximum: it carries counts, not an interval.'
 
 
-def _records(dm):
+def hs_load_ci_includes_zero(H):
+    """M981: the displayed wording ('no difference of the means is resolved') holds only while the interval includes 0."""
+    lo, hi = H['differenceOfMeans']['ci95']
+    return lo <= 0 <= hi
+
+
+def _record_load_clause(H):
+    """M981: the engine-load clause of the 80-120 km/h Records note, from S.highSpeedEngineLoad; without the block the clause is left out, never typed."""
+    if not H:
+        return '; the '
+    return (f" -- over all qualifying drives, calculated engine load during such seconds averages {H['discharge']['meanPct']:.1f}% "
+            f"(p95 about {H['discharge']['p95Pct']:.0f}%), and the ")
+
+
+def refresh_record_load_clause(note, H):
+    """M981: put the current clause into a stored note (the text between its two fixed neighbours)."""
+    a, b = 'not generator saturation', 'sustained-saturation gate'
+    i, j = note.index(a) + len(a), note.index(b)
+    return note[:i] + _record_load_clause(H) + note[j:]
+
+
+def _risk_discharge_detail(_m, n_drives, H):
+    """Text of riskDischargeShare.detail. M981: the engine-load part is bound to S.highSpeedEngineLoad (tools/high_speed_engine_load.py) and left out while that
+    block is missing; the SoC statement of the three-drive check of M41 is withdrawn (it does not reproduce on the corpus)."""
+    from compute_drive_summary_v6 import SATUR_LOAD_PCT
+    load = ''
+    if H:
+        d, c, x = H['discharge'], H['charge'], H['differenceOfMeans']
+        load = (f"During these discharge seconds the calculated engine load averages {d['meanPct']:.1f}% [{d['ci95'][0]:.1f}, {d['ci95'][1]:.1f}] "
+                f"(p95 about {d['p95Pct']:.0f}%). In engine-on charging seconds it averages {c['meanPct']:.1f}% (p95 about {c['p95Pct']:.0f}%); the difference of the "
+                f"means is {x['est']:.2f} points [{x['ci95'][0]:.2f}, {x['ci95'][1]:.2f}]"
+                + ("; no difference of the means is resolved" if hs_load_ci_includes_zero(H) else "")
+                + f" (day-clustered 95% intervals; both arms are resampled by the same days; {d['nDrives']} drives, {d['nDays']} days). "
+                f"95% of these discharge seconds are at or below about {d['p95Pct']:.0f}%; the saturation screen requires more than {SATUR_LOAD_PCT:.0f}%. ")
+    return (
+        f"M41 (2026-07-17) reframing: NOT generator saturation. Engine-on "
+        f"discharge share in the 80-120 km/h band is reproducible across "
+        f"the full logged window -- mean {_m['deficitMeanPct']}% of band "
+        f"time, range {_m['deficitMinPct']}-{_m['deficitMaxPct']}%, "
+        f"n={_m['deficitValidN']} M14-valid drives (>=120 s band time) of "
+        f"{int(n_drives)} -- but decomposes into "
+        f"{_m['blendShareMeanPct']}% transient power blending "
+        f"(|dv/dt|>=0.5 km/h/s or >30 A; p25-p75 {_m['blendShareP25']}-"
+        f"{_m['blendShareP75']}%) and {_m['steerShareMeanPct']}% steady "
+        f"low-current discharge / generator load-point quantization. {load}"
+        f"Sustained-saturation gate (load>85% AND >30 A, >=5 s): "
+        f"{_m['saturTotalS']} s across all {int(n_drives)} drives "
+        f"({_m['saturDrivesN']} affected, {_m['saturCoverageN']}-drive PID "
+        f"coverage) -- a null result. Transient dual-channel peaks remain "
+        f"real and confirmed (213 A engine-charge, 36.4C, Jun19). Battery "
+        f"cycling at high speed is consistent with a control strategy; "
+        f"generator reserve is not logged.")
+
+
+def _records(dm, hs_load=None):
     """Auto-extract headline records from master maxima with artefact guards.
     Each record carries a 'drive' attribution label (day + ordinal-in-day,
     e.g. 'Jun27 D7') resolved from the row that set it -- previously dropped
@@ -1803,10 +1857,9 @@ def _records(dm):
          def_i,
          'Largest share of time in the 80-120 km/h band spent net-discharging '
          'with the engine running. M41 reframing: a control-strategy '
-         'observable (SoC steering toward the ~62% setpoint, generator '
+         'observable (steady low-current discharge, generator '
          'load-point quantization, transient power blending), not generator '
-         'saturation -- calc engine load during these seconds averages ~38% '
-         '(p95 ~43%), and the sustained-saturation gate (load>85%, Id>30 A, '
+         'saturation' + _record_load_clause(hs_load) + 'sustained-saturation gate (load>85%, Id>30 A, '
          '>=5 s) fires 0 s corpus-wide. Gated to drives with >=120 s of band '
          'time (M14).',
          ('class', 'trip', 'engon')),
@@ -18154,7 +18207,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     dm = _load_exposure_frame().exposure_frame(dm)
     # M44 (2026-07-19): frame_loader(fname)->slim DataFrame (drive_raw_cache)
     # replaces the 5x-repeated raw CSV parse; outputs are byte-identical.
-    arrays = category_A(dm, odometer_km=odometer_km)
+    arrays = category_A(dm, odometer_km=odometer_km, hs_load=(prev_arrays or {}).get('highSpeedEngineLoad'))
     # M45: Category-A-only bindings for the Conclusions-tab items audited
     # above -- no raw pass required, so these compute unconditionally.
     arrays['batteryDrawGross'] = _battery_draw_gross(dm)
@@ -18942,29 +18995,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
         'replaces': 'High-speed engine-on discharge (80-120 km/h) [legacy row]',
         'factor': 'High-speed engine-on discharge (80-120 km/h)',
         'severity': 'INFO', 'status': 'REFRAMED (M41)',
-        'detail': (
-            f"M41 (2026-07-17) reframing: NOT generator saturation. Engine-on "
-            f"discharge share in the 80-120 km/h band is reproducible across "
-            f"the full logged window -- mean {_m['deficitMeanPct']}% of band "
-            f"time, range {_m['deficitMinPct']}-{_m['deficitMaxPct']}%, "
-            f"n={_m['deficitValidN']} M14-valid drives (>=120 s band time) of "
-            f"{int(len(dm))} -- but decomposes into "
-            f"{_m['blendShareMeanPct']}% transient power blending "
-            f"(|dv/dt|>=0.5 km/h/s or >30 A; p25-p75 {_m['blendShareP25']}-"
-            f"{_m['blendShareP75']}%) and {_m['steerShareMeanPct']}% steady "
-            f"SoC steering / generator load-point quantization. Calc engine "
-            f"load during these discharge seconds averages ~38% (p95 ~43%) -- "
-            f"indistinguishable from engine-on CHARGING seconds, i.e. unused "
-            f"generator headroom; discharge probability rises monotonically "
-            f"with SoC above ~63% (0.85-0.90 at SoC 70-80% vs 0.33-0.43 in "
-            f"the 60-65% target band), the signature of steering toward the "
-            f"setpoint. Sustained-saturation gate (load>85% AND >30 A, >=5 s): "
-            f"{_m['saturTotalS']} s across all {int(len(dm))} drives "
-            f"({_m['saturDrivesN']} affected, {_m['saturCoverageN']}-drive PID "
-            f"coverage) -- a null result. Transient dual-channel peaks remain "
-            f"real and confirmed (213 A engine-charge, 36.4C, Jun19). Battery "
-            f"cycling at high speed is a designed control strategy, not an "
-            f"architectural shortfall.")}
+        'detail': _risk_discharge_detail(_m, len(dm), (prev_arrays or {}).get('highSpeedEngineLoad'))}      # M981: tools/high_speed_engine_load.py refreshes the block and this text in its stage
     # P0-5 (2026-07-30): audit/provenance blocks now produced by the main
     # generator (previously out-of-band, so a clean rebuild dropped them).
     # Master-derived, no raw pass -> safe under arrays-only regeneration:
