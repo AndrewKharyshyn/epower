@@ -199,6 +199,28 @@ def apply_equivalent(keys, equiv, label, now_iso):
         f.write(json.dumps(A, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
 
 
+def resync_record_copies(path):
+    """M983: recordsContract and cohortDistributions copy the `records` stamp (records_disclosure.py, cohort_distributions.py); a stage after the post-steps may re-issue that stamp, and release_check requires
+    the post-steps to be a no-op on the shipped payload. Rebuilds the two copies as their producers do; writes nothing when they already agree. Returns the keys changed."""
+    raw = open(path, "r", encoding="utf-8", newline="").read()
+    A = json.loads(raw)
+    st = A.get("_artifactStamps") or {}
+    src = st.get("records") or {}
+    changed = []
+    for k in ("recordsContract", "cohortDistributions"):
+        if k not in st or not src:
+            continue
+        new = json.loads(json.dumps(src))          # built as the two producers build it (same field order: release_check compares bytes)
+        new["computationStatus"], new["computationStatusNote"] = st[k].get("computationStatus"), st[k].get("computationStatusNote")
+        if json.dumps(new) != json.dumps(st[k]):
+            st[k] = new
+            changed.append(k)
+    if changed:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(A, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
+    return changed
+
+
 def letter_suffixed(label):
     """True for a milestone label with a letter suffix (M930c): the idempotence regex of patch_m284_data.py does not recognise it."""
     import re
@@ -260,6 +282,8 @@ def main():
     rc = subprocess.run([sys.executable, "tools/mc_dq_note_refresh.py"] + (["--dry-run"] if dry else []), cwd=ROOT).returncode
     if rc:
         return rc
+    if not dry:
+        print(json.dumps({"recordCopiesResynced": resync_record_copies(os.path.join(ROOT, "summary_arrays.json"))}))
     # M399 (F25): the standalone MC sidecar is regenerated from the same release object
     return subprocess.run([sys.executable, "tools/write_mc_sidecar.py"] + (["--dry-run"] if dry else []), cwd=ROOT).returncode
 
