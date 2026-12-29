@@ -12520,7 +12520,7 @@ function RpmSpeedSync() {
         const engineOnHrsTotal = _eorA ? _eorA.pooled.engineOnHours : NaN;
         const peakBinIdx = hrs.reduce((best, h, i) => (i > 0 && h > hrs[best]) ? i : best, 1);
         const peakPctOfEngineOn = engineOnHrsTotal > 0 ? hrs[peakBinIdx] / engineOnHrsTotal * 100 : NaN;
-        const cmpWordA = (lp.median != null && isFinite(peakPctOfEngineOn)) ? (peakPctOfEngineOn < lp.median * 100 ? "lower than" : "higher than") : "compared with";
+        const cmpWordA = (lp.median != null && isFinite(peakPctOfEngineOn)) ? (Math.round(peakPctOfEngineOn) === Math.round(lp.median * 100) ? "the same after rounding as" : peakPctOfEngineOn < lp.median * 100 ? "lower than" : "higher than") : "compared with";
         return (
           <div style={{ marginTop: 8, marginBottom: 10, padding: "8px 10px", background: "#f8fafc", border: "1px dashed #cbd5e1", borderRadius: 8, fontSize: 9.5, color: "#64748b", lineHeight: 1.65 }}>
             <strong style={{ color: "#0f172a" }}>Reading this against the RPM Distribution section.</strong> That
