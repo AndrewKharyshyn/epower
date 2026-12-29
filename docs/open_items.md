@@ -30,6 +30,7 @@ Process rules that bit recently: (1) check `origin/main` and the open PR list fo
 Owner, verbatim: "Automatic cloud chart refresh - Agree. This must be by default. Every chart should be updated to reflect the new drives."
 - [OPEN] Ingestion imports a supplied cloud export and refreshes the cloud-derived blocks (`cloudMonthlyCoverage` included) itself; it fails loudly if it cannot.
 - [OPEN] Every block stamped `carriedForward` gets one of: a stage that recomputes it, or a written reason it cannot be recomputed (or is frozen by pre-registration). The report of each ingestion lists the carried ones. At M983 there were 22 of 261.
+- [OPEN] Exception (owner 2026-12-29, verbatim: "M119 and M119-v2 is the exception, it is refreshed on my request only, NOT on each ingestion"): carry both, labelled with their basis. Today the ingestion arrays build still recomputes M119 (`socHysteresis`, with `startRatioClustered`); that must be changed, and `tools/m497_refresh.py` (stage start_ratio_refresh) checked against it.
 
 ### 0.00 Rerun-cost steps (owner approved 2026-12-29, after the M983 merge; startable in a fresh session: "do rerun-cost steps 1 and 2")
 Basis: a read-only analysis of 2026-12-29 (not independently verified; re-check against the code first).
