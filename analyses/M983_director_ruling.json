@@ -35,5 +35,13 @@
   "consequentPins": "3 cold raw 'reading' leaves removed by that label (pinned by the main session as a direct consequence; 417 pins)",
   "audits": "A1 accept, A2 accept (state the day-interval seed), A3 numbers accepted",
   "intKeyScan": "carried-leaf lists of a fresh and a cached build differ only in rpmSpeedSync lag counts"
+ },
+ "signalLookupBasisRuling": {
+  "date": "2026-12-29",
+  "decision": "accept: one leaf pinned (computedOnMasterMd5Note)",
+  "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+  "why": "the old note was inaccurate: the block did record its master MD5",
+  "disclose": "carried from the 878-drive master before M939, which re-derived 10 rows; not recomputed on those rows or on the 70 new drives",
+  "blockValues": "equal to HEAD except provenance/notes/X3/basisLabel, which follows the live corpus of cloudCrossChecks"
  }
 }
