@@ -43,9 +43,14 @@ def read_rows(path):
     return list(csv.reader(io.StringIO(text, newline=""))), raw
 
 
-def render(rows):
+def eol_of(raw):
+    """M983: the line ending the file already uses (the pipeline writes LF since the eol shim; older masters are CRLF), so a rewrite never changes it."""
+    return "\r\n" if b"\r\n" in raw else "\n"
+
+
+def render(rows, eol="\r\n"):
     o = io.StringIO(newline="")
-    csv.writer(o, lineterminator="\r\n").writerows(rows)
+    csv.writer(o, lineterminator=eol).writerows(rows)
     return o.getvalue().encode("utf-8")
 
 
@@ -134,7 +139,7 @@ def main(argv=None):
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args(argv)
     rows, raw = read_rows(a.master)
-    if render(rows) != raw:
+    if render(rows, eol_of(raw)) != raw:
         print("distance_source: STOP, csv round trip is not byte-identical; nothing written")
         return 3
     new, filled, unresolved = plan(rows)
@@ -151,7 +156,7 @@ def main(argv=None):
         shutil.copy2(a.master, os.path.join(bdir, "drive_master_before_M930c.csv"))
         tmp = a.master + ".m930c.tmp"
         with open(tmp, "wb") as fh:
-            fh.write(render(new))
+            fh.write(render(new, eol_of(raw)))
         os.replace(tmp, a.master)
         res["applied"] = True
     res["masterMd5After"] = md5(a.master)

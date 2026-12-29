@@ -23,7 +23,7 @@ assert A[B.KEY] == blk, "the spliced block equals a fresh assembly from analyses
 assert B.do_check() == []
 bym = blk["supportStatus"]["byMetric"]
 assert all(v in ("supported", "notSupported", "bracket", "index") for v in bym.values()) and len(bym) == 77
-assert blk["gates"]["G-S2 consistency check (in-sample)"] is False, "the failed G-S2 gate is shown as failed"
+assert blk["gates"]["G-S2 consistency check (in-sample)"] is True      # M983: inside the numeric tolerance on this corpus; NOT credited (Director, analyses/M983_director_ruling.json): in-sample, cold outputs stay NOT SUPPORTED
 # M827 (Director ruling I1): after the window fix (Sep-Nov) the G-S2b numeric tolerance test passes on this corpus; the pass is NOT credited (not a clean hold-out, parameter-fragile, no interval); the flag only records the tolerance outcome
 assert blk["gates"]["G-S2b month-blocked hold-out"] is True and blk["detail"]["G-S2b"]["cleanHoldout"] is False if "detail" in blk else True
 assert blk["gates"]["G-S0 replay identity"] is True and blk["gates"]["G-S1 distance anchoring"] is True and blk["gates"]["G-S3 reproduction of the prototype on identical inputs"] is True

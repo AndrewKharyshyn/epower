@@ -45,7 +45,7 @@ assert D.render(list(csv.reader(io.StringIO(raw.decode("utf-8"), newline="")))) 
 p = os.path.join(ROOT, "drive_master.csv")
 if os.path.exists(p):
     rr, rawm = D.read_rows(p)
-    assert D.render(rr) == rawm
+    assert D.render(rr, D.eol_of(rawm)) == rawm      # M983: the master keeps its own line ending (LF since the eol shim)
     ka = D.check_known_answer(rr)
     assert ka["publishedOdoEndpointRows"] > 0 and ka["ruleDisagrees"] == 0 and ka["tripMeterLabelledByRule"] == 0, ka
     nw, fl, un = D.plan(rr)

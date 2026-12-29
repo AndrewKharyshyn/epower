@@ -25,9 +25,9 @@ assert re.sub(r"^(\d+)-inf h$", r"\1 h or more", "24-inf h") == "24 h or more"
 # F27: the comparison rows carry the new label; the old label is gone from the source
 assert "Earlier assumption (M28)" not in jsx and "input assumption (not fitted here)" not in jsx      # M852 superseded the M851 label: the comparison rows were removed
 
-# F32: ratio from bound counts only (hp 25,340 / 27,829; kW 18,764 / 34,654), no interval, caption names no contrast
+# F32: ratio from bound counts only (hp 25,340 / 27,829; kW 26,572 / 53,673 at M983), no interval, caption names no contrast
 byE = A["headroomUtilization"]["ceiling"]["byEra"]
-assert round(byE["hp"]["inputSamplesAtCeiling"] / byE["hp"]["inputSamples"] * 100, 1) == 91.1 and round(byE["kW"]["inputSamplesAtCeiling"] / byE["kW"]["inputSamples"] * 100, 1) == 48.0
+assert round(byE["hp"]["inputSamplesAtCeiling"] / byE["hp"]["inputSamples"] * 100, 1) == 91.1 and round(byE["kW"]["inputSamplesAtCeiling"] / byE["kW"]["inputSamples"] * 100, 1) == 49.5
 assert "data-headroom-ceiling-share" in jsx and "no contrast is drawn" in jsx
 
 # F31: the sentence binds the flag and the ceiling, never a typed number
