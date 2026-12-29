@@ -21,5 +21,11 @@
   "coldChannel": "rule 1 to rule 4 change goes in the CHANGELOG with old and new estimates; wording 'not established'; state that raw K3 still excludes 0; condition: script check of the new drives' channel-family map",
   "socBands": "urban first-trigger reading change recorded in the CHANGELOG; displayAllowed stays false; blind audit before any citation",
   "rules": "a new loss, or a pinned path that is not lost, returns to the Director"
+ },
+ "leafRulingAddendum": {
+  "date": "2026-12-29",
+  "accept": "pins for RpmSpeedSync leaving stillStale/carriedBlocks; 414 leaves",
+  "condition": "explain why it passes only in the third run and show leadLag equals the top-level block",
+  "explanation": "fresh core build keeps int lag keys; carry_lost_leaves added the previous string-key counts beside them and the stale ones won on load (runs 1 and 2, core cache miss). Run 3 used the cached JSON build (cache hit): top-level lagCounts 127/54/171/182/311 equal the builder values that runs 1 and 2 reported as 'fresh'. Fixed in tools/ingest_core.py (canonical JSON form before the carry), with a test"
  }
 }
