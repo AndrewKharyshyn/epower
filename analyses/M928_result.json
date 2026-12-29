@@ -1,38 +1,38 @@
 {
  "populations": {
-  "EgenZeroTotal": 58,
-  "P0": 646,
-  "P1": 580,
-  "PE": 578,
+  "EgenZeroTotal": 71,
+  "P0": 716,
+  "P1": 636,
+  "PE": 634,
   "Z": 2,
-  "D0": 66,
+  "D0": 80,
   "P1other": 0
  },
  "rows": {
   "PE": {
-   "n": 578,
-   "nOutside": 66,
-   "nOutsideBeyondResolution": 65,
-   "nAtResolution": 1,
-   "nAbove10Wh": 21,
-   "nAbove50Wh": 4,
-   "sumAbsGapKWh": 0.8596,
+   "n": 634,
+   "nOutside": 77,
+   "nOutsideBeyondResolution": 75,
+   "nAtResolution": 2,
+   "nAbove10Wh": 27,
+   "nAbove50Wh": 6,
+   "sumAbsGapKWh": 1.0457,
    "outside": {
-    "n": 578,
-    "nOutside": 65,
-    "nDays": 109,
-    "share": 0.11246,
+    "n": 634,
+    "nOutside": 75,
+    "nDays": 122,
+    "share": 0.1183,
     "support": "ci",
     "ci95": [
-     0.08333,
-     0.14752
+     0.08809,
+     0.15294
     ]
    },
    "sumAbsGapKWhCi95Day": [
-    0.5006,
-    1.2717
+    0.6551,
+    1.4842
    ],
-   "gapPerKm": 0.173
+   "gapPerKm": 0.172
   },
   "Z": {
    "n": 2,
@@ -44,27 +44,27 @@
    "sumAbsGapKWh": 0.4034
   },
   "D0": {
-   "n": 66,
-   "nOutside": 10,
-   "nOutsideBeyondResolution": 9,
+   "n": 80,
+   "nOutside": 11,
+   "nOutsideBeyondResolution": 10,
    "nAtResolution": 1,
    "nAbove10Wh": 4,
    "nAbove50Wh": 4,
-   "sumAbsGapKWh": 0.333
+   "sumAbsGapKWh": 0.3344
   },
   "P0": {
-   "n": 646,
-   "nOutside": 78,
-   "nOutsideBeyondResolution": 76,
-   "nAtResolution": 2,
-   "nAbove10Wh": 27,
-   "nAbove50Wh": 10,
-   "sumAbsGapKWh": 1.596
+   "n": 716,
+   "nOutside": 90,
+   "nOutsideBeyondResolution": 87,
+   "nAtResolution": 3,
+   "nAbove10Wh": 33,
+   "nAbove50Wh": 12,
+   "sumAbsGapKWh": 1.7835
   }
  },
  "periods": {
   "label": "post hoc split (the M916 audit looked at it first); confounded with season and trip length; E_gen is derived from the logged fuel rate, so a change of the fuel-rate channel family can move it; not a batch effect",
-  "lateDrivesInClosure": 82,
+  "lateDrivesInClosure": 152,
   "byPeriod": {
    "EARLY": {
     "n": 507,
@@ -73,7 +73,7 @@
     "nAtResolution": 0,
     "nAbove10Wh": 11,
     "nAbove50Wh": 1,
-    "sumAbsGapKWh": 0.3754,
+    "sumAbsGapKWh": 0.3746,
     "outside": {
      "n": 507,
      "nOutside": 39,
@@ -87,31 +87,31 @@
     }
    },
    "LATE": {
-    "n": 71,
-    "nOutside": 27,
-    "nOutsideBeyondResolution": 26,
-    "nAtResolution": 1,
-    "nAbove10Wh": 10,
-    "nAbove50Wh": 3,
-    "sumAbsGapKWh": 0.4841,
+    "n": 127,
+    "nOutside": 38,
+    "nOutsideBeyondResolution": 36,
+    "nAtResolution": 2,
+    "nAbove10Wh": 16,
+    "nAbove50Wh": 5,
+    "sumAbsGapKWh": 0.671,
     "outside": {
-     "n": 71,
-     "nOutside": 26,
-     "nDays": 14,
-     "share": 0.3662,
+     "n": 127,
+     "nOutside": 36,
+     "nDays": 27,
+     "share": 0.28346,
      "support": "ci",
      "ci95": [
-      0.24241,
-      0.51786
+      0.1875,
+      0.4
      ]
     }
    }
   },
   "lateMinusEarly": {
-   "est": 0.28927,
+   "est": 0.20654,
    "ci95": [
-    0.15661,
-    0.44512
+    0.10751,
+    0.32426
    ]
   }
  },
@@ -138,91 +138,91 @@
     }
    },
    "shoulder": {
-    "n": 169,
+    "n": 175,
     "nOutside": 13,
     "nOutsideBeyondResolution": 13,
     "nAtResolution": 0,
     "nAbove10Wh": 4,
     "nAbove50Wh": 0,
-    "sumAbsGapKWh": 0.1074,
+    "sumAbsGapKWh": 0.1073,
     "outside": {
-     "n": 169,
+     "n": 175,
      "nOutside": 13,
-     "nDays": 53,
-     "share": 0.07692,
+     "nDays": 55,
+     "share": 0.07429,
      "support": "ci",
      "ci95": [
-      0.04278,
-      0.11429
+      0.04142,
+      0.11111
      ]
     }
    },
    "cold": {
-    "n": 209,
-    "nOutside": 47,
-    "nOutsideBeyondResolution": 46,
-    "nAtResolution": 1,
-    "nAbove10Wh": 16,
-    "nAbove50Wh": 4,
-    "sumAbsGapKWh": 0.7199,
+    "n": 259,
+    "nOutside": 58,
+    "nOutsideBeyondResolution": 56,
+    "nAtResolution": 2,
+    "nAbove10Wh": 22,
+    "nAbove50Wh": 6,
+    "sumAbsGapKWh": 0.9061,
     "outside": {
-     "n": 209,
-     "nOutside": 46,
-     "nDays": 42,
-     "share": 0.2201,
+     "n": 259,
+     "nOutside": 56,
+     "nDays": 54,
+     "share": 0.21622,
      "support": "ci",
      "ci95": [
-      0.15166,
-      0.29688
+      0.15356,
+      0.29018
      ]
     }
    }
   },
   "trip": {
    "under 2 km": {
-    "n": 154,
-    "nOutside": 42,
-    "nOutsideBeyondResolution": 42,
+    "n": 173,
+    "nOutside": 50,
+    "nOutsideBeyondResolution": 50,
     "nAtResolution": 0,
-    "nAbove10Wh": 6,
-    "nAbove50Wh": 0,
-    "sumAbsGapKWh": 0.331,
+    "nAbove10Wh": 10,
+    "nAbove50Wh": 2,
+    "sumAbsGapKWh": 0.4919,
     "outside": {
-     "n": 154,
-     "nOutside": 42,
-     "nDays": 74,
-     "share": 0.27273,
+     "n": 173,
+     "nOutside": 50,
+     "nDays": 84,
+     "share": 0.28902,
      "support": "ci",
      "ci95": [
-      0.19883,
-      0.35099
+      0.21809,
+      0.36479
      ]
     }
    },
    "2 km and longer": {
-    "n": 424,
-    "nOutside": 24,
-    "nOutsideBeyondResolution": 23,
-    "nAtResolution": 1,
-    "nAbove10Wh": 15,
+    "n": 461,
+    "nOutside": 27,
+    "nOutsideBeyondResolution": 25,
+    "nAtResolution": 2,
+    "nAbove10Wh": 17,
     "nAbove50Wh": 4,
-    "sumAbsGapKWh": 0.5285,
+    "sumAbsGapKWh": 0.5538,
     "outside": {
-     "n": 424,
-     "nOutside": 23,
-     "nDays": 107,
-     "share": 0.05425,
+     "n": 461,
+     "nOutside": 25,
+     "nDays": 119,
+     "share": 0.05423,
      "support": "ci",
      "ci95": [
-      0.03178,
-      0.08255
+      0.03205,
+      0.07947
      ]
     }
    }
   },
   "driveType": {
    "highway": {
-    "n": 5,
+    "n": 6,
     "nOutside": 0,
     "nOutsideBeyondResolution": 0,
     "nAtResolution": 0,
@@ -230,9 +230,9 @@
     "nAbove50Wh": 0,
     "sumAbsGapKWh": 0.0,
     "outside": {
-     "n": 5,
+     "n": 6,
      "nOutside": 0,
-     "nDays": 3,
+     "nDays": 4,
      "share": 0.0,
      "support": "no events (0/n, no interval)",
      "ci95": null
@@ -259,7 +259,7 @@
     }
    },
    "mixed_highway": {
-    "n": 14,
+    "n": 19,
     "nOutside": 0,
     "nOutsideBeyondResolution": 0,
     "nAtResolution": 0,
@@ -267,31 +267,31 @@
     "nAbove50Wh": 0,
     "sumAbsGapKWh": 0.0,
     "outside": {
-     "n": 14,
+     "n": 19,
      "nOutside": 0,
-     "nDays": 8,
+     "nDays": 11,
      "share": 0.0,
      "support": "no events (0/n, no interval)",
      "ci95": null
     }
    },
    "urban": {
-    "n": 538,
-    "nOutside": 65,
-    "nOutsideBeyondResolution": 64,
-    "nAtResolution": 1,
-    "nAbove10Wh": 20,
-    "nAbove50Wh": 4,
-    "sumAbsGapKWh": 0.8332,
+    "n": 588,
+    "nOutside": 76,
+    "nOutsideBeyondResolution": 74,
+    "nAtResolution": 2,
+    "nAbove10Wh": 26,
+    "nAbove50Wh": 6,
+    "sumAbsGapKWh": 1.0193,
     "outside": {
-     "n": 538,
-     "nOutside": 64,
-     "nDays": 108,
-     "share": 0.11896,
+     "n": 588,
+     "nOutside": 74,
+     "nDays": 120,
+     "share": 0.12585,
      "support": "ci",
      "ci95": [
-      0.08695,
-      0.15658
+      0.09329,
+      0.16323
      ]
     }
    }
@@ -326,36 +326,36 @@
    "paux_0_nonphysical_bound",
    "drive-type strata are not variants"
   ],
-  "nPerVariantMin": 31,
-  "nPerVariantMax": 144,
+  "nPerVariantMin": 35,
+  "nPerVariantMax": 165,
   "perVariantCounts": {
-   "baseline": 68,
-   "bsfc_x0.94": 75,
-   "bsfc_x1.09": 48,
-   "eta_gen_0.93": 60,
-   "eta_gen_0.97": 67,
-   "eta_pe_0.96": 61,
-   "eta_pe_0.99": 67,
-   "paux_0.2": 31,
-   "paux_1.2": 144,
-   "anchor_off": 65,
-   "lag_-5s": 95,
-   "lag_-2s": 59,
-   "lag_+2s": 57,
-   "lag_+5s": 47,
-   "offset_-1A": 68,
-   "offset_+1A": 58,
-   "lag_-5s_anchor_off": 82,
-   "lag_+5s_anchor_off": 45,
-   "offset_-1A_anchor_off": 66,
-   "offset_+1A_anchor_off": 58,
-   "corner_high_G": 42,
-   "corner_low_G": 91
+   "baseline": 79,
+   "bsfc_x0.94": 88,
+   "bsfc_x1.09": 54,
+   "eta_gen_0.93": 70,
+   "eta_gen_0.97": 78,
+   "eta_pe_0.96": 71,
+   "eta_pe_0.99": 78,
+   "paux_0.2": 35,
+   "paux_1.2": 165,
+   "anchor_off": 75,
+   "lag_-5s": 108,
+   "lag_-2s": 69,
+   "lag_+2s": 65,
+   "lag_+5s": 54,
+   "offset_-1A": 81,
+   "offset_+1A": 66,
+   "lag_-5s_anchor_off": 93,
+   "lag_+5s_anchor_off": 52,
+   "offset_-1A_anchor_off": 79,
+   "offset_+1A_anchor_off": 66,
+   "corner_high_G": 48,
+   "corner_low_G": 106
   },
-  "nInfeasibleInEveryPhysicalVariant": 18,
-  "nInEveryVariantAndInPE": 16,
-  "nBaselineButFeasibleSomewhere": 50,
-  "nBaselineButFeasibleSomewhereInPE": 50,
+  "nInfeasibleInEveryPhysicalVariant": 22,
+  "nInEveryVariantAndInPE": 20,
+  "nBaselineButFeasibleSomewhere": 57,
+  "nBaselineButFeasibleSomewhereInPE": 57,
   "everyVariantIds": [
    "2026-09-18_08-01-32.csv",
    "2026-10-01_07-57-02.csv",
@@ -373,6 +373,10 @@
    "2026-12-12_13-51-21.csv",
    "2026-12-12_16-45-13.csv",
    "2026-12-14_07-54-52.csv",
+   "2026-12-15_07-40-27.csv",
+   "2026-12-16_07-50-46.csv",
+   "2026-12-17_08-27-31.csv",
+   "2026-12-24_14-21-44.csv",
    "20260515_075207.csv",
    "20260603_122008.csv"
   ]
@@ -380,10 +384,10 @@
  "envelope": {
   "label": "secondary and crude: the corpus-level axes understate the per-drive (cold) uncertainty and g2t is coupled to E_gen; g2t and eng_only held fixed",
   "scaleRange": [
-   0.9179,
-   1.0721
+   0.9174,
+   1.0643
   ],
-  "nOutsideBaselinePE": 65,
+  "nOutsideBaselinePE": 75,
   "nStillOutsideUnderEnvelope": 0,
   "notDisplayed": "kept in the payload only (Director M928): each drive picks its own scale, so it is a lenient test and not a robustness test; it disagrees with the coupled variants (the drives outside in every physical variant)"
  },
@@ -480,11 +484,11 @@
    "cohort": "cold",
    "class": "PE",
    "E_gen_Wh": 2084.1,
-   "g2t_Wh": 1210.0,
+   "g2t_Wh": 1210.1,
    "engOnly_Wh": 703.1,
    "dual_Wh": 97.7,
-   "gapWh": -73.4,
-   "whPerMin": -2.47,
+   "gapWh": -73.2,
+   "whPerMin": -2.46,
    "flags": [
     "fuel counter usable (M931 U; not a candidate explanation)",
     "start coolant below 40 C",
@@ -561,14 +565,56 @@
    "cohort": "cold",
    "class": "PE",
    "E_gen_Wh": 2624.5,
-   "g2t_Wh": 1892.7,
+   "g2t_Wh": 1893.0,
    "engOnly_Wh": 500.1,
    "dual_Wh": 173.4,
-   "gapWh": -58.3,
+   "gapWh": -58.0,
    "whPerMin": -1.72,
    "flags": [
     "fuel counter usable (M931 U; not a candidate explanation)",
     "start coolant below 40 C",
+    "high stationary share"
+   ]
+  },
+  {
+   "file": "2026-12-16_07-50-46.csv",
+   "date": "2026-12-16",
+   "km": 1.3,
+   "durationMin": 12.8,
+   "driveType": "urban",
+   "cohort": "cold",
+   "class": "PE",
+   "E_gen_Wh": 982.2,
+   "g2t_Wh": 672.5,
+   "engOnly_Wh": 251.9,
+   "dual_Wh": 3.6,
+   "gapWh": -54.2,
+   "whPerMin": -4.24,
+   "flags": [
+    "fuel counter usable (M931 U; not a candidate explanation)",
+    "start coolant below 40 C",
+    "trip under 2 km",
+    "high stationary share"
+   ]
+  },
+  {
+   "file": "2026-12-24_14-21-44.csv",
+   "date": "2026-12-24",
+   "km": 0.5,
+   "durationMin": 30.2,
+   "driveType": "urban",
+   "cohort": "cold",
+   "class": "PE",
+   "E_gen_Wh": 731.9,
+   "g2t_Wh": 305.6,
+   "engOnly_Wh": 371.8,
+   "dual_Wh": 2.4,
+   "gapWh": -52.1,
+   "whPerMin": -1.73,
+   "flags": [
+    "fuel counter usable (M931 U; not a candidate explanation)",
+    "start coolant below 40 C",
+    "trip under 2 km",
     "high stationary share"
    ]
   },
@@ -581,10 +627,10 @@
    "cohort": "cold",
    "class": "PE",
    "E_gen_Wh": 1127.0,
-   "g2t_Wh": 827.7,
+   "g2t_Wh": 827.8,
    "engOnly_Wh": 229.2,
    "dual_Wh": 19.4,
-   "gapWh": -50.7,
+   "gapWh": -50.6,
    "whPerMin": -3.8,
    "flags": [
     "fuel counter usable (M931 U; not a candidate explanation)",
@@ -593,52 +639,52 @@
    ]
   }
  ],
- "listNonZ": 8,
+ "listNonZ": 10,
  "flagShareAbove10Wh": {
-  "n": 27,
+  "n": 33,
   "shares": {
-   "class Z (no generated energy)": 0.0741,
-   "start coolant below 40 C": 0.6667,
-   "trip under 2 km": 0.2593,
-   "high stationary share": 0.6296,
-   "SoC change of 10 points or more": 0.4444,
-   "no ambiguous charge (dual = 0)": 0.1481
+   "class Z (no generated energy)": 0.0606,
+   "start coolant below 40 C": 0.697,
+   "trip under 2 km": 0.3333,
+   "high stationary share": 0.697,
+   "SoC change of 10 points or more": 0.3636,
+   "no ambiguous charge (dual = 0)": 0.1212
   },
-  "stationaryP75": 30.7
+  "stationaryP75": 31.2
  },
  "aggregate": {
-  "sumE_genKWh": 858.572,
-  "sumEngOnlyKWh": 286.14,
-  "sumDualKWh": 128.063,
-  "aggregateImpliedFractionOfDual": 0.6459,
+  "sumE_genKWh": 1072.472,
+  "sumEngOnlyKWh": 332.224,
+  "sumDualKWh": 146.736,
+  "aggregateImpliedFractionOfDual": 0.6492,
   "label": "a fitted closure parameter solved from the same data: circular, never confirmation of the energy path"
  },
  "R1": {
-  "nDrives": 646,
-  "payloadNDrives": 646,
+  "nDrives": 716,
+  "payloadNDrives": 716,
   "per100km": {
    "generator": [
-    17.053,
-    17.053
+    17.432,
+    17.432
    ],
    "genToTraction": [
-    9.727,
-    9.727
+    10.484,
+    10.484
    ],
    "genToBattEngineOn": [
-    5.683,
-    5.683
+    5.4,
+    5.4
    ],
    "genToBattDual": [
-    2.544,
-    2.544
+    2.385,
+    2.385
    ]
   },
   "equal": true
  },
  "R2": {
-  "mineCount": 68,
-  "baselineCount": 68,
+  "mineCount": 79,
+  "baselineCount": 79,
   "equalSets": true,
   "onlyMine": [],
   "onlyBaseline": [],
@@ -647,12 +693,12 @@
  },
  "R3": {
   "derived": {
-   "relToGenerator": 0.0528,
-   "excessWithoutDual": -0.0963
+   "relToGenerator": 0.048,
+   "excessWithoutDual": -0.0888
   },
   "payload": {
-   "relToGenerator": 0.0528,
-   "excessWithoutDual": -0.0963
+   "relToGenerator": 0.048,
+   "excessWithoutDual": -0.0888
   },
   "equal": true
  },
@@ -690,7 +736,7 @@
   },
   {
    "d": "2026-08-14",
-   "g": -7.17,
+   "g": -7.16,
    "c": "PE",
    "r": false
   },
@@ -1122,7 +1168,7 @@
   },
   {
    "d": "2026-09-02",
-   "g": -0.42,
+   "g": -0.41,
    "c": "PE",
    "r": false
   },
@@ -1194,7 +1240,7 @@
   },
   {
    "d": "2026-09-04",
-   "g": -3.01,
+   "g": -3.0,
    "c": "PE",
    "r": false
   },
@@ -1284,7 +1330,7 @@
   },
   {
    "d": "2026-09-06",
-   "g": -13.62,
+   "g": -13.61,
    "c": "PE",
    "r": false
   },
@@ -1332,7 +1378,7 @@
   },
   {
    "d": "2026-09-07",
-   "g": 0.49,
+   "g": 0.5,
    "c": "D0",
    "r": false
   },
@@ -1446,7 +1492,7 @@
   },
   {
    "d": "2026-09-10",
-   "g": -2.37,
+   "g": -2.38,
    "c": "D0",
    "r": false
   },
@@ -1626,7 +1672,7 @@
   },
   {
    "d": "2026-09-14",
-   "g": -12.14,
+   "g": -12.15,
    "c": "PE",
    "r": false
   },
@@ -1740,7 +1786,7 @@
   },
   {
    "d": "2026-09-17",
-   "g": -0.76,
+   "g": -0.75,
    "c": "PE",
    "r": false
   },
@@ -1770,7 +1816,7 @@
   },
   {
    "d": "2026-09-18",
-   "g": -12.93,
+   "g": -12.94,
    "c": "PE",
    "r": false
   },
@@ -1980,7 +2026,7 @@
   },
   {
    "d": "2026-09-25",
-   "g": -4.2,
+   "g": -4.18,
    "c": "PE",
    "r": false
   },
@@ -2262,7 +2308,7 @@
   },
   {
    "d": "2026-10-02",
-   "g": -8.83,
+   "g": -8.82,
    "c": "PE",
    "r": false
   },
@@ -2448,7 +2494,7 @@
   },
   {
    "d": "2026-10-06",
-   "g": -8.2,
+   "g": -8.19,
    "c": "PE",
    "r": false
   },
@@ -2712,7 +2758,7 @@
   },
   {
    "d": "2026-10-13",
-   "g": -12.8,
+   "g": -12.79,
    "c": "PE",
    "r": false
   },
@@ -2844,7 +2890,7 @@
   },
   {
    "d": "2026-10-16",
-   "g": -26.35,
+   "g": -26.33,
    "c": "PE",
    "r": false
   },
@@ -2958,25 +3004,25 @@
   },
   {
    "d": "2026-11-02",
-   "g": 69.79,
+   "g": 69.8,
    "c": "D0",
    "r": false
   },
   {
    "d": "2026-11-02",
-   "g": 107.73,
+   "g": 107.74,
    "c": "D0",
    "r": false
   },
   {
    "d": "2026-11-03",
-   "g": 86.88,
+   "g": 86.91,
    "c": "D0",
    "r": false
   },
   {
    "d": "2026-11-03",
-   "g": 62.26,
+   "g": 62.27,
    "c": "D0",
    "r": false
   },
@@ -3228,7 +3274,7 @@
   },
   {
    "d": "2026-11-09",
-   "g": -0.69,
+   "g": -0.68,
    "c": "PE",
    "r": false
   },
@@ -3282,7 +3328,7 @@
   },
   {
    "d": "2026-11-11",
-   "g": -1.89,
+   "g": -1.84,
    "c": "PE",
    "r": false
   },
@@ -3306,7 +3352,7 @@
   },
   {
    "d": "2026-11-12",
-   "g": -4.44,
+   "g": -4.43,
    "c": "PE",
    "r": false
   },
@@ -3552,7 +3598,7 @@
   },
   {
    "d": "2026-11-20",
-   "g": -17.97,
+   "g": -17.95,
    "c": "PE",
    "r": false
   },
@@ -3636,7 +3682,7 @@
   },
   {
    "d": "2026-11-22",
-   "g": -4.98,
+   "g": -4.9,
    "c": "PE",
    "r": false
   },
@@ -3708,7 +3754,7 @@
   },
   {
    "d": "2026-11-23",
-   "g": -35.25,
+   "g": -35.2,
    "c": "PE",
    "r": false
   },
@@ -3726,7 +3772,7 @@
   },
   {
    "d": "2026-11-24",
-   "g": -0.82,
+   "g": -0.78,
    "c": "PE",
    "r": false
   },
@@ -3750,13 +3796,13 @@
   },
   {
    "d": "2026-11-25",
-   "g": -30.78,
+   "g": -30.58,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-11-26",
-   "g": -19.22,
+   "g": -19.12,
    "c": "PE",
    "r": false
   },
@@ -3894,7 +3940,7 @@
   },
   {
    "d": "2026-11-27",
-   "g": -33.74,
+   "g": -33.67,
    "c": "PE",
    "r": false
   },
@@ -4026,19 +4072,19 @@
   },
   {
    "d": "2026-12-01",
-   "g": -50.66,
+   "g": -50.63,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-01",
-   "g": -3.7,
+   "g": -3.71,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-01",
-   "g": -8.96,
+   "g": -8.93,
    "c": "PE",
    "r": false
   },
@@ -4056,13 +4102,7 @@
   },
   {
    "d": "2026-12-02",
-   "g": -58.25,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-02",
-   "g": 0.0,
+   "g": -58.0,
    "c": "PE",
    "r": false
   },
@@ -4074,7 +4114,13 @@
   },
   {
    "d": "2026-12-02",
-   "g": -39.39,
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-02",
+   "g": -39.3,
    "c": "PE",
    "r": false
   },
@@ -4122,7 +4168,7 @@
   },
   {
    "d": "2026-12-04",
-   "g": -7.07,
+   "g": -7.06,
    "c": "PE",
    "r": false
   },
@@ -4272,19 +4318,19 @@
   },
   {
    "d": "2026-12-07",
-   "g": -41.22,
+   "g": -41.2,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-07",
-   "g": -2.87,
+   "g": -2.86,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-08",
-   "g": -9.27,
+   "g": -9.26,
    "c": "PE",
    "r": false
   },
@@ -4308,7 +4354,7 @@
   },
   {
    "d": "2026-12-09",
-   "g": -73.35,
+   "g": -73.18,
    "c": "PE",
    "r": false
   },
@@ -4338,7 +4384,7 @@
   },
   {
    "d": "2026-12-09",
-   "g": -9.96,
+   "g": -9.95,
    "c": "PE",
    "r": false
   },
@@ -4350,13 +4396,13 @@
   },
   {
    "d": "2026-12-09",
-   "g": -0.09,
+   "g": -0.02,
    "c": "PE",
    "r": true
   },
   {
    "d": "2026-12-10",
-   "g": -7.95,
+   "g": -7.94,
    "c": "PE",
    "r": false
   },
@@ -4368,19 +4414,13 @@
   },
   {
    "d": "2026-12-10",
-   "g": -15.1,
+   "g": -15.07,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-11",
-   "g": -5.92,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-11",
-   "g": 0.0,
+   "g": -5.91,
    "c": "PE",
    "r": false
   },
@@ -4392,7 +4432,13 @@
   },
   {
    "d": "2026-12-11",
-   "g": -31.74,
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-11",
+   "g": -31.64,
    "c": "PE",
    "r": false
   },
@@ -4404,7 +4450,7 @@
   },
   {
    "d": "2026-12-12",
-   "g": -18.57,
+   "g": -18.51,
    "c": "PE",
    "r": false
   },
@@ -4440,7 +4486,7 @@
   },
   {
    "d": "2026-12-12",
-   "g": -0.27,
+   "g": -0.26,
    "c": "PE",
    "r": false
   },
@@ -4458,19 +4504,19 @@
   },
   {
    "d": "2026-12-12",
-   "g": -69.54,
+   "g": -69.5,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-12",
-   "g": -9.58,
+   "g": -9.32,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-12",
-   "g": -9.02,
+   "g": -9.01,
    "c": "PE",
    "r": false
   },
@@ -4524,25 +4570,445 @@
   },
   {
    "d": "2026-12-14",
-   "g": -38.3,
+   "g": -38.28,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-14",
-   "g": -2.7,
+   "g": -2.69,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-15",
+   "g": -15.37,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-15",
+   "g": -1.3,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-15",
+   "g": -0.1,
+   "c": "PE",
+   "r": true
+  },
+  {
+   "d": "2026-12-15",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-15",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-15",
+   "g": -8.36,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-16",
+   "g": -54.19,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-16",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-17",
+   "g": -6.35,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-17",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-17",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-17",
+   "g": -16.29,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-17",
+   "g": -16.58,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-17",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-18",
+   "g": -6.78,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-18",
+   "g": -1.74,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-18",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-18",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": -10.18,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-19",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-20",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-20",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-20",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-20",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-20",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-20",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-20",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-20",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-21",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-21",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-21",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-21",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-21",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-21",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-21",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-22",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-22",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-22",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-22",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-22",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-22",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-22",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-22",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-23",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-23",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-24",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-24",
+   "g": -52.14,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-24",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-24",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-26",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-26",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-26",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-26",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-26",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-27",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-27",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-27",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-27",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-27",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-28",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-28",
+   "g": 0.0,
    "c": "PE",
    "r": false
   }
  ],
  "deferred": {
   "nativeWindowTorqueFlows": "not assessed here: needs a decoder of the logged torque registers that has passed its own validation, and timing (separate spec)",
-  "winterVersusFrozenSummer": "not assessed here: the corpus has no winter months yet; waits for the winter ingestion"
+  "winterVersusFrozenSummer": "not assessed here: a complete winter is not covered; waits for the winter ingestion"
  },
  "milestone": "M928",
  "spec": "analyses/M928_spec.md Rev 2",
- "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
- "closureSha256": "ae74404e2a0c4cb07e1c7287ca7e6bc43878e1fed2e9e318407cb41f341b3d9c",
- "step2Sha256": "9c061d1f2a49f4004a18e372942eefa959276d030392e3920660e1b43d9db9af",
- "extractorSourceHash": "6244e538c894c091"
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "closureSha256": "e25945d37cd14827960185e85a010954dfbef62023e6924e36611f51ec2232fe",
+ "step2Sha256": "c4855066c74ab867b596a4cf004e3e6f2dd215d3d39ad9558de8543d9b0cf277",
+ "extractorSourceHash": "152b5a5a5d64ef84"
 }

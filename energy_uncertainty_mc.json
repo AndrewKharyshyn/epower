@@ -3,35 +3,35 @@
  "grossThroughputMC": {
   "nDraws": 20000,
   "seed": 20260822,
-  "nominalReleasedThroughputKwh": 2133.3447,
+  "nominalReleasedThroughputKwh": 2312.2592,
   "throughputKwh": {
-   "p2_5": 2132.8508,
-   "p16": 2134.2636,
-   "p50": 2137.0379,
-   "p84": 2139.9425,
-   "p97_5": 2141.2416,
-   "meanShiftFromNominalPct": 0.1743
+   "p2_5": 2311.7711,
+   "p16": 2313.1906,
+   "p50": 2315.9615,
+   "p84": 2318.8442,
+   "p97_5": 2320.1906,
+   "meanShiftFromNominalPct": 0.1612
   },
   "gtc": {
-   "p2_5": 1015.6432,
-   "p16": 1016.316,
-   "p50": 1017.6371,
-   "p84": 1019.0202,
-   "p97_5": 1019.6389,
-   "nominal": 1015.878
+   "p2_5": 1100.8434,
+   "p16": 1101.5193,
+   "p50": 1102.8388,
+   "p84": 1104.2115,
+   "p97_5": 1104.8527,
+   "nominal": 1101.076
   },
   "fce": {
-   "p2_5": 507.8216,
-   "p16": 508.158,
-   "p50": 508.8186,
-   "p84": 509.5101,
-   "p97_5": 509.8194,
-   "nominal": 507.939
+   "p2_5": 550.4217,
+   "p16": 550.7597,
+   "p50": 551.4194,
+   "p84": 552.1058,
+   "p97_5": 552.4263,
+   "nominal": 550.538
   },
   "sourceBudget": {
-   "ivAlignmentToleranceOnlyPct": 0.0556,
+   "ivAlignmentToleranceOnlyPct": 0.0512,
    "quantizationOnlySdPct": 8e-05,
-   "gapTruncationOnlyMaxPct": 0.3864
+   "gapTruncationOnlyMaxPct": 0.359
   },
   "dataQualityNote": {
    "finding": "The 1500->2000 ms tolerance-widening effect (0.095 kWh corpus-wide) is concentrated in a few drives rather than spread evenly: the top 2 contributor(s) account for 58.7% of it. Per drive (current master): 20260610_094100.csv: nominal 9.905 kWh at 1500 ms, +0.0376 kWh (0.38%) at 2000 ms; 20260515_222240.csv: nominal 2.9667 kWh at 1500 ms, +0.0183 kWh (0.62%) at 2000 ms. These are tolerance sensitivities of drives that carry non-zero released energy, not zero-energy files; the cause (voltage-sample interval relative to the tolerance) is not tested here. The remaining contributors are listed below.",
@@ -73,30 +73,30 @@
  },
  "offsetGrossSensitivity": {
   "basis": "Literal raw re-integration at the released point-estimate offset (sample-level subtraction from raw current before the discharge/charge split), one extra pass per drive in Tier 1 -- not an estimate. Answers offsetUncertainty.correctionScope's own open question: \"quantifying it requires a raw re-integration pass.\"",
-  "dThroughputKwhPerOffsetA": -20.0592,
-  "atPointEstimateOffsetA": -0.3867,
-  "throughputShiftKwh": 7.7569,
-  "throughputShiftPct": 0.3636,
+  "dThroughputKwhPerOffsetA": -21.6447,
+  "atPointEstimateOffsetA": -0.3912,
+  "throughputShiftKwh": 8.4674,
+  "throughputShiftPct": 0.3662,
   "throughputShiftAcrossCi95Kwh": [
-   8.2684,
-   7.1972
+   8.989,
+   7.9003
   ],
-  "dDischargeKwhPerOffsetA": -60.6854,
-  "dChargeKwhPerOffsetA": 40.6263,
-  "note": "A constant current offset does NOT cancel in a |I| integral the way it cancels in signed net draw -- shifting raw current by the released offset (-0.3867 A) INCREASES gross throughput here, it does not leave it unchanged. This is reported as a sensitivity alongside the released (offset-uncorrected) values, not applied to them: whether to extend the offset adjustment to gross metrics is a convention decision, not a data question."
+  "dDischargeKwhPerOffsetA": -65.9832,
+  "dChargeKwhPerOffsetA": 44.3385,
+  "note": "A constant current offset does NOT cancel in a |I| integral the way it cancels in signed net draw -- shifting raw current by the released offset (-0.3912 A) INCREASES gross throughput here, it does not leave it unchanged. This is reported as a sensitivity alongside the released (offset-uncorrected) values, not applied to them: whether to extend the offset adjustment to gross metrics is a convention decision, not a data question."
  },
  "netDrawCorrMC": {
   "nDraws": 20000,
   "seed": 20260822,
-  "nominalReleasedNetDrawCorrKwh": -30.549,
+  "nominalReleasedNetDrawCorrKwh": -31.952,
   "netDrawKwhCorr": {
-   "p2_5": -37.0576,
-   "p16": -33.7021,
-   "p50": -30.7498,
-   "p84": -27.7651,
-   "p97_5": -24.383
+   "p2_5": -38.4213,
+   "p16": -35.0708,
+   "p50": -32.1148,
+   "p84": -29.0879,
+   "p97_5": -25.7883
   },
-  "method": "Same tolerance/quantization/gap draws as grossThroughputMC (gap contribution signed, not additive-only, for net -- a capped gap's true net direction is genuinely unknown) PLUS the offset draw from its own characterized bootstrap (offsetUncertainty: Normal approximation to ci95A [-0.4122,-0.3588]), applied via the master's own validated point correction magnitude (correctionScope.netCorrectionMagnitudeKwh=39.14 kWh) linearly rescaled by the drawn offset -- reusing the released correction formula rather than re-deriving a parallel one."
+  "method": "Same tolerance/quantization/gap draws as grossThroughputMC (gap contribution signed, not additive-only, for net -- a capped gap's true net direction is genuinely unknown) PLUS the offset draw from its own characterized bootstrap (offsetUncertainty: Normal approximation to ci95A [-0.4153,-0.365]), applied via the master's own validated point correction magnitude (correctionScope.netCorrectionMagnitudeKwh=43.12 kWh) linearly rescaled by the drawn offset -- reusing the released correction formula rather than re-deriving a parallel one."
  },
  "capacityNote": "GTC/FCE intervals above are on the legacy CAP_KWH=2.1 kWh reference (verified:false). The headline GTC/FCE are on the rated 5.0 Ah reference (Ah throughput / 5.0; exposureBasis) and carry no interval on that basis; the aggregate ratio between the two bases is exposureBasis.factor.",
  "validation": {
@@ -107,41 +107,45 @@
  },
  "independentIntegrationCheck": {
   "trueTrapezoidal": {
-   "n": 864,
+   "n": 934,
    "nSkipped": 0,
    "maxAbsDevWh": 453.02,
-   "meanAbsDevWh": 0.99,
-   "p95AbsDevWh": 0.94,
+   "meanAbsDevWh": 0.93,
+   "p95AbsDevWh": 0.87,
    "maxAbsDevPctThroughput": 245.5774,
-   "meanAbsDevPctThroughput": 0.3185,
-   "p95AbsDevPctThroughput": 0.0743
+   "meanAbsDevPctThroughput": 0.2958,
+   "p95AbsDevPctThroughput": 0.0675,
+   "maxAbsDevPctFile": "20260813_144601.csv",
+   "medianAbsDevPctThroughput": 0.0035,
+   "nDrivesAbsDevPctAbove1": 9,
+   "meanAbsDevPctThroughputWithoutLargest": 0.0329
   },
   "midpointRule": {
-   "n": 864,
+   "n": 934,
    "nSkipped": 0,
    "maxAbsDevWh": 3042.93,
-   "meanAbsDevWh": 102.06,
-   "p95AbsDevWh": 514.26,
+   "meanAbsDevWh": 100.86,
+   "p95AbsDevWh": 529.16,
    "maxAbsDevPctThroughput": 289.7935,
-   "meanAbsDevPctThroughput": 3.1398,
-   "p95AbsDevPctThroughput": 6.2953
+   "meanAbsDevPctThroughput": 3.0621,
+   "p95AbsDevPctThroughput": 6.1199
   },
   "downsampleComparison1Hz": {
-   "n": 864,
+   "n": 934,
    "nSkipped": 0,
    "maxAbsDevWh": 1416.13,
-   "meanAbsDevWh": 71.46,
-   "p95AbsDevWh": 320.74,
+   "meanAbsDevWh": 72.58,
+   "p95AbsDevWh": 327.63,
    "maxAbsDevPctThroughput": 7.3409,
-   "meanAbsDevPctThroughput": 2.0886,
-   "p95AbsDevPctThroughput": 4.0928
+   "meanAbsDevPctThroughput": 2.0905,
+   "p95AbsDevPctThroughput": 4.1187
   },
   "coulombCrossCheck": {
-   "n": 864,
+   "n": 934,
    "nSkipped": 0,
    "maxAbsDevPp": 10.552,
-   "meanAbsDevPp": 1.847,
-   "p95AbsDevPp": 4.729
+   "meanAbsDevPp": 1.825,
+   "p95AbsDevPp": 4.748
   },
   "dataQualityNote": {
    "topContributorsTrueTrapezoidal": [
@@ -176,7 +180,7 @@
      "nVSamples": 324
     }
    ],
-   "finding": "Deviation concentrates in two distinct patterns, not one: (a) low-sample-count drives (tens of I/V samples) where linear interpolation across a real multi-minute coverage gap fabricates intermediate current/voltage values, and the per-union-interval DT_CAP_S cap does not recognize that several such fabricated sub-intervals sit inside what is actually ONE real gap -- over-crediting energy there, unlike production's per-original-channel gap handling; and (b) a smaller number of HIGH-sample-count drives (thousands of I/V samples, nI==nV) that still show substantial absolute deviation, indicating a genuine, non-gap-driven sensitivity of the alignment method itself (interpolation vs. nearest-match) on those particular drives -- not yet root-caused further within this milestone's scope."
+   "finding": "The largest absolute deviations occur in drives with very different sample counts (see topContributorsTrueTrapezoidal). One possible mechanism is linear interpolation across a logging gap: the interpolated sub-intervals can each pass the DT_CAP_S cap although they lie inside one real gap, so energy is over-credited there. This has not been established drive by drive; sensitivity to the alignment method (interpolation or nearest match) is another candidate."
   },
   "method": "M220.1 (P0.4 closure): three alternative re-integrations (true trapezoidal on linearly-interpolated native-union timestamps; midpoint/sample-and-hold rule; production frame downsampled to a uniform 1 Hz grid) plus a coulomb-counting cross-check (current-only integration -> expected SoC delta via assumed CAP_KWH and this drive's own mean pack voltage, vs. BMS-observed SoC delta), each run on the SAME native (I, V, SoC) series already loaded for the tolerance grid above -- genuinely independent numerical methods from _integrate() (documented elsewhere as literally the same algorithm as compute_drive_summary_v6.py, i.e. a coding-bug check, not a methodological cross-check). Wh/%% deviations are vs. the released gross_discharge/charge/throughput_kwh at the nominal 1500ms tolerance; pp deviations are percentage points of SoC."
  },
@@ -186,6 +190,6 @@
   "voltageV": 0.16
  },
  "recomputeMode": "fresh",
- "corpusSizeAtRecompute": 878,
+ "corpusSizeAtRecompute": 948,
  "recomputePolicy": "M217 (2026-09-03, Andrii decision, H-01/F-12): energyUncertaintyMC is recomputed in full on every ingestion (energy_mc_precompute.py re-integrates raw I/V per drive on the tolerance grid, then energy_uncertainty_mc.py runs a fresh 20,000-draw MC over the cached per-drive numbers) -- superseding the prior manual carry-forward-until-stale policy (M163-M216: recomputed only on ad hoc request, drifting up to the informal 0.5% build_html.js gate between refreshes). recompute_energy_mc=False reverts to carry-forward for a given call; routine ingestion never passes it."
 }

@@ -11,14 +11,14 @@
     ]
    ],
    "new": [
-    0.646,
+    0.649,
     [
-     0.628,
-     0.664
+     0.632,
+     0.667
     ]
    ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 1.0
+   "ciWidthRatio": 0.9722
   },
   {
    "path": "/excessWithoutDual",
@@ -30,14 +30,14 @@
     ]
    ],
    "new": [
-    -0.0963,
+    -0.0888,
     [
-     -0.1161,
-     -0.081
+     -0.1084,
+     -0.0744
     ]
    ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 1.0
+   "ciWidthRatio": 0.9687
   },
   {
    "path": "/fGen",
@@ -49,14 +49,14 @@
     ]
    ],
    "new": [
-    0.5076,
+    0.5376,
     [
-     0.4438,
-     0.5576
+     0.4718,
+     0.587
     ]
    ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 1.0
+   "ciWidthRatio": 1.0123
   },
   {
    "path": "/nodeExcess",
@@ -68,42 +68,42 @@
     ]
    ],
    "new": [
-    0.0528,
+    0.048,
     [
-     0.0437,
-     0.065
+     0.0393,
+     0.0598
     ]
    ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 1.0
+   "ciWidthRatio": 0.9624
   }
  ],
  "pointOnly": [
   {
    "path": "/alphaStar/nInfeasibleDrivesBaseline",
    "prev": 68,
-   "new": 68,
+   "new": 79,
    "comparedAs": "share of set size",
    "prevShare": 0.1053,
-   "newShare": 0.1053,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "newShare": 0.1103,
+   "absDiff": 0.005072,
+   "relDiff": 0.04818,
    "withinBand": true
   },
   {
    "path": "/alphaStar/variantMax",
    "prev": 0.833,
-   "new": 0.833,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 0.844,
+   "absDiff": 0.011,
+   "relDiff": 0.01321,
    "withinBand": true
   },
   {
    "path": "/alphaStar/variantMin",
    "prev": 0.259,
-   "new": 0.259,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 0.253,
+   "absDiff": 0.006,
+   "relDiff": 0.02317,
    "withinBand": true
   },
   {
@@ -117,33 +117,33 @@
   {
    "path": "/fGen/variantMax",
    "prev": 0.5306,
-   "new": 0.5306,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 0.5591,
+   "absDiff": 0.0285,
+   "relDiff": 0.05371,
    "withinBand": true
   },
   {
    "path": "/fGen/variantMin",
    "prev": 0.468,
-   "new": 0.468,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 0.4995,
+   "absDiff": 0.0315,
+   "relDiff": 0.06731,
    "withinBand": true
   },
   {
    "path": "/interval/hi",
    "prev": 0.0528,
-   "new": 0.0528,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 0.048,
+   "absDiff": 0.0048,
+   "relDiff": 0.09091,
    "withinBand": true
   },
   {
    "path": "/interval/lo",
    "prev": -0.0963,
-   "new": -0.0963,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": -0.0888,
+   "absDiff": 0.0075,
+   "relDiff": 0.07788,
    "withinBand": true
   },
   {
@@ -165,67 +165,97 @@
   {
    "path": "/per100km/battToTractionResidual",
    "prev": 9.437,
-   "new": 9.437,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 9.016,
+   "absDiff": 0.421,
+   "relDiff": 0.04461,
    "withinBand": true
   },
   {
    "path": "/per100km/genToBattDual",
    "prev": 2.544,
-   "new": 2.544,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 2.385,
+   "absDiff": 0.159,
+   "relDiff": 0.0625,
    "withinBand": true
   },
   {
    "path": "/per100km/genToBattEngineOn",
    "prev": 5.683,
-   "new": 5.683,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 5.4,
+   "absDiff": 0.283,
+   "relDiff": 0.0498,
    "withinBand": true
   },
   {
    "path": "/per100km/genToBattUpper",
    "prev": 8.227,
-   "new": 8.227,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 7.785,
+   "absDiff": 0.442,
+   "relDiff": 0.05373,
    "withinBand": true
   },
   {
    "path": "/per100km/genToTraction",
    "prev": 9.727,
-   "new": 9.727,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 10.484,
+   "absDiff": 0.757,
+   "relDiff": 0.07782,
    "withinBand": true
   },
   {
    "path": "/per100km/generator",
    "prev": 17.053,
-   "new": 17.053,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 17.432,
+   "absDiff": 0.379,
+   "relDiff": 0.02222,
    "withinBand": true
   },
   {
    "path": "/per100km/regenToBatt",
    "prev": 2.608,
-   "new": 2.608,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 2.53,
+   "absDiff": 0.078,
+   "relDiff": 0.02991,
    "withinBand": true
   }
  ],
  "boolFlips": [],
  "typeChanges": [],
  "listChanges": [],
- "scopeChanges": [],
+ "scopeChanges": [
+  {
+   "path": "/scope/km",
+   "prev": 5034.7,
+   "new": 6152.3
+  },
+  {
+   "path": "/scope/nCanonical",
+   "prev": 878,
+   "new": 948
+  },
+  {
+   "path": "/scope/nDays",
+   "prev": 111,
+   "new": 124
+  },
+  {
+   "path": "/scope/nDrives",
+   "prev": 646,
+   "new": 716
+  }
+ ],
  "stringChanges": [
   {
+   "path": "/_staleness"
+  },
+  {
+   "path": "/scope/excludedNote"
+  },
+  {
    "path": "/sources/closureDiag/sha256"
+  },
+  {
+   "path": "/sources/fuelReconMaster/sha256"
   },
   {
    "path": "/sources/step2/sha256"
@@ -245,46 +275,567 @@
   "nPointOnlyWithinBand": 17,
   "nStops": 0,
   "nEscalations": 0,
-  "nStringChanges": 2
+  "nStringChanges": 5
  },
  "set": {
-  "nDrives": 647,
-  "nDays": 112,
-  "km": 5068.8,
+  "nDrives": 717,
+  "nDays": 125,
+  "km": 6186.4,
   "nPrevious": 646,
-  "nNew": 1,
+  "nNew": 71,
   "newIds": [
    {
     "file": "20260723_173055.csv",
     "date": "2026-07-23",
     "km": 34.1,
     "type": "urban"
+   },
+   {
+    "file": "2026-12-15_07-40-27.csv",
+    "date": "2026-12-15",
+    "km": 1.2,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-15_07-54-51.csv",
+    "date": "2026-12-15",
+    "km": 0.7,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-15_08-12-14.csv",
+    "date": "2026-12-15",
+    "km": 2.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-15_19-02-56.csv",
+    "date": "2026-12-15",
+    "km": 0.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-15_19-21-55.csv",
+    "date": "2026-12-15",
+    "km": 0.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-15_20-00-46.csv",
+    "date": "2026-12-15",
+    "km": 1.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-16_07-50-46.csv",
+    "date": "2026-12-16",
+    "km": 1.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-16_08-10-57.csv",
+    "date": "2026-12-16",
+    "km": 1.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-17_07-48-15.csv",
+    "date": "2026-12-17",
+    "km": 1.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-17_08-01-05.csv",
+    "date": "2026-12-17",
+    "km": 0.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-17_08-17-37.csv",
+    "date": "2026-12-17",
+    "km": 2.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-17_08-27-31.csv",
+    "date": "2026-12-17",
+    "km": 1.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-17_19-45-00.csv",
+    "date": "2026-12-17",
+    "km": 6.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-17_21-55-07.csv",
+    "date": "2026-12-17",
+    "km": 11.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-18_07-59-54.csv",
+    "date": "2026-12-18",
+    "km": 0.9,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-18_08-09-58.csv",
+    "date": "2026-12-18",
+    "km": 1.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-18_08-18-39.csv",
+    "date": "2026-12-18",
+    "km": 0.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-18_19-15-15.csv",
+    "date": "2026-12-18",
+    "km": 3.7,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_09-47-08.csv",
+    "date": "2026-12-19",
+    "km": 2.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_10-00-47.csv",
+    "date": "2026-12-19",
+    "km": 0.9,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_10-07-53.csv",
+    "date": "2026-12-19",
+    "km": 0.5,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_10-12-38.csv",
+    "date": "2026-12-19",
+    "km": 0.5,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_10-17-36.csv",
+    "date": "2026-12-19",
+    "km": 0.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_10-25-54.csv",
+    "date": "2026-12-19",
+    "km": 1.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_10-43-09.csv",
+    "date": "2026-12-19",
+    "km": 2.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_11-51-14.csv",
+    "date": "2026-12-19",
+    "km": 3.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_12-21-07.csv",
+    "date": "2026-12-19",
+    "km": 1.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_13-09-58.csv",
+    "date": "2026-12-19",
+    "km": 13.7,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-19_13-39-52.csv",
+    "date": "2026-12-19",
+    "km": 6.9,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-20_10-37-32.csv",
+    "date": "2026-12-20",
+    "km": 4.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-20_11-39-38.csv",
+    "date": "2026-12-20",
+    "km": 1.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-20_11-58-05.csv",
+    "date": "2026-12-20",
+    "km": 4.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-20_13-22-16.csv",
+    "date": "2026-12-20",
+    "km": 5.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-20_13-47-58.csv",
+    "date": "2026-12-20",
+    "km": 2.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-20_14-07-24.csv",
+    "date": "2026-12-20",
+    "km": 2.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-20_21-53-43.csv",
+    "date": "2026-12-20",
+    "km": 2.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-20_22-19-32.csv",
+    "date": "2026-12-20",
+    "km": 15.9,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-21_07-44-11.csv",
+    "date": "2026-12-21",
+    "km": 2.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-21_07-59-16.csv",
+    "date": "2026-12-21",
+    "km": 2.5,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-21_14-37-32.csv",
+    "date": "2026-12-21",
+    "km": 2.7,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-21_15-01-49.csv",
+    "date": "2026-12-21",
+    "km": 1.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-21_15-18-41.csv",
+    "date": "2026-12-21",
+    "km": 0.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-21_15-31-16.csv",
+    "date": "2026-12-21",
+    "km": 1.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-21_18-37-09.csv",
+    "date": "2026-12-21",
+    "km": 2.7,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-22_07-41-06.csv",
+    "date": "2026-12-22",
+    "km": 2.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-22_07-59-38.csv",
+    "date": "2026-12-22",
+    "km": 4.0,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-22_13-55-15.csv",
+    "date": "2026-12-22",
+    "km": 2.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-22_15-35-41.csv",
+    "date": "2026-12-22",
+    "km": 0.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-22_15-51-52.csv",
+    "date": "2026-12-22",
+    "km": 2.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-22_16-11-48.csv",
+    "date": "2026-12-22",
+    "km": 2.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-22_17-31-14.csv",
+    "date": "2026-12-22",
+    "km": 0.9,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-22_18-00-03.csv",
+    "date": "2026-12-22",
+    "km": 1.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-23_11-37-22.csv",
+    "date": "2026-12-23",
+    "km": 169.8,
+    "type": "mixed_highway"
+   },
+   {
+    "file": "2026-12-23_14-46-41.csv",
+    "date": "2026-12-23",
+    "km": 57.0,
+    "type": "mixed_highway"
+   },
+   {
+    "file": "2026-12-24_12-46-03.csv",
+    "date": "2026-12-24",
+    "km": 2.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-24_14-21-44.csv",
+    "date": "2026-12-24",
+    "km": 0.5,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-24_15-07-22.csv",
+    "date": "2026-12-24",
+    "km": 0.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-24_15-18-28.csv",
+    "date": "2026-12-24",
+    "km": 1.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-26_12-56-49.csv",
+    "date": "2026-12-26",
+    "km": 2.8,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-26_13-35-29.csv",
+    "date": "2026-12-26",
+    "km": 0.7,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-26_13-53-32.csv",
+    "date": "2026-12-26",
+    "km": 0.4,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-26_14-26-09.csv",
+    "date": "2026-12-26",
+    "km": 0.5,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-26_14-37-46.csv",
+    "date": "2026-12-26",
+    "km": 1.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-27_10-45-24.csv",
+    "date": "2026-12-27",
+    "km": 165.4,
+    "type": "mixed_highway"
+   },
+   {
+    "file": "2026-12-27_13-49-20.csv",
+    "date": "2026-12-27",
+    "km": 242.6,
+    "type": "highway"
+   },
+   {
+    "file": "2026-12-27_17-20-55.csv",
+    "date": "2026-12-27",
+    "km": 136.2,
+    "type": "mixed_highway"
+   },
+   {
+    "file": "2026-12-27_19-39-34.csv",
+    "date": "2026-12-27",
+    "km": 4.1,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-27_20-27-23.csv",
+    "date": "2026-12-27",
+    "km": 4.3,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-28_10-00-41.csv",
+    "date": "2026-12-28",
+    "km": 17.6,
+    "type": "urban"
+   },
+   {
+    "file": "2026-12-28_13-34-48.csv",
+    "date": "2026-12-28",
+    "km": 168.5,
+    "type": "mixed_highway"
    }
   ],
   "previousPerDrive": {
    "path": "analyses/closure_baselines/perdrive_646drives.csv",
    "sha256": "ae74404e2a0c4cb07e1c7287ca7e6bc43878e1fed2e9e318407cb41f341b3d9c",
    "nDrives": 646,
-   "master": "eb7eeecf78689b4a041193e5feb4f7f6"
+   "master": "9a77e3e105f98f5d389be104f2c580a1"
   }
  },
  "checks": {
   "rawOriginals": {
-   "nChecked": 647,
+   "nChecked": 717,
    "nMismatch": 0
   },
   "flags": {
-   "nCompared": 866,
+   "nCompared": 936,
    "nDiverging": 0
   },
+  "repin": {
+   "previousPerDrive": {
+    "path": "analyses/closure_baselines/perdrive_646drives_recal_9d430137.csv",
+    "sha256": "ffd158eeab22bcde7db60bfd0327d0b82cecf5958d6f7848b9665786382ef4df",
+    "nDrives": 646,
+    "master": "9d43013775f03224b12ac0d00da2d116"
+   },
+   "repinnedFrom": {
+    "path": "analyses/closure_baselines/perdrive_646drives.csv",
+    "sha256": "ae74404e2a0c4cb07e1c7287ca7e6bc43878e1fed2e9e318407cb41f341b3d9c",
+    "nDrives": 646,
+    "master": "9a77e3e105f98f5d389be104f2c580a1"
+   },
+   "repinReason": "auto (M398): closure drift attributed to the recalibrated offset columns (hybrid run reproduces the pin exactly; changed columns ['I_offset_2p_A_applied', 'I_offset_A_applied', 'cell_spread_loaded_p95_adj_hub_mv', 'cell_spread_loaded_p95_adj_mv', 'energy_residual_kwh_corr', 'energy_residual_kwh_corr2p', 'net_draw_kwh_corr', 'net_draw_kwh_corr2p', 'net_draw_per100km_corr', 'net_draw_per100km_corr2p', 'offset_2p_kwh_removed', 'offset_kwh_removed'])",
+   "note": "re-pinned automatically (M398): closure drift attributed to the recalibrated offset columns, hybrid run reproduces the previous pin exactly; identity stays exact (1e-5) for later runs",
+   "attribution": {
+    "rule": "M398",
+    "pinMasterEqualsCommittedMaster": true,
+    "masterColumnsChangedOnPreviousIds": [
+     "I_offset_2p_A_applied",
+     "I_offset_A_applied",
+     "cell_spread_loaded_p95_adj_hub_mv",
+     "cell_spread_loaded_p95_adj_mv",
+     "energy_residual_kwh_corr",
+     "energy_residual_kwh_corr2p",
+     "net_draw_kwh_corr",
+     "net_draw_kwh_corr2p",
+     "net_draw_per100km_corr",
+     "net_draw_per100km_corr2p",
+     "offset_2p_kwh_removed",
+     "offset_kwh_removed"
+    ],
+    "allWithinRecalibrationColumns": true,
+    "hybridRunIdentityExact": true,
+    "nPrevious": 646,
+    "tolerance": {
+     "maxAbs": 0.001,
+     "colSumRelChange": 0.001
+    },
+    "driftColumns": {
+     "g2t": {
+      "nDrivesChanged": 348,
+      "maxAbs": 0.00059,
+      "colSumRelChange": 3.224e-05
+     },
+     "trac": {
+      "nDrivesChanged": 342,
+      "maxAbs": 0.00045,
+      "colSumRelChange": 5.84e-06
+     },
+     "b2t": {
+      "nDrivesChanged": 303,
+      "maxAbs": 0.00021,
+      "colSumRelChange": 2.092e-05
+     },
+     "g2b_model": {
+      "nDrivesChanged": 380,
+      "maxAbs": 0.00058,
+      "colSumRelChange": 4.281e-05
+     },
+     "excess": {
+      "nDrivesChanged": 326,
+      "maxAbs": 0.00058,
+      "colSumRelChange": 0.00034819
+     },
+     "excess_engonly": {
+      "nDrivesChanged": 310,
+      "maxAbs": 0.00058,
+      "colSumRelChange": 0.0001909
+     },
+     "excess_ps": {
+      "nDrivesChanged": 326,
+      "maxAbs": 0.00058,
+      "colSumRelChange": 0.00034819
+     },
+     "batt_resid": {
+      "nDrivesChanged": 278,
+      "maxAbs": 0.00021,
+      "colSumRelChange": 0.00014123
+     },
+     "batt_resid_modelg2b": {
+      "nDrivesChanged": 312,
+      "maxAbs": 0.00044,
+      "colSumRelChange": 0.00023169
+     }
+    },
+    "nDrivesChangedConvention": "at >1e-5 on 5-dp rounded values (descriptive only; the decision uses maxAbs and colSumRelChange)",
+    "cumulativeVsOriginalPin": null
+   },
+   "originalPin": {
+    "path": "analyses/closure_baselines/perdrive_646drives.csv",
+    "sha256": "ae74404e2a0c4cb07e1c7287ca7e6bc43878e1fed2e9e318407cb41f341b3d9c",
+    "nDrives": 646,
+    "master": "9a77e3e105f98f5d389be104f2c580a1"
+   }
+  },
   "previousIdentity": {
-   "nIdentical": 646,
-   "columns": 23
+   "attributedRecalibrationDrift": true,
+   "newPin": {
+    "path": "analyses/closure_baselines/perdrive_646drives_recal_9d430137.csv",
+    "sha256": "ffd158eeab22bcde7db60bfd0327d0b82cecf5958d6f7848b9665786382ef4df",
+    "nDrives": 646,
+    "master": "9d43013775f03224b12ac0d00da2d116"
+   }
   }
  },
  "specSha256Frozen": "96b1297f047eaaf46314c797b2d32f63626b45cadbb90f20335cc1bb45c3e745",
  "infeasibleAlphaDrives": {
-  "n": 68,
+  "n": 79,
   "inPreviousSet": [
    "2026-09-14_07-50-59.csv",
    "2026-09-16_14-01-15.csv",
@@ -355,6 +906,18 @@
    "20260906_122920.csv",
    "20260909_140527.csv"
   ],
-  "inNewDrives": []
+  "inNewDrives": [
+   "2026-12-15_07-40-27.csv",
+   "2026-12-15_08-12-14.csv",
+   "2026-12-15_20-00-46.csv",
+   "2026-12-16_07-50-46.csv",
+   "2026-12-17_07-48-15.csv",
+   "2026-12-17_08-27-31.csv",
+   "2026-12-17_19-45-00.csv",
+   "2026-12-18_07-59-54.csv",
+   "2026-12-18_08-09-58.csv",
+   "2026-12-19_11-51-14.csv",
+   "2026-12-24_14-21-44.csv"
+  ]
  }
 }

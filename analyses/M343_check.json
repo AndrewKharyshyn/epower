@@ -1,16 +1,16 @@
 {
  "milestone": "M343",
  "mode": "--splice",
- "nDrivesProcessed": 878,
+ "nDrivesProcessed": 948,
  "knownAnswer": {
-  "nCompared": 875,
+  "nCompared": 945,
   "nMismatches": 0,
   "mismatchExamples": [],
   "perClassN": {
-   "urban": 775,
-   "mixed_highway": 41,
+   "urban": 839,
+   "mixed_highway": 46,
    "mixed": 36,
-   "highway": 23
+   "highway": 24
   },
   "rule": "exact per-drive float equality with the released _RawAccum.add append"
  },
@@ -25,16 +25,16 @@
  },
  "primary": {
   "all": {
-   "est": 80.22359,
+   "est": 79.66763,
    "ci95": [
-    73.9148,
-    88.41076
+    73.69899,
+    87.01848
    ],
-   "nTrips": 873,
-   "nDays": 164,
+   "nTrips": 943,
+   "nDays": 177,
    "support": "ci",
-   "nStarts": 9432,
-   "km": 11757.1
+   "nStarts": 10257,
+   "km": 12874.7
   },
   "warm": {
    "est": 77.96098,
@@ -49,28 +49,28 @@
    "km": 8278.5
   },
   "shoulder": {
-   "est": 83.32805,
+   "est": 83.67978,
    "ci95": [
-    69.82852,
-    101.94079
+    71.19207,
+    100.09336
    ],
-   "nTrips": 215,
-   "nDays": 62,
+   "nTrips": 223,
+   "nDays": 64,
    "support": "ci",
-   "nStarts": 1839,
-   "km": 2206.9
+   "nStarts": 2045,
+   "km": 2443.8
   },
   "cold": {
-   "est": 89.56515,
+   "est": 81.67627,
    "ci95": [
-    78.60298,
-    105.7957
+    71.33207,
+    101.37044
    ],
-   "nTrips": 238,
-   "nDays": 42,
+   "nTrips": 300,
+   "nDays": 54,
    "support": "ci",
-   "nStarts": 1139,
-   "km": 1271.7
+   "nStarts": 1758,
+   "km": 2152.4
   },
   "coldBelowSupport": {
    "nDrives": 0,
@@ -81,16 +81,16 @@
  },
  "byClass": {
   "urban": {
-   "est": 100.90424,
+   "est": 101.72307,
    "ci95": [
-    94.70903,
-    107.33046
+    95.71886,
+    108.30002
    ],
-   "nTrips": 773,
-   "nDays": 154,
+   "nTrips": 837,
+   "nDays": 166,
    "support": "ci",
-   "nStarts": 4169,
-   "km": 4131.6
+   "nStarts": 4384,
+   "km": 4309.7
   },
   "mixed": {
    "est": 74.87349,
@@ -105,49 +105,49 @@
    "km": 968.3
   },
   "mixed_highway": {
-   "est": 82.1584,
+   "est": 80.881,
    "ci95": [
-    74.10864,
-    91.24187
+    73.66244,
+    88.68934
    ],
-   "nTrips": 41,
-   "nDays": 29,
+   "nTrips": 46,
+   "nDays": 32,
    "support": "ci",
-   "nStarts": 3001,
-   "km": 3652.7
+   "nStarts": 3518,
+   "km": 4349.6
   },
   "highway": {
-   "est": 51.1566,
+   "est": 50.19864,
    "ci95": [
-    42.95983,
-    61.00264
+    42.53423,
+    59.03483
    ],
-   "nTrips": 23,
-   "nDays": 14,
+   "nTrips": 24,
+   "nDays": 15,
    "support": "ci",
-   "nStarts": 1537,
-   "km": 3004.5
+   "nStarts": 1630,
+   "km": 3247.1
   }
  },
  "decomposition": {
   "all": {
    "firstPer100km": {
-    "est": 6.92345,
+    "est": 6.76519,
     "ci95": [
-     5.4944,
-     9.00723
+     5.38722,
+     8.64266
     ],
-    "nTrips": 873,
-    "nDays": 164
+    "nTrips": 943,
+    "nDays": 177
    },
    "restartsPer100km": {
-    "est": 73.30014,
+    "est": 72.90244,
     "ci95": [
-     67.83374,
-     80.287
+     67.58372,
+     79.35248
     ],
-    "nTrips": 873,
-    "nDays": 164
+    "nTrips": 943,
+    "nDays": 177
    }
   },
   "warm": {
@@ -172,42 +172,42 @@
   },
   "shoulder": {
    "firstPer100km": {
-    "est": 8.83576,
+    "est": 8.22476,
     "ci95": [
-     6.051,
-     14.51284
+     5.66372,
+     13.48212
     ],
-    "nTrips": 215,
-    "nDays": 62
+    "nTrips": 223,
+    "nDays": 64
    },
    "restartsPer100km": {
-    "est": 74.49228,
+    "est": 75.45502,
     "ci95": [
-     62.1155,
-     90.20374
+     63.776,
+     89.75837
     ],
-    "nTrips": 215,
-    "nDays": 62
+    "nTrips": 223,
+    "nDays": 64
    }
   },
   "cold": {
    "firstPer100km": {
-    "est": 16.59196,
+    "est": 12.17246,
     "ci95": [
-     11.10226,
-     25.41501
+     7.2221,
+     22.09557
     ],
-    "nTrips": 238,
-    "nDays": 42
+    "nTrips": 300,
+    "nDays": 54
    },
    "restartsPer100km": {
-    "est": 72.97319,
+    "est": 69.50381,
     "ci95": [
-     65.59483,
-     82.5687
+     63.47197,
+     80.37366
     ],
-    "nTrips": 238,
-    "nDays": 42
+    "nTrips": 300,
+    "nDays": 54
    }
   },
   "sumCheck": true,
@@ -217,39 +217,39 @@
   "definition": "band starts / TOTAL km (bands sum to the pooled rate); coolant at the onset sample",
   "all": {
    "<40C": {
-    "nStarts": 400,
-    "shareOfStarts": 0.0424,
-    "per100km": 3.40219,
+    "nStarts": 442,
+    "shareOfStarts": 0.0431,
+    "per100km": 3.43308,
     "ci95": [
-     2.56438,
-     4.61651
+     2.62843,
+     4.53281
     ]
    },
    "40-60C": {
-    "nStarts": 619,
-    "shareOfStarts": 0.0656,
-    "per100km": 5.26489,
+    "nStarts": 676,
+    "shareOfStarts": 0.0659,
+    "per100km": 5.25059,
     "ci95": [
-     4.00546,
-     7.16191
+     3.98462,
+     6.99613
     ]
    },
    ">=60C": {
-    "nStarts": 8249,
-    "shareOfStarts": 0.8746,
-    "per100km": 70.16162,
+    "nStarts": 8975,
+    "shareOfStarts": 0.875,
+    "per100km": 69.71015,
     "ci95": [
-     64.45848,
-     77.08463
+     64.27636,
+     76.0924
     ]
    },
    "unknown": {
     "nStarts": 164,
-    "shareOfStarts": 0.0174,
-    "per100km": 1.3949,
+    "shareOfStarts": 0.016,
+    "per100km": 1.27381,
     "ci95": [
-     0.13547,
-     3.84126
+     0.11789,
+     3.67838
     ]
    }
   },
@@ -293,131 +293,131 @@
   },
   "shoulder": {
    "<40C": {
-    "nStarts": 116,
-    "shareOfStarts": 0.0631,
-    "per100km": 5.25615,
+    "nStarts": 120,
+    "shareOfStarts": 0.0587,
+    "per100km": 4.91031,
     "ci95": [
-     3.27357,
-     9.07341
+     3.10837,
+     8.46872
     ]
    },
    "40-60C": {
-    "nStarts": 214,
-    "shareOfStarts": 0.1164,
-    "per100km": 9.69668,
+    "nStarts": 216,
+    "shareOfStarts": 0.1056,
+    "per100km": 8.83855,
     "ci95": [
-     6.45879,
-     15.88824
+     5.85042,
+     14.40956
     ]
    },
    ">=60C": {
-    "nStarts": 1486,
-    "shareOfStarts": 0.808,
-    "per100km": 67.33305,
+    "nStarts": 1686,
+    "shareOfStarts": 0.8244,
+    "per100km": 68.98979,
     "ci95": [
-     55.03668,
-     81.52435
+     57.09587,
+     82.05101
     ]
    },
    "unknown": {
     "nStarts": 23,
-    "shareOfStarts": 0.0125,
-    "per100km": 1.04217,
+    "shareOfStarts": 0.0112,
+    "per100km": 0.94114,
     "ci95": [
-     0.12035,
-     2.96223
+     0.10967,
+     2.62481
     ]
    }
   },
   "cold": {
    "<40C": {
-    "nStarts": 158,
-    "shareOfStarts": 0.1387,
-    "per100km": 12.42431,
+    "nStarts": 196,
+    "shareOfStarts": 0.1115,
+    "per100km": 9.10611,
     "ci95": [
-     8.31919,
-     19.38724
+     5.38743,
+     16.80886
     ]
    },
    "40-60C": {
-    "nStarts": 187,
-    "shareOfStarts": 0.1642,
-    "per100km": 14.70473,
+    "nStarts": 242,
+    "shareOfStarts": 0.1377,
+    "per100km": 11.24326,
     "ci95": [
-     9.15272,
-     23.6156
+     6.1332,
+     21.06542
     ]
    },
    ">=60C": {
-    "nStarts": 791,
-    "shareOfStarts": 0.6945,
-    "per100km": 62.2002,
+    "nStarts": 1317,
+    "shareOfStarts": 0.7491,
+    "per100km": 61.18751,
     "ci95": [
-     55.0282,
-     69.41169
+     56.9134,
+     66.96461
     ]
    },
    "unknown": {
     "nStarts": 3,
-    "shareOfStarts": 0.0026,
-    "per100km": 0.2359,
+    "shareOfStarts": 0.0017,
+    "per100km": 0.13938,
     "ci95": [
      0.0,
-     0.84971
+     0.54274
     ]
    }
   }
  },
  "flags": {
-  "leftCensoredDrives": 14,
-  "leftCensoredShareOfDrives": 0.016,
-  "motoredFlagStarts": 280,
-  "motoredFlagShareOfStarts": 0.0297
+  "leftCensoredDrives": 17,
+  "leftCensoredShareOfDrives": 0.018,
+  "motoredFlagStarts": 309,
+  "motoredFlagShareOfStarts": 0.0301
  },
  "fileGapContext": {
-  "nConsecutivePairs": 872,
-  "startWithin5min": 80,
-  "startWithin30min": 400,
-  "startWithin60min": 478,
-  "shareWithin30min": 0.459,
+  "nConsecutivePairs": 942,
+  "startWithin5min": 87,
+  "startWithin30min": 437,
+  "startWithin60min": 523,
+  "shareWithin30min": 0.464,
   "note": "file start from the file key, end = start + duration_s; a restart across a file boundary is counted as a trip-first start, so the first/restart split is a file-boundary artefact, not a cold-start measure"
  },
  "sensitivity": {
   "distGe0p5km": {
    "all": {
-    "est": 80.20899,
+    "est": 79.66459,
     "ci95": [
-     73.89109,
-     88.40938
+     73.69238,
+     87.0089
     ],
-    "nTrips": 858,
-    "nDays": 164,
+    "nTrips": 923,
+    "nDays": 177,
     "support": "ci",
-    "nStarts": 9426,
-    "km": 11751.8
+    "nStarts": 10251,
+    "km": 12867.7
    },
-   "nDrives": 858,
+   "nDrives": 923,
    "differenceVsPrimary": {
-    "drives": -15,
+    "drives": -20,
     "starts": -6,
-    "km": -5.3,
+    "km": -7.0,
     "note": "signed: sensitivity set minus primary set (negative = removed, positive = added)"
    }
   },
   "allRowsIncludingInvalid": {
    "all": {
-    "est": 80.28023,
+    "est": 79.72029,
     "ci95": [
-     73.96171,
-     88.47271
+     73.76741,
+     87.06789
     ],
-    "nTrips": 875,
-    "nDays": 164,
+    "nTrips": 945,
+    "nDays": 177,
     "support": "ci",
-    "nStarts": 9456,
-    "km": 11778.7
+    "nStarts": 10281,
+    "km": 12896.3
    },
-   "nDrives": 875,
+   "nDrives": 945,
    "differenceVsPrimary": {
     "drives": 2,
     "starts": 24,
@@ -427,37 +427,37 @@
   },
   "excludingLeftCensored": {
    "all": {
-    "est": 79.8859,
+    "est": 79.71148,
     "ci95": [
-     73.55615,
-     88.05752
+     73.63765,
+     87.30151
     ],
-    "nTrips": 859,
-    "nDays": 164,
+    "nTrips": 926,
+    "nDays": 177,
     "support": "ci",
-    "nStarts": 9320,
-    "km": 11666.6
+    "nStarts": 9789,
+    "km": 12280.5
    },
-   "nDrives": 859,
+   "nDrives": 926,
    "differenceVsPrimary": {
-    "drives": -14,
-    "starts": -112,
-    "km": -90.5,
+    "drives": -17,
+    "starts": -468,
+    "km": -594.2,
     "note": "signed: sensitivity set minus primary set (negative = removed, positive = added)"
    }
   },
   "fillLimit3BothFills": {
    "all": {
-    "est": 82.00974,
+    "est": 81.53174,
     "ci95": [
-     75.53334,
-     90.41194
+     75.45865,
+     89.09768
     ],
-    "nTrips": 873,
-    "nDays": 164,
-    "nStarts": 9642
+    "nTrips": 943,
+    "nDays": 177,
+    "nStarts": 10497
    },
-   "changeInTotalStartsPct": 2.23,
+   "changeInTotalStartsPct": 2.34,
    "note": "the 1 s grid is NaN between raw rows (raw sampling interval > 1 s); grid NaN reads as engine-off, so the second fill is load-bearing; no-second-fill variants are not meaningful (runs split into many short runs)"
   }
  },
@@ -466,19 +466,19 @@
   "displayed": false,
   "countsOnly": true,
   "pooledPrimaryDrives": {
-   "nDrives": 873,
-   "events400": 9432,
-   "events300": 8949,
-   "drivesWithOnset400": 814,
-   "drivesWithOnset300": 814
+   "nDrives": 943,
+   "events400": 10257,
+   "events300": 9737,
+   "drivesWithOnset400": 871,
+   "drivesWithOnset300": 871
   },
   "byClass": {
    "urban": {
-    "nDrives": 773,
-    "events400": 4169,
-    "events300": 4056,
-    "drivesWithOnset400": 714,
-    "drivesWithOnset300": 714
+    "nDrives": 837,
+    "events400": 4384,
+    "events300": 4262,
+    "drivesWithOnset400": 765,
+    "drivesWithOnset300": 765
    },
    "mixed": {
     "nDrives": 36,
@@ -488,26 +488,26 @@
     "drivesWithOnset300": 36
    },
    "mixed_highway": {
-    "nDrives": 41,
-    "events400": 3001,
-    "events300": 2775,
-    "drivesWithOnset400": 41,
-    "drivesWithOnset300": 41
+    "nDrives": 46,
+    "events400": 3518,
+    "events300": 3271,
+    "drivesWithOnset400": 46,
+    "drivesWithOnset300": 46
    },
    "highway": {
-    "nDrives": 23,
-    "events400": 1537,
-    "events300": 1423,
-    "drivesWithOnset400": 23,
-    "drivesWithOnset300": 23
+    "nDrives": 24,
+    "events400": 1630,
+    "events300": 1509,
+    "drivesWithOnset400": 24,
+    "drivesWithOnset300": 24
    }
   },
   "allProcessedDrives": {
-   "nDrives": 878,
-   "events400": 9458,
-   "events300": 8973,
-   "drivesWithOnset400": 817,
-   "drivesWithOnset300": 817
+   "nDrives": 948,
+   "events400": 10283,
+   "events300": 9761,
+   "drivesWithOnset400": 874,
+   "drivesWithOnset300": 874
   },
   "containment": {
    "everyAbove400RunInsideAbove300Run": true,
@@ -515,9 +515,9 @@
    "note": "event counts are not nested (a run above 300 can split into several above 400); the property is containment"
   },
   "flicker": {
-   "onsetsWithPrecedingOffGapLe2s": 1382,
-   "secondsInRpm380to420": 2760,
-   "nOnsets": 9432,
+   "onsetsWithPrecedingOffGapLe2s": 1507,
+   "secondsInRpm380to420": 2958,
+   "nOnsets": 10257,
    "note": "report only, no hysteresis added (M845 change 7)"
   },
   "limits": [
@@ -527,15 +527,15 @@
  },
  "publishedEngineStartsByType": {
   "avgPerDriveRates": {
-   "Urban": 102,
+   "Urban": 104,
    "Mixed": 73,
-   "Mixed Highway": 81,
+   "Mixed Highway": 80,
    "Highway": 49
   },
-  "note": "unweighted MEAN of per-drive rates (short trips dominate: the per-drive maximum is 561 per 100 km on a 4.1 km drive); not comparable with the pooled ratio of sums",
+  "note": "unweighted MEAN of per-drive rates (short trips dominate: the per-drive extremes are driven by very short drives); not comparable with the pooled ratio of sums",
   "seasonalContractCoverageAll": {
-   "n_drives": 878,
-   "km": 11778.74
+   "n_drives": 948,
+   "km": 12896.34
   }
  },
  "stops": {

@@ -27,7 +27,7 @@ jobs:
       - name: Compile all Python
         run: python -m compileall -q *.py tools
       - name: Import integrity (files present, raw names/rows, master MD5)
-        run: python tools/verify_import.py --quick --expect-master-md5 9a77e3e105f98f5d389be104f2c580a1
+        run: python tools/verify_import.py --quick --expect-master-md5 9d43013775f03224b12ac0d00da2d116
         env: {XT_RAW_DIR: raw}
       - name: Unit tests (python, shard ${{ matrix.shard }} of 3)
         env: {SHARD: "${{ matrix.shard }}"}   # M904: the shard number is passed through env so the run script holds no expression (GitHub caps one expression at 21000 characters and the whole script counted as one)

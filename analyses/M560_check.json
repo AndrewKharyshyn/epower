@@ -2,16 +2,16 @@
  "milestone": "M560",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 0,
-  "extracted": 878,
+  "cacheHits": 948,
+  "extracted": 0,
   "noRaw": 0,
   "notCovered": 13
  },
  "knownAnswer": {
-  "nDrivesCovered": 865,
-  "nWindows": 980,
-  "storedNDrivesCovered": 865,
-  "storedNRestWindows": 980,
+  "nDrivesCovered": 935,
+  "nWindows": 1050,
+  "storedNDrivesCovered": 935,
+  "storedNRestWindows": 1050,
   "medianMagnitude": 1.0,
   "storedMedian": 1.0,
   "reproducesStored": true,
@@ -20,187 +20,169 @@
  "extractorSourceHash": "c93ba996f887a23c",
  "strata": {
   "fast": {
-   "nDrives": 183,
-   "nDays": 70,
-   "nWindows": 342,
+   "nDrives": 216,
+   "nDays": 82,
+   "nWindows": 412,
    "V0": {
-    "n": 342,
-    "nDays": 70,
-    "median": 1.0,
+    "n": 412,
+    "nDays": 82,
+    "median": 1.25,
     "p25": -0.5,
-    "p75": 3.0,
+    "p75": 3.06,
     "ci95": [
-     0.5,
+     0.75,
      1.5
     ],
-    "shareAbove1mV": 0.5,
-    "shareOnHalfMvLattice": 0.7895
+    "shareAbove1mV": 0.5267,
+    "shareOnHalfMvLattice": 0.8083
    },
    "V0_halfCategoriesStrict": null,
    "familyA_fixedWindows": {
     "V3": {
-     "n": 342,
-     "nDays": 70,
+     "n": 412,
+     "nDays": 82,
      "median": 1.5,
      "p25": 0.0,
-     "p75": 3.0,
+     "p75": 3.06,
      "ci95": [
-      1.0,
-      1.75
+      1.25,
+      2.0
      ],
-     "shareAbove1mV": 0.5322,
-     "shareOnHalfMvLattice": 0.8363,
+     "shareAbove1mV": 0.551,
+     "shareOnHalfMvLattice": 0.8519,
      "notRemeasurable": 0,
-     "differenceOfMediansMv": 0.5,
+     "differenceOfMediansMv": 0.25,
      "insideV0Interval": true
     },
     "V4": {
-     "n": 342,
-     "nDays": 70,
+     "n": 412,
+     "nDays": 82,
      "median": 1.5,
      "p25": 0.0,
-     "p75": 3.0,
+     "p75": 3.06,
      "ci95": [
-      1.0,
-      1.75
+      1.25,
+      2.0
      ],
-     "shareAbove1mV": 0.5322,
-     "shareOnHalfMvLattice": 0.8363,
+     "shareAbove1mV": 0.551,
+     "shareOnHalfMvLattice": 0.8519,
      "notRemeasurable": 0,
-     "differenceOfMediansMv": 0.5,
+     "differenceOfMediansMv": 0.25,
      "insideV0Interval": true
     },
     "V8": {
-     "n": 342,
-     "nDays": 70,
+     "n": 412,
+     "nDays": 82,
      "median": 2.0,
      "p25": 0.0,
-     "p75": 4.0,
+     "p75": 4.12,
      "ci95": [
       1.5,
-      2.0
+      2.5
      ],
-     "shareAbove1mV": 0.5497,
+     "shareAbove1mV": 0.5704,
      "shareOnHalfMvLattice": 1.0,
      "notRemeasurable": 0,
-     "differenceOfMediansMv": 1.0,
+     "differenceOfMediansMv": 0.75,
      "insideV0Interval": false,
-     "straddlingPairsExcluded": 33,
-     "differenceVsV0MaxAbsMedianMv": 1.0
+     "straddlingPairsExcluded": 35,
+     "differenceVsV0MaxAbsMedianMv": 0.75
     }
    },
    "trailingFill": {
     "windowsWithTrailingFill": 4,
-    "shareOfV0": 0.0117,
+    "shareOfV0": 0.0097,
     "V0WithoutThem": {
-     "n": 338,
-     "nDays": 69,
-     "median": 1.0,
+     "n": 408,
+     "nDays": 81,
+     "median": 1.25,
      "p25": -0.5,
-     "p75": 3.0,
+     "p75": 3.06,
      "ci95": [
-      0.5,
+      0.75,
       1.5
      ],
-     "shareAbove1mV": 0.5,
-     "shareOnHalfMvLattice": 0.7899
+     "shareAbove1mV": 0.527,
+     "shareOnHalfMvLattice": 0.8088
     },
     "note": "an onset or asymptote second lies after a channel's last real sample and is forward-filled (up to 3 s) past the end of that channel's data; a published-construction artefact of the 1 s grid"
    },
    "familyB_windowSet": {
     "V1_fillMM0": {
-     "n": 322,
-     "nDays": 68,
+     "n": 383,
+     "nDays": 79,
      "median": 1.0,
      "p25": -0.5,
-     "p75": 3.0,
+     "p75": 3.25,
      "ci95": [
-      0.5,
+      0.75,
       1.5
      ],
-     "shareAbove1mV": 0.4752,
-     "shareOnHalfMvLattice": 0.7733,
-     "added": 11,
-     "dropped": 31,
-     "keptShareOfV0": 0.9094,
-     "differenceOfMediansMv": 0.0,
+     "shareAbove1mV": 0.4987,
+     "shareOnHalfMvLattice": 0.7937,
+     "added": 14,
+     "dropped": 43,
+     "keptShareOfV0": 0.8956,
+     "differenceOfMediansMv": -0.25,
      "insideV0Interval": true
     },
     "V2_fillMM1": {
-     "n": 341,
-     "nDays": 70,
-     "median": 1.0,
+     "n": 411,
+     "nDays": 82,
+     "median": 1.25,
      "p25": -0.5,
-     "p75": 3.0,
+     "p75": 3.12,
      "ci95": [
-      0.5,
+      0.75,
       1.5
      ],
-     "shareAbove1mV": 0.478,
-     "shareOnHalfMvLattice": 0.7889,
+     "shareAbove1mV": 0.5012,
+     "shareOnHalfMvLattice": 0.8078,
      "added": 0,
      "dropped": 1,
-     "keptShareOfV0": 0.9971,
+     "keptShareOfV0": 0.9976,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V9a_fillI0": {
-     "n": 324,
-     "nDays": 68,
-     "median": 1.0,
+     "n": 386,
+     "nDays": 80,
+     "median": 1.25,
      "p25": -0.5,
-     "p75": 3.06,
+     "p75": 3.25,
      "ci95": [
-      0.5,
+      0.88,
       1.5
      ],
-     "shareAbove1mV": 0.4907,
-     "shareOnHalfMvLattice": 0.7778,
+     "shareAbove1mV": 0.513,
+     "shareOnHalfMvLattice": 0.7953,
      "added": 3,
-     "dropped": 21,
-     "keptShareOfV0": 0.9386,
+     "dropped": 29,
+     "keptShareOfV0": 0.9296,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V9b_fillI1": {
-     "n": 341,
-     "nDays": 70,
-     "median": 1.0,
+     "n": 411,
+     "nDays": 82,
+     "median": 1.25,
      "p25": -0.5,
-     "p75": 3.0,
+     "p75": 3.12,
      "ci95": [
-      0.5,
+      0.75,
       1.5
      ],
-     "shareAbove1mV": 0.478,
-     "shareOnHalfMvLattice": 0.7889,
+     "shareAbove1mV": 0.5012,
+     "shareOnHalfMvLattice": 0.8078,
      "added": 0,
      "dropped": 1,
-     "keptShareOfV0": 0.9971,
+     "keptShareOfV0": 0.9976,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true
     },
     "V6_freshOnly": {
-     "n": 242,
-     "nDays": 61,
-     "median": 0.88,
-     "p25": -0.5,
-     "p75": 3.0,
-     "ci95": [
-      0.5,
-      1.25
-     ],
-     "shareAbove1mV": 0.4793,
-     "shareOnHalfMvLattice": 0.781,
-     "added": 0,
-     "dropped": 100,
-     "keptShareOfV0": 0.7076,
-     "differenceOfMediansMv": -0.12,
-     "insideV0Interval": true
-    },
-    "V7_strictContiguity": {
-     "n": 340,
-     "nDays": 70,
+     "n": 287,
+     "nDays": 71,
      "median": 1.0,
      "p25": -0.5,
      "p75": 3.0,
@@ -208,25 +190,43 @@
       0.5,
       1.5
      ],
-     "shareAbove1mV": 0.5,
-     "shareOnHalfMvLattice": 0.7912,
+     "shareAbove1mV": 0.4948,
+     "shareOnHalfMvLattice": 0.8014,
+     "added": 0,
+     "dropped": 125,
+     "keptShareOfV0": 0.6966,
+     "differenceOfMediansMv": -0.25,
+     "insideV0Interval": true
+    },
+    "V7_strictContiguity": {
+     "n": 410,
+     "nDays": 82,
+     "median": 1.25,
+     "p25": -0.5,
+     "p75": 3.19,
+     "ci95": [
+      0.75,
+      1.5
+     ],
+     "shareAbove1mV": 0.5268,
+     "shareOnHalfMvLattice": 0.8098,
      "added": 0,
      "dropped": 2,
-     "keptShareOfV0": 0.9942,
+     "keptShareOfV0": 0.9951,
      "differenceOfMediansMv": 0.0,
      "insideV0Interval": true,
      "halfTimeCategoryCountsSeconds": {
-      "1": 72,
-      "0": 65,
-      "2": 23,
-      "none": 170,
+      "1": 86,
+      "0": 93,
+      "2": 27,
+      "none": 194,
       "3plus": 10
      }
     }
    },
    "placebo": {
-    "n": 170,
-    "nDays": 59,
+    "n": 210,
+    "nDays": 68,
     "median": 0.0,
     "p25": -1.0,
     "p75": 1.0,
@@ -234,9 +234,9 @@
      0.0,
      0.5
     ],
-    "shareAbove1mV": 0.2412,
-    "shareOnHalfMvLattice": 0.8824,
-    "v0InsidePlaceboIQR": true,
+    "shareAbove1mV": 0.2381,
+    "shareOnHalfMvLattice": 0.8905,
+    "v0InsidePlaceboIQR": false,
     "placeboMedianAtLeastV0": false
    },
    "resolution": {
@@ -473,8 +473,8 @@
   }
  },
  "pooledV0": {
-  "n": 980,
-  "nDays": 144,
+  "n": 1050,
+  "nDays": 156,
   "median": 1.0,
   "p25": -0.5,
   "p75": 3.0,
@@ -482,12 +482,12 @@
    1.0,
    1.5
   ],
-  "shareAbove1mV": 0.5265,
-  "shareOnHalfMvLattice": 0.9255,
+  "shareAbove1mV": 0.5352,
+  "shareOnHalfMvLattice": 0.9238,
   "storedInterval": [
    1.0,
    1.5
   ]
  },
- "rawListSha256": "97f06dd00851af564ab4476323dcae33212c4475dea1d55fef6be4e6d683182c"
+ "rawListSha256": "2efeaf7813753718afc8fefb90870719bb738e0d3d5ef01fbaca2ba172150d54"
 }

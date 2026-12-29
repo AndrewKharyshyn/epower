@@ -1,16 +1,16 @@
 {
  "milestone": "M936",
  "spec": "analyses/M936_spec.md Rev 2",
- "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
- "closureSha256": "ae74404e2a0c4cb07e1c7287ca7e6bc43878e1fed2e9e318407cb41f341b3d9c",
- "channelMapSha256": "f7afb68dd99e88f4ec74c182efaf2f7853f8d040fe9c41473ca2d96589fb9c3e",
- "m928ResultSha256": "15425f60a06beb6165b254e9a41efdf7e3ef5dc52982518bc1a411cd7fb7acd3",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "closureSha256": "e25945d37cd14827960185e85a010954dfbef62023e6924e36611f51ec2232fe",
+ "channelMapSha256": "d258353f45365bb78c20fd8d8e57b7a611d021e7920f10a240e8e25dc857e3aa",
+ "m928ResultSha256": "f3b5c698f6b5a032bcda5e9824da25f8c67df9c76ea1f2fb4c8b3f2a4c97a3f5",
  "extractorSourceHash": "760a79afaf5eb264",
  "partition": {
-  "nColdPE": 209,
+  "nColdPE": 259,
   "nA": 69,
   "nB": 69,
-  "nC": 71
+  "nC": 121
  },
  "cellLabels": {
   "A": "earlier files, primary fuel-rate column",
@@ -76,39 +76,39 @@
      "q75": 0.971
     },
     "nCadenceMissing": 0,
-    "outsideMedianAbsGapWh": 8.96,
-    "outsideSumAbsGapKWh": 0.195
+    "outsideMedianAbsGapWh": 8.93,
+    "outsideSumAbsGapKWh": 0.1944
    }
   },
   "C": {
-   "n": 71,
-   "nOutside": 26,
-   "nDays": 14,
-   "share": 0.3662,
+   "n": 121,
+   "nOutside": 36,
+   "nDays": 26,
+   "share": 0.29752,
    "support": "ci",
    "ci95": [
-    0.24241,
-    0.51786
+    0.19835,
+    0.41443
    ],
    "descriptives": {
-    "n": 71,
-    "nOutsideBeyondResolution": 26,
-    "nOutsideStrict": 27,
-    "nDays": 14,
+    "n": 121,
+    "nOutsideBeyondResolution": 36,
+    "nOutsideStrict": 38,
+    "nDays": 26,
     "firstDay": "2026-12-01",
-    "lastDay": "2026-12-14",
-    "medianKm": 2.1,
-    "shareUnder2Km": 0.4085,
-    "medianAmbientStartC": -1.0,
+    "lastDay": "2026-12-28",
+    "medianKm": 2.3,
+    "shareUnder2Km": 0.3884,
+    "medianAmbientStartC": 0.0,
     "nAmbientMissing": 0,
     "cadenceSampleS": {
      "q25": 0.932,
      "q50": 0.949,
-     "q75": 0.979
+     "q75": 0.978
     },
     "nCadenceMissing": 0,
-    "outsideMedianAbsGapWh": 9.15,
-    "outsideSumAbsGapKWh": 0.4841
+    "outsideMedianAbsGapWh": 9.29,
+    "outsideSumAbsGapKWh": 0.6709
    }
   },
   "AB": {
@@ -139,7 +139,7 @@
     },
     "nCadenceMissing": 0,
     "outsideMedianAbsGapWh": 4.54,
-    "outsideSumAbsGapKWh": 0.2358
+    "outsideSumAbsGapKWh": 0.2351
    }
   }
  },
@@ -147,28 +147,28 @@
   "tripLength": {
    "label": "under 2 km, 2 km and longer",
    "referenceMix": [
-    0.311,
-    0.689
+    0.32046,
+    0.67954
    ],
-   "nUsed": 209,
+   "nUsed": 259,
    "nMissingExcluded": 0
   },
   "startAmbient": {
    "label": "at or below the pooled cold-PE median start ambient (0.00 C), above",
    "referenceMix": [
-    0.61244,
-    0.38756
+    0.55985,
+    0.44015
    ],
-   "nUsed": 209,
+   "nUsed": 259,
    "nMissingExcluded": 0
   },
   "loggerCadence": {
    "label": "at or below the pooled cold-PE median I_sample_period_s (0.948 s), above",
    "referenceMix": [
-    0.51675,
-    0.48325
+    0.50965,
+    0.49035
    ],
-   "nUsed": 209,
+   "nUsed": 259,
    "nMissingExcluded": 0
   }
  },
@@ -196,55 +196,55 @@
    },
    "standardised": {
     "tripLength": {
-     "est": 0.00737,
+     "est": 0.00451,
      "ci95": [
-      -0.1273,
-      0.1799
+      -0.13209,
+      0.18048
      ],
-     "se": 0.0777,
-     "mde": 0.21755,
+     "se": 0.07894,
+     "mde": 0.22103,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 69,
      "nY": 69,
      "daysX": 18,
      "daysY": 11,
-     "shareX": 0.15456,
-     "shareY": 0.16193
+     "shareX": 0.15809,
+     "shareY": 0.1626
     },
     "startAmbient": {
-     "est": -0.0676,
+     "est": -0.06195,
      "ci95": [
-      -0.2522,
-      0.16256
+      -0.23936,
+      0.1508
      ],
-     "se": 0.10773,
-     "mde": 0.30165,
+     "se": 0.10152,
+     "mde": 0.28427,
      "nDrawsUsed": 3825,
      "estimable": true,
      "nX": 69,
      "nY": 69,
      "daysX": 18,
      "daysY": 11,
-     "shareX": 0.21874,
-     "shareY": 0.15114
+     "shareX": 0.20965,
+     "shareY": 0.1477
     },
     "loggerCadence": {
-     "est": 0.03339,
+     "est": 0.03402,
      "ci95": [
-      -0.1146,
-      0.18819
+      -0.1147,
+      0.19013
      ],
-     "se": 0.07594,
-     "mde": 0.21262,
+     "se": 0.07628,
+     "mde": 0.21359,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 69,
      "nY": 69,
      "daysX": 18,
      "daysY": 11,
-     "shareX": 0.13012,
-     "shareY": 0.16352
+     "shareX": 0.13036,
+     "shareY": 0.16437
     }
    },
    "support": "ci"
@@ -254,60 +254,73 @@
    "x": "B",
    "y": "C",
    "raw": {
-    "est": 0.20678,
+    "est": 0.1381,
     "ci95": [
-     0.00749,
-     0.39044
+     -0.0451,
+     0.29327
     ],
-    "se": 0.09621,
-    "mde": 0.26939,
+    "se": 0.08527,
+    "mde": 0.23877,
     "nDrawsUsed": 4000,
     "estimable": true,
     "nX": 69,
-    "nY": 71,
+    "nY": 121,
     "daysX": 11,
-    "daysY": 14,
+    "daysY": 26,
     "shareX": 0.15942,
-    "shareY": 0.3662
+    "shareY": 0.29752
    },
    "standardised": {
     "tripLength": {
-     "est": 0.16234,
+     "est": 0.1065,
      "ci95": [
-      -0.04177,
-      0.34186
+      -0.08205,
+      0.25614
      ],
-     "se": 0.09745,
-     "mde": 0.27286,
+     "se": 0.08567,
+     "mde": 0.23989,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 69,
-     "nY": 71,
+     "nY": 121,
      "daysX": 11,
-     "daysY": 14,
-     "shareX": 0.16193,
-     "shareY": 0.32427
+     "daysY": 26,
+     "shareX": 0.1626,
+     "shareY": 0.26911
     },
     "startAmbient": {
-     "estimable": false,
-     "reason": "a stratum holds fewer than 5 drives in a cell compared (cell B per stratum [51, 18], cell C [70, 1]): not estimable at this support"
+     "est": 0.11651,
+     "ci95": [
+      -0.04702,
+      0.27436
+     ],
+     "se": 0.08209,
+     "mde": 0.22985,
+     "nDrawsUsed": 3867,
+     "estimable": true,
+     "nX": 69,
+     "nY": 121,
+     "daysX": 11,
+     "daysY": 26,
+     "shareX": 0.1477,
+     "shareY": 0.26421
     },
     "loggerCadence": {
-     "est": 0.20561,
+     "est": 0.13275,
      "ci95": [
-      0.00868,
-      0.40106
+      -0.04428,
+      0.29157
      ],
-     "se": 0.09936,
-     "mde": 0.27821,
+     "se": 0.08528,
+     "mde": 0.23878,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 69,
-     "nY": 71,
+     "nY": 121,
      "daysX": 11,
-     "daysY": 14,
-     "shareX": 0.16352,
-     "shareY": 0.36912
+     "daysY": 26,
+     "shareX": 0.16437,
+     "shareY": 0.29712
     }
    },
    "dropSharedDay": {
@@ -315,21 +328,21 @@
      "2026-12-01"
     ],
     "result": {
-     "est": 0.2556,
+     "est": 0.18131,
      "ci95": [
-      0.09434,
-      0.43421
+      0.0389,
+      0.31874
      ],
-     "se": 0.08796,
-     "mde": 0.2463,
+     "se": 0.07068,
+     "mde": 0.19791,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 66,
-     "nY": 69,
+     "nY": 119,
      "daysX": 10,
-     "daysY": 13,
+     "daysY": 25,
      "shareX": 0.12121,
-     "shareY": 0.37681
+     "shareY": 0.30252
     }
    },
    "support": "ci"
@@ -339,82 +352,92 @@
    "x": "AB",
    "y": "C",
    "raw": {
-    "est": 0.22127,
+    "est": 0.15259,
     "ci95": [
-     0.07221,
-     0.39333
+     0.01935,
+     0.28522
     ],
-    "se": 0.08253,
-    "mde": 0.23108,
+    "se": 0.06693,
+    "mde": 0.1874,
     "nDrawsUsed": 4000,
     "estimable": true,
     "nX": 138,
-    "nY": 71,
+    "nY": 121,
     "daysX": 29,
-    "daysY": 14,
+    "daysY": 26,
     "shareX": 0.14493,
-    "shareY": 0.3662
+    "shareY": 0.29752
    },
    "standardised": {
     "tripLength": {
-     "est": 0.16845,
+     "est": 0.11123,
      "ci95": [
-      0.02372,
-      0.32603
+      -0.01606,
+      0.23592
      ],
-     "se": 0.07845,
-     "mde": 0.21967,
+     "se": 0.06258,
+     "mde": 0.17523,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 138,
-     "nY": 71,
+     "nY": 121,
      "daysX": 29,
-     "daysY": 14,
-     "shareX": 0.15582,
-     "shareY": 0.32427
+     "daysY": 26,
+     "shareX": 0.15788,
+     "shareY": 0.26911
     },
     "startAmbient": {
-     "estimable": false,
-     "reason": "a stratum holds fewer than 5 drives in a cell compared (cell AB per stratum [58, 80], cell C [70, 1]): not estimable at this support"
-    },
-    "loggerCadence": {
-     "est": 0.22328,
+     "est": 0.10852,
      "ci95": [
-      0.07122,
-      0.40959
+      -0.0362,
+      0.2392
      ],
-     "se": 0.08631,
-     "mde": 0.24166,
+     "se": 0.06983,
+     "mde": 0.19551,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 138,
-     "nY": 71,
+     "nY": 121,
      "daysX": 29,
-     "daysY": 14,
-     "shareX": 0.14585,
-     "shareY": 0.36912
+     "daysY": 26,
+     "shareX": 0.1557,
+     "shareY": 0.26421
+    },
+    "loggerCadence": {
+     "est": 0.15074,
+     "ci95": [
+      0.01948,
+      0.28505
+     ],
+     "se": 0.06704,
+     "mde": 0.18772,
+     "nDrawsUsed": 4000,
+     "estimable": true,
+     "nX": 138,
+     "nY": 121,
+     "daysX": 29,
+     "daysY": 26,
+     "shareX": 0.14638,
+     "shareY": 0.29712
     }
    },
    "support": "ci"
   }
  },
  "verdict": {
-  "rule": "1",
+  "rule": "4",
   "label": "Exploratory and outcome-informed: the cells were fixed after the per-cell outside counts were seen.",
   "sentences": [
-   "Exploratory, outcome-informed: in the cold cohort the share of drives outside the feasible allocation interval (beyond file rounding) is higher in the later set (C: 71 drives, 14 days) than in the earlier alias-only files (B: 69 drives, 11 days): +0.207 [0.007, 0.390]; the interval bound nearest 0 is close to 0; not robust to the trip-length adjustment (its interval includes 0); the start-ambient adjustment is not estimable at this support. A date contrast within one family: date, temperature and trip length move together; not attributed to the channel family and not labelled a batch effect.",
-   "No difference between the earlier alias-only and earlier primary files is established (+0.029 [-0.118, 0.188]; smallest separable difference 0.213); not established is not no difference."
+   "No difference between the earlier alias-only and earlier primary files is established (+0.029 [-0.118, 0.188]; smallest separable difference 0.213); not established is not no difference.",
+   "No difference between the later set and the earlier alias-only files is established (+0.138 [-0.045, 0.293]; smallest separable difference 0.239); not established is not no difference."
   ],
   "ladderParts": [
-   "the share outside the feasible allocation interval is higher in the later set than in the earlier alias-only files (a date contrast within one family)",
-   "no difference between the earlier alias-only and primary files is established"
+   "no contrast is supported at this support; \"not established\" is not \"no difference\""
   ],
-  "robustnessNotes": [
-   "K2: not robust to the tripLength adjustment (the standardised interval includes 0)"
-  ],
+  "robustnessNotes": [],
   "minimumDetectableDifference": {
    "K1": 0.21284,
-   "K2": 0.26939
+   "K2": 0.23877
   },
   "mdeDefinition": "2.8 x bootstrap standard error (normal approximation, 80 % power, two-sided 5 %)",
   "notEstablishedIsNotNoDifference": true
@@ -427,7 +450,7 @@
  },
  "limits": [
   "the fuel-rate channel family changes with the date (alias-only files run continuously from 2026-11-21), so family and date are not separable by this comparison",
-  "the cells are post hoc and outcome-informed; cold support is 11 to 18 days per cell",
+  "the cells are post hoc and outcome-informed; cold support is 11 to 26 days per cell",
   "unadjusted 95 % intervals over three contrasts; the interval bound nearest 0 of a contrast moves with the bootstrap stream (an independent reproduction gave a different value of the same sign)",
   "E_gen is reconstructed from the app-calculated fuel rate",
   "descriptive: not a cause, not labelled a batch effect and not an article figure"

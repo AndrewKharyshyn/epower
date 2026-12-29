@@ -2,15 +2,15 @@
  "milestone": "M553",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 878,
+  "cacheHits": 948,
   "extracted": 0,
   "noRaw": 0,
   "notOk": 14
  },
  "knownAnswer": {
   "n": {
-   "closure": 864,
-   "bounds": 864
+   "closure": 934,
+   "bounds": 934
   },
   "misses": {
    "closure": 0,
@@ -23,115 +23,123 @@
  },
  "extractorSourceHash": "4b212fbcb51020d9",
  "populations": {
-  "withPairs": 864,
+  "withPairs": 934,
   "excludedNullOrAnomaly": 0,
   "notCanonicalClean": 2,
   "noReportedSocOrThroughput": 0,
-  "eligible": 862,
+  "eligible": 932,
   "notOk": 14
  },
  "strata": {
   "fast": {
-   "nDrives": 432,
-   "nDays": 79,
+   "nDrives": 501,
+   "nDays": 92,
    "populationNote": "canonical-clean drives without energy_null_reason or sign ANOMALY with reported SoC and a pair stream",
    "referenceFree": {
     "netChargeExcursionAhUpper": {
      "p50": {
-      "value": 0.941,
+      "value": 0.938,
       "ci95": [
-       0.893,
+       0.897,
        0.998
       ],
-      "nDrives": 432,
-      "nDays": 79,
+      "nDrives": 501,
+      "nDays": 92,
       "degenerateReplicateShare": 0.0
      },
      "p90": {
-      "value": 1.568,
+      "value": 1.578,
       "ci95": [
-       1.482,
-       1.619
+       1.513,
+       1.634
       ],
-      "nDrives": 432,
-      "nDays": 79,
+      "nDrives": 501,
+      "nDays": 92,
       "degenerateReplicateShare": 0.0
      },
      "p95": {
-      "value": 1.665,
+      "value": 1.691,
       "ci95": [
-       1.616,
-       1.715
+       1.635,
+       1.774
       ],
-      "nDrives": 432,
-      "nDays": 79,
+      "nDrives": 501,
+      "nDays": 92,
       "degenerateReplicateShare": 0.0
      },
      "p99": {
-      "value": 1.831,
-      "ci95": null,
-      "nDrives": 432,
-      "nDays": 79
+      "value": 1.852,
+      "ci95": [
+       1.791,
+       1.921
+      ],
+      "nDrives": 501,
+      "nDays": 92,
+      "degenerateReplicateShare": 0.0
      }
     },
     "netChargeExcursionAhLower": {
-     "p50": 0.9386,
-     "p95": 1.6604
+     "p50": 0.9366,
+     "p95": 1.6784
     },
     "reportedSocExcursionPoints": {
      "p50": {
       "value": 19.0,
       "ci95": [
        18.0,
-       20.5
+       20.25
       ],
-      "nDrives": 432,
-      "nDays": 79,
+      "nDrives": 501,
+      "nDays": 92,
       "degenerateReplicateShare": 0.0
      },
      "p90": {
-      "value": 31.0,
+      "value": 31.5,
       "ci95": [
-       30.0,
-       32.5
+       30.5,
+       33.0
       ],
-      "nDrives": 432,
-      "nDays": 79,
+      "nDrives": 501,
+      "nDays": 92,
       "degenerateReplicateShare": 0.0
      },
      "p95": {
-      "value": 33.5,
+      "value": 34.5,
       "ci95": [
-       32.249,
-       35.0
+       33.0,
+       35.5
       ],
-      "nDrives": 432,
-      "nDays": 79,
+      "nDrives": 501,
+      "nDays": 92,
       "degenerateReplicateShare": 0.0
      },
      "p99": {
-      "value": 37.69,
-      "ci95": null,
-      "nDrives": 432,
-      "nDays": 79
+      "value": 38.0,
+      "ci95": [
+       37.0,
+       40.051
+      ],
+      "nDrives": 501,
+      "nDays": 92,
+      "degenerateReplicateShare": 0.0
      }
     },
     "socExcursionShareOfObservedRange": {
-     "p50": 0.4612,
-     "p90": 0.7525,
-     "p95": 0.8132
+     "p50": 0.4578,
+     "p90": 0.759,
+     "p95": 0.8313
     },
     "observedSocRange": {
-     "widthPoints": 41.195,
-     "lowP0_5": 43.153,
-     "highP99_5": 84.348,
+     "widthPoints": 41.5,
+     "lowP0_5": 43.0,
+     "highP99_5": 84.5,
      "label": "observed range, not a BMS limit"
     },
     "ahTwinOverRatedLead": {
      "leadAh": 5.0,
      "label": "lead, not adopted",
-     "p50": 0.1882,
-     "p95": 0.3329
+     "p50": 0.1875,
+     "p95": 0.3381
     },
     "upperOverLowerBracket": {
      "p50": 1.0,
@@ -149,56 +157,60 @@
      "verified": false,
      "shareUpper": {
       "p50": {
-       "value": 0.23,
+       "value": 0.229,
        "ci95": [
         0.221,
-        0.25
+        0.249
        ],
-       "nDrives": 432,
-       "nDays": 79,
+       "nDrives": 501,
+       "nDays": 92,
        "degenerateReplicateShare": 0.0
       },
       "p90": {
-       "value": 0.399,
+       "value": 0.407,
        "ci95": [
-        0.379,
-        0.414
+        0.39,
+        0.425
        ],
-       "nDrives": 432,
-       "nDays": 79,
+       "nDrives": 501,
+       "nDays": 92,
        "degenerateReplicateShare": 0.0
       },
       "p95": {
-       "value": 0.431,
+       "value": 0.442,
        "ci95": [
-        0.412,
-        0.442
+        0.425,
+        0.466
        ],
-       "nDrives": 432,
-       "nDays": 79,
+       "nDrives": 501,
+       "nDays": 92,
        "degenerateReplicateShare": 0.0
       },
       "p99": {
-       "value": 0.471,
-       "ci95": null,
-       "nDrives": 432,
-       "nDays": 79
+       "value": 0.561,
+       "ci95": [
+        0.466,
+        0.631
+       ],
+       "nDrives": 501,
+       "nDays": 92,
+       "degenerateReplicateShare": 0.0
       }
      },
      "drivesWithShareAtLeast0.25": {
-      "share": 0.4468,
-      "n": 193,
+      "share": 0.4491,
+      "n": 225,
       "ci95": [
-       0.3972,
-       0.4987
+       0.404,
+       0.4955
       ]
      },
      "drivesWithShareAtLeast0.5": {
-      "share": 0.0046,
-      "n": 2,
+      "share": 0.014,
+      "n": 7,
       "ci95": [
-       0.0,
-       0.012
+       0.0022,
+       0.0297
       ]
      },
      "drivesWithShareAtLeast1.0": {
@@ -211,7 +223,7 @@
      },
      "shareLowerBracket": {
       "p50": 0.2288,
-      "p95": 0.428
+      "p95": 0.4342
      }
     },
     "2.1": {
@@ -224,43 +236,47 @@
         0.158,
         0.178
        ],
-       "nDrives": 432,
-       "nDays": 79,
+       "nDrives": 501,
+       "nDays": 92,
        "degenerateReplicateShare": 0.0
       },
       "p90": {
-       "value": 0.285,
+       "value": 0.291,
        "ci95": [
-        0.27,
-        0.296
+        0.278,
+        0.303
        ],
-       "nDrives": 432,
-       "nDays": 79,
+       "nDrives": 501,
+       "nDays": 92,
        "degenerateReplicateShare": 0.0
       },
       "p95": {
-       "value": 0.308,
+       "value": 0.316,
        "ci95": [
-        0.294,
-        0.316
+        0.304,
+        0.333
        ],
-       "nDrives": 432,
-       "nDays": 79,
+       "nDrives": 501,
+       "nDays": 92,
        "degenerateReplicateShare": 0.0
       },
       "p99": {
-       "value": 0.336,
-       "ci95": null,
-       "nDrives": 432,
-       "nDays": 79
+       "value": 0.401,
+       "ci95": [
+        0.333,
+        0.451
+       ],
+       "nDrives": 501,
+       "nDays": 92,
+       "degenerateReplicateShare": 0.0
       }
      },
      "drivesWithShareAtLeast0.25": {
-      "share": 0.1736,
-      "n": 75,
+      "share": 0.1816,
+      "n": 91,
       "ci95": [
-       0.1411,
-       0.2081
+       0.1502,
+       0.2179
       ]
      },
      "drivesWithShareAtLeast0.5": {
@@ -281,7 +297,7 @@
      },
      "shareLowerBracket": {
       "p50": 0.1634,
-      "p95": 0.3057
+      "p95": 0.3101
      }
     },
     "3.0": {
@@ -294,43 +310,47 @@
         0.11,
         0.125
        ],
-       "nDrives": 432,
-       "nDays": 79,
+       "nDrives": 501,
+       "nDays": 92,
        "degenerateReplicateShare": 0.0
       },
       "p90": {
-       "value": 0.199,
+       "value": 0.203,
        "ci95": [
-        0.189,
-        0.207
+        0.195,
+        0.212
        ],
-       "nDrives": 432,
-       "nDays": 79,
+       "nDrives": 501,
+       "nDays": 92,
        "degenerateReplicateShare": 0.0
       },
       "p95": {
-       "value": 0.215,
+       "value": 0.221,
        "ci95": [
-        0.206,
-        0.221
+        0.212,
+        0.233
        ],
-       "nDrives": 432,
-       "nDays": 79,
+       "nDrives": 501,
+       "nDays": 92,
        "degenerateReplicateShare": 0.0
       },
       "p99": {
-       "value": 0.236,
-       "ci95": null,
-       "nDrives": 432,
-       "nDays": 79
+       "value": 0.28,
+       "ci95": [
+        0.233,
+        0.316
+       ],
+       "nDrives": 501,
+       "nDays": 92,
+       "degenerateReplicateShare": 0.0
       }
      },
      "drivesWithShareAtLeast0.25": {
-      "share": 0.0046,
-      "n": 2,
+      "share": 0.014,
+      "n": 7,
       "ci95": [
-       0.0,
-       0.012
+       0.0022,
+       0.0297
       ]
      },
      "drivesWithShareAtLeast0.5": {
@@ -351,22 +371,22 @@
      },
      "shareLowerBracket": {
       "p50": 0.1144,
-      "p95": 0.214
+      "p95": 0.2171
      }
     }
    },
    "throughputOverExcursion": {
     "definition": "R = gross_throughput_kwh / terminal-energy excursion (upper bracket); CAP-free",
-    "median": 2.493,
+    "median": 2.449,
     "ci95": [
-     2.316,
-     2.837
+     2.268,
+     2.65
     ],
-    "p5": 1.305,
-    "nDrives": 432,
-    "nDays": 79,
+    "p5": 1.278,
+    "nDrives": 501,
+    "nDays": 92,
     "excludedZeroExcursion": 0,
-    "medianLowerBracket": 2.516,
+    "medianLowerBracket": 2.453,
     "verdictAtCap1.5": "consistent with buffer use",
     "verdictAtCap2.1": "consistent with buffer use",
     "rule": "consistent with buffer use iff lower 95 % bound of median R > 2.0 AND share of drives with share >= 1.0 <= 0.05; otherwise not supported"
@@ -375,40 +395,40 @@
     "spearman": 0.985,
     "partialOnDuration": 0.978,
     "spearmanWithDuration": {
-     "ah": 0.548
+     "ah": 0.566
     }
    },
    "durationSubsets": {
     "atLeast600s": {
-     "nDrives": 193,
-     "medianR": 5.138,
+     "nDrives": 220,
+     "medianR": 5.113,
      "shareAtLeast1At2p1": 0.0
     },
     "atLeast1800s": {
-     "nDrives": 55,
-     "medianR": 11.947,
+     "nDrives": 64,
+     "medianR": 12.395,
      "shareAtLeast1At2p1": 0.0
     }
    },
    "offsetSensitivity": {
     "removedOffset": {
-     "p95KwhExcursion": 0.6211,
+     "p95KwhExcursion": 0.6317,
      "classificationFlips": 0,
      "shareAtLeast1At2p1": 0.0,
      "shareAtLeast1At1p5": 0.0
     },
     "removedOffset2p": {
-     "p95KwhExcursion": 0.6211,
+     "p95KwhExcursion": 0.6312,
      "classificationFlips": 0,
      "shareAtLeast1At2p1": 0.0,
      "shareAtLeast1At1p5": 0.0
     },
-    "primaryP95KwhExcursion": 0.6463,
+    "primaryP95KwhExcursion": 0.6629,
     "classificationFlipDrives": []
    },
    "perDrive": {
     "definition": "per drive, master row order: kwhUpper = terminal-energy excursion of the net trace, upper bracket (sum of segment excursions); kwhLower = largest single segment; gross = gross_throughput_kwh; all kWh, estimated, 6 decimals; day = index into days",
-    "n": 432,
+    "n": 501,
     "days": [
      "2026-08-14",
      "2026-08-16",
@@ -488,7 +508,20 @@
      "2026-12-11",
      "2026-12-12",
      "2026-12-13",
-     "2026-12-14"
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18",
+     "2026-12-19",
+     "2026-12-20",
+     "2026-12-21",
+     "2026-12-22",
+     "2026-12-23",
+     "2026-12-24",
+     "2026-12-26",
+     "2026-12-27",
+     "2026-12-28"
     ],
     "day": [
      0,
@@ -922,7 +955,76 @@
      77,
      77,
      78,
-     78
+     78,
+     79,
+     79,
+     79,
+     79,
+     79,
+     79,
+     80,
+     80,
+     81,
+     81,
+     81,
+     81,
+     81,
+     81,
+     82,
+     82,
+     82,
+     82,
+     83,
+     83,
+     83,
+     83,
+     83,
+     83,
+     83,
+     83,
+     83,
+     83,
+     83,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     85,
+     85,
+     85,
+     85,
+     85,
+     85,
+     85,
+     86,
+     86,
+     86,
+     86,
+     86,
+     86,
+     86,
+     86,
+     87,
+     87,
+     88,
+     88,
+     88,
+     88,
+     89,
+     89,
+     89,
+     89,
+     89,
+     90,
+     90,
+     90,
+     90,
+     90,
+     91,
+     91
     ],
     "kwhUpper": [
      0.197549,
@@ -1356,7 +1458,76 @@
      0.447013,
      0.584408,
      0.199017,
-     0.219644
+     0.219644,
+     0.321009,
+     0.194375,
+     0.559044,
+     0.09849,
+     0.225451,
+     0.462488,
+     0.183294,
+     0.306656,
+     0.288546,
+     0.186152,
+     0.51903,
+     0.239435,
+     0.429861,
+     0.395799,
+     0.205572,
+     0.235344,
+     0.072324,
+     0.628551,
+     0.457697,
+     0.211373,
+     0.105434,
+     0.131241,
+     0.149214,
+     0.671458,
+     0.339784,
+     0.503375,
+     0.311493,
+     0.499658,
+     0.440199,
+     0.40071,
+     0.303909,
+     0.44744,
+     0.355056,
+     0.357942,
+     0.598907,
+     0.269634,
+     0.637672,
+     0.073415,
+     0.471851,
+     0.332392,
+     0.193368,
+     0.505957,
+     0.3398,
+     0.664463,
+     0.27622,
+     0.512442,
+     0.258439,
+     0.532115,
+     0.327832,
+     0.236071,
+     0.460751,
+     1.046656,
+     0.878308,
+     0.699256,
+     0.229321,
+     0.105664,
+     0.49162,
+     0.723571,
+     0.16279,
+     0.133028,
+     0.187736,
+     0.284013,
+     1.015493,
+     0.719786,
+     0.914446,
+     0.334393,
+     0.408645,
+     0.726455,
+     0.911851
     ],
     "kwhLower": [
      0.197549,
@@ -1790,7 +1961,76 @@
      0.447013,
      0.584408,
      0.199017,
-     0.219644
+     0.219644,
+     0.321009,
+     0.194375,
+     0.559044,
+     0.09849,
+     0.225451,
+     0.462488,
+     0.183294,
+     0.306656,
+     0.288546,
+     0.186152,
+     0.51903,
+     0.239435,
+     0.429861,
+     0.395799,
+     0.205572,
+     0.235344,
+     0.072324,
+     0.628551,
+     0.457697,
+     0.211373,
+     0.105434,
+     0.131241,
+     0.149214,
+     0.671458,
+     0.339784,
+     0.503375,
+     0.311493,
+     0.499658,
+     0.440199,
+     0.40071,
+     0.303909,
+     0.44744,
+     0.355056,
+     0.357942,
+     0.598907,
+     0.269634,
+     0.637672,
+     0.073415,
+     0.471851,
+     0.332392,
+     0.193368,
+     0.505957,
+     0.3398,
+     0.664463,
+     0.27622,
+     0.512442,
+     0.258439,
+     0.532115,
+     0.327832,
+     0.236071,
+     0.460751,
+     1.046656,
+     0.441757,
+     0.699256,
+     0.229321,
+     0.105664,
+     0.49162,
+     0.723571,
+     0.16279,
+     0.133028,
+     0.187736,
+     0.284013,
+     1.015493,
+     0.719786,
+     0.91421,
+     0.334393,
+     0.408645,
+     0.726455,
+     0.716247
     ],
     "gross": [
      0.2959,
@@ -2224,7 +2464,76 @@
      4.0546,
      0.9134,
      0.4678,
-     0.4412
+     0.4412,
+     0.6658,
+     0.2345,
+     0.9174,
+     0.1081,
+     0.2689,
+     0.7388,
+     0.4507,
+     0.6339,
+     0.5839,
+     0.2293,
+     0.7605,
+     0.5192,
+     2.0986,
+     2.0806,
+     0.3951,
+     0.3506,
+     0.1017,
+     1.0715,
+     1.0198,
+     0.4401,
+     0.1478,
+     0.1894,
+     0.1915,
+     0.7645,
+     0.9535,
+     1.5094,
+     0.5404,
+     2.8347,
+     2.3348,
+     1.1245,
+     0.6973,
+     1.5201,
+     1.7968,
+     0.7649,
+     0.9625,
+     3.553,
+     1.0444,
+     0.3541,
+     1.1706,
+     0.6065,
+     0.248,
+     0.7762,
+     1.4447,
+     1.0498,
+     1.4306,
+     1.0836,
+     0.331,
+     0.9585,
+     1.0059,
+     0.3061,
+     0.6067,
+     26.6992,
+     9.0574,
+     1.0514,
+     0.7959,
+     0.1459,
+     0.9356,
+     1.3034,
+     0.254,
+     0.1864,
+     0.2847,
+     0.7134,
+     24.6728,
+     20.7754,
+     17.858,
+     1.2265,
+     1.5074,
+     3.2294,
+     21.5364
     ],
     "durationS": [
      234.0,
@@ -2658,7 +2967,76 @@
      1667.7,
      618.2,
      709.9,
-     384.8
+     384.8,
+     480.4,
+     285.8,
+     575.0,
+     119.0,
+     193.5,
+     559.3,
+     766.7,
+     540.6,
+     419.6,
+     254.3,
+     453.5,
+     424.7,
+     1718.6,
+     1245.5,
+     244.8,
+     310.0,
+     117.9,
+     741.3,
+     600.7,
+     188.3,
+     86.7,
+     176.0,
+     216.4,
+     486.9,
+     597.2,
+     1292.3,
+     363.0,
+     1119.6,
+     935.0,
+     947.2,
+     399.5,
+     1882.7,
+     722.8,
+     359.1,
+     483.7,
+     1873.2,
+     490.6,
+     558.0,
+     517.4,
+     328.4,
+     234.5,
+     358.4,
+     1177.3,
+     736.5,
+     1334.2,
+     464.8,
+     236.7,
+     594.2,
+     515.2,
+     259.3,
+     284.9,
+     10129.3,
+     3390.2,
+     1132.5,
+     1810.6,
+     174.4,
+     501.5,
+     1093.9,
+     157.6,
+     164.3,
+     166.8,
+     497.7,
+     9005.6,
+     10594.3,
+     7963.7,
+     669.8,
+     692.3,
+     1593.1,
+     8808.0
     ],
     "gapShare": [
      0.0,
@@ -3092,61 +3470,130 @@
      0.0,
      0.0,
      0.0,
-     0.0
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0054,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0008,
+     0.0,
+     0.0,
+     0.0,
+     0.0039
     ],
-    "nLowerBelowUpper": 8,
-    "nRangeDrawn": 2,
-    "shareRAtMost1p05": 0.0046,
-    "shareRBelow2": 0.3218,
+    "nLowerBelowUpper": 11,
+    "nRangeDrawn": 4,
+    "shareRAtMost1p05": 0.004,
+    "shareRBelow2": 0.3433,
     "reproducesMedianR": true
    }
   },
   "slow": {
-   "nDrives": 430,
-   "nDays": 94,
+   "nDrives": 431,
+   "nDays": 95,
    "populationNote": "canonical-clean drives without energy_null_reason or sign ANOMALY with reported SoC and a pair stream",
    "referenceFree": {
     "netChargeExcursionAhUpper": {
      "p50": {
-      "value": 0.936,
+      "value": 0.935,
       "ci95": [
-       0.882,
-       1.006
+       0.879,
+       1.003
       ],
-      "nDrives": 430,
-      "nDays": 94,
+      "nDrives": 431,
+      "nDays": 95,
       "degenerateReplicateShare": 0.0
      },
      "p90": {
       "value": 1.671,
       "ci95": [
        1.571,
-       1.824
+       1.802
       ],
-      "nDrives": 430,
-      "nDays": 94,
+      "nDrives": 431,
+      "nDays": 95,
       "degenerateReplicateShare": 0.0
      },
      "p95": {
-      "value": 2.009,
+      "value": 2.007,
       "ci95": [
-       1.79,
+       1.789,
        2.266
       ],
-      "nDrives": 430,
-      "nDays": 94,
+      "nDrives": 431,
+      "nDays": 95,
       "degenerateReplicateShare": 0.0
      },
      "p99": {
-      "value": 3.02,
+      "value": 3.018,
       "ci95": null,
-      "nDrives": 430,
-      "nDays": 94
+      "nDrives": 431,
+      "nDays": 95
      }
     },
     "netChargeExcursionAhLower": {
-     "p50": 0.8956,
-     "p95": 1.6218
+     "p50": 0.8944,
+     "p95": 1.6216
     },
     "reportedSocExcursionPoints": {
      "p50": {
@@ -3155,61 +3602,61 @@
        18.0,
        20.0
       ],
-      "nDrives": 430,
-      "nDays": 94,
+      "nDrives": 431,
+      "nDays": 95,
       "degenerateReplicateShare": 0.0
      },
      "p90": {
-      "value": 30.05,
+      "value": 30.0,
       "ci95": [
-       29.45,
-       31.701
+       29.5,
+       31.95
       ],
-      "nDrives": 430,
-      "nDays": 94,
+      "nDrives": 431,
+      "nDays": 95,
       "degenerateReplicateShare": 0.0
      },
      "p95": {
-      "value": 32.775,
+      "value": 32.75,
       "ci95": [
-       31.549,
+       31.524,
        34.5
       ],
-      "nDrives": 430,
-      "nDays": 94,
+      "nDrives": 431,
+      "nDays": 95,
       "degenerateReplicateShare": 0.0
      },
      "p99": {
-      "value": 36.855,
+      "value": 36.85,
       "ci95": null,
-      "nDrives": 430,
-      "nDays": 94
+      "nDrives": 431,
+      "nDays": 95
      }
     },
     "socExcursionShareOfObservedRange": {
-     "p50": 0.4612,
-     "p90": 0.7295,
-     "p95": 0.7956
+     "p50": 0.4578,
+     "p90": 0.7229,
+     "p95": 0.7892
     },
     "observedSocRange": {
-     "widthPoints": 41.195,
-     "lowP0_5": 43.153,
-     "highP99_5": 84.348,
+     "widthPoints": 41.5,
+     "lowP0_5": 43.0,
+     "highP99_5": 84.5,
      "label": "observed range, not a BMS limit"
     },
     "ahTwinOverRatedLead": {
      "leadAh": 5.0,
      "label": "lead, not adopted",
-     "p50": 0.1873,
-     "p95": 0.4017
+     "p50": 0.187,
+     "p95": 0.4013
     },
     "upperOverLowerBracket": {
      "p50": 1.0,
-     "p95": 1.796
+     "p95": 1.795
     },
     "gapShare": {
      "p50": 0.0,
-     "p95": 0.1125,
+     "p95": 0.1122,
      "drivesOver10Pct": 24
     }
    },
@@ -3224,8 +3671,8 @@
         0.216,
         0.248
        ],
-       "nDrives": 430,
-       "nDays": 94,
+       "nDrives": 431,
+       "nDays": 95,
        "degenerateReplicateShare": 0.0
       },
       "p90": {
@@ -3234,54 +3681,54 @@
         0.406,
         0.509
        ],
-       "nDrives": 430,
-       "nDays": 94,
+       "nDrives": 431,
+       "nDays": 95,
        "degenerateReplicateShare": 0.0
       },
       "p95": {
        "value": 0.552,
        "ci95": [
-        0.501,
+        0.502,
         0.594
        ],
-       "nDrives": 430,
-       "nDays": 94,
+       "nDrives": 431,
+       "nDays": 95,
        "degenerateReplicateShare": 0.0
       },
       "p99": {
-       "value": 0.759,
+       "value": 0.758,
        "ci95": null,
-       "nDrives": 430,
-       "nDays": 94
+       "nDrives": 431,
+       "nDays": 95
       }
      },
      "drivesWithShareAtLeast0.25": {
-      "share": 0.4372,
+      "share": 0.4362,
       "n": 188,
       "ci95": [
-       0.3808,
-       0.4965
+       0.3785,
+       0.4962
       ]
      },
      "drivesWithShareAtLeast0.5": {
-      "share": 0.0791,
+      "share": 0.0789,
       "n": 34,
       "ci95": [
-       0.0528,
-       0.1089
+       0.0532,
+       0.1082
       ]
      },
      "drivesWithShareAtLeast1.0": {
-      "share": 0.0047,
+      "share": 0.0046,
       "n": 2,
       "ci95": [
        0.0,
-       0.0119
+       0.0121
       ]
      },
      "shareLowerBracket": {
-      "p50": 0.2233,
-      "p95": 0.4486
+      "p50": 0.2227,
+      "p95": 0.4485
      }
     },
     "2.1": {
@@ -3294,8 +3741,8 @@
         0.154,
         0.177
        ],
-       "nDrives": 430,
-       "nDays": 94,
+       "nDrives": 431,
+       "nDays": 95,
        "degenerateReplicateShare": 0.0
       },
       "p90": {
@@ -3304,8 +3751,8 @@
         0.29,
         0.363
        ],
-       "nDrives": 430,
-       "nDays": 94,
+       "nDrives": 431,
+       "nDays": 95,
        "degenerateReplicateShare": 0.0
       },
       "p95": {
@@ -3314,31 +3761,31 @@
         0.358,
         0.424
        ],
-       "nDrives": 430,
-       "nDays": 94,
+       "nDrives": 431,
+       "nDays": 95,
        "degenerateReplicateShare": 0.0
       },
       "p99": {
        "value": 0.542,
        "ci95": null,
-       "nDrives": 430,
-       "nDays": 94
+       "nDrives": 431,
+       "nDays": 95
       }
      },
      "drivesWithShareAtLeast0.25": {
-      "share": 0.2419,
+      "share": 0.2413,
       "n": 104,
       "ci95": [
-       0.1906,
-       0.2963
+       0.1918,
+       0.2957
       ]
      },
      "drivesWithShareAtLeast0.5": {
-      "share": 0.0163,
+      "share": 0.0162,
       "n": 7,
       "ci95": [
-       0.0057,
-       0.0293
+       0.0051,
+       0.0294
       ]
      },
      "drivesWithShareAtLeast1.0": {
@@ -3350,7 +3797,7 @@
       ]
      },
      "shareLowerBracket": {
-      "p50": 0.1595,
+      "p50": 0.1591,
       "p95": 0.3204
      }
     },
@@ -3364,18 +3811,18 @@
         0.108,
         0.124
        ],
-       "nDrives": 430,
-       "nDays": 94,
+       "nDrives": 431,
+       "nDays": 95,
        "degenerateReplicateShare": 0.0
       },
       "p90": {
-       "value": 0.227,
+       "value": 0.226,
        "ci95": [
         0.203,
         0.254
        ],
-       "nDrives": 430,
-       "nDays": 94,
+       "nDrives": 431,
+       "nDays": 95,
        "degenerateReplicateShare": 0.0
       },
       "p95": {
@@ -3384,31 +3831,31 @@
         0.251,
         0.297
        ],
-       "nDrives": 430,
-       "nDays": 94,
+       "nDrives": 431,
+       "nDays": 95,
        "degenerateReplicateShare": 0.0
       },
       "p99": {
        "value": 0.379,
        "ci95": null,
-       "nDrives": 430,
-       "nDays": 94
+       "nDrives": 431,
+       "nDays": 95
       }
      },
      "drivesWithShareAtLeast0.25": {
-      "share": 0.0791,
+      "share": 0.0789,
       "n": 34,
       "ci95": [
-       0.0528,
-       0.1089
+       0.0532,
+       0.1082
       ]
      },
      "drivesWithShareAtLeast0.5": {
-      "share": 0.0047,
+      "share": 0.0046,
       "n": 2,
       "ci95": [
        0.0,
-       0.0119
+       0.0121
       ]
      },
      "drivesWithShareAtLeast1.0": {
@@ -3420,30 +3867,30 @@
       ]
      },
      "shareLowerBracket": {
-      "p50": 0.1117,
-      "p95": 0.2243
+      "p50": 0.1114,
+      "p95": 0.2242
      }
     }
    },
    "throughputOverExcursion": {
     "definition": "R = gross_throughput_kwh / terminal-energy excursion (upper bracket); CAP-free",
-    "median": 3.493,
+    "median": 3.485,
     "ci95": [
-     3.166,
-     4.184
+     3.156,
+     4.173
     ],
-    "p5": 1.472,
-    "nDrives": 430,
-    "nDays": 94,
+    "p5": 1.473,
+    "nDrives": 431,
+    "nDays": 95,
     "excludedZeroExcursion": 0,
-    "medianLowerBracket": 3.778,
+    "medianLowerBracket": 3.757,
     "verdictAtCap1.5": "consistent with buffer use",
     "verdictAtCap2.1": "consistent with buffer use",
     "rule": "consistent with buffer use iff lower 95 % bound of median R > 2.0 AND share of drives with share >= 1.0 <= 0.05; otherwise not supported"
    },
    "socVersusCharge": {
     "spearman": 0.948,
-    "partialOnDuration": 0.904,
+    "partialOnDuration": 0.903,
     "spearmanWithDuration": {
      "ah": 0.697
     }
@@ -3462,34 +3909,34 @@
    },
    "offsetSensitivity": {
     "removedOffset": {
-     "p95KwhExcursion": 0.7631,
+     "p95KwhExcursion": 0.7618,
      "classificationFlips": 1,
      "shareAtLeast1At2p1": 0.0,
-     "shareAtLeast1At1p5": 0.0047
+     "shareAtLeast1At1p5": 0.0046
     },
     "removedOffset2p": {
-     "p95KwhExcursion": 0.7628,
+     "p95KwhExcursion": 0.7616,
      "classificationFlips": 1,
      "shareAtLeast1At2p1": 0.0,
-     "shareAtLeast1At1p5": 0.0047
+     "shareAtLeast1At1p5": 0.0046
     },
-    "primaryP95KwhExcursion": 0.8282,
+    "primaryP95KwhExcursion": 0.8278,
     "classificationFlipDrives": [
      {
       "file": "20260619_122407.csv",
       "durationS": 14942.4,
       "upperKwh": 2.1344,
       "lowerKwh": 0.778,
-      "upperKwhOffsetRemoved": 2.0245,
-      "deltaKwh": 0.1099,
-      "expectedDeltaKwhFromOffset": 0.574,
+      "upperKwhOffsetRemoved": 2.0234,
+      "deltaKwh": 0.111,
+      "expectedDeltaKwhFromOffset": 0.5807,
       "gapShare": 0.0016
      }
     ]
    },
    "perDrive": {
     "definition": "per drive, master row order: kwhUpper = terminal-energy excursion of the net trace, upper bracket (sum of segment excursions); kwhLower = largest single segment; gross = gross_throughput_kwh; all kWh, estimated, 6 decimals; day = index into days",
-    "n": 430,
+    "n": 431,
     "days": [
      "2026-05-15",
      "2026-05-16",
@@ -3584,7 +4031,8 @@
      "2026-12-09",
      "2026-12-11",
      "2026-12-12",
-     "2026-12-13"
+     "2026-12-13",
+     "2026-12-20"
     ],
     "day": [
      0,
@@ -4016,7 +4464,8 @@
      91,
      91,
      92,
-     93
+     93,
+     94
     ],
     "kwhUpper": [
      0.184903,
@@ -4448,7 +4897,8 @@
      0.852343,
      0.308722,
      0.310734,
-     0.254795
+     0.254795,
+     0.299227
     ],
     "kwhLower": [
      0.180018,
@@ -4880,7 +5330,8 @@
      0.467588,
      0.308722,
      0.306998,
-     0.254795
+     0.254795,
+     0.299227
     ],
     "gross": [
      0.4883,
@@ -5312,7 +5763,8 @@
      4.8765,
      0.6878,
      0.3831,
-     0.378
+     0.378,
+     0.711
     ],
     "durationS": [
      651.7,
@@ -5744,7 +6196,8 @@
      3995.4,
      313.3,
      272.2,
-     317.7
+     317.7,
+     387.2
     ],
     "gapShare": [
      0.2299,
@@ -6176,16 +6629,17 @@
      0.1908,
      0.0,
      0.0513,
+     0.0,
      0.0
     ],
     "nLowerBelowUpper": 89,
     "nRangeDrawn": 50,
     "shareRAtMost1p05": 0.0,
-    "shareRBelow2": 0.1488,
+    "shareRBelow2": 0.1485,
     "reproducesMedianR": true
    }
   }
  },
  "unknownCadenceDriveSharePct": 0.0,
- "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db"
+ "rawListSha256": "12a25c5a35d26735232354539a8971e6d2ff387748ff4e27a5b2827bf45fe002"
 }

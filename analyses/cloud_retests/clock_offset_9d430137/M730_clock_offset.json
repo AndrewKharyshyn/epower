@@ -1,0 +1,110 @@
+{
+ "milestone": "M730",
+ "spec": "analyses/M730_spec.md Rev 1",
+ "role": "auxiliary",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "masterRows": 948,
+ "n_drives": 651,
+ "n_days": 171,
+ "pooled_best_offset_s": 16,
+ "pooled_median_abs_err_at_0": 7.300003051999994,
+ "pooled_median_abs_err_at_best": 3.2000007629999985,
+ "per_drive_best": {
+  "median": 17.0,
+  "p10": 13.0,
+  "p90": 27.0,
+  "share_within_30s": 0.9416282642089093,
+  "share_within_60s": 1.0
+ },
+ "split_validation": {
+  "train_odd_days": {
+   "global_offset_s": 16,
+   "n_train": 334,
+   "n_test": 317,
+   "test_median_abs_err_at_0": 7.254717060703953,
+   "test_median_abs_err_at_global": 3.2946851283157805,
+   "test_median_abs_err_at_own_best_optimistic": 2.7999992370000015
+  },
+  "train_even_days": {
+   "global_offset_s": 17,
+   "n_train": 317,
+   "n_test": 334,
+   "test_median_abs_err_at_0": 7.353497134920477,
+   "test_median_abs_err_at_global": 3.200000762939453,
+   "test_median_abs_err_at_own_best_optimistic": 2.699996948000006
+  }
+ },
+ "by_month": {
+  "2026-05": {
+   "median_best_s": 18.0,
+   "n": 27
+  },
+  "2026-06": {
+   "median_best_s": 16.0,
+   "n": 46
+  },
+  "2026-07": {
+   "median_best_s": 17.0,
+   "n": 82
+  },
+  "2026-08": {
+   "median_best_s": 16.0,
+   "n": 82
+  },
+  "2026-09": {
+   "median_best_s": 17.0,
+   "n": 132
+  },
+  "2026-10": {
+   "median_best_s": 17.0,
+   "n": 69
+  },
+  "2026-11": {
+   "median_best_s": 17.0,
+   "n": 133
+  },
+  "2026-12": {
+   "median_best_s": 18.0,
+   "n": 80
+  }
+ },
+ "by_dst_period": {
+  "after_2026-10-25": {
+   "median_best_s": 18.0,
+   "n": 213
+  },
+  "before_2026-10-25": {
+   "median_best_s": 17.0,
+   "n": 438
+  }
+ },
+ "by_duration_tercile": {
+  "0": {
+   "median_best_s": 18.0,
+   "n": 217
+  },
+  "1": {
+   "median_best_s": 17.0,
+   "n": 217
+  },
+  "2": {
+   "median_best_s": 17.0,
+   "n": 217
+  }
+ },
+ "median_best_offset_ci95_day_bootstrap": [
+  17.0,
+  18.0
+ ],
+ "pedal_secondary": {
+  "median_abs_diff_pp_at_0": 6.8012024867736045,
+  "median_abs_diff_pp_at_global": 4.239426405928577,
+  "n_matches": 15133
+ },
+ "decision_rule": {
+  "held_out_gain_and_within_0.25_of_own_best": false,
+  "months_within_5s": true,
+  "adopt_global_offset": false,
+  "recommended_offset_s": 16
+ }
+}

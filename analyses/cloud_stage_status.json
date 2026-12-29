@@ -2,39 +2,69 @@
  "stage": "cloud_auxiliary",
  "spec": "analyses/M746_spec.md Rev 5",
  "verified": false,
- "startedAt": "2026-12-22T12:30:02+0200",
+ "startedAt": "2026-12-29T17:33:40+0200",
  "tools": {
   "import": {
-   "status": "skipped_no_new_input"
+   "status": "ok",
+   "seconds": 2.1,
+   "exit_code": 0
   },
   "coverage": {
-   "status": "skipped_no_store"
+   "status": "ok",
+   "seconds": 8.7,
+   "exit_code": 0,
+   "fingerprint": "26d8d8bb14b5e0552205b3167f16b72466006812f92db63d516bdf5f8149d0d8",
+   "outputs": {
+    "M729_cloud_coverage.csv": "976b89017cebb55e5b6456a5c83994e5c9de677197aaef086341879a55153602",
+    "M729_cloud_gaps.csv": "fbc580643fd1cbc1827353f777b5baa08420566572637822a85bd1352f3d278e",
+    "M729_cloud_brief.json": "2b8f7cd99077cd869c816c42aca729990cccabec7a3ccfc2341b4896b85cd0dd"
+   },
+   "promotedTo": "analyses/cloud_retests/coverage_9d430137"
   },
   "clock_offset": {
-   "status": "skipped_no_store"
+   "status": "ok",
+   "seconds": 55.5,
+   "exit_code": 0,
+   "fingerprint": "a5e3d591b4b83c2e4b5cdfa68681e6faaf4ce0723510906482e048679fc4245d",
+   "outputs": {
+    "M730_clock_offset.json": "453aceba660f7f9ea62d25ce20b739e4d1e32c16491f323546aeca22c2970488",
+    "M730_clock_offset_drives.csv": "f67e8d3fb5a18758bd8b4d6eeb560cab51abbdf1a4542e638094b69fff75d2a7"
+   },
+   "promotedTo": "analyses/cloud_retests/clock_offset_9d430137"
   },
   "signal_lookup": {
-   "status": "skipped_no_store"
+   "status": "failed",
+   "seconds": 231.2,
+   "exit_code": 2,
+   "stderr": "{\"out\": \"C:\\\\Users\\\\ANDRII~1\\\\AppData\\\\Local\\\\Temp\\\\cloud_signal_lookup_2ujg4szd\\\\M927_signal_lookup.json\", \"stats\": {\"cacheHits\": 0, \"extracted\": 948, \"noRawFile\": 0}, \"late\": {\"startKeyFrom\": \"20261201195500\", \"nDrives\": 152, \"nDays\": 27, \"listSha256\": \"40f9248e7ef7c3e8f122730eb2fc7fe1e1abdf98b762"
   },
   "tyre": {
-   "status": "skipped_no_store"
+   "status": "ok",
+   "seconds": 3.7,
+   "exit_code": 0,
+   "fingerprint": "4dc8b0023aaba5c4f68dd7b19087a5f6519ffd3d34a3bc136c79449c5957fc5b",
+   "outputs": {
+    "M733_tyre_pressure.json": "041e2805f6d8dc071c0f35e67398d4c7d86491b83d9719face06642a5aae17b2",
+    "M733_tyre_snapshots.csv": "e3946f3806f2c5bee06753afcd2b3b146553bedba16902e735d7f29b9b14d64e"
+   },
+   "promotedTo": "analyses/cloud_retests/tyre_9d430137"
   },
   "thermal": {
-   "status": "skipped_no_store"
+   "status": "skipped_pinned_master"
   },
   "grade": {
-   "status": "skipped_no_store"
+   "status": "skipped_pinned_master"
   },
   "grade_shares": {
-   "status": "skipped_no_store"
+   "status": "skipped_no_dem"
   },
   "unlogged": {
-   "status": "skipped_no_store"
+   "status": "skipped_pinned_master"
   }
  },
- "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
  "integrity": {
   "protectedUnchanged": true
  },
- "finishedAt": "2026-12-22T12:30:14+0200"
+ "finishedAt": "2026-12-29T17:38:57+0200"
 }
