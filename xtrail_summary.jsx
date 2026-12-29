@@ -9941,7 +9941,7 @@ function AllYearModelView() {
       <table data-ay-stage0="1" style={{ width: "100%", borderCollapse: "collapse", marginBottom: 4 }}>
         <thead><tr><th style={th}>outcome</th><th style={th}>factors kept (chosen in at least 3 of 5 outer folds)</th><th style={th}>out-of-sample skill versus the median (95% interval)</th></tr></thead>
         <tbody>{S0 && Object.keys(S0).map(o => { const r = S0[o]; return (
-          <tr key={o}><td style={td}>{outNames[o]}</td><td style={td}>{r.finalSet.length ? r.finalSet.map(n => `${factorNames[n] || n} (${r.inclusionFrequencyOutOf5[n]} of 5)${r.composableInFinalSet[n] ? "" : ", not composable from the calendar"}`).join("; ") : "none beyond the core"}</td>
+          <tr key={o}><td style={td}>{outNames[o]}</td><td style={td}>{r.finalSet.length ? r.finalSet.map(n => `${factorNames[n] || n} (${r.inclusionFrequencyOutOf5[n]} of 5)${r.composableInFinalSet[n] ? "" : ", not composable from the calendar"}`).join("; ") + (r.outerSkillCI95[0] <= 0 ? " (selected; no out-of-sample skill shown)" : "") : "none beyond the core"}</td>
             <td style={td}>{f2(r.outerSkillOfNestedProcedure)} ({f2(r.outerSkillCI95[0])} to {f2(r.outerSkillCI95[1])})</td></tr>); })}</tbody>
       </table>
       <div style={{ fontSize: 9, color: "#475569", lineHeight: 1.5, marginBottom: 6 }}>{L.energyDisclosure} Not tested: {(V.stage0.notAvailable || []).join("; ")}. Season pooling: {V.poolingTest && V.poolingTest.testable ? "tested" : "not testable (fewer than two observed months in a season)"}.</div>

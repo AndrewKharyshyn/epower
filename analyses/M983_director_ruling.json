@@ -12,5 +12,14 @@
   "A1 closure on old and new drives",
   "A2 urban 3-10 km contrast and added shoulder drives",
   "A3 Cold km, days, effective days and M1-M3 adjusted contrasts"
- ]
+ ],
+ "leafRuling": {
+  "date": "2026-12-29",
+  "accept": "exact-path pins for 412 leaves (stamps 5, allYearModel 32, bmsPowerMapComposite 131, cohortContrast 3, regenDisplayV2 2, regenDisplayV2Compiled 225, seasonalCharts 1, socBandsLinked 9, coldChannelFamily 4)",
+  "holdFix": "accepted: a hold or escalation outlives the F2 flag; bms/output/35|60-63 stays held, no show ack; no new show acks",
+  "allYear": "month not testable (all October days in one inner fold), tyre coverage 0.6726; never 'no month effect'; Y4 and Y1a shown as selected with no out-of-sample skill shown",
+  "coldChannel": "rule 1 to rule 4 change goes in the CHANGELOG with old and new estimates; wording 'not established'; state that raw K3 still excludes 0; condition: script check of the new drives' channel-family map",
+  "socBands": "urban first-trigger reading change recorded in the CHANGELOG; displayAllowed stays false; blind audit before any citation",
+  "rules": "a new loss, or a pinned path that is not lost, returns to the Director"
+ }
 }
