@@ -507,8 +507,8 @@ def splice(res, payload_path=ARR):
     block = json.loads(json.dumps(block_from(res, A2), default=float))
     before = {k: json.dumps(v, sort_keys=True) for k, v in A2.items() if k not in (KEY, "_artifactStamps")}
     stamps_before = {k: json.dumps(v, sort_keys=True) for k, v in A2["_artifactStamps"].items() if k != KEY}
-    # M983: an unchanged block keeps the corpus size it was computed on (restamp_ingest needs it to label the carry)
-    old_basis = (A2["_artifactStamps"].get(KEY) or {}).get("basisNDrives") if A2.get(KEY) == block else None
+    # M983: while the registered result is the same, the block keeps the corpus size it was computed on (restamp_ingest needs it to label the carry). The block itself may differ: its X3 note label follows cloudCrossChecks.
+    old_basis = (A2["_artifactStamps"].get(KEY) or {}).get("basisNDrives") if (A2.get(KEY) or {}).get("inputs") == block["inputs"] else None
     A2[KEY] = block
     st = copy.deepcopy(A2["_artifactStamps"]["fuelContract"])
     st.pop("basisNDrives", None)
