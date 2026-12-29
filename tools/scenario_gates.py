@@ -19,6 +19,31 @@ HEADLINE = ["annual_km", "drives", "ah_throughput", "gtc_5Ah_rated", "gtc_2p1kWh
 PROTO_NAME = {"coldChargeIndex_AhxC_lt10": "coldChargeStress_AhxC_lt10", "coldChargeIndex_AhxC_lt0": "coldChargeStress_AhxC_lt0"}
 
 
+def acknowledged_pass(g, d, master_md5):
+    """M983 (Director): both G-S2 and G-S2b passing is a pass flip and stops, unless the Director's record analyses/M713/pass_flip_ack.json, bound to this master, is present. It changes only the exit code: neither pass is
+    credited and the cold outputs stay NOT SUPPORTED. -> (True, []) or (False, reasons)."""
+    pp = os.path.join(d, "pass_flip_ack.json")
+    if not os.path.exists(pp):
+        return False, ["no pass-flip acknowledgement"]
+    try:
+        P = json.load(open(pp, encoding="utf-8"))
+        why = []
+        if P["driveMasterMd5"] != master_md5:
+            why.append("pass-flip acknowledgement is bound to another master")
+        if not P.get("ruling"):
+            why.append("pass-flip acknowledgement has no ruling")
+        for k in ("G-S0", "G-S1", "G-S2", "G-S2b", "G-S3"):
+            if g[k]["pass"] is not True:
+                why.append("%s is not true" % k)
+        if g.get("G-S4", {}).get("pass") is not None:
+            why.append("G-S4 is not null")
+        if g["G-S2b"]["gate"].get("cleanHoldout") is not False:
+            why.append("G-S2b cleanHoldout is not false")
+        return (not why), why
+    except (KeyError, TypeError, ValueError) as e:
+        return False, ["malformed pass-flip record: %s %s" % (type(e).__name__, e)]
+
+
 def accepted_pattern(g, d):
     """Wrapper: any missing key or None value is a stop with a printed reason, never an uncaught exception."""
     try:
@@ -133,7 +158,7 @@ def main(argv=None):
         g["supportStatus"] = {"ruling": "Director M713: option A (keep the M709 one offset, offset bracket [0, 2.7] C as an ASSUMPTION range, G-S2 / G-S2b shown beside every cold figure); option B only as a pre-registered M708 Rev 3 post-result deviation acknowledged by Andrii; option C rejected as baseline (sensitivity only)",
                               "failedGates": failed,
                               "nonThermal (annual km, drives, Ah, GTC, FCE, engine starts)": "supported: pass G-S0, G-S1, G-S3, unaffected by the park step",
-                              "cold outputs (Ah and charge Ah below 10 / 0 C, cold-charge index, starts and Ah while pack < 15 C, coldest start)": "NOT SUPPORTED (model-derived; %s; starts below 15 C simulated %s in-sample and %s in the month-blocked hold-out, which is %s); not displayed, not used in the article" % (" and ".join(failed) + (" fails" if len(failed) == 1 else " fail") + " (in-sample check)" if failed else "no gate fails", pc(s2.get("startsBelow15C", {}).get("relError") or 0), pc(s2b.get("startsBelow15C", {}).get("relError") or 0), "not a clean hold-out" if (s2b.get("gate", {}).get("cleanHoldout") is False) else "a clean hold-out"),   # M827 (Director): wording follows the computed gate states; never validated
+                              "cold outputs (Ah and charge Ah below 10 / 0 C, cold-charge index, starts and Ah while pack < 15 C, coldest start)": "NOT SUPPORTED (model-derived; %s; starts below 15 C simulated %s in-sample and %s in the month-blocked hold-out, which is %s); not displayed, not used in the article" % (" and ".join(failed) + (" fails" if len(failed) == 1 else " fail") + " (in-sample check)" if failed else "no gate fails; the G-S2 in-sample pass is not credited, nor is the G-S2b pass", pc(s2.get("startsBelow15C", {}).get("relError") or 0), pc(s2b.get("startsBelow15C", {}).get("relError") or 0), "not a clean hold-out" if (s2b.get("gate", {}).get("cleanHoldout") is False) else "a clean hold-out"),   # M827 (Director): wording follows the computed gate states; never validated
                               "hot share (Ah at or above 35 / 40 C, pack mean)": "reported as a BRACKET: biased low by %+.1f points (%s) in-sample and %+.1f points (%s) in the hold-out; bias bound from the hold-out" % (s2.get("ahShare_ge35", {}).get("diffPoints", 0), pc(s2.get("ahShare_ge35", {}).get("relError") or 0), s2b.get("ahShare_ge35", {}).get("diffPoints", 0), pc(s2b.get("ahShare_ge35", {}).get("relError") or 0)),
                               "calendar and cycle dose indices": "exposure-weighted indices; sensitive to the parked temperature (offset bracket reported); not ageing"}
     sp = os.path.join(a.dir, "scenario_sensitivity.json")
@@ -173,7 +198,14 @@ def main(argv=None):
         return 0
     fails = [k for k, v in g.items() if isinstance(v, dict) and v.get("pass") is False]
     if not fails:
-        return 0 if not (g.get("G-S2", {}).get("pass") is True or g.get("G-S2b", {}).get("pass") is True) else (print("[scenario_gates] STOP, escalate to the Director: G-S2 or G-S2b passed (pass flip; no automatic SUPPORTED)") or 1)
+        if not (g.get("G-S2", {}).get("pass") is True or g.get("G-S2b", {}).get("pass") is True):
+            return 0
+        acked, areas = acknowledged_pass(g, a.dir, hashlib.md5(open(os.path.join(ROOT, "drive_master.csv"), "rb").read()).hexdigest())
+        if acked:
+            print("[scenario_gates] pass flip acknowledged (Director): exit 0; neither pass is credited, cold outputs stay NOT SUPPORTED")
+            return 0
+        print("[scenario_gates] STOP, escalate to the Director: G-S2 or G-S2b passed (pass flip; no automatic SUPPORTED) [%s]" % "; ".join(areas))
+        return 1
     print("[scenario_gates] STOP, escalate to the Director: " + ("; ".join(why) if why else "false gates outside the accepted set or no accepted-pattern file"))
     return 1
 

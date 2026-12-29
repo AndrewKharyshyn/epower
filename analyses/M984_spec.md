@@ -27,3 +27,9 @@ Pre-registered 2026-12-28, before any refit on the M983 corpus was run. Owner in
 - Forbidden: "validated", "corrected", "confirmed", "no temperature effect".
 - The M495 prospective evaluation of the frozen 606-drive fit is not run here. It stays possible, because the frozen artifact and the held-out rule do not change.
 - No figure from this milestone enters the article without the Opus audit and Andrii's sign-off.
+
+## Addendum, 2026-12-29 (before any refit on the M983 corpus; Director condition)
+
+Trigger: the M321 ladder monitor on the M983 corpus returned `warn-newspec`, warningSetHash `0872c5208eb05033dfbeee01d0e126e50c82315bd3c5872634d3b938bdd48903`, codes W1:start:P5, W1:start:P50, W1:stop:P5, W2:start:5, W2:stop:10, W3:start, W3:stop (information: W3i:start, W3i:stop). Cold candidates pass the level gate at 5 C on the start side and 10 C on the stop side. The carried 606-drive ladder is not evaluated below 9 C. Under the M608/M616 stop rule this spec is the required new spec; the Director reviewed the trigger (`analyses/M983_director_ruling.json`).
+
+Owner wording (verbatim, chat 2026-12-28): "M119 and M119-v2 to be updated within this ingestion." The sequencing (M983 ingestion with the carried block, then M984 refit on the same branch and pull request) is the main session's choice, not the owner's.

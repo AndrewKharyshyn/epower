@@ -507,8 +507,13 @@ def splice(res, payload_path=ARR):
     block = json.loads(json.dumps(block_from(res, A2), default=float))
     before = {k: json.dumps(v, sort_keys=True) for k, v in A2.items() if k not in (KEY, "_artifactStamps")}
     stamps_before = {k: json.dumps(v, sort_keys=True) for k, v in A2["_artifactStamps"].items() if k != KEY}
+    # M983: an unchanged block keeps the corpus size it was computed on (restamp_ingest needs it to label the carry)
+    old_basis = (A2["_artifactStamps"].get(KEY) or {}).get("basisNDrives") if A2.get(KEY) == block else None
     A2[KEY] = block
     st = copy.deepcopy(A2["_artifactStamps"]["fuelContract"])
+    st.pop("basisNDrives", None)
+    if isinstance(old_basis, int):
+        st["basisNDrives"] = old_basis
     st.update(corpusHash=block["inputs"]["driveMasterMd5"], generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(), computationStatus="computed",
               computationStatusNote="M927: registered-result block (analyses/M927_signal_lookup.json, cloud store outside the repo); carried at its own basis; not M299-reproducible.",
               upstreamHashes={"registeredResultSha256": block["inputs"]["registeredResultSha256"], "storeDigest": block["inputs"]["storeDigest"]})

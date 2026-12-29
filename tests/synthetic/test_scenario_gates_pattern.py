@@ -44,3 +44,18 @@ assert SG.accepted_pattern(G5, D)[0]
 assert SG.accepted_pattern(G, "/nonexistent") == (False, [])
 assert SG.accepted_pattern({"G-S0": {"pass": True}}, D) == (False, [])           # nothing failed: ordinary path
 print("test_scenario_gates_pattern OK")
+
+# M983: acknowledged pass flip (exit code only; neither pass is credited)
+import json, tempfile
+P = copy.deepcopy(G)
+P["G-S2"]["pass"] = True
+P["G-S2"]["gate"] = {}
+with tempfile.TemporaryDirectory() as td:
+    assert SG.acknowledged_pass(P, td, "aa")[0] is False                       # no record: stop
+    with open(os.path.join(td, "pass_flip_ack.json"), "w", encoding="utf-8") as f:
+        json.dump({"ruling": "r", "driveMasterMd5": "aa"}, f)
+    assert SG.acknowledged_pass(P, td, "aa") == (True, [])
+    assert SG.acknowledged_pass(P, td, "bb")[0] is False                       # bound to another master
+    for mut in (lambda g: g["G-S0"].__setitem__("pass", False), lambda g: g["G-S4"].__setitem__("pass", True), lambda g: g["G-S2b"]["gate"].__setitem__("cleanHoldout", True), lambda g: g.pop("G-S3")):
+        q = copy.deepcopy(P); mut(q); assert SG.acknowledged_pass(q, td, "aa")[0] is False
+print("PASS pass-flip acknowledgement")

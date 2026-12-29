@@ -52,6 +52,8 @@ def status_text(G):
     lim = rule.group(1) if rule else "15"
     verb = lambda g: "passes" if g["pass"] else "fails"
     clean = "" if g2b["gate"].get("cleanHoldout") else ", but it is not a clean hold-out"
+    if g2["pass"]:
+        clean += "; the in-sample pass is not credited"
     return {
         "supported": "supported: passes the replay identity, the odometer anchoring and the reproduction of the prototype; independent of the parked-temperature model",
         "notSupported": ("NOT SUPPORTED (model-derived): on starts with pack temperature below 15 C the consistency check (G-S2) %s the %s %% rule (simulated %s %% against the logged count) and the month-blocked hold-out (G-S2b) %s it (%s %%)%s; not displayed, not used in the article"

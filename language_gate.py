@@ -538,7 +538,8 @@ RULES = [
     Rule("M625-scope-months", "regex", "M625/self-audit W1-04: the analysis-scope month list is derived from the analysed drives (tools/scope_label.py); the typed 'May-October' (data now run to November) is stale",
          rx=r"may october(?! \d{4})"),
     Rule("M625-scope-ambient", "regex", "M625/self-audit W1-04: the typed ambient ranges 'ambient 3-38 C' and 'ambient 3-5 C' are stale (the driver-recorded start ambient reaches below 0 C); the range is derived from the analysed drives",
-         rx=r"ambient 3 38 c|ambient 3 5 c"),
+         # M983: the second range is matched only after "days" (the typed cold-cohort scope label), so a session-ledger day whose start ambients really were 3 to 5 C is not a hit
+         rx=r"ambient 3 38 c|days ambient 3 5 c"),
     Rule("M627-possible-power-wording", "regex", "M627/M626 spec Rev 1 (self-audit W1-10): the BMS possible power is a LOGGED limit the BMS reports (both the (hp) and the (kW) columns), not a 'hard constant OEM ceiling', not 'more authoritative' and not a 'genuinely informative' direction; Output is not constant and both directions sit at 63.75 kW most of the time",
          rx=r"output discharge possible power turned out to be a hard constant|hard constant not a dynamic envelope|hard constant across every covered file|genuinely informative direction|more authoritative than the m14|third raw logging pid configuration onward"),
     Rule("M629-urban-cold-rows", "regex", "M629/self-audit W1-05: Cold HAS urban trips of 3 km or longer (payload comparisonCube.urbanContrast.bands: 3-10 km 9 drives on 4 days, 10 km and longer 5 drives on 4 days, thin, no interval); the former sentence said it had none; the rows shown are generated from the payload bands",
@@ -1120,3 +1121,6 @@ def scan_compiled_leaks(A, dom_texts, min_len=30):
     """Scope-leak check: a compiled caption (identified by its PAYLOAD source: a string value under a compiled key of at least min_len characters) that violates the scoped rule fails wherever it renders."""
     caps = [s for s in set(compiled_payload_strings(A)) if len(s) >= min_len and M856_SCOPED.hits(s)]
     return [(k, c[:60]) for k, t in dom_texts.items() for c in caps if norm(c) in norm(t)]
+
+RULES.append(Rule("M983-scenario-checks-failed", "regex", "M983 (Director): the typed sentence that both cold checks failed is stale (the month-blocked hold-out passes, and on this corpus the in-sample check does too); neither pass is credited",
+                  rx=r"consistency check and the month blocked hold out failed"))
