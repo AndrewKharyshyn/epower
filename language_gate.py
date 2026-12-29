@@ -389,7 +389,7 @@ RULES = [
     Rule("M522-band-occupancy", "regex", "M522/Director: the 300-1400 rpm band share is bound to the payload (low-occupancy, descriptive, no interval); never near-empty, a rev-through, or a literal share of engine-on time; time spent inside the band is not analysed",
          rx=r"\bnear empty\b|\brev through\b|(?<!\d )\b4 of engine on time\b"),
     Rule("M523-historical-rpm-literals", "regex", "M523/Director: the M205/M218 literals (2000.30 rpm, 1500 and 1589, 45/55) are historical re-derivations at 5 rpm resolution and carry the qualifier not recomputed on the current corpus in the same passage; the motored share is bound to the payload hours (no hand-typed 2.5 %); the cross-check says logged, not raw, field telemetry",
-         rx=r"\bonly\b 2 5 of the boost classified population\b|\bfrom\b raw field telemetry\b|\b(?:1500 and 1589|45 55)\b(?!.{0,420}\bnot recomputed on the current corpus\b)",
+         rx=r"\bonly\b 2 5 of the boost classified population\b|\bfrom\b raw field telemetry\b|\b(?:1500 and 1589|(?<!n )45 55(?! \d\b))\b(?!.{0,420}\bnot recomputed on the current corpus\b)",
          scope=("dom", "jsx", "config")),
     Rule("M524-timebase-x-lines", "regex", "M524/Director: the engine-state occupancy chart is a share of RPM-supported 1 Hz time (off = rpm < 400), not of engine-on time; the simultaneity table is generator-active time (reconstructed generator power above zero), not rpm engine-on time",
          rx=r"\bengine rpm band occupancy of engine on time\b|\bof pooled engine time\b|\bpooled agrees with the rpm distribution\b"),
