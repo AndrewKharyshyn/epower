@@ -85,3 +85,9 @@ support counts exact. Any miss stops publication for a Director ruling.
 
 ## Hand-over
 Implementation waits for the M983 PR to be on main. Then: branch from origin/main, copy this to analyses/M986_spec.md (check the id is still free), commit, write tools/fuel_weekly.py.
+
+## Post-audit additions (Director ruling after the blind audit; deviations from Rev 2)
+- Flat-counter sensitivity `zeroLitre`: drives from the first fuel-logged day with counter flat and rate never above 0, counted as 0 L; monthly values with day-clustered interval and the largest weekly shift. E1 stays primary.
+- Excluded-drive counts by reason are stored and printed.
+- "Few long trips" marker on the standardised value when a month has under 10 trips of 20 km or more (display rule, chosen after the results were seen).
+- The km >= 2 monthly sensitivity and the thermal-class thresholds are shown.

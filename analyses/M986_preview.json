@@ -6,6 +6,78 @@
   "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
  },
  "method": "weekly E1 = fuelAnalytics weekly windows (ratio of sums, day-clustered percentile bootstrap); monthly the same; monthly trip-length-standardised = fixed whole-set km weights per band",
+ "zeroLitre": {
+  "rule": "drives from the first fuel-logged day with counter and rate columns present, counter flat and rate never above 0, canonical-clean, km > 0, counted as 0 L",
+  "months": {
+   "2026-08": {
+    "l100": 5.43016,
+    "ci95": [
+     5.09945,
+     5.66306
+    ],
+    "nTrips": 73,
+    "nDays": 18
+   },
+   "2026-09": {
+    "l100": 6.10387,
+    "ci95": [
+     5.64019,
+     6.7821
+    ],
+    "nTrips": 186,
+    "nDays": 30
+   },
+   "2026-10": {
+    "l100": 5.57958,
+    "ci95": [
+     5.38063,
+     5.89791
+    ],
+    "nTrips": 115,
+    "nDays": 17
+   },
+   "2026-11": {
+    "l100": 7.37214,
+    "ci95": [
+     6.68131,
+     8.42427
+    ],
+    "nTrips": 187,
+    "nDays": 30
+   },
+   "2026-12": {
+    "l100": 7.20145,
+    "ci95": [
+     6.69383,
+     8.89362
+    ],
+    "nTrips": 155,
+    "nDays": 27
+   }
+  },
+  "maxWeeklyShift": {
+   "weekStart": "2026-09-28",
+   "l100": -0.3869
+  },
+  "excluded": {
+   "zero": {
+    "nTrips": 69,
+    "km": 51.2
+   },
+   "noCounterColumn": {
+    "nTrips": 2,
+    "km": 172.2
+   },
+   "outlierOrNoKm": {
+    "nTrips": 1,
+    "km": 0.9
+   },
+   "other": {
+    "nTrips": 0,
+    "km": 0
+   }
+  }
+ },
  "weeks": [
   {
    "start": "2026-08-10",
@@ -598,7 +670,8 @@
     ],
     "nTrips": 63,
     "nDays": 18
-   }
+   },
+   "fewLongTrips": false
   },
   {
    "month": "2026-09",
@@ -654,7 +727,8 @@
     ],
     "nTrips": 111,
     "nDays": 30
-   }
+   },
+   "fewLongTrips": true
   },
   {
    "month": "2026-10",
@@ -710,7 +784,8 @@
     ],
     "nTrips": 86,
     "nDays": 17
-   }
+   },
+   "fewLongTrips": false
   },
   {
    "month": "2026-11",
@@ -766,7 +841,8 @@
     ],
     "nTrips": 127,
     "nDays": 30
-   }
+   },
+   "fewLongTrips": true
   },
   {
    "month": "2026-12",
@@ -822,7 +898,8 @@
     ],
     "nTrips": 80,
     "nDays": 24
-   }
+   },
+   "fewLongTrips": false
   }
  ],
  "reference": {
@@ -852,6 +929,8 @@
    "5-20",
    ">=20"
   ],
-  "shadeClassMinKmShare": 0.5
+  "shadeClassMinKmShare": 0.5,
+  "fewLongTripsBelow": 10,
+  "fewLongTripsStatus": "post-audit display marker"
  }
 }

@@ -45,4 +45,12 @@ ok("missing band: no standardised value", out2["months"][0]["standardised"]["est
 bad = dict(trip("2026-09-09", 99, 50.0, 99.0), reset=True)
 out3 = fw.build(w1 + [bad], [window("2026-09-07", w1)], amb)
 ok("reset trip excluded", out3["reference"]["trips"] == len(w1))
+# flat-counter sensitivity: a 6 km zero-litre trip on a fuel-logged day lowers the month; E1 is unchanged
+ex = {"zero": [{"id": "z", "day": "2026-09-07", "km": 6.0}], "noCounterColumn": [], "outlierOrNoKm": [], "other": []}
+out4 = fw.build(w1, [window("2026-09-07", w1)], amb, ex)
+z = out4["zeroLitre"]
+ok("zero-litre month = litres over km plus 6", abs(z["months"]["2026-09"]["l100"] - 100 * 7.5 / 138.0) < 1e-4, z["months"])
+ok("E1 unchanged by the sensitivity", out4["months"][0]["l100"] == fw.build(w1, [window("2026-09-07", w1)], amb)["months"][0]["l100"])
+ok("weekly shift and counts stored", z["maxWeeklyShift"]["l100"] < 0 and z["excluded"]["zero"] == {"nTrips": 1, "km": 6.0})
+ok("few long trips marked", out4["months"][0]["fewLongTrips"] is True)
 sys.exit(1 if fails else 0)
