@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-29T15:51:17+00:00",
- "changelog_head": "## M983 (2026-12-29): Ingestion of 70 drives (2026-12-15..28), corpus 948; Cold labelled exploratory; resume-from-failure rule",
+ "generated_utc": "2026-12-30T05:51:17+00:00",
+ "changelog_head": "## M986 (2026-12-30): Weekly fuel consumption beside ambient temperature and thermal class (Fuel tab)",
  "drive_master": {
   "rows": 948,
   "cols": 190,
@@ -8,13 +8,13 @@
   "bytes": 1003925
  },
  "summary_arrays": {
-  "top_level_keys": 265,
+  "top_level_keys": 266,
   "meta_totalDrives": 948,
   "meta_dateRange": "May 11 \u2013 Dec 28, 2026",
-  "md5": "2c680c9a05e1ed24a14eff69a6e746b7"
+  "md5": "3e99042e838025ac131d65f55bf56e46"
  },
  "raw": {
-  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw",
+  "raw_dir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\.claude\\worktrees\\m986-fuel-weekly\\raw",
   "csv_files_on_disk": 959,
   "manifest": {
    "snapshotId": "2026-12-29_a089f279e98cc5b2",
@@ -28,7 +28,7 @@
   }
  },
  "git": {
-  "head": "15e559df",
+  "head": "2feee455",
   "dirty": true
  },
  "python": "3.12.10"

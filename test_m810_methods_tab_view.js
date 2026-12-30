@@ -46,9 +46,10 @@ const PIN_COMBINED = {
  "cold": "afe99a14f05d038b617a42ecfe597106bb3e8c9fd63545c1e2c8c8235ddc28e1",
  "compare": "c886ef176d4b7507b88f89e263bf5a36e2afab913a4d4f642f3728c212786ada"
 };
+// M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
  "charts": "4e7901f73740bd720d00f73a421e6849ffc16f299a8706b3aefe1972381c5c6b",
- "fuel": "635d66c4c64f7352eae1eb9a07e2461000681db0781fb71290af39dc9dd74fa3",
+ "fuel": "cf34017aa2bbed246b37c96e8f1f03694c191fefbe73d0632214c52a3253ac7f",
  "highway vs city": "3e295758c14522d3af070d185444a65530d8717b667b93881e215a57470f106d",
  "thermal": "9da2960d576a98222fb5e5b920e3a7f8faa74a87dbc8744e02677bdf94207583",
  "records": "11ba7028cc82b5fe7d86165df703b1f9663dbe4722ce6c76e6af5ce128ca3897",

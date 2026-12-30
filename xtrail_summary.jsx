@@ -11009,6 +11009,87 @@ function FuelDistributionTop({ F }) {
     </div>
   );
 }
+// M986 weekly fuel consumption beside ambient temperature and thermal class (display of S.fuelWeekly, written by tools/fuel_weekly.py; spec analyses/M986_spec.md Rev 2). Descriptive: no fit, no slope, no between-class test.
+const FW_MIXED = "#94a3b8";
+function fwCol(c){ return c==="mixed" ? FW_MIXED : ((COHORT_META[c]||{}).col || FW_MIXED); }
+function fwDay(iso){ return _MON[Number(iso.slice(5,7))-1]+" "+Number(iso.slice(8,10)); }
+function fwTip(w){ return `week of ${fwDay(w.start)}: ${w.l100.toFixed(2)} L/100 km${w.ci95?` (approximate 95% interval ${w.ci95[0].toFixed(2)} to ${w.ci95[1].toFixed(2)}, at most 7 days)`:""}, ${w.ambientKmWeightedC} °C, ${w.nTrips} trips on ${w.nDays} days, ${Math.round(w.km)} km, ${Math.round(100*w.shareKmUnder5km)}% of km in trips under 5 km`; }
+function FuelWeeklyChart({ F }){
+  const wk=F.weeks, full=wk.filter(w=>!w.empty);
+  const W=720, PL=48, PR=8, PT=12, H1=190, GAP=16, H2=90, H3=56, H=PT+H1+GAP+H2+GAP+H3+22;
+  const sw=(W-PL-PR)/wk.length, cx=i=>PL+(i+0.5)*sw;
+  const vals=full.filter(w=>w.solid).flatMap(w=>w.ci95||[w.l100]).concat(full.map(w=>w.l100));
+  const lo=Math.floor(Math.min(...vals)), hi=Math.ceil(Math.max(...vals));
+  const y1=v=>PT+H1-(v-lo)/((hi-lo)||1)*H1;
+  const temps=full.map(w=>w.ambientKmWeightedC).filter(v=>v!=null);
+  const tlo=Math.floor(Math.min(0,...temps)/5)*5, thi=Math.ceil(Math.max(...temps)/5)*5;
+  const T2=PT+H1+GAP, y2=v=>T2+H2-(v-tlo)/((thi-tlo)||1)*H2;
+  const T3=T2+H2+GAP, kmMax=Math.max(...full.map(w=>w.km));
+  const step=(hi-lo)>8?2:1, yt=[]; for(let v=lo;v<=hi;v+=step) yt.push(v);
+  const tt=[]; for(let v=Math.ceil(tlo/10)*10;v<=thi;v+=10) tt.push(v);
+  // the lines join adjacent solid weeks only
+  const segs=get=>wk.slice(1).map((b,j)=>{const a=wk[j]; return (!a.empty&&!b.empty&&a.solid&&b.solid&&get(a)!=null&&get(b)!=null)?{j,a:get(a),b:get(b)}:null;}).filter(Boolean);
+  return <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Weekly fuel consumption, ambient temperature and distance" style={{overflow:"visible"}} data-fuel-weekly="1">
+    {wk.map((w,i)=>w.empty?null:<rect key={"s"+w.start} x={PL+i*sw} y={PT} width={sw} height={H1+GAP+H2} fill={fwCol(w.shadeClass)} opacity={0.1} data-fw-shade={w.shadeClass}/>)}
+    {yt.map(v=><g key={"a"+v}><line x1={PL} x2={W-PR} y1={y1(v)} y2={y1(v)} stroke="#e2e8f0"/><text x={PL-5} y={y1(v)+3} textAnchor="end" fontSize={10} fill="#64748b">{v}</text></g>)}
+    {tt.map(v=><g key={"b"+v}><line x1={PL} x2={W-PR} y1={y2(v)} y2={y2(v)} stroke="#e2e8f0"/><text x={PL-5} y={y2(v)+3} textAnchor="end" fontSize={10} fill="#64748b">{v}</text></g>)}
+    <text x={12} y={PT+H1/2} textAnchor="middle" fontSize={11} fill="#334155" transform={`rotate(-90 12 ${PT+H1/2})`}>fuel, L/100 km</text>
+    <text x={12} y={T2+H2/2} textAnchor="middle" fontSize={11} fill="#334155" transform={`rotate(-90 12 ${T2+H2/2})`}>ambient, °C</text>
+    <text x={12} y={T3+H3/2} textAnchor="middle" fontSize={11} fill="#334155" transform={`rotate(-90 12 ${T3+H3/2})`}>km</text>
+    {segs(w=>w.l100).map(g=><line key={"l"+g.j} x1={cx(g.j)} x2={cx(g.j+1)} y1={y1(g.a)} y2={y1(g.b)} stroke="#0f172a" strokeWidth={1.8}/>)}
+    {segs(w=>w.ambientKmWeightedC).map(g=><line key={"t"+g.j} x1={cx(g.j)} x2={cx(g.j+1)} y1={y2(g.a)} y2={y2(g.b)} stroke="#b45309" strokeWidth={1.8}/>)}
+    {wk.map((w,i)=>w.empty
+      ? <text key={w.start} x={cx(i)} y={PT+H1/2} textAnchor="middle" fontSize={9} fill="#94a3b8" transform={`rotate(-90 ${cx(i)} ${PT+H1/2})`} data-fw-empty={w.start}>no fuel-logged trips</text>
+      : <g key={w.start} data-fw-week={w.start} data-fw-solid={w.solid?"1":"0"}>
+          <title>{fwTip(w)}</title>
+          {w.solid&&w.ci95&&<line x1={cx(i)} x2={cx(i)} y1={y1(w.ci95[1])} y2={y1(w.ci95[0])} stroke="#64748b" strokeWidth={1.2} strokeDasharray={w.support==="ci"?"":"3 2"}/>}
+          <circle cx={cx(i)} cy={y1(w.l100)} r={3.2} fill={w.solid?"#0f172a":"#fff"} stroke="#0f172a" strokeWidth={1.2}/>
+          {w.singleDayDominated&&<text x={cx(i)+6} y={y1(w.l100)+3} fontSize={9} fill="#475569">†</text>}
+          {w.ambientKmWeightedC!=null&&<circle cx={cx(i)} cy={y2(w.ambientKmWeightedC)} r={2.6} fill={w.solid?"#b45309":"#fff"} stroke="#b45309"/>}
+          <rect x={cx(i)-sw*0.3} y={T3+H3-w.km/kmMax*H3} width={sw*0.6} height={w.km/kmMax*H3} fill="#cbd5e1"/>
+          <rect x={cx(i)-sw*0.3} y={T3+H3-w.km*w.shareKmUnder5km/kmMax*H3} width={sw*0.6} height={w.km*w.shareKmUnder5km/kmMax*H3} fill="#475569"/>
+          <text x={cx(i)} y={T3+H3-w.km/kmMax*H3-2} textAnchor="middle" fontSize={8} fill="#475569">{Math.round(w.km)}</text>
+        </g>)}
+    {wk.map((w,i)=>i%2===0?<text key={"x"+w.start} x={cx(i)} y={H-6} textAnchor="middle" fontSize={10} fill="#334155">{fwDay(w.start)}</text>:null)}
+  </svg>;
+}
+function FuelWeeklyScatter({ F }){
+  const pts=F.weeks.filter(w=>!w.empty&&w.solid&&w.ambientKmWeightedC!=null); if(!pts.length) return null;
+  const W=360,H=220,PL=40,PR=10,PT=8,PB=34;
+  const xlo=Math.floor(Math.min(...pts.map(p=>p.ambientKmWeightedC))/5)*5, xhi=Math.ceil(Math.max(...pts.map(p=>p.ambientKmWeightedC))/5)*5;
+  const ylo=Math.floor(Math.min(...pts.map(p=>p.l100))), yhi=Math.ceil(Math.max(...pts.map(p=>p.l100)));
+  const fx=v=>PL+(v-xlo)/((xhi-xlo)||1)*(W-PL-PR), fy=v=>PT+(H-PT-PB)*(1-(v-ylo)/((yhi-ylo)||1));
+  const xt=[]; for(let v=xlo;v<=xhi;v+=5) xt.push(v); const yt=[]; for(let v=ylo;v<=yhi;v+=1) yt.push(v);
+  return <svg width="100%" style={{maxWidth:480}} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Weekly fuel consumption against weekly ambient temperature; no fitted line" data-fuel-weekly-scatter="1">
+    {yt.map(v=><g key={"y"+v}><line x1={PL} x2={W-PR} y1={fy(v)} y2={fy(v)} stroke="#e2e8f0"/><text x={PL-4} y={fy(v)+3} textAnchor="end" fontSize={9} fill="#64748b">{v}</text></g>)}
+    {xt.map(v=><text key={"x"+v} x={fx(v)} y={H-PB+13} textAnchor="middle" fontSize={9} fill="#64748b">{v}</text>)}
+    {pts.map(p=><circle key={p.start} cx={fx(p.ambientKmWeightedC)} cy={fy(p.l100)} r={4} fill={fwCol(p.shadeClass)} fillOpacity={0.85}><title>{fwTip(p)}</title></circle>)}
+    <text x={(PL+W-PR)/2} y={H-4} textAnchor="middle" fontSize={10} fill="#334155">ambient, °C (weekly, km-weighted)</text>
+    <text x={10} y={(PT+H-PB)/2} textAnchor="middle" fontSize={10} fill="#334155" transform={`rotate(-90 10 ${(PT+H-PB)/2})`}>L/100 km</text>
+  </svg>;
+}
+function FuelWeekly(){
+  const F=S.fuelWeekly; if(!F) return null;
+  const R=F.rules, ref=F.reference, X=F.zeroLitre.excluded;
+  const TH=(S.seasonalCharts&&S.seasonalCharts._meta)?S.seasonalCharts._meta.thresholds:null;
+  const ci=c=>c?` (${c[0].toFixed(2)}–${c[1].toFixed(2)})`:"";
+  const key=(col,label)=><span style={{marginRight:12,whiteSpace:"nowrap"}}><span style={{display:"inline-block",width:10,height:10,background:col,opacity:0.6,marginRight:4,verticalAlign:"middle"}}></span>{label}</span>;
+  return <div>
+    <p style={{fontSize:12,color:"#475569",margin:"0 0 6px"}}>Each point is the total litres divided by the total kilometres of the fuel-logged trips of one week (Monday to Sunday), from {ref.firstDay} to {ref.lastDay}; {ref.trips} trips, {Math.round(ref.km)} km. All data, not filtered by the season selector.</p>
+    <div style={{fontSize:10.5,color:"#334155",marginBottom:4}}>Background: the thermal class that holds at least half of the week's km. {key(fwCol("warm"),COHORT_META.warm.label)}{key(fwCol("shoulder"),COHORT_META.shoulder.label)}{key(fwCol("cold"),COHORT_META.cold.label)}{key(FW_MIXED,"mixed")}{TH&&<span>Class of a drive by ambient temperature, °C: cold {TH.cold}, shoulder {TH.shoulder.replace("&&","and")}, warm {TH.warm}.</span>}</div>
+    <FuelWeeklyChart F={F}/>
+    <div style={{fontSize:10.5,color:"#64748b",lineHeight:1.5,margin:"4px 0 10px"}}>Vertical lines: approximate 95% intervals from at most 7 days, so likely too narrow (dashed where only 5 or 6 days). Hollow points (under {R.solidMinDays} days or under {R.solidMinKm} km) have no interval drawn and are not joined. † one day holds more than half of the week's km. Lower bars: kilometres of the week; the dark part was driven in trips under 5 km.</div>
+    <div style={{overflowX:"auto"}}><table style={{fontSize:10,borderCollapse:"collapse",width:"100%"}} data-fuel-weekly-months="1"><thead><tr style={{color:"#64748b"}}>{["month","trips · days","L/100 km (95% CI)","flat-counter trips counted as 0 L","trips of 2 km or more","trip-length-standardised (95% CI)","trips · days of 20 km or more","ambient, °C","km in trips < 5 km"].map(h=><th key={h} style={{padding:"2px 4px",textAlign:"left"}}>{h}</th>)}</tr></thead><tbody style={{whiteSpace:"nowrap"}}>
+      {F.months.map(m=><tr key={m.month} style={{borderTop:"1px solid #e2e8f0"}}><td style={{padding:"2px 4px"}}>{_MON[Number(m.month.slice(5,7))-1]} {m.month.slice(0,4)}{m.partial?" (part)":""}</td><td style={{padding:"2px 4px"}}>{m.nTrips} · {m.nDays}</td><td style={{padding:"2px 4px",fontWeight:700}}>{m.l100.toFixed(2)}{ci(m.ci95)}</td><td style={{padding:"2px 4px"}}>{F.zeroLitre.months[m.month].l100.toFixed(2)}{ci(F.zeroLitre.months[m.month].ci95)}</td><td style={{padding:"2px 4px"}}>{m.km2plus?`${m.km2plus.est.toFixed(2)}${ci(m.km2plus.ci95)}`:"not shown"}</td><td style={{padding:"2px 4px"}}>{m.standardised.est!=null?`${m.standardised.est.toFixed(2)}${ci(m.standardised.ci95)}`:"not shown"}{m.fewLongTrips?" *":""}</td><td style={{padding:"2px 4px"}}>{m.standardised.bands[">=20"].nTrips} · {m.standardised.bands[">=20"].nDays}</td><td style={{padding:"2px 4px"}}>{m.ambientKmWeightedC}</td><td style={{padding:"2px 4px"}}>{Math.round(100*m.shareKmUnder5km)}%</td></tr>)}
+    </tbody></table></div>
+    <div style={{fontSize:10.5,color:"#334155",lineHeight:1.5,margin:"6px 0 10px"}}>The standardised column gives every month the same trip-length mix (share of all fuel-logged km: {F.rules.bandsKm.map(b=>`${b.replace(">=","≥")} km ${Math.round(100*ref.bandKmWeights[b])}%`).join(", ")}). It evens out the mix of three trip-length bands; differences within bands, route and period remain. * Few long trips (under {F.rules.fewLongTripsBelow} of 20 km or more): the interval is approximate.</div>
+    <div style={{fontSize:10.5,color:"#334155",lineHeight:1.5,margin:"0 0 10px"}} data-fuel-weekly-excluded="1">Left out of the main figures, from the first fuel-logged day: {X.zero.nTrips} trips ({X.zero.km} km) whose fuel counter did not move and whose logged fuel rate stayed at zero; {X.noCounterColumn.nTrips} drives ({X.noCounterColumn.km} km) without a counter column; {X.outlierOrNoKm.nTrips} drive ({X.outlierOrNoKm.km} km) excluded as an outlier or without distance{X.other.nTrips?`; ${X.other.nTrips} others (${X.other.km} km)`:""}. Leaving out the first group raises the main figures. Counting those trips as 0 L gives the monthly column above; the largest weekly change is {Math.abs(F.zeroLitre.maxWeeklyShift.l100).toFixed(2)} L/100 km (week of {fwDay(F.zeroLitre.maxWeeklyShift.weekStart)}).</div>
+    <div style={{fontSize:12,fontWeight:700,color:"#0f172a",marginBottom:2}}>Weekly consumption against ambient temperature</div>
+    <div style={{fontSize:10.5,color:"#64748b",marginBottom:2}}>Filled weeks only, coloured by thermal class; no line is fitted. Route mix and trip length differ between weeks.</div>
+    <FuelWeeklyScatter F={F}/>
+    <div style={{fontSize:10.5,color:"#64748b",lineHeight:1.5,marginTop:6}}>Descriptive only. Season, route mix, trip length and period move together, so this does not estimate a seasonal or temperature effect. Fuel is the logged / app-calculated counter, not corrected for the change in battery charge; coverage starts in August, so there is no full year. Ambient is recorded by the driver and weighted by the km of the fuel-logged trips; it is not weather-station data. The thermal class is the study's cold / shoulder / warm class of each drive, not the calendar season.</div>
+  </div>;
+}
 function FuelDistributionTrend(){
   const Z=S.fuelAnalytics; if(!Z) return null;
   const coh=useCohort(); const F=Z.fuel11, D=F.distribution.primary_km_ge_2;
@@ -11048,7 +11129,7 @@ function FuelDistributionTrend(){
         {[["trip-weighted","tripWeighted","trip_"],["distance-weighted","distanceWeighted","dist_"]].map(([lab,k,pre])=><tr key={k} style={{borderTop:"1px solid #f1f5f9"}}><td style={{padding:"2px 8px"}}>{lab} L/100 km (95% CI)</td>{["q10","q25","q50","q75","q90"].map(q=><td key={q} style={{padding:"2px 8px",textAlign:"center"}}>{D.est[k][q].toFixed(2)}{D.ci95?<span style={{color:"#94a3b8"}}> ({D.ci95[pre+q][0].toFixed(1)}–{D.ci95[pre+q][1].toFixed(1)})</span>:""}</td>)}</tr>)}</tbody></table>
       <table style={{fontSize:10,borderCollapse:"collapse"}}><thead><tr style={{color:"#64748b"}}><th style={{padding:"2px 8px",textAlign:"left"}}>window start</th><th style={{padding:"2px 8px"}}>trips · days</th><th style={{padding:"2px 8px"}}>pooled L/100 km (95% CI)</th><th style={{padding:"2px 8px"}}>km in trips &lt; 5 km</th><th style={{padding:"2px 8px"}}>trips with start coolant &lt; 40 °C</th><th style={{padding:"2px 8px",textAlign:"left"}}>support</th></tr></thead><tbody>
         {win.map(x=><tr key={x.start} style={{borderTop:"1px solid #f1f5f9"}}><td style={{padding:"2px 8px"}}>{x.start}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{x.nTrips} · {x.nDays}</td><td style={{padding:"2px 8px",textAlign:"center",fontWeight:700}}>{x.pooledL100.est.toFixed(2)}{x.pooledL100.ci95?` (${x.pooledL100.ci95[0].toFixed(2)}–${x.pooledL100.ci95[1].toFixed(2)})`:""}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{Math.round(x.shareKmInTripsUnder5km*100)}%</td><td style={{padding:"2px 8px",textAlign:"center"}}>{Math.round(x.shareTripsStartCoolantUnder40C*100)}%</td><td style={{padding:"2px 8px"}}>{x.support}{x.km<WINDOW_KM_FLOOR?`; under ${WINDOW_KM_FLOOR} km, not plotted`:""}</td></tr>)}</tbody></table>
-      <div style={{fontSize:10.5,color:"#334155",marginTop:6}}>The trip-weighted and the distance-weighted distributions are different statistics. The trip-weighted median is {D.est.tripWeighted.q50.toFixed(2)} L/100 km and the distance-weighted median is {D.est.distanceWeighted.q50.toFixed(2)} L/100 km. They differ because short, high-rate trips count more by number than by distance. {ovl?"The 95% intervals of the windows overlap":"Some window intervals do not overlap"}. The share of km driven in trips under 5 km goes from {Math.round(shown[0].shareKmInTripsUnder5km*100)}% to {Math.round(shown[shown.length-1].shareKmInTripsUnder5km*100)}% (first and last windows of at least {WINDOW_KM_FLOOR} km). The windows are therefore descriptive only: they show a change in trip mix, not a consumption trend. There is no trend test and no seasonal reading. A window with no eligible trips would appear as a gap. Windows under {WINDOW_KM_FLOOR} km keep the distance bar but get no point (a display rule, not a statistical threshold); their values are in the table. The rates are not corrected for the change in battery charge. Basis: raw/ = sha256-verified originals (M366); not M299-reproducible.</div>
+      <div style={{fontSize:10.5,color:"#334155",marginTop:6}}>The trip-weighted and the distance-weighted distributions are different statistics. The trip-weighted median is {D.est.tripWeighted.q50.toFixed(2)} L/100 km and the distance-weighted median is {D.est.distanceWeighted.q50.toFixed(2)} L/100 km. They differ because short, high-rate trips count more by number than by distance. {ovl?"The 95% intervals of the windows overlap":"Some window intervals do not overlap"}. The share of km driven in trips under 5 km goes from {Math.round(shown[0].shareKmInTripsUnder5km*100)}% to {Math.round(shown[shown.length-1].shareKmInTripsUnder5km*100)}% (first and last windows of at least {WINDOW_KM_FLOOR} km). The windows are therefore descriptive only: they show a change in trip mix, not a consumption trend. There is no trend test and no seasonal reading.{S.fuelWeekly?" The weekly chart above shows consumption beside thermal class and ambient temperature, descriptively.":""} A window with no eligible trips would appear as a gap. Windows under {WINDOW_KM_FLOOR} km keep the distance bar but get no point (a display rule, not a statistical threshold); their values are in the table. The rates are not corrected for the change in battery charge. Basis: raw/ = sha256-verified originals (M366); not M299-reproducible.</div>
     </div>}
     </NotesIf>
   </div></FxCohortGate>;
@@ -14618,6 +14699,7 @@ export default function App() {
         <Section title="Fuel consumption figures side by side (L/100 km)" accent="#0f766e"><FuelReconcile/></Section>
         <Section seasonAware title={`Fuel data consistency: rate integral versus counter (logged/app-calculated; ${S.fuelAnalytics?.reconciliation?.analysisEligible} trips)`} accent="#0f766e"><FuelAgreement/></Section>
         <Section seasonAware title="Fuel consumption versus trip length (logged counter; descriptive)" accent="#0f766e"><FuelVsTripLength/></Section>
+        {S.fuelWeekly && <Section title="Fuel consumption week by week, with season and ambient temperature (logged counter; descriptive)" accent="#0f766e"><FuelWeekly/></Section>}
         <Section seasonAware title="Fuel use across trips and over time (logged counter; descriptive)" accent="#0f766e"><FuelDistributionTrend/></Section>
         <Section seasonAware title="Fuel rate on full-resolution trip distance (logged counter; beside the 2 km set)" accent="#0f766e"><FuelFullResView/></Section>
         <Section seasonAware title="Short fuel-logged trips and trips the counter-based rate leaves out (logged counter and rate; descriptive)" accent="#0f766e"><FuelShortTripsView/></Section>

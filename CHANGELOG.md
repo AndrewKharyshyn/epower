@@ -4,6 +4,17 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M986 (2026-12-30): Weekly fuel consumption beside ambient temperature and thermal class (Fuel tab)
+
+**Rationale.** Owner request (chat, 2026-12-29): show how average fuel consumption moves with season and ambient temperature. New block fuelWeekly (tools/fuel_weekly.py, spec analyses/M986_spec.md Rev 2 with post-audit additions) and a Fuel-tab section: weekly pooled L/100 km with day-clustered intervals, km-weighted ambient, thermal-class shading, monthly table with a trip-length-standardised column, flat-counter sensitivity (trips counted as 0 L) and excluded-drive counts. Descriptive only: no seasonal or temperature effect; no article figure. Blind audit reproduced the figures (weekly, monthly and the sensitivity); Director: publish with the added disclosures. Fuel tab text pins re-pinned; other tabs unchanged.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Checks run locally.** semantic gate 2937 passed, 0 failed; validate_jsdom, the fuel, view and cold-fixture jsdom tests, the ingestion-stage tests and the new known-answer test pass. release_check / ci_local not run locally (owner 2026-12-26); CI is the full gate.
+
+**Files.** `tools/fuel_weekly.py`, `tests/synthetic/test_fuel_weekly.py`, `xtrail_summary.jsx`, `summary_arrays.json`, `xtrail_dashboard.html`, `tools/ingest_stages.json`, `.github/workflows/ci.yml`.
+
+
 ## M985 (2026-12-30): Cloud-derived and heat-soak blocks refreshed on 948 drives
 
 **Rationale.** Carried cloud and heat-soak blocks refreshed on the 948-drive master by the M909 recipe, rules unchanged (spec analyses/M985_spec.md; export of 2026-12-28, already imported at M983).
