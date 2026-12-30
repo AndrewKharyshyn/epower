@@ -848,7 +848,7 @@ function Glossary({ onClose }) {
   );
 }
 function Kpi({ label, value, unit, sub, color="#60a5fa" }) {
-  const two = x => typeof x === "number" && isFinite(x) && Math.abs(x) >= 1 ? Math.round(x * 100) / 100 : typeof x === "string" ? x.replace(/\b[1-9]\d*\.\d{3,}/g, m => String(Math.round(Number(m) * 100) / 100)) : x;   // M991: at most two decimals on screen (values below 1 keep theirs)
+  const two = x => typeof x === "number" && isFinite(x) && Math.abs(x) >= 1 ? Math.round(x * 100) / 100 : typeof x === "string" ? x.replace(/\b[1-9]\d*\.\d{3,}/g, m => String(Math.round(Number(m) * 100) / 100)) : x;   // M992: at most two decimals on screen (values below 1 keep theirs)
   const shown = two(value), shownSub = two(sub);
   return (
     <div style={{ textAlign:"center", background:"#f1f5f9", borderRadius:8, padding:"12px 8px" }}>
@@ -1227,7 +1227,7 @@ function BandSeries({ series, xLabel, yLabel, xlog=false, zero=false, refLine, y
           );
         })}
         {spreadLabels && (() => {
-          // M991: one label column per x position; labels are ordered by value and pushed apart so that they never overlap
+          // M992: one label column per x position; labels are ordered by value and pushed apart so that they never overlap
           const cols = {}; M.series.forEach((s, si) => s.pts.filter(p => p.kind !== "none").forEach(p => { (cols[p.x] || (cols[p.x] = [])).push({ y: yS(p.est), v: p.est, x: xS(p.x) + dx(si), c: s.color || COL[si % 4] }); }));
           const xmax = Math.max(...Object.keys(cols).map(Number));
           return Object.keys(cols).map(key => {
@@ -5787,7 +5787,7 @@ function PowerDurationView(){
   const coh=useCohort();
   const B=S.powerDuration, [st,setSt]=useState(null);
   if(!B||!B.strata) return null;
-  const groups={...(B.combined&&coh!=="compare"?{combined:B.combined}:{}),...B.strata};   // M991: both cadences together is the default view, never in Compare mode
+  const groups={...(B.combined&&coh!=="compare"?{combined:B.combined}:{}),...B.strata};   // M992: both cadences together is the default view, never in Compare mode
   const keys=Object.keys(groups).filter(k=>k!=="unknown"), cur=st&&groups[st]?st:keys[0], D=groups[cur];
   const f=(x,n=1)=>x==null?"—":Number(x).toFixed(n), pv=x=>x&&x.value!=null?`${f(x.value)}${x.ci95?` (${f(x.ci95[0])}–${f(x.ci95[1])})`:""}`:"—";
   const lab={combined:"Combined cadences",fast:"fast-polled drives",slow:"slow-polled drives"};
@@ -5826,7 +5826,7 @@ function PowerDurationUninterruptedView(){
   const coh=useCohort();
   const B=S.powerDurationUninterrupted, [st,setSt]=useState(null);
   if(!B||!B.strata) return null;
-  const groups={...(B.combined&&coh!=="compare"?{combined:B.combined}:{}),...B.strata};   // M991: both cadences together is the default view, never in Compare mode
+  const groups={...(B.combined&&coh!=="compare"?{combined:B.combined}:{}),...B.strata};   // M992: both cadences together is the default view, never in Compare mode
   const keys=Object.keys(groups).filter(k=>k!=="unknown"), cur=st&&groups[st]?st:keys[0], D=groups[cur];
   const f=(x,n=1)=>x==null?"—":Number(x).toFixed(n), pv=x=>x&&x.value!=null?`${f(x.value)}${x.ci95?` (${f(x.ci95[0])}–${f(x.ci95[1])})`:""}`:"—", pc=x=>x==null?"—":`${(100*x).toFixed(0)} %`;
   const lab={combined:"Combined cadences",fast:"fast-polled drives",slow:"slow-polled drives"};
@@ -6102,7 +6102,7 @@ function traceValueTicks(lo, hi){
 }
 function TraceStack({ id, title, data, panels, marks=[], span=null, ariaLabel }) {
   const t=data.t||[], n=t.length; if(!n) return null;
-  const W=360, PL=44, PT=16, pH=74, gap=26, PR=panels.some(P=>(P.refs||[]).length)?58:10, pw=W-PL-PR;   // M991: reference labels sit right of the plot, off the lines
+  const W=360, PL=44, PT=16, pH=74, gap=26, PR=panels.some(P=>(P.refs||[]).length)?58:10, pw=W-PL-PR;   // M992: reference labels sit right of the plot, off the lines
   const xS=v=>PL+v/Math.max(1,n-1)*pw, body=panels.length*pH+(panels.length-1)*gap;
   const tTicks=traceTimeTicks(Math.max(1,n-1));
   /* mark labels are laid out in rows under the panels: a label that would touch an earlier one in the same row drops to the next row (no overlap) */

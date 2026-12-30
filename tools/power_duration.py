@@ -294,7 +294,7 @@ def main():
     res["populations"] = {"withPairs": int(sum(1 for r in recs.values() if r.get("ok"))), "excludedNullOrAnomaly": int(sum(1 for r in recs.values() if r.get("ok") and r["excluded"])),
                           "eligibleCanonicalClean": len(el), "notOk": stats["notOk"]}
     res["strata"] = {c: stratum_block([r for r in el if r["cadence"] == c]) for c in ("fast", "slow", "unknown") if any(r["cadence"] == c for r in el)}
-    res["combined"] = stratum_block([r for r in el if r["cadence"] in ("fast", "slow")])   # M991: both cadences together, a mixture, never a correction
+    res["combined"] = stratum_block([r for r in el if r["cadence"] in ("fast", "slow")])   # M992: both cadences together, a mixture, never a correction
     res["unknownCadenceDriveSharePct"] = round(100.0 * sum(1 for r in el if r["cadence"] == "unknown") / len(el), 2) if el else None
     res["rawListSha256"] = hashlib.sha256(json.dumps(sorted((r["file"], r["rawSha256"]) for r in recs.values())).encode()).hexdigest()
     json.dump(res, open(OUT if not only else OUT.replace(".json", "_sample.json"), "w", encoding="utf-8"), indent=1, default=float)
@@ -327,12 +327,12 @@ def splice(res):
              "rule": {"windowsS": list(WINDOWS), "primary": "exact continuous-start extremum of the window mean per segment (breakpoints plus roots of P(s + W) = P(s))", "lowerBracket": "1 s start grid anchored at each segment start",
                       "sensitivity": "the same grid shifted by 0.5 s; eligible-duration subsets >= 600 s / 1800 s; the extreme within the first 600 s of eligible time",
                       "discharge": "max(0, max window mean)", "charge": "max(0, -min window mean), reported as a magnitude", "gap": "raw step > 5 s ends the segment; no window spans a gap",
-                      "strata": "logger cadence regime (fast / slow / unknown); no contrast between strata; the combined leaf (M991) is a mixture of the two cadences",
+                      "strata": "logger cadence regime (fast / slow / unknown); no contrast between strata; the combined leaf (M992) is a mixture of the two cadences",
                       "intervals": f"day-clustered percentile bootstrap, seed {SEED}, {DRAWS} draws; per-drive-weighted percentile; only if n_drives*(1-q) >= 5 and days >= {MIN_DAYS} (p99 days >= {MIN_DAYS_P99}); never for the maximum"},
              "populations": res["populations"], "knownAnswer": res["knownAnswer"], "strata": res["strata"], "combined": res["combined"], "flags": flags,
              "limits": ["observed, window-based extrema of a logged, reconstructed I x V power: not ratings, capabilities, limits, operating-condition percentiles or time-weighted percentiles; longer windows can include reversals (net moving means)",
                         "the per-drive maximum rises with the eligible time of the drive (more windows): the Spearman correlation with eligible duration, the 600 s exposure-standardised extreme and the duration-restricted subsets are given beside the primary",
-                        "the 1 s grid value is a start-grid dependent lower approximation of the exact value", "the strata are not comparable (cadence invariance fails); the combined leaf (M991) is a mixture of two logger cadences, not a correction",
+                        "the 1 s grid value is a start-grid dependent lower approximation of the exact value", "the strata are not comparable (cadence invariance fails); the combined leaf (M992) is a mixture of two logger cadences, not a correction",
                         "the percentiles are per-drive-weighted: a long drive and a short drive count once each",
                         "the uninterrupted-direction variant of the audit is not built here (named follow-up); speed, SoC and temperature at the argmax are cached, unanalysed"]}
     block = json.loads(json.dumps(block, default=float))

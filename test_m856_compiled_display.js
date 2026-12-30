@@ -54,7 +54,7 @@ const BAD=/\bpooled\b|\bcorrected\b|more accurate|\btrue (level|value)\b|\brepre
   for(const t of TABS){await goTab(t);if(d.querySelector('[data-packets-stratum]')){pk=t;break;}}
   ok('packets section found',!!pk);
   if(pk){
-    ok('packets: the compiled view is the default (M991, owner 2026-12-30)',!!d.querySelector('[data-packets-compiled]'));
+    ok('packets: the compiled view is the default (M992, owner 2026-12-30)',!!d.querySelector('[data-packets-compiled]'));
     const b=d.querySelector('[data-packets-stratum="compiled"]');ok('packets: compiled button exists',!!b);
     if(b){click(b);await sleep(300);const n=d.querySelector('[data-packets-compiled]');
       ok('packets: label, run share and drive share printed',!!n&&/Both cadences \(compiled\)/.test(n.textContent)&&/% of runs/.test(n.textContent)&&/% of drives/.test(n.textContent)&&/not a correction and not comparable with a single-cadence value/.test(n.textContent));

@@ -39,7 +39,6 @@ Owner: "Do these steps in order, then stop": (1) CI tests and pins, (2) M119-v2 
 ### 0.00b Car mass per drive from cloud data (owner instruction 2026-12-29)
 Owner, verbatim: "I want you to use cloud data to define car mass per drive instead of the hardcoded assumed mass".
 - [CLOSED 2026-12-30, M990] Per-drive estimated mass is applied (spec `analyses/M990_spec.md`, `drive_mass.csv`, `tools/drive_mass.py` inside ingest_core; audit and Director `analyses/M990_*.json`). Not re-evaluated: B6 and sampling gates. A cloud export must be imported before the mass rows of new drives are written (a row is frozen): handle in 0.00a.
-- [OPEN] Own milestone (spec, blind audit, Director): start from `analyses/M753_spec.md` (owner seat weights, luggage by class) and `_mass_for_drive` in `compute_summary_arrays.py`; drives without belt data keep the class value; say estimated, never measured.
 
 ### 0.00a Every chart updates by default (owner instruction 2026-12-29, after the M983 merge)
 Owner, verbatim: "Automatic cloud chart refresh - Agree. This must be by default. Every chart should be updated to reflect the new drives."
@@ -49,8 +48,8 @@ Owner, verbatim: "Automatic cloud chart refresh - Agree. This must be by default
 
 ### 0.00 Rerun-cost steps (owner approved 2026-12-29, after the M983 merge; startable in a fresh session: "do rerun-cost steps 1 and 2")
 Basis: a read-only analysis of 2026-12-29 (not independently verified; re-check against the code first).
-1. [OPEN] Step 1 (about 1 h plus one full run), three causes of needless reruns: (a) `analyses/leaf_guard_rules.json` is a `STAGE_INPUTS` entry of `ingest_core` (`tools/ingest_checkpoint.py`), so any edit restarts at stage 3: move `carry_lost_leaves` (`tools/ingest_core.py`) into a cheap late stage (before the stamp stages: `tools/stage_order` lint forbids payload writes after them); (b) `scenario_refresh` (about 40 min) reran although its inputs looked unchanged: its record sits in `analyses/M713`, which rollback restores; its declared needs (`restart_census`, `cadence_regime`) are not in the freshness record; (c) the cached arrays build (`tools/core_subcheckpoint.py`) is keyed on all of `ingest_core`'s code: key it on the builder code only.
-2. [OPEN] Step 2 (1-2 h plus one run): record, report-only, the files and top-level `summary_arrays.json` keys each stage really reads and writes.
+1. [DONE M991, not yet exercised by an ingestion] Step 1 (about 1 h plus one full run), three causes of needless reruns: (a) `analyses/leaf_guard_rules.json` is a `STAGE_INPUTS` entry of `ingest_core` (`tools/ingest_checkpoint.py`), so any edit restarts at stage 3: move `carry_lost_leaves` (`tools/ingest_core.py`) into a cheap late stage (before the stamp stages: `tools/stage_order` lint forbids payload writes after them); (b) `scenario_refresh` (about 40 min) reran although its inputs looked unchanged: its record sits in `analyses/M713`, which rollback restores; its declared needs (`restart_census`, `cadence_regime`) are not in the freshness record; (c) the cached arrays build (`tools/core_subcheckpoint.py`) is keyed on all of `ingest_core`'s code: key it on the builder code only.
+2. [DONE M991; set XT_IO_TRACE=keys at the next ingestion] Step 2 (1-2 h plus one run): record, report-only, the files and top-level `summary_arrays.json` keys each stage really reads and writes.
 3. [WAITS on 2] Later, only if wanted: a dependency graph instead of the linear chain, then splitting `build_summary_arrays`. Guards: unknown dependency means rerun; compare a partial run with a full one; final gates always run.
 
 ### 0.0 Opened by the M908 ingestion (2026-12-16; Director rulings in `analyses/M908_*_director_ruling.json`, CHANGELOG M908)

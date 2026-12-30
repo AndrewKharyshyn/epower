@@ -1,4 +1,4 @@
-// M991: pins re-pinned (dashboard adjustments, combined view, label fixes, model moved, coverage chart removed).
+// M992: pins re-pinned (dashboard adjustments, combined view, label fixes, model moved, coverage chart removed).
 // M989: pins re-pinned (weekly fuel value labels, held-back wording, white panels, RPM table header, larger charts); old pins reproduced from the origin/main build.
 // M988: pins re-pinned (cell-channel snapshot section removed, two BMS labels reworded); old pins reproduced from the M987 build.
 // M987: pins re-pinned (chart readability: trace ticks, temperature-range labels, heat-soak held-out charts); old pins reproduced from the origin/main build.

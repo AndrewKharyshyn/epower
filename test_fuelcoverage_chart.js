@@ -1,4 +1,4 @@
-// test_fuelcoverage_chart.js (M664, UI-05; chart removed in M991 by owner request 2026-12-30): the Fuel-tab banner draws no coverage chart; the text and the month table still state the coverage from the payload.
+// test_fuelcoverage_chart.js (M664, UI-05; chart removed in M992 by owner request 2026-12-30): the Fuel-tab banner draws no coverage chart; the text and the month table still state the coverage from the payload.
 const fs=require('fs');const {JSDOM}=require('jsdom');
 if(typeof globalThis.MessageChannel==='undefined'){globalThis.MessageChannel=class{constructor(){this.port1={onmessage:null,postMessage:d=>setImmediate(()=>this.port1.onmessage&&this.port1.onmessage({data:d}))};this.port2={postMessage:d=>setImmediate(()=>this.port1.onmessage&&this.port1.onmessage({data:d}))}}}}
 const html=fs.readFileSync(process.env.XT_HTML||'xtrail_dashboard.html','utf8');

@@ -1,4 +1,4 @@
-# M991 spec: "Combined cadences" view of the two power-demand sections (pre-registered before computing)
+# M992 spec: "Combined cadences" view of the two power-demand sections (pre-registered before computing)
 
 Owner request (2026-12-30, verbatim): "A1: Add \"Combined cadences\" button (slow+fast-polled). Button active by default and shows combined data."
 Sections: "Observed Power Demand by Window Length" (`powerDuration`) and "... Without a Change of Direction" (`powerDurationUninterrupted`).

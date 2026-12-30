@@ -382445,7 +382445,7 @@
    "discharge": "max(0, max window mean)",
    "charge": "max(0, -min window mean), reported as a magnitude",
    "gap": "raw step > 5 s ends the segment; no window spans a gap",
-   "strata": "logger cadence regime (fast / slow / unknown); no contrast between strata; the combined leaf (M991) is a mixture of the two cadences",
+   "strata": "logger cadence regime (fast / slow / unknown); no contrast between strata; the combined leaf (M992) is a mixture of the two cadences",
    "intervals": "day-clustered percentile bootstrap, seed 42, 4000 draws; per-drive-weighted percentile; only if n_drives*(1-q) >= 5 and days >= 5 (p99 days >= 20); never for the maximum"
   },
   "populations": {
@@ -384814,7 +384814,7 @@
    "observed, window-based extrema of a logged, reconstructed I x V power: not ratings, capabilities, limits, operating-condition percentiles or time-weighted percentiles; longer windows can include reversals (net moving means)",
    "the per-drive maximum rises with the eligible time of the drive (more windows): the Spearman correlation with eligible duration, the 600 s exposure-standardised extreme and the duration-restricted subsets are given beside the primary",
    "the 1 s grid value is a start-grid dependent lower approximation of the exact value",
-   "the strata are not comparable (cadence invariance fails); the combined leaf (M991) is a mixture of two logger cadences, not a correction",
+   "the strata are not comparable (cadence invariance fails); the combined leaf (M992) is a mixture of two logger cadences, not a correction",
    "the percentiles are per-drive-weighted: a long drive and a short drive count once each",
    "the uninterrupted-direction variant of the audit is not built here (named follow-up); speed, SoC and temperature at the argmax are cached, unanalysed"
   ],
@@ -385925,7 +385925,7 @@
    "lowerBracket": "1 s start grid anchored at the run start (not a subset of the M552 grid)",
    "sensitivity": "0.5 s shifted grid; first 600 s of eligible run time; near-zero brackets: no interpolated tail, deadband at the current quantum, current offset +/- I_offset_A_applied",
    "population": "primary percentile base is conditional on an eligible run (eligible share beside it); the zero-included version is secondary; a drive with no segment of length W is absent",
-   "strata": "logger cadence regime (fast / slow / unknown); no contrast between strata; the combined leaf (M991) is a mixture of the two cadences",
+   "strata": "logger cadence regime (fast / slow / unknown); no contrast between strata; the combined leaf (M992) is a mixture of the two cadences",
    "intervals": "day-clustered percentile bootstrap, seed 42, 4000 draws, as powerDuration"
   },
   "populations": {
@@ -391905,7 +391905,7 @@
    "observed one-direction window extrema of a logged, reconstructed I x V power: not ratings, capabilities, limits or operating percentiles",
    "the difference of the pooled percentiles of the net and the uninterrupted values is not the percentile of the per-drive differences; the per-drive difference is given separately",
    "runs are cut at the first sign change, so the result depends on the current offset and on noise near P = 0; the near-zero brackets quantify this and are not gates",
-   "cadence limits the resolution of a crossing; strata are not comparable; the combined leaf (M991) is a mixture of two logger cadences, not a correction",
+   "cadence limits the resolution of a crossing; strata are not comparable; the combined leaf (M992) is a mixture of two logger cadences, not a correction",
    "the M552 values (powerDuration) are unchanged and remain the net-mean estimand"
   ]
  },

@@ -1,5 +1,5 @@
 {
- "milestone": "M991",
+ "milestone": "M992",
  "auditor": "analytical-auditor, blind (did not read the producers, the payload or their caches)",
  "scope": "combined (fast + slow polled) leaves of powerDuration and powerDurationUninterrupted",
  "result": "reproduced: nDrives 932, nDays 174; net-window p50, p95 and p95 day-clustered CI for W = 5, 10, 30, 60, 120 s in both directions, and the one-direction p95 and drive counts, equal the stored values to the stored precision",

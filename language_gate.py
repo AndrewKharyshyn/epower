@@ -899,7 +899,7 @@ def cell_spread_trend_violations(ci95, texts):
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
-RULES.append(Rule("M991-no-pooled-power-demand", "regex", "M991 (owner 2026-12-30): the two power-demand sections now have a Combined cadences view, so the former sentences saying that no pooled value is given there are false",
+RULES.append(Rule("M992-no-pooled-power-demand", "regex", "M992 (owner 2026-12-30): the two power-demand sections now have a Combined cadences view, so the former sentences saying that no pooled value is given there are false",
                   rx=r"\btwo cadence strata are shown separately and are not comparable no pooled value is given\b|\bcadence groups are not pooled and not compared\b|\bthis cadence group only the two groups are not pooled\b|\bslower logger misses short peaks\b"))
 # M856 (spec analyses/M856_spec.md Rev 3, section 11; required change d): language rule `M856-compiled-wording` for the compiled (both-cadence / all-log) views.
 # Pre-freeze dry-run ledger (a text search on the M855 build over rendered tab dumps / payload strings / summary_config.json / xtrail_summary.jsx strings; hits tabs/payload/config/jsx):
