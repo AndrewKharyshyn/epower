@@ -4,6 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M987 (2026-12-30): Chart readability: trace ticks, temperature-range colours and axis, heat-soak labels and held-out charts
+
+**Rationale.** Owner request: second gridlines and round value ticks on the example traces; ambient rows coloured by cohort under one column heading with the axis ending at the data; heat-soak value labels moved off the dots; held-out charts white, one per row, with separated labels. No payload value changed. The digit-masked tab-text pins touched by these charts are re-pinned.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Files.** `xtrail_summary.jsx`, `xtrail_dashboard.html`.
+
+
 ## M986 (2026-12-30): Weekly fuel consumption beside ambient temperature and thermal class (Fuel tab)
 
 **Rationale.** Owner request (chat, 2026-12-29): show how average fuel consumption moves with season and ambient temperature. New block fuelWeekly (tools/fuel_weekly.py, spec analyses/M986_spec.md Rev 2 with post-audit additions) and a Fuel-tab section: weekly pooled L/100 km with day-clustered intervals, km-weighted ambient, thermal-class shading, monthly table with a trip-length-standardised column, flat-counter sensitivity (trips counted as 0 L) and excluded-drive counts. Descriptive only: no seasonal or temperature effect; no article figure. Blind audit reproduced the figures (weekly, monthly and the sensitivity); Director: publish with the added disclosures. Fuel tab text pins re-pinned; other tabs unchanged.
