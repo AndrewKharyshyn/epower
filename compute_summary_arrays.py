@@ -3306,6 +3306,10 @@ def _official_disclosure_correlation(dm, cfg, cyc, fade_modes, power_fade):
                if 'vsag_R_pack_mohm' in clean.columns
                and clean['vsag_R_pack_mohm'].notna().any() else None)
     vreg_med = (power_fade or {}).get('rMedianMohm')
+    # M998 audit: the verdict follows the stored interval. "null" is written only when the interval includes zero.
+    pf_ci = (power_fade or {}).get('ci95MohmPerMo')
+    pf_excludes_zero = bool(pf_ci) and (pf_ci[0] > 0 or pf_ci[1] < 0)
+    pf_word = 'trend estimate (direction unresolved)' if pf_excludes_zero else 'null result'
     resistance = {
         'officialNewMohm': round(r_off_new_mohm, 1),
         'officialEolMohm': round(r_off_eol_mohm, 1),
@@ -3327,7 +3331,7 @@ def _official_disclosure_correlation(dm, cfg, cyc, fade_modes, power_fade):
                  'degraded-vs-new state. The ratio between the two levels '
                  'must NEVER be read as a state-of-health percentage. The '
                  'closest contrast is a relative change, assuming the in-drive proxy scales with the sheet figure (unverified); see powerFade / '
-                 'fadeModes.power for the estimated TREND, a null result reported '
+                 'fadeModes.power for the estimated TREND, reported '
                  'separately below.')}
     if power_fade and power_fade.get('mdeRisePctPerYr') is not None \
             and od.get('capacityFadeConditionKm') and cyc.get('odometer'):
@@ -3341,7 +3345,7 @@ def _official_disclosure_correlation(dm, cfg, cyc, fade_modes, power_fade):
             'detectionFloorPctSoFar': mde_pct_so_far,
             'withinDetectionFloor': bool(expected_pct_so_far <= mde_pct_so_far),
             'note': ('Linear-in-throughput approximation ONLY, for sanity-'
-                     'checking the null result -- not a fitted degradation '
+                     f'checking the {pf_word} -- not a fitted degradation '
                      'law. At the current mileage fraction of the official '
                      f"{od['capacityFadeConditionKm']:,} km life point "
                      f"({round(km_frac*100,1)}%), the disclosed lifetime IR "
@@ -3435,10 +3439,12 @@ def _official_disclosure_correlation(dm, cfg, cyc, fade_modes, power_fade):
              f"{od['powerFadePct']}% power / +{od['internalResistanceIncreasePct']}% IR "
              f"@ {od['expectedLifeKm']:,} km",
              (f"slope {power_fade.get('slopeMohmPerMoTctrl')} m\u03a9/mo, 95% CI "
-              f"{power_fade.get('ci95MohmPerMo')}, null" if power_fade else '\u2014'),
-             'consistent_null',
+              f"{power_fade.get('ci95MohmPerMo')}, "
+              + ('excludes zero on this specification; depends on how logging cadence is handled' if pf_excludes_zero else 'null')
+              if power_fade else '\u2014'),
+             'direction_unresolved' if pf_excludes_zero else 'consistent_null',
              (resistance['trendContext']['note'] if resistance.get('trendContext')
-              else 'Measured trend is a null result; official life-point figures '
+              else f'Measured trend: {pf_word}; official life-point figures '
                    'are defined at full mileage, not at the current corpus window.')),
         _row('Round-trip efficiency',
              f"{od['roundTripEfficiencyPct']}% (new battery condition)",

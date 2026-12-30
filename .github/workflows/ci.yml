@@ -60,6 +60,8 @@ jobs:
           python tests/synthetic/test_m991_rerun_cost.py
           python tests/synthetic/test_m994_auto_refresh.py
           python tests/synthetic/test_m998_cloud_guards.py
+          python tests/synthetic/test_state_current.py
+          python tests/synthetic/test_state_current.py
           python tests/synthetic/test_dem_crosscheck.py
           python tests/synthetic/test_dem_grade_shares.py
           python tests/synthetic/test_grade_shares_payload.py

@@ -80,6 +80,8 @@ def build(src):
         "daysWithoutObdWithCloudMovement": [d for d in m["days"] if d["obdKm"] == 0.0 and (d["e2Km"] > 0 or d["g1Km"] > 0)],
         "cloudReportingGapDates": m["cloudReportingGapDates"],
         "cloudHoles24h": m["cloudHoles24h"],
+        "cloudGapDatesWithObd": [{"date": d["date"], "obdKm": d["obdKm"]} for d in m["days"] if d["obdKm"] > 0 and d["date"] in set(m["cloudReportingGapDates"])],      # M998 audit, owner 2026-12-31: an OBD log is always a real drive
+        "exportSpan": [m["exportSpanKyiv"][0][:10], m["exportSpanKyiv"][1][:10]],
         "obdWindows": {"rawFiles": m["windows"]["rawFiles"], "notInMaster": len(m["windows"]["notInMaster"])},
         "m739Reference": {
             "aggregateSignedDifferenceRelative": v1["aggregate_signed_bias"], "aggregateInterval95Day": v1["bias_ci95_day"],
