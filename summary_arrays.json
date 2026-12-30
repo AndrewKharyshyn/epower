@@ -367564,7 +367564,7 @@
   }
  },
  "heatSoakGapSensitivity": {
-  "basis": "recomputed on the corpus of 948 drives (master MD5 9d430137...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 fbc58064...), ambient read through the shared reader (M755 basis); recomputed at M837, rerun at M904 with the pair-to-cloud join compared in UTC (DST-aware) and refreshed at M909 and M985 on the larger corpus, not at every ingestion",
+  "basis": "recomputed on the corpus of 948 drives (master MD5 9d430137...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 fbc58064...), ambient read through the shared reader (M755 basis); recomputed at M837, rerun at M904 with the pair-to-cloud join compared in UTC (DST-aware) and refreshed at M985 on the larger corpus (previously at M909), not at every ingestion",
   "registeredMasterMd5": "9d43013775f03224b12ac0d00da2d116",
   "corpusDrives": 948,
   "pairsRegistered": 937,

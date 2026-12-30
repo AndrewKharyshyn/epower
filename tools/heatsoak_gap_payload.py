@@ -106,7 +106,7 @@ def build(res, pin=SRC_SHA):
         tau[s] = d
     n_pairs = sum(r["pairsInBin"] for r in rows)
     basis = ("recomputed on the corpus of %d drives (master MD5 %s...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 %s...), ambient read through the shared reader (M755 basis); "
-             "recomputed at M837, rerun at M904 with the pair-to-cloud join compared in UTC (DST-aware) and refreshed at M909 and M985 on the larger corpus, not at every ingestion" % (N_DRIVES, REGISTERED_MASTER[:8], GAP_TABLE_SHA[:8]))
+             "recomputed at M837, rerun at M904 with the pair-to-cloud join compared in UTC (DST-aware) and refreshed at M985 on the larger corpus (previously at M909), not at every ingestion" % (N_DRIVES, REGISTERED_MASTER[:8], GAP_TABLE_SHA[:8]))
     block = {
         "basis": basis, "registeredMasterMd5": REGISTERED_MASTER, "corpusDrives": N_DRIVES, "pairsRegistered": res["reconciliation"]["pairs"],
         "sourceFile": SRC_REL, "sourceSha256": pin, "resultToolSha256": res["toolSha256"], "seed": res["seed"], "nBoot": res["nBoot"],

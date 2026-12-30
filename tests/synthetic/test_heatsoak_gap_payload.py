@@ -81,7 +81,7 @@ import re as _re      # M913: the corpus size and the refresh milestone are read
 _n_master = len(open(os.path.join(ROOT, "drive_master.csv"), "rb").read().splitlines()) - 1
 _st = blk["staleness"]
 assert _st["carried"] is False and _st["corpusDrives"] == _n_master and _re.fullmatch(r"M\d+", _st["refreshedAt"]) and set(_st) == {"carried", "corpusDrives", "refreshedAt"}
-assert "corpus of %d drives" % _n_master in blk["basis"] and "recomputed at M837" in blk["basis"] and "rerun at M904" in blk["basis"] and ("%s on the larger corpus" % _st["refreshedAt"]) in blk["basis"] and M[:8] in blk["basis"] and hp.GAP_TABLE_SHA[:8] in blk["basis"]
+assert "corpus of %d drives" % _n_master in blk["basis"] and "recomputed at M837" in blk["basis"] and "rerun at M904" in blk["basis"] and ("refreshed at %s on the larger corpus" % _st["refreshedAt"]) in blk["basis"] and M[:8] in blk["basis"] and hp.GAP_TABLE_SHA[:8] in blk["basis"]
 assert blk["setLabels"]["A"] == "all pairs, registered corpus" and "published" not in blk["setLabels"]["A"]
 assert "not an article figure" in blk["status"] and "not re-run at every ingestion" in blk["status"]
 for k in ("estimated", "lower bound", "sensitivity", "no OBD record"):
