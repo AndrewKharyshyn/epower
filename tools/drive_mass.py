@@ -12,7 +12,7 @@ import pandas as pd
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import mass_sensitivity as MS
+import belt_mass as MS
 
 UNLADEN_KG = (1710.0, 1750.0, 1790.0)    # owner: "about 1750, without load, passengers and a driver"; the bracket covers the unobserved fuel level (spec 8.2)
 DRIVER_KG = (82.0, 83.5, 85.0)           # owner-estimated (M753 spec)
