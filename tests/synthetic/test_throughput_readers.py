@@ -88,7 +88,8 @@ def _early_calls(path):
     with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
         tree = ast.parse(fh.read())
     helpers = {n.name: n.lineno for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("_rule")}
-    found, todo = [], [n for n in tree.body]
+    guard = next((n.lineno for n in tree.body if isinstance(n, ast.If) and "__name__" in ast.unparse(n.test)), None)
+    found, todo = [(path, h, l) for h, l in helpers.items() if guard and l > guard], [n for n in tree.body]
     while todo:
         n = todo.pop()
         if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):

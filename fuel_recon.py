@@ -28,6 +28,17 @@ BASE = RE.BASE
 MASTER = 'fuel_recon_master.csv'
 FUEL_FLOW_COL = 'Витрати палива (L/h)'
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def _has_fuel(fp):
     try:
         cols = pd.read_csv(fp, nrows=0, low_memory=False).columns
@@ -249,14 +260,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
-def _rule_frame(dm):
-    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
-    import importlib.util, os
-    here = os.path.dirname(os.path.abspath(__file__))
-    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
-    spec = importlib.util.spec_from_file_location("exposure_frame", p)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m.TF.throughput_frame(dm)
-
