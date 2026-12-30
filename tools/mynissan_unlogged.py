@@ -16,6 +16,10 @@ import mynissan_thermal as th
 
 ROOT = mi.ROOT
 PINNED_MD5 = "9d43013775f03224b12ac0d00da2d116"   # M985: re-registered on the post-M983 master (was 68d11898 at M909)
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import cloud_registration as CR  # noqa: E402  (M992)
+PINNED_MD5 = CR.get("masterMd5", PINNED_MD5)
 STEP_MAX_S, STEP_MAX_KMH, JOIN_S, PAD = 35.0, mc.PHYSICAL_MAX_KMH, 120.0, 60.0
 UNLOGGED_MAX, MATCHED_MIN = 0.10, 0.90
 CLASSES = ((0.0, 30.0), (30.0, 80.0), (80.0, 1e9))

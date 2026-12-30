@@ -1,0 +1,22 @@
+{
+ "_about": "M992 (owner 2026-12-29: every block stamped carriedForward gets a stage that recomputes it or a written reason). Kinds: frozen (a record or pre-registered run-once result), snapshot (dated by design), cloudPinned (its registered analyses keep their own basis), stageNeeded (recomputable, no ingestion stage yet).",
+ "masterRefitAudit": {"kind": "frozen", "reason": "Record of one clean-room rebuild on a named published master."},
+ "masterRefitProvenance": {"kind": "frozen", "reason": "Record of one historical provenance rebuild."},
+ "engineRpmUnification": {"kind": "frozen", "reason": "One-off control-versus-treatment record of the change to the 400 rpm rule."},
+ "regenCaptureV2Study": {"kind": "frozen", "reason": "Run-once pre-registered study, locked to its own master (M466)."},
+ "regenCaptureV2HStudy": {"kind": "frozen", "reason": "Run-once pre-registered study, locked to its own master (M466)."},
+ "regenSocStandardizedStudy": {"kind": "frozen", "reason": "Run-once pre-registered study, locked to its own master (M466)."},
+ "regenLegacySensitivity": {"kind": "frozen", "reason": "Legacy regeneration sensitivity, kept at the basis of the method it documents."},
+ "fewClusterCoverage": {"kind": "frozen", "reason": "Stylised simulation that does not depend on the corpus."},
+ "exampleTraces": {"kind": "frozen", "reason": "Example selection fixed at its recorded master; re-selecting would change which drives are shown, not update a figure."},
+ "signalResolution": {"kind": "snapshot", "reason": "Dated snapshot of the logged signal grids; a re-run is its own milestone."},
+ "vregAlignmentSensitivity": {"kind": "snapshot", "reason": "Dated sensitivity snapshot; a re-run is its own milestone."},
+ "cloudCrossChecks": {"kind": "cloudPinned", "reason": "Notes copied from separately registered cloud analyses that keep their own corpus basis."},
+ "cloudSignalLookup": {"kind": "cloudPinned", "reason": "The registered tool stops on its frozen late-drive list; a new list needs a new specification."},
+ "socCeilingView": {"kind": "stageNeeded", "reason": "Recomputable from the logged data; not yet an ingestion stage."},
+ "engineStartHazard": {"kind": "stageNeeded", "reason": "Recomputable; not yet an ingestion stage."},
+ "oemCrossCheckC1": {"kind": "stageNeeded", "reason": "Recomputable; not yet an ingestion stage."},
+ "oemCrossCheckC2": {"kind": "stageNeeded", "reason": "Recomputable; not yet an ingestion stage."},
+ "reverseInference": {"kind": "stageNeeded", "reason": "Recomputable; not yet an ingestion stage (its validation still needs a reverse-movement ground-truth session)."},
+ "stepResistance": {"kind": "stageNeeded", "reason": "Recomputable; not yet an ingestion stage (its pre-registered simulation gate failed)."}
+}

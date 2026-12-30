@@ -20,6 +20,11 @@ import ambient_protocol as AP                      # M755: the shared ambientByD
 
 GAPS_PIN = "fbc580643fd1cbc1827353f777b5baa08420566572637822a85bd1352f3d278e"   # M985 (spec analyses/M985_spec.md): gap table on the 948-drive basis
 REGISTERED_MASTER = "9d43013775f03224b12ac0d00da2d116"   # M985: 948 drives (former: 68d11898 at M909, 878 drives)
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import cloud_registration as CR  # noqa: E402  (M992)
+REGISTERED_MASTER = CR.get("masterMd5", REGISTERED_MASTER)
+GAPS_PIN = CR.get("gapTableSha", GAPS_PIN)
 BINS = ((0, 1), (1, 3), (3, 6), (6, 12), (12, 24), (24, 1e9))
 N_MIN, DAYS_MIN, SHIFT_PP, K_BAND, D1_KM, JOIN_TOL_H = 20, 10, 5.0, (0.80, 1.25), 1.0, 0.01
 MIN_EXCESS, RESID_MIN, FIT_MIN, SEED, NB_DEFAULT = 3.0, 0.5, 8, 42, 4000
