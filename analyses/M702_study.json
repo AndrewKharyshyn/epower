@@ -1,7 +1,7 @@
 {
  "spec": "analyses/M702_spec.md Rev 1 + errata 12",
  "seed": 42,
- "scriptSha256": "472e2421383ce39e9bd82f9fa300669e836f5401195628a2eb102f14034487eb",
+ "scriptSha256": "1e1bd1f0591b2cd2f33db1fa30ac414d4832d240ee59a5fd2fb9f49b421ffd2b",
  "stepEventsSha256": "1b0668fe351207a55b4395b95420cb50324f8571c64cb8a8d76435b9d2ce643d",
  "constants": {
   "STEP_A": 20.0,
@@ -11,417 +11,417 @@
  },
  "strata": {
   "fast": {
-   "nEvents": 662,
-   "eventGapMedianS": 0.8674999999999784,
+   "nEvents": 1193,
+   "eventGapMedianS": 0.9160000000000537,
    "primary": {
-    "nDrives": 80,
-    "nDays": 40,
-    "slopeMohmPerMonthTlin": 4.4724,
+    "nDrives": 119,
+    "nDays": 64,
+    "slopeMohmPerMonthTlin": -1.6133,
     "dayBootstrapCi95": [
-     -2.0911,
-     11.6017
+     -6.6406,
+     2.6983
     ],
     "cr1Ci95": [
-     -2.4265,
-     11.3712
+     -6.0749,
+     2.8482
     ],
-    "cr1Se": 3.4107,
+    "cr1Se": 2.2326,
     "includesZero": true,
     "otherSpecs": {
      "T-quad": {
-      "slope": 3.6477,
+      "slope": -2.0457,
       "dayBootstrapCi95": [
-       -3.3823,
-       10.8487
+       -5.7403,
+       1.9678
       ]
      },
      "T-arr": {
-      "slope": 4.02,
+      "slope": -2.106,
       "dayBootstrapCi95": [
-       -2.5309,
-       11.2325
+       -7.2383,
+       2.134
       ]
      },
      "T-spl": {
-      "slope": 3.0273,
+      "slope": -1.449,
       "dayBootstrapCi95": [
-       -3.989,
-       10.6131
+       -5.2187,
+       2.6427
       ]
      }
     }
    },
-   "median_mOhm": 111.3239734927001,
+   "median_mOhm": 114.26692965154507,
    "iqr_mOhm": [
-    99.8395378690629,
-    133.7458608959323
+    100.65384546115133,
+    140.1515151515161
    ],
    "stepSize": {
-    "medianA": 27.800000000000068
+    "medianA": 27.600000000000136
    },
    "sensitivities": {
     "cadenceBreaks": {
-     "nDrives": 80,
-     "nDays": 40,
-     "slopeMohmPerMonthTlin": 7.5411,
+     "nDrives": 119,
+     "nDays": 64,
+     "slopeMohmPerMonthTlin": -0.0235,
      "dayBootstrapCi95": [
-      -11.8017,
-      25.1954
+      -9.2573,
+      9.5657
      ],
      "cr1Ci95": [
-      -10.0956,
-      25.1778
+      -9.1254,
+      9.0784
      ],
-     "cr1Se": 8.7194,
+     "cr1Se": 4.5547,
      "includesZero": true,
      "otherSpecs": {
       "T-quad": {
-       "slope": 5.5316,
+       "slope": -3.9655,
        "dayBootstrapCi95": [
-        -14.1297,
-        22.8789
+        -11.2751,
+        4.5885
        ]
       },
       "T-arr": {
-       "slope": 5.5325,
+       "slope": -3.3014,
        "dayBootstrapCi95": [
-        -10.8841,
-        20.7946
+        -11.9692,
+        4.8752
        ]
       },
       "T-spl": {
-       "slope": 4.4125,
+       "slope": -3.4997,
        "dayBootstrapCi95": [
-        -15.8169,
-        22.2909
+        -11.4316,
+        4.9724
        ]
       }
      }
     },
     "softwareUpdate": {
-     "nDrives": 80,
-     "nDays": 40,
-     "slopeMohmPerMonthTlin": 5.3654,
+     "nDrives": 119,
+     "nDays": 64,
+     "slopeMohmPerMonthTlin": -0.7958,
      "dayBootstrapCi95": [
-      -4.7548,
-      15.2756
+      -7.3152,
+      5.4083
      ],
      "cr1Ci95": [
-      -4.5294,
-      15.2602
+      -7.0641,
+      5.4724
      ],
-     "cr1Se": 4.8919,
+     "cr1Se": 3.1367,
      "includesZero": true,
      "otherSpecs": {
       "T-quad": {
-       "slope": 4.2098,
+       "slope": -2.4076,
        "dayBootstrapCi95": [
-        -6.4388,
-        14.1904
+        -7.4014,
+        3.1077
        ]
       },
       "T-arr": {
-       "slope": 5.416,
+       "slope": -1.6772,
        "dayBootstrapCi95": [
-        -4.3741,
-        15.4547
+        -8.1898,
+        4.1676
        ]
       },
       "T-spl": {
-       "slope": 3.4375,
+       "slope": -1.7053,
        "dayBootstrapCi95": [
-        -7.3965,
-        13.6029
+        -7.0056,
+        3.8715
        ]
       }
      }
     },
     "gapBelowMedian": {
-     "nDrives": 47,
-     "nDays": 29,
-     "slopeMohmPerMonthTlin": 5.4354,
+     "nDrives": 73,
+     "nDays": 40,
+     "slopeMohmPerMonthTlin": 2.558,
      "dayBootstrapCi95": [
-      -12.3049,
-      23.5221
+      -0.3744,
+      6.7166
      ],
      "cr1Ci95": [
-      -11.1994,
-      22.0702
+      -0.5851,
+      5.7011
      ],
-     "cr1Se": 8.1208,
+     "cr1Se": 1.5539,
      "includesZero": true,
      "otherSpecs": {
       "T-quad": {
-       "slope": -0.7166,
+       "slope": 1.9527,
        "dayBootstrapCi95": [
-        -18.3403,
-        16.9544
+        -0.8375,
+        5.3542
        ]
       },
       "T-arr": {
-       "slope": 0.6934,
+       "slope": 2.4411,
        "dayBootstrapCi95": [
-        -20.4261,
-        18.8941
+        -0.4964,
+        5.9544
        ]
       },
       "T-spl": {
-       "slope": -1.3974,
+       "slope": 1.9029,
        "dayBootstrapCi95": [
-        -19.6896,
-        16.0591
+        -0.9913,
+        5.4869
        ]
       }
      }
     },
     "gapAboveMedian": {
-     "nDrives": 43,
-     "nDays": 27,
-     "slopeMohmPerMonthTlin": 2.5995,
+     "nDrives": 55,
+     "nDays": 40,
+     "slopeMohmPerMonthTlin": -4.1691,
      "dayBootstrapCi95": [
-      -6.2719,
-      14.1532
+      -14.5821,
+      1.6266
      ],
      "cr1Ci95": [
-      -8.3314,
-      13.5304
+      -11.3238,
+      2.9855
      ],
-     "cr1Se": 5.3178,
+     "cr1Se": 3.5372,
      "includesZero": true,
      "otherSpecs": {
       "T-quad": {
-       "slope": 2.6422,
+       "slope": -3.2072,
        "dayBootstrapCi95": [
-        -6.9936,
-        14.236
+        -8.5946,
+        0.7638
        ]
       },
       "T-arr": {
-       "slope": 2.6737,
+       "slope": -4.0094,
        "dayBootstrapCi95": [
-        -6.1604,
-        14.2282
+        -13.2068,
+        1.4308
        ]
       },
       "T-spl": {
-       "slope": 0.5624,
+       "slope": -3.1816,
        "dayBootstrapCi95": [
-        -7.8134,
-        12.4515
+        -9.5892,
+        0.8924
        ]
       }
      }
     }
    },
    "vregComparison": {
-    "sharedDrives": 70,
-    "sharedDays": 37,
-    "spearman": 0.41111013909544225,
-    "meanDifferenceMohm": -29.85499645689,
+    "sharedDrives": 103,
+    "sharedDays": 56,
+    "spearman": 0.5300377806088828,
+    "meanDifferenceMohm": -37.45830695988327,
     "dayClusteredCi95": [
-     -37.42738695997057,
-     -21.218739097670056
+     -48.738412775015405,
+     -31.563648431522495
     ]
    }
   },
   "slow": {
-   "nEvents": 1254,
-   "eventGapMedianS": 1.267499999999984,
+   "nEvents": 1267,
+   "eventGapMedianS": 1.268000000000029,
    "primary": {
-    "nDrives": 127,
-    "nDays": 57,
-    "slopeMohmPerMonthTlin": 1.897,
+    "nDrives": 128,
+    "nDays": 58,
+    "slopeMohmPerMonthTlin": 1.6182,
     "dayBootstrapCi95": [
-     -0.8971,
-     5.0563
+     -1.1305,
+     4.4596
     ],
     "cr1Ci95": [
-     -0.8456,
-     4.6395
+     -1.1363,
+     4.3726
     ],
-    "cr1Se": 1.3691,
+    "cr1Se": 1.3755,
     "includesZero": true,
     "otherSpecs": {
      "T-quad": {
-      "slope": 1.7158,
+      "slope": 1.3793,
       "dayBootstrapCi95": [
-       -1.0432,
-       4.5448
+       -1.4206,
+       4.0799
       ]
      },
      "T-arr": {
-      "slope": 1.6623,
+      "slope": 1.4292,
       "dayBootstrapCi95": [
-       -1.1033,
-       4.6481
+       -1.2877,
+       4.2177
       ]
      },
      "T-spl": {
-      "slope": 1.5068,
+      "slope": 1.1288,
       "dayBootstrapCi95": [
-       -1.2283,
-       4.4072
+       -1.6603,
+       3.9624
       ]
      }
     }
    },
-   "median_mOhm": 103.85930630190528,
+   "median_mOhm": 103.92836366030134,
    "iqr_mOhm": [
-    88.4997530821126,
-    120.12401574803147
+    88.89147359480017,
+    120.77674092162505
    ],
    "stepSize": {
-    "medianA": 32.05000000000018
+    "medianA": 31.950000000000102
    },
    "sensitivities": {
     "cadenceBreaks": {
-     "nDrives": 127,
-     "nDays": 57,
-     "slopeMohmPerMonthTlin": 2.7153,
+     "nDrives": 128,
+     "nDays": 58,
+     "slopeMohmPerMonthTlin": 1.8017,
      "dayBootstrapCi95": [
-      -2.7784,
-      9.9242
+      -3.8702,
+      7.9844
      ],
      "cr1Ci95": [
-      -2.9846,
-      8.4151
+      -3.7691,
+      7.3726
      ],
-     "cr1Se": 2.8453,
+     "cr1Se": 2.782,
      "includesZero": true,
      "otherSpecs": {
       "T-quad": {
-       "slope": 1.8733,
+       "slope": 0.8875,
        "dayBootstrapCi95": [
-        -3.7492,
-        8.7763
+        -4.7953,
+        7.273
        ]
       },
       "T-arr": {
-       "slope": 1.6738,
+       "slope": 0.9178,
        "dayBootstrapCi95": [
-        -4.336,
-        9.4869
+        -5.0787,
+        7.6797
        ]
       },
       "T-spl": {
-       "slope": 2.1896,
+       "slope": 1.0111,
        "dayBootstrapCi95": [
-        -3.0799,
-        9.132
+        -4.5894,
+        7.5659
        ]
       }
      }
     },
     "softwareUpdate": {
-     "nDrives": 127,
-     "nDays": 57,
-     "slopeMohmPerMonthTlin": 3.143,
+     "nDrives": 128,
+     "nDays": 58,
+     "slopeMohmPerMonthTlin": 2.1246,
      "dayBootstrapCi95": [
-      -1.9177,
-      9.5153
+      -2.9916,
+      7.9993
      ],
      "cr1Ci95": [
-      -2.16,
-      8.446
+      -3.0434,
+      7.2926
      ],
-     "cr1Se": 2.6472,
+     "cr1Se": 2.5808,
      "includesZero": true,
      "otherSpecs": {
       "T-quad": {
-       "slope": 2.3174,
+       "slope": 1.1864,
        "dayBootstrapCi95": [
-        -2.4562,
-        8.609
+        -3.9616,
+        7.1336
        ]
       },
       "T-arr": {
-       "slope": 2.2425,
+       "slope": 1.4145,
        "dayBootstrapCi95": [
-        -3.1818,
-        9.4562
+        -3.9747,
+        7.3973
        ]
       },
       "T-spl": {
-       "slope": 2.1452,
+       "slope": 0.8258,
        "dayBootstrapCi95": [
-        -2.5105,
-        8.2653
+        -4.3323,
+        7.23
        ]
       }
      }
     },
     "gapBelowMedian": {
-     "nDrives": 65,
-     "nDays": 33,
-     "slopeMohmPerMonthTlin": -0.8855,
+     "nDrives": 66,
+     "nDays": 34,
+     "slopeMohmPerMonthTlin": -2.2494,
      "dayBootstrapCi95": [
-      -5.8416,
-      5.1448
+      -7.7942,
+      3.6512
      ],
      "cr1Ci95": [
-      -5.789,
-      4.018
+      -7.5134,
+      3.0146
      ],
-     "cr1Se": 2.4073,
+     "cr1Se": 2.5873,
      "includesZero": true,
      "otherSpecs": {
       "T-quad": {
-       "slope": -1.6502,
+       "slope": -2.8626,
        "dayBootstrapCi95": [
-        -7.4748,
-        4.8651
+        -9.4789,
+        3.2371
        ]
       },
       "T-arr": {
-       "slope": -1.0246,
+       "slope": -2.0412,
        "dayBootstrapCi95": [
-        -5.472,
-        5.3833
+        -7.0914,
+        3.4133
        ]
       },
       "T-spl": {
-       "slope": -1.8889,
+       "slope": -1.6202,
        "dayBootstrapCi95": [
-        -7.5133,
-        5.3345
+        -7.7722,
+        4.3696
        ]
       }
      }
     },
     "gapAboveMedian": {
-     "nDrives": 79,
-     "nDays": 40,
-     "slopeMohmPerMonthTlin": 2.899,
+     "nDrives": 80,
+     "nDays": 41,
+     "slopeMohmPerMonthTlin": 2.6295,
      "dayBootstrapCi95": [
-      -2.4542,
-      6.4762
+      -1.5907,
+      6.1133
      ],
      "cr1Ci95": [
-      -1.1461,
-      6.9441
+      -1.3508,
+      6.6097
      ],
-     "cr1Se": 1.9999,
+     "cr1Se": 1.9694,
      "includesZero": true,
      "otherSpecs": {
       "T-quad": {
-       "slope": 3.0558,
+       "slope": 2.6647,
        "dayBootstrapCi95": [
-        -2.3262,
-        6.6661
+        -1.7484,
+        6.3052
        ]
       },
       "T-arr": {
-       "slope": 2.3111,
+       "slope": 2.077,
        "dayBootstrapCi95": [
-        -3.8088,
-        6.3743
+        -2.8236,
+        5.9021
        ]
       },
       "T-spl": {
-       "slope": 2.6199,
+       "slope": 2.1913,
        "dayBootstrapCi95": [
-        -2.5948,
-        6.1394
+        -2.0876,
+        5.6796
        ]
       }
      }
@@ -442,77 +442,77 @@
  "stepThresholdSensitivity": {
   "15": {
    "fast": {
-    "nDrives": 115,
-    "nDays": 44,
-    "slopeMohmPerMonthTlin": -0.0576,
+    "nDrives": 200,
+    "nDays": 81,
+    "slopeMohmPerMonthTlin": -1.7469,
     "dayBootstrapCi95": [
-     -5.4874,
-     4.7975
+     -7.0408,
+     3.0766
     ],
     "cr1Ci95": [
-     -5.163,
-     5.0477
+     -6.4129,
+     2.9191
     ],
-    "cr1Se": 2.5315,
+    "cr1Se": 2.3447,
     "includesZero": true,
     "otherSpecs": {
      "T-quad": {
-      "slope": -0.4883,
+      "slope": -1.2913,
       "dayBootstrapCi95": [
-       -5.7422,
-       4.582
+       -5.0319,
+       3.0194
       ]
      },
      "T-arr": {
-      "slope": -0.9081,
+      "slope": -2.4063,
       "dayBootstrapCi95": [
-       -7.008,
-       4.0968
+       -7.2608,
+       2.3686
       ]
      },
      "T-spl": {
-      "slope": -0.6425,
+      "slope": -0.6599,
       "dayBootstrapCi95": [
-       -6.5427,
-       4.4386
+       -4.1721,
+       3.896
       ]
      }
     }
    },
    "slow": {
-    "nDrives": 176,
-    "nDays": 75,
-    "slopeMohmPerMonthTlin": 1.9917,
+    "nDrives": 177,
+    "nDays": 76,
+    "slopeMohmPerMonthTlin": 1.7613,
     "dayBootstrapCi95": [
-     -1.4677,
-     5.7803
+     -2.0282,
+     5.0672
     ],
     "cr1Ci95": [
-     -1.6002,
-     5.5836
+     -1.7685,
+     5.2911
     ],
-    "cr1Se": 1.8027,
+    "cr1Se": 1.7719,
     "includesZero": true,
     "otherSpecs": {
      "T-quad": {
-      "slope": 1.9043,
+      "slope": 1.6495,
       "dayBootstrapCi95": [
-       -1.6832,
-       5.6099
+       -2.0424,
+       4.9424
       ]
      },
      "T-arr": {
-      "slope": 2.078,
+      "slope": 1.9022,
       "dayBootstrapCi95": [
-       -1.6955,
-       6.0373
+       -2.3361,
+       5.5007
       ]
      },
      "T-spl": {
-      "slope": 1.6043,
+      "slope": 1.3384,
       "dayBootstrapCi95": [
-       -2.0926,
-       5.3841
+       -2.5158,
+       4.8041
       ]
      }
     }
@@ -520,77 +520,77 @@
   },
   "30": {
    "fast": {
-    "nDrives": 32,
-    "nDays": 21,
-    "slopeMohmPerMonthTlin": 2.83,
+    "nDrives": 48,
+    "nDays": 30,
+    "slopeMohmPerMonthTlin": -3.5741,
     "dayBootstrapCi95": [
-     -4.8183,
-     17.7611
+     -8.0679,
+     0.1351
     ],
     "cr1Ci95": [
-     -6.7249,
-     12.3849
+     -7.7154,
+     0.5673
     ],
-    "cr1Se": 4.5806,
+    "cr1Se": 2.0249,
     "includesZero": true,
     "otherSpecs": {
      "T-quad": {
-      "slope": 0.2215,
+      "slope": -3.516,
       "dayBootstrapCi95": [
-       -9.4043,
-       12.2369
+       -7.9256,
+       -0.1284
       ]
      },
      "T-arr": {
-      "slope": 1.5346,
+      "slope": -4.273,
       "dayBootstrapCi95": [
-       -5.6657,
-       15.6407
+       -9.3518,
+       -0.2191
       ]
      },
      "T-spl": {
-      "slope": 0.1371,
+      "slope": -3.654,
       "dayBootstrapCi95": [
-       -9.3446,
-       12.1765
+       -8.0685,
+       -0.2926
       ]
      }
     }
    },
    "slow": {
-    "nDrives": 81,
-    "nDays": 38,
-    "slopeMohmPerMonthTlin": 2.0705,
+    "nDrives": 82,
+    "nDays": 39,
+    "slopeMohmPerMonthTlin": 2.1257,
     "dayBootstrapCi95": [
-     -2.7288,
-     6.0452
+     -2.8524,
+     5.8432
     ],
     "cr1Ci95": [
-     -2.2285,
-     6.3695
+     -2.0697,
+     6.3211
     ],
-    "cr1Se": 2.1217,
+    "cr1Se": 2.0724,
     "includesZero": true,
     "otherSpecs": {
      "T-quad": {
-      "slope": 1.9891,
+      "slope": 1.9758,
       "dayBootstrapCi95": [
-       -2.9406,
-       5.9549
+       -3.613,
+       5.6823
       ]
      },
      "T-arr": {
-      "slope": 1.9564,
+      "slope": 1.9428,
       "dayBootstrapCi95": [
-       -2.8417,
-       5.9096
+       -3.0351,
+       5.6403
       ]
      },
      "T-spl": {
-      "slope": 1.6639,
+      "slope": 1.8431,
       "dayBootstrapCi95": [
-       -3.3711,
-       5.7584
+       -3.889,
+       5.5702
       ]
      }
     }
@@ -599,81 +599,81 @@
  },
  "chargeDirectionSensitivity": {
   "fast": {
-   "nDrives": 135,
-   "nDays": 44,
-   "slopeMohmPerMonthTlin": -4.9537,
+   "nDrives": 236,
+   "nDays": 81,
+   "slopeMohmPerMonthTlin": -4.9972,
    "dayBootstrapCi95": [
-    -12.1545,
-    3.5017
+    -10.5397,
+    -1.2457
    ],
    "cr1Ci95": [
-    -13.125,
-    3.2177
+    -9.2462,
+    -0.7483
    ],
-   "cr1Se": 4.0518,
-   "includesZero": true,
+   "cr1Se": 2.1351,
+   "includesZero": false,
    "otherSpecs": {
     "T-quad": {
-     "slope": -4.371,
+     "slope": -4.5639,
      "dayBootstrapCi95": [
-      -10.9396,
-      3.361
+      -9.1816,
+      -1.4368
      ]
     },
     "T-arr": {
-     "slope": -4.5859,
+     "slope": -4.5415,
      "dayBootstrapCi95": [
-      -12.8678,
-      3.4965
+      -9.4635,
+      -0.9036
      ]
     },
     "T-spl": {
-     "slope": -3.2851,
+     "slope": -3.9447,
      "dayBootstrapCi95": [
-      -9.5964,
-      4.1822
+      -7.8241,
+      -0.8537
      ]
     }
    }
   },
   "slow": {
-   "nDrives": 190,
-   "nDays": 76,
-   "slopeMohmPerMonthTlin": -1.1028,
+   "nDrives": 192,
+   "nDays": 78,
+   "slopeMohmPerMonthTlin": -1.6203,
    "dayBootstrapCi95": [
-    -3.8409,
-    1.4095
+    -4.3535,
+    1.0241
    ],
    "cr1Ci95": [
-    -3.8618,
-    1.6562
+    -4.3594,
+    1.1189
    ],
-   "cr1Se": 1.385,
+   "cr1Se": 1.3756,
    "includesZero": true,
    "otherSpecs": {
     "T-quad": {
-     "slope": -1.1371,
+     "slope": -1.6919,
      "dayBootstrapCi95": [
-      -3.8035,
-      1.375
+      -4.4425,
+      0.899
      ]
     },
     "T-arr": {
-     "slope": -1.0736,
+     "slope": -1.516,
      "dayBootstrapCi95": [
-      -3.9194,
-      1.5529
+      -4.3085,
+      1.127
      ]
     },
     "T-spl": {
-     "slope": -0.9961,
+     "slope": -1.5222,
      "dayBootstrapCi95": [
-      -3.7189,
-      1.4899
+      -4.4393,
+      1.1216
      ]
     }
    }
   }
  },
- "runtimeSeconds": 231
+ "runtimeSeconds": 468
 }

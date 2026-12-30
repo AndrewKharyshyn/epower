@@ -1968,7 +1968,7 @@
     "arrays:socBandsLinked"
    ]
   },
-  {"id": "study_refresh", "title": "M995: recompute socCeilingView and reverseInference under their unchanged rules (tools/study_refresh.py)", "cmd": ["python3", "tools/study_refresh.py"], "outputs": ["summary_arrays.json", "analyses/M847_soc_ceiling.json"]},
+  {"id": "study_refresh", "title": "M995/M996: recompute the ceiling, reverse-movement, engine-start hazard, rpm-window and step-resistance blocks under their unchanged rules (tools/study_refresh.py, about half an hour)", "cmd": ["python3", "tools/study_refresh.py"], "outputs": ["summary_arrays.json", "analyses/M847_soc_ceiling.json", "analyses/M701_feasibility.json", "analyses/M701_feasibility_perdrive.csv", "analyses/M701_study.json", "analyses/M701_sim.json", "analyses/M854_c3.json", "analyses/M702_feasibility.json", "analyses/M702_feasibility_events.csv", "analyses/M702_feasibility_perdrive.csv", "analyses/M702_study.json", "analyses/M702_sim.json", "analyses/M705_study.json"]},
   {
    "id": "window_use_episodes",
    "title": "M993 (analyses/M993_spec.md Rev 2): use of the assumed battery window across linked drives (chains of the M850 rule): sum of segment excursions (rule basis) and concatenated trace; additive payload block windowUseEpisodes (+ stamp); needs raw/, cadence_regime.csv, the current analyses/M850_soc_episodes.json and its boundary tallies (stage m850_refresh); STOP on a kernel or episode-count mismatch",

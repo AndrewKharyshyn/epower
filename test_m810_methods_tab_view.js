@@ -46,20 +46,20 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "607714dc7a5e4befee534f960d6db4cafa4f9ba99280524f3208850a2c61cec8",
- "warm": "50b7e13faf98aa1c81a60e74ab6e145bc046acea858eaea88f03da21dd76b337",
- "shoulder": "a4924a047200d4b17f87cb43889ab38039f051b67585638eac3d761a54a42b2f",
- "cold": "7c4b28724b877a0840c5956b464d13a06fb3d1586a2d71dce33c40b8e975f8b7",
- "compare": "190a031dc8b916890b3eb97b9b56b19c6f6e0cb6a194fbdd20201aeeefa0b92c"
+ "all": "ab886e18105a50d3852e2253c1e1be7c8077aa6bffceccd960e999f3bee12dcd",
+ "warm": "abd323e1b1dfb38079d542d46d9d429de8b817608ff678781c40fc6282d6750f",
+ "shoulder": "323460af6314384dc0520a893b5c53e01dbbd246abefbccb2c1f69efcfbf5c7e",
+ "cold": "606b26f44282b79717dd89a474b076000c4c351f9e371c80aff33e5aab83009b",
+ "compare": "cd72141f03d56ca48412b2e48dd9965fd9892de1b29fe176b0fac9abe0a3bfee"
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "15bf1a1b0b85f1f4f916e6c968e0d1cb111e5b472b000b4db3a6d313beda447e",
+ "charts": "4946b18b7f8f893df74065d296c14defb7fbee2290c2b27045c46e410678f6ec",
  "fuel": "d5059bc507bb2308e60378139cdff9744e76f3e56a282937ce07c85b92b4e7b0",
  "highway vs city": "e3294a96e2b1a3ed491dcf435434f014393c6ed34d6696ba336558fb2e0e618a",
- "thermal": "7fbadfe7ecb4766f70dcc213b6fa17e71ed21fe57781c803ab910d4db6ce0b80",
+ "thermal": "06787b59b1b1fdb7f90fc3da8b9df198355513c6c68c31689abf1cbbfaef2506",
  "records": "57cb538ab3009550b55e89a3feb286bd02ac04dab0966d0a9c4ad7916d15fd6e",
- "health": "0bded7f210298a1d1a58adccf70e98e715946c324534def157af112e09733f6a",
+ "health": "c8db62b089a7df8661370109ae04b003dacea714e9227d962b9b1aa38cedb36d",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 const NAV = 'Data&methodsmethods?Methods&Glossary';

@@ -2,23 +2,23 @@
  "spec": "analyses/M701_spec.md Rev 1 item 12 + errata 13",
  "reps": 500,
  "null": {
-  "falsePositiveRate": 0.066,
+  "falsePositiveRate": 0.06,
   "undefinedIntervalShare": 0.0,
   "criterion": "<= 0.075 and undefined share <= 0.02",
   "pass": true,
-  "medianHr": 0.9926910432376307
+  "medianHr": 0.9956603323764346
  },
  "planted_HR1.5": {
-  "coverage95": 0.93,
+  "coverage95": 0.928,
   "undefinedIntervalShare": 0.0,
   "criterion": ">= 0.90 and undefined share <= 0.02",
   "pass": true,
-  "power": 0.582,
-  "medianHr": 1.4921657422625922,
+  "power": 0.58,
+  "medianHr": 1.4919924353026603,
   "note": "truth uses the nominal IQR 10.8 of the planted pedal; the realised IQR differs slightly"
  },
  "epoch_confound_null": {
-  "falsePositiveRate": 0.172,
+  "falsePositiveRate": 0.182,
   "undefinedIntervalShare": 0.0,
   "diagnostic": true,
   "caveatIfAbove": 0.075,
