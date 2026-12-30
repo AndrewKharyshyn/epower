@@ -1,0 +1,83 @@
+{
+ "_provenance": "blind audit by analytical-auditor, independent script, from raw; episode membership given",
+ "reproduced": {
+  "chains": 187,
+  "dropped": 4,
+  "all": {
+   "n": 183,
+   "drives": 689,
+   "days": 128,
+   "med_upper": 1.0622,
+   "med_trace": 0.5644,
+   "med_R": 3.6441,
+   "ciR": [
+    3.273,
+    4.187
+   ],
+   "med_Rtrace": 7.906,
+   "ci_upper": [
+    0.952,
+    1.134
+   ],
+   "ge_upper": 33.0,
+   "ge_trace": 1.0,
+   "max_upper": 6.799,
+   "max_trace": 2.17,
+   "med_nseg": 3.0,
+   "med_nd": 3.0
+  },
+  "fast": {
+   "n": 88,
+   "drives": 310,
+   "days": 61,
+   "med_upper": 0.9686,
+   "med_trace": 0.5499,
+   "med_R": 3.1783,
+   "ciR": [
+    2.509,
+    3.695
+   ],
+   "med_Rtrace": 6.0184,
+   "ci_upper": [
+    0.789,
+    1.117
+   ],
+   "ge_upper": 14.0,
+   "ge_trace": 1.0,
+   "max_upper": 4.669,
+   "max_trace": 2.17,
+   "med_nseg": 2.0,
+   "med_nd": 2.0
+  },
+  "slow": {
+   "n": 89,
+   "drives": 347,
+   "days": 66,
+   "med_upper": 1.1015,
+   "med_trace": 0.5644,
+   "med_R": 4.4003,
+   "ciR": [
+    3.676,
+    5.07
+   ],
+   "med_Rtrace": 9.5861,
+   "ci_upper": [
+    1.03,
+    1.244
+   ],
+   "ge_upper": 17.0,
+   "ge_trace": 0.0,
+   "max_upper": 6.799,
+   "max_trace": 1.927,
+   "med_nseg": 4.0,
+   "med_nd": 3.0
+  }
+ },
+ "followUp": {
+  "traceCurrentOffset": "reproduced by the auditor (median R, CI, count) for all / fast / slow; verdicts 'assumption-dependent' confirmed",
+  "allR": 8.49,
+  "fastR": 6.0,
+  "slowR": 11.09,
+  "countsAtOrAboveWindow": 0
+ }
+}
