@@ -48,6 +48,8 @@ def plan(P, A, B):
     out = D.diff(A, B)
     ops, esc, already = [], [], []
     for path, kind, _a, _b in out:
+        if path.startswith("/_"):          # stamps and provenance are re-issued by the post stages, never spliced
+            continue
         if frozen(path):
             esc.append({"path": path, "why": "must-not-change leaf differs between A and B"})
             continue
