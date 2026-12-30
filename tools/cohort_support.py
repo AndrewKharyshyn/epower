@@ -19,6 +19,17 @@ ALLOWED = ["/cohortSupport", "/_artifactStamps/cohortSupport"]
 DP = 4
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def _r(x, dp=DP):
     return None if x is None or (isinstance(x, float) and not np.isfinite(x)) else round(float(x), dp)
 
@@ -161,6 +172,7 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     os.chdir(ROOT)
     dm = pd.read_csv("drive_master.csv", low_memory=False)
+    dm = _rule_frame(dm)
     sdm = pd.read_csv("seasonal_drive_master.csv", low_memory=False)
     fuel = pd.read_csv("fuel_recon_master.csv", low_memory=False)
     blk = build(dm, sdm, fuel)

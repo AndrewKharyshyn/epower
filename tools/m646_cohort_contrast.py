@@ -28,6 +28,17 @@ METRICS = {
 }
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def collapse(t):
     return "urban" if t == "urban" else "non-urban"
 
@@ -39,6 +50,7 @@ def effective_n(w):
 
 def load(label_col="thermal_regime_raw", strict=False):
     dm = pd.read_csv(os.path.join(ROOT, "drive_master.csv"), low_memory=False)
+    dm = _rule_frame(dm)
     sdm = pd.read_csv(os.path.join(ROOT, "seasonal_drive_master.csv"), low_memory=False)
     flags = EL.load_flags(os.path.join(ROOT, "drive_master.csv"))
     ex = {r.file for r in flags.itertuples() if EL._true(r.ens_outlier_v2) or EL._true(r.ens_invalid)}     # explicit True only (cohort_arrays / cohort_support convention); a missing flag is never a licence to add a drive to a ratio that needs an integral

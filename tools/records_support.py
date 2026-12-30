@@ -40,6 +40,17 @@ SINGLES = {"T1max": ("T1", 1, True), "T2max": ("T2", 1, True), "T3max": ("T3", 1
            "speed": ("speed", 1, False), "socMax": ("soc", 1, True), "socMin": ("soc", -1, True)}
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 # ---------------------------------------------------------------- pure kernels (seconds as float arrays, sorted)
 def margin(v, unit):
     return UNIT if unit else REL * abs(v)
@@ -667,6 +678,7 @@ RULE_TEXT = {"R1": "a neighbouring reading within 3 s or another calendar day wi
 
 def compute():
     dm = pd.read_csv(os.path.join(ROOT, "drive_master.csv"), low_memory=False, encoding="utf-8")
+    dm = _rule_frame(dm)
     with open(os.path.join(ROOT, "drive_master.csv"), "rb") as f:
         md5 = hashlib.md5(f.read()).hexdigest()
     with open(ARR, encoding="utf-8") as f:

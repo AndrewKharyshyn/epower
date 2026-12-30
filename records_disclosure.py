@@ -62,6 +62,17 @@ SOC_NOTE_NEW = ("Highest SoC among retained samples. It does not establish the a
                 "logging artefacts (see the record disclosure).")
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def _soc_quarantine_leaf():
     """M919: count of SoC samples quarantined at the source by the physical-range rule, read from the script-written data_health.json (soc_spike.range_excluded)."""
     import hashlib
@@ -230,6 +241,7 @@ def apply(arr, dm):
 
 if __name__ == "__main__":
     dm = pd.read_csv(os.path.join(WORK, "drive_master.csv"), low_memory=False)
+    dm = _rule_frame(dm)
     p = os.path.join(WORK, "summary_arrays.json")
     arr = json.load(open(p, encoding="utf-8"))
     arr = apply(arr, dm)

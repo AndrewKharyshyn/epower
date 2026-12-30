@@ -26,6 +26,17 @@ R_THRESHOLD, WINDOW_USED_MAX = 2.0, 0.05
 TOL_CLOSURE_KWH, TOL_GROSS_KWH = 1e-4, 1e-4
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 # ---------------------------------------------------------------- kernel (pure, unit-tested)
 def excursion(ts, y):
     """ts seconds (non-decreasing), y signal piecewise linear between samples (A or kW). Returns the per-drive excursion of Q = integral of y dt / 3600 (Ah or kWh) over the supported segments."""
@@ -196,6 +207,7 @@ def load_records(only=None):
     import energy_packets as EP
     import compute_drive_summary_v6 as D
     dm = pd.read_csv("drive_master.csv", low_memory=False)
+    dm = _rule_frame(dm)
     cr = pd.read_csv("cadence_regime.csv")[["file", "regime"]]
     cad = dict(zip(cr.file, cr.regime))
     bad = C._canonical_bad(dm)
