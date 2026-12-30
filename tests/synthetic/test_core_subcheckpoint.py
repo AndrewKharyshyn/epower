@@ -1,6 +1,6 @@
 """M835 (R8): sub-checkpoint of the ingest_core arrays build (tools/core_subcheckpoint.py). Known-answer tests on a toy root:
 resume after an injected late failure reproduces the byte-identical result of an uninterrupted run; any input / code / env change is a miss; a corrupt entry is a miss; fail-closed paths;
-volatile stamp leaves do not break the key; a green real run is the only thing that removes the entry (run_ingest); the ingest_core closure holds the path-based imports; the leaf-guard rules are a stage input of ingest_core (C5)."""
+volatile stamp leaves do not break the key; a green real run is the only thing that removes the entry (run_ingest); the ingest_core closure holds the path-based imports; the leaf-guard rules are a stage input of prune_carried, not of ingest_core (C5, M991)."""
 import json, os, shutil, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -153,7 +153,7 @@ def main():
         src = read(os.path.join(REPO, "tools", "ingest_core.py"))
         assert "CSC_.discard" not in src and "discard(ROOT)" not in src, "ingest_core must not discard the sub-entry (R8-3)"
         assert "CSC_.discard(ROOT)" in read(os.path.join(REPO, "tools", "run_ingest.py")) and "if not collect_token" in read(os.path.join(REPO, "tools", "run_ingest.py"))
-        # 7. real repo: the ingest_core closure holds the path-based imports (review R8-6); the leaf-guard rules are a stage input (C5); the key ignores the stage inputs
+        # 7. real repo: the ingest_core closure holds the path-based imports (review R8-6); the leaf-guard rules are a stage input of the late stage (C5); the key ignores the stage inputs
         with open(os.path.join(REPO, "tools", "ingest_stages.json"), encoding="utf-8") as f:
             stages = json.load(f)["stages"]
         cp = ICP.Checkpoints(REPO, stages)
@@ -162,17 +162,17 @@ def main():
         for need in ("tools/engine_on_blocks.py", "tools/exposure_frame.py", "compute_summary_arrays.py", "tools/leaf_guard.py"):
             if os.path.exists(os.path.join(REPO, need)) and need != "tools/leaf_guard.py":
                 assert need in clo, ("closure misses " + need)
-        assert ICP.LEAF_RULES in ICP.STAGE_INPUTS["ingest_core"]
-        # rules change: stage code hash changes (the stage is not restored from a checkpoint), the sub-key code term does not
+        # M991: the rules are an input of the late stage prune_carried, not of ingest_core; an edit must not restart the chain at ingest_core
+        assert ICP.LEAF_RULES not in ICP.STAGE_INPUTS.get("ingest_core", ()) and ICP.LEAF_RULES in ICP.STAGE_INPUTS["prune_carried"]
+        late = next(s for s in stages if s["id"] == "prune_carried")
         rules_p = os.path.join(REPO, ICP.LEAF_RULES)
-        h_with, h_without = cp.code_hash(st), cp.code_hash(st, inputs=False)
-        assert h_with != h_without
+        h_core, h_late = cp.code_hash(st), cp.code_hash(late)
         orig = open(rules_p, "rb").read()
         try:
             with open(rules_p, "wb") as f:
                 f.write(orig + b" ")
             cp2 = ICP.Checkpoints(REPO, stages)
-            assert cp2.code_hash(st) != h_with and cp2.code_hash(st, inputs=False) == h_without
+            assert cp2.code_hash(st) == h_core and cp2.code_hash(late) != h_late
         finally:
             with open(rules_p, "wb") as f:
                 f.write(orig)

@@ -19,6 +19,11 @@ os.chdir(ROOT)
 DIR = "analyses/M713"
 STATE = os.path.join(DIR, "refresh_state.json")
 PY = sys.executable or "python"
+# M991: files the declared needs (cadence_regime, restart_census, ah_throughput) write and the chain reads
+DATA_INPUTS = ("cadence_regime.csv", "ah_throughput.csv", "analyses/M709/park_model.json")
+# M991: finished outputs kept outside the release journal (git-ignored cache), keyed by the inputs and the decision files, so a rolled-back run does not pay the chain again
+CACHE = os.path.join("scenario_cache", "results")
+DECISIONS = ("accepted_failure_pattern.json", "pass_flip_ack.json")
 TOOLS = ["scenario_frame.py", "exposure_odometer.py", "exposure_state.py", "scenario_engine.py", "scenario_validation.py", "scenario_sensitivity.py", "scenario_gates.py", "exposure_scenarios_block.py", "scenario_refresh.py"]
 STEPS = [
     ("frame", ["tools/scenario_frame.py"]),
@@ -53,7 +58,8 @@ def inputs():
     """The inputs of the chain, as recorded in refresh_state.json."""
     cfg = json.load(open("summary_config.json", encoding="utf-8"))["vehicle"]
     return {"driveMasterMd5": hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest(), "odometerKm": cfg["odometerKm"], "odometerAsOf": cfg["odometerAsOf"],
-            "toolSha256": {t: sha(os.path.join("tools", t)) for t in TOOLS if t != "scenario_refresh.py"}, "rangesSha256": sha("analyses/M712_ranges.json")}
+            "toolSha256": {t: sha(os.path.join("tools", t)) for t in TOOLS if t != "scenario_refresh.py"}, "rangesSha256": sha("analyses/M712_ranges.json"),
+            "dataSha256": {p: sha(p) for p in DATA_INPUTS if os.path.isfile(p)}}
 
 
 def verdict(state, cur):
@@ -63,6 +69,38 @@ def verdict(state, cur):
     why = [k for k in cur if k != "toolSha256" and state.get("inputs", {}).get(k) != cur[k]]
     why += ["tool " + t for t, h in cur["toolSha256"].items() if state.get("inputs", {}).get("toolSha256", {}).get(t) != h]
     return ("stale" if why else "fresh"), why
+
+
+def cache_dir(cur, dir_=DIR, cache=CACHE):
+    dec = {n: sha(os.path.join(dir_, n)) for n in DECISIONS if os.path.isfile(os.path.join(dir_, n))}
+    return os.path.join(cache, hashlib.sha256(json.dumps([cur, dec], sort_keys=True).encode("utf-8")).hexdigest()[:24])
+
+
+def save_outputs(cur, dir_=DIR, cache=CACHE):
+    """Copy every output of a finished chain; complete.json is written last, so a half-written entry is never used."""
+    d = cache_dir(cur, dir_, cache)
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    names = sorted(n for n in os.listdir(dir_) if os.path.isfile(os.path.join(dir_, n)) and n not in DECISIONS)
+    for n in names:
+        shutil.copyfile(os.path.join(dir_, n), os.path.join(d, n))
+    with open(os.path.join(d, "complete.json"), "w", encoding="utf-8") as f:
+        json.dump({n: sha(os.path.join(d, n)) for n in names}, f)
+
+
+def restore_outputs(cur, dir_=DIR, cache=CACHE):
+    """True when a complete, unaltered entry for these inputs was copied back into dir_."""
+    d = cache_dir(cur, dir_, cache)
+    try:
+        with open(os.path.join(d, "complete.json"), encoding="utf-8") as f:
+            files = json.load(f)
+        if any(sha(os.path.join(d, n)) != h for n, h in files.items()):
+            return False
+    except (OSError, ValueError):
+        return False
+    for n in files:
+        shutil.copyfile(os.path.join(d, n), os.path.join(dir_, n))
+    return True
 
 
 def block_summary(A):
@@ -164,12 +202,20 @@ def main(argv=None):
         print("[scenario_refresh] inputs unchanged since the recorded refresh: only the block check runs")
         return run(["check"], a.dry_run) and 1 or 0
     prev = block_summary(json.load(open("summary_arrays.json", encoding="utf-8")))
+    if not a.force and not names and not a.dry_run and restore_outputs(cur):
+        print("[scenario_refresh] outputs for these inputs were computed before: restored; only the splice and the block check run")
+        names = ["splice", "check"]
+        if run(names, False, 1):
+            return 1
+        print(json.dumps({"comparisonWithPreviousBlock": compare(prev, block_summary(json.load(open("summary_arrays.json", encoding="utf-8"))))}, indent=1))
+        return 0
     failed = run(names, a.dry_run, a.workers)
     if failed:
         print("[scenario_refresh] STOPPED at step %s" % failed)
         return 1
     if not a.dry_run and not names:
         json.dump({"milestone": "M720", "inputs": cur, "steps": [n for n, _ in STEPS]}, open(STATE, "w", encoding="utf-8"), indent=1)
+        save_outputs(cur)
         new = block_summary(json.load(open("summary_arrays.json", encoding="utf-8")))
         print(json.dumps({"comparisonWithPreviousBlock": compare(prev, new)}, indent=1))
     return 0

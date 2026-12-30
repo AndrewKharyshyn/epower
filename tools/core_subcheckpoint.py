@@ -52,7 +52,7 @@ def stable_sha(root, rel, path):
     return _sha_bytes(json.dumps(d, sort_keys=True, ensure_ascii=False).encode("utf-8"))
 
 
-def make_key(root, stage_id, args, stages=None):
+def make_key(root, stage_id, args, stages=None, builder=None):
     """-> (key, scan triple). Data state + effective code hash (without STAGE_INPUTS) + environment identity + build arguments."""
     ICP = __import__("ingest_" + "checkpoint")      # built name: the closure walk of the stage must not pull the checkpoint tooling into its own code hash (and no dynamic import in the stage script itself)
     if stages is None:
@@ -68,6 +68,8 @@ def make_key(root, stage_id, args, stages=None):
     env = cp.env_components()
     with open(os.path.abspath(__file__), "rb") as f:
         own = _sha_bytes(f.read())           # the cache's own code is part of the key (it is outside the stage code hash): a fix to the key logic invalidates old entries
+    if builder:      # M991: only the code that builds counts (the caller passes its calling function in args); an edit elsewhere in the stage keeps the entry
+        stage = {"id": stage_id, "cmd": list(builder)}
     key = ICP._h(VERSION, own, json.dumps(sorted(masked.items())), cp.code_hash(stage, inputs=False), ICP._h(*env.values()), json.dumps(args, sort_keys=True, default=str))
     return key, (cp, data, aux, sizes)
 
@@ -120,14 +122,14 @@ def _prune(root, keep):
         shutil.rmtree(os.path.join(base, d), ignore_errors=True)
 
 
-def run_cached(root, stage_id, args, build_fn, max_bytes=30_000_000, stages=None, watch=None, enabled=True):
+def run_cached(root, stage_id, args, build_fn, max_bytes=30_000_000, stages=None, watch=None, enabled=True, builder=None):
     """-> (result, info). info = {"hit": bool, "key": key16, "notes": [...], "builtAt": ...}. build_fn() -> JSON-serialisable object.
     The computed path returns the build's own object (no behaviour change); a hit returns the stored JSON. `watch`: an input object that must not be mutated by the build (a mutated input means no entry is saved). enabled=False bypasses the cache (--fresh)."""
     notes = []
     if not enabled:
         return build_fn(), {"hit": False, "key": None, "notes": ["sub-checkpoint bypassed (--fresh / --no-checkpoints)"]}
     try:
-        key, (cp, data0, aux0, _s0) = make_key(root, stage_id, args, stages)
+        key, (cp, data0, aux0, _s0) = make_key(root, stage_id, args, stages, builder)
     except Exception as ex:                                                  # an optimisation: never fail the ingestion because of it
         return build_fn(), {"hit": False, "key": None, "notes": ["sub-checkpoint key failed: %r" % (ex,)]}
     got = _load(root, key)

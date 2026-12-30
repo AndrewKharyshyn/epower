@@ -146,6 +146,22 @@ def keep_awake():
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
 
 
+class _NoTrace:
+    def before(self, sid, env):
+        pass
+
+    def after(self, sid):
+        pass
+
+
+def _io_trace(rd):
+    try:
+        import io_trace
+    except ImportError:
+        return _NoTrace()
+    return io_trace.Trace(ROOT, rd)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -274,6 +290,7 @@ def main():
                         run_started_at = _orig
                         status["runStartedAt"] = _orig
                         cp.run_started_at = _orig
+        trace = None
         for idx, s in enumerate(stages):
             if idx < k_restored and not s.get("rerun_on_resume"):     # rerun_on_resume: stage writes state outside the checkpointed data state (raw_only/); idempotent, re-executed after a restore
                 status["stages"].append({"id": s["id"], "rc": 0, "seconds": 0.0, "status": "restored_from_checkpoint",
@@ -305,6 +322,9 @@ def main():
                     if os.path.exists(lg_report):
                         os.remove(lg_report)
                     cmd_ = collect_cmd(cmd_, lg_report)
+                # M991: report-only record of what the stage reads and writes (XT_IO_TRACE=0 off, =keys adds payload keys read)
+                trace = trace or _io_trace(rd)
+                trace.before(s["id"], senv)
                 keep_awake()
                 watch_ = stall_timer(s["id"], stall_limit(medians, s["id"]))
                 try:
@@ -314,6 +334,7 @@ def main():
                         watch_.cancel()
                 if launch_error:
                     lf.write("run_ingest: the stage could not be launched: %s (command %r)\n" % (launch_error, s["cmd"]))
+            trace.after(s["id"])
             rec = {"id": s["id"], "rc": r.returncode, "seconds": round(time.time() - t0, 1),
                    "outputs": {o: sha(os.path.join(ROOT, o)) for o in s.get("outputs", [])}}
             if a.record_normalised:
