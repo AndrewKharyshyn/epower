@@ -10,6 +10,7 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
 (async () => {
   await sleep(900);
   click([...d.querySelectorAll('button')].find(b => b.textContent.trim().toLowerCase() === 'records')); await sleep(400);
+  click(d.querySelector('[data-packets-stratum="fast"]')); await sleep(300);   // M992: the compiled view is the default, the checks below are per stratum
   const ch = d.querySelector('[data-packets-chart]'); ok('chart drawn', !!ch);
   const rows = () => [...ch.querySelectorAll('[data-forest-row]')];
   ok('six rows: median, p90, p99 for discharge and charge', rows().length === 6);

@@ -19,11 +19,12 @@ const pv=x=>x&&x.value!=null?`${f(x.value)}${x.ci95?` (${f(x.ci95[0])}\u2013${f(
   const note=d.querySelector('[data-duration-note]');
   ok('section rendered on the Records tab',!!note);
   if(note){
-    ok('note: observed extrema, not ratings, strata not comparable, no pooled value, lower bracket',/not ratings, capabilities or limits/.test(note.textContent)&&/not comparable/.test(note.textContent)&&/no pooled value/.test(note.textContent)&&/lower bracket/.test(note.textContent));
-    for(const k of ['fast','slow']){
+    ok('note: observed extrema, not ratings, strata not comparable, combined labelled a mixture, lower bracket',/not ratings, capabilities or limits/.test(note.textContent)&&/not comparable/.test(note.textContent)&&/mixture of two logger cadences, not a correction/.test(note.textContent)&&/lower bracket/.test(note.textContent));
+    ok('combined cadences is the default view',d.querySelector('[data-duration-support]').textContent.includes(B.combined.nDrives+' drives on '+B.combined.nDays+' days'));
+    for(const k of ['combined','fast','slow']){
       const b=d.querySelector(`[data-duration-stratum="${k}"]`);ok(k+': stratum button',!!b);if(!b)continue;
       click(b);await sleep(250);
-      const D=B.strata[k],sup=d.querySelector('[data-duration-support]').textContent;
+      const D=k==='combined'?B.combined:B.strata[k],sup=d.querySelector('[data-duration-support]').textContent;
       ok(k+': support line states drives, days and the sample period',sup.includes(D.nDrives+' drives on '+D.nDays+' days')&&sup.includes(f(D.samplePeriodS.median,2)+' s'),sup.slice(0,120));
       const rows=[...d.querySelectorAll('[data-duration-row]')];
       ok(k+': one row per window length',rows.length===5);

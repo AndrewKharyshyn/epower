@@ -1,3 +1,4 @@
+// M992: pins re-pinned (dashboard adjustments, combined view, label fixes, model moved, coverage chart removed).
 // M989: pins re-pinned (weekly fuel value labels, held-back wording, white panels, RPM table header, larger charts); old pins reproduced from the origin/main build.
 // M988: pins re-pinned (cell-channel snapshot section removed, two BMS labels reworded); old pins reproduced from the M987 build.
 // M987: pins re-pinned (chart readability: trace ticks, temperature-range labels, heat-soak held-out charts); old pins reproduced from the origin/main build.
@@ -54,24 +55,24 @@ const PIN_OTHER = {
   "compare": "12ec37a1cd04a332542c510ac4e94bae7fb17006136e93f64c75100c2a3974ae"
  },
  "charts": {
-  "all": "568aeee984e036daa0e792d0f5ae5a998e9cc50b81100d96b0e1742b5d5efd95",
-  "warm": "6d63465f4f221d5bd932ab0bcf3fbdaa327e569302101421945219c42196bb3d",
-  "shoulder": "2e6ade196d1f44baa565237b2e24a087fcb407da5a9fd062f2edb6e95c33e826",
-  "cold": "5dfc20b12243e635a59b7af3847deeb79d3157a6047de25ec9ad6da56ac0175c",
-  "compare": "78f5370fdfff5ba0bb41a0d133d1cf8a1e59faa682cf4ae13d47fa82961e8e4d"
+  "all": "b4e60e2809fc3934a1f9a5903df4cd0bedf54ca878f4ecef7effc083014c7d59",
+  "warm": "752fab96cbafe12b359dcd537afaf644487196291a060f83cbd512061ffe5029",
+  "shoulder": "ca3dd51e66465109133c5f24731f67a7a31ccc929d7021d74d5a441579a52a9f",
+  "cold": "e2e0dfd0c99e0a3262d899725ec038fd7b0c429c18e4ae9a768b67a9790a66c8",
+  "compare": "6e61cb04ae72f703d4086638e327c6b0281cb2d2912368db5038b2d98af4d3aa"
  },
  "fuel": {
-  "all": "cf703af7f25028eb722a1cdcbc3d8fe0a4ce1fce7cfdc4a0fa83871feebcd6c1",
-  "warm": "828b7e737346f1d4bd0b0e37291a843faf50852a965b42dd246e9cfe94d03d63",
-  "shoulder": "0b6332dd9498f6e72a0586ba1e5cd9163248023531543e430f91478051dc4cd8",
-  "cold": "2c2f029b86775db241ec543bdcd2047ce57182300f5177e5a712c7b73cb6f6e3",
-  "compare": "77d0232ee0bb4a6735ac42d09af4cd37787bac0ede53d95315f1e5c3b42f368c"
+  "all": "60d7f5561c78b228b3b59da686bdae4be29117e9aab541658cc5f0df7e5c3556",
+  "warm": "8d24f776ba865b148a2965f44e77cf13831e5ae8266359880cf9051cedc7e376",
+  "shoulder": "829cbfeebf9e2f3f7637fd54b32d2557e5d40d389817c63b9f3cf125a95b9cca",
+  "cold": "dc6918d704f9224010d1d2bb62f1610161212a1f13311f7954c18f95668cde3f",
+  "compare": "b9c84a810978b2f341580f8f8decfdd924de74847be2f9e2047207089f85fc7f"
  },
  "distribution": {
-  "all": "5bef14d055735168640f22c2184c3d091c4fb398c35a0acc7abd14dd49e208fe",
-  "warm": "2b23bb268e5e4889f0378b52a6bdedba1b95f4ac621eacb5f6716b52586cb503",
-  "shoulder": "be0fb099a481ebb3fa3e3876133845a068545be38eaa8feeb40214e0d2f29962",
-  "cold": "a90d89bedaefd134ff2407f55404c413ed244e017ae3baf15bea9da734475b60",
+  "all": "bb6a6a518b079d0bcfe6000af05f26d735b957c81496cf199db9a109d259ebe6",
+  "warm": "21489373e4be415ec276f023333ed8084dddc30ca7fd8e073179c8ac097a38f3",
+  "shoulder": "6fa3f11706303a7070390adbe0752afa1e040ed317ce42ddf2b3718e5a44cb16",
+  "cold": "9764aeabc8c6176b06f6f097d739d3f8489a3fd4209383715ad572739eadbf76",
   "compare": "333a159f63a9144d50a6c448484e80ee4806acff2a16cd5acef228ee373e4221"
  },
  "highway vs city": {
@@ -82,18 +83,18 @@ const PIN_OTHER = {
   "compare": "5f21fa244f27412a722fe76eb0c59dcf2c8561b04b04dd2805cf291ea3c22291"
  },
  "thermal": {
-  "all": "a3316948b4e76076b1c6aec92ffc5bef92567903f6b52a236700d5016a918c58",
-  "warm": "94595f870edd066ad5225d4b8d735ea59428896545a91e0534e7ea9cbbd0147a",
-  "shoulder": "94595f870edd066ad5225d4b8d735ea59428896545a91e0534e7ea9cbbd0147a",
-  "cold": "619f5b237892570ef9eec586616730242fd5dc6b8beb91d4f81c201d8a468784",
-  "compare": "8defd8c5f0dc5d2bbbe9e498a8cd6f03fa9db4790bbac99c905287a4cee760f8"
+  "all": "491f3a89983900c45407759eb63c434149ae4dca6e8701537e6eb1763c50dedf",
+  "warm": "a784527d979191c3f878f95ab7c790b4337c1af4a53ed6aba6ddf49568453440",
+  "shoulder": "a784527d979191c3f878f95ab7c790b4337c1af4a53ed6aba6ddf49568453440",
+  "cold": "1f622eb2f68527ed6c1507e6f874eba7e8b744fbe8ba01ac2a6a895eddeccce3",
+  "compare": "d111326f0402570505426e45d189d487bf5198c50c63b1633b08a5268cc581f9"
  },
  "records": {
-  "all": "8a810c583030cd174d6333aba409a1f400827af10a675047bcc3ca4c7196501d",
-  "warm": "59f012df8bd780f4723e3deec7d3017688d06f3953ad0338ae4fe24ea98937ff",
-  "shoulder": "59f012df8bd780f4723e3deec7d3017688d06f3953ad0338ae4fe24ea98937ff",
-  "cold": "59f012df8bd780f4723e3deec7d3017688d06f3953ad0338ae4fe24ea98937ff",
-  "compare": "0644cb9498f7d837927cc15ed0123829fcad47db6dfa0951a5e09b3c718019cb"
+  "all": "85184ee1c4fe2b550636f3d867b5bddef35a5d57bf200239d050a1c3a7304f16",
+  "warm": "c19d4171c428cd2b4a5f2787bdc64557d4f7dd1b9607492107ca565a3e6dd0bc",
+  "shoulder": "c19d4171c428cd2b4a5f2787bdc64557d4f7dd1b9607492107ca565a3e6dd0bc",
+  "cold": "c19d4171c428cd2b4a5f2787bdc64557d4f7dd1b9607492107ca565a3e6dd0bc",
+  "compare": "cb3922eb67a7afbecff0ced965b33211df8e7dca55f5934d28bdd3e77d1ed5b7"
  },
  "health": {
   "all": "6199a10965cbda9e5117e15077372cb1812ebd076b9e1033d09a93b6ea5118c6",
