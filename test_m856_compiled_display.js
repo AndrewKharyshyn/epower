@@ -78,7 +78,7 @@ const BAD=/\bpooled\b|\bcorrected\b|more accurate|\btrue (level|value)\b|\brepre
     ok('BMS composite contains no horsepower wording',!!n&&!/horse ?power|\bhp\b/i.test(n.textContent));
     ok('BMS composite: no forbidden wording',!!n&&!BAD.test(n.textContent));
     const bh=C.heldCells.filter(h=>!h.shown).length;
-    ok('BMS composite: shown F2 bins carry the fixed label; a held bin (if any) reads "not displayed pending review"',/supported only after combining the two cadences; neither cadence alone meets the support floor/.test(n.textContent)===(['input','output'].some(k=>Object.values((C[k]||{}).ladderSoc55to66||{}).some(c=>c.f2Shown&&!c.held)))&&(bh===0||/not displayed pending review/.test(n.textContent)));
+    ok('BMS composite: shown F2 bins carry the fixed label; a held bin (if any) reads "held back"',/supported only after combining the two cadences; neither cadence alone meets the support floor/.test(n.textContent)===(['input','output'].some(k=>Object.values((C[k]||{}).ladderSoc55to66||{}).some(c=>c.f2Shown&&!c.held)))&&(bh===0||/held back \(supported only after combining the two logging periods/.test(n.textContent)));
     const dj=Object.values(C.input.ladderSoc55to66).some(c=>c.flags&&(c.flags.F4||[]).indexOf('maxShareIntervalsDisjoint')>=0&&!c.held);
     ok('BMS composite: bins with disjoint maximum-share intervals say the share depends on the maximum definition',!dj||/depends on the maximum definition/.test(n.textContent));
     click(d.querySelector('[data-bms-mode="period"]'));await sleep(200);
