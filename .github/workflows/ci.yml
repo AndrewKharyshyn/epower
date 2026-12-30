@@ -146,6 +146,7 @@ jobs:
           python tests/synthetic/test_csg_phases.py
           python tests/synthetic/test_fuel_analytics.py
           python tests/synthetic/test_fuel_analytics2.py
+          python tests/synthetic/test_fuel_weekly.py
           python tests/synthetic/test_fuel_recon_offset.py
           python tests/synthetic/test_huber_slope_ci.py
           python tests/synthetic/test_intake_air_meta.py

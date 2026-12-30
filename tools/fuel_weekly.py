@@ -198,6 +198,7 @@ def main():
                   computationStatusNote="M986: computed by tools/fuel_weekly.py from fuelAnalytics and the driver-recorded ambient; additive, no published value recomputed.",
                   upstreamHashes=dict(block["inputs"]))
         st.pop("carriedForward", None)
+        st["includedInReleaseAt"] = st["computedAt"] = st["generatedAt"]
         A["_artifactStamps"]["fuelWeekly"] = st
         status = "stamp-updated" if status == "unchanged" else status
     assert before == {k: json.dumps(v, sort_keys=True) for k, v in A.items() if k not in ("fuelWeekly", "_artifactStamps")}
