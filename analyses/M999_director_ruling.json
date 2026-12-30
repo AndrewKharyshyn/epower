@@ -1,0 +1,35 @@
+{
+ "source": "research-director agent, 2026-12-31 (recorded by the main session from its hand-back; not an owner approval)",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "decision": "accept",
+ "condition": "stages may proceed; no PR until the M951 section 6 blind audit passes and covers C1 f_gen, nodeExcess and their CIs",
+ "Q1": {
+  "ruling": "acknowledge exactly the 9 axes >= 0.5, bound to master MD5 and axes sha",
+  "wording": [
+   "model-derived; 9 of 10 axes at or above 0.5, the range includes 0.5, side not established",
+   "print 0.496 to 3 decimals",
+   "drop crossed / crosses 0.5; the drift causes add the integration-rule change"
+  ]
+ },
+ "Q2": {
+  "ruling": "gtrClosure numbers on C1; the pre-registered verdict stays R0, carried unrescored from M983 (717 drives): nodeExcess 0.048 [0.0393, 0.0598], not closed; stored as a tagged sibling key and shown labelled R0; the C1 closedUnderRule is the same criterion on C1, a sensitivity",
+  "pin": "the pin is R0: first reproduce it exactly under r0, then write a separate C1 pin with reason 'integration rule'; keep the R0 pin; do not widen the tolerance",
+  "preAcknowledged": [
+   "nodeExcess, excessWithoutDual, alphaStar outside the previous CI",
+   "band escalations in per100km, interval lo/hi, alphaStar and fGen variants, infeasible count"
+  ],
+  "preAckOnlyIf": "r0 reproduces the pin; 717 drives / 125 days / 6186.4 km; generator per100km unchanged; nodeExcess estimate within 0.048 to 0.08",
+  "comeBack": [
+   "any boolean flip",
+   "f_gen estimate outside [0.4718, 0.587] or its CI excluding 0.5",
+   "key, type or list change",
+   "nodeExcess outside 0.048 to 0.08",
+   "fGenMix verdict change",
+   "any other stop"
+  ]
+ },
+ "Q3": {
+  "ruling": "seasonal fits stay on R0; only Q1 (Ah/km slope) and what uses it depends on the rule; tag those R0; a C1 rerun is an optional labelled sensitivity"
+ },
+ "needsOwnerSignoff": false
+}
