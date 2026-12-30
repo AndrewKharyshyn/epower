@@ -1,0 +1,1304 @@
+{
+ "milestone": "M751",
+ "spec": "analyses/M751_spec.md Rev 2",
+ "role": "report-only sensitivity of the published heat-soak carryover to unlogged driving (lower bounds; exclusion only)",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "registeredMasterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "m729GapsSha256": "fbc580643fd1cbc1827353f777b5baa08420566572637822a85bd1352f3d278e",
+ "seed": 42,
+ "nBoot": 4000,
+ "toolSha256": "6386310014ad1d57c7695320fe5cb2dacbcb77071db04a0e3563a0fe1911ee96",
+ "joinGap": "utc",
+ "control_V0": {
+  "differences": [],
+  "status": "reproduced"
+ },
+ "reconciliation": {
+  "pairs": 937,
+  "m729_gaps": 947,
+  "matched": 937,
+  "no_m729_row": 0,
+  "gap_mismatch": 0,
+  "m729_gaps_without_a_pair": 10,
+  "joinGap": "utc",
+  "ambiguousEndpoints": 0,
+  "utcGapDiffPairs": [
+   {
+    "prev": "2026-10-17_23-13-01.csv",
+    "next": "2026-11-01_14-36-31.csv",
+    "gapNaiveH": 351.245,
+    "gapUtcH": 352.245
+   }
+  ]
+ },
+ "unlogged_shares": {
+  "S": 679,
+  "D": 121,
+  "U": 130,
+  "X": 7
+ },
+ "d1PairsMovedKmAtLeast1": 86,
+ "E1_composition_by_gap_bin": {
+  "0-1": {
+   "n": 522,
+   "S": 423,
+   "D": 27,
+   "U": 68,
+   "X": 4,
+   "dGapHoursShare": 0.054,
+   "dMedianHoursSinceLastMove": 0.08,
+   "dMedianNominalGapH": 0.15
+  },
+  "1-3": {
+   "n": 137,
+   "S": 99,
+   "D": 15,
+   "U": 23,
+   "X": 0,
+   "dGapHoursShare": 0.11,
+   "dMedianHoursSinceLastMove": 0.57,
+   "dMedianNominalGapH": 1.69
+  },
+  "3-6": {
+   "n": 52,
+   "S": 38,
+   "D": 8,
+   "U": 5,
+   "X": 1,
+   "dGapHoursShare": 0.142,
+   "dMedianHoursSinceLastMove": 1.3,
+   "dMedianNominalGapH": 3.77
+  },
+  "6-12": {
+   "n": 99,
+   "S": 55,
+   "D": 27,
+   "U": 17,
+   "X": 0,
+   "dGapHoursShare": 0.277,
+   "dMedianHoursSinceLastMove": 1.45,
+   "dMedianNominalGapH": 10.31
+  },
+  "12-24": {
+   "n": 100,
+   "S": 53,
+   "D": 31,
+   "U": 15,
+   "X": 1,
+   "dGapHoursShare": 0.328,
+   "dMedianHoursSinceLastMove": 11.49,
+   "dMedianNominalGapH": 18.73
+  },
+  "24-": {
+   "n": 27,
+   "S": 11,
+   "D": 13,
+   "U": 2,
+   "X": 1,
+   "dGapHoursShare": 0.613,
+   "dMedianHoursSinceLastMove": 16.83,
+   "dMedianNominalGapH": 41.39
+  }
+ },
+ "E2_retained_fraction_shift": {
+  "primaryArrivalDay": [
+   {
+    "gapLoH": 0,
+    "gapHiH": 1,
+    "nAmbA": 496,
+    "medA": 1.0,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 400,
+     "days": 138,
+     "supported": true,
+     "med": 1.0,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      0.0,
+      0.0
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 0.0,
+     "verdict": "not distinguishable"
+    },
+    "C": {
+     "nAmb": 470,
+     "days": 146,
+     "supported": true,
+     "med": 1.0,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      0.0,
+      0.0
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 0.0,
+     "verdict": "not distinguishable"
+    },
+    "C1": {
+     "nAmb": 490,
+     "days": 147,
+     "supported": true,
+     "med": 1.0,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      0.0,
+      0.0
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 0.0,
+     "verdict": "not distinguishable"
+    }
+   },
+   {
+    "gapLoH": 1,
+    "gapHiH": 3,
+    "nAmbA": 124,
+    "medA": 0.875,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 87,
+     "days": 59,
+     "supported": true,
+     "med": 0.875,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      -1.79,
+      1.79
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 2.26,
+     "verdict": "not distinguishable"
+    },
+    "C": {
+     "nAmb": 110,
+     "days": 74,
+     "supported": true,
+     "med": 0.875,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      -0.4,
+      1.79
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 1.73,
+     "verdict": "not distinguishable"
+    },
+    "C1": {
+     "nAmb": 118,
+     "days": 78,
+     "supported": true,
+     "med": 0.873,
+     "shiftPp": 0.2,
+     "ci95Pp": [
+      0.0,
+      1.79
+     ],
+     "relativeShift": 0.002,
+     "mdePp": 1.72,
+     "verdict": "not distinguishable"
+    }
+   },
+   {
+    "gapLoH": 3,
+    "gapHiH": 6,
+    "nAmbA": 46,
+    "medA": 0.7183,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 32,
+     "days": 28,
+     "supported": true,
+     "med": 0.6667,
+     "shiftPp": 5.16,
+     "ci95Pp": [
+      0.0,
+      11.18
+     ],
+     "relativeShift": 0.072,
+     "mdePp": 8.1,
+     "verdict": "not distinguishable"
+    },
+    "C": {
+     "nAmb": 38,
+     "days": 34,
+     "supported": true,
+     "med": 0.6833,
+     "shiftPp": 3.49,
+     "ci95Pp": [
+      0.0,
+      7.81
+     ],
+     "relativeShift": 0.049,
+     "mdePp": 6.17,
+     "verdict": "not distinguishable"
+    },
+    "C1": {
+     "nAmb": 39,
+     "days": 35,
+     "supported": true,
+     "med": 0.6667,
+     "shiftPp": 5.16,
+     "ci95Pp": [
+      0.0,
+      8.45
+     ],
+     "relativeShift": 0.072,
+     "mdePp": 6.51,
+     "verdict": "not distinguishable"
+    }
+   },
+   {
+    "gapLoH": 6,
+    "gapHiH": 12,
+    "nAmbA": 92,
+    "medA": 0.3397,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 50,
+     "days": 44,
+     "supported": true,
+     "med": 0.2817,
+     "shiftPp": 5.8,
+     "ci95Pp": [
+      1.84,
+      11.56
+     ],
+     "relativeShift": 0.171,
+     "mdePp": 7.49,
+     "verdict": "material"
+    },
+    "C": {
+     "nAmb": 67,
+     "days": 60,
+     "supported": true,
+     "med": 0.2857,
+     "shiftPp": 5.4,
+     "ci95Pp": [
+      1.66,
+      10.59
+     ],
+     "relativeShift": 0.159,
+     "mdePp": 6.64,
+     "verdict": "material"
+    },
+    "C1": {
+     "nAmb": 69,
+     "days": 62,
+     "supported": true,
+     "med": 0.2889,
+     "shiftPp": 5.09,
+     "ci95Pp": [
+      1.38,
+      10.18
+     ],
+     "relativeShift": 0.15,
+     "mdePp": 6.43,
+     "verdict": "material"
+    }
+   },
+   {
+    "gapLoH": 12,
+    "gapHiH": 24,
+    "nAmbA": 97,
+    "medA": 0.1111,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 50,
+     "days": 50,
+     "supported": true,
+     "med": 0.0394,
+     "shiftPp": 7.17,
+     "ci95Pp": [
+      0.45,
+      14.29
+     ],
+     "relativeShift": 0.645,
+     "mdePp": 10.39,
+     "verdict": "material"
+    },
+    "C": {
+     "nAmb": 66,
+     "days": 66,
+     "supported": true,
+     "med": 0.0274,
+     "shiftPp": 8.37,
+     "ci95Pp": [
+      2.31,
+      14.29
+     ],
+     "relativeShift": 0.753,
+     "mdePp": 8.88,
+     "verdict": "material"
+    },
+    "C1": {
+     "nAmb": 68,
+     "days": 68,
+     "supported": true,
+     "med": 0.0406,
+     "shiftPp": 7.05,
+     "ci95Pp": [
+      1.68,
+      13.81
+     ],
+     "relativeShift": 0.635,
+     "mdePp": 8.63,
+     "verdict": "material"
+    }
+   },
+   {
+    "gapLoH": 24,
+    "gapHiH": null,
+    "nAmbA": 26,
+    "medA": 0.0385,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 11,
+     "days": 11,
+     "supported": false,
+     "med": -0.1,
+     "verdict": "not estimable at this support"
+    },
+    "C": {
+     "nAmb": 14,
+     "days": 14,
+     "supported": false,
+     "med": -0.05,
+     "verdict": "not estimable at this support"
+    },
+    "C1": {
+     "nAmb": 14,
+     "days": 14,
+     "supported": false,
+     "med": -0.05,
+     "verdict": "not estimable at this support"
+    }
+   }
+  ],
+  "sensitivityDepartureDay": [
+   {
+    "gapLoH": 0,
+    "gapHiH": 1,
+    "nAmbA": 496,
+    "medA": 1.0,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 400,
+     "days": 138,
+     "supported": true,
+     "med": 1.0,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      0.0,
+      0.0
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 0.0,
+     "verdict": "not distinguishable"
+    },
+    "C": {
+     "nAmb": 470,
+     "days": 146,
+     "supported": true,
+     "med": 1.0,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      0.0,
+      0.0
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 0.0,
+     "verdict": "not distinguishable"
+    },
+    "C1": {
+     "nAmb": 490,
+     "days": 147,
+     "supported": true,
+     "med": 1.0,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      0.0,
+      0.0
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 0.0,
+     "verdict": "not distinguishable"
+    }
+   },
+   {
+    "gapLoH": 1,
+    "gapHiH": 3,
+    "nAmbA": 124,
+    "medA": 0.875,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 87,
+     "days": 59,
+     "supported": true,
+     "med": 0.875,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      -1.79,
+      1.79
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 2.26,
+     "verdict": "not distinguishable"
+    },
+    "C": {
+     "nAmb": 110,
+     "days": 74,
+     "supported": true,
+     "med": 0.875,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      -0.4,
+      1.79
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 1.73,
+     "verdict": "not distinguishable"
+    },
+    "C1": {
+     "nAmb": 118,
+     "days": 78,
+     "supported": true,
+     "med": 0.873,
+     "shiftPp": 0.2,
+     "ci95Pp": [
+      0.0,
+      1.79
+     ],
+     "relativeShift": 0.002,
+     "mdePp": 1.72,
+     "verdict": "not distinguishable"
+    }
+   },
+   {
+    "gapLoH": 3,
+    "gapHiH": 6,
+    "nAmbA": 46,
+    "medA": 0.7183,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 32,
+     "days": 28,
+     "supported": true,
+     "med": 0.6667,
+     "shiftPp": 5.16,
+     "ci95Pp": [
+      0.0,
+      11.18
+     ],
+     "relativeShift": 0.072,
+     "mdePp": 8.1,
+     "verdict": "not distinguishable"
+    },
+    "C": {
+     "nAmb": 38,
+     "days": 34,
+     "supported": true,
+     "med": 0.6833,
+     "shiftPp": 3.49,
+     "ci95Pp": [
+      0.0,
+      7.81
+     ],
+     "relativeShift": 0.049,
+     "mdePp": 6.17,
+     "verdict": "not distinguishable"
+    },
+    "C1": {
+     "nAmb": 39,
+     "days": 35,
+     "supported": true,
+     "med": 0.6667,
+     "shiftPp": 5.16,
+     "ci95Pp": [
+      0.0,
+      8.45
+     ],
+     "relativeShift": 0.072,
+     "mdePp": 6.51,
+     "verdict": "not distinguishable"
+    }
+   },
+   {
+    "gapLoH": 6,
+    "gapHiH": 12,
+    "nAmbA": 92,
+    "medA": 0.3397,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 50,
+     "days": 45,
+     "supported": true,
+     "med": 0.2817,
+     "shiftPp": 5.8,
+     "ci95Pp": [
+      1.66,
+      12.08
+     ],
+     "relativeShift": 0.171,
+     "mdePp": 7.69,
+     "verdict": "material"
+    },
+    "C": {
+     "nAmb": 67,
+     "days": 58,
+     "supported": true,
+     "med": 0.2857,
+     "shiftPp": 5.4,
+     "ci95Pp": [
+      1.5,
+      10.81
+     ],
+     "relativeShift": 0.159,
+     "mdePp": 6.98,
+     "verdict": "material"
+    },
+    "C1": {
+     "nAmb": 69,
+     "days": 60,
+     "supported": true,
+     "med": 0.2889,
+     "shiftPp": 5.09,
+     "ci95Pp": [
+      1.34,
+      10.37
+     ],
+     "relativeShift": 0.15,
+     "mdePp": 6.76,
+     "verdict": "material"
+    }
+   },
+   {
+    "gapLoH": 12,
+    "gapHiH": 24,
+    "nAmbA": 97,
+    "medA": 0.1111,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 50,
+     "days": 50,
+     "supported": true,
+     "med": 0.0394,
+     "shiftPp": 7.17,
+     "ci95Pp": [
+      0.7,
+      14.29
+     ],
+     "relativeShift": 0.645,
+     "mdePp": 10.02,
+     "verdict": "material"
+    },
+    "C": {
+     "nAmb": 66,
+     "days": 66,
+     "supported": true,
+     "med": 0.0274,
+     "shiftPp": 8.37,
+     "ci95Pp": [
+      2.31,
+      14.29
+     ],
+     "relativeShift": 0.753,
+     "mdePp": 8.56,
+     "verdict": "material"
+    },
+    "C1": {
+     "nAmb": 68,
+     "days": 68,
+     "supported": true,
+     "med": 0.0406,
+     "shiftPp": 7.05,
+     "ci95Pp": [
+      2.02,
+      13.33
+     ],
+     "relativeShift": 0.635,
+     "mdePp": 8.26,
+     "verdict": "material"
+    }
+   },
+   {
+    "gapLoH": 24,
+    "gapHiH": null,
+    "nAmbA": 26,
+    "medA": 0.0385,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 11,
+     "days": 11,
+     "supported": false,
+     "med": -0.1,
+     "verdict": "not estimable at this support"
+    },
+    "C": {
+     "nAmb": 14,
+     "days": 14,
+     "supported": false,
+     "med": -0.05,
+     "verdict": "not estimable at this support"
+    },
+    "C1": {
+     "nAmb": 14,
+     "days": 14,
+     "supported": false,
+     "med": -0.05,
+     "verdict": "not estimable at this support"
+    }
+   }
+  ],
+  "sensitivityInitExcessAbove3C": [
+   {
+    "gapLoH": 0,
+    "gapHiH": 1,
+    "nAmbA": 441,
+    "medA": 1.0,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 353,
+     "days": 130,
+     "supported": true,
+     "med": 1.0,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      0.0,
+      0.0
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 0.0,
+     "verdict": "not distinguishable"
+    },
+    "C": {
+     "nAmb": 417,
+     "days": 138,
+     "supported": true,
+     "med": 1.0,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      0.0,
+      0.0
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 0.0,
+     "verdict": "not distinguishable"
+    },
+    "C1": {
+     "nAmb": 435,
+     "days": 139,
+     "supported": true,
+     "med": 1.0,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      0.0,
+      0.0
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 0.0,
+     "verdict": "not distinguishable"
+    }
+   },
+   {
+    "gapLoH": 1,
+    "gapHiH": 3,
+    "nAmbA": 113,
+    "medA": 0.875,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 82,
+     "days": 56,
+     "supported": true,
+     "med": 0.875,
+     "shiftPp": 0.0,
+     "ci95Pp": [
+      -1.79,
+      1.1
+     ],
+     "relativeShift": 0.0,
+     "mdePp": 2.21,
+     "verdict": "not distinguishable"
+    },
+    "C": {
+     "nAmb": 100,
+     "days": 70,
+     "supported": true,
+     "med": 0.8571,
+     "shiftPp": 1.79,
+     "ci95Pp": [
+      0.0,
+      1.79
+     ],
+     "relativeShift": 0.02,
+     "mdePp": 1.9,
+     "verdict": "not distinguishable"
+    },
+    "C1": {
+     "nAmb": 107,
+     "days": 73,
+     "supported": true,
+     "med": 0.8571,
+     "shiftPp": 1.79,
+     "ci95Pp": [
+      0.0,
+      1.99
+     ],
+     "relativeShift": 0.02,
+     "mdePp": 1.88,
+     "verdict": "not distinguishable"
+    }
+   },
+   {
+    "gapLoH": 3,
+    "gapHiH": 6,
+    "nAmbA": 42,
+    "medA": 0.7247,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 30,
+     "days": 26,
+     "supported": true,
+     "med": 0.6833,
+     "shiftPp": 4.14,
+     "ci95Pp": [
+      0.0,
+      10.0
+     ],
+     "relativeShift": 0.057,
+     "mdePp": 7.56,
+     "verdict": "not distinguishable"
+    },
+    "C": {
+     "nAmb": 35,
+     "days": 31,
+     "supported": true,
+     "med": 0.7,
+     "shiftPp": 2.47,
+     "ci95Pp": [
+      0.0,
+      6.84
+     ],
+     "relativeShift": 0.034,
+     "mdePp": 5.33,
+     "verdict": "not distinguishable"
+    },
+    "C1": {
+     "nAmb": 36,
+     "days": 32,
+     "supported": true,
+     "med": 0.7,
+     "shiftPp": 2.47,
+     "ci95Pp": [
+      0.0,
+      7.38
+     ],
+     "relativeShift": 0.034,
+     "mdePp": 5.66,
+     "verdict": "not distinguishable"
+    }
+   },
+   {
+    "gapLoH": 6,
+    "gapHiH": 12,
+    "nAmbA": 87,
+    "medA": 0.3333,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 48,
+     "days": 44,
+     "supported": true,
+     "med": 0.2817,
+     "shiftPp": 5.16,
+     "ci95Pp": [
+      1.36,
+      10.94
+     ],
+     "relativeShift": 0.155,
+     "mdePp": 7.06,
+     "verdict": "material"
+    },
+    "C": {
+     "nAmb": 65,
+     "days": 60,
+     "supported": true,
+     "med": 0.2857,
+     "shiftPp": 4.76,
+     "ci95Pp": [
+      1.19,
+      9.62
+     ],
+     "relativeShift": 0.143,
+     "mdePp": 6.15,
+     "verdict": "small"
+    },
+    "C1": {
+     "nAmb": 67,
+     "days": 62,
+     "supported": true,
+     "med": 0.2889,
+     "shiftPp": 4.44,
+     "ci95Pp": [
+      1.07,
+      9.15
+     ],
+     "relativeShift": 0.133,
+     "mdePp": 5.91,
+     "verdict": "small"
+    }
+   },
+   {
+    "gapLoH": 12,
+    "gapHiH": 24,
+    "nAmbA": 93,
+    "medA": 0.1111,
+    "skippedDraws": 0,
+    "B": {
+     "nAmb": 49,
+     "days": 49,
+     "supported": true,
+     "med": 0.0526,
+     "shiftPp": 5.85,
+     "ci95Pp": [
+      0.0,
+      14.04
+     ],
+     "relativeShift": 0.526,
+     "mdePp": 10.15,
+     "verdict": "not distinguishable"
+    },
+    "C": {
+     "nAmb": 64,
+     "days": 64,
+     "supported": true,
+     "med": 0.0406,
+     "shiftPp": 7.05,
+     "ci95Pp": [
+      1.67,
+      13.55
+     ],
+     "relativeShift": 0.635,
+     "mdePp": 8.63,
+     "verdict": "material"
+    },
+    "C1": {
+     "nAmb": 66,
+     "days": 66,
+     "supported": true,
+     "med": 0.0576,
+     "shiftPp": 5.35,
+     "ci95Pp": [
+      1.29,
+      12.82
+     ],
+     "relativeShift": 0.482,
+     "mdePp": 8.31,
+     "verdict": "material"
+    }
+   },
+   {
+    "gapLoH": 24,
+    "gapHiH": null,
+    "nAmbA": 24,
+    "medA": 0.0385,
+    "skippedDraws": 1,
+    "B": {
+     "nAmb": 10,
+     "days": 10,
+     "supported": false,
+     "med": -0.0115,
+     "verdict": "not estimable at this support"
+    },
+    "C": {
+     "nAmb": 13,
+     "days": 13,
+     "supported": false,
+     "med": 0.0,
+     "verdict": "not estimable at this support"
+    },
+    "C1": {
+     "nAmb": 13,
+     "days": 13,
+     "supported": false,
+     "med": 0.0,
+     "verdict": "not estimable at this support"
+    }
+   }
+  ]
+ },
+ "E3_tau": {
+  "A": {
+   "nAmbBeforeFilter": 937,
+   "nFit": 745,
+   "slope": -0.097457,
+   "decayRateK": 0.09746,
+   "decayRateKCI": [
+    0.08789,
+    0.10625
+   ],
+   "tauH": 10.26,
+   "tauCI": [
+    9.41,
+    11.38
+   ],
+   "clusteringTable": [
+    {
+     "id": "iidPairsB4000",
+     "nClusters": null,
+     "tauCI": [
+      9.45,
+      11.37
+     ],
+     "decayRateKCI": [
+      0.08798,
+      0.10582
+     ]
+    },
+    {
+     "id": "arrivalDay",
+     "nClusters": 162,
+     "tauCI": [
+      9.41,
+      11.38
+     ],
+     "decayRateKCI": [
+      0.08789,
+      0.10625
+     ]
+    },
+    {
+     "id": "departureDay",
+     "nClusters": 161,
+     "tauCI": [
+      9.4,
+      11.41
+     ],
+     "decayRateKCI": [
+      0.08763,
+      0.10644
+     ]
+    },
+    {
+     "id": "isoWeek",
+     "nClusters": 32,
+     "tauCI": [
+      9.3,
+      11.36
+     ],
+     "decayRateKCI": [
+      0.08799,
+      0.10748
+     ]
+    }
+   ]
+  },
+  "B": {
+   "nAmbBeforeFilter": 679,
+   "nFit": 536,
+   "slope": -0.110911,
+   "decayRateK": 0.11091,
+   "decayRateKCI": [
+    0.10135,
+    0.11948
+   ],
+   "tauH": 9.02,
+   "tauCI": [
+    8.37,
+    9.87
+   ],
+   "clusteringTable": [
+    {
+     "id": "iidPairsB4000",
+     "nClusters": null,
+     "tauCI": [
+      8.4,
+      9.86
+     ],
+     "decayRateKCI": [
+      0.10138,
+      0.119
+     ]
+    },
+    {
+     "id": "arrivalDay",
+     "nClusters": 151,
+     "tauCI": [
+      8.37,
+      9.87
+     ],
+     "decayRateKCI": [
+      0.10135,
+      0.11948
+     ]
+    },
+    {
+     "id": "departureDay",
+     "nClusters": 146,
+     "tauCI": [
+      8.4,
+      9.85
+     ],
+     "decayRateKCI": [
+      0.10148,
+      0.11908
+     ]
+    },
+    {
+     "id": "isoWeek",
+     "nClusters": 30,
+     "tauCI": [
+      8.25,
+      9.93
+     ],
+     "decayRateKCI": [
+      0.10073,
+      0.12117
+     ]
+    }
+   ],
+   "kShiftVsA": 0.01345,
+   "kShiftCI95": [
+    0.00675,
+    0.0204
+   ],
+   "kRatioAOverSet": 0.879,
+   "verdictK": "small"
+  },
+  "C": {
+   "nAmbBeforeFilter": 816,
+   "nFit": 649,
+   "slope": -0.11273,
+   "decayRateK": 0.11273,
+   "decayRateKCI": [
+    0.10486,
+    0.12071
+   ],
+   "tauH": 8.87,
+   "tauCI": [
+    8.28,
+    9.54
+   ],
+   "clusteringTable": [
+    {
+     "id": "iidPairsB4000",
+     "nClusters": null,
+     "tauCI": [
+      8.31,
+      9.51
+     ],
+     "decayRateKCI": [
+      0.10518,
+      0.12032
+     ]
+    },
+    {
+     "id": "arrivalDay",
+     "nClusters": 159,
+     "tauCI": [
+      8.28,
+      9.54
+     ],
+     "decayRateKCI": [
+      0.10486,
+      0.12071
+     ]
+    },
+    {
+     "id": "departureDay",
+     "nClusters": 156,
+     "tauCI": [
+      8.29,
+      9.57
+     ],
+     "decayRateKCI": [
+      0.10452,
+      0.12064
+     ]
+    },
+    {
+     "id": "isoWeek",
+     "nClusters": 31,
+     "tauCI": [
+      8.18,
+      9.6
+     ],
+     "decayRateKCI": [
+      0.10422,
+      0.12232
+     ]
+    }
+   ],
+   "kShiftVsA": 0.01527,
+   "kShiftCI95": [
+    0.01005,
+    0.0212
+   ],
+   "kRatioAOverSet": 0.865,
+   "verdictK": "small"
+  },
+  "C1": {
+   "nAmbBeforeFilter": 851,
+   "nFit": 679,
+   "slope": -0.112586,
+   "decayRateK": 0.11259,
+   "decayRateKCI": [
+    0.10486,
+    0.11973
+   ],
+   "tauH": 8.88,
+   "tauCI": [
+    8.35,
+    9.54
+   ],
+   "clusteringTable": [
+    {
+     "id": "iidPairsB4000",
+     "nClusters": null,
+     "tauCI": [
+      8.33,
+      9.53
+     ],
+     "decayRateKCI": [
+      0.10494,
+      0.12003
+     ]
+    },
+    {
+     "id": "arrivalDay",
+     "nClusters": 160,
+     "tauCI": [
+      8.35,
+      9.54
+     ],
+     "decayRateKCI": [
+      0.10486,
+      0.11973
+     ]
+    },
+    {
+     "id": "departureDay",
+     "nClusters": 157,
+     "tauCI": [
+      8.31,
+      9.58
+     ],
+     "decayRateKCI": [
+      0.10438,
+      0.1203
+     ]
+    },
+    {
+     "id": "isoWeek",
+     "nClusters": 32,
+     "tauCI": [
+      8.26,
+      9.55
+     ],
+     "decayRateKCI": [
+      0.10475,
+      0.12103
+     ]
+    }
+   ],
+   "kShiftVsA": 0.01513,
+   "kShiftCI95": [
+    0.01013,
+    0.02077
+   ],
+   "kRatioAOverSet": 0.866,
+   "verdictK": "small"
+  }
+ },
+ "E4_S_versus_D": [
+  {
+   "gapLoH": 0,
+   "gapHiH": 1,
+   "nS": 400,
+   "nD": 26,
+   "medianS": 1.0,
+   "medianD": 1.0,
+   "diffDminusSPp": 0.0,
+   "ci95Pp": [
+    0.0,
+    12.7
+   ],
+   "label": "a class difference confounded by season, time of day and end temperature; not a contamination effect and not a correction"
+  },
+  {
+   "gapLoH": 1,
+   "gapHiH": 3,
+   "nS": 87,
+   "nD": 14,
+   "status": "not estimable at this support"
+  },
+  {
+   "gapLoH": 3,
+   "gapHiH": 6,
+   "nS": 32,
+   "nD": 8,
+   "status": "not estimable at this support"
+  },
+  {
+   "gapLoH": 6,
+   "gapHiH": 12,
+   "nS": 50,
+   "nD": 25,
+   "medianS": 0.2817,
+   "medianD": 1.3333,
+   "diffDminusSPp": 105.16,
+   "ci95Pp": [
+    69.23,
+    195.59
+   ],
+   "label": "a class difference confounded by season, time of day and end temperature; not a contamination effect and not a correction"
+  },
+  {
+   "gapLoH": 12,
+   "gapHiH": 24,
+   "nS": 50,
+   "nD": 31,
+   "medianS": 0.0394,
+   "medianD": 0.2941,
+   "diffDminusSPp": 25.47,
+   "ci95Pp": [
+    13.39,
+    42.14
+   ],
+   "label": "a class difference confounded by season, time of day and end temperature; not a contamination effect and not a correction"
+  },
+  {
+   "gapLoH": 24,
+   "gapHiH": null,
+   "nS": 11,
+   "nD": 12,
+   "status": "not estimable at this support"
+  }
+ ],
+ "monthMixArrival": {
+  "A": {
+   "2026-05": 30,
+   "2026-06": 63,
+   "2026-07": 93,
+   "2026-08": 108,
+   "2026-09": 186,
+   "2026-10": 115,
+   "2026-11": 187,
+   "2026-12": 155
+  },
+  "B": {
+   "2026-05": 20,
+   "2026-06": 40,
+   "2026-07": 81,
+   "2026-08": 72,
+   "2026-09": 152,
+   "2026-10": 63,
+   "2026-11": 142,
+   "2026-12": 109
+  }
+ },
+ "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
+ "language": "estimated cloud-derived classes; lower bounds, not corrections; unlogged means no OBD record, not no driving",
+ "scope": "report-only: no payload, dashboard or published figure changes",
+ "seconds": 2039.1
+}

@@ -100292,7 +100292,7 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M468: refit fresh on the live corpus (recomputeMode=fresh, corpusSizeAtRecompute equals the stamp's drive count); generatedAt is the stamping pass | M320: surfaces re-levelled and tempLadder added (support-gated data-driven pack-temperature ladder; fitted model unchanged). | M321: tempLadderMonitor added (report-only drift monitor for the M320 ladder; fit and ladder unchanged).",
+   "computationStatusNote": "M468: refit fresh on the live corpus (recomputeMode=fresh, corpusSizeAtRecompute equals the stamp's drive count); generatedAt is the stamping pass",
    "includedInReleaseAt": "2026-12-29T19:01:44.814722+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -102500,12 +102500,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T15:17:18.966821+00:00",
+   "generatedAt": "2026-12-30T02:45:10.858789+00:00",
    "pipelineVersion": 6,
-   "computationStatus": "carriedForward",
-   "computationStatusNote": "M983: CARRIED FORWARD at the 878-drive basis (not recomputed on the live corpus): M776 result re-run at M930a on the 878-drive master 91c147b1 (tools/cloud_monthly_coverage.py, registered in analyses/M930a_cloud_monthly/ with the aligned M739 cross-reference), carried at that basis; a later refresh is a re-run with a new pin and a CHANGELOG entry",
-   "includedInReleaseAt": "2026-12-29T15:17:18.966821+00:00",
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computationStatus": "computed",
+   "computationStatusNote": "M776: copied by tools/cloud_monthly_payload.py from the registered monthly cloud-movement result (auxiliary; spec analyses/M776_spec.md Rev 2)",
+   "includedInReleaseAt": "2026-12-30T02:45:10.858789+00:00",
+   "computedAt": "2026-12-30T02:45:10.858789+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -102632,16 +102632,22 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "generatedAt": "2026-12-30T02:45:10.858789+00:00"
+     },
+     "supersededAtMilestone": "M513",
+     "supersededAt": "2026-12-30T02:46:01.857780+00:00",
+     "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
    "inputBasis": {
-    "nDrives": 878,
-    "masterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
-    "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "carriedForward": true,
-   "basisNDrives": 878,
-   "computedOnMasterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
@@ -102651,7 +102657,7 @@
     }
    },
    "upstreamHashes": {
-    "driveMasterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
+    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
      "analyses/M930a_cloud_monthly/M776_cloud_monthly.json": "7afb85fe96ec8ffe8a8cfdb89a7c4986",
@@ -105252,12 +105258,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T15:17:18.966821+00:00",
+   "generatedAt": "2026-12-30T02:45:12.721536+00:00",
    "pipelineVersion": 6,
-   "computationStatus": "carriedForward",
-   "computationStatusNote": "M983: CARRIED FORWARD at the 878-drive basis (not recomputed on the live corpus): M767 grade-class shares promoted by M830 from the labelled retest on the 796-drive master (analyses/cloud_retests/grade_shares_ce842f32), carried at that basis until the next cloud refresh",
-   "includedInReleaseAt": "2026-12-29T15:17:18.966821+00:00",
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computationStatus": "computed",
+   "computationStatusNote": "M767: copied by tools/grade_shares_payload.py from the registered grade-class share result (carried; spec analyses/M767_spec.md Rev 2)",
+   "includedInReleaseAt": "2026-12-30T02:45:12.721536+00:00",
+   "computedAt": "2026-12-30T02:45:12.721536+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
@@ -105358,16 +105364,22 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "generatedAt": "2026-12-30T02:45:12.721536+00:00"
+     },
+     "supersededAtMilestone": "M513",
+     "supersededAt": "2026-12-30T02:46:01.857780+00:00",
+     "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
    "inputBasis": {
-    "nDrives": 878,
-    "masterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-    "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "carriedForward": true,
-   "basisNDrives": 878,
-   "computedOnMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
@@ -105376,7 +105388,7 @@
     }
    },
    "upstreamHashes": {
-    "driveMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
      "analyses/M767_grade_class_shares.json": "da28715254178a84d9e275a5eb2654f5"
@@ -105389,29 +105401,29 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T14:27:13.237591+00:00",
+   "generatedAt": "2026-12-30T02:45:24.498831+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "heatsoak_pair_delta.csv": "a9169fdf1eaf789a8023f084a83dfb8e"
+     "heatsoak_pair_delta.csv": "43b0dd3a1a8f4bdfdf5e1eec0c69dcff"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M797: computed by tools/heatsoak_delta.py from the raw bytes through the M751 pairing functions; additive, no published value recomputed; not M299-reproducible.",
-   "includedInReleaseAt": "2026-12-29T14:27:13.237591+00:00",
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "includedInReleaseAt": "2026-12-30T02:45:24.498831+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
+   "computedAt": null,
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "heatsoak_pair_delta.csv": "a9169fdf1eaf789a8023f084a83dfb8e"
+     "heatsoak_pair_delta.csv": "43b0dd3a1a8f4bdfdf5e1eec0c69dcff"
     }
    },
    "stampLineage": [
@@ -105422,10 +105434,10 @@
        "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
       },
       "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
-      "generatedAt": "2026-12-29T14:27:13.237591+00:00"
+      "generatedAt": "2026-12-30T02:45:24.498831+00:00"
      },
      "supersededAtMilestone": "M513",
-     "supersededAt": "2026-12-29T15:17:37.633750+00:00",
+     "supersededAt": "2026-12-30T02:46:01.857780+00:00",
      "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
@@ -105433,7 +105445,8 @@
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
-   }
+   },
+   "computedAtNote": "calculation time not recorded"
   },
   "heatSoakGapSensitivity": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -105441,21 +105454,21 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T15:17:18.966821+00:00",
+   "generatedAt": "2026-12-30T02:45:26.338798+00:00",
    "pipelineVersion": 6,
-   "computationStatus": "carriedForward",
-   "computationStatusNote": "M983: CARRIED FORWARD at the 878-drive basis (not recomputed on the live corpus): M758 heat-soak gap sensitivity, re-run at M909 on the 878-drive master 68d11898 and carried at that basis; it is refreshed at an ingestion where a MyNISSAN cloud export is available (owner 2026-12-22, the same rule as the grade shares), otherwise carried and labelled with this corpus basis, together with heatSoakDelta",
-   "includedInReleaseAt": "2026-12-29T15:17:18.966821+00:00",
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computationStatus": "computed",
+   "computationStatusNote": "M758/M837/M904: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2; rerun with the DST-aware pair join under analyses/M904_spec.md Rev 2; refreshed on 878 drives under analyses/M909_spec.md and on 948 drives under analyses/M985_spec.md)",
+   "includedInReleaseAt": "2026-12-30T02:45:26.338798+00:00",
+   "computedAt": "2026-12-30T02:45:26.338798+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
     "milestone": "M513"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "inputBasis": {
-    "nDrives": 878,
-    "masterMd5": "68d1189870cf86c8155ce248af29a465",
-    "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -105548,15 +105561,12 @@
     }
    ],
    "upstreamHashes": {
-    "driveMasterMd5": "68d1189870cf86c8155ce248af29a465",
+    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
      "analyses/M756_rerun/M751_heatsoak_gap_sensitivity.json": "c742c4caa41304bc7d29b10d68445b55"
     }
-   },
-   "carriedForward": true,
-   "basisNDrives": 878,
-   "computedOnMasterMd5": "68d1189870cf86c8155ce248af29a465"
+   }
   },
   "highSpeedEngineLoad": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -184710,10 +184720,10 @@
  },
  "cloudMonthlyCoverage": {
   "label": "OBD-logged distance and speed-supported cloud movement outside the logs, by month",
-  "status": "auxiliary; not an article figure; snapshot registered on 878 drives (master 91c147b1, M930a re-run of the M909 snapshot; 878 start inside the export span 2026-05-10 to 2026-12-14); not recomputed with later drives",
+  "status": "auxiliary; not an article figure; snapshot registered on 948 drives (master 9d430137, M930a re-run of the M909 snapshot; 942 start inside the export span 2026-05-10 to 2026-12-27); not recomputed with later drives",
   "spec": "analyses/M776_spec.md Rev 2.1",
   "specSha256": "b7ab20334b90984a1e9c4f2c2f986defae37b011164ba8a783c0c7b8e615f704",
-  "registeredMasterMd5": "91c147b1d7c31ab572375fdcc2f12bdc",
+  "registeredMasterMd5": "9d43013775f03224b12ac0d00da2d116",
   "sourceSha256": [
    "M776_cloud_monthly.json",
    "M739_unlogged_exposure.json"
@@ -184906,27 +184916,27 @@
    {
     "month": "2026-12",
     "partial": true,
-    "obdKm": 409.3,
-    "obdDrives": 85,
-    "obdDays": 14,
-    "cloudOutsideKm": 48.1,
-    "cloudOutsideSteps": 302,
-    "cloudOutsideDays": 5,
-    "e2SensitivityMinKm": 0.2,
-    "e2SensitivityMaxKm": 48.1,
-    "e2SensitivityMinKmGap35Plus": 48.1,
-    "e2SensitivityMaxKmGap35Plus": 48.1,
-    "small": true,
-    "g1Km": 0.0,
-    "g1N": 0,
-    "g2Km": 45.7,
-    "g2N": 8,
+    "obdKm": 953.6,
+    "obdDrives": 149,
+    "obdDays": 26,
+    "cloudOutsideKm": 101.7,
+    "cloudOutsideSteps": 667,
+    "cloudOutsideDays": 13,
+    "e2SensitivityMinKm": 0.5,
+    "e2SensitivityMaxKm": 102.0,
+    "e2SensitivityMinKmGap35Plus": 101.6,
+    "e2SensitivityMaxKmGap35Plus": 102.0,
+    "small": false,
+    "g1Km": 18.5,
+    "g1N": 3,
+    "g2Km": 150.2,
+    "g2N": 22,
     "definitionRangeKm": [
-     48.1,
-     48.1
+     101.7,
+     120.1
     ],
-    "cloudInsideLogsKm": 375.0,
-    "captureInsideLogs": 0.916,
+    "cloudInsideLogsKm": 715.2,
+    "captureInsideLogs": 0.75,
     "belowResolution": false
    }
   ],
@@ -184938,27 +184948,27 @@
    }
   ],
   "totals": {
-   "obdKm": 11778.7,
-   "cloudOutsideKm": 1874.0,
-   "g1Km": 119.1,
-   "g2Km": 1851.2,
-   "cloudInsideLogsKm": 10336.6
+   "obdKm": 12323.0,
+   "cloudOutsideKm": 1927.6,
+   "g1Km": 137.6,
+   "g2Km": 1955.7,
+   "cloudInsideLogsKm": 10676.8
   },
   "crossReferenceM739": {
-   "m739File": "analyses/M930a_cloud_monthly/M739_unlogged_exposure.json",
-   "m739MasterMd5": "68d1189870cf86c8155ce248af29a465",
+   "m739File": "analyses/M985_cloud_monthly/M739_unlogged_exposure.json",
+   "m739MasterMd5": "9d43013775f03224b12ac0d00da2d116",
    "m739Role": "auxiliary",
-   "m739Units": 361,
-   "m739StrictUnitsKm": 1997.7,
-   "recomputedUnits": 361,
-   "recomputedKm": 1997.73,
+   "m739Units": 379,
+   "m739StrictUnitsKm": 2047.1,
+   "recomputedUnits": 379,
+   "recomputedKm": 2047.13,
    "digestReproduced": true,
    "timeZone": "Europe/Kyiv (calendar months); intervals compared in UTC epochs",
-   "m776E2TotalKm": 1873.9,
+   "m776E2TotalKm": 1927.5,
    "explanation": "M739 joins steps into movement units (pauses up to 120 s) with a 60 s pad and a different support rule; M776 counts single steps with a 45 s pad, so the totals are close but not equal. The comparison is made on the same time span: M739 units that lie inside the M776 study span. The difference is reported, not reconciled.",
-   "alignedUnits": 339,
-   "alignedM739Km": 1835.36,
-   "alignedRelativeDifference": 0.021,
+   "alignedUnits": 357,
+   "alignedM739Km": 1884.76,
+   "alignedRelativeDifference": 0.0227,
    "alignmentRule": "M739 strict unlogged units inside [study start, export end] that are also unlogged against the M776 OBD window set (all raw OBD csv files, including the files that are not master drives); M776 E2 over the same span"
   },
   "d4": {
@@ -185012,9 +185022,9 @@
    }
   },
   "rejectedSteps": {
-   "rej_nosupport": 321,
-   "rej_negative": 19,
-   "rej_speed": 8
+   "rej_nosupport": 349,
+   "rej_negative": 22,
+   "rej_speed": 11
   },
   "gridCombinations": 108,
   "gridNote": "the pre-registered step-gap grid {25, 35, 45} s contains a value below the nominal 30 s cloud cadence, so at 25 s almost every step is reclassified as a gap increment; the e2Sensitivity*Gap35Plus fields repeat the full factorial without that point (a recorded deviation from spec Rev 2, for the Director)",
@@ -185217,7 +185227,8 @@
    "2026-10-27",
    "2026-10-28",
    "2026-10-30",
-   "2026-11-20"
+   "2026-11-20",
+   "2026-12-25"
   ],
   "cloudHoles24h": [
    {
@@ -185349,28 +185360,33 @@
     "from": "2026-12-08",
     "to": "2026-12-09",
     "hours": 28.5
+   },
+   {
+    "from": "2026-12-24",
+    "to": "2026-12-26",
+    "hours": 45.5
    }
   ],
   "obdWindows": {
-   "rawFiles": 880,
+   "rawFiles": 950,
    "notInMaster": 2
   },
   "m739Reference": {
-   "aggregateSignedDifferenceRelative": -0.05934684150676922,
+   "aggregateSignedDifferenceRelative": -0.0654216405485885,
    "aggregateInterval95Day": [
-    -0.0977626331543857,
-    -0.029157478160609148
+    -0.10370841117982761,
+    -0.03229914667233647
    ],
    "shortestTercileStrata": {
     "0/weekday": {
-     "nDrives": 155,
-     "nDays": 68,
-     "aggregateSignedDifferenceRelative": -0.23508171797795505
+     "nDrives": 169,
+     "nDays": 74,
+     "aggregateSignedDifferenceRelative": -0.23973457350272231
     },
     "0/weekend": {
-     "nDrives": 107,
-     "nDays": 35,
-     "aggregateSignedDifferenceRelative": -0.08792479045189512
+     "nDrives": 114,
+     "nDays": 37,
+     "aggregateSignedDifferenceRelative": -0.09324903001684316
     }
    },
    "reading": "cloud step distance of logged drives, relative to their OBD distance"
@@ -359857,327 +359873,327 @@
   }
  },
  "gradeClassShares": {
-  "basis": "retest on 878 drives (master MD5 68d11898...); M762 DEM manifest sha256 c115d1c3...; the registered result (717 drives) is unchanged",
+  "basis": "retest on 948 drives (master MD5 9d430137...); M762 DEM manifest sha256 c115d1c3...; the registered result (717 drives) is unchanged",
   "registeredMasterMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
-  "corpusDrives": 878,
-  "sourceFile": "analyses/cloud_retests/grade_shares_68d11898/grade_shares_retest.json",
-  "sourceSha256": "9d887ff543863ae3dde023d4da4c0cdf432442da8d60858e761bcd31363f09b8",
+  "corpusDrives": 948,
+  "sourceFile": "analyses/cloud_retests/grade_shares_9d430137/grade_shares_retest.json",
+  "sourceSha256": "21fcfa84831e71e273fdc61a07fa9ce37bac5e2c631568da60e890b7da4dc613",
   "resultToolSha256": "07f1c27e2c13a42ab44c9923fa4d0e31f6009d63420b1f3f936824003917f050",
   "seed": 42,
   "nBoot": 4000,
   "status": "auxiliary block from a labelled retest; descriptive monitoring only; not an article figure; the promotion step records the source file",
   "staleness": {
    "carried": false,
-   "corpusDrives": 878,
+   "corpusDrives": 948,
    "refreshedAt": null
   },
   "title": "Grade-class shares of the covered driving (estimated DEM step grade, cloud-step scale)",
   "stepSet": {
-   "steps": 11713,
-   "days": 153,
-   "km": 6672.9
+   "steps": 12083,
+   "days": 162,
+   "km": 6886.3
   },
   "classes": [
    {
     "label": "below -3 pp",
     "plainLabel": "Steep downhill",
     "plainRange": "road falls more than 3 m per 100 m",
-    "steps": 382,
-    "days": 50,
-    "drives": 95,
-    "km": 196.3,
+    "steps": 398,
+    "days": 52,
+    "drives": 97,
+    "km": 205.2,
     "intervalShown": true,
     "stepSharePct": {
-     "est": 3.26,
+     "est": 3.29,
      "ci95": [
-      2.57,
-      3.95
+      2.64,
+      3.94
      ],
      "raw": {
-      "est": 3.2613335610005976,
+      "est": 3.2938839692129434,
       "ci95": [
-       2.569082005390026,
-       3.9504719106722668
+       2.6381098143292254,
+       3.939535262326943
       ]
      }
     },
     "kmSharePct": {
-     "est": 2.94,
+     "est": 2.98,
      "ci95": [
-      2.32,
-      3.58
+      2.39,
+      3.57
      ],
      "raw": {
-      "est": 2.941111115523126,
+      "est": 2.9799123872475644,
       "ci95": [
-       2.3229427237733984,
-       3.582554193185335
+       2.390880221181214,
+       3.5702668464604055
       ]
      }
     },
     "products": {
-     "FABDEM": 3.26,
-     "NASADEM": 3.53,
-     "AW3D30": 3.53,
-     "GLO-30": 3.36
+     "FABDEM": 3.29,
+     "NASADEM": 3.58,
+     "AW3D30": 3.58,
+     "GLO-30": 3.4
     },
     "productsRaw": {
-     "FABDEM": 3.2613335610005976,
-     "NASADEM": 3.5259967557414837,
-     "AW3D30": 3.53453427815248,
-     "GLO-30": 3.3552463075215573
+     "FABDEM": 3.2938839692129434,
+     "NASADEM": 3.583547132334685,
+     "AW3D30": 3.583547132334685,
+     "GLO-30": 3.4014731440867334
     },
-    "bracketMinPct": 3.26,
-    "bracketMaxPct": 3.53,
+    "bracketMinPct": 3.29,
+    "bracketMaxPct": 3.58,
     "sourceDependent": false
    },
    {
     "label": "-3 to -1 pp",
     "plainLabel": "Gentle downhill",
     "plainRange": "falls 1 to 3 m per 100 m",
-    "steps": 1330,
-    "days": 97,
-    "drives": 211,
-    "km": 748.1,
+    "steps": 1377,
+    "days": 101,
+    "drives": 217,
+    "km": 776.6,
     "intervalShown": true,
     "stepSharePct": {
-     "est": 11.35,
+     "est": 11.4,
      "ci95": [
-      10.0,
-      12.65
+      10.05,
+      12.66
      ],
      "raw": {
-      "est": 11.354904806625116,
+      "est": 11.396176446246793,
       "ci95": [
-       9.999146648917707,
-       12.65108022239026
+       10.048317988954263,
+       12.664984200562044
       ]
      }
     },
     "kmSharePct": {
-     "est": 11.21,
+     "est": 11.28,
      "ci95": [
-      9.92,
+      10.01,
       12.51
      ],
      "raw": {
-      "est": 11.211320960974296,
+      "est": 11.277712371555298,
       "ci95": [
-       9.921987766779106,
-       12.509211636412656
+       10.008972717289595,
+       12.51372083454039
       ]
      }
     },
     "products": {
-     "FABDEM": 11.35,
-     "NASADEM": 13.59,
-     "AW3D30": 13.12,
+     "FABDEM": 11.4,
+     "NASADEM": 13.61,
+     "AW3D30": 13.16,
      "GLO-30": 12.56
     },
     "productsRaw": {
-     "FABDEM": 11.354904806625116,
-     "NASADEM": 13.591735678306154,
-     "AW3D30": 13.122171945701359,
-     "GLO-30": 12.558695466575601
+     "FABDEM": 11.396176446246793,
+     "NASADEM": 13.61416866672184,
+     "AW3D30": 13.158983696101961,
+     "GLO-30": 12.563105189108665
     },
-    "bracketMinPct": 11.35,
-    "bracketMaxPct": 13.59,
+    "bracketMinPct": 11.4,
+    "bracketMaxPct": 13.61,
     "sourceDependent": true
    },
    {
     "label": "-1 to 1 pp",
     "plainLabel": "Level",
     "plainRange": "within 1 m per 100 m",
-    "steps": 8326,
-    "days": 153,
-    "drives": 539,
-    "km": 4798.6,
+    "steps": 8555,
+    "days": 162,
+    "drives": 562,
+    "km": 4927.6,
     "intervalShown": true,
     "stepSharePct": {
-     "est": 71.08,
+     "est": 70.8,
      "ci95": [
-      67.67,
-      74.56
+      67.62,
+      74.21
      ],
      "raw": {
-      "est": 71.08341159395543,
+      "est": 70.80195315732848,
       "ci95": [
-       67.67390163420444,
-       74.56245751619036
+       67.61687792044472,
+       74.2061253607223
       ]
      }
     },
     "kmSharePct": {
-     "est": 71.91,
+     "est": 71.56,
      "ci95": [
-      68.55,
-      75.24
+      68.43,
+      74.89
      ],
      "raw": {
-      "est": 71.91154463515736,
+      "est": 71.55681340872889,
       "ci95": [
-       68.54512728075518,
-       75.23813036847076
+       68.43442043129504,
+       74.88637005922433
       ]
      }
     },
     "products": {
-     "FABDEM": 71.08,
-     "NASADEM": 65.76,
-     "AW3D30": 66.76,
-     "GLO-30": 68.02
+     "FABDEM": 70.8,
+     "NASADEM": 65.47,
+     "AW3D30": 66.47,
+     "GLO-30": 67.77
     },
     "productsRaw": {
-     "FABDEM": 71.08341159395543,
-     "NASADEM": 65.76453513190472,
-     "AW3D30": 66.76342525399129,
-     "GLO-30": 68.01844104840775
+     "FABDEM": 70.80195315732848,
+     "NASADEM": 65.47215095588844,
+     "AW3D30": 66.47355789125217,
+     "GLO-30": 67.77290408011255
     },
-    "bracketMinPct": 65.76,
-    "bracketMaxPct": 71.08,
+    "bracketMinPct": 65.47,
+    "bracketMaxPct": 70.8,
     "sourceDependent": true
    },
    {
     "label": "1 to 3 pp",
     "plainLabel": "Gentle uphill",
     "plainRange": "rises 1 to 3 m per 100 m",
-    "steps": 1299,
-    "days": 102,
-    "drives": 220,
-    "km": 731.7,
+    "steps": 1356,
+    "days": 106,
+    "drives": 227,
+    "km": 767.0,
     "intervalShown": true,
     "stepSharePct": {
-     "est": 11.09,
+     "est": 11.22,
      "ci95": [
-      9.83,
-      12.29
+      9.96,
+      12.37
      ],
      "raw": {
-      "est": 11.090241611884231,
+      "est": 11.222378548373749,
       "ci95": [
-       9.831229150999787,
-       12.291029761603482
+       9.960739111380681,
+       12.371328892177345
       ]
      }
     },
     "kmSharePct": {
-     "est": 10.96,
+     "est": 11.14,
      "ci95": [
-      9.75,
-      12.16
+      9.91,
+      12.26
      ],
      "raw": {
-      "est": 10.96462857451846,
+      "est": 11.137711770154901,
       "ci95": [
-       9.750384285244845,
-       12.158948091508913
+       9.912809143086251,
+       12.263702625519914
       ]
      }
     },
     "products": {
-     "FABDEM": 11.09,
-     "NASADEM": 13.51,
-     "AW3D30": 13.11,
-     "GLO-30": 12.7
+     "FABDEM": 11.22,
+     "NASADEM": 13.66,
+     "AW3D30": 13.23,
+     "GLO-30": 12.81
     },
     "productsRaw": {
-     "FABDEM": 11.090241611884231,
-     "NASADEM": 13.514897976607188,
-     "AW3D30": 13.105096900879365,
-     "GLO-30": 12.69529582515154
+     "FABDEM": 11.222378548373749,
+     "NASADEM": 13.655549118596374,
+     "AW3D30": 13.233468509476124,
+     "GLO-30": 12.811387900355871
     },
-    "bracketMinPct": 11.09,
-    "bracketMaxPct": 13.51,
+    "bracketMinPct": 11.22,
+    "bracketMaxPct": 13.66,
     "sourceDependent": true
    },
    {
     "label": "above 3 pp",
     "plainLabel": "Steep uphill",
     "plainRange": "rises more than 3 m per 100 m",
-    "steps": 376,
-    "days": 55,
-    "drives": 106,
-    "km": 198.3,
+    "steps": 397,
+    "days": 57,
+    "drives": 108,
+    "km": 209.9,
     "intervalShown": true,
     "stepSharePct": {
-     "est": 3.21,
+     "est": 3.29,
      "ci95": [
-      2.58,
-      3.83
+      2.67,
+      3.89
      ],
      "raw": {
-      "est": 3.21010842653462,
+      "est": 3.285607878838037,
       "ci95": [
-       2.583466310327338,
-       3.825741747555427
+       2.671322307147372,
+       3.8884691810285665
       ]
      }
     },
     "kmSharePct": {
-     "est": 2.97,
+     "est": 3.05,
      "ci95": [
-      2.34,
-      3.59
+      2.43,
+      3.64
      ],
      "raw": {
-      "est": 2.9713947138267596,
+      "est": 3.0478500623133513,
       "ci95": [
-       2.344300195297515,
-       3.5943760466576173
+       2.4313866713650554,
+       3.6425457138117103
       ]
      }
     },
     "products": {
-     "FABDEM": 3.21,
-     "NASADEM": 3.6,
-     "AW3D30": 3.47,
-     "GLO-30": 3.37
+     "FABDEM": 3.29,
+     "NASADEM": 3.67,
+     "AW3D30": 3.55,
+     "GLO-30": 3.45
     },
     "productsRaw": {
-     "FABDEM": 3.21010842653462,
-     "NASADEM": 3.6028344574404505,
-     "AW3D30": 3.474771621275506,
-     "GLO-30": 3.37232135234355
+     "FABDEM": 3.285607878838037,
+     "NASADEM": 3.674584126458661,
+     "AW3D30": 3.550442770835058,
+     "GLO-30": 3.451129686336175
     },
-    "bracketMinPct": 3.21,
-    "bracketMaxPct": 3.6,
+    "bracketMinPct": 3.29,
+    "bracketMaxPct": 3.67,
     "sourceDependent": false
    }
   ],
   "misclassificationPct": {
    "NASADEM": 15.6,
    "AW3D30": 14.6,
-   "GLO-30": 9.3
+   "GLO-30": 9.2
   },
   "coverage": {
-   "loggedKm": 11778.7,
-   "coveredKm": 6672.9,
-   "coveredSharePct": 56.7,
-   "drives": 878,
-   "drivesWithCoveredStep": 548,
+   "loggedKm": 12896.3,
+   "coveredKm": 6886.3,
+   "coveredSharePct": 53.4,
+   "drives": 948,
+   "drivesWithCoveredStep": 572,
    "raw": {
-    "loggedKm": 11778.74,
-    "coveredKm": 6672.891291638665,
-    "coveredSharePct": 56.65199581312318
+    "loggedKm": 12896.34,
+    "coveredKm": 6886.298021908289,
+    "coveredSharePct": 53.397305141678096
    },
    "byLength": {
     "10 km and longer": {
-     "drives": 205,
-     "loggedKm": 9962.3,
-     "coveredKm": 6226.8,
-     "coveredSharePct": 62.5
+     "drives": 215,
+     "loggedKm": 10960.6,
+     "coveredKm": 6425.0,
+     "coveredSharePct": 58.6
     },
     "2 to 10 km": {
-     "drives": 420,
-     "loggedKm": 1509.9,
-     "coveredKm": 415.3,
-     "coveredSharePct": 27.5
+     "drives": 447,
+     "loggedKm": 1596.4,
+     "coveredKm": 428.1,
+     "coveredSharePct": 26.8
     },
     "below 2 km": {
-     "drives": 253,
-     "loggedKm": 306.5,
-     "coveredKm": 30.8,
-     "coveredSharePct": 10.1
+     "drives": 286,
+     "loggedKm": 339.3,
+     "coveredKm": 33.2,
+     "coveredSharePct": 9.8
     }
    },
    "byMonth": {
@@ -360224,24 +360240,24 @@
      "coveredSharePct": 41.8
     },
     "2026-12": {
-     "drives": 85,
-     "loggedKm": 409.3,
-     "coveredKm": 194.9,
-     "coveredSharePct": 47.6
+     "drives": 155,
+     "loggedKm": 1526.9,
+     "coveredKm": 408.4,
+     "coveredSharePct": 26.7
     }
    },
    "byCohort": {
     "cold": {
-     "drives": 238,
-     "loggedKm": 1271.7,
-     "coveredKm": 613.4,
-     "coveredSharePct": 48.2
+     "drives": 300,
+     "loggedKm": 2152.4,
+     "coveredKm": 698.4,
+     "coveredSharePct": 32.4
     },
     "shoulder": {
-     "drives": 217,
-     "loggedKm": 2227.6,
-     "coveredKm": 846.9,
-     "coveredSharePct": 38.0
+     "drives": 225,
+     "loggedKm": 2464.5,
+     "coveredKm": 975.3,
+     "coveredSharePct": 39.6
     },
     "warm": {
      "drives": 423,
@@ -360252,19 +360268,19 @@
    },
    "speedMix": {
     "all_logged": {
-     "urban_pct": 48.4,
-     "highway_pct": 22.5,
-     "mixed_pct": 29.1
+     "urban_pct": 47.6,
+     "highway_pct": 23.0,
+     "mixed_pct": 29.5
     },
     "covered": {
-     "urban_pct": 41.8,
-     "highway_pct": 24.4,
-     "mixed_pct": 33.8
+     "urban_pct": 42.0,
+     "highway_pct": 24.1,
+     "mixed_pct": 33.9
     },
     "uncovered_remainder": {
-     "urban_pct": 57.0,
-     "highway_pct": 20.1,
-     "mixed_pct": 22.9
+     "urban_pct": 53.9,
+     "highway_pct": 21.7,
+     "mixed_pct": 24.4
     }
    }
   },
@@ -360272,35 +360288,35 @@
    "steps": 27,
    "belowMinus8": 15,
    "above8": 12,
-   "sharePct": 0.23
+   "sharePct": 0.22
   },
   "fabdemSensitivityStepSharePct": {
    "pre_mask_set": [
-    3.41,
-    11.59,
-    70.43,
-    11.24,
-    3.32
+    3.44,
+    11.63,
+    70.19,
+    11.35,
+    3.39
    ],
    "no_glo_flag_set": [
-    3.3,
-    11.6,
-    70.61,
-    11.25,
-    3.24
+    3.33,
+    11.63,
+    70.36,
+    11.37,
+    3.31
    ],
    "primary_set": [
-    3.26,
-    11.35,
-    71.08,
-    11.09,
-    3.21
+    3.29,
+    11.4,
+    70.8,
+    11.22,
+    3.29
    ]
   },
   "fabdemSensitivityStepCounts": {
-   "pre_mask_set": 12333,
-   "no_glo_flag_set": 12228,
-   "primary_set": 11713
+   "pre_mask_set": 12710,
+   "no_glo_flag_set": 12605,
+   "primary_set": 12083
   },
   "limits": [
    "inter-product DEM error only, assumption-conditional (uncorrelated errors); common-mode error is not identified; not the error against the road grade",
@@ -360311,17 +360327,17 @@
    "the M757 placebo failure stands; regeneration, apparent KE recovery, fuel and traction energy by grade class stay locked (M762 8.8 and R4)"
   ],
   "notes": {
-   "lead": "Estimated grade-class shares of the COVERED driving: the share of the 11,713 cloud-step stretches (300 to 900 m, at 8 km/h or more) in each class of the estimated FABDEM step grade, with day-clustered 95 % intervals. The step-count share is primary; the kilometre-weighted share is a secondary view of the same classes. Selection: consecutive cloud rows at most 120 s apart, no first or last step of a drive, speed 8 km/h or more, then the DEM masks.",
-   "coverage": "The covered stretches are 6672.9 km of the 11778.7 km logged (56.7 %): the shares describe where the covered driving takes place, not all driving. Coverage is selected by drive length (10 km and longer 62.5 %; 2 to 10 km 27.5 %; below 2 km 10.1 %) and varies by month (2026-05 57.4 %; 2026-06 60.6 %; 2026-07 77.3 %; 2026-08 52.5 %; 2026-09 41.9 %; 2026-10 38.0 %; 2026-11 41.8 %; 2026-12 47.6 %).",
+   "lead": "Estimated grade-class shares of the COVERED driving: the share of the 12,083 cloud-step stretches (300 to 900 m, at 8 km/h or more) in each class of the estimated FABDEM step grade, with day-clustered 95 % intervals. The step-count share is primary; the kilometre-weighted share is a secondary view of the same classes. Selection: consecutive cloud rows at most 120 s apart, no first or last step of a drive, speed 8 km/h or more, then the DEM masks.",
+   "coverage": "The covered stretches are 6886.3 km of the 12896.3 km logged (53.4 %): the shares describe where the covered driving takes place, not all driving. Coverage is selected by drive length (10 km and longer 58.6 %; 2 to 10 km 26.8 %; below 2 km 9.8 %) and varies by month (2026-05 57.4 %; 2026-06 60.6 %; 2026-07 77.3 %; 2026-08 52.5 %; 2026-09 41.9 %; 2026-10 38.0 %; 2026-11 41.8 %; 2026-12 26.7 %).",
    "products": "Four elevation products classify the same stretches; the bracket is their minimum and maximum, not an interval. Classes where another product lies outside the FABDEM interval: -3 to -1 pp, -1 to 1 pp, 1 to 3 pp; stable across products: below -3 pp, above 3 pp. GLO-30 is FABDEM's base (not independent), and FABDEM is the most central product: random DEM noise moves share out of the -1 to 1 pp class, so the bracket is not symmetric.",
    "labels": "Estimated DEM step grade (inter-product DEM error only, assumption-conditional, common-mode error not identified; not the error against the road grade). Not per-stretch labels: the class of a stretch differs between FABDEM and NASADEM on 15.6 % and AW3D30 on 14.6 % of the stretches.",
-   "excluded": "27 stretches (0.23 %) with an estimated grade beyond 8 pp (15 steeper than -8, 12 steeper than +8) are excluded as likely bridges, cuttings or position artefacts; the outer classes therefore cover 3 to 8 pp.",
+   "excluded": "27 stretches (0.22 %) with an estimated grade beyond 8 pp (15 steeper than -8, 12 steeper than +8) are excluded as likely bridges, cuttings or position artefacts; the outer classes therefore cover 3 to 8 pp.",
    "locked": "Regeneration, apparent KE recovery, fuel and traction energy by grade class are not shown here: they are a separate analysis (M768) that needs its own review before display.",
    "plain": {
-    "what": "How much of the driving we can place on the map goes downhill, uphill or on the level. Each short stretch of road (300 to 900 m) is given an estimated slope from one public elevation map (FABDEM); the bar splits all 11,713 stretches into five slope groups.",
+    "what": "How much of the driving we can place on the map goes downhill, uphill or on the level. Each short stretch of road (300 to 900 m) is given an estimated slope from one public elevation map (FABDEM); the bar splits all 12,083 stretches into five slope groups.",
     "slope": "Slope is metres of rise per 100 m driven (1 % = 1 m per 100 m). Gentle means 1 to 3 %, steep means more than 3 %.",
-    "coverage": "These stretches are 56.7 % of the logged kilometres (6672.9 of 11778.7 km; the logged kilometres include every drive, also those flagged as outliers). Longer drives are over-represented, so read the bar as the driving we could map, not all driving.",
-    "uncertainty": "The elevation maps are not exact. About 15.6 % of stretches fall in a different slope group on NASADEM than on FABDEM (AW3D30: 14.6 %). FABDEM, the map used here, gives the highest level share: the other maps put up to 5.3 points less in level and up to 2.4 points more in each gentle group. The steep groups stay within about 0.4 points on every map. The 95 % range in brackets covers day-to-day variation only, not differences between maps (for level, the NASADEM share of 65.76 % lies below it).",
+    "coverage": "These stretches are 53.4 % of the logged kilometres (6886.3 of 12896.3 km; the logged kilometres include every drive, also those flagged as outliers). Longer drives are over-represented, so read the bar as the driving we could map, not all driving.",
+    "uncertainty": "The elevation maps are not exact. About 15.6 % of stretches fall in a different slope group on NASADEM than on FABDEM (AW3D30: 14.6 %). FABDEM, the map used here, gives the highest level share: the other maps put up to 5.3 points less in level and up to 2.4 points more in each gentle group. The steep groups stay within about 0.4 points on every map. The 95 % range in brackets covers day-to-day variation only, not differences between maps (for level, the NASADEM share of 65.47 % lies below it).",
     "use": "Energy, regeneration and fuel by slope group are not shown here (separate analysis M768, under review). This is not an energy result."
    },
    "unsupported": "interval not shown: fewer than 20 stretches or 5 days in the class"
@@ -360331,8 +360347,8 @@
   "_provenance": "GENERATED by tools/heatsoak_delta.py (M797). Do not hand-edit.",
   "schemaVersion": 1,
   "specRev": "analyses/M797_spec.md Rev 2",
-  "registeredMasterMd5": "68d1189870cf86c8155ce248af29a465",
-  "corpusDrives": 878,
+  "registeredMasterMd5": "9d43013775f03224b12ac0d00da2d116",
+  "corpusDrives": 948,
   "definition": "per pair of consecutive logged drives: pack temperature at the start of the next drive minus pack temperature at the end of the previous drive, degrees C (negative = cooler start, positive = warmer start), by the published gap bins. Pairs, pack-temperature convention and bins are those of S.heatSoakCarryover; the sets are those of S.heatSoakGapSensitivity (M751): A all pairs, C = A minus pairs with definite estimated unlogged movement (unclassified pairs stay in C), B = pairs consistent with a stationary car by the cloud odometer (needs cloud coverage)",
   "setLabels": {
    "A": "All gaps",
@@ -360341,16 +360357,16 @@
   },
   "coverage": {
    "A": {
-    "pairs": 867,
+    "pairs": 937,
     "share": 1.0
    },
    "C": {
-    "pairs": 760,
-    "share": 0.8766
+    "pairs": 816,
+    "share": 0.8709
    },
    "B": {
-    "pairs": 636,
-    "share": 0.7336
+    "pairs": 679,
+    "share": 0.7247
    }
   },
   "bins": [
@@ -360360,8 +360376,8 @@
     "label": "0-1 h",
     "sets": {
      "A": {
-      "n": 477,
-      "days": 140,
+      "n": 522,
+      "days": 152,
       "median": 0.0,
       "p25": 0.0,
       "p75": 1.0,
@@ -360375,8 +360391,8 @@
       "values": null
      },
      "C": {
-      "n": 455,
-      "days": 139,
+      "n": 495,
+      "days": 150,
       "median": 0.0,
       "p25": 0.0,
       "p75": 1.0,
@@ -360390,8 +360406,8 @@
       "values": null
      },
      "B": {
-      "n": 391,
-      "days": 132,
+      "n": 423,
+      "days": 142,
       "median": 0.0,
       "p25": 0.0,
       "p75": 1.0,
@@ -360412,8 +360428,8 @@
     "label": "1-3 h",
     "sets": {
      "A": {
-      "n": 132,
-      "days": 82,
+      "n": 137,
+      "days": 86,
       "median": -1.0,
       "p25": -3.0,
       "p75": 0.0,
@@ -360427,9 +360443,9 @@
       "values": null
      },
      "C": {
-      "n": 118,
-      "days": 78,
-      "median": -1.5,
+      "n": 122,
+      "days": 81,
+      "median": -1.0,
       "p25": -3.0,
       "p75": -0.25,
       "ci95": [
@@ -360442,8 +360458,8 @@
       "values": null
      },
      "B": {
-      "n": 96,
-      "days": 64,
+      "n": 99,
+      "days": 66,
       "median": -1.0,
       "p25": -2.0,
       "p75": -1.0,
@@ -360464,10 +360480,10 @@
     "label": "3-6 h",
     "sets": {
      "A": {
-      "n": 50,
-      "days": 44,
-      "median": -2.0,
-      "p25": -4.0,
+      "n": 52,
+      "days": 46,
+      "median": -2.5,
+      "p25": -4.25,
       "p75": 0.0,
       "ci95": [
        -4.0,
@@ -360479,10 +360495,10 @@
       "values": null
      },
      "C": {
-      "n": 42,
-      "days": 37,
+      "n": 44,
+      "days": 39,
       "median": -3.0,
-      "p25": -4.0,
+      "p25": -4.25,
       "p75": -1.0,
       "ci95": [
        -4.0,
@@ -360494,14 +360510,14 @@
       "values": null
      },
      "B": {
-      "n": 37,
-      "days": 32,
+      "n": 38,
+      "days": 33,
       "median": -3.0,
       "p25": -4.0,
       "p75": -1.0,
       "ci95": [
        -4.0,
-       -1.0
+       -1.5
       ],
       "supported": true,
       "countListOnly": false,
@@ -360516,11 +360532,11 @@
     "label": "6-12 h",
     "sets": {
      "A": {
-      "n": 91,
-      "days": 71,
+      "n": 99,
+      "days": 77,
       "median": -10.0,
       "p25": -16.0,
-      "p75": -1.5,
+      "p75": -1.0,
       "ci95": [
        -12.0,
        -7.0
@@ -360531,13 +360547,13 @@
       "values": null
      },
      "C": {
-      "n": 68,
-      "days": 60,
-      "median": -12.5,
-      "p25": -17.0,
+      "n": 72,
+      "days": 63,
+      "median": -12.0,
+      "p25": -16.25,
       "p75": -6.75,
       "ci95": [
-       -15.5,
+       -15.0,
        -11.0
       ],
       "supported": true,
@@ -360546,13 +360562,13 @@
       "values": null
      },
      "B": {
-      "n": 51,
-      "days": 45,
+      "n": 55,
+      "days": 48,
       "median": -12.0,
       "p25": -16.0,
       "p75": -6.5,
       "ci95": [
-       -15.5,
+       -14.0,
        -10.0
       ],
       "supported": true,
@@ -360568,13 +360584,13 @@
     "label": "12-24 h",
     "sets": {
      "A": {
-      "n": 91,
-      "days": 89,
+      "n": 100,
+      "days": 98,
       "median": -14.0,
       "p25": -18.0,
       "p75": -10.0,
       "ci95": [
-       -15.5,
+       -15.0,
        -12.0
       ],
       "supported": true,
@@ -360583,9 +360599,9 @@
       "values": null
      },
      "C": {
-      "n": 64,
-      "days": 64,
-      "median": -15.5,
+      "n": 69,
+      "days": 69,
+      "median": -15.0,
       "p25": -18.0,
       "p75": -12.0,
       "ci95": [
@@ -360598,8 +360614,8 @@
       "values": null
      },
      "B": {
-      "n": 51,
-      "days": 51,
+      "n": 53,
+      "days": 53,
       "median": -16.0,
       "p25": -18.0,
       "p75": -12.0,
@@ -360620,11 +360636,11 @@
     "label": "24 h and longer",
     "sets": {
      "A": {
-      "n": 26,
-      "days": 26,
+      "n": 27,
+      "days": 27,
       "median": -12.0,
-      "p25": -15.5,
-      "p75": -8.25,
+      "p25": -15.0,
+      "p75": -8.5,
       "ci95": [
        -14.0,
        -10.0
@@ -360635,11 +360651,11 @@
       "values": null
      },
      "C": {
-      "n": 13,
-      "days": 13,
+      "n": 14,
+      "days": 14,
       "median": -12.0,
       "p25": -14.0,
-      "p75": -11.0,
+      "p75": -11.25,
       "ci95": null,
       "supported": false,
       "countListOnly": false,
@@ -360647,11 +360663,11 @@
       "values": null
      },
      "B": {
-      "n": 10,
-      "days": 10,
-      "median": -12.5,
+      "n": 11,
+      "days": 11,
+      "median": -12.0,
       "p25": -14.0,
-      "p75": -11.25,
+      "p75": -11.5,
       "ci95": null,
       "supported": false,
       "countListOnly": false,
@@ -360663,17 +360679,17 @@
   ],
   "sensitivityAllSensors": {
    "label": "sensitivity: start and end taken at grid seconds where all four pack sensors have a value",
-   "pairsUsed": 867,
+   "pairsUsed": 937,
    "pairsExcludedNoAllSensorValue": 0,
-   "pairsChangedTotal": 254,
+   "pairsChangedTotal": 267,
    "bins": [
     {
      "gapLoH": 0,
      "gapHiH": 1,
      "sets": {
       "A": {
-       "n": 477,
-       "days": 140,
+       "n": 522,
+       "days": 152,
        "median": 0.0,
        "p25": 0.0,
        "p75": 0.0,
@@ -360687,8 +360703,8 @@
        "values": null
       },
       "C": {
-       "n": 455,
-       "days": 139,
+       "n": 495,
+       "days": 150,
        "median": 0.0,
        "p25": 0.0,
        "p75": 0.0,
@@ -360702,8 +360718,8 @@
        "values": null
       },
       "B": {
-       "n": 391,
-       "days": 132,
+       "n": 423,
+       "days": 142,
        "median": 0.0,
        "p25": 0.0,
        "p75": 0.0,
@@ -360717,16 +360733,16 @@
        "values": null
       }
      },
-     "pairsChangedVsPrimary": 147,
-     "pairsInBinWithBoth": 477
+     "pairsChangedVsPrimary": 156,
+     "pairsInBinWithBoth": 522
     },
     {
      "gapLoH": 1,
      "gapHiH": 3,
      "sets": {
       "A": {
-       "n": 132,
-       "days": 82,
+       "n": 137,
+       "days": 86,
        "median": -2.0,
        "p25": -3.0,
        "p75": -1.0,
@@ -360740,14 +360756,14 @@
        "values": null
       },
       "C": {
-       "n": 118,
-       "days": 78,
+       "n": 122,
+       "days": 81,
        "median": -2.0,
        "p25": -3.0,
        "p75": -1.0,
        "ci95": [
         -2.0,
-        -1.5
+        -1.0
        ],
        "supported": true,
        "countListOnly": false,
@@ -360755,8 +360771,8 @@
        "values": null
       },
       "B": {
-       "n": 96,
-       "days": 64,
+       "n": 99,
+       "days": 66,
        "median": -2.0,
        "p25": -3.0,
        "p75": -1.0,
@@ -360770,22 +360786,22 @@
        "values": null
       }
      },
-     "pairsChangedVsPrimary": 46,
-     "pairsInBinWithBoth": 132
+     "pairsChangedVsPrimary": 48,
+     "pairsInBinWithBoth": 137
     },
     {
      "gapLoH": 3,
      "gapHiH": 6,
      "sets": {
       "A": {
-       "n": 50,
-       "days": 44,
-       "median": -2.0,
-       "p25": -4.0,
-       "p75": -0.25,
+       "n": 52,
+       "days": 46,
+       "median": -2.5,
+       "p25": -4.25,
+       "p75": -0.75,
        "ci95": [
         -4.0,
-        -1.0
+        -2.0
        ],
        "supported": true,
        "countListOnly": false,
@@ -360793,10 +360809,10 @@
        "values": null
       },
       "C": {
-       "n": 42,
-       "days": 37,
-       "median": -2.5,
-       "p25": -4.0,
+       "n": 44,
+       "days": 39,
+       "median": -3.0,
+       "p25": -4.25,
        "p75": -1.0,
        "ci95": [
         -4.0,
@@ -360808,14 +360824,14 @@
        "values": null
       },
       "B": {
-       "n": 37,
-       "days": 32,
+       "n": 38,
+       "days": 33,
        "median": -3.0,
        "p25": -4.0,
        "p75": -1.0,
        "ci95": [
         -4.0,
-        -1.5
+        -2.0
        ],
        "supported": true,
        "countListOnly": false,
@@ -360824,18 +360840,18 @@
       }
      },
      "pairsChangedVsPrimary": 14,
-     "pairsInBinWithBoth": 50
+     "pairsInBinWithBoth": 52
     },
     {
      "gapLoH": 6,
      "gapHiH": 12,
      "sets": {
       "A": {
-       "n": 91,
-       "days": 71,
+       "n": 99,
+       "days": 77,
        "median": -10.0,
        "p25": -16.0,
-       "p75": -1.5,
+       "p75": -1.0,
        "ci95": [
         -12.0,
         -7.0
@@ -360846,14 +360862,14 @@
        "values": null
       },
       "C": {
-       "n": 68,
-       "days": 60,
+       "n": 72,
+       "days": 63,
        "median": -12.0,
        "p25": -17.0,
        "p75": -6.5,
        "ci95": [
         -15.0,
-        -11.0
+        -10.0
        ],
        "supported": true,
        "countListOnly": false,
@@ -360861,13 +360877,13 @@
        "values": null
       },
       "B": {
-       "n": 51,
-       "days": 45,
+       "n": 55,
+       "days": 48,
        "median": -12.0,
-       "p25": -17.0,
+       "p25": -16.5,
        "p75": -6.0,
        "ci95": [
-        -14.51,
+        -13.0,
         -10.0
        ],
        "supported": true,
@@ -360876,16 +360892,16 @@
        "values": null
       }
      },
-     "pairsChangedVsPrimary": 25,
-     "pairsInBinWithBoth": 91
+     "pairsChangedVsPrimary": 26,
+     "pairsInBinWithBoth": 99
     },
     {
      "gapLoH": 12,
      "gapHiH": 24,
      "sets": {
       "A": {
-       "n": 91,
-       "days": 89,
+       "n": 100,
+       "days": 98,
        "median": -14.0,
        "p25": -18.0,
        "p75": -10.0,
@@ -360899,8 +360915,8 @@
        "values": null
       },
       "C": {
-       "n": 64,
-       "days": 64,
+       "n": 69,
+       "days": 69,
        "median": -16.0,
        "p25": -18.0,
        "p75": -12.0,
@@ -360914,8 +360930,8 @@
        "values": null
       },
       "B": {
-       "n": 51,
-       "days": 51,
+       "n": 53,
+       "days": 53,
        "median": -16.0,
        "p25": -18.0,
        "p75": -12.0,
@@ -360929,22 +360945,22 @@
        "values": null
       }
      },
-     "pairsChangedVsPrimary": 16,
-     "pairsInBinWithBoth": 91
+     "pairsChangedVsPrimary": 17,
+     "pairsInBinWithBoth": 100
     },
     {
      "gapLoH": 24,
      "gapHiH": null,
      "sets": {
       "A": {
-       "n": 26,
-       "days": 26,
+       "n": 27,
+       "days": 27,
        "median": -12.0,
        "p25": -15.0,
-       "p75": -8.25,
+       "p75": -8.5,
        "ci95": [
-        -14.0,
-        -9.5
+        -13.0,
+        -10.0
        ],
        "supported": true,
        "countListOnly": false,
@@ -360952,11 +360968,11 @@
        "values": null
       },
       "C": {
-       "n": 13,
-       "days": 13,
+       "n": 14,
+       "days": 14,
        "median": -12.0,
-       "p25": -15.0,
-       "p75": -11.0,
+       "p25": -14.5,
+       "p75": -11.25,
        "ci95": null,
        "supported": false,
        "countListOnly": false,
@@ -360964,11 +360980,11 @@
        "values": null
       },
       "B": {
-       "n": 10,
-       "days": 10,
-       "median": -12.5,
-       "p25": -14.5,
-       "p75": -11.25,
+       "n": 11,
+       "days": 11,
+       "median": -12.0,
+       "p25": -14.0,
+       "p75": -11.5,
        "ci95": null,
        "supported": false,
        "countListOnly": false,
@@ -360977,7 +360993,7 @@
       }
      },
      "pairsChangedVsPrimary": 6,
-     "pairsInBinWithBoth": 26
+     "pairsInBinWithBoth": 27
     }
    ],
    "reading": "the primary convention takes the first logged grid second, a mean of the pack sensors reporting at that second (may be fewer than four); this sensitivity requires all four. Neither version is presented as the better value; the gap between them is the size of the start-sample convention effect"
@@ -360994,23 +361010,23 @@
   },
   "resolution": "pack temperature is logged at 1 C resolution, so deltas and their quartiles are mostly whole degrees with ties; the median delta is not medTStart minus medTEnd",
   "basis": {
-   "registeredPairs": 867,
-   "corpusDrives": 878,
-   "registeredMasterMd5": "68d1189870cf86c8155ce248af29a465",
+   "registeredPairs": 937,
+   "corpusDrives": 948,
+   "registeredMasterMd5": "9d43013775f03224b12ac0d00da2d116",
    "note": "frozen to the M751 registered pairs; pairs added by later ingestions are not classified and are not drawn until the M751 block is refreshed"
   },
   "reconciliation": {
    "identityMisses": 0,
    "identityOk": true,
-   "pairs": 867
+   "pairs": 937
   },
   "provenance": {
    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
-   "methodHash": "5c3ecfb95192a666",
+   "methodHash": "5541511a56c5647e",
    "sidecar": {
     "file": "heatsoak_pair_delta.csv",
-    "sha256": "ca9032e16ee1b40d8db1bb7ac1bcf67c3d21550969d586e7f2bc91263f65b6cf",
-    "rows": 867
+    "sha256": "76b1a793f09757b16b03c05f36ce0b4a957e29c1ad148f0edf660798015c9632",
+    "rows": 937
    }
   },
   "limits": [
@@ -367548,20 +367564,20 @@
   }
  },
  "heatSoakGapSensitivity": {
-  "basis": "recomputed on the corpus of 878 drives (master MD5 68d11898...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 83c73ce1...), ambient read through the shared reader (M755 basis); recomputed at M837, rerun at M904 with the pair-to-cloud join compared in UTC (DST-aware) and refreshed at M909 on the larger corpus, not at every ingestion",
-  "registeredMasterMd5": "68d1189870cf86c8155ce248af29a465",
-  "corpusDrives": 878,
-  "pairsRegistered": 867,
-  "sourceFile": "analyses/M909_rerun/M751_heatsoak_gap_sensitivity.json",
-  "sourceSha256": "0c4303fedd508a0cea6856702f75d8795ec2a805fa7bcd651e89a75c9de37591",
-  "resultToolSha256": "8b509f904e431374d320ad3cd62a62a9c6df93f2d9db649989a811aa74022812",
+  "basis": "recomputed on the corpus of 948 drives (master MD5 9d430137...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 fbc58064...), ambient read through the shared reader (M755 basis); recomputed at M837, rerun at M904 with the pair-to-cloud join compared in UTC (DST-aware) and refreshed at M909 and M985 on the larger corpus, not at every ingestion",
+  "registeredMasterMd5": "9d43013775f03224b12ac0d00da2d116",
+  "corpusDrives": 948,
+  "pairsRegistered": 937,
+  "sourceFile": "analyses/M985_rerun/M751_heatsoak_gap_sensitivity.json",
+  "sourceSha256": "0f496389cd349292c1435dce6c38c3013ebea3543a06ba9129d0ccf103895dd0",
+  "resultToolSha256": "6386310014ad1d57c7695320fe5cb2dacbcb77071db04a0e3563a0fe1911ee96",
   "seed": 42,
   "nBoot": 4000,
   "status": "estimated sensitivity block, auxiliary; not an article figure; recomputed once on the current corpus, not re-run at every ingestion",
   "staleness": {
    "carried": false,
-   "corpusDrives": 878,
-   "refreshedAt": "M909"
+   "corpusDrives": 948,
+   "refreshedAt": "M985"
   },
   "setLabels": {
    "A": "all pairs, registered corpus",
@@ -367574,15 +367590,15 @@
     "gapHiH": 1,
     "label": "0-1 h",
     "allPairs": {
-     "nAmb": 451,
+     "nAmb": 496,
      "med": 1.0
     },
-    "pairsInBin": 477,
-    "pairsStationaryConsistent": 391,
-    "pairsWithMovementOrUnknown": 86,
+    "pairsInBin": 522,
+    "pairsStationaryConsistent": 423,
+    "pairsWithMovementOrUnknown": 99,
     "C": {
-     "nAmb": 430,
-     "days": 135,
+     "nAmb": 470,
+     "days": 146,
      "med": 1.0,
      "supported": true,
      "shiftPp": 0.0,
@@ -367594,8 +367610,8 @@
      "verdict": "not distinguishable"
     },
     "B": {
-     "nAmb": 368,
-     "days": 128,
+     "nAmb": 400,
+     "days": 138,
      "med": 1.0,
      "supported": true,
      "shiftPp": 0.0,
@@ -367612,28 +367628,28 @@
     "gapHiH": 3,
     "label": "1-3 h",
     "allPairs": {
-     "nAmb": 119,
+     "nAmb": 124,
      "med": 0.875
     },
-    "pairsInBin": 132,
-    "pairsStationaryConsistent": 96,
-    "pairsWithMovementOrUnknown": 36,
+    "pairsInBin": 137,
+    "pairsStationaryConsistent": 99,
+    "pairsWithMovementOrUnknown": 38,
     "C": {
-     "nAmb": 106,
-     "days": 71,
+     "nAmb": 110,
+     "days": 74,
      "med": 0.875,
      "supported": true,
      "shiftPp": 0.0,
      "ci95Pp": [
-      -0.71,
+      -0.4,
       1.79
      ],
-     "mdePp": 1.67,
+     "mdePp": 1.73,
      "verdict": "not distinguishable"
     },
     "B": {
-     "nAmb": 84,
-     "days": 57,
+     "nAmb": 87,
+     "days": 59,
      "med": 0.875,
      "supported": true,
      "shiftPp": 0.0,
@@ -367641,7 +367657,7 @@
       -1.79,
       1.79
      ],
-     "mdePp": 2.36,
+     "mdePp": 2.26,
      "verdict": "not distinguishable"
     }
    },
@@ -367650,36 +367666,36 @@
     "gapHiH": 6,
     "label": "3-6 h",
     "allPairs": {
-     "nAmb": 44,
+     "nAmb": 46,
      "med": 0.7183
     },
-    "pairsInBin": 50,
-    "pairsStationaryConsistent": 37,
-    "pairsWithMovementOrUnknown": 13,
+    "pairsInBin": 52,
+    "pairsStationaryConsistent": 38,
+    "pairsWithMovementOrUnknown": 14,
     "C": {
-     "nAmb": 36,
-     "days": 32,
+     "nAmb": 38,
+     "days": 34,
      "med": 0.6833,
      "supported": true,
      "shiftPp": 3.49,
      "ci95Pp": [
       0.0,
-      8.32
+      7.81
      ],
-     "mdePp": 6.28,
+     "mdePp": 6.17,
      "verdict": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
     },
     "B": {
-     "nAmb": 31,
-     "days": 27,
+     "nAmb": 32,
+     "days": 28,
      "med": 0.6667,
      "supported": true,
      "shiftPp": 5.16,
      "ci95Pp": [
       0.0,
-      10.0
+      11.18
      ],
-     "mdePp": 7.63,
+     "mdePp": 8.1,
      "verdict": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
     }
    },
@@ -367688,36 +367704,36 @@
     "gapHiH": 12,
     "label": "6-12 h",
     "allPairs": {
-     "nAmb": 84,
-     "med": 0.3291
+     "nAmb": 92,
+     "med": 0.3397
     },
-    "pairsInBin": 91,
-    "pairsStationaryConsistent": 51,
-    "pairsWithMovementOrUnknown": 40,
+    "pairsInBin": 99,
+    "pairsStationaryConsistent": 55,
+    "pairsWithMovementOrUnknown": 44,
     "C": {
-     "nAmb": 63,
-     "days": 57,
+     "nAmb": 67,
+     "days": 60,
      "med": 0.2857,
      "supported": true,
-     "shiftPp": 4.34,
+     "shiftPp": 5.4,
      "ci95Pp": [
-      1.32,
-      10.04
+      1.66,
+      10.59
      ],
-     "mdePp": 6.59,
-     "verdict": "small"
+     "mdePp": 6.64,
+     "verdict": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
     },
     "B": {
-     "nAmb": 46,
-     "days": 41,
-     "med": 0.2753,
+     "nAmb": 50,
+     "days": 44,
+     "med": 0.2817,
      "supported": true,
-     "shiftPp": 5.39,
+     "shiftPp": 5.8,
      "ci95Pp": [
-      1.43,
-      11.48
+      1.84,
+      11.56
      ],
-     "mdePp": 7.71,
+     "mdePp": 7.49,
      "verdict": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
     }
    },
@@ -367726,37 +367742,37 @@
     "gapHiH": 24,
     "label": "12-24 h",
     "allPairs": {
-     "nAmb": 88,
-     "med": 0.0955
+     "nAmb": 97,
+     "med": 0.1111
     },
-    "pairsInBin": 91,
-    "pairsStationaryConsistent": 51,
-    "pairsWithMovementOrUnknown": 40,
+    "pairsInBin": 100,
+    "pairsStationaryConsistent": 53,
+    "pairsWithMovementOrUnknown": 47,
     "C": {
-     "nAmb": 61,
-     "days": 61,
-     "med": 0.0,
+     "nAmb": 66,
+     "days": 66,
+     "med": 0.0274,
      "supported": true,
-     "shiftPp": 9.55,
+     "shiftPp": 8.37,
      "ci95Pp": [
-      1.68,
-      15.0
+      2.31,
+      14.29
      ],
-     "mdePp": 9.57,
+     "mdePp": 8.88,
      "verdict": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
     },
     "B": {
-     "nAmb": 48,
-     "days": 48,
-     "med": 0.0131,
+     "nAmb": 50,
+     "days": 50,
+     "med": 0.0394,
      "supported": true,
-     "shiftPp": 8.23,
+     "shiftPp": 7.17,
      "ci95Pp": [
-      0.0,
+      0.45,
       14.29
      ],
-     "mdePp": 10.3,
-     "verdict": "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
+     "mdePp": 10.39,
+     "verdict": "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
     }
    },
    {
@@ -367764,23 +367780,23 @@
     "gapHiH": null,
     "label": "24 h and longer",
     "allPairs": {
-     "nAmb": 25,
-     "med": 0.0
+     "nAmb": 26,
+     "med": 0.0385
     },
-    "pairsInBin": 26,
-    "pairsStationaryConsistent": 10,
+    "pairsInBin": 27,
+    "pairsStationaryConsistent": 11,
     "pairsWithMovementOrUnknown": 16,
     "C": {
-     "nAmb": 13,
-     "days": 13,
-     "med": -0.1,
+     "nAmb": 14,
+     "days": 14,
+     "med": -0.05,
      "supported": false,
      "verdict": "not estimable at this support"
     },
     "B": {
-     "nAmb": 10,
-     "days": 10,
-     "med": -0.1409,
+     "nAmb": 11,
+     "days": 11,
+     "med": -0.1,
      "supported": false,
      "verdict": "not estimable at this support"
     }
@@ -367788,79 +367804,79 @@
   ],
   "tau": {
    "A": {
-    "nPairsWithAmbient": 867,
-    "nFit": 681,
-    "tauH": 10.49,
+    "nPairsWithAmbient": 937,
+    "nFit": 745,
+    "tauH": 10.26,
     "tauCI": [
-     9.54,
-     11.78
+     9.41,
+     11.38
     ],
-    "decayRateK": 0.09532,
+    "decayRateK": 0.09746,
     "decayRateKCI": [
-     0.08488,
-     0.10487
+     0.08789,
+     0.10625
     ]
    },
    "C": {
-    "nPairsWithAmbient": 760,
-    "nFit": 597,
-    "tauH": 9.01,
+    "nPairsWithAmbient": 816,
+    "nFit": 649,
+    "tauH": 8.87,
     "tauCI": [
-     8.42,
-     9.74
+     8.28,
+     9.54
     ],
-    "decayRateK": 0.11095,
+    "decayRateK": 0.11273,
     "decayRateKCI": [
-     0.10269,
-     0.11881
+     0.10486,
+     0.12071
     ],
-    "kShiftVsA": 0.01563,
+    "kShiftVsA": 0.01527,
     "kShiftCI95": [
-     0.00998,
-     0.0216
+     0.01005,
+     0.0212
     ],
     "verdictK": "small"
    },
    "B": {
-    "nPairsWithAmbient": 636,
-    "nFit": 497,
-    "tauH": 9.19,
+    "nPairsWithAmbient": 679,
+    "nFit": 536,
+    "tauH": 9.02,
     "tauCI": [
-     8.48,
-     10.09
+     8.37,
+     9.87
     ],
-    "decayRateK": 0.10877,
+    "decayRateK": 0.11091,
     "decayRateKCI": [
-     0.09915,
-     0.11787
+     0.10135,
+     0.11948
     ],
     "kShiftVsA": 0.01345,
     "kShiftCI95": [
-     0.00664,
-     0.02075
+     0.00675,
+     0.0204
     ],
     "verdictK": "small"
    }
   },
   "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C",
   "unloggedPairCounts": {
-   "S": 636,
-   "D": 107,
-   "U": 123,
-   "X": 1
+   "S": 679,
+   "D": 121,
+   "U": 130,
+   "X": 7
   },
-  "pairsTotal": 867,
+  "pairsTotal": 937,
   "notes": {
    "lead": "Sensitivity of the retained-heat medians in the gap bins above to estimated unlogged driving between logged drives (estimated, lower bound). The explanation above is unchanged.",
    "unlogged": "Unlogged means no OBD record. The classes come from the cloud odometer and geolocation gap table (estimated, not an OBD record); undetected unlogged driving stays in the subsets, so the shifts are lower bounds.",
    "setB": "Set B also selects on cloud coverage; B and C do not bracket the truth (cloud recall is below 1), so both are lower bounds.",
    "ambient": "Ambient is the hand-entered driving-time value, as in the table above.",
    "sensitivity": "A sensitivity of the registered-corpus median, not a replacement of any displayed figure.",
-   "audit": "A blind reproduction (analyses/M837_D2_blind_audit.json) reproduced the pair counts, day counts and point shifts of the 6-12 h and 12-24 h cells; interval endpoints differ by up to 0.6 pp. At the earlier 717-drive basis the 12-24 h cell without definite unlogged movement read not distinguishable; the M837 refresh changed it, and it stays a boundary result: the interval lower bound is close to zero, the ratio is fragile near zero denominators and no correction for multiple comparisons is applied. The tau fit conditions on the outcome (residual excess above 0.5 C).",
+   "audit": "A blind reproduction (analyses/M985_heatsoak_audit.json) reproduced the pair counts, day counts, shifts and intervals of the 6-12 h and 12-24 h cells. The 12-24 h stationary-only cell is a boundary result that depends on the bootstrap seed (interval lower bound 0.45 at seed 42, 0.14 at seed 1, 0.00 at seed 7), and with an initial excess above 3 C it reads not distinguishable (shift 5.85 pp, interval 0.00 to 14.04). The 6-12 h cell without definite unlogged movement read small on the 878-drive basis (4.34 pp), near the 5 pp threshold. The shifts are below the smallest shift this support resolves and no correction for multiple comparisons is applied. The tau fit conditions on the outcome (residual excess above 0.5 C).",
    "days": "Day counts are the calendar days of the arrival clusters in the registered result.",
    "unsupported": "not estimable at this support",
    "join": "The pair-to-cloud-gap join compares the gap in UTC (DST-aware, M904); the bins and the published pairing use the local-time gap. One pair across the 25 Oct 2026 clock change is re-labelled from no cloud row to driving observed; only the 24 h and longer bin changes.",
-   "decimationBracket": "The decimationBracket leaf (M887) was recomputed at M912 on the 878-drive master for this block's registered result (source sha256 0c4303fe...): a partial decimation resolution bracket, payload-only, never a correction."
+   "decimationBracket": "The decimationBracket leaf (M887) was computed at M912 on the 878-drive result and is carried on that basis, not recomputed for this 948-drive block: a partial decimation resolution bracket, payload-only, never a correction."
   },
   "decimationBracket": {
    "_provenance": "GENERATED by tools/heatsoak_gap_decimation.py (M887, spec analyses/M887_spec.md). Do not hand-edit. A decimation resolution bracket on data already seen: the released heatsoak_gap_sensitivity main() run on pack trajectories from thinned raw bytes for one cadence stratum; never applied to a displayed value, never a correction, never a cadence effect.",

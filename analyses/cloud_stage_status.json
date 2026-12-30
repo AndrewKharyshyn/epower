@@ -2,7 +2,7 @@
  "stage": "cloud_auxiliary",
  "spec": "analyses/M746_spec.md Rev 5",
  "verified": false,
- "startedAt": "2026-12-29T17:33:40+0200",
+ "startedAt": "2026-12-30T03:40:36+0200",
  "tools": {
   "import": {
    "status": "ok",
@@ -56,7 +56,14 @@
    "status": "skipped_pinned_master"
   },
   "grade_shares": {
-   "status": "skipped_no_dem"
+   "status": "ok",
+   "seconds": 1119.3,
+   "exit_code": 0,
+   "fingerprint": "528d0d60cbb4906e8f7a6a9cc1301ec092db06813aaa7c864f644dc7a226a23d",
+   "outputs": {
+    "grade_shares_retest.json": "21fcfa84831e71e273fdc61a07fa9ce37bac5e2c631568da60e890b7da4dc613"
+   },
+   "promotedTo": "analyses/cloud_retests/grade_shares_9d430137"
   },
   "unlogged": {
    "status": "skipped_pinned_master"
@@ -66,5 +73,5 @@
  "integrity": {
   "protectedUnchanged": true
  },
- "finishedAt": "2026-12-29T17:38:57+0200"
+ "finishedAt": "2026-12-30T04:00:43+0200"
 }
