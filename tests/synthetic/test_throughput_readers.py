@@ -78,3 +78,22 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("ok", name)
+
+# a routed helper must be defined before the first module-level statement that calls it (m373_point and m297_comparison_cube failed at run time on this)
+import ast
+def _early_calls(path):
+    with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
+        tree = ast.parse(fh.read())
+    helpers = {n.name: n.lineno for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("_rule")}
+    found, todo = [], [n for n in tree.body]
+    while todo:
+        n = todo.pop()
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+            continue
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.lineno < helpers.get(n.func.id, 0):
+            found.append((path, n.func.id, n.lineno))
+        todo.extend(ast.iter_child_nodes(n))
+    return found
+bad = [x for p_ in ROUTED for x in _early_calls(p_)]
+assert not bad, "helper called before its definition: %r" % bad
+print("OK helper order")
