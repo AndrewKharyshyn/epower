@@ -3310,6 +3310,9 @@ def _official_disclosure_correlation(dm, cfg, cyc, fade_modes, power_fade):
     pf_ci = (power_fade or {}).get('ci95MohmPerMo')
     pf_excludes_zero = bool(pf_ci) and (pf_ci[0] > 0 or pf_ci[1] < 0)
     pf_word = 'trend estimate (direction unresolved)' if pf_excludes_zero else 'null result'
+    pf_cad = (power_fade or {}).get('cadenceSensitivity') or {}
+    pf_specs = (f"; {pf_cad['nSpecsSpanZero']} of {pf_cad['nSpecs']} cadence specifications span zero"
+                if pf_cad.get('nSpecs') and pf_cad.get('nSpecsSpanZero') is not None else '')
     resistance = {
         'officialNewMohm': round(r_off_new_mohm, 1),
         'officialEolMohm': round(r_off_eol_mohm, 1),
@@ -3440,11 +3443,11 @@ def _official_disclosure_correlation(dm, cfg, cyc, fade_modes, power_fade):
              f"@ {od['expectedLifeKm']:,} km",
              (f"slope {power_fade.get('slopeMohmPerMoTctrl')} m\u03a9/mo, 95% CI "
               f"{power_fade.get('ci95MohmPerMo')}, "
-              + ('excludes zero on this specification; depends on how logging cadence is handled' if pf_excludes_zero else 'null')
+              + (f'excludes zero on the published specification{pf_specs}; direction unresolved' if pf_excludes_zero else 'includes zero; not evidence of no change')
               if power_fade else '\u2014'),
              'direction_unresolved' if pf_excludes_zero else 'consistent_null',
              (resistance['trendContext']['note'] if resistance.get('trendContext')
-              else f'Measured trend: {pf_word}; official life-point figures '
+              else f'Estimated proxy trend: {pf_word}; official life-point figures '
                    'are defined at full mileage, not at the current corpus window.')),
         _row('Round-trip efficiency',
              f"{od['roundTripEfficiencyPct']}% (new battery condition)",

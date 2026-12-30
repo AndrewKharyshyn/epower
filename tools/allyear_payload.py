@@ -47,10 +47,10 @@ def month_texts(mix):
     unseen_cold = [m for m, s in mix["a1"]["seasonOfMonth"].items() if s == "cold" and int(m) not in cold]
     profile = "Profile of the supported months (%s %s)" % (_names(seen), ", ".join(str(y) for y in sorted({y for m in seen for y in support[str(m)]["years"]})))
     if unseen_cold:
-        profile += "; of the cold season, %s %s not observed, so the stress index and the hours below 10 C are shown as ranges, never as headline points" % (_names(sorted(unseen_cold, key=int)), "is" if len(unseen_cold) == 1 else "are")
+        profile += "; of the cold season, %s %s not observed or below the support floor, so the stress index and the hours below 10 C are shown as ranges, never as headline points" % (_names(sorted(unseen_cold, key=int)), "is" if len(unseen_cold) == 1 else "are")
     return {"profileNote": profile,
-            "coldFloorNote": "The cold season is not fully observed, so the cold part is a floor of what the supported months show (cold-season months observed: %s)." % (_names(sorted(cold)) if cold else "none"),
-            "coldSupportNote": "the cold season is five of twelve months and rests on %s observed month%s (%s)" % (len(cold), "" if len(cold) == 1 else "s", _names(sorted(cold)) if cold else "none")}
+            "coldFloorNote": ("Cold-season months with enough data: %s. The cold part reflects these months only and may understate a full cold season." % (_names(sorted(cold)) if cold else "none")) if unseen_cold else "",
+            "coldSupportNote": "the cold season is five of twelve months and rests on %s supported month%s (%s)" % (len(cold), "" if len(cold) == 1 else "s", _names(sorted(cold)) if cold else "none")}
 
 
 def md5(p):
