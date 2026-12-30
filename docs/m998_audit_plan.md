@@ -21,16 +21,19 @@ Written 2026-12-31 (audited release M998, `23bf4d10`). Owner delegated the imple
 ## W1: text, labels and ingestion guards (no computed number changes) - first PR
 | Item | Content | Status |
 |---|---|---|
-| A1 | Hash the export ZIP inventory and the default cloud store in the run fingerprint and checkpoint identity; `cloud_refresh` no-op needs matching store digest, not only the master; test add / change / delete | to do |
-| A2 | Safe trial registration (restore on any error, atomic write); acknowledgement bound to the change it approves | to do |
-| mass | Decision 4: a `class-mean` mass row is replaced once the cloud store covers the drive, with the change listed; per-drive coverage warning. No row changes now (no newer export) | to do |
-| A3 | Resistance row: verdict derived from the stored interval, not hard-coded "null" (wording review by Director; language-gate rule) | to do |
-| A4 | Stale month/window text (`jsx` cold season and all-year lines, `allyear_payload.py`, parked label); language-gate rules | to do |
-| A5 | 20 November shown as driven with no MyNISSAN rows; days outside the export span not drawn as covered (decision 2) | to do |
-| A6 | Cloud total from the unrounded sum | to do |
-| A7 | STATE.md check in the release gate; `docs/open_items.md` lines on hidden blocks and first-start caveat | to do |
-| A11, A12 | Cold cohort distance share; one line with the 718 / 716 / 647 drive bases | to do |
-| timers | Per-analysis timing inside `build_summary_arrays` (report only) | to do |
+| A1 | Hash the export ZIP inventory and the default cloud store in the run fingerprint and checkpoint identity; `cloud_refresh` no-op needs matching store digest, not only the master; test add / change / delete | source done |
+| A2 | Safe trial registration (restore on any error, atomic write); acknowledgement bound to the change it approves | source done |
+| mass | Decision 4: a `class-mean` mass row is replaced once the cloud store covers the drive, with the change listed; per-drive coverage warning. No row changes now (no newer export) | source done |
+| A3 | Resistance row: verdict derived from the stored interval, not hard-coded "null" (wording review by Director; language-gate rule) | source done |
+| A4 | Stale month/window text (`jsx` cold season and all-year lines, `allyear_payload.py`, parked label); language-gate rules | source done |
+| A5 | 20 November shown as driven with no MyNISSAN rows; days outside the export span not drawn as covered (decision 2) | source done |
+| A6 | Cloud total from the unrounded sum | source done |
+| A7 | STATE.md check in the release gate; `docs/open_items.md` lines on hidden blocks and first-start caveat | source done |
+| A11 (A12 already on screen) | Cold cohort distance share | source done |
+| timers | Per-analysis timing inside `build_summary_arrays` (report only) | after rebase |
+
+### W1 state (2026-12-31)
+Sources committed on `claude/audit-w1`. Remaining, all after M999 is in main: rebase; splice the changed payload keys (`officialDisclosureCorrelation`, `allYearModel`, `cloudMonthlyCoverage`, `parkedTimeBudget`, `cohortMeta`, one `changePoints` string) with the deep-diff guard; add `drive_mass_meta.json` to the ingest_core outputs; timers; wording review by the Director; `semantic_gate.py` (11 expected fails before the splice), `test_cloud_monthly_payload`, `tools/state.py`; CHANGELOG; PR.
 
 ## W2: corrections that change numbers (one spec, one audit round, one payload build) - second PR
 | Item | Content | Status |
