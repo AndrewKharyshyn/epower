@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""M988 (spec analyses/M988_spec.md Rev 1): per-drive estimated car mass -> drive_mass.csv (tracked), the only source the pipeline reads for mass.
+
+mass = unladen car B + driver D + passengers from the cloud seat-belt pattern P + class luggage L, at low / central / high (a worst-case assumed-mass bracket, not an interval). Nothing here is measured.
+A drive without a belt pattern takes the class-group mean P frozen at the first build (drive_mass_meta.json). Existing rows are frozen: a later run only appends new master files and STOPS if an
+existing row's file left the master. The sidecar carries no seat pattern (family occupancy).
+Usage: python tools/drive_mass.py [--store DIR] [--master drive_master.csv] [--out-dir .] [--check]
+--check: every master file has exactly one row and the rows are well formed (no cloud store needed)."""
+import argparse, json, os, sys
+import pandas as pd
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import mass_sensitivity as MS
+
+UNLADEN_KG = (1710.0, 1750.0, 1790.0)    # owner: "about 1750, without load, passengers and a driver"; the bracket covers the unobserved fuel level (spec 8.2)
+DRIVER_KG = (82.0, 83.5, 85.0)           # owner-estimated (M753 spec)
+CSV_NAME, META_NAME = "drive_mass.csv", "drive_mass_meta.json"
+COLS = ["file", "drive_type", "source", "mass_low", "mass_kg", "mass_high"]
+BR = ("low", "central", "high")
+
+
+class Stop(Exception):
+    pass
+
+
+def total(passengers, drive_type, i):
+    return UNLADEN_KG[i] + DRIVER_KG[i] + passengers + MS.luggage_of(drive_type, i)
+
+
+def class_means(rows):
+    """rows: (drive_type, pattern or None). Mean passenger weight per class group over the drives with a pattern; 'unknown' = all of them."""
+    have = [(MS.class_group(t), [MS.payload_of(p, i) for i in range(3)]) for t, p in rows if p is not None]
+    if not have:
+        raise Stop("no drive has a belt pattern: class means cannot be frozen")
+    out = {}
+    for g in ("highway", "mixed_highway", "mixed", "urban", "unknown"):
+        sel = [v for gg, v in have if gg == g or g == "unknown"]
+        if not sel:
+            sel = [v for _, v in have]
+        out[g] = [round(sum(v[i] for v in sel) / len(sel), 3) for i in range(3)]
+    return out
+
+
+def mass_row(file, drive_type, pattern, means):
+    pas = [MS.payload_of(pattern, i) for i in range(3)] if pattern is not None else means[MS.class_group(drive_type)]
+    r = {"file": file, "drive_type": drive_type, "source": "belt" if pattern is not None else "class-mean"}
+    for i, col in enumerate(("mass_low", "mass_kg", "mass_high")):
+        r[col] = round(total(pas[i], drive_type, i), 1)
+    return r
+
+
+def extend(old, files, types, patterns, means):
+    """Old rows frozen; one row appended per new master file, in master order."""
+    have = set(old["file"]) if old is not None else set()
+    gone = have - set(files)
+    if gone:
+        raise Stop("rows for files that are not in the master: %s" % sorted(gone)[:5])
+    new = [mass_row(f, types[f], patterns.get(f), means) for f in files if f not in have]
+    add = pd.DataFrame(new, columns=COLS)
+    if old is None:
+        return add, len(new)
+    return (pd.concat([old, add], ignore_index=True) if new else old), len(new)
+
+
+def check(tab, files):
+    bad = []
+    if list(tab.columns) != COLS:
+        bad.append("columns")
+    if tab["file"].duplicated().any():
+        bad.append("duplicate files")
+    if set(tab["file"]) != set(files):
+        bad.append("rows do not cover the master exactly")
+    if not ((tab["mass_low"] <= tab["mass_kg"]) & (tab["mass_kg"] <= tab["mass_high"])).all() or tab[["mass_low", "mass_kg", "mass_high"]].isna().any().any():
+        bad.append("mass order or missing value")
+    return bad
+
+
+def main(argv=None):
+    import mynissan_import as mi
+    import mynissan_coverage as mc
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--store", default=mi.default_store())
+    ap.add_argument("--master", default=os.path.join(ROOT, "drive_master.csv"))
+    ap.add_argument("--out-dir", default=ROOT)
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args(argv)
+    path, meta_path = os.path.join(a.out_dir, CSV_NAME), os.path.join(a.out_dir, META_NAME)
+    dm = pd.read_csv(a.master, low_memory=False, encoding="utf-8")
+    files = list(dm["file"])
+    types = {f: (t if isinstance(t, str) else "unknown") for f, t in zip(dm["file"], dm["drive_type"])}
+    old = pd.read_csv(path, encoding="utf-8") if os.path.exists(path) else None
+    try:
+        if a.check:
+            bad = check(old, files) if old is not None else ["no " + CSV_NAME]
+            print("drive_mass: " + ("OK, %d rows" % len(old) if not bad else "; ".join(bad)))
+            return 1 if bad else 0
+        if old is not None and set(files) <= set(old["file"]):
+            extend(old, files, types, {}, {})
+            print("drive_mass: no new drives (%d rows)" % len(old))
+            return 0
+        patterns = {}
+        if os.path.exists(os.path.join(a.store, "manifest.json")):
+            master = mc.load_master(a.master)
+            done = set(old["file"]) if old is not None else set()
+            patterns = MS.belt_patterns(mi.load_stream(a.store, "Trip_Information"), [(m["file"], m["t0"], m["t1"]) for m in master if m["file"] not in done])
+        elif old is None:
+            raise Stop("the first build needs the cloud store")
+        if old is None:
+            means = class_means([(types[f], patterns.get(f)) for f in files])
+            with open(meta_path, "w", encoding="utf-8", newline="\n") as fh:
+                json.dump({"milestone": "M988", "spec": "analyses/M988_spec.md Rev 1", "unladenKg": UNLADEN_KG, "driverKg": DRIVER_KG, "classMeanPassengersKg": means, "driversAtFirstBuild": len(files),
+                           "note": "estimated, never measured; the class means are frozen at this first build"}, fh, indent=1)
+                fh.write("\n")
+        else:
+            with open(meta_path, encoding="utf-8") as fh:
+                means = json.load(fh)["classMeanPassengersKg"]
+        tab, n = extend(old, files, types, patterns, means)
+        tab.to_csv(path, index=False, encoding="utf-8", lineterminator="\n")
+        new = tab.tail(n)
+        print("drive_mass: appended %d rows (%d belt, %d class-mean); mean mass %.1f kg" % (n, (new["source"] == "belt").sum(), (new["source"] == "class-mean").sum(), tab["mass_kg"].mean()))
+        return 0
+    except Stop as e:
+        print("drive_mass STOP: %s" % e)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -56,6 +56,7 @@ jobs:
           python tests/synthetic/test_cloud_monthly_payload.py
           python tests/synthetic/test_battery_temp_ranges.py
           python tests/synthetic/test_heatsoak_gap_payload.py
+          python tests/synthetic/test_m988_drive_mass.py
           python tests/synthetic/test_dem_crosscheck.py
           python tests/synthetic/test_dem_grade_shares.py
           python tests/synthetic/test_grade_shares_payload.py
