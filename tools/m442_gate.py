@@ -28,6 +28,11 @@ VIEWS = [("temperature", "allSoc"), ("speed", "allSoc")] + [("all", s) for s in 
 SPEC = "analyses/M442_spec.md"
 
 
+def rule_range(c):
+    """M988 spec 8.4: the rule half-widths keep the former 1860-1920 kg form (regen_v2_agg `_mrRule`)."""
+    return c.get("_mrRule") or c["massRange"]
+
+
 def spec_sha():
     return hashlib.sha256(open(SPEC, "rb").read()).hexdigest()
 
@@ -78,7 +83,7 @@ def gate(dm, files, fast, days, T_nat, T_dec, label):
                 continue
             n_cells += 1
             ci = pct_ci(dd[:, j])
-            hw = (bc["massRange"][1] - bc["massRange"][0]) / 2.0 if bc.get("massRange") else None
+            hw = (rule_range(bc)[1] - rule_range(bc)[0]) / 2.0 if bc.get("massRange") else None
             pt = float(pp[j]) if np.isfinite(pp[j]) else None
             sup = bc.get("status") == "supported"
             n_sup += int(sup)
@@ -160,7 +165,7 @@ def contrasts(dm, T_nat, days_even, days_odd, days_all, bracket, keep=None):
             d_e = ratio(Cb, Kb) - ratio(Ca, Ka)
             d_o = ratio(so[i + 1][1], so[i + 1][2]) - ratio(so[i][1], so[i][2])
             d_a = ratio(sa[i + 1][1], sa[i + 1][2]) - ratio(sa[i][1], sa[i][2])
-            lo = bb["massRange"][0] - ba["massRange"][0]; hi = bb["massRange"][1] - ba["massRange"][1]
+            lo = rule_range(bb)[0] - rule_range(ba)[0]; hi = rule_range(bb)[1] - rule_range(ba)[1]
             fb = max([v for k_, v in bracket.get(kind, {}).items() if not k_.startswith("_") and v is not None] or [None]) if bracket.get(kind) else None      # D3: a cell without fast-drive support borrows the largest b of its view
             b_ = bracket.get(kind, {}).get(la, fb), bracket.get(kind, {}).get(lb, fb)
             bsum = None if None in b_ else b_[0] + b_[1]
@@ -261,7 +266,7 @@ def run(mode, workers=5):
             if a.get("status") != "supported" or c_.get("status") != "supported" or not np.isfinite(pp[j]):
                 continue
             ci = pct_ci(dd[:, j])
-            hw = max((a["massRange"][1] - a["massRange"][0]) / 2.0, (c_["massRange"][1] - c_["massRange"][0]) / 2.0)
+            hw = max((rule_range(a)[1] - rule_range(a)[0]) / 2.0, (rule_range(c_)[1] - rule_range(c_)[0]) / 2.0)
             bl = b.get(kind, {}).get(lab)
             tol = None if bl is None else bl + hw
             fail = bool(ci is not None and tol is not None and (ci[0] > 0 or ci[1] < 0) and abs(pp[j]) > tol)
@@ -318,7 +323,7 @@ def rerun_corrected(reason, workers=5):
             a, c_ = bf.get(lab, {}), bs.get(lab, {})
             if a.get("status") != "supported" or c_.get("status") != "supported" or not np.isfinite(pp[j]):
                 continue
-            ci = pct_ci(dd[:, j]); hw = max((a["massRange"][1] - a["massRange"][0]) / 2.0, (c_["massRange"][1] - c_["massRange"][0]) / 2.0)
+            ci = pct_ci(dd[:, j]); hw = max((rule_range(a)[1] - rule_range(a)[0]) / 2.0, (rule_range(c_)[1] - rule_range(c_)[0]) / 2.0)
             bl = b.get(kind, {}).get(lab); tol = None if bl is None else bl + hw
             fail = bool(ci is not None and tol is not None and (ci[0] > 0 or ci[1] < 0) and abs(pp[j]) > tol)
             h3["cells"][view][lab] = {"fastEff": a["eff"], "slowEff": c_["eff"], "diffPp": round(float(pp[j]), 3), "ci95": ci, "tolerance": None if tol is None else round(tol, 3), "fails": fail}
