@@ -409,6 +409,7 @@ def step4_arrays(dm, raw_stage, recompute_m119v2):
     arrays, _info = CSC.run_cached(ROOT, "ingest_core", {"recompute_m119v2": bool(recompute_m119v2), "recompute_energy_mc": True, "newFileSha256": sorted(GATED_SHA.values()), "rawListing": _raw_listing(RUN.get("raw_dir")), "stagingEntries": sorted(os.listdir(raw_stage)) if os.path.isdir(raw_stage) else []}, build,
                                     watch=prev, enabled=not os.environ.get("XT_INGEST_NO_SUBCHECKPOINT"))
     SUB_INFO.update(_info)
+    arrays = CSC.canonical(arrays)      # M983: a fresh build keeps int dict keys; carry_lost_leaves would then add the previous string-key values beside them, and on load the stale ones win
     if (arrays.get("energyUncertaintyMC") or {}).get("recomputeMode") != "fresh":
         raise Gate("energyUncertaintyMC.recomputeMode != 'fresh' (recompute_energy_mc must run on every ingestion)")
     if (cfg.get("sessions") or cfg.get("sessionGroups")) and not arrays.get("sessionLedgerAudit"):

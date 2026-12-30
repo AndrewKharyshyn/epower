@@ -298,12 +298,15 @@ def build(arrays=None, workers=5):
                     r["flags"] = {"F5": f5, "F6": f6}
                     f2 = f2_flag(r.get("status"), gf.get("status"), gs.get("status"))
                     r["flags"]["F2"] = f2
-                    if f2:
+                    lapsed = not f2 and O7.holds(prev_h.get("/".join([c, v, s, l])))
+                    if f2 or lapsed:
                         crit = f2_criteria(gf.get("status"), gs.get("status"), r["mix"]["fastKeSharePct"], bool(f5), bool(f6), c)
                         key = "/".join([c, v, s, l])
                         ent = {"key": key, "cohort": c, "view": v, "soc": s, "label": l, "criteria": crit, "ruling": "recorded" if ruling else "pending",
                                "support": {"fast": {k: gf.get(k) for k in ("n", "drives", "days", "status")}, "slow": {k: gs.get(k) for k in ("n", "drives", "days", "status")},
                                            "compiled": {k: r.get(k) for k in ("n", "drives", "days", "status")}}, "fastKeSharePct": r["mix"]["fastKeSharePct"]}
+                        if lapsed:
+                            ent["lapsedF2"] = True
                         pend.append((ent, r))
                     for k_ in ("F2", "F5", "F6"):
                         flag_counts[k_] += int(bool(r["flags"].get(k_)))
@@ -314,13 +317,13 @@ def build(arrays=None, workers=5):
                 flag_counts["F7"] += int(f7)
                 for ent, r in pend:
                     ent["signature"] = {"F7": f7}
-                    dec = O7.decide(ent["key"], ent["criteria"]["eligible"], shown_ok, prev_h.get(ent["key"]), ent["signature"], acks_)
+                    dec = O7.persist(prev_h[ent["key"]]) if ent.get("lapsedF2") else O7.decide(ent["key"], ent["criteria"]["eligible"], shown_ok, prev_h.get(ent["key"]), ent["signature"], acks_)
                     ent.update(shown=dec["shown"], decision=dec["reason"], autoHold=dec["autoHold"], escalated=dec["escalated"])
                     held_cells.append(ent)
                     if dec["shown"]:
                         r["f2Shown"] = True
                         r["f2Label"] = O7.F2_LABEL
-                    else:
+                    elif r.get("status") in ("supported", "thin", "exploratory"):
                         r["valuesPayloadOnly"] = {k: r.pop(k, None) for k in ("eff", "ci95", "precisionHalfWidth", "massRange", "conventionRange", "ci95Weeks", "envelopePosition", "sensitivities", "effOffset")}
                         r["held"] = True
                         r["status"] = "held"

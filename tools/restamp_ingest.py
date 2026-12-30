@@ -67,7 +67,7 @@ STAMP_POLICY = {
     # M827 (Director, analyses/M827_*): registered-result snapshot blocks. Their producers re-run registered analyses (M730/M734/M739/M762/M776/M756), they are not ingestion stages and no stage re-imports the MyNISSAN export (M746 unbuilt): carried at their own basis, labelled; the refresh is a new milestone with spec, blind audit and Director decision.
     "cloudCrossChecks": ("carried", "M749 registered-result block (auxiliary, cloud), carried at its own corpus basis; notes X1, X2 and X4 were refreshed at M930a on the 878-drive corpus (analyses/M930a_cloud_refresh/), X3 follows the M842 stage; the registered analyses behind this block are not re-run at ingestion"),
     "cloudSignalLookup": ("carried", "M927 registered-result block (auxiliary, cloud): lookup offsets per signal from analyses/M927_signal_lookup.json on the 878-drive corpus and the 2026-12-14 export, carried at its own basis; the store-dependent re-run is the cloud_auxiliary retest and a refresh is an explicit run with a CHANGELOG entry"),
-"cloudMonthlyCoverage": ("carried", "M776 result re-run at M930a on the 878-drive master 91c147b1 (tools/cloud_monthly_coverage.py, registered in analyses/M930a_cloud_monthly/ with the aligned M739 cross-reference), carried at that basis; a later refresh is a re-run with a new pin and a CHANGELOG entry"),
+"cloudMonthlyCoverage": ("carried", "M776 result re-run at M985 on the 948-drive master 9d430137 (tools/cloud_monthly_coverage.py, registered in analyses/M985_cloud_monthly/ with the aligned M739 cross-reference), carried at that basis; a later refresh is a re-run with a new pin and a CHANGELOG entry"),
     "gradeClassShares": ("carried", "M767 grade-class shares promoted by M830 from the labelled retest on the 796-drive master (analyses/cloud_retests/grade_shares_ce842f32), carried at that basis until the next cloud refresh"),
     "heatSoakGapSensitivity": ("carried", "M758 heat-soak gap sensitivity, re-run at M909 on the 878-drive master 68d11898 and carried at that basis; it is refreshed at an ingestion where a MyNISSAN cloud export is available (owner 2026-12-22, the same rule as the grade shares), otherwise carried and labelled with this corpus basis, together with heatSoakDelta"),
     "masterRefitAudit": ("carried", "clean-room refit audit not re-run (master_refit_audit.py is audit-only)"),
@@ -199,6 +199,28 @@ def apply_equivalent(keys, equiv, label, now_iso):
         f.write(json.dumps(A, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
 
 
+def resync_record_copies(path):
+    """M983: recordsContract and cohortDistributions copy the `records` stamp (records_disclosure.py, cohort_distributions.py); a stage after the post-steps may re-issue that stamp, and release_check requires
+    the post-steps to be a no-op on the shipped payload. Rebuilds the two copies as their producers do; writes nothing when they already agree. Returns the keys changed."""
+    raw = open(path, "r", encoding="utf-8", newline="").read()
+    A = json.loads(raw)
+    st = A.get("_artifactStamps") or {}
+    src = st.get("records") or {}
+    changed = []
+    for k in ("recordsContract", "cohortDistributions"):
+        if k not in st or not src:
+            continue
+        new = json.loads(json.dumps(src))          # built as the two producers build it (same field order: release_check compares bytes)
+        new["computationStatus"], new["computationStatusNote"] = st[k].get("computationStatus"), st[k].get("computationStatusNote")
+        if json.dumps(new) != json.dumps(st[k]):
+            st[k] = new
+            changed.append(k)
+    if changed:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(A, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
+    return changed
+
+
 def letter_suffixed(label):
     """True for a milestone label with a letter suffix (M930c): the idempotence regex of patch_m284_data.py does not recognise it."""
     import re
@@ -260,6 +282,8 @@ def main():
     rc = subprocess.run([sys.executable, "tools/mc_dq_note_refresh.py"] + (["--dry-run"] if dry else []), cwd=ROOT).returncode
     if rc:
         return rc
+    if not dry:
+        print(json.dumps({"recordCopiesResynced": resync_record_copies(os.path.join(ROOT, "summary_arrays.json"))}))
     # M399 (F25): the standalone MC sidecar is regenerated from the same release object
     return subprocess.run([sys.executable, "tools/write_mc_sidecar.py"] + (["--dry-run"] if dry else []), cwd=ROOT).returncode
 

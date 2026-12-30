@@ -1,17 +1,17 @@
 {
  "milestone": "M831",
  "spec": "analyses/M831_spec.md",
- "basisMasterMd5": "9a77e3e105f98f5d389be104f2c580a1",
- "nDrivesMaster": 878,
- "nDrivesFrame": 878,
+ "basisMasterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "nDrivesMaster": 948,
+ "nDrivesFrame": 948,
  "floor": {
   "drives": 10,
   "days": 5
  },
  "fitSetCounts": {
   "subZeroCell": {
-   "nDrives": 6,
-   "nDays": 4,
+   "nDrives": 7,
+   "nDays": 5,
    "meetsFloor": false
   },
   "singleSampleSubZero": {
@@ -20,13 +20,13 @@
    "meetsFloor": false
   },
   "probeWindowCell": {
-   "nDrives": 36,
-   "nDays": 18,
+   "nDrives": 45,
+   "nDays": 24,
    "meetsFloor": true
   },
   "ambientBelow20Cell": {
-   "nDrives": 605,
-   "nDays": 127,
+   "nDrives": 675,
+   "nDays": 140,
    "meetsFloor": true
   },
   "curvatureArmed": false,

@@ -1,0 +1,22 @@
+{
+ "milestone": "M984",
+ "role": "research-director ruling (model output, not an owner sign-off)",
+ "date": "2026-12-30",
+ "decision": "revise, then accept",
+ "Q1": "Level selection accepted (start 30 C, stop 32.5 C); support gate stays at 100 events, no substitute level. Stop 'not established' statement rejected: P5 was refused, so the registered {P5,P95} test never ran; wording generated from the payload instead. Start statement stands (10 vs 40 C tested).",
+ "Q2": "W2 warnings may be acknowledged after the final rebase/update (basis 948, ref analyses/M984_spec.md); new-spec obligation for a colder level is deferred, not discharged; no level added.",
+ "Q3": "G5 accepted for its registered scope (counts and pooled P50, reproduced once rules were given in words; round 1 disclosed). It does not cover levels, D or intervals.",
+ "limits": [
+  "two levels became one because P5 moved colder and missed the gate, not because a contrast disappeared",
+  "7.5 C pairs are diagnostic; do not cite",
+  "start: low-high test only; not evidence of a flat profile"
+ ],
+ "requiredBeforeCommit": [
+  "statement fix in tools/m320_ladder.py plus test",
+  "blind audit G5b (candidates, gate counts, selection; D and both lower bounds for start 10-40 and stop 20-28; at least 1000 draws, stated as a deviation from 4000)",
+  "878 ladder candidates and support (no bootstrap)",
+  "eligibility n and fitted n shown separately",
+  "G4 pass with exact paths",
+  "CHANGELOG: old and new levels, 28-40 C start distinct to indistinct, this deviation"
+ ]
+}

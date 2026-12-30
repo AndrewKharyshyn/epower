@@ -120,5 +120,36 @@
    "W3i:stop"
   ],
   "note": "Spec-based acknowledgement under the M616 stop rule: out-of-basis support passes the level gate on start and stop (counts read by the tool, see CHANGELOG M908). No refit; the M119-v2 ladder stays carried on its 606-drive basis, not evaluated below 9 C. Refit obligation registered, start on Andrii's request. Associational only; confounded with season, date and pack age. Director ruling M908 (analyses/M908_m321_director_ruling.json)."
+ },
+ {
+  "warningSetHash": "0872c5208eb05033dfbeee01d0e126e50c82315bd3c5872634d3b938bdd48903",
+  "ref": "analyses/M984_spec.md",
+  "date": "2026-12-29",
+  "selectionCodeSha256": "43adc2c074b574d18f169a734408d0ac8ca26fae1c7cf06d630131c794d9d322",
+  "basisNDrives": 606,
+  "warningCodes": [
+   "W1:start:P5",
+   "W1:start:P50",
+   "W1:stop:P5",
+   "W2:start:5",
+   "W2:stop:10",
+   "W3:start",
+   "W3:stop",
+   "W3i:start",
+   "W3i:stop"
+  ],
+  "note": "Spec-based acknowledgement under the M616 stop rule, M983 ingestion: the ladder is re-derived by M984 (refit ordered by the owner). Until then the carried 606-drive ladder is not evaluated below 9 C. Director ruling analyses/M983_director_ruling.json."
+ },
+ {
+  "warningSetHash": "2a8e5f5becdfd8052ee7337b4e71927fa3641f355e547bcd933f112bbb766303",
+  "ref": "analyses/M984_spec.md",
+  "date": "2026-12-30",
+  "selectionCodeSha256": "38bb32da7eceb4e489cd476a1245e9239e4d51073e79abccd9b8ef39aeaf84c9",
+  "basisNDrives": 948,
+  "warningCodes": [
+   "W2:start:5",
+   "W2:stop:10"
+  ],
+  "note": "Start 5 C and stop 10 C bands pass the support gate; the new-spec obligation for a colder level is deferred, not discharged; no level added. Director ruling analyses/M984_director_ruling.json."
  }
 ]

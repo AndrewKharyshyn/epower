@@ -1,0 +1,769 @@
+{
+ "milestone": "M746 retest of M767",
+ "spec": "analyses/M746_spec.md Rev 5 and analyses/M767_retest_addendum.md",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "m762ResultSha256": "b5ae97d6a88aa0fd9be3e911a3525ebb15b4fc857939a19d75d2a8a48d3ef6c1",
+ "m762ManifestSha256": "c115d1c3ef83a9bfe941685b6583777cc4a961f946b86fdff5af38ac2873f427",
+ "toolSha256": "07f1c27e2c13a42ab44c9923fa4d0e31f6009d63420b1f3f936824003917f050",
+ "seed": 42,
+ "nBoot": 4000,
+ "control_R1": {
+  "stages_equal_M762": true,
+  "fabdem_step_shares_equal_M762_C6": true,
+  "misclassification_equal_M762": true
+ },
+ "C1_step_stages": {
+  "all_steps_before_exclusions": 12933,
+  "after_first_last_speed": 12710,
+  "common_support_F_N_A_finite": 12710,
+  "after_nasadem_num_srtm_mask": 12634,
+  "after_glo30_unflagged_mask": 12110,
+  "after_fabdem_grade_8pp_exclusion": 12083
+ },
+ "E1_shares_primary_steps_secondary_km": {
+  "n_steps": 12083,
+  "n_days": 162,
+  "km": 6886.298021908289,
+  "rows": [
+   {
+    "class": "below -3 pp",
+    "support": {
+     "steps": 398,
+     "days": 52,
+     "drives": 97,
+     "km": 205.20564777762905,
+     "interval_shown": true
+    },
+    "step_share_pct": {
+     "est": 3.2938839692129434,
+     "ci95": [
+      2.6381098143292254,
+      3.939535262326943
+     ]
+    },
+    "km_share_pct": {
+     "est": 2.9799123872475644,
+     "ci95": [
+      2.390880221181214,
+      3.5702668464604055
+     ]
+    }
+   },
+   {
+    "class": "-3 to -1 pp",
+    "support": {
+     "steps": 1377,
+     "days": 101,
+     "drives": 217,
+     "km": 776.6168839589192,
+     "interval_shown": true
+    },
+    "step_share_pct": {
+     "est": 11.396176446246793,
+     "ci95": [
+      10.048317988954263,
+      12.664984200562044
+     ]
+    },
+    "km_share_pct": {
+     "est": 11.277712371555298,
+     "ci95": [
+      10.008972717289595,
+      12.51372083454039
+     ]
+    }
+   },
+   {
+    "class": "-1 to 1 pp",
+    "support": {
+     "steps": 8555,
+     "days": 162,
+     "drives": 562,
+     "km": 4927.615426305902,
+     "interval_shown": true
+    },
+    "step_share_pct": {
+     "est": 70.80195315732848,
+     "ci95": [
+      67.61687792044472,
+      74.2061253607223
+     ]
+    },
+    "km_share_pct": {
+     "est": 71.55681340872889,
+     "ci95": [
+      68.43442043129504,
+      74.88637005922433
+     ]
+    }
+   },
+   {
+    "class": "1 to 3 pp",
+    "support": {
+     "steps": 1356,
+     "days": 106,
+     "drives": 227,
+     "km": 766.9760253140237,
+     "interval_shown": true
+    },
+    "step_share_pct": {
+     "est": 11.222378548373749,
+     "ci95": [
+      9.960739111380681,
+      12.371328892177345
+     ]
+    },
+    "km_share_pct": {
+     "est": 11.137711770154901,
+     "ci95": [
+      9.912809143086251,
+      12.263702625519914
+     ]
+    }
+   },
+   {
+    "class": "above 3 pp",
+    "support": {
+     "steps": 397,
+     "days": 57,
+     "drives": 108,
+     "km": 209.8840385518148,
+     "interval_shown": true
+    },
+    "step_share_pct": {
+     "est": 3.285607878838037,
+     "ci95": [
+      2.671322307147372,
+      3.8884691810285665
+     ]
+    },
+    "km_share_pct": {
+     "est": 3.0478500623133513,
+     "ci95": [
+      2.4313866713650554,
+      3.6425457138117103
+     ]
+    }
+   }
+  ]
+ },
+ "E2_cohorts_result_only": {
+  "cold": {
+   "n_steps": 1326,
+   "n_days": 42,
+   "km": 698.4047561028842,
+   "rows": [
+    {
+     "class": "below -3 pp",
+     "support": {
+      "steps": 17,
+      "days": 3,
+      "drives": 4,
+      "km": 8.193776948823476,
+      "interval_shown": false
+     },
+     "step_share_pct": {
+      "est": 1.282051282051282,
+      "ci95": [
+       null,
+       null
+      ]
+     },
+     "km_share_pct": {
+      "est": 1.173213223023416,
+      "ci95": [
+       null,
+       null
+      ]
+     }
+    },
+    {
+     "class": "-3 to -1 pp",
+     "support": {
+      "steps": 108,
+      "days": 19,
+      "drives": 29,
+      "km": 57.27811886704848,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 8.144796380090497,
+      "ci95": [
+       4.631468610357298,
+       10.835466462174317
+      ]
+     },
+     "km_share_pct": {
+      "est": 8.201278465894445,
+      "ci95": [
+       4.381770790974052,
+       11.347542284739214
+      ]
+     }
+    },
+    {
+     "class": "-1 to 1 pp",
+     "support": {
+      "steps": 1062,
+      "days": 42,
+      "drives": 139,
+      "km": 559.2350605704016,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 80.09049773755656,
+      "ci95": [
+       72.37246541510818,
+       90.29328469307593
+      ]
+     },
+     "km_share_pct": {
+      "est": 80.0732033514415,
+      "ci95": [
+       70.74159648742206,
+       91.30843858679202
+      ]
+     }
+    },
+    {
+     "class": "1 to 3 pp",
+     "support": {
+      "steps": 125,
+      "days": 22,
+      "drives": 33,
+      "km": 65.82401388288629,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 9.42684766214178,
+      "ci95": [
+       4.8813047732051045,
+       12.693698394955751
+      ]
+     },
+     "km_share_pct": {
+      "est": 9.42490916731236,
+      "ci95": [
+       4.244543565356654,
+       13.51980505464967
+      ]
+     }
+    },
+    {
+     "class": "above 3 pp",
+     "support": {
+      "steps": 14,
+      "days": 3,
+      "drives": 5,
+      "km": 7.873785833724489,
+      "interval_shown": false
+     },
+     "step_share_pct": {
+      "est": 1.0558069381598794,
+      "ci95": [
+       null,
+       null
+      ]
+     },
+     "km_share_pct": {
+      "est": 1.1273957923282778,
+      "ci95": [
+       null,
+       null
+      ]
+     }
+    }
+   ]
+  },
+  "shoulder": {
+   "n_steps": 1828,
+   "n_days": 58,
+   "km": 975.3002063246493,
+   "rows": [
+    {
+     "class": "below -3 pp",
+     "support": {
+      "steps": 48,
+      "days": 9,
+      "drives": 12,
+      "km": 24.231481097515328,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 2.62582056892779,
+      "ci95": [
+       1.0082125228844425,
+       4.077272243021946
+      ]
+     },
+     "km_share_pct": {
+      "est": 2.4845151206139877,
+      "ci95": [
+       1.0950398055034194,
+       3.7579852892792873
+      ]
+     }
+    },
+    {
+     "class": "-3 to -1 pp",
+     "support": {
+      "steps": 235,
+      "days": 27,
+      "drives": 38,
+      "km": 129.58013721643567,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 12.855579868708972,
+      "ci95": [
+       9.367961287078934,
+       15.874055785472995
+      ]
+     },
+     "km_share_pct": {
+      "est": 13.286179616915023,
+      "ci95": [
+       9.819071661360775,
+       16.0895255648749
+      ]
+     }
+    },
+    {
+     "class": "-1 to 1 pp",
+     "support": {
+      "steps": 1268,
+      "days": 58,
+      "drives": 116,
+      "km": 670.517611759582,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 69.36542669584244,
+      "ci95": [
+       61.437614911208726,
+       79.6058723196881
+      ]
+     },
+     "km_share_pct": {
+      "est": 68.74986874927266,
+      "ci95": [
+       61.79920729525071,
+       78.57693476764949
+      ]
+     }
+    },
+    {
+     "class": "1 to 3 pp",
+     "support": {
+      "steps": 219,
+      "days": 23,
+      "drives": 34,
+      "km": 122.42044652783146,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 11.980306345733041,
+      "ci95": [
+       8.063072209359753,
+       14.707534432688554
+      ]
+     },
+     "km_share_pct": {
+      "est": 12.552078399446293,
+      "ci95": [
+       8.489354402653175,
+       15.045111831623693
+      ]
+     }
+    },
+    {
+     "class": "above 3 pp",
+     "support": {
+      "steps": 58,
+      "days": 8,
+      "drives": 13,
+      "km": 28.550529723284825,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 3.1728665207877462,
+      "ci95": [
+       1.3006713848508034,
+       4.586408013759872
+      ]
+     },
+     "km_share_pct": {
+      "est": 2.9273581137520215,
+      "ci95": [
+       1.3327859477020068,
+       4.101907696240673
+      ]
+     }
+    }
+   ]
+  },
+  "warm": {
+   "n_steps": 8929,
+   "n_days": 92,
+   "km": 5212.593059480756,
+   "rows": [
+    {
+     "class": "below -3 pp",
+     "support": {
+      "steps": 333,
+      "days": 44,
+      "drives": 81,
+      "km": 172.78038973129026,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 3.7294209877925857,
+      "ci95": [
+       2.9614665156918423,
+       4.535024193605023
+      ]
+     },
+     "km_share_pct": {
+      "est": 3.3146725201775395,
+      "ci95": [
+       2.619463853527746,
+       4.059002940167734
+      ]
+     }
+    },
+    {
+     "class": "-3 to -1 pp",
+     "support": {
+      "steps": 1034,
+      "days": 63,
+      "drives": 150,
+      "km": 589.758627875435,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 11.580244148280883,
+      "ci95": [
+       10.164733397853546,
+       13.085664106071004
+      ]
+     },
+     "km_share_pct": {
+      "est": 11.31411221144094,
+      "ci95": [
+       9.938603438791148,
+       12.776859017679493
+      ]
+     }
+    },
+    {
+     "class": "-1 to 1 pp",
+     "support": {
+      "steps": 6225,
+      "days": 91,
+      "drives": 307,
+      "km": 3697.862753975918,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 69.71665360062717,
+      "ci95": [
+       65.99409142577089,
+       73.20354742511745
+      ]
+     },
+     "km_share_pct": {
+      "est": 70.94094458899264,
+      "ci95": [
+       67.2055498696901,
+       74.29497380743169
+      ]
+     }
+    },
+    {
+     "class": "1 to 3 pp",
+     "support": {
+      "steps": 1012,
+      "days": 67,
+      "drives": 160,
+      "km": 578.731564903306,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 11.333855974913204,
+      "ci95": [
+       10.084700588561446,
+       12.571987710656332
+      ]
+     },
+     "km_share_pct": {
+      "est": 11.102565619441537,
+      "ci95": [
+       9.952669926684496,
+       12.331132266786422
+      ]
+     }
+    },
+    {
+     "class": "above 3 pp",
+     "support": {
+      "steps": 325,
+      "days": 49,
+      "drives": 90,
+      "km": 173.45972299480547,
+      "interval_shown": true
+     },
+     "step_share_pct": {
+      "est": 3.6398252883861573,
+      "ci95": [
+       2.9516181406308597,
+       4.398607190694391
+      ]
+     },
+     "km_share_pct": {
+      "est": 3.327705059947351,
+      "ci95": [
+       2.602304660810954,
+       4.104530754259967
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "E3_products": [
+  {
+   "class": "below -3 pp",
+   "by_product_step_share_pct": {
+    "F": 3.2938839692129434,
+    "N": 3.583547132334685,
+    "A": 3.583547132334685,
+    "G": 3.4014731440867334
+   },
+   "bracket_min": 3.2938839692129434,
+   "bracket_max": 3.583547132334685,
+   "source_dependent": false
+  },
+  {
+   "class": "-3 to -1 pp",
+   "by_product_step_share_pct": {
+    "F": 11.396176446246793,
+    "N": 13.61416866672184,
+    "A": 13.158983696101961,
+    "G": 12.563105189108665
+   },
+   "bracket_min": 11.396176446246793,
+   "bracket_max": 13.61416866672184,
+   "source_dependent": true
+  },
+  {
+   "class": "-1 to 1 pp",
+   "by_product_step_share_pct": {
+    "F": 70.80195315732848,
+    "N": 65.47215095588844,
+    "A": 66.47355789125217,
+    "G": 67.77290408011255
+   },
+   "bracket_min": 65.47215095588844,
+   "bracket_max": 70.80195315732848,
+   "source_dependent": true
+  },
+  {
+   "class": "1 to 3 pp",
+   "by_product_step_share_pct": {
+    "F": 11.222378548373749,
+    "N": 13.655549118596374,
+    "A": 13.233468509476124,
+    "G": 12.811387900355871
+   },
+   "bracket_min": 11.222378548373749,
+   "bracket_max": 13.655549118596374,
+   "source_dependent": true
+  },
+  {
+   "class": "above 3 pp",
+   "by_product_step_share_pct": {
+    "F": 3.285607878838037,
+    "N": 3.674584126458661,
+    "A": 3.550442770835058,
+    "G": 3.451129686336175
+   },
+   "bracket_min": 3.285607878838037,
+   "bracket_max": 3.674584126458661,
+   "source_dependent": false
+  }
+ ],
+ "E4_coverage_and_selection": {
+  "logged_km": 12896.34,
+  "covered_km": 6886.298021908289,
+  "covered_share_of_logged_km_pct": 53.397305141678096,
+  "drives": 948,
+  "drives_with_a_covered_step": 572,
+  "by_month": {
+   "2026-05": {
+    "drives": 38,
+    "logged_km": 358.3,
+    "covered_km": 205.68223051187044,
+    "covered_share_pct": 57.40503223886979
+   },
+   "2026-06": {
+    "drives": 63,
+    "logged_km": 2594.9,
+    "covered_km": 1572.019031392202,
+    "covered_share_pct": 60.581102600955795
+   },
+   "2026-07": {
+    "drives": 93,
+    "logged_km": 2870.3,
+    "covered_km": 2218.4751652779155,
+    "covered_share_pct": 77.29070707862994
+   },
+   "2026-08": {
+    "drives": 111,
+    "logged_km": 2130.5,
+    "covered_km": 1117.9697851825017,
+    "covered_share_pct": 52.47452641081913
+   },
+   "2026-09": {
+    "drives": 186,
+    "logged_km": 799.84,
+    "covered_km": 335.4614569154826,
+    "covered_share_pct": 41.94107032850102
+   },
+   "2026-10": {
+    "drives": 115,
+    "logged_km": 1707.0,
+    "covered_km": 648.1837863794822,
+    "covered_share_pct": 37.97210230694096
+   },
+   "2026-11": {
+    "drives": 187,
+    "logged_km": 908.6,
+    "covered_km": 380.1509437669216,
+    "covered_share_pct": 41.839196980730975
+   },
+   "2026-12": {
+    "drives": 155,
+    "logged_km": 1526.9,
+    "covered_km": 408.3556224819128,
+    "covered_share_pct": 26.74409735293161
+   }
+  },
+  "by_stratum": {
+   "10 km and longer": {
+    "drives": 215,
+    "logged_km": 10960.6,
+    "covered_km": 6425.017246049362,
+    "covered_share_pct": 58.61921104729086
+   },
+   "2 to 10 km": {
+    "drives": 447,
+    "logged_km": 1596.4,
+    "covered_km": 428.12925925194145,
+    "covered_share_pct": 26.818420148580646
+   },
+   "below 2 km": {
+    "drives": 286,
+    "logged_km": 339.34,
+    "covered_km": 33.15151660698519,
+    "covered_share_pct": 9.769410210109386
+   }
+  },
+  "by_cohort": {
+   "cold": {
+    "drives": 300,
+    "logged_km": 2152.4,
+    "covered_km": 698.4047561028842,
+    "covered_share_pct": 32.44772143202398
+   },
+   "shoulder": {
+    "drives": 225,
+    "logged_km": 2464.54,
+    "covered_km": 975.3002063246493,
+    "covered_share_pct": 39.57331616953465
+   },
+   "warm": {
+    "drives": 423,
+    "logged_km": 8279.4,
+    "covered_km": 5212.593059480755,
+    "covered_share_pct": 62.95858467377775
+   }
+  },
+  "drive_level_speed_class_mix_km_weighted": {
+   "all_logged": {
+    "urban_pct": 47.56269375652316,
+    "highway_pct": 22.951628136354966,
+    "mixed_pct": 29.485678107121874
+   },
+   "covered": {
+    "urban_pct": 41.994886590537774,
+    "highway_pct": 24.07695842875938,
+    "mixed_pct": 33.92815498070284
+   },
+   "uncovered_remainder": {
+    "urban_pct": 53.942279725016874,
+    "highway_pct": 21.662226199592027,
+    "mixed_pct": 24.3954940753911
+   },
+   "note": "drive-level: the master's time-weighted urban and highway fractions of each drive weighted by its kilometres; an approximation of the speed mix of the covered and uncovered kilometres"
+  },
+  "steps_excluded_above_8pp": {
+   "n_steps": 27,
+   "share_of_steps_after_masks_pct": 0.22295623451692817,
+   "below_minus_8": 15,
+   "above_8": 12
+  },
+  "fabdem_sensitivities_step_share_pct": {
+   "pre_mask_set_12710_steps": [
+    3.4382376081825337,
+    11.628638867033832,
+    70.18882769472856,
+    11.35326514555468,
+    3.3910306845003935
+   ],
+   "no_glo_flag_set_12605_steps": [
+    3.332011106703689,
+    11.630305434351449,
+    70.3609678698929,
+    11.368504561681872,
+    3.3082110273700915
+   ],
+   "primary_set_12083_steps": [
+    3.2938839692129434,
+    11.396176446246793,
+    70.80195315732848,
+    11.222378548373749,
+    3.285607878838037
+   ]
+  }
+ },
+ "three_class_and_five_class_misclassification_vs_fabdem_pct": {
+  "five_class": {
+   "N": 15.592154266324588,
+   "A": 14.590747330960854,
+   "G": 9.203012496896466
+  }
+ },
+ "limits": [
+  "inter-product DEM error only, assumption-conditional (uncorrelated errors); common-mode error is not identified; not the error against the road grade",
+  "shares describe the COVERED driving (cloud-step scale, steps of 300 to 900 m at 8 km/h or more with a cloud position pair), not all driving",
+  "not per-step labels: the class of a step differs between FABDEM and NASADEM or AW3D30 on the shown share of steps",
+  "GLO-30 is FABDEM's base (not independent); FABDEM is the most central product, so random DEM noise moves share out of the -1 to 1 class and the bracket is not symmetric",
+  "the NASADEM mask removed water only; FABDEM's own building and forest removals are not masked; AW3D30 has no mask and its portal licence is 'not provided' (internal use only)",
+  "the M757 placebo failure stands; regeneration, apparent KE recovery, fuel and traction energy by grade class stay locked (M762 8.8 and R4)"
+ ],
+ "deviations_from_spec": [
+  "the speed mix of the covered versus the uncovered kilometres is a DRIVE-LEVEL approximation (the master's time-weighted urban and highway fractions weighted by drive kilometres), because the step windows of the uncovered parts are not available"
+ ],
+ "seconds": 1116.8,
+ "retest": true,
+ "control_R1_scope": "the registered 717 drives only (nested control, tolerance 0); the added drives are not compared to M762",
+ "registeredMd5": "d514d6009d6d9a0a168ad4fb09b9bb98",
+ "registeredDrives": 717,
+ "drives": 948,
+ "nestedControl": {
+  "registered_drives": 717,
+  "stages_and_shares_equal_M762": true
+ },
+ "retestLabel": "retest on 948 drives (master MD5 9d430137...)",
+ "scopeNote": "descriptive monitoring only: a repeated look at the data, no confirmatory reading; the registered result is not replaced; M726: not read by the winter session"
+}

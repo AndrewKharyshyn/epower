@@ -50,6 +50,16 @@ def _was_escalated(prev):
     return d.startswith("F4 / F7 changed") or d.startswith("qualifies again")
 
 
+def holds(prev):
+    """M983 (Director ruling analyses/M983_director_ruling.json): an automatic hold or an escalation outlives the F2 flag."""
+    return bool(prev and not prev.get("shown") and (prev.get("autoHold") or _was_escalated(prev)))
+
+
+def persist(prev):
+    """decision for a held cell that no longer carries F2: it stays held with its recorded hold state, never released without a ruling."""
+    return {"shown": False, "reason": "no longer needs the combined cadences; the earlier hold is kept until ruled (M983)", "autoHold": bool(prev.get("autoHold")), "escalated": _was_escalated(prev)}
+
+
 def decide(key, eligible, show_set, prev, signature, acks=None):
     """returns {'shown': bool, 'reason': str, 'autoHold': bool, 'escalated': bool}.
     M914 (Director ruling analyses/M914_director_ruling.json): an escalated cell (F4 / F7 signature changed on a shown cell, or re-qualified after an automatic hold)

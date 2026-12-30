@@ -1,77 +1,77 @@
 {
- "nPrevious": 564,
+ "nPrevious": 646,
  "columns": {
   "g2t": {
-   "nDrivesChanged": 277,
-   "maxAbs": 0.00051,
+   "nDrivesChanged": 348,
+   "maxAbs": 0.00059,
    "medianAbsAmongChanged": 2e-05,
-   "colSumPrevious": 438.91998,
-   "colSumNew": 438.93115,
-   "colSumRelChange": 2.545e-05
+   "colSumPrevious": 489.71912,
+   "colSumNew": 489.73491,
+   "colSumRelChange": 3.224e-05
   },
   "trac": {
-   "nDrivesChanged": 271,
-   "maxAbs": 0.00038,
+   "nDrivesChanged": 342,
+   "maxAbs": 0.00045,
    "medianAbsAmongChanged": 2e-05,
-   "colSumPrevious": 871.52958,
-   "colSumNew": 871.53305,
-   "colSumRelChange": 3.98e-06
+   "colSumPrevious": 964.83054,
+   "colSumNew": 964.83617,
+   "colSumRelChange": 5.84e-06
   },
   "b2t": {
-   "nDrivesChanged": 257,
-   "maxAbs": 0.00017,
+   "nDrivesChanged": 303,
+   "maxAbs": 0.00021,
    "medianAbsAmongChanged": 2e-05,
-   "colSumPrevious": 432.6095,
-   "colSumNew": 432.60178,
-   "colSumRelChange": 1.785e-05
+   "colSumPrevious": 475.1113,
+   "colSumNew": 475.10136,
+   "colSumRelChange": 2.092e-05
   },
   "g2b_model": {
-   "nDrivesChanged": 300,
-   "maxAbs": 0.00051,
+   "nDrivesChanged": 380,
+   "maxAbs": 0.00058,
    "medianAbsAmongChanged": 2e-05,
-   "colSumPrevious": 329.74092,
-   "colSumNew": 329.72957,
-   "colSumRelChange": 3.442e-05
+   "colSumPrevious": 368.85302,
+   "colSumNew": 368.83723,
+   "colSumRelChange": 4.281e-05
   },
   "excess": {
-   "nDrivesChanged": 259,
-   "maxAbs": 0.00051,
+   "nDrivesChanged": 326,
+   "maxAbs": 0.00058,
    "medianAbsAmongChanged": 2e-05,
-   "colSumPrevious": 42.70108,
-   "colSumNew": 42.71243,
-   "colSumRelChange": 0.0002658
+   "colSumPrevious": 45.34928,
+   "colSumNew": 45.36507,
+   "colSumRelChange": 0.00034819
   },
   "excess_engonly": {
-   "nDrivesChanged": 268,
-   "maxAbs": 0.00051,
+   "nDrivesChanged": 310,
+   "maxAbs": 0.00058,
    "medianAbsAmongChanged": 2e-05,
-   "colSumPrevious": -73.53312,
-   "colSumNew": -73.52177,
-   "colSumRelChange": 0.00015435
+   "colSumPrevious": -82.71342,
+   "colSumNew": -82.69763,
+   "colSumRelChange": 0.0001909
   },
   "excess_ps": {
-   "nDrivesChanged": 259,
-   "maxAbs": 0.00051,
+   "nDrivesChanged": 326,
+   "maxAbs": 0.00058,
    "medianAbsAmongChanged": 2e-05,
-   "colSumPrevious": 42.70108,
-   "colSumNew": 42.71243,
-   "colSumRelChange": 0.0002658
+   "colSumPrevious": 45.34928,
+   "colSumNew": 45.36507,
+   "colSumRelChange": 0.00034819
   },
   "batt_resid": {
-   "nDrivesChanged": 237,
-   "maxAbs": 0.00017,
+   "nDrivesChanged": 278,
+   "maxAbs": 0.00021,
    "medianAbsAmongChanged": 2e-05,
-   "colSumPrevious": 63.2892,
-   "colSumNew": 63.29692,
-   "colSumRelChange": 0.00012198
+   "colSumPrevious": 70.3825,
+   "colSumNew": 70.39244,
+   "colSumRelChange": 0.00014123
   },
   "batt_resid_modelg2b": {
-   "nDrivesChanged": 259,
-   "maxAbs": 0.00039,
+   "nDrivesChanged": 312,
+   "maxAbs": 0.00044,
    "medianAbsAmongChanged": 2e-05,
-   "colSumPrevious": 20.58803,
-   "colSumNew": 20.58462,
-   "colSumRelChange": 0.00016563
+   "colSumPrevious": 25.03331,
+   "colSumNew": 25.02751,
+   "colSumRelChange": 0.00023169
   }
  },
  "attribution": {
@@ -93,56 +93,56 @@
   ],
   "allWithinRecalibrationColumns": true,
   "hybridRunIdentityExact": true,
-  "nPrevious": 564,
+  "nPrevious": 646,
   "tolerance": {
    "maxAbs": 0.001,
    "colSumRelChange": 0.001
   },
   "driftColumns": {
    "g2t": {
-    "nDrivesChanged": 277,
-    "maxAbs": 0.00051,
-    "colSumRelChange": 2.545e-05
+    "nDrivesChanged": 348,
+    "maxAbs": 0.00059,
+    "colSumRelChange": 3.224e-05
    },
    "trac": {
-    "nDrivesChanged": 271,
-    "maxAbs": 0.00038,
-    "colSumRelChange": 3.98e-06
+    "nDrivesChanged": 342,
+    "maxAbs": 0.00045,
+    "colSumRelChange": 5.84e-06
    },
    "b2t": {
-    "nDrivesChanged": 257,
-    "maxAbs": 0.00017,
-    "colSumRelChange": 1.785e-05
+    "nDrivesChanged": 303,
+    "maxAbs": 0.00021,
+    "colSumRelChange": 2.092e-05
    },
    "g2b_model": {
-    "nDrivesChanged": 300,
-    "maxAbs": 0.00051,
-    "colSumRelChange": 3.442e-05
+    "nDrivesChanged": 380,
+    "maxAbs": 0.00058,
+    "colSumRelChange": 4.281e-05
    },
    "excess": {
-    "nDrivesChanged": 259,
-    "maxAbs": 0.00051,
-    "colSumRelChange": 0.0002658
+    "nDrivesChanged": 326,
+    "maxAbs": 0.00058,
+    "colSumRelChange": 0.00034819
    },
    "excess_engonly": {
-    "nDrivesChanged": 268,
-    "maxAbs": 0.00051,
-    "colSumRelChange": 0.00015435
+    "nDrivesChanged": 310,
+    "maxAbs": 0.00058,
+    "colSumRelChange": 0.0001909
    },
    "excess_ps": {
-    "nDrivesChanged": 259,
-    "maxAbs": 0.00051,
-    "colSumRelChange": 0.0002658
+    "nDrivesChanged": 326,
+    "maxAbs": 0.00058,
+    "colSumRelChange": 0.00034819
    },
    "batt_resid": {
-    "nDrivesChanged": 237,
-    "maxAbs": 0.00017,
-    "colSumRelChange": 0.00012198
+    "nDrivesChanged": 278,
+    "maxAbs": 0.00021,
+    "colSumRelChange": 0.00014123
    },
    "batt_resid_modelg2b": {
-    "nDrivesChanged": 259,
-    "maxAbs": 0.00039,
-    "colSumRelChange": 0.00016563
+    "nDrivesChanged": 312,
+    "maxAbs": 0.00044,
+    "colSumRelChange": 0.00023169
    }
   },
   "nDrivesChangedConvention": "at >1e-5 on 5-dp rounded values (descriptive only; the decision uses maxAbs and colSumRelChange)",

@@ -1,5 +1,11 @@
 {
- "lastFlags": [],
+ "lastFlags": [
+  "shoulder/speed: bands changed",
+  "cold/temperature: groups changed",
+  "cold/temperature: bands changed",
+  "cold/speed: groups changed",
+  "cold/speed: bands changed"
+ ],
  "state": {
   "all": {
    "speed": {
@@ -45,7 +51,6 @@
    "speed": {
     "available": true,
     "bands": [
-     "band 50-55",
      "band 55-60",
      "band 60-63",
      "band 63-66",
@@ -56,14 +61,13 @@
     "groups": [
      "10-20",
      "20-30",
-     "30-40"
+     "30-40",
+     "40-50"
     ]
    },
    "temperature": {
     "available": true,
     "bands": [
-     "band 50-55",
-     "band 55-60",
      "band 60-63",
      "band 63-66",
      "band 66-69",
@@ -73,7 +77,8 @@
     "groups": [
      "0\u201310\u00b0C",
      "10\u201320\u00b0C",
-     "20\u201330\u00b0C"
+     "20\u201330\u00b0C",
+     "30\u201340\u00b0C"
     ]
    }
   },
@@ -81,6 +86,7 @@
    "speed": {
     "available": true,
     "bands": [
+     "band 55-60",
      "band 60-63",
      "band 63-66",
      "band 66-69",

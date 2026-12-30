@@ -159,3 +159,16 @@ assert O7.load_acks(_t, "abc")[0] == {"a": {"F7": True}} and O7.load_acks(_t, "o
 assert RC.f2_criteria("thin", "thin", 10.28, False, False, "warm")["eligible"] is True and RC.f2_criteria("thin", "thin", 9.99, False, False, "warm")["eligible"] is False
 assert O7.decide("a", RC.f2_criteria("thin", "thin", 9.99, False, False, "warm")["eligible"], sh, {"shown": True, "signature": {}}, {})["autoHold"] is True
 print("test_m856_regen_compiled: OK")
+
+
+# M983: an escalation or automatic hold outlives the F2 flag
+import m856_o7 as _O7
+_esc = {"shown": False, "escalated": True, "autoHold": False}
+_auto = {"shown": False, "escalated": False, "autoHold": True}
+assert _O7.holds(_esc) and _O7.holds(_auto)
+assert not _O7.holds(None) and not _O7.holds({"shown": True, "autoHold": False}) and not _O7.holds({"shown": False, "autoHold": False, "escalated": False, "decision": "not in the Director ruling"})
+for _p in (_esc, _auto):
+    _d = _O7.persist(_p)
+    assert not _d["shown"] and (_d["escalated"], _d["autoHold"]) == (_p["escalated"], _p["autoHold"]) and _O7.holds(dict(_p, **_d))
+    assert not _O7.decide("k", True, {"k"}, dict(_p, **_d), {})["shown"]      # F2 returns: still held
+print("PASS M983 hold outlives F2")

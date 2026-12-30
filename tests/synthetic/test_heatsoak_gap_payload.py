@@ -34,7 +34,7 @@ def planted():
     comp = {"0-1": {"n": 60, "S": 50}, "6-12": {"n": 73, "S": 37}, "12-24": {"n": 76, "S": 40}, "24-": {"n": 25, "S": 12}}
     return {"masterMd5": M, "registeredMasterMd5": M, "m729GapsSha256": hp.GAP_TABLE_SHA, "seed": 42, "nBoot": 4000, "toolSha256": "t" * 64,
             "control_V0": {"status": "reproduced"}, "reconciliation": {"pairs": 706}, "unlogged_shares": {"S": 5, "D": 2, "U": 1, "X": 0},
-            "E1_composition_by_gap_bin": comp, "E2_retained_fraction_shift": {"primaryArrivalDay": bins},
+            "E1_composition_by_gap_bin": comp, "E2_retained_fraction_shift": {"primaryArrivalDay": bins, "sensitivityInitExcessAbove3C": bins},
             "E3_tau": {"A": tau(0.09), "B": tau(0.105, 0.015), "C": tau(0.107, 0.017), "C1": tau(0.108, 0.018)},
             "overall": "sensitive to unlogged driving (lower bound): a supported bin or tau is material under B and under C"}
 
@@ -86,7 +86,7 @@ assert blk["setLabels"]["A"] == "all pairs, registered corpus" and "published" n
 assert "not an article figure" in blk["status"] and "not re-run at every ingestion" in blk["status"]
 for k in ("estimated", "lower bound", "sensitivity", "no OBD record"):
     assert k in json.dumps(blk), k
-assert "cloud coverage" in blk["notes"]["setB"] and "M837_D2_blind_audit" in blk["notes"]["audit"] and "boundary result" in blk["notes"]["audit"]
+assert "cloud coverage" in blk["notes"]["setB"] and "M985_heatsoak_audit" in blk["notes"]["audit"] and "boundary result" in blk["notes"]["audit"]
 
 rule = [r for r in LG.RULES if r.rid == "M758-heatsoak-gap-wording"][0]
 for t in strings(blk):

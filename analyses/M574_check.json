@@ -1,145 +1,145 @@
 {
  "milestone": "M573",
  "spec": "analyses/M573_spec.md Rev 1",
- "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
- "masterRows": 878,
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "masterRows": 948,
  "analysisFrame": {
-  "n": 826,
-  "days": 159,
+  "n": 888,
+  "days": 172,
   "firstDate": "2026-05-15",
-  "lastDate": "2026-12-13",
+  "lastDate": "2026-12-28",
   "stepDate": "2026-10-01",
-  "windowMonths": 6.97
+  "windowMonths": 7.46
  },
  "item1_2_models": {
   "M0_linear_released": {
-   "est": 1.4626,
-   "se": 0.1667,
+   "est": 1.3972,
+   "se": 0.15,
    "ci95": [
-    1.1333,
-    1.7919
+    1.1011,
+    1.6932
    ],
-   "n": 826,
-   "G": 159,
-   "aic": 5432.21,
-   "r2": 0.2154,
-   "cv_rmse_day_blocked": 6.505,
+   "n": 888,
+   "G": 172,
+   "aic": 5823.83,
+   "r2": 0.2198,
+   "cv_rmse_day_blocked": 6.444,
    "formula": "y ~ months + T + I"
   },
   "M1_linear_soc": {
-   "est": 1.3378,
-   "se": 0.182,
+   "est": 1.2794,
+   "se": 0.1663,
    "ci95": [
-    0.9783,
-    1.6974
+    0.9511,
+    1.6077
    ],
-   "n": 826,
-   "G": 159,
-   "aic": 5413.42,
-   "r2": 0.2368,
-   "cv_rmse_day_blocked": 6.452,
+   "n": 888,
+   "G": 172,
+   "aic": 5804.35,
+   "r2": 0.2401,
+   "cv_rmse_day_blocked": 6.39,
    "formula": "y ~ months + T + I + soc + socr"
   },
   "M2_linear_soc_rest": {
-   "est": 1.089,
-   "se": 0.1545,
+   "est": 1.034,
+   "se": 0.1391,
    "ci95": [
-    0.7838,
-    1.3942
+    0.7594,
+    1.3086
    ],
-   "n": 826,
-   "G": 159,
-   "aic": 5400.44,
-   "r2": 0.2523,
-   "cv_rmse_day_blocked": 6.403,
+   "n": 888,
+   "G": 172,
+   "aic": 5787.97,
+   "r2": 0.2574,
+   "cv_rmse_day_blocked": 6.333,
    "formula": "y ~ months + T + I + soc + socr + lrest + first"
   },
   "M3_step": {
-   "est": 0.7848,
-   "se": 0.1977,
+   "est": 0.715,
+   "se": 0.1861,
    "ci95": [
-    0.3944,
-    1.1752
+    0.3477,
+    1.0823
    ],
-   "n": 826,
-   "G": 159,
-   "aic": 5416.4,
-   "r2": 0.2322,
-   "cv_rmse_day_blocked": 6.443,
+   "n": 888,
+   "G": 172,
+   "aic": 5806.11,
+   "r2": 0.2369,
+   "cv_rmse_day_blocked": 6.381,
    "step_term": {
-    "est": 3.2962,
-    "se": 0.7812,
+    "est": 3.42,
+    "se": 0.7688,
     "ci95": [
-     1.7532,
-     4.8392
+     1.9024,
+     4.9377
     ]
    },
    "formula": "y ~ months + step + T + I"
   },
   "M4_step_soc": {
-   "est": 0.7347,
-   "se": 0.1931,
+   "est": 0.6657,
+   "se": 0.1846,
    "ci95": [
-    0.3534,
-    1.1161
+    0.3013,
+    1.0301
    ],
-   "n": 826,
-   "G": 159,
-   "aic": 5400.76,
-   "r2": 0.2502,
-   "cv_rmse_day_blocked": 6.402,
+   "n": 888,
+   "G": 172,
+   "aic": 5789.74,
+   "r2": 0.2542,
+   "cv_rmse_day_blocked": 6.337,
    "step_term": {
-    "est": 2.971,
-    "se": 0.7796,
+    "est": 3.1173,
+    "se": 0.7665,
     "ci95": [
-     1.4313,
-     4.5107
+     1.6043,
+     4.6303
     ]
    },
    "formula": "y ~ months + step + T + I + soc + socr"
   },
   "M5_step_soc_rest": {
-   "est": 0.5495,
-   "se": 0.178,
+   "est": 0.4901,
+   "se": 0.1682,
    "ci95": [
-    0.1978,
-    0.9011
+    0.1582,
+    0.8221
    ],
-   "n": 826,
-   "G": 159,
-   "aic": 5390.08,
-   "r2": 0.2634,
-   "cv_rmse_day_blocked": 6.362,
+   "n": 888,
+   "G": 172,
+   "aic": 5776.14,
+   "r2": 0.2689,
+   "cv_rmse_day_blocked": 6.291,
    "step_term": {
-    "est": 2.7209,
-    "se": 0.7376,
+    "est": 2.8332,
+    "se": 0.7257,
     "ci95": [
-     1.264,
-     4.1778
+     1.4008,
+     4.2656
     ]
    },
    "formula": "y ~ months + step + T + I + soc + socr + lrest + first"
   },
   "M6_month_fixed_effects": {
-   "aic": 5361.65,
-   "r2": 0.2935,
-   "n": 826,
-   "cv_rmse_day_blocked": 6.279,
+   "aic": 5760.6,
+   "r2": 0.2864,
+   "n": 888,
+   "cv_rmse_day_blocked": 6.242,
    "formula": "y ~ T + I + soc + socr + month dummies (no linear months term)"
   },
   "changePointScan": {
    "best": [
     {
      "day": "2026-11-27",
-     "jump_mv": 6.39
+     "jump_mv": 4.68
     },
     {
      "day": "2026-11-26",
-     "jump_mv": 5.88
+     "jump_mv": 4.51
     },
     {
-     "day": "2026-11-25",
-     "jump_mv": 5.81
+     "day": "2026-11-21",
+     "jump_mv": 4.22
     }
    ],
    "note": "descriptive; residual of y ~ T + I + soc; not a tested date"
@@ -147,298 +147,322 @@
  },
  "item3_dependence": {
   "weekCluster_linear": {
-   "est": 1.3378,
-   "se": 0.2618,
+   "est": 1.2794,
+   "se": 0.2305,
    "ci95": [
-    0.8023,
-    1.8734
+    0.8098,
+    1.7489
    ],
-   "n": 826,
-   "G": 30,
-   "aic": 5413.42,
-   "r2": 0.2368
+   "n": 888,
+   "G": 33,
+   "aic": 5804.35,
+   "r2": 0.2401
   },
   "weekCluster_step": {
-   "est": 0.7347,
-   "se": 0.2886,
+   "est": 0.6657,
+   "se": 0.2703,
    "ci95": [
-    0.1446,
-    1.3249
+    0.1151,
+    1.2163
    ],
-   "n": 826,
-   "G": 30,
-   "aic": 5400.76,
-   "r2": 0.2502
+   "n": 888,
+   "G": 33,
+   "aic": 5789.74,
+   "r2": 0.2542
   },
   "weekBlockBootstrap_linear": {
    "ci95": [
-    0.8461,
-    1.9384
+    0.8847,
+    1.8348
    ],
-   "median": 1.3536,
+   "median": 1.2932,
    "pGt0": 1.0,
-   "nBlocks": 30,
+   "nBlocks": 33,
    "draws": 4000,
    "seed": 42
   },
   "weekBlockBootstrap_step": {
    "ci95": [
-    0.1682,
-    1.4684
+    0.1051,
+    1.3296
    ],
-   "median": 0.7294,
-   "pGt0": 0.996,
-   "nBlocks": 30,
+   "median": 0.6733,
+   "pGt0": 0.9885,
+   "nBlocks": 33,
    "draws": 4000,
    "seed": 42
   },
   "leaveOneWeekOut_linear": [
    {
     "weekDropped": "2026-20",
-    "est": 1.4627,
+    "est": 1.3771,
     "ci95": [
-     1.0723,
-     1.853
+     1.022,
+     1.7322
     ]
    },
    {
     "weekDropped": "2026-21",
-    "est": 1.3861,
+    "est": 1.3173,
     "ci95": [
-     1.0133,
-     1.759
+     0.9779,
+     1.6567
     ]
    },
    {
     "weekDropped": "2026-22",
-    "est": 1.3542,
+    "est": 1.2929,
     "ci95": [
-     0.9918,
-     1.7166
+     0.9623,
+     1.6235
     ]
    },
    {
     "weekDropped": "2026-23",
-    "est": 1.357,
+    "est": 1.2957,
     "ci95": [
-     0.9873,
-     1.7268
+     0.9589,
+     1.6324
     ]
    },
    {
     "weekDropped": "2026-24",
-    "est": 1.4159,
+    "est": 1.3466,
     "ci95": [
-     1.0347,
-     1.7971
+     1.0009,
+     1.6924
     ]
    },
    {
     "weekDropped": "2026-25",
-    "est": 1.3838,
+    "est": 1.3169,
     "ci95": [
-     0.9938,
-     1.7739
+     0.9649,
+     1.6689
     ]
    },
    {
     "weekDropped": "2026-26",
-    "est": 1.3565,
+    "est": 1.293,
     "ci95": [
-     0.9863,
-     1.7266
+     0.9569,
+     1.6291
     ]
    },
    {
     "weekDropped": "2026-27",
-    "est": 1.3343,
+    "est": 1.2747,
     "ci95": [
-     0.9675,
-     1.7012
+     0.9404,
+     1.6089
     ]
    },
    {
     "weekDropped": "2026-28",
-    "est": 1.3376,
+    "est": 1.2788,
     "ci95": [
-     0.9724,
-     1.7028
+     0.9456,
+     1.6121
     ]
    },
    {
     "weekDropped": "2026-29",
-    "est": 1.3536,
+    "est": 1.2909,
     "ci95": [
-     0.982,
-     1.7251
+     0.953,
+     1.6288
     ]
    },
    {
     "weekDropped": "2026-30",
-    "est": 1.3451,
+    "est": 1.2887,
     "ci95": [
-     0.9652,
-     1.7249
+     0.9426,
+     1.6348
     ]
    },
    {
     "weekDropped": "2026-31",
-    "est": 1.3322,
+    "est": 1.274,
     "ci95": [
-     0.971,
-     1.6933
+     0.9443,
+     1.6038
     ]
    },
    {
     "weekDropped": "2026-32",
-    "est": 1.3142,
+    "est": 1.2556,
     "ci95": [
-     0.9599,
-     1.6685
+     0.9315,
+     1.5796
     ]
    },
    {
     "weekDropped": "2026-33",
-    "est": 1.3185,
+    "est": 1.261,
     "ci95": [
-     0.9558,
-     1.6812
+     0.9292,
+     1.5928
     ]
    },
    {
     "weekDropped": "2026-34",
-    "est": 1.3364,
+    "est": 1.272,
     "ci95": [
-     0.9784,
-     1.6944
+     0.9444,
+     1.5996
     ]
    },
    {
     "weekDropped": "2026-35",
-    "est": 1.3088,
+    "est": 1.2507,
     "ci95": [
-     0.9531,
-     1.6645
+     0.9246,
+     1.5769
     ]
    },
    {
     "weekDropped": "2026-36",
-    "est": 1.3511,
+    "est": 1.2881,
     "ci95": [
-     0.9917,
-     1.7105
+     0.9596,
+     1.6167
     ]
    },
    {
     "weekDropped": "2026-37",
-    "est": 1.3387,
+    "est": 1.2757,
     "ci95": [
-     0.9772,
-     1.7002
+     0.9446,
+     1.6068
     ]
    },
    {
     "weekDropped": "2026-38",
-    "est": 1.3532,
+    "est": 1.2899,
     "ci95": [
-     0.9863,
-     1.7201
+     0.9539,
+     1.626
     ]
    },
    {
     "weekDropped": "2026-39",
-    "est": 1.2885,
+    "est": 1.2312,
     "ci95": [
-     0.9297,
-     1.6474
+     0.9013,
+     1.561
     ]
    },
    {
     "weekDropped": "2026-40",
-    "est": 1.3708,
+    "est": 1.306,
     "ci95": [
-     1.0057,
-     1.7358
+     0.9728,
+     1.6393
     ]
    },
    {
     "weekDropped": "2026-41",
-    "est": 1.355,
+    "est": 1.2866,
     "ci95": [
-     0.9675,
-     1.7426
+     0.9349,
+     1.6383
     ]
    },
    {
     "weekDropped": "2026-42",
-    "est": 1.3158,
+    "est": 1.2565,
     "ci95": [
-     0.9405,
-     1.6911
+     0.9165,
+     1.5966
     ]
    },
    {
     "weekDropped": "2026-44",
-    "est": 1.2934,
+    "est": 1.244,
     "ci95": [
-     0.941,
-     1.6458
+     0.9209,
+     1.5671
     ]
    },
    {
     "weekDropped": "2026-45",
-    "est": 1.3526,
+    "est": 1.2867,
     "ci95": [
-     0.9783,
-     1.7269
+     0.9473,
+     1.6261
     ]
    },
    {
     "weekDropped": "2026-46",
-    "est": 1.3429,
+    "est": 1.2738,
     "ci95": [
-     0.9721,
-     1.7137
+     0.9363,
+     1.6113
     ]
    },
    {
     "weekDropped": "2026-47",
-    "est": 1.3387,
+    "est": 1.2676,
     "ci95": [
-     0.9766,
-     1.7008
+     0.9377,
+     1.5975
     ]
    },
    {
     "weekDropped": "2026-48",
-    "est": 1.1577,
+    "est": 1.1516,
     "ci95": [
-     0.8327,
-     1.4827
+     0.8393,
+     1.4639
     ]
    },
    {
     "weekDropped": "2026-49",
-    "est": 1.376,
+    "est": 1.3425,
     "ci95": [
-     1.0149,
-     1.737
+     1.0399,
+     1.6452
     ]
    },
    {
     "weekDropped": "2026-50",
-    "est": 1.2229,
+    "est": 1.1751,
     "ci95": [
-     0.8652,
-     1.5807
+     0.8535,
+     1.4968
+    ]
+   },
+   {
+    "weekDropped": "2026-51",
+    "est": 1.2566,
+    "ci95": [
+     0.9302,
+     1.583
+    ]
+   },
+   {
+    "weekDropped": "2026-52",
+    "est": 1.3521,
+    "ci95": [
+     0.9955,
+     1.7086
+    ]
+   },
+   {
+    "weekDropped": "2026-53",
+    "est": 1.2818,
+    "ci95": [
+     0.9512,
+     1.6125
     ]
    }
   ],
   "leaveOneWeekOut_range": [
-   1.1577,
-   1.4627
+   1.1516,
+   1.3771
   ],
-  "dayMeanResidualAutocorrLag1": 0.538
+  "dayMeanResidualAutocorrLag1": 0.423
  },
  "item4_matched": {
   "definition": "late (2026-10-10..2026-10-17) minus September, coarsened-exact matched on pack-T class (5), peak-I class (5), SOC class (4), distance class (3); weights = late drives per cell",
@@ -458,19 +482,19 @@
  },
  "item5_cadence": {
   "stepTermWithRegime": {
-   "est": 3.3007,
-   "se": 0.8555,
+   "est": 3.4517,
+   "se": 0.8454,
    "ci95": [
-    1.6111,
-    4.9903
+    1.783,
+    5.1204
    ]
   },
   "regimeTermWithStep": {
-   "est": 0.9258,
-   "se": 0.6378,
+   "est": 0.9381,
+   "se": 0.6353,
    "ci95": [
-    -0.3338,
-    2.1855
+    -0.3159,
+    2.192
    ]
   },
   "byPeriod": {
@@ -505,30 +529,30 @@
     "medianPeriod_s": 0.869
    },
    "Oct10-17": {
-    "n": 319,
-    "slowShare": 0.11,
+    "n": 389,
+    "slowShare": 0.09,
     "medianPeriod_s": 0.948
    }
   },
   "slopeWithoutRegime": {
-   "est": 1.3378,
+   "est": 1.2794,
    "ci95": [
-    0.9783,
-    1.6974
+    0.9511,
+    1.6077
    ]
   },
   "slopeWithRegime": {
-   "est": 1.3834,
+   "est": 1.321,
    "ci95": [
-    0.9759,
-    1.7909
+    0.9428,
+    1.6991
    ]
   },
   "slopeWithRegimeAndStep": {
-   "est": 0.8165,
+   "est": 0.7479,
    "ci95": [
-    0.4277,
-    1.2053
+    0.3775,
+    1.1183
    ]
   },
   "regimeRule": "slow: I_sample_period_s >= 1.10 s (M379a, amended M578, 1.10 s)"
@@ -646,23 +670,23 @@
   "stepDate": "2026-10-01",
   "minDrives": 10,
   "minDays": 5,
-  "nDrivesAfterCutoff": 250,
-  "nDaysAfterCutoff": 42,
+  "nDrivesAfterCutoff": 312,
+  "nDaysAfterCutoff": 55,
   "status": "evaluated",
-  "meanResidualMv": 8.129,
+  "meanResidualMv": 7.801,
   "meanResidualCi95": [
-   6.381,
-   9.877
+   6.346,
+   9.255
   ],
   "postStepSlope": {
-   "est": 3.679,
-   "se": 0.5316,
+   "est": 2.1802,
+   "se": 0.4807,
    "ci95": [
-    2.6148,
-    4.7431
+    1.2218,
+    3.1386
    ],
-   "n": 359,
-   "G": 59
+   "n": 421,
+   "G": 72
   },
   "outcome": "continued rise",
   "preStepModel": {
@@ -677,20 +701,20 @@
    "nFitDrives": 467
   },
   "preStepFitHash": "e62ccc8da486057ca958020dc8d47f5270d044d4d4fe2e725eeb3d0b5e06c15f",
-  "nBelowPreStepTmin": 119,
+  "nBelowPreStepTmin": 152,
   "nAbovePreStepTmax": 0,
   "inRangeSensitivity": {
-   "n": 131,
-   "days": 33,
+   "n": 160,
+   "days": 42,
    "meetsSupportFloor": true,
    "label": "post hoc sensitivity",
-   "meanResidualMv": 7.649,
+   "meanResidualMv": 7.466,
    "meanResidualCi95": [
-    6.16,
-    9.137
+    6.194,
+    8.737
    ]
   },
-  "evaluationNumber": 8,
+  "evaluationNumber": 9,
   "terminalEvaluation": {
    "frozen": true,
    "rule": "terminal = first calendar day D after the cutoff 2026-10-17 with >= 20 in-range drives on >= 10 distinct in-range days (in-range = within the pre-step fit temperature range); fallback: the drives dated <= 2027-01-31; later looks are descriptive",
@@ -736,5 +760,5 @@
   },
   "lookLabel": "after the terminal evaluation; descriptive"
  },
- "masterMd5After": "9a77e3e105f98f5d389be104f2c580a1"
+ "masterMd5After": "9d43013775f03224b12ac0d00da2d116"
 }

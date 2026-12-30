@@ -280,6 +280,18 @@
    ]
   },
   {
+   "id": "fuel_channel_map",
+   "title": "M983: which fuel-rate column the closure reads, for every master drive (tools/m908_fuel_channel_check.py, read-only on raw/); buffer_power_band and cold_channel_family read this map and stop on a drive it does not list",
+   "cmd": [
+    "python3",
+    "tools/m908_fuel_channel_check.py"
+   ],
+   "verified": true,
+   "outputs": [
+    "analyses/M908_fuel_channel_map.json"
+   ]
+  },
+  {
    "id": "fuel_contract_build",
    "title": "M334 fuel contract (coverage from raw headers/values, fuel_recon_master.csv, constants) before post_steps injects it",
    "cmd": [

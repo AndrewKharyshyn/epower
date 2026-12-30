@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 KYIV = ZoneInfo("Europe/Kyiv")
-PINNED_MD5 = "91c147b1d7c31ab572375fdcc2f12bdc"   # M930a: re-registered on the post-M919 master (was 68d11898 at M909)
+PINNED_MD5 = "9d43013775f03224b12ac0d00da2d116"   # M985: re-registered on the post-M983 master (was 91c147b1 at M930a)
 MAX_KMH = 180.0
 PRIMARY = {"pad": 45.0, "shift": 0.0, "near": 25.0, "floor": 2.0, "gap": 35.0}
 GRID = {"pad": (30.0, 45.0, 60.0), "shift": (-16.0, 0.0, 16.0), "near": (20.0, 25.0), "floor": (0.0, 2.0), "gap": (25.0, 35.0, 45.0)}

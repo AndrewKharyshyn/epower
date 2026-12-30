@@ -389,7 +389,7 @@ RULES = [
     Rule("M522-band-occupancy", "regex", "M522/Director: the 300-1400 rpm band share is bound to the payload (low-occupancy, descriptive, no interval); never near-empty, a rev-through, or a literal share of engine-on time; time spent inside the band is not analysed",
          rx=r"\bnear empty\b|\brev through\b|(?<!\d )\b4 of engine on time\b"),
     Rule("M523-historical-rpm-literals", "regex", "M523/Director: the M205/M218 literals (2000.30 rpm, 1500 and 1589, 45/55) are historical re-derivations at 5 rpm resolution and carry the qualifier not recomputed on the current corpus in the same passage; the motored share is bound to the payload hours (no hand-typed 2.5 %); the cross-check says logged, not raw, field telemetry",
-         rx=r"\bonly\b 2 5 of the boost classified population\b|\bfrom\b raw field telemetry\b|\b(?:1500 and 1589|45 55)\b(?!.{0,420}\bnot recomputed on the current corpus\b)",
+         rx=r"\bonly\b 2 5 of the boost classified population\b|\bfrom\b raw field telemetry\b|\b(?:1500 and 1589|(?<!n )45 55(?! \d\b))\b(?!.{0,420}\bnot recomputed on the current corpus\b)",
          scope=("dom", "jsx", "config")),
     Rule("M524-timebase-x-lines", "regex", "M524/Director: the engine-state occupancy chart is a share of RPM-supported 1 Hz time (off = rpm < 400), not of engine-on time; the simultaneity table is generator-active time (reconstructed generator power above zero), not rpm engine-on time",
          rx=r"\bengine rpm band occupancy of engine on time\b|\bof pooled engine time\b|\bpooled agrees with the rpm distribution\b"),
@@ -538,7 +538,8 @@ RULES = [
     Rule("M625-scope-months", "regex", "M625/self-audit W1-04: the analysis-scope month list is derived from the analysed drives (tools/scope_label.py); the typed 'May-October' (data now run to November) is stale",
          rx=r"may october(?! \d{4})"),
     Rule("M625-scope-ambient", "regex", "M625/self-audit W1-04: the typed ambient ranges 'ambient 3-38 C' and 'ambient 3-5 C' are stale (the driver-recorded start ambient reaches below 0 C); the range is derived from the analysed drives",
-         rx=r"ambient 3 38 c|ambient 3 5 c"),
+         # M983: the second range is matched only after "days" (the typed cold-cohort scope label), so a session-ledger day whose start ambients really were 3 to 5 C is not a hit
+         rx=r"ambient 3 38 c|days ambient 3 5 c"),
     Rule("M627-possible-power-wording", "regex", "M627/M626 spec Rev 1 (self-audit W1-10): the BMS possible power is a LOGGED limit the BMS reports (both the (hp) and the (kW) columns), not a 'hard constant OEM ceiling', not 'more authoritative' and not a 'genuinely informative' direction; Output is not constant and both directions sit at 63.75 kW most of the time",
          rx=r"output discharge possible power turned out to be a hard constant|hard constant not a dynamic envelope|hard constant across every covered file|genuinely informative direction|more authoritative than the m14|third raw logging pid configuration onward"),
     Rule("M629-urban-cold-rows", "regex", "M629/self-audit W1-05: Cold HAS urban trips of 3 km or longer (payload comparisonCube.urbanContrast.bands: 3-10 km 9 drives on 4 days, 10 km and longer 5 drives on 4 days, thin, no interval); the former sentence said it had none; the rows shown are generated from the payload bands",
@@ -1120,3 +1121,6 @@ def scan_compiled_leaks(A, dom_texts, min_len=30):
     """Scope-leak check: a compiled caption (identified by its PAYLOAD source: a string value under a compiled key of at least min_len characters) that violates the scoped rule fails wherever it renders."""
     caps = [s for s in set(compiled_payload_strings(A)) if len(s) >= min_len and M856_SCOPED.hits(s)]
     return [(k, c[:60]) for k, t in dom_texts.items() for c in caps if norm(c) in norm(t)]
+
+RULES.append(Rule("M983-scenario-checks-failed", "regex", "M983 (Director): the typed sentence that both cold checks failed is stale (the month-blocked hold-out passes, and on this corpus the in-sample check does too); neither pass is credited",
+                  rx=r"consistency check and the month blocked hold out failed"))

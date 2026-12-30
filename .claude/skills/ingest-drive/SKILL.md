@@ -31,6 +31,14 @@ Preconditions: new CSVs are in `raw/` (do not modify existing files). Run every 
    (the session's file-display tool, `SendUserFile` with `display: "render"` where available) with a one-line list of what changed, and commit + push it to GitHub with its sources.
 9. Pull request and merge (CLAUDE.md, Version control): push the milestone branch, open the PR yourself, wait for every CI check including `release-gate` to be green on the PR head, merge with a merge commit (`expectedHeadSha`), tag `M###` on the merged `main`, then `git fetch origin main && git checkout -B <branch> origin/main`. Never merge on red or pending CI.
 
+## A failed value or gate: resume from the failure point (standing, owner 2026-12-29, M983)
+
+1. Diagnose the reason from the stage log, fix it, and trace what references the value or file.
+2. Before restarting, check where the checkpoint chain would resume (`tools/ingest_checkpoint.py`: each stage key chains the previous one). Prefer a fix in a stage at or after the failure.
+3. If the chain would fall back further than the fix really affects, prove it: recompute the keys with the previous file content, which must reproduce every stored key; show the edited content cannot change those stages' outputs; then write the new keys, keep a copy of the old `entry.json` files outside the repository, and record the re-key in the CHANGELOG. Gates from the failure point on always run.
+4. A full rerun only when an earlier stage's output really changes; say so, with the reason, before starting it.
+Known trap: any edit of `analyses/leaf_guard_rules.json` changes the `ingest_core` key. Edits under `_artifactStamps` cannot change its output (`carry_lost_leaves` skips that section).
+
 ## What changes at the first ingestion after the audit follow-up (M496-M507)
 - Caches: the raw-frame cache (`raw_cache/`), `regen_cache/` and the three per-drive sidecars are keyed by the code that builds them (M498); the first run rebuilds them once (about 70 s for the frames, more for `regen_v2`); this is expected, not a failure.
 - Stage `urban_contrast_balance` (M504) exits 3 when the overall verdict of the Warm-vs-Shoulder balance block changes: report it to Andrii, dispatch `research-director` with the JSON brief, and rerun with `--ack-verdict-change` only after that ruling. The same stage-level rule applies to any stage that prints ESCALATE.

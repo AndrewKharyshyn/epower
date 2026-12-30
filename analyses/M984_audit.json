@@ -1,0 +1,73 @@
+{
+ "milestone": "M984",
+ "role": "analytical-auditor (blind, G5)",
+ "rounds": 2,
+ "round1": {
+  "agrees": false,
+  "reason": "eligibility rules not fully given (auditor required all five predictors)",
+  "startAtRisk": 597996,
+  "startEvents": 7938,
+  "stopAtRisk": 494535,
+  "stopEvents": 7729
+ },
+ "round2": {
+  "agrees": true,
+  "note": "rules given in words after the round-1 mismatch; author code unread",
+  "drives": 948,
+  "days": 178,
+  "startAtRisk": 615258,
+  "startEvents": 8067,
+  "stopAtRisk": 504240,
+  "stopEvents": 7867,
+  "pooledP50PackTempC": {
+   "start": 29.75,
+   "stop": 33.0
+  },
+  "allFivePredictorsPresent_auditorDefinitions": {
+   "start": [
+    597552,
+    7914
+   ],
+   "stop": [
+    494607,
+    7710
+   ],
+   "drives": 938,
+   "days": 175
+  }
+ },
+ "openPoints": [
+  "reported n is eligibility n; fitted (complete-case) n is smaller and must not be implied to be the same",
+  "paired day bootstrap of PR-AUC differences; fold-local knots; speed source confounded with date"
+ ],
+ "G5b": {
+  "role": "analytical-auditor (blind to code)",
+  "rounds": 2,
+  "draws": 4000,
+  "round1": "statuses and stop side reproduced; start 10-40 D about double (0.19 vs 0.09) and counts +1/+2: model form and features were not defined in the written spec",
+  "round2": "definitions supplied in words (not blind to claimed values): every D, bound, count and candidate reproduced (abs diff <= 0.00001)",
+  "start_10_40": {
+   "D": 0.09154,
+   "ci95": [
+    0.00476,
+    0.26271
+   ],
+   "basicLower": -0.07963,
+   "status": "indistinct"
+  },
+  "stop_20_28": {
+   "D": 0.52053,
+   "ci95": [
+    0.40991,
+    0.64744
+   ],
+   "basicLower": 0.39361,
+   "status": "distinct"
+  },
+  "limits": [
+   "D is conditional on the model specification (round-1 model-form variants: start 0.001-0.253, stop 0.121-0.610; stop can fall below log 1.25)",
+   "no temperature x SoC or speed term, so the contrast is constant over cells and the RMS weights do not change D",
+   "same seed construction, so the bootstrap match confirms the computation, not independent Monte-Carlo error"
+  ]
+ }
+}

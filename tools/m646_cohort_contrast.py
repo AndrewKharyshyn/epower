@@ -162,6 +162,15 @@ def contrast(f, c, mk, w2, col="strat2", w=None, strata=None):
     if base.get("estimable"):
         base["relativeToWarm"] = round(base["estimate"] / ref_w, 4) if ref_w else None
     exploratory = bool(any(e is None or e < EFF_DAYS_MIN for e in eff.values()))
+    # M983 (Director ruling analyses/M983_director_ruling.json, stricter than R3): Cold also stays exploratory while its non-urban cell alone has fewer than 10 effective days
+    extra = {}
+    if c == "cold" and col == "strat2" and "non-urban" in w.index:
+        nu = f[(f["cohort"] == c) & (f[col] == "non-urban")]
+        ne = round(effective_n(nu.groupby("date")["distance_km"].sum().values), 2) if len(nu) else 0.0
+        extra["nonUrbanEffectiveDays"] = ne
+        if ne < EFF_DAYS_MIN:
+            exploratory = True
+            extra["exploratoryReason"] = "the Cold non-urban cell has %d drives on %d days (%.1f effective days), below the 10 effective days a verdict needs" % (cells[c]["non-urban"]["nDrives"], cells[c]["non-urban"]["nDays"], ne)
     if not exploratory:
         for name in ("raw", "adjusted"):
             e = res[name]
@@ -176,7 +185,7 @@ def contrast(f, c, mk, w2, col="strat2", w=None, strata=None):
     return {"contrast": c + " minus warm", "support": sup, "effectiveDays": eff, "calendarWindows": window, "cells": cells, "exploratory": exploratory,
             "exploratoryRule": "fewer than %d effective days in a cohort (1 / sum of squared day km shares): point and interval shown, no verdict wording" % EFF_DAYS_MIN,
             "heavyStrata": heavy, "excludedWeightShare": excluded_share, "weights": {s: round(float(w[s]), 4) for s in w.index}, "raw": res["raw"], "adjusted": res["adjusted"],
-            "routeMixDisagreement": disagree}
+            "routeMixDisagreement": disagree, **extra}
 
 
 def point_only(f, c, mk, w, strata_col="strat2"):

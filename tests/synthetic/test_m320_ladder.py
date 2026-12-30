@@ -74,4 +74,16 @@ e = eta_.reshape(nc, 2, L.NC)[0]
 D = L.rms_contrast(e[0], e[1], np.full(L.NC, 100), np.full(L.NC, 100))
 assert abs(D - b * 20.0) < 0.15, (D, b * 20.0)                                         # analytic 1.2
 assert L.rms_contrast(e[0], e[0], np.full(L.NC, 100), np.full(L.NC, 100)) == 0.0
+# M984 (Director ruling): a refused P5 candidate replaces the "not established" sentence, since the low-high contrast never ran
+_prim = {"status": "distinct", "D": 0.52053, "ci95Pct": [0.40991, 0.64744]}
+_blk = {"statement": "pack-temperature effect not established at this resolution",
+        "candidates": [{"name": "P5", "value": 7.5, "snapped": 7.5, "dayWeightedSnapped": 7.5, "nEvents": 98, "nDays": 30, "admissible": False},
+                       {"name": "P95", "value": 40.0, "snapped": 40.0, "dayWeightedSnapped": 40.0, "nEvents": 500, "nDays": 40, "admissible": True}],
+        "pairs": [{"a": 20.0, "b": 28.0, "primary": _prim}], "levels": [{"name": "P50", "value": 32.5, "nDays": 87}],
+        "fewDaysFlag": {}, "linearTailAboveC": 41.25, "linearTailBelowC": 7.5}
+_s = L.annotate_block(_blk)["statement"]
+assert "not established" not in _s and "was not tested" in _s and "98 events, 100 required; 30 event days" in _s, _s
+assert "20 vs 28 C pair differs (D 0.52 [0.41, 0.65]" in _s, _s
+_blk["candidates"][0]["admissible"], _blk["statement"] = True, "pack-temperature effect not established at this resolution"
+assert L.annotate_block(_blk)["statement"] == "pack-temperature effect not established at this resolution"
 print("M320 ladder tests OK; synthetic D =", round(D, 3), "vs analytic", b * 20.0)

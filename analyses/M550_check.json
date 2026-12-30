@@ -2,18 +2,18 @@
  "milestone": "M550",
  "mode": "--splice",
  "stats": {
-  "cacheHits": 878,
+  "cacheHits": 948,
   "extracted": 0,
   "noRaw": 0,
   "notOk": 14
  },
  "knownAnswer": {
   "n": {
-   "peakKw": 864,
-   "peakI": 864,
-   "t1PeakI": 585,
-   "t1PeakIFallbackSkipped": 241,
-   "peakDis": 864
+   "peakKw": 934,
+   "peakI": 934,
+   "t1PeakI": 623,
+   "t1PeakIFallbackSkipped": 268,
+   "peakDis": 934
   },
   "misses": {
    "peakKw": 0,
@@ -31,75 +31,75 @@
  "extractorSourceHash": "c20db1cb44d3b344",
  "summary": {
   "population": {
-   "akPlotted": 826,
-   "withExtraction": 826,
+   "akPlotted": 891,
+   "withExtraction": 891,
    "canonicalClean": null
   },
   "classKw": {
-   "cotimed": 334,
-   "nearby": 248,
-   "late": 244,
+   "cotimed": 339,
+   "nearby": 281,
+   "late": 271,
    "none": 0
   },
   "classI": {
-   "cotimed": 342,
-   "nearby": 243,
+   "cotimed": 346,
+   "nearby": 277,
    "late": 0,
-   "none": 241
+   "none": 268
   },
-  "nViewA": 826,
-  "nViewKw": 826,
-  "nViewKwWithin3s": 582,
+  "nViewA": 891,
+  "nViewKw": 891,
+  "nViewKwWithin3s": 620,
   "ageAbsKwS": {
-   "p50": 1.637,
-   "p90": 4.983,
-   "p99": 7.127
+   "p50": 1.728,
+   "p90": 4.831,
+   "p99": 7.113
   },
   "ageAbsIS": {
-   "p50": 1.607,
-   "p90": 4.843,
-   "p99": 7.127
+   "p50": 1.651,
+   "p90": 4.745,
+   "p99": 7.113
   },
   "vAgeKwS": {
-   "p50": -0.123,
+   "p50": -0.124,
    "p90": -0.061,
    "p99": -0.048
   },
   "gapS": {
    "p50": 0.0,
-   "p90": 0.951,
-   "p99": 413.79
+   "p90": 1.1,
+   "p99": 358.91
   },
-  "nGapOver3s": 66,
+  "nGapOver3s": 73,
   "noneShareByCadence": {
    "fast": {
-    "n": 406,
+    "n": 470,
     "noneShareKw": 0.0,
     "tiersKw": {
-     "cotimed": 90,
-     "nearby": 196,
-     "late": 120,
+     "cotimed": 95,
+     "nearby": 228,
+     "late": 147,
      "none": 0
     },
     "tiersI": {
-     "cotimed": 96,
-     "nearby": 190,
+     "cotimed": 100,
+     "nearby": 223,
      "late": 0,
-     "none": 120
+     "none": 147
     }
    },
    "slow": {
-    "n": 420,
+    "n": 421,
     "noneShareKw": 0.0,
     "tiersKw": {
      "cotimed": 244,
-     "nearby": 52,
+     "nearby": 53,
      "late": 124,
      "none": 0
     },
     "tiersI": {
      "cotimed": 246,
-     "nearby": 53,
+     "nearby": 54,
      "late": 0,
      "none": 121
     }
@@ -112,82 +112,82 @@
     0.0,
     0.0
    ],
-   "nDrives": 568,
-   "nDays": 156
+   "nDrives": 604,
+   "nDays": 169
   },
   "absDt1": {
    "p50": 0.0,
    "p90": 0.0,
-   "p99": 2.0
+   "p99": 1.97
   },
   "sensitivityTolerance": {
    "lateTier": {
-    "n": 244,
+    "n": 271,
     "bounds": "3 s < |age| <= 10 s",
     "absDt1VsPeakI": {
      "p50": 0.0,
-     "p90": 1.4,
+     "p90": 1.2,
      "p99": 2.0
     },
-    "nWithBothValues": 17,
+    "nWithBothValues": 19,
     "absAgeS": {
-     "p50": 4.306,
-     "p90": 6.518
+     "p50": 4.2,
+     "p90": 6.5
     }
    },
    "beyond10s": 0
   },
   "nTies": 0,
   "nChannel": {
-   "reg": 156,
-   "egc": 639,
-   "dual": 31
+   "reg": 174,
+   "egc": 679,
+   "dual": 38
   },
-  "globalMinIdDiagnosticDiffers": 5,
+  "globalMinIdDiagnosticDiffers": 7,
   "dischargePeak": {
    "tiersDis": {
-    "cotimed": 351,
-    "nearby": 269,
-    "late": 206,
+    "cotimed": 366,
+    "nearby": 298,
+    "late": 227,
     "none": 0
    },
    "tiersDisByCadence": {
     "fast": {
-     "cotimed": 105,
-     "nearby": 208,
-     "late": 93,
+     "cotimed": 120,
+     "nearby": 237,
+     "late": 113,
      "none": 0
     },
     "slow": {
      "cotimed": 246,
      "nearby": 61,
-     "late": 113,
+     "late": 114,
      "none": 0
     }
    }
   },
   "tiersAC": {
-   "cotimed": 342,
-   "nearby": 243,
-   "late": 241,
+   "cotimed": 346,
+   "nearby": 277,
+   "late": 268,
    "none": 0
   },
   "tiersACByCadence": {
    "fast": {
-    "n": 406,
+    "n": 470,
     "tiersAC": {
-     "cotimed": 96,
-     "nearby": 190,
-     "late": 120,
+     "cotimed": 100,
+     "nearby": 223,
+     "late": 147,
      "none": 0
     },
     "noneShareAC": 0.0
    },
    "slow": {
-    "n": 420,
+    "n": 421,
     "tiersAC": {
      "cotimed": 246,
-     "nearby": 53,
+     "nearby": 54,
      "late": 121,
      "none": 0
     },
@@ -198,17 +198,17 @@
   "noneShareAC": 0.0,
   "acVsLegacy": {
    "movedFallbackDrives": {
-    "n": 241,
-    "nDays": 86,
+    "n": 268,
+    "nDays": 96,
     "signedMedian": -1.0,
     "absMedian": 1.0,
     "absP90": 4.0,
-    "nMoved": 198,
+    "nMoved": 215,
     "maxSigned": 0.0
    },
    "movedNonFallbackDrives": {
-    "n": 585,
-    "nDays": 158,
+    "n": 623,
+    "nDays": 171,
     "signedMedian": 0.0,
     "absMedian": 0.0,
     "absP90": 0.0,
@@ -218,18 +218,18 @@
    "coldZoneAndPeak": {
     "coldBelowC": 20,
     "legacy": {
-     "nPoints": 826,
-     "nCold": 273,
+     "nPoints": 891,
+     "nCold": 326,
      "minT": -6.0
     },
     "within3s": {
-     "nPoints": 585,
-     "nCold": 173,
+     "nPoints": 623,
+     "nCold": 202,
      "minT": -6.0
     },
     "late": {
-     "nPoints": 241,
-     "nCold": 116
+     "nPoints": 268,
+     "nCold": 141
     },
     "highestCratePeak": {
      "cRate": 42.6,
@@ -239,18 +239,18 @@
      "ageS": 0.169
     },
     "likeForLike": {
-     "n": 826,
-     "legacyNCold": 273,
-     "tierRuleNCold": 289,
+     "n": 891,
+     "legacyNCold": 326,
+     "tierRuleNCold": 343,
      "byCadence": {
       "fast": {
-       "n": 406,
-       "legacyNCold": 209,
-       "within3sNCold": 140,
-       "lateNCold": 80
+       "n": 470,
+       "legacyNCold": 262,
+       "within3sNCold": 169,
+       "lateNCold": 105
       },
       "slow": {
-       "n": 420,
+       "n": 421,
        "legacyNCold": 64,
        "within3sNCold": 33,
        "lateNCold": 36
@@ -263,8 +263,8 @@
    "note": "signed move = new x minus legacy x (T1_at_peak_Crate, the drive-maximum T1 for fallback drives)"
   }
  },
- "nKwViewX": 826,
- "nAcViewX": 826,
+ "nKwViewX": 891,
+ "nAcViewX": 891,
  "acConsistencyMisses": [],
- "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db"
+ "rawListSha256": "12a25c5a35d26735232354539a8971e6d2ff387748ff4e27a5b2827bf45fe002"
 }

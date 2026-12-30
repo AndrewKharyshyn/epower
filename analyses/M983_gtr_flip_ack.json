@@ -1,0 +1,49 @@
+{
+ "ruling": "analyses/M983_director_ruling.json",
+ "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "sensitivityAxesSha256": "555030bd1f4816ead236828f570e846f597a8eb320e3a1026fba63212af61b57",
+ "acknowledged": [
+  {
+   "axis": "BASE (central)",
+   "fgen": 0.538
+  },
+  {
+   "axis": "BSFC optimistic (-6%)",
+   "fgen": 0.556
+  },
+  {
+   "axis": "BSFC conservative (+9%)",
+   "fgen": 0.507
+  },
+  {
+   "axis": "η_gen low (0.90)",
+   "fgen": 0.518
+  },
+  {
+   "axis": "η_gen high (0.97)",
+   "fgen": 0.545
+  },
+  {
+   "axis": "P_aux low (0.2kW)",
+   "fgen": 0.528
+  },
+  {
+   "axis": "P_aux high (1.2kW)",
+   "fgen": 0.558
+  },
+  {
+   "axis": "cold penalty OFF",
+   "fgen": 0.557
+  },
+  {
+   "axis": "cold penalty heavy (×1.45)",
+   "fgen": 0.528
+  },
+  {
+   "axis": "OPT band wide (1750-2250)",
+   "fgen": 0.538
+  }
+ ],
+ "ownerDecision": "none: no Andrii approval implied or required",
+ "note": "written by script from the discovery-pass stop record (same master MD5); the stage refuses it if the axes hash differs"
+}

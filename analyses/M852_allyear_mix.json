@@ -134,14 +134,14 @@
    "supported": true
   },
   "12": {
-   "drives": 85,
-   "days": 14,
-   "km": 409.3,
-   "effectiveDays": 4.24,
+   "drives": 155,
+   "days": 27,
+   "km": 1526.9,
+   "effectiveDays": 5.36,
    "years": [
     2026
    ],
-   "supported": false
+   "supported": true
   }
  },
  "months": {
@@ -276,35 +276,58 @@
      38.549
     ]
    }
+  },
+  "12": {
+   "mixPct": {
+    "city": 29.458,
+    "mixed": 1.513,
+    "highway": 69.029
+   },
+   "season": "cold",
+   "ci95": {
+    "city": [
+     14.133,
+     77.387
+    ],
+    "mixed": [
+     0.0,
+     5.6
+    ],
+    "highway": [
+     19.074,
+     85.335
+    ]
+   }
   }
  },
  "seasons": {
   "cold": {
    "exactPct": {
-    "city": 77.856,
-    "mixed": 5.69,
-    "highway": 16.454
+    "city": 53.657,
+    "mixed": 3.601,
+    "highway": 42.741
    },
    "roundedPct": {
-    "city": 78,
-    "mixed": 6,
-    "highway": 16
+    "city": 54,
+    "mixed": 3,
+    "highway": 43
    },
    "months": [
-    11
+    11,
+    12
    ],
    "ci95": {
     "city": [
-     52.598,
-     100.0
+     38.716,
+     83.592
     ],
     "mixed": [
      0.0,
-     10.991
+     6.746
     ],
     "highway": [
-     0.0,
-     38.549
+     13.9,
+     56.706
     ]
    }
   },
@@ -372,43 +395,43 @@
  },
  "allYear": {
   "exactPct": {
-   "city": 53.38,
-   "mixed": 8.149,
-   "highway": 38.471
+   "city": 43.297,
+   "mixed": 7.278,
+   "highway": 49.425
   },
   "roundedPct": {
-   "city": 53,
-   "mixed": 8,
-   "highway": 39
+   "city": 43,
+   "mixed": 7,
+   "highway": 50
   },
   "ci95": {
    "city": [
-    42.378,
-    68.069
+    36.294,
+    58.597
    ],
    "mixed": [
-    4.748,
-    11.302
+    4.699,
+    9.851
    ],
    "highway": [
-    24.992,
-    48.219
+    34.44,
+    56.101
    ]
   },
-  "monthsObserved": 6,
+  "monthsObserved": 7,
   "monthsOfTwelve": 12,
-  "unobservedCalendarShare": 0.5,
+  "unobservedCalendarShare": 0.4167,
   "headlineRangeOnly": true,
   "bracketPct": {
    "lo": {
-    "city": 25.615,
-    "mixed": 6.092,
-    "highway": 29.874
+    "city": 27.404,
+    "mixed": 5.202,
+    "highway": 34.637
    },
    "hi": {
-    "city": 60.546,
-    "mixed": 10.949,
-    "highway": 68.294
+    "city": 56.513,
+    "mixed": 9.991,
+    "highway": 66.653
    }
   },
   "pointInsideBracket": {
@@ -420,9 +443,9 @@
  },
  "sensitivityS1_realKmWeights": {
   "exactPct": {
-   "city": 33.857,
-   "mixed": 8.373,
-   "highway": 57.77
+   "city": 33.855,
+   "mixed": 8.37,
+   "highway": 57.775
   },
   "roundedPct": {
    "city": 34,
@@ -430,38 +453,38 @@
    "highway": 58
   },
   "differenceToHeadlinePp": {
-   "city": -19.523,
-   "mixed": 0.225,
-   "highway": 19.299
+   "city": -9.442,
+   "mixed": 1.092,
+   "highway": 8.35
   },
   "weights": "logged OBD km + speed-supported cloud movement outside the logs (M776 snapshot)",
   "methodDisagreement": true,
   "decomposition": {
    "headlineEqualMonthCalendarWeights": {
-    "city": 53.38,
-    "mixed": 8.149,
-    "highway": 38.471
+    "city": 43.297,
+    "mixed": 7.278,
+    "highway": 49.425
    },
    "S1a_kmWithinSeasonCalendarBetween": {
-    "city": 49.875,
-    "mixed": 7.683,
-    "highway": 42.442
+    "city": 49.784,
+    "mixed": 7.675,
+    "highway": 42.54
    },
    "S1b_kmPooledAllSupportedMonths": {
-    "city": 33.857,
-    "mixed": 8.373,
-    "highway": 57.77
+    "city": 33.855,
+    "mixed": 8.37,
+    "highway": 57.775
    },
    "unloggedKmBoundOnS1b": {
     "allCity": {
-     "city": 41.328,
-     "mixed": 7.292,
-     "highway": 51.38
+     "city": 41.323,
+     "mixed": 7.289,
+     "highway": 51.388
     },
     "allHighway": {
      "city": 29.421,
-     "mixed": 7.292,
-     "highway": 63.287
+     "mixed": 7.289,
+     "highway": 63.29
     }
    },
    "unloggedShareOfRealKmByMonth": {
@@ -470,7 +493,8 @@
     "8": 0.0473,
     "9": 0.1852,
     "10": 0.2471,
-    "11": 0.1794
+    "11": 0.1794,
+    "12": 0.0
    },
    "reading": "method disagreement: calendar-month composition versus distribution of logged km; not a measure of accuracy"
   }

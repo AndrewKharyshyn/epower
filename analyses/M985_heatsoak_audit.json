@@ -1,0 +1,13 @@
+{
+ "milestone": "M985",
+ "role": "analytical-auditor (blind to code)",
+ "seed": 42,
+ "draws": 4000,
+ "result": "every pair count, day count, median, shift and interval of the 6-12 h and 12-24 h B and C cells reproduced; one minimum detectable effect differs by 0.01 pp",
+ "cell12to24B_ciLowerBySeed": {
+  "42": 0.45,
+  "1": 0.14,
+  "7": 0.0
+ },
+ "notBlindOn": "ambient = mean of readings and excess > 0 (tool conventions not stated in M751), chosen by the auditor after count mismatches"
+}

@@ -89,7 +89,8 @@ assert pr["late"]["nPairs"] == 0 and pr["verdict"].startswith("no independent la
 assert M.LATE_KEY_FROM == "20261201195500"
 assert M.drive_group("2026-12-01_19-55-00.csv") == "LATE" and M.drive_group("2026-12-01_19-54-59.csv") == "EARLY" and M.drive_group("20261214_081205.csv") == "LATE" and M.drive_group("20260611_215131.csv") == "EARLY"
 import pandas as pd, hashlib
-files = sorted(f for f in pd.read_csv(os.path.join(ROOT, "drive_master.csv"), usecols=["file"])["file"] if M.drive_group(f) == "LATE")
+_m = pd.read_csv(os.path.join(ROOT, "drive_master.csv"), usecols=["file", "date"])
+files = sorted(f for f in _m[_m["date"].astype(str) <= "2026-12-14"]["file"] if M.drive_group(f) == "LATE")      # M983: the frozen set ends with the registered export; later ingestions add LATE-keyed drives that are not part of it
 assert hashlib.sha256(json.dumps(files).encode()).hexdigest()[:16] == M.LATE_LIST_SHA16 and len(files) == 82
 
 # ---- position kernels

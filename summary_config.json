@@ -1119,6 +1119,110 @@
    "km": 2.5,
    "type": "urban",
    "note": "Two urban legs, 2.5km / 18.2min, 0.91 kWh gross, GTC 0.43, +0.060 kWh net corr2p sum (net-discharge bias). Ambients -3°C; thermal regime (raw class): 2 cold. Largest SoC swing: D2 (08:12, 1.3km, +-3°C) SoC 67→80 (+12.5pp). Longest leg: D2 (08:12, 1.3km, +-3°C). 2 of 2 ens_outlier_v2-clean, 1 of 2 sign_check ok."
+  },
+  {
+   "name": "Dec 15",
+   "phase": "Routine ingestion, six legs across the full day; PID configuration differs from the previous drive; ambient -3–-2°C",
+   "drives": 6,
+   "km": 6.1,
+   "type": "urban",
+   "note": "Six urban legs, 6.1km / 36.9min, 2.93 kWh gross, GTC 1.40, -0.011 kWh net corr2p sum (near-neutral). Ambients -3–-2°C; thermal regime (raw class): 6 cold. Largest SoC swing: D3 (08:12, 2.1km, +-3°C) SoC 50→80 (+29.5pp). Longest leg: D3 (08:12, 2.1km, +-3°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil -2°C / coolant -2°C at +-3°C). 6 of 6 ens_outlier_v2-clean, 6 of 6 sign_check ok."
+  },
+  {
+   "name": "Dec 16",
+   "phase": "Routine ingestion, two legs within a short window; PID configuration differs from the previous drive; ambient -1°C",
+   "drives": 2,
+   "km": 3.1,
+   "type": "urban",
+   "note": "Two urban legs, 3.1km / 21.8min, 1.08 kWh gross, GTC 0.52, -0.044 kWh net corr2p sum (near-neutral). Ambients -1°C; thermal regime (raw class): 2 cold. Largest SoC swing: D2 (08:11, 1.8km, +-1°C) SoC 64→80 (+15.5pp). Longest leg: D2 (08:11, 1.8km, +-1°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 0°C / coolant 1°C at +-1°C). 2 of 2 ens_outlier_v2-clean, 1 of 2 sign_check ok."
+  },
+  {
+   "name": "Dec 17",
+   "phase": "Routine ingestion, six legs across the full day; PID configuration differs from the previous drive; ambient 0–2°C",
+   "drives": 6,
+   "km": 23.8,
+   "type": "urban",
+   "note": "Six urban legs, 23.8km / 75.3min, 6.27 kWh gross, GTC 2.99, +0.14 kWh net corr2p sum (net-discharge bias). Ambients 0–2°C; thermal regime (raw class): 6 cold. Largest SoC swing: D3 (08:18, 2.3km, +2°C) SoC 48→75 (+27.0pp). Longest leg: D6 (21:55, 11.6km, +1°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 4°C / coolant 5°C at +2°C). 6 of 6 ens_outlier_v2-clean, 6 of 6 sign_check ok."
+  },
+  {
+   "name": "Dec 18",
+   "phase": "Routine ingestion, four legs across the full day; PID configuration differs from the previous drive; ambient -1–0°C",
+   "drives": 4,
+   "km": 6.4,
+   "type": "urban",
+   "note": "Four urban legs, 6.4km / 23.6min, 1.92 kWh gross, GTC 0.91, -0.17 kWh net corr2p sum (net-charge bias). Ambients -1–0°C; thermal regime (raw class): 4 cold. Largest SoC swing: D4 (19:16, 3.7km, +0°C) SoC 48→80 (+33.0pp). Longest leg: D4 (19:16, 3.7km, +0°C). 4 of 4 ens_outlier_v2-clean, 4 of 4 sign_check ok."
+  },
+  {
+   "name": "Dec 19",
+   "phase": "Routine ingestion, eleven legs within a short window; PID configuration differs from the previous drive; ambient 0–2°C",
+   "drives": 11,
+   "km": 33.1,
+   "type": "urban",
+   "note": "Eleven urban legs, 33.1km / 101.0min, 10.93 kWh gross, GTC 5.20, +0.017 kWh net corr2p sum (near-neutral). Ambients 0–2°C; thermal regime (raw class): 11 cold. Largest SoC swing: D6 (10:26, 1.3km, +0°C) SoC 44→84 (+39.5pp). Longest leg: D10 (13:10, 13.7km, +1°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 1°C / coolant 2°C at +0°C). 11 of 11 ens_outlier_v2-clean, 10 of 11 sign_check ok."
+  },
+  {
+   "name": "Dec 20",
+   "phase": "Routine ingestion, eight legs across the full day; PID configuration differs from the previous drive; ambient 2–3°C",
+   "drives": 8,
+   "km": 37.8,
+   "type": "urban",
+   "note": "Eight urban legs, 37.8km / 117.6min, 11.13 kWh gross, GTC 5.30, +0.14 kWh net corr2p sum (net-discharge bias). Ambients 2–3°C; thermal regime (raw class): 8 cold. Largest SoC swing: D7 (21:54, 2.4km, +2→3°C) SoC 49→80 (+31.5pp). Longest leg: D8 (22:19, 15.9km, +3→2°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 1°C / coolant 2°C at +2°C). 8 of 8 ens_outlier_v2-clean, 8 of 8 sign_check ok."
+  },
+  {
+   "name": "Dec 21",
+   "phase": "Routine ingestion, seven legs across the full day; PID configuration differs from the previous drive; ambient 3–5°C",
+   "drives": 7,
+   "km": 14.4,
+   "type": "urban",
+   "note": "Seven urban legs, 14.4km / 61.1min, 5.64 kWh gross, GTC 2.69, -0.29 kWh net corr2p sum (net-charge bias). Ambients 3–5°C; thermal regime (raw class): 7 cold. Largest SoC swing: D1 (07:44, 2.3km, +3°C) SoC 47→82 (+34.5pp). Longest leg: D3 (14:37, 2.7km, +5°C). 7 of 7 ens_outlier_v2-clean, 7 of 7 sign_check ok."
+  },
+  {
+   "name": "Dec 22",
+   "phase": "Routine ingestion, eight legs across the full day; PID configuration differs from the previous drive; ambient 4–7°C",
+   "drives": 8,
+   "km": 16.5,
+   "type": "urban",
+   "note": "Eight urban legs, 16.5km / 73.8min, 6.77 kWh gross, GTC 3.22, -0.27 kWh net corr2p sum (net-charge bias). Ambients 4–7°C; thermal regime (raw class): 6 shoulder, 2 cold. Largest SoC swing: D1 (07:41, 2.4km, +4°C) SoC 46→80 (+34.5pp). Longest leg: D2 (07:59, 4.0km, +4°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 6°C / coolant 6°C at +4°C). 8 of 8 ens_outlier_v2-clean, 8 of 8 sign_check ok."
+  },
+  {
+   "name": "Dec 23",
+   "phase": "Routine ingestion, two legs within a short window; PID configuration differs from the previous drive; ambient 6–9°C",
+   "drives": 2,
+   "km": 226.8,
+   "type": "mixed_highway",
+   "note": "Two legs, 226.8km / 225.3min, 35.76 kWh gross, GTC 17.03, -0.36 kWh net corr2p sum (net-charge bias). Ambients 6–9°C; thermal regime (raw class): 2 shoulder. Largest SoC swing: D1 (11:39, 169.8km, +8→9→8→7°C) SoC 45→82 (+37.0pp). Longest leg: D1 (11:39, 169.8km, +8→9→8→7°C). 2 of 2 ens_outlier_v2-clean, 2 of 2 sign_check ok."
+  },
+  {
+   "name": "Dec 24",
+   "phase": "Routine ingestion, four legs within a short window; PID configuration differs from the previous drive; ambient 4°C",
+   "drives": 4,
+   "km": 4.9,
+   "type": "urban",
+   "note": "Four urban legs, 4.9km / 60.3min, 2.93 kWh gross, GTC 1.39, -0.021 kWh net corr2p sum (near-neutral). Ambients 4°C; thermal regime (raw class): 4 cold. Largest SoC swing: D1 (12:46, 2.3km, +4°C) SoC 44→82 (+38.0pp). Longest leg: D1 (12:46, 2.3km, +4°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 4°C / coolant 5°C at +4°C). 4 of 4 ens_outlier_v2-clean, 3 of 4 sign_check ok."
+  },
+  {
+   "name": "Dec 26",
+   "phase": "Routine ingestion, five legs within a short window; PID configuration differs from the previous drive; ambient 2°C",
+   "drives": 5,
+   "km": 6.0,
+   "type": "urban",
+   "note": "Five urban legs, 6.0km / 34.7min, 2.74 kWh gross, GTC 1.31, -0.18 kWh net corr2p sum (net-charge bias). Ambients 2°C; thermal regime (raw class): 5 cold. Largest SoC swing: D1 (12:57, 2.8km, +2°C) SoC 44→86 (+42.0pp). Longest leg: D1 (12:57, 2.8km, +2°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 2°C / coolant 3°C at +2°C). 5 of 5 ens_outlier_v2-clean, 5 of 5 sign_check ok."
+  },
+  {
+   "name": "Dec 27",
+   "phase": "Routine ingestion, five legs across the full day; PID configuration differs from the previous drive; ambient -1–1°C",
+   "drives": 5,
+   "km": 552.6,
+   "type": "mixed_highway",
+   "note": "Five legs, 552.6km / 482.1min, 66.04 kWh gross, GTC 31.45, -0.58 kWh net corr2p sum (net-charge bias). Ambients -1–1°C; thermal regime (raw class): 5 cold. Largest SoC swing: D1 (10:46, 165.4km, +-1→0°C) SoC 50→84 (+34.5pp). Longest leg: D2 (13:49, 242.6km, +1→0→-1°C). 5 of 5 ens_outlier_v2-clean, 5 of 5 sign_check ok."
+  },
+  {
+   "name": "Dec 28",
+   "phase": "Routine ingestion, two legs within a short window; PID configuration differs from the previous drive; ambient 0–2°C",
+   "drives": 2,
+   "km": 186.1,
+   "type": "mixed_highway",
+   "note": "Two legs, 186.1km / 173.4min, 24.77 kWh gross, GTC 11.79, -0.23 kWh net corr2p sum (net-charge bias). Ambients 0–2°C; thermal regime (raw class): 2 cold. Largest SoC swing: D1 (10:01, 17.6km, +0°C) SoC 43→80 (+37.0pp). Longest leg: D2 (13:35, 168.5km, +2→1→0→1→0°C). 2 of 2 ens_outlier_v2-clean, 2 of 2 sign_check ok."
   }
  ],
  "sessions": [
@@ -2220,6 +2324,97 @@
    "km": 2.5,
    "type": "urban",
    "note": "Two urban legs (07:55→08:12), 2.5km / 18.2min, 0.91 kWh gross, GTC 0.43, +0.060 kWh net corr2p sum (net-discharge bias). Ambients -3°C; thermal regime (raw class): 2 cold. Largest SoC swing: D2 (08:12, 1.3km, +-3°C) SoC 67→80 (+12.5pp). Longest leg: D2 (08:12, 1.3km, +-3°C). 2 of 2 ens_outlier_v2-clean, 1 of 2 sign_check ok."
+  },
+  {
+   "name": "Dec 15",
+   "drives": 6,
+   "km": 6.1,
+   "type": "urban",
+   "note": "Six urban legs (07:40→20:01), 6.1km / 36.9min, 2.93 kWh gross, GTC 1.40, -0.011 kWh net corr2p sum (near-neutral). Ambients -3–-2°C; thermal regime (raw class): 6 cold. Largest SoC swing: D3 (08:12, 2.1km, +-3°C) SoC 50→80 (+29.5pp). Longest leg: D3 (08:12, 2.1km, +-3°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil -2°C / coolant -2°C at +-3°C). 6 of 6 ens_outlier_v2-clean, 6 of 6 sign_check ok."
+  },
+  {
+   "name": "Dec 16",
+   "drives": 2,
+   "km": 3.1,
+   "type": "urban",
+   "note": "Two urban legs (07:51→08:11), 3.1km / 21.8min, 1.08 kWh gross, GTC 0.52, -0.044 kWh net corr2p sum (near-neutral). Ambients -1°C; thermal regime (raw class): 2 cold. Largest SoC swing: D2 (08:11, 1.8km, +-1°C) SoC 64→80 (+15.5pp). Longest leg: D2 (08:11, 1.8km, +-1°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 0°C / coolant 1°C at +-1°C). 2 of 2 ens_outlier_v2-clean, 1 of 2 sign_check ok."
+  },
+  {
+   "name": "Dec 17",
+   "drives": 6,
+   "km": 23.8,
+   "type": "urban",
+   "note": "Six urban legs (07:48→21:55), 23.8km / 75.3min, 6.27 kWh gross, GTC 2.99, +0.14 kWh net corr2p sum (net-discharge bias). Ambients 0–2°C; thermal regime (raw class): 6 cold. Largest SoC swing: D3 (08:18, 2.3km, +2°C) SoC 48→75 (+27.0pp). Longest leg: D6 (21:55, 11.6km, +1°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 4°C / coolant 5°C at +2°C). 6 of 6 ens_outlier_v2-clean, 6 of 6 sign_check ok."
+  },
+  {
+   "name": "Dec 18",
+   "drives": 4,
+   "km": 6.4,
+   "type": "urban",
+   "note": "Four urban legs (08:00→19:16), 6.4km / 23.6min, 1.92 kWh gross, GTC 0.91, -0.17 kWh net corr2p sum (net-charge bias). Ambients -1–0°C; thermal regime (raw class): 4 cold. Largest SoC swing: D4 (19:16, 3.7km, +0°C) SoC 48→80 (+33.0pp). Longest leg: D4 (19:16, 3.7km, +0°C). 4 of 4 ens_outlier_v2-clean, 4 of 4 sign_check ok."
+  },
+  {
+   "name": "Dec 19",
+   "drives": 11,
+   "km": 33.1,
+   "type": "urban",
+   "note": "Eleven urban legs (09:47→13:40), 33.1km / 101.0min, 10.93 kWh gross, GTC 5.20, +0.017 kWh net corr2p sum (near-neutral). Ambients 0–2°C; thermal regime (raw class): 11 cold. Largest SoC swing: D6 (10:26, 1.3km, +0°C) SoC 44→84 (+39.5pp). Longest leg: D10 (13:10, 13.7km, +1°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 1°C / coolant 2°C at +0°C). 11 of 11 ens_outlier_v2-clean, 10 of 11 sign_check ok."
+  },
+  {
+   "name": "Dec 20",
+   "drives": 8,
+   "km": 37.8,
+   "type": "urban",
+   "note": "Eight urban legs (10:38→22:19), 37.8km / 117.6min, 11.13 kWh gross, GTC 5.30, +0.14 kWh net corr2p sum (net-discharge bias). Ambients 2–3°C; thermal regime (raw class): 8 cold. Largest SoC swing: D7 (21:54, 2.4km, +2→3°C) SoC 49→80 (+31.5pp). Longest leg: D8 (22:19, 15.9km, +3→2°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 1°C / coolant 2°C at +2°C). 8 of 8 ens_outlier_v2-clean, 8 of 8 sign_check ok."
+  },
+  {
+   "name": "Dec 21",
+   "drives": 7,
+   "km": 14.4,
+   "type": "urban",
+   "note": "Seven urban legs (07:44→18:37), 14.4km / 61.1min, 5.64 kWh gross, GTC 2.69, -0.29 kWh net corr2p sum (net-charge bias). Ambients 3–5°C; thermal regime (raw class): 7 cold. Largest SoC swing: D1 (07:44, 2.3km, +3°C) SoC 47→82 (+34.5pp). Longest leg: D3 (14:37, 2.7km, +5°C). 7 of 7 ens_outlier_v2-clean, 7 of 7 sign_check ok."
+  },
+  {
+   "name": "Dec 22",
+   "drives": 8,
+   "km": 16.5,
+   "type": "urban",
+   "note": "Eight urban legs (07:41→18:00), 16.5km / 73.8min, 6.77 kWh gross, GTC 3.22, -0.27 kWh net corr2p sum (net-charge bias). Ambients 4–7°C; thermal regime (raw class): 6 shoulder, 2 cold. Largest SoC swing: D1 (07:41, 2.4km, +4°C) SoC 46→80 (+34.5pp). Longest leg: D2 (07:59, 4.0km, +4°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 6°C / coolant 6°C at +4°C). 8 of 8 ens_outlier_v2-clean, 8 of 8 sign_check ok."
+  },
+  {
+   "name": "Dec 23",
+   "drives": 2,
+   "km": 226.8,
+   "type": "mixed_highway",
+   "note": "Two mixed_highway legs (11:39→14:47), 226.8km / 225.3min, 35.76 kWh gross, GTC 17.03, -0.36 kWh net corr2p sum (net-charge bias). Ambients 6–9°C; thermal regime (raw class): 2 shoulder. Largest SoC swing: D1 (11:39, 169.8km, +8→9→8→7°C) SoC 45→82 (+37.0pp). Longest leg: D1 (11:39, 169.8km, +8→9→8→7°C). 2 of 2 ens_outlier_v2-clean, 2 of 2 sign_check ok."
+  },
+  {
+   "name": "Dec 24",
+   "drives": 4,
+   "km": 4.9,
+   "type": "urban",
+   "note": "Four urban legs (12:46→15:18), 4.9km / 60.3min, 2.93 kWh gross, GTC 1.39, -0.021 kWh net corr2p sum (near-neutral). Ambients 4°C; thermal regime (raw class): 4 cold. Largest SoC swing: D1 (12:46, 2.3km, +4°C) SoC 44→82 (+38.0pp). Longest leg: D1 (12:46, 2.3km, +4°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 4°C / coolant 5°C at +4°C). 4 of 4 ens_outlier_v2-clean, 3 of 4 sign_check ok."
+  },
+  {
+   "name": "Dec 26",
+   "drives": 5,
+   "km": 6.0,
+   "type": "urban",
+   "note": "Five urban legs (12:57→14:38), 6.0km / 34.7min, 2.74 kWh gross, GTC 1.31, -0.18 kWh net corr2p sum (net-charge bias). Ambients 2°C; thermal regime (raw class): 5 cold. Largest SoC swing: D1 (12:57, 2.8km, +2°C) SoC 44→86 (+42.0pp). Longest leg: D1 (12:57, 2.8km, +2°C). Unwarmed starts (oil and coolant within 3°C of ambient): D1 (oil 2°C / coolant 3°C at +2°C). 5 of 5 ens_outlier_v2-clean, 5 of 5 sign_check ok."
+  },
+  {
+   "name": "Dec 27",
+   "drives": 5,
+   "km": 552.6,
+   "type": "mixed_highway",
+   "note": "Five mixed_highway legs (10:46→20:27), 552.6km / 482.1min, 66.04 kWh gross, GTC 31.45, -0.58 kWh net corr2p sum (net-charge bias). Ambients -1–1°C; thermal regime (raw class): 5 cold. Largest SoC swing: D1 (10:46, 165.4km, +-1→0°C) SoC 50→84 (+34.5pp). Longest leg: D2 (13:49, 242.6km, +1→0→-1°C). 5 of 5 ens_outlier_v2-clean, 5 of 5 sign_check ok."
+  },
+  {
+   "name": "Dec 28",
+   "drives": 2,
+   "km": 186.1,
+   "type": "mixed_highway",
+   "note": "Two mixed_highway legs (10:01→13:35), 186.1km / 173.4min, 24.77 kWh gross, GTC 11.79, -0.23 kWh net corr2p sum (net-charge bias). Ambients 0–2°C; thermal regime (raw class): 2 cold. Largest SoC swing: D1 (10:01, 17.6km, +0°C) SoC 43→80 (+37.0pp). Longest leg: D2 (13:35, 168.5km, +2→1→0→1→0°C). 2 of 2 ens_outlier_v2-clean, 2 of 2 sign_check ok."
   }
  ],
  "speedDist": {
@@ -2345,8 +2540,8 @@
   }
  ],
  "vehicle": {
-  "odometerKm": 48937,
-  "odometerAsOf": "2026-12-14",
+  "odometerKm": 50146,
+  "odometerAsOf": "2026-12-28",
   "registered": "2024-08-07",
   "note": "odometerKm is the real dashboard reading (external ground truth); update it when you read the dash. It is NOT derivable from the OBD logs.",
   "capacityKwh": 2.1,
@@ -5792,6 +5987,292 @@
   "2026-12-14_08-12-05.csv": [
    -3.0,
    -3.0
+  ],
+  "2026-12-15_07-40-27.csv": [
+   -3.0,
+   -3.0
+  ],
+  "2026-12-15_07-54-51.csv": [
+   -3.0,
+   -3.0
+  ],
+  "2026-12-15_08-12-14.csv": [
+   -3.0,
+   -3.0
+  ],
+  "2026-12-15_19-02-56.csv": [
+   -2.0,
+   -2.0
+  ],
+  "2026-12-15_19-21-55.csv": [
+   -2.0,
+   -2.0
+  ],
+  "2026-12-15_20-00-46.csv": [
+   -2.0,
+   -2.0
+  ],
+  "2026-12-16_07-50-46.csv": [
+   -1.0,
+   -1.0
+  ],
+  "2026-12-16_08-10-57.csv": [
+   -1.0,
+   -1.0
+  ],
+  "2026-12-17_07-48-15.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-17_08-01-05.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-17_08-17-37.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-17_08-27-31.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-17_19-45-00.csv": [
+   0.0,
+   0.0
+  ],
+  "2026-12-17_21-55-07.csv": [
+   1.0,
+   1.0
+  ],
+  "2026-12-18_07-59-54.csv": [
+   -1.0,
+   -1.0
+  ],
+  "2026-12-18_08-09-58.csv": [
+   -1.0,
+   -1.0
+  ],
+  "2026-12-18_08-18-39.csv": [
+   -1.0,
+   -1.0
+  ],
+  "2026-12-18_19-15-15.csv": [
+   0.0,
+   0.0
+  ],
+  "2026-12-19_09-47-08.csv": [
+   0.0,
+   0.0
+  ],
+  "2026-12-19_10-00-47.csv": [
+   0.0,
+   0.0
+  ],
+  "2026-12-19_10-07-53.csv": [
+   0.0,
+   0.0
+  ],
+  "2026-12-19_10-12-38.csv": [
+   0.0,
+   0.0
+  ],
+  "2026-12-19_10-17-36.csv": [
+   0.0,
+   0.0
+  ],
+  "2026-12-19_10-25-54.csv": [
+   0.0,
+   0.0
+  ],
+  "2026-12-19_10-43-09.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-19_11-51-14.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-19_12-21-07.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-19_13-09-58.csv": [
+   1.0,
+   1.0
+  ],
+  "2026-12-19_13-39-52.csv": [
+   1.0,
+   1.0
+  ],
+  "2026-12-20_10-37-32.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-20_11-39-38.csv": [
+   3.0,
+   3.0
+  ],
+  "2026-12-20_11-58-05.csv": [
+   3.0,
+   3.0
+  ],
+  "2026-12-20_13-22-16.csv": [
+   3.0,
+   3.0
+  ],
+  "2026-12-20_13-47-58.csv": [
+   3.0,
+   3.0
+  ],
+  "2026-12-20_14-07-24.csv": [
+   3.0,
+   3.0
+  ],
+  "2026-12-20_21-53-43.csv": [
+   2.0,
+   3.0
+  ],
+  "2026-12-20_22-19-32.csv": [
+   3.0,
+   2.0
+  ],
+  "2026-12-21_07-44-11.csv": [
+   3.0,
+   3.0
+  ],
+  "2026-12-21_07-59-16.csv": [
+   3.0,
+   3.0
+  ],
+  "2026-12-21_14-37-32.csv": [
+   5.0,
+   5.0
+  ],
+  "2026-12-21_15-01-49.csv": [
+   5.0,
+   5.0
+  ],
+  "2026-12-21_15-18-41.csv": [
+   5.0,
+   5.0
+  ],
+  "2026-12-21_15-31-16.csv": [
+   5.0,
+   5.0
+  ],
+  "2026-12-21_18-37-09.csv": [
+   5.0,
+   5.0
+  ],
+  "2026-12-22_07-41-06.csv": [
+   4.0,
+   4.0
+  ],
+  "2026-12-22_07-59-38.csv": [
+   4.0,
+   4.0
+  ],
+  "2026-12-22_13-55-15.csv": [
+   7.0,
+   7.0
+  ],
+  "2026-12-22_15-35-41.csv": [
+   7.0,
+   7.0
+  ],
+  "2026-12-22_15-51-52.csv": [
+   7.0,
+   7.0
+  ],
+  "2026-12-22_16-11-48.csv": [
+   7.0,
+   7.0
+  ],
+  "2026-12-22_17-31-14.csv": [
+   7.0,
+   7.0
+  ],
+  "2026-12-22_18-00-03.csv": [
+   7.0,
+   7.0
+  ],
+  "2026-12-23_11-37-22.csv": [
+   8.0,
+   9.0,
+   8.0,
+   7.0
+  ],
+  "2026-12-23_14-46-41.csv": [
+   7.0,
+   6.0
+  ],
+  "2026-12-24_12-46-03.csv": [
+   4.0,
+   4.0
+  ],
+  "2026-12-24_14-21-44.csv": [
+   4.0,
+   4.0
+  ],
+  "2026-12-24_15-07-22.csv": [
+   4.0,
+   4.0
+  ],
+  "2026-12-24_15-18-28.csv": [
+   4.0,
+   4.0
+  ],
+  "2026-12-26_12-56-49.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-26_13-35-29.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-26_13-53-32.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-26_14-26-09.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-26_14-37-46.csv": [
+   2.0,
+   2.0
+  ],
+  "2026-12-27_10-45-24.csv": [
+   -1.0,
+   0.0
+  ],
+  "2026-12-27_13-49-20.csv": [
+   1.0,
+   0.0,
+   -1.0
+  ],
+  "2026-12-27_17-20-55.csv": [
+   -1.0,
+   -1.0
+  ],
+  "2026-12-27_19-39-34.csv": [
+   -1.0,
+   -1.0
+  ],
+  "2026-12-27_20-27-23.csv": [
+   -1.0,
+   -1.0
+  ],
+  "2026-12-28_10-00-41.csv": [
+   0.0,
+   0.0
+  ],
+  "2026-12-28_13-34-48.csv": [
+   2.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0
   ]
  },
  "_m62Terminology": {
@@ -5868,9 +6349,9 @@
   },
   "determinism": {
    "_provenance": "GENERATED by determinism_check.py on the current master (F-14, 2026-09-02): re-authored and regenerated, replacing the stale 2026-08-10 / 219-drive block. This block is a verbatim copy of the script output; if a fresh run and this value disagree, trust the fresh run and regenerate -- do not hand-edit.",
-   "generatedAt": "2026-12-21T22:08:04.867816+00:00",
-   "nDrives": 878,
-   "canonicalN": 878,
+   "generatedAt": "2026-12-29T09:39:51.861366+00:00",
+   "nDrives": 948,
+   "canonicalN": 948,
    "withinSessionRepeatPass": true,
    "canonicalSetReproducible": true,
    "canonicalSets": {
@@ -5880,10 +6361,10 @@
      "matchesFrozenMaster": true
     },
     "ens_extreme": {
-     "n": 45,
+     "n": 50,
      "exactFileIdentityMatch": true,
      "matchesFrozenMaster": false,
-     "frozenN": 64
+     "frozenN": 75
     },
     "ens_outlier_v2": {
      "n": 2,
@@ -5922,7 +6403,7 @@
     "statsmodels": "0.15.0"
    },
    "reproducibilityScope": "Self-audit P3-1 (2026-09-03). This harness proves bit-identical seed-stability ONLY for the ML16 ensemble-outlier stage (postprocess_master: KMeans/IsolationForest/LOF/MAD -> ens_* columns), run twice from scratch on the current master. It does NOT re-execute and does NOT prove reproducibility for: (1) the statsmodels-based degradation trends (degradation_trends.py -- cluster-robust OLS, mixed-effects GLM, TOST equivalence), which depend on the pinned statsmodels version recorded in packageVersions above (a statsmodels/scipy upgrade can shift numerical optimizer paths for the mixed-effects fit even with a fixed random seed); (2) energy_uncertainty_mc.py / energy_mc_precompute.py Monte Carlo draws, which are seeded but not covered by this harness; (3) m119v2_model.py (M119-v2 socHysteresisV2), which is frozen/carried-forward and not refit by default (see socHysteresisV2.recomputePolicy), including its own M222.1 rolling-origin CV re-fits and M222.2 detector reconciliation; (4) interDriveCarryover's (M223.1) day-clustered bootstrap OLS (seeded, seed=42) and its secondary day random-intercept mixed-effects check, which shares the same statsmodels-version sensitivity as (1) and separately can fail to converge on a singular random-effects covariance at low pairs-per-day density (observed and reported as such, not a reproducibility failure of this harness); (5) regimeTransition's (M223.2) day-block-preserving permutation test (seeded, seed=42, 4000 draws) and its Dirichlet/day-clustered-bootstrap per-cell uncertainty intervals (seeded, 1000 draws), neither re-executed here; (6) dailyFingerprints' (M227.2) k-means clustering (seed=42) and its day-bootstrap adjusted-Rand-index stability check (200 resamples, seed=42), neither re-executed here. Treat this block as scoped evidence for the ML16 exclusion set only, not a whole-pipeline determinism proof.",
-   "note": "Generated live by determinism_check.py on the current 878-drive master. postprocess_master() is run twice from scratch; the ML16 ensemble (KMeans k=3 n_init=20, IsolationForest 500 trees contamination 0.06, LOF n_neighbors=15, MAD gates) is seeded (random_state=42), so the two runs are bit-identical and the canonical exclusion reproduces exactly by file identity. Validity is conditional on packageVersions. See reproducibilityScope for what this proof does and does not cover.",
+   "note": "Generated live by determinism_check.py on the current 948-drive master. postprocess_master() is run twice from scratch; the ML16 ensemble (KMeans k=3 n_init=20, IsolationForest 500 trees contamination 0.06, LOF n_neighbors=15, MAD gates) is seeded (random_state=42), so the two runs are bit-identical and the canonical exclusion reproduces exactly by file identity. Validity is conditional on packageVersions. See reproducibilityScope for what this proof does and does not cover.",
    "harness": "ml16_determinism_check",
    "scopeLabel": "ML16 ensemble-outlier labelling stage only (postprocess_master -> ens_* columns). Not a whole-pipeline determinism proof; see reproducibilityScope for what is not covered.",
    "releaseTest": "release_check.py (M284) covers clean-environment front-end rebuild, validation and derived-artefact consistency; a raw-CSV -> drive_master rebuild in a clean environment remains OPEN."

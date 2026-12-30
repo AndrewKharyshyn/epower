@@ -176,6 +176,12 @@ def main():
         finally:
             with open(rules_p, "wb") as f:
                 f.write(orig)
+        # M983: int dict keys of a fresh build must not make carry_lost_leaves re-add stale string-key values
+        import ingest_core as IC
+        prev = {"a": {"lag": {"-2": 80}}}
+        fresh = CSC.canonical({"a": {"lag": {-2: 127}}})
+        assert IC.carry_lost_leaves(fresh, prev, []) == [] and json.loads(json.dumps(fresh))["a"]["lag"] == {"-2": 127}
+        assert "arrays = CSC.canonical(arrays)" in open(IC.__file__, encoding="utf-8").read()
         print("test_core_subcheckpoint OK")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

@@ -33,6 +33,10 @@ assert e == e2, "bootstrap must be deterministic with the seed"
 f3 = frame(cold_nonurban_days=3)
 e3 = M.contrast(f3, "cold", "T", w)
 assert e3["adjusted"]["estimable"] is False and "non-urban" in e3["adjusted"]["reason"] and e3["raw"]["estimable"] is True
+# M983: a thin Cold non-urban cell keeps the Cold contrast exploratory although the cohort itself has enough effective days
+assert e["nonUrbanEffectiveDays"] >= 10 and "exploratoryReason" not in e
+e6 = M.contrast(frame(cold_nonurban_days=6), "cold", "T", w)
+assert e6["exploratory"] and "non-urban" in e6["exploratoryReason"] and "reading" not in e6["raw"], e6
 # few effective days: one dominant day makes the contrast exploratory, no verdict wording
 f4 = frame()
 f4.loc[(f4.cohort == "cold") & (f4.date == "2026-02-01"), "distance_km"] *= 500

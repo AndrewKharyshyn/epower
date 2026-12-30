@@ -265,11 +265,15 @@ def build(raw_dir=None, A=None):
             comp_rec["flags"]["F2"] = f2
             if f2:
                 fcounts["F2"] += 1
+            lapsed = not f2 and O7.holds(prev_h.get("bms/%s/%s" % (dname, key)))
+            if f2 or lapsed:
                 crit = f2_criteria(pub_early, pub_late, early_share, bool(f5), tbin)
                 k2 = "bms/%s/%s" % (dname, key)
                 ent = {"key": k2, "direction": dname, "cell": key, "criteria": crit, "ruling": "recorded" if ruling else "pending",
                        "support": {"earlier": {k: (pub_early or {}).get(k) for k in ("status", "nDrives", "nDays", "essDays")}, "later": {k: (pub_late or {}).get(k) for k in ("status", "nDrives", "nDays", "essDays")},
                                    "composite": {k: comp_rec.get(k) for k in ("status", "nDrives", "nDays", "essDays")}}, "earlierLogSecondsSharePct": early_share}
+                if lapsed:
+                    ent["lapsedF2"] = True
                 pend.append((ent, comp_rec, dname))
             return early_share
         pe, pl = pub["eras"]["hp"].get(dname, {}), pub["eras"]["kW"].get(dname, {})
@@ -291,13 +295,13 @@ def build(raw_dir=None, A=None):
         for ent, rec_, dn in [x for x in pend if x[2] == dname]:
             is_lad = ent["cell"].startswith("ladder|")
             ent["signature"] = {"F4": sorted(rec_["flags"].get("F4") or []), "F7": bool((f7l if is_lad else f7c)["flag"])}
-            dec = O7.decide(ent["key"], ent["criteria"]["eligible"], shown_ok, prev_h.get(ent["key"]), ent["signature"], acks_)
+            dec = O7.persist(prev_h[ent["key"]]) if ent.get("lapsedF2") else O7.decide(ent["key"], ent["criteria"]["eligible"], shown_ok, prev_h.get(ent["key"]), ent["signature"], acks_)
             ent.update(shown=dec["shown"], decision=dec["reason"], autoHold=dec["autoHold"], escalated=dec["escalated"])
             held.append(ent)
             if dec["shown"]:
                 rec_["f2Shown"] = True
                 rec_["f2Label"] = O7.F2_LABEL
-            else:
+            elif rec_.get("status") in ("supported", "exploratory"):
                 rec_["valuesPayloadOnly"] = {k: rec_.pop(k, None) for k in ("median", "p5", "p95", "maxShare", "belowMaxMedian", "belowMaxP5", "medianOfMedians", "ci95", "maxShareAtFlag", "maxShareAtOwnMaximum", "maxShareAtFlagCi95", "sensitivities")}
                 rec_["held"] = True
                 rec_["status"] = "held"

@@ -1,60 +1,60 @@
 {
  "counterStepL": {
   "min": 8.88170568780211e-06,
-  "median": 0.00018156063534435773,
+  "median": 0.00016777978027787688,
   "p95": 0.0009999999999999992
  },
  "legacyResetThresholdL": 0.01,
  "arms": {
   "L": {
-   "nTrips": 587,
-   "nDays": 109,
-   "est": 6.22787,
+   "nTrips": 644,
+   "nDays": 122,
+   "est": 6.33623,
    "support": "ci",
    "ci95": [
-    5.94699,
-    6.61132
+    6.07925,
+    6.67107
    ]
   },
   "S": {
-   "nTrips": 587,
-   "nDays": 109,
-   "est": 6.22787,
+   "nTrips": 644,
+   "nDays": 122,
+   "est": 6.33623,
    "support": "ci",
    "ci95": [
-    5.94699,
-    6.61132
+    6.07925,
+    6.67107
    ]
   },
   "N": {
-   "nTrips": 587,
-   "nDays": 109,
-   "est": 6.22764,
+   "nTrips": 644,
+   "nDays": 122,
+   "est": 6.33614,
    "support": "ci",
    "ci95": [
-    5.94638,
-    6.61112
+    6.07901,
+    6.67144
    ]
   },
   "P": {
-   "nTrips": 587,
-   "nDays": 109,
-   "est": 6.22764,
+   "nTrips": 644,
+   "nDays": 122,
+   "est": 6.33614,
    "support": "ci",
    "ci95": [
-    5.94638,
-    6.61112
+    6.07901,
+    6.67144
    ]
   }
  },
  "paired": {
   "P-L": {
-   "est": -0.00023,
+   "est": -0.0001,
    "ci95": [
-    -0.00159,
-    0.00105
+    -0.00128,
+    0.00102
    ],
-   "nDaysUnion": 109
+   "nDaysUnion": 122
   },
   "S-L": {
    "est": 0.0,
@@ -62,15 +62,15 @@
     0.0,
     0.0
    ],
-   "nDaysUnion": 109
+   "nDaysUnion": 122
   },
   "N-L": {
-   "est": -0.00023,
+   "est": -0.0001,
    "ci95": [
-    -0.00159,
-    0.00105
+    -0.00128,
+    0.00102
    ],
-   "nDaysUnion": 109
+   "nDaysUnion": 122
   },
   "interaction P-S-N+L": {
    "est": 0.0,
@@ -78,57 +78,57 @@
     0.0,
     0.0
    ],
-   "nDaysUnion": 109
+   "nDaysUnion": 122
   },
   "U+Z0 minus U (D_fr >= 0.5)": {
-   "est": -0.04939,
+   "est": -0.04633,
    "ci95": [
-    -0.08179,
-    -0.02859
+    -0.0746,
+    -0.0281
    ],
-   "nDaysUnion": 109
+   "nDaysUnion": 122
   }
  },
  "R1": {
   "pooledAll": {
    "payload": {
-    "nTrips": 587,
-    "nDays": 109,
-    "est": 6.22787,
+    "nTrips": 644,
+    "nDays": 122,
+    "est": 6.33623,
     "ci95": [
-     5.94699,
-     6.61132
+     6.07925,
+     6.67107
     ]
    },
    "tool": {
-    "nTrips": 587,
-    "nDays": 109,
-    "est": 6.22787,
+    "nTrips": 644,
+    "nDays": 122,
+    "est": 6.33623,
     "support": "ci",
     "ci95": [
-     5.94699,
-     6.61132
+     6.07925,
+     6.67107
     ]
    }
   },
   "band0.5-2": {
    "payload": {
-    "nTrips": 157,
-    "nDays": 76,
-    "est": 10.66462,
+    "nTrips": 177,
+    "nDays": 86,
+    "est": 11.04506,
     "ci95": [
-     9.74691,
-     11.64182
+     10.15599,
+     12.01577
     ]
    },
    "tool": {
-    "nTrips": 157,
-    "nDays": 76,
-    "est": 10.66462,
+    "nTrips": 177,
+    "nDays": 86,
+    "est": 11.04506,
     "support": "ci",
     "ci95": [
-     9.74691,
-     11.64182
+     10.15599,
+     12.01577
     ]
    }
   },
@@ -137,51 +137,51 @@
  "R2": {
   "L": {
    "payload": {
-    "nTrips": 430,
-    "nDays": 107,
-    "est": 6.02179,
+    "nTrips": 467,
+    "nDays": 119,
+    "est": 6.13737,
     "ci95": [
-     5.79976,
-     6.34348
+     5.90795,
+     6.43148
     ]
    },
    "tool": {
-    "nTrips": 430,
-    "nDays": 107,
-    "est": 6.02179,
+    "nTrips": 467,
+    "nDays": 119,
+    "est": 6.13737,
     "ci95": [
-     5.79976,
-     6.34348
+     5.90795,
+     6.43148
     ]
    }
   },
   "P": {
    "payload": {
-    "nTrips": 416,
-    "nDays": 107,
-    "est": 6.00463,
+    "nTrips": 451,
+    "nDays": 119,
+    "est": 6.12312,
     "ci95": [
-     5.78587,
-     6.31738
+     5.89719,
+     6.40971
     ]
    },
    "tool": {
-    "nTrips": 416,
-    "nDays": 107,
-    "est": 6.00463,
+    "nTrips": 451,
+    "nDays": 119,
+    "est": 6.12312,
     "ci95": [
-     5.78587,
-     6.31738
+     5.89719,
+     6.40971
     ]
    }
   },
   "exact": true
  },
  "R3": {
-  "drivesWithRawFile": 878,
+  "drivesWithRawFile": 948,
   "noCounterColumn": 226,
-  "flatOrUnusableLegacyBasis": 61,
-  "classedNotUOnTheSameBasis": 61,
+  "flatOrUnusableLegacyBasis": 74,
+  "classedNotUOnTheSameBasis": 74,
   "legacyCountsReproduced": true,
   "exclusionsFromF": {
    "notCanonicalCleanOrNoDistance": 3,
@@ -190,24 +190,24 @@
    "noFullResDistance": 0
   },
   "classTallyF": {
-   "U": 590,
-   "Z0": 56,
+   "U": 647,
+   "Z0": 69,
    "Q": 3,
    "X": 0
   },
-  "nF": 649,
+  "nF": 719,
   "legacyCountsPayload": {
    "noCounterColumn": 226,
-   "counterFlatOrRateUnusable": 61
+   "counterFlatOrRateUnusable": 74
   },
   "matchesPayload": true
  },
  "rows": {
   "below0.5": {
-   "nTripsAllClasses": 14,
-   "nTripsShown": 14,
+   "nTripsAllClasses": 20,
+   "nTripsShown": 20,
    "nTripsFuelNotObserved": 0,
-   "km": 5.15,
+   "km": 7.33,
    "U": {
     "nTrips": 3,
     "nDays": 3,
@@ -223,220 +223,220 @@
     "ci95": null
    },
    "UplusZ0": {
-    "nTrips": 14,
-    "nDays": 12,
-    "est": 3.51939,
+    "nTrips": 20,
+    "nDays": 17,
+    "est": 2.47409,
     "support": "ci",
     "ci95": [
      0.0,
-     8.71178
+     6.17613
     ]
    },
    "bracketLow": {
-    "nTrips": 14,
-    "nDays": 12,
-    "est": 3.51939,
+    "nTrips": 20,
+    "nDays": 17,
+    "est": 2.47409,
     "support": "ci",
     "ci95": [
      0.0,
-     8.71178
+     6.17613
     ]
    },
    "bracketHigh": {
-    "nTrips": 14,
-    "nDays": 12,
-    "est": 3.52128,
+    "nTrips": 20,
+    "nDays": 17,
+    "est": 2.47615,
     "support": "ci",
     "ci95": [
-     0.0027,
-     8.71327
+     0.00259,
+     6.17762
     ]
    },
    "bracketHighP95Step": {
-    "nTrips": 14,
-    "nDays": 12,
-    "est": 3.7328,
+    "nTrips": 20,
+    "nDays": 17,
+    "est": 2.70595,
     "support": "ci",
     "ci95": [
-     0.30453,
-     8.8695
+     0.29183,
+     6.36287
     ]
    },
    "classCounts": {
     "U": 3,
     "C": 0,
-    "Z0": 11,
+    "Z0": 17,
     "Zunk": 0,
     "Q": 0
    },
-   "socKwhSum": 1.533,
-   "socKwhSumShown": 1.533,
+   "socKwhSum": 2.394,
+   "socKwhSumShown": 2.394,
    "socKwhByClass": {
     "U": 0.221,
     "C": 0.0,
-    "Z0": 1.312,
+    "Z0": 2.174,
     "Zunk": 0.0,
     "Q": 0.0
    }
   },
   "0.5-1": {
-   "nTripsAllClasses": 52,
-   "nTripsShown": 52,
+   "nTripsAllClasses": 64,
+   "nTripsShown": 64,
    "nTripsFuelNotObserved": 0,
-   "km": 38.07,
+   "km": 46.69,
    "U": {
-    "nTrips": 19,
-    "nDays": 18,
-    "est": 14.32862,
+    "nTrips": 24,
+    "nDays": 23,
+    "est": 15.22545,
     "support": "ci",
     "ci95": [
-     9.78817,
-     19.26693
+     10.88746,
+     20.38907
     ]
    },
    "UplusC": {
-    "nTrips": 19,
-    "nDays": 18,
-    "est": 14.32862,
+    "nTrips": 24,
+    "nDays": 23,
+    "est": 15.22545,
     "support": "ci",
     "ci95": [
-     9.78817,
-     19.26693
+     10.88746,
+     20.38907
     ]
    },
    "UplusZ0": {
-    "nTrips": 52,
-    "nDays": 39,
-    "est": 5.4484,
+    "nTrips": 64,
+    "nDays": 47,
+    "est": 5.88467,
     "support": "ci",
     "ci95": [
-     3.20414,
-     7.95219
+     3.66354,
+     8.40933
     ]
    },
    "bracketLow": {
-    "nTrips": 52,
-    "nDays": 39,
-    "est": 5.4484,
+    "nTrips": 64,
+    "nDays": 47,
+    "est": 5.88467,
     "support": "ci",
     "ci95": [
-     3.20414,
-     7.95219
+     3.66354,
+     8.40933
     ]
    },
    "bracketHigh": {
-    "nTrips": 52,
-    "nDays": 39,
-    "est": 5.44917,
+    "nTrips": 64,
+    "nDays": 47,
+    "est": 5.88543,
     "support": "ci",
     "ci95": [
-     3.20508,
-     7.95288
+     3.66435,
+     8.40995
     ]
    },
    "bracketHighP95Step": {
-    "nTrips": 52,
-    "nDays": 39,
-    "est": 5.53507,
+    "nTrips": 64,
+    "nDays": 47,
+    "est": 5.97035,
     "support": "ci",
     "ci95": [
-     3.30561,
-     8.03011
+     3.7556,
+     8.48432
     ]
    },
    "classCounts": {
-    "U": 19,
+    "U": 24,
     "C": 0,
-    "Z0": 33,
+    "Z0": 40,
     "Zunk": 0,
     "Q": 0
    },
-   "socKwhSum": 5.848,
-   "socKwhSumShown": 5.848,
+   "socKwhSum": 7.665,
+   "socKwhSumShown": 7.665,
    "socKwhByClass": {
-    "U": -0.84,
+    "U": -0.672,
     "C": 0.0,
-    "Z0": 6.689,
+    "Z0": 8.337,
     "Zunk": 0.0,
     "Q": 0.0
    }
   },
   "1-2": {
-   "nTripsAllClasses": 165,
-   "nTripsShown": 164,
+   "nTripsAllClasses": 182,
+   "nTripsShown": 181,
    "nTripsFuelNotObserved": 1,
-   "km": 253.21,
+   "km": 279.25,
    "U": {
-    "nTrips": 152,
-    "nDays": 74,
-    "est": 10.22325,
+    "nTrips": 169,
+    "nDays": 84,
+    "est": 10.46802,
     "support": "ci",
     "ci95": [
-     9.28581,
-     11.09899
+     9.58749,
+     11.39858
     ]
    },
    "UplusC": {
-    "nTrips": 152,
-    "nDays": 74,
-    "est": 10.22325,
+    "nTrips": 169,
+    "nDays": 84,
+    "est": 10.46802,
     "support": "ci",
     "ci95": [
-     9.28581,
-     11.09899
+     9.58749,
+     11.39858
     ]
    },
    "UplusZ0": {
-    "nTrips": 164,
-    "nDays": 74,
-    "est": 9.56049,
+    "nTrips": 181,
+    "nDays": 84,
+    "est": 9.85303,
     "support": "ci",
     "ci95": [
-     8.68091,
-     10.3909
+     9.04288,
+     10.72824
     ]
    },
    "bracketLow": {
-    "nTrips": 165,
-    "nDays": 75,
-    "est": 9.50268,
+    "nTrips": 182,
+    "nDays": 85,
+    "est": 9.79901,
     "support": "ci",
     "ci95": [
-     8.63505,
-     10.35073
+     8.95773,
+     10.67953
     ]
    },
    "bracketHigh": {
-    "nTrips": 165,
-    "nDays": 75,
-    "est": 9.50273,
+    "nTrips": 182,
+    "nDays": 85,
+    "est": 9.79905,
     "support": "ci",
     "ci95": [
-     8.6351,
-     10.35079
+     8.95777,
+     10.67957
     ]
    },
    "bracketHighP95Step": {
-    "nTrips": 165,
-    "nDays": 75,
-    "est": 9.50782,
+    "nTrips": 182,
+    "nDays": 85,
+    "est": 9.80366,
     "support": "ci",
     "ci95": [
-     8.64007,
-     10.35736
+     8.96285,
+     10.68414
     ]
    },
    "classCounts": {
-    "U": 152,
+    "U": 169,
     "C": 0,
     "Z0": 12,
     "Zunk": 0,
     "Q": 1
    },
-   "socKwhSum": -3.864,
-   "socKwhSumShown": -3.801,
+   "socKwhSum": -4.211,
+   "socKwhSumShown": -4.147,
    "socKwhByClass": {
-    "U": -7.361,
+    "U": -7.707,
     "C": 0.0,
     "Z0": 3.56,
     "Zunk": 0.0,
@@ -444,81 +444,81 @@
    }
   },
   "2-5": {
-   "nTripsAllClasses": 258,
-   "nTripsShown": 257,
+   "nTripsAllClasses": 280,
+   "nTripsShown": 279,
    "nTripsFuelNotObserved": 1,
-   "km": 722.76,
+   "km": 786.4,
    "U": {
-    "nTrips": 257,
-    "nDays": 91,
-    "est": 9.12458,
+    "nTrips": 279,
+    "nDays": 101,
+    "est": 9.34818,
     "support": "ci",
     "ci95": [
-     8.58976,
-     9.70364
+     8.81217,
+     9.91321
     ]
    },
    "UplusC": {
-    "nTrips": 257,
-    "nDays": 91,
-    "est": 9.12458,
+    "nTrips": 279,
+    "nDays": 101,
+    "est": 9.34818,
     "support": "ci",
     "ci95": [
-     8.58976,
-     9.70364
+     8.81217,
+     9.91321
     ]
    },
    "UplusZ0": {
-    "nTrips": 257,
-    "nDays": 91,
-    "est": 9.12458,
+    "nTrips": 279,
+    "nDays": 101,
+    "est": 9.34818,
     "support": "ci",
     "ci95": [
-     8.58976,
-     9.70364
+     8.81217,
+     9.91321
     ]
    },
    "bracketLow": {
-    "nTrips": 258,
-    "nDays": 92,
-    "est": 9.09469,
+    "nTrips": 280,
+    "nDays": 102,
+    "est": 9.32003,
     "support": "ci",
     "ci95": [
-     8.57278,
-     9.68104
+     8.79825,
+     9.88384
     ]
    },
    "bracketHigh": {
-    "nTrips": 258,
-    "nDays": 92,
-    "est": 9.09469,
+    "nTrips": 280,
+    "nDays": 102,
+    "est": 9.32004,
     "support": "ci",
     "ci95": [
-     8.57278,
-     9.68104
+     8.79825,
+     9.88384
     ]
    },
    "bracketHighP95Step": {
-    "nTrips": 258,
-    "nDays": 92,
-    "est": 9.09483,
+    "nTrips": 280,
+    "nDays": 102,
+    "est": 9.32016,
     "support": "ci",
     "ci95": [
-     8.5733,
-     9.68118
+     8.79846,
+     9.88397
     ]
    },
    "classCounts": {
-    "U": 257,
+    "U": 279,
     "C": 0,
     "Z0": 0,
     "Zunk": 0,
     "Q": 1
    },
-   "socKwhSum": -25.41,
-   "socKwhSumShown": -25.189,
+   "socKwhSum": -28.907,
+   "socKwhSumShown": -28.686,
    "socKwhByClass": {
-    "U": -25.189,
+    "U": -28.686,
     "C": 0.0,
     "Z0": 0.0,
     "Zunk": 0.0,
@@ -526,81 +526,81 @@
    }
   },
   "5+": {
-   "nTripsAllClasses": 160,
-   "nTripsShown": 159,
+   "nTripsAllClasses": 173,
+   "nTripsShown": 172,
    "nTripsFuelNotObserved": 1,
-   "km": 4029.63,
+   "km": 5046.79,
    "U": {
-    "nTrips": 159,
-    "nDays": 77,
-    "est": 5.44586,
+    "nTrips": 172,
+    "nDays": 83,
+    "est": 5.62138,
     "support": "ci",
     "ci95": [
-     5.25923,
-     5.62598
+     5.36729,
+     5.87851
     ]
    },
    "UplusC": {
-    "nTrips": 159,
-    "nDays": 77,
-    "est": 5.44586,
+    "nTrips": 172,
+    "nDays": 83,
+    "est": 5.62138,
     "support": "ci",
     "ci95": [
-     5.25923,
-     5.62598
+     5.36729,
+     5.87851
     ]
    },
    "UplusZ0": {
-    "nTrips": 159,
-    "nDays": 77,
-    "est": 5.44586,
+    "nTrips": 172,
+    "nDays": 83,
+    "est": 5.62138,
     "support": "ci",
     "ci95": [
-     5.25923,
-     5.62598
+     5.36729,
+     5.87851
     ]
    },
    "bracketLow": {
-    "nTrips": 160,
-    "nDays": 78,
-    "est": 5.43603,
+    "nTrips": 173,
+    "nDays": 84,
+    "est": 5.61328,
     "support": "ci",
     "ci95": [
-     5.24605,
-     5.61585
+     5.36521,
+     5.87476
     ]
    },
    "bracketHigh": {
-    "nTrips": 160,
-    "nDays": 78,
-    "est": 5.43603,
+    "nTrips": 173,
+    "nDays": 84,
+    "est": 5.61328,
     "support": "ci",
     "ci95": [
-     5.24605,
-     5.61585
+     5.36521,
+     5.87476
     ]
    },
    "bracketHighP95Step": {
-    "nTrips": 160,
-    "nDays": 78,
-    "est": 5.43605,
+    "nTrips": 173,
+    "nDays": 84,
+    "est": 5.6133,
     "support": "ci",
     "ci95": [
-     5.24619,
-     5.61588
+     5.36523,
+     5.87476
     ]
    },
    "classCounts": {
-    "U": 159,
+    "U": 172,
     "C": 0,
     "Z0": 0,
     "Zunk": 0,
     "Q": 1
    },
-   "socKwhSum": 2.762,
-   "socKwhSumShown": 2.636,
+   "socKwhSum": 2.52,
+   "socKwhSumShown": 2.394,
    "socKwhByClass": {
-    "U": 2.636,
+    "U": 2.394,
     "C": 0.0,
     "Z0": 0.0,
     "Zunk": 0.0,
@@ -608,165 +608,165 @@
    }
   },
   "0.5+": {
-   "nTripsAllClasses": 635,
-   "nTripsShown": 632,
+   "nTripsAllClasses": 699,
+   "nTripsShown": 696,
    "nTripsFuelNotObserved": 3,
-   "km": 5043.67,
+   "km": 6159.12,
    "U": {
-    "nTrips": 587,
-    "nDays": 109,
-    "est": 6.22764,
+    "nTrips": 644,
+    "nDays": 122,
+    "est": 6.33614,
     "support": "ci",
     "ci95": [
-     5.94638,
-     6.61112
+     6.07901,
+     6.67144
     ]
    },
    "UplusC": {
-    "nTrips": 587,
-    "nDays": 109,
-    "est": 6.22764,
+    "nTrips": 644,
+    "nDays": 122,
+    "est": 6.33614,
     "support": "ci",
     "ci95": [
-     5.94638,
-     6.61112
+     6.07901,
+     6.67144
     ]
    },
    "UplusZ0": {
-    "nTrips": 632,
-    "nDays": 109,
-    "est": 6.17825,
+    "nTrips": 696,
+    "nDays": 122,
+    "est": 6.2898,
     "support": "ci",
     "ci95": [
-     5.91511,
-     6.5408
+     6.04206,
+     6.60849
     ]
    },
    "bracketLow": {
-    "nTrips": 635,
-    "nDays": 112,
-    "est": 6.16456,
+    "nTrips": 699,
+    "nDays": 125,
+    "est": 6.27839,
     "support": "ci",
     "ci95": [
-     5.92298,
-     6.51654
+     6.03815,
+     6.59403
     ]
    },
    "bracketHigh": {
-    "nTrips": 635,
-    "nDays": 112,
-    "est": 6.16457,
+    "nTrips": 699,
+    "nDays": 125,
+    "est": 6.2784,
     "support": "ci",
     "ci95": [
-     5.92298,
-     6.51655
+     6.03815,
+     6.59405
     ]
    },
    "bracketHighP95Step": {
-    "nTrips": 635,
-    "nDays": 112,
-    "est": 6.16552,
+    "nTrips": 699,
+    "nDays": 125,
+    "est": 6.27929,
     "support": "ci",
     "ci95": [
-     5.92366,
-     6.51764
+     6.03884,
+     6.59539
     ]
    },
    "classCounts": {
-    "U": 587,
+    "U": 644,
     "C": 0,
-    "Z0": 45,
+    "Z0": 52,
     "Zunk": 0,
     "Q": 3
    },
-   "socKwhSum": -20.664,
-   "socKwhSumShown": -20.507,
+   "socKwhSum": -22.932,
+   "socKwhSumShown": -22.774,
    "socKwhByClass": {
-    "U": -30.755,
+    "U": -34.671,
     "C": 0.0,
-    "Z0": 10.248,
+    "Z0": 11.896,
     "Zunk": 0.0,
     "Q": -0.158
    }
   },
   "noFloor": {
-   "nTripsAllClasses": 649,
-   "nTripsShown": 646,
+   "nTripsAllClasses": 719,
+   "nTripsShown": 716,
    "nTripsFuelNotObserved": 3,
-   "km": 5048.82,
+   "km": 6166.46,
    "U": {
-    "nTrips": 590,
-    "nDays": 109,
-    "est": 6.22963,
+    "nTrips": 647,
+    "nDays": 122,
+    "est": 6.33774,
     "support": "ci",
     "ci95": [
-     5.94889,
-     6.61374
+     6.08085,
+     6.67345
     ]
    },
    "UplusC": {
-    "nTrips": 590,
-    "nDays": 109,
-    "est": 6.22963,
+    "nTrips": 647,
+    "nDays": 122,
+    "est": 6.33774,
     "support": "ci",
     "ci95": [
-     5.94889,
-     6.61374
+     6.08085,
+     6.67345
     ]
    },
    "UplusZ0": {
-    "nTrips": 646,
-    "nDays": 109,
-    "est": 6.17553,
+    "nTrips": 716,
+    "nDays": 122,
+    "est": 6.28526,
     "support": "ci",
     "ci95": [
-     5.91438,
-     6.53697
+     6.03948,
+     6.60099
     ]
    },
    "bracketLow": {
-    "nTrips": 649,
-    "nDays": 112,
-    "est": 6.16186,
+    "nTrips": 719,
+    "nDays": 125,
+    "est": 6.27387,
     "support": "ci",
     "ci95": [
-     5.92198,
-     6.51151
+     6.03499,
+     6.58714
     ]
    },
    "bracketHigh": {
-    "nTrips": 649,
-    "nDays": 112,
-    "est": 6.16187,
+    "nTrips": 719,
+    "nDays": 125,
+    "est": 6.27388,
     "support": "ci",
     "ci95": [
-     5.92199,
-     6.51153
+     6.035,
+     6.58715
     ]
    },
    "bracketHighP95Step": {
-    "nTrips": 649,
-    "nDays": 112,
-    "est": 6.16303,
+    "nTrips": 719,
+    "nDays": 125,
+    "est": 6.27504,
     "support": "ci",
     "ci95": [
-     5.92311,
-     6.51303
+     6.03609,
+     6.58868
     ]
    },
    "classCounts": {
-    "U": 590,
+    "U": 647,
     "C": 0,
-    "Z0": 56,
+    "Z0": 69,
     "Zunk": 0,
     "Q": 3
    },
-   "socKwhSum": -19.131,
-   "socKwhSumShown": -18.973,
+   "socKwhSum": -20.538,
+   "socKwhSumShown": -20.38,
    "socKwhByClass": {
-    "U": -30.534,
+    "U": -34.45,
     "C": 0.0,
-    "Z0": 11.561,
+    "Z0": 14.07,
     "Zunk": 0.0,
     "Q": -0.158
    }
@@ -784,8 +784,8 @@
    "litresCounter": 0.0
   },
   "Z0": {
-   "nTrips": 11,
-   "km": 3.834,
+   "nTrips": 17,
+   "km": 6.012,
    "litresCounter": 0.0
   },
   "Zunk": {
@@ -800,26 +800,26 @@
   }
  },
  "shares": {
-  "nTripsF": 649,
-  "kmF": 5048.8,
-  "tripShareUnder2km": 0.3559,
-  "tripShareUnder1km": 0.1017,
-  "kmShareUnder2km": 0.0587,
-  "kmShareUnder1km": 0.0086,
-  "classShare_Z0_ofTripsUnder2km": 0.2424,
+  "nTripsF": 719,
+  "kmF": 6166.5,
+  "tripShareUnder2km": 0.37,
+  "tripShareUnder1km": 0.1168,
+  "kmShareUnder2km": 0.054,
+  "kmShareUnder1km": 0.0088,
+  "classShare_Z0_ofTripsUnder2km": 0.2594,
   "classShare_Zunk_ofTripsUnder2km": 0.0,
-  "classShare_Q_ofTripsUnder2km": 0.0043
+  "classShare_Q_ofTripsUnder2km": 0.0038
  },
  "classesByCadence": {
   "fast": {
-   "U": 392,
+   "U": 448,
    "C": 0,
-   "Z0": 40,
+   "Z0": 53,
    "Zunk": 0,
    "Q": 0
   },
   "slow": {
-   "U": 198,
+   "U": 199,
    "C": 0,
    "Z0": 16,
    "Zunk": 0,
@@ -877,9 +877,9 @@
    "Q": 0
   },
   "202612": {
-   "U": 75,
+   "U": 132,
    "C": 0,
-   "Z0": 10,
+   "Z0": 23,
    "Zunk": 0,
    "Q": 0
   }
@@ -906,139 +906,139 @@
  "sensitivities": {
   "floorOnDfr": {
    "0.45": {
-    "nTrips": 588,
-    "nDays": 109,
-    "est": 6.22774,
+    "nTrips": 645,
+    "nDays": 122,
+    "est": 6.33621,
     "support": "ci",
     "ci95": [
-     5.94649,
-     6.61112
+     6.07908,
+     6.6715
     ]
    },
    "0.55": {
-    "nTrips": 587,
-    "nDays": 109,
-    "est": 6.22764,
+    "nTrips": 642,
+    "nDays": 122,
+    "est": 6.33026,
     "support": "ci",
     "ci95": [
-     5.94638,
-     6.61112
+     6.0728,
+     6.66493
     ]
    },
    "0.95": {
-    "nTrips": 570,
-    "nDays": 109,
-    "est": 6.20579,
+    "nTrips": 622,
+    "nDays": 122,
+    "est": 6.31115,
     "support": "ci",
     "ci95": [
-     5.929,
-     6.58598
+     6.05613,
+     6.64223
     ]
    },
    "1.05": {
-    "nTrips": 563,
-    "nDays": 109,
-    "est": 6.20036,
+    "nTrips": 614,
+    "nDays": 122,
+    "est": 6.30367,
     "support": "ci",
     "ci95": [
-     5.92249,
-     6.57743
+     6.04916,
+     6.6325
     ]
    }
   },
   "rateIntegralVolumeForU_cap5": {
-   "nTrips": 587,
-   "nDays": 109,
-   "est": 6.23137,
+   "nTrips": 644,
+   "nDays": 122,
+   "est": 6.33919,
    "support": "ci",
    "ci95": [
-    5.95188,
-    6.61485
+    6.08283,
+    6.67468
    ]
   },
   "dropResolution0.1Class": {
-   "nTrips": 561,
-   "nDays": 108,
-   "est": 6.41983,
+   "nTrips": 618,
+   "nDays": 121,
+   "est": 6.50443,
    "support": "ci",
    "ci95": [
-    6.09036,
-    6.89871
+    6.19492,
+    6.90104
    ]
   },
   "plusMinusHalfP95Step": {
    "plus": {
-    "nTrips": 587,
-    "nDays": 109,
-    "est": 6.23352,
+    "nTrips": 644,
+    "nDays": 122,
+    "est": 6.34141,
     "support": "ci",
     "ci95": [
-     5.95155,
-     6.61934
+     6.08387,
+     6.67852
     ]
    },
    "minus": {
-    "nTrips": 587,
-    "nDays": 109,
-    "est": 6.22176,
+    "nTrips": 644,
+    "nDays": 122,
+    "est": 6.33086,
     "support": "ci",
     "ci95": [
-     5.94143,
-     6.60288
+     6.0744,
+     6.66531
     ]
    }
   },
   "byCadence_0.5-2_U": {
    "fast": {
-    "nTrips": 110,
-    "nDays": 52,
-    "est": 10.9865,
+    "nTrips": 131,
+    "nDays": 62,
+    "est": 11.41053,
     "support": "ci",
     "ci95": [
-     9.90572,
-     12.09562
+     10.37087,
+     12.52148
     ]
    },
    "slow": {
-    "nTrips": 61,
-    "nDays": 28,
-    "est": 9.53532,
+    "nTrips": 62,
+    "nDays": 29,
+    "est": 9.48971,
     "support": "ci",
     "ci95": [
-     8.14095,
-     11.05854
+     8.14609,
+     11.05336
     ]
    }
   },
   "byStartTemperature_0.5-2_U": {
    "<40C": {
-    "nTrips": 79,
-    "nDays": 51,
-    "est": 13.79831,
+    "nTrips": 90,
+    "nDays": 61,
+    "est": 14.53647,
     "support": "ci",
     "ci95": [
-     12.35521,
-     15.29424
+     13.13179,
+     16.21552
     ]
    },
    "40-60C": {
-    "nTrips": 67,
-    "nDays": 46,
-    "est": 8.17242,
+    "nTrips": 77,
+    "nDays": 54,
+    "est": 8.10724,
     "support": "ci",
     "ci95": [
-     7.40213,
-     8.95689
+     7.38739,
+     8.87439
     ]
    },
    ">=60C": {
-    "nTrips": 25,
-    "nDays": 19,
-    "est": 6.63457,
+    "nTrips": 26,
+    "nDays": 20,
+    "est": 6.67204,
     "support": "ci",
     "ci95": [
-     5.93531,
-     7.28545
+     5.99632,
+     7.28544
     ]
    }
   },
@@ -1049,9 +1049,9 @@
  },
  "sideChange": {
   "0.5": {
-   "n": 1,
+   "n": 2,
    "toAbove": 0,
-   "toBelow": 1
+   "toBelow": 2
   },
   "1.0": {
    "n": 3,
@@ -1059,56 +1059,56 @@
    "toBelow": 3
   },
   "2.0": {
-   "n": 15,
+   "n": 17,
    "toAbove": 0,
-   "toBelow": 15
+   "toBelow": 17
   }
  },
  "verdict": {
   "bracketWidthHighMinusUZ0": {
-   "below0.5": 0.0019,
+   "below0.5": 0.0021,
    "0.5-1": 0.0008,
-   "1-2": -0.0578,
-   "2-5": -0.0299,
-   "5+": -0.0098,
-   "0.5+": -0.0137,
-   "noFloor": -0.0137
+   "1-2": -0.054,
+   "2-5": -0.0281,
+   "5+": -0.0081,
+   "0.5+": -0.0114,
+   "noFloor": -0.0114
   },
   "bandRangeOnlyOver2": [],
   "uz0MinusU": {
-   "est": -0.04939,
+   "est": -0.04633,
    "ci95": [
-    -0.08179,
-    -0.02859
+    -0.0746,
+    -0.0281
    ],
-   "nDaysUnion": 109
+   "nDaysUnion": 122
   },
   "uz0MinusUByRow": {
-   "below0.5": -10.223,
-   "0.5-1": -8.8802,
-   "1-2": -0.6628,
+   "below0.5": -11.2683,
+   "0.5-1": -9.3408,
+   "1-2": -0.615,
    "2-5": 0.0,
    "5+": 0.0,
-   "0.5+": -0.0494,
-   "noFloor": -0.0541
+   "0.5+": -0.0463,
+   "noFloor": -0.0525
   },
   "noMovementAtMargin": false,
   "pooledWithinMargin": true,
   "note": "noMovementAtMargin is the pre-registered rule over every row (false: the short bands move); pooledWithinMargin tests the pooled 0.5 km-and-up row only (point and paired interval inside +-0.1 L/100 km); the sentence that the exclusion does not move the rate is never shown"
  },
  "zEvidence": {
-  "Z0": 56,
+  "Z0": 69,
   "Zunk": 0,
   "reclassifiedToQ": 3
  },
  "milestone": "M931",
  "spec": "analyses/M931_spec.md Rev 2",
  "stats": {
-  "cacheHits": 878,
+  "cacheHits": 948,
   "extracted": 0,
   "noRawFile": 0,
   "m931": {
-   "cacheHits": 878,
+   "cacheHits": 948,
    "extracted": 0
   }
  },
@@ -1116,7 +1116,7 @@
  "seed": 42,
  "draws": 4000,
  "pandasVersion": "3.0.2",
- "masterMd5": "9a77e3e105f98f5d389be104f2c580a1",
- "rawListSha256": "7bfd9d372d2563a7961ecf1c6c4d0f0261b94e97243cb7e556b58bb173d786db",
- "toolSha256": "07eccfb62cab11eb52f8558a92f4a783e49784bed026560687e64772984cf93d"
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "rawListSha256": "12a25c5a35d26735232354539a8971e6d2ff387748ff4e27a5b2827bf45fe002",
+ "toolSha256": "c2af1050aa917634379c56b4827c2db6ff734d6c61202b9f349aedaa094558a5"
 }

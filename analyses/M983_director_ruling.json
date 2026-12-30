@@ -1,0 +1,47 @@
+{
+ "source": "research-director agent, 2026-12-29, on the discovery pass runs/20261228T192219Z (recorded by the main session from its hand-back; not an owner approval)",
+ "newMasterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "overall": "M983 may proceed; no PR until audits A1-A3 pass and the real run is re-ruled from final reports",
+ "gtr": "accept, conditional on A1; wording: model-derived, side of 0.5 not established; never generator majority, crossed 0.5, all variants above 0.5",
+ "urban": "accept, effective for publication after A2; day-clustered primary; thermal-class difference, never temperature effect",
+ "m321": "accepted after the M984 spec addendum naming the warning set",
+ "scenario": "no credit for G-S2 or G-S2b; MD5-bound acknowledged-pass exit path with test; cold outputs stay NOT SUPPORTED; fix the stale dashboard sentence",
+ "leafGuard": "no blanket acknowledgement; re-run, then exact-path acknowledgements with previous values",
+ "coldThreshold": "Cold effectiveDays 10.37 is above the owner's 10-day exploratory limit: keep Cold labelled exploratory until audit A3 and tell the owner",
+ "audits": [
+  "A1 closure on old and new drives",
+  "A2 urban 3-10 km contrast and added shoulder drives",
+  "A3 Cold km, days, effective days and M1-M3 adjusted contrasts"
+ ],
+ "leafRuling": {
+  "date": "2026-12-29",
+  "accept": "exact-path pins for 412 leaves (stamps 5, allYearModel 32, bmsPowerMapComposite 131, cohortContrast 3, regenDisplayV2 2, regenDisplayV2Compiled 225, seasonalCharts 1, socBandsLinked 9, coldChannelFamily 4)",
+  "holdFix": "accepted: a hold or escalation outlives the F2 flag; bms/output/35|60-63 stays held, no show ack; no new show acks",
+  "allYear": "month not testable (all October days in one inner fold), tyre coverage 0.6726; never 'no month effect'; Y4 and Y1a shown as selected with no out-of-sample skill shown",
+  "coldChannel": "rule 1 to rule 4 change goes in the CHANGELOG with old and new estimates; wording 'not established'; state that raw K3 still excludes 0; condition: script check of the new drives' channel-family map",
+  "socBands": "urban first-trigger reading change recorded in the CHANGELOG; displayAllowed stays false; blind audit before any citation",
+  "rules": "a new loss, or a pinned path that is not lost, returns to the Director"
+ },
+ "leafRulingAddendum": {
+  "date": "2026-12-29",
+  "accept": "pins for RpmSpeedSync leaving stillStale/carriedBlocks; 414 leaves",
+  "condition": "explain why it passes only in the third run and show leadLag equals the top-level block",
+  "explanation": "fresh core build keeps int lag keys; carry_lost_leaves added the previous string-key counts beside them and the stale ones won on load (runs 1 and 2, core cache miss). Run 3 used the cached JSON build (cache hit): top-level lagCounts 127/54/171/182/311 equal the builder values that runs 1 and 2 reported as 'fresh'. Fixed in tools/ingest_core.py (canonical JSON form before the carry), with a test"
+ },
+ "finalRuling": {
+  "date": "2026-12-29",
+  "decision": "GO for the PR once run is green with all pins exact, CI and release gate green, Y4 fold note and channel-family check recorded",
+  "cold": "exploratory=true with reason while overall or non-urban effective days are below 10; stricter than the owner's 10-day rule, so a Director deviation the owner may reverse",
+  "consequentPins": "3 cold raw 'reading' leaves removed by that label (pinned by the main session as a direct consequence; 417 pins)",
+  "audits": "A1 accept, A2 accept (state the day-interval seed), A3 numbers accepted",
+  "intKeyScan": "carried-leaf lists of a fresh and a cached build differ only in rpmSpeedSync lag counts"
+ },
+ "signalLookupBasisRuling": {
+  "date": "2026-12-29",
+  "decision": "accept: one leaf pinned (computedOnMasterMd5Note)",
+  "masterMd5": "eb7eeecf78689b4a041193e5feb4f7f6",
+  "why": "the old note was inaccurate: the block did record its master MD5",
+  "disclose": "carried from the 878-drive master before M939, which re-derived 10 rows; not recomputed on those rows or on the 70 new drives",
+  "blockValues": "equal to HEAD except provenance/notes/X3/basisLabel, which follows the live corpus of cloudCrossChecks"
+ }
+}

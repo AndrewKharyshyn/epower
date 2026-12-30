@@ -98,34 +98,50 @@
    "reference_fast_median_s": 0.971,
    "reference_slow_median_s": 1.407,
    "slower_than_reference_slow": false
+  },
+  {
+   "action": "check the app PID / polling settings (HV-current channel); fast polling was re-activated on 2026-10-09 and is expected",
+   "after_fast_in_batch_or_before": true,
+   "first_slow_date": "2026-12-20",
+   "first_slow_file": "2026-12-20_14-07-24.csv",
+   "first_slow_time": "14:07:39.346",
+   "flag": "cadence_slow_while_fast_expected",
+   "median_interval_new_slow_s": 1.12,
+   "n_fast_new": 69,
+   "n_new": 70,
+   "n_slow_new": 1,
+   "recorded_with_last_file": "2026-12-28_13-34-48.csv",
+   "reference_fast_median_s": 0.944,
+   "reference_slow_median_s": 1.404,
+   "slower_than_reference_slow": false
   }
  ],
  "last_regime": "fast",
  "last_seen": [
-  "2026-12-14",
-  "08:12:19.666",
-  "2026-12-14_08-12-05.csv"
+  "2026-12-28",
+  "13:35:14.686",
+  "2026-12-28_13-34-48.csv"
  ],
  "last_update": {
   "flags": [
    {
     "action": "check the app PID / polling settings (HV-current channel); fast polling was re-activated on 2026-10-09 and is expected",
     "after_fast_in_batch_or_before": true,
-    "first_slow_date": "2026-12-01",
-    "first_slow_file": "2026-12-01_19-55-00.csv",
-    "first_slow_time": "19:55:00.560",
+    "first_slow_date": "2026-12-20",
+    "first_slow_file": "2026-12-20_14-07-24.csv",
+    "first_slow_time": "14:07:39.346",
     "flag": "cadence_slow_while_fast_expected",
-    "median_interval_new_slow_s": 1.244,
-    "n_fast_new": 75,
-    "n_new": 82,
-    "n_slow_new": 7,
-    "reference_fast_median_s": 0.971,
-    "reference_slow_median_s": 1.407,
+    "median_interval_new_slow_s": 1.12,
+    "n_fast_new": 69,
+    "n_new": 70,
+    "n_slow_new": 1,
+    "reference_fast_median_s": 0.944,
+    "reference_slow_median_s": 1.404,
     "slower_than_reference_slow": false
    }
   ],
   "n_flags": 1,
-  "n_new_drives": 82
+  "n_new_drives": 70
  },
  "n_drives_at_bootstrap": 554,
  "rule": "regime per drive from the sidecar (fast: master I_sample_period_s < 1.05 s, M379a); flag = a new drive is slow while fast polling is expected (owner re-activated it 2026-10-09); report-only; thresholds fixed and not tuned (analyses/M396_spec.md)"

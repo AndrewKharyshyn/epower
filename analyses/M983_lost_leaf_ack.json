@@ -1,0 +1,1262 @@
+{
+ "ruling": "analyses/M983_director_ruling.json",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "ownerDecision": "none: no Andrii approval implied or required",
+ "note": "written by script: paths from the lost-leaf check on the discovery state with the predicted effect of the hold fix, previous values from the committed summary_arrays.json",
+ "leaves": {
+  "_artifactStamps/batteryVsAmbientPeakConvention/stampLineage/0/identity/reissuedFrom": {
+   "previous": "91c147b1d7c31ab572375fdcc2f12bdc"
+  },
+  "_artifactStamps/batteryVsAmbientPeakConvention/stampLineage/0/identity/reissueNote": {
+   "previous": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+  },
+  "_artifactStamps/heatSoakDelta/stampLineage/0/identity/reissuedFrom": {
+   "previous": "91c147b1d7c31ab572375fdcc2f12bdc"
+  },
+  "_artifactStamps/heatSoakDelta/stampLineage/0/identity/reissueNote": {
+   "previous": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+  },
+  "_artifactStamps/dashOdometerCoverage/upstreamHashes/driveMasterMd5": {
+   "previous": "9a77e3e105f98f5d389be104f2c580a1"
+  },
+  "allYearModel/stage0/outcomes/Y1b/candidates/month/gain": {
+   "previous": 0.10613003613432087
+  },
+  "allYearModel/stage0/outcomes/Y1b/candidates/month/p": {
+   "previous": 0.044
+  },
+  "allYearModel/stage0/outcomes/Y1b/candidates/month/holm": {
+   "previous": false
+  },
+  "allYearModel/stage0/outcomes/Y1b/candidates/month/block": {
+   "previous": "season"
+  },
+  "allYearModel/stage0/outcomes/Y1b/candidates/month/coverage": {
+   "previous": 1.0
+  },
+  "allYearModel/stage0/outcomes/Y1b/candidates/month/coverageUnit": {
+   "previous": "rows of the outcome frame with a value / rows of the frame (days)"
+  },
+  "allYearModel/stage0/outcomes/Y2/candidates/month/gain": {
+   "previous": 0.01005910404731805
+  },
+  "allYearModel/stage0/outcomes/Y2/candidates/month/p": {
+   "previous": 0.33375
+  },
+  "allYearModel/stage0/outcomes/Y2/candidates/month/holm": {
+   "previous": false
+  },
+  "allYearModel/stage0/outcomes/Y2/candidates/month/block": {
+   "previous": "season"
+  },
+  "allYearModel/stage0/outcomes/Y2/candidates/month/coverage": {
+   "previous": 1.0
+  },
+  "allYearModel/stage0/outcomes/Y2/candidates/month/coverageUnit": {
+   "previous": "rows of the outcome frame with a value / rows of the frame (days)"
+  },
+  "allYearModel/stage0/outcomes/Y2/candidates/tyreKpa/gain": {
+   "previous": -0.007412696473587285
+  },
+  "allYearModel/stage0/outcomes/Y2/candidates/tyreKpa/p": {
+   "previous": 0.81675
+  },
+  "allYearModel/stage0/outcomes/Y2/candidates/tyreKpa/holm": {
+   "previous": false
+  },
+  "allYearModel/stage0/outcomes/Y2/candidates/tyreKpa/block": {
+   "previous": "own"
+  },
+  "allYearModel/stage0/outcomes/Y3/candidates/month/gain": {
+   "previous": 0.010053216074029347
+  },
+  "allYearModel/stage0/outcomes/Y3/candidates/month/p": {
+   "previous": 0.334
+  },
+  "allYearModel/stage0/outcomes/Y3/candidates/month/holm": {
+   "previous": false
+  },
+  "allYearModel/stage0/outcomes/Y3/candidates/month/block": {
+   "previous": "season"
+  },
+  "allYearModel/stage0/outcomes/Y3/candidates/month/coverage": {
+   "previous": 1.0
+  },
+  "allYearModel/stage0/outcomes/Y3/candidates/month/coverageUnit": {
+   "previous": "rows of the outcome frame with a value / rows of the frame (days)"
+  },
+  "allYearModel/stage0/outcomes/Y3/candidates/tyreKpa/gain": {
+   "previous": -0.007418605037882277
+  },
+  "allYearModel/stage0/outcomes/Y3/candidates/tyreKpa/p": {
+   "previous": 0.817
+  },
+  "allYearModel/stage0/outcomes/Y3/candidates/tyreKpa/holm": {
+   "previous": false
+  },
+  "allYearModel/stage0/outcomes/Y3/candidates/tyreKpa/block": {
+   "previous": "own"
+  },
+  "allYearModel/stage0/outcomes/Y4/candidates/month/gain": {
+   "previous": 0.018708638051367566
+  },
+  "allYearModel/stage0/outcomes/Y4/candidates/month/p": {
+   "previous": 0.35025
+  },
+  "allYearModel/stage0/outcomes/Y4/candidates/month/holm": {
+   "previous": false
+  },
+  "allYearModel/stage0/outcomes/Y4/candidates/month/block": {
+   "previous": "season"
+  },
+  "allYearModel/stage0/outcomes/Y4/candidates/month/coverage": {
+   "previous": 1.0
+  },
+  "allYearModel/stage0/outcomes/Y4/candidates/month/coverageUnit": {
+   "previous": "rows of the outcome frame with a value / rows of the frame (days)"
+  },
+  "bmsPowerMapComposite/input/cells/35|40-50/reason": {
+   "previous": "fewer than 10 drives; fewer than 600 s"
+  },
+  "bmsPowerMapComposite/input/cells/35|50-55/flags/F4/1": {
+   "previous": "maxShareIntervalsDisjoint"
+  },
+  "bmsPowerMapComposite/input/cells/35|60-63/f2Shown": {
+   "previous": true
+  },
+  "bmsPowerMapComposite/input/cells/35|60-63/f2Label": {
+   "previous": "supported only after combining the two cadences; neither cadence alone meets the support floor"
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/median": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/p5": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/p95": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/maxShare": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/belowMaxMedian": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/belowMaxP5": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/medianOfMedians": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/median/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/median/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/p5/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/p5/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/p95/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/p95/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/maxShare/0": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/maxShare/1": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/belowMaxMedian": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/belowMaxP5": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/medianOfMedians/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/ci95/medianOfMedians/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/maxShareAtFlag": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/maxShareAtOwnMaximum/value": {
+   "previous": 0.4584
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/maxShareAtOwnMaximum/ci95/0": {
+   "previous": 0.1205
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/maxShareAtOwnMaximum/ci95/1": {
+   "previous": 0.735
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/maxShareAtFlagCi95/0": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/maxShareAtFlagCi95/1": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/sensitivities/commonGrid/median": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/sensitivities/commonGrid/ci95/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/sensitivities/commonGrid/ci95/1": {
+   "previous": 63.8
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/sensitivities/commonGrid/maxShare": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/sensitivities/commonGrid/gridKw": {
+   "previous": 0.1
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/f2Shown": {
+   "previous": true
+  },
+  "bmsPowerMapComposite/input/cells/35|63-66/f2Label": {
+   "previous": "supported only after combining the two cadences; neither cadence alone meets the support floor"
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/median": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/p5": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/p95": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/maxShare": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/belowMaxMedian": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/belowMaxP5": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/medianOfMedians": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/median/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/median/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/p5/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/p5/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/p95/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/p95/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/maxShare/0": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/maxShare/1": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/belowMaxMedian": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/belowMaxP5": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/medianOfMedians/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/ci95/medianOfMedians/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/maxShareAtFlag": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/maxShareAtOwnMaximum/value": {
+   "previous": 0.4941
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/maxShareAtOwnMaximum/ci95/0": {
+   "previous": 0.1438
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/maxShareAtOwnMaximum/ci95/1": {
+   "previous": 0.7593
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/maxShareAtFlagCi95/0": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/maxShareAtFlagCi95/1": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/sensitivities/commonGrid/median": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/sensitivities/commonGrid/ci95/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/sensitivities/commonGrid/ci95/1": {
+   "previous": 63.8
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/sensitivities/commonGrid/maxShare": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|66-69/sensitivities/commonGrid/gridKw": {
+   "previous": 0.1
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/median": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/p5": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/p95": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/maxShare": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/belowMaxMedian": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/belowMaxP5": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/medianOfMedians": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/median/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/median/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/p5/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/p5/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/p95/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/p95/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/maxShare/0": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/maxShare/1": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/belowMaxMedian": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/belowMaxP5": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/medianOfMedians/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/ci95/medianOfMedians/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/maxShareAtFlag": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/maxShareAtOwnMaximum/value": {
+   "previous": 0.4889
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/maxShareAtOwnMaximum/ci95/0": {
+   "previous": 0.1212
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/maxShareAtOwnMaximum/ci95/1": {
+   "previous": 0.7563
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/maxShareAtFlagCi95/0": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/maxShareAtFlagCi95/1": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/sensitivities/commonGrid/median": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/sensitivities/commonGrid/ci95/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/sensitivities/commonGrid/ci95/1": {
+   "previous": 63.8
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/sensitivities/commonGrid/maxShare": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/sensitivities/commonGrid/gridKw": {
+   "previous": 0.1
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/f2Shown": {
+   "previous": true
+  },
+  "bmsPowerMapComposite/input/cells/35|69-72/f2Label": {
+   "previous": "supported only after combining the two cadences; neither cadence alone meets the support floor"
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/median": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/p5": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/p95": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/maxShare": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/belowMaxMedian": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/belowMaxP5": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/medianOfMedians": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/median/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/median/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/p5/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/p5/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/p95/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/p95/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/maxShare/0": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/maxShare/1": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/belowMaxMedian": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/belowMaxP5": {
+   "previous": null
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/medianOfMedians/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/ci95/medianOfMedians/1": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/maxShareAtFlag": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/maxShareAtOwnMaximum/value": {
+   "previous": 0.4074
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/maxShareAtOwnMaximum/ci95/0": {
+   "previous": 0.1053
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/maxShareAtOwnMaximum/ci95/1": {
+   "previous": 0.6882
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/maxShareAtFlagCi95/0": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/maxShareAtFlagCi95/1": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/sensitivities/commonGrid/median": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/sensitivities/commonGrid/ci95/0": {
+   "previous": 63.75
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/sensitivities/commonGrid/ci95/1": {
+   "previous": 63.8
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/sensitivities/commonGrid/maxShare": {
+   "previous": 1.0
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/sensitivities/commonGrid/gridKw": {
+   "previous": 0.1
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/f2Shown": {
+   "previous": true
+  },
+  "bmsPowerMapComposite/input/ladderSoc55to66/35/f2Label": {
+   "previous": "supported only after combining the two cadences; neither cadence alone meets the support floor"
+  },
+  "bmsPowerMapComposite/output/cells/35|40-50/reason": {
+   "previous": "fewer than 10 drives; fewer than 600 s"
+  },
+  "cohortContrast/metrics/M1/contrasts/cold/adjusted/reason": {
+   "previous": "route stratum non-urban is below the floor in a cohort (not estimable; the unadjusted difference is shown)"
+  },
+  "cohortContrast/metrics/M2/contrasts/cold/adjusted/reason": {
+   "previous": "route stratum non-urban is below the floor in a cohort (not estimable; the unadjusted difference is shown)"
+  },
+  "cohortContrast/metrics/M3/contrasts/cold/adjusted/reason": {
+   "previous": "route stratum non-urban is below the floor in a cohort (not estimable; the unadjusted difference is shown)"
+  },
+  "regenDisplayV2/cohorts/cold/strata/fast/standardized/temperature/commonSupportBands/5": {
+   "previous": "band 69-72"
+  },
+  "regenDisplayV2/cohorts/cold/strata/fast/standardized/temperature/commonSupportBands/6": {
+   "previous": "band 72-100"
+  },
+  "regenDisplayV2Compiled/cohorts/all/views/temperature/bySoc/allSoc/rows/-10–0°C/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/all/views/temperature/bySoc/band 63-66/rows/0–10°C/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/all/standardized/speed/f1/notEvaluable/2": {
+   "previous": "80-90"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/temperature/bySoc/band 50-55/rows/30–40°C/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/eff": {
+   "previous": 68.66
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/ci95/0": {
+   "previous": 60.97
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/ci95/1": {
+   "previous": 72.93
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/precisionHalfWidth": {
+   "previous": 5.98
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/massRange/0": {
+   "previous": 68.4
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/massRange/1": {
+   "previous": 68.92
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/envelopePosition": {
+   "previous": 0.6596
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/conventionRange/strictOnly": {
+   "previous": 67.84
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/conventionRange/keptPlusTrimmed": {
+   "previous": 69.75
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/ci95Weeks/0": {
+   "previous": 61.88
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/ci95Weeks/1": {
+   "previous": 74.39
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/sensitivities/cadenceWeighted/eff": {
+   "previous": 67.11
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/sensitivities/cadenceWeighted/ci95/0": {
+   "previous": 59.4
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/sensitivities/cadenceWeighted/ci95/1": {
+   "previous": 70.38
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/sensitivities/ensClean/eff": {
+   "previous": 68.66
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/sensitivities/ensClean/ci95/0": {
+   "previous": 60.97
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/sensitivities/ensClean/ci95/1": {
+   "previous": 72.93
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/sensitivities/ensClean/n": {
+   "previous": 276
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/sensitivities/ensClean/status": {
+   "previous": "supported"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/f2Shown": {
+   "previous": true
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/90-100/f2Label": {
+   "previous": "supported only after combining the two cadences; neither cadence alone meets the support floor"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/rows/110-120/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/steps/7/a": {
+   "previous": "80-90"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/steps/7/b": {
+   "previous": "90-100"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/steps/7/stepPp": {
+   "previous": 5.38
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/steps/7/ci95Days/0": {
+   "previous": -11.73
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/steps/7/ci95Days/1": {
+   "previous": 10.3
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/steps/7/gapBetween": {
+   "previous": false
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/steps/7/basis": {
+   "previous": "observed cells of the selected SOC (not SOC-standardized)"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/allSoc/steps/7/label": {
+   "previous": "resolution not evaluable"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/eff": {
+   "previous": 61.19
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/ci95/0": {
+   "previous": 53.99
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/ci95/1": {
+   "previous": 70.07
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/precisionHalfWidth": {
+   "previous": 8.04
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/massRange/0": {
+   "previous": 60.27
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/massRange/1": {
+   "previous": 62.13
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/envelopePosition": {
+   "previous": 0.2966
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/conventionRange/strictOnly": {
+   "previous": 59.25
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/conventionRange/keptPlusTrimmed": {
+   "previous": 65.93
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/cadenceWeighted/eff": {
+   "previous": 61.32
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/cadenceWeighted/ci95/0": {
+   "previous": 53.68
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/cadenceWeighted/ci95/1": {
+   "previous": 70.24
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/ensClean/eff": {
+   "previous": 61.19
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/ensClean/ci95/0": {
+   "previous": 53.99
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/ensClean/ci95/1": {
+   "previous": 70.07
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/ensClean/n": {
+   "previous": 199
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/ensClean/status": {
+   "previous": "thin"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 55-60/narrative/thin/0": {
+   "previous": "40-50"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 60-63/rows/70-80/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 60-63/rows/70-80/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 60-63/rows/90-100/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 60-63/rows/110-120/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/eff": {
+   "previous": 64.24
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/ci95/0": {
+   "previous": 55.62
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/ci95/1": {
+   "previous": 74.59
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/precisionHalfWidth": {
+   "previous": 9.49
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/massRange/0": {
+   "previous": 63.84
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/massRange/1": {
+   "previous": 64.65
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/envelopePosition": {
+   "previous": 0.4701
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/conventionRange/strictOnly": {
+   "previous": 63.33
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/conventionRange/keptPlusTrimmed": {
+   "previous": 65.57
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/sensitivities/cadenceWeighted/eff": {
+   "previous": 63.3
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/sensitivities/cadenceWeighted/ci95/0": {
+   "previous": 58.46
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/sensitivities/cadenceWeighted/ci95/1": {
+   "previous": 76.22
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/sensitivities/ensClean/eff": {
+   "previous": 64.24
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/sensitivities/ensClean/ci95/0": {
+   "previous": 55.62
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/sensitivities/ensClean/ci95/1": {
+   "previous": 74.59
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/sensitivities/ensClean/n": {
+   "previous": 249
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/sensitivities/ensClean/status": {
+   "previous": "supported"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/f2Shown": {
+   "previous": true
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/70-80/f2Label": {
+   "previous": "supported only after combining the two cadences; neither cadence alone meets the support floor"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/eff": {
+   "previous": 67.42
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/ci95/0": {
+   "previous": 63.94
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/ci95/1": {
+   "previous": 76.28
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/precisionHalfWidth": {
+   "previous": 6.17
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/massRange/0": {
+   "previous": 67.16
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/massRange/1": {
+   "previous": 67.69
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/envelopePosition": {
+   "previous": 0.6316
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/conventionRange/strictOnly": {
+   "previous": 66.68
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/conventionRange/keptPlusTrimmed": {
+   "previous": 68.42
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/sensitivities/cadenceWeighted/eff": {
+   "previous": 67.16
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/sensitivities/cadenceWeighted/ci95/0": {
+   "previous": 63.78
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/sensitivities/cadenceWeighted/ci95/1": {
+   "previous": 78.93
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/sensitivities/ensClean/eff": {
+   "previous": 67.42
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/sensitivities/ensClean/ci95/0": {
+   "previous": 63.94
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/sensitivities/ensClean/ci95/1": {
+   "previous": 76.28
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/sensitivities/ensClean/n": {
+   "previous": 185
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/80-90/sensitivities/ensClean/status": {
+   "previous": "thin"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/90-100/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/rows/110-120/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/steps/5/a": {
+   "previous": "60-70"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/steps/5/b": {
+   "previous": "70-80"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/steps/5/stepPp": {
+   "previous": 4.12
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/steps/5/ci95Days/0": {
+   "previous": -4.93
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/steps/5/ci95Days/1": {
+   "previous": 14.94
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/steps/5/gapBetween": {
+   "previous": false
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/steps/5/basis": {
+   "previous": "observed cells of the selected SOC (not SOC-standardized)"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/steps/5/label": {
+   "previous": "resolution not evaluable"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/narrative/thin/3": {
+   "previous": "110-120"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 63-66/f7Sentence": {
+   "previous": "the shape across bins partly reflects the cadence mix"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 66-69/rows/70-80/f2Shown": {
+   "previous": true
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 66-69/rows/70-80/f2Label": {
+   "previous": "supported only after combining the two cadences; neither cadence alone meets the support floor"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 66-69/rows/90-100/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/eff": {
+   "previous": 57.72
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/ci95/0": {
+   "previous": 49.32
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/ci95/1": {
+   "previous": 66.98
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/precisionHalfWidth": {
+   "previous": 8.83
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/massRange/0": {
+   "previous": 57.32
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/massRange/1": {
+   "previous": 58.13
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/envelopePosition": {
+   "previous": 0.4095
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/conventionRange/strictOnly": {
+   "previous": 56.8
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/conventionRange/keptPlusTrimmed": {
+   "previous": 60.1
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/sensitivities/cadenceWeighted/eff": {
+   "previous": 57.71
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/sensitivities/cadenceWeighted/ci95/0": {
+   "previous": 48.0
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/sensitivities/cadenceWeighted/ci95/1": {
+   "previous": 68.85
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/sensitivities/ensClean/eff": {
+   "previous": 57.72
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/sensitivities/ensClean/ci95/0": {
+   "previous": 49.32
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/sensitivities/ensClean/ci95/1": {
+   "previous": 66.98
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/sensitivities/ensClean/n": {
+   "previous": 185
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/70-80/sensitivities/ensClean/status": {
+   "previous": "thin"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/rows/80-90/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 69-72/narrative/thin/2": {
+   "previous": "90-100"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/40-50/f2Shown": {
+   "previous": true
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/40-50/f2Label": {
+   "previous": "supported only after combining the two cadences; neither cadence alone meets the support floor"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/eff": {
+   "previous": 82.36
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/ci95/0": {
+   "previous": 57.81
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/ci95/1": {
+   "previous": 97.69
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/precisionHalfWidth": {
+   "previous": 19.94
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/massRange/0": {
+   "previous": 81.39
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/massRange/1": {
+   "previous": 83.36
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/envelopePosition": {
+   "previous": 0.754
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/conventionRange/strictOnly": {
+   "previous": 79.75
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/conventionRange/keptPlusTrimmed": {
+   "previous": 98.34
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/sensitivities/cadenceWeighted/eff": {
+   "previous": 78.72
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/sensitivities/cadenceWeighted/ci95/0": {
+   "previous": 57.4
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/sensitivities/cadenceWeighted/ci95/1": {
+   "previous": 91.26
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/sensitivities/ensClean/eff": {
+   "previous": 82.36
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/sensitivities/ensClean/ci95/0": {
+   "previous": 57.81
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/sensitivities/ensClean/ci95/1": {
+   "previous": 97.69
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/sensitivities/ensClean/n": {
+   "previous": 193
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/speed/bySoc/band 72-100/rows/60-70/sensitivities/ensClean/status": {
+   "previous": "thin"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/zones10/bySoc/band 63-66/rows/90-120/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/zones10/bySoc/band 63-66/rows/90-120/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/zones10/bySoc/band 66-69/rows/90-120/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/zones10/bySoc/band 72-100/rows/60-90/f2Shown": {
+   "previous": true
+  },
+  "regenDisplayV2Compiled/cohorts/shoulder/views/zones10/bySoc/band 72-100/rows/60-90/f2Label": {
+   "previous": "supported only after combining the two cadences; neither cadence alone meets the support floor"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/allSoc/rows/-10–0°C/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/allSoc/rows/20–30°C/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/allSoc/narrative/thin/1": {
+   "previous": "30–40°C"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 50-55/rows/30–40°C/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 50-55/rows/30–40°C/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 60-63/narrative/thin/0": {
+   "previous": "30–40°C"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 63-66/rows/20–30°C/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 63-66/rows/30–40°C/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 63-66/rows/30–40°C/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 63-66/narrative/thin/0": {
+   "previous": "30–40°C"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 66-69/rows/0–10°C/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 66-69/rows/30–40°C/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 66-69/rows/30–40°C/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 66-69/narrative/thin/0": {
+   "previous": "30–40°C"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 69-72/rows/0–10°C/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 69-72/rows/30–40°C/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/temperature/bySoc/band 69-72/rows/30–40°C/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/allSoc/rows/100-110/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/allSoc/rows/100-110/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/allSoc/narrative/thin/2": {
+   "previous": "100-110"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/eff": {
+   "previous": 37.32
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/ci95/0": {
+   "previous": 31.95
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/ci95/1": {
+   "previous": 44.04
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/precisionHalfWidth": {
+   "previous": 6.04
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/massRange/0": {
+   "previous": 36.74
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/massRange/1": {
+   "previous": 37.92
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/envelopePosition": {
+   "previous": 0.8163
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/conventionRange/strictOnly": {
+   "previous": 36.01
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/conventionRange/keptPlusTrimmed": {
+   "previous": 40.42
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/cadenceWeighted/eff": {
+   "previous": 37.59
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/cadenceWeighted/ci95/0": {
+   "previous": 32.12
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/cadenceWeighted/ci95/1": {
+   "previous": 44.55
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/ensClean/eff": {
+   "previous": 37.32
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/ensClean/ci95/0": {
+   "previous": 31.95
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/ensClean/ci95/1": {
+   "previous": 44.04
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/ensClean/n": {
+   "previous": 179
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/rows/40-50/sensitivities/ensClean/status": {
+   "previous": "thin"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 55-60/narrative/thin/0": {
+   "previous": "40-50"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/eff": {
+   "previous": 56.49
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/ci95/0": {
+   "previous": 47.81
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/ci95/1": {
+   "previous": 65.0
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/precisionHalfWidth": {
+   "previous": 8.59
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/massRange/0": {
+   "previous": 55.66
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/massRange/1": {
+   "previous": 57.36
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/envelopePosition": {
+   "previous": 0.1742
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/conventionRange/strictOnly": {
+   "previous": 54.95
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/conventionRange/keptPlusTrimmed": {
+   "previous": 59.05
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/sensitivities/cadenceWeighted/eff": {
+   "previous": 56.23
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/sensitivities/cadenceWeighted/ci95/0": {
+   "previous": 47.6
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/sensitivities/cadenceWeighted/ci95/1": {
+   "previous": 65.36
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/sensitivities/ensClean/eff": {
+   "previous": 56.49
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/sensitivities/ensClean/ci95/0": {
+   "previous": 47.81
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/sensitivities/ensClean/ci95/1": {
+   "previous": 65.0
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/sensitivities/ensClean/n": {
+   "previous": 153
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 60-63/rows/40-50/sensitivities/ensClean/status": {
+   "previous": "thin"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 63-66/rows/50-60/groups/slow/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 63-66/rows/90-100/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 63-66/rows/90-100/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 63-66/narrative/thin/3": {
+   "previous": "80-90"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 63-66/narrative/thin/4": {
+   "previous": "90-100"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 69-72/narrative/thin/1": {
+   "previous": "80-90"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 72-100/rows/80-90/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 72-100/rows/80-90/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 72-100/narrative/thin/2": {
+   "previous": "70-80"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/speed/bySoc/band 72-100/narrative/thin/3": {
+   "previous": "80-90"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/zones10/bySoc/allSoc/narrative/thin/0": {
+   "previous": "90-120"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/zones10/bySoc/band 60-63/rows/60-90/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/zones10/bySoc/band 60-63/rows/90-120/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/zones10/bySoc/band 60-63/rows/90-120/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/zones10/bySoc/band 63-66/rows/90-120/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/zones10/bySoc/band 63-66/rows/90-120/groups/fast/ciSuppressed": {
+   "previous": "days<5"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/views/zones10/bySoc/band 72-100/narrative/thin/0": {
+   "previous": "60-90"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/standardized/temperature/commonSupportBands/5": {
+   "previous": "band 69-72"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/standardized/temperature/commonSupportBands/6": {
+   "previous": "band 72-100"
+  },
+  "regenDisplayV2Compiled/cohorts/cold/standardized/speed/commonSupportBands/6": {
+   "previous": "band 72-100"
+  },
+  "seasonalCharts/_staleness/refreshedRawCharts/additiveLeavesNotRefreshed/EngineStartsByType": {
+   "previous": 44
+  },
+  "socBandsLinked/firstTrigger/byClass/mixed_highway/tertiles/entering/1": {
+   "previous": 2
+  },
+  "socBandsLinked/sensitivities/allGaps/e1/mixed_highway/tertilesEntering/1": {
+   "previous": 2
+  },
+  "socBandsLinked/sensitivities/inSampleExpectation/e1/mixed_highway/tertilesEntering/1": {
+   "previous": 2
+  },
+  "socBandsLinked/sensitivities/departureDayLeaveOut/e1/mixed_highway/tertilesEntering/1": {
+   "previous": 2
+  },
+  "socBandsLinked/sensitivities/censoredEventsIncluded/e1/mixed_highway/tertilesEntering/1": {
+   "previous": 2
+  },
+  "socBandsLinked/sensitivities/newRestrictedToGapLE24h/e1/mixed_highway/tertilesEntering/0": {
+   "previous": 2
+  },
+  "socBandsLinked/sensitivities/mechanicalCutoff1.0pp/e1/mixed_highway/tertilesEntering/1": {
+   "previous": 2
+  },
+  "socBandsLinked/sensitivities/dayChainBlocks/e1/mixed_highway/tertilesEntering/1": {
+   "previous": 2
+  },
+  "socBandsLinked/sensitivities/multiDayXBDropped/e1/mixed_highway/tertilesEntering/1": {
+   "previous": 2
+  },
+  "coldChannelFamily/contrasts/K2/standardised/startAmbient/reason": {
+   "previous": "a stratum holds fewer than 5 drives in a cell compared (cell B per stratum [51, 18], cell C [70, 1]): not estimable at this support"
+  },
+  "coldChannelFamily/contrasts/K3/standardised/startAmbient/reason": {
+   "previous": "a stratum holds fewer than 5 drives in a cell compared (cell AB per stratum [58, 80], cell C [70, 1]): not estimable at this support"
+  },
+  "coldChannelFamily/verdict/ladderParts/1": {
+   "previous": "no difference between the earlier alias-only and primary files is established"
+  },
+  "coldChannelFamily/verdict/robustnessNotes/0": {
+   "previous": "K2: not robust to the tripLength adjustment (the standardised interval includes 0)"
+  },
+  "_artifactStamps/seasonalCharts/carriedBlocks/0": {
+   "previous": "RpmSpeedSync"
+  },
+  "seasonalCharts/_staleness/stillStale/0": {
+   "previous": "RpmSpeedSync"
+  },
+  "cohortContrast/metrics/M1/contrasts/cold/raw/reading": {
+   "previous": "interval excludes zero"
+  },
+  "cohortContrast/metrics/M2/contrasts/cold/raw/reading": {
+   "previous": "interval includes zero (not distinguished at this support)"
+  },
+  "cohortContrast/metrics/M3/contrasts/cold/raw/reading": {
+   "previous": "interval includes zero (not distinguished at this support)"
+  },
+  "_artifactStamps/cloudSignalLookup/computedOnMasterMd5Note": {
+   "previous": "the carried block records no master MD5 of its own"
+  }
+ }
+}

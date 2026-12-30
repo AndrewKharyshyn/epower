@@ -11,13 +11,13 @@ Usage: python tools/heatsoak_gap_payload.py [--splice] [--dry-run] [--check]   (
 import copy, hashlib, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SRC_REL = "analyses/M909_rerun/M751_heatsoak_gap_sensitivity.json"      # M909: the M904 rerun repeated on the 878-drive master (DST-aware UTC pair join, gap table analyses/M909_cloud_gaps_878.csv)
-SRC_SHA = "0c4303fedd508a0cea6856702f75d8795ec2a805fa7bcd651e89a75c9de37591"
+SRC_REL = "analyses/M985_rerun/M751_heatsoak_gap_sensitivity.json"      # M909: the M904 rerun repeated on the 878-drive master (DST-aware UTC pair join, gap table analyses/M909_cloud_gaps_878.csv)
+SRC_SHA = "0f496389cd349292c1435dce6c38c3013ebea3543a06ba9129d0ccf103895dd0"
 SRC_M837_SHA = "2d94286d44a180269602b9a59d3c032d7431a0110a23eda7519140cb54097f2e"   # the M837 record (naive pair join); the carried decimationBracket leaf describes it
-STAMP_NOTE = "M758/M837/M904: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2; rerun with the DST-aware pair join under analyses/M904_spec.md Rev 2; refreshed on 878 drives under analyses/M909_spec.md)"
-REGISTERED_MASTER = "68d1189870cf86c8155ce248af29a465"
-N_DRIVES = 878
-GAP_TABLE_SHA = "83c73ce1a58f1ce297553f9a41a3887bb081579c1cf3e3e625c306b6a1bd8367"
+STAMP_NOTE = "M758/M837/M904: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2; rerun with the DST-aware pair join under analyses/M904_spec.md Rev 2; refreshed on 878 drives under analyses/M909_spec.md and on 948 drives under analyses/M985_spec.md)"
+REGISTERED_MASTER = "9d43013775f03224b12ac0d00da2d116"
+N_DRIVES = 948
+GAP_TABLE_SHA = "fbc580643fd1cbc1827353f777b5baa08420566572637822a85bd1352f3d278e"
 KEY = "heatSoakGapSensitivity"
 MATERIAL_BOUNDARY = "material (boundary result: the shift is below the smallest shift this support resolves; unadjusted for multiple comparisons)"
 BOUNDARY = "not distinguishable (interval lower bound at 0.0; boundary case, not evidence of no shift)"
@@ -57,6 +57,21 @@ def bin_label(lo, hi):
     return "%g h and longer" % lo if hi is None else "%g-%g h" % (lo, hi)
 
 
+def audit_note(res):
+    """M985 (Director ruling analyses/M985_director_ruling.json): audit record and the fragility of the boundary cells, every figure read from a file."""
+    a = json.load(open(os.path.join(ROOT, "analyses", "M985_heatsoak_audit.json"), encoding="utf-8"))
+    old = json.load(open(os.path.join(ROOT, "analyses", "M909_rerun", "M751_heatsoak_gap_sensitivity.json"), encoding="utf-8"))
+    cell = lambda r, key, lo, s: next(x for x in r["E2_retained_fraction_shift"][key] if x["gapLoH"] == lo)[s]
+    x = cell(res, "sensitivityInitExcessAbove3C", 12, "B")
+    c = cell(old, "primaryArrivalDay", 6, "C")
+    seeds = a["cell12to24B_ciLowerBySeed"]
+    return ("A blind reproduction (analyses/M985_heatsoak_audit.json) reproduced the pair counts, day counts, shifts and intervals of the 6-12 h and 12-24 h cells. "
+            "The 12-24 h stationary-only cell is a boundary result that depends on the bootstrap seed (interval lower bound %s), and with an initial excess above 3 C it reads %s "
+            "(shift %.2f pp, interval %.2f to %.2f). The 6-12 h cell without definite unlogged movement read %s on the 878-drive basis (%.2f pp), near the 5 pp threshold. "
+            "The shifts are below the smallest shift this support resolves and no correction for multiple comparisons is applied. The tau fit conditions on the outcome (residual excess above 0.5 C)."
+            % (", ".join("%.2f at seed %s" % (v, k) for k, v in seeds.items()), x["verdict"], x["shiftPp"], x["ci95Pp"][0], x["ci95Pp"][1], c["verdict"], c["shiftPp"]))
+
+
 def build(res, pin=SRC_SHA):
     if res.get("masterMd5") != REGISTERED_MASTER or res.get("registeredMasterMd5") != REGISTERED_MASTER:
         raise Stop("the registered result was not computed on the registered master")
@@ -91,12 +106,12 @@ def build(res, pin=SRC_SHA):
         tau[s] = d
     n_pairs = sum(r["pairsInBin"] for r in rows)
     basis = ("recomputed on the corpus of %d drives (master MD5 %s...; all pairs, set A), cloud gap table regenerated on the same corpus (sha256 %s...), ambient read through the shared reader (M755 basis); "
-             "recomputed at M837, rerun at M904 with the pair-to-cloud join compared in UTC (DST-aware) and refreshed at M909 on the larger corpus, not at every ingestion" % (N_DRIVES, REGISTERED_MASTER[:8], GAP_TABLE_SHA[:8]))
+             "recomputed at M837, rerun at M904 with the pair-to-cloud join compared in UTC (DST-aware) and refreshed at M985 on the larger corpus (previously at M909), not at every ingestion" % (N_DRIVES, REGISTERED_MASTER[:8], GAP_TABLE_SHA[:8]))
     block = {
         "basis": basis, "registeredMasterMd5": REGISTERED_MASTER, "corpusDrives": N_DRIVES, "pairsRegistered": res["reconciliation"]["pairs"],
         "sourceFile": SRC_REL, "sourceSha256": pin, "resultToolSha256": res["toolSha256"], "seed": res["seed"], "nBoot": res["nBoot"],
         "status": "estimated sensitivity block, auxiliary; not an article figure; recomputed once on the current corpus, not re-run at every ingestion",
-        "staleness": {"carried": False, "corpusDrives": N_DRIVES, "refreshedAt": "M909"},
+        "staleness": {"carried": False, "corpusDrives": N_DRIVES, "refreshedAt": "M985"},
         "setLabels": {"A": "all pairs, registered corpus", "C": "pairs without definite estimated unlogged movement (set C)",
                       "B": "stationary-consistent pairs only (set B)"},
         "bins": rows, "tau": tau, "overall": res["overall"], "unloggedPairCounts": {k: int(v) for k, v in res["unlogged_shares"].items()},
@@ -107,11 +122,11 @@ def build(res, pin=SRC_SHA):
             "setB": "Set B also selects on cloud coverage; B and C do not bracket the truth (cloud recall is below 1), so both are lower bounds.",
             "ambient": "Ambient is the hand-entered driving-time value, as in the table above.",
             "sensitivity": "A sensitivity of the registered-corpus median, not a replacement of any displayed figure.",
-            "audit": "A blind reproduction (analyses/M837_D2_blind_audit.json) reproduced the pair counts, day counts and point shifts of the 6-12 h and 12-24 h cells; interval endpoints differ by up to 0.6 pp. At the earlier 717-drive basis the 12-24 h cell without definite unlogged movement read not distinguishable; the M837 refresh changed it, and it stays a boundary result: the interval lower bound is close to zero, the ratio is fragile near zero denominators and no correction for multiple comparisons is applied. The tau fit conditions on the outcome (residual excess above 0.5 C).",
+            "audit": audit_note(res),
             "days": "Day counts are the calendar days of the arrival clusters in the registered result.",
             "unsupported": "not estimable at this support",
             "join": "The pair-to-cloud-gap join compares the gap in UTC (DST-aware, M904); the bins and the published pairing use the local-time gap. One pair across the 25 Oct 2026 clock change is re-labelled from no cloud row to driving observed; only the 24 h and longer bin changes.",
-            "decimationBracket": "The decimationBracket leaf (M887) was recomputed at M912 on the 878-drive master for this block's registered result (source sha256 %s...): a partial decimation resolution bracket, payload-only, never a correction." % SRC_SHA[:8],
+            "decimationBracket": "The decimationBracket leaf (M887) was recomputed at M912 on the 878-drive result and is carried on that basis, not recomputed for this %d-drive block: a partial decimation resolution bracket, payload-only, never a correction." % N_DRIVES,
         },
     }
     return block

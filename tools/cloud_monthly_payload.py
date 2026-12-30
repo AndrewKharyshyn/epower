@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """M776 (spec analyses/M776_spec.md Rev 2): additive payload block `cloudMonthlyCoverage`: monthly OBD distance beside speed-supported cloud movement outside the OBD logs (auxiliary, not an article figure).
 Reads ONLY the registered results analyses/M776_cloud_monthly.json and analyses/M739_unlogged_exposure.json, each pinned by file sha256 (PINS; recorded in the CHANGELOG entry); a mismatch or a missing file writes nothing and exits 3 (fails closed).
-Every number is copied from a registered field; every string is written here. Aggregates only: no coordinates, no per-drive tracks. The M776 result is a snapshot of the registered corpus (878 drives, M909); refreshing it is a re-run of
+Every number is copied from a registered field; every string is written here. Aggregates only: no coordinates, no per-drive tracks. The M776 result is a snapshot of the registered corpus (948 drives, M985); refreshing it is a re-run of
 tools/cloud_monthly_coverage.py, a new pin and a CHANGELOG entry (open item for the next ingestion).
 Writes only /cloudMonthlyCoverage in summary_arrays.json (deep-diff guarded). Idempotent.
 Usage: python tools/cloud_monthly_payload.py [--splice] [--dry-run] [--check]   (no flag = print the block)"""
 import copy, hashlib, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-A_DIR = os.path.join(ROOT, "analyses", "M930a_cloud_monthly")   # M930a: M776 re-run on the 878-drive master with first-row windows and the aligned M739 cross-reference; the M739 file is the unchanged M909 result (the 796-basis files in analyses/ stay frozen: M739 for cloudCrossChecks, M776 for the all-year model; M909 folder = earlier registration)
+A_DIR = os.path.join(ROOT, "analyses", "M985_cloud_monthly")   # M985: M739 and M776 re-run on the 948-drive master (M930a and earlier folders stay as registered)
 PINS = {
-    "M776_cloud_monthly.json": "937889636f1e843fd0ca9aee19d316c54a5bad892344b1c01762bc3fcc146f8b",
-    "M739_unlogged_exposure.json": "9dbf2476d0fead18d8ec54c131ab4783d9f8243a406e68ddac20582c6f2c20b2",
+    "M776_cloud_monthly.json": "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f",
+    "M739_unlogged_exposure.json": "1752b5c3ce26b4598f0ec4b4bab1153c796643193559307311a5207bc6be25dc",
 }
-REGISTERED_MASTER = "91c147b1d7c31ab572375fdcc2f12bdc"   # M776 re-run at M930a on the post-M919 master (878 drives); the M739 result stays on the M912 master 68d11898 and is verified by digest in crossReferenceM739
-REGISTERED_DRIVES = 878
+REGISTERED_MASTER = "9d43013775f03224b12ac0d00da2d116"   # M985: M739 and M776 re-run on the post-M983 master (948 drives)
+REGISTERED_DRIVES = 948
 KEY = "cloudMonthlyCoverage"
 MONTH_FIELDS = ("month", "partial", "obdKm", "obdDrives", "obdDays", "cloudOutsideKm", "cloudOutsideSteps", "cloudOutsideDays",
                 "e2SensitivityMinKm", "e2SensitivityMaxKm", "e2SensitivityMinKmGap35Plus", "e2SensitivityMaxKmGap35Plus", "small",
