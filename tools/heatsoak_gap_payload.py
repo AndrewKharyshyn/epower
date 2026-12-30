@@ -126,7 +126,7 @@ def build(res, pin=SRC_SHA):
             "days": "Day counts are the calendar days of the arrival clusters in the registered result.",
             "unsupported": "not estimable at this support",
             "join": "The pair-to-cloud-gap join compares the gap in UTC (DST-aware, M904); the bins and the published pairing use the local-time gap. One pair across the 25 Oct 2026 clock change is re-labelled from no cloud row to driving observed; only the 24 h and longer bin changes.",
-            "decimationBracket": "The decimationBracket leaf (M887) was computed at M912 on the 878-drive result and is carried on that basis, not recomputed for this %d-drive block: a partial decimation resolution bracket, payload-only, never a correction." % N_DRIVES,
+            "decimationBracket": "The decimationBracket leaf (M887) was recomputed at M912 on the 878-drive result and is carried on that basis, not recomputed for this %d-drive block: a partial decimation resolution bracket, payload-only, never a correction." % N_DRIVES,
         },
     }
     return block

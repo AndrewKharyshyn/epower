@@ -28,5 +28,6 @@ n_on = [int((pd.read_csv(io.BytesIO(D.thin_bytes(raw, 2, p)), low_memory=False)[
 assert sorted(n_on) == [1, 1] and int((orig[M.RPM_COL] > 800).sum()) == 2, n_on
 # the stored block basis
 A = json.load(open("summary_arrays.json", encoding="utf-8"))["socHysteresisV2"]
-assert A["nDrivesCovered"] == 606 and A["frozenBasis"] is True and A["nStartAtRisk"] == 463303
+# M984: the block was refitted on 948 drives (owner request); the M878 bracket in analyses/ stays on the 606-drive frozen basis
+assert A["nDrivesCovered"] == 948 and A["frozenBasis"] is False and A["nStartAtRisk"] == 615258
 print("test_m878_soc_hysteresis_v2_decimation OK")

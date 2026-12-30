@@ -8,5 +8,7 @@ A = json.load(open(os.path.join(REPO, "summary_arrays.json"), encoding="utf-8"))
 M = A["socHysteresisV2"]["tempLadderMonitor"]
 assert M["newDrivesSinceBasis"] == M["currentNDrives"] - M["basisNDrives"]
 for side in ("start", "stop"):
-    assert M["sides"][side]["observedRangeC"][0] < A["socHysteresisV2"]["tempLadder"][side]["tpackMinC"], side      # a region outside the fit exists, so the shading appears
+    lo, fit = M["sides"][side]["observedRangeC"][0], A["socHysteresisV2"]["tempLadder"][side]["tpackMinC"]
+    # a carried fit leaves a region outside its domain (shaded); a fit on the whole corpus (M984 refit) leaves none
+    assert lo < fit if M["newDrivesSinceBasis"] else lo >= fit, side
 print("PASS test_m640_hazard_domain")
