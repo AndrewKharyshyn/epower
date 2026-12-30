@@ -56,6 +56,17 @@ def main():
         assert ids.index("cloud_import") < ids.index("ingest_core") < ids.index("cloud_refresh") < ids.index("cloud_payload") < ids.index("carried_register")
         a = {"verdict": {"VCM": {"text": "falsified"}, "owner": "not testable"}}
         assert SR.changed_verdicts(a, a) == [] and SR.changed_verdicts(a, {"verdict": {"VCM": {"text": "supported"}, "owner": "not testable"}}) == ["VCM: falsified -> supported"]
+        leaf = lambda *s: {"socTertiles": {"M1": {str(i): {"sign": x} for i, x in enumerate(s)}}}
+        assert SR.tertile_sign_differs(leaf("up", "up", "down")) and not SR.tertile_sign_differs(leaf("up", "up"))
+        hz = {"pedalContrast": {"sandwichCi95": [0.8, 1.1], "monotonicity": {"nondecreasing": False}}, "simulation": {"gatedCriteriaPass": True}}
+        sim = {c: {"nullFalsePositive": 0.2, "gatePass": False, "plantedCoverage95": 0.89} for c in ("fast", "slow")}
+        st = {"simulation": {"strata": sim}, "strata": {"fast": {"trendDescriptive": {"includesZero": True}}}}
+        assert SR.status_breaks(hz, st) == []
+        hz["pedalContrast"]["sandwichCi95"] = [1.05, 1.2]
+        st["strata"]["fast"]["trendDescriptive"]["includesZero"] = False
+        assert len(SR.status_breaks(hz, st)) == 2
+        write(os.path.join(tmp, "ack.json"), '{"masterMd5": "abc"}')
+        assert SR.acknowledged("ack.json", "abc", root=tmp) and not SR.acknowledged("ack.json", "def", root=tmp) and not SR.acknowledged(None, "abc", root=tmp)
         print("test_m994_auto_refresh: OK")
     finally:
         os.environ.clear()

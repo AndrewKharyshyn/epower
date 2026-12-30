@@ -9,30 +9,30 @@
   "EDGE_S": 20.0,
   "GAP_FACTOR": 2.0
  },
- "nCleanDrives": 651,
+ "nCleanDrives": 934,
  "exclusionCounts": {
-  "notStep": 575542,
-  "preNotSteady": 53029,
-  "postUnstable": 9874,
-  "gap": 10,
-  "nearEdge": 90,
-  "overlap": 66,
-  "skewTooLarge": 82,
+  "notStep": 797525,
+  "preNotSteady": 63092,
+  "postUnstable": 12452,
+  "gap": 14,
+  "nearEdge": 144,
+  "overlap": 89,
+  "skewTooLarge": 104,
   "noVoltage": 0,
-  "chargeDirection": 71288
+  "chargeDirection": 86359
  },
- "nEvents": 1916,
+ "nEvents": 2460,
  "supportLadder": "10 drives with >= 3 events on 5 days",
  "strata": {
   "fast": {
-   "drives": 227,
-   "drivesWithEvents": 158,
-   "drivesWithAtLeast3Events": 81,
-   "daysWithAtLeast3Events": 40,
-   "events": 662,
-   "gapMedianS": 0.8674999999999784,
-   "gapP90S": 1.07279999999987,
-   "plausibleShare": 0.947129909365559,
+   "drives": 501,
+   "drivesWithEvents": 317,
+   "drivesWithAtLeast3Events": 121,
+   "daysWithAtLeast3Events": 64,
+   "events": 1193,
+   "gapMedianS": 0.9160000000000537,
+   "gapP90S": 1.1671999999997296,
+   "plausibleShare": 0.9480301760268232,
    "byMonth": {
     "2026-08": {
      "drives": 43,
@@ -47,18 +47,22 @@
      "events": 183
     },
     "2026-11": {
-     "drives": 12,
-     "events": 89
+     "drives": 31,
+     "events": 280
+    },
+    "2026-12": {
+     "drives": 21,
+     "events": 340
     }
    },
    "byThermal": {
     "cold": {
-     "drives": 12,
-     "events": 95
+     "drives": 43,
+     "events": 525
     },
     "shoulder": {
-     "drives": 17,
-     "events": 154
+     "drives": 26,
+     "events": 255
     },
     "warm": {
      "drives": 52,
@@ -67,14 +71,14 @@
    }
   },
   "slow": {
-   "drives": 424,
-   "drivesWithEvents": 298,
-   "drivesWithAtLeast3Events": 129,
-   "daysWithAtLeast3Events": 59,
-   "events": 1254,
-   "gapMedianS": 1.267499999999984,
-   "gapP90S": 1.7400000000011233,
-   "plausibleShare": 0.94896331738437,
+   "drives": 433,
+   "drivesWithEvents": 303,
+   "drivesWithAtLeast3Events": 130,
+   "daysWithAtLeast3Events": 60,
+   "events": 1267,
+   "gapMedianS": 1.268000000000029,
+   "gapP90S": 1.7400000000000007,
+   "plausibleShare": 0.9494869771112865,
    "byMonth": {
     "2026-05": {
      "drives": 8,
@@ -102,13 +106,17 @@
     },
     "2026-11": {
      "drives": 1,
+     "events": 13
+    },
+    "2026-12": {
+     "drives": 1,
      "events": 12
     }
    },
    "byThermal": {
     "cold": {
-     "drives": 0,
-     "events": 4
+     "drives": 1,
+     "events": 17
     },
     "shoulder": {
      "drives": 30,

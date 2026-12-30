@@ -9977,6 +9977,74 @@ function SocEpisodesView() {
   );
 }
 
+// M996 (spec analyses/M996_spec.md; Director conditions analyses/M996_director_ruling.json): the three study displays. Every number and caveat is bound to the payload.
+const M996_TH = { textAlign: "left", fontSize: 9, color: "#64748b", padding: "3px 8px", borderBottom: "1px solid #e2e8f0" };
+const M996_TD = { fontSize: 10, padding: "3px 8px", borderBottom: "1px solid #f1f5f9" };
+function M996Notes({ block, extra }) {
+  return (<div style={{ fontSize: 9.5, color: "#64748b", lineHeight: 1.6, marginTop: 6 }}>
+    <div>{block.caveat}</div>
+    {extra && <div>{extra}</div>}
+    <div>{block.auditNote} Not an article figure.</div>
+  </div>);
+}
+function M996Table({ head, rows }) {
+  return (<div style={{ overflowX: "auto" }}><table style={{ borderCollapse: "collapse", minWidth: 460 }}>
+    <thead><tr>{head.map(h => <th key={h} style={M996_TH}>{h}</th>)}</tr></thead>
+    <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} style={M996_TD}>{c}</td>)}</tr>)}</tbody>
+  </table></div>);
+}
+function StartHazardStudy() {
+  const H = S.engineStartHazard;
+  if (!H || !H.caveat) return null;
+  const c = H.pedalContrast, n = H.population;
+  const excl = Object.keys(H.sensitivities || {}).filter(k => { const v = H.sensitivities[k]; return v && v.sandwichCi95 && (v.sandwichCi95[1] < 1 || v.sandwichCi95[0] > 1); });
+  return (<div data-m996="hazard">
+    <p style={{ fontSize: 11, color: "#334155", margin: "0 0 6px" }}>While the engine is off: does a stronger accelerator-pedal input go with a higher chance of an engine start (RPM onset) in the next moment? A hazard ratio of 1 means no difference.</p>
+    <M996Table head={["drives", "days", "starts (RPM onsets)", "hazard ratio, high vs low pedal", "95 % interval", "status"]}
+      rows={[[n.drives, n.days, n.onsets, c.hazardRatio.toFixed(2), `${c.sandwichCi95[0].toFixed(2)}–${c.sandwichCi95[1].toFixed(2)}`, "not established"]]} />
+    <M996Notes block={H} extra={excl.length ? `Sensitivity variants whose interval excludes 1 (values not shown): ${excl.join(", ")}.` : null} />
+    {H.speedBandContrast && <div style={{ fontSize: 9.5, color: "#64748b", lineHeight: 1.6, marginTop: 4 }}>40–60 against 20–40 km/h: {H.speedBandContrast.directionCaveat}</div>}
+  </div>);
+}
+function RpmWindowShares() {
+  const A = S.oemCrossCheckC1, B = S.oemCrossCheckC2;
+  if (!A || !A.caveat || !B) return null;
+  const rows = [];
+  [[A, "C1_150", "near the quoted best-fuel-efficiency speed"], [B, "C2_100", "near the quoted maximum-output speed"]].forEach(([blk, key, label]) => {
+    ["fast", "slow"].forEach(cad => {
+      const at = thr => ((((blk.rows || {})[cad] || {}).all || {})[thr] || {})[key];
+      const v = at("thr400"), w = at("thr300");
+      if (!v) return;
+      const share = x => (x && x.pct != null) ? `${x.pct < 1 ? x.pct.toFixed(3) : x.pct.toFixed(1)} %` : "—";
+      rows.push([label, v.windowRpm ? `${v.windowRpm[0]}–${v.windowRpm[1]} rpm` : "—", `${cad}-polled`, share(v),
+        (v.ci95 ? `${v.ci95[0] < 1 ? v.ci95[0].toFixed(3) : v.ci95[0].toFixed(1)}–${v.ci95[1] < 1 ? v.ci95[1].toFixed(3) : v.ci95[1].toFixed(1)}` : "—"),
+        v.inWindowSeconds != null ? v.inWindowSeconds : "—", v.drives, v.days, share(w)]);
+    });
+  });
+  return (<div data-m996="rpm-windows">
+    <p style={{ fontSize: 11, color: "#334155", margin: "0 0 6px" }}>What share of engine-on time is spent close to the two engine speeds the manufacturer quotes?</p>
+    <M996Table head={["window", "rpm", "drives group", "share of engine-on time (rpm > 400)", "95 % interval, %", "seconds in window", "drives", "days", "share if engine-on is rpm > 300"]} rows={rows} />
+    <M996Notes block={A} />
+  </div>);
+}
+function StepResistanceStudy() {
+  const R = S.stepResistance;
+  if (!R || !R.caveat) return null;
+  const rows = ["fast", "slow"].filter(c => R.strata[c] && R.strata[c].medianMohm != null).map(c => {
+    const v = R.strata[c];
+    return [`${c}-polled`, v.medianMohm.toFixed(1), `${v.iqrMohm[0].toFixed(1)}–${v.iqrMohm[1].toFixed(1)}`, v.events, v.drives, v.days, `${v.eventGapMedianS.toFixed(1)} s`];
+  });
+  const out = o => o && o.cr1Ci95 && (o.cr1Ci95[1] < 0 || o.cr1Ci95[0] > 0);
+  const anyOut = ["fast", "slow"].some(c => Object.values((R.strata[c] || {}).sensitivities || {}).some(out))
+    || Object.values(R.stepThresholdSensitivity || {}).some(b => Object.values(b).some(out))
+    || Object.values(R.chargeDirectionSensitivity || {}).some(out);
+  return (<div data-m996="step-resistance">
+    <p style={{ fontSize: 11, color: "#334155", margin: "0 0 6px" }}>When the battery current jumps suddenly, how much does the pack voltage move? The ratio is an estimate of internal resistance.</p>
+    <M996Table head={["drives group", "median, mΩ", "middle half, mΩ", "current steps", "drives", "days", "median sampling gap"]} rows={rows} />
+    <M996Notes block={R} extra={anyOut ? "Some sensitivity variants of the withheld trend have intervals that exclude zero; no trend is read from them." : null} />
+  </div>);
+}
+
 function SocCeilingView() {
   const V = S.socCeilingView;
   if (!V || !V.cells) return null;
@@ -14677,6 +14745,8 @@ export default function App() {
         <Section sid="aux-climate-load" title="HV Aux/Climate Load vs Ambient (exploratory)" accent="#ea580c"><AuxLoadAmbient/></Section>
         <Section sid="mountain-road" title="Mountain-Road Pattern — Grade, Buffer State and Dissipation" accent="#7c3aed"><MountainPattern/></Section>
         {S.gradeClassShares && <Section sid="grade-class-shares" title={S.gradeClassShares.title} accent="#7c3aed"><GradeClassShares/></Section>}
+        {S.engineStartHazard&&S.engineStartHazard.caveat && <Section sid="start-hazard" title="Engine-start hazard and the accelerator pedal (not established)" accent="#7c3aed"><StartHazardStudy/></Section>}
+        {S.oemCrossCheckC1&&S.oemCrossCheckC1.caveat && <Section sid="rpm-windows" title="Engine-on time near the two quoted engine speeds (descriptive)" accent="#7c3aed"><RpmWindowShares/></Section>}
         <Section sid="engine-off-travel" seasonAware title="Engine-Off Travel — Distance Share &amp; Longest Engine-Off Run" accent="#059669"><EvTraction/></Section>
         {S.regimeTransition && (()=>{const RT=S.regimeTransition;
           const LBL={urban:"Urban",mixed:"Mixed",mixed_highway:"Mixed-Hwy",highway:"Highway"};
@@ -15684,6 +15754,7 @@ export default function App() {
         <Section title="Battery-health evidence status (all-data)">
           <HealthStatusCard/>
         </Section>
+        {S.stepResistance&&S.stepResistance.caveat && <Section sid="step-resistance" title="Apparent step resistance of the battery pack (estimated; no trend)" accent="#0d9488"><StepResistanceStudy/></Section>}
         <Section title="Risk Assessment">
           <div data-risk-severity-note="1" style={{fontSize:9.5,color:"#475569",background:"#f8fafc",border:"1px solid #e2e8f0",borderRadius:6,padding:"5px 8px",marginBottom:8}}>
             Severity labels below are a scenario ranking against generic Li-ion reference thresholds (20 °C / 44 °C), not validated Nissan limits and not observed failures. Read each row by its evidence level — observed exposure, potential mechanism, or unobserved outcome — as summarised in the evidence-status card above.
