@@ -1,5 +1,5 @@
 {
- "_about": "M994 (owner 2026-12-29: every block stamped carriedForward gets a stage that recomputes it or a written reason). Kinds: frozen (a record or pre-registered run-once result), snapshot (dated by design), cloudPinned (its registered analyses keep their own basis), stageNeeded (recomputable, no ingestion stage yet).",
+ "_about": "M994 (owner 2026-12-29: every block stamped carriedForward gets a stage that recomputes it or a written reason). Kinds: frozen (a record or pre-registered run-once result), snapshot (dated by design), cloudPinned (its registered analyses keep their own basis), stage (recomputed by an ingestion stage from the next ingestion), ownerDecision (recomputable only with a new audit).",
  "masterRefitAudit": {"kind": "frozen", "reason": "Record of one clean-room rebuild on a named published master."},
  "masterRefitProvenance": {"kind": "frozen", "reason": "Record of one historical provenance rebuild."},
  "engineRpmUnification": {"kind": "frozen", "reason": "One-off control-versus-treatment record of the change to the 400 rpm rule."},
@@ -13,10 +13,10 @@
  "vregAlignmentSensitivity": {"kind": "snapshot", "reason": "Dated sensitivity snapshot; a re-run is its own milestone."},
  "cloudCrossChecks": {"kind": "cloudPinned", "reason": "Notes copied from separately registered cloud analyses that keep their own corpus basis."},
  "cloudSignalLookup": {"kind": "cloudPinned", "reason": "The registered tool stops on its frozen late-drive list; a new list needs a new specification."},
- "socCeilingView": {"kind": "stageNeeded", "reason": "Recomputable from the logged data; not yet an ingestion stage."},
- "engineStartHazard": {"kind": "stageNeeded", "reason": "Recomputable; not yet an ingestion stage."},
- "oemCrossCheckC1": {"kind": "stageNeeded", "reason": "Recomputable; not yet an ingestion stage."},
- "oemCrossCheckC2": {"kind": "stageNeeded", "reason": "Recomputable; not yet an ingestion stage."},
- "reverseInference": {"kind": "stageNeeded", "reason": "Recomputable; not yet an ingestion stage (its validation still needs a reverse-movement ground-truth session)."},
- "stepResistance": {"kind": "stageNeeded", "reason": "Recomputable; not yet an ingestion stage (its pre-registered simulation gate failed)."}
+ "socCeilingView": {"kind": "stage", "reason": "Recomputed by stage study_refresh at the next ingestion."},
+ "engineStartHazard": {"kind": "ownerDecision", "reason": "Pre-registered study whose published block carries its own blind-audit result; a rebuild needs a new audit, so it is not automatic. Owner decision pending."},
+ "oemCrossCheckC1": {"kind": "ownerDecision", "reason": "Pre-registered study whose published block carries its own blind-audit result; a rebuild needs a new audit, so it is not automatic. Owner decision pending."},
+ "oemCrossCheckC2": {"kind": "ownerDecision", "reason": "Pre-registered study whose published block carries its own blind-audit result; a rebuild needs a new audit, so it is not automatic. Owner decision pending."},
+ "reverseInference": {"kind": "stage", "reason": "Recomputed by stage study_refresh at the next ingestion."},
+ "stepResistance": {"kind": "ownerDecision", "reason": "Pre-registered study whose published block carries its own blind-audit result; a rebuild needs a new audit, so it is not automatic. Owner decision pending."}
 }

@@ -4,7 +4,7 @@ Writes analyses/carried_blocks_report.json (the carried list of this run, with e
 import json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-KINDS = ("frozen", "snapshot", "cloudPinned", "stageNeeded")
+KINDS = ("frozen", "snapshot", "cloudPinned", "stage", "ownerDecision")
 
 
 def evaluate(arrays, register):
