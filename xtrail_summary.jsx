@@ -459,55 +459,47 @@ function AmbientTimeline({ rows }) {
   const all = R.flatMap(r => r.a), lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5;
   const W = 540, H = 200, PL = 36, PR = 10, PT = 8, PB = 30, pw = W - PL - PR, ph = H - PT - PB;
   const xS = d => PL + (ms(d) - d0) / Math.max(d1 - d0, 1) * pw, yS = v => PT + (hi - v) / (hi - lo) * ph;
-  const byDay = {}; R.forEach(r => { const o = byDay[r.d] || (byDay[r.d] = { lo: Infinity, hi: -Infinity }); r.a.forEach(v => { if (v < o.lo) o.lo = v; if (v > o.hi) o.hi = v; }); });
   const COL = { warm: "#ea580c", shoulder: "#ca8a04", cold: "#2563eb" };
   const ticks = []; for (let v = lo; v <= hi; v += 5) ticks.push(v);
   const months = []; R.forEach(r => { const k = r.d.slice(0, 7); if (!months.includes(k)) months.push(k); });
   return (
     <div data-ambient-timeline="1" style={{ marginBottom: 10 }}>
-      <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Driver-recorded ambient temperature per drive over the study window; bar = range of the readings of the day, dot = mean reading of a drive, colour = thermal class">
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Driver-recorded ambient temperature per drive over the study window; dot = mean reading of a drive, colour = thermal class">
         {ticks.map(v => (<g key={v}><line x1={PL} x2={W - PR} y1={yS(v)} y2={yS(v)} stroke={v === 0 ? "#475569" : "#f1f5f9"} strokeWidth={v === 0 ? 1 : 1} strokeDasharray={v === 0 ? "3 3" : undefined} /><text x={PL - 4} y={yS(v) + 3} textAnchor="end" fontSize={8} fill="#94a3b8">{v}</text></g>))}
-        {Object.keys(byDay).map(d => <line key={d} x1={xS(d)} x2={xS(d)} y1={yS(byDay[d].hi)} y2={yS(byDay[d].lo)} stroke="#cbd5e1" strokeWidth={2.2} />)}
         {R.map((r, i) => <circle key={i} cx={xS(r.d)} cy={yS(r.m)} r={1.7} fill={COL[r.c] || "#64748b"} opacity={0.75}><title>{`${r.d} ${r.t}: mean ${r.m} °C (${r.c})`}</title></circle>)}
         {months.map(k => <text key={k} x={xS(k + "-01") < PL ? PL : xS(k + "-01")} y={PT + ph + 12} fontSize={8} fill="#64748b">{k}</text>)}
         <text x={10} y={PT + ph / 2} textAnchor="middle" fontSize={8.5} fill="#64748b" transform={`rotate(-90 10 ${PT + ph / 2})`}>ambient, °C</text>
       </svg>
-      <div style={{ fontSize: 9.5, color: "#64748b" }}><span style={{ color: COL.warm, fontWeight: 700 }}>●</span> warm <span style={{ color: COL.shoulder, fontWeight: 700 }}>●</span> shoulder <span style={{ color: COL.cold, fontWeight: 700 }}>●</span> cold (thermal class of the drive) · grey bar = lowest to highest reading of the day · dashed line = 0 °C · {R.length} drives. Driver-recorded dashboard readings, uncalibrated.</div>
+      <div style={{ fontSize: 9.5, color: "#64748b" }}><span style={{ color: COL.warm, fontWeight: 700 }}>●</span> warm <span style={{ color: COL.shoulder, fontWeight: 700 }}>●</span> shoulder <span style={{ color: COL.cold, fontWeight: 700 }}>●</span> cold (thermal class of the drive) · dashed line = 0 °C</div>
     </div>
   );
 }
 // Ambient oscillation over the study window (display of S.ambientTable.rows only): per calendar day the mean of the start readings, of the interim readings (drives that have them) and of the end readings as three lines, with every drive's start / end reading as a small dot. Driver-recorded dashboard readouts; a day without drives has no point and the line skips it (never zero).
 function AmbientSequenceLines({ rows }) {
-  const R = (rows || []).filter(r => Array.isArray(r.a) && r.a.length && typeof r.d === "string" && typeof r.a[0] === "number" && typeof r.a[r.a.length - 1] === "number");
+  const R = (rows || []).filter(r => Array.isArray(r.a) && r.a.length && typeof r.d === "string" && typeof r.m === "number");
   if (!R.length) return null;
   const ms = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86400000;
   const d0 = ms(R[0].d), d1 = Math.max(ms(R[R.length - 1].d), d0 + 1);
-  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
-  const byDay = {}; R.forEach(r => { const o = byDay[r.d] || (byDay[r.d] = { s: [], e: [], i: [] }); o.s.push(r.a[0]); o.e.push(r.a[r.a.length - 1]); if (r.a.length > 2) o.i.push(mean(r.a.slice(1, -1))); });
+  const byDay = {}; R.forEach(r => { (byDay[r.d] || (byDay[r.d] = [])).push(r.m); });
   const days = Object.keys(byDay).sort();
-  const all = R.flatMap(r => [r.a[0], r.a[r.a.length - 1]]), lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5;
+  const all = R.map(r => r.m), lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5;
   const W = 540, H = 230, PL = 36, PR = 10, PT = 8, PB = 34, pw = W - PL - PR, ph = H - PT - PB;
   const xS = d => PL + (ms(d) - d0) / (d1 - d0) * pw, yS = v => PT + (hi - v) / (hi - lo) * ph;
-  const SER = [["s", "Start of drive", "#2563eb"], ["i", "Interim (during drive)", "#059669"], ["e", "End of drive", "#ea580c"]];
   const ticks = []; for (let v = lo; v <= hi; v += 5) ticks.push(v);
   const months = []; R.forEach(r => { const k = r.d.slice(0, 7); if (!months.includes(k)) months.push(k); });
-  const path = (key) => { let p = "", pen = false; days.forEach(d => { const a = byDay[d][key]; if (!a.length) { pen = false; return; } p += (pen ? "L" : "M") + xS(d).toFixed(1) + " " + yS(mean(a)).toFixed(1) + " "; pen = true; }); return p; };
-  const nI = days.reduce((n, d) => n + byDay[d].i.length, 0);
+  const path = days.map((d, i) => (i ? "L" : "M") + xS(d).toFixed(1) + " " + yS(byDay[d].reduce((x, y) => x + y, 0) / byDay[d].length).toFixed(1)).join(" ");
   return (
     <div data-ambient-sequence="1" style={{ marginBottom: 10 }}>
-      <div style={{ fontSize: 10.5, fontWeight: 700, color: "#0f172a", marginBottom: 2 }}>Ambient temperature oscillation over the study window (start, interim and end readings, daily means)</div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, fontSize: 9.5, color: "#475569", marginBottom: 2 }}>
-        {SER.map(([k, l, c]) => (k !== "i" || nI > 0) && <span key={k}><span style={{ display: "inline-block", width: 16, borderTop: `2px solid ${c}`, verticalAlign: "middle", marginRight: 4 }}></span>{l}</span>)}
-      </div>
-      <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Driver-recorded ambient temperature at the start, during and at the end of drives, daily mean per calendar day, over the study window">
+      <div style={{ fontSize: 10.5, fontWeight: 700, color: "#0f172a", marginBottom: 2 }}>Ambient temperature oscillation over the study window (mean temperature per drive, daily means)</div>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Driver-recorded mean ambient temperature of each drive, with the daily mean as a line, over the study window">
         {ticks.map(v => (<g key={v}><line x1={PL} x2={W - PR} y1={yS(v)} y2={yS(v)} stroke={v === 0 ? "#475569" : "#f1f5f9"} strokeWidth={1} strokeDasharray={v === 0 ? "3 3" : undefined} /><text x={PL - 4} y={yS(v) + 3} textAnchor="end" fontSize={8} fill="#94a3b8">{v}</text></g>))}
-        {R.map((r, i) => (<g key={i}><circle cx={xS(r.d)} cy={yS(r.a[0])} r={1.2} fill="#2563eb" opacity={0.3} /><circle cx={xS(r.d)} cy={yS(r.a[r.a.length - 1])} r={1.2} fill="#ea580c" opacity={0.3} /></g>))}
-        {SER.filter(([k]) => k !== "i" || nI > 0).map(([k, l, c]) => <path key={k} d={path(k)} fill="none" stroke={c} strokeWidth={1.2} strokeLinejoin="round" opacity={0.9}><title>{l}</title></path>)}
+        {R.map((r, i) => <circle key={i} cx={xS(r.d)} cy={yS(r.m)} r={1.3} fill="#2563eb" opacity={0.35} />)}
+        <path d={path} fill="none" stroke="#1e3a8a" strokeWidth={1.3} strokeLinejoin="round" />
         {months.map(k => { const x0 = xS(k + "-01") < PL ? PL : xS(k + "-01"), end = x0 + k.length * 4.4 > W - PR; return <text key={k} x={end ? W - PR : x0} textAnchor={end ? "end" : undefined} y={PT + ph + 12} fontSize={8} fill="#64748b">{k}</text>; })}   {/* M874 B2: end-anchored when the label would pass the right margin */}
         <text x={PL + pw / 2} y={H - 4} textAnchor="middle" fontSize={8.5} fill="#64748b">calendar date of the drive</text>
         <text x={10} y={PT + ph / 2} textAnchor="middle" fontSize={8.5} fill="#64748b" transform={`rotate(-90 10 ${PT + ph / 2})`}>ambient, °C</text>
       </svg>
-      <div style={{ fontSize: 9.5, color: "#64748b" }}>Lines = mean of the readings of each calendar day (days without drives are skipped); small dots = the start and end reading of every single drive. {R.length} drives on {days.length} days; interim readings exist for {R.filter(r => r.a.length > 2).length} drives. Driver-recorded dashboard readouts, uncalibrated sensor class; older single-value drives count as start = end.</div>
+      <div style={{ fontSize: 9.5, color: "#64748b" }}>Dots = mean temperature of each drive; line = mean of those values for each calendar day (days without drives are skipped). {R.length} drives on {days.length} days. Driver-recorded dashboard readouts, uncalibrated sensor class.</div>
     </div>
   );
 }
@@ -856,11 +848,13 @@ function Glossary({ onClose }) {
   );
 }
 function Kpi({ label, value, unit, sub, color="#60a5fa" }) {
+  const two = x => typeof x === "number" && isFinite(x) && Math.abs(x) >= 1 ? Math.round(x * 100) / 100 : typeof x === "string" ? x.replace(/\b[1-9]\d*\.\d{3,}/g, m => String(Math.round(Number(m) * 100) / 100)) : x;   // M991: at most two decimals on screen (values below 1 keep theirs)
+  const shown = two(value), shownSub = two(sub);
   return (
     <div style={{ textAlign:"center", background:"#f1f5f9", borderRadius:8, padding:"12px 8px" }}>
-      <div style={{ fontSize:20, fontWeight:800, color }}>{value}<span style={{ fontSize:11, color:"#64748b", marginLeft:2 }}>{unit}</span></div>
+      <div style={{ fontSize:20, fontWeight:800, color }}>{shown}<span style={{ fontSize:11, color:"#64748b", marginLeft:2 }}>{unit}</span></div>
       <div style={{ fontSize:10, color:"#64748b", marginTop:2 }}>{label}</div>
-      {sub && <div style={{ fontSize:9, color:"#64748b", marginTop:1 }}>{sub}</div>}
+      {sub && <div style={{ fontSize:9, color:"#64748b", marginTop:1 }}>{shownSub}</div>}
     </div>
   );
 }
@@ -884,7 +878,8 @@ function TempIntervalPlot({ rows, min = 0, max, color }) {
   const span = (max - min) || 1;
   const xS = v => PL + ((v - min) / span) * pw;
   const step = span > 80 ? 20 : 10;   // 10 C ticks up to an 80 C span so a scale starting at -10 C keeps its negative tick
-  const colorOf = r => (r.group === "ambient" && COHORT_COL[r.regime]) || color;
+  const classCol = {}; (S.engineHoursByType || []).forEach(d => { classCol[d.label] = d.color; });   // drive-type colours as used across the dashboard
+  const colorOf = r => (r.group === "ambient" && COHORT_COL[r.regime]) || (r.group === "class" && classCol[r.label]) || color;
   const ticks = []; for (let t = Math.ceil(min / step) * step; t <= max + 1e-9; t += step) ticks.push(t);
   const crossesZero = min < 0 && max > 0;
   const regimeName = { cold: "Cold", shoulder: "Shoulder", warm: "Warm" };
@@ -1174,7 +1169,7 @@ function bandSeriesModel(series, opts){
   return {series:out,xmin,xmax,xlog,xticks,ymin:fixed?lo:yticks[0],ymax:fixed?hi:yticks[yticks.length-1],yticks:fixed?yticks.filter(v=>v>=lo-1e-9&&v<=hi+1e-9):yticks};
 }
 /*M570-MODEL-END*/
-function BandSeries({ series, xLabel, yLabel, xlog=false, zero=false, refLine, ylim, fmt, ariaLabel, caption, pointLabels=false, labelStagger=false, orderedLabels=false, height=236, dotR=2.8 }) {
+function BandSeries({ series, xLabel, yLabel, xlog=false, zero=false, refLine, ylim, fmt, ariaLabel, caption, pointLabels=false, labelStagger=false, orderedLabels=false, height=236, dotR=2.8, vlines=false, spreadLabels=false }) {
   const M = bandSeriesModel(series, { xlog, zero, ref: refLine, ylim });
   if (!M.series.some(s => s.pts.some(p => p.kind !== "none"))) return null;
   const W = 540, H = height, PL = 52, PR = 16, PT = 8, PB = 44, pw = W - PL - PR, ph = H - PT - PB, ins = 16;
@@ -1197,6 +1192,7 @@ function BandSeries({ series, xLabel, yLabel, xlog=false, zero=false, refLine, y
             <text x={PL - 5} y={yS(t) + 3} textAnchor="end" fill="#94a3b8" fontSize={8}>{fv(t)}</text>
           </g>
         ))}
+        {vlines && M.xticks.map(t => <line key={"v" + t.x} data-band-vline={t.x} x1={xS(t.x)} x2={xS(t.x)} y1={PT} y2={PT + ph} stroke="#e2e8f0" strokeWidth={1} />)}
         {M.xticks.map(t => <text key={t.x} x={xS(t.x)} y={PT + ph + 12} textAnchor="middle" fill="#94a3b8" fontSize={8}>{t.label}</text>)}
         {typeof refLine === "number" && refLine >= M.ymin && refLine <= M.ymax && <line x1={PL} y1={yS(refLine)} x2={PL + pw} y2={yS(refLine)} stroke="#475569" strokeWidth={1} strokeDasharray="3 3" />}
         <text x={PL + pw / 2} y={H - 4} textAnchor="middle" fill="#64748b" fontSize={8.5}>{xLabel}</text>
@@ -1230,6 +1226,17 @@ function BandSeries({ series, xLabel, yLabel, xlog=false, zero=false, refLine, y
             </g>
           );
         })}
+        {spreadLabels && (() => {
+          // M991: one label column per x position; labels are ordered by value and pushed apart so that they never overlap
+          const cols = {}; M.series.forEach((s, si) => s.pts.filter(p => p.kind !== "none").forEach(p => { (cols[p.x] || (cols[p.x] = [])).push({ y: yS(p.est), v: p.est, x: xS(p.x) + dx(si), c: s.color || COL[si % 4] }); }));
+          const xmax = Math.max(...Object.keys(cols).map(Number));
+          return Object.keys(cols).map(key => {
+            const L = cols[key].sort((a, b) => a.y - b.y), last = Number(key) === xmax; let prev = -Infinity;
+            L.forEach(o => { o.ly = Math.max(o.y + 3, prev + 9); prev = o.ly; });
+            const over = L[L.length - 1].ly - (PT + ph); if (over > 0) L.forEach(o => { o.ly -= over; });
+            return L.map((o, n) => <text key={key + "-" + n} data-band-value={o.v} x={o.x + (last ? -6 : 6)} y={o.ly} textAnchor={last ? "end" : "start"} fontSize={8} fontWeight={700} fill={o.c} stroke="#fff" strokeWidth={2.6} strokeLinejoin="round" paintOrder="stroke">{fv(o.v)}</text>);
+          });
+        })()}
       </svg>
       <div style={{ fontSize: 9, color: "#94a3b8", marginTop: 2 }}>Dot = estimate, bar = 95% interval; an open dot has no interval in the table; a gap in the line is a point the table does not support. {caption}</div>
     </div>
@@ -1848,7 +1855,7 @@ function EngineCyclingChart() {
         {/* 50% crossover reference */}
         <line x1={PL} y1={PT+ph*0.5} x2={PL+pw} y2={PT+ph*0.5}
           stroke="#a78bfa" strokeWidth={1.5} strokeDasharray="4 3" opacity={0.7}/>
-        <text x={PL+pw-3} y={PT+ph*0.5-4} textAnchor="end" fill="#a78bfa" fontSize={7}>engine-on majority</text>
+        <text x={PL+4} y={PT+ph*0.5-4} textAnchor="start" fill="#7c3aed" fontSize={7.5}>engine-on majority</text>
         {zones.map((z,i)=>{
           const barH=z.pct/100*ph;
           return (
@@ -2474,10 +2481,10 @@ function CycleProjectionChart() {
 
     // ── §D primary-chart geometry: horizontal bars of annualized GTC ──
     const maxR = Math.max(...withRate.map(r => r.rateGtcYr), 1);
-    const CW = 460,
-      ROWH = 34,
-      PADL = 132,
-      PADR = 88,
+    const CW = 540,
+      ROWH = 40,
+      PADL = 4,
+      PADR = 92,
       PADT = 4;
     const barW = v => v / maxR * (CW - PADL - PADR);
     const CH = PADT + ordered.length * ROWH + 6;
@@ -2742,23 +2749,23 @@ function CycleProjectionChart() {
       return /*#__PURE__*/React.createElement("g", {
         key: r.label
       }, /*#__PURE__*/React.createElement("title", null, `${r.label} — ${mixStr(mixOf(r))} · ${annualKm?.toLocaleString("en-US")} km/yr assumed · ${r.climaticStress ? "seasonal/climatic stress applied" : "no seasonal reweight"}`), /*#__PURE__*/React.createElement("text", {
-        x: PADL - 6,
-        y: y + ROWH / 2 - 2,
-        textAnchor: "end",
+        x: PADL,
+        y: y + 12,
+        textAnchor: "start",
         fontSize: 9.5,
         fontWeight: emphObs || emphSel ? 800 : 600,
         fill: EV[cls].c
       }, r.label), /*#__PURE__*/React.createElement("text", {
-        x: PADL - 6,
-        y: y + ROWH / 2 + 9,
+        x: CW - 2,
+        y: y + 12,
         textAnchor: "end",
         fontSize: 7.5,
         fill: "#94a3b8"
       }, sub), /*#__PURE__*/React.createElement("rect", {
         x: PADL,
-        y: y + 4,
+        y: y + 17,
         width: Math.max(2, w),
-        height: ROWH - 14,
+        height: ROWH - 22,
         rx: 3,
         fill: EV[cls].c,
         opacity: emphObs ? 0.95 : emphSel ? 0.9 : 0.5,
@@ -2766,13 +2773,13 @@ function CycleProjectionChart() {
         strokeWidth: emphSel || emphObs ? 1.4 : 0
       }), /*#__PURE__*/React.createElement("text", {
         x: PADL + w + 6,
-        y: y + ROWH / 2 - 1,
+        y: y + 28,
         fontSize: 10,
         fontWeight: 800,
         fill: "#0f172a"
       }, r.rateGtcYr.toLocaleString("en-US")), /*#__PURE__*/React.createElement("text", {
-        x: PADL + w + 6,
-        y: y + ROWH / 2 + 9,
+        x: PADL + w + 40,
+        y: y + 28,
         fontSize: 7.5,
         fill: "#94a3b8"
       }, p1 != null ? `${p1.toFixed(1)} GTC/100km` : ""));
@@ -3083,103 +3090,42 @@ function CycleProjectionChart() {
        row per quantity, a left-hand name column, a right-hand value column, and
        the null line running through all of them. Presentational only — slope,
        interval, MDE and horizons are the same bindings. */
-    const rowsF=[
-      {kind:"ci",   name:"Estimated proxy slope (M25)",
-       sub:`n=${t.nClean} load-excited drives · T-controlled · ${t.nBoot.toLocaleString("en-US")}× bootstrap`,
-       lo:t.ci95MohmPerMo[0], hi:t.ci95MohmPerMo[1], pt:t.slopeMohmPerMoTctrl, col:"#0ea5e9",
-       val:`${t.slopeMohmPerMoTctrl>0?"+":""}${t.slopeMohmPerMoTctrl}`,
-       valSub:`[${t.ci95MohmPerMo[0]}, ${t.ci95MohmPerMo[1]}]`},
-      {kind:"band", name:"CI half-width",
-       sub:`slopes smaller than this half-width are not distinguished from zero in ${t.windowMo} months`,
-       lo:-t.mdeMohmPerMo, hi:t.mdeMohmPerMo, col:"#94a3b8",
-       val:`±${t.mdeMohmPerMo}`, valSub:`= ±${t.mdeRisePctPerYr}%/yr`},
-      ...(t.detectionHorizon||[]).slice(0,3).map(h=>({
-        kind:"ref", name:`Hypothetical: +${h.risePct}% over ${h.overYr}yr`,
-        sub:`equals the half-width after ~${h.reqWindowMo} months (planning figure, ~50% power) — ${h.resolvedNow?"above half-width now":"below half-width now"}`,
-        pt:h.slopeMohmPerMo, col:h.resolvedNow?"#22c55e":"#be185d",
-        val:`${h.slopeMohmPerMo}`, valSub:`${h.reqWindowMo} mo`})),
-    ];
-    /* M72: sub-captions are end-anchored at x=NAME, so a 58-character line
-       at 7px ran to x=-51 — off the canvas entirely. Name column is now
-       LEFT-anchored from x=6 with a hard wrap, and RH grows to fit two
-       sub-lines. */
-    // M72: PT 30 -> 44 so the zero caption gets its own line above the
-    // direction cues instead of overprinting the left one.
-    const NAME=196, VAL=64, W=470, PADX=8, PT=44;
-    const RH=36, H=PT+rowsF.length*RH+38;
-    const wrap=(t,maxPx,fs)=>{const per=Math.max(8,Math.floor(maxPx/(fs*0.55)));
-      const w=String(t).split(" "); const out=[]; let cur="";
-      w.forEach(x=>{ if((cur+" "+x).trim().length<=per) cur=(cur+" "+x).trim();
-        else {if(cur)out.push(cur); cur=x;} }); if(cur)out.push(cur);
-      return out.slice(0,2);};
-    const px0=NAME+PADX, px1=W-VAL-PADX, pw=px1-px0;
-    const lim=Math.max(Math.abs(t.ci95MohmPerMo[0]),Math.abs(t.ci95MohmPerMo[1]),
-      t.mdeMohmPerMo, ...(t.detectionHorizon||[]).slice(0,3).map(h=>Math.abs(h.slopeMohmPerMo)))*1.2;
-    const xS=v=>px0+(v+lim)/(2*lim)*pw;
-    const ticks=[-lim,-lim/2,0,lim/2,lim];
+    const horizons=(t.detectionHorizon||[]).slice(0,3);
     const zeroInside = t.ci95MohmPerMo[0] <= 0 && t.ci95MohmPerMo[1] >= 0;
+    const W=540, PL=178, PR=96, PT=30, RH=34, H=PT+(horizons.length+1)*RH+42;
+    const xmin=Math.min(0,t.ci95MohmPerMo[0])*1.1, xmax=Math.max(t.ci95MohmPerMo[1],t.mdeMohmPerMo,...horizons.map(h=>h.slopeMohmPerMo))*1.08;
+    const xS=v=>PL+(v-xmin)/(xmax-xmin)*(W-PL-PR);
+    const step=(xmax-xmin)>6?2:(xmax-xmin)>2?0.5:0.25, ticks=[]; for(let v=Math.ceil(xmin/step)*step; v<=xmax+1e-9; v+=step) ticks.push(parseFloat(v.toFixed(2)));
+    const bottom=PT+(horizons.length+1)*RH, yc=i=>PT+i*RH+RH/2;
+    const signed=v=>`${v>0?"+":""}${v}`;
 
     return (
-      <div>
-        <div style={{fontSize:9.5,color:"#334155",background:"#f0f9ff",border:"1px solid #bae6fd",
-          borderRadius:6,padding:"6px 8px",marginBottom:6,lineHeight:1.5}}>
-          <strong>One question, one axis:</strong> is pack resistance rising? Every row below is a
-          resistance trend in mΩ per month on the same scale. {zeroInside
-            ? <>The estimated interval <strong style={{color:"#0ea5e9"}}>straddles zero</strong>, so no trend is
-              resolved — <strong style={{color:"#b45309"}}>a null interval states precision</strong> (its half-width is ±{t.mdeRisePctPerYr}%/yr), not that
-              "no fade is occurring".</>
-            : <>The estimated interval excludes zero.</>}
+      <div data-power-fade-chart="1">
+        <div style={{fontSize:13,color:"#0f172a",lineHeight:1.55,marginBottom:8}}>
+          <strong>Is pack resistance rising?</strong> The estimated trend of the resistance proxy is <strong>{signed(t.slopeMohmPerMoTctrl)} mΩ per month</strong> (95% interval {t.ci95MohmPerMo[0]} to {t.ci95MohmPerMo[1]}).{" "}
+          {zeroInside ? <>The interval includes zero, so no trend is resolved. That states the precision, not that no fade is occurring.</> : <>The interval excludes zero on this specification; the result depends on how logging cadence is handled (see the text below).</>}
         </div>
-        <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{overflow:"visible"}}>
-          {/* axis */}
-          {ticks.map((v,i)=>(
-            <g key={i}>
-              <line x1={xS(v)} y1={PT-8} x2={xS(v)} y2={PT+rowsF.length*RH} stroke="#eef2f7" strokeWidth={1}/>
-              <text x={xS(v)} y={PT-10} textAnchor="middle" fill="#94a3b8" fontSize={7.5}>{v.toFixed(1)}</text>
-            </g>
-          ))}
-          <line x1={xS(0)} y1={PT-18} x2={xS(0)} y2={PT+rowsF.length*RH+4}
-            stroke="#0f172a" strokeWidth={1.5}/>
-          <text x={xS(0)} y={PT-32} textAnchor="middle" fill="#0f172a" fontSize={8} fontWeight={800}>
-            zero trend
-          </text>
-          <text x={px0} y={PT-21} fill="#22c55e" fontSize={7}>← resistance falling</text>
-          <text x={px1} y={PT-21} textAnchor="end" fill="#be185d" fontSize={7}>resistance rising →</text>
-
-          {rowsF.map((r,i)=>{
-            const y=PT+i*RH+RH/2;
-            return (
-              <g key={i}>
-                {i%2===1&&<rect x={0} y={PT+i*RH} width={W} height={RH} fill="#f8fafc"/>}
-                <text x={6} y={y-3} fill="#334155" fontSize={9} fontWeight={700}>{r.name}</text>
-                {wrap(r.sub, NAME-14, 6.5).map((ln,k)=>(
-                  <text key={k} x={6} y={y+6+k*7.5} fill="#94a3b8" fontSize={6.5}>{ln}</text>
-                ))}
-                {r.kind==="band"&&(
-                  <rect x={xS(r.lo)} y={y-8} width={xS(r.hi)-xS(r.lo)} height={16}
-                    fill="#94a3b8" opacity={0.22} stroke="#cbd5e1" strokeWidth={0.8}/>
-                )}
-                {r.kind==="ci"&&(<>
-                  <line x1={xS(r.lo)} y1={y} x2={xS(r.hi)} y2={y} stroke={r.col} strokeWidth={3.5} opacity={0.9}/>
-                  {[r.lo,r.hi].map((v,k)=>(
-                    <line key={k} x1={xS(v)} y1={y-6} x2={xS(v)} y2={y+6} stroke={r.col} strokeWidth={2}/>
-                  ))}
-                  <circle cx={xS(r.pt)} cy={y} r={4.5} fill={r.col} stroke="#0f172a" strokeWidth={1}/>
-                </>)}
-                {r.kind==="ref"&&(<>
-                  <line x1={xS(0)} y1={y} x2={xS(r.pt)} y2={y} stroke={r.col} strokeWidth={1} strokeDasharray="2 2" opacity={0.5}/>
-                  <path d={`M${xS(r.pt)},${y-6} L${xS(r.pt)+5},${y} L${xS(r.pt)},${y+6} L${xS(r.pt)-5},${y} Z`}
-                    fill={r.col} opacity={0.9}/>
-                </>)}
-                <text x={W-PADX} y={y-1} textAnchor="end" fill={r.col} fontSize={9.5} fontWeight={800}>{r.val}</text>
-                <text x={W-PADX} y={y+8} textAnchor="end" fill="#94a3b8" fontSize={7}>{r.valSub}</text>
-              </g>
-            );
-          })}
-          <text x={(px0+px1)/2} y={H-8} textAnchor="middle" fill="#64748b" fontSize={8.5}>
-            temperature-controlled pack-resistance trend (mΩ per month)
-          </text>
+        <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Estimated resistance-proxy trend with its 95 percent interval, beside hypothetical fade rates, in milliohm per month" style={{overflow:"visible"}}>
+          <rect x={xS(0)} y={PT-4} width={xS(t.mdeMohmPerMo)-xS(0)} height={bottom-PT+4} fill="#fef3c7" opacity={0.7} data-power-fade-precision="1"/>
+          <text x={(xS(0)+xS(t.mdeMohmPerMo))/2} y={PT-10} textAnchor="middle" fill="#92400e" fontSize={9} fontWeight={700}>smaller than the current precision (±{t.mdeMohmPerMo})</text>
+          {ticks.map(v=>(<g key={v}><line x1={xS(v)} x2={xS(v)} y1={PT-4} y2={bottom} stroke="#e2e8f0"/><text x={xS(v)} y={bottom+13} textAnchor="middle" fill="#64748b" fontSize={9}>{v}</text></g>))}
+          <line x1={xS(0)} x2={xS(0)} y1={PT-4} y2={bottom} stroke="#0f172a" strokeWidth={1.4}/>
+          <text x={4} y={yc(0)-2} fill="#0f172a" fontSize={11} fontWeight={800}>Estimated trend</text>
+          <text x={4} y={yc(0)+10} fill="#64748b" fontSize={8.5}>{t.nClean} load-excited drives, 95% interval</text>
+          <line x1={xS(t.ci95MohmPerMo[0])} x2={xS(t.ci95MohmPerMo[1])} y1={yc(0)} y2={yc(0)} stroke="#0284c7" strokeWidth={4}/>
+          {t.ci95MohmPerMo.map((v,i)=>(<line key={i} x1={xS(v)} x2={xS(v)} y1={yc(0)-8} y2={yc(0)+8} stroke="#0284c7" strokeWidth={2.5}/>))}
+          <circle cx={xS(t.slopeMohmPerMoTctrl)} cy={yc(0)} r={6} fill="#0284c7" stroke="#fff" strokeWidth={1.5}/>
+          <text x={W-2} y={yc(0)+4} textAnchor="end" fill="#0369a1" fontSize={12} fontWeight={800}>{signed(t.slopeMohmPerMoTctrl)}</text>
+          {horizons.map((h,i)=>(<g key={i}>
+            <line x1={4} x2={W} y1={PT+(i+1)*RH} y2={PT+(i+1)*RH} stroke="#f1f5f9"/>
+            <text x={4} y={yc(i+1)-2} fill="#334155" fontSize={11} fontWeight={700}>If +{h.risePct}% in {h.overYr} years</text>
+            <text x={4} y={yc(i+1)+10} fill="#64748b" fontSize={8.5}>hypothetical; {h.resolvedNow?"above the current precision":`needs about ${h.reqWindowMo} months`}</text>
+            <rect x={xS(0)} y={yc(i+1)-7} width={Math.max(1,xS(h.slopeMohmPerMo)-xS(0))} height={14} rx={2} fill={h.resolvedNow?"#16a34a":"#be185d"}/>
+            <text x={W-2} y={yc(i+1)+4} textAnchor="end" fill="#9d174d" fontSize={11} fontWeight={800}>{h.slopeMohmPerMo}</text>
+          </g>))}
+          <text x={(PL+W-PR)/2} y={H-8} textAnchor="middle" fill="#334155" fontSize={10}>resistance trend, mΩ per month (temperature-controlled)</text>
         </svg>
+        <div style={{fontSize:10.5,color:"#475569",lineHeight:1.5,marginTop:2}}>Blue: what the logs show. Pink: how fast resistance would rise under three hypothetical fade rates. Shaded: slopes smaller than the half-width of the interval, which {t.windowMo} months of data cannot tell from zero (±{t.mdeRisePctPerYr}% per year).</div>
 
         <div style={{marginTop:8,display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:6}}>
           {[
@@ -4623,7 +4569,6 @@ function CRateRiskMap() {
         <line x1={PL+xS(S.tPeakC)} y1={PT} x2={PL+xS(S.tPeakC)} y2={PT+ph}
           stroke="#ef4444" strokeWidth={2} strokeDasharray="5 3" opacity={0.75}/>
         <text x={PL+xS(S.tPeakC)} y={PT+9}  textAnchor="middle" fill="#ef4444" fontSize={7} fontWeight={700}>{S.tPeakC}°C</text>
-        <text x={PL+xS(S.tPeakC)} y={PT+18} textAnchor="middle" fill="#ef4444" fontSize={6}>S1 record</text>
 
         {/* Grid */}
         {xTicks.map(x=>(
@@ -4660,7 +4605,6 @@ function CRateRiskMap() {
             {/* M72: drawn at PL+pw+3 with only PR=22 of margin, so 17–29
                 character labels ran up to 93px past the canvas edge. Moved
                 inside the plot, right-aligned against the same gridline. */}
-            <text x={PL+pw-4} y={PT+yS(r.y)-3} textAnchor="end" fill={r.color} fontSize={7}>{r.label}</text>
           </g>
         ))}
 
@@ -4727,6 +4671,10 @@ function CRateRiskMap() {
           );
         })}
       </svg>
+      <div data-crate-key="1" style={{display:"flex",flexWrap:"wrap",gap:"4px 14px",fontSize:10,color:"#475569",margin:"4px 0 6px"}}>
+        {[...refLines.map(r=>({k:r.label,c:r.color})),{k:`${S.tPeakC}°C S1 record (vertical line)`,c:"#ef4444"}].map(r=>(
+          <span key={r.k} style={{display:"inline-flex",alignItems:"center",gap:5}}><span style={{width:18,borderTop:`2px dashed ${r.c}`,display:"inline-block"}}/>{r.k}</span>))}
+      </div>
 
       {mode==="grouped"&&<div data-crate-group-note="1" style={{marginTop:6,fontSize:10.5,color:"#475569",lineHeight:1.55}}>Drives that sit close together (within {CDX} °C and about {Math.round(CDY)} {unit==="C"?"C":unit} of one another) are drawn as one dot at their median; the dot area grows with the number of drives it stands for (the number is printed inside from 5 drives; hover for the range and the drive types). The colour of a grouped dot is the most common colour among its drives (red = the cold high-current rule, orange = the cool high-C rule, otherwise the drive type). Single dots are individual drives; the highest 5 % of the peaks and the dark-ringed events are never merged. Switch to "Every drive" to see each drive.</div>}
       <div style={{display:"flex",gap:10,marginTop:6,fontSize:9,flexWrap:"wrap"}}>
@@ -4980,8 +4928,12 @@ function BatteryThermalChart() {
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{overflow:"hidden"}}>
         {/* M48: thin-support region — fewer drives than the solid threshold */}
         {thin.length>0 && (
+          <>
           <rect x={xS(solidTo)} y={PT} width={PL+pw-xS(solidTo)} height={ph}
             fill="#94a3b8" opacity={0.10}/>
+          <line data-thermal-solid-to="1" x1={xS(solidTo)} x2={xS(solidTo)} y1={PT} y2={PT+ph} stroke="#475569" strokeWidth={1} strokeDasharray="2 3"/>
+          <text x={xS(solidTo)+3} y={PT+ph-4} fontSize={8} fill="#475569">{solidTo} min</text>
+          </>
         )}
         {(()=>{const yTickStart=Math.max(yMin,Math.ceil(yMin/5)*5);return Array.from({length:Math.floor((yMax-yTickStart)/5)+1},(_,i)=>yTickStart+i*5);})().map(y=>(
           <g key={y}>
@@ -5626,7 +5578,7 @@ function RTFlowSchematic({ F, corpus, scale }) {
     <svg data-gtr-sankey="1" width="100%" viewBox={`0 0 ${VBW} ${viewBoxH}`} style={{overflow:"visible"}}>
       <defs><pattern id="gtrHatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff7ed"/><line x1="0" y1="0" x2="0" y2="4" stroke="#dc2626" strokeWidth="1.6"/></pattern></defs>
       {/* ============ TIER 1 — generation cascade (allocation sketch, not conserved) ============ */}
-      {L(30,18,"1 · Fuel \u2192 HV bus  (allocation sketch, not conserved)","#0f172a","start",800,9.5)}
+      {L(30,18,"1 · Where the fuel energy goes (estimated, kWh per 100 km; not conserved)","#0f172a","start",800,9.5)}
       {/* Fuel -> Engine brake (top slice) and Fuel -> heat loss (bottom slice) */}
       <Ribbon x1={xF+nb} y1={T} x2={xE} y2={T} t={hBrake} fill={CCOMB} op={0.30}/>
       <Ribbon x1={xF+nb} y1={T+hBrake} x2={xE+nb} y2={T+hBrake+18} t={hEloss} fill={CLOSS} op={0.7}/>
@@ -5637,21 +5589,21 @@ function RTFlowSchematic({ F, corpus, scale }) {
       <Node x={xE} y={T} h={hBrake} fill={CCOMB}/>
       <Node x={xG} y={T} h={hGen} fill={CELEC}/>
       {/* node labels */}
-      {L(xF,T-4,"Fuel (tank)","#334155","start",800)}
-      {L(xF,T+hFuel+11,`${F.fuelChem} \u00b7 E10`,"#64748b")}
-      {L(xE-2,T-4,"Engine brake","#9a3412","start",800)}
-      {L(xE-2,T+hBrake+11,`${F.engineBrake} \u00b7 \u03b7_eng ${(F.engineBrake/F.fuelChem).toFixed(2)}`,"#9a3412")}
-      {L(xG-2,T-4,"Generator (elec)","#6d28d9","start",800)}
-      {L(xG-2,T+hGen+11,`${F.generatorElec} \u00b7 generator-bus/fuel ratio ${corpus.etaBus}`,"#6d28d9")}
+      {L(xF,T-4,"Fuel burned","#334155","start",800)}
+      {L(xF,T+hFuel+11,`${F.fuelChem} kWh (E10)`,"#64748b")}
+      {L(xE-2,T-4,"Engine shaft output","#9a3412","start",800)}
+      {L(xE-2,T+hBrake+11,`${F.engineBrake} kWh · ${(100*F.engineBrake/F.fuelChem).toFixed(0)} % of fuel`,"#9a3412")}
+      {L(xG-2,T-4,"Generator electricity","#6d28d9","start",800)}
+      {L(xG-2,T+hGen+11,`${F.generatorElec} kWh · generator-bus/fuel ratio ${corpus.etaBus}`,"#6d28d9")}
       {/* loss end-labels */}
-      {L(xE+nb+3,T+hBrake+18+hEloss/2,`heat loss ${F.engineLoss}`,"#94a3b8")}
-      {L(xG-2,T+hGen+11+13,`gen/PE loss ${F.genpeLoss}`,"#94a3b8")}
+      {L(xE+nb+3,T+hBrake+18+hEloss/2,`lost as engine heat ${F.engineLoss} kWh`,"#94a3b8")}
+      {L(xG-2,T+hGen+11+13,`generator and inverter loss ${F.genpeLoss}`,"#94a3b8")}
 
       {/* divider */}
       <line x1={20} y1={228} x2={VBW-20} y2={228} stroke="#e2e8f0" strokeWidth={1} strokeDasharray="3 3"/>
 
       {/* ============ TIER 2 — traction supply split (closes by construction) ============ */}
-      {L(30,242,"2 · Traction supply split  (split closes by construction; battery arm is a modelled residual)","#0f172a","start",800,9.5)}
+      {L(30,242,"2 · What supplies the traction motor (estimated, kWh per 100 km)","#0f172a","start",800,9.5)}
       {/* feeds -> traction */}
       <Ribbon x1={xSrc+80} y1={yCo} x2={xTr} y2={yTr} t={hCo} fill={CELEC} op={0.32}/>
       <Ribbon x1={xSrc+80} y1={yBt} x2={xTr} y2={yTr+hCo} t={hBt} fill={CBATT} op={0.32}/>
@@ -5663,12 +5615,12 @@ function RTFlowSchematic({ F, corpus, scale }) {
       <Node x={xSrc+80-13} y={yBt} h={hBt} fill={CBATT}/>
       <Node x={xTr} y={yTr} h={hTr} fill={CELEC}/>
       {/* labels */}
-      {L(xSrc+80-13,yCo-10,`Generator-coincident  ${F.genToTraction}`,"#6d28d9","start",800)}
-      {L(xSrc+80-13,subLabelY,`f_gen = ${(corpus.fGen*100).toFixed(0)}% of traction`,"#6d28d9")}
-      {L(xSrc,yBt-10,`Battery arm \u2192 ${F.battToTraction}`,"#0f766e","start",800)}
-      {L(xSrc,subLabel2Y,`in ${(F.genToBatt+F.regenToBatt).toFixed(1)} (gen ${F.genToBatt} + regen ${F.regenToBatt}) \u00b7 unclosed remainder ${(gtrAccounting(F).battResidRaw>=0?"+":"")}${gtrAccounting(F).battResidRaw.toFixed(1)}`,"#64748b")}
-      {L(xTr+nb+2,yTr+hTr/2-3,"Traction","#6d28d9","start",800)}
-      {L(xTr+nb+2,yTr+hTr/2+7,`gross ${F.tractionGross}`,"#6d28d9")}
+      {L(xSrc+80-13,yCo-10,`Direct from the generator, same moment: ${F.genToTraction}`,"#6d28d9","start",800)}
+      {L(xSrc+80-13,subLabelY,`${(corpus.fGen*100).toFixed(0)} % of traction energy (f_gen)`,"#6d28d9")}
+      {L(xSrc,yBt-10,`Through the battery: ${F.battToTraction} (modelled residual)`,"#0f766e","start",800)}
+      {L(xSrc,subLabel2Y,`into the battery: ${F.genToBatt} from the generator (purple) + ${F.regenToBatt} from braking (green) = ${(F.genToBatt+F.regenToBatt).toFixed(1)}`,"#64748b")}
+      {L(xTr+nb+2,yTr+hTr/2-3,"Traction motor","#6d28d9","start",800)}
+      {L(xTr+nb+2,yTr+hTr/2+7,`total ${F.tractionGross} kWh`,"#6d28d9")}
 
       {/* M360: unallocated residuals (not distributed, not a loss): generator node (branches minus generator output) and battery node (inflow minus battery -> traction) */}
       <g data-gtr-residual="generator" data-gtr-residual-value={resG}>
@@ -5683,11 +5635,11 @@ function RTFlowSchematic({ F, corpus, scale }) {
 
       {/* legend */}
       <g>
-        <rect x={30} y={legY} width={9} height={9} rx={2} fill={CCOMB}/><text x={42} y={legY+8} fontSize={7.5} fill="#64748b">combustion</text>
+        <rect x={30} y={legY} width={9} height={9} rx={2} fill={CCOMB}/><text x={42} y={legY+8} fontSize={7.5} fill="#64748b">engine</text>
         <rect x={110} y={legY} width={9} height={9} rx={2} fill={CELEC}/><text x={122} y={legY+8} fontSize={7.5} fill="#64748b">electrical</text>
-        <rect x={182} y={legY} width={9} height={9} rx={2} fill={CBATT}/><text x={194} y={legY+8} fontSize={7.5} fill="#64748b">battery arm</text>
-        <rect x={272} y={legY} width={9} height={9} rx={2} fill={CREGEN}/><text x={284} y={legY+8} fontSize={7.5} fill="#64748b">regen</text>
-        <rect x={330} y={legY} width={9} height={9} rx={2} fill={CLOSS}/><text x={342} y={legY+8} fontSize={7.5} fill="#64748b">loss</text>
+        <rect x={182} y={legY} width={9} height={9} rx={2} fill={CBATT}/><text x={194} y={legY+8} fontSize={7.5} fill="#64748b">via battery</text>
+        <rect x={272} y={legY} width={9} height={9} rx={2} fill={CREGEN}/><text x={284} y={legY+8} fontSize={7.5} fill="#64748b">braking (regen)</text>
+        <rect x={352} y={legY} width={9} height={9} rx={2} fill={CLOSS}/><text x={364} y={legY+8} fontSize={7.5} fill="#64748b">loss</text>
       </g>
     </svg>
   );
@@ -5789,7 +5741,7 @@ function EnergyPacketsView(){
   const B=S.energyPackets, [st,setSt]=useState(null), [basis,setBasis]=useState("completeOnly");
   if(!B||!B.strata) return null;
   const BC=S.energyPacketsCompiled&&S.energyPacketsCompiled.block?S.energyPacketsCompiled:null;      // M856: the compiled (both-cadence) view, never the default
-  const keys=Object.keys(B.strata).filter(k=>k!=="unknown").concat(BC?["compiled"]:[]), cur=st&&(B.strata[st]||(st==="compiled"&&BC))?st:keys[0], D=cur==="compiled"?BC.block:B.strata[cur];
+  const keys=Object.keys(B.strata).filter(k=>k!=="unknown").concat(BC?["compiled"]:[]), cur=st&&(B.strata[st]||(st==="compiled"&&BC))?st:(BC?"compiled":keys[0]), D=cur==="compiled"?BC.block:B.strata[cur];
   const f=(x,n=1)=>x==null?"—":Number(x).toFixed(n), iv=x=>x&&x.ci95?` (${f(x.ci95[0])}–${f(x.ci95[1])})`:"", pv=x=>x&&x.value!=null?`${f(x.value)}${iv(x)}`:"—", pc=x=>x&&x.pct!=null?`${f(x.pct,2)} %${x.ci95Pct?` (${f(x.ci95Pct[0],2)}–${f(x.ci95Pct[1],2)})`:""}`:"—";
   const rows=[["overall","All runs"],["discharge","Discharge runs"],["charge","Charge runs"]];
   const lab={fast:"fast-polled drives",slow:"slow-polled drives",compiled:"Both cadences (compiled)"};
@@ -5807,7 +5759,7 @@ function EnergyPacketsView(){
     return [mk(o.countSharePct,"share of runs"),mk(o.energySharePct,"share of energy")]; });
   return (
     <Section title="How much energy moves in one charge or discharge burst (descriptive)" accent="#60a5fa">
-      <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-packets-note="1">A run is a maximal stretch in which the logged pack power (a reconstructed current × voltage product) keeps one sign inside a supported logging segment; it is an observed electrical exchange, not an ageing cycle, and the count share of tiny runs is not a share of battery stress. The run count depends on the logger cadence, so the two strata are shown separately and are not comparable; no pooled value is given. Intervals are day-clustered ({B.rule.intervals}); the p99 interval needs at least 20 days.</div>
+      <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-packets-note="1">A run is a maximal stretch in which the logged pack power (a reconstructed current × voltage product) keeps one sign inside a supported logging segment; it is an observed electrical exchange, not an ageing cycle, and the count share of tiny runs is not a share of battery stress. The run count depends on the logger cadence, so the two cadence groups are not comparable with each other. The default view, Both cadences (compiled), takes both together: a mixture of two logger cadences, not a correction. Intervals are day-clustered ({B.rule.intervals}); the p99 interval needs at least 20 days.</div>
       <div style={{display:"flex",gap:6,marginBottom:6}}>
         {keys.map(k=>(<button key={k} data-packets-stratum={k} onClick={()=>setSt(k)} style={{fontSize:10,padding:"3px 8px",borderRadius:4,cursor:"pointer",border:"1px solid #cbd5e1",background:cur===k?"#0f172a":"#fff",color:cur===k?"#fff":"#334155"}}>{lab[k]||k}</button>))}
       </div>
@@ -5838,20 +5790,22 @@ function EnergyPacketsView(){
 }
 // M552 (audit 2026-10-29 N02): observed net mean power over 5-120 s windows (S.powerDuration), per logger-cadence stratum; exact continuous-start value with the 1 s grid lower bracket; no pooled headline.
 function PowerDurationView(){
+  const coh=useCohort();
   const B=S.powerDuration, [st,setSt]=useState(null);
   if(!B||!B.strata) return null;
-  const keys=Object.keys(B.strata).filter(k=>k!=="unknown"), cur=st&&B.strata[st]?st:keys[0], D=B.strata[cur];
+  const groups={...(B.combined&&coh!=="compare"?{combined:B.combined}:{}),...B.strata};   // M991: both cadences together is the default view, never in Compare mode
+  const keys=Object.keys(groups).filter(k=>k!=="unknown"), cur=st&&groups[st]?st:keys[0], D=groups[cur];
   const f=(x,n=1)=>x==null?"—":Number(x).toFixed(n), pv=x=>x&&x.value!=null?`${f(x.value)}${x.ci95?` (${f(x.ci95[0])}–${f(x.ci95[1])})`:""}`:"—";
-  const lab={fast:"fast-polled drives",slow:"slow-polled drives"};
+  const lab={combined:"Combined cadences",fast:"fast-polled drives",slow:"slow-polled drives"};
   return (
     <Section title="Observed Power Demand by Window Length (descriptive)" accent="#60a5fa">
-      <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-duration-note="1">Highest observed net mean power of the logged pack, a reconstructed current × voltage product, over a window of the stated length, one value per drive and direction (charge shown as a magnitude), then percentiles across drives. These are observed extrema of these logs, not ratings, capabilities or limits, and not time-weighted operating percentiles; longer windows can include reversals (net moving means). The value is the exact continuous-start maximum; the 1 s start-grid value is a lower bracket. A drive with more eligible time has more windows, so its maximum tends to be larger (rank correlation with eligible time is in the payload). The two cadence strata are shown separately and are not comparable; no pooled value is given. Intervals are day-clustered ({B.rule.intervals}).</div>
+      <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-duration-note="1">Highest observed net mean power of the logged pack, a reconstructed current × voltage product, over a window of the stated length, one value per drive and direction (charge shown as a magnitude), then percentiles across drives. These are observed extrema of these logs, not ratings, capabilities or limits, and not time-weighted operating percentiles; longer windows can include reversals (net moving means). The value is the exact continuous-start maximum; the 1 s start-grid value is a lower bracket. A drive with more eligible time has more windows, so its maximum tends to be larger (rank correlation with eligible time is in the payload). The two cadence groups are not comparable with each other. The default view, Combined cadences, takes both groups together: a mixture of two logger cadences, not a correction and not comparable with a single-cadence value. The combined values depend on how many drives each group contributes. The groups also differ in period, season and routes, so a difference between them does not show the effect of logging cadence. Intervals are day-clustered ({B.rule.intervals}).</div>
       <div style={{display:"flex",gap:6,marginBottom:6}}>
         {keys.map(k=>(<button key={k} data-duration-stratum={k} onClick={()=>setSt(k)} style={{fontSize:10,padding:"3px 8px",borderRadius:4,cursor:"pointer",border:"1px solid #cbd5e1",background:cur===k?"#0f172a":"#fff",color:cur===k?"#fff":"#334155"}}>{lab[k]||k}</button>))}
       </div>
       <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-duration-support="1">{D.nDrives} drives on {D.nDays} days; median sample period {f(D.samplePeriodS?.median,2)} s. Closure and bounds checked on every drive: window mean ≤ the drive's sample extreme, energy closes to the ledger, extremes non-increasing with window length ({B.knownAnswer.misses.ka4+B.knownAnswer.misses.ka5+B.knownAnswer.misses.ka6} misses in {B.knownAnswer.n.ka4} / {B.knownAnswer.n.ka5} / {B.knownAnswer.n.ka6Drives} drives).</div>
-      <ChartWithTable chart={<BandSeries xlog zero xLabel="window length (s, log axis)" yLabel="kW (charge as a magnitude)" ariaLabel="Observed power demand by window length: median and p95 across drives, discharge and charge, with day-clustered 95% intervals" fmt={v=>f(v,0)}
-        caption="Percentiles across drives of one value per drive and direction; observed extrema of these logs, not ratings or limits. Open dots: windows short relative to the sample period, or no interval. This cadence group only; the two groups are not pooled."
+      <ChartWithTable chart={<BandSeries vlines spreadLabels height={340} xlog zero xLabel="window length (s, log axis)" yLabel="kW (charge as a magnitude)" ariaLabel="Observed power demand by window length: median and p95 across drives, discharge and charge, with day-clustered 95% intervals" fmt={v=>f(v,0)}
+        caption="Percentiles across drives of one value per drive and direction; observed extrema of these logs, not ratings or limits. Open dots: windows short relative to the sample period, or no interval. The two cadence groups are not comparable with each other."
         series={[["discharge","p95","discharge p95","#2563eb",""],["discharge","p50","discharge median","#2563eb","3 3"],["charge","p95","charge p95","#ea580c",""],["charge","p50","charge median","#ea580c","3 3"]].map(([d,q,label,color,dash])=>({label,color,dash,pts:Object.entries(D.byW).map(([W,r])=>{const o=r[d].exact[q];return {x:Number(W),xl:`${W}`,est:o&&o.value!=null?o.value:null,lo:o?.ci95?.[0],hi:o?.ci95?.[1],hollow:!!r.resolutionLimited};})}))}/>}>
       <table style={{width:"100%",fontSize:9,borderCollapse:"collapse"}}>
         <thead><tr style={{color:"#64748b",textAlign:"right"}}><th style={{textAlign:"left"}}>window</th><th>drives (days)</th><th>discharge median kW</th><th>discharge p95 kW</th><th>grid p95 (lower bracket)</th><th>charge median kW</th><th>charge p95 kW</th><th>grid p95 (lower bracket)</th></tr></thead>
@@ -5875,22 +5829,24 @@ function PowerDurationView(){
 }
 // M561 (audit 2026-10-29 N02 follow-up): the same window lengths over windows with no change of power direction (S.powerDurationUninterrupted), beside the M552 net values on the same drives; per cadence stratum, no pooled headline.
 function PowerDurationUninterruptedView(){
+  const coh=useCohort();
   const B=S.powerDurationUninterrupted, [st,setSt]=useState(null);
   if(!B||!B.strata) return null;
-  const keys=Object.keys(B.strata).filter(k=>k!=="unknown"), cur=st&&B.strata[st]?st:keys[0], D=B.strata[cur];
+  const groups={...(B.combined&&coh!=="compare"?{combined:B.combined}:{}),...B.strata};   // M991: both cadences together is the default view, never in Compare mode
+  const keys=Object.keys(groups).filter(k=>k!=="unknown"), cur=st&&groups[st]?st:keys[0], D=groups[cur];
   const f=(x,n=1)=>x==null?"—":Number(x).toFixed(n), pv=x=>x&&x.value!=null?`${f(x.value)}${x.ci95?` (${f(x.ci95[0])}–${f(x.ci95[1])})`:""}`:"—", pc=x=>x==null?"—":`${(100*x).toFixed(0)} %`;
-  const lab={fast:"fast-polled drives",slow:"slow-polled drives"};
+  const lab={combined:"Combined cadences",fast:"fast-polled drives",slow:"slow-polled drives"};
   const cell=(r,d)=>{const b=r[d],q=b.displayRule;return [b.uninterrupted&&q.showP95?pv(b.uninterrupted.p95):"—",b.net552OnSameDrives&&q.showCell?f(b.net552OnSameDrives.p95):"—",`${pc(b.eligibleRunShare)} (n=${q.nEligible})${q.lowSupport?" low support":""}`,q.showCell?pc(b.shareUninterruptedEqualsNet):"—"];};
   const brk=[];Object.entries(D.byW).forEach(([W,r])=>["discharge","charge"].forEach(d=>{const t=r[d].bracketTriggered;if(t&&t.triggered&&t.noInterpP95ShiftKw!=null)brk.push(`${W} s ${d}: ending each run at the last same-sign sample instead of the interpolated zero crossing lowers the value by up to ${f(t.noInterpP95ShiftKw,2)} kW (p95 of the per-drive shifts); the interpolated zero is the pre-registered primary, the no-interpolation value is a lower bracket`);}));
   return (
     <Section title="Observed Power Demand Without a Change of Direction (descriptive)" accent="#60a5fa">
-      <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-uninterrupted-note="1">Highest mean power of the logged pack, a reconstructed current × voltage product, observed over a window of the stated length during which the power did not change direction (the sign change is placed at the sample-interpolated zero). One value per drive and direction, percentiles across drives that have such a window; the net values from the section above are shown for the same drives. The difference of the pooled percentiles is not the percentile of the per-drive differences. These are observed extrema of these logs, not ratings, capabilities or limits. The two cadence groups are not pooled and not compared.</div>
+      <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-uninterrupted-note="1">Highest mean power of the logged pack, a reconstructed current × voltage product, observed over a window of the stated length during which the power did not change direction (the sign change is placed at the sample-interpolated zero). One value per drive and direction, percentiles across drives that have such a window; the net values from the section above are shown for the same drives. The difference of the pooled percentiles is not the percentile of the per-drive differences. These are observed extrema of these logs, not ratings, capabilities or limits. The two cadence groups are not comparable with each other. The default view, Combined cadences, takes both groups together: a mixture of two logger cadences, not a correction and not comparable with a single-cadence value. The combined values depend on how many drives each group contributes. The groups also differ in period, season and routes, so a difference between them does not show the effect of logging cadence.</div>
       <div style={{display:"flex",gap:6,marginBottom:6}}>
         {keys.map(k=>(<button key={k} data-uninterrupted-stratum={k} onClick={()=>setSt(k)} style={{fontSize:10,padding:"3px 8px",borderRadius:4,cursor:"pointer",border:"1px solid #cbd5e1",background:cur===k?"#0f172a":"#fff",color:cur===k?"#fff":"#334155"}}>{lab[k]||k}</button>))}
       </div>
       <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-uninterrupted-support="1">{D.nDrives} drives on {D.nDays} days. Known answers checked on every drive: the one-direction value never exceeds the net value, the grid value never exceeds the exact value, values are non-increasing with window length over comparable runs ({B.knownAnswer.misses.kb5LeqNet+B.knownAnswer.misses.kb5Monotone} misses).</div>
-      <ChartWithTable chart={<BandSeries xlog zero xLabel="window length (s, log axis)" yLabel="kW (charge as a magnitude)" ariaLabel="Highest mean power over windows without a change of direction: p95 across drives, beside the net p95 on the same drives" fmt={v=>f(v,0)}
-        caption="Points follow the table's display rule: a value is drawn only where the table shows it (enough drives with such a window); the net p95 on the same drives has no interval in the table. Observed extrema of these logs, not ratings or limits. This cadence group only."
+      <ChartWithTable chart={<BandSeries vlines spreadLabels height={340} xlog zero xLabel="window length (s, log axis)" yLabel="kW (charge as a magnitude)" ariaLabel="Highest mean power over windows without a change of direction: p95 across drives, beside the net p95 on the same drives" fmt={v=>f(v,0)}
+        caption="Points follow the table's display rule: a value is drawn only where the table shows it (enough drives with such a window); the net p95 on the same drives has no interval in the table. Observed extrema of these logs, not ratings or limits. The two cadence groups are not comparable with each other."
         series={[["discharge","#2563eb"],["charge","#ea580c"]].flatMap(([d,color])=>[
           {label:`${d} p95, no reversal`,color,dash:"",pts:Object.entries(D.byW).map(([W,r])=>{const b=r[d],q=b.displayRule,o=b.uninterrupted&&q.showP95?b.uninterrupted.p95:null;return {x:Number(W),xl:`${W}`,est:o&&o.value!=null?o.value:null,lo:o?.ci95?.[0],hi:o?.ci95?.[1]};})},
           {label:`${d} p95, net (same drives)`,color,dash:"3 3",pts:Object.entries(D.byW).map(([W,r])=>{const b=r[d],q=b.displayRule;return {x:Number(W),xl:`${W}`,est:b.net552OnSameDrives&&q.showCell?b.net552OnSameDrives.p95:null};})}])}/>}>
@@ -6152,7 +6108,7 @@ function traceValueTicks(lo, hi){
 }
 function TraceStack({ id, title, data, panels, marks=[], span=null, ariaLabel }) {
   const t=data.t||[], n=t.length; if(!n) return null;
-  const W=360, PL=44, PR=10, PT=16, pH=74, gap=26, pw=W-PL-PR;
+  const W=360, PL=44, PT=16, pH=74, gap=26, PR=panels.some(P=>(P.refs||[]).length)?58:10, pw=W-PL-PR;   // M991: reference labels sit right of the plot, off the lines
   const xS=v=>PL+v/Math.max(1,n-1)*pw, body=panels.length*pH+(panels.length-1)*gap;
   const tTicks=traceTimeTicks(Math.max(1,n-1));
   /* mark labels are laid out in rows under the panels: a label that would touch an earlier one in the same row drops to the next row (no overlap) */
@@ -6170,7 +6126,7 @@ function TraceStack({ id, title, data, panels, marks=[], span=null, ariaLabel })
             {tTicks.map(k=><line key={k.v} data-trace-tick={k.major?"major":"minor"} x1={xS(k.v)} y1={y0} x2={xS(k.v)} y2={y0+pH} stroke={k.major?"#cbd5e1":"#eef2f7"} strokeWidth={0.6}/>)}
             <rect x={PL} y={y0} width={pw} height={pH} fill="none" stroke="#e2e8f0"/>
             <text x={PL} y={y0-4} fontSize={8.5} fontWeight={700} fill="#334155">{P.label}{P.unit?` (${P.unit})`:""}</text>
-            {(P.refs||[]).filter(r=>r.y>ext[0]&&r.y<ext[1]).map(r=>(<g key={r.label}><line x1={PL} y1={yS(r.y)} x2={PL+pw} y2={yS(r.y)} stroke="#64748b" strokeDasharray="3 3"/><text x={PL+pw-2} y={yS(r.y)-2} textAnchor="end" fontSize={7.5} fill="#64748b">{r.label}</text></g>))}
+            {(P.refs||[]).filter(r=>r.y>ext[0]&&r.y<ext[1]).map(r=>(<g key={r.label}><line x1={PL} y1={yS(r.y)} x2={PL+pw} y2={yS(r.y)} stroke="#64748b" strokeDasharray="3 3"/><text x={PL+pw+3} y={yS(r.y)+2.5} textAnchor="start" fontSize={7} fill="#64748b">{r.label}</text></g>))}
             {traceValueTicks(ext[0],ext[1]).map(v=>(<g key={v}><line x1={PL-2} y1={yS(v)} x2={PL} y2={yS(v)} stroke="#94a3b8"/><text x={PL-4} y={yS(v)+3} textAnchor="end" fontSize={7.5} fill="#94a3b8" data-trace-ytick="1">{v}</text></g>))}
             {P.lines.map(l=>traceSegments(t,data[l.key]).map((sg,si)=>(
               <polyline key={l.key+si} data-trace-line={l.key} points={sg.map(([x,y])=>`${xS(x).toFixed(1)},${yS(y).toFixed(1)}`).join(" ")} fill="none" stroke={l.color} strokeWidth={1.4} strokeLinejoin="round"/>)))}
@@ -7905,7 +7861,7 @@ function TripDistanceBins() {
   const C = B.byCohort[coh];
   if(!C || !C.bins || !C.bins.length) return <ColdNoData chart="Drives per trip distance" cohort={coh}/>;
   const isAll = coh === "all";
-  const series = [{label: isAll ? "Share of all drives" : "Share of the cohort's drives", col:"#0f766e", vals:C.bins.map(b => b.shareDrives), showN:true, binsArr:C.bins}, {label: isAll ? "Share of total distance" : "Share of the cohort's distance", col:"#b45309", hatch:true, vals:C.bins.map(b => b.shareKm), binsArr:C.bins}];
+  const series = [{label: isAll ? "Share of all drives (%)" : "Share of the cohort's drives (%)", col:"#0f766e", vals:C.bins.map(b => b.shareDrives), showN:true, binsArr:C.bins}, {label: isAll ? "Share of total distance (%)" : "Share of the cohort's distance (%)", col:"#b45309", hatch:true, vals:C.bins.map(b => b.shareKm), binsArr:C.bins}];
   return (
     <div style={{marginTop:14}} data-trip-distance-bins="1">
       <div style={{fontSize:11,fontWeight:700,color:"#334155",marginBottom:4}}>Drives per trip distance ({C.nDrives} drives{coh==="all" ? "" : ", " + coh + " cohort"})</div>
@@ -8459,7 +8415,7 @@ function TorqueChart() {
 
   return (
     <div>
-      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{overflow:'hidden'}}>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{overflow:'hidden',maxHeight:'none'}}>
 
         {/* ── TOP PANEL: Regime fraction ─────────────────────── */}
         <text x={PL} y={TP_T-6} fill="#374151" fontSize={9} fontWeight={700}>% time in regime (B-mode logged dataset)</text>
@@ -8519,8 +8475,9 @@ function TorqueChart() {
         <line x1={PL} y1={TP_T+TP_H} x2={PL+pw} y2={TP_T+TP_H} stroke="#d1d5db" strokeWidth={1}/>
 
         {/* Panel separator + label */}
-        <line x1={PL} y1={BP_T-18} x2={PL+pw} y2={BP_T-18} stroke="#e5e7eb" strokeWidth={1} strokeDasharray="3 3"/>
-        <text x={PL} y={BP_T-25} fill="#374151" fontSize={9} fontWeight={700}>Commanded (target) motor torque (N·m) · axis {TQ_MIN} to {TQ_MAX} N·m — values beyond it are drawn at the edge with their value</text>
+        <line x1={PL} y1={BP_T-40} x2={PL+pw} y2={BP_T-40} stroke="#e5e7eb" strokeWidth={1} strokeDasharray="3 3"/>
+        <text x={PL} y={BP_T-26} fill="#374151" fontSize={9} fontWeight={700}>Commanded (target) motor torque (N·m)</text>
+        <text x={PL} y={BP_T-15} fill="#64748b" fontSize={8}>axis {TQ_MIN} to {TQ_MAX} N·m — values beyond it are drawn at the edge with their value</text>
 
         {/* ── BOTTOM PANEL: Torque envelope ─────────────────── */}
         <rect x={PL} y={BP_T} width={pw} height={zero-BP_T} fill="#ef444408"/>
@@ -8537,12 +8494,10 @@ function TorqueChart() {
         {/* Reference lines */}
         {_plat && <g>
           <line x1={PL} y1={yTq(Number(_plat[0]))} x2={PL+pw} y2={yTq(Number(_plat[0]))} stroke="#60a5fa" strokeWidth={1.5} strokeDasharray="5 3" opacity={0.7}/>
-          <text x={PL+pw-3} y={yTq(Number(_plat[0]))-4} textAnchor="end" fill="#60a5fa" fontSize={7.5} opacity={0.9}>regen minimum {_plat[0]} N·m in the zones {_plat[1].join(", ")} km/h</text></g>}
+          <text x={PL+pw-3} y={yTq(Number(_plat[0]))+12} textAnchor="end" fill="#60a5fa" fontSize={7.5} opacity={0.9}>regen minimum {_plat[0]} N·m in the zones {_plat[1].join(", ")} km/h</text></g>}
 
         {/* Drag torque baseline */}
         <path d={dragLine} fill="none" stroke="#94a3b8" strokeWidth={1.5} strokeDasharray="4 3" opacity={0.7}/>
-        <text x={cx(5)+18} y={yTq(dragTorque[5])-5} fill="#94a3b8" fontSize={7.5} opacity={0.9}>aero drag baseline</text>
-        <text x={cx(5)+18} y={yTq(dragTorque[5])+6} fill="#94a3b8" fontSize={7} opacity={0.7}>(cruise = positive drive)</text>
 
         {/* Area fills */}
         <path d={accelArea} fill="#ef444422"/>
@@ -8594,7 +8549,7 @@ function TorqueChart() {
         <span style={{color:'#ef4444'}}>■ Motor driving (positive torque)</span>
         <span style={{color:'#22c55e'}}>■ Near-zero (±15 N·m)</span>
         <span style={{color:'#60a5fa'}}>■ Regen (negative torque)</span>
-        <span style={{color:'#94a3b8'}}>--- drag baseline</span>
+        <span style={{color:'#94a3b8'}}>--- aero drag baseline (modelled flat road; cruise = positive drive)</span>
         <span style={{color:'#9ca3af'}}>* sparse</span>
       </div>
 
@@ -10986,7 +10941,7 @@ function FuelWeeklyChart({ F }){
   // the lines join adjacent solid weeks only
   const segs=get=>wk.slice(1).map((b,j)=>{const a=wk[j]; return (!a.empty&&!b.empty&&a.solid&&b.solid&&get(a)!=null&&get(b)!=null)?{j,a:get(a),b:get(b)}:null;}).filter(Boolean);
   return <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Weekly fuel consumption, ambient temperature and distance" style={{overflow:"visible"}} data-fuel-weekly="1">
-    {wk.map((w,i)=>w.empty?null:<rect key={"s"+w.start} x={PL+i*sw} y={PT} width={sw} height={H1+GAP+H2} fill={fwCol(w.shadeClass)} opacity={0.1} data-fw-shade={w.shadeClass}/>)}
+    {wk.map((w,i)=>w.empty?<rect key={"g"+w.start} x={PL+i*sw} y={PT} width={sw} height={H1+GAP+H2} fill="#94a3b8" opacity={0.08} data-fw-gap={w.start}/>:<rect key={"s"+w.start} x={PL+i*sw} y={PT} width={sw} height={H1+GAP+H2} fill={fwCol(w.shadeClass)} opacity={0.1} data-fw-shade={w.shadeClass}/>)}
     {yt.map(v=><g key={"a"+v}><line x1={PL} x2={W-PR} y1={y1(v)} y2={y1(v)} stroke="#e2e8f0"/><text x={PL-5} y={y1(v)+3} textAnchor="end" fontSize={10} fill="#64748b">{v}</text></g>)}
     {tt.map(v=><g key={"b"+v}><line x1={PL} x2={W-PR} y1={y2(v)} y2={y2(v)} stroke="#e2e8f0"/><text x={PL-5} y={y2(v)+3} textAnchor="end" fontSize={10} fill="#64748b">{v}</text></g>)}
     <text x={12} y={PT+H1/2} textAnchor="middle" fontSize={11} fill="#334155" transform={`rotate(-90 12 ${PT+H1/2})`}>fuel, L/100 km</text>
@@ -11019,8 +10974,9 @@ function FuelWeeklyScatter({ F }){
   const xlo=Math.floor(Math.min(...pts.map(p=>p.ambientKmWeightedC))/5)*5, xhi=Math.ceil(Math.max(...pts.map(p=>p.ambientKmWeightedC))/5)*5;
   const ylo=Math.floor(Math.min(...pts.map(p=>p.l100))), yhi=Math.ceil(Math.max(...pts.map(p=>p.l100)));
   const fx=v=>PL+(v-xlo)/((xhi-xlo)||1)*(W-PL-PR), fy=v=>PT+(H-PT-PB)*(1-(v-ylo)/((yhi-ylo)||1));
-  const xt=[]; for(let v=xlo;v<=xhi;v+=5) xt.push(v); const yt=[]; for(let v=ylo;v<=yhi;v+=1) yt.push(v);
+  const xt=[]; for(let v=xlo;v<=xhi;v+=5) xt.push(v); const yt=[]; for(let v=ylo;v<=yhi;v+=1) yt.push(v); const ym=yt.filter(v=>v<yhi).map(v=>v+0.5);
   return <svg width="100%" style={{maxWidth:480}} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Weekly fuel consumption against weekly ambient temperature; no fitted line" data-fuel-weekly-scatter="1">
+    {ym.map(v=><line key={"m"+v} data-fw-minor={v} x1={PL} x2={W-PR} y1={fy(v)} y2={fy(v)} stroke="#f1f5f9" strokeWidth={0.6}/>)}
     {yt.map(v=><g key={"y"+v}><line x1={PL} x2={W-PR} y1={fy(v)} y2={fy(v)} stroke="#e2e8f0"/><text x={PL-4} y={fy(v)+3} textAnchor="end" fontSize={9} fill="#64748b">{v}</text></g>)}
     {xt.map(v=><line key={"g"+v} x1={fx(v)} x2={fx(v)} y1={PT} y2={H-PB} stroke="#e2e8f0" data-fw-vline={v}/>)}
     {xt.map(v=><text key={"x"+v} x={fx(v)} y={H-PB+13} textAnchor="middle" fontSize={9} fill="#64748b">{v}</text>)}
@@ -11239,13 +11195,11 @@ function FuelBasisBanner(){
   const th={textAlign:"left",padding:"2px 8px",color:"#64748b",fontWeight:600}, td={padding:"2px 8px",color:"#334155"};
   return <div data-fuel-banner="1" style={{padding:"10px 12px",background:"#fff",border:"1px solid #e2e8f0",borderRadius:8,marginBottom:10,fontSize:11,color:"#334155",lineHeight:1.65}}>
     <strong>What the fuel data are, and how much of the record has them.</strong> The fuel rate (L/h) and the fuel counter (L) are <strong>logged/app-calculated</strong> values: the logger app (Car Scanner) computes them. They are not an ECU measurement. The fuel columns are present in {cv.rate?.columnPresent} of {cv.nCanonical} canonical files ({cv.bothUsable} with a usable rate and counter). The first files with the columns date from {cv.firstDateWithFuelColumns}; a usable rate and counter appear only from {Object.keys(mo).sort().find(m=>mo[m].usableBoth>0)}. The standard OBD fuel-rate signal (g/s) exists in only {nat.filesWithColumn} files and is a different quantity. How each result is built: fuel energy is <strong>logged volume × an assumed lower heating value</strong>. Generator, traction, battery-to-traction and efficiency quantities are <strong>model-derived</strong>. The corrected SoC-balanced value is a <strong>scenario</strong>. The cold-start view is an <strong>association</strong>. All fuel views read raw-derived keys (see the F03 provenance notice). No fuel cost is shown.
-    <ChartWithTable chart={<div data-fuel-coverage-chart="1"><BandSeries zero={true} ylim={[0,1]} xLabel="month of the file date" yLabel="share of that month's files" fmt={v=>Number(v).toFixed(2)} ariaLabel="Share of files with fuel columns and with a usable rate and counter, by month"
-      caption="Open dots: shares of the month's files (counts are in the table); no interval applies because these are file counts, not estimates."
-      series={[{label:"with fuel columns",color:"#2563eb",pts:Object.keys(mo).sort().filter(m=>mo[m].files>0).map((m,i)=>({x:i,xl:m,est:mo[m].withFuelColumns/mo[m].files}))},{label:"usable rate and counter",color:"#ea580c",pts:Object.keys(mo).sort().filter(m=>mo[m].files>0).map((m,i)=>({x:i,xl:m,est:mo[m].usableBoth/mo[m].files}))}]}/></div>}>
+    <details data-fuel-coverage-table="1" style={{marginTop:6}}><summary style={{cursor:"pointer",color:"#475569"}}>Show the files per month</summary>
     <div style={{overflowX:"auto",marginTop:6}}><table style={{fontSize:10,borderCollapse:"collapse"}}>
       <thead><tr><th style={th}>month</th><th style={th}>files</th><th style={th}>with fuel columns</th><th style={th}>usable rate + counter</th></tr></thead>
       <tbody>{Object.keys(mo).sort().map(m=><tr key={m} style={{borderTop:"1px solid #fde68a"}}><td style={td}>{m}</td><td style={td}>{mo[m].files}</td><td style={td}>{mo[m].withFuelColumns}</td><td style={td}>{mo[m].usableBoth}</td></tr>)}</tbody>
-    </table></div></ChartWithTable>
+    </table></div></details>
     <div style={{marginTop:6}}>Reconstruction rows: {rc.nRows} drives ({rc.nChargeSustaining} charge-sustaining), {rc.kmProduction} km, method {(rc.method||[]).join(", ")}. {cv.gapUsableToReconRows?.reconRowsWithoutUsableBoth} of them have a logged but flat counter or a zero rate (no fuel use recorded), so they are not counted as usable above. Two subsets of drives are used for the accumulator-based views: the SoC-balanced scenario uses {FC.subsets?.socBalanced?.nDrives} drives on {FC.subsets?.socBalanced?.nDays} days ({FC.subsets?.socBalanced?.dateSpan?.[0]}–{FC.subsets?.socBalanced?.dateSpan?.[1]}), and the cold-start association uses {FC.subsets?.thermalPenalty?.nColdStartDrives} drives on {FC.subsets?.thermalPenalty?.nDays} days.</div>
     <div style={{overflowX:"auto",marginTop:6}}><table style={{fontSize:10,borderCollapse:"collapse"}}>
       <thead><tr><th style={th}>view</th><th style={th}>litres from</th><th style={th}>km from</th><th style={th}>energy basis</th><th style={th}>status</th></tr></thead>
@@ -13134,7 +13088,7 @@ function SummaryLead({ go }){
             {f.tab&&<div>{link("Read the evidence",f.tab)}</div>}
           </div>))}
       </div>
-      {S.exampleTraces&&S.exampleTraces.traces&&S.exampleTraces.traces.T7&&(<div data-summary-example="1" style={{marginTop:12,padding:10,border:"1px solid #e2e8f0",borderRadius:8,background:"#f8fafc"}}>
+      {S.exampleTraces&&S.exampleTraces.traces&&S.exampleTraces.traces.T7&&(<div data-summary-example="1" style={{marginTop:12,padding:10,border:"1px solid #e2e8f0",borderRadius:8,background:"#fff"}}>
         <div style={{fontSize:13,fontWeight:700,color:"#0f172a",lineHeight:1.4,marginBottom:4}}>Illustration of the buffer finding: pack power changes sign while the engine rotates (one drive)</div>
         <ExampleTrace which="T7buffer"/>
       </div>)}
@@ -14555,6 +14509,7 @@ export default function App() {
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}><strong>Power fade</strong> (a rise in battery resistance, tracked by a proxy) is estimated from a regression on load-excited samples. The result: {trendLabel(S.powerFade?.ci95MohmPerMo,"slope")}. It is reported with the half-width of its 95% interval and the monitoring window that would be needed, not with an extrapolated year. The main estimate adjusts partly for high-voltage current density. The equivalence test (TOST) uses the sensitivity design without that term (Health tab).</div>
           <CycleProjectionChart/>
         </Section>
+        {S.allYearModel&&<Section sid="all-year-model" title="All-year model (estimated mix and exposure from logged months)" accent="#0d9488"><AllYearModelView/></Section>}
         <Section sid="regen" seasonAware title="R — Regenerative Energy Analysis" accent="#22c55e">
           <div style={{fontSize:11,color:"#64748b",marginBottom:10}}>Four views: apparent kinetic-energy (KE) recovery by braking speed, apparent KE recovery by battery temperature, charge by operating state, and contribution by speed zone. Apparent recovery is the energy added to the battery divided by the KE the car lost while slowing, using an assumed vehicle mass.</div>
           <RegenChart/>
@@ -15406,7 +15361,6 @@ export default function App() {
         {S.bmsPowerMap&&<Section title="BMS-reported possible input and output power by pack temperature (logged / app-calculated; exploratory)" accent="#0d9488"><BmsPowerMapView/></Section>}
         {S.socCeilingView&&<Section sid="soc-ceiling" title="BMS-reported possible input power near the upper SoC limit, by thermal class (descriptive, confounded)" accent="#0d9488"><SocCeilingView/></Section>}
         {S.socEpisodes&&<Section sid="soc-episodes" title="Linked SoC episodes across adjacent logged drives (descriptive)" accent="#0d9488"><SocEpisodesView/></Section>}
-        {S.allYearModel&&<Section sid="all-year-model" title="All-year model (estimated mix and exposure from logged months)" accent="#0d9488"><AllYearModelView/></Section>}
         {S.ambientTable && S.ambientTable.rows && S.ambientTable.rows.length>0 && (
           <Section title="Ambient Temperature per Drive — Start / Interim / End" accent="#0ea5e9">
             <AmbientTimeline rows={S.ambientTable.rows}/>

@@ -17,7 +17,7 @@ const f=(x,n=1)=>x==null?'\u2014':Number(x).toFixed(n);
   const note=d.querySelector('[data-packets-note]');
   ok('section rendered on the Records tab',!!note);
   if(note){
-    ok('note: observed exchange, not an ageing cycle, strata not comparable, no pooled value',/not an ageing cycle/.test(note.textContent)&&/not comparable/.test(note.textContent)&&/no pooled value/.test(note.textContent));
+    ok('note: observed exchange, not an ageing cycle, strata not comparable, compiled labelled a mixture',/not an ageing cycle/.test(note.textContent)&&/not comparable/.test(note.textContent)&&/mixture of two logger cadences, not a correction/.test(note.textContent));
     for(const k of ['fast','slow']){
       const b=d.querySelector(`[data-packets-stratum="${k}"]`);ok(k+': stratum button present',!!b);if(!b)continue;
       click(b);await sleep(250);

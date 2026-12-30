@@ -382,6 +382,7 @@ def main():
     el = [r for r in recs.values() if r.get("ok") and not r["excluded"] and r["canonClean"]]
     res["populations"] = {"withPairs": int(sum(1 for r in recs.values() if r.get("ok"))), "excludedNullOrAnomaly": int(sum(1 for r in recs.values() if r.get("ok") and r["excluded"])), "eligibleCanonicalClean": len(el), "notOk": stats["notOk"]}
     res["strata"] = {c: stratum_block([r for r in el if r["cadence"] == c]) for c in ("fast", "slow", "unknown") if any(r["cadence"] == c for r in el)}
+    res["combined"] = stratum_block([r for r in el if r["cadence"] in ("fast", "slow")])   # M991: both cadences together, a mixture, never a correction
     res["rawListSha256"] = hashlib.sha256(json.dumps(sorted((r["file"], r["rawSha256"]) for r in recs.values())).encode()).hexdigest()
     json.dump(res, open(OUT if not only else OUT.replace(".json", "_sample.json"), "w", encoding="utf-8"), indent=1, default=float)
     with open(os.path.join(CACHE, "_u561_all.json" if not only else "_u561_sample.json"), "w", encoding="utf-8") as f:
@@ -415,13 +416,13 @@ def splice(res):
              "rule": {"windowsS": list(WINDOWS), "primary": "exact continuous-start extremum of the window mean inside one run of P >= 0 (discharge) or P <= 0 (charge, magnitude); runs are closed, a zero knot is inserted at every strict sign change on an interval of positive length, a zero-duration step ends the run at its timestamp",
                       "lowerBracket": "1 s start grid anchored at the run start (not a subset of the M552 grid)", "sensitivity": "0.5 s shifted grid; first 600 s of eligible run time; near-zero brackets: no interpolated tail, deadband at the current quantum, current offset +/- I_offset_A_applied",
                       "population": "primary percentile base is conditional on an eligible run (eligible share beside it); the zero-included version is secondary; a drive with no segment of length W is absent",
-                      "strata": "logger cadence regime (fast / slow / unknown); no pooled headline, no contrast between strata",
+                      "strata": "logger cadence regime (fast / slow / unknown); no contrast between strata; the combined leaf (M991) is a mixture of the two cadences",
                       "intervals": f"day-clustered percentile bootstrap, seed {SEED}, {DRAWS} draws, as powerDuration"},
-             "populations": res["populations"], "knownAnswer": res["knownAnswer"], "strata": res["strata"], "flags": flags,
+             "populations": res["populations"], "knownAnswer": res["knownAnswer"], "strata": res["strata"], "combined": res["combined"], "flags": flags,
              "limits": ["observed one-direction window extrema of a logged, reconstructed I x V power: not ratings, capabilities, limits or operating percentiles",
                         "the difference of the pooled percentiles of the net and the uninterrupted values is not the percentile of the per-drive differences; the per-drive difference is given separately",
                         "runs are cut at the first sign change, so the result depends on the current offset and on noise near P = 0; the near-zero brackets quantify this and are not gates",
-                        "cadence limits the resolution of a crossing; strata are not comparable and no pooled value is given",
+                        "cadence limits the resolution of a crossing; strata are not comparable; the combined leaf (M991) is a mixture of two logger cadences, not a correction",
                         "the M552 values (powerDuration) are unchanged and remain the net-mean estimand"]}
     block = json.loads(json.dumps(block, default=float))
     A2 = json.load(open(ARR, encoding="utf-8"))

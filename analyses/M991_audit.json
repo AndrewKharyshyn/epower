@@ -1,0 +1,11 @@
+{
+ "milestone": "M991",
+ "auditor": "analytical-auditor, blind (did not read the producers, the payload or their caches)",
+ "scope": "combined (fast + slow polled) leaves of powerDuration and powerDurationUninterrupted",
+ "result": "reproduced: nDrives 932, nDays 174; net-window p50, p95 and p95 day-clustered CI for W = 5, 10, 30, 60, 120 s in both directions, and the one-direction p95 and drive counts, equal the stored values to the stored precision",
+ "notes": [
+  "one-direction values are conditional on a shrinking, direction-specific subset (charge 120 s: 109 drives); at 60 and 120 s the one-direction charge p95 exceeds the all-window p95 from selection; the table shows n and the net p95 on the same drives",
+  "the master records a -0.3906 A current offset; not applied, as in the per-stratum view",
+  "fast and slow cadence are combined and interpolation smooths slow-cadence peaks"
+ ]
+}
