@@ -6375,11 +6375,11 @@ function BmsCompositeCharts({C,d,ttl}){
   const ci=(c,k)=>c.ci95&&c.ci95[k]?c.ci95[k]:[null,null];
   const rowsFor=(pick,scale)=>bins.map(b=>{ const c=L[b];
     if(!c||c.status==="not shown") return {label:binLab(b),kind:"none",note:"not observed at this support"};
-    if(isHeld(b)) return {label:binLab(b),kind:"none",note:"not displayed pending review"};
+    if(isHeld(b)) return {label:binLab(b),kind:"none",note:"held back: enough data only when both logging periods are combined"};
     const dj=((c.flags||{}).F4||[]).indexOf("maxShareIntervalsDisjoint")>=0, q=pick(c), sub=plu(c.nDrives,"drive")+" · "+plu(c.nDays,"day")+" · "+c.status+(c.f2Shown?" · "+c.f2Label:"")+(dj?" · depends on the maximum definition":"");
     if(!q||q.est==null) return {label:binLab(b),kind:"none",note:"not estimable"};
     const degenerate=q.lo!=null&&q.hi!=null&&q.lo===q.hi;
-    return {label:binLab(b),est:q.est*scale,lo:q.lo!=null?q.lo*scale:undefined,hi:q.hi!=null?q.hi*scale:undefined,color:COL,marker:"circle",valueText:degenerate?(q.est*scale).toFixed(scale===100?1:2)+" (degenerate interval)":undefined,muted:c.status==="exploratory",sub:sub}; });
+    return {label:binLab(b),est:q.est*scale,lo:q.lo!=null?q.lo*scale:undefined,hi:q.hi!=null?q.hi*scale:undefined,color:COL,marker:"circle",valueText:degenerate?(q.est*scale).toFixed(scale===100?1:2)+" (no spread: low and high are equal)":undefined,muted:c.status==="exploratory",sub:sub}; });
   const mk=(key,k)=>c=>({est:c[key],lo:ci(c,k)[0],hi:ci(c,k)[1]});
   const dirWord=d==="input"?"input":"output";
   return (<div data-bms-composite-charts={d}>
@@ -6407,7 +6407,7 @@ function BmsCompositeCharts({C,d,ttl}){
         <table style={{width:"100%",fontSize:11,borderCollapse:"collapse"}}>
           <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>pack temperature</th><th>status</th><th>drives / days / seconds</th><th>share at {Q.loggedMaximumFlagKw} kW or above</th><th>share at each period's own maximum</th><th>median</th><th>95th percentile</th><th>earlier-log share of seconds</th><th>notes</th></tr></thead>
           <tbody>{bins.map(b=>{ const c=L[b]; if(!c||c.status==="not shown") return <tr key={b} data-bms-composite-row={d+"|"+b} style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td colSpan={8}>not observed at this support{c?" ("+c.nDrives+" drives, "+c.nDays+" days)":""}</td></tr>;
-            if(c.held||(C.heldCells||[]).some(h=>h.key==="bms/"+d+"/ladder|"+b&&h.shown===false)) return <tr key={b} data-bms-composite-row={d+"|"+b} data-bms-composite-held="1" style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td colSpan={8}>not displayed pending review (supported only after combining the two logging periods; neither period alone meets the support floor)</td></tr>;
+            if(c.held||(C.heldCells||[]).some(h=>h.key==="bms/"+d+"/ladder|"+b&&h.shown===false)) return <tr key={b} data-bms-composite-row={d+"|"+b} data-bms-composite-held="1" style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td colSpan={8}>held back (supported only after combining the two logging periods; neither period alone meets the support floor)</td></tr>;
             const mx=c.ci95&&c.ci95.maxShare, ow=c.maxShareAtOwnMaximum||{}, dj=((c.flags||{}).F4||[]).indexOf("maxShareIntervalsDisjoint")>=0;
             return <tr key={b} data-bms-composite-row={d+"|"+b} style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td>{c.status}</td><td>{c.nDrives} / {c.nDays} / {f1(c.seconds)}</td><td>{pc(c.maxShare)}{mx?" ["+pc(mx[0])+", "+pc(mx[1])+"]":""}{dj?" (depends on the maximum definition)":""}</td><td>{pc(ow.value)}{ow.ci95?" ["+pc(ow.ci95[0])+", "+pc(ow.ci95[1])+"]":""}{dj?" (depends on the maximum definition)":""}</td><td>{c.medianAtLoggedMaximum?"at the logged maximum":f2(c.median)+" kW"}</td><td>{c.p95AtLoggedMaximum?"at the logged maximum":f2(c.p95)+" kW"}</td><td>{f1(c.mix&&c.mix.earlierLogSecondsSharePct)} %</td><td>{[c.f2Shown?c.f2Label:null,c.effectivelySingleEra?"effectively one period":null,c.estimatorDependent?"estimator-dependent":null,dj?"share at the logged maximum depends on the maximum definition":null].filter(Boolean).join("; ")}</td></tr>; })}</tbody>
         </table>
@@ -6451,7 +6451,7 @@ function BmsPowerMapPeriodView(){
       const sub=eraTiny(e)+" · "+plu(c.nDrives,"drive")+" · "+plu(c.nDays,"day")+" · "+c.status;
       if(!q||q.est==null){ rows.push({label:first?binLab(b):"",kind:"none",note:"not estimable ("+eraShort(e).toLowerCase()+")",color:ERA_COL[e],marker:e==="hp"?"square":"circle"}); first=false; return; }
       const degenerate=q.lo!=null&&q.hi!=null&&q.lo===q.hi;
-      rows.push({label:first?binLab(b):"",est:q.est*scale,lo:q.lo!=null?q.lo*scale:undefined,hi:q.hi!=null?q.hi*scale:undefined,kind:(q.lo==null||degenerate)?"point":"interval",color:ERA_COL[e],marker:e==="hp"?"square":"circle",valueText:degenerate?(q.est*scale).toFixed(scale===100?1:2)+" (degenerate interval)":undefined,muted:c.status==="exploratory",sub:sub}); first=false; });
+      rows.push({label:first?binLab(b):"",est:q.est*scale,lo:q.lo!=null?q.lo*scale:undefined,hi:q.hi!=null?q.hi*scale:undefined,kind:(q.lo==null||degenerate)?"point":"interval",color:ERA_COL[e],marker:e==="hp"?"square":"circle",valueText:degenerate?(q.est*scale).toFixed(scale===100?1:2)+" (no spread: low and high are equal)":undefined,muted:c.status==="exploratory",sub:sub}); first=false; });
     if(first) rows.push({label:binLab(b),kind:"none",note:"not observed at this support in either logging period"}); });
     return rows; };
   const notesFor=(era)=>{ const E=B.eras[era]; return (<div key={era} data-bms-era={era} style={{marginBottom:14,paddingBottom:8,borderBottom:"1px solid #e2e8f0"}}>
@@ -6463,10 +6463,10 @@ function BmsPowerMapPeriodView(){
                 <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>pack temperature</th><th>status</th><th>drives / days / seconds</th><th>time at the logged maximum</th><th>median</th><th>95th percentile</th><th>below-maximum median</th><th>below-maximum 5th percentile</th><th>flags</th></tr></thead>
                 <tbody>{sortBins(L).map(b=>{const c=L[b]; if(!c||c.status==="not shown") return <tr key={b} data-bms-row={era+"|"+d+"|"+b} style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td colSpan={8}>not observed at this support{c&&c.reason?" ("+c.reason+")":""}; {c?plu(c.nDrives,"drive")+", "+plu(c.nDays,"day"):""}</td></tr>;
                   const mx=ci(c,"maxShare"), bm=ci(c,"belowMaxMedian"), b5=ci(c,"belowMaxP5");
-                  return <tr key={b} data-bms-row={era+"|"+d+"|"+b} style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td>{c.status}</td><td>{c.nDrives} / {c.nDays} / {f1(c.seconds)}</td><td>{pc(c.maxShare)} {dg(mx)?"(degenerate interval)":"["+pc(mx[0])+", "+pc(mx[1])+"]"}</td>
+                  return <tr key={b} data-bms-row={era+"|"+d+"|"+b} style={{borderTop:"1px solid #e2e8f0"}}><td>{binLab(b)}</td><td>{c.status}</td><td>{c.nDrives} / {c.nDays} / {f1(c.seconds)}</td><td>{pc(c.maxShare)} {dg(mx)?"(no spread: low and high are equal)":"["+pc(mx[0])+", "+pc(mx[1])+"]"}</td>
                     <td>{c.medianAtLoggedMaximum||atMax(c.median)?"at the logged maximum ("+flag+" kW or above)":f2(c.median)+" kW"}</td><td>{c.p95AtLoggedMaximum||atMax(c.p95)?"at the logged maximum ("+flag+" kW or above)":f2(c.p95)+" kW"}</td>
-                    <td>{c.belowMaxMedian==null?"not estimable":f2(c.belowMaxMedian)+" kW "+(dg(bm)?"(degenerate interval)":"["+f2(bm[0])+", "+f2(bm[1])+"]")}</td><td>{c.belowMaxP5==null?"not estimable":f2(c.belowMaxP5)+" kW "+(dg(b5)?"(degenerate interval)":"["+f2(b5[0])+", "+f2(b5[1])+"]")}</td>
-                    <td>{[c.estimatorDependent?"estimator-dependent":null,(()=>{ const names=new Set(); if(dg(mx)) names.add("share at the logged maximum"); if(dg(bm)) names.add("below-maximum median"); if(dg(b5)) names.add("below-maximum 5th percentile"); (c.degenerateIntervals||[]).forEach(k=>names.add(({median:"median",p95:"95th percentile",p5:"all-sample 5th percentile (not displayed)",belowMaxMedian:"below-maximum median",belowMaxP5:"below-maximum 5th percentile",maxShare:"share at the logged maximum",medianOfMedians:"median of drive medians (not displayed)"})[k]||k)); return names.size?"degenerate interval: "+[...names].join(", "):null; })(),c.bootDropRate!=null?"bootstrap draws dropped "+pc(c.bootDropRate):"bootstrap draws dropped: not reported"].filter(Boolean).join("; ")}</td></tr>;})}</tbody>
+                    <td>{c.belowMaxMedian==null?"not estimable":f2(c.belowMaxMedian)+" kW "+(dg(bm)?"(no spread: low and high are equal)":"["+f2(bm[0])+", "+f2(bm[1])+"]")}</td><td>{c.belowMaxP5==null?"not estimable":f2(c.belowMaxP5)+" kW "+(dg(b5)?"(no spread: low and high are equal)":"["+f2(b5[0])+", "+f2(b5[1])+"]")}</td>
+                    <td>{[c.estimatorDependent?"estimator-dependent":null,(()=>{ const names=new Set(); if(dg(mx)) names.add("share at the logged maximum"); if(dg(bm)) names.add("below-maximum median"); if(dg(b5)) names.add("below-maximum 5th percentile"); (c.degenerateIntervals||[]).forEach(k=>names.add(({median:"median",p95:"95th percentile",p5:"all-sample 5th percentile (not displayed)",belowMaxMedian:"below-maximum median",belowMaxP5:"below-maximum 5th percentile",maxShare:"share at the logged maximum",medianOfMedians:"median of drive medians (not displayed)"})[k]||k)); return names.size?"no spread (low and high equal): "+[...names].join(", "):null; })(),c.bootDropRate!=null?"bootstrap draws dropped "+pc(c.bootDropRate):"bootstrap draws dropped: not reported"].filter(Boolean).join("; ")}</td></tr>;})}</tbody>
               </table>
             </div>); })}
           {dirs.map(([d,ttl])=>{ const X=E[d]; if(!X||X.coverageFalsification) return null; const C=X.cells||{}; const keys=Object.keys(C); const bins=[...new Set(keys.map(k=>k.split("|")[0]))].sort((a,b)=>Number(a)-Number(b)); const bands=B.binning&&B.binning.socBands||[];
@@ -9815,74 +9815,6 @@ function LowSpeedDissipation() {
   );
 }
 
-function FullCellCaseStudy() {
-  const C = S.fullCellCaseStudy;
-  if (!C || !C.examples) return null;
-  const ex = C.examples || [];
-
-  return (
-    <div>
-      <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 10 }}>
-        <span style={{ display: "inline-block", fontSize: 8, fontWeight: 700, color: "#b45309", border: "1px solid #fde68a", background: "#fffbeb", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>CASE STUDY — WORKED EXAMPLES ONLY</span>
-        Three raw files carry the individual per-cell voltage array (#01–#80). Each cell updates only a handful
-        of times per drive (slow round-robin poll), so each snapshot below is <strong style={{ color: "#0f172a" }}>reconstructed</strong>
-        {" "}by forward-filling to the most complete moment — disclosed, not a simultaneous measurement. No
-        statistical aggregation; not a corpus-wide claim.
-      </div>
-
-      {ex.map((e, i) => {
-        const spreadPct = Math.min(100, (e.spreadMv / 25) * 100);
-        return (
-          <div key={e.file} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "10px 12px", marginBottom: 10 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
-              <span style={{ fontSize: 10, fontWeight: 700, color: "#334155" }}>Example {i + 1} — {e.file}</span>
-              <span style={{ fontSize: 9, color: "#94a3b8" }}>{e.cellsInSnapshot}/{e.cellColumnsInHeader} cells reconstructed{e.socAtSnapshot != null ? ` · SoC ${e.socAtSnapshot}%` : ""}</span>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 6, marginBottom: 6 }}>
-              <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 8, color: "#94a3b8" }}>mean</div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>{e.meanV} V</div>
-              </div>
-              <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 8, color: "#94a3b8" }}>min / max</div>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#334155" }}>{e.minV} / {e.maxV}</div>
-              </div>
-              <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 8, color: "#94a3b8" }}>spread</div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: "#dc2626" }}>{e.spreadMv} mV</div>
-              </div>
-              <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 8, color: "#94a3b8" }}>std dev</div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: "#334155" }}>{e.stdMv} mV</div>
-              </div>
-            </div>
-            <div style={{ background: "#e2e8f0", borderRadius: 3, height: 8, marginBottom: 6 }}>
-              <div style={{ width: `${spreadPct}%`, height: "100%", background: "#f59e0b", borderRadius: 3 }} />
-            </div>
-            <div style={{ display: "flex", gap: 16, fontSize: 9 }}>
-              <div>
-                <span style={{ color: "#2563eb", fontWeight: 700 }}>Lowest 3: </span>
-                <span style={{ color: "#475569" }}>{e.lowest3.map(c => `#${c.cell} (${c.v}V)`).join(", ")}</span>
-              </div>
-              <div>
-                <span style={{ color: "#dc2626", fontWeight: 700 }}>Highest 3: </span>
-                <span style={{ color: "#475569" }}>{e.highest3.map(c => `#${c.cell} (${c.v}V)`).join(", ")}</span>
-              </div>
-            </div>
-          </div>);
-      })}
-
-      <Caveat kind="caution">
-        Case study only — 3 files, worked examples, not aggregated or extrapolated. Snapshots are reconstructed
-        via forward-fill across a slow round-robin poll, not simultaneous readings. All three examples show
-        the logged max–min spread stayed ≤{Math.max(...C.examples.map(e => e.spreadMv))} mV — descriptive, polled BMS channels, not a balance measure or a cell-health
-        diagnosis. The per-cell column exists in the header of far more files, but non-null coverage sufficient
-        to reconstruct a usable snapshot remains rare; whether that supports a broader statistical successor to
-        this module is a separate scope decision.
-      </Caveat>
-    </div>
-  );
-}
 
 
 // M847 (spec analyses/M847_spec.md Rev 3; display of S.socCeilingView, no typed number): charge acceptance near the upper SoC limit, by SoC band and thermal class.
@@ -10091,7 +10023,7 @@ function SocCeilingView() {
     if (!rs.length) return [{ label: b, kind: "none", note: "not shown at this support" }];
     return rs.map((x, i) => { const o = x.c[mk], sub = x.cl + " · " + plu(x.c.nDrives, "drive") + " · " + plu(x.c.nDays, "day") + " · " + x.c.status;
       const deg = o.ci95 && o.ci95[0] === o.ci95[1];
-      return { label: i ? "" : b, est: o.est * scale, lo: o.ci95 ? o.ci95[0] * scale : undefined, hi: o.ci95 ? o.ci95[1] * scale : undefined, color: CLS_COL[x.cl], marker: CLS_MK[x.cl], muted: x.c.status === "exploratory", sub, valueText: deg ? (o.est * scale).toFixed(2) + " (degenerate interval)" : undefined }; }); });
+      return { label: i ? "" : b, est: o.est * scale, lo: o.ci95 ? o.ci95[0] * scale : undefined, hi: o.ci95 ? o.ci95[1] * scale : undefined, color: CLS_COL[x.cl], marker: CLS_MK[x.cl], muted: x.c.status === "exploratory", sub, valueText: deg ? (o.est * scale).toFixed(2) + " (no spread: low and high are equal)" : undefined }; }); });
   const chartBlock = (key, title, xLabel, getCell, mk, scale, unit) => (
     <div key={key} data-soc-ceiling-chart={key} style={{ marginBottom: 8 }}>
       <div style={{ fontSize: 12, fontWeight: 600, color: "#334155", margin: "6px 0 0" }}>{title}</div>
@@ -15603,7 +15535,6 @@ export default function App() {
         <EngineContextFieldsView/>
         <ColdNeutralContextLine/>
         <Section sid="cell-spread-transient" seasonAware title="Cell-Spread Transient / Relaxation (exploratory)" accent="#2563eb"><CellSpreadRelaxation/></Section>
-        <Section sid="cell-channel-snapshots" title="Selected cell-channel snapshots (case study; asynchronously polled channels, not a simultaneous complete-pack array)" accent="#b45309"><FullCellCaseStudy/></Section>
       </>)}
       {tab==="records"&&(<>
         <Section title={`Dataset Extremes (${S.records.filter(r=>!r.auditOnly).length} metrics)`}>

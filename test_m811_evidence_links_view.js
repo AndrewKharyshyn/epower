@@ -1,3 +1,4 @@
+// M988: pins re-pinned (cell-channel snapshot section removed, two BMS labels reworded); old pins reproduced from the M987 build.
 // M987: pins re-pinned (chart readability: trace ticks, temperature-range labels, heat-soak held-out charts); old pins reproduced from the origin/main build.
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
 // M981: pins re-pinned (wording: plainer text, unsupported claims withdrawn (analyses/M981_spec.md)); old pins reproduced from the origin/main build.
@@ -80,11 +81,11 @@ const PIN_OTHER = {
   "compare": "a3568318eba9918d7ac15bebba613609cb5fdfac3390f25d497b135fd6143870"
  },
  "thermal": {
-  "all": "939a574164dfe01f00d6491dd3b7a515a2859bc9550d36b1b3c6acb330354c42",
-  "warm": "d5951299da777ff5f0a1049a7332802e9e27ab1dc70ce42b20c709b4d00bdf4c",
-  "shoulder": "d5951299da777ff5f0a1049a7332802e9e27ab1dc70ce42b20c709b4d00bdf4c",
-  "cold": "5aa6f2449430fe18f48d161890bf7d03cb3f9f6b9a8ff96e76f1f1fe6986a4c4",
-  "compare": "6e76dd761a9ac7c0f45c1622e389e1bdcc42eef1d6c9cea7f7bc1ab39db2c4ee"
+  "all": "a3316948b4e76076b1c6aec92ffc5bef92567903f6b52a236700d5016a918c58",
+  "warm": "94595f870edd066ad5225d4b8d735ea59428896545a91e0534e7ea9cbbd0147a",
+  "shoulder": "94595f870edd066ad5225d4b8d735ea59428896545a91e0534e7ea9cbbd0147a",
+  "cold": "619f5b237892570ef9eec586616730242fd5dc6b8beb91d4f81c201d8a468784",
+  "compare": "8defd8c5f0dc5d2bbbe9e498a8cd6f03fa9db4790bbac99c905287a4cee760f8"
  },
  "records": {
   "all": "8a810c583030cd174d6333aba409a1f400827af10a675047bcc3ca4c7196501d",
@@ -101,11 +102,11 @@ const PIN_OTHER = {
   "compare": "497aa69f92250d34bf3955a99763761e50ae049cb4f48f40d0dc2ad1421864d3"
  },
  "methods": {
-  "all": "3fffaa3ed28200d13371d6249179d07a76a775e752d907088b20453b84b34603",
-  "warm": "e9ec0fd8d3fd6737a0189ca0aeb7105e6dc9c0617304d062be2490ab85eb1a2a",
-  "shoulder": "e9ec0fd8d3fd6737a0189ca0aeb7105e6dc9c0617304d062be2490ab85eb1a2a",
-  "cold": "e9ec0fd8d3fd6737a0189ca0aeb7105e6dc9c0617304d062be2490ab85eb1a2a",
-  "compare": "b787a45440ebf9e5fb17f5681c0a14d94c47ff763341db7c887fbe8dbd9008d7"
+  "all": "375abb6058b2e4f37122682987ed9e36239351af8f07247aa65f796db1d13235",
+  "warm": "52208c8306df23cf3077c00259a1d0220374275733073c993f6cbaea97431634",
+  "shoulder": "52208c8306df23cf3077c00259a1d0220374275733073c993f6cbaea97431634",
+  "cold": "52208c8306df23cf3077c00259a1d0220374275733073c993f6cbaea97431634",
+  "compare": "cd3c4aa13b3a2f6e93c1f0665b5d71a794c4ae70751fc54660d0d1d0b1017598"
  }
 };
 const PIN_CONCL = {
