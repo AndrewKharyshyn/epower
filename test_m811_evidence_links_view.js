@@ -1,3 +1,5 @@
+// M993: records-tab pins re-pinned (new section: window use across linked drives).
+// M993: records-tab pins re-pinned (new section: window use across linked drives).
 // M992: pins re-pinned (dashboard adjustments, combined view, label fixes, model moved, coverage chart removed).
 // M989: pins re-pinned (weekly fuel value labels, held-back wording, white panels, RPM table header, larger charts); old pins reproduced from the origin/main build.
 // M988: pins re-pinned (cell-channel snapshot section removed, two BMS labels reworded); old pins reproduced from the M987 build.
@@ -90,11 +92,11 @@ const PIN_OTHER = {
   "compare": "265740879782288cdeb5471aa3c4889399b34572a6b7c4d7914ba804cbdedbb6"
  },
  "records": {
-  "all": "85184ee1c4fe2b550636f3d867b5bddef35a5d57bf200239d050a1c3a7304f16",
-  "warm": "c19d4171c428cd2b4a5f2787bdc64557d4f7dd1b9607492107ca565a3e6dd0bc",
-  "shoulder": "c19d4171c428cd2b4a5f2787bdc64557d4f7dd1b9607492107ca565a3e6dd0bc",
-  "cold": "c19d4171c428cd2b4a5f2787bdc64557d4f7dd1b9607492107ca565a3e6dd0bc",
-  "compare": "cb3922eb67a7afbecff0ced965b33211df8e7dca55f5934d28bdd3e77d1ed5b7"
+  "all": "baf3f14944575c5363ba4260fe902b60003e2dc6a7b0e163d1eb95df086eef52",
+  "warm": "449ae1bfb2766f0cf0211eb822679fdfe26abccfc748e75091a31c94bcb556e6",
+  "shoulder": "449ae1bfb2766f0cf0211eb822679fdfe26abccfc748e75091a31c94bcb556e6",
+  "cold": "449ae1bfb2766f0cf0211eb822679fdfe26abccfc748e75091a31c94bcb556e6",
+  "compare": "d514731e27e0772e7cb0f8e4c5c3e02669a856aebe4c6469f66e6b7ab0faa057"
  },
  "health": {
   "all": "0e5a4ac1dbae14f31ef6c9a680a8958eba5f3e2b10838f43c6cf9c4f8a850610",
