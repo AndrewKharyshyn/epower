@@ -20,8 +20,19 @@ def ks_d(a, b):
     a = np.sort(a); b = np.sort(b); z = np.concatenate([a, b])
     return float(np.max(np.abs(np.searchsorted(a, z, side="right") / len(a) - np.searchsorted(b, z, side="right") / len(b))))
 
+def _rule_overlay(rows_by_file, master_path):
+    """M999: active throughput integration rule on dict rows (tools/exposure_frame.py, loaded by path)."""
+    import importlib.util
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.rule_overlay(rows_by_file, master_path=master_path)
+
+
 def build():
     dm = {r["file"]: r for r in csv.DictReader(open(os.path.join(WORK, "drive_master.csv"), newline=""))}
+    _rule_overlay(dm, os.path.join(WORK, "drive_master.csv"))
     reg = {r["file"]: r["thermal_regime"] for r in csv.DictReader(open(os.path.join(SDIR, "seasonal_drive_master.csv"), newline=""))}
     rows = []
     for f, c in reg.items():

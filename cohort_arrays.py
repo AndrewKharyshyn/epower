@@ -133,6 +133,7 @@ def load_drives():
     if _xo:
         for _f_, _r_ in dm.items():
             _r_.update({k: v for k, v in (_xo.get(_f_) or {}).items() if k in ("regen_peak_Crate", "dual_peak_Crate", "eng_charge_peak_Crate")})
+    _load_exposure_frame().rule_overlay(dm, master_path=P("drive_master.csv"))   # M999: gross energy on the active integration rule
     tr = {}
     if os.path.exists(P("raw_temperature_triplets.csv")):
         tr = {r["file"]: r for r in csv.DictReader(open(P("raw_temperature_triplets.csv")))}

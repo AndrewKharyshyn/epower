@@ -111,6 +111,16 @@ def row_overrides(basis=None, sidecar_path=None, master_path=None, rule=None, c1
     return {r["file"]: {c: (None if pd.isna(r[c]) else float(r[c])) for c in cols} for r in f[["file"] + cols].to_dict("records")}
 
 
+def rule_overlay(rows_by_file, master_path=None, basis=None):
+    """M999: dict-row readers (csv.DictReader rows keyed by file). Under c1 overwrite the rule-dependent columns in place (floats or None); under r0 do nothing."""
+    if TR.rule_from_env() == TR.R0:
+        return rows_by_file
+    for f, v in row_overrides(basis, master_path=master_path).items():
+        if f in rows_by_file:
+            rows_by_file[f].update({k: x for k, x in v.items() if k in TR.REPLACED_COLUMNS})
+    return rows_by_file
+
+
 def reconciliation(dm):
     c = coverage(dm)
     # M427 (audit F03): the default basis is the module's DEFAULT_BASIS (the M415 flip), and the counts in the reading come from the coverage, never from typed numbers
