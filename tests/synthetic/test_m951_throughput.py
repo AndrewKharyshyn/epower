@@ -73,6 +73,29 @@ def test_committed_sidecar_matches_master():
     assert len(d) > 800 and d.min() > -2e-4
 
 
+def test_exposure_composition():
+    """M999: the exposure frame applies the integration rule first, on both bases; r0 is unchanged."""
+    import pandas as pd
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import exposure_frame as XF
+    dm = pd.read_csv(os.path.join(ROOT, "drive_master.csv"), low_memory=False)
+    sc = pd.read_csv(os.path.join(ROOT, "throughput_c1.csv"), encoding="utf-8").set_index("file")
+    assert XF.exposure_frame(dm, XF.LEGACY, rule="r0") is dm and XF.row_overrides(XF.LEGACY, rule="r0") is None
+    k = dm["gtc"].notna()
+    want = lambda c: dm.loc[k, "file"].map(sc[c]).to_numpy()
+    leg = XF.exposure_frame(dm, XF.LEGACY, rule="c1")
+    for c in ("gtc", "gross_throughput_kwh", "gross_charge_kwh"):
+        assert (leg.loc[k, c].to_numpy() == want(c)).all(), c
+    rat = XF.exposure_frame(dm, XF.RATED, rule="c1")
+    assert (rat.loc[k, "gtc"].to_numpy() == (dm.loc[k, "file"].map(sc["ah_throughput"]) / XF.CAP_AH_RATED).round(4).to_numpy()).all()
+    assert (rat.loc[k, "gross_throughput_kwh"].to_numpy() == want("gross_throughput_kwh")).all()
+    assert rat["net_draw_kwh"].equals(dm["net_draw_kwh"])
+    ov = XF.row_overrides(XF.LEGACY, rule="c1")
+    f = dm.loc[k, "file"].iloc[0]
+    assert ov[f]["gtc"] == sc.loc[f, "gtc"] and ov[f]["gross_throughput_kwh"] == sc.loc[f, "gross_throughput_kwh"]
+    print("ok test_exposure_composition")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

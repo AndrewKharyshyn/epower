@@ -19,6 +19,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if os.path.dirname(os.path.abspath(__file__)) not in map(os.path.abspath, sys.path):      # some callers load this file by path
     sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from capacity_ref import CAP_AH_RATED
+import throughput_frame as TF   # M999 (M951 S2): the throughput rule is applied first, on both bases, so every routed reader inherits it
+TR = TF.TR
 
 LEGACY, RATED = "legacy2p1kWh", "rated5Ah"
 BASES = (LEGACY, RATED)
@@ -62,11 +64,16 @@ def coverage(dm, sidecar_path=None):
             "sidecarMd5": hashlib.md5(open(sidecar_path or SIDECAR, "rb").read()).hexdigest()}
 
 
-def exposure_frame(dm, basis=None, sidecar_path=None):
-    """Return the master frame with the exposure columns on the requested basis. legacy2p1kWh: the SAME object (identity). rated5Ah: a copy with gtc, fce, *_Crate and cap_ah_est replaced."""
+def exposure_frame(dm, basis=None, sidecar_path=None, rule=None, c1_path=None):
+    """Return the master frame with the exposure columns on the requested basis and the gross-energy columns on the requested integration rule.
+    r0 + legacy2p1kWh: the SAME object (identity). c1: gross, charge-bucket, share, gtc and fce come from throughput_c1.csv, and the rated Ah too."""
     b = basis or basis_from_env()
     if b not in BASES:
         raise ValueError("unknown exposure basis %r" % (b,))
+    r = rule or TR.rule_from_env()
+    dm = TF.throughput_frame(dm, r, c1_path)          # r0: the same object
+    if r == TR.C1:
+        sidecar_path = c1_path or TF.SIDECAR          # rated Ah on the same rule, never the r0 sidecar
     if b == LEGACY:
         return dm
     sc = _sidecar(sidecar_path)
@@ -89,14 +96,18 @@ def exposure_frame(dm, basis=None, sidecar_path=None):
     return out
 
 
-def row_overrides(basis=None, sidecar_path=None, master_path=None):
+def row_overrides(basis=None, sidecar_path=None, master_path=None, rule=None, c1_path=None):
     """For dict-row readers (csv.DictReader): None on the legacy basis (read the row as is); on the rated basis {file: {column: value or None}} for every master file (None where NaN: no fallback)."""
     b = basis or basis_from_env()
-    if b == LEGACY:
+    r = rule or TR.rule_from_env()
+    if b == LEGACY and r == TR.R0:
         return None
     dm = pd.read_csv(master_path or os.path.join(ROOT, "drive_master.csv"), low_memory=False)
-    f = exposure_frame(dm, b, sidecar_path)
-    cols = [c for c in EXPOSURE_COLUMNS if c in f.columns]
+    f = exposure_frame(dm, b, sidecar_path, r, c1_path)
+    want = () if b == LEGACY else EXPOSURE_COLUMNS
+    if r == TR.C1:
+        want = tuple(want) + tuple(c for c in TR.REPLACED_COLUMNS if c not in want)
+    cols = [c for c in want if c in f.columns]
     return {r["file"]: {c: (None if pd.isna(r[c]) else float(r[c])) for c in cols} for r in f[["file"] + cols].to_dict("records")}
 
 
