@@ -9,6 +9,7 @@ import carried_register as CRG
 import cloud_import as CI
 import cloud_refresh as CF
 import cloud_registration as CR
+import study_refresh as SR
 
 
 def write(p, text):
@@ -53,6 +54,8 @@ def main():
         with open(os.path.join(REPO, "tools", "ingest_stages.json"), encoding="utf-8") as f:
             ids = [s["id"] for s in json.load(f)["stages"]]
         assert ids.index("cloud_import") < ids.index("ingest_core") < ids.index("cloud_refresh") < ids.index("cloud_payload") < ids.index("carried_register")
+        a = {"verdict": {"VCM": {"text": "falsified"}, "owner": "not testable"}}
+        assert SR.changed_verdicts(a, a) == [] and SR.changed_verdicts(a, {"verdict": {"VCM": {"text": "supported"}, "owner": "not testable"}}) == ["VCM: falsified -> supported"]
         print("test_m994_auto_refresh: OK")
     finally:
         os.environ.clear()
