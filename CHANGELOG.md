@@ -4,6 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M993 (2026-12-30): Window use across linked drives (Records tab)
+
+**Rationale.** Owner request: use the linked SoC episodes for a window-use method. Pre-registered spec, blind audit reproduced exactly, Director ruling: the check is assumption-dependent (met on the concatenated trace, not met on the pre-registered sum of segment excursions, which grows with chain length and is not a bound). Two post-result changes are recorded in analyses/M993_spec.md: a code-to-spec correction of the verdict string and the missing trace offset cases. Descriptive, not an article figure.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Files.** `tools/window_use_episodes.py`, `xtrail_summary.jsx`, `summary_arrays.json`, `tools/ingest_stages.json`, `analyses/M993_spec.md`.
+
+
 ## M995 (2026-12-30): Charge-ceiling and reverse-movement blocks refresh at ingestion
 
 **Rationale.** Automatic refresh, part 2. New ingestion stage study_refresh (tools/study_refresh.py) recomputes socCeilingView (M847) and reverseInference (M698) under their unchanged rules; it stops on a changed reverse-movement verdict until an audit or Director file is named (XT_ACK_STUDY_REFRESH). Displayed figures are unchanged here: both blocks refresh at the next ingestion. Trial run on the 948-drive master: both rebuild, the reverse-movement verdicts are unchanged (the trial output was discarded). engineStartHazard, oemCrossCheckC1, oemCrossCheckC2 and stepResistance stay carried (register kind ownerDecision): their published blocks carry their own blind-audit results, so a rebuild needs a new audit.

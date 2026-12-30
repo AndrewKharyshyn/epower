@@ -5969,6 +5969,44 @@ function WindowUseView(){
     </Section>
   );
 }
+// M993 (analyses/M993_spec.md Rev 2): window use across linked episodes (M850 chains); display of S.windowUseEpisodes. Two quantities, neither a bound; the verdict string is the payload's.
+function WindowEpisodesView(){
+  const B=S.windowUseEpisodes, [g,setG]=useState("fast");
+  if(!B||!B.configs) return null;
+  const H=B.configs[B.headline], keys=["fast","slow","mixed","all"].filter(k=>H[k]&&H[k].nEpisodes), cur=keys.includes(g)?g:keys[0], D=H[cur];
+  const lab={fast:"fast-polled episodes",slow:"slow-polled episodes",mixed:"mixed-cadence episodes",all:"Both cadences (compiled)"};
+  const f=(x,n=2)=>x==null?"—":Number(x).toFixed(n), pv=(x,n=2)=>x&&x.value!=null?`${f(x.value,n)}${x.ci95?` (${f(x.ci95[0],n)}–${f(x.ci95[1],n)})`:""}`:"—", pc=x=>x==null?"—":`${(100*x).toFixed(1)} %`;
+  const names={trace:"concatenated trace",upper:"sum of segment excursions (rule basis)",upperAt1p5:"sum of segment excursions, 1.5 kWh",parkedStep:"trace with the parked SoC step added",upperPlusSteps:"sum plus the parked steps",currentOffset:"sum, current offset removed",currentOffset2p:"sum, two-point offset removed",traceCurrentOffset:"trace, current offset removed",traceCurrentOffset2p:"trace, two-point offset removed"};
+  const V=D.variants, order=Object.keys(names).filter(k=>V[k]), met=order.filter(k=>V[k].verdict==="consistent with buffer use").length;
+  const verdict=B.verdicts[cur]||D.verdict, say=k=>V[k].verdict==="consistent with buffer use"?"met":"not met";
+  const rows=[["kwhTrace","p50","Trace: median"],["kwhTrace","p95","Trace: 95th percentile"],["kwhUpper","p50","Summed: median"],["kwhUpper","p95","Summed: 95th percentile"]].map(([q,p,l])=>{ const x=p==="p50"&&q==="kwhUpper"&&D[q].value!=null?D[q]:D[q]?.[p]; if(!x||x.value==null) return {kind:"none",label:l,note:"not available"};
+    return x.ci95?{kind:"interval",label:l,est:x.value,lo:x.ci95[0],hi:x.ci95[1],valueText:`${f(x.value)} (${f(x.ci95[0])}–${f(x.ci95[1])})`}:{kind:"point",label:l,est:x.value}; });
+  const td={textAlign:"right",borderTop:"1px solid #e2e8f0"};
+  return (
+    <Section title="How far the battery charge moves across linked drives (descriptive)" accent="#34d399" lead={`Drives that continue one state-of-charge trajectory are joined into linked episodes. For this group the pre-registered check of the assumed window is ${verdict}: ${say("upper")} on the summed basis fixed in advance, ${say("trace")} on the concatenated trace, met under ${met} of ${order.length} assumptions.`}>
+      <div style={{display:"flex",gap:6,marginBottom:6}}>
+        {keys.map(k=>(<button key={k} data-episode-window-group={k} onClick={()=>setG(k)} style={{fontSize:10,padding:"3px 8px",borderRadius:4,cursor:"pointer",border:"1px solid #cbd5e1",background:cur===k?"#0f172a":"#fff",color:cur===k?"#fff":"#334155"}}>{lab[k]}</button>))}
+      </div>
+      <div style={{fontSize:9,color:"#64748b",marginBottom:6}} data-episode-window-support="1">{D.nEpisodes} linked episodes, {D.nDrives} drives, {D.nDays} days; drives per episode: median {f(D.drivesPerEpisode.median,0)}, most {D.drivesPerEpisode.max}.{D.exploratory?" Exploratory: few episodes.":""}</div>
+      <div data-episode-window-chart="1">
+        <IntervalForest dotR={2} rows={rows} xLabel="terminal energy excursion of a linked episode, kWh (integrated, estimated)" fmt={v=>Number(v).toFixed(1)} dotLabels={true} lblW={150} color="#059669" ariaLabel="Terminal energy excursion per linked episode: concatenated trace and sum of segment excursions" />
+      </div>
+      <div style={{fontSize:10.5,color:"#334155",margin:"6px 0",lineHeight:1.5}} data-episode-window-reading="1">The trace follows the energy through the whole chain and assumes none moves in any gap. The sum adds the range of every logged segment, so it grows with the number of segments and is not a bound on the window. Neither one is a limit on the true value. The reported state of charge swings {pv(D.socSwingPoints.p50,1)} points on the median episode and {f(D.socSwingPoints.max,1)} at most.</div>
+      <table style={{width:"100%",fontSize:9,borderCollapse:"separate",borderSpacing:"8px 2px"}} data-episode-window-variants="1">
+        <thead><tr style={{color:"#64748b",textAlign:"right"}}><th style={{textAlign:"left"}}>assumption</th><th>window, kWh</th><th>median R (95 % CI)</th><th>episodes at or above the window</th><th>one-sided upper 95 % of that share</th><th>check</th></tr></thead>
+        <tbody>{order.map(k=>(<tr key={k} data-episode-window-row={k} style={td}><td style={{textAlign:"left"}}>{names[k]}</td><td>{V[k].capKwh}</td><td>{f(V[k].R.median)}{V[k].R.ci95?` (${f(V[k].R.ci95[0])}–${f(V[k].R.ci95[1])})`:""}</td><td>{V[k].atLeastWindow.count} of {V[k].atLeastWindow.n}</td><td>{pc(V[k].atLeastWindow.upper95)}</td><td>{V[k].verdict}</td></tr>))}</tbody>
+      </table>
+      <Notes title="How we calculated it, and the limits">
+        <div style={{fontSize:9,color:"#64748b",lineHeight:1.6}} data-episode-window-note="1">Episodes follow the link rule of the linked-episode section, using only gap lengths where it beats chance. Rule fixed before the data: {B.rule}. R is gross energy through the terminals over the excursion; it rises with chain length, so R above 2 alone is weak evidence. Median R on the summed basis by drives per episode: {Object.entries(D.rByDrivesPerEpisode).filter(([,v])=>v).map(([k,v])=>`${k} drives ${f(v.median)}`).join(", ")}; single drives of the same episodes {f(D.singleDriveR.median)}.</div>
+        <table style={{width:"100%",fontSize:9,borderCollapse:"collapse",marginTop:8}} data-episode-window-caps="1">
+          <thead><tr style={{color:"#64748b",textAlign:"right"}}><th style={{textAlign:"left"}}>assumed window (unverified)</th><th>trace: episodes at or above</th><th>summed: episodes at or above</th></tr></thead>
+          <tbody>{Object.entries(D.assumedWindow).map(([cap,r])=>(<tr key={cap} style={td}><td style={{textAlign:"left"}}>{cap} kWh</td><td>{r.atLeastWindowTrace.count} of {r.atLeastWindowTrace.n}</td><td>{r.atLeastWindowUpper.count} of {r.atLeastWindowUpper.n}</td></tr>))}</tbody>
+        </table>
+        <ul style={{fontSize:9,color:"#64748b",margin:"8px 0 0 16px"}}>{B.limits.map(t=>(<li key={t}>{t}</li>))}</ul>
+      </Notes>
+    </Section>
+  );
+}
 function CommonSupportBridgeView(){
   const B=S.commonSupportBridge, [st,setSt]=useState(null);
   if(!B||!B.strata) return null;
@@ -15669,6 +15707,7 @@ export default function App() {
         <PowerDurationView/>
         <PowerDurationUninterruptedView/>
         <WindowUseView/>
+        <WindowEpisodesView/>
       </>)}
 
       {/* ── HEALTH ── */}

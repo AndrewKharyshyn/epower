@@ -1970,6 +1970,26 @@
   },
   {"id": "study_refresh", "title": "M995: recompute socCeilingView and reverseInference under their unchanged rules (tools/study_refresh.py)", "cmd": ["python3", "tools/study_refresh.py"], "outputs": ["summary_arrays.json", "analyses/M847_soc_ceiling.json"]},
   {
+   "id": "window_use_episodes",
+   "title": "M993 (analyses/M993_spec.md Rev 2): use of the assumed battery window across linked drives (chains of the M850 rule): sum of segment excursions (rule basis) and concatenated trace; additive payload block windowUseEpisodes (+ stamp); needs raw/, cadence_regime.csv, the current analyses/M850_soc_episodes.json and its boundary tallies (stage m850_refresh); STOP on a kernel or episode-count mismatch",
+   "cmd": [
+    "python3",
+    "tools/window_use_episodes.py",
+    "--splice"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M993_check.json"
+   ],
+   "writes": [
+    "arrays:windowUseEpisodes"
+   ],
+   "needs": [
+    "m850_refresh"
+   ]
+  },
+  {
    "id": "carry_decimation_leaves",
    "title": "M908 (Director ruling analyses/M908_carry_director_ruling.json): the six payload-only decimationBracket leaves (exposureVector, fuelWarmup, fuelStates, powerDuration, engineStateMachineRule, powerPeakTemperature) that producer stages drop with their whole-block rebuild are carried byte-identical from the committed payload when absent (closed table; a builder value always wins), with a sibling decimationBracketStaleness marker and analyses/M908_carried_leaves.json; carried at its own pre-ingestion basis, not recomputed; estimates unchanged",
    "cmd": [

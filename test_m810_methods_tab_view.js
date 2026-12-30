@@ -1,3 +1,5 @@
+// M993: records-tab pins re-pinned (new section: window use across linked drives).
+// M993: records-tab pins re-pinned (new section: window use across linked drives).
 // M992: pins re-pinned (dashboard adjustments, combined view, label fixes, model moved, coverage chart removed).
 // M989: pins re-pinned (weekly fuel value labels, held-back wording, white panels, RPM table header, larger charts); old pins reproduced from the origin/main build.
 // M988: pins re-pinned (cell-channel snapshot section removed, two BMS labels reworded); old pins reproduced from the M987 build.
@@ -56,7 +58,7 @@ const PIN_OTHER = {
  "fuel": "d5059bc507bb2308e60378139cdff9744e76f3e56a282937ce07c85b92b4e7b0",
  "highway vs city": "e3294a96e2b1a3ed491dcf435434f014393c6ed34d6696ba336558fb2e0e618a",
  "thermal": "7fbadfe7ecb4766f70dcc213b6fa17e71ed21fe57781c803ab910d4db6ce0b80",
- "records": "ae141624e6376f376db534245d9b0db1b1c92be85dbc7b96c7b3a85b117da7f7",
+ "records": "57cb538ab3009550b55e89a3feb286bd02ac04dab0966d0a9c4ad7916d15fd6e",
  "health": "0bded7f210298a1d1a58adccf70e98e715946c324534def157af112e09733f6a",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
