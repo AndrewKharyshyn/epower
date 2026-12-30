@@ -1,0 +1,17 @@
+{
+ "milestone": "M997",
+ "decision": "revise",
+ "go": "display approved once the listed changes are in; no new compute or audit",
+ "changes": [
+  "heading and text wording as ruled",
+  "estimated per-drive car mass instead of assumed mass",
+  "below-plateau share line per era and sampling group",
+  "separate table per sampling group; no plateau-count column",
+  "8-day cell shown with a payload-driven mark when days < 10",
+  "display: held strings, label and test updated; estimates byte-identical"
+ ],
+ "deviationFromRuling": "the section has no era control since M781, so eras are stacked as separate labelled tables",
+ "needsOwnerSignoff": false,
+ "articleUse": "needs the Opus audit and Andrii's sign-off",
+ "rulingBy": "research-director"
+}
