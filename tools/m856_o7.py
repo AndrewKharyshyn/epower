@@ -6,7 +6,7 @@ import hashlib, json, os
 
 RULING = "analyses/M856_director_F2.json"
 F2_LABEL = "supported only after combining the two cadences; neither cadence alone meets the support floor"
-HELD_LABEL = "not displayed pending review"
+HELD_LABEL = "held back"
 
 
 def load_ruling(path=RULING):

@@ -4,6 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M989 (2026-12-30): Weekly fuel labels and gridlines, white panels, larger and clearer charts, held-back wording everywhere
+
+**Rationale.** Owner requests in chat: value labels on the weekly fuel chart and vertical lines on the temperature scatter; held regeneration cells read held back (9 payload text strings in summary_arrays.json changed by a text-only splice, no number or key changed; HELD_LABEL updated in tools/m856_o7.py); five panels white; rolling-origin charts one per row and larger; engine-hours column header shortened with its basis moved below the table; RPM-speed and Kaplan-Meier value labels moved clear of the lines.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Files.** `xtrail_summary.jsx`, `xtrail_dashboard.html`, `summary_arrays.json`, `tools/m856_o7.py`, `tools/regen_compiled.py`, `language_gate.py`.
+
+
 ## M988 (2026-12-30): Cell-channel snapshot section removed; two BMS possible-power labels reworded
 
 **Rationale.** Owner decision in chat (Remove and reword): the three-file, non-simultaneous case study supports no aggregate claim, so its section is removed (payload key S.fullCellCaseStudy is unchanged); the held composite bin now reads held back with its reason, and a zero-width interval reads no spread. No data value changed; tab-text pins re-pinned against the M987 build.

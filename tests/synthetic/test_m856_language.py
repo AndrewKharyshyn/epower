@@ -13,7 +13,7 @@ LABELS = [
     "Window-use verdict given per cadence stratum only.",
     "All logs (composite, kW): earlier and later logging periods combined; earlier-log share 62.0 % of seconds. The earlier logs were converted to kW by the pipeline on a coarser value step; a mixture of two logging periods, not a correction.",
     "supported only after combining the two cadences; neither cadence alone meets the support floor",
-    "not displayed pending review", "resolution not evaluable", "verdict given per cadence stratum only",
+    "held back", "resolution not evaluable", "verdict given per cadence stratum only",
     "the shape across bins partly reflects the cadence mix", "resolution brackets of the contributing strata",
 ]
 for s in LABELS:

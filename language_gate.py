@@ -1128,5 +1128,9 @@ RULES.append(Rule("M988-held-label", "regex", "M988: the automatically held BMS 
 RULES.append(Rule("M988-no-spread-label", "regex", "M988: a zero-width interval is described as no spread, not as a degenerate interval",
                   rx=r"\bdegenerate intervals?\b", scope=("dom", "jsx")))
 
+# Ledger id M989 (owner 2026-12-30): the held regeneration and composite cells wait for no review; every held label reads "held back". The old wording is the rule.
+RULES.append(Rule("M989-held-label", "regex", "M989: an automatically held cell is not waiting for a review",
+                  rx=r"\bnot displayed pending review\b"))
+
 RULES.append(Rule("M983-scenario-checks-failed", "regex", "M983 (Director): the typed sentence that both cold checks failed is stale (the month-blocked hold-out passes, and on this corpus the in-sample check does too); neither pass is credited",
                   rx=r"consistency check and the month blocked hold out failed"))
