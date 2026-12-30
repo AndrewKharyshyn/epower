@@ -15,7 +15,7 @@ assert means["highway"] == [0.0, 0.0, 0.0]
 assert means["mixed"] == means["unknown"]                                            # no mixed drive with a pattern: the all-drive mean
 r = D.mass_row("a", "urban", NONE, means)
 assert (r["source"], r["mass_low"], r["mass_kg"], r["mass_high"]) == ("belt", 1797.0, 1843.5, 1890.0)
-assert D.mass_row("b", "highway", ALL, means)["mass_kg"] == round(1750 + 83.5 + 55.075 + 35 + 27.5 + 17.25 + 52.5, 1)
+assert D.mass_row("b", "highway", ALL, means)["mass_kg"] == round(1750 + 83.5 + 55.075 + 35 + 27.5 + 17.25 + 65, 1)
 assert D.mass_row("c", "urban", REAR_RIGHT, means)["mass_kg"] == round(1750 + 83.5 + 17.25 + 10, 1)
 f = D.mass_row("d", "urban", None, means)
 assert f["source"] == "class-mean" and f["mass_kg"] == round(1750 + 83.5 + means["urban"][1] + 10, 1)

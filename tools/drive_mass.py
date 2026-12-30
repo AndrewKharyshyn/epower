@@ -18,7 +18,8 @@ UNLADEN_KG = (1710.0, 1750.0, 1790.0)    # owner: "about 1750, without load, pas
 DRIVER_KG = (82.0, 83.5, 85.0)           # owner-estimated (M753 spec)
 CSV_NAME, META_NAME = "drive_mass.csv", "drive_mass_meta.json"
 COLS = ["file", "drive_type", "source", "mass_low", "mass_kg", "mass_high"]
-BR = ("low", "central", "high")
+# owner 2026-12-30: every highway and mixed-highway drive averages 60 to 70 kg of luggage, urban and mixed about 10 kg (spec 9; replaces the M753 values for this table)
+LUGGAGE = {"highway": (60.0, 65.0, 70.0), "mixed_highway": (60.0, 65.0, 70.0), "urban": (5.0, 10.0, 15.0), "mixed": (5.0, 10.0, 15.0), "unknown": (0.0, 0.0, 0.0)}
 
 
 class Stop(Exception):
@@ -26,7 +27,7 @@ class Stop(Exception):
 
 
 def total(passengers, drive_type, i):
-    return UNLADEN_KG[i] + DRIVER_KG[i] + passengers + MS.luggage_of(drive_type, i)
+    return UNLADEN_KG[i] + DRIVER_KG[i] + passengers + LUGGAGE.get(drive_type, LUGGAGE["unknown"])[i]
 
 
 def class_means(rows):

@@ -148,7 +148,7 @@ MASS_URBAN_MIXED_RANGE_KG = (1860.0, 1920.0)   # retired hash-split bounds;
                                                # uncertainty-derivation only
 
 
-def _mass_for_drive(drive_type, file_label):
+def _class_mass_for_drive(drive_type, file_label):
     """Class-conditional assumed curb mass (kg) for one drive.
 
     highway / mixed_highway -> MASS_HIGHWAY_KG (single point assumption).
@@ -163,6 +163,41 @@ def _mass_for_drive(drive_type, file_label):
     if drive_type in ('urban', 'mixed'):
         return MASS_URBAN_MIXED_KG
     return VEHICLE_MASS_KG
+
+
+# M988 (analyses/M988_spec.md Rev 1): the mass used is the per-drive ESTIMATE in drive_mass.csv (tools/drive_mass.py; 1750 kg unladen car plus driver, belt-state passengers and class luggage; never measured).
+# XT_MASS_MODE=class restores the former class rule exactly (the M988 control and the M753 tools only). A named drive that is missing from the table stops the run.
+_DRIVE_MASS = {}
+_MASS_DEBUG = {}
+
+
+def _mass_mode_class():
+    return os.environ.get('XT_MASS_MODE') == 'class'
+
+
+def _drive_mass_table():
+    if not _DRIVE_MASS:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'drive_mass.csv')
+        tab = pd.read_csv(path, encoding='utf-8')
+        _DRIVE_MASS.update({r.file: (float(r.mass_low), float(r.mass_kg), float(r.mass_high)) for r in tab.itertuples()})
+    return _DRIVE_MASS
+
+
+def _mass_bounds_for_drive(drive_type, file_label):
+    """(low, central, high) kg for one drive."""
+    if _mass_mode_class() or file_label is None:
+        m = _class_mass_for_drive(drive_type, file_label)
+        if drive_type in ('urban', 'mixed'):
+            return (MASS_URBAN_MIXED_RANGE_KG[0], m, MASS_URBAN_MIXED_RANGE_KG[1])
+        return (m, m, m)
+    row = _drive_mass_table().get(file_label)
+    if row is None:
+        raise KeyError('M988: no estimated mass for drive %s; run tools/drive_mass.py' % file_label)
+    return row
+
+
+def _mass_for_drive(drive_type, file_label):
+    return _mass_bounds_for_drive(drive_type, file_label)[1]
 
 
 def _mass_uncertainty_bounds(central_value, reference_mass_kg,
@@ -3985,6 +4020,13 @@ def _soc_level_sensitivity(dm, cfg):
 # ======================================================================
 # CATEGORY B  — raw 1 Hz time-series arrays (single streaming pass)
 # ======================================================================
+def _regen_range(d, eff, ref_mass, w_um):
+    """Mass range of an apparent recovery percentage: energy accumulated at each drive's low and high mass (M988); the former closed form under the class switch."""
+    if _mass_mode_class() or d['ke_hi'] <= 0:
+        return _mass_uncertainty_bounds(eff, ref_mass, w_um)
+    return (d['cap'] / d['ke_hi'] * 100, d['cap'] / d['ke_lo'] * 100)
+
+
 class _RawAccum:
     """Pooled accumulators fed one raw file at a time; O(rows) total."""
 
@@ -4104,7 +4146,7 @@ class _RawAccum:
         self.cold_count = {s: 0 for s in ['T1', 'T2', 'T3', 'T4']}
         self.hotcold_tot = 0
         # regenByZone / regenCaptureMeasured (engine-off decel KE capture)
-        self.regen_zone = {lbl: {'cap': 0., 'ke': 0., 'n': 0, 'ke_um': 0.}
+        self.regen_zone = {lbl: {'cap': 0., 'ke': 0., 'n': 0, 'ke_um': 0., 'ke_lo': 0., 'ke_hi': 0.}
                            for _, _, lbl in Z_REGEN}
         self.regen_fine = {}   # 10-km/h mid-bins for the measured curve
         # M22 (audit 2026-07-07): regenByTempMeasured -- same engine-off decel
@@ -4112,7 +4154,7 @@ class _RawAccum:
         # pack temperature (mean of T1-T4) at the moment of the decel sample,
         # instead of by speed. Answers whether "By Battery Temperature" (the
         # config-only regenByTemp curves) reflects real measured behaviour.
-        self.regen_temp = {lbl: {'cap': 0., 'ke': 0., 'n': 0, 'ke_um': 0.}
+        self.regen_temp = {lbl: {'cap': 0., 'ke': 0., 'n': 0, 'ke_um': 0., 'ke_lo': 0., 'ke_hi': 0.}
                            for _, _, lbl in REGEN_TEMP_BINS}
         # engineStartsByType (starts/100km) per operating class
         self.starts = {k: [] for k in CLASS_ORDER}
@@ -4570,7 +4612,8 @@ class _RawAccum:
             # per-zone urban/mixed KE-share can be recovered later
             # (ke_um/ke) to derive a precise -- not conservative-worst-case --
             # uncertainty bound per zone (see arrays['regenByZone'] below).
-            drive_mass_kg = _mass_for_drive(cond_class, fn)
+            mass_lo_kg, drive_mass_kg, mass_hi_kg = _mass_bounds_for_drive(cond_class, fn)
+            f_lo, f_hi = mass_lo_kg / drive_mass_kg, mass_hi_kg / drive_mass_kg
             is_um = cond_class in ('urban', 'mixed')
             ke_loss = 0.5 * drive_mass_kg * ((v_prev / 3.6) ** 2 - (sp / 3.6) ** 2) \
                 / 3.6e6                        # kWh
@@ -4582,14 +4625,18 @@ class _RawAccum:
                         d = self.regen_zone[lbl]
                         d['cap'] += cap_kwh[m].sum()
                         d['ke'] += ke_loss[m].sum()
+                        d['ke_lo'] += ke_loss[m].sum() * f_lo
+                        d['ke_hi'] += ke_loss[m].sum() * f_hi
                         d['n'] += int(m.sum())
                         if is_um:
                             d['ke_um'] += ke_loss[m].sum()
                 mids = (np.clip(sp[step], 0, 129) // 10 * 10 + 5).astype(int)
                 for mid, c, k in zip(mids, cap_kwh[step], ke_loss[step]):
-                    d = self.regen_fine.setdefault(int(mid), {'cap': 0., 'ke': 0., 'n': 0, 'ke_um': 0.})
+                    d = self.regen_fine.setdefault(int(mid), {'cap': 0., 'ke': 0., 'n': 0, 'ke_um': 0., 'ke_lo': 0., 'ke_hi': 0.})
                     d['cap'] += c
                     d['ke'] += k
+                    d['ke_lo'] += k * f_lo
+                    d['ke_hi'] += k * f_hi
                     d['n'] += 1
                     if is_um:
                         d['ke_um'] += k
@@ -4604,6 +4651,8 @@ class _RawAccum:
                             d = self.regen_temp[lbl]
                             d['cap'] += cap_kwh[m].sum()
                             d['ke'] += ke_loss[m].sum()
+                            d['ke_lo'] += ke_loss[m].sum() * f_lo
+                            d['ke_hi'] += ke_loss[m].sum() * f_hi
                             d['n'] += int(m.sum())
                             if is_um:
                                 d['ke_um'] += ke_loss[m].sum()
@@ -5101,7 +5150,7 @@ class _RawAccum:
             ref_mass = (d['ke'] / ((d['ke'] - d['ke_um']) / MASS_HIGHWAY_KG
                                   + d['ke_um'] / MASS_URBAN_MIXED_KG)
                        if d['ke'] > 0 else MASS_HIGHWAY_KG)
-            eff_lo, eff_hi = _mass_uncertainty_bounds(eff, ref_mass, w_um)
+            eff_lo, eff_hi = _regen_range(d, eff, ref_mass, w_um)
             rz.append({'zone': lbl, 'pct': round(d['cap'] / tot_cap * 100, 1) if tot_cap else 0,
                        'eff': round(eff, 1), 'n': d['n'],
                        'effRangeMassUncertainty': [round(eff_lo, 1), round(eff_hi, 1)],
@@ -5122,7 +5171,7 @@ class _RawAccum:
             w_um = d['ke_um'] / d['ke']
             ref_mass = (d['ke'] / ((d['ke'] - d['ke_um']) / MASS_HIGHWAY_KG
                                   + d['ke_um'] / MASS_URBAN_MIXED_KG))
-            lo_e, hi_e = _mass_uncertainty_bounds(eff, ref_mass, w_um)
+            lo_e, hi_e = _regen_range(d, eff, ref_mass, w_um)
             fine_unc.append([mid, round(lo_e, 1), round(hi_e, 1)])
         out['regenCaptureMeasured'] = fine
         out['regenCaptureMeasuredMassUncertainty'] = fine_unc
@@ -5156,7 +5205,7 @@ class _RawAccum:
                 w_um = d['ke_um'] / d['ke']
                 ref_mass = (d['ke'] / ((d['ke'] - d['ke_um']) / MASS_HIGHWAY_KG
                                       + d['ke_um'] / MASS_URBAN_MIXED_KG))
-                lo_e, hi_e = _mass_uncertainty_bounds(eff, ref_mass, w_um)
+                lo_e, hi_e = _regen_range(d, eff, ref_mass, w_um)
                 eff_range = [round(lo_e, 1), round(hi_e, 1)]
             rbt.append({'label': lbl, 'lo': None if lo <= -99 else lo, 'hi': None if hi >= 99 else hi, 'n': d['n'],
                         'eff': round(eff, 1) if has_ke else None,
@@ -9221,6 +9270,9 @@ def _mountain_pattern(dm, raw_loader, frame_loader=None):
             # conservative worst-case guess.
             sub = sub.assign(grade_pct=grade, file=fn,
                              assumed_mass_kg=_mass_for_drive(row['drive_type'], fn),
+                             mass_low_kg=_mass_bounds_for_drive(row['drive_type'], fn)[0],
+                             mass_high_kg=_mass_bounds_for_drive(row['drive_type'], fn)[2],
+                             class_mass_kg=_class_mass_for_drive(row['drive_type'], fn),
                              mass_is_urban_mixed=row['drive_type'] in ('urban', 'mixed'))
             sub['motored'] = ((sub[RPM] >= RPM_MIN) & (sub[BST] <= BOOST_MOT)
                               & (sub[LOAD] <= LOAD_MAX)).fillna(False)
@@ -9374,6 +9426,10 @@ def _mountain_pattern(dm, raw_loader, frame_loader=None):
             # is; disclosed as such below.
             w_um = float(dsc.loc[m, 'mass_is_urban_mixed'].mean())
             eta_lo, eta_hi = _mass_uncertainty_bounds(eta, mass_repr_kg, w_um)
+            if not _mass_mode_class():
+                eta_lo, eta_hi = [float(np.nanmedian((pb[m] / (dsc.loc[m, c] * 9.81 * dh[m] / 1000.0)).clip(-1, 2))) for c in ('mass_high_kg', 'mass_low_kg')]
+                held = (dsc['class_mass_kg'] * 9.81 * dh / 1000.0) > 1      # spec 8.3: the former population held, new masses
+                _MASS_DEBUG['descentHeldMask'] = {'captureFraction': float(np.nanmedian((pb[held] / pe[held]).clip(-1, 2))), 'n': int(held.sum()), 'nNewMask': int(m.sum())}
             budget = []
             budget_lo = []
             budget_hi = []
@@ -9391,6 +9447,8 @@ def _mountain_pattern(dm, raw_loader, frame_loader=None):
                                              - MASS_URBAN_MIXED_KG)
                 mhi = mass_repr_kg + w_um * (MASS_URBAN_MIXED_RANGE_KG[1]
                                              - MASS_URBAN_MIXED_KG)
+                if not _mass_mode_class():
+                    mlo, mhi = float(dsc.loc[m, 'mass_low_kg'].mean()), float(dsc.loc[m, 'mass_high_kg'].mean())
                 budget_lo.append(round(head * 3.6e6 / (mhi * 9.81 * eta_lo)))
                 budget_hi.append(round(head * 3.6e6 / (mlo * 9.81 * eta_hi)))
             out['descentBudget'] = {

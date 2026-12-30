@@ -57,3 +57,7 @@ Mean urban mass about 1912 kg (+1.2 % against 1890), highway about 1996 kg (-0.2
 8.10 Constant provenance, the assumptions registry and the dashboard mass text are updated; old wording goes to language_gate.
 8.11 The sidecar has no seat-pattern column (family occupancy): file, drive_type, source, mass_low, mass_kg, mass_high. Selection is reported by class and month.
 8.12 Risks recorded: the level shift is a re-basing, not a finding about regeneration; thin fallback groups; modal belt state, cloud matching, owner-estimated weights.
+
+## 9. Rev 2: owner input on luggage (2026-12-30, before any payload figure is computed; overrides the luggage values of sections 1 and 8.2)
+Owner, verbatim: "I assume that every mixed-highway or highway drive has average 60-70 kg of luggage, while urban and mixed - about 10 kg luggage".
+Luggage low / central / high: highway and mixed_highway 60 / 65 / 70 kg on every drive (the share f of section 1 is dropped); urban and mixed 5 / 10 / 15 (unchanged; the spread is this spec's own); unknown 0. The mass table built under Rev 1 is rebuilt before any use. Expected: highway means rise by about 13 kg and mixed_highway by about 26 kg against Rev 1.
