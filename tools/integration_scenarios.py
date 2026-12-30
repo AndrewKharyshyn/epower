@@ -7,6 +7,8 @@ Usage: python tools/integration_scenarios.py [--dry-run] [--workers N]"""
 import datetime, hashlib, json, os, sys
 import numpy as np
 import pandas as pd
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import throughput_rule as TR      # noqa: E402  (M999)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
@@ -39,7 +41,20 @@ SCENARIOS = [
     ("D3", "offset", "data process", "the same term at the upper end of its day-cluster 95 % interval (a deterministic row at an interval end)", {"offset": "hi"}, True),
 ]
 NO_CI = ("D2", "D3")
+if TR.rule_from_env() == TR.C1:   # M999: the other integration rule stays as a named row beside the c1 baseline
+    SCENARIOS.append(("R0", "interpolation", "estimator choice", "power linear between samples, a sign-changing interval split at its zero crossing (the other integration rule under the instantaneous-sampling assumption)", {"mode": "zerocross"}, False))
 COL_MAP = {"[BMS] HV Battery Current (A)": "I", "[BMS] HV Battery voltage (V)": "V"}
+
+
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
 
 
 def _aligned(I, V, tol_ms, direction="nearest"):
@@ -60,15 +75,9 @@ def integrate(I, V, tol_ms=BASE_TOL_MS, offset_a=0.0, mode="linear", cap_s=BASE_
     else:
         dt = np.clip(gap, 0, cap_s) / 3600.0
     p0 = np.nan_to_num(np.concatenate([[np.nan], P[:-1]]), nan=0.0)
-    if mode == "linear":
-        cross = (p0 * P) < 0
-        absum = np.abs(p0) + np.abs(P)
-        den = np.where(absum > 0, 2.0 * absum, 1.0)
-        disc_c = dt * ((p0 > 0) * p0 ** 2 + (P > 0) * P ** 2) / den
-        chg_c = dt * ((p0 < 0) * p0 ** 2 + (P < 0) * P ** 2) / den
-        signed = dt * (p0 + P) / 2.0
-        disc = np.where(cross, disc_c, np.where(signed > 0, signed, 0.0))
-        chg = np.where(cross, chg_c, np.where(signed < 0, -signed, 0.0))
+    if mode in ("linear", "zerocross"):
+        # M999 (M951): 'linear' is the production construction of the active rule; 'zerocross' is always the zero-crossing split (r0)
+        disc, chg = TR.split(dt, P, TR.R0 if mode == "zerocross" else TR.rule_from_env())
     else:
         signed = dt * (p0 if mode == "left" else P)
         disc = np.where(signed > 0, signed, 0.0)
@@ -290,7 +299,7 @@ def splice(A, blk, master_md5="", now=None):
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     workers = int(argv[argv.index("--workers") + 1]) if "--workers" in argv else 4
-    dm = pd.read_csv("drive_master.csv", low_memory=False)
+    dm = _rule_frame(pd.read_csv("drive_master.csv", low_memory=False))
     raw = open("summary_arrays.json", "r", encoding="utf-8", newline="").read()
     A0 = json.loads(raw)
     raw_dir = os.environ.get("XT_RAW_DIR_STAGED") or os.path.join(ROOT, "raw_only")   # master-key view of raw/ (tools/stage_raw.py), as the other raw-pass tools

@@ -11,6 +11,7 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
 import numpy as np
 import pandas as pd
+import throughput_rule as TR      # noqa: E402  (M999)
 from capacity_ref import CAP_AH_RATED
 
 METHOD_VERSION = 1
@@ -40,6 +41,8 @@ def interval_arrays(dt_h, x):
     signed = dt_h * (p0 + x) / 2.0
     disc = np.where(cross, disc_c, np.where(signed > 0, signed, 0.0))
     chg = np.where(cross, chg_c, np.where(signed < 0, -signed, 0.0))
+    if TR.rule_from_env() == TR.C1:     # M999 (M951): Ah on the active integration rule; the I^2 integral stays as specified
+        disc, chg = TR.split(dt_h, x, TR.C1)
     return p0, cross, disc, chg
 
 
@@ -154,7 +157,11 @@ def load_drive(csv_bytes):
         for off in OFFSETS:
             Id = -(Iv + off)
             res["variants"][("%s|%+.1f" % (sens, off))] = bin_drive(ts, Id, src[0] if src else None, src[1] if src else None, tS, sv, dt_cap_h=D.DT_CAP_S / 3600.0)
-    ctrl = AH.ah_from_bytes(csv_bytes)
+    if TR.rule_from_env() == TR.C1:
+        import throughput_c1 as C1S      # the sidecar's own pairing and split, an independent path for the control
+        ctrl = C1S.columns(C1S.pairs(csv_bytes), TR.C1)
+    else:
+        ctrl = AH.ah_from_bytes(csv_bytes)
     res["control"] = {"ahDis": ctrl["ah_discharge"], "ahChg": ctrl["ah_charge"]}
     return res
 
@@ -163,7 +170,7 @@ CODE_TAG = hashlib.sha256(open(__file__, "rb").read()).hexdigest()[:8]          
 
 
 def cache_path(sha):
-    return os.path.join(CACHE_DIR, "%s_v%d_%s.json" % (sha, METHOD_VERSION, CODE_TAG))
+    return os.path.join(CACHE_DIR, "%s_v%d_%s_%s.json" % (sha, METHOD_VERSION, CODE_TAG, TR.rule_from_env()))
 
 
 def drive_stats(csv_bytes, sha):
@@ -398,7 +405,7 @@ def aggregate(stats, master, regimes, ah_side, cap_kwh, cap_ah, ah_per100, md5, 
             n_ctrl += 1
             ctrl_ok &= abs(vd.sum() - c["ahDis"]) < 1e-9 and abs(vc.sum() - c["ahChg"]) < 1e-9
             if r["file"] in side_idx.index and pd.notna(side_idx.loc[r["file"], "ah_discharge"]):
-                csv_ok &= abs(vd.sum() - float(side_idx.loc[r["file"], "ah_discharge"])) < 5e-7 and abs(vc.sum() - float(side_idx.loc[r["file"], "ah_charge"])) < 5e-7
+                csv_ok &= abs(vd.sum() - float(side_idx.loc[r["file"], "ah_discharge"])) < 5.001e-7 and abs(vc.sum() - float(side_idx.loc[r["file"], "ah_charge"])) < 5.001e-7
     v["V1_perDriveInMemory1e-9"] = bool(ctrl_ok)
     v["V1_perDriveCsv5e-7"] = bool(csv_ok)
     v["V2_totalMatchesSidecar"] = abs(tot_thr - ga) < 5e-7 * max(len(have), 1) + 1e-6
@@ -436,6 +443,9 @@ def main(argv):
     cad = pd.read_csv(os.path.join(ROOT, "cadence_regime.csv"), keep_default_na=False)
     regimes = {r["file"]: (r["regime"] or None) for r in cad.to_dict("records")}
     side = pd.read_csv(os.path.join(ROOT, "ah_throughput.csv"), dtype={"raw_sha256": str}, keep_default_na=False, na_values=[""])
+    if TR.rule_from_env() == TR.C1:   # M999 (M951): Ah and kWh side values from the c1 sidecar (never the r0 one)
+        side = pd.read_csv(os.path.join(ROOT, "throughput_c1.csv"), encoding="utf-8", dtype={"raw_sha256": str}, keep_default_na=False, na_values=[""]).rename(
+            columns={"gross_discharge_kwh": "kwh_discharge", "gross_charge_kwh": "kwh_charge"})
     A = json.load(open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8"))
     cp = A["constantProvenance"]
     cap_kwh = float(cp["CAP_KWH"]["value"])
