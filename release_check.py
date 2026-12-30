@@ -434,7 +434,7 @@ def main():
         _ok = bool(_m) and _m.group(1) == _live
         print(("PASS " if _ok else "FAIL ") + "ci.yml master MD5 anchor equals the live drive_master.csv (M628, P-05)" + ("" if _ok else " (ci.yml %s, live %s: update the anchor in the ingestion PR)" % (_m.group(1) if _m else None, _live)))
         if not _ok: fails.append("ci.yml master MD5 anchor != live master")
-        run([sys.executable, "tools/carried_register.py", "--check"], Path(__file__).resolve().parent, "carried blocks (M992): every carriedForward block has a written reason")
+        run([sys.executable, "tools/carried_register.py", "--check"], Path(__file__).resolve().parent, "carried blocks (M994): every carriedForward block has a written reason")
         run([sys.executable, "tools/release_identity.py", "--check"], Path(__file__).resolve().parent, "release identity (M621, P-01): release_identity.json equals master MD5, payload block count, sha256 of the shipped files and the raw snapshot id (evaluated against the repository tree; regenerate with python tools/release_identity.py after the last content change)")
         run([sys.executable, "tools/exposure_frame.py", "--check"], tmp, "exposure basis: every drive with a finite legacy gtc has a sidecar Ah value, no legacy fallback (M414, spec M413)")
         for t in PY_TESTS:

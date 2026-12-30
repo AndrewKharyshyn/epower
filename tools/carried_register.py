@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M992: every block stamped carriedForward must be listed with a reason in tools/carried_blocks.json. Ingestion stage and release check: exit 1 on an unlisted carried block.
+"""M994: every block stamped carriedForward must be listed with a reason in tools/carried_blocks.json. Ingestion stage and release check: exit 1 on an unlisted carried block.
 Writes analyses/carried_blocks_report.json (the carried list of this run, with each block's basis); --check writes nothing."""
 import json, os, sys
 

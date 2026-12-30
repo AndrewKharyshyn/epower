@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M992 (owner 2026-12-29): refresh the cloud-derived results on the live master at every ingestion (the M985 recipe, rules unchanged), before the payload stages that display them.
+"""M994 (owner 2026-12-29): refresh the cloud-derived results on the live master at every ingestion (the M985 recipe, rules unchanged), before the payload stages that display them.
 No-op when the registered results already stand on the live master. Writes analyses/cloud_registered.json (the pins the payload tools read) and the results under analyses/cloud_refresh/<md5>/.
 Stops (exit 3) when a tool or a control fails, and when a displayed verdict word or a calendar-closed month changes (XT_ACK_CLOUD_REFRESH=<audit or Director file> accepts it).
 Usage: python tools/cloud_refresh.py [--force] [--out-root DIR]   (--out-root: a trial run that registers and splices nothing)"""

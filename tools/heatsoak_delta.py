@@ -13,7 +13,7 @@ ARR = os.path.join(ROOT, "summary_arrays.json")
 SIDECAR = os.path.join(ROOT, "heatsoak_pair_delta.csv")
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-import cloud_registration as CR  # noqa: E402  (M992)
+import cloud_registration as CR  # noqa: E402  (M994)
 CLASSES = os.path.join(ROOT, "analyses", "M751_heatsoak_pair_classes.csv")
 BINS = ((0, 1), (1, 3), (3, 6), (6, 12), (12, 24), (24, 1e9))
 SETS = ("A", "C", "B")

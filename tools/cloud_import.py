@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M992 (owner 2026-12-29): first cloud step of an ingestion, BEFORE the per-drive mass rows are written (a drive_mass.csv row is frozen).
+"""M994 (owner 2026-12-29): first cloud step of an ingestion, BEFORE the per-drive mass rows are written (a drive_mass.csv row is frozen).
 Imports the MyNISSAN exports found in XT_CLOUD_EXPORTS into the store (XT_CLOUD_STORE) and stops when the store does not reach the newest drive of the batch.
 XT_ALLOW_NO_CLOUD=1 is the explicit waiver (the cloud-derived blocks then stay on their former basis and are listed as carried)."""
 import csv, datetime as dt, glob, gzip, json, os, re, subprocess, sys

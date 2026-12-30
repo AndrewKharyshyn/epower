@@ -1,4 +1,4 @@
-"""M992: the corpus pins of the cloud-derived results. analyses/cloud_registered.json is written by tools/cloud_refresh.py at an ingestion; where it is absent or lacks a name, the
+"""M994: the corpus pins of the cloud-derived results. analyses/cloud_registered.json is written by tools/cloud_refresh.py at an ingestion; where it is absent or lacks a name, the
 registered constant of the calling module stands (the last hand registration, M985)."""
 import json, os
 

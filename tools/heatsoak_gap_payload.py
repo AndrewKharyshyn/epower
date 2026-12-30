@@ -20,7 +20,7 @@ N_DRIVES = 948
 GAP_TABLE_SHA = "fbc580643fd1cbc1827353f777b5baa08420566572637822a85bd1352f3d278e"
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-import cloud_registration as CR  # noqa: E402  (M992)
+import cloud_registration as CR  # noqa: E402  (M994)
 SRC_REL, SRC_SHA = CR.get("heatsoakSource", SRC_REL), CR.get("heatsoakSourceSha", SRC_SHA)
 REGISTERED_MASTER, N_DRIVES = CR.get("masterMd5", REGISTERED_MASTER), CR.get("drives", N_DRIVES)
 GAP_TABLE_SHA = CR.get("gapTableSha", GAP_TABLE_SHA)
@@ -65,7 +65,7 @@ def bin_label(lo, hi):
 
 def audit_note(res):
     """M985 (Director ruling analyses/M985_director_ruling.json): audit record and the fragility of the boundary cells, every figure read from a file."""
-    if CR.get("heatsoakSource", None):      # M992: recomputed at an ingestion: the M985 audit does not cover these figures
+    if CR.get("heatsoakSource", None):      # M994: recomputed at an ingestion: the M985 audit does not cover these figures
         return ("Recomputed automatically at ingestion under the unchanged rules. The blind reproduction of analyses/M985_heatsoak_audit.json was made on the 948-drive basis "
                 "and does not cover the current figures. The shifts are read against the smallest shift the support resolves and no correction for multiple comparisons is applied.")
     a = json.load(open(os.path.join(ROOT, "analyses", "M985_heatsoak_audit.json"), encoding="utf-8"))

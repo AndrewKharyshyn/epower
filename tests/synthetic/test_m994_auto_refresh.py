@@ -1,4 +1,4 @@
-"""M992: the cloud coverage check, the registration fallback, the change escalation of cloud_refresh and the carried-block register. Toy inputs, known answers."""
+"""M994: the cloud coverage check, the registration fallback, the change escalation of cloud_refresh and the carried-block register. Toy inputs, known answers."""
 import contextlib, datetime as dt, io, json, os, shutil, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +18,7 @@ def write(p, text):
 
 
 def main():
-    tmp = tempfile.mkdtemp(prefix="xt_m992_")
+    tmp = tempfile.mkdtemp(prefix="xt_m994_")
     keep = dict(os.environ)
     try:
         raw, store = os.path.join(tmp, "raw"), os.path.join(tmp, "store")
@@ -53,7 +53,7 @@ def main():
         with open(os.path.join(REPO, "tools", "ingest_stages.json"), encoding="utf-8") as f:
             ids = [s["id"] for s in json.load(f)["stages"]]
         assert ids.index("cloud_import") < ids.index("ingest_core") < ids.index("cloud_refresh") < ids.index("cloud_payload") < ids.index("carried_register")
-        print("test_m992_auto_refresh: OK")
+        print("test_m994_auto_refresh: OK")
     finally:
         os.environ.clear()
         os.environ.update(keep)
