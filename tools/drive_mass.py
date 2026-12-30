@@ -2,8 +2,8 @@
 """M990 (spec analyses/M990_spec.md Rev 1): per-drive estimated car mass -> drive_mass.csv (tracked), the only source the pipeline reads for mass.
 
 mass = unladen car B + driver D + passengers from the cloud seat-belt pattern P + class luggage L, at low / central / high (a worst-case assumed-mass bracket, not an interval). Nothing here is measured.
-A drive without a belt pattern takes the class-group mean P frozen at the first build (drive_mass_meta.json). Existing rows are frozen: a later run only appends new master files and STOPS if an
-existing row's file left the master. The sidecar carries no seat pattern (family occupancy).
+A drive without a belt pattern takes the class-group mean P frozen at the first build (drive_mass_meta.json). The mean is only a fallback (owner 2026-12-31): a later run replaces a class-mean row once the
+cloud store yields a belt pattern for that drive, and lists the replacement in drive_mass_meta.json. A belt row is frozen; a later run otherwise only appends new master files and STOPS if a row's file left the master. The sidecar carries no seat pattern (family occupancy).
 Usage: python tools/drive_mass.py [--store DIR] [--master drive_master.csv] [--out-dir .] [--check]
 --check: every master file has exactly one row and the rows are well formed (no cloud store needed)."""
 import argparse, json, os, sys
@@ -65,6 +65,19 @@ def extend(old, files, types, patterns, means):
     return (pd.concat([old, add], ignore_index=True) if new else old), len(new)
 
 
+def upgrade(old, types, patterns, means):
+    """Replace class-mean rows that now have a belt pattern. -> (table, [{file, oldKg, newKg}]); belt rows are never touched."""
+    tab, done = old.copy(), []
+    for i, f, src in zip(old.index, old["file"], old["source"]):
+        if src != "class-mean" or patterns.get(f) is None:
+            continue
+        row = mass_row(f, types[f], patterns[f], means)
+        done.append({"file": f, "oldKg": float(old.at[i, "mass_kg"]), "newKg": row["mass_kg"]})
+        for col in COLS:
+            tab.at[i, col] = row[col]
+    return tab, done
+
+
 def check(tab, files):
     bad = []
     if list(tab.columns) != COLS:
@@ -97,14 +110,15 @@ def main(argv=None):
             bad = check(old, files) if old is not None else ["no " + CSV_NAME]
             print("drive_mass: " + ("OK, %d rows" % len(old) if not bad else "; ".join(bad)))
             return 1 if bad else 0
-        if old is not None and set(files) <= set(old["file"]):
+        have_store = os.path.exists(os.path.join(a.store, "manifest.json"))
+        if old is not None and set(files) <= set(old["file"]) and not (have_store and (old["source"] == "class-mean").any()):
             extend(old, files, types, {}, {})
             print("drive_mass: no new drives (%d rows)" % len(old))
             return 0
         patterns = {}
-        if os.path.exists(os.path.join(a.store, "manifest.json")):
+        if have_store:
             master = mc.load_master(a.master)
-            done = set(old["file"]) if old is not None else set()
+            done = set(old.loc[old["source"] == "belt", "file"]) if old is not None else set()      # class-mean rows are looked up again
             patterns = MS.belt_patterns(mi.load_stream(a.store, "Trip_Information"), [(m["file"], m["t0"], m["t1"]) for m in master if m["file"] not in done])
         elif old is None:
             raise Stop("the first build needs the cloud store")
@@ -116,9 +130,20 @@ def main(argv=None):
                 fh.write("\n")
         else:
             with open(meta_path, encoding="utf-8") as fh:
-                means = json.load(fh)["classMeanPassengersKg"]
+                meta = json.load(fh)
+            means = meta["classMeanPassengersKg"]
+        replaced = []
+        if old is not None:
+            old, replaced = upgrade(old, types, patterns, means)
         tab, n = extend(old, files, types, patterns, means)
         tab.to_csv(path, index=False, encoding="utf-8", lineterminator="\n")
+        if replaced:
+            meta.setdefault("replacements", []).extend(replaced)
+            with open(meta_path, "w", encoding="utf-8", newline="\n") as fh:
+                json.dump(meta, fh, indent=1)
+                fh.write("\n")
+            for r in replaced:
+                print("drive_mass: class-mean replaced by belt data: %s %.1f -> %.1f kg" % (r["file"], r["oldKg"], r["newKg"]))
         new = tab.tail(n)
         print("drive_mass: appended %d rows (%d belt, %d class-mean); mean mass %.1f kg" % (n, (new["source"] == "belt").sum(), (new["source"] == "class-mean").sum(), tab["mass_kg"].mean()))
         return 0

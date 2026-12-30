@@ -31,6 +31,17 @@ def newest_cloud_day(store):
     return max(days) if days else None
 
 
+def uncovered_drives(cloud, root=ROOT, raw_dir=None):
+    """Raw drive files dated after the newest export day of the store: their mass rows take the class mean until a later export covers them."""
+    raw_dir = raw_dir or os.environ.get("XT_RAW_DIR") or os.path.join(root, "raw")
+    out = []
+    for p in sorted(glob.glob(os.path.join(raw_dir, "*.csv"))):
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})[ _]", os.path.basename(p))
+        if m and (cloud is None or dt.date(*map(int, m.groups())) > cloud):
+            out.append(os.path.basename(p))
+    return out
+
+
 def main():
     store = os.environ.get("XT_CLOUD_STORE") or os.path.join(ROOT, "cloud_store")
     exports = os.environ.get("XT_CLOUD_EXPORTS")
@@ -48,6 +59,9 @@ def main():
         return 0
     if cloud is not None and cloud >= drive - dt.timedelta(days=1):
         print("cloud_import: store reaches %s, newest drive %s" % (cloud, drive))
+        late = uncovered_drives(cloud)
+        if late:
+            print("cloud_import: WARNING: %d drive(s) are dated after the store's newest day (class-mean mass until a later export): %s" % (len(late), ", ".join(late[:8])))
         return 0
     if os.environ.get("XT_ALLOW_NO_CLOUD") == "1":
         print("cloud_import: waived (XT_ALLOW_NO_CLOUD=1): store reaches %s, newest drive %s; cloud-derived blocks stay on their former basis" % (cloud, drive))
