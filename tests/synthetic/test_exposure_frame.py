@@ -6,6 +6,7 @@ import pandas as pd
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 os.chdir(ROOT); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import exposure_frame as XF
+os.environ["XT_THROUGHPUT_RULE"] = "r0"   # M999: the known answers below are those of the zero-crossing split; C1 is covered by test_m951_throughput and the lines marked C1
 
 dm = pd.read_csv("drive_master.csv", low_memory=False)
 os.environ.pop("XT_EXPOSURE_BASIS", None)
@@ -14,6 +15,7 @@ os.environ.pop("XT_EXPOSURE_BASIS", None)
 os.environ.pop("XT_EXPOSURE_BASIS", None)
 assert XF.DEFAULT_BASIS == "rated5Ah" and XF.basis_from_env() == "rated5Ah"
 assert XF.exposure_frame(dm, "legacy2p1kWh") is dm
+assert XF.exposure_frame(dm, "legacy2p1kWh", rule="c1") is not dm          # C1: the legacy basis is no longer the master frame
 os.environ["XT_EXPOSURE_BASIS"] = "legacy2p1kWh"
 assert XF.exposure_frame(dm) is dm and XF.row_overrides() is None
 os.environ.pop("XT_EXPOSURE_BASIS", None)

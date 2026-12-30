@@ -27,9 +27,19 @@ cut = side[side["file"] != dm.loc[dm["gtc"].notna(), "file"].iloc[0]]
 tmp = os.path.join(tempfile.mkdtemp(), "side.csv")
 cut.to_csv(tmp, index=False)
 try:
-    EF.exposure_frame(dm, "rated5Ah", sidecar_path=tmp)
+    EF.exposure_frame(dm, "rated5Ah", sidecar_path=tmp, rule="r0")
     failed = False
 except EF.ExposureCoverageError:
     failed = True
 assert failed, "removing a sidecar row of a drive with a finite gtc must raise"
+# C1: the same gate on the C1 sidecar
+c1 = pd.read_csv("throughput_c1.csv", encoding="utf-8")
+tmp1 = os.path.join(tempfile.mkdtemp(), "c1.csv")
+c1[c1["file"] != dm.loc[dm["gtc"].notna(), "file"].iloc[0]].to_csv(tmp1, index=False, encoding="utf-8")
+try:
+    EF.exposure_frame(dm, "rated5Ah", rule="c1", c1_path=tmp1)
+    failed = False
+except EF.TF.ThroughputCoverageError:
+    failed = True
+assert failed, "removing a C1 sidecar row of a drive with a finite gtc must raise"
 print("OK test_ingest_core_order")
