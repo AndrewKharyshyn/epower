@@ -102020,15 +102020,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-30T11:18:29.450217+00:00",
+   "generatedAt": "2026-12-30T11:40:08.435626+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M825: derived by tools/m825_bms_regen_state.py from the raw possible-power channel, the v2 interval cache and drive_master.csv (spec analyses/M823_spec.md Rev 2); association only, display held",
-   "includedInReleaseAt": "2026-12-30T11:18:29.450217+00:00",
-   "computedAt": "2026-12-30T11:18:29.450217+00:00",
+   "includedInReleaseAt": "2026-12-30T11:40:08.435626+00:00",
+   "computedAt": "2026-12-30T11:40:08.435626+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -171379,31 +171379,813 @@
   },
   "census": {
    "kW": {
-    "nDrives": 0,
-    "modalPlateauKw": null,
-    "quantisationStepKw": null,
-    "matchesFrozen": false
+    "nDrives": 459,
+    "modalPlateauKw": 63.75,
+    "quantisationStepKw": 0.25,
+    "matchesFrozen": true
    },
    "hp": {
-    "nDrives": 0,
-    "modalPlateauKw": null,
-    "quantisationStepKw": null,
-    "matchesFrozen": false
+    "nDrives": 256,
+    "modalPlateauKw": 63.75,
+    "quantisationStepKw": 0.25,
+    "matchesFrozen": true
    }
   },
   "reconciliation": {
    "driveMasterRows": 948,
    "byCategory": {
-    "noRawFile": 948
+    "noChannel": 233,
+    "channel_hp": 256,
+    "channel_kW": 459
    },
    "closes": true
   },
-  "eraStratum": {},
-  "decision": "Part B not drawn: fewer than two supported cells with both states at SoC 55 to 66 %",
+  "eraStratum": {
+   "kW|fast": {
+    "coverage": {
+     "nIntervalsKept": 55721,
+     "nDrives": 350,
+     "nDays": 70,
+     "keWeightTotal": 5027047.0,
+     "states": {
+      "ON": {
+       "nIntervals": 27595,
+       "nDrives": 150,
+       "nDays": 49,
+       "keShare": 0.6139966465402054
+      },
+      "BELOW": {
+       "nIntervals": 28126,
+       "nDrives": 304,
+       "nDays": 70,
+       "keShare": 0.3860033534597946
+      },
+      "NONE": {
+       "nIntervals": 0,
+       "nDrives": 0,
+       "nDays": 0,
+       "keShare": 0.0
+      }
+     }
+    },
+    "belowKeShareOfIntervalsWithState": 0.3860033534597946,
+    "futility": {
+     "belowKeShare": 0.3860033534597946,
+     "belowDays": 70,
+     "keFloorShare": 0.02,
+     "daysFloor": 5,
+     "futile": false
+    },
+    "status": "computed",
+    "partB": {
+     "socBandPct": [
+      55.0,
+      66.0
+     ],
+     "nDaysOwn": 66,
+     "bootstrap": {
+      "draws": 4000,
+      "seed": 42,
+      "interval": "95% percentile, calendar day = cluster, ON and BELOW share the draws"
+     },
+     "byTempBin": {
+      "-10–0°C": {
+       "ON": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "BELOW": {
+        "n": 18,
+        "nPlateau": 0,
+        "drives": 2,
+        "days": 2,
+        "eff": 62.8,
+        "ci95": null,
+        "precisionHalfWidth": null,
+        "massRange": [
+         60.84,
+         64.74
+        ],
+        "status": "failed"
+       },
+       "bothSupported": false
+      },
+      "0–10°C": {
+       "ON": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "BELOW": {
+        "n": 2001,
+        "nPlateau": 401,
+        "drives": 79,
+        "days": 40,
+        "eff": 49.14,
+        "ci95": [
+         44.94,
+         52.93
+        ],
+        "precisionHalfWidth": 4.0,
+        "massRange": [
+         47.14,
+         50.7
+        ],
+        "status": "supported"
+       },
+       "bothSupported": false
+      },
+      "10–20°C": {
+       "ON": {
+        "n": 1321,
+        "nPlateau": 286,
+        "drives": 60,
+        "days": 37,
+        "eff": 56.57,
+        "ci95": [
+         52.18,
+         60.17
+        ],
+        "precisionHalfWidth": 4.0,
+        "massRange": [
+         54.23,
+         58.36
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 4301,
+        "nPlateau": 907,
+        "drives": 127,
+        "days": 55,
+        "eff": 57.95,
+        "ci95": [
+         55.29,
+         60.3
+        ],
+        "precisionHalfWidth": 2.5,
+        "massRange": [
+         55.44,
+         59.8
+        ],
+        "status": "supported"
+       },
+       "bothSupported": true
+      },
+      "20–30°C": {
+       "ON": {
+        "n": 5915,
+        "nPlateau": 1412,
+        "drives": 68,
+        "days": 35,
+        "eff": 62.31,
+        "ci95": [
+         59.39,
+         65.28
+        ],
+        "precisionHalfWidth": 2.95,
+        "massRange": [
+         59.65,
+         64.28
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 56,
+        "nPlateau": 10,
+        "drives": 12,
+        "days": 12,
+        "eff": 78.14,
+        "ci95": [
+         56.99,
+         91.0
+        ],
+        "precisionHalfWidth": 17.0,
+        "massRange": [
+         74.79,
+         80.48
+        ],
+        "status": "thin"
+       },
+       "bothSupported": false
+      },
+      "30–40°C": {
+       "ON": {
+        "n": 3543,
+        "nPlateau": 710,
+        "drives": 28,
+        "days": 14,
+        "eff": 64.92,
+        "ci95": [
+         62.37,
+         67.95
+        ],
+        "precisionHalfWidth": 2.79,
+        "massRange": [
+         62.0,
+         67.02
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      }
+     },
+     "nSupportedBothStates": 1
+    }
+   },
+   "kW|slow": {
+    "coverage": {
+     "nIntervalsKept": 16138,
+     "nDrives": 107,
+     "nDays": 36,
+     "keWeightTotal": 1974014.0,
+     "states": {
+      "ON": {
+       "nIntervals": 11348,
+       "nDrives": 68,
+       "nDays": 21,
+       "keShare": 0.7951103690247384
+      },
+      "BELOW": {
+       "nIntervals": 4790,
+       "nDrives": 71,
+       "nDays": 35,
+       "keShare": 0.20488963097526158
+      },
+      "NONE": {
+       "nIntervals": 0,
+       "nDrives": 0,
+       "nDays": 0,
+       "keShare": 0.0
+      }
+     }
+    },
+    "belowKeShareOfIntervalsWithState": 0.20488963097526158,
+    "futility": {
+     "belowKeShare": 0.20488963097526158,
+     "belowDays": 35,
+     "keFloorShare": 0.02,
+     "daysFloor": 5,
+     "futile": false
+    },
+    "status": "computed",
+    "partB": {
+     "socBandPct": [
+      55.0,
+      66.0
+     ],
+     "nDaysOwn": 32,
+     "bootstrap": {
+      "draws": 4000,
+      "seed": 42,
+      "interval": "95% percentile, calendar day = cluster, ON and BELOW share the draws"
+     },
+     "byTempBin": {
+      "-10–0°C": {
+       "ON": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "BELOW": {
+        "n": 1,
+        "nPlateau": 0,
+        "drives": 1,
+        "days": 1,
+        "eff": 0.0,
+        "ci95": null,
+        "precisionHalfWidth": null,
+        "massRange": [
+         0.0,
+         0.0
+        ],
+        "status": "failed"
+       },
+       "bothSupported": false
+      },
+      "0–10°C": {
+       "ON": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "BELOW": {
+        "n": 346,
+        "nPlateau": 53,
+        "drives": 15,
+        "days": 12,
+        "eff": 49.68,
+        "ci95": [
+         41.42,
+         57.88
+        ],
+        "precisionHalfWidth": 8.23,
+        "massRange": [
+         47.68,
+         51.26
+        ],
+        "status": "supported"
+       },
+       "bothSupported": false
+      },
+      "10–20°C": {
+       "ON": {
+        "n": 258,
+        "nPlateau": 78,
+        "drives": 14,
+        "days": 8,
+        "eff": 41.22,
+        "ci95": [
+         36.14,
+         49.46
+        ],
+        "precisionHalfWidth": 6.66,
+        "massRange": [
+         39.41,
+         42.5
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 581,
+        "nPlateau": 126,
+        "drives": 31,
+        "days": 18,
+        "eff": 50.82,
+        "ci95": [
+         44.53,
+         56.12
+        ],
+        "precisionHalfWidth": 5.79,
+        "massRange": [
+         48.68,
+         52.37
+        ],
+        "status": "supported"
+       },
+       "bothSupported": true
+      },
+      "20–30°C": {
+       "ON": {
+        "n": 1651,
+        "nPlateau": 258,
+        "drives": 30,
+        "days": 13,
+        "eff": 63.47,
+        "ci95": [
+         59.22,
+         67.53
+        ],
+        "precisionHalfWidth": 4.16,
+        "massRange": [
+         60.9,
+         65.41
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 1,
+        "nPlateau": 0,
+        "drives": 1,
+        "days": 1,
+        "eff": 83.79,
+        "ci95": null,
+        "precisionHalfWidth": null,
+        "massRange": [
+         79.98,
+         86.44
+        ],
+        "status": "failed"
+       },
+       "bothSupported": false
+      },
+      "30–40°C": {
+       "ON": {
+        "n": 1787,
+        "nPlateau": 219,
+        "drives": 30,
+        "days": 5,
+        "eff": 62.02,
+        "ci95": [
+         56.8,
+         64.41
+        ],
+        "precisionHalfWidth": 3.8,
+        "massRange": [
+         59.45,
+         64.02
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      }
+     },
+     "nSupportedBothStates": 1
+    }
+   },
+   "hp|fast": {
+    "coverage": {
+     "nIntervalsKept": 31026,
+     "nDrives": 100,
+     "nDays": 22,
+     "keWeightTotal": 2633177.0,
+     "states": {
+      "ON": {
+       "nIntervals": 29744,
+       "nDrives": 100,
+       "nDays": 22,
+       "keShare": 0.9522975477911284
+      },
+      "BELOW": {
+       "nIntervals": 1282,
+       "nDrives": 29,
+       "nDays": 17,
+       "keShare": 0.04770245220887164
+      },
+      "NONE": {
+       "nIntervals": 0,
+       "nDrives": 0,
+       "nDays": 0,
+       "keShare": 0.0
+      }
+     }
+    },
+    "belowKeShareOfIntervalsWithState": 0.04770245220887164,
+    "futility": {
+     "belowKeShare": 0.04770245220887164,
+     "belowDays": 17,
+     "keFloorShare": 0.02,
+     "daysFloor": 5,
+     "futile": false
+    },
+    "status": "computed",
+    "partB": {
+     "socBandPct": [
+      55.0,
+      66.0
+     ],
+     "nDaysOwn": 22,
+     "bootstrap": {
+      "draws": 4000,
+      "seed": 42,
+      "interval": "95% percentile, calendar day = cluster, ON and BELOW share the draws"
+     },
+     "byTempBin": {
+      "10–20°C": {
+       "ON": {
+        "n": 275,
+        "nPlateau": 46,
+        "drives": 11,
+        "days": 7,
+        "eff": 58.78,
+        "ci95": [
+         45.77,
+         65.54
+        ],
+        "precisionHalfWidth": 9.89,
+        "massRange": [
+         56.37,
+         60.66
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 145,
+        "nPlateau": 11,
+        "drives": 7,
+        "days": 6,
+        "eff": 67.34,
+        "ci95": [
+         51.39,
+         77.93
+        ],
+        "precisionHalfWidth": 13.27,
+        "massRange": [
+         65.21,
+         69.27
+        ],
+        "status": "thin"
+       },
+       "bothSupported": false
+      },
+      "20–30°C": {
+       "ON": {
+        "n": 3934,
+        "nPlateau": 1007,
+        "drives": 50,
+        "days": 21,
+        "eff": 61.69,
+        "ci95": [
+         57.87,
+         65.37
+        ],
+        "precisionHalfWidth": 3.75,
+        "massRange": [
+         59.45,
+         63.49
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 76,
+        "nPlateau": 41,
+        "drives": 4,
+        "days": 4,
+        "eff": 58.38,
+        "ci95": [
+         0.02,
+         66.38
+        ],
+        "precisionHalfWidth": 33.18,
+        "massRange": [
+         56.75,
+         59.94
+        ],
+        "status": "thin"
+       },
+       "bothSupported": false
+      },
+      "30–40°C": {
+       "ON": {
+        "n": 7123,
+        "nPlateau": 1505,
+        "drives": 57,
+        "days": 19,
+        "eff": 64.36,
+        "ci95": [
+         62.4,
+         66.55
+        ],
+        "precisionHalfWidth": 2.07,
+        "massRange": [
+         62.05,
+         66.26
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      },
+      "40–50°C": {
+       "ON": {
+        "n": 410,
+        "nPlateau": 64,
+        "drives": 6,
+        "days": 2,
+        "eff": 61.61,
+        "ci95": null,
+        "precisionHalfWidth": null,
+        "massRange": [
+         58.69,
+         63.73
+        ],
+        "status": "failed"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      }
+     },
+     "nSupportedBothStates": 0
+    }
+   },
+   "hp|slow": {
+    "coverage": {
+     "nIntervalsKept": 15292,
+     "nDrives": 156,
+     "nDays": 27,
+     "keWeightTotal": 1700779.0,
+     "states": {
+      "ON": {
+       "nIntervals": 12102,
+       "nDrives": 138,
+       "nDays": 26,
+       "keShare": 0.8447135106912773
+      },
+      "BELOW": {
+       "nIntervals": 3154,
+       "nDrives": 79,
+       "nDays": 25,
+       "keShare": 0.15346908681257235
+      },
+      "NONE": {
+       "nIntervals": 36,
+       "nDrives": 1,
+       "nDays": 1,
+       "keShare": 0.0018174024961502935
+      }
+     }
+    },
+    "belowKeShareOfIntervalsWithState": 0.15374850973794948,
+    "futility": {
+     "belowKeShare": 0.15374850973794948,
+     "belowDays": 25,
+     "keFloorShare": 0.02,
+     "daysFloor": 5,
+     "futile": false
+    },
+    "status": "computed",
+    "partB": {
+     "socBandPct": [
+      55.0,
+      66.0
+     ],
+     "nDaysOwn": 26,
+     "bootstrap": {
+      "draws": 4000,
+      "seed": 42,
+      "interval": "95% percentile, calendar day = cluster, ON and BELOW share the draws"
+     },
+     "byTempBin": {
+      "10–20°C": {
+       "ON": {
+        "n": 391,
+        "nPlateau": 59,
+        "drives": 33,
+        "days": 18,
+        "eff": 56.13,
+        "ci95": [
+         49.88,
+         60.57
+        ],
+        "precisionHalfWidth": 5.34,
+        "massRange": [
+         53.78,
+         57.88
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 479,
+        "nPlateau": 53,
+        "drives": 33,
+        "days": 14,
+        "eff": 56.85,
+        "ci95": [
+         47.65,
+         65.76
+        ],
+        "precisionHalfWidth": 9.06,
+        "massRange": [
+         54.64,
+         58.66
+        ],
+        "status": "supported"
+       },
+       "bothSupported": true
+      },
+      "20–30°C": {
+       "ON": {
+        "n": 2449,
+        "nPlateau": 269,
+        "drives": 79,
+        "days": 24,
+        "eff": 65.34,
+        "ci95": [
+         62.67,
+         67.45
+        ],
+        "precisionHalfWidth": 2.39,
+        "massRange": [
+         62.5,
+         67.44
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 9,
+        "nPlateau": 0,
+        "drives": 3,
+        "days": 3,
+        "eff": 64.07,
+        "ci95": null,
+        "precisionHalfWidth": null,
+        "massRange": [
+         60.95,
+         66.38
+        ],
+        "status": "failed"
+       },
+       "bothSupported": false
+      },
+      "30–40°C": {
+       "ON": {
+        "n": 1679,
+        "nPlateau": 188,
+        "drives": 38,
+        "days": 13,
+        "eff": 62.42,
+        "ci95": [
+         58.57,
+         64.96
+        ],
+        "precisionHalfWidth": 3.19,
+        "massRange": [
+         59.57,
+         64.47
+        ],
+        "status": "supported"
+       },
+       "BELOW": {
+        "n": 0,
+        "nPlateau": 0,
+        "drives": 0,
+        "days": 0,
+        "status": "empty"
+       },
+       "bothSupported": false
+      }
+     },
+     "nSupportedBothStates": 1
+    }
+   }
+  },
+  "decision": "Part B has at least two supported cells",
   "sensitivities": {
-   "age10s": {},
-   "age60s": {},
-   "partAFlag63.70kW": {}
+   "age10s": {
+    "kW|fast": {
+     "nBelow": 28105,
+     "nNone": 29
+    },
+    "kW|slow": {
+     "nBelow": 4710,
+     "nNone": 563
+    },
+    "hp|fast": {
+     "nBelow": 1282,
+     "nNone": 1
+    },
+    "hp|slow": {
+     "nBelow": 2854,
+     "nNone": 1249
+    }
+   },
+   "age60s": {
+    "kW|fast": {
+     "nBelow": 28126,
+     "nNone": 0
+    },
+    "kW|slow": {
+     "nBelow": 4790,
+     "nNone": 0
+    },
+    "hp|fast": {
+     "nBelow": 1282,
+     "nNone": 0
+    },
+    "hp|slow": {
+     "nBelow": 3154,
+     "nNone": 36
+    }
+   },
+   "partAFlag63.70kW": {
+    "kW|fast": {
+     "nBelow": 28310
+    },
+    "kW|slow": {
+     "nBelow": 4827
+    },
+    "hp|fast": {
+     "nBelow": 1329
+    },
+    "hp|slow": {
+     "nBelow": 3178
+    }
+   }
   },
   "disclosures": [
    "Part B is an association: below-plateau states co-occur with cold, high SoC and preceding charge, and the comparison is unadjusted for speed and demand.",
@@ -171414,7 +172196,7 @@
    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
    "extractorHash": "21ae05969782502f",
    "scriptSha256": "ceb6d6e67d5595e99b96de416f1bf1de379263293c3a217585f6e6c10aa42b14",
-   "nDrivesWithChannel": 0
+   "nDrivesWithChannel": 715
   }
  },
  "bufferPowerBand": {

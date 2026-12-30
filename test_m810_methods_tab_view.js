@@ -43,15 +43,15 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "12666765c788bb00773d78ed15c1e46515a3bb3f07a5c04d2589dfe363731fc8",
- "warm": "3158dd522c168fa43460095f4136aebae2e58a891af89611f5deb64cea738e86",
- "shoulder": "1dde1a1526c1783e877527a693dc673dd5b2252b1434a8a8d768dd201d857cd8",
- "cold": "eb5202ef47f2ba251d286b68cc25d4f7396e45603d2bc813a404ccfef99da986",
- "compare": "c49f6b4b5734797792d06fb04112bfd48f8adb5312f01a4e41945df3a56c157e"
+ "all": "7e6fb8731772f80773a2c8d702c320633481635bc2cad8ad0157d131d6758664",
+ "warm": "44d89cda3a221ee9a09b902196d6d7b6b8ba52856ee53ec95922be4e2ec99338",
+ "shoulder": "695eaf3f37f21010cb3e8205d46dda476ee9bd41504ac2259e07939b80ca165f",
+ "cold": "d5dbbf40d9b8134c418e4106147d9c66f089811107b87c93084777bb5cc26d9c",
+ "compare": "190a031dc8b916890b3eb97b9b56b19c6f6e0cb6a194fbdd20201aeeefa0b92c"
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "4e7901f73740bd720d00f73a421e6849ffc16f299a8706b3aefe1972381c5c6b",
+ "charts": "da3c09242bf88982ed8ce9705bafba37ad46ef8414a2b9831f1e3057c38d862d",
  "fuel": "cf5cdc65347ac2c95eb8242a1816caff01f1e0355d1632ef70db83553441aa15",
  "highway vs city": "e3294a96e2b1a3ed491dcf435434f014393c6ed34d6696ba336558fb2e0e618a",
  "thermal": "fce0ec16e5cecbc799c9dc6ec5ad60bf3d59c0262f910c52222ddbe860abc609",
