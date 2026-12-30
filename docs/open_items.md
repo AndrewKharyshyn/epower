@@ -42,8 +42,8 @@ Owner, verbatim: "I want you to use cloud data to define car mass per drive inst
 
 ### 0.00a Every chart updates by default (owner instruction 2026-12-29, after the M983 merge)
 Owner, verbatim: "Automatic cloud chart refresh - Agree. This must be by default. Every chart should be updated to reflect the new drives."
-- [OPEN] Ingestion imports a supplied cloud export and refreshes the cloud-derived blocks (`cloudMonthlyCoverage` included) itself; it fails loudly if it cannot.
-- [OPEN] Every block stamped `carriedForward` gets one of: a stage that recomputes it, or a written reason it cannot be recomputed (or is frozen by pre-registration). The report of each ingestion lists the carried ones. At M983 there were 22 of 261.
+- [DONE M994, not yet exercised by an ingestion: set XT_CLOUD_EXPORTS (folder with the export zip), XT_CLOUD_STORE and XT_DEM_DIR] Ingestion imports a supplied cloud export and refreshes the cloud-derived blocks (`cloudMonthlyCoverage` included) itself; it fails loudly if it cannot.
+- [PART DONE M994: register tools/carried_blocks.json; M995: stage study_refresh covers socCeilingView and reverseInference; OPEN, owner decision: engineStartHazard, oemCrossCheckC1/C2, stepResistance need a new blind audit to rebuild] Every block stamped `carriedForward` gets one of: a stage that recomputes it, or a written reason it cannot be recomputed (or is frozen by pre-registration). The report of each ingestion lists the carried ones. At M983 there were 22 of 261.
 - Exception (owner 2026-12-29): M119-v2 (`socHysteresisV2`) is refreshed on request only and carried otherwise, labelled with its basis. M119 (`socHysteresis`, with `startRatioClustered`) keeps refreshing at every ingestion as before (owner: "If M119 was refreshing at each ingestion before, keep this as before"). No change needed.
 
 ### 0.00 Rerun-cost steps (owner approved 2026-12-29, after the M983 merge; startable in a fresh session: "do rerun-cost steps 1 and 2")
