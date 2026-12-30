@@ -4,7 +4,8 @@
 A = control build under r0, B = control build under c1, both from tools/exposure_control_build.py on the same code, master and raw set; P = the published payload.
 A leaf that differs between A and B is taken from B only where P equals A there. A differing leaf where P differs from A is listed (and already equal to B, or escalated).
 Writes the additive block `throughputRule` (rule name, both rules' headline totals, method note).
-Usage: python tools/m999_splice.py --a A.json --b B.json [--apply] [--report FILE]"""
+Usage: python tools/m999_splice.py --a A.json --b B.json [--apply] [--report FILE] [--take-b PATH ...]
+--take-b: a leaf decided by hand (published differs from A), taken from B; each one is recorded in the spec."""
 import copy
 import datetime
 import hashlib
@@ -18,7 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import exposure_control_diff as D      # noqa: E402
 from exposure_splice import get, put   # noqa: E402  (sets the working directory to ROOT)
 
-MUST_CHANGE = ("/meta/gtcSum", "/meta/fceSum", "/metricConvention", "/energyUncertaintyMC", "/cycleByType", "/cycleCumulative", "/capacityBasis")
+MUST_CHANGE = ("/meta/gtcSum", "/meta/fceSum", "/metricConvention", "/energyUncertaintyMC", "/cycleByType", "/cycleCumulative")
 FROZEN_TOP = ("dailyFingerprints", "contaminationSensitivity", "cycleBySpeed", "constantProvenance")
 FROZEN_LEAF_PREFIX = ("netDraw", "net_draw", "ens")
 IGNORE_LEAVES = ("generatedAt",)
@@ -42,7 +43,7 @@ def differs(a, b):
     return bool(D.diff({"x": a}, {"x": b}))
 
 
-def plan(P, A, B):
+def plan(P, A, B, take_b=()):
     D.IGNORE.clear()
     D.IGNORE.update(IGNORE_LEAVES)
     out = D.diff(A, B)
@@ -65,6 +66,8 @@ def plan(P, A, B):
             ops.append({"path": path, "mode": "delete"})
             continue
         if not differs(pv, av):
+            ops.append({"path": path, "mode": "set"})
+        elif path in take_b:
             ops.append({"path": path, "mode": "set"})
         elif not differs(pv, get(B, path)):
             already.append(path)
@@ -108,8 +111,9 @@ def main(argv=None):
     with open("summary_arrays.json", encoding="utf-8", newline="") as f:
         raw = f.read()
     P = json.loads(raw)
-    ops, esc, already, diff = plan(P, A, B)
-    rep = {"nDiffLeaves": len(diff), "byTopLevelKey": D.summary(diff), "nOps": len(ops), "nAlreadyEqualB": len(already), "nEscalations": len(esc), "escalations": esc[:300]}
+    take_b = tuple(argv[i + 1] for i, a in enumerate(argv) if a == "--take-b")
+    ops, esc, already, diff = plan(P, A, B, take_b)
+    rep = {"takeB": list(take_b), "nDiffLeaves": len(diff), "byTopLevelKey": D.summary(diff), "nOps": len(ops), "nAlreadyEqualB": len(already), "nEscalations": len(esc), "escalations": esc[:300]}
     if "--report" in argv:
         with open(argv[argv.index("--report") + 1], "w", encoding="utf-8", newline="\n") as f:
             json.dump(rep, f, indent=1)

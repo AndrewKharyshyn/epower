@@ -19,5 +19,10 @@ Written before comparison build B existed. Corpus: 948 drives, master MD5 `9d430
 - Stored GTR closure verdicts stay on r0; how the displayed `gtrClosure` follows the flip is put to the Director before the pull request.
 - No pre-wiring build: neutrality under r0 is shown by comparing the published payload with A1 at every spliced leaf.
 
+## Recorded after the builds
+- A1 against A2: 0 differing leaves.
+- `capacityBasis` was listed as must-change in error: the control build does not produce it (stage `capacity_basis` does), so it is refreshed by that stage, not by the splice.
+- Two leaves where the published payload differs from A1 by 0.0001 kWh are taken from B (`--take-b`): `energyUncertaintyMC.grossThroughputMC.dataQualityNote.topContributors` 2 and 4, `nominalKwh_1500ms`.
+
 ## Acceptance
 As `M951_spec.md` section 6.
