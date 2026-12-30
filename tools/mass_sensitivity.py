@@ -16,13 +16,12 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import mynissan_import as mi
 import mynissan_coverage as mc
+from belt_mass import WEIGHTS, SEATS, payload_of, class_group, belt_patterns
 
 REGISTERED_MASTER = "d514d6009d6d9a0a168ad4fb09b9bb98"
 SEED, NB_DEFAULT = 42, 4000
 IDX = {"low": 0, "central": 1, "high": 2}
 # owner-estimated usual weights, kg (low, central, high); passenger high = worst-case bracket, not an interval for the mean (spec 9.2)
-WEIGHTS = {"P": (52.0, 55.075, 90.0), "L": (30.0, 35.0, 40.0), "C": (20.0, 27.5, 35.0), "R": (8.0, 17.25, 27.0)}
-SEATS = {"P": "SeatBeltFirstRowPassenger", "L": "SeatBeltSecondRowLeft", "C": "SeatBeltSecondRowCenter", "R": "SeatBeltSecondRowRight"}
 # luggage by drive class (owner, 2026-11-23): highway 40-65; mixed_highway share f = 0.5 / 0.75 / 1.0 (assumption); urban and mixed 5 / 10 / 15 (mixed as urban, owner-confirmed); unknown 0
 LUGGAGE = {"highway": (40.0, 52.5, 65.0), "mixed_highway": (0.5 * 40.0, 0.75 * 52.5, 65.0), "urban": (5.0, 10.0, 15.0), "mixed": (5.0, 10.0, 15.0), "unknown": (0.0, 0.0, 0.0)}
 SCENARIOS = ("S2c", "S1c", "S2", "S3")
@@ -42,17 +41,10 @@ def md5(path):
 
 
 # ---------------------------------------------------------------------------- loads
-def payload_of(pattern, i):
-    """Weight of the latched passenger and rear seats (kg) at bracket index i; pattern: {seat: 0/1}; the driver is part of the class mass."""
-    return float(sum(WEIGHTS[s][i] for s, v in pattern.items() if v))
 
 
 def luggage_of(drive_type, i):
     return LUGGAGE.get(drive_type, LUGGAGE["unknown"])[i]
-
-
-def class_group(drive_type):
-    return drive_type if drive_type in ("highway", "mixed_highway", "mixed", "urban") else "unknown"
 
 
 def load_table(rows):
@@ -109,23 +101,6 @@ def mass_bias(tab, mass, days, nb, seed=SEED):
 
 
 # ---------------------------------------------------------------------------- belt patterns from the cloud
-def belt_patterns(trip_rows, windows):
-    """trip_rows: [(t, dict)] sorted; windows: [(file, t0, t1)]. Modal latched state (code 2) over the moving rows (displayed speed above 20 km/h) that carry all four seat readings inside the padded window, per seat; None with fewer than 3 such rows."""
-    ts = np.array([t for t, _ in trip_rows], float)
-    sp = np.array([mc.speed_kmh(x.get("SpeedDisplayedValueinkmh", "")) if x.get("SpeedDisplayedValueinkmh", "") != "" else np.nan for _, x in trip_rows], dtype=float)
-    seat = {s: np.array([mc.fnum(x.get(col, "")) if x.get(col, "") != "" else np.nan for _, x in trip_rows], dtype=float) for s, col in SEATS.items()}
-    # Rev 2.3 (spec 12): the moving rows that carry all four seat readings; at least 3 such rows (rows with a missing reading are skipped, not a reason to drop the drive)
-    mv = np.isfinite(sp) & (sp > 20) & np.all([np.isfinite(seat[s_]) for s_ in SEATS], axis=0)
-    out = {}
-    for f, t0, t1 in windows:
-        i0, i1 = int(np.searchsorted(ts, t0 - 60)), int(np.searchsorted(ts, t1 + 60))
-        sel = np.arange(i0, i1)
-        sel = sel[mv[sel]] if len(sel) else sel
-        if len(sel) < 3:
-            out[f] = None
-            continue
-        out[f] = {s: int(np.round(np.median((seat[s][sel] == 2).astype(float)))) for s in SEATS}
-    return out
 
 
 # ---------------------------------------------------------------------------- comparison of the displayed cells

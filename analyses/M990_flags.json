@@ -1,0 +1,106 @@
+{
+ "flagAbove100": [
+  {
+   "cell": "regenDisplayV2/cohorts/all/strata/fast/views/speed/bySoc/band 55-60/rows/80-90",
+   "before": false,
+   "after": true,
+   "eff": 101.91,
+   "n": 1,
+   "status": "failed"
+  },
+  {
+   "cell": "regenDisplayV2/cohorts/all/strata/slow/views/speed/bySoc/band 50-55/rows/60-70",
+   "before": true,
+   "after": false,
+   "eff": 98.8,
+   "n": 3,
+   "status": "failed"
+  },
+  {
+   "cell": "regenDisplayV2/cohorts/warm/strata/fast/views/speed/bySoc/band 55-60/rows/80-90",
+   "before": false,
+   "after": true,
+   "eff": 101.91,
+   "n": 1,
+   "status": "failed"
+  },
+  {
+   "cell": "regenDisplayV2/cohorts/warm/strata/slow/views/speed/bySoc/band 40-50/rows/30-40",
+   "before": true,
+   "after": false,
+   "eff": 98.44,
+   "n": 12,
+   "status": "thin"
+  },
+  {
+   "cell": "regenDisplayV2/cohorts/warm/strata/slow/views/speed/bySoc/band 50-55/rows/60-70",
+   "before": true,
+   "after": false,
+   "eff": 98.8,
+   "n": 3,
+   "status": "failed"
+  },
+  {
+   "cell": "regenDisplayV2Compiled/cohorts/all/views/speed/bySoc/band 50-55/rows/60-70",
+   "before": true,
+   "after": false,
+   "eff": 98.8,
+   "n": 3,
+   "status": "failed"
+  },
+  {
+   "cell": "regenDisplayV2Compiled/cohorts/warm/views/speed/bySoc/band 50-55/rows/60-70",
+   "before": true,
+   "after": false,
+   "eff": 98.8,
+   "n": 3,
+   "status": "failed"
+  },
+  {
+   "cell": "regenCaptureV2/cohorts/all/views/speed/band 50-55/60-70",
+   "before": true,
+   "after": false,
+   "eff": 98.8,
+   "n": 3,
+   "status": "failed"
+  },
+  {
+   "cell": "regenCaptureV2/cohorts/warm/views/speed/band 50-55/60-70",
+   "before": true,
+   "after": false,
+   "eff": 98.8,
+   "n": 3,
+   "status": "failed"
+  }
+ ],
+ "conventionSensitive": {
+  "trueToFalse": 9,
+  "falseToTrue": 7
+ },
+ "conventionRuleUsesMassRange": 285,
+ "massRangeRules": "The M442 sampling-gate rules read the former range form (rule_range in tools/m442_gate.py). That gate and the B6 study are on-demand results that no ingestion re-runs; they were not re-evaluated at M990, so no flip under the new range is known. B6 stays FAILED.",
+ "consumers": {
+  "perDriveMass": [
+   "regenByZone",
+   "regenByTempMeasured",
+   "regenCaptureMeasured",
+   "regenCaptureMeasuredMassUncertainty",
+   "mountainPattern.descentBudget",
+   "regenCaptureV2 / V2H",
+   "regenDisplayV2 and compiled",
+   "regenSocStandardized",
+   "regenNetEnergyV2",
+   "bmsRegenState",
+   "seasonalCharts regeneration charts"
+  ],
+  "formerFixedMass": [
+   "urban/mixed energy share weights (compute_summary_arrays, 1890 kg divisor)",
+   "regen_v2_agg drive KE share (1890 kg)",
+   "tools/m442_gate.py rule range",
+   "tools/m440_regen_sens.py carried study",
+   "tools/dem_step_grade.py and dem_crosscheck.py (1950 kg)",
+   "tools/grade_energy_flows.py (1950 kg, M769)",
+   "compute_seasonal.py scenario occupant mass"
+  ]
+ }
+}

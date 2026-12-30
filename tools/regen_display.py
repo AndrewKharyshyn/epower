@@ -31,7 +31,7 @@ PAYLOAD_ONLY_SPEED = ("0-10", ">=130")                                      # D4
 MIN_CI_DAYS = 5                                                            # Rev 1.3 R2 e
 DRIFT_S = 0.2                                                               # D3: within-stratum drift flag (s)
 DEC_FACTORS = {"fast": (2, 3), "slow": (2,)}                                # D2
-KEEP = ("n", "drives", "days", "keKwh", "eff", "ci95", "precisionHalfWidth", "massRange", "status", "flagAbove100")
+KEEP = ("n", "drives", "days", "keKwh", "eff", "ci95", "precisionHalfWidth", "massRange", "status", "flagAbove100", "_mrRule")
 
 
 # ------------------------------------------------------------------------------------------------ pure helpers (unit-tested)
@@ -136,6 +136,15 @@ def status_reason(r):
     return "below the support floors: " + ", ".join(short) if short else "thin"
 
 
+def drop_rule(o):
+    """M990: remove the helper `_mrRule` (the former-form mass range the convention rule reads) from a block before it is written."""
+    if isinstance(o, dict):
+        return {k: drop_rule(v) for k, v in o.items() if k != "_mrRule"}
+    if isinstance(o, list):
+        return [drop_rule(x) for x in o]
+    return o
+
+
 def convention_sensitive(r):
     """Rev 1.3 R2 c: a plateau-convention value lies outside the cell's day interval (or the cell has no interval but a convention value differs from the estimate by more than its mass-range half-width)."""
     cv, ci = r.get("conventionRange"), r.get("ci95")
@@ -144,7 +153,7 @@ def convention_sensitive(r):
     vals = [v for v in cv.values() if v is not None]
     if ci is not None:
         return bool(any(v < ci[0] or v > ci[1] for v in vals))
-    mr = r.get("massRange")
+    mr = r.get("_mrRule") or r.get("massRange")   # M990 spec 8.4: the convention rule keeps the former range form
     return None if not mr else bool(any(abs(v - r["eff"]) > (mr[1] - mr[0]) / 2.0 for v in vals))
 
 

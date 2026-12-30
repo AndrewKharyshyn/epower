@@ -1,0 +1,437 @@
+{
+ "milestone": "M990",
+ "spec": "analyses/M990_spec.md",
+ "massDependentLeaves": 83,
+ "g1Failures": [],
+ "g1FailureCount": 0,
+ "keys": [
+  "mountainPattern",
+  "regenByTempMeasured",
+  "regenByZone",
+  "regenCaptureMeasured",
+  "regenCaptureMeasuredMassUncertainty",
+  "regenCaptureMeta"
+ ],
+ "descentHeldMask": {
+  "captureFraction": 0.3993917542591332,
+  "n": 1555,
+  "nNewMask": 1555
+ },
+ "leaves": [
+  {
+   "path": "mountainPattern/descentBudget/assumedMassKg",
+   "before": 2000.0,
+   "after": 2005.8
+  },
+  {
+   "path": "mountainPattern/descentBudget/captureFractionRangeMassUncertainty/0",
+   "before": 0.4005,
+   "after": 0.3811
+  },
+  {
+   "path": "mountainPattern/descentBudget/captureFractionRangeMassUncertainty/1",
+   "before": 0.4005,
+   "after": 0.4125
+  },
+  {
+   "path": "regenByTempMeasured/1/eff",
+   "before": 36.2,
+   "after": 36.0
+  },
+  {
+   "path": "regenByTempMeasured/1/effRangeMassUncertainty/0",
+   "before": 35.6,
+   "after": 34.6
+  },
+  {
+   "path": "regenByTempMeasured/1/effRangeMassUncertainty/1",
+   "before": 36.8,
+   "after": 37.2
+  },
+  {
+   "path": "regenByTempMeasured/2/eff",
+   "before": 48.5,
+   "after": 48.0
+  },
+  {
+   "path": "regenByTempMeasured/2/effRangeMassUncertainty/0",
+   "before": 47.8,
+   "after": 46.0
+  },
+  {
+   "path": "regenByTempMeasured/2/effRangeMassUncertainty/1",
+   "before": 49.3,
+   "after": 49.5
+  },
+  {
+   "path": "regenByTempMeasured/3/eff",
+   "before": 57.1,
+   "after": 56.5
+  },
+  {
+   "path": "regenByTempMeasured/3/effRangeMassUncertainty/0",
+   "before": 56.2,
+   "after": 54.2
+  },
+  {
+   "path": "regenByTempMeasured/3/effRangeMassUncertainty/1",
+   "before": 57.9,
+   "after": 58.3
+  },
+  {
+   "path": "regenByTempMeasured/4/eff",
+   "before": 61.7,
+   "after": 61.2
+  },
+  {
+   "path": "regenByTempMeasured/4/effRangeMassUncertainty/0",
+   "before": 61.0,
+   "after": 58.7
+  },
+  {
+   "path": "regenByTempMeasured/4/effRangeMassUncertainty/1",
+   "before": 62.5,
+   "after": 63.1
+  },
+  {
+   "path": "regenByTempMeasured/5/eff",
+   "before": 62.0,
+   "after": 61.7
+  },
+  {
+   "path": "regenByTempMeasured/5/effRangeMassUncertainty/0",
+   "before": 61.6,
+   "after": 59.0
+  },
+  {
+   "path": "regenByTempMeasured/5/effRangeMassUncertainty/1",
+   "before": 62.4,
+   "after": 63.7
+  },
+  {
+   "path": "regenByTempMeasured/6/eff",
+   "before": 62.7,
+   "after": 62.2
+  },
+  {
+   "path": "regenByTempMeasured/6/effRangeMassUncertainty/0",
+   "before": 62.6,
+   "after": 59.3
+  },
+  {
+   "path": "regenByTempMeasured/6/effRangeMassUncertainty/1",
+   "before": 62.9,
+   "after": 64.3
+  },
+  {
+   "path": "regenByZone/0/eff",
+   "before": 49.4,
+   "after": 49.0
+  },
+  {
+   "path": "regenByZone/0/effRangeMassUncertainty/0",
+   "before": 48.8,
+   "after": 46.9
+  },
+  {
+   "path": "regenByZone/0/effRangeMassUncertainty/1",
+   "before": 50.1,
+   "after": 50.5
+  },
+  {
+   "path": "regenByZone/0/urbanMixedKeShare",
+   "before": 0.83,
+   "after": 0.831
+  },
+  {
+   "path": "regenByZone/1/eff",
+   "before": 68.8,
+   "after": 68.2
+  },
+  {
+   "path": "regenByZone/1/effRangeMassUncertainty/0",
+   "before": 68.1,
+   "after": 65.3
+  },
+  {
+   "path": "regenByZone/1/effRangeMassUncertainty/1",
+   "before": 69.5,
+   "after": 70.4
+  },
+  {
+   "path": "regenByZone/1/urbanMixedKeShare",
+   "before": 0.621,
+   "after": 0.624
+  },
+  {
+   "path": "regenByZone/2/eff",
+   "before": 61.6,
+   "after": 61.4
+  },
+  {
+   "path": "regenByZone/2/effRangeMassUncertainty/0",
+   "before": 61.4,
+   "after": 58.7
+  },
+  {
+   "path": "regenByZone/2/effRangeMassUncertainty/1",
+   "before": 61.8,
+   "after": 63.4
+  },
+  {
+   "path": "regenByZone/2/urbanMixedKeShare",
+   "before": 0.221,
+   "after": 0.225
+  },
+  {
+   "path": "regenByZone/3/effRangeMassUncertainty/0",
+   "before": 63.9,
+   "after": 61.2
+  },
+  {
+   "path": "regenByZone/3/effRangeMassUncertainty/1",
+   "before": 64.1,
+   "after": 66.1
+  },
+  {
+   "path": "regenByZone/3/urbanMixedKeShare",
+   "before": 0.12,
+   "after": 0.122
+  },
+  {
+   "path": "regenByZone/4/eff",
+   "before": 55.4,
+   "after": 55.1
+  },
+  {
+   "path": "regenByZone/4/effRangeMassUncertainty/0",
+   "before": 55.1,
+   "after": 52.8
+  },
+  {
+   "path": "regenByZone/4/effRangeMassUncertainty/1",
+   "before": 55.7,
+   "after": 57.0
+  },
+  {
+   "path": "regenByZone/4/urbanMixedKeShare",
+   "before": 0.37,
+   "after": 0.375
+  },
+  {
+   "path": "regenCaptureMeasured/0/1",
+   "before": 9.6,
+   "after": 9.5
+  },
+  {
+   "path": "regenCaptureMeasured/1/1",
+   "before": 44.0,
+   "after": 43.6
+  },
+  {
+   "path": "regenCaptureMeasured/2/1",
+   "before": 63.7,
+   "after": 63.1
+  },
+  {
+   "path": "regenCaptureMeasured/3/1",
+   "before": 68.9,
+   "after": 68.2
+  },
+  {
+   "path": "regenCaptureMeasured/4/1",
+   "before": 69.7,
+   "after": 69.2
+  },
+  {
+   "path": "regenCaptureMeasured/5/1",
+   "before": 67.8,
+   "after": 67.3
+  },
+  {
+   "path": "regenCaptureMeasured/6/1",
+   "before": 62.3,
+   "after": 62.0
+  },
+  {
+   "path": "regenCaptureMeasured/7/1",
+   "before": 61.0,
+   "after": 60.8
+  },
+  {
+   "path": "regenCaptureMeasured/8/1",
+   "before": 61.4,
+   "after": 61.3
+  },
+  {
+   "path": "regenCaptureMeasured/9/1",
+   "before": 63.7,
+   "after": 63.6
+  },
+  {
+   "path": "regenCaptureMeasured/11/1",
+   "before": 61.2,
+   "after": 61.1
+  },
+  {
+   "path": "regenCaptureMeasured/12/1",
+   "before": 55.4,
+   "after": 55.1
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/0/1",
+   "before": 9.5,
+   "after": 9.1
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/0/2",
+   "before": 9.7,
+   "after": 9.8
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/1/1",
+   "before": 43.5,
+   "after": 41.8
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/1/2",
+   "before": 44.6,
+   "after": 45.0
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/2/1",
+   "before": 62.9,
+   "after": 60.5
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/2/2",
+   "before": 64.6,
+   "after": 65.1
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/3/1",
+   "before": 68.1,
+   "after": 65.4
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/3/2",
+   "before": 69.7,
+   "after": 70.4
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/4/1",
+   "before": 69.1,
+   "after": 66.2
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/4/2",
+   "before": 70.4,
+   "after": 71.4
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/5/1",
+   "before": 67.3,
+   "after": 64.4
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/5/2",
+   "before": 68.4,
+   "after": 69.4
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/6/1",
+   "before": 62.0,
+   "after": 59.2
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/6/2",
+   "before": 62.7,
+   "after": 64.0
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/7/1",
+   "before": 60.8,
+   "after": 58.1
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/7/2",
+   "before": 61.1,
+   "after": 62.8
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/8/1",
+   "before": 61.3,
+   "after": 58.6
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/8/2",
+   "before": 61.5,
+   "after": 63.3
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/9/1",
+   "before": 63.6,
+   "after": 60.8
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/9/2",
+   "before": 63.8,
+   "after": 65.7
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/10/1",
+   "before": 65.5,
+   "after": 62.8
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/10/2",
+   "before": 65.7,
+   "after": 67.7
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/11/1",
+   "before": 61.0,
+   "after": 58.5
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/11/2",
+   "before": 61.4,
+   "after": 63.1
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/12/1",
+   "before": 55.1,
+   "after": 52.8
+  },
+  {
+   "path": "regenCaptureMeasuredMassUncertainty/12/2",
+   "before": 55.7,
+   "after": 57.0
+  },
+  {
+   "path": "regenCaptureMeta/plateauHi",
+   "before": 68.0,
+   "after": 67.0
+  },
+  {
+   "path": "regenCaptureMeta/speedEffMax",
+   "before": 69.7,
+   "after": 69.2
+  },
+  {
+   "path": "regenCaptureMeta/speedEffMin",
+   "before": 9.6,
+   "after": 9.5
+  },
+  {
+   "path": "regenCaptureMeta/tempEffMax",
+   "before": 62.7,
+   "after": 62.2
+  },
+  {
+   "path": "regenCaptureMeta/tempEffMin",
+   "before": 48.5,
+   "after": 48.0
+  }
+ ]
+}

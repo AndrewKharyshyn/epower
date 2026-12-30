@@ -1,0 +1,43 @@
+{
+ "milestone": "M990",
+ "spec": "analyses/M990_spec.md Rev 1",
+ "unladenKg": [
+  1710.0,
+  1750.0,
+  1790.0
+ ],
+ "driverKg": [
+  82.0,
+  83.5,
+  85.0
+ ],
+ "classMeanPassengersKg": {
+  "highway": [
+   92.0,
+   110.075,
+   160.455
+  ],
+  "mixed_highway": [
+   78.286,
+   94.364,
+   138.952
+  ],
+  "mixed": [
+   60.424,
+   72.014,
+   106.121
+  ],
+  "urban": [
+   55.354,
+   67.492,
+   103.453
+  ],
+  "unknown": [
+   57.78,
+   70.273,
+   106.989
+  ]
+ },
+ "driversAtFirstBuild": 948,
+ "note": "estimated, never measured; the class means are frozen at this first build"
+}

@@ -2065,7 +2065,7 @@ function MountainPattern() {
         <div style={{background:"#f8fafc",border:"1px solid #e2e8f0",borderRadius:8,padding:"8px 10px"}}>
           <div style={{fontSize:10,fontWeight:700,color:"#0f172a",marginBottom:5}}>Why saturation is unavoidable here</div>
           <Row k="regen capture of released potential energy" v={DB.captureFraction!=null?`${Math.round(DB.captureFraction*100)}%${DB.captureFractionRangeMassUncertainty?` (±mass unc. ${Math.round(DB.captureFractionRangeMassUncertainty[0]*100)}–${Math.round(DB.captureFractionRangeMassUncertainty[1]*100)}%)`:""}`:"—"}/>
-          <Row k="assumed vehicle mass (trip mean, class-conditional)" v={DB.assumedMassKg!=null?`${Math.round(DB.assumedMassKg)} kg`:"—"} c="#64748b"/>
+          <Row k="estimated vehicle mass (mean over descent rows)" v={DB.assumedMassKg!=null?`${Math.round(DB.assumedMassKg)} kg`:"—"} c="#64748b"/>
           {(DB.toSaturation||[]).map(b=>(
             <Row key={b.entrySocPct} k={`enter descent at SoC ${b.entrySocPct}%`}
                  v={`saturates after ~${b.netDropToSaturateM} m of drop`}/>
@@ -2074,12 +2074,10 @@ function MountainPattern() {
           <div style={{fontSize:9.5,color:"#64748b",lineHeight:1.6,marginTop:5}}>
             The relief on these roads exceeds the buffer's absorption depth several times over, so on a
             long descent saturation is structural — the controller has no option but to dump the surplus.
-            {DB.urbanMixedRowShare!=null && <> M164 (audit sec.5): the assumed mass is a class-conditional point value (2000 kg
-            highway/mixed-highway, 1890 kg urban/mixed — no longer a per-file coin flip between 1860 and 1920 kg), and capture fraction
-            above carries a closed-form uncertainty range from that disclosed ±30 kg urban/mixed band, weighted by this population's own{" "}
-            {Math.round(DB.urbanMixedRowShare*100)}% urban/mixed share (most qualifying descents are highway, at the fixed 2000 kg point,
-            so the band is tight). The saturation-distance figures above are themselves near mass-invariant — the assumed mass appears in
-            both the capture-fraction denominator and the distance formula's own denominator and nearly cancels.</>}
+            {S.regenCaptureMeta?.massModel && <> The mass is estimated per drive, not measured: a {S.regenCaptureMeta.massModel.unladenKg} kg unladen car plus driver,
+            passengers from the seat-belt states and class luggage (owner-estimated); {S.regenCaptureMeta.massModel.nClassMean} of {S.regenCaptureMeta.massModel.nDrives} drives
+            use the class-mean passenger weight. The capture-fraction range is a worst-case assumed-mass bracket, not a confidence interval. The saturation
+            distances barely depend on mass.</>}
           </div>
         </div>
         <div style={{background:"#f8fafc",border:"1px solid #e2e8f0",borderRadius:8,padding:"8px 10px"}}>
@@ -4180,13 +4178,13 @@ function RegenChart() {
             const thin=P.filter(p=>(p.n??0)<200);
             const first=P[0], second=P[1];
             const totN=P.reduce((a,p)=>a+(p.n||0),0);
-            const mz=S.constantProvenance?.MASS_BY_DRIVE_TYPE_KG;
+            const mm=S.regenCaptureMeta?.massModel;
             const bandPct=(()=>{ const z=(cohortOr("RegenByZone",_coh,S.regenByZone)||[]).find(r=>r.effRangeMassUncertainty&&r.eff); return z? Math.round(100*Math.abs(z.eff-z.effRangeMassUncertainty[0])/z.eff*10)/10 : null; })();
             return (<>
               <strong style={{color:"#7c3aed"}}>One series of apparent-recovery estimates.</strong> {_cohName}{_coh!=="all"?" (a population filter, not a substitute for the battery temperature)":""}. Each point is the charge-direction energy at the battery terminals
               (estimated from the logged current and voltage) as a fraction of the kinetic energy shed in that braking event
-              (½·m·Δv², m≈{mz&&mz.value?`${mz.value.highway} kg highway/mixed-highway, ${mz.value.urban} kg urban/mixed`:"unavailable"}, class-conditional assumption per drive), pooled over engine-off deceleration steps across the
-              ens-clean drives of this selection ({totN.toLocaleString("en-US")} qualifying samples). {bandPct!=null&&mz&&mz.urbanMixedSensitivityRangeKg?<>The apparent-recovery figures below carry a closed-form mass-uncertainty range (about ±{bandPct}%) from the disclosed {mz.urbanMixedSensitivityRangeKg[0]}–{mz.urbanMixedSensitivityRangeKg[1]} kg urban/mixed range; it is kept apart from the point values and is not drawn as a band.</>:null}
+              (½·m·Δv², with m the estimated mass of each drive: {mm?`${mm.unladenKg} kg unladen car, driver, belt-state passengers and ${mm.luggageHighwayKg} kg (highway, mixed-highway) or ${mm.luggageUrbanKg} kg (urban, mixed) luggage; owner-estimated`:"unavailable"}), pooled over engine-off deceleration steps across the
+              ens-clean drives of this selection ({totN.toLocaleString("en-US")} qualifying samples). {bandPct!=null&&mm?<>The apparent-recovery figures below carry a worst-case assumed-mass bracket (up to about {bandPct}% of the value) from the per-drive low and high mass; it is not a confidence interval and is not drawn as a band. {mm.nClassMean} of {mm.nDrives} drives use the class-mean passenger weight. The B6 and sign rules keep the former range form; B6 stays failed.</>:null}
               {lo!=null&&(pl.length>1
                 ? <> <strong style={{color:"#0f172a"}}>Between {loS} and {hiS} km/h the apparent ratio stays within {lo}–{hi}%</strong> (bins with n≥200).</>
                 : <> At {loS} km/h (the only bin with n≥200 at ≥25 km/h) the apparent ratio is <strong style={{color:"#0f172a"}}>{lo}%</strong>.</>)}
@@ -4220,11 +4218,7 @@ function RegenChart() {
       {view==="zone" && !_v2 && (<>
         <ZoneChart/>
         <div style={{marginTop:6,marginBottom:8,fontSize:10,color:"#64748b"}}>
-          Bars = share of the engine-off braking charge energy from each speed zone (value shown inside/above bar). <span style={{color:"#7c3aed",fontWeight:600}}>◆</span> = <strong style={{color:"#0f172a"}}>apparent</strong> kinetic-energy recovery proxy — the fraction of shed kinetic energy (½·m·Δv², m≈{(()=>{const mp=S.constantProvenance?.MASS_BY_DRIVE_TYPE_KG?.value;
-            if(!mp) return `unavailable`;
-            const r=S.constantProvenance?.MASS_BY_DRIVE_TYPE_KG?.urbanMixedSensitivityRangeKg||[];
-            return `${mp.highway} kg highway/mixed-highway, ${mp.urban} kg urban/mixed (±sensitivity range ${r[0]}-${r[1]} kg)`;
-          })()}, per-drive assumption) estimated as charge-direction energy at the battery terminals during engine-off decelerations. <strong style={{color:"#0f172a"}}>These are independent metrics that can diverge</strong> — a zone can show near-zero bar share alongside a meaningful apparent ratio (where braking does occur, the apparent ratio is comparable). This is most visible at 120+ km/h; see the zone note for its sample-size caveat.
+          Bars = share of the engine-off braking charge energy from each speed zone (value shown inside/above bar). <span style={{color:"#7c3aed",fontWeight:600}}>◆</span> = <strong style={{color:"#0f172a"}}>apparent</strong> kinetic-energy recovery proxy — the fraction of shed kinetic energy (½·m·Δv², with m the estimated mass of each drive{S.regenCaptureMeta?.massModel?`, mean ${Math.round(S.regenCaptureMeta.massModel.meanKg)} kg`:""}; not measured) estimated as charge-direction energy at the battery terminals during engine-off decelerations. <strong style={{color:"#0f172a"}}>These are independent metrics that can diverge</strong> — a zone can show near-zero bar share alongside a meaningful apparent ratio (where braking does occur, the apparent ratio is comparable). This is most visible at 120+ km/h; see the zone note for its sample-size caveat.
         </div>
         <div style={{marginTop:10,padding:8,background:"#f1f5f9",borderRadius:6,fontSize:10,color:"#64748b"}}>
           {(()=>{ const z=[..._zoneRows].filter(r=>r.pct!=null).sort((a,b)=>b.pct-a.pct);

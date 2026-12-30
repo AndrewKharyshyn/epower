@@ -73,9 +73,12 @@ class Cohort:
         self.drives_u = np.unique(self.drive)
         self.pidx = np.searchsorted(self.drives_u, self.drive)
         import compute_summary_arrays as C
-        mass = np.array([C._mass_for_drive(t, f) for t, f in zip(dm["drive_type"], dm["file"])])
+        bounds = np.array([C._mass_bounds_for_drive(t, f) for t, f in zip(dm["drive_type"], dm["file"])], dtype=float)
+        mass = bounds[:, 1]
+        self.class_rule = C._mass_mode_class()      # M990: per-drive estimated mass unless the control switch is set
         self.um = np.array([t in ("urban", "mixed") for t in dm["drive_type"]])[self.drive]
         self.mass = mass[self.drive]
+        self.mass_lo, self.mass_hi = bounds[:, 0][self.drive], bounds[:, 2][self.drive]
         self.w = d["w"] if "w" in d else np.ones(len(self.drive))
         self.est = ~d["iv_trimmed"]
         self.strict = self.est & ~d["iv_plateau"]
@@ -146,6 +149,11 @@ class Cohort:
         Pd = Pm @ (mats["touch"] * ms[:, None])
         return C, Co, Kt, Ku, Ns, Np, Zs, Sec, Pd
 
+    def ke_bounds(self, mats, mask):
+        """Per-day KE sums at each drive's low and high mass (M990, spec 8.5)."""
+        m = (mask & self.est).astype(float) * self.w
+        return tuple(self.Dm @ (R.KE_FACTOR * x[:, None] * mats["dv2"] * m[:, None]) for x in (self.mass_lo, self.mass_hi))
+
     def cell_block(self, view, mask, mats=None, labels=None, cadmask=None):
         """Per-cell statistics for a view under an interval mask (already includes SOC selection). mask selects the estimator population (non-trimmed)."""
         if mats is None:
@@ -157,6 +165,7 @@ class Cohort:
         out = {}
         ctot, ktot, kutot, cotot = C.sum(0), Kt.sum(0), Ku.sum(0), Co.sum(0)
         nbc, nbk = self.counts @ C, self.counts @ Kt
+        kl_tot, kh_tot = (x.sum(0) for x in self.ke_bounds(mats, mask))
         with np.errstate(invalid="ignore", divide="ignore"):
             draws = np.where(nbk > 0, 100.0 * nbc / np.where(nbk > 0, nbk, 1.0), np.nan)
         for j, lab in enumerate(labels):
@@ -180,9 +189,14 @@ class Cohort:
                 status = "thin"
             kh = k - ku
             rng_ = [round(100.0 * c / (kh + ku * MASS_HI / 1890.0), 2), round(100.0 * c / (kh + ku * MASS_LO / 1890.0), 2)] if k > 0 else None
+            rule_rng = rng_                                     # M990 spec 8.4: decision rules keep the former 1860-1920 kg form
+            if rng_ is not None and not self.class_rule:
+                rng_ = [round(100.0 * c / float(kh_tot[j]), 2), round(100.0 * c / float(kl_tot[j]), 2)]
             cell = {"n": n_s, "nPlateau": n_p, "nZeroCharge": int(round(Zs[:, j].sum())), "drives": drives, "days": days, "seconds": round(float(Sec[:, j].sum()), 1), "keKwh": round(k, 5), "chargeKwh": round(c, 5),
                     "eff": None if eff is None else round(eff, 2), "ci95": ci, "precisionHalfWidth": None if ci is None else round((ci[1] - ci[0]) / 2.0, 2), "massRange": rng_,
                     "effOffset": None if k <= 0 else round(100.0 * float(cotot[j]) / k, 2), "status": status, "_ke": k, "_ch": c}
+            if not self.class_rule and rule_rng is not None:
+                cell["_mrRule"] = rule_rng
             if eff is not None and eff > 100.0:
                 cell["flagAbove100"] = True
             out[lab] = cell
@@ -228,7 +242,7 @@ def reconcile(cb):
 def strip(o):
     """Remove the unrounded internal fields (_ke, _ch) from a nested result."""
     if isinstance(o, dict):
-        return {k: strip(v) for k, v in o.items() if k not in ("_ke", "_ch")}
+        return {k: strip(v) for k, v in o.items() if k not in ("_ke", "_ch", "_mrRule")}
     return o
 
 

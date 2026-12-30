@@ -34,7 +34,8 @@ def joint(co, view, strata):
         drives = (Pd > 0).sum(axis=0)
         present = (Ns + Np) > 0
         sup = (n >= G.MIN_N) & (drives >= G.MIN_DRIVES) & (present.sum(axis=0) >= G.MIN_DAYS)
-        out[key] = {"C": C_, "Co": Co_, "K": K_, "Ku": Ku_, "sup": sup, "n": n, "drives": drives, "present": present}
+        Kl_, Kh_ = co.ke_bounds(mats, mask)
+        out[key] = {"C": C_, "Co": Co_, "K": K_, "Ku": Ku_, "Kl": Kl_, "Kh": Kh_, "classRule": co.class_rule, "sup": sup, "n": n, "drives": drives, "present": present}
     return labels, out
 
 
@@ -104,8 +105,12 @@ def standardize(J, w, cs, counts, offset=False):
             kt, kut, ct = float(ke.sum()), float(ku.sum()), float(c.sum())
             cell_pt.append(100.0 * ct / kt)
             kh = kt - kut
-            hi_pt.append(100.0 * ct / (kh + kut * G.MASS_LO / 1890.0))
-            lo_pt.append(100.0 * ct / (kh + kut * G.MASS_HI / 1890.0))
+            if J[k]["classRule"]:
+                hi_pt.append(100.0 * ct / (kh + kut * G.MASS_LO / 1890.0))
+                lo_pt.append(100.0 * ct / (kh + kut * G.MASS_HI / 1890.0))
+            else:                                            # M990: energy at each drive's low and high mass
+                hi_pt.append(100.0 * ct / float(J[k]["Kl"][:, g].sum()))
+                lo_pt.append(100.0 * ct / float(J[k]["Kh"][:, g].sum()))
             num, den = counts @ c, counts @ ke
             with np.errstate(invalid="ignore", divide="ignore"):
                 dr.append(np.where(den > 0, 100.0 * num / np.where(den > 0, den, 1.0), np.nan))

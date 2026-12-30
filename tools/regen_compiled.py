@@ -418,7 +418,7 @@ def main(argv):
         return 2
     if "--splice" in argv:
         import m856_splice as SC
-        SC.splice_keys({"regenDisplayV2Compiled": (res, "M856: derived by tools/regen_compiled.py from the per-drive cache; additive compiled (both-cadence) column of the apparent KE recovery; descriptive mixture, not a correction")})
+        SC.splice_keys({"regenDisplayV2Compiled": (__import__("regen_display").drop_rule(res), "M856: derived by tools/regen_compiled.py from the per-drive cache; additive compiled (both-cadence) column of the apparent KE recovery; descriptive mixture, not a correction")})
     return 0
 
 

@@ -189,7 +189,7 @@ def main(argv=None):
     if os.path.exists("analyses/M446_spec.md"):
         import regen_display as RD
         if RD.frozen_ok():
-            db = RD.build(arrays=N)
+            db = RD.drop_rule(RD.build(arrays=N))
             if not db["gates"]["pass"]:
                 raise SystemExit("regenDisplayV2 build gates failed: %r" % (db["gates"],))
             N["regenDisplayV2"] = db

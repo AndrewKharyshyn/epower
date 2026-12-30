@@ -38,6 +38,7 @@ Owner: "Do these steps in order, then stop": (1) CI tests and pins, (2) M119-v2 
 
 ### 0.00b Car mass per drive from cloud data (owner instruction 2026-12-29)
 Owner, verbatim: "I want you to use cloud data to define car mass per drive instead of the hardcoded assumed mass".
+- [CLOSED 2026-12-30, M990] Per-drive estimated mass is applied (spec `analyses/M990_spec.md`, `drive_mass.csv`, `tools/drive_mass.py` inside ingest_core; audit and Director `analyses/M990_*.json`). Not re-evaluated: B6 and sampling gates. A cloud export must be imported before the mass rows of new drives are written (a row is frozen): handle in 0.00a.
 - [OPEN] Own milestone (spec, blind audit, Director): start from `analyses/M753_spec.md` (owner seat weights, luggage by class) and `_mass_for_drive` in `compute_summary_arrays.py`; drives without belt data keep the class value; say estimated, never measured.
 
 ### 0.00a Every chart updates by default (owner instruction 2026-12-29, after the M983 merge)
