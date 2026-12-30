@@ -19092,7 +19092,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     arrays['observedMix'] = _audit_observed_mix(_pin_legacy(dm), annual_km=_ann,
                                                 threshold_gtc=_thr)
     arrays['offsetUncertainty'] = _audit_offset_uncertainty(dm)
-    arrays['contaminationSensitivity'] = _audit_contamination_sensitivity(dm)
+    arrays['contaminationSensitivity'] = _audit_contamination_sensitivity(_pin_r0(dm))   # M999: ML audit stays on the released rule
     # M77 (2026-07-30): matched-population RF/FCE ledger. Replaces the retired
     # available-case "within 1%" ratio (a coverage-denominator artifact). RF and
     # FCE are strongly correlated per-drive but RF is systematically ~7-8%
