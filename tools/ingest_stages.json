@@ -353,6 +353,19 @@
    ]
   },
   {
+   "id": "fuel_weekly",
+   "title": "M986 weekly and monthly fuel consumption beside ambient temperature and thermal class -> fuelWeekly (additive; after fuel_analytics, reads its trips and weekly windows; reads raw/ only for the drives outside the trip set)",
+   "cmd": [
+    "python3",
+    "tools/fuel_weekly.py"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M986_preview.json"
+   ]
+  },
+  {
    "id": "fuel_analytics2",
    "title": "M339 fuel analytics v2 (FUEL-03 stationary vs moving fuel, FUEL-02 warm-up trajectory) -> fuelStates, fuelWarmup (additive; after fuel_analytics; not M299-reproducible)",
    "cmd": [

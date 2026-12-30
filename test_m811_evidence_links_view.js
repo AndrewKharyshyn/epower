@@ -41,6 +41,8 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M845: Overview/Distribution/Charts/Highway-vs-City pins re-pinned after the engine On/Off definitions were unified on rpm > 400 (wording of the engine-start, ON-duration, By-speed, turbo and regeneration notes; analyses/M845_spec.md Rev 2).
 // M838 (D2): thermal pins re-pinned (heat-soak gap sensitivity recomputed on the 796-drive corpus, analyses/M837_spec.md D2); M837 (D1): thermal pins re-pinned (peak-convention disclosure on the 796-drive master, analyses/M837_spec.md D1); M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
+// M986: fuel pins re-pinned (new weekly fuel consumption section with season and ambient; analyses/M986_spec.md).
+// M986: fuel pins re-pinned (new weekly fuel consumption section with season and ambient; analyses/M986_spec.md).
 const PIN_OTHER = {
  "overview": {
   "all": "02fd1b0a56a8fb83a9efdc630002939bc3dc0f1e4a14e034fbd791f21dfc1e17",
@@ -57,11 +59,11 @@ const PIN_OTHER = {
   "compare": "78f5370fdfff5ba0bb41a0d133d1cf8a1e59faa682cf4ae13d47fa82961e8e4d"
  },
  "fuel": {
-  "all": "42db4e0e8c918d69f6389e3bd75a7ff5966ba65e0519c980525e28be333369e3",
-  "warm": "b1890255fcb2222877b30cccb01da8d1940a58fdab08431a494ac360dc5ae1ff",
-  "shoulder": "3b99fa1420f23c7c6da930862279950d5b339a163a26fcdbb89206736c6d0f51",
-  "cold": "5b457f97509d6afd7acf8cfebd441cb6124d6602d24c5aca83675b8e2b7dd6ac",
-  "compare": "a7e99bcc0253efddbfa5ba5eda6267d42809e348817133308783b81dd93ee81d"
+  "all": "22426f0f57362feb325f78cc25e11d9d0446e4a65631ea660e67582ea4aa004f",
+  "warm": "68294323eaecef89557488190a7b33590d36251cce8c4868970f152ea20b0b97",
+  "shoulder": "403c02759088291d8c5f50cc8d75ad957a3abce183191e20e256bc847bdbc4c0",
+  "cold": "f1cdbef7f893b2c081b2cffaee514d255414ff416abec05e3342fdd1083188cd",
+  "compare": "bbdbbbe6dd1d14093172a26c22d4bd79f8c4e331be090c13828eda8f7ac84e53"
  },
  "distribution": {
   "all": "cbf05bc91e17716eaa561129512233898df91606f5cf171b2841883429db74a7",
