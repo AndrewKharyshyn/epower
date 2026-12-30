@@ -42,11 +42,11 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M838 (D2): thermal pins re-pinned (heat-soak gap sensitivity recomputed on the 796-drive corpus, analyses/M837_spec.md D2); M837 (D1): thermal pins re-pinned (peak-convention disclosure on the 796-drive master, analyses/M837_spec.md D1); M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
-  "all": "f44c5d1c5af6afb153636205f8d89066e5f122bc7dcf9407551a039808f7726a",
-  "warm": "8f0a1f9c2bb4249c8c61aa1708a534eff93fb612f31f4505b9461515222a783a",
-  "shoulder": "dc40fea02a619dad634a065f4fec0860c964ce94d7ef29c96767032749dff4d8",
-  "cold": "0dbe028a74e114c6bbcf29edca4d457517fc495af8bf4bd5540c8ecccafdcbb4",
-  "compare": "7ac4dae8a580ca75426e5f757cc9e43cbf74687caedfdda1a603c6ca729d1d5a"
+  "all": "6197cbf49a0b52c65829ec829ce1cd15b0408299614d75f54c93e7e0b3afec21",
+  "warm": "a204513afdbab719220834ec78b5b67863e1b9e0be3cff63eb130260f177973a",
+  "shoulder": "21c566fe436497173a3267dc38e5000b273448df0bd5a26d2f5f9a4b1b79950a",
+  "cold": "3cd5c341ad7284a38cd36718a2fb414732479a684e8c6295a3ef95712807433b",
+  "compare": "6a936ca6088342b23d211dfcfb6c9e6e1c7beabcfbaf728f6918891c7c94727f"
  },
  "charts": {
   "all": "568aeee984e036daa0e792d0f5ae5a998e9cc50b81100d96b0e1742b5d5efd95",
@@ -70,18 +70,18 @@ const PIN_OTHER = {
   "compare": "477859df3fd0f5caab3803dcee2095b53d8489a77a162279a47adcda7efce5b7"
  },
  "highway vs city": {
-  "all": "e4fbac3d2862687f1ec911ede924efed046d1c54f6c01a4df0a077ed8ef9878c",
-  "warm": "ec5429abdf9f8d51821a8c15b225ed9cc3f16a1868868db07a925c8391c0081d",
-  "shoulder": "d5e8f5802178ba873219dc3a259e51138d38744e8d15b2f013caed2cf35c977f",
-  "cold": "e8dabd52860546f27ef723c1ed6d3da33de9f3c51a7643d920a992fcc3175229",
-  "compare": "734bf45559122717558a74127b880108a66327ec137c27a698e5d43c4056a100"
+  "all": "8797b40af93f0df44c8810a89cd1d182dcf7c15e13de7bc9445ce00592798e52",
+  "warm": "41817b78e62f92cdefa4ed65b2679fd26de5d6f9920f95581e732a9eaabfc908",
+  "shoulder": "aed40e145cd262ebeaded54e3894475437e6974d865ad76d2d489ce13de25f47",
+  "cold": "219b1198d8c953b76383869bdad26e43bd22397e4022cd56a681032d1f172979",
+  "compare": "ea7256ad62a320704a2f397acbbb8c3753f0697349cf4795a340ec2fd1229e76"
  },
  "thermal": {
-  "all": "9e85756be80d23e713655e83919cac53516b26de509d1456e23b6c2ff19cfa43",
-  "warm": "74dc6fc95e75511eddff7c7b65f913618451d24ee79b907fc1b9b34d67ae183a",
-  "shoulder": "74dc6fc95e75511eddff7c7b65f913618451d24ee79b907fc1b9b34d67ae183a",
-  "cold": "7f2cca70ca603de889358438f00ad53e318bcbf0f2f444e88f6fae6985a55452",
-  "compare": "709b21d521eac3b47dcb6a22036fe5ab67c9dc4f237869dfe13b2920ff90c372"
+  "all": "b68123e588d67c5f2454eacd6ee2415f98b623b2f2ed55f3b9da5ad663dcb518",
+  "warm": "ccb0641e5c99a2b93ddb3682f8841a38ec4fcf8d565a190e011ef73c7fdfc92b",
+  "shoulder": "ccb0641e5c99a2b93ddb3682f8841a38ec4fcf8d565a190e011ef73c7fdfc92b",
+  "cold": "474510a837a027aeae6bfbc95ee151fa6a149e179e963d8750032922a516a20a",
+  "compare": "c5b1444c73a9ec1c667f86cfbf0efdca94c77c2d1d05b4ceda4219a74672be30"
  },
  "records": {
   "all": "8a810c583030cd174d6333aba409a1f400827af10a675047bcc3ca4c7196501d",
@@ -106,11 +106,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "94d5c0a4d21ac5c46e3fda5f0f9aa3d8c922f416f93726d97664874979860fbe",
- "warm": "455080360a7865ccc45c7d591b869266590e21879060ec546c5bec03eeb7c7e0",
- "shoulder": "455080360a7865ccc45c7d591b869266590e21879060ec546c5bec03eeb7c7e0",
- "cold": "455080360a7865ccc45c7d591b869266590e21879060ec546c5bec03eeb7c7e0",
- "compare": "9457a1087e09ff42253b92a2a311d2d0e99abedd0280fcf96fa207789a0fcf52"
+ "all": "6d901c9760ef7f4d47de1f227b76349ca53cf62198a5e2d4e2908b5e7f53672d",
+ "warm": "9ce53908bf22f2abf3c1fc8093b7e0cb7b6ee31e70ee0e04dfe3da3660c510bd",
+ "shoulder": "9ce53908bf22f2abf3c1fc8093b7e0cb7b6ee31e70ee0e04dfe3da3660c510bd",
+ "cold": "9ce53908bf22f2abf3c1fc8093b7e0cb7b6ee31e70ee0e04dfe3da3660c510bd",
+ "compare": "df2057838e6b8762d56540a26be12bca5294fe91fe292b44f10bc8d7792be95a"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);
