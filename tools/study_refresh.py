@@ -122,7 +122,7 @@ def load():
 
 def save(A):
     with open(ARR, "w", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(A, ensure_ascii=False, indent=1) + "\n")
+        f.write(json.dumps(A, ensure_ascii=False, indent=1))          # the shipped format has no trailing newline (the post-step must stay a no-op)
 
 
 def run(script, *args):
