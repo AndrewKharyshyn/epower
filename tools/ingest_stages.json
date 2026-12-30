@@ -1968,7 +1968,7 @@
     "arrays:socBandsLinked"
    ]
   },
-  {"id": "study_refresh", "title": "M995: recompute socCeilingView and reverseInference under their unchanged rules (tools/study_refresh.py)", "cmd": ["python3", "tools/study_refresh.py"], "outputs": ["summary_arrays.json", "analyses/M847_soc_ceiling.json"]},
+  {"id": "study_refresh", "title": "M995/M996: recompute the ceiling, reverse-movement, engine-start hazard, rpm-window and step-resistance blocks under their unchanged rules (tools/study_refresh.py, about half an hour)", "cmd": ["python3", "tools/study_refresh.py"], "outputs": ["summary_arrays.json", "analyses/M847_soc_ceiling.json", "analyses/M701_feasibility.json", "analyses/M701_feasibility_perdrive.csv", "analyses/M701_study.json", "analyses/M701_sim.json", "analyses/M854_c3.json", "analyses/M702_feasibility.json", "analyses/M702_feasibility_events.csv", "analyses/M702_feasibility_perdrive.csv", "analyses/M702_study.json", "analyses/M702_sim.json", "analyses/M705_study.json"]},
   {
    "id": "carry_decimation_leaves",
    "title": "M908 (Director ruling analyses/M908_carry_director_ruling.json): the six payload-only decimationBracket leaves (exposureVector, fuelWarmup, fuelStates, powerDuration, engineStateMachineRule, powerPeakTemperature) that producer stages drop with their whole-block rebuild are carried byte-identical from the committed payload when absent (closed table; a builder value always wins), with a sibling decimationBracketStaleness marker and analyses/M908_carried_leaves.json; carried at its own pre-ingestion basis, not recomputed; estimates unchanged",

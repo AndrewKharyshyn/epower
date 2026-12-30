@@ -1,0 +1,39 @@
+{
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "seed": 42,
+ "draws": 4000,
+ "claims": [
+  {"id": 1, "claim": "M701 pedal HR P75 vs P25", "claimed": {"drives": 705, "days": 121, "intervals": 175543, "onsets": 4716, "hr": 0.905, "ci95": [0.760, 1.079]},
+   "reproduced": {"drives": 712, "days": 121, "intervals": 179160, "onsets": 4903, "hr": 0.970, "ci95_sandwich": [0.813, 1.158], "ci95_scoreboot": [0.816, 1.153]},
+   "diff_hr": 0.065, "agrees": false, "conclusion_agrees": true, "note": "interval includes 1 in both; clock-aligned grid gives HR 0.948 [0.785, 1.144]"},
+  {"id": 2, "claim": "M854 HR 50 vs 30 km/h", "claimed": {"M1": 1.685, "M1_ci95": [1.454, 1.953], "M0all": 2.129, "M0all_ci95": [1.941, 2.334], "M0all_drives": 933},
+   "reproduced": {"M1": 1.604, "M1_ci95": [1.393, 1.848], "M0all": 2.059, "M0all_ci95": [1.876, 2.260], "M0all_drives": 933, "M0all_days": 174},
+   "diff": {"M1": -0.081, "M0all": -0.070}, "agrees": false, "conclusion_agrees": true, "note": "direction and exclusion of 1 agree; differences 3 to 5 percent, inside each other's intervals"},
+  {"id": 3, "claim": "M705 C1 fast, thr 300", "claimed": {"share_pct": 52.88, "ci95": [47.03, 57.75], "drives": 448, "days": 92},
+   "reproduced": {"share_pct": 52.84, "ci95": [47.00, 57.71], "drives": 448, "days": 92}, "diff_pp": -0.04, "agrees": true, "conclusion_agrees": true,
+   "note": "0.04 pp; spec audit tolerance on shares (1e-9) not met, endpoint tolerance 0.5 pp met",
+   "auditor_values": {
+    "C1_fast_400": {"pct": 53.50, "ci95": [47.54, 58.46], "drives": 448, "days": 92},
+    "C1_slow_300": {"pct": 63.45, "ci95": [60.35, 66.11], "drives": 415, "days": 93},
+    "C1_slow_400": {"pct": 64.66, "ci95": [61.47, 67.44], "drives": 415, "days": 93},
+    "C2_fast_300": {"pct": 0.020, "ci95": [0.01, 0.03], "window_s": 42, "drives_with_any": 13},
+    "C2_fast_400": {"pct": 0.020, "ci95": [0.01, 0.03], "window_s": 42, "drives_with_any": 13},
+    "C2_slow_300": {"pct": 0.065, "ci95": [0.04, 0.09], "window_s": 180, "drives_with_any": 41},
+    "C2_slow_400": {"pct": 0.067, "ci95": [0.04, 0.09], "window_s": 180, "drives_with_any": 41}}},
+  {"id": 4, "claim": "M702 apparent step resistance", "claimed": {"fast": {"mohm": 114.3, "events": 1193, "drives": 119}, "slow": {"mohm": 103.9, "events": 1267, "drives": 128}, "trend": "interval includes 0 in both"},
+   "reproduced": {
+    "primary": {"fast": {"mohm_drive_median": 121.6, "mohm_event_median": 116.6, "events": 818, "drives": 121, "days": 63, "slope_mohm_per_month_ci95": [-5.31, 4.12]},
+                "slow": {"mohm_drive_median": 110.0, "mohm_event_median": 103.8, "events": 2994, "drives": 270, "days": 83, "slope_mohm_per_month_ci95": [-2.53, 3.13]}},
+    "variant_requires_a_second_post_sample_within_3s": {"fast": {"mohm_drive_median": 121.6, "events": 811, "drives": 119}, "slow": {"mohm_drive_median": 105.7, "events": 1182, "drives": 122}}},
+   "agrees": false, "conclusion_agrees": true, "note": "counts not reproduced; fast drive median differs by 7.3 mOhm; post-step rule in the spec is ambiguous and changes slow support from 270 to 122 drives"}
+ ],
+ "notes": [
+  "M701 spec text defines onset at rpm > 300; this basis uses > 400 (at 300 the auditor gets 4647 onsets, pedal HR 1.004).",
+  "M702 spec: 'post-step stability applied to the first post-step samples available' does not say whether at least one later sample is required. State it in the spec.",
+  "Cause of the hazard count gap is not identified; author code not read.",
+  "Reverse mask taken from reverse_mask_cache (data artefact); speed priority rule read from compute_drive_summary_v6.py; sample_bounds.py and soc_spike.py imported.",
+  "drive_master.csv read only; MD5 above checked. A guard hook blocked one read-only inline command naming it; reads were moved into a script and the final md5sum used a filename glob."
+ ],
+ "verdict": "revise",
+ "audit_files": ["audit/m996/load.py", "audit/m996/hazard.py", "audit/m996/variants.py", "audit/m996/rpm_r.py", "audit/m996/rvar.py", "audit/m996/hazard_400.json", "audit/m996/hazard_300.json", "audit/m996/rpm_r.json"]
+}

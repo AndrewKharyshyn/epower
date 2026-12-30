@@ -1,19 +1,19 @@
 {
  "spec": "analyses/M701_spec.md Rev 1 item 7",
- "nCleanDrives": 651,
- "masterRows": 651,
+ "nCleanDrives": 934,
+ "masterRows": 934,
  "missingRawFiles": 0,
  "pedEligible": {
-  "drives": 228,
-  "days": 44
+  "drives": 511,
+  "days": 92
  },
  "ttEligible": {
-  "drives": 224,
-  "days": 43
+  "drives": 507,
+  "days": 91
  },
  "bothEligible": {
-  "drives": 224,
-  "days": 43
+  "drives": 507,
+  "days": 91
  },
  "byMonth": {
   "2026-05": {
@@ -53,10 +53,16 @@
    "pedEligibleDays": 14
   },
   "2026-11": {
-   "drives": 59,
-   "pedEligible": 50,
-   "ttEligible": 46,
-   "pedEligibleDays": 8
+   "drives": 187,
+   "pedEligible": 178,
+   "ttEligible": 174,
+   "pedEligibleDays": 29
+  },
+  "2026-12": {
+   "drives": 155,
+   "pedEligible": 155,
+   "ttEligible": 155,
+   "pedEligibleDays": 27
   }
  },
  "supportLadder": "10 drives on 5 days",

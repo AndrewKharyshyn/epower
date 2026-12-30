@@ -19,12 +19,6 @@
    "basisNDrives": 796
   },
   {
-   "block": "engineStartHazard",
-   "kind": "stageNeeded",
-   "reason": "Recomputable; not yet an ingestion stage.",
-   "basisNDrives": 665
-  },
-  {
    "block": "exampleTraces",
    "kind": "frozen",
    "reason": "Example selection fixed at its recorded master; re-selecting would change which drives are shown, not update a figure.",
@@ -47,18 +41,6 @@
    "kind": "frozen",
    "reason": "Record of one historical provenance rebuild.",
    "basisNDrives": 489
-  },
-  {
-   "block": "oemCrossCheckC1",
-   "kind": "stageNeeded",
-   "reason": "Recomputable; not yet an ingestion stage.",
-   "basisNDrives": 665
-  },
-  {
-   "block": "oemCrossCheckC2",
-   "kind": "stageNeeded",
-   "reason": "Recomputable; not yet an ingestion stage.",
-   "basisNDrives": 665
   },
   {
    "block": "regenCaptureV2HStudy",
@@ -85,28 +67,10 @@
    "basisNDrives": 578
   },
   {
-   "block": "reverseInference",
-   "kind": "stageNeeded",
-   "reason": "Recomputable; not yet an ingestion stage (its validation still needs a reverse-movement ground-truth session).",
-   "basisNDrives": 665
-  },
-  {
    "block": "signalResolution",
    "kind": "snapshot",
    "reason": "Dated snapshot of the logged signal grids; a re-run is its own milestone.",
    "basisNDrives": 606
-  },
-  {
-   "block": "socCeilingView",
-   "kind": "stageNeeded",
-   "reason": "Recomputable from the logged data; not yet an ingestion stage.",
-   "basisNDrives": 878
-  },
-  {
-   "block": "stepResistance",
-   "kind": "stageNeeded",
-   "reason": "Recomputable; not yet an ingestion stage (its pre-registered simulation gate failed).",
-   "basisNDrives": 665
   },
   {
    "block": "vregAlignmentSensitivity",
