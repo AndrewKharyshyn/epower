@@ -12,13 +12,13 @@
   ]
  },
  "Q2": {
-  "ruling": "gtrClosure numbers on C1; the pre-registered verdict stays R0, carried unrescored from M983 (717 drives): nodeExcess 0.048 [0.0393, 0.0598], not closed; stored as a tagged sibling key and shown labelled R0; the C1 closedUnderRule is the same criterion on C1, a sensitivity",
+  "ruling": "gtrClosure numbers on C1; the pre-registered verdict stays R0, carried unrescored from the published block (716 drives / 124 days, master 9d43013775f03224b12ac0d00da2d116): nodeExcess 0.048 [0.0393, 0.0598], not closed; stored as a tagged sibling key and shown labelled R0; the C1 closedUnderRule is the same criterion on C1, a sensitivity",
   "pin": "the pin is R0: first reproduce it exactly under r0, then write a separate C1 pin with reason 'integration rule'; keep the R0 pin; do not widen the tolerance",
   "preAcknowledged": [
    "nodeExcess, excessWithoutDual, alphaStar outside the previous CI",
    "band escalations in per100km, interval lo/hi, alphaStar and fGen variants, infeasible count"
   ],
-  "preAckOnlyIf": "r0 reproduces the pin; 717 drives / 125 days / 6186.4 km; generator per100km unchanged; nodeExcess estimate within 0.048 to 0.08",
+  "preAckOnlyIf": "r0 reproduces the pin; 716 drives / 124 days / 6152.3 km estimated closure set, same 716 ids as the pin; generator per100km unchanged; nodeExcess estimate within 0.048 to 0.08",
   "comeBack": [
    "any boolean flip",
    "f_gen estimate outside [0.4718, 0.587] or its CI excluding 0.5",
@@ -26,7 +26,8 @@
    "nodeExcess outside 0.048 to 0.08",
    "fGenMix verdict change",
    "any other stop"
-  ]
+  ],
+  "correction": "follow-up 2026-12-31: 717/125/6186.4 came from the eligible-set counts; 20260723_173055.csv is eligible and has no closure row (cause not confirmed); any other new or missing id returns to the Director"
  },
  "Q3": {
   "ruling": "seasonal fits stay on R0; only Q1 (Ah/km slope) and what uses it depends on the rule; tag those R0; a C1 rerun is an optional labelled sensitivity"
