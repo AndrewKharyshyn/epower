@@ -387,6 +387,15 @@ def _raw_listing(d):
     return RI.raw_listing_identity(d)
 
 
+def _function_source(name):
+    """M991: the source of one function of this file (part of the cached build's key: how the builder is called)."""
+    import ast
+    with open(os.path.abspath(__file__), encoding="utf-8") as f:
+        text = f.read()
+    node = next(n for n in ast.parse(text).body if isinstance(n, ast.FunctionDef) and n.name == name)
+    return ast.get_source_segment(text, node)
+
+
 def step4_arrays(dm, raw_stage, recompute_m119v2):
     import compute_summary_arrays as csa
     import drive_raw_cache as drc
@@ -410,7 +419,8 @@ def step4_arrays(dm, raw_stage, recompute_m119v2):
     # M835 (R8): the pure build (about 45 of the 50 minutes of this stage) is cached by a key over the whole data state, the closure code hash, the environment and these arguments; the gates and carries below always run.
     # The cache machinery is output-transparent (a hit reproduces the computed tree and result byte for byte; tests/synthetic/test_core_subcheckpoint.py); it is a plain import so that this script keeps no dynamic import (that would widen the narrowed leaf_guard view, M829).
     import core_subcheckpoint as CSC
-    arrays, _info = CSC.run_cached(ROOT, "ingest_core", {"recompute_m119v2": bool(recompute_m119v2), "recompute_energy_mc": True, "newFileSha256": sorted(GATED_SHA.values()), "rawListing": _raw_listing(RUN.get("raw_dir")), "stagingEntries": sorted(os.listdir(raw_stage)) if os.path.isdir(raw_stage) else []}, build,
+    arrays, _info = CSC.run_cached(ROOT, "ingest_core", {"recompute_m119v2": bool(recompute_m119v2), "recompute_energy_mc": True, "newFileSha256": sorted(GATED_SHA.values()), "rawListing": _raw_listing(RUN.get("raw_dir")), "stagingEntries": sorted(os.listdir(raw_stage)) if os.path.isdir(raw_stage) else [],
+                                                  "caller": _function_source("step4_arrays"), "massMode": os.environ.get("XT_MASS_MODE")}, build, builder=("compute_summary_arrays.py", "tools/drive_raw_cache.py"),
                                     watch=prev, enabled=not os.environ.get("XT_INGEST_NO_SUBCHECKPOINT"))
     SUB_INFO.update(_info)
     arrays = CSC.canonical(arrays)      # M983: a fresh build keeps int dict keys; carry_lost_leaves would then add the previous string-key values beside them, and on load the stale ones win
@@ -422,7 +432,7 @@ def step4_arrays(dm, raw_stage, recompute_m119v2):
     EST_CHANGES[:] = estimator_gate_keep(prev, arrays, ACK["reason"], RUN["dir"])
     mark("estimator_gate")
     CARRIED[:] = carry_forward(arrays, prev)   # reported by main(); NOT stored in the arrays file
-    CARRIED_LEAVES[:] = carry_lost_leaves(arrays, prev, json.load(open(os.path.join(ROOT, "analyses", "leaf_guard_rules.json"), encoding="utf-8")))      # M651 (P-07)
+    CARRIED_LEAVES[:] = carry_lost_leaves(arrays, prev, [])      # M651 (P-07); M991: the declared loss rules are applied late (stage prune_carried), so a rule edit does not restart this stage
     return arrays
 
 

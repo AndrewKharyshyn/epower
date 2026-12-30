@@ -1980,6 +1980,19 @@
    ]
   },
   {
+   "id": "prune_carried",
+   "title": "M991: apply the declared loss rules (analyses/leaf_guard_rules.json) to the leaves ingest_core carried forward and no later stage touched",
+   "cmd": [
+    "python3",
+    "tools/prune_carried.py"
+   ],
+   "verified": false,
+   "implemented": true,
+   "outputs": [
+    "summary_arrays.json"
+   ]
+  },
+  {
    "id": "dependency_audit",
    "title": "M557: channel-dependency graph and independence audit of the evidence-ledger checks and the named negative controls (audit 2026-10-29 N08): computes the class of every claim (coding check only / circular / model adequacy / shared raw input / independent) from the hand-curated channel_dependency_graph.json and independence_claims.json, checks coverage against the evidence ledger and the payload key scan, reads each control's observed outcome from the payload and writes the additive payload block channelDependency (+ stamp); a wording conflict is reported and no validationStatus is changed; STOP on a coverage or schema miss; never edits the declarations; spec analyses/M557_spec.md Rev 2",
    "cmd": [
