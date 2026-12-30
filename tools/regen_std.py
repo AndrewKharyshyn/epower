@@ -108,7 +108,7 @@ def standardize(J, w, cs, counts, offset=False):
             if J[k]["classRule"]:
                 hi_pt.append(100.0 * ct / (kh + kut * G.MASS_LO / 1890.0))
                 lo_pt.append(100.0 * ct / (kh + kut * G.MASS_HI / 1890.0))
-            else:                                            # M988: energy at each drive's low and high mass
+            else:                                            # M990: energy at each drive's low and high mass
                 hi_pt.append(100.0 * ct / float(J[k]["Kl"][:, g].sum()))
                 lo_pt.append(100.0 * ct / float(J[k]["Kh"][:, g].sum()))
             num, den = counts @ c, counts @ ke

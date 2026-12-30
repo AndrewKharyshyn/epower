@@ -75,7 +75,7 @@ class Cohort:
         import compute_summary_arrays as C
         bounds = np.array([C._mass_bounds_for_drive(t, f) for t, f in zip(dm["drive_type"], dm["file"])], dtype=float)
         mass = bounds[:, 1]
-        self.class_rule = C._mass_mode_class()      # M988: per-drive estimated mass unless the control switch is set
+        self.class_rule = C._mass_mode_class()      # M990: per-drive estimated mass unless the control switch is set
         self.um = np.array([t in ("urban", "mixed") for t in dm["drive_type"]])[self.drive]
         self.mass = mass[self.drive]
         self.mass_lo, self.mass_hi = bounds[:, 0][self.drive], bounds[:, 2][self.drive]
@@ -150,7 +150,7 @@ class Cohort:
         return C, Co, Kt, Ku, Ns, Np, Zs, Sec, Pd
 
     def ke_bounds(self, mats, mask):
-        """Per-day KE sums at each drive's low and high mass (M988, spec 8.5)."""
+        """Per-day KE sums at each drive's low and high mass (M990, spec 8.5)."""
         m = (mask & self.est).astype(float) * self.w
         return tuple(self.Dm @ (R.KE_FACTOR * x[:, None] * mats["dv2"] * m[:, None]) for x in (self.mass_lo, self.mass_hi))
 
@@ -189,7 +189,7 @@ class Cohort:
                 status = "thin"
             kh = k - ku
             rng_ = [round(100.0 * c / (kh + ku * MASS_HI / 1890.0), 2), round(100.0 * c / (kh + ku * MASS_LO / 1890.0), 2)] if k > 0 else None
-            rule_rng = rng_                                     # M988 spec 8.4: decision rules keep the former 1860-1920 kg form
+            rule_rng = rng_                                     # M990 spec 8.4: decision rules keep the former 1860-1920 kg form
             if rng_ is not None and not self.class_rule:
                 rng_ = [round(100.0 * c / float(kh_tot[j]), 2), round(100.0 * c / float(kl_tot[j]), 2)]
             cell = {"n": n_s, "nPlateau": n_p, "nZeroCharge": int(round(Zs[:, j].sum())), "drives": drives, "days": days, "seconds": round(float(Sec[:, j].sum()), 1), "keKwh": round(k, 5), "chargeKwh": round(c, 5),

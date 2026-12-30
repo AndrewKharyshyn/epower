@@ -29,7 +29,7 @@ SPEC = "analyses/M442_spec.md"
 
 
 def rule_range(c):
-    """M988 spec 8.4: the rule half-widths keep the former 1860-1920 kg form (regen_v2_agg `_mrRule`)."""
+    """M990 spec 8.4: the rule half-widths keep the former 1860-1920 kg form (regen_v2_agg `_mrRule`)."""
     return c.get("_mrRule") or c["massRange"]
 
 

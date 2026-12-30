@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""M988 (spec analyses/M988_spec.md Rev 1): per-drive estimated car mass -> drive_mass.csv (tracked), the only source the pipeline reads for mass.
+"""M990 (spec analyses/M990_spec.md Rev 1): per-drive estimated car mass -> drive_mass.csv (tracked), the only source the pipeline reads for mass.
 
 mass = unladen car B + driver D + passengers from the cloud seat-belt pattern P + class luggage L, at low / central / high (a worst-case assumed-mass bracket, not an interval). Nothing here is measured.
 A drive without a belt pattern takes the class-group mean P frozen at the first build (drive_mass_meta.json). Existing rows are frozen: a later run only appends new master files and STOPS if an
@@ -111,7 +111,7 @@ def main(argv=None):
         if old is None:
             means = class_means([(types[f], patterns.get(f)) for f in files])
             with open(meta_path, "w", encoding="utf-8", newline="\n") as fh:
-                json.dump({"milestone": "M988", "spec": "analyses/M988_spec.md Rev 1", "unladenKg": UNLADEN_KG, "driverKg": DRIVER_KG, "classMeanPassengersKg": means, "driversAtFirstBuild": len(files),
+                json.dump({"milestone": "M990", "spec": "analyses/M990_spec.md Rev 1", "unladenKg": UNLADEN_KG, "driverKg": DRIVER_KG, "classMeanPassengersKg": means, "driversAtFirstBuild": len(files),
                            "note": "estimated, never measured; the class means are frozen at this first build"}, fh, indent=1)
                 fh.write("\n")
         else:

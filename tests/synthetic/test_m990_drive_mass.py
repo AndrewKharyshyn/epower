@@ -1,4 +1,4 @@
-"""M988 known answers: per-drive mass from the belt pattern, class-mean fallback, frozen rows, range order and the stop on a row that left the master."""
+"""M990 known answers: per-drive mass from the belt pattern, class-mean fallback, frozen rows, range order and the stop on a row that left the master."""
 import os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -29,4 +29,4 @@ try:
     raise SystemExit("a row that left the master must stop")
 except D.Stop:
     pass
-print("test_m988_drive_mass OK")
+print("test_m990_drive_mass OK")

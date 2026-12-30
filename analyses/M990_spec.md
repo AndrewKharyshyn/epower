@@ -1,4 +1,4 @@
-# M988 spec: per-drive estimated car mass from cloud seat-belt data, replacing the class mass
+# M990 spec: per-drive estimated car mass from cloud seat-belt data, replacing the class mass
 
 Rev 0. Written before any tool is written or run. Author: main session (Sonnet). Number: M987 is taken by open PR 651.
 

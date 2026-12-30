@@ -38,7 +38,7 @@ Owner: "Do these steps in order, then stop": (1) CI tests and pins, (2) M119-v2 
 
 ### 0.00b Car mass per drive from cloud data (owner instruction 2026-12-29)
 Owner, verbatim: "I want you to use cloud data to define car mass per drive instead of the hardcoded assumed mass".
-- [IN PROGRESS 2026-12-30, M988, branch claude/next-milestone, local commits] Done: spec `analyses/M988_spec.md` (Rev 1 Director, Rev 2 owner luggage), `tools/drive_mass.py` + `drive_mass.csv`, wiring in `compute_summary_arrays.py` (XT_MASS_MODE=class is the control). Left: regen_v2_agg ranges (spec 8.4, 8.5); list every mass consumer (8.6); G1 control then recompute the affected blocks; ingestion stage; blind audit (G5); Director (G6); wording and language gate; CHANGELOG; PR.
+- [IN PROGRESS 2026-12-30, M990, branch claude/next-milestone, local commits] Done: spec `analyses/M990_spec.md` (Rev 1 Director, Rev 2 owner luggage), `tools/drive_mass.py` + `drive_mass.csv`, wiring in `compute_summary_arrays.py` (XT_MASS_MODE=class is the control). Left: regen_v2_agg ranges (spec 8.4, 8.5); list every mass consumer (8.6); G1 control then recompute the affected blocks; ingestion stage; blind audit (G5); Director (G6); wording and language gate; CHANGELOG; PR.
 - [OPEN] Own milestone (spec, blind audit, Director): start from `analyses/M753_spec.md` (owner seat weights, luggage by class) and `_mass_for_drive` in `compute_summary_arrays.py`; drives without belt data keep the class value; say estimated, never measured.
 
 ### 0.00a Every chart updates by default (owner instruction 2026-12-29, after the M983 merge)

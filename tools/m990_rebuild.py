@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""M988 (spec analyses/M988_spec.md): arrays-only rebuild for the per-drive mass, additive splice.
+"""M990 (spec analyses/M990_spec.md): arrays-only rebuild for the per-drive mass, additive splice.
 
 build --mode class|drive --out FILE : run build_summary_arrays on the current corpus with the former class masses (control) or the per-drive estimate; write the result outside the repository.
 splice CLASS DRIVE                  : the mass-dependent leaves are those that differ between the two builds. G1: the class build equals the published payload on every such leaf (else STOP);
-                                      those leaves of summary_arrays.json are set to the per-drive values, nothing else. Record: analyses/M988_splice.json."""
+                                      those leaves of summary_arrays.json are set to the per-drive values, nothing else. Record: analyses/M990_splice.json."""
 import copy, hashlib, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -78,10 +78,10 @@ def splice(class_file, drive_file):
             todo.append((p, get(cur, p), get(db, p)))
         except (KeyError, IndexError, TypeError):
             bad.append("/".join(map(str, p)) + " (absent)")
-    rec = {"milestone": "M988", "spec": "analyses/M988_spec.md", "massDependentLeaves": len(paths), "g1Failures": bad[:50], "g1FailureCount": len(bad),
+    rec = {"milestone": "M990", "spec": "analyses/M990_spec.md", "massDependentLeaves": len(paths), "g1Failures": bad[:50], "g1FailureCount": len(bad),
            "keys": sorted({str(p[0]) for p in paths}), "descentHeldMask": load(drive_file + ".mass.json").get("descentHeldMask"),
            "leaves": [{"path": "/".join(map(str, p)), "before": a, "after": b} for p, a, b in todo]}
-    with open(os.path.join(ROOT, "analyses", "M988_splice.json"), "w", encoding="utf-8", newline="\n") as f:
+    with open(os.path.join(ROOT, "analyses", "M990_splice.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(rec, f, indent=1, ensure_ascii=False)
     if bad:
         print("STOP G1: %d leaves of the class build differ from the published payload: %s" % (len(bad), bad[:12]))

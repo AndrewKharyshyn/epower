@@ -1,9 +1,9 @@
-"""M988 gates G2 / G3 (spec analyses/M988_spec.md): published payload (origin/main) against the rebuilt one. Writes analyses/M988_gates.json."""
+"""M990 gates G2 / G3 (spec analyses/M990_spec.md): published payload (origin/main) against the rebuilt one. Writes analyses/M990_gates.json."""
 import collections, json, subprocess, sys
 
 sys.path.insert(0, "tools")
 import mass_sensitivity as MS
-from m988_rebuild import diff
+from m990_rebuild import diff
 
 old = json.loads(subprocess.check_output(["git", "show", "origin/main:summary_arrays.json"]))
 new = json.load(open("summary_arrays.json", encoding="utf-8"))
@@ -24,9 +24,9 @@ rows = MS.compare_cells(old.get("regenDisplayV2"), new.get("regenDisplayV2"))
 sm = MS.summarise_cells(rows)
 out_ci = [{"path": r["path"], "before": r["pub"], "after": r["new"]} for r in rows if not r["inCi"]]
 over3 = [{"path": r["path"], "before": r["pub"], "after": r["new"]} for r in rows if abs(r["relChange"]) > 0.03]
-rec = {"milestone": "M988", "changedLeavesByKey": dict(by_key.most_common()), "supportChanges": support[:60], "supportChangeCount": len(support), "verdictLikeChanges": verdicts[:60],
+rec = {"milestone": "M990", "changedLeavesByKey": dict(by_key.most_common()), "supportChanges": support[:60], "supportChangeCount": len(support), "verdictLikeChanges": verdicts[:60],
        "regenDisplay": sm, "regenCellsOutsidePreviousInterval": out_ci, "regenCellsOver3pct": over3}
-json.dump(rec, open("analyses/M988_gates.json", "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False)
+json.dump(rec, open("analyses/M990_gates.json", "w", encoding="utf-8", newline="\n"), indent=1, ensure_ascii=False)
 for k in ("changedLeavesByKey", "supportChangeCount", "regenDisplay"):
     print(k, rec[k])
 print("support", support[:12])

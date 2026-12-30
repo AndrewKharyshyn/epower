@@ -755,6 +755,8 @@ RULES = [
          rx=r"pooled rows not weighted by drive or day no interval"),
     Rule("M857-linked-descriptive", "regex", "M857 (spec analyses/M857_spec.md Rev 3, section 10): the SoC continuity contrast across adjacent logged drives is descriptive, not a causal effect: never a carry over effect, 'caused by the previous drive', proven continuity, a true trigger SoC, corrected bands, or 'no difference' read across linked drives; use 'linked across adjacent logged drives', 'carrying drive', 'receiving drive', 'consistent with continuation of the SoC trajectory'",
          rx=r"\bcarry over effects?\b|\bcaused by the (?:previous|preceding) drive\b|\bproves?\b(?=.{0,60}\b(?:linked|continu\w+|boundar\w+))|\bproven (?:continuous|continuity)\b|\btrue (?:engine )?trigger soc\b|\bcorrected (?:soc )?bands?\b|\b(?:linked|continuing|continuity|boundary)\b.{0,60}\bno difference\b|\bno difference\b.{0,60}\b(?:linked|continuing|continuity|boundary)\b"),
+    Rule("M990-per-drive-mass", "regex", "M990/owner + Director: the mass is estimated per drive (owner-estimated car, driver and luggage; belt-state passengers); the former fixed class masses are not the current assumption; never measured, validated or corrected mass",
+         rx=r"\bclass conditional (?:curb mass|assumption per drive|point value)\b|\bassumed mass is a class conditional\b|\bkg highway mixed highway \d{4} kg urban mixed\b|\b(?:measured|validated|corrected) (?:vehicle |car |per drive )?mass\b"),
 ]
 
 _SCAN_CACHE = {}
