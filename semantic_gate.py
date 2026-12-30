@@ -768,8 +768,13 @@ ok("M415 exposureBasis present with its artifact stamp, basis rated5Ah and the D
    and all(k in _xb["labels"] for k in ("rated", "legacy", "scalesInversely", "thresholdScenario", "crate", "ledger"))
    and _xb["labels"]["rated"].startswith("rated capacity 5 Ah (Nissan Article-10), documentary") and "verified:false" in _xb["labels"]["legacy"])
 if _xb:
-    _sc415 = _pd415.read_csv("ah_throughput.csv")
+    _sc415r0 = _pd415.read_csv("ah_throughput.csv")   # the released-rule sidecar: cycleBySpeed (a 1 Hz-grid accumulator) depends on neither rule
+    _sc415 = _sc415r0
     _dm415 = _pd415.read_csv("drive_master.csv", low_memory=False)
+    if (A.get("throughputRule") or {}).get("rule") == "c1":   # M999 (M951): the gate follows the integration rule the payload declares, recomputed from the c1 sidecar
+        _sc415 = _pd415.read_csv("throughput_c1.csv", encoding="utf-8")
+        for _c415 in ("gross_discharge_kwh", "gross_charge_kwh", "gross_throughput_kwh", "gtc", "fce"):
+            _dm415[_c415] = _dm415[_c415].where(_dm415[_c415].isna(), _dm415["file"].map(_sc415.set_index("file")[_c415]))
     _thr, _dis = float(_sc415["ah_throughput"].sum()), float(_sc415["ah_discharge"].sum())
     ok("M415 headline GTC / FCE / standard EFC equal the independent recomputation from the Ah sidecar / 5.0 (meta, metricConvention)",
        abs(A["meta"]["gtcSum"] - _thr / 5.0) < 0.1 and abs(A["meta"]["fceSum"] - _thr / 10.0) < 0.1 and abs(A["metricConvention"]["gtc"] - _thr / 5.0) < 0.1 and abs(A["metricConvention"]["efcStandard"] - _dis / 5.0) < 0.1
@@ -796,7 +801,7 @@ if _xb:
     ok("A2 REQUIRED M415 C-rate map shows the rated C-rate label and no assumed-capacity wording is paired with the rated values (Charts All dump)",
        _xb["labels"]["crate"] in T.get("charts__all", "") and "C-rate scales with the unverified CAP_KWH" not in T.get("charts__all", ""))
     ok("M415 cycleBySpeed Ah accumulator is consistent with the kWh accumulator (same 1 Hz-grid definition: the zone Ah / sidecar Ah ratio equals the zone kWh / sidecar kWh ratio within 0.5 %)",
-       abs((sum(d["ah"] for d in A["cycleBySpeed"]) / float(_sc415["ah_throughput"].sum())) / (sum(d["kwh"] for d in A["cycleBySpeed"]) / float((_sc415["kwh_discharge"] + _sc415["kwh_charge"].abs()).sum())) - 1) < 0.005)
+       abs((sum(d["ah"] for d in A["cycleBySpeed"]) / float(_sc415r0["ah_throughput"].sum())) / (sum(d["kwh"] for d in A["cycleBySpeed"]) / float((_sc415r0["kwh_discharge"] + _sc415r0["kwh_charge"].abs()).sum())) - 1) < 0.005)
     ok("A2 REQUIRED M415 ledgerCrossCheck text is generated (sign and size of rainflow vs FCE follow the leaves; not a finding about the pack)",
        ("%.1f%% %s coulometric FCE" % (abs(A["ledgerCrossCheck"]["matchedAll"]["excessPct"]), "above" if A["ledgerCrossCheck"]["matchedAll"]["excessPct"] > 0 else "below")) in A["ledgerCrossCheck"]["note"]
        and "not a finding about the pack" in A["ledgerCrossCheck"]["note"])
@@ -1360,6 +1365,9 @@ _sccol4 = _dm4["sign_check"].fillna("missing").astype(str).value_counts().to_dic
 ok("A4 G3 dataCoverage.signCheck equals the master sign_check counts", (_sccol4.get("ok", 0), _sccol4.get("not_testable", 0), _sccol4.get("missing", 0)) == (_sc4["ok"], _sc4["notTestable"], _sc4["missing"]))
 _dq4 = A["energyUncertaintyMC"]["grossThroughputMC"]["dataQualityNote"]
 _mg4 = _dm4.set_index("file")["gross_throughput_kwh"]
+if (A.get("throughputRule") or {}).get("rule") == "c1":   # M999: the Monte Carlo nominal energy is on the c1 rule
+    import pandas as _pd999
+    _mg4 = _pd999.read_csv("throughput_c1.csv", encoding="utf-8").set_index("file")["gross_throughput_kwh"]
 ok("A4 G3 MC data-quality note: each listed contributor's nominal energy equals the master (a drive with non-zero energy is never described as zero)",
    all(abs(c["nominalKwh_1500ms"] - round(float(_mg4[c["file"]]), 4)) < 1e-9 for c in _dq4["topContributors"]))
 _g4 = A["generatorTractionRecon"]
