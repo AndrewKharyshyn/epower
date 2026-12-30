@@ -57,11 +57,12 @@ const PIN_OTHER = {
  "charts": "4946b18b7f8f893df74065d296c14defb7fbee2290c2b27045c46e410678f6ec",
  "fuel": "d5059bc507bb2308e60378139cdff9744e76f3e56a282937ce07c85b92b4e7b0",
  "highway vs city": "e3294a96e2b1a3ed491dcf435434f014393c6ed34d6696ba336558fb2e0e618a",
- "thermal": "06787b59b1b1fdb7f90fc3da8b9df198355513c6c68c31689abf1cbbfaef2506",
+ "thermal": "9b5471aaa63f059424adca6e73640a1fcbbee6f45e7bcff9387ade33df2114bc",
  "records": "57cb538ab3009550b55e89a3feb286bd02ac04dab0966d0a9c4ad7916d15fd6e",
  "health": "c8db62b089a7df8661370109ae04b003dacea714e9227d962b9b1aa38cedb36d",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
+// M998: the thermal pin was re-pinned after two pure insertions (BMS regeneration row, first-start regression caveat).
 const NAV = 'Data&methodsmethods?Methods&Glossary';
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8').replace(/\s+/g, '').replace(NAV, '');

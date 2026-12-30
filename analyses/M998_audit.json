@@ -1,0 +1,308 @@
+{
+ "id": "M998_audit",
+ "blind": true,
+ "master_md5": "9d43013775f03224b12ac0d00da2d116",
+ "inputs": [
+  "raw/*.csv BMS Input possible power",
+  "regen_cache/base/*.npz",
+  "drive_master.csv",
+  "drive_mass.csv"
+ ],
+ "mass": "per-drive estimated (drive_mass.csv, M990)",
+ "bootstrap_days": "days with intervals in era x stratum x SoC 55-66 (all pack-temperature bins)",
+ "info": {
+  "noChannel": 233,
+  "shortOnly": 0,
+  "bothUnits": 0,
+  "noCache": 0,
+  "eraDrives": {
+   "hp": 256,
+   "kW": 459
+  },
+  "emptyCache": 1
+ },
+ "cells": [
+  {
+   "era": "kW",
+   "stratum": "fast",
+   "state": "ON",
+   "n": 1321,
+   "plateau": 286,
+   "drives": 60,
+   "days": 37,
+   "est": 56.57,
+   "ci95": [
+    52.18,
+    60.17
+   ],
+   "ci_abs_dev_max": 0.003,
+   "ci95_cell_days_only": [
+    51.89,
+    60.1
+   ]
+  },
+  {
+   "era": "kW",
+   "stratum": "fast",
+   "state": "BELOW",
+   "n": 4301,
+   "plateau": 907,
+   "drives": 127,
+   "days": 55,
+   "est": 57.95,
+   "ci95": [
+    55.29,
+    60.3
+   ],
+   "ci_abs_dev_max": 0.003,
+   "ci95_cell_days_only": [
+    55.34,
+    60.43
+   ]
+  },
+  {
+   "era": "kW",
+   "stratum": "slow",
+   "state": "ON",
+   "n": 258,
+   "plateau": 78,
+   "drives": 14,
+   "days": 8,
+   "est": 41.22,
+   "ci95": [
+    36.14,
+    49.46
+   ],
+   "ci_abs_dev_max": 0.005,
+   "ci95_cell_days_only": [
+    36.25,
+    49.47
+   ]
+  },
+  {
+   "era": "kW",
+   "stratum": "slow",
+   "state": "BELOW",
+   "n": 581,
+   "plateau": 126,
+   "drives": 31,
+   "days": 18,
+   "est": 50.82,
+   "ci95": [
+    44.53,
+    56.12
+   ],
+   "ci_abs_dev_max": 0.005,
+   "ci95_cell_days_only": [
+    44.93,
+    56.28
+   ]
+  },
+  {
+   "era": "hp",
+   "stratum": "slow",
+   "state": "ON",
+   "n": 391,
+   "plateau": 59,
+   "drives": 33,
+   "days": 18,
+   "est": 56.13,
+   "ci95": [
+    49.88,
+    60.57
+   ],
+   "ci_abs_dev_max": 0.003,
+   "ci95_cell_days_only": [
+    50.07,
+    60.52
+   ]
+  },
+  {
+   "era": "hp",
+   "stratum": "slow",
+   "state": "BELOW",
+   "n": 479,
+   "plateau": 53,
+   "drives": 33,
+   "days": 14,
+   "est": 56.85,
+   "ci95": [
+    47.65,
+    65.76
+   ],
+   "ci_abs_dev_max": 0.003,
+   "ci95_cell_days_only": [
+    47.88,
+    65.66
+   ]
+  }
+ ],
+ "diagnostics": [
+  {
+   "era": "kW",
+   "stratum": "fast",
+   "state": "ON",
+   "ke_wtd_v_kmh": 27.1,
+   "ke_wtd_decel": 0.77,
+   "ke_wtd_soc": 58.25,
+   "ke_wtd_tpack": 18.0,
+   "top_day_ke_pct": 10.9,
+   "loo_day_range": [
+    55.24,
+    57.08
+   ],
+   "ke_share_v70": 0.0
+  },
+  {
+   "era": "kW",
+   "stratum": "fast",
+   "state": "BELOW",
+   "ke_wtd_v_kmh": 31.2,
+   "ke_wtd_decel": 0.76,
+   "ke_wtd_soc": 61.94,
+   "ke_wtd_tpack": 14.68,
+   "top_day_ke_pct": 5.6,
+   "loo_day_range": [
+    57.44,
+    58.31
+   ],
+   "ke_share_v70": 0.028
+  },
+  {
+   "era": "kW",
+   "stratum": "fast",
+   "days_on": 37,
+   "days_below": 55,
+   "days_shared": 36,
+   "boot_days": 66,
+   "none_n": 0,
+   "on_date": [
+    "2026-10-01",
+    "2026-12-24"
+   ],
+   "below_date": [
+    "2026-10-01",
+    "2026-12-28"
+   ]
+  },
+  {
+   "era": "kW",
+   "stratum": "slow",
+   "state": "ON",
+   "ke_wtd_v_kmh": 30.2,
+   "ke_wtd_decel": 0.62,
+   "ke_wtd_soc": 58.95,
+   "ke_wtd_tpack": 18.21,
+   "top_day_ke_pct": 22.1,
+   "loo_day_range": [
+    39.84,
+    43.3
+   ],
+   "ke_share_v70": 0.043
+  },
+  {
+   "era": "kW",
+   "stratum": "slow",
+   "state": "BELOW",
+   "ke_wtd_v_kmh": 35.3,
+   "ke_wtd_decel": 0.69,
+   "ke_wtd_soc": 62.42,
+   "ke_wtd_tpack": 14.96,
+   "top_day_ke_pct": 11.8,
+   "loo_day_range": [
+    49.68,
+    52.9
+   ],
+   "ke_share_v70": 0.072
+  },
+  {
+   "era": "kW",
+   "stratum": "slow",
+   "days_on": 8,
+   "days_below": 18,
+   "days_shared": 8,
+   "boot_days": 32,
+   "none_n": 0,
+   "on_date": [
+    "2026-10-16",
+    "2026-12-20"
+   ],
+   "below_date": [
+    "2026-10-01",
+    "2026-12-23"
+   ]
+  },
+  {
+   "era": "hp",
+   "stratum": "slow",
+   "state": "ON",
+   "ke_wtd_v_kmh": 24.1,
+   "ke_wtd_decel": 0.74,
+   "ke_wtd_soc": 58.23,
+   "ke_wtd_tpack": 18.16,
+   "top_day_ke_pct": 21.4,
+   "loo_day_range": [
+    54.04,
+    57.14
+   ],
+   "ke_share_v70": 0.0
+  },
+  {
+   "era": "hp",
+   "stratum": "slow",
+   "state": "BELOW",
+   "ke_wtd_v_kmh": 25.0,
+   "ke_wtd_decel": 0.75,
+   "ke_wtd_soc": 62.09,
+   "ke_wtd_tpack": 16.43,
+   "top_day_ke_pct": 22.7,
+   "loo_day_range": [
+    54.25,
+    59.53
+   ],
+   "ke_share_v70": 0.0
+  },
+  {
+   "era": "hp",
+   "stratum": "slow",
+   "days_on": 18,
+   "days_below": 14,
+   "days_shared": 13,
+   "boot_days": 26,
+   "none_n": 0,
+   "on_date": [
+    "2026-09-07",
+    "2026-09-30"
+   ],
+   "below_date": [
+    "2026-09-07",
+    "2026-09-30"
+   ]
+  }
+ ],
+ "class_mass_estimates": {
+  "kW_fast_ON": 57.2,
+  "kW_fast_BELOW": 58.77,
+  "kW_slow_ON": 41.66,
+  "kW_slow_BELOW": 51.23,
+  "hp_slow_ON": 56.64,
+  "hp_slow_BELOW": 57.15
+ },
+ "cells_both_supported": [
+  [
+   "hp",
+   "slow",
+   10
+  ],
+  [
+   "kW",
+   "fast",
+   10
+  ],
+  [
+   "kW",
+   "slow",
+   10
+  ]
+ ]
+}

@@ -1,0 +1,8 @@
+{"claim": "M848 cold R=1.047 C/10min [0.705,1.419], 43 seg, rose",
+"reproduced": {"n_segments": 43, "n_drives": 36, "n_days": 26, "seconds": 10824, "excluded_cold": 2, "estimate": 1.046, "ci95": [0.704, 1.417], "t1": 1.049, "loo": [0.935, 1.121], "first": [1.26, 0.801, 1.697, 36], "later": [-0.176, -0.773, 0.445, 7]},
+"agrees": true,
+"abs_diff": 0.001,
+"method_concerns": ["41 of 43 segments follow movement; earliest starts 138 s after first rpm sample, median 419 s; pack already rose a median 1.25 C before the segment: residual heat unseparated", "R falls with min duration: 1.05 (120 s), 0.96 (180 s), 0.59 (300 s, 11 seg)", "10 s end window leaves 0 cold segments: sensitivity not computable", "probes differ: 0.69 (T3) to 1.32 (T2)", "shoulder (5) and warm (6 seg) below floors", "not checked: author code, known-answer gate, detectable rate"],
+"language_concerns": ["say net pack-temperature change in selected mid-drive or later stationary engine-on segments; no source, no heater", "first segment is not a cold start; later (7) is exploratory, no contrast", "do not extrapolate the per-10-min scale"],
+"verdict": "accept",
+"audit_files": ["analyses/M848_audit.json"]}

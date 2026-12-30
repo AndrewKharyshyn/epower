@@ -1,0 +1,23 @@
+{
+ "milestone": "M848",
+ "decision": "accept",
+ "verdict": "rose (pre-registered rule met)",
+ "displayed": false,
+ "articleUse": false,
+ "needsOwnerSignoff": false,
+ "record": "In cold drives (ambient <= 5 C), net pack temperature rose during stationary engine-on segments of at least 120 s: 1.05 C per 10 min (95% CI 0.71 to 1.42; 43 segments, 36 drives, 26 days; summed change 16.6 C over 10,817 s); 41 of 43 segments followed movement, the rate was lower with longer minimum durations, and no heat source is identified.",
+ "deviations": [
+  "ambient is the driver-recorded ambientTable mean (spec: logged ambient column)",
+  "end values are plain means of native readings (Rev 2: time-weighted means)"
+ ],
+ "limits": [
+  "mean change per segment about 0.39 C, below the 1 C probe step",
+  "R 1.05 / 0.96 / 0.59 at minimum duration 120 / 180 / 300 s",
+  "no engine-off comparator; residual heat and cell self-heating unseparated",
+  "later segments (7): -0.18 [-0.77, 0.44], exploratory"
+ ],
+ "followUps": [
+  "rerun the frozen spec once on the winter corpus; reconsider display only if the >= 300 s set reaches the verdict floors",
+  "an engine-off comparator needs a new spec"
+ ]
+}

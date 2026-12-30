@@ -6412,6 +6412,33 @@ function BmsPowerMapView(){
   return (<div><div style={{display:"flex",gap:6,margin:"0 0 6px"}} data-bms-mode-switch="1">{bt("period","By logging period")}{bt("composite","All logs (composite, kW)")}</div>{mode==="composite"?<BmsCompositeView C={C}/>:<BmsPowerMapPeriodView/>}</div>);
 }
 // M683 (display of the M672 payload; Director check of the rendered text): between-drive logged share by month, bound to S.betweenDriveLogging only (no typed number). Descriptive; a gap is not measured unlogged driving.
+// M998 (spec analyses/M823_spec.md Rev 2; blind audit analyses/M998_audit.json; Director ruling analyses/M998_director_decision.json): regeneration by state of the BMS-reported possible input power.
+// Display of S.bmsRegenState only. One table per logger era and sampling group, never compared; no difference between the two states is computed.
+function BmsRegenStateView(){
+  const R=S.bmsRegenState;
+  if(!R||!R.eraStratum||!R.definitions) return null;
+  const thr=Number(R.definitions.thresholdKw.kW).toFixed(1), f1=(x)=>Number(x).toFixed(1);
+  const groups=[["hp|fast","Earlier logs, fast sampling"],["hp|slow","Earlier logs, slow sampling"],["kW|fast","Later logs, fast sampling"],["kW|slow","Later logs, slow sampling"]].filter(([k])=>R.eraStratum[k]);
+  const nNo=S.meta&&R.provenance?S.meta.totalDrives-R.provenance.nDrivesWithChannel:null;
+  return (<div data-bms-regenstate="1" style={{margin:"14px 0 8px",paddingTop:8,borderTop:"1px solid #e2e8f0"}}>
+    <div style={{fontSize:13,fontWeight:700,color:"#0f172a"}}>Regeneration by state of the BMS-reported possible input power: on the plateau or below it (exploratory; association only)</div>
+    <p style={{fontSize:12,color:"#334155",lineHeight:1.55,margin:"4px 0 8px"}}>Braking intervals are split by whether the BMS-reported possible input power (logged / app-calculated) had every held reading at or above {thr} kW (on the plateau) or had any held reading below it. Values are cadence-stratified native apparent KE recovery (estimated per-drive car mass) at SoC 55 to 66 %, with day-clustered 95 % intervals. The two groups still differ in SoC, pack temperature and speed inside the same band and bin, and nothing is adjusted. No difference is computed, and overlap or separation of the intervals is not a test of one. A reading below the plateau is not evidence that the battery imposed a limit. Not a temperature effect.</p>
+    {groups.map(([k,name])=>{ const G=R.eraStratum[k], pb=(G.partB&&G.partB.byTempBin)||{};
+      const bins=Object.keys(pb).filter(b=>pb[b]&&pb[b].bothSupported);
+      const share=G.coverage&&G.coverage.states&&G.coverage.states.BELOW?G.coverage.states.BELOW.keShare:null;
+      return (<div key={k} data-bms-regengroup={k} style={{marginBottom:10}}>
+        <div style={{fontSize:12,fontWeight:600,color:"#334155"}}>{name}</div>
+        {share!=null&&<div style={{fontSize:11,color:"#64748b"}}>Below-plateau share of braking kinetic-energy weight, all SoC and pack temperatures: {f1(100*share)} %</div>}
+        {!bins.length?<div style={{fontSize:11.5,color:"#475569"}}>No pack-temperature bin with both states supported.</div>:
+        <table style={{width:"100%",fontSize:11.5,borderCollapse:"collapse"}}>
+          <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>pack temperature</th><th>state</th><th>intervals / drives / days</th><th>apparent KE recovery, % [95 % interval]</th></tr></thead>
+          <tbody>{bins.flatMap(b=>[["ON","on the plateau"],["BELOW","below it"]].map(([st,lab])=>{ const c=pb[b][st];
+            return (<tr key={b+st} data-bms-regenrow={k+"|"+b+"|"+st} style={{borderTop:"1px solid #e2e8f0"}}><td>{b}</td><td>{lab}</td><td>{c.n} / {c.drives} / {c.days}</td><td>{f1(c.eff)} [{f1(c.ci95[0])}, {f1(c.ci95[1])}]{c.days<10&&<span style={{color:"#b45309"}}> (exploratory: {c.days} days, interval likely too narrow)</span>}</td></tr>); }))}</tbody>
+        </table>}
+      </div>); })}
+    <div style={{fontSize:11,color:"#64748b",lineHeight:1.55}}>Only bins where both states reach the support floor{R.definitions.supportFloor?` (${R.definitions.supportFloor.intervals} intervals, ${R.definitions.supportFloor.drives} drives, ${R.definitions.supportFloor.days} days)`:""} are shown; bins where one state reaches it are omitted too, so the view is selected by support. Rows from different logger eras or sampling groups are not comparable (the logger-cadence check B6 failed). The interval counts are the estimator population; the two states share each day-resample draw.{nNo!=null?` ${nNo} drives carry no possible-power channel and are not in this view.`:""}</div>
+  </div>);
+}
 // M779 (spec analyses/M779_spec.md Rev 3, Director rulings; display of S.bmsPowerMap, no typed number, no new computation): the BMS-reported possible input and output power per pack-temperature bin at SoC 55 to 66 %.
 // Ladder first (share of time at the logged maximum), then the below-maximum median and p5 (selected on the outcome). One logger era at a time, never contrasted. Exploratory, not an article figure.
 function BmsPowerMapPeriodView(){
@@ -6505,6 +6532,7 @@ function BmsPowerMapPeriodView(){
             {rd&&<div>{rd}</div>}
           </div>
         </div>); })}
+      <BmsRegenStateView/>
       <Notes title="How we calculated it, the cell map and the disclosures">
         <div style={{fontSize:12,color:"#334155",lineHeight:1.6}}>
           <div style={{marginBottom:8}}>All values are in kW. The earlier logs were recorded in horsepower and are converted to kW by the pipeline with the metric horsepower factor. The payload reports {eraKeys.map(e=>eraTiny(e).toLowerCase()+": "+pc(B.eras[e].input.gridShareOn0p05kW)).join(", ")} of the values on the {B.rules&&B.rules.quantisationKw} kW grid; the converted earlier values come from a different logging resolution, so a difference between the periods below the resolution of the earlier logs is not interpretable. In the payload texts below, "hp era" means the Earlier logs (recorded in horsepower, converted to kW) and "kW era" means the Later logs.</div>
@@ -15417,7 +15445,10 @@ export default function App() {
                 <em>{b.estimate < 0 ? "longer" : "shorter"}</em> wait before the next start. This is the opposite of the
                 working hypothesis going in, which was that a colder buffer would call the engine (ICE) sooner to replenish it.
                 It is reported as observed and not reframed to fit the hypothesis. The mechanism behind the reversed
-                direction is not identified.</>
+                direction is not identified. Read this coefficient with caution: the pairs mix the two
+                logger sampling cadences, the first-start time depends on how densely a drive is sampled, and
+                the sign of the coefficient is not stable when densely sampled drives are thinned to the
+                slower cadence.</>
               );})()}
             </div>
           <HeatSoakDeltaView/>

@@ -4,6 +4,12 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M998 (2026-12-30): BMS regeneration row, first-start regression caveat, sensor-set test and standstill pack temperature
+
+**Rationale.** Owner 2026-12-30: move forward the studies that can go now. (1) Thermal tab shows regeneration by state of the BMS-reported possible input power (S.bmsRegenState; blind audit analyses/M998_audit.json reproduced all three supported cells; Director analyses/M998_director_decision.json; eras stacked as separate tables, no difference drawn). Block re-spliced: labels and support floor only, estimates unchanged. (2) Caveat on the displayed first-start regression (mixed logger cadences, sample-density dependence, unstable sign under thinning). (3) M577 Rev 2 sensor-set test, terminal look: 1.24 mV [-1.14, 3.62], MDE80 3.27, not distinguishable from zero (not equivalence); ran at the M578 slow threshold 1.10 s (Rev 1 1.05 s gives 1.34 [-1.06, 3.75]); full-frame sensitivity 3.83 [2.21, 5.45] is not separable from a post-step time trend; record only. (4) M848 standstill pack temperature, record only, not displayed: in cold drives net pack temperature rose 1.05 C per 10 min (95 % CI 0.71 to 1.42; 43 segments, 36 drives, 26 days; summed change 16.6 C over 10,817 s); 41 of 43 segments followed movement, the rate was lower with longer minimum durations, no heat source identified. M848 deviations: ambient is the driver-recorded ambientTable mean, end values are plain means of the probe readings.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
 ## M997 (2026-12-30): To-do file tidied: finished 2026-12-29/30 steps closed
 
 **Rationale.** Owner instruction (chat 2026-12-30): tidy the to-do file. docs/open_items.md section 0.000 listed the M984, M985 and follow-up steps as open although they are merged; it now states what is finished and what remains (first real use of the automatic refresh, carried cloud blocks, the M495 held-out look, 13 hidden result blocks). The line on the four studies records M996. Documentation only: no code, payload, dashboard or number changed.

@@ -1,0 +1,19 @@
+{
+ "milestone": "M998",
+ "subject": "M577 Rev 2 class-B test, terminal look 1",
+ "decision": "accept",
+ "label": "not distinguishable from zero (not equivalence)",
+ "displayed": false,
+ "articleUse": false,
+ "needsOwnerSignoff": false,
+ "record": [
+  "1.24 mV [-1.14, 3.62], MDE80 3.27 mV; 269 drives, 60 days; class B 194 drives / 45 days, non-B 75 / 16",
+  "Deviation: run at the M578 slow threshold 1.10 s; Rev 1 says 1.05 s, which gives 1.34 [-1.06, 3.75], same label",
+  "Full-frame sensitivity 3.83 [2.21, 5.45] excludes zero (886 drives, 172 days); with an added post-step slope (auditor, post hoc) 1.21 [-1.71, 4.13]; reported, not a finding",
+  "Week-block CI [-3.05, 10.58]; VIF B 3.45; corr(B, months) 0.83",
+  "First look came far past the terminal floor; no interim look",
+  "Not in the result JSON: C/D coded 0, 2026-11-03 within-day contrast, cold model C, leave-one-week-out (auditor: -0.52 to 2.22)"
+ ],
+ "language": "associated with, conditional on the stated covariates; header-derived, post hoc class; no PID-set effect and no cadence effect is claimed",
+ "m949Note": "M949's cold reference (from 2026-11-01) nearly coincides with class B (from 2026-11-03); at scoring report class per reference and spring set; no M949 rule changes"
+}

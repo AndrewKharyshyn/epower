@@ -1,7 +1,7 @@
 """M825 (analyses/M823_spec.md Rev 2, Phase 1): known-answer tests of tools/m825_bms_regen_state.py.
 (a) interval state ON / BELOW / NONE and the age rule; (b) reading the channel: (kW) preferred over (hp), (hp) x 0.73549875, time basis in seconds from the first sample, the (Short) variant unused, no channel;
 (c) the plateau census; (d) per-interval states over stacked tables; (e) the payload block reproduces the Phase 0 record while the master is unchanged and holds no on-minus-below difference;
-(f) the extractor hash is stable; (g) the block is not rendered (display held)."""
+(f) the extractor hash is stable; (g) the page renders the block without any difference (M998)."""
 import json, os, re, sys, tempfile
 import numpy as np
 
@@ -69,6 +69,6 @@ ok("(e) the two supported-cell rule is evaluated from counts: decision text pres
 h1, h2 = M._extractor_hash(), M._extractor_hash()
 ok("(f) the extractor hash is stable across calls", h1 == h2 and len(h1) == 16)
 jsx = open("xtrail_summary.jsx", encoding="utf-8").read()
-ok("(g) display held: the page does not read S.bmsRegenState", "bmsRegenState" not in jsx)
+ok("(g) the page reads S.bmsRegenState (M998) and shows only bins with both states supported", "S.bmsRegenState" in jsx and "pb[b].bothSupported" in jsx)
 print("test_m825_bms_regen_state: " + ("FAILED %d" % len(fails) if fails else "OK"))
 sys.exit(1 if fails else 0)

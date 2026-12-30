@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """M825 (analyses/M823_spec.md Rev 2, Phase 1; stage MF merged with Wave E): the apparent KE recovery of braking intervals ON versus BELOW the BMS-reported input-power plateau.
 
-Additive top-level payload block `bmsRegenState` (+ artifact stamp). NOT DISPLAYED (display held until the next ingestion has been audited). Association only, no on-minus-below difference anywhere.
+Additive top-level payload block `bmsRegenState` (+ artifact stamp). Displayed on the Thermal tab since M998 (analyses/M998_director_decision.json). Association only, no on-minus-below difference anywhere.
 Per-drive sidecar cache `bms_regen_cache/` keyed by the raw-file SHA-256 and the extractor closure hash holds the channel samples (era, seconds on the v2 cache time basis, kW values); the audited v2 cache
 (`regen_cache/`) is read-only and every v2 block stays byte-identical (the splice refuses otherwise). Estimates reuse tools/regen_v2_agg.Cohort (same ratio of sums, day-clustered bootstrap seed 42, 4000 draws,
 support floors n >= 200, >= 10 drives, >= 5 days); the ON and BELOW states of one era x stratum share the SAME day-resample draws (one Cohort per era x stratum).
@@ -216,9 +216,9 @@ def build_block(dm, T, files, chan, recon, md5, extractor_hash, script_sha):
         sens["age%ds" % int(age)] = {k: {"nBelow": int((kept & (era_i == k.split("|")[0]) & (cad_i == k.split("|")[1]) & (st2 == 1)).sum()), "nNone": int((kept & (era_i == k.split("|")[0]) & (cad_i == k.split("|")[1]) & (st2 == 2)).sum())} for k in block_es}
     st3 = interval_states(T, files, chan, {"kW": PART_A_FLAG_KW, "hp": PART_A_FLAG_KW}, AGE_S)
     sens["partAFlag%.2fkW" % PART_A_FLAG_KW] = {k: {"nBelow": int((kept & (era_i == k.split("|")[0]) & (cad_i == k.split("|")[1]) & (st3 == 1)).sum())} for k in block_es}
-    return {"spec": SPEC, "specVersion": SPEC_VERSION, "methodVersion": METHOD_VERSION, "display": "held (not rendered; an audit and a Director ruling on the rendered text follow the next ingestion)",
-            "label": "BMS-reported possible input power (logged / app-calculated by the Car Scanner ELM OBD2 app) and the cadence-stratified native apparent KE recovery (assumed mass) of braking intervals on versus below its logged plateau; association only, not a temperature effect, no limit claim",
-            "definitions": {"thresholdKw": THRESHOLD_KW, "thresholdBasis": "modal per-file plateau 63.75 kW minus one quantisation step 0.25 kW (analyses/M823_phase0.json)", "ageRuleS": AGE_S, "ageSensitivitiesS": list(AGE_SENS), "partAFlagKw": PART_A_FLAG_KW,
+    return {"spec": SPEC, "specVersion": SPEC_VERSION, "methodVersion": METHOD_VERSION, "display": "shown (Thermal tab; M998 blind audit and Director ruling; bins with both states supported only)",
+            "label": "BMS-reported possible input power (logged / app-calculated by the Car Scanner ELM OBD2 app) and the cadence-stratified native apparent KE recovery (estimated per-drive car mass) of braking intervals on versus below its logged plateau; association only, not a temperature effect, no limit claim",
+            "definitions": {"supportFloor": {"intervals": 200, "drives": 10, "days": 5}, "thresholdKw": THRESHOLD_KW, "thresholdBasis": "modal per-file plateau 63.75 kW minus one quantisation step 0.25 kW (analyses/M823_phase0.json)", "ageRuleS": AGE_S, "ageSensitivitiesS": list(AGE_SENS), "partAFlagKw": PART_A_FLAG_KW,
                             "state": "ON: every held sample at or above the threshold; BELOW: any held sample below it; NONE: no sample held within the age rule (excluded)", "stratum": "ev_rpm_dt_med_s < 1.0 s fast, otherwise slow",
                             "population": "all drives, non-trimmed v2 intervals (variant base); the on and below states are never contrasted or differenced", "keWeight": "sum of iv_dv2 (speed-squared change)"},
             "census": cen, "reconciliation": {"driveMasterRows": int(len(dm)), "byCategory": recon, "closes": bool(sum(recon.values()) == len(dm))},
@@ -237,7 +237,7 @@ def stamp(A, md5):
     for k in ("carriedForward", "recomputeMode", "corpusSizeAtRecompute"):
         st.pop(k, None)
     st.update(corpusHash=md5, generatedAt=now, computationStatus="computed", upstreamHashes={"driveMasterMd5": md5},
-              computationStatusNote="M825: derived by tools/m825_bms_regen_state.py from the raw possible-power channel, the v2 interval cache and drive_master.csv (spec analyses/M823_spec.md Rev 2); association only, display held")
+              computationStatusNote="M825: derived by tools/m825_bms_regen_state.py from the raw possible-power channel, the v2 interval cache and drive_master.csv (spec analyses/M823_spec.md Rev 2); association only")
     st["includedInReleaseAt"] = st["computedAt"] = st["generatedAt"]
     A["_artifactStamps"]["bmsRegenState"] = _sc.carry_declared(old, st)
 

@@ -1,19 +1,19 @@
 {
  "specRev2": "analyses/M577_spec_rev2.md",
  "specRev2Sha256": "38f512b42d4ad9c11a866fc838c310b9ce3e694c9894a810cb1b6cbc8e3c4167",
- "masterMd5": "1574a8156a36c6ea4ea1dfdaafc7cc72",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
  "payloadReadiness": {
   "indicator": "pidSetClass B, final consecutive run in time order",
-  "runDrives": 13,
-  "runDays": 3,
+  "runDrives": 329,
+  "runDays": 55,
   "floorDrives": 10,
   "floorDays": 5,
-  "status": "not identified (floors not met)"
+  "status": "testable under M577 Rev 2"
  },
  "inFrame": {
-  "classBDrives": 12,
-  "classBDays": 3,
-  "floorsMet": false
+  "classBDrives": 300,
+  "classBDays": 53,
+  "floorsMet": true
  },
  "dropped": {
   "earlyClassB": [],
@@ -22,6 +22,112 @@
    "20260531_200637.csv"
   ]
  },
- "status": "not identified (floors not met)",
- "note": "nothing computed or looked at"
+ "primary": {
+  "supportT": [
+   9.7,
+   37.7
+  ],
+  "nPrimary": 269,
+  "classBDrives": 194,
+  "classBDays": 45,
+  "nonBDrives": 75,
+  "nonBDays": 16
+ },
+ "modelPrimary": {
+  "est": 1.2424,
+  "se": 1.147,
+  "ci95": [
+   -1.0527,
+   3.5376
+  ],
+  "n": 269,
+  "days": 60,
+  "G": 60,
+  "dfSatterthwaite": 22.02,
+  "mde80": 3.2675,
+  "unitLeverageClusters": 0,
+  "ciSatterthwaite": [
+   -1.1362,
+   3.621
+  ],
+  "dfDependent": false,
+  "ciSat": [
+   -1.1362,
+   3.621
+  ],
+  "labelInterval": [
+   -1.1362,
+   3.621
+  ]
+ },
+ "vif": {
+  "B": 3.446,
+  "months": 3.46,
+  "corrBMonths": 0.835
+ },
+ "dayBootstrap": {
+  "ci95": [
+   -1.0487,
+   3.6489
+  ],
+  "draws": 4000,
+  "degenerate": 0,
+  "degenerateShare": 0.0,
+  "evaluable": true
+ },
+ "weekBlockBootstrap": {
+  "ci95": [
+   -3.0514,
+   10.5846
+  ],
+  "draws": 4000,
+  "degenerate": 0,
+  "degenerateShare": 0.0,
+  "evaluable": true
+ },
+ "weeksWithClassB": [
+  "2026-45",
+  "2026-46",
+  "2026-47",
+  "2026-48",
+  "2026-49",
+  "2026-50",
+  "2026-51",
+  "2026-52",
+  "2026-53"
+ ],
+ "sensitivityFullModelAplusB": {
+  "est": 3.8316,
+  "se": 0.8036,
+  "ci95": [
+   2.2452,
+   5.4179
+  ],
+  "n": 886,
+  "days": 172,
+  "G": 172,
+  "dfSatterthwaite": 44.1,
+  "mde80": 2.2644,
+  "unitLeverageClusters": 0,
+  "ciSatterthwaite": [
+   2.212,
+   5.4511
+  ],
+  "dfDependent": false
+ },
+ "interpretation": "associated with, conditional on the stated covariates; header-derived, post hoc class; no PID-set effect and no cadence effect is claimed",
+ "look": 1,
+ "status": "terminal evaluation",
+ "label": "not distinguishable from zero (not equivalence)",
+ "terminal": {
+  "look": 1,
+  "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+  "label": "not distinguishable from zero (not equivalence)",
+  "estimate": 1.2424,
+  "labelInterval": [
+   -1.1362,
+   3.621
+  ],
+  "specRev2Sha256": "38f512b42d4ad9c11a866fc838c310b9ce3e694c9894a810cb1b6cbc8e3c4167"
+ }
 }
