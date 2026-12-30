@@ -6140,7 +6140,8 @@ function traceExtent(data, keys, pad=0.06, floor=null){
 /*M795-MODEL-END*/
 // M986 (owner request 2026-12-30): second gridlines on the time axis and round value ticks.
 function traceTimeTicks(tmax){
-  const major=[5,10,15,20,30,60,120,300,600,900,1800].find(v=>v>=tmax/10)||3600, minor=major%3===0?major/3:major/5, out=[];
+  const steps=[5,10,15,20,30,60,120,300,600,900,1800,3600];
+  const major=steps.find(v=>v>=tmax/10)??steps[steps.length-1], minor=major%3===0?major/3:major/5, out=[];
   for(let v=0; v<=tmax+1e-9; v+=minor) out.push({v,major:Math.abs(v/major-Math.round(v/major))<1e-9});
   return out;
 }
