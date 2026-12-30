@@ -11,6 +11,9 @@ import numpy as np, pandas as pd
 
 ARR = os.path.join(ROOT, "summary_arrays.json")
 SIDECAR = os.path.join(ROOT, "heatsoak_pair_delta.csv")
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import cloud_registration as CR  # noqa: E402  (M994)
 CLASSES = os.path.join(ROOT, "analyses", "M751_heatsoak_pair_classes.csv")
 BINS = ((0, 1), (1, 3), (3, 6), (6, 12), (12, 24), (24, 1e9))
 SETS = ("A", "C", "B")
@@ -127,7 +130,7 @@ def build_rows():
             amb[fn] = m
     d = C._full_datetimes(dm).dropna(subset=["ts_full"]).sort_values("ts_full").reset_index(drop=True)
     pf = H.build_pairs(d, traj, amb)
-    gaps = pd.read_csv(os.path.join(ROOT, "analyses", "M985_cloud_gaps_948.csv"))   # M985: the gap table on the 948-drive corpus (the M751 tool pin; the M837 796-drive table analyses/M837_cloud_gaps_796.csv stays on disk)
+    gaps = pd.read_csv(os.path.join(ROOT, *CR.get("gapTable", "analyses/M985_cloud_gaps_948.csv").split("/")))   # M985: the gap table on the 948-drive corpus (the M751 tool pin; the M837 796-drive table analyses/M837_cloud_gaps_796.csv stays on disk)
     m, _ = H.join_classes_utc(pf, d, gaps)       # M904 (Rev 2 R1): the shared DST-aware join, so the set sizes stay coupled to heatSoakGapSensitivity.unloggedPairCounts (G2)
     sha = {}
 

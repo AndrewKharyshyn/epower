@@ -15,6 +15,12 @@ PINS = {
 }
 REGISTERED_MASTER = "9d43013775f03224b12ac0d00da2d116"   # M985: M739 and M776 re-run on the post-M983 master (948 drives)
 REGISTERED_DRIVES = 948
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import cloud_registration as CR  # noqa: E402  (M994)
+REGISTERED_MASTER, REGISTERED_DRIVES = CR.get("masterMd5", REGISTERED_MASTER), CR.get("drives", REGISTERED_DRIVES)
+PINS = CR.get("monthlyPins", PINS)
+A_DIR = os.path.join(ROOT, *CR.get("monthlyDir", "analyses/M985_cloud_monthly").split("/"))
 KEY = "cloudMonthlyCoverage"
 MONTH_FIELDS = ("month", "partial", "obdKm", "obdDrives", "obdDays", "cloudOutsideKm", "cloudOutsideSteps", "cloudOutsideDays",
                 "e2SensitivityMinKm", "e2SensitivityMaxKm", "e2SensitivityMinKmGap35Plus", "e2SensitivityMaxKmGap35Plus", "small",
