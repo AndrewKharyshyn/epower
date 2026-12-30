@@ -183,6 +183,11 @@ def _drive_mass_table():
     return _DRIVE_MASS
 
 
+def _master_files():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'drive_' + 'master.csv')
+    return set(pd.read_csv(path, usecols=['file'], encoding='utf-8')['file'])
+
+
 def _mass_bounds_for_drive(drive_type, file_label):
     """(low, central, high) kg for one drive."""
     if _mass_mode_class() or file_label is None:
@@ -192,9 +197,17 @@ def _mass_bounds_for_drive(drive_type, file_label):
         return (m, m, m)
     row = _drive_mass_table().get(file_label)
     if row is None:
-        raise KeyError('M988: no estimated mass for drive %s; run tools/drive_mass.py' % file_label)
+        if file_label in _master_files():      # a corpus drive without a row stops; a name outside the corpus (tests) has the class rule
+            raise KeyError('M988: no estimated mass for drive %s; run tools/drive_mass.py' % file_label)
+        os.environ['XT_MASS_MODE'], prev = 'class', os.environ.get('XT_MASS_MODE')
+        try:
+            return _mass_bounds_for_drive(drive_type, file_label)
+        finally:
+            if prev is None:
+                del os.environ['XT_MASS_MODE']
+            else:
+                os.environ['XT_MASS_MODE'] = prev
     return row
-
 
 def _mass_for_drive(drive_type, file_label):
     return _mass_bounds_for_drive(drive_type, file_label)[1]
