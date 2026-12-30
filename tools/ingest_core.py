@@ -397,6 +397,10 @@ def step4_arrays(dm, raw_stage, recompute_m119v2):
         with open(os.path.join(raw_stage, fn), "rb") as f:
             return f.read()
     drc.add_missing(list(dm["file"].astype(str)), raw_stage, verbose=False)
+    # M990: every master drive needs its estimated-mass row before the build (append-only; import a supplied cloud export first, a row once written is frozen)
+    import drive_mass
+    if drive_mass.main([]):
+        raise SystemExit("STOP drive_mass: the estimated-mass table could not be extended")
     def build():
         return csa.build_summary_arrays(
             dm, loader, with_raw=True, odometer_km=cfg.get("vehicle", {}).get("odometerKm"),

@@ -6316,21 +6316,17 @@
     "verified": false,
     "note": "NOT a Nissan rating and NOT an 80 % SOH criterion. Scenario parameter only."
    },
-   "MASS_BY_DRIVE_TYPE_KG": {
+   "MASS_PER_DRIVE_KG": {
     "value": {
-     "highway": 2000.0,
-     "mixed_highway": 2000.0,
-     "urban": 1890.0,
-     "mixed": 1890.0
+     "unladen": 1750.0,
+     "driver": 83.5,
+     "luggageHighway": 65.0,
+     "luggageUrban": 10.0
     },
-    "urbanMixedSensitivityRangeKg": [
-     1860.0,
-     1920.0
-    ],
     "unit": "kg",
-    "source": "assumed, per Andrii (2026-08-15); M164 (2026-08-22) point-value revision",
+    "source": "owner-estimated (2026-12-30); passengers from the MyNISSAN seat-belt states",
     "verified": false,
-    "note": "Class-conditional curb-mass assumption used in the two mass-scaled physics estimates (regen-capture KE loss; descent-energy-budget PE). Supersedes and replaces the retired flat-1950kg VEHICLE_MASS_KG entry (see CHANGELOG.md M124) -- that key has been removed from this live config per the M94 stale-key convention, not renamed in place. highway/mixed_highway drives are assumed 2000 kg; urban/mixed drives are assumed 1890 kg -- a single point value, the midpoint of a disclosed 1860-1920 kg sensitivity range (urbanMixedSensitivityRangeKg). M164 (audit sec.5) retired the prior M124 scheme, which assigned each urban/mixed drive deterministically to 1860 or 1920 kg via an md5 hash of its filename -- a fixed per-file coin flip presented as if it were a measurement, flagged as pseudo-random imputation and removed. Outputs that scale with this assumption now carry a closed-form uncertainty range derived from urbanMixedSensitivityRangeKg (regenByZone.effRangeMassUncertainty, regenCaptureMeasuredMassUncertainty, regenByTempMeasured.effRangeMassUncertainty, mountainPattern.descentBudget.captureFractionRangeMassUncertainty/toSaturationRangeMassUncertaintyM) rather than a single point derived from the retired coin flip. Ignores actual payload/occupants/grade; every regen-capture and descent-budget figure scales with the point value. No independent (e.g. weighbridge) verification."
+    "note": "Estimated per-drive mass = unladen car + driver + belt-state passengers + class luggage (highway and mixed_highway 65 kg, urban and mixed 10 kg). Drives without a belt pattern take the mean passenger weight of their class. Every regeneration and descent-budget figure scales with it; each carries a worst-case assumed-mass bracket from the per-drive low and high mass. The B6 and sign rules keep the former range form (1860-1920 kg). No weighbridge check."
    },
    "RF_DAMAGE_EXP": {
     "value": 2.0,

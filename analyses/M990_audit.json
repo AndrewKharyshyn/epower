@@ -1,0 +1,65 @@
+{
+ "claim": "M990 per-drive mass table, regenByZone 30-60 change, descent assumedMassKg",
+ "reproduced": {
+  "n_drives": 803,
+  "n_days": 173,
+  "estimate": 68.21,
+  "ci95": [
+   67.97,
+   68.46
+  ],
+  "note": "estimate = published class-mass 68.8 x own new/class ratio 0.99145 (interp 5 s grid); ci95 = 68.8 x day-bootstrap ratio CI [0.98771,0.99501] (seed 42, 4000), sampling only",
+  "mass_bracket": [
+   65.3,
+   70.39
+  ],
+  "own_level_new_vs_class": [
+   69.42,
+   70.02
+  ],
+  "own_n_seconds": 54105,
+  "mass_table": {
+   "drives": 948,
+   "belt": 791,
+   "class_mean": 157,
+   "means": {
+    "highway": 2008.6,
+    "mixed": 1915.5,
+    "mixed_highway": 1992.9,
+    "urban": 1911.0,
+    "unknown": 1897.8
+   },
+   "max_abs_per_drive_kg": 0.05
+  },
+  "descent": {
+   "published": 2005.8,
+   "highway_types_own_mean": 2004.6,
+   "own_rows": 1605,
+   "published_rows": 1555,
+   "exact_selection_reproduced": false
+  }
+ },
+ "agrees": true,
+ "abs_diff": 0.01,
+ "method_concerns": [
+  "Rear-right belt = child seat: it may stay latched with the seat empty (latched in most cloud rows), so P can be overstated by 8-27 kg; no occupancy check",
+  "157/948 drives (16.6 percent) use a class-mean P; unknown-class patterns number 1",
+  "Regen absolute level and second count depend on grid fill (own 58-74 percent, n 44k-62k); only the relative change and bracket were reproduced to 0.1 point",
+  "Descent row selection not reproduced (highway+mixed_highway only assumed, inferred from urbanMixedRowShare 0); n=1555 identical before/after although the 1 kW mask depends on mass: confirm the new-mass mask was applied (spec 8.3)",
+  "Luggage is class-assigned: highway-type mass differences are partly by construction",
+  "Implementation code not read (brief forbids); no code-level review"
+ ],
+ "language_concerns": [
+  "68.8 to 68.2 is a re-basing of assumed mass, not a regeneration finding",
+  "[65.3,70.4] must be labelled worst-case assumed-mass bracket, not interval/CI; it is much wider than the previous [68.1,69.5]"
+ ],
+ "verdict": "accept",
+ "audit_files": [
+  "audit/tmp/mass.py",
+  "audit/tmp/my_mass.csv",
+  "audit/tmp/regen.py",
+  "audit/tmp/regen_sum.py",
+  "audit/tmp/desc.py",
+  "analyses/M990_audit.json"
+ ]
+}

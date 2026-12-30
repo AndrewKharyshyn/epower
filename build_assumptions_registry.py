@@ -83,13 +83,12 @@ def build(cfg, arr):
         source=cp["SCENARIO_THRESHOLD_GTC"]["source"],
         usedBy=["scenario life projections", "k-exponent ladder"],
         sensitivity="Scenario parameter only; not a Nissan rating and not an 80 % SOH criterion. Projected years scale inversely with it.")
-    mk = cp["MASS_BY_DRIVE_TYPE_KG"]
-    add(id="mass_kg", symbol="MASS_BY_DRIVE_TYPE_KG", label="Class-conditional curb mass",
-        raw=mk["value"], value=f'highway/mixed-highway {_f(mk["value"]["highway"])} kg; urban/mixed {_f(mk["value"]["urban"])} kg',
+    mk = cp["MASS_PER_DRIVE_KG"]
+    add(id="mass_kg", symbol="MASS_PER_DRIVE_KG", label="Estimated per-drive car mass",
+        raw=mk["value"], value=f'{_f(mk["value"]["unladen"])} kg unladen car + driver + belt-state passengers + luggage ({_f(mk["value"]["luggageHighway"])} kg highway/mixed-highway, {_f(mk["value"]["luggageUrban"])} kg urban/mixed)',
         unit="kg", klass="assumed", verified=bool(mk["verified"]), source=mk["source"],
         usedBy=["regen-capture KE loss", "descent-energy budget"],
-        sensitivity="Mass-scaled physics estimates carry a closed-form range from the urban/mixed sensitivity span.",
-        band=mk["urbanMixedSensitivityRangeKg"])
+        sensitivity="Mass-scaled estimates carry a worst-case assumed-mass bracket from the per-drive low and high mass.")
     add(id="odometer_km", symbol="vehicle.odometerKm", label="Dash odometer reading",
         raw=veh["odometerKm"], value=f'{veh["odometerKm"]:,} km (as of {veh["odometerAsOf"]})', unit="km",
         klass="measured_external", verified=True,
