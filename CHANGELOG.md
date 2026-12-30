@@ -4,6 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M987 (2026-12-30): Chart readability: trace ticks, temperature-range colours and axis, heat-soak labels and held-out charts
+
+**Rationale.** Owner request: second gridlines and round value ticks on the example traces; ambient rows coloured by cohort under one column heading with the axis ending at the data; heat-soak value labels moved off the dots; held-out charts white, one per row, with separated labels. No payload value changed. The digit-masked tab-text pins touched by these charts are re-pinned.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Files.** `xtrail_summary.jsx`, `xtrail_dashboard.html`.
+
+
 ## M985 (2026-12-30): Cloud-derived and heat-soak blocks refreshed on 948 drives
 
 **Rationale.** Carried cloud and heat-soak blocks refreshed on the 948-drive master by the M909 recipe, rules unchanged (spec analyses/M985_spec.md; export of 2026-12-28, already imported at M983).

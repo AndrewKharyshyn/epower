@@ -1,3 +1,4 @@
+// M987: pins re-pinned (chart readability: trace ticks, temperature-range labels, heat-soak held-out charts); old pins reproduced from the origin/main build.
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
 // M981: pins re-pinned (wording: plainer text, unsupported claims withdrawn (analyses/M981_spec.md)); old pins reproduced from the origin/main build.
 // M980: pins re-pinned (SoC ceiling wording, Records 130+ note, rpm-unknown charge note (analyses/M980_spec.md)); old pins reproduced from the origin/main build.
@@ -42,11 +43,11 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M838 (D2): thermal pins re-pinned (heat-soak gap sensitivity recomputed on the 796-drive corpus, analyses/M837_spec.md D2); M837 (D1): thermal pins re-pinned (peak-convention disclosure on the 796-drive master, analyses/M837_spec.md D1); M822: the thermal pins were re-pinned after the Sensor-1 gap interval sentence (deliberate, analyses/M822_spec.md Rev 2); M819: the thermal and conclusions pins were re-pinned (two more evidence links, the bound Sensor-1 gap text); M818: the conclusions pins were re-pinned after the wording pass; M817: the thermal, records and conclusions pins were re-pinned after the pack-mean wording; M814: the overview pins were re-pinned after the Summary gained the buffer illustration; M813: the conclusions and distribution pins were re-pinned after the regime-persistence wording (spec section 7); M812: the overview pins were re-pinned after the Summary gained the fuel finding (deliberate, analyses/M812_spec.md section 9).
 const PIN_OTHER = {
  "overview": {
-  "all": "6197cbf49a0b52c65829ec829ce1cd15b0408299614d75f54c93e7e0b3afec21",
-  "warm": "a204513afdbab719220834ec78b5b67863e1b9e0be3cff63eb130260f177973a",
-  "shoulder": "21c566fe436497173a3267dc38e5000b273448df0bd5a26d2f5f9a4b1b79950a",
-  "cold": "3cd5c341ad7284a38cd36718a2fb414732479a684e8c6295a3ef95712807433b",
-  "compare": "6a936ca6088342b23d211dfcfb6c9e6e1c7beabcfbaf728f6918891c7c94727f"
+  "all": "02fd1b0a56a8fb83a9efdc630002939bc3dc0f1e4a14e034fbd791f21dfc1e17",
+  "warm": "124330435f0389846f2600aa6d0d8ec341bac8e69a4b9c7aae1142f0cd6c438c",
+  "shoulder": "530e425ad6553ea6b42e18b87e5d078752e57e8fae9a1463108a178518f15373",
+  "cold": "09ec8f85e00888343eaa85663d58aa0214607b4ba35ee9f37c30ed2a987a2a82",
+  "compare": "12ec37a1cd04a332542c510ac4e94bae7fb17006136e93f64c75100c2a3974ae"
  },
  "charts": {
   "all": "568aeee984e036daa0e792d0f5ae5a998e9cc50b81100d96b0e1742b5d5efd95",
@@ -63,25 +64,25 @@ const PIN_OTHER = {
   "compare": "a7e99bcc0253efddbfa5ba5eda6267d42809e348817133308783b81dd93ee81d"
  },
  "distribution": {
-  "all": "9e85c77af55d58d87f0e2848ca209ef58d96aa23cf4a4d544b684808b199b6cb",
+  "all": "cbf05bc91e17716eaa561129512233898df91606f5cf171b2841883429db74a7",
   "warm": "664cd7fae95707f7c0d98565e5aa9d8ab9fb2e1580215ebe7a6a2377724c568d",
   "shoulder": "3106c3394a4c9a88b7abff199d07e728807466f6507655056f5d39328d75d654",
   "cold": "cf0f23e715dc0401c38c74b6fd846ad967cc532f283903b7efaa10b64a59ddf9",
   "compare": "477859df3fd0f5caab3803dcee2095b53d8489a77a162279a47adcda7efce5b7"
  },
  "highway vs city": {
-  "all": "8797b40af93f0df44c8810a89cd1d182dcf7c15e13de7bc9445ce00592798e52",
-  "warm": "41817b78e62f92cdefa4ed65b2679fd26de5d6f9920f95581e732a9eaabfc908",
-  "shoulder": "aed40e145cd262ebeaded54e3894475437e6974d865ad76d2d489ce13de25f47",
-  "cold": "219b1198d8c953b76383869bdad26e43bd22397e4022cd56a681032d1f172979",
-  "compare": "ea7256ad62a320704a2f397acbbb8c3753f0697349cf4795a340ec2fd1229e76"
+  "all": "161345d28331fa3a19aa1156fe99fe39462655a32ef7c458b95da3a9e3278b05",
+  "warm": "761f94eaf48880761d9bccf5ebdb11cbedaa5943bfa96843e205369758ee6123",
+  "shoulder": "6b61c4977d287ec2c95b4f4543d2d19e52c25a2a42f1c9bf9bb50a4ddd8e5972",
+  "cold": "f4d8067423ac12680e243b1a42f03520f6ea70b1b18d443dc1caefa7628fb36c",
+  "compare": "a3568318eba9918d7ac15bebba613609cb5fdfac3390f25d497b135fd6143870"
  },
  "thermal": {
-  "all": "f5f032b670ad0eb9bc7bdf7b5b6d423692951eaa3a2d32e2227e18eb4904597e",
-  "warm": "5ec137e51cad67abc33381401855d851f6d6a61c6d0b958dd36e4fd60a977d42",
-  "shoulder": "5ec137e51cad67abc33381401855d851f6d6a61c6d0b958dd36e4fd60a977d42",
-  "cold": "20783b6f126d12ee90bff8fcb548d1b261d43c4d81bac9a9fe3a82f7279bee04",
-  "compare": "bb4ac7164f6abf8753cb9be0b17cf295a0e5b1e4f2acac4efc8878bf80c15d5b"
+  "all": "939a574164dfe01f00d6491dd3b7a515a2859bc9550d36b1b3c6acb330354c42",
+  "warm": "d5951299da777ff5f0a1049a7332802e9e27ab1dc70ce42b20c709b4d00bdf4c",
+  "shoulder": "d5951299da777ff5f0a1049a7332802e9e27ab1dc70ce42b20c709b4d00bdf4c",
+  "cold": "5aa6f2449430fe18f48d161890bf7d03cb3f9f6b9a8ff96e76f1f1fe6986a4c4",
+  "compare": "6e76dd761a9ac7c0f45c1622e389e1bdcc42eef1d6c9cea7f7bc1ab39db2c4ee"
  },
  "records": {
   "all": "8a810c583030cd174d6333aba409a1f400827af10a675047bcc3ca4c7196501d",
@@ -98,11 +99,11 @@ const PIN_OTHER = {
   "compare": "497aa69f92250d34bf3955a99763761e50ae049cb4f48f40d0dc2ad1421864d3"
  },
  "methods": {
-  "all": "28a7bccb823fa57d762c6e014d77203eeff014e9066ec60c6c154d1383b34f2e",
-  "warm": "dbc69adee15496f1e36fde2371a40bed75714c0c8ea1e41a611f7d362cea5bae",
-  "shoulder": "dbc69adee15496f1e36fde2371a40bed75714c0c8ea1e41a611f7d362cea5bae",
-  "cold": "dbc69adee15496f1e36fde2371a40bed75714c0c8ea1e41a611f7d362cea5bae",
-  "compare": "4de96f8b9b2f0477a02485a233e4a7c4be192ec783043e949d01d2f0021ae29c"
+  "all": "3fffaa3ed28200d13371d6249179d07a76a775e752d907088b20453b84b34603",
+  "warm": "e9ec0fd8d3fd6737a0189ca0aeb7105e6dc9c0617304d062be2490ab85eb1a2a",
+  "shoulder": "e9ec0fd8d3fd6737a0189ca0aeb7105e6dc9c0617304d062be2490ab85eb1a2a",
+  "cold": "e9ec0fd8d3fd6737a0189ca0aeb7105e6dc9c0617304d062be2490ab85eb1a2a",
+  "compare": "b787a45440ebf9e5fb17f5681c0a14d94c47ff763341db7c887fbe8dbd9008d7"
  }
 };
 const PIN_CONCL = {
