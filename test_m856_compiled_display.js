@@ -34,7 +34,7 @@ const BAD=/\bpooled\b|\bcorrected\b|more accurate|\btrue (level|value)\b|\brepre
       ok('compiled node: no forbidden wording',!!n&&!BAD.test(n.textContent),n&&n.textContent.match(BAD)+'');
       const held=R.cohorts.all.views[({temp:'temperature',efficiency:'speed',zone:'zones10'})[d.querySelector('[data-regen-v2="panel"]').getAttribute('data-regen-view')]].bySoc.allSoc.rows;
       const nh=Object.values(held).filter(r=>r.held&&!r.payloadOnly).length;
-      ok('held F2 cells render "not displayed pending review"',nh===0?!/pending review/.test(n.textContent):/not displayed pending review/.test(n.textContent),'held='+nh);
+      ok('held F2 cells render "held back"',nh===0?!/held back/.test(n.textContent):/held back/.test(n.textContent),'held='+nh);
       const bs=d.querySelector('button[data-regen-basis="standardized"]');
       if(bs){click(bs);await sleep(300);
         const vk=d.querySelector('[data-regen-v2="panel"]').getAttribute('data-regen-view');const vn=({temp:'temperature',efficiency:'speed'})[vk]||null;
@@ -78,7 +78,7 @@ const BAD=/\bpooled\b|\bcorrected\b|more accurate|\btrue (level|value)\b|\brepre
     ok('BMS composite contains no horsepower wording',!!n&&!/horse ?power|\bhp\b/i.test(n.textContent));
     ok('BMS composite: no forbidden wording',!!n&&!BAD.test(n.textContent));
     const bh=C.heldCells.filter(h=>!h.shown).length;
-    ok('BMS composite: shown F2 bins carry the fixed label; a held bin (if any) reads "not displayed pending review"',/supported only after combining the two cadences; neither cadence alone meets the support floor/.test(n.textContent)===(['input','output'].some(k=>Object.values((C[k]||{}).ladderSoc55to66||{}).some(c=>c.f2Shown&&!c.held)))&&(bh===0||/not displayed pending review/.test(n.textContent)));
+    ok('BMS composite: shown F2 bins carry the fixed label; a held bin (if any) reads "held back"',/supported only after combining the two cadences; neither cadence alone meets the support floor/.test(n.textContent)===(['input','output'].some(k=>Object.values((C[k]||{}).ladderSoc55to66||{}).some(c=>c.f2Shown&&!c.held)))&&(bh===0||/held back \(supported only after combining the two logging periods/.test(n.textContent)));
     const dj=Object.values(C.input.ladderSoc55to66).some(c=>c.flags&&(c.flags.F4||[]).indexOf('maxShareIntervalsDisjoint')>=0&&!c.held);
     ok('BMS composite: bins with disjoint maximum-share intervals say the share depends on the maximum definition',!dj||/depends on the maximum definition/.test(n.textContent));
     click(d.querySelector('[data-bms-mode="period"]'));await sleep(200);
@@ -95,7 +95,7 @@ const BAD=/\bpooled\b|\bcorrected\b|more accurate|\btrue (level|value)\b|\brepre
     click(d.querySelector('button[data-regen-stratum="compiled"]'));await sleep(250);
     if(!setSel(h.soc)){continue;}await sleep(300);
     const n=d.querySelector('[data-regen-compiled]');
-    ok('held cell '+h.key+': "not displayed pending review" rendered, value absent from the payload row',!!n&&/not displayed pending review/.test(n.textContent)&&!!d.querySelector('[data-regen-compiled-held]'),n&&n.textContent.slice(0,120));heldChecked++;
+    ok('held cell '+h.key+': "held back" rendered, value absent from the payload row',!!n&&/held back/.test(n.textContent)&&!!d.querySelector('[data-regen-compiled-held]'),n&&n.textContent.slice(0,120));heldChecked++;
   }
   ok('at least one held cell state was exercised (or the payload holds none)',heldChecked>0||R.heldCells.filter(x=>!x.shown).length===0);
   const f1v=Object.entries(R.cohorts.all.standardized).find(([v,x])=>x.standardizedDisplayed===false);

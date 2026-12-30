@@ -41,7 +41,7 @@ const eraName = e => eraShort(e) + ' (' + B.eras[e].input.dateFrom + ' to ' + B.
     ok(dir + ': below-maximum median dot labels equal the payload (in kW, bin order)', JSON.stringify(labs) === JSON.stringify(want));
     eras.forEach(e => { const X = B.eras[e][dir]; ok(dir + ' ' + e + ': payload monotone text quoted verbatim', pane.textContent.includes(X.monotone.maxShare) && pane.textContent.includes(X.monotone.belowMaxMedian)); });
     const bmRows = [...pane.querySelectorAll('[data-bms-belowmax] [data-forest-row]')];
-    shownCells.forEach(([e, b, c]) => { const ci = c.ci95 && c.ci95.belowMaxMedian; if (c.belowMaxMedian != null && ci && ci[0] === ci[1]) { const r = bmRows.find(x => x.textContent.includes(eraTiny(e) + ' · ' + plu(c.nDrives, 'drive')) && /degenerate interval/.test(x.textContent)); ok(dir + ' ' + e + ' ' + b + ': degenerate below-maximum interval printed as such', !!r); } });
+    shownCells.forEach(([e, b, c]) => { const ci = c.ci95 && c.ci95.belowMaxMedian; if (c.belowMaxMedian != null && ci && ci[0] === ci[1]) { const r = bmRows.find(x => x.textContent.includes(eraTiny(e) + ' · ' + plu(c.nDrives, 'drive')) && /no spread: low and high are equal/.test(x.textContent)); ok(dir + ' ' + e + ' ' + b + ': zero-width below-maximum interval printed as no spread', !!r); } });
     eras.forEach(e => {
       const X = B.eras[e][dir], L = X.ladderSoc55to66; const tab = host.querySelector('[data-bms-ladder="' + e + '|' + dir + '"]'); ok(dir + ' ' + e + ': ladder table present', !!tab); if (!tab) return;
       bins(L).forEach(b => { const c = L[b]; const tr = tab.querySelector('[data-bms-row="' + e + '|' + dir + '|' + b + '"]'); if (!tr || c.status === 'not shown') return;

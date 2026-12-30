@@ -1124,5 +1124,15 @@ def scan_compiled_leaks(A, dom_texts, min_len=30):
     caps = [s for s in set(compiled_payload_strings(A)) if len(s) >= min_len and M856_SCOPED.hits(s)]
     return [(k, c[:60]) for k, t in dom_texts.items() for c in caps if norm(c) in norm(t)]
 
+# Ledger id M988 (owner 2026-12-30): two BMS possible-power labels were unclear to the reader. A held bin reads "held back"; a zero-width bootstrap interval reads "no spread". The old wording is the rule; payload keys and values are unchanged.
+RULES.append(Rule("M988-held-label", "regex", "M988: the automatically held BMS composite bin is not waiting for a review",
+                  rx=r"pending review supported only after combining the two logging periods", scope=("dom", "jsx")))
+RULES.append(Rule("M988-no-spread-label", "regex", "M988: a zero-width interval is described as no spread, not as a degenerate interval",
+                  rx=r"\bdegenerate intervals?\b", scope=("dom", "jsx")))
+
+# Ledger id M989 (owner 2026-12-30): the held regeneration and composite cells wait for no review; every held label reads "held back". The old wording is the rule.
+RULES.append(Rule("M989-held-label", "regex", "M989: an automatically held cell is not waiting for a review",
+                  rx=r"\bnot displayed pending review\b"))
+
 RULES.append(Rule("M983-scenario-checks-failed", "regex", "M983 (Director): the typed sentence that both cold checks failed is stale (the month-blocked hold-out passes, and on this corpus the in-sample check does too); neither pass is credited",
                   rx=r"consistency check and the month blocked hold out failed"))

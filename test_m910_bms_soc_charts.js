@@ -1,6 +1,6 @@
 // test_m910_bms_soc_charts.js (M910, spec analyses/M910_spec.md): renders xtrail_dashboard.html in jsdom and checks, with known answers from the payload, that
 // (1) the BMS "All logs (composite, kW)" selection draws the four chart forms per direction from S.bmsPowerMapComposite ladder cells, a held bin is not drawn and reads
-//     "not displayed pending review", the composite is not the default and carries no horsepower wording;
+//     "held back" (M988), the composite is not the default and carries no horsepower wording;
 // (2) the SoC-ceiling section draws charts of S.socCeilingView cells and the SoC-episodes section draws charts of S.socEpisodes values (plotted values equal the payload).
 const fs=require('fs');const {JSDOM}=require('jsdom');
 if(typeof globalThis.MessageChannel==='undefined'){globalThis.MessageChannel=class{constructor(){this.port1={onmessage:null,postMessage:d=>setImmediate(()=>this.port1.onmessage&&this.port1.onmessage({data:d}))};this.port2={postMessage:d=>setImmediate(()=>this.port1.onmessage&&this.port1.onmessage({data:d}))}}}}
@@ -33,7 +33,7 @@ const num=(t)=>{const m=String(t).match(/-?\d+\.?\d*/);return m?Number(m[0]):NaN
       const key=({median:'median',share:'maxShare',belowmax:'belowMaxMedian','belowmax-p5':'belowMaxP5'})[k], sc=k==='share'?100:1, dp=k==='share'?1:(k==='median'?1:2);
       bins.forEach((b,i)=>{ const c=L[b], r=rows[i]; if(!r) return; const t=r.textContent;
         if(!c||c.status==='not shown') ok(`${dir}/${k}/${b}: not shown bin has no dot`,r.getAttribute('data-forest-row')==='none'&&!r.querySelector('circle'));
-        else if(isHeld(b)) ok(`${dir}/${k}/${b}: held bin not drawn, reads not displayed pending review`,r.getAttribute('data-forest-row')==='none'&&!r.querySelector('circle')&&/not displayed pending review/.test(t));
+        else if(isHeld(b)) ok(`${dir}/${k}/${b}: held bin not drawn, reads held back`,r.getAttribute('data-forest-row')==='none'&&!r.querySelector('circle')&&/held back: enough data only when both logging periods are combined/.test(t));
         else if(c[key]==null) ok(`${dir}/${k}/${b}: not estimable bin has no dot`,r.getAttribute('data-forest-row')==='none');
         else ok(`${dir}/${k}/${b}: plotted value equals the payload`,r.querySelector('circle')&&t.includes((c[key]*sc).toFixed(dp==='x'?1:(k==='belowmax'||k==='belowmax-p5'?2:1))));
       });

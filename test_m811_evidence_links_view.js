@@ -1,3 +1,6 @@
+// M989: pins re-pinned (weekly fuel value labels, held-back wording, white panels, RPM table header, larger charts); old pins reproduced from the origin/main build.
+// M988: pins re-pinned (cell-channel snapshot section removed, two BMS labels reworded); old pins reproduced from the M987 build.
+// M987: pins re-pinned (chart readability: trace ticks, temperature-range labels, heat-soak held-out charts); old pins reproduced from the origin/main build.
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
 // M981: pins re-pinned (wording: plainer text, unsupported claims withdrawn (analyses/M981_spec.md)); old pins reproduced from the origin/main build.
 // M980: pins re-pinned (SoC ceiling wording, Records 130+ note, rpm-unknown charge note (analyses/M980_spec.md)); old pins reproduced from the origin/main build.
@@ -44,11 +47,11 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M986: fuel pins re-pinned (new weekly fuel consumption section with season and ambient; analyses/M986_spec.md).
 const PIN_OTHER = {
  "overview": {
-  "all": "6197cbf49a0b52c65829ec829ce1cd15b0408299614d75f54c93e7e0b3afec21",
-  "warm": "a204513afdbab719220834ec78b5b67863e1b9e0be3cff63eb130260f177973a",
-  "shoulder": "21c566fe436497173a3267dc38e5000b273448df0bd5a26d2f5f9a4b1b79950a",
-  "cold": "3cd5c341ad7284a38cd36718a2fb414732479a684e8c6295a3ef95712807433b",
-  "compare": "6a936ca6088342b23d211dfcfb6c9e6e1c7beabcfbaf728f6918891c7c94727f"
+  "all": "02fd1b0a56a8fb83a9efdc630002939bc3dc0f1e4a14e034fbd791f21dfc1e17",
+  "warm": "124330435f0389846f2600aa6d0d8ec341bac8e69a4b9c7aae1142f0cd6c438c",
+  "shoulder": "530e425ad6553ea6b42e18b87e5d078752e57e8fae9a1463108a178518f15373",
+  "cold": "09ec8f85e00888343eaa85663d58aa0214607b4ba35ee9f37c30ed2a987a2a82",
+  "compare": "12ec37a1cd04a332542c510ac4e94bae7fb17006136e93f64c75100c2a3974ae"
  },
  "charts": {
   "all": "568aeee984e036daa0e792d0f5ae5a998e9cc50b81100d96b0e1742b5d5efd95",
@@ -58,32 +61,32 @@ const PIN_OTHER = {
   "compare": "78f5370fdfff5ba0bb41a0d133d1cf8a1e59faa682cf4ae13d47fa82961e8e4d"
  },
  "fuel": {
-  "all": "22426f0f57362feb325f78cc25e11d9d0446e4a65631ea660e67582ea4aa004f",
-  "warm": "68294323eaecef89557488190a7b33590d36251cce8c4868970f152ea20b0b97",
-  "shoulder": "403c02759088291d8c5f50cc8d75ad957a3abce183191e20e256bc847bdbc4c0",
-  "cold": "f1cdbef7f893b2c081b2cffaee514d255414ff416abec05e3342fdd1083188cd",
-  "compare": "bbdbbbe6dd1d14093172a26c22d4bd79f8c4e331be090c13828eda8f7ac84e53"
+  "all": "cf703af7f25028eb722a1cdcbc3d8fe0a4ce1fce7cfdc4a0fa83871feebcd6c1",
+  "warm": "828b7e737346f1d4bd0b0e37291a843faf50852a965b42dd246e9cfe94d03d63",
+  "shoulder": "0b6332dd9498f6e72a0586ba1e5cd9163248023531543e430f91478051dc4cd8",
+  "cold": "2c2f029b86775db241ec543bdcd2047ce57182300f5177e5a712c7b73cb6f6e3",
+  "compare": "77d0232ee0bb4a6735ac42d09af4cd37787bac0ede53d95315f1e5c3b42f368c"
  },
  "distribution": {
-  "all": "9e85c77af55d58d87f0e2848ca209ef58d96aa23cf4a4d544b684808b199b6cb",
-  "warm": "664cd7fae95707f7c0d98565e5aa9d8ab9fb2e1580215ebe7a6a2377724c568d",
-  "shoulder": "3106c3394a4c9a88b7abff199d07e728807466f6507655056f5d39328d75d654",
+  "all": "a2302b537dda61c345cd00c0f873c47f742d27f0387e18ec2e5262efee41f9dd",
+  "warm": "38556b66126c0c5ef303baf98f7dd15cc3f8a79a7d0b2909f0a1532adf19daf9",
+  "shoulder": "96409478663d6a399fd79df883639eea35858d09f256e659520430cc3557e7ed",
   "cold": "cf0f23e715dc0401c38c74b6fd846ad967cc532f283903b7efaa10b64a59ddf9",
   "compare": "477859df3fd0f5caab3803dcee2095b53d8489a77a162279a47adcda7efce5b7"
  },
  "highway vs city": {
-  "all": "8797b40af93f0df44c8810a89cd1d182dcf7c15e13de7bc9445ce00592798e52",
-  "warm": "41817b78e62f92cdefa4ed65b2679fd26de5d6f9920f95581e732a9eaabfc908",
-  "shoulder": "aed40e145cd262ebeaded54e3894475437e6974d865ad76d2d489ce13de25f47",
-  "cold": "219b1198d8c953b76383869bdad26e43bd22397e4022cd56a681032d1f172979",
-  "compare": "ea7256ad62a320704a2f397acbbb8c3753f0697349cf4795a340ec2fd1229e76"
+  "all": "475ccb748e08e34c89b48b11c33db834bccd4a40e6452ad30b5064c58d17f008",
+  "warm": "2c6f5235d3c621104867e7ba3cc9d4e5b2d8b0c96cae16a8fef8c8d7b1ddbb6b",
+  "shoulder": "a8ee7c393532a4d5e86b97ddd0255d4032e63c55ac289a2c09fe7d40cb1dcece",
+  "cold": "efe8ae0d60216923f5cf59c23d5e0fd4cc1456449c81ab67d5c2148d91e90747",
+  "compare": "5f21fa244f27412a722fe76eb0c59dcf2c8561b04b04dd2805cf291ea3c22291"
  },
  "thermal": {
-  "all": "f5f032b670ad0eb9bc7bdf7b5b6d423692951eaa3a2d32e2227e18eb4904597e",
-  "warm": "5ec137e51cad67abc33381401855d851f6d6a61c6d0b958dd36e4fd60a977d42",
-  "shoulder": "5ec137e51cad67abc33381401855d851f6d6a61c6d0b958dd36e4fd60a977d42",
-  "cold": "20783b6f126d12ee90bff8fcb548d1b261d43c4d81bac9a9fe3a82f7279bee04",
-  "compare": "bb4ac7164f6abf8753cb9be0b17cf295a0e5b1e4f2acac4efc8878bf80c15d5b"
+  "all": "a3316948b4e76076b1c6aec92ffc5bef92567903f6b52a236700d5016a918c58",
+  "warm": "94595f870edd066ad5225d4b8d735ea59428896545a91e0534e7ea9cbbd0147a",
+  "shoulder": "94595f870edd066ad5225d4b8d735ea59428896545a91e0534e7ea9cbbd0147a",
+  "cold": "619f5b237892570ef9eec586616730242fd5dc6b8beb91d4f81c201d8a468784",
+  "compare": "8defd8c5f0dc5d2bbbe9e498a8cd6f03fa9db4790bbac99c905287a4cee760f8"
  },
  "records": {
   "all": "8a810c583030cd174d6333aba409a1f400827af10a675047bcc3ca4c7196501d",
@@ -100,11 +103,11 @@ const PIN_OTHER = {
   "compare": "497aa69f92250d34bf3955a99763761e50ae049cb4f48f40d0dc2ad1421864d3"
  },
  "methods": {
-  "all": "28a7bccb823fa57d762c6e014d77203eeff014e9066ec60c6c154d1383b34f2e",
-  "warm": "dbc69adee15496f1e36fde2371a40bed75714c0c8ea1e41a611f7d362cea5bae",
-  "shoulder": "dbc69adee15496f1e36fde2371a40bed75714c0c8ea1e41a611f7d362cea5bae",
-  "cold": "dbc69adee15496f1e36fde2371a40bed75714c0c8ea1e41a611f7d362cea5bae",
-  "compare": "4de96f8b9b2f0477a02485a233e4a7c4be192ec783043e949d01d2f0021ae29c"
+  "all": "375abb6058b2e4f37122682987ed9e36239351af8f07247aa65f796db1d13235",
+  "warm": "52208c8306df23cf3077c00259a1d0220374275733073c993f6cbaea97431634",
+  "shoulder": "52208c8306df23cf3077c00259a1d0220374275733073c993f6cbaea97431634",
+  "cold": "52208c8306df23cf3077c00259a1d0220374275733073c993f6cbaea97431634",
+  "compare": "cd3c4aa13b3a2f6e93c1f0665b5d71a794c4ae70751fc54660d0d1d0b1017598"
  }
 };
 const PIN_CONCL = {
