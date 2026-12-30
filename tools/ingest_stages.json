@@ -1649,7 +1649,7 @@
   },
   {
    "id": "bms_regen_state",
-   "title": "M825 (spec analyses/M823_spec.md Rev 2, stage MF merged with Wave E): apparent KE recovery of braking intervals ON versus BELOW the BMS-reported input-power plateau, per era x polling stratum x pack-temperature bin at SoC 55 to 66 %; per-drive channel samples cached by the raw sha256 and the extractor closure hash (bms_regen_cache/); reads the v2 interval cache (regen_cache/, read-only); ON and BELOW share the day-resample draws; additive payload block bmsRegenState + stamp; NOT DISPLAYED (association only, no difference drawn); needs raw/",
+   "title": "M825 (spec analyses/M823_spec.md Rev 2, stage MF merged with Wave E): apparent KE recovery of braking intervals ON versus BELOW the BMS-reported input-power plateau, per era x polling stratum x pack-temperature bin at SoC 55 to 66 %; per-drive channel samples cached by the raw sha256 and the extractor closure hash (bms_regen_cache/); reads the v2 interval cache (regen_cache/, read-only); ON and BELOW share the day-resample draws; additive payload block bmsRegenState + stamp; shown on the Thermal tab since M998 (association only, no difference drawn); needs raw/",
    "cmd": [
     "python3",
     "tools/m825_bms_regen_state.py"

@@ -29,6 +29,7 @@
 // Run `node dump_tabs.js` first. Pins = digit-masked text of the M810 build (digits and number runs become #, so an ingestion that only changes numbers does not break it; any wording change does and must be repinned deliberately).
 const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
+// M998: the thermal pins were re-pinned after two pure insertions on the Thermal tab (BMS regeneration row, first-start regression caveat).
 const H = x => crypto.createHash('sha256').update(x).digest('hex');
 const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M917: the thermal pins were re-pinned after the hp-era cells of S.socCeilingView were corrected (analyses/M917_spec.md); the HEAD pins were reproduced exactly from the origin/main build first; the digit-masked text difference is one cell: hp shoulder 40-50 no longer has a degenerate interval (1.0 [1, 1]) and shows an interval.
@@ -85,11 +86,11 @@ const PIN_OTHER = {
   "compare": "5f21fa244f27412a722fe76eb0c59dcf2c8561b04b04dd2805cf291ea3c22291"
  },
  "thermal": {
-  "all": "aca1b21fd8cbe465a6cdd2fb54fcba65336de8f871acb7fcef5b0606ddd25f9a",
-  "warm": "f7c4635a94c0c6dbd7a896d0efc8a5ad5004ca632714bfb97053ffe5f412b56f",
-  "shoulder": "f7c4635a94c0c6dbd7a896d0efc8a5ad5004ca632714bfb97053ffe5f412b56f",
-  "cold": "849c1a203aa48d27b0d6995cf2eed0f9cf64bf82e6a631dbf000a1d692715cb4",
-  "compare": "265740879782288cdeb5471aa3c4889399b34572a6b7c4d7914ba804cbdedbb6"
+  "all": "a715b8681fcc86e69b72edd14619b00e21a2d1c098270e99acd13db721bc8ac9",
+  "warm": "b6dbd4815d664fc129d24491afb21eb04145719c3d99885344d3212b2d9da3a4",
+  "shoulder": "b6dbd4815d664fc129d24491afb21eb04145719c3d99885344d3212b2d9da3a4",
+  "cold": "5a2bf4bbfcf6bb60d85d72999e164a677d77215e648fce1f1e16ac66939c2ca0",
+  "compare": "8debe3384693eb9b143f4eae7634983edafa2583b0910bcb590f77b3726cd911"
  },
  "records": {
   "all": "baf3f14944575c5363ba4260fe902b60003e2dc6a7b0e163d1eb95df086eef52",

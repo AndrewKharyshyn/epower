@@ -6412,7 +6412,7 @@ function BmsPowerMapView(){
   return (<div><div style={{display:"flex",gap:6,margin:"0 0 6px"}} data-bms-mode-switch="1">{bt("period","By logging period")}{bt("composite","All logs (composite, kW)")}</div>{mode==="composite"?<BmsCompositeView C={C}/>:<BmsPowerMapPeriodView/>}</div>);
 }
 // M683 (display of the M672 payload; Director check of the rendered text): between-drive logged share by month, bound to S.betweenDriveLogging only (no typed number). Descriptive; a gap is not measured unlogged driving.
-// M997 (spec analyses/M823_spec.md Rev 2; blind audit analyses/M997_audit.json; Director ruling analyses/M997_director_decision.json): regeneration by state of the BMS-reported possible input power.
+// M998 (spec analyses/M823_spec.md Rev 2; blind audit analyses/M998_audit.json; Director ruling analyses/M998_director_decision.json): regeneration by state of the BMS-reported possible input power.
 // Display of S.bmsRegenState only. One table per logger era and sampling group, never compared; no difference between the two states is computed.
 function BmsRegenStateView(){
   const R=S.bmsRegenState;

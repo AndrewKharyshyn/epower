@@ -102020,15 +102020,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-30T11:40:08.435626+00:00",
+   "generatedAt": "2026-12-30T19:18:19.600620+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M825: derived by tools/m825_bms_regen_state.py from the raw possible-power channel, the v2 interval cache and drive_master.csv (spec analyses/M823_spec.md Rev 2); association only, display held",
-   "includedInReleaseAt": "2026-12-30T11:40:08.435626+00:00",
-   "computedAt": "2026-12-30T11:40:08.435626+00:00",
+   "computationStatusNote": "M825: derived by tools/m825_bms_regen_state.py from the raw possible-power channel, the v2 interval cache and drive_master.csv (spec analyses/M823_spec.md Rev 2); association only",
+   "includedInReleaseAt": "2026-12-30T19:18:19.600620+00:00",
+   "computedAt": "2026-12-30T19:18:19.600620+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -171350,9 +171350,14 @@
   "spec": "analyses/M823_spec.md",
   "specVersion": "Rev 2",
   "methodVersion": "M825-r1",
-  "display": "held (not rendered; an audit and a Director ruling on the rendered text follow the next ingestion)",
-  "label": "BMS-reported possible input power (logged / app-calculated by the Car Scanner ELM OBD2 app) and the cadence-stratified native apparent KE recovery (assumed mass) of braking intervals on versus below its logged plateau; association only, not a temperature effect, no limit claim",
+  "display": "shown (Thermal tab; M998 blind audit and Director ruling; bins with both states supported only)",
+  "label": "BMS-reported possible input power (logged / app-calculated by the Car Scanner ELM OBD2 app) and the cadence-stratified native apparent KE recovery (estimated per-drive car mass) of braking intervals on versus below its logged plateau; association only, not a temperature effect, no limit claim",
   "definitions": {
+   "supportFloor": {
+    "intervals": 200,
+    "drives": 10,
+    "days": 5
+   },
    "thresholdKw": {
     "kW": 63.5,
     "hp": 63.5
@@ -172187,7 +172192,7 @@
   "provenance": {
    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
    "extractorHash": "21ae05969782502f",
-   "scriptSha256": "ceb6d6e67d5595e99b96de416f1bf1de379263293c3a217585f6e6c10aa42b14",
+   "scriptSha256": "bf73bf1f00b2a75e43c144304174cb95364ca1b9d8ebb4297652e9cdb4192ed4",
    "nDrivesWithChannel": 715
   }
  },
