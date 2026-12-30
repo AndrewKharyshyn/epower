@@ -1,0 +1,43 @@
+{
+ "milestone": "M984",
+ "role": "analytical-auditor (blind, G5)",
+ "rounds": 2,
+ "round1": {
+  "agrees": false,
+  "reason": "eligibility rules not fully given (auditor required all five predictors)",
+  "startAtRisk": 597996,
+  "startEvents": 7938,
+  "stopAtRisk": 494535,
+  "stopEvents": 7729
+ },
+ "round2": {
+  "agrees": true,
+  "note": "rules given in words after the round-1 mismatch; author code unread",
+  "drives": 948,
+  "days": 178,
+  "startAtRisk": 615258,
+  "startEvents": 8067,
+  "stopAtRisk": 504240,
+  "stopEvents": 7867,
+  "pooledP50PackTempC": {
+   "start": 29.75,
+   "stop": 33.0
+  },
+  "allFivePredictorsPresent_auditorDefinitions": {
+   "start": [
+    597552,
+    7914
+   ],
+   "stop": [
+    494607,
+    7710
+   ],
+   "drives": 938,
+   "days": 175
+  }
+ },
+ "openPoints": [
+  "reported n is eligibility n; fitted (complete-case) n is smaller and must not be implied to be the same",
+  "paired day bootstrap of PR-AUC differences; fold-local knots; speed source confounded with date"
+ ]
+}

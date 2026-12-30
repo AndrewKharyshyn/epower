@@ -55403,7 +55403,7 @@
      }
     ],
     "referenceValue": 32.5,
-    "statement": "pack-temperature effect not established at this resolution",
+    "statement": "low level 7.5 C refused by the support gate (98 events, 100 required; 30 event days, 10 required); the registered low-high contrast was not tested; one level shown; the fixed 20 vs 28 C pair differs (D 0.52 [0.41, 0.65] log-hazard units, unsigned). Model-derived, associational; confounded with season, date and pack age",
     "needsDirector": false,
     "pairs": [
      {
@@ -56859,13 +56859,13 @@
   },
   "tempLadderMonitor": {
    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
-   "basisNDrives": 606,
+   "basisNDrives": 948,
    "currentNDrives": 948,
-   "newDrivesSinceBasis": 342,
-   "cacheSha256": "6aba9149ca11d41a71eb63261e409be4dedd518a934204dd68a23d3260b26a55",
-   "selectionCodeSha256": "43adc2c074b574d18f169a734408d0ac8ca26fae1c7cf06d630131c794d9d322",
+   "newDrivesSinceBasis": 0,
+   "cacheSha256": "828a4462f09db726491a3d4b271eafccb323746f92e3c465d70d1e27c389698b",
+   "selectionCodeSha256": "38bb32da7eceb4e489cd476a1245e9239e4d51073e79abccd9b8ef39aeaf84c9",
    "policy": "W2/W3 start a new spec; no silent refit. W1/W4 call for a refit decision. Model-derived monitoring statistics; the F03 label of the V2 block applies.",
-   "generated": "2026-12-29T10:40:59+00:00",
+   "generated": "2026-12-30T01:06:15+00:00",
    "f03ProvenanceFlag": {
     "basisFilesWithChangedRawSha256": [],
     "note": "reported separately; basis entries are frozen and never recomputed into drift"
@@ -56894,54 +56894,35 @@
      },
      "quantilesBasis": {
       "P5": {
-       "quantileValue": 17.75,
-       "snapped": 17.5,
-       "dayWeightedQuantileValue": 17.0,
-       "dayWeightedSnapped": 17.5
+       "quantileValue": 9.5,
+       "snapped": 10.0,
+       "dayWeightedQuantileValue": 5.0,
+       "dayWeightedSnapped": 5.0
       },
       "P50": {
-       "quantileValue": 32.25,
-       "snapped": 32.5,
-       "dayWeightedQuantileValue": 28.5,
-       "dayWeightedSnapped": 27.5
+       "quantileValue": 29.75,
+       "snapped": 30.0,
+       "dayWeightedQuantileValue": 23.75,
+       "dayWeightedSnapped": 25.0
       },
       "P95": {
-       "quantileValue": 41.25,
+       "quantileValue": 40.5,
        "snapped": 40.0,
-       "dayWeightedQuantileValue": 40.0,
+       "dayWeightedQuantileValue": 39.0,
        "dayWeightedSnapped": 40.0
       }
      },
-     "quantilesNew": {
-      "P5": {
-       "quantileValue": 3.5,
-       "snapped": 2.5,
-       "dayWeightedQuantileValue": 1.5,
-       "dayWeightedSnapped": 2.5
-      },
-      "P50": {
-       "quantileValue": 16.5,
-       "snapped": 17.5,
-       "dayWeightedQuantileValue": 13.0,
-       "dayWeightedSnapped": 12.5
-      },
-      "P95": {
-       "quantileValue": 37.0,
-       "snapped": 37.5,
-       "dayWeightedQuantileValue": 31.5,
-       "dayWeightedSnapped": 32.5
-      }
-     },
+     "quantilesNew": null,
      "carriedQuantileValues": {
-      "P5": 17.75,
-      "P50": 32.25,
-      "P95": 41.25
+      "P5": 9.5,
+      "P50": 29.75,
+      "P95": 40.5
      },
      "supportAtCarriedLevels": {
-      "32.5": {
-       "nEvents": 1677,
-       "nDays": 87,
-       "nAtRiskS": 127725,
+      "30": {
+       "nEvents": 1180,
+       "nDays": 98,
+       "nAtRiskS": 103791,
        "admissible": true
       }
      },
@@ -56950,17 +56931,17 @@
       45.75
      ],
      "fitBasisRangeC": [
-      9.0,
+      -6.25,
       45.75
      ],
      "fitBasisRangeArraysC": [
-      9.0,
+      -6.25,
       45.75
      ],
      "outsideFitRange": {
-      "nAtRiskS": 26600,
-      "nEvents": 185,
-      "nDays": 50
+      "nAtRiskS": 0,
+      "nEvents": 0,
+      "nDays": 0
      },
      "coldCandidates": [
       {
@@ -57058,21 +57039,10 @@
        "nAtRiskS": 82602,
        "admissible": true,
        "earlySupport": false,
-       "sharedEndpointC": null,
-       "nAtSharedEndpoint": null,
-       "boundaryDependent": false
-      },
-      {
-       "level": 27.5,
-       "nEvents": 989,
-       "nDays": 106,
-       "nAtRiskS": 89338,
-       "admissible": true,
-       "earlySupport": false,
-       "sharedEndpointC": 30.0,
+       "sharedEndpointC": 27.5,
        "nAtSharedEndpoint": {
-        "nAtRiskS": 5058,
-        "nEvents": 43
+        "nAtRiskS": 3564,
+        "nEvents": 46
        },
        "boundaryDependent": false
       }
@@ -57089,14 +57059,9 @@
       "boundaryDependent": false
      },
      "warnings": [
-      "W1 shift of the corpus pack-temperature distribution (start): P5 17.75 -> 9.5 C (>= one grid step); seasonal and confounded, a refit decision, not model invalidity",
-      "W1 shift of the corpus pack-temperature distribution (start): P50 32.25 -> 29.75 C (>= one grid step); seasonal and confounded, a refit decision, not model invalidity",
-      "W2 cold candidate (start): the 5 C band passes the support gate (115 events, 46 event days); a colder level needs a new spec, no silent refit",
-      "W3 range extension (start): observed -6.25-45.75 C vs fit-basis 9-45.75 C (>= one grid step); the fit has no data there: a new spec is needed"
+      "W2 cold candidate (start): the 5 C band passes the support gate (115 events, 46 event days); a colder level needs a new spec, no silent refit"
      ],
-     "information": [
-      "W3-info (start): the observed pack temperature -6.25-45.75 C extends beyond the fit-basis range 9-45.75 C (26600 at-risk s, 185 events, 50 days outside)"
-     ]
+     "information": []
     },
     "stop": {
      "quantilesPooled": {
@@ -57121,60 +57086,35 @@
      },
      "quantilesBasis": {
       "P5": {
-       "quantileValue": 18.25,
-       "snapped": 17.5,
-       "dayWeightedQuantileValue": 15.0,
-       "dayWeightedSnapped": 15.0
+       "quantileValue": 7.5,
+       "snapped": 7.5,
+       "dayWeightedQuantileValue": 5.0,
+       "dayWeightedSnapped": 5.0
       },
       "P50": {
-       "quantileValue": 34.75,
-       "snapped": 35.0,
-       "dayWeightedQuantileValue": 27.75,
-       "dayWeightedSnapped": 27.5
+       "quantileValue": 33.0,
+       "snapped": 32.5,
+       "dayWeightedQuantileValue": 22.5,
+       "dayWeightedSnapped": 22.5
       },
       "P95": {
-       "quantileValue": 41.75,
-       "snapped": 42.5,
-       "dayWeightedQuantileValue": 39.75,
+       "quantileValue": 41.25,
+       "snapped": 40.0,
+       "dayWeightedQuantileValue": 38.75,
        "dayWeightedSnapped": 40.0
       }
      },
-     "quantilesNew": {
-      "P5": {
-       "quantileValue": 2.5,
-       "snapped": 2.5,
-       "dayWeightedQuantileValue": 1.75,
-       "dayWeightedSnapped": 2.5
-      },
-      "P50": {
-       "quantileValue": 14.75,
-       "snapped": 15.0,
-       "dayWeightedQuantileValue": 11.5,
-       "dayWeightedSnapped": 12.5
-      },
-      "P95": {
-       "quantileValue": 37.25,
-       "snapped": 37.5,
-       "dayWeightedQuantileValue": 30.75,
-       "dayWeightedSnapped": 30.0
-      }
-     },
+     "quantilesNew": null,
      "carriedQuantileValues": {
-      "P5": 18.25,
-      "P50": 34.75,
-      "P95": 41.75
+      "P5": 7.5,
+      "P50": 33.0,
+      "P95": 41.25
      },
      "supportAtCarriedLevels": {
-      "17.5": {
-       "nEvents": 521,
-       "nDays": 105,
-       "nAtRiskS": 40890,
-       "admissible": true
-      },
-      "42.5": {
-       "nEvents": 1021,
-       "nDays": 19,
-       "nAtRiskS": 46695,
+      "32.5": {
+       "nEvents": 1688,
+       "nDays": 87,
+       "nAtRiskS": 108006,
        "admissible": true
       }
      },
@@ -57183,17 +57123,17 @@
       45.75
      ],
      "fitBasisRangeC": [
-      9.0,
+      -6.25,
       45.75
      ],
      "fitBasisRangeArraysC": [
-      9.0,
+      -6.25,
       45.75
      ],
      "outsideFitRange": {
-      "nAtRiskS": 31947,
-      "nEvents": 94,
-      "nDays": 49
+      "nAtRiskS": 0,
+      "nEvents": 0,
+      "nDays": 0
      },
      "coldCandidates": [
       {
@@ -57214,10 +57154,76 @@
        "nAtRiskS": 41755,
        "admissible": true,
        "earlySupport": false,
-       "sharedEndpointC": 15.0,
+       "sharedEndpointC": null,
+       "nAtSharedEndpoint": null,
+       "boundaryDependent": false
+      },
+      {
+       "level": 15.0,
+       "nEvents": 393,
+       "nDays": 82,
+       "nAtRiskS": 38190,
+       "admissible": true,
+       "earlySupport": false,
+       "sharedEndpointC": null,
+       "nAtSharedEndpoint": null,
+       "boundaryDependent": false
+      },
+      {
+       "level": 17.5,
+       "nEvents": 521,
+       "nDays": 105,
+       "nAtRiskS": 40890,
+       "admissible": true,
+       "earlySupport": false,
+       "sharedEndpointC": null,
+       "nAtSharedEndpoint": null,
+       "boundaryDependent": false
+      },
+      {
+       "level": 20.0,
+       "nEvents": 652,
+       "nDays": 118,
+       "nAtRiskS": 42986,
+       "admissible": true,
+       "earlySupport": false,
+       "sharedEndpointC": null,
+       "nAtSharedEndpoint": null,
+       "boundaryDependent": false
+      },
+      {
+       "level": 22.5,
+       "nEvents": 746,
+       "nDays": 124,
+       "nAtRiskS": 41904,
+       "admissible": true,
+       "earlySupport": false,
+       "sharedEndpointC": null,
+       "nAtSharedEndpoint": null,
+       "boundaryDependent": false
+      },
+      {
+       "level": 25.0,
+       "nEvents": 846,
+       "nDays": 118,
+       "nAtRiskS": 45597,
+       "admissible": true,
+       "earlySupport": false,
+       "sharedEndpointC": null,
+       "nAtSharedEndpoint": null,
+       "boundaryDependent": false
+      },
+      {
+       "level": 27.5,
+       "nEvents": 984,
+       "nDays": 108,
+       "nAtRiskS": 50656,
+       "admissible": true,
+       "earlySupport": false,
+       "sharedEndpointC": 30.0,
        "nAtSharedEndpoint": {
-        "nAtRiskS": 2173,
-        "nEvents": 26
+        "nAtRiskS": 2109,
+        "nEvents": 47
        },
        "boundaryDependent": false
       }
@@ -57234,40 +57240,21 @@
       "boundaryDependent": false
      },
      "warnings": [
-      "W1 shift of the corpus pack-temperature distribution (stop): P5 18.25 -> 7.5 C (>= one grid step); seasonal and confounded, a refit decision, not model invalidity",
-      "W2 cold candidate (stop): the 10 C band passes the support gate (195 events, 43 event days); a colder level needs a new spec, no silent refit",
-      "W3 range extension (stop): observed -6.25-45.75 C vs fit-basis 9-45.75 C (>= one grid step); the fit has no data there: a new spec is needed"
+      "W2 cold candidate (stop): the 10 C band passes the support gate (195 events, 43 event days); a colder level needs a new spec, no silent refit"
      ],
-     "information": [
-      "W3-info (stop): the observed pack temperature -6.25-45.75 C extends beyond the fit-basis range 9-45.75 C (31947 at-risk s, 94 events, 49 days outside)"
-     ]
+     "information": []
     }
    },
    "warningCodes": [
-    "W1:start:P5",
-    "W1:start:P50",
-    "W1:stop:P5",
     "W2:start:5",
-    "W2:stop:10",
-    "W3:start",
-    "W3:stop",
-    "W3i:start",
-    "W3i:stop"
+    "W2:stop:10"
    ],
-   "warningSetHash": "0872c5208eb05033dfbeee01d0e126e50c82315bd3c5872634d3b938bdd48903",
+   "warningSetHash": "2a8e5f5becdfd8052ee7337b4e71927fa3641f355e547bcd933f112bbb766303",
    "warnings": [
-    "W1 shift of the corpus pack-temperature distribution (start): P5 17.75 -> 9.5 C (>= one grid step); seasonal and confounded, a refit decision, not model invalidity",
-    "W1 shift of the corpus pack-temperature distribution (start): P50 32.25 -> 29.75 C (>= one grid step); seasonal and confounded, a refit decision, not model invalidity",
     "W2 cold candidate (start): the 5 C band passes the support gate (115 events, 46 event days); a colder level needs a new spec, no silent refit",
-    "W3 range extension (start): observed -6.25-45.75 C vs fit-basis 9-45.75 C (>= one grid step); the fit has no data there: a new spec is needed",
-    "W1 shift of the corpus pack-temperature distribution (stop): P5 18.25 -> 7.5 C (>= one grid step); seasonal and confounded, a refit decision, not model invalidity",
-    "W2 cold candidate (stop): the 10 C band passes the support gate (195 events, 43 event days); a colder level needs a new spec, no silent refit",
-    "W3 range extension (stop): observed -6.25-45.75 C vs fit-basis 9-45.75 C (>= one grid step); the fit has no data there: a new spec is needed"
+    "W2 cold candidate (stop): the 10 C band passes the support gate (195 events, 43 event days); a colder level needs a new spec, no silent refit"
    ],
-   "information": [
-    "W3-info (start): the observed pack temperature -6.25-45.75 C extends beyond the fit-basis range 9-45.75 C (26600 at-risk s, 185 events, 50 days outside)",
-    "W3-info (stop): the observed pack temperature -6.25-45.75 C extends beyond the fit-basis range 9-45.75 C (31947 at-risk s, 94 events, 49 days outside)"
-   ],
+   "information": [],
    "status": "warn-newspec"
   },
   "outOfTimeEvaluation": {
@@ -100305,7 +100292,7 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M468: refit fresh on the live corpus (recomputeMode=fresh, corpusSizeAtRecompute equals the stamp's drive count); generatedAt is the stamping pass | M320: surfaces re-levelled and tempLadder added (support-gated data-driven pack-temperature ladder; fitted model unchanged).",
+   "computationStatusNote": "M468: refit fresh on the live corpus (recomputeMode=fresh, corpusSizeAtRecompute equals the stamp's drive count); generatedAt is the stamping pass | M320: surfaces re-levelled and tempLadder added (support-gated data-driven pack-temperature ladder; fitted model unchanged). | M321: tempLadderMonitor added (report-only drift monitor for the M320 ladder; fit and ladder unchanged).",
    "includedInReleaseAt": "2026-12-29T19:01:44.814722+00:00",
    "inputBasis": {
     "nDrives": 948,

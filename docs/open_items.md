@@ -34,6 +34,8 @@ Owner: "Do these steps in order, then stop": (1) CI tests and pins, (2) M119-v2 
 - [OPEN] Step 4: push, PR, CI green incl. release-gate, merge commit, tag, restart the branch from main. Final report first line: logger cadence; then dissipation flags; the Cold-label Director deviation (owner may reverse); M495 held-out thresholds met, look not run; power-fade and cell-spread sensitivity changes; carried blocks.
 - [OPEN] After the merge, in the order proposed to the owner: (a) weekly fuel chart: tell the session that built it (branch `claude/m986-fuel-weekly`, its own worktree) that M983 is on main; (b) car mass per drive from cloud belt data, 0.00b below; (c) rerun-cost steps, 0.00; (d) every chart updates by default, 0.00a.
 
+- [OPEN, from M984] A colder pack-temperature level (start 5 C, stop 10 C bands pass the support gate) needs its own spec; deferred, not discharged. Stop low level 7.5 C was refused at 98 events against 100; re-checked by the monitor at each ingestion.
+
 ### 0.00b Car mass per drive from cloud data (owner instruction 2026-12-29)
 Owner, verbatim: "I want you to use cloud data to define car mass per drive instead of the hardcoded assumed mass".
 - [OPEN] Own milestone (spec, blind audit, Director): start from `analyses/M753_spec.md` (owner seat weights, luggage by class) and `_mass_for_drive` in `compute_summary_arrays.py`; drives without belt data keep the class value; say estimated, never measured.

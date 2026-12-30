@@ -59,7 +59,18 @@ def annotate_block(block):
             if sel[k]["status"] != sel["primary"]["status"]:
                 notes.append(f"secondary cell {k}: {sel[k]['status']} (primary: {sel['primary']['status']}); reported as method disagreement")
     block["notes"] = notes
-    inter = sorted({b if a == "tpack" else a for a, b in m.INTERACTIONS if "tpack" in (a, b)})
+    # M984 (Director ruling): a refused P5 / P95 candidate means the registered low-high contrast never ran, so "not established" would be wrong
+    refused = [c for c in block["candidates"] if c["name"] in ("P5", "P95") and not c["admissible"]]
+    if block.get("statement") and refused:
+        parts = [f"{'low' if c['name'] == 'P5' else 'high'} level {g(c['value'])} C refused by the support gate ({c['nEvents']} events, {GATE_EVENTS} required; "
+                 f"{c['nDays']} event days, {GATE_DAYS} required)" for c in refused]
+        parts.append("the registered low-high contrast was not tested")
+        parts.append("one level shown" if len(block["levels"]) == 1 else f"{len(block['levels'])} levels shown")
+        if r2028 and r2028["primary"]["status"] == "distinct":
+            pp = r2028["primary"]
+            parts.append(f"the fixed {g(r2028['a'])} vs {g(r2028['b'])} C pair differs (D {pp['D']:.2f} [{pp['ci95Pct'][0]:.2f}, {pp['ci95Pct'][1]:.2f}] log-hazard units, unsigned)")
+        block["statement"] = "; ".join(parts) + ". Model-derived, associational; confounded with season, date and pack age"
+    inter =sorted({b if a == "tpack" else a for a, b in m.INTERACTIONS if "tpack" in (a, b)})
     block["uniformityNote"] = ("the fitted model has pack temperature interacting only with " + " and ".join(inter) +
                                " (no interaction with SoC or speed), so this uniformity is a model property, not an observation")
     block["config"] = {"uniformSpreadThreshold": UNIFORM_SPREAD, "step": STEP, "band": BAND, "gateEvents": GATE_EVENTS, "gateDays": GATE_DAYS,
