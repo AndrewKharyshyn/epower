@@ -52,6 +52,17 @@ BINS = [(0, 20, "0-20"), (20, 60, "20-60"), (60, 90, "60-90"),
         (90, 120, "90-120"), (120, 999, "120+")]
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def canonical_targets(dm, targets, fr_master):
     """M375: the speedSplit mask is pinned HERE (the block has no auto-splice): the drives that enter the reconstruction (fuel PID present AND a fuel_recon_master row) restricted to canonical-clean,
     from the drive_master frame `dm` (eligibility.py stop checks; a missing flag for such a drive is a stop). Fuel-PID files without a reconstruction row are not part of the set."""
@@ -165,6 +176,7 @@ def build_speed_split(dm, fr_master, targets, offsets):
 
 if __name__ == '__main__':
     dm = pd.read_csv(os.path.join(RE.BASE, 'drive_master.csv'))
+    dm = _rule_frame(dm)
     fr_master = pd.read_csv('fuel_recon_master.csv')
     # M350: the offsets come from fuel_recon.resolve_offset (M349). M255 had replicated fuel_recon's NaN pass-through
     # (`float(NaN or 0.0)` stays NaN -> battery term suppressed, f_gen = 1 by construction) to match the then-shipped
