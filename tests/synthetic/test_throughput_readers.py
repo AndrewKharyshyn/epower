@@ -7,7 +7,8 @@ import subprocess
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
 PATTERN = re.compile(r"gross_throughput_kwh|gross_charge_kwh|gross_discharge_kwh|charge_eng_on_kwh|charge_eng_off_kwh|charge_pure_regen_kwh|"
-                     r"charge_dual_kwh|charge_eng_only_kwh|regen_share_of_charge|ah_throughput\.csv")
+                     r"charge_dual_kwh|charge_eng_only_kwh|regen_share_of_charge|ah_throughput\.csv|"
+                     r"central_estimate_v2(_persample)?\(|FR\.reconstruct\(")
 
 # routed: the file takes the rule through tools/exposure_frame.py, tools/throughput_frame.py or throughput_rule.split
 ROUTED = ("cohort_arrays.py cohort_distributions.py compute_seasonal.py compute_summary_arrays.py energy_mc_precompute.py m297_comparison_cube.py "
@@ -15,12 +16,14 @@ ROUTED = ("cohort_arrays.py cohort_distributions.py compute_seasonal.py compute_
           "tools/cohort_support.py tools/dependence_sensitivity.py tools/exposure_control_build.py tools/exposure_frame.py tools/exposure_vector.py "
           "tools/gtr_closure_diag.py tools/gtr_interval_sens.py tools/ingest_core.py tools/integration_scenarios.py tools/m646_cohort_contrast.py "
           "tools/m827_alias_sensitivity.py tools/m999_splice.py tools/records_support.py tools/rpm_unknown_charge.py tools/throughput_c1.py tools/urban_balance.py "
-          "tools/urban_week_block.py tools/window_use.py tools/window_use_episodes.py").split()
+          "tools/urban_week_block.py tools/window_use.py tools/window_use_episodes.py "
+          "crossval_gtr.py fuel_recon.py simultaneity_gtr.py speed_split.py tools/m373_point.py").split()
 
 # receives an already-routed master row or frame from its caller
 INHERITS = {"throughput_rule.py": "the rule itself", "recon_engine.py": "takes the master row from the routed loaders", "tools/capacity_tests.py": "capacity_basis passes the routed frame to the exposure table only; eligibility stays r0",
             "tools/highway_session_gtc.py": "exposure_frame(dm, RATED)", "tools/regime_stratified.py": "exposure_frame(dm)", "tools/exposure_splice.py": "builds from the routed control builds",
-            "tools/scenario_refresh.py": "runs the scenario scripts, which stay r0"}
+            "tools/scenario_refresh.py": "runs the scenario scripts, which stay r0",
+            "tools/m375_expected.py": "rows come from the routed sensitivity_gtr cache"}
 
 KEPT_R0 = {
     "compute_drive_summary_v6.py": "writes the released master columns", "tools/ah_throughput.py": "released sidecar", "release_check.py": "stages files and checks the released sidecar",
@@ -31,12 +34,12 @@ KEPT_R0 = {
     "tools/energy_packets.py": "runs are defined by the zero crossing", "tools/n02_seasonal_fits.py": "pre-registered decision rule (M667)", "tools/m641_energy_ladder.py": "stored study",
     "tools/m902_warmup_factors.py": "stored study", "tools/m950_integration.py": "the study that compared the rules", "tools/gtr_closure_decimation.py": "stored study",
     "tools/gtr_family_decimation.py": "stored study", "tools/gtr_recon_decimation.py": "stored study", "tools/extend_session_ledgers.py": "ledger prose",
-    "tools/data_health.py": "uses missingness only", "tools/energy_reasons.py": "uses missingness only",
+    "tools/data_health.py": "uses missingness only", "tools/dem_step_grade.py": "stored study", "tools/energy_reasons.py": "uses missingness only",
 }
 
 # not part of any build or ingestion stage (one-off or retired)
 DEAD = ("build_seasonal_dashboard.py classify_all_columns.py cohort_fixes_p0.py tools/f03_followups.py tools/grade_energy_flows.py tools/m340_splice.py "
-        "tools/m368_ledger_round.py tools/m382_splice.py tools/m745_decomposition.py tools/mc_dq_note_refresh.py tools/weather_proxy.py").split()
+        "tools/m368_ledger_round.py tools/m382_splice.py tools/m745_decomposition.py tools/mc_dq_note_refresh.py tools/weather_proxy.py tools/m349_nan_offset_effect.py").split()
 
 
 def readers():

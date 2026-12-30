@@ -219,6 +219,7 @@ def main():
     ap.add_argument('--mc', type=int, default=0, help='if >0, attach optimistic/conservative scenario band')
     a = ap.parse_args()
     dm = pd.read_csv(BASE + 'drive_master.csv')
+    dm = _rule_frame(dm)
     master = {r['file']: r for _, r in dm.iterrows()}
     targets = all_targets(list(dm['file'])) if a.all else [os.path.basename(f) for f in a.files]
     print(f'processing {len(targets)} fuel drive(s); band={bool(a.mc)}')
@@ -248,3 +249,14 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
