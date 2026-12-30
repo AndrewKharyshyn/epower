@@ -204,7 +204,7 @@ def main():
     _code_h = _ck.code_hash(_code)[:12]
     # M990: the per-drive mass table and the class-mass switch change every mass-scaled result, so both are part of the key
     _mass_h = hashlib.sha256(open(os.path.join(ROOT, "drive_mass.csv"), "rb").read().replace(b"\r\n", b"\n") + os.environ.get("XT_MASS_MODE", "drive").encode()).hexdigest()[:12]
-    ckeys = {c: f"{len(sub)}_{_xf.basis_from_env()}_{drc.content_key(sub.file, raw_dir=RAW_DIR)}_{_code_h}_{_ck.frame_hash(sub)[:12]}_{_mass_h}" for c, sub in subsets.items()}
+    ckeys = {c: f"{len(sub)}_{_xf.basis_from_env()}_{_xf.TR.rule_from_env()}_{drc.content_key(sub.file, raw_dir=RAW_DIR)}_{_code_h}_{_ck.frame_hash(sub)[:12]}_{_mass_h}" for c, sub in subsets.items()}
     bl_ids = [k for k in raw_ids if k in builders(None, None, None)]
     plan = [("catB", c, None) for c in subsets] + [("b", c, k) for c in subsets for k in bl_ids]
     path_of = lambda t: os.path.join(CACHE, f"catB_{t[1]}_{ckeys[t[1]]}.pkl" if t[0] == "catB" else f"b_{t[2]}_{t[1]}_{ckeys[t[1]]}.pkl")
