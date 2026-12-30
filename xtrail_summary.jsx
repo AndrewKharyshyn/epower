@@ -3721,7 +3721,7 @@ function RegenV2Panel({D,coh,cohName,view,stratum,sel,basis}){
           <div data-regen-compiled-brackets="1">Resolution brackets of the contributing strata (pp): {order.map(l=>{const r=rows[l]; return r&&r.bNatStrata?l+": fast "+regenFmt(r.bNatStrata.fast,2)+", slow "+regenFmt(r.bNatStrata.slow,2):null;}).filter(Boolean).join("; ")||"not available"}. Adjacent steps: resolution not evaluable.</div>
           {OB.flags&&OB.flags.F7&&(<div data-regen-compiled-f7="1">The shape across bins partly reflects the cadence / period mix (the fast-polled share varies by {regenFmt(OB.flags.F7SpreadPp,1)} pp across the bars shown).</div>)}
           {order.filter(l=>rows[l]&&rows[l].f2Shown).length>0&&(<div data-regen-compiled-f2="1">{order.filter(l=>rows[l]&&rows[l].f2Shown).length} bar{order.filter(l=>rows[l]&&rows[l].f2Shown).length===1?"":"s"} ({order.filter(l=>rows[l]&&rows[l].f2Shown).join(", ")}): {rows[order.find(l=>rows[l]&&rows[l].f2Shown)].f2Label}.</div>)}
-          {heldN>0&&(<div data-regen-compiled-held="1">{heldN} bar{heldN===1?"":"s"}: not displayed pending review (supported only after combining the two cadences; neither cadence alone meets the support floor).</div>)}
+          {heldN>0&&(<div data-regen-compiled-held="1">{heldN} bar{heldN===1?"":"s"}: held back (supported only after combining the two cadences; neither cadence alone meets the support floor).</div>)}
           {RC.exploratory&&(<div data-regen-compiled-exploratory="1">Cold cohort: exploratory.</div>)}
           <div>A descriptive mixture: temperature, season, SOC, speed and the logger cadence move together; nothing here is adjusted for them.</div>
         </div>);
@@ -7161,7 +7161,7 @@ function OutOfTimePanel(){
   const fid=sides.map(([k])=>E[k].fidelity);
   const allWithin=fid.every(x=>x.withinTolerance===true);
   return (
-    <div data-out-of-time="1" style={{padding:10,background:"#f8fafc",border:"1px solid #cbd5e1",borderRadius:8,marginBottom:10,fontSize:11,color:"#374151",lineHeight:1.6}}>
+    <div data-out-of-time="1" style={{padding:10,background:"#fff",border:"1px solid #cbd5e1",borderRadius:8,marginBottom:10,fontSize:11,color:"#374151",lineHeight:1.6}}>
       <div style={{fontSize:14,fontWeight:700,color:"#0f172a",marginBottom:4}} data-oot-title="1">How well did the model work on later drives?</div>
       <strong style={{color:"#0f172a"}}>Out-of-time evaluation of the frozen design.</strong> The model is fit once on the {E.split.nBasisDrives} basis drives and applied unchanged to the {E.split.nLaterDrives} later drives ({E.start.later.nDays} calendar days). No later row enters the knots, scale or coefficients. Events are detector-derived and hazards are model-derived. The intervals are day-clustered percentile bootstrap intervals (B={E.bootstrap.B}, seed {E.bootstrap.seed}). They depend on the fitted basis model and rest on few day clusters. The thresholds are declared planning choices, not validated.
       <ChartWithTable chart={<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:10}}>
@@ -7199,14 +7199,14 @@ function RollingOriginPanel(){
     if(s.D3==="MATERIAL") parts.push(`pack temperature outside the training range (excess ${f(o.supportExcessPp.tpack,1)} pp); skill on in-support seconds ${f(o.inSupport?.skillVsB0,3)} (${o.inSupport?.states?.D1})`);
     return `${k} origin ${o.origin} (${o.testStart} to ${o.testEnd}): ${parts.join("; ")}`; };
   return (
-    <div data-rolling-origin="1" style={{padding:10,background:"#f8fafc",border:"1px solid #cbd5e1",borderRadius:8,marginBottom:10,fontSize:11,color:"#374151",lineHeight:1.6}}>
+    <div data-rolling-origin="1" style={{padding:10,background:"#fff",border:"1px solid #cbd5e1",borderRadius:8,marginBottom:10,fontSize:11,color:"#374151",lineHeight:1.6}}>
       <strong style={{color:"#0f172a"}}>Rolling-origin evaluation of the declared hazard pipeline design (M495, audit Update 7).</strong> The design was selected on the full data, so this is out-of-time for estimation only, not prospective: at each origin the design is fit on the past only (spline knots, scale and baselines learned on the training rows, one embargo day) and applied unchanged to the next {E.geometry.windowDays} calendar days. Events are detector-derived (M231), hazards model-derived; intervals are day-clustered and conditional on each fold's fitted model.
       {sides.map(([k,title])=>(<div key={k} style={{marginTop:4}}><strong style={{color:"#0f172a"}}>{title}:</strong>
-        <ChartWithTable chart={<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:10}}>
-          <BandSeries xLabel="origin (ordinal, one point per fold)" yLabel="skill vs constant baseline" refLine={0} fmt={v=>f(v,2)} ariaLabel={`${title}: skill versus the constant baseline by origin with day-clustered 95% intervals`}
+        <ChartWithTable chart={<div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gap:10}}>
+          <BandSeries height={300} xLabel="origin (ordinal, one point per fold)" yLabel="skill vs constant baseline" refLine={0} fmt={v=>f(v,2)} ariaLabel={`${title}: skill versus the constant baseline by origin with day-clustered 95% intervals`}
             caption="Dashed line: no skill over the constant baseline. Intervals are conditional on each fold's fitted model."
             series={[{label:"skill vs constant baseline (95% CI)",pts:E[k].origins.map((o,i)=>({x:i+1,xl:String(o.origin),est:o.evaluable?o.skillVsB0.point:null,lo:o.evaluable?o.skillVsB0.ci95?.[0]:null,hi:o.evaluable?o.skillVsB0.ci95?.[1]:null}))}]}/>
-          <BandSeries xLabel="origin (ordinal, one point per fold)" yLabel="observed / expected events" refLine={1} fmt={v=>f(v,2)} ariaLabel={`${title}: observed over expected events by origin with day-clustered 95% intervals`}
+          <BandSeries height={300} xLabel="origin (ordinal, one point per fold)" yLabel="observed / expected events" refLine={1} fmt={v=>f(v,2)} ariaLabel={`${title}: observed over expected events by origin with day-clustered 95% intervals`}
             caption="Dashed line: observed equals expected. Origins that are not evaluable (counts only) are gaps."
             series={[{label:"O/E (95% CI)",color:"#ea580c",pts:E[k].origins.map((o,i)=>({x:i+1,xl:String(o.origin),est:o.evaluable?o.OE.point:null,lo:o.evaluable?o.OE.ci95?.[0]:null,hi:o.evaluable?o.OE.ci95?.[1]:null}))}]}/>
         </div>}>
@@ -9325,7 +9325,7 @@ function SocHysteresisV2() {
       return `${t === "start" ? "START" : "STOP"}: ${lv}${few.length ? " — caution: " + few.join(", ") : ""}${B.statement ? " — " + B.statement : ""}.`;
     };
     return (
-      <div style={{ marginTop: 12, padding: 8, background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6 }}>
+      <div style={{ marginTop: 12, padding: 8, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 6 }}>
         <div style={{ fontSize: 10.5, fontWeight: 700, color: "#0f172a", marginBottom: 3 }}>Pack-temperature contrast <span style={{ color: "#94a3b8", fontWeight: 400 }}>(data-derived levels; ladder basis {TL.start.basisNDrives} drives)</span></div>
         {MON && (
           <div style={{ background: MON.status === "ok" ? "#f0fdf4" : "#fffbeb", border: "1px solid " + (MON.status === "ok" ? "#bbf7d0" : "#fde68a"), borderRadius: 6, padding: "5px 8px", marginBottom: 6, fontSize: 9.5, lineHeight: 1.5, color: MON.status === "ok" ? "#166534" : "#92400e" }}>
@@ -10994,6 +10994,10 @@ function FuelWeeklyChart({ F }){
     <text x={12} y={T3+H3/2} textAnchor="middle" fontSize={11} fill="#334155" transform={`rotate(-90 12 ${T3+H3/2})`}>km</text>
     {segs(w=>w.l100).map(g=><line key={"l"+g.j} x1={cx(g.j)} x2={cx(g.j+1)} y1={y1(g.a)} y2={y1(g.b)} stroke="#0f172a" strokeWidth={1.8}/>)}
     {segs(w=>w.ambientKmWeightedC).map(g=><line key={"t"+g.j} x1={cx(g.j)} x2={cx(g.j+1)} y1={y2(g.a)} y2={y2(g.b)} stroke="#b45309" strokeWidth={1.8}/>)}
+    {wk.map((w,i)=>w.empty?null:<g key={"v"+w.start} data-fw-label={w.start} fontSize={8} textAnchor="middle" paintOrder="stroke" stroke="#fff" strokeWidth={2.5} strokeLinejoin="round">
+      <text x={cx(i)} y={y1(w.l100)-7} fill="#0f172a">{w.l100.toFixed(1)}</text>
+      {w.ambientKmWeightedC!=null&&<text x={cx(i)} y={y2(w.ambientKmWeightedC)-6} fill="#92400e">{Math.round(w.ambientKmWeightedC)}</text>}
+    </g>)}
     {wk.map((w,i)=>w.empty
       ? <text key={w.start} x={cx(i)} y={PT+H1/2} textAnchor="middle" fontSize={9} fill="#94a3b8" transform={`rotate(-90 ${cx(i)} ${PT+H1/2})`} data-fw-empty={w.start}>no fuel-logged trips</text>
       : <g key={w.start} data-fw-week={w.start} data-fw-solid={w.solid?"1":"0"}>
@@ -11018,6 +11022,7 @@ function FuelWeeklyScatter({ F }){
   const xt=[]; for(let v=xlo;v<=xhi;v+=5) xt.push(v); const yt=[]; for(let v=ylo;v<=yhi;v+=1) yt.push(v);
   return <svg width="100%" style={{maxWidth:480}} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Weekly fuel consumption against weekly ambient temperature; no fitted line" data-fuel-weekly-scatter="1">
     {yt.map(v=><g key={"y"+v}><line x1={PL} x2={W-PR} y1={fy(v)} y2={fy(v)} stroke="#e2e8f0"/><text x={PL-4} y={fy(v)+3} textAnchor="end" fontSize={9} fill="#64748b">{v}</text></g>)}
+    {xt.map(v=><line key={"g"+v} x1={fx(v)} x2={fx(v)} y1={PT} y2={H-PB} stroke="#e2e8f0" data-fw-vline={v}/>)}
     {xt.map(v=><text key={"x"+v} x={fx(v)} y={H-PB+13} textAnchor="middle" fontSize={9} fill="#64748b">{v}</text>)}
     {pts.map(p=><circle key={p.start} cx={fx(p.ambientKmWeightedC)} cy={fy(p.l100)} r={4} fill={fwCol(p.shadeClass)} fillOpacity={0.85}><title>{fwTip(p)}</title></circle>)}
     <text x={(PL+W-PR)/2} y={H-4} textAnchor="middle" fontSize={10} fill="#334155">ambient, °C (weekly, km-weighted)</text>
@@ -11495,7 +11500,7 @@ function TimeToThresholdPanel() {
   const ci=(a,d=3)=>Array.isArray(a)?`[${f(a[0],d)}, ${f(a[1],d)}]`:"—";
   const th={textAlign:"left",padding:"3px 6px",borderBottom:"1px solid #cbd5e1",fontWeight:600,color:"#0f172a",fontSize:9};
   const td={padding:"3px 6px",borderBottom:"1px solid #e2e8f0",fontSize:9,verticalAlign:"top"};
-  const box={fontSize:10,color:"#475569",background:"#f8fafc",border:"1px solid #e2e8f0",borderRadius:6,padding:"6px 10px",margin:"6px 0",lineHeight:1.5};
+  const box={fontSize:10,color:"#475569",background:"#fff",border:"1px solid #e2e8f0",borderRadius:6,padding:"6px 10px",margin:"6px 0",lineHeight:1.5};
   const q=o=>o?`${f(o.p25,1)} / ${f(o.median,1)} / ${f(o.p75,1)}`:"—";
   const NAME={coolant:"Coolant",oil:"Oil"};
   const cells=[]; ["coolant","oil"].forEach(fl=>["60","70","80"].forEach(t=>{ const c=(K[fl]||{})[t]; if(c) cells.push([fl,t,c]); }));
@@ -11511,8 +11516,8 @@ function TimeToThresholdPanel() {
           {" "}{c.n} cold starts on {c.days} days (effective days {f(c.essDays,1)}); {c.reached} reached it; right-censored (observation ended before the threshold): {c.censoredTripEnd} at trip end, {c.censoredChannelLoss} by channel loss; {c.eventsAfterGapOver10s} events after a gap over 10 s; start temperature quartiles {q(c.startC)} {"°"}C; lag to the first valid sample {q(c.lagToFirstValidS)} s{fl==="oil"?`; ${c.atOrAboveAtStart} already at or above the threshold at the start (time 0)`:""}. {R.R4}.
           <div>This {R.R1}.</div>
           <div>The Kaplan-Meier (product-limit) estimate {String(R.R2).replace("c C", t+" °C")}.</div>
-          <ChartWithTable chart={<BandSeries pointLabels labelStagger xLabel="within (s)" yLabel="share of cold starts (%)" ylim={[0,1]} fmt={v=>(100*v).toFixed(0)+" %"} ariaLabel={`${NAME[fl]} ${t} °C: observed share before key-off and Kaplan-Meier (product-limit) estimate of the share reached, by horizon`}
-            caption={(fl==="oil"?"Orange":"Blue")+" (coolant blue, oil orange, as elsewhere). Solid line: observed share that reached the target before the drive ended; value labels above the points. Dashed line: Kaplan-Meier (product-limit) estimate of what might have happened had drives continued; value labels below the points."+" Intervals are 95% intervals. The grey bar is the worst-case (Manski) range, which is not a confidence interval. Gaps mark times with too little data."}
+          <ChartWithTable chart={<BandSeries pointLabels orderedLabels height={320} xLabel="within (s)" yLabel="share of cold starts (%)" ylim={[0,1]} fmt={v=>(100*v).toFixed(0)+" %"} ariaLabel={`${NAME[fl]} ${t} °C: observed share before key-off and Kaplan-Meier (product-limit) estimate of the share reached, by horizon`}
+            caption={(fl==="oil"?"Orange":"Blue")+" (coolant blue, oil orange, as elsewhere). Solid line: observed share that reached the target before the drive ended. Dashed line: Kaplan-Meier (product-limit) estimate of what might have happened had drives continued. At each time the higher value is labelled above its point and the lower one below."+" Intervals are 95% intervals. The grey bar is the worst-case (Manski) range, which is not a confidence interval. Gaps mark times with too little data."}
             series={[{label:"Observed share before key-off (95% CI)",color:"#2563eb",pts:c.horizons.map(h=>({x:h.h,xl:String(h.h),est:h.supported?h.E1.point:null,lo:h.supported?h.E1.ci95?.[0]:null,hi:h.supported?h.E1.ci95?.[1]:null,bound:h.supported&&h.bounds?[h.bounds.low.point,h.bounds.high.point]:null}))},
               {label:"Kaplan-Meier (product-limit) estimate (95% CI)",color:"#ea580c",pts:c.horizons.map(h=>({x:h.h,xl:String(h.h),est:h.supported?h.E2.point:null,lo:h.supported?h.E2.ci95?.[0]:null,hi:h.supported?h.E2.ci95?.[1]:null}))}]}/>}>
           <table style={{borderCollapse:"collapse",margin:"4px 0"}}><thead><tr><th style={th}>Within (s)</th><th style={th}>At risk (drives / days)</th><th style={th}>Observed share before key-off (95% CI)</th><th style={th}>Kaplan-Meier (product-limit) estimate of the share reached (95% CI)</th><th style={th}>Worst-case (Manski) identification bounds, outer interval</th><th style={th}>Hazard-tilt sensitivity, theta = 0.25 / 0.5 / 1 / 2 / 4</th><th style={th}>Reading</th></tr></thead>
@@ -11685,7 +11690,7 @@ function ThermalWarmupLag() {
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-        <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
+        <div style={{ padding: "8px 10px", background: "#fff", border: "1px solid #e2e8f0", borderRadius: 6 }}>
           <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>Kaplan-Meier (product-limit) estimate of the MEDIAN TIME TO THRESHOLD (s; independent censoring assumed; shares of cold starts reaching a threshold are in the time-to-threshold panel)</div>
           {!kmCoh ? <div style={{ fontSize: 10, color: "#64748b" }}>Kaplan-Meier (product-limit) estimate of the median is not computed for this cohort.</div>
             : ["60", "70", "80"].map(t => {
@@ -11694,7 +11699,7 @@ function ThermalWarmupLag() {
             })}
           {kmCoh && <div style={{ fontSize: 9, color: "#94a3b8", marginTop: 4 }}>Cold starts in the ledger: {kmCoh.coolant?.["80"]?.n ?? "—"} (coolant), {kmCoh.oil?.["80"]?.n ?? "—"} (oil); days {kmCoh.coolant?.["80"]?.days ?? "—"}.</div>}
         </div>
-        <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
+        <div style={{ padding: "8px 10px", background: "#fff", border: "1px solid #e2e8f0", borderRadius: 6 }}>
           <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>LAG & OFFSET (median · IQR)</div>
           <Row k="coolant→oil lag to 70 °C (s), both reached 70 °C" v={`${lag.median} · ${lag.p25}–${lag.p75}`} c="#dc2626" />
           <Row k="coolant minus oil while coolant ≥ 80 °C (°C)" v={`${off.median} · ${off.p25}–${off.p75}`} c="#ea580c" />
@@ -12601,7 +12606,7 @@ function RpmSpeedSync() {
         {top.length > 1 && <polygon points={top.concat(bot).join(" ")} fill="#7c3aed" opacity={0.12} />}
         <polyline points={med} fill="none" stroke="#7c3aed" strokeWidth={2} />
         {rows.map((r, i) => <circle key={i} cx={xB(i)} cy={yR(r.rpm.median)} r={2.6} fill="#7c3aed" />)}
-        {rows.map((r, i) => r.rpm && r.rpm.median != null ? <text key={"vl" + i} x={xB(i)} y={yR(r.rpm.median) - 5} textAnchor="middle" fontSize={6} fill="#6d28d9" data-rpm-value="1">{Math.round(r.rpm.median)}</text> : null)}
+        {rows.map((r, i) => r.rpm && r.rpm.median != null ? <text key={"vl" + i} x={xB(i)} y={yR(Math.max(r.rpm.median, r.rpm.p75 ?? r.rpm.median)) - 5} textAnchor="middle" fontSize={7} fontWeight={700} fill="#4c1d95" stroke="#fff" strokeWidth={2.5} strokeLinejoin="round" paintOrder="stroke" data-rpm-value="1">{Math.round(r.rpm.median)}</text> : null)}
         {rows.map((r, i) => (
           <text key={"x" + i} x={xB(i)} y={tickY} textAnchor="middle" fill="#94a3b8" fontSize={6.5}
                 transform={rows.length > 8 ? `rotate(-30 ${xB(i)} ${tickY})` : undefined}>{r.speedBin}</text>))}
@@ -14883,7 +14888,7 @@ export default function App() {
             Every figure binds to S.headroomUtilization; nothing here is typed. */}
         {S.headroomUtilization && S.headroomUtilization.nFilesCovered > 0 && (
         <Section sid="bms-headroom" title="BMS Headroom Utilization">
-          <div style={{padding:10,background:"#f1f5f9",borderRadius:8,fontSize:11,color:"#374151",lineHeight:1.7,border:"1px solid #e2e8f0"}}>
+          <div style={{padding:10,background:"#fff",borderRadius:8,fontSize:11,color:"#374151",lineHeight:1.7,border:"1px solid #e2e8f0"}}>
             {(() => { const h = S.headroomUtilization, cv = h.coverage || {}, ce = h.ceiling || {}, er = h.eras || {}, un = h.unit || {};
               const f3 = x => x == null ? "—" : Number(x).toFixed(3);
               const pc3 = x => x == null ? "—" : (100 * Number(x)).toFixed(1) + " %";   // utilisation is a ratio (logged power / BMS-reported limit); shown as % of the limit
@@ -15019,7 +15024,7 @@ export default function App() {
                   <th style={{padding:"5px 8px",fontWeight:700,color:"#374151"}}>Type</th>
                   <th style={{padding:"5px 8px",fontWeight:700,textAlign:"center"}}>n</th>
                   <th style={{padding:"5px 8px",fontWeight:700,textAlign:"right"}}>Avg engine-on %</th>
-                  <th style={{padding:"5px 8px",fontWeight:700,textAlign:"right"}}>Engine-on hours (duration-scaled, imputed; drive-master engine_on_pct basis, not the rpm &gt; 400 rule)</th>
+                  <th style={{padding:"5px 8px",fontWeight:700,textAlign:"right"}}>Engine-on hours</th>
                   <th style={{padding:"5px 8px",fontWeight:700,textAlign:"right"}}>Hours / 10,000km (duration-scaled)</th>
                 </tr>
               </thead>
@@ -15047,6 +15052,7 @@ export default function App() {
             </table>
           </div>
           <div style={{marginTop:8,fontSize:10,color:"#64748b"}}>
+            Engine-on hours in this table are duration-scaled and imputed (drive-master engine_on_pct basis, not the rpm &gt; 400 rule).{" "}
             Totals (row and column) sum to <strong style={{color:"#0f172a"}}>{S.engineOnHours.toFixed(1)}&nbsp;h</strong> / <strong style={{color:"#0f172a"}}>{S.engineHoursPer10k.toFixed(1)}&nbsp;h-per-10,000km</strong> here
             (duration-scaled, imputed: engine_on_pct × duration_s, summed from drive_master — no raw
             pass; not engine-on time, see the RPM-supported figure above). Compared, pooled over all drives (this footnote does not change with the cohort selector), with a different time base —

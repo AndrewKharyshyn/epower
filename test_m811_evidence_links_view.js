@@ -1,3 +1,4 @@
+// M989: pins re-pinned (weekly fuel value labels, held-back wording, white panels, RPM table header, larger charts); old pins reproduced from the origin/main build.
 // M988: pins re-pinned (cell-channel snapshot section removed, two BMS labels reworded); old pins reproduced from the M987 build.
 // M987: pins re-pinned (chart readability: trace ticks, temperature-range labels, heat-soak held-out charts); old pins reproduced from the origin/main build.
 // M811 (analyses/M811_spec.md Rev 2): per-statement evidence links on the Conclusions tab, final navigation guard and digit-masked text guard.
@@ -60,25 +61,25 @@ const PIN_OTHER = {
   "compare": "78f5370fdfff5ba0bb41a0d133d1cf8a1e59faa682cf4ae13d47fa82961e8e4d"
  },
  "fuel": {
-  "all": "22426f0f57362feb325f78cc25e11d9d0446e4a65631ea660e67582ea4aa004f",
-  "warm": "68294323eaecef89557488190a7b33590d36251cce8c4868970f152ea20b0b97",
-  "shoulder": "403c02759088291d8c5f50cc8d75ad957a3abce183191e20e256bc847bdbc4c0",
-  "cold": "f1cdbef7f893b2c081b2cffaee514d255414ff416abec05e3342fdd1083188cd",
-  "compare": "bbdbbbe6dd1d14093172a26c22d4bd79f8c4e331be090c13828eda8f7ac84e53"
+  "all": "cf703af7f25028eb722a1cdcbc3d8fe0a4ce1fce7cfdc4a0fa83871feebcd6c1",
+  "warm": "828b7e737346f1d4bd0b0e37291a843faf50852a965b42dd246e9cfe94d03d63",
+  "shoulder": "0b6332dd9498f6e72a0586ba1e5cd9163248023531543e430f91478051dc4cd8",
+  "cold": "2c2f029b86775db241ec543bdcd2047ce57182300f5177e5a712c7b73cb6f6e3",
+  "compare": "77d0232ee0bb4a6735ac42d09af4cd37787bac0ede53d95315f1e5c3b42f368c"
  },
  "distribution": {
-  "all": "cbf05bc91e17716eaa561129512233898df91606f5cf171b2841883429db74a7",
-  "warm": "664cd7fae95707f7c0d98565e5aa9d8ab9fb2e1580215ebe7a6a2377724c568d",
-  "shoulder": "3106c3394a4c9a88b7abff199d07e728807466f6507655056f5d39328d75d654",
+  "all": "a2302b537dda61c345cd00c0f873c47f742d27f0387e18ec2e5262efee41f9dd",
+  "warm": "38556b66126c0c5ef303baf98f7dd15cc3f8a79a7d0b2909f0a1532adf19daf9",
+  "shoulder": "96409478663d6a399fd79df883639eea35858d09f256e659520430cc3557e7ed",
   "cold": "cf0f23e715dc0401c38c74b6fd846ad967cc532f283903b7efaa10b64a59ddf9",
   "compare": "477859df3fd0f5caab3803dcee2095b53d8489a77a162279a47adcda7efce5b7"
  },
  "highway vs city": {
-  "all": "161345d28331fa3a19aa1156fe99fe39462655a32ef7c458b95da3a9e3278b05",
-  "warm": "761f94eaf48880761d9bccf5ebdb11cbedaa5943bfa96843e205369758ee6123",
-  "shoulder": "6b61c4977d287ec2c95b4f4543d2d19e52c25a2a42f1c9bf9bb50a4ddd8e5972",
-  "cold": "f4d8067423ac12680e243b1a42f03520f6ea70b1b18d443dc1caefa7628fb36c",
-  "compare": "a3568318eba9918d7ac15bebba613609cb5fdfac3390f25d497b135fd6143870"
+  "all": "475ccb748e08e34c89b48b11c33db834bccd4a40e6452ad30b5064c58d17f008",
+  "warm": "2c6f5235d3c621104867e7ba3cc9d4e5b2d8b0c96cae16a8fef8c8d7b1ddbb6b",
+  "shoulder": "a8ee7c393532a4d5e86b97ddd0255d4032e63c55ac289a2c09fe7d40cb1dcece",
+  "cold": "efe8ae0d60216923f5cf59c23d5e0fd4cc1456449c81ab67d5c2148d91e90747",
+  "compare": "5f21fa244f27412a722fe76eb0c59dcf2c8561b04b04dd2805cf291ea3c22291"
  },
  "thermal": {
   "all": "a3316948b4e76076b1c6aec92ffc5bef92567903f6b52a236700d5016a918c58",
