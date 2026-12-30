@@ -19,11 +19,12 @@ const pc=x=>x==null?'—':`${(100*x).toFixed(0)} %`;
   const note=d.querySelector('[data-uninterrupted-note]');
   ok('section rendered on the Records tab',!!note);
   if(note){
-    ok('note: no change of direction, sample-interpolated zero, percentile-of-differences caveat, not ratings, not pooled',/did not change direction/.test(note.textContent)&&/sample-interpolated zero/.test(note.textContent)&&/not the percentile of the per-drive differences/.test(note.textContent)&&/not ratings, capabilities or limits/.test(note.textContent)&&/not pooled and not compared/.test(note.textContent));
-    for(const k of ['fast','slow']){
+    ok('note: no change of direction, sample-interpolated zero, percentile-of-differences caveat, not ratings, combined labelled a mixture',/did not change direction/.test(note.textContent)&&/sample-interpolated zero/.test(note.textContent)&&/not the percentile of the per-drive differences/.test(note.textContent)&&/not ratings, capabilities or limits/.test(note.textContent)&&/mixture of two logger cadences, not a correction/.test(note.textContent));
+    ok('combined cadences is the default view',d.querySelector('[data-uninterrupted-support]').textContent.includes(B.combined.nDrives+' drives on '+B.combined.nDays+' days'));
+    for(const k of ['combined','fast','slow']){
       const b=d.querySelector(`[data-uninterrupted-stratum="${k}"]`);ok(k+': stratum button',!!b);if(!b)continue;
       click(b);await sleep(250);
-      const D=B.strata[k],sup=d.querySelector('[data-uninterrupted-support]').textContent;
+      const D=k==='combined'?B.combined:B.strata[k],sup=d.querySelector('[data-uninterrupted-support]').textContent;
       ok(k+': support line states drives and days',sup.includes(D.nDrives+' drives on '+D.nDays+' days'),sup.slice(0,120));
       const rows=[...d.querySelectorAll('[data-uninterrupted-row]')];
       ok(k+': one row per window length',rows.length===5);

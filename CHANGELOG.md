@@ -4,6 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M992 (2026-12-30): Dashboard adjustments: combined power-demand view, label fixes, model moved, coverage chart removed
+
+**Rationale.** Owner-requested dashboard adjustments (chat, 2026-12-30). Display: ambient charts (day-range bars removed, one daily-mean line of per-drive means), drive-class colours, label overlaps fixed (trace references, C-rate key, torque, engine-on majority), units on legends, stat tiles at two decimals, minor gridlines, 40-min line, weekly fuel gap band, plainer power-fade chart and flow diagram, wider scenario bars, larger torque chart; all-year model moved to the Charts tab next to the exposure scenarios; fuel-coverage chart removed (month table kept, owner: no value). Method: additive `combined` leaf in powerDuration and powerDurationUninterrupted (spec analyses/M992_spec.md; blind audit analyses/M992_audit.json reproduced it; Director accept), shown by default, never in Compare mode. The spec sentence that a slower logger misses peaks was withdrawn on the Director ruling (the data do not support a direction); the spec is left as registered. Owner decision: these views and the energy-run view now default to the both-cadence column, which replaces the M552/M561/M856 "no pooled value / compiled never default" clauses for them only. Combined p99 cells supported only after combining exist at 120 s in the payload and are not displayed. Not article figures. Four synthetic tests fail on this Windows machine on clean main too.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Files.** `xtrail_summary.jsx`, `summary_arrays.json`, `xtrail_dashboard.html`, `tools/power_duration.py`, `tools/power_duration_uninterrupted.py`, `language_gate.py`.
+
+
 ## M991 (2026-12-30): Rerun-cost steps 1 and 2: fewer needless stage reruns, and a record of what each stage reads and writes
 
 **Rationale.** Rerun-cost steps 1 and 2 (owner approved 2026-12-29). (a) ingest_core carries lost leaves without reading analyses/leaf_guard_rules.json; the new late stage prune_carried applies the rules to the carried nodes no later stage touched, so a rule edit no longer restarts the chain at stage 3. (b) scenario_refresh records the files its declared needs write among its inputs and keeps a finished result in scenario_cache/results, so a rolled-back run restores it instead of recomputing (about 40 min). (c) the cached arrays build is keyed on the builder code, the calling function and XT_MASS_MODE, not on all of ingest_core. Step 2: run_ingest records per stage the files opened and the payload keys written (runs/<ts>/io_trace.json; report-only; XT_IO_TRACE=keys adds keys read, XT_IO_TRACE=0 off). No data or displayed figure changes. Verified by known-answer tests only: no ingestion with new drives has run these changes yet; the first one will, and will pay one full scenario refresh because its recorded inputs gained entries.
