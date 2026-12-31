@@ -14474,237 +14474,201 @@ def _high_soc_regen_covariates_aggregate(P):
     }
 
 
+SOC_MAP_MIN_DAYS, SOC_MAP_EXPL_DAYS, SOC_MAP_MIN_SEC_PER_DAY, SOC_MAP_NB = 10, 20, 10, 4000
+
+
+def _soc_map_cell(day, val, rng_seed=42, nb=SOC_MAP_NB):
+    """M1000: one cell. Days with >= SOC_MAP_MIN_SEC_PER_DAY seconds count; estimate = mean of per-day means (each day equal), 95 % percentile
+    bootstrap over those days; pooled = sum / seconds over the same days (sensitivity S1). Returns a dict; value None when no day qualifies."""
+    if len(val) == 0:
+        return {'value': None, 'lo': None, 'hi': None, 'pooled': None, 'n': 0, 'nDays': 0, 'nShort': 0}
+    codes, _ = pd.factorize(day, sort=True)
+    cnt = np.bincount(codes)
+    tot = np.bincount(codes, weights=val)
+    keep = cnt >= SOC_MAP_MIN_SEC_PER_DAY
+    nshort = int(cnt[~keep].sum())
+    if not keep.any():
+        return {'value': None, 'lo': None, 'hi': None, 'pooled': None, 'n': 0, 'nDays': 0, 'nShort': nshort}
+    means = tot[keep] / cnt[keep]
+    k = len(means)
+    draws = means[np.random.default_rng(rng_seed).integers(0, k, size=(nb, k))].mean(axis=1)
+    lo, hi = np.percentile(draws, [2.5, 97.5])
+    return {'value': float(means.mean()), 'lo': float(lo), 'hi': float(hi), 'pooled': float(tot[keep].sum() / cnt[keep].sum()),
+            'n': int(cnt[keep].sum()), 'nDays': int(k), 'nShort': nshort}
+
+
+def _soc_map_surface(sub, value_col, soc_ax, spd_ax, soc_hw, spd_hw, min_days=SOC_MAP_MIN_DAYS):
+    """M1000: grid of _soc_map_cell; a cell below min_days has value/lo/hi None and thin True."""
+    out = {k: [] for k in ('values', 'lo', 'hi', 'pooled', 'n', 'nDays', 'nShort', 'thin', 'exploratory')}
+    soc, spd = sub['soc'].to_numpy(), sub['speed'].to_numpy()
+    day, val = sub['day'].to_numpy(), sub[value_col].to_numpy(dtype=float)
+    for sc in soc_ax:
+        in_s = (soc >= sc - soc_hw) & (soc < sc + soc_hw)
+        rows = {k: [] for k in out}
+        for v in spd_ax:
+            m = in_s & (spd >= v - spd_hw) & (spd < v + spd_hw)
+            c = _soc_map_cell(day[m], val[m])
+            shown = c['nDays'] >= min_days
+            rows['values'].append(round(c['value'], 4) if shown else None)
+            for k in ('lo', 'hi', 'pooled'):
+                rows[k].append(round(c[k], 4) if shown else None)
+            for k in ('n', 'nDays', 'nShort'):
+                rows[k].append(c[k])
+            rows['thin'].append(not shown)
+            rows['exploratory'].append(bool(shown and c['nDays'] < SOC_MAP_EXPL_DAYS))
+        for k in out:
+            out[k].append(rows[k])
+    return out
+
+
+def _soc_map_sign_check(primary, other_values):
+    """Among shown cells whose primary interval excludes zero: cells whose sensitivity value has the other sign. None in `other` = not comparable."""
+    n_excl, diff, not_comp = 0, [], 0
+    for i, row in enumerate(primary['values']):
+        for j, v in enumerate(row):
+            if v is None or primary['lo'][i][j] <= 0 <= primary['hi'][i][j]:
+                continue
+            n_excl += 1
+            o = other_values[i][j]
+            if o is None:
+                not_comp += 1
+            elif np.sign(o) != np.sign(v):
+                diff.append([i, j])
+    return {'nCellsExcludingZero': n_excl, 'nSignDiffers': len(diff), 'cells': diff, 'nNotComparable': not_comp,
+            'share': round(len(diff) / n_excl, 4) if n_excl else None}
+
+
 def _soc_control_surface(dm, frame_loader=None):
-    """M224 (P0.3, enhancement plan): SoC-control surface completion.
-    Builds the two missing components of the three-part dynamic
-    SoC-control surface the enhancement proposal describes -- component 2
-    (engine START/STOP hazard over SoC and demand) already exists as
-    socHysteresisV2's own partialDependence/surfaces fields (M147/M216),
-    referenced here via hazardCrossRef rather than duplicated.
-
-    Reuses m119v2_model.build_grid(fr) verbatim -- the SAME function
-    socHysteresisV2 itself is built from, via frame_loader (no new raw
-    pass, new binning/aggregation only). SoC axis (40-85 by 5) and speed
-    axis (0-130 by 10) are m119v2_model.SURF_SOC/SURF_SPEED verbatim, and
-    the per-cell window half-widths (soc +/-2.5, speed +/-5) match
-    m119v2_model._support_mask's own cell definition exactly -- satisfying
-    the plan's "identical SoC/demand axes and identical support-density
-    masking" requirement literally, not just in spirit.
-
-    224.1 (component 1, net battery-power-neutral contour): per (SoC,
-    speed) cell, a DAY-BLOCKED mean net battery power (kW, charge-positive
-    -- the SAME sign convention energyPath.chargeSources' gross_charge_kwh
-    accounting uses). Day-blocked, not per-second: each cell's reported
-    value is the mean OF PER-DAY MEANS (every day weighted equally), not a
-    naive pooled mean over samples -- the pseudoreplication guard the
-    proposal explicitly calls for, matching this codebase's dominant
-    day-clustered convention. Reported separately for engine-on and
-    engine-off seconds (engine_state as the third conditioning variable):
-    pooling the two would conflate two very different physical regimes.
-
-    224.2 (component 3, generator-charging probability surface): the SAME
-    day-blocked-mean convention applied to a binary "charging" indicator
-    (net battery power > 0 kW) -- REUSES energyPath.chargeSources' own
-    charge-positive sign convention as the outcome label, rather than
-    re-deriving a charge-source classifier from scratch: every one of
-    chargeSources' four charge-source categories represents net charging
-    by construction, so "charging" = "net battery power > 0" is the exact
-    union of all four -- sufficient for a binary indicator without
-    replicating the full four-way engine-state x motor-torque attribution
-    rule that categorizes WHICH source is charging.
-
-    Low-support cells ('thin', extending highSocRegen's flag-naming
-    convention to a per-cell boolean rather than a single block-level
-    flag) are masked at nDays < 3 -- fewer than 3 distinct days behind a
-    cell's day-blocked mean is not a stable estimate.
-
-    A coarser 1-D sensitivity check (temperature tercile, demand tercile,
-    at representative mid-speed [30,60) km/h engine-on cells) evaluates
-    whether the zero-crossing SoC moves with those conditions -- reported
-    as a stated finding either way, not assumed. "Demand" here is
-    instantaneous |net battery power| (max of the grid's own dis_kw/chg_kw
-    at that sample), a simpler proxy than socHysteresisV2's own WINDOWED-
-    median demand definition -- distinguished explicitly, not conflated.
-    At low demand, net power sits naturally near zero for both charge and
-    discharge, so a "crossing" there is noisier by construction; disclosed
-    rather than hidden. A full 5-D (SoC x speed x demand x temp x
-    engine_state) joint binned regression was not attempted -- the corpus
-    does not support that many simultaneous dimensions without cells
-    collapsing to single-digit samples; a deliberate binned-local-
-    regression scope limit (the plan explicitly permits "GAM OR binned
-    local regression"), documented here rather than silently narrowed.
-
-    Single vehicle / ~single driver -- descriptive, not causal.
-    """
+    """M224 block, revised by M1000 (analyses/M1000_spec.md Rev 2): average net battery power (kW, charge positive) by pack SoC and speed,
+    engine on (per tools/engine_on_rule.py) and off, canonical-clean drives, on the 1 Hz grid of m119v2_model.build_grid (voltage and
+    current carried up to 5 s). Per cell: each day counts equally, day bootstrap interval, shown from 10 days, exploratory below 20.
+    Descriptive map of one vehicle; not the control law, not causal."""
     if m119v2_model is None or frame_loader is None:
         return None
-    soc_ax = list(m119v2_model.SURF_SOC)
-    spd_ax = list(m119v2_model.SURF_SPEED)
+    import os as _os, sys as _sys
+    _t = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'tools')
+    if _t not in _sys.path:
+        _sys.path.insert(0, _t)
+    import engine_on_rule as _eor
+    soc_ax = [float(x) for x in m119v2_model.SURF_SOC]
+    spd_ax = [float(x) for x in m119v2_model.SURF_SPEED]
     soc_hw, spd_hw = 2.5, 5.0
+    clean = dm
+    if 'ens_outlier_v2' in dm.columns:
+        clean = dm[~dm['ens_outlier_v2'].astype(str).str.strip().str.lower().eq('true')]
 
-    parts = []
-    for _, r in dm.iterrows():
+    parts, n_drives = [], 0
+    for _, r in clean.iterrows():
         fr = frame_loader(r['file'])
         if fr is None:
             continue
         g = m119v2_model.build_grid(fr)
         if g is None:
             continue
-        g = g.dropna(subset=['soc', 'speed', 'rpm'])
-        if len(g) < 20:
+        g = g.dropna(subset=['soc', 'speed', 'rpm', 'chg_kw', 'dis_kw'])
+        if len(g) == 0:
             continue
-        n = len(g)
+        n_drives += 1
+        # S4: seconds that carry their own voltage AND current sample (same ranges as the grid gate)
+        t = pd.to_datetime(fr['time'], format='mixed', errors='coerce')
+        ok = t.notna().to_numpy()
+        native = np.ones(len(g), dtype=bool)
+        for col, lo, hi in ((m119v2_model.V_COL, 100.0, 500.0), (m119v2_model.I_COL, -1000.0, 1000.0)):
+            x = pd.to_numeric(fr[col], errors='coerce').to_numpy(dtype=float)
+            have = ok & (x >= lo) & (x <= hi)
+            native &= g.index.isin(pd.DatetimeIndex(t[have]).floor('1s'))
+        rpm = g['rpm'].to_numpy(dtype=float)
+        net = (g['chg_kw'] - g['dis_kw']).to_numpy(dtype=float)
         parts.append(pd.DataFrame({
-            'soc': g['soc'].values, 'speed': g['speed'].values,
-            'netKw': (g['chg_kw'] - g['dis_kw']).values,
-            'on': (g['rpm'].values > 800.0),
-            'tpack': g['tpack'].values,
-            'demand': np.maximum(g['dis_kw'].values, g['chg_kw'].values),
-            'day': np.full(n, str(r.get('date', ''))[:10]),
+            'soc': g['soc'].to_numpy(), 'speed': g['speed'].to_numpy(), 'netKw': net,
+            'charging': (net > 0).astype(float), 'on': _eor.engine_on(rpm), 'on800': rpm > 800.0, 'native': native,
+            'tpack': g['tpack'].to_numpy(), 'demand': np.maximum(g['dis_kw'].to_numpy(), g['chg_kw'].to_numpy()),
+            'day': str(r.get('date', ''))[:10],
         }))
     if not parts:
         return None
     df = pd.concat(parts, ignore_index=True)
-    df = df.dropna(subset=['soc', 'speed', 'netKw'])
-    df['charging'] = (df['netKw'] > 0).astype(float)
-
-    def day_blocked_cell(sub, value_col):
-        if sub.empty:
-            return None, 0, 0
-        by_day = sub.groupby('day')[value_col].mean()
-        return float(by_day.mean()), int(len(sub)), int(by_day.shape[0])
-
-    def build_surface(sub, value_col, min_days=3):
-        vals, ns, days, thins = [], [], [], []
-        for s in soc_ax:
-            row_v, row_n, row_d, row_t = [], [], [], []
-            band = sub[(sub['soc'] >= s - soc_hw) & (sub['soc'] < s + soc_hw)]
-            for v in spd_ax:
-                cell = band[(band['speed'] >= v - spd_hw) & (band['speed'] < v + spd_hw)]
-                mean_v, n, nd = day_blocked_cell(cell, value_col)
-                row_v.append(round(mean_v, 4) if mean_v is not None else None)
-                row_n.append(n); row_d.append(nd)
-                row_t.append(bool(nd < min_days))
-            vals.append(row_v); ns.append(row_n); days.append(row_d); thins.append(row_t)
-        return {'values': vals, 'n': ns, 'nDays': days, 'thin': thins}
+    in_grid = ((df['soc'] >= soc_ax[0] - soc_hw) & (df['soc'] < soc_ax[-1] + soc_hw)
+               & (df['speed'] >= spd_ax[0] - spd_hw) & (df['speed'] < spd_ax[-1] + spd_hw))
+    n_outside = int((~in_grid).sum())
+    args = (soc_ax, spd_ax, soc_hw, spd_hw)
 
     def zero_crossing_by_speed(surface):
-        """Reports the FIRST negative-to-positive sign change scanning low-
-        to-high SoC, plus nSignChanges across the whole (non-thin) column --
-        the underlying day-blocked values are not always monotonic (a real,
-        observed pattern -- e.g. a mid-range net-charge plateau with a
-        localized dip back to net-discharge before recovering), so
-        nSignChanges>1 flags a column where "the" crossing is a
-        simplification of a more textured shape, not a clean single
-        boundary. Never smoothed to force monotonicity."""
         out = []
-        vals, thin = surface['values'], surface['thin']
         for vi, v in enumerate(spd_ax):
-            col_vals = [(soc_ax[si], vals[si][vi]) for si in range(len(soc_ax))
-                       if vals[si][vi] is not None and not thin[si][vi]]
-            crossing = None
-            n_sign_changes = 0
-            for k in range(len(col_vals) - 1):
-                s0, p0 = col_vals[k]; s1, p1 = col_vals[k + 1]
+            col_vals = [(soc_ax[si], surface['values'][si][vi]) for si in range(len(soc_ax)) if surface['values'][si][vi] is not None]
+            crossing, n_sc = None, 0
+            for (s0, p0), (s1, p1) in zip(col_vals, col_vals[1:]):
                 if (p0 <= 0 < p1) or (p0 < 0 <= p1):
-                    n_sign_changes += 1
+                    n_sc += 1
                     if crossing is None:
                         crossing = s0 + (s1 - s0) * (0 - p0) / (p1 - p0)
                 elif (p0 >= 0 > p1) or (p0 > 0 >= p1):
-                    n_sign_changes += 1
-            out.append({'speed': v, 'zeroCrossingSoc':
-                       round(crossing, 1) if crossing is not None else None,
-                       'nSignChanges': n_sign_changes})
+                    n_sc += 1
+            out.append({'speed': v, 'zeroCrossingSoc': None if crossing is None else round(crossing, 1), 'nSignChanges': n_sc})
         return out
 
-    net_on = build_surface(df[df['on']], 'netKw')
-    net_off = build_surface(df[~df['on']], 'netKw')
-    chg_on = build_surface(df[df['on']], 'charging')
-    chg_off = build_surface(df[~df['on']], 'charging')
+    net, chg, sens, shown, accept = {}, {}, {'S1': {}, 'S2': {}, 'S4': {}}, {}, {}
+    for key, part in (('engineOn', df[df['on']]), ('engineOff', df[~df['on']])):
+        m = _soc_map_surface(part, 'netKw', *args)
+        nat = _soc_map_surface(part[part['native']], 'netKw', *args)
+        sens['S1'][key] = _soc_map_sign_check(m, m['pooled'])
+        sens['S4'][key] = _soc_map_sign_check(m, nat['values'])
+        flipped = {tuple(c) for c in sens['S1'][key]['cells']} | {tuple(c) for c in sens['S4'][key]['cells']}
+        m['signNotEstablished'] = [[bool(v is not None and (m['lo'][i][j] <= 0 <= m['hi'][i][j] or (i, j) in flipped))
+                                    for j, v in enumerate(row)] for i, row in enumerate(m['values'])]
+        days = [d for row in m['nDays'] for d in row]
+        shown[key] = sum(d >= SOC_MAP_MIN_DAYS for d in days)
+        sens['S2'][key] = {'floor5': sum(d >= 5 for d in days), 'floor10': shown[key], 'floor20': sum(d >= 20 for d in days)}
+        sens['S4'][key]['nativeSecondsShare'] = round(float(part['native'].mean()), 4) if len(part) else None
+        net[key] = m
+        chg[key] = _soc_map_surface(part, 'charging', *args)
+        accept[key] = bool(shown[key] >= 20 and (sens['S1'][key]['share'] or 0) <= 0.05 and (sens['S4'][key]['share'] or 0) <= 0.05)
+    sens['S3'] = {'secondsEngineStateDiffers400vs800': int((df['on'] != df['on800']).sum()), 'seconds': int(len(df))}
 
     mid_speed = (df['speed'] >= 30) & (df['speed'] < 60) & df['on']
-    sens = {}
+    cond = {}
     for label, col in (('temperature', 'tpack'), ('demand', 'demand')):
         sub = df[mid_speed].dropna(subset=[col])
         if len(sub) < 60:
-            sens[label] = {'note': 'insufficient samples for a tercile check'}
+            cond[label] = {'note': 'insufficient samples for a tercile check'}
             continue
         terc = sub[col].quantile([1 / 3, 2 / 3]).values
-        bands = [('low', sub[sub[col] <= terc[0]]),
-                ('mid', sub[(sub[col] > terc[0]) & (sub[col] <= terc[1])]),
-                ('high', sub[sub[col] > terc[1]])]
-        band_rows = []
-        for name, bsub in bands:
+        rows = []
+        for name, bsub in (('low', sub[sub[col] <= terc[0]]), ('mid', sub[(sub[col] > terc[0]) & (sub[col] <= terc[1])]), ('high', sub[sub[col] > terc[1]])):
             usable = []
-            for s in soc_ax:
-                cell = bsub[(bsub['soc'] >= s - soc_hw) & (bsub['soc'] < s + soc_hw)]
-                mean_v, n, nd = day_blocked_cell(cell, 'netKw')
-                if mean_v is not None and nd >= 3:
-                    usable.append((s, mean_v))
+            for sc_ in soc_ax:
+                cell = bsub[(bsub['soc'] >= sc_ - soc_hw) & (bsub['soc'] < sc_ + soc_hw)]
+                c = _soc_map_cell(cell['day'].to_numpy(), cell['netKw'].to_numpy(), nb=1)
+                if c['nDays'] >= SOC_MAP_MIN_DAYS:
+                    usable.append((sc_, c['value']))
             crossing = None
-            for k in range(len(usable) - 1):
-                s0, p0 = usable[k]; s1, p1 = usable[k + 1]
+            for (s0, p0), (s1, p1) in zip(usable, usable[1:]):
                 if p0 <= 0 < p1 or p0 < 0 <= p1:
                     crossing = s0 + (s1 - s0) * (0 - p0) / (p1 - p0)
                     break
-            band_rows.append({'band': name, 'n': int(len(bsub)),
-                             'zeroCrossingSoc': round(crossing, 1) if crossing is not None else None})
-        sens[label] = {'bands': band_rows}
+            rows.append({'band': name, 'n': int(len(bsub)), 'zeroCrossingSoc': None if crossing is None else round(crossing, 1)})
+        cond[label] = {'bands': rows}
 
     return {
-        'socAxis': soc_ax, 'speedAxis': spd_ax,
-        'socHalfWidth': soc_hw, 'speedHalfWidth': spd_hw,
-        'netPowerContour': {
-            'engineOn': net_on, 'engineOff': net_off,
-            'zeroCrossingBySpeedEngineOn': zero_crossing_by_speed(net_on),
-            'zeroCrossingBySpeedEngineOff': zero_crossing_by_speed(net_off),
-        },
-        'chargingProbSurface': {'engineOn': chg_on, 'engineOff': chg_off},
-        'supportDensity': {
-            'engineOn': {'nDays': net_on['nDays'], 'thin': net_on['thin']},
-            'engineOff': {'nDays': net_off['nDays'], 'thin': net_off['thin']},
-        },
-        'conditionSensitivity': sens,
-        'hazardCrossRef': {
-            'sourceKey': 'socHysteresisV2.surfaces',
-            'socAxis': soc_ax, 'speedAxis': spd_ax,
-            'note': ('Pointer, not a duplicate: component 2 (engine START/'
-                     'STOP hazard) already exists as socHysteresisV2.'
-                     'surfaces/partialDependence (M147/M216), computed over '
-                     'the identical SoC/speed axes used here so the '
-                     'dashboard can render all three views from one shared '
-                     'axis definition.'),
-        },
-        'nSamplesTotal': int(len(df)), 'nDaysTotal': int(df['day'].nunique()),
-        'methodology': (
-            'M224 (P0.3, enhancement plan): net battery power (kW, charge-'
-            'positive, matching energyPath.chargeSources\' own sign '
-            'convention) and a binary charging indicator (net power > 0), '
-            'binned onto m119v2_model\'s own SoC (40-85 by 5, +/-2.5 half-'
-            'width) x speed (0-130 by 10, +/-5 half-width) axes -- '
-            'identical to socHysteresisV2\'s surfaces and _support_mask '
-            'cell definition. Each cell reports the DAY-BLOCKED mean (mean '
-            'of per-day means, not a pooled per-second mean) to avoid '
-            'pseudoreplication; cells behind fewer than 3 distinct days '
-            'are flagged thin=true and should be treated as unreliable. '
-            'Reported separately for engine-on and engine-off seconds. '
-            'Zero-crossing SoC (where the day-blocked mean net power flips '
-            'from net-discharge to net-charge along the SoC axis at a '
-            'given speed) is linearly interpolated between the two '
-            'bracketing non-thin cells; no crossing is reported where none '
-            'exists in-support. The underlying per-cell values are NOT '
-            'always monotonic in SoC (observed: e.g. a mid-range net-charge '
-            'plateau with a localized dip back to net-discharge before '
-            'recovering) -- never smoothed to force a single clean '
-            'boundary. Each reported crossing carries nSignChanges (count '
-            'of ALL sign changes across that speed column, not just the '
-            'reported one); nSignChanges>1 flags a column where "the" '
-            'crossing is a simplification of a more textured shape, '
-            'disclosed rather than hidden. Binned local regression, not a '
-            'smoothed GAM -- a deliberate simplification within the '
-            'plan\'s explicitly-permitted choice, transparent about '
-            'cell-to-cell noise rather than smoothing it away. Single '
-            'vehicle / ~single driver -- descriptive, not causal.'),
+        'socAxis': soc_ax, 'speedAxis': spd_ax, 'socHalfWidth': soc_hw, 'speedHalfWidth': spd_hw,
+        'netPowerContour': {'engineOn': net['engineOn'], 'engineOff': net['engineOff'],
+                            'zeroCrossingBySpeedEngineOn': zero_crossing_by_speed(net['engineOn']),
+                            'zeroCrossingBySpeedEngineOff': zero_crossing_by_speed(net['engineOff'])},
+        'chargingProbSurface': chg,
+        'supportDensity': {k: {'nDays': net[k]['nDays'], 'thin': net[k]['thin']} for k in net},
+        'conditionSensitivity': cond,
+        'sensitivities': sens,
+        'acceptance': {'shownCells': shown, 'passedByMap': accept, 'passed': all(accept.values()),
+                       'rule': 'each map: at least 20 shown cells; S1 and S4 sign differences <= 5 % of cells whose interval excludes zero'},
+        'support': {'minDays': SOC_MAP_MIN_DAYS, 'exploratoryBelowDays': SOC_MAP_EXPL_DAYS, 'minSecondsPerDay': SOC_MAP_MIN_SEC_PER_DAY,
+                    'secondsOutsideGrid': n_outside, 'secondsOnShortDays': {k: int(sum(map(sum, net[k]['nShort']))) for k in net}},
+        'hazardCrossRef': {'sourceKey': 'socHysteresisV2.surfaces', 'socAxis': soc_ax, 'speedAxis': spd_ax,
+                           'note': ('Pointer, not a duplicate: the engine start and stop hazard surfaces are in socHysteresisV2.surfaces on the same SoC and speed axes.')},
+        'nDrives': n_drives, 'nSamplesTotal': int(len(df)), 'nDaysTotal': int(df['day'].nunique()), 'engineOnThresholdRpm': _eor.THRESHOLD_RPM,
+        'methodology': ('M224 block revised by M1000 (analyses/M1000_spec.md Rev 2): average net battery power (kW, charge positive) calculated from logged pack voltage and current on a 1 Hz grid, '
+                        'by pack SoC and speed, engine on (rpm > 400, may include motoring) and off, canonical-clean drives. Each day counts equally; 95 % percentile bootstrap over days per cell, '
+                        'not adjusted for the number of cells. A cell is shown from 10 days and is exploratory below 20. Cells also differ in load, acceleration and grade: a cell is not the effect of SoC or speed.'),
     }
 
 
