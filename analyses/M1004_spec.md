@@ -40,3 +40,19 @@ No article use without the Opus audit and the owner's sign-off.
 - Update JSX lines near 3110, 7367, 16367, tools/exposure_splice.py LEGACY_BLOCKS and the semantic_gate M415 checks. No GTC/FCE Monte-Carlo interval exists on the rated basis: say so.
 - Stop on: changed n or coverage, any non-null year leaf, master MD5 change, canonical-exclusion flip.
 - Limits: 5.0 Ah and 20,000 GTC are verified:false. Article use needs the owner's sign-off.
+
+## Rev 3 (2026-12-31, Director ruling; ADDED AFTER THE BUILD WAS SEEN)
+The splice stopped on 13 leaves outside the Rev 2 list (nothing written). The Director allows exactly these, no wildcard: turnover rates, and a copy of an already listed note. Conditions: the blind audit recomputes the 12 hot-tail rates from throughput_c1 with AF weights and hotCycleShare unchanged; rows/5/note equals capacityFadeAnchor/note; the rerun diff has 0 leaves outside the list; any further unlisted leaf stops.
+- seasonalLife/hotTail/selected/afWeightedRate
+- seasonalLife/hotTail/selected/flatSensitivity/0/rate
+- seasonalLife/hotTail/selected/flatSensitivity/1/rate
+- seasonalLife/hotTail/selected/flatSensitivity/2/rate
+- seasonalLife/hotTail/observed/afWeightedRate
+- seasonalLife/hotTail/observed/flatSensitivity/0/rate
+- seasonalLife/hotTail/observed/flatSensitivity/1/rate
+- seasonalLife/hotTail/observed/flatSensitivity/2/rate
+- seasonalLife/hotTail/allYear/afWeightedRate
+- seasonalLife/hotTail/allYear/flatSensitivity/0/rate
+- seasonalLife/hotTail/allYear/flatSensitivity/1/rate
+- seasonalLife/hotTail/allYear/flatSensitivity/2/rate
+- officialDisclosureCorrelation/rows/5/note
