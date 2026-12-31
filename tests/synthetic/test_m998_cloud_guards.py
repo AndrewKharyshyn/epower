@@ -1,4 +1,4 @@
-﻿"""M998 audit (issues 03, 04, 08; owner decision 4 of 2026-12-31): export contents are part of the run identities, the cloud refresh no-op needs the same store and intact results,
+"""M998 audit (issues 03, 04, 08; owner decision 4 of 2026-12-31): export contents are part of the run identities, the cloud refresh no-op needs the same store and intact results,
 an acknowledgement is bound to its change, and a class-mean mass row is replaced once belt data exist. Toy inputs, known answers."""
 import datetime as dt, json, os, shutil, sys, tempfile
 

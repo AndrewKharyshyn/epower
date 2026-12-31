@@ -1,4 +1,4 @@
-﻿"""M998 audit (issue 20): STATE.md names the same milestone, master and payload key count as the files it describes. Run `python tools/state.py` before committing a milestone."""
+"""M998 audit (issue 20): STATE.md names the same milestone, master and payload key count as the files it describes. Run `python tools/state.py` before committing a milestone."""
 import hashlib, json, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))

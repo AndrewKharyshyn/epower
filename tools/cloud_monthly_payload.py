@@ -5,7 +5,7 @@ Every number is copied from a registered field; every string is written here. Ag
 tools/cloud_monthly_coverage.py, a new pin and a CHANGELOG entry (open item for the next ingestion).
 Writes only /cloudMonthlyCoverage in summary_arrays.json (deep-diff guarded). Idempotent.
 Usage: python tools/cloud_monthly_payload.py [--splice] [--dry-run] [--check]   (no flag = print the block)"""
-import copy, hashlib, json, os, sys
+import copy, csv, hashlib, json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 A_DIR = os.path.join(ROOT, "analyses", "M985_cloud_monthly")   # M985: M739 and M776 re-run on the 948-drive master (M930a and earlier folders stay as registered)
@@ -29,6 +29,15 @@ MONTH_FIELDS = ("month", "partial", "obdKm", "obdDrives", "obdDays", "cloudOutsi
 
 class Stop(Exception):
     pass
+
+
+def _driven(dates):
+    """Days the cloud export has no rows for but the OBD logs cover (distance from drive_master, read only)."""
+    km = {}
+    with open(os.path.join(ROOT, "drive_master.csv"), encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            km[r["date"][:10]] = km.get(r["date"][:10], 0.0) + float(r["distance_km"] or 0)
+    return [{"date": d, "obdKm": round(km[d], 1)} for d in dates if km.get(d, 0.0) > 0]
 
 
 def sha256(path):
@@ -80,7 +89,7 @@ def build(src):
         "daysWithoutObdWithCloudMovement": [d for d in m["days"] if d["obdKm"] == 0.0 and (d["e2Km"] > 0 or d["g1Km"] > 0)],
         "cloudReportingGapDates": m["cloudReportingGapDates"],
         "cloudHoles24h": m["cloudHoles24h"],
-        "cloudGapDatesWithObd": [{"date": d["date"], "obdKm": d["obdKm"]} for d in m["days"] if d["obdKm"] > 0 and d["date"] in set(m["cloudReportingGapDates"])],      # M998 audit, owner 2026-12-31: an OBD log is always a real drive
+        "cloudGapDatesWithObd": _driven(m["cloudReportingGapDates"]),      # M998 audit, owner 2026-12-31: an OBD log is always a real drive
         "exportSpan": [m["exportSpanKyiv"][0][:10], m["exportSpanKyiv"][1][:10]],
         "obdWindows": {"rawFiles": m["windows"]["rawFiles"], "notInMaster": len(m["windows"]["notInMaster"])},
         "m739Reference": {

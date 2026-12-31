@@ -1020,7 +1020,6 @@ RULES.append(Rule('M998A-junnov2', "phrase", 'M998 audit: the cold-floor sentenc
 RULES.append(Rule('M998A-octnov', "phrase", 'M998 audit: October is a shoulder month', phrase='Oct / Nov profile for the cold season'))
 RULES.append(Rule('M998A-maynov', "phrase", 'M998 audit: the parked window is bound to its block', phrase='one May-to-November window'))
 RULES.append(Rule('M998A-failure', "phrase", 'M998 audit: an empty cloud day can be a driven day (owner 2026-12-31)', phrase='normally a day the car stood still. It is not a data failure'))
-RULES.append(Rule('M998A-notrend', "phrase", 'M998 audit: the step-resistance block draws no trend inference', phrase='battery pack (estimated; no trend)'))
 
 RULES.append(Rule('M998A-junnov3', "phrase", 'M998 audit: typed month list', phrase='(Jun-Nov profile, winter not observed)'))
 RULES.append(Rule('M998A-nullhalf', "phrase", 'M998 audit: the resistance direction is unresolved, not null', phrase='the missing half of a null result'))

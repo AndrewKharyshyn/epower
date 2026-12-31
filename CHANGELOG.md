@@ -4,6 +4,16 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1000 (2026-12-31): M998 independent audit, work package 1: cloud guards, month texts, driven days, resistance verdict
+
+**Rationale.** Independent audit of M998 (assessment in docs/m998_audit_plan.md): fix the items that need no new analysis, and apply the owner decision of 2026-12-31 that an OBD log is always a real drive.
+
+**Guards.** The export zips are part of the run fingerprint and checkpoint; the cloud refresh no-op needs the same store and registration, registration is atomic, a change acknowledgement is bound to the master, the store digest and each changed line; a class-mean drive mass is replaced when belt data arrive; the cloud import warns about drives the export does not cover.
+
+**Dashboard.** Typed month lists and window names are derived from the data; the empty-day strip marks OBD-driven days the export has no rows for (2026-11-20, 5.6 km) and days outside the export span; the official-comparison resistance row reads "Direction unresolved" (slope 1.368 mOhm/month, 95 % CI [0.078, 2.87], 3 of 7 cadence specifications span zero; no fade rate claimed), was "null"; the cold cohort states its urban share by distance beside the share by drives; the cloud total shows the unrounded sum. A test checks STATE.md against the files; new wording rules block the old texts.
+
+**Gates.** No master, raw file or ML column changed; drive_master.csv MD5 9d43013775f03224b12ac0d00da2d116 before and after. Payload changes are spliced blocks only (officialDisclosureCorrelation notes and row, allYearModel notes, cloudMonthlyCoverage, parkedTimeBudget label, changePoints reading, cohortMeta). Director wording review: revise, applied in full. No new headline figure, no method change, no blind audit, no article figure.
+
 ## M999 (2026-12-31): Throughput integration rule switched to the direction-separated trapezoid (M951 stage 2)
 
 **Rationale.** Owner chose C1 on 2026-12-24 (M950/M951); this is stage 2, the flip (spec analyses/M999_spec.md). Gross throughput, charge, discharge, GTC, FCE and the charge buckets now use the direction-separated trapezoid (throughput_rule.DEFAULT_RULE = C1); net energy is unchanged; drive_master.csv and the 16 ML columns stay on the zero-crossing split (R0) and are not written. Wording: "rule-dependent under the instantaneous-sampling assumption". Totals over 934 drives / 175 days, R0 -> C1: throughput 2312.26 -> 2405.34 kWh (+4.0 %), discharge 1118.59 -> 1165.13, charge 1193.67 -> 1240.21, GTC 1273.7 -> 1325.1, FCE 636.8 -> 662.5 (payload throughputRule, written at every arrays build). No registered noise result is claimed: the noise gate passed with the median estimator and fails with the post-hoc RMS estimator.

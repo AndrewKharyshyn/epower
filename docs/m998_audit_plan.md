@@ -30,7 +30,7 @@ Written 2026-12-31 (audited release M998, `23bf4d10`). Owner delegated the imple
 | A6 | Cloud total from the unrounded sum | source done |
 | A7 | STATE.md check in the release gate; `docs/open_items.md` lines on hidden blocks and first-start caveat | source done |
 | A11 (A12 already on screen) | Cold cohort distance share | source done |
-| timers | Per-analysis timing inside `build_summary_arrays` (report only) | after rebase |
+| timers | Per-analysis timing inside `build_summary_arrays` (report only) | moved to W2 |
 
 ### W1 state (2026-12-31)
 Sources committed on `claude/audit-w1`. Remaining, all after M999 is in main: rebase; splice the changed payload keys (`officialDisclosureCorrelation`, `allYearModel`, `cloudMonthlyCoverage`, `parkedTimeBudget`, `cohortMeta`, one `changePoints` string) with the deep-diff guard; add `drive_mass_meta.json` to the ingest_core outputs; timers; wording review by the Director; `semantic_gate.py` (11 expected fails before the splice), `test_cloud_monthly_payload`, `tools/state.py`; CHANGELOG; PR.
