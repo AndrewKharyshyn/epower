@@ -30,7 +30,7 @@ os.chdir(ROOT)
 
 ML16 = ['drive_cluster_k3', 'iso_outlier', 'iso_score', 'lof_score', 'f_iso', 'f_lof', 'f_mad', 'f_domain', 'ens_outlier',
         'f_domain_2p', 'f_iso_i', 'f_lof_i', 'f_mad_i', 'ens_invalid', 'ens_extreme', 'ens_outlier_v2']
-OUT_FILES = ["drive_master.csv", "raw_manifest.json", "summary_config.json", "summary_arrays.json", "battery_temp_extremes.csv", "ah_throughput.csv", "ah_throughput_summary.json"]   # M422: the Ah sidecar is written inside this step
+OUT_FILES = ["drive_master.csv", "raw_manifest.json", "summary_config.json", "summary_arrays.json", "battery_temp_extremes.csv", "ah_throughput.csv", "ah_throughput_summary.json", "throughput_c1.csv", "throughput_c1_summary.json"]   # M422: the Ah sidecar is written inside this step
 STAGING = os.path.join(ROOT, "raw_only")
 
 
@@ -523,6 +523,10 @@ def main():
         if AH.main([]) != 0:
             raise Gate("Ah-throughput sidecar did not reach status ok for the new corpus (M422)")
         mark("ah_throughput")
+        import throughput_c1 as TC1     # M999 (M951): the second integration rule's sidecar, needed by every rule-aware reader in the arrays build
+        if TC1.main([]) != 0:
+            raise Gate("throughput sidecar (throughput_c1.csv) did not reproduce the master under the released rule (M999)")
+        mark("throughput_c1")
         arrays = step4_arrays(dm_disk, stage, a.recompute_m119v2)
         mark("step4_post")
         arrays["determinism"] = block

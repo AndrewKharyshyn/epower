@@ -6,6 +6,7 @@ import pandas as pd
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 os.chdir(ROOT); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import exposure_frame as XF
+os.environ["XT_THROUGHPUT_RULE"] = "r0"   # M999: the known answers below are those of the zero-crossing split; C1 is covered by test_m951_throughput and the lines marked C1
 
 dm = pd.read_csv("drive_master.csv", low_memory=False)
 os.environ.pop("XT_EXPOSURE_BASIS", None)
@@ -14,6 +15,7 @@ os.environ.pop("XT_EXPOSURE_BASIS", None)
 os.environ.pop("XT_EXPOSURE_BASIS", None)
 assert XF.DEFAULT_BASIS == "rated5Ah" and XF.basis_from_env() == "rated5Ah"
 assert XF.exposure_frame(dm, "legacy2p1kWh") is dm
+assert XF.exposure_frame(dm, "legacy2p1kWh", rule="c1") is not dm          # C1: the legacy basis is no longer the master frame
 os.environ["XT_EXPOSURE_BASIS"] = "legacy2p1kWh"
 assert XF.exposure_frame(dm) is dm and XF.row_overrides() is None
 os.environ.pop("XT_EXPOSURE_BASIS", None)
@@ -60,9 +62,14 @@ assert dm["gtc"].equals(pd.read_csv("drive_master.csv", low_memory=False)["gtc"]
 a = json.load(open("summary_arrays.json", encoding="utf-8"))
 ex = a["capacityBasis"]["exposure"]
 clean = (dm["ens_outlier_v2"].astype("object") == False).to_numpy() & fin  # noqa: E712
-assert abs(ah[clean].sum() / 5.0 - ex["chargeReferences"]["rated_5.0Ah"]["grossTurnoverAhPerRef"]) < 0.06
-assert abs(rf.loc[clean, "gtc"].sum() - ex["chargeReferences"]["rated_5.0Ah"]["grossTurnoverAhPerRef"]) < 0.06
-assert abs(dm.loc[clean, "gtc"].sum() - ex["energyReferences"]["legacy_2.1kWh"]["grossTurnoverGTC"]) < 0.06
+# M999: the payload is on the active rule (C1), so this section reads both bases under it
+rule = XF.TR.DEFAULT_RULE
+r4 = XF.exposure_frame(dm, "rated5Ah", rule=rule)
+l4 = XF.exposure_frame(dm, "legacy2p1kWh", rule=rule)
+ah4 = r4["gross_throughput_ah"]
+assert abs(ah4[clean].sum() / 5.0 - ex["chargeReferences"]["rated_5.0Ah"]["grossTurnoverAhPerRef"]) < 0.06
+assert abs(r4.loc[clean, "gtc"].sum() - ex["chargeReferences"]["rated_5.0Ah"]["grossTurnoverAhPerRef"]) < 0.06
+assert abs(l4.loc[clean, "gtc"].sum() - ex["energyReferences"]["legacy_2.1kWh"]["grossTurnoverGTC"]) < 0.06
 ratio = rf.loc[fin, "gtc"].sum() / dm.loc[fin, "gtc"].sum()
 assert 1.10 < ratio < 1.20
 

@@ -128,6 +128,7 @@ def build(master_path=None, out_dir=None):
 
     # first pass: per-drive derived fields
     _XO = _load_exposure_frame().row_overrides(master_path=master_path)   # M414: None on the legacy basis
+    _load_exposure_frame().rule_overlay({r["file"].strip(): r for r in rows}, master_path=master_path)   # M999: active integration rule
     for r in rows:
         fname = r["file"].strip()
         if fname in exclusions or fname in e4orce:

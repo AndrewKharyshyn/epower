@@ -8,7 +8,9 @@ A = json.load(open("summary_arrays.json", encoding="utf-8"))
 U = A["comparisonCube"]["urbanContrast"]
 dm = pd.read_csv("drive_master.csv", low_memory=False)
 reg = pd.read_csv("seasonal_drive_master.csv", low_memory=False)[["file", "thermal_regime"]]
-d = dm.merge(reg, on="file", how="left")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+import throughput_frame as TF   # M999: the payload is on the active integration rule
+d = TF.throughput_frame(dm).merge(reg, on="file", how="left")
 flag = lambda c: d[c].astype(str).str.strip().str.lower().eq("true")
 d = d[~(flag("ens_invalid") | flag("ens_outlier_v2"))]
 u = d[d.drive_type.astype(str).str.strip().str.lower().replace({"city": "urban"}).eq("urban") & d.thermal_regime.eq("cold") & d.gross_throughput_kwh.notna() & d.distance_km.gt(0)]

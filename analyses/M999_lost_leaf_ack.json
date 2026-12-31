@@ -1,0 +1,36 @@
+{
+ "ruling": "analyses/M999_lost_leaf_director_ruling.json",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "leaves": {
+  "_artifactStamps/restartTemperature/reissuedFrom": {
+   "previous": "91c147b1d7c31ab572375fdcc2f12bdc"
+  },
+  "_artifactStamps/restartTemperature/reissueNote": {
+   "previous": "M930c: master hash re-issued (stamp re-pointed to the M930c master; content unchanged; equivalent per M930c_equivalence, sha256 d1e9b14e361ede8976fabab5cf10af7a566487dd7c1e7f3f109bc05fa3ac3501); the two masters differ only in the column distance_source; at 2026-12-20T06:30:48.382471+00:00"
+  },
+  "_artifactStamps/urbanContrastBalance/reissuedFrom": {
+   "previous": "eb7eeecf78689b4a041193e5feb4f7f6"
+  },
+  "_artifactStamps/urbanContrastBalance/reissueNote": {
+   "previous": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+  },
+  "_artifactStamps/urbanContrastBlocks/reissuedFrom": {
+   "previous": "eb7eeecf78689b4a041193e5feb4f7f6"
+  },
+  "_artifactStamps/urbanContrastBlocks/reissueNote": {
+   "previous": "M939: master hash re-issued; only eng_load_abs_mean / eng_load_abs_max / eng_load_abs_p95 of 10 drives changed (sample-level quarantine of 13 samples above 300 %; analyses/M939_resplice_check.json); no consumer of those columns outside the Records; block content and computation status unchanged."
+  },
+  "generatorFeasibility/list/4/flags/3": {
+   "previous": "SoC change of 10 points or more"
+  },
+  "generatorFeasibility/list/5/flags/2": {
+   "previous": "SoC change of 10 points or more"
+  },
+  "generatorFeasibility/list/5/flags/3": {
+   "previous": "no ambiguous charge (dual = 0)"
+  },
+  "generatorFeasibility/list/8/flags/2": {
+   "previous": "high stationary share"
+  }
+ }
+}

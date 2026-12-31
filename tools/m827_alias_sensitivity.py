@@ -18,6 +18,17 @@ import gtr_interval_sens as G
 RE = G.RE
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def _cols(raw):
     return set(pd.read_csv(RE.BASE + raw, nrows=0).columns)
 
@@ -92,6 +103,7 @@ def build(dm, names):
 def main(argv):
     dry = "--dry-run" in argv
     dm = pd.read_csv(os.path.join(ROOT, "drive_master.csv"), low_memory=False)
+    dm = _rule_frame(dm)
     p = os.path.join(ROOT, "summary_arrays.json")
     raw = open(p, encoding="utf-8", newline="").read()
     A = json.loads(raw)

@@ -1,3 +1,4 @@
+// M999: pins re-pinned for the integration-rule switch (data-bound figures, the zero-crossing totals beside throughput / GTC / FCE, the rule-choice sentence; analyses/M999_spec.md); old pins differ only there.
 // M802 (analyses/M802_spec.md Rev 2, Wave D Conclusions): structure test. Statement source (text, status, metric) is byte-identical to the pre-M802 hashes; synthesis comes before the register; the register is collapsed and opens on a link click; every GeneralGroup links to an existing register group.
 // M981: pins re-pinned (wording: plainer text, unsupported claims withdrawn (analyses/M981_spec.md)); old pins reproduced from the origin/main build.
 // M980: pins re-pinned (SoC ceiling wording, Records 130+ note, rpm-unknown charge note (analyses/M980_spec.md)); old pins reproduced from the origin/main build.
@@ -16,8 +17,8 @@ const gg1 = idx(/<GeneralGroup title=/, tab), eg1 = idx(/<EvidenceGroup title=/,
 const lastIdx = (re, from, to) => { let r = -1; for (let i = from; i < to; i++) if (re.test(src[i])) r = i; return r; };
 const regEnd = lastIdx(/^\s*<\/EvidenceGroup>/, eg1, eg1 + 400), genEnd = lastIdx(/^\s*<\/GeneralGroup>/, gg1, gg1 + 100);
 t('synthesis comes before the register in the source', gg1 > 0 && eg1 > gg1);
-t('register statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804, M805, M813, M817, M818 and M819)', hash(src.slice(eg1, regEnd + 1)) === 'f35ac23c5d77fd083a8b9e4dd938b7714c386af228ad95e60703632d42492429');
-t('synthesis statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804 and M805)', hash(src.slice(gg1, genEnd + 1)) === 'eb0d4e5e4338fb70c50ff796643549fc90ccd365fc62ae663b6cc1e8029cf15c');
+t('register statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804, M805, M813, M817, M818 and M819)', hash(src.slice(eg1, regEnd + 1)) === 'e85132f05e6bc1ae0c727f2b21b5c1aec9da5a7ddd53fe41a1b6bf9b9372705f');
+t('synthesis statements (text, status, metric) are pinned (M802 hashes, re-pinned by M803, M804 and M805)', hash(src.slice(gg1, genEnd + 1)) === 'eb2ec8a788be6e0b77bb1c70fef17b31ecbcd34c4d4b10f997380ff99db068a8');
 const regTitles = src.slice(eg1, regEnd + 1).map(x => (x.match(/<EvidenceGroup title="([^"]+)"/) || [])[1]).filter(Boolean);
 const gens = src.slice(gg1, genEnd + 1).map(x => x.match(/<GeneralGroup title="([^"]+)" evidence=\{\["([^"]+)"\]\}>/)).filter(Boolean);
 const nGen = src.slice(gg1, genEnd + 1).filter(x => /<GeneralGroup title=/.test(x)).length;

@@ -28,6 +28,17 @@ FAST_S = _RR.THRESHOLD_S
 POWER = 0.8
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 # ------------------------------------------------------------------------------------------------ cluster-robust inference
 def _codes(groups):
     u, inv = np.unique(np.asarray(groups), return_inverse=True)
@@ -335,6 +346,7 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     os.chdir(ROOT)
     dm = pd.read_csv("drive_master.csv", low_memory=False)
+    dm = _rule_frame(dm)
     raw = open("summary_arrays.json", "r", encoding="utf-8", newline="").read()
     A0 = json.loads(raw)
     blk = _round(build(dm, released=A0.get("degradationTrends")))

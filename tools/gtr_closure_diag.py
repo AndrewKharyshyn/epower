@@ -17,6 +17,17 @@ import fuel_recon as FR
 
 NB, SEED = 4000, 42
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def _norm(fn):
     import re
     m = re.match(r"^(\d{4})-?(\d{2})-?(\d{2})[ _](\d{2})-?(\d{2})-?(\d{2})\.csv$", fn)
@@ -123,6 +134,7 @@ def main():
     a = ap.parse_args()
     assert not (a.m372 and a.ingest), "--m372 and --ingest are exclusive"
     dm = pd.read_csv(os.path.join(ROOT, "drive_master.csv"))
+    dm = _rule_frame(dm)
     names = _raw_names()
     skipped = {"no_file": 0, "no_fuel": 0, "outlier": 0, "none": 0}
     elig = []

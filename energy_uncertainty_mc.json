@@ -3,86 +3,86 @@
  "grossThroughputMC": {
   "nDraws": 20000,
   "seed": 20260822,
-  "nominalReleasedThroughputKwh": 2312.2592,
+  "nominalReleasedThroughputKwh": 2405.3383,
   "throughputKwh": {
-   "p2_5": 2311.7711,
-   "p16": 2313.1906,
-   "p50": 2315.9615,
-   "p84": 2318.8442,
-   "p97_5": 2320.1906,
-   "meanShiftFromNominalPct": 0.1612
+   "p2_5": 2404.8509,
+   "p16": 2406.2699,
+   "p50": 2409.0439,
+   "p84": 2411.9215,
+   "p97_5": 2413.2726,
+   "meanShiftFromNominalPct": 0.155
   },
   "gtc": {
-   "p2_5": 1100.8434,
-   "p16": 1101.5193,
-   "p50": 1102.8388,
-   "p84": 1104.2115,
-   "p97_5": 1104.8527,
-   "nominal": 1101.076
+   "p2_5": 1145.1671,
+   "p16": 1145.8428,
+   "p50": 1147.1638,
+   "p84": 1148.534,
+   "p97_5": 1149.1774,
+   "nominal": 1145.399
   },
   "fce": {
-   "p2_5": 550.4217,
-   "p16": 550.7597,
-   "p50": 551.4194,
-   "p84": 552.1058,
-   "p97_5": 552.4263,
-   "nominal": 550.538
+   "p2_5": 572.5835,
+   "p16": 572.9214,
+   "p50": 573.5819,
+   "p84": 574.267,
+   "p97_5": 574.5887,
+   "nominal": 572.7
   },
   "sourceBudget": {
-   "ivAlignmentToleranceOnlyPct": 0.0512,
-   "quantizationOnlySdPct": 8e-05,
-   "gapTruncationOnlyMaxPct": 0.359
+   "ivAlignmentToleranceOnlyPct": 0.0486,
+   "quantizationOnlySdPct": 7e-05,
+   "gapTruncationOnlyMaxPct": 0.3451
   },
   "dataQualityNote": {
-   "finding": "The 1500->2000 ms tolerance-widening effect (0.095 kWh corpus-wide) is concentrated in a few drives rather than spread evenly: the top 2 contributor(s) account for 58.7% of it. Per drive (current master): 20260610_094100.csv: nominal 9.905 kWh at 1500 ms, +0.0376 kWh (0.38%) at 2000 ms; 20260515_222240.csv: nominal 2.9667 kWh at 1500 ms, +0.0183 kWh (0.62%) at 2000 ms. These are tolerance sensitivities of drives that carry non-zero released energy, not zero-energy files; the cause (voltage-sample interval relative to the tolerance) is not tested here. The remaining contributors are listed below.",
+   "finding": "The 1500->2000 ms tolerance-widening effect (0.11 kWh corpus-wide) is concentrated in a few drives rather than spread evenly: the top 2 contributor(s) account for 55.3% of it. Per drive (current master): 20260610_094100.csv: nominal 9.905 kWh at 1500 ms, +0.0334 kWh (0.34%) at 2000 ms; 20260515_222240.csv: nominal 2.9667 kWh at 1500 ms, +0.0273 kWh (0.92%) at 2000 ms. These are tolerance sensitivities of drives that carry non-zero released energy, not zero-energy files; the cause (voltage-sample interval relative to the tolerance) is not tested here. The remaining contributors are listed below.",
    "topContributors": [
     {
      "file": "20260610_094100.csv",
      "nominalKwh_1500ms": 9.905,
-     "deltaKwh_1500to2000ms": 0.0376,
-     "cumulativePctOfTotalWidening": 39.5
+     "deltaKwh_1500to2000ms": 0.0334,
+     "cumulativePctOfTotalWidening": 30.5
     },
     {
      "file": "20260515_222240.csv",
      "nominalKwh_1500ms": 2.9667,
-     "deltaKwh_1500to2000ms": 0.0183,
-     "cumulativePctOfTotalWidening": 58.7
+     "deltaKwh_1500to2000ms": 0.0273,
+     "cumulativePctOfTotalWidening": 55.3
     },
     {
      "file": "20260515_191551.csv",
      "nominalKwh_1500ms": 1.2062,
      "deltaKwh_1500to2000ms": 0.0105,
-     "cumulativePctOfTotalWidening": 69.8
+     "cumulativePctOfTotalWidening": 64.8
     },
     {
      "file": "2026-12-01_19-55-00.csv",
      "nominalKwh_1500ms": 0.818,
      "deltaKwh_1500to2000ms": 0.0086,
-     "cumulativePctOfTotalWidening": 78.9
+     "cumulativePctOfTotalWidening": 72.7
     },
     {
      "file": "20260523_144629.csv",
      "nominalKwh_1500ms": 2.5563,
      "deltaKwh_1500to2000ms": 0.0059,
-     "cumulativePctOfTotalWidening": 85.1
+     "cumulativePctOfTotalWidening": 78.1
     }
    ],
-   "corpusTotalKwh": 0.095
+   "corpusTotalKwh": 0.11
   },
   "method": "Monte Carlo over cached per-drive Tier-1 diagnostics (energy_mc_precompute.py): I/V alignment tolerance drawn Uniform(500,2000 ms) per draw, per-drive throughput piecewise-linearly interpolated from a real 7-point tolerance-grid re-integration (not extrapolated); ADC quantization drawn per-drive Normal(0, delta-method SD); missing-sample/gap-truncation coverage drawn as a single per-draw severity weight in [0,1] applied to each drive's own possible-missing-energy bound (excess time beyond the pipeline's 5s integration-step cap, times that drive's own median |power|) -- always additive, since DT_CAP_S truncation is a one-sided conservative-low bias, never an over-count. Offset-UNCORRECTED, matching the released convention (offsetUncertainty.correctionScope): see offsetGrossSensitivity for what applying it would cost."
  },
  "offsetGrossSensitivity": {
   "basis": "Literal raw re-integration at the released point-estimate offset (sample-level subtraction from raw current before the discharge/charge split), one extra pass per drive in Tier 1 -- not an estimate. Answers offsetUncertainty.correctionScope's own open question: \"quantifying it requires a raw re-integration pass.\"",
-  "dThroughputKwhPerOffsetA": -21.6447,
+  "dThroughputKwhPerOffsetA": -21.9594,
   "atPointEstimateOffsetA": -0.3912,
-  "throughputShiftKwh": 8.4674,
-  "throughputShiftPct": 0.3662,
+  "throughputShiftKwh": 8.5905,
+  "throughputShiftPct": 0.3571,
   "throughputShiftAcrossCi95Kwh": [
-   8.989,
-   7.9003
+   9.1197,
+   8.0152
   ],
-  "dDischargeKwhPerOffsetA": -65.9832,
-  "dChargeKwhPerOffsetA": 44.3385,
+  "dDischargeKwhPerOffsetA": -66.1405,
+  "dChargeKwhPerOffsetA": 44.1811,
   "note": "A constant current offset does NOT cancel in a |I| integral the way it cancels in signed net draw -- shifting raw current by the released offset (-0.3912 A) INCREASES gross throughput here, it does not leave it unchanged. This is reported as a sensitivity alongside the released (offset-uncorrected) values, not applied to them: whether to extend the offset adjustment to gross metrics is a convention decision, not a data question."
  },
  "netDrawCorrMC": {
@@ -109,36 +109,36 @@
   "trueTrapezoidal": {
    "n": 934,
    "nSkipped": 0,
-   "maxAbsDevWh": 453.02,
-   "meanAbsDevWh": 0.93,
-   "p95AbsDevWh": 0.87,
-   "maxAbsDevPctThroughput": 245.5774,
-   "meanAbsDevPctThroughput": 0.2958,
-   "p95AbsDevPctThroughput": 0.0675,
+   "maxAbsDevWh": 852.76,
+   "meanAbsDevWh": 28.26,
+   "p95AbsDevWh": 135.19,
+   "maxAbsDevPctThroughput": 236.9058,
+   "meanAbsDevPctThroughput": 0.9963,
+   "p95AbsDevPctThroughput": 1.6138,
    "maxAbsDevPctFile": "20260813_144601.csv",
-   "medianAbsDevPctThroughput": 0.0035,
-   "nDrivesAbsDevPctAbove1": 9,
-   "meanAbsDevPctThroughputWithoutLargest": 0.0329
+   "medianAbsDevPctThroughput": 0.6604,
+   "nDrivesAbsDevPctAbove1": 220,
+   "meanAbsDevPctThroughputWithoutLargest": 0.7434
   },
   "midpointRule": {
    "n": 934,
    "nSkipped": 0,
-   "maxAbsDevWh": 3042.93,
-   "meanAbsDevWh": 100.86,
-   "p95AbsDevWh": 529.16,
-   "maxAbsDevPctThroughput": 289.7935,
-   "meanAbsDevPctThroughput": 3.0621,
-   "p95AbsDevPctThroughput": 6.1199
+   "maxAbsDevWh": 523.18,
+   "meanAbsDevWh": 3.29,
+   "p95AbsDevWh": 8.84,
+   "maxAbsDevPctThroughput": 267.0957,
+   "meanAbsDevPctThroughput": 0.4903,
+   "p95AbsDevPctThroughput": 0.6357
   },
   "downsampleComparison1Hz": {
    "n": 934,
    "nSkipped": 0,
-   "maxAbsDevWh": 1416.13,
-   "meanAbsDevWh": 72.58,
-   "p95AbsDevWh": 327.63,
-   "maxAbsDevPctThroughput": 7.3409,
-   "meanAbsDevPctThroughput": 2.0905,
-   "p95AbsDevPctThroughput": 4.1187
+   "maxAbsDevWh": 4103.46,
+   "meanAbsDevWh": 172.22,
+   "p95AbsDevWh": 835.98,
+   "maxAbsDevPctThroughput": 15.9059,
+   "meanAbsDevPctThroughput": 4.6605,
+   "p95AbsDevPctThroughput": 9.4605
   },
   "coulombCrossCheck": {
    "n": 934,
@@ -150,34 +150,34 @@
   "dataQualityNote": {
    "topContributorsTrueTrapezoidal": [
     {
+     "file": "20260621_164617.csv",
+     "absDevWh": 852.8,
+     "nISamples": 6477,
+     "nVSamples": 6477
+    },
+    {
+     "file": "20260619_122407.csv",
+     "absDevWh": 837.6,
+     "nISamples": 8303,
+     "nVSamples": 8303
+    },
+    {
+     "file": "20260720_134059.csv",
+     "absDevWh": 585.0,
+     "nISamples": 7697,
+     "nVSamples": 7697
+    },
+    {
      "file": "20260813_144601.csv",
-     "absDevWh": 453.0,
+     "absDevWh": 464.0,
      "nISamples": 73,
      "nVSamples": 74
     },
     {
-     "file": "20260610_094100.csv",
-     "absDevWh": 67.7,
-     "nISamples": 2903,
-     "nVSamples": 2902
-    },
-    {
-     "file": "20260515_222240.csv",
-     "absDevWh": 38.5,
-     "nISamples": 889,
-     "nVSamples": 889
-    },
-    {
-     "file": "20260517_112115.csv",
-     "absDevWh": 25.2,
-     "nISamples": 242,
-     "nVSamples": 242
-    },
-    {
-     "file": "20260515_075207.csv",
-     "absDevWh": 21.2,
-     "nISamples": 250,
-     "nVSamples": 324
+     "file": "20260716_115134.csv",
+     "absDevWh": 439.4,
+     "nISamples": 7788,
+     "nVSamples": 7788
     }
    ],
    "finding": "The largest absolute deviations occur in drives with very different sample counts (see topContributorsTrueTrapezoidal). One possible mechanism is linear interpolation across a logging gap: the interpolated sub-intervals can each pass the DT_CAP_S cap although they lie inside one real gap, so energy is over-credited there. This has not been established drive by drive; sensitivity to the alignment method (interpolation or nearest match) is another candidate."

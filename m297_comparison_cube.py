@@ -31,6 +31,18 @@ CLASSES = [("urban", "Urban"), ("mixed", "Mixed"), ("mixed_highway", "Mixed High
 COHORTS = ["all", "warm", "shoulder", "cold"]
 
 dm = pd.read_csv(P("drive_master.csv"), low_memory=False)
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
+dm = _rule_frame(dm)
 reg = pd.read_csv(P("seasonal_drive_master.csv"), low_memory=False)[["file", "thermal_regime"]]
 d = dm.merge(reg, on="file", how="left")
 flag = lambda c: d[c].astype(str).str.strip().str.lower().eq("true")

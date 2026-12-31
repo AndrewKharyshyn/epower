@@ -15,6 +15,7 @@ ROUTED = {"tools/records_support.py": "exposure_frame() for the capacity referen
           "tools/highway_session_gtc.py": "exposure_frame(dm, RATED) gross_throughput_ah, unrounded Ah per date (M488)",
           "tools/exposure_basis_refresh.py": "exposure_frame(dm, 'legacy2p1kWh') for the legacy disclosure values of the exposureBasis block (M423)"}
 LEGACY_BY_DESIGN = {
+    "tools/throughput_frame.py": "M999: the integration-rule substitution applied UNDER tools/exposure_frame.py; rule_block writes gtc and fce totals through exposure_frame (rated basis)",
     "tools/m950_integration.py": "M950 study: reports the master gtc and fce sums (legacy 2.1 kWh reference, labelled gtcMasterBasis/fceMasterBasis) scaled by the rule ratio; nothing is published or recomputed from them",
     "tools/throughput_c1.py": "M951: rebuilds the legacy 2.1 kWh gtc and fce under both integration rules (r0 to reproduce the master, c1 to the sidecar); the rated basis takes Ah, applied in stage S2",
     "throughput_rule.py": "M951: only names the rule-dependent master columns (gtc, fce among them); it reads no data",

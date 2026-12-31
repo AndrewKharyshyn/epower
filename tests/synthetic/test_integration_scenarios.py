@@ -22,6 +22,7 @@ def iv(times_s, p_kw, v_volts=400.0, v_times=None):
     return I, ser(vt, np.full(len(vt), v_volts))
 
 
+os.environ["XT_THROUGHPUT_RULE"] = "r0"   # M999: the known answers below are those of the zero-crossing split; C1 is covered by test_m951_throughput and the lines marked C1
 H = 1.0 / 3600.0
 close = lambda a, b, tol=1e-9: abs(a - b) < tol
 # 1. constant power: every interpolation rule gives the same energy

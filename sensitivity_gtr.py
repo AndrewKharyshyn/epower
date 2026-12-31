@@ -52,9 +52,21 @@ BASE = RE.BASE
 _C = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'summary_arrays.json'), encoding='utf-8'))['generatorTractionRecon']['corpus']
 SHIPPED = dict(gen100=_C['generator'], trac100=_C['tractionGross'], fgen=_C['fGen'], etaBus=_C['etaBus'])
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 # ---- drive set + per-drive cache (load once) ----------------------------------
 def build_cache():
     dm = pd.read_csv(BASE + 'drive_master.csv')
+    dm = _rule_frame(dm)
     master = {r['file']: r for _, r in dm.iterrows()}
     _CONST = FR.corpus_offset(dm)[0]     # M350: fail-closed corpus offset (a NaN master offset used to stay NaN -> battery term suppressed)
     targets = [f for f in dm['file'] if os.path.exists(BASE + f) and FR._has_fuel(BASE + f)]

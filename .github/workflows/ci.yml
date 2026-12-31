@@ -143,6 +143,7 @@ jobs:
           python tests/synthetic/test_m949_spread.py
           python tests/synthetic/test_m950_integration.py
           python tests/synthetic/test_m951_throughput.py
+          python tests/synthetic/test_throughput_readers.py
           python tests/synthetic/test_ci_basis.py
           python tests/synthetic/test_cohort_observed.py
           python tests/synthetic/test_crate_axes.py
@@ -543,6 +544,7 @@ jobs:
           python tests/synthetic/test_exposure_readers.py
           python tests/synthetic/test_m404_wording.py
           python tests/synthetic/test_encoding_guard.py
+          python tests/synthetic/test_m999_wording.py
           python tests/synthetic/test_eligibility.py
           python tests/synthetic/test_ambient_provenance.py
           python tests/synthetic/test_v6_prep_parity.py

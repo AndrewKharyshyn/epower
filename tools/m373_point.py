@@ -37,6 +37,18 @@ PRE_M366 = "3845725"
 t0 = time.time()
 assert md5(os.path.join(ROOT, "drive_master.csv")) == MASTER_MD5 and md5(RE.BASE + "drive_master.csv") == MASTER_MD5, "drive_master.csv MD5"
 dm = pd.read_csv(RE.BASE + "drive_master.csv")
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
+dm = _rule_frame(dm)
 date_of = dict(zip(dm["file"], dm["date"].astype(str)))
 meta = {"point": P, "rawDir": RAWDIR, "specSha256": m377_pin.spec_sha(f"analyses/{TAG}_spec.md"), "tag": TAG, "gitHead": git("rev-parse", "--short", "HEAD").strip(),
         "scriptSha256": {f: sha(f)[:16] for f in ("tools/m373_point.py", "sensitivity_gtr.py", "simultaneity_gtr.py", "speed_split.py", "recon_engine.py", "fuel_recon.py", "model_constants.py")},

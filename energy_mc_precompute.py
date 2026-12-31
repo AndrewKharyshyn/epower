@@ -55,6 +55,7 @@ itself, test the ALGORITHM's own accuracy, which is what M220.1 adds.
 import json
 import numpy as np
 import pandas as pd
+import throughput_rule as TR
 from drive_raw_cache import fast_time as _ft   # M386 (audit F21): exact, faster replacement of pd.to_datetime on raw time strings
 
 # ---- constants, copied verbatim from compute_drive_summary_v6.py so this
@@ -137,23 +138,9 @@ def _integrate(I, V, tol_ms, offset_a=0.0):
     e['P'] = e['Id'] * e['V'] / 1000.0
     gap_s = e['t'].diff().dt.total_seconds()
     dt_h = gap_s.clip(lower=0, upper=DT_CAP_S).fillna(0) / 3600.0
-    # F11 (M229): zero-crossing-aware directional integration, byte-for-byte the
-    # same construction as compute_drive_summary_v6.py's F01 repair. Forming the
-    # trapezoidal mid-power before the +/- split let within-interval
-    # discharge<->charge crossings cancel in the gross metrics; splitting the
-    # piecewise-linear power at its zero crossing removes that cancellation while
-    # leaving non-crossing intervals byte-identical to the released trapezoid.
-    _P = e['P'].to_numpy()
-    _dt = dt_h.to_numpy()
-    _p0 = np.nan_to_num(np.concatenate([[np.nan], _P[:-1]]), nan=0.0)
-    _cross = (_p0 * _P) < 0
-    _absum = np.abs(_p0) + np.abs(_P)
-    _den = np.where(_absum > 0, 2.0 * _absum, 1.0)
-    _disc_c = _dt * ((_p0 > 0) * _p0**2 + (_P > 0) * _P**2) / _den
-    _chg_c = _dt * ((_p0 < 0) * _p0**2 + (_P < 0) * _P**2) / _den
-    _signed = _dt * (_p0 + _P) / 2.0
-    _disc = np.where(_cross, _disc_c, np.where(_signed > 0, _signed, 0.0))
-    _chg = np.where(_cross, _chg_c, np.where(_signed < 0, -_signed, 0.0))
+    # F11 (M229) / M999 (M951): the same split function as the throughput sidecar; the active rule (r0 zero-crossing split, c1 direction-separated
+    # trapezoid) is the one the master frame passed to build() carries.
+    _disc, _chg = TR.split(dt_h.to_numpy(), e['P'].to_numpy(), TR.rule_from_env())
     dis = float(_disc.sum())
     chg = float(_chg.sum())
     e['gap_s'] = gap_s
@@ -243,16 +230,7 @@ def _integration_alt_estimators(I, V, soc, dis_ref, chg_ref,
         # by ~0; leaving the old mid-power-before-split form here would have
         # manufactured a spurious ~2.5% "convention" spread that is really the
         # integration defect, inflating the Monte-Carlo band.
-        p0 = Pw[:-1]
-        p1 = Pw[1:]
-        cross = (p0 * p1) < 0
-        absum = np.abs(p0) + np.abs(p1)
-        den = np.where(absum > 0, 2.0 * absum, 1.0)
-        disc_c = dt_h * ((p0 > 0) * p0**2 + (p1 > 0) * p1**2) / den
-        chg_c = dt_h * ((p0 < 0) * p0**2 + (p1 < 0) * p1**2) / den
-        signed = dt_h * (p0 + p1) / 2.0
-        disc_tt = np.where(cross, disc_c, np.where(signed > 0, signed, 0.0))
-        chg_ttv = np.where(cross, chg_c, np.where(signed < 0, -signed, 0.0))
+        disc_tt, chg_ttv = TR.split(np.concatenate([[0.0], dt_h]), Pw, TR.rule_from_env())
         dis_tt = float(disc_tt.sum()); chg_tt = float(chg_ttv.sum())
         out['trueTrapezoidal'] = {
             'dischargeKwh': round(dis_tt, 6), 'chargeKwh': round(chg_tt, 6),
@@ -638,6 +616,10 @@ def build(raw_dir, dm, tol_grid_ms=TOL_GRID_MS, offset_point_a=OFFSET_POINT_A):
 
 if __name__ == '__main__':
     dm = pd.read_csv('drive_master.csv')
+    if TR.rule_from_env() == TR.C1:   # M999: the nominal check compares with gross energy on the same rule
+        _sp = _ilu_cr.spec_from_file_location('throughput_frame', _os_cr.path.join(_os_cr.path.dirname(_os_cr.path.abspath(__file__)), 'tools', 'throughput_frame.py'))
+        _tf = _ilu_cr.module_from_spec(_sp); _sp.loader.exec_module(_tf)
+        dm = _tf.throughput_frame(dm)
     # P1-02: use the current released two-pass offset rather than the module
     # literal, so the per-drive offset-on-gross sensitivity tracks the corpus.
     try:

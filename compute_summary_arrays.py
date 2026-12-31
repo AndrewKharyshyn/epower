@@ -18189,6 +18189,25 @@ def _pin_legacy(df):
     return out
 
 
+_XB_R0 = {'dm': None}   # M999: the frame as written by the pipeline (r0 rule, legacy basis)
+
+
+def _pin_r0(df):
+    """M999 (M951 spec section 3): the inputs that stay on the released rule and the legacy basis (F-13 contamination audit, the dailyFingerprints ML feature).
+    Identity when no frame is registered or nothing was substituted."""
+    R = _XB_R0['dm']
+    xf = _load_exposure_frame()
+    if R is None or (xf.basis_from_env() == 'legacy2p1kWh' and xf.TR.rule_from_env() == xf.TR.R0):
+        return df
+    out = df.copy()
+    for c in tuple(xf.EXPOSURE_COLUMNS) + tuple(xf.TR.REPLACED_COLUMNS):
+        if c in out.columns and c in R.columns:
+            out[c] = R.loc[out.index, c]
+    out = out.drop(columns=[c for c in ('gross_discharge_ah', 'gross_charge_ah', 'gross_throughput_ah') if c in out.columns])
+    out.attrs.pop('exposureBasis', None)
+    return out
+
+
 def _xbasis(dm=None):
     """M415: exposure basis of the frame in use (legacy2p1kWh unless the rated5Ah flip is requested); the raw-pass accumulators read the environment switch."""
     if dm is not None and getattr(dm, 'attrs', None) and dm.attrs.get('exposureBasis'):
@@ -18263,7 +18282,8 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     # M414 (analyses/M413_spec.md): the exposure normalisation reference is chosen in ONE place. Default basis legacy2p1kWh returns the very same
     # DataFrame (byte-identical build); the rated5Ah flip (M415) is applied to switched leaves only, by an allow-listed splice of build B vs build A.
     del _DRIVE_ERRORS[:]
-    _XB_LEGACY['dm'] = dm
+    _XB_R0['dm'] = dm
+    _XB_LEGACY['dm'] = _load_exposure_frame().exposure_frame(dm, 'legacy2p1kWh')   # M999: the legacy frame carries the active integration rule
     dm = _load_exposure_frame().exposure_frame(dm)
     # M44 (2026-07-19): frame_loader(fname)->slim DataFrame (drive_raw_cache)
     # replaces the 5x-repeated raw CSV parse; outputs are byte-identical.
@@ -18285,6 +18305,10 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     # M62: standing reconciliation of the hand-typed session ledgers.
     arrays['sessionLedgerAudit'] = _session_ledger_audit(dm, session_cfg)
     arrays['jun20Batch'] = _dated_batch_summary(dm, '2026-06-20')
+    # M999: both integration rules' headline totals, from the unswitched master; absent in an r0 control build.
+    _ef = _load_exposure_frame()
+    if _ef.TR.rule_from_env() == _ef.TR.C1:
+        arrays['throughputRule'] = _ef.TF.rule_block(_XB_R0['dm'])
     # M59 (2026-07-27): session-adjacency derivation of the SoC-band reset
     # window (audit item left open by M45). Master-derived only.
     arrays['socBandReset'] = _soc_band_reset(dm)
@@ -18865,7 +18889,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
         # criterion (matching M227.1's treatment, not this session's usual
         # merge-into-existing-key pattern).
         arrays['dailyFingerprints'] = _daily_fingerprints(
-            _pin_legacy(dm), ambient_by_drive=ambient_by_drive, frame_loader=frame_loader)   # M415: legacy ML feature gtcMean
+            _pin_r0(dm), ambient_by_drive=ambient_by_drive, frame_loader=frame_loader)   # M415: legacy ML feature gtcMean; M999: on r0
         arrays['thermalWarmupLag'] = _thermal_warmup_lag(
             dm, frame_loader=frame_loader)
         arrays['socBalancedFuel'] = _soc_balanced_fuel(
@@ -19072,7 +19096,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     arrays['observedMix'] = _audit_observed_mix(_pin_legacy(dm), annual_km=_ann,
                                                 threshold_gtc=_thr)
     arrays['offsetUncertainty'] = _audit_offset_uncertainty(dm)
-    arrays['contaminationSensitivity'] = _audit_contamination_sensitivity(dm)
+    arrays['contaminationSensitivity'] = _audit_contamination_sensitivity(_pin_r0(dm))   # M999: ML audit stays on the released rule
     # M77 (2026-07-30): matched-population RF/FCE ledger. Replaces the retired
     # available-case "within 1%" ratio (a coverage-denominator artifact). RF and
     # FCE are strongly correlated per-drive but RF is systematically ~7-8%

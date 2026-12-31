@@ -423,6 +423,14 @@ def _tost_halves(recs, dates, n_days_total):
             "note": "heterogeneity check across interleaved weeks, not a correctness check; an unpowered test defaults to the conservative outcome"}
 
 
+def _rule_inputs(master, sidecar):
+    """M999 (M951): the exposure table only follows the active integration rule; eligibility, offset and level tests keep the released-rule master (spec M951 section 3)."""
+    import exposure_frame as XF
+    if XF.TR.rule_from_env() == XF.TR.R0:
+        return master, sidecar
+    return XF.TF.throughput_frame(master), pd.read_csv(XF.TF.SIDECAR, encoding="utf-8", dtype={"raw_sha256": str}, keep_default_na=False, na_values=[""])
+
+
 def estimate(master, records, sidecar=None):
     """Pure: capacityBasis block from the master frame (file, date, ens_outlier_v2) and the extraction records {file: rec|None}."""
     flag = master["ens_outlier_v2"].map(lambda v: str(v).strip().lower())
@@ -558,7 +566,7 @@ def estimate(master, records, sidecar=None):
         block["zeroCurrentCheck"] = CT.zero_current(base, [dix[date[f]] for f, _ in base], nd, W)
         if sidecar is not None:
             block["keyOnTest"] = CT.keyon_test(master, sidecar, extras)
-            block["exposure"] = CT.exposure(master, sidecar, _est(prim.get("B")), _est(prim.get("B_kwh")))
+            block["exposure"] = CT.exposure(*_rule_inputs(master, sidecar), _est(prim.get("B")), _est(prim.get("B_kwh")))
     return _round(block, 4)
 
 

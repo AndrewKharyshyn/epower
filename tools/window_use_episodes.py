@@ -19,6 +19,17 @@ GAP_S, SEED, DRAWS = WU.GAP_S, 42, 4000
 LIMITS = (M850.L_PRIMARY,) + tuple(M850.L_GRID)
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def seg_stats(ts, y):
     """per supported segment (min, max, net) of the integral of y dt / 3600, relative to the segment start (the M553 kernel)."""
     ts = np.asarray(ts, float); y = np.asarray(y, float)
@@ -192,6 +203,7 @@ def block(rows):
 
 def compute():
     dm = pd.read_csv("drive_master.csv", low_memory=False)
+    dm = _rule_frame(dm)
     d = M850.load_drives(); P = M850.pairs(d); E = P[P["outcome"] == "eligible"].copy()
     exp, _ = M850.expectations(E, "outOfDay")
     A = {"d": d, "P": P, "E": E, "exp": exp, "M850": json.load(open(os.path.join(ROOT, "analyses", "M850_soc_episodes.json"), encoding="utf-8"))}

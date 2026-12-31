@@ -44,7 +44,9 @@ def main(argv=None):
     import pandas as pd
     dry = "--dry-run" in argv
     raw = open("summary_arrays.json", "r", encoding="utf-8", newline="").read()
-    new, ch, bad = refresh(json.loads(raw), pd.read_csv("drive_master.csv").set_index("file")["gross_throughput_kwh"])
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import throughput_frame as TF   # M999: the contributor energies follow the active integration rule, as the Monte Carlo nominal does
+    new, ch, bad = refresh(json.loads(raw), TF.throughput_frame(pd.read_csv("drive_master.csv")).set_index("file")["gross_throughput_kwh"])
     print(json.dumps({"changed": ch, "outsideAllowList": bad}))
     if bad:
         return 1

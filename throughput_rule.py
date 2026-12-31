@@ -9,7 +9,7 @@ import numpy as np
 
 R0, C1 = "r0", "c1"
 RULES = (R0, C1)
-DEFAULT_RULE = R0          # stage S2 of M951 makes this c1
+DEFAULT_RULE = C1          # M999: stage S2 of M951 (owner chose C1)
 # master columns that depend on the rule (net_draw and the peaks do not)
 REPLACED_COLUMNS = ("gross_discharge_kwh", "gross_charge_kwh", "gross_throughput_kwh", "charge_eng_on_kwh", "charge_eng_off_kwh", "charge_eng_only_kwh",
                     "charge_dual_kwh", "charge_pure_regen_kwh", "charge_lowtq_engoff_kwh", "charge_fraction", "regen_share_of_charge",

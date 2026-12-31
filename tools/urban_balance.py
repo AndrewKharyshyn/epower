@@ -24,6 +24,17 @@ COVS = [("dayOfYear", "day of year"), ("startHour", "start hour"), ("socStart", 
 CS_COVS = ["startHour", "socStart", "tPackStart"]           # common-support covariates of D2 (none is measured during the drive)
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def add_covariates(g, seas):
     g = g.copy().merge(seas, on="file", how="left")
     d = pd.to_datetime(g["date"].astype(str))
@@ -170,6 +181,7 @@ def provenance():
 def main():
     out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "analyses/M504_result.json"
     dm = pd.read_csv("drive_master.csv", low_memory=False)
+    dm = _rule_frame(dm)
     reg = pd.read_csv("seasonal_drive_master.csv", low_memory=False)[["file", "thermal_regime"]]
     seas = pd.read_csv("seasonal_drive_master.csv", low_memory=False)[["file", "pack_temp_start_c"]]
     A = json.load(open("summary_arrays.json", encoding="utf-8"))

@@ -1,0 +1,15 @@
+{
+ "ruling": "analyses/M999_director_ruling.json",
+ "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "perDriveSha256": "c34073395c6ec9ab602583fd47ace057022b609357204b6ebfc5e8ebcfb961f6",
+ "stopsSha256": "e1e458a1eeae110a34b731517b40b5ddbe85c9bffc7ddf978b0b84e2bd40134f",
+ "stops": [],
+ "escalations": [
+  {
+   "rule": "point-only leaf beyond the escalation band (10% relative, 0.01 absolute when |previous| < 0.1)",
+   "path": "/alphaStar/variantMin"
+  }
+ ],
+ "ownerDecision": "none: no Andrii approval implied or required",
+ "note": "written by script after checking the ruling's conditions (716/124/6152.3, generator unchanged, nodeExcess 0.0493, f_gen CI includes 0.5, no flip)"
+}

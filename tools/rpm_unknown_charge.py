@@ -15,6 +15,17 @@ NEED = ["gross_discharge_kwh", "gross_charge_kwh", "charge_eng_only_kwh", "charg
 NOTE = "calculated from the logged current, voltage and rpm timing; a sample without an rpm reading in the alignment window is counted as engine-off in the bar"
 
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def split_unknown(chg, rpm, braking):
     """charge (kWh per step), aligned rpm (NaN = no reading), braking flag -> engine-off charge by the master rule and the part of it without rpm"""
     miss = np.isnan(rpm)
@@ -34,7 +45,7 @@ def one(f):
     e = D._asof(I.copy(), V, "V", D.V_ALIGN_TOL).dropna(subset=["V"])
     e = D._asof(e, D._series(df, t, "eng_rpm", lo=0), "eng_rpm", D.ENG_ALIGN_TOL)
     dt = e["t"].diff().dt.total_seconds().fillna(0).clip(0, D.DT_CAP_S).to_numpy()
-    _, chg = TR.split(dt / 3600, (-e["v"] * e["V"] / 1000).to_numpy(), "r0")
+    _, chg = TR.split(dt / 3600, (-e["v"] * e["V"] / 1000).to_numpy(), TR.rule_from_env())
     tq = D._series(df, t, "target_torque")
     brk = (D._asof(e.copy(), tq, "tq", "1500ms")["tq"].fillna(0) < -15).to_numpy()
     return dict(split_unknown(chg, e["eng_rpm"].to_numpy(float), brk), file=f)
@@ -43,6 +54,7 @@ def one(f):
 def compute():
     path = os.path.join(ROOT, "drive_master.csv")
     dm = pd.read_csv(path, low_memory=False, encoding="utf-8")
+    dm = _rule_frame(dm)
     d = dm.dropna(subset=NEED)
     d = d[~d["ens_outlier_v2"].astype(str).str.lower().isin(["true", "1", "1.0"])]
     with ProcessPoolExecutor(int(os.environ.get("XT_WORKERS", "4"))) as ex:

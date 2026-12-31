@@ -1743,5 +1743,8 @@
   "pathTemplate": "_artifactStamps/heatSoakGapSensitivity/computedOnMasterMd5",
   "condition": "lost_leaf_ack",
   "ackFile": "analyses/M985_lost_leaf_ack.json"
- }
+ },
+{"id": "m999-reissuedFrom", "rationale": "M999 (Director ruling analyses/M999_lost_leaf_director_ruling.json): stamp re-issue annotation superseded by a freshly computed stamp; path and previous value pinned, bound to the live master.", "milestone": "M999", "pathTemplate": "_artifactStamps/{key}/reissuedFrom", "condition": "lost_leaf_ack", "ackFile": "analyses/M999_lost_leaf_ack.json", "maxCount": 3},
+{"id": "m999-reissueNote", "rationale": "M999 (Director ruling analyses/M999_lost_leaf_director_ruling.json): stamp re-issue annotation text superseded by a freshly computed stamp; path and previous value pinned, bound to the live master.", "milestone": "M999", "pathTemplate": "_artifactStamps/{key}/reissueNote", "condition": "lost_leaf_ack", "ackFile": "analyses/M999_lost_leaf_ack.json", "maxCount": 3},
+{"id": "m999-genfeas-flags", "rationale": "M999 (Director ruling analyses/M999_lost_leaf_director_ruling.json): positional list reordered under C1; other drives with fewer flags at these positions; path and previous value pinned, bound to the live master.", "milestone": "M999", "pathTemplate": "generatorFeasibility/list/{i}/flags/{i}", "condition": "lost_leaf_ack", "ackFile": "analyses/M999_lost_leaf_ack.json", "maxCount": 4}
 ]

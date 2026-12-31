@@ -42,7 +42,9 @@
     "raw_manifest.json",
     "summary_config.json",
     "summary_arrays.json",
-    "drive_mass.csv"
+    "drive_mass.csv",
+    "throughput_c1.csv",
+    "throughput_c1_summary.json"
    ]
   },
   {
@@ -98,6 +100,19 @@
    "outputs": [
     "ah_throughput.csv",
     "ah_throughput_summary.json"
+   ]
+  },
+  {
+   "id": "throughput_c1",
+   "title": "M999 (M951): per-drive throughput under the direction-separated trapezoid (throughput_c1.csv + summary); recomputes every drive and STOPS unless the released rule reproduces the master and ah_throughput.csv",
+   "cmd": [
+    "python3",
+    "tools/throughput_c1.py"
+   ],
+   "verified": false,
+   "outputs": [
+    "throughput_c1.csv",
+    "throughput_c1_summary.json"
    ]
   },
   {

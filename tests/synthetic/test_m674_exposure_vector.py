@@ -8,6 +8,7 @@ os.chdir(ROOT); sys.path.insert(0, os.path.join(ROOT, "tools")); sys.path.insert
 import numpy as np
 import pandas as pd
 import exposure_vector as E
+os.environ["XT_THROUGHPUT_RULE"] = "r0"   # M999: the known answers below are those of the zero-crossing split; C1 is covered by test_m951_throughput and the lines marked C1
 
 close = lambda a, b, tol=1e-9: abs(a - b) <= tol
 CAP = 5.0 / 3600.0 * 3600.0          # dt cap in seconds is applied through dt_cap_h; 5 s
@@ -38,6 +39,10 @@ dt = 1 / 3600.0
 den = 2.0 * (10.0 + 30.0)
 assert close(o3["ahDis"][5], dt * 10.0 ** 2 / den) and close(o3["ahChg"][5], dt * 30.0 ** 2 / den)     # the existing rule, same expressions
 assert close(o3["i2Dis"][5], f * dt * 100.0 / 3.0) and close(o3["i2Chg"][5], (1 - f) * dt * 900.0 / 3.0)
+os.environ["XT_THROUGHPUT_RULE"] = "c1"
+o3c = E.bin_drive(t3, Id3, np.array([0.0, 1.0]), np.array([22.0, 22.0]), None, None, dt_cap_h=5.0 / 3600.0)
+assert close(o3c["ahDis"][5], dt * 10.0 / 2.0) and close(o3c["ahChg"][5], dt * 30.0 / 2.0)     # C1: each direction averaged on its own
+os.environ["XT_THROUGHPUT_RULE"] = "r0"
 # the Ah of the loop equals the existing integrator's _split on the same arrays
 import ah_throughput as AH
 ad, ac, nx = AH._split(np.array([0.0, dt]), Id3)

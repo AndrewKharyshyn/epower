@@ -38,6 +38,17 @@ CROSSVAL_CSV = '/mnt/user-data/uploads/crossval.csv'  # recovered source
 SHIPPED = dict(pearsonR=0.997, nDrives=82, genRatioMedian=1.177,
                genRatioIqr=[0.995, 1.282])
 
+def _rule_frame(dm):
+    """M999 (M951 S2): gross energy on the active throughput integration rule (tools/exposure_frame.py, loaded by path); under r0 the same object."""
+    import importlib.util, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = os.path.join(here, "exposure_frame.py") if os.path.basename(here) == "tools" else os.path.join(here, "tools", "exposure_frame.py")
+    spec = importlib.util.spec_from_file_location("exposure_frame", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.TF.throughput_frame(dm)
+
+
 def main():
     cv = pd.read_csv(CROSSVAL_CSV)
     assert {'file', 'E_gen_fuel', 'E_gen_roadload', 'E_trac_fuel',
@@ -58,6 +69,7 @@ def main():
 
     # (2) sign-audit against the current M265-corrected engine
     dm = pd.read_csv(RE.BASE + 'drive_master.csv')
+    dm = _rule_frame(dm)
     master = {row['file']: row for _, row in dm.iterrows()}
     _CONST = FR.corpus_offset(dm)[0]     # M350: fail-closed corpus offset (NaN master offset no longer stays NaN)
     rows = []
