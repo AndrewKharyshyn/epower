@@ -18305,6 +18305,10 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     # M62: standing reconciliation of the hand-typed session ledgers.
     arrays['sessionLedgerAudit'] = _session_ledger_audit(dm, session_cfg)
     arrays['jun20Batch'] = _dated_batch_summary(dm, '2026-06-20')
+    # M999: both integration rules' headline totals, from the unswitched master; absent in an r0 control build.
+    _ef = _load_exposure_frame()
+    if _ef.TR.rule_from_env() == _ef.TR.C1:
+        arrays['throughputRule'] = _ef.TF.rule_block(_XB_R0['dm'])
     # M59 (2026-07-27): session-adjacency derivation of the SoC-band reset
     # window (audit item left open by M45). Master-derived only.
     arrays['socBandReset'] = _soc_band_reset(dm)

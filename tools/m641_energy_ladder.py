@@ -13,6 +13,7 @@ import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 CAPS = (("cap5", 5.0), ("cap10", 10.0), ("capNone", np.inf))
 DROPS = (("drop1.6", 1.6), ("drop2.5", 2.5), ("drop3.5", 3.5), ("drop5", 5.0), ("drop10", 10.0), ("drop30", 30.0))
@@ -131,11 +132,12 @@ def summarise(rows, ok, nulls, dm):
                      "arithmeticScalingLabel": "arithmetic scaling of the integrated drives' energy per km to the unintegrated km, not an estimate of their energy (the drives without an integral are not missing at random)"},
         "kind": "deterministic support-policy sensitivity; no interval is drawn and none is claimed",
         "limits": ["energy inside long gaps cannot be recovered", "there is no ground truth for which policy is closer", "drives with thin support are confounded with the logger cadence"],
-        "meaning": "Support-policy ladder for the integrated (estimated, offset-uncorrected) gross throughput. Each row re-integrates the same logged current and voltage under a different treatment of long inter-sample intervals; the published total uses the cap-5 rule. "
+        "meaning": "Support-policy ladder for the integrated (estimated, offset-uncorrected) gross throughput. Each row re-integrates the same logged current and voltage under a different treatment of long inter-sample intervals; the published total uses the cap-5 rule. The ladder stays on the zero-crossing split (R0) of sign-changing intervals. "
                    "Drop-above-g rows zero-fill long intervals and read lower by construction. This is not an error bar or an uncertainty interval (M641, self-audit W1-16, owner decision D-02).",
     }
 
 
+import throughput_frame as TF
 from energy_uncertainty_mc import NUMERICAL_SENSITIVITY_LABEL as MC_LABEL
 
 
@@ -171,7 +173,10 @@ def main(argv):
     raw = open(p, encoding="utf-8", newline="").read()
     A = json.loads(raw)
     B = copy.deepcopy(A)
-    assert abs(blk["publishedTotalKwh"] - float(A["energyUncertaintyMC"]["grossThroughputMC"]["nominalReleasedThroughputKwh"])) < 0.01, "published total does not match the MC nominal"
+    # M999: the ladder stays on r0 (the master columns); the Monte Carlo nominal follows the active rule, so the drive-set check runs on that rule.
+    released = TF.throughput_frame(dm[dm["file"].isin([r["file"] for r in rows])])["gross_throughput_kwh"].sum()
+    assert abs(float(released) - float(A["energyUncertaintyMC"]["grossThroughputMC"]["nominalReleasedThroughputKwh"])) < 0.01, "ladder drive set does not reproduce the MC nominal"
+    blk["integrationRule"] = "r0"
     B["energySupportLadder"] = blk
     B["energyUncertaintyMC"]["labelNumericalSensitivity"] = MC_LABEL
     stamp(B)
