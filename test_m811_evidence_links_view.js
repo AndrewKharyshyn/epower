@@ -1,3 +1,4 @@
+// M1008: pins re-pinned for the two added Methods tables (coverage ranges, decimation brackets); old pins reproduced from the origin/main build.
 // M1007: charts pins re-pinned (turnover scenario views on the rated basis, analyses/M1007_spec.md); old pins reproduced from the origin/main build.
 // M1006: pins re-pinned for the W4 readability changes (days under each fuel week, count scale, warm-up drive strip, larger minimum text); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
@@ -115,11 +116,11 @@ const PIN_OTHER = {
   "compare": "ee93c4c5152ce41598dec7a5cf4d02b3c84d4d01449d60f5c92715fb2097d7d2"
  },
  "methods": {
-  "all": "375abb6058b2e4f37122682987ed9e36239351af8f07247aa65f796db1d13235",
-  "warm": "52208c8306df23cf3077c00259a1d0220374275733073c993f6cbaea97431634",
-  "shoulder": "52208c8306df23cf3077c00259a1d0220374275733073c993f6cbaea97431634",
-  "cold": "52208c8306df23cf3077c00259a1d0220374275733073c993f6cbaea97431634",
-  "compare": "cd3c4aa13b3a2f6e93c1f0665b5d71a794c4ae70751fc54660d0d1d0b1017598"
+  "all": "3d31e4ff853d030fecc8487546097f2f1abc2b5f088d9eaa6e699a3055502875",
+  "warm": "66013e5737b0f12d2a2c7b04683b0dedc59f729a804d986d2a8a9de9e054296a",
+  "shoulder": "66013e5737b0f12d2a2c7b04683b0dedc59f729a804d986d2a8a9de9e054296a",
+  "cold": "66013e5737b0f12d2a2c7b04683b0dedc59f729a804d986d2a8a9de9e054296a",
+  "compare": "025b11763cd7b4b14a1e2500794f98b4fb06c756160f32f5032fc7122c5cb155"
  }
 };
 const PIN_CONCL = {

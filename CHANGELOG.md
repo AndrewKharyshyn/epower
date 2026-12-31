@@ -4,6 +4,16 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1008 (2026-12-31): M998 independent audit, work package 5: coverage selectivity ranges and decimation resolution brackets
+
+**Rationale.** Spec analyses/M1008_spec.md (Rev 2 after Director review). New S.coverageBounds and S.decimationTable on the Methods tab; no existing figure changes; nothing is imputed or corrected; not article figures. Coverage: fuel 6.34 L/100 km on logged trips, 6.12 to 7.53 at an assumed 20 % of km outside the logs; gross throughput 18.99 kWh/100 km, 18.5 to 23.6 (on the page's active integration rule, M999, adopted after merging over main; the blind audit re-checked these). These are ranges under stated assumptions, not bounds; the shares are assumed because an OBD plus cloud percentage is not published (M776). Selection: the M739 unlogged-minus-logged differences are shown with intervals (less above 80 km/h, more below 30 km/h). Brackets: six stored decimation studies on their older corpus; others listed as not shown. Shown on the owner's instruction of 2026-12-31, verbatim: '4. W5: coverage selectivity bounds and cadence bias table' (the dashboard says decimation resolution brackets, not bias). Blind audit reproduced the observed rates, cell rates and all mixed values exactly and the selection differences within 0.003 (with cloud units under 1.0 km dropped, as stated on the page). Director: revise, nine edits applied.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Gates.** semantic_gate 3005/0, validate_jsdom passed, page and page-reading tests run locally; CI is the full gate. New ingestion stage coverage_and_brackets; two view guards re-pinned.
+
+Number: taken as M1008 because a parallel change merged as M1007 first; merged over it, payload blocks regenerated.
+
 ## M1007 (2026-12-31): Capacity stage S2: turnover counts on the rated 5.0 Ah reference
 
 **Why.** Owner 2026-12-26 (one capacity figure) and 2026-12-31 (stage S2 only, after a Director check): the turnover scenario views still counted on the assumed 2.1 kWh.
