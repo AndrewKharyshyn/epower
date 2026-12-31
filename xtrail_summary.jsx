@@ -203,6 +203,45 @@ const tostReading = (eq) => {
   return {cls:"inconclusive", text:`${iv} straddles the ±${f(d)} bound: inconclusive` + ((hi - lo) > 2*d ? ", and it is wider than the full 2×bound band, so equivalence cannot be shown at this window length" : "")};
 };
 const thrR0Text = () => S.throughputRule ? `Zero-crossing split (R0) beside the headline: ${S.throughputRule.r0.gross_throughput_kwh.toFixed(1)} kWh gross, GTC ${S.throughputRule.r0.gtcRated.toFixed(1)}, FCE ${S.throughputRule.r0.fceRated.toFixed(1)}.` : "";
+// M1005 (analyses/M1005_spec.md Rev 2): additive companions from S.additiveCompanions; no existing figure changes.
+function CellStatesView(){
+  const C=S.additiveCompanions&&S.additiveCompanions.cellStates; if(!C) return null;
+  const n2=x=>x==null?"n/a":Number(x).toFixed(2), iv=c=>Array.isArray(c)?`[${n2(c[0])}, ${n2(c[1])}]`:"n/a";
+  const NAMES={discharge:`discharge above ${C.thresholds.loadedA} A`,charge:`charge above ${C.thresholds.loadedA} A`,lowCurrent:`low current (${C.thresholds.lowCurrentA} A or less)`};
+  return (
+    <Section title="Cell-voltage spread trend by current state (exploratory, canonical-clean drives)" accent="#64748b">
+      <table data-cellstates="1" style={{width:"100%",fontSize:10,borderCollapse:"collapse"}}>
+        <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>state</th><th>slope of the per-drive P95 spread, mV/month</th><th>95 % interval (days resampled)</th><th>drives / days</th></tr></thead>
+        <tbody>
+          {Object.keys(NAMES).map(k=>{const r=C.states[k]; return (<tr key={k} data-cellstate={k} style={{borderTop:"1px solid #e2e8f0"}}><td>{NAMES[k]}</td><td>{n2(r.slopeMvPerMonth)}</td><td>{iv(r.ci95)}</td><td>{r.nDrives} / {r.nDays}</td></tr>);})}
+          {C.contrasts.map(c=>(<tr key={c.b} data-cellcontrast={c.b} style={{borderTop:"1px solid #e2e8f0",color:"#334155"}}><td>difference: {c.a} minus {c.b==="lowCurrent"?"low current":c.b}</td><td>{n2(c.diffMvPerMonth)}</td><td>{iv(c.ci95)}</td><td>{c.nDrives} / {c.nDays}</td></tr>))}
+        </tbody>
+      </table>
+      <div data-cellstates-note="1" style={{fontSize:10,color:"#475569",lineHeight:1.6,marginTop:6}}>
+        {C.contrasts.map(c=>`${c.a} against ${c.b==="lowCurrent"?"low current":c.b}: ${c.differenceEstablished?"the pre-registered rule is met (pooled interval excludes zero, same sign in both logger-cadence strata)":"no difference between the states is established"}; by stratum ${["fast","slow"].map(k=>{const x=C.byCadence[k].contrasts.find(y=>y.b===c.b); const z=x.ci95&&x.ci95[0]<=0&&x.ci95[1]>=0; return `${k} ${n2(x.diffMvPerMonth)} ${iv(x.ci95)}${z?" (includes zero)":""}`;}).join(", ")}${c.differenceEstablished&&["fast","slow"].some(k=>{const x=C.byCadence[k].contrasts.find(y=>y.b===c.b); return x.ci95&&x.ci95[0]<=0&&x.ci95[1]>=0;})?", so the difference is not established in each cadence":""}`).join("; ")}.
+        {" "}The low-current model has no current term, so its adjustment differs from the other two. The logger-cadence strata cover different, overlapping date ranges, so month and season are partly confounded with cadence. Differences are refitted on paired drives, so they do not equal the subtraction of the rows. Slopes by stratum:
+        {["fast","slow"].map(k=>{const b=C.byCadence[k]; return ` ${k} ${Object.keys(NAMES).map(q=>`${n2(b.states[q].slopeMvPerMonth)}`).join(" / ")} mV/month (${b.states.lowCurrent.firstDay} to ${b.states.lowCurrent.lastDay}, ${b.states.lowCurrent.nDays} days)`;}).join(";")} (order: discharge, charge, low current). Exploratory, no multiplicity adjustment; a spread under current includes the response of the cells to that current and is not by itself a statement about the condition of the battery.
+      </div>
+    </Section>
+  );
+}
+function CountingMethodsView(){
+  const A=S.additiveCompanions; if(!A) return null;
+  const C=A.counting, E=A.netEnergy, f=(x,n=1)=>x==null?"n/a":Number(x).toFixed(n);
+  return (
+    <div data-counting="1" style={{marginTop:8,fontSize:10,color:"#334155",lineHeight:1.6}}>
+      <strong style={{color:"#0f172a"}}>Four ways of counting battery cycles</strong> (different quantities, never mixed; each divided by the km of its own drive set)
+      <table style={{width:"100%",fontSize:10,borderCollapse:"collapse",marginTop:3}}>
+        <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>count</th><th>cycles</th><th>drives</th><th>km</th><th>per 1,000 km</th></tr></thead>
+        <tbody>{C.rows.map(r=>(<tr key={r.key} data-counting-row={r.key} style={{borderTop:"1px solid #e2e8f0"}}><td>{r.label}{r.otherRuleCycles!=null?` (the ${C.otherRule.toUpperCase()} split gives ${f(r.otherRuleCycles)}, ${f(r.otherRulePer1000km,2)} per 1,000 km)`:""}</td><td>{f(r.cycles)}</td><td>{r.nDrives}</td><td>{f(r.km)}</td><td>{f(r.per1000km,2)}</td></tr>))}</tbody>
+      </table>
+      <div data-netenergy="1" style={{marginTop:6}}>
+        <strong style={{color:"#0f172a"}}>Net battery energy</strong> (discharge minus charge, so negative is into the battery; {E.nDrives} drives, {E.nDays} days): raw {f(E.rawNetKWh)} kWh; with the {f(E.termA,2)} A closure term {f(E.adjustedNetKWh)} kWh, {f(E.adjustedBandKWh[0])} to {f(E.adjustedBandKWh[1])} kWh over the term's 95 % interval (sampling uncertainty of the term only){E.capacitySensitivityKWh?`, ${f(E.capacitySensitivityKWh[0])} to ${f(E.capacitySensitivityKWh[1])} kWh over the assumed-capacity range`:""}.
+        The term is solved to close the SoC ledger (assumed capacity {E.capKWh} kWh, not verified), so the adjusted net follows that ledger by construction ({f(E.socLedgerKWh)} kWh): it is not independent evidence and not a round-trip efficiency. Logged drives only; SoC changes between logs are not included, so this is not a loss.
+      </div>
+    </div>
+  );
+}
 function ThroughputRuleNote(){ const T=S.throughputRule; if(!T) return null;
   return <p data-thr-rule="1" style={{marginTop:6,fontSize:"0.9em",color:"#475569"}}><strong style={{color:"#0f172a"}}>Integration rule.</strong> {T.note} {thrR0Text()}</p>; }
 function GtrPreRegisteredR0({Z}){ const v=Z&&Z.preRegisteredVerdictR0; if(!v) return null; const p=x=>(100*x).toFixed(1)+"%";
@@ -1832,6 +1871,8 @@ function EngineCyclingChart() {
         The median is a drive-weighted descriptive statistic (days with many short drives weigh more); the diamond is km-weighted and comes from the pooled estimator (day-clustered bootstrap, calendar day as the resampling cluster) on its own drive set, so the two markers differ by construction and are not tuned to agree.
         {D.filter(d=>d.nShort>0&&d.diamond&&d.hasMed&&d.diamond.est>d.median).map(d=>(<span key={d.label} data-starts-skew="1">{" "}{d.label}: the median is drive-weighted and the pooled ratio {f1(d.diamond.est)} is km-weighted; per-drive rates are right-skewed (P90 {f1(d.p90)} against a median of {f1(d.median)}; {d.nShort} of {d.n} drives are shorter than {d.shortKm} km, where one or two starts read as a high rate), which is consistent with the pooled ratio sitting above the median.</span>))}
         The {D[0]&&D[0].shortKm!=null?D[0].shortKm:2} km mark is a descriptive display threshold, never an exclusion. Spread is shown from {STARTS_MIN_IQR_N} drives on ≥ {STARTS_MIN_IQR_DAYS} days (P10–P90 from {STARTS_MIN_WHISKER_N} drives). raw/ = sha256-verified originals (M366).
+        {S.engineStartRate&&S.engineStartRate.supportedOff&&(()=>{const U=S.engineStartRate.supportedOff, P=U.primary.all, pc=x=>(100*x).toFixed(1);
+          return <span data-starts-supported="1">{" "}Companion count, all drives: onsets with a supported off interval (each of the {U.windowS} seconds before the onset has an engine-speed reading at most {U.maxSampleAgeS} s old at or below 400 rev/min) are {pc(U.shareSupported)} % of {U.nOnsets} onsets, {P.est.toFixed(1)} per 100 km (95 % interval {P.ci95[0].toFixed(1)} to {P.ci95[1].toFixed(1)}, {P.nDays} days); {pc(U.failShares.observedOn)} % had the engine above 400 rev/min inside that window, {pc(U.failShares.noFreshSample+U.failShares.beforeLog)} % lack a recent reading or start before the log. With a 5 s window the share is {pc(U.window5s.shareSupported)} %. By logger cadence: {["fast","slow"].map(k=>{const c=U.byCadence[k].supported; return `${k} ${c.est.toFixed(1)} per 100 km (${c.ci95[0].toFixed(1)} to ${c.ci95[1].toFixed(1)}, ${c.nDays} days)`;}).join("; ")}. The share depends on the window and grid rule; the released rate above stays the figure of record.</span>;})()}
       {(() => { const C3 = S.engineStartHazard && S.engineStartHazard.speedBandContrast; if (_coh !== "all" || !C3 || !C3.primary) return null;     // corpus-wide view: the All cohort only
         const mixed = String(C3.direction || "").startsWith("mixed");
         const dirText = mixed ? "no stated direction (mixed: the pooled fits and the SoC-tertile refits disagree, and the high-SoC reversal rests on the pedal-eligible model only)" : String(C3.direction || "not stated");
@@ -6897,6 +6938,7 @@ function ParkedTimeBudgetView(){
         </tbody>
       </table>
       <div style={{fontSize:9,color:"#475569",lineHeight:1.6,marginTop:4}} data-pt-bands-note="1">
+        <span data-pt-unbanded="1">Not in the driving column: {f(S.parkedTimeBudget.B1.drivingUnbandedCleanHours,1)} h of logged driving have no T1 reading within 10 s and {f(S.parkedTimeBudget.B1.drivingExcludedDrivesHours,1)} h are in excluded drives.</span>{" "}
         Driving hours (sensor T1) and parked hours (mean of the pack probes, modelled) use different sensors and are not summed into one total. The range is the pre-registered assumption grid (time constant, ambient shift, solar and shelter offset, share of indoor parking), not a confidence interval. The bands below 5 deg C rest on few gaps and days (gaps / days column) and are drawn as exploratory, including the sub-zero band; their range over the assumption grid is wide, and the ambient reference is the driver-recorded reading at the bounding drives and is likely warm-biased, so these hours are an order of magnitude, not a count, and are not a statement that the pack was never that cold. The offset between sensor T1 and the probe mean is not estimated (per-probe values are not stored); a sensor offset of +-1 deg C is assumed (verified:false) and appears only as a one-at-a-time sensitivity of the parked start temperature in the payload. Support: not shown below 10 gaps or 5 days; exploratory when the effective number of arrival days is below 10; supported otherwise; the status comes from the primary only.
       </div>
       <div style={{fontSize:10,color:"#334155",lineHeight:1.6,marginTop:8}} data-pt-q-head="1"><strong>Cold and hot parked hours.</strong> Same thresholds as the cold-charging screens S1 and S2; no charging occurs while parked. Each figure is shown only with its range over the assumption grid and the grid cells that give its ends.</div>
@@ -10893,17 +10935,22 @@ function fxPanels(coh,trips){
   if(coh==="all") return [{key:"all",label:"All data",col:"#334155",trips}];
   return [{key:coh,label:(COHORT_META[coh]||{label:coh}).label,col:(COHORT_META[coh]||{}).col||"#334155",trips:trips.filter(t=>t.cohort===coh)}];
 }
-function FxPlot({pts,xlim,ylim,xlog,xticks,yticks,xl,yl,w=300,h=190,zero}){
+// M1006 (owner 2026-12-31): full-width trip-length panels with labelled gridlines, thinner interim lines and distance ticks past 50 km.
+function fxGrid(top){ const step=[1,2,5,10,20,50,100,200,500,1000].find(s=>top/s<=9); const major=[], minor=[]; for(let v=0;v<=top+1e-9;v+=step) major.push(v); for(let v=step/2;v<top;v+=step) minor.push(v); return {major,minor}; }
+function FxPlot({pts,xlim,ylim,xlog,xticks,yticks,xl,yl,w=300,h=190,zero,grid,fs=8}){
   const m={l:38,r:8,t:8,b:30};
   const fx=v=>m.l+(xlog?(Math.log(v)-Math.log(xlim[0]))/(Math.log(xlim[1])-Math.log(xlim[0])):(v-xlim[0])/(xlim[1]-xlim[0]))*(w-m.l-m.r);
   const fy=v=>h-m.b-(v-ylim[0])/(ylim[1]-ylim[0])*(h-m.t-m.b);
   return <svg width="100%" viewBox={`0 0 ${w} ${h}`} style={{overflow:"visible"}} data-fx-plot="1">
     <rect x={m.l} y={m.t} width={w-m.l-m.r} height={h-m.t-m.b} fill="#fafafa" stroke="#e2e8f0"/>
+    {grid&&grid.minor.map(v=><line key={"gm"+v} x1={m.l} x2={w-m.r} y1={fy(v)} y2={fy(v)} stroke="#e2e8f0" strokeWidth={0.5} strokeDasharray="2 3" data-fx-grid="minor"/>)}
+    {grid&&grid.major.map(v=><line key={"gy"+v} x1={m.l} x2={w-m.r} y1={fy(v)} y2={fy(v)} stroke="#cbd5e1" strokeWidth={0.7} data-fx-grid="major"/>)}
+    {grid&&xticks.map(v=><line key={"gx"+v} x1={fx(v)} x2={fx(v)} y1={m.t} y2={h-m.b} stroke="#e2e8f0" strokeWidth={0.6}/>)}
     {zero!=null&&<line x1={m.l} x2={w-m.r} y1={fy(zero)} y2={fy(zero)} stroke="#94a3b8" strokeDasharray="3 2"/>}
-    {xticks.map(v=><g key={"x"+v}><line x1={fx(v)} x2={fx(v)} y1={h-m.b} y2={h-m.b+3} stroke="#94a3b8"/><text x={fx(v)} y={h-m.b+12} fontSize={8} textAnchor="middle" fill="#64748b">{v}</text></g>)}
-    {yticks.map(v=><g key={"y"+v}><line x1={m.l-3} x2={m.l} y1={fy(v)} y2={fy(v)} stroke="#94a3b8"/><text x={m.l-5} y={fy(v)+3} fontSize={8} textAnchor="end" fill="#64748b">{v}</text></g>)}
-    <text x={(w+m.l-m.r)/2} y={h-4} fontSize={8.5} textAnchor="middle" fill="#334155">{xl}</text>
-    <text x={9} y={(h-m.b+m.t)/2} fontSize={8.5} textAnchor="middle" fill="#334155" transform={`rotate(-90 9 ${(h-m.b+m.t)/2})`}>{yl}</text>
+    {xticks.map(v=><g key={"x"+v}><line x1={fx(v)} x2={fx(v)} y1={h-m.b} y2={h-m.b+3} stroke="#94a3b8"/><text x={fx(v)} y={h-m.b+12} fontSize={fs} textAnchor="middle" fill="#64748b">{v}</text></g>)}
+    {yticks.map(v=><g key={"y"+v}><line x1={m.l-3} x2={m.l} y1={fy(v)} y2={fy(v)} stroke="#94a3b8"/><text x={m.l-5} y={fy(v)+3} fontSize={fs} textAnchor="end" fill="#64748b">{v}</text></g>)}
+    <text x={(w+m.l-m.r)/2} y={h-4} fontSize={fs+0.5} textAnchor="middle" fill="#334155">{xl}</text>
+    <text x={9} y={(h-m.b+m.t)/2} fontSize={fs+0.5} textAnchor="middle" fill="#334155" transform={`rotate(-90 9 ${(h-m.b+m.t)/2})`}>{yl}</text>
     {pts.map((p,i)=><circle key={i} cx={fx(p.x)} cy={fy(Math.max(ylim[0],Math.min(ylim[1],p.y)))} r={p.gap?3:2.2} fill={p.col} fillOpacity={0.65} stroke={p.gap?"#0f172a":"none"} strokeWidth={p.gap?0.8:0}/>)}
   </svg>;
 }
@@ -10992,15 +11039,15 @@ function FuelVsTripLength(){
   const coh=useCohort(); const F=Z.fuel01, R=Z.reconciliation;
   const all=Z.trips.filter(t=>!t.reset); const rate=all.filter(t=>t.km>=0.5), short=all.filter(t=>t.km<0.5);
   const lm=Math.max(...rate.map(t=>t.V_cnt)), rm=Math.max(...rate.map(t=>100*t.V_cnt/t.km));
-  const kt=[0.5,1,2,5,10,20,50], rmax=Math.ceil(rm/5)*5;
+  const xmax=Math.max(...rate.map(t=>t.km))*1.05, kt=[0.5,1,2,5,10,20,30,50,75,100,150,200,300].filter(v=>v<=xmax), rmax=Math.ceil(rm/5)*5, gl=fxGrid(Math.ceil(lm)), gr=fxGrid(rmax);
   const colOf=t=>FX_TEMP_COL[t.tempBand]||"#94a3b8";
   return <FxCohortGate coh={coh} chart="Consumption versus trip length"><div data-fuel-vs-length="1">
     <FxScopeNote coh={coh}/>
     {fxPanels(coh,rate).map(p=><div key={p.key} style={{marginBottom:6}}>
       {coh!=="all"&&<div style={{fontSize:10,fontWeight:700,color:p.col}}>{p.label} · {p.trips.length} trips</div>}
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:10}}>
-        <FxPlot pts={p.trips.map(t=>({x:t.km,y:t.V_cnt,col:coh==="compare"?p.col:colOf(t)}))} xlim={[0.5,Math.max(...rate.map(t=>t.km))*1.05]} ylim={[0,Math.ceil(lm)]} xlog xticks={kt} yticks={[0,Math.round(lm/2*10)/10,Math.ceil(lm)]} xl="trip distance (km, log scale)" yl="logged fuel counter (L)"/>
-        <FxPlot pts={p.trips.map(t=>({x:t.km,y:100*t.V_cnt/t.km,col:coh==="compare"?p.col:colOf(t)}))} xlim={[0.5,Math.max(...rate.map(t=>t.km))*1.05]} ylim={[0,rmax]} xlog xticks={kt} yticks={[0,rmax/2,rmax]} xl="trip distance (km, log scale)" yl="L/100 km (counter ÷ distance)"/>
+      <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gap:14}} data-fx-stacked="1">
+        <FxPlot pts={p.trips.map(t=>({x:t.km,y:t.V_cnt,col:coh==="compare"?p.col:colOf(t)}))} xlim={[0.5,xmax]} ylim={[0,Math.ceil(lm)]} xlog xticks={kt} yticks={gl.major} grid={gl} w={900} h={360} fs={10} xl="trip distance (km, log scale)" yl="logged fuel counter (L)"/>
+        <FxPlot pts={p.trips.map(t=>({x:t.km,y:100*t.V_cnt/t.km,col:coh==="compare"?p.col:colOf(t)}))} xlim={[0.5,xmax]} ylim={[0,rmax]} xlog xticks={kt} yticks={gr.major} grid={gr} w={900} h={360} fs={10} xl="trip distance (km, log scale)" yl="L/100 km (counter ÷ distance)"/>
       </div></div>)}
     <div style={{fontSize:10,color:"#64748b",margin:"2px 0 6px"}}>Identical trips in both panels ({R.fuel01Trips} trips with distance ≥ 0.5 km). {coh!=="compare"&&<>Colour = first logged engine-coolant temperature (oil as fallback):{" "}{Object.keys(FX_TEMP_COL).map(k=><span key={k} style={{marginRight:8}}><span style={{display:"inline-block",width:8,height:8,borderRadius:4,background:FX_TEMP_COL[k],marginRight:3}}></span>{k}</span>)}</>}</div>
     {coh==="all"&&<div>
@@ -15952,6 +15999,7 @@ export default function App() {
           <FewClusterNote/>
           <WindowCaveatPanel/>
           <CellSpreadWeeklyView/>
+          <CellStatesView/>
           {/* M809 (analyses/M809_spec.md Rev 2): sensitivity checks of the cell-spread slope behind one closed disclosure; result, authoritative reading and caveats stay visible above */}
           <Notes title="Sensitivity checks of the cell-spread slope (inference procedure, serial dependence, step date, matched bins, exposure, steady load)">
           <DependencePanel/>
@@ -16566,7 +16614,8 @@ export default function App() {
             <div style={{background:"#f8fafc", border:"1px solid #cbd5e1", borderRadius:8, padding:16, margin:"12px 0"}}>
               <p style={{marginTop:0}}><strong style={{color:"#0f172a"}}>Monte Carlo sensitivity of the gross throughput total.</strong> Result: the combined 95% Monte Carlo sensitivity interval is <strong>[{fmtKeep(S.energyUncertaintyMC.grossThroughputMC.throughputKwh.p2_5,1)}, {fmtKeep(S.energyUncertaintyMC.grossThroughputMC.throughputKwh.p97_5,1)}] kWh</strong> (median {fmtKeep(S.energyUncertaintyMC.grossThroughputMC.throughputKwh.p50,1)}, {S.energyUncertaintyMC.grossThroughputMC.throughputKwh.meanShiftFromNominalPct > 0 ? "+" : ""}{fmtSig(S.energyUncertaintyMC.grossThroughputMC.throughputKwh.meanShiftFromNominalPct,2)}% mean shift from the released point value).{(() => { const sh = integrationRuleShift(); return sh ? ` The value also depends on the integration rule: it is about ${sh} % lower under the zero-crossing split (R0) than under the headline rule (C1). The Monte Carlo interval is conditional on the headline rule and does not cover this choice; it is not the whole uncertainty of the headline.` : ""; })()}</p>
               <p style={{marginTop:6}}><strong style={{color:"#0f172a"}}>Scope.</strong> The released gross throughput ({fmtKeep(S.energyUncertaintyMC.grossThroughputMC.nominalReleasedThroughputKwh,1)} kWh) was first quoted with only one source of uncertainty, the timing offset between the current and voltage signals. The matching intervals are GTC [{fmtKeep(S.energyUncertaintyMC.grossThroughputMC.gtc.p2_5,1)}, {fmtKeep(S.energyUncertaintyMC.grossThroughputMC.gtc.p97_5,1)}], FCE [{fmtKeep(S.energyUncertaintyMC.grossThroughputMC.fce.p2_5,1)}, {fmtKeep(S.energyUncertaintyMC.grossThroughputMC.fce.p97_5,1)}] on the legacy CAP_KWH={capKwhText()} kWh reference{xbRated() ? <> (verified:false; the rated-basis point values are {S.exposureBasis?.ratedPointBesideMonteCarlo?.gtc?.toFixed(1)} GTC / {S.exposureBasis?.ratedPointBesideMonteCarlo?.fce?.toFixed(1)} FCE, with no interval on that basis)</> : " convention"}.</p>
-              <ThroughputRuleNote/>
+              <CountingMethodsView/>
+        <ThroughputRuleNote/>
               <p style={{marginTop:6}}><strong style={{color:"#0f172a"}}>Reading.</strong> The interval holds only under the stated input distributions, so it is neither an empirical confidence interval nor a Bayesian credible interval. The interval is skewed upward and not centred on the point value, because the gap-truncation term and most of the timing-offset effect can only add energy, never remove it.</p>
               {S.energyUncertaintyMC.labelNumericalSensitivity && <p style={{marginTop:6}}><strong style={{color:"#0f172a"}}>What the range is.</strong> {S.energyUncertaintyMC.labelNumericalSensitivity}</p>}
               {S.energySupportLadder && (() => { const L = S.energySupportLadder, P = L.policies, order = ["cap5","cap10","capNone","drop1.6","drop2.5","drop3.5","drop5","drop10","drop30"], nm = k => k === "capNone" ? "cap-at-c, no cap" : k.startsWith("cap") ? "cap-at-c, c = " + P[k].seconds + " s" : "drop-above-g, g = " + P[k].seconds + " s"; return (<>

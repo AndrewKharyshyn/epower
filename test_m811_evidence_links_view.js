@@ -1,3 +1,5 @@
+// M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
+// M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1004: pins re-pinned for the M998 audit W2 figures (drives without fuel samples, month km weights, parked-hours split); old pins reproduced from the origin/main build.
 // M1003: pins re-pinned for the M998 audit wording changes (derived month texts, driven days, resistance verdict, cold distance share); old pins reproduced from the origin/main build.
 // M1000: pins re-pinned for the new charge-level by speed maps on the Charts tab (analyses/M1000_spec.md).
@@ -62,10 +64,10 @@ const PIN_OTHER = {
   "compare": "ae98d6ee96af0dcbe953935a89de9e40ed3c8381f5e213a578596ca08127cd04"
  },
  "charts": {
-  "all": "3011973cc6c9f6b528e8bd8de20503404dde6c0a043f039e9bef5f9b4724fdaa",
-  "warm": "cc8ad41887c4408a164bcd766bdaf72fc4ca4e871e4879559e3ce319799ce6cf",
-  "shoulder": "bad82abe69e8dc68957e47000b72e39ee9b0a2039ab0f1c0780fa67169e7908b",
-  "cold": "6a9669dece513dbf3d01a7e30458a818c8bb4dc236dd567b839dbf356afe8c64",
+  "all": "04ae25173b0947b15e056aa75c243cd1fd9ba2acfd044ced88b12a460f928e1e",
+  "warm": "b2ab38189241e550ee0fe0989f1081d5b42eb71b3fc8c2b90793d276df1aa780",
+  "shoulder": "d5af8a3b136045b4ac59dad503d765c13aa249849b31855ab5cd7f12aaae2d25",
+  "cold": "39ed896d9d853e72bf34915b8cac4f7ce67cd04921cc63bf87888519436d801c",
   "compare": "2944d56a9a741445335329146c70a73d51a2cd6f1155de130a12df412de9563e"
  },
  "fuel": {
@@ -90,11 +92,11 @@ const PIN_OTHER = {
   "compare": "1da9bae450bcdf72e723bfcb942a74af8cb1a6fa1c8c62c2981540a484b97314"
  },
  "thermal": {
-  "all": "3f7d7585095b8450e8199e4556bb6d8b3164d07be79ef7495ae6cb5d8c5db829",
-  "warm": "6679959888851d0cd9ef214831d3a73bc3002d1f3ff4d5e3507438458bf73984",
-  "shoulder": "6679959888851d0cd9ef214831d3a73bc3002d1f3ff4d5e3507438458bf73984",
-  "cold": "a2ce40a08942da5714fd6101276802a43d817a73615cf3b909891ef0c85bcc6d",
-  "compare": "e3da8728e7ef9629bd4dea81812d525b5c5d90fa1c1f8c5563d4610f779030c5"
+  "all": "4ba9a37cc1c0b81acf5b14ef3842855ae78ec29c4bd0f57c34f6e5933c845d6a",
+  "warm": "a2d7e7191b721e0da936034b4bc5cd873791dec51b7c56183dd23b4b71384d98",
+  "shoulder": "a2d7e7191b721e0da936034b4bc5cd873791dec51b7c56183dd23b4b71384d98",
+  "cold": "4a406678b9140c1037dde98ca00f312afe435c092ce38d9453dd637d9840d8d7",
+  "compare": "626b459ce67b06650b597db2f6ddf8dcf33e15cb4cc3bccd776b9570499370ad"
  },
  "records": {
   "all": "baf3f14944575c5363ba4260fe902b60003e2dc6a7b0e163d1eb95df086eef52",
@@ -104,11 +106,11 @@ const PIN_OTHER = {
   "compare": "d514731e27e0772e7cb0f8e4c5c3e02669a856aebe4c6469f66e6b7ab0faa057"
  },
  "health": {
-  "all": "b219ca3a84faac07c6eee2f5750fc7bbbf04718a98830d291cf6a6be8da1fd96",
-  "warm": "b911183df47a31e5aac5cd55a49f1eb78d08bb4f2b0761e1fa03e86977fdaa6a",
-  "shoulder": "b911183df47a31e5aac5cd55a49f1eb78d08bb4f2b0761e1fa03e86977fdaa6a",
-  "cold": "b911183df47a31e5aac5cd55a49f1eb78d08bb4f2b0761e1fa03e86977fdaa6a",
-  "compare": "3dcf16d576f23b970f47602becff9dfcdd5e8994137ca4434a26d7906ad356d2"
+  "all": "9a86ac6ffb4b14f19ab87ebce6634aeee1b17309fc71386cb93e59d15203d113",
+  "warm": "d75325a8e9b3064dee6d337ca3622aadfc44c1784adb287c7fbaf5fcce04f27a",
+  "shoulder": "d75325a8e9b3064dee6d337ca3622aadfc44c1784adb287c7fbaf5fcce04f27a",
+  "cold": "d75325a8e9b3064dee6d337ca3622aadfc44c1784adb287c7fbaf5fcce04f27a",
+  "compare": "18bc542626befd368a78683d8d0408c51c14d8f535b1bcabc09da85e1445a85e"
  },
  "methods": {
   "all": "375abb6058b2e4f37122682987ed9e36239351af8f07247aa65f796db1d13235",
@@ -119,11 +121,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "044410923862aaf4f772d7b722868bd758a33b69a98ce668fded931360367a65",
- "warm": "a815da88b11d968353aefa7bb64ff00fd6f40a7b3465d0bad8f57e3000e4a75f",
- "shoulder": "a815da88b11d968353aefa7bb64ff00fd6f40a7b3465d0bad8f57e3000e4a75f",
- "cold": "a815da88b11d968353aefa7bb64ff00fd6f40a7b3465d0bad8f57e3000e4a75f",
- "compare": "93013f5cc75d8ddbe7d509fe2fd89c06e6201062e5e35b061979fb14f2b2b73e"
+ "all": "6e110b8e5da12aab21a8256ea729775834cfe421ffd9a022f510e507b13f459d",
+ "warm": "c901449bc3c99b655099c5cfa2680b6b4caaa636b23b164c9c8f69e218e32804",
+ "shoulder": "c901449bc3c99b655099c5cfa2680b6b4caaa636b23b164c9c8f69e218e32804",
+ "cold": "c901449bc3c99b655099c5cfa2680b6b4caaa636b23b164c9c8f69e218e32804",
+ "compare": "810826f5424ed5885c0ba4170efbe695de4cf181c01465b8036b597ed6d740f4"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

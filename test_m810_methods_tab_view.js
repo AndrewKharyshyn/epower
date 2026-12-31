@@ -1,3 +1,4 @@
+// M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1004: pins re-pinned for the M998 audit W2 figures (drives without fuel samples, month km weights, parked-hours split); old pins reproduced from the origin/main build.
 // M1003: pins re-pinned for the M998 audit wording changes (derived month texts, driven days, resistance verdict, cold distance share); old pins reproduced from the origin/main build.
 // M1000: pins re-pinned for the new charge-level by speed maps on the Charts tab (analyses/M1000_spec.md).
@@ -58,12 +59,12 @@ const PIN_COMBINED = {
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "637f55ce65806c63026a5e9a8e42a4f934aee77eb1cd90f6dde6fbcbf95dcdec",
- "fuel": "7d63a5e4a5ae781c6c6dbd73a8776feaf1fc7b2d9e46768dcdb302107d97801a",
+ "charts": "595434dc9c7ec30934edf19dd50c019b0e31bc7b80110f7fe6d9ffc77232fd90",
+ "fuel": "aab13a381663b0209f67212a537a56c7ad5e014446887b88c0293911f2c99e78",
  "highway vs city": "0215f0d33fad17a6380e4c77b96dda29aa537b4474c596019a18a3922ee411f1",
- "thermal": "cb95b8950b66f01060d0d978ef9243b7f45945daf85320a36548e47033e98869",
+ "thermal": "ad426694966b864cf42c39719e1be79a06338ba7926c14b2d81d89ec041e1c5d",
  "records": "98b2d3bc07595b939186d6c1d2abe5c52ee508ce31f03c8442a5c5e9e29695af",
- "health": "488ba2ea272db65bbba3963a0d8b9e13afafddbff98fc0b91e546571e58a3bdb",
+ "health": "60e72330f736f20237b169a7758d857d8686b59f04bdf1c48a40c8bbe2891fa4",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 // M998: the thermal pin was re-pinned after two pure insertions (BMS regeneration row, first-start regression caveat).
