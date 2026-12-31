@@ -31,7 +31,7 @@ Both owner step lists of 2026-12-29 and 2026-12-30 are finished and merged: CI p
 - [OPEN, check at the next ingestion] First real use of the automatic refresh (M994-M996) and of the stage records (M991): set XT_CLOUD_EXPORTS, XT_CLOUD_STORE, XT_DEM_DIR and XT_IO_TRACE=keys; expect about an hour more than before.
 - [OPEN, from M985] Still carried: heat-soak `decimationBracket` (878-drive basis), `cloudCrossChecks`, `cloudSignalLookup` (the tool stops on its frozen late-drive list).
 - [WAITS, from M984] M495 held-out thresholds are met; the look is not run.
-- [WAITS, owner asks] 9 payload result blocks are not shown on the dashboard (dailyFingerprints, socControlSurface, changePoints, capacityAnchors, torqueDecoder, regenNetEnergyV2, socBandsLinked, coldChannelFamily, reverseInference; bmsRegenState, the SoC trigger/stop rows and the turbo rule row are shown, M998 audit 2026-12-31): review which are solid enough to show only on the owner's request.
+- [WAITS, owner asks] 8 payload result blocks are not shown on the dashboard (dailyFingerprints, changePoints, capacityAnchors, torqueDecoder, regenNetEnergyV2, socBandsLinked, coldChannelFamily, reverseInference; socControlSurface is shown since M1000; bmsRegenState, the SoC trigger/stop rows and the turbo rule row are shown, M998 audit 2026-12-31): review which are solid enough to show only on the owner's request.
 
 - [OPEN, from M984] A colder pack-temperature level (start 5 C, stop 10 C bands pass the support gate) needs its own spec; deferred, not discharged. Stop low level 7.5 C was refused at 98 events against 100; re-checked by the monitor at each ingestion.
 

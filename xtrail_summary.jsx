@@ -295,6 +295,55 @@ function socSpeedCell(rows, socBin, speedBand) {
 }
 // seasonAware: the section hosts at least one cohort-aware chart (reads S.seasonalCharts). When a
 // season cohort (or Compare) is selected, every OTHER section is corpus-wide and says so.
+/* M1000 (analyses/M1000_spec.md Rev 2): two heat maps of the average net battery power by pack SoC (rows) and speed (columns), from S.socControlSurface.
+   A blank cell has under the minimum number of days; a hatched cell has no established sign; a dashed border marks an exploratory cell. No zero-crossing line is drawn. */
+function SocSpeedPowerMaps() {
+  const M = S.socControlSurface;
+  if (!M || !M.sensitivities || !M.acceptance) return null;
+  if (!M.acceptance.passed) return <div style={{fontSize:11,color:"#64748b"}}>The maps did not pass their pre-registered display rule and are not drawn.</div>;
+  const net = M.netPowerContour, chg = M.chargingProbSurface, sup = M.support;
+  const keys = [["engineOn", "Engine on (rpm > " + M.engineOnThresholdRpm + ", may include motoring)"], ["engineOff", "Engine off (all other seconds: " + M.engineOnThresholdRpm + " rpm or lower)"]];
+  const cols = M.speedAxis.map((v, j) => j).filter(j => keys.some(([k]) => net[k].values.some(r => r[j] != null)));
+  const rows = M.socAxis.map((v, i) => i).filter(i => keys.some(([k]) => net[k].values[i].some(x => x != null))).reverse();
+  const top = Math.max(1e-9, ...keys.flatMap(([k]) => net[k].values.flat().filter(x => x != null).map(Math.abs)));
+  const rng = (c, hw) => Math.max(0, c - hw) + "–" + (c + hw);
+  // engine-off cells at 90 km/h centre and above: named only while every shown one averages net charging
+  const fast = M.speedAxis.map((v, j) => j).filter(j => M.speedAxis[j] >= 90).flatMap(j => net.engineOff.values.map((r, i) => r[j] == null ? null : {x: r[j], n: net.engineOff.n[i][j]}).filter(Boolean));
+  const fastNote = fast.length > 0 && fast.every(c => c.x > 0);
+  const fill = x => { const a = 0.08 + 0.72 * Math.min(1, Math.abs(x) / top); return x >= 0 ? "rgba(37,99,235," + a.toFixed(3) + ")" : "rgba(220,38,38," + a.toFixed(3) + ")"; };
+  const sg = x => (x > 0 ? "+" : "") + x.toFixed(1);
+  const th = {padding:"3px 4px",fontSize:9.5,color:"#64748b",fontWeight:600,textAlign:"center",whiteSpace:"nowrap"};
+  return (<div data-soc-speed-maps="1">
+    <div style={{fontSize:11,color:"#64748b",marginBottom:8}}>
+      Average net battery power calculated from logged pack voltage and current, by pack charge level (rows) and vehicle speed (columns); charge positive, kW.
+      All clean drives, in every mode: {M.nDrives} drives, {M.nDaysTotal} days. Each day counts equally. Values are on a 1 s grid, with voltage and current carried up to 5 s; a day counts in a cell only with at least {sup.minSecondsPerDay} s there. One colour scale serves both maps. A cell is shown from {sup.minDays} days; with fewer than {sup.exploratoryBelowDays} days it is exploratory (dashed border).
+      A hatched cell has no established sign: its 95% day interval includes zero, or a weighting or sampling check gives the other sign. Point at a cell for its interval and counts.
+    </div>
+    {keys.map(([k, label]) => (<div key={k} style={{marginBottom:12,overflowX:"auto"}}>
+      <div style={{fontSize:11,fontWeight:700,color:"#0f172a",marginBottom:4}}>{label}</div>
+      <table data-soc-speed-map={k} style={{borderCollapse:"collapse",fontSize:10}}>
+        <thead><tr><th style={th}>SoC % / km/h</th>{cols.map(j => <th key={j} style={th}>{rng(M.speedAxis[j], M.speedHalfWidth)}</th>)}</tr></thead>
+        <tbody>{rows.map(i => (<tr key={i}><th style={th}>{rng(M.socAxis[i], M.socHalfWidth)}</th>{cols.map(j => {
+          const x = net[k].values[i][j];
+          if (x == null) return <td key={j} style={{border:"1px solid #e2e8f0",minWidth:44,height:22}}/>;
+          const open = net[k].signNotEstablished[i][j], expl = net[k].exploratory[i][j], c = chg[k].values[i][j];
+          const tip = sg(x) + " kW, 95% interval " + sg(net[k].lo[i][j]) + " to " + sg(net[k].hi[i][j]) + "; " + net[k].nDays[i][j] + " days, " + net[k].n[i][j] + " s"
+            + (c == null ? "" : "; charging in " + (100 * c).toFixed(0) + "% of seconds (day average)") + (open ? "; sign not established" : "") + (expl ? "; exploratory" : "");
+          return <td key={j} title={tip} style={{border:expl ? "1px dashed #475569" : "1px solid #e2e8f0",minWidth:44,height:22,textAlign:"center",color:"#0f172a",
+            backgroundColor:fill(x),backgroundImage:open ? "repeating-linear-gradient(45deg,rgba(255,255,255,0.85) 0 3px,transparent 3px 6px)" : "none"}}>{sg(x)}</td>;
+        })}</tr>))}</tbody>
+      </table>
+    </div>))}
+    <div style={{fontSize:10.5,color:"#64748b",lineHeight:1.6}}>
+      {fastNote && <span>In the engine-off map, the {fast.length} shown cells from {90 - M.speedHalfWidth} km/h hold {fast.reduce((a, c) => a + c.n, 0)} s in all and average net charging. This would fit braking or downhill driving, which was not tested here; it is not the battery power of steady driving at that speed. </span>}
+      Because each day counts equally, a cell can differ from the average over all its seconds, more often with the engine off.
+      Cells also differ in load, acceleration and road grade, so a cell is not the effect of charge level or speed, and whether the engine runs itself depends on all three.
+      The intervals are per cell and not adjusted for the number of cells, so some exclude zero by chance. A constant error in the current reading is not in the interval and matters near 0 kW.
+      Both logger cadences and all seasons in the corpus are pooled. The two maps are not compared with each other. This is a description of one vehicle.
+    </div>
+  </div>);
+}
+
 function Section({ title, children, accent="#60a5fa", seasonAware=false, lead=null, collapsed=false, collapsedLabel="Show the method and evidence", sid=null }) {
   const _sc=React.useContext(CohortCtx);
   return (
@@ -14692,6 +14741,9 @@ export default function App() {
             </>);
           })()}
           <SocBySpeed/>
+        </Section>
+        <Section sid="soc-speed-power" title="3b — Average net battery power by charge level and speed (descriptive)" accent="#60a5fa">
+          <SocSpeedPowerMaps/>
         </Section>
         {/* M63 (2026-07-29): retitled. "Illustrative" was doing too much work —
             it flagged the percentages as external but still displayed them at

@@ -4,7 +4,7 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
-## M1000 (2026-12-31): M998 independent audit, work package 1: cloud guards, month texts, driven days, resistance verdict
+## M1001 (2026-12-31): M998 independent audit, work package 1: cloud guards, month texts, driven days, resistance verdict
 
 **Rationale.** Independent audit of M998 (assessment in docs/m998_audit_plan.md): fix the items that need no new analysis, and apply the owner decision of 2026-12-31 that an OBD log is always a real drive.
 
@@ -13,6 +13,18 @@ analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27a
 **Dashboard.** Typed month lists and window names are derived from the data; the empty-day strip marks OBD-driven days the export has no rows for (2026-11-20, 5.6 km) and days outside the export span; the official-comparison resistance row reads "Direction unresolved" (slope 1.368 mOhm/month, 95 % CI [0.078, 2.87], 3 of 7 cadence specifications span zero; no fade rate claimed), was "null"; the cold cohort states its urban share by distance beside the share by drives; the cloud total shows the unrounded sum. A test checks STATE.md against the files; new wording rules block the old texts.
 
 **Gates.** No master, raw file or ML column changed; drive_master.csv MD5 9d43013775f03224b12ac0d00da2d116 before and after. Payload changes are spliced blocks only (officialDisclosureCorrelation notes and row, allYearModel notes, cloudMonthlyCoverage, parkedTimeBudget label, changePoints reading, cohortMeta). Director wording review: revise, applied in full. No new headline figure, no method change, no blind audit, no article figure.
+
+## M1000 (2026-12-31): Average net battery power by charge level and speed is shown (Charts tab)
+
+**Why.** Owner request 2026-12-31 ("Go with the charge-level × speed map"); the M224 block `socControlSurface` had never been displayed. Spec `analyses/M1000_spec.md` Rev 2 (Director: revise, adopted), written before computing (M224 values had been seen).
+
+**Method change.** Engine on is rpm > 400 (was > 800); canonical-clean drives only (was all); a day counts in a cell from 10 s; a cell is shown from 10 days (was 3), exploratory below 20; 95 % day bootstrap per cell. `zeroCrossing*` and `conditionSensitivity` follow the same definition and are not drawn.
+
+**Result.** 934 drives, 174 days, 1097434 s. Shown cells: 81 engine on, 62 engine off. Sign differences where the interval excludes zero: S1 0+0, S4 0+0 (1 engine-on cell not comparable). Acceptance passed.
+
+**Audit and decision.** Blind reproduction: accept, no mismatch in values, intervals, day counts or mask (largest difference 5e-5 kW; total seconds differ by 1, unexplained). Director: go, with three added sentences. Limit from the audit: week-block resampling widens intervals about 1.10 times and one cell per map then loses its sign; the mask stays day-based as pre-registered.
+
+**Files.** `compute_summary_arrays.py` (recomputed at every arrays build), `tools/m1000_build.py`, `analyses/M1000_block.json`, `tests/synthetic/test_m1000_soc_speed_map.py`, dashboard section "3b". Only the payload key `socControlSurface` and its stamp changed. drive_master.csv unchanged (MD5 `9d43013775f03224b12ac0d00da2d116`). Dashboard only; article use needs the Opus audit and the owner's sign-off.
 
 ## M999 (2026-12-31): Throughput integration rule switched to the direction-separated trapezoid (M951 stage 2)
 

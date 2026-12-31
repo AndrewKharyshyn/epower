@@ -52,7 +52,7 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   // M803 (spec Rev 2): W1 tier, W2 bound cold-coverage sentence, W3 removed second-vehicle entry, no stale wording
   const A = JSON.parse(fs.readFileSync('summary_arrays.json', 'utf8')), cm = A.cohortMeta.cold, rg = A.ambientTable.rangeC;
   const all = d.getElementById('root').textContent;
-  t('the cold-coverage sentence is bound to cohortMeta.cold and the ambient floor', all.includes('The Cold thermal class is observed on ' + cm.observed + ' drives on ' + cm.nDaysObserved + ' days (' + cm.dateFrom + ' to ' + cm.dateTo + ') and is exploratory; ' + cm.routeMix.urban + ' % of them are urban by drive type (rounded). No drive has a recorded start ambient below ' + rg[0] + ' °C'));
+  t('the cold-coverage sentence is bound to cohortMeta.cold and the ambient floor', all.includes('The Cold thermal class is observed on ' + cm.observed + ' drives on ' + cm.nDaysObserved + ' days (' + cm.dateFrom + ' to ' + cm.dateTo + ') and is exploratory; ' + cm.routeMix.urban + ' % of them are urban by drive type and account for ' + cm.routeMixKm.urban + ' % of the Cold-class distance (rounded). No drive has a recorded start ambient below ' + rg[0] + ' °C'));
   t('the stale winter, single-season and second-vehicle wordings are gone', !/highest-priority gap|single-season|sparse second-vehicle|consistent with the primary vehicle|e-4ORCE AWD appears only/.test(all));
   const reg = d.querySelector('[data-register-group="Validation, uncertainty & evidence limits"]');
   t('the regime-sequencing register entry carries the Derived badge', !!d.getElementById('root') && /Operating-regime sequencing is not memoryless[\s\S]{0,40}Derived/.test(all));
