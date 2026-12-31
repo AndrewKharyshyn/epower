@@ -4,6 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1007 (2026-12-31): M998 independent audit, work package 5: coverage selectivity ranges and decimation resolution brackets
+
+**Rationale.** Spec analyses/M1007_spec.md (Rev 2 after Director review). New S.coverageBounds and S.decimationTable on the Methods tab; no existing figure changes; nothing is imputed or corrected; not article figures. Coverage: fuel 6.34 L/100 km on logged trips, 6.12 to 7.53 at an assumed 20 % of km outside the logs; gross throughput 18.25 kWh/100 km, 17.8 to 22.8. These are ranges under stated assumptions, not bounds; the shares are assumed because an OBD plus cloud percentage is not published (M776). Selection: the M739 unlogged-minus-logged differences are shown with intervals (less above 80 km/h, more below 30 km/h). Brackets: six stored decimation studies on their older corpus; others listed as not shown. Shown on the owner's instruction of 2026-12-31, verbatim: '4. W5: coverage selectivity bounds and cadence bias table' (the dashboard says decimation resolution brackets, not bias). Blind audit reproduced the observed rates, cell rates and all mixed values exactly and the selection differences within 0.003 (with cloud units under 1.0 km dropped, as stated on the page). Director: revise, nine edits applied.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Gates.** semantic_gate 3005/0, validate_jsdom passed, page and page-reading tests run locally; CI is the full gate. New ingestion stage coverage_and_brackets; two view guards re-pinned.
+
+
 ## M1006 (2026-12-31): M998 independent audit, work package 4: laptop readability
 
 **Rationale.** Spec analyses/M1006_spec.md. Display only: no payload value or finding changes, no chart removed. Checked at 1366x768: no SVG text under 8 px and no page or table overflow on the ten tabs. Reading text in style objects is at least 11 px; three axis titles moved clear of their ticks; small multi-column charts got wider columns. Added: days under each week of the fuel chart, a count scale on the weekly cell-spread chart, a strip of drives still contributing under the warm-up curve, and the cohort in the address (#tab/cohort). Director review asked for labels for d and n; applied. Two data-label overlaps remain (risk map points, one event diagram). At 1440x900 the same two measures (text size, page overflow) also pass.

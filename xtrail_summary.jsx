@@ -225,6 +225,45 @@ function CellStatesView(){
     </Section>
   );
 }
+// M1007 (spec analyses/M1007_spec.md Rev 2): coverage selectivity ranges and decimation resolution brackets; display of S.coverageBounds and S.decimationTable
+function CoverageBoundsView(){
+  const C=S.coverageBounds; if(!C||!C.fuel||!C.energy) return null;
+  const f=(x,n=1)=>x==null?"n/a":Number(x).toFixed(n), pp=x=>(x>0?"+":"")+f(100*x,1);
+  const td={padding:"2px 8px",borderTop:"1px solid #e2e8f0",verticalAlign:"top"}, th={padding:"2px 8px",textAlign:"left",color:"#64748b",fontWeight:600};
+  const rates=[["fuel","Fuel, L/100 km",2],["energy","Gross battery throughput, kWh/100 km",1]];
+  return (
+    <div data-coverage-bounds="1" style={{marginTop:10,fontSize:11,color:"#334155",lineHeight:1.6}}>
+      <strong style={{color:"#0f172a"}}>How much could unlogged driving change a rate?</strong> Some driving appears only in the MyNISSAN cloud export. Its fuel and battery use are unknown and are not filled in. The table gives a range under stated assumptions; it corrects no figure on this dashboard.
+      <table style={{borderCollapse:"collapse",marginTop:4}}>
+        <thead><tr><th style={th}>driving outside the logs behaves like</th>{C.assumedWeights.map(m=><th key={m} style={th}>if {f(100*m,0)} % of km</th>)}</tr></thead>
+        <tbody>{rates.map(([k,title,n])=>{const R=C[k]; return (<React.Fragment key={k}>
+          <tr><td style={{...td,fontWeight:700}} colSpan={1+C.assumedWeights.length} data-coverage-observed={k}>{title}: {f(R.observed,n)} on logged drives ({R.nDrives} drives, {R.nDays} days, {R.firstDay} to {R.lastDay})</td></tr>
+          {R.scenarios.map(s=>(<tr key={s.id} data-coverage-row={k+"|"+s.id}><td style={td}>{s.label} ({f(s.rateUnlogged,n)}, {s.nDrives} drives)</td>{s.byM.map(b=><td key={b.m} style={td}>{f(b.est,n)} <span style={{color:"#64748b"}}>[{f(b.ci95[0],n)}, {f(b.ci95[1],n)}]</span></td>)}</tr>))}
+          <tr><td style={{...td,color:"#64748b"}} colSpan={1+C.assumedWeights.length}>At the largest share the range is {f(R.rangeAtLargestM[0],n)} to {f(R.rangeAtLargestM[1],n)}; monthly values of logged drives differ by up to {f(R.monthlySpread,n)} ({R.nMonths} months). The monthly difference includes season, so it is not a test of coverage.{R.nUnscreened?" Includes "+R.nUnscreened+" drives without a screening flag.":""}</td></tr>
+        </React.Fragment>);})}</tbody>
+      </table>
+      <div style={{color:"#64748b"}}>The shares of km are assumptions, not measured. Separately, the cloud export holds {f(C.cloud.outsideKm,0)} km of movement outside the logs ({f(C.cloud.e2MinKmGap35Plus,0)} to {f(C.cloud.e2MaxKmGap35Plus,0)} km across its timing settings; the strictest rule finds {f(C.cloud.g1Km,0)} km). Fuel covers its eligible period only; logged km without fuel data are also unobserved. The short-trip case is an extreme, not a central case. Figures in square brackets are day-resampled 95 % intervals for one assumed share and one assumed behaviour; they are not one combined interval, and these are not bounds. The lowest row uses long trips, although the cloud-only driving leaned away from long and fast trips, so it is the less plausible end. A narrow range is not precision. Gross throughput counts charge and discharge; it is not consumption. Both streams can miss a trip.</div>
+      <div style={{marginTop:6}}><strong style={{color:"#0f172a"}}>How the cloud-only driving differed</strong> (percentage points, unlogged minus logged, 95 % interval). Speed rows: share of moving time, weighted by trip km; other rows: share of km. The comparison covers the whole cloud window, not the fuel period. Cloud trips shorter than the shortest length it was validated on are left out; including them makes the short-trip and slow-speed differences larger.
+        <ul style={{margin:"2px 0 0 0",paddingLeft:18}}>{C.selection.map(s=><li key={s.id} data-coverage-selection={s.id}>{s.label}: {pp(s.est)} [{pp(s.ci95[0])}, {pp(s.ci95[1])}]</li>)}</ul>
+      </div>
+    </div>
+  );
+}
+function DecimationTableView(){
+  const T=S.decimationTable; if(!T) return null;
+  const f=x=>x==null?"n/a":String(Math.round(x*1000)/1000);
+  const td={padding:"2px 8px",borderTop:"1px solid #e2e8f0",verticalAlign:"top"}, th={padding:"2px 8px",textAlign:"left",color:"#64748b",fontWeight:600};
+  return (
+    <div data-decimation-table="1" style={{marginTop:10,fontSize:11,color:"#334155",lineHeight:1.6}}>
+      <strong style={{color:"#0f172a"}}>Decimation resolution brackets</strong>: how far a value moves when fast-logger files are thinned to half or a third of their samples. The bracket is a resolution limit, not an error estimate, and nothing is adjusted by it.
+      <table style={{borderCollapse:"collapse",marginTop:4}}>
+        <thead><tr><th style={th}>quantity</th><th style={th}>unthinned</th><th style={th}>bracket</th><th style={th}>bracket / value</th><th style={th}>fast drives</th></tr></thead>
+        <tbody>{T.rows.map(r=>(<tr key={r.study} data-decimation-row={r.study}><td style={td}>{r.metric}{r.unit?", "+r.unit:""}{r.note?<span style={{color:"#64748b"}}> ({r.note})</span>:null}</td><td style={td}>{f(r.native)}</td><td style={td}>{f(r.b)}</td><td style={td}>{r.bShare==null?"n/a":(100*r.bShare).toFixed(1)+" %"}</td><td style={td}>{r.nDrives}</td></tr>))}</tbody>
+      </table>
+      <div style={{color:"#64748b"}}>All six brackets were computed on the same earlier, smaller corpus; the unthinned values are those studies&rsquo; own, not current dashboard figures. The START-rate and drive-pair studies thin fast files only, so their brackets are diluted. These six quantities were chosen after their brackets were known. Not shown here: {T.notShown.join(", ")}.</div>
+    </div>
+  );
+}
 function CountingMethodsView(){
   const A=S.additiveCompanions; if(!A) return null;
   const C=A.counting, E=A.netEnergy, f=(x,n=1)=>x==null?"n/a":Number(x).toFixed(n);
@@ -15751,6 +15790,10 @@ export default function App() {
         <EngineContextFieldsView/>
         <ColdNeutralContextLine/>
         <Section sid="cell-spread-transient" seasonAware title="Cell-Spread Transient / Relaxation (exploratory)" accent="#2563eb"><CellSpreadRelaxation/></Section>
+        <Section title="How far the logged figures reach: coverage and logging resolution" accent="#64748b">
+          <CoverageBoundsView/>
+          <DecimationTableView/>
+        </Section>
       </>)}
       {tab==="records"&&(<>
         <Section title={`Dataset Extremes (${S.records.filter(r=>!r.auditOnly).length} metrics)`}>
