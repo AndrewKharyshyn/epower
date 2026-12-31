@@ -671,6 +671,7 @@ jobs:
           node test_m874_layout.js
           node test_m910_bms_soc_charts.js
           JSLIST
+          node dump_tabs.js   # several view tests read tabtext/; each stream makes its own, so no test depends on another one having run
           python tools/ci_shard.py ci_js_tests.txt "$SHARD" 3 > ci_shard.txt
           echo "shard $SHARD: $(wc -l < ci_shard.txt) of $(wc -l < ci_js_tests.txt) lines"
           while IFS= read -r cmd; do echo "+ $cmd"; eval "$cmd" < /dev/null || exit 1; done < ci_shard.txt
