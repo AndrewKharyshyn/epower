@@ -1162,3 +1162,7 @@ RULES.append(Rule("M999-hold-shift", "regex", "M999 (Director): under the headli
                   rx=r"holding each sample instead of interpolating raises|hold variant shift is about|reproduces the master gross discharge and charge", scope=("dom", "jsx")))
 RULES.append(Rule("M999-route-mix-both-zero", "regex", "M999 (Director): when both intervals include zero neither version establishes a direction",
                   rx=r"both intervals include zero the direction depends on route mix", scope=("dom",)))
+RULES.append(Rule("M1004-parked-no-cloud", "regex", "M1004 (A9): the parked-time view now carries a cloud split table; the unqualified 'no MyNISSAN cloud data enter this chart' is retired",
+                  rx=r"no MyNISSAN cloud data enter this chart\. Parked", scope=("dom", "jsx")))
+RULES.append(Rule("M1004-s2-m776", "regex", "M1004 (A10): the all-year S2 note names the registered monthly cloud result, not the former fixed snapshot",
+                  rx=r"registered cloud movement outside the OBD logs \(M776 snapshot\)", scope=("dom", "jsx")))

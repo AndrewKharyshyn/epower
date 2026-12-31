@@ -19754,6 +19754,37 @@ def _acceptance_tests(master_path='drive_master.csv', config_path=None):
     return ok
 
 
+# M1004 (M998 audit): report-only timing of each analysis. Off unless XT_TIMINGS is set; it wraps the module's private analysis functions and prints their
+# wall time at exit. No result, order or cache key changes.
+import os
+if os.environ.get('XT_TIMINGS'):
+    import atexit as _atexit, functools as _ft, sys as _systm, time as _tm
+    _TIMINGS = {}
+
+    def _timed(fn):
+        @_ft.wraps(fn)
+        def run(*a, **k):
+            t0 = _tm.perf_counter()
+            try:
+                return fn(*a, **k)
+            finally:
+                c = _TIMINGS.setdefault(fn.__name__, [0.0, 0])
+                c[0] += _tm.perf_counter() - t0
+                c[1] += 1
+        return run
+
+    for _n, _f in list(globals().items()):
+        if _n.startswith('_') and _n not in ('_timed',) and getattr(_f, '__module__', None) == __name__ and type(_f).__name__ == 'function' and _f.__code__.co_varnames[:1] == ('dm',):
+            globals()[_n] = _timed(_f)
+    for _n in ('category_A', 'category_B'):
+        globals()[_n] = _timed(globals()[_n])
+
+    def _timings_report():
+        for n, (s, k) in sorted(_TIMINGS.items(), key=lambda x: -x[1][0]):
+            _systm.stderr.write('timing %8.2f s  %4d call(s)  %s\n' % (s, k, n))
+    _atexit.register(_timings_report)
+
+
 if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == 'test':
