@@ -4,107 +4,107 @@
   {
    "path": "/alphaStar",
    "prev": [
-    0.649,
-    [
-     0.632,
-     0.667
-    ]
-   ],
-   "new": [
     0.642,
     [
      0.622,
      0.662
     ]
    ],
+   "new": [
+    0.646,
+    [
+     0.627,
+     0.666
+    ]
+   ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 1.1429
+   "ciWidthRatio": 0.975
   },
   {
    "path": "/excessWithoutDual",
    "prev": [
-    -0.0888,
-    [
-     -0.1084,
-     -0.0744
-    ]
-   ],
-   "new": [
     -0.0884,
     [
      -0.1088,
      -0.0734
     ]
    ],
+   "new": [
+    -0.0888,
+    [
+     -0.1093,
+     -0.0734
+    ]
+   ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 1.0412
+   "ciWidthRatio": 1.0141
   },
   {
    "path": "/fGen",
    "prev": [
-    0.5376,
-    [
-     0.4718,
-     0.587
-    ]
-   ],
-   "new": [
     0.5269,
     [
      0.4612,
      0.5764
     ]
    ],
+   "new": [
+    0.5271,
+    [
+     0.4625,
+     0.5779
+    ]
+   ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 1.0
+   "ciWidthRatio": 1.0017
   },
   {
    "path": "/nodeExcess",
    "prev": [
-    0.048,
-    [
-     0.0393,
-     0.0598
-    ]
-   ],
-   "new": [
     0.0493,
     [
      0.0408,
      0.0607
     ]
    ],
+   "new": [
+    0.0486,
+    [
+     0.0402,
+     0.0598
+    ]
+   ],
    "newEstInsidePrevCI": true,
-   "ciWidthRatio": 0.9707
+   "ciWidthRatio": 0.9849
   }
  ],
  "pointOnly": [
   {
    "path": "/alphaStar/nInfeasibleDrivesBaseline",
-   "prev": 79,
-   "new": 77,
+   "prev": 77,
+   "new": 75,
    "comparedAs": "share of set size",
-   "prevShare": 0.1103,
-   "newShare": 0.1075,
-   "absDiff": 0.002793,
-   "relDiff": 0.02532,
+   "prevShare": 0.1075,
+   "newShare": 0.105,
+   "absDiff": 0.0025,
+   "relDiff": 0.02325,
    "withinBand": true
   },
   {
    "path": "/alphaStar/variantMax",
-   "prev": 0.844,
-   "new": 0.832,
-   "absDiff": 0.012,
-   "relDiff": 0.01422,
+   "prev": 0.832,
+   "new": 0.837,
+   "absDiff": 0.005,
+   "relDiff": 0.00601,
    "withinBand": true
   },
   {
    "path": "/alphaStar/variantMin",
-   "prev": 0.253,
-   "new": 0.218,
-   "absDiff": 0.035,
-   "relDiff": 0.13834,
-   "withinBand": false
+   "prev": 0.218,
+   "new": 0.221,
+   "absDiff": 0.003,
+   "relDiff": 0.01376,
+   "withinBand": true
   },
   {
    "path": "/fGen/nVariants",
@@ -116,34 +116,34 @@
   },
   {
    "path": "/fGen/variantMax",
-   "prev": 0.5591,
-   "new": 0.5489,
-   "absDiff": 0.0102,
-   "relDiff": 0.01824,
+   "prev": 0.5489,
+   "new": 0.5491,
+   "absDiff": 0.0002,
+   "relDiff": 0.00036,
    "withinBand": true
   },
   {
    "path": "/fGen/variantMin",
-   "prev": 0.4995,
-   "new": 0.4965,
-   "absDiff": 0.003,
-   "relDiff": 0.00601,
+   "prev": 0.4965,
+   "new": 0.4967,
+   "absDiff": 0.0002,
+   "relDiff": 0.0004,
    "withinBand": true
   },
   {
    "path": "/interval/hi",
-   "prev": 0.048,
-   "new": 0.0493,
-   "absDiff": 0.0013,
-   "relDiff": 0.02708,
+   "prev": 0.0493,
+   "new": 0.0486,
+   "absDiff": 0.0007,
+   "relDiff": 0.0142,
    "withinBand": true
   },
   {
    "path": "/interval/lo",
-   "prev": -0.0888,
-   "new": -0.0884,
+   "prev": -0.0884,
+   "new": -0.0888,
    "absDiff": 0.0004,
-   "relDiff": 0.0045,
+   "relDiff": 0.00452,
    "withinBand": true
   },
   {
@@ -164,68 +164,98 @@
   },
   {
    "path": "/per100km/battToTractionResidual",
-   "prev": 9.016,
-   "new": 9.315,
-   "absDiff": 0.299,
-   "relDiff": 0.03316,
+   "prev": 9.315,
+   "new": 9.314,
+   "absDiff": 0.001,
+   "relDiff": 0.00011,
    "withinBand": true
   },
   {
    "path": "/per100km/genToBattDual",
-   "prev": 2.385,
-   "new": 2.4,
-   "absDiff": 0.015,
-   "relDiff": 0.00629,
+   "prev": 2.4,
+   "new": 2.396,
+   "absDiff": 0.004,
+   "relDiff": 0.00167,
    "withinBand": true
   },
   {
    "path": "/per100km/genToBattEngineOn",
-   "prev": 5.4,
-   "new": 5.517,
-   "absDiff": 0.117,
-   "relDiff": 0.02167,
+   "prev": 5.517,
+   "new": 5.513,
+   "absDiff": 0.004,
+   "relDiff": 0.00073,
    "withinBand": true
   },
   {
    "path": "/per100km/genToBattUpper",
-   "prev": 7.785,
-   "new": 7.916,
-   "absDiff": 0.131,
-   "relDiff": 0.01683,
+   "prev": 7.916,
+   "new": 7.91,
+   "absDiff": 0.006,
+   "relDiff": 0.00076,
    "withinBand": true
   },
   {
    "path": "/per100km/genToTraction",
-   "prev": 10.484,
-   "new": 10.375,
-   "absDiff": 0.109,
-   "relDiff": 0.0104,
+   "prev": 10.375,
+   "new": 10.381,
+   "absDiff": 0.006,
+   "relDiff": 0.00058,
    "withinBand": true
   },
   {
    "path": "/per100km/generator",
    "prev": 17.432,
-   "new": 17.432,
-   "absDiff": 0.0,
-   "relDiff": 0.0,
+   "new": 17.443,
+   "absDiff": 0.011,
+   "relDiff": 0.00063,
    "withinBand": true
   },
   {
    "path": "/per100km/regenToBatt",
-   "prev": 2.53,
+   "prev": 2.594,
    "new": 2.594,
-   "absDiff": 0.064,
-   "relDiff": 0.0253,
+   "absDiff": 0.0,
+   "relDiff": 0.0,
    "withinBand": true
   }
  ],
  "boolFlips": [],
  "typeChanges": [],
- "listChanges": [],
- "scopeChanges": [],
+ "listChanges": [
+  {
+   "path": "/scope/excludedNoBatteryInputs",
+   "prevLen": 3,
+   "newLen": 2
+  },
+  {
+   "path": "/scope/excludedWithoutPublishedRow",
+   "prevLen": 1,
+   "newLen": 0
+  }
+ ],
+ "scopeChanges": [
+  {
+   "path": "/scope/km",
+   "prev": 6152.3,
+   "new": 6148.5
+  },
+  {
+   "path": "/scope/nDays",
+   "prev": 124,
+   "new": 122
+  },
+  {
+   "path": "/scope/nDrives",
+   "prev": 716,
+   "new": 714
+  }
+ ],
  "stringChanges": [
   {
    "path": "/_staleness"
+  },
+  {
+   "path": "/scope/excludedNote"
   },
   {
    "path": "/sources/closureDiag/sha256"
@@ -238,12 +268,7 @@
   }
  ],
  "stops": [],
- "escalations": [
-  {
-   "rule": "point-only leaf beyond the escalation band (10% relative, 0.01 absolute when |previous| < 0.1)",
-   "path": "/alphaStar/variantMin"
-  }
- ],
+ "escalations": [],
  "units": {
   "fractions": "0-1 unless the leaf name ends in Pct",
   "per100km": "kWh per 100 km",
@@ -253,34 +278,28 @@
   "nCiChecked": 4,
   "nInsidePreviousCI": 4,
   "nPointOnly": 17,
-  "nPointOnlyWithinBand": 16,
+  "nPointOnlyWithinBand": 17,
   "nStops": 0,
-  "nEscalations": 1,
-  "nStringChanges": 4
+  "nEscalations": 0,
+  "nStringChanges": 5
  },
  "set": {
-  "nDrives": 717,
-  "nDays": 125,
-  "km": 6186.4,
-  "nPrevious": 716,
-  "nNew": 1,
-  "newIds": [
-   {
-    "file": "20260723_173055.csv",
-    "date": "2026-07-23",
-    "km": 34.1,
-    "type": "urban"
-   }
-  ],
+  "nDrives": 714,
+  "nDays": 122,
+  "km": 6148.5,
+  "nPrevious": 714,
+  "nNew": 0,
+  "newIds": [],
   "previousPerDrive": {
-   "path": "analyses/closure_baselines/perdrive_716drives_recal.csv",
-   "sha256": "c34073395c6ec9ab602583fd47ace057022b609357204b6ebfc5e8ebcfb961f6",
-   "nDrives": 716
+   "path": "analyses/closure_baselines/perdrive_714drives_m1004.csv",
+   "sha256": "2609a881e74bf8b0012b206e0e17d8d37305fe16f56af2ba5d7b5dd8ebf9c20f",
+   "nDrives": 714,
+   "master": "9d43013775f03224b12ac0d00da2d116"
   }
  },
  "checks": {
   "rawOriginals": {
-   "nChecked": 717,
+   "nChecked": 714,
    "nMismatch": 0
   },
   "flags": {
@@ -288,13 +307,13 @@
    "nDiverging": 0
   },
   "previousIdentity": {
-   "nIdentical": 716,
+   "nIdentical": 714,
    "columns": 23
   }
  },
  "specSha256Frozen": "96b1297f047eaaf46314c797b2d32f63626b45cadbb90f20335cc1bb45c3e745",
  "infeasibleAlphaDrives": {
-  "n": 77,
+  "n": 75,
   "inPreviousSet": [
    "2026-09-14_07-50-59.csv",
    "2026-09-16_14-01-15.csv",
@@ -364,8 +383,6 @@
    "2026-12-18_08-09-58.csv",
    "2026-12-19_11-51-14.csv",
    "2026-12-24_14-21-44.csv",
-   "20260515_075207.csv",
-   "20260603_122008.csv",
    "20260814_101007.csv",
    "20260901_074917.csv",
    "20260902_074300.csv",
@@ -375,19 +392,5 @@
    "20260909_140527.csv"
   ],
   "inNewDrives": []
- },
- "acknowledgement": {
-  "ruling": "analyses/M999_director_ruling.json",
-  "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
-  "perDriveSha256": "c34073395c6ec9ab602583fd47ace057022b609357204b6ebfc5e8ebcfb961f6",
-  "stopsSha256": "e1e458a1eeae110a34b731517b40b5ddbe85c9bffc7ddf978b0b84e2bd40134f",
-  "stops": [],
-  "escalations": [
-   {
-    "rule": "point-only leaf beyond the escalation band (10% relative, 0.01 absolute when |previous| < 0.1)",
-    "path": "/alphaStar/variantMin"
-   }
-  ],
-  "scope": "exactly the listed stops and escalations; every other stop stays unacknowledgeable"
  }
 }

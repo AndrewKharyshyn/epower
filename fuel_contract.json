@@ -3,7 +3,7 @@
  "schemaVersion": 1,
  "inputs": {
   "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
-  "fuelReconMasterMd5": "cadba9dfdc3154b7c4df0c22d7bd5dff",
+  "fuelReconMasterMd5": "5e8c2bb3a2a3ca63ffce4c8b16fd7e01",
   "fuelLikeHeaderSetHash": "dfe9085c83eb041be5789bb26c0e54b481ad5e1d1101b22c202691eb4bf0f601"
  },
  "definition": "fuel present per file = column present AND (counter: >= 2 numeric values with max > min; rate: any value > 0); counter = the pipeline's 'used' column, rate = its 'flow' column (recon_engine.CH)",
@@ -81,23 +81,23 @@
    "usableBothNotInRecon": 0,
    "ofWhich_rateSamplesLt10": 0,
    "otherReasonNotClassified": 0,
-   "reconRowsWithoutUsableBoth": 72,
-   "reconRowsWithRateSamplesGe10ButNoFuelUse": 72,
+   "reconRowsWithoutUsableBoth": 69,
+   "reconRowsWithRateSamplesGe10ButNoFuelUse": 69,
    "note": "recon requires >= 10 numeric rate samples (fuel_recon.load_drive), not fuel use; trips with a logged but flat counter / zero rate (engine off) are in the recon rows but not 'usable' here"
   }
  },
  "recon": {
-  "nRows": 720,
+  "nRows": 717,
   "method": [
    "PathB_fuel_BSFC_v1"
   ],
-  "nChargeSustaining": 147,
-  "dateFrom": "2026-05-13",
+  "nChargeSustaining": 146,
+  "dateFrom": "2026-08-12",
   "dateTo": "2026-12-28",
   "fuelBasis": "E10 (751 g/L density, 41.15 MJ/kg LHV)",
-  "nProduction": 718,
-  "nCleanDrives": 718,
-  "kmProduction": 6159.1
+  "nProduction": 716,
+  "nCleanDrives": 716,
+  "kmProduction": 6155.3
  },
  "lhvBases": [
   {

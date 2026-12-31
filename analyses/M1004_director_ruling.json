@@ -1,0 +1,34 @@
+{
+ "source": "research-director agent, 2026-12-31 (recorded by the main session from its hand-back; not an owner approval)",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "decision": "accept: stages may proceed; no PR before the M1004 A8 blind audit passes and the Director decides on the results",
+ "Q1": "acknowledge exactly the 9 sensitivity axes >= 0.5, bound to the master MD5 and the axes sha; print BSFC conservative 0.497; model-derived, the range includes 0.5, side not established",
+ "Q2": {
+  "preAcknowledged": [
+   "one re-pin of the C1 closure pin 716 -> 714, reason 'M1004 A8: generation not reconstructable'",
+   "scope count, day and km changes"
+  ],
+  "preAckOnlyIf": [
+   "missing previous ids are exactly 20260515_075207.csv and 20260603_122008.csv; no new id",
+   "remaining 714 rows identical to the pin (existing 1e-5 rule)",
+   "714 drives / 122 days / about 6148.5 km",
+   "nodeExcess 0.0481 to 0.0491",
+   "f_gen 0.526 to 0.528, CI includes 0.5",
+   "closedUnderRule stays false",
+   "716-drive pin file kept, new file for 714; no tolerance or assert loosened",
+   "preRegisteredVerdictR0 byte-identical, labelled R0, 716 drives"
+  ],
+  "comeBack": [
+   "any condition above failing",
+   "any bool or verdict flip, incl. fGenMix",
+   "estimate outside its previous CI",
+   "any band escalation",
+   "key, type or list-length stop",
+   "any other stop"
+  ]
+ },
+ "limits": [
+  "20260513_182950.csv already had f_gen NaN: disclose, no numeric effect expected",
+  "excluded generation is unknown, not zero"
+ ]
+}

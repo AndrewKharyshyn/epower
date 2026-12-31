@@ -1,225 +1,225 @@
 {
  "meta": {
   "point": "O",
-  "rawDir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\.claude\\worktrees\\m997-bms-review\\raw_only",
+  "rawDir": "C:\\Users\\AndriiKharyshyn\\Downloads\\X-Trail Investigation\\Repo\\xtrail-repo\\raw_only",
   "specSha256": "d0fffe3d94e23ff0a38bca88002a1301be14a1e6bed3f86a755dbd585235673e",
   "tag": "M377",
-  "gitHead": "29a2e36a",
+  "gitHead": "2ad26e45",
   "scriptSha256": {
    "tools/m373_point.py": "baa51624fd9a5bd0",
    "sensitivity_gtr.py": "e2f038b958e2269f",
    "simultaneity_gtr.py": "9bf3830b876923f8",
    "speed_split.py": "a6485dd572a29009",
    "recon_engine.py": "7deff07fc7b1cb55",
-   "fuel_recon.py": "3db9a7f9c351c4e1",
+   "fuel_recon.py": "6c2045852425b5f6",
    "model_constants.py": "70486c933c844505"
   },
   "driveMasterMd5Before": "9d43013775f03224b12ac0d00da2d116",
   "stage": null,
   "sensitivityTarget": {
    "value": {
-    "gen100": 17.43,
-    "trac100": 19.69,
+    "gen100": 17.44,
+    "trac100": 19.7,
     "fgen": 0.527,
     "etaBus": 0.323
    },
    "source": "live payload corpus (summary_arrays.json generatorTractionRecon.corpus)"
   },
-  "fuelReconMasterForValidation": "repo fuel_recon_master.csv sha256 4c1762036de51c63",
+  "fuelReconMasterForValidation": "repo fuel_recon_master.csv sha256 bbd702fe3025ed9e",
   "eligibility": {
    "rule": "canonical-clean (ens_outlier_v2 / ens_invalid explicit True excluded; eligibility.py)",
-   "nCacheDrives": 718
+   "nCacheDrives": 716
   },
   "driveIds": {
-   "nAll": 718,
-   "nClean": 718,
-   "nDaysClean": 124,
-   "idsSha256": "27db9c202f46c974"
+   "nAll": 716,
+   "nClean": 716,
+   "nDaysClean": 122,
+   "idsSha256": "c706872040fab9f9"
   },
   "sensitivityBaseGate": {
    "target": {
-    "gen100": 17.43,
-    "trac100": 19.69,
+    "gen100": 17.44,
+    "trac100": 19.7,
     "fgen": 0.527,
     "etaBus": 0.323
    },
    "base": {
-    "gen100": 17.43,
-    "trac100": 19.69,
+    "gen100": 17.44,
+    "trac100": 19.7,
     "fgen": 0.527,
     "etaBus": 0.323
    },
    "passed": true,
-   "nClean": 718,
+   "nClean": 716,
    "equalsSimultaneityCleanN": true
   },
-  "nFuelInstrumentedRows": 723,
+  "nFuelInstrumentedRows": 718,
   "speedSplitValidation": {
-   "nChecked": 718,
-   "nMatched": 718,
+   "nChecked": 716,
+   "nMatched": 716,
    "maxAbsDiffKwh100km": 0.0,
    "passed": true
   },
   "driveMasterMd5After": "9d43013775f03224b12ac0d00da2d116",
-  "runtimeS": 294
+  "runtimeS": 293
  },
  "sensitivity": {
   "axesUnrounded": [
    {
     "axis": "BASE (central)",
-    "gen100": 17.432922860095253,
-    "trac100": 19.692774027003814,
-    "fgen": 0.5267888120804828,
-    "etaBus": 0.3234713518747527
+    "gen100": 17.443685077433102,
+    "trac100": 19.69734842223938,
+    "fgen": 0.5269916113952132,
+    "etaBus": 0.32347135187475273
    },
    {
     "axis": "BSFC optimistic (-6%)",
-    "gen100": 18.38706467211632,
-    "trac100": 20.50904547871663,
-    "fgen": 0.5456228813564352,
+    "gen100": 18.39841592903373,
+    "trac100": 20.51412379924576,
+    "fgen": 0.5458245680796251,
     "etaBus": 0.3411756430192495
    },
    {
     "axis": "BSFC conservative (+9%)",
-    "gen100": 15.993507211096563,
-    "trac100": 18.50432736481956,
-    "fgen": 0.4963966640329721,
-    "etaBus": 0.296762708141975
+    "gen100": 16.003380804984495,
+    "trac100": 18.508168072343913,
+    "fgen": 0.4966000416371538,
+    "etaBus": 0.2967627081419749
    },
    {
     "axis": "η_gen low (0.90)",
-    "gen100": 16.515400604300766,
-    "trac100": 18.929447566711033,
-    "fgen": 0.5077066587438595,
+    "gen100": 16.52559638914715,
+    "trac100": 18.9335507222508,
+    "fgen": 0.5079099967212652,
     "etaBus": 0.3064465438813447
    },
    {
     "axis": "η_gen high (0.97)",
-    "gen100": 17.799931762413053,
-    "trac100": 20.003583740173816,
-    "fgen": 0.5341414262668458,
-    "etaBus": 0.330281275072116
+    "gen100": 17.810920552747483,
+    "trac100": 20.008350013828778,
+    "fgen": 0.5343438599109357,
+    "etaBus": 0.3302812750721159
    },
    {
     "axis": "P_aux low (0.2kW)",
-    "gen100": 17.432922860095253,
-    "trac100": 20.41655905525358,
-    "fgen": 0.5174901250723783,
-    "etaBus": 0.3234713518747527
+    "gen100": 17.443685077433102,
+    "trac100": 20.421475549074653,
+    "fgen": 0.5176849344140326,
+    "etaBus": 0.32347135187475273
    },
    {
     "axis": "P_aux high (1.2kW)",
-    "gen100": 17.432922860095253,
-    "trac100": 18.138917501968013,
-    "fgen": 0.5467731504297824,
-    "etaBus": 0.3234713518747527
+    "gen100": 17.443685077433102,
+    "trac100": 18.142776994133754,
+    "fgen": 0.5469943146771549,
+    "etaBus": 0.32347135187475273
    },
    {
     "axis": "cold penalty OFF",
-    "gen100": 18.55315760061898,
-    "trac100": 20.55486894654965,
-    "fgen": 0.5466358352864441,
-    "etaBus": 0.34425753035109646
+    "gen100": 18.56461139502877,
+    "trac100": 20.559975556202982,
+    "fgen": 0.5468374458169272,
+    "etaBus": 0.3442575303510965
    },
    {
     "axis": "cold penalty heavy (×1.45)",
-    "gen100": 16.814862313599402,
-    "trac100": 19.303102887244364,
-    "fgen": 0.5172361124953102,
-    "etaBus": 0.31200311547401127
+    "gen100": 16.825242971173424,
+    "trac100": 19.307436718947923,
+    "fgen": 0.5174392555254648,
+    "etaBus": 0.3120031154740113
    },
    {
     "axis": "OPT band wide (1750-2250)",
-    "gen100": 17.455328184674638,
-    "trac100": 19.71144223471754,
-    "fgen": 0.5272369784116598,
-    "etaBus": 0.323887087129767
+    "gen100": 17.466104233942715,
+    "trac100": 19.71602815477372,
+    "fgen": 0.5274397579547676,
+    "etaBus": 0.32388708712976705
    }
   ],
   "axes": [
    {
     "axis": "BASE (central)",
-    "gen100": 17.43,
-    "trac100": 19.69,
+    "gen100": 17.44,
+    "trac100": 19.7,
     "fgen": 0.527,
     "etaBus": 0.323,
-    "nClean": 718
+    "nClean": 716
    },
    {
     "axis": "BSFC optimistic (-6%)",
-    "gen100": 18.39,
+    "gen100": 18.4,
     "trac100": 20.51,
     "fgen": 0.546,
     "etaBus": 0.341,
-    "nClean": 718
+    "nClean": 716
    },
    {
     "axis": "BSFC conservative (+9%)",
-    "gen100": 15.99,
-    "trac100": 18.5,
-    "fgen": 0.496,
+    "gen100": 16.0,
+    "trac100": 18.51,
+    "fgen": 0.497,
     "etaBus": 0.297,
-    "nClean": 718
+    "nClean": 716
    },
    {
     "axis": "η_gen low (0.90)",
-    "gen100": 16.52,
+    "gen100": 16.53,
     "trac100": 18.93,
     "fgen": 0.508,
     "etaBus": 0.306,
-    "nClean": 718
+    "nClean": 716
    },
    {
     "axis": "η_gen high (0.97)",
-    "gen100": 17.8,
-    "trac100": 20.0,
+    "gen100": 17.81,
+    "trac100": 20.01,
     "fgen": 0.534,
     "etaBus": 0.33,
-    "nClean": 718
+    "nClean": 716
    },
    {
     "axis": "P_aux low (0.2kW)",
-    "gen100": 17.43,
+    "gen100": 17.44,
     "trac100": 20.42,
-    "fgen": 0.517,
+    "fgen": 0.518,
     "etaBus": 0.323,
-    "nClean": 718
+    "nClean": 716
    },
    {
     "axis": "P_aux high (1.2kW)",
-    "gen100": 17.43,
+    "gen100": 17.44,
     "trac100": 18.14,
     "fgen": 0.547,
     "etaBus": 0.323,
-    "nClean": 718
+    "nClean": 716
    },
    {
     "axis": "cold penalty OFF",
-    "gen100": 18.55,
-    "trac100": 20.55,
+    "gen100": 18.56,
+    "trac100": 20.56,
     "fgen": 0.547,
     "etaBus": 0.344,
-    "nClean": 718
+    "nClean": 716
    },
    {
     "axis": "cold penalty heavy (×1.45)",
-    "gen100": 16.81,
-    "trac100": 19.3,
+    "gen100": 16.83,
+    "trac100": 19.31,
     "fgen": 0.517,
     "etaBus": 0.312,
-    "nClean": 718
+    "nClean": 716
    },
    {
     "axis": "OPT band wide (1750-2250)",
-    "gen100": 17.46,
-    "trac100": 19.71,
+    "gen100": 17.47,
+    "trac100": 19.72,
     "fgen": 0.527,
     "etaBus": 0.324,
-    "nClean": 718
+    "nClean": 716
    }
   ],
-  "nDrives": 718,
-  "nDays": 124
+  "nDrives": 716,
+  "nDays": 122
  },
  "simultaneity": {
   "rows": [
@@ -264,18 +264,18 @@
    "epsTracKw": 0.5,
    "epsBattKw": 0.5
   },
-  "nDrives": 718,
-  "nDays": 124
+  "nDrives": 716,
+  "nDays": 122
  },
  "speedSplit": {
   "bins": [
    {
     "bin": "0-20",
-    "nDrives": 718,
+    "nDrives": 716,
     "distKm": 450.5,
     "generator": 11.38,
-    "battery": 27.33,
-    "fGen": 0.294
+    "battery": 27.22,
+    "fGen": 0.2948
    },
    {
     "bin": "20-60",
@@ -310,8 +310,8 @@
     "fGen": 0.8602
    }
   ],
-  "nDrives": 718,
-  "nDays": 124
+  "nDrives": 716,
+  "nDays": 122
  },
  "deadband": {
   "0.25_0.25": {
