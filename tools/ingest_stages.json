@@ -450,20 +450,6 @@
    ]
   },
   {
-   "id": "coverage_and_brackets",
-   "title": "M1008 coverage selectivity ranges and decimation resolution bracket table -> coverageBounds, decimationTable (additive; reads fuelAnalytics, the master, the registered cloud results and the stored brackets)",
-   "cmd": [
-    "python3",
-    "tools/m1008_w5.py",
-    "--splice"
-   ],
-   "verified": true,
-   "outputs": [
-    "summary_arrays.json",
-    "analyses/M1008_result.json"
-   ]
-  },
-  {
    "id": "rpm_unknown_charge",
    "title": "M980 pack charge without an rpm reading (calculated from raw, checked against the master per drive) -> energyPath.rpmUnknown (additive leaf)",
    "cmd": [
@@ -1871,7 +1857,7 @@
     "analyses/M734_ambient_drives.csv"
    ]
   },
-  {"id": "cloud_refresh", "title": "M994: refresh the cloud-derived results on the live master (tools/cloud_refresh.py); the release identity is read only by the grade-share retest to check it stays unchanged", "cmd": ["python3", "tools/cloud_refresh.py"], "outputs": ["summary_arrays.json"], "reads_prior_state": ["release_identity.json"]},
+  {"id": "cloud_refresh", "title": "M994: refresh the cloud-derived results on the live master (tools/cloud_refresh.py); the release identity is read only by the grade-share retest to check it stays unchanged", "cmd": ["python3", "tools/cloud_refresh.py"], "outputs": ["summary_arrays.json"], "reads_prior_state": ["release_identity.json"], "writes": ["arrays:cloudMonthlyCoverage"]},
   {
    "id": "cloud_payload",
    "title": "M749 (spec analyses/M749_spec.md Rev 4): additive payload block cloudCrossChecks (cross-check notes X2 between-drive logging, X3 ambient, X4 timestamps from the registered MyNISSAN cloud-export results, auxiliary, pinned by file sha256; X1 held back); copies registered values only, never the M746 retests; fails closed (exit 3, nothing written) on a pin mismatch or a missing source; byte-identical on unchanged sources; its stamp is derived by the stamp_dependencies stage",
@@ -1896,6 +1882,9 @@
    "verified": false,
    "outputs": [
     "summary_arrays.json"
+   ],
+   "writes": [
+    "arrays:cloudMonthlyCoverage"
    ]
   },
   {
@@ -2044,6 +2033,28 @@
    "outputs": [
     "summary_arrays.json",
     "analyses/M908_carried_leaves.json"
+   ]
+  },
+  {
+   "id": "coverage_and_brackets",
+   "title": "M1008 coverage selectivity ranges and decimation resolution bracket table -> coverageBounds, decimationTable (additive; reads fuelAnalytics, the master, the registered cloud results and the stored brackets)",
+   "cmd": [
+    "python3",
+    "tools/m1008_w5.py",
+    "--splice"
+   ],
+   "verified": true,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M1008_result.json"
+   ],
+   "reads": [
+    "arrays:cloudMonthlyCoverage",
+    "arrays:fuelAnalytics"
+   ],
+   "writes": [
+    "arrays:coverageBounds",
+    "arrays:decimationTable"
    ]
   },
   {

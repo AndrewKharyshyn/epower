@@ -21,6 +21,11 @@ def frame():
 
 def main():
     assert W.overall(0.2, 10.0, 20.0) == 12.0
+    # M1010 (E1): an unchanged block with a stamp of another master is re-stamped; a current one is left alone.
+    st = lambda h: {"_artifactStamps": {"t": {"corpusHash": h}}, "t": 1}
+    assert W.keys_to_write(st("new"), {"t": 1}, "new") == []
+    assert W.keys_to_write(st("old"), {"t": 1}, "new") == ["t"]
+    assert W.keys_to_write(st("new"), {"t": 2}, "new") == ["t"]
     d = frame()
     assert sorted(W.class_cells(d, [2.0, 5.0])) == ["long trips, warm", "short trips, warm"]
     r = W.ranges(d, [2.0, 5.0])

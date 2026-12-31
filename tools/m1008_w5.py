@@ -110,6 +110,13 @@ def bracket_rows(A):
     return rows
 
 
+def keys_to_write(A, new, mmd5):
+    """Blocks to (re)stamp: content changed, or the stamp carries another master. The second case is M1010 (audit E1): decimationTable copies carried brackets, so it does not change when
+    drives are added, its stamp kept the old master and restamp_ingest stopped the run."""
+    stamps = A.get("_artifactStamps", {})
+    return [k for k in new if A.get(k) != new[k] or (stamps.get(k) or {}).get("corpusHash") != mmd5]
+
+
 def md5(path):
     return hashlib.md5(open(path, "rb").read()).hexdigest()
 
@@ -159,7 +166,7 @@ def main():
         return
     keep = lambda: {k: json.dumps(v, sort_keys=True) for k, v in A.items() if k not in ("coverageBounds", "decimationTable", "_artifactStamps")}
     before = keep()
-    changed = [k for k in new if A.get(k) != new[k]]
+    changed = keys_to_write(A, new, mmd5)
     for k in changed:
         A[k] = new[k]
         st = copy.deepcopy(A["_artifactStamps"]["fuelAnalytics"])
