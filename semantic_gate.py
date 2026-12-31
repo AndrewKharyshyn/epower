@@ -789,12 +789,12 @@ if _xb:
        abs(_xb["legacy"]["meta"]["gtcSum"] - float(_dm415["gtc"].sum())) < 0.1 and abs(_xb["legacy"]["meta"]["fceSum"] - float(_dm415["fce"].sum())) < 0.1
        and abs(_xb["factor"]["aggregateRatedOverLegacy"] - A["meta"]["gtcSum"] / _xb["legacy"]["meta"]["gtcSum"]) < 5e-4)
     _tags = _xb["tags"]
-    ok("M415/M1006 per-block tags: switched and turnover scenario blocks rated5Ah; dailyFingerprints, energy Monte Carlo and crossVehicle legacy2p1kWh",
+    ok("M415/M1007 per-block tags: switched and turnover scenario blocks rated5Ah; dailyFingerprints, energy Monte Carlo and crossVehicle legacy2p1kWh",
        all(_tags[k]["basis"] == "rated5Ah" for k in ("cycleByType", "cycleCumulative", "cycleBySpeed", "metricConvention", "cRatePoints", "cRateAxes", "ledgerCrossCheck", "meta.gtcSum", "cycleLife", "fadeModes", "seasonalLife", "officialDisclosureCorrelation", "observedMix", "kLadderScenarios"))
        and all(_tags[k]["basis"] == "legacy2p1kWh" for k in ("dailyFingerprints", "energyUncertaintyMC", "crossVehicle")))
     ok("M415 C-rate: constant divisor 5 A (cPerA median 0.2) and every plotted C equals |A| / 5 within rounding",
        A["cRateAxes"]["cPerA"]["median"] == 0.2 and all(abs(r[1] - abs(r[3]) / 5.0) <= 0.06 for r in A["cRatePointsAK"] if r[3] is not None))
-    ok("M1006 turnover scenario blocks are on the rated basis (observed intensity nearer the rated than the legacy recomputation); the 20,000-GTC figure is unchanged and verified:false",
+    ok("M1007 turnover scenario blocks are on the rated basis (observed intensity nearer the rated than the legacy recomputation); the 20,000-GTC figure is unchanged and verified:false",
        A["fadeModes"]["capacity"]["thresholdGtc"] == 20000 and A["constantProvenance"]["SCENARIO_THRESHOLD_GTC"].get("verified") is False
        and abs(A["cycleLife"]["scenarioThresholdGtc"] - 20000) < 1e-9
         and abs(A["observedMix"]["observedGtcPerKm"] - float(_sc415["ah_throughput"].sum()) / 5.0 / float(_dm415["distance_km"].sum()))

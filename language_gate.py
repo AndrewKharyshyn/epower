@@ -1169,10 +1169,10 @@ RULES.append(Rule("M1004-no-generator-figure", "regex", "M1004 (Director): the e
 RULES.append(Rule("M1004-s2-m776", "regex", "M1004 (A10): the all-year S2 note names the registered monthly cloud result, not the former fixed snapshot",
                   rx=r"registered cloud movement outside the OBD logs \(M776 snapshot\)", scope=("dom", "jsx")))
 
-# M1006 (capacity S2, spec analyses/M1006_spec.md): turnover scenario views are on the rated 5 Ah reference. The old wording is the rule.
-RULES.append(Rule('M1006-legacy-scenario', "phrase", 'M1006: turnover scenario views count on the rated reference', phrase='legacy 2.1 kWh basis; scenario, not comparable'))
-RULES.append(Rule('M1006-stay-legacy', "phrase", 'M1006: turnover scenario views count on the rated reference', phrase='stay on the legacy basis'))
-RULES.append(Rule('M1006-crate-legacy', "phrase", 'M1006: the seasonal C-rate is current / 5 Ah', phrase='legacy basis: pack-voltage dependent'))
-RULES.append(Rule('M1006-brackets', "phrase", 'M1006 (Director): no yes/no against the unscaled 20,000 figure', phrase='scenario threshold: yes'))
-RULES.append(Rule('M1006-band', "phrase", 'M1006 (Director): no band-includes reading', phrase="a band that includes the study's assumed"))
-RULES.append(Rule('M1006-registry-legacy', "phrase", 'M1006: the threshold scenario blocks are on the rated reference', phrase='the threshold scenario blocks and the energy Monte Carlo'))
+# M1007 (capacity S2, spec analyses/M1007_spec.md): turnover scenario views are on the rated 5 Ah reference. The old wording is the rule.
+RULES.append(Rule('M1007-legacy-scenario', "phrase", 'M1007: turnover scenario views count on the rated reference', phrase='legacy 2.1 kWh basis; scenario, not comparable'))
+RULES.append(Rule('M1007-stay-legacy', "phrase", 'M1007: turnover scenario views count on the rated reference', phrase='stay on the legacy basis'))
+RULES.append(Rule('M1007-crate-legacy', "phrase", 'M1007: the seasonal C-rate is current / 5 Ah', phrase='legacy basis: pack-voltage dependent'))
+RULES.append(Rule('M1007-brackets', "phrase", 'M1007 (Director): no yes/no against the unscaled 20,000 figure', phrase='scenario threshold: yes'))
+RULES.append(Rule('M1007-band', "phrase", 'M1007 (Director): no band-includes reading', phrase="a band that includes the study's assumed"))
+RULES.append(Rule('M1007-registry-legacy', "phrase", 'M1007: the threshold scenario blocks are on the rated reference', phrase='the threshold scenario blocks and the energy Monte Carlo'))

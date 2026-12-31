@@ -1,4 +1,4 @@
-# M1006 spec Rev 2 (after Director review: go-with-changes): capacity stage S2, turnover counts on the rated 5.0 Ah reference
+# M1007 spec Rev 2 (after Director review: go-with-changes): capacity stage S2, turnover counts on the rated 5.0 Ah reference
 
 Parent: analyses/M978_spec.md (S2, Rev 1), inventory 4a. Order change, owner 2026-12-31 (chat, verbatim): "Turnover counts now / Do stage S2 only, after a Director check; leave energy and offset".
 This departs from the reviewed order (S2 after winter ingestion, scoring and M951 stage 2; the last is done as M999). Winter ingestion and the frozen predictions are not yet done.
@@ -13,7 +13,7 @@ NOT changed: energy (S3), current offset (S4), master columns, raw files, hand-t
 ## Expected direction and accept rules (fixed before the build)
 Counts rise by about 1/6 in aggregate. Per drive new/legacy count = 2.1 kWh x Ah / (5.0 Ah x kWh) within rounding. Allowed changing leaves: the six blocks above, their _artifactStamps, and energyUncertaintyMC display-only (no payload change). Any other changed leaf stops. A canonical exclusion flip stops.
 Blind audit reproduces the new block totals from ah_throughput/throughput_c1 sidecars and drive_master.csv.
-Wording: a rise is a reference effect, not more wear; "energy equivalent at the logged voltage", never "rated kWh"; legacy-basis wording on these views is replaced and added to language_gate.py with M1006; semantic_gate checks that require these blocks legacy are changed to require rated, with a negative control.
+Wording: a rise is a reference effect, not more wear; "energy equivalent at the logged voltage", never "rated kWh"; legacy-basis wording on these views is replaced and added to language_gate.py with M1007; semantic_gate checks that require these blocks legacy are changed to require rated, with a negative control.
 No article use without the Opus audit and the owner's sign-off.
 
 ## Questions for the Director
@@ -57,4 +57,6 @@ The splice stopped on 13 leaves outside the Rev 2 list (nothing written). The Di
 - seasonalLife/hotTail/allYear/flatSensitivity/2/rate
 - officialDisclosureCorrelation/rows/5/note
 
-Renumbered 2026-12-31 from M1004 to M1006: a parallel session merged its own M1004 first and holds M1005.
+Renumbered 2026-12-31 from M1004 to M1007: a parallel session merged its own M1004 first and holds M1005.
+
+Renumbered 2026-12-31 from M1006 to M1007: the parallel session merged its own M1006 first.

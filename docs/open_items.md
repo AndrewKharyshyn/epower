@@ -21,9 +21,9 @@ Plan and order of work: `docs/next_steps_plan.md` (2026-12-26).
 
 Owner decision (Andrii, 2026-11-16, chat): the remaining backlog items continue **with the next ingestion**. This file is the hand-over for a fresh session. Disk is ground truth: verify against `STATE.md`, the CHANGELOG head and `git log` before acting. Numbers here are pointers; every figure comes from a script-written JSON.
 
-## M1006 follow-up: turnover per km and drives without amp-hours (2026-12-31)
+## M1007 follow-up: turnover per km and drives without amp-hours (2026-12-31)
 
-- OPEN: 11 canonical-clean drives (207.2 km) have no amp-hour data (blank legacy gtc and ah_throughput): their km stay in the turnover-per-km denominators with no turnover counted, so intensity is understated by about 1.6 % corpus, 2.0 % highway, 2.5 % mixed-highway, 0.8 % urban (blind audit estimate); n includes them. Missing amp-hours are not zero turnover. Pre-existing, not introduced by M1006. Follow-up needs its own spec: paired-eligible ratio of sums for every turnover-per-km reader, with a blind audit.
+- OPEN: 11 canonical-clean drives (207.2 km) have no amp-hour data (blank legacy gtc and ah_throughput): their km stay in the turnover-per-km denominators with no turnover counted, so intensity is understated by about 1.6 % corpus, 2.0 % highway, 2.5 % mixed-highway, 0.8 % urban (blind audit estimate); n includes them. Missing amp-hours are not zero turnover. Pre-existing, not introduced by M1007. Follow-up needs its own spec: paired-eligible ratio of sums for every turnover-per-km reader, with a blind audit.
 
 ## 0. Hand-over index for the next session (written 2026-12-14, after M904; reviewed against the CHANGELOG, `tools/ingest_stages.json`, the payload and `xtrail_summary.jsx` on that date)
 

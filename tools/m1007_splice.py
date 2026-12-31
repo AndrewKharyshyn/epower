@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""M1006 (analyses/M1006_spec.md Rev 2): leaf-level splice of the turnover basis switch into summary_arrays.json.
-Inputs: control build A (code before M1006) and build B (M1006 code) from tools/exposure_control_build.py on the same master and sidecars.
+"""M1007 (analyses/M1007_spec.md Rev 2): leaf-level splice of the turnover basis switch into summary_arrays.json.
+Inputs: control build A (code before M1007) and build B (M1007 code) from tools/exposure_control_build.py on the same master and sidecars.
 Every leaf that differs B vs A must match ALLOWED; the published payload must equal A at that leaf. Anything else: exit 1, nothing written.
-Writes the spliced leaves only (stamps and exposureBasis are re-issued by their own tools). Usage: python tools/m1006_splice.py A.json B.json [--write]"""
+Writes the spliced leaves only (stamps and exposureBasis are re-issued by their own tools). Usage: python tools/m1007_splice.py A.json B.json [--write]"""
 import json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
