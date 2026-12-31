@@ -4,6 +4,12 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1002 (2026-12-31): cleanup: dead cloud studies recorded as closed, unused `jun20Batch` payload block retired
+
+**Why.** Step 5 of the owner-approved plan. Six report-only cloud studies still read as pending in `docs/open_items.md`, and `jun20Batch` was computed at every arrays build although nothing reads it.
+
+**Change.** `docs/open_items.md`: M753, M757, M769, M770 and M773 recorded as closed with their results; M737 closed as a standing item (needs altitude logging). `compute_summary_arrays.py`: `_dated_batch_summary` and the `jun20Batch` key removed; the key and its stamp spliced out of `summary_arrays.json` (every other byte unchanged); dashboard rebuilt (embedded payload only, no visible change). A manual `tools/leaf_guard.py` run lists exactly the 25 removed leaves of that block and nothing else; it is an ingestion stage that compares with HEAD, so no rule is added.
+
 ## M1001 (2026-12-31): CI runs in more, balanced streams
 
 **Why.** Owner request: a run took 18-22 minutes. It lasted as long as its slowest job: the dashboard tests were one job, and the three Python shards were split by line number and uneven.

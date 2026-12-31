@@ -14854,17 +14854,6 @@
   },
   "note": "Hand-typed ledger rows reconciled against the master. kmAgrees=true on a mismatch means the distance total is right and only the drive COUNT drifted; kmAgrees=false means drives were ingested that the row never described. Unresolved names are non-date groupings, not errors."
  },
- "jun20Batch": {
-  "date": "2026-06-20",
-  "n": 8,
-  "distLoKm": 0.9,
-  "distHiKm": 5.9,
-  "coolantLoC": 78.0,
-  "coolantHiC": 90.0,
-  "nCrossed80": 6,
-  "speedLo": 13.7,
-  "speedHi": 18.0
- },
  "socBandReset": {
   "baselineCeilMedPct": 73.5,
   "baselineN": 454,
@@ -102703,28 +102692,6 @@
    }
   },
   "sessionLedgerAudit": {
-   "corpusHash": "9d43013775f03224b12ac0d00da2d116",
-   "corpusHashSource": "file:drive_master.csv",
-   "configHash": "249865eaf54afba07e65f7710d5df046",
-   "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
-   "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
-   "pipelineVersion": 6,
-   "upstreamHashes": {
-    "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawManifestSnapshotId": "2026-12-29_a089f279e98cc5b2",
-    "rawCacheSchemaVersion": 7
-   },
-   "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
-   "inputBasis": {
-    "nDrives": 948,
-    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
-    "source": "stamping pass: meta.totalDrives, corpusHash"
-   },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
-  },
-  "jun20Batch": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
    "corpusHashSource": "file:drive_master.csv",
    "configHash": "249865eaf54afba07e65f7710d5df046",
