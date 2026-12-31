@@ -36,3 +36,12 @@ Expected (audit sizes, not thresholds): urban about +0.8 %, highway +2.0 %, mixe
 
 ## Falsifier
 If the paired per-class intensities cannot be reproduced blind from `drive_master.csv` and `throughput_c1.csv`, the change is not merged.
+
+## Rev 2 (2026-12-31, Director go-with-changes; before any pipeline result)
+- R1 observedMix `observedGtcPerKm` = unrounded all-drive distance shares x paired city / mixed / highway intensities (not a pooled paired ratio). It must equal cycleLife 'Observed logged mix' gtcPerKm and seasonalLife.observedConstant.warmFloorGtcPerKm to rounding (tested).
+- R2 Assumption per planning class: the highway blend weights by paired km, so missing highway and mixed_highway drives are assumed to have the pooled paired highway intensity; other missing drives their class's paired intensity. Untestable.
+- R3 The semantic gate's observedMix check pairs both sides and adds an exact paired check.
+- R4 `turnoverPairing`: paired and missing drives, days and km by class; class, date range and speed of the missing drives recorded.
+- R5 The "falls" stop rule covers per-km class and blend values only (intensityInflationPct may move either way). kLadderScenarios is expected unchanged. Blind-audit tolerance: published rounding.
+- Wording: "point estimate, no interval"; "left out of turnover per km", never "corrected data"; estimated, never measured.
+- Follow-ups recorded, not in scope: day-clustered interval for class intensities; session-ledger GTC day sums skip missing drives in totals.
