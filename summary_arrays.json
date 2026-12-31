@@ -110420,19 +110420,19 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T09:29:03.679120+00:00",
+   "generatedAt": "2026-12-31T10:56:41.235486+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-31T09:29:03.679120+00:00",
+   "includedInReleaseAt": "2026-12-31T10:56:41.235486+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-31T09:29:03.679120+00:00",
+   "computedAt": "2026-12-31T10:56:41.235486+00:00",
    "computationStatusNote": "M687: derived by tools/parked_time_budget.py from drive_master.csv, seasonal_drive_master.csv, cached end-of-drive pack temperatures, seasonalFits.Q3 and exposureVector (spec analyses/M686_spec.md Rev 1.1); modelled, exploratory"
   },
   "pidEpoch": {
@@ -386212,6 +386212,1054 @@
     "cold15NoLong": 1158.198
    }
   },
+  "B5": {
+   "title": "modelled parked hours split by what the cloud export saw in the gap",
+   "gapTable": "analyses/M985_cloud_gaps_948.csv",
+   "gapTableSha256": "fbc580643fd1cbc1827353f777b5baa08420566572637822a85bd1352f3d278e",
+   "nAssignedUnmatched": 0,
+   "unmatchedHours": 0.0,
+   "unmatchedShare": 0.0,
+   "status": "exploratory",
+   "groups": [
+    {
+     "key": "noMovementSeen",
+     "label": "no movement seen",
+     "nGaps": 678,
+     "nDays": 166,
+     "shown": true,
+     "parkedHours": {
+      "primary": 2387.93,
+      "grid": {
+       "min": 2387.93,
+       "minCell": {
+        "tau": "primary",
+        "tauH": 7.929,
+        "ambientShiftC": 0.0,
+        "offsetC": 0.0,
+        "indoorFraction": 0.05,
+        "indoorRule": "hottestFirst",
+        "realisedIndoorFraction": 0.0522
+       },
+       "max": 2387.93,
+       "maxCell": {
+        "tau": "L2",
+        "tauH": 8.166,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.05,
+        "indoorRule": "hottestFirst",
+        "realisedIndoorFraction": 0.0522
+       }
+      }
+     },
+     "cold10": {
+      "primary": 355.457,
+      "grid": {
+       "min": 201.258,
+       "minCell": {
+        "tau": "ambientShift+2C(refit)",
+        "tauH": 6.613,
+        "ambientShiftC": 2.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "coldestFirst",
+        "realisedIndoorFraction": 0.1006
+       },
+       "max": 419.152,
+       "maxCell": {
+        "tau": "previousDriveMax",
+        "tauH": 7.265,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "hot35": {
+      "primary": 111.433,
+      "grid": {
+       "min": 80.676,
+       "minCell": {
+        "tau": "previousDriveMax",
+        "tauH": 7.265,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "hottestFirst",
+        "realisedIndoorFraction": 0.1066
+       },
+       "max": 285.751,
+       "maxCell": {
+        "tau": "ambientShift+2C(refit)",
+        "tauH": 6.613,
+        "ambientShiftC": 2.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "bands": [
+      {
+       "band": "<0",
+       "parkedModelledHours": 40.5444,
+       "grid": {
+        "min": 0.374,
+        "minCell": {
+         "tau": "primary",
+         "tauH": 7.929,
+         "ambientShiftC": 0.0,
+         "offsetC": 0.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        },
+        "max": 109.861,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "0-5",
+       "parkedModelledHours": 135.462,
+       "grid": {
+        "min": 11.026,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        },
+        "max": 157.788,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.0372
+        }
+       }
+      },
+      {
+       "band": "5-10",
+       "parkedModelledHours": 179.4507,
+       "grid": {
+        "min": 160.903,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.102
+        },
+        "max": 260.187,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 0.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.0503
+        }
+       }
+      },
+      {
+       "band": "10-15",
+       "parkedModelledHours": 216.4631,
+       "grid": {
+        "min": 205.607,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.102
+        },
+        "max": 337.679,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "15-20",
+       "parkedModelledHours": 338.7418,
+       "grid": {
+        "min": 232.704,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        },
+        "max": 522.585,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "20-25",
+       "parkedModelledHours": 582.2123,
+       "grid": {
+        "min": 420.476,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        },
+        "max": 778.611,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": 0.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        }
+       }
+      },
+      {
+       "band": "25-30",
+       "parkedModelledHours": 384.3207,
+       "grid": {
+        "min": 307.365,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 811.159,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        }
+       }
+      },
+      {
+       "band": "30-35",
+       "parkedModelledHours": 399.3013,
+       "grid": {
+        "min": 173.621,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 460.244,
+        "maxCell": {
+         "tau": "L2",
+         "tauH": 8.166,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "35-40",
+       "parkedModelledHours": 92.9211,
+       "grid": {
+        "min": 66.705,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 263.448,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": ">=40",
+       "parkedModelledHours": 18.5124,
+       "grid": {
+        "min": 13.972,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 22.303,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "movementSeen",
+     "label": "movement seen",
+     "nGaps": 121,
+     "nDays": 92,
+     "shown": true,
+     "parkedHours": {
+      "primary": 2031.682,
+      "grid": {
+       "min": 2031.682,
+       "minCell": {
+        "tau": "primary",
+        "tauH": 7.929,
+        "ambientShiftC": 0.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.05,
+        "indoorRule": "coldestFirst",
+        "realisedIndoorFraction": 0.0503
+       },
+       "max": 2031.682,
+       "maxCell": {
+        "tau": "stratum4hOrLonger",
+        "tauH": 7.469,
+        "ambientShiftC": 0.0,
+        "offsetC": 0.0,
+        "indoorFraction": 0.05,
+        "indoorRule": "coldestFirst",
+        "realisedIndoorFraction": 0.0503
+       }
+      }
+     },
+     "cold10": {
+      "primary": 686.521,
+      "grid": {
+       "min": 224.011,
+       "minCell": {
+        "tau": "ambientShift+2C(refit)",
+        "tauH": 6.613,
+        "ambientShiftC": 2.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "coldestFirst",
+        "realisedIndoorFraction": 0.1006
+       },
+       "max": 954.367,
+       "maxCell": {
+        "tau": "ambientShift-2C(refit)",
+        "tauH": 9.482,
+        "ambientShiftC": -2.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "hot35": {
+      "primary": 30.732,
+      "grid": {
+       "min": 24.462,
+       "minCell": {
+        "tau": "previousDriveMax",
+        "tauH": 7.265,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "hottestFirst",
+        "realisedIndoorFraction": 0.1066
+       },
+       "max": 37.837,
+       "maxCell": {
+        "tau": "L2",
+        "tauH": 8.166,
+        "ambientShiftC": 0.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "bands": [
+      {
+       "band": "<0",
+       "parkedModelledHours": 44.6737,
+       "grid": {
+        "min": 2.478,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.0503
+        },
+        "max": 116.453,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "0-5",
+       "parkedModelledHours": 152.4691,
+       "grid": {
+        "min": 20.417,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        },
+        "max": 488.509,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.0503
+        }
+       }
+      },
+      {
+       "band": "5-10",
+       "parkedModelledHours": 489.3778,
+       "grid": {
+        "min": 135.918,
+        "minCell": {
+         "tau": "L2",
+         "tauH": 8.166,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.0372
+        },
+        "max": 599.335,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "10-15",
+       "parkedModelledHours": 410.3054,
+       "grid": {
+        "min": 238.0,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        },
+        "max": 579.255,
+        "maxCell": {
+         "tau": "L2",
+         "tauH": 8.166,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "15-20",
+       "parkedModelledHours": 524.9154,
+       "grid": {
+        "min": 286.821,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        },
+        "max": 719.908,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "20-25",
+       "parkedModelledHours": 223.8247,
+       "grid": {
+        "min": 153.043,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.0372
+        },
+        "max": 478.013,
+        "maxCell": {
+         "tau": "L2",
+         "tauH": 8.166,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.102
+        }
+       }
+      },
+      {
+       "band": "25-30",
+       "parkedModelledHours": 109.0552,
+       "grid": {
+        "min": 61.85,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 220.576,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "30-35",
+       "parkedModelledHours": 46.3289,
+       "grid": {
+        "min": 37.606,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 80.111,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        }
+       }
+      },
+      {
+       "band": "35-40",
+       "parkedModelledHours": 26.7889,
+       "grid": {
+        "min": 21.337,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 33.054,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": ">=40",
+       "parkedModelledHours": 3.9428,
+       "grid": {
+        "min": 3.021,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.102
+        },
+        "max": 4.976,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "unknown",
+     "label": "unknown",
+     "nGaps": 135,
+     "nDays": 69,
+     "shown": true,
+     "parkedHours": {
+      "primary": 746.559,
+      "grid": {
+       "min": 746.559,
+       "minCell": {
+        "tau": "primary",
+        "tauH": 7.929,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "everyKth",
+        "realisedIndoorFraction": 0.102
+       },
+       "max": 746.559,
+       "maxCell": {
+        "tau": "stratum4hOrLonger",
+        "tauH": 7.469,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.05,
+        "indoorRule": "everyKth",
+        "realisedIndoorFraction": 0.0372
+       }
+      }
+     },
+     "cold10": {
+      "primary": 76.766,
+      "grid": {
+       "min": 37.269,
+       "minCell": {
+        "tau": "ambientShift+2C(refit)",
+        "tauH": 6.613,
+        "ambientShiftC": 2.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "coldestFirst",
+        "realisedIndoorFraction": 0.1006
+       },
+       "max": 97.811,
+       "maxCell": {
+        "tau": "previousDriveMax",
+        "tauH": 7.265,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "hot35": {
+      "primary": 34.917,
+      "grid": {
+       "min": 25.195,
+       "minCell": {
+        "tau": "previousDriveMax",
+        "tauH": 7.265,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "hottestFirst",
+        "realisedIndoorFraction": 0.1066
+       },
+       "max": 48.929,
+       "maxCell": {
+        "tau": "ambientShift+2C(refit)",
+        "tauH": 6.613,
+        "ambientShiftC": 2.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "bands": [
+      {
+       "band": "<0",
+       "parkedModelledHours": 0.0,
+       "grid": {
+        "min": 0.0,
+        "minCell": {
+         "tau": "primary",
+         "tauH": 7.929,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        },
+        "max": 17.866,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "0-5",
+       "parkedModelledHours": 33.6349,
+       "grid": {
+        "min": 1.755,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        },
+        "max": 43.473,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "5-10",
+       "parkedModelledHours": 43.1309,
+       "grid": {
+        "min": 27.08,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 0.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.0503
+        },
+        "max": 62.182,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "10-15",
+       "parkedModelledHours": 54.2873,
+       "grid": {
+        "min": 46.492,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.0503
+        },
+        "max": 72.77,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "15-20",
+       "parkedModelledHours": 69.7056,
+       "grid": {
+        "min": 58.564,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        },
+        "max": 222.658,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        }
+       }
+      },
+      {
+       "band": "20-25",
+       "parkedModelledHours": 119.242,
+       "grid": {
+        "min": 74.655,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.0372
+        },
+        "max": 287.226,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": 0.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        }
+       }
+      },
+      {
+       "band": "25-30",
+       "parkedModelledHours": 298.9313,
+       "grid": {
+        "min": 118.719,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 318.363,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "30-35",
+       "parkedModelledHours": 92.7103,
+       "grid": {
+        "min": 61.184,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 286.928,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "35-40",
+       "parkedModelledHours": 31.9541,
+       "grid": {
+        "min": 23.083,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 45.406,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": ">=40",
+       "parkedModelledHours": 2.9625,
+       "grid": {
+        "min": 2.047,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 3.625,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "reading": [
+    "the total is an uninterrupted-stop scenario: each gap is modelled as one stop",
+    "'no movement seen' is not confirmation that the car stood; 'movement seen' hours are not an error estimate, as much of that time was probably still parked",
+    "no restart model; hours are modelled, never measured"
+   ]
+  },
   "support": {
    "basis": "cluster = arrival day of the gap; weight = hours in the cell per gap; not shown below 10 gaps or 5 days; exploratory below 10 effective days; primary only"
   },
@@ -386327,7 +387375,7 @@
   },
   "provenance": {
    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
-   "scriptSha256": "f1ceb591a7b26ea95034c4b91ea52d1c1369e0fc50f51974e61d2452fdf6f7a9",
+   "scriptSha256": "75f6a313952f35d28fef8d8b3ca313e18d0ecde6a8a9b098bb826e428ef9a672",
    "seed": 42,
    "nPermutations": 1000,
    "nDrives": 948
