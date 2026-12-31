@@ -105086,15 +105086,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T09:28:26.939911+00:00",
+   "generatedAt": "2026-12-31T10:58:36.033143+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M852: computed by tools/allyear_mix.py, allyear_exposure.py, allyear_stage0.py from the master; rolling: rerun after every ingestion",
-   "computedAt": "2026-12-31T09:28:26.939911+00:00",
-   "includedInReleaseAt": "2026-12-31T09:28:26.939911+00:00",
+   "computedAt": "2026-12-31T10:58:36.033143+00:00",
+   "includedInReleaseAt": "2026-12-31T10:58:36.033143+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -114775,7 +114775,7 @@
    "provenance": {
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "specSha256": "9865c6b653169b3e3202c19f02e10882d2b76d5b5f471a2403fcd066404eb64c",
-    "parentSpecSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab",
+    "parentSpecSha256": "b5873d62b7e53ad83b75bf76b4c01c10beb5bca42e91d8a54d53b2126ab11181",
     "ahThroughputSha256": "8a601f91c3e4293eb847796291754da8919b3e102e34a0e07773b0b27ec2a50b"
    }
   },
@@ -115364,21 +115364,21 @@
    },
    "sensitivityS1_realKmWeights": {
     "exactPct": {
-     "city": 33.855,
-     "mixed": 8.37,
-     "highway": 57.775
+     "city": 33.514,
+     "mixed": 7.839,
+     "highway": 58.647
     },
     "roundedPct": {
-     "city": 34,
+     "city": 33,
      "mixed": 8,
-     "highway": 58
+     "highway": 59
     },
     "differenceToHeadlinePp": {
-     "city": -9.442,
-     "mixed": 1.092,
-     "highway": 8.35
+     "city": -9.783,
+     "mixed": 0.561,
+     "highway": 9.222
     },
-    "weights": "logged OBD km + speed-supported cloud movement outside the logs (M776 snapshot)",
+    "weights": "logged OBD km + speed-supported cloud movement outside the logs (registered monthly cloud result)",
     "methodDisagreement": true,
     "decomposition": {
      "headlineEqualMonthCalendarWeights": {
@@ -115387,39 +115387,46 @@
       "highway": 49.425
      },
      "S1a_kmWithinSeasonCalendarBetween": {
-      "city": 49.784,
-      "mixed": 7.675,
-      "highway": 42.54
+      "city": 40.034,
+      "mixed": 6.834,
+      "highway": 53.132
      },
      "S1b_kmPooledAllSupportedMonths": {
-      "city": 33.855,
-      "mixed": 8.37,
-      "highway": 57.775
+      "city": 33.514,
+      "mixed": 7.839,
+      "highway": 58.647
      },
      "unloggedKmBoundOnS1b": {
       "allCity": {
-       "city": 41.323,
-       "mixed": 7.289,
-       "highway": 51.388
+       "city": 40.933,
+       "mixed": 6.83,
+       "highway": 52.237
       },
       "allHighway": {
-       "city": 29.421,
-       "mixed": 7.289,
-       "highway": 63.29
+       "city": 29.203,
+       "mixed": 6.83,
+       "highway": 63.967
       }
      },
      "unloggedShareOfRealKmByMonth": {
       "6": 0.1374,
       "7": 0.0098,
-      "8": 0.0473,
-      "9": 0.1852,
-      "10": 0.2471,
+      "8": 0.0472,
+      "9": 0.1851,
+      "10": 0.2472,
       "11": 0.1794,
-      "12": 0.0
+      "12": 0.0964
      },
      "reading": "method disagreement: calendar-month composition versus distribution of logged km; not a measure of accuracy"
     }
    }
+  },
+  "kmWeights": {
+   "classShareCutoff": "2026-12-28",
+   "kmWeightCutoff": "2026-12-27",
+   "kmSource": "analyses/M985_cloud_monthly/M776_cloud_monthly.json",
+   "kmSourceSha256": "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f",
+   "monthsInTwoYears": []
   },
   "exposure": {
    "annual": {
@@ -115623,8 +115630,8 @@
     }
    },
    "sensitivityS2_kmInclCloudOutside": {
-    "annualKm": 22787.20601152074,
-    "note": "adds registered cloud movement outside the OBD logs (M776 snapshot); energy, FCE and hours of that movement are not estimated"
+    "annualKm": 23061.45207142857,
+    "note": "adds cloud movement outside the OBD logs (registered monthly cloud result); energy, FCE and hours of that movement are not estimated"
    },
    "profileNote": "Profile of the supported months (June, July, August, September, October, November and December 2026); of the cold season, January, February and March are not observed or below the support floor, so the stress index and the hours below 10 C are shown as ranges, never as headline points",
    "coldFloorNote": "Cold-season months with enough data: November and December. The cold part reflects these months only and may understate a full cold season.",
@@ -115632,7 +115639,7 @@
   },
   "stage0": {
    "provenance": {
-    "specSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab",
+    "specSha256": "b5873d62b7e53ad83b75bf76b4c01c10beb5bca42e91d8a54d53b2126ab11181",
     "supportedMonths": [
      6,
      7,
@@ -116176,9 +116183,9 @@
    "years": [
     2026
    ],
-   "specSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab",
+   "specSha256": "b5873d62b7e53ad83b75bf76b4c01c10beb5bca42e91d8a54d53b2126ab11181",
    "a1SeriesSha256": "9a86e9a5cec79b37cd51d2d6a8184c45d01ef2a63d07cb09167eca0e4c561077",
-   "cloudSnapshotSha256": "7dd3227f8b6da5165cf03c8b78a822e3761480f703efa830d66925ee72a913e0"
+   "cloudSnapshotSha256": "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f"
   }
  },
  "ambientTable": {

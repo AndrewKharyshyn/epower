@@ -128,8 +128,8 @@
   "note": "generic-weight stress index (not fitted to this pack); 1.00 = all drive time at weight 1; no years, no parked hours, no Arrhenius term"
  },
  "sensitivityS2_kmInclCloudOutside": {
-  "annualKm": 22787.20601152074,
-  "note": "adds registered cloud movement outside the OBD logs (M776 snapshot); energy, FCE and hours of that movement are not estimated"
+  "annualKm": 23061.45207142857,
+  "note": "adds cloud movement outside the OBD logs (registered monthly cloud result); energy, FCE and hours of that movement are not estimated"
  },
  "monthly": {
   "6": {
@@ -209,7 +209,7 @@
    "2026-12-28"
   ],
   "masterMd5": "9d43013775f03224b12ac0d00da2d116",
-  "specSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab",
+  "specSha256": "b5873d62b7e53ad83b75bf76b4c01c10beb5bca42e91d8a54d53b2126ab11181",
   "method": "equal weight per calendar month; calendar-day bootstrap seed 42, 4000 draws",
   "years": [
    2026

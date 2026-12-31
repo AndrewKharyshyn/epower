@@ -9933,7 +9933,7 @@ function AllYearModelView() {
         <thead><tr><th style={th}>class</th><th style={th}>composition point (exact / rounded)</th><th style={th}>real-km weights within each season</th><th style={th}>real-km weights pooled over the observed months</th></tr></thead>
         <tbody>{classes.map(([k, n]) => (
           <tr key={k}><td style={td}>{n}</td><td style={td}>{f1(AY.exactPct[k])} / {AY.roundedPct[k]}</td><td style={td}>{dec ? f1(dec.S1a_kmWithinSeasonCalendarBetween[k]) : "—"}</td><td style={td}>{dec ? f1(dec.S1b_kmPooledAllSupportedMonths[k]) : "—"}</td></tr>))}</tbody>
-      </table>
+      </table>{V.kmWeights&&<div data-ay-kmsource="1" style={{fontSize:9,color:"#64748b"}}>Class shares: drives up to {V.kmWeights.classShareCutoff}. Km weights: OBD distance plus cloud movement outside the logs, export up to {V.kmWeights.kmWeightCutoff}.{(V.kmWeights.monthsInTwoYears||[]).length>0?" A month seen in two years is counted as one month.":""}</div>}
       <div data-ay-s1="1" style={{ fontSize: 9, color: "#475569", lineHeight: 1.5, marginBottom: 8 }}>
         {dec && dec.reading}. Most of the gap is the calendar composition ({X.coldSupportNote}), not the distribution of km within a season. Real km are logged km plus cloud movement outside the logs, whose mix is not observed: giving it the month's logged mix is an assumption; if all of it were urban the pooled urban share would be {dec ? f1(dec.unloggedKmBoundOnS1b.allCity.city) : "—"} %, if all highway {dec ? f1(dec.unloggedKmBoundOnS1b.allHighway.city) : "—"} %.
       </div>
