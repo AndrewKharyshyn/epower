@@ -91,10 +91,7 @@ def compute_entries(dm, thr, sidecar_path=None, rebuild=False):
         sha = hashlib.sha256(raw).hexdigest()
         if fn in old and old[fn]["sha256"] == sha:
             out[fn] = old[fn]; continue
-        try:
-            df = fl(fn)
-        except Exception:
-            df = None
+        df = fl(fn)
         if df is None:
             continue
         acc = cs._RawAccum(eng_on_rpm=thr)

@@ -65,6 +65,7 @@ jobs:
           python tests/synthetic/test_m1004_fuel_support.py
           python tests/synthetic/test_m1005_companions.py
           python tests/synthetic/test_m1008_w5.py
+          python tests/synthetic/test_reader_errors_stop.py
           python tests/synthetic/test_dem_crosscheck.py
           python tests/synthetic/test_dem_grade_shares.py
           python tests/synthetic/test_grade_shares_payload.py

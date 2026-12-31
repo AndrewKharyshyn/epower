@@ -82,22 +82,19 @@ def all_sensor_pm(raw_bytes):
     import io
     import compute_summary_arrays as C
     cols = list(C._T_SENS_RAW)
-    try:
-        df = pd.read_csv(io.BytesIO(raw_bytes), nrows=0)
-        use = [c for c in cols if c in df.columns]
-        if len(use) < len(cols) or "time" not in df.columns:
-            return None, None
-        df = pd.read_csv(io.BytesIO(raw_bytes), usecols=["time"] + use, low_memory=False)
-        g = pd.DataFrame({"t": C._ft(df["time"], mixed=True)})
-        for c in use:
-            v = pd.to_numeric(df[c], errors="coerce")
-            v[(v < -40) | (v > 80)] = np.nan
-            g[c] = v
-        g = g.dropna(subset=["t"]).set_index("t")
-        al = g[use].resample("1s").mean().ffill(limit=3)
-        pm = al.dropna(how="any").mean(axis=1)
-    except Exception:
+    df = pd.read_csv(io.BytesIO(raw_bytes), nrows=0)
+    use = [c for c in cols if c in df.columns]
+    if len(use) < len(cols) or "time" not in df.columns:
         return None, None
+    df = pd.read_csv(io.BytesIO(raw_bytes), usecols=["time"] + use, low_memory=False)
+    g = pd.DataFrame({"t": C._ft(df["time"], mixed=True)})
+    for c in use:
+        v = pd.to_numeric(df[c], errors="coerce")
+        v[(v < -40) | (v > 80)] = np.nan
+        g[c] = v
+    g = g.dropna(subset=["t"]).set_index("t")
+    al = g[use].resample("1s").mean().ffill(limit=3)
+    pm = al.dropna(how="any").mean(axis=1)
     if not len(pm):
         return None, None
     return int(round(pm.iloc[0])), int(round(pm.iloc[-1]))

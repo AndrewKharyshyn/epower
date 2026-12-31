@@ -53,10 +53,7 @@ def drive_occupancy(t_s, probes, grid=GRID_S, maxage=HOLD_S, min_probes=MIN_PROB
 def extract(csv_bytes, **kw):
     """Per-drive result from raw CSV bytes (header-selected probe columns); None if unusable. Adds the minimum nonzero reading step of the probes (resolution)."""
     import compute_summary_arrays as C
-    try:
-        head = pd.read_csv(io.BytesIO(csv_bytes), nrows=0).columns
-    except Exception:
-        return None
+    head = pd.read_csv(io.BytesIO(csv_bytes), nrows=0).columns
     cols = [c for c in PROBE_COLS if c in head]
     if len(cols) < MIN_PROBES:
         return {'excluded': 'fewer than %d pack probe channels in the header (%d)' % (MIN_PROBES, len(cols))}

@@ -7135,13 +7135,15 @@ def _headroom_utilization_events(csv_bytes, filename):
     import compute_drive_summary_v6 as _v6
     try:
         head = pd.read_csv(io.BytesIO(csv_bytes), nrows=0).columns
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_headroom_utilization_events', filename, _ex)
         return None
     if not any(c in head for pair in _HDRM_PP_COLS.values() for c in pair):
         return None
     try:
         df_raw = pd.read_csv(io.BytesIO(csv_bytes), low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_headroom_utilization_events', filename, _ex)
         return None
     df = df_raw.rename(columns={k: v for k, v in _v6.COL_MAP.items() if k in df_raw.columns})
     t = _ft(df['time'], mixed=True)
@@ -8373,7 +8375,8 @@ def _thermal_step_response(dm, raw_loader, frame_loader=None,
                     return None
                 df = pd.read_csv(io.BytesIO(raw), usecols=['time'] + use,
                                  low_memory=False)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_packmean', fn, _ex)
             return None
         t = _ft(df['time'], mixed=True)
         g = pd.DataFrame({'t': t})
@@ -13046,14 +13049,16 @@ def _hf_perdrive(fn, raw_loader, raw_dir):
         try:
             with open(os.path.join(raw_dir, fn), 'rb') as fh:
                 raw = fh.read()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_hf_perdrive', fn, _ex)
             return None
     if not raw:
         return None
     want = (_HF_FUEL, _HF_SOC, _HF_SPD_VCM, _HF_SPD_OBD, 'time')
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_hf_perdrive', fn, _ex)
         return None
     if _HF_FUEL not in df.columns:
         return None
@@ -13822,14 +13827,16 @@ def _vgt_drive(fn, raw_loader, raw_dir):
         try:
             with open(os.path.join(raw_dir, fn), 'rb') as fh:
                 raw = fh.read()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_vgt_drive', fn, _ex)
             return None
     if not raw:
         return None
     want = (_VGT_CMD, _VGT_ACT, _VGT_BOOST, _VGT_RPM, _VGT_MAF, _VGT_AFR, 'time') + tuple(_VGT_RENAMED)
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_vgt_drive', fn, _ex)
         return None
     df = df.rename(columns={k: v for k, v in _VGT_RENAMED.items() if k in df.columns and v not in df.columns})   # M827: renamed by the logger app from 2026-11-21
     if _VGT_ACT not in df.columns or _VGT_CMD not in df.columns:
@@ -14867,14 +14874,16 @@ def _bc_aligned(fn, raw_loader, raw_dir):
         try:
             with open(os.path.join(raw_dir, fn), 'rb') as fh:
                 raw = fh.read()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_bc_aligned', fn, _ex)
             return None
     if not raw:
         return None
     want = (_BC_BARO, _BC_MAP, _BC_BOOST, _BC_MAF, _BC_RPM, 'time')
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_bc_aligned', fn, _ex)
         return None
     if _BC_BARO not in df.columns or 'time' not in df.columns:
         return None
@@ -15187,7 +15196,8 @@ def _fcs_snapshot(fn, raw_loader, raw_dir):
         try:
             with open(os.path.join(raw_dir, fn), 'rb') as fh:
                 raw = fh.read()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_fcs_snapshot', fn, _ex)
             return None
     if not raw:
         return None
@@ -15195,7 +15205,8 @@ def _fcs_snapshot(fn, raw_loader, raw_dir):
     want = set(cell_cols) | {_FCS_SOC, 'time'}
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_fcs_snapshot', fn, _ex)
         return None
     present = [c for c in cell_cols if c in df.columns]
     if len(present) < 10:
@@ -15316,7 +15327,8 @@ def _of_grid(fn, raw_loader, raw_dir):
         try:
             with open(os.path.join(raw_dir, fn), 'rb') as fh:
                 raw = fh.read()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_of_grid', fn, _ex)
             return None
     if not raw:
         return None
@@ -15324,7 +15336,8 @@ def _of_grid(fn, raw_loader, raw_dir):
            _OF_SPD_OBD, _OF_OIL, 'time'}
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_of_grid', fn, _ex)
         return None
     if _OF_FUEL not in df.columns or _OF_COOL not in df.columns or 'time' not in df.columns:
         return None

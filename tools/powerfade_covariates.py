@@ -37,10 +37,7 @@ ALLOWED = ["/powerFade/cadenceCovariates", "/powerFade/note", "/fadeModes/power/
 def alt_from_bytes(b):
     """(n_I, n_rows, duration_s) of one drive's raw bytes: n_I = rows carrying a HV-current sample, n_rows = logged rows, duration_s = last minus first valid time stamp. Same file reader, time parsing and current column as
     compute_drive_summary_v6._density_of_bytes (coverage_frac = n_I / n_rows; eff_dt_s is the median interval of the current samples)."""
-    try:
-        df = pd.read_csv(io.BytesIO(b), usecols=lambda c: c in ("time", ICOL_RAW), low_memory=False)
-    except Exception:
-        return (np.nan, np.nan, np.nan)
+    df = pd.read_csv(io.BytesIO(b), usecols=lambda c: c in ("time", ICOL_RAW), low_memory=False)
     if "time" not in df.columns or ICOL_RAW not in df.columns:
         return (np.nan, np.nan, np.nan)
     ts = df["time"]
