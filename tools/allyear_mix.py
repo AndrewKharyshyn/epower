@@ -18,8 +18,12 @@ Rules (spec sections 15-20, later sections govern):
 The first result on the real corpus is read only after the winter ingestion and the frozen month support table.
 Usage: python tools/allyear_mix.py --support   (month support table only, no mixes)
        python tools/allyear_mix.py --build     (writes analyses/M852_allyear_mix.json)"""
+import calendar
+import datetime
 import hashlib, json, math, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cloud_registration as CR  # noqa: E402
 import numpy as np, pandas as pd
 
 CLASSES = ("city", "mixed", "highway")
@@ -165,38 +169,67 @@ def ci(x):
     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
 
 
-CLOUD_MONTHLY = os.path.join(ROOT, "analyses", "M776_cloud_monthly.json")
-CLOUD_MONTHLY_SHA256 = "7dd3227f8b6da5165cf03c8b78a822e3761480f703efa830d66925ee72a913e0"
+# M1004 (spec analyses/M852_spec.md section 27): the month km weights come from the currently registered monthly cloud result, not from a frozen first snapshot.
+CLOUD_MONTHLY = os.path.join(ROOT, *CR.get("monthlyDir", "analyses/M985_cloud_monthly").split("/"), "M776_cloud_monthly.json")
+CLOUD_MONTHLY_SHA256 = CR.get("monthlyPins", {}).get("M776_cloud_monthly.json", "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f")
+MASTER_CSV = os.path.join(ROOT, "drive_master.csv")
 S1_ESCALATE_PP = 5.0
 
 
-def cloud_outside_by_month(path=CLOUD_MONTHLY):
-    j = json.loads(open(path, "rb").read().decode("utf-8"))
-    out = {}
+def read_cloud_monthly(path=CLOUD_MONTHLY, check=True):
+    raw = open(path, "rb").read()
+    if check and hashlib.sha256(raw).hexdigest() != CLOUD_MONTHLY_SHA256:
+        raise SystemExit("STOP: cloud monthly result sha256 mismatch")
+    j = json.loads(raw.decode("utf-8"))
+    if check:
+        with open(MASTER_CSV, "rb") as f:
+            if j.get("masterMd5") != hashlib.md5(f.read()).hexdigest():
+                raise SystemExit("STOP: the registered cloud monthly result was built on another drive list (run tools/cloud_refresh.py)")
+    return j
+
+
+def _days_in_window(year, month, span):
+    """Days of one calendar month inside the export span (both ends counted)."""
+    n = calendar.monthrange(year, month)[1]
+    a, b = datetime.date(year, month, 1), datetime.date(year, month, n)
+    lo, hi = (datetime.date.fromisoformat(x[:10]) for x in span)
+    return max((min(b, hi) - max(a, lo)).days + 1, 0)
+
+
+def pooled_months(j):
+    """{calendar month: (obd km, cloud km outside the logs, years)}. A month seen in two years is one month: distances are summed over the years and rescaled
+    to one month (pooled km / pooled in-window days x days in the month), so that it is not counted twice."""
+    rows = {}
     for r in j["months"]:
-        if len(str(r["month"])) == 7 and str(r["month"])[4] == "-":
-            m = int(str(r["month"])[5:7])
-            if m in out:
-                raise SystemExit("STOP: the cloud snapshot holds the same calendar month in two years; a pooling rule is needed (spec section 15 pools calendar months)")
-            out[m] = float(r["cloudOutsideKm"])
+        k = str(r["month"])
+        if len(k) == 7 and k[4] == "-":                               # the "month unknown" bucket carries no calendar month
+            rows.setdefault(int(k[5:7]), []).append((int(k[:4]), float(r.get("obdKm", 0.0)), float(r["cloudOutsideKm"])))
+    out = {}
+    for m, rs in rows.items():
+        obd, outside = sum(x[1] for x in rs), sum(x[2] for x in rs)
+        if len(rs) > 1:
+            days = sum(_days_in_window(y, m, j["exportSpanKyiv"]) for y, _, _ in rs)
+            if days <= 0:
+                raise SystemExit("STOP: a repeated month has no day inside the export span")
+            scale = calendar.monthrange(rs[0][0], m)[1] / days
+            obd, outside = obd * scale, outside * scale
+        out[m] = (obd, outside, [x[0] for x in rs])
     return out
+
+
+def cloud_outside_by_month(path=CLOUD_MONTHLY, check=None):
+    return {m: v[1] for m, v in pooled_months(read_cloud_monthly(path, path == CLOUD_MONTHLY if check is None else check)).items()}
 
 
 def real_km_by_month(path=CLOUD_MONTHLY, check=True):
-    """real monthly km = logged OBD km + speed-supported cloud movement outside the logs (registered M776 snapshot, pinned)."""
-    raw = open(path, "rb").read()
-    if check and hashlib.sha256(raw).hexdigest() != CLOUD_MONTHLY_SHA256:
-        raise SystemExit("STOP: cloud monthly snapshot sha256 mismatch")
-    j = json.loads(raw.decode("utf-8"))
-    out = {}
-    for r in j["months"]:
-        if not (len(str(r["month"])) == 7 and str(r["month"])[4] == "-"):
-            continue                                                  # the "month unknown" bucket carries no calendar month
-        m = int(str(r["month"])[5:7])
-        if m in out:
-            raise SystemExit("STOP: the cloud snapshot holds the same calendar month in two years; a pooling rule is needed (spec section 15 pools calendar months)")
-        out[m] = float(r["obdKm"]) + float(r["cloudOutsideKm"])
-    return out
+    """real monthly km = logged OBD km + speed-supported cloud movement outside the logs (registered monthly result)."""
+    return {m: v[0] + v[1] for m, v in pooled_months(read_cloud_monthly(path, check)).items()}
+
+
+def km_weight_source(class_cutoff, path=CLOUD_MONTHLY):
+    j = read_cloud_monthly(path)
+    return {"classShareCutoff": str(class_cutoff)[:10], "kmWeightCutoff": j["exportSpanKyiv"][1][:10], "kmSource": os.path.relpath(path, ROOT).replace(os.sep, "/"),
+            "kmSourceSha256": CLOUD_MONTHLY_SHA256, "monthsInTwoYears": sorted(m for m, v in pooled_months(j).items() if len(v[2]) > 1)}
 
 
 def s1_real_km_mix(month_mix, real_km):
@@ -273,7 +306,7 @@ def build(sc, a1_means=None, real_km=None, unlogged_km=None, thresholds=None):
         if mix1 is not None:
             diff = {c: float(mix1[i] - comp["allYear"][i]) for i, c in enumerate(CLASSES)}
             s1 = {"exactPct": dict(zip(CLASSES, np.round(mix1, 3).tolist())), "roundedPct": largest_remainder(dict(zip(CLASSES, mix1))),
-                  "differenceToHeadlinePp": {c: round(v, 3) for c, v in diff.items()}, "weights": "logged OBD km + speed-supported cloud movement outside the logs (M776 snapshot)",
+                  "differenceToHeadlinePp": {c: round(v, 3) for c, v in diff.items()}, "weights": "logged OBD km + speed-supported cloud movement outside the logs (registered monthly cloud result)",
                   "methodDisagreement": bool(max(abs(v) for v in diff.values()) > S1_ESCALATE_PP)}
     if s1 is not None and unlogged_km is not None:
         dec = s1_decomposition(month_mix, sup, seasons, real_km, unlogged_km)
@@ -292,6 +325,7 @@ def main(argv):
         return 0
     if "--build" in argv:
         res = build(sc, real_km=real_km_by_month(), unlogged_km=cloud_outside_by_month())
+        res["kmWeights"] = km_weight_source(eligible(sc)["date"].max())
         with open(OUT, "w", encoding="utf-8", newline="\n") as f:
             json.dump(res, f, indent=1, ensure_ascii=False)
         print("wrote", OUT)

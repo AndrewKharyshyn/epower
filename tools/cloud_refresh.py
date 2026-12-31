@@ -167,6 +167,7 @@ def main(argv=None):
         reg.update(monthlyDir=rel(out), monthlyPins={f: sha256(P(f)) for f in ("M776_cloud_monthly.json", "M739_unlogged_exposure.json")},
                    heatsoakSource=rel(P("M751_heatsoak_gap_sensitivity.json")), heatsoakSourceSha=sha256(P("M751_heatsoak_gap_sensitivity.json")))
         register(reg)
+        run(T("parked_time_budget.py"), env)      # M1004: the parked-hours split reads the gap table registered just above
         with open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8") as f:
             A = json.load(f)
         with open(P("M776_cloud_monthly.json"), encoding="utf-8") as f:

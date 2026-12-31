@@ -158,7 +158,7 @@ def build(d, first, last, a1_means=None, cloud_km=None, thresholds=None):
         for m in point:
             v = dict(point[m]); v["km"] = v["km"] + cloud_km.get(m, 0.0) / n[m]; v2[m] = v
         a2, _ = annual_from_months(v2, support, seasons)
-        res["sensitivityS2_kmInclCloudOutside"] = {"annualKm": float(a2["km"]), "note": "adds registered cloud movement outside the OBD logs (M776 snapshot); energy, FCE and hours of that movement are not estimated"}
+        res["sensitivityS2_kmInclCloudOutside"] = {"annualKm": float(a2["km"]), "note": "adds cloud movement outside the OBD logs (registered monthly cloud result); energy, FCE and hours of that movement are not estimated"}
     res["stressIndex"]["note"] = "generic-weight stress index (not fitted to this pack); 1.00 = all drive time at weight 1; no years, no parked hours, no Arrhenius term"
     res["monthly"] = {str(m): {q: float(point[m][q]) for q in QS} for m in point if support[m]["supported"]}
     res["rates"] = {"gross_kWh_per_100km": {q: None for q in ()}}
@@ -166,10 +166,7 @@ def build(d, first, last, a1_means=None, cloud_km=None, thresholds=None):
 
 
 def cloud_outside_km(path=AM.CLOUD_MONTHLY):
-    raw = open(path, "rb").read()
-    if hashlib.sha256(raw).hexdigest() != AM.CLOUD_MONTHLY_SHA256:
-        raise SystemExit("STOP: cloud monthly snapshot sha256 mismatch")
-    return AM.cloud_outside_by_month(path)
+    return AM.cloud_outside_by_month(path, check=True)
 
 
 def main(argv):

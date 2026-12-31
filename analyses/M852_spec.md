@@ -216,3 +216,9 @@ Holm family sizes change with the added candidates; folds and seeds are unchange
 
 ## 26. F3 legacy comparison and escalation (script-written, recorded)
 The payload `allYearModel.legacyComparison` prints the earlier assumption-based block beside the new values: annual km 20,928 (legacy, odometer average) versus 18,430 (new point, bracket 15,863 to 27,862); GTC per year from FCE x 2 = 1,724 versus the legacy band 1,842 / 1,897 / 1,980 (lo / mid / hi). The new central value is outside the legacy band, so `escalate` is true (R4): reported to the Director, never tuned. Reading: the legacy rate rests on assumed mixes and a different capacity reference (2.1 kWh legacy FCE column versus the legacy GTC convention is not like-for-like), and the new value is a 6-of-12-month range-only composition; no agreement is claimed. After the rebuild the stage-0 nested procedure does not beat the median baseline for Y1b and Y4 (outer skill below zero, empty final sets), so those two outcomes are described but not predicted.
+
+## 27. Km weights: current registered result, months seen in two years (2026-12-31, M998 audit; spec analyses/M1004_spec.md A10)
+
+The month km weights (the within-season and pooled-km columns, sensitivity S2 and the unlogged-km bounds) are read from the currently registered monthly cloud result, not from the first pinned snapshot; its hash and the cut-off dates of the class shares and of the km weights are recorded in the output, and a result built on another drive list stops the build.
+A calendar month seen in two years is one month: class distances are summed across years (section 16.4), and the month's km weight is the pooled km divided by the pooled in-window days, times the days of that month. This rule was left open by section 25 F5.
+Unchanged: the primary composition (equal weight per calendar month), its support table and floors, its interval, the 5-point method-disagreement flag, and which figure is the headline.

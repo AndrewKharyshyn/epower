@@ -2,56 +2,56 @@
  "milestone": "M377c",
  "step": 1,
  "basis": "raw/ = sha256-verified originals (M366); canonical-clean (ens_outlier_v2 False), distance>0, fuel PID",
- "n_drives": 716,
- "n_days": 124,
- "km": 6152.34,
+ "n_drives": 714,
+ "n_days": 122,
+ "km": 6148.539999999999,
  "skipped": {
   "no_file": 0,
-  "no_fuel": 223,
+  "no_fuel": 227,
   "outlier": 5,
-  "none": 1,
-  "no_battery_inputs": 3
+  "none": 0,
+  "no_battery_inputs": 2
  },
  "per100km_totals": {
-  "E_gen": 17.432,
-  "E_gen_ps": 17.432,
-  "g2t": 10.375,
-  "g2b_master": 7.916,
-  "g2b_model": 7.057,
-  "eng_only": 5.517,
-  "dual": 2.4,
+  "E_gen": 17.443,
+  "E_gen_ps": 17.443,
+  "g2t": 10.381,
+  "g2b_master": 7.91,
+  "g2b_model": 7.062,
+  "eng_only": 5.513,
+  "dual": 2.396,
   "regen": 2.594,
-  "b2t": 9.315,
-  "trac": 19.69,
-  "excess": 0.859,
-  "excess_engonly": -1.541,
-  "excess_ps": 0.859,
+  "b2t": 9.314,
+  "trac": 19.694,
+  "excess": 0.848,
+  "excess_engonly": -1.548,
+  "excess_ps": 0.848,
   "gen_def_gap": 0.0,
-  "batt_resid": 1.195,
-  "batt_resid_modelg2b": 0.336
+  "batt_resid": 1.19,
+  "batt_resid_modelg2b": 0.342
  },
  "relative_to_generator": {
   "excess": {
-   "est": 0.0493,
+   "est": 0.0486,
    "ci95": [
-    0.0408,
-    0.0607
+    0.0402,
+    0.0598
    ],
    "closed": false
   },
   "excess_engonly": {
-   "est": -0.0884,
+   "est": -0.0888,
    "ci95": [
-    -0.1088,
+    -0.1093,
     -0.0734
    ],
    "closed": false
   },
   "excess_ps": {
-   "est": 0.0493,
+   "est": 0.0486,
    "ci95": [
-    0.0408,
-    0.0607
+    0.0402,
+    0.0598
    ],
    "closed": false
   },
@@ -96,29 +96,29 @@
    }
   },
   "urban": {
-   "n": 670,
-   "days": 122,
+   "n": 668,
+   "days": 120,
    "excess_rel": {
-    "est": 0.0737,
+    "est": 0.0724,
     "ci95": [
-     0.0659,
-     0.0822
+     0.0651,
+     0.0804
     ],
     "closed": false
    }
   }
  },
  "exploratory_corr_with_excess_per_km": {
-  "dual_share": 0.644,
-  "gen_per_km": 0.103,
-  "gen_def_gap": 0.075
+  "dual_share": 0.698,
+  "gen_per_km": 0.15,
+  "gen_def_gap": 0.084
  },
- "share_drives_excess_positive": 0.795,
- "share_dual_in_g2b_master": 0.3031,
+ "share_drives_excess_positive": 0.794,
+ "share_dual_in_g2b_master": 0.303,
  "m372": {
   "checks": {
    "rawOriginals": {
-    "nChecked": 717,
+    "nChecked": 714,
     "nMismatch": 0
    },
    "flags": {
@@ -126,31 +126,25 @@
     "nDiverging": 0
    },
    "expectedSet": {
-    "nDrives": 717,
-    "nDays": 125,
-    "km": 6186.4,
-    "nPrevious": 716,
-    "nNew": 1,
-    "newIds": [
-     {
-      "file": "20260723_173055.csv",
-      "date": "2026-07-23",
-      "km": 34.1,
-      "type": "urban"
-     }
-    ],
+    "nDrives": 714,
+    "nDays": 122,
+    "km": 6148.5,
+    "nPrevious": 714,
+    "nNew": 0,
+    "newIds": [],
     "previousPerDrive": {
-     "path": "analyses/closure_baselines/perdrive_716drives_recal.csv",
-     "sha256": "c34073395c6ec9ab602583fd47ace057022b609357204b6ebfc5e8ebcfb961f6",
-     "nDrives": 716
+     "path": "analyses/closure_baselines/perdrive_714drives_m1004.csv",
+     "sha256": "2609a881e74bf8b0012b206e0e17d8d37305fe16f56af2ba5d7b5dd8ebf9c20f",
+     "nDrives": 714,
+     "master": "9d43013775f03224b12ac0d00da2d116"
     }
    },
    "previousIdentity": {
-    "nIdentical": 716,
+    "nIdentical": 714,
     "columns": 23
    }
   },
-  "scriptGit": "26dcf4e3",
+  "scriptGit": "2ad26e45",
   "summaryArraysSha256Start": ""
  }
 }

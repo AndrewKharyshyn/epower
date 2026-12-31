@@ -1162,6 +1162,12 @@ RULES.append(Rule("M999-hold-shift", "regex", "M999 (Director): under the headli
                   rx=r"holding each sample instead of interpolating raises|hold variant shift is about|reproduces the master gross discharge and charge", scope=("dom", "jsx")))
 RULES.append(Rule("M999-route-mix-both-zero", "regex", "M999 (Director): when both intervals include zero neither version establishes a direction",
                   rx=r"both intervals include zero the direction depends on route mix", scope=("dom",)))
+RULES.append(Rule("M1004-parked-no-cloud", "regex", "M1004 (A9): the parked-time view now carries a cloud split table; the unqualified 'no MyNISSAN cloud data enter this chart' is retired",
+                  rx=r"no MyNISSAN cloud data enter this chart\. Parked", scope=("dom", "jsx")))
+RULES.append(Rule("M1004-no-generator-figure", "regex", "M1004 (Director): the excluded drives are out of the current generator figures only; the R0 verdict and carried blocks keep their scope",
+                  rx=r"They are in no generator figure", scope=("dom", "jsx")))
+RULES.append(Rule("M1004-s2-m776", "regex", "M1004 (A10): the all-year S2 note names the registered monthly cloud result, not the former fixed snapshot",
+                  rx=r"registered cloud movement outside the OBD logs \(M776 snapshot\)", scope=("dom", "jsx")))
 
 # M1006 (capacity S2, spec analyses/M1006_spec.md): turnover scenario views are on the rated 5 Ah reference. The old wording is the rule.
 RULES.append(Rule('M1006-legacy-scenario', "phrase", 'M1006: turnover scenario views count on the rated reference', phrase='legacy 2.1 kWh basis; scenario, not comparable'))

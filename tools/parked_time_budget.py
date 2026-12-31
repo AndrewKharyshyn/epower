@@ -110,9 +110,51 @@ def build_gaps(d):
             st, why = "assigned", ""
         rows.append({"i": i, "arrDate": n.date, "g": g, "T0": None if pd.isna(T0) else float(T0), "a0": None if pd.isna(a0) else float(a0), "a1": None if pd.isna(a1) else float(a1),
                      "A": float((a0 + a1) / 2.0) if (not pd.isna(a0) and not pd.isna(a1)) else None, "cls": cls_of(g) if g >= 0 else None, "status": st, "reason": why,
-                     "unlogged": bool(pd.notna(n.unlogged) and n.unlogged > UNLOGGED_KM), "afterExcluded": bool(not p.clean), "hourEnd": float(p.hour_end),
+                     "unlogged": bool(pd.notna(n.unlogged) and n.unlogged > UNLOGGED_KM), "prevFile": p.get("file"), "nextFile": n.get("file"), "afterExcluded": bool(not p.clean), "hourEnd": float(p.hour_end),
                      "nextFirst": None if pd.isna(n.tFirst) else float(n.tFirst)})
     return rows
+
+
+# ------------------------------------------------------------------------------------------------ cloud movement per gap (M1004, spec analyses/M1004_spec.md A9)
+MOVE_GROUPS = (("noMovementSeen", "no movement seen"), ("movementSeen", "movement seen"), ("unknown", "unknown"))
+GROUP_OF_CLASS = {"stationary_consistent": 0, "driving_observed": 1, "odometer_increase_only": 1, "uncertain": 2, "export_break": 2, "no_cloud_data": 2, "overlap_or_zero": 2}
+UNMATCHED_MAX_SHARE = 0.01
+GAP_TABLE_DEFAULT = "analyses/M985_cloud_gaps_948.csv"     # the last hand registration; tools/cloud_registration.py names the current one
+GAP_N_MIN, GAP_DAYS_MIN = 10, 5
+
+
+def attach_cloud_groups(gaps, table):
+    """table: rows with prev, next, class. Sets x['grp'] on every gap (unmatched pairs are unknown). Returns the match record."""
+    cls = {(r.prev, r.next): r[2] for r in table[["prev", "next", "class"]].itertuples(index=False)}
+    n, hours = 0, 0.0
+    for x in gaps:
+        c = cls.get((x["prevFile"], x["nextFile"]))
+        x["grp"] = GROUP_OF_CLASS.get(c, 2)
+        x["grpMatched"] = c is not None
+        if c is None and x["status"] == "assigned":
+            n, hours = n + 1, hours + x["g"]
+    total = sum(x["g"] for x in gaps if x["status"] == "assigned")
+    return {"nAssignedUnmatched": n, "unmatchedHours": round(hours, 4), "unmatchedShare": round(hours / total, 5) if total > 0 else 0.0}
+
+
+def cloud_split(gaps, pm, gs, match, source):
+    """The B5 block: the parked hours of B1/B3 split by what the cloud saw, each with its grid bracket; suppressed when too many pairs are unmatched."""
+    out = {"title": "modelled parked hours split by what the cloud export saw in the gap", "gapTable": source.get("name"), "gapTableSha256": source.get("sha256"), **match}
+    if match["unmatchedShare"] > UNMATCHED_MAX_SHARE:
+        return {**out, "status": "not shown", "reason": "too many gaps have no row in the registered cloud gap table (it is older than the drive list)", "groups": None}
+    groups = []
+    for n_, (key, label) in enumerate(MOVE_GROUPS):
+        mine = [x for x in gaps if x["status"] == "assigned" and x["grp"] == n_]
+        days = len({x["arrDate"] for x in mine})
+        row = {"key": key, "label": label, "nGaps": len(mine), "nDays": days, "shown": len(mine) >= GAP_N_MIN and days >= GAP_DAYS_MIN}
+        for k in ("parkedHours", "cold10", "hot35"):
+            row[k] = {"primary": round(pm["grp%d:%s" % (n_, k)], 3), "grid": gs["grp%d:%s" % (n_, k)]}
+        row["bands"] = [{"band": lab, "parkedModelledHours": round(pm["grp%d:band:%s" % (n_, lab)], 4), "grid": gs["grp%d:band:%s" % (n_, lab)]} for lab in LABELS]
+        groups.append(row)
+    for k in ("parkedHours", "cold10", "hot35"):
+        assert abs(sum(g[k]["primary"] for g in groups) - pm[k]) < 0.1, "B5 groups must sum to the total (%s)" % k
+    return {**out, "status": "exploratory", "groups": groups,
+            "reading": ["the total is an uninterrupted-stop scenario: each gap is modelled as one stop", "'no movement seen' is not confirmation that the car stood; 'movement seen' hours are not an error estimate, as much of that time was probably still parked", "no restart model; hours are modelled, never measured"]}
 
 
 # ------------------------------------------------------------------------------------------------ scenario evaluation
@@ -144,6 +186,7 @@ def evaluate(gaps, tau, shift=0.0, offset=0.0, f=0.0, rule="everyKth", treat_unl
     tot = np.zeros(NB)
     noLong = np.zeros(NB)
     byCls = np.zeros((len(CLS_LABELS), NB))
+    byGrp = np.zeros((len(MOVE_GROUPS), NB))
     for k, x in enumerate(gaps):
         if x["status"] != "assigned" or (treat_unlogged_unassigned and x["unlogged"]):
             continue
@@ -163,9 +206,11 @@ def evaluate(gaps, tau, shift=0.0, offset=0.0, f=0.0, rule="everyKth", treat_unl
             h = band_hours(T0, Aeff, x["g"], tau)
         tot += h
         byCls[x["cls"]] += h
+        if "grp" in x:                                      # M1004: what the cloud saw in this gap (a split of the same hours, no model change)
+            byGrp[x["grp"]] += h
         if x["cls"] != LONG_CLS:
             noLong += h
-    return {"bands": tot, "noLong": noLong, "byCls": byCls, "realisedIndoor": realised}
+    return {"bands": tot, "noLong": noLong, "byCls": byCls, "byGrp": byGrp, "realisedIndoor": realised}
 
 
 def metrics(res):
@@ -175,6 +220,10 @@ def metrics(res):
          "longShareOfParked": float(res["byCls"][LONG_CLS].sum() / b.sum()) if b.sum() > 0 else None}
     for j, lab in enumerate(LABELS):
         m["band:" + lab] = float(b[j])
+    for n_, bg_ in enumerate(res.get("byGrp", [])):
+        m["grp%d:parkedHours" % n_], m["grp%d:cold10" % n_], m["grp%d:hot35" % n_] = float(bg_.sum()), float(bg_[:3].sum()), float(bg_[8:].sum())
+        for j, lab in enumerate(LABELS):
+            m["grp%d:band:%s" % (n_, lab)] = float(bg_[j])
     for c in range(len(CLS_LABELS)):
         bc = res["byCls"][c]
         m["cls%d:cold10" % c], m["cls%d:cold15" % c], m["cls%d:hot35" % c], m["cls%d:hot40" % c] = float(bc[:3].sum()), float(bc[:4].sum()), float(bc[8:].sum()), float(bc[9:].sum())
@@ -319,7 +368,7 @@ def month_span(start, end):
     return "%s to %s %d" % (a.strftime("%B"), b.strftime("%B"), b.year)
 
 
-def assemble(d, gaps, q3, ev_bins, train_mask, nperm=NPERM):
+def assemble(d, gaps, q3, ev_bins, train_mask, nperm=NPERM, cloud=None):
     ent, gate, why = tau_axis(q3)
     prim = next((e for e in ent if e[0] == "primary"), None)
     block = {"label": "modelled time at pack temperature including parked hours (modelled; estimated, never measured; one window)", "spec": SPEC, "status": "exploratory"}
@@ -390,6 +439,8 @@ def assemble(d, gaps, q3, ev_bins, train_mask, nperm=NPERM):
             assert abs(sum(r[k]["primary"] for r in bg) - block["B3"][k]["primary"]) < 0.01, "B3 class rows must sum to the primary"
         block["B3"]["byGapClass"] = bg
         block["B3"]["identity"] = "the class rows sum to the primary (checked at build)"
+        if cloud is not None:
+            block["B5"] = cloud_split(gaps, pm, gs, cloud["match"], cloud["source"])
         block["support"] = {"basis": "cluster = arrival day of the gap; weight = hours in the cell per gap; not shown below 10 gaps or 5 days; exploratory below 10 effective days; primary only"}
     else:
         block["B1"] = block["B2"] = block["B3"] = None
@@ -463,7 +514,13 @@ def main(argv):
     ev_bins = A["exposureVector"]["Q1_Q2_Q4_clean"]["bins"]
     tm = train_mask_for(gaps, d, N)
     nperm = 100 if "--dry-run" in argv else NPERM
-    block = assemble(d, gaps, q3, ev_bins, tm, nperm=nperm)
+    sys.path.insert(0, HERE)
+    import cloud_registration as CR
+    gap_path = os.path.join(ROOT, CR.get("gapTable", GAP_TABLE_DEFAULT))
+    gap_bytes = open(gap_path, "rb").read()
+    match = attach_cloud_groups(gaps, pd.read_csv(gap_path))
+    cloud = {"match": match, "source": {"name": os.path.relpath(gap_path, ROOT).replace(os.sep, "/"), "sha256": hashlib.sha256(gap_bytes).hexdigest()}}
+    block = assemble(d, gaps, q3, ev_bins, tm, nperm=nperm, cloud=cloud)
     ent, gate, _ = tau_axis(q3)
     prim = next((e for e in ent if e[0] == "primary"), None)
     block["validity"] = {"V1_timeAccounting": {"passed": block["accounting"]["v1Passed"], "absDifferenceH": block["accounting"]["absDifferenceH"]}, "V2_everyConsecutivePairIsAGapRow": bool(len(gaps) == len(d) - 1),

@@ -43,7 +43,9 @@ indep = set(dmf.loc[dmf["ens_outlier_v2"].map(tru) | dmf["ens_invalid"].map(tru)
 ex = EL.excluded_files(EL.load_flags(os.path.join(ROOT, "drive_master.csv")), fr["file"])
 assert set(ex) == indep, "excluded set differs from the independent recomputation"
 assert len(fr) - len(ex) == int((~fr["file"].isin(indep)).sum())
-assert {e["file"] for e in eff["sets"]["excludedByCanonical"]} <= set(ex), "a file excluded at M375 is no longer excluded (frozen ML16 flags must not move)"
+m375 = {e["file"] for e in eff["sets"]["excludedByCanonical"]}
+assert m375 <= set(dmf.loc[dmf["ens_outlier_v2"].map(tru) | dmf["ens_invalid"].map(tru), "file"]), "a file excluded at M375 is no longer flagged (frozen ML16 flags must not move)"
+assert m375 & set(fr["file"]) <= set(ex)          # M1004: a drive without fuel samples may leave the fuel table, its flag stays
 import wire_gtr_seasonal as W
 os.chdir(ROOT)
 m = W.load_merged()
@@ -62,7 +64,7 @@ except AssertionError:
 
 # ---- persistence through the real ingestion stage ----
 with tempfile.TemporaryDirectory() as td:
-    for f in ("fuel_recon_master.csv", "seasonal_drive_master.csv", "drive_master.csv", "summary_arrays.json", "eligibility.py", "wire_gtr_seasonal.py", "refresh_gtr_headline.py"):
+    for f in ("fuel_recon_master.csv", "seasonal_drive_master.csv", "drive_master.csv", "summary_arrays.json", "eligibility.py", "wire_gtr_seasonal.py", "refresh_gtr_headline.py", "fuel_recon_offset_report.json"):
         shutil.copyfile(os.path.join(ROOT, f), os.path.join(td, f))
     r = subprocess.run([sys.executable, "refresh_gtr_headline.py"], cwd=td, capture_output=True, text=True, encoding="utf-8", env=dict(os.environ, PYTHONUTF8="1"))
     assert r.returncode == 0, r.stderr[-500:]

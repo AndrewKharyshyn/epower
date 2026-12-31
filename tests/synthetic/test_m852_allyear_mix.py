@@ -118,21 +118,15 @@ def test_s1_decomposition_known_answer():
     assert abs(dec["unloggedShareOfRealKmByMonth"]["11"] - 0.5) < 1e-12
 
 
-def test_duplicate_calendar_month_in_cloud_snapshot_stops():
+def test_month_in_two_years_is_pooled_to_one_month():
     import json, tempfile
-    j = {"months": [{"month": "2026-05", "obdKm": 1.0, "cloudOutsideKm": 2.0}, {"month": "2027-05", "obdKm": 1.0, "cloudOutsideKm": 2.0}]}
+    j = {"exportSpanKyiv": ["2026-05-01T00:00:00+03:00", "2027-05-31T00:00:00+03:00"],
+         "months": [{"month": "2026-05", "obdKm": 10.0, "cloudOutsideKm": 2.0}, {"month": "2027-05", "obdKm": 30.0, "cloudOutsideKm": 4.0}, {"month": "2026-06", "obdKm": 7.0, "cloudOutsideKm": 1.0}]}
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
         json.dump(j, f)
-    try:
-        A.cloud_outside_by_month(f.name)
-        assert False, "should stop"
-    except SystemExit as e:
-        assert "same calendar month" in str(e)
-    try:
-        A.real_km_by_month(f.name, check=False)
-        assert False, "should stop"
-    except SystemExit as e:
-        assert "same calendar month" in str(e)
+    km, outside = A.real_km_by_month(f.name, check=False), A.cloud_outside_by_month(f.name, check=False)
+    assert abs(km[5] - 23.0) < 1e-9 and abs(outside[5] - 3.0) < 1e-9      # summed 46 km over 62 in-window days, rescaled to 31 days
+    assert abs(km[6] - 8.0) < 1e-9                                        # a month seen once is unchanged
 
 
 if __name__ == "__main__":

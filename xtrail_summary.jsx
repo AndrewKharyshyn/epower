@@ -6887,7 +6887,7 @@ function ParkedTimeBudgetView(){
           <HoursBars id="prk" color="#64748b" pattern={true} title="Parked hours by band (modelled, probe mean)" xLabel="hours; line = range over the assumption grid" rows={bands.map(r=>({label:r.band+" °C"+(r.status==="not shown"?" (few gaps)":""),hours:r.parkedModelledHours,lo:r.grid?.min,hi:r.grid?.max,note:"not available"}))}/>
         </div>
         <div style={{fontSize:9,color:"#94a3b8",marginTop:2}}>Filled bars are logged driving hours; hatched bars are modelled parked hours from a different sensor definition, so the two panels are aligned by band and not added into one stack. Unassigned gap hours stay visible in the strip above.</div>
-        <div style={{fontSize:9,color:"#475569",marginTop:2}} data-pt-source="1">Data source: OBD logger files only (logged driving, pack temperatures, the odometer and the driver-recorded ambient at each drive); no MyNISSAN cloud data enter this chart. Parked temperatures are modelled from those.</div>
+        <div style={{fontSize:9,color:"#475569",marginTop:2}} data-pt-source="1">Data source: OBD logger files only (logged driving, pack temperatures, the odometer and the driver-recorded ambient at each drive); no MyNISSAN cloud data enter this chart; the cloud export enters only the split table below. Parked temperatures are modelled from those.</div>
       </div>
       {(() => {const R=S.restartTemperature&&S.restartTemperature.parkModel&&S.restartTemperature.parkModel.M2_fullSample_nonFlagged; return R ? (<div style={{fontSize:10,color:"#475569",lineHeight:1.6,marginTop:4}} data-pt-caption="2">The primary time constant of this table comes from the seasonal fit (owner decision D-05). A separate one-state model of the restart pairs (diurnal boundary, pairs with evidence of use inside the gap excluded) gives τ ≈ {R.tau_h} h (95% interval [{R.tauCi?.[0]}, {R.tauCi?.[1]}] h; modelled, one window).</div>) : null;})()}
       <table style={{width:"100%",fontSize:9,borderCollapse:"collapse",marginTop:6}}>
@@ -6915,6 +6915,13 @@ function ParkedTimeBudgetView(){
           {cls.map(r=>(<tr key={r.gapClass} data-pt-class={r.gapClass} style={{borderTop:"1px solid #e2e8f0"}}><td>{r.gapClass}</td>{qs.map(k=>(<td key={k}>{f(r[k].primary)} h ({br(r[k].grid)})</td>))}</tr>))}
         </tbody>
       </table>
+      {B.B5&&<div data-pt-cloud="1" style={{marginTop:8,fontSize:10,color:"#334155",lineHeight:1.6}}>
+        <strong>Modelled parked hours by what the cloud export saw in the gap.</strong> Total: an uninterrupted-stop scenario.
+        {B.B5.groups?<table style={{width:"100%",fontSize:9,borderCollapse:"collapse",marginTop:4}}><thead><tr style={{color:"#64748b",textAlign:"left"}}><th>cloud export in the gap</th><th>gaps / days</th><th>all parked hours (range over the grid)</th><th>below 10 deg C</th><th>35 deg C or more</th></tr></thead>
+          <tbody>{B.B5.groups.map(g=>(<tr key={g.key} data-pt-move={g.key} style={{borderTop:"1px solid #e2e8f0"}}><td>{g.label}</td><td>{g.nGaps} / {g.nDays}</td>{["parkedHours","cold10","hot35"].map(k=>(<td key={k}>{g.shown?<>{f(g[k].primary)} h ({br(g[k].grid)})</>:"below the support floor"}</td>))}</tr>))}</tbody></table>
+          :<div data-pt-move-none="1">Not shown: {B.B5.reason}.</div>}
+        {(B.B5.reading||[]).length>0&&<div style={{fontSize:9,color:"#475569"}}>{B.B5.reading.slice(1).join("; ")}.</div>}
+      </div>}
       <div style={{fontSize:10,color:"#334155",lineHeight:1.6,marginTop:8}} data-pt-b4-head="1"><strong>Endpoint check.</strong> Predicted against observed pack temperature at the next key-on, day-blocked cross-validation; signed bias is predicted minus observed.</div>
       <table style={{width:"100%",fontSize:9,borderCollapse:"collapse",marginTop:4}}>
         <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>gap length</th><th>pairs</th><th>mean absolute error, model (deg C)</th><th>persistence</th><th>full relaxation</th><th>signed bias</th><th>model beats the better reference</th><th>5th percentile of the shuffled-ambient MAE</th><th>model MAE below it</th></tr></thead>
@@ -7562,6 +7569,7 @@ function GtrClosureBlock(){
       <div>Attribution: {S.generatorTractionRecon.refreshedBlocks[0].provenanceDelta}.</div></div>}
     {S.generatorTractionRecon?.carriedAtIngestion&&<div data-gtr-carried="1" style={{color:"#b45309",marginTop:3}}>{S.generatorTractionRecon.carriedAtIngestion.statement}</div>}
     {S.generatorTractionRecon?.eligibilityAlignment&&<div data-gtr-eligibility="1" style={{color:"#0f766e",marginTop:3}}>{S.generatorTractionRecon.eligibilityAlignment.note}</div>}
+    {S.generatorTractionRecon?.notReconstructable?.n>0&&<div data-gtr-unreconstructable="1" style={{color:"#475569",marginTop:3}}>Generation not reconstructable for {S.generatorTractionRecon.notReconstructable.n} drives: the fuel-rate column is present but fuel samples cover less than {Math.round(100*S.generatorTractionRecon.notReconstructable.minCoverage)} % of the time the engine ran. They are excluded from the current generator figures; the pre-registered R0 verdict ({S.generatorTractionRecon.gtrClosure.preRegisteredVerdictR0.nDrives} drives) and carried blocks keep their recorded scope.</div>}
   </div>;
 }
 // M360 (owner decision 2026-10-03, Director ruling analyses/M360_spec.md): the allocation sketch is shown by default in every mode, drawn from the
@@ -9926,7 +9934,7 @@ function AllYearModelView() {
         <thead><tr><th style={th}>class</th><th style={th}>composition point (exact / rounded)</th><th style={th}>real-km weights within each season</th><th style={th}>real-km weights pooled over the observed months</th></tr></thead>
         <tbody>{classes.map(([k, n]) => (
           <tr key={k}><td style={td}>{n}</td><td style={td}>{f1(AY.exactPct[k])} / {AY.roundedPct[k]}</td><td style={td}>{dec ? f1(dec.S1a_kmWithinSeasonCalendarBetween[k]) : "—"}</td><td style={td}>{dec ? f1(dec.S1b_kmPooledAllSupportedMonths[k]) : "—"}</td></tr>))}</tbody>
-      </table>
+      </table>{V.kmWeights&&<div data-ay-kmsource="1" style={{fontSize:9,color:"#64748b"}}>Class shares: drives up to {V.kmWeights.classShareCutoff}. Km weights: OBD distance plus cloud movement outside the logs, export up to {V.kmWeights.kmWeightCutoff}. OBD km after that date are not in the weights; class shares include them.{(V.kmWeights.monthsInTwoYears||[]).length>0?" A month seen in two years is counted as one month.":""}</div>}
       <div data-ay-s1="1" style={{ fontSize: 9, color: "#475569", lineHeight: 1.5, marginBottom: 8 }}>
         {dec && dec.reading}. Most of the gap is the calendar composition ({X.coldSupportNote}), not the distribution of km within a season. Real km are logged km plus cloud movement outside the logs, whose mix is not observed: giving it the month's logged mix is an assumption; if all of it were urban the pooled urban share would be {dec ? f1(dec.unloggedKmBoundOnS1b.allCity.city) : "—"} %, if all highway {dec ? f1(dec.unloggedKmBoundOnS1b.allHighway.city) : "—"} %.
       </div>

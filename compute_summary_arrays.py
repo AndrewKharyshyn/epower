@@ -4044,6 +4044,9 @@ def _regen_range(d, eff, ref_mass, w_um):
 class _RawAccum:
     """Pooled accumulators fed one raw file at a time; O(rows) total."""
 
+    regen_adjacent_only = True      # M1004: tools/m1004_regen_splice.py sets False for its control pass
+    regen_pairs_removed = 0
+
     def __init__(self, eng_on_rpm=ENGINE_ON_STORED_RPM, onset_rpm=None, off_proxy_rpm=None):
         self.onset_rpm = ENGINE_ONSET_RPM if onset_rpm is None else onset_rpm              # M845: RPM onset detector threshold (> onset_rpm, run >= MIN_ENGINE_START_S)
         self.off_proxy_rpm = ENGINE_OFF_PROXY_RPM if off_proxy_rpm is None else off_proxy_rpm   # M845: regen engine-off proxy (rpm <= off_proxy_rpm)
@@ -4612,7 +4615,12 @@ class _RawAccum:
             Iv, Vv = rq['I'].values, rq['V'].values
             eng_off = rp <= self.off_proxy_rpm
             v_prev = np.concatenate([sp[:1], sp[:-1]])
+            # M1004 (spec analyses/M1004_spec.md A13): a speed difference is formed only between adjacent 1 s rows; the previous SURVIVING row can be seconds back.
+            adjacent = rq.index.to_series().diff().dt.total_seconds().values == 1.0
             decel = sp < v_prev
+            if self.regen_adjacent_only:
+                self.regen_pairs_removed += int((decel & ~adjacent & eng_off & (sp > 0)).sum())
+                decel = decel & adjacent
             P = (-Iv) * Vv / 1000.0            # +discharge; charge is negative
             cap_kwh = np.where(P < 0, -P, 0) * (1.0 / 3600.0)   # dt = 1 s
             # M124: class-conditional assumed mass for THIS drive (see
@@ -19741,6 +19749,40 @@ def _acceptance_tests(master_path='drive_master.csv', config_path=None):
     for name, passed, detail in results:
         print(f"  [{'PASS' if passed else 'FAIL'}] {name}: {detail}")
     return ok
+
+
+# M1004 (M998 audit): report-only timing of each analysis. Off unless XT_TIMINGS is set; it wraps the module's private analysis functions and prints their
+# wall time at exit. No result, order or cache key changes.
+import os
+import atexit as _atexit
+import functools as _ftm
+import sys as _systm
+import time as _tm
+_TIMINGS = {}
+if os.environ.get('XT_TIMINGS'):
+
+    def _timed(fn):
+        @_ftm.wraps(fn)
+        def run(*a, **k):
+            t0 = _tm.perf_counter()
+            try:
+                return fn(*a, **k)
+            finally:
+                c = _TIMINGS.setdefault(fn.__name__, [0.0, 0])
+                c[0] += _tm.perf_counter() - t0
+                c[1] += 1
+        return run
+
+    for _n, _f in list(globals().items()):
+        if _n.startswith('_') and _n not in ('_timed',) and getattr(_f, '__module__', None) == __name__ and type(_f).__name__ == 'function' and _f.__code__.co_varnames[:1] == ('dm',):
+            globals()[_n] = _timed(_f)
+    for _n in ('category_A', 'category_B'):
+        globals()[_n] = _timed(globals()[_n])
+
+    def _timings_report():
+        for n, (s, k) in sorted(_TIMINGS.items(), key=lambda x: -x[1][0]):
+            _systm.stderr.write('timing %8.2f s  %4d call(s)  %s\n' % (s, k, n))
+    _atexit.register(_timings_report)
 
 
 if __name__ == '__main__':
