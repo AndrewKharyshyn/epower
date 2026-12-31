@@ -10936,7 +10936,7 @@ function fxPanels(coh,trips){
   return [{key:coh,label:(COHORT_META[coh]||{label:coh}).label,col:(COHORT_META[coh]||{}).col||"#334155",trips:trips.filter(t=>t.cohort===coh)}];
 }
 // M1006 (owner 2026-12-31): full-width trip-length panels with labelled gridlines, thinner interim lines and distance ticks past 50 km.
-function fxGrid(top){ const step=[1,2,5,10,20,50,100].find(s=>top/s<=9)||200; const major=[], minor=[]; for(let v=0;v<=top+1e-9;v+=step) major.push(v); for(let v=step/2;v<top;v+=step) minor.push(v); return {major,minor}; }
+function fxGrid(top){ const step=[1,2,5,10,20,50,100,200,500,1000].find(s=>top/s<=9); const major=[], minor=[]; for(let v=0;v<=top+1e-9;v+=step) major.push(v); for(let v=step/2;v<top;v+=step) minor.push(v); return {major,minor}; }
 function FxPlot({pts,xlim,ylim,xlog,xticks,yticks,xl,yl,w=300,h=190,zero,grid,fs=8}){
   const m={l:38,r:8,t:8,b:30};
   const fx=v=>m.l+(xlog?(Math.log(v)-Math.log(xlim[0]))/(Math.log(xlim[1])-Math.log(xlim[0])):(v-xlim[0])/(xlim[1]-xlim[0]))*(w-m.l-m.r);
