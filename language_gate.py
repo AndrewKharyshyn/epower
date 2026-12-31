@@ -402,7 +402,7 @@ RULES = [
     Rule("M533-cadence-reference-draw", "regex", "M533/Director: the displayed emulation magnitude (1.6-1.8 mohm) is ONE slow-pool draw; the old bare statement that the thinning lowers the proxy by a-b mohm without the reference-draw qualifier and the spread across draws is forbidden; the min / max across draws is a descriptive range, never an interval, CI or uncertainty bound",
          rx=r"\bno fade rate is claimed emulated slow cadence thinning\b|\b(?:span|range|spread) (?:interval|ci|confidence interval)\b|\binterval of the (?:span|range|spread)\b|\b(?:span|spread) (?:is|as) an? (?:interval|ci)\b"),
     Rule("M535-retired-mix-note", "regex", "M535/Director: the typed 2026-07-14 distance-mix percentages (19 pure-highway, 58 mixed_highway, 77 highway-blended, 16 urban, 6 mixed) are retired from the dashboard, payload and config; they live in the spec and the CHANGELOG only; the live shares are observedMix / observedMixDetail",
-         rx=r"\b19 pure highway|\b58 mixed highway|\b77 highway blended km|\b16 urban 6 mixed\b"),
+         rx=r"\b19 pure highway|(?<!mixed )\b58 mixed highway|\b77 highway blended km|\b16 urban 6 mixed\b"),
     Rule("M537-cadence-union-spread", "regex", "M537/Director: the displayed spread of the emulated paired difference is the union over the M532 and M534 configurations; the M533 clause (spread over 11 draws and seeds only) is allowed only when it is followed by the sentence that the wider spread over the M534 configurations is not available; the spread is never attributed to (or explained by) the pool draw or the seeds",
          rx=r"across 11 slow pool draws and seeds reference draw included(?!.{0,600}the wider spread over the m534 configurations is not available)|driven by the (?:pool|seeds)|explained by the (?:pool|seeds)|not attributable to the (?:pool|seeds)"),
     Rule("M541-engine-on-label", "regex", "M541/Director: the engine-on rule is logged rpm > 400 (1 Hz grid, strict); shares and hours built on the stored rpm >= 300 bins are labelled as such (rpm >= 300 basis) and are never called engine-on time; the 300-400 rpm band is the low-rpm rotation band, not off-time; the old wording (engine-on time or hours with the bare rpm >= 300, 1 Hz grid basis, and the chart cuts at rpm < 300 comparison) is retired.",
@@ -1138,3 +1138,15 @@ RULES.append(Rule("M989-held-label", "regex", "M989: an automatically held cell 
 
 RULES.append(Rule("M983-scenario-checks-failed", "regex", "M983 (Director): the typed sentence that both cold checks failed is stale (the month-blocked hold-out passes, and on this corpus the in-sample check does too); neither pass is credited",
                   rx=r"consistency check and the month blocked hold out failed"))
+
+# Ledger id M999 (M951 S2, Director ruling analyses/M999_director_ruling.json): the headline throughput is on the direction-separated trapezoid; kept blocks say they stay on the zero-crossing split, and f_gen never "crosses" 0.5. The old wording is the rule.
+RULES.append(Rule("M999-fgen-crossed", "regex", "M999 (Director Q1): the f_gen range includes 0.5, side not established; no crossing is described",
+                  rx=r"point estimate cross(?:es|ed) 0\.5", scope=("dom", "jsx")))
+RULES.append(Rule("M999-ladder-anchor", "regex", "M999: the support-policy ladder stays on R0; its anchor is not the published headline",
+                  rx=r"\bshare of published\b|the published total uses the cap-5 rule", scope=("dom", "jsx")))
+RULES.append(Rule("M999-bridge-published", "regex", "M999: the common-support comparison is on R0 on both sides; 'published method' no longer names it",
+                  rx=r"published nearest-pair integration|union clock minus published method|\bpublished method, [35] s match tolerance", scope=("dom", "jsx")))
+RULES.append(Rule("M999-hold-shift", "regex", "M999 (Director): under the headline rule the hold rows no longer describe the rule choice; the R0 row does",
+                  rx=r"holding each sample instead of interpolating raises|hold variant shift is about|reproduces the master gross discharge and charge", scope=("dom", "jsx")))
+RULES.append(Rule("M999-route-mix-both-zero", "regex", "M999 (Director): when both intervals include zero neither version establishes a direction",
+                  rx=r"both intervals include zero the direction depends on route mix", scope=("dom",)))

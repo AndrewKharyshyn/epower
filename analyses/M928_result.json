@@ -11,12 +11,12 @@
  "rows": {
   "PE": {
    "n": 634,
-   "nOutside": 77,
+   "nOutside": 75,
    "nOutsideBeyondResolution": 75,
-   "nAtResolution": 2,
+   "nAtResolution": 0,
    "nAbove10Wh": 27,
    "nAbove50Wh": 6,
-   "sumAbsGapKWh": 1.0457,
+   "sumAbsGapKWh": 1.1349,
    "outside": {
     "n": 634,
     "nOutside": 75,
@@ -24,15 +24,15 @@
     "share": 0.1183,
     "support": "ci",
     "ci95": [
-     0.08809,
-     0.15294
+     0.08738,
+     0.15333
     ]
    },
    "sumAbsGapKWhCi95Day": [
-    0.6551,
-    1.4842
+    0.7399,
+    1.596
    ],
-   "gapPerKm": 0.172
+   "gapPerKm": 0.187
   },
   "Z": {
    "n": 2,
@@ -41,25 +41,25 @@
    "nAtResolution": 0,
    "nAbove10Wh": 2,
    "nAbove50Wh": 2,
-   "sumAbsGapKWh": 0.4034
+   "sumAbsGapKWh": 0.411
   },
   "D0": {
    "n": 80,
    "nOutside": 11,
-   "nOutsideBeyondResolution": 10,
-   "nAtResolution": 1,
+   "nOutsideBeyondResolution": 11,
+   "nAtResolution": 0,
    "nAbove10Wh": 4,
    "nAbove50Wh": 4,
-   "sumAbsGapKWh": 0.3344
+   "sumAbsGapKWh": 0.3467
   },
   "P0": {
    "n": 716,
-   "nOutside": 90,
-   "nOutsideBeyondResolution": 87,
-   "nAtResolution": 3,
+   "nOutside": 88,
+   "nOutsideBeyondResolution": 88,
+   "nAtResolution": 0,
    "nAbove10Wh": 33,
    "nAbove50Wh": 12,
-   "sumAbsGapKWh": 1.7835
+   "sumAbsGapKWh": 1.8926
   }
  },
  "periods": {
@@ -68,50 +68,50 @@
   "byPeriod": {
    "EARLY": {
     "n": 507,
-    "nOutside": 39,
-    "nOutsideBeyondResolution": 39,
+    "nOutside": 38,
+    "nOutsideBeyondResolution": 38,
     "nAtResolution": 0,
-    "nAbove10Wh": 11,
+    "nAbove10Wh": 10,
     "nAbove50Wh": 1,
-    "sumAbsGapKWh": 0.3746,
+    "sumAbsGapKWh": 0.4425,
     "outside": {
      "n": 507,
-     "nOutside": 39,
+     "nOutside": 38,
      "nDays": 96,
-     "share": 0.07692,
+     "share": 0.07495,
      "support": "ci",
      "ci95": [
-      0.05502,
-      0.10208
+      0.05295,
+      0.1002
      ]
     }
    },
    "LATE": {
     "n": 127,
-    "nOutside": 38,
-    "nOutsideBeyondResolution": 36,
-    "nAtResolution": 2,
-    "nAbove10Wh": 16,
+    "nOutside": 37,
+    "nOutsideBeyondResolution": 37,
+    "nAtResolution": 0,
+    "nAbove10Wh": 17,
     "nAbove50Wh": 5,
-    "sumAbsGapKWh": 0.671,
+    "sumAbsGapKWh": 0.6924,
     "outside": {
      "n": 127,
-     "nOutside": 36,
+     "nOutside": 37,
      "nDays": 27,
-     "share": 0.28346,
+     "share": 0.29134,
      "support": "ci",
      "ci95": [
-      0.1875,
-      0.4
+      0.1913,
+      0.41228
      ]
     }
    }
   },
   "lateMinusEarly": {
-   "est": 0.20654,
+   "est": 0.21639,
    "ci95": [
-    0.10751,
-    0.32426
+    0.11416,
+    0.33848
    ]
   }
  },
@@ -124,7 +124,7 @@
     "nAtResolution": 0,
     "nAbove10Wh": 1,
     "nAbove50Wh": 0,
-    "sumAbsGapKWh": 0.0323,
+    "sumAbsGapKWh": 0.0424,
     "outside": {
      "n": 200,
      "nOutside": 6,
@@ -143,8 +143,8 @@
     "nOutsideBeyondResolution": 13,
     "nAtResolution": 0,
     "nAbove10Wh": 4,
-    "nAbove50Wh": 0,
-    "sumAbsGapKWh": 0.1073,
+    "nAbove50Wh": 1,
+    "sumAbsGapKWh": 0.1663,
     "outside": {
      "n": 175,
      "nOutside": 13,
@@ -159,12 +159,12 @@
    },
    "cold": {
     "n": 259,
-    "nOutside": 58,
+    "nOutside": 56,
     "nOutsideBeyondResolution": 56,
-    "nAtResolution": 2,
+    "nAtResolution": 0,
     "nAbove10Wh": 22,
-    "nAbove50Wh": 6,
-    "sumAbsGapKWh": 0.9061,
+    "nAbove50Wh": 5,
+    "sumAbsGapKWh": 0.9262,
     "outside": {
      "n": 259,
      "nOutside": 56,
@@ -172,8 +172,8 @@
      "share": 0.21622,
      "support": "ci",
      "ci95": [
-      0.15356,
-      0.29018
+      0.15241,
+      0.29311
      ]
     }
    }
@@ -184,9 +184,9 @@
     "nOutside": 50,
     "nOutsideBeyondResolution": 50,
     "nAtResolution": 0,
-    "nAbove10Wh": 10,
+    "nAbove10Wh": 12,
     "nAbove50Wh": 2,
-    "sumAbsGapKWh": 0.4919,
+    "sumAbsGapKWh": 0.5246,
     "outside": {
      "n": 173,
      "nOutside": 50,
@@ -201,12 +201,12 @@
    },
    "2 km and longer": {
     "n": 461,
-    "nOutside": 27,
+    "nOutside": 25,
     "nOutsideBeyondResolution": 25,
-    "nAtResolution": 2,
-    "nAbove10Wh": 17,
+    "nAtResolution": 0,
+    "nAbove10Wh": 15,
     "nAbove50Wh": 4,
-    "sumAbsGapKWh": 0.5538,
+    "sumAbsGapKWh": 0.6103,
     "outside": {
      "n": 461,
      "nOutside": 25,
@@ -214,7 +214,7 @@
      "share": 0.05423,
      "support": "ci",
      "ci95": [
-      0.03205,
+      0.03212,
       0.07947
      ]
     }
@@ -244,8 +244,8 @@
     "nOutsideBeyondResolution": 1,
     "nAtResolution": 0,
     "nAbove10Wh": 1,
-    "nAbove50Wh": 0,
-    "sumAbsGapKWh": 0.0263,
+    "nAbove50Wh": 1,
+    "sumAbsGapKWh": 0.0702,
     "outside": {
      "n": 21,
      "nOutside": 1,
@@ -277,12 +277,12 @@
    },
    "urban": {
     "n": 588,
-    "nOutside": 76,
+    "nOutside": 74,
     "nOutsideBeyondResolution": 74,
-    "nAtResolution": 2,
+    "nAtResolution": 0,
     "nAbove10Wh": 26,
-    "nAbove50Wh": 6,
-    "sumAbsGapKWh": 1.0193,
+    "nAbove50Wh": 5,
+    "sumAbsGapKWh": 1.0647,
     "outside": {
      "n": 588,
      "nOutside": 74,
@@ -290,8 +290,8 @@
      "share": 0.12585,
      "support": "ci",
      "ci95": [
-      0.09329,
-      0.16323
+      0.09306,
+      0.16405
      ]
     }
    }
@@ -326,38 +326,39 @@
    "paux_0_nonphysical_bound",
    "drive-type strata are not variants"
   ],
-  "nPerVariantMin": 35,
+  "nPerVariantMin": 37,
   "nPerVariantMax": 165,
   "perVariantCounts": {
-   "baseline": 79,
-   "bsfc_x0.94": 88,
-   "bsfc_x1.09": 54,
-   "eta_gen_0.93": 70,
-   "eta_gen_0.97": 78,
-   "eta_pe_0.96": 71,
-   "eta_pe_0.99": 78,
-   "paux_0.2": 35,
+   "baseline": 77,
+   "bsfc_x0.94": 93,
+   "bsfc_x1.09": 55,
+   "eta_gen_0.93": 72,
+   "eta_gen_0.97": 83,
+   "eta_pe_0.96": 72,
+   "eta_pe_0.99": 79,
+   "paux_0.2": 37,
    "paux_1.2": 165,
-   "anchor_off": 75,
-   "lag_-5s": 108,
-   "lag_-2s": 69,
-   "lag_+2s": 65,
-   "lag_+5s": 54,
+   "anchor_off": 65,
+   "lag_-5s": 105,
+   "lag_-2s": 70,
+   "lag_+2s": 67,
+   "lag_+5s": 56,
    "offset_-1A": 81,
-   "offset_+1A": 66,
-   "lag_-5s_anchor_off": 93,
-   "lag_+5s_anchor_off": 52,
-   "offset_-1A_anchor_off": 79,
-   "offset_+1A_anchor_off": 66,
-   "corner_high_G": 48,
-   "corner_low_G": 106
+   "offset_+1A": 72,
+   "lag_-5s_anchor_off": 107,
+   "lag_+5s_anchor_off": 47,
+   "offset_-1A_anchor_off": 65,
+   "offset_+1A_anchor_off": 56,
+   "corner_high_G": 63,
+   "corner_low_G": 104
   },
-  "nInfeasibleInEveryPhysicalVariant": 22,
-  "nInEveryVariantAndInPE": 20,
-  "nBaselineButFeasibleSomewhere": 57,
-  "nBaselineButFeasibleSomewhereInPE": 57,
+  "nInfeasibleInEveryPhysicalVariant": 23,
+  "nInEveryVariantAndInPE": 21,
+  "nBaselineButFeasibleSomewhere": 54,
+  "nBaselineButFeasibleSomewhereInPE": 54,
   "everyVariantIds": [
    "2026-09-18_08-01-32.csv",
+   "2026-09-30_08-21-17.csv",
    "2026-10-01_07-57-02.csv",
    "2026-10-17_23-13-01.csv",
    "2026-11-04_21-26-25.csv",
@@ -368,7 +369,6 @@
    "2026-12-01_08-06-00.csv",
    "2026-12-02_19-30-14.csv",
    "2026-12-03_07-54-14.csv",
-   "2026-12-04_07-45-34.csv",
    "2026-12-07_07-42-36.csv",
    "2026-12-12_13-51-21.csv",
    "2026-12-12_16-45-13.csv",
@@ -376,6 +376,7 @@
    "2026-12-15_07-40-27.csv",
    "2026-12-16_07-50-46.csv",
    "2026-12-17_08-27-31.csv",
+   "2026-12-18_08-09-58.csv",
    "2026-12-24_14-21-44.csv",
    "20260515_075207.csv",
    "20260603_122008.csv"
@@ -402,10 +403,10 @@
    "class": "Z",
    "E_gen_Wh": 0.0,
    "g2t_Wh": 0.0,
-   "engOnly_Wh": 230.2,
+   "engOnly_Wh": 233.0,
    "dual_Wh": 194.9,
-   "gapWh": 230.2,
-   "whPerMin": 25.57,
+   "gapWh": 233.0,
+   "whPerMin": 25.88,
    "flags": [
     "class Z (no generated energy)",
     "M931 Q",
@@ -423,10 +424,10 @@
    "class": "Z",
    "E_gen_Wh": 0.0,
    "g2t_Wh": 0.0,
-   "engOnly_Wh": 173.2,
-   "dual_Wh": 90.6,
-   "gapWh": 173.2,
-   "whPerMin": 15.95,
+   "engOnly_Wh": 178.0,
+   "dual_Wh": 90.7,
+   "gapWh": 178.0,
+   "whPerMin": 16.39,
    "flags": [
     "class Z (no generated energy)",
     "M931 Q",
@@ -443,11 +444,11 @@
    "cohort": "shoulder",
    "class": "D0",
    "E_gen_Wh": 426.5,
-   "g2t_Wh": 161.0,
-   "engOnly_Wh": 373.3,
+   "g2t_Wh": 159.0,
+   "engOnly_Wh": 381.7,
    "dual_Wh": 0.0,
-   "gapWh": 107.7,
-   "whPerMin": 12.42,
+   "gapWh": 114.2,
+   "whPerMin": 13.16,
    "flags": [
     "fuel counter usable (M931 U; not a candidate explanation)",
     "SoC change of 10 points or more",
@@ -463,53 +464,11 @@
    "cohort": "shoulder",
    "class": "D0",
    "E_gen_Wh": 964.1,
-   "g2t_Wh": 363.2,
-   "engOnly_Wh": 687.8,
+   "g2t_Wh": 361.5,
+   "engOnly_Wh": 690.7,
    "dual_Wh": 0.0,
-   "gapWh": 86.9,
-   "whPerMin": 10.68,
-   "flags": [
-    "fuel counter usable (M931 U; not a candidate explanation)",
-    "start coolant below 40 C",
-    "SoC change of 10 points or more",
-    "no ambiguous charge (dual = 0)"
-   ]
-  },
-  {
-   "file": "2026-12-09_12-53-36.csv",
-   "date": "2026-12-09",
-   "km": 4.9,
-   "durationMin": 29.7,
-   "driveType": "urban",
-   "cohort": "cold",
-   "class": "PE",
-   "E_gen_Wh": 2084.1,
-   "g2t_Wh": 1210.1,
-   "engOnly_Wh": 703.1,
-   "dual_Wh": 97.7,
-   "gapWh": -73.2,
-   "whPerMin": -2.46,
-   "flags": [
-    "fuel counter usable (M931 U; not a candidate explanation)",
-    "start coolant below 40 C",
-    "high stationary share",
-    "SoC change of 10 points or more"
-   ]
-  },
-  {
-   "file": "2026-11-02_14-34-12.csv",
-   "date": "2026-11-02",
-   "km": 2.5,
-   "durationMin": 6.6,
-   "driveType": "urban",
-   "cohort": "shoulder",
-   "class": "D0",
-   "E_gen_Wh": 648.5,
-   "g2t_Wh": 171.2,
-   "engOnly_Wh": 547.1,
-   "dual_Wh": 0.0,
-   "gapWh": 69.8,
-   "whPerMin": 10.53,
+   "gapWh": 88.1,
+   "whPerMin": 10.83,
    "flags": [
     "fuel counter usable (M931 U; not a candidate explanation)",
     "start coolant below 40 C",
@@ -526,13 +485,74 @@
    "cohort": "cold",
    "class": "PE",
    "E_gen_Wh": 1303.4,
-   "g2t_Wh": 475.8,
-   "engOnly_Wh": 737.1,
-   "dual_Wh": 21.0,
-   "gapWh": -69.5,
-   "whPerMin": -2.94,
+   "g2t_Wh": 469.2,
+   "engOnly_Wh": 740.1,
+   "dual_Wh": 21.4,
+   "gapWh": -72.7,
+   "whPerMin": -3.07,
    "flags": [
     "fuel counter usable (M931 U; not a candidate explanation)",
+    "high stationary share",
+    "SoC change of 10 points or more"
+   ]
+  },
+  {
+   "file": "2026-10-16_19-23-56.csv",
+   "date": "2026-10-16",
+   "km": 44.1,
+   "durationMin": 51.5,
+   "driveType": "mixed",
+   "cohort": "shoulder",
+   "class": "PE",
+   "E_gen_Wh": 5477.4,
+   "g2t_Wh": 2678.0,
+   "engOnly_Wh": 2613.9,
+   "dual_Wh": 115.3,
+   "gapWh": -70.2,
+   "whPerMin": -1.36,
+   "flags": [
+    "fuel counter usable (M931 U; not a candidate explanation)",
+    "start coolant below 40 C"
+   ]
+  },
+  {
+   "file": "2026-11-02_14-34-12.csv",
+   "date": "2026-11-02",
+   "km": 2.5,
+   "durationMin": 6.6,
+   "driveType": "urban",
+   "cohort": "shoulder",
+   "class": "D0",
+   "E_gen_Wh": 648.5,
+   "g2t_Wh": 170.3,
+   "engOnly_Wh": 548.4,
+   "dual_Wh": 0.0,
+   "gapWh": 70.2,
+   "whPerMin": 10.58,
+   "flags": [
+    "fuel counter usable (M931 U; not a candidate explanation)",
+    "start coolant below 40 C",
+    "SoC change of 10 points or more",
+    "no ambiguous charge (dual = 0)"
+   ]
+  },
+  {
+   "file": "2026-12-09_12-53-36.csv",
+   "date": "2026-12-09",
+   "km": 4.9,
+   "durationMin": 29.7,
+   "driveType": "urban",
+   "cohort": "cold",
+   "class": "PE",
+   "E_gen_Wh": 2084.1,
+   "g2t_Wh": 1197.1,
+   "engOnly_Wh": 717.9,
+   "dual_Wh": 100.5,
+   "gapWh": -68.6,
+   "whPerMin": -2.31,
+   "flags": [
+    "fuel counter usable (M931 U; not a candidate explanation)",
+    "start coolant below 40 C",
     "high stationary share",
     "SoC change of 10 points or more"
    ]
@@ -546,33 +566,34 @@
    "cohort": "shoulder",
    "class": "D0",
    "E_gen_Wh": 642.3,
-   "g2t_Wh": 256.3,
-   "engOnly_Wh": 448.3,
+   "g2t_Wh": 252.7,
+   "engOnly_Wh": 453.5,
    "dual_Wh": 0.0,
-   "gapWh": 62.3,
-   "whPerMin": 4.33,
+   "gapWh": 63.9,
+   "whPerMin": 4.44,
    "flags": [
     "fuel counter usable (M931 U; not a candidate explanation)",
     "no ambiguous charge (dual = 0)"
    ]
   },
   {
-   "file": "2026-12-02_07-40-12.csv",
-   "date": "2026-12-02",
-   "km": 6.3,
-   "durationMin": 33.8,
+   "file": "2026-12-24_14-21-44.csv",
+   "date": "2026-12-24",
+   "km": 0.5,
+   "durationMin": 30.2,
    "driveType": "urban",
    "cohort": "cold",
    "class": "PE",
-   "E_gen_Wh": 2624.5,
-   "g2t_Wh": 1893.0,
-   "engOnly_Wh": 500.1,
-   "dual_Wh": 173.4,
-   "gapWh": -58.0,
-   "whPerMin": -1.72,
+   "E_gen_Wh": 731.9,
+   "g2t_Wh": 301.8,
+   "engOnly_Wh": 373.1,
+   "dual_Wh": 2.4,
+   "gapWh": -54.6,
+   "whPerMin": -1.81,
    "flags": [
     "fuel counter usable (M931 U; not a candidate explanation)",
     "start coolant below 40 C",
+    "trip under 2 km",
     "high stationary share"
    ]
   },
@@ -585,11 +606,11 @@
    "cohort": "cold",
    "class": "PE",
    "E_gen_Wh": 982.2,
-   "g2t_Wh": 672.5,
-   "engOnly_Wh": 251.9,
-   "dual_Wh": 3.6,
-   "gapWh": -54.2,
-   "whPerMin": -4.24,
+   "g2t_Wh": 663.6,
+   "engOnly_Wh": 260.2,
+   "dual_Wh": 4.8,
+   "gapWh": -53.6,
+   "whPerMin": -4.19,
    "flags": [
     "fuel counter usable (M931 U; not a candidate explanation)",
     "start coolant below 40 C",
@@ -598,44 +619,23 @@
    ]
   },
   {
-   "file": "2026-12-24_14-21-44.csv",
-   "date": "2026-12-24",
-   "km": 0.5,
-   "durationMin": 30.2,
+   "file": "2026-12-11_20-57-47.csv",
+   "date": "2026-12-11",
+   "km": 20.4,
+   "durationMin": 66.6,
    "driveType": "urban",
    "cohort": "cold",
    "class": "PE",
-   "E_gen_Wh": 731.9,
-   "g2t_Wh": 305.6,
-   "engOnly_Wh": 371.8,
-   "dual_Wh": 2.4,
-   "gapWh": -52.1,
-   "whPerMin": -1.73,
+   "E_gen_Wh": 3106.7,
+   "g2t_Wh": 1267.7,
+   "engOnly_Wh": 1572.6,
+   "dual_Wh": 214.9,
+   "gapWh": -51.5,
+   "whPerMin": -0.77,
    "flags": [
     "fuel counter usable (M931 U; not a candidate explanation)",
     "start coolant below 40 C",
-    "trip under 2 km",
-    "high stationary share"
-   ]
-  },
-  {
-   "file": "2026-12-01_07-46-38.csv",
-   "date": "2026-12-01",
-   "km": 2.4,
-   "durationMin": 13.3,
-   "driveType": "urban",
-   "cohort": "cold",
-   "class": "PE",
-   "E_gen_Wh": 1127.0,
-   "g2t_Wh": 827.8,
-   "engOnly_Wh": 229.2,
-   "dual_Wh": 19.4,
-   "gapWh": -50.6,
-   "whPerMin": -3.8,
-   "flags": [
-    "fuel counter usable (M931 U; not a candidate explanation)",
-    "start coolant below 40 C",
-    "high stationary share"
+    "SoC change of 10 points or more"
    ]
   }
  ],
@@ -645,8 +645,8 @@
   "shares": {
    "class Z (no generated energy)": 0.0606,
    "start coolant below 40 C": 0.697,
-   "trip under 2 km": 0.3333,
-   "high stationary share": 0.697,
+   "trip under 2 km": 0.3939,
+   "high stationary share": 0.7273,
    "SoC change of 10 points or more": 0.3636,
    "no ambiguous charge (dual = 0)": 0.1212
   },
@@ -654,9 +654,9 @@
  },
  "aggregate": {
   "sumE_genKWh": 1072.472,
-  "sumEngOnlyKWh": 332.224,
-  "sumDualKWh": 146.736,
-  "aggregateImpliedFractionOfDual": 0.6492,
+  "sumEngOnlyKWh": 339.407,
+  "sumDualKWh": 147.632,
+  "aggregateImpliedFractionOfDual": 0.642,
   "label": "a fitted closure parameter solved from the same data: circular, never confirmation of the energy path"
  },
  "R1": {
@@ -668,23 +668,23 @@
     17.432
    ],
    "genToTraction": [
-    10.484,
-    10.484
+    10.375,
+    10.375
    ],
    "genToBattEngineOn": [
-    5.4,
-    5.4
+    5.517,
+    5.517
    ],
    "genToBattDual": [
-    2.385,
-    2.385
+    2.4,
+    2.4
    ]
   },
   "equal": true
  },
  "R2": {
-  "mineCount": 79,
-  "baselineCount": 79,
+  "mineCount": 77,
+  "baselineCount": 77,
   "equalSets": true,
   "onlyMine": [],
   "onlyBaseline": [],
@@ -693,12 +693,12 @@
  },
  "R3": {
   "derived": {
-   "relToGenerator": 0.048,
-   "excessWithoutDual": -0.0888
+   "relToGenerator": 0.0493,
+   "excessWithoutDual": -0.0884
   },
   "payload": {
-   "relToGenerator": 0.048,
-   "excessWithoutDual": -0.0888
+   "relToGenerator": 0.0493,
+   "excessWithoutDual": -0.0884
   },
   "equal": true
  },
@@ -706,13 +706,13 @@
  "points": [
   {
    "d": "2026-05-15",
-   "g": 173.2,
+   "g": 178.0,
    "c": "Z",
    "r": false
   },
   {
    "d": "2026-06-03",
-   "g": 230.2,
+   "g": 233.0,
    "c": "Z",
    "r": false
   },
@@ -736,7 +736,7 @@
   },
   {
    "d": "2026-08-14",
-   "g": -7.16,
+   "g": -7.32,
    "c": "PE",
    "r": false
   },
@@ -1144,7 +1144,7 @@
   },
   {
    "d": "2026-09-01",
-   "g": -6.05,
+   "g": -6.97,
    "c": "PE",
    "r": false
   },
@@ -1168,7 +1168,7 @@
   },
   {
    "d": "2026-09-02",
-   "g": -0.41,
+   "g": -0.68,
    "c": "PE",
    "r": false
   },
@@ -1240,7 +1240,7 @@
   },
   {
    "d": "2026-09-04",
-   "g": -3.0,
+   "g": -3.93,
    "c": "PE",
    "r": false
   },
@@ -1276,7 +1276,7 @@
   },
   {
    "d": "2026-09-05",
-   "g": -0.75,
+   "g": -0.79,
    "c": "PE",
    "r": false
   },
@@ -1330,7 +1330,7 @@
   },
   {
    "d": "2026-09-06",
-   "g": -13.61,
+   "g": -13.85,
    "c": "PE",
    "r": false
   },
@@ -1378,7 +1378,7 @@
   },
   {
    "d": "2026-09-07",
-   "g": 0.5,
+   "g": 0.19,
    "c": "D0",
    "r": false
   },
@@ -1462,7 +1462,7 @@
   },
   {
    "d": "2026-09-09",
-   "g": -4.82,
+   "g": -5.81,
    "c": "PE",
    "r": false
   },
@@ -1492,7 +1492,7 @@
   },
   {
    "d": "2026-09-10",
-   "g": -2.38,
+   "g": -3.16,
    "c": "D0",
    "r": false
   },
@@ -1672,7 +1672,7 @@
   },
   {
    "d": "2026-09-14",
-   "g": -12.15,
+   "g": -15.11,
    "c": "PE",
    "r": false
   },
@@ -1738,7 +1738,7 @@
   },
   {
    "d": "2026-09-16",
-   "g": -0.56,
+   "g": -3.39,
    "c": "PE",
    "r": false
   },
@@ -1786,7 +1786,7 @@
   },
   {
    "d": "2026-09-17",
-   "g": -0.75,
+   "g": -1.94,
    "c": "PE",
    "r": false
   },
@@ -1816,7 +1816,7 @@
   },
   {
    "d": "2026-09-18",
-   "g": -12.94,
+   "g": -18.15,
    "c": "PE",
    "r": false
   },
@@ -2026,7 +2026,7 @@
   },
   {
    "d": "2026-09-25",
-   "g": -4.18,
+   "g": -5.16,
    "c": "PE",
    "r": false
   },
@@ -2230,7 +2230,7 @@
   },
   {
    "d": "2026-09-30",
-   "g": -1.46,
+   "g": -4.23,
    "c": "PE",
    "r": false
   },
@@ -2266,7 +2266,7 @@
   },
   {
    "d": "2026-10-01",
-   "g": -2.7,
+   "g": -4.14,
    "c": "PE",
    "r": false
   },
@@ -2308,13 +2308,13 @@
   },
   {
    "d": "2026-10-02",
-   "g": -8.82,
+   "g": -9.84,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-10-02",
-   "g": -4.27,
+   "g": -5.04,
    "c": "PE",
    "r": false
   },
@@ -2494,7 +2494,7 @@
   },
   {
    "d": "2026-10-06",
-   "g": -8.19,
+   "g": -9.09,
    "c": "PE",
    "r": false
   },
@@ -2758,7 +2758,7 @@
   },
   {
    "d": "2026-10-13",
-   "g": -12.79,
+   "g": -9.8,
    "c": "PE",
    "r": false
   },
@@ -2860,12 +2860,6 @@
   },
   {
    "d": "2026-10-15",
-   "g": 0.54,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-10-15",
    "g": 0.0,
    "c": "PE",
    "r": false
@@ -2879,6 +2873,12 @@
   {
    "d": "2026-10-15",
    "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-10-15",
+   "g": -6.25,
    "c": "PE",
    "r": false
   },
@@ -2890,7 +2890,7 @@
   },
   {
    "d": "2026-10-16",
-   "g": -26.33,
+   "g": -70.21,
    "c": "PE",
    "r": false
   },
@@ -2944,7 +2944,7 @@
   },
   {
    "d": "2026-10-17",
-   "g": 9.37,
+   "g": 8.47,
    "c": "PE",
    "r": false
   },
@@ -3004,32 +3004,26 @@
   },
   {
    "d": "2026-11-02",
-   "g": 69.8,
+   "g": 70.15,
    "c": "D0",
    "r": false
   },
   {
    "d": "2026-11-02",
-   "g": 107.74,
+   "g": 114.19,
    "c": "D0",
    "r": false
   },
   {
    "d": "2026-11-03",
-   "g": 86.91,
+   "g": 88.11,
    "c": "D0",
    "r": false
   },
   {
    "d": "2026-11-03",
-   "g": 62.27,
+   "g": 63.87,
    "c": "D0",
-   "r": false
-  },
-  {
-   "d": "2026-11-03",
-   "g": 0.0,
-   "c": "PE",
    "r": false
   },
   {
@@ -3045,6 +3039,12 @@
    "r": false
   },
   {
+   "d": "2026-11-03",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
    "d": "2026-11-04",
    "g": 0.0,
    "c": "PE",
@@ -3088,7 +3088,7 @@
   },
   {
    "d": "2026-11-04",
-   "g": -3.66,
+   "g": -4.38,
    "c": "PE",
    "r": false
   },
@@ -3274,7 +3274,7 @@
   },
   {
    "d": "2026-11-09",
-   "g": -0.68,
+   "g": -0.94,
    "c": "PE",
    "r": false
   },
@@ -3328,7 +3328,7 @@
   },
   {
    "d": "2026-11-11",
-   "g": -1.84,
+   "g": 0.0,
    "c": "PE",
    "r": false
   },
@@ -3352,7 +3352,7 @@
   },
   {
    "d": "2026-11-12",
-   "g": -4.43,
+   "g": -5.98,
    "c": "PE",
    "r": false
   },
@@ -3364,7 +3364,7 @@
   },
   {
    "d": "2026-11-13",
-   "g": -0.45,
+   "g": -0.42,
    "c": "D0",
    "r": false
   },
@@ -3508,14 +3508,8 @@
   },
   {
    "d": "2026-11-16",
-   "g": -0.1,
+   "g": 0.25,
    "c": "D0",
-   "r": true
-  },
-  {
-   "d": "2026-11-16",
-   "g": 0.0,
-   "c": "PE",
    "r": false
   },
   {
@@ -3525,6 +3519,12 @@
    "r": false
   },
   {
+   "d": "2026-11-16",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
    "d": "2026-11-17",
    "g": 0.0,
    "c": "PE",
@@ -3556,7 +3556,7 @@
   },
   {
    "d": "2026-11-18",
-   "g": -6.16,
+   "g": -7.06,
    "c": "PE",
    "r": false
   },
@@ -3586,7 +3586,7 @@
   },
   {
    "d": "2026-11-19",
-   "g": 4.65,
+   "g": 4.79,
    "c": "PE",
    "r": false
   },
@@ -3598,7 +3598,7 @@
   },
   {
    "d": "2026-11-20",
-   "g": -17.95,
+   "g": -19.75,
    "c": "PE",
    "r": false
   },
@@ -3682,19 +3682,19 @@
   },
   {
    "d": "2026-11-22",
-   "g": -4.9,
+   "g": -1.44,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-11-22",
-   "g": -2.26,
+   "g": -2.49,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-11-22",
-   "g": -4.64,
+   "g": -5.38,
    "c": "PE",
    "r": false
   },
@@ -3754,7 +3754,7 @@
   },
   {
    "d": "2026-11-23",
-   "g": -35.2,
+   "g": -33.62,
    "c": "PE",
    "r": false
   },
@@ -3772,7 +3772,7 @@
   },
   {
    "d": "2026-11-24",
-   "g": -0.78,
+   "g": 0.0,
    "c": "PE",
    "r": false
   },
@@ -3796,55 +3796,13 @@
   },
   {
    "d": "2026-11-25",
-   "g": -30.58,
+   "g": -25.73,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-11-26",
-   "g": -19.12,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-11-26",
-   "g": 0.0,
-   "c": "D0",
-   "r": false
-  },
-  {
-   "d": "2026-11-26",
-   "g": 0.0,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-11-26",
-   "g": 0.0,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-11-26",
-   "g": 0.0,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-11-26",
-   "g": 0.0,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-11-26",
-   "g": -1.48,
-   "c": "D0",
-   "r": false
-  },
-  {
-   "d": "2026-11-26",
-   "g": 0.0,
+   "g": -16.21,
    "c": "PE",
    "r": false
   },
@@ -3879,6 +3837,48 @@
    "r": false
   },
   {
+   "d": "2026-11-26",
+   "g": -1.8,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-11-26",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-11-26",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-11-26",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-11-26",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-11-26",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-11-26",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
    "d": "2026-11-27",
    "g": 0.0,
    "c": "PE",
@@ -3940,7 +3940,7 @@
   },
   {
    "d": "2026-11-27",
-   "g": -33.67,
+   "g": -42.0,
    "c": "PE",
    "r": false
   },
@@ -4042,7 +4042,7 @@
   },
   {
    "d": "2026-11-29",
-   "g": 0.0,
+   "g": -0.88,
    "c": "PE",
    "r": false
   },
@@ -4072,19 +4072,19 @@
   },
   {
    "d": "2026-12-01",
-   "g": -50.63,
+   "g": -49.41,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-01",
-   "g": -3.71,
+   "g": -5.13,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-01",
-   "g": -8.93,
+   "g": -7.17,
    "c": "PE",
    "r": false
   },
@@ -4102,13 +4102,7 @@
   },
   {
    "d": "2026-12-02",
-   "g": -58.0,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-02",
-   "g": 0.0,
+   "g": -48.8,
    "c": "PE",
    "r": false
   },
@@ -4120,7 +4114,13 @@
   },
   {
    "d": "2026-12-02",
-   "g": -39.3,
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-02",
+   "g": -36.74,
    "c": "PE",
    "r": false
   },
@@ -4138,13 +4138,13 @@
   },
   {
    "d": "2026-12-03",
-   "g": -18.48,
+   "g": -19.93,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-03",
-   "g": -1.46,
+   "g": -2.32,
    "c": "D0",
    "r": false
   },
@@ -4168,13 +4168,13 @@
   },
   {
    "d": "2026-12-04",
-   "g": -7.06,
+   "g": -7.6,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-04",
-   "g": -4.05,
+   "g": -5.08,
    "c": "PE",
    "r": false
   },
@@ -4234,7 +4234,7 @@
   },
   {
    "d": "2026-12-05",
-   "g": -2.0,
+   "g": -3.36,
    "c": "PE",
    "r": false
   },
@@ -4294,7 +4294,7 @@
   },
   {
    "d": "2026-12-06",
-   "g": -2.78,
+   "g": -3.31,
    "c": "PE",
    "r": false
   },
@@ -4318,19 +4318,19 @@
   },
   {
    "d": "2026-12-07",
-   "g": -41.2,
+   "g": -40.8,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-07",
-   "g": -2.86,
+   "g": -4.03,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-08",
-   "g": -9.26,
+   "g": -9.17,
    "c": "PE",
    "r": false
   },
@@ -4354,7 +4354,7 @@
   },
   {
    "d": "2026-12-09",
-   "g": -73.18,
+   "g": -68.59,
    "c": "PE",
    "r": false
   },
@@ -4384,7 +4384,7 @@
   },
   {
    "d": "2026-12-09",
-   "g": -9.95,
+   "g": -10.22,
    "c": "PE",
    "r": false
   },
@@ -4396,77 +4396,89 @@
   },
   {
    "d": "2026-12-09",
-   "g": -0.02,
-   "c": "PE",
-   "r": true
-  },
-  {
-   "d": "2026-12-10",
-   "g": -7.94,
+   "g": 0.0,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-10",
+   "g": -7.55,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-10",
+   "g": -3.68,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-10",
+   "g": -14.72,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-11",
+   "g": -5.29,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-11",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-11",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-11",
+   "g": -51.54,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-11",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-12",
+   "g": -17.44,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-12",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-12",
+   "g": 0.0,
+   "c": "D0",
+   "r": false
+  },
+  {
+   "d": "2026-12-12",
+   "g": 0.0,
+   "c": "PE",
+   "r": false
+  },
+  {
+   "d": "2026-12-12",
    "g": -2.99,
    "c": "PE",
    "r": false
   },
   {
-   "d": "2026-12-10",
-   "g": -15.07,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-11",
-   "g": -5.91,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-11",
-   "g": 0.0,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-11",
-   "g": 0.0,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-11",
-   "g": -31.64,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-11",
-   "g": 0.0,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-12",
-   "g": -18.51,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-12",
-   "g": 0.0,
-   "c": "D0",
-   "r": false
-  },
-  {
-   "d": "2026-12-12",
-   "g": 0.0,
-   "c": "D0",
-   "r": false
-  },
-  {
    "d": "2026-12-12",
    "g": 0.0,
    "c": "PE",
@@ -4474,19 +4486,7 @@
   },
   {
    "d": "2026-12-12",
-   "g": -2.61,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-12",
-   "g": 0.0,
-   "c": "PE",
-   "r": false
-  },
-  {
-   "d": "2026-12-12",
-   "g": -0.26,
+   "g": -4.69,
    "c": "PE",
    "r": false
   },
@@ -4504,19 +4504,19 @@
   },
   {
    "d": "2026-12-12",
-   "g": -69.5,
+   "g": -72.66,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-12",
-   "g": -9.32,
+   "g": -6.27,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-12",
-   "g": -9.01,
+   "g": -9.87,
    "c": "PE",
    "r": false
   },
@@ -4540,7 +4540,7 @@
   },
   {
    "d": "2026-12-13",
-   "g": -1.07,
+   "g": -2.39,
    "c": "PE",
    "r": false
   },
@@ -4570,33 +4570,33 @@
   },
   {
    "d": "2026-12-14",
-   "g": -38.28,
+   "g": -37.51,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-14",
-   "g": -2.69,
+   "g": -3.84,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-15",
-   "g": -15.37,
+   "g": -15.25,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-15",
-   "g": -1.3,
+   "g": -2.22,
    "c": "D0",
    "r": false
   },
   {
    "d": "2026-12-15",
-   "g": -0.1,
+   "g": -1.69,
    "c": "PE",
-   "r": true
+   "r": false
   },
   {
    "d": "2026-12-15",
@@ -4612,13 +4612,13 @@
   },
   {
    "d": "2026-12-15",
-   "g": -8.36,
+   "g": -10.77,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-16",
-   "g": -54.19,
+   "g": -53.58,
    "c": "PE",
    "r": false
   },
@@ -4630,7 +4630,7 @@
   },
   {
    "d": "2026-12-17",
-   "g": -6.35,
+   "g": -6.58,
    "c": "PE",
    "r": false
   },
@@ -4648,13 +4648,13 @@
   },
   {
    "d": "2026-12-17",
-   "g": -16.29,
+   "g": -19.14,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-17",
-   "g": -16.58,
+   "g": -8.35,
    "c": "PE",
    "r": false
   },
@@ -4666,13 +4666,13 @@
   },
   {
    "d": "2026-12-18",
-   "g": -6.78,
+   "g": -7.04,
    "c": "PE",
    "r": false
   },
   {
    "d": "2026-12-18",
-   "g": -1.74,
+   "g": -2.41,
    "c": "PE",
    "r": false
   },
@@ -4732,7 +4732,7 @@
   },
   {
    "d": "2026-12-19",
-   "g": -10.18,
+   "g": -14.91,
    "c": "PE",
    "r": false
   },
@@ -4912,7 +4912,7 @@
   },
   {
    "d": "2026-12-24",
-   "g": -52.14,
+   "g": -54.6,
    "c": "PE",
    "r": false
   },
@@ -5008,7 +5008,7 @@
  "milestone": "M928",
  "spec": "analyses/M928_spec.md Rev 2",
  "masterMd5": "9d43013775f03224b12ac0d00da2d116",
- "closureSha256": "e25945d37cd14827960185e85a010954dfbef62023e6924e36611f51ec2232fe",
- "step2Sha256": "c4855066c74ab867b596a4cf004e3e6f2dd215d3d39ad9558de8543d9b0cf277",
+ "closureSha256": "c34073395c6ec9ab602583fd47ace057022b609357204b6ebfc5e8ebcfb961f6",
+ "step2Sha256": "0f7b3080447288cf68e50f4f6dfd2840ec01f23d571295d9179758276e4407a7",
  "extractorSourceHash": "152b5a5a5d64ef84"
 }

@@ -1,3 +1,4 @@
+// M999: pins re-pinned for the integration-rule switch (data-bound figures, the zero-crossing totals beside throughput / GTC / FCE, the rule-choice sentence; analyses/M999_spec.md); old pins differ only there.
 // M809 (analyses/M809_spec.md Rev 2): Battery health, Cell-Spread section: Result and the authoritative reading stay visible, sensitivity checks sit in one closed disclosure, page text unchanged apart from the disclosure title.
 // M981: pins re-pinned (wording: plainer text, unsupported claims withdrawn (analyses/M981_spec.md)); old pins reproduced from the origin/main build.
 // M957: pins re-pinned (value-consistency wording, fuel table and regeneration line (analyses/M957_spec.md)); old pins reproduced from the origin/main build.
@@ -40,6 +41,6 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   fs.readdirSync('tabtext').filter(x => /^health__.*\.txt$/.test(x)).sort().forEach(x => { const own = []; for (const k of fs.readFileSync('tabtext/' + x, 'utf8').replace(/\s+/g, '').replace('Data&methodsmethods?Methods&Glossary', '')) own.push(k); titleCh.forEach(k => { const i = own.indexOf(k); if (i >= 0) own.splice(i, 1); }); own.forEach(k => ch.push(x + '|' + k)); });
   ch.sort();
   // M908: re-pinned after the 82-drive December batch (data-bound digits and generated status words only; replicated HEAD pin 9b8dd7e2 exactly before re-pinning). M855: re-pinned after the cell-spread weekly view gained the 'How to read it' line, legend wording and x-axis title (diffed against HEAD build text).
-  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === 'e3ee73ad88c836dc13e5fc5e4e66ab372037dbe21c398e49c3891aa61c83acff');
+  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === '2f067e8601640dfdd598be56ff6b77e291be4f55f49529159c0b2fac8876a2be');
   console.log(f ? 'M809 HEALTH STRUCTURE TEST FAILED' : 'M809 HEALTH STRUCTURE TEST PASSED'); process.exit(f ? 1 : 0);
 })();

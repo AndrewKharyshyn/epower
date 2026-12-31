@@ -2,14 +2,8 @@
  "previousPerDrive": {
   "path": "analyses/closure_baselines/perdrive_716drives_recal.csv",
   "sha256": "c34073395c6ec9ab602583fd47ace057022b609357204b6ebfc5e8ebcfb961f6",
-  "nDrives": 716
- },
- "repinnedFrom": {
-  "path": "analyses/closure_baselines/perdrive_716drives.csv",
-  "sha256": "e25945d37cd14827960185e85a010954dfbef62023e6924e36611f51ec2232fe",
   "nDrives": 716,
   "master": "9d43013775f03224b12ac0d00da2d116"
  },
- "repinReason": "integration rule (M999: C1 headline, analyses/M999_director_ruling.json); R0 pin kept as perdrive_716drives.csv",
- "note": "re-pinned once after the acknowledged M376 offset recalibration; identity stays exact (1e-5) for later runs"
+ "specSha256Frozen": "96b1297f047eaaf46314c797b2d32f63626b45cadbb90f20335cc1bb45c3e745"
 }

@@ -105,7 +105,8 @@ Dropped by the owner 2026-12-22: stripping milestone sentences from the Sessions
 
 ### 0.1 At the winter ingestion (the next ingestion; in this order)
 
-0e. [OPEN] Throughput headline switch to C1 (owner chose C1 on 2026-12-24 after M950): spec `analyses/M951_spec.md`, two stages, never with an ingestion. Ingest on R0 until the flip is merged. Self-audit plan numbers from M951 (wording) onward shift by one.
+0e. [CLOSED by M999, 2026-12-31] Throughput headline switch to C1 (owner chose C1 on 2026-12-24 after M950): spec `analyses/M951_spec.md`, two stages, never with an ingestion. Ingest on R0 until the flip is merged. Self-audit plan numbers from M951 (wording) onward shift by one.
+0f. [OPEN] (from M999, Director) The delta report should flag changed booleans, verdict strings and estimate signs: M999 found two such reading changes only by a manual sweep, no gate stopped on them.
 
 0d. [WAITS, from M949] Cell-spread reversal test: run `python tools/m949_spread.py score` once, when the data reach 2027-05-11 (no interim figure at the winter ingestion; `--final` only after Andrii's recorded statement that ingestion has ended). Spec `analyses/M949_spec.md` (section 10 binds the reading), decision `analyses/M949_director_decision.json`. At scoring: `analyses/M949_freeze.json` identical to origin/main; the logger's cell-voltage and current PID definitions and polling unchanged; report the cold 25 C cell share, the supported count and the S1 in-range share. At scoring also report the PID-set class of the reference and spring drives: the cold reference (from 2026-11-01) nearly coincides with class B (from 2026-11-03) (M998).
 0d2. [CLOSED, M998] PID-set class test of the cell-spread step (M577 Rev 2): terminal look 1, not distinguishable from zero (not equivalence); record only (analyses/M998_pidclass_director_decision.json). Later runs are descriptive.

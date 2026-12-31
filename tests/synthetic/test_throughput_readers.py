@@ -20,7 +20,7 @@ ROUTED = ("cohort_arrays.py cohort_distributions.py compute_seasonal.py compute_
           "crossval_gtr.py fuel_recon.py simultaneity_gtr.py speed_split.py tools/m373_point.py").split()
 
 # receives an already-routed master row or frame from its caller
-INHERITS = {"throughput_rule.py": "the rule itself", "recon_engine.py": "takes the master row from the routed loaders", "tools/capacity_tests.py": "capacity_basis passes the routed frame to the exposure table only; eligibility stays r0",
+INHERITS = {"throughput_rule.py": "the rule itself", "tools/throughput_frame.py": "the substitution point (writes the rule block)", "recon_engine.py": "takes the master row from the routed loaders", "tools/capacity_tests.py": "capacity_basis passes the routed frame to the exposure table only; eligibility stays r0",
             "tools/highway_session_gtc.py": "exposure_frame(dm, RATED)", "tools/regime_stratified.py": "exposure_frame(dm)", "tools/exposure_splice.py": "builds from the routed control builds",
             "tools/scenario_refresh.py": "runs the scenario scripts, which stay r0",
             "tools/m375_expected.py": "rows come from the routed sensitivity_gtr cache"}

@@ -544,6 +544,7 @@ jobs:
           python tests/synthetic/test_exposure_readers.py
           python tests/synthetic/test_m404_wording.py
           python tests/synthetic/test_encoding_guard.py
+          python tests/synthetic/test_m999_wording.py
           python tests/synthetic/test_eligibility.py
           python tests/synthetic/test_ambient_provenance.py
           python tests/synthetic/test_v6_prep_parity.py

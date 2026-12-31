@@ -2,9 +2,9 @@
  "milestone": "M936",
  "spec": "analyses/M936_spec.md Rev 2",
  "masterMd5": "9d43013775f03224b12ac0d00da2d116",
- "closureSha256": "e25945d37cd14827960185e85a010954dfbef62023e6924e36611f51ec2232fe",
- "channelMapSha256": "d258353f45365bb78c20fd8d8e57b7a611d021e7920f10a240e8e25dc857e3aa",
- "m928ResultSha256": "f3b5c698f6b5a032bcda5e9824da25f8c67df9c76ea1f2fb4c8b3f2a4c97a3f5",
+ "closureSha256": "c34073395c6ec9ab602583fd47ace057022b609357204b6ebfc5e8ebcfb961f6",
+ "channelMapSha256": "66c682f79b247d496e0fe1ab442fa922ef021741cdde915939ef78725574bc90",
+ "m928ResultSha256": "c43f298079357152dc2c499dcef41a974bfc0cb3aa7a5b8bb3fdc1dca31ba913",
  "extractorSourceHash": "760a79afaf5eb264",
  "partition": {
   "nColdPE": 259,
@@ -20,18 +20,18 @@
  "cells": {
   "A": {
    "n": 69,
-   "nOutside": 9,
+   "nOutside": 8,
    "nDays": 18,
-   "share": 0.13043,
+   "share": 0.11594,
    "support": "ci",
    "ci95": [
-    0.05797,
-    0.23636
+    0.04545,
+    0.21569
    ],
    "descriptives": {
     "n": 69,
-    "nOutsideBeyondResolution": 9,
-    "nOutsideStrict": 9,
+    "nOutsideBeyondResolution": 8,
+    "nOutsideStrict": 8,
     "nDays": 18,
     "firstDay": "2026-09-30",
     "lastDay": "2026-11-16",
@@ -45,8 +45,8 @@
      "q75": 0.972
     },
     "nCadenceMissing": 0,
-    "outsideMedianAbsGapWh": 3.66,
-    "outsideSumAbsGapKWh": 0.0407
+    "outsideMedianAbsGapWh": 4.71,
+    "outsideSumAbsGapKWh": 0.0444
    }
   },
   "B": {
@@ -56,8 +56,8 @@
    "share": 0.15942,
    "support": "ci",
    "ci95": [
-    0.06154,
-    0.30651
+    0.0641,
+    0.30882
    ],
    "descriptives": {
     "n": 69,
@@ -76,24 +76,24 @@
      "q75": 0.971
     },
     "nCadenceMissing": 0,
-    "outsideMedianAbsGapWh": 8.93,
-    "outsideSumAbsGapKWh": 0.1944
+    "outsideMedianAbsGapWh": 7.17,
+    "outsideSumAbsGapKWh": 0.1895
    }
   },
   "C": {
    "n": 121,
-   "nOutside": 36,
+   "nOutside": 37,
    "nDays": 26,
-   "share": 0.29752,
+   "share": 0.30579,
    "support": "ci",
    "ci95": [
-    0.19835,
-    0.41443
+    0.20301,
+    0.42555
    ],
    "descriptives": {
     "n": 121,
-    "nOutsideBeyondResolution": 36,
-    "nOutsideStrict": 38,
+    "nOutsideBeyondResolution": 37,
+    "nOutsideStrict": 37,
     "nDays": 26,
     "firstDay": "2026-12-01",
     "lastDay": "2026-12-28",
@@ -107,24 +107,24 @@
      "q75": 0.978
     },
     "nCadenceMissing": 0,
-    "outsideMedianAbsGapWh": 9.29,
-    "outsideSumAbsGapKWh": 0.6709
+    "outsideMedianAbsGapWh": 9.17,
+    "outsideSumAbsGapKWh": 0.6924
    }
   },
   "AB": {
    "n": 138,
-   "nOutside": 20,
+   "nOutside": 19,
    "nDays": 29,
-   "share": 0.14493,
+   "share": 0.13768,
    "support": "ci",
    "ci95": [
-    0.08382,
-    0.22583
+    0.07643,
+    0.22115
    ],
    "descriptives": {
     "n": 138,
-    "nOutsideBeyondResolution": 20,
-    "nOutsideStrict": 20,
+    "nOutsideBeyondResolution": 19,
+    "nOutsideStrict": 19,
     "nDays": 29,
     "firstDay": "2026-09-30",
     "lastDay": "2026-12-01",
@@ -138,8 +138,8 @@
      "q75": 0.972
     },
     "nCadenceMissing": 0,
-    "outsideMedianAbsGapWh": 4.54,
-    "outsideSumAbsGapKWh": 0.2351
+    "outsideMedianAbsGapWh": 5.38,
+    "outsideSumAbsGapKWh": 0.2338
    }
   }
  },
@@ -178,73 +178,73 @@
    "x": "A",
    "y": "B",
    "raw": {
-    "est": 0.02899,
+    "est": 0.04348,
     "ci95": [
-     -0.11792,
-     0.18841
+     -0.09229,
+     0.20568
     ],
-    "se": 0.07601,
-    "mde": 0.21284,
+    "se": 0.07496,
+    "mde": 0.20989,
     "nDrawsUsed": 4000,
     "estimable": true,
     "nX": 69,
     "nY": 69,
     "daysX": 18,
     "daysY": 11,
-    "shareX": 0.13043,
+    "shareX": 0.11594,
     "shareY": 0.15942
    },
    "standardised": {
     "tripLength": {
-     "est": 0.00451,
+     "est": 0.01758,
      "ci95": [
-      -0.13209,
-      0.18048
+      -0.10912,
+      0.18905
      ],
-     "se": 0.07894,
-     "mde": 0.22103,
+     "se": 0.07704,
+     "mde": 0.21572,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 69,
      "nY": 69,
      "daysX": 18,
      "daysY": 11,
-     "shareX": 0.15809,
+     "shareX": 0.14502,
      "shareY": 0.1626
     },
     "startAmbient": {
-     "est": -0.06195,
+     "est": -0.05485,
      "ci95": [
-      -0.23936,
-      0.1508
+      -0.23109,
+      0.15889
      ],
-     "se": 0.10152,
-     "mde": 0.28427,
+     "se": 0.10132,
+     "mde": 0.28369,
      "nDrawsUsed": 3825,
      "estimable": true,
      "nX": 69,
      "nY": 69,
      "daysX": 18,
      "daysY": 11,
-     "shareX": 0.20965,
+     "shareX": 0.20255,
      "shareY": 0.1477
     },
     "loggerCadence": {
-     "est": 0.03402,
+     "est": 0.05084,
      "ci95": [
-      -0.1147,
-      0.19013
+      -0.08513,
+      0.20077
      ],
-     "se": 0.07628,
-     "mde": 0.21359,
+     "se": 0.07198,
+     "mde": 0.20155,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 69,
      "nY": 69,
      "daysX": 18,
      "daysY": 11,
-     "shareX": 0.13036,
-     "shareY": 0.16437
+     "shareX": 0.11593,
+     "shareY": 0.16678
     }
    },
    "support": "ci"
@@ -254,13 +254,13 @@
    "x": "B",
    "y": "C",
    "raw": {
-    "est": 0.1381,
+    "est": 0.14636,
     "ci95": [
-     -0.0451,
-     0.29327
+     -0.04296,
+     0.30651
     ],
-    "se": 0.08527,
-    "mde": 0.23877,
+    "se": 0.08618,
+    "mde": 0.24131,
     "nDrawsUsed": 4000,
     "estimable": true,
     "nX": 69,
@@ -268,17 +268,17 @@
     "daysX": 11,
     "daysY": 26,
     "shareX": 0.15942,
-    "shareY": 0.29752
+    "shareY": 0.30579
    },
    "standardised": {
     "tripLength": {
-     "est": 0.1065,
+     "est": 0.11569,
      "ci95": [
-      -0.08205,
-      0.25614
+      -0.07491,
+      0.26971
      ],
-     "se": 0.08567,
-     "mde": 0.23989,
+     "se": 0.08597,
+     "mde": 0.24072,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 69,
@@ -286,16 +286,16 @@
      "daysX": 11,
      "daysY": 26,
      "shareX": 0.1626,
-     "shareY": 0.26911
+     "shareY": 0.27829
     },
     "startAmbient": {
-     "est": 0.11651,
+     "est": 0.12295,
      "ci95": [
-      -0.04702,
-      0.27436
+      -0.04195,
+      0.28146
      ],
-     "se": 0.08209,
-     "mde": 0.22985,
+     "se": 0.08242,
+     "mde": 0.23078,
      "nDrawsUsed": 3867,
      "estimable": true,
      "nX": 69,
@@ -303,24 +303,24 @@
      "daysX": 11,
      "daysY": 26,
      "shareX": 0.1477,
-     "shareY": 0.26421
+     "shareY": 0.27065
     },
     "loggerCadence": {
-     "est": 0.13275,
+     "est": 0.13825,
      "ci95": [
-      -0.04428,
-      0.29157
+      -0.0317,
+      0.29801
      ],
-     "se": 0.08528,
-     "mde": 0.23878,
+     "se": 0.08314,
+     "mde": 0.2328,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 69,
      "nY": 121,
      "daysX": 11,
      "daysY": 26,
-     "shareX": 0.16437,
-     "shareY": 0.29712
+     "shareX": 0.16678,
+     "shareY": 0.30503
     }
    },
    "dropSharedDay": {
@@ -328,13 +328,13 @@
      "2026-12-01"
     ],
     "result": {
-     "est": 0.18131,
+     "est": 0.18971,
      "ci95": [
-      0.0389,
-      0.31874
+      0.04703,
+      0.33257
      ],
-     "se": 0.07068,
-     "mde": 0.19791,
+     "se": 0.0716,
+     "mde": 0.20047,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 66,
@@ -342,7 +342,7 @@
      "daysX": 10,
      "daysY": 25,
      "shareX": 0.12121,
-     "shareY": 0.30252
+     "shareY": 0.31092
     }
    },
    "support": "ci"
@@ -352,73 +352,73 @@
    "x": "AB",
    "y": "C",
    "raw": {
-    "est": 0.15259,
+    "est": 0.1681,
     "ci95": [
-     0.01935,
-     0.28522
+     0.03429,
+     0.30576
     ],
-    "se": 0.06693,
-    "mde": 0.1874,
+    "se": 0.06859,
+    "mde": 0.19204,
     "nDrawsUsed": 4000,
     "estimable": true,
     "nX": 138,
     "nY": 121,
     "daysX": 29,
     "daysY": 26,
-    "shareX": 0.14493,
-    "shareY": 0.29752
+    "shareX": 0.13768,
+    "shareY": 0.30579
    },
    "standardised": {
     "tripLength": {
-     "est": 0.11123,
+     "est": 0.12707,
      "ci95": [
-      -0.01606,
-      0.23592
+      0.0036,
+      0.25455
      ],
-     "se": 0.06258,
-     "mde": 0.17523,
+     "se": 0.06372,
+     "mde": 0.17842,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 138,
      "nY": 121,
      "daysX": 29,
      "daysY": 26,
-     "shareX": 0.15788,
-     "shareY": 0.26911
+     "shareX": 0.15122,
+     "shareY": 0.27829
     },
     "startAmbient": {
-     "est": 0.10852,
+     "est": 0.12046,
      "ci95": [
-      -0.0362,
-      0.2392
+      -0.02425,
+      0.25574
      ],
-     "se": 0.06983,
-     "mde": 0.19551,
+     "se": 0.07052,
+     "mde": 0.19746,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 138,
      "nY": 121,
      "daysX": 29,
      "daysY": 26,
-     "shareX": 0.1557,
-     "shareY": 0.26421
+     "shareX": 0.15019,
+     "shareY": 0.27065
     },
     "loggerCadence": {
-     "est": 0.15074,
+     "est": 0.16563,
      "ci95": [
-      0.01948,
-      0.28505
+      0.03423,
+      0.30398
      ],
-     "se": 0.06704,
-     "mde": 0.18772,
+     "se": 0.06796,
+     "mde": 0.1903,
      "nDrawsUsed": 4000,
      "estimable": true,
      "nX": 138,
      "nY": 121,
      "daysX": 29,
      "daysY": 26,
-     "shareX": 0.14638,
-     "shareY": 0.29712
+     "shareX": 0.1394,
+     "shareY": 0.30503
     }
    },
    "support": "ci"
@@ -428,16 +428,16 @@
   "rule": "4",
   "label": "Exploratory and outcome-informed: the cells were fixed after the per-cell outside counts were seen.",
   "sentences": [
-   "No difference between the earlier alias-only and earlier primary files is established (+0.029 [-0.118, 0.188]; smallest separable difference 0.213); not established is not no difference.",
-   "No difference between the later set and the earlier alias-only files is established (+0.138 [-0.045, 0.293]; smallest separable difference 0.239); not established is not no difference."
+   "No difference between the earlier alias-only and earlier primary files is established (+0.043 [-0.092, 0.206]; smallest separable difference 0.210); not established is not no difference.",
+   "No difference between the later set and the earlier alias-only files is established (+0.146 [-0.043, 0.307]; smallest separable difference 0.241); not established is not no difference."
   ],
   "ladderParts": [
    "no contrast is supported at this support; \"not established\" is not \"no difference\""
   ],
   "robustnessNotes": [],
   "minimumDetectableDifference": {
-   "K1": 0.21284,
-   "K2": 0.23877
+   "K1": 0.20989,
+   "K2": 0.24131
   },
   "mdeDefinition": "2.8 x bootstrap standard error (normal approximation, 80 % power, two-sided 5 %)",
   "notEstablishedIsNotNoDifference": true

@@ -28,7 +28,10 @@ except AssertionError:
     pass
 
 # (2/3) live block vs an independent per-file loop
-live = pd.read_csv("ah_throughput.csv", low_memory=False)
+side = "throughput_c1.csv" if H.EF.TR.rule_from_env() == H.EF.TR.C1 else "ah_throughput.csv"   # M999: the Ah ledger of the active integration rule
+live = pd.read_csv(side, low_memory=False, encoding="utf-8")
+if "date" not in live.columns:
+    live = live.merge(pd.read_csv("drive_master.csv", low_memory=False, encoding="utf-8")[["file", "date"]], on="file")
 tot = {}
 for _, r in live.iterrows():
     if pd.notna(r["ah_throughput"]):

@@ -563,6 +563,12 @@ for _mode in ("all", "warm", "shoulder"):
     ok("A2 REQUIRED M421 %s: the generator-closure note states that physical validation needs an independent electrical reference and that Path A/B agreement and the dual bracket are model consistency" % _mode,
        "Physical validation of the generator split would need an independent electrical reference" in _fu and "the logged channels cannot provide one" in _fu
        and "Agreement between Path A and Path B and the dual bracket are model consistency, not physical validation" in _fu)
+# M999 (Director): the integration-rule shift sentence equals the R0 row and never renders as a signed-zero range
+_r0row = next((r for r in (A.get("integrationScenarios") or {}).get("scenarios", []) if r["id"] == "R0"), None)
+if _r0row:
+    _all999 = " ".join(T.values())
+    ok("A2 M999 integration-rule shift: the sentence states the R0 row and no '0 to -0' renders",
+       "about 0 to -0 %" not in _all999 and ("is about %.1f %% lower under the zero-crossing split (R0)" % (100 * (1 - _r0row["ratioToBaseline"]))) in _all999)
 # M420 (analyses/M420_spec.md Rev 1, Director ruling analyses/M420_director_ruling_2026-10-12.md): integration-choice scenarios beside the energy Monte Carlo; additive and reporting-only; the baseline reproduces the master, D1 reproduces
 # offsetGrossSensitivity, the drive set is the Monte Carlo set, no row is pooled, and the rendered panel equals the payload
 _is = A.get("integrationScenarios")
@@ -572,8 +578,8 @@ ok("M420 integrationScenarios present with its artifact stamp, baseline / D1 / d
 if _is:
     _bl, _mc = _is["baseline"], _is["monteCarlo"]
     ok("M420 baseline total equals the Monte Carlo nominal and the master sum; the scenario rows keep the pre-registered family order and inMonteCarlo flags",
-       abs(_bl["grossThroughputKwh"] - _mc["nominalKwh"]) < 0.01 and [r["id"] for r in _is["scenarios"]] == ["A0", "A1", "A2", "A3", "B1", "B2", "C1", "C2", "C3", "C4", "C5", "D1", "D2", "D3"]
-       and [r["inMonteCarlo"] for r in _is["scenarios"]] == [True, True, True, False, False, False, False, "partial", "partial", "partial", "partial", True, True, True])
+       abs(_bl["grossThroughputKwh"] - _mc["nominalKwh"]) < 0.01 and [r["id"] for r in _is["scenarios"]] == ["A0", "A1", "A2", "A3", "B1", "B2", "C1", "C2", "C3", "C4", "C5", "D1", "D2", "D3", "R0"]   # M999: R0 is a named row beside the C1 baseline
+       and [r["inMonteCarlo"] for r in _is["scenarios"]] == [True, True, True, False, False, False, False, "partial", "partial", "partial", "partial", True, True, True, False])
     _rows = {r["id"]: r for r in _is["scenarios"]}
     for _mode in ("all", "warm", "shoulder"):
         _t = T.get("conclusions__" + _mode, "")
@@ -941,7 +947,7 @@ ok("A2 REQUIRED M373 the section-4a sentence in the simultaneity paragraph is qu
 ok("A2 REQUIRED M373 wording fixes: buffer sentence (urban larger charge-and-drive, highway larger battery-discharge: TRUE in the payload), thin 120+ bin not higher than 90-120 (TRUE), sensitivity title and previous-table disclosure, logged standstill draw, drive-type chart n labelled as a different set",
    _simu["urban"]["chargesAndDrives"] > _simu["highway"]["chargesAndDrives"] and _simu["highway"]["genPlusBattDischarge"] > _simu["urban"]["genPlusBattDischarge"] and _ss["120+"]["fGen"] <= _ss["90-120"]["fGen"]
    and all(x in _all3 for x in ("has the larger charge-and-drive share and the highway row (%d drives) the larger battery-discharge share; this state mix is consistent with, but does not test, a power-buffer role" % _simu["highway"]["nDrives"],
-                                "is not higher than 90\u2013120", "Sensitivity \u2014 single-axis perturbations", "on every single axis (point values). The previous table (M279 basis) had %d of %d axes at or above 0.5" % (_rb3["sensitivity"]["previousBlock"]["nAxesFgenAtOrAbove0p5"], _rb3["sensitivity"]["previousBlock"]["nAxes"]),
+                                "is not higher than 90\u2013120", "Sensitivity \u2014 single-axis perturbations", "on every single axis (model-derived point values). The previous table (M279 basis) had %d of %d axes at or above 0.5" % (_rb3["sensitivity"]["previousBlock"]["nAxesFgenAtOrAbove0p5"], _rb3["sensitivity"]["previousBlock"]["nAxes"]),
                                 "the logged key-on standstill draw", "the drive-type chart above counts every headline drive")))
 _fg3 = [r["fgen"] for r in _G3["sensitivity"]]
 _pb3 = _rb3["sensitivity"]["previousBlock"]
@@ -952,8 +958,8 @@ if max(_fg3) < 0.5:
        _pb3["nAxesFgenAtOrAbove0p5"] == 3
        and "the margin of the highest axis to 0.5 here (%.3f) %s that drift (%s)" % (_mg3, _rel3, _pb3["combinedDriftMaxAbsFgen_R_minus_published"]) in _all3)
 else:        # M466 (Director wording): the refreshed table has axes at or above 0.5; the rendered sentence states the script-counted number and the crossing wording
-    ok("A2 REQUIRED M466 sensitivity table with axes at or above 0.5: the rendered sentence states the payload count and 'crossed 0.5 within an interval that already contained 0.5; side of 0.5 not established'",
-       "the refreshed table has %d of %d axes at or above 0.5 (highest %.2f): the point estimate crossed 0.5 within an interval that already contained 0.5; side of 0.5 not established" % (sum(1 for x in _fg3 if x >= 0.5), len(_fg3), max(_fg3)) in _all3)
+    ok("A2 REQUIRED M466 sensitivity table with axes at or above 0.5: the rendered sentence states the payload count and 'the range includes 0.5, side not established' (M999)",
+       "the refreshed table has %d of %d axes at or above 0.5 (highest %.3f); the range includes 0.5, side not established" % (sum(1 for x in _fg3 if x >= 0.5), len(_fg3), max(_fg3)) in _all3)
 _l4, _l5 = _G3["limitations"][4], _G3["limitations"][5]
 ok("A2 REQUIRED M373 limitations[4] and [5]: recomputed-on-the-live-corpus wording present, crossval no longer called 'current', most urban engine-on time is charge-and-drive or fully banked (TRUE)",
    "recomputed on the live corpus at ingestion on raw/ = sha256-verified originals (M366) as descriptive point values with no interval" in _l4 and "the M265 fix did not change them" in _l4
@@ -1172,7 +1178,7 @@ def _keep(v, d, thr):   # M368 (R2): mirror of fmtKeep in xtrail_summary.jsx - f
 _z = (A.get("generatorTractionRecon") or {}).get("gtrClosure") or {}
 _fa = T.get("fuel__all", "").replace("  ", " ")
 ok("A2 REQUIRED M336 closure block wording (consistent within the dual bracket; not closed; CI straddles 0.5; residual; provenance)",
-   all(x in _fa for x in ["consistent within the dual bracket, but not closed under the pre-registered", "straddles 0.5", "Battery → traction is a model residual", "raw/ = sha256-verified originals (M366)", "bounding cases, not calibrated intervals"]))
+   all(x in _fa for x in ["consistent within the dual bracket, but not closed when the", "Pre-registered verdict, zero-crossing split (R0)", "straddles 0.5", "Battery → traction is a model residual", "raw/ = sha256-verified originals (M366)", "bounding cases, not calibrated intervals"]))
 ok("A2 REQUIRED M336 closure block numbers equal the payload",
    bool(_z) and f"{_keep(_z['fGen']['est'], 2, 0.5)} ({_keep(_z['fGen']['ci95'][0], 2, 0.5)} to {_keep(_z['fGen']['ci95'][1], 2, 0.5)})" in _fa and f"{_z['scope']['nDrives']} of {_z['scope']['nCanonical']} drives" in _fa)
 # M337: Fuel analytics v1 wording and payload-bound numbers (Fuel All dump)
