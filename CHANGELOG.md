@@ -4,7 +4,7 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
-## M1001 (2026-12-31): M998 independent audit, work package 1: cloud guards, month texts, driven days, resistance verdict
+## M1003 (2026-12-31): M998 independent audit, work package 1: cloud guards, month texts, driven days, resistance verdict
 
 **Rationale.** Independent audit of M998 (assessment in docs/m998_audit_plan.md): fix the items that need no new analysis, and apply the owner decision of 2026-12-31 that an OBD log is always a real drive.
 
@@ -13,6 +13,12 @@ analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27a
 **Dashboard.** Typed month lists and window names are derived from the data; the empty-day strip marks OBD-driven days the export has no rows for (2026-11-20, 5.6 km) and days outside the export span; the official-comparison resistance row reads "Direction unresolved" (slope 1.368 mOhm/month, 95 % CI [0.078, 2.87], 3 of 7 cadence specifications span zero; no fade rate claimed), was "null"; the cold cohort states its urban share by distance beside the share by drives; the cloud total shows the unrounded sum. A test checks STATE.md against the files; new wording rules block the old texts.
 
 **Gates.** No master, raw file or ML column changed; drive_master.csv MD5 9d43013775f03224b12ac0d00da2d116 before and after. Payload changes are spliced blocks only (officialDisclosureCorrelation notes and row, allYearModel notes, cloudMonthlyCoverage, parkedTimeBudget label, changePoints reading, cohortMeta). Director wording review: revise, applied in full. No new headline figure, no method change, no blind audit, no article figure.
+
+## M1001 (2026-12-31): CI runs in more, balanced streams
+
+**Why.** Owner request: a run took 18-22 minutes. It lasted as long as its slowest job: the dashboard tests were one job, and the three Python shards were split by line number and uneven.
+
+**Change.** `tools/ci_shard.py` splits a test list into streams of about equal duration from the measured seconds in `tools/ci_weights.json` (longest first; list order kept inside a stream; a new test needs no weight). Python tests: 5 streams (was 3). Dashboard tests: 3 streams (was 1), now a `JSLIST` block that `tools/ci_local.py` reads. The release check and the aggregating `release-gate` job are unchanged; every listed test still runs exactly once (`tests/synthetic/test_m1001_ci_shard.py`). No pipeline, payload or dashboard change.
 
 ## M1000 (2026-12-31): Average net battery power by charge level and speed is shown (Charts tab)
 
