@@ -1013,6 +1013,18 @@ RULES.append(Rule("M980-lower-p", "phrase", "M980: lower ceiling rested on a dri
 RULES.append(Rule("M980-lower-p-item", "phrase", "M980: lower ceiling rested on a drive-level p; not resolved by day and by highway interval", phrase="the ceiling is lower than the baseline, not higher (unadjusted p"))
 RULES.append(Rule("M980-nonsig-reset", "phrase", "M980: an unresolved result, no test against zero", phrase="a non-significant result does not prove a reset mechanism"))
 RULES.append(Rule("M980-nonsig-window", "phrase", "M980: an unresolved result, no test against zero", phrase="A non-significant later window does not prove a reset"))
+# M998 independent audit (2026-12-31): typed month lists and over-strong statements that went stale
+RULES.append(Rule('M998A-onemonth', "phrase", 'M998 audit: month support is bound to the build', phrase='rests on one observed month'))
+RULES.append(Rule('M998A-junnov', "phrase", 'M998 audit: the all-year profile months are derived', phrase='Jun-Nov 2026 profile; winter months are not observed'))
+RULES.append(Rule('M998A-junnov2', "phrase", 'M998 audit: the cold-floor sentence is derived', phrase='what the Jun to Nov profile shows'))
+RULES.append(Rule('M998A-octnov', "phrase", 'M998 audit: October is a shoulder month', phrase='Oct / Nov profile for the cold season'))
+RULES.append(Rule('M998A-maynov', "phrase", 'M998 audit: the parked window is bound to its block', phrase='one May-to-November window'))
+RULES.append(Rule('M998A-failure', "phrase", 'M998 audit: an empty cloud day can be a driven day (owner 2026-12-31)', phrase='normally a day the car stood still. It is not a data failure'))
+
+RULES.append(Rule('M998A-junnov3', "phrase", 'M998 audit: typed month list', phrase='(Jun-Nov profile, winter not observed)'))
+RULES.append(Rule('M998A-nullhalf', "phrase", 'M998 audit: the resistance direction is unresolved, not null', phrase='the missing half of a null result'))
+RULES.append(Rule('M998A-mtrend', "phrase", 'M998 audit: a proxy trend is estimated, never measured', phrase='Measured trend is a null result'))
+
 # M981 (analyses/M981_spec.md Rev 1): replaced and withdrawn wording
 RULES.append(Rule("M981-A1", "phrase", 'M981: plainer sentence (Director wording review)', phrase='view was previously a hand-maintained block in summary_config.json with no documented basis, authored on an early corpus and never regenerated — it was wrong by −16% to +94% against the'))
 RULES.append(Rule("M981-A2", "phrase", 'M981: plainer sentence (Director wording review)', phrase='— a basis M21 retired everywhere else — and its figures had the urban/highway relationship inverted. It is now pipeline-computed on drive_type, consistent with every other conditioned view in this dashboard.'))

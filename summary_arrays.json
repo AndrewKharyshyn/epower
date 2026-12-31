@@ -18843,7 +18843,7 @@
    "expectedLifeYr": 14,
    "expectedLifeKm": 190000,
    "noWarrantyImplication": true,
-   "note": "Capacity fade / power fade / internal-resistance increase are all defined AT the 14yr / 190,000km condition, not as a linear rate; this study's officialDisclosureCorrelation.resistance.trendContext uses a linear-in-throughput approximation only to sanity-check whether the estimated M25 proxy null result is consistent with the disclosed life-point figure at the CURRENT mileage, not to restate the disclosure as a rate."
+   "note": "Capacity fade / power fade / internal-resistance increase are all defined AT the 14yr / 190,000km condition, not as a linear rate; this study's officialDisclosureCorrelation.resistance.trendContext uses a linear-in-throughput approximation only to sanity-check whether the estimated M25 proxy trend is consistent with the disclosed life-point figure at the CURRENT mileage, not to restate the disclosure as a rate."
   },
   "supplier": {
    "_provenance": "M79 (2026-07-31). Vehicle Energy Japan (VE-J) news release, 2023-09-19 -- 2023 Nissan Global Supplier Award, Global Innovation Award, for battery cells/modules supplying the Nissan X-Trail e-POWER system.",
@@ -18897,13 +18897,13 @@
    "ourVsagPerCellMohm": 1.37,
    "ourVregPerCellMohm": 1.43,
    "comparable": false,
-   "note": "NOT a like-for-like comparison. The official figure is the sheet's \"internal resistance under SOC 80% of new battery condition\"; the sheet states no test protocol, pulse length or temperature for it. our vsag_R / vreg_R are instantaneous, load-excited in-drive proxies (ohmic + fast polarization only) at ~64% SoC on a warm pack -- a different resistance definition, not a degraded-vs-new state. The ratio between the two levels must NEVER be read as a state-of-health percentage. The closest contrast is a relative change, assuming the in-drive proxy scales with the sheet figure (unverified); see powerFade / fadeModes.power for the estimated TREND, a null result reported separately below.",
+   "note": "NOT a like-for-like comparison. The official figure is the sheet's \"internal resistance under SOC 80% of new battery condition\"; the sheet states no test protocol, pulse length or temperature for it. our vsag_R / vreg_R are instantaneous, load-excited in-drive proxies (ohmic + fast polarization only) at ~64% SoC on a warm pack -- a different resistance definition, not a degraded-vs-new state. The ratio between the two levels must NEVER be read as a state-of-health percentage. The closest contrast is a relative change, assuming the in-drive proxy scales with the sheet figure (unverified); see powerFade / fadeModes.power for the estimated TREND, reported separately below.",
    "trendContext": {
     "kmFractionOfOfficialLifePct": 26.4,
     "expectedIncreasePctSoFar": 19.8,
     "detectionFloorPctSoFar": 29.2,
     "withinDetectionFloor": true,
-    "note": "Linear-in-throughput approximation ONLY, for sanity-checking the null result -- not a fitted degradation law. At the current mileage fraction of the official 190,000 km life point (26.4%), the disclosed lifetime IR rise implies an expected-so-far increase (~19.8%) at or below this window's own CI half-width (±29.2% over 2.39yr) -- i.e. the M25 interval does not exclude the official trajectory at this mileage (a consistency check, not a validation)."
+    "note": "Linear-in-throughput approximation ONLY, for sanity-checking the trend estimate (direction unresolved) -- not a fitted degradation law. At the current mileage fraction of the official 190,000 km life point (26.4%), the disclosed lifetime IR rise implies an expected-so-far increase (~19.8%) at or below this window's own CI half-width (±29.2% over 2.39yr) -- i.e. the M25 interval does not exclude the official trajectory at this mileage (a consistency check, not a validation)."
    }
   },
   "capacityFadeAnchor": {
@@ -18982,14 +18982,14 @@
     "official": "210.0 mΩ pack (2.19 mΩ/cell est.)",
     "ours": "136.8 mΩ pack (1.43 mΩ/cell est.)",
     "verdict": "not_comparable",
-    "note": "NOT a like-for-like comparison. The official figure is the sheet's \"internal resistance under SOC 80% of new battery condition\"; the sheet states no test protocol, pulse length or temperature for it. our vsag_R / vreg_R are instantaneous, load-excited in-drive proxies (ohmic + fast polarization only) at ~64% SoC on a warm pack -- a different resistance definition, not a degraded-vs-new state. The ratio between the two levels must NEVER be read as a state-of-health percentage. The closest contrast is a relative change, assuming the in-drive proxy scales with the sheet figure (unverified); see powerFade / fadeModes.power for the estimated TREND, a null result reported separately below."
+    "note": "NOT a like-for-like comparison. The official figure is the sheet's \"internal resistance under SOC 80% of new battery condition\"; the sheet states no test protocol, pulse length or temperature for it. our vsag_R / vreg_R are instantaneous, load-excited in-drive proxies (ohmic + fast polarization only) at ~64% SoC on a warm pack -- a different resistance definition, not a degraded-vs-new state. The ratio between the two levels must NEVER be read as a state-of-health percentage. The closest contrast is a relative change, assuming the in-drive proxy scales with the sheet figure (unverified); see powerFade / fadeModes.power for the estimated TREND, reported separately below."
    },
    {
     "parameter": "Power fade / IR increase",
     "official": "25.8% power / +75.0% IR @ 190,000 km",
-    "ours": "slope 1.368 mΩ/mo, 95% CI [0.078, 2.87], null",
-    "verdict": "consistent_null",
-    "note": "Linear-in-throughput approximation ONLY, for sanity-checking the null result -- not a fitted degradation law. At the current mileage fraction of the official 190,000 km life point (26.4%), the disclosed lifetime IR rise implies an expected-so-far increase (~19.8%) at or below this window's own CI half-width (±29.2% over 2.39yr) -- i.e. the M25 interval does not exclude the official trajectory at this mileage (a consistency check, not a validation)."
+    "ours": "slope 1.368 mΩ/mo, 95% CI [0.078, 2.87], excludes zero on the published specification; 3 of 7 cadence specifications span zero; direction unresolved",
+    "verdict": "direction_unresolved",
+    "note": "Linear-in-throughput approximation ONLY, for sanity-checking the trend estimate (direction unresolved) -- not a fitted degradation law. At the current mileage fraction of the official 190,000 km life point (26.4%), the disclosed lifetime IR rise implies an expected-so-far increase (~19.8%) at or below this window's own CI half-width (±29.2% over 2.39yr) -- i.e. the M25 interval does not exclude the official trajectory at this mileage (a consistency check, not a validation)."
    },
    {
     "parameter": "Round-trip efficiency",
@@ -105086,15 +105086,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T03:47:56.094088+00:00",
+   "generatedAt": "2026-12-31T09:28:26.939911+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M852: computed by tools/allyear_mix.py, allyear_exposure.py, allyear_stage0.py from the master; rolling: rerun after every ingestion",
-   "computedAt": "2026-12-31T03:47:56.094088+00:00",
-   "includedInReleaseAt": "2026-12-31T03:47:56.094088+00:00",
+   "computedAt": "2026-12-31T09:28:26.939911+00:00",
+   "includedInReleaseAt": "2026-12-31T09:28:26.939911+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -105871,19 +105871,19 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T02:54:44.105966+00:00",
+   "generatedAt": "2026-12-31T09:33:55.064360+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-31T02:54:44.105966+00:00",
+   "includedInReleaseAt": "2026-12-31T09:33:55.064360+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-31T02:54:44.105966+00:00",
+   "computedAt": "2026-12-31T09:33:55.064360+00:00",
    "computationStatusNote": "M676: derived by tools/changepoints.py from drive_master.csv and four existing sidecars (spec analyses/M675_spec.md Rev 1.1); exploratory"
   },
   "channelDependency": {
@@ -106163,15 +106163,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T03:16:33.896778+00:00",
+   "generatedAt": "2026-12-31T09:28:23.758054+00:00",
    "pipelineVersion": 6,
    "computationStatus": "computed",
    "computationStatusNote": "M776: copied by tools/cloud_monthly_payload.py from the registered monthly cloud-movement result (auxiliary; spec analyses/M776_spec.md Rev 2)",
-   "includedInReleaseAt": "2026-12-31T03:16:33.896778+00:00",
-   "computedAt": "2026-12-30T22:59:08+00:00",
+   "includedInReleaseAt": "2026-12-31T09:28:23.758054+00:00",
+   "computedAt": "2026-12-31T09:28:23.758054+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M999"
+    "milestone": "M513"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "stampLineage": [
@@ -106304,13 +106304,17 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-30T02:46:01.857780+00:00",
      "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "generatedAt": "2026-12-31T09:28:23.758054+00:00"
+     },
+     "supersededAtMilestone": "M513",
+     "supersededAt": "2026-12-31T09:34:04.461153+00:00",
+     "reason": "legacy stamp metadata (M294 raw-manifest backfill, M284 whole-config hash, fields cloned from another block) replaced by stamp metadata re-derived from declared dependencies"
     }
    ],
-   "inputBasis": {
-    "nDrives": 948,
-    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
-    "source": "stamping pass: meta.totalDrives, corpusHash"
-   },
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
@@ -106326,6 +106330,11 @@
      "analyses/M930a_cloud_monthly/M776_cloud_monthly.json": "7afb85fe96ec8ffe8a8cfdb89a7c4986",
      "analyses/M930a_cloud_monthly/M739_unlogged_exposure.json": "56ce69bcf6d824b84488093e78877155"
     }
+   },
+   "inputBasis": {
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
    }
   },
   "cloudSignalLookup": {
@@ -110411,19 +110420,19 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T02:45:20.499230+00:00",
+   "generatedAt": "2026-12-31T09:29:03.679120+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-31T02:45:20.499230+00:00",
+   "includedInReleaseAt": "2026-12-31T09:29:03.679120+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-31T02:45:20.499230+00:00",
+   "computedAt": "2026-12-31T09:29:03.679120+00:00",
    "computationStatusNote": "M687: derived by tools/parked_time_budget.py from drive_master.csv, seasonal_drive_master.csv, cached end-of-drive pack temperatures, seasonalFits.Q3 and exposureVector (spec analyses/M686_spec.md Rev 1.1); modelled, exploratory"
   },
   "pidEpoch": {
@@ -114778,11 +114787,13 @@
    "stressLabel": "generic-weight stress index (not fitted to this pack); 1.00 = all drive time at weight 1; no years, no parked hours",
    "energyDisclosure": "Descriptive recomposition of the logged months, not a season or temperature model. Mean speed and short-trip share predict energy per km out of sample but cannot be composed from the calendar; month, ambient, soak and tyre pressure gave no out-of-sample gain (association only). Whether a day has a drive tracks the logger setting.",
    "notArticleFigure": "Not an article figure.",
-   "profileNote": "Jun-Nov 2026 profile; winter months are not observed, so the stress index and the hours below 10 C are shown as ranges, never as headline points"
+   "profileNote": "Profile of the supported months (June, July, August, September, October, November and December 2026); of the cold season, January, February and March are not observed or below the support floor, so the stress index and the hours below 10 C are shown as ranges, never as headline points",
+   "coldFloorNote": "Cold-season months with enough data: November and December. The cold part reflects these months only and may understate a full cold season.",
+   "coldSupportNote": "the cold season is five of twelve months and rests on 2 supported months (November and December)"
   },
   "disclosures": [
    "2026 only: every month is one year of one vehicle and one driver; the all-year figure is not a typical or representative year",
-   "intervals describe sampling variability inside the observed months and exclude the gap; the bracket is not a bound on the unobserved months, which inherit the observed routes (Oct / Nov profile for the cold season)",
+   "intervals describe sampling variability inside the observed months and exclude the gap; the bracket is not a bound on the unobserved months, which inherit the observed routes (the observed cold-season months stand for the unobserved ones)",
    "S1 (real-km weights) is shown beside the composition point: method disagreement, not a measure of accuracy",
    "stage 0 reuses the same days for selection and estimation; inclusion = chosen in k of 5 outer folds; the Y1b and Y4 mean-speed and stationary-share exclusions were made after the first run; the Y1a factor tracks the logger setting (logging, not driving); the era factor is tested last at half the family alpha",
    "gross throughput per km and FCE per km are proportional on this master, so Y2 and Y3 are one piece of evidence, not two; model fits are km-weighted while the skill metric is unweighted",
@@ -115615,7 +115626,9 @@
     "annualKm": 22787.20601152074,
     "note": "adds registered cloud movement outside the OBD logs (M776 snapshot); energy, FCE and hours of that movement are not estimated"
    },
-   "profileNote": "Jun-Nov 2026 profile; winter months are not observed, so the stress index and the hours below 10 C are shown as ranges, never as headline points"
+   "profileNote": "Profile of the supported months (June, July, August, September, October, November and December 2026); of the cold season, January, February and March are not observed or below the support floor, so the stress index and the hours below 10 C are shown as ranges, never as headline points",
+   "coldFloorNote": "Cold-season months with enough data: November and December. The cold part reflects these months only and may understate a full cold season.",
+   "coldSupportNote": "the cold season is five of twelve months and rests on 2 supported months (November and December)"
   },
   "stage0": {
    "provenance": {
@@ -184805,7 +184818,7 @@
    }
   },
   "reading": [
-   "A location is a statistical break in a per-drive summary, not a cause; season, route mix, load, logger configuration and the software update move together (one vehicle, one May-to-November window).",
+   "A location is a statistical break in a per-drive summary, not a cause; season, route mix, load, logger configuration and the software update move together (one vehicle, one study window).",
    "Location intervals are conditional on the selected K and approximate; slow drift versus step is not identifiable here (linear-trend BIC is shown beside).",
    "X3 is cap_ah_est = 2.1 kWh / median pack voltage in the master (corrected labelling, M678): a voltage proxy and not a capacity, so its breaks are shifts in the median pack voltage (SOC-level driven); X1 and X4 are estimated / model-derived. X5 is a logger quantity.",
    "poorlyLocalised, within7dShare, the +-7 d leg of weaklySupported and the reference comparison all come from the same uncalibrated draws and are lower bounds on location uncertainty.",
@@ -184825,7 +184838,7 @@
   "validity": {
    "V2_V3_V4": true
   },
-  "primarySha256": "d7d88de999e2692c18ba6157156b38ee54866d2cfed4204e68d0add78b1bd833",
+  "primarySha256": "8e7ba99bd6d4b8643f6bd9726dccdf0f4107ff16829a70ab022df017153a7252",
   "referenceComparison": {
    "referenceDates": [
     {
@@ -189240,6 +189253,16 @@
     "to": "2026-12-26",
     "hours": 45.5
    }
+  ],
+  "cloudGapDatesWithObd": [
+   {
+    "date": "2026-11-20",
+    "obdKm": 5.6
+   }
+  ],
+  "exportSpan": [
+   "2026-05-10",
+   "2026-12-27"
   ],
   "obdWindows": {
    "rawFiles": 950,
@@ -198005,6 +198028,13 @@
   "all": {
    "n": 948,
    "km": 12896.34,
+   "routeMixKm": {
+    "highway": 25,
+    "mixed": 8,
+    "mixed_highway": 34,
+    "unknown": 0,
+    "urban": 34
+   },
    "dateFrom": "2026-05-11",
    "dateTo": "2026-12-28",
    "routeMix": {
@@ -198022,6 +198052,13 @@
   "warm": {
    "n": 423,
    "km": 8279.4,
+   "routeMixKm": {
+    "highway": 31,
+    "mixed": 8,
+    "mixed_highway": 35,
+    "unknown": 0,
+    "urban": 26
+   },
    "dateFrom": "2026-05-11",
    "dateTo": "2026-10-10",
    "routeMix": {
@@ -198039,6 +198076,13 @@
   "shoulder": {
    "n": 225,
    "km": 2464.54,
+   "routeMixKm": {
+    "highway": 11,
+    "mixed": 10,
+    "mixed_highway": 32,
+    "unknown": 0,
+    "urban": 47
+   },
    "dateFrom": "2026-05-12",
    "dateTo": "2026-12-23",
    "routeMix": {
@@ -198056,6 +198100,12 @@
   "cold": {
    "n": 300,
    "km": 2152.4,
+   "routeMixKm": {
+    "highway": 20,
+    "mixed": 3,
+    "mixed_highway": 30,
+    "urban": 47
+   },
    "dateFrom": "2026-09-30",
    "dateTo": "2026-12-28",
    "routeMix": {
@@ -384886,7 +384936,7 @@
   "caveat": "Descriptive occupancy of app-logged engine speed around a quoted manufacturer point; no agreement with the manufacturer is inferred; strata are not compared."
  },
  "parkedTimeBudget": {
-  "label": "modelled time at pack temperature including parked hours (modelled; estimated, never measured; one May-to-November window)",
+  "label": "modelled time at pack temperature including parked hours (modelled; estimated, never measured; one window, May to December 2026)",
   "spec": "analyses/M686_spec.md",
   "status": "exploratory",
   "assumptions": {
@@ -386253,7 +386303,7 @@
    "parked hours are MODELLED from the cool-down relaxation (seasonal quantity Q3) and the driver-recorded ambient at the two bounding drives; they are not measured and are checked only against the held-out pack temperature at the next key-on",
    "the uncertainty is the stated grid of assumptions (min and max with their cells), not a confidence interval; a statement such as 'below 10 deg C for x hours' is allowed only with its bracket",
    "the ambient is read at drive times (daytime) and the dashboard sensor heat-soaks at key-on, so the ambient reference is likely biased warm against the 24 h mean and the cold parked hours are likely understated",
-   "an hours-by-temperature budget of one May-to-November window; not lifetime exposure, not annualised, not an ageing estimate",
+   "an hours-by-temperature budget of one window, May to December 2026; not lifetime exposure, not annualised, not an ageing estimate",
    "no charging occurs while parked; the cold and hot parked hours use the same temperature thresholds as the S1 and S2 screens of the exposure block",
    "the block does not feed or compare with the Arrhenius index (Q4) or the monthly temperature table",
    "at the gap-class ends the model does not beat the better of persistence and full relaxation for: 12 to <36 h, 36 h or longer; the parked hours of those classes (70% of the parked hours) rest on the weakest part of the model"
@@ -386277,7 +386327,7 @@
   },
   "provenance": {
    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
-   "scriptSha256": "92cf6582ba6d45278cc5811ec7f498909090fe856d1a33886e951ee9baaf3a39",
+   "scriptSha256": "f1ceb591a7b26ea95034c4b91ea52d1c1369e0fc50f51974e61d2452fdf6f7a9",
    "seed": 42,
    "nPermutations": 1000,
    "nDrives": 948
@@ -690029,7 +690079,7 @@
    },
    "corpusMd5": "9d43013775f03224b12ac0d00da2d116",
    "seasonalMasterMd5": "8ce983a8af85e9b3c4eb483156dbde7c",
-   "generatedAt": "2026-12-31T00:14:04.652038+00:00",
+   "generatedAt": "2026-12-31T09:28:22.160365+00:00",
    "phase": "0B_seed+1_master+2_raw+wire14",
    "provenance": "Phase-0 corrected-aggregation seed. Reproduces the three defect fixes (energy-intensity ratio-of-sums; starts/100km resolution; histogram conservation) as cohort-native scalars. Native chart CONTRACTS (cycleByType/regenByZone/speedDist/... per cohort) populate in Phase 1/2. cold=null (empty cohort), never zero.",
    "nativeEquivalence": {

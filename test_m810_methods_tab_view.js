@@ -1,3 +1,4 @@
+// M1003: pins re-pinned for the M998 audit wording changes (derived month texts, driven days, resistance verdict, cold distance share); old pins reproduced from the origin/main build.
 // M1000: pins re-pinned for the new charge-level by speed maps on the Charts tab (analyses/M1000_spec.md).
 // M999: pins re-pinned for the integration-rule switch (data-bound figures and derived sentences, the zero-crossing totals beside throughput / GTC / FCE; analyses/M999_spec.md).
 // M993: records-tab pins re-pinned (new section: window use across linked drives).
@@ -48,20 +49,20 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "3629833097274f4776835c2a26966125bf74aea636cc0fbcf8eca6f1c34435af",
- "warm": "54495c37795d5fe8f2b43bb9e8b256442da1a2fc76b8f75941c7a76d4bb0be33",
- "shoulder": "45c71fa692c72b1894b963cb720e51dcd57e757cc09395ba8c14907ad73238ae",
- "cold": "1ed434734e7d48b1473df9d91ea5b4b3ed0e7eb6c5ca041fe4ce313f08bf36c8",
- "compare": "537618eba80ffe927c0ca81457b8dccd3fa5eee18f6a48b500b9de4379b55f8d"
+ "all": "a0c0a37d4e254c78c900a50005cba5808267710c523253200312c17966f43b49",
+ "warm": "8b889f8aa8322f87fa34b06c074e59996f5dce05747e14c9cd799bb7e228520c",
+ "shoulder": "bd086517891d104cb3fd944e1f9ba2d74e1ced1ec505a06869640abb04950562",
+ "cold": "0e1573c22599ce1b2a35e5a3e183ff82aa52dd82f60bfb2513ced9bc287adad0",
+ "compare": "83f5b1e363d0a1087763d7ddbc4a9c8f47ba75cf35fcc8743af71087c5433eb9"
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "9c66570ea78e38b00b03bb7002a8b2b430c8fbcdd93dcac7660dd9e09a80987c",
+ "charts": "5292aaea2addd1c9d25913da2db271aff4c4af5edea229659d9a04a709f8aac4",
  "fuel": "a4db854c5f12a84e539cc29261c976b24b3bf4b31a8355424892a42abacf8e84",
  "highway vs city": "0215f0d33fad17a6380e4c77b96dda29aa537b4474c596019a18a3922ee411f1",
- "thermal": "3f0a96825f2c4ee19a9175c2b7dd6adf58423941264e26ece06c028200d8cf7d",
+ "thermal": "a91406373981f6f9be3e04d5c14a37b638046a7d54eae81b940390e0f52b2a4d",
  "records": "98b2d3bc07595b939186d6c1d2abe5c52ee508ce31f03c8442a5c5e9e29695af",
- "health": "12abf8b51ab5b442932d5aa21337e6306e04cd965c254ffd100ab9524cbb95d4",
+ "health": "488ba2ea272db65bbba3963a0d8b9e13afafddbff98fc0b91e546571e58a3bdb",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 // M998: the thermal pin was re-pinned after two pure insertions (BMS regeneration row, first-start regression caveat).
