@@ -1,3 +1,4 @@
+// M1000: pins re-pinned for the new charge-level by speed maps on the Charts tab (analyses/M1000_spec.md).
 // M999: pins re-pinned for the integration-rule switch (data-bound figures and derived sentences, the zero-crossing totals beside throughput / GTC / FCE; analyses/M999_spec.md).
 // M993: records-tab pins re-pinned (new section: window use across linked drives).
 // M993: records-tab pins re-pinned (new section: window use across linked drives).
@@ -55,7 +56,7 @@ const PIN_COMBINED = {
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "08279f97de3010ab8fd790345221aab788039d21b37254f99e994af99f133db3",
+ "charts": "9c66570ea78e38b00b03bb7002a8b2b430c8fbcdd93dcac7660dd9e09a80987c",
  "fuel": "a4db854c5f12a84e539cc29261c976b24b3bf4b31a8355424892a42abacf8e84",
  "highway vs city": "0215f0d33fad17a6380e4c77b96dda29aa537b4474c596019a18a3922ee411f1",
  "thermal": "3f0a96825f2c4ee19a9175c2b7dd6adf58423941264e26ece06c028200d8cf7d",

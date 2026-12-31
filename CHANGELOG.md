@@ -4,6 +4,18 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1000 (2026-12-31): Average net battery power by charge level and speed is shown (Charts tab)
+
+**Why.** Owner request 2026-12-31 ("Go with the charge-level × speed map"); the M224 block `socControlSurface` had never been displayed. Spec `analyses/M1000_spec.md` Rev 2 (Director: revise, adopted), written before computing (M224 values had been seen).
+
+**Method change.** Engine on is rpm > 400 (was > 800); canonical-clean drives only (was all); a day counts in a cell from 10 s; a cell is shown from 10 days (was 3), exploratory below 20; 95 % day bootstrap per cell. `zeroCrossing*` and `conditionSensitivity` follow the same definition and are not drawn.
+
+**Result.** 934 drives, 174 days, 1097434 s. Shown cells: 81 engine on, 62 engine off. Sign differences where the interval excludes zero: S1 0+0, S4 0+0 (1 engine-on cell not comparable). Acceptance passed.
+
+**Audit and decision.** Blind reproduction: accept, no mismatch in values, intervals, day counts or mask (largest difference 5e-5 kW; total seconds differ by 1, unexplained). Director: go, with three added sentences. Limit from the audit: week-block resampling widens intervals about 1.10 times and one cell per map then loses its sign; the mask stays day-based as pre-registered.
+
+**Files.** `compute_summary_arrays.py` (recomputed at every arrays build), `tools/m1000_build.py`, `analyses/M1000_block.json`, `tests/synthetic/test_m1000_soc_speed_map.py`, dashboard section "3b". Only the payload key `socControlSurface` and its stamp changed. drive_master.csv unchanged (MD5 `9d43013775f03224b12ac0d00da2d116`). Dashboard only; article use needs the Opus audit and the owner's sign-off.
+
 ## M999 (2026-12-31): Throughput integration rule switched to the direction-separated trapezoid (M951 stage 2)
 
 **Rationale.** Owner chose C1 on 2026-12-24 (M950/M951); this is stage 2, the flip (spec analyses/M999_spec.md). Gross throughput, charge, discharge, GTC, FCE and the charge buckets now use the direction-separated trapezoid (throughput_rule.DEFAULT_RULE = C1); net energy is unchanged; drive_master.csv and the 16 ML columns stay on the zero-crossing split (R0) and are not written. Wording: "rule-dependent under the instantaneous-sampling assumption". Totals over 934 drives / 175 days, R0 -> C1: throughput 2312.26 -> 2405.34 kWh (+4.0 %), discharge 1118.59 -> 1165.13, charge 1193.67 -> 1240.21, GTC 1273.7 -> 1325.1, FCE 636.8 -> 662.5 (payload throughputRule, written at every arrays build). No registered noise result is claimed: the noise gate passed with the median estimator and fails with the post-hoc RMS estimator.

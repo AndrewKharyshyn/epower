@@ -1,3 +1,4 @@
+// M1000: pins re-pinned for the new charge-level by speed maps on the Charts tab (analyses/M1000_spec.md).
 // M999: pins re-pinned for the integration-rule switch (data-bound figures and derived sentences, the zero-crossing totals beside throughput / GTC / FCE; analyses/M999_spec.md).
 // M993: records-tab pins re-pinned (new section: window use across linked drives).
 // M993: records-tab pins re-pinned (new section: window use across linked drives).
@@ -59,11 +60,11 @@ const PIN_OTHER = {
   "compare": "ddb7633bcdd156e0571e682b226eeb56af508d5b7a1836f44e971176f27f7c8f"
  },
  "charts": {
-  "all": "63477be695063497928b0084aeaeb49043f59958e64a3df1a63754d34964c2f3",
-  "warm": "b80d516481fee79529d4e9c6256119844e8d9b1c77663e123681c3b9c9ebdfc7",
-  "shoulder": "b33e15d15bea916f2ab2abbf50b96f3c44092bfc6bd646fac8c43296f00834ab",
-  "cold": "681ea38c69ff2667ba2fe52f925831336df9571c58acedf34a926d17f16dabff",
-  "compare": "fb4c44c0218a3c4b5ea273edb5e1169e7ea81c8f87f4f95e10614046147687fd"
+  "all": "451725dd294da6b27b0939bf6585c2fe2ec27551932909893b9096f7ad505d29",
+  "warm": "a120adcd7b57a1eb463bd2755c4c28c17f624404bf0292cf913ba3343a40fd7c",
+  "shoulder": "4f4aed757d0ff60208aacb5193f1b04b6facebafaf73a4aa716ec7bfe09145ee",
+  "cold": "b0c29c16e702506e328d7dff736b24cb6ccf2174c7a6a0c31d4ecf3f4de2ea1c",
+  "compare": "1bfad78417968f6ea45ea4bc1b20971cf8d1b3945edb61e45bceaeb9d904245f"
  },
  "fuel": {
   "all": "b3bc94df2be0497773a48ed8a095919e6a8e8a7d94191b56baca78d8b2adc578",
