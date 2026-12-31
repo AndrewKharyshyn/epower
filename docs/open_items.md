@@ -21,6 +21,10 @@ Plan and order of work: `docs/next_steps_plan.md` (2026-12-26).
 
 Owner decision (Andrii, 2026-11-16, chat): the remaining backlog items continue **with the next ingestion**. This file is the hand-over for a fresh session. Disk is ground truth: verify against `STATE.md`, the CHANGELOG head and `git log` before acting. Numbers here are pointers; every figure comes from a script-written JSON.
 
+## M1007 follow-up: turnover per km and drives without amp-hours (2026-12-31)
+
+- OPEN: 11 canonical-clean drives (207.2 km) have no amp-hour data (blank legacy gtc and ah_throughput): their km stay in the turnover-per-km denominators with no turnover counted, so intensity is understated by about 1.6 % corpus, 2.0 % highway, 2.5 % mixed-highway, 0.8 % urban (blind audit estimate); n includes them. Missing amp-hours are not zero turnover. Pre-existing, not introduced by M1007. Follow-up needs its own spec: paired-eligible ratio of sums for every turnover-per-km reader, with a blind audit.
+
 ## 0. Hand-over index for the next session (written 2026-12-14, after M904; reviewed against the CHANGELOG, `tools/ingest_stages.json`, the payload and `xtrail_summary.jsx` on that date)
 
 Purpose (owner request 2026-12-14): every pending item is reachable from this section by a fresh session. It is an INDEX: each line points to the entry below (sections 1 to 4 and the dated M-entries at the end of this file), to `CLAUDE.md`, to `docs/roadmap.md` or to `analyses/`. Status tags: [OPEN] verified open on 2026-12-14; [WAITS] cannot start before the named data or decision; [CLOSED] an older line that is out of date (kept so nobody acts on it); [CHECK] could not be verified from titles or files, look at the CHANGELOG first. Disk is ground truth: `STATE.md`, the CHANGELOG head and `git log` before acting. Corpus at hand-over: 796 drives, `drive_master.csv` MD5 `ce842f32d43aa213a46a3d45bb0b0248`, window 2026-05-11 to 2026-12-01; last milestones M901 to M904 merged (M902 and M903 belong to another session: battery warm-up records).

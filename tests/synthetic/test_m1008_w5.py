@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""M1007 known-answer test of tools/m1007_w5.py: class support floor, ratio ranges, mixing, table rows equal to their source leaves."""
+"""M1008 known-answer test of tools/m1008_w5.py: class support floor, ratio ranges, mixing, table rows equal to their source leaves."""
 import json, os, sys
 
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import m1007_w5 as W  # noqa: E402
+import m1008_w5 as W  # noqa: E402
 
 
 def frame():
@@ -38,7 +38,7 @@ def main():
         for p in path:
             leaf = leaf[p]
         assert row["native"] == leaf["native"] and row["b"] == leaf["b"], key
-    print("OK test_m1007_w5")
+    print("OK test_m1008_w5")
 
 
 if __name__ == "__main__":

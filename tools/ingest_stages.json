@@ -451,16 +451,16 @@
   },
   {
    "id": "coverage_and_brackets",
-   "title": "M1007 coverage selectivity ranges and decimation resolution bracket table -> coverageBounds, decimationTable (additive; reads fuelAnalytics, the master, the registered cloud results and the stored brackets)",
+   "title": "M1008 coverage selectivity ranges and decimation resolution bracket table -> coverageBounds, decimationTable (additive; reads fuelAnalytics, the master, the registered cloud results and the stored brackets)",
    "cmd": [
     "python3",
-    "tools/m1007_w5.py",
+    "tools/m1008_w5.py",
     "--splice"
    ],
    "verified": true,
    "outputs": [
     "summary_arrays.json",
-    "analyses/M1007_result.json"
+    "analyses/M1008_result.json"
    ]
   },
   {

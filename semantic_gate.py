@@ -789,16 +789,16 @@ if _xb:
        abs(_xb["legacy"]["meta"]["gtcSum"] - float(_dm415["gtc"].sum())) < 0.1 and abs(_xb["legacy"]["meta"]["fceSum"] - float(_dm415["fce"].sum())) < 0.1
        and abs(_xb["factor"]["aggregateRatedOverLegacy"] - A["meta"]["gtcSum"] / _xb["legacy"]["meta"]["gtcSum"]) < 5e-4)
     _tags = _xb["tags"]
-    ok("M415 per-block tags: switched blocks rated5Ah; threshold blocks, dailyFingerprints, energy Monte Carlo, crossVehicle and the ledger prose legacy2p1kWh",
-       all(_tags[k]["basis"] == "rated5Ah" for k in ("cycleByType", "cycleCumulative", "cycleBySpeed", "metricConvention", "cRatePoints", "cRateAxes", "ledgerCrossCheck", "meta.gtcSum"))
-       and all(_tags[k]["basis"] == "legacy2p1kWh" for k in ("cycleLife", "fadeModes", "seasonalLife", "officialDisclosureCorrelation", "observedMix", "kLadderScenarios", "dailyFingerprints", "energyUncertaintyMC", "crossVehicle")))
+    ok("M415/M1007 per-block tags: switched and turnover scenario blocks rated5Ah; dailyFingerprints, energy Monte Carlo and crossVehicle legacy2p1kWh",
+       all(_tags[k]["basis"] == "rated5Ah" for k in ("cycleByType", "cycleCumulative", "cycleBySpeed", "metricConvention", "cRatePoints", "cRateAxes", "ledgerCrossCheck", "meta.gtcSum", "cycleLife", "fadeModes", "seasonalLife", "officialDisclosureCorrelation", "observedMix", "kLadderScenarios"))
+       and all(_tags[k]["basis"] == "legacy2p1kWh" for k in ("dailyFingerprints", "energyUncertaintyMC", "crossVehicle")))
     ok("M415 C-rate: constant divisor 5 A (cPerA median 0.2) and every plotted C equals |A| / 5 within rounding",
        A["cRateAxes"]["cPerA"]["median"] == 0.2 and all(abs(r[1] - abs(r[3]) / 5.0) <= 0.06 for r in A["cRatePointsAK"] if r[3] is not None))
-    ok("M415 threshold blocks stayed on the legacy basis (cycleLife accumulation uses the legacy GTC; the 20,000-GTC threshold is unchanged and verified:false)",
+    ok("M1007 turnover scenario blocks are on the rated basis (observed intensity nearer the rated than the legacy recomputation); the 20,000-GTC figure is unchanged and verified:false",
        A["fadeModes"]["capacity"]["thresholdGtc"] == 20000 and A["constantProvenance"]["SCENARIO_THRESHOLD_GTC"].get("verified") is False
        and abs(A["cycleLife"]["scenarioThresholdGtc"] - 20000) < 1e-9
-       and abs(A["observedMix"]["observedGtcPerKm"] - float(_dm415.loc[_dm415["ens_outlier_v2"].astype("object") == False, "gtc"].sum()) / float(_dm415.loc[_dm415["ens_outlier_v2"].astype("object") == False, "distance_km"].sum()))  # noqa: E712
-           < abs(A["observedMix"]["observedGtcPerKm"] - float(_sc415["ah_throughput"].sum()) / 5.0 / float(_dm415["distance_km"].sum())))
+        and abs(A["observedMix"]["observedGtcPerKm"] - float(_sc415["ah_throughput"].sum()) / 5.0 / float(_dm415["distance_km"].sum()))
+            < abs(A["observedMix"]["observedGtcPerKm"] - float(_dm415.loc[_dm415["ens_outlier_v2"].astype("object") == False, "gtc"].sum()) / float(_dm415.loc[_dm415["ens_outlier_v2"].astype("object") == False, "distance_km"].sum())))  # noqa: E712
     _charts415 = {k: t for k, t in T.items() if k.startswith("charts__") and not k.endswith("__compare")}
     ok("A2 REQUIRED M415 Charts dumps (All / Warm / Shoulder): the exposure-basis note with the rated label, the factor line, the legacy values and the threshold-scenario label",
        len(_charts415) >= 3 and all(("Exposure basis (M415)" in t and _xb["labels"]["rated"] in t and _xb["factor"]["line"] in t and _xb["labels"]["thresholdScenario"] in t

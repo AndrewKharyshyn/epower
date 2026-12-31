@@ -1,4 +1,5 @@
-// M1007: pins re-pinned for the two added Methods tables (coverage ranges, decimation brackets); old pins reproduced from the origin/main build.
+// M1008: pins re-pinned for the two added Methods tables (coverage ranges, decimation brackets); old pins reproduced from the origin/main build.
+// M1007: charts pins re-pinned (turnover scenario views on the rated basis, analyses/M1007_spec.md); old pins reproduced from the origin/main build.
 // M1006: pins re-pinned for the W4 readability changes (days under each fuel week, count scale, warm-up drive strip, larger minimum text); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
@@ -66,11 +67,11 @@ const PIN_OTHER = {
   "compare": "ae98d6ee96af0dcbe953935a89de9e40ed3c8381f5e213a578596ca08127cd04"
  },
  "charts": {
-  "all": "1fc44888236539586ecdfec5a8e936f3dae706751be77812861ed121b55c82c2",
-  "warm": "597e8b6b7589b7b32064f4d1219cbc83958a8f5544d50e190d5ab7efd893b9d3",
-  "shoulder": "f3a13f56bd6a0f9fc14e6cdd78b06117c66f1684094301fe7d18e796ce33fd77",
-  "cold": "2d9b81456afc3b1f4d4e6f2ac3b6a46ef26078c31d4093fa30eac5d55bdfbef6",
-  "compare": "2944d56a9a741445335329146c70a73d51a2cd6f1155de130a12df412de9563e"
+  "all": "954455c1df12b40a7b2846b76df068defe3a89e85f3e2af53b540b59a37972e6",
+  "warm": "db25c1577b97f139511583586c2db2f5a869d8aa47a23fe46a4c9a24a5c877a4",
+  "shoulder": "c2f707d01f7b2768c7488ca0ad934ebc915d3f16ba58e7139b2090ba574b27e9",
+  "cold": "f6420b1ae862501c1be2575402ef0d2619aef4ea3d13337362d944e4b7153248",
+  "compare": "6f3ecd972661198ec259705d9cad0c978946f90f97fc0c4038d7d39ba1f3c6f0"
  },
  "fuel": {
   "all": "b24ed376c11f0425d4859a23ee370e1a18b2f69661464edaef27f65232085407",
@@ -115,19 +116,19 @@ const PIN_OTHER = {
   "compare": "ee93c4c5152ce41598dec7a5cf4d02b3c84d4d01449d60f5c92715fb2097d7d2"
  },
  "methods": {
-  "all": "c73c2fc88835f45cd77856746ba33aa24ccc7d5dc3f2a430864cb1e24f4ddab7",
-  "warm": "8b0951ca19ad8c728a621003a00ab7363ecfe10939878635792a31e564eb54dc",
-  "shoulder": "8b0951ca19ad8c728a621003a00ab7363ecfe10939878635792a31e564eb54dc",
-  "cold": "8b0951ca19ad8c728a621003a00ab7363ecfe10939878635792a31e564eb54dc",
-  "compare": "e1b80b49106250421b883fe1a3806e52c5fb02058f19d3ddd607245f632ac2eb"
+  "all": "3d31e4ff853d030fecc8487546097f2f1abc2b5f088d9eaa6e699a3055502875",
+  "warm": "66013e5737b0f12d2a2c7b04683b0dedc59f729a804d986d2a8a9de9e054296a",
+  "shoulder": "66013e5737b0f12d2a2c7b04683b0dedc59f729a804d986d2a8a9de9e054296a",
+  "cold": "66013e5737b0f12d2a2c7b04683b0dedc59f729a804d986d2a8a9de9e054296a",
+  "compare": "025b11763cd7b4b14a1e2500794f98b4fb06c756160f32f5032fc7122c5cb155"
  }
 };
 const PIN_CONCL = {
- "all": "6e110b8e5da12aab21a8256ea729775834cfe421ffd9a022f510e507b13f459d",
- "warm": "c901449bc3c99b655099c5cfa2680b6b4caaa636b23b164c9c8f69e218e32804",
- "shoulder": "c901449bc3c99b655099c5cfa2680b6b4caaa636b23b164c9c8f69e218e32804",
- "cold": "c901449bc3c99b655099c5cfa2680b6b4caaa636b23b164c9c8f69e218e32804",
- "compare": "810826f5424ed5885c0ba4170efbe695de4cf181c01465b8036b597ed6d740f4"
+ "all": "d87db1bd5b3723518f7329ff6afbcdf01ba48f73278d1c14f0378f7c5ba27527",
+ "warm": "74781c243b5b7d3598792eb7554c46911dfb0f00de8dd6f0ead28dac60629618",
+ "shoulder": "74781c243b5b7d3598792eb7554c46911dfb0f00de8dd6f0ead28dac60629618",
+ "cold": "74781c243b5b7d3598792eb7554c46911dfb0f00de8dd6f0ead28dac60629618",
+ "compare": "5da8d511bdebcaa1bd7c48c0c4670120dd23c527f85e86761ff98f718275aae6"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);
