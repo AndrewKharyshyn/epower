@@ -8,6 +8,8 @@ analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27a
 
 **Rationale.** Spec analyses/M1005_spec.md (Rev 2 after Director review; deviations recorded at its end). Companions beside existing figures, none of which changes. (S1) Cell-spread slope by current state, mV/month: discharge above 50 A 0.87, charge above 50 A 1.35, low current -0.03; discharge and charge are not shown to differ; discharge minus low current 0.78 meets the pre-registered rule, but its slow-logger interval includes zero and the page says so. (S2) 8.6 h of logged driving without a T1 reading are shown as outside the driving column (the hours were already assigned second by second). (S3) 74.7 % of engine onsets have a supported 3 s off interval (59.5 per 100 km); most failures are engine speed above 400 rev/min inside that window. (S4) Four cycle counts per 1000 km of their own drive sets. (S5) Net energy raw -75.07 kWh and with the closure term -31.96 kWh, stated as circular with the SoC ledger. Blind audit: S1, S4, S5 reproduced; S3 approximately (75.3-75.6 % on the auditor's grid). Director accept with wording changes; no article figure, no owner sign-off. Addendum to M1004: the generator feasibility companion was also refreshed there for the two dropped drives (714 closure drives).
 
+**Owner request (2026-12-31).** The two fuel-versus-trip-length panels are stacked at full width with labelled and interim gridlines and distance ticks past 50 km (display only, no figure changes).
+
 **State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
 
 **Gates.** semantic_gate 3005/0, validate_jsdom passed, stage and page tests run locally; CI is the full gate. New ingestion stage additive_companions; three view guards re-pinned.

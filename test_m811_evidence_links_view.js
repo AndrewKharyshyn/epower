@@ -1,4 +1,5 @@
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
+// M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1004: pins re-pinned for the M998 audit W2 figures (drives without fuel samples, month km weights, parked-hours split); old pins reproduced from the origin/main build.
 // M1003: pins re-pinned for the M998 audit wording changes (derived month texts, driven days, resistance verdict, cold distance share); old pins reproduced from the origin/main build.
 // M1000: pins re-pinned for the new charge-level by speed maps on the Charts tab (analyses/M1000_spec.md).

@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 import compute_drive_summary_v6 as V6
 import regime_reader as RR
+import capacity_ref as CAP
 
 MASTER = os.path.join(ROOT, "drive_master.csv")
 ARR = os.path.join(ROOT, "summary_arrays.json")
@@ -168,12 +169,12 @@ def net_energy(dm, A):
     if abs(point - master) > tol:
         raise SystemExit("STOP S5: adjusted net %.3f differs from the master %.3f by more than %.3f" % (point, master, tol))
     cap = [r["offsetA"] for r in u.get("capacitySensitivity", {}).get("rows", [])]
-    ledger = float(-2.1 * (x.soc_end - x.soc_start).sum() / 100.0)
+    ledger = float(-CAP.CAP_KWH_LEGACY * (x.soc_end - x.soc_start).sum() / 100.0)
     return {"sign": "discharge minus charge (negative = net into the battery)", "nDrives": int(len(x)), "nDays": int(x.date.astype(str).str[:10].nunique()),
             "rawNetKWh": round(raw, 2), "termA": u["pointEstimateA"], "termCi95A": u["ci95A"], "adjustedNetKWh": round(point, 2),
             "adjustedBandKWh": sorted(round(at(float(i)), 2) for i in u["ci95A"]),
             "capacitySensitivityKWh": sorted([round(at(min(cap)), 2), round(at(max(cap)), 2)]) if cap else None,
-            "socLedgerKWh": round(ledger, 2), "acceptTest": {"absDiffKWh": round(abs(point - master), 4), "toleranceKWh": round(tol, 4), "passed": True}, "capKWh": 2.1, "capVerified": False,
+            "socLedgerKWh": round(ledger, 2), "acceptTest": {"absDiffKWh": round(abs(point - master), 4), "toleranceKWh": round(tol, 4), "passed": True}, "capKWh": CAP.CAP_KWH_LEGACY, "capVerified": False,
             "note": "the term is solved to close the SoC ledger, so the adjusted net follows that ledger by construction: not independent evidence and not a round-trip efficiency; the band is sampling uncertainty of the term only"}
 
 

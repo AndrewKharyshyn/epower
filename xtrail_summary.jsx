@@ -10935,17 +10935,22 @@ function fxPanels(coh,trips){
   if(coh==="all") return [{key:"all",label:"All data",col:"#334155",trips}];
   return [{key:coh,label:(COHORT_META[coh]||{label:coh}).label,col:(COHORT_META[coh]||{}).col||"#334155",trips:trips.filter(t=>t.cohort===coh)}];
 }
-function FxPlot({pts,xlim,ylim,xlog,xticks,yticks,xl,yl,w=300,h=190,zero}){
+// M1006 (owner 2026-12-31): full-width trip-length panels with labelled gridlines, thinner interim lines and distance ticks past 50 km.
+function fxGrid(top){ const step=[1,2,5,10,20,50,100].find(s=>top/s<=9)||200; const major=[], minor=[]; for(let v=0;v<=top+1e-9;v+=step) major.push(v); for(let v=step/2;v<top;v+=step) minor.push(v); return {major,minor}; }
+function FxPlot({pts,xlim,ylim,xlog,xticks,yticks,xl,yl,w=300,h=190,zero,grid,fs=8}){
   const m={l:38,r:8,t:8,b:30};
   const fx=v=>m.l+(xlog?(Math.log(v)-Math.log(xlim[0]))/(Math.log(xlim[1])-Math.log(xlim[0])):(v-xlim[0])/(xlim[1]-xlim[0]))*(w-m.l-m.r);
   const fy=v=>h-m.b-(v-ylim[0])/(ylim[1]-ylim[0])*(h-m.t-m.b);
   return <svg width="100%" viewBox={`0 0 ${w} ${h}`} style={{overflow:"visible"}} data-fx-plot="1">
     <rect x={m.l} y={m.t} width={w-m.l-m.r} height={h-m.t-m.b} fill="#fafafa" stroke="#e2e8f0"/>
+    {grid&&grid.minor.map(v=><line key={"gm"+v} x1={m.l} x2={w-m.r} y1={fy(v)} y2={fy(v)} stroke="#e2e8f0" strokeWidth={0.5} strokeDasharray="2 3" data-fx-grid="minor"/>)}
+    {grid&&grid.major.map(v=><line key={"gy"+v} x1={m.l} x2={w-m.r} y1={fy(v)} y2={fy(v)} stroke="#cbd5e1" strokeWidth={0.7} data-fx-grid="major"/>)}
+    {grid&&xticks.map(v=><line key={"gx"+v} x1={fx(v)} x2={fx(v)} y1={m.t} y2={h-m.b} stroke="#e2e8f0" strokeWidth={0.6}/>)}
     {zero!=null&&<line x1={m.l} x2={w-m.r} y1={fy(zero)} y2={fy(zero)} stroke="#94a3b8" strokeDasharray="3 2"/>}
-    {xticks.map(v=><g key={"x"+v}><line x1={fx(v)} x2={fx(v)} y1={h-m.b} y2={h-m.b+3} stroke="#94a3b8"/><text x={fx(v)} y={h-m.b+12} fontSize={8} textAnchor="middle" fill="#64748b">{v}</text></g>)}
-    {yticks.map(v=><g key={"y"+v}><line x1={m.l-3} x2={m.l} y1={fy(v)} y2={fy(v)} stroke="#94a3b8"/><text x={m.l-5} y={fy(v)+3} fontSize={8} textAnchor="end" fill="#64748b">{v}</text></g>)}
-    <text x={(w+m.l-m.r)/2} y={h-4} fontSize={8.5} textAnchor="middle" fill="#334155">{xl}</text>
-    <text x={9} y={(h-m.b+m.t)/2} fontSize={8.5} textAnchor="middle" fill="#334155" transform={`rotate(-90 9 ${(h-m.b+m.t)/2})`}>{yl}</text>
+    {xticks.map(v=><g key={"x"+v}><line x1={fx(v)} x2={fx(v)} y1={h-m.b} y2={h-m.b+3} stroke="#94a3b8"/><text x={fx(v)} y={h-m.b+12} fontSize={fs} textAnchor="middle" fill="#64748b">{v}</text></g>)}
+    {yticks.map(v=><g key={"y"+v}><line x1={m.l-3} x2={m.l} y1={fy(v)} y2={fy(v)} stroke="#94a3b8"/><text x={m.l-5} y={fy(v)+3} fontSize={fs} textAnchor="end" fill="#64748b">{v}</text></g>)}
+    <text x={(w+m.l-m.r)/2} y={h-4} fontSize={fs+0.5} textAnchor="middle" fill="#334155">{xl}</text>
+    <text x={9} y={(h-m.b+m.t)/2} fontSize={fs+0.5} textAnchor="middle" fill="#334155" transform={`rotate(-90 9 ${(h-m.b+m.t)/2})`}>{yl}</text>
     {pts.map((p,i)=><circle key={i} cx={fx(p.x)} cy={fy(Math.max(ylim[0],Math.min(ylim[1],p.y)))} r={p.gap?3:2.2} fill={p.col} fillOpacity={0.65} stroke={p.gap?"#0f172a":"none"} strokeWidth={p.gap?0.8:0}/>)}
   </svg>;
 }
@@ -11034,15 +11039,15 @@ function FuelVsTripLength(){
   const coh=useCohort(); const F=Z.fuel01, R=Z.reconciliation;
   const all=Z.trips.filter(t=>!t.reset); const rate=all.filter(t=>t.km>=0.5), short=all.filter(t=>t.km<0.5);
   const lm=Math.max(...rate.map(t=>t.V_cnt)), rm=Math.max(...rate.map(t=>100*t.V_cnt/t.km));
-  const kt=[0.5,1,2,5,10,20,50], rmax=Math.ceil(rm/5)*5;
+  const xmax=Math.max(...rate.map(t=>t.km))*1.05, kt=[0.5,1,2,5,10,20,30,50,75,100,150,200,300].filter(v=>v<=xmax), rmax=Math.ceil(rm/5)*5, gl=fxGrid(Math.ceil(lm)), gr=fxGrid(rmax);
   const colOf=t=>FX_TEMP_COL[t.tempBand]||"#94a3b8";
   return <FxCohortGate coh={coh} chart="Consumption versus trip length"><div data-fuel-vs-length="1">
     <FxScopeNote coh={coh}/>
     {fxPanels(coh,rate).map(p=><div key={p.key} style={{marginBottom:6}}>
       {coh!=="all"&&<div style={{fontSize:10,fontWeight:700,color:p.col}}>{p.label} · {p.trips.length} trips</div>}
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:10}}>
-        <FxPlot pts={p.trips.map(t=>({x:t.km,y:t.V_cnt,col:coh==="compare"?p.col:colOf(t)}))} xlim={[0.5,Math.max(...rate.map(t=>t.km))*1.05]} ylim={[0,Math.ceil(lm)]} xlog xticks={kt} yticks={[0,Math.round(lm/2*10)/10,Math.ceil(lm)]} xl="trip distance (km, log scale)" yl="logged fuel counter (L)"/>
-        <FxPlot pts={p.trips.map(t=>({x:t.km,y:100*t.V_cnt/t.km,col:coh==="compare"?p.col:colOf(t)}))} xlim={[0.5,Math.max(...rate.map(t=>t.km))*1.05]} ylim={[0,rmax]} xlog xticks={kt} yticks={[0,rmax/2,rmax]} xl="trip distance (km, log scale)" yl="L/100 km (counter ÷ distance)"/>
+      <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gap:14}} data-fx-stacked="1">
+        <FxPlot pts={p.trips.map(t=>({x:t.km,y:t.V_cnt,col:coh==="compare"?p.col:colOf(t)}))} xlim={[0.5,xmax]} ylim={[0,Math.ceil(lm)]} xlog xticks={kt} yticks={gl.major} grid={gl} w={900} h={360} fs={10} xl="trip distance (km, log scale)" yl="logged fuel counter (L)"/>
+        <FxPlot pts={p.trips.map(t=>({x:t.km,y:100*t.V_cnt/t.km,col:coh==="compare"?p.col:colOf(t)}))} xlim={[0.5,xmax]} ylim={[0,rmax]} xlog xticks={kt} yticks={gr.major} grid={gr} w={900} h={360} fs={10} xl="trip distance (km, log scale)" yl="L/100 km (counter ÷ distance)"/>
       </div></div>)}
     <div style={{fontSize:10,color:"#64748b",margin:"2px 0 6px"}}>Identical trips in both panels ({R.fuel01Trips} trips with distance ≥ 0.5 km). {coh!=="compare"&&<>Colour = first logged engine-coolant temperature (oil as fallback):{" "}{Object.keys(FX_TEMP_COL).map(k=><span key={k} style={{marginRight:8}}><span style={{display:"inline-block",width:8,height:8,borderRadius:4,background:FX_TEMP_COL[k],marginRight:3}}></span>{k}</span>)}</>}</div>
     {coh==="all"&&<div>
