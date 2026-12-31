@@ -1,3 +1,4 @@
+// M1007: charts pins re-pinned (turnover scenario views on the rated basis, analyses/M1007_spec.md); old pins reproduced from the origin/main build.
 // M1006: pins re-pinned for the W4 readability changes (days under each fuel week, count scale, warm-up drive strip, larger minimum text); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1004: pins re-pinned for the M998 audit W2 figures (drives without fuel samples, month km weights, parked-hours split); old pins reproduced from the origin/main build.
@@ -60,7 +61,7 @@ const PIN_COMBINED = {
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "5d64d0d03f0edb422b9f4ed9dd3c1c62835a920915085d3e473a2f39925bb1d2",
+ "charts": "628d6f8196b25a36348aa6aa9b29da899c84735658dbc83669e89a062ed89190",
  "fuel": "0e9f73988c9951a04bb3bbc29139a624bab3d385db3818241d0af563628d8a16",
  "highway vs city": "0215f0d33fad17a6380e4c77b96dda29aa537b4474c596019a18a3922ee411f1",
  "thermal": "ad426694966b864cf42c39719e1be79a06338ba7926c14b2d81d89ec041e1c5d",

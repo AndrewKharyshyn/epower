@@ -1,0 +1,27 @@
+{
+ "milestone": "M1007",
+ "spec": "analyses/M1007_spec.md",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "splice": {
+  "leaves": 164,
+  "unlisted": 0
+ },
+ "blindAudit": {
+  "classIntensities": "reproduced",
+  "observedMix": "reproduced",
+  "hotTail12": "level rebuild from the written method: 9 exact, 3 afWeightedRate off by -3 (about 0.1 %), inside the 1 dp rounding of thermalRiseC (the same rebuild misses the old values by -2); ratio to the old values matches 12/12",
+  "noAhGap": "11 drives, 207.2 km counted with no turnover; pre-existing"
+ },
+ "director": {
+  "first": "revise: three conditions",
+  "conditions": [
+   "12 hot-tail rates rebuilt (done)",
+   "assumptions registry text on the rated basis (done)",
+   "no-Ah gap recorded in CHANGELOG and open_items (done)"
+  ],
+  "note": "GO once the conditions and gates are met, no further round unless a check fails or an unlisted leaf changes; article use needs the owner's sign-off"
+ },
+ "addedLeaves": [
+  "assumptionsRegistry cap_kwh usedBy and sensitivity (Director condition 2)"
+ ]
+}

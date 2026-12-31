@@ -4,6 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1007 (2026-12-31): Capacity stage S2: turnover counts on the rated 5.0 Ah reference
+
+**Why.** Owner 2026-12-26 (one capacity figure) and 2026-12-31 (stage S2 only, after a Director check): the turnover scenario views still counted on the assumed 2.1 kWh.
+
+**Change.** cycleLife, seasonalLife, fadeModes, officialDisclosureCorrelation, observedMix and kLadderScenarios use the rated basis: counts and rates are about 1.157 times higher, a reference effect and not more wear. The 20,000 figure stays unscaled and unverified; the yes/no and "band includes" readings against it are removed; no years output. The seasonal C-rate is current / 5 Ah. The dashboard says two bases remain (energy figures and the all-year model). No Monte Carlo interval exists on the rated turnover basis.
+
+**Gates.** Spec analyses/M1007_spec.md (Director go-with-changes; Rev 3 adds 13 leaves AFTER the build was seen, Director ruling). Control build A and build B on the same master: 164 leaves spliced, 0 outside the list, published equal to A at each (tools/m1007_splice.py). Order change from analyses/M978_spec.md (S2 before the winter ingestion and scoring) recorded here; freeze-pinned files and summary_config.json unchanged. No article use without the owner's sign-off. Blind audit and Director record: analyses/M1007_result.json; the assumptions registry text for the 2.1 kWh constant was corrected on the Director's condition.
+
+**Known gap (open).** 11 canonical-clean drives (207.2 km) have no amp-hour data (blank legacy gtc and ah_throughput): their km stay in the turnover-per-km denominators with no turnover counted, so intensity is understated by about 1.6 % corpus, 2.0 % highway, 2.5 % mixed-highway, 0.8 % urban (blind audit estimate); n includes them. Missing amp-hours are not zero turnover. Pre-existing, not introduced by M1007.
 ## M1006 (2026-12-31): M998 independent audit, work package 4: laptop readability
 
 **Rationale.** Spec analyses/M1006_spec.md. Display only: no payload value or finding changes, no chart removed. Checked at 1366x768: no SVG text under 8 px and no page or table overflow on the ten tabs. Reading text in style objects is at least 11 px; three axis titles moved clear of their ticks; small multi-column charts got wider columns. Added: days under each week of the fuel chart, a count scale on the weekly cell-spread chart, a strip of drives still contributing under the warm-up curve, and the cohort in the address (#tab/cohort). Director review asked for labels for d and n; applied. Two data-label overlaps remain (risk map points, one event diagram). At 1440x900 the same two measures (text size, page overflow) also pass.

@@ -74,7 +74,7 @@ def legacy_comparison(exp):
     A = json.load(open(ARR, encoding="utf-8"))
     sl = A.get("seasonalLife") or {}
     km_new = exp["annual"]["km"]
-    fce = exp["annual"]["fce"]["point"]
+    fce = sensitivities_block()["variants"]["V4"]["annual"]["fce"]   # M1007: like bases, the legacy block counts turnover on the rated 5 Ah reference
     rate = sl.get("rate") or {}
     out = {"legacyAnnualKm": sl.get("annualKm"), "newAnnualKmPoint": km_new["point"], "newAnnualKmBracket": km_new["bracket"],
            "legacyRateGtcPerYear": rate, "newGtcPerYearFromFce": 2.0 * fce,
