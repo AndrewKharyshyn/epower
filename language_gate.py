@@ -1169,3 +1169,4 @@ RULES.append(Rule('M1004-stay-legacy', "phrase", 'M1004: turnover scenario views
 RULES.append(Rule('M1004-crate-legacy', "phrase", 'M1004: the seasonal C-rate is current / 5 Ah', phrase='legacy basis: pack-voltage dependent'))
 RULES.append(Rule('M1004-brackets', "phrase", 'M1004 (Director): no yes/no against the unscaled 20,000 figure', phrase='scenario threshold: yes'))
 RULES.append(Rule('M1004-band', "phrase", 'M1004 (Director): no band-includes reading', phrase="a band that includes the study's assumed"))
+RULES.append(Rule('M1004-registry-legacy', "phrase", 'M1004: the threshold scenario blocks are on the rated reference', phrase='the threshold scenario blocks and the energy Monte Carlo'))

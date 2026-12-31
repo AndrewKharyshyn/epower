@@ -146789,11 +146789,10 @@
      "SoC energy bookkeeping and eligibility (energy residual, f_domain)",
      "offset solve",
      "legacy master columns gtc / fce / efc_per100km / cap_ah_est (ML features)",
-     "scenario blocks that compare with the 20,000-GTC threshold",
      "energy Monte Carlo",
      "cross-vehicle comparison"
     ],
-    "sensitivity": "Scales the legacy-basis quantities listed in usedBy (GTC / FCE / C-rate of the legacy master columns, the threshold scenario blocks and the energy Monte Carlo scale inversely with it). The headline GTC, FCE and C-rate are on the rated 5.0 Ah reference since M415 (CAP_AH_RATED, exposureBasis) and do not scale with this constant; %, A, mV, mOhm and degC outputs are invariant.",
+    "sensitivity": "Scales the legacy-basis quantities listed in usedBy (GTC / FCE / C-rate of the legacy master columns and the energy Monte Carlo scale inversely with it). The headline GTC, FCE and C-rate (M415) and the threshold scenario blocks (M1004) are on the rated 5.0 Ah reference (CAP_AH_RATED, exposureBasis) and do not scale with this constant; %, A, mV, mOhm and degC outputs are invariant.",
     "band": null
    },
    {
