@@ -28,44 +28,46 @@ Then M1010, M1011, M1012, M1013, M1014. One payload branch at a time. Milestone 
 ## M1010: ingestion and recovery safety (tooling only; no published number changes)
 | Item | Content | Status |
 |---|---|---|
-| E1 | `tools/m1008_w5.py` re-stamps when the master hash differs; changed-MD5 test | todo |
-| E2 | `compute_drive_summary_v6.py` `except Exception: pass` raises or records the drive error | todo |
-| E3 | Coverage stage runs after the cloud-coverage writers; declares reads | todo |
-| E4 | Seven arrays-builder readers and five stage tools route read errors to `_drive_err` | todo |
-| E5 | Stage declarations (reads/writes) from recorded I/O; a new stage without them fails | todo |
-| E6 | `release_check.py`: "gate did not run" is a failure | todo |
-| E7 | Cache only "channel absent"; raise other read errors | todo |
-| E8 | Failed M119-v2 fit sets a status field that is gated | todo |
-| E9 | `run_ingest.py` writes status.json in `finally` | todo |
-| E10 | Two cloud clock tools localise wall-clock time (DST) | todo |
-| E11 | `carried` flag derived from the basis hash (changes 4 payload flags, not displayed) | todo |
-| E12 | Carried blocks keep `computedAt`; add `restampedAt` | todo |
-| E13 | Standalone restore list gains `drive_mass.csv`, `drive_mass_meta.json`, `signal_representation.json` | todo |
-| E14 | 4 orphan test files added to CI or retired; guard that every test is listed | todo |
-| E15 | `open()` calls pass utf-8 | todo |
-| N01 | Provisional registration is checked before the no-op return; missing pins rejected | todo |
-| Trial | `cloud_refresh.py` stages all writes (`--out`); trials and rejected refreshes leave `summary_arrays.json` byte-identical | todo |
-| M998-04 | No-op requires the same store digest, not only the same end date | todo |
-| N04 | Deleted month, deleted verdict, full-to-partial are detected (union of keys) | todo |
-| Collision | Result folder keyed on master plus store digest | todo |
-| Mass | Changed evidence on a frozen belt row is flagged; late-coverage warning uses timestamps | todo |
-| Parked | Parked block computed once, not twice | todo |
-| N06 / dec. 7 | Fallback class means versioned | todo |
-| M998-18 | Per-analysis profile; cold, warm, one-trip, 70-drive, cloud-only, resume timing record (timings recorded at the next ingestion) | todo |
-| Opt 1 | Rehearse stamp and post-step checks before the long stages | todo |
-| Opt 2 | Vectorise the bootstrap in `m639_fgen_mix.py` | todo |
-| Opt 3 | Scenario leave-one-day-out in parallel | todo |
-| Opt 4 | `fast_time` parser, equality test per tool | todo |
-| Opt 5 | Per-drive caches: `data_health`, hot-tail occupancy | todo |
-| Opt 6 | Profile the arrays step, then parallelise independent analyses | todo |
-| Opt 7 | Checkpoints keyed on real inputs (needs E5) | todo |
-| Opt 8 | Hash only declared outputs; sparse checkout in CI | todo |
-| Accept | Tests: no-change run rebuilds nothing numeric; label change does not reread raw; cloud-only addition refreshes only coverage-dependent blocks; editing one old drive rebuilds neighbours and dependent fits; kill between staging and publishing leaves the last release intact | todo |
-| Target design | EXT design (event partitions, one time ledger, per-drive feature cache, staged publish) adopted as direction only, not a rewrite | todo (record in docs) |
+| E1 | `tools/m1008_w5.py` re-stamps when the master hash differs; changed-MD5 test | done |
+| E2 | `compute_drive_summary_v6.py` `except Exception: pass` raises or records the drive error | done |
+| E3 | Coverage stage runs after the cloud-coverage writers; declares reads | done |
+| E4 | Seven arrays-builder readers and five stage tools route read errors to `_drive_err` | done |
+| E5 | Stage declarations (reads/writes) from recorded I/O; a new stage without them fails | partly: ratchet (test_stage_declarations.py); full declarations need an XT_IO_TRACE=keys ingestion |
+| E6 | `release_check.py`: "gate did not run" is a failure | done |
+| E7 | Cache only "channel absent"; raise other read errors | done |
+| E8 | Failed M119-v2 fit sets a status field that is gated | done (a failed fit now raises) |
+| E9 | `run_ingest.py` writes status.json in `finally` | done |
+| E10 | Two cloud clock tools localise wall-clock time (DST) | done |
+| E11 | `carried` flag derived from the basis hash (changes 4 payload flags, not displayed) | done |
+| E12 | Carried blocks keep `computedAt`; add `restampedAt` | done (re-stamp time stays in includedInReleaseAt) |
+| E13 | Standalone restore list gains `drive_mass.csv`, `drive_mass_meta.json`, `signal_representation.json` | done |
+| E14 | 4 orphan test files added to CI or retired; guard that every test is listed | done |
+| E15 | `open()` calls pass utf-8 | done |
+| N01 | Provisional registration is checked before the no-op return | done (the report asks: check provisional first) |
+| Trial | `cloud_refresh.py` stages all writes (`--out`); trials and rejected refreshes leave `summary_arrays.json` byte-identical | done |
+| M998-04 | No-op requires the same store digest, not only the same end date | done |
+| N04 | Deleted month, deleted verdict, full-to-partial are detected (union of keys) | done |
+| Collision | Result folder keyed on master plus store digest | done |
+| Mass | Changed evidence on a frozen belt row is flagged; late-coverage warning uses timestamps | done |
+| Parked | Parked block computed once, not twice | done |
+| N06 / dec. 7 | Fallback class means versioned | done |
+| M998-18 | Per-analysis profile; cold, warm, one-trip, 70-drive, cloud-only, resume timing record (timings recorded at the next ingestion) | partly: XT_TIMINGS on in run_ingest; table in docs/ingest_recovery_m1010.md filled at the next ingestions |
+| Opt 1 | Rehearse stamp and post-step checks before the long stages | partly: stage stamp_rehearsal rehearses the re-stamp plan; post-step checks are not rehearsed |
+| Opt 2 | Vectorise the bootstrap in `m639_fgen_mix.py` | done |
+| Opt 3 | Scenario leave-one-day-out in parallel | doing: tools/scenario_lodo_parallel.py committed, NOT wired into scenario_refresh.py (equality check first) |
+| Opt 4 | `fast_time` parser, equality test per tool | done: one shared parser with its own equality test; outputs not compared tool by tool |
+| Opt 5 | Per-drive caches: `data_health`, hot-tail occupancy | doing: code written; equality with committed outputs not yet confirmed |
+| Opt 6 | Profile the arrays step, then parallelise independent analyses | waits for the next ingestion (profile is now recorded) |
+| Opt 7 | Checkpoints keyed on real inputs (needs E5) | waits for E5 declarations |
+| Opt 8 | Hash only declared outputs; sparse checkout in CI | waits for E5 declarations |
+| Accept | Tests: no-change run rebuilds nothing numeric; label change does not reread raw; cloud-only addition refreshes only coverage-dependent blocks; editing one old drive rebuilds neighbours and dependent fits; kill between staging and publishing leaves the last release intact | partly: table in docs/ingest_recovery_m1010.md (label change and neighbour rebuild need the target design) |
+| Target design | EXT design (event partitions, one time ledger, per-drive feature cache, staged publish) adopted as direction only, not a rewrite | done (recorded in docs/ingest_recovery_m1010.md) |
 
-Done when: changed-MD5 rehearsal passes; fault injection leaves the accepted bundle byte-identical; each speed change gives equal outputs.
+Done when: changed-MD5 rehearsal passes; fault injection leaves the accepted bundle byte-identical; each speed change gives equal outputs. Not yet shown for the whole branch: fault injection end to end. Rule from section 6: do not run ingestion stages in parallel (most rewrite summary_arrays.json). Ordinary ingestions continue between milestones under their own numbers, after M1010.
 
 ## M1011: published figures and text (one payload build; light blind audit on N02, F1, N07; one Director round)
+Done when: every High row of report section 5 is gone from the rendered page and each new gate fails on the old wording.
+
 | Item | Content | Status |
 |---|---|---|
 | F1 | Peak charge table `idxmin()`; test against Records | todo |
@@ -85,6 +87,8 @@ Done when: changed-MD5 rehearsal passes; fault injection leaves the accepted bun
 | N07 | End-of-second age clock (decision 4) | todo |
 | N10 | Observed maximum; hypothesis wording; language-gate rules | todo |
 | M998-22 | 1,927.6 / 1,927.5: sum before rounding | todo |
+| Gen. share | Generator share stays a range, "about half"; a majority is unresolved (check the wording on the page) | todo |
+| Precision | Disclose where absent: 0.2 A current offset moves net energy about 20 kWh of 75; current-channel choice 17.6 kWh | todo |
 | F13 | Conclusions wording on "conservative" in both places | todo |
 | F14 | Bands: keep the true one of "hand-set" / "computed" | todo |
 | F15 | Low-speed bins: urban about 78 %, reverse the sentence | todo |
@@ -127,19 +131,24 @@ Done when: changed-MD5 rehearsal passes; fault injection leaves the accepted bun
 | Docs | `m998_audit_plan.md` W2-W5 status; two stale lines in `open_items.md`; open_items block list and M980 / M957 lines | todo |
 
 ## M1012: registrations first (freeze before winter data are seen; hard date 2027-02-11), then new analyses
+One pre-registered spec set and audit round (blind audit, Director). Split into two PRs only if the registrations would miss February.
+
 | Item | Content | Status |
 |---|---|---|
-| Reg 1 | Circuit-model resistance (one 10 s RC term) as registered secondary estimator with margin and estimator freeze date | todo |
+| Reg 1 | Circuit-model resistance (one 10 s RC term) as registered secondary estimator with margin and estimator freeze date; a simpler mixed model before any Kalman / Gaussian-process version; fast-logger drives alone give -0.95 %/month, so register an estimator, not a trend; consider a pair estimator (equivalence test looks attainable by May 2027 with it, unlikely with the registered design) | todo |
 | D4 / alpha | Alpha plan reserved for 2027-05-11; earlier looks labelled interim | todo |
 | D7 | Claims registry: claim, primary estimator, alternatives, looks | todo |
 | D5, D6 | State at scoring that post-freeze drives already feed displayed resistance and hazard fits | todo |
 | M495 | One-shot held-out look (decision 1), after the above is frozen | todo |
 | A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | todo |
 | A2 | Resistance map from the circuit model (secondary) | todo |
-| A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16) | todo |
+| A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | todo |
 | A4 | Uncertainty displays: monthly closure residuals (N08), weeks and timing flags on the power map (N09), paired resistance estimates (M998-14), spread step/cadence sensitivity (M998-15) | todo |
 | A5 | Within-trip temperature hours with an unknown row (M998-17) | todo |
-| M852 amend | One cutoff with shown tail (M998-02, -05), consistent month normalisation (N05) (decision 5) | todo |
+| Exposure | Calendar and cycling exposure: joint distributions, resampling whole weeks or journey chains; no split into two ageing rates | todo |
+| Imbalance | M949 scored as frozen; quiet, loaded and relaxation spread kept separate; no "imbalance growing" | todo |
+| Rotation help | Battery help during engine rotation (one of the three reader results of section 9) | todo |
+| M852 amend | One cutoff with shown tail (M998-02, -05), consistent month normalisation (N05) (decision 5); report on the equal-month headline too (class clipping moves 43.3 % to 46.4-48.4 % urban) | todo |
 | Starts | Start rates per supported off-hour | todo |
 | Neg. control | For each trend a quantity that cannot age, through the same model | todo |
 | D3 | Matched-condition comparisons | todo |
@@ -189,6 +198,10 @@ Done when: changed-MD5 rehearsal passes; fault injection leaves the accepted bun
 
 ## Kept closed or out of scope (no action, recorded so nobody reopens them)
 M495/M456/M747/PCL-1/second vehicle other than decision 1: parked or dropped by the owner. `reverseInference`, M702 trend, M862, M893 level: closed. Decimation brackets: stop extending. Not proposed: physical SoH or fade figures, years of life, parking logger, per-cell logging, full-to-full or workshop reference, road-load parameters, chart removal, intro boxes, second vehicle, full pipeline rewrite.
+
+## Coverage check (2027-01-01)
+Sections 1 to 11 of the report were compared row by row with this ledger. The detail files (numeric/, code/, dashboard/, science/, external/) were NOT compared item by item:
+read the relevant one before starting each milestone and add any finding that has no row.
 
 ## Report section 11 (limits of the audit)
 E1 was shown by simulation only; EXT cloud re-derivations were not rechecked; exploratory numbers (circuit model, detectable effects, GPS scale) are post hoc and must not be typed into the dashboard: each is recomputed by a script under a spec before display; the dashboard auditor did not view 5 chart montages (view them in M1013).
