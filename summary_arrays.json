@@ -20818,7 +20818,7 @@
    "zone": "0-30",
    "pct": 20.1,
    "eff": 49.0,
-   "n": 95501,
+   "n": 95498,
    "effRangeMassUncertainty": [
     46.9,
     50.5
@@ -20829,7 +20829,7 @@
    "zone": "30-60",
    "pct": 40.1,
    "eff": 68.2,
-   "n": 54963,
+   "n": 54961,
    "effRangeMassUncertainty": [
     65.3,
     70.4
@@ -20840,7 +20840,7 @@
    "zone": "60-90",
    "pct": 29.3,
    "eff": 61.4,
-   "n": 28343,
+   "n": 28342,
    "effRangeMassUncertainty": [
     58.7,
     63.4
@@ -20850,11 +20850,11 @@
   {
    "zone": "90-120",
    "pct": 10.0,
-   "eff": 64.0,
-   "n": 4412,
+   "eff": 64.1,
+   "n": 4411,
    "effRangeMassUncertainty": [
-    61.2,
-    66.1
+    61.3,
+    66.2
    ],
    "urbanMixedKeShare": 0.122
   },
@@ -20874,7 +20874,7 @@
   [
    5,
    9.5,
-   31806
+   31804
   ],
   [
    15,
@@ -20884,12 +20884,12 @@
   [
    25,
    63.1,
-   28408
+   28407
   ],
   [
    35,
-   68.2,
-   24357
+   68.3,
+   24356
   ],
   [
    45,
@@ -20899,7 +20899,7 @@
   [
    55,
    67.3,
-   14469
+   14468
   ],
   [
    65,
@@ -20913,13 +20913,13 @@
   ],
   [
    85,
-   61.3,
-   5514
+   61.4,
+   5513
   ],
   [
    95,
-   63.6,
-   2819
+   63.8,
+   2818
   ],
   [
    105,
@@ -20966,7 +20966,7 @@
   [
    55,
    64.4,
-   69.4
+   69.5
   ],
   [
    65,
@@ -20980,13 +20980,13 @@
   ],
   [
    85,
-   58.6,
-   63.3
+   58.7,
+   63.4
   ],
   [
    95,
-   60.8,
-   65.7
+   61.0,
+   65.9
   ],
   [
    105,
@@ -21054,11 +21054,11 @@
    "label": "20–30°C",
    "lo": 20,
    "hi": 30,
-   "n": 46467,
+   "n": 46463,
    "eff": 61.2,
    "effRangeMassUncertainty": [
     58.7,
-    63.1
+    63.2
    ],
    "valid": true
   },
@@ -21066,10 +21066,10 @@
    "label": "30–40°C",
    "lo": 30,
    "hi": 40,
-   "n": 84289,
+   "n": 84286,
    "eff": 61.7,
    "effRangeMassUncertainty": [
-    59.0,
+    59.1,
     63.7
    ],
    "valid": true
@@ -103416,7 +103416,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T11:05:17.466438+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -103424,14 +103424,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md).",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "computationStatusNote": "M1004: legacy apparent KE recovery with adjacent 1 s pairs only (tools/m1004_regen_splice.py)",
+   "includedInReleaseAt": "2026-12-31T11:05:17.466438+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T11:05:17.466438+00:00"
   },
   "regenCaptureMeasured": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -103439,7 +103439,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T11:05:17.466438+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -103447,14 +103447,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md).",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "computationStatusNote": "M1004: legacy apparent KE recovery with adjacent 1 s pairs only (tools/m1004_regen_splice.py)",
+   "includedInReleaseAt": "2026-12-31T11:05:17.466438+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T11:05:17.466438+00:00"
   },
   "regenCaptureMeasuredMassUncertainty": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -103462,7 +103462,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T11:05:17.466438+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -103470,14 +103470,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md).",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "computationStatusNote": "M1004: legacy apparent KE recovery with adjacent 1 s pairs only (tools/m1004_regen_splice.py)",
+   "includedInReleaseAt": "2026-12-31T11:05:17.466438+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T11:05:17.466438+00:00"
   },
   "regenByTempMeasured": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -103485,7 +103485,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T11:05:17.466438+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -103493,14 +103493,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md).",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "computationStatusNote": "M1004: legacy apparent KE recovery with adjacent 1 s pairs only (tools/m1004_regen_splice.py)",
+   "includedInReleaseAt": "2026-12-31T11:05:17.466438+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T11:05:17.466438+00:00"
   },
   "engineStartsByType": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",

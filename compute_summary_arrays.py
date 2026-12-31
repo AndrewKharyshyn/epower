@@ -4047,6 +4047,9 @@ def _regen_range(d, eff, ref_mass, w_um):
 class _RawAccum:
     """Pooled accumulators fed one raw file at a time; O(rows) total."""
 
+    regen_adjacent_only = True      # M1004: tools/m1004_regen_splice.py sets False for its control pass
+    regen_pairs_removed = 0
+
     def __init__(self, eng_on_rpm=ENGINE_ON_STORED_RPM, onset_rpm=None, off_proxy_rpm=None):
         self.onset_rpm = ENGINE_ONSET_RPM if onset_rpm is None else onset_rpm              # M845: RPM onset detector threshold (> onset_rpm, run >= MIN_ENGINE_START_S)
         self.off_proxy_rpm = ENGINE_OFF_PROXY_RPM if off_proxy_rpm is None else off_proxy_rpm   # M845: regen engine-off proxy (rpm <= off_proxy_rpm)
@@ -4615,7 +4618,12 @@ class _RawAccum:
             Iv, Vv = rq['I'].values, rq['V'].values
             eng_off = rp <= self.off_proxy_rpm
             v_prev = np.concatenate([sp[:1], sp[:-1]])
+            # M1004 (spec analyses/M1004_spec.md A13): a speed difference is formed only between adjacent 1 s rows; the previous SURVIVING row can be seconds back.
+            adjacent = rq.index.to_series().diff().dt.total_seconds().values == 1.0
             decel = sp < v_prev
+            if self.regen_adjacent_only:
+                self.regen_pairs_removed += int((decel & ~adjacent & eng_off & (sp > 0)).sum())
+                decel = decel & adjacent
             P = (-Iv) * Vv / 1000.0            # +discharge; charge is negative
             cap_kwh = np.where(P < 0, -P, 0) * (1.0 / 3600.0)   # dt = 1 s
             # M124: class-conditional assumed mass for THIS drive (see
