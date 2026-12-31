@@ -13,6 +13,15 @@ analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27a
 **Gates.** Spec analyses/M1009_spec.md (Director go-with-changes). Unchanged-code build A equals the published value at every one of the 165 changed leaves (tools/m1009_splice.py). Energy-per-km readers are not changed.
 
 **Limits.** 172.2 of the 207.2 unpaired km are two highway-class drives on 2026-08-16, so the missingness is not random and the highway change rests on one day. The observed mix and the odometer-scaled counts apply the paired class intensity to the unpaired km (assumption, not testable); the former values were the zero-turnover bound. 3 'unknown'-type drives are outside the mix. Estimated, point estimates, no interval; pure highway has 23 paired drives on 14 days. The blind audit reproduced every figure and the Director accepted the merge (analyses/M1009_result.json); article use needs the owner's sign-off.
+## M1008 (2026-12-31): M998 independent audit, work package 5: coverage selectivity ranges and decimation resolution brackets
+
+**Rationale.** Spec analyses/M1008_spec.md (Rev 2 after Director review). New S.coverageBounds and S.decimationTable on the Methods tab; no existing figure changes; nothing is imputed or corrected; not article figures. Coverage: fuel 6.34 L/100 km on logged trips, 6.12 to 7.53 at an assumed 20 % of km outside the logs; gross throughput 18.99 kWh/100 km, 18.5 to 23.6 (on the page's active integration rule, M999, adopted after merging over main; the blind audit re-checked these). These are ranges under stated assumptions, not bounds; the shares are assumed because an OBD plus cloud percentage is not published (M776). Selection: the M739 unlogged-minus-logged differences are shown with intervals (less above 80 km/h, more below 30 km/h). Brackets: six stored decimation studies on their older corpus; others listed as not shown. Shown on the owner's instruction of 2026-12-31, verbatim: '4. W5: coverage selectivity bounds and cadence bias table' (the dashboard says decimation resolution brackets, not bias). Blind audit reproduced the observed rates, cell rates and all mixed values exactly and the selection differences within 0.003 (with cloud units under 1.0 km dropped, as stated on the page). Director: revise, nine edits applied.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Gates.** semantic_gate 3005/0, validate_jsdom passed, page and page-reading tests run locally; CI is the full gate. New ingestion stage coverage_and_brackets; two view guards re-pinned.
+
+Number: taken as M1008 because a parallel change merged as M1007 first; merged over it, payload blocks regenerated.
 
 ## M1007 (2026-12-31): Capacity stage S2: turnover counts on the rated 5.0 Ah reference
 
