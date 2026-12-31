@@ -1,28 +1,28 @@
 {
  "changelogHead": {
-  "date": "2026-12-30",
-  "milestone": "M998"
+  "date": "2026-12-31",
+  "milestone": "M999"
  },
  "dateRange": "May 11 \u2013 Dec 28, 2026",
- "gitHead": "41b0b143",
+ "gitHead": "e409994f",
  "historicalArtifacts": {
   "determinism_check.json": "446-drive standalone artifact, historical",
   "raw_manifest.json note": "describes the 446-drive snapshot, historical"
  },
  "masterMd5": "9d43013775f03224b12ac0d00da2d116",
- "payloadBlocks": 267,
+ "payloadBlocks": 268,
  "rawCorpus": {
   "manifestSha256": "8c903b077547b9a54ce345f33159ebbe46914d8c4981d1c618f4ada8034acb5a",
   "snapshotId": "2026-12-29_a089f279e98cc5b2"
  },
  "sha256": {
-  "cohort_arrays.json": "1aa3a2c6e706605971e0577759f05835d6492a105dc3a307fbaa1d214701e5bb",
-  "compute_summary_arrays.py": "f33bb35c952d0bbed7ae30ce7e080e45da3a881d8d366d6f5adbe5a02420ffe4",
+  "cohort_arrays.json": "43dc73780ce6d40e3f9ce29f603b368a35dd58b6f29cab31f82709d16559011e",
+  "compute_summary_arrays.py": "a5527b1aa638291555cc175fb351567bd2c1e740e8dd53971b494c0161cec62d",
   "drive_master.csv": "e8a67de58a0eb4ed0cd760bbb69e26106d048da2704145f8319db85bd3b061bc",
-  "summary_arrays.json": "68ada69b27fc82a86c8f06e9475531ea84e332b3664495ab380dccc5ea9d64f5",
+  "summary_arrays.json": "c0a22bb2ce7135ed3d6e7715511fadfc33255c2e1083ddb32cf6b4498cbd6443",
   "summary_config.json": "e929b8eaba2c07471edeb54cc9dfef58d8141512a98fa7858bd60329764ea72d",
-  "xtrail_dashboard.html": "68b1c05d6084eb888f4f4430f9b75b1857980e72c406489ea404c74333050ff0",
-  "xtrail_summary.jsx": "5bf6ec627d5bfffe9421a38555034b6a5e6502f81ead99057668ac7d395cc9d3"
+  "xtrail_dashboard.html": "d45f14315f71eed54ae17ec2441dba28010f5ba044dc4319aa9b52b073d96b0d",
+  "xtrail_summary.jsx": "ee514f8cb0a44bfd1ef37f7d0d4713838698c9c055d295942d5258fa63741a74"
  },
  "totalDrives": 948
 }
