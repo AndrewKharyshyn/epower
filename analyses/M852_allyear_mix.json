@@ -443,21 +443,21 @@
  },
  "sensitivityS1_realKmWeights": {
   "exactPct": {
-   "city": 33.855,
-   "mixed": 8.37,
-   "highway": 57.775
+   "city": 33.514,
+   "mixed": 7.839,
+   "highway": 58.647
   },
   "roundedPct": {
-   "city": 34,
+   "city": 33,
    "mixed": 8,
-   "highway": 58
+   "highway": 59
   },
   "differenceToHeadlinePp": {
-   "city": -9.442,
-   "mixed": 1.092,
-   "highway": 8.35
+   "city": -9.783,
+   "mixed": 0.561,
+   "highway": 9.222
   },
-  "weights": "logged OBD km + speed-supported cloud movement outside the logs (M776 snapshot)",
+  "weights": "logged OBD km + speed-supported cloud movement outside the logs (registered monthly cloud result)",
   "methodDisagreement": true,
   "decomposition": {
    "headlineEqualMonthCalendarWeights": {
@@ -466,41 +466,48 @@
     "highway": 49.425
    },
    "S1a_kmWithinSeasonCalendarBetween": {
-    "city": 49.784,
-    "mixed": 7.675,
-    "highway": 42.54
+    "city": 40.034,
+    "mixed": 6.834,
+    "highway": 53.132
    },
    "S1b_kmPooledAllSupportedMonths": {
-    "city": 33.855,
-    "mixed": 8.37,
-    "highway": 57.775
+    "city": 33.514,
+    "mixed": 7.839,
+    "highway": 58.647
    },
    "unloggedKmBoundOnS1b": {
     "allCity": {
-     "city": 41.323,
-     "mixed": 7.289,
-     "highway": 51.388
+     "city": 40.933,
+     "mixed": 6.83,
+     "highway": 52.237
     },
     "allHighway": {
-     "city": 29.421,
-     "mixed": 7.289,
-     "highway": 63.29
+     "city": 29.203,
+     "mixed": 6.83,
+     "highway": 63.967
     }
    },
    "unloggedShareOfRealKmByMonth": {
     "6": 0.1374,
     "7": 0.0098,
-    "8": 0.0473,
-    "9": 0.1852,
-    "10": 0.2471,
+    "8": 0.0472,
+    "9": 0.1851,
+    "10": 0.2472,
     "11": 0.1794,
-    "12": 0.0
+    "12": 0.0964
    },
    "reading": "method disagreement: calendar-month composition versus distribution of logged km; not a measure of accuracy"
   }
  },
  "provenance": {
   "method": "equal weight per calendar month; day-clustered bootstrap seed 42, 4000 draws",
-  "specSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab"
+  "specSha256": "e524abd394c74cb89f89bda824b8df7dba71e3ea1dca47c6da7d7ecd8eaf2240"
+ },
+ "kmWeights": {
+  "classShareCutoff": "2026-12-28",
+  "kmWeightCutoff": "2026-12-27",
+  "kmSource": "analyses/M985_cloud_monthly/M776_cloud_monthly.json",
+  "kmSourceSha256": "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f",
+  "monthsInTwoYears": []
  }
 }

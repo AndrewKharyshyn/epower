@@ -1,0 +1,45 @@
+{
+ "ruling": "analyses/M1004_director_ruling.json",
+ "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "sensitivityAxesSha256": "e10f6808cfe9dcc89cd0414eae223d8a5ae7afee74482f48154c2e01dce8c418",
+ "acknowledged": [
+  {
+   "axis": "BASE (central)",
+   "fgen": 0.527
+  },
+  {
+   "axis": "BSFC optimistic (-6%)",
+   "fgen": 0.546
+  },
+  {
+   "axis": "η_gen low (0.90)",
+   "fgen": 0.508
+  },
+  {
+   "axis": "η_gen high (0.97)",
+   "fgen": 0.534
+  },
+  {
+   "axis": "P_aux low (0.2kW)",
+   "fgen": 0.518
+  },
+  {
+   "axis": "P_aux high (1.2kW)",
+   "fgen": 0.547
+  },
+  {
+   "axis": "cold penalty OFF",
+   "fgen": 0.547
+  },
+  {
+   "axis": "cold penalty heavy (×1.45)",
+   "fgen": 0.517
+  },
+  {
+   "axis": "OPT band wide (1750-2250)",
+   "fgen": 0.527
+  }
+ ],
+ "ownerDecision": "none: no Andrii approval implied or required",
+ "note": "written by script from the stage output of the stopped run; the stage refuses it if the axes hash differs"
+}

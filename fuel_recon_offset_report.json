@@ -4,10 +4,16 @@
  "nDistinctOffsets": 1,
  "imputedWithCorpusConstant": [
   "20260511_185709.csv",
-  "20260512_195020.csv",
   "20260813_145651.csv",
   "20260813_150341.csv"
  ],
  "excludedNanOffset": [],
- "nRows": 720
+ "nRows": 717,
+ "notReconstructable": [
+  "20260512_195020.csv",
+  "20260513_182950.csv",
+  "20260515_075207.csv",
+  "20260603_122008.csv",
+  "20260723_173055.csv"
+ ]
 }

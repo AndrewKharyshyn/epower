@@ -57,6 +57,10 @@ def refresh(d, merged):
             _g['value'] = f"{1 - _fg:.3f}"
         elif _g.get('term') in _eta:
             _g['value'] = f"{float(_eta[_g['term']]):.3f}"
+    with open('fuel_recon_offset_report.json', encoding='utf-8') as fh:      # M1004: written by fuel_recon.py --all, which precedes this stage
+        unrec = json.load(fh).get('notReconstructable', [])
+    R['notReconstructable'] = {'files': unrec, 'n': len(unrec), 'minCoverage': 0.9,
+                               'rule': 'fuel-rate column present, but less than 90 % of engine-on time has a fuel sample'}
     d['generatorTractionRecon'] = R
 
     # ---- Warm/Shoulder cohort splits, refreshed source ----

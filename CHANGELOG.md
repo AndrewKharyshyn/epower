@@ -4,6 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1004 (2026-12-31): M998 independent audit, work package 2: fuel-less drives, month km weights, parked-hours split, adjacent regeneration pairs
+
+**Rationale.** Spec analyses/M1004_spec.md. (A8) A drive whose fuel-rate column has no samples while the engine ran is not reconstructable: 5 drives, not the 3 first counted (20260512_195020 and 20260723_173055 never had a fuel-table row); headline 718 -> 716 drives, closure 716 -> 714, node excess 4.86 % (not closed), f_gen 0.527, range includes 0.5; pre-registered R0 verdict unchanged; census and sensitivities analyses/M1004_fuel_census.json. (A10) Month km weights from the registered cloud result, a month seen in two years pooled: S1a city 40.0 %, highway 53.1 %; the December km weight stops at the cloud export end (953.6 of 1526.9 km); with all OBD km the auditor gets 37.9 / 55.5. (A9) Modelled parked hours split by what the cloud export saw. (A13) Adjacent 1 s pairs only: 7 pairs removed, largest bin move 0.2 pp. Blind audit: A13 confirmed only after its first brief was completed; A9 hours confirmed, unknown-gap count 136 (auditor) vs 135, and its pack-end definition was chosen after seeing the claim, so A9 is not fully blind; A10 arithmetic confirmed. Director accept (research-director agent), no article figure, no owner sign-off required.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Gates.** semantic_gate 3003/0, validate_jsdom passed, related tests run locally; CI is the full gate. Director acknowledgement analyses/M1004_gtr_flip_ack.json; closure re-pinned as the former pin minus 20260515_075207 and 20260603_122008. The generator dependency stamp was re-issued by declaring the four producer stages, which ran today (refresh_gtr_headline re-run afterwards changed no leaf).
+
+
 ## M1003 (2026-12-31): M998 independent audit, work package 1: cloud guards, month texts, driven days, resistance verdict
 
 **Rationale.** Independent audit of M998 (assessment in docs/m998_audit_plan.md): fix the items that need no new analysis, and apply the owner decision of 2026-12-31 that an OBD log is always a real drive.

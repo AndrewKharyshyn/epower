@@ -34,35 +34,35 @@
    "gapTruncationOnlyMaxPct": 0.3451
   },
   "dataQualityNote": {
-   "finding": "The 1500->2000 ms tolerance-widening effect (0.11 kWh corpus-wide) is concentrated in a few drives rather than spread evenly: the top 2 contributor(s) account for 55.3% of it. Per drive (current master): 20260610_094100.csv: nominal 9.905 kWh at 1500 ms, +0.0334 kWh (0.34%) at 2000 ms; 20260515_222240.csv: nominal 2.9667 kWh at 1500 ms, +0.0273 kWh (0.92%) at 2000 ms. These are tolerance sensitivities of drives that carry non-zero released energy, not zero-energy files; the cause (voltage-sample interval relative to the tolerance) is not tested here. The remaining contributors are listed below.",
+   "finding": "The 1500->2000 ms tolerance-widening effect (0.11 kWh corpus-wide) is concentrated in a few drives rather than spread evenly: the top 2 contributor(s) account for 55.3% of it. Per drive (current master): 20260610_094100.csv: nominal 10.2252 kWh at 1500 ms, +0.0334 kWh (0.33%) at 2000 ms; 20260515_222240.csv: nominal 3.0935 kWh at 1500 ms, +0.0273 kWh (0.88%) at 2000 ms. These are tolerance sensitivities of drives that carry non-zero released energy, not zero-energy files; the cause (voltage-sample interval relative to the tolerance) is not tested here. The remaining contributors are listed below.",
    "topContributors": [
     {
      "file": "20260610_094100.csv",
-     "nominalKwh_1500ms": 9.905,
+     "nominalKwh_1500ms": 10.2252,
      "deltaKwh_1500to2000ms": 0.0334,
      "cumulativePctOfTotalWidening": 30.5
     },
     {
      "file": "20260515_222240.csv",
-     "nominalKwh_1500ms": 2.9667,
+     "nominalKwh_1500ms": 3.0935,
      "deltaKwh_1500to2000ms": 0.0273,
      "cumulativePctOfTotalWidening": 55.3
     },
     {
      "file": "20260515_191551.csv",
-     "nominalKwh_1500ms": 1.2062,
+     "nominalKwh_1500ms": 1.2472,
      "deltaKwh_1500to2000ms": 0.0105,
      "cumulativePctOfTotalWidening": 64.8
     },
     {
      "file": "2026-12-01_19-55-00.csv",
-     "nominalKwh_1500ms": 0.818,
+     "nominalKwh_1500ms": 0.8331,
      "deltaKwh_1500to2000ms": 0.0086,
      "cumulativePctOfTotalWidening": 72.7
     },
     {
      "file": "20260523_144629.csv",
-     "nominalKwh_1500ms": 2.5563,
+     "nominalKwh_1500ms": 2.6527,
      "deltaKwh_1500to2000ms": 0.0059,
      "cumulativePctOfTotalWidening": 78.1
     }

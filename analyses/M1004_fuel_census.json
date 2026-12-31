@@ -1,0 +1,6603 @@
+{
+ "spec": "analyses/M1004_spec.md",
+ "rule": "coverage = engine-on time (tools/engine_on_rule.py, above 400 rev/min) with a fuel sample within 5.0 s; eligible at >= 0.9",
+ "nDrivesWithColumn": 723,
+ "nDaysWithColumn": 128,
+ "nEngineRan": 653,
+ "byCadence": {
+  "fast": {
+   "nDrives": 502,
+   "nBelow": 1
+  },
+  "slow": {
+   "nDrives": 219,
+   "nBelow": 3
+  },
+  "unknown": {
+   "nDrives": 2,
+   "nBelow": 1
+  }
+ },
+ "excluded": [
+  {
+   "file": "20260512_195020.csv",
+   "date": "2026-05-12",
+   "cadence": "unknown",
+   "engineOnS": 291.1,
+   "coverage": 0.0,
+   "coverage1p5s": 0.0,
+   "inFuelTable": false
+  },
+  {
+   "file": "20260513_182950.csv",
+   "date": "2026-05-13",
+   "cadence": "fast",
+   "engineOnS": 691.7,
+   "coverage": 0.0,
+   "coverage1p5s": 0.0,
+   "inFuelTable": false
+  },
+  {
+   "file": "20260515_075207.csv",
+   "date": "2026-05-15",
+   "cadence": "slow",
+   "engineOnS": 207.6,
+   "coverage": 0.0,
+   "coverage1p5s": 0.0,
+   "inFuelTable": false
+  },
+  {
+   "file": "20260603_122008.csv",
+   "date": "2026-06-03",
+   "cadence": "slow",
+   "engineOnS": 136.6,
+   "coverage": 0.0,
+   "coverage1p5s": 0.0,
+   "inFuelTable": false
+  },
+  {
+   "file": "20260723_173055.csv",
+   "date": "2026-07-23",
+   "cadence": "slow",
+   "engineOnS": 567.1,
+   "coverage": 0.0,
+   "coverage1p5s": 0.0,
+   "inFuelTable": false
+  }
+ ],
+ "nDaysExcluded": 5,
+ "sensitivities": {
+  "threshold0.5": [
+   "20260512_195020.csv",
+   "20260513_182950.csv",
+   "20260515_075207.csv",
+   "20260603_122008.csv",
+   "20260723_173055.csv"
+  ],
+  "threshold0.99": [
+   "20260512_195020.csv",
+   "20260513_182950.csv",
+   "20260515_075207.csv",
+   "20260603_122008.csv",
+   "20260723_173055.csv"
+  ],
+  "window1.5s": [
+   "20260512_195020.csv",
+   "20260513_182950.csv",
+   "20260515_075207.csv",
+   "20260603_122008.csv",
+   "20260723_173055.csv"
+  ],
+  "noRule": []
+ },
+ "noRuleHeadline": "the published figures before M1004 (git cc987c98: headline 718 drives, f_gen 0.527; closure 716 drives, node excess 4.93 %, not closed)",
+ "drives": [
+  {
+   "file": "20260511_185709.csv",
+   "date": "2026-05-11",
+   "cadence": "unknown",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": false
+  },
+  {
+   "file": "20260512_195020.csv",
+   "date": "2026-05-12",
+   "cadence": "unknown",
+   "engineOnS": 291.1,
+   "coverage": 0.0,
+   "coverage1p5s": 0.0,
+   "inFuelTable": false
+  },
+  {
+   "file": "20260513_182950.csv",
+   "date": "2026-05-13",
+   "cadence": "fast",
+   "engineOnS": 691.7,
+   "coverage": 0.0,
+   "coverage1p5s": 0.0,
+   "inFuelTable": false
+  },
+  {
+   "file": "20260515_075207.csv",
+   "date": "2026-05-15",
+   "cadence": "slow",
+   "engineOnS": 207.6,
+   "coverage": 0.0,
+   "coverage1p5s": 0.0,
+   "inFuelTable": false
+  },
+  {
+   "file": "20260603_122008.csv",
+   "date": "2026-06-03",
+   "cadence": "slow",
+   "engineOnS": 136.6,
+   "coverage": 0.0,
+   "coverage1p5s": 0.0,
+   "inFuelTable": false
+  },
+  {
+   "file": "20260723_173055.csv",
+   "date": "2026-07-23",
+   "cadence": "slow",
+   "engineOnS": 567.1,
+   "coverage": 0.0,
+   "coverage1p5s": 0.0,
+   "inFuelTable": false
+  },
+  {
+   "file": "20260812_085229.csv",
+   "date": "2026-08-12",
+   "cadence": "slow",
+   "engineOnS": 109.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260812_093511.csv",
+   "date": "2026-08-12",
+   "cadence": "slow",
+   "engineOnS": 112.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260813_115220.csv",
+   "date": "2026-08-13",
+   "cadence": "slow",
+   "engineOnS": 214.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260813_144601.csv",
+   "date": "2026-08-13",
+   "cadence": "slow",
+   "engineOnS": 37.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260813_145651.csv",
+   "date": "2026-08-13",
+   "cadence": "slow",
+   "engineOnS": 127.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260813_150341.csv",
+   "date": "2026-08-13",
+   "cadence": "slow",
+   "engineOnS": 159.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260814_101007.csv",
+   "date": "2026-08-14",
+   "cadence": "fast",
+   "engineOnS": 113.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260814_102213.csv",
+   "date": "2026-08-14",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260814_121438.csv",
+   "date": "2026-08-14",
+   "cadence": "fast",
+   "engineOnS": 135.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260814_122308.csv",
+   "date": "2026-08-14",
+   "cadence": "fast",
+   "engineOnS": 80.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260814_182203.csv",
+   "date": "2026-08-14",
+   "cadence": "fast",
+   "engineOnS": 961.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260814_213416.csv",
+   "date": "2026-08-14",
+   "cadence": "fast",
+   "engineOnS": 916.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260816_165356.csv",
+   "date": "2026-08-16",
+   "cadence": "fast",
+   "engineOnS": 238.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260816_171638.csv",
+   "date": "2026-08-16",
+   "cadence": "fast",
+   "engineOnS": 425.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260816_173527.csv",
+   "date": "2026-08-16",
+   "cadence": "fast",
+   "engineOnS": 53.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260816_174235.csv",
+   "date": "2026-08-16",
+   "cadence": "fast",
+   "engineOnS": 61.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260817_084821.csv",
+   "date": "2026-08-17",
+   "cadence": "fast",
+   "engineOnS": 339.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260817_175652.csv",
+   "date": "2026-08-17",
+   "cadence": "fast",
+   "engineOnS": 126.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260817_181818.csv",
+   "date": "2026-08-17",
+   "cadence": "fast",
+   "engineOnS": 124.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260817_183543.csv",
+   "date": "2026-08-17",
+   "cadence": "fast",
+   "engineOnS": 1104.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260818_092516.csv",
+   "date": "2026-08-18",
+   "cadence": "fast",
+   "engineOnS": 225.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260818_111200.csv",
+   "date": "2026-08-18",
+   "cadence": "fast",
+   "engineOnS": 765.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260818_124141.csv",
+   "date": "2026-08-18",
+   "cadence": "fast",
+   "engineOnS": 88.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260818_140544.csv",
+   "date": "2026-08-18",
+   "cadence": "fast",
+   "engineOnS": 445.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260818_150110.csv",
+   "date": "2026-08-18",
+   "cadence": "fast",
+   "engineOnS": 165.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260819_123747.csv",
+   "date": "2026-08-19",
+   "cadence": "fast",
+   "engineOnS": 97.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260819_124907.csv",
+   "date": "2026-08-19",
+   "cadence": "fast",
+   "engineOnS": 553.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260819_135903.csv",
+   "date": "2026-08-19",
+   "cadence": "fast",
+   "engineOnS": 675.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260820_105758.csv",
+   "date": "2026-08-20",
+   "cadence": "fast",
+   "engineOnS": 1222.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260820_201853.csv",
+   "date": "2026-08-20",
+   "cadence": "fast",
+   "engineOnS": 775.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260820_214927.csv",
+   "date": "2026-08-20",
+   "cadence": "fast",
+   "engineOnS": 672.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260820_225027.csv",
+   "date": "2026-08-20",
+   "cadence": "fast",
+   "engineOnS": 108.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260821_081939.csv",
+   "date": "2026-08-21",
+   "cadence": "fast",
+   "engineOnS": 975.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260821_193713.csv",
+   "date": "2026-08-21",
+   "cadence": "fast",
+   "engineOnS": 293.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260821_205225.csv",
+   "date": "2026-08-21",
+   "cadence": "fast",
+   "engineOnS": 354.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260821_225137.csv",
+   "date": "2026-08-21",
+   "cadence": "fast",
+   "engineOnS": 712.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260822_102139.csv",
+   "date": "2026-08-22",
+   "cadence": "fast",
+   "engineOnS": 419.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260822_110317.csv",
+   "date": "2026-08-22",
+   "cadence": "fast",
+   "engineOnS": 759.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260822_141715.csv",
+   "date": "2026-08-22",
+   "cadence": "fast",
+   "engineOnS": 623.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260822_173539.csv",
+   "date": "2026-08-22",
+   "cadence": "fast",
+   "engineOnS": 378.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260822_191324.csv",
+   "date": "2026-08-22",
+   "cadence": "fast",
+   "engineOnS": 283.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260822_205359.csv",
+   "date": "2026-08-22",
+   "cadence": "fast",
+   "engineOnS": 210.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260822_215052.csv",
+   "date": "2026-08-22",
+   "cadence": "fast",
+   "engineOnS": 703.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260823_152957.csv",
+   "date": "2026-08-23",
+   "cadence": "fast",
+   "engineOnS": 492.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260823_161315.csv",
+   "date": "2026-08-23",
+   "cadence": "fast",
+   "engineOnS": 346.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260823_210116.csv",
+   "date": "2026-08-23",
+   "cadence": "fast",
+   "engineOnS": 734.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260824_081823.csv",
+   "date": "2026-08-24",
+   "cadence": "fast",
+   "engineOnS": 473.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260824_104612.csv",
+   "date": "2026-08-24",
+   "cadence": "fast",
+   "engineOnS": 402.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260824_133602.csv",
+   "date": "2026-08-24",
+   "cadence": "fast",
+   "engineOnS": 142.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260824_174511.csv",
+   "date": "2026-08-24",
+   "cadence": "fast",
+   "engineOnS": 370.4,
+   "coverage": 1.0,
+   "coverage1p5s": 0.9937,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260824_202635.csv",
+   "date": "2026-08-24",
+   "cadence": "fast",
+   "engineOnS": 438.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260824_212048.csv",
+   "date": "2026-08-24",
+   "cadence": "fast",
+   "engineOnS": 698.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260824_222425.csv",
+   "date": "2026-08-24",
+   "cadence": "fast",
+   "engineOnS": 89.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260825_102604.csv",
+   "date": "2026-08-25",
+   "cadence": "fast",
+   "engineOnS": 498.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260825_123247.csv",
+   "date": "2026-08-25",
+   "cadence": "fast",
+   "engineOnS": 594.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260825_183427.csv",
+   "date": "2026-08-25",
+   "cadence": "fast",
+   "engineOnS": 955.7,
+   "coverage": 1.0,
+   "coverage1p5s": 0.9977,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260826_203739.csv",
+   "date": "2026-08-26",
+   "cadence": "fast",
+   "engineOnS": 1049.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260826_224518.csv",
+   "date": "2026-08-26",
+   "cadence": "fast",
+   "engineOnS": 833.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260828_202030.csv",
+   "date": "2026-08-28",
+   "cadence": "fast",
+   "engineOnS": 1153.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260829_100447.csv",
+   "date": "2026-08-29",
+   "cadence": "fast",
+   "engineOnS": 1135.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260829_191404.csv",
+   "date": "2026-08-29",
+   "cadence": "fast",
+   "engineOnS": 190.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260829_193046.csv",
+   "date": "2026-08-29",
+   "cadence": "fast",
+   "engineOnS": 189.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260829_194121.csv",
+   "date": "2026-08-29",
+   "cadence": "fast",
+   "engineOnS": 90.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260830_121043.csv",
+   "date": "2026-08-30",
+   "cadence": "fast",
+   "engineOnS": 148.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260830_122801.csv",
+   "date": "2026-08-30",
+   "cadence": "fast",
+   "engineOnS": 546.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260830_125410.csv",
+   "date": "2026-08-30",
+   "cadence": "fast",
+   "engineOnS": 3912.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260830_155318.csv",
+   "date": "2026-08-30",
+   "cadence": "fast",
+   "engineOnS": 2623.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260830_165926.csv",
+   "date": "2026-08-30",
+   "cadence": "fast",
+   "engineOnS": 3316.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260830_190907.csv",
+   "date": "2026-08-30",
+   "cadence": "fast",
+   "engineOnS": 187.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260830_192834.csv",
+   "date": "2026-08-30",
+   "cadence": "fast",
+   "engineOnS": 379.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260830_200617.csv",
+   "date": "2026-08-30",
+   "cadence": "fast",
+   "engineOnS": 75.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260831_134403.csv",
+   "date": "2026-08-31",
+   "cadence": "fast",
+   "engineOnS": 151.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260831_201658.csv",
+   "date": "2026-08-31",
+   "cadence": "fast",
+   "engineOnS": 92.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260831_203855.csv",
+   "date": "2026-08-31",
+   "cadence": "fast",
+   "engineOnS": 506.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260901_074917.csv",
+   "date": "2026-09-01",
+   "cadence": "fast",
+   "engineOnS": 143.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260901_080956.csv",
+   "date": "2026-09-01",
+   "cadence": "fast",
+   "engineOnS": 123.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260901_111543.csv",
+   "date": "2026-09-01",
+   "cadence": "fast",
+   "engineOnS": 170.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260901_112814.csv",
+   "date": "2026-09-01",
+   "cadence": "fast",
+   "engineOnS": 104.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260902_074300.csv",
+   "date": "2026-09-02",
+   "cadence": "fast",
+   "engineOnS": 79.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260902_075316.csv",
+   "date": "2026-09-02",
+   "cadence": "fast",
+   "engineOnS": 243.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260902_201704.csv",
+   "date": "2026-09-02",
+   "cadence": "fast",
+   "engineOnS": 137.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260902_203318.csv",
+   "date": "2026-09-02",
+   "cadence": "fast",
+   "engineOnS": 55.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260902_204646.csv",
+   "date": "2026-09-02",
+   "cadence": "fast",
+   "engineOnS": 302.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260902_211511.csv",
+   "date": "2026-09-02",
+   "cadence": "fast",
+   "engineOnS": 184.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260903_074822.csv",
+   "date": "2026-09-03",
+   "cadence": "fast",
+   "engineOnS": 150.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260903_080232.csv",
+   "date": "2026-09-03",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260903_082326.csv",
+   "date": "2026-09-03",
+   "cadence": "fast",
+   "engineOnS": 89.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260903_200514.csv",
+   "date": "2026-09-03",
+   "cadence": "fast",
+   "engineOnS": 101.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260903_213855.csv",
+   "date": "2026-09-03",
+   "cadence": "fast",
+   "engineOnS": 329.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260904_075123.csv",
+   "date": "2026-09-04",
+   "cadence": "fast",
+   "engineOnS": 139.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260904_080352.csv",
+   "date": "2026-09-04",
+   "cadence": "fast",
+   "engineOnS": 44.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260904_203411.csv",
+   "date": "2026-09-04",
+   "cadence": "fast",
+   "engineOnS": 503.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_103157.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 162.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_104841.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 121.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_110415.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 99.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_122311.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 99.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_123511.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 39.8,
+   "coverage": 1.0,
+   "coverage1p5s": 0.952,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_124450.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 142.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_162310.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 125.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_163145.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 79.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_164824.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 271.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_172322.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 413.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_175245.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 79.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260905_183226.csv",
+   "date": "2026-09-05",
+   "cadence": "fast",
+   "engineOnS": 96.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260906_121520.csv",
+   "date": "2026-09-06",
+   "cadence": "fast",
+   "engineOnS": 127.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260906_122920.csv",
+   "date": "2026-09-06",
+   "cadence": "fast",
+   "engineOnS": 160.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260906_130754.csv",
+   "date": "2026-09-06",
+   "cadence": "slow",
+   "engineOnS": 72.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260906_131945.csv",
+   "date": "2026-09-06",
+   "cadence": "slow",
+   "engineOnS": 112.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260906_134827.csv",
+   "date": "2026-09-06",
+   "cadence": "slow",
+   "engineOnS": 81.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260906_195140.csv",
+   "date": "2026-09-06",
+   "cadence": "slow",
+   "engineOnS": 164.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260906_201552.csv",
+   "date": "2026-09-06",
+   "cadence": "slow",
+   "engineOnS": 228.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260907_074534.csv",
+   "date": "2026-09-07",
+   "cadence": "slow",
+   "engineOnS": 256.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260907_080214.csv",
+   "date": "2026-09-07",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260907_081855.csv",
+   "date": "2026-09-07",
+   "cadence": "slow",
+   "engineOnS": 14.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260907_082522.csv",
+   "date": "2026-09-07",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260907_165532.csv",
+   "date": "2026-09-07",
+   "cadence": "slow",
+   "engineOnS": 116.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260907_171659.csv",
+   "date": "2026-09-07",
+   "cadence": "slow",
+   "engineOnS": 88.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260907_172745.csv",
+   "date": "2026-09-07",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260907_174600.csv",
+   "date": "2026-09-07",
+   "cadence": "slow",
+   "engineOnS": 96.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260908_074435.csv",
+   "date": "2026-09-08",
+   "cadence": "slow",
+   "engineOnS": 322.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260908_075934.csv",
+   "date": "2026-09-08",
+   "cadence": "slow",
+   "engineOnS": 74.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260908_085530.csv",
+   "date": "2026-09-08",
+   "cadence": "slow",
+   "engineOnS": 260.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260908_123156.csv",
+   "date": "2026-09-08",
+   "cadence": "slow",
+   "engineOnS": 82.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260908_124726.csv",
+   "date": "2026-09-08",
+   "cadence": "slow",
+   "engineOnS": 156.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260909_073950.csv",
+   "date": "2026-09-09",
+   "cadence": "slow",
+   "engineOnS": 181.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260909_075611.csv",
+   "date": "2026-09-09",
+   "cadence": "slow",
+   "engineOnS": 83.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260909_133503.csv",
+   "date": "2026-09-09",
+   "cadence": "slow",
+   "engineOnS": 98.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260909_140527.csv",
+   "date": "2026-09-09",
+   "cadence": "slow",
+   "engineOnS": 46.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260909_143711.csv",
+   "date": "2026-09-09",
+   "cadence": "slow",
+   "engineOnS": 132.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260909_153731.csv",
+   "date": "2026-09-09",
+   "cadence": "slow",
+   "engineOnS": 132.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260909_154548.csv",
+   "date": "2026-09-09",
+   "cadence": "slow",
+   "engineOnS": 182.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260910_074344.csv",
+   "date": "2026-09-10",
+   "cadence": "slow",
+   "engineOnS": 139.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260910_075908.csv",
+   "date": "2026-09-10",
+   "cadence": "slow",
+   "engineOnS": 29.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260910_081613.csv",
+   "date": "2026-09-10",
+   "cadence": "slow",
+   "engineOnS": 74.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260910_135648.csv",
+   "date": "2026-09-10",
+   "cadence": "slow",
+   "engineOnS": 97.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "20260910_143202.csv",
+   "date": "2026-09-10",
+   "cadence": "slow",
+   "engineOnS": 223.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-11_07-42-27.csv",
+   "date": "2026-09-11",
+   "cadence": "slow",
+   "engineOnS": 183.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-11_08-01-27.csv",
+   "date": "2026-09-11",
+   "cadence": "slow",
+   "engineOnS": 91.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-11_15-04-47.csv",
+   "date": "2026-09-11",
+   "cadence": "slow",
+   "engineOnS": 95.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-11_15-23-18.csv",
+   "date": "2026-09-11",
+   "cadence": "slow",
+   "engineOnS": 76.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-11_19-24-41.csv",
+   "date": "2026-09-11",
+   "cadence": "slow",
+   "engineOnS": 109.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-11_19-37-40.csv",
+   "date": "2026-09-11",
+   "cadence": "slow",
+   "engineOnS": 197.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-11_21-57-07.csv",
+   "date": "2026-09-11",
+   "cadence": "slow",
+   "engineOnS": 547.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-12_13-25-13.csv",
+   "date": "2026-09-12",
+   "cadence": "slow",
+   "engineOnS": 113.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-12_13-33-36.csv",
+   "date": "2026-09-12",
+   "cadence": "slow",
+   "engineOnS": 115.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-12_13-57-02.csv",
+   "date": "2026-09-12",
+   "cadence": "slow",
+   "engineOnS": 97.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-12_14-15-41.csv",
+   "date": "2026-09-12",
+   "cadence": "slow",
+   "engineOnS": 119.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-12_14-48-27.csv",
+   "date": "2026-09-12",
+   "cadence": "slow",
+   "engineOnS": 86.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-12_15-01-43.csv",
+   "date": "2026-09-12",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-12_16-59-34.csv",
+   "date": "2026-09-12",
+   "cadence": "slow",
+   "engineOnS": 542.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_11-48-59.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 140.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_12-01-09.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 70.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_12-08-25.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_12-22-44.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 68.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_13-01-46.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 1048.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_13-46-17.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 1396.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_17-11-06.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 259.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_19-00-19.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 75.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_19-10-18.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 279.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_19-45-44.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 1400.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-13_20-30-29.csv",
+   "date": "2026-09-13",
+   "cadence": "slow",
+   "engineOnS": 1043.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-14_07-36-58.csv",
+   "date": "2026-09-14",
+   "cadence": "slow",
+   "engineOnS": 195.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-14_07-50-59.csv",
+   "date": "2026-09-14",
+   "cadence": "slow",
+   "engineOnS": 125.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-14_16-56-10.csv",
+   "date": "2026-09-14",
+   "cadence": "slow",
+   "engineOnS": 86.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-14_17-08-07.csv",
+   "date": "2026-09-14",
+   "cadence": "slow",
+   "engineOnS": 200.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-14_18-09-48.csv",
+   "date": "2026-09-14",
+   "cadence": "slow",
+   "engineOnS": 87.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-14_18-49-32.csv",
+   "date": "2026-09-14",
+   "cadence": "slow",
+   "engineOnS": 118.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-15_07-49-33.csv",
+   "date": "2026-09-15",
+   "cadence": "slow",
+   "engineOnS": 309.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-15_08-06-11.csv",
+   "date": "2026-09-15",
+   "cadence": "slow",
+   "engineOnS": 301.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-15_14-44-40.csv",
+   "date": "2026-09-15",
+   "cadence": "slow",
+   "engineOnS": 75.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-16_07-35-39.csv",
+   "date": "2026-09-16",
+   "cadence": "slow",
+   "engineOnS": 366.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-16_07-49-37.csv",
+   "date": "2026-09-16",
+   "cadence": "slow",
+   "engineOnS": 121.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-16_13-54-36.csv",
+   "date": "2026-09-16",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-16_14-01-15.csv",
+   "date": "2026-09-16",
+   "cadence": "slow",
+   "engineOnS": 84.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-16_14-40-56.csv",
+   "date": "2026-09-16",
+   "cadence": "slow",
+   "engineOnS": 113.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-16_18-07-46.csv",
+   "date": "2026-09-16",
+   "cadence": "slow",
+   "engineOnS": 41.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-16_18-17-21.csv",
+   "date": "2026-09-16",
+   "cadence": "slow",
+   "engineOnS": 64.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-16_19-00-34.csv",
+   "date": "2026-09-16",
+   "cadence": "slow",
+   "engineOnS": 213.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-16_19-29-42.csv",
+   "date": "2026-09-16",
+   "cadence": "slow",
+   "engineOnS": 439.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-17_07-42-09.csv",
+   "date": "2026-09-17",
+   "cadence": "slow",
+   "engineOnS": 197.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-17_08-01-31.csv",
+   "date": "2026-09-17",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-17_08-17-51.csv",
+   "date": "2026-09-17",
+   "cadence": "slow",
+   "engineOnS": 89.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-17_18-42-24.csv",
+   "date": "2026-09-17",
+   "cadence": "slow",
+   "engineOnS": 62.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-17_18-50-09.csv",
+   "date": "2026-09-17",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-17_19-54-00.csv",
+   "date": "2026-09-17",
+   "cadence": "slow",
+   "engineOnS": 452.4,
+   "coverage": 1.0,
+   "coverage1p5s": 0.9949,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-18_07-43-41.csv",
+   "date": "2026-09-18",
+   "cadence": "slow",
+   "engineOnS": 174.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-18_08-01-32.csv",
+   "date": "2026-09-18",
+   "cadence": "slow",
+   "engineOnS": 81.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-19_09-36-29.csv",
+   "date": "2026-09-19",
+   "cadence": "slow",
+   "engineOnS": 201.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-19_12-04-29.csv",
+   "date": "2026-09-19",
+   "cadence": "slow",
+   "engineOnS": 92.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-19_12-17-53.csv",
+   "date": "2026-09-19",
+   "cadence": "slow",
+   "engineOnS": 127.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-19_12-56-56.csv",
+   "date": "2026-09-19",
+   "cadence": "slow",
+   "engineOnS": 211.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-19_13-06-20.csv",
+   "date": "2026-09-19",
+   "cadence": "slow",
+   "engineOnS": 87.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-19_15-44-41.csv",
+   "date": "2026-09-19",
+   "cadence": "slow",
+   "engineOnS": 236.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-19_17-22-21.csv",
+   "date": "2026-09-19",
+   "cadence": "slow",
+   "engineOnS": 75.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-19_17-42-40.csv",
+   "date": "2026-09-19",
+   "cadence": "slow",
+   "engineOnS": 386.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-20_06-44-20.csv",
+   "date": "2026-09-20",
+   "cadence": "slow",
+   "engineOnS": 646.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-20_10-38-25.csv",
+   "date": "2026-09-20",
+   "cadence": "slow",
+   "engineOnS": 96.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-20_11-23-27.csv",
+   "date": "2026-09-20",
+   "cadence": "slow",
+   "engineOnS": 68.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-20_18-02-44.csv",
+   "date": "2026-09-20",
+   "cadence": "slow",
+   "engineOnS": 131.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-20_19-27-18.csv",
+   "date": "2026-09-20",
+   "cadence": "slow",
+   "engineOnS": 72.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-20_20-25-25.csv",
+   "date": "2026-09-20",
+   "cadence": "slow",
+   "engineOnS": 112.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-20_20-52-42.csv",
+   "date": "2026-09-20",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-20_20-59-21.csv",
+   "date": "2026-09-20",
+   "cadence": "slow",
+   "engineOnS": 124.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-21_07-36-37.csv",
+   "date": "2026-09-21",
+   "cadence": "slow",
+   "engineOnS": 170.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-21_07-50-20.csv",
+   "date": "2026-09-21",
+   "cadence": "slow",
+   "engineOnS": 143.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-21_12-02-22.csv",
+   "date": "2026-09-21",
+   "cadence": "slow",
+   "engineOnS": 163.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-21_20-35-24.csv",
+   "date": "2026-09-21",
+   "cadence": "slow",
+   "engineOnS": 157.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-21_20-55-26.csv",
+   "date": "2026-09-21",
+   "cadence": "slow",
+   "engineOnS": 263.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-22_07-45-42.csv",
+   "date": "2026-09-22",
+   "cadence": "slow",
+   "engineOnS": 300.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-22_07-59-37.csv",
+   "date": "2026-09-22",
+   "cadence": "slow",
+   "engineOnS": 70.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-22_11-55-57.csv",
+   "date": "2026-09-22",
+   "cadence": "slow",
+   "engineOnS": 312.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-22_16-13-42.csv",
+   "date": "2026-09-22",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-22_16-21-26.csv",
+   "date": "2026-09-22",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-22_21-59-14.csv",
+   "date": "2026-09-22",
+   "cadence": "slow",
+   "engineOnS": 245.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-22_22-14-10.csv",
+   "date": "2026-09-22",
+   "cadence": "slow",
+   "engineOnS": 389.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-23_07-39-38.csv",
+   "date": "2026-09-23",
+   "cadence": "slow",
+   "engineOnS": 212.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-23_07-51-39.csv",
+   "date": "2026-09-23",
+   "cadence": "slow",
+   "engineOnS": 72.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-23_08-11-14.csv",
+   "date": "2026-09-23",
+   "cadence": "slow",
+   "engineOnS": 92.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-23_18-33-22.csv",
+   "date": "2026-09-23",
+   "cadence": "slow",
+   "engineOnS": 273.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-24_20-27-48.csv",
+   "date": "2026-09-24",
+   "cadence": "slow",
+   "engineOnS": 271.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-24_22-29-34.csv",
+   "date": "2026-09-24",
+   "cadence": "slow",
+   "engineOnS": 189.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-25_13-48-33.csv",
+   "date": "2026-09-25",
+   "cadence": "slow",
+   "engineOnS": 365.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-25_14-09-21.csv",
+   "date": "2026-09-25",
+   "cadence": "slow",
+   "engineOnS": 172.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-25_14-30-29.csv",
+   "date": "2026-09-25",
+   "cadence": "slow",
+   "engineOnS": 194.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-25_19-55-15.csv",
+   "date": "2026-09-25",
+   "cadence": "slow",
+   "engineOnS": 133.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-25_20-14-16.csv",
+   "date": "2026-09-25",
+   "cadence": "slow",
+   "engineOnS": 107.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-26_12-07-59.csv",
+   "date": "2026-09-26",
+   "cadence": "slow",
+   "engineOnS": 134.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-26_12-21-17.csv",
+   "date": "2026-09-26",
+   "cadence": "slow",
+   "engineOnS": 111.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-26_13-05-40.csv",
+   "date": "2026-09-26",
+   "cadence": "slow",
+   "engineOnS": 90.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-26_13-47-37.csv",
+   "date": "2026-09-26",
+   "cadence": "slow",
+   "engineOnS": 102.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-26_14-06-50.csv",
+   "date": "2026-09-26",
+   "cadence": "slow",
+   "engineOnS": 83.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-26_16-47-35.csv",
+   "date": "2026-09-26",
+   "cadence": "slow",
+   "engineOnS": 973.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-26_17-57-23.csv",
+   "date": "2026-09-26",
+   "cadence": "slow",
+   "engineOnS": 94.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-26_18-08-40.csv",
+   "date": "2026-09-26",
+   "cadence": "slow",
+   "engineOnS": 76.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-26_20-00-42.csv",
+   "date": "2026-09-26",
+   "cadence": "slow",
+   "engineOnS": 842.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_13-43-58.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 118.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_13-54-46.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 100.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_14-12-39.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 87.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_14-54-46.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 124.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_15-12-43.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 356.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_16-50-42.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 138.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_17-01-21.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 83.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_17-15-25.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_17-34-35.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 143.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_17-49-23.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 96.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_19-57-33.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 227.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-27_22-04-51.csv",
+   "date": "2026-09-27",
+   "cadence": "slow",
+   "engineOnS": 134.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-28_21-24-27.csv",
+   "date": "2026-09-28",
+   "cadence": "slow",
+   "engineOnS": 560.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-29_10-00-34.csv",
+   "date": "2026-09-29",
+   "cadence": "slow",
+   "engineOnS": 133.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-29_10-13-01.csv",
+   "date": "2026-09-29",
+   "cadence": "slow",
+   "engineOnS": 79.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-29_10-21-46.csv",
+   "date": "2026-09-29",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-29_20-39-13.csv",
+   "date": "2026-09-29",
+   "cadence": "slow",
+   "engineOnS": 132.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-29_22-10-11.csv",
+   "date": "2026-09-29",
+   "cadence": "slow",
+   "engineOnS": 105.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-29_22-22-40.csv",
+   "date": "2026-09-29",
+   "cadence": "slow",
+   "engineOnS": 80.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-30_08-08-32.csv",
+   "date": "2026-09-30",
+   "cadence": "slow",
+   "engineOnS": 167.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-30_08-21-17.csv",
+   "date": "2026-09-30",
+   "cadence": "slow",
+   "engineOnS": 40.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-30_10-39-05.csv",
+   "date": "2026-09-30",
+   "cadence": "slow",
+   "engineOnS": 85.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-30_10-51-47.csv",
+   "date": "2026-09-30",
+   "cadence": "slow",
+   "engineOnS": 87.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-30_20-12-47.csv",
+   "date": "2026-09-30",
+   "cadence": "slow",
+   "engineOnS": 102.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-09-30_20-39-00.csv",
+   "date": "2026-09-30",
+   "cadence": "slow",
+   "engineOnS": 431.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-01_07-38-47.csv",
+   "date": "2026-10-01",
+   "cadence": "slow",
+   "engineOnS": 162.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-01_07-57-02.csv",
+   "date": "2026-10-01",
+   "cadence": "slow",
+   "engineOnS": 29.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-01_08-14-08.csv",
+   "date": "2026-10-01",
+   "cadence": "slow",
+   "engineOnS": 239.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-01_16-45-44.csv",
+   "date": "2026-10-01",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-01_16-57-31.csv",
+   "date": "2026-10-01",
+   "cadence": "fast",
+   "engineOnS": 115.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-01_17-40-07.csv",
+   "date": "2026-10-01",
+   "cadence": "fast",
+   "engineOnS": 69.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-01_18-19-32.csv",
+   "date": "2026-10-01",
+   "cadence": "fast",
+   "engineOnS": 261.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-01_19-58-38.csv",
+   "date": "2026-10-01",
+   "cadence": "fast",
+   "engineOnS": 476.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-02_07-50-49.csv",
+   "date": "2026-10-02",
+   "cadence": "fast",
+   "engineOnS": 187.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-02_08-04-04.csv",
+   "date": "2026-10-02",
+   "cadence": "fast",
+   "engineOnS": 178.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-02_19-04-06.csv",
+   "date": "2026-10-02",
+   "cadence": "fast",
+   "engineOnS": 172.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-02_19-35-32.csv",
+   "date": "2026-10-02",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-02_21-02-25.csv",
+   "date": "2026-10-02",
+   "cadence": "fast",
+   "engineOnS": 150.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_09-48-44.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 247.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_09-58-07.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_10-03-24.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_12-06-18.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_14-33-03.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 124.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_15-01-24.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 108.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_16-02-23.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 87.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_16-19-05.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 196.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_16-39-03.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 97.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_17-05-43.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 180.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_17-27-25.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_18-32-35.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 335.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-03_18-52-09.csv",
+   "date": "2026-10-03",
+   "cadence": "fast",
+   "engineOnS": 118.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-04_11-38-19.csv",
+   "date": "2026-10-04",
+   "cadence": "fast",
+   "engineOnS": 188.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-04_12-02-58.csv",
+   "date": "2026-10-04",
+   "cadence": "fast",
+   "engineOnS": 74.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-04_12-13-56.csv",
+   "date": "2026-10-04",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-04_12-52-59.csv",
+   "date": "2026-10-04",
+   "cadence": "fast",
+   "engineOnS": 113.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-04_13-05-56.csv",
+   "date": "2026-10-04",
+   "cadence": "fast",
+   "engineOnS": 108.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-04_14-38-51.csv",
+   "date": "2026-10-04",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-04_14-52-00.csv",
+   "date": "2026-10-04",
+   "cadence": "fast",
+   "engineOnS": 167.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-05_07-41-08.csv",
+   "date": "2026-10-05",
+   "cadence": "fast",
+   "engineOnS": 374.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-05_07-55-02.csv",
+   "date": "2026-10-05",
+   "cadence": "fast",
+   "engineOnS": 108.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-05_11-23-02.csv",
+   "date": "2026-10-05",
+   "cadence": "fast",
+   "engineOnS": 85.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-05_11-38-00.csv",
+   "date": "2026-10-05",
+   "cadence": "fast",
+   "engineOnS": 114.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-06_07-41-04.csv",
+   "date": "2026-10-06",
+   "cadence": "fast",
+   "engineOnS": 324.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-06_07-58-35.csv",
+   "date": "2026-10-06",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-06_08-14-57.csv",
+   "date": "2026-10-06",
+   "cadence": "fast",
+   "engineOnS": 121.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-06_19-50-08.csv",
+   "date": "2026-10-06",
+   "cadence": "fast",
+   "engineOnS": 73.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-06_20-13-30.csv",
+   "date": "2026-10-06",
+   "cadence": "fast",
+   "engineOnS": 123.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-06_20-38-00.csv",
+   "date": "2026-10-06",
+   "cadence": "fast",
+   "engineOnS": 442.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-07_07-41-59.csv",
+   "date": "2026-10-07",
+   "cadence": "fast",
+   "engineOnS": 311.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-07_07-57-02.csv",
+   "date": "2026-10-07",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-07_08-16-33.csv",
+   "date": "2026-10-07",
+   "cadence": "fast",
+   "engineOnS": 259.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-07_18-52-44.csv",
+   "date": "2026-10-07",
+   "cadence": "fast",
+   "engineOnS": 136.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-07_22-13-43.csv",
+   "date": "2026-10-07",
+   "cadence": "fast",
+   "engineOnS": 154.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_07-35-40.csv",
+   "date": "2026-10-08",
+   "cadence": "fast",
+   "engineOnS": 355.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_07-54-51.csv",
+   "date": "2026-10-08",
+   "cadence": "fast",
+   "engineOnS": 173.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_08-34-36.csv",
+   "date": "2026-10-08",
+   "cadence": "fast",
+   "engineOnS": 569.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_10-14-58.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 777.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_10-55-20.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 122.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_11-57-02.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 100.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_12-06-51.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 164.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_12-43-34.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 86.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_12-54-39.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 117.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_15-35-05.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 85.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_15-45-19.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 68.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_19-58-51.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 281.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_20-28-00.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 87.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_21-05-51.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 98.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-08_21-24-03.csv",
+   "date": "2026-10-08",
+   "cadence": "slow",
+   "engineOnS": 81.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-09_19-06-39.csv",
+   "date": "2026-10-09",
+   "cadence": "slow",
+   "engineOnS": 398.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-09_19-53-19.csv",
+   "date": "2026-10-09",
+   "cadence": "slow",
+   "engineOnS": 679.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-09_20-36-10.csv",
+   "date": "2026-10-09",
+   "cadence": "slow",
+   "engineOnS": 762.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-09_21-27-00.csv",
+   "date": "2026-10-09",
+   "cadence": "slow",
+   "engineOnS": 154.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-09_21-50-51.csv",
+   "date": "2026-10-09",
+   "cadence": "slow",
+   "engineOnS": 103.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-10_06-57-23.csv",
+   "date": "2026-10-10",
+   "cadence": "fast",
+   "engineOnS": 4228.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-10_14-09-42.csv",
+   "date": "2026-10-10",
+   "cadence": "fast",
+   "engineOnS": 299.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-10_15-53-26.csv",
+   "date": "2026-10-10",
+   "cadence": "fast",
+   "engineOnS": 183.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-10_19-49-29.csv",
+   "date": "2026-10-10",
+   "cadence": "fast",
+   "engineOnS": 3708.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-10_21-41-35.csv",
+   "date": "2026-10-10",
+   "cadence": "fast",
+   "engineOnS": 92.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-11_10-42-38.csv",
+   "date": "2026-10-11",
+   "cadence": "fast",
+   "engineOnS": 181.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-11_11-10-55.csv",
+   "date": "2026-10-11",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-11_12-38-17.csv",
+   "date": "2026-10-11",
+   "cadence": "fast",
+   "engineOnS": 231.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-11_13-16-22.csv",
+   "date": "2026-10-11",
+   "cadence": "fast",
+   "engineOnS": 195.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-11_13-59-37.csv",
+   "date": "2026-10-11",
+   "cadence": "fast",
+   "engineOnS": 307.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-11_14-26-47.csv",
+   "date": "2026-10-11",
+   "cadence": "fast",
+   "engineOnS": 130.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-11_15-16-20.csv",
+   "date": "2026-10-11",
+   "cadence": "fast",
+   "engineOnS": 95.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-12_08-41-25.csv",
+   "date": "2026-10-12",
+   "cadence": "fast",
+   "engineOnS": 400.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-12_09-24-15.csv",
+   "date": "2026-10-12",
+   "cadence": "fast",
+   "engineOnS": 79.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-12_09-36-13.csv",
+   "date": "2026-10-12",
+   "cadence": "fast",
+   "engineOnS": 70.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_07-42-34.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 539.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_07-56-36.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_08-10-25.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 371.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_08-26-07.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 69.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_15-41-11.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_16-00-43.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 126.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_19-47-36.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 624.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_20-04-05.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 710.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_21-52-23.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 95.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_22-08-01.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 647.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-13_22-55-32.csv",
+   "date": "2026-10-13",
+   "cadence": "fast",
+   "engineOnS": 156.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-14_06-51-43.csv",
+   "date": "2026-10-14",
+   "cadence": "fast",
+   "engineOnS": 6303.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-14_09-29-12.csv",
+   "date": "2026-10-14",
+   "cadence": "fast",
+   "engineOnS": 4001.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-14_22-25-29.csv",
+   "date": "2026-10-14",
+   "cadence": "fast",
+   "engineOnS": 1348.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-15_08-07-05.csv",
+   "date": "2026-10-15",
+   "cadence": "fast",
+   "engineOnS": 1198.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-15_09-37-09.csv",
+   "date": "2026-10-15",
+   "cadence": "slow",
+   "engineOnS": 556.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-15_10-19-34.csv",
+   "date": "2026-10-15",
+   "cadence": "slow",
+   "engineOnS": 208.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-15_10-40-56.csv",
+   "date": "2026-10-15",
+   "cadence": "slow",
+   "engineOnS": 95.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-15_13-55-10.csv",
+   "date": "2026-10-15",
+   "cadence": "slow",
+   "engineOnS": 822.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-15_14-57-44.csv",
+   "date": "2026-10-15",
+   "cadence": "slow",
+   "engineOnS": 960.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-15_18-30-00.csv",
+   "date": "2026-10-15",
+   "cadence": "slow",
+   "engineOnS": 1175.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-16_07-52-05.csv",
+   "date": "2026-10-16",
+   "cadence": "slow",
+   "engineOnS": 1811.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-16_19-23-56.csv",
+   "date": "2026-10-16",
+   "cadence": "slow",
+   "engineOnS": 1138.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-17_10-09-49.csv",
+   "date": "2026-10-17",
+   "cadence": "slow",
+   "engineOnS": 1266.1,
+   "coverage": 1.0,
+   "coverage1p5s": 0.9979,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-17_11-45-33.csv",
+   "date": "2026-10-17",
+   "cadence": "slow",
+   "engineOnS": 265.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-17_12-42-21.csv",
+   "date": "2026-10-17",
+   "cadence": "slow",
+   "engineOnS": 224.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-17_14-02-26.csv",
+   "date": "2026-10-17",
+   "cadence": "slow",
+   "engineOnS": 1944.9,
+   "coverage": 1.0,
+   "coverage1p5s": 0.9974,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-17_16-05-39.csv",
+   "date": "2026-10-17",
+   "cadence": "slow",
+   "engineOnS": 4427.1,
+   "coverage": 1.0,
+   "coverage1p5s": 0.9995,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-17_18-22-49.csv",
+   "date": "2026-10-17",
+   "cadence": "slow",
+   "engineOnS": 5949.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-17_22-01-20.csv",
+   "date": "2026-10-17",
+   "cadence": "slow",
+   "engineOnS": 66.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-17_22-20-41.csv",
+   "date": "2026-10-17",
+   "cadence": "slow",
+   "engineOnS": 110.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-10-17_23-13-01.csv",
+   "date": "2026-10-17",
+   "cadence": "slow",
+   "engineOnS": 79.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-01_14-36-31.csv",
+   "date": "2026-11-01",
+   "cadence": "slow",
+   "engineOnS": 605.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-01_15-10-23.csv",
+   "date": "2026-11-01",
+   "cadence": "slow",
+   "engineOnS": 157.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-01_16-11-27.csv",
+   "date": "2026-11-01",
+   "cadence": "slow",
+   "engineOnS": 296.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-01_17-36-14.csv",
+   "date": "2026-11-01",
+   "cadence": "slow",
+   "engineOnS": 196.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-01_17-56-38.csv",
+   "date": "2026-11-01",
+   "cadence": "slow",
+   "engineOnS": 93.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-01_18-15-30.csv",
+   "date": "2026-11-01",
+   "cadence": "slow",
+   "engineOnS": 170.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-02_07-40-02.csv",
+   "date": "2026-11-02",
+   "cadence": "slow",
+   "engineOnS": 300.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-02_07-57-54.csv",
+   "date": "2026-11-02",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-02_08-12-15.csv",
+   "date": "2026-11-02",
+   "cadence": "slow",
+   "engineOnS": 149.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-02_14-34-12.csv",
+   "date": "2026-11-02",
+   "cadence": "fast",
+   "engineOnS": 174.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-02_14-42-15.csv",
+   "date": "2026-11-02",
+   "cadence": "fast",
+   "engineOnS": 155.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-03_07-40-10.csv",
+   "date": "2026-11-03",
+   "cadence": "fast",
+   "engineOnS": 348.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-03_07-53-55.csv",
+   "date": "2026-11-03",
+   "cadence": "fast",
+   "engineOnS": 276.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-03_15-07-48.csv",
+   "date": "2026-11-03",
+   "cadence": "fast",
+   "engineOnS": 76.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-03_15-23-37.csv",
+   "date": "2026-11-03",
+   "cadence": "fast",
+   "engineOnS": 68.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-03_19-55-57.csv",
+   "date": "2026-11-03",
+   "cadence": "fast",
+   "engineOnS": 643.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-04_07-45-12.csv",
+   "date": "2026-11-04",
+   "cadence": "fast",
+   "engineOnS": 416.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-04_08-01-15.csv",
+   "date": "2026-11-04",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-04_08-17-06.csv",
+   "date": "2026-11-04",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-04_08-25-16.csv",
+   "date": "2026-11-04",
+   "cadence": "fast",
+   "engineOnS": 128.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-04_19-12-25.csv",
+   "date": "2026-11-04",
+   "cadence": "fast",
+   "engineOnS": 267.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-04_19-23-52.csv",
+   "date": "2026-11-04",
+   "cadence": "fast",
+   "engineOnS": 99.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-04_19-40-19.csv",
+   "date": "2026-11-04",
+   "cadence": "fast",
+   "engineOnS": 81.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-04_21-26-25.csv",
+   "date": "2026-11-04",
+   "cadence": "fast",
+   "engineOnS": 34.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-04_21-34-14.csv",
+   "date": "2026-11-04",
+   "cadence": "fast",
+   "engineOnS": 691.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-05_09-13-42.csv",
+   "date": "2026-11-05",
+   "cadence": "fast",
+   "engineOnS": 1084.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-05_19-24-15.csv",
+   "date": "2026-11-05",
+   "cadence": "fast",
+   "engineOnS": 105.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-05_19-52-41.csv",
+   "date": "2026-11-05",
+   "cadence": "fast",
+   "engineOnS": 81.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-05_21-52-15.csv",
+   "date": "2026-11-05",
+   "cadence": "fast",
+   "engineOnS": 494.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-06_07-48-22.csv",
+   "date": "2026-11-06",
+   "cadence": "fast",
+   "engineOnS": 717.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-06_14-22-59.csv",
+   "date": "2026-11-06",
+   "cadence": "fast",
+   "engineOnS": 150.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-06_20-45-43.csv",
+   "date": "2026-11-06",
+   "cadence": "fast",
+   "engineOnS": 752.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-06_21-23-28.csv",
+   "date": "2026-11-06",
+   "cadence": "fast",
+   "engineOnS": 976.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_09-50-01.csv",
+   "date": "2026-11-07",
+   "cadence": "fast",
+   "engineOnS": 858.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_11-24-19.csv",
+   "date": "2026-11-07",
+   "cadence": "fast",
+   "engineOnS": 268.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_11-51-36.csv",
+   "date": "2026-11-07",
+   "cadence": "slow",
+   "engineOnS": 113.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_12-10-30.csv",
+   "date": "2026-11-07",
+   "cadence": "fast",
+   "engineOnS": 144.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_13-47-43.csv",
+   "date": "2026-11-07",
+   "cadence": "fast",
+   "engineOnS": 338.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_14-19-49.csv",
+   "date": "2026-11-07",
+   "cadence": "fast",
+   "engineOnS": 230.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_14-45-12.csv",
+   "date": "2026-11-07",
+   "cadence": "fast",
+   "engineOnS": 97.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_15-01-29.csv",
+   "date": "2026-11-07",
+   "cadence": "fast",
+   "engineOnS": 62.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_15-08-05.csv",
+   "date": "2026-11-07",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_15-25-29.csv",
+   "date": "2026-11-07",
+   "cadence": "fast",
+   "engineOnS": 80.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-07_16-54-28.csv",
+   "date": "2026-11-07",
+   "cadence": "fast",
+   "engineOnS": 189.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-08_11-49-25.csv",
+   "date": "2026-11-08",
+   "cadence": "fast",
+   "engineOnS": 527.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-08_12-26-11.csv",
+   "date": "2026-11-08",
+   "cadence": "fast",
+   "engineOnS": 268.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-08_12-56-29.csv",
+   "date": "2026-11-08",
+   "cadence": "fast",
+   "engineOnS": 129.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-08_13-09-32.csv",
+   "date": "2026-11-08",
+   "cadence": "fast",
+   "engineOnS": 69.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-08_16-27-23.csv",
+   "date": "2026-11-08",
+   "cadence": "fast",
+   "engineOnS": 212.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-08_16-34-56.csv",
+   "date": "2026-11-08",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-08_16-57-01.csv",
+   "date": "2026-11-08",
+   "cadence": "fast",
+   "engineOnS": 394.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-08_18-34-25.csv",
+   "date": "2026-11-08",
+   "cadence": "fast",
+   "engineOnS": 517.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-09_07-45-26.csv",
+   "date": "2026-11-09",
+   "cadence": "fast",
+   "engineOnS": 290.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-09_08-04-01.csv",
+   "date": "2026-11-09",
+   "cadence": "fast",
+   "engineOnS": 317.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-09_16-07-41.csv",
+   "date": "2026-11-09",
+   "cadence": "fast",
+   "engineOnS": 22.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-09_16-19-16.csv",
+   "date": "2026-11-09",
+   "cadence": "fast",
+   "engineOnS": 229.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-09_18-32-27.csv",
+   "date": "2026-11-09",
+   "cadence": "fast",
+   "engineOnS": 183.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-09_19-54-36.csv",
+   "date": "2026-11-09",
+   "cadence": "fast",
+   "engineOnS": 172.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-09_20-11-42.csv",
+   "date": "2026-11-09",
+   "cadence": "fast",
+   "engineOnS": 174.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-10_18-37-20.csv",
+   "date": "2026-11-10",
+   "cadence": "fast",
+   "engineOnS": 391.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-10_19-50-35.csv",
+   "date": "2026-11-10",
+   "cadence": "fast",
+   "engineOnS": 718.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-11_07-39-56.csv",
+   "date": "2026-11-11",
+   "cadence": "fast",
+   "engineOnS": 236.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-11_07-58-19.csv",
+   "date": "2026-11-11",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-11_08-11-53.csv",
+   "date": "2026-11-11",
+   "cadence": "fast",
+   "engineOnS": 703.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-11_21-31-01.csv",
+   "date": "2026-11-11",
+   "cadence": "fast",
+   "engineOnS": 403.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-12_07-41-46.csv",
+   "date": "2026-11-12",
+   "cadence": "fast",
+   "engineOnS": 252.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-12_07-59-30.csv",
+   "date": "2026-11-12",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-12_08-15-52.csv",
+   "date": "2026-11-12",
+   "cadence": "fast",
+   "engineOnS": 138.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-13_07-42-29.csv",
+   "date": "2026-11-13",
+   "cadence": "fast",
+   "engineOnS": 345.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-13_08-00-59.csv",
+   "date": "2026-11-13",
+   "cadence": "fast",
+   "engineOnS": 2.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-13_08-08-59.csv",
+   "date": "2026-11-13",
+   "cadence": "fast",
+   "engineOnS": 230.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-13_14-48-59.csv",
+   "date": "2026-11-13",
+   "cadence": "fast",
+   "engineOnS": 246.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-13_15-11-13.csv",
+   "date": "2026-11-13",
+   "cadence": "fast",
+   "engineOnS": 288.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-13_15-21-54.csv",
+   "date": "2026-11-13",
+   "cadence": "fast",
+   "engineOnS": 322.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-13_19-30-07.csv",
+   "date": "2026-11-13",
+   "cadence": "fast",
+   "engineOnS": 295.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-13_19-47-07.csv",
+   "date": "2026-11-13",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-13_19-53-24.csv",
+   "date": "2026-11-13",
+   "cadence": "fast",
+   "engineOnS": 117.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-14_12-01-16.csv",
+   "date": "2026-11-14",
+   "cadence": "fast",
+   "engineOnS": 477.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-14_12-16-15.csv",
+   "date": "2026-11-14",
+   "cadence": "fast",
+   "engineOnS": 152.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-14_14-17-28.csv",
+   "date": "2026-11-14",
+   "cadence": "fast",
+   "engineOnS": 153.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-14_14-59-42.csv",
+   "date": "2026-11-14",
+   "cadence": "fast",
+   "engineOnS": 150.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-14_15-14-59.csv",
+   "date": "2026-11-14",
+   "cadence": "fast",
+   "engineOnS": 158.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-14_16-17-50.csv",
+   "date": "2026-11-14",
+   "cadence": "fast",
+   "engineOnS": 163.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-15_11-51-48.csv",
+   "date": "2026-11-15",
+   "cadence": "fast",
+   "engineOnS": 445.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-15_12-10-30.csv",
+   "date": "2026-11-15",
+   "cadence": "fast",
+   "engineOnS": 95.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-15_13-03-41.csv",
+   "date": "2026-11-15",
+   "cadence": "fast",
+   "engineOnS": 108.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-15_13-19-44.csv",
+   "date": "2026-11-15",
+   "cadence": "fast",
+   "engineOnS": 2661.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-15_14-58-00.csv",
+   "date": "2026-11-15",
+   "cadence": "fast",
+   "engineOnS": 169.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-15_17-30-10.csv",
+   "date": "2026-11-15",
+   "cadence": "fast",
+   "engineOnS": 254.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-15_18-19-13.csv",
+   "date": "2026-11-15",
+   "cadence": "fast",
+   "engineOnS": 2162.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-15_19-25-52.csv",
+   "date": "2026-11-15",
+   "cadence": "fast",
+   "engineOnS": 925.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-16_07-42-22.csv",
+   "date": "2026-11-16",
+   "cadence": "fast",
+   "engineOnS": 364.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-16_07-59-52.csv",
+   "date": "2026-11-16",
+   "cadence": "fast",
+   "engineOnS": 570.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-16_13-44-16.csv",
+   "date": "2026-11-16",
+   "cadence": "fast",
+   "engineOnS": 3.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-16_13-55-34.csv",
+   "date": "2026-11-16",
+   "cadence": "fast",
+   "engineOnS": 453.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-16_14-19-33.csv",
+   "date": "2026-11-16",
+   "cadence": "fast",
+   "engineOnS": 262.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-17_18-19-16.csv",
+   "date": "2026-11-17",
+   "cadence": "fast",
+   "engineOnS": 89.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-17_18-27-50.csv",
+   "date": "2026-11-17",
+   "cadence": "fast",
+   "engineOnS": 218.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-17_19-46-57.csv",
+   "date": "2026-11-17",
+   "cadence": "fast",
+   "engineOnS": 226.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-17_20-11-10.csv",
+   "date": "2026-11-17",
+   "cadence": "fast",
+   "engineOnS": 493.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-18_07-55-13.csv",
+   "date": "2026-11-18",
+   "cadence": "fast",
+   "engineOnS": 424.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-18_08-13-18.csv",
+   "date": "2026-11-18",
+   "cadence": "fast",
+   "engineOnS": 56.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-18_09-05-34.csv",
+   "date": "2026-11-18",
+   "cadence": "fast",
+   "engineOnS": 166.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-18_20-12-38.csv",
+   "date": "2026-11-18",
+   "cadence": "fast",
+   "engineOnS": 264.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-19_07-36-43.csv",
+   "date": "2026-11-19",
+   "cadence": "fast",
+   "engineOnS": 233.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-19_07-51-36.csv",
+   "date": "2026-11-19",
+   "cadence": "fast",
+   "engineOnS": 260.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-19_08-19-42.csv",
+   "date": "2026-11-19",
+   "cadence": "fast",
+   "engineOnS": 79.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-20_08-45-35.csv",
+   "date": "2026-11-20",
+   "cadence": "fast",
+   "engineOnS": 348.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-20_09-02-32.csv",
+   "date": "2026-11-20",
+   "cadence": "fast",
+   "engineOnS": 254.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-20_09-17-51.csv",
+   "date": "2026-11-20",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-20_09-29-36.csv",
+   "date": "2026-11-20",
+   "cadence": "fast",
+   "engineOnS": 90.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_09-46-52.csv",
+   "date": "2026-11-21",
+   "cadence": "fast",
+   "engineOnS": 851.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_12-05-35.csv",
+   "date": "2026-11-21",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_12-12-20.csv",
+   "date": "2026-11-21",
+   "cadence": "fast",
+   "engineOnS": 132.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_14-40-18.csv",
+   "date": "2026-11-21",
+   "cadence": "fast",
+   "engineOnS": 159.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_15-09-11.csv",
+   "date": "2026-11-21",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_15-22-49.csv",
+   "date": "2026-11-21",
+   "cadence": "slow",
+   "engineOnS": 138.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_15-40-22.csv",
+   "date": "2026-11-21",
+   "cadence": "fast",
+   "engineOnS": 94.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_15-51-24.csv",
+   "date": "2026-11-21",
+   "cadence": "fast",
+   "engineOnS": 167.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_17-02-58.csv",
+   "date": "2026-11-21",
+   "cadence": "fast",
+   "engineOnS": 142.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_17-56-52.csv",
+   "date": "2026-11-21",
+   "cadence": "fast",
+   "engineOnS": 369.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-21_21-57-53.csv",
+   "date": "2026-11-21",
+   "cadence": "fast",
+   "engineOnS": 242.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-22_05-46-08.csv",
+   "date": "2026-11-22",
+   "cadence": "fast",
+   "engineOnS": 675.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-22_13-25-29.csv",
+   "date": "2026-11-22",
+   "cadence": "fast",
+   "engineOnS": 25.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-22_13-43-41.csv",
+   "date": "2026-11-22",
+   "cadence": "fast",
+   "engineOnS": 50.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-22_13-59-57.csv",
+   "date": "2026-11-22",
+   "cadence": "fast",
+   "engineOnS": 199.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-22_14-13-57.csv",
+   "date": "2026-11-22",
+   "cadence": "fast",
+   "engineOnS": 229.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-22_15-00-53.csv",
+   "date": "2026-11-22",
+   "cadence": "fast",
+   "engineOnS": 423.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-22_16-00-47.csv",
+   "date": "2026-11-22",
+   "cadence": "fast",
+   "engineOnS": 474.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-22_18-11-03.csv",
+   "date": "2026-11-22",
+   "cadence": "fast",
+   "engineOnS": 263.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-22_19-33-55.csv",
+   "date": "2026-11-22",
+   "cadence": "fast",
+   "engineOnS": 186.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-22_20-02-53.csv",
+   "date": "2026-11-22",
+   "cadence": "fast",
+   "engineOnS": 191.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-23_07-46-29.csv",
+   "date": "2026-11-23",
+   "cadence": "fast",
+   "engineOnS": 243.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-23_08-02-40.csv",
+   "date": "2026-11-23",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-23_08-09-34.csv",
+   "date": "2026-11-23",
+   "cadence": "fast",
+   "engineOnS": 603.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-23_20-58-34.csv",
+   "date": "2026-11-23",
+   "cadence": "fast",
+   "engineOnS": 1078.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-23_21-41-38.csv",
+   "date": "2026-11-23",
+   "cadence": "fast",
+   "engineOnS": 181.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-24_07-52-32.csv",
+   "date": "2026-11-24",
+   "cadence": "fast",
+   "engineOnS": 510.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-24_08-11-37.csv",
+   "date": "2026-11-24",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-24_08-26-14.csv",
+   "date": "2026-11-24",
+   "cadence": "fast",
+   "engineOnS": 474.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-24_20-50-21.csv",
+   "date": "2026-11-24",
+   "cadence": "fast",
+   "engineOnS": 1425.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-25_07-44-56.csv",
+   "date": "2026-11-25",
+   "cadence": "fast",
+   "engineOnS": 1355.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_07-50-13.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 632.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_08-06-49.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_08-22-24.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 62.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_08-36-26.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 284.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_14-14-28.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 585.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_17-01-01.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 212.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_17-17-13.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 11.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_17-24-12.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 158.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_17-32-11.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_18-41-31.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 195.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_18-52-46.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 126.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_19-53-31.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 376.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-26_20-08-10.csv",
+   "date": "2026-11-26",
+   "cadence": "fast",
+   "engineOnS": 678.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_07-55-20.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 308.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_08-10-48.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 206.5,
+   "coverage": 1.0,
+   "coverage1p5s": 0.9912,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_10-49-35.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 523.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_11-11-23.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 419.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_14-11-44.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 137.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_14-29-15.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 278.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_14-53-08.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 202.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_15-28-35.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 92.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_15-44-00.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_15-55-32.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 243.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_16-22-41.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 634.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-27_19-35-29.csv",
+   "date": "2026-11-27",
+   "cadence": "fast",
+   "engineOnS": 172.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_09-55-15.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 126.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_10-14-44.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_10-20-05.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 367.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_11-54-09.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 153.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_12-05-16.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_12-20-19.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 199.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_14-41-35.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 316.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_15-25-13.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 984.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_16-00-12.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 270.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_16-22-12.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 84.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_16-38-58.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 193.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-28_17-07-05.csv",
+   "date": "2026-11-28",
+   "cadence": "fast",
+   "engineOnS": 113.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-29_15-19-50.csv",
+   "date": "2026-11-29",
+   "cadence": "fast",
+   "engineOnS": 852.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-29_16-34-18.csv",
+   "date": "2026-11-29",
+   "cadence": "fast",
+   "engineOnS": 131.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-29_17-01-48.csv",
+   "date": "2026-11-29",
+   "cadence": "fast",
+   "engineOnS": 160.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-29_17-41-18.csv",
+   "date": "2026-11-29",
+   "cadence": "fast",
+   "engineOnS": 904.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-30_07-50-26.csv",
+   "date": "2026-11-30",
+   "cadence": "fast",
+   "engineOnS": 392.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-30_08-08-18.csv",
+   "date": "2026-11-30",
+   "cadence": "fast",
+   "engineOnS": 701.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-30_08-30-59.csv",
+   "date": "2026-11-30",
+   "cadence": "fast",
+   "engineOnS": 120.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-11-30_17-03-36.csv",
+   "date": "2026-11-30",
+   "cadence": "fast",
+   "engineOnS": 1099.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-01_07-46-38.csv",
+   "date": "2026-12-01",
+   "cadence": "fast",
+   "engineOnS": 662.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-01_08-06-00.csv",
+   "date": "2026-12-01",
+   "cadence": "fast",
+   "engineOnS": 50.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-01_08-21-19.csv",
+   "date": "2026-12-01",
+   "cadence": "fast",
+   "engineOnS": 362.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-01_19-55-00.csv",
+   "date": "2026-12-01",
+   "cadence": "slow",
+   "engineOnS": 619.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-01_20-12-57.csv",
+   "date": "2026-12-01",
+   "cadence": "slow",
+   "engineOnS": 251.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-02_07-40-12.csv",
+   "date": "2026-12-02",
+   "cadence": "fast",
+   "engineOnS": 1736.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-02_14-27-55.csv",
+   "date": "2026-12-02",
+   "cadence": "fast",
+   "engineOnS": 241.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-02_14-41-47.csv",
+   "date": "2026-12-02",
+   "cadence": "fast",
+   "engineOnS": 224.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-02_19-30-14.csv",
+   "date": "2026-12-02",
+   "cadence": "fast",
+   "engineOnS": 630.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-02_20-45-14.csv",
+   "date": "2026-12-02",
+   "cadence": "fast",
+   "engineOnS": 194.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-02_21-12-49.csv",
+   "date": "2026-12-02",
+   "cadence": "fast",
+   "engineOnS": 677.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-03_07-54-14.csv",
+   "date": "2026-12-03",
+   "cadence": "fast",
+   "engineOnS": 207.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-03_08-15-05.csv",
+   "date": "2026-12-03",
+   "cadence": "fast",
+   "engineOnS": 15.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-03_08-26-16.csv",
+   "date": "2026-12-03",
+   "cadence": "fast",
+   "engineOnS": 453.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-03_08-40-17.csv",
+   "date": "2026-12-03",
+   "cadence": "fast",
+   "engineOnS": 175.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-03_09-19-35.csv",
+   "date": "2026-12-03",
+   "cadence": "fast",
+   "engineOnS": 360.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-04_07-45-34.csv",
+   "date": "2026-12-04",
+   "cadence": "fast",
+   "engineOnS": 118.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-04_07-58-59.csv",
+   "date": "2026-12-04",
+   "cadence": "fast",
+   "engineOnS": 38.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-04_08-07-16.csv",
+   "date": "2026-12-04",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-04_20-50-08.csv",
+   "date": "2026-12-04",
+   "cadence": "fast",
+   "engineOnS": 226.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-04_21-02-12.csv",
+   "date": "2026-12-04",
+   "cadence": "fast",
+   "engineOnS": 407.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-04_21-31-51.csv",
+   "date": "2026-12-04",
+   "cadence": "fast",
+   "engineOnS": 124.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-04_21-49-48.csv",
+   "date": "2026-12-04",
+   "cadence": "fast",
+   "engineOnS": 294.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_09-45-20.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 156.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_09-55-13.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 473.9,
+   "coverage": 1.0,
+   "coverage1p5s": 0.9928,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_10-13-44.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 200.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_11-51-55.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 238.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_12-05-08.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 32.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_14-12-29.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 464.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_14-24-19.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 106.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_14-58-55.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 206.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_15-19-01.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_15-40-08.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 543.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_16-22-08.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 152.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_16-59-26.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-05_17-08-59.csv",
+   "date": "2026-12-05",
+   "cadence": "fast",
+   "engineOnS": 307.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-06_16-42-41.csv",
+   "date": "2026-12-06",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-06_16-50-31.csv",
+   "date": "2026-12-06",
+   "cadence": "fast",
+   "engineOnS": 106.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-06_17-36-16.csv",
+   "date": "2026-12-06",
+   "cadence": "fast",
+   "engineOnS": 240.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-06_17-56-29.csv",
+   "date": "2026-12-06",
+   "cadence": "fast",
+   "engineOnS": 460.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-06_20-50-37.csv",
+   "date": "2026-12-06",
+   "cadence": "fast",
+   "engineOnS": 1071.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-07_07-42-36.csv",
+   "date": "2026-12-07",
+   "cadence": "fast",
+   "engineOnS": 405.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-07_07-55-55.csv",
+   "date": "2026-12-07",
+   "cadence": "fast",
+   "engineOnS": 125.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-08_07-46-43.csv",
+   "date": "2026-12-08",
+   "cadence": "fast",
+   "engineOnS": 189.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-08_08-02-55.csv",
+   "date": "2026-12-08",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-08_08-17-30.csv",
+   "date": "2026-12-08",
+   "cadence": "fast",
+   "engineOnS": 189.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-08_15-08-36.csv",
+   "date": "2026-12-08",
+   "cadence": "fast",
+   "engineOnS": 267.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-09_12-53-36.csv",
+   "date": "2026-12-09",
+   "cadence": "fast",
+   "engineOnS": 1253.0,
+   "coverage": 1.0,
+   "coverage1p5s": 0.9985,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-09_13-35-45.csv",
+   "date": "2026-12-09",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-09_13-43-56.csv",
+   "date": "2026-12-09",
+   "cadence": "fast",
+   "engineOnS": 355.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-09_14-05-08.csv",
+   "date": "2026-12-09",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-09_14-37-16.csv",
+   "date": "2026-12-09",
+   "cadence": "fast",
+   "engineOnS": 286.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-09_21-08-45.csv",
+   "date": "2026-12-09",
+   "cadence": "fast",
+   "engineOnS": 244.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-09_21-22-01.csv",
+   "date": "2026-12-09",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-09_21-52-27.csv",
+   "date": "2026-12-09",
+   "cadence": "fast",
+   "engineOnS": 936.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-10_07-44-37.csv",
+   "date": "2026-12-10",
+   "cadence": "fast",
+   "engineOnS": 186.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-10_08-02-00.csv",
+   "date": "2026-12-10",
+   "cadence": "fast",
+   "engineOnS": 25.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-10_08-19-26.csv",
+   "date": "2026-12-10",
+   "cadence": "fast",
+   "engineOnS": 425.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-11_07-54-36.csv",
+   "date": "2026-12-11",
+   "cadence": "fast",
+   "engineOnS": 221.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-11_08-09-27.csv",
+   "date": "2026-12-11",
+   "cadence": "fast",
+   "engineOnS": 317.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-11_08-26-22.csv",
+   "date": "2026-12-11",
+   "cadence": "fast",
+   "engineOnS": 211.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-11_20-57-47.csv",
+   "date": "2026-12-11",
+   "cadence": "slow",
+   "engineOnS": 1125.2,
+   "coverage": 1.0,
+   "coverage1p5s": 0.989,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-11_22-16-11.csv",
+   "date": "2026-12-11",
+   "cadence": "slow",
+   "engineOnS": 143.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_09-42-32.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 687.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_10-09-21.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_11-38-06.csv",
+   "date": "2026-12-12",
+   "cadence": "slow",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_12-07-28.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 914.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_13-51-21.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 20.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_14-40-06.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 459.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_15-04-00.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 93.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_15-12-46.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 102.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_16-34-07.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 123.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_16-45-13.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 826.8,
+   "coverage": 1.0,
+   "coverage1p5s": 0.9967,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_19-23-56.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 839.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-12_19-46-55.csv",
+   "date": "2026-12-12",
+   "cadence": "fast",
+   "engineOnS": 123.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-13_11-48-07.csv",
+   "date": "2026-12-13",
+   "cadence": "fast",
+   "engineOnS": 1783.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-13_12-48-00.csv",
+   "date": "2026-12-13",
+   "cadence": "fast",
+   "engineOnS": 1593.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-13_15-28-43.csv",
+   "date": "2026-12-13",
+   "cadence": "fast",
+   "engineOnS": 707.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-13_16-35-01.csv",
+   "date": "2026-12-13",
+   "cadence": "slow",
+   "engineOnS": 37.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-13_18-04-30.csv",
+   "date": "2026-12-13",
+   "cadence": "fast",
+   "engineOnS": 307.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-13_19-29-29.csv",
+   "date": "2026-12-13",
+   "cadence": "fast",
+   "engineOnS": 2436.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-13_20-43-46.csv",
+   "date": "2026-12-13",
+   "cadence": "fast",
+   "engineOnS": 695.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-13_22-27-21.csv",
+   "date": "2026-12-13",
+   "cadence": "fast",
+   "engineOnS": 381.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-14_07-54-52.csv",
+   "date": "2026-12-14",
+   "cadence": "fast",
+   "engineOnS": 423.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-14_08-12-05.csv",
+   "date": "2026-12-14",
+   "cadence": "fast",
+   "engineOnS": 97.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-15_07-40-27.csv",
+   "date": "2026-12-15",
+   "cadence": "fast",
+   "engineOnS": 198.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-15_07-54-51.csv",
+   "date": "2026-12-15",
+   "cadence": "fast",
+   "engineOnS": 16.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-15_08-12-14.csv",
+   "date": "2026-12-15",
+   "cadence": "fast",
+   "engineOnS": 303.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-15_19-02-56.csv",
+   "date": "2026-12-15",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-15_19-21-55.csv",
+   "date": "2026-12-15",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-15_20-00-46.csv",
+   "date": "2026-12-15",
+   "cadence": "fast",
+   "engineOnS": 289.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-16_07-50-46.csv",
+   "date": "2026-12-16",
+   "cadence": "fast",
+   "engineOnS": 615.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-16_08-10-57.csv",
+   "date": "2026-12-16",
+   "cadence": "fast",
+   "engineOnS": 255.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-17_07-48-15.csv",
+   "date": "2026-12-17",
+   "cadence": "fast",
+   "engineOnS": 166.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-17_08-01-05.csv",
+   "date": "2026-12-17",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-17_08-17-37.csv",
+   "date": "2026-12-17",
+   "cadence": "fast",
+   "engineOnS": 226.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-17_08-27-31.csv",
+   "date": "2026-12-17",
+   "cadence": "fast",
+   "engineOnS": 143.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-17_19-45-00.csv",
+   "date": "2026-12-17",
+   "cadence": "fast",
+   "engineOnS": 1138.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-17_21-55-07.csv",
+   "date": "2026-12-17",
+   "cadence": "fast",
+   "engineOnS": 607.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-18_07-59-54.csv",
+   "date": "2026-12-18",
+   "cadence": "fast",
+   "engineOnS": 155.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-18_08-09-58.csv",
+   "date": "2026-12-18",
+   "cadence": "fast",
+   "engineOnS": 26.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-18_08-18-39.csv",
+   "date": "2026-12-18",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-18_19-15-15.csv",
+   "date": "2026-12-18",
+   "cadence": "fast",
+   "engineOnS": 647.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_09-47-08.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 280.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_10-00-47.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 58.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_10-07-53.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_10-12-38.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_10-17-36.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_10-25-54.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 483.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_10-43-09.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 176.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_11-51-14.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 544.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_12-21-07.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 86.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_13-09-58.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 516.7,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-19_13-39-52.csv",
+   "date": "2026-12-19",
+   "cadence": "fast",
+   "engineOnS": 263.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-20_10-37-32.csv",
+   "date": "2026-12-20",
+   "cadence": "fast",
+   "engineOnS": 657.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-20_11-39-38.csv",
+   "date": "2026-12-20",
+   "cadence": "fast",
+   "engineOnS": 138.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-20_11-58-05.csv",
+   "date": "2026-12-20",
+   "cadence": "fast",
+   "engineOnS": 439.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-20_13-22-16.csv",
+   "date": "2026-12-20",
+   "cadence": "fast",
+   "engineOnS": 323.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-20_13-47-58.csv",
+   "date": "2026-12-20",
+   "cadence": "fast",
+   "engineOnS": 114.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-20_14-07-24.csv",
+   "date": "2026-12-20",
+   "cadence": "slow",
+   "engineOnS": 100.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-20_21-53-43.csv",
+   "date": "2026-12-20",
+   "cadence": "fast",
+   "engineOnS": 213.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-20_22-19-32.csv",
+   "date": "2026-12-20",
+   "cadence": "fast",
+   "engineOnS": 637.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-21_07-44-11.csv",
+   "date": "2026-12-21",
+   "cadence": "fast",
+   "engineOnS": 244.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-21_07-59-16.csv",
+   "date": "2026-12-21",
+   "cadence": "fast",
+   "engineOnS": 418.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-21_14-37-32.csv",
+   "date": "2026-12-21",
+   "cadence": "fast",
+   "engineOnS": 234.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-21_15-01-49.csv",
+   "date": "2026-12-21",
+   "cadence": "fast",
+   "engineOnS": 88.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-21_15-18-41.csv",
+   "date": "2026-12-21",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-21_15-31-16.csv",
+   "date": "2026-12-21",
+   "cadence": "fast",
+   "engineOnS": 165.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-21_18-37-09.csv",
+   "date": "2026-12-21",
+   "cadence": "fast",
+   "engineOnS": 355.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-22_07-41-06.csv",
+   "date": "2026-12-22",
+   "cadence": "fast",
+   "engineOnS": 462.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-22_07-59-38.csv",
+   "date": "2026-12-22",
+   "cadence": "fast",
+   "engineOnS": 451.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-22_13-55-15.csv",
+   "date": "2026-12-22",
+   "cadence": "fast",
+   "engineOnS": 202.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-22_15-35-41.csv",
+   "date": "2026-12-22",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-22_15-51-52.csv",
+   "date": "2026-12-22",
+   "cadence": "fast",
+   "engineOnS": 260.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-22_16-11-48.csv",
+   "date": "2026-12-22",
+   "cadence": "fast",
+   "engineOnS": 108.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-22_17-31-14.csv",
+   "date": "2026-12-22",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-22_18-00-03.csv",
+   "date": "2026-12-22",
+   "cadence": "fast",
+   "engineOnS": 148.8,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-23_11-37-22.csv",
+   "date": "2026-12-23",
+   "cadence": "fast",
+   "engineOnS": 5873.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-23_14-46-41.csv",
+   "date": "2026-12-23",
+   "cadence": "fast",
+   "engineOnS": 1802.6,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-24_12-46-03.csv",
+   "date": "2026-12-24",
+   "cadence": "fast",
+   "engineOnS": 825.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-24_14-21-44.csv",
+   "date": "2026-12-24",
+   "cadence": "fast",
+   "engineOnS": 600.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-24_15-07-22.csv",
+   "date": "2026-12-24",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-24_15-18-28.csv",
+   "date": "2026-12-24",
+   "cadence": "fast",
+   "engineOnS": 98.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-26_12-56-49.csv",
+   "date": "2026-12-26",
+   "cadence": "fast",
+   "engineOnS": 808.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-26_13-35-29.csv",
+   "date": "2026-12-26",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-26_13-53-32.csv",
+   "date": "2026-12-26",
+   "cadence": "fast",
+   "engineOnS": 0.0,
+   "coverage": null,
+   "coverage1p5s": null,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-26_14-26-09.csv",
+   "date": "2026-12-26",
+   "cadence": "fast",
+   "engineOnS": 94.4,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-26_14-37-46.csv",
+   "date": "2026-12-26",
+   "cadence": "fast",
+   "engineOnS": 153.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-27_10-45-24.csv",
+   "date": "2026-12-27",
+   "cadence": "fast",
+   "engineOnS": 5472.1,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-27_13-49-20.csv",
+   "date": "2026-12-27",
+   "cadence": "fast",
+   "engineOnS": 7780.5,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-27_17-20-55.csv",
+   "date": "2026-12-27",
+   "cadence": "fast",
+   "engineOnS": 4518.9,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-27_19-39-34.csv",
+   "date": "2026-12-27",
+   "cadence": "fast",
+   "engineOnS": 129.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-27_20-27-23.csv",
+   "date": "2026-12-27",
+   "cadence": "fast",
+   "engineOnS": 193.3,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-28_10-00-41.csv",
+   "date": "2026-12-28",
+   "cadence": "fast",
+   "engineOnS": 872.0,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  },
+  {
+   "file": "2026-12-28_13-34-48.csv",
+   "date": "2026-12-28",
+   "cadence": "fast",
+   "engineOnS": 5321.2,
+   "coverage": 1.0,
+   "coverage1p5s": 1.0,
+   "inFuelTable": true
+  }
+ ]
+}

@@ -20807,7 +20807,7 @@
    "zone": "0-30",
    "pct": 20.1,
    "eff": 49.0,
-   "n": 95501,
+   "n": 95498,
    "effRangeMassUncertainty": [
     46.9,
     50.5
@@ -20818,7 +20818,7 @@
    "zone": "30-60",
    "pct": 40.1,
    "eff": 68.2,
-   "n": 54963,
+   "n": 54961,
    "effRangeMassUncertainty": [
     65.3,
     70.4
@@ -20829,7 +20829,7 @@
    "zone": "60-90",
    "pct": 29.3,
    "eff": 61.4,
-   "n": 28343,
+   "n": 28342,
    "effRangeMassUncertainty": [
     58.7,
     63.4
@@ -20839,11 +20839,11 @@
   {
    "zone": "90-120",
    "pct": 10.0,
-   "eff": 64.0,
-   "n": 4412,
+   "eff": 64.1,
+   "n": 4411,
    "effRangeMassUncertainty": [
-    61.2,
-    66.1
+    61.3,
+    66.2
    ],
    "urbanMixedKeShare": 0.122
   },
@@ -20863,7 +20863,7 @@
   [
    5,
    9.5,
-   31806
+   31804
   ],
   [
    15,
@@ -20873,12 +20873,12 @@
   [
    25,
    63.1,
-   28408
+   28407
   ],
   [
    35,
-   68.2,
-   24357
+   68.3,
+   24356
   ],
   [
    45,
@@ -20888,7 +20888,7 @@
   [
    55,
    67.3,
-   14469
+   14468
   ],
   [
    65,
@@ -20902,13 +20902,13 @@
   ],
   [
    85,
-   61.3,
-   5514
+   61.4,
+   5513
   ],
   [
    95,
-   63.6,
-   2819
+   63.8,
+   2818
   ],
   [
    105,
@@ -20955,7 +20955,7 @@
   [
    55,
    64.4,
-   69.4
+   69.5
   ],
   [
    65,
@@ -20969,13 +20969,13 @@
   ],
   [
    85,
-   58.6,
-   63.3
+   58.7,
+   63.4
   ],
   [
    95,
-   60.8,
-   65.7
+   61.0,
+   65.9
   ],
   [
    105,
@@ -21043,11 +21043,11 @@
    "label": "20–30°C",
    "lo": 20,
    "hi": 30,
-   "n": 46467,
+   "n": 46463,
    "eff": 61.2,
    "effRangeMassUncertainty": [
     58.7,
-    63.1
+    63.2
    ],
    "valid": true
   },
@@ -21055,10 +21055,10 @@
    "label": "30–40°C",
    "lo": 30,
    "hi": 40,
-   "n": 84289,
+   "n": 84286,
    "eff": 61.7,
    "effRangeMassUncertainty": [
-    59.0,
+    59.1,
     63.7
    ],
    "valid": true
@@ -103383,7 +103383,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T11:05:17.466438+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -103391,14 +103391,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md).",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "computationStatusNote": "M1004: legacy apparent KE recovery with adjacent 1 s pairs only (tools/m1004_regen_splice.py)",
+   "includedInReleaseAt": "2026-12-31T11:05:17.466438+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T11:05:17.466438+00:00"
   },
   "regenCaptureMeasured": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -103406,7 +103406,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T11:05:17.466438+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -103414,14 +103414,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md).",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "computationStatusNote": "M1004: legacy apparent KE recovery with adjacent 1 s pairs only (tools/m1004_regen_splice.py)",
+   "includedInReleaseAt": "2026-12-31T11:05:17.466438+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T11:05:17.466438+00:00"
   },
   "regenCaptureMeasuredMassUncertainty": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -103429,7 +103429,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T11:05:17.466438+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -103437,14 +103437,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md).",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "computationStatusNote": "M1004: legacy apparent KE recovery with adjacent 1 s pairs only (tools/m1004_regen_splice.py)",
+   "includedInReleaseAt": "2026-12-31T11:05:17.466438+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T11:05:17.466438+00:00"
   },
   "regenByTempMeasured": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -103452,7 +103452,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T11:05:17.466438+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -103460,14 +103460,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M980: missing rpm is not engine-off; the SoC ceiling windows carry limits by calendar day and by highway interval (analyses/M980_spec.md).",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "computationStatusNote": "M1004: legacy apparent KE recovery with adjacent 1 s pairs only (tools/m1004_regen_splice.py)",
+   "includedInReleaseAt": "2026-12-31T11:05:17.466438+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T11:05:17.466438+00:00"
   },
   "engineStartsByType": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -105053,15 +105053,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T09:28:26.939911+00:00",
+   "generatedAt": "2026-12-31T12:54:01.380847+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M852: computed by tools/allyear_mix.py, allyear_exposure.py, allyear_stage0.py from the master; rolling: rerun after every ingestion",
-   "computedAt": "2026-12-31T09:28:26.939911+00:00",
-   "includedInReleaseAt": "2026-12-31T09:28:26.939911+00:00",
+   "computedAt": "2026-12-31T12:54:01.380847+00:00",
+   "includedInReleaseAt": "2026-12-31T12:54:01.380847+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -105859,7 +105859,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T04:12:53.463854+00:00",
+   "generatedAt": "2026-12-31T12:05:06.589633+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "graphSha256": "9bdc7a65254e8a4bd31fae7c8b92c7a305e60071e53d29419c9869a91818890a",
@@ -105867,8 +105867,8 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M557: computed by tools/dependency_audit.py from the hand-curated declarations and the payload; additive, no published value recomputed.",
-   "computedAt": "2026-12-31T04:12:53.463854+00:00",
-   "includedInReleaseAt": "2026-12-31T04:12:53.463854+00:00",
+   "computedAt": "2026-12-31T12:05:06.589633+00:00",
+   "includedInReleaseAt": "2026-12-31T12:05:06.589633+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -106582,15 +106582,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T02:40:19.287572+00:00",
+   "generatedAt": "2026-12-31T11:25:00.229251+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M472: derived by tools/cohort_support.py from drive_master.csv, seasonal_drive_master.csv and fuel_recon_master.csv; additive cohort support block",
-   "includedInReleaseAt": "2026-12-31T02:40:19.287572+00:00",
-   "computedAt": "2026-12-31T02:40:19.287572+00:00",
+   "includedInReleaseAt": "2026-12-31T11:25:00.229251+00:00",
+   "computedAt": "2026-12-31T11:25:00.229251+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -106957,19 +106957,19 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T01:37:20.120564+00:00",
+   "generatedAt": "2026-12-31T11:41:04.965249+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-31T01:37:20.120564+00:00",
+   "includedInReleaseAt": "2026-12-31T11:41:04.965249+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-31T01:37:20.120564+00:00",
+   "computedAt": "2026-12-31T11:41:04.965249+00:00",
    "computationStatusNote": "M641: derived by tools/m641_energy_ladder.py from drive_master.csv and the raw drive files (spec analyses/M641_spec.md Rev 1); deterministic support-policy sensitivity"
   },
   "engineContextFields": {
@@ -108204,15 +108204,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T03:55:57.538554+00:00",
+   "generatedAt": "2026-12-31T11:50:45.417930+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M701: derived by tools/start_hazard.py from raw drive CSVs and drive_master.csv (spec analyses/M701_spec.md Rev 1 + errata 13-15); estimated, exploratory, not established",
-   "computedAt": "2026-12-31T03:55:57.538554+00:00",
-   "includedInReleaseAt": "2026-12-31T03:55:57.538554+00:00",
+   "computedAt": "2026-12-31T11:50:45.417930+00:00",
+   "includedInReleaseAt": "2026-12-31T11:50:45.417930+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -108635,17 +108635,17 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-30T23:49:58.751021+00:00",
+   "generatedAt": "2026-12-31T11:42:48.643524+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
-    "fuelReconMasterMd5": "cadba9dfdc3154b7c4df0c22d7bd5dff",
+    "fuelReconMasterMd5": "5e8c2bb3a2a3ca63ffce4c8b16fd7e01",
     "fuelLikeHeaderSetHash": "dfe9085c83eb041be5789bb26c0e54b481ad5e1d1101b22c202691eb4bf0f601"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M334: Fuel-tab disclosure block injected by fuel_contract_flag.py from fuel_contract.json (tools/fuel_contract.py); input hashes in fuelContract.inputs; no recomputation of any published value.",
-   "computedAt": "2026-12-30T23:49:58.751021+00:00",
-   "includedInReleaseAt": "2026-12-30T23:49:58.751021+00:00",
+   "computedAt": "2026-12-31T11:42:48.643524+00:00",
+   "includedInReleaseAt": "2026-12-31T11:42:48.643524+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -108744,17 +108744,17 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T02:00:07.542806+00:00",
+   "generatedAt": "2026-12-31T13:35:44.813021+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
-    "closureFileSha256": "c34073395c6ec9ab602583fd47ace057022b609357204b6ebfc5e8ebcfb961f6",
-    "step2ResultSha256": "0f7b3080447288cf68e50f4f6dfd2840ec01f23d571295d9179758276e4407a7"
+    "closureFileSha256": "2609a881e74bf8b0012b206e0e17d8d37305fe16f56af2ba5d7b5dd8ebf9c20f",
+    "step2ResultSha256": "f2235d422c859e00bb9c35883296fd9fcdabe4b4ae2939779130f272dd747933"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M928: computed by tools/generator_feasibility.py from the closure per-drive file; additive, no published value recomputed; not M299-reproducible.",
-   "computedAt": "2026-12-31T02:00:07.542806+00:00",
-   "includedInReleaseAt": "2026-12-31T02:00:07.542806+00:00",
+   "computedAt": "2026-12-31T13:35:44.813021+00:00",
+   "includedInReleaseAt": "2026-12-31T13:35:44.813021+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -108767,26 +108767,26 @@
    "configHash": "47b499142f5b3664e9efdd64cb3dfc32",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
+   "generatedAt": "2026-12-31T12:32:21.104368+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-31T11:06:53+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "fuel_recon_master.csv": "cadba9dfdc3154b7c4df0c22d7bd5dff"
+     "fuel_recon_master.csv": "5e8c2bb3a2a3ca63ffce4c8b16fd7e01"
     }
    },
    "computationStatus": "computed",
-   "computationStatusNote": "M983: generated from the payload. Recomputed on the 948-drive corpus: headline and cohort splits (refresh_gtr_headline: 718 drives); sensitivity (M983, 718 drives, 124 days); simultaneity (M983, 718 drives, 124 days); speedSplit (M983, 718 drives, 124 days); eligibilityAlignment current counts; gtrClosure recomputed on the live corpus (716 drives, 124 days); crossval carried at M280 (2026-09-17).",
-   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
+   "computationStatusNote": "M1004: generated from the payload. Recomputed on the 948-drive corpus: headline and cohort splits (refresh_gtr_headline: 716 drives); sensitivity (ingestion, 716 drives, 122 days); simultaneity (ingestion, 716 drives, 122 days); speedSplit (ingestion, 716 drives, 122 days); eligibilityAlignment current counts; gtrClosure recomputed on the live corpus (714 drives, 122 days); crossval carried at M280 (2026-09-17).",
+   "includedInReleaseAt": "2026-12-31T12:32:21.104368+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-30T22:59:08+00:00",
+   "computedAt": "2026-12-31T11:06:53+00:00",
    "supersededCarryNote": "M293: headline re-aggregated at 446 from fuel_recon_master.csv (refresh_gtr_headline.py); per-second sub-analyses carried at prior basis (disclosed).",
    "carriedBlocks": [
     "crossval"
@@ -108795,10 +108795,10 @@
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "fuel_recon_master.csv": "cadba9dfdc3154b7c4df0c22d7bd5dff"
+     "fuel_recon_master.csv": "5e8c2bb3a2a3ca63ffce4c8b16fd7e01"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-31T11:06:53+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -108973,12 +108973,26 @@
      "supersededAtMilestone": "M999",
      "supersededAt": "2026-12-31T06:28:57.759318+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "fuel_recon_master.csv": "cadba9dfdc3154b7c4df0c22d7bd5dff"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M513",
+     "supersededAt": "2026-12-31T12:32:21.104368+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M999"
+    "milestone": "M513"
    }
   },
   "gradeClassShares": {
@@ -110345,15 +110359,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T03:51:41.954250+00:00",
+   "generatedAt": "2026-12-31T11:46:22.026619+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M705: derived by tools/rpm_window_cache.py and tools/oem_crosscheck.py from raw drive CSVs and drive_master.csv (spec analyses/M705_spec.md Rev 1 + errata 13); descriptive occupancy of the logged engine speed, not blind, not an efficiency",
-   "computedAt": "2026-12-31T03:51:41.954250+00:00",
-   "includedInReleaseAt": "2026-12-31T03:51:41.954250+00:00",
+   "computedAt": "2026-12-31T11:46:22.026619+00:00",
+   "includedInReleaseAt": "2026-12-31T11:46:22.026619+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -110366,15 +110380,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T03:51:41.954250+00:00",
+   "generatedAt": "2026-12-31T11:46:22.026619+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M705: derived by tools/rpm_window_cache.py and tools/oem_crosscheck.py from raw drive CSVs and drive_master.csv (spec analyses/M705_spec.md Rev 1 + errata 13); descriptive occupancy of the logged engine speed, not blind, not an efficiency",
-   "computedAt": "2026-12-31T03:51:41.954250+00:00",
-   "includedInReleaseAt": "2026-12-31T03:51:41.954250+00:00",
+   "computedAt": "2026-12-31T11:46:22.026619+00:00",
+   "includedInReleaseAt": "2026-12-31T11:46:22.026619+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -110387,19 +110401,19 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T09:29:03.679120+00:00",
+   "generatedAt": "2026-12-31T10:56:41.235486+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-31T09:29:03.679120+00:00",
+   "includedInReleaseAt": "2026-12-31T10:56:41.235486+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-31T09:29:03.679120+00:00",
+   "computedAt": "2026-12-31T10:56:41.235486+00:00",
    "computationStatusNote": "M687: derived by tools/parked_time_budget.py from drive_master.csv, seasonal_drive_master.csv, cached end-of-drive pack temperatures, seasonalFits.Q3 and exposureVector (spec analyses/M686_spec.md Rev 1.1); modelled, exploratory"
   },
   "pidEpoch": {
@@ -111923,19 +111937,19 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T03:49:50.522257+00:00",
+   "generatedAt": "2026-12-31T11:43:22.055735+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-31T03:49:50.522257+00:00",
+   "includedInReleaseAt": "2026-12-31T11:43:22.055735+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-31T03:49:50.522257+00:00",
+   "computedAt": "2026-12-31T11:43:22.055735+00:00",
    "computationStatusNote": "M698: derived by tools/reverse_mask.py from raw drive CSVs (cached by sha256), drive_master.csv, cadence_regime.csv and analyses/M698_tau0.json (spec analyses/M695_spec.md Rev 1.2 final, sections 11 to 14); inferred, exploratory; falsified by V5 as pre-registered"
   },
   "rpmModeCentres": {
@@ -112832,15 +112846,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T03:51:08.057980+00:00",
+   "generatedAt": "2026-12-31T11:45:46.551145+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M847: computed by tools/m847_soc_ceiling.py from per-drive frame tallies; carried at ingestion until a stage is added",
-   "computedAt": "2026-12-31T03:51:08.057980+00:00",
-   "includedInReleaseAt": "2026-12-31T03:51:08.057980+00:00",
+   "computedAt": "2026-12-31T11:45:46.551145+00:00",
+   "includedInReleaseAt": "2026-12-31T11:45:46.551145+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -113250,15 +113264,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T04:08:00.898487+00:00",
+   "generatedAt": "2026-12-31T12:04:46.849439+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M702: derived by tools/step_events.py and tools/step_resistance.py from raw drive CSVs and drive_master.csv (spec analyses/M702_spec.md Rev 1 + errata 12); estimated, provisional, simulation gate failed",
-   "computedAt": "2026-12-31T04:08:00.898487+00:00",
-   "includedInReleaseAt": "2026-12-31T04:08:00.898487+00:00",
+   "computedAt": "2026-12-31T12:04:46.849439+00:00",
+   "includedInReleaseAt": "2026-12-31T12:04:46.849439+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -114742,7 +114756,7 @@
    "provenance": {
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "specSha256": "9865c6b653169b3e3202c19f02e10882d2b76d5b5f471a2403fcd066404eb64c",
-    "parentSpecSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab",
+    "parentSpecSha256": "e524abd394c74cb89f89bda824b8df7dba71e3ea1dca47c6da7d7ecd8eaf2240",
     "ahThroughputSha256": "8a601f91c3e4293eb847796291754da8919b3e102e34a0e07773b0b27ec2a50b"
    }
   },
@@ -115331,21 +115345,21 @@
    },
    "sensitivityS1_realKmWeights": {
     "exactPct": {
-     "city": 33.855,
-     "mixed": 8.37,
-     "highway": 57.775
+     "city": 33.514,
+     "mixed": 7.839,
+     "highway": 58.647
     },
     "roundedPct": {
-     "city": 34,
+     "city": 33,
      "mixed": 8,
-     "highway": 58
+     "highway": 59
     },
     "differenceToHeadlinePp": {
-     "city": -9.442,
-     "mixed": 1.092,
-     "highway": 8.35
+     "city": -9.783,
+     "mixed": 0.561,
+     "highway": 9.222
     },
-    "weights": "logged OBD km + speed-supported cloud movement outside the logs (M776 snapshot)",
+    "weights": "logged OBD km + speed-supported cloud movement outside the logs (registered monthly cloud result)",
     "methodDisagreement": true,
     "decomposition": {
      "headlineEqualMonthCalendarWeights": {
@@ -115354,39 +115368,46 @@
       "highway": 49.425
      },
      "S1a_kmWithinSeasonCalendarBetween": {
-      "city": 49.784,
-      "mixed": 7.675,
-      "highway": 42.54
+      "city": 40.034,
+      "mixed": 6.834,
+      "highway": 53.132
      },
      "S1b_kmPooledAllSupportedMonths": {
-      "city": 33.855,
-      "mixed": 8.37,
-      "highway": 57.775
+      "city": 33.514,
+      "mixed": 7.839,
+      "highway": 58.647
      },
      "unloggedKmBoundOnS1b": {
       "allCity": {
-       "city": 41.323,
-       "mixed": 7.289,
-       "highway": 51.388
+       "city": 40.933,
+       "mixed": 6.83,
+       "highway": 52.237
       },
       "allHighway": {
-       "city": 29.421,
-       "mixed": 7.289,
-       "highway": 63.29
+       "city": 29.203,
+       "mixed": 6.83,
+       "highway": 63.967
       }
      },
      "unloggedShareOfRealKmByMonth": {
       "6": 0.1374,
       "7": 0.0098,
-      "8": 0.0473,
-      "9": 0.1852,
-      "10": 0.2471,
+      "8": 0.0472,
+      "9": 0.1851,
+      "10": 0.2472,
       "11": 0.1794,
-      "12": 0.0
+      "12": 0.0964
      },
      "reading": "method disagreement: calendar-month composition versus distribution of logged km; not a measure of accuracy"
     }
    }
+  },
+  "kmWeights": {
+   "classShareCutoff": "2026-12-28",
+   "kmWeightCutoff": "2026-12-27",
+   "kmSource": "analyses/M985_cloud_monthly/M776_cloud_monthly.json",
+   "kmSourceSha256": "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f",
+   "monthsInTwoYears": []
   },
   "exposure": {
    "annual": {
@@ -115590,8 +115611,8 @@
     }
    },
    "sensitivityS2_kmInclCloudOutside": {
-    "annualKm": 22787.20601152074,
-    "note": "adds registered cloud movement outside the OBD logs (M776 snapshot); energy, FCE and hours of that movement are not estimated"
+    "annualKm": 23061.45207142857,
+    "note": "adds cloud movement outside the OBD logs (registered monthly cloud result); energy, FCE and hours of that movement are not estimated"
    },
    "profileNote": "Profile of the supported months (June, July, August, September, October, November and December 2026); of the cold season, January, February and March are not observed or below the support floor, so the stress index and the hours below 10 C are shown as ranges, never as headline points",
    "coldFloorNote": "Cold-season months with enough data: November and December. The cold part reflects these months only and may understate a full cold season.",
@@ -115599,7 +115620,7 @@
   },
   "stage0": {
    "provenance": {
-    "specSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab",
+    "specSha256": "e524abd394c74cb89f89bda824b8df7dba71e3ea1dca47c6da7d7ecd8eaf2240",
     "supportedMonths": [
      6,
      7,
@@ -116143,9 +116164,9 @@
    "years": [
     2026
    ],
-   "specSha256": "ad9b54d566528f04afb83305651712f5df41e8c295ae9cda84ee8dc8149fccab",
+   "specSha256": "e524abd394c74cb89f89bda824b8df7dba71e3ea1dca47c6da7d7ecd8eaf2240",
    "a1SeriesSha256": "9a86e9a5cec79b37cd51d2d6a8184c45d01ef2a63d07cb09167eca0e4c561077",
-   "cloudSnapshotSha256": "7dd3227f8b6da5165cf03c8b78a822e3761480f703efa830d66925ee72a913e0"
+   "cloudSnapshotSha256": "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f"
   }
  },
  "ambientTable": {
@@ -198107,7 +198128,7 @@
   "population": {
    "nMasterDrives": 948,
    "nCanonicalExcluded": 2,
-   "nFuelRows": 720
+   "nFuelRows": 717
   },
   "assigned": {
    "all": {
@@ -198151,15 +198172,15 @@
       }
      },
      "fuelLPer100km": {
-      "value": 6.2781,
-      "nDrives": 718,
-      "nDays": 124,
-      "km": 6159.1,
+      "value": 6.2819,
+      "nDrives": 716,
+      "nDays": 122,
+      "km": 6155.3,
       "lodo": {
-       "nDaysLeftOut": 124,
-       "min": 6.2486,
+       "nDaysLeftOut": 122,
+       "min": 6.2529,
        "minLeftOutDate": "2026-12-27",
-       "max": 6.3447,
+       "max": 6.349,
        "maxLeftOutDate": "2026-10-17",
        "relativeRange": 0.0153
       },
@@ -198265,21 +198286,21 @@
       }
      },
      "fuelLPer100km": {
-      "value": 5.7545,
-      "nDrives": 205,
-      "nDays": 57,
-      "km": 2197.0,
+      "value": 5.7645,
+      "nDrives": 203,
+      "nDays": 55,
+      "km": 2193.2,
       "lodo": {
-       "nDaysLeftOut": 57,
-       "min": 5.7309,
+       "nDaysLeftOut": 55,
+       "min": 5.7408,
        "minLeftOutDate": "2026-11-18",
-       "max": 5.8353,
+       "max": 5.8481,
        "maxLeftOutDate": "2026-10-17",
-       "relativeRange": 0.0182
+       "relativeRange": 0.0186
       },
       "withoutLargestDrive": {
-       "value": 5.7664,
-       "relativeChange": 0.0021
+       "value": 5.7773,
+       "relativeChange": 0.0022
       }
      }
     }
@@ -198444,21 +198465,21 @@
       }
      },
      "fuelLPer100km": {
-      "value": 5.7374,
-      "nDrives": 204,
-      "nDays": 57,
-      "km": 2069.6,
+      "value": 5.748,
+      "nDrives": 202,
+      "nDays": 55,
+      "km": 2065.8,
       "lodo": {
-       "nDaysLeftOut": 57,
-       "min": 5.7122,
+       "nDaysLeftOut": 55,
+       "min": 5.7228,
        "minLeftOutDate": "2026-11-18",
-       "max": 5.8198,
+       "max": 5.8335,
        "maxLeftOutDate": "2026-10-17",
-       "relativeRange": 0.0187
+       "relativeRange": 0.0193
       },
       "withoutLargestDrive": {
-       "value": 5.7485,
-       "relativeChange": 0.0019
+       "value": 5.7601,
+       "relativeChange": 0.0021
       }
      }
     }
@@ -247903,7 +247924,7 @@
     "basis": "live corpus",
     "onsetRule": "RPM onset (> 400 rpm, run >= 2 s), estimated from logged channels",
     "stampNote": "recomputed at ingestion by stage study_refresh",
-    "runtimeSeconds": 165,
+    "runtimeSeconds": 172,
     "scriptSha256": "5adef7cb3dcf130258439929a44847ef17230dc9d50607394b7eaf28c5ff2f0a",
     "startHazardSha256": "adc25fbd6bb5b24324c53afe31e20f21c838b61487fcf08fc2286044aa70ed54",
     "onsetRpm": 400.0
@@ -282318,7 +282339,7 @@
   "schemaVersion": 1,
   "inputs": {
    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
-   "fuelReconMasterMd5": "cadba9dfdc3154b7c4df0c22d7bd5dff",
+   "fuelReconMasterMd5": "5e8c2bb3a2a3ca63ffce4c8b16fd7e01",
    "fuelLikeHeaderSetHash": "dfe9085c83eb041be5789bb26c0e54b481ad5e1d1101b22c202691eb4bf0f601"
   },
   "definition": "fuel present per file = column present AND (counter: >= 2 numeric values with max > min; rate: any value > 0); counter = the pipeline's 'used' column, rate = its 'flow' column (recon_engine.CH)",
@@ -282396,23 +282417,23 @@
     "usableBothNotInRecon": 0,
     "ofWhich_rateSamplesLt10": 0,
     "otherReasonNotClassified": 0,
-    "reconRowsWithoutUsableBoth": 72,
-    "reconRowsWithRateSamplesGe10ButNoFuelUse": 72,
+    "reconRowsWithoutUsableBoth": 69,
+    "reconRowsWithRateSamplesGe10ButNoFuelUse": 69,
     "note": "recon requires >= 10 numeric rate samples (fuel_recon.load_drive), not fuel use; trips with a logged but flat counter / zero rate (engine off) are in the recon rows but not 'usable' here"
    }
   },
   "recon": {
-   "nRows": 720,
+   "nRows": 717,
    "method": [
     "PathB_fuel_BSFC_v1"
    ],
-   "nChargeSustaining": 147,
-   "dateFrom": "2026-05-13",
+   "nChargeSustaining": 146,
+   "dateFrom": "2026-08-12",
    "dateTo": "2026-12-28",
    "fuelBasis": "E10 (751 g/L density, 41.15 MJ/kg LHV)",
-   "nProduction": 718,
-   "nCleanDrives": 718,
-   "kmProduction": 6159.1
+   "nProduction": 716,
+   "nCleanDrives": 716,
+   "kmProduction": 6155.3
   },
   "lhvBases": [
    {
@@ -345690,8 +345711,8 @@
   "basis": "model-derived intermediate quantities of the fuel-PID closure drives (analyses/M377c_closure_perdrive.csv, kWh); a companion beside the unchanged flow diagram; feasible allocation interval 0 <= E_gen - g2t - engine-only charge <= ambiguous charge; no fitted fraction, no forced closure",
   "inputs": {
    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
-   "closureFileSha256": "c34073395c6ec9ab602583fd47ace057022b609357204b6ebfc5e8ebcfb961f6",
-   "step2ResultSha256": "0f7b3080447288cf68e50f4f6dfd2840ec01f23d571295d9179758276e4407a7"
+   "closureFileSha256": "2609a881e74bf8b0012b206e0e17d8d37305fe16f56af2ba5d7b5dd8ebf9c20f",
+   "step2ResultSha256": "f2235d422c859e00bb9c35883296fd9fcdabe4b4ae2939779130f272dd747933"
   },
   "rule": {
    "feasible": "0 <= b <= dual with b = E_gen - g2t - eng_only (strict)",
@@ -345711,11 +345732,11 @@
    ]
   },
   "populations": {
-   "EgenZeroTotal": 71,
-   "P0": 716,
-   "P1": 636,
+   "EgenZeroTotal": 69,
+   "P0": 714,
+   "P1": 634,
    "PE": 634,
-   "Z": 2,
+   "Z": 0,
    "D0": 80,
    "P1other": 0
   },
@@ -345746,13 +345767,13 @@
     "gapPerKm": 0.187
    },
    "Z": {
-    "n": 2,
-    "nOutside": 2,
-    "nOutsideBeyondResolution": 2,
+    "n": 0,
+    "nOutside": 0,
+    "nOutsideBeyondResolution": 0,
     "nAtResolution": 0,
-    "nAbove10Wh": 2,
-    "nAbove50Wh": 2,
-    "sumAbsGapKWh": 0.411
+    "nAbove10Wh": 0,
+    "nAbove50Wh": 0,
+    "sumAbsGapKWh": 0.0
    },
    "D0": {
     "n": 80,
@@ -345764,13 +345785,13 @@
     "sumAbsGapKWh": 0.3467
    },
    "P0": {
-    "n": 716,
-    "nOutside": 88,
-    "nOutsideBeyondResolution": 88,
+    "n": 714,
+    "nOutside": 86,
+    "nOutsideBeyondResolution": 86,
     "nAtResolution": 0,
-    "nAbove10Wh": 33,
-    "nAbove50Wh": 12,
-    "sumAbsGapKWh": 1.8926
+    "nAbove10Wh": 31,
+    "nAbove50Wh": 10,
+    "sumAbsGapKWh": 1.4816
    }
   },
   "periods": {
@@ -346037,33 +346058,33 @@
     "paux_0_nonphysical_bound",
     "drive-type strata are not variants"
    ],
-   "nPerVariantMin": 37,
-   "nPerVariantMax": 165,
+   "nPerVariantMin": 35,
+   "nPerVariantMax": 163,
    "perVariantCounts": {
-    "baseline": 77,
-    "bsfc_x0.94": 93,
-    "bsfc_x1.09": 55,
-    "eta_gen_0.93": 72,
-    "eta_gen_0.97": 83,
-    "eta_pe_0.96": 72,
-    "eta_pe_0.99": 79,
-    "paux_0.2": 37,
-    "paux_1.2": 165,
-    "anchor_off": 65,
-    "lag_-5s": 105,
-    "lag_-2s": 70,
-    "lag_+2s": 67,
-    "lag_+5s": 56,
-    "offset_-1A": 81,
-    "offset_+1A": 72,
-    "lag_-5s_anchor_off": 107,
-    "lag_+5s_anchor_off": 47,
-    "offset_-1A_anchor_off": 65,
-    "offset_+1A_anchor_off": 56,
-    "corner_high_G": 63,
-    "corner_low_G": 104
+    "baseline": 75,
+    "bsfc_x0.94": 91,
+    "bsfc_x1.09": 53,
+    "eta_gen_0.93": 70,
+    "eta_gen_0.97": 81,
+    "eta_pe_0.96": 70,
+    "eta_pe_0.99": 77,
+    "paux_0.2": 35,
+    "paux_1.2": 163,
+    "anchor_off": 63,
+    "lag_-5s": 103,
+    "lag_-2s": 68,
+    "lag_+2s": 65,
+    "lag_+5s": 54,
+    "offset_-1A": 79,
+    "offset_+1A": 70,
+    "lag_-5s_anchor_off": 105,
+    "lag_+5s_anchor_off": 45,
+    "offset_-1A_anchor_off": 63,
+    "offset_+1A_anchor_off": 54,
+    "corner_high_G": 61,
+    "corner_low_G": 102
    },
-   "nInfeasibleInEveryPhysicalVariant": 23,
+   "nInfeasibleInEveryPhysicalVariant": 21,
    "nInEveryVariantAndInPE": 21,
    "nBaselineButFeasibleSomewhere": 54,
    "nBaselineButFeasibleSomewhereInPE": 54,
@@ -346088,64 +346109,20 @@
     "2026-12-16_07-50-46.csv",
     "2026-12-17_08-27-31.csv",
     "2026-12-18_08-09-58.csv",
-    "2026-12-24_14-21-44.csv",
-    "20260515_075207.csv",
-    "20260603_122008.csv"
+    "2026-12-24_14-21-44.csv"
    ]
   },
   "envelope": {
    "label": "secondary and crude: the corpus-level axes understate the per-drive (cold) uncertainty and g2t is coupled to E_gen; g2t and eng_only held fixed",
    "scaleRange": [
     0.9174,
-    1.0643
+    1.0642
    ],
    "nOutsideBaselinePE": 75,
    "nStillOutsideUnderEnvelope": 0,
    "notDisplayed": "kept in the payload only (Director M928): each drive picks its own scale, so it is a lenient test and not a robustness test; it disagrees with the coupled variants (the drives outside in every physical variant)"
   },
   "list": [
-   {
-    "file": "20260603_122008.csv",
-    "date": "2026-06-03",
-    "km": 2.3,
-    "durationMin": 9.0,
-    "driveType": "urban",
-    "cohort": "shoulder",
-    "class": "Z",
-    "E_gen_Wh": 0.0,
-    "g2t_Wh": 0.0,
-    "engOnly_Wh": 233.0,
-    "dual_Wh": 194.9,
-    "gapWh": 233.0,
-    "whPerMin": 25.88,
-    "flags": [
-     "class Z (no generated energy)",
-     "M931 Q",
-     "start coolant below 40 C",
-     "SoC change of 10 points or more"
-    ]
-   },
-   {
-    "file": "20260515_075207.csv",
-    "date": "2026-05-15",
-    "km": 1.5,
-    "durationMin": 10.9,
-    "driveType": "urban",
-    "cohort": "shoulder",
-    "class": "Z",
-    "E_gen_Wh": 0.0,
-    "g2t_Wh": 0.0,
-    "engOnly_Wh": 178.0,
-    "dual_Wh": 90.7,
-    "gapWh": 178.0,
-    "whPerMin": 16.39,
-    "flags": [
-     "class Z (no generated energy)",
-     "M931 Q",
-     "trip under 2 km",
-     "high stationary share"
-    ]
-   },
    {
     "file": "2026-11-02_14-42-15.csv",
     "date": "2026-11-02",
@@ -346351,50 +346328,50 @@
    }
   ],
   "flagShareAbove10Wh": {
-   "n": 33,
+   "n": 31,
    "shares": {
-    "class Z (no generated energy)": 0.0606,
-    "start coolant below 40 C": 0.697,
-    "trip under 2 km": 0.3939,
-    "high stationary share": 0.7273,
-    "SoC change of 10 points or more": 0.3636,
-    "no ambiguous charge (dual = 0)": 0.1212
+    "class Z (no generated energy)": 0.0,
+    "start coolant below 40 C": 0.7097,
+    "trip under 2 km": 0.3871,
+    "high stationary share": 0.7419,
+    "SoC change of 10 points or more": 0.3548,
+    "no ambiguous charge (dual = 0)": 0.129
    },
    "stationaryP75": 31.2
   },
   "aggregate": {
    "sumE_genKWh": 1072.472,
-   "sumEngOnlyKWh": 339.407,
-   "sumDualKWh": 147.632,
-   "aggregateImpliedFractionOfDual": 0.642,
+   "sumEngOnlyKWh": 338.997,
+   "sumDualKWh": 147.346,
+   "aggregateImpliedFractionOfDual": 0.6461,
    "label": "a fitted closure parameter solved from the same data: circular, never confirmation of the energy path"
   },
   "R1": {
-   "nDrives": 716,
-   "payloadNDrives": 716,
+   "nDrives": 714,
+   "payloadNDrives": 714,
    "per100km": {
     "generator": [
-     17.432,
-     17.432
+     17.443,
+     17.443
     ],
     "genToTraction": [
-     10.375,
-     10.375
+     10.381,
+     10.381
     ],
     "genToBattEngineOn": [
-     5.517,
-     5.517
+     5.513,
+     5.513
     ],
     "genToBattDual": [
-     2.4,
-     2.4
+     2.396,
+     2.396
     ]
    },
    "equal": true
   },
   "R2": {
-   "mineCount": 77,
-   "baselineCount": 77,
+   "mineCount": 75,
+   "baselineCount": 75,
    "equalSets": true,
    "onlyMine": [],
    "onlyBaseline": [],
@@ -346403,29 +346380,17 @@
   },
   "R3": {
    "derived": {
-    "relToGenerator": 0.0493,
-    "excessWithoutDual": -0.0884
+    "relToGenerator": 0.0486,
+    "excessWithoutDual": -0.0888
    },
    "payload": {
-    "relToGenerator": 0.0493,
-    "excessWithoutDual": -0.0884
+    "relToGenerator": 0.0486,
+    "excessWithoutDual": -0.0888
    },
    "equal": true
   },
   "resolutionKWh": 0.00015000000000000001,
   "points": [
-   {
-    "d": "2026-05-15",
-    "g": 178.0,
-    "c": "Z",
-    "r": false
-   },
-   {
-    "d": "2026-06-03",
-    "g": 233.0,
-    "c": "Z",
-    "r": false
-   },
    {
     "d": "2026-08-12",
     "g": 0.0,
@@ -350727,42 +350692,42 @@
   "extractorSourceHash": "152b5a5a5d64ef84"
  },
  "generatorTractionRecon": {
-  "basis": "Path B (fuel flow → RPM/load-conditioned BSFC surface → generator → DC-bus balance), 718 clean of 720 fuel-instrumented drives, 6159.1 km.",
+  "basis": "Path B (fuel flow → RPM/load-conditioned BSFC surface → generator → DC-bus balance), 716 clean of 717 fuel-instrumented drives, 6155.3 km.",
   "fuelBasis": "E10 (751 g/L density, 41.15 MJ/kg LHV)",
-  "nProduction": 718,
-  "nDrives": 718,
-  "kmProduction": 6159.1,
+  "nProduction": 716,
+  "nDrives": 716,
+  "kmProduction": 6155.3,
   "flows": {
-   "fuelChem": 53.89,
-   "engineBrake": 18.82,
-   "engineLoss": 35.07,
-   "generatorElec": 17.43,
+   "fuelChem": 53.93,
+   "engineBrake": 18.83,
+   "engineLoss": 35.09,
+   "generatorElec": 17.44,
    "genpeLoss": 1.39,
-   "genToTraction": 10.37,
+   "genToTraction": 10.38,
    "battToTraction": 9.32,
-   "tractionGross": 19.69,
-   "genToBatt": 7.92,
+   "tractionGross": 19.7,
+   "genToBatt": 7.91,
    "regenToBatt": 2.59,
    "etaTankToTraction": 0.282
   },
   "corpus": {
-   "generator": 17.43,
-   "tractionGross": 19.69,
+   "generator": 17.44,
+   "tractionGross": 19.7,
    "fGen": 0.527,
    "fuelL": 6.28,
-   "fuelChem": 53.89,
+   "fuelChem": 53.93,
    "etaEng": 0.349,
    "etaBus": 0.323
   },
   "driveTypeSplit": [
    {
     "type": "urban",
-    "n": 672,
-    "km": 2979.9,
-    "tractionGross": 20.65,
-    "genToTraction": 8.07,
+    "n": 670,
+    "km": 2976.1,
+    "tractionGross": 20.66,
+    "genToTraction": 8.08,
     "battToTraction": 12.58,
-    "fGen": 0.3909
+    "fGen": 0.3912
    },
    {
     "type": "mixed",
@@ -350942,77 +350907,77 @@
   "sensitivity": [
    {
     "axis": "BASE (central)",
-    "gen100": 17.43,
-    "trac100": 19.69,
+    "gen100": 17.44,
+    "trac100": 19.7,
     "fgen": 0.527,
     "etaBus": 0.323
    },
    {
     "axis": "BSFC optimistic (-6%)",
-    "gen100": 18.39,
+    "gen100": 18.4,
     "trac100": 20.51,
     "fgen": 0.546,
     "etaBus": 0.341
    },
    {
     "axis": "BSFC conservative (+9%)",
-    "gen100": 15.99,
-    "trac100": 18.5,
-    "fgen": 0.496,
+    "gen100": 16.0,
+    "trac100": 18.51,
+    "fgen": 0.497,
     "etaBus": 0.297
    },
    {
     "axis": "η_gen low (0.90)",
-    "gen100": 16.52,
+    "gen100": 16.53,
     "trac100": 18.93,
     "fgen": 0.508,
     "etaBus": 0.306
    },
    {
     "axis": "η_gen high (0.97)",
-    "gen100": 17.8,
-    "trac100": 20.0,
+    "gen100": 17.81,
+    "trac100": 20.01,
     "fgen": 0.534,
     "etaBus": 0.33
    },
    {
     "axis": "P_aux low (0.2kW)",
-    "gen100": 17.43,
+    "gen100": 17.44,
     "trac100": 20.42,
-    "fgen": 0.517,
+    "fgen": 0.518,
     "etaBus": 0.323
    },
    {
     "axis": "P_aux high (1.2kW)",
-    "gen100": 17.43,
+    "gen100": 17.44,
     "trac100": 18.14,
     "fgen": 0.547,
     "etaBus": 0.323
    },
    {
     "axis": "cold penalty OFF",
-    "gen100": 18.55,
-    "trac100": 20.55,
+    "gen100": 18.56,
+    "trac100": 20.56,
     "fgen": 0.547,
     "etaBus": 0.344
    },
    {
     "axis": "cold penalty heavy (×1.45)",
-    "gen100": 16.81,
-    "trac100": 19.3,
+    "gen100": 16.83,
+    "trac100": 19.31,
     "fgen": 0.517,
     "etaBus": 0.312
    },
    {
     "axis": "OPT band wide (1750-2250)",
-    "gen100": 17.46,
-    "trac100": 19.71,
+    "gen100": 17.47,
+    "trac100": 19.72,
     "fgen": 0.527,
     "etaBus": 0.324
    }
   ],
   "limitations": [
-   "Canonical-clean fuel-flow PID coverage is 718/948 drives (~48% of corpus km) and is urban-skewed (672/718 fuel drives are urban; only 6/24 highway drives are fuel-instrumented) and unevenly spread over the thermal classes (shoulder 29% of fuel drives vs 24% of the corpus, Cold 42% vs 32%) — the headline figures rest on that subset, not the full corpus.",
+   "Canonical-clean fuel-flow PID coverage is 716/948 drives (~48% of corpus km) and is urban-skewed (670/716 fuel drives are urban; only 6/24 highway drives are fuel-instrumented) and unevenly spread over the thermal classes (shoulder 28% of fuel drives vs 24% of the corpus, Cold 42% vs 32%) — the headline figures rest on that subset, not the full corpus.",
    "Highway (n=6) and mixed-highway (n=19) drive-type splits are thin, fuel-instrumented samples; read as indicative, not settled.",
    "The generator→traction path has no logged PID anywhere in the corpus (§20 identifiability gap): every number in this section is a model-derived allocation, never a direct measurement.",
    "217 g/kWh (Nissan TR No.89) is a floor/optimum for the BSFC surface, never a flat conversion factor; TR No.90 (a different, 50%-efficiency concept engine) is corroborating context only, never a calibration input.",
@@ -351025,7 +350990,7 @@
    "tr90": "Nissan Technical Review No.90 — corroborating context on a different (50%-efficiency concept) engine; not a calibration source for this vehicle."
   },
   "productionCheck": {
-   "distWtGenerator": 17.43,
+   "distWtGenerator": 17.44,
    "nAll": 948
   },
   "simultaneity": [
@@ -351069,11 +351034,11 @@
   "speedSplit": [
    {
     "bin": "0-20",
-    "nDrives": 718,
+    "nDrives": 716,
     "distKm": 450.5,
     "generator": 11.38,
-    "battery": 27.33,
-    "fGen": 0.294
+    "battery": 27.22,
+    "fGen": 0.2948
    },
    {
     "bin": "20-60",
@@ -351117,29 +351082,29 @@
     "gtrClosure.scope"
    ],
    "headline": {
-    "nDrives": 718,
-    "nProduction": 718,
-    "kmProduction": 6159.1,
+    "nDrives": 716,
+    "nProduction": 716,
+    "kmProduction": 6155.3,
     "producer": "refresh_gtr_headline.py (recomputed at every ingestion)"
    },
    "refreshed": [
     {
      "block": "sensitivity",
-     "rerunMilestone": "M999",
-     "nDrives": 718,
-     "nDays": 124
+     "rerunMilestone": "ingestion",
+     "nDrives": 716,
+     "nDays": 122
     },
     {
      "block": "simultaneity",
-     "rerunMilestone": "M999",
-     "nDrives": 718,
-     "nDays": 124
+     "rerunMilestone": "ingestion",
+     "nDrives": 716,
+     "nDays": 122
     },
     {
      "block": "speedSplit",
-     "rerunMilestone": "M999",
-     "nDrives": 718,
-     "nDays": 124
+     "rerunMilestone": "ingestion",
+     "nDrives": 716,
+     "nDays": 122
     }
    ],
    "closure": {
@@ -351161,97 +351126,94 @@
   "gtrClosure": {
    "basis": "fuel-PID subset, model-derived; raw/ = sha256-verified originals (M366); not M299-reproducible",
    "scope": {
-    "nDrives": 716,
-    "nDays": 124,
-    "km": 6152.3,
+    "nDrives": 714,
+    "nDays": 122,
+    "km": 6148.5,
     "nCanonical": 948,
     "excludedNoBatteryInputs": [
-     "20260512_195020.csv",
      "20260813_145651.csv",
      "20260813_150341.csv"
     ],
-    "excludedNote": "NaN battery offset or NaN charge-class columns in the master: the closure skips these drives by design (pre-registered M336 rule). Before M349 the published reconstruction gave zero battery power for such a drive (f_gen = 1 by construction); M349 repaired the published rows (current published f_gen: 20260813_145651 0.5752, 20260813_150341 0.3639); no published row has f_gen = 1 now. Set note (as of the M375 eligibility alignment): the closure set is 716 drives; the headline set is the 718 canonical-clean (ens_outlier_v2) of 720 fuel-instrumented drives, 718 - 2 = 716; headline drives not in the closure: 20260813_145651 (NaN battery inputs); 20260813_150341 (NaN battery inputs); NaN-battery-input drive(s) in neither set (no published row or canonical outlier): 20260512_195020",
+    "excludedNote": "NaN battery offset or NaN charge-class columns in the master: the closure skips these drives by design (pre-registered M336 rule). Before M349 the published reconstruction gave zero battery power for such a drive (f_gen = 1 by construction); M349 repaired the published rows (current published f_gen: 20260813_145651 0.5752, 20260813_150341 0.3639); no published row has f_gen = 1 now. Set note (as of the M375 eligibility alignment): the closure set is 714 drives; the headline set is the 716 canonical-clean (ens_outlier_v2) of 717 fuel-instrumented drives, 716 - 2 = 714; headline drives not in the closure: 20260813_145651 (NaN battery inputs); 20260813_150341 (NaN battery inputs)",
     "publishedRowsWithFgenOne": [],
-    "excludedWithoutPublishedRow": [
-     "20260512_195020.csv"
-    ]
+    "excludedWithoutPublishedRow": []
    },
    "per100km": {
-    "generator": 17.432,
-    "genToTraction": 10.375,
-    "genToBattEngineOn": 5.517,
-    "genToBattDual": 2.4,
-    "genToBattUpper": 7.916,
+    "generator": 17.443,
+    "genToTraction": 10.381,
+    "genToBattEngineOn": 5.513,
+    "genToBattDual": 2.396,
+    "genToBattUpper": 7.91,
     "regenToBatt": 2.594,
-    "battToTractionResidual": 9.315
+    "battToTractionResidual": 9.314
    },
    "nodeExcess": {
-    "relToGenerator": 0.0493,
+    "relToGenerator": 0.0486,
     "ci95": [
-     0.0408,
-     0.0607
+     0.0402,
+     0.0598
     ],
     "tolerance": 0.05,
     "closedUnderRule": false
    },
    "excessWithoutDual": {
-    "relToGenerator": -0.0884,
+    "relToGenerator": -0.0888,
     "ci95": [
-     -0.1088,
+     -0.1093,
      -0.0734
     ]
    },
    "interval": {
-    "lo": -0.0884,
-    "hi": 0.0493,
+    "lo": -0.0888,
+    "hi": 0.0486,
     "zeroInsideAllVariants": true,
     "nVariants": 23
    },
    "fGen": {
-    "est": 0.5269,
+    "est": 0.5271,
     "ci95": [
-     0.4612,
-     0.5764
+     0.4625,
+     0.5779
     ],
     "ciContains0p5": true,
-    "variantMin": 0.4965,
-    "variantMax": 0.5489,
+    "variantMin": 0.4967,
+    "variantMax": 0.5491,
     "pointBelow0p5AllVariants": false,
     "nVariants": 23,
     "stopTriggered": true
    },
    "alphaStar": {
-    "est": 0.642,
+    "est": 0.646,
     "ci95": [
-     0.622,
-     0.662
+     0.627,
+     0.666
     ],
-    "variantMin": 0.218,
-    "variantMax": 0.832,
-    "nInfeasibleDrivesBaseline": 77,
+    "variantMin": 0.221,
+    "variantMax": 0.837,
+    "nInfeasibleDrivesBaseline": 75,
     "label": "implied closure parameter solved from the same data; not an estimate of the generator share of the dual charge"
    },
    "method": "day-clustered percentile bootstrap (seed 42, 4000 draws), corpus ratio-of-sums",
    "sources": {
     "closureDiag": {
      "path": "analyses/M377c_closure_diag.json",
-     "sha256": "ff48435e05b6993a9225554562be85aad4dc7dc9f23eda71364d6972e7e4312a"
+     "sha256": "969a40ab4924f3c39d4346e18ebbe31c301f3fb94d6974be45efbe471c4ae914"
     },
     "step2": {
      "path": "analyses/M377c_step2_result.json",
-     "sha256": "0f7b3080447288cf68e50f4f6dfd2840ec01f23d571295d9179758276e4407a7"
+     "sha256": "f2235d422c859e00bb9c35883296fd9fcdabe4b4ae2939779130f272dd747933"
     },
     "fuelReconMaster": {
      "path": "fuel_recon_master.csv",
-     "sha256": "4c1762036de51c63681dbfddbe0259a39e2ad7dbaed65264893bce94b732f2da"
+     "sha256": "bbd702fe3025ed9e383b7055dbde9d979fbabaf7aedb93ced6619dba55a0d26c"
     }
    },
-   "_staleness": "recomputed on the live corpus at ingestion (716 drives, 124 days; expected-set rule, previous set pinned in analyses/gtr_closure_record.json; spec analyses/M377c_spec.md Rev 2) on the sha256-verified originals (M366 basis); producers tools/gtr_closure_diag.py sha256 622d8628aa2c and tools/gtr_interval_sens.py sha256 87d329fc5b0e (--ingest); refreshed by the gtr_closure_refresh stage at every ingestion",
+   "_staleness": "recomputed on the live corpus at ingestion (714 drives, 122 days; expected-set rule, previous set pinned in analyses/gtr_closure_record.json; spec analyses/M377c_spec.md Rev 2) on the sha256-verified originals (M366 basis); producers tools/gtr_closure_diag.py sha256 622d8628aa2c and tools/gtr_interval_sens.py sha256 87d329fc5b0e (--ingest); refreshed by the gtr_closure_refresh stage at every ingestion",
    "fGenMixStandardised": {
     "E0": {
-     "est": 0.5269,
-     "nDrives": 716,
-     "nDays": 124,
+     "est": 0.5271,
+     "nDrives": 714,
+     "nDays": 122,
      "source": "analyses/M377c_closure_perdrive.csv (the closure set behind gtrClosure.fGen)",
      "definition": "sum(g2t) / sum(trac) over the closure set; the headline, unchanged"
     },
@@ -351259,7 +351221,7 @@
      "definition": "canonical-clean drives of drive_master.csv (ens_outlier_v2 false) with distance_km > 0; one fixed all-corpus km mix by drive_type",
      "nDrives": 943,
      "nDays": 177,
-     "closureDrivesInReference": 716
+     "closureDrivesInReference": 714
     },
     "fourTypes": {
      "strata": {
@@ -351268,7 +351230,7 @@
        "referenceDrives": 24,
        "closureDrives": 6,
        "closureDays": 4,
-       "closureKmShare": 0.1452,
+       "closureKmShare": 0.1453,
        "supported": false,
        "atFloor": false
       },
@@ -351286,22 +351248,22 @@
        "referenceDrives": 46,
        "closureDrives": 19,
        "closureDays": 11,
-       "closureKmShare": 0.2774,
+       "closureKmShare": 0.2776,
        "supported": true,
        "atFloor": false
       },
       "urban": {
        "referenceKmShare": 0.3347,
        "referenceDrives": 837,
-       "closureDrives": 670,
-       "closureDays": 122,
-       "closureKmShare": 0.4833,
+       "closureDrives": 668,
+       "closureDays": 120,
+       "closureKmShare": 0.4829,
        "supported": true,
        "atFloor": false
       }
      },
      "E1": 0.5833,
-     "E2": 0.588,
+     "E2": 0.5881,
      "unsupportedStrataAbove5pct": [
       "highway"
      ],
@@ -351309,11 +351271,11 @@
      "joint": {
       "ci95": {
        "E1": [
-        0.5375,
+        0.5376,
         0.6201
        ],
        "E2": [
-        0.5434,
+        0.5435,
         0.6236
        ]
       },
@@ -351325,16 +351287,16 @@
      "fixedWeights": {
       "ci95": {
        "E1": [
-        0.5665,
-        0.5976
+        0.5664,
+        0.5973
        ],
        "E2": [
-        0.5738,
-        0.6004
+        0.5731,
+        0.6003
        ]
       },
-      "nDroppedReplicates": 59,
-      "dropRate": 0.0147,
+      "nDroppedReplicates": 72,
+      "dropRate": 0.018,
       "draws": 4000,
       "seed": 42
      }
@@ -351346,33 +351308,33 @@
        "referenceDrives": 106,
        "closureDrives": 46,
        "closureDays": 25,
-       "closureKmShare": 0.5167,
+       "closureKmShare": 0.5171,
        "supported": true,
        "atFloor": false
       },
       "urban": {
        "referenceKmShare": 0.3347,
        "referenceDrives": 837,
-       "closureDrives": 670,
-       "closureDays": 122,
-       "closureKmShare": 0.4833,
+       "closureDrives": 668,
+       "closureDays": 120,
+       "closureKmShare": 0.4829,
        "supported": true,
        "atFloor": false
       }
      },
-     "E1": 0.5685,
-     "E2": 0.5744,
+     "E1": 0.5686,
+     "E2": 0.5745,
      "unsupportedStrataAbove5pct": [],
      "label": "all strata above 5 % weight meet the floor of 10 drives on 5 days",
      "joint": {
       "ci95": {
        "E1": [
-        0.5152,
-        0.6063
+        0.5153,
+        0.6064
        ],
        "E2": [
-        0.5215,
-        0.612
+        0.5217,
+        0.6121
        ]
       },
       "nDroppedReplicates": 0,
@@ -351383,12 +351345,12 @@
      "fixedWeights": {
       "ci95": {
        "E1": [
-        0.5307,
-        0.5921
+        0.5293,
+        0.5923
        ],
        "E2": [
-        0.537,
-        0.5971
+        0.5354,
+        0.5975
        ]
       },
       "nDroppedReplicates": 0,
@@ -351422,23 +351384,23 @@
     "nFuelAliasDrives": 231,
     "central": {
      "all": {
-      "nDrives": 716,
-      "nDays": 124,
+      "nDrives": 714,
+      "nDays": 122,
       "alphaStar": {
-       "est": 0.642,
+       "est": 0.646,
        "ci95": [
-        0.622,
-        0.662
+        0.627,
+        0.666
        ]
       },
       "fGen": {
-       "est": 0.5269,
+       "est": 0.5271,
        "ci95": [
-        0.4612,
-        0.5764
+        0.4625,
+        0.5779
        ]
       },
-      "nInfeasible": 77
+      "nInfeasible": 75
      },
      "aliasUsers": {
       "nDrives": 231,
@@ -351460,44 +351422,44 @@
       "nInfeasible": 48
      },
      "others": {
-      "nDrives": 485,
-      "nDays": 87,
+      "nDrives": 483,
+      "nDays": 85,
       "alphaStar": {
-       "est": 0.619,
+       "est": 0.625,
        "ci95": [
-        0.599,
-        0.638
+        0.607,
+        0.642
        ]
       },
       "fGen": {
-       "est": 0.4956,
+       "est": 0.4959,
        "ci95": [
-        0.4165,
-        0.5535
+        0.4151,
+        0.5552
        ]
       },
-      "nInfeasible": 29
+      "nInfeasible": 27
      }
     },
     "oilAliasOff": {
      "all": {
-      "nDrives": 716,
-      "nDays": 124,
+      "nDrives": 714,
+      "nDays": 122,
       "alphaStar": {
-       "est": 0.661,
+       "est": 0.665,
        "ci95": [
-        0.638,
-        0.684
+        0.643,
+        0.688
        ]
       },
       "fGen": {
-       "est": 0.5313,
+       "est": 0.5315,
        "ci95": [
-        0.4677,
-        0.5797
+        0.4696,
+        0.5812
        ]
       },
-      "nInfeasible": 86
+      "nInfeasible": 84
      },
      "aliasUsers": {
       "nDrives": 231,
@@ -351519,23 +351481,23 @@
       "nInfeasible": 57
      },
      "others": {
-      "nDrives": 485,
-      "nDays": 87,
+      "nDrives": 483,
+      "nDays": 85,
       "alphaStar": {
-       "est": 0.619,
+       "est": 0.625,
        "ci95": [
-        0.599,
-        0.638
+        0.607,
+        0.642
        ]
       },
       "fGen": {
-       "est": 0.4956,
+       "est": 0.4959,
        "ci95": [
-        0.4165,
-        0.5535
+        0.4151,
+        0.5552
        ]
       },
-      "nInfeasible": 29
+      "nInfeasible": 27
      }
     },
     "producer": "tools/m827_alias_sensitivity.py (tools/gtr_interval_sens.py producers, day-clustered percentile bootstrap, seed 42, 4000 draws)"
@@ -351618,14 +351580,14 @@
    {
     "block": "sensitivity",
     "basisMilestone": "M373",
-    "rerunMilestone": "M999",
-    "nDrives": 718,
-    "nDays": 124,
+    "rerunMilestone": "M1004",
+    "nDrives": 716,
+    "nDays": 122,
     "rawBasis": "raw/ = sha256-verified originals (M366)",
-    "status": "descriptive point values, no interval; drive set = canonical-clean (ens_outlier_v2), 718 of 720 fuel-instrumented drives; recomputed on the live corpus at ingestion M999",
+    "status": "descriptive point values, no interval; drive set = canonical-clean (ens_outlier_v2), 716 of 717 fuel-instrumented drives; recomputed on the live corpus at ingestion ingestion",
     "provenanceDelta": "O minus R (former per-sample raw, current master): provenance; R minus published: combined drive-set + code + basis drift, unattributed (analyses/M375_delta.json)",
     "source": {
-     "O": "analyses/M377_O_blocks.json sha256 0f53ddc8a7f3c08b",
+     "O": "analyses/M377_O_blocks.json sha256 7f7ea720aacc7413",
      "spec": "analyses/M377_spec.md sha256 d0fffe3d94e23ff0",
      "scripts": {
       "tools/m373_point.py": "baa51624fd9a5bd0",
@@ -351633,19 +351595,19 @@
       "simultaneity_gtr.py": "9bf3830b876923f8",
       "speed_split.py": "a6485dd572a29009",
       "recon_engine.py": "7deff07fc7b1cb55",
-      "fuel_recon.py": "3db9a7f9c351c4e1",
+      "fuel_recon.py": "6c2045852425b5f6",
       "model_constants.py": "70486c933c844505"
      }
     },
     "baseGate": {
      "passed": true,
      "equalsLiveHeadline": {
-      "gen100": 17.43,
-      "trac100": 19.69,
+      "gen100": 17.44,
+      "trac100": 19.7,
       "fgen": 0.527,
       "etaBus": 0.323
      },
-     "nClean": 718
+     "nClean": 716
     },
     "provenanceMaxAbsDelta_O_minus_R": {
      "gen100": 0.02,
@@ -351672,14 +351634,14 @@
    {
     "block": "simultaneity",
     "basisMilestone": "M373",
-    "rerunMilestone": "M999",
-    "nDrives": 718,
-    "nDays": 124,
+    "rerunMilestone": "M1004",
+    "nDrives": 716,
+    "nDays": 122,
     "rawBasis": "raw/ = sha256-verified originals (M366)",
-    "status": "descriptive point values, no interval; drive set = canonical-clean (ens_outlier_v2), 718 of 720 fuel-instrumented drives; recomputed on the live corpus at ingestion M999",
+    "status": "descriptive point values, no interval; drive set = canonical-clean (ens_outlier_v2), 716 of 717 fuel-instrumented drives; recomputed on the live corpus at ingestion ingestion",
     "provenanceDelta": "O minus R (former per-sample raw, current master): provenance; R minus published: combined drive-set + code + basis drift, unattributed (analyses/M375_delta.json)",
     "source": {
-     "O": "analyses/M377_O_blocks.json sha256 0f53ddc8a7f3c08b",
+     "O": "analyses/M377_O_blocks.json sha256 7f7ea720aacc7413",
      "spec": "analyses/M377_spec.md sha256 d0fffe3d94e23ff0",
      "scripts": {
       "tools/m373_point.py": "baa51624fd9a5bd0",
@@ -351687,7 +351649,7 @@
       "simultaneity_gtr.py": "9bf3830b876923f8",
       "speed_split.py": "a6485dd572a29009",
       "recon_engine.py": "7deff07fc7b1cb55",
-      "fuel_recon.py": "3db9a7f9c351c4e1",
+      "fuel_recon.py": "6c2045852425b5f6",
       "model_constants.py": "70486c933c844505"
      }
     },
@@ -351704,14 +351666,14 @@
    {
     "block": "speedSplit",
     "basisMilestone": "M373",
-    "rerunMilestone": "M999",
-    "nDrives": 718,
-    "nDays": 124,
+    "rerunMilestone": "M1004",
+    "nDrives": 716,
+    "nDays": 122,
     "rawBasis": "raw/ = sha256-verified originals (M366)",
-    "status": "descriptive point values, no interval; drive set = canonical-clean (ens_outlier_v2), 718 of 720 fuel-instrumented drives; recomputed on the live corpus at ingestion M999",
+    "status": "descriptive point values, no interval; drive set = canonical-clean (ens_outlier_v2), 716 of 717 fuel-instrumented drives; recomputed on the live corpus at ingestion ingestion",
     "provenanceDelta": "O minus R (former per-sample raw, current master): provenance; R minus published: combined drive-set + code + basis drift, unattributed (analyses/M375_delta.json)",
     "source": {
-     "O": "analyses/M377_O_blocks.json sha256 0f53ddc8a7f3c08b",
+     "O": "analyses/M377_O_blocks.json sha256 7f7ea720aacc7413",
      "spec": "analyses/M377_spec.md sha256 d0fffe3d94e23ff0",
      "scripts": {
       "tools/m373_point.py": "baa51624fd9a5bd0",
@@ -351719,13 +351681,13 @@
       "simultaneity_gtr.py": "9bf3830b876923f8",
       "speed_split.py": "a6485dd572a29009",
       "recon_engine.py": "7deff07fc7b1cb55",
-      "fuel_recon.py": "3db9a7f9c351c4e1",
+      "fuel_recon.py": "6c2045852425b5f6",
       "model_constants.py": "70486c933c844505"
      }
     },
     "validation": {
-     "nChecked": 718,
-     "nMatched": 718,
+     "nChecked": 716,
+     "nMatched": 716,
      "maxAbsDiffKwh100km": 0.0,
      "passed": true,
      "toleranceKwhPer100km": 0.01
@@ -351745,21 +351707,12 @@
     "kmProduction": 2003.9
    },
    "current": {
-    "nProduction": 718,
-    "nDrives": 718,
-    "kmProduction": 6159.1
+    "nProduction": 716,
+    "nDrives": 716,
+    "kmProduction": 6155.3
    },
-   "nFuelInstrumentedRows": 720,
+   "nFuelInstrumentedRows": 717,
    "excluded": [
-    {
-     "file": "20260513_182950.csv",
-     "drive_type": "urban",
-     "date": "2026-05-13",
-     "km": 20.7,
-     "fGenIsNaN": true,
-     "regime": "shoulder",
-     "reason": "ens_outlier_v2 / ens_invalid flagged in drive_master.csv"
-    },
     {
      "file": "20260813_144601.csv",
      "drive_type": "urban",
@@ -351868,7 +351821,7 @@
     "warm": false,
     "shoulder": true
    },
-   "note": "Eligibility aligned to canonical-clean (ens_outlier_v2) in M375 (a definition change, not a correction; the key nProduction now counts canonical-clean fuel-instrumented drives). Previous counts 261 / 260 / 2003.9 km (nProduction / nDrives / km), now 718 / 718 / 6159.1 km. Excluded fuel-instrumented drives: 20260513_182950 (urban, 20.7 km, f_gen NaN); 20260813_144601 (urban, 0.9 km, f_gen present). All-view corpus values are unchanged at published precision; Warm: corpus fuelChem 47.64 to 47.63; driveTypeSplit[0] fGen 0.3903 to 0.3899; driveTypeSplit[0] genToTraction 7.59 to 7.58; driveTypeSplit[0] km 993.1 to 992.2; driveTypeSplit[0] n 161 to 160; driveTypeSplit[0] tractionGross 19.45 to 19.44; flows engineLoss 30.49 to 30.48; flows fuelChem 47.64 to 47.63; flows genToTraction 9.08 to 9.07; kmProduction 1712.6 to 1711.7; nDrives 178 to 177; nProduction 178 to 177; Shoulder: nProduction 81 to 80.",
+   "note": "Eligibility aligned to canonical-clean (ens_outlier_v2) in M375 (a definition change, not a correction; the key nProduction now counts canonical-clean fuel-instrumented drives). Previous counts 261 / 260 / 2003.9 km (nProduction / nDrives / km), now 716 / 716 / 6155.3 km. Excluded fuel-instrumented drives: 20260813_144601 (urban, 0.9 km, f_gen present). All-view corpus values are unchanged at published precision; Warm: corpus fuelChem 47.64 to 47.63; driveTypeSplit[0] fGen 0.3903 to 0.3899; driveTypeSplit[0] genToTraction 7.59 to 7.58; driveTypeSplit[0] km 993.1 to 992.2; driveTypeSplit[0] n 161 to 160; driveTypeSplit[0] tractionGross 19.45 to 19.44; flows engineLoss 30.49 to 30.48; flows fuelChem 47.64 to 47.63; flows genToTraction 9.08 to 9.07; kmProduction 1712.6 to 1711.7; nDrives 178 to 177; nProduction 178 to 177; Shoulder: nProduction 81 to 80.",
    "source": {
     "effect": "analyses/M375_eligibility_effect.json sha256 8ef39723ec8e01e2",
     "spec": "analyses/M375_spec.md sha256 c20e6e4722b0c08f"
@@ -351885,9 +351838,9 @@
   },
   "commonSupport": {
    "headline": {
-    "nDrives": 718,
-    "days": 124,
-    "km": 6159.1
+    "nDrives": 716,
+    "days": 122,
+    "km": 6155.3
    },
    "etaEngCompleteCase": {
     "nDrives": 647,
@@ -351895,9 +351848,9 @@
     "km": 6104.1
    },
    "batteryBranches": {
-    "nDrives": 716,
-    "days": 124,
-    "km": 6152.3
+    "nDrives": 714,
+    "days": 122,
+    "km": 6148.5
    },
    "droppedForMissingBatteryInput": {
     "nDrives": 2,
@@ -363813,6 +363766,18 @@
    },
    "terminology": "perVariant holds the THINNED RUNS (f, phase), the key name follows the M879 leaves; the producer's 23 sensitivity variants are computed inside every run and enter the variantMin / variantMax leaves; alpha* is an implied closure parameter solved from the same data, not an estimate of a generator share; the stored block and its verdicts are neither confirmed nor revised",
    "displayStatus": "not displayed in this milestone (a later step after a rendered-text check)"
+  },
+  "notReconstructable": {
+   "files": [
+    "20260512_195020.csv",
+    "20260513_182950.csv",
+    "20260515_075207.csv",
+    "20260603_122008.csv",
+    "20260723_173055.csv"
+   ],
+   "n": 5,
+   "minCoverage": 0.9,
+   "rule": "fuel-rate column present, but less than 90 % of engine-on time has a fuel sample"
   }
  },
  "gradeClassShares": {
@@ -386179,6 +386144,1054 @@
     "cold15NoLong": 1158.198
    }
   },
+  "B5": {
+   "title": "modelled parked hours split by what the cloud export saw in the gap",
+   "gapTable": "analyses/M985_cloud_gaps_948.csv",
+   "gapTableSha256": "fbc580643fd1cbc1827353f777b5baa08420566572637822a85bd1352f3d278e",
+   "nAssignedUnmatched": 0,
+   "unmatchedHours": 0.0,
+   "unmatchedShare": 0.0,
+   "status": "exploratory",
+   "groups": [
+    {
+     "key": "noMovementSeen",
+     "label": "no movement seen",
+     "nGaps": 678,
+     "nDays": 166,
+     "shown": true,
+     "parkedHours": {
+      "primary": 2387.93,
+      "grid": {
+       "min": 2387.93,
+       "minCell": {
+        "tau": "primary",
+        "tauH": 7.929,
+        "ambientShiftC": 0.0,
+        "offsetC": 0.0,
+        "indoorFraction": 0.05,
+        "indoorRule": "hottestFirst",
+        "realisedIndoorFraction": 0.0522
+       },
+       "max": 2387.93,
+       "maxCell": {
+        "tau": "L2",
+        "tauH": 8.166,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.05,
+        "indoorRule": "hottestFirst",
+        "realisedIndoorFraction": 0.0522
+       }
+      }
+     },
+     "cold10": {
+      "primary": 355.457,
+      "grid": {
+       "min": 201.258,
+       "minCell": {
+        "tau": "ambientShift+2C(refit)",
+        "tauH": 6.613,
+        "ambientShiftC": 2.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "coldestFirst",
+        "realisedIndoorFraction": 0.1006
+       },
+       "max": 419.152,
+       "maxCell": {
+        "tau": "previousDriveMax",
+        "tauH": 7.265,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "hot35": {
+      "primary": 111.433,
+      "grid": {
+       "min": 80.676,
+       "minCell": {
+        "tau": "previousDriveMax",
+        "tauH": 7.265,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "hottestFirst",
+        "realisedIndoorFraction": 0.1066
+       },
+       "max": 285.751,
+       "maxCell": {
+        "tau": "ambientShift+2C(refit)",
+        "tauH": 6.613,
+        "ambientShiftC": 2.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "bands": [
+      {
+       "band": "<0",
+       "parkedModelledHours": 40.5444,
+       "grid": {
+        "min": 0.374,
+        "minCell": {
+         "tau": "primary",
+         "tauH": 7.929,
+         "ambientShiftC": 0.0,
+         "offsetC": 0.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        },
+        "max": 109.861,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "0-5",
+       "parkedModelledHours": 135.462,
+       "grid": {
+        "min": 11.026,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        },
+        "max": 157.788,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.0372
+        }
+       }
+      },
+      {
+       "band": "5-10",
+       "parkedModelledHours": 179.4507,
+       "grid": {
+        "min": 160.903,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.102
+        },
+        "max": 260.187,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 0.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.0503
+        }
+       }
+      },
+      {
+       "band": "10-15",
+       "parkedModelledHours": 216.4631,
+       "grid": {
+        "min": 205.607,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.102
+        },
+        "max": 337.679,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "15-20",
+       "parkedModelledHours": 338.7418,
+       "grid": {
+        "min": 232.704,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        },
+        "max": 522.585,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "20-25",
+       "parkedModelledHours": 582.2123,
+       "grid": {
+        "min": 420.476,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        },
+        "max": 778.611,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": 0.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        }
+       }
+      },
+      {
+       "band": "25-30",
+       "parkedModelledHours": 384.3207,
+       "grid": {
+        "min": 307.365,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 811.159,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        }
+       }
+      },
+      {
+       "band": "30-35",
+       "parkedModelledHours": 399.3013,
+       "grid": {
+        "min": 173.621,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 460.244,
+        "maxCell": {
+         "tau": "L2",
+         "tauH": 8.166,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "35-40",
+       "parkedModelledHours": 92.9211,
+       "grid": {
+        "min": 66.705,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 263.448,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": ">=40",
+       "parkedModelledHours": 18.5124,
+       "grid": {
+        "min": 13.972,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 22.303,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "movementSeen",
+     "label": "movement seen",
+     "nGaps": 121,
+     "nDays": 92,
+     "shown": true,
+     "parkedHours": {
+      "primary": 2031.682,
+      "grid": {
+       "min": 2031.682,
+       "minCell": {
+        "tau": "primary",
+        "tauH": 7.929,
+        "ambientShiftC": 0.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.05,
+        "indoorRule": "coldestFirst",
+        "realisedIndoorFraction": 0.0503
+       },
+       "max": 2031.682,
+       "maxCell": {
+        "tau": "stratum4hOrLonger",
+        "tauH": 7.469,
+        "ambientShiftC": 0.0,
+        "offsetC": 0.0,
+        "indoorFraction": 0.05,
+        "indoorRule": "coldestFirst",
+        "realisedIndoorFraction": 0.0503
+       }
+      }
+     },
+     "cold10": {
+      "primary": 686.521,
+      "grid": {
+       "min": 224.011,
+       "minCell": {
+        "tau": "ambientShift+2C(refit)",
+        "tauH": 6.613,
+        "ambientShiftC": 2.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "coldestFirst",
+        "realisedIndoorFraction": 0.1006
+       },
+       "max": 954.367,
+       "maxCell": {
+        "tau": "ambientShift-2C(refit)",
+        "tauH": 9.482,
+        "ambientShiftC": -2.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "hot35": {
+      "primary": 30.732,
+      "grid": {
+       "min": 24.462,
+       "minCell": {
+        "tau": "previousDriveMax",
+        "tauH": 7.265,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "hottestFirst",
+        "realisedIndoorFraction": 0.1066
+       },
+       "max": 37.837,
+       "maxCell": {
+        "tau": "L2",
+        "tauH": 8.166,
+        "ambientShiftC": 0.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "bands": [
+      {
+       "band": "<0",
+       "parkedModelledHours": 44.6737,
+       "grid": {
+        "min": 2.478,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.0503
+        },
+        "max": 116.453,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "0-5",
+       "parkedModelledHours": 152.4691,
+       "grid": {
+        "min": 20.417,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        },
+        "max": 488.509,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.0503
+        }
+       }
+      },
+      {
+       "band": "5-10",
+       "parkedModelledHours": 489.3778,
+       "grid": {
+        "min": 135.918,
+        "minCell": {
+         "tau": "L2",
+         "tauH": 8.166,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.0372
+        },
+        "max": 599.335,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "10-15",
+       "parkedModelledHours": 410.3054,
+       "grid": {
+        "min": 238.0,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        },
+        "max": 579.255,
+        "maxCell": {
+         "tau": "L2",
+         "tauH": 8.166,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "15-20",
+       "parkedModelledHours": 524.9154,
+       "grid": {
+        "min": 286.821,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        },
+        "max": 719.908,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "20-25",
+       "parkedModelledHours": 223.8247,
+       "grid": {
+        "min": 153.043,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.0372
+        },
+        "max": 478.013,
+        "maxCell": {
+         "tau": "L2",
+         "tauH": 8.166,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.102
+        }
+       }
+      },
+      {
+       "band": "25-30",
+       "parkedModelledHours": 109.0552,
+       "grid": {
+        "min": 61.85,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 220.576,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "30-35",
+       "parkedModelledHours": 46.3289,
+       "grid": {
+        "min": 37.606,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 80.111,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        }
+       }
+      },
+      {
+       "band": "35-40",
+       "parkedModelledHours": 26.7889,
+       "grid": {
+        "min": 21.337,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 33.054,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": ">=40",
+       "parkedModelledHours": 3.9428,
+       "grid": {
+        "min": 3.021,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.102
+        },
+        "max": 4.976,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      }
+     ]
+    },
+    {
+     "key": "unknown",
+     "label": "unknown",
+     "nGaps": 135,
+     "nDays": 69,
+     "shown": true,
+     "parkedHours": {
+      "primary": 746.559,
+      "grid": {
+       "min": 746.559,
+       "minCell": {
+        "tau": "primary",
+        "tauH": 7.929,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "everyKth",
+        "realisedIndoorFraction": 0.102
+       },
+       "max": 746.559,
+       "maxCell": {
+        "tau": "stratum4hOrLonger",
+        "tauH": 7.469,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.05,
+        "indoorRule": "everyKth",
+        "realisedIndoorFraction": 0.0372
+       }
+      }
+     },
+     "cold10": {
+      "primary": 76.766,
+      "grid": {
+       "min": 37.269,
+       "minCell": {
+        "tau": "ambientShift+2C(refit)",
+        "tauH": 6.613,
+        "ambientShiftC": 2.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "coldestFirst",
+        "realisedIndoorFraction": 0.1006
+       },
+       "max": 97.811,
+       "maxCell": {
+        "tau": "previousDriveMax",
+        "tauH": 7.265,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "hot35": {
+      "primary": 34.917,
+      "grid": {
+       "min": 25.195,
+       "minCell": {
+        "tau": "previousDriveMax",
+        "tauH": 7.265,
+        "ambientShiftC": 0.0,
+        "offsetC": -3.0,
+        "indoorFraction": 0.1,
+        "indoorRule": "hottestFirst",
+        "realisedIndoorFraction": 0.1066
+       },
+       "max": 48.929,
+       "maxCell": {
+        "tau": "ambientShift+2C(refit)",
+        "tauH": 6.613,
+        "ambientShiftC": 2.0,
+        "offsetC": 3.0,
+        "indoorFraction": 0.0,
+        "indoorRule": "none",
+        "realisedIndoorFraction": 0.0
+       }
+      }
+     },
+     "bands": [
+      {
+       "band": "<0",
+       "parkedModelledHours": 0.0,
+       "grid": {
+        "min": 0.0,
+        "minCell": {
+         "tau": "primary",
+         "tauH": 7.929,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        },
+        "max": 17.866,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "0-5",
+       "parkedModelledHours": 33.6349,
+       "grid": {
+        "min": 1.755,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        },
+        "max": 43.473,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": "5-10",
+       "parkedModelledHours": 43.1309,
+       "grid": {
+        "min": 27.08,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 0.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.0503
+        },
+        "max": 62.182,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "10-15",
+       "parkedModelledHours": 54.2873,
+       "grid": {
+        "min": 46.492,
+        "minCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.0503
+        },
+        "max": 72.77,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "15-20",
+       "parkedModelledHours": 69.7056,
+       "grid": {
+        "min": 58.564,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        },
+        "max": 222.658,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        }
+       }
+      },
+      {
+       "band": "20-25",
+       "parkedModelledHours": 119.242,
+       "grid": {
+        "min": 74.655,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.05,
+         "indoorRule": "everyKth",
+         "realisedIndoorFraction": 0.0372
+        },
+        "max": 287.226,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": 0.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        }
+       }
+      },
+      {
+       "band": "25-30",
+       "parkedModelledHours": 298.9313,
+       "grid": {
+        "min": 118.719,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 318.363,
+        "maxCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "30-35",
+       "parkedModelledHours": 92.7103,
+       "grid": {
+        "min": 61.184,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 286.928,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "coldestFirst",
+         "realisedIndoorFraction": 0.1006
+        }
+       }
+      },
+      {
+       "band": "35-40",
+       "parkedModelledHours": 31.9541,
+       "grid": {
+        "min": 23.083,
+        "minCell": {
+         "tau": "previousDriveMax",
+         "tauH": 7.265,
+         "ambientShiftC": 0.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 45.406,
+        "maxCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      },
+      {
+       "band": ">=40",
+       "parkedModelledHours": 2.9625,
+       "grid": {
+        "min": 2.047,
+        "minCell": {
+         "tau": "ambientShift+2C(refit)",
+         "tauH": 6.613,
+         "ambientShiftC": 2.0,
+         "offsetC": -3.0,
+         "indoorFraction": 0.1,
+         "indoorRule": "hottestFirst",
+         "realisedIndoorFraction": 0.1066
+        },
+        "max": 3.625,
+        "maxCell": {
+         "tau": "ambientShift-2C(refit)",
+         "tauH": 9.482,
+         "ambientShiftC": -2.0,
+         "offsetC": 3.0,
+         "indoorFraction": 0.0,
+         "indoorRule": "none",
+         "realisedIndoorFraction": 0.0
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "reading": [
+    "the total is an uninterrupted-stop scenario: each gap is modelled as one stop",
+    "'no movement seen' is not confirmation that the car stood; 'movement seen' hours are not an error estimate, as much of that time was probably still parked",
+    "no restart model; hours are modelled, never measured"
+   ]
+  },
   "support": {
    "basis": "cluster = arrival day of the gap; weight = hours in the cell per gap; not shown below 10 gaps or 5 days; exploratory below 10 effective days; primary only"
   },
@@ -386294,7 +387307,7 @@
   },
   "provenance": {
    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
-   "scriptSha256": "f1ceb591a7b26ea95034c4b91ea52d1c1369e0fc50f51974e61d2452fdf6f7a9",
+   "scriptSha256": "75f6a313952f35d28fef8d8b3ca313e18d0ecde6a8a9b098bb826e428ef9a672",
    "seed": 42,
    "nPermutations": 1000,
    "nDrives": 948
@@ -690046,7 +691059,7 @@
    },
    "corpusMd5": "9d43013775f03224b12ac0d00da2d116",
    "seasonalMasterMd5": "8ce983a8af85e9b3c4eb483156dbde7c",
-   "generatedAt": "2026-12-31T09:28:22.160365+00:00",
+   "generatedAt": "2026-12-31T11:07:42.819765+00:00",
    "phase": "0B_seed+1_master+2_raw+wire14",
    "provenance": "Phase-0 corrected-aggregation seed. Reproduces the three defect fixes (energy-intensity ratio-of-sums; starts/100km resolution; histogram conservation) as cohort-native scalars. Native chart CONTRACTS (cycleByType/regenByZone/speedDist/... per cohort) populate in Phase 1/2. cold=null (empty cohort), never zero.",
    "nativeEquivalence": {
@@ -717917,40 +718930,40 @@
     "statisticalUnit": "Fuel/BSFC-reconstructed generator→traction electrical energy (Path B, model-derived, not measured); f_gen = generator-coincident share of gross traction demand; clean = canonical-clean (ens_outlier_v2) and f_gen not NaN.",
     "data": {
      "all": {
-      "nProduction": 718,
-      "nDrives": 718,
-      "kmProduction": 6159.1,
+      "nProduction": 716,
+      "nDrives": 716,
+      "kmProduction": 6155.3,
       "corpus": {
-       "generator": 17.43,
-       "tractionGross": 19.69,
+       "generator": 17.44,
+       "tractionGross": 19.7,
        "fGen": 0.527,
        "fuelL": 6.28,
-       "fuelChem": 53.89,
+       "fuelChem": 53.93,
        "etaEng": 0.349,
        "etaBus": 0.323
       },
       "flows": {
-       "fuelChem": 53.89,
-       "engineBrake": 18.82,
-       "engineLoss": 35.07,
-       "generatorElec": 17.43,
+       "fuelChem": 53.93,
+       "engineBrake": 18.83,
+       "engineLoss": 35.09,
+       "generatorElec": 17.44,
        "genpeLoss": 1.39,
-       "genToTraction": 10.37,
+       "genToTraction": 10.38,
        "battToTraction": 9.32,
-       "tractionGross": 19.69,
-       "genToBatt": 7.92,
+       "tractionGross": 19.7,
+       "genToBatt": 7.91,
        "regenToBatt": 2.59,
        "etaTankToTraction": 0.282
       },
       "driveTypeSplit": [
        {
         "type": "urban",
-        "n": 672,
-        "km": 2979.9,
-        "tractionGross": 20.65,
-        "genToTraction": 8.07,
+        "n": 670,
+        "km": 2976.1,
+        "tractionGross": 20.66,
+        "genToTraction": 8.08,
         "battToTraction": 12.58,
-        "fGen": 0.3909
+        "fGen": 0.3912
        },
        {
         "type": "mixed",
@@ -717980,7 +718993,7 @@
         "fGen": 0.7883
        }
       ],
-      "basis": "Path B (fuel flow → RPM/load-conditioned BSFC surface → generator → DC-bus balance), 718 clean of 720 fuel-instrumented drives, 6159.1 km — All cohort (948 drives in cohort corpus-wide).",
+      "basis": "Path B (fuel flow → RPM/load-conditioned BSFC surface → generator → DC-bus balance), 716 clean of 717 fuel-instrumented drives, 6155.3 km — All cohort (948 drives in cohort corpus-wide).",
       "estimands": {
        "etaEng": "engine brake energy / chemical fuel energy, ratio of corpus energy totals on the drives with a per-drive engine ratio (complete case; support in commonSupport.etaEngCompleteCase); model-derived",
        "engineBrake": "etaEng x the headline fuel rate: a ratio estimator that applies the complete-case ratio to the drives with a null per-drive engine ratio; engineLoss and genpeLoss follow from it",
@@ -717991,9 +719004,9 @@
       },
       "commonSupport": {
        "headline": {
-        "nDrives": 718,
-        "days": 124,
-        "km": 6159.1
+        "nDrives": 716,
+        "days": 122,
+        "km": 6155.3
        },
        "etaEngCompleteCase": {
         "nDrives": 647,
@@ -718001,9 +719014,9 @@
         "km": 6104.1
        },
        "batteryBranches": {
-        "nDrives": 716,
-        "days": 124,
-        "km": 6152.3
+        "nDrives": 714,
+        "days": 122,
+        "km": 6148.5
        },
        "droppedForMissingBatteryInput": {
         "nDrives": 2,
@@ -718012,7 +719025,7 @@
        "note": "genToBatt and regenToBatt are computed on the drives with both battery inputs; eta_eng is a ratio on the drives with a per-drive engine ratio (complete case), engine brake is that ratio times the headline fuel rate; the other branches use the headline support. Branch rates from different supports are not one conserved network."
       },
       "productionCheck": {
-       "distWtGenerator": 17.43,
+       "distWtGenerator": 17.44,
        "nAll": 948
       }
      },
@@ -718117,40 +719130,40 @@
       }
      },
      "shoulder": {
-      "nProduction": 205,
-      "nDrives": 205,
-      "kmProduction": 2197.0,
+      "nProduction": 203,
+      "nDrives": 203,
+      "kmProduction": 2193.2,
       "corpus": {
-       "generator": 16.0,
-       "tractionGross": 18.46,
-       "fGen": 0.519,
-       "fuelL": 5.75,
-       "fuelChem": 49.4,
+       "generator": 16.03,
+       "tractionGross": 18.47,
+       "fGen": 0.52,
+       "fuelL": 5.76,
+       "fuelChem": 49.48,
        "etaEng": 0.35,
        "etaBus": 0.324
       },
       "flows": {
-       "fuelChem": 49.4,
-       "engineBrake": 17.27,
-       "engineLoss": 32.13,
-       "generatorElec": 16.0,
-       "genpeLoss": 1.27,
-       "genToTraction": 9.59,
+       "fuelChem": 49.48,
+       "engineBrake": 17.3,
+       "engineLoss": 32.18,
+       "generatorElec": 16.03,
+       "genpeLoss": 1.28,
+       "genToTraction": 9.61,
        "battToTraction": 8.87,
-       "tractionGross": 18.46,
-       "genToBatt": 7.26,
+       "tractionGross": 18.47,
+       "genToBatt": 7.24,
        "regenToBatt": 2.6,
        "etaTankToTraction": 0.282
       },
       "driveTypeSplit": [
        {
         "type": "urban",
-        "n": 187,
-        "km": 887.3,
-        "tractionGross": 18.72,
-        "genToTraction": 6.51,
+        "n": 185,
+        "km": 883.5,
+        "tractionGross": 18.74,
+        "genToTraction": 6.54,
         "battToTraction": 12.2,
-        "fGen": 0.348
+        "fGen": 0.349
        },
        {
         "type": "mixed",
@@ -718180,20 +719193,20 @@
         "fGen": 0.7839
        }
       ],
-      "basis": "Path B (fuel flow → RPM/load-conditioned BSFC surface → generator → DC-bus balance), 205 clean of 206 fuel-instrumented drives, 2197.0 km — Shoulder cohort (225 drives in cohort corpus-wide).",
+      "basis": "Path B (fuel flow → RPM/load-conditioned BSFC surface → generator → DC-bus balance), 203 clean of 203 fuel-instrumented drives, 2193.2 km — Shoulder cohort (225 drives in cohort corpus-wide).",
       "estimands": {
        "etaEng": "engine brake energy / chemical fuel energy, ratio of corpus energy totals on the drives with a per-drive engine ratio (complete case; support in commonSupport.etaEngCompleteCase); model-derived",
        "engineBrake": "etaEng x the headline fuel rate: a ratio estimator that applies the complete-case ratio to the drives with a null per-drive engine ratio; engineLoss and genpeLoss follow from it",
        "etaBus": "generator DC-bus energy / chemical fuel energy, ratio of corpus sums (model-derived)",
        "etaTankToTraction": "NET traction-bus energy / chemical fuel energy, ratio of corpus sums (a model-derived index, not a measured efficiency; wheel efficiency is not measured)",
-       "grossTractionBusPerFuel": 0.374,
+       "grossTractionBusPerFuel": 0.373,
        "grossTractionBusPerFuelNote": "gross positive traction-bus energy / chemical fuel energy: a different quantity from etaTankToTraction"
       },
       "commonSupport": {
        "headline": {
-        "nDrives": 205,
-        "days": 57,
-        "km": 2197.0
+        "nDrives": 203,
+        "days": 55,
+        "km": 2193.2
        },
        "etaEngCompleteCase": {
         "nDrives": 182,
@@ -718201,9 +719214,9 @@
         "km": 2177.4
        },
        "batteryBranches": {
-        "nDrives": 205,
-        "days": 57,
-        "km": 2197.0
+        "nDrives": 203,
+        "days": 55,
+        "km": 2193.2
        },
        "droppedForMissingBatteryInput": {
         "nDrives": 0,
@@ -718212,7 +719225,7 @@
        "note": "genToBatt and regenToBatt are computed on the drives with both battery inputs; eta_eng is a ratio on the drives with a per-drive engine ratio (complete case), engine brake is that ratio times the headline fuel rate; the other branches use the headline support. Branch rates from different supports are not one conserved network."
       },
       "productionCheck": {
-       "distWtGenerator": 16.0,
+       "distWtGenerator": 16.03,
        "nAll": 225
       }
      },
