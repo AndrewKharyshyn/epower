@@ -1481,25 +1481,6 @@
    ]
   },
   {
-   "id": "parked_time_budget",
-   "title": "M687 (N-03 part B): modelled hours at pack temperature including parked hours: gaps between consecutive drives relaxed exponentially (Q3 tau, ambient = mean of the two bounding driver-recorded readings, outdoor parking assumed per the owner statement 2026-11-16), exact band hours, uncertainty as a pre-registered grid (no interval), endpoint validation with a shuffled-ambient placebo; additive payload block parkedTimeBudget + stamp; exploratory, no display; spec analyses/M686_spec.md Rev 1.1",
-   "cmd": [
-    "python3",
-    "tools/parked_time_budget.py"
-   ],
-   "needs": [
-    "seasonal_fits",
-    "exposure_vector"
-   ],
-   "verified": false,
-   "outputs": [
-    "summary_arrays.json"
-   ],
-   "writes": [
-    "arrays:parkedTimeBudget"
-   ]
-  },
-  {
    "id": "capacity_anchors",
    "title": "M699 (N-08): rest-anchored capacity indicators: anchor-pair Ah per 100 SoC points (key-on to key-on after parked gaps >= 2 h, same current and SoC channels as capacityBasis), key-on voltage relaxation check, quarterly B_primary by cadence and thermal class with the pre-set step rule; day-clustered percentile bootstrap seed 42, 4000 draws; additive payload block capacityAnchors + stamp; exploratory, no display; needs raw/; spec analyses/M699_spec.md Rev 1",
    "cmd": [
@@ -1507,8 +1488,7 @@
     "tools/capacity_anchors.py"
    ],
    "needs": [
-    "capacity_basis",
-    "parked_time_budget"
+    "capacity_basis"
    ],
    "verified": false,
    "outputs": [
@@ -1885,6 +1865,25 @@
    ],
    "writes": [
     "arrays:cloudMonthlyCoverage"
+   ]
+  },
+  {
+   "id": "parked_time_budget",
+   "title": "M687 (N-03 part B): modelled hours at pack temperature including parked hours: gaps between consecutive drives relaxed exponentially (Q3 tau, ambient = mean of the two bounding driver-recorded readings, outdoor parking assumed per the owner statement 2026-11-16), exact band hours, uncertainty as a pre-registered grid (no interval), endpoint validation with a shuffled-ambient placebo; additive payload block parkedTimeBudget + stamp; exploratory, no display; spec analyses/M686_spec.md Rev 1.1",
+   "cmd": [
+    "python3",
+    "tools/parked_time_budget.py"
+   ],
+   "needs": [
+    "seasonal_fits",
+    "exposure_vector"
+   ],
+   "verified": false,
+   "outputs": [
+    "summary_arrays.json"
+   ],
+   "writes": [
+    "arrays:parkedTimeBudget"
    ]
   },
   {

@@ -38,6 +38,7 @@ import io
 import json
 import numpy as np
 import pandas as pd
+from tools.fast_parse import mixed_time
 import os as _os_xf
 from drive_raw_cache import fast_time as _ft   # M386 (audit F21): exact, faster replacement of pd.to_datetime on raw time strings
 from soc_spike import soc_range_clean as _soc_range_clean   # M919 (analyses/M919_spec.md Rev 2): range test for raw SoC readers without a time vector
@@ -102,10 +103,7 @@ ENGINE_ONSET_RPM = ENGINE_ON_STORED_RPM
 ENGINE_OFF_PROXY_RPM = ENGINE_ON_STORED_RPM
 engine_on_runs, engine_on_by_speed = _EOB.engine_on_runs, _EOB.engine_on_by_speed
 turbo_by_rpm_band, turbo_by_speed_zone, hvc_turbo_counts = _EOB.turbo_by_rpm_band, _EOB.turbo_by_speed_zone, _EOB.hvc_turbo_counts
-try:
-    import m119v2_model              # M147: M119-v2 five-variable hazard model
-except Exception:                    # pragma: no cover - keeps arrays build resilient
-    m119v2_model = None
+import m119v2_model                  # M147: M119-v2 five-variable hazard model (M1010, audit E8: an import failure stops the build)
 try:
     import energy_mc_precompute      # M217: H-01/F-12 auto-recompute wiring
     import energy_uncertainty_mc
@@ -14591,7 +14589,7 @@ def _soc_control_surface(dm, frame_loader=None):
             continue
         n_drives += 1
         # S4: seconds that carry their own voltage AND current sample (same ranges as the grid gate)
-        t = pd.to_datetime(fr['time'], format='mixed', errors='coerce')
+        t = mixed_time(fr['time'])
         ok = t.notna().to_numpy()
         native = np.ones(len(g), dtype=bool)
         for col, lo, hi in ((m119v2_model.V_COL, 100.0, 500.0), (m119v2_model.I_COL, -1000.0, 1000.0)):
@@ -18649,18 +18647,15 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
         elif m119v2_model is not None:
             # No prior block available (first run ever) -- compute once
             # regardless of the flag, so the key is never silently absent.
-            try:
-                _v2 = m119v2_model.build_m119v2(
-                    dm, raw_loader=raw_loader, raw_dir=raw_dir)
-                if _v2:
-                    _v2['recomputeMode'] = 'fresh'
-                    _v2['corpusSizeAtRecompute'] = int(len(dm))
-                    _v2['frozenBasis'] = False
-                    _v2['recomputeBlockedReason'] = None
-                    _v2['recomputePolicy'] = _M119V2_RECOMPUTE_POLICY
-                arrays['socHysteresisV2'] = _v2
-            except Exception:
-                arrays['socHysteresisV2'] = None
+            _v2 = m119v2_model.build_m119v2(
+                dm, raw_loader=raw_loader, raw_dir=raw_dir)
+            if _v2:
+                _v2['recomputeMode'] = 'fresh'
+                _v2['corpusSizeAtRecompute'] = int(len(dm))
+                _v2['frozenBasis'] = False
+                _v2['recomputeBlockedReason'] = None
+                _v2['recomputePolicy'] = _M119V2_RECOMPUTE_POLICY
+            arrays['socHysteresisV2'] = _v2
         else:
             arrays['socHysteresisV2'] = _prev_v2
         # M222.1 (enhancement plan item M222): rolling-origin CV,
@@ -18687,12 +18682,9 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
             if isinstance(_prev_v2, dict) else None
         if arrays.get('socHysteresisV2') and isinstance(arrays['socHysteresisV2'], dict):
             if recompute_rolling_origin_cv or _prev_ro is None:
-                try:
-                    _ro = m119v2_model.rolling_origin_validation(
-                        dm, raw_loader=raw_loader, raw_dir=raw_dir) \
-                        if m119v2_model is not None else None
-                except Exception:
-                    _ro = _prev_ro
+                _ro = m119v2_model.rolling_origin_validation(
+                    dm, raw_loader=raw_loader, raw_dir=raw_dir) \
+                    if m119v2_model is not None else None
             else:
                 _ro = _prev_ro
             if _ro is not None and isinstance(arrays['socHysteresisV2'].get('sensitivity'), dict):

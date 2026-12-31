@@ -6,7 +6,7 @@ A drive without a belt pattern takes the class-group mean P frozen at the first 
 cloud store yields a belt pattern for that drive, and lists the replacement in drive_mass_meta.json. A belt row is frozen; a later run otherwise only appends new master files and STOPS if a row's file left the master. The sidecar carries no seat pattern (family occupancy).
 Usage: python tools/drive_mass.py [--store DIR] [--master drive_master.csv] [--out-dir .] [--check]
 --check: every master file has exactly one row and the rows are well formed (no cloud store needed)."""
-import argparse, json, os, sys
+import argparse, hashlib, json, os, sys
 import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -78,6 +78,22 @@ def upgrade(old, types, patterns, means):
     return tab, done
 
 
+def changed_evidence(old, types, patterns, means):
+    """Frozen belt rows whose belt data in the store now give another mass. They are reported and never rewritten (M1010)."""
+    out = []
+    for f, src, kg in zip(old["file"], old["source"], old["mass_kg"]):
+        if src == "belt" and patterns.get(f) is not None:
+            now = mass_row(f, types[f], patterns[f], means)["mass_kg"]
+            if abs(now - float(kg)) > 0.05:
+                out.append({"file": f, "storedKg": float(kg), "storeNowKg": now})
+    return out
+
+
+def means_version(means):
+    """Identity of the frozen class means (owner decision 7 of the 2026-12-31 audit: kept frozen, versioned)."""
+    return "v1-" + hashlib.sha256(json.dumps(means, sort_keys=True).encode()).hexdigest()[:12]
+
+
 def check(tab, files):
     bad = []
     if list(tab.columns) != COLS:
@@ -118,22 +134,25 @@ def main(argv=None):
         patterns = {}
         if have_store:
             master = mc.load_master(a.master)
-            done = set(old.loc[old["source"] == "belt", "file"]) if old is not None else set()      # class-mean rows are looked up again
-            patterns = MS.belt_patterns(mi.load_stream(a.store, "Trip_Information"), [(m["file"], m["t0"], m["t1"]) for m in master if m["file"] not in done])
+            patterns = MS.belt_patterns(mi.load_stream(a.store, "Trip_Information"), [(m["file"], m["t0"], m["t1"]) for m in master])      # M1010: belt rows too, to report changed evidence
         elif old is None:
             raise Stop("the first build needs the cloud store")
         if old is None:
             means = class_means([(types[f], patterns.get(f)) for f in files])
             with open(meta_path, "w", encoding="utf-8", newline="\n") as fh:
-                json.dump({"milestone": "M990", "spec": "analyses/M990_spec.md Rev 1", "unladenKg": UNLADEN_KG, "driverKg": DRIVER_KG, "classMeanPassengersKg": means, "driversAtFirstBuild": len(files),
+                json.dump({"milestone": "M990", "spec": "analyses/M990_spec.md Rev 1", "unladenKg": UNLADEN_KG, "driverKg": DRIVER_KG, "classMeanPassengersKg": means, "classMeanVersion": means_version(means), "driversAtFirstBuild": len(files),
                            "note": "estimated, never measured; the class means are frozen at this first build"}, fh, indent=1)
                 fh.write("\n")
         else:
             with open(meta_path, encoding="utf-8") as fh:
                 meta = json.load(fh)
             means = meta["classMeanPassengersKg"]
+            if meta.get("classMeanVersion", means_version(means)) != means_version(means):
+                raise Stop("the frozen class means differ from their recorded version %s" % meta["classMeanVersion"])
         replaced = []
         if old is not None:
+            for r in changed_evidence(old, types, patterns, means):
+                print("drive_mass: WARNING: belt evidence changed for a frozen row (not rewritten): %s stored %.1f kg, store now %.1f kg" % (r["file"], r["storedKg"], r["storeNowKg"]))
             old, replaced = upgrade(old, types, patterns, means)
         tab, n = extend(old, files, types, patterns, means)
         tab.to_csv(path, index=False, encoding="utf-8", lineterminator="\n")

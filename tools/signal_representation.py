@@ -9,6 +9,7 @@ Usage: python tools/signal_representation.py FILE [FILE ...] [--out PATH] [--sup
 import hashlib, io, json, os, sys
 import numpy as np
 import pandas as pd
+from fast_parse import mixed_time
 
 SCHEMA_VERSION = 1
 MIN_DISTINCT = 5            # same minimum as the gate's R2: fewer distinct values give no grid statistic
@@ -71,7 +72,7 @@ def build_record(csv_bytes, gate=None):
         rec["gate"] = {"version": gate.get("gateVersion"), "flags": [f["rule"] for f in gate["flags"]], "checked": bool(gate["checked"]),
                        "untested_channels": gate.get("untestedChannels", [])}
     if TS_COL in cols:
-        t = pd.to_datetime(d[TS_COL], format="mixed", errors="coerce")
+        t = mixed_time(d[TS_COL])
         dt = t.diff().dt.total_seconds().mul(1000).dropna()
         dt = dt[dt > 0]
         rec["first_timestamp"], rec["last_timestamp"] = str(d[TS_COL].iloc[0]), str(d[TS_COL].iloc[-1])

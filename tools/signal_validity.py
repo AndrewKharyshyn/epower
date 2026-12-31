@@ -172,10 +172,7 @@ def load_records(only=None):
         if os.path.exists(cp):
             rec = json.load(open(cp, encoding="utf-8")); stats["cacheHits"] += 1
         else:
-            try:
-                rec = file_record(b, cols)
-            except Exception as ex:
-                rec = {"error": repr(ex), "columns": {}, "declared": {}}
+            rec = file_record(b, cols)      # M1010 (E7): a read error stops the run and is never cached
             with open(cp, "w", encoding="utf-8") as f:
                 json.dump(rec, f)
             stats["extracted"] += 1

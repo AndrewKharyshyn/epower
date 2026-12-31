@@ -6,6 +6,7 @@ Contents: n drives/days, per-column missingness (columns >5% missing), shift of 
 counts (ens_invalid / ens_outlier_v2), per-cohort n and days, duplicate file keys, date coverage."""
 import argparse, json, os, sys
 import numpy as np, pandas as pd
+from fast_parse import mixed_time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -33,7 +34,7 @@ def _co_timed(path, t_abs_s, half_window_s=120.0):
     try:
         cols = ["time"] + list(CO_TIMED_BOUNDS)
         d = pd.read_csv(path, usecols=lambda c: c in cols, low_memory=False)
-        t = pd.to_datetime(d["time"], format="mixed", errors="coerce")
+        t = mixed_time(d["time"])
         tt = ((t - pd.Timestamp("1900-01-01")).dt.total_seconds()).to_numpy()
         near = np.isfinite(tt) & (np.abs(tt - t_abs_s) <= half_window_s)
         for c, (kind, lim) in CO_TIMED_BOUNDS.items():
@@ -69,7 +70,7 @@ def soc_spike_block(dm):
             d = pd.read_csv(path, usecols=["time", S.SOC_RAW_COL], low_memory=False)
         except Exception:
             continue
-        t = pd.to_datetime(d["time"], format="mixed", errors="coerce")
+        t = mixed_time(d["time"])
         m = d[S.SOC_RAW_COL].notna() & t.notna()
         if m.sum() < 3:
             continue

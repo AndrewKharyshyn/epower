@@ -205,7 +205,7 @@ def main():
     if a.collect_stops and (a.only or a.frm or a.skip or a.skip_unchanged or a.no_journal or a.keep_on_failure or a.dry_run):
         print("run_ingest: --collect-stops needs a full journaled run (no --only/--from/--skip/--skip-unchanged/--no-journal/--keep-on-failure/--dry-run): the pass must roll back and must not commit", file=sys.stderr)
         return 2
-    cfg = json.load(open(os.path.join(ROOT, "tools", "ingest_stages.json")))
+    cfg = json.load(open(os.path.join(ROOT, "tools", "ingest_stages.json"), encoding="utf-8"))
     stages = cfg["stages"]
     try:
         stages = select_stages(stages, a.only, a.frm, a.skip)
@@ -247,7 +247,7 @@ def main():
     env = dict(os.environ)
     for _k in (SP.TOKEN_ENV, SP.DIR_ENV):                                   # a stale inherited token never switches a run into collect mode
         env.pop(_k, None)
-    env.setdefault("PYTHONUTF8", "1")          # repo files are UTF-8; Windows default (cp1251/cp1252) breaks open() without encoding=
+    env.setdefault("PYTHONUTF8", "1")          # repo files are UTF-8; Windows default (cp1251/cp1252) breaks open(, encoding="utf-8") without encoding=
     env.setdefault("PYTHONIOENCODING", "utf-8")
     shim = os.path.join(ROOT, "tools", "eol_shim")      # text-mode writes default to LF (repo canonical bytes; see tools/eol_shim/sitecustomize.py)
     env["PYTHONPATH"] = shim + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
@@ -304,7 +304,7 @@ def main():
             t0 = time.time()
             n_stops0 = len(SP.load_records(rd)) if collect_token else 0
             log = os.path.join(rd, s["id"] + ".log")
-            with open(log, "w") as lf:
+            with open(log, "w", encoding="utf-8") as lf:
                 senv = dict(env)
                 senv["XT_RUN_STAGES_OK"] = ",".join(r_["id"] for r_ in status["stages"] if r_.get("status") in ("ok", "restored_from_checkpoint"))     # M513: the run record the stamp pass reads
                 senv["XT_RUN_STARTED_AT"] = run_started_at
@@ -363,10 +363,13 @@ def main():
                 status["result"] = rec["status"]
                 tail = open(log, errors="replace", encoding="utf-8").read().splitlines()[-50:]
                 json.dump({"stage": s["id"], "title": s["title"], "returncode": r.returncode, "status": rec["status"],
-                           "log": os.path.relpath(log, ROOT), "last_lines": tail}, open(os.path.join(rd, "failure.json"), "w"), indent=1)
+                           "log": os.path.relpath(log, ROOT), "last_lines": tail}, open(os.path.join(rd, "failure.json"), "w", encoding="utf-8"), indent=1)
                 rc_final = 3 if rec["status"] == "not_implemented" else 1
                 break
     except BaseException as ex:                                  # M416: exception or signal mid-run: roll back, then re-raise
+        status["result"], status["error"] = "exception", repr(ex)[:300]      # M1010 (E9): the run is recorded even when it dies
+        with open(os.path.join(rd, "status.json"), "w", encoding="utf-8") as sf:
+            json.dump(status, sf, indent=1)
         if journal is not None:
             rb = journal.rollback("exception: %r" % (ex,)) if not a.keep_on_failure else journal.keep_for_debug("exception: %r" % (ex,))
             print(json.dumps({"journal": rb["state"], "run": ts}), file=sys.stderr)
@@ -415,7 +418,7 @@ def main():
             status["journal"] = {"state": jd["state"], "restored": {k: len(v) for k, v in jd["restored"].items()}, "mismatches": jd["rollbackMismatches"][:10], "rawAdded": jd["rawAdded"][:20]}
             if jd["state"] != "rolled_back":
                 rc_final = 4
-    json.dump(status, open(os.path.join(rd, "status.json"), "w"), indent=1)
+    json.dump(status, open(os.path.join(rd, "status.json"), "w", encoding="utf-8"), indent=1)
     if full_run and not skip_ids and status["result"] == "ok" and not collect_token:
         RF.save_ledger(ROOT, RF.components(ROOT, cfg["stages"]), ts)      # M385: state left by a fully green, fully executed run
         if journal is not None:                       # M982: last action of a green run: nothing it needs is left to do, the lock is released; upkeep never changes the result

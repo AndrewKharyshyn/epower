@@ -28,13 +28,20 @@ def pick_offset(score):
     return min((o for o, v in score.items() if v <= m + TIE_TOL), key=lambda o: (abs(o), o))
 
 
+def local_epochs(date, sod):
+    """Epoch seconds of wall-clock seconds-of-day (may exceed 86400) on `date`, each localised in mc.KYIV. Midnight epoch + seconds is 3600 s wrong after a clock change (M1010, audit E10).
+    A time in the repeated autumn hour is read as the first occurrence."""
+    naive = pd.DatetimeIndex(pd.Timestamp(date) + pd.to_timedelta(np.asarray(sod, float), unit="s"))
+    aware = naive.tz_localize(mc.KYIV, ambiguous=np.ones(len(naive), bool), nonexistent="shift_forward")
+    return (aware.tz_convert("UTC").tz_localize(None) - pd.Timestamp("1970-01-01")).total_seconds().to_numpy()
+
+
 def obd_series(path, date):
     d = pd.read_csv(path, usecols=lambda c: c in ("time", SPEED, PEDAL), dtype=str)
     hms = d["time"].str.extract(r"(\d+):(\d+):(\d+(?:\.\d+)?)").astype(float)
     sod = (hms[0] * 3600 + hms[1] * 60 + hms[2]).to_numpy()
     sod = sod + 86400.0 * np.cumsum(np.r_[0, (np.diff(sod) < -43200).astype(int)])  # midnight rollover
-    day0 = datetime.strptime(date, "%Y-%m-%d").replace(tzinfo=mc.KYIV).timestamp()
-    t = day0 + sod
+    t = local_epochs(date, sod)
     out = {}
     for name, col in (("speed", SPEED), ("pedal", PEDAL)):
         if col in d.columns:

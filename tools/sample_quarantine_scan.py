@@ -10,6 +10,7 @@ import re
 import sys
 import numpy as np
 import pandas as pd
+from fast_parse import mixed_time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
@@ -51,7 +52,7 @@ def scan(dm):
             continue
         n_files += 1
         df = df.rename(columns={k: v for k, v in v6.COL_MAP.items() if k in df.columns})
-        t = pd.to_datetime(df["time"], format="mixed", errors="coerce") if "time" in df.columns else None
+        t = mixed_time(df["time"]) if "time" in df.columns else None
         ts = ((t - pd.Timestamp("1900-01-01")).dt.total_seconds()).to_numpy() if t is not None else None
         amb_vals = [s["temperatureC"] for s in amb.get(_digits(f), {}).get("samples", []) if s.get("temperatureC") is not None]
         amb_mean = float(np.mean(amb_vals)) if amb_vals else None

@@ -8,6 +8,7 @@ import json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT); sys.path.insert(0, ROOT)
 import numpy as np, pandas as pd
+from fast_parse import mixed_time
 import recon_engine as RE
 
 ORIG = os.path.abspath(os.path.join(ROOT, "..", "..", "originals_recovered"))
@@ -21,7 +22,7 @@ def key_of(n):
 
 
 def derived(df):
-    t = pd.to_datetime(df["time"], errors="coerce", format="mixed")
+    t = mixed_time(df["time"])
     dt = t.diff().dt.total_seconds().clip(lower=0, upper=5).fillna(0.0).values
     out = {}
     spd = None
