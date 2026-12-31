@@ -220,8 +220,13 @@ def _frozen_window_warm():
         cap["d"] = d; return orig(d, c)
     csx.build_arrays = _cap
     out = os.path.join(HERE, "_frz")
+    prior = os.environ.get("XT_THROUGHPUT_RULE")
+    os.environ["XT_THROUGHPUT_RULE"] = "r0"   # M999: the frozen baseline was computed under the zero-crossing split
     try: csx.build(out_dir=out)
-    finally: csx.build_arrays = orig
+    finally:
+        csx.build_arrays = orig
+        if prior is None: os.environ.pop("XT_THROUGHPUT_RULE")
+        else: os.environ["XT_THROUGHPUT_RULE"] = prior
     cfg = json.load(open(os.path.join(HERE, "seasonal_config.json")))
     win = [d for d in cap["d"] if d["date"] <= end]
     warm = orig(win, cfg)["cohorts"]["Warm"]

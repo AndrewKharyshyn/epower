@@ -6,7 +6,7 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 W = os.environ.get("XT_WORK") or (HERE if os.path.exists(os.path.join(HERE, "drive_master.csv")) else os.path.dirname(HERE))
 SD = os.path.join(W, "seasonal") if os.path.isdir(os.path.join(W, "seasonal")) else W
-os.environ.setdefault("XT_WORK", W); sys.path.insert(0, HERE); sys.path.insert(0, SD)
+os.environ.setdefault("XT_WORK", W); sys.path.insert(0, HERE); sys.path.insert(0, SD); sys.path.insert(0, os.path.join(HERE, "tools"))
 import records_resistance as RR, records_rainflow as RF, refresh_seasonal_kpis as RK, cohort_distributions as CDm, seasonal_core as sc
 A = json.load(open(os.path.join(W, "summary_arrays.json"), encoding="utf-8"))
 DM = pd.read_csv(os.path.join(W, "drive_master.csv"), low_memory=False)
@@ -16,7 +16,8 @@ def ok(n, c): (P if c else F).append(n); print(("  ok  " if c else " FAIL ") + n
 # 1 paired-eligible ratio-of-sums (independent recompute in pandas)
 ei = A["seasonalCharts"]["charts"]["EnergyIntensity"]["data"]
 sm = pd.read_csv(os.path.join(SD, "seasonal_drive_master.csv"), low_memory=False)[["file", "thermal_regime"]]
-d = DM.merge(sm, on="file")
+import throughput_frame as TF   # M999: the payload is on the active integration rule, so the recompute reads the same frame
+d = TF.throughput_frame(DM).merge(sm, on="file")
 _bad = lambda c: d[c].astype(str).str.strip().str.lower().eq("true")
 d["_clean"] = ~(_bad("ens_invalid") | _bad("ens_outlier_v2"))
 COLD_OPEN = int(d.thermal_regime.eq("cold").sum()) > 0       # M426: the seasonal master labels the cold cohort 'cold' only when it meets the minimum support

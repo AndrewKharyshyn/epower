@@ -29,7 +29,7 @@ assert one["lodo"] is None            # one day: nothing to leave out
 # (3) live block vs the CSVs
 dm = pd.read_csv("drive_master.csv", low_memory=False); sdm = pd.read_csv("seasonal_drive_master.csv", low_memory=False); fuel = pd.read_csv("fuel_recon_master.csv", low_memory=False)
 A = json.load(open("summary_arrays.json", encoding="utf-8")); live = A["cohortSupport"]
-assert live == C.build(dm, sdm, fuel), "the committed block must equal a fresh build"
+assert live == C.build(C._rule_frame(dm), sdm, fuel), "the committed block must equal a fresh build"
 cold = sdm.loc[sdm["thermal_regime_raw"] == "cold", ["file"]].merge(dm[["file", "distance_km"]], on="file")
 assert live["assigned"]["cold"]["nDrives"] == len(cold) and abs(live["assigned"]["cold"]["km"] - cold["distance_km"].sum()) < 0.06
 assert abs(live["assigned"]["cold"]["largestDrive"]["share"] - cold["distance_km"].max() / cold["distance_km"].sum()) < 1e-4

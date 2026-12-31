@@ -41,12 +41,19 @@ def main():
         row["file"] = synth["file"].iloc[0]
         pd.concat([sc, row], ignore_index=True).to_csv(sc_path, index=False, lineterminator=chr(10))
 
+        c1_path = os.path.join(sb, "throughput_c1.csv")         # M999: likewise the throughput_c1 stage, for the integration rule
+        c1 = pd.read_csv(c1_path, dtype=str, keep_default_na=False)
+        r1 = c1[c1["file"] == newest["file"].iloc[0]].copy()
+        assert len(r1) == 1, "the newest master row must have one c1 row"
+        r1["file"] = synth["file"].iloc[0]
+        pd.concat([c1, r1], ignore_index=True).to_csv(c1_path, index=False, lineterminator=chr(10))
+
         import compute_summary_arrays as C
         import ingest_core as IC
         prev = json.load(open(os.path.join(REPO, "summary_arrays.json"), encoding="utf-8"))
         cfg = json.load(open(os.path.join(REPO, "summary_config.json"), encoding="utf-8"))
         odo = prev.get("meta", {}).get("odometerKm")
-        d2 = C._load_exposure_frame().exposure_frame(sub.copy(), sidecar_path=sc_path)
+        d2 = C._load_exposure_frame().exposure_frame(sub.copy(), sidecar_path=sc_path, c1_path=c1_path)
         ca = C.category_A(d2, odometer_km=odo)
         fresh = {key: ca.get(key) for key in ("efficiencyBands", "cycleByType", "regenByType", "regenByTypeMeta", "driveTypes", "driveDurationDist", "evTraction")}
         fresh["energyPath"] = C._energy_path(d2)

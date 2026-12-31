@@ -11503,7 +11503,7 @@
      "kind": "existing",
      "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
      "source": "data_health.json sample_quarantine",
-     "dataHealthSha256": "86c65a0b26580d0ff73142d56e480ef9d2d74a557a4d5acb70057ff543aef4c7"
+     "dataHealthSha256": "fa1c679369d1336ded2a0298cc3925b816bc85dd2c5a17827182c70075e3498c"
     },
     "sidecar": "battery_temp_extremes.csv",
     "nNonNullCanonicalClean": 269,
@@ -11668,7 +11668,7 @@
      "kind": "policy",
      "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
      "source": "data_health.json sample_quarantine",
-     "dataHealthSha256": "86c65a0b26580d0ff73142d56e480ef9d2d74a557a4d5acb70057ff543aef4c7"
+     "dataHealthSha256": "fa1c679369d1336ded2a0298cc3925b816bc85dd2c5a17827182c70075e3498c"
     },
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
@@ -11705,7 +11705,7 @@
      "kind": "policy",
      "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
      "source": "data_health.json sample_quarantine",
-     "dataHealthSha256": "86c65a0b26580d0ff73142d56e480ef9d2d74a557a4d5acb70057ff543aef4c7"
+     "dataHealthSha256": "fa1c679369d1336ded2a0298cc3925b816bc85dd2c5a17827182c70075e3498c"
     },
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
@@ -11739,7 +11739,7 @@
      "kind": "policy",
      "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
      "source": "data_health.json sample_quarantine",
-     "dataHealthSha256": "86c65a0b26580d0ff73142d56e480ef9d2d74a557a4d5acb70057ff543aef4c7"
+     "dataHealthSha256": "fa1c679369d1336ded2a0298cc3925b816bc85dd2c5a17827182c70075e3498c"
     },
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
@@ -11774,7 +11774,7 @@
      "kind": "policy",
      "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
      "source": "data_health.json sample_quarantine",
-     "dataHealthSha256": "86c65a0b26580d0ff73142d56e480ef9d2d74a557a4d5acb70057ff543aef4c7"
+     "dataHealthSha256": "fa1c679369d1336ded2a0298cc3925b816bc85dd2c5a17827182c70075e3498c"
     },
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
@@ -11811,7 +11811,7 @@
      "kind": "policy",
      "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
      "source": "data_health.json sample_quarantine",
-     "dataHealthSha256": "86c65a0b26580d0ff73142d56e480ef9d2d74a557a4d5acb70057ff543aef4c7"
+     "dataHealthSha256": "fa1c679369d1336ded2a0298cc3925b816bc85dd2c5a17827182c70075e3498c"
     },
     "atPidCeiling": {
      "ceiling": 255,
@@ -11878,7 +11878,7 @@
      "kind": "policy",
      "boundsTableSha256": "7add65f693efa0c0d6b13a53597350021ea88d044e57dec3a952363028cc235a",
      "source": "data_health.json sample_quarantine",
-     "dataHealthSha256": "86c65a0b26580d0ff73142d56e480ef9d2d74a557a4d5acb70057ff543aef4c7"
+     "dataHealthSha256": "fa1c679369d1336ded2a0298cc3925b816bc85dd2c5a17827182c70075e3498c"
     },
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
@@ -12146,7 +12146,7 @@
      "reason": "range",
      "rule": "range first, then the spike rule on the surviving samples (M919)",
      "source": "data_health.json soc_spike.range_excluded",
-     "dataHealthSha256": "86c65a0b26580d0ff73142d56e480ef9d2d74a557a4d5acb70057ff543aef4c7"
+     "dataHealthSha256": "fa1c679369d1336ded2a0298cc3925b816bc85dd2c5a17827182c70075e3498c"
     },
     "winnerValidity": "canonical_clean",
     "winnerFiles": [
@@ -101474,7 +101474,7 @@
      "ambientByDrive": "0592672a96fa74b803adb02d4997cd89"
     },
     "inputFileMd5": {
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "raw_temperature_triplets.csv": "7accb679e7e920b6b35b5a1f18c36c30",
      "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c"
     }
@@ -101487,14 +101487,14 @@
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {
      "ambientByDrive": "0592672a96fa74b803adb02d4997cd89"
     },
     "inputFileMd5": {
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "raw_temperature_triplets.csv": "7accb679e7e920b6b35b5a1f18c36c30",
      "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c"
     }
@@ -101692,11 +101692,27 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {
+       "ambientByDrive": "0592672a96fa74b803adb02d4997cd89"
+      },
+      "inputFileMd5": {
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+       "raw_temperature_triplets.csv": "7accb679e7e920b6b35b5a1f18c36c30",
+       "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c"
+      }
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -101706,7 +101722,7 @@
    "configHash": "47b499142f5b3664e9efdd64cb3dfc32",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T15:17:18.966821+00:00",
+   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -101718,13 +101734,13 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M983: regenerated by apply_m284_post.sh (patch_m284_data.py) on the 948-drive corpus",
-   "includedInReleaseAt": "2026-12-29T15:17:18.966821+00:00",
+   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {
@@ -101887,7 +101903,7 @@
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    }
   },
   "batteryVsAmbientPeakConvention": {
@@ -101901,7 +101917,7 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-31T03:46:18.200247+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {
      "ambientByDrive": "0592672a96fa74b803adb02d4997cd89"
     },
@@ -101912,7 +101928,7 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M817/M837: computed by tools/battery_ambient_peak_sensitivity.py from the raw bytes on the 796-drive master (Rev 3 refresh of the 717-drive block); no published value recomputed; not M299-reproducible.",
-   "computedAt": "2026-12-31T03:46:18.200247+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T03:47:22.512327+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -101929,7 +101945,7 @@
      "analyses/M815_pm_peakmin_diagnostic.json": "a51ee9a13779995145d1807976224cfd"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-31T03:46:18.200247+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages peak_convention_payload ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -101949,7 +101965,7 @@
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    }
   },
   "betweenDriveLogging": {
@@ -102262,10 +102278,10 @@
    "computationStatus": "carriedForward",
    "computationStatusNote": "M983: CARRIED FORWARD at the 878-drive basis (not recomputed on the live corpus): M749 registered-result block (auxiliary, cloud), carried at its own corpus basis; notes X1, X2 and X4 were refreshed at M930a on the 878-drive corpus (analyses/M930a_cloud_refresh/), X3 follows the M842 stage; the registered analyses behind this block are not re-run at ingestion",
    "includedInReleaseAt": "2026-12-31T03:16:31.413766+00:00",
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "inputBasis": {
@@ -102511,10 +102527,10 @@
    "computationStatus": "computed",
    "computationStatusNote": "M776: copied by tools/cloud_monthly_payload.py from the registered monthly cloud-movement result (auxiliary; spec analyses/M776_spec.md Rev 2)",
    "includedInReleaseAt": "2026-12-31T03:16:33.896778+00:00",
-   "computedAt": "2026-12-30T02:45:10.858789+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "stampLineage": [
@@ -102747,29 +102763,29 @@
    "configHash": "47b499142f5b3664e9efdd64cb3dfc32",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T15:17:18.966821+00:00",
+   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M983: regenerated by refresh_cohort_meta.py on the 948-drive corpus",
-   "includedInReleaseAt": "2026-12-29T15:17:18.966821+00:00",
+   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c"
     }
    },
    "stampLineage": [
@@ -102923,12 +102939,24 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+      }
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    }
   },
   "cohortSupport": {
@@ -103360,19 +103388,19 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M545: derived by tools/engine_on_blocks_stage.py from drive_master.csv and the raw drive files through engine_on_blocks_sidecar.json (keyed by raw sha256); gates E1 and the M544 known answers",
-   "computedAt": "2026-12-31T01:40:47.991873+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:40:47.991873+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -103386,11 +103414,11 @@
      "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -103639,11 +103667,29 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
+       "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
+       "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+       "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -103658,19 +103704,19 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M545: derived by tools/engine_on_blocks_stage.py from drive_master.csv and the raw drive files through engine_on_blocks_sidecar.json (keyed by raw sha256); gates E1 and the M544 known answers",
-   "computedAt": "2026-12-31T01:40:47.991873+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:40:47.991873+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -103684,11 +103730,11 @@
      "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -103937,11 +103983,29 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
+       "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
+       "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+       "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -103956,19 +104020,19 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_rule ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_rule ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M540_spec.md": "bf4bcf97ee4c45dfe959581055c3edcc",
      "analyses/M542_spec.md": "5660edc33d93163b44bc21bc3d57a5ea",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_rule.py": "1dcc972202d63e7a68e19a1e944074f4"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M540: derived by tools/engine_on_rule_block.py from drive_master.csv and the raw drive files through engine_on_rule_sidecar.csv (keyed by raw sha256); gates against the stored rpmDistribution",
-   "computedAt": "2026-12-31T01:40:31.826975+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:40:31.826975+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -103982,11 +104046,11 @@
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M540_spec.md": "bf4bcf97ee4c45dfe959581055c3edcc",
      "analyses/M542_spec.md": "5660edc33d93163b44bc21bc3d57a5ea",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_rule.py": "1dcc972202d63e7a68e19a1e944074f4"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_rule ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_rule ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -104269,11 +104333,29 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
+       "analyses/M540_spec.md": "bf4bcf97ee4c45dfe959581055c3edcc",
+       "analyses/M542_spec.md": "5660edc33d93163b44bc21bc3d57a5ea",
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+       "tools/engine_on_rule.py": "1dcc972202d63e7a68e19a1e944074f4"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_rule ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -104314,7 +104396,7 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_runtime ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_runtime ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "engine_runtime_sidecar.csv": "12c7bbbf81bf76f9b53038f1c5378241"
@@ -104322,7 +104404,7 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M512: derived by tools/engine_runtime.py from drive_master.csv and the tracked engine_runtime_sidecar.csv (RPM-supported time base; analyses/M512_spec.md)",
-   "computedAt": "2026-12-31T01:38:52.804459+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:38:52.804459+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -104336,7 +104418,7 @@
      "engine_runtime_sidecar.csv": "12c7bbbf81bf76f9b53038f1c5378241"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_runtime ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_runtime ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -104495,7 +104577,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -104547,31 +104629,31 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T12:45:15.716300+00:00",
+   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_state_machine_rule ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_state_machine_rule ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "analyses/M546_spec.md": "fd090200e6c3306cf2ea9e76ae014b56",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M546: derived by tools/engine_state_machine_stage.py (compute_summary_arrays._engine_state_machine with strict_off) from drive_master.csv and the raw drive files through the pipeline frame loader; gates: drive set, unrounded row-sum conservation",
-   "includedInReleaseAt": "2026-12-29T12:45:15.716300+00:00",
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
      "analyses/M546_spec.md": "fd090200e6c3306cf2ea9e76ae014b56",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_state_machine_rule ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_state_machine_rule ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -104766,11 +104848,26 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "analyses/M546_spec.md": "fd090200e6c3306cf2ea9e76ae014b56",
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_state_machine_rule ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "inputBasis": {
@@ -104832,15 +104929,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T01:05:05.013803+00:00",
+   "generatedAt": "2026-12-31T06:18:16.926152+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M714: assembled by tools/exposure_scenarios_block.py from the M713 result files (tools/scenario_*.py, exposure_state.py, exposure_odometer.py; spec analyses/M712_spec.md Rev 1.1); model-derived exposure scenarios, cold outputs not supported",
-   "computedAt": "2026-12-31T01:05:05.013803+00:00",
-   "includedInReleaseAt": "2026-12-31T01:05:05.013803+00:00",
+   "computedAt": "2026-12-31T06:18:16.926152+00:00",
+   "includedInReleaseAt": "2026-12-31T06:18:16.926152+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -105053,26 +105150,26 @@
    "configHash": "47b499142f5b3664e9efdd64cb3dfc32",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T15:17:18.966821+00:00",
+   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "fuel_recon_master.csv": "18223f758dd04bbb6af86c5b97797636"
+     "fuel_recon_master.csv": "cadba9dfdc3154b7c4df0c22d7bd5dff"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M983: generated from the payload. Recomputed on the 948-drive corpus: headline and cohort splits (refresh_gtr_headline: 718 drives); sensitivity (M983, 718 drives, 124 days); simultaneity (M983, 718 drives, 124 days); speedSplit (M983, 718 drives, 124 days); eligibilityAlignment current counts; gtrClosure recomputed on the live corpus (716 drives, 124 days); crossval carried at M280 (2026-09-17).",
-   "includedInReleaseAt": "2026-12-29T15:17:18.966821+00:00",
+   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "supersededCarryNote": "M293: headline re-aggregated at 446 from fuel_recon_master.csv (refresh_gtr_headline.py); per-second sub-analyses carried at prior basis (disclosed).",
    "carriedBlocks": [
     "crossval"
@@ -105081,10 +105178,10 @@
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "fuel_recon_master.csv": "18223f758dd04bbb6af86c5b97797636"
+     "fuel_recon_master.csv": "cadba9dfdc3154b7c4df0c22d7bd5dff"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -105245,12 +105342,26 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "fuel_recon_master.csv": "18223f758dd04bbb6af86c5b97797636"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    }
   },
   "gradeClassShares": {
@@ -105264,10 +105375,10 @@
    "computationStatus": "computed",
    "computationStatusNote": "M767: copied by tools/grade_shares_payload.py from the registered grade-class share result (carried; spec analyses/M767_spec.md Rev 2)",
    "includedInReleaseAt": "2026-12-31T03:16:53.170628+00:00",
-   "computedAt": "2026-12-30T02:45:12.721536+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "stampLineage": [
@@ -105413,7 +105524,7 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M797: computed by tools/heatsoak_delta.py from the raw bytes through the M751 pairing functions; additive, no published value recomputed; not M299-reproducible.",
-   "computedAt": null,
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T03:16:50.330248+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -105445,9 +105556,8 @@
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
-   },
-   "computedAtNote": "calculation time not recorded"
+    "milestone": "M999"
+   }
   },
   "heatSoakGapSensitivity": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -105460,10 +105570,10 @@
    "computationStatus": "computed",
    "computationStatusNote": "M758/M837/M904: copied by tools/heatsoak_gap_payload.py from the registered result (M756 rerun at 717 drives; refreshed on 796 drives under analyses/M837_spec.md Rev 2; rerun with the DST-aware pair join under analyses/M904_spec.md Rev 2; refreshed on 878 drives under analyses/M909_spec.md and on 948 drives under analyses/M985_spec.md)",
    "includedInReleaseAt": "2026-12-31T03:16:38.872230+00:00",
-   "computedAt": "2026-12-30T02:45:26.338798+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "inputBasis": {
@@ -105623,7 +105733,7 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages highway_share ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages highway_share ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "highway_share.csv": "f7817494f32ee16578ba80a88b5ba196"
@@ -105631,7 +105741,7 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M597: derived by tools/highway_share.py from drive_master.csv and the tracked highway_share.csv (joint and conditional highway share; analyses/M597_spec.md)",
-   "computedAt": "2026-12-31T01:39:05.487133+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:39:05.487133+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -105645,7 +105755,7 @@
      "highway_share.csv": "f7817494f32ee16578ba80a88b5ba196"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages highway_share ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages highway_share ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -105776,7 +105886,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -105812,19 +105922,19 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M545: derived by tools/engine_on_blocks_stage.py from drive_master.csv and the raw drive files through engine_on_blocks_sidecar.json (keyed by raw sha256); gates E1 and the M544 known answers",
-   "computedAt": "2026-12-31T01:40:47.991873+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:40:47.991873+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -105838,11 +105948,11 @@
      "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -106091,11 +106201,29 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
+       "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
+       "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+       "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -106213,7 +106341,7 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages rpm_fuel_state ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages rpm_fuel_state ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "rpm_fuel_state_sidecar.csv": "4bdcfb02a7307f9c02bd229f490b39dd",
@@ -106222,7 +106350,7 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M531: derived by tools/rpm_fuel_state.py from drive_master.csv, the raw drive files through rpm_fuel_state_sidecar.csv (keyed by raw sha256) and the stored rpmDistribution (faithfulness gate)",
-   "computedAt": "2026-12-31T01:38:42.942370+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:38:42.942370+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -106237,7 +106365,7 @@
      "analyses/M531_spec.md": "12dc21ce288e44c6575796802c165d32"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages rpm_fuel_state ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages rpm_fuel_state ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -106406,7 +106534,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -106416,7 +106544,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T12:40:21.383775+00:00",
+   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -106428,8 +106556,8 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M535: derived by tools/driving_mix.py from drive_master.csv only (driving_mix_sidecar.csv)",
-   "includedInReleaseAt": "2026-12-29T12:40:21.383775+00:00",
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
@@ -106585,7 +106713,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "inputBasis": {
@@ -106733,7 +106861,7 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages powerfade_equivalence ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages powerfade_equivalence ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "powerfade_density.csv": "c307068a51564fef82f46ade1cd08140"
@@ -106741,7 +106869,7 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M486: derived by tools/powerfade_equivalence.py from drive_master.csv and the tracked powerfade_density.csv; equivalence test on the primary resistance design (analyses/M486_spec.md)",
-   "computedAt": "2026-12-31T01:08:30.416570+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:08:30.416570+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -106755,7 +106883,7 @@
      "powerfade_density.csv": "c307068a51564fef82f46ade1cd08140"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages powerfade_equivalence ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages powerfade_equivalence ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -106914,7 +107042,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -106950,16 +107078,16 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages powerfade_temperature_specs ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages powerfade_temperature_specs ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "powerfade_density.csv": "c307068a51564fef82f46ade1cd08140",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M499: derived by tools/m499_temp_spec.py from drive_master.csv, seasonal_drive_master.csv and the tracked powerfade_density.csv (spec analyses/M499_spec.md Rev 2)",
-   "computedAt": "2026-12-31T01:08:58.241320+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:08:58.241320+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -106971,10 +107099,10 @@
     "configSectionHashes": {},
     "inputFileMd5": {
      "powerfade_density.csv": "c307068a51564fef82f46ade1cd08140",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages powerfade_temperature_specs ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages powerfade_temperature_specs ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -107154,11 +107282,26 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "powerfade_density.csv": "c307068a51564fef82f46ade1cd08140",
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages powerfade_temperature_specs ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -107213,12 +107356,12 @@
    "configHash": "47b499142f5b3664e9efdd64cb3dfc32",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T15:17:18.966821+00:00",
+   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages f03_provenance_build ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages f03_provenance_build ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "raw_manifest.json": "34ea1c52a0bb090cddb33a6654a61890"
@@ -107226,13 +107369,13 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M983: regenerated by f03_provenance_build.py on the 948-drive corpus",
-   "includedInReleaseAt": "2026-12-29T15:17:18.966821+00:00",
+   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
@@ -107240,7 +107383,7 @@
      "raw_manifest.json": "34ea1c52a0bb090cddb33a6654a61890"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages f03_provenance_build ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages f03_provenance_build ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -107406,7 +107549,7 @@
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    }
   },
   "recordsContract": {
@@ -107690,12 +107833,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T12:39:05.087407+00:00",
+   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages resistance_joint_matrix ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages resistance_joint_matrix ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "resistance_joint_sidecar.csv": "ed2b7359e18022b1e4d4bb3f371de902",
@@ -107705,8 +107848,8 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M514: derived by tools/resistance_joint_matrix.py from drive_master.csv, powerfade_density.csv and the tracked resistance_joint_sidecar.csv (analyses/M514_spec.md Rev 2)",
-   "includedInReleaseAt": "2026-12-29T12:39:05.087407+00:00",
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
@@ -107716,7 +107859,7 @@
      "analyses/M503_result.json": "abb6c3b6a91d773b1318225af98b5b7f"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages resistance_joint_matrix ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages resistance_joint_matrix ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -107895,7 +108038,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "inputBasis": {
@@ -107910,12 +108053,12 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T12:39:27.307677+00:00",
+   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages resistance_support_restricted ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages resistance_support_restricted ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "resistance_joint_sidecar.csv": "ed2b7359e18022b1e4d4bb3f371de902",
@@ -107926,8 +108069,8 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M520: derived by tools/resistance_support_restricted.py from drive_master.csv, powerfade_density.csv and the tracked resistance_joint_sidecar.csv (analyses/M520_spec.md Rev 2.1)",
-   "includedInReleaseAt": "2026-12-29T12:39:27.307677+00:00",
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
@@ -107938,7 +108081,7 @@
      "analyses/M520_spec.md": "ae80d10224a4045220cf3e3331228805"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages resistance_support_restricted ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages resistance_support_restricted ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -108127,7 +108270,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "inputBasis": {
@@ -108189,7 +108332,7 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages rpm_mode_centres ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages rpm_mode_centres ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "rpm_mode_centres_sidecar.csv": "e4bd23957ee71e42e7ab26f96ab3ec0b",
@@ -108198,7 +108341,7 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M527: derived by tools/rpm_mode_centres.py from drive_master.csv, the raw drive files through rpm_mode_centres_sidecar.csv (keyed by raw sha256) and the stored rpmDistribution (faithfulness gate)",
-   "computedAt": "2026-12-31T01:38:31.856232+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:38:31.856232+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -108213,7 +108356,7 @@
      "analyses/M527_spec.md": "9498110cc300887c99616ee38954589f"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages rpm_mode_centres ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages rpm_mode_centres ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -108382,7 +108525,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -108397,7 +108540,7 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages rpm_opt_band ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages rpm_opt_band ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "rpm_opt_band_sidecar.csv": "2c99453a5cbcd330ae0353a6bf154a84",
@@ -108408,7 +108551,7 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M525: derived by tools/rpm_opt_band.py from drive_master.csv, the raw drive files through rpm_opt_band_sidecar.csv (keyed by raw sha256) and the stored rpmDistribution (faithfulness gate)",
-   "computedAt": "2026-12-31T02:35:02.142578+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T02:35:02.142578+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -108425,7 +108568,7 @@
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages rpm_opt_band ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages rpm_opt_band ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -108663,7 +108806,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -108673,30 +108816,30 @@
    "configHash": "47b499142f5b3664e9efdd64cb3dfc32",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T15:17:18.966821+00:00",
+   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages compute_seasonal,refresh_master_seasonal,refresh_raw_seasonal ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages compute_seasonal,refresh_master_seasonal,refresh_raw_seasonal ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {
      "ambientByDrive": "0592672a96fa74b803adb02d4997cd89",
      "socLevelWeighting": "d1cf7d0b4b60f1ee2b7c906b75b36418"
     },
     "inputFileMd5": {
      "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M983: regenerated by compute_seasonal.py and the seasonal refresh stages on the 948-drive corpus",
-   "includedInReleaseAt": "2026-12-29T15:17:18.966821+00:00",
+   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "supersededCarryNote": "M293: cohort KPIs (EnergyIntensity/CohortExposure/StartsPer100km/GeneratorTractionRecon) refreshed at 446; remaining charts carried at 410 (see _staleness).",
    "carriedBlocks": [],
    "declaredIdentity": {
@@ -108707,10 +108850,10 @@
     },
     "inputFileMd5": {
      "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages compute_seasonal,refresh_master_seasonal,refresh_raw_seasonal ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages compute_seasonal,refresh_master_seasonal,refresh_raw_seasonal ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -108929,12 +109072,30 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {
+       "ambientByDrive": "0592672a96fa74b803adb02d4997cd89",
+       "socLevelWeighting": "d1cf7d0b4b60f1ee2b7c906b75b36418"
+      },
+      "inputFileMd5": {
+       "seasonal_config.json": "512bc99bddaa95e27834f3a0893f7e3c",
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages compute_seasonal,refresh_master_seasonal,refresh_raw_seasonal ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    }
   },
   "seasonalFits": {
@@ -109113,7 +109274,7 @@
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T00:39:07.915442+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "declaredIdentity": {
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
@@ -109262,7 +109423,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -109277,7 +109438,7 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages steady_load_spread ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages steady_load_spread ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "steady_load_spread.csv": "b91fbfd1538d02a7c1157ef426e797e7",
@@ -109286,7 +109447,7 @@
    },
    "computationStatus": "computed",
    "computationStatusNote": "M603: derived by tools/steady_load_spread.py from drive_master.csv and the tracked steady_load_spread.csv / steady_load_contexts.csv (steady-load cell-spread check; analyses/M603_spec.md)",
-   "computedAt": "2026-12-31T01:40:21.096653+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:40:21.096653+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -109301,7 +109462,7 @@
      "steady_load_contexts.csv": "42e5f201baace2fc2e441c9f971f0520"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages steady_load_spread ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages steady_load_spread ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -109440,7 +109601,7 @@
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -109649,19 +109810,19 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M545: derived by tools/engine_on_blocks_stage.py from drive_master.csv and the raw drive files through engine_on_blocks_sidecar.json (keyed by raw sha256); gates E1 and the M544 known answers",
-   "computedAt": "2026-12-31T01:40:47.991873+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:40:47.991873+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -109675,11 +109836,11 @@
      "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -109928,11 +110089,29 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
+       "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
+       "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+       "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -109947,19 +110126,19 @@
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
      "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M545: derived by tools/engine_on_blocks_stage.py from drive_master.csv and the raw drive files through engine_on_blocks_sidecar.json (keyed by raw sha256); gates E1 and the M544 known answers",
-   "computedAt": "2026-12-31T01:40:47.991873+00:00",
+   "computedAt": "2026-12-30T22:59:08+00:00",
    "includedInReleaseAt": "2026-12-31T01:40:47.991873+00:00",
    "inputBasis": {
     "nDrives": 948,
@@ -109973,11 +110152,11 @@
      "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
      "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
      "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
-     "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+     "seasonal_drive_master.csv": "8ce983a8af85e9b3c4eb483156dbde7c",
      "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -110226,11 +110405,29 @@
      "supersededAtMilestone": "M513",
      "supersededAt": "2026-12-29T15:17:37.633750+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "engine_on_blocks_sidecar.json": "3f8dbbbe9e23059f28d908fdce2ffcde",
+       "engine_on_rule_sidecar.csv": "181cabe974a8fa765a02318459fb534b",
+       "analyses/M545_spec.md": "287fd10213a32089d78da72647d4ac0f",
+       "seasonal_drive_master.csv": "2a0689b664cb3d2e3750c70a5e06749f",
+       "tools/engine_on_blocks.py": "b9f729ccd2498df8ae4612308182c15c"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-29T00:39:07.915442+00:00: producer stages engine_on_blocks ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M999",
+     "supersededAt": "2026-12-31T06:28:57.759318+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M513"
+    "milestone": "M999"
    },
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage"
   },
@@ -257526,18 +257723,18 @@
   ],
   "refresh": "on demand (about 2.5 h: tools/scenario_frame.py, exposure_state.py, exposure_odometer.py, scenario_engine.py, scenario_validation.py, scenario_sensitivity.py, scenario_gates.py, then this tool with --splice); each ingestion carries the block forward at its basis",
   "sources": {
-   "scenario_results_production.json": "6265073d76646e2a64f48584c5ab3d4b9c1f9f37a8fa1d01a5c49bca3f050f7f",
-   "scenario_expected.json": "21ce513fe24633ebfd6b27dcc5670ec0d294f84a11962044eaee9b4caf71b680",
-   "scenario_gates.json": "797b72a81e8cde3979e6076afbcb6d1661299a92c20ffe744dad676d9830fa4d",
+   "scenario_results_production.json": "504a97d8f3eaac5ed86dba3db683414039f1f3cc4bc8b18fdd2278c7fcadb5a7",
+   "scenario_expected.json": "804b0464f3c914444c4b217715bfdbe162b657b7ba5348b8b90ad22285d7764b",
+   "scenario_gates.json": "c05e732d076232f8f2a9d6187a379666a9fa15df06848589ca74e634d45c32cf",
    "scenario_attribution.json": "7cc3676a10ac150b06400fc247d85a8a30bcfa69cc972c590b4f8cb9292b2e01",
-   "scenario_sensitivity.json": "20987e9873fa9699068944ef4e54e4fed354f245786e8a8cacbc74e119548e43",
-   "scenario_lodo.json": "8ce1a1552ce23660e3b086c85226b1ca3a6574bbe06b216db70aa7130d4b3fb3",
-   "state_params.json": "dc6af9056c3f614c45300ef74fa62806954eaf1c1193ff027809765cac7827b3",
-   "odometer_check.json": "c1da193d26fe746fff2eaa63ad9220fcbe700f01313884ba39418e5b2f76b000",
-   "scenario_results_production_projectrule_S2.json": "c2206a214141bf3e4f181d50d5e0bfdd924f1c087e4d7990184fe4a04e225cbb",
-   "scenario_validation.json": "4ee27ff941dfb598edaafd3a5d9dcf19e6ae02e8b397303f9e46892f355be84f",
+   "scenario_sensitivity.json": "026d76f90c123b2b99bdd9b3b5907b7666b7112c93eca99d4d6a24d1439927d7",
+   "scenario_lodo.json": "ca51acc07004580d0924b2824beb399ca9a3a8fb0ac14fb83224b690bc6c2d3f",
+   "state_params.json": "d55357bbf59214ba237c2e6a995247f520f5e0a87763c7af37a6f6db4941591a",
+   "odometer_check.json": "6c8cc58fd62664053933cfb30ad7cd058c785836d7640b04ed0d1ee3fda8ea6b",
+   "scenario_results_production_projectrule_S2.json": "67c6979df647572890b202a8e82f71e7ee6923b78e01496b951fafcf33451519",
+   "scenario_validation.json": "3a32a59bf43a7e5650545d1bc4cedbea7c3960a540347b3050f1db827c8dc979",
    "scenario_validation_diagnostics.json": "3d1f23c08265034d36bdf24f01eb53aee5186de28201101c0a8a49397956810f",
-   "exposure_frame_check.json": "3604c46d77686cce384a82053199ecba37cfcfadd8a965990e27c9ade259eda5",
+   "exposure_frame_check.json": "98231e38db50c4c0234c7cbdab556e7f89a9a04f9a64db39e6ad2dda9e8cd239",
    "odometer_readings.json": "2e852ace257ecb4890fc7e5bfab171b76c7edf1b8d6f1618dcf15e7b0e9b41a2"
   }
  },
