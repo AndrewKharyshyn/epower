@@ -68,6 +68,8 @@ jobs:
           python tests/synthetic/test_reader_errors_stop.py
           python tests/synthetic/test_m1010_ingest_safety.py
           python tests/synthetic/test_fast_parse.py
+          python tests/synthetic/test_stage_declarations.py
+          python tests/synthetic/test_drive_cache.py
           python tests/synthetic/test_dem_crosscheck.py
           python tests/synthetic/test_dem_grade_shares.py
           python tests/synthetic/test_grade_shares_payload.py

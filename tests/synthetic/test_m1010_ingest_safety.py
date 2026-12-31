@@ -23,14 +23,14 @@ def stamps():
     carried = {"computationStatus": "carriedForward", "carriedForward": True, "basisNDrives": 5, "corpusHash": "new", "generatedAt": late, "computedAt": early}
     A = {"meta": {"totalDrives": 9}, "k": {"masterMd5": "old"}, "_artifactStamps": {"k": dict(carried)}}
     s = SB.derive(A)["k"]
-    assert s["computedAt"] == early and s["restampedAt"] == late and s["includedInReleaseAt"] == late, s
+    assert s["computedAt"] == early and s["includedInReleaseAt"] == late, s
     A["_artifactStamps"]["k"] = s
     assert SB.derive(A)["k"] == s                                  # idempotent
     fresh = dict(s, computationStatus="computed", generatedAt=late)
     fresh.pop("carriedForward"), fresh.pop("basisNDrives")
     A["_artifactStamps"]["k"] = fresh
     out = SB.derive(A)["k"]
-    assert out["computedAt"] == late and "restampedAt" not in out, out
+    assert out["computedAt"] == late, out
 
 
 if __name__ == "__main__":

@@ -247,8 +247,9 @@ def main():
     env = dict(os.environ)
     for _k in (SP.TOKEN_ENV, SP.DIR_ENV):                                   # a stale inherited token never switches a run into collect mode
         env.pop(_k, None)
-    env.setdefault("PYTHONUTF8", "1")          # repo files are UTF-8; Windows default (cp1251/cp1252) breaks open(, encoding="utf-8") without encoding=
+    env.setdefault("PYTHONUTF8", "1")          # repo files are UTF-8; Windows default (cp1251/cp1252) breaks open() without encoding=
     env.setdefault("PYTHONIOENCODING", "utf-8")
+    env.setdefault("XT_TIMINGS", "1")          # M1010 (M998-18): per-analysis wall times in the arrays stage log (report only)
     shim = os.path.join(ROOT, "tools", "eol_shim")      # text-mode writes default to LF (repo canonical bytes; see tools/eol_shim/sitecustomize.py)
     env["PYTHONPATH"] = shim + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     if os.path.isdir(os.path.join(ROOT, "raw")):

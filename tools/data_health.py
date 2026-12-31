@@ -51,6 +51,40 @@ def _co_timed(path, t_abs_s, half_window_s=120.0):
     return out
 
 
+def _soc_drive(S, path, f):
+    """One drive of soc_spike_block; None when the drive has no SoC channel or fewer than 3 samples. A read error stops the run."""
+    head = pd.read_csv(path, nrows=0).columns
+    if "time" not in head or S.SOC_RAW_COL not in head:
+        return None
+    d = pd.read_csv(path, usecols=["time", S.SOC_RAW_COL], low_memory=False)
+    t = mixed_time(d["time"])
+    m = d[S.SOC_RAW_COL].notna() & t.notna()
+    if m.sum() < 3:
+        return None
+    v = d.loc[m, S.SOC_RAW_COL].to_numpy(float)
+    ts = ((t[m] - pd.Timestamp("1900-01-01")).dt.total_seconds()).to_numpy()
+    flagged = []; near = []; ranged = []
+    rs = S.soc_quarantine_reasons(v, ts)                                  # M919: range first, then the spike rule on the survivors
+    rng = rs == S.REASON_RANGE
+    with_t = rs == S.REASON_SPIKE
+    no_t = np.zeros(len(v), dtype=bool)
+    sv = np.where(~rng)[0]
+    if len(sv) >= 3:
+        no_t[sv] = S.soc_spike_mask(v[sv])
+    for i in np.where(with_t)[0]:
+        flagged.append({"file": f, "values": [float(v[i - 1]), float(v[i]), float(v[i + 1])],
+                        "interval_before_s": round(float(ts[i] - ts[i - 1]), 3), "interval_after_s": round(float(ts[i + 1] - ts[i]), 3)})
+    for i in np.where(no_t & ~with_t)[0]:
+        near.append({"file": f, "values": [float(v[i - 1]), float(v[i]), float(v[i + 1])]})
+    for i in np.where(rng)[0]:
+        ranged.append({"file": f, "value": float(v[i]), "reason": "range", "t_s_from_first_sample": round(float(ts[i] - ts[0]), 3),
+                       "neighbours": [float(v[i - 1]) if i > 0 else None, float(v[i + 1]) if i + 1 < len(v) else None],
+                       "interval_before_s": round(float(ts[i] - ts[i - 1]), 3) if i > 0 else None,
+                       "interval_after_s": round(float(ts[i + 1] - ts[i]), 3) if i + 1 < len(v) else None,
+                       "co_timed": _co_timed(path, float(ts[i]))})
+    return {"intervals": int(len(v) - 1), "flagged": flagged, "near": near, "ranged": ranged}
+
+
 def soc_spike_block(dm):
     """M390 (analyses/M390_spec.md): single-sample SoC logger-glitch rejection, counted from the raw files with the shared rule (soc_spike.py)."""
     import re, glob
@@ -62,39 +96,16 @@ def soc_spike_block(dm):
     dg = lambda n: re.sub(r"\D", "", os.path.basename(n))
     idx = {dg(f): f for f in glob.glob(os.path.join(raw_dir, "*.csv"))}
     n_files = n_int = 0; flagged = []; near = []; ranged = []
+    import drive_cache as DC
     for f in dm["file"].astype(str):
         path = idx.get(dg(f))
         if not path:
             continue
-        try:
-            d = pd.read_csv(path, usecols=["time", S.SOC_RAW_COL], low_memory=False)
-        except Exception:
+        r = DC.cached("soc_spike", path, ["tools/data_health.py", "soc_spike.py", "tools/fast_parse.py"], lambda: _soc_drive(S, path, f), params=f)
+        if r is None:
             continue
-        t = mixed_time(d["time"])
-        m = d[S.SOC_RAW_COL].notna() & t.notna()
-        if m.sum() < 3:
-            continue
-        v = d.loc[m, S.SOC_RAW_COL].to_numpy(float)
-        ts = ((t[m] - pd.Timestamp("1900-01-01")).dt.total_seconds()).to_numpy()
-        n_files += 1; n_int += int(len(v) - 1)
-        rs = S.soc_quarantine_reasons(v, ts)                                  # M919: range first, then the spike rule on the survivors
-        rng = rs == S.REASON_RANGE
-        with_t = rs == S.REASON_SPIKE
-        no_t = np.zeros(len(v), dtype=bool)
-        sv = np.where(~rng)[0]
-        if len(sv) >= 3:
-            no_t[sv] = S.soc_spike_mask(v[sv])
-        for i in np.where(with_t)[0]:
-            flagged.append({"file": f, "values": [float(v[i - 1]), float(v[i]), float(v[i + 1])],
-                            "interval_before_s": round(float(ts[i] - ts[i - 1]), 3), "interval_after_s": round(float(ts[i + 1] - ts[i]), 3)})
-        for i in np.where(no_t & ~with_t)[0]:
-            near.append({"file": f, "values": [float(v[i - 1]), float(v[i]), float(v[i + 1])]})
-        for i in np.where(rng)[0]:
-            ranged.append({"file": f, "value": float(v[i]), "reason": "range", "t_s_from_first_sample": round(float(ts[i] - ts[0]), 3),
-                           "neighbours": [float(v[i - 1]) if i > 0 else None, float(v[i + 1]) if i + 1 < len(v) else None],
-                           "interval_before_s": round(float(ts[i] - ts[i - 1]), 3) if i > 0 else None,
-                           "interval_after_s": round(float(ts[i + 1] - ts[i]), 3) if i + 1 < len(v) else None,
-                           "co_timed": _co_timed(path, float(ts[i]))})
+        n_files += 1; n_int += r["intervals"]
+        flagged += r["flagged"]; near += r["near"]; ranged += r["ranged"]
     return {"n_range_excluded": len(ranged), "range_excluded": ranged,
             "range_rule": {"min_pct": S.SOC_PHYS_MIN_PCT, "max_pct": S.SOC_PHYS_MAX_PCT, "order": "range first, then the spike rule on the surviving samples (M919)",
                            "co_timed_note": "other channels at the same event are RECORDED only (reason code 'co_timed_implausible'); no figure built on them is re-issued here; M914 holds six composite BMS cells; open item filed (M919 spec Q3)"},

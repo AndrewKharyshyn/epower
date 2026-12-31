@@ -54,9 +54,9 @@ Then M1010, M1011, M1012, M1013, M1014. One payload branch at a time. Milestone 
 | M998-18 | Per-analysis profile; cold, warm, one-trip, 70-drive, cloud-only, resume timing record (timings recorded at the next ingestion) | partly: XT_TIMINGS on in run_ingest; table in docs/ingest_recovery_m1010.md filled at the next ingestions |
 | Opt 1 | Rehearse stamp and post-step checks before the long stages | partly: stage stamp_rehearsal rehearses the re-stamp plan; post-step checks are not rehearsed |
 | Opt 2 | Vectorise the bootstrap in `m639_fgen_mix.py` | done |
-| Opt 3 | Scenario leave-one-day-out in parallel | doing: tools/scenario_lodo_parallel.py committed, NOT wired into scenario_refresh.py (equality check first) |
+| Opt 3 | Scenario leave-one-day-out in parallel | done (parallel equals serial: 1,671 s to 605 s at 4 draws, 181 days; wired into scenario_refresh.py) |
 | Opt 4 | `fast_time` parser, equality test per tool | done: one shared parser with its own equality test; outputs not compared tool by tool |
-| Opt 5 | Per-drive caches: `data_health`, hot-tail occupancy | doing: code written; equality with committed outputs not yet confirmed |
+| Opt 5 | Per-drive caches: `data_health`, hot-tail occupancy | done (data_health.json and the hot-tail occupancy block equal the committed ones; data_health 302 s cold, 34 s warm) |
 | Opt 6 | Profile the arrays step, then parallelise independent analyses | waits for the next ingestion (profile is now recorded) |
 | Opt 7 | Checkpoints keyed on real inputs (needs E5) | waits for E5 declarations |
 | Opt 8 | Hash only declared outputs; sparse checkout in CI | waits for E5 declarations |

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import scenario_validation as SV  # noqa: E402
 
 SCENARIO = "S2_balanced_owner_expected"
-JOBS = max(1, min(6, (os.cpu_count() or 2) // 2))
+JOBS = max(1, min(4, (os.cpu_count() or 2) // 3))          # runs beside the other parallel scenario steps
 
 
 def part(task):

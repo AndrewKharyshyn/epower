@@ -80,6 +80,7 @@
     ".github/workflows/ci.yml"
    ]
   },
+  {"id": "stamp_rehearsal", "title": "M1010 (audit 2026-12-31, Opt 1): read-only rehearsal of the re-stamp plan on the post-ingest_core payload, so a stale stamp without a policy or a carried stamp without a basis stops the run here instead of after the long stages", "cmd": ["python3", "tools/restamp_ingest.py", "--plan-only"], "reads": ["drive_master.csv"], "reads_prior_state": ["*"], "outputs": [], "verified": false},
   {
    "id": "stage_raw",
    "title": "Stage raw_only/ (master-key symlinks + drive_master.csv + manifest) for the raw-pass scripts",

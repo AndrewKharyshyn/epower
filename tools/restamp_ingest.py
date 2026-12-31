@@ -243,6 +243,8 @@ def main():
     except ValueError as e:
         print("STOP:", e); return 1
     print(json.dumps({"label": label, "liveMd5": live, "nDrives": n, "stale": [t[0] for t in todo]}))
+    if "--plan-only" in sys.argv:          # M1010 (audit Opt 1): the rehearsal before the long stages; nothing is written and no other tool is run
+        return 0
     if dry or not todo:
         pass
     else:

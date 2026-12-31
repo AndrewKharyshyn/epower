@@ -24,7 +24,7 @@ DATA_INPUTS = ("cadence_regime.csv", "ah_throughput.csv", "analyses/M709/park_mo
 # M991: finished outputs kept outside the release journal (git-ignored cache), keyed by the inputs and the decision files, so a rolled-back run does not pay the chain again
 CACHE = os.path.join("scenario_cache", "results")
 DECISIONS = ("accepted_failure_pattern.json", "pass_flip_ack.json")
-TOOLS = ["scenario_frame.py", "exposure_odometer.py", "exposure_state.py", "scenario_engine.py", "scenario_validation.py", "scenario_sensitivity.py", "scenario_gates.py", "exposure_scenarios_block.py", "scenario_refresh.py"]
+TOOLS = ["scenario_frame.py", "exposure_odometer.py", "exposure_state.py", "scenario_engine.py", "scenario_validation.py", "scenario_sensitivity.py", "scenario_gates.py", "exposure_scenarios_block.py", "scenario_refresh.py", "scenario_lodo_parallel.py"]
 STEPS = [
     ("frame", ["tools/scenario_frame.py"]),
     ("odometer", ["tools/exposure_odometer.py", "--extend"]),
@@ -43,7 +43,7 @@ PARALLEL_INPUTS = ("exposure_drives.csv", "exposure_slices.npz", "state_params.j
 PARALLEL = {
     "engine_production": [(["tools/scenario_engine.py", "--mode", "production"], "scenario_results_production.json")],
     "engine_projectrule": [(["tools/scenario_engine.py", "--integration", "project", "--scenarios", "S2_balanced_owner_expected"], "scenario_results_production_projectrule_S2.json")],
-    "validation": [(["tools/scenario_validation.py", "--what", "consistency,holdout"], "scenario_validation.json"), (["tools/scenario_validation.py", "--what", "lodo"], "scenario_lodo.json"),
+    "validation": [(["tools/scenario_validation.py", "--what", "consistency,holdout"], "scenario_validation.json"), (["tools/scenario_lodo_parallel.py"], "scenario_lodo.json"),
                    (["tools/scenario_validation.py", "--what", "expected"], "scenario_expected.json")],
     "sensitivity": [(["tools/scenario_sensitivity.py"], "scenario_sensitivity.json")],
 }
