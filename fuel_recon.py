@@ -192,7 +192,7 @@ def replace_master(rows):
     print(f'{MASTER}: {len(rows)} rows total (exact set of this run)')
 
 
-def all_targets(files):
+def all_targets(files, unreconstructable=None):
     """M961: the fuel-instrumented drives of the master. Fails closed on a missing or unreadable raw file; a drive without the fuel-flow PID is listed as excluded."""
     missing = [f for f in files if not os.path.exists(BASE + f)]
     if missing:
@@ -207,6 +207,10 @@ def all_targets(files):
             out.append(f)
         else:
             print(f'  excluded {f}: generation not reconstructable (no fuel-flow PID, or no fuel samples while the engine ran)')
+            if unreconstructable is not None and fuel_support.drive_coverage(BASE + f)[2] is not None:
+                c = pd.read_csv(BASE + f, nrows=0, low_memory=False).columns
+                if any(FUEL_FLOW_COL.lower() in x.lower() or x == RE.FLOW_ALIAS for x in c):      # M1004: the column exists, the samples do not
+                    unreconstructable.append(f)
     return out
 
 
@@ -235,7 +239,8 @@ def main():
     dm = pd.read_csv(BASE + 'drive_master.csv')
     dm = _rule_frame(dm)
     master = {r['file']: r for _, r in dm.iterrows()}
-    targets = all_targets(list(dm['file'])) if a.all else [os.path.basename(f) for f in a.files]
+    unrec = []
+    targets = all_targets(list(dm['file']), unrec) if a.all else [os.path.basename(f) for f in a.files]
     print(f'processing {len(targets)} fuel drive(s); band={bool(a.mc)}')
     const, n_cal, n_dist = corpus_offset(dm)     # M349: fail-closed if the calibrated offsets are not single-valued
     print(f'corpus offset {const} A (n={n_cal} calibrated, {n_dist} distinct)')
@@ -258,6 +263,8 @@ def main():
     (replace_master if a.all else upsert_master)(rows)
     rep = {'corpusOffsetA': const, 'nCalibrated': n_cal, 'nDistinctOffsets': n_dist, 'imputedWithCorpusConstant': imputed_files,
            'excludedNanOffset': excluded, 'nRows': len(rows)}
+    if a.all:
+        rep['notReconstructable'] = unrec
     print('M349 offset report:', json.dumps(rep))
     json.dump(rep, open('fuel_recon_offset_report.json', 'w'), indent=1)
 

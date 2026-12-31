@@ -7569,6 +7569,7 @@ function GtrClosureBlock(){
       <div>Attribution: {S.generatorTractionRecon.refreshedBlocks[0].provenanceDelta}.</div></div>}
     {S.generatorTractionRecon?.carriedAtIngestion&&<div data-gtr-carried="1" style={{color:"#b45309",marginTop:3}}>{S.generatorTractionRecon.carriedAtIngestion.statement}</div>}
     {S.generatorTractionRecon?.eligibilityAlignment&&<div data-gtr-eligibility="1" style={{color:"#0f766e",marginTop:3}}>{S.generatorTractionRecon.eligibilityAlignment.note}</div>}
+    {S.generatorTractionRecon?.notReconstructable?.n>0&&<div data-gtr-unreconstructable="1" style={{color:"#475569",marginTop:3}}>Generation not reconstructable for {S.generatorTractionRecon.notReconstructable.n} drives: the fuel-rate column is present but fuel samples cover less than {Math.round(100*S.generatorTractionRecon.notReconstructable.minCoverage)} % of the time the engine ran. They are excluded from the current generator figures; the pre-registered R0 verdict ({S.generatorTractionRecon.gtrClosure.preRegisteredVerdictR0.nDrives} drives) and carried blocks keep their recorded scope.</div>}
   </div>;
 }
 // M360 (owner decision 2026-10-03, Director ruling analyses/M360_spec.md): the allocation sketch is shown by default in every mode, drawn from the
@@ -9933,7 +9934,7 @@ function AllYearModelView() {
         <thead><tr><th style={th}>class</th><th style={th}>composition point (exact / rounded)</th><th style={th}>real-km weights within each season</th><th style={th}>real-km weights pooled over the observed months</th></tr></thead>
         <tbody>{classes.map(([k, n]) => (
           <tr key={k}><td style={td}>{n}</td><td style={td}>{f1(AY.exactPct[k])} / {AY.roundedPct[k]}</td><td style={td}>{dec ? f1(dec.S1a_kmWithinSeasonCalendarBetween[k]) : "—"}</td><td style={td}>{dec ? f1(dec.S1b_kmPooledAllSupportedMonths[k]) : "—"}</td></tr>))}</tbody>
-      </table>{V.kmWeights&&<div data-ay-kmsource="1" style={{fontSize:9,color:"#64748b"}}>Class shares: drives up to {V.kmWeights.classShareCutoff}. Km weights: OBD distance plus cloud movement outside the logs, export up to {V.kmWeights.kmWeightCutoff}.{(V.kmWeights.monthsInTwoYears||[]).length>0?" A month seen in two years is counted as one month.":""}</div>}
+      </table>{V.kmWeights&&<div data-ay-kmsource="1" style={{fontSize:9,color:"#64748b"}}>Class shares: drives up to {V.kmWeights.classShareCutoff}. Km weights: OBD distance plus cloud movement outside the logs, export up to {V.kmWeights.kmWeightCutoff}. OBD km after that date are not in the weights; class shares include them.{(V.kmWeights.monthsInTwoYears||[]).length>0?" A month seen in two years is counted as one month.":""}</div>}
       <div data-ay-s1="1" style={{ fontSize: 9, color: "#475569", lineHeight: 1.5, marginBottom: 8 }}>
         {dec && dec.reading}. Most of the gap is the calendar composition ({X.coldSupportNote}), not the distribution of km within a season. Real km are logged km plus cloud movement outside the logs, whose mix is not observed: giving it the month's logged mix is an assumption; if all of it were urban the pooled urban share would be {dec ? f1(dec.unloggedKmBoundOnS1b.allCity.city) : "—"} %, if all highway {dec ? f1(dec.unloggedKmBoundOnS1b.allHighway.city) : "—"} %.
       </div>

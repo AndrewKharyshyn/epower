@@ -105053,15 +105053,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T12:29:01.118733+00:00",
+   "generatedAt": "2026-12-31T12:54:01.380847+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M852: computed by tools/allyear_mix.py, allyear_exposure.py, allyear_stage0.py from the master; rolling: rerun after every ingestion",
-   "computedAt": "2026-12-31T12:29:01.118733+00:00",
-   "includedInReleaseAt": "2026-12-31T12:29:01.118733+00:00",
+   "computedAt": "2026-12-31T12:54:01.380847+00:00",
+   "includedInReleaseAt": "2026-12-31T12:54:01.380847+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -108767,26 +108767,26 @@
    "configHash": "47b499142f5b3664e9efdd64cb3dfc32",
    "fullConfigHash": null,
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T06:28:57.759318+00:00",
+   "generatedAt": "2026-12-31T12:32:21.104368+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116",
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run",
+    "rawIdentitySource": "ingest run 2026-12-31T11:06:53+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "fuel_recon_master.csv": "cadba9dfdc3154b7c4df0c22d7bd5dff"
+     "fuel_recon_master.csv": "5e8c2bb3a2a3ca63ffce4c8b16fd7e01"
     }
    },
    "computationStatus": "computed",
    "computationStatusNote": "M1004: generated from the payload. Recomputed on the 948-drive corpus: headline and cohort splits (refresh_gtr_headline: 716 drives); sensitivity (ingestion, 716 drives, 122 days); simultaneity (ingestion, 716 drives, 122 days); speedSplit (ingestion, 716 drives, 122 days); eligibilityAlignment current counts; gtrClosure recomputed on the live corpus (714 drives, 122 days); crossval carried at M280 (2026-09-17).",
-   "includedInReleaseAt": "2026-12-31T06:28:57.759318+00:00",
+   "includedInReleaseAt": "2026-12-31T12:32:21.104368+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-30T22:59:08+00:00",
+   "computedAt": "2026-12-31T11:06:53+00:00",
    "supersededCarryNote": "M293: headline re-aggregated at 446 from fuel_recon_master.csv (refresh_gtr_headline.py); per-second sub-analyses carried at prior basis (disclosed).",
    "carriedBlocks": [
     "crossval"
@@ -108795,10 +108795,10 @@
     "corpusHash": "9d43013775f03224b12ac0d00da2d116",
     "configSectionHashes": {},
     "inputFileMd5": {
-     "fuel_recon_master.csv": "cadba9dfdc3154b7c4df0c22d7bd5dff"
+     "fuel_recon_master.csv": "5e8c2bb3a2a3ca63ffce4c8b16fd7e01"
     },
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
-    "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run"
+    "rawIdentitySource": "ingest run 2026-12-31T11:06:53+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run"
    },
    "stampLineage": [
     {
@@ -108973,12 +108973,26 @@
      "supersededAtMilestone": "M999",
      "supersededAt": "2026-12-31T06:28:57.759318+00:00",
      "reason": "identity values changed (master, raw manifest, config section or input file)"
+    },
+    {
+     "identity": {
+      "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+      "configSectionHashes": {},
+      "inputFileMd5": {
+       "fuel_recon_master.csv": "cadba9dfdc3154b7c4df0c22d7bd5dff"
+      },
+      "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
+      "rawIdentitySource": "ingest run 2026-12-30T22:59:08+00:00: producer stages fuel_recon,refresh_gtr_headline,gtr_family_refresh,gtr_closure_refresh ran OK; raw_manifest.json corpusHash of this run"
+     },
+     "supersededAtMilestone": "M513",
+     "supersededAt": "2026-12-31T12:32:21.104368+00:00",
+     "reason": "identity values changed (master, raw manifest, config section or input file)"
     }
    ],
    "fullConfigHashNote": "whole-config hash retired for declared blocks (M513): the stamp names the md5 of each computational config section it reads (upstreamHashes.configSectionHashes); the previous value is kept in stampLineage",
    "dependencies": {
     "declaredIn": "tools/stamp_dependencies.json",
-    "milestone": "M999"
+    "milestone": "M513"
    }
   },
   "gradeClassShares": {
@@ -351622,7 +351636,7 @@
    {
     "block": "sensitivity",
     "basisMilestone": "M373",
-    "rerunMilestone": "ingestion",
+    "rerunMilestone": "M1004",
     "nDrives": 716,
     "nDays": 122,
     "rawBasis": "raw/ = sha256-verified originals (M366)",
@@ -351676,7 +351690,7 @@
    {
     "block": "simultaneity",
     "basisMilestone": "M373",
-    "rerunMilestone": "ingestion",
+    "rerunMilestone": "M1004",
     "nDrives": 716,
     "nDays": 122,
     "rawBasis": "raw/ = sha256-verified originals (M366)",
@@ -351708,7 +351722,7 @@
    {
     "block": "speedSplit",
     "basisMilestone": "M373",
-    "rerunMilestone": "ingestion",
+    "rerunMilestone": "M1004",
     "nDrives": 716,
     "nDays": 122,
     "rawBasis": "raw/ = sha256-verified originals (M366)",
@@ -363808,6 +363822,18 @@
    },
    "terminology": "perVariant holds the THINNED RUNS (f, phase), the key name follows the M879 leaves; the producer's 23 sensitivity variants are computed inside every run and enter the variantMin / variantMax leaves; alpha* is an implied closure parameter solved from the same data, not an estimate of a generator share; the stored block and its verdicts are neither confirmed nor revised",
    "displayStatus": "not displayed in this milestone (a later step after a rendered-text check)"
+  },
+  "notReconstructable": {
+   "files": [
+    "20260512_195020.csv",
+    "20260513_182950.csv",
+    "20260515_075207.csv",
+    "20260603_122008.csv",
+    "20260723_173055.csv"
+   ],
+   "n": 5,
+   "minCoverage": 0.9,
+   "rule": "fuel-rate column present, but less than 90 % of engine-on time has a fuel sample"
   }
  },
  "gradeClassShares": {

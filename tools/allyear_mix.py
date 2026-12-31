@@ -169,7 +169,7 @@ def ci(x):
     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
 
 
-# M1004 (spec analyses/M852_spec.md section 26): the month km weights come from the currently registered monthly cloud result, not from a frozen first snapshot.
+# M1004 (spec analyses/M852_spec.md section 27): the month km weights come from the currently registered monthly cloud result, not from a frozen first snapshot.
 CLOUD_MONTHLY = os.path.join(ROOT, *CR.get("monthlyDir", "analyses/M985_cloud_monthly").split("/"), "M776_cloud_monthly.json")
 CLOUD_MONTHLY_SHA256 = CR.get("monthlyPins", {}).get("M776_cloud_monthly.json", "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f")
 MASTER_CSV = os.path.join(ROOT, "drive_master.csv")
