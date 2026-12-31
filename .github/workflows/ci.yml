@@ -1,7 +1,7 @@
 name: ci
 # M368 (Actions-minutes budget): pull_request + manual dispatch only, one run per ref at a time (a newer push cancels the older run).
 # M562 (2026-11-02, repository public, minutes no longer critical): the former single job (about 25 min) is split into parallel jobs python-tests, js-tests and
-# release-check (M563: python-tests is a 3-shard matrix); the job named release-gate is a cheap aggregator that needs all three (the merge rule names it). Run it manually from the Actions tab when a
+# release-check (M563/M1001: python-tests is a 5-shard matrix, js-tests a 3-shard matrix); the job named release-gate is a cheap aggregator that needs all three (the merge rule names it). Run it manually from the Actions tab when a
 # branch has no PR yet (workflow_dispatch).
 on:
   pull_request:
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: {shard: [0, 1, 2]}
+      matrix: {shard: [0, 1, 2, 3, 4]}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -29,10 +29,10 @@ jobs:
       - name: Import integrity (files present, raw names/rows, master MD5)
         run: python tools/verify_import.py --quick --expect-master-md5 9d43013775f03224b12ac0d00da2d116
         env: {XT_RAW_DIR: raw}
-      - name: Unit tests (python, shard ${{ matrix.shard }} of 3)
+      - name: Unit tests (python, shard ${{ matrix.shard }} of 5)
         env: {SHARD: "${{ matrix.shard }}"}   # M904: the shard number is passed through env so the run script holds no expression (GitHub caps one expression at 21000 characters and the whole script counted as one)
         run: |
-          # M563: the list is split round-robin by line over 3 parallel shards; add a new test as one line in the list, nothing else to change.
+          # M563/M1001: the list is split into 5 parallel shards of about equal duration (tools/ci_shard.py, tools/ci_weights.json); add a new test as one line in the list, nothing else to change.
           cat > ci_python_tests.txt <<'LIST'
           python test_seasonal_adjust.py
           python test_seasonal.py
@@ -546,6 +546,7 @@ jobs:
           python tests/synthetic/test_encoding_guard.py
           python tests/synthetic/test_m999_wording.py
           python tests/synthetic/test_m1000_soc_speed_map.py
+          python tests/synthetic/test_m1001_ci_shard.py
           python tests/synthetic/test_eligibility.py
           python tests/synthetic/test_ambient_provenance.py
           python tests/synthetic/test_v6_prep_parity.py
@@ -564,11 +565,14 @@ jobs:
           python tests/synthetic/test_m993_window_use_episodes.py
           python tests/synthetic/test_m874_esm_clause.py
           LIST
-          awk -v i="$SHARD" 'NR % 3 == i' ci_python_tests.txt > ci_shard.txt
+          python tools/ci_shard.py ci_python_tests.txt "$SHARD" 5 > ci_shard.txt
           echo "shard $SHARD: $(wc -l < ci_shard.txt) of $(wc -l < ci_python_tests.txt) lines"
           while IFS= read -r cmd; do echo "+ $cmd"; eval "$cmd" || exit 1; done < ci_shard.txt
   js-tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2]}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -578,8 +582,11 @@ jobs:
         with: {node-version: "22", cache: npm}
       - run: pip install -r requirements.pinned.txt
       - run: npm ci --no-audit --no-fund
-      - name: Dashboard tests (jsdom)
+      - name: Dashboard tests (jsdom, shard ${{ matrix.shard }} of 3)
+        env: {SHARD: "${{ matrix.shard }}"}
         run: |
+          # M1001: one command per line; add a new test as one line in the list.
+          cat > ci_js_tests.txt <<'JSLIST'
           node test_crate_axes.js
           node test_gtr_gate.js
           node test_fuel_tab.js
@@ -663,6 +670,11 @@ jobs:
           node test_m856_compiled_display.js
           node test_m874_layout.js
           node test_m910_bms_soc_charts.js
+          JSLIST
+          node dump_tabs.js   # several view tests read tabtext/; each stream makes its own, so no test depends on another one having run
+          python tools/ci_shard.py ci_js_tests.txt "$SHARD" 3 > ci_shard.txt
+          echo "shard $SHARD: $(wc -l < ci_shard.txt) of $(wc -l < ci_js_tests.txt) lines"
+          while IFS= read -r cmd; do echo "+ $cmd"; eval "$cmd" < /dev/null || exit 1; done < ci_shard.txt
   release-check:
     runs-on: ubuntu-latest
     timeout-minutes: 30

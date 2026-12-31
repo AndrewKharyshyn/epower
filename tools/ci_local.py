@@ -26,9 +26,9 @@ def parse_ci(text):
     m = re.search(r"<<'LIST'\n(.*?)\n\s*LIST\n", text, re.S)
     if m:
         out["python"] = [ln.strip() for ln in m.group(1).split("\n") if ln.strip() and not ln.strip().startswith("#")]
-    m = re.search(r"- name: Dashboard tests \(jsdom\)\n\s*run: \|\n((?:\s+node [^\n]+\n)+)", text)
+    m = re.search(r"<<'JSLIST'\n(.*?)\n\s*JSLIST\n", text, re.S)
     if m:
-        out["js"] = [ln.strip() for ln in m.group(1).split("\n") if ln.strip()]
+        out["js"] = [ln.strip() for ln in m.group(1).split("\n") if ln.strip() and not ln.strip().startswith("#")]
     m = re.search(r"run: (python -m compileall [^\n]+)", text)
     out["compile"] = m.group(1).strip() if m else None
     m = re.search(r"run: (python tools/verify_import\.py[^\n]*--expect-master-md5 ([0-9a-f]{32})[^\n]*)", text)
