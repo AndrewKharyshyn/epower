@@ -4,6 +4,12 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1001 (2026-12-31): CI runs in more, balanced streams
+
+**Why.** Owner request: a run took 18-22 minutes. It lasted as long as its slowest job: the dashboard tests were one job, and the three Python shards were split by line number and uneven.
+
+**Change.** `tools/ci_shard.py` splits a test list into streams of about equal duration from the measured seconds in `tools/ci_weights.json` (longest first; list order kept inside a stream; a new test needs no weight). Python tests: 5 streams (was 3). Dashboard tests: 3 streams (was 1), now a `JSLIST` block that `tools/ci_local.py` reads. The release check and the aggregating `release-gate` job are unchanged; every listed test still runs exactly once (`tests/synthetic/test_m1001_ci_shard.py`). No pipeline, payload or dashboard change.
+
 ## M1000 (2026-12-31): Average net battery power by charge level and speed is shown (Charts tab)
 
 **Why.** Owner request 2026-12-31 ("Go with the charge-level × speed map"); the M224 block `socControlSurface` had never been displayed. Spec `analyses/M1000_spec.md` Rev 2 (Director: revise, adopted), written before computing (M224 values had been seen).

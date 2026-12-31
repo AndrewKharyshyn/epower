@@ -17,8 +17,10 @@ SAMPLE = """      - name: Import integrity
           awk ...
       - name: Dashboard tests (jsdom)
         run: |
+          cat > ci_js_tests.txt <<'JSLIST'
           node t1.js
           node t2.js
+          JSLIST
   release-check:
 """
 c = L.parse_ci(SAMPLE)
