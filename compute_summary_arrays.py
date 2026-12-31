@@ -16693,27 +16693,6 @@ def _short_trip_warmup(dm):
     }
 
 
-def _dated_batch_summary(dm, date_str):
-    """Item 12 (reusable for any single-date narrative point). Binds a dated
-    anecdote to whatever the corpus now holds for that date instead of
-    hand-typing specific files -- the Jun 20 batch grew from the originally
-    -described 2 drives to 8 without the paragraph noticing."""
-    sub = dm[dm['date'] == date_str]
-    if not len(sub):
-        return None
-    return {
-        'date': date_str,
-        'n': int(len(sub)),
-        'distLoKm': round(float(sub['distance_km'].min()), 1),
-        'distHiKm': round(float(sub['distance_km'].max()), 1),
-        'coolantLoC': round(float(sub['T_eng_coolant_max'].min()), 0),
-        'coolantHiC': round(float(sub['T_eng_coolant_max'].max()), 0),
-        'nCrossed80': int((sub['T_eng_coolant_max'] >= 80).sum()),
-        'speedLo': round(float(sub['speed_mean_moving'].min()), 1),
-        'speedHi': round(float(sub['speed_mean_moving'].max()), 1),
-    }
-
-
 def _energy_path(dm):
     """M63 (2026-07-29): measured HV-bus energy accounting for Section 4.
 
@@ -18277,7 +18256,6 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     arrays['energyPath'] = _energy_path(dm)
     # M62: standing reconciliation of the hand-typed session ledgers.
     arrays['sessionLedgerAudit'] = _session_ledger_audit(dm, session_cfg)
-    arrays['jun20Batch'] = _dated_batch_summary(dm, '2026-06-20')
     # M999: both integration rules' headline totals, from the unswitched master; absent in an r0 control build.
     _ef = _load_exposure_frame()
     if _ef.TR.rule_from_env() == _ef.TR.C1:
