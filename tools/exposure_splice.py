@@ -19,14 +19,14 @@ ALLOWED_TOP = ("cycleByType", "cycleCumulative", "cycleBySpeed", "cycleBySpeedMe
                "records", "ledgerCrossCheck")
 ALLOWED_LEAVES = ("/meta/gtcSum", "/meta/fceSum")
 MUST_CHANGE = ("cycleByType", "cycleCumulative", "cycleBySpeed", "metricConvention", "cRatePoints", "cRateRefLines", "cRateAxes", "ledgerCrossCheck") + ALLOWED_LEAVES
-LEGACY_BLOCKS = {"cycleLife": "threshold block (20,000-GTC scenario, verified:false)", "fadeModes": "threshold block (capacity fade scenario)", "seasonalLife": "threshold block (model extrapolation)",
-                 "officialDisclosureCorrelation": "threshold block (capacityFadeAnchor); chemistry comparison", "observedMix": "threshold block", "kLadderScenarios": "threshold block (reference threshold)",
-                 "dailyFingerprints": "k-means feature gtcMean of the legacy ML columns", "energyUncertaintyMC": "Monte Carlo draws are kWh / 2.1 (not rescalable to Ah)",
+# M1004 (capacity S2): the turnover scenario blocks moved to the rated basis; the 20,000-GTC figure stays an unscaled, unverified reference.
+TURNOVER_BLOCKS = ("cycleLife", "fadeModes", "seasonalLife", "officialDisclosureCorrelation", "observedMix", "kLadderScenarios")
+LEGACY_BLOCKS = {"dailyFingerprints": "k-means feature gtcMean of the legacy ML columns", "energyUncertaintyMC": "Monte Carlo draws are kWh / 2.1 (not rescalable to Ah)",
                  "crossVehicle": "both legs legacy until an e-4ORCE Ah sidecar exists", "interDriveCarryover": "legacy ML feature"}
 LABELS = {"rated": "rated capacity 5 Ah (Nissan Article-10), documentary; throughput integrated from logged current, estimated, offset-uncorrected; verified:false; drivetrain applicability not stated by the document",
           "legacy": "legacy 2.1 kWh reference (verified:false)",
           "scalesInversely": "scales inversely with the reference; physical throughput unchanged",
-          "thresholdScenario": "scenario 20,000 GTC (verified:false) on legacy basis; threshold reference undocumented; not a life estimate",
+          "thresholdScenario": "scenario 20,000 GTC (verified:false), an unscaled generic reference of undocumented basis; turnover counted on the rated 5 Ah reference; not a life estimate",
           "crate": "C-rate = current/5 A (rated); no longer pack-voltage dependent",
           "ledger": "session notes quote GTC, FCE and C-rates on the legacy 2.1 kWh basis (hand-curated, not rebased); rf_efc is reference-independent, so rf_efc vs FCE in these notes reflects the legacy reference only"}
 
@@ -113,6 +113,7 @@ def build_block(A, B, P, now=None):
     pops = populations()
     tags = {k: {"basis": "rated5Ah"} for k in ALLOWED_TOP}
     tags["meta.gtcSum"] = tags["meta.fceSum"] = {"basis": "rated5Ah"}
+    tags.update({k: {"basis": "rated5Ah"} for k in TURNOVER_BLOCKS})
     tags.update({k: {"basis": "legacy2p1kWh", "reason": r} for k, r in LEGACY_BLOCKS.items()})
     tags["sessionGroups / sessions (summary_config.json notes)"] = {"basis": "legacy2p1kWh", "reason": LABELS["ledger"]}
     tags["seasonal_drive_master.csv:gtc"] = {"basis": "rated5Ah", "reason": "the seasonal master carries the rated-basis gtc since M415; same column name as the legacy master column"}

@@ -1162,3 +1162,10 @@ RULES.append(Rule("M999-hold-shift", "regex", "M999 (Director): under the headli
                   rx=r"holding each sample instead of interpolating raises|hold variant shift is about|reproduces the master gross discharge and charge", scope=("dom", "jsx")))
 RULES.append(Rule("M999-route-mix-both-zero", "regex", "M999 (Director): when both intervals include zero neither version establishes a direction",
                   rx=r"both intervals include zero the direction depends on route mix", scope=("dom",)))
+
+# M1004 (capacity S2, spec analyses/M1004_spec.md): turnover scenario views are on the rated 5 Ah reference. The old wording is the rule.
+RULES.append(Rule('M1004-legacy-scenario', "phrase", 'M1004: turnover scenario views count on the rated reference', phrase='legacy 2.1 kWh basis; scenario, not comparable'))
+RULES.append(Rule('M1004-stay-legacy', "phrase", 'M1004: turnover scenario views count on the rated reference', phrase='stay on the legacy basis'))
+RULES.append(Rule('M1004-crate-legacy', "phrase", 'M1004: the seasonal C-rate is current / 5 Ah', phrase='legacy basis: pack-voltage dependent'))
+RULES.append(Rule('M1004-brackets', "phrase", 'M1004 (Director): no yes/no against the unscaled 20,000 figure', phrase='scenario threshold: yes'))
+RULES.append(Rule('M1004-band', "phrase", 'M1004 (Director): no band-includes reading', phrase="a band that includes the study's assumed"))

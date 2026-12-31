@@ -12375,30 +12375,30 @@
   "carAgeNow": 2.3901,
   "odometer": 50146,
   "intensityGtcPerKm": {
-   "urban": 0.136,
-   "mixed": 0.088,
-   "mixed_highway": 0.0714,
-   "highway": 0.0503
+   "urban": 0.1576,
+   "mixed": 0.1018,
+   "mixed_highway": 0.0825,
+   "highway": 0.0581
   },
-  "highwayBlendedIntensity": 0.0624,
+  "highwayBlendedIntensity": 0.072,
   "cycleAtOdo": {
-   "city": 5969,
-   "mixed": 5055,
-   "highway": 4252,
-   "blend": 5078
+   "city": 6914,
+   "mixed": 5850,
+   "highway": 4918,
+   "blend": 5876
   },
   "projections": [
    {
     "label": "City-heavy",
     "color": "#ef4444",
-    "rate": 2498,
-    "accumulated": 5969,
-    "warmFloorRate": 2498,
-    "warmFloorAccumulated": 5969,
+    "rate": 2893,
+    "accumulated": 6914,
+    "warmFloorRate": 2893,
+    "warmFloorAccumulated": 6914,
     "yearsRemain": null,
     "yearsTotal": null,
     "governs": "cycle",
-    "gtcPerKm": 0.11904,
+    "gtcPerKm": 0.13788,
     "mix": {
      "city": 70.0,
      "mixed": 20.0,
@@ -12412,14 +12412,14 @@
    {
     "label": "Selected blend",
     "color": "#60a5fa",
-    "rate": 2125,
-    "accumulated": 5078,
-    "warmFloorRate": 1980,
-    "warmFloorAccumulated": 4734,
+    "rate": 2459,
+    "accumulated": 5876,
+    "warmFloorRate": 2292,
+    "warmFloorAccumulated": 5478,
     "yearsRemain": null,
     "yearsTotal": null,
     "governs": "cycle",
-    "gtcPerKm": 0.10127,
+    "gtcPerKm": 0.11719,
     "mix": {
      "city": 40.0,
      "mixed": 10.0,
@@ -12430,28 +12430,28 @@
     "climaticStress": true,
     "primary": true,
     "rateBand": {
-     "lo": 2067,
-     "mid": 2125,
-     "hi": 2211
+     "lo": 2392,
+     "mid": 2459,
+     "hi": 2559
     },
     "accumulatedBand": {
-     "lo": 4940,
-     "mid": 5078,
-     "hi": 5285
+     "lo": 5717,
+     "mid": 5876,
+     "hi": 6116
     },
     "yearsBand": null
    },
    {
     "label": "Mixed use",
     "color": "#eab308",
-    "rate": 2115,
-    "accumulated": 5055,
-    "warmFloorRate": 2115,
-    "warmFloorAccumulated": 5055,
+    "rate": 2448,
+    "accumulated": 5850,
+    "warmFloorRate": 2448,
+    "warmFloorAccumulated": 5850,
     "yearsRemain": null,
     "yearsTotal": null,
     "governs": "cycle",
-    "gtcPerKm": 0.10081,
+    "gtcPerKm": 0.11667,
     "mix": {
      "city": 40.0,
      "mixed": 35.0,
@@ -12465,14 +12465,14 @@
    {
     "label": "Highway-heavy",
     "color": "#22c55e",
-    "rate": 1779,
-    "accumulated": 4252,
-    "warmFloorRate": 1779,
-    "warmFloorAccumulated": 4252,
+    "rate": 2057,
+    "accumulated": 4918,
+    "warmFloorRate": 2057,
+    "warmFloorAccumulated": 4918,
     "yearsRemain": null,
     "yearsTotal": null,
     "governs": "cycle",
-    "gtcPerKm": 0.0848,
+    "gtcPerKm": 0.09807,
     "mix": {
      "city": 20.0,
      "mixed": 30.0,
@@ -12486,14 +12486,14 @@
    {
     "label": "Observed logged mix",
     "color": "#a78bfa",
-    "rate": 1866,
-    "accumulated": 4461,
-    "warmFloorRate": 1866,
-    "warmFloorAccumulated": 4461,
+    "rate": 2159,
+    "accumulated": 5161,
+    "warmFloorRate": 2159,
+    "warmFloorAccumulated": 5161,
     "yearsRemain": null,
     "yearsTotal": null,
     "governs": "cycle",
-    "gtcPerKm": 0.08896,
+    "gtcPerKm": 0.10291,
     "mix": {
      "city": 33.5,
      "mixed": 7.5,
@@ -16207,9 +16207,9 @@
   "carAgeNow": 2.3901,
   "odometer": 50146,
   "intensityGtcPerKm": {
-   "city": 0.136,
-   "mixed": 0.088,
-   "highway": 0.0624
+   "city": 0.1576,
+   "mixed": 0.1018,
+   "highway": 0.072
   },
   "thermalRiseC": {
    "city": 11.7,
@@ -16221,10 +16221,10 @@
    "highway": 38.9
   },
   "cRateObserved": {
-   "dischargePeakMedC": 15.0,
-   "dischargePeakP95C": 29.4,
-   "chargePeakMedC": 16.1,
-   "capAhBasis": 5.83
+   "dischargePeakMedC": 17.5,
+   "dischargePeakP95C": 34.3,
+   "chargePeakMedC": 18.8,
+   "capAhBasis": 5.0
   },
   "monthly": [
    {
@@ -16243,9 +16243,9 @@
      "hi": 1.291
     },
     "cyclesPerKm": {
-     "lo": 0.1047,
-     "mid": 0.11158,
-     "hi": 0.12188
+     "lo": 0.12116,
+     "mid": 0.12911,
+     "hi": 0.14104
     },
     "platingShare": 0.67,
     "calendarFactor": 0.131
@@ -16266,9 +16266,9 @@
      "hi": 1.278
     },
     "cyclesPerKm": {
-     "lo": 0.10425,
-     "mid": 0.11082,
-     "hi": 0.12068
+     "lo": 0.12064,
+     "mid": 0.12824,
+     "hi": 0.13964
     },
     "platingShare": 0.67,
     "calendarFactor": 0.14
@@ -16289,11 +16289,11 @@
      "hi": 1.211
     },
     "cyclesPerKm": {
-     "lo": 0.10187,
-     "mid": 0.10686,
-     "hi": 0.11433
+     "lo": 0.11788,
+     "mid": 0.12365,
+     "hi": 0.1323
     },
-    "platingShare": 0.576,
+    "platingShare": 0.577,
     "calendarFactor": 0.194
    },
    {
@@ -16312,9 +16312,9 @@
      "hi": 1.091
     },
     "cyclesPerKm": {
-     "lo": 0.09762,
-     "mid": 0.09978,
-     "hi": 0.10301
+     "lo": 0.11297,
+     "mid": 0.11546,
+     "hi": 0.11919
     },
     "platingShare": 0.0,
     "calendarFactor": 0.339
@@ -16335,9 +16335,9 @@
      "hi": 1.0
     },
     "cyclesPerKm": {
-     "lo": 0.07968,
-     "mid": 0.07968,
-     "hi": 0.07968
+     "lo": 0.09212,
+     "mid": 0.09212,
+     "hi": 0.09212
     },
     "platingShare": 0.0,
     "calendarFactor": 0.527
@@ -16358,9 +16358,9 @@
      "hi": 1.0
     },
     "cyclesPerKm": {
-     "lo": 0.07968,
-     "mid": 0.07968,
-     "hi": 0.07968
+     "lo": 0.09212,
+     "mid": 0.09212,
+     "hi": 0.09212
     },
     "platingShare": 0.0,
     "calendarFactor": 0.694
@@ -16381,9 +16381,9 @@
      "hi": 1.0
     },
     "cyclesPerKm": {
-     "lo": 0.07968,
-     "mid": 0.07968,
-     "hi": 0.07968
+     "lo": 0.09212,
+     "mid": 0.09212,
+     "hi": 0.09212
     },
     "platingShare": 0.0,
     "calendarFactor": 0.783
@@ -16404,9 +16404,9 @@
      "hi": 1.0
     },
     "cyclesPerKm": {
-     "lo": 0.07968,
-     "mid": 0.07968,
-     "hi": 0.07968
+     "lo": 0.09212,
+     "mid": 0.09212,
+     "hi": 0.09212
     },
     "platingShare": 0.0,
     "calendarFactor": 0.742
@@ -16427,9 +16427,9 @@
      "hi": 1.0
     },
     "cyclesPerKm": {
-     "lo": 0.07968,
-     "mid": 0.07968,
-     "hi": 0.07968
+     "lo": 0.09212,
+     "mid": 0.09212,
+     "hi": 0.09212
     },
     "platingShare": 0.0,
     "calendarFactor": 0.513
@@ -16450,9 +16450,9 @@
      "hi": 1.091
     },
     "cyclesPerKm": {
-     "lo": 0.09762,
-     "mid": 0.09978,
-     "hi": 0.10301
+     "lo": 0.11297,
+     "mid": 0.11546,
+     "hi": 0.11919
     },
     "platingShare": 0.0,
     "calendarFactor": 0.339
@@ -16473,9 +16473,9 @@
      "hi": 1.181
     },
     "cyclesPerKm": {
-     "lo": 0.1008,
-     "mid": 0.10506,
-     "hi": 0.11146
+     "lo": 0.11664,
+     "mid": 0.12158,
+     "hi": 0.12898
     },
     "platingShare": 0.0,
     "calendarFactor": 0.224
@@ -16496,40 +16496,40 @@
      "hi": 1.254
     },
     "cyclesPerKm": {
-     "lo": 0.1034,
-     "mid": 0.10941,
-     "hi": 0.11841
+     "lo": 0.11965,
+     "mid": 0.1266,
+     "hi": 0.13702
     },
     "platingShare": 0.67,
     "calendarFactor": 0.157
    }
   ],
   "annualCyclesPerKm": {
-   "lo": 0.09239,
-   "mid": 0.09514,
-   "hi": 0.09926
+   "lo": 0.10688,
+   "mid": 0.11006,
+   "hi": 0.11483
   },
   "rate": {
-   "lo": 1938,
-   "mid": 1996,
-   "hi": 2083
+   "lo": 2242,
+   "mid": 2309,
+   "hi": 2409
   },
   "accumulated": {
-   "lo": 4633,
-   "mid": 4771,
-   "hi": 4978
+   "lo": 5359,
+   "mid": 5519,
+   "hi": 5758
   },
   "yearsTotal": null,
   "platingCycleShare": 0.249,
   "platingSensitivity": [
    {
     "damageWeight": 1.5,
-    "effRate": 2244,
+    "effRate": 2596,
     "yearsTotal": null
    },
    {
     "damageWeight": 2.5,
-    "effRate": 2741,
+    "effRate": 3171,
     "yearsTotal": null
    }
   ],
@@ -16542,22 +16542,22 @@
     "highway": 50.0
    },
    "annualCyclesPerKm": {
-    "lo": 0.09852,
-    "mid": 0.10127,
-    "hi": 0.1054
+    "lo": 0.11401,
+    "mid": 0.11719,
+    "hi": 0.12196
    },
    "rate": {
-    "lo": 2067,
-    "mid": 2125,
-    "hi": 2211
+    "lo": 2392,
+    "mid": 2459,
+    "hi": 2559
    },
    "accumulated": {
-    "lo": 4940,
-    "mid": 5078,
-    "hi": 5285
+    "lo": 5717,
+    "mid": 5876,
+    "hi": 6116
    },
    "yearsTotal": null,
-   "warmFloorGtcPerKm": 0.0944,
+   "warmFloorGtcPerKm": 0.10923,
    "basis": "constant all-season selectedConstantMix carried through the M28 seasonal throughput model -> carries climatic stress; measured:false (inherits the seasonal assumption load). Equals the cold/working-season endpoint, so it is the conservative (upper) member of the Selected/All-year pair, not their annual average."
   },
   "observedConstant": {
@@ -16567,22 +16567,22 @@
     "highway": 59.0
    },
    "annualCyclesPerKm": {
-    "lo": 0.09284,
-    "mid": 0.09544,
-    "hi": 0.09932
+    "lo": 0.10741,
+    "mid": 0.11041,
+    "hi": 0.1149
    },
    "rate": {
-    "lo": 1948,
-    "mid": 2002,
-    "hi": 2084
+    "lo": 2253,
+    "mid": 2316,
+    "hi": 2411
    },
    "accumulated": {
-    "lo": 4656,
-    "mid": 4786,
-    "hi": 4981
+    "lo": 5386,
+    "mid": 5536,
+    "hi": 5762
    },
    "yearsTotal": null,
-   "warmFloorGtcPerKm": 0.08896,
+   "warmFloorGtcPerKm": 0.10291,
    "basis": "constant all-season OBSERVED logged distance mix carried through the M28 seasonal throughput model -> carries climatic stress; measured:false (the workload input is measured, but the seasonal throughput multiplier and monthly mix-shift are still M28 assumptions, same as selectedConstant). Equals the cold/working-season endpoint, not an annual average."
   },
   "hotTail": {
@@ -16714,22 +16714,22 @@
    "selected": {
     "tempThresholdC": 35.0,
     "hotCycleShare": 0.15,
-    "afWeightedRate": 2543,
+    "afWeightedRate": 2942,
     "afWeightedYearsTotal": null,
     "flatSensitivity": [
      {
       "damageWeight": 1.5,
-      "rate": 2284,
+      "rate": 2643,
       "yearsTotal": null
      },
      {
       "damageWeight": 2.0,
-      "rate": 2444,
+      "rate": 2827,
       "yearsTotal": null
      },
      {
       "damageWeight": 2.5,
-      "rate": 2603,
+      "rate": 3011,
       "yearsTotal": null
      }
     ]
@@ -16737,22 +16737,22 @@
    "allYear": {
     "tempThresholdC": 35.0,
     "hotCycleShare": 0.214,
-    "afWeightedRate": 2563,
+    "afWeightedRate": 2964,
     "afWeightedYearsTotal": null,
     "flatSensitivity": [
      {
       "damageWeight": 1.5,
-      "rate": 2210,
+      "rate": 2556,
       "yearsTotal": null
      },
      {
       "damageWeight": 2.0,
-      "rate": 2424,
+      "rate": 2803,
       "yearsTotal": null
      },
      {
       "damageWeight": 2.5,
-      "rate": 2638,
+      "rate": 3050,
       "yearsTotal": null
      }
     ]
@@ -16760,22 +16760,22 @@
    "observed": {
     "tempThresholdC": 35.0,
     "hotCycleShare": 0.178,
-    "afWeightedRate": 2476,
+    "afWeightedRate": 2864,
     "afWeightedYearsTotal": null,
     "flatSensitivity": [
      {
       "damageWeight": 1.5,
-      "rate": 2181,
+      "rate": 2522,
       "yearsTotal": null
      },
      {
       "damageWeight": 2.0,
-      "rate": 2359,
+      "rate": 2728,
       "yearsTotal": null
      },
      {
       "damageWeight": 2.5,
-      "rate": 2537,
+      "rate": 2934,
       "yearsTotal": null
      }
     ]
@@ -17795,7 +17795,7 @@
    "mechanism": "usable-capacity (Ah) loss",
    "evidenceStatus": "MODELED ONLY - no observable of usable capacity or state of health in this corpus; an apparent capacity of the logged SoC scale is estimated separately",
    "observable": null,
-   "whyNoObservable": "cap_ah_est = CAP_KWH / V_pack_median is an algebraic restatement of the assumed 2.1 kWh nameplate, not a measurement, and carries zero capacity-fade information. A real measurement needs a coulomb count between two relaxed-OCV anchors spanning most of the pack window; the buffer never leaves its observed SoC range in normal use, so passive OBD logging cannot produce one. A BMS that rescales its own SoC as the pack ages would additionally mask fade from any SoC-referenced proxy.",
+   "whyNoObservable": "The capacity reference is a fixed documentary 5 Ah figure (the legacy 2.1 kWh divided by the median pack voltage is only a voltage proxy): neither is a measurement, and neither carries capacity-fade information. A real measurement needs a coulomb count between two relaxed-OCV anchors spanning most of the pack window; the buffer never leaves its observed SoC range in normal use, so passive OBD logging cannot produce one. A BMS that rescales its own SoC as the pack ages would additionally mask fade from any SoC-referenced proxy.",
    "projectedBy": "cumulative gross capacity turnover (GTC) vs an unverified generic threshold",
    "thresholdGtc": 20000,
    "thresholdVerified": false,
@@ -17812,9 +17812,9 @@
      "color": "#a78bfa",
      "primary": false,
      "basis": "observed logged distance mix",
-     "rateGtcYr": 1866,
-     "accumulatedGtc": 4461,
-     "gtcPerKm": 0.08896,
+     "rateGtcYr": 2159,
+     "accumulatedGtc": 5161,
+     "gtcPerKm": 0.10291,
      "measured": true,
      "climaticStress": false,
      "crossingYr": null
@@ -17824,9 +17824,9 @@
      "color": "#ef4444",
      "primary": false,
      "basis": "hand-selected forward-usage assumption",
-     "rateGtcYr": 2498,
-     "accumulatedGtc": 5969,
-     "gtcPerKm": 0.11904,
+     "rateGtcYr": 2893,
+     "accumulatedGtc": 6914,
+     "gtcPerKm": 0.13788,
      "measured": false,
      "climaticStress": false,
      "crossingYr": null
@@ -17836,9 +17836,9 @@
      "color": "#eab308",
      "primary": false,
      "basis": "hand-selected forward-usage assumption",
-     "rateGtcYr": 2115,
-     "accumulatedGtc": 5055,
-     "gtcPerKm": 0.10081,
+     "rateGtcYr": 2448,
+     "accumulatedGtc": 5850,
+     "gtcPerKm": 0.11667,
      "measured": false,
      "climaticStress": false,
      "crossingYr": null
@@ -17848,9 +17848,9 @@
      "color": "#22c55e",
      "primary": false,
      "basis": "hand-selected forward-usage assumption",
-     "rateGtcYr": 1779,
-     "accumulatedGtc": 4252,
-     "gtcPerKm": 0.0848,
+     "rateGtcYr": 2057,
+     "accumulatedGtc": 4918,
+     "gtcPerKm": 0.09807,
      "measured": false,
      "climaticStress": false,
      "crossingYr": null
@@ -17860,9 +17860,9 @@
      "color": "#60a5fa",
      "primary": true,
      "basis": "constant all-season mix, climatic-stress (M28 seasonal throughput model)",
-     "rateGtcYr": 2125,
-     "accumulatedGtc": 5078,
-     "gtcPerKm": 0.10127,
+     "rateGtcYr": 2459,
+     "accumulatedGtc": 5876,
+     "gtcPerKm": 0.11719,
      "measured": false,
      "climaticStress": true,
      "crossingYr": null
@@ -17872,8 +17872,8 @@
      "color": "#ec4899",
      "primary": false,
      "basis": "seasonal re-weighting of the same estimated per-class intensities over Kyiv climate normals; the cold tail below the lowest logged pack-probe reading is modelled, not observed",
-     "rateGtcYr": 1996,
-     "accumulatedGtc": 4771,
+     "rateGtcYr": 2309,
+     "accumulatedGtc": 5519,
      "gtcPerKm": null,
      "measured": false,
      "crossingYr": null
@@ -18899,47 +18899,47 @@
    "rows": [
     {
      "label": "Highway-heavy",
-     "gtcPerKm": 0.0848,
-     "gtcAtOfficialLife": 16112,
+     "gtcPerKm": 0.09807,
+     "gtcAtOfficialLife": 18633,
      "measured": false,
      "primary": false
     },
     {
      "label": "Observed logged mix",
-     "gtcPerKm": 0.08896,
-     "gtcAtOfficialLife": 16902,
+     "gtcPerKm": 0.10291,
+     "gtcAtOfficialLife": 19553,
      "measured": true,
      "primary": false
     },
     {
      "label": "Mixed use",
-     "gtcPerKm": 0.10081,
-     "gtcAtOfficialLife": 19154,
+     "gtcPerKm": 0.11667,
+     "gtcAtOfficialLife": 22167,
      "measured": false,
      "primary": false
     },
     {
      "label": "Selected blend",
-     "gtcPerKm": 0.10127,
-     "gtcAtOfficialLife": 19241,
+     "gtcPerKm": 0.11719,
+     "gtcAtOfficialLife": 22266,
      "measured": false,
      "primary": true
     },
     {
      "label": "City-heavy",
-     "gtcPerKm": 0.11904,
-     "gtcAtOfficialLife": 22618,
+     "gtcPerKm": 0.13788,
+     "gtcAtOfficialLife": 26197,
      "measured": false,
      "primary": false
     }
    ],
-   "rangeLowGtc": 16112,
-   "rangeHighGtc": 22618,
+   "rangeLowGtc": 18633,
+   "rangeHighGtc": 26197,
    "scenarioThresholdGtc": 20000,
    "bracketsThreshold": true,
    "officialLifeKm": 190000,
    "officialCapacityFadePct": 34.0,
-   "note": "Nissan's 190,000 km / 34.0% maximum capacity fade (stated for 14 years or that mileage) maps, via this study's estimated gtcPerKm (from logged current; assumed capacity) per usage mix, onto 16,112–22,618 GTC -- a band that includes the study's assumed 20,000 GTC capacity-fade threshold. This is an arithmetic scenario with no evidentiary weight: this study's own estimated gtcPerKm (from logged current; assumed capacity basis) multiplied by the sheet's 190,000 km. The band lies near the assumed threshold only because both rest on this study's own intensities and assumed capacity; it neither calibrates nor verifies the threshold (still verified:false), and the sheet gives the 34% as a maximum decrease after 14 years or 190,000 km of normal customer use in the European market, which may vary with driving style, charging behaviour and environmental factors, not as a defined GTC endpoint."
+   "note": "Nissan's 190,000 km / 34.0% maximum capacity fade (stated for 14 years or that mileage) maps, via this study's estimated gtcPerKm (from logged current; assumed capacity) per usage mix, onto 18,633–26,197 GTC, set beside the historical unverified 20,000 GTC reference. This is an arithmetic scenario with no evidentiary weight: this study's own estimated gtcPerKm (from logged current; assumed capacity basis) multiplied by the sheet's 190,000 km. The band neither calibrates nor verifies that reference (verified:false), and the sheet gives the 34% as a maximum decrease after 14 years or 190,000 km of normal customer use in the European market, which may vary with driving style, charging behaviour and environmental factors, not as a defined GTC endpoint."
   },
   "usageRate": {
    "odometerKm": 50146,
@@ -18992,7 +18992,7 @@
     "official": "34.0% @ 190,000 km",
     "ours": "no observable in this corpus (fadeModes.capacity: MODELED ONLY)",
     "verdict": "scenario_only",
-    "note": "Nissan's 190,000 km / 34.0% maximum capacity fade (stated for 14 years or that mileage) maps, via this study's estimated gtcPerKm (from logged current; assumed capacity) per usage mix, onto 16,112–22,618 GTC -- a band that includes the study's assumed 20,000 GTC capacity-fade threshold. This is an arithmetic scenario with no evidentiary weight: this study's own estimated gtcPerKm (from logged current; assumed capacity basis) multiplied by the sheet's 190,000 km. The band lies near the assumed threshold only because both rest on this study's own intensities and assumed capacity; it neither calibrates nor verifies the threshold (still verified:false), and the sheet gives the 34% as a maximum decrease after 14 years or 190,000 km of normal customer use in the European market, which may vary with driving style, charging behaviour and environmental factors, not as a defined GTC endpoint."
+    "note": "Nissan's 190,000 km / 34.0% maximum capacity fade (stated for 14 years or that mileage) maps, via this study's estimated gtcPerKm (from logged current; assumed capacity) per usage mix, onto 18,633–26,197 GTC, set beside the historical unverified 20,000 GTC reference. This is an arithmetic scenario with no evidentiary weight: this study's own estimated gtcPerKm (from logged current; assumed capacity basis) multiplied by the sheet's 190,000 km. The band neither calibrates nor verifies that reference (verified:false), and the sheet gives the 34% as a maximum decrease after 14 years or 190,000 km of normal customer use in the European market, which may vary with driving style, charging behaviour and environmental factors, not as a defined GTC endpoint."
    },
    {
     "parameter": "Expected life-time",
@@ -19124,7 +19124,7 @@
   "corpus": {
    "nDrives": 944,
    "rfEfcSum": 578.695,
-   "fceSum": 572.653,
+   "fceSum": 662.474,
    "rfDamageK2Sum": 59.8162
   },
   "rungs": [
@@ -101065,13 +101065,13 @@
    "mixed": 10.0,
    "highway": 50.0
   },
-  "observedGtcPerKm": 0.08896,
-  "selectedGtcPerKm": 0.0944,
+  "observedGtcPerKm": 0.10291,
+  "selectedGtcPerKm": 0.10923,
   "intensityInflationPct": 6.1,
   "typedKm": 12874.7,
   "n": 943,
-  "observedRateGtcYr": 1866,
-  "selectedRateGtcYr": 1980,
+  "observedRateGtcYr": 2159,
+  "selectedRateGtcYr": 2292,
   "observedCrossingYr": null,
   "selectedCrossingYr": null,
   "note": "M85: the selected 40/10/50 (city/mixed/highway) blend is a hand-chosen forward-usage scenario, now highway-dominant to match the observed duty cycle (59.0% highway). It remains somewhat more city-weighted than the logged mix, so it still raises modeled GTC intensity, but far less than the superseded 55/30/15 city-dominant blend did. These gtc/km figures compare the MIX effect only (warm-floor intensities); the Selected row shown in cycleLife additionally carries climatic stress. Crossing years use the unverified SCENARIO_THRESHOLD_GTC and are scenario analysis, not an end-of-life estimate."
@@ -102473,7 +102473,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T14:37:48.543503+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -102481,13 +102481,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "includedInReleaseAt": "2026-12-31T14:37:48.543503+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T14:37:48.543503+00:00",
+   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
   },
   "cellHealthTrend": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -102786,7 +102787,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T14:37:48.543503+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -102794,13 +102795,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "includedInReleaseAt": "2026-12-31T14:37:48.543503+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T14:37:48.543503+00:00",
+   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
   },
   "powerFade": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -102830,7 +102832,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T14:37:48.543503+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -102838,13 +102840,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "includedInReleaseAt": "2026-12-31T14:37:48.543503+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T14:37:48.543503+00:00",
+   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
   },
   "officialDisclosureCorrelation": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -102852,7 +102855,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T14:37:48.543503+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -102860,13 +102863,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "includedInReleaseAt": "2026-12-31T14:37:48.543503+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T14:37:48.543503+00:00",
+   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
   },
   "dodSocLevelSensitivity": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -102896,7 +102900,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T14:37:48.543503+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -102904,13 +102908,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "includedInReleaseAt": "2026-12-31T14:37:48.543503+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T14:37:48.543503+00:00",
+   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
   },
   "rfDodHistogram": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -104787,7 +104792,7 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T10:27:33.790479+00:00",
+   "generatedAt": "2026-12-31T14:37:48.543503+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "rawManifestCorpusHash": "a089f279e98cc5b249675952a03e4ee8471b4b01c9f9ffb7022bf4013862118e",
@@ -104795,13 +104800,14 @@
     "rawCacheSchemaVersion": 7
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-29T10:27:33.790479+00:00",
+   "includedInReleaseAt": "2026-12-31T14:37:48.543503+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-29T10:27:33.790479+00:00"
+   "computedAt": "2026-12-31T14:37:48.543503+00:00",
+   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
   },
   "offsetUncertainty": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -108525,20 +108531,20 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T03:14:13.638056+00:00",
+   "generatedAt": "2026-12-31T14:37:39.471962+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M423: refreshed by tools/exposure_basis_refresh.py (legacy-basis disclosure values recomputed from the master with the released builders; rated side = this payload); exposure basis tags, populations, factor",
-   "includedInReleaseAt": "2026-12-31T03:14:13.638056+00:00",
+   "includedInReleaseAt": "2026-12-31T14:37:39.471962+00:00",
+   "computedAt": "2026-12-31T14:37:39.471962+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
-   },
-   "computedAt": "2026-12-31T03:14:13.638056+00:00"
+   }
   },
   "exposureScenarios": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -254419,7 +254425,7 @@
    "rated": "rated capacity 5 Ah (Nissan Article-10), documentary; throughput integrated from logged current, estimated, offset-uncorrected; verified:false; drivetrain applicability not stated by the document",
    "legacy": "legacy 2.1 kWh reference (verified:false)",
    "scalesInversely": "scales inversely with the reference; physical throughput unchanged",
-   "thresholdScenario": "scenario 20,000 GTC (verified:false) on legacy basis; threshold reference undocumented; not a life estimate",
+   "thresholdScenario": "scenario 20,000 GTC (verified:false), an unscaled generic reference of undocumented basis; turnover counted on the rated 5 Ah reference; not a life estimate",
    "crate": "C-rate = current/5 A (rated); no longer pack-voltage dependent",
    "ledger": "session notes quote GTC, FCE and C-rates on the legacy 2.1 kWh basis (hand-curated, not rebased); rf_efc is reference-independent, so rf_efc vs FCE in these notes reflects the legacy reference only"
   },
@@ -254470,28 +254476,22 @@
     "basis": "rated5Ah"
    },
    "cycleLife": {
-    "basis": "legacy2p1kWh",
-    "reason": "threshold block (20,000-GTC scenario, verified:false)"
+    "basis": "rated5Ah"
    },
    "fadeModes": {
-    "basis": "legacy2p1kWh",
-    "reason": "threshold block (capacity fade scenario)"
+    "basis": "rated5Ah"
    },
    "seasonalLife": {
-    "basis": "legacy2p1kWh",
-    "reason": "threshold block (model extrapolation)"
+    "basis": "rated5Ah"
    },
    "officialDisclosureCorrelation": {
-    "basis": "legacy2p1kWh",
-    "reason": "threshold block (capacityFadeAnchor); chemistry comparison"
+    "basis": "rated5Ah"
    },
    "observedMix": {
-    "basis": "legacy2p1kWh",
-    "reason": "threshold block"
+    "basis": "rated5Ah"
    },
    "kLadderScenarios": {
-    "basis": "legacy2p1kWh",
-    "reason": "threshold block (reference threshold)"
+    "basis": "rated5Ah"
    },
    "dailyFingerprints": {
     "basis": "legacy2p1kWh",

@@ -1330,7 +1330,7 @@ def category_A(dm, odometer_km=None, hs_load=None):
     out['records'] = _records(dm, hs_load)
 
     # ---- cycle projections + calendar life scalars ----
-    out['cycleLife'] = _cycle_projection(_pin_legacy(dm), _pin_legacy(clean), age_yr, odo)   # M415: threshold block stays on the legacy basis
+    out['cycleLife'] = _cycle_projection(dm, clean, age_yr, odo)   # M1004 (capacity S2): turnover on the rated basis; 20,000 GTC stays an unscaled verified:false reference
 
     # ---- cellHealthTrend (M19/M23-M25, v6): generated so the Cell-Health
     #      robustness prose binds to it instead of hard-typing slope/CI/n
@@ -3112,9 +3112,9 @@ def _fade_modes(dm, cyc, seasonal, power_fade):
                                'an apparent capacity of the logged SoC scale is estimated separately'),
             'observable': None,
             'whyNoObservable': (
-                'cap_ah_est = CAP_KWH / V_pack_median is an algebraic '
-                'restatement of the assumed 2.1 kWh nameplate, not a '
-                'measurement, and carries zero capacity-fade information. A '
+                'The capacity reference is a fixed documentary 5 Ah figure (the legacy 2.1 kWh '
+                'divided by the median pack voltage is only a voltage proxy): neither is a '
+                'measurement, and neither carries capacity-fade information. A '
                 'real measurement needs a coulomb count between two relaxed-'
                 'OCV anchors spanning most of the pack window; the buffer '
                 'never leaves its observed SoC range in normal use, so passive OBD '
@@ -3389,11 +3389,8 @@ def _official_disclosure_correlation(dm, cfg, cyc, fade_modes, power_fade):
                      f"maximum capacity fade (stated for 14 years or that mileage) maps, via this study's "
                      f"estimated gtcPerKm (from logged current; assumed capacity) per usage mix, onto {lo:,}"
                      f"\u2013{hi:,} GTC" +
-                     (f" -- a band that includes the study's assumed "
-                      f"{thr:,} GTC capacity-fade threshold" if brackets else
-                      f", compared against the study's assumed {thr:,} GTC "
-                      f"threshold") +
-                     '. This is an arithmetic scenario with no evidentiary weight: this study\'s own estimated gtcPerKm (from logged current; assumed capacity basis) multiplied by the sheet\'s 190,000 km. The band lies near the assumed threshold only because both rest on this study\'s own intensities and assumed capacity; it neither calibrates nor verifies the threshold (still verified:false), and the sheet gives the 34% as a maximum decrease after 14 years or 190,000 km of normal customer use in the European market, which may vary with driving style, charging behaviour and environmental factors, not as a defined GTC endpoint.')}
+                     f", set beside the historical unverified {thr:,} GTC reference" +
+                     '. This is an arithmetic scenario with no evidentiary weight: this study\'s own estimated gtcPerKm (from logged current; assumed capacity basis) multiplied by the sheet\'s 190,000 km. The band neither calibrates nor verifies that reference (verified:false), and the sheet gives the 34% as a maximum decrease after 14 years or 190,000 km of normal customer use in the European market, which may vary with driving style, charging behaviour and environmental factors, not as a defined GTC endpoint.')}
 
     # ---- 5. usage rate -> which limit governs ----------------------------
     odo = cyc.get('odometer')
@@ -3426,7 +3423,7 @@ def _official_disclosure_correlation(dm, cfg, cyc, fade_modes, power_fade):
              'not_comparable',
              'The sheet defines rated capacity as energy divided by the nominal battery voltage. This study adopted 5.0 Ah as its exposure reference (owner decision D-01) and estimates no capacity, '
              'so nothing is compared. The legacy 2.1 kWh reference divided by the median pack voltage ' +
-             (f"is {round(float(clean['cap_ah_est'].median()),2)} Ah" if 'cap_ah_est' in clean.columns else 'gives a different Ah value') +
+             (f"is {round(float(_pin_legacy(clean)['cap_ah_est'].median()),2)} Ah" if 'cap_ah_est' in clean.columns else 'gives a different Ah value') +
              ', an algebraic restatement of that assumption and not an independent capacity estimate (see fadeModes.capacity).'),
         _row('Power', f"{power['officialKw']} kW @ {power['officialConditionSoc']}% SoC",
              f"{power['measuredPeakKw']} kW peak ({power['measuredPeakDrive']})",
@@ -18297,7 +18294,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
         # introduced a ~1e-5 warmFloorGtcPerKm mismatch against cycleLife's
         # own gtcPerKm for the same row -- worse than the tiny duplication
         # risk of two independently-written, identically-specified blocks.)
-        arrays['seasonalLife'] = _seasonal_projection(_pin_legacy(dm), odometer_km,
+        arrays['seasonalLife'] = _seasonal_projection(dm, odometer_km,
                                                       seasonal_cfg)
         # M85 (2026-08-05): overlay climatic stress onto the Selected blend row
         # of cycleLife. The archetype/observed rows stay warm-floor & measured;
@@ -18342,7 +18339,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     # M61: fade-mode separation + 2-D scenario x threshold sensitivity matrix
     # (supersedes the five single-threshold crossing labels on the chart).
     # Master-derived only -- no raw pass, safe under arrays-only regeneration.
-    arrays['fadeModes'] = _fade_modes(_pin_legacy(dm), arrays.get('cycleLife', {}),
+    arrays['fadeModes'] = _fade_modes(dm, arrays.get('cycleLife', {}),
                                       arrays.get('seasonalLife'),
                                       arrays['powerFade'])
     # M79 (2026-07-31): official Article-10 disclosure cross-check. Master +
@@ -18350,7 +18347,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     # session_cfg) -- no raw pass, safe under arrays-only regeneration, and
     # None (hidden section) if the config block hasn't been added yet.
     arrays['officialDisclosureCorrelation'] = _official_disclosure_correlation(
-        _pin_legacy(dm), session_cfg, arrays.get('cycleLife', {}), arrays['fadeModes'],
+        dm, session_cfg, arrays.get('cycleLife', {}), arrays['fadeModes'],
         arrays['powerFade'])
     # M91 (2026-08-06): SoC-level (window placement) sensitivity overlay on
     # rf_damage_k2, cross-checked against Wikner (Chalmers, 2017). Master +
@@ -18367,7 +18364,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     # only -- never folds into rf_damage_k2 or any GTC/FCE crossing.
     arrays['kLadderScenarios'] = (
         _k_ladder_scenarios(
-            _pin_legacy(dm), raw_loader, frame_loader,
+            dm, raw_loader, frame_loader,
             (arrays.get('fadeModes') or {}).get('capacity'),
             (arrays.get('seasonalLife') or {}).get('calendarLifeYrShaded'),
             (session_cfg or {}).get('kExponentLadder'))
@@ -19044,7 +19041,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     arrays['degradationTrends'] = degradation_trends.build(dm)
     _ann = (arrays.get('cycleLife') or {}).get('annualKm')
     _thr = (arrays.get('cycleLife') or {}).get('scenarioThresholdGtc', 20000)
-    arrays['observedMix'] = _audit_observed_mix(_pin_legacy(dm), annual_km=_ann,
+    arrays['observedMix'] = _audit_observed_mix(dm, annual_km=_ann,
                                                 threshold_gtc=_thr)
     arrays['offsetUncertainty'] = _audit_offset_uncertainty(dm)
     arrays['contaminationSensitivity'] = _audit_contamination_sensitivity(_pin_r0(dm))   # M999: ML audit stays on the released rule

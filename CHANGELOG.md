@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1004 (2026-12-31): Capacity stage S2: turnover counts on the rated 5.0 Ah reference
+
+**Why.** Owner 2026-12-26 (one capacity figure) and 2026-12-31 (stage S2 only, after a Director check): the turnover scenario views still counted on the assumed 2.1 kWh.
+
+**Change.** cycleLife, seasonalLife, fadeModes, officialDisclosureCorrelation, observedMix and kLadderScenarios use the rated basis: counts and rates are about 1.157 times higher, a reference effect and not more wear. The 20,000 figure stays unscaled and unverified; the yes/no and "band includes" readings against it are removed; no years output. The seasonal C-rate is current / 5 Ah. The dashboard says two bases remain (energy figures and the all-year model). No Monte Carlo interval exists on the rated turnover basis.
+
+**Gates.** Spec analyses/M1004_spec.md (Director go-with-changes; Rev 3 adds 13 leaves AFTER the build was seen, Director ruling). Control build A and build B on the same master: 164 leaves spliced, 0 outside the list, published equal to A at each (tools/m1004_splice.py). Order change from analyses/M978_spec.md (S2 before the winter ingestion and scoring) recorded here; freeze-pinned files and summary_config.json unchanged. No article use without the owner's sign-off.
+
 ## M1003 (2026-12-31): M998 independent audit, work package 1: cloud guards, month texts, driven days, resistance verdict
 
 **Rationale.** Independent audit of M998 (assessment in docs/m998_audit_plan.md): fix the items that need no new analysis, and apply the owner decision of 2026-12-31 that an OBD log is always a real drive.
