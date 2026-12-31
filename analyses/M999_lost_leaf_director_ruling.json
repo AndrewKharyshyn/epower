@@ -1,0 +1,21 @@
+{
+ "source": "research-director agent hand-back, recorded by the main session (not an owner approval)",
+ "decision": "accept",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "leaves": [
+  "_artifactStamps/restartTemperature/reissuedFrom",
+  "_artifactStamps/restartTemperature/reissueNote",
+  "_artifactStamps/urbanContrastBalance/reissuedFrom",
+  "_artifactStamps/urbanContrastBalance/reissueNote",
+  "_artifactStamps/urbanContrastBlocks/reissuedFrom",
+  "_artifactStamps/urbanContrastBlocks/reissueNote",
+  "generatorFeasibility/list/4/flags/3",
+  "generatorFeasibility/list/5/flags/2",
+  "generatorFeasibility/list/5/flags/3",
+  "generatorFeasibility/list/8/flags/2"
+ ],
+ "rationale": {
+  "stampNotes": "The three blocks were recomputed in the M999 run and carry freshly issued computed stamps, so the earlier re-issue annotations no longer describe them; the corpus hash is unchanged, so stamp_hash_changed cannot fire.",
+  "generatorFeasibilityFlags": "The list is ordered by absolute gap; under C1 the gaps and order change, so positions 4, 5 and 8 hold other drives with fewer flags. An index shift, not a loss of a drive's flags."
+ }
+}
