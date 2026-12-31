@@ -14,9 +14,11 @@ import compute_summary_arrays as C
 from engine_on_rule import ONSET_RPM      # M845: the one engine-on threshold (rpm > 400)
 import drive_raw_cache as drc
 import fuel_analytics as fa
+import regime_reader as RR
 
 ARR = os.path.join(ROOT, "summary_arrays.json")
 OUT = os.path.join(ROOT, "analyses", "M343_check.json")
+SUPPORT_FAILS = ("observedOn", "noFreshSample", "beforeLog")
 BANDS = ["<40C", "40-60C", ">=60C", "unknown"]
 MOTORED_LOAD = 12.0          # M82 motored proxy: calculated engine load < 12% (stated recall/contamination in compute_summary_arrays)
 
@@ -74,6 +76,36 @@ def flicker(hz, s_idx):
     return n_short, int(((r >= 380) & (r <= 420)).sum())
 
 
+def raw_rpm(df):
+    """-> (seconds since epoch, rpm) of the raw rpm samples only (no forward fill): the sample age of the supported-off rule comes from these."""
+    d = df.rename(columns={k: v for k, v in C.RAW_MAP.items() if k in df.columns})
+    v = pd.to_numeric(d["eng_rpm"], errors="coerce")
+    t = pd.Series(np.asarray(_ft(d["time"], mixed=True)), index=d.index)
+    m = v.ge(0) & t.notna()
+    ts = t[m].to_numpy("datetime64[ns]").astype("int64") / 1e9
+    o = np.argsort(ts, kind="stable")
+    return ts[o], v[m].to_numpy(float)[o]
+
+
+def support_class(ts, rv, grid_s, j, window, thr=ONSET_RPM, max_age=2.0):
+    """M1005 S3: is the engine-off interval before the onset at grid row j supported? Each of the `window` grid seconds before it needs a raw sample at most max_age
+    seconds old, all <= thr. -> 'supported' | 'beforeLog' | 'observedOn' | 'noFreshSample' (first failing reason in that order)."""
+    if j - window < 0:
+        return "beforeLog"
+    stale = False
+    for k in range(1, window + 1):
+        s = grid_s[j - k]
+        hi = np.searchsorted(ts, s + 1.0, side="left")          # samples up to the end of this grid second
+        lo = np.searchsorted(ts, s, side="left")
+        if np.any(rv[lo:hi] > thr):
+            return "observedOn"
+        if hi == 0 or s - ts[hi - 1] > max_age:
+            stale = True
+        elif rv[hi - 1] > thr:
+            return "observedOn"
+    return "noFreshSample" if stale else "supported"
+
+
 def band(v):
     return "unknown" if not np.isfinite(v) else ("<40C" if v < 40 else ("40-60C" if v < 60 else ">=60C"))
 
@@ -121,13 +153,17 @@ def main():
             known["classN"][cls] = known["classN"].get(cls, 0) + 1
             if (rel is None) != (mine is None) or (rel is not None and rel != mine):
                 known["mismatches"].append({"file": fn, "released": rel, "mine": mine})
+        ts_, rv_ = raw_rpm(df)
+        grid_s = hz.index.to_numpy("datetime64[ns]").astype("int64") / 1e9
+        sc = {w: [support_class(ts_, rv_, grid_s, int(j), w) for j in s_idx] for w in (3, 5)}
         tc = hz["T_coolant"].values if "T_coolant" in hz.columns else np.full(len(hz), np.nan)
         load = hz["eng_load_calc"].values if "eng_load_calc" in hz.columns else np.full(len(hz), np.nan)
         bnd = [band(float(tc[j])) for j in s_idx]
         mot = [bool(np.isfinite(np.nanmean(load[j:j + 3])) and np.nanmean(load[j:j + 3]) < MOTORED_LOAD) if np.isfinite(load[j:j + 3]).any() else False for j in s_idx]
         rows.append({"file": fn, "day": str(fn)[:10] if "-" in str(fn)[:5] else f"{str(fn)[:4]}-{str(fn)[4:6]}-{str(fn)[6:8]}", "km": float(km) if km else 0.0, "cls": cls or "unknown",
                      "cohort": coh.get(fn, "unknown"), "n": n, "n300": int(len(s3)), "contained400": contained, "flickerOnsets": fl_n, "rpm380to420S": fl_d, "first": 1 if n else 0, "restarts": max(n - 1, 0), "leftCensored": bool(lc), "canonClean": bool(not bad.iloc[i]),
-                     "motoredFlag": int(sum(mot)), **{f"b_{b}": int(sum(1 for x in bnd if x == b)) for b in BANDS}})
+                     "motoredFlag": int(sum(mot)), "cadence": RR.regime_of(r.get("I_sample_period_s")) or "unknown",
+                     "sup3": sc[3].count("supported"), "sup5": sc[5].count("supported"), **{f"f3_{k}": sc[3].count(k) for k in SUPPORT_FAILS}, **{f"b_{b}": int(sum(1 for x in bnd if x == b)) for b in BANDS}})
     d = pd.DataFrame(rows)
     d["day"] = d["day"].str.replace(r"^(\d{4})-(\d{2})-(\d{2}).*$", r"\1-\2-\3", regex=True)
     res = {"milestone": "M343", "mode": mode, "nDrivesProcessed": int(len(d)), "knownAnswer": {"nCompared": known["nCompared"], "nMismatches": len(known["mismatches"]), "mismatchExamples": known["mismatches"][:5],
@@ -155,6 +191,18 @@ def main():
         out["coldBelowSupport"] = {"nDrives": int(len(below)), "nStarts": int(below.n.sum()), "km": round(float(below.km.sum()), 1), "note": "below minimum support: not estimated, in the All view only"}
         return out
     res["primary"] = block(prim)
+    def supported(sub, col):
+        return est(sub.assign(n=sub[col])) if len(sub) else None
+    tot = max(int(prim.n.sum()), 1)
+    res["supportedOff"] = {"name": "onsets with a supported off interval", "windowS": 3, "maxSampleAgeS": 2,
+                           "definition": "each of the 3 grid seconds before the onset has a raw rpm sample at most 2 s old, all at or below 400 rev/min; the detector, the km and the released rate are unchanged",
+                           "primary": {k: v for k, v in block(prim.assign(n=prim.sup3)).items() if k != "coldBelowSupport"},
+                           "nOnsets": int(prim.n.sum()), "nSupported": int(prim.sup3.sum()), "shareSupported": round(float(prim.sup3.sum()) / tot, 4),
+                           "failShares": {k: round(float(prim[f"f3_{k}"].sum()) / tot, 4) for k in SUPPORT_FAILS},
+                           "byCadence": {c: {"supported": supported(prim[prim.cadence == c], "sup3"), "released": supported(prim[prim.cadence == c], "n"),
+                                             "failShares": {k: round(float(prim[prim.cadence == c][f"f3_{k}"].sum()) / max(int(prim[prim.cadence == c].n.sum()), 1), 4) for k in SUPPORT_FAILS}}
+                                         for c in ("fast", "slow")},
+                           "window5s": {"all": supported(prim, "sup5"), "shareSupported": round(float(prim.sup5.sum()) / tot, 4)}}
     res["byClass"] = {c: est(prim[prim.cls == c]) for c in ("urban", "mixed", "mixed_highway", "highway") if (prim.cls == c).any()}
     def comp(sub, name):
         x = sub.assign(first_s=sub["first"].astype(float), rest_s=sub["restarts"].astype(float))
@@ -225,7 +273,7 @@ def main():
     block_out = {"_provenance": "GENERATED by tools/engine_start_rate.py (M343). Do not hand-edit.", "schemaVersion": 1,
                  "basis": "RPM onsets from the released detector on the pipeline frame cache (raw/ = sha256-verified originals (M366)); not M299-reproducible; RPM onsets are not current-direction reversals and not fuel-on starts",
                  "inputs": {"driveMasterMd5": hashlib.md5(open("drive_master.csv", "rb").read()).hexdigest()}, "method": "ratio of sums, day-clustered percentile bootstrap (seed 42, 4000 draws); interval only with >= 7 distinct days (5-6 low-cluster, < 5 points only)",
-                 "detector": res["detector"], "primary": res["primary"], "byClass": res["byClass"], "decomposition": res["decomposition"], "byCoolantBand": res["byCoolantBand"], "flags": res["flags"],
+                 "detector": res["detector"], "primary": res["primary"], "byClass": res["byClass"], "decomposition": res["decomposition"], "supportedOff": res["supportedOff"], "byCoolantBand": res["byCoolantBand"], "flags": res["flags"],
                  "sensitivity": res["sensitivity"], "onsetSensitivity300": res["onsetSensitivity300"], "fileGapContext": res["fileGapContext"], "knownAnswer": res["knownAnswer"], "publishedEngineStartsByType": res["publishedEngineStartsByType"],
                  "limits": ["a trip is one master file: restarts across a file boundary are first starts", "ffill(limit=15) is applied twice (raw columns and the 1 s grid) and can bridge gaps of ~15-30 s, merging runs", "the 1 s mean can cross the 400 rpm threshold", "rpm > 400 also counts generator-motored spin-ups: named RPM onsets, not fuel-on starts",
                             "coolant band is the start context at onset, not a cold-start or thermal-penalty claim", "F10.r1 stays partly open: cold thermal starts and fuel-on starts are not separated"]}

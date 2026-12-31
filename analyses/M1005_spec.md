@@ -43,3 +43,8 @@ An item that fails its accept test or its blind audit is left out with the reaso
 
 ## Ingestion
 S1, S3, S4 and S5 are produced by scripts registered as ingestion stages so they refresh with new drives; S2 binds to existing keys.
+
+## Deviations (recorded after the result, Director decision)
+- S1: the premise that the cadence strata are contiguous date blocks is false (they overlap); the page says so.
+- S1: the reading rule is met for discharge minus low current, but the slow-stratum interval includes zero; the page prints both strata.
+- S3: warm, shoulder and cold companion rates are in the payload and are not printed in the text.
