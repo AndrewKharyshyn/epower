@@ -27,14 +27,16 @@ def cohort_meta(sdm, min_n):
         extra = {"observed": int(len(ob)), "eligibleForCohortView": int(len(d)), "inferenceAvailable": bool(len(d) >= min_n),
                  "nDaysObserved": int(ob["date"].nunique())}
         if len(d) == 0:
-            out[c] = {"n": 0, "km": 0, "dateFrom": None, "dateTo": None, "routeMix": {}}
+            out[c] = {"n": 0, "km": 0, "dateFrom": None, "dateTo": None, "routeMix": {}, "routeMixKm": {}}
             sup = int((sdm["thermal_regime"] == f"{c}_insufficient").sum()) if c != "all" else 0
             if sup:                                   # M310 minimum-support rule: disclose, never silently drop
                 out[c].update(nObserved=sup, suppressed="below_min_support")
             out[c].update(extra)
             continue
         mix = (d["drive_type"].fillna("unknown").value_counts(normalize=True) * 100).round().astype(int).to_dict()
-        out[c] = {"n": int(len(d)), "km": round(float(d["distance_km"].sum()), 2), "dateFrom": str(d["date"].min()),
+        km = d.groupby(d["drive_type"].fillna("unknown"))["distance_km"].sum()
+        mix_km = (km / km.sum() * 100).round().astype(int).to_dict() if km.sum() > 0 else {}      # M998 audit: share of distance beside share of drives
+        out[c] = {"n": int(len(d)), "km": round(float(d["distance_km"].sum()), 2), "routeMixKm": mix_km, "dateFrom": str(d["date"].min()),
                   "dateTo": str(d["date"].max()), "routeMix": mix, **extra}
     return out
 

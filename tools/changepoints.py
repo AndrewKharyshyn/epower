@@ -372,7 +372,7 @@ def build(root=ROOT, master_path=None, nboot=NBOOT, seed=SEED):
         rec["sensitivities"] = sensitivities(sid, frames[sid], rec, nboot, seed)
         block["series"][sid] = rec
     block["reading"] = [
-        "A location is a statistical break in a per-drive summary, not a cause; season, route mix, load, logger configuration and the software update move together (one vehicle, one May-to-November window).",
+        "A location is a statistical break in a per-drive summary, not a cause; season, route mix, load, logger configuration and the software update move together (one vehicle, one study window).",
         "Location intervals are conditional on the selected K and approximate; slow drift versus step is not identifiable here (linear-trend BIC is shown beside).",
         "X3 is cap_ah_est = 2.1 kWh / median pack voltage in the master (corrected labelling, M678): a voltage proxy and not a capacity, so its breaks are shifts in the median pack voltage (SOC-level driven); X1 and X4 are estimated / model-derived. X5 is a logger quantity.",
         "poorlyLocalised, within7dShare, the +-7 d leg of weaklySupported and the reference comparison all come from the same uncalibrated draws and are lower bounds on location uncertainty.",

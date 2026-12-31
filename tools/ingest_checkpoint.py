@@ -282,6 +282,7 @@ class Checkpoints:
             head = "nogit"
         import run_fingerprint as RF
         return {"raw listing": json.dumps(listing), "XT_* variables": json.dumps(xt), "python version": "%d.%d" % sys.version_info[:2], "platform": platform.system(),
+                "cloud inputs": json.dumps(RF.cloud_inputs_identity(self.root)),       # M998 audit (issue 04): the content of the export archives (or of the store), not only its path
                 "tool versions": json.dumps(RF._versions(), sort_keys=True, default=str), "git blobs of summary_arrays/summary_config/drive_master at HEAD": head}
 
     # ------------------------------------------------------------------ code hash

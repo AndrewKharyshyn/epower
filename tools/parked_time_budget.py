@@ -311,10 +311,18 @@ def accounting(d, gaps, tauP):
             "absDifferenceH": abs(dur + asg + un + ov - end), "v1Passed": bool(abs(dur + asg + un + ov - end) < 1e-6)}
 
 
+def month_span(start, end):
+    """'May to December 2026' from the two window ends (M998 audit: the span was typed and went stale)."""
+    a, b = pd.Timestamp(start), pd.Timestamp(end)
+    if a.year != b.year:
+        return "%s %d to %s %d" % (a.strftime("%B"), a.year, b.strftime("%B"), b.year)
+    return "%s to %s %d" % (a.strftime("%B"), b.strftime("%B"), b.year)
+
+
 def assemble(d, gaps, q3, ev_bins, train_mask, nperm=NPERM):
     ent, gate, why = tau_axis(q3)
     prim = next((e for e in ent if e[0] == "primary"), None)
-    block = {"label": "modelled time at pack temperature including parked hours (modelled; estimated, never measured; one May-to-November window)", "spec": SPEC, "status": "exploratory"}
+    block = {"label": "modelled time at pack temperature including parked hours (modelled; estimated, never measured; one window)", "spec": SPEC, "status": "exploratory"}
     acc = accounting(d, gaps, prim[1] if prim else None)
     window = acc["windowHours"]
     cells = run_grid(gaps, ent)
@@ -330,6 +338,8 @@ def assemble(d, gaps, q3, ev_bins, train_mask, nperm=NPERM):
                        "unassignedByReason": {r: sum(1 for x in gaps if x["reason"] == r) for r in sorted({x["reason"] for x in gaps if x["reason"]})},
                        "nGapsAfterExcludedDrive": sum(1 for x in gaps if x["status"] == "assigned" and x["afterExcluded"]), "nGapsNextDriveUnlogged": sum(1 for x in gaps if x["status"] == "assigned" and x["unlogged"])}
     block["accounting"] = acc
+    span = month_span(block["window"]["startUtc"], block["window"]["endUtc"])
+    block["label"] = "modelled time at pack temperature including parked hours (modelled; estimated, never measured; one window, %s)" % span
     if prim:
         tauP = prim[1]
         sup = band_support(gaps, tauP)
@@ -462,7 +472,7 @@ def main(argv):
     block["reading"] = ["parked hours are MODELLED from the cool-down relaxation (seasonal quantity Q3) and the driver-recorded ambient at the two bounding drives; they are not measured and are checked only against the held-out pack temperature at the next key-on",
                         "the uncertainty is the stated grid of assumptions (min and max with their cells), not a confidence interval; a statement such as 'below 10 deg C for x hours' is allowed only with its bracket",
                         "the ambient is read at drive times (daytime) and the dashboard sensor heat-soaks at key-on, so the ambient reference is likely biased warm against the 24 h mean and the cold parked hours are likely understated",
-                        "an hours-by-temperature budget of one May-to-November window; not lifetime exposure, not annualised, not an ageing estimate",
+                        "an hours-by-temperature budget of one window, %s; not lifetime exposure, not annualised, not an ageing estimate" % month_span(block["window"]["startUtc"], block["window"]["endUtc"]),
                         "no charging occurs while parked; the cold and hot parked hours use the same temperature thresholds as the S1 and S2 screens of the exposure block",
                         "the block does not feed or compare with the Arrhenius index (Q4) or the monthly temperature table"]
     nb = [k for k, v in block["B4"].get("byClass", {}).items() if v.get("modelBeatsBetterReference") is False]
