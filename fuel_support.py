@@ -1,6 +1,8 @@
 """M1004 A8 (spec analyses/M1004_spec.md): may the generator reconstruction be formed for a drive? Coverage = engine-on time (rpm > 400, from the RPM channel alone,
 sample spacing capped at recon_engine.DT_CAP) that has a fuel-rate sample within the covered window. Below MIN_COVERAGE the generation is not reconstructable:
 missing, never zero. Nothing is filled or imputed; the whole drive is left out of generator figures."""
+import importlib.util
+import os
 from functools import lru_cache
 
 import numpy as np
@@ -8,8 +10,12 @@ import pandas as pd
 
 import recon_engine as RE
 
+_sp = importlib.util.spec_from_file_location("engine_on_rule", os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "engine_on_rule.py"))
+_ON = importlib.util.module_from_spec(_sp)
+_sp.loader.exec_module(_ON)
+
 MIN_COVERAGE = 0.9
-ENGINE_ON_RPM = 400.0
+ENGINE_ON_RPM = _ON.THRESHOLD_RPM      # the one engine-on threshold (tools/engine_on_rule.py, strict >)
 
 
 def coverage_from_series(t_rpm, rpm, t_flow, window_s=RE.DT_CAP, dt_cap=RE.DT_CAP):

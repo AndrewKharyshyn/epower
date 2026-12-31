@@ -19757,12 +19757,15 @@ def _acceptance_tests(master_path='drive_master.csv', config_path=None):
 # M1004 (M998 audit): report-only timing of each analysis. Off unless XT_TIMINGS is set; it wraps the module's private analysis functions and prints their
 # wall time at exit. No result, order or cache key changes.
 import os
+import atexit as _atexit
+import functools as _ftm
+import sys as _systm
+import time as _tm
+_TIMINGS = {}
 if os.environ.get('XT_TIMINGS'):
-    import atexit as _atexit, functools as _ft, sys as _systm, time as _tm
-    _TIMINGS = {}
 
     def _timed(fn):
-        @_ft.wraps(fn)
+        @_ftm.wraps(fn)
         def run(*a, **k):
             t0 = _tm.perf_counter()
             try:

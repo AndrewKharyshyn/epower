@@ -33,7 +33,7 @@ def below(th, key="coverage"):
 
 
 primary = below(FS.MIN_COVERAGE)
-out = {"spec": "analyses/M1004_spec.md", "rule": "coverage = engine-on (rpm > 400) time with a fuel sample within %s s; eligible at >= %s" % (FS.RE.DT_CAP, FS.MIN_COVERAGE),
+out = {"spec": "analyses/M1004_spec.md", "rule": "coverage = engine-on time (tools/engine_on_rule.py, above %g rev/min) with a fuel sample within %s s; eligible at >= %s" % (FS.ENGINE_ON_RPM, FS.RE.DT_CAP, FS.MIN_COVERAGE),
        "nDrivesWithColumn": len(rows), "nDaysWithColumn": len({r["date"] for r in rows}), "nEngineRan": sum(r["coverage"] is not None for r in rows),
        "byCadence": {k: {"nDrives": sum(r["cadence"] == k for r in rows), "nBelow": sum(r["cadence"] == k and r["file"] in primary for r in rows)} for k in sorted({r["cadence"] for r in rows})},
        "excluded": [r for r in rows if r["file"] in primary], "nDaysExcluded": len({r["date"] for r in rows if r["file"] in primary}),

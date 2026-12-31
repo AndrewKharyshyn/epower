@@ -1,10 +1,10 @@
 {
  "populations": {
-  "EgenZeroTotal": 71,
-  "P0": 716,
-  "P1": 636,
+  "EgenZeroTotal": 69,
+  "P0": 714,
+  "P1": 634,
   "PE": 634,
-  "Z": 2,
+  "Z": 0,
   "D0": 80,
   "P1other": 0
  },
@@ -35,13 +35,13 @@
    "gapPerKm": 0.187
   },
   "Z": {
-   "n": 2,
-   "nOutside": 2,
-   "nOutsideBeyondResolution": 2,
+   "n": 0,
+   "nOutside": 0,
+   "nOutsideBeyondResolution": 0,
    "nAtResolution": 0,
-   "nAbove10Wh": 2,
-   "nAbove50Wh": 2,
-   "sumAbsGapKWh": 0.411
+   "nAbove10Wh": 0,
+   "nAbove50Wh": 0,
+   "sumAbsGapKWh": 0.0
   },
   "D0": {
    "n": 80,
@@ -53,13 +53,13 @@
    "sumAbsGapKWh": 0.3467
   },
   "P0": {
-   "n": 716,
-   "nOutside": 88,
-   "nOutsideBeyondResolution": 88,
+   "n": 714,
+   "nOutside": 86,
+   "nOutsideBeyondResolution": 86,
    "nAtResolution": 0,
-   "nAbove10Wh": 33,
-   "nAbove50Wh": 12,
-   "sumAbsGapKWh": 1.8926
+   "nAbove10Wh": 31,
+   "nAbove50Wh": 10,
+   "sumAbsGapKWh": 1.4816
   }
  },
  "periods": {
@@ -326,33 +326,33 @@
    "paux_0_nonphysical_bound",
    "drive-type strata are not variants"
   ],
-  "nPerVariantMin": 37,
-  "nPerVariantMax": 165,
+  "nPerVariantMin": 35,
+  "nPerVariantMax": 163,
   "perVariantCounts": {
-   "baseline": 77,
-   "bsfc_x0.94": 93,
-   "bsfc_x1.09": 55,
-   "eta_gen_0.93": 72,
-   "eta_gen_0.97": 83,
-   "eta_pe_0.96": 72,
-   "eta_pe_0.99": 79,
-   "paux_0.2": 37,
-   "paux_1.2": 165,
-   "anchor_off": 65,
-   "lag_-5s": 105,
-   "lag_-2s": 70,
-   "lag_+2s": 67,
-   "lag_+5s": 56,
-   "offset_-1A": 81,
-   "offset_+1A": 72,
-   "lag_-5s_anchor_off": 107,
-   "lag_+5s_anchor_off": 47,
-   "offset_-1A_anchor_off": 65,
-   "offset_+1A_anchor_off": 56,
-   "corner_high_G": 63,
-   "corner_low_G": 104
+   "baseline": 75,
+   "bsfc_x0.94": 91,
+   "bsfc_x1.09": 53,
+   "eta_gen_0.93": 70,
+   "eta_gen_0.97": 81,
+   "eta_pe_0.96": 70,
+   "eta_pe_0.99": 77,
+   "paux_0.2": 35,
+   "paux_1.2": 163,
+   "anchor_off": 63,
+   "lag_-5s": 103,
+   "lag_-2s": 68,
+   "lag_+2s": 65,
+   "lag_+5s": 54,
+   "offset_-1A": 79,
+   "offset_+1A": 70,
+   "lag_-5s_anchor_off": 105,
+   "lag_+5s_anchor_off": 45,
+   "offset_-1A_anchor_off": 63,
+   "offset_+1A_anchor_off": 54,
+   "corner_high_G": 61,
+   "corner_low_G": 102
   },
-  "nInfeasibleInEveryPhysicalVariant": 23,
+  "nInfeasibleInEveryPhysicalVariant": 21,
   "nInEveryVariantAndInPE": 21,
   "nBaselineButFeasibleSomewhere": 54,
   "nBaselineButFeasibleSomewhereInPE": 54,
@@ -377,64 +377,20 @@
    "2026-12-16_07-50-46.csv",
    "2026-12-17_08-27-31.csv",
    "2026-12-18_08-09-58.csv",
-   "2026-12-24_14-21-44.csv",
-   "20260515_075207.csv",
-   "20260603_122008.csv"
+   "2026-12-24_14-21-44.csv"
   ]
  },
  "envelope": {
   "label": "secondary and crude: the corpus-level axes understate the per-drive (cold) uncertainty and g2t is coupled to E_gen; g2t and eng_only held fixed",
   "scaleRange": [
    0.9174,
-   1.0643
+   1.0642
   ],
   "nOutsideBaselinePE": 75,
   "nStillOutsideUnderEnvelope": 0,
   "notDisplayed": "kept in the payload only (Director M928): each drive picks its own scale, so it is a lenient test and not a robustness test; it disagrees with the coupled variants (the drives outside in every physical variant)"
  },
  "list": [
-  {
-   "file": "20260603_122008.csv",
-   "date": "2026-06-03",
-   "km": 2.3,
-   "durationMin": 9.0,
-   "driveType": "urban",
-   "cohort": "shoulder",
-   "class": "Z",
-   "E_gen_Wh": 0.0,
-   "g2t_Wh": 0.0,
-   "engOnly_Wh": 233.0,
-   "dual_Wh": 194.9,
-   "gapWh": 233.0,
-   "whPerMin": 25.88,
-   "flags": [
-    "class Z (no generated energy)",
-    "M931 Q",
-    "start coolant below 40 C",
-    "SoC change of 10 points or more"
-   ]
-  },
-  {
-   "file": "20260515_075207.csv",
-   "date": "2026-05-15",
-   "km": 1.5,
-   "durationMin": 10.9,
-   "driveType": "urban",
-   "cohort": "shoulder",
-   "class": "Z",
-   "E_gen_Wh": 0.0,
-   "g2t_Wh": 0.0,
-   "engOnly_Wh": 178.0,
-   "dual_Wh": 90.7,
-   "gapWh": 178.0,
-   "whPerMin": 16.39,
-   "flags": [
-    "class Z (no generated energy)",
-    "M931 Q",
-    "trip under 2 km",
-    "high stationary share"
-   ]
-  },
   {
    "file": "2026-11-02_14-42-15.csv",
    "date": "2026-11-02",
@@ -641,50 +597,50 @@
  ],
  "listNonZ": 10,
  "flagShareAbove10Wh": {
-  "n": 33,
+  "n": 31,
   "shares": {
-   "class Z (no generated energy)": 0.0606,
-   "start coolant below 40 C": 0.697,
-   "trip under 2 km": 0.3939,
-   "high stationary share": 0.7273,
-   "SoC change of 10 points or more": 0.3636,
-   "no ambiguous charge (dual = 0)": 0.1212
+   "class Z (no generated energy)": 0.0,
+   "start coolant below 40 C": 0.7097,
+   "trip under 2 km": 0.3871,
+   "high stationary share": 0.7419,
+   "SoC change of 10 points or more": 0.3548,
+   "no ambiguous charge (dual = 0)": 0.129
   },
   "stationaryP75": 31.2
  },
  "aggregate": {
   "sumE_genKWh": 1072.472,
-  "sumEngOnlyKWh": 339.407,
-  "sumDualKWh": 147.632,
-  "aggregateImpliedFractionOfDual": 0.642,
+  "sumEngOnlyKWh": 338.997,
+  "sumDualKWh": 147.346,
+  "aggregateImpliedFractionOfDual": 0.6461,
   "label": "a fitted closure parameter solved from the same data: circular, never confirmation of the energy path"
  },
  "R1": {
-  "nDrives": 716,
-  "payloadNDrives": 716,
+  "nDrives": 714,
+  "payloadNDrives": 714,
   "per100km": {
    "generator": [
-    17.432,
-    17.432
+    17.443,
+    17.443
    ],
    "genToTraction": [
-    10.375,
-    10.375
+    10.381,
+    10.381
    ],
    "genToBattEngineOn": [
-    5.517,
-    5.517
+    5.513,
+    5.513
    ],
    "genToBattDual": [
-    2.4,
-    2.4
+    2.396,
+    2.396
    ]
   },
   "equal": true
  },
  "R2": {
-  "mineCount": 77,
-  "baselineCount": 77,
+  "mineCount": 75,
+  "baselineCount": 75,
   "equalSets": true,
   "onlyMine": [],
   "onlyBaseline": [],
@@ -693,29 +649,17 @@
  },
  "R3": {
   "derived": {
-   "relToGenerator": 0.0493,
-   "excessWithoutDual": -0.0884
+   "relToGenerator": 0.0486,
+   "excessWithoutDual": -0.0888
   },
   "payload": {
-   "relToGenerator": 0.0493,
-   "excessWithoutDual": -0.0884
+   "relToGenerator": 0.0486,
+   "excessWithoutDual": -0.0888
   },
   "equal": true
  },
  "resolutionKWh": 0.00015000000000000001,
  "points": [
-  {
-   "d": "2026-05-15",
-   "g": 178.0,
-   "c": "Z",
-   "r": false
-  },
-  {
-   "d": "2026-06-03",
-   "g": 233.0,
-   "c": "Z",
-   "r": false
-  },
   {
    "d": "2026-08-12",
    "g": 0.0,
@@ -5008,7 +4952,7 @@
  "milestone": "M928",
  "spec": "analyses/M928_spec.md Rev 2",
  "masterMd5": "9d43013775f03224b12ac0d00da2d116",
- "closureSha256": "c34073395c6ec9ab602583fd47ace057022b609357204b6ebfc5e8ebcfb961f6",
- "step2Sha256": "0f7b3080447288cf68e50f4f6dfd2840ec01f23d571295d9179758276e4407a7",
+ "closureSha256": "2609a881e74bf8b0012b206e0e17d8d37305fe16f56af2ba5d7b5dd8ebf9c20f",
+ "step2Sha256": "f2235d422c859e00bb9c35883296fd9fcdabe4b4ae2939779130f272dd747933",
  "extractorSourceHash": "152b5a5a5d64ef84"
 }

@@ -59,7 +59,7 @@ const PIN_COMBINED = {
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
  "charts": "637f55ce65806c63026a5e9a8e42a4f934aee77eb1cd90f6dde6fbcbf95dcdec",
- "fuel": "5d835953345ef62c9396760b9b031643f18b9bc54f633fab9d48af1b7350ce50",
+ "fuel": "7d63a5e4a5ae781c6c6dbd73a8776feaf1fc7b2d9e46768dcdb302107d97801a",
  "highway vs city": "0215f0d33fad17a6380e4c77b96dda29aa537b4474c596019a18a3922ee411f1",
  "thermal": "cb95b8950b66f01060d0d978ef9243b7f45945daf85320a36548e47033e98869",
  "records": "98b2d3bc07595b939186d6c1d2abe5c52ee508ce31f03c8442a5c5e9e29695af",
