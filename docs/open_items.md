@@ -23,8 +23,8 @@ Owner decision (Andrii, 2026-11-16, chat): the remaining backlog items continue 
 
 ## M1007 follow-up: turnover per km and drives without amp-hours (2026-12-31)
 
-- CLOSED (M1008): turnover per km now uses drives with a turnover value in both sums.
-- OPEN, from M1008: a day-clustered interval for the class intensities; session-ledger GTC day sums skip drives without a value (totals); any pooled energy-per-km ratio with the same form. The 'Observed logged mix' row carries measured:true beside an estimated gtcPerKm (Director: review the flag).
+- CLOSED (M1009): turnover per km now uses drives with a turnover value in both sums.
+- OPEN, from M1009: a day-clustered interval for the class intensities; session-ledger GTC day sums skip drives without a value (totals); any pooled energy-per-km ratio with the same form. The 'Observed logged mix' row carries measured:true beside an estimated gtcPerKm (Director: review the flag).
 
 ## 0. Hand-over index for the next session (written 2026-12-14, after M904; reviewed against the CHANGELOG, `tools/ingest_stages.json`, the payload and `xtrail_summary.jsx` on that date)
 

@@ -4,15 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
-## M1008 (2026-12-31): Turnover per km uses only drives that carry a turnover value
+## M1009 (2026-12-31): Turnover per km uses only drives that carry a turnover value
 
 **Why.** M1007 blind audit: 11 canonical-clean drives (207.2 km, 6 days, 2026-05-12 to 2026-08-16) have no amp-hour data; their distance stayed in the turnover-per-km denominators, counting them as zero turnover.
 
 **Change.** Cycle-life, seasonal-life and observed-mix intensities divide turnover by the distance of the same drives; driving-mix shares keep every drive. New block turnoverPairing, one dashboard sentence, one semantic-gate check. Class intensities rise: urban 0.1576 to 0.1589, highway 0.0581 to 0.0592, mixed-highway 0.0825 to 0.0846 per km, mixed unchanged (0.1018); observed mix 0.10291 to 0.10433. No year output. Point estimates, no interval; assumes the unpaired drives have their class's intensity (untestable).
 
-**Gates.** Spec analyses/M1008_spec.md (Director go-with-changes). Unchanged-code build A equals the published value at every one of the 165 changed leaves (tools/m1008_splice.py). Energy-per-km readers are not changed.
+**Gates.** Spec analyses/M1009_spec.md (Director go-with-changes). Unchanged-code build A equals the published value at every one of the 165 changed leaves (tools/m1009_splice.py). Energy-per-km readers are not changed.
 
-**Limits.** 172.2 of the 207.2 unpaired km are two highway-class drives on 2026-08-16, so the missingness is not random and the highway change rests on one day. The observed mix and the odometer-scaled counts apply the paired class intensity to the unpaired km (assumption, not testable); the former values were the zero-turnover bound. 3 'unknown'-type drives are outside the mix. Estimated, point estimates, no interval; pure highway has 23 paired drives on 14 days. The blind audit reproduced every figure and the Director accepted the merge (analyses/M1008_result.json); article use needs the owner's sign-off.
+**Limits.** 172.2 of the 207.2 unpaired km are two highway-class drives on 2026-08-16, so the missingness is not random and the highway change rests on one day. The observed mix and the odometer-scaled counts apply the paired class intensity to the unpaired km (assumption, not testable); the former values were the zero-turnover bound. 3 'unknown'-type drives are outside the mix. Estimated, point estimates, no interval; pure highway has 23 paired drives on 14 days. The blind audit reproduced every figure and the Director accepted the merge (analyses/M1009_result.json); article use needs the owner's sign-off.
 
 ## M1007 (2026-12-31): Capacity stage S2: turnover counts on the rated 5.0 Ah reference
 

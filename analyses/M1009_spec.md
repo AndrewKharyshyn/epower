@@ -1,4 +1,4 @@
-# M1008 spec: turnover per km on drives that carry a turnover value (M1007 follow-up)
+# M1009 spec: turnover per km on drives that carry a turnover value (M1007 follow-up)
 
 Written 2026-12-31, before any paired result was computed by the pipeline. The M1007 blind audit's approximate sizes (below) were already seen; they are not a pipeline result and are not used as thresholds.
 
@@ -45,3 +45,5 @@ If the paired per-class intensities cannot be reproduced blind from `drive_maste
 - R5 The "falls" stop rule covers per-km class and blend values only (intensityInflationPct may move either way). kLadderScenarios is expected unchanged. Blind-audit tolerance: published rounding.
 - Wording: "point estimate, no interval"; "left out of turnover per km", never "corrected data"; estimated, never measured.
 - Follow-ups recorded, not in scope: day-clustered interval for class intensities; session-ledger GTC day sums skip missing drives in totals.
+
+Renumbered 2026-12-31 from M1008 to M1009: the parallel session merged its own M1008 first.

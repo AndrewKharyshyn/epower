@@ -2479,7 +2479,7 @@ def _cycle_projection(dm, clean, age_yr, odo):
     blended by explicit decision, not oversight."""
     clean2 = clean.copy()
     clean2['dclass'] = clean2['drive_type'].apply(_cond_class)
-    paired2 = clean2[clean2['gtc'].notna()]   # M1008: turnover per km uses the drives that carry a turnover value (both sums)
+    paired2 = clean2[clean2['gtc'].notna()]   # M1009: turnover per km uses the drives that carry a turnover value (both sums)
     intensity = {}
     for k in CLASS_ORDER:
         g = paired2[paired2['dclass'] == k]
@@ -3574,7 +3574,7 @@ def _seasonal_projection(dm, odometer_km, cfg, obs_mix=None):
     arrh = cfg['arrhenius']
 
     # ---- per-class cycle intensity (identical basis to _cycle_projection) ----
-    paired = clean[clean['gtc'].notna()]   # M1008: as _cycle_projection; driving-mix shares below keep every drive
+    paired = clean[clean['gtc'].notna()]   # M1009: as _cycle_projection; driving-mix shares below keep every drive
     intensity = {}
     for k in CLASS_ORDER:
         g = paired[paired['dclass'] == k]
@@ -17213,7 +17213,7 @@ def _audit_eligibility(dm):
 
 
 def _turnover_pairing(dm):
-    """M1008 (analyses/M1008_spec.md): the canonical-clean class drives with and without a turnover value. Drives without one are left out of turnover per km (both sums)."""
+    """M1009 (analyses/M1009_spec.md): the canonical-clean class drives with and without a turnover value. Drives without one are left out of turnover per km (both sums)."""
     d = dm[~_as_bool(dm['ens_outlier_v2'])].copy()
     d['cls'] = d['drive_type'].apply(_cond_class)
     d = d[d['cls'].isin(['urban', 'mixed', 'mixed_highway', 'highway'])]
@@ -17252,10 +17252,10 @@ def _audit_observed_mix(dm, annual_km=None, threshold_gtc=20000):
     sel = {'city': 40.0, 'mixed': 10.0, 'highway': 50.0}   # M85 scenario (hwy-dominant)
     cls_gpk = {}
     for c in ('city', 'mixed', 'highway'):
-        dc = d[(d['cls'] == c) & d['gtc'].notna()]   # M1008: turnover per km over drives with a turnover value
+        dc = d[(d['cls'] == c) & d['gtc'].notna()]   # M1009: turnover per km over drives with a turnover value
         km = float(dc['distance_km'].sum())
         cls_gpk[c] = (float(dc['gtc'].sum()) / km) if km > 0 else 0.0
-    # M1008 (R1): observed intensity = all-drive distance shares x paired class intensities, as cycleLife's 'Observed logged mix' row
+    # M1009 (R1): observed intensity = all-drive distance shares x paired class intensities, as cycleLife's 'Observed logged mix' row
     obs_gpk = sum(cls_gpk[c] * float(d[d['cls'] == c]['distance_km'].sum()) / tot for c in cls_gpk)
     sel_gpk = sum(cls_gpk[c] * sel[c] / 100 for c in sel)
     out = {
@@ -19075,7 +19075,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     _thr = (arrays.get('cycleLife') or {}).get('scenarioThresholdGtc', 20000)
     arrays['observedMix'] = _audit_observed_mix(dm, annual_km=_ann,
                                                 threshold_gtc=_thr)
-    arrays['turnoverPairing'] = _turnover_pairing(dm)   # M1008
+    arrays['turnoverPairing'] = _turnover_pairing(dm)   # M1009
     arrays['offsetUncertainty'] = _audit_offset_uncertainty(dm)
     arrays['contaminationSensitivity'] = _audit_contamination_sensitivity(_pin_r0(dm))   # M999: ML audit stays on the released rule
     # M77 (2026-07-30): matched-population RF/FCE ledger. Replaces the retired

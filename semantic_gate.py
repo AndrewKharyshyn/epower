@@ -805,7 +805,7 @@ if _xb:
     _pp = _pm.dropna(subset=["ah_throughput"])
     _exp = sum((_pp[_pp["_c"] == c]["ah_throughput"].sum() / 5.0 / _pp[_pp["_c"] == c]["distance_km"].sum()) * (_pm[_pm["_c"] == c]["distance_km"].sum() / _pm["distance_km"].sum()) for c in ("city", "mixed", "highway"))
     _olm = next(p for p in A["cycleLife"]["projections"] if p.get("label") == "Observed logged mix")
-    ok("M1008 observed turnover per km pairs turnover and distance (drives without a turnover value left out of both), and the three observed-mix figures agree",
+    ok("M1009 observed turnover per km pairs turnover and distance (drives without a turnover value left out of both), and the three observed-mix figures agree",
        abs(A["observedMix"]["observedGtcPerKm"] - _exp) < 5e-5 and abs(_olm["gtcPerKm"] - _exp) < 5e-5
        and abs(A["seasonalLife"]["observedConstant"]["warmFloorGtcPerKm"] - _exp) < 5e-5
        and A["turnoverPairing"]["unpaired"]["nDrives"] == int(_pm["ah_throughput"].isna().sum()))

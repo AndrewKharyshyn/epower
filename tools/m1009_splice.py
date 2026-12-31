@@ -1,7 +1,7 @@
-"""M1008 (analyses/M1008_spec.md): function-level control and leaf splice for turnover per km on drives with a turnover value.
+"""M1009 (analyses/M1009_spec.md): function-level control and leaf splice for turnover per km on drives with a turnover value.
 
-  python tools/m1008_splice.py build OUT.json      master-only build (no raw pass) of the affected blocks
-  python tools/m1008_splice.py splice A.json B.json [--write]   (A = unchanged code, B = new code)
+  python tools/m1009_splice.py build OUT.json      master-only build (no raw pass) of the affected blocks
+  python tools/m1009_splice.py splice A.json B.json [--write]   (A = unchanged code, B = new code)
 """
 import json
 import os
