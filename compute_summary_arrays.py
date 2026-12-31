@@ -1330,7 +1330,7 @@ def category_A(dm, odometer_km=None, hs_load=None):
     out['records'] = _records(dm, hs_load)
 
     # ---- cycle projections + calendar life scalars ----
-    out['cycleLife'] = _cycle_projection(dm, clean, age_yr, odo)   # M1004 (capacity S2): turnover on the rated basis; 20,000 GTC stays an unscaled verified:false reference
+    out['cycleLife'] = _cycle_projection(dm, clean, age_yr, odo)   # M1006 (capacity S2): turnover on the rated basis; 20,000 GTC stays an unscaled verified:false reference
 
     # ---- cellHealthTrend (M19/M23-M25, v6): generated so the Cell-Health
     #      robustness prose binds to it instead of hard-typing slope/CI/n

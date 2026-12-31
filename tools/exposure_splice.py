@@ -19,7 +19,7 @@ ALLOWED_TOP = ("cycleByType", "cycleCumulative", "cycleBySpeed", "cycleBySpeedMe
                "records", "ledgerCrossCheck")
 ALLOWED_LEAVES = ("/meta/gtcSum", "/meta/fceSum")
 MUST_CHANGE = ("cycleByType", "cycleCumulative", "cycleBySpeed", "metricConvention", "cRatePoints", "cRateRefLines", "cRateAxes", "ledgerCrossCheck") + ALLOWED_LEAVES
-# M1004 (capacity S2): the turnover scenario blocks moved to the rated basis; the 20,000-GTC figure stays an unscaled, unverified reference.
+# M1006 (capacity S2): the turnover scenario blocks moved to the rated basis; the 20,000-GTC figure stays an unscaled, unverified reference.
 TURNOVER_BLOCKS = ("cycleLife", "fadeModes", "seasonalLife", "officialDisclosureCorrelation", "observedMix", "kLadderScenarios")
 LEGACY_BLOCKS = {"dailyFingerprints": "k-means feature gtcMean of the legacy ML columns", "energyUncertaintyMC": "Monte Carlo draws are kWh / 2.1 (not rescalable to Ah)",
                  "crossVehicle": "both legs legacy until an e-4ORCE Ah sidecar exists", "interDriveCarryover": "legacy ML feature"}

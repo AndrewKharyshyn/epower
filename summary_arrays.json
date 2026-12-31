@@ -102488,7 +102488,7 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-12-31T14:37:48.543503+00:00",
-   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
+   "computationStatusNote": "M1006: tools/m1006_splice.py (capacity S2, analyses/M1006_spec.md)"
   },
   "cellHealthTrend": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -102802,7 +102802,7 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-12-31T14:37:48.543503+00:00",
-   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
+   "computationStatusNote": "M1006: tools/m1006_splice.py (capacity S2, analyses/M1006_spec.md)"
   },
   "powerFade": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -102847,7 +102847,7 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-12-31T14:37:48.543503+00:00",
-   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
+   "computationStatusNote": "M1006: tools/m1006_splice.py (capacity S2, analyses/M1006_spec.md)"
   },
   "officialDisclosureCorrelation": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -102870,7 +102870,7 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-12-31T14:37:48.543503+00:00",
-   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
+   "computationStatusNote": "M1006: tools/m1006_splice.py (capacity S2, analyses/M1006_spec.md)"
   },
   "dodSocLevelSensitivity": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -102915,7 +102915,7 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-12-31T14:37:48.543503+00:00",
-   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
+   "computationStatusNote": "M1006: tools/m1006_splice.py (capacity S2, analyses/M1006_spec.md)"
   },
   "rfDodHistogram": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -104807,7 +104807,7 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-12-31T14:37:48.543503+00:00",
-   "computationStatusNote": "M1004: tools/m1004_splice.py (capacity S2, analyses/M1004_spec.md)"
+   "computationStatusNote": "M1006: tools/m1006_splice.py (capacity S2, analyses/M1006_spec.md)"
   },
   "offsetUncertainty": {
    "corpusHash": "9d43013775f03224b12ac0d00da2d116",
@@ -146792,7 +146792,7 @@
      "energy Monte Carlo",
      "cross-vehicle comparison"
     ],
-    "sensitivity": "Scales the legacy-basis quantities listed in usedBy (GTC / FCE / C-rate of the legacy master columns and the energy Monte Carlo scale inversely with it). The headline GTC, FCE and C-rate (M415) and the threshold scenario blocks (M1004) are on the rated 5.0 Ah reference (CAP_AH_RATED, exposureBasis) and do not scale with this constant; %, A, mV, mOhm and degC outputs are invariant.",
+    "sensitivity": "Scales the legacy-basis quantities listed in usedBy (GTC / FCE / C-rate of the legacy master columns and the energy Monte Carlo scale inversely with it). The headline GTC, FCE and C-rate (M415) and the threshold scenario blocks (M1006) are on the rated 5.0 Ah reference (CAP_AH_RATED, exposureBasis) and do not scale with this constant; %, A, mV, mOhm and degC outputs are invariant.",
     "band": null
    },
    {
