@@ -1,3 +1,4 @@
+// M1006: pins re-pinned for the W4 readability changes (days under each fuel week, count scale, warm-up drive strip, larger minimum text); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1004: pins re-pinned for the M998 audit W2 figures (drives without fuel samples, month km weights, parked-hours split); old pins reproduced from the origin/main build.
@@ -45,6 +46,6 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   fs.readdirSync('tabtext').filter(x => /^health__.*\.txt$/.test(x)).sort().forEach(x => { const own = []; for (const k of fs.readFileSync('tabtext/' + x, 'utf8').replace(/\s+/g, '').replace('Data&methodsmethods?Methods&Glossary', '')) own.push(k); titleCh.forEach(k => { const i = own.indexOf(k); if (i >= 0) own.splice(i, 1); }); own.forEach(k => ch.push(x + '|' + k)); });
   ch.sort();
   // M908: re-pinned after the 82-drive December batch (data-bound digits and generated status words only; replicated HEAD pin 9b8dd7e2 exactly before re-pinning). M855: re-pinned after the cell-spread weekly view gained the 'How to read it' line, legend wording and x-axis title (diffed against HEAD build text).
-  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === 'efa022c2a1b0a9818a343574650b95c5d35b7763b753c5d6411c3de92eed796a');
+  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === '800a7270c21c9328f73bbb910b1370c083f05f05918a8334bccae32f478de1ed');
   console.log(f ? 'M809 HEALTH STRUCTURE TEST FAILED' : 'M809 HEALTH STRUCTURE TEST PASSED'); process.exit(f ? 1 : 0);
 })();

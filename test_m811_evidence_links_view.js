@@ -1,3 +1,4 @@
+// M1006: pins re-pinned for the W4 readability changes (days under each fuel week, count scale, warm-up drive strip, larger minimum text); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1004: pins re-pinned for the M998 audit W2 figures (drives without fuel samples, month km weights, parked-hours split); old pins reproduced from the origin/main build.
@@ -64,18 +65,18 @@ const PIN_OTHER = {
   "compare": "ae98d6ee96af0dcbe953935a89de9e40ed3c8381f5e213a578596ca08127cd04"
  },
  "charts": {
-  "all": "04ae25173b0947b15e056aa75c243cd1fd9ba2acfd044ced88b12a460f928e1e",
-  "warm": "b2ab38189241e550ee0fe0989f1081d5b42eb71b3fc8c2b90793d276df1aa780",
-  "shoulder": "d5af8a3b136045b4ac59dad503d765c13aa249849b31855ab5cd7f12aaae2d25",
-  "cold": "39ed896d9d853e72bf34915b8cac4f7ce67cd04921cc63bf87888519436d801c",
+  "all": "1fc44888236539586ecdfec5a8e936f3dae706751be77812861ed121b55c82c2",
+  "warm": "597e8b6b7589b7b32064f4d1219cbc83958a8f5544d50e190d5ab7efd893b9d3",
+  "shoulder": "f3a13f56bd6a0f9fc14e6cdd78b06117c66f1684094301fe7d18e796ce33fd77",
+  "cold": "2d9b81456afc3b1f4d4e6f2ac3b6a46ef26078c31d4093fa30eac5d55bdfbef6",
   "compare": "2944d56a9a741445335329146c70a73d51a2cd6f1155de130a12df412de9563e"
  },
  "fuel": {
-  "all": "1ae8cd57e336177994608e75c8f388050845e6c3f555731d4e3ae7b35b8cea5f",
-  "warm": "ca47039efa1f3346ee523b2c3121a144954389f6afd88542a02a879ba765c1d7",
-  "shoulder": "3195f81b8765cf7a8f84ca3f3327c9268ec10e32f3b51378b664e1b656e234e2",
-  "cold": "3977cd6b74d9a655802780cb564bc6b72d0a7c7eef94ddc86f5212bfeb7c89c1",
-  "compare": "d07d921ba38a81b8bbe84717c94c7d321a8f1a793635655ddfc3f0811657bb5c"
+  "all": "b24ed376c11f0425d4859a23ee370e1a18b2f69661464edaef27f65232085407",
+  "warm": "05a928c8c59a2d72cc71858ac2782ea5def35d4a850d903ddd3269d17a8f3c33",
+  "shoulder": "0a5855ff87024da3eea68c15bf8e200595c3daf6df8e904b2a36cdca8d18e2e0",
+  "cold": "e58e042af4faeb9b1d2813167a30d0188ff8035de9df5b884ac8c0dd641d7fd4",
+  "compare": "810f674b8cea193ca9148e1b3ff5b2674445f0d3fd4fefac917c0ffd542852a2"
  },
  "distribution": {
   "all": "b047136f1c33e3559bfd556821fde9de0bcd6749e479b2f9995824c059a073d0",
@@ -106,11 +107,11 @@ const PIN_OTHER = {
   "compare": "d514731e27e0772e7cb0f8e4c5c3e02669a856aebe4c6469f66e6b7ab0faa057"
  },
  "health": {
-  "all": "9a86ac6ffb4b14f19ab87ebce6634aeee1b17309fc71386cb93e59d15203d113",
-  "warm": "d75325a8e9b3064dee6d337ca3622aadfc44c1784adb287c7fbaf5fcce04f27a",
-  "shoulder": "d75325a8e9b3064dee6d337ca3622aadfc44c1784adb287c7fbaf5fcce04f27a",
-  "cold": "d75325a8e9b3064dee6d337ca3622aadfc44c1784adb287c7fbaf5fcce04f27a",
-  "compare": "18bc542626befd368a78683d8d0408c51c14d8f535b1bcabc09da85e1445a85e"
+  "all": "d81b72303f0e1b4965108d3d5fe83d5c8d58cf5686b091ff4ca3ede79fdf133f",
+  "warm": "759339f5e3197a587d2953695d5946982b67d71f3b84da8959eb3353dd819a8d",
+  "shoulder": "759339f5e3197a587d2953695d5946982b67d71f3b84da8959eb3353dd819a8d",
+  "cold": "759339f5e3197a587d2953695d5946982b67d71f3b84da8959eb3353dd819a8d",
+  "compare": "ee93c4c5152ce41598dec7a5cf4d02b3c84d4d01449d60f5c92715fb2097d7d2"
  },
  "methods": {
   "all": "375abb6058b2e4f37122682987ed9e36239351af8f07247aa65f796db1d13235",

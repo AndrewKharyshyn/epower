@@ -1,3 +1,4 @@
+// M1006: pins re-pinned for the W4 readability changes (days under each fuel week, count scale, warm-up drive strip, larger minimum text); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1004: pins re-pinned for the M998 audit W2 figures (drives without fuel samples, month km weights, parked-hours split); old pins reproduced from the origin/main build.
 // M1003: pins re-pinned for the M998 audit wording changes (derived month texts, driven days, resistance verdict, cold distance share); old pins reproduced from the origin/main build.
@@ -59,12 +60,12 @@ const PIN_COMBINED = {
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "595434dc9c7ec30934edf19dd50c019b0e31bc7b80110f7fe6d9ffc77232fd90",
- "fuel": "aab13a381663b0209f67212a537a56c7ad5e014446887b88c0293911f2c99e78",
+ "charts": "5d64d0d03f0edb422b9f4ed9dd3c1c62835a920915085d3e473a2f39925bb1d2",
+ "fuel": "0e9f73988c9951a04bb3bbc29139a624bab3d385db3818241d0af563628d8a16",
  "highway vs city": "0215f0d33fad17a6380e4c77b96dda29aa537b4474c596019a18a3922ee411f1",
  "thermal": "ad426694966b864cf42c39719e1be79a06338ba7926c14b2d81d89ec041e1c5d",
  "records": "98b2d3bc07595b939186d6c1d2abe5c52ee508ce31f03c8442a5c5e9e29695af",
- "health": "60e72330f736f20237b169a7758d857d8686b59f04bdf1c48a40c8bbe2891fa4",
+ "health": "1c3d2d9f6968cd49bac4a86b159b4c5264afb531257cdd47f461cc289ac50d1d",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 // M998: the thermal pin was re-pinned after two pure insertions (BMS regeneration row, first-start regression caveat).

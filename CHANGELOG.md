@@ -4,6 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1006 (2026-12-31): M998 independent audit, work package 4: laptop readability
+
+**Rationale.** Spec analyses/M1006_spec.md. Display only: no payload value or finding changes, no chart removed. Checked at 1366x768: no SVG text under 8 px and no page or table overflow on the ten tabs. Reading text in style objects is at least 11 px; three axis titles moved clear of their ticks; small multi-column charts got wider columns. Added: days under each week of the fuel chart, a count scale on the weekly cell-spread chart, a strip of drives still contributing under the warm-up curve, and the cohort in the address (#tab/cohort). Director review asked for labels for d and n; applied. Two data-label overlaps remain (risk map points, one event diagram). At 1440x900 the same two measures (text size, page overflow) also pass.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Gates.** semantic_gate 3005/0, validate_jsdom passed, 83 page tests and 64 page-reading python tests passed locally; CI is the full gate. Three view guards re-pinned.
+
+
 ## M1005 (2026-12-31): M998 independent audit, work package 3: five additive companions from existing data
 
 **Rationale.** Spec analyses/M1005_spec.md (Rev 2 after Director review; deviations recorded at its end). Companions beside existing figures, none of which changes. (S1) Cell-spread slope by current state, mV/month: discharge above 50 A 0.87, charge above 50 A 1.35, low current -0.03; discharge and charge are not shown to differ; discharge minus low current 0.78 meets the pre-registered rule, but its slow-logger interval includes zero and the page says so. (S2) 8.6 h of logged driving without a T1 reading are shown as outside the driving column (the hours were already assigned second by second). (S3) 74.7 % of engine onsets have a supported 3 s off interval (59.5 per 100 km); most failures are engine speed above 400 rev/min inside that window. (S4) Four cycle counts per 1000 km of their own drive sets. (S5) Net energy raw -75.07 kWh and with the closure term -31.96 kWh, stated as circular with the SoC ledger. Blind audit: S1, S4, S5 reproduced; S3 approximately (75.3-75.6 % on the auditor's grid). Director accept with wording changes; no article figure, no owner sign-off. Addendum to M1004: the generator feasibility companion was also refreshed there for the two dropped drives (714 closure drives).
