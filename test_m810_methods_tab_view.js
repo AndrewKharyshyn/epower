@@ -1,4 +1,6 @@
 // M1007: charts pins re-pinned (turnover scenario views on the rated basis, analyses/M1007_spec.md); old pins reproduced from the origin/main build.
+// M1006: pins re-pinned for the W4 readability changes (days under each fuel week, count scale, warm-up drive strip, larger minimum text); old pins reproduced from the origin/main build.
+// M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
 // M1004: pins re-pinned for the M998 audit W2 figures (drives without fuel samples, month km weights, parked-hours split); old pins reproduced from the origin/main build.
 // M1003: pins re-pinned for the M998 audit wording changes (derived month texts, driven days, resistance verdict, cold distance share); old pins reproduced from the origin/main build.
 // M1000: pins re-pinned for the new charge-level by speed maps on the Charts tab (analyses/M1000_spec.md).
@@ -59,12 +61,12 @@ const PIN_COMBINED = {
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "77b977401040cf9eea8bdf8a0091f0294cd444cdff877e90ef0f07e6e3a0513e",
- "fuel": "7d63a5e4a5ae781c6c6dbd73a8776feaf1fc7b2d9e46768dcdb302107d97801a",
+ "charts": "628d6f8196b25a36348aa6aa9b29da899c84735658dbc83669e89a062ed89190",
+ "fuel": "0e9f73988c9951a04bb3bbc29139a624bab3d385db3818241d0af563628d8a16",
  "highway vs city": "0215f0d33fad17a6380e4c77b96dda29aa537b4474c596019a18a3922ee411f1",
- "thermal": "cb95b8950b66f01060d0d978ef9243b7f45945daf85320a36548e47033e98869",
+ "thermal": "ad426694966b864cf42c39719e1be79a06338ba7926c14b2d81d89ec041e1c5d",
  "records": "98b2d3bc07595b939186d6c1d2abe5c52ee508ce31f03c8442a5c5e9e29695af",
- "health": "488ba2ea272db65bbba3963a0d8b9e13afafddbff98fc0b91e546571e58a3bdb",
+ "health": "1c3d2d9f6968cd49bac4a86b159b4c5264afb531257cdd47f461cc289ac50d1d",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
 // M998: the thermal pin was re-pinned after two pure insertions (BMS regeneration row, first-start regression caveat).

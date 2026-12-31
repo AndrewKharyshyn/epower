@@ -108231,15 +108231,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T00:15:44.997207+00:00",
+   "generatedAt": "2026-12-31T15:49:58.678269+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M343: computed by tools/engine_start_rate.py from the pipeline frame cache; additive, no published value recomputed; not M299-reproducible.",
-   "computedAt": "2026-12-31T00:15:44.997207+00:00",
-   "includedInReleaseAt": "2026-12-31T00:15:44.997207+00:00",
+   "computedAt": "2026-12-31T15:49:58.678269+00:00",
+   "includedInReleaseAt": "2026-12-31T15:49:58.678269+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -114263,6 +114263,27 @@
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
    "computedAt": "2026-12-30T22:56:33.415119+00:00"
+  },
+  "additiveCompanions": {
+   "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2026-12-31T16:32:52.441548+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
+   },
+   "computationStatus": "computed",
+   "computationStatusNote": "M1005: computed by tools/m1005_companions.py from the staged raw files and the master; additive, no published value recomputed.",
+   "computedAt": "2026-12-31T16:32:52.441548+00:00",
+   "includedInReleaseAt": "2026-12-31T16:32:52.441548+00:00",
+   "inputBasis": {
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   }
   }
  },
  "allYearModel": {
@@ -248145,6 +248166,149 @@
    },
    "sumCheck": true,
    "note": "a trip is one master file; the first run of the file is the trip-first start, later runs are restarts within the file; a restart across a file boundary is a first start by construction"
+  },
+  "supportedOff": {
+   "name": "onsets with a supported off interval",
+   "windowS": 3,
+   "maxSampleAgeS": 2,
+   "definition": "each of the 3 grid seconds before the onset has a raw rpm sample at most 2 s old, all at or below 400 rev/min; the detector, the km and the released rate are unchanged",
+   "primary": {
+    "all": {
+     "est": 59.54295,
+     "ci95": [
+      54.80968,
+      65.37019
+     ],
+     "nTrips": 943,
+     "nDays": 177,
+     "support": "ci",
+     "nStarts": 7666,
+     "km": 12874.7
+    },
+    "warm": {
+     "est": 60.37326,
+     "ci95": [
+      54.88401,
+      67.66362
+     ],
+     "nTrips": 420,
+     "nDays": 100,
+     "support": "ci",
+     "nStarts": 4998,
+     "km": 8278.5
+    },
+    "shoulder": {
+     "est": 61.82892,
+     "ci95": [
+      53.21448,
+      74.28962
+     ],
+     "nTrips": 223,
+     "nDays": 64,
+     "support": "ci",
+     "nStarts": 1511,
+     "km": 2443.8
+    },
+    "cold": {
+     "est": 53.75395,
+     "ci95": [
+      46.32765,
+      67.6927
+     ],
+     "nTrips": 300,
+     "nDays": 54,
+     "support": "ci",
+     "nStarts": 1157,
+     "km": 2152.4
+    }
+   },
+   "nOnsets": 10257,
+   "nSupported": 7666,
+   "shareSupported": 0.7474,
+   "failShares": {
+    "observedOn": 0.244,
+    "noFreshSample": 0.0066,
+    "beforeLog": 0.0019
+   },
+   "byCadence": {
+    "fast": {
+     "supported": {
+      "est": 54.21547,
+      "ci95": [
+       48.22512,
+       62.37581
+      ],
+      "nTrips": 501,
+      "nDays": 92,
+      "support": "ci",
+      "nStarts": 2480,
+      "km": 4574.3
+     },
+     "released": {
+      "est": 79.18082,
+      "ci95": [
+       71.15921,
+       89.98447
+      ],
+      "nTrips": 501,
+      "nDays": 92,
+      "support": "ci",
+      "nStarts": 3622,
+      "km": 4574.3
+     },
+     "failShares": {
+      "observedOn": 0.312,
+      "noFreshSample": 0.0003,
+      "beforeLog": 0.003
+     }
+    },
+    "slow": {
+     "supported": {
+      "est": 62.88889,
+      "ci95": [
+       56.92436,
+       71.66572
+      ],
+      "nTrips": 433,
+      "nDays": 95,
+      "support": "ci",
+      "nStarts": 5094,
+      "km": 8100.0
+     },
+     "released": {
+      "est": 80.04938,
+      "ci95": [
+       72.18672,
+       91.27062
+      ],
+      "nTrips": 433,
+      "nDays": 95,
+      "support": "ci",
+      "nStarts": 6484,
+      "km": 8100.0
+     },
+     "failShares": {
+      "observedOn": 0.2027,
+      "noFreshSample": 0.0103,
+      "beforeLog": 0.0014
+     }
+    }
+   },
+   "window5s": {
+    "all": {
+     "est": 52.05542,
+     "ci95": [
+      47.69067,
+      57.35146
+     ],
+     "nTrips": 943,
+     "nDays": 177,
+     "support": "ci",
+     "nStarts": 6702,
+     "km": 12874.7
+    },
+    "shareSupported": 0.6534
+   }
   },
   "byCoolantBand": {
    "definition": "band starts / TOTAL km (bands sum to the pooled rate); coolant at the onset sample",
@@ -802166,5 +802330,305 @@
   "masterMd5": "9d43013775f03224b12ac0d00da2d116",
   "sidecarMd5": "ceb477ae7f4aa45d767f4e35530260ae",
   "note": "Gross throughput, charge, discharge, GTC and FCE use the direction-separated trapezoid: discharge and charge are averaged separately over each sampling interval. The values under the zero-crossing split are given beside the headline ones. Both are rule-dependent under the instantaneous-sampling assumption, and net energy does not depend on the rule. The registered noise gate for this choice passed with the median estimator and fails with the post-hoc RMS estimator; the noise of the channels under load is unknown."
+ },
+ "additiveCompanions": {
+  "_provenance": "GENERATED by tools/m1005_companions.py (M1005). Do not hand-edit.",
+  "schemaVersion": 1,
+  "spec": "analyses/M1005_spec.md",
+  "method": "OLS slopes and paired contrasts, day-clustered percentile bootstrap (seed 42, 4000 draws); interval only with >= 7 days",
+  "inputs": {
+   "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
+  },
+  "cellStates": {
+   "gate": {
+    "nCompared": 888,
+    "nMismatches": 0,
+    "examples": [],
+    "toleranceMv": 0.1,
+    "signCheck": {
+     "meanPackVUnderCharge": 372.6,
+     "meanPackVUnderDischarge": 350.2,
+     "ok": true
+    }
+   },
+   "thresholds": {
+    "loadedA": 50.0,
+    "lowCurrentA": 3.0,
+    "minSamplesPerDrive": 20
+   },
+   "nPopulation": 888,
+   "states": {
+    "discharge": {
+     "nDrives": 349,
+     "nDays": 138,
+     "firstDay": "2026-05-15",
+     "lastDay": "2026-12-28",
+     "slopeMvPerMonth": 0.871,
+     "ci95": [
+      0.37,
+      1.31
+     ],
+     "status": "estimated"
+    },
+    "charge": {
+     "nDrives": 536,
+     "nDays": 165,
+     "firstDay": "2026-05-15",
+     "lastDay": "2026-12-28",
+     "slopeMvPerMonth": 1.354,
+     "ci95": [
+      1.036,
+      1.669
+     ],
+     "status": "estimated"
+    },
+    "lowCurrent": {
+     "nDrives": 788,
+     "nDays": 171,
+     "firstDay": "2026-05-15",
+     "lastDay": "2026-12-28",
+     "slopeMvPerMonth": -0.029,
+     "ci95": [
+      -0.222,
+      0.143
+     ],
+     "status": "estimated"
+    }
+   },
+   "contrasts": [
+    {
+     "a": "discharge",
+     "b": "charge",
+     "nDrives": 331,
+     "nDays": 134,
+     "diffMvPerMonth": -0.401,
+     "ci95": [
+      -0.875,
+      0.107
+     ],
+     "status": "estimated",
+     "differenceEstablished": false
+    },
+    {
+     "a": "discharge",
+     "b": "lowCurrent",
+     "nDrives": 340,
+     "nDays": 135,
+     "diffMvPerMonth": 0.779,
+     "ci95": [
+      0.318,
+      1.262
+     ],
+     "status": "estimated",
+     "differenceEstablished": true
+    }
+   ],
+   "byCadence": {
+    "fast": {
+     "states": {
+      "discharge": {
+       "nDrives": 169,
+       "nDays": 73,
+       "firstDay": "2026-08-14",
+       "lastDay": "2026-12-28",
+       "slopeMvPerMonth": 2.046,
+       "ci95": [
+        1.028,
+        3.155
+       ],
+       "status": "estimated"
+      },
+      "charge": {
+       "nDrives": 296,
+       "nDays": 86,
+       "firstDay": "2026-08-14",
+       "lastDay": "2026-12-28",
+       "slopeMvPerMonth": 2.561,
+       "ci95": [
+        2.074,
+        3.07
+       ],
+       "status": "estimated"
+      },
+      "lowCurrent": {
+       "nDrives": 421,
+       "nDays": 90,
+       "firstDay": "2026-08-14",
+       "lastDay": "2026-12-28",
+       "slopeMvPerMonth": 0.078,
+       "ci95": [
+        -0.364,
+        0.412
+       ],
+       "status": "estimated"
+      }
+     },
+     "contrasts": [
+      {
+       "a": "discharge",
+       "b": "charge",
+       "nDrives": 157,
+       "nDays": 70,
+       "diffMvPerMonth": -0.517,
+       "ci95": [
+        -1.571,
+        0.559
+       ],
+       "status": "estimated"
+      },
+      {
+       "a": "discharge",
+       "b": "lowCurrent",
+       "nDrives": 167,
+       "nDays": 72,
+       "diffMvPerMonth": 1.715,
+       "ci95": [
+        0.798,
+        2.946
+       ],
+       "status": "estimated"
+      }
+     ]
+    },
+    "slow": {
+     "states": {
+      "discharge": {
+       "nDrives": 180,
+       "nDays": 69,
+       "firstDay": "2026-05-15",
+       "lastDay": "2026-12-11",
+       "slopeMvPerMonth": 0.229,
+       "ci95": [
+        -0.554,
+        0.886
+       ],
+       "status": "estimated"
+      },
+      "charge": {
+       "nDrives": 240,
+       "nDays": 86,
+       "firstDay": "2026-05-15",
+       "lastDay": "2026-12-11",
+       "slopeMvPerMonth": 0.6,
+       "ci95": [
+        0.206,
+        1.001
+       ],
+       "status": "estimated"
+      },
+      "lowCurrent": {
+       "nDrives": 367,
+       "nDays": 91,
+       "firstDay": "2026-05-15",
+       "lastDay": "2026-12-20",
+       "slopeMvPerMonth": -0.06,
+       "ci95": [
+        -0.319,
+        0.175
+       ],
+       "status": "estimated"
+      }
+     },
+     "contrasts": [
+      {
+       "a": "discharge",
+       "b": "charge",
+       "nDrives": 174,
+       "nDays": 68,
+       "diffMvPerMonth": -0.41,
+       "ci95": [
+        -1.101,
+        0.312
+       ],
+       "status": "estimated"
+      },
+      {
+       "a": "discharge",
+       "b": "lowCurrent",
+       "nDrives": 173,
+       "nDays": 67,
+       "diffMvPerMonth": 0.255,
+       "ci95": [
+        -0.393,
+        0.847
+       ],
+       "status": "estimated"
+      }
+     ]
+    }
+   },
+   "anyDifferenceEstablished": true,
+   "note": "exploratory; no multiplicity adjustment; the low-current model has no current term, so its adjustment differs; cadence strata cover different, overlapping date ranges, so month and season are partly confounded with logging cadence"
+  },
+  "counting": {
+   "rows": [
+    {
+     "key": "charge5Ah",
+     "label": "Charge throughput, FCE (two 5 Ah passes of charge)",
+     "cycles": 662.5,
+     "km": 12689.1,
+     "nDrives": 934,
+     "per1000km": 52.21,
+     "otherRuleCycles": 636.8,
+     "otherRulePer1000km": 50.18
+    },
+    {
+     "key": "energy2p1",
+     "label": "Energy throughput, FCE (two 2.1 kWh passes; capacity not verified)",
+     "cycles": 550.5,
+     "km": 12689.1,
+     "nDrives": 934,
+     "per1000km": 43.39
+    },
+    {
+     "key": "rainflow",
+     "label": "SoC rainflow, depth-weighted (rainflow-EFC)",
+     "cycles": 580.1,
+     "km": 12724.1,
+     "nDrives": 946,
+     "per1000km": 45.59
+    },
+    {
+     "key": "standardEfc",
+     "label": "Standard EFC (discharge throughput / 5 Ah)",
+     "cycles": 653.6,
+     "km": 12689.1,
+     "nDrives": 934,
+     "per1000km": 51.51
+    }
+   ],
+   "rule": "c1",
+   "otherRule": "r0",
+   "note": "each count is divided by the km of its own drive set; the conventions are different quantities and are never mixed"
+  },
+  "netEnergy": {
+   "sign": "discharge minus charge (negative = net into the battery)",
+   "nDrives": 934,
+   "nDays": 175,
+   "rawNetKWh": -75.07,
+   "termA": -0.3912,
+   "termCi95A": [
+    -0.4153,
+    -0.365
+   ],
+   "adjustedNetKWh": -31.96,
+   "adjustedBandKWh": [
+    -34.84,
+    -29.3
+   ],
+   "capacitySensitivityKWh": [
+    -38.05,
+    -25.85
+   ],
+   "socLedgerKWh": -32.02,
+   "acceptTest": {
+    "absDiffKWh": 0.0,
+    "toleranceKWh": 0.4312,
+    "passed": true
+   },
+   "capKWh": 2.1,
+   "capVerified": false,
+   "note": "the term is solved to close the SoC ledger, so the adjusted net follows that ledger by construction: not independent evidence and not a round-trip efficiency; the band is sampling uncertainty of the term only"
+  }
  }
 }

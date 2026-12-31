@@ -436,6 +436,20 @@
    ]
   },
   {
+   "id": "additive_companions",
+   "title": "M1005 additive companions (cell spread by current state, counting methods per km, net energy with the closure term) -> additiveCompanions (additive; reads the staged raw view and the master)",
+   "cmd": [
+    "python3",
+    "tools/m1005_companions.py",
+    "--splice"
+   ],
+   "verified": true,
+   "outputs": [
+    "summary_arrays.json",
+    "analyses/M1005_result.json"
+   ]
+  },
+  {
    "id": "rpm_unknown_charge",
    "title": "M980 pack charge without an rpm reading (calculated from raw, checked against the master per drive) -> energyPath.rpmUnknown (additive leaf)",
    "cmd": [
