@@ -2479,18 +2479,20 @@ def _cycle_projection(dm, clean, age_yr, odo):
     blended by explicit decision, not oversight."""
     clean2 = clean.copy()
     clean2['dclass'] = clean2['drive_type'].apply(_cond_class)
+    paired2 = clean2[clean2['gtc'].notna()]   # M1009: turnover per km uses the drives that carry a turnover value (both sums)
     intensity = {}
     for k in CLASS_ORDER:
-        g = clean2[clean2['dclass'] == k]
+        g = paired2[paired2['dclass'] == k]
         d = g['distance_km'].sum()
         intensity[k] = float(g['gtc'].sum() / d) if d > 0 else 0.0
     # blended highway intensity (distance-weighted across highway + mixed_highway)
-    hwy_km = clean2[clean2['dclass'].isin(['mixed_highway', 'highway'])]['distance_km'].sum()
+    pair_km = paired2[paired2['dclass'].isin(['mixed_highway', 'highway'])]['distance_km'].sum()
     hwy_int = (intensity['mixed_highway'] *
-               clean2[clean2['dclass'] == 'mixed_highway']['distance_km'].sum()
+               paired2[paired2['dclass'] == 'mixed_highway']['distance_km'].sum()
                + intensity['highway'] *
-               clean2[clean2['dclass'] == 'highway']['distance_km'].sum()) / hwy_km \
-        if hwy_km > 0 else 0.0
+               paired2[paired2['dclass'] == 'highway']['distance_km'].sum()) / pair_km \
+        if pair_km > 0 else 0.0
+    hwy_km = clean2[clean2['dclass'].isin(['mixed_highway', 'highway'])]['distance_km'].sum()   # mix shares keep every drive
     lvl = {'city': intensity['urban'], 'mixed': intensity['mixed'], 'highway': hwy_int}
     annual_km = odo / age_yr if age_yr > 0 else 0.0
     # M56 (audit F-04): 'Realistic blend' renamed -> 'Selected blend'. The label
@@ -3572,20 +3574,23 @@ def _seasonal_projection(dm, odometer_km, cfg, obs_mix=None):
     arrh = cfg['arrhenius']
 
     # ---- per-class cycle intensity (identical basis to _cycle_projection) ----
+    paired = clean[clean['gtc'].notna()]   # M1009: as _cycle_projection; driving-mix shares below keep every drive
     intensity = {}
     for k in CLASS_ORDER:
-        g = clean[clean['dclass'] == k]
+        g = paired[paired['dclass'] == k]
         d = g['distance_km'].sum()
         intensity[k] = float(g['gtc'].sum() / d) if d > 0 else 0.0
     hwy_sel = clean['dclass'].isin(['mixed_highway', 'highway'])
-    hwy_km = clean.loc[hwy_sel, 'distance_km'].sum()
+    hwy_km = clean.loc[hwy_sel, 'distance_km'].sum()   # every drive: mix shares
     # M103 (2026-08-08): escaped M95 read-site. M95 repointed "all 7" efc->gtc
     # reads but missed this 8th (highway-class intensity in _seasonal_projection);
     # it never surfaced because seasonalLife only builds when seasonal_cfg is
     # forwarded, which the M95 validation path (F-12) did not do. efc was
     # byte-identical to gtc (max|efc-gtc|=0.0, CHANGELOG M95), so this repoint is
     # numerically byte-exact and restores basis-consistency with intensity[*] above.
-    hwy_int = float((clean.loc[hwy_sel, 'gtc'].sum()) / hwy_km) if hwy_km > 0 else 0.0
+    pair_sel = paired['dclass'].isin(['mixed_highway', 'highway'])
+    pair_km = paired.loc[pair_sel, 'distance_km'].sum()
+    hwy_int = float(paired.loc[pair_sel, 'gtc'].sum() / pair_km) if pair_km > 0 else 0.0
     lvl = {'city': intensity['urban'], 'mixed': intensity['mixed'],
            'highway': hwy_int}
 
@@ -17207,6 +17212,24 @@ def _audit_eligibility(dm):
                      'not-null are distinct concepts and are not conflated.')}
 
 
+def _turnover_pairing(dm):
+    """M1009 (analyses/M1009_spec.md): the canonical-clean class drives with and without a turnover value. Drives without one are left out of turnover per km (both sums)."""
+    d = dm[~_as_bool(dm['ens_outlier_v2'])].copy()
+    d['cls'] = d['drive_type'].apply(_cond_class)
+    d = d[d['cls'].isin(['urban', 'mixed', 'mixed_highway', 'highway'])]
+    def _side(g):
+        return {'nDrives': int(len(g)), 'nDays': int(g['date'].nunique()), 'km': round(float(g['distance_km'].sum()), 1)}
+    unp = d[d['gtc'].isna()]
+    out = {'paired': _side(d[d['gtc'].notna()]), 'unpaired': _side(unp),
+           'byClass': {c: {'paired': _side(d[(d['cls'] == c) & d['gtc'].notna()]), 'unpaired': _side(unp[unp['cls'] == c])}
+                       for c in ('urban', 'mixed', 'mixed_highway', 'highway')},
+           'rule': 'turnover per km uses drives with a turnover value in both sums; drives without one are left out, not counted as zero; point estimate, no interval'}
+    if len(unp):
+        out['unpairedDates'] = [str(unp['date'].min()), str(unp['date'].max())]
+        out['unpairedMeanSpeedKmh'] = round(float(unp['distance_km'].sum() / (unp['duration_s'].sum() / 3600.0)), 1)
+    return out
+
+
 def _audit_observed_mix(dm, annual_km=None, threshold_gtc=20000):
     """F-04: observed distance mix vs the hand-selected forward scenario.
     Distance-weighted, ens_outlier_v2-clean; drive_type remapped to the
@@ -17227,12 +17250,13 @@ def _audit_observed_mix(dm, annual_km=None, threshold_gtc=20000):
     obs = {c: round(float(d[d['cls'] == c]['distance_km'].sum()) / tot * 100, 1)
            for c in ('city', 'mixed', 'highway')}
     sel = {'city': 40.0, 'mixed': 10.0, 'highway': 50.0}   # M85 scenario (hwy-dominant)
-    obs_gpk = float(d['gtc'].sum()) / tot
     cls_gpk = {}
     for c in ('city', 'mixed', 'highway'):
-        dc = d[d['cls'] == c]
+        dc = d[(d['cls'] == c) & d['gtc'].notna()]   # M1009: turnover per km over drives with a turnover value
         km = float(dc['distance_km'].sum())
         cls_gpk[c] = (float(dc['gtc'].sum()) / km) if km > 0 else 0.0
+    # M1009 (R1): observed intensity = all-drive distance shares x paired class intensities, as cycleLife's 'Observed logged mix' row
+    obs_gpk = sum(cls_gpk[c] * float(d[d['cls'] == c]['distance_km'].sum()) / tot for c in cls_gpk)
     sel_gpk = sum(cls_gpk[c] * sel[c] / 100 for c in sel)
     out = {
         'observedShare': obs, 'selectedShare': sel,
@@ -19051,6 +19075,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     _thr = (arrays.get('cycleLife') or {}).get('scenarioThresholdGtc', 20000)
     arrays['observedMix'] = _audit_observed_mix(dm, annual_km=_ann,
                                                 threshold_gtc=_thr)
+    arrays['turnoverPairing'] = _turnover_pairing(dm)   # M1009
     arrays['offsetUncertainty'] = _audit_offset_uncertainty(dm)
     arrays['contaminationSensitivity'] = _audit_contamination_sensitivity(_pin_r0(dm))   # M999: ML audit stays on the released rule
     # M77 (2026-07-30): matched-population RF/FCE ledger. Replaces the retired

@@ -16,7 +16,7 @@ ALLOW = {     # file: (number of hits, reason)
     "tools/capacity_ref.py": (2, "the one definition"),
     "compute_summary_arrays.py": (1, "_offset_capacity_sweep: 2.1 is one node of the fixed sensitivity grid 1.7-2.5 kWh, not a reference; the scaling divides by CAP_KWH"),
     "energy_uncertainty_mc.py": (1, "CAP_KWH_ALT = 1.80 has no reader (kept from M217); to be retired with the text in stage S5"),
-    "semantic_gate.py": (6, "release gate: independent expected values, never routed through the module it checks"),
+    "semantic_gate.py": (7,"release gate: independent expected values, never routed through the module it checks"),
     "tools/exposure_state.py": (1, PINNED % "analyses/M832/freeze.json"),
     "tools/scenario_engine.py": (3, PINNED % "analyses/M832/freeze.json"),
     "tools/scenario_frame.py": (2, PINNED % "analyses/M832/freeze.json"),

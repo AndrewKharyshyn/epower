@@ -799,6 +799,16 @@ if _xb:
        and abs(A["cycleLife"]["scenarioThresholdGtc"] - 20000) < 1e-9
         and abs(A["observedMix"]["observedGtcPerKm"] - float(_sc415["ah_throughput"].sum()) / 5.0 / float(_dm415["distance_km"].sum()))
             < abs(A["observedMix"]["observedGtcPerKm"] - float(_dm415.loc[_dm415["ens_outlier_v2"].astype("object") == False, "gtc"].sum()) / float(_dm415.loc[_dm415["ens_outlier_v2"].astype("object") == False, "distance_km"].sum())))  # noqa: E712
+    _pm = _dm415.merge(_sc415[["file", "ah_throughput"]], on="file", how="left")
+    _pm = _pm[~_pm["ens_outlier_v2"].astype(str).str.strip().str.lower().eq("true")]
+    _pm = _pm.assign(_c=_pm["drive_type"].map({"urban": "city", "mixed": "mixed", "mixed_highway": "highway", "highway": "highway"})).dropna(subset=["_c"])
+    _pp = _pm.dropna(subset=["ah_throughput"])
+    _exp = sum((_pp[_pp["_c"] == c]["ah_throughput"].sum() / 5.0 / _pp[_pp["_c"] == c]["distance_km"].sum()) * (_pm[_pm["_c"] == c]["distance_km"].sum() / _pm["distance_km"].sum()) for c in ("city", "mixed", "highway"))
+    _olm = next(p for p in A["cycleLife"]["projections"] if p.get("label") == "Observed logged mix")
+    ok("M1009 observed turnover per km pairs turnover and distance (drives without a turnover value left out of both), and the three observed-mix figures agree",
+       abs(A["observedMix"]["observedGtcPerKm"] - _exp) < 5e-5 and abs(_olm["gtcPerKm"] - _exp) < 5e-5
+       and abs(A["seasonalLife"]["observedConstant"]["warmFloorGtcPerKm"] - _exp) < 5e-5
+       and A["turnoverPairing"]["unpaired"]["nDrives"] == int(_pm["ah_throughput"].isna().sum()))
     _charts415 = {k: t for k, t in T.items() if k.startswith("charts__") and not k.endswith("__compare")}
     ok("A2 REQUIRED M415 Charts dumps (All / Warm / Shoulder): the exposure-basis note with the rated label, the factor line, the legacy values and the threshold-scenario label",
        len(_charts415) >= 3 and all(("Exposure basis (M415)" in t and _xb["labels"]["rated"] in t and _xb["factor"]["line"] in t and _xb["labels"]["thresholdScenario"] in t

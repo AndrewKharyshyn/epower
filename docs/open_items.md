@@ -23,7 +23,8 @@ Owner decision (Andrii, 2026-11-16, chat): the remaining backlog items continue 
 
 ## M1007 follow-up: turnover per km and drives without amp-hours (2026-12-31)
 
-- OPEN: 11 canonical-clean drives (207.2 km) have no amp-hour data (blank legacy gtc and ah_throughput): their km stay in the turnover-per-km denominators with no turnover counted, so intensity is understated by about 1.6 % corpus, 2.0 % highway, 2.5 % mixed-highway, 0.8 % urban (blind audit estimate); n includes them. Missing amp-hours are not zero turnover. Pre-existing, not introduced by M1007. Follow-up needs its own spec: paired-eligible ratio of sums for every turnover-per-km reader, with a blind audit.
+- CLOSED (M1009): turnover per km now uses drives with a turnover value in both sums.
+- OPEN, from M1009: a day-clustered interval for the class intensities; session-ledger GTC day sums skip drives without a value (totals); any pooled energy-per-km ratio with the same form. The 'Observed logged mix' row carries measured:true beside an estimated gtcPerKm (Director: review the flag).
 
 ## 0. Hand-over index for the next session (written 2026-12-14, after M904; reviewed against the CHANGELOG, `tools/ingest_stages.json`, the payload and `xtrail_summary.jsx` on that date)
 

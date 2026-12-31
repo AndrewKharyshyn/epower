@@ -1,0 +1,27 @@
+{
+ "milestone": "M1009",
+ "spec": "analyses/M1009_spec.md",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "splice": {
+  "leaves": 165,
+  "stopped": 0
+ },
+ "blindAudit": {
+  "allClaimsReproduced": true,
+  "urban": 0.15889,
+  "mixed": 0.10178,
+  "mixed_highway": 0.08457,
+  "highway": 0.05922,
+  "observedMix": 0.10433,
+  "unpaired": [
+   11,
+   6,
+   207.2
+  ],
+  "concern": "172.2 of 207.2 km are two drives on 2026-08-16"
+ },
+ "director": {
+  "decision": "accept",
+  "condition": "limits in CHANGELOG and green CI"
+ }
+}
