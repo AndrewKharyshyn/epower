@@ -1,3 +1,4 @@
+// M1008: pins re-pinned (turnover per km on paired drives, analyses/M1008_spec.md); old pins reproduced from the origin/main build.
 // M1007: charts pins re-pinned (turnover scenario views on the rated basis, analyses/M1007_spec.md); old pins reproduced from the origin/main build.
 // M1006: pins re-pinned for the W4 readability changes (days under each fuel week, count scale, warm-up drive strip, larger minimum text); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
@@ -66,10 +67,10 @@ const PIN_OTHER = {
   "compare": "ae98d6ee96af0dcbe953935a89de9e40ed3c8381f5e213a578596ca08127cd04"
  },
  "charts": {
-  "all": "954455c1df12b40a7b2846b76df068defe3a89e85f3e2af53b540b59a37972e6",
-  "warm": "db25c1577b97f139511583586c2db2f5a869d8aa47a23fe46a4c9a24a5c877a4",
-  "shoulder": "c2f707d01f7b2768c7488ca0ad934ebc915d3f16ba58e7139b2090ba574b27e9",
-  "cold": "f6420b1ae862501c1be2575402ef0d2619aef4ea3d13337362d944e4b7153248",
+  "all": "233b8f5a259a993016f60054fba9a7ac8951905aaeb34cf9438e3f5596e6011a",
+  "warm": "348bc33ac901b1a0b959293437de68c1f5d161dd60e97026810e62ff9e7e34d2",
+  "shoulder": "809fd5e3fb0e57c1d2280a9c7802d40438350cb633f54eba78a042e81367015c",
+  "cold": "7ffac8b8c091de1c629b1f1831d3d5525beca8ce89f00e3359832de26e35ca86",
   "compare": "6f3ecd972661198ec259705d9cad0c978946f90f97fc0c4038d7d39ba1f3c6f0"
  },
  "fuel": {
