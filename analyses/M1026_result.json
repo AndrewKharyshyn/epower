@@ -5,7 +5,7 @@
  "quantity": "model-derived circuit-model R0, typical (geometric) level, mOhm; intervals pointwise for the fitted surface",
  "freeze": "analyses/M1020_freeze.json",
  "freezeSha256": "9899e58090f5a1369e6ff77f387b90ae1c9368b58222d92c2d9bc0f6c3e762b8",
- "scriptSha256": "618b2ebac489e8a872aeef3c7f6a4e97438fbeeab6627403f09c034c439f7cc3",
+ "scriptSha256": "98a4b92cd1507553474652d91d39f756209499be52e1f395a05afe03d9ac1921",
  "evaluation": {
   "dtS": 1.153,
   "nDrives": 447,
@@ -64,6 +64,10 @@
     "fastDrivesFit",
     "staticModel",
     "twoRcModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "fastDrivesFit",
+    "twoRcModel"
    ]
   },
   "15 C, 65 %": {
@@ -90,6 +94,9 @@
    },
    "dependsOnModelForm": [
     "staticModel",
+    "twoRcModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
     "twoRcModel"
    ]
   },
@@ -118,6 +125,9 @@
    "dependsOnModelForm": [
     "staticModel",
     "twoRcModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "twoRcModel"
    ]
   },
   "20 C, 60 %": {
@@ -144,7 +154,8 @@
    },
    "dependsOnModelForm": [
     "staticModel"
-   ]
+   ],
+   "dependsOnModelFormExcludingStatic": []
   },
   "20 C, 65 %": {
    "R0mOhm": 137.10225839440884,
@@ -173,6 +184,11 @@
     "slowDrivesFit",
     "staticModel",
     "twoRcModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "fastDrivesFit",
+    "slowDrivesFit",
+    "twoRcModel"
    ]
   },
   "20 C, 70 %": {
@@ -200,6 +216,9 @@
    "dependsOnModelForm": [
     "staticModel",
     "twoRcModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "twoRcModel"
    ]
   },
   "25 C, 60 %": {
@@ -226,7 +245,8 @@
    },
    "dependsOnModelForm": [
     "staticModel"
-   ]
+   ],
+   "dependsOnModelFormExcludingStatic": []
   },
   "25 C, 65 %": {
    "R0mOhm": 119.56161311091236,
@@ -253,6 +273,9 @@
    "dependsOnModelForm": [
     "fastDrivesFit",
     "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "fastDrivesFit"
    ]
   },
   "30 C, 60 %": {
@@ -281,6 +304,10 @@
     "dtAtFastMedian",
     "fastDrivesFit",
     "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "dtAtFastMedian",
+    "fastDrivesFit"
    ]
   },
   "30 C, 65 %": {
@@ -308,6 +335,9 @@
    "dependsOnModelForm": [
     "fastDrivesFit",
     "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "fastDrivesFit"
    ]
   },
   "35 C, 60 %": {
@@ -335,6 +365,9 @@
    "dependsOnModelForm": [
     "slowDrivesFit",
     "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "slowDrivesFit"
    ]
   },
   "35 C, 65 %": {
@@ -362,6 +395,9 @@
    "dependsOnModelForm": [
     "fastDrivesFit",
     "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "fastDrivesFit"
    ]
   },
   "40 C, 60 %": {
@@ -388,7 +424,8 @@
    },
    "dependsOnModelForm": [
     "staticModel"
-   ]
+   ],
+   "dependsOnModelFormExcludingStatic": []
   },
   "40 C, 65 %": {
    "R0mOhm": 93.75663935865481,
@@ -414,7 +451,16 @@
    },
    "dependsOnModelForm": [
     "staticModel"
-   ]
+   ],
+   "dependsOnModelFormExcludingStatic": []
   }
- }
+ },
+ "notes": [
+  "fast and slow refits are read at their own median dt (0.915 and 1.308 s), so they mix a refit with a dt change; the protocol did not say which dt",
+  "the static column keeps 446 of 447 drives (values outside the physical range are dropped); it is a different quantity including polarisation, +27 to +44 % against R0",
+  "the static model flags every cell where it exists; 10 of 14 cells are flagged by something else; the dtAt* entries are input settings, not model forms",
+  "some flags lie near the interval edge and can change with the bootstrap seed (audit)",
+  "intervals resample days only: they exclude model misfit, the dt choice and the model form; week clustering widens them up to about 1.3 times (audit)",
+  "observedOverPredicted is an in-sample check"
+ ]
 }

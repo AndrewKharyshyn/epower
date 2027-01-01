@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1026 — the circuit-model resistance map (2027-01-01)
+
+New analysis 2 of the 2026-12-31 audit: the readable map of the estimator registered in M1020. It reads the frozen development fit only (no raw file, no later drive, no trend), so the 2027-05-11 scoring is untouched. Protocol `analyses/M1026_spec.md` (Rev 1 before any value), tool `tools/m1026_r_map_view.py`, result `analyses/M1026_result.json`. Blind audit reproduced every value (`analyses/M1026_audit.json`); Director accepted with disclosures. Descriptive, not for display; no dashboard change.
+
+Model-derived one-RC R0 at 65 % SoC: 162.4 mOhm (95 % CI 160.5-164.2; 11 drives, 10 days) at 15 C and 93.8 (92.5-94.9; 32 drives, 20 days) at 40 C; pointwise day-clustered intervals exclude model misfit. 14 cells are supported.
+
+Deviations and disclosures: fast and slow refits are read at their own median dt (0.915 and 1.308 s), so they mix a refit with a dt change; the protocol did not say which dt; the static column keeps 446 of 447 drives (values outside the physical range are dropped); it is a different quantity including polarisation, +27 to +44 % against R0; the static model flags every cell where it exists; 10 of 14 cells are flagged by something else; the dtAt* entries are input settings, not model forms; some flags lie near the interval edge and can change with the bootstrap seed (audit); intervals resample days only: they exclude model misfit, the dt choice and the model form; week clustering widens them up to about 1.3 times (audit); observedOverPredicted is an in-sample check.
+
 ## M1024 — the dashboard shows the one-time held-out look (2027-01-01)
 
 Wording change (`analyses/M1024_spec.md`). The engine start and stop paragraph still said the evaluation had not been run (it was, M1022). It now shows the result: absence of material degradation not established for either side, with both sides' figures, the charge-only comparison, the share outside the fitted range and the interval basis. New key `S.socHysteresisV2.prospectiveProtocol.look`, copied by `tools/m495_splice.py` from `analyses/M1022_result.json`. Director wording review: adopted verbatim. Old wording added to `language_gate.py`. No new analysis.

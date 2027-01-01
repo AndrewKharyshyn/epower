@@ -87,6 +87,23 @@ def build(dev, terms, month):
     return {"evaluation": {"dtS": dt0, "nDrives": int(len(dev)), "nDays": int(dev["date"].nunique())}, "cellStatus": cells, "cells": primary}
 
 
+def disclose(res, dev):
+    """Director decision on the M1026 result: disclosures only, no number changes."""
+    for rec in res["cells"].values():
+        rec["dependsOnModelFormExcludingStatic"] = [k for k in rec["dependsOnModelForm"] if k != "staticModel"]
+    fast, slow = dev[dev["dt"] < E.CADENCE_SPLIT_S], dev[dev["dt"] >= E.CADENCE_SPLIT_S]
+    ratio = [rec["sensitivities"]["staticModel"] / rec["R0mOhm"] - 1 for rec in res["cells"].values() if rec["sensitivities"]["staticModel"]]
+    res["notes"] = [
+        "fast and slow refits are read at their own median dt (%.3f and %.3f s), so they mix a refit with a dt change; the protocol did not say which dt" % (fast["dt"].median(), slow["dt"].median()),
+        "the static column keeps %d of %d drives (values outside the physical range are dropped); it is a different quantity including polarisation, %+.0f to %+.0f %% against R0" % (len(E.as_quantity(dev, "R_static")), len(dev), 100 * min(ratio), 100 * max(ratio)),
+        "the static model flags every cell where it exists; %d of %d cells are flagged by something else; the dtAt* entries are input settings, not model forms" % (sum(bool(r["dependsOnModelFormExcludingStatic"]) for r in res["cells"].values()), len(res["cells"])),
+        "some flags lie near the interval edge and can change with the bootstrap seed (audit)",
+        "intervals resample days only: they exclude model misfit, the dt choice and the model form; week clustering widens them up to about 1.3 times (audit)",
+        "observedOverPredicted is an in-sample check",
+    ]
+    return res
+
+
 def main():
     with open(os.path.join(ROOT, "analyses", "M1020_freeze.json"), encoding="utf-8") as fh:
         frz = json.load(fh)
@@ -102,6 +119,7 @@ def main():
     res = {"milestone": "M1026", "spec": "analyses/M1026_spec.md", "status": "descriptive, not for display", "quantity": "model-derived circuit-model R0, typical (geometric) level, mOhm; intervals pointwise for the fitted surface",
            "freeze": "analyses/M1020_freeze.json", "freezeSha256": M.sha_file(os.path.join(ROOT, "analyses", "M1020_freeze.json")), "scriptSha256": M.sha_file(os.path.abspath(__file__))}
     res.update(build(dev, frz["terms"], frz["heldMonth"]))
+    disclose(res, dev)
     M.write_json(os.path.join(ROOT, "analyses", "M1026_result.json"), res)
     print(json.dumps({"supportedCells": len(res["cells"]), "evaluation": res["evaluation"]}))
 
