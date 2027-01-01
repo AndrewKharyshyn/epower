@@ -13,7 +13,7 @@ PATTERN = re.compile(r"gross_throughput_kwh|gross_charge_kwh|gross_discharge_kwh
 # routed: the file takes the rule through tools/exposure_frame.py, tools/throughput_frame.py or throughput_rule.split
 ROUTED = ("cohort_arrays.py cohort_distributions.py compute_seasonal.py compute_summary_arrays.py energy_mc_precompute.py m297_comparison_cube.py "
           "records_disclosure.py refresh_seasonal_kpis.py semantic_gate.py sensitivity_gtr.py tools/capacity_basis.py "
-          "tools/cohort_support.py tools/dependence_sensitivity.py tools/exposure_control_build.py tools/exposure_frame.py tools/exposure_vector.py "
+          "tools/cohort_support.py tools/dependence_sensitivity.py tools/exposure_control_build.py tools/exposure_frame.py tools/exposure_vector.py tools/m1005_companions.py "
           "tools/gtr_closure_diag.py tools/gtr_interval_sens.py tools/ingest_core.py tools/integration_scenarios.py tools/m646_cohort_contrast.py "
           "tools/m827_alias_sensitivity.py tools/m999_splice.py tools/m1008_w5.py tools/records_support.py tools/rpm_unknown_charge.py tools/throughput_c1.py tools/urban_balance.py "
           "tools/urban_week_block.py tools/window_use.py tools/window_use_episodes.py "

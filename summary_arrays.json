@@ -11363,7 +11363,7 @@
    "metric": "Battery temp max",
    "value": "51°C",
    "drive": "Jul20 D3",
-   "note": "Hottest single pack probe in the dataset (row-wise max over sensors 1-4, M32). Sets the observed thermal ceiling of the buffer; the pack reached without runaway in these logs; a finite maximum is a sampled extremum, not a test of asymptotic thermal equilibrium. Set on: mixed-highway · 43.3 km / 44 min · peak 123 km/h · pack mean 46°C.",
+   "note": "Hottest single pack probe in the dataset (row-wise max over sensors 1-4, M32). This is an observed maximum, not a limit; the pack reached without runaway in these logs; a finite maximum is a sampled extremum, not a test of asymptotic thermal equilibrium. Set on: mixed-highway · 43.3 km / 44 min · peak 123 km/h · pack mean 46°C.",
    "sensor": 1,
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
@@ -11441,7 +11441,7 @@
    "metric": "Traction motor temperature",
    "value": "100°C",
    "drive": "Jun27 D7",
-   "note": "Hottest stator reading. Tracks pack temperature more strongly than speed (shared cooling environment) and stays far under the ~150°C class limit for this machine. Set on: highway · 121.4 km / 89 min · peak 146 km/h · pack mean 45°C.",
+   "note": "Hottest stator reading. Tracks pack temperature more strongly than speed (shared cooling environment). Set on: highway · 121.4 km / 89 min · peak 146 km/h · pack mean 45°C.",
    "disclosure": {
     "eligibilityRule": "sanity cap: T_motor_max <= 130 C (physical-plausibility bound on motor temperature)",
     "column": "T_motor_max",
@@ -100542,11 +100542,11 @@
   {
    "metric": "Peak charge currents",
    "note": null,
-   "urban": "50 A eng-charge (Dec06 D4) / 12 A dual-channel (Oct01 D2) / 30 A pure regen (Jul18 D8)",
-   "city": "50 A eng-charge (Dec06 D4) / 12 A dual-channel (Oct01 D2) / 30 A pure regen (Jul18 D8)",
-   "mixed": "83 A eng-charge (Nov29 D1) / 83 A dual-channel (Nov29 D1) / 67 A pure regen (Jul13 D3)",
-   "mixed_highway": "107 A eng-charge (Dec13 D6) / 107 A dual-channel (Dec13 D6) / 93 A pure regen (Dec13 D6)",
-   "highway": "144 A eng-charge (Jun27 D6) / 144 A dual-channel (Jun27 D6) / 100 A pure regen (Jun27 D5)"
+   "urban": "207 A eng-charge (Sep04 D3) / 190 A dual-channel (Aug25 D3) / 197 A pure regen (Aug30 D7)",
+   "city": "207 A eng-charge (Sep04 D3) / 190 A dual-channel (Aug25 D3) / 197 A pure regen (Aug30 D7)",
+   "mixed": "203 A eng-charge (Oct08 D3) / 146 A dual-channel (Oct03 D12) / 196 A pure regen (Oct03 D12)",
+   "mixed_highway": "208 A eng-charge (Jun27 D4) / 200 A dual-channel (Jul26 D3) / 198 A pure regen (Aug14 D6)",
+   "highway": "213 A eng-charge (Jun19 D3) / 213 A dual-channel (Jun19 D3) / 200 A pure regen (Jul26 D2)"
   },
   {
    "metric": "Peak discharge currents",
@@ -100563,7 +100563,7 @@
   "factor": "High-speed engine-on discharge (80-120 km/h)",
   "severity": "INFO",
   "status": "REFRAMED (M41)",
-  "detail": "M41 (2026-07-17) reframing: NOT generator saturation. Engine-on discharge share in the 80-120 km/h band is reproducible across the full logged window -- mean 48.3% of band time, range 13.1-79.4%, n=129 M14-valid drives (>=120 s band time) of 948 -- but decomposes into 54.2% transient power blending (|dv/dt|>=0.5 km/h/s or >30 A; p25-p75 41.3-67.3%) and 45.8% steady low-current discharge / generator load-point quantization. During these discharge seconds the calculated engine load averages 40.0% [39.2, 41.0] (p95 about 51%). In engine-on charging seconds it averages 40.0% (p95 about 49%); the difference of the means is 0.06 points [-0.20, 0.41]; no difference of the means is resolved (day-clustered 95% intervals; both arms are resampled by the same days; 129 drives, 61 days). 95% of these discharge seconds are at or below about 51%; the saturation screen requires more than 85%. Sustained-saturation gate (load>85% AND >30 A, >=5 s): 0.0 s across all 948 drives (0 affected, 934-drive PID coverage) -- a null result. Transient dual-channel peaks remain real and confirmed (213 A engine-charge, 36.4C, Jun19). Battery cycling at high speed is consistent with a control strategy; generator reserve is not logged."
+  "detail": "M41 (2026-07-17) reframing: NOT generator saturation. Engine-on discharge share in the 80-120 km/h band is reproducible across the full logged window -- mean 48.3% of band time, range 13.1-79.4%, n=129 M14-valid drives (>=120 s band time) of 948 -- but decomposes into 54.2% transient power blending (|dv/dt|>=0.5 km/h/s or >30 A; p25-p75 41.3-67.3%) and 45.8% steady low-current discharge / generator load-point quantization. During these discharge seconds the calculated engine load averages 40.0% [39.2, 41.0] (p95 about 51%). In engine-on charging seconds it averages 40.0% (p95 about 49%); the difference of the means is 0.06 points [-0.20, 0.41]; no difference of the means is resolved (day-clustered 95% intervals; both arms are resampled by the same days; 129 drives, 61 days). 95% of these discharge seconds are at or below about 51%; the saturation screen requires more than 85%. Sustained-saturation gate (load>85% AND >30 A, >=5 s): 0.0 s across all 948 drives (0 affected, 934-drive PID coverage) -- a null result. Transient dual-channel peaks remain real and confirmed (the peak charge current is listed on the Records tab). Battery cycling at high speed is consistent with a control strategy; generator reserve is not logged."
  },
  "eligibility": {
   "totalRows": 948,
@@ -102000,25 +102000,25 @@
     "sourceKey": "socHysteresisV2",
     "primary": {
      "label": "Blocked-day CV (socHysteresisV2.ladder.start.fiveVarDur)",
-     "value": 0.0572,
+     "value": 0.0538,
      "unit": "PR-AUC",
      "ci95": [
-      0.05226,
-      0.06138
+      0.049,
+      0.05795
      ],
      "support": {
-      "atRiskSeconds": 445178,
-      "events": 6249
+      "atRiskSeconds": 594672,
+      "events": 7912
      }
     },
     "checks": [
      {
       "label": "Rolling-origin CV (M222, genuine train-on-past-only)",
-      "value": 0.053,
+      "value": 0.0511,
       "unit": "PR-AUC",
       "support": {
-       "atRiskSeconds": 207618,
-       "events": 2494
+       "atRiskSeconds": 437102,
+       "events": 5104
       },
       "validationStatus": "partially confirmed"
      }
@@ -102090,7 +102090,7 @@
      }
     ],
     "validationStatus": "partially confirmed",
-    "notes": "powerFade and resistanceVreg are explicitly linked (resistanceVreg.primaryEstimandRef=powerFade): a magnitude difference is expected since one is adjusted for HV-current logging density and the other is not (see their own methodology strings for the full distinction) -- In the published linear-temperature model the powerFade day-clustered 95 % interval excludes zero. The resistanceVreg check interval excludes zero; it is a sensitivity on the same drives, not independent confirmation. The trend is not established and no fade rate is claimed. Secondary method (day random-intercept mixed-effects): cell spread 1.43 [1.06, 1.80] mV/month (bfgs converged after lbfgs raised; only one solver counted, so it is unverified); resistance 1.71 [0.22, 3.20] mOhm/month (bfgs converged after lbfgs raised; verified by a second solver). Cluster-robust OLS is authoritative for both, as already documented in degradationTrends.cellSpread/resistanceVreg themselves.",
+    "notes": "powerFade and resistanceVreg are explicitly linked (resistanceVreg.primaryEstimandRef=powerFade): a magnitude difference is expected since one is adjusted for HV-current logging density and the other is not (see their own methodology strings for the full distinction) -- In the published linear-temperature model the powerFade day-clustered 95 % interval excludes zero; its week-clustered sensitivity interval includes it. The resistanceVreg check interval excludes zero; it is a sensitivity on the same drives, not independent confirmation. The result depends on how temperature enters the model (5 of 6 specifications exclude zero). The trend is not established and no fade rate is claimed. Secondary method (day random-intercept mixed-effects): cell spread 1.43 [1.06, 1.80] mV/month (bfgs converged after lbfgs raised; only one solver counted, so it is unverified); resistance 1.71 [0.22, 3.20] mOhm/month (bfgs converged after lbfgs raised; verified by a second solver). Cluster-robust OLS is authoritative for both, as already documented in degradationTrends.cellSpread/resistanceVreg themselves.",
     "artifactIdentity": {
      "corpusHashShort": "9d43013775f0",
      "generatedAt": "2026-12-29T10:27:33.790479+00:00"
@@ -105609,19 +105609,19 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T02:25:14.832081+00:00",
+   "generatedAt": "2027-01-01T01:45:51.049560+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
-   "includedInReleaseAt": "2026-12-31T02:25:14.832081+00:00",
+   "includedInReleaseAt": "2027-01-01T01:45:51.049560+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    },
-   "computedAt": "2026-12-31T02:25:14.832081+00:00",
+   "computedAt": "2027-01-01T01:45:51.049560+00:00",
    "computationStatusNote": "M658: derived by tools/n06_bms_power_map.py from the raw possible-power channels and drive_master.csv (spec analyses/M657_spec.md Rev 1.2); descriptive, exploratory"
   },
   "bmsPowerMapComposite": {
@@ -105630,15 +105630,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-29T13:37:34.269958+00:00",
+   "generatedAt": "2027-01-01T02:04:29.174074+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M856: derived by tools/n06_composite.py from the cached per-drive possible-power statistics; additive composite (all logs, kW) view; descriptive mixture, not a correction",
-   "includedInReleaseAt": "2026-12-29T13:37:34.269958+00:00",
-   "computedAt": "2026-12-29T13:37:34.269958+00:00",
+   "includedInReleaseAt": "2027-01-01T02:04:29.174074+00:00",
+   "computedAt": "2027-01-01T02:04:29.174074+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -108231,15 +108231,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T15:49:58.678269+00:00",
+   "generatedAt": "2027-01-01T01:34:32.798986+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M343: computed by tools/engine_start_rate.py from the pipeline frame cache; additive, no published value recomputed; not M299-reproducible.",
-   "computedAt": "2026-12-31T15:49:58.678269+00:00",
-   "includedInReleaseAt": "2026-12-31T15:49:58.678269+00:00",
+   "computedAt": "2027-01-01T01:34:32.798986+00:00",
+   "includedInReleaseAt": "2027-01-01T01:34:32.798986+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -114270,15 +114270,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T16:32:52.441548+00:00",
+   "generatedAt": "2027-01-01T01:36:45.152193+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M1005: computed by tools/m1005_companions.py from the staged raw files and the master; additive, no published value recomputed.",
-   "computedAt": "2026-12-31T16:32:52.441548+00:00",
-   "includedInReleaseAt": "2026-12-31T16:32:52.441548+00:00",
+   "computedAt": "2027-01-01T01:36:45.152193+00:00",
+   "includedInReleaseAt": "2027-01-01T01:36:45.152193+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -150133,7 +150133,7 @@
         "pairedSeconds": 224211.2,
         "note": "the logged charge power is rarely near the reported limit, so the check has little power to detect an imposed cap or a saturated byte"
        },
-       "note": "descriptive; exceedance is rare at the logged maximum and absent below it; not evidence for or against saturation; the battery-current sign convention (charge-positive) is assumed"
+       "note": "descriptive; exceedance is rare at the logged maximum; none is seen below it; not evidence for or against saturation; the battery-current sign convention (charge-positive) is assumed"
       }
      },
      "cadenceRegimeSensitivity": {
@@ -156291,7 +156291,7 @@
         "pairedSeconds": 436367.4,
         "note": "the logged charge power is rarely near the reported limit, so the check has little power to detect an imposed cap or a saturated byte"
        },
-       "note": "descriptive; exceedance is rare at the logged maximum and absent below it; not evidence for or against saturation; the battery-current sign convention (charge-positive) is assumed"
+       "note": "descriptive; exceedance is rare at the logged maximum; below it the share is 0.04 % of that time; not evidence for or against saturation; the battery-current sign convention (charge-positive) is assumed"
       }
      },
      "cadenceRegimeSensitivity": {
@@ -160059,7 +160059,7 @@
    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
    "nCanonicalCleanDrives": 946,
    "nDrivesWithChannel": 714,
-   "scriptSha256": "37f030c99fcf98fcd07d6214687624b76c2fe3ffcf01e1a6b34d30534deef532"
+   "scriptSha256": "7ede46c445acd8e2d54c789418809efe3b9c3f3bfe0bc8599cd946b3804cd7a6"
   }
  },
  "bmsPowerMapComposite": {
@@ -167263,7 +167263,7 @@
       "pairedSeconds": 660578.5,
       "note": "the logged charge power is rarely near the reported limit, so the check has little power to detect an imposed cap or a saturated byte"
      },
-     "note": "descriptive; exceedance is rare at the logged maximum and absent below it; not evidence for or against saturation; the battery-current sign convention (charge-positive) is assumed"
+     "note": "descriptive; exceedance is rare at the logged maximum; below it the share is 0.03 % of that time; not evidence for or against saturation; the battery-current sign convention (charge-positive) is assumed"
     }
    },
    "cadenceRegimeSensitivity": {
@@ -248238,77 +248238,77 @@
    "name": "onsets with a supported off interval",
    "windowS": 3,
    "maxSampleAgeS": 2,
-   "definition": "each of the 3 grid seconds before the onset has a raw rpm sample at most 2 s old, all at or below 400 rev/min; the detector, the km and the released rate are unchanged",
+   "definition": "each of the 3 grid seconds before the onset has a raw rpm sample at most 2 s old at the end of that second, all at or below 400 rev/min; the detector, the km and the released rate are unchanged",
    "primary": {
     "all": {
-     "est": 59.54295,
+     "est": 57.94292,
      "ci95": [
-      54.80968,
-      65.37019
+      53.40105,
+      63.59198
      ],
      "nTrips": 943,
      "nDays": 177,
      "support": "ci",
-     "nStarts": 7666,
+     "nStarts": 7460,
      "km": 12874.7
     },
     "warm": {
-     "est": 60.37326,
+     "est": 58.24727,
      "ci95": [
-      54.88401,
-      67.66362
+      53.02484,
+      65.17371
      ],
      "nTrips": 420,
      "nDays": 100,
      "support": "ci",
-     "nStarts": 4998,
+     "nStarts": 4822,
      "km": 8278.5
     },
     "shoulder": {
-     "est": 61.82892,
+     "est": 60.72411,
      "ci95": [
-      53.21448,
-      74.28962
+      51.87865,
+      73.42085
      ],
      "nTrips": 223,
      "nDays": 64,
      "support": "ci",
-     "nStarts": 1511,
+     "nStarts": 1484,
      "km": 2443.8
     },
     "cold": {
-     "est": 53.75395,
+     "est": 53.61457,
      "ci95": [
-      46.32765,
-      67.6927
+      46.26725,
+      67.48571
      ],
      "nTrips": 300,
      "nDays": 54,
      "support": "ci",
-     "nStarts": 1157,
+     "nStarts": 1154,
      "km": 2152.4
     }
    },
    "nOnsets": 10257,
-   "nSupported": 7666,
-   "shareSupported": 0.7474,
+   "nSupported": 7460,
+   "shareSupported": 0.7273,
    "failShares": {
-    "observedOn": 0.244,
-    "noFreshSample": 0.0066,
+    "observedOn": 0.2435,
+    "noFreshSample": 0.0272,
     "beforeLog": 0.0019
    },
    "byCadence": {
     "fast": {
      "supported": {
-      "est": 54.21547,
+      "est": 54.12803,
       "ci95": [
-       48.22512,
-       62.37581
+       48.15618,
+       62.26625
       ],
       "nTrips": 501,
       "nDays": 92,
       "support": "ci",
-      "nStarts": 2480,
+      "nStarts": 2476,
       "km": 4574.3
      },
      "released": {
@@ -248325,21 +248325,21 @@
      },
      "failShares": {
       "observedOn": 0.312,
-      "noFreshSample": 0.0003,
+      "noFreshSample": 0.0014,
       "beforeLog": 0.003
      }
     },
     "slow": {
      "supported": {
-      "est": 62.88889,
+      "est": 60.39506,
       "ci95": [
-       56.92436,
-       71.66572
+       54.68288,
+       68.80011
       ],
       "nTrips": 433,
       "nDays": 95,
       "support": "ci",
-      "nStarts": 5094,
+      "nStarts": 4892,
       "km": 8100.0
      },
      "released": {
@@ -248355,26 +248355,26 @@
       "km": 8100.0
      },
      "failShares": {
-      "observedOn": 0.2027,
-      "noFreshSample": 0.0103,
+      "observedOn": 0.2019,
+      "noFreshSample": 0.0423,
       "beforeLog": 0.0014
      }
     }
    },
    "window5s": {
     "all": {
-     "est": 52.05542,
+     "est": 50.33888,
      "ci95": [
-      47.69067,
-      57.35146
+      46.16989,
+      55.4436
      ],
      "nTrips": 943,
      "nDays": 177,
      "support": "ci",
-     "nStarts": 6702,
+     "nStarts": 6481,
      "km": 12874.7
     },
-    "shareSupported": 0.6534
+    "shareSupported": 0.6319
    }
   },
   "byCoolantBand": {
@@ -802637,15 +802637,15 @@
      "nDrives": 934,
      "per1000km": 52.21,
      "otherRuleCycles": 636.8,
-     "otherRulePer1000km": 50.18
+     "otherRulePer1000km": 50.19
     },
     {
      "key": "energy2p1",
      "label": "Energy throughput, FCE (two 2.1 kWh passes; capacity not verified)",
-     "cycles": 550.5,
+     "cycles": 572.7,
      "km": 12689.1,
      "nDrives": 934,
-     "per1000km": 43.39
+     "per1000km": 45.13
     },
     {
      "key": "rainflow",
@@ -802661,7 +802661,7 @@
      "cycles": 653.6,
      "km": 12689.1,
      "nDrives": 934,
-     "per1000km": 51.51
+     "per1000km": 51.5
     }
    ],
    "rule": "c1",

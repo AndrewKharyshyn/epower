@@ -34,6 +34,18 @@ MIN_COVERAGE = 0.25
 SOC_LADDER = ("55-60", "60-63", "63-66")      # reading ladder band: SoC 55 to 66 %
 
 
+
+def exceedance_note(below):
+    """M1011 (audit F12): the sentence follows the share below the logged maximum."""
+    if below is None:
+        tail = "below it the share is not available"
+    elif below == 0:
+        tail = "none is seen below it"
+    else:
+        tail = "below it the share is %.2f %% of that time" % (100 * below)
+    return "descriptive; exceedance is rare at the logged maximum; " + tail + "; not evidence for or against saturation; the battery-current sign convention (charge-positive) is assumed"
+
+
 def t_bin(v):
     return int(np.floor(v / 5.0) * 5)
 
@@ -376,7 +388,7 @@ def aggregate(stats, meta, nb=NB):
                                                         "limitBelowMaximum": {"share": None if not np.isfinite(pt[1]) else round(float(pt[1]), 4), "ci95": cinterval(1)},
                                                         "power": {"timeShareLoggedChargePowerAbove50kW": round(pw_s / pr_s, 4) if pr_s else None, "pairedSeconds": round(pr_s, 1),
                                                                   "note": "the logged charge power is rarely near the reported limit, so the check has little power to detect an imposed cap or a saturated byte"},
-                                                        "note": "descriptive; exceedance is rare at the logged maximum and absent below it; not evidence for or against saturation; the battery-current sign convention (charge-positive) is assumed"}
+                                                        "note": exceedance_note(None if not np.isfinite(pt[1]) else float(pt[1]))}
                 ev["saturation"] = sat
             # cadence-regime sensitivity: per regime, share of time at the logged maximum and the median by pack-temperature bin pooled over SoC (point values)
             reg = {}

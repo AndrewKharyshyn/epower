@@ -89,7 +89,7 @@ def raw_rpm(df):
 
 def support_class(ts, rv, grid_s, j, window, thr=ONSET_RPM, max_age=2.0):
     """M1005 S3: is the engine-off interval before the onset at grid row j supported? Each of the `window` grid seconds before it needs a raw sample at most max_age
-    seconds old, all <= thr. -> 'supported' | 'beforeLog' | 'observedOn' | 'noFreshSample' (first failing reason in that order)."""
+    seconds old at the END of that second, all <= thr. -> 'supported' | 'beforeLog' | 'observedOn' | 'noFreshSample' (first failing reason in that order)."""
     if j - window < 0:
         return "beforeLog"
     stale = False
@@ -99,7 +99,7 @@ def support_class(ts, rv, grid_s, j, window, thr=ONSET_RPM, max_age=2.0):
         lo = np.searchsorted(ts, s, side="left")
         if np.any(rv[lo:hi] > thr):
             return "observedOn"
-        if hi == 0 or s - ts[hi - 1] > max_age:
+        if hi == 0 or s + 1.0 - ts[hi - 1] > max_age:       # M1012 (audit N07): end-of-second age clock
             stale = True
         elif rv[hi - 1] > thr:
             return "observedOn"
@@ -195,7 +195,7 @@ def main():
         return est(sub.assign(n=sub[col])) if len(sub) else None
     tot = max(int(prim.n.sum()), 1)
     res["supportedOff"] = {"name": "onsets with a supported off interval", "windowS": 3, "maxSampleAgeS": 2,
-                           "definition": "each of the 3 grid seconds before the onset has a raw rpm sample at most 2 s old, all at or below 400 rev/min; the detector, the km and the released rate are unchanged",
+                           "definition": "each of the 3 grid seconds before the onset has a raw rpm sample at most 2 s old at the end of that second, all at or below 400 rev/min; the detector, the km and the released rate are unchanged",
                            "primary": {k: v for k, v in block(prim.assign(n=prim.sup3)).items() if k != "coldBelowSupport"},
                            "nOnsets": int(prim.n.sum()), "nSupported": int(prim.sup3.sum()), "shareSupported": round(float(prim.sup3.sum()) / tot, 4),
                            "failShares": {k: round(float(prim[f"f3_{k}"].sum()) / tot, 4) for k in SUPPORT_FAILS},
