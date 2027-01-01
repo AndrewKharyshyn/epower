@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1018 (2027-01-01): Start-rate ratio shown by charge-level bin (general audit of 2026-12-31, D11)
+
+**Why.** One pooled high-speed-to-stationary start ratio (about 22) hid per-bin ratios from 2.3 to 150. The parked-hours totals did not say in their heading that each gap is treated as one uninterrupted stop (M998-01).
+
+**Change.** The sentence now lists each stored bin with its ratio, interval and start counts (`S.socHysteresis.startRatioClustered.perBin`). The parked-hours heading says it is an uninterrupted-stop scenario. No computed value changed. Not an article figure (owner rule for `startRatioClustered`).
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged).
+
 ## M1017 (2027-01-01): Resistance card leads with the quadratic temperature control (general audit of 2026-12-31, D2)
 
 **Why.** The card opened with the linear-temperature slope, the worst-predicting temperature form, although the registered rule had made the quadratic form primary (M968). Owner decision of 2027-01-01: lead with the registered quadratic slope.
