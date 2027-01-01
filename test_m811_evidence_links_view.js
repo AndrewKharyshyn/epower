@@ -1,5 +1,6 @@
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1025: pins re-pinned (added definition and limitation sentences, analyses/M1025_spec.md); old pins reproduced from the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1021: pins re-pinned (bracketed milestone codes removed, analyses/M1021_spec.md); old pins reproduced from the origin/main build.
@@ -76,11 +77,11 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M986: fuel pins re-pinned (new weekly fuel consumption section with season and ambient; analyses/M986_spec.md).
 const PIN_OTHER = {
  "overview": {
-  "all": "dbb2f3c33295f4d785e0e583c43bc18a508db7f791c4784fc15663681d3d129c",
-  "warm": "3f88b4b76fa144dfc5db23f071aeac4bb113c1e6645fab45560b513145240b40",
-  "shoulder": "f5711969a80b72587405ef44e2b8e72877a2176450d70bb44149511679d2c416",
-  "cold": "1bf785103fe813d2c5d2ae3fa3910e19f82475d0bb686c787b9bd0caca919c4f",
-  "compare": "5f2415f849130d761098433492e4f5dcc1c362be3394b64bdf191cd2171f3818"
+  "all": "fe484b2ae5693f184df7da0f220a595bde16dce9914b98e0cf1d204687962119",
+  "warm": "cb2f5bf6a938b21863c019d368ec942b170a96a0462f972e45b4af8e18651d9b",
+  "shoulder": "b50c1728cadfd8e475ef0bef29e9b6357d13cbf00666523e9d1ebdafb0f5e789",
+  "cold": "00ceed26bd84669d10870e85f92d48cff369dbdd9b1789837cfb56ea38cd9a49",
+  "compare": "f25c8b08c3caef8979100cac4533e3a6e54211a23351b091bafcc829279ef1ae"
  },
  "charts": {
   "all": "24f25a236bebdf3315ef10010acecf8b66f705998ab9dc7bbcde9f865572e717",
@@ -111,11 +112,11 @@ const PIN_OTHER = {
   "compare": "562113e174f33a6e34ad8b17de850aeeab83018fc9e8c64dad7364a06dec8a49"
  },
  "thermal": {
-  "all": "1310a9f8c1f7a99557d468dd483615ada228f0dc47b11839eeb97a7a538c2bf7",
-  "warm": "0f23770a12532e6ce8239fce071a020bce89dcd9c5ec1949cd0bb72e7a4b650e",
-  "shoulder": "0f23770a12532e6ce8239fce071a020bce89dcd9c5ec1949cd0bb72e7a4b650e",
-  "cold": "b0ea615c67592b94df8a16ed5a4390448af7c84fbd34167141bafe526224b4e3",
-  "compare": "82985dd2cadd1bbc0d27237ae674f05a334d6fe5f9fb3ec22b374cc829c08f8b"
+  "all": "011cc09d847a319a98c9560684101656ca2441a5eef522d8157ade5c4d365228",
+  "warm": "2a7317b98659c14e6efb6dcd8358df5d0c8585e5beb59fd2c702cd8c3ad503eb",
+  "shoulder": "2a7317b98659c14e6efb6dcd8358df5d0c8585e5beb59fd2c702cd8c3ad503eb",
+  "cold": "1472d7edbc0bfb26ee40b6f7857cf376ba24f80c2b09b80ac55119059cee4d1a",
+  "compare": "35f22bf91f17facbe8fde5875076afa7376019387a74ed860a9494c38dacdfc3"
  },
  "records": {
   "all": "abb331202b81b9970b4c1d3b89c50f6938b865d3e1e2c6d859f33ac7a67c4266",

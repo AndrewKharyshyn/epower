@@ -184,6 +184,7 @@ def main():
     res = {"milestone": "M1028", "spec": "analyses/M1028_spec.md", "status": "descriptive; held-reading hours of logged driving only, never measured or parked hours; no dashboard change",
            "nDrives": len(d), "nDays": int(d["date"].nunique()), "window": [first, last], "bandsC": "lt10 < 10 <= 10to25 < 25 <= 25to35 < 35 <= ge35",
            "windowHours": window, "unknownHoursByCause": causes, "annualHours": annual,
+           "nDrivesWithReadings": len(withT), "nMonthsUnsupported": sum(1 for m in support if not support[m]["supported"]), "holdS": int(HOLDS[0]),
            "gap": {"unobservedCalendarShare": round(unobs, 4), "headlineRangeOnly": bool(unobs > AM.GAP_BOUND)},
            "holdSensitivity": holds, "spanningTwoBands": multi, "meanCheckMismatches": {"n": len(mism), "first": mism[:10]},
            "notes": ["intervals resample calendar days only; they do not cover the hold rule or probe error", "unknown is not redistributed"]}

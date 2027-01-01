@@ -2035,6 +2035,7 @@
     "analyses/M908_carried_leaves.json"
    ]
   },
+  {"id": "m1033_cards", "title": "M1033 (analyses/M1033_spec.md): rerun the frozen tools tools/buffer_timescale.py and tools/m1028_temp_hours.py on the live master and copy the displayed fields into the payload blocks bufferTimescale and temperatureHours (+ stamps); needs raw/", "cmd": ["python3", "tools/m1033_cards.py", "--run", "--splice"], "verified": false, "outputs": ["summary_arrays.json", "analyses/M1023_result.json", "analyses/M1028_result.json"], "writes": ["arrays:bufferTimescale", "arrays:temperatureHours"]},
   {
    "id": "coverage_and_brackets",
    "title": "M1008 coverage selectivity ranges and decimation resolution bracket table -> coverageBounds, decimationTable (additive; reads fuelAnalytics, the master, the registered cloud results and the stored brackets)",
