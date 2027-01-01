@@ -390,7 +390,7 @@ function SocSpeedPowerMaps() {
   const fastNote = fast.length > 0 && fast.every(c => c.x > 0);
   const fill = x => { const a = 0.08 + 0.72 * Math.min(1, Math.abs(x) / top); return x >= 0 ? "rgba(37,99,235," + a.toFixed(3) + ")" : "rgba(220,38,38," + a.toFixed(3) + ")"; };
   const sg = x => (x > 0 ? "+" : "") + x.toFixed(1);
-  const th = {padding:"3px 4px",fontSize:11,color:"#64748b",fontWeight:600,textAlign:"center",whiteSpace:"nowrap"};
+  const th = {padding:"3px 2px",fontSize:11,color:"#64748b",fontWeight:600,textAlign:"center",whiteSpace:"nowrap"};
   return (<div data-soc-speed-maps="1">
     <div style={{fontSize:11,color:"#64748b",marginBottom:8}}>
       Average net battery power calculated from logged pack voltage and current, by pack charge level (rows) and vehicle speed (columns); charge positive, kW.
@@ -403,11 +403,11 @@ function SocSpeedPowerMaps() {
         <thead><tr><th style={th}>SoC % / km/h</th>{cols.map(j => <th key={j} style={th}>{rng(M.speedAxis[j], M.speedHalfWidth)}</th>)}</tr></thead>
         <tbody>{rows.map(i => (<tr key={i}><th style={th}>{rng(M.socAxis[i], M.socHalfWidth)}</th>{cols.map(j => {
           const x = net[k].values[i][j];
-          if (x == null) return <td key={j} style={{border:"1px solid #e2e8f0",minWidth:44,height:22}}/>;
+          if (x == null) return <td key={j} style={{border:"1px solid #e2e8f0",minWidth:40,height:22}}/>;
           const open = net[k].signNotEstablished[i][j], expl = net[k].exploratory[i][j], c = chg[k].values[i][j];
           const tip = sg(x) + " kW, 95% interval " + sg(net[k].lo[i][j]) + " to " + sg(net[k].hi[i][j]) + "; " + net[k].nDays[i][j] + " days, " + net[k].n[i][j] + " s"
             + (c == null ? "" : "; charging in " + (100 * c).toFixed(0) + "% of seconds (day average)") + (open ? "; sign not established" : "") + (expl ? "; exploratory" : "");
-          return <td key={j} title={tip} style={{border:expl ? "1px dashed #475569" : "1px solid #e2e8f0",minWidth:44,height:22,textAlign:"center",color:"#0f172a",
+          return <td key={j} title={tip} style={{border:expl ? "1px dashed #475569" : "1px solid #e2e8f0",minWidth:40,height:22,textAlign:"center",color:"#0f172a",
             backgroundColor:fill(x),backgroundImage:open ? "repeating-linear-gradient(45deg,rgba(255,255,255,0.85) 0 3px,transparent 3px 6px)" : "none"}}>{sg(x)}</td>;
         })}</tr>))}</tbody>
       </table>
@@ -603,7 +603,7 @@ function AmbientTimeline({ rows }) {
         {months.map(k => <text key={k} x={xS(k + "-01") < PL ? PL : xS(k + "-01")} y={PT + ph + 12} fontSize={8} fill="#64748b">{k}</text>)}
         <text x={10} y={PT + ph / 2} textAnchor="middle" fontSize={8.5} fill="#64748b" transform={`rotate(-90 10 ${PT + ph / 2})`}>ambient, °C</text>
       </svg>
-      <div style={{ fontSize: 9.5, color: "#64748b" }}><span style={{ color: COL.warm, fontWeight: 700 }}>●</span> warm <span style={{ color: COL.shoulder, fontWeight: 700 }}>●</span> shoulder <span style={{ color: COL.cold, fontWeight: 700 }}>●</span> cold (thermal class of the drive) · dashed line = 0 °C</div>
+      <div style={{ fontSize: 11, color: "#64748b" }}><span style={{ color: COL.warm, fontWeight: 700 }}>●</span> warm <span style={{ color: COL.shoulder, fontWeight: 700 }}>●</span> shoulder <span style={{ color: COL.cold, fontWeight: 700 }}>●</span> cold (thermal class of the drive) · dashed line = 0 °C</div>
     </div>
   );
 }
@@ -623,7 +623,7 @@ function AmbientSequenceLines({ rows }) {
   const path = days.map((d, i) => (i ? "L" : "M") + xS(d).toFixed(1) + " " + yS(byDay[d].reduce((x, y) => x + y, 0) / byDay[d].length).toFixed(1)).join(" ");
   return (
     <div data-ambient-sequence="1" style={{ marginBottom: 10 }}>
-      <div style={{ fontSize: 10.5, fontWeight: 700, color: "#0f172a", marginBottom: 2 }}>Ambient temperature oscillation over the study window (mean temperature per drive, daily means)</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: "#0f172a", marginBottom: 2 }}>Ambient temperature oscillation over the study window (mean temperature per drive, daily means)</div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Driver-recorded mean ambient temperature of each drive, with the daily mean as a line, over the study window">
         {ticks.map(v => (<g key={v}><line x1={PL} x2={W - PR} y1={yS(v)} y2={yS(v)} stroke={v === 0 ? "#475569" : "#f1f5f9"} strokeWidth={1} strokeDasharray={v === 0 ? "3 3" : undefined} /><text x={PL - 4} y={yS(v) + 3} textAnchor="end" fontSize={8} fill="#94a3b8">{v}</text></g>))}
         {R.map((r, i) => <circle key={i} cx={xS(r.d)} cy={yS(r.m)} r={1.3} fill="#2563eb" opacity={0.35} />)}
@@ -632,7 +632,7 @@ function AmbientSequenceLines({ rows }) {
         <text x={PL + pw / 2} y={H - 4} textAnchor="middle" fontSize={8.5} fill="#64748b">calendar date of the drive</text>
         <text x={10} y={PT + ph / 2} textAnchor="middle" fontSize={8.5} fill="#64748b" transform={`rotate(-90 10 ${PT + ph / 2})`}>ambient, °C</text>
       </svg>
-      <div style={{ fontSize: 9.5, color: "#64748b" }}>Dots = mean temperature of each drive; line = mean of those values for each calendar day (days without drives are skipped). {R.length} drives on {days.length} days. Driver-recorded dashboard readouts, uncalibrated sensor class.</div>
+      <div style={{ fontSize: 11, color: "#64748b" }}>Dots = mean temperature of each drive; line = mean of those values for each calendar day (days without drives are skipped). {R.length} drives on {days.length} days. Driver-recorded dashboard readouts, uncalibrated sensor class.</div>
     </div>
   );
 }
@@ -1124,7 +1124,7 @@ function IntervalForest({ rows, xLabel, zero=true, refLine, refText="zero", colo
           );
         })}
       </svg>
-      <div style={{ fontSize: 9, color: "#94a3b8", marginTop: 2 }}>Dot = estimate, line = {intervalName}{refV !== null ? `, dashed line = ${refText}` : ""}; an open dot has no interval in the table{M.rows.some(r => r.kind === "range") ? "; a line without a dot is an interval the table prints without a point estimate" : ""}. {caption}</div>
+      <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>Dot = estimate, line = {intervalName}{refV !== null ? `, dashed line = ${refText}` : ""}; an open dot has no interval in the table{M.rows.some(r => r.kind === "range") ? "; a line without a dot is an interval the table prints without a point estimate" : ""}. {caption}</div>
     </div>
   );
 }
@@ -1163,7 +1163,7 @@ function ChartWithTable({ chart, children, label="Show table" }) {
     <div data-chart-with-table="1">
       {chart}
       <details style={{ marginTop: 4 }}>
-        <summary style={{ fontSize: 9.5, color: "#64748b", cursor: "pointer" }}>{label}</summary>
+        <summary style={{ fontSize: 11, color: "#64748b", cursor: "pointer" }}>{label}</summary>
         {children}
       </details>
     </div>
@@ -1203,7 +1203,7 @@ function ShareStack({ rows, keys, ariaLabel, caption, lblW=210, digits }) {
   const xS = v => lblW + Math.min(v, 100) / 100 * pw, col = Object.fromEntries(keys.map(k => [k.k, k.color])), lab = Object.fromEntries(keys.map(k => [k.k, k.label]));
   return (
     <div data-share-stack="1">
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, fontSize: 9.5, color: "#475569", marginBottom: 2 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, fontSize: 11, color: "#475569", marginBottom: 2 }}>
         {keys.map(k => <span key={k.k}><span style={{ display: "inline-block", width: 9, height: 9, background: k.color, marginRight: 4 }}></span>{k.label}</span>)}
       </div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel} style={{ overflow: "visible" }}>
@@ -1228,7 +1228,7 @@ function ShareStack({ rows, keys, ariaLabel, caption, lblW=210, digits }) {
           );
         })}
       </svg>
-      <div style={{ fontSize: 9, color: "#94a3b8", marginTop: 2 }}>Bars are the shares printed in the table (percent of generator-active seconds); they are not rescaled. {caption}</div>
+      <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>Bars are the shares printed in the table (percent of generator-active seconds); they are not rescaled. {caption}</div>
     </div>
   );
 }
@@ -1239,7 +1239,7 @@ function DumbbellPlot({ rows, keys, spanKeys, xLabel, ariaLabel, caption, fmt, l
   const xS = v => lblW + (v - M.min) / (M.max - M.min) * pw, fv = fmt || (v => v.toFixed(2));
   return (
     <div data-dumbbell="1">
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, fontSize: 9.5, color: "#475569", marginBottom: 2 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, fontSize: 11, color: "#475569", marginBottom: 2 }}>
         {keys.map(k => <span key={k.k}><span style={{ display: "inline-block", width: 9, height: 9, borderRadius: 5, background: k.color, marginRight: 4 }}></span>{k.label}</span>)}
       </div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel || xLabel} style={{ overflow: "visible" }}>
@@ -1262,7 +1262,7 @@ function DumbbellPlot({ rows, keys, spanKeys, xLabel, ariaLabel, caption, fmt, l
           );
         })}
       </svg>
-      <div style={{ fontSize: 9, color: "#94a3b8", marginTop: 2 }}>{caption}</div>
+      <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>{caption}</div>
     </div>
   );
 }
@@ -1314,7 +1314,7 @@ function BandSeries({ series, xLabel, yLabel, xlog=false, zero=false, refLine, y
   const COL = ["#2563eb", "#ea580c", "#059669", "#7c3aed"];
   return (
     <div data-band-series="1">
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, fontSize: 9.5, color: "#475569", marginBottom: 2 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, fontSize: 11, color: "#475569", marginBottom: 2 }}>
         {M.series.map((s, i) => <span key={i}><span style={{ display: "inline-block", width: 16, borderTop: `2px ${s.dash ? "dashed" : "solid"} ${s.color || COL[i % 4]}`, verticalAlign: "middle", marginRight: 4 }}></span>{s.label}</span>)}
         {M.series.some(s => s.pts.some(p => p.bound)) && <span><span style={{ display: "inline-block", width: 12, height: 8, background: "#e2e8f0", border: "1px solid #cbd5e1", verticalAlign: "middle", marginRight: 4 }}></span>{M.boundLabel || "identification bounds (not an interval)"}</span>}
       </div>
@@ -1371,7 +1371,7 @@ function BandSeries({ series, xLabel, yLabel, xlog=false, zero=false, refLine, y
           });
         })()}
       </svg>
-      <div style={{ fontSize: 9, color: "#94a3b8", marginTop: 2 }}>Dot = estimate, bar = 95% interval; an open dot has no interval in the table; a gap in the line is a point the table does not support. {caption}</div>
+      <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>Dot = estimate, bar = 95% interval; an open dot has no interval in the table; a gap in the line is a point the table does not support. {caption}</div>
     </div>
   );
 }
@@ -2626,7 +2626,7 @@ function CycleProjectionChart() {
       cls
     }) => /*#__PURE__*/React.createElement("span", {
       style: {
-        fontSize: 8,
+        fontSize: 11,
         fontWeight: 700,
         color: EV[cls].c,
         background: EV[cls].bg,
@@ -2661,7 +2661,7 @@ function CycleProjectionChart() {
       }
     }, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         fontWeight: 800,
         letterSpacing: 0.4,
         color: "#6d28d9",
@@ -2672,7 +2672,7 @@ function CycleProjectionChart() {
       }
     }, "MODELED EXPOSURE · CAPACITY FADE NOT MEASURED"), /*#__PURE__*/React.createElement("span", {
       style: {
-        fontSize: 9,
+        fontSize: 11,
         color: "#7c3aed"
       }
     }, fmC.evidenceStatus)), /*#__PURE__*/React.createElement("div", {
@@ -2739,31 +2739,31 @@ function CycleProjectionChart() {
       }
     }, m.v, /*#__PURE__*/React.createElement("span", {
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         fontWeight: 600,
         color: "#64748b"
       }
     }, " ", m.u)), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10.5,
+        fontSize: 11,
         color: "#334155",
         fontWeight: 600
       }
     }, m.l), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 9,
+        fontSize: 11,
         color: "#64748b"
       }
     }, m.s)))), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#94a3b8",
         marginTop: 7,
         lineHeight: 1.5
       }
     }, "An annualized rate is ", /*#__PURE__*/React.createElement("em", null, "derived"), ", estimated, not directly observed: the per-class GTC/km intensities come from ", S.totalDrives, " logged drives, but annualization also assumes an annual distance (~", annualKm?.toLocaleString("en-US"), " km/yr) and a seasonal weighting."))), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10.5,
+        fontSize: 11,
         color: "#475569",
         background: "#f8fafc",
         border: "1px solid #e2e8f0",
@@ -2786,7 +2786,7 @@ function CycleProjectionChart() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         fontWeight: 700,
         color: "#64748b",
         marginBottom: 5
@@ -2828,7 +2828,7 @@ function CycleProjectionChart() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 9,
+        fontSize: 11,
         fontWeight: 800,
         color: s.c
       }
@@ -2840,14 +2840,14 @@ function CycleProjectionChart() {
       }
     }, s.t), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#64748b",
         marginTop: 2,
         lineHeight: 1.45
       }
     }, s.d)))), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#6d28d9",
         background: "#f5f3ff",
         border: "1px solid #ddd6fe",
@@ -2858,7 +2858,7 @@ function CycleProjectionChart() {
       }
     }, "The model stops at cycling exposure. No pack-calibrated function is available to convert this exposure into a capacity-loss percentage or remaining life.")), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         fontWeight: 700,
         color: "#64748b",
         marginBottom: 3
@@ -2885,14 +2885,14 @@ function CycleProjectionChart() {
         x: PADL,
         y: y + 12,
         textAnchor: "start",
-        fontSize: 9.5,
+        fontSize: 11,
         fontWeight: emphObs || emphSel ? 800 : 600,
         fill: EV[cls].c
       }, r.label), /*#__PURE__*/React.createElement("text", {
         x: CW - 2,
         y: y + 12,
         textAnchor: "end",
-        fontSize: 7.5,
+        fontSize: 11,
         fill: "#94a3b8"
       }, sub), /*#__PURE__*/React.createElement("rect", {
         x: PADL,
@@ -2907,18 +2907,18 @@ function CycleProjectionChart() {
       }), /*#__PURE__*/React.createElement("text", {
         x: PADL + w + 6,
         y: y + 28,
-        fontSize: 10,
+        fontSize: 11,
         fontWeight: 800,
         fill: "#0f172a"
       }, r.rateGtcYr.toLocaleString("en-US")), /*#__PURE__*/React.createElement("text", {
         x: PADL + w + 40,
         y: y + 28,
-        fontSize: 7.5,
+        fontSize: 11,
         fill: "#94a3b8"
       }, p1 != null ? `${p1.toFixed(1)} GTC/100km` : ""));
     })), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 9,
+        fontSize: 11,
         color: "#64748b",
         marginTop: 2,
         lineHeight: 1.5
@@ -2940,7 +2940,7 @@ function CycleProjectionChart() {
       style: {
         width: "100%",
         borderCollapse: "collapse",
-        fontSize: 10,
+        fontSize: 11,
         minWidth: 520
       }
     }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
@@ -2952,7 +2952,7 @@ function CycleProjectionChart() {
       style: {
         textAlign: i >= 3 && i <= 4 ? "right" : "left",
         padding: "4px 6px",
-        fontSize: 9,
+        fontSize: 11,
         color: "#64748b",
         fontWeight: 700,
         whiteSpace: "nowrap"
@@ -2983,7 +2983,7 @@ function CycleProjectionChart() {
         style: {
           padding: "5px 6px",
           color: "#475569",
-          fontSize: 9.5
+          fontSize: 11
         }
       }, mixStr(mixOf(r))), /*#__PURE__*/React.createElement("td", {
         style: {
@@ -3002,12 +3002,12 @@ function CycleProjectionChart() {
         style: {
           padding: "5px 6px",
           color: "#64748b",
-          fontSize: 9.5
+          fontSize: 11
         }
       }, interp[cls]));
     }))), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 8.5,
+        fontSize: 11,
         color: "#94a3b8",
         marginTop: 4,
         lineHeight: 1.5
@@ -3018,7 +3018,7 @@ function CycleProjectionChart() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         fontWeight: 700,
         color: "#64748b",
         marginBottom: 5
@@ -3033,7 +3033,7 @@ function CycleProjectionChart() {
       style: {
         display: "flex",
         gap: 8,
-        fontSize: 10.5,
+        fontSize: 11,
         lineHeight: 1.5
       }
     }, /*#__PURE__*/React.createElement("span", {
@@ -3057,7 +3057,7 @@ function CycleProjectionChart() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         fontWeight: 700,
         color: "#64748b",
         marginBottom: 5
@@ -3095,20 +3095,20 @@ function CycleProjectionChart() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10.5,
+        fontSize: 11,
         fontWeight: 700,
         color: m.c
       }
     }, m.t), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#64748b",
         marginTop: 2,
         lineHeight: 1.5
       }
     }, m.d)))), /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 9,
+        fontSize: 11,
         color: "#94a3b8",
         marginTop: 4
       }
@@ -3128,7 +3128,7 @@ function CycleProjectionChart() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10.5,
+        fontSize: 11,
         fontWeight: 800,
         color: "#0f766e",
         marginBottom: 5
@@ -3137,7 +3137,7 @@ function CycleProjectionChart() {
       style: {
         margin: 0,
         paddingLeft: 16,
-        fontSize: 10,
+        fontSize: 11,
         color: "#334155",
         lineHeight: 1.6
       }
@@ -3150,7 +3150,7 @@ function CycleProjectionChart() {
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10.5,
+        fontSize: 11,
         fontWeight: 800,
         color: "#b45309",
         marginBottom: 5
@@ -3159,7 +3159,7 @@ function CycleProjectionChart() {
       style: {
         margin: 0,
         paddingLeft: 16,
-        fontSize: 10,
+        fontSize: 11,
         color: "#334155",
         lineHeight: 1.6
       }
@@ -3171,7 +3171,7 @@ function CycleProjectionChart() {
         borderLeft: "3px solid #475569",
         borderRadius: 6,
         padding: "9px 11px",
-        fontSize: 10.5,
+        fontSize: 11,
         color: "#334155",
         lineHeight: 1.6
       }
@@ -3181,7 +3181,7 @@ function CycleProjectionChart() {
       }
     }, "Overall conclusion."), " The dataset can quantify how intensively the battery is being cycled, but it cannot yet convert that exposure into measured capacity fade. Among the scenarios, the meaningful comparison is the ", /*#__PURE__*/React.createElement("strong", null, "relative rate of turnover accumulation"), " — not a predicted battery-life year.", /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 9,
+        fontSize: 11,
         color: "#94a3b8",
         marginTop: 6
       }
@@ -3194,7 +3194,7 @@ function CycleProjectionChart() {
       subtitle: `The ${fmC.thresholdGtc?.toLocaleString?.("en-US") || fmC.thresholdGtc}-GTC reference once used for planning is retained here only as a historical, unverified assumption — it is not a validated threshold and is not linked to 80% SOH.`
     }, /*#__PURE__*/React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#475569",
         lineHeight: 1.6
       }
@@ -5872,7 +5872,7 @@ function HeadroomUtilCharts({ h, er, eraNames }) {
   const refFor = rows => (Math.max(0, ...rows.map(r => (typeof r.hi === "number" ? r.hi : r.est))) >= 0.9 ? 1 : undefined);
   return (<div data-headroom-chart="1">
     <div style={{ display: "flex", gap: 6, marginBottom: 6 }} data-headroom-era-switch="1">
-      {opts.map(([k, l]) => (<button key={k} data-headroom-era={k} aria-pressed={cur === k} onClick={() => setSel(k)} style={{ fontSize: 10, padding: "3px 8px", borderRadius: 4, cursor: "pointer", border: "1px solid #cbd5e1", background: cur === k ? "#0f172a" : "#fff", color: cur === k ? "#fff" : "#334155" }}>{l}</button>))}
+      {opts.map(([k, l]) => (<button key={k} data-headroom-era={k} aria-pressed={cur === k} onClick={() => setSel(k)} style={{ fontSize: 11, padding: "3px 8px", borderRadius: 4, cursor: "pointer", border: "1px solid #cbd5e1", background: cur === k ? "#0f172a" : "#fff", color: cur === k ? "#fff" : "#334155" }}>{l}</button>))}
     </div>
     <IntervalForest dotR={2} dotLabels zero={true} refLine={refFor(rowsM)} refText="100 % (limit reached)" xLabel="median utilisation, % of the BMS-reported limit (95% day-clustered interval)" ariaLabel="Median utilisation of the BMS-reported possible power by direction and logging period, percent of the limit" fmt={pct} lblW={190} rows={rowsM} caption="Utilisation = logged power divided by the BMS-reported limit of the same event (a ratio, shown here as % of the limit: 100 % would mean the logged power equalled the limit); descriptive, not a physical capability. The axis follows the data." />
     <IntervalForest dotR={2} dotLabels zero={true} refLine={refFor(rowsP)} refText="100 % (limit reached)" xLabel="95th percentile of utilisation, % of the BMS-reported limit (95% day-clustered interval)" ariaLabel="95th percentile of utilisation of the BMS-reported possible power by direction and logging period, percent of the limit" fmt={pct} lblW={190} rows={rowsP} />
@@ -8031,7 +8031,7 @@ function DriveDurationDist() {
         <line x1={PL} y1={PT} x2={PL} y2={PT + ph} stroke="#d1d5db" strokeWidth={1} />
         <text x={9} y={PT + ph / 2} textAnchor="middle" fill="#64748b" fontSize={9} transform={`rotate(-90,9,${PT + ph / 2})`}>Duration (min)</text>
       </svg>
-      <div style={{ marginTop: 6, fontSize: 9.5, color: "#94a3b8" }}>
+      <div style={{ marginTop: 6, fontSize: 11, color: "#94a3b8" }}>
         Boxes are the IQR with the median; whiskers span the true observed min–max (not 1.5×IQR fences). Ensemble-clean (ens_outlier_v2), same per-drive basis as the "Avg duration" column in the table above — the box median will not equal that mean by construction.
         {thin.length > 0 && <> Thin sample (n&lt;5): {thin.map(r => r.label).join(", ")} — read those boxes with that in mind.</>}
       </div>
@@ -8592,7 +8592,7 @@ function RpmDistributionChart() {
         })}
       </div>
       <div style={{display:"flex",gap:3,marginTop:4}}>
-        {bins.map((b,i)=><div key={b} style={{flex:1,textAlign:"center",fontSize:6.5,color:"#64748b",lineHeight:1.15}}>{b}</div>)}
+        {bins.map((b,i)=><div key={b} style={{flex:1,textAlign:"center",fontSize:11,color:"#64748b",lineHeight:1.15}}>{b}</div>)}
       </div>
       <div style={{marginTop:8,fontSize:11,color:"#64748b"}}>
         {view==="pooled" && <>{rpmRule400Ok() ? <>Engine-off proxy (rpm &le; 400, bin 0) <strong style={{color:"#0f172a"}}>{offPct.toFixed(0)}%</strong> of all gridded time</> : <>Engine-off proxy (bin 0) share n/a</>}{(() => { const E=engineOnRuleBlock(); if(!E || !rpmRule400Ok()) return null; const G=_coh==="all" ? E.pooled : (E.byCohort||{})[_coh]; if(!G) return null; const C=G.engineOnPctOfValid; const consistent = !!C && typeof C.pct==='number' && Math.abs(offPct-(100-C.pct))<=0.05; const bandPct = G.validSeconds>0 ? 100*G.lowRpmBandSeconds/G.validSeconds : NaN; return <>{consistent && Array.isArray(C.ci95Pct) && !G.exploratory ? <> (95&nbsp;% CI {eorFmt(100-C.ci95Pct[1],1)}&ndash;{eorFmt(100-C.ci95Pct[0],1)}, day-clustered, the complement of the engine-on share under the one rule; {G.nDrives} drives, {G.nDays} days)</> : (G.exploratory ? <> (exploratory cohort, no interval)</> : null)}; the low-rpm rotation band, logged rpm 300&ndash;400, lies inside the engine-off proxy by rule: {eorFmt(G.lowRpmBandHours,2)}&nbsp;h, {eorFmt(bandPct,2)}&nbsp;% of all gridded time, descriptive, no interval ({G.nDrives} drives, {G.nDays} days); rpm alone cannot say whether those seconds are fuelled</>; })()}; of engine-on time (rpm &gt; 400), occupancy peaks sharply in the <strong style={{color:"#0f172a"}}>{bins[peakIdx]} rpm</strong> band — note the {rpmBandOccupancyText(R, S.rpmDistribution?.params?.fuelStateRpmMin, "in the shown cohort" + (_coh==="cold" ? ", exploratory" : ""))}, and that the old "1400-1600 secondary mode" (obsolete pre-M205 bin definition) is in fact <strong style={{color:"#0f172a"}}>two</strong> separate governed setpoints with a real valley between them, not one wide low-load band. It was split in the same way as the 2000 rpm bin below (&plusmn;25&nbsp;rpm windows around each spike's duration-weighted centre of mass, recomputed on the pooled current corpus (all cohorts; {S.rpmModeCentres?.centres?.c1500?.nDrives ?? "n/a"} drives with samples in the 1500 window, 1&nbsp;Hz grid): {rpmModeFmt(S.rpmModeCentres, "c1500")} and {rpmModeFmt(S.rpmModeCentres, "c1589")}; the M218 pass ({S.rpmModeCentres?.historical?.c1500?.drives ?? "n/a"} drives, 5&nbsp;rpm replay) reported {rpmModeHistRange(S.rpmModeCentres, "c1500")} and {rpmModeHistRange(S.rpmModeCentres, "c1589")}). The two setpoints are cleanly distinguished by engine load — consistent with, not proof of, two neighbouring discrete load points of the generator rather than one wide band. The highest peak is a true spike, not a shoulder. Its bin was narrowed to 1975-2025; the original 1900-2100 split put a bin edge exactly on the peak and is no longer used. Recomputed on the pooled current corpus (all cohorts; {S.rpmModeCentres?.centres?.c2000?.nDrives ?? "n/a"} drives, {S.rpmModeCentres?.centres?.c2000?.nDays ?? "n/a"} days; duration-weighted, 1&nbsp;Hz grid): the window's centre of mass is {rpmModeFmt(S.rpmModeCentres, "c2000")} and it holds {rpmModePct(S.rpmModeCentres?.shares?.S1a_window_over_1900_2100_pct)} of the 1900&ndash;2100&nbsp;rpm mass. The M205 pass ({S.rpmModeCentres?.historical?.c2000?.drives ?? "n/a"} drives, 5&nbsp;rpm replay) reported {rpmModeHistRange(S.rpmModeCentres, "c2000")}, a 45.3/54.7 split across the old edge and 96%+ of the window mass; those are not reproduced under the current convention, including on the first {S.rpmModeCentres?.historicalSubsets?.first307_M205?.drives ?? "n/a"} drives ({S.rpmModeCentres?.historicalSubsets?.first307_M205?.c2000?.centre?.toFixed(2) ?? "n/a"} rpm; {S.rpmModeCentres?.historicalSubsets?.first307_M205?.shares?.S2_pct?.pct?.toFixed(1) ?? "n/a"} % of the 1900&ndash;2100&nbsp;rpm mass below 2000, which is edge-sensitive because the edge sits on the mode). Duration-weighted (1&nbsp;Hz grid), {R.coverage.nDrives} drives / {R.coverage.hours.toFixed(0)} gridded hours.</>}
@@ -9280,8 +9280,8 @@ function SocHysteresisV2() {
                    ["fourVar", "four-variable"], ["fiveVarDur", "five-variable + duration"]];
     return (
       <div style={{ flex: 1, minWidth: 250 }}>
-        <div style={{ fontSize: 10.5, fontWeight: 700, color: "#0f172a", marginBottom: 3 }}>{title}</div>
-        <table style={{ borderCollapse: "collapse", fontSize: 9.5, width: "100%" }}>
+        <div style={{ fontSize: 11, fontWeight: 700, color: "#0f172a", marginBottom: 3 }}>{title}</div>
+        <table style={{ borderCollapse: "collapse", fontSize: 11, width: "100%" }}>
           <thead><tr style={{ color: "#64748b" }}>
             <th style={{ textAlign: "left", padding: "1px 4px" }}>model</th>
             <th style={{ textAlign: "right", padding: "1px 4px" }}>Brier</th>
@@ -9347,7 +9347,7 @@ function SocHysteresisV2() {
           <text x={W - m.r} y={H - 3} fontSize="7" fill="#94a3b8" textAnchor="end">{xmax.toFixed(0)}{unit}</text>
         </svg>
         {caption && (
-          <div style={{ fontSize: 7.6, color: "#64748b", lineHeight: 1.35, marginTop: 3, textAlign: "left" }}>
+          <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.35, marginTop: 3, textAlign: "left" }}>
             {caption}
           </div>
         )}
@@ -9388,7 +9388,7 @@ function SocHysteresisV2() {
     const xticks = soc.filter((_, i) => i % 2 === 0);
     return (
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 10, fontWeight: 700, color: "#0f172a", marginBottom: 2 }}>{title} <span style={{ color: "#94a3b8", fontWeight: 400 }}>(peak {(gmax * 100).toFixed(1)}%)</span> <span style={{ color: "#64748b", fontWeight: 400 }}>· {s.tempLevels[tiS] ? s.tempLevels[tiS].label : ""}</span></div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: "#0f172a", marginBottom: 2 }}>{title} <span style={{ color: "#94a3b8", fontWeight: 400 }}>(peak {(gmax * 100).toFixed(1)}%)</span> <span style={{ color: "#64748b", fontWeight: 400 }}>· {s.tempLevels[tiS] ? s.tempLevels[tiS].label : ""}</span></div>
         <svg width={W} height={Hh}>
           {cells}
           {yticks.map(v => { const j = spd.indexOf(v); const y = mt + (spd.length - 1 - j) * ch + ch / 2; return <text key={"y" + v} x={ml - 3} y={y + 2} fontSize="7" fill="#64748b" textAnchor="end">{v}</text>; })}
@@ -9440,7 +9440,7 @@ function SocHysteresisV2() {
     const yticks = spd.filter((_, j) => j % 3 === 0), xticks = soc.filter((_, i) => i % 2 === 0);
     return (
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 10, fontWeight: 700, color: "#0f172a", marginBottom: 2 }}>{tag === "start" ? "START" : "STOP"}: {m.value}°C vs {refValue}°C <span style={{ color: "#94a3b8", fontWeight: 400 }}>(log hazard ratio)</span></div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: "#0f172a", marginBottom: 2 }}>{tag === "start" ? "START" : "STOP"}: {m.value}°C vs {refValue}°C <span style={{ color: "#94a3b8", fontWeight: 400 }}>(log hazard ratio)</span></div>
         <svg width={W} height={Hh}>
           {cells}
           {yticks.map(v => { const j = spd.indexOf(v); const y = mt + (spd.length - 1 - j) * ch + ch / 2; return <text key={"y" + v} x={ml - 3} y={y + 2} fontSize="7" fill="#64748b" textAnchor="end">{v}</text>; })}
@@ -9484,7 +9484,7 @@ function SocHysteresisV2() {
           <text x={mg.l} y={Hh - 3} fontSize="7" fill="#94a3b8">{xmin.toFixed(0)}</text>
           <text x={W - mg.r} y={Hh - 3} fontSize="7" fill="#94a3b8" textAnchor="end">{xmax.toFixed(0)}°C</text>
         </svg>
-        {MON ? <div style={{ fontSize: 8.5, color: "#64748b", lineHeight: 1.4, marginTop: 2 }}>Fit domain {fitMin}–{xmax}°C{xmin < fitMin ? `; grey: ${obsLo}–${fitMin}°C observed in the current corpus but outside the fit (no fitted hazard)` : ""}. {MON.newDrivesSinceBasis} of {MON.currentNDrives} drives are not in the fit (basis {MON.basisNDrives}).</div> : null}
+        {MON ? <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.4, marginTop: 2 }}>Fit domain {fitMin}–{xmax}°C{xmin < fitMin ? `; grey: ${obsLo}–${fitMin}°C observed in the current corpus but outside the fit (no fitted hazard)` : ""}. {MON.newDrivesSinceBasis} of {MON.currentNDrives} drives are not in the fit (basis {MON.basisNDrives}).</div> : null}
       </div>
     );
   };
@@ -9512,9 +9512,9 @@ function SocHysteresisV2() {
     };
     return (
       <div style={{ marginTop: 12, padding: 8, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 6 }}>
-        <div style={{ fontSize: 10.5, fontWeight: 700, color: "#0f172a", marginBottom: 3 }}>Pack-temperature contrast <span style={{ color: "#94a3b8", fontWeight: 400 }}>(data-derived levels; ladder basis {TL.start.basisNDrives} drives)</span></div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: "#0f172a", marginBottom: 3 }}>Pack-temperature contrast <span style={{ color: "#94a3b8", fontWeight: 400 }}>(data-derived levels; ladder basis {TL.start.basisNDrives} drives)</span></div>
         {MON && (
-          <div style={{ background: MON.status === "ok" ? "#f0fdf4" : "#fffbeb", border: "1px solid " + (MON.status === "ok" ? "#bbf7d0" : "#fde68a"), borderRadius: 6, padding: "5px 8px", marginBottom: 6, fontSize: 9.5, lineHeight: 1.5, color: MON.status === "ok" ? "#166534" : "#92400e" }}>
+          <div style={{ background: MON.status === "ok" ? "#f0fdf4" : "#fffbeb", border: "1px solid " + (MON.status === "ok" ? "#bbf7d0" : "#fde68a"), borderRadius: 6, padding: "5px 8px", marginBottom: 6, fontSize: 11, lineHeight: 1.5, color: MON.status === "ok" ? "#166534" : "#92400e" }}>
             <strong style={{ color: "#0f172a" }}>Ladder drift monitor ({MON.status}). </strong>Ladder basis {MON.basisNDrives} drives; current corpus {MON.currentNDrives} drives ({MON.newDrivesSinceBasis} new since the basis).
             {(MON.warnings || []).map((w, k) => <span key={"w" + k}><br />{w}.</span>)}
             {(MON.information || []).map((w, k) => <span key={"i" + k}><br />{w}.</span>)}
@@ -9522,7 +9522,7 @@ function SocHysteresisV2() {
             <br /><span style={{ color: "#94a3b8" }}>{MON.policy}</span>
           </div>
         )}
-        <div style={{ fontSize: 9, color: "#64748b", lineHeight: 1.5, marginBottom: 5 }}>
+        <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.5, marginBottom: 5 }}>
           Levels are the seconds-weighted low and high percentiles of the at-risk pack temperature, kept only where the band around the level carries enough events and event days, and shown as separate levels only if the contrast between them is distinct (day-clustered bootstrap, {TL.start.bootstrap.draws} draws, seed {TL.start.bootstrap.seed}; lower bound of the contrast at least log 1.25). Model-derived and associational: pack temperature is confounded with season, date and pack age. Not M299-reproducible (F03).
           <br />{sideNote("start")}
           <br />{sideNote("stop")}
@@ -9535,31 +9535,31 @@ function SocHysteresisV2() {
               if (!isUniform(m)) return <DiffMap key={t + k} tag={t} m={m} vmax={vmax} refValue={TL[t].referenceValue} />;
               const st = mapStats(m);
               return (
-                <div key={t + k} style={{ minWidth: 230, maxWidth: 330, padding: "6px 10px", background: "#fff", border: "1px solid #e2e8f0", borderRadius: 4, fontSize: 9.5, color: "#334155", lineHeight: 1.5 }}>
+                <div key={t + k} style={{ minWidth: 230, maxWidth: 330, padding: "6px 10px", background: "#fff", border: "1px solid #e2e8f0", borderRadius: 4, fontSize: 11, color: "#334155", lineHeight: 1.5 }}>
                   <div style={{ fontWeight: 700, color: "#0f172a" }}>{t === "start" ? "START" : "STOP"}: {m.value}°C vs {TL[t].referenceValue}°C</div>
                   <div>hazard ratio {Math.exp(st.v).toFixed(2)} <span style={{ color: "#64748b" }}>[{Math.exp(st.lo).toFixed(2)}, {Math.exp(st.hi).toFixed(2)}]</span></div>
-                  <div style={{ color: "#94a3b8", fontSize: 8.5 }}>the same in all {st.n} SoC × speed cells supported at both levels (spread {st.spread.toFixed(3)} log units); {TL[t].config ? TL[t].config.contrastCell : ""}; 95% day-clustered interval. {TL[t].uniformityNote}.</div>
+                  <div style={{ color: "#94a3b8", fontSize: 11 }}>the same in all {st.n} SoC × speed cells supported at both levels (spread {st.spread.toFixed(3)} log units); {TL[t].config ? TL[t].config.contrastCell : ""}; 95% day-clustered interval. {TL[t].uniformityNote}.</div>
                 </div>
               );
             }))}
           </div>
         )}
-        {anyHeat && <div style={{ fontSize: 9, color: "#94a3b8", textAlign: "center", marginBottom: 6 }}>Diverging scale shared across maps (±{vmax.toFixed(2)} log hazard ratio; red = higher hazard than the reference level). Hatched cells: the 95% CI includes 0. Grey: not supported at both levels.</div>}
+        {anyHeat && <div style={{ fontSize: 11, color: "#94a3b8", textAlign: "center", marginBottom: 6 }}>Diverging scale shared across maps (±{vmax.toFixed(2)} log hazard ratio; red = higher hazard than the reference level). Hatched cells: the 95% CI includes 0. Grey: not supported at both levels.</div>}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
           <TempProfile tag="start" />
           <TempProfile tag="stop" />
         </div>
-        <div style={{ fontSize: 9, color: "#94a3b8", textAlign: "center", marginTop: 3 }}>Band: 95% day-clustered interval. Grey bars: at-risk seconds per temperature bin. Amber: linear tail (spline-constrained, beyond the boundary knots). Dashed lines: the selected levels.</div>
+        <div style={{ fontSize: 11, color: "#94a3b8", textAlign: "center", marginTop: 3 }}>Band: 95% day-clustered interval. Grey bars: at-risk seconds per temperature bin. Amber: linear tail (spline-constrained, beyond the boundary knots). Dashed lines: the selected levels.</div>
       </div>
     );
   })();
 
   const Sel = ({ items, cur, set, lbl }) => (
-    <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 9.5 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11 }}>
       <span style={{ color: "#64748b", minWidth: 58 }}>{lbl}</span>
       {items.map((it, k) => (
         <button key={k} onClick={() => set(k)}
-          style={{ padding: "2px 7px", fontSize: 9, borderRadius: 4, cursor: "pointer",
+          style={{ padding: "2px 7px", fontSize: 11, borderRadius: 4, cursor: "pointer",
             border: "1px solid " + (cur === k ? "#2563eb" : "#cbd5e1"),
             background: cur === k ? "#2563eb" : "#fff", color: cur === k ? "#fff" : "#334155" }}>
           {it.label}
@@ -9582,7 +9582,7 @@ function SocHysteresisV2() {
         <Ladder tag="start" title="START model — grouped contiguous day-block k-fold CV (k=5)" />
         <Ladder tag="stop" title="STOP model — grouped contiguous day-block k-fold CV (k=5)" />
       </div>
-      <div style={{ fontSize: 9.5, color: "#64748b", marginBottom: 6 }}>
+      <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>
         Median-profile predictions (each predictor swept over its observed range, all others held at their sample medians -- a ceteris-paribus profile, not sample-averaged partial dependence; with cross-product interactions in the model the curve shape is profile-dependent): <span style={{ color: "#2563eb", fontWeight: 700 }}>— P(start)</span> · <span style={{ color: "#dc2626", fontWeight: 700 }}>--- P(stop)</span>. The two "demand" panels are shown separately below (not overlaid) because the START and STOP demand predictors are different physical quantities, not the same variable on two models -- see each panel's caption.
       </div>
       {(() => {
@@ -9625,7 +9625,7 @@ function SocHysteresisV2() {
         <Surface tag="start" title="P(engine start next second)" />
         <Surface tag="stop" title="P(engine stop next second)" />
       </div>
-      <div style={{ fontSize: 9, color: "#94a3b8", marginTop: 4, textAlign: "center" }}>
+      <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4, textAlign: "center" }}>
         Colour scales to each surface's own peak; grey cells are SoC × speed combinations outside the observed data support and are not extrapolated.
       </div>
       {ladderPanel}
@@ -10007,8 +10007,8 @@ function LowSpeedDissipation() {
 function AllYearModelView() {
   const V = S.allYearModel;
   if (!V || !V.mix || !V.mix.allYear) return null;
-  const th = { textAlign: "left", fontSize: 9, color: "#64748b", padding: "3px 6px", borderBottom: "1px solid #e2e8f0" };
-  const td = { fontSize: 10, padding: "3px 6px", borderBottom: "1px solid #f1f5f9" };
+  const th = { textAlign: "left", fontSize: 11, color: "#64748b", padding: "3px 6px", borderBottom: "1px solid #e2e8f0" };
+  const td = { fontSize: 11, padding: "3px 6px", borderBottom: "1px solid #f1f5f9" };
   const f0 = v => (v == null ? "—" : Math.round(v).toLocaleString("en-US"));
   const f1 = v => (v == null ? "—" : Number(v).toFixed(1));
   const f2 = v => (v == null ? "—" : Number(v).toFixed(2));
@@ -10028,23 +10028,23 @@ function AllYearModelView() {
       <div data-ay-lead="1" style={{ fontSize: 11, color: "#0f172a", lineHeight: 1.6, marginBottom: 6 }}>
         <strong>{G.monthsSupported} of 12 months observed</strong> (logged months with enough data: {months.map(m => mname(m)).join(", ")}; one year, 2026; one vehicle, one driver). {L.mixLabel}. While more than a fifth of the calendar months are not observed the headline is the conditional range below ({L.gapLabel}).
       </div>
-      <div style={{ fontSize: 10, fontWeight: 700, color: "#334155", margin: "6px 0 2px" }}>Estimated all-year mix: range (headline)</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: "#334155", margin: "6px 0 2px" }}>Estimated all-year mix: range (headline)</div>
       <table data-ay-bracket="1" style={{ width: "100%", borderCollapse: "collapse", marginBottom: 4 }}>
         <thead><tr><th style={th}>class</th><th style={th}>range, % of km</th><th style={th}>95% interval of the composition point (sampling only)</th></tr></thead>
         <tbody>{classes.map(([k, n]) => (
           <tr key={k}><td style={td}>{n}</td><td style={td}>{f1(AY.bracketPct.lo[k])} to {f1(AY.bracketPct.hi[k])}</td><td style={td}>{rng(AY.ci95[k], f1)}</td></tr>))}</tbody>
       </table>
-      <div style={{ fontSize: 9, color: "#64748b", marginBottom: 8 }}>{AY.bracketReading}. The interval excludes the gap.</div>
-      <div style={{ fontSize: 10, fontWeight: 700, color: "#334155", margin: "6px 0 2px" }}>Composition point, model input ({G.monthsSupported} of 12 months), beside the real-km weighting</div>
+      <div style={{ fontSize: 11, color: "#64748b", marginBottom: 8 }}>{AY.bracketReading}. The interval excludes the gap.</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: "#334155", margin: "6px 0 2px" }}>Composition point, model input ({G.monthsSupported} of 12 months), beside the real-km weighting</div>
       <table data-ay-point="1" style={{ width: "100%", borderCollapse: "collapse", marginBottom: 4 }}>
         <thead><tr><th style={th}>class</th><th style={th}>composition point (exact / rounded)</th><th style={th}>real-km weights within each season</th><th style={th}>real-km weights pooled over the observed months</th></tr></thead>
         <tbody>{classes.map(([k, n]) => (
           <tr key={k}><td style={td}>{n}</td><td style={td}>{f1(AY.exactPct[k])} / {AY.roundedPct[k]}</td><td style={td}>{dec ? f1(dec.S1a_kmWithinSeasonCalendarBetween[k]) : "—"}</td><td style={td}>{dec ? f1(dec.S1b_kmPooledAllSupportedMonths[k]) : "—"}</td></tr>))}</tbody>
       </table>{V.kmWeights&&<div data-ay-kmsource="1" style={{fontSize:11,color:"#64748b"}}>Class shares: drives up to {V.kmWeights.classShareCutoff}. Km weights: OBD distance plus cloud movement outside the logs, export up to {V.kmWeights.kmWeightCutoff}. OBD km after that date are not in the weights; class shares include them.{(V.kmWeights.monthsInTwoYears||[]).length>0?" A month seen in two years is counted as one month.":""}</div>}
-      <div data-ay-s1="1" style={{ fontSize: 9, color: "#475569", lineHeight: 1.5, marginBottom: 8 }}>
+      <div data-ay-s1="1" style={{ fontSize: 11, color: "#475569", lineHeight: 1.5, marginBottom: 8 }}>
         {dec && dec.reading}. Most of the gap is the calendar composition ({X.coldSupportNote}), not the distribution of km within a season. Real km are logged km plus cloud movement outside the logs, whose mix is not observed: giving it the month's logged mix is an assumption; if all of it were urban the pooled urban share would be {dec ? f1(dec.unloggedKmBoundOnS1b.allCity.city) : "—"} %, if all highway {dec ? f1(dec.unloggedKmBoundOnS1b.allHighway.city) : "—"} %.
       </div>
-      <div style={{ fontSize: 10, fontWeight: 700, color: "#334155", margin: "6px 0 2px" }}>Per observed month</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: "#334155", margin: "6px 0 2px" }}>Per observed month</div>
       <table data-ay-months="1" style={{ width: "100%", borderCollapse: "collapse", marginBottom: 6 }}>
         <thead><tr><th style={th}>month</th><th style={th}>season</th><th style={th}>drives / days / km</th><th style={th}>urban / mixed / highway, %</th><th style={th}>logged ambient (95% interval), Kyiv mean, difference</th></tr></thead>
         <tbody>{months.map(m => { const s = V.supportTable[m], a = V.monthlyAmbient && V.monthlyAmbient[m]; return (
@@ -10052,8 +10052,8 @@ function AllYearModelView() {
             <td style={td}>{f1(M.months[m].mixPct.city)} / {f1(M.months[m].mixPct.mixed)} / {f1(M.months[m].mixPct.highway)}</td>
             <td style={td}>{a ? `${f1(a.loggedAmbientC)} C (${f1(a.ci95[0])} to ${f1(a.ci95[1])}), ${f1(a.a1MeanC)} C, ${a.anomalyC > 0 ? "+" : ""}${f1(a.anomalyC)} C (across-year SD ${f1(a.a1AcrossYearSdC)} C)` : "—"}</td></tr>); })}</tbody>
       </table>
-      <div style={{ fontSize: 10, fontWeight: 700, color: "#334155", margin: "8px 0 2px" }}>Annual exposure (reconstructed from the observed months)</div>
-      <div style={{ fontSize: 9, color: "#64748b" }}>Throughput-based quantities of this model use the zero-crossing split (R0), the rule it was built on, not the headline rule.</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: "#334155", margin: "8px 0 2px" }}>Annual exposure (reconstructed from the observed months)</div>
+      <div style={{ fontSize: 11, color: "#64748b" }}>Throughput-based quantities of this model use the zero-crossing split (R0), the rule it was built on, not the headline rule.</div>
       <table data-ay-exposure="1" style={{ width: "100%", borderCollapse: "collapse", marginBottom: 4 }}>
         <thead><tr><th style={th}>quantity</th><th style={th}>composition point</th><th style={th}>95% interval (sampling only)</th><th style={th}>range</th></tr></thead>
         <tbody>
@@ -10063,13 +10063,13 @@ function AllYearModelView() {
             <tr key={k}><td style={td}>drive hours with a drive-average pack temperature {n}</td><td style={td}>{f0(AN[k].point)}</td><td style={td}>{rng(AN[k].ci95, f0)}</td><td style={td}>{rng(AN[k].bracket, f0)}</td></tr>))}
         </tbody>
       </table>
-      <div style={{ fontSize: 9, color: "#475569", lineHeight: 1.5, marginBottom: 4 }}>{X.profileNote}. Annual distance including cloud movement outside the logs: {f0(X.sensitivityS2_kmInclCloudOutside.annualKm)} km (its mix, energy, FCE and hours are not estimated).</div>
-      <div data-ay-stress="1" style={{ fontSize: 10, color: "#0f172a", lineHeight: 1.6, marginBottom: 8 }}>
+      <div style={{ fontSize: 11, color: "#475569", lineHeight: 1.5, marginBottom: 4 }}>{X.profileNote}. Annual distance including cloud movement outside the logs: {f0(X.sensitivityS2_kmInclCloudOutside.annualKm)} km (its mix, energy, FCE and hours are not estimated).</div>
+      <div data-ay-stress="1" style={{ fontSize: 11, color: "#0f172a", lineHeight: 1.6, marginBottom: 8 }}>
         <strong>Generic-weight stress index (not fitted to this pack):</strong> {f2(st.lo.point)} / {f2(st.mid.point)} / {f2(st.hi.point)} (low / mid / high weights; 1.00 is the neutral reference; interval at mid {rng(st.mid.ci95, f2)}). It weights drive time below 10 C and at or above 35 C; it contains no years, no parked hours and no calendar term. {X.coldFloorNote}
       </div>
       {V.sensitivities && (() => { const Z = V.sensitivities, vn = Object.keys(Z.variants); return (
         <div data-ay-sensitivities="1">
-          <div style={{ fontSize: 10, fontWeight: 700, color: "#334155", margin: "8px 0 2px" }}>Sensitivity to the season assignment, the temperatures and the exposure reference (every registered variant)</div>
+          <div style={{ fontSize: 11, fontWeight: 700, color: "#334155", margin: "8px 0 2px" }}>Sensitivity to the season assignment, the temperatures and the exposure reference (every registered variant)</div>
           <table style={{ width: "100%", borderCollapse: "collapse", marginBottom: 4 }}>
             <thead><tr><th style={th}>variant</th><th style={th}>what changes</th><th style={th}>observed months: cold / shoulder / warm</th><th style={th}>composition point: urban / mixed / highway, %</th><th style={th}>distance, km</th><th style={th}>{"FCE (V7: Rainflow-EFC)"}</th><th style={th}>stress index (mid)</th><th style={th}>moves versus V0</th></tr></thead>
             <tbody>{vn.map(n => { const v = Z.variants[n], mv = v.moves; return (
@@ -10078,20 +10078,20 @@ function AllYearModelView() {
                 <td style={td}>{f1(v.mixExactPct.city)} / {f1(v.mixExactPct.mixed)} / {f1(v.mixExactPct.highway)}</td><td style={td}>{f0(v.annual.km)}</td><td style={td}>{f0(v.annual.fce)}</td><td style={td}>{f2(v.stressMid)}</td>
                 <td style={td}>{mv ? (mv.anyMove ? [...mv.mixClassesMoved.map(x => `${x.class} ${x.differencePp > 0 ? "+" : ""}${f1(x.differencePp)} pp`), ...mv.annualMoved.map(x => `${x.quantity} ${x.relativeDifference > 0 ? "+" : ""}${f1(x.relativeDifference * 100)} %`), ...(mv.stressMoved ? [`stress ${f2(mv.stressMidDifference)}`] : [])].join("; ") : "none") : "reference"}</td></tr>); })}</tbody>
           </table>
-          <div style={{ fontSize: 9, color: "#475569", lineHeight: 1.5, marginBottom: 6 }}>A variant moves a quantity when it differs from the reference by more than {Z.thresholds.mixPp} percentage points (mix), {Math.round(Z.thresholds.annualRelative * 100)} % (annual quantities) or {Z.thresholds.stressMidAbsolute} (stress index); a move is reported, never swapped for the headline. The headline range does not depend on the season assignment ({Z.headlineBracketInvariantAcrossSeasonVariants ? "checked" : "not confirmed"}). A reference change of the FCE (V4) rescales it without changing the mix. Not run: {(Z.notRun || []).join("; ")}.</div>
+          <div style={{ fontSize: 11, color: "#475569", lineHeight: 1.5, marginBottom: 6 }}>A variant moves a quantity when it differs from the reference by more than {Z.thresholds.mixPp} percentage points (mix), {Math.round(Z.thresholds.annualRelative * 100)} % (annual quantities) or {Z.thresholds.stressMidAbsolute} (stress index); a move is reported, never swapped for the headline. The headline range does not depend on the season assignment ({Z.headlineBracketInvariantAcrossSeasonVariants ? "checked" : "not confirmed"}). A reference change of the FCE (V4) rescales it without changing the mix. Not run: {(Z.notRun || []).join("; ")}.</div>
         </div>); })()}
-      <div style={{ fontSize: 10, fontWeight: 700, color: "#334155", margin: "8px 0 2px" }}>Which factors the logs support (stage 0, descriptive)</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: "#334155", margin: "8px 0 2px" }}>Which factors the logs support (stage 0, descriptive)</div>
       <table data-ay-stage0="1" style={{ width: "100%", borderCollapse: "collapse", marginBottom: 4 }}>
         <thead><tr><th style={th}>outcome</th><th style={th}>factors kept (chosen in at least 3 of 5 outer folds)</th><th style={th}>out-of-sample skill versus the median (95% interval)</th></tr></thead>
         <tbody>{S0 && Object.keys(S0).map(o => { const r = S0[o]; return (
           <tr key={o}><td style={td}>{outNames[o]}</td><td style={td}>{r.finalSet.length ? r.finalSet.map(n => `${factorNames[n] || n} (${r.inclusionFrequencyOutOf5[n]} of 5)${r.composableInFinalSet[n] ? "" : ", not composable from the calendar"}`).join("; ") + (r.outerSkillCI95[0] <= 0 ? " (selected; no out-of-sample skill shown)" : "") : "none beyond the core"}</td>
             <td style={td}>{f2(r.outerSkillOfNestedProcedure)} ({f2(r.outerSkillCI95[0])} to {f2(r.outerSkillCI95[1])})</td></tr>); })}</tbody>
       </table>
-      <div style={{ fontSize: 9, color: "#475569", lineHeight: 1.5, marginBottom: 6 }}>{L.energyDisclosure} Not tested: {(V.stage0.notAvailable || []).join("; ")}. Season pooling: {V.poolingTest && V.poolingTest.testable ? "tested" : "not testable (fewer than two observed months in a season)"}.</div>
-      <ul data-ay-disclosures="1" style={{ fontSize: 9, color: "#475569", lineHeight: 1.5, margin: "0 0 6px 16px", padding: 0 }}>
+      <div style={{ fontSize: 11, color: "#475569", lineHeight: 1.5, marginBottom: 6 }}>{L.energyDisclosure} Not tested: {(V.stage0.notAvailable || []).join("; ")}. Season pooling: {V.poolingTest && V.poolingTest.testable ? "tested" : "not testable (fewer than two observed months in a season)"}.</div>
+      <ul data-ay-disclosures="1" style={{ fontSize: 11, color: "#475569", lineHeight: 1.5, margin: "0 0 6px 16px", padding: 0 }}>
         {(V.disclosures || []).map((d, i) => <li key={i}>{d}</li>)}
       </ul>
-      <div style={{ fontSize: 9, color: "#64748b" }}>The earlier assumption-based all-year model was replaced by this section. {L.notArticleFigure}</div>
+      <div style={{ fontSize: 11, color: "#64748b" }}>The earlier assumption-based all-year model was replaced by this section. {L.notArticleFigure}</div>
     </div>
   );
 }
@@ -10101,8 +10101,8 @@ function SocEpisodesView() {
   if (!V || !V.configs) return null;
   const P = V.configs["outOfDay_L2.0"];
   if (!P) return null;
-  const th = { textAlign: "left", fontSize: 9, color: "#64748b", padding: "3px 6px", borderBottom: "1px solid #e2e8f0" };
-  const td = { fontSize: 10, padding: "3px 6px", borderBottom: "1px solid #f1f5f9" };
+  const th = { textAlign: "left", fontSize: 11, color: "#64748b", padding: "3px 6px", borderBottom: "1px solid #e2e8f0" };
+  const td = { fontSize: 11, padding: "3px 6px", borderBottom: "1px solid #f1f5f9" };
   const f1 = v => (v == null ? "—" : Number(v).toFixed(1));
   const f2 = v => (v == null ? "—" : Number(v).toFixed(2));
   const sh = v => (v == null ? "—" : `${(v*100).toFixed(1)} %`);
@@ -10118,7 +10118,7 @@ function SocEpisodesView() {
       <td style={td}>{mc(e.swing)}</td><td style={td}>{mc(e.perDriveSiblingMeanSwing)}</td><td style={td}>{mc(e.maxConstituentSwing)}</td><td style={td}>{mc2(e.E)}</td><td style={td}>{e.nMultiDay}</td></tr>); };
   const epTbl = (title, blk) => (
     <div style={{ marginBottom: 10 }}>
-      <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>{title}</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>{title}</div>
       <table style={{ borderCollapse: "collapse", width: "100%" }}><thead><tr><th style={th}>episode length</th><th style={th}>episodes</th><th style={th}>drives</th><th style={th}>days</th><th style={th}>episode swing (pp)</th><th style={th}>mean per-drive swing of its drives (pp)</th><th style={th}>largest single-drive swing (pp)</th><th style={th}>episode swing minus largest single-drive swing, E (pp)</th><th style={th}>multi-day</th></tr></thead>
         <tbody>{kinds.map(k => epRow(blk, k))}</tbody></table>
     </div>);
@@ -10147,26 +10147,26 @@ function SocEpisodesView() {
         <div data-soc-episodes-chart="pass"><IntervalForest zero={false} refLine={null} xLabel="share of pairs passing the rule, % (95% day-clustered interval)" ariaLabel="Share of pairs passing the continuity rule: adjacent pairs and random successors, by gap length" fmt={v => Number(v).toFixed(1)} lblW={70} dotR={2.4} caption="Dark circle = adjacent pairs, grey square = random successors of the same thermal class (null); both are payload values. Diagnostic of how informative the continuity rule is at each gap length (the status of each stratum is in the table below); not the E falsifier and not an effect." rows={passRows} /></div>
         {epCharts("informative", "Linked episodes, gap strata where the rule is informative", P.episodesInformativeStrataOnly)}
         {epCharts("all", "Linked episodes, all gap strata (sensitivity)", P.episodesAllStrata)}
-        <div data-soc-episodes-chartnote="1" style={{ fontSize: 10.5, color: "#475569", marginBottom: 6 }}>Descriptive: the charts plot the table values below and no headline is drawn.{E && E.falsified ? " The pre-registered pair-level falsifier fired: the extra swing of linked episodes is not distinguishable from random successors." : ""} Faded = exploratory (fewer than 10 episodes or 5 days).</div>
+        <div data-soc-episodes-chartnote="1" style={{ fontSize: 11, color: "#475569", marginBottom: 6 }}>Descriptive: the charts plot the table values below and no headline is drawn.{E && E.falsified ? " The pre-registered pair-level falsifier fired: the extra swing of linked episodes is not distinguishable from random successors." : ""} Faded = exploratory (fewer than 10 episodes or 5 days).</div>
       </div>
-      <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>CONSECUTIVE-DRIVE PAIRS BY OUTCOME ({V.nPairsTotal} pairs, {V.nIncluded} included drives)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>CONSECUTIVE-DRIVE PAIRS BY OUTCOME ({V.nPairsTotal} pairs, {V.nIncluded} included drives)</div>
       <table style={{ borderCollapse: "collapse", width: "100%", marginBottom: 8 }}><tbody>
         {Object.keys(V.pairOutcomes).map(k => <tr key={k}><td style={td}>{outcomeNames[k] || k}</td><td style={td}>{V.pairOutcomes[k]}</td></tr>)}
         <tr><td style={td}>of the eligible pairs: linked / broken by a rise / broken by a drop</td><td style={td}>{oc.linked} / {oc.brokenRise} / {oc.brokenDrop}</td></tr>
       </tbody></table>
-      <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>CONTINUITY RULE AGAINST RANDOM SUCCESSORS, BY GAP LENGTH (share of pairs passing the rule; null = a drive of the same thermal class, another calendar day, within ±30 days, at the same gap)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>CONTINUITY RULE AGAINST RANDOM SUCCESSORS, BY GAP LENGTH (share of pairs passing the rule; null = a drive of the same thermal class, another calendar day, within ±30 days, at the same gap)</div>
       <table style={{ borderCollapse: "collapse", width: "100%", marginBottom: 8 }}><thead><tr><th style={th}>gap</th><th style={th}>pairs</th><th style={th}>days</th><th style={th}>adjacent pairs pass</th><th style={th}>random successors pass</th><th style={th}>difference (95 %)</th><th style={th}>reading</th></tr></thead><tbody>
         {stratRows.map(({ g, r }) => r && <tr key={g}><td style={td}>{g}</td><td style={td}>{r.nPairs}</td><td style={td}>{r.nDays}</td><td style={td}>{sh(r.observedShare)}</td><td style={td}>{sh(r.nullShare)}</td><td style={td}>{r.diffCi95 ? `${(r.diffCi95[0]*100).toFixed(1)} to ${(r.diffCi95[1]*100).toFixed(1)} pp` : "—"}</td><td style={td}>{r.status}</td></tr>)}
       </tbody></table>
-      {E && <div style={{ fontSize: 10, color: "#475569", lineHeight: 1.6, margin: "6px 0" }}>Pre-registered check at pair level (k = 2): E of real linked pairs {f2(E.realMeanE)} pp against {f2(E.nullMeanE)} pp for random successors passing the same rule; difference interval {f2(E.diffCi95[0])} to {f2(E.diffCi95[1])} pp{E.falsified ? ", containing zero: the pre-registered falsifier fires, so the extra swing of linked episodes is not distinguishable from random successors (pair level) and the episode tables below are descriptive, not a headline." : "."} An episode swing spans a longer logged window and is at least its largest constituent swing by construction; it is not an effect relative to the per-drive mean.</div>}
+      {E && <div style={{ fontSize: 11, color: "#475569", lineHeight: 1.6, margin: "6px 0" }}>Pre-registered check at pair level (k = 2): E of real linked pairs {f2(E.realMeanE)} pp against {f2(E.nullMeanE)} pp for random successors passing the same rule; difference interval {f2(E.diffCi95[0])} to {f2(E.diffCi95[1])} pp{E.falsified ? ", containing zero: the pre-registered falsifier fires, so the extra swing of linked episodes is not distinguishable from random successors (pair level) and the episode tables below are descriptive, not a headline." : "."} An episode swing spans a longer logged window and is at least its largest constituent swing by construction; it is not an effect relative to the per-drive mean.</div>}
       {epTbl("LINKED EPISODES, GAP STRATA WHERE THE RULE IS INFORMATIVE (descriptive; pre-registered falsifier fired, see note)", P.episodesInformativeStrataOnly)}
       {epTbl("LINKED EPISODES, ALL GAP STRATA (sensitivity)", P.episodesAllStrata)}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>ROBUSTNESS (the headline holds only if its direction and informative status hold across these)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>ROBUSTNESS (the headline holds only if its direction and informative status hold across these)</div>
       <table style={{ borderCollapse: "collapse", width: "100%", marginBottom: 8 }}><thead><tr><th style={th}>variant</th><th style={th}>linked pairs</th><th style={th}>linked episodes</th><th style={th}>E (pp)</th><th style={th}>pass share ≤ 0.5 h: adjacent / random</th><th style={th}>informative strata</th></tr></thead><tbody>
         {cfgNames.map(n => { const c = V.configs[n], a = c.episodesAllStrata["all linked (2+)"], s0 = c.nullTable[V.gapStrata[0]]; return (
           <tr key={n}><td style={td}>{lab(n)}</td><td style={td}>{c.outcomes.linked}</td><td style={td}>{a ? a.nEpisodes : "—"}</td><td style={td}>{a ? mc2(a.E) : "—"}</td><td style={td}>{s0 ? `${sh(s0.observedShare)} / ${sh(s0.nullShare)}` : "—"}</td><td style={td}>{c.informativeStrata.join(", ") || "none"}</td></tr>); })}
       </tbody></table>
-      <div style={{ fontSize: 9, color: "#94a3b8", lineHeight: 1.6 }}>
+      <div style={{ fontSize: 11, color: "#94a3b8", lineHeight: 1.6 }}>
         Mean single-drive swing over all {V.perDriveReference.allIncluded.n} included drives {mc(V.perDriveReference.allIncluded)} pp. E = episode swing minus the largest swing of a single constituent drive (not distinguishable from random successors at pair level).
         {big && <> Large drops: {big.nPairs} eligible pairs step down by 5 pp or more (median {f1(big.medianStepPp)} pp), spread over {big.nDays} days, not concentrated in one day (maximum {sh(big.maxDayShare)}) or one thermal class (maximum {sh(big.maxClassShare)}; threshold 80 %), so the pre-registered tail falsifier does not fire; the cause of the large drops is not established.</>}
         {P.episodesAllStrata._longest && <> Episodes can include long parked gaps (longest {f1(P.episodesAllStrata._longest.spanH)} h across {P.episodesAllStrata._longest.drives} drives); links over 24 h are not distinguishable from chance (1–3 d) or not testable ({"> 3 d"}) and are excluded from the informative-strata table (its longest link {f1(P.episodesInformativeStrataOnly._maxLinkGapH)} h).</>}
@@ -10178,10 +10178,10 @@ function SocEpisodesView() {
 }
 
 // M996 (spec analyses/M996_spec.md; Director conditions analyses/M996_director_ruling.json): the three study displays. Every number and caveat is bound to the payload.
-const M996_TH = { textAlign: "left", fontSize: 9, color: "#64748b", padding: "3px 8px", borderBottom: "1px solid #e2e8f0" };
-const M996_TD = { fontSize: 10, padding: "3px 8px", borderBottom: "1px solid #f1f5f9" };
+const M996_TH = { textAlign: "left", fontSize: 11, color: "#64748b", padding: "3px 8px", borderBottom: "1px solid #e2e8f0" };
+const M996_TD = { fontSize: 11, padding: "3px 8px", borderBottom: "1px solid #f1f5f9" };
 function M996Notes({ block, extra }) {
-  return (<div style={{ fontSize: 9.5, color: "#64748b", lineHeight: 1.6, marginTop: 6 }}>
+  return (<div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.6, marginTop: 6 }}>
     <div>{block.caveat}</div>
     {extra && <div>{extra}</div>}
     <div>{block.auditNote} Not an article figure.</div>
@@ -10203,7 +10203,7 @@ function StartHazardStudy() {
     <M996Table head={["drives", "days", "starts (RPM onsets)", "hazard ratio, high vs low pedal", "95 % interval", "status"]}
       rows={[[n.drives, n.days, n.onsets, c.hazardRatio.toFixed(2), `${c.sandwichCi95[0].toFixed(2)}–${c.sandwichCi95[1].toFixed(2)}`, "not established"]]} />
     <M996Notes block={H} extra={excl.length ? `Sensitivity variants whose interval excludes 1 (values not shown): ${excl.join(", ")}.` : null} />
-    {H.speedBandContrast && <div style={{ fontSize: 9.5, color: "#64748b", lineHeight: 1.6, marginTop: 4 }}>40–60 against 20–40 km/h: {H.speedBandContrast.directionCaveat}</div>}
+    {H.speedBandContrast && <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.6, marginTop: 4 }}>40–60 against 20–40 km/h: {H.speedBandContrast.directionCaveat}</div>}
   </div>);
 }
 function RpmWindowShares() {
@@ -10253,16 +10253,16 @@ function SocCeilingView() {
   const pct = o => (o && o.est != null) ? `${(o.est*100).toFixed(1)} %${ci(o)}` : "—";
   const mark = c => c.status === "supported" ? "" : (c.status === "exploratory" ? " †" : "");
   const cellTxt = (c, mk) => (!c || c.status === "not shown" || !c[mk]) ? "—" : `${pct(c[mk])}${mark(c)}`;
-  const th = { textAlign: "left", fontSize: 9, color: "#64748b", padding: "3px 6px", borderBottom: "1px solid #e2e8f0" };
-  const td = { fontSize: 10, padding: "3px 6px", borderBottom: "1px solid #f1f5f9" };
+  const th = { textAlign: "left", fontSize: 11, color: "#64748b", padding: "3px 6px", borderBottom: "1px solid #e2e8f0" };
+  const td = { fontSize: 11, padding: "3px 6px", borderBottom: "1px solid #f1f5f9" };
   const era = e => V.cellsByEra && V.cellsByEra[e];
   const row = (b, getter) => (<tr key={b}><td style={td}>{b}</td>{classes.map(c => <td key={c} style={td}>{getter(c, b)}</td>)}</tr>);
   const tbl = (title, getter, note) => (
     <div style={{ marginBottom: 10 }}>
-      <div style={{ fontSize: 9, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>{title}</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "6px 0 3px", letterSpacing: 0.3 }}>{title}</div>
       <table style={{ borderCollapse: "collapse", width: "100%" }}><thead><tr><th style={th}>SoC band</th>{classes.map(c => <th key={c} style={th}>{c}</th>)}</tr></thead>
         <tbody>{V.bands.map(b => row(b, getter))}</tbody></table>
-      {note && <div style={{ fontSize: 9, color: "#94a3b8", marginTop: 2 }}>{note}</div>}
+      {note && <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>{note}</div>}
     </div>);
   const con = (c, mk, scale, unit) => { const x = V.contrast && V.contrast[c] && V.contrast[c][mk]; if (!x) return "—"; const f = v => (v*scale).toFixed(scale === 100 ? 2 : 1); return `${f(x.diff)} ${unit}${x.ci95 ? ` (${f(x.ci95[0])} to ${f(x.ci95[1])})` : ""}${x.exploratory ? " †" : ""}`; };
   const eraCon = (e, c) => { const x = V.contrastByEra && V.contrastByEra[e] && V.contrastByEra[e][c] && V.contrastByEra[e][c].ppAtMaxShare; return x ? `${(x.diff*100).toFixed(1)} pp${x.ci95 ? ` (${(x.ci95[0]*100).toFixed(1)} to ${(x.ci95[1]*100).toFixed(1)})` : ""}` : "—"; };
@@ -10298,14 +10298,14 @@ function SocCeilingView() {
       {["hp", "kW"].map(e => era(e) && tbl(`SHARE OF BMS INPUT-POWER TIME AT THE LOGGED MAXIMUM — logger era ${e} (not pooled across eras)`, (c, b) => cellTxt(era(e)[c][b], "ppAtMaxShare")))}
       {tbl("MOTORED SECONDS PER ENGINE-SECOND (primary: rpm > 2000, boost < -0.70, load < 8 %; engine-on rpm > 400)", (c, b) => cellTxt(V.cells[c][b], "motPrimaryPerEngineS"))}
       {tbl("MOTORED SECONDS PER ENGINE-SECOND (boost-verified rpm > 1400 variant, reported beside the primary, neither chosen)", (c, b) => cellTxt(V.cells[c][b], "motSidecarPerEngineS"))}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "8px 0 3px", letterSpacing: 0.3 }}>DIFFERENCE BETWEEN THERMAL CLASSES vs warm (a difference between classes, not a temperature effect; Cold exploratory, no verdict)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "8px 0 3px", letterSpacing: 0.3 }}>DIFFERENCE BETWEEN THERMAL CLASSES vs warm (a difference between classes, not a temperature effect; Cold exploratory, no verdict)</div>
       <table style={{ borderCollapse: "collapse", width: "100%", marginBottom: 8 }}><thead><tr><th style={th}>measure</th><th style={th}>shoulder minus warm</th><th style={th}>cold minus warm</th></tr></thead><tbody>
         {[["motored s per engine-second, primary, SoC-standardised (pp)", "motPrimaryPerEngineS", 100], ["motored s per engine-second, boost-verified variant, SoC-standardised (pp)", "motSidecarPerEngineS", 100], ["motored s per 100 km, primary, SoC-standardised (s)", "motPrimaryPer100km", 1], ["motored s per 100 km, boost-verified variant, SoC-standardised (s)", "motSidecarPer100km", 1]].map(([l, mk, s]) => (
           <tr key={mk}><td style={td}>{l}</td><td style={td}>{con("shoulder", mk, s, s === 100 ? "pp" : "s")}</td><td style={td}>{con("cold", mk, s, s === 100 ? "pp" : "s")}</td></tr>))}
         {raw && <tr><td style={td}>motored s per engine-second, primary, raw pooled over all bands (pp)</td><td style={td}>{rawTxt("shoulder")}</td><td style={td}>{rawTxt("cold")}</td></tr>}
         {["hp", "kW"].map(e => <tr key={e}><td style={td}>share at logged maximum, era {e}, SoC-standardised</td><td style={td}>{eraCon(e, "shoulder")}</td><td style={td}>{eraCon(e, "cold")}</td></tr>)}
       </tbody></table>
-      <div style={{ fontSize: 9, color: "#94a3b8", lineHeight: 1.6 }}>
+      <div style={{ fontSize: 11, color: "#94a3b8", lineHeight: 1.6 }}>
         Reference mass covered by the bands supported in both classes: {["shoulder", "cold"].map(c => `${c} ${(((V.contrast[c]||{}).motPrimaryPerEngineS||{}).referenceMassCovered*100).toFixed(0)} %`).join(", ")} (motoring); kW era maximum share {(((((V.contrastByEra||{}).kW||{}).cold||{}).ppAtMaxShare||{}).referenceMassCovered*100).toFixed(0)} % for cold (the 72–100 band is not supported for warm in the kW era).
         {bc && <> The 72–100 band carries {(bc.cold.band72to100Share*100).toFixed(0)} % of the standardised cold difference and {(bc.shoulder.band72to100Share*100).toFixed(0)} % of the shoulder difference; the per-engine-second and per-100-km contrasts can differ in sign.</>}
         {sens && <> Sensitivities (primary, per engine-second, cold minus warm): SoC edges −1 / +1 point {sensTxt(sens["edgeShift-1"])} / {sensTxt(sens["edgeShift+1"])}; urban / non-urban strata {sensTxt(sens.routeStratified)} ({((((sens.routeStratified||{}).primaryPerEngineS||{}).cold||{}).referenceMassCovered*100).toFixed(0)} % of the reference mass).</>}
@@ -10325,7 +10325,7 @@ function AuxLoadAmbient() {
   return (
     <div>
       <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 10 }}>
-        <span style={{ display: "inline-block", fontSize: 8, fontWeight: 700, color: "#7c3aed", border: "1px solid #ddd6fe", background: "#f5f3ff", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>EXPLORATORY</span>
+        <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "#7c3aed", border: "1px solid #ddd6fe", background: "#f5f3ff", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>EXPLORATORY</span>
         Extends the standstill parasitic-draw analysis: does key-on stationary draw rise with ambient
         temperature — a proxy for climate (AC) load? No HVAC state channel exists, so this is a correlation,
         not a mechanism claim. {C.nDrives} drives, {C.nDays} days, ambient {C.ambientRangeC?.[0]}–{C.ambientRangeC?.[1]}°C.
@@ -10346,21 +10346,21 @@ function AuxLoadAmbient() {
       </Callout>
 
       {/* draw by ambient bin */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "8px 0 4px 2px", letterSpacing: 0.3 }}>STANDSTILL DRAW by AMBIENT BAND — median ● · IQR bar · whisker = day-clustered 95 % interval of the median · * = exploratory (fewer than 10 drives or 5 days) · † = fewer than 10 days, interval marginal</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "8px 0 4px 2px", letterSpacing: 0.3 }}>STANDSTILL DRAW by AMBIENT BAND — median ● · IQR bar · whisker = day-clustered 95 % interval of the median · * = exploratory (fewer than 10 drives or 5 days) · † = fewer than 10 days, interval marginal</div>
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "8px 10px", marginBottom: 8 }}>
         {bins.map(b => (
           <div key={b.ambientBinC} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-            <span style={{ width: 60, fontSize: 9, color: "#475569", flexShrink: 0, opacity: b.supported === false ? 0.6 : 1 }}>{b.ambientBinC}°C{b.supported === false ? " *" : (b.nDays < 10 ? " †" : "")}</span>
+            <span style={{ width: 60, fontSize: 11, color: "#475569", flexShrink: 0, opacity: b.supported === false ? 0.6 : 1 }}>{b.ambientBinC}°C{b.supported === false ? " *" : (b.nDays < 10 ? " †" : "")}</span>
             <div style={{ flex: 1, position: "relative", height: 14, background: "#eef2f6", borderRadius: 3 }}>
               <div style={{ position: "absolute", left: `${b.p25Kw / mx * 100}%`, width: `${(b.p75Kw - b.p25Kw) / mx * 100}%`, top: 4, height: 6, background: "#fed7aa", borderRadius: 3 }} />
               {b.ci95Kw && <div data-aux-ci="1" style={{ position: "absolute", left: `${b.ci95Kw[0] / mx * 100}%`, width: `${(b.ci95Kw[1] - b.ci95Kw[0]) / mx * 100}%`, top: 6, height: 2, background: "#9a3412" }} />}
               <div style={{ position: "absolute", left: `calc(${b.medianKw / mx * 100}% - 3px)`, top: 2, width: 6, height: 10, background: "#ea580c", borderRadius: 2 }} />
             </div>
-            <span style={{ width: 190, fontSize: 9, color: "#ea580c", fontWeight: 700, textAlign: "right" }}>{b.medianKw} kW <span style={{ color: "#94a3b8", fontWeight: 400 }}>n={b.n} · {b.nDays} d{b.ci95Kw ? ` · ${b.ci95Kw[0]}–${b.ci95Kw[1]}` : ""}</span></span>
+            <span style={{ width: 190, fontSize: 11, color: "#ea580c", fontWeight: 700, textAlign: "right" }}>{b.medianKw} kW <span style={{ color: "#94a3b8", fontWeight: 400 }}>n={b.n} · {b.nDays} d{b.ci95Kw ? ` · ${b.ci95Kw[0]}–${b.ci95Kw[1]}` : ""}</span></span>
           </div>))}
       </div>
 
-      {C.profile && <div data-aux-profile="1" style={{ fontSize: 10, color: "#64748b", lineHeight: 1.6, marginBottom: 6 }}>
+      {C.profile && <div data-aux-profile="1" style={{ fontSize: 11, color: "#64748b", lineHeight: 1.6, marginBottom: 6 }}>
         Binned profile (supported bins only): lowest median {C.profile.minimumMedianKw} kW at {C.profile.minimumBinC} °C, with a colder arm ({C.profile.coldArmBinsC.join(", ")} °C) and a warmer arm ({C.profile.warmArmBinsC.join(", ")} °C). The shape was seen before this view was specified: it is descriptive, not a finding. A bin marked * has fewer than 10 drives or 5 days and is exploratory; a bin marked † rests on fewer than 10 days, so its interval comes from few resampled days and is marginal.
       </div>}
       <Caveat kind="caution">
@@ -10384,7 +10384,7 @@ function BaroCompensation() {
   return (
     <div>
       <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 10 }}>
-        <span style={{ display: "inline-block", fontSize: 8, fontWeight: 700, color: "#7c3aed", border: "1px solid #ddd6fe", background: "#f5f3ff", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>EXPLORATORY</span>
+        <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "#7c3aed", border: "1px solid #ddd6fe", background: "#f5f3ff", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>EXPLORATORY</span>
         Does the engine compensate for air density as barometric pressure changes? First a caveat that makes
         this hard: the logged "boost" is <strong style={{ color: "#0f172a" }}>gauge pressure</strong>, so it
         already has baro subtracted out — using it here would be circular. So air mass (MAF) at the load-point
@@ -10411,21 +10411,21 @@ function BaroCompensation() {
       </Callout>
 
       {/* load-point MAF by baro */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "8px 0 4px 2px", letterSpacing: 0.3 }}>LOAD-POINT AIR MASS (MAF) by BAROMETRIC PRESSURE — median ● · IQR bar</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "8px 0 4px 2px", letterSpacing: 0.3 }}>LOAD-POINT AIR MASS (MAF) by BAROMETRIC PRESSURE — median ● · IQR bar</div>
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "8px 10px", marginBottom: 8 }}>
         {map.map(m => {
           const x = v => `${((v - mafMin) / (mafMax - mafMin) * 100)}%`;
           return (
             <div key={m.baroBin} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <span style={{ width: 66, fontSize: 9, color: "#475569", flexShrink: 0 }}>{m.baroBin} kPa</span>
+              <span style={{ width: 66, fontSize: 11, color: "#475569", flexShrink: 0 }}>{m.baroBin} kPa</span>
               <div style={{ flex: 1, position: "relative", height: 14, background: "#eef2f6", borderRadius: 3 }}>
                 <div style={{ position: "absolute", left: x(m.mafP25), width: `${(m.mafP75 - m.mafP25) / (mafMax - mafMin) * 100}%`, top: 4, height: 6, background: "#a7f3d0", borderRadius: 3 }} />
                 <div style={{ position: "absolute", left: `calc(${x(m.mafMedian)} - 3px)`, top: 2, width: 6, height: 10, background: "#16a34a", borderRadius: 2 }} />
               </div>
-              <span style={{ width: 60, fontSize: 9, color: "#16a34a", fontWeight: 700, textAlign: "right" }}>{m.mafMedian} g/s</span>
+              <span style={{ width: 60, fontSize: 11, color: "#16a34a", fontWeight: 700, textAlign: "right" }}>{m.mafMedian} g/s</span>
             </div>);
         })}
-        <div style={{ fontSize: 8, color: "#94a3b8", marginTop: 2 }}>MAF barely moves across baro (rank corr {C.loadPointMafBaroCorr}) — air-mass held ~constant at the load-point.</div>
+        <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>MAF barely moves across baro (rank corr {C.loadPointMafBaroCorr}) — air-mass held ~constant at the load-point.</div>
       </div>
 
       <Caveat kind="caution">
@@ -10466,7 +10466,7 @@ function EnergyShifting() {
   return (
     <div>
       <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 10 }}>
-        <span style={{ display: "inline-block", fontSize: 8, fontWeight: 700, color: "#7c3aed", border: "1px solid #ddd6fe", background: "#f5f3ff", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>EXPLORATORY</span>
+        <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "#7c3aed", border: "1px solid #ddd6fe", background: "#f5f3ff", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>EXPLORATORY</span>
         Does the system bank pack charge while the engine runs and spend it to stay electric at low speed?
         This tracks the engine-on fraction and the <strong style={{ color: "#0f172a" }}>net</strong> battery flow
         across speed. {C.nDrivesCovered} drives, {C.nDays} days. No microphone — no acoustic claim.
@@ -10490,7 +10490,7 @@ function EnergyShifting() {
       </Callout>
 
       {/* dual chart */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>ENGINE-ON FRACTION (bars) & NET BATTERY kW (line) vs SPEED</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>ENGINE-ON FRACTION (bars) & NET BATTERY kW (line) vs SPEED</div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ overflow: "hidden" }}>
         {/* engine-on bars */}
         {rows.map((r, i) => (
@@ -10519,7 +10519,7 @@ function EnergyShifting() {
           <text key={"x" + i} x={xC(i)} y={H - 6} textAnchor="middle" fill="#94a3b8" fontSize={6}
                 transform={`rotate(-35 ${xC(i)} ${H - 6})`}>{r.speedBin}</text>))}
       </svg>
-      <div style={{ fontSize: 9, color: "#94a3b8", textAlign: "center", marginTop: -2, marginBottom: 8 }}>
+      <div style={{ fontSize: 11, color: "#94a3b8", textAlign: "center", marginTop: -2, marginBottom: 8 }}>
         Purple = engine-on share (value at the foot of each column, %); red/blue line = net battery kW (red discharge / blue charge; value above each point). Speed in km/h.
       </div>
 
@@ -10573,7 +10573,7 @@ function HighSocRegen() {
   return (
     <div>
       <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 10 }}>
-        <span style={{ display: "inline-block", fontSize: 8, fontWeight: 700, color: "#b45309", border: "1px solid #fde68a", background: "#fffbeb", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>DESCRIPTIVE · CONFOUNDED</span>
+        <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "#b45309", border: "1px solid #fde68a", background: "#fffbeb", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>DESCRIPTIVE · CONFOUNDED</span>
         Does the pack accept less charge power near the top of its SoC band? {haveDc ? (
           <>Primary evidence is the <strong style={{ color: "#0f172a" }}>demand-controlled subset</strong> —
           samples that cannot plausibly be anything other than regenerative braking (engine off, speed&gt;3 km/h,
@@ -10645,7 +10645,7 @@ function HighSocRegen() {
       </Callout>
 
       {/* p95 envelope curve — regen (primary, bold) vs all-charging (secondary, light dashed) */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>
         CHARGING-POWER ENVELOPE vs SoC — p95 ceiling, {haveDc ? "pure-regen (bold green, primary) vs all-charging (light, secondary)" : "green"} charge kW
       </div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ overflow: "hidden" }}>
@@ -10670,7 +10670,7 @@ function HighSocRegen() {
         <text x={PL - 28} y={PT + ph / 2} textAnchor="middle" fill="#64748b" fontSize={7}
               transform={`rotate(-90 ${PL - 28} ${PT + ph / 2})`}>charge kW</text>
       </svg>
-      <div style={{ fontSize: 9, color: "#94a3b8", textAlign: "center", marginTop: -2, marginBottom: 8 }}>
+      <div style={{ fontSize: 11, color: "#94a3b8", textAlign: "center", marginTop: -2, marginBottom: 8 }}>
         {haveDc ? "Bold = pure-regen (primary); light dashed = all-charging (secondary, for context) — " : ""}Ceiling peaks mid-band then tapers toward high SoC — SoC bins in %{haveDc ? " (hollow low-n points, e.g. 40-50%, are thin — n<100)" : ""}
       </div>
 
@@ -10716,7 +10716,7 @@ function VgtAirPath() {
   return (
     <div>
       <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 10 }}>
-        <span style={{ display: "inline-block", fontSize: 8, fontWeight: 700, color: "#0891b2", border: "1px solid #a5f3fc", background: "#ecfeff", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>SUBSET</span>
+        <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "#0891b2", border: "1px solid #a5f3fc", background: "#ecfeff", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>SUBSET</span>
         How faithfully does the variable-geometry turbo actuator follow its command, and what does the air path
         look like across its range? Commanded and actual VGT-A position are co-sampled; boost, RPM, MAF and AFR
         are time-aligned. {C.nFiles} files, {C.nDays} days, engine-on only. A-side only (B actual absent).
@@ -10741,13 +10741,13 @@ function VgtAirPath() {
       </Callout>
 
       {/* air-path operating map */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "8px 0 4px 2px", letterSpacing: 0.3 }}>AIR-PATH OPERATING MAP — by VGT-A actual position (median)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "8px 0 4px 2px", letterSpacing: 0.3 }}>AIR-PATH OPERATING MAP — by VGT-A actual position (median)</div>
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "6px 8px", marginBottom: 8 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "0.9fr 0.7fr 0.7fr 1.2fr 0.6fr", gap: 4, fontSize: 8.5, color: "#94a3b8", fontWeight: 700, paddingBottom: 3, borderBottom: "1px solid #e2e8f0" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "0.9fr 0.7fr 0.7fr 1.2fr 0.6fr", gap: 4, fontSize: 11, color: "#94a3b8", fontWeight: 700, paddingBottom: 3, borderBottom: "1px solid #e2e8f0" }}>
           <span>VGT pos %</span><span style={{ textAlign: "right" }}>boost bar</span><span style={{ textAlign: "right" }}>RPM</span><span>MAF g/s</span><span style={{ textAlign: "right" }}>AFR</span>
         </div>
         {map.map(m => (
-          <div key={m.posBin} style={{ display: "grid", gridTemplateColumns: "0.9fr 0.7fr 0.7fr 1.2fr 0.6fr", gap: 4, fontSize: 9.5, padding: "3px 0", borderBottom: "1px solid #f1f5f9", fontVariantNumeric: "tabular-nums", alignItems: "center" }}>
+          <div key={m.posBin} style={{ display: "grid", gridTemplateColumns: "0.9fr 0.7fr 0.7fr 1.2fr 0.6fr", gap: 4, fontSize: 11, padding: "3px 0", borderBottom: "1px solid #f1f5f9", fontVariantNumeric: "tabular-nums", alignItems: "center" }}>
             <span style={{ color: "#7c3aed", fontWeight: 600 }}>{m.posBin}</span>
             <span style={{ textAlign: "right", color: "#475569" }}>{m.boostBar}</span>
             <span style={{ textAlign: "right", color: "#475569" }}>{m.rpm}</span>
@@ -10804,7 +10804,7 @@ function CellSpreadRelaxation() {
 
   const SBar = ({ label, v, c }) => (
     <div style={{ marginBottom: 5 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, marginBottom: 2 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginBottom: 2 }}>
         <span style={{ color: "#475569" }}>{label}</span><span style={{ color: c, fontWeight: 700 }}>{v} mV</span>
       </div>
       <div style={{ background: "#e2e8f0", borderRadius: 3, height: 14 }}>
@@ -10815,7 +10815,7 @@ function CellSpreadRelaxation() {
   return (
     <div>
       <div style={{ fontSize: 11, color: "#64748b", lineHeight: 1.7, marginBottom: 10 }}>
-        <span style={{ display: "inline-block", fontSize: 8, fontWeight: 700, color: "#7c3aed", border: "1px solid #ddd6fe", background: "#f5f3ff", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>EXPLORATORY</span>
+        <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "#7c3aed", border: "1px solid #ddd6fe", background: "#f5f3ff", borderRadius: 3, padding: "1px 5px", marginRight: 6 }}>EXPLORATORY</span>
         Does the max–min cell-voltage spread widen under load and relax at rest? On {C.nRestWindows} rest
         windows (≥{C.thresholds?.minRestS}s, following load) this measures the spread at load-off, its rest
         asymptote and the relaxation. {C.nDrivesCovered} drives, {C.nDays} days. No cell diagnosis.
@@ -10836,7 +10836,7 @@ function CellSpreadRelaxation() {
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "10px 12px", marginBottom: 8 }}>
         <SBar label="Spread at load-off (loaded)" v={ld.median} c="#ea580c" />
         <SBar label="Rest asymptote (relaxed)" v={as.median} c="#2563eb" />
-        <div style={{ fontSize: 8.5, color: "#94a3b8", marginTop: 2 }}>The gap — the load-induced widening that relaxes — is only ~{mg.median} mV.</div>
+        <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>The gap — the load-induced widening that relaxes — is only ~{mg.median} mV.</div>
       </div>
 
       <Caveat kind="caution">
@@ -10902,28 +10902,28 @@ function HandoffSequence() {
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>MOST COMMON PER-HANDOFF ORDERINGS (share of {C.nHandoffs} handoffs · n)</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>MOST COMMON PER-HANDOFF ORDERINGS (share of {C.nHandoffs} handoffs · n)</div>
           {ORD.map((o, i) => (
-            <div key={i} style={{ fontSize: 8.5, color: "#475569", marginBottom: 3, lineHeight: 1.3 }}>
+            <div key={i} style={{ fontSize: 11, color: "#475569", marginBottom: 3, lineHeight: 1.3 }}>
               <span style={{ color: "#7c3aed", fontWeight: 700 }}>{o.pct}%</span> (n={o.n}) {o.sequence.map(s => (EV[s] || {}).name || s).join(" → ")}
             </div>))}
-          <div style={{ fontSize: 8, color: "#94a3b8", marginTop: 3 }}>{ORD.length} listed orderings cover {pctH(nListed)}% of handoffs; the other {pctH(C.nHandoffs - nListed)}% are in orderings not listed. Arrows give the order on the logging grid only.</div>
+          <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 3 }}>{ORD.length} listed orderings cover {pctH(nListed)}% of handoffs; the other {pctH(C.nHandoffs - nListed)}% are in orderings not listed. Arrows give the order on the logging grid only.</div>
         </div>
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>MARGINAL COARSE LAG vs START (s, median · IQR · n events)</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>MARGINAL COARSE LAG vs START (s, median · IQR · n events)</div>
           {["dischargePeak", "loadPoint", "boostOnset", "dischargeRelax"].map(k => {
             const m = EV[k], v = lg[k];
             return v ? (
-              <div key={k} style={{ display: "flex", justifyContent: "space-between", fontSize: 10, marginBottom: 2 }}>
+              <div key={k} style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginBottom: 2 }}>
                 <span style={{ color: m.c }}>{m.name}</span>
                 <span style={{ fontWeight: 600 }}>{fmtLag(v.median)} <span style={{ color: "#94a3b8", fontWeight: 400 }}>({v.p25}–{v.p75}; n={v.n})</span></span>
               </div>) : null;
           })}
-          <div style={{ fontSize: 8, color: "#94a3b8", marginTop: 3 }}>{C.boostInvolvementObservablePct!=null?<>boost onset in {C.boostInvolvementObservablePct}% of the {C.nBoostObservable} boost-observable handoffs ({C.boostInvolvementPct}% of all {C.nHandoffs}; handoffs whose window has no boost channel cannot show an onset); the boost-onset median covers handoffs with an onset only. Days: {C.nDays} overall, {boB.nDays ?? "—"} with a boost onset. Number of drives: not reported by this block.</>:<>boost in {C.boostInvolvementPct}% of handoffs</>}</div>
+          <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 3 }}>{C.boostInvolvementObservablePct!=null?<>boost onset in {C.boostInvolvementObservablePct}% of the {C.nBoostObservable} boost-observable handoffs ({C.boostInvolvementPct}% of all {C.nHandoffs}; handoffs whose window has no boost channel cannot show an onset); the boost-onset median covers handoffs with an onset only. Days: {C.nDays} overall, {boB.nDays ?? "—"} with a boost onset. Number of drives: not reported by this block.</>:<>boost in {C.boostInvolvementPct}% of handoffs</>}</div>
         </div>
       </div>
 
-      <div style={{ fontSize: 9, color: "#64748b", margin: "2px 0 2px 2px", letterSpacing: 0.3 }}>MARGINAL MEDIAN LAGS (seconds relative to engine start; each event on its own row, bar = IQR, not one realised sequence)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "2px 0 2px 2px", letterSpacing: 0.3 }}>MARGINAL MEDIAN LAGS (seconds relative to engine start; each event on its own row, bar = IQR, not one realised sequence)</div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ overflow: "hidden" }}>
         <rect x={xT(-2)} y={PT - 8} width={xT(2) - xT(-2)} height={ROWS.length * RH + 8} fill="#e2e8f0" opacity={0.6} />
         <text x={xT(0)} y={PT - 11} textAnchor="middle" fill="#64748b" fontSize={6.5}>timing resolution ±1–2 s</text>
@@ -11527,9 +11527,9 @@ function SocBalancedFuel() {
   const mx = Math.max(raw, bal) * 1.12;
   const Bar = ({ label, v, c, sub }) => (
     <div style={{ marginBottom: 6 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, marginBottom: 2 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginBottom: 2 }}>
         <span style={{ color: "#475569" }}>{label}</span>
-        <span style={{ color: c, fontWeight: 700 }}>{v} L/100km <span style={{ color: "#94a3b8", fontWeight: 400, fontSize: 8 }}>{sub}</span></span>
+        <span style={{ color: c, fontWeight: 700 }}>{v} L/100km <span style={{ color: "#94a3b8", fontWeight: 400, fontSize: 11 }}>{sub}</span></span>
       </div>
       <div style={{ background: "#e2e8f0", borderRadius: 3, height: 16 }}>
         <div style={{ width: `${v / mx * 100}%`, height: "100%", background: c, borderRadius: 3 }} />
@@ -11565,31 +11565,31 @@ function SocBalancedFuel() {
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "10px 12px", marginBottom: 8 }}>
         <Bar label="Observed consumption" v={raw} c="#64748b" sub="as-logged" />
         <Bar label="SoC-balanced scenario (η=0.30)" v={bal} c="#16a34a" sub="charge-neutral" />
-        <div style={{ fontSize: 8.5, color: "#94a3b8", marginTop: 4 }}>Net trips ended slightly higher-SoC (median ΔSoC {ds.median} pp), so removing the charging fuel lowers the balanced figure.</div>
+        <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4 }}>Net trips ended slightly higher-SoC (median ΔSoC {ds.median} pp), so removing the charging fuel lowers the balanced figure.</div>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>η SENSITIVITY (fleet L/100km)</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>η SENSITIVITY (fleet L/100km)</div>
           {(C.byEta || []).map(e => (
-            <div key={e.eta} style={{ display: "flex", justifyContent: "space-between", fontSize: 10, marginBottom: 2 }}>
+            <div key={e.eta} style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginBottom: 2 }}>
               <span style={{ color: "#64748b" }}>η = {e.eta}</span>
               <span style={{ fontWeight: 600 }}>{e.fleetL100} <span style={{ color: "#94a3b8", fontWeight: 400 }}>({e.fleetDelta})</span></span>
             </div>))}
-          <div style={{ fontSize: 8, color: "#94a3b8", marginTop: 3 }}>per-trip corrections can be large for short high-drift trips</div>
+          <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 3 }}>per-trip corrections can be large for short high-drift trips</div>
         </div>
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>CHARGE-BALANCING REGRESSION</div>
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, marginBottom: 2 }}>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>CHARGE-BALANCING REGRESSION</div>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginBottom: 2 }}>
             <span style={{ color: "#64748b" }}>SoC-neutral marginal</span><span style={{ fontWeight: 600 }}>{reg.socNeutralMarginalL100} L/100km</span>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, marginBottom: 2 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginBottom: 2 }}>
             <span style={{ color: "#64748b" }}>per-trip intercept (unattributed)</span><span style={{ fontWeight: 600 }}>{reg.perTripFixedFuelL} L <span style={{ color: "#94a3b8", fontWeight: 400 }}>({reg.fixedFuelPctOfMedianTrip}%)</span></span>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11 }}>
             <span style={{ color: "#64748b" }}>fit R²</span><span style={{ fontWeight: 600 }}>{reg.r2}</span>
           </div>
-          <div style={{ fontSize: 8, color: "#94a3b8", marginTop: 3 }}>the per-trip intercept is unattributed (cold-start, idle and other trip-level effects) and carries no day-clustered interval here</div>
+          <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 3 }}>the per-trip intercept is unattributed (cold-start, idle and other trip-level effects) and carries no day-clustered interval here</div>
         </div>
       </div>
 
@@ -11602,7 +11602,7 @@ function SocBalancedFuel() {
         per-trip energy variance is too small), so no generator efficiency is claimed. Single vehicle / ~single
         driver.
       </Caveat>
-      {C.eligibility && <div style={{ fontSize: 9, color: "#64748b", marginTop: 6 }}>
+      {C.eligibility && <div style={{ fontSize: 11, color: "#64748b", marginTop: 6 }}>
         Population: {C.eligibility.populationLabel} ({C.nDrives} of {C.eligibility.nAcceptedAccumulatorTrips} accepted accumulator trips; {C.eligibility.nExcludedByRule} excluded by the rule: {C.eligibility.rule}).
         {C.allAccumulatorSensitivity && ` Matched sensitivity (${C.allAccumulatorSensitivity.populationLabel}): raw ${C.allAccumulatorSensitivity.rawFleetL100}, balanced ${C.allAccumulatorSensitivity.socBalancedFleetL100} L/100 km (${C.allAccumulatorSensitivity.nDrives} trips).`}
       </div>}
@@ -11699,9 +11699,9 @@ function DriveCalendar({ dates }) {
             {col.map((c, di) => c.inRange && <rect key={di} data-cal-day={c.date} data-cal-n={c.n} x={PL + wi * (cs + gap)} y={PT + di * (cs + gap)} width={cs} height={cs} rx={2} fill={shade(c.n)}><title>{`${c.date}: ${c.n} drive${c.n === 1 ? "" : "s"}`}</title></rect>)}
           </g>)}
         </svg>
-        <div style={{ fontSize: 9, color: "#94a3b8" }}>One square per calendar day from the first to the last logged day; darker = more drives that day (maximum {M.max}); grey = no drive logged. {M.total} drives on {M.days.length} days, from the per-drive dates of the ambient table (all drives), not from the hand-typed phase ledger below.</div>
+        <div style={{ fontSize: 11, color: "#94a3b8" }}>One square per calendar day from the first to the last logged day; darker = more drives that day (maximum {M.max}); grey = no drive logged. {M.total} drives on {M.days.length} days, from the per-drive dates of the ambient table (all drives), not from the hand-typed phase ledger below.</div>
       </div>}>
-      <table style={{ fontSize: 10, borderCollapse: "collapse" }}><thead><tr><th style={th}>day</th><th style={th}>drives</th></tr></thead>
+      <table style={{ fontSize: 11, borderCollapse: "collapse" }}><thead><tr><th style={th}>day</th><th style={th}>drives</th></tr></thead>
         <tbody>{M.days.map(d => <tr key={d.date} style={{ borderTop: "1px solid #f1f5f9" }}><td style={{ padding: "1px 8px" }}>{d.date}</td><td style={{ padding: "1px 8px" }}>{d.n}</td></tr>)}</tbody></table>
     </ChartWithTable>
   );
@@ -11888,7 +11888,7 @@ function ThermalWarmupLag() {
   const kmCoh = S.thermalSupportLedger?.timeToThreshold?.cohorts?.[_coh];
 
   const Row = ({ k, v, c }) => (
-    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 10, marginBottom: 2 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, marginBottom: 2 }}>
       <span style={{ color: "#64748b" }}>{k}</span>
       <span style={{ color: c || "#0f172a", fontWeight: 600 }}>{v}</span></div>);
 
@@ -11920,7 +11920,7 @@ function ThermalWarmupLag() {
       </Callout>
 
       {/* paired warm-up curves */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>WARM-UP CURVES — coolant (blue) vs oil (orange), median °C vs elapsed time from start (cold start = coolant below {C.coldStartMaxC} °C); whiskers = spread (p25–p75) of per-drive medians across drives; hollow marker = fewer than 10 drives or 5 days</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>WARM-UP CURVES — coolant (blue) vs oil (orange), median °C vs elapsed time from start (cold start = coolant below {C.coldStartMaxC} °C); whiskers = spread (p25–p75) of per-drive medians across drives; hollow marker = fewer than 10 drives or 5 days</div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ overflow: "hidden" }}>
         {[30, 50, 70, 90].map(tv => (tv >= yMin && tv <= yMax) && (
           <g key={tv}>
@@ -11945,22 +11945,22 @@ function ThermalWarmupLag() {
         <text x={10} y={PT + ph / 2} textAnchor="middle" fill="#64748b" fontSize={8}
               transform={`rotate(-90,10,${PT + ph / 2})`}>Temperature (°C)</text>
       </svg>
-      <div style={{ fontSize: 9, color: "#94a3b8", textAlign: "center", marginTop: -2, marginBottom: 8 }}>
+      <div style={{ fontSize: 11, color: "#94a3b8", textAlign: "center", marginTop: -2, marginBottom: 8 }}>
         Vertical gap = coolant minus oil, a temperature difference (°C), median per time bin. Later bins contain only drives that ran that long, so part of the shape of the curve is bin composition, not within-drive warm-up.
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         <div style={{ padding: "8px 10px", background: "#fff", border: "1px solid #e2e8f0", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>Kaplan-Meier (product-limit) estimate of the MEDIAN TIME TO THRESHOLD (s; independent censoring assumed; shares of cold starts reaching a threshold are in the time-to-threshold panel)</div>
-          {!kmCoh ? <div style={{ fontSize: 10, color: "#64748b" }}>Kaplan-Meier (product-limit) estimate of the median is not computed for this cohort.</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>Kaplan-Meier (product-limit) estimate of the MEDIAN TIME TO THRESHOLD (s; independent censoring assumed; shares of cold starts reaching a threshold are in the time-to-threshold panel)</div>
+          {!kmCoh ? <div style={{ fontSize: 11, color: "#64748b" }}>Kaplan-Meier (product-limit) estimate of the median is not computed for this cohort.</div>
             : ["60", "70", "80"].map(t => {
               const km = (fl) => { const m = kmCoh?.[fl]?.[t]?.median; if (!m) return "—"; if (!m.shown) return "not shown (reason in the time-to-threshold panel)"; return `${m.point} (${m.ci95?.[0]}–${m.ci95?.[1]})`; };
               return <Row key={t} k={`${t} °C — coolant / oil`} v={`${km("coolant")} / ${km("oil")}`} />;
             })}
-          {kmCoh && <div style={{ fontSize: 9, color: "#94a3b8", marginTop: 4 }}>Cold starts in the ledger: {kmCoh.coolant?.["80"]?.n ?? "—"} (coolant), {kmCoh.oil?.["80"]?.n ?? "—"} (oil); days {kmCoh.coolant?.["80"]?.days ?? "—"}.</div>}
+          {kmCoh && <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4 }}>Cold starts in the ledger: {kmCoh.coolant?.["80"]?.n ?? "—"} (coolant), {kmCoh.oil?.["80"]?.n ?? "—"} (oil); days {kmCoh.coolant?.["80"]?.days ?? "—"}.</div>}
         </div>
         <div style={{ padding: "8px 10px", background: "#fff", border: "1px solid #e2e8f0", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>LAG & OFFSET (median · IQR)</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>LAG & OFFSET (median · IQR)</div>
           <Row k="coolant→oil lag to 70 °C (s), both reached 70 °C" v={`${lag.median} · ${lag.p25}–${lag.p75}`} c="#dc2626" />
           <Row k="coolant minus oil while coolant ≥ 80 °C (°C)" v={`${off.median} · ${off.p25}–${off.p75}`} c="#ea580c" />
           <Row k="cold-start drives" v={`${C.nColdStart} / ${C.nDrivesTotal}`} />
@@ -11999,7 +11999,7 @@ function ThermalFuelPenalty() {
     ? (duty.matched2040Ratio * comb.exposureWeightedRatio).toFixed(2) : null;
 
   const Row = ({ k, v, c }) => (
-    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 10, marginBottom: 2 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, marginBottom: 2 }}>
       <span style={{ color: "#64748b" }}>{k}</span>
       <span style={{ color: c || "#0f172a", fontWeight: 600 }}>{v}</span></div>);
 
@@ -12008,23 +12008,23 @@ function ThermalFuelPenalty() {
   const mxOn = Math.max(0.05, ...bySpeed.flatMap(r => [r.warmupOnFrac, r.warmOnFrac]).filter(v => v != null));
   const PairBar = ({ label, wu, wm, ratio }) => (
     <div style={{ marginBottom: 7 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, marginBottom: 2 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginBottom: 2 }}>
         <span style={{ color: "#475569" }}>{label} km/h</span>
         <span style={{ color: "#94a3b8" }}>ratio {ratio ?? "—"}×</span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 4, marginBottom: 1 }}>
-        <span style={{ fontSize: 8, color: "#dc2626", width: 40 }}>cold</span>
+        <span style={{ fontSize: 11, color: "#dc2626", width: 40 }}>cold</span>
         <div style={{ flex: 1, background: "#f1f5f9", borderRadius: 3, height: 10 }}>
           <div style={{ width: `${(wu ?? 0) / mxOn * 100}%`, height: "100%", background: "#dc2626", borderRadius: 3 }} />
         </div>
-        <span style={{ fontSize: 8, color: "#dc2626", width: 30, textAlign: "right" }}>{wu != null ? (wu * 100).toFixed(0) + "%" : "—"}</span>
+        <span style={{ fontSize: 11, color: "#dc2626", width: 30, textAlign: "right" }}>{wu != null ? (wu * 100).toFixed(0) + "%" : "—"}</span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-        <span style={{ fontSize: 8, color: "#16a34a", width: 40 }}>warm</span>
+        <span style={{ fontSize: 11, color: "#16a34a", width: 40 }}>warm</span>
         <div style={{ flex: 1, background: "#f1f5f9", borderRadius: 3, height: 10 }}>
           <div style={{ width: `${(wm ?? 0) / mxOn * 100}%`, height: "100%", background: "#16a34a", borderRadius: 3 }} />
         </div>
-        <span style={{ fontSize: 8, color: "#16a34a", width: 30, textAlign: "right" }}>{wm != null ? (wm * 100).toFixed(0) + "%" : "—"}</span>
+        <span style={{ fontSize: 11, color: "#16a34a", width: 30, textAlign: "right" }}>{wm != null ? (wm * 100).toFixed(0) + "%" : "—"}</span>
       </div>
     </div>);
 
@@ -12078,7 +12078,7 @@ function ThermalFuelPenalty() {
         </Callout>
       )}
 
-      <div style={{ fontSize: 9, color: "#64748b", margin: "10px 0 4px 2px", letterSpacing: 0.3 }}>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "10px 0 4px 2px", letterSpacing: 0.3 }}>
         ENGINE-ON FRACTION BY ROAD SPEED — cold vs warm
       </div>
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "10px 12px", marginBottom: 8 }}>
@@ -12087,15 +12087,15 @@ function ThermalFuelPenalty() {
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>COMBUSTION — TOP MATCHED CELLS (L/s, engine-on)</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>COMBUSTION — TOP MATCHED CELLS (L/s, engine-on)</div>
           {(comb.byCell || []).slice(0, 5).map((c, i) => (
             <Row key={i} k={`rpm ${c.rpm} · load ${c.load}`}
                  v={`${fmtSig(+c.warmupLPerS,3)} / ${fmtSig(+c.warmLPerS,3)} (×${fmtSig(+c.ratio,3)})`} c="#2563eb" />
           ))}
-          <div style={{ fontSize: 8, color: "#94a3b8", marginTop: 3 }}>{comb.nCellsMatched} cells matched in both states; exposure-weighted by warm-state counts</div>
+          <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 3 }}>{comb.nCellsMatched} cells matched in both states; exposure-weighted by warm-state counts</div>
         </div>
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>IDLE &amp; TRIP-LEVEL DETAIL</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>IDLE &amp; TRIP-LEVEL DETAIL</div>
           <Row k="idle fuel (&lt;3 km/h), L/h" v={`${fmtSig(+idle.warmupLPerHour,3)} / ${fmtSig(+idle.warmLPerHour,3)} (×${fmtSig(+idle.ratio,3)})`} c="#dc2626" />
           <Row k="warm-up window L/100km" v={`${trip.warmupWindowL100?.median} (IQR ${trip.warmupWindowL100?.p25}–${trip.warmupWindowL100?.p75})`} />
           <Row k="warm window L/100km" v={`${trip.warmWindowL100?.median} (IQR ${trip.warmWindowL100?.p25}–${trip.warmWindowL100?.p75})`} />
@@ -12226,7 +12226,7 @@ function EngineStateMachine() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
         {/* transition heatmap */}
         <div>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 2, letterSpacing: 0.3 }}>TRANSITIONS P(to | from)</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 2, letterSpacing: 0.3 }}>TRANSITIONS P(to | from)</div>
           <svg width="100%" viewBox={`0 0 ${gx + 5 * (cell + gap) + 8} ${gy + 5 * (cell + gap) + 18}`}>
             {STATES.map((s, j) => (
               <text key={"c" + j} x={gx + j * (cell + gap) + cell / 2} y={gy - 6} textAnchor="middle" fill="#64748b" fontSize={7} fontWeight={600}>{(SM[s] || {}).name || s}</text>))}
@@ -12246,7 +12246,7 @@ function EngineStateMachine() {
         </div>
         {/* per-state table */}
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 0.55fr 0.7fr 0.7fr", gap: 3, fontSize: 8, color: "#94a3b8", fontWeight: 700, paddingBottom: 2, borderBottom: "1px solid #e2e8f0" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 0.55fr 0.7fr 0.7fr", gap: 3, fontSize: 11, color: "#94a3b8", fontWeight: 700, paddingBottom: 2, borderBottom: "1px solid #e2e8f0" }}>
             <span>state (rpm)</span><span style={{ textAlign: "right" }}>occ (pooled)</span><span style={{ textAlign: "right" }}>dwell</span><span style={{ textAlign: "right" }}>batt kW</span>
           </div>
           {STATES.map(s => {
@@ -12254,8 +12254,8 @@ function EngineStateMachine() {
             const oc = C.occupancy[s]?.pooled ?? C.occupancy[s]?.perDriveMedIqr?.median;
             const ed = (C.stateEdgesRpm || {})[s] || [];
             return (
-              <div key={s} style={{ display: "grid", gridTemplateColumns: "1fr 0.55fr 0.7fr 0.7fr", gap: 3, fontSize: 9, padding: "2px 0", borderBottom: "1px solid #f1f5f9", fontVariantNumeric: "tabular-nums" }}>
-                <span style={{ color: m.c, fontWeight: 600 }}>{m.name}<span style={{ color: "#cbd5e1", fontSize: 7 }}> {s==="low" && C.stateEdgesRpm?.offBoundary ? ">" : ""}{ed[0]}{ed[1] ? "–" + ed[1] : "+"}</span></span>
+              <div key={s} style={{ display: "grid", gridTemplateColumns: "1fr 0.55fr 0.7fr 0.7fr", gap: 3, fontSize: 11, padding: "2px 0", borderBottom: "1px solid #f1f5f9", fontVariantNumeric: "tabular-nums" }}>
+                <span style={{ color: m.c, fontWeight: 600 }}>{m.name}<span style={{ color: "#cbd5e1", fontSize: 11 }}> {s==="low" && C.stateEdgesRpm?.offBoundary ? ">" : ""}{ed[0]}{ed[1] ? "–" + ed[1] : "+"}</span></span>
                 <span style={{ textAlign: "right", color: "#475569" }}>{oc != null ? Math.round(oc * 100) + "%" : "—"}</span>
                 <span style={{ textAlign: "right", color: "#475569" }}>{ps.dwellS?.median}s</span>
                 <span style={{ textAlign: "right", color: (ps.battKw?.median || 0) >= 0 ? "#dc2626" : "#16a34a", fontWeight: 600 }}>{ps.battKw?.median}</span>
@@ -12306,14 +12306,14 @@ function DepartureArrival() {
     const mx = Math.max(...vals.map(x => Math.abs(x.v || 0)), 1e-6);
     return (
       <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-        <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>{label}</div>
+        <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>{label}</div>
         {vals.map(x => (
           <div key={x.n} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 3 }}>
-            <span style={{ width: 60, fontSize: 9, color: "#475569", flexShrink: 0 }}>{x.n}</span>
+            <span style={{ width: 60, fontSize: 11, color: "#475569", flexShrink: 0 }}>{x.n}</span>
             <div style={{ flex: 1, background: "#e2e8f0", borderRadius: 2, height: 11 }}>
               <div style={{ width: `${Math.abs(x.v || 0) / mx * 100}%`, height: "100%", background: x.c, borderRadius: 2 }} />
             </div>
-            <span style={{ width: 52, fontSize: 9, color: x.c, fontWeight: 700, textAlign: "right" }}>{fmt ? fmt(x.v) : x.v}{unit}</span>
+            <span style={{ width: 52, fontSize: 11, color: x.c, fontWeight: 700, textAlign: "right" }}>{fmt ? fmt(x.v) : x.v}{unit}</span>
           </div>))}
       </div>);
   };
@@ -12347,21 +12347,21 @@ function DepartureArrival() {
         ({(sm.departureEngOnFracDelta || {}).medianDelta}). <EvidenceBadge status="derived" />
       </Callout>
 
-      <div style={{ fontSize: 9, color: "#64748b", margin: "8px 0 4px 2px", letterSpacing: 0.3 }}>WINDOW MEDIANS — departure vs mid-trip vs arrival (confound-free channels)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "8px 0 4px 2px", letterSpacing: 0.3 }}>WINDOW MEDIANS — departure vs mid-trip vs arrival (confound-free channels)</div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
         <Triple label="Coolant temperature (°C)" keyName="coolMean" unit="°C" fmt={v => v == null ? "—" : Math.round(v)} />
         <Triple label="State of charge (%)" keyName="socMean" unit="%" fmt={v => v == null ? "—" : v.toFixed(1)} />
       </div>
 
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "6px 10px", marginBottom: 8 }}>
-        <div style={{ fontSize: 9, color: "#64748b", marginBottom: 4, letterSpacing: 0.3 }}>SPEED-MATCHED CONTROL (boundary − mid-trip at matched speed)</div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, marginBottom: 2 }}>
+        <div style={{ fontSize: 11, color: "#64748b", marginBottom: 4, letterSpacing: 0.3 }}>SPEED-MATCHED CONTROL (boundary − mid-trip at matched speed)</div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginBottom: 2 }}>
           <span style={{ color: "#64748b" }}>departure engine-on Δ</span><span style={{ fontWeight: 600 }}>{(sm.departureEngOnFracDelta || {}).medianDelta} <span style={{ color: "#94a3b8", fontWeight: 400 }}>(IQR {(sm.departureEngOnFracDelta || {}).p25}–{(sm.departureEngOnFracDelta || {}).p75})</span></span>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, marginBottom: 2 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, marginBottom: 2 }}>
           <span style={{ color: "#64748b" }}>departure battery kW Δ</span><span style={{ fontWeight: 600, color: "#dc2626" }}>{(sm.departureBattKwDelta || {}).medianDelta} kW <span style={{ color: "#94a3b8", fontWeight: 400 }}>(small cold-start load)</span></span>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11 }}>
           <span style={{ color: "#64748b" }}>arrival engine-on Δ</span><span style={{ fontWeight: 600 }}>{(sm.arrivalEngOnFracDelta || {}).medianDelta} <span style={{ color: "#94a3b8", fontWeight: 400 }}>(arrival ≈ mid-trip)</span></span>
         </div>
       </div>
@@ -12390,7 +12390,7 @@ function DrivingStateTaxonomy() {
   const P = tm.prob || [];
 
   const Row = ({ k, v, c }) => (
-    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 10, marginBottom: 2 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, marginBottom: 2 }}>
       <span style={{ color: "#64748b" }}>{k}</span>
       <span style={{ color: c || "#0f172a", fontWeight: 600 }}>{v}</span></div>);
 
@@ -12413,13 +12413,13 @@ function DrivingStateTaxonomy() {
       </div>
 
       {/* occupancy stacked bar */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "2px 0 4px 2px", letterSpacing: 0.3 }}>STATE OCCUPANCY (per-drive median share of time)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "2px 0 4px 2px", letterSpacing: 0.3 }}>STATE OCCUPANCY (per-drive median share of time)</div>
       <div style={{ display: "flex", height: 30, borderRadius: 5, overflow: "hidden", marginBottom: 4 }}>
         {occ.map(o => {
           const m = SMETA[o.s] || { name: o.s, c: "#94a3b8" };
           const pct = o.v / occSum * 100;
           return (
-            <div key={o.s} style={{ width: `${pct}%`, background: m.c, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700 }}>
+            <div key={o.s} style={{ width: `${pct}%`, background: m.c, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 11, fontWeight: 700 }}>
               {pct > 9 ? `${Math.round(o.v * 100)}%` : ""}
             </div>);
         })}
@@ -12428,7 +12428,7 @@ function DrivingStateTaxonomy() {
         {occ.map(o => {
           const m = SMETA[o.s] || { name: o.s, c: "#94a3b8" };
           return (
-            <span key={o.s} style={{ fontSize: 9, color: "#64748b", display: "flex", alignItems: "center", gap: 4 }}>
+            <span key={o.s} style={{ fontSize: 11, color: "#64748b", display: "flex", alignItems: "center", gap: 4 }}>
               <span style={{ width: 9, height: 9, background: m.c, borderRadius: 2, display: "inline-block" }} />{m.name} {Math.round(o.v * 100)}%
             </span>);
         })}
@@ -12447,7 +12447,7 @@ function DrivingStateTaxonomy() {
       <div style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 10 }}>
         {/* transition heatmap */}
         <div>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 2, letterSpacing: 0.3 }}>WITHIN-DRIVE TRANSITIONS P(to | from)</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 2, letterSpacing: 0.3 }}>WITHIN-DRIVE TRANSITIONS P(to | from)</div>
           <svg width="100%" viewBox={`0 0 ${gx + 4 * (cell + gap) + 8} ${gy + 4 * (cell + gap) + 20}`}>
             {STATES.map((s, j) => (
               <text key={"ct" + j} x={gx + j * (cell + gap) + cell / 2} y={gy - 7} textAnchor="middle" fill="#64748b" fontSize={8} fontWeight={600}>{(SMETA[s] || {}).name || s}</text>))}
@@ -12469,14 +12469,14 @@ function DrivingStateTaxonomy() {
         </div>
         {/* per-state table */}
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>PER-STATE (median)</div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 0.7fr 0.6fr 0.5fr", gap: 3, fontSize: 8.5, color: "#94a3b8", fontWeight: 700, paddingBottom: 2, borderBottom: "1px solid #e2e8f0" }}>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>PER-STATE (median)</div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 0.7fr 0.6fr 0.5fr", gap: 3, fontSize: 11, color: "#94a3b8", fontWeight: 700, paddingBottom: 2, borderBottom: "1px solid #e2e8f0" }}>
             <span>state</span><span style={{ textAlign: "right" }}>batt kW</span><span style={{ textAlign: "right" }}>eng-on</span><span style={{ textAlign: "right" }}>dwell</span>
           </div>
           {STATES.map(s => {
             const m = SMETA[s] || { name: s, c: "#94a3b8" }; const ps = C.perState[s] || {};
             return (
-              <div key={s} style={{ display: "grid", gridTemplateColumns: "1fr 0.7fr 0.6fr 0.5fr", gap: 3, fontSize: 9.5, padding: "3px 0", borderBottom: "1px solid #f1f5f9", fontVariantNumeric: "tabular-nums" }}>
+              <div key={s} style={{ display: "grid", gridTemplateColumns: "1fr 0.7fr 0.6fr 0.5fr", gap: 3, fontSize: 11, padding: "3px 0", borderBottom: "1px solid #f1f5f9", fontVariantNumeric: "tabular-nums" }}>
                 <span style={{ color: m.c, fontWeight: 600 }}>{m.name}</span>
                 <span style={{ textAlign: "right", color: (ps.battKw?.median || 0) >= 0 ? "#dc2626" : "#16a34a", fontWeight: 600 }}>{ps.battKw?.median}</span>
                 <span style={{ textAlign: "right", color: "#475569" }}>{ps.engineOnFrac != null ? Math.round(ps.engineOnFrac * 100) + "%" : "—"}</span>
@@ -12532,7 +12532,7 @@ function BufferDebtRecovery() {
   }
 
   const Row = ({ k, v, c }) => (
-    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 10, marginBottom: 2 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, marginBottom: 2 }}>
       <span style={{ color: "#64748b" }}>{k}</span>
       <span style={{ color: c || "#0f172a", fontWeight: 600 }}>{v}</span></div>);
 
@@ -12578,7 +12578,7 @@ function BufferDebtRecovery() {
       )}
 
       {/* schematic debt->recovery curve */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>DEBT → RECOVERY (schematic, using the measured {ht.median}s half-time)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>DEBT → RECOVERY (schematic, using the measured {ht.median}s half-time)</div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ overflow: "hidden" }}>
         {[0, 0.5, 1].map(f => (
           <g key={f}>
@@ -12597,14 +12597,14 @@ function BufferDebtRecovery() {
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 6 }}>
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>RECOVERY (per impulse, median · IQR)</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>RECOVERY (per impulse, median · IQR)</div>
           <Row k="half-time (s)" v={`${ht.median} · ${ht.p25}–${ht.p75}`} c="#16a34a" />
           <Row k="fraction recovered @120s" v={`${fr.median} · ${fr.p25}–${fr.p75}`} c="#2563eb" />
           <Row k="fraction NOT recovered" v={`${nr.median} · ${nr.p25}–${nr.p75}`} c="#dc2626" />
           <Row k="SoC recovered (pp)" v={`${sp.median} · ${sp.p25}–${sp.p75}`} />
         </div>
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>OUTCOME SHARES</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>OUTCOME SHARES</div>
           <Row k="fully recovered by 120s" v={`${C.pctFullyRecovered120}%`} c="#16a34a" />
           <Row k="overshoot (refill past debt)" v={`${C.pctOvershoot}%`} c="#2563eb" />
           <Row k="overshoot magnitude (× debt)" v={`${ov.median} · ${ov.p25}–${ov.p75}`} />
@@ -12676,25 +12676,25 @@ function EngineStartContext() {
       </Callout>
 
       {/* label share bars */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "10px 0 4px 2px", letterSpacing: 0.3 }}>PRE-START CONTEXT LABELS (share of starts; multi-label, so shares sum &gt; 100%)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "10px 0 4px 2px", letterSpacing: 0.3 }}>PRE-START CONTEXT LABELS (share of starts; multi-label, so shares sum &gt; 100%)</div>
       <div style={{ marginBottom: 10 }}>
         {shares.map(s => {
           const m = LBL[s.label] || { name: s.label, c: "#94a3b8" };
           return (
             <div key={s.label} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-              <span style={{ width: 150, fontSize: 10, color: "#475569", flexShrink: 0 }}>{m.name}</span>
+              <span style={{ width: 150, fontSize: 11, color: "#475569", flexShrink: 0 }}>{m.name}</span>
               <div style={{ flex: 1, background: "#e2e8f0", borderRadius: 3, height: 14, position: "relative" }}>
                 <div style={{ width: `${s.pct / maxPct * 100}%`, height: "100%", background: m.c, borderRadius: 3 }} />
               </div>
-              <span style={{ width: 68, fontSize: 10, color: m.c, fontWeight: 700, textAlign: "right" }}>{s.pct}%<span style={{ color: "#94a3b8", fontWeight: 400, fontSize: 8 }}> n={s.n}</span></span>
+              <span style={{ width: 68, fontSize: 11, color: m.c, fontWeight: 700, textAlign: "right" }}>{s.pct}%<span style={{ color: "#94a3b8", fontWeight: 400, fontSize: 11 }}> n={s.n}</span></span>
             </div>);
         })}
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, opacity: 0.8 }}>
-          <span style={{ width: 150, fontSize: 10, color: "#475569", flexShrink: 0, fontStyle: "italic" }}>Unclassified (no rule)</span>
+          <span style={{ width: 150, fontSize: 11, color: "#475569", flexShrink: 0, fontStyle: "italic" }}>Unclassified (no rule)</span>
           <div style={{ flex: 1, background: "#e2e8f0", borderRadius: 3, height: 14 }}>
             <div style={{ width: `${C.unclassifiedPct / maxPct * 100}%`, height: "100%", background: "#cbd5e1", borderRadius: 3 }} />
           </div>
-          <span style={{ width: 68, fontSize: 10, color: "#94a3b8", fontWeight: 700, textAlign: "right" }}>{C.unclassifiedPct}%</span>
+          <span style={{ width: 68, fontSize: 11, color: "#94a3b8", fontWeight: 700, textAlign: "right" }}>{C.unclassifiedPct}%</span>
         </div>
       </div>
 
@@ -12710,9 +12710,9 @@ function EngineStartContext() {
       {/* validation sample */}
       {(C.validationSample || []).length > 0 && (
         <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "6px 8px", marginBottom: 8 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 4, letterSpacing: 0.3 }}>ILLUSTRATIVE CLASSIFIED STARTS (not validated against user labels) — SoC · speed · battery discharge kW · torque (a dash: not logged just before the start) · labels</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 4, letterSpacing: 0.3 }}>ILLUSTRATIVE CLASSIFIED STARTS (not validated against user labels) — SoC · speed · battery discharge kW · torque (a dash: not logged just before the start) · labels</div>
           {C.validationSample.slice(0, 8).map((s, i) => (
-            <div key={i} style={{ fontSize: 9, color: "#475569", fontVariantNumeric: "tabular-nums", padding: "1px 0", borderBottom: i < 7 ? "1px solid #f1f5f9" : "none" }}>
+            <div key={i} style={{ fontSize: 11, color: "#475569", fontVariantNumeric: "tabular-nums", padding: "1px 0", borderBottom: i < 7 ? "1px solid #f1f5f9" : "none" }}>
               <span style={{ color: "#94a3b8" }}>SoC {s.soc ?? "—"}</span> · {s.speedKmh ?? "—"} km/h · {s.discKw ?? "—"} kW · tq {s.tqDemand ?? "—"} → <strong style={{ color: "#7c3aed" }}>{s.labels.join(", ")}</strong>
             </div>))}
         </div>
@@ -12767,7 +12767,7 @@ function RpmSpeedSync() {
   const refLines = [1500, 2000].filter(v => v <= yMax);
 
   const Row = ({ k, v, c }) => (
-    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 10, marginBottom: 2 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, marginBottom: 2 }}>
       <span style={{ color: "#64748b" }}>{k}</span>
       <span style={{ color: c || "#0f172a", fontWeight: 600 }}>{v}</span></div>);
 
@@ -12822,7 +12822,7 @@ function RpmSpeedSync() {
         const peakPctOfEngineOn = engineOnHrsTotal > 0 ? hrs[peakBinIdx] / engineOnHrsTotal * 100 : NaN;
         const cmpWordA = (lp.median != null && isFinite(peakPctOfEngineOn)) ? (Math.round(peakPctOfEngineOn) === Math.round(lp.median * 100) ? "the same after rounding as" : peakPctOfEngineOn < lp.median * 100 ? "lower than" : "higher than") : "compared with";
         return (
-          <div style={{ marginTop: 8, marginBottom: 10, padding: "8px 10px", background: "#f8fafc", border: "1px dashed #cbd5e1", borderRadius: 8, fontSize: 9.5, color: "#64748b", lineHeight: 1.65 }}>
+          <div style={{ marginTop: 8, marginBottom: 10, padding: "8px 10px", background: "#f8fafc", border: "1px dashed #cbd5e1", borderRadius: 8, fontSize: 11, color: "#64748b", lineHeight: 1.65 }}>
             <strong style={{ color: "#0f172a" }}>Reading this against the RPM Distribution section.</strong> That
             section's Manufacturer Cross-Check reports the same <strong>{RD.bins?.[peakBinIdx]} rpm</strong> band
             as <strong>~{isFinite(peakPctOfEngineOn) ? peakPctOfEngineOn.toFixed(0) : "n/a"}%</strong> of engine-on time (rpm &gt; 400, 1&nbsp;Hz grid, duration-weighted), pooled, all drives
@@ -12838,7 +12838,7 @@ function RpmSpeedSync() {
       })()}
 
       {/* RPM vs speed envelope */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>ENGINE RPM vs SPEED (engine-on) — median ● · IQR band · teal dashed = generator load-point (~{Math.round(lpMid)} rpm) · amber dashed = secondary ~1500 rpm governed setpoint</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>ENGINE RPM vs SPEED (engine-on) — median ● · IQR band · teal dashed = generator load-point (~{Math.round(lpMid)} rpm) · amber dashed = secondary ~1500 rpm governed setpoint</div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ overflow: "hidden" }}>
         {[0, 0.25, 0.5, 0.75, 1].map(f => (
           <g key={f}>
@@ -12874,32 +12874,32 @@ function RpmSpeedSync() {
             already named in the caption below the chart. */}
         <text x={PL + pw / 2} y={axisTitleY} textAnchor="middle" fill="#64748b" fontSize={8}>speed (km/h)</text>
       </svg>
-      <div style={{ fontSize: 9, color: "#94a3b8", textAlign: "center", marginTop: -2, marginBottom: 10 }}>
+      <div style={{ fontSize: 11, color: "#94a3b8", textAlign: "center", marginTop: -2, marginBottom: 10 }}>
         RPM clamps to the load-point across a wide speed range instead of rising with speed — the opposite of a geartrain. Speed bins in km/h.
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>PER-DRIVE SUMMARY (median · IQR)</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>PER-DRIVE SUMMARY (median · IQR)</div>
           <Row k="rank corr ρ (rpm~speed)" v={`${rho.median} · ${rho.p25}–${rho.p75}`} c="#7c3aed" />
           <Row k="slope (rpm per km/h)" v={`${sl.median} · ${sl.p25}–${sl.p75}`} c="#ea580c" />
           <Row k="load-point time frac" v={`${lp.median} · ${lp.p25}–${lp.p75}`} c="#0891b2" />
           <Row k="binned-median monotone↑" v={`${C.monotonicIncrFrac}`} />
         </div>
         <div style={{ padding: "8px 10px", background: "#f1f5f9", borderRadius: 6 }}>
-          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 6 }}>LEAD/LAG (exploratory, ±2 s)</div>
+          <div style={{ fontSize: 11, color: "#64748b", marginBottom: 6 }}>LEAD/LAG (exploratory, ±2 s)</div>
           {lagOrder.map(l => {
             const n = (ll.lagCounts || {})[l] || 0;
             return (
               <div key={l} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 3 }}>
-                <span style={{ width: 34, fontSize: 8, color: "#64748b", flexShrink: 0, textAlign: "right" }}>{l > 0 ? `+${l}s` : `${l}s`}</span>
+                <span style={{ width: 34, fontSize: 11, color: "#64748b", flexShrink: 0, textAlign: "right" }}>{l > 0 ? `+${l}s` : `${l}s`}</span>
                 <div style={{ flex: 1, background: "#e2e8f0", borderRadius: 2, height: 9 }}>
                   <div style={{ width: `${n / lagMax * 100}%`, height: "100%", background: "#94a3b8", borderRadius: 2 }} />
                 </div>
-                <span style={{ width: 26, fontSize: 8, color: "#94a3b8" }}>{n}</span>
+                <span style={{ width: 26, fontSize: 11, color: "#94a3b8" }}>{n}</span>
               </div>);
           })}
-          <div style={{ fontSize: 8, color: "#94a3b8", marginTop: 2 }}>+lag = speed leads RPM. Cadence-limited.</div>
+          <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 2 }}>+lag = speed leads RPM. Cadence-limited.</div>
         </div>
       </div>
 
@@ -12952,7 +12952,7 @@ function AccelDecelEnvelopes() {
   const tickY = PT + ph + 20, axisTitleY = PT + ph + 36;
 
   const Row = ({ k, v, c }) => (
-    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 10, marginBottom: 2 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, marginBottom: 2 }}>
       <span style={{ color: "#64748b" }}>{k}</span>
       <span style={{ color: c || "#0f172a", fontWeight: 600 }}>{v}</span></div>);
 
@@ -12993,7 +12993,7 @@ function AccelDecelEnvelopes() {
       </Callout>
 
       {/* battery-kW vs speed dual envelope */}
-      <div style={{ fontSize: 9, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>BATTERY POWER vs SPEED — median line · IQR band · accel (orange, +draw) / decel (blue, −regen)</div>
+      <div style={{ fontSize: 11, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>BATTERY POWER vs SPEED — median line · IQR band · accel (orange, +draw) / decel (blue, −regen)</div>
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ overflow: "hidden" }}>
         {[-1, -0.5, 0, 0.5, 1].map(f => (
           <g key={f}>
@@ -13028,15 +13028,15 @@ function AccelDecelEnvelopes() {
             already named in the caption below the chart. */}
         <text x={PL + pw / 2} y={axisTitleY} textAnchor="middle" fill="#64748b" fontSize={8}>speed (km/h)</text>
       </svg>
-      <div style={{ fontSize: 9, color: "#94a3b8", textAlign: "center", marginTop: -2, marginBottom: 10 }}>
+      <div style={{ fontSize: 11, color: "#94a3b8", textAlign: "center", marginTop: -2, marginBottom: 10 }}>
         Median battery power by speed bin, accelerating and decelerating; the medians do not move steadily with speed and no trend is fitted — speed bins in km/h
       </div>
 
       {/* per-bin dynamics table */}
       <details data-ad-bands="1" style={{ marginBottom: 8 }}>
-      <summary style={{ fontSize: 9, color: "#64748b", marginBottom: 4, letterSpacing: 0.3, cursor: "pointer" }}>PER-BAND MEDIANS (accel ▲ / decel ▼) — accel(g) · battery kW · engine RPM · boost · target torque (click to expand)</summary>
+      <summary style={{ fontSize: 11, color: "#64748b", marginBottom: 4, letterSpacing: 0.3, cursor: "pointer" }}>PER-BAND MEDIANS (accel ▲ / decel ▼) — accel(g) · battery kW · engine RPM · boost · target torque (click to expand)</summary>
       <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 6, padding: "6px 8px", marginBottom: 8 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "0.9fr 0.5fr 0.8fr 0.8fr 0.7fr 0.9fr", gap: 4, fontSize: 8.5, color: "#94a3b8", fontWeight: 700, paddingBottom: 3, borderBottom: "1px solid #e2e8f0" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "0.9fr 0.5fr 0.8fr 0.8fr 0.7fr 0.9fr", gap: 4, fontSize: 11, color: "#94a3b8", fontWeight: 700, paddingBottom: 3, borderBottom: "1px solid #e2e8f0" }}>
           <span>km/h · phase</span><span style={{ textAlign: "right" }}>g</span><span style={{ textAlign: "right" }}>batt kW</span><span style={{ textAlign: "right" }}>RPM</span><span style={{ textAlign: "right" }}>boost</span><span style={{ textAlign: "right" }}>tq tgt</span>
         </div>
         {order.map(b => ["accel", "decel"].map(ph => {
@@ -13045,7 +13045,7 @@ function AccelDecelEnvelopes() {
           const col = ph === "accel" ? "#ea580c" : "#2563eb";
           const g = x => (x && x.median != null) ? x.median : "—";
           return (
-            <div key={b + ph} style={{ display: "grid", gridTemplateColumns: "0.9fr 0.5fr 0.8fr 0.8fr 0.7fr 0.9fr", gap: 4, fontSize: 9.5, padding: "2px 0", borderBottom: "1px solid #f1f5f9", fontVariantNumeric: "tabular-nums" }}>
+            <div key={b + ph} style={{ display: "grid", gridTemplateColumns: "0.9fr 0.5fr 0.8fr 0.8fr 0.7fr 0.9fr", gap: 4, fontSize: 11, padding: "2px 0", borderBottom: "1px solid #f1f5f9", fontVariantNumeric: "tabular-nums" }}>
               <span style={{ color: col, fontWeight: 600 }}>{b} {ph === "accel" ? "▲" : "▼"}</span>
               <span style={{ textAlign: "right", color: "#475569" }}>{g(r.accgG)}</span>
               <span style={{ textAlign: "right", color: col, fontWeight: 600 }}>{g(r.battKw)}</span>
@@ -13780,7 +13780,7 @@ function CubeCell({r,meta}){
     title={`${meta.label} · ${meta.estimand} · n=${r.n} drives / ${r.d} days / ${r.km} km${iv?` · 95% CI ${iv.lo}–${iv.hi} (calendar-day bootstrap)`:""}${r.iqr?` · IQR ${r.iqr[0]}–${r.iqr[1]}`:""}${thin?" · INSUFFICIENT SUPPORT":""}${expl?" · EXPLORATORY: fewer than "+EXPLORATORY_DAYS+" calendar days, no interval":""}`}>
     <div style={{fontWeight:700,fontSize:11}}>{r.est}{thin?" †":""}{expl?" ~":""}</div>
     {iv&&<div style={{fontSize:11,color:"#64748b"}}>[{iv.lo}–{iv.hi}]</div>}
-    <div style={{fontSize:7.5,color:"#94a3b8"}}>n={r.n} · {r.d} d{expl?" · exploratory":""}</div>
+    <div style={{fontSize:11,color:"#94a3b8"}}>n={r.n} · {r.d} d{expl?" · exploratory":""}</div>
   </td>;
 }
 function ComparisonCube(){
@@ -14720,7 +14720,7 @@ const socBandWords = (ceilDeltaMed == null || floorDeltaMed == null) ? "Highway 
         .xt-root details>summary{cursor:pointer}
         .xt-nav{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-bottom:10px}
         .xt-nav-group{display:flex;flex-direction:row;align-items:center;gap:5px}
-        .xt-nav-label{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b;white-space:nowrap}
+        .xt-nav-label{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b;white-space:nowrap}
         .xt-nav-btns{display:flex;gap:3px}
       `}</style>
       <div style={{textAlign:"center",marginBottom:16}}>
@@ -15389,14 +15389,14 @@ const socBandWords = (ceilDeltaMed == null || floorDeltaMed == null) ? "Highway 
             const mx = Math.ceil((Math.max(...S.batteryTempRanges.map(r => r.hi)) + 2) / 5) * 5;
             const mn = Math.min(0, Math.floor(Math.min(...S.batteryTempRanges.map(r => r.lo)) / 10) * 10);
             const panelStyle = { background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 8, padding: "10px 12px 4px", marginBottom: 10 };
-            const headingStyle = { fontSize: 9, fontWeight: 700, color: "#94a3b8", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 2 };
+            const headingStyle = { fontSize: 11, fontWeight: 700, color: "#94a3b8", textTransform: "uppercase", letterSpacing: 0.6, marginBottom: 2 };
             const record = S.batteryTempRanges.find(r => r.group === "record");
             return (
               <>
                 {record && (
                   <div style={{ display: "flex", alignItems: "center", gap: 12, background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8, padding: "10px 14px", marginBottom: 12 }}>
                     <div style={{ fontSize: 26, fontWeight: 800, color: "#dc2626", lineHeight: 1 }}>{record.hi}°C</div>
-                    <div style={{ fontSize: 10.5, color: "#7f1d1d", lineHeight: 1.5 }}>
+                    <div style={{ fontSize: 11, color: "#7f1d1d", lineHeight: 1.5 }}>
                       <strong>Corpus Sensor-1 record</strong> — {record.label.replace("Corpus S1 record (", "").replace(")", "")}, the single drive with the highest Sensor-1 sample in the corpus.
                     </div>
                   </div>
