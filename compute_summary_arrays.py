@@ -17233,10 +17233,76 @@ def _turnover_pairing(dm):
     out = {'paired': _side(d[d['gtc'].notna()]), 'unpaired': _side(unp),
            'byClass': {c: {'paired': _side(d[(d['cls'] == c) & d['gtc'].notna()]), 'unpaired': _side(unp[unp['cls'] == c])}
                        for c in ('urban', 'mixed', 'mixed_highway', 'highway')},
-           'rule': 'turnover per km uses drives with a turnover value in both sums; drives without one are left out, not counted as zero; point estimate, no interval'}
+           'rule': 'turnover per km uses drives with a turnover value in both sums; drives without one are left out, not counted as zero; day-resampled intervals are in turnoverIntensityCI'}
     if len(unp):
         out['unpairedDates'] = [str(unp['date'].min()), str(unp['date'].max())]
         out['unpairedMeanSpeedKmh'] = round(float(unp['distance_km'].sum() / (unp['duration_s'].sum() / 3600.0)), 1)
+    return out
+
+
+def _turnover_intensity_ci(dm, nb=4000, seed=42):
+    """M1019 (analyses/M1019_spec.md Rev 2): calendar-day percentile bootstrap of the turnover-per-km figures of observedMix (same populations and formulas)."""
+    d = dm[dm['drive_type'].isin(['urban', 'mixed', 'mixed_highway', 'highway']) & ~_as_bool(dm['ens_outlier_v2'])].copy()
+    d['cls'] = d['drive_type'].map({'urban': 'city', 'mixed': 'mixed', 'mixed_highway': 'highway', 'highway': 'highway'})
+    classes = ('city', 'mixed', 'highway')
+    sel = np.array([.40, .10, .50])
+    paired = d['gtc'].notna()
+    parts = []
+    for c in classes:
+        m = d['cls'] == c
+        parts += [d['distance_km'].where(m, 0.0), d['gtc'].where(m & paired, 0.0), d['distance_km'].where(m & paired, 0.0)]
+    X = pd.concat(parts, axis=1)
+    X.columns = range(9)                               # per class: all km, paired turnover, paired km
+    byday = X.groupby(d['date'].values).sum()
+    weeks = pd.to_datetime(byday.index.to_series()).dt.strftime('%G-%V').values
+
+    def stats(T):                                      # T: (draws, 9) column sums -> (draws, 6): city, mixed, highway, observed, selected, inflation %
+        akm, g, pkm = T[:, 0::3], T[:, 1::3], T[:, 2::3]
+        with np.errstate(invalid='ignore', divide='ignore'):
+            r = g / pkm
+            obs = (r * akm).sum(1) / akm.sum(1)
+            slc = r @ sel
+            return np.column_stack([r, obs, slc, (slc / obs - 1) * 100])
+
+    def boot(units):
+        rng = np.random.default_rng(seed)
+        n = len(units)
+        res = stats(np.array([units[rng.integers(0, n, n)].sum(0) for _ in range(nb)]))
+        keep = np.isfinite(res).all(1)
+        return res[keep], int((~keep).sum())
+
+    U = byday.values.astype(float)
+    point = stats(U.sum(0, keepdims=True))[0]
+    day, dropped = boot(U)
+    week, dropped_w = boot(byday.groupby(weeks).sum().values.astype(float))
+    loo = stats(U.sum(0, keepdims=True) - U)
+    keys = ('city', 'mixed', 'highway', 'observed', 'selected', 'inflationPct')
+    by_class = {}
+    for c in classes:
+        p = d[(d['cls'] == c) & paired]
+        km = p.groupby('date')['distance_km'].sum().values
+        by_class[c] = {'nDrives': int(len(p)), 'nDays': int(len(km)), 'km': round(float(p['distance_km'].sum()), 1),
+                       'effectiveDays': round(float(km.sum() ** 2 / (km ** 2).sum()), 1) if len(km) else 0.0}
+    supported = {c: by_class[c]['nDays'] >= 10 for c in classes}
+    explore = {c: by_class[c]['effectiveDays'] < 10 for c in classes}
+    out = {'nb': nb, 'seed': seed, 'cluster': 'calendar day', 'nDrives': int(len(d)), 'nDays': int(len(byday)), 'nDrivesPaired': int(paired.sum()),
+           'nDaysPaired': int(d[paired]['date'].nunique()), 'nWeeks': int(len(set(weeks))), 'byClass': by_class, 'discarded': dropped, 'discardedWeek': dropped_w,
+           'basis': 'rated 5.0 Ah reference (documentary)'}
+    for i, k in enumerate(keys):
+        dig = 1 if k == 'inflationPct' else 5
+        ok = supported[k] if k in supported else all(supported.values())
+        finite = loo[:, i][np.isfinite(loo[:, i])]
+        e = {'point': round(float(point[i]), dig), 'supported': bool(ok), 'exploratory': bool(explore[k] if k in explore else any(explore.values()))}
+        if ok:
+            ci, wk = np.percentile(day[:, i], [2.5, 97.5]), np.percentile(week[:, i], [2.5, 97.5])
+            e.update({'lo': round(float(ci[0]), dig), 'hi': round(float(ci[1]), dig), 'weekLo': round(float(wk[0]), dig), 'weekHi': round(float(wk[1]), dig),
+                      'looMin': round(float(finite.min()), dig), 'looMax': round(float(finite.max()), dig),
+                      'pointInside': bool(ci[0] <= point[i] <= ci[1]), 'showWeek': bool((wk[1] - wk[0]) > 1.25 * (ci[1] - ci[0]))})
+        out[k] = e
+    inf = out['inflationPct']
+    if inf['supported']:
+        inf['includesZero'] = bool(inf['lo'] <= 0 <= inf['hi'] or inf['weekLo'] <= 0 <= inf['weekHi'])
+        inf['showLoo'] = bool(inf['looMin'] <= 0 <= inf['looMax'])
     return out
 
 
@@ -19080,6 +19146,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     arrays['observedMix'] = _audit_observed_mix(dm, annual_km=_ann,
                                                 threshold_gtc=_thr)
     arrays['turnoverPairing'] = _turnover_pairing(dm)   # M1009
+    arrays['turnoverIntensityCI'] = _turnover_intensity_ci(dm)   # M1019
     arrays['offsetUncertainty'] = _audit_offset_uncertainty(dm)
     arrays['contaminationSensitivity'] = _audit_contamination_sensitivity(_pin_r0(dm))   # M999: ML audit stays on the released rule
     # M77 (2026-07-30): matched-population RF/FCE ledger. Replaces the retired

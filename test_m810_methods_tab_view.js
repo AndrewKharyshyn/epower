@@ -1,3 +1,4 @@
+// M1019: pins re-pinned (turnover-per-km difference with its interval, analyses/M1019_spec.md); old pins reproduced from the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
@@ -70,7 +71,7 @@ const PIN_COMBINED = {
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "a804dbd604e0145998b8f53502b8035521672723d03324013df993b923da0e66",
+ "charts": "9f991ab52bc7753fcdbaabad873655c75319320f72d34f4c70ae9889a93f4e7a",
  "fuel": "0a175d6d514094faa4d79c9d7043f53b508a0b0c575b4b37b42760607c4d1ad1",
  "highway vs city": "1542e5384ced990e9c943f8ed6ed4a376978beb4b59ed9313b09c7d7611d0510",
  "thermal": "4ad2722e567d3e89e112f03aab7ffac75fadb4e9d2a924b745091b7c8722251c",
