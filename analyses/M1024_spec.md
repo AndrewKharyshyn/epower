@@ -1,0 +1,3 @@
+# M1024: the held-out look on the dashboard (wording)
+
+2027-01-01. The hazard paragraph said the evaluation had not been run; it was run once (M1022). New payload key `S.socHysteresisV2.prospectiveProtocol.look`, script-copied from `analyses/M1022_result.json` by `tools/m495_splice.py` (kept by the monitor). The paragraph shows the Director's M1022 reading without internal codes, with both sides' figures, the charge-only comparison and per-drive line for start, and the extrapolation. Old wording added to `language_gate.py`. No new figure, no method change, so no blind audit; Director wording review.

@@ -1,3 +1,4 @@
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1021: pins re-pinned (bracketed milestone codes removed, analyses/M1021_spec.md); old pins reproduced from the origin/main build.
 // M1019: pins re-pinned (turnover-per-km difference with its interval, analyses/M1019_spec.md); old pins reproduced from the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
@@ -100,11 +101,11 @@ const PIN_OTHER = {
   "compare": "adf332d4f90ef6bd71b68d2671dcf079081d499bff454397890f3caf214bb4b7"
  },
  "highway vs city": {
-  "all": "c1251e705501892da834ba8048ddc737ef7ddb5746b23fb14bb416ca65be885d",
-  "warm": "1ce2e633928303e607bceb12d67bb6a13401ba9c4c5c276e2267686a19b598b3",
-  "shoulder": "9a6e4e57dfbbf715f3490ee4aadfed2b93777e9d300556b1f4c9523b8674334a",
-  "cold": "e13de814aa24649a9426508a79ae614d10b8cdafa6c6ce278447cb5c5c0e9d2d",
-  "compare": "7c0993f151f2a1dd5cd06f083940c9c6ca795ff69accd423f81fc029c72418fa"
+  "all": "7d7c68f7d714bcfb1d00fddcbdad0c9b795155b1e0484a149665cef04c9a35e4",
+  "warm": "4069dee54a5264f63eaaa980aa7315b45189a907f71a738893cc6cf7ee061ff3",
+  "shoulder": "24120b6ca1f0b422c4accb17651613e27e4c48d03394fccfd073d25bebc26c9c",
+  "cold": "04842f7923f4f52dc69a40cf31d3d3a24e9b44c2dbc9ff9477cf1283ea2a113f",
+  "compare": "7fb62c06e41cef9b9d002d61c27cf2db84eb29c423a91387519b44fe86547014"
  },
  "thermal": {
   "all": "1310a9f8c1f7a99557d468dd483615ada228f0dc47b11839eeb97a7a538c2bf7",

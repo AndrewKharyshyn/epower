@@ -4,6 +4,10 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1024 — the dashboard shows the one-time held-out look (2027-01-01)
+
+Wording change (`analyses/M1024_spec.md`). The engine start and stop paragraph still said the evaluation had not been run (it was, M1022). It now shows the result: absence of material degradation not established for either side, with both sides' figures, the charge-only comparison, the share outside the fitted range and the interval basis. New key `S.socHysteresisV2.prospectiveProtocol.look`, copied by `tools/m495_splice.py` from `analyses/M1022_result.json`. Director wording review: adopted verbatim. Old wording added to `language_gate.py`. No new analysis.
+
 ## M1023 — how battery power moves with traction demand, by time scale (2027-01-01)
 
 New analysis 1 of the 2026-12-31 audit. Protocol `analyses/M1023_spec.md` (Rev 3, every revision committed before any result), tool `tools/buffer_timescale.py` with known-answer tests, result `analyses/M1023_result.json`. Blind audit: primary reproduced exactly (`analyses/M1023_audit.json`). Director: accepted, no re-score. No dashboard change.

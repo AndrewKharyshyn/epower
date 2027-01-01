@@ -4,8 +4,8 @@ Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the s
 
 | Status | Rows |
 |---|---|
-| done | 76 |
-| partly | 16 |
+| done | 77 |
+| partly | 15 |
 | not started | 41 |
 | waiting | 16 |
 | total | 149 |
@@ -66,7 +66,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Public package | Code, schema, derived per-drive table; no coordinates, identifiers or identifiable times; one EFC definition in the main text | todo |
 | Nissan ref | 5 Ah, 66.0 kW at 80 % SoC, 0.210 Ohm: verify pack and test conditions; never compare field values as a percentage of fade | todo |
 
-## Partly done (16)
+## Partly done (15)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -74,7 +74,6 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | M998-18 | Per-analysis profile; cold, warm, one-trip, 70-drive, cloud-only, resume timing record (timings recorded at the next ingestion) | partly: XT_TIMINGS on in run_ingest; table in docs/ingest_recovery_m1010.md filled at the next ingestions |
 | Opt 1 | Rehearse stamp and post-step checks before the long stages | partly: stage stamp_rehearsal rehearses the re-stamp plan; post-step checks are not rehearsed |
 | Accept | Tests: no-change run rebuilds nothing numeric; label change does not reread raw; cloud-only addition refreshes only coverage-dependent blocks; editing one old drive rebuilds neighbours and dependent fits; kill between staging and publishing leaves the last release intact | partly: table in docs/ingest_recovery_m1010.md (label change and neighbour rebuild need the target design) |
-| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | partly (M1022): the registered evaluation was run once; the dashboard paragraph still to be updated |
 | F5 | Logged km and odometer both labelled | partly (M1012): logged km and odometer labelled in the Health row; other mentions not swept |
 | F6 | Per-block "as of date, N drives" | partly (M1012): sentence limited to the stamped blocks; per-block date tags not built |
 | F8 | Debt recovery as cumulative incidence with n | partly (M1012): text corrected; cumulative-incidence estimate and n per horizon not built |
@@ -108,7 +107,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Season | Spring-against-autumn matching | waits (spring) |
 | Paper | One paper (section 9 of the report): outline only on request; readiness items above | waits (owner) |
 
-## Done (76)
+## Done (77)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -143,6 +142,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | F1 | Peak charge table `idxmin()`; test against Records | done (M1012) |
 | D1 | Resistance wording bound to the interval | done (M1014) |
 | F2 | "Both ends moved" (floor +5.5, ceiling +6) | done (M1012) |
+| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | done (M1022, M1024): evaluation run once and shown on the dashboard |
 | F4 | Cloud cutoff stated on the bar | done (M1012) |
 | F7 | "Autumn and early winter; January and February missing" | done (M1012) |
 | N02 | Cycle table energy row on C1: 572.7 and 45.13 per 1,000 km; 50.19, 51.50 | done (M1012) |
