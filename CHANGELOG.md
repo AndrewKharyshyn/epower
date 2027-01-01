@@ -4,6 +4,9 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1011 (2026-12-31): Small cleanups from the open list
+
+**Change.** Two provenance strings only: the dated M41 record dischargeDecomp now says it is superseded by M981; the batteryVsAmbient note says the mean of the pack probes present (up to four), not a 4-sensor mean. No figure changes and no dashboard text changes. Closed in docs/open_items.md after checking: the -36 C / -40 C readings (no change), the regeneration time gaps (already fixed by M1004), the M956 leftovers, and the turnover basis line.
 ## M1010 (2027-01-01): Ingestion and recovery safety, and faster stages (general audit of 2026-12-31)
 
 **Rationale.** Tooling only; no published number or displayed text changes. Before the next ingestion, fix the defects the audit found that would stop or corrupt it: a stale stamp on a new master (E1), per-drive errors swallowed (E2, E4, E7, E8), a cloud trial or rejected refresh writing into the live summary, and the recovery gaps N01, N04, date-only no-op and result-folder collision. E3, E6, E9 to E15 and the parked block computed once are included.
