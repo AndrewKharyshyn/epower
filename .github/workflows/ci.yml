@@ -156,6 +156,7 @@ jobs:
           python tests/synthetic/test_m1020_ecm.py
           python tests/synthetic/test_m1020_claims_registry.py
           python tests/synthetic/test_m1022_heldout.py
+          python tests/synthetic/test_m1023_buffer_timescale.py
           python tests/synthetic/test_m949_spread.py
           python tests/synthetic/test_m950_integration.py
           python tests/synthetic/test_m951_throughput.py
