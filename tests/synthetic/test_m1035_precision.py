@@ -15,8 +15,8 @@ def main():
     volt = pd.DataFrame({"t": t, "V": 360.0})
     cur = pd.DataFrame({"t": t, "v": -10.0})                       # 10 A discharge (logger is charge-positive)
     r = P.integrate(cur, volt)
-    # the first step takes the previous power as zero (pipeline rule), so one half step is missing
-    assert abs(r["net"] - (3.6 - 0.5 * 3.6 / 3600)) < 1e-9 and abs(r["gross"] - r["net"]) < 1e-9
+    # 3600 steps of 1 s (the first sample has no step before it)
+    assert abs(r["net"] - 3.6) < 1e-9 and abs(r["gross"] - r["net"]) < 1e-9
     assert abs(P.OFFSET_A * r["kVh"] - 0.072) < 1e-9               # 0.2 A x 360 V x 1 h
     swing = pd.DataFrame({"t": t[:3], "v": [0.0, -10.0, 10.0]})
     s = P.integrate(swing, volt.iloc[:3])
