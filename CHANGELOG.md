@@ -4,6 +4,10 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1030 — matched-condition comparisons closed, and the limit on reading differences between periods (2027-01-01)
+
+Item D3 of the 2026-12-31 audit. Closed without computing (Director decision): each period is one block of the calendar, so matching on temperature, charge level and trip type would leave season, elapsed time and logger settings aliased, and a difference between periods would have no identifiable cause. Resistance at matched conditions is already registered (M948, M1020); the cold-warm drive outcomes are in the Compare view. One sentence saying so is added to the standing limitations list; no figure changes. Reopen only if spring 2027 drives overlap autumn 2026 in pack temperature under one unchanged logger setting (covariate-only support count first).
+
 ## M1029 (2027-01-01): Dashboard HTML text is at least 11 px
 
 **Rationale.** Readability only: HTML text sizes below 11 px are raised to 11 px and two wide tables are tightened so they do not scroll; no text or figure changes. Accessibility items are dropped by owner decision; text inside charts is a later step. Also removes the run lines that the changelog tool had added to the M1021 and M1025 entries from an unrelated ingestion run.

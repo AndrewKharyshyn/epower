@@ -164,7 +164,7 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | M852 amend | One cutoff with shown tail (M998-02, -05), consistent month normalisation (N05) (decision 5); report on the equal-month headline too (class clipping moves 43.3 % to 46.4-48.4 % urban) | todo |
 | Starts | Start rates per supported off-hour | todo |
 | Neg. control | For each trend a quantity that cannot age, through the same model | todo |
-| D3 | Matched-condition comparisons | todo |
+| D3 | Matched-condition comparisons | done (M1030): closed without computing (not identifiable by matching); limits sentence added |
 | Capacity | State non-identifiability with its number | partly (M1016): non-identifiability stated; no number attached |
 | D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |
 | Emulator prereq | Cloud clock lag per channel and journey (+16 s on speed); cloud conflict log (27 long pauses, 26 negative odometer steps) | todo |
@@ -174,8 +174,8 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | Item | Content | Status |
 |---|---|---|
 | Cards | Title, one-sentence result, chart, n and interval line; provenance and history into collapsed blocks; order existing cards as the first reading path | todo |
-| Type | 11 px minimum | todo |
-| a11y | `th scope`; SVG labels (59 of 157 missing); keyboard path for the 10 hover handlers (M998-19) | todo |
+| Type | 11 px minimum | partly (M1029): HTML text only; SVG text left |
+| a11y | `th scope`; SVG labels (59 of 157 missing); keyboard path for the 10 hover handlers (M998-19) | dropped: owner decision, as reported by the session doing the readability rows |
 | Overview | Cutoff and supported / unresolved / later km on one line; sign legend; month-end labels | todo |
 | Charts | Weeks of support and masked bins on the power map; duration-weighted view; hours per bin; "4s / 4.88s" and risk-map overlaps | todo |
 | Fuel | Margins on 14-day and interval labels; mark n = 6 highway and 32.6 km 120+ bin; row names; round ticks; fixed trip set for warm-up; common 714-drive toggle and inferred-flow line style on the energy diagram | todo |
