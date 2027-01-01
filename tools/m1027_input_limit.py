@@ -177,6 +177,34 @@ def samples(csv_bytes):
     return out
 
 
+def disclose(res):
+    """Director decision on the M1027 result: caveats and print format only, no number changes."""
+    crossing = []
+    for era, cells in res["limitCells"].items():
+        for key, c in cells.items():
+            s = c.get("shareAtMaximum")
+            if s and s["ci95"][0] < 0.5 < s["ci95"][1]:
+                crossing.append("%s %s" % (era, key))
+    for by_t in res["utilisation"].values():
+        for d in by_t.values():
+            for c in d.values():
+                x = c.get("shareAbove0.8")
+                if isinstance(x, dict) and x["estimate"] == 0 and x["ci95"] == [0.0, 0.0]:
+                    c["shareAbove0.8"] = "none observed"
+    n = res["counts"]
+    n["shareSecondsBinChangeVsMeanProbe"] = round(n["secondsBinChangeVsMeanProbe"] / n["secondsUsed"], 3)
+    res["notes"] = [
+        "utilisation: with the limit at its maximum the ratio is an upper bound if the register byte saturates; below the maximum the samples are selected on the outcome; a ratio above 1 is a pairing or register property",
+        "a zero-width interval ([0, 0] or [1, 1]) is degenerate, not certainty",
+        "the interval of the at-maximum share crosses one half, so the class is unstable, in: %s" % (", ".join(crossing) or "no cell"),
+        "the coldest probe puts %.0f %% of the used seconds into another 5 C bin than the probe mean would" % (100 * n["shareSecondsBinChangeVsMeanProbe"]),
+        "effective days use seconds shares; on unit shares four exploratory cells would count as supported; they stay exploratory (audit)",
+        "the blind audit saw the result before writing its code, so choices the protocol left open were settled by comparison, not independently",
+        "%d of %d samples lack a probe or SoC reading and are dropped; whether they differ from the rest is not assessed; no multiplicity control" % (n["droppedNoProbeOrSoc"], n["samples"]),
+    ]
+    return res
+
+
 def main():
     import compute_summary_arrays as C
     from ah_throughput import raw_loader
@@ -231,6 +259,7 @@ def main():
         res["provenance"] = {"masterMd5": hashlib.md5(fh.read()).hexdigest(), "bootB": NBOOT, "seed": SEED}
     with open(os.path.abspath(__file__), "rb") as fh:
         res["provenance"]["scriptSha256"] = hashlib.sha256(fh.read()).hexdigest()
+    disclose(res)
     with open(os.path.join(ROOT, "analyses", "M1027_result.json"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps(counts))

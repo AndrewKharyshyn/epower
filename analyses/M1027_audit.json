@@ -1,0 +1,51 @@
+{
+ "claim": "analyses/M1027_result.json follows from M1027_spec Rev 1",
+ "reproduced": {
+  "n_drives": 714,
+  "n_days": 122,
+  "estimate": null,
+  "ci95": null,
+  "samples": 81428,
+  "dropped": 5972,
+  "secondsUsed": 592759,
+  "secondsBinChange": 166761,
+  "limitCells": "60/60 supported+exploratory: n, share, median, time-weighted values match; 13 not-shown match",
+  "supportedMedianAtMax": {
+   "hp": "21/25",
+   "kW": "17/35"
+  },
+  "utilisationCells": "27 keys, all match"
+ },
+ "agrees": true,
+ "abs_diff": {
+  "pointValues": "within rounding",
+  "maxCiBoundDiff_share": 4e-05,
+  "maxCiBoundDiff_medianKw": 0.005,
+  "maxCiBoundDiff_utilisationRatio": 0.0066
+ },
+ "openChoices": [
+  "effective days = day shares of seconds (unit-count basis turns 4 exploratory cells to supported)",
+  "time-weighted sensitivity uses only units of 60 s or more",
+  "weighted median = lower (first cumulative weight >= half)",
+  "utilisation does not require SoC",
+  "M657 no-IxV-pairing exclusion not applied: drive 20260515_075207 kept in limit cells (5 samples, 13 s: negligible)"
+ ],
+ "method_concerns": [
+  "effective-day weighting (seconds) differs from the unit-weighted estimator",
+  "[1,1] intervals are degenerate, not certainty",
+  "hp 15 C/60-66 and 20 C/66-72 share intervals cross 0.5: print class unstable",
+  "7.3% of samples dropped, missingness not assessed",
+  "many cells, no multiplicity control (descriptive)"
+ ],
+ "language_concerns": [
+  "result JSON carries no upper-bound/selected-on-outcome caveat for utilisation split (Rev 1 item 6); must travel with any use"
+ ],
+ "blindness": "author tool and test not read; result JSON was read before scripting, so open choices were settled by comparison",
+ "verdict": "accept",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "audit_files": [
+  "audit/tmp/m1027_blind/rep.py",
+  "audit/tmp/m1027_blind/agg.py",
+  "audit/tmp/m1027_blind/ut.py"
+ ]
+}

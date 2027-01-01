@@ -11,7 +11,8 @@
   "secondsSocBelow40": 0.0,
   "secondsBinChangeVsMeanProbe": 166761.0,
   "secondsUsed": 592759.0,
-  "excludedLimitNotPositive": 0
+  "excludedLimitNotPositive": 0,
+  "shareSecondsBinChangeVsMeanProbe": 0.281
  },
  "limitCells": {
   "hp": {
@@ -1555,13 +1556,7 @@
        0.505
       ]
      },
-     "shareAbove0.8": {
-      "estimate": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ]
-     },
+     "shareAbove0.8": "none observed",
      "shareAbove1.0": "none observed"
     },
     "limit at maximum": {
@@ -1622,13 +1617,7 @@
        0.48
       ]
      },
-     "shareAbove0.8": {
-      "estimate": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ]
-     },
+     "shareAbove0.8": "none observed",
      "shareAbove1.0": "none observed"
     }
    },
@@ -1682,13 +1671,7 @@
        0.48
       ]
      },
-     "shareAbove0.8": {
-      "estimate": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ]
-     },
+     "shareAbove0.8": "none observed",
      "shareAbove1.0": "none observed"
     }
    },
@@ -1962,13 +1945,7 @@
        0.38
       ]
      },
-     "shareAbove0.8": {
-      "estimate": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ]
-     },
+     "shareAbove0.8": "none observed",
      "shareAbove1.0": "none observed"
     }
    },
@@ -2022,13 +1999,7 @@
        0.405
       ]
      },
-     "shareAbove0.8": {
-      "estimate": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ]
-     },
+     "shareAbove0.8": "none observed",
      "shareAbove1.0": "none observed"
     }
    },
@@ -2053,13 +2024,7 @@
        0.495
       ]
      },
-     "shareAbove0.8": {
-      "estimate": 0.0,
-      "ci95": [
-       0.0,
-       0.0
-      ]
-     },
+     "shareAbove0.8": "none observed",
      "shareAbove1.0": "none observed"
     },
     "limit at maximum": {
@@ -2201,6 +2166,15 @@
   "masterMd5": "9d43013775f03224b12ac0d00da2d116",
   "bootB": 4000,
   "seed": 42,
-  "scriptSha256": "4b7e2812bacc7c0f0b93f390e3cb319d8be9f2512acb9c0b606c7e953e573e99"
- }
+  "scriptSha256": "490ec72997e1a71d1e0ce7d0b4c54e9b85cdc179233a527234a672dcaf3d5e79"
+ },
+ "notes": [
+  "utilisation: with the limit at its maximum the ratio is an upper bound if the register byte saturates; below the maximum the samples are selected on the outcome; a ratio above 1 is a pairing or register property",
+  "a zero-width interval ([0, 0] or [1, 1]) is degenerate, not certainty",
+  "the interval of the at-maximum share crosses one half, so the class is unstable, in: hp 15 C, SoC 60-66, hp 20 C, SoC 66-72",
+  "the coldest probe puts 28 % of the used seconds into another 5 C bin than the probe mean would",
+  "effective days use seconds shares; on unit shares four exploratory cells would count as supported; they stay exploratory (audit)",
+  "the blind audit saw the result before writing its code, so choices the protocol left open were settled by comparison, not independently",
+  "5972 of 81428 samples lack a probe or SoC reading and are dropped; whether they differ from the rest is not assessed; no multiplicity control"
+ ]
 }
