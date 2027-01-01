@@ -1,3 +1,5 @@
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
@@ -64,11 +66,11 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M986: fuel pins re-pinned (new weekly fuel consumption section with season and ambient; analyses/M986_spec.md).
 const PIN_OTHER = {
  "overview": {
-  "all": "383055ed859930ec29265e161fdae4eb3cfa4a2ee0680e0cbd05d0001412b079",
-  "warm": "0121dd16a5e700829f72e2e927dd910ab0c37055efe3ff9933fb4e157aced794",
-  "shoulder": "fe31ffc198a4804d6613de1352b80d14801979ade0a4765bf32926bb610a5d29",
-  "cold": "3f4a9ddb9c654c8de31c19f9157435ed7253c07c87e9e91297f2b9edcb6a012e",
-  "compare": "3a5c9917213df3646745cf19e81e12f8e916163cbef2f01c4d4370cfd1287e28"
+  "all": "fc97d01e903308fa47024085f14a9c66ed3ceb27f6a7e591f992bc6b76f58fcf",
+  "warm": "24e99addd56531dc5e170e4cd514975e02ef58998eced7b23fd3b9940380c4b9",
+  "shoulder": "d39274174829223167a825baa22e839dc0d61d8e7c0ea63f8066d9edc2c117da",
+  "cold": "0cd5ee63de5bdd74b5b07adc48c8a806a64aa6924af69b419a8e40b9f5094687",
+  "compare": "d1889112222ae816b79d8df8f3def3b0540d179bb575d14aadd16156e4fa1a86"
  },
  "charts": {
   "all": "c4a7cfcd94c1a1c530ada88f5f48c67f690ecf153e3123a969350491149dba22",
@@ -78,11 +80,11 @@ const PIN_OTHER = {
   "compare": "aa6af2488270b30dc17fd67b86e5b05858585844df3191dfcc18420b0ec8193a"
  },
  "fuel": {
-  "all": "52550832396a92f3c1aa915dc98aacac5363ced19baf2d331380ff8d5fdf9047",
-  "warm": "0b1e386df383a6591dda1d4a7adf477859463b854f8ca85b845e1bf3a8f6b3c3",
-  "shoulder": "938086214b601f42b7398e84f676e538e4571476886a3602b63430d2564444c9",
-  "cold": "b0cb473b8aaba891cab18f1e7f14f1521701160e1d98f48932e1c11ce5cb7e96",
-  "compare": "810f674b8cea193ca9148e1b3ff5b2674445f0d3fd4fefac917c0ffd542852a2"
+  "all": "116adeda97d586d4eccebe5add3f24bc356c92c95cbd3b2e75e85539476ce0b3",
+  "warm": "b9a8def782ccb271226718626d3f31036b9f52d59583c9d4fc03bb0a142c5977",
+  "shoulder": "f13147fd02a19a519d899892b56c1715ef77893d84ba84ec13dc6c9ce394db95",
+  "cold": "ad9a527c8c0dc5883bbed1a948add9e250ee3643cc324a3c4d9b2f166f789388",
+  "compare": "3c22cbb387884f43f5ccc1283db51c1476e9a9f37e83a7f731618797c8d28da7"
  },
  "distribution": {
   "all": "03b47bfb85d796642093066defd143bafd910b7014cbd9837f8a5e7baae30b5d",

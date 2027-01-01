@@ -296,6 +296,7 @@ def run(store, raw_dir, master_path, out_path, m739_path=None):
             ofat.setdefault(k, {})[str(val)] = {m: round(a.get(m, {}).get("step_outside", {"km": 0.0})["km"], 3) for m in months}
     # per-month table
     out_m = []
+    unrounded = {k: 0.0 for k in ("obdKm", "cloudOutsideKm", "g1Km", "g2Km", "cloudInsideLogsKm")}   # M1013 (audit M998-22): totals are summed before rounding
     real = [m for m in months if m != "month unknown"]
     first_m, last_m = real[0], real[-1]   # first month of the study span and last month of the export span are partial (spec section 3)
     for m in months:
@@ -306,6 +307,8 @@ def run(store, raw_dir, master_path, out_path, m739_path=None):
         ins = c.get("step_inside", {"km": 0.0})
         o = obd.get(m, {"km": 0.0, "drives": 0, "days": set()})
         e2km = e2["km"]
+        for k, v in (("obdKm", o["km"]), ("cloudOutsideKm", e2km), ("g1Km", g1["km"]), ("g2Km", g2["km"]), ("cloudInsideLogsKm", ins["km"])):
+            unrounded[k] += v
         out_m.append({
             "month": m, "partial": m in (first_m, last_m),
             "obdKm": round(o["km"], 1), "obdDrives": o["drives"], "obdDays": len(o["days"]),
@@ -351,7 +354,7 @@ def run(store, raw_dir, master_path, out_path, m739_path=None):
         "primaryRule": PRIMARY, "grid": {k: list(v) for k, v in GRID.items()}, "gridCombinations": n_comb,
         "windows": {"rawFiles": wnotes["files"], "ambiguousStarts": wnotes["ambiguous_start"], "notObdDriveNames": wnotes["unparsed"], "notInMaster": extra},
         "months": out_m,
-        "totals": {k: round(sum(x[k] for x in out_m), 1) for k in ("obdKm", "cloudOutsideKm", "g1Km", "g2Km", "cloudInsideLogsKm")},
+        "totals": {k: round(v, 1) for k, v in unrounded.items()},
         "rejected": rej, "d4": d4, "crossReferenceM739": xref, "oneFactorAtATime": ofat, "days": days,
         "cloudReportingGapDates": missing, "cloudHoles24h": holes,
         "scope": "E1/E2 are censuses under a stated rule (n steps, days); definition range is not a bound or an interval",

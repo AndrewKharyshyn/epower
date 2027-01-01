@@ -71,7 +71,7 @@ def build(src):
     shortest = {k: v for k, v in short.items() if k.startswith("0/") and v.get("supported")}
     block = {
         "label": "OBD-logged distance and speed-supported cloud movement outside the logs, by month",
-        "status": "auxiliary; not an article figure; snapshot registered on %d drives (master %s, M930a re-run of the M909 snapshot; %d start inside the export span %s to %s); not recomputed with later drives" % (
+        "status": "auxiliary; not an article figure; snapshot registered on %d drives (master %s, %d start inside the export span %s to %s); not recomputed with later drives" % (
             REGISTERED_DRIVES, REGISTERED_MASTER[:8], sum(r["obdDrives"] for r in m["months"]), m["exportSpanKyiv"][0][:10], m["exportSpanKyiv"][1][:10]),
         "spec": "analyses/M776_spec.md Rev 2.1", "specSha256": m["specSha256"],
         "registeredMasterMd5": REGISTERED_MASTER,

@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1013 (2027-01-01): Fuel headline on full-resolution distance, cloud totals rounding (general audit of 2026-12-31)
+
+**Why.** Owner decision of 2027-01-01 (decision 2): the fuel headline for trips of 2 km or more is the full-resolution figure, with the former rounded-distance figure noted. The audit also found a cloud total summed after rounding (M998-22) and a registration folder name shown in a status line.
+
+**Change.** The fuel reconciliation table leads with the full-resolution figure (`S.fuelTripEligibility.arms.P`) and labels the former headline; no number is recomputed and neither is called more accurate. `tools/cloud_monthly_coverage.py` sums month totals before rounding (takes effect at the next cloud refresh; the stored totals are not displayed with decimals). The status line no longer names the M930a run.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged).
+
 ## M1012 (2027-01-01): Published figures and text, first part (general audit of 2026-12-31)
 
 **Why.** The audit of 2026-12-31 found a peak charge table that showed minima as peaks, a cycle-count table with one row on the older integration rule, a stale evidence ledger and sentences that their own figures did not support.
