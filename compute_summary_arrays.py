@@ -14561,6 +14561,65 @@ def _soc_map_sign_check(primary, other_values):
             'share': round(len(diff) / n_excl, 4) if n_excl else None}
 
 
+def _soc_map_cell_flags(sub, primary, soc_ax, spd_ax, soc_hw, spd_hw, min_days=SOC_MAP_MIN_DAYS, nb=SOC_MAP_NB):
+    """M1031 (analyses/M1031_spec.md Rev 1): per shown cell of a primary net-power map, the ISO weeks behind it, a week-block interval check and a
+    check under a 1 s shift of the net power against SoC, speed and rpm. Adds information only; no primary value is touched."""
+    soc, spd = sub['soc'].to_numpy(), sub['speed'].to_numpy()
+    day, val = sub['day'].to_numpy(), sub['netKw'].to_numpy(dtype=float)
+    shifted = {k: sub[k].to_numpy(dtype=float) for k in ('netLag', 'netLead')}
+    iso = {d: '%04d-%02d' % pd.Timestamp(d).isocalendar()[:2] for d in np.unique(day)}
+    out = {k: [] for k in ('nWeeks', 'weekLo', 'weekHi', 'weekSensitive', 'lagKw', 'leadKw', 'timing')}
+    n = {'shown': 0, 'fewWeeks': 0, 'weekSensitive': 0, 'timingSensitive': 0, 'signReversed': 0, 'notComparable': 0}
+    for i, sc in enumerate(soc_ax):
+        in_s = (soc >= sc - soc_hw) & (soc < sc + soc_hw)
+        rows = {k: [] for k in out}
+        for j, v in enumerate(spd_ax):
+            value = primary['values'][i][j]
+            cell = {k: None for k in out}
+            if value is not None:
+                n['shown'] += 1
+                m = in_s & (spd >= v - spd_hw) & (spd < v + spd_hw)
+                lo, hi = primary['lo'][i][j], primary['hi'][i][j]
+                codes, days = pd.factorize(day[m], sort=True)
+                cnt, tot = np.bincount(codes), np.bincount(codes, weights=val[m])
+                keep = cnt >= SOC_MAP_MIN_SEC_PER_DAY
+                means = tot[keep] / cnt[keep]
+                wcodes, weeks = pd.factorize(np.array([iso[d] for d in days[keep]]), sort=True)
+                cell['nWeeks'] = int(len(weeks))
+                if len(weeks) < 4:
+                    n['fewWeeks'] += 1
+                else:
+                    w_sum, w_n = np.bincount(wcodes, weights=means), np.bincount(wcodes).astype(float)
+                    idx = np.random.default_rng(42).integers(0, len(weeks), size=(nb, len(weeks)))
+                    wlo, whi = np.percentile(w_sum[idx].sum(1) / w_n[idx].sum(1), [2.5, 97.5])
+                    cell['weekLo'], cell['weekHi'] = round(float(wlo), 4), round(float(whi), 4)
+                    cell['weekSensitive'] = bool((lo > 0 or hi < 0) and cell['weekLo'] <= 0 <= cell['weekHi'])
+                    n['weekSensitive'] += int(cell['weekSensitive'])
+                hit, lost, turned = False, False, False
+                for col, name in (('netLag', 'lagKw'), ('netLead', 'leadKw')):
+                    x = shifted[col]
+                    ok = m & np.isfinite(x)
+                    c = _soc_map_cell(day[ok], x[ok], nb=1)
+                    if c['nDays'] < min_days:
+                        lost = True
+                        continue
+                    y = round(c['value'], 4)
+                    cell[name] = y
+                    flip = (lo > 0 or hi < 0) and np.sign(y) != np.sign(value)
+                    turned = turned or bool(flip)
+                    hit = hit or bool(flip) or abs(y - value) > (hi - lo) / 2.0
+                cell['timing'] = 'sensitive' if hit else ('notComparable' if lost else 'stable')
+                n['timingSensitive'] += int(hit)
+                n['signReversed'] += int(turned)
+                n['notComparable'] += int(lost and not hit)
+            for k in out:
+                rows[k].append(cell[k])
+        for k in out:
+            out[k].append(rows[k])
+    out['counts'] = n
+    return out
+
+
 def _soc_control_surface(dm, frame_loader=None):
     """M224 block, revised by M1000 (analyses/M1000_spec.md Rev 2): average net battery power (kW, charge positive) by pack SoC and speed,
     engine on (per tools/engine_on_rule.py) and off, canonical-clean drives, on the 1 Hz grid of m119v2_model.build_grid (voltage and
@@ -14588,6 +14647,9 @@ def _soc_control_surface(dm, frame_loader=None):
         g = m119v2_model.build_grid(fr)
         if g is None:
             continue
+        # M1031: net power one second earlier / later on the full grid, before any row is dropped
+        full = g['chg_kw'] - g['dis_kw']
+        lag, lead = full.shift(1, freq='1s'), full.shift(-1, freq='1s')
         g = g.dropna(subset=['soc', 'speed', 'rpm', 'chg_kw', 'dis_kw'])
         if len(g) == 0:
             continue
@@ -14605,6 +14667,7 @@ def _soc_control_surface(dm, frame_loader=None):
         parts.append(pd.DataFrame({
             'soc': g['soc'].to_numpy(), 'speed': g['speed'].to_numpy(), 'netKw': net,
             'charging': (net > 0).astype(float), 'on': _eor.engine_on(rpm), 'on800': rpm > 800.0, 'native': native,
+            'netLag': lag.reindex(g.index).to_numpy(dtype=float), 'netLead': lead.reindex(g.index).to_numpy(dtype=float),
             'tpack': g['tpack'].to_numpy(), 'demand': np.maximum(g['dis_kw'].to_numpy(), g['chg_kw'].to_numpy()),
             'day': str(r.get('date', ''))[:10],
         }))
@@ -14632,6 +14695,7 @@ def _soc_control_surface(dm, frame_loader=None):
         return out
 
     net, chg, sens, shown, accept = {}, {}, {'S1': {}, 'S2': {}, 'S4': {}}, {}, {}
+    flags = {}
     for key, part in (('engineOn', df[df['on']]), ('engineOff', df[~df['on']])):
         m = _soc_map_surface(part, 'netKw', *args)
         nat = _soc_map_surface(part[part['native']], 'netKw', *args)
@@ -14646,6 +14710,7 @@ def _soc_control_surface(dm, frame_loader=None):
         sens['S4'][key]['nativeSecondsShare'] = round(float(part['native'].mean()), 4) if len(part) else None
         net[key] = m
         chg[key] = _soc_map_surface(part, 'charging', *args)
+        flags[key] = _soc_map_cell_flags(part, m, *args)
         accept[key] = bool(shown[key] >= 20 and (sens['S1'][key]['share'] or 0) <= 0.05 and (sens['S4'][key]['share'] or 0) <= 0.05)
     sens['S3'] = {'secondsEngineStateDiffers400vs800': int((df['on'] != df['on800']).sum()), 'seconds': int(len(df))}
 
@@ -14679,6 +14744,7 @@ def _soc_control_surface(dm, frame_loader=None):
                             'zeroCrossingBySpeedEngineOn': zero_crossing_by_speed(net['engineOn']),
                             'zeroCrossingBySpeedEngineOff': zero_crossing_by_speed(net['engineOff'])},
         'chargingProbSurface': chg,
+        'cellFlags': flags,
         'supportDensity': {k: {'nDays': net[k]['nDays'], 'thin': net[k]['thin']} for k in net},
         'conditionSensitivity': cond,
         'sensitivities': sens,
