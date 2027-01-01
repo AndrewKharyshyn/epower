@@ -4,6 +4,20 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1020 (2027-01-01): Registrations before the winter scoring (general audit of 2026-12-31, Reg 1, D4, D7)
+
+**Why.** The formal looks of 2027-05-11 need their estimators, significance plan and claims fixed before the winter drives are seen.
+
+**Change.** Spec `analyses/M1020_spec.md` Rev 1 (Director: accept with ten changes, applied before any code). (a) A circuit-model resistance estimator (one 10 s RC term, model-derived, never measured) is frozen as a **secondary** estimator on the M948 source list: `analyses/M1020_freeze.json`, `M1020_dev_drives.csv`, `M1020_dev_result.json`; 447 of 864 drives eligible on 155 days (417 too short). No change in resistance has been tested. Scored once, data to 2027-05-11, on drives starting after this merge (`tools/m1020_ecm.py score`). (b) Alpha plan: one confirmatory test, the M622 month-12 equivalence test; everything else secondary and not alpha-controlled; M622 R7's separate alpha for the cell-spread test is withdrawn (dated amendment in the spec). (c) `docs/claims_registry.md`, checked in CI.
+
+**Audit and decision.** Blind reproduction (`analyses/M1020_audit.json`): same 447 drives, R0 within 0.5 % on 446 of them, coefficients within 0.024 bootstrap SE, score mode behaves on synthetic input. Director: go, after four registry wording edits (applied).
+
+**Clarifications, not deviations.** The low-pass state at a reset is the current at that point (all columns, including the two-term, static and R1 values, then reproduce exactly; with a zero state one R0 differs by 0.77 % and 10 % of two-term values differ by more than 0.5 %, up to 7 %); covariates and the 300-sample / 480 s floor use samples before trimming; the margin is 0.5439/121.825 per month (0.446 % is its rounding); M573 calls its cell-spread test confirmatory and it has had interim looks, under this plan it is secondary.
+
+**Owner may overrule before the winter ingestion:** the alpha option of 2026-11-12 (chosen by the agent under delegation) and the cell-spread demotion.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged). No payload or dashboard figure changes. Not an article figure.
+
 ## M1019 (2027-01-01): Day-resampled intervals for the turnover-per-km figures
 
 **Change.** New block turnoverIntensityCI (calendar-day bootstrap, seed 42, 4000 draws; spec analyses/M1019_spec.md Rev 2, result analyses/M1019_result.json, tools/m1019_splice.py). No published point changes. The selected 40/10/50 mix against the logged mix is a point estimate of 6.0 % higher turnover per km with an interval of -2.7 to 14.3 % (943 drives / 177 days), so its sign is not established; the three places that state it now say so. The typed 37.8 % figure for the superseded blend is removed from the scenario note. Blind audit reproduced the intervals; a variant without the 12 drives with a blank exclusion flag gives 5.7 % [-3.4, 14.1]. Director: accepted after four display changes.

@@ -88,7 +88,7 @@
   "score_tables computes D for data ending before 2027-05-11 and labels it 'formal scoring'; spec forbids interim D (CLI guard not checked)",
   "margin uses 0.5439/121.825 (0.446460 %/month), spec says 0.446; M is 0.10% larger",
   "null panel: S2 fast 'not resolved' alone triggers 'depends on the model form' (literal spec, mostly a power effect)",
-  "not checked: R1, R_2rc, R_static, split-half, half-width forecast, master MD5 (hook blocked the command)"
+  "not checked: split-half, half-width forecast, master MD5 (hook blocked the command)"
  ],
  "language_concerns": [
   "status 'formal scoring' printed regardless of data end date"
@@ -102,6 +102,51 @@
   "audit/tmp/m1020_blind/score.py",
   "audit/tmp/m1020_blind/score2.py",
   "audit/tmp/m1020_blind/score3.py",
-  "audit/tmp/m1020_blind/score4.py"
- ]
+  "audit/tmp/m1020_blind/score4.py",
+  "audit/tmp/m1020_blind/sens.py"
+ ],
+ "sensitivity_columns_check": {
+  "R1_zero_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 446,
+   "max_rel": 0.005162565028331234,
+   "max_abs_mohm": 0.749233860098542
+  },
+  "R1_first_current_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 447,
+   "max_rel": 4.496980565704689e-11,
+   "max_abs_mohm": 3.467818032731884e-09
+  },
+  "R_2rc_zero_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 404,
+   "max_rel": 0.07056406394165649,
+   "max_abs_mohm": 7.669159218995617
+  },
+  "R_2rc_first_current_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 447,
+   "max_rel": 6.7414962501288755e-12,
+   "max_abs_mohm": 1.293585683015408e-09
+  },
+  "R_static_zero_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 447,
+   "max_rel": 2.4704238654749133e-11,
+   "max_abs_mohm": 3.4418121686030645e-09
+  },
+  "R_static_first_current_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 447,
+   "max_rel": 2.4704238654749133e-11,
+   "max_abs_mohm": 3.4418121686030645e-09
+  }
+ }
 }
