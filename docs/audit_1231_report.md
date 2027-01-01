@@ -4,8 +4,8 @@ Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the s
 
 | Status | Rows |
 |---|---|
-| done | 85 |
-| partly | 18 |
+| done | 86 |
+| partly | 17 |
 | not started | 29 |
 | waiting | 16 |
 | dropped | 1 |
@@ -54,7 +54,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | Public package | Code, schema, derived per-drive table; no coordinates, identifiers or identifiable times; one EFC definition in the main text | todo |
 | Nissan ref | 5 Ah, 66.0 kW at 80 % SoC, 0.210 Ohm: verify pack and test conditions; never compare field values as a percentage of fade | todo |
 
-## Partly done (18)
+## Partly done (17)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -73,7 +73,6 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | M998-01 | Interrupted-parking wording, heading above the total | partly (M1018): heading says uninterrupted-stop scenario; a parked-state model across interrupted gaps is not built |
 | Gates | Per-type max equals Records max; no live corpus count inside a frozen-study sentence; direction words from the sign; no all-empty column; one definition, interval and ID set per displayed number; each fails on the old wording | partly (M1015): highway-band direction words derived from the signs; test that the ledger matches the model block; the other listed gates not built |
 | Docs | `m998_audit_plan.md` W2-W5 status; two stale lines in `open_items.md`; open_items block list and M980 / M957 lines | partly (M1014): m998 plan closed; open_items already carries the M1011 closures |
-| D3 | Matched-condition comparisons | partly: closed, not computed (not identifiable by matching; Director decision); the limits sentence on the dashboard waits for M1029 |
 | Capacity | State non-identifiability with its number | partly (M1016): non-identifiability stated; no number attached |
 | Type | 11 px minimum | partly (M1029): HTML text only; SVG text left |
 
@@ -104,7 +103,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 |---|---|---|
 | a11y | `th scope`; SVG labels (59 of 157 missing); keyboard path for the 10 hover handlers (M998-19) | dropped: owner decision, as reported by the session doing the readability rows |
 
-## Done (85)
+## Done (86)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -191,5 +190,6 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | A2 | Resistance map from the circuit model (secondary) | done (M1020 registration, M1026 map): descriptive, not for display |
 | A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | done (M1027): descriptive, not for display; Tobit model dropped (recorded deviation) |
 | A5 | Within-trip temperature hours with an unknown row (M998-17) | done (M1028): descriptive; not in the All-year model or dashboard |
+| D3 | Matched-condition comparisons | done (M1030): closed without computing (not identifiable by matching); limits sentence added |
 | D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |
 | Limits text | Belt state cannot count occupants; wiper state cannot measure rain; cloud RPM, cruise setting, passenger presence empty | done (M1016) |
