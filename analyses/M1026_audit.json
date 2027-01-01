@@ -1,0 +1,193 @@
+{
+ "milestone": "M1026",
+ "auditor": "blind reproduction; tools/m1026_r_map_view.py and its test not read (script hashed only)",
+ "claim": "analyses/M1026_result.json follows from M1026_spec.md (Rev 0 and 1) applied to the frozen M1020 development table",
+ "reproduced": {
+  "n_drives": 447,
+  "n_days": 155,
+  "supportedCells": 14,
+  "unsupportedCells": 10,
+  "frozenCoefficientMaxAbsDiff": 9.5e-12,
+  "cells": {
+   "10 C, 70 %": {
+    "R0": 195.378,
+    "ci95": [
+     190.658,
+     198.946
+    ],
+    "nDrives": 10,
+    "nDays": 10,
+    "observedOverPredicted": 0.9597
+   },
+   "15 C, 65 %": {
+    "R0": 162.421,
+    "ci95": [
+     160.38,
+     164.197
+    ],
+    "nDrives": 11,
+    "nDays": 10,
+    "observedOverPredicted": 0.977
+   },
+   "15 C, 70 %": {
+    "R0": 159.123,
+    "ci95": [
+     157.042,
+     161.179
+    ],
+    "nDrives": 15,
+    "nDays": 12,
+    "observedOverPredicted": 0.9846
+   },
+   "20 C, 60 %": {
+    "R0": 139.944,
+    "ci95": [
+     138.733,
+     141.107
+    ],
+    "nDrives": 20,
+    "nDays": 19,
+    "observedOverPredicted": 0.9963
+   },
+   "20 C, 65 %": {
+    "R0": 137.102,
+    "ci95": [
+     136.084,
+     138.212
+    ],
+    "nDrives": 28,
+    "nDays": 26,
+    "observedOverPredicted": 1.0022
+   },
+   "20 C, 70 %": {
+    "R0": 134.318,
+    "ci95": [
+     132.743,
+     136.066
+    ],
+    "nDrives": 10,
+    "nDays": 10,
+    "observedOverPredicted": 1.0032
+   },
+   "25 C, 60 %": {
+    "R0": 122.04,
+    "ci95": [
+     121.304,
+     122.88
+    ],
+    "nDrives": 21,
+    "nDays": 20,
+    "observedOverPredicted": 1.0128
+   },
+   "25 C, 65 %": {
+    "R0": 119.562,
+    "ci95": [
+     118.744,
+     120.615
+    ],
+    "nDrives": 28,
+    "nDays": 27,
+    "observedOverPredicted": 1.0027
+   },
+   "30 C, 60 %": {
+    "R0": 109.629,
+    "ci95": [
+     109.038,
+     110.271
+    ],
+    "nDrives": 23,
+    "nDays": 22,
+    "observedOverPredicted": 1.0123
+   },
+   "30 C, 65 %": {
+    "R0": 107.403,
+    "ci95": [
+     106.748,
+     108.279
+    ],
+    "nDrives": 36,
+    "nDays": 28,
+    "observedOverPredicted": 1.0134
+   },
+   "35 C, 60 %": {
+    "R0": 101.176,
+    "ci95": [
+     100.388,
+     101.938
+    ],
+    "nDrives": 28,
+    "nDays": 23,
+    "observedOverPredicted": 0.9956
+   },
+   "35 C, 65 %": {
+    "R0": 99.121,
+    "ci95": [
+     98.42,
+     99.833
+    ],
+    "nDrives": 57,
+    "nDays": 38,
+    "observedOverPredicted": 1.0012
+   },
+   "40 C, 60 %": {
+    "R0": 95.7,
+    "ci95": [
+     94.169,
+     96.926
+    ],
+    "nDrives": 13,
+    "nDays": 10,
+    "observedOverPredicted": 0.9815
+   },
+   "40 C, 65 %": {
+    "R0": 93.757,
+    "ci95": [
+     92.551,
+     94.864
+    ],
+    "nDrives": 32,
+    "nDays": 20,
+    "observedOverPredicted": 0.9879
+   }
+  }
+ },
+ "agrees": true,
+ "agreement": {
+  "hashes": "freeze, development table and script sha256 match",
+  "pointR0": "exact",
+  "countsAndCellMeans": "exact",
+  "cellStatus": "exact",
+  "observedOverPredicted": "exact (lower weighted median; an interpolated median differs by up to 0.012)",
+  "ci95MaxAbsDiffMohm": {
+   "lower": 0.11,
+   "upper": 0.052,
+   "note": "independent seed-42 draw scheme; within Monte Carlo tolerance"
+  },
+  "sensitivities": "exact only after adopting two choices the spec does not state (first two method concerns); as first written from the spec: fast up to 0.77, slow up to 0.72, static up to 0.92 mOhm off, and flags differed in 4 cells"
+ },
+ "method_concerns": [
+  "fastDrivesFit and slowDrivesFit are evaluated at each subset's own median dt (0.915 s and 1.308 s), not at the primary 1.153 s. Rev 1 item 5 says 'same T, SoC and held month' and is silent on dt. The two sensitivities therefore mix a refit with a change of dt. At 1.153 s the flags change: fast would also flag 15 C 70 %, slow would also flag 20 C 60 %, and slow would not flag 35 C 60 %.",
+  "staticModel silently drops one drive (R_static 625.5 mOhm, outside 20..600), so its n is 446, not the reported 447. Neither the M1026 spec nor the result states this.",
+  "dependsOnModelForm is set in all 14 supported cells because staticModel (27 to 43 % higher; a different quantity that absorbs polarisation) is always outside the interval. The flag as a whole does not discriminate. dtAtFastMedian and dtAtSlowMedian are input values, not model forms.",
+  "Some flags are Monte Carlo borderline: over seed 42 in my scheme plus seeds 1 to 10, membership changes in 10 C 70 % (fast), 20 C 70 % (two-RC), 25 C 60 % (dtAtFast) and 35 C 60 % (slow).",
+  "The intervals carry only day resampling of the fitted surface, with dt and model form fixed. observedOverPredicted departs from 1 by more than the interval half-width in several cells (10 C 70 % -4.0 % against +-2.1 %; 15 C 65 % -2.3 against +-1.2; 30 C 60 % +1.2 against +-0.6). The intervals do not bound misfit.",
+  "Calendar-week clustering (not required by the spec) widens intervals by up to 1.32 times at 25 to 30 C.",
+  "The dt setting moves R0 by about -0.6 to +1 %, comparable to or larger than most interval half-widths (0.6 to 2.1 %)."
+ ],
+ "language_concerns": [
+  "'depends on the model form' should say which sensitivity and by how much; without that a reader may take it as a large instability in every cell, or ignore it.",
+  "observedOverPredicted is an in-sample fit check, not validation."
+ ],
+ "verdict": "revise",
+ "requiredRevision": "No primary value changes. State the subset-median dt and the static-column exclusion (n 446) in the spec or result, and report the flags by cause (static separate from the others). Keep the not-for-display status.",
+ "notChecked": [
+  "raw files and the per-drive R0 extraction (out of scope)",
+  "any drive after 2026-12-14",
+  "tool source and test"
+ ],
+ "audit_files": [
+  "analyses/M1026_audit.json",
+  "audit/tmp/m1026_blind/repro.py",
+  "audit/tmp/m1026_blind/write.py"
+ ]
+}

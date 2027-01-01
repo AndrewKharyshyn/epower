@@ -1,0 +1,466 @@
+{
+ "milestone": "M1026",
+ "spec": "analyses/M1026_spec.md",
+ "status": "descriptive, not for display",
+ "quantity": "model-derived circuit-model R0, typical (geometric) level, mOhm; intervals pointwise for the fitted surface",
+ "freeze": "analyses/M1020_freeze.json",
+ "freezeSha256": "9899e58090f5a1369e6ff77f387b90ae1c9368b58222d92c2d9bc0f6c3e762b8",
+ "scriptSha256": "98a4b92cd1507553474652d91d39f756209499be52e1f395a05afe03d9ac1921",
+ "evaluation": {
+  "dtS": 1.153,
+  "nDrives": 447,
+  "nDays": 155
+ },
+ "cellStatus": {
+  "5 C, 60 %": "not supported",
+  "5 C, 65 %": "not supported",
+  "5 C, 70 %": "not supported",
+  "10 C, 60 %": "not supported",
+  "10 C, 65 %": "not supported",
+  "10 C, 70 %": "supported",
+  "15 C, 60 %": "not supported",
+  "15 C, 65 %": "supported",
+  "15 C, 70 %": "supported",
+  "20 C, 60 %": "supported",
+  "20 C, 65 %": "supported",
+  "20 C, 70 %": "supported",
+  "25 C, 60 %": "supported",
+  "25 C, 65 %": "supported",
+  "25 C, 70 %": "not supported",
+  "30 C, 60 %": "supported",
+  "30 C, 65 %": "supported",
+  "30 C, 70 %": "not supported",
+  "35 C, 60 %": "supported",
+  "35 C, 65 %": "supported",
+  "35 C, 70 %": "not supported",
+  "40 C, 60 %": "supported",
+  "40 C, 65 %": "supported",
+  "40 C, 70 %": "not supported"
+ },
+ "cells": {
+  "10 C, 70 %": {
+   "R0mOhm": 195.37837789445234,
+   "nDrives": 10,
+   "nDays": 10,
+   "meanT": 9.694412622722,
+   "meanSoc": 70.64265793004999,
+   "meanDt": 0.9305499999999999,
+   "meanMonth": 6.567017082786,
+   "observedOverPredicted": 0.9597149798652755,
+   "ci95": [
+    190.76771823715168,
+    198.93833274328398
+   ],
+   "sensitivities": {
+    "noMonthTerm": 195.18955848038607,
+    "dtAtFastMedian": 196.69704220738387,
+    "dtAtSlowMedian": 194.52434109484588,
+    "fastDrivesFit": 198.9452519760561,
+    "slowDrivesFit": null,
+    "staticModel": 280.41694786221075,
+    "twoRcModel": 199.28787907402446
+   },
+   "dependsOnModelForm": [
+    "fastDrivesFit",
+    "staticModel",
+    "twoRcModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "fastDrivesFit",
+    "twoRcModel"
+   ]
+  },
+  "15 C, 65 %": {
+   "R0mOhm": 162.42106358153373,
+   "nDrives": 11,
+   "nDays": 10,
+   "meanT": 15.331566858972728,
+   "meanSoc": 65.40936970599093,
+   "meanDt": 1.148,
+   "meanMonth": 4.999402699796272,
+   "observedOverPredicted": 0.9770210434825042,
+   "ci95": [
+    160.4895306502112,
+    164.19317846346453
+   ],
+   "sensitivities": {
+    "noMonthTerm": 162.33968993911236,
+    "dtAtFastMedian": 163.51728959447067,
+    "dtAtSlowMedian": 161.71108959759172,
+    "fastDrivesFit": null,
+    "slowDrivesFit": null,
+    "staticModel": 230.06672792438286,
+    "twoRcModel": 164.55079805510272
+   },
+   "dependsOnModelForm": [
+    "staticModel",
+    "twoRcModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "twoRcModel"
+   ]
+  },
+  "15 C, 70 %": {
+   "R0mOhm": 159.12308681577073,
+   "nDrives": 15,
+   "nDays": 12,
+   "meanT": 15.204666279886668,
+   "meanSoc": 69.94766037187334,
+   "meanDt": 0.9460333333333335,
+   "meanMonth": 5.871660096363999,
+   "observedOverPredicted": 0.9845650569640172,
+   "ci95": [
+    157.12631535102147,
+    161.16252386543204
+   ],
+   "sensitivities": {
+    "noMonthTerm": 159.01095598428535,
+    "dtAtFastMedian": 160.1970538443066,
+    "dtAtSlowMedian": 158.42752892818783,
+    "fastDrivesFit": 160.99239153495634,
+    "slowDrivesFit": null,
+    "staticModel": 227.28219646813437,
+    "twoRcModel": 161.65934751661945
+   },
+   "dependsOnModelForm": [
+    "staticModel",
+    "twoRcModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "twoRcModel"
+   ]
+  },
+  "20 C, 60 %": {
+   "R0mOhm": 139.94383262330672,
+   "nDrives": 20,
+   "nDays": 19,
+   "meanT": 20.148437738940004,
+   "meanSoc": 60.66896690029999,
+   "meanDt": 1.219875,
+   "meanMonth": 3.6465177398159505,
+   "observedOverPredicted": 0.9963157334036377,
+   "ci95": [
+    138.76709157992727,
+    141.14537401982386
+   ],
+   "sensitivities": {
+    "noMonthTerm": 139.93961727192138,
+    "dtAtFastMedian": 140.88835340336414,
+    "dtAtSlowMedian": 139.33211097720505,
+    "fastDrivesFit": null,
+    "slowDrivesFit": 140.65511697004058,
+    "staticModel": 194.49524180280773,
+    "twoRcModel": 140.9594471862617
+   },
+   "dependsOnModelForm": [
+    "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": []
+  },
+  "20 C, 65 %": {
+   "R0mOhm": 137.10225839440884,
+   "nDrives": 28,
+   "nDays": 26,
+   "meanT": 20.472798268153575,
+   "meanSoc": 65.07334732241785,
+   "meanDt": 1.090017857142857,
+   "meanMonth": 5.192885301294643,
+   "observedOverPredicted": 1.0022159056736437,
+   "ci95": [
+    136.0788198234785,
+    138.2164380266119
+   ],
+   "sensitivities": {
+    "noMonthTerm": 137.07019109639256,
+    "dtAtFastMedian": 138.02760058076205,
+    "dtAtSlowMedian": 136.5029578206205,
+    "fastDrivesFit": 138.31716807883225,
+    "slowDrivesFit": 138.3775031803017,
+    "staticModel": 192.14123727648362,
+    "twoRcModel": 138.48253869181286
+   },
+   "dependsOnModelForm": [
+    "fastDrivesFit",
+    "slowDrivesFit",
+    "staticModel",
+    "twoRcModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "fastDrivesFit",
+    "slowDrivesFit",
+    "twoRcModel"
+   ]
+  },
+  "20 C, 70 %": {
+   "R0mOhm": 134.31838262886555,
+   "nDrives": 10,
+   "nDays": 10,
+   "meanT": 19.404959587049998,
+   "meanSoc": 70.44659911273,
+   "meanDt": 1.1256499999999998,
+   "meanMonth": 5.394218134035,
+   "observedOverPredicted": 1.0032387315571036,
+   "ci95": [
+    132.74993461514399,
+    136.02475545124688
+   ],
+   "sensitivities": {
+    "noMonthTerm": 134.25960177305262,
+    "dtAtFastMedian": 135.22493564487561,
+    "dtAtSlowMedian": 133.73125091621188,
+    "fastDrivesFit": null,
+    "slowDrivesFit": null,
+    "staticModel": 189.8157236132704,
+    "twoRcModel": 136.04915389025822
+   },
+   "dependsOnModelForm": [
+    "staticModel",
+    "twoRcModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "twoRcModel"
+   ]
+  },
+  "25 C, 60 %": {
+   "R0mOhm": 122.03964084408133,
+   "nDrives": 21,
+   "nDays": 20,
+   "meanT": 25.41456526197143,
+   "meanSoc": 60.364283878466665,
+   "meanDt": 1.3436666666666666,
+   "meanMonth": 3.383705650460572,
+   "observedOverPredicted": 1.0127729630263451,
+   "ci95": [
+    121.30128993784443,
+    122.8932443057835
+   ],
+   "sensitivities": {
+    "noMonthTerm": 122.06910021320518,
+    "dtAtFastMedian": 122.86332113500386,
+    "dtAtSlowMedian": 121.5061818942486,
+    "fastDrivesFit": null,
+    "slowDrivesFit": 121.95040089133464,
+    "staticModel": 166.93125386458794,
+    "twoRcModel": 122.66586003155894
+   },
+   "dependsOnModelForm": [
+    "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": []
+  },
+  "25 C, 65 %": {
+   "R0mOhm": 119.56161311091236,
+   "nDrives": 28,
+   "nDays": 27,
+   "meanT": 25.13667620599643,
+   "meanSoc": 64.70376464479286,
+   "meanDt": 1.0718928571428574,
+   "meanMonth": 4.315280645766429,
+   "observedOverPredicted": 1.0027302144085477,
+   "ci95": [
+    118.72923165729175,
+    120.65469141152074
+   ],
+   "sensitivities": {
+    "noMonthTerm": 119.56610443400123,
+    "dtAtFastMedian": 120.36856848696263,
+    "dtAtSlowMedian": 119.03898610112017,
+    "fastDrivesFit": 120.85966476863071,
+    "slowDrivesFit": 119.975670638233,
+    "staticModel": 164.91086033958538,
+    "twoRcModel": 120.51040243892548
+   },
+   "dependsOnModelForm": [
+    "fastDrivesFit",
+    "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "fastDrivesFit"
+   ]
+  },
+  "30 C, 60 %": {
+   "R0mOhm": 109.6288491982736,
+   "nDrives": 23,
+   "nDays": 22,
+   "meanT": 30.27598586411739,
+   "meanSoc": 60.03640515008262,
+   "meanDt": 1.1347608695652176,
+   "meanMonth": 3.1737416442890436,
+   "observedOverPredicted": 1.0122787386882026,
+   "ci95": [
+    109.0582610541484,
+    110.25990683267727
+   ],
+   "sensitivities": {
+    "noMonthTerm": 109.68546162016946,
+    "dtAtFastMedian": 110.36876552199091,
+    "dtAtSlowMedian": 109.14964022682635,
+    "fastDrivesFit": 111.34284317824908,
+    "slowDrivesFit": 109.0935765813568,
+    "staticModel": 146.88983593368167,
+    "twoRcModel": 110.04834111225382
+   },
+   "dependsOnModelForm": [
+    "dtAtFastMedian",
+    "fastDrivesFit",
+    "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "dtAtFastMedian",
+    "fastDrivesFit"
+   ]
+  },
+  "30 C, 65 %": {
+   "R0mOhm": 107.40282389379242,
+   "nDrives": 36,
+   "nDays": 28,
+   "meanT": 29.940590553572218,
+   "meanSoc": 64.54790962532778,
+   "meanDt": 1.1248888888888888,
+   "meanMonth": 3.7131333041313885,
+   "observedOverPredicted": 1.0134094353324425,
+   "ci95": [
+    106.7288755566628,
+    108.25545129477455
+   ],
+   "sensitivities": {
+    "noMonthTerm": 107.4363891931933,
+    "dtAtFastMedian": 108.12771613879478,
+    "dtAtSlowMedian": 106.93334531087316,
+    "fastDrivesFit": 109.17510274639069,
+    "slowDrivesFit": 107.32703555713968,
+    "staticModel": 145.1120066384567,
+    "twoRcModel": 108.11459579512893
+   },
+   "dependsOnModelForm": [
+    "fastDrivesFit",
+    "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "fastDrivesFit"
+   ]
+  },
+  "35 C, 60 %": {
+   "R0mOhm": 101.17565678722676,
+   "nDrives": 28,
+   "nDays": 23,
+   "meanT": 34.683839625735715,
+   "meanSoc": 60.41219767062143,
+   "meanDt": 1.2746428571428567,
+   "meanMonth": 2.781819035104714,
+   "observedOverPredicted": 0.9955835048172605,
+   "ci95": [
+    100.42275528115393,
+    101.92111742673075
+   ],
+   "sensitivities": {
+    "noMonthTerm": 101.25600526173956,
+    "dtAtFastMedian": 101.8585201080329,
+    "dtAtSlowMedian": 100.73339836000548,
+    "fastDrivesFit": null,
+    "slowDrivesFit": 100.41281012573926,
+    "staticModel": 132.2302249362223,
+    "twoRcModel": 101.50591355767446
+   },
+   "dependsOnModelForm": [
+    "slowDrivesFit",
+    "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "slowDrivesFit"
+   ]
+  },
+  "35 C, 65 %": {
+   "R0mOhm": 99.12127444304532,
+   "nDrives": 57,
+   "nDays": 38,
+   "meanT": 34.93905853231228,
+   "meanSoc": 64.70622203739298,
+   "meanDt": 1.211385964912281,
+   "meanMonth": 2.939922078520474,
+   "observedOverPredicted": 1.0012108790886212,
+   "ci95": [
+    98.43793014302427,
+    99.82854911907
+   ],
+   "sensitivities": {
+    "noMonthTerm": 99.17977668836174,
+    "dtAtFastMedian": 99.7902721523565,
+    "dtAtSlowMedian": 98.6879961196682,
+    "fastDrivesFit": 101.64855613887975,
+    "slowDrivesFit": 98.78683585665149,
+    "staticModel": 130.62982306967018,
+    "twoRcModel": 99.72227390423875
+   },
+   "dependsOnModelForm": [
+    "fastDrivesFit",
+    "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": [
+    "fastDrivesFit"
+   ]
+  },
+  "40 C, 60 %": {
+   "R0mOhm": 95.69983455696594,
+   "nDrives": 13,
+   "nDays": 10,
+   "meanT": 39.14713123713846,
+   "meanSoc": 60.41402610220769,
+   "meanDt": 1.101230769230769,
+   "meanMonth": 2.749418780956923,
+   "observedOverPredicted": 0.9815322749820758,
+   "ci95": [
+    94.22581304688367,
+    96.97703972783754
+   ],
+   "sensitivities": {
+    "noMonthTerm": 95.80261259048322,
+    "dtAtFastMedian": 96.3457399941167,
+    "dtAtSlowMedian": 95.28151201120271,
+    "fastDrivesFit": null,
+    "slowDrivesFit": null,
+    "staticModel": 121.53466618010268,
+    "twoRcModel": 96.02279635823744
+   },
+   "dependsOnModelForm": [
+    "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": []
+  },
+  "40 C, 65 %": {
+   "R0mOhm": 93.75663935865481,
+   "nDrives": 32,
+   "nDays": 20,
+   "meanT": 39.355424431975,
+   "meanSoc": 65.20710046253126,
+   "meanDt": 1.23490625,
+   "meanMonth": 2.1045499342975313,
+   "observedOverPredicted": 0.9878933438863463,
+   "ci95": [
+    92.54946374195806,
+    94.88515799954672
+   ],
+   "sensitivities": {
+    "noMonthTerm": 93.83820444352492,
+    "dtAtFastMedian": 94.3894296180223,
+    "dtAtSlowMedian": 93.34681089614716,
+    "fastDrivesFit": null,
+    "slowDrivesFit": 93.31705955373988,
+    "staticModel": 120.06371423474192,
+    "twoRcModel": 94.33550483781758
+   },
+   "dependsOnModelForm": [
+    "staticModel"
+   ],
+   "dependsOnModelFormExcludingStatic": []
+  }
+ },
+ "notes": [
+  "fast and slow refits are read at their own median dt (0.915 and 1.308 s), so they mix a refit with a dt change; the protocol did not say which dt",
+  "the static column keeps 446 of 447 drives (values outside the physical range are dropped); it is a different quantity including polarisation, +27 to +44 % against R0",
+  "the static model flags every cell where it exists; 10 of 14 cells are flagged by something else; the dtAt* entries are input settings, not model forms",
+  "some flags lie near the interval edge and can change with the bootstrap seed (audit)",
+  "intervals resample days only: they exclude model misfit, the dt choice and the model form; week clustering widens them up to about 1.3 times (audit)",
+  "observedOverPredicted is an in-sample check"
+ ]
+}
