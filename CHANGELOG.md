@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1016 (2027-01-01): Standing limitations on the Methods tab (general audit of 2026-12-31)
+
+**Why.** The audit asked the page to say what its intervals include, that the study is one car and one driver, how far the car moved outside the logs, what the cloud channels cannot tell, that capacity is not identifiable, and that post-freeze drives already feed displayed fits.
+
+**Change.** One section "What the figures do not cover" on the Methods tab. The only figure binds to `S.cloudMonthlyCoverage.totals.cloudOutsideKm`. No computed value changed.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged).
+
 ## M1015 (2027-01-01): Checks for stale model scores and fixed direction words (general audit of 2026-12-31)
 
 **Why.** The audit found two sets of engine-start scores on the page (F10) and direction words typed as fixed text (F2, F12).
