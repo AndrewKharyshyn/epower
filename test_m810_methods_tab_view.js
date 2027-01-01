@@ -1,5 +1,6 @@
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
+// M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1009: pins re-pinned (turnover per km on paired drives, analyses/M1009_spec.md); old pins reproduced from the origin/main build.
 // M1008: pins re-pinned for the two added Methods tables (coverage ranges, decimation brackets); old pins reproduced from the origin/main build.
 // M1007: charts pins re-pinned (turnover scenario views on the rated basis, analyses/M1007_spec.md); old pins reproduced from the origin/main build.
@@ -65,11 +66,11 @@ const PIN_COMBINED = {
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "0a73adc2386402851133727422f21495eb1d4b5682c17e37b5cb56dbee42b967",
+ "charts": "a804dbd604e0145998b8f53502b8035521672723d03324013df993b923da0e66",
  "fuel": "de0d670d3eac1a88fe82136330ed5ed9b88f81e83cda9b80d0f05b882b5f588f",
- "highway vs city": "0538dd4c80fcea40d45cd813638301d34dccd6be44ddfc41810510203d70464a",
+ "highway vs city": "1542e5384ced990e9c943f8ed6ed4a376978beb4b59ed9313b09c7d7611d0510",
  "thermal": "4ad2722e567d3e89e112f03aab7ffac75fadb4e9d2a924b745091b7c8722251c",
- "records": "ccdc5f63c10b88267a18501bb0b0774e628b4863c0e26701d8ccee6e23ddb69f",
+ "records": "409296bd522743d98e772d088ed2a534699a9ffe34ecbe4ea3d4fe96dc14753b",
  "health": "770f134f60c8ffac16428c2443c5f8840d6add7ab57e6bbbe8b5a1dfc0883fd8",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };

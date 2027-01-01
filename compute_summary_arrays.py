@@ -1710,7 +1710,7 @@ def _records(dm, hs_load=None):
         # ---- thermal ----
         ('Battery temp max', f"{tbatt:.0f}\u00b0C" if tbatt is not None else None, tbatt_i,
          'Hottest single pack probe in the dataset (row-wise max over sensors '
-         '1-4, M32). Sets the observed thermal ceiling of the buffer; the pack '
+         '1-4, M32). This is an observed maximum, not a limit; the pack '
          'reached without runaway in these logs; a finite maximum is a sampled extremum, not a test of asymptotic thermal equilibrium.',
          ('class', 'trip', 'vmax', 'pack')),
         ('Battery temp (pack mean)', f"{tpm:.0f}\u00b0C" if tpm is not None else None, tpm_i,

@@ -11363,7 +11363,7 @@
    "metric": "Battery temp max",
    "value": "51°C",
    "drive": "Jul20 D3",
-   "note": "Hottest single pack probe in the dataset (row-wise max over sensors 1-4, M32). Sets the observed thermal ceiling of the buffer; the pack reached without runaway in these logs; a finite maximum is a sampled extremum, not a test of asymptotic thermal equilibrium. Set on: mixed-highway · 43.3 km / 44 min · peak 123 km/h · pack mean 46°C.",
+   "note": "Hottest single pack probe in the dataset (row-wise max over sensors 1-4, M32). This is an observed maximum, not a limit; the pack reached without runaway in these logs; a finite maximum is a sampled extremum, not a test of asymptotic thermal equilibrium. Set on: mixed-highway · 43.3 km / 44 min · peak 123 km/h · pack mean 46°C.",
    "sensor": 1,
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",

@@ -12,11 +12,11 @@ analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27a
 
 **Wording.** Highway SoC band described as higher at both ends; design intent and control strategy stated as not identified or as a hypothesis; observed temperatures are no longer called ceilings; cold-season statements match the logged period; the warm-up, debt-recovery, low-speed SoC and month-comparison captions match what the charts show; "absolute load" added; untraceable worked figure removed. The replaced wordings are rules in `language_gate.py` (M1012-*).
 
-**Checks.** Unchanged-code build A equals the published value at every spliced leaf (`tools/m1012_splice.py`). Blind audit (claim and data only): energy count, standard count and peak currents reproduced; start counts reproduced within 0.3 % (10,283 and 7,475 against 10,257 and 7,460), not exactly; the older-rule per-km figure was not reproducible from the stated definition. Rendered-text guards re-pinned; semantic gate passes.
+**Checks.** Unchanged-code build A equals the published value at every spliced leaf (`tools/m1012_splice.py`). Blind audit (claim and data only): energy count, standard count and peak currents reproduced; start counts reproduced within 0.3 % (10,283 and 7,475 against 10,257 and 7,460), not exactly (the supported share agrees, 72.7 %, so the gap is most likely in the onset count; the trigger definition is an open item); the older-rule per-km figure (sidecar `ah_throughput.csv`: sum of Ah / 10 over the drives with a cycle count, divided by their km) was reproduced in a second pass from that formula. Rendered-text guards re-pinned; semantic gate passes.
 
 **Not done here** (kept in `docs/audit_1231_plan.md`): resistance and spread-slope tables, cooling-time-constant table, debt-recovery incidence estimate, precision and interval disclosures, retired payload keys, new gates, documentation refresh.
 
-**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged). Estimated, point figures are not article figures.
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged). The changed figures are dashboard figures; none is approved for the article.
 
 ## M1011 (2026-12-31): Small cleanups from the open list
 
