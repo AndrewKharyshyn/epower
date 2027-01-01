@@ -4,6 +4,12 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1034 — one common cut-off in the annual model (2027-01-02)
+
+Audit items M998-02, M998-05 and N05; owner decision: amend M852. Protocol `analyses/M852_spec.md` section 28 (frozen before code), code committed before the run, blind audit reproduced exactly (`analyses/M852_audit_s28.json`), Director accepted.
+
+One common cut-off (cloud export end) and full-month km weights move the all-year composition point from 43.3/7.3/49.4 to 46.4/7.5/46.1 % urban/mixed/highway (48.4 % urban without the crossing drive, 43.3 % with no cut-off); the headline stays a range (7 of 12 months), and the S1 method disagreement remains (11.6 pp). The cold season moves from 54 to 61 % urban; 6 later drives (573.3 km) are listed as not used. This is a consistency change, not new driving evidence. The M1028 drive-average row no longer equals this model (its M852 check is informational only). `analyses/M852_spec.sha256` records an earlier revision and was already out of date.
+
 ## M1033 — two audited results shown: buffering by time scale, and temperature hours (2027-01-01)
 
 Owner request (2027-01-01, in chat): show both on the dashboard. Display only, spec `analyses/M1033_spec.md`, Director wording review applied; no estimator or rule changed. Battery tab: battery power against model-derived traction demand by time scale (`S.bufferTimescale`, from M1023; verdict stays not established). Thermal tab: held-reading hours of logged driving by probe-mean pack temperature, with a per-year range only (`S.temperatureHours`, from M1028). Both are rebuilt at each ingestion by the new stage `m1033_cards` (`tools/m1033_cards.py`); a refreshed value is labelled not blind-audited. `tools/m1028_temp_hours.py` now also writes the drive count with readings, the unsupported-month count and the hold; no value changed.

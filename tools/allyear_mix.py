@@ -255,6 +255,11 @@ def in_window(d, span=None):
     return split_window(d, span or export_span())[0]
 
 
+def crossing_files(m, end):
+    """Files whose time span contains the window end (start at or before it, end after it)."""
+    return {f for f, secs in zip(m["file"], m["duration_s"]) if drive_start(f) <= end < drive_start(f) + datetime.timedelta(seconds=float(secs or 0.0))}
+
+
 def tail_block(tail_sc):
     t = eligible(tail_sc)
     return {"drives": int(len(t)), "days": int(t["date"].nunique()), "km": round(float(t["distance_km"].sum()), 1),
@@ -400,8 +405,11 @@ def main(argv):
         res["kmWeights"] = km_weight_source(eligible(inside)["date"].max())
         res["window"] = {"startKyiv": span[0], "endKyiv": span[1], "rule": "common cut-off: drives starting inside the cloud export span"}
         res["tail"] = tail_block(tail)
-        crossing = inside[inside["file"].map(drive_start) == inside["file"].map(drive_start).max()]
-        variants = {"lastDriveBeforeCutoffExcluded": inside.drop(crossing.index), "noCutoff": sc}
+        m = pd.read_csv(MASTER_CSV, usecols=["file", "duration_s"], encoding="utf-8")
+        end = datetime.datetime.fromisoformat(span[1])
+        crossing = crossing_files(m, end)
+        res["crossingDrives"] = {"n": len(crossing), "km": round(float(inside.loc[inside["file"].isin(crossing), "distance_km"].sum()), 1)}
+        variants = {"crossingDriveExcluded": inside[~inside["file"].isin(crossing)], "noCutoff": sc}
         res["cutoffSensitivities"] = {k: {"allYearExactPct": build(v)["allYear"]["exactPct"]} for k, v in variants.items()}
         res["cutoffSensitivities"]["dayWeightedPerYearMix"] = per_year_mix(inside, month_seasons(kyiv_monthly_means()))
         res["beforeAmendment"] = before

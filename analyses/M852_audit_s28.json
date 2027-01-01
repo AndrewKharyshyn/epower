@@ -1,0 +1,63 @@
+{
+ "claim": "M852 all-year mix and exposure follow spec s14-19, 25, 27, 28",
+ "reproduced": {
+  "n_drives": 937,
+  "n_days": 176,
+  "estimate": 46.419,
+  "ci95": [
+   38.52,
+   61.32
+  ],
+  "quantity": "all-year city share pct (7 of 12 months; range only)"
+ },
+ "agrees": true,
+ "abs_diff": 0.0,
+ "checked": {
+  "tail": "6 drives, 2 days, 573.3 km (26.0/0/547.3), last 2026-12-28, no supported month",
+  "dec_km_vs_cloud_obdKm": [
+   953.6,
+   953.6
+  ],
+  "allYear": [
+   46.419,
+   7.468,
+   46.113
+  ],
+  "S1_S1b": [
+   34.792,
+   7.847,
+   57.361
+  ],
+  "S1a": [
+   42.6,
+   6.972,
+   50.428
+  ],
+  "flag_5pp": "true (S1 -11.6/+11.2 pp; S1a below 5)",
+  "sensitivity_city": {
+   "crossing_excluded": 48.362,
+   "no_cutoff": 43.297
+  },
+  "exposure_points_brackets_stress_S2": "match",
+  "exposure_annual_km_kWh_fce_h": [
+   18809.65,
+   3589.46,
+   854.64,
+   498.33
+  ],
+  "beforeAmendment_sha": "matches HEAD blob",
+  "ci_note": "independent RNG: mix ends within 0.4 pp, annual km ends within 240 km"
+ },
+ "method_concerns": [
+  "M852_spec.sha256 holds 26c8ea67..., spec file and payload hash is 00276850...; amendments not re-pinned in that file",
+  "Key lastDriveBeforeCutoffExcluded: spec s28.5 says crossing drive; same drive here, code not read so behaviour with no crossing drive unverified",
+  "Bracket keeps observed months at own value and gives unobserved months min/max (reproduced); s21 wording can be read as raw month min/max",
+  "Not checked: stage 0, F1' TOST, logged-ambient fields, language gate"
+ ],
+ "language_concerns": [],
+ "verdict": "accept",
+ "audit_files": [
+  "audit/tmp/m1034_blind/repro.py",
+  "audit/tmp/m1034_blind/out.txt"
+ ]
+}
