@@ -78,7 +78,7 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | F1 | Peak charge table `idxmin()`; test against Records | done (M1012) |
 | D1 | Resistance wording bound to the interval | done (M1014) |
 | F2 | "Both ends moved" (floor +5.5, ceiling +6) | done (M1012) |
-| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | partly (M1022): the registered evaluation was run once; the dashboard paragraph still to be updated |
+| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | done (M1022, M1024): evaluation run once and shown on the dashboard |
 | F4 | Cloud cutoff stated on the bar | done (M1012) |
 | F5 | Logged km and odometer both labelled | partly (M1012): logged km and odometer labelled in the Health row; other mentions not swept |
 | F6 | Per-block "as of date, N drives" | partly (M1012): sentence limited to the stamped blocks; per-block date tags not built |

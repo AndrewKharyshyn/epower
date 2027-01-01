@@ -1204,4 +1204,5 @@ RULES.append(Rule('M1019-hotter-only', "phrase", 'M1019: the turnover-per-km dif
 RULES.append(Rule('M1019-hotter-therefore', "phrase", 'M1019: the turnover-per-km difference carries its day-resampled interval', phrase='selected mix therefore runs'))
 RULES.append(Rule('M1019-pairing-no-interval', "phrase", 'M1019: the turnover-per-km difference carries its day-resampled interval', phrase='counting them as zero (estimated; point estimate'))
 RULES.append(Rule('M1019-superseded-blend', "phrase", 'M1019: no typed inflation figure without an interval', phrase='for the superseded city-dominant blend'))
+RULES.append(Rule('M1024-look-pending', "phrase", 'M1024: the one-time held-out look has been run (M1022)', phrase='the evaluation has not been run'))
 RULES.append(Rule('M1021-reframing-prefix', "phrase", 'M1021: no milestone code and date in reader text', phrase='(2026-07-17) reframing'))

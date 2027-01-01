@@ -68,6 +68,31 @@ def build(R, art, dm):
     return roe, pp
 
 
+def look(frozen=None):
+    """M1024: the one-time held-out look (M1022), read from its result file; None before it exists."""
+    p = os.path.join(ROOT, "analyses", "M1022_result.json")
+    if not os.path.exists(p):
+        return None
+    if frozen:
+        return frozen
+    with open(p, encoding="utf-8") as fh:
+        R = json.load(fh)
+    import m428_oot as O
+    dm = pd.read_csv(os.path.join(ROOT, "drive_master.csv"), low_memory=False)
+    with open(os.path.join(ROOT, "analyses", "M495_frozen_fit.json"), encoding="utf-8") as fh:
+        last = json.load(fh)["lastTrainingDate"]
+    out = {"result": "analyses/M1022_result.json", "resultSha256": sha(p), "OEband": list(O.OE_BAND),
+           "lastDriveDate": str(dm.loc[dm["date"].astype(str) > last, "date"].max())}
+    for side in ("start", "stop"):
+        b = R[side]["primary"]
+        out[side] = {"drives": b["nDrives"], "days": b["nDays"], "wording": b["wording"], "states": {k: b["states"][k] for k in ("D1", "D2", "D3")},
+                     "outsideRangeShare": r4(R[side]["support"]["laterUnionOutsideP1P99"], 3),
+                     **{k: {"point": r4(b["point"][k], 3), "ci95": [r4(v, 3) for v in b["ci95Percentile"][k]]} for k in ("skillVsB0", "skillVsB1", "OE")}}
+    pd_ = R["start"]["perDrive"]
+    out["start"]["perDrive"] = {"nDrives": pd_["nDrivesEligible"], "medianSkill": r4(pd_["medianSkillVsB0"], 3)}
+    return out
+
+
 def held_out(dm, last):
     d = dm[pd.to_datetime(dm["date"]) > pd.Timestamp(last)]
     nd, ndays = int(len(d)), int(d["date"].nunique())
@@ -101,7 +126,9 @@ def main(argv=None):
         if not pp:
             print(json.dumps({"monitor": "skipped: prospectiveProtocol not present"})); return 0
         pp["heldOut"] = held_out(dm, pp["lastTrainingDate"])
-        allowed = ("/socHysteresisV2/prospectiveProtocol/heldOut",)
+        if look(pp.get("look")):
+            pp["look"] = look(pp.get("look"))
+        allowed = ("/socHysteresisV2/prospectiveProtocol/heldOut", "/socHysteresisV2/prospectiveProtocol/look")
     else:
         R = json.load(open("analyses/M495_result.json", encoding="utf-8"))
         art = json.load(open("analyses/M495_frozen_fit.json", encoding="utf-8"))
@@ -109,6 +136,9 @@ def main(argv=None):
         if stops:
             raise SystemExit("M495 STOP: the frozen fit is not valid: %r" % stops)
         roe, pp = build(R, art, dm)
+        prior = (V.get("prospectiveProtocol") or {}).get("look")
+        if look(prior):
+            pp["look"] = look(prior)
         V["rollingOriginEvaluation"], V["prospectiveProtocol"] = roe, pp
         allowed = tuple("/socHysteresisV2/" + k for k in LEAVES)
     d = diff(A, N)

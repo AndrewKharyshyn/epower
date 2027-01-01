@@ -60914,6 +60914,83 @@
     "days": 57,
     "driveAndDayThresholdMet": true,
     "note": "flag-only monitor: counts of drives and days after the last training date; no event count and no hazard value is read"
+   },
+   "look": {
+    "result": "analyses/M1022_result.json",
+    "resultSha256": "6db0bb2eb0e3c7a992d12ceb78e5e06b705e9b9c1590c85bcee49316918c2bd6",
+    "OEband": [
+     0.8,
+     1.25
+    ],
+    "lastDriveDate": "2026-12-28",
+    "start": {
+     "drives": 341,
+     "days": 57,
+     "wording": "not established: D2 indeterminate; D3 MATERIAL [extrapolation]",
+     "states": {
+      "D1": "PASS",
+      "D2": "indeterminate",
+      "D3": "MATERIAL"
+     },
+     "outsideRangeShare": 0.409,
+     "skillVsB0": {
+      "point": 0.046,
+      "ci95": [
+       0.013,
+       0.07
+      ]
+     },
+     "skillVsB1": {
+      "point": 0.025,
+      "ci95": [
+       -0.005,
+       0.047
+      ]
+     },
+     "OE": {
+      "point": 1.294,
+      "ci95": [
+       1.193,
+       1.395
+      ]
+     },
+     "perDrive": {
+      "nDrives": 131,
+      "medianSkill": -0.047
+     }
+    },
+    "stop": {
+     "drives": 297,
+     "days": 57,
+     "wording": "not established: D2 indeterminate; D3 MATERIAL [extrapolation]",
+     "states": {
+      "D1": "PASS",
+      "D2": "indeterminate",
+      "D3": "MATERIAL"
+     },
+     "outsideRangeShare": 0.477,
+     "skillVsB0": {
+      "point": 0.152,
+      "ci95": [
+       0.118,
+       0.179
+      ]
+     },
+     "skillVsB1": {
+      "point": 0.189,
+      "ci95": [
+       0.165,
+       0.22
+      ]
+     },
+     "OE": {
+      "point": 0.897,
+      "ci95": [
+       0.768,
+       1.006
+      ]
+     }
+    }
    }
   },
   "decimationBracket": {

@@ -1,3 +1,4 @@
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1021: pins re-pinned (bracketed milestone codes removed, analyses/M1021_spec.md); old pins reproduced from the origin/main build.
 // M1019: pins re-pinned (turnover-per-km difference with its interval, analyses/M1019_spec.md); old pins reproduced from the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
@@ -76,7 +77,7 @@ const PIN_COMBINED = {
 const PIN_OTHER = {
  "charts": "e74c36375a54221d73d69735ca8efefe93253c81b93040e6138c1dd1b3ba7d55",
  "fuel": "2e4fa65a8103bb32d58b42a1d503a13cbba44b22d1d148c9004d7762fb949b60",
- "highway vs city": "886cb7cd8d956b75851d69c817ec22c0081dd5578bc313be2f61fa050f3b97b9",
+ "highway vs city": "9e665055be8a691bd7f947efa46fb7674ce1df01a27c79d4133beddf62721de3",
  "thermal": "a4fa3d1e67076871d6f959bfefebecce9d4bd036fe4cb47d8bd1988bbc013cae",
  "records": "fa0ee4f6209605d63581cf9de65fafe850b0268124eaceb38659ad2eaa9edfee",
  "health": "6a36ef0fb116c4a6907b2e7c971899a489f2d0dc35c081abc908636f18c24d34",
