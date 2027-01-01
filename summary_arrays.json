@@ -116739,6 +116739,48 @@
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    }
+  },
+  "bufferTimescale": {
+   "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2027-01-01T21:22:21.338090+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
+   },
+   "computationStatus": "computed",
+   "computationStatusNote": "M1033: copied by tools/m1033_cards.py from the result of the frozen tool (analyses/M1023_result.json, M1028_result.json)",
+   "computedAt": "2027-01-01T21:22:21.338090+00:00",
+   "includedInReleaseAt": "2027-01-01T21:22:21.338090+00:00",
+   "inputBasis": {
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   }
+  },
+  "temperatureHours": {
+   "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2027-01-01T21:22:21.338090+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
+   },
+   "computationStatus": "computed",
+   "computationStatusNote": "M1033: copied by tools/m1033_cards.py from the result of the frozen tool (analyses/M1023_result.json, M1028_result.json)",
+   "computedAt": "2027-01-01T21:22:21.338090+00:00",
+   "includedInReleaseAt": "2027-01-01T21:22:21.338090+00:00",
+   "inputBasis": {
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   }
   }
  },
  "allYearModel": {
@@ -805793,5 +805835,226 @@
    "includesZero": true,
    "showLoo": false
   }
+ },
+ "bufferTimescale": {
+  "verdict": "not established",
+  "lowSupport": [
+   "cadence_fast"
+  ],
+  "supportOnly": true,
+  "bands": [
+   {
+    "band": "5-15 s",
+    "rel": 1.083231,
+    "ci95": [
+     1.051336,
+     1.119312
+    ],
+    "alignmentLimited": true,
+    "reference": false
+   },
+   {
+    "band": "15-30 s",
+    "rel": 1.0,
+    "ci95": null,
+    "alignmentLimited": false,
+    "reference": true
+   },
+   {
+    "band": "30-60 s",
+    "rel": 0.861464,
+    "ci95": [
+     0.80614,
+     0.914395
+    ],
+    "alignmentLimited": false,
+    "reference": false
+   },
+   {
+    "band": "60-300 s",
+    "rel": 0.562675,
+    "ci95": [
+     0.514665,
+     0.602868
+    ],
+    "alignmentLimited": false,
+    "reference": false
+   },
+   {
+    "band": "300-600 s",
+    "rel": 0.213711,
+    "ci95": [
+     0.156049,
+     0.273325
+    ],
+    "alignmentLimited": false,
+    "reference": false
+   },
+   {
+    "band": "600-1800 s",
+    "rel": 0.022732,
+    "ci95": [
+     -0.015853,
+     0.059525
+    ],
+    "alignmentLimited": false,
+    "reference": false
+   }
+  ],
+  "nDrives": 64,
+  "nDays": 34,
+  "nSegments": 85,
+  "eligibleDrives": 935,
+  "segmentMinutes": 30,
+  "trimMinutes": 5,
+  "swing": [
+   {
+    "tauS": 5,
+    "medianWh": 22.1,
+    "medianCi95": [
+     20.0,
+     23.1
+    ],
+    "p95Wh": 27.7,
+    "p95Ci95": [
+     26.6,
+     28.7
+    ]
+   },
+   {
+    "tauS": 15,
+    "medianWh": 53.1,
+    "medianCi95": [
+     51.1,
+     57.2
+    ],
+    "p95Wh": 71.9,
+    "p95Ci95": [
+     66.7,
+     75.2
+    ]
+   },
+   {
+    "tauS": 30,
+    "medianWh": 85.8,
+    "medianCi95": [
+     82.7,
+     92.5
+    ],
+    "p95Wh": 116.7,
+    "p95Ci95": [
+     109.2,
+     123.8
+    ]
+   },
+   {
+    "tauS": 60,
+    "medianWh": 135.0,
+    "medianCi95": [
+     129.6,
+     143.7
+    ],
+    "p95Wh": 176.1,
+    "p95Ci95": [
+     160.6,
+     178.8
+    ]
+   },
+   {
+    "tauS": 300,
+    "medianWh": 284.8,
+    "medianCi95": [
+     269.2,
+     301.1
+    ],
+    "p95Wh": 370.7,
+    "p95Ci95": [
+     342.1,
+     399.8
+    ]
+   },
+   {
+    "tauS": 600,
+    "medianWh": 320.3,
+    "medianCi95": [
+     298.7,
+     341.0
+    ],
+    "p95Wh": 426.4,
+    "p95Ci95": [
+     399.4,
+     460.8
+    ]
+   }
+  ],
+  "swingDrives": 64,
+  "swingDays": 34,
+  "window": [
+   "2026-05-11",
+   "2026-12-28"
+  ],
+  "masterDrives": 948,
+  "audited": true
+ },
+ "temperatureHours": {
+  "rows": [
+   {
+    "band": "lt10",
+    "timeH": 19.49,
+    "matchedH": 20.04,
+    "annualRangeH": [
+     20.72,
+     82.38
+    ]
+   },
+   {
+    "band": "10to25",
+    "timeH": 85.6,
+    "matchedH": 80.34,
+    "annualRangeH": [
+     103.49,
+     212.9
+    ]
+   },
+   {
+    "band": "25to35",
+    "timeH": 95.82,
+    "matchedH": 109.3,
+    "annualRangeH": [
+     113.34,
+     198.64
+    ]
+   },
+   {
+    "band": "ge35",
+    "timeH": 105.86,
+    "matchedH": 97.1,
+    "annualRangeH": [
+     111.31,
+     275.08
+    ]
+   },
+   {
+    "band": "unknown",
+    "timeH": 5.74,
+    "matchedH": 5.74,
+    "annualRangeH": [
+     4.71,
+     19.51
+    ]
+   }
+  ],
+  "nDrives": 943,
+  "nDays": 177,
+  "window": [
+   "2026-05-12",
+   "2026-12-28"
+  ],
+  "drivesWithReadings": 938,
+  "twoBandDrivesShare": 0.2548,
+  "unsupportedMonths": 5,
+  "holdS": 60,
+  "shortHoldUnknownH": 23.81,
+  "audited": true
  }
 }

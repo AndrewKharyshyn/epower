@@ -6976,6 +6976,49 @@ function BufferPowerView(){
     </div>
   );
 }
+function BufferTimescaleCard(){
+  const B = S.bufferTimescale;
+  if(!B) return null;
+  const f2 = x => x==null ? "n/a" : Number(x).toFixed(2), f0 = x => x==null ? "n/a" : Math.round(Number(x));
+  const ci = (c,f) => c ? f(c[0]) + " to " + f(c[1]) : "";
+  const group = {cadence_fast:"fast-polled", cadence_slow:"slow-polled"};
+  const td = {padding:"2px 8px"}, th = {padding:"2px 8px",textAlign:"left",color:"#64748b"};
+  return (
+    <div data-buffer-timescale="1" style={{fontSize:11,color:"#334155",lineHeight:1.6}}>
+      <p style={{margin:"0 0 6px"}}><strong>Buffering by time scale: {B.verdict} under the rule fixed before the result.</strong>{B.lowSupport.length ? <> The {B.lowSupport.map(k => group[k] || k).join(", ")} drives have too few long segments.{B.supportOnly ? " This is not evidence against buffering." : ""}</> : null}</p>
+      <p style={{margin:"0 0 6px"}}>Slope of battery power on model-derived traction demand, relative to the 15-30 s band. These are ratios, not shares of demand (the drivetrain scale constant is unknown). Long drives only: {B.nDrives} of {B.eligibleDrives} drives, {B.nDays} days, {B.nSegments} segments of {B.segmentMinutes} min or more.</p>
+      <table style={{fontSize:11,borderCollapse:"collapse"}} data-bt-bands="1">
+        <thead><tr><th style={th}>Time scale</th><th style={th}>Slope relative to 15-30 s</th><th style={th}>95 % day interval</th></tr></thead>
+        <tbody>{B.bands.map(x => <tr key={x.band}><td style={td}>{x.band}{x.alignmentLimited ? " (alignment-limited)" : ""}</td><td style={td}>{f2(x.rel)}</td><td style={td}>{x.reference ? "reference" : ci(x.ci95,f2)}</td></tr>)}</tbody>
+      </table>
+      <p style={{margin:"8px 0 4px"}}>Observed battery energy swing faster than a given time: the largest value over each drive's segments of {B.segmentMinutes} min or more, excluding the first and last {B.trimMinutes} min of each segment ({B.swingDrives} drives, {B.swingDays} days). It is not a required capacity.</p>
+      <table style={{fontSize:11,borderCollapse:"collapse"}} data-bt-swing="1">
+        <thead><tr><th style={th}>Faster than</th><th style={th}>Median drive, Wh (95 % interval)</th><th style={th}>95th percentile drive, Wh (95 % interval)</th></tr></thead>
+        <tbody>{B.swing.map(x => <tr key={x.tauS}><td style={td}>{x.tauS} s</td><td style={td}>{f0(x.medianWh)} ({ci(x.medianCi95,f0)})</td><td style={td}>{f0(x.p95Wh)} ({ci(x.p95Ci95,f0)})</td></tr>)}</tbody>
+      </table>
+      <p style={{margin:"6px 0 0",color:"#64748b"}}>A small store would give this shape anyway: it describes the buffering and does not independently test it. Auxiliary load is in battery power and not in demand. The engine-off control has no 600-1800 s data, so it does not check the longest band. Computed on {B.masterDrives} drives, {B.window[0]} to {B.window[1]}{B.audited ? "." : "; refreshed by the frozen rule, not blind-audited."}</p>
+    </div>
+  );
+}
+function TemperatureHoursCard(){
+  const T = S.temperatureHours;
+  if(!T) return null;
+  const f1 = x => x==null ? "n/a" : Number(x).toFixed(1);
+  const name = {lt10:"below 10 \u00b0C", "10to25":"10 to below 25 \u00b0C", "25to35":"25 to below 35 \u00b0C", ge35:"35 \u00b0C or more", unknown:"unknown"};
+  const td = {padding:"2px 8px"}, th = {padding:"2px 8px",textAlign:"left",color:"#64748b"};
+  const unknownRow = T.rows.find(x => x.band==="unknown") || {};
+  return (
+    <div data-temperature-hours="1" style={{fontSize:11,color:"#334155",lineHeight:1.6}}>
+      <p style={{margin:"0 0 6px"}}>Held-reading hours of logged driving by probe-mean pack temperature, {T.window[0]} to {T.window[1]} ({T.nDrives} drives, {T.nDays} days).</p>
+      <table style={{fontSize:11,borderCollapse:"collapse"}} data-th-table="1">
+        <thead><tr><th style={th}>Pack temperature</th><th style={th}>Held-reading hours, second by second</th><th style={th}>Same seconds, placed by the drive average</th><th style={th}>Per year, range (not a confidence interval), h</th></tr></thead>
+        <tbody>{T.rows.map(x => <tr key={x.band}><td style={td}>{name[x.band]}</td><td style={td}>{f1(x.timeH)}</td><td style={td}>{f1(x.matchedH)}</td><td style={td}>{f1(x.annualRangeH[0])} to {f1(x.annualRangeH[1])}</td></tr>)}</tbody>
+      </table>
+      <p style={{margin:"6px 0 0"}}>Of {T.drivesWithReadings} drives with readings, {f1(100*T.twoBandDrivesShare)} % spent at least 60 s in two or more bands. Only a range is given per year because {T.unsupportedMonths} of 12 calendar months are not supported by the data.</p>
+      <p style={{margin:"4px 0 0",color:"#64748b"}}>Each reading is held until the next one, up to {T.holdS} s. These are not measured or parked hours. Unknown time ({f1(unknownRow.timeH)} h) is not redistributed; a 10 s hold raises it to {f1(T.shortHoldUnknownH)} h.{T.audited ? "" : " Refreshed by the frozen rule, not blind-audited."}</p>
+    </div>
+  );
+}
 function ParkedTimeBudgetView(){
   const B=S.parkedTimeBudget;
   if(!B||!B.B1||!B.B3||!B.B4||!B.accounting||!B.flags) return null;
@@ -14814,6 +14857,7 @@ const socBandWords = (ceilDeltaMed == null || floorDeltaMed == null) ? "Highway 
           <div style={{fontSize:11,color:"#64748b",marginBottom:6}}><strong>How hard the battery is worked.</strong> Each bar shows the gross energy taken out of the battery per 100 km (kWh/100 km). It does not show the net change in SoC between the start and end of a trip. <span style={{color:"#fbbf24"}}>Why gross: the e-POWER controller steers SoC back toward a target band during every trip. A net figure (discharge minus charge) therefore mostly shows where the battery ended up. On longer drives it drifts toward zero, however hard the battery worked. Each bar covers the 10th to 90th percentile of its drive class, with the median marked. The full minimum-to-maximum range is not used, so a few trips with near-zero or negative net energy do not stretch the low end.</span></div>
           <BatteryDrawSpectrum/>
         </Section>
+        {S.bufferTimescale && <Section title="Battery power against traction demand, by time scale"><BufferTimescaleCard/></Section>}
       <CohortObservedNote/>
         <CohortSupportBlock/>
         <SummaryLead go={setTab}/>
@@ -15375,6 +15419,7 @@ const socBandWords = (ceilDeltaMed == null || floorDeltaMed == null) ? "Highway 
             ))}
           </div>
         </Section>
+        {S.temperatureHours && <Section title="Logged driving hours by pack temperature, second by second" accent="#ef4444"><TemperatureHoursCard/></Section>}
         <Section title="Battery Temperature — Observed Range">
           {/* M51 (2026-07-22): the seven hand-typed RangeBar rows that lived
               here (literal lo/hi pairs keyed to hand-named May/June sessions)
