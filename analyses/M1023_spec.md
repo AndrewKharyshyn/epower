@@ -39,3 +39,6 @@ Battery = fast demand component only: share 1 short, 0 long; battery 0: 0; plant
 
 ## Language
 "moves with", not "follows" or "carries"; "consistent with", never "confirms"; no "required capacity". Blind audit before the payload is accepted; Rev 1 sha256 recorded in the CHANGELOG; article use needs the owner's sign-off.
+
+## Rev 2 amendment (2027-01-01, before any result): the scale constant is unknown
+No source for the front reduction ratio was found (web search of Nissan and catalogue pages; none in the repo). K = reduction ratio / rolling radius is therefore **not** given a value: P_t is computed with K = 1 m^-1 (arbitrary units). Consequences: no share levels are published, only the sign of the primary contrast, the scale-free ratio share(600-1800 s) / share(15-30 s) with its interval, r2 per band and the band shares relative to the 15-30 s share; buffer quantity (a) is dropped (it needs K); quantity (b) is unchanged. The engine-off control is reported relative too (no 0.8-1.2 test of a level). If the owner supplies the ratio from service data, levels can be added in a later revision. Units of the torque register do not enter for the same reason.
