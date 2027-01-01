@@ -164,7 +164,7 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | M852 amend | One cutoff with shown tail (M998-02, -05), consistent month normalisation (N05) (decision 5); report on the equal-month headline too (class clipping moves 43.3 % to 46.4-48.4 % urban) | todo |
 | Starts | Start rates per supported off-hour | todo |
 | Neg. control | For each trend a quantity that cannot age, through the same model | todo |
-| D3 | Matched-condition comparisons | todo |
+| D3 | Matched-condition comparisons | partly: closed, not computed (not identifiable by matching; Director decision); the limits sentence on the dashboard waits for M1029 |
 | Capacity | State non-identifiability with its number | partly (M1016): non-identifiability stated; no number attached |
 | D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |
 | Emulator prereq | Cloud clock lag per channel and journey (+16 s on speed); cloud conflict log (27 long pauses, 26 negative odometer steps) | todo |

@@ -5,8 +5,8 @@ Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the s
 | Status | Rows |
 |---|---|
 | done | 85 |
-| partly | 17 |
-| not started | 30 |
+| partly | 18 |
+| not started | 29 |
 | waiting | 16 |
 | dropped | 1 |
 | total | 149 |
@@ -20,7 +20,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 3. **Disclosures that need a computation**: current offset and channel choice (Precision), torque alignment.
 4. **Owner's own action**: keep logging with frozen logger settings to mid-June 2027.
 
-## Not started (30)
+## Not started (29)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -36,7 +36,6 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | M852 amend | One cutoff with shown tail (M998-02, -05), consistent month normalisation (N05) (decision 5); report on the equal-month headline too (class clipping moves 43.3 % to 46.4-48.4 % urban) | todo |
 | Starts | Start rates per supported off-hour | todo |
 | Neg. control | For each trend a quantity that cannot age, through the same model | todo |
-| D3 | Matched-condition comparisons | todo |
 | Emulator prereq | Cloud clock lag per channel and journey (+16 s on speed); cloud conflict log (27 long pauses, 26 negative odometer steps) | todo |
 | Cards | Title, one-sentence result, chart, n and interval line; provenance and history into collapsed blocks; order existing cards as the first reading path | todo |
 | Overview | Cutoff and supported / unresolved / later km on one line; sign legend; month-end labels | todo |
@@ -55,7 +54,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | Public package | Code, schema, derived per-drive table; no coordinates, identifiers or identifiable times; one EFC definition in the main text | todo |
 | Nissan ref | 5 Ah, 66.0 kW at 80 % SoC, 0.210 Ohm: verify pack and test conditions; never compare field values as a percentage of fade | todo |
 
-## Partly done (17)
+## Partly done (18)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -74,6 +73,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | M998-01 | Interrupted-parking wording, heading above the total | partly (M1018): heading says uninterrupted-stop scenario; a parked-state model across interrupted gaps is not built |
 | Gates | Per-type max equals Records max; no live corpus count inside a frozen-study sentence; direction words from the sign; no all-empty column; one definition, interval and ID set per displayed number; each fails on the old wording | partly (M1015): highway-band direction words derived from the signs; test that the ledger matches the model block; the other listed gates not built |
 | Docs | `m998_audit_plan.md` W2-W5 status; two stale lines in `open_items.md`; open_items block list and M980 / M957 lines | partly (M1014): m998 plan closed; open_items already carries the M1011 closures |
+| D3 | Matched-condition comparisons | partly: closed, not computed (not identifiable by matching; Director decision); the limits sentence on the dashboard waits for M1029 |
 | Capacity | State non-identifiability with its number | partly (M1016): non-identifiability stated; no number attached |
 | Type | 11 px minimum | partly (M1029): HTML text only; SVG text left |
 
