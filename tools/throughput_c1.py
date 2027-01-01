@@ -4,6 +4,7 @@
 The r0 pass repeats the master's rounding order and must reproduce every master column at stored precision, and ah_throughput.csv; else nothing is written.
 The c1 values go to the sidecar throughput_c1.csv. drive_master.csv is read only.
 Every run recomputes every drive (no reuse of earlier rows: a change of bounds, loader, rule or master must not leave stale values).
+Column basis: `gtc` = gross_throughput_kwh / CAP_KWH and `fce` = gross_throughput_kwh / (2 * CAP_KWH), with CAP_KWH the legacy 2.1 kWh reference (verified:false), NOT the rated 5 Ah basis of the dashboard's headline turnover.
 Usage: python tools/throughput_c1.py [--check]
 """
 import json, os, sys
