@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1017 (2027-01-01): Resistance card leads with the quadratic temperature control (general audit of 2026-12-31, D2)
+
+**Why.** The card opened with the linear-temperature slope, the worst-predicting temperature form, although the registered rule had made the quadratic form primary (M968). Owner decision of 2027-01-01: lead with the registered quadratic slope.
+
+**Change.** The card opens with the quadratic slopes (with and without the logging-density terms) and the week-clustered interval, bound to `S.powerFadeTemperatureControls` and `S.powerFadeTemperatureSpecs`; it renders only while both primaries are quadratic. The linear figure stays beside it and is labelled. This supersedes, for the card's opening only, the M968 Rev 1 line that the headline stays linear: `powerFade`, the equivalence test, tiles, horizons and other tabs stay linear. No new number or method; research-director go-with-changes, all four changes applied. Old wording is a `language_gate.py` rule (M1017).
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged). Not an article figure.
+
 ## M1016 (2027-01-01): Standing limitations on the Methods tab (general audit of 2026-12-31)
 
 **Why.** The audit asked the page to say what its intervals include, that the study is one car and one driver, how far the car moved outside the logs, what the cloud channels cannot tell, that capacity is not identifiable, and that post-freeze drives already feed displayed fits.
