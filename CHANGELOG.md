@@ -4,6 +4,10 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1010 (2026-12-31): Small cleanups from the open list
+
+**Change.** Two provenance strings only: the dated M41 record dischargeDecomp now says it is superseded by M981; the batteryVsAmbient note says the mean of the pack probes present (up to four), not a 4-sensor mean. No figure changes and no dashboard text changes. Closed in docs/open_items.md after checking: the -36 C / -40 C readings (no change), the regeneration time gaps (already fixed by M1004), the M956 leftovers, and the turnover basis line.
+
 ## M1009 (2026-12-31): Turnover per km uses only drives that carry a turnover value
 
 **Why.** M1007 blind audit: 11 canonical-clean drives (207.2 km, 6 days, 2026-05-12 to 2026-08-16) have no amp-hour data; their distance stayed in the turnover-per-km denominators, counting them as zero turnover.

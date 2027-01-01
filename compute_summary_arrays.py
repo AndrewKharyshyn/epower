@@ -19312,7 +19312,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
                                   'Jul13 long drives the static list omitted). Exact '
                                   'reproduction of the archived Sensor-1 values on '
                                   'shared drives.',
-            'batteryVsAmbient': 'M33 (2026-07-13): pack-mean (4-sensor) first/peak/'
+            'batteryVsAmbient': 'M33 (2026-07-13): mean of the pack probes present (up to four) first/peak/'
                                 'last battery temp joined to per-drive ambients from '
                                 'config.ambientByDrive (ambient is a manual field -- '
                                 'no OBD outside-air channel), with battery-minus-'
@@ -19386,7 +19386,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
                                'on all 138 drives (null result). deficit_* '
                                'columns and array keys retained for continuity; '
                                'record-row title and three record notes '
-                               'rewritten to the new framing.',
+                               'rewritten to the new framing.' ' [Superseded by M981: this reading is withdrawn; the record is kept as written.]',
             'nearLimiter+riskDischargeShare+belowAmbient':
                 'M42 (2026-07-17). (1) nearLimiter answers the question M41 '
                 'leaves open -- what high-speed engine-on discharge means at '
