@@ -1,5 +1,6 @@
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
@@ -87,10 +88,10 @@ const PIN_OTHER = {
   "compare": "3c22cbb387884f43f5ccc1283db51c1476e9a9f37e83a7f731618797c8d28da7"
  },
  "distribution": {
-  "all": "03b47bfb85d796642093066defd143bafd910b7014cbd9837f8a5e7baae30b5d",
-  "warm": "89d3df919b1758e7a78f1e6d090f74274ce4aa51bdbfed668c3f68a5da093b8d",
-  "shoulder": "22bfdc96a52c6b36fcbec01936931e5041e0de5fbb94b4b8e369143ee11898e2",
-  "cold": "2e72ebe20b10f424bcb1cb06cabf1e24b6b02afe1c086927a4e185886b2e7933",
+  "all": "c57e51a2eccfd973dd59198a5ce667a9417d706b7c492cd8481e3425e8fd78ee",
+  "warm": "52011e23decf6cab8f7e9d60d6342727baa5336a34c1c427d577c918b04ecb3d",
+  "shoulder": "7aa4cadcf6dc4711403e9a2b6d3e3597762a097836ed253b99ddacb4f790b912",
+  "cold": "5e512a85cb6c14a54f3c80732d3ed0a106e641bd7f3ef86f2d76fcde0763e1be",
   "compare": "03c0232e78381760aa0e4b5ef6cb2bf09293634139164393a643b341fe5063a7"
  },
  "highway vs city": {
@@ -130,11 +131,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "6987f9be34c596728fea7fa7fd75f3b676b0aa02e1abfa9156484c89cc6e404a",
- "warm": "c5b5e88ce4e0b724976965e546a7822482ea9e28def33b001a56e72fcc97e855",
- "shoulder": "c5b5e88ce4e0b724976965e546a7822482ea9e28def33b001a56e72fcc97e855",
- "cold": "c5b5e88ce4e0b724976965e546a7822482ea9e28def33b001a56e72fcc97e855",
- "compare": "8a03558c4b2ad308de4c44fedc76a69d62f86b679de170368e3546db76c7bad0"
+ "all": "e595bd1a12c7371f2231324448577018aa1d5ffa492e9fa6c23d401ed63ebc13",
+ "warm": "ea0843c6acaa2fe1a3f54167c08278d43fe1fd42fbf4c48075c933e1ab34f0b6",
+ "shoulder": "ea0843c6acaa2fe1a3f54167c08278d43fe1fd42fbf4c48075c933e1ab34f0b6",
+ "cold": "ea0843c6acaa2fe1a3f54167c08278d43fe1fd42fbf4c48075c933e1ab34f0b6",
+ "compare": "eff71c364b3a74a357de1b8bf2795f9520f2952ff9860e11780db439206fcdfa"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

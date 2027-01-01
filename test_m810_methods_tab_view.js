@@ -1,5 +1,6 @@
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
@@ -60,10 +61,10 @@ const MODES = ['all', 'warm', 'shoulder', 'cold', 'compare'];
 // M852: the thermal pin was re-pinned after the All-year model section (S.allYearModel), the removal of the M28 prior rows from the seasonal-fit view and the legacy blend and Arrhenius paragraphs (analyses/M852_spec.md sections 24-25).
 // M847: the thermal pin was re-pinned after the new section on BMS-reported possible input power near the upper SoC limit (S.socCeilingView; analyses/M847_spec.md). No other tab changed. M850: re-pinned again after the linked SoC episodes section (S.socEpisodes; analyses/M850_spec.md); no other tab changed. M851: thermal and highway-vs-city re-pinned after display batch 2 (maxShare sentence, M28 input-assumption label, 24+ bin labels, by-era ceiling-share plot; analyses/M851_spec.md).
 const PIN_COMBINED = {
- "all": "ccd88cd6c96382911438d4cc9b7191209935951aceab66997d5daadd5ef584a2",
- "warm": "bf3c7449eb63c170c907487cb5c768b7bf65def4d8e7b282eec8048aa13f331d",
- "shoulder": "02172a488505706a3053ab7ff6277d6cddcaf5a0898b0906818862c0babf5973",
- "cold": "11374af09d08546067a30a1dc61b17f261e46ed518e7f238ecf5f1354a05b05d",
+ "all": "081e0fc6a0f1c23e9a2046cd432517275837463b2add1da14a46df7da0545b10",
+ "warm": "a076bb2d6442aa1dd2819db72ace38f9e12de4597f8f42481db457718d2731d7",
+ "shoulder": "d8c7fef81e1bae6b0c146d997b02cdc18f33a5c1e90b4617efa60eab482479a3",
+ "cold": "eafa32ac1cade253cf9a1b8ce443c246136360c80c0f94c3eda4962c2eab9dff",
  "compare": "31ad3ac5326a119ccb01521e85115259ebf3d23384353ce8649857ce493befe1"
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).

@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1014 (2027-01-01): Smaller page, two wording fixes, old plan closed (general audit of 2026-12-31)
+
+**Why.** The audit found payload blocks shipped in the page that no chart reads, a resistance aside saying "no trend resolved" beside an interval above zero (D1), a speed-bin caption claiming a steady trend (F28), and a finished plan still marked as open.
+
+**Change.** `build_html.js` does not embed six blocks no chart reads (`engineRpmUnification`, `regenCaptureV2`, `regenCaptureV2H`, `crossVehicle`, `_retractedLifeEol`, `fullCellCaseStudy`); they stay in `summary_arrays.json` and pass the build gates. The resistance aside and the speed-bin caption describe what is shown. `docs/m998_audit_plan.md` says the chain is finished. No figure changed.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged).
+
 ## M1013 (2027-01-01): Fuel headline on full-resolution distance, cloud totals rounding (general audit of 2026-12-31)
 
 **Why.** Owner decision of 2027-01-01 (decision 2): the fuel headline for trips of 2 km or more is the full-resolution figure, with the former rounded-distance figure noted. The audit also found a cloud total summed after rounding (M998-22) and a registration folder name shown in a status line.
