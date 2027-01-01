@@ -15691,6 +15691,17 @@ const socBandWords = (ceilDeltaMed == null || floorDeltaMed == null) ? "Highway 
 
       {/* ── RECORDS ── */}
       {tab==="methods"&&(<>
+        <Section title="What the figures do not cover">
+          {/* M1016 (audit 2026-12-31): standing limitations in one place; the only figures bind to S.cloudMonthlyCoverage. */}
+          <ul data-study-limits="1" style={{fontSize:11.5,color:"#475569",margin:0,paddingLeft:18,lineHeight:1.6}}>
+            <li><strong>Intervals.</strong> Unless a card says otherwise, an interval resamples calendar days, weeks or months. It covers that sampling only: not sensor offset or scale error, not the choice of current channel, not the rule for counting an engine start, and not the choice of model. This applies to fuel per 100 km, engine hours and starts per distance, and the resistance and cell-spread slopes.</li>
+            <li><strong>One car, one driver.</strong> The results describe one vehicle and one pattern of use; they are not a fleet estimate.</li>
+            {S.cloudMonthlyCoverage?.totals && <li><strong>Driving outside the logs.</strong> The cloud records show {Math.round(S.cloudMonthlyCoverage.totals.cloudOutsideKm).toLocaleString("en-US")} km of movement outside the logged drives (auxiliary, under a stated rule, not a measurement). Rates per kilometre describe the logged drives.</li>}
+            <li><strong>Cloud channels.</strong> Belt state cannot count occupants and wiper state cannot measure rain. The cloud engine-speed, cruise-setting and passenger-presence fields are empty.</li>
+            <li><strong>Pack capacity and health.</strong> These logs cannot identify usable capacity or state of health: the pack is cycled inside a narrow band, with no full-depth reference.</li>
+            <li><strong>Later tests.</strong> Drives recorded after a model was frozen already feed the displayed resistance and start-model fits. A later scoring of a frozen version has to say so.</li>
+          </ul>
+        </Section>
         <Section title="Sessions (grouped by phase)">
           {S.ambientTable&&S.ambientTable.rows&&<DriveCalendar dates={S.ambientTable.rows.map(r=>r.d)}/>}
           {xbRated() && <div data-exposure-ledger-tag="true" style={{fontSize:11,color:"#1e3a8a",background:"#eff6ff",border:"1px solid #bfdbfe",borderRadius:6,padding:"5px 8px",marginBottom:8}}>{xbLab("ledger")}.</div>}

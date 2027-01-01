@@ -129,7 +129,7 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | dec. 2 | Fuel headline 6.123, old value noted | done (M1013) |
 | M998-01 | Interrupted-parking wording, heading above the total | todo |
 | M998-14 | Resistance presentation wording | todo |
-| Intervals | Say which intervals cover day sampling only (L/100 km, engine hours per 10,000 km, starts per 100 km incl. debounce, resistance and spread slopes) | todo |
+| Intervals | Say which intervals cover day sampling only (L/100 km, engine hours per 10,000 km, starts per 100 km incl. debounce, resistance and spread slopes) | done (M1016: one statement on the Methods tab) |
 | Channels | Verify nothing reads "[VCM] Motor RPM" as speed (it is 64 x torque) or the raw ambient channel | done (checked: the motor RPM column is read only by tools/torque_decoder.py, never as speed; the raw ambient column is rejected) |
 | Unused keys | `engineRpmUnification`, `regenCaptureV2/V2H`, `crossVehicle`, `_retractedLifeEol`, `fullCellCaseStudy` out of the page payload after checking other readers | done (M1014: not embedded in the page; kept in the payload) |
 | Gates | Per-type max equals Records max; no live corpus count inside a frozen-study sentence; direction words from the sign; no all-empty column; one definition, interval and ID set per displayed number; each fails on the old wording | todo |
@@ -151,7 +151,7 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | Reg 1 | Circuit-model resistance (one 10 s RC term) as registered secondary estimator with margin and estimator freeze date; a simpler mixed model before any Kalman / Gaussian-process version; fast-logger drives alone give -0.95 %/month, so register an estimator, not a trend; consider a pair estimator (equivalence test looks attainable by May 2027 with it, unlikely with the registered design) | todo |
 | D4 / alpha | Alpha plan reserved for 2027-05-11; earlier looks labelled interim | todo |
 | D7 | Claims registry: claim, primary estimator, alternatives, looks | todo |
-| D5, D6 | State at scoring that post-freeze drives already feed displayed resistance and hazard fits | todo |
+| D5, D6 | State at scoring that post-freeze drives already feed displayed resistance and hazard fits | done (M1016: stated on the Methods tab) |
 | M495 | One-shot held-out look (decision 1), after the above is frozen | todo |
 | A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | todo |
 | A2 | Resistance map from the circuit model (secondary) | todo |
@@ -165,10 +165,10 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | Starts | Start rates per supported off-hour | todo |
 | Neg. control | For each trend a quantity that cannot age, through the same model | todo |
 | D3 | Matched-condition comparisons | todo |
-| Capacity | State non-identifiability with its number | todo |
-| D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | todo |
+| Capacity | State non-identifiability with its number | partly (M1016): non-identifiability stated; no number attached |
+| D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |
 | Emulator prereq | Cloud clock lag per channel and journey (+16 s on speed); cloud conflict log (27 long pauses, 26 negative odometer steps) | todo |
-| Limits text | Belt state cannot count occupants; wiper state cannot measure rain; cloud RPM, cruise setting, passenger presence empty | todo |
+| Limits text | Belt state cannot count occupants; wiper state cannot measure rain; cloud RPM, cruise setting, passenger presence empty | done (M1016) |
 
 ## M1013: laptop readability and charts (no chart removed; no intro boxes; laptop only)
 | Item | Content | Status |
