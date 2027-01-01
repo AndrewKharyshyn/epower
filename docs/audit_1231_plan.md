@@ -113,16 +113,16 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | F29 | Drop the 150 C motor class limit | done (M1012) |
 | F30 | "Range 41.5 points in fast-polled drives" | done (M1012) |
 | F31 | Methods ledger "text as written on each date" banner | done (M1012) |
-| Low a | Annual-distance and GTC bases labelled | todo |
-| Low b | Capacity and resistance definitions unified | todo |
-| Low c | Five start counts labelled | todo |
+| Low a | Annual-distance and GTC bases labelled | done (M1025): no edit needed |
+| Low b | Capacity and resistance definitions unified | done (M1025): two glossary entries |
+| Low c | Five start counts labelled | done (M1025): start counts labelled |
 | Low d | Reference to a non-existent "Comparison tab" removed | done (M1012) |
 | Low e | "Peak load 216.5 %" says "absolute" | done (M1012) |
 | Low f | Developer language removed (also milestone codes in payload text) | todo |
 | Low g | `cloud_monthly_payload.py` no longer names the M930a run | done (M1013) |
-| Low h | `throughput_c1.csv` `gtc` / `fce` columns labelled by basis | todo |
-| Dist | GPS distance scale (-1.4 to -1.7 %) as a limitation line | todo |
-| Torque | Alignment sensitivity beside the charge split | todo |
+| Low h | `throughput_c1.csv` `gtc` / `fce` columns labelled by basis | done (M1025): docstring of tools/throughput_c1.py states the basis |
+| Dist | GPS distance scale (-1.4 to -1.7 %) as a limitation line | done (M1025): limitation line, no number |
+| Torque | Alignment sensitivity beside the charge split | partly (M1025): wording line; no sensitivity figure |
 | D2 / dec. 3 | Registered quadratic slope first, others beside it (Director) | done (M1017): the resistance card opens with the quadratic slopes; director go-with-changes applied |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
 | D11 | Start-rate ratio shown by SoC bin | done (M1018) |

@@ -20,6 +20,19 @@ Model-derived one-RC R0 at 65 % SoC: 162.4 mOhm (95 % CI 160.5-164.2; 11 drives,
 
 Deviations and disclosures: fast and slow refits are read at their own median dt (0.915 and 1.308 s), so they mix a refit with a dt change; the protocol did not say which dt; the static column keeps 446 of 447 drives (values outside the physical range are dropped); it is a different quantity including polarisation, +27 to +44 % against R0; the static model flags every cell where it exists; 10 of 14 cells are flagged by something else; the dtAt* entries are input settings, not model forms; some flags lie near the interval edge and can change with the bootstrap seed (audit); intervals resample days only: they exclude model misfit, the dt choice and the model form; week clustering widens them up to about 1.3 times (audit); observedOverPredicted is an in-sample check.
 
+## M1025 (2027-01-01): Labels and disclosures from the audit of 2026-12-31
+
+**Rationale.** Each engine-start count now says what it counts; a limitation line on trip distance and a line on the torque and current pairing behind the charge split are added without numbers; two glossary entries name the capacity and resistance quantities; the basis of the turnover sidecar columns is stated. No figure changes. Director wording review (go-with-changes, applied).
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Gates (runs/20261231T034618Z).** peak_convention_payload=ok; allyear_model=ok; m850_refresh=ok; soc_bands_linked=ok; study_refresh=ok; window_use_episodes=ok; carry_decimation_leaves=ok; prune_carried=ok; dependency_audit=ok; stamp_basis=ok; restamp_ingest=ok; stamp_dependencies=ok; leaf_guard=gate_failed -> gate_failed.
+
+**Delta flags.** powerFade: reading changed (powerFade.A2: withinSeedNoiseOfZero -> excludesZero); cellSpreadSupport: floor20 winner within 0.2 mV of the runner-up on another day (near-tie); winterFreeze: first sub-zero pack reading (E1): refit as a NEW VERSION, route to the Director.
+
+**Files.** `analyses/M1025_spec.md`, `analyses/M1025_result.json`.
+
+
 ## M1024 — the dashboard shows the one-time held-out look (2027-01-01)
 
 Wording change (`analyses/M1024_spec.md`). The engine start and stop paragraph still said the evaluation had not been run (it was, M1022). It now shows the result: absence of material degradation not established for either side, with both sides' figures, the charge-only comparison, the share outside the fitted range and the interval basis. New key `S.socHysteresisV2.prospectiveProtocol.look`, copied by `tools/m495_splice.py` from `analyses/M1022_result.json`. Director wording review: adopted verbatim. Old wording added to `language_gate.py`. No new analysis.

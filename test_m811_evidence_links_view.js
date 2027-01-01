@@ -1,3 +1,4 @@
+// M1025: pins re-pinned (added definition and limitation sentences, analyses/M1025_spec.md); old pins reproduced from the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1021: pins re-pinned (bracketed milestone codes removed, analyses/M1021_spec.md); old pins reproduced from the origin/main build.
 // M1019: pins re-pinned (turnover-per-km difference with its interval, analyses/M1019_spec.md); old pins reproduced from the origin/main build.
@@ -80,10 +81,10 @@ const PIN_OTHER = {
   "compare": "5f2415f849130d761098433492e4f5dcc1c362be3394b64bdf191cd2171f3818"
  },
  "charts": {
-  "all": "7081344b4421db18da1de4aad4ddb50051ee7ce1c61aa0fedaca84ab58f4a69a",
-  "warm": "99e89ae905bf3bd80e1524eb013db35e126d813d759b453dffc5b39a8c68c1a3",
-  "shoulder": "c853429ad243acee7d25f4161f4083633bb805db00b59175327077d7c77c2e00",
-  "cold": "b460c68719a6b1fbc49d8cfbfc249240b105d62c7d9fbc7f49d639240f08e972",
+  "all": "5fb88eff453a3782205d80a6ce3526997c4bd57b3f6bfcc3f127eded043f55f1",
+  "warm": "69f3ff66bbc6377bac7a303b0680a259e31c9be251efe5f92fd4ec4e26ccc330",
+  "shoulder": "9992b037fe21e00c7669fafd24e7fdcbf25c9094f79771e2f91037729407d550",
+  "cold": "7907dba623e6ecca19838c0ae0f8cd60181056c2165701f3340137fa9568f367",
   "compare": "aa6af2488270b30dc17fd67b86e5b05858585844df3191dfcc18420b0ec8193a"
  },
  "fuel": {
@@ -94,18 +95,18 @@ const PIN_OTHER = {
   "compare": "3c22cbb387884f43f5ccc1283db51c1476e9a9f37e83a7f731618797c8d28da7"
  },
  "distribution": {
-  "all": "bca13dc147b5569a34bd77b608b98655e25769b647d30add4b8ca80d743eb7e6",
-  "warm": "c51ecec5c2e1c8a13d4e58bcc50b8b7979d23d5b59d5b9543e39a1fc05cce732",
-  "shoulder": "8039f5184f816cff90e547b6156f04a6d7b26dd13ed973aa7a5b2b6914ccb597",
-  "cold": "f2dd1fdc6ffdc316754bf93a04bc7a6178d3b498b1b80f04cdc53dd9aa0cc4ba",
+  "all": "3a2d1b8a451445958c0accdc83b679002b2f762309a8b29736b3438f7a52b4e6",
+  "warm": "4b516f73c0677da4c2c6a084951f0b5e02ff0af53c14be4838070e5e1680a723",
+  "shoulder": "24d5a431f141fc1460d636284a98f48e8641a166a576f11e4d597104d64426d5",
+  "cold": "a93da1796a3047e46928ac699d23ea6b41ae5d4daf4edc2d273bada49495fcab",
   "compare": "adf332d4f90ef6bd71b68d2671dcf079081d499bff454397890f3caf214bb4b7"
  },
  "highway vs city": {
-  "all": "7d7c68f7d714bcfb1d00fddcbdad0c9b795155b1e0484a149665cef04c9a35e4",
-  "warm": "4069dee54a5264f63eaaa980aa7315b45189a907f71a738893cc6cf7ee061ff3",
-  "shoulder": "24120b6ca1f0b422c4accb17651613e27e4c48d03394fccfd073d25bebc26c9c",
-  "cold": "04842f7923f4f52dc69a40cf31d3d3a24e9b44c2dbc9ff9477cf1283ea2a113f",
-  "compare": "7fb62c06e41cef9b9d002d61c27cf2db84eb29c423a91387519b44fe86547014"
+  "all": "f09663efd447b83a8d7226ca0cb77f8bbea63a157337656acd381068246d260c",
+  "warm": "124a73fa04790b505e142964b0790266bfa2053cbe5fe15d396c9a90f02efc2f",
+  "shoulder": "fceaf066763b14a05ff13bde61b26ed7d57b387a396e336966dd2f1e19689788",
+  "cold": "3b81d79149de026d1d436aeec518cde557593181c3d1fe5be526ec256d6d31a5",
+  "compare": "562113e174f33a6e34ad8b17de850aeeab83018fc9e8c64dad7364a06dec8a49"
  },
  "thermal": {
   "all": "1310a9f8c1f7a99557d468dd483615ada228f0dc47b11839eeb97a7a538c2bf7",
@@ -129,11 +130,11 @@ const PIN_OTHER = {
   "compare": "d9758c43071377c529439366c49981c1faf648c5a18c03d76fead695f35163a0"
  },
  "methods": {
-  "all": "aba79b025a744f651d8b7cab3dd07452ffa3fe95d4bb898494712dc9e882fe3f",
-  "warm": "d73f1c03047c0b20e96bb72c0f5c62f9c13d61df666ee2b986b6a80a27333c03",
-  "shoulder": "d73f1c03047c0b20e96bb72c0f5c62f9c13d61df666ee2b986b6a80a27333c03",
-  "cold": "d73f1c03047c0b20e96bb72c0f5c62f9c13d61df666ee2b986b6a80a27333c03",
-  "compare": "83b76409492aea70b6768e58644189d859a5353da357e54e1e6fbf57b5e5d9fb"
+  "all": "26d058d0143d34d6f9d413f2d37e92b7f11ea11d6c68f0da18b9c086cff67d80",
+  "warm": "8d8f7efee12ff46d628ee0dfc267a65ee71c2f49024ba72ce1f99ebf475ed726",
+  "shoulder": "8d8f7efee12ff46d628ee0dfc267a65ee71c2f49024ba72ce1f99ebf475ed726",
+  "cold": "8d8f7efee12ff46d628ee0dfc267a65ee71c2f49024ba72ce1f99ebf475ed726",
+  "compare": "ee0b5265f09edd08d787cde50e6be166a670d7c6d288366fcc4e3ece21a8d8ca"
  }
 };
 const PIN_CONCL = {
