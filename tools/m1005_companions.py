@@ -166,6 +166,35 @@ def counting(dm, A):
             "rule": T["rule"], "otherRule": T["otherRule"], "note": "each count is divided by the km of its own drive set; the conventions are different quantities and are never mixed"}
 
 
+def monthly_residual(dm, A):
+    """M1031 (analyses/M1031_spec.md Rev 1, N08): what each month alone would add to the applied closure term to close its SoC ledger (A). Not a trend test,
+    not a re-correction."""
+    have = dm.energy_residual_kwh.notna() & dm.duration_s.notna() & dm.V_pack_median.notna()
+    out_dom = dm.f_domain_2p.astype(str).str.strip().str.lower().isin(["true", "1", "1.0"])
+    a, x = dm[have], dm[have & ~out_dom]
+    vw = float((a.V_pack_median * a.integr_time_h).sum() / a.integr_time_h.sum())
+    pooled = float(x.energy_residual_kwh.sum() * 1000.0 / (x.integr_time_h.sum() * vw))
+    ref = float(A["offsetUncertainty"]["pointEstimateA"])
+    if abs(round(pooled, 4) - ref) > 1.5e-4:
+        raise SystemExit("STOP M1031 gate: pooled implied term %.4f does not reproduce pointEstimateA %.4f" % (pooled, ref))
+    y = x[x.energy_residual_kwh_corr2p.notna()].copy()
+    y["hv"] = y.integr_time_h.fillna(y.duration_s / 3600.0) * y.V_pack_median
+    y["day"] = y.date.astype(str).str[:10]
+    rows = []
+    for month, g in y.groupby(y.day.str[:7]):
+        d = g.groupby("day")[["energy_residual_kwh_corr2p", "hv"]].sum()
+        row = {"month": month, "nDrives": int(len(g)), "nDays": int(len(d)), "residualKWh": round(float(g.energy_residual_kwh_corr2p.sum()), 3),
+               "netSocChangePct": round(float((g.soc_end - g.soc_start).sum()), 1), "impliedA": None, "ci95A": None}
+        if len(g) >= 10 and len(d) >= 7:
+            r, hv = d.energy_residual_kwh_corr2p.to_numpy(float), d.hv.to_numpy(float)
+            row["impliedA"] = round(float(1000.0 * r.sum() / hv.sum()), 4)
+            idx = np.random.default_rng(SEED).integers(0, len(d), size=(DRAWS, len(d)))
+            row["ci95A"] = [round(float(v), 4) for v in np.percentile(1000.0 * r[idx].sum(1) / hv[idx].sum(1), [2.5, 97.5])]
+        rows.append(row)
+    return {"spec": "analyses/M1031_spec.md", "appliedTermA": ref, "gate": {"pooledImpliedA": round(pooled, 4), "passed": True}, "rows": rows,
+            "note": "month-implied residual of the closure term: what one month alone would add to the applied term to close its SoC ledger; it mixes sensor offset, SoC re-estimation, the assumed capacity and temperature"}
+
+
 def net_energy(dm, A):
     x = dm[dm.offset_2p_kwh_removed.notna()]
     u = A["offsetUncertainty"]
@@ -184,6 +213,7 @@ def net_energy(dm, A):
             "adjustedBandKWh": sorted(round(at(float(i)), 2) for i in u["ci95A"]),
             "capacitySensitivityKWh": sorted([round(at(min(cap)), 2), round(at(max(cap)), 2)]) if cap else None,
             "socLedgerKWh": round(ledger, 2), "acceptTest": {"absDiffKWh": round(abs(point - master), 4), "toleranceKWh": round(tol, 4), "passed": True}, "capKWh": CAP.CAP_KWH_LEGACY, "capVerified": False,
+            "monthly": monthly_residual(dm, A),
             "note": "the term is solved to close the SoC ledger, so the adjusted net follows that ledger by construction: not independent evidence and not a round-trip efficiency; the band is sampling uncertainty of the term only"}
 
 

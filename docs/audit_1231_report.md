@@ -4,9 +4,9 @@ Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the s
 
 | Status | Rows |
 |---|---|
-| done | 86 |
+| done | 88 |
 | partly | 17 |
-| not started | 29 |
+| not started | 27 |
 | waiting | 16 |
 | dropped | 1 |
 | total | 149 |
@@ -20,7 +20,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 3. **Disclosures that need a computation**: current offset and channel choice (Precision), torque alignment.
 4. **Owner's own action**: keep logging with frozen logger settings to mid-June 2027.
 
-## Not started (29)
+## Not started (27)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -28,8 +28,6 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | F22 | Five cooling time constants in one table | todo |
 | Low f | Developer language removed (also milestone codes in payload text) | todo |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
-| M998-14 | Resistance presentation wording | todo |
-| A4 | Uncertainty displays: monthly closure residuals (N08), weeks and timing flags on the power map (N09), paired resistance estimates (M998-14), spread step/cadence sensitivity (M998-15) | todo |
 | Exposure | Calendar and cycling exposure: joint distributions, resampling whole weeks or journey chains; no split into two ageing rates | todo |
 | Imbalance | M949 scored as frozen; quiet, loaded and relaxation spread kept separate; no "imbalance growing" | todo |
 | Rotation help | Battery help during engine rotation (one of the three reader results of section 9) | todo |
@@ -103,7 +101,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 |---|---|---|
 | a11y | `th scope`; SVG labels (59 of 157 missing); keyboard path for the 10 hover handlers (M998-19) | dropped: owner decision, as reported by the session doing the readability rows |
 
-## Done (86)
+## Done (88)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -175,6 +173,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | D2 / dec. 3 | Registered quadratic slope first, others beside it (Director) | done (M1017): the resistance card opens with the quadratic slopes; director go-with-changes applied |
 | D11 | Start-rate ratio shown by SoC bin | done (M1018) |
 | dec. 2 | Fuel headline 6.123, old value noted | done (M1013) |
+| M998-14 | Resistance presentation wording | done (M1031): ratio called a proxy, not the pack's internal resistance; paired estimates not added (Director) |
 | Intervals | Say which intervals cover day sampling only (L/100 km, engine hours per 10,000 km, starts per 100 km incl. debounce, resistance and spread slopes) | done (M1016: one statement on the Methods tab) |
 | Channels | Verify nothing reads "[VCM] Motor RPM" as speed (it is 64 x torque) or the raw ambient channel | done (checked: the motor RPM column is read only by tools/torque_decoder.py, never as speed; the raw ambient column is rejected) |
 | Unused keys | `engineRpmUnification`, `regenCaptureV2/V2H`, `crossVehicle`, `_retractedLifeEol`, `fullCellCaseStudy` out of the page payload after checking other readers | done (M1014: not embedded in the page; kept in the payload) |
@@ -189,6 +188,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | done (M1023): computed and audited; verdict not established (fast stratum below floor); dashboard card not built |
 | A2 | Resistance map from the circuit model (secondary) | done (M1020 registration, M1026 map): descriptive, not for display |
 | A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | done (M1027): descriptive, not for display; Tobit model dropped (recorded deviation) |
+| A4 | Uncertainty displays: monthly closure residuals (N08), weeks and timing flags on the power map (N09), paired resistance estimates (M998-14), spread step/cadence sensitivity (M998-15) | done (M1031): monthly residuals and map flags shown; spread test closed as covered (M1005); resistance wording fixed |
 | A5 | Within-trip temperature hours with an unknown row (M998-17) | done (M1028): descriptive; not in the All-year model or dashboard |
 | D3 | Matched-condition comparisons | done (M1030): closed without computing (not identifiable by matching); limits sentence added |
 | D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |

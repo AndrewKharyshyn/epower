@@ -1,0 +1,53 @@
+{
+ "claim": "M1031_result monthlyResidual and mapCellFlags follow from M1031_spec Rev 1",
+ "reproduced": {
+  "n_drives": {
+   "n08": 932,
+   "n09Frames": 934
+  },
+  "n_days": 174,
+  "estimate": {
+   "gateA": -0.3912,
+   "shownOnOff": [
+    81,
+    62
+   ],
+   "weekSensitive": [
+    1,
+    1
+   ],
+   "timingSensitive": [
+    30,
+    34
+   ]
+  },
+  "ci95": {
+   "2026-09_A": [
+    0.0158,
+    0.163
+   ]
+  }
+ },
+ "agrees": true,
+ "abs_diff": 0.0,
+ "method_concerns": [
+  "Shift share is real, not a defect: lag/lead changes opposite in sign 78/81, 59/62; row loss <=0.07 kW; excluding +-2 s of engine switches still 26/80, 30/59",
+  "Flag is width-relative: median abs change 0.8/0.6 kW; 63 of 64 flags by half-width only, 1 sign flip",
+  "2026-09 is 1 of 7 unadjusted monthly intervals excluding 0"
+ ],
+ "language_concerns": [
+  "State beside counts that flags are mostly magnitude above half CI width, not sign reversal",
+  "Value 'stable' must not be shown as robust"
+ ],
+ "disclosures": [
+  "_soc_control_surface, permitted reading, contains the M1031 shift lines; seen before scripting",
+  "Display, known-answer tests and code of the two barred functions not reviewed"
+ ],
+ "verdict": "accept",
+ "audit_files": [
+  "analyses/M1031_audit.json",
+  "audit/tmp/m1031_blind/repro.py",
+  "audit/tmp/m1031_blind/cells.py",
+  "audit/tmp/m1031_blind/cmp.py"
+ ]
+}

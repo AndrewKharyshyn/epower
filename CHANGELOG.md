@@ -4,6 +4,12 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1031 — uncertainty beside the closure term and the power maps (2027-01-01)
+
+Item A4 of the 2026-12-31 audit. Protocol `analyses/M1031_spec.md` (Rev 1 before any value), result `analyses/M1031_result.json`, blind audit reproduced both exactly (`analyses/M1031_audit.json`), Director accepted with text changes.
+
+Monthly residuals of the closure term (`S.additiveCompanions.netEnergy.monthly`) and week / 1 s shift flags on the SoC-speed power maps (`S.socControlSurface.cellFlags`) added as descriptive, unadjusted checks; 64 of 143 shown cells are timing-sensitive under an assumed 1 s shift, 63 by size only and 1 by sign; existing values unchanged. One sentence calling a voltage-to-current ratio an estimate of internal resistance now calls it a proxy (M998-14). The spread step and cadence test (M998-15) is closed as already covered. The monthly table is computed by `tools/m1005_companions.py`, which an ingestion does not run: it is carried until rerun.
+
 ## M1032 (2027-01-01): Chart text is at least 11 px on screen
 
 **Rationale.** Readability only: small chart text is enlarged (mostly by drawing the same chart larger), labels cut at a chart edge are uncovered, and the Compare-mode flow sketches are stacked. Every chart label and data-mark count is unchanged. At 1366 px, SVG text under 11 px on screen went from 2074 pieces to 0 and overlapping label pairs from 203 to 103. Correction to M1029: its 11 px mark was compared with CSS sizes before the page zoom of 1.25, so it overstated how much text was small.

@@ -278,6 +278,14 @@ function CountingMethodsView(){
         <strong style={{color:"#0f172a"}}>Net battery energy</strong> (discharge minus charge, so negative is into the battery; {E.nDrives} drives, {E.nDays} days): raw {f(E.rawNetKWh)} kWh; with the {f(E.termA,2)} A closure term {f(E.adjustedNetKWh)} kWh, {f(E.adjustedBandKWh[0])} to {f(E.adjustedBandKWh[1])} kWh over the term's 95 % interval (sampling uncertainty of the term only){E.capacitySensitivityKWh?`, ${f(E.capacitySensitivityKWh[0])} to ${f(E.capacitySensitivityKWh[1])} kWh over the assumed-capacity range`:""}.
         The term is solved to close the SoC ledger (assumed capacity {E.capKWh} kWh, not verified), so the adjusted net follows that ledger by construction ({f(E.socLedgerKWh)} kWh): it is not independent evidence and not a round-trip efficiency. Logged drives only; SoC changes between logs are not included, so this is not a loss.
       </div>
+      {E.monthly && <div data-closure-months="1" style={{marginTop:6}}>
+        <strong style={{color:"#0f172a"}}>Month-implied residual of the closure term</strong> (what that month alone would add to the {f(E.monthly.appliedTermA,2)} A term to close its SoC ledger; 95 % interval over days)
+        <table style={{width:"100%",fontSize:11,borderCollapse:"collapse",marginTop:3}}>
+          <thead><tr style={{color:"#64748b",textAlign:"left"}}><th>month</th><th>implied, A</th><th>95 % interval, A</th><th>residual, kWh</th><th>drives</th><th>days</th></tr></thead>
+          <tbody>{E.monthly.rows.map(r=>(<tr key={r.month} data-closure-month={r.month} style={{borderTop:"1px solid #e2e8f0"}}><td>{r.month}</td><td>{r.impliedA==null?"too few":f(r.impliedA,2)}</td><td>{r.ci95A?`${f(r.ci95A[0],2)} to ${f(r.ci95A[1],2)}`:""}</td><td>{f(r.residualKWh,2)}</td><td>{r.nDrives}</td><td>{r.nDays}</td></tr>))}</tbody>
+        </table>
+        The residual mixes sensor offset, SoC re-estimation, the assumed capacity and temperature, and months roughly cancel over the whole record by construction. It is not a trend test and no month is re-corrected. The intervals hold the applied term fixed and are not adjusted for the number of months, so one can exclude zero by chance.
+      </div>}
     </div>
   );
 }
@@ -375,6 +383,11 @@ function socSpeedCell(rows, socBin, speedBand) {
 // season cohort (or Compare) is selected, every OTHER section is corpus-wide and says so.
 /* M1000 (analyses/M1000_spec.md Rev 2): two heat maps of the average net battery power by pack SoC (rows) and speed (columns), from S.socControlSurface.
    A blank cell has under the minimum number of days; a hatched cell has no established sign; a dashed border marks an exploratory cell. No zero-crossing line is drawn. */
+function flagTip(F, i, j) {
+  if (!F || F.nWeeks[i][j] == null) return "";
+  return "; " + F.nWeeks[i][j] + " weeks" + (F.nWeeks[i][j] < 4 ? " (few weeks)" : "") + (F.weekSensitive[i][j] ? "; week-sensitive" : "")
+    + (F.timing[i][j] === "sensitive" ? "; timing-sensitive under a 1 s shift" : F.timing[i][j] === "notComparable" ? "; 1 s shift not comparable" : "");
+}
 function SocSpeedPowerMaps() {
   const M = S.socControlSurface;
   if (!M || !M.sensitivities || !M.acceptance) return null;
@@ -406,11 +419,15 @@ function SocSpeedPowerMaps() {
           if (x == null) return <td key={j} style={{border:"1px solid #e2e8f0",minWidth:40,height:22}}/>;
           const open = net[k].signNotEstablished[i][j], expl = net[k].exploratory[i][j], c = chg[k].values[i][j];
           const tip = sg(x) + " kW, 95% interval " + sg(net[k].lo[i][j]) + " to " + sg(net[k].hi[i][j]) + "; " + net[k].nDays[i][j] + " days, " + net[k].n[i][j] + " s"
-            + (c == null ? "" : "; charging in " + (100 * c).toFixed(0) + "% of seconds (day average)") + (open ? "; sign not established" : "") + (expl ? "; exploratory" : "");
+            + (c == null ? "" : "; charging in " + (100 * c).toFixed(0) + "% of seconds (day average)") + (open ? "; sign not established" : "") + (expl ? "; exploratory" : "")
+            + flagTip(M.cellFlags && M.cellFlags[k], i, j);
           return <td key={j} title={tip} style={{border:expl ? "1px dashed #475569" : "1px solid #e2e8f0",minWidth:40,height:22,textAlign:"center",color:"#0f172a",
             backgroundColor:fill(x),backgroundImage:open ? "repeating-linear-gradient(45deg,rgba(255,255,255,0.85) 0 3px,transparent 3px 6px)" : "none"}}>{sg(x)}</td>;
         })}</tr>))}</tbody>
       </table>
+      {M.cellFlags && M.cellFlags[k] && <div data-map-flags={k} style={{fontSize:11,color:"#64748b",marginTop:3}}>
+        Of {M.cellFlags[k].counts.shown} shown cells: {M.cellFlags[k].counts.fewWeeks} rest on fewer than 4 weeks; {M.cellFlags[k].counts.weekSensitive} exclude zero with days resampled but not with weeks; {M.cellFlags[k].counts.timingSensitive} are timing-sensitive under a 1 s shift (the value moves by more than half the width of its day interval, or an established sign reverses; the sign reverses in {M.cellFlags[k].counts.signReversed}){M.cellFlags[k].counts.notComparable ? `; ${M.cellFlags[k].counts.notComparable} cannot be compared` : ""}. The 1 s shift is an assumed test, not a known delay. An unflagged cell is not thereby robust.
+      </div>}
     </div>))}
     <div style={{fontSize:11,color:"#64748b",lineHeight:1.6}}>
       {fastNote && <span>In the engine-off map, the {fast.length} shown cells from {90 - M.speedHalfWidth} km/h hold {fast.reduce((a, c) => a + c.n, 0)} s in all and average net charging. This would fit braking or downhill driving, which was not tested here; it is not the battery power of steady driving at that speed. </span>}
@@ -10239,7 +10256,7 @@ function StepResistanceStudy() {
     || Object.values(R.stepThresholdSensitivity || {}).some(b => Object.values(b).some(out))
     || Object.values(R.chargeDirectionSensitivity || {}).some(out);
   return (<div data-m996="step-resistance">
-    <p style={{ fontSize: 11, color: "#334155", margin: "0 0 6px" }}>When the battery current jumps suddenly, how much does the pack voltage move? The ratio is an estimate of internal resistance.</p>
+    <p style={{ fontSize: 11, color: "#334155", margin: "0 0 6px" }}>When the battery current jumps suddenly, how much does the pack voltage move? The ratio is a resistance proxy, not the internal resistance of the pack.</p>
     <M996Table head={["drives group", "median, mΩ", "middle half, mΩ", "current steps", "drives", "days", "median sampling gap"]} rows={rows} />
     <M996Notes block={R} extra={anyOut ? "Some sensitivity variants of the withheld trend have intervals that exclude zero; no trend is read from them." : null} />
   </div>);
