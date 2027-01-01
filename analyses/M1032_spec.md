@@ -1,4 +1,4 @@
-# M1031: chart text at least 11 px on screen, cut labels (second readability step)
+# M1032: chart text at least 11 px on screen, cut labels (second readability step)
 
 Structure and style only; no text, value, scale, axis or data mark changes. Conditions R3 to R6 of the M1029 Director review apply (`analyses/M1029_spec.md`).
 

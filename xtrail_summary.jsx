@@ -15717,6 +15717,7 @@ const socBandWords = (ceilDeltaMed == null || floorDeltaMed == null) ? "Highway 
             <li><strong>Cloud channels.</strong> Belt state cannot count occupants and wiper state cannot measure rain. The cloud engine-speed, cruise-setting and passenger-presence fields are empty.</li>
             <li><strong>Pack capacity and health.</strong> These logs cannot identify usable capacity or state of health: the pack is cycled inside a narrow band, with no full-depth reference.</li>
             <li><strong>Trip distance.</strong> It is the change in the distance counter recorded by the logger app, not a surveyed distance. The comparisons with the cloud-reported and dash odometers shown elsewhere do not establish its absolute scale. An error in that scale changes every per-kilometre rate in inverse proportion.</li>
+            <li><strong>Periods.</strong> Season, pack temperature, elapsed time, logger polling rate and the set of logged channels changed largely together in this study. Differences between periods are therefore descriptive and are not attributed to any one of them.</li>
             <li><strong>Later tests.</strong> Drives recorded after a model was frozen already feed the displayed resistance and start-model fits. A later scoring of a frozen version has to say so.</li>
           </ul>
         </Section>
