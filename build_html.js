@@ -71,6 +71,8 @@ const reactUMD=fs.readFileSync('node_modules/react/umd/react.production.min.js',
 const reactDomUMD=fs.readFileSync('node_modules/react-dom/umd/react-dom.production.min.js','utf8');
 
 const arraysObj=JSON.parse(arrays);
+// M1014 (audit 2026-12-31): blocks no chart reads stay in summary_arrays.json (and pass the gates above) but are not embedded in the page.
+const PAGE_UNUSED_KEYS=new Set(['engineRpmUnification','regenCaptureV2','regenCaptureV2H','crossVehicle','_retractedLifeEol','fullCellCaseStudy']);
 
 // P0-5 (2026-07-30): required-block schema gate. These blocks are referenced
 // by the dashboard and were previously produced out-of-band; a clean rebuild
@@ -329,7 +331,7 @@ const html=`<!DOCTYPE html>
 const { useState } = React;
 /* ── machine-generated data (inlined from summary_config.json + summary_arrays.json) ── */
 const config = ${config};
-const arrays = ${JSON.stringify(arraysObj)};
+const arrays = ${JSON.stringify(Object.fromEntries(Object.entries(arraysObj).filter(([k])=>!PAGE_UNUSED_KEYS.has(k))))};
 const socPatterns = ${socp};
 ${code}
 const _root=ReactDOM.createRoot(document.getElementById("root"));
