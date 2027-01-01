@@ -166,12 +166,12 @@ def build(d, first, last, a1_means=None, cloud_km=None, thresholds=None):
 
 
 def cloud_outside_km(path=AM.CLOUD_MONTHLY):
-    return AM.cloud_outside_by_month(path, check=True)
+    return AM.cloud_outside_in_window(path, check=True)
 
 
 def main(argv):
-    d = load()
-    first, last = d["date"].min(), d["date"].max()
+    d = AM.in_window(load())                                   # section 28.1
+    first, last = (x[:10] for x in AM.export_span())
     if "--build" in argv:
         res = build(d, first, last, cloud_km=cloud_outside_km())
         res["provenance"] = {"window": [first, last], "masterMd5": hashlib.md5(open(MASTER, "rb").read()).hexdigest(),

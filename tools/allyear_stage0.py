@@ -67,7 +67,7 @@ def add_gap(d):
     return d
 
 
-def build_days(master_path=None, sdm_path=None, cad_path=None, tyre_path=None):
+def build_days(master_path=None, sdm_path=None, cad_path=None, tyre_path=None, window=False):
     master_path = master_path or os.path.join(ROOT, "drive_master.csv")
     sdm_path = sdm_path or os.path.join(ROOT, "seasonal_drive_master.csv")
     cad_path = cad_path or os.path.join(ROOT, "cadence_regime.csv")
@@ -76,6 +76,8 @@ def build_days(master_path=None, sdm_path=None, cad_path=None, tyre_path=None):
     d["ens_outlier_v2"] = d["ens_outlier_v2"].map(lambda v: str(v).strip().lower() in ("true", "1", "1.0"))
     d["distance_km"] = pd.to_numeric(d["distance_km"], errors="coerce")
     d = d[(~d["ens_outlier_v2"]) & d["drive_type"].isin(AM.CLASS_OF) & (d["distance_km"] > 0)].copy()
+    if window:
+        d = AM.in_window(d)                                    # section 28.1 (gaps above are computed on all drives)
     s = pd.read_csv(sdm_path, encoding="utf-8", usecols=["file", "thermal_regime", "ambient_time_mean_c"])
     c = pd.read_csv(cad_path, encoding="utf-8", usecols=["file", "regime"])
     d = d.merge(s, on="file", how="left").merge(c, on="file", how="left")
@@ -322,8 +324,8 @@ def main(argv):
         print(__doc__)
         return 2
     seasons = AM.month_seasons(AM.kyiv_monthly_means())
-    day = add_season(build_days(), seasons)
-    sc = pd.read_csv(AM.SIDECAR, encoding="utf-8")
+    day = add_season(build_days(window=True), seasons)
+    sc = AM.in_window(pd.read_csv(AM.SIDECAR, encoding="utf-8"))
     sup = AM.support_table(AM.eligible(sc))
     day = day[day["month"].map(lambda m: sup[m]["supported"])].copy()
     res = {"outcomes": {}, "notAvailable": ABSENT}

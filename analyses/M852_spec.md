@@ -222,3 +222,15 @@ The payload `allYearModel.legacyComparison` prints the earlier assumption-based 
 The month km weights (the within-season and pooled-km columns, sensitivity S2 and the unlogged-km bounds) are read from the currently registered monthly cloud result, not from the first pinned snapshot; its hash and the cut-off dates of the class shares and of the km weights are recorded in the output, and a result built on another drive list stops the build.
 A calendar month seen in two years is one month: class distances are summed across years (section 16.4), and the month's km weight is the pooled km divided by the pooled in-window days, times the days of that month. This rule was left open by section 25 F5.
 Unchanged: the primary composition (equal weight per calendar month), its support table and floors, its interval, the 5-point method-disagreement flag, and which figure is the headline.
+
+## 28. Amendment (frozen 2027-01-02, before any code or result): one common cut-off and one month normalisation (audit 2026-12-31, M998-02, M998-05, N05; owner decision 5: yes; Director review applied)
+
+Known before writing: the audit reports that clipping the class rows moves the equal-month headline from 43.3 % to 46.4-48.4 % urban, and the drive that crosses the export end (2026-12-27, 165.4 km) decides which end of that range applies. The change is made for consistency, whatever the value turns out to be.
+
+1. One common window: the registered cloud export span (`exportSpanKyiv`, both ends). Every part of the model that reads drives (class shares, month support, exposure, stage 0, sensitivities) uses the drives whose START (from the file name, Kyiv time, one shared parser for both file-name formats) lies inside it: the rule `cloud_monthly_coverage.obd_by_month` already uses for the km weights. A drive that crosses the end is kept whole. The exposure calendar is the export span; its end date counts as a full day.
+2. Tail: otherwise eligible drives that start after the span are listed (drives, days, km, km by class, last date) as "valid drives not used" and enter nothing. The result raises a flag if the tail alone holds a calendar month that meets the support floors.
+3. Class mix of a month seen in two years: unchanged (pooled class km, sections 16.4 and 27).
+4. Km weight: EVERY calendar month, partial ones included, is km / in-window days x days in the month (section 27 did this only for a month seen in two years).
+5. Sensitivities stored beside the result: the crossing drive excluded; no cut-off (all eligible drives); once a month repeats, the day-weighted mean of per-year mixes.
+6. The values before the amendment are written once into the result file as `beforeAmendment` with the source file sha256 and are never overwritten.
+7. Display: the equal-month headline stays a range only where section 14C says so; wording "common cut-off", never "corrected" or "more accurate".
