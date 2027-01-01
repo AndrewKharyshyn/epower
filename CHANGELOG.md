@@ -4,6 +4,19 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1025 (2027-01-01): Labels and disclosures from the audit of 2026-12-31
+
+**Rationale.** Each engine-start count now says what it counts; a limitation line on trip distance and a line on the torque and current pairing behind the charge split are added without numbers; two glossary entries name the capacity and resistance quantities; the basis of the turnover sidecar columns is stated. No figure changes. Director wording review (go-with-changes, applied).
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Gates (runs/20261231T034618Z).** peak_convention_payload=ok; allyear_model=ok; m850_refresh=ok; soc_bands_linked=ok; study_refresh=ok; window_use_episodes=ok; carry_decimation_leaves=ok; prune_carried=ok; dependency_audit=ok; stamp_basis=ok; restamp_ingest=ok; stamp_dependencies=ok; leaf_guard=gate_failed -> gate_failed.
+
+**Delta flags.** powerFade: reading changed (powerFade.A2: withinSeedNoiseOfZero -> excludesZero); cellSpreadSupport: floor20 winner within 0.2 mV of the runner-up on another day (near-tie); winterFreeze: first sub-zero pack reading (E1): refit as a NEW VERSION, route to the Director.
+
+**Files.** `analyses/M1025_spec.md`, `analyses/M1025_result.json`.
+
+
 ## M1024 — the dashboard shows the one-time held-out look (2027-01-01)
 
 Wording change (`analyses/M1024_spec.md`). The engine start and stop paragraph still said the evaluation had not been run (it was, M1022). It now shows the result: absence of material degradation not established for either side, with both sides' figures, the charge-only comparison, the share outside the fitted range and the interval basis. New key `S.socHysteresisV2.prospectiveProtocol.look`, copied by `tools/m495_splice.py` from `analyses/M1022_result.json`. Director wording review: adopted verbatim. Old wording added to `language_gate.py`. No new analysis.
