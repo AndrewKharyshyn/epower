@@ -4,9 +4,9 @@ Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the s
 
 | Status | Rows |
 |---|---|
-| done | 75 |
+| done | 76 |
 | partly | 16 |
-| not started | 42 |
+| not started | 41 |
 | waiting | 16 |
 | total | 149 |
 
@@ -20,7 +20,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 4. **Disclosures that need a computation**: current offset and channel choice (Precision), GPS distance scale (Dist), torque alignment.
 5. **Owner's own action**: keep logging with frozen logger settings to mid-June 2027.
 
-## Not started (42)
+## Not started (41)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -35,7 +35,6 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Torque | Alignment sensitivity beside the charge split | todo |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
 | M998-14 | Resistance presentation wording | todo |
-| A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | todo |
 | A2 | Resistance map from the circuit model (secondary) | todo |
 | A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | todo |
 | A4 | Uncertainty displays: monthly closure residuals (N08), weeks and timing flags on the power map (N09), paired resistance estimates (M998-14), spread step/cadence sensitivity (M998-15) | todo |
@@ -109,7 +108,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Season | Spring-against-autumn matching | waits (spring) |
 | Paper | One paper (section 9 of the report): outline only on request; readiness items above | waits (owner) |
 
-## Done (75)
+## Done (76)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -186,5 +185,6 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | D7 | Claims registry: claim, primary estimator, alternatives, looks | done (M1020): docs/claims_registry.md, checked in CI |
 | D5, D6 | State at scoring that post-freeze drives already feed displayed resistance and hazard fits | done (M1016: stated on the Methods tab) |
 | M495 | One-shot held-out look (decision 1), after the above is frozen | done (M1022): run once; not established on both sides |
+| A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | done (M1023): computed and audited; verdict not established (fast stratum below floor); dashboard card not built |
 | D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |
 | Limits text | Belt state cannot count occupants; wiper state cannot measure rain; cloud RPM, cruise setting, passenger presence empty | done (M1016) |

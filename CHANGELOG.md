@@ -4,6 +4,19 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1023 — how battery power moves with traction demand, by time scale (2027-01-01)
+
+New analysis 1 of the 2026-12-31 audit. Protocol `analyses/M1023_spec.md` (Rev 3, every revision committed before any result), tool `tools/buffer_timescale.py` with known-answer tests, result `analyses/M1023_result.json`. Blind audit: primary reproduced exactly (`analyses/M1023_audit.json`). Director: accepted, no re-score. No dashboard change.
+
+Buffering by time scale: not established under the pre-registered rule, because the fast-polled stratum is below the floor. Descriptively, in 64 long drives (34 days), the slope of battery power on model-derived traction demand at 600-1800 s was 0.023 of that at 15-30 s (95 % CI -0.016 to 0.060).
+
+- Slope by band relative to 15-30 s: 5-15 s 1.08; 15-30 s 1.00; 30-60 s 0.86; 60-300 s 0.56; 300-600 s 0.21; 600-1800 s 0.02. Relative values, not shares of demand: the scale constant (reduction ratio over tyre radius) is unknown.
+- The rule could not be met with this corpus (85 segments of 1800 s; two strata need 50 each): a design flaw of the protocol, not contrary evidence.
+- Common support is 64 of 935 drives (long drives only). 5-15 s is alignment-limited. The engine-off control has no 600-1800 s data. Auxiliary load is in the battery power and not in the demand.
+- A small store would give this shape anyway: it describes the buffering, it does not independently test the thesis.
+
+Deviations and disclosures: the buffer swing is the per-drive maximum over segments (not in the protocol); 12 drives with a blank `ens_outlier_v2` flag are included (the protocol says false); two tool defects found after the first run (season labels read from the wrong file; an arbitrary-unit contrast in the output) were fixed and rerun with no rule change; the engine-off and all-segment counts differ slightly in the audit.
+
 ## M1022 — the one-shot held-out look of the frozen engine start and stop hazard fit (2027-01-01)
 
 Run once, as the owner decided, with the protocol and tool committed before any held-out metric (`analyses/M1022_spec.md` Rev 1, `tools/m1022_heldout.py`; result `analyses/M1022_result.json`). Director: accepted; blind audit: exact reproduction (`analyses/M1022_audit.json`). Model-derived hazards, detector-derived events; the frozen 606-drive fit applied unchanged.

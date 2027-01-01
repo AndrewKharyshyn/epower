@@ -1,0 +1,68 @@
+{
+ "claim": "analyses/M1023_result.json follows from analyses/M1023_spec.md (Rev 1-3) on canonical-clean raw drives",
+ "reproduced": {
+  "n_drives": 64,
+  "n_days": 34,
+  "estimate": 0.022732,
+  "ci95": [
+   -0.015853,
+   0.059525
+  ],
+  "segments": 85,
+  "effective_days": 20.79,
+  "verdict": "not established"
+ },
+ "agrees": true,
+ "abs_diff": 0.0,
+ "agreement_detail": {
+  "exact": "primary, eff, actual torque, shifts, cadence, thermal: bands, r2, ratio, CIs, counts; battery swing table (with per-drive max over segments)",
+  "small": {
+   "gridSeconds": [
+    1111034,
+    1111968
+   ],
+   "usableSeconds": [
+    1085637,
+    1086465
+   ],
+   "ambiguousSeconds": [
+    7070,
+    7072
+   ],
+   "allLongSegments": [
+    4214,
+    4215
+   ],
+   "engineOffSegments": [
+    7585,
+    7591
+   ],
+   "note": "about one grid second per drive (grid end convention)"
+  }
+ },
+ "provenance_check": {
+  "masterMd5Match": true,
+  "specSha256Match": true
+ },
+ "method_concerns": [
+  "'consistent' was unreachable: 85 segments in total, each cadence stratum needs 50 (25 fast + 60 slow); 'not established' comes only from the fast-stratum floor (25 seg, 9 days, ESS 6.4), not from contrary evidence",
+  "reading.states lists eff0.85/0.95 as verdict states; spec says they are not robustness evidence",
+  "unsupported blocks (cadence_fast, shoulder, cold) still carry CIs and contrastInterval 'above 0'; thermal blocks carry per-class contrasts although spec says side by side with no contrast",
+  "engine-off control has no 600-1800 s data (60-300 s 21900 s, 300-600 s 2400 s), so it does not check the long primary band",
+  "alignment rule: 15-30 s is the reference of relativeShare and cannot move under it; checked on the K=1 slope it moves +2.4/-6.0 % (<10 %), 5-15 s -15.9 %, so the outcome is unchanged",
+  "undisclosed choices: swing per drive = max over segments; common support is 64 of 935 drives (about 20 % of usable seconds); 12 drives with blank ens_outlier_v2 included",
+  "spec premise that efficiency is a pure scale error is inexact (asymmetric driving/braking): ratio 0.021-0.025"
+ ],
+ "language_concerns": [
+  "report as 'not established because the fast-polled stratum is below the floor'; never as no buffering or a failed test; the other conditions' 'above 0' is descriptive",
+  "relative shares are ratios to the 15-30 s band, not share levels; 5-15 s is alignment-limited"
+ ],
+ "not_checked": "tools/buffer_timescale.py, its test and cache not read (blind brief)",
+ "verdict": "accept",
+ "audit_files": [
+  "audit/tmp/m1023_blind/repro.py",
+  "audit/tmp/m1023_blind/stats.py",
+  "audit/tmp/m1023_blind/repro.json",
+  "analyses/M1023_audit.json"
+ ]
+}

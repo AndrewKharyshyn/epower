@@ -21,13 +21,16 @@
    "shift+1": "above",
    "shift+2": "above",
    "cadence_fast": "unsupported",
-   "cadence_slow": "above",
-   "eff0.85": "above",
-   "eff0.95": "above"
+   "cadence_slow": "above"
   },
   "alignmentLimitedBands": [
    "5-15 s"
-  ]
+  ],
+  "scaleSensitivity": {
+   "eff0.85": "above",
+   "eff0.95": "above"
+  },
+  "verdictReason": "support below the floor: cadence_fast"
  },
  "primary": {
   "nSegments": 85,
@@ -703,7 +706,7 @@
      ]
     }
    },
-   "contrastInterval": "above 0"
+   "contrastInterval": null
   },
   "cadence_slow": {
    "nSegments": 60,
@@ -970,7 +973,7 @@
      ]
     }
    },
-   "contrastInterval": "above 0"
+   "contrastInterval": null
   },
   "thermal_shoulder": {
    "nSegments": 12,
@@ -1045,7 +1048,7 @@
      ]
     }
    },
-   "contrastInterval": "above 0"
+   "contrastInterval": null
   },
   "thermal_cold": {
    "nSegments": 13,
@@ -1120,7 +1123,7 @@
      ]
     }
    },
-   "contrastInterval": "above 0"
+   "contrastInterval": null
   }
  },
  "batterySwingFasterThanTau": {
@@ -1208,5 +1211,10 @@
   "seed": 42,
   "tau0": 45.765625,
   "specSha256": "a1a8465621a64bba4e98a652322bc9fa927ae5523d92202c298425085431214f"
- }
+ },
+ "notes": [
+  "the buffer swing is each drive's largest value over its segments of at least 1800 s (not stated in the protocol)",
+  "the engine-off control has no 600-1800 s data, so the long band is not checked by it",
+  "drives with a blank ens_outlier_v2 flag count as canonical-clean (project convention)"
+ ]
 }

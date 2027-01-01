@@ -254,6 +254,21 @@ def swing_summary(items, b=NBOOT, seed=SEED):
     return out
 
 
+def present(res):
+    """Director decision on the M1023 result: presentation only, no number changes."""
+    rd = res["reading"]
+    rd["scaleSensitivity"] = {k: rd["states"].pop(k) for k in list(rd["states"]) if k.startswith("eff")}
+    low = [k for k, v in rd["states"].items() if v == "unsupported"]
+    rd["verdictReason"] = ("support below the floor: %s" % ", ".join(low)) if low else None
+    for name, block in [*res["variants"].items(), *res["secondary"].items()]:
+        if "contrastInterval" in block and (not block.get("supported") or name.startswith("thermal_")):
+            block["contrastInterval"] = None
+    res["notes"] = ["the buffer swing is each drive's largest value over its segments of at least 1800 s (not stated in the protocol)",
+                    "the engine-off control has no 600-1800 s data, so the long band is not checked by it",
+                    "drives with a blank ens_outlier_v2 flag count as canonical-clean (project convention)"]
+    return res
+
+
 def main():
     import compute_summary_arrays as C
     from ah_throughput import raw_loader
@@ -328,6 +343,7 @@ def main():
     with open(os.path.join(ROOT, "drive_master.csv"), "rb") as fh:
         res["provenance"] = {"masterMd5": hashlib.md5(fh.read()).hexdigest(), "scriptSha256Prefix": src, "bootB": NBOOT, "seed": SEED, "tau0": tau0,
                              "specSha256": hashlib.sha256(open(os.path.join(ROOT, "analyses", "M1023_spec.md"), "rb").read()).hexdigest()}
+    present(res)
     with open(os.path.join(ROOT, "analyses", "M1023_result.json"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"reading": verdict, "counts": counts}, indent=1))
