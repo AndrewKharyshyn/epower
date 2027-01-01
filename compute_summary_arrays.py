@@ -17241,7 +17241,7 @@ def _turnover_pairing(dm):
 
 
 def _turnover_intensity_ci(dm, nb=4000, seed=42):
-    """M1017 (analyses/M1017_spec.md Rev 2): calendar-day percentile bootstrap of the turnover-per-km figures of observedMix (same populations and formulas)."""
+    """M1019 (analyses/M1019_spec.md Rev 2): calendar-day percentile bootstrap of the turnover-per-km figures of observedMix (same populations and formulas)."""
     d = dm[dm['drive_type'].isin(['urban', 'mixed', 'mixed_highway', 'highway']) & ~_as_bool(dm['ens_outlier_v2'])].copy()
     d['cls'] = d['drive_type'].map({'urban': 'city', 'mixed': 'mixed', 'mixed_highway': 'highway', 'highway': 'highway'})
     classes = ('city', 'mixed', 'highway')
@@ -19146,7 +19146,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
     arrays['observedMix'] = _audit_observed_mix(dm, annual_km=_ann,
                                                 threshold_gtc=_thr)
     arrays['turnoverPairing'] = _turnover_pairing(dm)   # M1009
-    arrays['turnoverIntensityCI'] = _turnover_intensity_ci(dm)   # M1017
+    arrays['turnoverIntensityCI'] = _turnover_intensity_ci(dm)   # M1019
     arrays['offsetUncertainty'] = _audit_offset_uncertainty(dm)
     arrays['contaminationSensitivity'] = _audit_contamination_sensitivity(_pin_r0(dm))   # M999: ML audit stays on the released rule
     # M77 (2026-07-30): matched-population RF/FCE ledger. Replaces the retired

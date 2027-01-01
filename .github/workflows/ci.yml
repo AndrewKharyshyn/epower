@@ -43,6 +43,7 @@ jobs:
           python tests/synthetic/test_estimator_gate.py
           python tests/synthetic/test_headline_estimator.py
           python tests/synthetic/test_mixed_solvers.py
+          python tests/synthetic/test_m1015_ledger_current.py
           python tests/synthetic/test_m296_parity_additive.py
           python tests/synthetic/test_regen_v2_study_locks.py
           python tests/synthetic/test_mynissan_import.py

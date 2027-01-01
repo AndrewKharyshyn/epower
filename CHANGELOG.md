@@ -4,11 +4,35 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
-## M1017 (2027-01-01): Day-resampled intervals for the turnover-per-km figures
+## M1019 (2027-01-01): Day-resampled intervals for the turnover-per-km figures
 
-**Change.** New block turnoverIntensityCI (calendar-day bootstrap, seed 42, 4000 draws; spec analyses/M1017_spec.md Rev 2, result analyses/M1017_result.json, tools/m1017_splice.py). No published point changes. The selected 40/10/50 mix against the logged mix is a point estimate of 6.0 % higher turnover per km with an interval of -2.7 to 14.3 % (943 drives / 177 days), so its sign is not established; the three places that state it now say so. The typed 37.8 % figure for the superseded blend is removed from the scenario note. Blind audit reproduced the intervals; a variant without the 12 drives with a blank exclusion flag gives 5.7 % [-3.4, 14.1]. Director: accepted after four display changes.
+**Change.** New block turnoverIntensityCI (calendar-day bootstrap, seed 42, 4000 draws; spec analyses/M1019_spec.md Rev 2, result analyses/M1019_result.json, tools/m1019_splice.py). No published point changes. The selected 40/10/50 mix against the logged mix is a point estimate of 6.0 % higher turnover per km with an interval of -2.7 to 14.3 % (943 drives / 177 days), so its sign is not established; the three places that state it now say so. The typed 37.8 % figure for the superseded blend is removed from the scenario note. Blind audit reproduced the intervals; a variant without the 12 drives with a blank exclusion flag gives 5.7 % [-3.4, 14.1]. Director: accepted after four display changes.
 
 **Limits.** Day-to-day variation of one driver's logged drives only; excludes the capacity reference, current offset and season mix; 11 drives without a turnover value are assumed to run at their class value. Not an article figure.
+
+## M1017 (2027-01-01): Resistance card leads with the quadratic temperature control (general audit of 2026-12-31, D2)
+
+**Why.** The card opened with the linear-temperature slope, the worst-predicting temperature form, although the registered rule had made the quadratic form primary (M968). Owner decision of 2027-01-01: lead with the registered quadratic slope.
+
+**Change.** The card opens with the quadratic slopes (with and without the logging-density terms) and the week-clustered interval, bound to `S.powerFadeTemperatureControls` and `S.powerFadeTemperatureSpecs`; it renders only while both primaries are quadratic. The linear figure stays beside it and is labelled. This supersedes, for the card's opening only, the M968 Rev 1 line that the headline stays linear: `powerFade`, the equivalence test, tiles, horizons and other tabs stay linear. No new number or method; research-director go-with-changes, all four changes applied. Old wording is a `language_gate.py` rule (M1017).
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged). Not an article figure.
+
+## M1016 (2027-01-01): Standing limitations on the Methods tab (general audit of 2026-12-31)
+
+**Why.** The audit asked the page to say what its intervals include, that the study is one car and one driver, how far the car moved outside the logs, what the cloud channels cannot tell, that capacity is not identifiable, and that post-freeze drives already feed displayed fits.
+
+**Change.** One section "What the figures do not cover" on the Methods tab. The only figure binds to `S.cloudMonthlyCoverage.totals.cloudOutsideKm`. No computed value changed.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged).
+
+## M1015 (2027-01-01): Checks for stale model scores and fixed direction words (general audit of 2026-12-31)
+
+**Why.** The audit found two sets of engine-start scores on the page (F10) and direction words typed as fixed text (F2, F12).
+
+**Change.** `tests/synthetic/test_m1015_ledger_current.py` fails when the evidence ledger's start-model value, interval or event count differs from `S.socHysteresisV2` (added to CI). The highway-band wording now follows the sign of the two differences it quotes. No figure and no rendered word changed on the present data. The 26-start gap noted in M1012 is explained: the detector matches an independent count on every drive (10,283), and the published set (canonical-clean drives with a distance and a class) leaves out 24 starts of excluded drives and 2 of drives without distance or class.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged).
 
 ## M1014 (2027-01-01): Smaller page, two wording fixes, old plan closed (general audit of 2026-12-31)
 

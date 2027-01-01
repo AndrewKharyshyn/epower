@@ -1,6 +1,6 @@
-"""M1017 (analyses/M1017_spec.md Rev 2): additive splice of the turnoverIntensityCI block.
+"""M1019 (analyses/M1019_spec.md Rev 2): additive splice of the turnoverIntensityCI block.
 
-  python tools/m1017_splice.py [--write]
+  python tools/m1019_splice.py [--write]
 Stops unless the bootstrap point values reproduce the published observedMix figures. Only adds turnoverIntensityCI (with its stamp)
 and updates the one sentence of turnoverPairing.rule.
 """

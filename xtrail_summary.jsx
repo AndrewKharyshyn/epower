@@ -3233,8 +3233,14 @@ function CycleProjectionChart() {
     return (
       <div data-power-fade-chart="1">
         <div style={{fontSize:13,color:"#0f172a",lineHeight:1.55,marginBottom:8}}>
-          <strong>Is pack resistance rising?</strong> The estimated trend of the resistance proxy is <strong>{signed(t.slopeMohmPerMoTctrl)} mΩ per month</strong> (95% interval {t.ci95MohmPerMo[0]} to {t.ci95MohmPerMo[1]}).{" "}
-          {zeroInside ? <>The interval includes zero, so no trend is resolved. That states the precision, not that no fade is occurring.</> : <>The interval excludes zero on this specification; the result depends on how logging cadence is handled (see the text below).</>}
+          <strong>Is pack resistance rising?</strong>{" "}
+          {/* M1017 (audit 2026-12-31, D2; owner 2027-01-01): the registered quadratic control leads; the linear figure stays beside it. */}
+          {(() => { const C = S.powerFadeTemperatureControls, q1 = C?.resistanceProxyS1?.specs?.["T-quad"], q0 = C?.resistanceProxyS0?.specs?.["T-quad"], w = S.powerFadeTemperatureSpecs?.specs?.T1?.weekCi95;
+            const f = r => `${signed(r.slope.toFixed(2))} mΩ per month (95% interval ${r.dayBootstrap.ci95[0].toFixed(2)} to ${r.dayBootstrap.ci95[1].toFixed(2)}${r.includesZero ? ", includes zero" : ""})`;
+            if (!q1 || !q0 || !w || C.resistanceProxyS1.primary !== "T-quad" || C.resistanceProxyS0.primary !== "T-quad") return null;
+            return <span data-resistance-lead="1">With the primary temperature control (quadratic, selected by the registered out-of-sample rule) the estimated trend of the resistance proxy is <strong>{f(q1)}</strong>; without the logging-density terms it is {f(q0)}. Resampled by calendar week, the first interval is {w[0].toFixed(2)} to {w[1].toFixed(2)}. The trend is not established.{" "}</span>; })()}
+          With linear temperature, the form drawn below, it is {signed(t.slopeMohmPerMoTctrl)} mΩ per month (95% interval {t.ci95MohmPerMo[0]} to {t.ci95MohmPerMo[1]}).{" "}
+          {zeroInside ? <>That interval includes zero. This states the precision, not that no fade is occurring.</> : <>Not every temperature form gives an interval above zero; the result depends on how temperature and logging cadence are handled (see the text below).</>}
         </div>
         <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Estimated resistance-proxy trend with its 95 percent interval, beside hypothetical fade rates, in milliohm per month" style={{overflow:"visible"}}>
           <rect x={xS(0)} y={PT-4} width={xS(t.mdeMohmPerMo)-xS(0)} height={bottom-PT+4} fill="#fef3c7" opacity={0.7} data-power-fade-precision="1"/>
@@ -3254,14 +3260,14 @@ function CycleProjectionChart() {
             <rect x={xS(0)} y={yc(i+1)-7} width={Math.max(1,xS(h.slopeMohmPerMo)-xS(0))} height={14} rx={2} fill={h.resolvedNow?"#16a34a":"#be185d"}/>
             <text x={W-2} y={yc(i+1)+4} textAnchor="end" fill="#9d174d" fontSize={11} fontWeight={800}>{h.slopeMohmPerMo}</text>
           </g>))}
-          <text x={(PL+W-PR)/2} y={H-8} textAnchor="middle" fill="#334155" fontSize={10}>resistance trend, mΩ per month (temperature-controlled)</text>
+          <text x={(PL+W-PR)/2} y={H-8} textAnchor="middle" fill="#334155" fontSize={10}>resistance trend, mΩ per month (linear temperature control)</text>
         </svg>
-        <div style={{fontSize:11,color:"#475569",lineHeight:1.5,marginTop:2}}>Blue: what the logs show. Pink: how fast resistance would rise under three hypothetical fade rates. Shaded: slopes smaller than the half-width of the interval, which {t.windowMo} months of data cannot tell from zero (±{t.mdeRisePctPerYr}% per year).</div>
+        <div style={{fontSize:11,color:"#475569",lineHeight:1.5,marginTop:2}}>Blue: the model-derived estimate with linear temperature. Pink: how fast resistance would rise under three hypothetical fade rates. Shaded: slopes smaller than the half-width of the interval, which {t.windowMo} months of data cannot tell from zero (±{t.mdeRisePctPerYr}% per year).</div>
 
         <div style={{marginTop:8,display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:6}}>
           {[
             [`${t.rMedianMohm} mΩ`,"pack resistance (median)",`IQR ${t.rP25Mohm}–${t.rP75Mohm} · n=${t.nClean} load-excited drives`,"#0ea5e9"],
-            [`${t.slopeMohmPerMoTctrl>0?"+":""}${t.slopeMohmPerMoTctrl}`,"mΩ / month (T-controlled)",`95% CI [${t.ci95MohmPerMo[0]}, ${t.ci95MohmPerMo[1]}] · P(slope>0)=${t.pSlopeGt0}`,"#64748b"],
+            [`${t.slopeMohmPerMoTctrl>0?"+":""}${t.slopeMohmPerMoTctrl}`,"mΩ / month (linear T)",`95% CI [${t.ci95MohmPerMo[0]}, ${t.ci95MohmPerMo[1]}] · P(slope>0)=${t.pSlopeGt0}`,"#64748b"],
             [`±${t.mdeRisePctPerYr}%/yr`,"95% CI half-width",`precision, not a power calculation`,"#b45309"],
           ].map(([v,l,n,col],i)=>(
             <div key={i} style={{background:"#f1f5f9",borderRadius:6,padding:"8px 10px",textAlign:"center"}}>
@@ -7523,7 +7529,7 @@ function DependencePanel(){
     </div>);
 }
 // M368 (R2): fixed-decimal display that never lets rounding move a value across a decision threshold (e.g. a CI limit 0.4996 vs 0.5).
-// M1017: the selected-versus-observed turnover-per-km difference with its calendar-day interval (S.turnoverIntensityCI); wording fixed by analyses/M1017_spec.md Rev 2 C5.
+// M1019: the selected-versus-observed turnover-per-km difference with its calendar-day interval (S.turnoverIntensityCI); wording fixed by analyses/M1019_spec.md Rev 2 C5.
 function turnoverInflationText(){
   const B=S.turnoverIntensityCI, e=B&&B.inflationPct, pct=S.observedMix?.intensityInflationPct;
   if(!e||!e.supported) return `point estimate ${pct} % higher, no interval`;
@@ -14676,6 +14682,11 @@ export default function App() {
   const sbs = S.socBandStats || {};
   const ceilDeltaMed = (sbs.urban && sbs.highway) ? Math.round(sbs.highway.ceilMed - sbs.urban.ceilMed) : null;
   const floorDeltaMed = (sbs.urban && sbs.highway) ? Math.round(sbs.highway.floorMed - sbs.urban.floorMed) : null;
+// M1015 (audit 2026-12-31): the direction words follow the signs of the two differences.
+const socBandWords = (ceilDeltaMed == null || floorDeltaMed == null) ? "Highway and urban SoC bands"
+  : (ceilDeltaMed > 0 && floorDeltaMed > 0) ? "Highway SoC band is higher at both ends"
+  : (ceilDeltaMed < 0 && floorDeltaMed < 0) ? "Highway SoC band is lower at both ends"
+  : "Highway SoC band does not shift the same way at both ends";
   // M512 (audit 2026-10-25 A04): the table below is the duration-scaled (imputed) estimate engine_on_pct x duration_s; the RPM-supported
   // on-time and the unsupported time are in S.engineRuntime. M90 (2026-08-06): live cross-check for the Engine RPM Distribution
   // table's footnote, replacing hand-typed "55.9 h / 90.75 h-per-10,000km"
@@ -15695,6 +15706,17 @@ export default function App() {
 
       {/* ── RECORDS ── */}
       {tab==="methods"&&(<>
+        <Section title="What the figures do not cover">
+          {/* M1016 (audit 2026-12-31): standing limitations in one place; the only figures bind to S.cloudMonthlyCoverage. */}
+          <ul data-study-limits="1" style={{fontSize:11.5,color:"#475569",margin:0,paddingLeft:18,lineHeight:1.6}}>
+            <li><strong>Intervals.</strong> Unless a card says otherwise, an interval resamples calendar days, weeks or months. It covers that sampling only: not sensor offset or scale error, not the choice of current channel, not the rule for counting an engine start, and not the choice of model. This applies to fuel per 100 km, engine hours and starts per distance, and the resistance and cell-spread slopes.</li>
+            <li><strong>One car, one driver.</strong> The results describe one vehicle and one pattern of use; they are not a fleet estimate.</li>
+            {S.cloudMonthlyCoverage?.totals && <li><strong>Driving outside the logs.</strong> The cloud records show {Math.round(S.cloudMonthlyCoverage.totals.cloudOutsideKm).toLocaleString("en-US")} km of movement outside the logged drives (auxiliary, under a stated rule, not a measurement). Rates per kilometre describe the logged drives.</li>}
+            <li><strong>Cloud channels.</strong> Belt state cannot count occupants and wiper state cannot measure rain. The cloud engine-speed, cruise-setting and passenger-presence fields are empty.</li>
+            <li><strong>Pack capacity and health.</strong> These logs cannot identify usable capacity or state of health: the pack is cycled inside a narrow band, with no full-depth reference.</li>
+            <li><strong>Later tests.</strong> Drives recorded after a model was frozen already feed the displayed resistance and start-model fits. A later scoring of a frozen version has to say so.</li>
+          </ul>
+        </Section>
         <Section title="Sessions (grouped by phase)">
           {S.ambientTable&&S.ambientTable.rows&&<DriveCalendar dates={S.ambientTable.rows.map(r=>r.d)}/>}
           {xbRated() && <div data-exposure-ledger-tag="true" style={{fontSize:11,color:"#1e3a8a",background:"#eff6ff",border:"1px solid #bfdbfe",borderRadius:6,padding:"5px 8px",marginBottom:8}}>{xbLab("ledger")}.</div>}
@@ -16098,7 +16120,7 @@ export default function App() {
           </GeneralGroup>
 
           <GeneralGroup title="SoC control" evidence={["SoC management"]}>
-            <GeneralConclusion status="derived" text={`The SoC ceiling (the upper end of the band in use) is higher during highway driving. In later urban drives ${M294.socFirstElevH != null ? `a raised ceiling is resolved within ${M294.socFirstElevH} h` : "no raised ceiling is resolved at any tested window"}. No time course is established, and season is not separated from highway use. This is consistent with a controller that adapts to demand; an unresolved result does not prove a reset mechanism.`} metric={`+${ceilDeltaMed} pp ceiling`} items={["Highway SoC band is higher at both ends", "The highway ceiling elevation is concurrent with highway driving and is not resolved afterwards"]} />
+            <GeneralConclusion status="derived" text={`The SoC ceiling (the upper end of the band in use) is ${ceilDeltaMed > 0 ? "higher" : ceilDeltaMed < 0 ? "lower" : "the same"} during highway driving. In later urban drives ${M294.socFirstElevH != null ? `a raised ceiling is resolved within ${M294.socFirstElevH} h` : "no raised ceiling is resolved at any tested window"}. No time course is established, and season is not separated from highway use. This is consistent with a controller that adapts to demand; an unresolved result does not prove a reset mechanism.`} metric={`${ceilDeltaMed > 0 ? "+" : ""}${ceilDeltaMed} pp ceiling`} items={[socBandWords, "The highway ceiling elevation is concurrent with highway driving and is not resolved afterwards"]} />
             <GeneralConclusion status="derived" text="Near the top of the SoC range, the logs are consistent with the engine being turned without fuel to use up surplus braking energy (the unfuelled state is inferred, not measured). At the highest speeds the battery works in a narrower SoC window." items={["Near the SoC ceiling the data show a threshold dissipation signature consistent with active defence", "Operating band narrows at the highest speeds"]} />
           </GeneralGroup>
 
@@ -16213,7 +16235,7 @@ export default function App() {
 
           <EvidenceGroup title="SoC management">
             <ConclusionItem status="derived"
-              title="Highway SoC band is higher at both ends"
+              title={socBandWords}
               metric={`urban ${sbs.urban?.floorMed}\u2013${sbs.urban?.ceilMed}% vs highway ${sbs.highway?.floorMed}\u2013${sbs.highway?.ceilMed}% (ceiling +${ceilDeltaMed} pp, floor +${floorDeltaMed} pp)`}
               text="This is consistent with the controller keeping more charge in reserve at speed, so that the pack can cover short power shortfalls. The design intent of the controller is not identified."
             />
