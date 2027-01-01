@@ -1177,6 +1177,7 @@ RULES.append(Rule('M1007-brackets', "phrase", 'M1007 (Director): no yes/no again
 RULES.append(Rule('M1007-band', "phrase", 'M1007 (Director): no band-includes reading', phrase="a band that includes the study's assumed"))
 RULES.append(Rule('M1007-registry-legacy', "phrase", 'M1007: the threshold scenario blocks are on the rated reference', phrase='the threshold scenario blocks and the energy Monte Carlo'))
 RULES.append(Rule('M1011-pack-mean-four', "phrase", 'M1011: the batteryVsAmbient pack mean averages the probes present', phrase='pack-mean (4-sensor) first/peak'))
+RULES.append(Rule('M1017-resistance-lead', "phrase", 'M1017 (audit 2026-12-31, D2): the card leads with the quadratic control; it does not state that the interval excludes zero', r"interval excludes zero on this specification"))
 RULES.append(Rule('M1012-raised-upper', "phrase", 'M1012 (audit 2026-12-31): the highway SoC band is higher at both ends', phrase='mostly by raising the upper limit'))
 RULES.append(Rule('M1012-ceiling-not-uniform', "phrase", 'M1012 (audit 2026-12-31): both ends of the band moved', phrase='chiefly a raised ceiling, not a uniform shift'))
 RULES.append(Rule('M1012-designed-limit', "phrase", 'M1012 (audit 2026-12-31): the design intent is not identified', phrase='It is a designed operating limit, not a fault'))

@@ -123,7 +123,7 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | Low h | `throughput_c1.csv` `gtc` / `fce` columns labelled by basis | todo |
 | Dist | GPS distance scale (-1.4 to -1.7 %) as a limitation line | todo |
 | Torque | Alignment sensitivity beside the charge split | todo |
-| D2 / dec. 3 | Registered quadratic slope first, others beside it (Director) | todo |
+| D2 / dec. 3 | Registered quadratic slope first, others beside it (Director) | done (M1017): the resistance card opens with the quadratic slopes; director go-with-changes applied |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
 | D11 | Start-rate ratio shown by SoC bin | todo |
 | dec. 2 | Fuel headline 6.123, old value noted | done (M1013) |
