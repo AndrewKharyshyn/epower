@@ -18,6 +18,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
+from engine_on_rule import ENGINE_OFF_PROXY_RPM  # noqa: E402  (M845: the one engine On/Off threshold)
+
 CACHE = os.path.join(ROOT, "buffer_timescale_cache")
 VERSION = 1
 SCALES = (5, 15, 30, 60, 300, 600, 1800)
@@ -27,7 +29,6 @@ BUFFER_TAUS = (5, 15, 30, 60, 300, 600)
 SHIFTS = (-2, -1, 0, 1, 2)
 TRIM_SHIFT, TRIM_BUFFER, SEG_BUFFER = 2, 300, 1800
 EFF = 0.90
-RPM_ON = 400.0
 SEED, NBOOT = 42, 4000
 MIN_DAYS, MIN_SEGMENTS, ESS_MIN = 10, 50, 10.0
 
@@ -220,7 +221,7 @@ def drive_records(g, fn, day, eff=EFF, torque="torque", engine_off=False):
     pb = g["pb"]
     ok = np.isfinite(pt) & np.isfinite(pb) & ~g["ambiguous"]
     if engine_off:
-        ok &= np.isfinite(g["rpm"]) & (g["rpm"] <= RPM_ON)
+        ok &= np.isfinite(g["rpm"]) & (g["rpm"] <= ENGINE_OFF_PROXY_RPM)
     recs, swings = [], {tau: 0.0 for tau in BUFFER_TAUS}
     long_seen = False
     for a, b in segments(ok):
