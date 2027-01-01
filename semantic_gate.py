@@ -810,7 +810,7 @@ if _xb:
        and abs(A["seasonalLife"]["observedConstant"]["warmFloorGtcPerKm"] - _exp) < 5e-5
        and A["turnoverPairing"]["unpaired"]["nDrives"] == int(_pm["ah_throughput"].isna().sum()))
     _ti = A["turnoverIntensityCI"]
-    ok("M1012 turnover-per-km intervals: points equal the published observedMix figures and the sidecar recomputation, every point lies inside its interval, discarded draws within 1 %",
+    ok("M1013 turnover-per-km intervals: points equal the published observedMix figures and the sidecar recomputation, every point lies inside its interval, discarded draws within 1 %",
        _ti["observed"]["point"] == A["observedMix"]["observedGtcPerKm"] and abs(_ti["observed"]["point"] - _exp) < 5e-5
        and _ti["selected"]["point"] == A["observedMix"]["selectedGtcPerKm"] and _ti["inflationPct"]["point"] == A["observedMix"]["intensityInflationPct"]
        and all(_ti[k]["lo"] <= _ti[k]["point"] <= _ti[k]["hi"] and _ti[k]["pointInside"] for k in ("city", "mixed", "highway", "observed", "selected", "inflationPct") if _ti[k]["supported"])

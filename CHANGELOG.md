@@ -4,9 +4,9 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
-## M1012 (2027-01-01): Day-resampled intervals for the turnover-per-km figures
+## M1013 (2027-01-01): Day-resampled intervals for the turnover-per-km figures
 
-**Change.** New block turnoverIntensityCI (calendar-day bootstrap, seed 42, 4000 draws; spec analyses/M1012_spec.md Rev 2, result analyses/M1012_result.json, tools/m1012_splice.py). No published point changes. The selected 40/10/50 mix against the logged mix is a point estimate of 6.0 % higher turnover per km with an interval of -2.7 to 14.3 % (943 drives / 177 days), so its sign is not established; the three places that state it now say so. The typed 37.8 % figure for the superseded blend is removed from the scenario note. Blind audit reproduced the intervals; a variant without the 12 drives with a blank exclusion flag gives 5.7 % [-3.4, 14.1]. Director: accepted after four display changes.
+**Change.** New block turnoverIntensityCI (calendar-day bootstrap, seed 42, 4000 draws; spec analyses/M1013_spec.md Rev 2, result analyses/M1013_result.json, tools/m1013_splice.py). No published point changes. The selected 40/10/50 mix against the logged mix is a point estimate of 6.0 % higher turnover per km with an interval of -2.7 to 14.3 % (943 drives / 177 days), so its sign is not established; the three places that state it now say so. The typed 37.8 % figure for the superseded blend is removed from the scenario note. Blind audit reproduced the intervals; a variant without the 12 drives with a blank exclusion flag gives 5.7 % [-3.4, 14.1]. Director: accepted after four display changes.
 
 **Limits.** Day-to-day variation of one driver's logged drives only; excludes the capacity reference, current offset and season mix; 11 drives without a turnover value are assumed to run at their class value. Not an article figure.
 

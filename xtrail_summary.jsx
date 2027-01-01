@@ -7521,7 +7521,7 @@ function DependencePanel(){
     </div>);
 }
 // M368 (R2): fixed-decimal display that never lets rounding move a value across a decision threshold (e.g. a CI limit 0.4996 vs 0.5).
-// M1012: the selected-versus-observed turnover-per-km difference with its calendar-day interval (S.turnoverIntensityCI); wording fixed by analyses/M1012_spec.md Rev 2 C5.
+// M1013: the selected-versus-observed turnover-per-km difference with its calendar-day interval (S.turnoverIntensityCI); wording fixed by analyses/M1013_spec.md Rev 2 C5.
 function turnoverInflationText(){
   const B=S.turnoverIntensityCI, e=B&&B.inflationPct, pct=S.observedMix?.intensityInflationPct;
   if(!e||!e.supported) return `point estimate ${pct} % higher, no interval`;

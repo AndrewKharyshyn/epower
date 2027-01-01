@@ -1,4 +1,4 @@
-// M1012: pins re-pinned (turnover-per-km difference with its interval, analyses/M1012_spec.md); old pins reproduced from the origin/main build.
+// M1013: pins re-pinned (turnover-per-km difference with its interval, analyses/M1013_spec.md); old pins reproduced from the origin/main build.
 // M1009: pins re-pinned (turnover per km on paired drives, analyses/M1009_spec.md); old pins reproduced from the origin/main build.
 // M1008: pins re-pinned for the two added Methods tables (coverage ranges, decimation brackets); old pins reproduced from the origin/main build.
 // M1007: charts pins re-pinned (turnover scenario views on the rated basis, analyses/M1007_spec.md); old pins reproduced from the origin/main build.
