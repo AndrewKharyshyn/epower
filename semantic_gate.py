@@ -809,6 +809,14 @@ if _xb:
        abs(A["observedMix"]["observedGtcPerKm"] - _exp) < 5e-5 and abs(_olm["gtcPerKm"] - _exp) < 5e-5
        and abs(A["seasonalLife"]["observedConstant"]["warmFloorGtcPerKm"] - _exp) < 5e-5
        and A["turnoverPairing"]["unpaired"]["nDrives"] == int(_pm["ah_throughput"].isna().sum()))
+    _ti = A["turnoverIntensityCI"]
+    ok("M1012 turnover-per-km intervals: points equal the published observedMix figures and the sidecar recomputation, every point lies inside its interval, discarded draws within 1 %",
+       _ti["observed"]["point"] == A["observedMix"]["observedGtcPerKm"] and abs(_ti["observed"]["point"] - _exp) < 5e-5
+       and _ti["selected"]["point"] == A["observedMix"]["selectedGtcPerKm"] and _ti["inflationPct"]["point"] == A["observedMix"]["intensityInflationPct"]
+       and all(_ti[k]["lo"] <= _ti[k]["point"] <= _ti[k]["hi"] and _ti[k]["pointInside"] for k in ("city", "mixed", "highway", "observed", "selected", "inflationPct") if _ti[k]["supported"])
+       and max(_ti["discarded"], _ti["discardedWeek"]) <= 0.01 * _ti["nb"]
+       and abs(_ti["selected"]["point"] - sum((__import__("capacity_ref").ah_to_turnover(_pp[_pp["_c"] == c]["ah_throughput"].sum()) / _pp[_pp["_c"] == c]["distance_km"].sum()) * w for c, w in (("city", .4), ("mixed", .1), ("highway", .5)))) < 5e-5
+       and abs(_ti["inflationPct"]["point"] - (_ti["selected"]["point"] / _ti["observed"]["point"] - 1) * 100) < 0.15)
     _charts415 = {k: t for k, t in T.items() if k.startswith("charts__") and not k.endswith("__compare")}
     ok("A2 REQUIRED M415 Charts dumps (All / Warm / Shoulder): the exposure-basis note with the rated label, the factor line, the legacy values and the threshold-scenario label",
        len(_charts415) >= 3 and all(("Exposure basis (M415)" in t and _xb["labels"]["rated"] in t and _xb["factor"]["line"] in t and _xb["labels"]["thresholdScenario"] in t

@@ -1,3 +1,4 @@
+// M1012: pins re-pinned (turnover-per-km difference with its interval, analyses/M1012_spec.md); old pins reproduced from the origin/main build.
 // M1009: pins re-pinned (turnover per km on paired drives, analyses/M1009_spec.md); old pins reproduced from the origin/main build.
 // M1008: pins re-pinned for the two added Methods tables (coverage ranges, decimation brackets); old pins reproduced from the origin/main build.
 // M1007: charts pins re-pinned (turnover scenario views on the rated basis, analyses/M1007_spec.md); old pins reproduced from the origin/main build.
@@ -68,10 +69,10 @@ const PIN_OTHER = {
   "compare": "ae98d6ee96af0dcbe953935a89de9e40ed3c8381f5e213a578596ca08127cd04"
  },
  "charts": {
-  "all": "233b8f5a259a993016f60054fba9a7ac8951905aaeb34cf9438e3f5596e6011a",
-  "warm": "348bc33ac901b1a0b959293437de68c1f5d161dd60e97026810e62ff9e7e34d2",
-  "shoulder": "809fd5e3fb0e57c1d2280a9c7802d40438350cb633f54eba78a042e81367015c",
-  "cold": "7ffac8b8c091de1c629b1f1831d3d5525beca8ce89f00e3359832de26e35ca86",
+  "all": "008ba4f0a9eea295898ef416073f49c478b90ec483dc65e89d1160431423bdd7",
+  "warm": "e41bd0af5589c09748d2ea7b007824baf68c1b947a34b90d94aeb187c586f91c",
+  "shoulder": "f1ca507b4e90f7e94a66b0451da6ef73e73a547a4881ba255f62af136922abac",
+  "cold": "f357d43d2a04bee2a681cccb43518f2fed4975ace1c3fa4d0c39206843cdc743",
   "compare": "6f3ecd972661198ec259705d9cad0c978946f90f97fc0c4038d7d39ba1f3c6f0"
  },
  "fuel": {
@@ -125,11 +126,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "d87db1bd5b3723518f7329ff6afbcdf01ba48f73278d1c14f0378f7c5ba27527",
- "warm": "74781c243b5b7d3598792eb7554c46911dfb0f00de8dd6f0ead28dac60629618",
- "shoulder": "74781c243b5b7d3598792eb7554c46911dfb0f00de8dd6f0ead28dac60629618",
- "cold": "74781c243b5b7d3598792eb7554c46911dfb0f00de8dd6f0ead28dac60629618",
- "compare": "5da8d511bdebcaa1bd7c48c0c4670120dd23c527f85e86761ff98f718275aae6"
+ "all": "ad585bac9f2beea5af40335362bd9216f2b1ed297f466e5f292b3ffa60754316",
+ "warm": "11f1779147da21ce077f02922f627a9aad3d3c925ed498bf8d45c078b1264245",
+ "shoulder": "11f1779147da21ce077f02922f627a9aad3d3c925ed498bf8d45c078b1264245",
+ "cold": "11f1779147da21ce077f02922f627a9aad3d3c925ed498bf8d45c078b1264245",
+ "compare": "e2afcde3dac422fb4e096e95b4a636d5657439fd788766224a62c2525a575cc0"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

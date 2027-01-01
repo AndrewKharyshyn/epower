@@ -1,0 +1,126 @@
+{
+ "milestone": "M1012",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "spliceScriptSha256": "80651bab26eddf0735556f9cefd03ceb01222fd79ebfc8ec6847ed64a82f50aa",
+ "result": {
+  "nb": 4000,
+  "seed": 42,
+  "cluster": "calendar day",
+  "nDrives": 943,
+  "nDays": 177,
+  "nDrivesPaired": 932,
+  "nDaysPaired": 174,
+  "nWeeks": 33,
+  "byClass": {
+   "city": {
+    "nDrives": 828,
+    "nDays": 163,
+    "km": 4274.7,
+    "effectiveDays": 90.0
+   },
+   "mixed": {
+    "nDrives": 36,
+    "nDays": 30,
+    "km": 968.3,
+    "effectiveDays": 22.7
+   },
+   "highway": {
+    "nDrives": 68,
+    "nDays": 34,
+    "km": 7424.5,
+    "effectiveDays": 20.4
+   }
+  },
+  "discarded": 0,
+  "discardedWeek": 0,
+  "basis": "rated 5.0 Ah reference (documentary)",
+  "city": {
+   "point": 0.15889,
+   "supported": true,
+   "exploratory": false,
+   "lo": 0.1533,
+   "hi": 0.16524,
+   "weekLo": 0.151,
+   "weekHi": 0.16854,
+   "looMin": 0.15842,
+   "looMax": 0.16024,
+   "pointInside": true,
+   "showWeek": true
+  },
+  "mixed": {
+   "point": 0.10178,
+   "supported": true,
+   "exploratory": false,
+   "lo": 0.09876,
+   "hi": 0.10488,
+   "weekLo": 0.09813,
+   "weekHi": 0.10576,
+   "looMin": 0.10113,
+   "looMax": 0.10265,
+   "pointInside": true,
+   "showWeek": false
+  },
+  "highway": {
+   "point": 0.0737,
+   "supported": true,
+   "exploratory": false,
+   "lo": 0.06914,
+   "hi": 0.0801,
+   "weekLo": 0.06878,
+   "weekHi": 0.07824,
+   "looMin": 0.07274,
+   "looMax": 0.07485,
+   "pointInside": true,
+   "showWeek": false
+  },
+  "observed": {
+   "point": 0.10433,
+   "supported": true,
+   "exploratory": false,
+   "lo": 0.09606,
+   "hi": 0.11528,
+   "weekLo": 0.09632,
+   "weekHi": 0.11675,
+   "looMin": 0.10394,
+   "looMax": 0.10643,
+   "pointInside": true,
+   "showWeek": false
+  },
+  "selected": {
+   "point": 0.11058,
+   "supported": true,
+   "exploratory": false,
+   "lo": 0.10727,
+   "hi": 0.11472,
+   "weekLo": 0.10555,
+   "weekHi": 0.1159,
+   "looMin": 0.11018,
+   "looMax": 0.11116,
+   "pointInside": true,
+   "showWeek": true
+  },
+  "inflationPct": {
+   "point": 6.0,
+   "supported": true,
+   "exploratory": false,
+   "lo": -2.7,
+   "hi": 14.3,
+   "weekLo": -3.6,
+   "weekHi": 14.1,
+   "looMin": 4.2,
+   "looMax": 6.7,
+   "pointInside": true,
+   "showWeek": false,
+   "includesZero": true,
+   "showLoo": false
+  }
+ },
+ "blindAudit": {
+  "publishedPopulation": "reproduced: 943 drives / 177 days; observed 0.10433 [0.09606, 0.11528]; inflation 6.0 [-2.7, 14.3]; leave-one-day-out 4.2 to 6.7",
+  "strictVariant": "dropping 12 drives with a blank ens_outlier_v2: observed 0.10462 [0.09622, 0.11612]; inflation 5.7 [-3.39, 14.06]",
+  "flaw": "no arithmetic flaw; the inflation figure contrasts the fixed 40/10/50 weights with the observed mix and its sign is not established",
+  "selected": "reproduced: 0.11058 [0.10727, 0.11472], by week [0.10555, 0.1159]"
+ },
+ "deviations": "a third display site (the scenario note) and the capacity-reference note were also reworded; blank exclusion flags are kept, as in the published points",
+ "directorFinal": "changes (four display and record items, applied); no re-review needed"
+}
