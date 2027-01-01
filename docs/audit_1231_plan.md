@@ -128,7 +128,7 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | D11 | Start-rate ratio shown by SoC bin | done (M1018) |
 | dec. 2 | Fuel headline 6.123, old value noted | done (M1013) |
 | M998-01 | Interrupted-parking wording, heading above the total | partly (M1018): heading says uninterrupted-stop scenario; a parked-state model across interrupted gaps is not built |
-| M998-14 | Resistance presentation wording | todo |
+| M998-14 | Resistance presentation wording | done (M1031): ratio called a proxy, not the pack's internal resistance; paired estimates not added (Director) |
 | Intervals | Say which intervals cover day sampling only (L/100 km, engine hours per 10,000 km, starts per 100 km incl. debounce, resistance and spread slopes) | done (M1016: one statement on the Methods tab) |
 | Channels | Verify nothing reads "[VCM] Motor RPM" as speed (it is 64 x torque) or the raw ambient channel | done (checked: the motor RPM column is read only by tools/torque_decoder.py, never as speed; the raw ambient column is rejected) |
 | Unused keys | `engineRpmUnification`, `regenCaptureV2/V2H`, `crossVehicle`, `_retractedLifeEol`, `fullCellCaseStudy` out of the page payload after checking other readers | done (M1014: not embedded in the page; kept in the payload) |
