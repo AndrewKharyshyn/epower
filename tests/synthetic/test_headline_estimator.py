@@ -15,7 +15,7 @@ import numpy as np, pandas as pd
 import degradation_trends as DT
 
 BOUNDS = [("b1", 0.5, "test bound")]
-RULE = "fixed: clusterRobustOLS (M614)"
+RULE = "fixed: clusterRobustOLS"
 
 
 def make_dm(n_days=80, per_day=4, sd_day=3.0, sd_noise=3.0, slope=1.0, seed=7):

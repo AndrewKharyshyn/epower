@@ -19,5 +19,5 @@ ok("the two parts sum to totalKm", abs(to + af - m["totalKm"]) < 0.1)
 age = (d.max() - pd.Timestamp(v["registered"])).days / 365.25
 ok("carAgeNow equal across meta / cycleLife / seasonalLife and to (as-of - registered)/365.25", all(abs(b["carAgeNow"] - age) < 0.001 for b in (m, A["cycleLife"], A["seasonalLife"])))
 ok("odometer in meta equals the config reading", m["odometer"] == v["odometerKm"])
-ok("eligibility families named in the Overview line exist", {"Headline totals (km, kWh, GTC, duration)", "Current-integral energy metrics", "EV traction census (M53)"} <= {f["family"] for f in A["eligibility"]["families"]})
+ok("eligibility families named in the Overview line exist", {"Headline totals (km, kWh, GTC, duration)", "Current-integral energy metrics", "EV traction census"} <= {f["family"] for f in A["eligibility"]["families"]})
 print("META_SOURCES FAILS =", fails); sys.exit(1 if fails else 0)

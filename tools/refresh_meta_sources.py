@@ -9,7 +9,7 @@ import json, os
 import pandas as pd
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.chdir(ROOT)
-FAMILIES = ("Headline totals (km, kWh, GTC, duration)", "Current-integral energy metrics", "EV traction census (M53)")
+FAMILIES = ("Headline totals (km, kWh, GTC, duration)", "Current-integral energy metrics", "EV traction census")
 cfg = json.load(open("summary_config.json", encoding="utf-8"))["vehicle"]
 A = json.load(open("summary_arrays.json", encoding="utf-8"))
 dm = pd.read_csv("drive_master.csv", usecols=["date", "distance_km"], low_memory=False)

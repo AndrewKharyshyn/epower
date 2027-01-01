@@ -62,7 +62,7 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   // M804 (spec Rev 2): bound cold wording, coldNote follows inferenceAvailable, no-data rule agrees with the payload
   const rec = (r => r.former || r)(A.records.find(r => r.metric === 'Battery temp min'));      // M976: the lowest logged reading is the former value of the row when the support rule shows another one
   t('the coldest probe sentence is bound to the records row', all.includes('The coldest single pack-probe reading logged was ' + rec.value) && all.includes('(drive ' + rec.drive) && /pack behaviour below that is not observed/.test(all));
-  t('the cold note names the observed Cold class as exploratory when inference is available', cm.inferenceAvailable === true && all.includes(cm.observed + ' observed drives on ' + cm.nDaysObserved + ' days (' + cm.dateFrom + ' to ' + cm.dateTo + '); exploratory (M608)') && !/below the minimum support \(descriptive only/.test(all));
+  t('the cold note names the observed Cold class as exploratory when inference is available', cm.inferenceAvailable === true && all.includes(cm.observed + ' observed drives on ' + cm.nDaysObserved + ' days (' + cm.dateFrom + ' to ' + cm.dateTo + '); exploratory') && !/below the minimum support \(descriptive only/.test(all));
   const sz = A.ambientTable.rows.filter(r => r.m != null && r.m < 0);
   t('the sub-zero start count is bound to the ambient rows', all.includes(sz.length + ' recorded sub-zero starts on ' + new Set(sz.map(r => r.d)).size + ' day'));
   const minN = A.seasonalCharts._meta.cohortSuppressedBelowMinSupport.minDrivesForStatistics;

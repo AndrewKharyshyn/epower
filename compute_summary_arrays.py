@@ -1508,7 +1508,7 @@ def _risk_discharge_detail(_m, n_drives, H):
                 + f" (day-clustered 95% intervals; both arms are resampled by the same days; {d['nDrives']} drives, {d['nDays']} days). "
                 f"95% of these discharge seconds are at or below about {d['p95Pct']:.0f}%; the saturation screen requires more than {SATUR_LOAD_PCT:.0f}%. ")
     return (
-        f"M41 (2026-07-17) reframing: NOT generator saturation. Engine-on "
+        f"NOT generator saturation. Engine-on "
         f"discharge share in the 80-120 km/h band is reproducible across "
         f"the full logged window -- mean {_m['deficitMeanPct']}% of band "
         f"time, range {_m['deficitMinPct']}-{_m['deficitMaxPct']}%, "
@@ -1804,7 +1804,7 @@ def _records(dm, hs_load=None):
          ('class', 'vmax', 'engon')),
         ('Peak boost', f"{boost:.2f} bar" if boost is not None else None, boost_i,
          'Highest calculated boost. The logger app derives this channel from manifold pressure; '
-         'it is not a separate sensor (M976). Marks the '
+         'it is not a separate sensor. Marks the '
          'generator being driven at its high-power operating point, typically '
          'during high-speed buffer recharge legs (M41 reframing).',
          ('class', 'vmax', 'rpm')),
@@ -1859,7 +1859,7 @@ def _records(dm, hs_load=None):
         ('Widest SoC excursion (single drive)',
          f"{band:.1f} pp" if band is not None else None, band_i,
          'Largest span between a drive\'s SoC floor and ceiling. Equal by '
-         'construction to the deepest rainflow cycle of that drive (M17), so '
+         'construction to the deepest rainflow cycle of that drive, so '
          'it is also the dataset\'s deepest single DoD event.',
          ('class', 'trip', 'soc')),
         ('Lowest net battery draw (SoC-neutral)',
@@ -1875,7 +1875,7 @@ def _records(dm, hs_load=None):
          'Highest net depletion per 100 km (uncorrected basis). On short trips '
          'this is dominated by where the drive happened to end in the buffer, '
          'which is why net draw was retired as the headline efficiency metric '
-         'in favour of gross throughput (M35).',
+         'in favour of gross throughput.',
          ('class', 'trip', 'vmov')),
         ('Highest net battery draw (drives of at least 1 km)',
          f"{ndf_v:.1f} kWh/100km" if ndf else None, ndf_i,
@@ -1901,7 +1901,7 @@ def _records(dm, hs_load=None):
          'load-point quantization, transient power blending), not generator '
          'saturation' + _record_load_clause(hs_load) + 'sustained-saturation gate (load>85%, Id>30 A, '
          '>=5 s) fires 0 s corpus-wide. Gated to drives with >=120 s of band '
-         'time (M14).',
+         'time.',
          ('class', 'trip', 'engon')),
         ('Longest contiguous 130+ km/h discharge run',
          f"{hs:.1f} s" if hs is not None else None, hs_i,
@@ -2759,8 +2759,8 @@ def _powerfade_cadence_block(cs, emu):
     """M395: payload block `powerFade.cadenceSensitivity` + the statement shown on the dashboard, generated from the leaves (no typed numbers)."""
     if not cs or cs.get('status') != 'ok':
         return {'status': 'not_available', 'reason': (cs or {}).get('reason', 'not computed'),
-                'statement': 'Cadence-handling specifications not available on this build; the density adjustment (M170) is partial and no fade rate is claimed.'}
-    spec = ('HV-current-density adjustment (M170) is partial: across %d cadence-handling specifications the slope ranges from %s to %s mΩ/month and %s 95%% interval spans zero '
+                'statement': 'Cadence-handling specifications not available on this build; the density adjustment is partial and no fade rate is claimed.'}
+    spec = ('HV-current-density adjustment is partial: across %d cadence-handling specifications the slope ranges from %s to %s mΩ/month and %s 95%% interval spans zero '
             '(the published specification is %s); no fade rate is claimed.' % (cs['nSpecs'], cs['slopeMin'], cs['slopeMax'],
                                                                                 'every' if cs['allIntervalsSpanZero'] else 'not every', cs['publishedIsSpec']))
     out = dict(cs)
@@ -2844,7 +2844,7 @@ def _power_fade(dm, raw_loader=None):
     sig_clause = _powerfade_sig_clause(lo, hi, cs_block)
     cad_clause = (
         ' HV-current logging density, which changed mid-corpus with the PID configuration and biases this load-excited proxy upward, enters the trend as two '
-        'covariates (M170); the adjustment is partial. ' + cs_block['statement'] if cadence_controlled else
+        'covariates; the adjustment is partial. ' + cs_block['statement'] if cadence_controlled else
         ' WARNING: sampling cadence is NOT controlled on this build; HV-current '
         'logging density changed mid-corpus (CHANGELOG M126) and can bias the '
         'slope. Supply a raw_loader to engage M170 cadence normalization.')
@@ -2861,7 +2861,7 @@ def _power_fade(dm, raw_loader=None):
         'bTMohmPerDegC': t['bT_mohm_per_degC'],
         'nBoot': t['n_boot'],
         'cadenceControlled': cadence_controlled,
-        'cadenceAdjustment': 'partial: HV-current median interval + coverage covariates (M170); see cadenceSensitivity',
+        'cadenceAdjustment': 'partial: HV-current median interval + coverage covariates; see cadenceSensitivity',
         'cadenceSensitivity': cs_block,
         # --- M61 detection power ---
         'windowMo': round(window_mo, 2),
@@ -17185,7 +17185,7 @@ def _audit_eligibility(dm):
          **_dims(_mask_deficit),
          'basis': 'deficit_80_120_valid (>=120 s band time)',
          'note': 'condition-gated; never a 194-drive comparison'},
-        {'family': 'EV traction census (M53)',
+        {'family': 'EV traction census',
          **_dims(_mask_ev),
          'basis': 'ev_valid per-drive gate AND ens_outlier_v2-clean',
          'note': 'RPM/speed channel coverage gated'},
@@ -17197,7 +17197,7 @@ def _audit_eligibility(dm):
          **_dims(_mask_vsag),
          'basis': 'rest+load paired-sample subset',
          'note': 'selected: needs both rest and load reference samples'},
-        {'family': 'Cell-spread trend (M19)',
+        {'family': 'Cell-spread trend',
          **_dims(_mask_cellspread),
          'basis': 'loaded-spread adjusted, ens_outlier_v2-clean',
          'note': 'temperature/current-deconfounded loaded spread available'},
@@ -17666,7 +17666,7 @@ def _audit_gps_altitude_coverage(dm, raw_manifest):
 # underlying evidence, without cross-referencing two separate blocks.
 _CHANNEL_TO_FAMILY = {
     'hvCurrent':   'Current-integral energy metrics',
-    'cellMaxMin':  'Cell-spread trend (M19)',
+    'cellMaxMin':  'Cell-spread trend',
     'cellVoltage': None,   # full per-cell array: not consumed by any metric yet
     'gpsAlt':      None,   # no eligibility family; gpsAltitudeCoverage covers it
     'latlon':      None,   # not yet metric-gated to a specific family
@@ -19128,7 +19128,7 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
         # detail text renders instead -- change both or neither.
         'replaces': 'High-speed engine-on discharge (80-120 km/h) [legacy row]',
         'factor': 'High-speed engine-on discharge (80-120 km/h)',
-        'severity': 'INFO', 'status': 'REFRAMED (M41)',
+        'severity': 'INFO', 'status': 'REFRAMED',
         'detail': _risk_discharge_detail(_m, len(dm), (prev_arrays or {}).get('highSpeedEngineLoad'))}      # M981: tools/high_speed_engine_load.py refreshes the block and this text in its stage
     # P0-5 (2026-07-30): audit/provenance blocks now produced by the main
     # generator (previously out-of-band, so a clean rebuild dropped them).

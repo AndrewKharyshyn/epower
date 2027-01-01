@@ -313,7 +313,7 @@ def _tost(slope, se, delta, alpha=0.05, df=None):
 
 SE_BLOWUP_FACTOR = 25.0    # order-of-magnitude guard (M155): the singular case exceeds it by ~1e8, any valid fit is far under
 RE_SINGULAR_TOL = 1e-8     # day random-intercept variance at or below this is the singular boundary
-HEADLINE_RULE = 'fixed: clusterRobustOLS (M614)'
+HEADLINE_RULE = 'fixed: clusterRobustOLS'
 
 
 def validity_components(mm, co):

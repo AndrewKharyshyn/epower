@@ -24,7 +24,7 @@ SCOPE = ("ML16 ensemble-outlier labelling stage only (postprocess_master -> ens_
 for blk in (cfg["auditMetadata"]["determinism"], arr["determinism"]):
     blk["harness"] = HARNESS
     blk["scopeLabel"] = SCOPE
-    blk["releaseTest"] = ("release_check.py (M284) covers clean-environment front-end rebuild, validation and derived-artefact "
+    blk["releaseTest"] = ("release_check.py covers clean-environment front-end rebuild, validation and derived-artefact "
                           "consistency; a raw-CSV -> drive_master rebuild in a clean environment remains OPEN.")
 
 # (3) registry

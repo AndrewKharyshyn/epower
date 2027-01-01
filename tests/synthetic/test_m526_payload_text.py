@@ -63,5 +63,5 @@ for f in ("compute_summary_arrays.py", "m295_payload.py", "tools/m373_p2_splice.
 if os.path.isdir("tabtext"):
     for mode in ("all", "warm", "shoulder", "cold"):
         t = " ".join(open(os.path.join("tabtext", "fuel__%s.txt" % mode), encoding="utf-8").read().split())
-        assert "refreshed M281) are current" not in t and "superseded by the live rpmOptBand (M525)" in t, mode
+        assert "refreshed M281) are current" not in t and "superseded by the live rpmOptBand" in t, mode
 print("OK test_m526_payload_text: 9 leaves, rule 0 hits, controls, producer constants equal leaves")

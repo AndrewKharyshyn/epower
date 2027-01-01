@@ -29,6 +29,19 @@ In the one-shot out-of-time look (secondary, not alpha-controlled, not fully bli
 
 Disclosures: intervals exclude training uncertainty; none is given for calibration slope, Brier or log-loss in the result (post hoc, audit only: slope start 0.645 [0.487, 0.753], stop 0.985 [0.864, 1.062]); the jackknife used the bias-corrected centre, which the spec did not state (centring on the full estimate moves interval ends by at most 0.0048, states unchanged); the M984 refit and rolling CV had already seen later-period outcomes and M495 had flagged origin 2; the audit checked 7 held-out raw files, not the master MD5 or every raw identity. No refit, no threshold change. The dashboard still says the evaluation has not been run: corrected in a following change.
 
+## M1021 (2027-01-01): Dashboard text no longer carries bracketed milestone codes
+
+**Rationale.** Wording only: bracketed milestone codes and the 'M41 (2026-07-17) reframing' prefix are removed from reader text outside Methods, at their sources and in the published strings; the required raw/ originals (M366) label stays. Every rendered difference is a deleted code; no figure changes. Director wording review (go-with-changes, applied).
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Gates (runs/20261231T034618Z).** peak_convention_payload=ok; allyear_model=ok; m850_refresh=ok; soc_bands_linked=ok; study_refresh=ok; window_use_episodes=ok; carry_decimation_leaves=ok; prune_carried=ok; dependency_audit=ok; stamp_basis=ok; restamp_ingest=ok; stamp_dependencies=ok; leaf_guard=gate_failed -> gate_failed.
+
+**Delta flags.** powerFade: reading changed (powerFade.A2: withinSeedNoiseOfZero -> excludesZero); cellSpreadSupport: floor20 winner within 0.2 mV of the runner-up on another day (near-tie); winterFreeze: first sub-zero pack reading (E1): refit as a NEW VERSION, route to the Director.
+
+**Files.** `analyses/M1021_spec.md`, `analyses/M1021_result.json`.
+
+
 ## M1020 (2027-01-01): Registrations before the winter scoring (general audit of 2026-12-31, Reg 1, D4, D7)
 
 **Why.** The formal looks of 2027-05-11 need their estimators, significance plan and claims fixed before the winter drives are seen.

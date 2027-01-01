@@ -211,7 +211,7 @@ def splice(A, blk, master_md5="", now=None):
     rf = (new.get("generatorTractionRecon") or {}).get("rpmFinding")
     if isinstance(rf, dict):                                      # the only change to an existing block: a label; the numeric leaves stay byte-unchanged
         rf["supersededBy"] = KEY
-        rf["supersededNote"] = "numeric leaves are the one-off 410-drive pass (397 drives with engine-on time) and are not refreshed; the live occupancy with a day-clustered interval is in rpmOptBand (M525)"
+        rf["supersededNote"] = "numeric leaves are the one-off 410-drive pass (397 drives with engine-on time) and are not refreshed; the live occupancy with a day-clustered interval is in rpmOptBand"
     old = (A.get("_artifactStamps") or {}).get(KEY)
     if old and A.get(KEY) == blk and old.get("corpusHash") == master_md5:
         new["_artifactStamps"][KEY] = old

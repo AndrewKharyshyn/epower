@@ -819,7 +819,7 @@ if _xb:
        and abs(_ti["inflationPct"]["point"] - (_ti["selected"]["point"] / _ti["observed"]["point"] - 1) * 100) < 0.15)
     _charts415 = {k: t for k, t in T.items() if k.startswith("charts__") and not k.endswith("__compare")}
     ok("A2 REQUIRED M415 Charts dumps (All / Warm / Shoulder): the exposure-basis note with the rated label, the factor line, the legacy values and the threshold-scenario label",
-       len(_charts415) >= 3 and all(("Exposure basis (M415)" in t and _xb["labels"]["rated"] in t and _xb["factor"]["line"] in t and _xb["labels"]["thresholdScenario"] in t
+       len(_charts415) >= 3 and all(("Exposure basis." in t and _xb["labels"]["rated"] in t and _xb["factor"]["line"] in t and _xb["labels"]["thresholdScenario"] in t
                                      and ("%.1f GTC, %.1f FCE" % (_xb["legacy"]["meta"]["gtcSum"], _xb["legacy"]["meta"]["fceSum"])) in t) for t in _charts415.values()))
     ok("A2 REQUIRED M415 session-ledger section header carries the legacy-basis tag (Methods dumps)", all(_xb["labels"]["ledger"] in t for k, t in T.items() if k.startswith("methods__") and not k.endswith("__compare")))
     ok("A2 REQUIRED M415 C-rate map shows the rated C-rate label and no assumed-capacity wording is paired with the rated values (Charts All dump)",
@@ -851,9 +851,9 @@ _cm = (A.get("cohortMeta") or {}).get("cold") or {}
 _crow = [r for r in (A.get("ambientTable") or {}).get("rows", []) if r.get("c") == "cold"]
 _cd = sorted({r["d"] for r in _crow})
 _cn = _cm.get("nObserved", len(_crow))
-# M804: when the Cold class meets the count rule (inferenceAvailable) the note is "N observed drives on D days (from to to); exploratory (M608)" (no date list); below the rule it keeps the M327 wording with the date list
+# M804: when the Cold class meets the count rule (inferenceAvailable) the note is "N observed drives on D days (from to to); exploratory" (no date list); below the rule it keeps the M327 wording with the date list
 if _cm.get("inferenceAvailable"):
-    _cexp = f"Cold: {_cm.get('observed', _cn)} observed {'drive' if _cm.get('observed', _cn) == 1 else 'drives'} on {_cm.get('nDaysObserved')} {'day' if _cm.get('nDaysObserved') == 1 else 'days'} ({_cm.get('dateFrom')} to {_cm.get('dateTo')}); exploratory (M608)"
+    _cexp = f"Cold: {_cm.get('observed', _cn)} observed {'drive' if _cm.get('observed', _cn) == 1 else 'drives'} on {_cm.get('nDaysObserved')} {'day' if _cm.get('nDaysObserved') == 1 else 'days'} ({_cm.get('dateFrom')} to {_cm.get('dateTo')}); exploratory"
 else:
     _cexp = f"Cold: {_cn} observed {'drive' if _cn == 1 else 'drives'} on {len(_cd)} {'date' if len(_cd) == 1 else 'dates'} ({', '.join(_cd)}), below the minimum support"
 ok("A2 REQUIRED Cold observed count and date shown from the payload", any(_cexp in t for t in T.values()), _cexp)
@@ -1037,7 +1037,7 @@ if _lc.get("stratified"):
                                 "an independent plain-OLS re-derivation gives %.2f, 95%% CI %.2f to %.2f: a method disagreement, the side of zero being estimator- and seed-dependent and marginal" % (_st["independentOlsRederivation"]["variants"]["original"]["estimate"], *_st["independentOlsRederivation"]["variants"]["original"]["ci95"]),
                                 "no decision flips in any variant" if _st["nFlips"] == 0 else "decision flips: %d" % _st["nFlips"])) for t in T.values()))
     ok("A2 REQUIRED M380 EnergyIntensity note line: fast-cadence share of the Warm and Shoulder gross throughput bound to the payload",
-       any(("Logger-cadence regime (M380): fast-cadence drives carry %.1f%% of the Warm and %.1f%% of the Shoulder gross throughput" % (_wf["shareOfCohortGrossThroughput"] * 100, _sh["shareOfCohortGrossThroughput"] * 100)) in t for t in T.values()))
+       any(("Logger-cadence regime: fast-cadence drives carry %.1f%% of the Warm and %.1f%% of the Shoulder gross throughput" % (_wf["shareOfCohortGrossThroughput"] * 100, _sh["shareOfCohortGrossThroughput"] * 100)) in t for t in T.values()))
 # M364 (buffer-thesis wording: qualified description, derived badges)
 _src = open("xtrail_summary.jsx", encoding="utf-8").read()
 _all_t = " ".join(T.values())
