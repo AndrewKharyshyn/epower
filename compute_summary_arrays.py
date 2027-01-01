@@ -1522,7 +1522,7 @@ def _risk_discharge_detail(_m, n_drives, H):
         f"{_m['saturTotalS']} s across all {int(n_drives)} drives "
         f"({_m['saturDrivesN']} affected, {_m['saturCoverageN']}-drive PID "
         f"coverage) -- a null result. Transient dual-channel peaks remain "
-        f"real and confirmed (213 A engine-charge, 36.4C, Jun19). Battery "
+        f"real and confirmed (the peak charge current is listed on the Records tab). Battery "
         f"cycling at high speed is consistent with a control strategy; "
         f"generator reserve is not logged.")
 
@@ -1729,8 +1729,7 @@ def _records(dm, hs_load=None):
          ('class', 'trip', 'vmax', 'pack')),
         ('Traction motor temperature', f"{tmo:.0f}\u00b0C" if tmo is not None else None, tmo_i,
          'Hottest stator reading. Tracks pack temperature more strongly than '
-         'speed (shared cooling environment) and stays far under the ~150\u00b0C '
-         'class limit for this machine.',
+         'speed (shared cooling environment).',
          ('class', 'trip', 'vmax', 'pack')),
         ('Oil temperature peak', f"{toil:.0f}\u00b0C" if toil is not None else None, toil_i,
          'Hottest engine oil -- the slowest thermal mass in the generator set, '
@@ -2376,7 +2375,7 @@ def _highway_vs_city_master(dm):
 
     # 5. Peak charge currents, by source channel (true extrema, attributed)
     def chan_peak(sub, col, lbl_name):
-        s = sub[col].dropna()
+        s = sub[col].dropna().abs()          # M1011 (audit F1): charge current is stored negative, so the peak is the largest magnitude
         if not len(s):
             return None
         idx = s.idxmax()

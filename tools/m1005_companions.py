@@ -12,6 +12,7 @@ import pandas as pd
 import compute_drive_summary_v6 as V6
 import regime_reader as RR
 import capacity_ref as CAP
+import exposure_frame as EF
 
 MASTER = os.path.join(ROOT, "drive_master.csv")
 ARR = os.path.join(ROOT, "summary_arrays.json")
@@ -148,12 +149,20 @@ def counting(dm, A):
     kr, nr = km("rf_efc")
     if nf != T["nDrivesWithPairs"]:
         raise SystemExit("STOP S4: the throughput drive set (%s) is not the master fce set (%d)" % (T["nDrivesWithPairs"], nf))
-    energy = float(dm.fce.sum())
+    # M1011 (audit N02): every row on the headline rule, per-km rates from the unrounded sums over the same drives
+    mask = dm.fce.notna()
+    frames = {r: EF.exposure_frame(dm, rule=r)[mask] for r in (T["rule"], T["otherRule"])}
+    head, other = frames[T["rule"]], frames[T["otherRule"]]
+    charge, charge_other = float(head.fce.sum()), float(other.fce.sum())
+    energy = float(head.gross_throughput_kwh.sum()) / (2 * CAP.CAP_KWH_LEGACY)
+    standard = float(head.gross_discharge_ah.sum()) / CAP.CAP_AH_RATED
+    if abs(charge - T[T["rule"]]["fceRated"]) > 0.1 or abs(standard - A["metricConvention"]["efcStandard"]) > 0.1:
+        raise SystemExit("STOP S4: the counting sums differ from the payload (%.2f / %.2f)" % (charge, standard))
     mk = lambda key, label, v, k, n, **x: {"key": key, "label": label, "cycles": round(float(v), 1), "km": k, "nDrives": n, "per1000km": round(float(v) / k * 1000.0, 2), **x}
-    return {"rows": [mk("charge5Ah", "Charge throughput, FCE (two 5 Ah passes of charge)", T[T["rule"]]["fceRated"], kf, nf, otherRuleCycles=T[T["otherRule"]]["fceRated"], otherRulePer1000km=round(T[T["otherRule"]]["fceRated"] / kf * 1000.0, 2)),
+    return {"rows": [mk("charge5Ah", "Charge throughput, FCE (two 5 Ah passes of charge)", charge, kf, nf, otherRuleCycles=round(charge_other, 1), otherRulePer1000km=round(charge_other / kf * 1000.0, 2)),
                      mk("energy2p1", "Energy throughput, FCE (two 2.1 kWh passes; capacity not verified)", energy, kf, nf),
                      mk("rainflow", "SoC rainflow, depth-weighted (rainflow-EFC)", A["meta"]["rfEfcSum"], kr, nr),
-                     mk("standardEfc", "Standard EFC (discharge throughput / 5 Ah)", A["metricConvention"]["efcStandard"], kf, nf)],
+                     mk("standardEfc", "Standard EFC (discharge throughput / 5 Ah)", standard, kf, nf)],
             "rule": T["rule"], "otherRule": T["otherRule"], "note": "each count is divided by the km of its own drive set; the conventions are different quantities and are never mixed"}
 
 

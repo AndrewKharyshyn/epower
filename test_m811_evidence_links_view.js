@@ -1,3 +1,5 @@
+// M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
+// M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1009: pins re-pinned (turnover per km on paired drives, analyses/M1009_spec.md); old pins reproduced from the origin/main build.
 // M1008: pins re-pinned for the two added Methods tables (coverage ranges, decimation brackets); old pins reproduced from the origin/main build.
 // M1007: charts pins re-pinned (turnover scenario views on the rated basis, analyses/M1007_spec.md); old pins reproduced from the origin/main build.
@@ -61,75 +63,75 @@ const mask = s => s.replace(/\s+/g, '').replace(/[0-9][0-9.,]*/g, '#');
 // M986: fuel pins re-pinned (new weekly fuel consumption section with season and ambient; analyses/M986_spec.md).
 const PIN_OTHER = {
  "overview": {
-  "all": "b94e5829b1234d65a7229eae17978e8baafa86ccd70cab9a8a1e5aa06f989a11",
-  "warm": "14b6068372a4a0e90195bb9eba70f30531939e30d4095f557a414c9e514831b1",
-  "shoulder": "95abc075925dcd63448d6b5cd8c3d44dfe6ee4f4e4f07f31c5caf6ccad1209ad",
-  "cold": "c85d68e536f1b4a68c8af398c95c1af0c6b141f085133de372b5bf84b257485e",
-  "compare": "ae98d6ee96af0dcbe953935a89de9e40ed3c8381f5e213a578596ca08127cd04"
+  "all": "383055ed859930ec29265e161fdae4eb3cfa4a2ee0680e0cbd05d0001412b079",
+  "warm": "0121dd16a5e700829f72e2e927dd910ab0c37055efe3ff9933fb4e157aced794",
+  "shoulder": "fe31ffc198a4804d6613de1352b80d14801979ade0a4765bf32926bb610a5d29",
+  "cold": "3f4a9ddb9c654c8de31c19f9157435ed7253c07c87e9e91297f2b9edcb6a012e",
+  "compare": "3a5c9917213df3646745cf19e81e12f8e916163cbef2f01c4d4370cfd1287e28"
  },
  "charts": {
-  "all": "233b8f5a259a993016f60054fba9a7ac8951905aaeb34cf9438e3f5596e6011a",
-  "warm": "348bc33ac901b1a0b959293437de68c1f5d161dd60e97026810e62ff9e7e34d2",
-  "shoulder": "809fd5e3fb0e57c1d2280a9c7802d40438350cb633f54eba78a042e81367015c",
-  "cold": "7ffac8b8c091de1c629b1f1831d3d5525beca8ce89f00e3359832de26e35ca86",
-  "compare": "6f3ecd972661198ec259705d9cad0c978946f90f97fc0c4038d7d39ba1f3c6f0"
+  "all": "aec89e3ce933619d39b70553180eccf93739ceba53f3988bcabeddeb3f33797c",
+  "warm": "40b004fe47269b9575589f71064ff6c75a2d76329daed3048da64c8f90b57e82",
+  "shoulder": "b3e8410e2160b7e18751349bb42d546ac7b8f18eb5004d01a9c6dba517401415",
+  "cold": "12ba3851901c377a5a38b59f13c998a9100e1c46541c9cc62c248c94b8daf133",
+  "compare": "3fd3034489b1901996c7ef4ab39e08f90ffec4cb876bf41032df49254042c809"
  },
  "fuel": {
-  "all": "b24ed376c11f0425d4859a23ee370e1a18b2f69661464edaef27f65232085407",
-  "warm": "05a928c8c59a2d72cc71858ac2782ea5def35d4a850d903ddd3269d17a8f3c33",
-  "shoulder": "0a5855ff87024da3eea68c15bf8e200595c3daf6df8e904b2a36cdca8d18e2e0",
-  "cold": "e58e042af4faeb9b1d2813167a30d0188ff8035de9df5b884ac8c0dd641d7fd4",
+  "all": "52550832396a92f3c1aa915dc98aacac5363ced19baf2d331380ff8d5fdf9047",
+  "warm": "0b1e386df383a6591dda1d4a7adf477859463b854f8ca85b845e1bf3a8f6b3c3",
+  "shoulder": "938086214b601f42b7398e84f676e538e4571476886a3602b63430d2564444c9",
+  "cold": "b0cb473b8aaba891cab18f1e7f14f1521701160e1d98f48932e1c11ce5cb7e96",
   "compare": "810f674b8cea193ca9148e1b3ff5b2674445f0d3fd4fefac917c0ffd542852a2"
  },
  "distribution": {
-  "all": "b047136f1c33e3559bfd556821fde9de0bcd6749e479b2f9995824c059a073d0",
-  "warm": "d8c392705cfe3b8be794eafb86096b1c5011deaeb8285c863ec899a71ff6fc10",
-  "shoulder": "b48f554787917b97edab1ef2bcb9f97e438e87b3788b0c70d7dee7efccc53936",
-  "cold": "1d6c622fa7808e654af945f44aef17c5390237a8865433679c630f6134214b09",
+  "all": "03b47bfb85d796642093066defd143bafd910b7014cbd9837f8a5e7baae30b5d",
+  "warm": "89d3df919b1758e7a78f1e6d090f74274ce4aa51bdbfed668c3f68a5da093b8d",
+  "shoulder": "22bfdc96a52c6b36fcbec01936931e5041e0de5fbb94b4b8e369143ee11898e2",
+  "cold": "2e72ebe20b10f424bcb1cb06cabf1e24b6b02afe1c086927a4e185886b2e7933",
   "compare": "03c0232e78381760aa0e4b5ef6cb2bf09293634139164393a643b341fe5063a7"
  },
  "highway vs city": {
-  "all": "c62ce7edfcd9146c5179e86727e8acf810d4bb41380edeb8fd8f3189cf32eadb",
-  "warm": "598ed32d8b3696ce94274c48591a5e81dc125256ffa92af65a4e8db9125de84c",
-  "shoulder": "380c7e8637e35a6dc1389f9c5b66eb6fe5afa0b9ebc02d6356dfc41875403914",
-  "cold": "a745f5923220cb5883beef84316e26c6c2832019ae96bb0b8f1303a79e52f2f7",
-  "compare": "1da9bae450bcdf72e723bfcb942a74af8cb1a6fa1c8c62c2981540a484b97314"
+  "all": "e5a5792b7d43bdf9d55eada241f66fe3fd49dc44fe18530a07e29c4e3373b42e",
+  "warm": "caeae9d2e96b4f9b86eb91e77b37823f348415ffa667dc32009f6c537e8adc6d",
+  "shoulder": "107d3691af13f5fc436c56e2f1336ba960a4aab652af11114c03f953fdab0dec",
+  "cold": "678c8ba69e3f39ff14344c95bd5dafd845da738fcf7eaa9db8fdff762d829028",
+  "compare": "8bd6983384bc2bceda284989ca6e227229a54eb88fe51a77ed3498dfe9a845ea"
  },
  "thermal": {
-  "all": "4ba9a37cc1c0b81acf5b14ef3842855ae78ec29c4bd0f57c34f6e5933c845d6a",
-  "warm": "a2d7e7191b721e0da936034b4bc5cd873791dec51b7c56183dd23b4b71384d98",
-  "shoulder": "a2d7e7191b721e0da936034b4bc5cd873791dec51b7c56183dd23b4b71384d98",
-  "cold": "4a406678b9140c1037dde98ca00f312afe435c092ce38d9453dd637d9840d8d7",
-  "compare": "626b459ce67b06650b597db2f6ddf8dcf33e15cb4cc3bccd776b9570499370ad"
+  "all": "124c34ae2129a83d8d2b20496e357e6a81c6e72d638cf37fb917cf3f54b8e26d",
+  "warm": "f0594efdd73a63c25651e8e0d195989ef9de8b0562ca56ed369632c7b4176765",
+  "shoulder": "f0594efdd73a63c25651e8e0d195989ef9de8b0562ca56ed369632c7b4176765",
+  "cold": "1636a37f2dbf73335a282ec961c191b7b8496347466308ddd184a5dc96cc0762",
+  "compare": "80f3f240f8d000fc8c4260a0495e8546dfdcfe9e8b240970aa7ff3424bb72ec8"
  },
  "records": {
-  "all": "baf3f14944575c5363ba4260fe902b60003e2dc6a7b0e163d1eb95df086eef52",
-  "warm": "449ae1bfb2766f0cf0211eb822679fdfe26abccfc748e75091a31c94bcb556e6",
-  "shoulder": "449ae1bfb2766f0cf0211eb822679fdfe26abccfc748e75091a31c94bcb556e6",
-  "cold": "449ae1bfb2766f0cf0211eb822679fdfe26abccfc748e75091a31c94bcb556e6",
-  "compare": "d514731e27e0772e7cb0f8e4c5c3e02669a856aebe4c6469f66e6b7ab0faa057"
+  "all": "b28cfd4926fb2619e4c61fb5290a63b30d4704a7819572bda1af9a5823cce4a1",
+  "warm": "25ccfcf9ecc8daf2fc943f2bbfb7d0b6fffcaae54f6cb901d6c21e0ac1be2149",
+  "shoulder": "25ccfcf9ecc8daf2fc943f2bbfb7d0b6fffcaae54f6cb901d6c21e0ac1be2149",
+  "cold": "25ccfcf9ecc8daf2fc943f2bbfb7d0b6fffcaae54f6cb901d6c21e0ac1be2149",
+  "compare": "35934e8c285a00127a0a3509e476af5a5dc900be3596985f480ac2f48c013a99"
  },
  "health": {
-  "all": "d81b72303f0e1b4965108d3d5fe83d5c8d58cf5686b091ff4ca3ede79fdf133f",
-  "warm": "759339f5e3197a587d2953695d5946982b67d71f3b84da8959eb3353dd819a8d",
-  "shoulder": "759339f5e3197a587d2953695d5946982b67d71f3b84da8959eb3353dd819a8d",
-  "cold": "759339f5e3197a587d2953695d5946982b67d71f3b84da8959eb3353dd819a8d",
-  "compare": "ee93c4c5152ce41598dec7a5cf4d02b3c84d4d01449d60f5c92715fb2097d7d2"
+  "all": "09d7d02d45d7a3dc619ebe458771c95bb38b7de752d3941cb8e6176636625f5d",
+  "warm": "76681b8cc0ff775e5a820edd60855b107d1f9ee0cc36845bf8aa086bfd596f9a",
+  "shoulder": "76681b8cc0ff775e5a820edd60855b107d1f9ee0cc36845bf8aa086bfd596f9a",
+  "cold": "76681b8cc0ff775e5a820edd60855b107d1f9ee0cc36845bf8aa086bfd596f9a",
+  "compare": "eb47ca7600738b18989f9ba7994c7566a11ef1537a4e444853b4dde6109ecf2b"
  },
  "methods": {
-  "all": "3d31e4ff853d030fecc8487546097f2f1abc2b5f088d9eaa6e699a3055502875",
-  "warm": "66013e5737b0f12d2a2c7b04683b0dedc59f729a804d986d2a8a9de9e054296a",
-  "shoulder": "66013e5737b0f12d2a2c7b04683b0dedc59f729a804d986d2a8a9de9e054296a",
-  "cold": "66013e5737b0f12d2a2c7b04683b0dedc59f729a804d986d2a8a9de9e054296a",
-  "compare": "025b11763cd7b4b14a1e2500794f98b4fb06c756160f32f5032fc7122c5cb155"
+  "all": "c3a99348161b0b487cacae831167edc266a025df960709de70a85f8afcfb0aec",
+  "warm": "ca7290e1840957b25124223b0122857fa671dda993856ed8d05bc8ad0e99b51a",
+  "shoulder": "ca7290e1840957b25124223b0122857fa671dda993856ed8d05bc8ad0e99b51a",
+  "cold": "ca7290e1840957b25124223b0122857fa671dda993856ed8d05bc8ad0e99b51a",
+  "compare": "593f5f99e124463ede175c3d017ed3c3954aebf108f4fd8322a39d20e55cad78"
  }
 };
 const PIN_CONCL = {
- "all": "d87db1bd5b3723518f7329ff6afbcdf01ba48f73278d1c14f0378f7c5ba27527",
- "warm": "74781c243b5b7d3598792eb7554c46911dfb0f00de8dd6f0ead28dac60629618",
- "shoulder": "74781c243b5b7d3598792eb7554c46911dfb0f00de8dd6f0ead28dac60629618",
- "cold": "74781c243b5b7d3598792eb7554c46911dfb0f00de8dd6f0ead28dac60629618",
- "compare": "5da8d511bdebcaa1bd7c48c0c4670120dd23c527f85e86761ff98f718275aae6"
+ "all": "2f3340db92215f1e0f6dabf4cd34a323f1d6a02a13f5ed732cfd6a49c9efd02b",
+ "warm": "5a8a53efee21cda412f333a96995cf18bf1fdab591dcad0d3a63f6631819fccb",
+ "shoulder": "5a8a53efee21cda412f333a96995cf18bf1fdab591dcad0d3a63f6631819fccb",
+ "cold": "5a8a53efee21cda412f333a96995cf18bf1fdab591dcad0d3a63f6631819fccb",
+ "compare": "422e168f56dd02fd6648956308318bd45f77c8dce25e2103dd146a7daef2be50"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);

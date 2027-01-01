@@ -27,9 +27,10 @@ Then M1010, M1011, M1012, M1013, M1014. One payload branch at a time. Milestone 
 ## Precondition
 | Item | Content | Status |
 |---|---|---|
-| M1009 | N03: 207.2 km without Ah leave the turnover-per-km denominators (550.5/urban etc.) | doing (other session) |
+| M1009 | N03: 207.2 km without Ah leave the turnover-per-km denominators (550.5/urban etc.) | done (PR 675) |
 
 ## M1010: ingestion and recovery safety (tooling only; no published number changes)
+Merged as PR 677 (merge d33e12e3). The work package below headed M1011 carries CHANGELOG number M1012, because a parallel session took M1011 (PR 676, small cleanups); later packages shift the same way.
 | Item | Content | Status |
 |---|---|---|
 | E1 | `tools/m1008_w5.py` re-stamps when the master hash differs; changed-MD5 test | done |

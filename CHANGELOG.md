@@ -4,6 +4,20 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1012 (2027-01-01): Published figures and text, first part (general audit of 2026-12-31)
+
+**Why.** The audit of 2026-12-31 found a peak charge table that showed minima as peaks, a cycle-count table with one row on the older integration rule, a stale evidence ledger and sentences that their own figures did not support.
+
+**Figures changed.** Peak charge current by drive type now reports the largest magnitude (urban 207 A, highway 213 A; it had shown 50 A and 144 A). Cycle table: energy-throughput count 572.7 (45.13 per 1,000 km), with the older-rule and standard counts per km from unrounded sums (50.19, 51.50). Start support uses the age of the sample at the end of each second (owner decision 4): supported onsets 7,460. Evidence ledger rebuilt from the current model scores (start PR-AUC 0.0538). The exceedance note follows its share.
+
+**Wording.** Highway SoC band described as higher at both ends; design intent and control strategy stated as not identified or as a hypothesis; observed temperatures are no longer called ceilings; cold-season statements match the logged period; the warm-up, debt-recovery, low-speed SoC and month-comparison captions match what the charts show; "absolute load" added; untraceable worked figure removed. The replaced wordings are rules in `language_gate.py` (M1012-*).
+
+**Checks.** Unchanged-code build A equals the published value at every spliced leaf (`tools/m1012_splice.py`). Blind audit (claim and data only): energy count, standard count and peak currents reproduced; start counts reproduced within 0.3 % (10,283 and 7,475 against 10,257 and 7,460), not exactly; the older-rule per-km figure was not reproducible from the stated definition. Rendered-text guards re-pinned; semantic gate passes.
+
+**Not done here** (kept in `docs/audit_1231_plan.md`): resistance and spread-slope tables, cooling-time-constant table, debt-recovery incidence estimate, precision and interval disclosures, retired payload keys, new gates, documentation refresh.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged). Estimated, point figures are not article figures.
+
 ## M1011 (2026-12-31): Small cleanups from the open list
 
 **Change.** Two provenance strings only: the dated M41 record dischargeDecomp now says it is superseded by M981; the batteryVsAmbient note says the mean of the pack probes present (up to four), not a 4-sensor mean. No figure changes and no dashboard text changes. Closed in docs/open_items.md after checking: the -36 C / -40 C readings (no change), the regeneration time gaps (already fixed by M1004), the M956 leftovers, and the turnover basis line.

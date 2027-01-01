@@ -19,7 +19,8 @@ assert E.support_class(ts, np.array([0.0, 900.0, 0.0, 0.0, 900.0]), grid, 4, 3) 
 assert E.support_class(np.array([0.2, 8.2]), np.array([0.0, 900.0]), grid, 8, 3) == "noFreshSample"      # the last sample before the window is far too old
 assert E.support_class(np.array([5.2, 8.2]), np.array([0.0, 900.0]), grid, 5, 3) == "noFreshSample"      # nothing at all before the first window seconds
 assert E.support_class(ts, rv, grid, 4, 4) == "supported"
-
+# M1012 (audit N07): the age is taken at the end of the second: a sample 2.95 s before that end is stale
+assert E.support_class(np.array([0.05, 3.2]), np.array([0.0, 900.0]), grid, 3, 1) == "noFreshSample"
 rng = np.random.default_rng(1)
 day = ["2026-01-%02d" % (1 + i // 4) for i in range(80)]
 m = np.repeat(np.arange(20), 4) / 10.0
