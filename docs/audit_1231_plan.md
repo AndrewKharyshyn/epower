@@ -174,8 +174,8 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | Item | Content | Status |
 |---|---|---|
 | Cards | Title, one-sentence result, chart, n and interval line; provenance and history into collapsed blocks; order existing cards as the first reading path | todo |
-| Type | 11 px minimum | todo |
-| a11y | `th scope`; SVG labels (59 of 157 missing); keyboard path for the 10 hover handlers (M998-19) | todo |
+| Type | 11 px minimum | partly (M1029): HTML text only; SVG text left |
+| a11y | `th scope`; SVG labels (59 of 157 missing); keyboard path for the 10 hover handlers (M998-19) | dropped: owner decision, as reported by the session doing the readability rows |
 | Overview | Cutoff and supported / unresolved / later km on one line; sign legend; month-end labels | todo |
 | Charts | Weeks of support and masked bins on the power map; duration-weighted view; hours per bin; "4s / 4.88s" and risk-map overlaps | todo |
 | Fuel | Margins on 14-day and interval labels; mark n = 6 highway and 32.6 km 120+ bin; row names; round ticks; fixed trip set for warm-up; common 714-drive toggle and inferred-flow line style on the energy diagram | todo |

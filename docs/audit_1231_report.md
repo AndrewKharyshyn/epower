@@ -1,26 +1,26 @@
 # Audit of 2026-12-31: status of every item
 
-Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the same rows in plan order). Status words mean: **done** = merged and checked; **partly** = some of the item is done, the note says what is missing; **not started** = no work yet; **waiting** = needs data, a date or the owner.
+Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the same rows in plan order). Status words mean: **done** = merged and checked; **partly** = some of the item is done, the note says what is missing; **not started** = no work yet; **waiting** = needs data, a date or the owner; **dropped** = the owner decided not to do it.
 
 | Status | Rows |
 |---|---|
 | done | 85 |
-| partly | 16 |
-| not started | 32 |
+| partly | 17 |
+| not started | 30 |
 | waiting | 16 |
+| dropped | 1 |
 | total | 149 |
 
-Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 680 to 684), M1018 (PR 685) and M1020 (registrations). `drive_master.csv` is unchanged (948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`). No figure was approved for the article.
+Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.csv` is unchanged (948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`). No figure was approved for the article.
 
 ## What matters most among the open items
 
-1. **The one-shot M495 held-out look**: the registrations it waited for are done (M1020); it runs next, once, as its own milestone.
-2. **New analyses** A1 to A5 and the M852 amendment: none started.
-3. **Laptop readability and charts** (about 15 rows): none started.
-4. **Disclosures that need a computation**: current offset and channel choice (Precision), GPS distance scale (Dist), torque alignment.
-5. **Owner's own action**: keep logging with frozen logger settings to mid-June 2027.
+1. **New analyses still open**: uncertainty displays (A4), matched comparisons (D3) and the M852 amendment.
+2. **Dashboard cards**: the M1023 buffer analysis has none.
+3. **Disclosures that need a computation**: current offset and channel choice (Precision), torque alignment.
+4. **Owner's own action**: keep logging with frozen logger settings to mid-June 2027.
 
-## Not started (32)
+## Not started (30)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -39,8 +39,6 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | D3 | Matched-condition comparisons | todo |
 | Emulator prereq | Cloud clock lag per channel and journey (+16 s on speed); cloud conflict log (27 long pauses, 26 negative odometer steps) | todo |
 | Cards | Title, one-sentence result, chart, n and interval line; provenance and history into collapsed blocks; order existing cards as the first reading path | todo |
-| Type | 11 px minimum | todo |
-| a11y | `th scope`; SVG labels (59 of 157 missing); keyboard path for the 10 hover handlers (M998-19) | todo |
 | Overview | Cutoff and supported / unresolved / later km on one line; sign legend; month-end labels | todo |
 | Charts | Weeks of support and masked bins on the power map; duration-weighted view; hours per bin; "4s / 4.88s" and risk-map overlaps | todo |
 | Fuel | Margins on 14-day and interval labels; mark n = 6 highway and 32.6 km 120+ bin; row names; round ticks; fixed trip set for warm-up; common 714-drive toggle and inferred-flow line style on the energy diagram | todo |
@@ -57,7 +55,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Public package | Code, schema, derived per-drive table; no coordinates, identifiers or identifiable times; one EFC definition in the main text | todo |
 | Nissan ref | 5 Ah, 66.0 kW at 80 % SoC, 0.210 Ohm: verify pack and test conditions; never compare field values as a percentage of fade | todo |
 
-## Partly done (16)
+## Partly done (17)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -77,6 +75,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Gates | Per-type max equals Records max; no live corpus count inside a frozen-study sentence; direction words from the sign; no all-empty column; one definition, interval and ID set per displayed number; each fails on the old wording | partly (M1015): highway-band direction words derived from the signs; test that the ledger matches the model block; the other listed gates not built |
 | Docs | `m998_audit_plan.md` W2-W5 status; two stale lines in `open_items.md`; open_items block list and M980 / M957 lines | partly (M1014): m998 plan closed; open_items already carries the M1011 closures |
 | Capacity | State non-identifiability with its number | partly (M1016): non-identifiability stated; no number attached |
+| Type | 11 px minimum | partly (M1029): HTML text only; SVG text left |
 
 ## Waiting (16)
 
@@ -98,6 +97,12 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Scoring | 2027-02-11 descriptive look only; 2027-05-11 formal looks: M948, M949, winter P1-P7, frozen P1 thermal then two parked time constants | waits (dates) |
 | Season | Spring-against-autumn matching | waits (spring) |
 | Paper | One paper (section 9 of the report): outline only on request; readiness items above | waits (owner) |
+
+## Dropped by the owner (1)
+
+| Item | What the audit asked | Status |
+|---|---|---|
+| a11y | `th scope`; SVG labels (59 of 157 missing); keyboard path for the 10 hover handlers (M998-19) | dropped: owner decision, as reported by the session doing the readability rows |
 
 ## Done (85)
 
